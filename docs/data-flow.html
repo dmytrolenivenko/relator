@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vota Patriota Data Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+/* Layout: one wide wiring diagram (left = official files, right = screens), build/run boundary down the middle, worked examples below. */
+:root {
+  --bg: #f2f4f3; --surface: #ffffff; --ink: #16201b; --muted: #5a6862; --line: #d3dcd8; --edge: #a9b6b0;
+  --hl: #c2410c; --hl-soft: #fdebe1;
+  --src: #a86a12; --scr: #355c9b; --out: #6a7178; --svc: #0b7a4b; --ui: #8a4aa6;
+  --band: #e8ecea;
+  --display: "Newsreader", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1412; --surface: #18201c; --ink: #e4ebe7; --muted: #95a39c; --line: #2b3631; --edge: #46544d;
+  --hl: #ff8b52; --hl-soft: #3a2117;
+  --src: #e2a54b; --scr: #84a7e4; --out: #a6adb3; --svc: #4cc68c; --ui: #c993e2; --band: #141a17; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1412; --surface: #18201c; --ink: #e4ebe7; --muted: #95a39c; --line: #2b3631; --edge: #46544d;
+  --hl: #ff8b52; --hl-soft: #3a2117;
+  --src: #e2a54b; --scr: #84a7e4; --out: #a6adb3; --svc: #4cc68c; --ui: #c993e2; --band: #141a17; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--sans); }
+.wrap { max-width: 1480px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; }
+h1 { font: 600 clamp(28px, 4vw, 40px)/1.1 var(--display); margin: 0 0 8px; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font: 600 24px/1.2 var(--display); margin: 0 0 10px; text-wrap: balance; }
+.lede { max-width: 72ch; color: var(--muted); margin: 0 0 18px; }
+code, .mono { font-family: var(--mono); font-size: .9em; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; border: 2px solid; background: var(--surface); }
+.hint { font-size: 13px; color: var(--muted); }
+.wrap a, .tip a { color: var(--scr); text-underline-offset: 2px; }
+
+.canvas { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+.canvas svg { display: block; width: 100%; min-width: 1180px; height: auto; color: var(--ink); }
+figure { margin: 0; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; max-width: 90ch; }
+
+/* SVG parts */
+.band { fill: var(--band); }
+.lane-h { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+.time-h { font: 600 11px var(--mono); letter-spacing: .06em; fill: var(--muted); }
+.boundary { stroke: var(--muted); stroke-dasharray: 5 5; stroke-width: 1.2; }
+.node { cursor: pointer; transition: opacity .15s; outline: none; }
+.node rect.box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.node rect.stripe { stroke: none; }
+.node .t { font: 600 12px var(--mono); fill: var(--ink); }
+.node .s { font: 400 10.5px var(--sans); fill: var(--muted); }
+.node.legacy rect.box { stroke-dasharray: 4 3; }
+.node.legacy .t, .node.legacy .s { opacity: .6; }
+.node:hover rect.box, .node:focus-visible rect.box { stroke: var(--hl); stroke-width: 2; }
+.group-frame { fill: none; stroke: var(--scr); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.group-t { font: 600 12px var(--mono); fill: var(--ink); }
+.group-s { font: 400 10.5px var(--sans); fill: var(--muted); }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.3; transition: opacity .15s; }
+.ah { fill: var(--edge); }
+.ah-hl { fill: var(--hl); }
+.elabel { font: 500 10.5px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; display: none; }
+.elabel.rest { display: block; }
+svg.focus .node:not(.hl) { opacity: .22; }
+svg.focus .edge:not(.hl) { opacity: .1; }
+svg.focus .elabel.rest:not(.hl) { display: none; }
+svg.focus .edge.hl { stroke: var(--hl); stroke-width: 2; }
+svg.focus .elabel.hl { display: block; fill: var(--ink); }
+svg.focus .node.hl rect.box { stroke: var(--hl); }
+svg.focus .node.cur rect.box { stroke-width: 2.6; fill: var(--hl-soft); }
+.info { cursor: pointer; outline: none; }
+.info circle { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.info text { font: italic 600 11px var(--display); fill: var(--muted); pointer-events: none; }
+.info:hover circle, .info:focus-visible circle, .info.open circle { fill: var(--hl); stroke: var(--hl); }
+.info:hover text, .info:focus-visible text, .info.open text { fill: var(--surface); }
+
+/* Tooltip */
+.tip { position: fixed; z-index: 50; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 24px); overflow: auto;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--hl);
+  border-radius: 10px; box-shadow: 0 14px 40px rgb(0 0 0 / .18); padding: 14px 16px; font-size: 13.5px; line-height: 1.55; }
+.tip .k { font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tip h3 { font: 600 14px var(--mono); margin: 2px 0 8px; overflow-wrap: anywhere; }
+.tip p { margin: 0 0 8px; }
+.tip ul { margin: 0 0 8px; padding-left: 18px; }
+.tip li { margin: 2px 0; }
+.tip code { background: var(--band); padding: 1px 4px; border-radius: 4px; font-size: 12px; overflow-wrap: anywhere; }
+.tip .io { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; display: grid; gap: 4px; font-size: 12.5px; }
+.tip .io b { font-weight: 600; color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.tip .pin { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.tip .x { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; display: none; }
+.tip.pinned .x { display: block; }
+@media (max-width: 720px) {
+  .tip { left: 12px !important; right: 12px; top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: 55vh; }
+}
+
+/* Sections below */
+.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; margin-top: 32px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card p { margin: 0 0 10px; max-width: 75ch; }
+.kicker { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+pre { font: 400 12.5px/1.55 var(--mono); background: var(--band); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 0 0 12px; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+td.num, th.num { font-variant-numeric: tabular-nums; text-align: center; }
+.pos { font: 600 12px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--band); }
+.pos.F { color: var(--svc); } .pos.C { color: var(--hl); } .pos.A { color: var(--src); }
+ol.steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+ol.steps li { padding-left: 4px; }
+ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.two > div { min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .node, .edge { transition: none; } }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>How Vota Patriota gets, parses and shows its data</h1>
+  <p class="lede">Every box is a real file in <code>c:\repos\votapatriota</code>. Data moves left to right: official files on parlamento.pt and the Tribunal Constitucional, the Node scripts in <code>tools/</code> that parse them, the JSON they write, then the Angular services and screens that read it. Click a box to trace its flow: everything upstream and downstream lights up. Click the small <b><i>i</i></b> on a box to read what that file does. Click the box again, or anywhere else, to clear.</p>
+
+  <div class="legend" aria-hidden="true">
+    <span><i class="sw" style="border-color:var(--src)"></i>Official source</span>
+    <span><i class="sw" style="border-color:var(--scr)"></i>Build script (Node)</span>
+    <span><i class="sw" style="border-color:var(--out)"></i>Generated file</span>
+    <span><i class="sw" style="border-color:var(--svc)"></i>Angular service</span>
+    <span><i class="sw" style="border-color:var(--ui)"></i>Screen / UI component</span>
+    <span><i class="sw" style="border-color:var(--out);border-style:dashed"></i>Legacy, to be deleted</span>
+  </div>
+
+  <figure>
+    <div class="canvas" id="canvas"></div>
+    <figcaption>Everything left of the dashed line runs once, by hand, on your machine (<code>node tools/*.mjs</code>). Everything right of it is a static Angular site: it fetches five JSON files and never calls parlamento.pt itself. Edge labels appear on the flow you are tracing.</figcaption>
+  </figure>
+
+  <div class="sections">
+    <section class="card wide">
+      <div class="kicker">Official sources</div>
+      <h2>Where the files come from</h2>
+      <p>Every input is public. The four parlamento.pt datasets are linked from their dataset page. The scripts open that page, go into the newest legislature folder and download the file from a signed <code>app.parlamento.pt/webutils/docs/doc.txt?path=…</code> link. The two HTML pages are downloaded directly. The exact download link and SHA-256 of each file are in its receipt on the site's <code>/dados</code> page.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>File</th><th>Published by</th><th>Where to find it</th><th>Read by</th></tr></thead>
+          <tbody>
+            <tr><td><code>InformacaoBaseXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx" target="_blank" rel="noopener">DAInformacaoBase.aspx ↗</a></td><td><code>parties.mjs</code>, <code>votes.mjs</code></td></tr>
+            <tr><td><code>OrgaoComposicaoXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx" target="_blank" rel="noopener">DAComposicaoOrgaos.aspx ↗</a></td><td><code>parties.mjs</code>, <code>votes.mjs</code></td></tr>
+            <tr><td><code>IniciativasXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx" target="_blank" rel="noopener">DAIniciativas.aspx ↗</a></td><td><code>votes.mjs</code></td></tr>
+            <tr><td><code>RegistoBiograficoXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DARegistoBiografico.aspx" target="_blank" rel="noopener">DARegistoBiografico.aspx ↗</a></td><td><code>parties.mjs</code> → <code>lib/deputies.mjs</code></td></tr>
+            <tr><td><code>partidos.html</code> + logos</td><td>Tribunal Constitucional</td><td><a href="https://www.tribunalconstitucional.pt/tc/partidos.html" target="_blank" rel="noopener">tribunalconstitucional.pt/tc/partidos.html ↗</a></td><td><code>parties.mjs</code></td></tr>
+            <tr><td><code>Glossario.aspx</code></td><td>Assembleia da República</td><td><a href="https://www.parlamento.pt/Paginas/Glossario.aspx" target="_blank" rel="noopener">parlamento.pt/Paginas/Glossario.aspx ↗</a></td><td><code>glossary.mjs</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top:10px">All open datasets: <a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">parlamento.pt · Dados Abertos ↗</a>. Licence: free reuse with credit to the Assembleia da República.</p>
+    </section>
+
+    <section class="card wide">
+      <div class="kicker">The parse that matters most</div>
+      <h2>Reading one official vote line</h2>
+      <div class="two">
+        <div>
+          <p>Each vote in <code>IniciativasXVII_json.txt</code> has a <code>detalhe</code> field: HTML that lists who voted where. <code>votes.mjs</code> turns it into one position per group. This is the shape of a real line from the file (deputy names replaced with placeholders):</p>
+<pre>A Favor: <I>5-PSD</I>, <I>L</I>, <I>PCP</I>, <I>BE</I>,
+  <I>PAN</I>, <I>JPP</I>, <I>Deputado A (PSD)</I>, <I>Deputado B (PS)</I><BR>
+Contra: <I>PSD</I>, <I>IL</I>, <I>CDS-PP</I><BR>
+Abstenção: <I>CH</I>, <I>PS</I></pre>
+          <ol class="steps">
+            <li><code>plainLine()</code> turns <code>&lt;BR&gt;</code> into new lines and strips tags. This plain text is also stored in <code>vote.line</code> and shown in every receipt.</li>
+            <li>Each line splits at the colon. The label maps to a bucket: <code>A Favor→F</code>, <code>Contra→C</code>, <code>Abstenção→A</code>, <code>Ausência→X</code>.</li>
+            <li>Each comma token is one of three things. <code>Name (PARTY)</code> is a deputy voting apart from the group, so it goes to <code>dissent[]</code>. <code>5-PSD</code> is a count of deputies, so it goes to <code>counts</code>. A bare <code>PSD</code> is the group itself.</li>
+            <li>The group's position is the one column where it appears bare. Bare in two columns, or only as counts, means <code>M</code> (in more than one column). Missing means <code>null</code>.</li>
+          </ol>
+        </div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Group</th><th>Bare in</th><th>Counts</th><th class="num">Position</th></tr></thead>
+            <tbody>
+              <tr><td>PSD</td><td>Contra</td><td>5 in A Favor</td><td class="num"><span class="pos C">C</span></td></tr>
+              <tr><td>CH</td><td>Abstenção</td><td></td><td class="num"><span class="pos A">A</span></td></tr>
+              <tr><td>PS</td><td>Abstenção</td><td></td><td class="num"><span class="pos A">A</span></td></tr>
+              <tr><td>IL</td><td>Contra</td><td></td><td class="num"><span class="pos C">C</span></td></tr>
+              <tr><td>L, PCP, BE, PAN, JPP</td><td>A Favor</td><td></td><td class="num"><span class="pos F">F</span></td></tr>
+              <tr><td>CDS-PP</td><td>Contra</td><td></td><td class="num"><span class="pos C">C</span></td></tr>
+            </tbody>
+          </table>
+          <p class="hint" style="margin-top:10px">Also written: <code>dissent: [{Deputado A, PSD, F}, {Deputado B, PS, F}]</code> and <code>counts: {PSD: {F: 5}}</code>. If more than 2% of lines contain a token that fits none of the three shapes, the script stops instead of guessing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Provenance</div>
+      <h2>How a "fonte" chip finds its file</h2>
+      <ol class="steps">
+        <li><code>keepRaw()</code> hashes the downloaded bytes and saves them as <code>raw/da13f3f1e596-InformacaoBaseXVII_json.txt</code>. It returns the receipt: URL, bytes, SHA-256, time.</li>
+        <li>Every value is written with <code>fact(value, 'ar-base', 'Deputados[]', rule)</code>, which gives <code>{ value, src: { source, field, rule } }</code>.</li>
+        <li><code>writeOut()</code> renames <code>'ar-base'</code> to <code>'ar-base:da13f3f1e596'</code> everywhere in the file. A value can now only point at the exact bytes it was read from.</li>
+        <li>In the browser, each service calls <code>provenance.register(file.sources)</code> on load.</li>
+        <li>Clicking <code>&lt;vp-src&gt;</code> calls <code>provenance.open(receipt)</code>. The single receipt panel looks up each key and shows field, rule, hash, the official link and "A nossa cópia".</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <div class="kicker">scoring.ts</div>
+      <h2>How "Vota tu" scores you</h2>
+      <p>Your answer maps to a position: Concordo = F, Neutro = A, Discordo = C. Each group earns points per question:</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>You \ group</th><th class="num">F</th><th class="num">A</th><th class="num">C</th><th class="num">X / M / none</th></tr></thead>
+          <tbody>
+            <tr><td>Concordo (F)</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">not counted</td></tr>
+            <tr><td>Neutro (A)</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">not counted</td></tr>
+            <tr><td>Discordo (C)</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">not counted</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:10px">Percentage = points ÷ (2 × questions that count), rounded. Skipped questions never count. A stable sort keeps the official group order on ties, and a "closest party" exists only when no other group has the same percentage. The questions are the newest matching votes, not a random pick.</p>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Fail loudly</div>
+      <h2>Where the scripts stop on purpose</h2>
+      <ul class="plain">
+        <li><code>arDataset</code>: no legislature folder, or no JSON link in it.</li>
+        <li><code>parties.mjs</code>: register rows parsed ≠ party logos on the page. Warns if seats ≠ 230.</li>
+        <li><code>lib/deputies.mjs</code>: more than 2% of deputies without a biography.</li>
+        <li><code>votes.mjs</code>: more than 2% of vote lines with unreadable tokens.</li>
+        <li><code>lib/activity.mjs</code>: a vote result other than Aprovado / Rejeitado, an author that is not a current group, an initiative with no "Entrada" phase.</li>
+        <li><code>glossary.mjs</code>: text before the first term, a term with no text, fewer than 100 terms.</li>
+        <li><code>decode()</code> via <code>assertDecoded</code>: any HTML entity it does not know.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Not wired yet</div>
+      <h2>Loose ends you will see in the tree</h2>
+      <ul class="plain">
+        <li>Nothing runs the scripts on a schedule. The data is as fresh as your last manual run (30 Sep 2026).</li>
+        <li><code>raw/</code> also holds AtividadeDeputado (38 MB) and Requerimentos (7.7 MB). They came from <code>tools/_explore.mjs</code>, a field-mapping probe for F6.4. No output uses them yet.</li>
+        <li>Two glossary copies in <code>raw/</code>: two runs got different bytes. Only <code>39f1c9c0aabc</code> is referenced now.</li>
+        <li>Legacy quiz: <code>ingest.mjs</code>, <code>questions.json</code>, <code>features/quiz/</code>, <code>questions.service.ts</code>. No route points at it.</li>
+        <li>A trust-audit fix (<code>docs/auditoria.md</code>) is in progress in another session. It adds <code>description, phaseNote, conflict, duplicateOf, alsoRecordedAs</code> to <code>votes.json</code>. This page shows the code as of 1 Oct 2026.</li>
+        <li><code>activity.service.ts</code> is read only by the party page. <code>/dados</code> registers parties, votes, deputies and glossary.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<div class="tip" id="tip" role="tooltip" hidden>
+  <button class="x" id="tipx" type="button" aria-label="Close">✕</button>
+  <div id="tipbody"></div>
+</div>
+
+<script>
+(function () {
+  var W = 1430, H = 805;
+  var LANES = {
+    src: { x: 20,   w: 240, color: 'var(--src)', name: 'Official sources' },
+    scr: { x: 330,  w: 200, color: 'var(--scr)', name: 'tools/ · build scripts' },
+    out: { x: 610,  w: 200, color: 'var(--out)', name: 'web/public/data/' },
+    svc: { x: 920,  w: 200, color: 'var(--svc)', name: 'web/src/app/core/' },
+    ui:  { x: 1190, w: 220, color: 'var(--ui)',  name: 'web/src/app/features/' }
+  };
+  var BH = 48;
+
+  // Each node: id, lane, y, t (file), s (subtitle), tip (html). Cells of official.mjs carry their own box.
+  var N = [
+    // ---- official sources
+    { id: 'folder', lane: 'src', y: 64, t: 'DA*.aspx folder pages', s: 'parlamento.pt/Cidadania/Paginas',
+      tip: '<p>Each open-data set (<code>DAInformacaoBase</code>, <code>DAComposicaoOrgaos</code>, <code>DAIniciativas</code>, <code>DARegistoBiografico</code>) has a SharePoint page with <b>one folder per legislature</b>.</p><p><code>arDataset()</code> downloads that page and takes the <b>first</b> folder titled "Pasta … Legislatura". That is the newest one, XVII today. It opens the folder and finds the signed link to the <code>*_json.txt</code> file.</p><p>So the legislature is discovered and never typed by hand. When XVIII starts, the next run picks it up with no code change.</p>' },
+    { id: 'base', lane: 'src', y: 140, t: 'InformacaoBaseXVII_json.txt', s: 'Informação Base · 565 KB · ar-base',
+      tip: '<p>The "who is in parliament" file. Read by <code>parties.mjs</code> and <code>votes.mjs</code>.</p><ul><li><code>GruposParlamentares[]</code>: the 10 groups and their official order (PSD, CH, PS, IL, L, PCP, CDS-PP, BE, PAN, JPP). That order becomes the column order everywhere.</li><li><code>Deputados[]</code>: a deputy holds a seat when the current <code>DepSituacao</code> (no end date) starts with "Efetivo". Party = last <code>DepGP</code>, district = <code>DepCPDes</code>.</li></ul><p>Counting those gives the seats: 230 in total.</p>' },
+    { id: 'orgaos', lane: 'src', y: 205, t: 'OrgaoComposicaoXVII_json.txt', s: 'Composição de Órgãos · 4.9 MB · ar-orgaos',
+      tip: '<p>Read for two different things:</p><ul><li><b>Leaders</b> (<code>parties.mjs</code>): from <code>ConferenciaLideres.HistoricoComposicao[]</code>, the active member with the role "Líder de Grupo Parlamentar" and no end date.</li><li><b>Themes</b> (<code>votes.mjs</code>): <code>Comissoes[]</code> minus "Eventual" and "Inquérito" committees gives the 15 standing committees. They are sorted by <code>numeroOrgao</code>, with the "Comissão de" prefix removed for the short name.</li></ul>' },
+    { id: 'ini', lane: 'src', y: 270, t: 'IniciativasXVII_json.txt', s: 'Iniciativas · 96 MB · ar-iniciativas',
+      tip: '<p>The big one. It needs <code>--max-old-space-size=4096</code>. One entry per initiative:</p><ul><li><code>IniDescTipo</code>, <code>IniNr</code>, <code>IniTitulo</code> (the official title, used word for word as the quiz question)</li><li>authors: <code>IniAutorGruposParlamentares</code> / <code>IniAutorOutros</code> (e.g. Governo) / <code>IniAutorDeputados</code></li><li><code>IniEventos[]</code>: every phase. A phase can hold <code>Comissao[]</code> (with <code>Competente: "S"</code> = the theme), documents (Nota técnica) and <code>Votacao[]</code> with <code>resultado</code>, <code>unanime</code> and <code>detalhe</code>, the official vote line.</li></ul>' },
+    { id: 'bio', lane: 'src', y: 335, t: 'RegistoBiograficoXVII_json.txt', s: 'Registo Biográfico · 722 KB · ar-bio',
+      tip: '<p>Official biographies. Downloaded at the end of <code>parties.mjs</code> and handed to <code>lib/deputies.mjs</code>.</p><p>Join key: <code>CadId</code> (bio) = <code>DepCadId</code> (Informação Base). The same id is the <code>BID=</code> of the official biography page, which every deputy page links to.</p>' },
+    { id: 'tc', lane: 'src', y: 420, t: 'tc/partidos.html', s: 'Tribunal Constitucional · 62 KB HTML',
+      tip: '<p>The legal register of parties: 24 today, including the ones with no seats. This is HTML, not JSON, so it is scraped.</p><p><code>readRegister()</code> reads each <code>&lt;tr&gt;</code> on its own. One big regex silently skipped rows, because rows carry stray comments and the IL row closes <code>&lt;h5&gt;</code> with <code>&lt;/td&gt;</code>. From each row: name from <code>&lt;h5&gt;</code>, acronym and date from <code>td.h7b</code>, logo from <code>&lt;img src="…partidos/…"&gt;</code>.</p><p>Guard: rows read must equal the logos on the page.</p>' },
+    { id: 'glos', lane: 'src', y: 490, t: 'Glossario.aspx', s: 'AR official glossary · 428 KB HTML',
+      tip: '<p>The Assembleia\'s own glossary. Also scraped HTML. Its definitions appear verbatim in the dotted-underline pop-ups. The site never writes its own explanation of a parliamentary term.</p>' },
+
+    // ---- scripts
+    { id: 'parties', lane: 'scr', y: 150, t: 'parties.mjs', s: '→ parties.json, logos/, deputies.json',
+      tip: '<p>Run with <code>node tools/parties.mjs</code>.</p><ul><li><code>readRegister()</code> reads the TC HTML. <code>readParliament()</code> reads Base and Órgãos.</li><li><b>Join without a table</b>: <code>norm()</code> uppercases, drops dots and spaces, and splits on "/". AR "PSD" then matches TC "PPD/PSD", and "BE" matches "B.E.".</li><li>Groups in parliament get name, official name, registration date, logo, seats, leader and deputies sorted by district. Register rows with no group become "registered, no seats".</li><li>Sort: seats, then registration date.</li></ul><p>Then it downloads the Registo Biográfico and calls <code>buildDeputies()</code>.</p>' },
+    { id: 'deplib', lane: 'scr', y: 225, t: 'lib/deputies.mjs', s: 'buildDeputies()',
+      tip: '<p>Gets the <b>same seat holders</b> <code>parties.mjs</code> already chose. The party page and the deputy pages can therefore never list different people.</p><p>It only copies. Full name, birth date, sex, profession, education text (<code>HabDes</code>), current and past roles (split by <code>FunAntiga</code> N/S), titles, decorations, works, this legislature\'s committees, past legislatures.</p><p>Coded fields with no legend in the file (<code>HabTipoId</code>, <code>HabEstado</code>) are left out rather than guessed. Throws if more than 2% have no biography.</p>' },
+    { id: 'votes', lane: 'scr', y: 320, t: 'votes.mjs', s: '→ votes.json (+ activity)',
+      tip: '<p>Run with <code>node --max-old-space-size=4096 tools/votes.mjs</code>.</p><ul><li>Kinds: Projeto/Proposta de Lei = <code>lei</code>, Projeto de Resolução = <code>recomendacao</code>. Everything else is skipped.</li><li>For each event whose phase starts "Votação na generalidade", one row per <code>Votacao</code>, deduplicated by vote id.</li><li>Row: official title, type + number, authors, theme (committee with <code>Competente "S"</code>, or none), dates, result, final global result, last phase, unanimous flag, <code>parseLine(detalhe)</code>, links.</li><li>Newest first. 1,141 rows today.</li></ul><p>See "Reading one official vote line" below the diagram.</p>' },
+    { id: 'actlib', lane: 'scr', y: 395, t: 'lib/activity.mjs', s: 'buildActivity()',
+      tip: '<p>Uses the same download and the same rows as <code>votes.json</code>, so the party page and the vote list describe one file.</p><ul><li><b>Proposals</b> per group, by type. A joint initiative counts for each author.</li><li><b>Laws</b>: first-reading and final-global result (latest vote per phase), approved / rejected.</li><li><b>Profile and allies</b>: over the 1,092 non-unanimous first-reading votes, the % of votes in which two groups took the same position. A vote only counts when both have a single F/C/A. Split by Government proposals (61) vs others.</li></ul><p>Every rule is a sentence in <code>RULES</code> and is published in the receipts.</p>' },
+    { id: 'glosmjs', lane: 'scr', y: 490, t: 'glossary.mjs', s: '→ glossary.json',
+      tip: '<ul><li>Cuts the page\'s rich-text area (from <code>ms-rtestate-field</code> to <code>ConteudoTexto</code>). Removes the letter-index tables and the "Ir para o topo" links.</li><li>Walks each <code>&lt;p&gt;</code> / <code>&lt;div&gt;</code>. If the whole block is bold, a new term starts. "V. …" is a cross-reference. Anything else is one more paragraph of the current definition.</li></ul><p>129 terms in the current copy.</p>' },
+    { id: 'ingest', lane: 'scr', y: 565, t: 'ingest.mjs', s: 'legacy quiz extractor', legacy: true,
+      tip: '<p>The original extractor behind the first quiz. It was replaced by <code>votes.mjs</code> and <code>/vota-tu</code>. It is still on disk with <code>features/quiz/</code>, <code>questions.service.ts</code> and <code>questions.json</code>. No route uses it, and it is waiting to be deleted.</p>' },
+
+    // ---- official.mjs cells
+    { id: 'c-ards', lane: 'cell', col: 0, row: 0, t: 'arDataset()', rel: ['folder', 'parties', 'votes', 'deplib'],
+      tip: '<p>Folder page → first legislature folder → signed <code>*_json.txt</code> link. Returns <code>{ legislature, url, fileName, page }</code>.</p><p><code>fetchArDataset()</code> chains it: <code>arDataset → download → keepRaw → parseJson</code> (which strips the BOM). That chain is how all four AR datasets come in.</p>' },
+    { id: 'c-dl', lane: 'cell', col: 1, row: 0, t: 'download()', rel: ['parties', 'votes', 'glosmjs'],
+      tip: '<p><code>fetch()</code> with a browser-like user agent, because some parlamento.pt pages return less without one. Three attempts with a 2 s, then 4 s wait. Any non-200 throws.</p>' },
+    { id: 'c-raw', lane: 'cell', col: 2, row: 0, t: 'keepRaw()', rel: ['parties', 'votes', 'glosmjs'],
+      tip: '<p>SHA-256 of the bytes. Writes them <b>untouched</b> to <code>raw/&lt;first 12 hex&gt;-&lt;fileName&gt;</code>. Returns the receipt: <code>id, name, page, url, legislature, licence, fileName, copy, bytes, sha256, fetchedAt</code>.</p><p>The name starts with the hash, so two runs never overwrite each other\'s copy.</p>' },
+    { id: 'c-dec', lane: 'cell', col: 0, row: 1, t: 'decode()', rel: ['parties', 'glosmjs'],
+      tip: '<p>Turns HTML entities into text: numeric ones first, then named, then accents (<code>&amp;eacute;</code> becomes e + combining mark, then NFC). <code>&amp;amp;</code> goes last. <code>assertDecoded()</code> throws on any entity left over, so "&amp;xyz;" never gets published as text.</p>' },
+    { id: 'c-fact', lane: 'cell', col: 1, row: 1, t: 'fact()', rel: ['parties', 'votes', 'deplib'],
+      tip: '<p><code>fact(value, source, field, rule)</code> → <code>{ value, src: { source, field, rule? } }</code>.</p><p>This is the atom of the whole project. Every name, count and date the site shows is one of these, and that is what a "fonte" chip opens.</p>' },
+    { id: 'c-out', lane: 'cell', col: 2, row: 1, t: 'writeOut()', rel: ['parties', 'votes', 'glosmjs', 'pjson', 'djson', 'vjson', 'ajson', 'gjson'],
+      tip: '<p>First <code>keyReceipts()</code>: every <code>source: "ar-base"</code> anywhere in the object becomes <code>"ar-base:da13f3f1e596"</code> (id + first 12 hex of the hash), and <code>sources[]</code> ids are renamed to match.</p><p>Then it writes to <code>web/public/data/</code>, compact for the big files. Files built at different moments can sit on one page without one receipt standing in for another.</p>' },
+
+    // ---- outputs
+    { id: 'pjson', lane: 'out', y: 120, t: 'parties.json', s: '75 KB · 24 parties',
+      tip: '<p><code>{ generatedAt, legislature: "XVII", totalSeats: 230, sources[3], parties[24] }</code>.</p><p>Per party: <code>code, slug, inParliament</code>, with <code>name / officialName / registeredOn / seats / leader</code> as Facts, plus <code>logo</code>, <code>deputies[]</code> and <code>deputiesSrc</code>.</p>' },
+    { id: 'logos', lane: 'out', y: 185, t: 'logos/', s: 'copied from the TC register',
+      tip: '<p>Each party symbol, downloaded from the register by <code>keepLogo()</code> and named by slug (<code>ps.gif</code>, <code>cds-pp.jpg</code>…). Its own SHA-256 and source URL are stored in <code>parties.json → logo</code>.</p>' },
+    { id: 'djson', lane: 'out', y: 250, t: 'deputies.json', s: '1.3 MB · 230 deputies',
+      tip: '<p>Per deputy: <code>id</code> plus <code>name, party, district, status</code> as Facts from ar-base, and <code>bio</code> (every field a Fact from ar-bio) or <code>null</code>.</p>' },
+    { id: 'vjson', lane: 'out', y: 320, t: 'votes.json', s: '3.0 MB · 1,141 votes',
+      tip: '<p><code>{ parties[10], themes[15], sources[3], votes[] }</code>.</p><p>A vote: <code>id, kind, title, authors, theme, dates, result, finalResult, unanimous, links</code> and <code>vote: { line, positions: { PSD: "C", … }, counts, dissent[] }</code>.</p><p>Position codes: F a favor · C contra · A abstenção · X ausência · M in more than one column · null not in the line.</p>' },
+    { id: 'ajson', lane: 'out', y: 390, t: 'activity.json', s: '0.95 MB · per-group stats',
+      tip: '<p><code>byParty.PSD = { proposals, laws, themes, initiatives[ids], approved[ids], profile, allies[] }</code>, plus a shared <code>initiatives</code> map, <code>contested: 1092</code>, <code>governmentVotes: 61</code>, and <code>src</code> with the rule text for every block.</p>' },
+    { id: 'gjson', lane: 'out', y: 470, t: 'glossary.json', s: '59 KB · 129 terms',
+      tip: '<p><code>terms[{ term, definition?, seeAlso? }]</code>, one receipt, and one <code>src</code> rule saying the text is copied word for word.</p>' },
+    { id: 'qjson', lane: 'out', y: 560, t: 'questions.json', s: 'legacy quiz data', legacy: true,
+      tip: '<p>Output of <code>ingest.mjs</code> for the old quiz. It still ships in <code>dist/</code> because everything in <code>public/</code> is copied. Delete it together with the old quiz files.</p>' },
+    { id: 'raw', lane: 'out', y: 665, t: 'raw/', s: 'untouched copies, named by hash', rel: ['folder', 'base', 'orgaos', 'ini', 'bio', 'tc', 'glos'],
+      tip: '<p>An exact byte-for-byte copy of every official file used, e.g. <code>8bdb46d9de22-IniciativasXVII_json.txt</code>. Published with the site but not committed. Anyone can download our copy, hash it, and compare it with the receipt and with the official file.</p>' },
+
+    // ---- services
+    { id: 'spar', lane: 'svc', y: 120, t: 'parties.service.ts', s: 'file$ · getParty(slug)',
+      tip: '<p><code>http.get(\'data/parties.json\')</code> → <code>tap(provenance.register(sources))</code> → <code>shareReplay(1)</code>.</p><p>One HTTP request for the whole visit. Every screen that injects it shares the same cached file. The other data services use the same three-line pattern.</p>' },
+    { id: 'sdep', lane: 'svc', y: 250, t: 'deputies.service.ts', s: 'file$',
+      tip: '<p>Same pattern as <code>parties.service</code>, for <code>data/deputies.json</code>.</p>' },
+    { id: 'svot', lane: 'svc', y: 320, t: 'votes.service.ts', s: 'file$',
+      tip: '<p>Same pattern, for <code>data/votes.json</code> (3 MB). Loaded by Vota tu, Votações, the party page and /dados.</p>' },
+    { id: 'sact', lane: 'svc', y: 390, t: 'activity.service.ts', s: 'file$',
+      tip: '<p>Same pattern, for <code>data/activity.json</code>. Only the party page reads it.</p>' },
+    { id: 'sglo', lane: 'svc', y: 470, t: 'glossary.service.ts', s: 'lookup(term)',
+      tip: '<p>Loads <code>glossary.json</code> once, in its constructor, into a lowercase <code>Map</code>.</p><p><code>lookup()</code> needs the exact official term. If that entry is only a "V." cross-reference, it follows it once. An unknown term returns <code>undefined</code>, and the word shows as plain text. If the file fails to load, every term is plain text too.</p>' },
+    { id: 'score', lane: 'svc', y: 540, t: 'scoring.ts', s: 'score(parties, played)',
+      tip: '<p>A pure function with no Angular in it. It depends only on recorded votes. Answer → F / A / C. Same position = 2, abstention against a side = 1, opposite = 0. Skip, or a group with X / M / null = not counted.</p><p><code>SCORE_RULE</code> is the same rule as one sentence, shown in every score receipt with the calculation (e.g. <code>2 × 6 + 1 × 2 + 0 × 2 = 14 de 20 = 70%</code>).</p>' },
+    { id: 'prov', lane: 'svc', y: 610, t: 'provenance.service.ts', s: 'the receipt store (signals)',
+      tip: '<p>Two signals: a <code>Map&lt;key, Source&gt;</code> filled by every service\'s <code>register()</code>, and the receipt currently open.</p><ul><li><code>open(receipt)</code> / <code>close()</code></li><li><code>receiptSources</code>: the files behind the open receipt, each listed once</li><li><code>sourceKey(sources, \'ar-iniciativas\')</code>: finds the hash-keyed id for values the page computes itself, such as a pool size or a percentage</li></ul>' },
+
+    // ---- screens
+    { id: 'uparties', lane: 'ui', y: 64, t: 'parties.component.ts', s: '/ · hemicycle + party list',
+      tip: '<p>Home. A 230-seat hemicycle (each party\'s share = seats ÷ total), the parties in parliament and the registered parties with no seats. Each card has one chip that lists every value on it (<code>partyCardItems()</code>).</p>' },
+    { id: 'uparty', lane: 'ui', y: 134, t: 'party.component.ts', s: '/partido/:slug',
+      tip: '<p>Identity, leader, deputies by district (each opens <code>/deputado/:id</code>). Then what the group proposes (by type and theme, latest five, approved laws), its voting profile, and who it votes with: closest and furthest group, with Government proposals split out.</p><p>Reads parties, activity and votes, the last one to show the vote rows of an initiative.</p>' },
+    { id: 'udeps', lane: 'ui', y: 204, t: 'deputies.component.ts', s: '/deputados',
+      tip: '<p>All 230 deputies, grouped by party in the order of <code>parties.json</code>, sorted by name. The count per group reuses the party\'s seats receipt.</p>' },
+    { id: 'udep', lane: 'ui', y: 274, t: 'deputy.component.ts', s: '/deputado/:id',
+      tip: '<p>Every Registo Biográfico field, under the official bio page\'s own headings. Sections the file leaves empty are listed as not given. Links to the official biography (<code>Biografia.aspx?BID=id</code>).</p>' },
+    { id: 'ugame', lane: 'ui', y: 344, t: 'game.component.ts', s: '/vota-tu',
+      tip: '<p><b>Setup</b>: themes, month range, 10 / 20 / all, laws only or with recommendations.</p><p><b>Pool</b>: non-unanimous first-reading votes with a parsed line, filtered, newest first, then <code>slice(0, N)</code>.</p><p><b>Play</b>: shows the official title, theme and date. The proposer and result stay hidden (<code>questionItems()</code>) until you answer, then every group\'s vote appears.</p><p><b>Results</b>: <code>score()</code>, with the calculation in each group\'s receipt.</p>' },
+    { id: 'uvotes', lane: 'ui', y: 414, t: 'votes.component.ts', s: '/votacoes',
+      tip: '<p>Every first-reading vote grouped by month, shown in pages. Filters: kind, theme, month, result, proposer, unanimity, title text. Each row shows every group\'s position, the dissenters (<code>dissentSummary()</code> merges named deputies and counts), and links to the official page, full text and nota técnica.</p>' },
+    { id: 'usrc', lane: 'ui', y: 484, t: 'sources.component.ts', s: '/dados',
+      tip: '<p>Every official file the site uses: URL, size, download time, SHA-256, and how to check it yourself. It loads parties, votes, deputies and the glossary so all their receipts are registered, then lists <code>provenance.allSources()</code>.</p>' },
+    { id: 'uchip', lane: 'ui', y: 580, t: 'source-chip.component.ts', s: '<vp-src> · on every screen',
+      tip: '<p>The small green "fonte" button next to a value. It takes one value (<code>src + label + value</code>) or a list (<code>items</code>, e.g. a whole card), builds a <code>Receipt</code> and calls <code>provenance.open()</code>. It calls <code>stopPropagation</code> because chips sit inside clickable cards.</p>' },
+    { id: 'uterm', lane: 'ui', y: 660, t: 'term.component.ts', s: '<vp-term t="…"> · on every screen',
+      tip: '<p>A parliamentary word with a dotted underline. Hover (desktop) or tap (phone) shows the official definition verbatim, with a link to the glossary. If the glossary lacks the exact term, the word renders plain, with no explanation of our own.</p>' },
+    { id: 'upanel', lane: 'ui', y: 740, t: 'receipt-panel.component.ts', s: 'one panel, mounted in app.component',
+      tip: '<p>The only receipt UI on the site. It is one side panel, so it works the same on phone and desktop. Per value: label, value, source (linked), field, rule, "Ver no site oficial". Per file: name, bytes, download time, SHA-256 with a copy button, the official file, "A nossa cópia" (raw/), and how to confirm the copy was not altered.</p>' }
+  ];
+
+  // Edges: data flow. Lineage tracing follows these.
+  var E = [
+    ['folder', 'base', 'signed link'], ['folder', 'orgaos', 'signed link'], ['folder', 'ini', 'signed link'], ['folder', 'bio', 'signed link'],
+    ['base', 'parties', 'groups + deputies'], ['base', 'votes', 'party columns'],
+    ['orgaos', 'parties', 'leaders'], ['orgaos', 'votes', 'committees = themes'],
+    ['ini', 'votes', 'initiatives + vote lines'],
+    ['bio', 'parties', 'biographies'],
+    ['tc', 'parties', 'register rows + logo URLs'],
+    ['glos', 'glosmjs', 'HTML'],
+    ['parties', 'deplib', 'seat holders + bios'],
+    ['parties', 'pjson', 'writeOut'], ['parties', 'logos', 'keepLogo'],
+    ['deplib', 'djson', 'writeOut'],
+    ['votes', 'vjson', 'rows'], ['votes', 'actlib', 'rows + themeOf'],
+    ['actlib', 'ajson', 'byParty'],
+    ['glosmjs', 'gjson', 'terms'],
+    ['ingest', 'qjson', 'legacy'],
+    ['c-raw', 'raw', 'sha256-named copy', true],
+    ['pjson', 'spar', 'GET once'], ['djson', 'sdep', 'GET once'], ['vjson', 'svot', 'GET once'], ['ajson', 'sact', 'GET once'], ['gjson', 'sglo', 'GET once'],
+    ['logos', 'uparties', '<img>'], ['logos', 'uparty', '<img>'],
+    ['spar', 'prov', 'register(sources)'], ['sdep', 'prov', 'register(sources)'], ['svot', 'prov', 'register(sources)'], ['sact', 'prov', 'register(sources)'], ['sglo', 'prov', 'register(sources)'],
+    ['spar', 'uparties', 'file$'], ['spar', 'uparty', 'file$'], ['spar', 'udeps', 'file$'], ['spar', 'udep', 'file$'], ['spar', 'ugame', 'slugOf'], ['spar', 'usrc', 'file$'],
+    ['sdep', 'udeps', 'file$'], ['sdep', 'udep', 'file$'], ['sdep', 'usrc', 'file$'],
+    ['svot', 'ugame', 'votes'], ['svot', 'uvotes', 'file$'], ['svot', 'uparty', 'vote rows'], ['svot', 'usrc', 'file$'],
+    ['sact', 'uparty', 'byParty[code]'],
+    ['sglo', 'uterm', 'lookup()'], ['sglo', 'usrc', 'receipt'],
+    ['score', 'ugame', 'score()'],
+    ['uchip', 'prov', 'open(receipt)'],
+    ['prov', 'upanel', 'receipt()'], ['prov', 'usrc', 'allSources()'],
+    ['raw', 'upanel', '"A nossa cópia" link', true]
+  ];
+
+  // Where each official file is published. AR datasets are downloaded through a signed link found on these pages.
+  var AR_PAGE = 'https://www.parlamento.pt/Cidadania/Paginas/';
+  var SRC_LINKS = {
+    folder: [['Open data home (Dados Abertos)', AR_PAGE + 'dadosabertos.aspx'], ['DAInformacaoBase.aspx', AR_PAGE + 'DAInformacaoBase.aspx'], ['DAComposicaoOrgaos.aspx', AR_PAGE + 'DAComposicaoOrgaos.aspx'], ['DAIniciativas.aspx', AR_PAGE + 'DAIniciativas.aspx'], ['DARegistoBiografico.aspx', AR_PAGE + 'DARegistoBiografico.aspx']],
+    base: [['Informação Base dataset page', AR_PAGE + 'DAInformacaoBase.aspx']],
+    orgaos: [['Composição de Órgãos dataset page', AR_PAGE + 'DAComposicaoOrgaos.aspx']],
+    ini: [['Iniciativas dataset page', AR_PAGE + 'DAIniciativas.aspx']],
+    bio: [['Registo Biográfico dataset page', AR_PAGE + 'DARegistoBiografico.aspx']],
+    tc: [['Tribunal Constitucional · party list', 'https://www.tribunalconstitucional.pt/tc/partidos.html']],
+    glos: [['Assembleia da República · Glossário', 'https://www.parlamento.pt/Paginas/Glossario.aspx']]
+  };
+  var AR_NOTE = 'The script opens this page, goes into the newest legislature folder and downloads the file from a signed link (app.parlamento.pt/webutils/docs/doc.txt?path=…). That exact link is stored in each receipt and shown on /dados.';
+  var DIRECT_NOTE = 'Downloaded directly from this address.';
+
+  // ----- geometry
+  var G = { x: 20, y: 640, w: 508, h: 116 };
+  var CW = 156, CH = 34;
+  var byId = {};
+  N.forEach(function (n) {
+    if (n.lane === 'cell') {
+      n.x = G.x + 10 + n.col * (CW + 10); n.y = G.y + 34 + n.row * (CH + 8); n.w = CW; n.h = CH; n.color = 'var(--scr)';
+    } else {
+      var L = LANES[n.lane]; n.x = L.x; n.w = L.w; n.h = BH; n.color = L.color;
+    }
+    byId[n.id] = n;
+  });
+  var laneIdx = { src: 0, scr: 1, cell: 1, out: 2, svc: 3, ui: 4 };
+
+  // Sides and anchor spreading
+  var sides = {};
+  var edges = E.map(function (e) {
+    var a = byId[e[0]], b = byId[e[1]];
+    var la = laneIdx[a.lane], lb = laneIdx[b.lane];
+    var sa, sb;
+    if (lb > la) { sa = 'r'; sb = 'l'; } else if (lb < la) { sa = 'l'; sb = 'r'; } else { sa = 'r'; sb = 'r'; }
+    var ed = { a: a, b: b, label: e[2], rest: !!e[3], sa: sa, sb: sb };
+    (sides[a.id + sa] = sides[a.id + sa] || []).push({ e: ed, end: 'a', other: b });
+    (sides[b.id + sb] = sides[b.id + sb] || []).push({ e: ed, end: 'b', other: a });
+    return ed;
+  });
+  Object.keys(sides).forEach(function (k) {
+    var list = sides[k];
+    list.sort(function (p, q) { return (p.other.y + p.other.h / 2) - (q.other.y + q.other.h / 2); });
+    list.forEach(function (it, i) {
+      var n = it.end === 'a' ? it.e.a : it.e.b;
+      var side = it.end === 'a' ? it.e.sa : it.e.sb;
+      var pad = Math.min(10, n.h * 0.25);
+      var y = list.length === 1 ? n.y + n.h / 2 : n.y + pad + (n.h - 2 * pad) * (i / (list.length - 1));
+      var x = side === 'r' ? n.x + n.w : n.x;
+      it.e[it.end + 'p'] = { x: x, y: y };
+    });
+  });
+
+  // ----- build SVG
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) {
+    var x = document.createElementNS(NS, tag);
+    for (var k in attrs) x.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(x);
+    return x;
+  }
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
+    'aria-label': 'Data flow of Vota Patriota: official files on parlamento.pt and the Tribunal Constitucional are downloaded and parsed by Node scripts in tools, written as JSON into web/public/data, then loaded by Angular services and shown on the screens, with every value linked to a receipt.' });
+  var defs = el('defs', {}, svg);
+  [['ah', 'ah'], ['ahh', 'ah-hl']].forEach(function (m) {
+    var mk = el('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+    el('path', { d: 'M0,0 L10,5 L0,10 z', 'class': m[1] }, mk);
+  });
+
+  // lane bands and headers
+  Object.keys(LANES).forEach(function (k, i) {
+    var L = LANES[k];
+    el('rect', { x: L.x - 10, y: 36, width: L.w + 20, height: H - 44, rx: 10, 'class': 'band' }, svg);
+    var t = el('text', { x: L.x, y: 54, 'class': 'lane-h' }, svg); t.textContent = L.name;
+  });
+  var bx = 865;
+  el('line', { x1: bx, y1: 10, x2: bx, y2: H - 6, 'class': 'boundary' }, svg);
+  var t1 = el('text', { x: bx - 12, y: 24, 'text-anchor': 'end', 'class': 'time-h' }, svg); t1.textContent = 'BUILD TIME · node tools/*.mjs, run by hand';
+  var t2 = el('text', { x: bx + 12, y: 24, 'class': 'time-h' }, svg); t2.textContent = 'RUN TIME · static site in the browser';
+  var t3 = el('text', { x: bx, y: H - 52, 'text-anchor': 'middle', 'class': 'lane-h', transform: 'rotate(-90 ' + (bx - 8) + ' ' + (H - 52) + ')' }, svg);
+  t3.setAttribute('x', bx - 8); t3.textContent = 'ng build copies public/ → dist/';
+
+  // official.mjs group frame
+  var gf = el('g', { 'class': 'node', 'data-id': 'official', tabindex: 0 }, svg);
+  el('rect', { x: G.x, y: G.y, width: G.w, height: G.h, rx: 10, 'class': 'group-frame' }, gf);
+  el('rect', { x: G.x, y: G.y, width: G.w, height: G.h, rx: 10, fill: 'transparent' }, gf);
+  var gt = el('text', { x: G.x + 12, y: G.y + 20, 'class': 'group-t' }, gf); gt.textContent = 'lib/official.mjs';
+  var gs = el('text', { x: G.x + 132, y: G.y + 20, 'class': 'group-s' }, gf); gs.textContent = 'shared helpers, imported by every script';
+  byId.official = { id: 'official', lane: 'scr', t: 'tools/lib/official.mjs', rel: ['parties', 'votes', 'glosmjs', 'deplib', 'actlib'],
+    tip: '<p>Imported by every script. It holds all download, fingerprint and receipt logic in one place, so each script only does its own parsing. Hover each function for the detail.</p><p>Paths: <code>ROOT</code> = repo root, <code>OUT_DIR</code> = <code>web/public/data</code>, <code>RAW_DIR</code> = <code>…/data/raw</code>.</p>' };
+
+  var edgeEls = [];
+  var gEdges = el('g', {}, svg);
+  var gLabels = el('g', {}, svg);
+  edges.forEach(function (e) {
+    var p = e.ap, q = e.bp, d, mid;
+    if (e.sa === 'r' && e.sb === 'r') {
+      var cx = Math.max(p.x, q.x) + 34;
+      d = 'M' + p.x + ',' + p.y + ' C' + cx + ',' + p.y + ' ' + cx + ',' + q.y + ' ' + (q.x + 2) + ',' + q.y;
+      mid = { x: cx - 8, y: (p.y + q.y) / 2 };
+    } else {
+      var dx = Math.max(30, Math.abs(q.x - p.x) * 0.45) * (e.sa === 'r' ? 1 : -1);
+      var c1 = { x: p.x + dx, y: p.y }, c2 = { x: q.x - dx, y: q.y };
+      d = 'M' + p.x + ',' + p.y + ' C' + c1.x + ',' + c1.y + ' ' + c2.x + ',' + c2.y + ' ' + q.x + ',' + q.y;
+      mid = { x: (p.x + 3 * c1.x + 3 * c2.x + q.x) / 8, y: (p.y + 3 * c1.y + 3 * c2.y + q.y) / 8 };
+    }
+    var path = el('path', { d: d, 'class': 'edge', 'marker-end': 'url(#ah)' }, gEdges);
+    var lab = el('text', { x: mid.x, y: mid.y - 3, 'text-anchor': 'middle', 'class': 'elabel' + (e.rest ? ' rest' : '') }, gLabels);
+    lab.textContent = e.label;
+    e.path = path; e.lab = lab;
+    edgeEls.push(e);
+  });
+
+  // nodes
+  var nodeEls = {}, infoEls = {};
+  function addInfo(g, cx, cy, n) {
+    var b = el('g', { 'class': 'info', tabindex: 0, role: 'button', 'aria-label': 'Explain ' + n.t }, g);
+    el('circle', { cx: cx, cy: cy, r: 8 }, b);
+    var t = el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle' }, b); t.textContent = 'i';
+    infoEls[n.id] = b;
+  }
+  N.forEach(function (n) {
+    var g = el('g', { 'class': 'node' + (n.legacy ? ' legacy' : ''), 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': n.t + (n.s ? ', ' + n.s : '') }, svg);
+    el('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: 7, 'class': 'box' }, g);
+    el('rect', { x: n.x, y: n.y + 6, width: 3.5, height: n.h - 12, rx: 1.5, 'class': 'stripe', style: 'fill:' + n.color }, g);
+    if (n.lane === 'cell') {
+      var tc = el('text', { x: n.x + 12, y: n.y + n.h / 2 + 4, 'class': 't' }, g); tc.textContent = n.t;
+    } else {
+      var tt = el('text', { x: n.x + 12, y: n.y + 20, 'class': 't' }, g); tt.textContent = n.t;
+      var ss = el('text', { x: n.x + 12, y: n.y + 36, 'class': 's' }, g); ss.textContent = n.s;
+    }
+    nodeEls[n.id] = g;
+    addInfo(g, n.x + n.w - 3, n.y + 3, n);
+  });
+  nodeEls.official = gf;
+  addInfo(gf, G.x + G.w - 16, G.y + 16, byId.official);
+  // keep the group frame behind its cells
+  svg.insertBefore(gf, gEdges);
+  svg.appendChild(gLabels);
+
+  document.getElementById('canvas').appendChild(svg);
+
+  // ----- lineage
+  function lineage(id) {
+    var on = {}; on[id] = true;
+    var hlEdges = [];
+    function walk(start, dir) {
+      var stack = [start], seen = {}; seen[start] = true;
+      while (stack.length) {
+        var cur = stack.pop();
+        edgeEls.forEach(function (e) {
+          var from = dir > 0 ? e.a.id : e.b.id, to = dir > 0 ? e.b.id : e.a.id;
+          if (from === cur) { hlEdges.push(e); on[to] = true; if (!seen[to]) { seen[to] = true; stack.push(to); } }
+        });
+      }
+    }
+    walk(id, 1); walk(id, -1);
+    var n = byId[id];
+    (n.rel || []).forEach(function (r) { on[r] = true; });
+    N.forEach(function (m) { if ((m.rel || []).indexOf(id) >= 0) on[m.id] = true; });
+    if (byId.official.rel.indexOf(id) >= 0 && id !== 'official') { /* scripts do not light the helper frame */ }
+    return { on: on, edges: hlEdges };
+  }
+
+  function focusOn(id) {
+    svg.classList.add('focus');
+    var L = lineage(id);
+    Object.keys(nodeEls).forEach(function (k) {
+      nodeEls[k].classList.toggle('hl', !!L.on[k]);
+      nodeEls[k].classList.toggle('cur', k === id);
+    });
+    if (id === 'official' || byId[id].lane === 'cell') {
+      nodeEls.official.classList.add('hl');
+      N.forEach(function (m) { if (m.lane === 'cell') nodeEls[m.id].classList.add('hl'); });
+      if (id !== 'official') N.forEach(function (m) { if (m.lane === 'cell' && m.id !== id) nodeEls[m.id].classList.remove('hl'); });
+    }
+    if (byId[id].lane === 'cell') nodeEls.official.classList.add('hl');
+    edgeEls.forEach(function (e) {
+      var on = L.edges.indexOf(e) >= 0;
+      e.path.classList.toggle('hl', on); e.lab.classList.toggle('hl', on);
+      e.path.setAttribute('marker-end', on ? 'url(#ahh)' : 'url(#ah)');
+    });
+  }
+  function clearFocus() {
+    svg.classList.remove('focus');
+    Object.keys(nodeEls).forEach(function (k) { nodeEls[k].classList.remove('hl', 'cur'); });
+    edgeEls.forEach(function (e) { e.path.classList.remove('hl'); e.lab.classList.remove('hl'); e.path.setAttribute('marker-end', 'url(#ah)'); });
+  }
+
+  // ----- tooltip
+  var tip = document.getElementById('tip'), body = document.getElementById('tipbody');
+  var laneName = { src: 'Official source', scr: 'Build script · tools/', cell: 'Function in tools/lib/official.mjs', out: 'Generated file · web/public/data/', svc: 'Angular · web/src/app/core/', ui: 'Angular · web/src/app/features/' };
+  var pathOf = { scr: 'tools/', out: 'web/public/data/', svc: 'web/src/app/core/' };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fill(id) {
+    var n = byId[id];
+    var ins = edgeEls.filter(function (e) { return e.b.id === id; }).map(function (e) { return esc(e.a.t) + ' <span class="hint">(' + esc(e.label) + ')</span>'; });
+    var outs = edgeEls.filter(function (e) { return e.a.id === id; }).map(function (e) { return esc(e.b.t) + ' <span class="hint">(' + esc(e.label) + ')</span>'; });
+    var title = n.t;
+    if (n.lane === 'ui' && /\.ts$/.test(n.t) && ['uchip', 'uterm', 'upanel'].indexOf(id) >= 0) title = 'core/' + (id === 'uterm' ? 'glossary/' : 'provenance/') + n.t;
+    var io = '';
+    if (ins.length || outs.length) {
+      io = '<div class="io">' + (ins.length ? '<div><b>Gets from</b><br>' + ins.join('<br>') + '</div>' : '') + (outs.length ? '<div><b>Feeds</b><br>' + outs.join('<br>') + '</div>' : '') + '</div>';
+    }
+    var links = SRC_LINKS[id];
+    var from = links ? '<div class="io"><div><b>Where it comes from</b><br>' +
+      links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('<br>') +
+      '</div><div class="hint">' + (id === 'tc' || id === 'glos' ? DIRECT_NOTE : AR_NOTE) + '</div></div>' : '';
+    body.innerHTML = '<div class="k">' + (laneName[n.lane] || '') + '</div><h3>' + esc(title) + '</h3>' + n.tip + from + io +
+      '<div class="pin">' + 'Click the i again or press Esc to close.' + '</div>';
+  }
+  function place(id) {
+    var r = nodeEls[id].getBoundingClientRect();
+    tip.hidden = false;
+    if (window.innerWidth <= 720) return;
+    var tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12;
+    var left = r.right + gap;
+    if (left + tw > window.innerWidth - 8) left = r.left - tw - gap;
+    if (left < 8) left = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left));
+    var top = Math.max(8, Math.min(r.top, window.innerHeight - th - 8));
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  // Box click = trace the flow. The "i" = open the explanation.
+  var selected = null, tipFor = null;
+  function closeTip() {
+    tipFor = null; tip.hidden = true;
+    Object.keys(infoEls).forEach(function (k) { infoEls[k].classList.remove('open'); });
+  }
+  function clearAll() { selected = null; closeTip(); clearFocus(); }
+  function select(id) {
+    if (selected === id) { clearAll(); return; }
+    selected = id; focusOn(id);
+    if (tipFor && tipFor !== id) closeTip();
+  }
+  function explain(id) {
+    if (tipFor === id) { closeTip(); return; }
+    closeTip();
+    selected = id; focusOn(id);
+    tipFor = id; infoEls[id].classList.add('open');
+    tip.classList.add('pinned'); fill(id); place(id);
+  }
+
+  Object.keys(nodeEls).forEach(function (id) {
+    var g = nodeEls[id];
+    g.addEventListener('click', function (ev) { ev.stopPropagation(); select(id); });
+    g.addEventListener('keydown', function (ev) {
+      if (ev.target !== g) return;
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(id); }
+    });
+  });
+  Object.keys(infoEls).forEach(function (id) {
+    var b = infoEls[id];
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); explain(id); });
+    b.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); explain(id); }
+    });
+  });
+  document.getElementById('tipx').addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); });
+  document.addEventListener('click', function (ev) { if (!tip.contains(ev.target)) clearAll(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { if (tipFor) closeTip(); else clearAll(); } });
+  window.addEventListener('scroll', function () { if (tipFor) place(tipFor); }, { passive: true });
+  document.getElementById('canvas').addEventListener('scroll', function () { if (tipFor) place(tipFor); }, { passive: true });
+})();
+</script>
+</body>
+</html>

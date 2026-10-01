@@ -1,0 +1,313 @@
+<a class="back" routerLink="/">← Todos os partidos</a>
+
+@if (party(); as p) {
+  <header class="head">
+    <div class="logo">
+      @if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo do ' + p.name.value"> }
+      @else { <span>{{ p.code }}</span> }
+    </div>
+    <div class="title">
+      <span class="code">{{ p.code }} <vp-src [items]="identityItems()" [title]="p.name.value" /></span>
+      <h1>{{ p.name.value }}</h1>
+      @if (p.officialName && p.officialName.value !== p.name.value) {
+        <p class="official">Nome no registo do Tribunal Constitucional: {{ p.officialName.value }}
+          <vp-src [src]="p.officialName.src" label="Nome no registo do Tribunal Constitucional" [value]="p.officialName.value" [verifyUrl]="registerUrl" /></p>
+      }
+      @if (p.registerNote) {
+        <p class="official">No registo: {{ p.registerNote.value }}
+          <vp-src [src]="p.registerNote.src" label="Nota no registo" [value]="p.registerNote.value" [verifyUrl]="registerUrl" /></p>
+      }
+    </div>
+  </header>
+
+  <dl class="facts">
+    @if (p.inParliament) {
+      <div>
+        <dt>Lugares no Parlamento</dt>
+        <dd><span class="n">{{ p.seats.value }}</span>
+          <vp-src [src]="p.seats.src" [label]="'Lugares do ' + p.code" [value]="p.seats.value" [verifyUrl]="groupsUrl" /></dd>
+      </div>
+    }
+
+    @if (p.inParliament) {
+      <div class="person" [class.linked]="!!p.leaderId">
+        <dt>Líder parlamentar</dt>
+        <dd>
+          @if (p.leader?.value; as leader) {
+            @if (p.leaderId) { <a class="stretch" [routerLink]="['/deputado', p.leaderId]">{{ leader }}</a> } @else { {{ leader }} }
+          } @else {
+            <span class="none">Nenhum registado</span>
+          }
+          @if (p.leader) {
+            <vp-src [src]="p.leader.src" [label]="'Líder parlamentar do ' + p.code" [value]="p.leader.value" [verifyUrl]="bio(p.leaderId)" />
+          }
+        </dd>
+      </div>
+    }
+
+    @if (p.registeredOn; as r) {
+      <div>
+        <dt>Registado no Tribunal Constitucional</dt>
+        <dd>{{ registerDate(r.value) }}
+          <vp-src [src]="r.src" [label]="'Data de inscrição no Tribunal Constitucional do ' + p.code" [value]="registerDate(r.value)" [verifyUrl]="registerUrl" /></dd>
+      </div>
+    }
+  </dl>
+
+  @if (gap().length) {
+    <p class="note gap">
+      O ficheiro oficial não indica a situação actual de:
+      @for (x of gap(); track x.id; let last = $last) {
+        {{ x.name }} ({{ x.district }}; última situação registada: {{ x.lastStatus ?? "—" }}, até {{ date(x.lastEnd) }}){{ last ? "." : ";" }}
+      }
+      Não {{ gap().length === 1 ? "é contado" : "são contados" }} nos lugares.
+      <vp-src [src]="gapSrc()!" [label]="'Sem situação actual no ficheiro (' + p.code + ')'" [value]="gap().length" [verifyUrl]="bio(gap()[0].id)" />
+    </p>
+  }
+
+  @if (activityFile(); as f) {
+  @if (p.inParliament) {
+  @if (activity(); as a) {
+    <section aria-labelledby="prop-title">
+      <div class="section-head">
+        <h2 id="prop-title">O que propõe</h2>
+      </div>
+      <p class="answer">
+        <b>{{ proposalsTotal() }}</b> iniciativas na <vp-term t="Legislatura">legislatura</vp-term> {{ f.legislature }}, <b>{{ a.laws.total }}</b> delas projetos de lei.
+        @if (a.laws.genPercentage !== null) {
+          Na votação na generalidade, <b>{{ a.laws.genApproved }} de {{ a.laws.genVoted }}</b> projetos de lei foram aprovados ({{ a.laws.genPercentage }}%).
+        }
+        @if (topTheme(); as t) { Tema com mais iniciativas: <b>{{ t.name }}</b> ({{ t.count }}). }
+        <vp-src [items]="summaryItems(f, p.code, a)" [title]="'O que propõe ' + p.code" />
+      </p>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Últimas iniciativas</h3>
+        </div>
+        <vp-initiative-list [items]="latest()" title="Últimas iniciativas" [src]="f.src.latest" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-head">
+            <h3>Iniciativas apresentadas</h3>
+            <vp-src [items]="proposalItems(f, p.code, a)" [title]="'Iniciativas de ' + p.code" />
+          </div>
+          <p class="big">{{ proposalsTotal() }}</p>
+          <ul class="types">
+            @for (x of a.proposals; track x.type) {
+              <li>
+                <button type="button" class="row-btn" [class.on]="open() === 'type:' + x.type" [attr.aria-expanded]="open() === 'type:' + x.type" (click)="toggle('type:' + x.type)">
+                  <span class="label"><vp-term [t]="x.type" [passive]="true">{{ x.type }}</vp-term></span><span class="n">{{ x.count }}</span><span class="caret" aria-hidden="true">›</span>
+                </button>
+                @if (open() === 'type:' + x.type) {
+                  <vp-initiative-list [items]="listOf('type:' + x.type)" [title]="x.type + ' de ' + p.code" [term]="x.type" [src]="f.src.proposals" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+                }
+              </li>
+            }
+          </ul>
+          <p class="hint">Clica num tipo para ver as iniciativas. Inclui iniciativas apresentadas com outros grupos.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3><vp-term t="Projeto de Lei">Projetos de lei</vp-term></h3>
+            <vp-src [items]="lawItems(f, p.code, a)" [title]="'Projetos de lei de ' + p.code" />
+          </div>
+          <p class="big">{{ a.laws.total }}</p>
+          <dl class="phases">
+            <dt><vp-term t="Votação na Generalidade">Votação na generalidade</vp-term></dt>
+            <dd>
+              <span><b>{{ a.laws.genApproved }}</b> aprovados · <b>{{ a.laws.genRejected }}</b> rejeitados · {{ a.laws.genNotVoted }} sem esta votação</span>
+              @if (a.laws.genPercentage !== null) {
+                <span class="rate">{{ a.laws.genPercentage }}% dos {{ a.laws.genVoted }} votados</span>
+              }
+            </dd>
+            <dt><vp-term t="Votação Final Global">Votação final global</vp-term></dt>
+            <dd><span><b>{{ a.laws.finalApproved }}</b> aprovados · <b>{{ a.laws.finalRejected }}</b> rejeitados, de {{ a.laws.finalVoted }} votados</span>
+              @if (a.laws.publishedNoFinal) {
+                <span class="rate">{{ a.laws.publishedNoFinal }} {{ a.laws.publishedNoFinal === 1 ? 'publicado' : 'publicados' }} como lei no Diário da República sem votação final global no ficheiro oficial</span>
+              }
+            </dd>
+          </dl>
+          @if (a.approved.length) {
+            <button type="button" class="row-btn" [class.on]="open() === 'approved'" [attr.aria-expanded]="open() === 'approved'" (click)="toggle('approved')">
+              <span class="label">Ver os aprovados na <vp-term t="Votação Final Global" [passive]="true">votação final global</vp-term></span><span class="n">{{ a.approved.length }}</span><span class="caret" aria-hidden="true">›</span>
+            </button>
+            @if (open() === 'approved') {
+              <vp-initiative-list [items]="listOf('approved')" [title]="'Aprovados na votação final global: ' + p.code" term="Votação Final Global" [src]="f.src.approved" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+            }
+          }
+          @if (a.publishedNoFinal.length) {
+            <button type="button" class="row-btn" [class.on]="open() === 'published'" [attr.aria-expanded]="open() === 'published'" (click)="toggle('published')">
+              <span class="label">Ver os publicados sem votação final global no ficheiro</span><span class="n">{{ a.publishedNoFinal.length }}</span><span class="caret" aria-hidden="true">›</span>
+            </button>
+            @if (open() === 'published') {
+              <vp-initiative-list [items]="listOf('published')" [title]="'Publicados sem votação final global no ficheiro: ' + p.code" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+            }
+          }
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Temas das iniciativas</h3>
+          <vp-src [items]="themeItems(f, p.code, a)" [title]="'Temas das iniciativas de ' + p.code" />
+        </div>
+        <p class="hint">Tema = <vp-term t="Comissões Parlamentares Permanentes">comissão parlamentar</vp-term> competente indicada pelo Parlamento. Clica num tema para ver as iniciativas.</p>
+        <ul class="bars">
+          @for (t of themes(); track $index) {
+            <li [class.muted]="!t.id">
+              <button type="button" class="bar-btn" [class.on]="open() === themeKey(t.id)" [attr.aria-expanded]="open() === themeKey(t.id)" (click)="toggle(themeKey(t.id))">
+                <span class="label">{{ t.name || noThemeLabel }}</span>
+                <span class="track"><span [style.width.%]="100 * t.count / themeMax()"></span></span>
+                <span class="n">{{ t.count }}</span>
+              </button>
+              @if (open() === themeKey(t.id)) {
+                <vp-initiative-list [items]="listOf(themeKey(t.id))" [title]="(t.name || noThemeLabel) + ': ' + p.code" [src]="f.src.themes" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+              }
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <div class="section-head">
+        <h2 id="how-title">Como vota</h2>
+      </div>
+      <p class="answer">
+        Nas {{ a.profile.all.total }} <vp-term t="Votação na Generalidade">votações na generalidade</vp-term> não marcadas como unânimes no ficheiro oficial:
+        <b>{{ a.profile.all.pct.F }}%</b> a favor, <b>{{ a.profile.all.pct.C }}%</b> contra, <b>{{ a.profile.all.pct.A }}%</b> abstenção, <b>{{ a.profile.all.pct.other }}%</b> sem posição única.
+        Nas {{ a.profile.gov.total }} sobre iniciativas do <vp-term t="Governo">Governo</vp-term>:
+        <b>{{ a.profile.gov.pct.F }}%</b> a favor, <b>{{ a.profile.gov.pct.C }}%</b> contra, <b>{{ a.profile.gov.pct.A }}%</b> abstenção, <b>{{ a.profile.gov.pct.other }}%</b> sem posição única.
+        <vp-src [items]="profileItems(f, p.code, a)" [title]="'Como vota ' + p.code" />
+      </p>
+      <div class="card">
+        @for (row of profileRows(); track row.label) {
+          <div class="profile">
+            <span class="plabel">{{ row.label }} <small>{{ row.c.total }}</small></span>
+            <span class="stack">
+              @for (x of positions; track x.key) {
+                @if (row.c[x.key]) {
+                  <button type="button" [class]="'seg ' + x.key" [class.on]="open() === 'pos:' + row.scope + ':' + x.key"
+                          [style.width.%]="100 * row.c[x.key] / row.c.total" [title]="x.label + ': ' + row.c[x.key]"
+                          [attr.aria-label]="row.label + ', ' + x.label + ': ' + row.c[x.key] + ' votações'"
+                          (click)="toggle('pos:' + row.scope + ':' + x.key)"></button>
+                }
+              }
+            </span>
+          </div>
+          <div class="pos-btns">
+            @for (x of positions; track x.key) {
+              @if (row.c[x.key]) {
+                <button type="button" class="row-btn chip-btn" [class.on]="open() === 'pos:' + row.scope + ':' + x.key" (click)="toggle('pos:' + row.scope + ':' + x.key)">
+                  <i [class]="'pos ' + (x.key === 'other' ? 'X' : x.key)"></i>{{ x.label }} <b>{{ row.c[x.key] }}</b>
+                </button>
+              }
+            }
+          </div>
+          @for (x of positions; track x.key) {
+            @if (open() === 'pos:' + row.scope + ':' + x.key) {
+              <vp-vote-list [votes]="votesAt(row.scope, x.key)" [title]="p.code + ' · ' + x.label + ' · ' + row.label" [src]="f.src.profile" [parties]="voteParties()" [highlight]="p.code" />
+            }
+          }
+        }
+        <div class="legend" aria-hidden="true">
+          <span>Clica numa cor para ver as votações.</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="ally-title">
+      <div class="section-head">
+        <h2 id="ally-title">Com quem vota</h2>
+      </div>
+      @if (closest(); as c) {
+        <p class="answer">
+          Mais vezes no mesmo sentido: <b>{{ c.near.join(', ') }}</b> ({{ c.nearPct }}%).
+          Menos vezes: <b>{{ c.far.join(', ') }}</b> ({{ c.farPct }}%).
+          <vp-src [items]="closestItems(f, p.code, a)" [title]="'Com quem vota ' + p.code" />
+        </p>
+      }
+      <p class="lede">
+        Percentagem de <vp-term t="Votação na Generalidade">votações na generalidade</vp-term> não marcadas como unânimes no ficheiro oficial
+        em que {{ p.code }} e cada um dos outros partidos votaram no mesmo sentido. Cada percentagem tem ao lado o número de votações que contam para esse par.
+        {{ f.contested }} votações no total <vp-src [items]="contestedItems(f)" title="Votações comparadas" />
+      </p>
+      <div class="allies" role="table" [attr.aria-label]="'Votações do ' + p.code + ' no mesmo sentido de cada grupo'">
+        <div class="ally head" role="row">
+          <span role="columnheader">Partido</span>
+          <span role="columnheader">Todas</span>
+          <span role="columnheader" class="split">Iniciativas do Governo</span>
+          <span role="columnheader" class="split">Restantes</span>
+          <span></span>
+        </div>
+        @for (al of a.allies; track al.party) {
+          <div class="ally" role="row">
+            <span role="cell">
+              @if (slugOf(al.party); as s) { <a class="party" [routerLink]="['/partido', s]">{{ al.party }}</a> }
+              @else { <span class="party">{{ al.party }}</span> }
+            </span>
+            @if (slugOf(al.party); as s) {
+              <a role="cell" class="all" [routerLink]="['/partido', s]" [attr.aria-label]="'Ver o partido ' + al.party">
+                <span class="track"><span [style.width.%]="al.all.percentage || 0"></span></span>
+                <b>{{ al.all.percentage === null ? '—' : al.all.percentage + '%' }}</b> <small>de {{ al.all.compared }}</small>
+              </a>
+            } @else {
+              <span role="cell" class="all">
+                <span class="track"><span [style.width.%]="al.all.percentage || 0"></span></span>
+                <b>{{ al.all.percentage === null ? '—' : al.all.percentage + '%' }}</b> <small>de {{ al.all.compared }}</small>
+              </span>
+            }
+            <span role="cell" class="split">{{ al.gov.percentage === null ? '—' : al.gov.percentage + '%' }} <small>de {{ al.gov.compared }}</small></span>
+            <span role="cell" class="split">{{ al.other.percentage === null ? '—' : al.other.percentage + '%' }} <small>de {{ al.other.compared }}</small></span>
+            <vp-src [items]="allyItems(f, p.code, al)" [title]="p.code + ' e ' + al.party" />
+          </div>
+        }
+      </div>
+      <p class="hint">Ausente, em mais de uma coluna ou fora da linha oficial não conta. Iniciativas do Governo = iniciativas com autor "Governo" no ficheiro oficial. Com a mesma percentagem, a ordem é a do ficheiro oficial.</p>
+    </section>
+  }
+  }
+  }
+
+  @if (p.inParliament) {
+    <section aria-labelledby="dep-title">
+      <div class="section-head">
+        <h2 id="dep-title"><vp-term t="Deputado">Deputados</vp-term> por <vp-term t="Círculo Eleitoral">círculo eleitoral</vp-term></h2>
+        @if (p.deputiesSrc) {
+          <vp-src [src]="p.deputiesSrc" [label]="'Deputados do ' + p.code" [value]="p.deputies.length + ' deputados'" [verifyUrl]="deputiesListUrl" />
+        }
+      </div>
+      <div class="districts">
+        @for (d of districts(); track d.name) {
+          <div class="district">
+            <h3>{{ d.name }} <span>{{ d.deputies.length }}</span></h3>
+            <ul>
+              @for (dep of d.deputies; track dep.id) {
+                <li><a class="dep" [routerLink]="['/deputado', dep.id]">{{ dep.name }}@if (dep.status !== 'Efetivo') { <small>{{ dep.status }}</small> }</a></li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  } @else {
+    <p class="note">
+      A sigla {{ p.code }} não consta da lista de grupos parlamentares do Parlamento na legislatura {{ legislature() }}
+      <vp-src [src]="p.seats.src" [label]="p.code + ' na lista do Parlamento'" value="Não consta" [verifyUrl]="groupsUrl" />.
+      Inscrito no registo de partidos do <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.
+    </p>
+  }
+
+  <aside class="next">
+    <h2>A seguir nesta página</h2>
+    <p>Presenças · Orçamento · perguntas ao Governo.</p>
+  </aside>
+} @else if (loaded()) {
+  <p class="note">Partido não encontrado. <a routerLink="/">Ver todos</a></p>
+} @else {
+  <p class="note">A carregar…</p>
+}

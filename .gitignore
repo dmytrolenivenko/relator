@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+*.user
+# Node / Angular
+node_modules/
+dist/
+.angular/
+out-tsc/
+# Editors
+.vs/
+.idea/
+.vscode/
+# Local
+*.log
+# Raw official files (downloaded by tools/, never committed)
+web/public/data/raw/
+# Staging of tools/run.mjs (a run in progress, or a failed one kept to inspect)
+.data-next/
+.data-prev/
+# Secrets (R2 keys etc.) live only in environment variables, never in the repo
+.env
+.env.*

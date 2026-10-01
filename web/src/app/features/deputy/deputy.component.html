@@ -1,0 +1,160 @@
+<a class="back" routerLink="/deputados">← Todos os deputados</a>
+
+@if (deputy(); as d) {
+  <header class="head">
+    <div class="title">
+      <span class="code">
+        @if (party(); as p) { <a [routerLink]="['/partido', p.slug]">{{ p.name.value }}</a> } @else { {{ d.party.value }} }
+        <vp-src [src]="d.party.src" [label]="'Grupo parlamentar de ' + d.name.value" [value]="d.party.value" [verifyUrl]="bioUrl()" />
+      </span>
+      <h1>{{ d.name.value }} <vp-src [src]="d.name.src" label="Nome parlamentar" [value]="d.name.value" [verifyUrl]="bioUrl()" /></h1>
+      <p class="official"><a [href]="bioUrl()" target="_blank" rel="noopener">Biografia na página oficial do Parlamento ↗</a></p>
+    </div>
+  </header>
+
+  <dl class="facts">
+    <div>
+      <dt><vp-term t="Círculo Eleitoral">Círculo eleitoral</vp-term></dt>
+      <dd>{{ d.district.value }} <vp-src [src]="d.district.src" label="Círculo eleitoral" [value]="d.district.value" [verifyUrl]="bioUrl()" /></dd>
+    </div>
+    <div>
+      <dt>Situação</dt>
+      <dd>{{ d.status.value }} <vp-src [src]="d.status.src" label="Situação" [value]="d.status.value" [verifyUrl]="bioUrl()" /></dd>
+    </div>
+    @if (d.bio; as b) {
+      <div>
+        <dt>Nome completo</dt>
+        <dd>{{ b.fullName.value }} <vp-src [src]="b.fullName.src" label="Nome completo" [value]="b.fullName.value" [verifyUrl]="bioUrl()" /></dd>
+      </div>
+      <div>
+        <dt>Data de nascimento</dt>
+        <dd>
+          @if (b.birthDate; as f) { {{ f.value }} <vp-src [src]="f.src" label="Data de nascimento" [value]="f.value" [verifyUrl]="bioUrl()" /> }
+          @else { <span class="none">A fonte não indica</span> }
+        </dd>
+      </div>
+      <div>
+        <dt>Sexo</dt>
+        <dd>
+          @if (b.sex; as f) { {{ f.value }} <vp-src [src]="f.src" label="Sexo" [value]="f.value" /> }
+          @else { <span class="none">A fonte não indica</span> }
+        </dd>
+      </div>
+      <div>
+        <dt>Profissão</dt>
+        <dd>
+          @if (b.profession; as f) { {{ f.value }} <vp-src [src]="f.src" label="Profissão" [value]="f.value" [verifyUrl]="bioUrl()" /> }
+          @else { <span class="none">A fonte não indica</span> }
+        </dd>
+      </div>
+    }
+  </dl>
+
+  @if (activity(); as a) {
+    <section aria-labelledby="act-title">
+      <div class="section-head">
+        <h2 id="act-title">O que faz no Parlamento</h2>
+      </div>
+      @if (tiles().length) {
+        <p class="answer">
+          Na <vp-term t="Legislatura">legislatura</vp-term> {{ a.legislature }}:
+          <b>{{ tileCount('initiatives') }}</b> {{ tileCount('initiatives') === 1 ? 'iniciativa assinada' : 'iniciativas assinadas' }},
+          <b>{{ tileCount('speeches') }}</b> {{ tileCount('speeches') === 1 ? 'intervenção' : 'intervenções' }} em <vp-term t="Plenário da Assembleia da República">plenário</vp-term>,
+          <b>{{ tileCount('questions') }}</b>&ngsp;<vp-term t="Perguntas">perguntas</vp-term> e <vp-term t="Requerimentos ao Governo">requerimentos</vp-term>@if (tileDetail('questions'); as qd) { ({{ qd }})},
+          <b>{{ tileCount('dissent') }}</b> {{ tileCount('dissent') === 1 ? 'votação' : 'votações' }} em que votou de forma diferente do seu <vp-term t="Grupo Parlamentar">grupo</vp-term>.
+          <vp-src [items]="tileItems()" [title]="'Atividade de ' + a.name" />
+        </p>
+
+        <div class="tiles">
+          @for (t of tiles(); track t.key) {
+            <button type="button" class="tile" [class.on]="open() === t.key" [disabled]="!t.count"
+                    [attr.aria-expanded]="open() === t.key" (click)="toggle(t.key)">
+              <span class="tl">{{ t.label }}</span>
+              <span class="tn">{{ t.count }}</span>
+              @if (t.detail) { <span class="td">{{ t.detail }}</span> }
+              @if (t.count) { <span class="go">{{ open() === t.key ? 'Fechar lista' : 'Ver lista' }} <span class="caret" aria-hidden="true">›</span></span> }
+            </button>
+          }
+        </div>
+
+        @if (openTile(); as t) {
+          <div class="card">
+            <div class="card-head"><h3>{{ t.label }}</h3></div>
+            <vp-activity-list [rows]="openRows()" [title]="t.label + ' · ' + a.name" [src]="t.src" [one]="t.one" [many]="t.many"
+                              [parties]="voteParties()" [highlight]="deputy()?.party?.value" />
+          </div>
+        } @else {
+          <p class="hint">Clica num número para ver a lista.</p>
+        }
+      } @else {
+        <p class="note">A carregar…</p>
+      }
+    </section>
+  } @else if (activity() === null) {
+    <p class="note">O ficheiro Atividade dos Deputados não tem entrada para este deputado.</p>
+  }
+
+  @if (d.bio; as b) {
+    @for (s of textSections(); track s.key) {
+      @if (s.fact; as f) {
+        <section>
+          <div class="section-head">
+            <h2>{{ s.title }}</h2>
+            <vp-src [src]="f.src" [label]="s.title" [value]="joined(f.value)" [verifyUrl]="bioUrl()" />
+          </div>
+          <ul class="texts">
+            @for (t of f.value; track $index) { <li>{{ t }}</li> }
+          </ul>
+        </section>
+      }
+    }
+
+    @for (s of organSections(); track s.key) {
+      @if (s.fact; as f) {
+        <section>
+          <div class="section-head">
+            <h2>{{ s.title }}</h2>
+            <vp-src [src]="f.src" [label]="s.title" [value]="organsText(f.value)" [verifyUrl]="bioUrl()" />
+          </div>
+          <ul class="texts">
+            @for (o of f.value; track $index) {
+              <li>{{ o.name }}
+                @if (o.membership) { <small>{{ o.membership }}</small> }
+                @for (r of o.roles; track $index) { <small>{{ r }}</small> }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+
+    @if (b.legislatures; as f) {
+      <section>
+        <div class="section-head">
+          <h2><vp-term t="Legislatura">Legislaturas</vp-term></h2>
+          <vp-src [src]="f.src" label="Legislaturas" [value]="legislaturesText(f)" [verifyUrl]="bioUrl()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Legislatura</th><th>Círculo</th><th>Grupo parlamentar</th><th>Partido</th><th>Nota</th></tr></thead>
+            <tbody>
+              @for (l of f.value; track $index) {
+                <tr><td>{{ l.legislature }}</td><td>{{ l.district ?? '' }}</td><td>{{ l.group ?? '' }}</td><td>{{ l.party ?? '' }}</td><td>{{ l.note ?? '' }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    }
+
+    @if (notGiven().length) {
+      <p class="note">A fonte não indica: {{ notGiven().join(', ') }}.</p>
+    }
+  } @else {
+    <p class="note">O Registo Biográfico não tem entrada para este deputado. <a [href]="bioUrl()" target="_blank" rel="noopener">Ver a página oficial ↗</a></p>
+  }
+} @else if (loaded()) {
+  <p class="note">Deputado não encontrado entre os deputados em funções. <a routerLink="/deputados">Ver todos</a></p>
+} @else {
+  <p class="note">A carregar…</p>
+}

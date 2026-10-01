@@ -1,0 +1,2976 @@
+{
+  "generatedAt": "2026-10-01T11:35:38.511Z",
+  "legislature": "XVII",
+  "totalSeats": 229,
+  "noCurrentStatus": {
+    "deputies": [
+      {
+        "id": "6706",
+        "name": "Miguel Matos",
+        "district": "Lisboa",
+        "party": "PS",
+        "lastStatus": "Suspenso(Eleito)",
+        "lastEnd": "2026-09-29"
+      },
+      {
+        "id": "6893",
+        "name": "Maria Begonha",
+        "district": "Lisboa",
+        "party": "PS",
+        "lastStatus": "Efetivo Temporário",
+        "lastEnd": "2026-09-29"
+      }
+    ],
+    "src": {
+      "source": "ar-base:359fa81f2dd4",
+      "field": "Deputados[].DepSituacao",
+      "rule": "Deputados em que todas as situações registadas (DepSituacao) têm data de fim: o ficheiro não indica a situação actual. Não são contados nos lugares. Mostra-se a última situação registada e a sua data de fim, sem alterações."
+    }
+  },
+  "sources": [
+    {
+      "id": "tc-registo:a7720eaffc9e",
+      "name": "Tribunal Constitucional · Lista de Partidos",
+      "page": "https://www.tribunalconstitucional.pt/tc/partidos.html",
+      "url": "https://www.tribunalconstitucional.pt/tc/partidos.html",
+      "licence": "A página oficial não indica licença",
+      "fileName": "tc-partidos.html",
+      "copy": "data/raw/a7720eaffc9e-tc-partidos.html",
+      "bytes": 61822,
+      "sha256": "a7720eaffc9eb628c69f0174196c7438340c39eb1417ccf01abe83d64d9720a3",
+      "fetchedAt": "2026-10-01T11:35:25.352Z"
+    },
+    {
+      "id": "ar-base:359fa81f2dd4",
+      "name": "Assembleia da República · Informação Base",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=JdkORS1Vu5u0cBSCi9mXUyecO3gv2yVOHYFFrffDX%2bphJxtkN3alg%2brytTn0r8BHd%2bfJxdVleJJI769i%2f%2byVa2eLvPKbssglg8tSv8m4D%2bJ%2f43MlpM%2bcKcr8yZ%2bxGNKvOHiNjLnBXhrMflQ6Mp52RVDC56Dss99ybcA8b07Tq115V7dVBDXCJLR6AbVhNpKp%2b%2fOIlYPhlpXUq7A6DjBVjRe7IglUmEWJP%2fYpj1KbiJNRS5N%2b%2bS95yLdgtxi7J4sqU2B8zpFvpJ0RRRDIxO0uKPYAZiYb%2bt48rQHaEhPMoNggOUNKnOyk85f1q%2bLroC28ee36KZB%2b5gl8WAO%2fVCWGHP83aM9kpOKg%2fxCUZ%2fHdIcuiH%2b8zqS4dxZLvnY74At7nUEh%2bRipL8WrVZr1XFDB9mw%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "InformacaoBaseXVII_json.txt",
+      "copy": "data/raw/359fa81f2dd4-InformacaoBaseXVII_json.txt",
+      "bytes": 565408,
+      "sha256": "359fa81f2dd4887f43d35153738ca7b5e80662875a842f2dd152bd47f17e8679",
+      "fetchedAt": "2026-10-01T11:35:30.357Z"
+    },
+    {
+      "id": "ar-orgaos:87377bc971e7",
+      "name": "Assembleia da República · Composição de Órgãos",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=4CCrZQ08q8FHmQYGZLdriSFX4OdiuqGgYQ17dK1oBxXBtyBYOQx57fmPtWcCv%2bQ2zJqIP4g7DL8oBIBz2Vb2fn0xUY70zxQH3myuyUJaNZBJu1X4CMXO1Vl7Hc86sahukNlWdjx%2fQNoJ45ErzFYG5CMaGl9PMCRHe9qOV7gxua0HzzjFZhc4ugirnNH%2fgcFalOhYRzRUbHNYowJgBJi6PLFXLGNrCc8%2bA5WEwaA1WNQxT2LOfWiRUUIuFv6cLZPQNsy1vbYPKQc4rVaTyzT9mcYQsjFlEinegU%2fPVKZ9OHjUQ9brNbgLq4ReEwEhbuPCUrupgSClfyy10Pn6zokE%2bkkl1elvQVuBGglnsihCbtUm6rdq0h5qI%2bEBN6xFuCybsq0ZIYLeETfjCr0L1xlgdw%3d%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "OrgaoComposicaoXVII_json.txt",
+      "copy": "data/raw/87377bc971e7-OrgaoComposicaoXVII_json.txt",
+      "bytes": 4946407,
+      "sha256": "87377bc971e731623f5b4087fff66fc6066bdd38ec81cae3f8d4f0e642149d34",
+      "fetchedAt": "2026-10-01T11:35:36.653Z"
+    }
+  ],
+  "parties": [
+    {
+      "code": "PSD",
+      "slug": "psd",
+      "inParliament": true,
+      "name": {
+        "value": "Partido Social Democrata",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "PPD/PSD",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "Partido Social Democrata",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "1975-01-17",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"17-01-1975\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/psd.gif",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/psd.gif",
+        "sha256": "7136dba19ab248827b2c353aa1a94868656fb65297355bb0112bcf1ae26de30b",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 89,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PSD. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": "Hugo Soares",
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Membro activo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
+        }
+      },
+      "leaderId": "4300",
+      "deputies": [
+        {
+          "id": "7351",
+          "name": "Francisco Pimentel",
+          "district": "Açores",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9020",
+          "name": "Nuna Menezes",
+          "district": "Açores",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6537",
+          "name": "Paulo Moniz",
+          "district": "Açores",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7489",
+          "name": "Adriana Rodrigues",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8152",
+          "name": "Almiro Moreira",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8788",
+          "name": "Carolina Marques",
+          "district": "Aveiro",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "9060",
+          "name": "Firmino Ferreira",
+          "district": "Aveiro",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "5490",
+          "name": "Helga Correia",
+          "district": "Aveiro",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "3918",
+          "name": "Paula Cardoso",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2641",
+          "name": "Paulo Cavaleiro",
+          "district": "Aveiro",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "8525",
+          "name": "Gonçalo Valente",
+          "district": "Beja",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7325",
+          "name": "Carlos Cação",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2114",
+          "name": "Emídio Guerreiro",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4300",
+          "name": "Hugo Soares",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8425",
+          "name": "Joaquim Barbosa",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9110",
+          "name": "Leandro Ferreira Luís",
+          "district": "Braga",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "9108",
+          "name": "Ricardo Barroso",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9107",
+          "name": "Sofia Machado Fernandes",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9109",
+          "name": "Sónia Margarida Fernandes",
+          "district": "Braga",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "8546",
+          "name": "Hernâni Dias",
+          "district": "Bragança",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8689",
+          "name": "Nuno Jorge Gonçalves",
+          "district": "Bragança",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5595",
+          "name": "Leonor Cipriano",
+          "district": "Castelo Branco",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "8921",
+          "name": "Ricardo Aires",
+          "district": "Castelo Branco",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4330",
+          "name": "Ana Oliveira",
+          "district": "Coimbra",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9149",
+          "name": "Joana Seabra",
+          "district": "Coimbra",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "8650",
+          "name": "Martim Syder",
+          "district": "Coimbra",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "4328",
+          "name": "Maurício Marques",
+          "district": "Coimbra",
+          "status": "Efetivo"
+        },
+        {
+          "id": "1458",
+          "name": "Carlos Alberto Gonçalves",
+          "district": "Europa",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "7359",
+          "name": "Francisco Figueira",
+          "district": "Évora",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9184",
+          "name": "Bárbara do Amaral Correia",
+          "district": "Faro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2297",
+          "name": "Cristóvão Norte",
+          "district": "Faro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2071",
+          "name": "Miguel Santos",
+          "district": "Faro",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "77",
+          "name": "José Cesário",
+          "district": "Fora da Europa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8863",
+          "name": "Dulcineia Catarina Moura",
+          "district": "Guarda",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7928",
+          "name": "Célia Freire",
+          "district": "Leiria",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "6857",
+          "name": "Hugo Patrício Oliveira",
+          "district": "Leiria",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7317",
+          "name": "João Antunes dos Santos",
+          "district": "Leiria",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7039",
+          "name": "Liliana Sousa",
+          "district": "Leiria",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "8916",
+          "name": "Ricardo Carvalho",
+          "district": "Leiria",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7240",
+          "name": "Alexandre Poço",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "1132",
+          "name": "António Rodrigues",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2304",
+          "name": "Bruno Ventura",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8476",
+          "name": "Eva Brás Pinho",
+          "district": "Lisboa",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "321",
+          "name": "Francisco José Martins",
+          "district": "Lisboa",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "8526",
+          "name": "Gonçalo Lage",
+          "district": "Lisboa",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "7408",
+          "name": "João Pedro Louro",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7667",
+          "name": "Liliana Fidalgo",
+          "district": "Lisboa",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "4484",
+          "name": "Marco Claudino",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4090",
+          "name": "Margarida Saavedra",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9357",
+          "name": "Paulo Lopes Marcelo",
+          "district": "Lisboa",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "9358",
+          "name": "Pedro Soares Pimenta",
+          "district": "Lisboa",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "2106",
+          "name": "Regina Bastos",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5749",
+          "name": "Sandra Pereira",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6178",
+          "name": "Paulo Neves",
+          "district": "Madeira",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8879",
+          "name": "Pedro Coelho",
+          "district": "Madeira",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4221",
+          "name": "Vânia Jesus",
+          "district": "Madeira",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5993",
+          "name": "Alberto Fonseca",
+          "district": "Porto",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "6937",
+          "name": "Alberto Machado",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8179",
+          "name": "Ana Gabriela Cabilhas",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9506",
+          "name": "Ana Isabel Ferreira",
+          "district": "Porto",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "4396",
+          "name": "Andreia Neto",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4147",
+          "name": "Carla Barros",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2397",
+          "name": "Francisco Covelinhas Lopes",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7796",
+          "name": "Francisco Sousa Vieira",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5984",
+          "name": "Germana Rocha",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "1478",
+          "name": "Gonçalo Dinis Capitão",
+          "district": "Porto",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "7274",
+          "name": "Hugo Carneiro",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8374",
+          "name": "Miguel Guimarães",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8698",
+          "name": "Olga Freire",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9505",
+          "name": "Rui Rocha Pereira",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7388",
+          "name": "Inês Barroso",
+          "district": "Santarém",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "6544",
+          "name": "Isaura Morais",
+          "district": "Santarém",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7586",
+          "name": "Ricardo Carlos",
+          "district": "Santarém",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "7205",
+          "name": "Ricardo Oliveira",
+          "district": "Santarém",
+          "status": "Efetivo"
+        },
+        {
+          "id": "1713",
+          "name": "Bruno Vitorino",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7504",
+          "name": "Paulo Edson Cunha",
+          "district": "Setúbal",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "1992",
+          "name": "Pedro Roque",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6081",
+          "name": "Sonia dos Reis",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "1897",
+          "name": "Teresa Morais",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7406",
+          "name": "José Lago Gonçalves",
+          "district": "Viana do Castelo",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "2061",
+          "name": "José Pedro Aguiar-Branco",
+          "district": "Viana do Castelo",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9617",
+          "name": "Manuela Carvalho",
+          "district": "Viana do Castelo",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8157",
+          "name": "Amílcar Almeida",
+          "district": "Vila Real",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9629",
+          "name": "Ana Silveira",
+          "district": "Vila Real",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "9628",
+          "name": "Fernando Queiroga",
+          "district": "Vila Real",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9650",
+          "name": "Bruno Faria",
+          "district": "Viseu",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "8783",
+          "name": "Carlos Silva Santiago",
+          "district": "Viseu",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8558",
+          "name": "Isabel Fernandes",
+          "district": "Viseu",
+          "status": "Efetivo Temporário"
+        },
+        {
+          "id": "1738",
+          "name": "Pedro Alves",
+          "district": "Viseu",
+          "status": "Efetivo"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "CH",
+      "slug": "ch",
+      "inParliament": true,
+      "name": {
+        "value": "Chega",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "CH",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "CHEGA",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "2019-04-09",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"09-04-2019\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/ch.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/chega.png",
+        "sha256": "227a2b010c5fd893a42062cdfcf9058609a2a435ba2888171f5116486cd262cd",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 60,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é CH. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": "Pedro Pinto",
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Membro activo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
+        }
+      },
+      "leaderId": "7336",
+      "deputies": [
+        {
+          "id": "8196",
+          "name": "Ana Martins",
+          "district": "Açores",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "8269",
+          "name": "Armando Grave",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8613",
+          "name": "Maria José Aguiar",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7345",
+          "name": "Pedro dos Santos Frazão",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8898",
+          "name": "Pedro Tavares",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8255",
+          "name": "António Carneiro",
+          "district": "Beja",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "7948",
+          "name": "Carlos Barbosa",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7332",
+          "name": "Filipe Melo",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9073",
+          "name": "Lina Pinheiro",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7363",
+          "name": "Rodrigo Alves Taxa",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7369",
+          "name": "Vanessa Barata",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8591",
+          "name": "João Ribeiro",
+          "district": "Castelo Branco",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8465",
+          "name": "Eliseu Neves",
+          "district": "Coimbra",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8730",
+          "name": "Paulo Seco",
+          "district": "Coimbra",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8359",
+          "name": "José Dias Fernandes",
+          "district": "Europa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7330",
+          "name": "Jorge Galveias",
+          "district": "Évora",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7358",
+          "name": "João Paulo Graça",
+          "district": "Faro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7336",
+          "name": "Pedro Pinto",
+          "district": "Faro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7883",
+          "name": "Ricardo Moreira",
+          "district": "Faro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7373",
+          "name": "Sandra Ribeiro",
+          "district": "Faro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7347",
+          "name": "Manuel Magno",
+          "district": "Fora da Europa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8778",
+          "name": "Nuno Simões de Melo",
+          "district": "Guarda",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7890",
+          "name": "Cristina Vieira Henriques",
+          "district": "Leiria",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7353",
+          "name": "Luís Paulo Fernandes",
+          "district": "Leiria",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8946",
+          "name": "Rui Fernandes",
+          "district": "Leiria",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "6535",
+          "name": "André Ventura",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7338",
+          "name": "Bruno Nunes",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8017",
+          "name": "Felicidade Vital",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7723",
+          "name": "José Barreira Soares",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8418",
+          "name": "Madalena Cordeiro",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7385",
+          "name": "Marta Martins da Silva",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7971",
+          "name": "Patrícia Almeida",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7391",
+          "name": "Pedro Pessanha",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8918",
+          "name": "Ricardo Dias Pinto",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8951",
+          "name": "Rui Cardoso",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7342",
+          "name": "Rui Paulo Sousa",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4223",
+          "name": "Francisco Gomes",
+          "district": "Madeira",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7589",
+          "name": "João Lopes Aleixo",
+          "district": "Portalegre",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6547",
+          "name": "Cristina Rodrigues",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6858",
+          "name": "Diogo Pacheco de Amorim",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8551",
+          "name": "Idalina Durães",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8353",
+          "name": "José Carvalho",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7965",
+          "name": "Marcus Santos",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9409",
+          "name": "Patrícia Nascimento",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9007",
+          "name": "Raul Melo",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7344",
+          "name": "Rui Afonso",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8091",
+          "name": "Sónia Monteiro",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7387",
+          "name": "Catarina Salgueiro",
+          "district": "Santarém",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7396",
+          "name": "José Dotti",
+          "district": "Santarém",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7346",
+          "name": "Pedro Correia",
+          "district": "Santarém",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8812",
+          "name": "Cláudia Estêvão",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8832",
+          "name": "Daniel Teixeira",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8693",
+          "name": "Nuno Gabriel",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7355",
+          "name": "Patrícia Carvalho",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9543",
+          "name": "Ricardo Lopes Reis",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7390",
+          "name": "Rita Matias",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2576",
+          "name": "Eduardo Teixeira",
+          "district": "Viana do Castelo",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4365",
+          "name": "Manuela Tender",
+          "district": "Vila Real",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8736",
+          "name": "Bernardo Pessanha",
+          "district": "Viseu",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8596",
+          "name": "João Tilly",
+          "district": "Viseu",
+          "status": "Efetivo"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "PS",
+      "slug": "ps",
+      "inParliament": true,
+      "name": {
+        "value": "Partido Socialista",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "PS",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "Partido Socialista",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "1975-02-01",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"01-02-1975\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/ps.gif",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/ps.gif",
+        "sha256": "9f981a106d97e2a02d304d70e2ae786459965f0b0874f14d28b402f2e7d8926f",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 57,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PS. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": "Eurico Brilhante Dias",
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Membro activo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
+        }
+      },
+      "leaderId": "5600",
+      "deputies": [
+        {
+          "id": "7341",
+          "name": "Francisco César",
+          "district": "Açores",
+          "status": "Efetivo"
+        },
+        {
+          "id": "1554",
+          "name": "Filipe Neto Brandão",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5509",
+          "name": "Hugo Oliveira",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2051",
+          "name": "Pedro Nuno Santos",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6962",
+          "name": "Susana Correia",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "416",
+          "name": "Pedro do Carmo",
+          "district": "Beja",
+          "status": "Efetivo"
+        },
+        {
+          "id": "3939",
+          "name": "Hernâni Loureiro",
+          "district": "Braga",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "7494",
+          "name": "Irene Costa",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2105",
+          "name": "José Luís Carneiro",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9097",
+          "name": "Paulo Lopes Silva",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8962",
+          "name": "Sandra Lopes",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4551",
+          "name": "Júlia Rodrigues",
+          "district": "Bragança",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6878",
+          "name": "Nuno Fazenda",
+          "district": "Castelo Branco",
+          "status": "Efetivo"
+        },
+        {
+          "id": "1893",
+          "name": "Pedro Coimbra",
+          "district": "Coimbra",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4453",
+          "name": "Pedro Delgado Alves",
+          "district": "Coimbra",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5610",
+          "name": "Rosa Isabel Cruz",
+          "district": "Coimbra",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8396",
+          "name": "Luís Dias",
+          "district": "Évora",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5677",
+          "name": "Luís Graça",
+          "district": "Faro",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "9174",
+          "name": "Vítor Guerreiro",
+          "district": "Faro",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "9194",
+          "name": "Aida Carvalho",
+          "district": "Guarda",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8165",
+          "name": "Catarina Louro",
+          "district": "Leiria",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5600",
+          "name": "Eurico Brilhante Dias",
+          "district": "Leiria",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7913",
+          "name": "Ana Bernardo",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8230",
+          "name": "André Rijo",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5852",
+          "name": "Davide Amado",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "162",
+          "name": "Edite Estrela",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9332",
+          "name": "Eva Cruzeiro",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9331",
+          "name": "Frederico Francisco",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4452",
+          "name": "Isabel Alves Moreira",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6934",
+          "name": "Mariana Vieira da Silva",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "5841",
+          "name": "Miguel Cabrita",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8888",
+          "name": "Pedro Vaz",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7731",
+          "name": "Ricardo Lima",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9389",
+          "name": "Emanuel Câmara",
+          "district": "Madeira",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4126",
+          "name": "Luís Moreira Testa",
+          "district": "Portalegre",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9483",
+          "name": "Dália Miranda",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7460",
+          "name": "Eduardo Pinheiro",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9484",
+          "name": "Humberto Brito",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2885",
+          "name": "Joana Lima",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4405",
+          "name": "João Torres",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6731",
+          "name": "José Carlos Barbosa",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6371",
+          "name": "Patrícia Faro",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "469",
+          "name": "Porfírio Silva",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6710",
+          "name": "Sofia Andrade",
+          "district": "Porto",
+          "status": "Efetivo Definitivo"
+        },
+        {
+          "id": "8982",
+          "name": "Sofia Pereira",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2445",
+          "name": "Tiago Barbosa Ribeiro",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6013",
+          "name": "Hugo Costa",
+          "district": "Santarém",
+          "status": "Efetivo"
+        },
+        {
+          "id": "2209",
+          "name": "Marcos Perestrello",
+          "district": "Santarém",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6050",
+          "name": "André Pinotes Batista",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7888",
+          "name": "António Mendonça Mendes",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6187",
+          "name": "Carlos Pereira",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4186",
+          "name": "Eurídice Pereira",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9577",
+          "name": "Margarida Afonso",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6870",
+          "name": "Marina Gonçalves",
+          "district": "Viana do Castelo",
+          "status": "Efetivo"
+        },
+        {
+          "id": "1517",
+          "name": "Rui Jorge Santos",
+          "district": "Vila Real",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9641",
+          "name": "Armando Mourisco",
+          "district": "Viseu",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4209",
+          "name": "Elza Pais",
+          "district": "Viseu",
+          "status": "Efetivo"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "IL",
+      "slug": "il",
+      "inParliament": true,
+      "name": {
+        "value": "Iniciativa Liberal",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "IL",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "Iniciativa Liberal",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "2017-12-13",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"13-12-2017\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/il.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/il.png",
+        "sha256": "69f791e34e6d63c87a05d97093475d6bfd85a63f7c779d706fc1e37e5e42435e",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 9,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é IL. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": "Mário Amorim Lopes",
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Membro activo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
+        }
+      },
+      "leaderId": "8636",
+      "deputies": [
+        {
+          "id": "8636",
+          "name": "Mário Amorim Lopes",
+          "district": "Aveiro",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7331",
+          "name": "Rui Rocha",
+          "district": "Braga",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8246",
+          "name": "Angélique Da Teresa",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8343",
+          "name": "Jorge Miguel Teixeira",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7973",
+          "name": "Mariana Leitão",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6945",
+          "name": "Rodrigo Saraiva",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7343",
+          "name": "Carlos Guimarães Pinto",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "9428",
+          "name": "Miguel Rangel",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7339",
+          "name": "Joana Cordeiro",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "L",
+      "slug": "l",
+      "inParliament": true,
+      "name": {
+        "value": "Livre",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "L",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "LIVRE",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "2014-03-19",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"19-03-2014\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": {
+        "value": "[ex-Livre (L) e ex- Livre/Tempo de Avançar (L/TDA )]",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "nota junto à data de inscrição",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "logo": {
+        "path": "data/logos/l.jpg",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/livre.jpg",
+        "sha256": "2c51b6d8e2d5c4f0e6a333ff8d399b8e26d21bb7489981a3c7690db26952c3da",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 6,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é L. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": "Isabel Mendes Lopes",
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Membro activo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
+        }
+      },
+      "leaderId": "7356",
+      "deputies": [
+        {
+          "id": "7356",
+          "name": "Isabel Mendes Lopes",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6968",
+          "name": "Patrícia Gonçalves",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "7337",
+          "name": "Rui Tavares",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8491",
+          "name": "Filipa Pinto",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "8869",
+          "name": "Jorge Pinto",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "6932",
+          "name": "Paulo Muacho",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "PCP",
+      "slug": "pcp",
+      "inParliament": true,
+      "name": {
+        "value": "Partido Comunista Português",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "PCP",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "Partido Comunista Português",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "1974-12-26",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"26-12-1974\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/pcp.gif",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/pcp1.gif",
+        "sha256": "779fc561a7b24b4dc25ea1d2fae6b7e1de4787d9ca871b2975d77c3609734266",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 3,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PCP. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": "Paula Santos",
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Membro activo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
+        }
+      },
+      "leaderId": "4197",
+      "deputies": [
+        {
+          "id": "8719",
+          "name": "Paulo Raimundo",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "817",
+          "name": "Alfredo Maia",
+          "district": "Porto",
+          "status": "Efetivo"
+        },
+        {
+          "id": "4197",
+          "name": "Paula Santos",
+          "district": "Setúbal",
+          "status": "Efetivo"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "CDS-PP",
+      "slug": "cds-pp",
+      "inParliament": true,
+      "name": {
+        "value": "Centro Democrático Social - Partido Popular",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "CDS-PP",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "CDS - Partido Popular",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "1975-01-13",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"13-01-1975\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/cds-pp.jpg",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/cds-pp.jpg",
+        "sha256": "d9f352a95d312ea1d655de991301cc868957cd47ccb48d7157099ddf7ba0835e",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 2,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é CDS-PP. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": "Paulo Núncio",
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Membro activo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
+        }
+      },
+      "leaderId": "8723",
+      "deputies": [
+        {
+          "id": "8723",
+          "name": "Paulo Núncio",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        },
+        {
+          "id": "1657",
+          "name": "João Pinho de Almeida",
+          "district": "Porto",
+          "status": "Efetivo Temporário"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "BE",
+      "slug": "be",
+      "inParliament": true,
+      "name": {
+        "value": "Bloco De Esquerda",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "B.E.",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "Bloco de Esquerda",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "1999-03-24",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"24-03-1999\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/be.gif",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/be.gif",
+        "sha256": "be22eff4b6cc75fb467939d6d3e12fa916f6ad255f45fad79cc7621e34424132",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 1,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é BE. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": null,
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Nenhum membro activo com o cargo \"Líder de Grupo Parlamentar\" neste momento."
+        }
+      },
+      "leaderId": null,
+      "deputies": [
+        {
+          "id": "7257",
+          "name": "Andreia Galvão",
+          "district": "Lisboa",
+          "status": "Efetivo Temporário"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "PAN",
+      "slug": "pan",
+      "inParliament": true,
+      "name": {
+        "value": "Pessoas-Animais-Natureza",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "PAN",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "PESSOAS-ANIMAIS-NATUREZA",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "2011-01-13",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"13-01-2011\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": {
+        "value": "[ex-Partido pelos Animais e pela Natureza (PAN)]",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "nota junto à data de inscrição",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "logo": {
+        "path": "data/logos/pan.gif",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/pan.gif",
+        "sha256": "1e5c5974023f5c394e8327e9f39686dc862be891ced57dd85e605d77b9d0153b",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 1,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PAN. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": "Inês de Sousa Real",
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Membro activo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
+        }
+      },
+      "leaderId": "6864",
+      "deputies": [
+        {
+          "id": "6864",
+          "name": "Inês de Sousa Real",
+          "district": "Lisboa",
+          "status": "Efetivo"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "JPP",
+      "slug": "jpp",
+      "inParliament": true,
+      "name": {
+        "value": "Juntos Pelo Povo",
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].nome"
+        }
+      },
+      "registerCode": {
+        "value": "JPP",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "officialName": {
+        "value": "Juntos pelo Povo",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação",
+          "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registeredOn": {
+        "value": "2015-01-27",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"27-01-2015\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/jpp.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/jpp.png",
+        "sha256": "91ed12fa5c1df1d41d932618892f775e93707133562ec7b6a632d5fc88ca59c6",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
+        }
+      },
+      "seats": {
+        "value": 1,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "Deputados[] (DepSituacao, DepGP)",
+          "rule": "Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é JPP. Suplentes e suspensos não contam."
+        }
+      },
+      "leader": {
+        "value": "Filipe Sousa",
+        "src": {
+          "source": "ar-orgaos:87377bc971e7",
+          "field": "ConferenciaLideres.HistoricoComposicao[]",
+          "rule": "Membro activo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
+        }
+      },
+      "leaderId": "9378",
+      "deputies": [
+        {
+          "id": "9378",
+          "name": "Filipe Sousa",
+          "district": "Madeira",
+          "status": "Efetivo"
+        }
+      ],
+      "deputiesSrc": {
+        "source": "ar-base:359fa81f2dd4",
+        "field": "Deputados[]",
+        "rule": "Deputados com situação actual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
+      }
+    },
+    {
+      "code": "PPM",
+      "slug": "ppm",
+      "inParliament": false,
+      "name": {
+        "value": "Partido Popular Monárquico",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "PPM",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Partido Popular Monárquico",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "1975-02-17",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"17-02-1975\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/ppm.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/ppm20110412.png",
+        "sha256": "80f21f5e6fc430648d3a4ff9cae4f48e8f8eac80169f49954cd6f333c20d7eb8",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla PPM não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "PCTP/MRPP",
+      "slug": "pctp-mrpp",
+      "inParliament": false,
+      "name": {
+        "value": "Partido Comunista dos Trabalhadores Portugueses",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "PCTP/MRPP",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Partido Comunista dos Trabalhadores Portugueses",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "1975-02-18",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"18-02-1975\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/pctp-mrpp.gif",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/mrpp1.gif",
+        "sha256": "8289eb89a7f71217e6822bb0a1c91e116f08fb73d4d3ba28784590ac7d928683",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla PCTP/MRPP não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "PEV",
+      "slug": "pev",
+      "inParliament": false,
+      "name": {
+        "value": "Partido Ecologista \"Os Verdes\"",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "PEV",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Partido Ecologista \"Os Verdes\"",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "1982-12-15",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"15-12-1982\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": {
+        "value": "[ex-MEP-PV]",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "nota junto à data de inscrição"
+        }
+      },
+      "logo": {
+        "path": "data/logos/pev.gif",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/verdes.gif",
+        "sha256": "8a3ca5627705c7a66d80dab01b863dd53a213f0f5ecef0114a5b69e66006da73",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla PEV não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "MPT",
+      "slug": "mpt",
+      "inParliament": false,
+      "name": {
+        "value": "Partido da Terra",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "MPT",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Partido da Terra",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "1993-08-12",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"12-08-1993\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/mpt.gif",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/terrareconstruido.gif",
+        "sha256": "f56db18ca579910cff7d7858b79ea41f98da598602228eaa4f0586ec9f8cd68b",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla MPT não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "PTP",
+      "slug": "ptp",
+      "inParliament": false,
+      "name": {
+        "value": "Partido Trabalhista Português",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "PTP",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Partido Trabalhista Português",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2009-07-01",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"01-07-2009\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/ptp.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/ptp.png",
+        "sha256": "ddcc509659a1651d26532e7fc4f8f94820d108af24b3bcdce6a4003e103570f7",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla PTP não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "MAS",
+      "slug": "mas",
+      "inParliament": false,
+      "name": {
+        "value": "Movimento Alternativa Socialista",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "MAS",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Movimento Alternativa Socialista",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2013-07-29",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"29-07-2013\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/mas.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/mas.png",
+        "sha256": "1ecb6e9be60533c7bd5d5f500e1710090527765a48ae5086ae1ac10437039494",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla MAS não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "ADN",
+      "slug": "adn",
+      "inParliament": false,
+      "name": {
+        "value": "ALTERNATIVA DEMOCRÁTICA NACIONAL",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "ADN",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "ALTERNATIVA DEMOCRÁTICA NACIONAL",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2015-02-11",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"11-02-2015\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/adn.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/adn.png",
+        "sha256": "d624dc0f65b2e67cb592fe033899d2941e24a279e8cb0dfd091733aa5b967ada",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla ADN não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "NC",
+      "slug": "nc",
+      "inParliament": false,
+      "name": {
+        "value": "Nós, Cidadãos!",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "NC",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Nós, Cidadãos!",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2015-06-23",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"23-06-2015\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/nc.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/nos.png",
+        "sha256": "7defa58309d3c2aeb77aeab86179a5719091d7485865cae9e2c7264dea819011",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla NC não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "A)T",
+      "slug": "a-t",
+      "inParliament": false,
+      "name": {
+        "value": "(A)TUA",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "A)T",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "(A)TUA",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2015-07-13",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"13-07-2015\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/a-t.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/a_tua.png",
+        "sha256": "55e19c5e0c638524a9f0c1790161ae09140b3f2772879f98a043eeae783d806a",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla A)T não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "R.I.R.",
+      "slug": "r-i-r",
+      "inParliament": false,
+      "name": {
+        "value": "Reagir Incluir Reciclar",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "R.I.R.",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Reagir Incluir Reciclar",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2019-05-30",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"30-05-2019\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/r-i-r.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/rir.png",
+        "sha256": "590982b4a9b47dc83a495592952899bdefbde51ca38f64cea7d49437274099b9",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla R.I.R. não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "VP",
+      "slug": "vp",
+      "inParliament": false,
+      "name": {
+        "value": "Volt Portugal",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "VP",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Volt Portugal",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2020-06-25",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"25-06-2020\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/vp.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/vp.png",
+        "sha256": "10a444ff2777359582278fcfa0ae8707e154b0873af5ec4ea1cbae5f86890951",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla VP não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "ND",
+      "slug": "nd",
+      "inParliament": false,
+      "name": {
+        "value": "NOVA DIREITA",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "ND",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "NOVA DIREITA",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2024-01-09",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"09-01-2024\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/nd.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/nd.png",
+        "sha256": "a666ebbf97eb47a170527e70bbdf7885e4fe32da2f6a235d117f1b1c70748eed",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla ND não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "PLS",
+      "slug": "pls",
+      "inParliament": false,
+      "name": {
+        "value": "Partido Liberal Social",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "PLS",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Partido Liberal Social",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2025-03-11",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"11-03-2025\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/pls.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/pls.png",
+        "sha256": "42d49f7247a0446ab9d3982ebe5fce8b5ffc5c246254b713a150a57e79d6fd5b",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla PLS não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    },
+    {
+      "code": "TU",
+      "slug": "tu",
+      "inParliament": false,
+      "name": {
+        "value": "Trabalhadores Unidos",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registerCode": {
+        "value": "TU",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "sigla"
+        }
+      },
+      "officialName": {
+        "value": "Trabalhadores Unidos",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "denominação"
+        }
+      },
+      "registeredOn": {
+        "value": "2026-07-21",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "data de inscrição",
+          "rule": "No registo: \"21-07-2026\". Guardada como ano-mês-dia."
+        }
+      },
+      "registerNote": null,
+      "logo": {
+        "path": "data/logos/tu.png",
+        "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/tu.png",
+        "sha256": "c8002a9680631f40548a7a89ee143315305f12bf7370b5d85e35d92ff3c59ef7",
+        "src": {
+          "source": "tc-registo:a7720eaffc9e",
+          "field": "símbolo (imagem)",
+          "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
+        }
+      },
+      "seats": {
+        "value": 0,
+        "src": {
+          "source": "ar-base:359fa81f2dd4",
+          "field": "GruposParlamentares[].sigla",
+          "rule": "A sigla TU não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
+        }
+      },
+      "leader": null,
+      "leaderId": null,
+      "deputies": [],
+      "deputiesSrc": null
+    }
+  ]
+}

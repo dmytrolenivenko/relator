@@ -1,0 +1,131 @@
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { catchError, of, switchMap } from 'rxjs';
+import { DeputyActivityService } from '../../core/deputy-activity.service';
+import { Vote } from '../../core/models/vote.models';
+import { VotesService } from '../../core/votes.service';
+import { ActivityListComponent } from './activity-list.component';
+import { ActivityKey, Tile, rows, tiles } from './deputy-activity';
+import { RouterLink } from '@angular/router';
+import { DeputiesService } from '../../core/deputies.service';
+import { TermComponent } from '../../core/glossary/term.component';
+import { Fact } from '../../core/models/party.models';
+import { Organ } from '../../core/models/deputy.models';
+import { PartiesService } from '../../core/parties.service';
+import { BIO_URL } from '../../core/provenance/party-receipts';
+import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+
+/** Text lists of the biography, under the official biography page's own headings. */
+const TEXT_SECTIONS = [
+  { key: 'education', title: 'Habilitações literárias' },
+  { key: 'currentRoles', title: 'Cargos que desempenha' },
+  { key: 'pastRoles', title: 'Cargos exercidos' },
+  { key: 'titles', title: 'Títulos académicos e científicos' },
+  { key: 'decorations', title: 'Condecorações e Louvores' },
+  { key: 'works', title: 'Obras Publicadas' }
+] as const;
+
+const ORGAN_SECTIONS = [
+  { key: 'committees', title: 'Comissões Parlamentares a que pertence' },
+  { key: 'subcommittees', title: 'Subcomissões' },
+  { key: 'workingGroups', title: 'Grupos de trabalho' }
+] as const;
+
+/** One deputy: every field of the official biography, word for word. */
+@Component({
+  selector: 'vp-deputy',
+  standalone: true,
+  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent],
+  templateUrl: './deputy.component.html',
+  styleUrl: './deputy.component.css'
+})
+export class DeputyComponent {
+  /** Route param, bound by withComponentInputBinding. */
+  readonly id = input.required<string>();
+
+  private readonly file = toSignal(inject(DeputiesService).file$);
+  private readonly parties = toSignal(inject(PartiesService).file$);
+
+  readonly loaded = computed(() => this.file() !== undefined);
+  readonly legislature = computed(() => this.file()?.legislature ?? '');
+  readonly deputy = computed(() => this.file()?.deputies.find(d => d.id === this.id()));
+  readonly party = computed(() => { const d = this.deputy(); return d ? this.parties()?.parties.find(p => p.code === d.party.value) : undefined; });
+  readonly bioUrl = computed(() => BIO_URL + this.id());
+
+  private readonly activityService = inject(DeputyActivityService);
+  /** null = this deputy has no activity file; undefined = still loading. */
+  readonly activity = toSignal(toObservable(this.id).pipe(
+    switchMap(id => this.activityService.get(id).pipe(catchError(() => of(null))))
+  ));
+  readonly shared = toSignal(this.activityService.shared$);
+  private readonly votesFile = toSignal(inject(VotesService).file$);
+
+  private readonly votesByIni = computed(() => {
+    const map = new Map<string, Vote>();
+    for (const v of this.votesFile()?.votes ?? []) {
+      const prev = map.get(v.iniId);
+      if (!prev || (v.dates.generalidade ?? '') > (prev.dates.generalidade ?? '')) map.set(v.iniId, v);
+    }
+    return map;
+  });
+  readonly voteParties = computed(() => this.votesFile()?.parties ?? []);
+
+  readonly tiles = computed((): Tile[] => {
+    const a = this.activity(), s = this.shared();
+    return a && s ? tiles(a, s) : [];
+  });
+
+  readonly open = signal<ActivityKey | null>(null);
+  readonly openTile = computed(() => this.tiles().find(t => t.key === this.open()) ?? null);
+  readonly openRows = computed(() => {
+    const key = this.open(), a = this.activity(), s = this.shared();
+    return key && a && s ? rows(key, a, s, this.votesByIni()) : [];
+  });
+
+  toggle(key: ActivityKey): void {
+    this.open.set(this.open() === key ? null : key);
+  }
+
+  /** Every tile value, for the receipt of the answer line. */
+  tileItems() {
+    return this.tiles().map(t => ({ label: t.label, value: String(t.count) + (t.detail ? ' (' + t.detail + ')' : ''), src: t.src }));
+  }
+
+  tileCount(key: ActivityKey): number {
+    return this.tiles().find(t => t.key === key)?.count ?? 0;
+  }
+
+  tileDetail(key: ActivityKey): string | null {
+    return this.tiles().find(t => t.key === key)?.detail ?? null;
+  }
+
+  readonly textSections = computed(() => {
+    const bio = this.deputy()?.bio;
+    return bio ? TEXT_SECTIONS.map(s => ({ ...s, fact: bio[s.key] as Fact<string[]> | null })) : [];
+  });
+
+  readonly organSections = computed(() => {
+    const bio = this.deputy()?.bio;
+    return bio ? ORGAN_SECTIONS.map(s => ({ ...s, fact: bio[s.key] as Fact<Organ[]> | null })) : [];
+  });
+
+  /** Headings the source gives nothing for, named once at the end instead of empty boxes. */
+  readonly notGiven = computed(() => [...this.textSections(), ...this.organSections()].filter(s => !s.fact).map(s => s.title));
+
+  /** The receipt repeats the value exactly as shown. */
+  joined(list: string[]): string {
+    return list.join(' · ');
+  }
+
+  organText(o: Organ): string {
+    return [o.name, o.membership, ...o.roles].filter(Boolean).join(' · ');
+  }
+
+  organsText(list: Organ[]): string {
+    return list.map(o => this.organText(o)).join(' | ');
+  }
+
+  legislaturesText(fact: Fact<{ legislature: string; district: string | null; group: string | null; party: string | null; note: string | null }[]>): string {
+    return fact.value.map(l => [l.legislature, l.district, l.group, l.party, l.note].filter(Boolean).join(' · ')).join(' | ');
+  }
+}

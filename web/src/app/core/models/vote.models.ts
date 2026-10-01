@@ -1,0 +1,90 @@
+import { Fact, Source, SourceRef } from './party.models';
+
+/**
+ * F = a favor, C = contra, A = abstenção, X = ausência, null = não consta da linha.
+ * M = the party appears in more than one column of the official line (no single position);
+ * it does not claim the group split.
+ */
+export type Position = 'F' | 'C' | 'A' | 'X' | 'M';
+
+export interface Dissenter {
+  name: string;
+  party: string;
+  position: Position;
+}
+
+export interface Vote {
+  /** Official vote id. */
+  id: string;
+  iniId: string;
+  kind: 'lei' | 'recomendacao';
+  type: Fact<string>;
+  /** e.g. "20/XVII" — unique only together with the type. */
+  number: string;
+  numberSrc: SourceRef;
+  /** Official title, word for word (not trimmed). */
+  title: Fact<string>;
+  /** The vote's own official description (e.g. the substitute text voted), word for word. */
+  description: Fact<string> | null;
+  /** The official note of the "Votação na generalidade" phase, word for word. */
+  phaseNote: Fact<string> | null;
+  authors: { kind: 'grupo' | 'outro' | 'deputados' | 'desconhecido'; names: string[]; src: SourceRef };
+  theme: { id: string | null; name: string | null; src: SourceRef };
+  dates: { entrada: string | null; generalidade: string | null; finalGlobal: string | null; src: SourceRef };
+  result: Fact<string | null>;
+  finalResult: Fact<string | null> | null;
+  status: Fact<string> | null;
+  /** The official field unanime is "unanime". */
+  unanimous: boolean;
+  unanime: Fact<string | null>;
+  /** Set when the source contradicts itself (flagged unanimous, line shows different positions). */
+  conflict: string | null;
+  absences: Fact<string[]> | null;
+  /** Other records of the same vote in the official file. */
+  alsoRecordedAs: { id: string; iniId: string; type: string; number: string }[];
+  sameVoteSrc: SourceRef | null;
+  /** Set on the records that do not count (the one with the lowest vote id counts). */
+  duplicateOf: string | null;
+  vote: {
+    /** The official vote line as plain text, one column per line. */
+    line: string | null;
+    positions: Record<string, Position | null> | null;
+    counts: Record<string, Partial<Record<Position, number>>> | null;
+    dissent: Dissenter[];
+    src: SourceRef;
+  };
+  links: { official: string; text: string | null; notaTecnica: string | null };
+}
+
+export interface Theme {
+  id: string;
+  name: string;
+  committee: string;
+}
+
+/** Shape of public/data/votes.json, as produced by tools/votes.mjs. */
+export interface VotesFile {
+  generatedAt: string;
+  legislature: string;
+  parties: string[];
+  partiesSrc: SourceRef;
+  themes: Theme[];
+  themesSrc: SourceRef;
+  sources: Source[];
+  votes: Vote[];
+}
+
+export interface GlossaryTerm {
+  term: string;
+  /** Official text, word for word: paragraphs separated by a blank line, line breaks as on the page. */
+  definition?: string;
+  /** The page's "V. …" cross-references, as written there. */
+  seeAlso?: string[];
+}
+
+export interface GlossaryFile {
+  generatedAt: string;
+  sources: Source[];
+  src: SourceRef;
+  terms: GlossaryTerm[];
+}

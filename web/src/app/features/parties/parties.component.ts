@@ -1,0 +1,91 @@
+import { DatePipe } from '@angular/common';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { SourceRef } from '../../core/models/party.models';
+import { PartiesService } from '../../core/parties.service';
+import {
+  BIO_URL, DEPUTIES_LIST_URL, GROUPS_URL, REGISTER_URL, partyCardItems
+} from '../../core/provenance/party-receipts';
+import { ptDate } from '../votes/vote-receipts';
+import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
+import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+
+/** Home: every party that legally exists, the ones in parliament first. */
+@Component({
+  selector: 'vp-parties',
+  standalone: true,
+  imports: [RouterLink, SourceChipComponent, DatePipe],
+  templateUrl: './parties.component.html',
+  styleUrl: './parties.component.css'
+})
+export class PartiesComponent {
+  private readonly file = toSignal(inject(PartiesService).file$);
+
+  readonly data = computed(() => this.file());
+  readonly inParliament = computed(() => this.file()?.parties.filter(p => p.inParliament) ?? []);
+  readonly outside = computed(() => this.file()?.parties.filter(p => !p.inParliament) ?? []);
+
+  // Counts shown in the headline are computed here, so they get their own receipts.
+  private readonly sources = computed(() => this.file()?.sources);
+
+  readonly registeredSrc = computed<SourceRef>(() => ({
+    source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados',
+    rule: 'Número de partidos na lista de partidos registados do Tribunal Constitucional (linhas com nome, sigla, símbolo e data).'
+  }));
+  readonly groupsSrc = computed<SourceRef>(() => ({
+    source: sourceKey(this.sources(), 'ar-base'), field: 'GruposParlamentares[]',
+    rule: 'Número de siglas na lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual.'
+  }));
+  readonly totalSeatsSrc = computed<SourceRef>(() => ({
+    source: sourceKey(this.sources(), 'ar-base'), field: 'Deputados[]',
+    rule: 'Soma dos deputados com situação actual "Efetivo…" (DepSituacao sem data de fim) de todos os partidos.'
+  }));
+
+  /** "Os outros 14" = registered − in parliament. Both halves have their own source. */
+  readonly othersItems = computed<ReceiptItem[]>(() => {
+    const total = this.file()?.parties.length ?? 0;
+    const inside = this.inParliament().length;
+    return [
+      { label: 'Partidos registados', value: String(total), src: this.registeredSrc(), verifyUrl: REGISTER_URL },
+      { label: 'Na lista do Parlamento', value: String(inside), src: this.groupsSrc(), verifyUrl: GROUPS_URL },
+      {
+        label: 'Registados fora da lista do Parlamento', value: String(total - inside),
+        src: { source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados', rule: `${total} registados − ${inside} na lista do Parlamento = ${total - inside}.` },
+        verifyUrl: REGISTER_URL
+      }
+    ];
+  });
+
+  /** The legend repeats each party's seats; one receipt lists them all. */
+  readonly legendItems = computed<ReceiptItem[]>(() =>
+    this.inParliament().map(p => ({
+      label: `Lugares do ${p.code}`, value: String(p.seats.value), src: p.seats.src, verifyUrl: GROUPS_URL
+    }))
+  );
+
+  /** The deputies the file gives no current situation for, each as the file has them. */
+  readonly gapItems = computed<ReceiptItem[]>(() => {
+    const gap = this.file()?.noCurrentStatus;
+    return (gap?.deputies ?? []).map(x => ({
+      label: x.name,
+      value: `${x.party ?? 'sem partido no ficheiro'} · ${x.district}\nÚltima situação registada: ${x.lastStatus ?? '—'}, até ${ptDate(x.lastEnd)}`,
+      src: gap!.src, verifyUrl: BIO_URL + x.id
+    }));
+  });
+
+  readonly date = ptDate;
+  readonly cardItems = partyCardItems;
+  readonly deputiesListUrl = DEPUTIES_LIST_URL;
+  readonly groupsUrl = GROUPS_URL;
+  readonly registerUrl = REGISTER_URL;
+
+  share(seats: number): number {
+    const total = this.file()?.totalSeats ?? 0;
+    return total ? (100 * seats) / total : 0;
+  }
+
+  year(iso: string | undefined): string {
+    return iso ? iso.slice(0, 4) : '';
+  }
+}

@@ -1,0 +1,17 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
+import { Observable, shareReplay, tap } from 'rxjs';
+import { VotesFile } from './models/vote.models';
+import { ProvenanceService } from './provenance/provenance.service';
+
+/** Loads every first-reading vote produced by tools/votes.mjs. Static, same for every visitor. */
+@Injectable({ providedIn: 'root' })
+export class VotesService {
+  private readonly http = inject(HttpClient);
+  private readonly provenance = inject(ProvenanceService);
+
+  readonly file$: Observable<VotesFile> = this.http.get<VotesFile>('data/votes.json').pipe(
+    tap(file => this.provenance.register(file.sources)),
+    shareReplay({ bufferSize: 1, refCount: false })
+  );
+}

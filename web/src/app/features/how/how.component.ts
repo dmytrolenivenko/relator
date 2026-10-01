@@ -1,0 +1,218 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+/** "Como funciona": what the site does with the official files, in plain words. Static text, no data. */
+@Component({
+  selector: 'vp-how',
+  standalone: true,
+  imports: [RouterLink],
+  template: `
+    <section class="intro">
+      <h1>Como funciona</h1>
+      <p class="lede">O Vota Patriota mostra o que os partidos fizeram no Parlamento: como votaram, o que propuseram, quem são os seus deputados.
+         Não é uma recomendação de voto. É uma contagem de registos públicos.</p>
+      <span class="rule">Cada número do site pode ser seguido até um ficheiro oficial.</span>
+      <p class="jump"><a routerLink="/dados" fragment="fontes">Ver os ficheiros oficiais →</a></p>
+    </section>
+
+    <section>
+      <h2 class="eyebrow">Do ficheiro oficial ao teu ecrã</h2>
+      <ol class="chain">
+        <li class="step">
+          <span class="dot">1</span>
+          <div class="body">
+            <span class="who">Fontes oficiais</span>
+            <h3>O Estado publica os registos</h3>
+            <p>Todos os dados vêm de duas entidades públicas. Ninguém os escreve à mão.</p>
+            <ul class="chips">
+              <li>Parlamento: quem tem lugar</li>
+              <li>Parlamento: comissões e líderes</li>
+              <li>Parlamento: cada iniciativa e votação</li>
+              <li>Parlamento: biografias dos deputados</li>
+              <li>Parlamento: glossário</li>
+              <li>Tribunal Constitucional: lista de partidos</li>
+            </ul>
+            <details>
+              <summary>Onde, exactamente</summary>
+              <ul>
+                <li><a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">Assembleia da República · Dados Abertos ↗</a></li>
+                <li><a href="https://www.parlamento.pt/Paginas/Glossario.aspx" target="_blank" rel="noopener">Assembleia da República · Glossário ↗</a></li>
+                <li><a href="https://www.tribunalconstitucional.pt/tc/partidos.html" target="_blank" rel="noopener">Tribunal Constitucional · Lista de Partidos ↗</a>, com os símbolos de cada partido</li>
+              </ul>
+            </details>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="dot">2</span>
+          <div class="body">
+            <span class="who">Os nossos scripts</span>
+            <h3>Descarregar e guardar uma cópia intacta</h3>
+            <p>Um pequeno programa descarrega cada ficheiro e guarda uma cópia exacta. Calcula também a <b>impressão digital</b> do ficheiro:
+               um código curto calculado a partir de todo o conteúdo. Basta mudar uma letra para a impressão digital mudar por completo.</p>
+            <details>
+              <summary>Porque é que isto importa</summary>
+              <p>A cópia e a impressão digital são publicadas com o site. Qualquer pessoa pode descarregar a nossa cópia e a oficial
+                 e confirmar que são iguais. O programa encontra sozinho a legislatura actual, por isso ninguém escolhe que ficheiros usar.</p>
+            </details>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="dot">3</span>
+          <div class="body">
+            <span class="who">Os nossos scripts</span>
+            <h3>Ler: copiar e contar, mais nada</h3>
+            <p>O programa lê os ficheiros e faz só duas coisas. <b>Copia</b> texto palavra por palavra (títulos, nomes, definições)
+               e <b>conta</b> (lugares, votações, quantas vezes dois partidos votaram no mesmo sentido).</p>
+            <details>
+              <summary>E quando algo não bate certo?</summary>
+              <p>Se o formato oficial mudar, ou um valor não for o esperado, o programa pára com um erro. Não adivinha.
+                 Cada regra de contagem está escrita numa frase simples, e essa frase aparece no site ao lado do resultado.</p>
+            </details>
+          </div>
+        </li>
+
+        <li class="step">
+          <span class="dot">4</span>
+          <div class="body">
+            <span class="who">Os nossos scripts</span>
+            <h3>Cada valor leva uma etiqueta a dizer de onde veio</h3>
+            <p>Cada nome, número e data é guardado com a sua etiqueta: de que ficheiro oficial veio, de que parte desse ficheiro,
+               e a regra usada, se foi contado.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="boundary">Os passos 2 a 4 correm do nosso lado, antes de o site ser publicado. O site só mostra o resultado:
+         nunca altera os dados enquanto navegas.</p>
+
+      <ol class="chain" start="5">
+        <li class="step">
+          <span class="dot">5</span>
+          <div class="body">
+            <span class="who">O site</span>
+            <h3>O que vês</h3>
+            <ul class="chips links">
+              <li><a routerLink="/">Partidos e lugares</a></li>
+              <li><a routerLink="/deputados">Deputados</a></li>
+              <li><a routerLink="/vota-tu">Vota tu</a></li>
+              <li><a routerLink="/votacoes">Todas as votações</a></li>
+              <li><a routerLink="/dados" fragment="fontes">Fontes</a></li>
+            </ul>
+            <p>Ao lado de cada valor há um pequeno botão <span class="chip">fonte</span>. As palavras parlamentares têm um sublinhado
+               pontilhado: ao tocar numa, vês a definição do próprio Parlamento, copiada palavra por palavra.</p>
+          </div>
+        </li>
+
+        <li class="step you">
+          <span class="dot">6</span>
+          <div class="body">
+            <span class="who">Tu</span>
+            <h3>Confirma tu mesmo</h3>
+            <p>Toca em <span class="chip">fonte</span> e vês o recibo:</p>
+            <ul class="plain">
+              <li>o ficheiro oficial e a parte exacta de onde veio o valor</li>
+              <li>a regra, se o valor foi contado (por exemplo, "contar os deputados que hoje têm lugar")</li>
+              <li>uma ligação para ver o mesmo valor no site oficial</li>
+              <li>a impressão digital do ficheiro, a data em que foi descarregado e a nossa cópia intacta</li>
+            </ul>
+            <p class="muted">No separador <a routerLink="/dados" fragment="fontes">Fontes</a> estão todos os ficheiros e os passos para confirmar a impressão digital.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Seguir uma votação</h2>
+      <p>O Parlamento publica cada votação como uma linha de texto. Esta é a forma real de uma, com os nomes dos deputados substituídos:</p>
+      <div class="ex">
+        <div>
+          <span class="lab">1 · Linha oficial</span>
+          <pre>A Favor: 5-PSD, L, PCP, BE, PAN, JPP, Deputado A (PSD)
+Contra: PSD, IL, CDS-PP
+Abstenção: CH, PS</pre>
+        </div>
+        <div>
+          <span class="lab">2 · O voto de cada partido</span>
+          <table>
+            <tr><td>PSD, IL, CDS-PP</td><td><span class="pos c">contra</span></td></tr>
+            <tr><td>L, PCP, BE, PAN, JPP</td><td><span class="pos f">a favor</span></td></tr>
+            <tr><td>CH, PS</td><td><span class="pos a">abstenção</span></td></tr>
+          </table>
+          <p class="note">"5-PSD" quer dizer que 5 deputados do PSD votaram a favor. O partido, como grupo, está onde o nome aparece sozinho: contra.</p>
+        </div>
+        <div>
+          <span class="lab">3 · Vota tu</span>
+          <p class="note">Vês só o título oficial da lei e respondes concordo, neutro ou discordo. Depois aparecem os votos de todos os partidos.
+             Mesma posição = 2 pontos, um dos lados neutro = 1, posições opostas = 0. A tua proximidade a cada partido são os pontos dele sobre o máximo possível.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="eyebrow">O que o site nunca faz</h2>
+      <div class="never">
+        <div><b>Dados escritos à mão</b>Cada valor vem de um ficheiro oficial, através de um programa, com o seu recibo.</div>
+        <div><b>Inteligência artificial</b>Nenhum valor é gerado, resumido ou adivinhado por IA.</div>
+        <div><b>Opiniões</b>Os partidos não são avaliados nem rotulados. O tema de cada lei é a comissão que o próprio Parlamento indicou.</div>
+        <div><b>Preencher lacunas</b>Quando a fonte não diz algo, o site escreve "a fonte não indica".</div>
+      </div>
+    </section>
+  `,
+  styles: `
+    :host { display: grid; gap: 32px; }
+    h1 { margin: 0 0 12px; font-size: 36px; letter-spacing: -.02em; }
+    h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -.01em; }
+    h3 { margin: 0 0 4px; font-size: 18px; }
+    p { margin: 0 0 8px; max-width: 64ch; }
+    .lede { font-size: 18px; color: var(--muted); }
+    .rule { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 600; font-size: 14px; }
+    .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+    .muted { color: var(--muted); font-size: 14.5px; }
+    .jump { margin: 14px 0 0; font-size: 14.5px; }
+    .chip { font: 500 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 3px 7px; vertical-align: middle; }
+
+    /* The chain: a numbered dot per step, joined by a thin rail. */
+    .chain { list-style: none; margin: 0; padding: 0; display: grid; }
+    .step { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding-bottom: 24px; }
+    .step::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+    .step:last-child::before { display: none; }
+    .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--green); color: var(--green); font-weight: 700; font-size: 17px; position: relative; }
+    .you .dot { background: var(--green); color: var(--surface); }
+    .body { min-width: 0; padding-top: 6px; }
+    .who { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .chips { list-style: none; margin: 6px 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips li { font-size: 13.5px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+    .chips.links li { padding: 0; }
+    .chips.links a { display: block; padding: 3px 10px; color: var(--ink); text-decoration: none; }
+    .chips.links li:hover { border-color: var(--green); }
+    details { font-size: 14.5px; color: var(--muted); }
+    summary { cursor: pointer; color: var(--green); font-weight: 500; width: fit-content; }
+    details[open] summary { margin-bottom: 6px; }
+    details ul, .plain { margin: 0 0 8px; padding-left: 18px; display: grid; gap: 4px; }
+    .boundary { margin: 0 0 24px 56px; padding: 8px 12px; border-left: 3px dashed var(--line); font-size: 14px; color: var(--muted); }
+
+    /* Worked example */
+    .card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; padding: 18px; }
+    .ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: start; margin-top: 8px; }
+    .ex > div { min-width: 0; background: var(--bg); border-radius: 8px; padding: 12px 14px; }
+    .lab { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    pre { margin: 0; font: 500 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    td { padding: 4px 0; border-bottom: 1px solid var(--line); }
+    td + td { text-align: right; }
+    .pos { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: var(--surface); }
+    .pos.f { background: var(--pos-f); }
+    .pos.c { background: var(--pos-c); }
+    .pos.a { background: var(--pos-a); color: var(--ink); }
+    .note { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
+    .ex > div:last-child .note { margin-top: 0; }
+
+    .never { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+    .never div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 15px; min-width: 0; }
+    .never b { display: block; margin-bottom: 2px; color: var(--red); }
+    .never b::before { content: "Nunca: "; color: var(--muted); font-weight: 500; }
+  `
+})
+export class HowComponent {}

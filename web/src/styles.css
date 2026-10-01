@@ -1,0 +1,28 @@
+/* Light, neutral ground with a drop of the flag: green, red, and a touch of the sphere's yellow. */
+:root {
+  color-scheme: light;
+  --bg: #F3F5F3;
+  --surface: #FFFFFF;
+  --ink: #17201B;
+  --muted: #5C665F;
+  --line: #DCE2DD;
+  --green: #046A38;
+  --green-2: #3E8E63;
+  --green-soft: #E6F1EA;
+  --red: #C8281B;
+  --yellow: #FFD500;
+  /* Vote positions: no green/red, so no column reads as "good" or "bad"; blue/orange stay apart for colour-blind readers. */
+  --pos-f: #2F6DB5;
+  --pos-c: #D9822B;
+  --pos-a: #B9C1BB;
+  /* System fonts only: no font server sees who visits. */
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.55; color: var(--ink); background: var(--bg); }
+a { color: var(--green); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

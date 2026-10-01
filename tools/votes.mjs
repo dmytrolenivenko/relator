@@ -1,0 +1,346 @@
+/**
+ * votes.mjs — votapatriota.pt
+ *
+ * Builds web/public/data/votes.json (and activity.json, see lib/activity.mjs): every first-reading ("na generalidade") plenary
+ * vote of the current legislature, with how each parliamentary group voted.
+ *
+ * Nothing is typed by hand and nothing is interpreted:
+ *   - the question is the initiative's official title, word for word, and the vote's own
+ *     official description and notes (e.g. "Texto de substituição…") are copied next to it;
+ *   - the theme is the competent committee parliament assigned by the time of the vote — or none;
+ *   - each party's position is read from the official vote line, which is also
+ *     published next to it so anyone can compare;
+ *   - where the source contradicts itself (a vote flagged "unanime" whose line shows
+ *     different positions) both are published as they are, flagged, and left out of scoring.
+ *
+ * Sources
+ *   ar-iniciativas  Assembleia da República · Dados Abertos · Iniciativas
+ *   ar-base         Assembleia da República · Dados Abertos · Informação Base (party list)
+ *   ar-orgaos       Assembleia da República · Dados Abertos · Composição de Órgãos (committee list)
+ *
+ * Usage: node --max-old-space-size=4096 tools/votes.mjs
+ */
+import { AR, fetchArDataset, fact, writeOut } from './lib/official.mjs';
+import { RULES, buildActivity } from './lib/activity.mjs';
+
+const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
+
+/* ------------------------------------------------------------------ *
+ * 1. Official vote line → positions
+ *    The line looks like:
+ *      "A Favor: <I>PSD</I>, <I> CDS-PP</I><BR>Contra:<I>PS</I>, <I>Sofia Pereira (PS)</I>"
+ *    or, in roll-call votes, "A Favor: 86-PSD, 59-CH<BR>…" (deputy counts).
+ *    Tokens are either a party code or a named deputy "Name (PARTY)" voting apart
+ *    from their group.
+ * ------------------------------------------------------------------ */
+const BUCKETS = [
+  [/^a\s*favor$/i, 'F'],
+  [/^contra$/i, 'C'],
+  [/^absten[çc][ãa]o$/i, 'A'],
+  [/^aus[êe]ncia$/i, 'X']
+];
+
+/** The official line as plain text, one bucket per line — shown in every receipt. */
+export const plainLine = detalhe => detalhe
+  .replace(/<BR\s*\/?>/gi, '\n').replace(/<\/?[A-Za-z][^>]*>/g, '').replace(/&nbsp;/gi, ' ')
+  .split('\n').map(l => l.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ').trim()).filter(Boolean).join('\n');
+
+function parseLine(detalhe, parties) {
+  const byParty = {};    // party -> Set of buckets its group token appeared in
+  const counts = {};     // party -> { F: n, … } in roll-call votes
+  const dissent = [];    // deputies named individually
+  const unknown = [];
+
+  for (const line of plainLine(detalhe).split('\n')) {
+    const m = line.match(/^([^:]+):\s*(.*)$/);
+    if (!m) { unknown.push(line); continue; }
+    const bucket = BUCKETS.find(([re]) => re.test(m[1].trim()))?.[1];
+    if (!bucket) { unknown.push(line); continue; }
+
+    for (const raw of m[2].split(',')) {
+      const tok = raw.trim();
+      if (!tok) continue;
+      const deputy = tok.match(/^(.+?)\s*\(([^)]+)\)$/);
+      if (deputy && parties.includes(deputy[2].trim())) {
+        dissent.push({ name: deputy[1].trim(), party: deputy[2].trim(), position: bucket });
+        continue;
+      }
+      const rc = tok.match(/^(\d+)\s*-\s*(.+)$/);
+      const party = (rc ? rc[2] : tok).trim();
+      if (!parties.includes(party)) { unknown.push(tok); continue; }
+      if (rc) (counts[party] ??= {})[bucket] = (counts[party][bucket] ?? 0) + Number(rc[1]);
+      else (byParty[party] ??= new Set()).add(bucket);
+    }
+  }
+
+  // The group's position is the column where the party appears WITHOUT a number.
+  // "5-PSD" in another column = 5 of its deputies are listed there (they are usually also
+  // named). Bare in two columns, or only numbers → no single position in the line ("M").
+  // "M" says only what the line shows; it does not claim the group split.
+  const positions = {};
+  for (const p of parties) {
+    const bare = byParty[p];
+    if (bare?.size === 1) positions[p] = [...bare][0];
+    else if (bare?.size > 1 || counts[p]) positions[p] = 'M';
+    else positions[p] = null;
+  }
+  return { positions, counts, dissent, unknown };
+}
+
+/* ------------------------------------------------------------------ *
+ * 2. Load the three official files
+ * ------------------------------------------------------------------ */
+const ini = await fetchArDataset('DAIniciativas', 'ar-iniciativas', 'Assembleia da República · Iniciativas');
+const base = await fetchArDataset('DAInformacaoBase', 'ar-base', 'Assembleia da República · Informação Base');
+const orgaos = await fetchArDataset('DAComposicaoOrgaos', 'ar-orgaos', 'Assembleia da República · Composição de Órgãos');
+
+// Party columns, in the order of the official file.
+const parties = base.data.GruposParlamentares.map(g => g.sigla);
+
+// Themes = permanent committees: every committee except "Eventual" and "Inquérito" ones.
+const isPermanent = name => !/^Comissão (Eventual|Parlamentar de Inquérito)/i.test(name);
+// The theme's name is the committee's official name (nomeSigla), not shortened.
+const themes = orgaos.data.Comissoes
+  .map(c => ({ id: String(c.DetalheOrgao.idOrgao), number: Number(c.DetalheOrgao.numeroOrgao), committee: c.DetalheOrgao.nomeSigla }))
+  .filter(t => isPermanent(t.committee.trim()))
+  .sort((a, b) => a.number - b.number)
+  .map(t => ({ ...t, name: t.committee }));
+const themeById = new Map(themes.map(t => [t.id, t]));
+
+/* ------------------------------------------------------------------ *
+ * 3. Walk initiatives → one row per first-reading plenary vote
+ * ------------------------------------------------------------------ */
+const KIND = { 'Projeto de Lei': 'lei', 'Proposta de Lei': 'lei', 'Projeto de Resolução': 'recomendacao' };
+
+export const AUTHORS_RULE =
+  'Grupos parlamentares autores (IniAutorGruposParlamentares). Sem grupo e com autor "Deputados" (IniAutorOutros): ' +
+  'os deputados autores, com o partido indicado no ficheiro (IniAutorDeputados). Nos restantes casos: o autor indicado em IniAutorOutros (ex.: "Governo").';
+
+function authorsOf(i) {
+  const groups = (i.IniAutorGruposParlamentares || []).map(g => g.GP).filter(Boolean);
+  if (groups.length) return { kind: 'grupo', names: groups };
+  const other = i.IniAutorOutros?.nome;
+  const deputies = (i.IniAutorDeputados || []).map(d => `${d.nome} (${d.GP})`);
+  if (other === 'Deputados' && deputies.length) return { kind: 'deputados', names: deputies };
+  if (other) return { kind: 'outro', names: [other] };
+  return { kind: 'desconhecido', names: [] };
+}
+
+export const THEME_RULE =
+  'Tema = a comissão que o Parlamento marcou como competente (Comissao[] com Competente = "S") mais recentemente até à data da votação. ' +
+  'Nome = nome oficial da comissão (Composição de Órgãos).';
+export const NO_THEME_RULE = 'Nenhuma comissão marcada como competente (Competente = "S") até à data da votação.';
+
+/**
+ * Competent committee = the one parliament flagged "Competente: S". An initiative can be
+ * sent to another committee later, so take the most recent "S" up to `until` (a date;
+ * null = any time). The flag also repeats with "N" in later phases.
+ */
+function themeOf(i, until = null) {
+  let competent = null;
+  for (const e of i.IniEventos || []) {
+    if (until && (e.DataFase || '') > until) continue;
+    for (const c of e.Comissao || []) if (c.Competente === 'S') competent = c;
+  }
+  return competent ? themeById.get(String(competent.IdComissao)) ?? null : null;
+}
+
+const firstDate = (events, re) => events.find(e => re.test(e.Fase || ''))?.DataFase ?? null;
+
+const rows = [];
+const seen = new Set();
+const problems = [];
+
+for (const i of ini.data) {
+  const kind = KIND[i.IniDescTipo];
+  if (!kind) continue;
+  const events = i.IniEventos || [];
+
+  const notaTecnica = events.flatMap(e => e.Comissao || []).flatMap(c => c.Documentos || [])
+    .find(d => /^nota t[ée]cnica$/i.test((d.TipoDocumento || '').trim()))?.URL ?? null;
+
+  const finalEvent = events.find(e => /^votação final global/i.test(e.Fase || '') && (e.Votacao || []).length);
+  // One final vote: that one. Several (one per text): the one with the same official
+  // description as the first-reading vote; none matches → not shown (no guessing).
+  const finalVoteFor = v => {
+    const fins = finalEvent?.Votacao ?? [];
+    if (fins.length <= 1) return fins[0] ?? null;
+    const desc = (v.descricao ?? '').trim();
+    return desc ? fins.find(f => (f.descricao ?? '').trim() === desc) ?? null : null;
+  };
+  const multiFinal = (finalEvent?.Votacao ?? []).length > 1;
+  const last = events.at(-1);
+
+  for (const ev of events) {
+    if (!/^votação na generalidade/i.test(ev.Fase || '')) continue;
+    for (const v of ev.Votacao || []) {
+      const id = String(v.id);
+      if (seen.has(id)) continue;
+      seen.add(id);
+
+      const unanimous = v.unanime === 'unanime';
+      const line = v.detalhe ? plainLine(v.detalhe) : null;
+      const parsed = v.detalhe ? parseLine(v.detalhe, parties) : null;
+      if (parsed?.unknown.length) problems.push({ id, iniId: i.IniId, unknown: parsed.unknown });
+
+      // The source contradicts itself: flagged "unanime", but the line shows different positions.
+      const shown = new Set(Object.values(parsed?.positions ?? {}).filter(p => p === 'F' || p === 'C' || p === 'A'));
+      const conflict = unanimous && shown.size > 1;
+
+      const voteDate = v.data ?? ev.DataFase ?? null;
+      const theme = themeOf(i, voteDate);
+      const finalVote = finalVoteFor(v);
+
+      rows.push({
+        id,
+        iniId: String(i.IniId),
+        kind,
+        type: fact(i.IniDescTipo, 'ar-iniciativas', 'IniDescTipo'),
+        number: `${i.IniNr}/${i.IniLeg}`,
+        numberSrc: { source: 'ar-iniciativas', field: 'IniDescTipo, IniNr, IniLeg' },
+        title: fact(i.IniTitulo, 'ar-iniciativas', 'IniTitulo'),
+        // The vote's own official description (e.g. which substitute text was voted) and the
+        // phase's note, word for word. null when the source has none.
+        description: v.descricao ? fact(v.descricao, 'ar-iniciativas', 'IniEventos[].Votacao[].descricao') : null,
+        phaseNote: ev.ObsFase ? fact(ev.ObsFase, 'ar-iniciativas', 'IniEventos[].ObsFase (fase "Votação na generalidade")') : null,
+        authors: { ...authorsOf(i), src: { source: 'ar-iniciativas', field: 'IniAutorGruposParlamentares / IniAutorOutros / IniAutorDeputados', rule: AUTHORS_RULE } },
+        theme: theme
+          ? { id: theme.id, name: theme.name, src: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[] (Competente = "S"); nome: Comissoes[].DetalheOrgao.nomeSigla (Composição de Órgãos)', rule: THEME_RULE } }
+          : { id: null, name: null, src: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[]', rule: NO_THEME_RULE } },
+        dates: {
+          entrada: firstDate(events, /^entrada/i),
+          generalidade: voteDate,
+          finalGlobal: finalVote ? finalVote.data ?? finalEvent?.DataFase ?? null : null,
+          src: { source: 'ar-iniciativas', field: 'IniEventos[].DataFase / Votacao[].data' }
+        },
+        result: fact(v.resultado ?? null, 'ar-iniciativas', 'IniEventos[].Votacao[].resultado'),
+        finalResult: finalVote
+          ? fact(finalVote.resultado ?? null, 'ar-iniciativas', 'Votação final global · Votacao[].resultado',
+              multiFinal ? 'A fase "Votação final global" tem várias votações; esta é a que tem a mesma descrição oficial (Votacao[].descricao) que a votação na generalidade.' : undefined)
+          : null,
+        status: last ? fact(`${last.Fase} (${last.DataFase})`, 'ar-iniciativas', 'IniEventos[] (última fase)') : null,
+        unanimous,
+        unanime: fact(v.unanime ?? null, 'ar-iniciativas', 'IniEventos[].Votacao[].unanime', 'Valor do campo oficial, sem alterações ("unanime" ou vazio).'),
+        conflict: conflict
+          ? 'O ficheiro oficial marca esta votação como unânime (campo unanime), mas a linha oficial da votação (campo detalhe) mostra posições diferentes. ' +
+            'Mostramos os dois tal como estão. Esta votação não entra no jogo nem nas contagens dos partidos.'
+          : null,
+        absences: v.ausencias?.length ? fact(v.ausencias, 'ar-iniciativas', 'IniEventos[].Votacao[].ausencias') : null,
+        // Filled in below: other records of the same vote.
+        alsoRecordedAs: [],
+        sameVoteSrc: null,
+        duplicateOf: null,
+        vote: {
+          line,
+          positions: parsed?.positions ?? null,
+          counts: parsed && Object.keys(parsed.counts).length ? parsed.counts : null,
+          dissent: parsed?.dissent ?? [],
+          src: {
+            source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe',
+            rule: 'Posição de cada partido = a coluna da linha oficial (mostrada ao lado) onde a sigla aparece sem número. ' +
+              'Um número antes da sigla (ex.: "5-PSD") = esse número de deputados do partido está nessa coluna. ' +
+              'Deputados com nome na linha ("Nome (PARTIDO)") são mostrados na coluna onde aparecem. ' +
+              'Sigla sem número em mais de uma coluna, ou só com números = "em mais de uma coluna": a linha não dá uma posição única. ' +
+              'Sigla que não aparece na linha = "não consta da linha oficial".'
+          }
+        },
+        links: { official: INITIATIVE_URL + i.IniId, text: i.IniLinkTexto ?? null, notaTecnica }
+      });
+    }
+  }
+}
+
+// Newest first — the order the site uses unless the reader changes it.
+rows.sort((a, b) => (b.dates.generalidade ?? '').localeCompare(a.dates.generalidade ?? ''));
+
+/* ------------------------------------------------------------------ *
+ * 3b. The same vote recorded under several initiatives
+ *     A joint text (e.g. a committee's substitute text for two initiatives) is voted once
+ *     but recorded in each initiative. Records with the same date, meeting, official
+ *     description, phase note, vote line and result — and a description or note to go on —
+ *     are linked, and only the lowest vote id counts in the game and the party statistics.
+ * ------------------------------------------------------------------ */
+export const SAME_VOTE_RULE =
+  'O ficheiro oficial regista esta votação em mais de uma iniciativa, com a mesma data, reunião, descrição (Votacao[].descricao), ' +
+  'nota da fase (ObsFase), linha de votação (detalhe) e resultado. Conta uma só vez no jogo e nas contagens dos partidos (o registo com o número de votação mais baixo).';
+
+const rawById = new Map();
+for (const i of ini.data) for (const ev of i.IniEventos || []) {
+  if (!/^votação na generalidade/i.test(ev.Fase || '')) continue;
+  for (const v of ev.Votacao || []) rawById.set(String(v.id), { v, ev });
+}
+const sameKey = r => {
+  const { v, ev } = rawById.get(r.id);
+  if (!v.descricao && !ev.ObsFase) return null;
+  return JSON.stringify([v.data, v.reuniao, v.tipoReuniao, (v.descricao ?? '').trim(), (ev.ObsFase ?? '').trim(), v.detalhe ?? '', v.unanime ?? '', v.resultado ?? '']);
+};
+const byKey = new Map();
+for (const r of rows) {
+  const k = sameKey(r);
+  if (k) byKey.set(k, [...(byKey.get(k) ?? []), r]);
+}
+for (const group of byKey.values()) {
+  if (group.length < 2) continue;
+  const first = [...group].sort((a, b) => Number(a.id) - Number(b.id))[0];
+  for (const r of group) {
+    r.alsoRecordedAs = group.filter(o => o !== r).map(o => ({ id: o.id, iniId: o.iniId, type: o.type.value, number: o.number }));
+    r.sameVoteSrc = { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[] (data, reuniao, descricao, detalhe, resultado) · IniEventos[].ObsFase', rule: SAME_VOTE_RULE };
+    if (r !== first) r.duplicateOf = first.id;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 4. Fail loudly if the official format changed under us
+ * ------------------------------------------------------------------ */
+if (problems.length) {
+  console.error(problems.slice(0, 10));
+  throw new Error(`${problems.length} vote lines have tokens we cannot read — the format may have changed. Nothing was written.`);
+}
+
+writeOut('votes.json', {
+  generatedAt: new Date().toISOString(),
+  legislature: ini.legislature,
+  parties,
+  partiesSrc: { source: 'ar-base', field: 'GruposParlamentares[].sigla', rule: 'Grupos parlamentares da legislatura actual, na ordem do ficheiro oficial.' },
+  themes: themes.map(({ id, name, committee }) => ({ id, name, committee })),
+  themesSrc: { source: 'ar-orgaos', field: 'Comissoes[].DetalheOrgao.nomeSigla', rule: 'Comissões permanentes: todas as comissões cujo nome não começa por "Comissão Eventual" nem por "Comissão Parlamentar de Inquérito". Nome oficial, sem alterações.' },
+  sources: [ini.receipt, base.receipt, orgaos.receipt],
+  votes: rows
+}, { compact: true });
+
+/* ------------------------------------------------------------------ *
+ * 5. Party activity (F5.1, F5.2), from the same download
+ * ------------------------------------------------------------------ */
+const activity = buildActivity({ initiatives: ini.data, parties, themeOf, rows });
+writeOut('activity.json', {
+  generatedAt: new Date().toISOString(),
+  legislature: ini.legislature,
+  parties,
+  partiesSrc: { source: 'ar-base', field: 'GruposParlamentares[].sigla', rule: 'Grupos parlamentares da legislatura actual, na ordem do ficheiro oficial.' },
+  src: {
+    proposals: { source: 'ar-iniciativas', field: 'IniAutorGruposParlamentares[].GP, IniDescTipo', rule: RULES.proposals },
+    laws: { source: 'ar-iniciativas', field: 'IniEventos[].Fase, IniEventos[].Votacao[].resultado', rule: RULES.laws },
+    themes: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[] (Competente = "S")', rule: RULES.themes },
+    latest: { source: 'ar-iniciativas', field: 'IniEventos[] (Fase "Entrada"), IniTitulo, IniDescTipo, IniNr', rule: RULES.latest },
+    approved: { source: 'ar-iniciativas', field: 'IniEventos[] (Fase "Votação final global").Votacao[].resultado, IniTitulo', rule: RULES.approved },
+    profile: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe, IniAutorOutros', rule: RULES.profile },
+    allies: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe, IniAutorOutros', rule: RULES.allies }
+  },
+  contested: activity.contested,
+  governmentVotes: activity.governmentVotes,
+  sources: [ini.receipt, base.receipt, orgaos.receipt],
+  byParty: activity.byParty,
+  initiatives: activity.initiatives
+}, { compact: true });
+
+const laws = rows.filter(r => r.kind === 'lei');
+const contested = laws.filter(r => !r.unanimous && r.vote.line && !r.duplicateOf);
+console.log(`registos repetidos da mesma votação: ${rows.filter(r => r.duplicateOf).map(r => `${r.id}=${r.duplicateOf}`).join(', ') || 'nenhum'}`);
+console.log(`unânimes com linha contraditória: ${rows.filter(r => r.conflict).map(r => r.id).join(', ') || 'nenhuma'}`);
+console.log(`com descrição oficial: ${rows.filter(r => r.description).length} · com nota da fase: ${rows.filter(r => r.phaseNote).length}`);
+console.log(`"em mais de uma coluna": ${rows.filter(r => Object.values(r.vote.positions ?? {}).includes('M')).map(r => r.id).join(', ') || 'nenhuma'}`);
+console.log(`legislatura ${ini.legislature} · ${rows.length} votações na generalidade (${laws.length} leis, ${rows.length - laws.length} recomendações)`);
+console.log(`leis contestadas: ${contested.length} · com tema: ${contested.filter(r => r.theme.id).length} · com nota técnica: ${contested.filter(r => r.links.notaTecnica).length}`);
+console.log(`temas: ${themes.map(t => t.name).join(' | ')}`);
+console.log(`linhas com tokens desconhecidos: ${problems.length}`);
+if (problems.length) console.log(problems.slice(0, 5));

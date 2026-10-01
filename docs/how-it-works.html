@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Vota Patriota Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap">
+<style>
+/* Layout: one vertical chain of six steps (official file → what you see → you check), then one worked example. */
+:root {
+  --bg: #f3f5f2; --surface: #ffffff; --ink: #18211c; --muted: #5b6862; --line: #d6ddd8;
+  --green: #0b7a4b; --green-soft: #e2f1e8; --red: #c2341c; --amber: #a86a12; --band: #ebefec;
+  --display: "Literata", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101513; --surface: #18201c; --ink: #e4ebe7; --muted: #98a59f; --line: #2c3631;
+  --green: #4cc68c; --green-soft: #17332a; --red: #ff7a5c; --amber: #e2a54b; --band: #141a17; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101513; --surface: #18201c; --ink: #e4ebe7; --muted: #98a59f; --line: #2c3631;
+  --green: #4cc68c; --green-soft: #17332a; --red: #ff7a5c; --amber: #e2a54b; --band: #141a17; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); }
+.flag { display: flex; height: 4px; }
+.flag i { flex: 2; background: var(--green); } .flag i + i { flex: 3; background: var(--red); }
+.wrap { max-width: 860px; margin: 0 auto; padding-inline: 20px; padding-block: 36px 72px; }
+h1 { font: 600 clamp(30px, 5vw, 44px)/1.1 var(--display); margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+h2 { font: 600 24px/1.25 var(--display); margin: 0 0 12px; text-wrap: balance; }
+h3 { font: 600 18px/1.3 var(--display); margin: 0 0 4px; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.lede { font-size: 18px; color: var(--muted); }
+a { color: var(--green); text-underline-offset: 2px; }
+code { font: 500 .88em var(--mono); background: var(--band); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.rule { display: inline-block; margin: 4px 0 28px; padding: 6px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 600; font-size: 14px; }
+
+/* The chain */
+.chain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 0 16px; }
+.dot { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--green); color: var(--green); font: 600 18px var(--display); }
+.step.you .dot { background: var(--green); color: var(--surface); }
+.rail { grid-column: 1; justify-self: center; width: 2px; background: var(--line); min-height: 24px; }
+.step:last-child .rail { display: none; }
+.body { grid-row: span 2; min-width: 0; padding-bottom: 28px; padding-top: 8px; }
+.who { font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.body p { margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.chip { font-size: 13.5px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+details { font-size: 14.5px; color: var(--muted); }
+summary { cursor: pointer; color: var(--green); font-weight: 500; width: fit-content; }
+summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+details[open] summary { margin-bottom: 6px; }
+details ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.fonte { font: 500 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 3px 7px; vertical-align: middle; }
+.boundary { margin: 0 0 24px 60px; padding: 8px 12px; border-left: 3px dashed var(--line); font-size: 14px; color: var(--muted); }
+
+/* Example */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 22px; margin-top: 16px; }
+.ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; align-items: start; }
+.ex > div { min-width: 0; background: var(--band); border-radius: 10px; padding: 12px 14px; }
+.ex .lab { font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+pre { margin: 0; font: 500 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+td + td { text-align: right; font-weight: 600; }
+.F { color: var(--green); } .C { color: var(--red); } .A { color: var(--amber); }
+.never { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 8px; }
+.never div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 15px; min-width: 0; }
+.never b { display: block; font-family: var(--display); font-size: 16px; margin-bottom: 2px; }
+footer { margin-top: 40px; font-size: 14px; color: var(--muted); }
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+<div class="flag" aria-hidden="true"><i></i><i></i></div>
+<div class="wrap">
+  <h1>How Vota Patriota works</h1>
+  <p class="lede">Vota Patriota shows what Portugal's parties actually did in Parliament: how they voted, what they proposed, who sits for them. It is not a voting recommendation. It is a count of public records.</p>
+  <span class="rule">Every number on the site can be traced back to an official file.</span>
+
+  <h2>From the official file to your screen</h2>
+  <ol class="chain">
+    <li class="step">
+      <div class="dot">1</div>
+      <div class="body">
+        <div class="who">Official sources</div>
+        <h3>The state publishes the records</h3>
+        <p>All the data comes from two public bodies. Nobody types it in.</p>
+        <div class="chips">
+          <span class="chip">Parliament: who sits there</span>
+          <span class="chip">Parliament: committees and leaders</span>
+          <span class="chip">Parliament: every proposal and vote</span>
+          <span class="chip">Parliament: deputies' biographies</span>
+          <span class="chip">Parliament: glossary</span>
+          <span class="chip">Constitutional Court: list of parties</span>
+        </div>
+        <details>
+          <summary>Where exactly</summary>
+          <ul>
+            <li><a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">Assembleia da República · Dados Abertos ↗</a> (Parliament's open data, free to reuse with credit)</li>
+            <li><a href="https://www.parlamento.pt/Paginas/Glossario.aspx" target="_blank" rel="noopener">Assembleia da República · Glossário ↗</a></li>
+            <li><a href="https://www.tribunalconstitucional.pt/tc/partidos.html" target="_blank" rel="noopener">Tribunal Constitucional · Partidos ↗</a> (the legal register of parties, with their symbols)</li>
+          </ul>
+        </details>
+      </div>
+      <div class="rail"></div>
+    </li>
+
+    <li class="step">
+      <div class="dot">2</div>
+      <div class="body">
+        <div class="who">Our scripts</div>
+        <h3>Download, and keep an untouched copy</h3>
+        <p>A small program downloads each file and saves an exact copy. It also computes the file's <b>fingerprint</b>: a short code calculated from every byte. Change a single letter and the fingerprint changes completely.</p>
+        <details>
+          <summary>Why this matters</summary>
+          <p>The copy and its fingerprint are published with the site. Anyone can download our copy and the official one and check that they match. The program finds the current legislature by itself, so nobody picks which files to use.</p>
+        </details>
+      </div>
+      <div class="rail"></div>
+    </li>
+
+    <li class="step">
+      <div class="dot">3</div>
+      <div class="body">
+        <div class="who">Our scripts</div>
+        <h3>Read: copy and count, nothing else</h3>
+        <p>The program reads the files and only does two things. It <b>copies</b> text word for word (titles, names, definitions) and it <b>counts</b> (seats, votes, how often two parties voted the same way).</p>
+        <details>
+          <summary>What happens when something looks wrong</summary>
+          <p>If the official format changes, or a value doesn't fit what the program expects, it stops with an error. It does not guess. Each counting rule is written as a plain sentence, and that sentence is shown on the site next to the result.</p>
+        </details>
+      </div>
+      <div class="rail"></div>
+    </li>
+
+    <li class="step">
+      <div class="dot">4</div>
+      <div class="body">
+        <div class="who">Our scripts</div>
+        <h3>Every value gets a label saying where it came from</h3>
+        <p>Each name, number and date is saved together with its label: which official file it came from, which part of that file, and the rule used if it was counted.</p>
+      </div>
+      <div class="rail"></div>
+    </li>
+  </ol>
+
+  <div class="boundary">Steps 2 to 4 run once on our side. The website itself only shows the result. It never changes the data while you browse.</div>
+
+  <ol class="chain" start="5">
+    <li class="step">
+      <div class="dot">5</div>
+      <div class="body">
+        <div class="who">The website</div>
+        <h3>What you see</h3>
+        <div class="chips">
+          <span class="chip">Parties and seats</span>
+          <span class="chip">Each party's record</span>
+          <span class="chip">Deputies</span>
+          <span class="chip">Vota tu (the quiz)</span>
+          <span class="chip">Every vote</span>
+          <span class="chip">Sources</span>
+        </div>
+        <p>Next to every value there is a small <span class="fonte">fonte</span> button. Parliamentary words have a dotted underline, and tapping one shows Parliament's own definition, copied word for word.</p>
+      </div>
+      <div class="rail"></div>
+    </li>
+
+    <li class="step you">
+      <div class="dot">6</div>
+      <div class="body">
+        <div class="who">You</div>
+        <h3>Check it yourself</h3>
+        <p>Tap <span class="fonte">fonte</span> and you get the receipt:</p>
+        <details open>
+          <summary>What the receipt shows</summary>
+          <ul>
+            <li>the official file and the exact part of it the value came from</li>
+            <li>the rule, if the value was counted (e.g. "count the deputies who hold a seat today")</li>
+            <li>a link to see the same value on the official website</li>
+            <li>the file's fingerprint, the date it was downloaded, and our untouched copy</li>
+          </ul>
+        </details>
+      </div>
+      <div class="rail"></div>
+    </li>
+  </ol>
+
+  <section class="card">
+    <h2>Follow one vote</h2>
+    <p>Parliament publishes each vote as one line of text. This is the real shape of one, with the deputies' names replaced:</p>
+    <div class="ex">
+      <div>
+        <div class="lab">1 · Official line</div>
+        <pre>A Favor: 5-PSD, L, PCP, BE, PAN, JPP, Deputado A (PSD)
+Contra: PSD, IL, CDS-PP
+Abstenção: CH, PS</pre>
+      </div>
+      <div>
+        <div class="lab">2 · Each party's vote</div>
+        <table>
+          <tr><td>PSD, IL, CDS-PP</td><td class="C">against</td></tr>
+          <tr><td>L, PCP, BE, PAN, JPP</td><td class="F">for</td></tr>
+          <tr><td>CH, PS</td><td class="A">abstained</td></tr>
+        </table>
+        <p style="font-size:13.5px;color:var(--muted);margin:8px 0 0">"5-PSD" means 5 PSD deputies voted for. The party as a whole is where its name stands alone: against.</p>
+      </div>
+      <div>
+        <div class="lab">3 · Vota tu</div>
+        <p style="font-size:14.5px;margin:0">You see only the law's official title and answer agree, neutral or disagree. Then all the parties' votes appear. Same position = 2 points, one side neutral = 1, opposite = 0. Your match with each party is its points out of the maximum.</p>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="margin-top:36px">What the site never does</h2>
+  <div class="never">
+    <div><b>No hand-typed data</b>Every value comes from an official file by a program, with its receipt.</div>
+    <div><b>No AI</b>No value is generated, summarised or guessed by AI.</div>
+    <div><b>No opinions</b>Parties are not rated or labelled. A theme is the committee Parliament itself assigned.</div>
+    <div><b>No filling gaps</b>If the source doesn't say something, the site says "a fonte não indica" (the source doesn't say).</div>
+  </div>
+
+  <footer>Data: Assembleia da República and Tribunal Constitucional. Not a voting recommendation.</footer>
+</div>
+</body>
+</html>

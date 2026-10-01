@@ -1,0 +1,170 @@
+# Features
+
+Agreed list of features, sub-features, and the questions each one answers.
+
+**Rule:** every screen must answer one of these questions. If it answers none, it goes.
+
+**Golden rule:** every number, name, link, quote and logo must be verifiable at the official source.
+See [`verificabilidade.md`](verificabilidade.md). No feature ships without it.
+
+Status: ✅ done · 🟡 partial · ❌ to do
+
+---
+
+## F1 · Quiz on real votes
+
+*Wahl-O-Mat with real votes, not promises.*
+
+Questions:
+- "Which party votes the way I would?"
+- "How did each party vote on this law?"
+- "Why did they vote that way?"
+
+| # | Sub-feature | Status | Data |
+|---|---|---|---|
+| 1.1 | Pick themes and a period, see how many votes match, play 10 / 20 / all (most recent first) | ✅ page `/vota-tu` | Iniciativas (committee = theme) |
+| 1.2 | Answer: agree / neutral / disagree / skip. Proposer and result hidden until you answer | ✅ | Iniciativas |
+| 1.3 | "Count double" the questions that matter | ❌ | - |
+| 1.4 | % agreement per party, no winner on a tie | ✅ all 10 groups, calculation in each receipt | Iniciativas |
+| 1.5 | Per-question detail: your answer vs each party's vote | ✅ after each answer and at the end | Iniciativas |
+| 1.6 | Party's vote explanation (declaração de voto) | ❌ on hold: only in the Diário text, matching it to vote and party would be parsing, not reading a field | Diário |
+| 1.7 | Reproducible question selection (script, nothing by hand) | ✅ `tools/votes.mjs` → `votes.json` | Iniciativas |
+| 1.8 | See results without playing: list of all votes, filters (theme, session, month, result, type, author), each party's vote, link to the official record | ✅ page `/votacoes` | Iniciativas |
+| 1.9 | Toggle "Include recommendations (projetos de resolução)", off by default | ✅ | Iniciativas |
+
+Decisions:
+- **Question text:** official title, word for word. A plain-language AI summary comes later, labelled "automatic summary", with the official title always underneath.
+- **Scoring:** Wahl-O-Mat style: same = 2 points, neutral vs one side = 1, opposite = 0. Agree = for, disagree = against, neutral = abstain. Skipped questions do not count. A group that was absent, split or not in the official line gets no points and no maximum for that question (the source gives no single position). % = points ÷ (2 × questions that count), rounded. Only one "closest" party if no other has the same %; equal % keep the official order. Code: `web/src/app/core/scoring.ts`.
+- **Laws only, by default:** the quiz uses bills (projetos and propostas de lei), 527 contested votes in the XVII. Projetos de resolução are recommendations without force of law (official glossary: "de cariz político") and are excluded by default, with a toggle (1.9). The list (1.8) shows everything, labelled **Law** / **Recommendation**.
+- **Themes:** the theme list is the standing parliamentary committees (from the Composição de Órgãos file). Each vote's theme is the competent committee named by Parliament. No competent committee (9% of laws, 30% of everything) → **"Voted directly in plenary (no committee)"**. **No AI**, see the AI rules in [`verificabilidade.md`](verificabilidade.md).
+- **Time:** the official unit is the legislature and the legislative session; the quiz uses the current legislature (most recent first); the list (1.8) filters by session and month.
+
+## F2 · Election programmes
+
+Questions:
+- "What does each party promise on housing / health / migration?"
+- "I'm worried about X: who says what?"
+
+| # | Sub-feature | Status | Data |
+|---|---|---|---|
+| 2.1 | Pick themes, see promises side by side, literal quote | ❌ | party programmes |
+| 2.2 | "Write your concern" box → routes to a theme | ❌ | - (in the browser) |
+| 2.3 | Link to the source + frozen copy of the programme | ❌ | party websites + Arquivo.pt |
+
+## F3 · Values questionnaire
+
+*The Wahl-O-Mat proper.*
+
+Questions:
+- "Which party shares my values?"
+- "Where do I disagree with the party I like?"
+
+| # | Sub-feature | Status | Data |
+|---|---|---|---|
+| 3.1 | Neutral statements built from what the parties stand for | ❌ | programmes + manifestoberta |
+| 3.2 | Each party's position with the quote that supports it | ❌ | programmes |
+| 3.3 | % agreement + per-statement detail | ❌ | same engine as 1.4 / 1.5 |
+| 3.4 | (optional) Parties answer themselves | ❌ | one email per party |
+
+## F4 · Words vs deeds
+
+Questions:
+- "Do they vote the way they talk?"
+- "They promised X: did they vote for it?"
+- "They answered 'agree': what do the votes say?"
+
+| # | Sub-feature | Status | Data |
+|---|---|---|---|
+| 4.1 | Plenary speeches vs the party's vote on that initiative | ❌ | Iniciativas + Diário |
+| 4.2 | Programme promises vs related votes | ❌ | F2 + F1 |
+| 4.3 | Questionnaire answer vs actual votes | ❌ | F3 + F1 |
+
+## F5 · Party profile
+
+Questions:
+- "Which parties exist, anyway?"
+- "What does this party actually do in Parliament?"
+- "Who are its real allies?"
+- "Do its deputies show up?"
+- "What did they try to change in the Budget?"
+- "What do they ask the Government about?"
+- "Who are these people?"
+
+| # | Sub-feature | Status | Data |
+|---|---|---|---|
+| 5.1 | What they propose: count, themes, approval rate | ✅ on the party page | Iniciativas |
+| 5.2 | Closest parties, split by Government vs other initiatives | ✅ on the party page | Iniciativas |
+| 5.7 | Latest initiatives; every count clickable to the list of initiatives behind it (type, theme, approved laws), each linked to its official page | ✅ on the party page | Iniciativas |
+| 5.8 | How it votes: % for / against / abstention in contested votes, and on Government proposals; each colour clickable to the list of those votes. Every initiative in a list shows its first-reading vote (same data as /votacoes) | ✅ on the party page | Iniciativas |
+| 5.9 | Election results (votes, %, seats) | ⏸ dropped for now: the legal result (CNE Mapa Oficial) is PDF only; the SGMAI data files are the provisional count and differ by a few hundred votes; AD (PSD + CDS-PP) has no separate figures | CNE / SGMAI |
+| 5.3 | Attendance: % present, absences and reasons | ❌ | Composição de Órgãos |
+| 5.4 | Budget: amendment proposals and how they voted | ❌ | Orçamento 2026 |
+| 5.5 | Questions to the Government and answer rate | ➡ moved to F6.4 (signed by deputies; the party figure is the sum) | Requerimentos |
+| 5.6 | Who they are | ➡ moved to F6 | Registo Biográfico |
+| 5.10 | Deputies by district, each name opens the deputy page (F6) | ✅ on the party page | Informação Base |
+
+Decisions (5.1, 5.2):
+- **Built from the same download as `votes.json`** (`tools/votes.mjs` + `tools/lib/activity.mjs` → `activity.json`), so the party page and the vote pages never describe different files.
+- **Proposals:** initiatives where the group is an author (`IniAutorGruposParlamentares`), by official type. Co-authored initiatives count for each author.
+- **Approval rate (option C):** projetos de lei only, both phases side by side: first reading (voted / approved / rejected / not voted, % approved of voted) and final overall vote (voted / approved / rejected). Projetos de resolução are counted but get **no** approval rate: they are voted in several different phases ("Votação Deliberação", "Votação final"…) and a two-phase rate would misrepresent them.
+- **Themes:** competent committee; none → "no competent committee named" (shown last). This is **not** "voted directly in plenary": many of these were never voted.
+- **Who votes with whom:** % of contested first-reading votes (laws and resolutions) where both groups took the same position; absent / split / not in the line don't count. Split by initiatives authored by the Government vs the rest (author field, never our own label of who governs).
+
+## F6 · Deputies
+
+*People, not parties. The party page lists its deputies; each name opens the deputy page.*
+
+Data: `tools/deputies-activity.mjs` (run after `parties.mjs` and `votes.mjs`) writes `data/deputados/<id>.json` per deputy plus `deputados/shared.json` (each initiative and question once: a group's deputies co-sign the same ones, so per-deputy copies were 55 MB). The `ReqTipo` code (EI/AL/AC) has no legend and is not shown.
+
+Questions:
+- "Who are these people?"
+- "What did they do before, and what else do they do now?"
+- "Which committees are they on?"
+- "What do they ask the Government about?"
+
+| # | Sub-feature | Status | Data |
+|---|---|---|---|
+| 6.1 | List `/deputados`: every current deputy, grouped by party (same order as the home page), with district and status | ✅ | Informação Base |
+| 6.2 | Deputy page `/deputado/:id`: every field of the official biography, with the official page's own headings | ✅ | Registo Biográfico |
+| 6.3 | Charts, grouped by party only: sex, and any other field the source gives in a form that can be counted without our own grouping | ❌ | Registo Biográfico |
+| 6.4 | Questions to the Government, each with recipients and answer dates; "com resposta" = at least one recipient answered; questions not yet in the Requerimentos file are labelled so | ✅ deputy page | Perguntas e Requerimentos + Atividade dos Deputados |
+| 6.5 | Votes where the deputy is named voting differently from their group, with the official vote line; matched by exact parliamentary name + group, never fuzzy | ✅ deputy page | Iniciativas (`votes.json`) + Atividade dos Deputados |
+| 6.6 | "O que faz no Parlamento": counts + clickable lists of initiatives signed (with their vote), plenary speeches (linked to the Diário page), rapporteur roles, hearings, votos, official trips | ✅ deputy page | Atividade dos Deputados |
+| 6.7 | Declarações de voto as the deputy's own speeches (Intev with type "Declaração de voto") could feed F1.6 without parsing the Diário | 💡 to discuss | Atividade dos Deputados |
+| 6.6 | Attendance (was 5.3) | ❌ blocked on the absence-code legend | Composição de Órgãos |
+
+Decisions (6.1, 6.2):
+- **Who is listed:** the same rule as the party page seats: current status starting with "Efetivo". Built in the same run as `parties.json` (`tools/parties.mjs` + `tools/lib/deputies.mjs` → `deputies.json`), from the same Informação Base download, so the two pages never disagree.
+- **No grouping of our own.** Grouped by party only. Profession, education, roles are shown word for word, never put into categories.
+- **Headings are the official page's own:** "Nome completo", "Data de nascimento", "Profissão", "Habilitações literárias", "Cargos que desempenha" (`FunAntiga = N`), "Cargos exercidos" (`FunAntiga = S`), "Títulos académicos e científicos", "Condecorações e Louvores", "Obras Publicadas", "Comissões Parlamentares a que pertence". The N / S split was checked against the official biography page.
+- **Coded fields without a legend are not shown:** `HabTipoId` (education level) and `HabEstado` in the file are codes with no legend. The official page writes "Doutoramento em Finanças" where the file only says "Finanças"; we show "Finanças" and link the official page. Level charts wait for an official legend.
+- **Sex:** shown as the file writes it (`CadSexo`: M / F). The official biography page does not show it.
+- **Missing field** → "A fonte não indica", never a guess.
+- **Not in the source:** nationality, place of birth, photo (the official photo exists at a stable URL; adding it means keeping a copy and hash per person, left for later).
+- **No rankings of people.** Official order or alphabetical; numbers without a podium.
+
+## Later / maybe
+
+- **Follow a law:** from filing to becoming law. "Did this become law?" (Iniciativas + Diplomas)
+- **Aggregate statistics:** needs a backend
+- **Upcoming votes:** "What are they voting next week?" (Agenda)
+
+## Cross-cutting
+
+- **Hover explanations (glossary):** terms like *generalidade*, *plenário*, *projeto de resolução*
+  are underlined; on hover (or tap, on mobile) the **official** definition appears, word for
+  word, from the [Assembleia da República Glossary](https://www.parlamento.pt/Paginas/Glossario.aspx)
+  (126 terms), with a link. Read automatically by `tools/glossary.mjs`, with a receipt. Terms not in the official
+  glossary get no explanation until there is an official source (e.g. the Regimento). Later: a simple AI sentence,
+  labelled, with the official text underneath.
+- **How Parliament works:** link to the official guide
+  ([PDF](https://www.parlamento.pt/ArquivoDocumentacao/Documents/Como-funciona-o-Parlamento.pdf)).
+- Methodology page: sources, formulas, selection rules, attendance codes
+- Automatic data refresh (scheduled pipeline, not a backend)
+- Tests, starting with scoring
+
+## Build order
+
+F5 → F1 (1.7 → 1.4 → 1.5 → 1.3) → F6 (6.1 → 6.2 → 6.3 → 6.4) → F4.1 → F2 → F3 → F4.2 / 4.3
+
+Verified data sources: [`ar-data-map.html`](ar-data-map.html).

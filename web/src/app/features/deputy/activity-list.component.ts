@@ -1,0 +1,81 @@
+import { Component, computed, input, signal } from '@angular/core';
+import { SourceRef } from '../../core/models/party.models';
+import { Vote } from '../../core/models/vote.models';
+import { ReceiptItem } from '../../core/provenance/provenance.service';
+import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { VoteSummaryComponent } from '../party/vote-summary.component';
+
+const PAGE = 10;
+
+/** One row of a deputy's activity, already in the words of the official file. */
+export interface ActivityRow {
+  key: string;
+  title: string;
+  url: string | null;
+  meta: string;
+  note?: string | null;
+  badge?: { text: string; tone: 'ok' | 'no' | 'muted' } | null;
+  vote?: Vote | null;
+}
+
+/** A deputy's activity of one kind: official text, dates, links, paginated. */
+@Component({
+  selector: 'vp-activity-list',
+  standalone: true,
+  imports: [SourceChipComponent, VoteSummaryComponent],
+  template: `
+    <div class="head">
+      <span>{{ rows().length }} {{ rows().length === 1 ? one() : many() }}, as mais recentes primeiro</span>
+      <vp-src [items]="receipt()" [title]="title()" />
+    </div>
+    <ol>
+      @for (r of visible(); track r.key) {
+        <li>
+          @if (r.url) { <a [href]="r.url" target="_blank" rel="noopener">{{ r.title }}</a> } @else { <span class="t">{{ r.title }}</span> }
+          <small>
+            @if (r.badge; as b) { <span class="badge" [class]="'badge ' + b.tone">{{ b.text }}</span> }
+            {{ r.meta }}
+          </small>
+          @if (r.note) { <p class="note">{{ r.note }}</p> }
+          @if (r.vote; as v) { <vp-vote-summary [vote]="v" [parties]="parties()" [highlight]="highlight()" /> }
+        </li>
+      }
+    </ol>
+    @if (rows().length > limit()) {
+      <button type="button" class="more" (click)="limit.set(limit() + page)">Mostrar mais ({{ rows().length - limit() }})</button>
+    }
+  `,
+  styles: `
+    :host { display: grid; gap: 8px; }
+    .head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    li { display: grid; gap: 3px; padding-left: 10px; border-left: 2px solid var(--green-soft); }
+    a, .t { color: var(--ink); font-size: 14px; line-height: 1.4; text-decoration-color: var(--line); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    a:hover { color: var(--green); text-decoration-color: var(--green); }
+    small { font-size: 12.5px; color: var(--muted); }
+    .note { margin: 0; font-size: 12.5px; color: var(--ink); white-space: pre-line; }
+    .badge { display: inline-block; font-weight: 600; border-radius: 999px; padding: 0 8px; margin-right: 4px; }
+    .badge.ok { color: var(--green); background: var(--green-soft); }
+    .badge.no { color: var(--red); background: #FBEAE8; }
+    .badge.muted { color: var(--muted); background: var(--bg); }
+    .more { justify-self: start; font: 500 12.5px var(--sans); color: var(--green); background: none; border: 1px solid var(--green); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  `
+})
+export class ActivityListComponent {
+  readonly rows = input.required<ActivityRow[]>();
+  readonly title = input.required<string>();
+  readonly src = input.required<SourceRef>();
+  readonly one = input('registo');
+  readonly many = input('registos');
+  readonly parties = input<string[]>([]);
+  readonly highlight = input<string>();
+
+  readonly page = PAGE;
+  readonly limit = signal(PAGE);
+  readonly visible = computed(() => this.rows().slice(0, this.limit()));
+
+  readonly receipt = computed((): ReceiptItem[] => [
+    { label: this.title(), value: String(this.rows().length), src: this.src() },
+    ...this.visible().map(r => ({ label: r.meta, value: r.title + (r.note ? '\n' + r.note : ''), src: this.src(), ...(r.url ? { verifyUrl: r.url } : {}) }))
+  ]);
+}
