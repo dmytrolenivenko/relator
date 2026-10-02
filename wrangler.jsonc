@@ -1,6 +1,6 @@
 // Cloudflare Worker that serves the built site (static assets only, no server code).
-// Live: .github/workflows/data.yml runs `wrangler deploy` from release.
-// Test: .github/workflows/preview.yml runs `wrangler versions upload` from master (preview address).
+// Live: .github/workflows/deploy-prod.yml runs `wrangler deploy` from release.
+// Test: .github/workflows/deploy-master.yml runs `wrangler versions upload` from master (preview address).
 {
   "name": "relator",
   "compatibility_date": "2026-10-02",

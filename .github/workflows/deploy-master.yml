@@ -3,8 +3,8 @@
 # The live site (release) is not touched. No data refresh, no R2: it uses the data committed in
 # master as it is.
 #
-# Needs the same repo secrets as data.yml: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
-name: preview
+# Needs the same repo secrets as deploy-prod.yml: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+name: Deploy MASTER (test site)
 
 on:
   push:

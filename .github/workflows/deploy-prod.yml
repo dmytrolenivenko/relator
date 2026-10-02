@@ -9,7 +9,7 @@
 #     Object Read & Write), CLOUDFLARE_API_TOKEN (Workers Scripts: Edit), CLOUDFLARE_ACCOUNT_ID, HC_PING_URL;
 #   - a Healthchecks.io check (daily, with grace) whose ping URL is HC_PING_URL: it alerts when
 #     the job stops running at all, which a failure email cannot.
-name: data
+name: Deploy PROD (release + daily data)
 
 on:
   schedule:

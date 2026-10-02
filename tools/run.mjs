@@ -221,5 +221,5 @@ console.log(`\nweb/public/data replaced: every script passed.${unused.length ? `
  * ------------------------------------------------------------------ */
 const changed = newCopies > 0 || removed.length > 0 || [...staged.keys()].some(rel => !unchanged.has(rel));
 console.log(changed ? 'Data changed: worth a commit.' : 'Same data as before (only the check times moved): nothing to commit.');
-// The daily job (.github/workflows/data.yml) commits only when this says so.
+// The daily job (.github/workflows/deploy-prod.yml) commits only when this says so.
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
