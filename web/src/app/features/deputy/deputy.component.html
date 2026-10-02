@@ -9,6 +9,7 @@
       </span>
       <h1>{{ d.name.value }} <vp-src [src]="d.name.src" label="Nome parlamentar" [value]="d.name.value" [verifyUrl]="bioUrl()" /></h1>
       <p class="official"><a [href]="bioUrl()" target="_blank" rel="noopener">Biografia na página oficial do Parlamento ↗</a></p>
+      <vp-checked [files]="checkedFiles()" />
     </div>
   </header>
 

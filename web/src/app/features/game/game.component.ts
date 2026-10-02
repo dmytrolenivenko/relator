@@ -7,6 +7,7 @@ import { TermComponent } from '../../core/glossary/term.component';
 import { Position, Vote } from '../../core/models/vote.models';
 import { PartiesService } from '../../core/parties.service';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { ANSWER_LABEL, Answer, PartyScore, Played, SCORE_RULE, points, score } from '../../core/scoring';
 import { VotesService } from '../../core/votes.service';
@@ -33,13 +34,14 @@ function spread<T>(items: T[], count: number): T[] {
 @Component({
   selector: 'vp-game',
   standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink, SourceChipComponent, TermComponent],
+  imports: [FormsModule, DatePipe, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent],
   templateUrl: './game.component.html',
   styleUrl: './game.component.css'
 })
 export class GameComponent {
   readonly file = toSignal(inject(VotesService).file$);
   private readonly partiesFile = toSignal(inject(PartiesService).file$);
+  readonly checkedFiles = computed(() => [this.file(), this.partiesFile()]);
 
   readonly step = signal<Step>('setup');
 

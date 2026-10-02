@@ -10,6 +10,7 @@
       constam da lista de grupos parlamentares do Parlamento. Os outros <strong>{{ outside().length }}</strong><vp-src [items]="othersItems()" title="Partidos registados sem deputados" />
       não constam dessa lista.
     </p>
+    <vp-checked [files]="checkedFiles()" />
   </section>
 
   <section aria-labelledby="hemi-title" class="hemi">
@@ -102,7 +103,7 @@
     <a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">parlamento.pt · Dados Abertos ↗</a>
     e do
     <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>,
-    recolhidos a {{ d.generatedAt | date:'d MMMM y':'':'pt' }}. <a routerLink="/dados">Ver todas as fontes</a>
+    <a routerLink="/dados" fragment="fontes">Ver todas as fontes</a>
   </p>
 } @else {
   <p class="loading">A carregar…</p>

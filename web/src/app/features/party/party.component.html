@@ -17,6 +17,7 @@
         <p class="official">No registo: {{ p.registerNote.value }}
           <vp-src [src]="p.registerNote.src" label="Nota no registo" [value]="p.registerNote.value" [verifyUrl]="registerUrl" /></p>
       }
+      <vp-checked [files]="checkedFiles()" />
     </div>
   </header>
 

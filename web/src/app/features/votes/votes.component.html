@@ -11,6 +11,7 @@
       <strong>{{ f.votes.length }}</strong> na legislatura
       <vp-src [items]="totalItems()" title="Votações nesta página" />
     </p>
+    <vp-checked [files]="checkedFiles()" />
   </section>
 
   <section class="filters" aria-label="Filtros">

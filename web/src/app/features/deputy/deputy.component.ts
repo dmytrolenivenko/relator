@@ -15,6 +15,7 @@ import { Fact } from '../../core/models/party.models';
 import { Organ } from '../../core/models/deputy.models';
 import { PartiesService } from '../../core/parties.service';
 import { BIO_URL } from '../../core/provenance/party-receipts';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 
 /** Text lists of the biography, under the official biography page's own headings. */
@@ -37,7 +38,7 @@ const ORGAN_SECTIONS = [
 @Component({
   selector: 'vp-deputy',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent],
+  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent],
   templateUrl: './deputy.component.html',
   styleUrl: './deputy.component.css'
 })
@@ -68,6 +69,7 @@ export class DeputyComponent {
   ));
   readonly shared = toSignal(this.activityService.shared$);
   private readonly votesFile = toSignal(inject(VotesService).file$);
+  readonly checkedFiles = computed(() => [this.file(), this.parties(), this.activity(), this.shared(), this.votesFile()]);
 
   private readonly votesByIni = computed(() => {
     const map = new Map<string, Vote>();

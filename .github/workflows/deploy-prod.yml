@@ -1,5 +1,5 @@
 # Daily data refresh: download the official files, rebuild the data, archive new copies in R2,
-# commit the data, build the site and deploy it to Cloudflare Workers (static assets, wrangler.jsonc). Each step runs only if the
+# keep a dated copy of the ready data in R2 (history/) when it changed, commit the data, build the site and deploy it to Cloudflare Workers (static assets, wrangler.jsonc). Each step runs only if the
 # previous one passed; any failure fails the job (GitHub emails) and the site stays as it was.
 #
 # Must exist before the first run:
@@ -48,6 +48,15 @@ jobs:
         id: data
         run: npm run data
         env:
+          VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
+          VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
+
+      # A day the data changed: a copy of the ready data in R2 (history/<date>/), for statistics over
+      # the years. Runs every day anyway, to rewrite the list of saved days (history.json).
+      - name: History
+        run: npm run history
+        env:
+          VP_DATA_CHANGED: ${{ steps.data.outputs.changed }}
           VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
           VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
 

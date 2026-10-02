@@ -10,6 +10,7 @@ import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { ptDate } from '../votes/vote-receipts';
 import { PartiesService } from '../../core/parties.service';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { BIO_URL, DEPUTIES_LIST_URL, GROUPS_URL, REGISTER_URL, partyCardItems, registerDate } from '../../core/provenance/party-receipts';
 import { NO_THEME_LABEL, allyItems, closestItems, contestedItems, lawItems, profileItems, proposalItems, summaryItems, themeItems } from './activity-receipts';
@@ -20,7 +21,7 @@ import { VoteListComponent } from './vote-list.component';
 @Component({
   selector: 'vp-party',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, DatePipe, InitiativeListComponent, VoteListComponent],
+  imports: [RouterLink, SourceChipComponent, TermComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent],
   templateUrl: './party.component.html',
   styleUrl: './party.component.css'
 })
@@ -79,6 +80,7 @@ export class PartyComponent {
 
   /** Same file as /votacoes, so a vote looks the same everywhere. */
   readonly votesFile = toSignal(inject(VotesService).file$);
+  readonly checkedFiles = computed(() => [this.file(), this.activityFile(), this.votesFile()]);
 
   /** First-reading vote of each initiative (the most recent one if there were several). */
   readonly votesByIni = computed(() => {

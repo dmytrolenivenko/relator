@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -9,13 +8,14 @@ import {
 } from '../../core/provenance/party-receipts';
 import { ptDate } from '../votes/vote-receipts';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 
 /** Home: every party that legally exists, the ones in parliament first. */
 @Component({
   selector: 'vp-parties',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, DatePipe],
+  imports: [RouterLink, SourceChipComponent, CheckedTagComponent],
   templateUrl: './parties.component.html',
   styleUrl: './parties.component.css'
 })
@@ -23,6 +23,7 @@ export class PartiesComponent {
   private readonly file = toSignal(inject(PartiesService).file$);
 
   readonly data = computed(() => this.file());
+  readonly checkedFiles = computed(() => [this.file()]);
   readonly inParliament = computed(() => this.file()?.parties.filter(p => p.inParliament) ?? []);
   readonly outside = computed(() => this.file()?.parties.filter(p => !p.inParliament) ?? []);
 

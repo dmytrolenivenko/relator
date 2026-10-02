@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { TermComponent } from '../../core/glossary/term.component';
 import { Position, Vote } from '../../core/models/vote.models';
 import { sourceKey } from '../../core/provenance/provenance.service';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VotesService } from '../../core/votes.service';
 import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItems } from './vote-receipts';
@@ -17,12 +18,13 @@ const PAGE = 40;
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [FormsModule, DatePipe, SourceChipComponent, TermComponent],
+  imports: [FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
 export class VotesComponent {
   readonly file = toSignal(inject(VotesService).file$);
+  readonly checkedFiles = computed(() => [this.file()]);
 
   readonly kind = signal<KindFilter>('lei');
   readonly theme = signal<string>('all');     // theme id, 'none' or 'all'

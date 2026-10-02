@@ -6,19 +6,21 @@ import { TermComponent } from '../../core/glossary/term.component';
 import { DeputyProfile } from '../../core/models/deputy.models';
 import { PartiesService } from '../../core/parties.service';
 import { DEPUTIES_LIST_URL } from '../../core/provenance/party-receipts';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 
 /** Every current deputy, grouped by party only, in the home page's party order; names alphabetical. */
 @Component({
   selector: 'vp-deputies',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent],
+  imports: [RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent],
   template: `
     <section class="intro">
       <h1><vp-term t="Deputado">Deputados</vp-term></h1>
       @if (file(); as f) {
         <p class="lede">Os {{ f.deputies.length }} deputados em funções na legislatura {{ f.legislature }}, por partido.
           Abre um partido para ver os deputados; cada nome abre a página do deputado.</p>
+        <vp-checked [files]="checkedFiles()" />
       }
     </section>
 
@@ -96,6 +98,7 @@ export class DeputiesComponent {
   private readonly parties = toSignal(inject(PartiesService).file$);
 
   readonly deputiesListUrl = DEPUTIES_LIST_URL;
+  readonly checkedFiles = computed(() => [this.file(), this.parties()]);
 
   /** Party order, names and logos from parties.json; the people from deputies.json (same download). */
   readonly groups = computed(() => {
