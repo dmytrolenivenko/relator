@@ -1,0 +1,14 @@
+// Cloudflare Worker that serves the built site (static assets only, no server code).
+// Live: .github/workflows/data.yml runs `wrangler deploy` from release.
+// Test: .github/workflows/preview.yml runs `wrangler versions upload` from master (preview address).
+{
+  "name": "relator",
+  "compatibility_date": "2026-10-02",
+  "assets": {
+    "directory": "./web/dist/relator-web/browser",
+    // Angular routes (/partido/psd …) have no file of their own: serve index.html for them.
+    "not_found_handling": "single-page-application"
+  },
+  // Preview addresses for master's test versions.
+  "preview_urls": true
+}

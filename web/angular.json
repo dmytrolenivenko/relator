@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "votapatriota-web": {
+    "relator-web": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -12,7 +12,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/votapatriota-web",
+            "outputPath": "dist/relator-web",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -31,7 +31,14 @@
           },
           "configurations": {
             "production": {
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "assets": [
+                {
+                  "glob": "**/*",
+                  "input": "public",
+                  "ignore": ["data/raw/**"]
+                }
+              ]
             },
             "development": {
               "optimization": false,
@@ -44,10 +51,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "votapatriota-web:build:production"
+              "buildTarget": "relator-web:build:production"
             },
             "development": {
-              "buildTarget": "votapatriota-web:build:development"
+              "buildTarget": "relator-web:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -30,6 +30,7 @@ export const RULES = {
     '"Publicados sem votação final global no ficheiro" = projetos de lei com a fase "Lei (Publicação DR)" mas sem votação na fase "Votação final global" no ficheiro oficial.',
   themes:
     'Tema = a comissão que o Parlamento marcou como competente (Comissao[] com Competente = "S") mais recentemente. ' +
+    'Nome = nome oficial da comissão (Composição de Órgãos); uma comissão que não está entre as permanentes (por exemplo, eventual) tem o nome do campo Nome do ficheiro Iniciativas. ' +
     'Sem essa indicação: "sem comissão competente indicada".',
   latest:
     `As ${LATEST} iniciativas do grupo com a data de entrada (fase "Entrada") mais recente; na mesma data, a de número de iniciativa (IniId) mais alto primeiro. ` +
@@ -51,14 +52,22 @@ const RESULTS = new Set(['Aprovado', 'Rejeitado']);
 const pct = (a, b) => (b ? Math.round((100 * a) / b) : null);
 const single = p => p === 'F' || p === 'C' || p === 'A';
 
-/** The vote of a phase; the most recent when a phase was voted more than once. */
-function phaseVote(events, re) {
+/**
+ * The vote of a phase; the most recent when a phase was voted more than once.
+ * `oneResult`: several votes in the phase (e.g. one final vote per text) must agree, or the
+ * initiative has no single result to count and the script stops rather than pick one.
+ */
+function phaseVote(events, re, { oneResult = false, iniId } = {}) {
   const votes = events
     .filter(e => re.test(e.Fase || ''))
     .flatMap(e => (e.Votacao || []).map(v => ({ ...v, date: v.data ?? e.DataFase ?? '' })));
   votes.sort((a, b) => a.date.localeCompare(b.date) || Number(a.id) - Number(b.id));
   const v = votes.at(-1);
   if (v && !RESULTS.has(v.resultado)) throw new Error(`Unexpected vote result "${v.resultado}" (vote ${v.id}) — the format may have changed.`);
+  if (oneResult && new Set(votes.map(x => x.resultado)).size > 1) {
+    throw new Error(`Initiative ${iniId}: its final overall votes have different results (${votes.map(x => `${x.id} ${x.resultado}`).join(', ')}). ` +
+      'The law counts need a rule for this case before publishing.');
+  }
   return v ?? null;
 }
 
@@ -110,7 +119,7 @@ export function buildActivity({ initiatives, parties, themeOf, rows }) {
     const theme = themeOf(i);
     const isLaw = i.IniDescTipo === 'Projeto de Lei';
     const gen = isLaw ? phaseVote(events, /^votação na generalidade/i) : null;
-    const fin = isLaw ? phaseVote(events, /^votação final global/i) : null;
+    const fin = isLaw ? phaseVote(events, /^votação final global/i, { oneResult: true, iniId: i.IniId }) : null;
     const ref = initiativeRef(i, events, theme, fin);
     refs[ref.iniId] = ref;
 

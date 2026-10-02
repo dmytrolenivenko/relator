@@ -68,11 +68,13 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
         note: v.line
       }));
     case 'rapporteur':
+      // Newest first across the three kinds, no date last. A record the official file repeats is
+      // shown (and counted) as many times as the file has it, so keys carry the position.
       return [
-        ...a.rapporteur.initiatives.map(i => ({ key: 'i' + i.iniId, title: i.title ?? '—', url: i.url, meta: [`Relator · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · ') })),
-        ...a.rapporteur.petitions.map(p => ({ key: 'p' + p.id, title: p.subject ?? '—', url: null, meta: `Relator · Petição ${p.number} · ${ptDate(p.date)}` })),
-        ...a.rapporteur.european.map(e => ({ key: 'e' + e.id, title: e.title ?? '—', url: null, meta: `Relator · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}` }))
-      ];
+        ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, meta: [`Relator · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · ') })),
+        ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relator · Petição ${p.number} · ${ptDate(p.date)}` })),
+        ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relator · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}` }))
+      ].sort((x, y) => (y.date ?? '').localeCompare(x.date ?? '')).map(({ date, ...row }) => row);
     case 'hearings':
       return a.hearings.map(h => ({
         key: h.kind + h.id, title: h.subject ?? '—', url: null,

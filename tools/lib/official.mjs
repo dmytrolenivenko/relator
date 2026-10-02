@@ -1,6 +1,7 @@
 /**
- * Shared by every tools/*.mjs script: download an official file, keep an untouched
- * copy, and return the receipt the site shows (URL, SHA-256, bytes, time).
+ * Shared by every tools/*.mjs script: download an official file (once per run, with a
+ * timeout), keep an untouched copy, and return the receipt the site shows (URL, SHA-256,
+ * bytes, time).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,13 +30,25 @@ export const AR_LICENCE_URL = `${AR}/Cidadania/Paginas/DadosAbertos.aspx`;
 
 export const sha256 = buf => crypto.createHash('sha256').update(buf).digest('hex');
 
-/** Fetch with a browser-like user agent (some parlamento.pt pages return less without one) and one retry. */
+const DOWNLOAD_TIMEOUT_MS = 5 * 60 * 1000; // a stalled connection fails (and is retried) instead of hanging the run
+// Set by tools/run.mjs: within one run, a URL is downloaded once and every later script reads the
+// same bytes, so parties.mjs and votes.mjs cite the same version of the files they share.
+const CACHE_DIR = process.env.VP_CACHE_DIR ? path.resolve(process.env.VP_CACHE_DIR) : null;
+
+/** Fetch with a browser-like user agent (some parlamento.pt pages return less without one), a timeout and two retries. */
 export async function download(url) {
+  const cached = CACHE_DIR && path.join(CACHE_DIR, sha256(url));
+  if (cached && fs.existsSync(cached)) return fs.readFileSync(cached);
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (votapatriota ingest)' } });
+      const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (relator.pt ingest)' }, signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });
       if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-      return Buffer.from(await res.arrayBuffer());
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (cached) {
+        fs.mkdirSync(CACHE_DIR, { recursive: true });
+        fs.writeFileSync(cached, buf);
+      }
+      return buf;
     } catch (err) {
       if (attempt >= 3) throw err;
       await new Promise(r => setTimeout(r, 2000 * attempt));
@@ -44,9 +57,10 @@ export async function download(url) {
 }
 
 /**
- * Saves the raw bytes untouched and returns the receipt shown on the site.
- * The copy's name starts with its fingerprint, so two scripts that download the same
- * dataset at different moments never overwrite each other's copy.
+ * Saves the raw bytes untouched and returns the receipt shown on the site (`meta` may carry a
+ * `note` for the reader). The copy's name starts with its fingerprint, so a new copy never
+ * replaces one in use. Whether it is kept is decided after the run by tools/run.mjs: only
+ * when the data we publish changed.
  */
 export function keepRaw(fileName, buf, meta) {
   const hash = sha256(buf);
@@ -57,28 +71,6 @@ export function keepRaw(fileName, buf, meta) {
     ...meta, fileName, copy: `data/raw/${copyName}`,
     bytes: buf.length, sha256: hash, fetchedAt: new Date().toISOString()
   };
-}
-
-/**
- * For official HTML pages whose technical parts (ids, tokens, a timestamp) change on every
- * request: "same or new" is decided by the extracted content, not by the bytes.
- * Same content as the live file's receipt → that copy stays the receipt, only fetchedAt
- * moves (copiedAt keeps when the copy was taken). New content → a new copy, as keepRaw.
- * `note` tells the reader why a fresh download never matches our fingerprint.
- */
-export function keepRawByContent(fileName, buf, meta, content, { liveFile, note }) {
-  const contentSha256 = sha256(Buffer.from(JSON.stringify(content)));
-  const liveJson = path.join(LIVE_DIR, liveFile);
-  const live = fs.existsSync(liveJson) ? JSON.parse(fs.readFileSync(liveJson, 'utf8')) : null;
-  const prev = live?.sources?.find(s => s.id.split(':')[0] === meta.id);
-  if (prev?.contentSha256 === contentSha256 && fs.existsSync(localCopy(prev.copy))) {
-    return {
-      ...meta, fileName: prev.fileName, copy: prev.copy, bytes: prev.bytes, sha256: prev.sha256,
-      contentSha256, note, copiedAt: prev.copiedAt ?? prev.fetchedAt, fetchedAt: new Date().toISOString()
-    };
-  }
-  const receipt = keepRaw(fileName, buf, meta);
-  return { ...receipt, contentSha256, note, copiedAt: receipt.fetchedAt };
 }
 
 // Numeric entities first (&#58; is ":"), then the named ones the official pages use.
@@ -150,8 +142,31 @@ function keyReceipts(obj) {
   return { ...walk(obj), sources: obj.sources.map(s => ({ ...s, id: keyOf.get(s.id) })) };
 }
 
+/** Every `source` reference in an output object. */
+export function citedSources(v, into = new Set()) {
+  if (Array.isArray(v)) v.forEach(x => citedSources(x, into));
+  else if (v && typeof v === 'object') {
+    for (const [k, x] of Object.entries(v)) k === 'source' && typeof x === 'string' ? into.add(x) : citedSources(x, into);
+  }
+  return into;
+}
+
+/**
+ * Stops on a file the site could not back up: a value citing a receipt the file does not carry
+ * (its "fonte" would lead to no official file), or receipts from different legislatures
+ * (e.g. right after an election, one official page already on the new one and another not yet).
+ */
+export function assertReceipts(where, obj) {
+  const ids = new Set((obj.sources ?? []).map(s => s.id));
+  const missing = [...citedSources(obj)].filter(k => !ids.has(k));
+  if (missing.length) throw new Error(`${where}: values cite receipts the file does not carry: ${missing.join(', ')}. Nothing published.`);
+  const legislatures = new Set([obj.legislature, ...(obj.sources ?? []).map(s => s.legislature)].filter(Boolean));
+  if (legislatures.size > 1) throw new Error(`${where}: official files from different legislatures (${[...legislatures].join(', ')}). The official pages may still be updating after an election. Nothing published.`);
+}
+
 export function writeOut(fileName, raw, { compact = false } = {}) {
   const obj = keyReceipts(raw);
+  assertReceipts(fileName, obj);
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(path.join(OUT_DIR, fileName), compact ? JSON.stringify(obj) : JSON.stringify(obj, null, 2));
 }

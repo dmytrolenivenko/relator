@@ -26,15 +26,13 @@ export interface Source {
   licenceUrl?: string;
   legislature?: string;
   fileName: string;
-  /** Our untouched copy, published with the site. */
+  /** Our untouched copy (local path). The site links to its permanent archive copy when there is one. */
   copy: string;
   bytes: number;
   sha256: string;
   /** Last time the official file was checked. */
   fetchedAt: string;
-  /** HTML pages only: fingerprint of the extracted content, which decides "same or new". */
-  contentSha256?: string;
-  /** When our copy was taken, if earlier than fetchedAt (content unchanged since). */
+  /** When our copy was taken, if earlier than fetchedAt (the data we publish has not changed since). */
   copiedAt?: string;
   /** Why a fresh download of this file never matches our fingerprint. */
   note?: string;

@@ -1,5 +1,5 @@
 /**
- * deputies-activity.mjs — votapatriota.pt
+ * deputies-activity.mjs — relator.pt
  *
  * Writes web/public/data/deputados/<id>.json, one small file per current deputy, plus
  * deputados/shared.json with every initiative and question once (a group's deputies co-sign
@@ -59,6 +59,8 @@ const requerimentos = await fetchArDataset('DAPerguntasRequerimentos', 'ar-reque
 
 const iniReceipt = votesFile.sources.find(s => s.id.startsWith('ar-iniciativas'));
 if (!iniReceipt) throw new Error('votes.json has no Iniciativas receipt.');
+// Back to the plain id: writeOut keys it again, to the same "ar-iniciativas:<hash>".
+const iniSource = { ...iniReceipt, id: 'ar-iniciativas' };
 
 const reqById = new Map(requerimentos.data.map(r => [String(r.Id), r]));
 const records = atividade.data;
@@ -234,7 +236,7 @@ for (const id of pageIds) {
     id,
     name: rec.Deputado.DepNomeParlamentar,
     src: SRC,
-    sources: [atividade.receipt, requerimentos.receipt, iniReceipt.id.includes(':') ? { ...iniReceipt, id: 'ar-iniciativas' } : iniReceipt],
+    sources: [atividade.receipt, requerimentos.receipt, iniSource],
     initiatives, speeches, questions, rapporteur, hearings, votos, trips, dissent
   }, { compact: true });
 }
@@ -247,7 +249,7 @@ writeOut(path.join('deputados', 'shared.json'), {
   generatedAt: new Date().toISOString(),
   legislature: atividade.legislature,
   src: SRC,
-  sources: [atividade.receipt, requerimentos.receipt],
+  sources: [atividade.receipt, requerimentos.receipt, iniSource], // SRC.dissent cites it
   initiatives: sharedInitiatives,
   questions: sharedQuestions
 }, { compact: true });

@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { LoadErrorService } from './core/load-error.service';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
 
 @Component({
@@ -9,7 +10,7 @@ import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component
   template: `
     <div class="flag" aria-hidden="true"><span class="g"></span><span class="r"></span></div>
     <header class="top">
-      <a class="brand" routerLink="/">Vota<span>Patriota</span></a>
+      <a class="brand" routerLink="/">Relator<span>.pt</span></a>
       <nav>
         <a routerLink="/" routerLinkActive="on" [routerLinkActiveOptions]="{ exact: true }">Partidos</a>
         <a routerLink="/deputados" routerLinkActive="on">Deputados</a>
@@ -19,6 +20,9 @@ import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component
       </nav>
     </header>
     <main>
+      @if (loadError.failed()) {
+        <p class="load-error" role="alert">Não foi possível carregar os dados. Verifica a ligação e recarrega a página.</p>
+      }
       <router-outlet />
     </main>
     <footer>
@@ -45,7 +49,10 @@ import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component
     nav a:hover { color: var(--ink); background: var(--bg); }
     nav a.on { color: var(--green); background: var(--green-soft); font-weight: 600; }
     main { padding-block: 16px 64px; }
+    .load-error { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--red); border-left-width: 4px; border-radius: 8px; background: var(--surface); font-size: 14px; }
     footer { padding-block: 24px 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   `
 })
-export class AppComponent {}
+export class AppComponent {
+  readonly loadError = inject(LoadErrorService);
+}

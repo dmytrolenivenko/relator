@@ -1,5 +1,5 @@
 /**
- * parties.mjs — votapatriota.pt
+ * parties.mjs — relator.pt
  *
  * Builds web/public/data/parties.json: every party that legally exists in Portugal,
  * and, for the ones in parliament, seats, parliamentary leader and deputies.

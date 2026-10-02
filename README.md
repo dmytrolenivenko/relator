@@ -1,4 +1,4 @@
-# Vota Patriota
+# Relator.pt
 
 Helps a citizen see which party they are closest to, by comparing what they think with **what the parties actually did** in Parliament, not with what they promised.
 
@@ -123,7 +123,7 @@ The civic site has no backend, on purpose:
 A server in front of static files would add a deploy target, CORS and latency, for nothing. The real "backend" is `tools/`: it runs at build time, not in production.
 
 ```
-votapatriota/
+relator/
   tools/
     lib/official.mjs                download + receipt, shared
     parties.mjs                     -> web/public/data/parties.json, logos/
@@ -188,7 +188,7 @@ Not included: plenary votes of other phases (final overall vote, especialidade),
 
 - A vote is not always a conviction: there is party discipline and procedural tactics. Where a party explained its vote, that explanation should be shown.
 - Only parties in Parliament's group list can be scored.
-- The name "Vota Patriota" may read as politically coloured; a neutral brand is under consideration.
+- Renamed from "Vota Patriota" to Relator.pt (2026-10-02) for a neutral brand.
 
 ## Documents
 

@@ -1,5 +1,5 @@
 {
-  "name": "votapatriota",
+  "name": "relator",
   "private": true,
   "description": "Data pipeline: official files -> staging -> web/public/data (only if every script passed), then the permanent archive. Each step stops on any doubt.",
   "scripts": {

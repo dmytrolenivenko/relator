@@ -39,8 +39,8 @@ import { HowComponent } from '../how/how.component';
             <h2><a [href]="s.page" target="_blank" rel="noopener">{{ s.name }} ↗</a></h2>
             <dl>
               <dt>Ficheiro</dt><dd><code>{{ s.fileName }}</code> · {{ s.bytes | number:'1.0-0':'pt' }} bytes</dd>
-              <dt>Descarregado</dt><dd>{{ s.fetchedAt | date:'d MMM y, HH:mm':'':'pt' }}</dd>
-              @if (s.copiedAt && s.copiedAt !== s.fetchedAt) { <dt>Cópia de</dt><dd>{{ s.copiedAt | date:'d MMM y, HH:mm':'':'pt' }} (o texto não mudou desde então)</dd> }
+              <dt>Verificado</dt><dd>{{ s.fetchedAt | date:'d MMM y, HH:mm':'':'pt' }}</dd>
+              @if (s.copiedAt && s.copiedAt !== s.fetchedAt) { <dt>Cópia de</dt><dd>{{ s.copiedAt | date:'d MMM y, HH:mm':'':'pt' }} (os dados publicados não mudaram desde então)</dd> }
               @if (s.legislature) { <dt>Legislatura</dt><dd>{{ s.legislature }}</dd> }
               <dt>Licença</dt><dd>{{ s.licence }} · <a [href]="s.licenceUrl ?? s.page" target="_blank" rel="noopener">ver na página oficial ↗</a></dd>
               <dt>SHA-256</dt><dd><code class="hash">{{ s.sha256 }}</code></dd>
@@ -48,8 +48,7 @@ import { HowComponent } from '../how/how.component';
             @if (s.note) { <p class="note">{{ s.note }}</p> }
             <div class="actions">
               <a [href]="s.url" target="_blank" rel="noopener">Ficheiro oficial ↗</a>
-              <a [href]="s.copy" target="_blank" rel="noopener">A nossa cópia ↗</a>
-              @if (archive.urlOf(s.sha256); as a) { <a [href]="a" target="_blank" rel="noopener">Arquivo permanente ↗</a> }
+              <a [href]="archive.urlOf(s.sha256) ?? s.copy" target="_blank" rel="noopener">A nossa cópia ↗</a>
             </div>
           </li>
         }
@@ -62,8 +61,7 @@ import { HowComponent } from '../how/how.component';
           <ul>
             @for (l of logos(); track l.code) {
               <li><b>{{ l.code }}</b> · <a [href]="l.logo.sourceUrl" target="_blank" rel="noopener">original ↗</a> ·
-                <a [href]="l.logo.path" target="_blank" rel="noopener">a nossa cópia ↗</a>
-                @if (archive.urlOf(l.logo.sha256); as a) { · <a [href]="a" target="_blank" rel="noopener">arquivo permanente ↗</a> }<br><code class="hash">{{ l.logo.sha256 }}</code></li>
+                <a [href]="archive.urlOf(l.logo.sha256) ?? l.logo.path" target="_blank" rel="noopener">a nossa cópia ↗</a><br><code class="hash">{{ l.logo.sha256 }}</code></li>
             }
           </ul>
         </section>
@@ -84,9 +82,9 @@ import { HowComponent } from '../how/how.component';
               no Mac ou Linux <code>shasum -a 256 NOME</code>.</li>
           <li>Compara com o valor acima. Se for igual, o ficheiro é exactamente o que usámos.</li>
         </ol>
-        <p>Se o ficheiro oficial de hoje der outro valor, não é igual, byte a byte, ao que usámos: pode ser uma versão nova dos dados.
-           Algumas páginas HTML mudam em partes técnicas a cada pedido; essas estão assinaladas na própria ficha, e aí compara-se o texto, não a impressão digital.
-           A nossa cópia é exactamente a versão usada neste site, na data indicada.</p>
+        <p>Se o ficheiro oficial de hoje der outro valor, ou é uma versão nova, ou mudaram partes que não usamos
+           (algumas páginas HTML mudam partes técnicas a cada pedido; essas estão assinaladas na própria ficha). Para saber qual, compara o conteúdo.
+           Só guardamos uma cópia nova quando os dados que publicamos mudam: a nossa cópia é a versão que produziu os dados mostrados.</p>
         <p>As regras (o que conta como lugar, quem é líder, como se lê uma votação, etc.) estão escritas no botão
            <span class="chip">fonte</span> de cada valor e no código, em <code>tools/</code>.</p>
       </section>

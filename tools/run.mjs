@@ -1,16 +1,23 @@
 /**
- * run.mjs — votapatriota.pt
+ * run.mjs — relator.pt
  *
  * Runs every data script into a staging folder, and replaces web/public/data only when all of
  * them passed. All or nothing: the site shows one complete run, or the previous one.
  * Never a half-written folder, never files from two different downloads mixed together.
  *
  *   1. empties .data-next/ and runs each script with VP_OUT_DIR pointing at it;
- *      later scripts read the earlier ones' output from there, never from an older run;
+ *      later scripts read the earlier ones' output from there, never from an older run.
+ *      VP_CACHE_DIR makes every script reuse the bytes of a URL already downloaded this run,
+ *      so a file used by two scripts is one version, cited by one receipt;
  *   2. any script fails → stops, web/public/data is untouched, .data-next/ is kept to inspect;
- *   3. all passed → moves raw/ across (fingerprint-named copies, kept from every run),
- *      then swaps the folders. Files of the old run that the new one no longer writes
- *      (a former deputy, a deregistered party's logo) go with the old folder.
+ *   3. all passed → keeps a new copy of an official file only when the data we publish changed.
+ *      A file whose fingerprint changed (the glossary page changes ids and a timestamp on every
+ *      request) but whose JSON output is the same as the live one keeps the previous copy as
+ *      its receipt: nothing new to archive, and the archive (locked forever) stays small;
+ *   4. moves raw/ across, then swaps the folders. Files of the old run that the new one no longer
+ *      writes (a former deputy, a deregistered party's logo) go with the old folder;
+ *   5. deletes the raw copies no receipt points to any more;
+ *   6. says whether the data changed (only check times moved = no); the daily job commits only then.
  *
  * archive.mjs is not part of this: it runs after, on the published folder (`npm run data`).
  * Usage: node tools/run.mjs
@@ -18,10 +25,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, LIVE_DIR } from './lib/official.mjs';
+import { ROOT, LIVE_DIR, RAW_DIR, localCopy, citedSources as cited, assertReceipts } from './lib/official.mjs';
 
 const STAGING = path.join(ROOT, '.data-next');
 const PREVIOUS = path.join(ROOT, '.data-prev');
+const CACHE = path.join(ROOT, '.data-cache');
 const BIG = ['--max-old-space-size=4096']; // the Iniciativas and Atividade files are ~100 MB of JSON
 
 // Order matters: deputies-activity.mjs reads deputies.json (parties.mjs) and votes.json (votes.mjs).
@@ -37,20 +45,136 @@ const STEPS = [
  * ------------------------------------------------------------------ */
 fs.rmSync(STAGING, { recursive: true, force: true });
 fs.mkdirSync(STAGING, { recursive: true });
+fs.rmSync(CACHE, { recursive: true, force: true });
 
 for (const step of STEPS) {
   console.log(`\n── ${step.script}`);
   const res = spawnSync(process.execPath, [...step.args, path.join(ROOT, 'tools', step.script)], {
-    stdio: 'inherit', env: { ...process.env, VP_OUT_DIR: STAGING }
+    stdio: 'inherit', env: { ...process.env, VP_OUT_DIR: STAGING, VP_CACHE_DIR: CACHE }
   });
   if (res.status !== 0) {
+    fs.rmSync(CACHE, { recursive: true, force: true });
     console.error(`\n${step.script} failed (exit ${res.status ?? res.signal}). web/public/data not changed; this run's partial output is in .data-next/.`);
     process.exit(1);
   }
 }
+fs.rmSync(CACHE, { recursive: true, force: true });
 
 /* ------------------------------------------------------------------ *
- * 3. Swap — each step undone if the next one fails
+ * 3. Same data → keep the previous copy as the receipt
+ * ------------------------------------------------------------------ */
+/** Every data JSON under a folder, as paths relative to it ("votes.json", "deputados/1132.json"). */
+function jsonFiles(dir, sub = '') {
+  if (!fs.existsSync(path.join(dir, sub))) return [];
+  return fs.readdirSync(path.join(dir, sub), { withFileTypes: true }).flatMap(e => {
+    const rel = path.join(sub, e.name);
+    if (e.isDirectory()) return e.name === 'raw' || e.name === 'logos' ? [] : jsonFiles(dir, rel);
+    return e.name.endsWith('.json') && rel !== 'archive.json' ? [rel] : [];
+  });
+}
+const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+const baseId = key => key.split(':')[0];
+
+/** What the reader sees: no run times, no receipts, no fingerprint in the source references. */
+function normalise(v) {
+  if (Array.isArray(v)) return v.map(normalise);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const [k, x] of Object.entries(v)) {
+      if (k === 'generatedAt' || k === 'sources') continue;
+      out[k] = k === 'source' && typeof x === 'string' ? baseId(x) : normalise(x);
+    }
+    return out;
+  }
+  return v;
+}
+
+const staged = new Map(jsonFiles(STAGING).map(rel => [rel, { text: fs.readFileSync(path.join(STAGING, rel), 'utf8') }]));
+for (const f of staged.values()) f.data = JSON.parse(f.text);
+
+// Every value backed by a receipt in its own file, and the whole run from one legislature.
+// Stops before the swap: the site keeps the previous, consistent data.
+for (const [rel, f] of staged) assertReceipts(rel, f.data);
+const legislatures = new Map(); // legislature → files that carry it
+for (const [rel, f] of staged) {
+  for (const l of new Set([f.data.legislature, ...(f.data.sources ?? []).map(s => s.legislature)].filter(Boolean))) {
+    legislatures.set(l, [...(legislatures.get(l) ?? []), rel]);
+  }
+}
+if (legislatures.size > 1) {
+  const list = [...legislatures].map(([l, files]) => `${l} (${files.slice(0, 3).join(', ')}${files.length > 3 ? ', …' : ''})`);
+  throw new Error(`This run mixes legislatures: ${list.join(' vs ')}. The official pages may still be updating after an election. web/public/data not changed.`);
+}
+const liveArchive = fs.existsSync(path.join(LIVE_DIR, 'archive.json')) ? readJson(path.join(LIVE_DIR, 'archive.json')) : null;
+
+const unchanged = new Set();
+const live = new Map();
+for (const [rel, f] of staged) {
+  const liveFile = path.join(LIVE_DIR, rel);
+  if (!fs.existsSync(liveFile)) continue;
+  const data = readJson(liveFile);
+  live.set(rel, data);
+  if (JSON.stringify(normalise(data)) === JSON.stringify(normalise(f.data))) unchanged.add(rel);
+}
+// A file the new run no longer writes is a change in what the site shows: its sources stay new.
+const removed = jsonFiles(LIVE_DIR).filter(rel => !staged.has(rel));
+const touchedByRemoval = new Set(removed.flatMap(rel => (readJson(path.join(LIVE_DIR, rel)).sources ?? []).map(s => baseId(s.id))));
+
+// Staged receipt key → the files that carry or cite it.
+const users = new Map();
+for (const [rel, f] of staged) {
+  for (const key of new Set([...(f.data.sources ?? []).map(s => s.id), ...cited(f.data)])) {
+    if (!users.has(key)) users.set(key, []);
+    users.get(key).push(rel);
+  }
+}
+
+const reverts = new Map(); // new key → live receipt
+let newCopies = 0;
+for (const [key, files] of users) {
+  const label = `${key.padEnd(30)} (${files.length} ${files.length === 1 ? 'ficheiro' : 'ficheiros'})`;
+  const fresh = staged.get(files[0]).data.sources?.find(s => s.id === key);
+  const old = files.map(rel => live.get(rel)?.sources?.find(s => baseId(s.id) === baseId(key)));
+  if (fresh && old.some(o => o?.sha256 === fresh.sha256)) { console.log(`same      ${label}`); continue; }
+  const why =
+    touchedByRemoval.has(baseId(key)) ? 'a file citing it was removed' :
+    !files.every(rel => unchanged.has(rel)) ? 'data changed' :
+    !old.every(o => o && o.sha256 === old[0].sha256) ? 'the live files cite different versions' :
+    !fs.existsSync(localCopy(old[0].copy)) && !liveArchive?.files?.[old[0].sha256] ? 'previous copy not in raw/ nor in the archive' :
+    null;
+  if (why) { console.log(`new       ${label} — ${why}`); newCopies++; continue; }
+  reverts.set(key, old[0]);
+  console.log(`reverted  ${label} — content unchanged, keeps ${old[0].id}`);
+}
+
+for (const [rel, f] of staged) {
+  if (!(f.data.sources ?? []).some(s => reverts.has(s.id)) && ![...cited(f.data)].some(k => reverts.has(k))) continue;
+  const walk = v => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') {
+      const out = {};
+      for (const [k, x] of Object.entries(v)) out[k] = k === 'source' && reverts.has(x) ? reverts.get(x).id : walk(x);
+      return out;
+    }
+    return v;
+  };
+  const sources = (f.data.sources ?? []).map(s => {
+    const old = reverts.get(s.id);
+    if (!old) return s;
+    // The copy we already have is the receipt; fetchedAt says when it was last checked against the source.
+    return {
+      ...s, id: old.id, fileName: old.fileName, copy: old.copy, bytes: old.bytes, sha256: old.sha256, url: old.url,
+      copiedAt: old.copiedAt ?? old.fetchedAt, fetchedAt: s.fetchedAt
+    };
+  });
+  const out = { ...walk(f.data), sources };
+  assertReceipts(rel, out);
+  const indented = /^\{\r?\n/.test(f.text);
+  fs.writeFileSync(path.join(STAGING, rel), indented ? JSON.stringify(out, null, 2) : JSON.stringify(out));
+}
+
+/* ------------------------------------------------------------------ *
+ * 4. Swap — each step undone if the next one fails
  * ------------------------------------------------------------------ */
 // Windows may briefly lock a folder (an editor, the dev server, an antivirus scan): retry a few times.
 async function move(from, to) {
@@ -83,4 +207,19 @@ try {
 }
 fs.rmSync(PREVIOUS, { recursive: true, force: true });
 
-console.log('\nweb/public/data replaced: every script passed.');
+/* ------------------------------------------------------------------ *
+ * 5. Raw copies no receipt points to (a reverted download, an older version)
+ * ------------------------------------------------------------------ */
+const inUse = new Set(jsonFiles(LIVE_DIR).flatMap(rel => (readJson(path.join(LIVE_DIR, rel)).sources ?? []).map(s => localCopy(s.copy))));
+const unused = fs.existsSync(RAW_DIR) ? fs.readdirSync(RAW_DIR).map(f => path.join(RAW_DIR, f)).filter(f => !inUse.has(f)) : [];
+for (const f of unused) fs.rmSync(f);
+
+console.log(`\nweb/public/data replaced: every script passed.${unused.length ? ` ${unused.length} unused raw ${unused.length === 1 ? 'copy' : 'copies'} deleted.` : ''}`);
+
+/* ------------------------------------------------------------------ *
+ * 6. Anything real to commit? Only times (generatedAt, fetchedAt) moved → no.
+ * ------------------------------------------------------------------ */
+const changed = newCopies > 0 || removed.length > 0 || [...staged.keys()].some(rel => !unchanged.has(rel));
+console.log(changed ? 'Data changed: worth a commit.' : 'Same data as before (only the check times moved): nothing to commit.');
+// The daily job (.github/workflows/data.yml) commits only when this says so.
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);

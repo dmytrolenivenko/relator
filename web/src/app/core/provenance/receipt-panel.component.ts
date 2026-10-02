@@ -1,6 +1,8 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, HostListener, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, ElementRef, HostListener, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationStart, Router, RouterLink } from '@angular/router';
+import { filter } from 'rxjs';
 import { ArchiveService } from './archive.service';
 import { ProvenanceService } from './provenance.service';
 
@@ -12,7 +14,7 @@ import { ProvenanceService } from './provenance.service';
   template: `
     @if (provenance.receipt(); as r) {
       <div class="backdrop" (click)="provenance.close()"></div>
-      <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="receipt-title">
+      <aside #panel class="panel" role="dialog" aria-modal="true" aria-labelledby="receipt-title" tabindex="-1" (keydown)="trapFocus($event)">
         <header>
           <span class="eyebrow">De onde vem</span>
           <button type="button" class="close" (click)="provenance.close()" aria-label="Fechar">✕</button>
@@ -42,7 +44,8 @@ import { ProvenanceService } from './provenance.service';
             <div class="file">
               <strong>{{ s.name }}</strong>
               <span><code>{{ s.fileName }}</code> · {{ s.bytes | number:'1.0-0':'pt' }} bytes ·
-                descarregado a {{ s.fetchedAt | date:'d MMM y, HH:mm':'':'pt' }}</span>
+                verificado a {{ s.fetchedAt | date:'d MMM y, HH:mm':'':'pt' }}
+                @if (s.copiedAt && s.copiedAt !== s.fetchedAt) { · cópia de {{ s.copiedAt | date:'d MMM y, HH:mm':'':'pt' }} }</span>
               <span class="hash-label">Impressão digital (SHA-256)</span>
               <span class="hash">
                 <code>{{ s.sha256 }}</code>
@@ -51,8 +54,7 @@ import { ProvenanceService } from './provenance.service';
               @if (s.note) { <span class="note">{{ s.note }}</span> }
               <span class="links">
                 <a [href]="s.url" target="_blank" rel="noopener">Ficheiro oficial ↗</a>
-                <a [href]="s.copy" target="_blank" rel="noopener">A nossa cópia ↗</a>
-                @if (archive.urlOf(s.sha256); as a) { <a [href]="a" target="_blank" rel="noopener">Arquivo permanente ↗</a> }
+                <a [href]="archive.urlOf(s.sha256) ?? s.copy" target="_blank" rel="noopener">A nossa cópia ↗</a>
               </span>
             </div>
           }
@@ -67,11 +69,11 @@ import { ProvenanceService } from './provenance.service';
               Mac / Linux <code>shasum -a 256 NOME</code></li>
             <li>Tem de dar exactamente o valor acima.</li>
           </ol>
-          <p>Se o ficheiro oficial de hoje der um valor diferente, não é igual, byte a byte, ao que usámos: pode ser uma versão nova dos dados
-             (nas páginas HTML, podem mudar só partes técnicas da página). A nossa cópia é exactamente a versão usada nesta página.</p>
+          <p>Se o ficheiro oficial de hoje der outro valor, ou é uma versão nova, ou mudaram partes que não usamos
+             (nas páginas HTML, partes técnicas da página). Para saber qual, compara o conteúdo. A nossa cópia é a versão que produziu os dados desta página.</p>
         </details>
 
-        <a class="all" routerLink="/dados" (click)="provenance.close()">Todas as fontes e regras →</a>
+        <a class="all" routerLink="/dados" fragment="fontes" (click)="provenance.close()">Todas as fontes e regras →</a>
       </aside>
     }
   `,
@@ -84,6 +86,7 @@ import { ProvenanceService } from './provenance.service';
       right: 0; top: 0; bottom: 0; width: min(460px, 100%);
       border-left: 1px solid var(--line); box-shadow: -12px 0 40px rgb(20 30 25 / .12);
     }
+    .panel:focus { outline: none; } /* focused on open so the keyboard starts inside; its own controls show focus */
     @media (max-width: 640px) {
       .panel { top: auto; left: 0; width: 100%; max-height: 88vh; border-left: 0;
                border-top: 4px solid var(--green); border-radius: 14px 14px 0 0; }
@@ -122,6 +125,42 @@ export class ReceiptPanelComponent {
   readonly provenance = inject(ProvenanceService);
   readonly archive = inject(ArchiveService);
   readonly copied = signal<string | null>(null);
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
+  /** The control that opened the receipt: focus goes back to it on close. */
+  private opener: HTMLElement | null = null;
+
+  constructor() {
+    // Focus into the dialog when it opens, back to the opener when it closes.
+    effect(() => {
+      const open = !!this.provenance.receipt();
+      const panel = this.panel()?.nativeElement;
+      untracked(() => {
+        if (open && !this.opener) this.opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        if (open && panel && !panel.contains(document.activeElement)) panel.focus();
+        if (!open && this.opener) {
+          const back = this.opener;
+          this.opener = null;
+          if (back.isConnected) back.focus();
+        }
+      });
+    });
+    // Back/forward or any link: the receipt belongs to the page it was opened on.
+    inject(Router).events.pipe(filter(e => e instanceof NavigationStart), takeUntilDestroyed())
+      .subscribe(() => this.provenance.close());
+  }
+
+  /** Tab and Shift+Tab stay inside the dialog while it is open. */
+  trapFocus(event: KeyboardEvent): void {
+    const panel = this.panel()?.nativeElement;
+    if (event.key !== 'Tab' || !panel) return;
+    const items = Array.from(panel.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'))
+      .filter(el => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    const at = document.activeElement;
+    if (event.shiftKey && (at === first || at === panel)) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && at === last) { event.preventDefault(); first.focus(); }
+  }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {

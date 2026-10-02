@@ -42,7 +42,7 @@ export interface ActivityRow {
       }
     </ol>
     @if (rows().length > limit()) {
-      <button type="button" class="more" (click)="limit.set(limit() + page)">Mostrar mais ({{ rows().length - limit() }})</button>
+      <button type="button" class="more" (click)="more()">Mostrar mais ({{ rows().length - limit() }})</button>
     }
   `,
   styles: `
@@ -70,9 +70,14 @@ export class ActivityListComponent {
   readonly parties = input<string[]>([]);
   readonly highlight = input<string>();
 
-  readonly page = PAGE;
-  readonly limit = signal(PAGE);
+  /** "Mostrar mais" belongs to the list it was pressed on: another list starts at one page again. */
+  private readonly expanded = signal<{ rows: ActivityRow[]; limit: number } | null>(null);
+  readonly limit = computed(() => this.expanded()?.rows === this.rows() ? this.expanded()!.limit : PAGE);
   readonly visible = computed(() => this.rows().slice(0, this.limit()));
+
+  more(): void {
+    this.expanded.set({ rows: this.rows(), limit: this.limit() + PAGE });
+  }
 
   readonly receipt = computed((): ReceiptItem[] => [
     { label: this.title(), value: String(this.rows().length), src: this.src() },

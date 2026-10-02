@@ -38,7 +38,7 @@ Written 30 Sep 2026. Covers: technical review of the repo, the monetisation stra
 
 ### Idea-level concerns
 
-- **The name.** "Patriota" reads politically in Portugal. The whole defence is neutrality, and the name undercuts it before anyone clicks a receipt. Consider a neutral brand with votapatriota.pt redirecting.
+- **The name.** "Patriota" reads politically in Portugal. The whole defence is neutrality, and the name undercuts it before anyone clicks a receipt. Done 2026-10-02: renamed to Relator.pt (relator.pt).
 - **Timing.** Civic traffic spikes before elections and is near zero between them.
 - **Scope.** Finish F1 properly first, then F4.1. F3 is the riskiest and least aligned with the thesis.
 
@@ -214,7 +214,7 @@ The constraint is sales, not technology.
                               │
             ┌─────────────────┴─────────────────┐
             ▼                                   ▼
-   votapatriota.pt (free)               B2B product (paid)
+   relator.pt (free)                    B2B product (paid)
    - quiz                               - weekly digest email
    - party pages                        - alerts
    - public vote list                   - saved filters, export
@@ -224,7 +224,7 @@ The constraint is sales, not technology.
 
 - **Shared (~80%):** pipeline, parsing, receipts, repo.
 - **Separate:** name, landing page, a small backend that knows clients and topics.
-- **Why a separate brand:** organisations won't put "Vota Patriota" on an invoice, and the civic site stays clean ("the quiz is not a sales funnel for lobbyists").
+- **Why a separate brand:** organisations won't put "Relator.pt" on an invoice, and the civic site stays clean ("the quiz is not a sales funnel for lobbyists").
 
 ### Phase 1: an email service, not an app (first 5 to 10 clients)
 
@@ -259,7 +259,7 @@ ASP.NET Core + SQL Server + Azure, built for paying clients who said what they n
 ## 10. Risks
 
 - **Sales need presence in Portugal.** First 10 clients come from meetings. If relocating abroad, do this first or find a Portuguese sales partner.
-- **"Vota Patriota sells to lobbyists" headline.** Separate brands, public client policy, no sales to parties.
+- **"Relator.pt sells to lobbyists" headline.** Separate brands, public client policy, no sales to parties.
 - **LegisMotion moving upmarket, or Parliament publishing the register data well itself.** Defence: team features, party-vote analysis, verified data, being first.
 - **Quiz issues (section 1)** must be fixed before any press coverage.
 

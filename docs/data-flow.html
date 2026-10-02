@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vota Patriota Data Flow</title>
+<title>Relator.pt Data Flow</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
@@ -123,8 +123,8 @@ ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 <body>
 
 <div class="wrap">
-  <h1>How Vota Patriota gets, parses and shows its data</h1>
-  <p class="lede">Every box is a real file in <code>c:\repos\votapatriota</code>. Data moves left to right: official files on parlamento.pt and the Tribunal Constitucional, the Node scripts in <code>tools/</code> that parse them, the JSON they write, then the Angular services and screens that read it. Click a box to trace its flow: everything upstream and downstream lights up. Click the small <b><i>i</i></b> on a box to read what that file does. Click the box again, or anywhere else, to clear.</p>
+  <h1>How Relator.pt gets, parses and shows its data</h1>
+  <p class="lede">Every box is a real file in the <code>relator</code> repo. Data moves left to right: official files on parlamento.pt and the Tribunal Constitucional, the Node scripts in <code>tools/</code> that parse them, the JSON they write, then the Angular services and screens that read it. Click a box to trace its flow: everything upstream and downstream lights up. Click the small <b><i>i</i></b> on a box to read what that file does. Click the box again, or anywhere else, to clear.</p>
 
   <div class="legend" aria-hidden="true">
     <span><i class="sw" style="border-color:var(--src)"></i>Official source</span>
@@ -466,7 +466,7 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
     return x;
   }
   var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-    'aria-label': 'Data flow of Vota Patriota: official files on parlamento.pt and the Tribunal Constitucional are downloaded and parsed by Node scripts in tools, written as JSON into web/public/data, then loaded by Angular services and shown on the screens, with every value linked to a receipt.' });
+    'aria-label': 'Data flow of Relator.pt: official files on parlamento.pt and the Tribunal Constitucional are downloaded and parsed by Node scripts in tools, written as JSON into web/public/data, then loaded by Angular services and shown on the screens, with every value linked to a receipt.' });
   var defs = el('defs', {}, svg);
   [['ah', 'ah'], ['ahh', 'ah-hl']].forEach(function (m) {
     var mk = el('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);

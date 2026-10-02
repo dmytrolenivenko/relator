@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Поток данных Vota Patriota</title>
+<title>Поток данных Relator.pt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap">
@@ -123,8 +123,8 @@ ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 <body>
 
 <div class="wrap">
-  <h1>Как Vota Patriota получает, разбирает и показывает данные</h1>
-  <p class="lede">Каждый блок — реальный файл в <code>c:\repos\votapatriota</code>. Данные идут слева направо: официальные файлы parlamento.pt и Конституционного суда (Tribunal Constitucional), Node-скрипты в <code>tools/</code>, которые их разбирают, JSON, который они пишут, затем Angular-сервисы и экраны, которые этот JSON читают. Нажмите на блок, чтобы проследить его поток: подсветится всё, что выше и ниже по цепочке. Нажмите маленькую <b><i>i</i></b> на блоке, чтобы прочитать, что делает этот файл. Повторный клик по блоку или клик в пустое место сбрасывает выделение.</p>
+  <h1>Как Relator.pt получает, разбирает и показывает данные</h1>
+  <p class="lede">Каждый блок — реальный файл в репозитории <code>relator</code>. Данные идут слева направо: официальные файлы parlamento.pt и Конституционного суда (Tribunal Constitucional), Node-скрипты в <code>tools/</code>, которые их разбирают, JSON, который они пишут, затем Angular-сервисы и экраны, которые этот JSON читают. Нажмите на блок, чтобы проследить его поток: подсветится всё, что выше и ниже по цепочке. Нажмите маленькую <b><i>i</i></b> на блоке, чтобы прочитать, что делает этот файл. Повторный клик по блоку или клик в пустое место сбрасывает выделение.</p>
 
   <div class="legend" aria-hidden="true">
     <span><i class="sw" style="border-color:var(--src)"></i>Официальный источник</span>
@@ -466,7 +466,7 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
     return x;
   }
   var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-    'aria-label': 'Поток данных Vota Patriota: официальные файлы parlamento.pt и Конституционного суда скачиваются и разбираются Node-скриптами в tools, записываются как JSON в web/public/data, затем загружаются Angular-сервисами и показываются на экранах; каждое значение связано с «квитанцией».' });
+    'aria-label': 'Поток данных Relator.pt: официальные файлы parlamento.pt и Конституционного суда скачиваются и разбираются Node-скриптами в tools, записываются как JSON в web/public/data, затем загружаются Angular-сервисами и показываются на экранах; каждое значение связано с «квитанцией».' });
   var defs = el('defs', {}, svg);
   [['ah', 'ah'], ['ahh', 'ah-hl']].forEach(function (m) {
     var mk = el('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);

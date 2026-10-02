@@ -1,5 +1,5 @@
 /**
- * glossary.mjs — votapatriota.pt
+ * glossary.mjs — relator.pt
  *
  * Builds web/public/data/glossary.json from the Assembleia da República's official
  * glossary. Definitions are copied word for word, every paragraph of them, with the
@@ -11,11 +11,24 @@
  *
  * Usage: node tools/glossary.mjs
  */
-import { download, keepRawByContent, decode, assertDecoded, writeOut } from './lib/official.mjs';
+import { download, keepRaw, decode, assertDecoded, writeOut } from './lib/official.mjs';
 
 const GLOSSARY_URL = 'https://www.parlamento.pt/Paginas/Glossario.aspx';
 
 const buf = await download(GLOSSARY_URL);
+// The page's ids, security token and cache timestamp change on every request, so its bytes never
+// repeat. tools/run.mjs keeps the previous copy while the definitions stay the same.
+const receipt = keepRaw('ar-glossario.html', buf, {
+  id: 'ar-glossario',
+  name: 'Assembleia da República · Glossário',
+  page: GLOSSARY_URL,
+  url: GLOSSARY_URL,
+  licence: 'A página oficial não indica licença',
+  note: 'A página oficial muda partes técnicas (identificadores, um código de segurança e a hora em que foi gerada) a cada pedido. ' +
+    'Por isso uma cópia descarregada hoje nunca tem esta impressão digital, mesmo sem nenhuma definição ter mudado. ' +
+    'A impressão digital confirma que a nossa cópia não foi alterada; para comparar com a página de hoje, compara o texto das definições. ' +
+    'Só guardamos uma cópia nova quando o texto muda.'
+});
 
 /** Text of an HTML fragment: <br> = line break, tags removed, spaces inside a line collapsed. */
 const text = html => assertDecoded(decode(html
@@ -67,22 +80,6 @@ const empty = out.filter(t => !t.definition && !t.seeAlso);
 if (empty.length) throw new Error(`Glossary: terms with no text: ${empty.map(t => t.term).join(', ')}`);
 const headings = (body.match(/<strong>/g) || []).length;
 if (out.length < 100) throw new Error(`Glossary parse looks wrong: only ${out.length} terms for ${headings} bold blocks`);
-
-// The page's ids, security token and cache timestamp change on every request, so its bytes
-// never repeat: "same or new" follows the definitions instead.
-const receipt = keepRawByContent('ar-glossario.html', buf, {
-  id: 'ar-glossario',
-  name: 'Assembleia da República · Glossário',
-  page: GLOSSARY_URL,
-  url: GLOSSARY_URL,
-  licence: 'A página oficial não indica licença'
-}, out, {
-  liveFile: 'glossary.json',
-  note: 'A página oficial muda partes técnicas (identificadores, um código de segurança e a hora em que foi gerada) a cada pedido. ' +
-    'Por isso uma cópia descarregada hoje nunca tem esta impressão digital, mesmo sem nenhuma definição ter mudado. ' +
-    'A impressão digital confirma que a nossa cópia não foi alterada; para comparar com a página de hoje, compara o texto das definições. ' +
-    'Só guardamos uma cópia nova quando o texto muda.'
-});
 
 writeOut('glossary.json', {
   generatedAt: new Date().toISOString(),

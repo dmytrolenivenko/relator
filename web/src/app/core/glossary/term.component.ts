@@ -1,8 +1,11 @@
-import { Component, ElementRef, HostListener, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, computed, inject, input, signal } from '@angular/core';
 import { GLOSSARY_URL, GlossaryService } from './glossary.service';
 
 /**
  * A parliamentary term with the official definition on hover (desktop) or tap (phone).
+ * Hover or focus shows it; a click or tap keeps it open until the next click, a click
+ * elsewhere, Escape or focus moving away. Leaving the word waits a moment, so the pointer
+ * can reach the pop-up's link across the gap.
  *
  *   <vp-term t="Votação na Generalidade">generalidade</vp-term>
  *
@@ -20,10 +23,9 @@ import { GLOSSARY_URL, GlossaryService } from './glossary.service';
   template: `
     <span class="word" [class.term]="!!entry()"
           [attr.role]="entry() && !passive() ? 'button' : null" [attr.tabindex]="entry() && !passive() ? 0 : null" [attr.aria-expanded]="entry() && !passive() ? open() : null"
-          (click)="toggle($event)" (keydown.enter)="toggle($event)"
-          (mouseenter)="hover(true)" (mouseleave)="hover(false)" (focus)="hover(true)" (blur)="hover(false)"><ng-content /></span>
+          (click)="toggle($event)" (keydown.enter)="toggle($event)" (focus)="peek()"><ng-content /></span>
     @if (open() && entry(); as e) {
-      <span class="pop" role="tooltip" (mouseenter)="open.set(true)" (mouseleave)="open.set(false)">
+      <span class="pop" role="tooltip">
         <strong>{{ e.term }}</strong>
         <span class="def">{{ e.definition }}</span>
         @for (s of e.seeAlso ?? []; track s) { <span class="see">V. {{ s }}</span> }
@@ -56,7 +58,7 @@ import { GLOSSARY_URL, GlossaryService } from './glossary.service';
     .pop .from { font-size: 12px; color: var(--muted); }
   `
 })
-export class TermComponent {
+export class TermComponent implements OnDestroy {
   private readonly glossary = inject(GlossaryService);
   private readonly host = inject(ElementRef<HTMLElement>);
 
@@ -65,20 +67,62 @@ export class TermComponent {
   readonly entry = computed(() => this.glossary.lookup(this.t()));
   readonly open = signal(false);
   readonly glossaryUrl = GLOSSARY_URL;
+  /** Opened by a click/tap/Enter: stays open when the pointer leaves. */
+  private pinned = false;
+  private closeTimer: ReturnType<typeof setTimeout> | undefined;
+
+  /** Hover or focus: show, without pinning. On a phone the tap's focus comes first, so the tap then pins it. */
+  peek(): void {
+    clearTimeout(this.closeTimer);
+    if (this.entry() && !this.open()) { this.open.set(true); this.pinned = false; }
+  }
 
   toggle(event: Event): void {
     if (!this.entry() || this.passive()) return;
     event.stopPropagation();
     event.preventDefault();
-    this.open.update(v => !v);
+    clearTimeout(this.closeTimer);
+    if (this.open() && this.pinned) this.close();
+    else { this.open.set(true); this.pinned = true; }
   }
 
-  hover(on: boolean): void {
-    if (this.entry()) this.open.set(on);
+  close(): void {
+    clearTimeout(this.closeTimer);
+    this.open.set(false);
+    this.pinned = false;
+  }
+
+  // Mouse only: touch has no hover, and its emulated events would open and close in one tap.
+  @HostListener('pointerenter', ['$event'])
+  onPointerEnter(event: PointerEvent): void {
+    if (event.pointerType === 'mouse') this.peek();
+  }
+
+  @HostListener('pointerleave', ['$event'])
+  onPointerLeave(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse' || this.pinned) return;
+    clearTimeout(this.closeTimer);
+    this.closeTimer = setTimeout(() => this.close(), 250);
+  }
+
+  /** Keyboard focus moving to something outside (no target = a click elsewhere, handled below). */
+  @HostListener('focusout', ['$event'])
+  onFocusOut(event: FocusEvent): void {
+    const to = event.relatedTarget as Node | null;
+    if (to && !this.host.nativeElement.contains(to)) this.close();
   }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event): void {
-    if (!this.host.nativeElement.contains(event.target as Node)) this.open.set(false);
+    if (this.open() && !this.host.nativeElement.contains(event.target as Node)) this.close();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.open()) this.close();
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.closeTimer);
   }
 }

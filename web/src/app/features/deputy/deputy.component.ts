@@ -1,7 +1,9 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { catchError, of, switchMap } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { EMPTY, catchError, of, switchMap } from 'rxjs';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
+import { LoadErrorService } from '../../core/load-error.service';
 import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { ActivityListComponent } from './activity-list.component';
@@ -53,9 +55,16 @@ export class DeputyComponent {
   readonly bioUrl = computed(() => BIO_URL + this.id());
 
   private readonly activityService = inject(DeputyActivityService);
-  /** null = this deputy has no activity file; undefined = still loading. */
+  private readonly loadError = inject(LoadErrorService);
+  /** null = this deputy has no activity file; undefined = still loading (or failed: the shell says so). */
   readonly activity = toSignal(toObservable(this.id).pipe(
-    switchMap(id => this.activityService.get(id).pipe(catchError(() => of(null))))
+    switchMap(id => this.activityService.get(id).pipe(catchError((err: HttpErrorResponse) => {
+      // No file: 404, or the static host answering with the app's index.html (200, not JSON).
+      // Anything else (offline, server error) is not "the source has no entry".
+      if (err.status === 404 || err.status === 200) return of(null);
+      this.loadError.failed.set(true);
+      return EMPTY;
+    })))
   ));
   readonly shared = toSignal(this.activityService.shared$);
   private readonly votesFile = toSignal(inject(VotesService).file$);

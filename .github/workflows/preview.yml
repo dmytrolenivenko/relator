@@ -1,0 +1,44 @@
+# Test environment: every push to master builds the site and uploads it to Cloudflare as a
+# preview version, at a fixed address: https://master-relator.<subdomain>.workers.dev
+# The live site (release) is not touched. No data refresh, no R2: it uses the data committed in
+# master as it is.
+#
+# Needs the same repo secrets as data.yml: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+name: preview
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
+
+      # Uploads a new version without deploying it; --preview-alias keeps the same address.
+      - name: Upload preview
+        run: npx --yes wrangler versions upload --preview-alias master
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

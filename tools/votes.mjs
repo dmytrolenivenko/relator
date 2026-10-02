@@ -1,5 +1,5 @@
 /**
- * votes.mjs — votapatriota.pt
+ * votes.mjs — relator.pt
  *
  * Builds web/public/data/votes.json (and activity.json, see lib/activity.mjs): every first-reading ("na generalidade") plenary
  * vote of the current legislature, with how each parliamentary group voted.
@@ -130,11 +130,18 @@ export const THEME_RULE =
   'Tema = a comissão que o Parlamento marcou como competente (Comissao[] com Competente = "S") mais recentemente até à data da votação. ' +
   'Nome = nome oficial da comissão (Composição de Órgãos).';
 export const NO_THEME_RULE = 'Nenhuma comissão marcada como competente (Competente = "S") até à data da votação.';
+export const OTHER_COMMITTEE_RULE =
+  'Tema = a comissão que o Parlamento marcou como competente (Comissao[] com Competente = "S") mais recentemente até à data da votação. ' +
+  'Esta comissão não está entre as comissões permanentes da Composição de Órgãos (por exemplo, uma comissão eventual ou de outra legislatura): ' +
+  'nome = campo Nome do ficheiro Iniciativas, sem alterações.';
 
 /**
  * Competent committee = the one parliament flagged "Competente: S". An initiative can be
  * sent to another committee later, so take the most recent "S" up to `until` (a date;
  * null = any time). The flag also repeats with "N" in later phases.
+ * Returns null only when no committee is flagged. A flagged committee that is not a permanent
+ * one of the Composição de Órgãos keeps its own name from the Iniciativas file (`other: true`):
+ * it must never read as "no competent committee".
  */
 function themeOf(i, until = null) {
   let competent = null;
@@ -142,7 +149,13 @@ function themeOf(i, until = null) {
     if (until && (e.DataFase || '') > until) continue;
     for (const c of e.Comissao || []) if (c.Competente === 'S') competent = c;
   }
-  return competent ? themeById.get(String(competent.IdComissao)) ?? null : null;
+  if (!competent) return null;
+  const id = String(competent.IdComissao);
+  const theme = themeById.get(id);
+  if (theme) return theme;
+  const name = (competent.Nome ?? '').trim();
+  if (!name) throw new Error(`Initiative ${i.IniId}: competent committee ${id} is not in Composição de Órgãos and has no Nome — cannot name it.`);
+  return { id, name, other: true };
 }
 
 const firstDate = (events, re) => events.find(e => re.test(e.Fase || ''))?.DataFase ?? null;
@@ -159,16 +172,20 @@ for (const i of ini.data) {
   const notaTecnica = events.flatMap(e => e.Comissao || []).flatMap(c => c.Documentos || [])
     .find(d => /^nota t[ée]cnica$/i.test((d.TipoDocumento || '').trim()))?.URL ?? null;
 
-  const finalEvent = events.find(e => /^votação final global/i.test(e.Fase || '') && (e.Votacao || []).length);
-  // One final vote: that one. Several (one per text): the one with the same official
-  // description as the first-reading vote; none matches → not shown (no guessing).
+  // Every final overall vote of the initiative, from every "Votação final global" event: when
+  // several texts are voted, the file may put each one in its own event.
+  const finals = events
+    .filter(e => /^votação final global/i.test(e.Fase || ''))
+    .flatMap(e => (e.Votacao || []).map(f => ({ ...f, date: f.data ?? e.DataFase ?? null })));
+  // One final vote: that one. Several (one per text): the only one with the same official
+  // description as the first-reading vote; none or more than one → not shown (no guessing).
   const finalVoteFor = v => {
-    const fins = finalEvent?.Votacao ?? [];
-    if (fins.length <= 1) return fins[0] ?? null;
+    if (finals.length <= 1) return finals[0] ?? null;
     const desc = (v.descricao ?? '').trim();
-    return desc ? fins.find(f => (f.descricao ?? '').trim() === desc) ?? null : null;
+    const same = desc ? finals.filter(f => (f.descricao ?? '').trim() === desc) : [];
+    return same.length === 1 ? same[0] : null;
   };
-  const multiFinal = (finalEvent?.Votacao ?? []).length > 1;
+  const multiFinal = finals.length > 1;
   const last = events.at(-1);
 
   for (const ev of events) {
@@ -204,19 +221,21 @@ for (const i of ini.data) {
         description: v.descricao ? fact(v.descricao, 'ar-iniciativas', 'IniEventos[].Votacao[].descricao') : null,
         phaseNote: ev.ObsFase ? fact(ev.ObsFase, 'ar-iniciativas', 'IniEventos[].ObsFase (fase "Votação na generalidade")') : null,
         authors: { ...authorsOf(i), src: { source: 'ar-iniciativas', field: 'IniAutorGruposParlamentares / IniAutorOutros / IniAutorDeputados', rule: AUTHORS_RULE } },
-        theme: theme
-          ? { id: theme.id, name: theme.name, src: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[] (Competente = "S"); nome: Comissoes[].DetalheOrgao.nomeSigla (Composição de Órgãos)', rule: THEME_RULE } }
-          : { id: null, name: null, src: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[]', rule: NO_THEME_RULE } },
+        theme: !theme
+          ? { id: null, name: null, src: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[]', rule: NO_THEME_RULE } }
+          : theme.other
+            ? { id: theme.id, name: theme.name, src: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[] (Competente = "S"): IdComissao, Nome', rule: OTHER_COMMITTEE_RULE } }
+            : { id: theme.id, name: theme.name, src: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[] (Competente = "S"); nome: Comissoes[].DetalheOrgao.nomeSigla (Composição de Órgãos)', rule: THEME_RULE } },
         dates: {
           entrada: firstDate(events, /^entrada/i),
           generalidade: voteDate,
-          finalGlobal: finalVote ? finalVote.data ?? finalEvent?.DataFase ?? null : null,
+          finalGlobal: finalVote ? finalVote.date : null,
           src: { source: 'ar-iniciativas', field: 'IniEventos[].DataFase / Votacao[].data' }
         },
         result: fact(v.resultado ?? null, 'ar-iniciativas', 'IniEventos[].Votacao[].resultado'),
         finalResult: finalVote
           ? fact(finalVote.resultado ?? null, 'ar-iniciativas', 'Votação final global · Votacao[].resultado',
-              multiFinal ? 'A fase "Votação final global" tem várias votações; esta é a que tem a mesma descrição oficial (Votacao[].descricao) que a votação na generalidade.' : undefined)
+              multiFinal ? 'A iniciativa tem várias votações na fase "Votação final global" (uma por texto); esta é a única com a mesma descrição oficial (Votacao[].descricao) que a votação na generalidade.' : undefined)
           : null,
         status: last ? fact(`${last.Fase} (${last.DataFase})`, 'ar-iniciativas', 'IniEventos[] (última fase)') : null,
         unanimous,

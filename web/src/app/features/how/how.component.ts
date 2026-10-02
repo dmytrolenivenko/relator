@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <section class="intro">
       <h1>Como funciona</h1>
-      <p class="lede">O Vota Patriota mostra o que os partidos fizeram no Parlamento: como votaram, o que propuseram, quem são os seus deputados.
+      <p class="lede">O Relator.pt mostra o que os partidos fizeram no Parlamento: como votaram, o que propuseram, quem são os seus deputados.
          Não é uma recomendação de voto. É uma contagem de registos públicos.</p>
       <span class="rule">Cada número do site pode ser seguido até um ficheiro oficial.</span>
       <p class="jump"><a routerLink="/dados" fragment="fontes">Ver os ficheiros oficiais →</a></p>
