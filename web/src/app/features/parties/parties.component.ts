@@ -39,7 +39,7 @@ export class PartiesComponent {
   }));
   readonly totalSeatsSrc = computed<SourceRef>(() => ({
     source: sourceKey(this.sources(), 'ar-base'), field: 'Deputados[]',
-    rule: 'Soma dos deputados com situação actual "Efetivo…" (DepSituacao sem data de fim) de todos os partidos.'
+    rule: 'Soma dos deputados com situação actual "Efetivo…" (DepSituacao em vigor na data de geração) de todos os partidos.'
   }));
 
   /** "Os outros 14" = registered − in parliament. Both halves have their own source. */

@@ -82,7 +82,16 @@ async function readRegister() {
 /* ------------------------------------------------------------------ *
  * 4. Assembleia da República — who is in parliament today
  * ------------------------------------------------------------------ */
-const isCurrent = entry => !(entry.sioDtFim || entry.SioDtFim);
+// Current = in force on the day of the build: started on or before today, and no end date or one not yet passed.
+const TODAY = new Date().toISOString().slice(0, 10);
+const isCurrent = entry => {
+  const start = entry.sioDtInicio || entry.SioDtInicio;
+  const end = entry.sioDtFim || entry.SioDtFim;
+  return (!start || start <= TODAY) && (!end || end >= TODAY);
+};
+// On a changeover day two entries can both be in force; the one that started last wins.
+const currentOf = list => (list || []).filter(isCurrent)
+  .sort((x, y) => (y.sioDtInicio || '').localeCompare(x.sioDtInicio || ''))[0];
 
 async function readParliament() {
   const base = await arDataset('DAInformacaoBase');
@@ -112,7 +121,7 @@ async function readParliament() {
   // They are not counted, and they are listed, so the gap is visible instead of silent.
   const noCurrentStatus = [];
   for (const d of info.Deputados) {
-    const status = (d.DepSituacao || []).find(isCurrent);
+    const status = currentOf(d.DepSituacao);
     const group = (d.DepGP || []).at(-1);
     if (!status) {
       const lastEntry = [...(d.DepSituacao || [])].sort((x, y) => (y.sioDtInicio || '').localeCompare(x.sioDtInicio || ''))[0];
@@ -202,7 +211,7 @@ for (const g of parliament.groups) {
     ...(reg ? regFacts(reg, true) : { registerCode: null, officialName: null, registeredOn: null, registerNote: null }),
     logo: reg ? { ...(await keepLogo(g.sigla, reg.logoUrl)), src: { source: 'tc-registo', field: 'símbolo (imagem)', rule: LOGO_RULE + ' ' + MATCH_RULE } } : null,
     seats: fact(own.length, 'ar-base', 'Deputados[] (DepSituacao, DepGP)',
-      `Contagem de deputados cuja situação actual (DepSituacao sem data de fim) começa por "Efetivo" e cujo último grupo registado (último elemento de DepGP) é ${g.sigla}. Suplentes e suspensos não contam.`),
+      `Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por "Efetivo" e cujo último grupo registado (último elemento de DepGP) é ${g.sigla}. Suplentes e suspensos não contam.`),
     leader: leader
       ? fact(leader.name, 'ar-orgaos', 'ConferenciaLideres.HistoricoComposicao[]',
           'Membro activo da Conferência de Líderes com o cargo "Líder de Grupo Parlamentar" sem data de fim.')
@@ -246,7 +255,7 @@ const out = {
   noCurrentStatus: {
     deputies: parliament.noCurrentStatus,
     src: { source: 'ar-base', field: 'Deputados[].DepSituacao',
-      rule: 'Deputados em que todas as situações registadas (DepSituacao) têm data de fim: o ficheiro não indica a situação actual. Não são contados nos lugares. Mostra-se a última situação registada e a sua data de fim, sem alterações.' }
+      rule: 'Deputados sem nenhuma situação registada (DepSituacao) em vigor na data de geração — todas terminaram antes dessa data: o ficheiro não indica a situação actual. Não são contados nos lugares. Mostra-se a última situação registada e a sua data de fim, sem alterações.' }
   },
   sources: [register.receipt, ...parliament.receipts],
   parties

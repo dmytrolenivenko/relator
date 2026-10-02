@@ -85,7 +85,7 @@ export function buildDeputies({ deputies, bios, legislature }) {
       name: fact(d.name, 'ar-base', 'Deputados[].DepNomeParlamentar'),
       party: fact(d.party, 'ar-base', 'Deputados[].DepGP[].gpSigla', 'Último grupo parlamentar da lista DepGP do deputado.'),
       district: fact(d.district, 'ar-base', 'Deputados[].DepCPDes'),
-      status: fact(d.status, 'ar-base', 'Deputados[].DepSituacao[].sioDes', 'Situação sem data de fim (a actual).'),
+      status: fact(d.status, 'ar-base', 'Deputados[].DepSituacao[].sioDes', 'Situação em vigor na data de geração (a actual).'),
       bio: b ? biography(b, legislature) : null
     };
   });

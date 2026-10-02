@@ -35,14 +35,26 @@ const DOWNLOAD_TIMEOUT_MS = 5 * 60 * 1000; // a stalled connection fails (and is
 // same bytes, so parties.mjs and votes.mjs cite the same version of the files they share.
 const CACHE_DIR = process.env.VP_CACHE_DIR ? path.resolve(process.env.VP_CACHE_DIR) : null;
 
+// Official sites rate-limit bursts (the Tribunal Constitucional answers 429): space requests to the same site.
+const GAP_MS = 1000;
+const RATE_LIMITED_WAIT_MS = 60 * 1000;
+const lastHit = new Map();
+async function pace(url) {
+  const host = new URL(url).host;
+  const wait = (lastHit.get(host) || 0) + GAP_MS - Date.now();
+  if (wait > 0) await new Promise(r => setTimeout(r, wait));
+  lastHit.set(host, Date.now());
+}
+
 /** Fetch with a browser-like user agent (some parlamento.pt pages return less without one), a timeout and two retries. */
 export async function download(url) {
   const cached = CACHE_DIR && path.join(CACHE_DIR, sha256(url));
   if (cached && fs.existsSync(cached)) return fs.readFileSync(cached);
   for (let attempt = 1; ; attempt++) {
     try {
+      await pace(url);
       const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (relator.pt ingest)' }, signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });
-      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} for ${url}`), { status: res.status });
       const buf = Buffer.from(await res.arrayBuffer());
       if (cached) {
         fs.mkdirSync(CACHE_DIR, { recursive: true });
@@ -51,7 +63,8 @@ export async function download(url) {
       return buf;
     } catch (err) {
       if (attempt >= 3) throw err;
-      await new Promise(r => setTimeout(r, 2000 * attempt));
+      // Rate-limited: retrying in seconds only hits it again.
+      await new Promise(r => setTimeout(r, err.status === 429 ? RATE_LIMITED_WAIT_MS : 2000 * attempt));
     }
   }
 }
