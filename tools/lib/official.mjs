@@ -59,6 +59,28 @@ export function keepRaw(fileName, buf, meta) {
   };
 }
 
+/**
+ * For official HTML pages whose technical parts (ids, tokens, a timestamp) change on every
+ * request: "same or new" is decided by the extracted content, not by the bytes.
+ * Same content as the live file's receipt → that copy stays the receipt, only fetchedAt
+ * moves (copiedAt keeps when the copy was taken). New content → a new copy, as keepRaw.
+ * `note` tells the reader why a fresh download never matches our fingerprint.
+ */
+export function keepRawByContent(fileName, buf, meta, content, { liveFile, note }) {
+  const contentSha256 = sha256(Buffer.from(JSON.stringify(content)));
+  const liveJson = path.join(LIVE_DIR, liveFile);
+  const live = fs.existsSync(liveJson) ? JSON.parse(fs.readFileSync(liveJson, 'utf8')) : null;
+  const prev = live?.sources?.find(s => s.id.split(':')[0] === meta.id);
+  if (prev?.contentSha256 === contentSha256 && fs.existsSync(localCopy(prev.copy))) {
+    return {
+      ...meta, fileName: prev.fileName, copy: prev.copy, bytes: prev.bytes, sha256: prev.sha256,
+      contentSha256, note, copiedAt: prev.copiedAt ?? prev.fetchedAt, fetchedAt: new Date().toISOString()
+    };
+  }
+  const receipt = keepRaw(fileName, buf, meta);
+  return { ...receipt, contentSha256, note, copiedAt: receipt.fetchedAt };
+}
+
 // Numeric entities first (&#58; is ":"), then the named ones the official pages use.
 // &nbsp; becomes a plain space; &amp; goes last so "&amp;#58;" stays literal text.
 export const decode = s => s

@@ -2,6 +2,8 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivityService } from '../../core/activity.service';
+import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { GlossaryService } from '../../core/glossary/glossary.service';
 import { DeputiesService } from '../../core/deputies.service';
 import { PartiesService } from '../../core/parties.service';
@@ -38,10 +40,12 @@ import { HowComponent } from '../how/how.component';
             <dl>
               <dt>Ficheiro</dt><dd><code>{{ s.fileName }}</code> · {{ s.bytes | number:'1.0-0':'pt' }} bytes</dd>
               <dt>Descarregado</dt><dd>{{ s.fetchedAt | date:'d MMM y, HH:mm':'':'pt' }}</dd>
+              @if (s.copiedAt && s.copiedAt !== s.fetchedAt) { <dt>Cópia de</dt><dd>{{ s.copiedAt | date:'d MMM y, HH:mm':'':'pt' }} (o texto não mudou desde então)</dd> }
               @if (s.legislature) { <dt>Legislatura</dt><dd>{{ s.legislature }}</dd> }
               <dt>Licença</dt><dd>{{ s.licence }} · <a [href]="s.licenceUrl ?? s.page" target="_blank" rel="noopener">ver na página oficial ↗</a></dd>
               <dt>SHA-256</dt><dd><code class="hash">{{ s.sha256 }}</code></dd>
             </dl>
+            @if (s.note) { <p class="note">{{ s.note }}</p> }
             <div class="actions">
               <a [href]="s.url" target="_blank" rel="noopener">Ficheiro oficial ↗</a>
               <a [href]="s.copy" target="_blank" rel="noopener">A nossa cópia ↗</a>
@@ -81,8 +85,7 @@ import { HowComponent } from '../how/how.component';
           <li>Compara com o valor acima. Se for igual, o ficheiro é exactamente o que usámos.</li>
         </ol>
         <p>Se o ficheiro oficial de hoje der outro valor, não é igual, byte a byte, ao que usámos: pode ser uma versão nova dos dados.
-           As páginas HTML (o registo do Tribunal Constitucional e o glossário) podem também mudar em partes técnicas da página a cada pedido;
-           nesse caso compara o texto com a nossa cópia.
+           Algumas páginas HTML mudam em partes técnicas a cada pedido; essas estão assinaladas na própria ficha, e aí compara-se o texto, não a impressão digital.
            A nossa cópia é exactamente a versão usada neste site, na data indicada.</p>
         <p>As regras (o que conta como lugar, quem é líder, como se lê uma votação, etc.) estão escritas no botão
            <span class="chip">fonte</span> de cada valor e no código, em <code>tools/</code>.</p>
@@ -111,6 +114,7 @@ import { HowComponent } from '../how/how.component';
     dd { margin: 0; min-width: 0; }
     code { font-family: var(--mono); font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
     .hash { word-break: break-all; }
+    .note { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 72ch; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .actions a { font-size: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; }
     .actions a:hover { border-color: var(--green); }
@@ -135,12 +139,14 @@ export class SourcesComponent {
   private readonly parties = toSignal(inject(PartiesService).file$);
   private readonly votes = toSignal(inject(VotesService).file$);
   private readonly deputies = toSignal(inject(DeputiesService).file$);
+  private readonly activity = toSignal(inject(ActivityService).file$);
+  private readonly deputyActivity = toSignal(inject(DeputyActivityService).shared$);
   private readonly glossary = inject(GlossaryService);
 
   /** Every logo shown on the site, with where it came from and its fingerprint. */
   readonly logos = computed(() => (this.parties()?.parties ?? []).filter(p => p.logo).map(p => ({ code: p.code, logo: p.logo! })));
 
   loaded(): boolean {
-    return !!this.parties() && !!this.votes() && !!this.deputies();
+    return !!this.parties() && !!this.votes() && !!this.deputies() && !!this.activity() && !!this.deputyActivity();
   }
 }

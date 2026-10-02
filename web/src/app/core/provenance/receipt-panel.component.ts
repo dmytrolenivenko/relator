@@ -48,6 +48,7 @@ import { ProvenanceService } from './provenance.service';
                 <code>{{ s.sha256 }}</code>
                 <button type="button" class="copy" (click)="copy(s.sha256)">{{ copied() === s.sha256 ? 'Copiado' : 'Copiar' }}</button>
               </span>
+              @if (s.note) { <span class="note">{{ s.note }}</span> }
               <span class="links">
                 <a [href]="s.url" target="_blank" rel="noopener">Ficheiro oficial ↗</a>
                 <a [href]="s.copy" target="_blank" rel="noopener">A nossa cópia ↗</a>
@@ -107,6 +108,7 @@ import { ProvenanceService } from './provenance.service';
     .hash { display: flex; gap: 8px; align-items: flex-start; }
     .hash code { word-break: break-all; flex: 1; }
     .copy { font-size: 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+    .note { color: var(--muted); font-size: 12.5px; }
     .links { display: flex; gap: 12px; flex-wrap: wrap; }
     .links a { color: var(--green); }
     details { font-size: 13.5px; background: var(--bg); border-radius: 8px; padding: 10px 12px; }
