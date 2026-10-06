@@ -23,10 +23,18 @@
 
   <dl class="facts">
     @if (p.inParliament) {
-      <div>
-        <dt>Lugares contados</dt>
-        <dd>@if (p.seats.value === 0 && gap().length) { <span class="none">Situação atual dos deputados não indicada no ficheiro</span> } @else { <span class="n">{{ p.seats.value }}</span> }
-          <vp-src [src]="p.seats.src" [label]="'Lugares contados de ' + p.code" [value]="p.seats.value" [verifyUrl]="groupsUrl" /></dd>
+      <!-- The whole box opens this party's list on /deputados; a party with nobody listed there has no link. -->
+      <div class="person" [class.linked]="p.seats.value > 0 || gap().length > 0">
+        <dt>Deputados</dt>
+        <dd>
+          @if (p.seats.value > 0 || gap().length) {
+            <a class="stretch" routerLink="/deputados" [fragment]="p.slug" [attr.aria-label]="p.seats.value + ' deputados de ' + p.code + ': ver a lista'"><span class="n">{{ p.seats.value }}</span></a>
+          } @else {
+            <span class="n">{{ p.seats.value }}</span>
+          }
+          <vp-src [src]="p.seats.src" [label]="'Deputados de ' + p.code" [value]="p.seats.value" [verifyUrl]="groupsUrl" />
+          @if (gap().length) { <span class="none">+ {{ gap().length }} não {{ gap().length === 1 ? 'contado' : 'contados' }}</span> }
+        </dd>
       </div>
     }
 
@@ -56,13 +64,13 @@
   </dl>
 
   @if (gap().length) {
-    <p class="note gap">
-      O ficheiro oficial não indica a situação atual de:
+    <p class="note uncounted">
+      <b>Lugares não contados</b>
+      <vp-src [src]="gapSrc()!" [label]="'Lugares não contados de ' + p.code" [value]="gap().length" [verifyUrl]="bio(gap()[0].id)" /><br>
+      O ficheiro oficial não indica a situação atual de {{ gap().length }} {{ gap().length === 1 ? 'deputado' : 'deputados' }}:
       @for (x of gap(); track x.id; let last = $last) {
-        {{ x.name }} ({{ x.district }}; última situação registada: {{ x.lastStatus ?? "—" }}, até {{ date(x.lastEnd) }}){{ last ? "." : ";" }}
+        {{ x.name }} ({{ x.district }}; última situação registada: {{ x.lastStatus ?? 'a fonte não indica' }}, até {{ date(x.lastEnd) }}){{ last ? '.' : ';' }}
       }
-      Não {{ gap().length === 1 ? "é contado" : "são contados" }} nos lugares.
-      <vp-src [src]="gapSrc()!" [label]="'Sem situação atual no ficheiro (' + p.code + ')'" [value]="gap().length" [verifyUrl]="bio(gap()[0].id)" />
     </p>
   }
 
@@ -252,12 +260,15 @@
               @if (slugOf(al.party); as s) { <a class="party" [routerLink]="['/partido', s]">{{ al.party }}</a> }
               @else { <span class="party">{{ al.party }}</span> }
             </span>
-            @if (slugOf(al.party); as s) {
-              <!-- The cell wraps the link: role="cell" on the <a> would hide that it is a link. Its name is the visible value. -->
-              <span role="cell"><a class="all" [routerLink]="['/partido', s]">
+            @if (al.all.compared) {
+              <!-- The cell wraps the button: role="cell" on it would hide that it is a button. Its name is the visible value. -->
+              <span role="cell"><button type="button" class="all" [class.on]="open() === 'ally:' + al.party"
+                      [attr.aria-expanded]="open() === 'ally:' + al.party" [attr.aria-controls]="'ally-' + al.party" (click)="toggleAlly(al.party)">
+                <span class="sr-only">{{ p.code }} e {{ al.party }}: </span>
                 <span class="track"><span [style.width.%]="al.all.percentage || 0"></span></span>
                 <b>{{ al.all.percentage === null ? '—' : al.all.percentage + '%' }}</b> <small>de {{ al.all.compared }}</small>
-              </a></span>
+                <span class="caret" aria-hidden="true">›</span>
+              </button></span>
             } @else {
               <span role="cell" class="all">
                 <span class="track"><span [style.width.%]="al.all.percentage || 0"></span></span>
@@ -268,6 +279,48 @@
             <span role="cell" class="split">{{ al.other.percentage === null ? '—' : al.other.percentage + '%' }} <small>de {{ al.other.compared }}</small></span>
             <vp-src [items]="allyItems(f, p.code, al)" [title]="p.code + ' e ' + al.party" />
           </div>
+          @if (open() === 'ally:' + al.party) {
+            @if (allyVotes(); as x) {
+              <!-- The list is rebuilt here with the rule of tools/lib/activity.mjs; if it ever disagrees with the published count, show no list rather than a contradiction. -->
+              @if (x.diff.length + x.same.length !== al.all.compared) {
+                <p class="hint" role="row" [id]="'ally-' + al.party"><span role="cell">A lista destas votações não está disponível.</span></p>
+              } @else {
+              <div class="ally-votes" role="row" [id]="'ally-' + al.party">
+                <div role="cell">
+                  <div class="pos-btns tabs">
+                    <button type="button" class="row-btn chip-btn" [class.on]="allyTab() === 'diff'" [attr.aria-pressed]="allyTab() === 'diff'" (click)="setAllyTab('diff')">
+                      Votaram diferente <b>({{ x.diff.length }})</b>
+                    </button>
+                    <button type="button" class="row-btn chip-btn" [class.on]="allyTab() === 'same'" [attr.aria-pressed]="allyTab() === 'same'" (click)="setAllyTab('same')">
+                      Mesmo sentido <b>({{ x.same.length }})</b>
+                    </button>
+                    <vp-src [items]="allyVoteItems(f, p.code, x)" [title]="p.code + ' e ' + x.other" />
+                  </div>
+                  @let list = allyTab() === 'diff' ? x.diff : x.same;
+                  <p class="hint">{{ list.length }} {{ list.length === 1 ? 'votação' : 'votações' }}
+                    {{ allyTab() === 'diff' ? 'em que ' + p.code + ' e ' + x.other + ' votaram em sentido diferente' : 'em que ' + p.code + ' e ' + x.other + ' votaram no mesmo sentido' }}, as mais recentes primeiro.</p>
+                  <ol class="pair-list">
+                    @for (v of allyShown(); track v.id) {
+                      <li>
+                        <a [href]="v.links.official" target="_blank" rel="noopener">{{ v.title.value }}</a>
+                        <small>{{ date(v.dates.generalidade) }} · {{ v.type.value }} {{ v.number }}
+                          <vp-src [items]="voteItems(v)" [title]="v.type.value + ' ' + v.number" /></small>
+                        <span class="pair-pos">
+                          @for (c of [p.code, x.other]; track c) {
+                            <span [class.me]="c === p.code"><i [class]="'pos ' + v.vote.positions![c]"></i>{{ c }}: {{ positionLabel[v.vote.positions![c]!] }}</span>
+                          }
+                        </span>
+                      </li>
+                    }
+                  </ol>
+                  @if (list.length > allyLimit()) {
+                    <button type="button" class="more" (click)="allyLimit.set(allyLimit() + allyPage)">Ver mais ({{ list.length - allyLimit() }})</button>
+                  }
+                </div>
+              </div>
+              }
+            }
+          }
         }
       </div>
       <p class="hint">Ausente, em mais de uma coluna ou fora da linha oficial não conta. Iniciativas do Governo = iniciativas com autor "Governo" no ficheiro oficial. Com a mesma percentagem, a ordem é a do ficheiro oficial.</p>

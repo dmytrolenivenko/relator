@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { Party, SourceRef } from '../../core/models/party.models';
+import { PartiesFile, Party, SourceRef } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
 import {
   BIO_URL, DEPUTIES_LIST_URL, GROUPS_URL, REGISTER_URL, partyCardItems
@@ -10,6 +10,8 @@ import { ptDate } from '../votes/vote-receipts';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+
+type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
 
 /** Home: every party that legally exists, the ones in parliament first. */
 @Component({
@@ -58,22 +60,32 @@ export class PartiesComponent {
     ];
   });
 
-  /** The legend repeats each party's seats; one receipt lists them all. */
-  readonly legendItems = computed<ReceiptItem[]>(() =>
-    this.inParliament().map(p => ({
-      label: `Lugares contados de ${p.code}`, value: String(p.seats.value), src: p.seats.src, verifyUrl: GROUPS_URL
-    }))
-  );
+  /** Parties with counted seats: a party with 0 gets no segment in the bar. */
+  readonly withSeats = computed(() => this.inParliament().filter(p => p.seats.value > 0));
 
-  /** The deputies the file gives no current situation for, each as the file has them. */
-  readonly gapItems = computed<ReceiptItem[]>(() => {
-    const gap = this.file()?.noCurrentStatus;
-    return (gap?.deputies ?? []).map(x => ({
-      label: x.name,
-      value: `${x.party ?? 'sem partido no ficheiro'} · ${x.district}\nÚltima situação registada: ${x.lastStatus ?? '—'}, até ${ptDate(x.lastEnd)}`,
-      src: gap!.src, verifyUrl: BIO_URL + x.id
-    }));
+  /** Deputies the file gives no current situation for (N1), by party. Shown on the party's card, not counted. */
+  private readonly uncountedBy = computed(() => {
+    const map = new Map<string, Uncounted[]>();
+    for (const x of this.file()?.noCurrentStatus?.deputies ?? []) {
+      const key = x.party ?? '';
+      map.set(key, [...(map.get(key) ?? []), x]);
+    }
+    return map;
   });
+
+  /** Not counted and with no party in the parliamentary list to show them under (none in the current file). */
+  readonly uncountedElsewhere = computed(() => {
+    const codes = new Set(this.inParliament().map(p => p.code));
+    return [...this.uncountedBy().entries()].filter(([code]) => !codes.has(code)).flatMap(([, list]) => list);
+  });
+
+  /** The legend repeats each party's seats; one receipt lists them all, and the deputies not counted. */
+  readonly legendItems = computed<ReceiptItem[]>(() => [
+    ...this.inParliament().map(p => ({
+      label: `Lugares contados de ${p.code}`, value: String(p.seats.value), src: p.seats.src, verifyUrl: GROUPS_URL
+    })),
+    ...this.uncountedItems(this.file()?.noCurrentStatus?.deputies ?? [])
+  ]);
 
   readonly date = ptDate;
   readonly cardItems = partyCardItems;
@@ -81,14 +93,26 @@ export class PartiesComponent {
   readonly groupsUrl = GROUPS_URL;
   readonly registerUrl = REGISTER_URL;
 
-  /** In the parliamentary list, 0 counted, and the file gives no current situation for its deputies (N1). */
-  notIndicated(p: Party): boolean {
-    return p.seats.value === 0 && !!this.file()?.noCurrentStatus?.deputies?.some(x => x.party === p.code);
+  uncounted(p: Party): Uncounted[] {
+    return this.uncountedBy().get(p.code) ?? [];
+  }
+
+  names(list: Uncounted[]): string {
+    return list.map(x => x.name).join(', ');
+  }
+
+  /** Each deputy not counted, as the file has them. */
+  uncountedItems(list: Uncounted[]): ReceiptItem[] {
+    const src = this.file()?.noCurrentStatus?.src;
+    return src ? list.map(x => ({
+      label: `Não contado: ${x.name}`,
+      value: `${x.party ?? 'sem partido no ficheiro'} · ${x.district}\nÚltima situação registada: ${x.lastStatus ?? 'a fonte não indica'}, até ${ptDate(x.lastEnd)}`,
+      src, verifyUrl: BIO_URL + x.id
+    })) : [];
   }
 
   seatsText(p: Party): string {
-    return this.notIndicated(p) ? 'situação atual dos deputados não indicada no ficheiro'
-      : p.seats.value + (p.seats.value === 1 ? ' lugar' : ' lugares');
+    return p.seats.value + (p.seats.value === 1 ? ' lugar' : ' lugares');
   }
 
   share(seats: number): number {

@@ -24,6 +24,15 @@ const PICK_RULE =
   'e escolhe-se a posição arredondada para baixo de k × N ÷ P, para k = 0, 1, … P − 1 (N votações, P perguntas): a primeira é a mais recente. ' +
   'Sem sorteio: as mesmas escolhas dão sempre as mesmas perguntas.';
 
+/** Each initiative type as the official glossary writes it; a type not listed here is shown plain. */
+const TYPE_TERM: Record<string, string> = {
+  'Projeto de Lei': 'Projeto de Lei',
+  'Projeto de Resolução': 'Projeto de resolução',
+  'Proposta de Lei': 'Proposta de Lei',
+  'Proposta de Resolução': 'Proposta de resolução'
+};
+
+
 /** Items at equal intervals, starting with the first: spread over the whole period, not just the latest weeks. */
 function spread<T>(items: T[], count: number): T[] {
   if (count >= items.length) return [...items];
@@ -56,6 +65,9 @@ export class GameComponent {
   readonly questions = signal<Vote[]>([]);
   readonly index = signal(0);
   readonly answers = signal<Answer[]>([]);
+
+  // Results: parties whose question-by-question list is open
+  readonly openParties = signal<Set<string>>(new Set());
 
   readonly noTheme = NO_THEME;
   readonly noThemeLabel = NO_THEME_LABEL;
@@ -165,6 +177,7 @@ export class GameComponent {
   start(): void {
     this.questions.set(spread(this.pool(), this.count()));
     this.answers.set([]);
+    this.openParties.set(new Set());
     this.index.set(0);
     this.step.set('play');
     scrollTo({ top: 0 });
@@ -192,6 +205,16 @@ export class GameComponent {
   again(): void {
     this.step.set('setup');
     scrollTo({ top: 0 });
+  }
+
+  toggleParty(party: string): void {
+    const next = new Set(this.openParties());
+    if (next.has(party)) next.delete(party); else next.add(party);
+    this.openParties.set(next);
+  }
+
+  typeTerm(type: string): string | null {
+    return TYPE_TERM[type] ?? null;
   }
 
   positionOf(v: Vote, party: string): Position | null {

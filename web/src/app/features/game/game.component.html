@@ -86,9 +86,11 @@
 
         <article class="question">
           <div class="meta">
-            <span class="kind">{{ v.type.value }}</span>
+            <span class="kind">
+              @if (typeTerm(v.type.value); as term) { <vp-term [t]="term">{{ v.type.value }}</vp-term> } @else { {{ v.type.value }} }
+            </span>
             <span>{{ v.theme.name ?? noThemeLabel }}</span>
-            <span>Votação na generalidade a {{ date(v.dates.generalidade) }}</span>
+            <span><vp-term t="Votação na Generalidade">Votação na generalidade</vp-term> a {{ date(v.dates.generalidade) }}</span>
             @if (currentAnswer()) {
               <vp-src class="chip" [items]="items(v)" [title]="v.type.value + ' ' + v.number" />
             } @else {
@@ -96,7 +98,11 @@
             }
           </div>
           <h2>{{ v.title.value }}</h2>
-          <p class="hint">Título oficial, sem alterações.</p>
+          <p class="hint">Título oficial, sem alterações.
+            @if (v.links.text && !currentAnswer()) {
+              <a [href]="v.links.text" target="_blank" rel="noopener">Ler o texto oficial (PDF) ↗</a>
+              O documento indica quem propôs.
+            }</p>
           @if (v.description) { <p class="official-note"><b>Descrição oficial da votação:</b> {{ v.description.value }}</p> }
           @if (v.phaseNote) { <p class="official-note"><b>Nota oficial:</b> {{ v.phaseNote.value }}</p> }
 
@@ -172,10 +178,32 @@
               } @else {
                 <span class="party">{{ s.party }}</span>
               }
-              <span class="track"><span [style.width.%]="s.percentage ?? 0"></span></span>
-              <strong class="pct">{{ s.percentage === null ? '—' : s.percentage + '%' }}</strong>
-              <span class="detail">{{ s.points }} de {{ s.max }} pontos · {{ s.max / 2 }} {{ s.max === 2 ? 'pergunta' : 'perguntas' }}</span>
+              <button type="button" class="score-btn" [class.on]="openParties().has(s.party)"
+                      [attr.aria-expanded]="openParties().has(s.party)" [attr.aria-controls]="openParties().has(s.party) ? 'g-pq-' + $index : null" (click)="toggleParty(s.party)">
+                <span class="sr-only">{{ s.party }}, pergunta a pergunta: </span>
+                <span class="track" aria-hidden="true"><span [style.width.%]="s.percentage ?? 0"></span></span>
+                <strong class="pct">{{ s.percentage === null ? '—' : s.percentage + '%' }}</strong>
+                <span class="caret" aria-hidden="true">›</span>
+                <span class="detail">{{ s.points }} de {{ s.max }} pontos · {{ s.max / 2 }} {{ s.max === 2 ? 'pergunta' : 'perguntas' }}</span>
+              </button>
               <vp-src [items]="scoreItems(s)" [title]="'Concordância com ' + s.party" />
+              @if (openParties().has(s.party)) {
+                <div class="per-q" [id]="'g-pq-' + $index">
+                  <ol>
+                    @for (p of played(); track p.vote.id) {
+                      <li>
+                        <a [href]="p.vote.links.official" target="_blank" rel="noopener">{{ p.vote.title.value }} ↗</a>
+                        <span class="pq-line">
+                          <span>Tu: <strong>{{ answerLabel[p.answer] }}</strong></span>
+                          <span class="pq-pos"><i [class]="'pos ' + (positionOf(p.vote, s.party) ?? 'none')"></i>{{ s.party }}: {{ positionText(p.vote, s.party) }}</span>
+                          <em>{{ pointsFor(p.vote, p.answer, s.party) }}</em>
+                        </span>
+                      </li>
+                    }
+                  </ol>
+                  <p class="pq-sum">Soma: {{ s.points }} de {{ s.max }} pontos.</p>
+                </div>
+              }
             </li>
           }
         </ol>

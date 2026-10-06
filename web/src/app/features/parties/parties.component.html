@@ -20,28 +20,25 @@
     </div>
     <!-- Not role="img": the segments are links, so each needs its own name. -->
     <div class="bar" role="group" [attr.aria-label]="'Distribuição dos ' + d.totalSeats + ' lugares contados por partido'">
-      @for (p of inParliament(); track p.code) {
+      @for (p of withSeats(); track p.code) {
         <a class="seg" [routerLink]="['/partido', p.slug]" [style.flex-grow]="p.seats.value"
            [title]="p.name.value + ': ' + seatsText(p)" [attr.aria-label]="p.name.value + ': ' + seatsText(p)"></a>
       }
     </div>
-    @if (d.noCurrentStatus?.deputies?.length) {
-      <p class="gap">
-        Fora da contagem de lugares, porque o ficheiro oficial não indica a situação atual ({{ d.noCurrentStatus!.deputies.length }}):
-        @for (x of d.noCurrentStatus!.deputies; track x.id; let last = $last) {
-          {{ x.name }} ({{ x.party ?? 'sem partido no ficheiro' }}, {{ x.district }}; última situação registada: {{ x.lastStatus ?? '—' }}, até {{ date(x.lastEnd) }}){{ last ? '.' : ';' }}
-        }
-        <vp-src [items]="gapItems()" title="Deputados sem situação atual no ficheiro" />
-      </p>
-    }
     <div class="legend-row">
       <ol class="bar-legend">
         @for (p of inParliament(); track p.code) {
-          <li><span class="dot"></span>{{ p.code }} <b>{{ notIndicated(p) ? '—' : p.seats.value }}</b></li>
+          <li><span class="dot" [class.empty]="!p.seats.value"></span>{{ p.code }} <b>{{ p.seats.value }}</b>@if (uncounted(p).length; as n) { <span class="extra">+ {{ n }} não {{ n === 1 ? 'contado' : 'contados' }}</span> }</li>
         }
       </ol>
       <vp-src [items]="legendItems()" title="Lugares contados por partido" />
     </div>
+    @if (uncountedElsewhere().length) {
+      <p class="uncounted">
+        <b>Lugares não contados</b> <vp-src [items]="uncountedItems(uncountedElsewhere())" title="Lugares não contados" /><br>
+        O ficheiro oficial não indica a situação atual de {{ uncountedElsewhere().length }} {{ uncountedElsewhere().length === 1 ? 'deputado' : 'deputados' }}: {{ names(uncountedElsewhere()) }}.
+      </p>
+    }
   </section>
 
   <section aria-labelledby="in-title">
@@ -60,16 +57,21 @@
                 <vp-src [items]="cardItems(p)" [title]="p.name.value" />
               </div>
               <h3>{{ p.name.value }}</h3>
-              <div class="seats">
-                @if (notIndicated(p)) {
-                  <span class="n">—</span>
-                  <span class="unit">situação atual dos deputados não indicada no ficheiro</span>
-                } @else {
+              @if (p.seats.value > 0 || !uncounted(p).length) {
+                <div class="seats">
                   <span class="n">{{ p.seats.value }}</span>
                   <span class="unit">{{ p.seats.value === 1 ? 'lugar' : 'lugares' }}</span>
+                </div>
+                <div class="mini"><span [style.width.%]="share(p.seats.value)"></span></div>
+              }
+              @if (uncounted(p); as u) {
+                @if (u.length) {
+                  <p class="uncounted">
+                    <b>Lugares não contados</b> <vp-src [items]="uncountedItems(u)" [title]="'Lugares não contados de ' + p.code" /><br>
+                    O ficheiro oficial não indica a situação atual de {{ u.length }} {{ u.length === 1 ? 'deputado' : 'deputados' }}: {{ names(u) }}.
+                  </p>
                 }
-              </div>
-              <div class="mini"><span [style.width.%]="share(p.seats.value)"></span></div>
+              }
             </div>
           </a>
         </li>

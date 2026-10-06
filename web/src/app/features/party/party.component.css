@@ -114,10 +114,27 @@ section { display: grid; gap: var(--gap); }
 .ally .all { display: flex; align-items: center; gap: 10px; }
 .ally .all b { min-width: 40px; text-align: right; }
 .ally small { color: var(--muted); font-size: var(--fs-small); }
-a.all { color: var(--ink); text-decoration: none; border-radius: 6px; padding: 4px 6px; margin: -4px -6px; }
-a.all:hover { background: var(--bg); }
-a.all:hover .track > span { background: var(--green-2); }
-a.all:hover b { color: var(--green); text-decoration: underline; }
+button.all { width: calc(100% + 12px); font: inherit; color: var(--ink); background: none; border: 0; text-align: left; cursor: pointer; border-radius: 6px; padding: 4px 6px; margin: -4px -6px; }
+button.all:hover { background: var(--bg); }
+button.all.on { background: var(--green-soft); }
+button.all:hover .track > span { background: var(--green-2); }
+button.all:hover b { color: var(--green); text-decoration: underline; }
+button.all.on .caret { transform: rotate(90deg); color: var(--green); }
+
+/* The votes behind one pair's percentage, open under its row */
+.ally-votes { padding: 4px 0 12px; border-bottom: 1px solid var(--line); }
+.ally-votes > div { display: grid; gap: 10px; }
+.ally-votes .tabs { margin-left: 0; align-items: center; }
+.pair-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pair-list li { display: grid; gap: 3px; padding-left: 10px; border-left: 2px solid var(--green-soft); }
+.pair-list a { color: var(--ink); font-size: var(--fs-body); line-height: 1.4; text-decoration-color: var(--line); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.pair-list a:hover { color: var(--green); text-decoration-color: var(--green); }
+.pair-list small { font-size: var(--fs-small); color: var(--muted); }
+.pair-list small vp-src { margin-left: 4px; }
+.pair-pos { display: flex; flex-wrap: wrap; gap: 2px 14px; font: 500 12px var(--mono); }
+.pair-pos > span { display: inline-flex; align-items: center; gap: 5px; }
+.pair-pos .me { font-weight: 700; }
+.more { justify-self: start; font: 500 var(--fs-small) var(--sans); color: var(--green); background: none; border: 1px solid var(--green); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
 @media (max-width: 620px) {
   .ally { grid-template-columns: 60px 1fr auto; }
   .ally .split { display: none; }
@@ -146,4 +163,7 @@ a.all:hover b { color: var(--green); text-decoration: underline; }
 .district a.dep { display: block; margin: 0 -6px; padding: 2px 6px; border-radius: 6px; }
 .district a.dep:hover { background: var(--bg); }
 
-.note.gap { background: #FFF6DB; border-left: 3px solid var(--yellow); border-radius: 0 6px 6px 0; padding: 8px 12px; }
+/* Deputies the official file gives no current situation for: a calm note, not a warning */
+.note.uncounted { font-size: var(--fs-small); line-height: 1.5; }
+.note.uncounted b { color: var(--ink); font-weight: 600; }
+.note.uncounted vp-src { margin-left: 4px; }

@@ -62,4 +62,10 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .updated a { color: var(--green); }
 .loading { color: var(--muted); }
 
-.gap { margin: 10px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); background: #FFF6DB; border-left: 3px solid var(--yellow); border-radius: 0 6px 6px 0; padding: 8px 12px; }
+/* Deputies the official file gives no current situation for: a calm note, not a warning */
+.uncounted { margin: 6px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.uncounted b { color: var(--ink); font-weight: 600; }
+.uncounted vp-src { margin-left: 4px; }
+.hemi > .uncounted { font-size: 13px; }
+.bar-legend .extra { margin-left: 4px; }
+.bar-legend li .dot.empty { background: none; box-shadow: inset 0 0 0 1px var(--muted); }
