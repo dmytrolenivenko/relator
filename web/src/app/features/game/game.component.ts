@@ -7,6 +7,7 @@ import { TermComponent } from '../../core/glossary/term.component';
 import { Position, Vote } from '../../core/models/vote.models';
 import { PartiesService } from '../../core/parties.service';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { ANSWER_LABEL, Answer, PartyScore, Played, SCORE_RULE, points, score } from '../../core/scoring';
 import { VotesService } from '../../core/votes.service';
@@ -33,13 +34,14 @@ function spread<T>(items: T[], count: number): T[] {
 @Component({
   selector: 'vp-game',
   standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink, SourceChipComponent, TermComponent],
+  imports: [FormsModule, DatePipe, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent],
   templateUrl: './game.component.html',
   styleUrl: './game.component.css'
 })
 export class GameComponent {
   readonly file = toSignal(inject(VotesService).file$);
   private readonly partiesFile = toSignal(inject(PartiesService).file$);
+  readonly checkedFiles = computed(() => [this.file(), this.partiesFile()]);
 
   readonly step = signal<Step>('setup');
 
@@ -76,17 +78,37 @@ export class GameComponent {
   readonly months = computed(() =>
     [...new Set(this.base().map(v => v.dates.generalidade!.slice(0, 7)))].sort());
 
+  /** The chosen months; '' = no month yet. */
+  private readonly period = computed(() => ({
+    from: this.from() || this.months()[0] || '',
+    to: this.to() || this.months().at(-1) || ''
+  }));
+
+  readonly periodInverted = computed(() => this.period().from > this.period().to);
+
+  private readonly inPeriod = computed(() => {
+    const { from, to } = this.period();
+    return this.base().filter(v => {
+      const m = v.dates.generalidade!.slice(0, 7);
+      return m >= from && m <= to;
+    });
+  });
+
+  /** Votes per theme in the chosen period and type: themes with none are not offered (whole term while the period is inverted). */
+  readonly themeCounts = computed(() => {
+    const counts = new Map<string, number>();
+    for (const v of this.periodInverted() ? this.base() : this.inPeriod()) {
+      const id = v.theme.id ?? NO_THEME;
+      counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    return counts;
+  });
+
   /** Every vote matching the setup, most recent first. */
   readonly pool = computed(() => {
     const themes = this.themes();
-    const months = this.months();
-    const from = this.from() || months[0] || '';
-    const to = this.to() || months.at(-1) || '';
-    return this.base()
-      .filter(v => {
-        const m = v.dates.generalidade!.slice(0, 7);
-        return m >= from && m <= to && (!themes.size || themes.has(v.theme.id ?? NO_THEME));
-      })
+    return this.inPeriod()
+      .filter(v => !themes.size || themes.has(v.theme.id ?? NO_THEME))
       .sort((a, b) => b.dates.generalidade!.localeCompare(a.dates.generalidade!) || Number(b.id) - Number(a.id));
   });
 
@@ -97,13 +119,13 @@ export class GameComponent {
     const themeNames = !themes.size ? 'todos'
       : [...themes].map(id => id === NO_THEME ? NO_THEME_LABEL : f.themes.find(t => t.id === id)?.name ?? id).join('; ');
     return [{
-      label: 'Votações para o jogo',
+      label: 'Votações para o Vota tu',
       value: String(this.pool().length),
       src: {
         source: sourceKey(f.sources, 'ar-iniciativas'),
         field: 'IniEventos[] (Fase "Votação na generalidade"), IniDescTipo, Comissao[] (Competente = "S")',
         rule: `Votações na generalidade da legislatura ${f.legislature}, não marcadas como unânimes no campo oficial, cada votação uma só vez, ` +
-          `${this.withRecommendations() ? 'leis e projetos de resolução' : 'só leis (projetos e propostas de lei)'}, ` +
+          `${this.withRecommendations() ? 'projetos e propostas de lei e projetos de resolução' : 'só projetos e propostas de lei'}, ` +
           `temas: ${themeNames}, de ${this.monthLabel(this.from() || this.months()[0])} a ${this.monthLabel(this.to() || this.months().at(-1))}. ` + PICK_RULE
       }
     }];
@@ -183,7 +205,7 @@ export class GameComponent {
 
   positionText(v: Vote, party: string): string {
     const p = this.positionOf(v, party);
-    return p ? POSITION_LABEL[p] : 'Não consta';
+    return p ? POSITION_LABEL[p] : 'Não consta da linha oficial';
   }
 
   /** While the question is open: nothing that gives away the proposer or the result. */
@@ -202,14 +224,15 @@ export class GameComponent {
     const f = this.file()!;
     const src = { source: sourceKey(f.sources, 'ar-iniciativas'), field: 'IniEventos[].Votacao[].detalhe', rule: SCORE_RULE };
     const calc = s.max
-      ? `2 × ${s.same} iguais + 1 × ${s.half} neutro/lado + 0 × ${s.opposite} opostas = ${s.points} de ${s.max} pontos = ${s.percentage}%`
-      : 'Nenhuma pergunta conta para este grupo.';
+      ? `2 × ${s.same} iguais + 1 × ${s.half} com abstenção de um lado + 0 × ${s.opposite} opostas = ${s.points} de ${s.max} pontos = ${s.percentage}%`
+      : 'Nenhuma pergunta conta para este partido.';
     return [
       { label: `Concordância com ${s.party}`, value: calc, src },
       {
         label: 'Perguntas',
-        value: `${this.result().answered} respondidas, ${this.result().skipped} saltadas; ` +
-          `${s.max / 2} contam para ${s.party}, ${s.notCounted} não (sem posição única do grupo)`,
+        value: `${this.result().answered} ${this.result().answered === 1 ? 'respondida' : 'respondidas'}, ` +
+          `${this.result().skipped} ${this.result().skipped === 1 ? 'saltada' : 'saltadas'}; ` +
+          `${s.max / 2} ${s.max / 2 === 1 ? 'conta' : 'contam'} para ${s.party}, ${s.notCounted} não (sem posição única do partido na linha oficial)`,
         src
       },
       { label: 'Partidos comparados', value: f.parties.join(', '), src: f.partiesSrc }
@@ -223,7 +246,7 @@ export class GameComponent {
   monthLabel(month: string | undefined): string {
     if (!month) return '—';
     const [y, m] = month.split('-');
-    return `${m}/${y}`;
+    return `${m}-${y}`;
   }
 
   monthStart(month: string): string {

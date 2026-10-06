@@ -37,5 +37,9 @@ export const routes: Routes = [
     title: 'Relator.pt · Como funciona'
   },
   { path: 'como-funciona', redirectTo: 'dados' },
-  { path: '**', redirectTo: '' }
+  {
+    path: '**',
+    loadComponent: () => import('./features/not-found/not-found.component').then(m => m.NotFoundComponent),
+    title: 'Relator.pt · Página não encontrada'
+  }
 ];

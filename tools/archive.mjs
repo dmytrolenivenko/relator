@@ -8,13 +8,16 @@
  * Runs last, after the data scripts (`npm run data` runs everything in order).
  *
  * For every official file and party logo referenced by web/public/data/**.json:
- *   1. already in the archive (HEAD) → nothing to do: it was checked when uploaded and the lock
- *      keeps it as it was. No local copy needed, so a fresh machine (CI) only needs the copies
- *      it downloaded this run;
+ *   1. already in the archive, under any day (found by listing original/) → nothing to do: it was
+ *      checked when uploaded and the lock keeps it as it was. No local copy needed, so a fresh
+ *      machine (CI) only needs the copies it downloaded this run. Looked up by name, not by day:
+ *      an unchanged file gets a new download time on every run, and must not be stored again;
  *   2. not there → checks the local copy has the SHA-256 written in its receipt (stops if it is
- *      missing or differs) and uploads it as "<sha256>/<file name>", create-only (an existing
- *      name is never touched); the request is signed over the SHA-256 of the bytes, so R2
- *      rejects a corrupted upload;
+ *      missing or differs) and uploads it as "original/<today, UTC>/<first 12 of sha256>-<file name>"
+ *      (same name as the local copy in raw/), create-only (an existing name is never touched);
+ *      the request is signed over the SHA-256 of the bytes, so R2 rejects a corrupted upload.
+ *      Every run first checks the public address serves the bucket (a file uploaded while it does
+ *      not would stay forever, never read back; and the site's links would be dead);
  *   3. reads each new upload back from the public address and checks the SHA-256 again.
  * tools/run.mjs keeps a new copy only when the published data changed, so most runs upload nothing.
  * Only then writes web/public/data/archive.json, which the site uses to link every receipt to
@@ -45,7 +48,14 @@ const accessKeyId = process.env.VP_R2_ACCESS_KEY_ID, secretAccessKey = process.e
 if (!accessKeyId || !secretAccessKey) throw new Error('Set VP_R2_ACCESS_KEY_ID and VP_R2_SECRET_ACCESS_KEY (R2 API token for this bucket) in the environment.');
 
 const sha256 = buf => crypto.createHash('sha256').update(buf).digest('hex');
-const keyOf = f => `${f.sha256}/${f.fileName}`;
+// history.mjs writes history/<date>/ next to this: original/ = the source's files, history/ = what the site showed.
+const PREFIX = 'original/';
+const nameOf = f => `${f.sha256.slice(0, 12)}-${f.fileName}`;
+// The day the file enters the archive (UTC). A file already there keeps its first day (see archivedNames).
+const TODAY = new Date().toISOString().slice(0, 10);
+const keyOf = f => `${PREFIX}${TODAY}/${nameOf(f)}`;
+// S3 lists keys XML-escaped.
+const unescapeXml = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 const apiUrl = key => `${endpoint}/${config.bucket}/${key}`;
 const readUrl = key => `${publicUrl}/${key.split('/').map(encodeURIComponent).join('/')}`;
 
@@ -55,11 +65,38 @@ async function s3(method, key, body, extraHeaders = {}) {
   return fetch(url, { method, headers, body });
 }
 
+/** Every key already in original/, by file name ("<sha12>-<file>") → its key, earliest day first. */
+async function archivedNames() {
+  const byName = new Map();
+  let token = null;
+  do {
+    const query = new URLSearchParams({ 'list-type': '2', prefix: PREFIX });
+    if (token) query.set('continuation-token', token);
+    const url = `${endpoint}/${config.bucket}?${query}`;
+    const res = await fetch(url, { headers: signS3({ method: 'GET', url, accessKeyId, secretAccessKey }) });
+    if (!res.ok) throw new Error(`Listing ${PREFIX} failed: HTTP ${res.status} ${await res.text()}`);
+    const xml = await res.text();
+    for (const [, raw] of xml.matchAll(/<Key>([^<]+)<\/Key>/g)) {
+      const key = unescapeXml(raw);
+      const name = key.split('/').pop();
+      if (name && !byName.has(name)) byName.set(name, key); // keys come sorted, so the earliest day wins; "folder" keys skipped
+    }
+    // A partial list would upload known files again, forever: stop instead.
+    const truncated = /<IsTruncated>true<\/IsTruncated>/.test(xml);
+    token = truncated ? unescapeXml(xml.match(/<NextContinuationToken>([^<]+)</)?.[1] ?? '') : null;
+    if (truncated && !token) throw new Error(`Listing ${PREFIX} was cut short without a continuation token. Nothing uploaded.`);
+  } while (token);
+  return byName;
+}
+
 /* ------------------------------------------------------------------ *
  * 1. Every file the published data points to
  * ------------------------------------------------------------------ */
-const CONTENT_TYPES = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
+// HTML pages are kept as text: served as pages, the source's scripts would run on our domain.
+// The bytes, and so the SHA-256, are the same either way.
+const CONTENT_TYPES = { '.html': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
 const files = new Map(); // sha256 → { fileName, local, label }
+
 // deputados/*.json carry receipts no top-level file has (Atividade, Requerimentos).
 const dataFiles = fs.readdirSync(OUT_DIR, { recursive: true })
   .filter(f => f.endsWith('.json') && f !== 'archive.json' && !f.startsWith(`raw${path.sep}`) && !f.startsWith(`logos${path.sep}`));
@@ -76,13 +113,23 @@ if (!files.size) throw new Error('No receipts found in web/public/data — run t
  * 2–3. Check, upload create-only, read back
  * ------------------------------------------------------------------ */
 const archived = {};
+const already = await archivedNames();
 let uploaded = 0;
+
+// Every run, before anything else: the public address must be serving this bucket, or every
+// "A nossa cópia" link is dead. A file already archived must answer 200; an empty bucket answers 404
+// for anything. Otherwise (DNS, 52x, 1014) the address is not ready.
+const [known] = already.values();
+const expected = known ? 200 : 404;
+const probe = await fetch(known ? readUrl(known) : `${publicUrl}/`, { method: 'HEAD' })
+  .catch(err => ({ status: `unreachable (${err.cause?.code ?? err.message})` }));
+if (probe.status !== expected) throw new Error(`${publicUrl} is not serving the bucket (got ${probe.status}, expected ${expected}). Nothing uploaded.`);
+
 for (const f of files.values()) {
-  const key = keyOf(f);
-  const head = await s3('HEAD', key);
   // Already archived: it was checked when uploaded, and the bucket lock keeps it as it was.
-  if (head.ok) { archived[f.sha256] = readUrl(key); continue; }
-  if (head.status !== 404) throw new Error(`Checking ${key} failed: HTTP ${head.status}`);
+  const existing = already.get(nameOf(f));
+  if (existing) { archived[f.sha256] = readUrl(existing); continue; }
+  const key = keyOf(f);
 
   if (!fs.existsSync(f.local)) throw new Error(`Local copy missing for ${f.label}: ${f.local}`);
   const buf = fs.readFileSync(f.local);
@@ -110,8 +157,8 @@ for (const f of files.values()) {
 fs.writeFileSync(path.join(OUT_DIR, 'archive.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
   publicUrl,
-  rule: 'Cópia permanente de cada ficheiro oficial usado, guardada com o nome "<SHA-256>/<ficheiro>" num arquivo que não permite alterar nem apagar ficheiros. ' +
-    'As datas de cada descarga estão nos recibos (fontes) de cada ficheiro de dados, guardados no histórico do repositório.',
+  rule: 'Cópia permanente de cada ficheiro oficial e símbolo usados, guardada em "original/<dia em que entrou no arquivo, UTC>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>" ' +
+    'num arquivo com uma regra que impede alterar ou apagar ficheiros. As páginas HTML são guardadas como texto, sem alterar um byte.',
   files: archived
 }, null, 2));
 

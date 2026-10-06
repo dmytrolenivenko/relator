@@ -20,7 +20,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { OUT_DIR, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, writeOut } from './lib/official.mjs';
+import { OUT_DIR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, writeOut } from './lib/official.mjs';
 import { buildDeputies } from './lib/deputies.mjs';
 
 const LOGO_DIR = path.join(OUT_DIR, 'logos');
@@ -64,15 +64,18 @@ async function readRegister() {
     const date = cells[1]?.match(/(\d{2})-(\d{2})-(\d{4})/);
     // A party row we cannot read in full stops the build: a row is never skipped silently.
     if (!logo || !date || !cells[0]) throw new Error(`Register parse: party row without logo, acronym or date — the page changed:\n${row.slice(0, 300)}`);
-    // Notes after the date, e.g. "[ex-MEP-PV]" (former names), copied as they are.
-    const note = row.match(/<span class="links">([\s\S]*?)<\/span>/);
+    // Notes after the date, e.g. "[ex-MEP-PV]" (former names), copied as they are. The page writes them
+    // either on a new line in <span class="links"> (PAN) or straight after the date (ADN, A)T): the
+    // whole rest of the date cell is read, so no text there is ever dropped.
+    const dateCell = row.match(/<td class="h7b">\s*\d{2}-\d{2}-\d{4}([\s\S]*?)<\/td>/);
+    const note = dateCell ? dateCell[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
     parties.push({
-      name: decode(name[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(),
-      sigla: decode(cells[0]).trim(),
+      name: assertDecoded(decode(name[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(), 'the register'),
+      sigla: assertDecoded(decode(cells[0]).trim(), 'the register'),
       logoUrl: new URL(logo[1], TC_LIST).href,
       registeredOn: `${date[3]}-${date[2]}-${date[1]}`,
       registeredOnText: date[0],
-      note: note ? assertDecoded(decode(note[1].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(), 'the register') : null
+      note: note ? assertDecoded(decode(note).replace(/\s+/g, ' ').trim(), 'the register') : null
     });
   }
   if (!parties.length || parties.length !== partyRows) throw new Error(`Register parse: ${parties.length} of ${partyRows} party rows read`);
@@ -158,8 +161,24 @@ async function readParliament() {
 /* ------------------------------------------------------------------ *
  * 5. Logos — copied from the register, each with its own hash
  * ------------------------------------------------------------------ */
+// PNG, GIF and JPEG (the formats the register uses), by their first bytes. An error page served with 200
+// must never be kept as a logo: the archive would keep it forever.
+const IMAGE_MAGIC = [
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+  Buffer.from('GIF87a'),
+  Buffer.from('GIF89a'),
+  Buffer.from([0xff, 0xd8, 0xff])
+];
+function assertImage(buf, url) {
+  if (buf.contentType && !/^image\//i.test(buf.contentType)) throw new Error(`Logo ${url} served as "${buf.contentType}", not an image — not kept.`);
+  if (!IMAGE_MAGIC.some(magic => buf.subarray(0, magic.length).equals(magic))) {
+    throw new Error(`Logo ${url} is not a PNG, GIF or JPEG (starts with "${buf.subarray(0, 16).toString('latin1').replace(/[^\x20-\x7e]/g, '.')}") — not kept.`);
+  }
+}
+
 async function keepLogo(code, url) {
   const buf = await download(url);
+  assertImage(buf, url);
   const ext = path.extname(new URL(url).pathname) || '.png';
   const file = `${slugOf(code)}${ext}`;
   fs.mkdirSync(LOGO_DIR, { recursive: true });
@@ -177,6 +196,40 @@ const registerByCode = new Map();
 for (const p of register.parties) for (const c of codesOf(p.sigla)) {
   if (registerByCode.has(c)) throw new Error(`Register: acronym "${c}" matches two parties (${registerByCode.get(c).sigla}, ${p.sigla}) — cannot tell them apart.`);
   registerByCode.set(c, p);
+}
+
+// Files that read fine but look wrong against the published data (same legislature only; a new one starts
+// from scratch). Checked before any logo or JSON is written: a stop leaves the published folder as it was.
+// VP_ACCEPT_DATA_DROP=1 publishes anyway, after checking the official sites that the change is real.
+const SEAT_TOTAL_TOLERANCE = 5;        // seat holders + deputies without a current status: at most this change
+const PARTY_SEAT_CHANGE_MIN = 3;       // a party in Parliament: at most max(this, share below × published seats)
+const PARTY_SEAT_CHANGE_SHARE = 0.25;
+const REGISTER_DROP_MAX = 2;           // parties in the Tribunal Constitucional register: at most this many fewer
+const livePartiesFile = path.join(LIVE_DIR, 'parties.json');
+const published = fs.existsSync(livePartiesFile) ? JSON.parse(fs.readFileSync(livePartiesFile, 'utf8')) : null;
+if (published && published.legislature !== parliament.legislature) console.log(`legislatura nova (${published.legislature} → ${parliament.legislature}): sem comparação com os dados publicados`);
+if (published?.legislature === parliament.legislature) {
+  const changes = [];
+  const total = parliament.deputies.length + parliament.noCurrentStatus.length;
+  const totalBefore = (published.totalSeats ?? 0) + (published.noCurrentStatus?.deputies?.length ?? 0);
+  if (Math.abs(total - totalBefore) > SEAT_TOTAL_TOLERANCE) changes.push(`seats counted + deputies without current status: ${totalBefore} → ${total}`);
+  const groupCodes = new Set(parliament.groups.map(g => g.sigla));
+  const wasIn = published.parties.filter(p => p.inParliament);
+  for (const code of new Set([...wasIn.map(p => p.code), ...groupCodes])) {
+    const was = wasIn.find(p => p.code === code)?.seats?.value ?? 0;
+    const now = groupCodes.has(code) ? parliament.deputies.filter(d => d.party === code).length : 0;
+    if (Math.abs(now - was) > Math.max(PARTY_SEAT_CHANGE_MIN, was * PARTY_SEAT_CHANGE_SHARE)) changes.push(`${code} seats: ${was} → ${now}`);
+  }
+  const registeredBefore = published.parties.filter(p => p.registerCode).length;
+  if (registeredBefore - register.parties.length > REGISTER_DROP_MAX) changes.push(`parties in the Tribunal Constitucional register: ${registeredBefore} → ${register.parties.length}`);
+  const leadersBefore = published.parties.filter(p => p.leader?.value).length;
+  if (leadersBefore && !Object.keys(parliament.leaders).length) changes.push(`parliamentary leaders: ${leadersBefore} → 0`);
+
+  if (changes.length && ACCEPT_DATA_DROP) warnAccepted('sudden change in the parties data', changes);
+  else if (changes.length) {
+    throw new Error(`Parties: ${changes.length} sudden change(s) against the published data, the official files may be wrong:\n  ` +
+      changes.join('\n  ') + '\nNothing published. Check on parlamento.pt and tribunalconstitucional.pt; if the change is real, run with VP_ACCEPT_DATA_DROP=1.');
+  }
 }
 
 const MATCH_RULE =
@@ -214,14 +267,14 @@ for (const g of parliament.groups) {
       `Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por "Efetivo" e cujo último grupo registado (último elemento de DepGP) é ${g.sigla}. Suplentes e suspensos não contam.`),
     leader: leader
       ? fact(leader.name, 'ar-orgaos', 'ConferenciaLideres.HistoricoComposicao[]',
-          'Membro activo da Conferência de Líderes com o cargo "Líder de Grupo Parlamentar" sem data de fim.')
+          'Membro ativo da Conferência de Líderes com o cargo "Líder de Grupo Parlamentar" sem data de fim.')
       : fact(null, 'ar-orgaos', 'ConferenciaLideres.HistoricoComposicao[]',
-          'Nenhum membro activo com o cargo "Líder de Grupo Parlamentar" neste momento.'),
+          'Nenhum membro ativo com o cargo "Líder de Grupo Parlamentar" na data de geração.'),
     leaderId: leader?.id ?? null,
     deputies: own
       .sort((a, b) => a.district.localeCompare(b.district, 'pt') || a.name.localeCompare(b.name, 'pt'))
       .map(({ id, name, district, status }) => ({ id, name, district, status })),
-    deputiesSrc: { source: 'ar-base', field: 'Deputados[]', rule: 'Deputados com situação actual "Efetivo…", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação ("Efetivo Definitivo", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site.' }
+    deputiesSrc: { source: 'ar-base', field: 'Deputados[]', rule: 'Deputados com situação atual "Efetivo…", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação ("Efetivo Definitivo", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site.' }
   });
 }
 
@@ -236,7 +289,7 @@ for (const reg of register.parties) {
     ...regFacts(reg, false),
     logo: { ...(await keepLogo(code, reg.logoUrl)), src: { source: 'tc-registo', field: 'símbolo (imagem)', rule: LOGO_RULE } },
     seats: fact(0, 'ar-base', 'GruposParlamentares[].sigla',
-      `A sigla ${code} não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços).`),
+      `A sigla ${code} não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços).`),
     leader: null,
     leaderId: null,
     deputies: [],
@@ -255,7 +308,7 @@ const out = {
   noCurrentStatus: {
     deputies: parliament.noCurrentStatus,
     src: { source: 'ar-base', field: 'Deputados[].DepSituacao',
-      rule: 'Deputados sem nenhuma situação registada (DepSituacao) em vigor na data de geração — todas terminaram antes dessa data: o ficheiro não indica a situação actual. Não são contados nos lugares. Mostra-se a última situação registada e a sua data de fim, sem alterações.' }
+      rule: 'Deputados sem nenhuma situação registada (DepSituacao) em vigor na data de geração (nenhuma em vigor nessa data): o ficheiro não indica a situação atual. Não são contados nos lugares. Mostra-se a última situação registada e a sua data de fim, sem alterações.' }
   },
   sources: [register.receipt, ...parliament.receipts],
   parties

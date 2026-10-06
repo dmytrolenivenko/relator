@@ -3,6 +3,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ActivityService } from '../../core/activity.service';
+import { pageTitle } from '../../core/page-title';
 import { TermComponent } from '../../core/glossary/term.component';
 import { Initiative } from '../../core/models/activity.models';
 import { Deputy } from '../../core/models/party.models';
@@ -10,6 +11,7 @@ import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { ptDate } from '../votes/vote-receipts';
 import { PartiesService } from '../../core/parties.service';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { BIO_URL, DEPUTIES_LIST_URL, GROUPS_URL, REGISTER_URL, partyCardItems, registerDate } from '../../core/provenance/party-receipts';
 import { NO_THEME_LABEL, allyItems, closestItems, contestedItems, lawItems, profileItems, proposalItems, summaryItems, themeItems } from './activity-receipts';
@@ -20,7 +22,7 @@ import { VoteListComponent } from './vote-list.component';
 @Component({
   selector: 'vp-party',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, DatePipe, InitiativeListComponent, VoteListComponent],
+  imports: [RouterLink, SourceChipComponent, TermComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent],
   templateUrl: './party.component.html',
   styleUrl: './party.component.css'
 })
@@ -31,6 +33,7 @@ export class PartyComponent {
   private readonly file = toSignal(inject(PartiesService).file$);
 
   readonly legislature = computed(() => this.file()?.legislature ?? '');
+  private readonly title = pageTitle(() => this.loaded() ? this.party()?.name.value ?? 'Partido não encontrado' : null);
   readonly loaded = computed(() => this.file() !== undefined);
   readonly party = computed(() => this.file()?.parties.find(p => p.slug === this.slug()));
 
@@ -65,7 +68,7 @@ export class PartyComponent {
     return named.length && named[0].count !== named[1]?.count ? named[0] : null;
   });
 
-  /** Groups sharing the highest and the lowest agreement percentage. */
+  /** Parties sharing the highest and the lowest agreement percentage. */
   readonly closest = computed(() => {
     const allies = (this.activity()?.allies ?? []).filter(a => a.all.percentage !== null);
     if (allies.length < 2) return null;
@@ -79,6 +82,7 @@ export class PartyComponent {
 
   /** Same file as /votacoes, so a vote looks the same everywhere. */
   readonly votesFile = toSignal(inject(VotesService).file$);
+  readonly checkedFiles = computed(() => [this.file(), this.activityFile(), this.votesFile()]);
 
   /** First-reading vote of each initiative (the most recent one if there were several). */
   readonly votesByIni = computed(() => {
@@ -145,6 +149,8 @@ export class PartyComponent {
   }
 
   readonly noThemeLabel = NO_THEME_LABEL;
+  /** Same words on the page and in the receipt. */
+  readonly noLeader = 'Nenhum registado';
   readonly profileItems = profileItems;
   readonly summaryItems = summaryItems;
   readonly closestItems = closestItems;

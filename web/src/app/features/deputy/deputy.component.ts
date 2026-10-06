@@ -4,6 +4,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { EMPTY, catchError, of, switchMap } from 'rxjs';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { LoadErrorService } from '../../core/load-error.service';
+import { pageTitle } from '../../core/page-title';
+import { ptDate } from '../votes/vote-receipts';
 import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { ActivityListComponent } from './activity-list.component';
@@ -15,6 +17,7 @@ import { Fact } from '../../core/models/party.models';
 import { Organ } from '../../core/models/deputy.models';
 import { PartiesService } from '../../core/parties.service';
 import { BIO_URL } from '../../core/provenance/party-receipts';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 
 /** Text lists of the biography, under the official biography page's own headings. */
@@ -37,7 +40,7 @@ const ORGAN_SECTIONS = [
 @Component({
   selector: 'vp-deputy',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent],
+  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent],
   templateUrl: './deputy.component.html',
   styleUrl: './deputy.component.css'
 })
@@ -51,8 +54,10 @@ export class DeputyComponent {
   readonly loaded = computed(() => this.file() !== undefined);
   readonly legislature = computed(() => this.file()?.legislature ?? '');
   readonly deputy = computed(() => this.file()?.deputies.find(d => d.id === this.id()));
+  private readonly title = pageTitle(() => this.loaded() ? this.deputy()?.name.value ?? 'Deputado não encontrado' : null);
   readonly party = computed(() => { const d = this.deputy(); return d ? this.parties()?.parties.find(p => p.code === d.party.value) : undefined; });
   readonly bioUrl = computed(() => BIO_URL + this.id());
+  readonly date = ptDate;
 
   private readonly activityService = inject(DeputyActivityService);
   private readonly loadError = inject(LoadErrorService);
@@ -68,6 +73,7 @@ export class DeputyComponent {
   ));
   readonly shared = toSignal(this.activityService.shared$);
   private readonly votesFile = toSignal(inject(VotesService).file$);
+  readonly checkedFiles = computed(() => [this.file(), this.parties(), this.activity(), this.shared(), this.votesFile()]);
 
   private readonly votesByIni = computed(() => {
     const map = new Map<string, Vote>();

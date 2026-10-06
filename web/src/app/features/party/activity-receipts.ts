@@ -1,12 +1,12 @@
 import { ActivityFile, Ally, PartyActivity } from '../../core/models/activity.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 
-export const NO_THEME_LABEL = 'Sem comissão competente indicada';
+export const NO_THEME_LABEL = 'Nenhuma comissão marcada como competente';
 
 export function proposalItems(f: ActivityFile, code: string, a: PartyActivity): ReceiptItem[] {
   const total = a.proposals.reduce((n, p) => n + p.count, 0);
   return [
-    { label: `Iniciativas do ${code}`, value: `${a.proposals.map(p => p.count).join(' + ')} = ${total}`, src: f.src.proposals },
+    { label: `Iniciativas de ${code}`, value: `${a.proposals.map(p => p.count).join(' + ')} = ${total}`, src: f.src.proposals },
     ...a.proposals.map(p => ({ label: p.type, value: String(p.count), src: f.src.proposals }))
   ];
 }
@@ -14,7 +14,7 @@ export function proposalItems(f: ActivityFile, code: string, a: PartyActivity): 
 export function lawItems(f: ActivityFile, code: string, a: PartyActivity): ReceiptItem[] {
   const l = a.laws;
   return [
-    { label: `Projetos de lei do ${code}`, value: String(l.total), src: f.src.proposals },
+    { label: `Projetos de lei de ${code}`, value: String(l.total), src: f.src.proposals },
     {
       label: 'Votação na generalidade', src: f.src.laws,
       value: `${l.genVoted} votados = ${l.genApproved} aprovados + ${l.genRejected} rejeitados\n` +
@@ -24,13 +24,13 @@ export function lawItems(f: ActivityFile, code: string, a: PartyActivity): Recei
     {
       label: 'Votação final global', src: f.src.laws,
       value: `${l.finalVoted} votados = ${l.finalApproved} aprovados + ${l.finalRejected} rejeitados` +
-        (l.publishedNoFinal ? `\n${l.publishedNoFinal} publicados como lei sem votação final global no ficheiro` : '')
+        (l.publishedNoFinal ? `\n${l.publishedNoFinal} ${l.publishedNoFinal === 1 ? 'publicado' : 'publicados'} como lei sem votação final global no ficheiro` : '')
     }
   ];
 }
 
 export function themeItems(f: ActivityFile, code: string, a: PartyActivity): ReceiptItem[] {
-  return a.themes.map(t => ({ label: t.name ?? NO_THEME_LABEL, value: `${t.count} iniciativas do ${code}`, src: f.src.themes }));
+  return a.themes.map(t => ({ label: t.name ?? NO_THEME_LABEL, value: `${t.count} ${t.count === 1 ? 'iniciativa' : 'iniciativas'} de ${code}`, src: f.src.themes }));
 }
 
 export function allyItems(f: ActivityFile, code: string, al: Ally): ReceiptItem[] {
@@ -76,7 +76,7 @@ export function closestItems(f: ActivityFile, code: string, a: PartyActivity): R
   ];
 }
 
-/** The group's positions across contested votes, all and on Government proposals. */
+/** The party's positions across contested votes, all and on Government initiatives. */
 export function profileItems(f: ActivityFile, code: string, a: PartyActivity): ReceiptItem[] {
   const line = (c: PartyActivity['profile']['all']) =>
     `A favor ${c.F} (${c.pct.F}%) + contra ${c.C} (${c.pct.C}%) + abstenção ${c.A} (${c.pct.A}%) + sem posição única ${c.other} (${c.pct.other}%) = ${c.total}`;

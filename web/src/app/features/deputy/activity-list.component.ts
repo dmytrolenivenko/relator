@@ -25,7 +25,7 @@ export interface ActivityRow {
   imports: [SourceChipComponent, VoteSummaryComponent],
   template: `
     <div class="head">
-      <span>{{ rows().length }} {{ rows().length === 1 ? one() : many() }}, as mais recentes primeiro</span>
+      <span>{{ rows().length }} {{ rows().length === 1 ? one() : many() }}, {{ order() ?? 'mais recentes primeiro' }}</span>
       <vp-src [items]="receipt()" [title]="title()" />
     </div>
     <ol>
@@ -55,8 +55,8 @@ export interface ActivityRow {
     small { font-size: 12.5px; color: var(--muted); }
     .note { margin: 0; font-size: 12.5px; color: var(--ink); white-space: pre-line; }
     .badge { display: inline-block; font-weight: 600; border-radius: 999px; padding: 0 8px; margin-right: 4px; }
-    .badge.ok { color: var(--green); background: var(--green-soft); }
-    .badge.no { color: var(--red); background: #FBEAE8; }
+    /* Neutral on purpose: whether a question was answered is the Government's doing, not a mark on the deputy. */
+    .badge.ok, .badge.no { color: var(--ink); background: var(--bg); border: 1px solid var(--line); }
     .badge.muted { color: var(--muted); background: var(--bg); }
     .more { justify-self: start; font: 500 12.5px var(--sans); color: var(--green); background: none; border: 1px solid var(--green); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
   `
@@ -67,6 +67,7 @@ export class ActivityListComponent {
   readonly src = input.required<SourceRef>();
   readonly one = input('registo');
   readonly many = input('registos');
+  readonly order = input<string | undefined>(undefined);
   readonly parties = input<string[]>([]);
   readonly highlight = input<string>();
 

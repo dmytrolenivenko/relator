@@ -5,7 +5,7 @@ import { Initiative } from '../../core/models/activity.models';
 import { Vote } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { ptDate } from '../votes/vote-receipts';
+import { ptDate, ptDateIn } from '../votes/vote-receipts';
 import { VoteSummaryComponent } from './vote-summary.component';
 
 const PAGE = 10;
@@ -32,7 +32,7 @@ const PAGE = 10;
           <small>
             {{ i.type }} {{ i.number }} · entrada {{ date(i.entrada) }}
             @if (i.finalApproved) { · aprovado na votação final global a {{ date(i.finalApproved) }} }
-            @if (i.status) { · última fase: {{ i.status }} }
+            @if (i.status) { · última fase: {{ dateIn(i.status) }} }
           </small>
           @if (voteOf(i.iniId); as v) {
             <vp-vote-summary [vote]="v" [parties]="parties()" [highlight]="highlight()" />
@@ -85,13 +85,14 @@ export class InitiativeListComponent {
   readonly page = PAGE;
   readonly limit = signal(PAGE);
   readonly date = ptDate;
+  readonly dateIn = ptDateIn;
 
   readonly visible = computed(() => this.items().slice(0, Math.max(this.limit(), this.initial())));
 
   readonly receipt = computed((): ReceiptItem[] =>
     this.visible().map(i => ({
       label: `${i.type} ${i.number}`,
-      value: `${i.title}\nEntrada: ${ptDate(i.entrada)}` + (i.status ? `\nÚltima fase: ${i.status}` : ''),
+      value: `${i.title}\nEntrada: ${ptDate(i.entrada)}` + (i.status ? `\nÚltima fase: ${ptDateIn(i.status)}` : ''),
       src: this.src(),
       verifyUrl: i.url
     })));

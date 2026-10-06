@@ -15,35 +15,35 @@ const SCOPE =
   'Votações da fase "Votação na generalidade" em plenário desta legislatura, sobre projetos de lei, propostas de lei e projetos de resolução ' +
   '(não entram: votações de outras fases, como a votação final global, a votação na especialidade ou a fase "Votação Deliberação", nem outros tipos de iniciativa). ' +
   'Excluídas: as marcadas como unânimes no campo oficial unanime. A mesma votação registada em mais de uma iniciativa conta uma vez.';
-const GOV = 'Propostas do Governo = votações de iniciativas com autor "Governo" (IniAutorOutros).';
-const ROUNDING = 'Cada percentagem é arredondada à unidade, por isso a soma pode dar 99% ou 101%.';
+const GOV = 'Iniciativas do Governo = votações de iniciativas com autor "Governo" (IniAutorOutros).';
+const ROUNDING = 'Cada percentagem é arredondada à unidade, por isso a soma pode não dar exatamente 100%.';
 
 export const RULES = {
   proposals:
-    'Iniciativas em que o grupo consta como autor (IniAutorGruposParlamentares), contadas por tipo (IniDescTipo). ' +
-    'Uma iniciativa de vários grupos conta para cada um deles. Iniciativas só de deputados, sem grupo como autor, não contam para nenhum grupo.',
+    'Iniciativas em que o partido consta como autor (IniAutorGruposParlamentares), contadas por tipo (IniDescTipo). ' +
+    'Uma iniciativa de vários partidos conta para cada um deles. Iniciativas só de deputados, sem partido em IniAutorGruposParlamentares, não contam para nenhum partido.',
   laws:
-    'Projetos de lei do grupo. Votação na generalidade: a votação da fase "Votação na generalidade" (se houver mais do que uma, a mais recente). ' +
+    'Projetos de lei do partido. Votação na generalidade: a votação da fase "Votação na generalidade" (se houver mais do que uma, a mais recente). ' +
     'Votação final global: a votação da fase "Votação final global". Resultado = campo resultado da votação, sem alterações. ' +
-    'Quando a votação é de um texto que junta várias iniciativas (ex.: texto de substituição), o Parlamento regista-a em cada uma delas, por isso conta para cada grupo autor. ' +
+    'Quando a votação é de um texto que junta várias iniciativas (ex.: texto de substituição), o Parlamento regista-a em cada uma delas, por isso conta para cada partido autor. ' +
     'Percentagem = aprovados ÷ votados nessa fase, arredondada à unidade. ' +
     '"Publicados sem votação final global no ficheiro" = projetos de lei com a fase "Lei (Publicação DR)" mas sem votação na fase "Votação final global" no ficheiro oficial.',
   themes:
     'Tema = a comissão que o Parlamento marcou como competente (Comissao[] com Competente = "S") mais recentemente. ' +
     'Nome = nome oficial da comissão (Composição de Órgãos); uma comissão que não está entre as permanentes (por exemplo, eventual) tem o nome do campo Nome do ficheiro Iniciativas. ' +
-    'Sem essa indicação: "sem comissão competente indicada".',
+    'Sem essa indicação: "Nenhuma comissão marcada como competente".',
   latest:
-    `As ${LATEST} iniciativas do grupo com a data de entrada (fase "Entrada") mais recente; na mesma data, a de número de iniciativa (IniId) mais alto primeiro. ` +
-    'Título oficial, sem alterações; situação = última fase registada.',
+    `As ${LATEST} iniciativas do partido com a data de entrada (fase "Entrada") mais recente; na mesma data, a de identificador (IniId) mais alto primeiro. ` +
+    'Título oficial, sem alterações; última fase = a fase registada mais recente.',
   approved:
-    'Projetos de lei do grupo aprovados na fase "Votação final global", do mais recente para o mais antigo. Título oficial, sem alterações.',
+    'Projetos de lei do partido aprovados na fase "Votação final global", do mais recente para o mais antigo. Título oficial, sem alterações.',
   profile:
-    'Posição do grupo em cada votação, lida da linha oficial. ' + SCOPE + ' ' +
+    'Posição do partido em cada votação, lida da linha oficial. ' + SCOPE + ' ' +
     '"Sem posição única" = ausente, em mais de uma coluna da linha ou não consta da linha. Percentagem = votações nessa posição ÷ total de votações. ' +
     ROUNDING + ' ' + GOV,
   allies:
     SCOPE + ' ' +
-    'Conta só quando os dois grupos têm uma posição única na linha oficial (a favor, contra ou abstenção); ausente, em mais de uma coluna ou não consta = não conta. ' +
+    'Conta só quando os dois partidos têm uma posição única na linha oficial (a favor, contra ou abstenção); ausente, em mais de uma coluna ou não consta = não conta. ' +
     'Mesmo sentido = a mesma posição. Percentagem = votações no mesmo sentido ÷ votações que contam, arredondada à unidade. ' +
     'Ordem: percentagem arredondada, da maior para a menor; em caso de igualdade, a ordem do ficheiro oficial (GruposParlamentares). ' + GOV
 };

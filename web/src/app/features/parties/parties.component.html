@@ -7,38 +7,40 @@
     </h1>
     <p class="lede">
       <strong>{{ inParliament().length }}</strong><vp-src [src]="groupsSrc()" label="Na lista de grupos parlamentares do Parlamento" [value]="inParliament().length" [verifyUrl]="groupsUrl" />
-      constam da lista de grupos parlamentares do Parlamento. Os outros <strong>{{ outside().length }}</strong><vp-src [items]="othersItems()" title="Partidos registados sem deputados" />
+      constam da lista de grupos parlamentares do Parlamento. Os outros <strong>{{ outside().length }}</strong><vp-src [items]="othersItems()" title="Partidos registados fora da lista do Parlamento" />
       não constam dessa lista.
     </p>
+    <vp-checked [files]="checkedFiles()" />
   </section>
 
   <section aria-labelledby="hemi-title" class="hemi">
     <div class="hemi-head">
-      <h2 id="hemi-title">Os {{ d.totalSeats }} lugares</h2>
-      <vp-src [src]="totalSeatsSrc()" label="Total de lugares ocupados" [value]="d.totalSeats" [verifyUrl]="groupsUrl" />
+      <h2 id="hemi-title">Os {{ d.totalSeats }} lugares contados</h2>
+      <vp-src [src]="totalSeatsSrc()" label="Lugares contados" [value]="d.totalSeats" [verifyUrl]="groupsUrl" />
     </div>
-    <div class="bar" role="img" [attr.aria-label]="'Distribuição dos ' + d.totalSeats + ' lugares por partido'">
+    <!-- Not role="img": the segments are links, so each needs its own name. -->
+    <div class="bar" role="group" [attr.aria-label]="'Distribuição dos ' + d.totalSeats + ' lugares contados por partido'">
       @for (p of inParliament(); track p.code) {
         <a class="seg" [routerLink]="['/partido', p.slug]" [style.flex-grow]="p.seats.value"
-           [title]="p.name.value + ': ' + p.seats.value + ' lugares'"></a>
+           [title]="p.name.value + ': ' + seatsText(p)" [attr.aria-label]="p.name.value + ': ' + seatsText(p)"></a>
       }
     </div>
     @if (d.noCurrentStatus?.deputies?.length) {
       <p class="gap">
-        O ficheiro oficial não indica a situação actual de {{ d.noCurrentStatus!.deputies.length }} {{ d.noCurrentStatus!.deputies.length === 1 ? 'deputado' : 'deputados' }}, que não são contados:
+        Fora da contagem de lugares, porque o ficheiro oficial não indica a situação atual ({{ d.noCurrentStatus!.deputies.length }}):
         @for (x of d.noCurrentStatus!.deputies; track x.id; let last = $last) {
           {{ x.name }} ({{ x.party ?? 'sem partido no ficheiro' }}, {{ x.district }}; última situação registada: {{ x.lastStatus ?? '—' }}, até {{ date(x.lastEnd) }}){{ last ? '.' : ';' }}
         }
-        <vp-src [items]="gapItems()" title="Deputados sem situação actual no ficheiro" />
+        <vp-src [items]="gapItems()" title="Deputados sem situação atual no ficheiro" />
       </p>
     }
     <div class="legend-row">
       <ol class="bar-legend">
         @for (p of inParliament(); track p.code) {
-          <li><span class="dot"></span>{{ p.code }} <b>{{ p.seats.value }}</b></li>
+          <li><span class="dot"></span>{{ p.code }} <b>{{ notIndicated(p) ? '—' : p.seats.value }}</b></li>
         }
       </ol>
-      <vp-src [items]="legendItems()" title="Lugares por partido" />
+      <vp-src [items]="legendItems()" title="Lugares contados por partido" />
     </div>
   </section>
 
@@ -49,7 +51,7 @@
         <li>
           <a class="card" [routerLink]="['/partido', p.slug]">
             <div class="logo">
-              @if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo do ' + p.name.value" loading="lazy"> }
+              @if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo: ' + p.name.value" loading="lazy"> }
               @else { <span>{{ p.code }}</span> }
             </div>
             <div class="body">
@@ -59,8 +61,13 @@
               </div>
               <h3>{{ p.name.value }}</h3>
               <div class="seats">
-                <span class="n">{{ p.seats.value }}</span>
-                <span class="unit">{{ p.seats.value === 1 ? 'lugar' : 'lugares' }}</span>
+                @if (notIndicated(p)) {
+                  <span class="n">—</span>
+                  <span class="unit">situação atual dos deputados não indicada no ficheiro</span>
+                } @else {
+                  <span class="n">{{ p.seats.value }}</span>
+                  <span class="unit">{{ p.seats.value === 1 ? 'lugar' : 'lugares' }}</span>
+                }
               </div>
               <div class="mini"><span [style.width.%]="share(p.seats.value)"></span></div>
             </div>
@@ -81,7 +88,7 @@
         <li>
           <a class="card" [routerLink]="['/partido', p.slug]">
             <div class="logo">
-              @if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo do ' + p.name.value" loading="lazy"> }
+              @if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo: ' + p.name.value" loading="lazy"> }
             </div>
             <div class="body">
               <div class="top-line">
@@ -101,9 +108,9 @@
     Dados de
     <a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">parlamento.pt · Dados Abertos ↗</a>
     e do
-    <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>,
-    recolhidos a {{ d.generatedAt | date:'d MMMM y':'':'pt' }}. <a routerLink="/dados">Ver todas as fontes</a>
+    <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.
+    <a routerLink="/dados" fragment="fontes">Ver todas as fontes</a>
   </p>
 } @else {
-  <p class="loading">A carregar…</p>
+  <p class="loading" data-loading>A carregar…</p>
 }

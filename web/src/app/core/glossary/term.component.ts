@@ -51,6 +51,10 @@ import { GLOSSARY_URL, GlossaryService } from './glossary.service';
       border-radius: 10px; box-shadow: 0 10px 30px rgb(20 30 25 / .14);
       font: 400 13.5px/1.5 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal;
     }
+    /* Phones: anchored to the word it runs off the screen; pinned to the bottom instead. */
+    @media (max-width: 600px) {
+      .pop { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; max-height: 60vh; overflow-y: auto; }
+    }
     .pop strong { font-size: 13px; }
     .pop .def { white-space: pre-line; }
     .pop .see { font-size: 12.5px; color: var(--muted); }

@@ -3,7 +3,7 @@
 @if (party(); as p) {
   <header class="head">
     <div class="logo">
-      @if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo do ' + p.name.value"> }
+      @if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo: ' + p.name.value"> }
       @else { <span>{{ p.code }}</span> }
     </div>
     <div class="title">
@@ -17,15 +17,16 @@
         <p class="official">No registo: {{ p.registerNote.value }}
           <vp-src [src]="p.registerNote.src" label="Nota no registo" [value]="p.registerNote.value" [verifyUrl]="registerUrl" /></p>
       }
+      <vp-checked [files]="checkedFiles()" />
     </div>
   </header>
 
   <dl class="facts">
     @if (p.inParliament) {
       <div>
-        <dt>Lugares no Parlamento</dt>
-        <dd><span class="n">{{ p.seats.value }}</span>
-          <vp-src [src]="p.seats.src" [label]="'Lugares do ' + p.code" [value]="p.seats.value" [verifyUrl]="groupsUrl" /></dd>
+        <dt>Lugares contados</dt>
+        <dd>@if (p.seats.value === 0 && gap().length) { <span class="none">Situação atual dos deputados não indicada no ficheiro</span> } @else { <span class="n">{{ p.seats.value }}</span> }
+          <vp-src [src]="p.seats.src" [label]="'Lugares contados de ' + p.code" [value]="p.seats.value" [verifyUrl]="groupsUrl" /></dd>
       </div>
     }
 
@@ -36,10 +37,10 @@
           @if (p.leader?.value; as leader) {
             @if (p.leaderId) { <a class="stretch" [routerLink]="['/deputado', p.leaderId]">{{ leader }}</a> } @else { {{ leader }} }
           } @else {
-            <span class="none">Nenhum registado</span>
+            <span class="none">{{ noLeader }}</span>
           }
           @if (p.leader) {
-            <vp-src [src]="p.leader.src" [label]="'Líder parlamentar do ' + p.code" [value]="p.leader.value" [verifyUrl]="bio(p.leaderId)" />
+            <vp-src [src]="p.leader.src" [label]="'Líder parlamentar de ' + p.code" [value]="p.leader.value ?? noLeader" [verifyUrl]="bio(p.leaderId)" />
           }
         </dd>
       </div>
@@ -49,19 +50,19 @@
       <div>
         <dt>Registado no Tribunal Constitucional</dt>
         <dd>{{ registerDate(r.value) }}
-          <vp-src [src]="r.src" [label]="'Data de inscrição no Tribunal Constitucional do ' + p.code" [value]="registerDate(r.value)" [verifyUrl]="registerUrl" /></dd>
+          <vp-src [src]="r.src" [label]="'Data de inscrição de ' + p.code + ' no Tribunal Constitucional'" [value]="registerDate(r.value)" [verifyUrl]="registerUrl" /></dd>
       </div>
     }
   </dl>
 
   @if (gap().length) {
     <p class="note gap">
-      O ficheiro oficial não indica a situação actual de:
+      O ficheiro oficial não indica a situação atual de:
       @for (x of gap(); track x.id; let last = $last) {
         {{ x.name }} ({{ x.district }}; última situação registada: {{ x.lastStatus ?? "—" }}, até {{ date(x.lastEnd) }}){{ last ? "." : ";" }}
       }
       Não {{ gap().length === 1 ? "é contado" : "são contados" }} nos lugares.
-      <vp-src [src]="gapSrc()!" [label]="'Sem situação actual no ficheiro (' + p.code + ')'" [value]="gap().length" [verifyUrl]="bio(gap()[0].id)" />
+      <vp-src [src]="gapSrc()!" [label]="'Sem situação atual no ficheiro (' + p.code + ')'" [value]="gap().length" [verifyUrl]="bio(gap()[0].id)" />
     </p>
   }
 
@@ -107,7 +108,7 @@
               </li>
             }
           </ul>
-          <p class="hint">Clica num tipo para ver as iniciativas. Inclui iniciativas apresentadas com outros grupos.</p>
+          <p class="hint">Clica num tipo para ver as iniciativas. Inclui iniciativas apresentadas com outros partidos.</p>
         </div>
 
         <div class="card">
@@ -193,6 +194,7 @@
                 @if (row.c[x.key]) {
                   <button type="button" [class]="'seg ' + x.key" [class.on]="open() === 'pos:' + row.scope + ':' + x.key"
                           [style.width.%]="100 * row.c[x.key] / row.c.total" [title]="x.label + ': ' + row.c[x.key]"
+                          [attr.aria-expanded]="open() === 'pos:' + row.scope + ':' + x.key"
                           [attr.aria-label]="row.label + ', ' + x.label + ': ' + row.c[x.key] + ' votações'"
                           (click)="toggle('pos:' + row.scope + ':' + x.key)"></button>
                 }
@@ -202,7 +204,7 @@
           <div class="pos-btns">
             @for (x of positions; track x.key) {
               @if (row.c[x.key]) {
-                <button type="button" class="row-btn chip-btn" [class.on]="open() === 'pos:' + row.scope + ':' + x.key" (click)="toggle('pos:' + row.scope + ':' + x.key)">
+                <button type="button" class="row-btn chip-btn" [class.on]="open() === 'pos:' + row.scope + ':' + x.key" [attr.aria-expanded]="open() === 'pos:' + row.scope + ':' + x.key" (click)="toggle('pos:' + row.scope + ':' + x.key)">
                   <i [class]="'pos ' + (x.key === 'other' ? 'X' : x.key)"></i>{{ x.label }} <b>{{ row.c[x.key] }}</b>
                 </button>
               }
@@ -226,8 +228,8 @@
       </div>
       @if (closest(); as c) {
         <p class="answer">
-          Mais vezes no mesmo sentido: <b>{{ c.near.join(', ') }}</b> ({{ c.nearPct }}%).
-          Menos vezes: <b>{{ c.far.join(', ') }}</b> ({{ c.farPct }}%).
+          Maior percentagem no mesmo sentido: <b>{{ c.near.join(', ') }}</b> ({{ c.nearPct }}%).
+          Menor: <b>{{ c.far.join(', ') }}</b> ({{ c.farPct }}%).
           <vp-src [items]="closestItems(f, p.code, a)" [title]="'Com quem vota ' + p.code" />
         </p>
       }
@@ -236,7 +238,7 @@
         em que {{ p.code }} e cada um dos outros partidos votaram no mesmo sentido. Cada percentagem tem ao lado o número de votações que contam para esse par.
         {{ f.contested }} votações no total <vp-src [items]="contestedItems(f)" title="Votações comparadas" />
       </p>
-      <div class="allies" role="table" [attr.aria-label]="'Votações do ' + p.code + ' no mesmo sentido de cada grupo'">
+      <div class="allies" role="table" [attr.aria-label]="'Votações de ' + p.code + ' no mesmo sentido de cada partido'">
         <div class="ally head" role="row">
           <span role="columnheader">Partido</span>
           <span role="columnheader">Todas</span>
@@ -251,10 +253,11 @@
               @else { <span class="party">{{ al.party }}</span> }
             </span>
             @if (slugOf(al.party); as s) {
-              <a role="cell" class="all" [routerLink]="['/partido', s]" [attr.aria-label]="'Ver o partido ' + al.party">
+              <!-- The cell wraps the link: role="cell" on the <a> would hide that it is a link. Its name is the visible value. -->
+              <span role="cell"><a class="all" [routerLink]="['/partido', s]">
                 <span class="track"><span [style.width.%]="al.all.percentage || 0"></span></span>
                 <b>{{ al.all.percentage === null ? '—' : al.all.percentage + '%' }}</b> <small>de {{ al.all.compared }}</small>
-              </a>
+              </a></span>
             } @else {
               <span role="cell" class="all">
                 <span class="track"><span [style.width.%]="al.all.percentage || 0"></span></span>
@@ -278,7 +281,7 @@
       <div class="section-head">
         <h2 id="dep-title"><vp-term t="Deputado">Deputados</vp-term> por <vp-term t="Círculo Eleitoral">círculo eleitoral</vp-term></h2>
         @if (p.deputiesSrc) {
-          <vp-src [src]="p.deputiesSrc" [label]="'Deputados do ' + p.code" [value]="p.deputies.length + ' deputados'" [verifyUrl]="deputiesListUrl" />
+          <vp-src [src]="p.deputiesSrc" [label]="'Deputados de ' + p.code" [value]="p.deputies.length + ' deputados'" [verifyUrl]="deputiesListUrl" />
         }
       </div>
       <div class="districts">
@@ -298,16 +301,13 @@
     <p class="note">
       A sigla {{ p.code }} não consta da lista de grupos parlamentares do Parlamento na legislatura {{ legislature() }}
       <vp-src [src]="p.seats.src" [label]="p.code + ' na lista do Parlamento'" value="Não consta" [verifyUrl]="groupsUrl" />.
-      Inscrito no registo de partidos do <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.
+      Partido inscrito no registo de partidos do <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.
     </p>
   }
 
-  <aside class="next">
-    <h2>A seguir nesta página</h2>
-    <p>Presenças · Orçamento · perguntas ao Governo.</p>
-  </aside>
 } @else if (loaded()) {
-  <p class="note">Partido não encontrado. <a routerLink="/">Ver todos</a></p>
+  <h1>Partido não encontrado</h1>
+  <p class="note"><a routerLink="/">Ver todos</a></p>
 } @else {
-  <p class="note">A carregar…</p>
+  <p class="note" data-loading>A carregar…</p>
 }

@@ -26,7 +26,7 @@ const receipt = keepRaw('ar-glossario.html', buf, {
   licence: 'A página oficial não indica licença',
   note: 'A página oficial muda partes técnicas (identificadores, um código de segurança e a hora em que foi gerada) a cada pedido. ' +
     'Por isso uma cópia descarregada hoje nunca tem esta impressão digital, mesmo sem nenhuma definição ter mudado. ' +
-    'A impressão digital confirma que a nossa cópia não foi alterada; para comparar com a página de hoje, compara o texto das definições. ' +
+    'A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara o texto das definições. ' +
     'Só guardamos uma cópia nova quando o texto muda.'
 });
 

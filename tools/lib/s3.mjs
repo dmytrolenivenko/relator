@@ -30,8 +30,10 @@ export function signS3({ method, url, headers = {}, body = '', accessKeyId, secr
   const names = Object.keys(all).sort();
   const canonicalHeaders = names.map(n => `${n}:${all[n]}\n`).join('');
   const signedHeaders = names.join(';');
+  // SigV4: every byte but unreserved ones encoded (encodeURIComponent leaves !'()* alone), sorted by code point.
+  const enc = s => encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
   const query = [...u.searchParams.entries()]
-    .map(([k, v]) => [encodeURIComponent(k), encodeURIComponent(v)]).sort(([a], [b]) => a.localeCompare(b))
+    .map(([k, v]) => [enc(k), enc(v)]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(([k, v]) => `${k}=${v}`).join('&');
 
   const canonicalRequest = [method, encodePath(decodeURIComponent(u.pathname)), query, canonicalHeaders, signedHeaders, payloadHash].join('\n');

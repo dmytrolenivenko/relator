@@ -43,7 +43,7 @@ Explanations of terms come from the official glossary, word for word.
    other 14" that is a subtraction, shows the arithmetic ("24 registered − 10 with deputies = 14") and the sources
    of each part. A card with several values has a single `fonte` button that lists them all.
 6. **Every file has a fingerprint.** `tools/` stores the SHA-256, size and download time of
-   each file, and publishes the exact copy in `data/raw/`. Anyone can confirm it was not altered.
+   each file. `tools/archive.mjs` keeps the exact copy in a permanent archive (Cloudflare R2, `arquivo.relator.pt`) that does not allow changing or deleting files. Anyone can confirm it was not altered.
 7. **The rules are public.** The `/dados` page lists all sources. Each value's rule is in the
    receipt itself and in the code.
 8. **Official data with errors stays as it is.** We do not "fix" names, capitalisation or values by hand.
@@ -77,12 +77,12 @@ destroy it. AI is the easiest place for that to happen, so:
 | `fonte` button | `web/src/app/core/provenance/source-chip.component.ts` |
 | Receipt panel | `web/src/app/core/provenance/receipt-panel.component.ts` |
 | Sources page | `web/src/app/features/sources/` → `/dados` |
-| Exact copies of the files | `web/public/data/raw/` (published, not versioned) |
+| Exact copies of the files | `web/public/data/raw/` locally (not versioned, not in the site build); archived by `tools/archive.mjs` at `arquivo.relator.pt/original/` |
 
 ## Checklist for any new feature
 
 - [ ] All data comes from a script in `tools/`, from an official file.
-- [ ] The script records the receipt (URL, SHA-256, bytes, date) and publishes the copy in `data/raw/`.
+- [ ] The script records the receipt (URL, SHA-256, bytes, date) and keeps the copy in `data/raw/` (archived by `tools/archive.mjs`).
 - [ ] Every value in the JSON is `{ value, src }`; computed values have a `rule`.
 - [ ] Every number, name, quote and logo on screen has a `<vp-src>` next to it (or is on a card whose `<vp-src>` lists it).
 - [ ] Every receipt has, at minimum, the link to the root of the official source.

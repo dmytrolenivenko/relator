@@ -137,7 +137,7 @@ ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 
   <figure>
     <div class="canvas" id="canvas"></div>
-    <figcaption>Everything left of the dashed line runs once, by hand, on your machine (<code>node tools/*.mjs</code>). Everything right of it is a static Angular site: it fetches five JSON files and never calls parlamento.pt itself. Edge labels appear on the flow you are tracing.</figcaption>
+    <figcaption>Everything left of the dashed line runs in the daily job (<code>.github/workflows/deploy-prod.yml</code>, 05:00 UTC) or by hand (<code>npm run data</code>). Everything right of it is a static Angular site: it fetches the JSON files and never calls parlamento.pt itself. The bottom strip is the run around the scripts: all-or-nothing replace, the R2 archive of raw files and the dated history of the ready data. Edge labels appear on the flow you are tracing.</figcaption>
   </figure>
 
   <div class="sections">
@@ -235,6 +235,9 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
         <li><code>lib/activity.mjs</code>: a vote result other than Aprovado / Rejeitado, an author that is not a current group, an initiative with no "Entrada" phase.</li>
         <li><code>glossary.mjs</code>: text before the first term, a term with no text, fewer than 100 terms.</li>
         <li><code>decode()</code> via <code>assertDecoded</code>: any HTML entity it does not know.</li>
+        <li><code>download()</code>: three failed attempts (after a 429, 60 s apart).</li>
+        <li><code>run.mjs</code>: one run mixing two legislatures, or a value with no receipt in its file. The site keeps the previous data.</li>
+        <li><code>history.mjs</code>: a file already in today's <code>history/</code> folder with different bytes. The lock forbids replacing it, so that day stays out of the history.</li>
       </ul>
     </section>
 
@@ -242,13 +245,36 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
       <div class="kicker">Not wired yet</div>
       <h2>Loose ends you will see in the tree</h2>
       <ul class="plain">
-        <li>Nothing runs the scripts on a schedule. The data is as fresh as your last manual run (30 Sep 2026).</li>
-        <li><code>raw/</code> also holds AtividadeDeputado (38 MB) and Requerimentos (7.7 MB). They came from <code>tools/_explore.mjs</code>, a field-mapping probe for F6.4. No output uses them yet.</li>
+        <li>The daily job (<code>deploy-prod.yml</code>) is written but has not run yet: there is no <code>release</code> branch on GitHub, and the R2 bucket is not set up (<code>tools/archive.config.json</code>, two secrets). Until then the data is as fresh as your last manual run, and nothing is archived or kept in <code>history/</code>.</li>
+        <li><code>deputies-activity.mjs</code> reads AtividadeDeputado and Requerimentos and writes <code>deputados/&lt;id&gt;.json</code>, one per deputy. It runs in <code>run.mjs</code> but is not drawn on this page yet.</li>
         <li>Two glossary copies in <code>raw/</code>: two runs got different bytes. Only <code>39f1c9c0aabc</code> is referenced now.</li>
         <li>Legacy quiz: <code>ingest.mjs</code>, <code>questions.json</code>, <code>features/quiz/</code>, <code>questions.service.ts</code>. No route points at it.</li>
         <li>A trust-audit fix (<code>docs/auditoria.md</code>) is in progress in another session. It adds <code>description, phaseNote, conflict, duplicateOf, alsoRecordedAs</code> to <code>votes.json</code>. This page shows the code as of 1 Oct 2026.</li>
         <li><code>activity.service.ts</code> is read only by the party page. <code>/dados</code> registers parties, votes, deputies and glossary.</li>
       </ul>
+    </section>
+
+    <section class="card wide">
+      <div class="kicker">History · tools/history.mjs</div>
+      <h2>Keeping every day the data changed</h2>
+      <div class="two">
+        <div>
+          <p>On every day the published data changes, the daily job copies the ready JSONs (everything in <code>web/public/data</code> except <code>raw/</code> and <code>logos/</code>, about 25 MB) to the R2 bucket, next to the archived raw files. Same lock: nothing there can be replaced or deleted.</p>
+<pre>history/2026-10-02/parties.json
+history/2026-10-02/votes.json
+history/2026-10-02/deputados/&lt;id&gt;.json …
+history/2026-10-02.json   ← manifest, written last</pre>
+          <p>The raw files say what the official sources published. The history says what the site showed. Together they let any day be compared with any other, years later.</p>
+        </div>
+        <ul class="plain">
+          <li><b>One folder per day the data changed.</b> No change, no folder: the data of a day without a folder is that of the last folder before it.</li>
+          <li><b>Complete or absent.</b> The manifest lists every file with its SHA-256 and is written last, so a run that stopped halfway never counts as a saved day.</li>
+          <li><b>First run of the day wins.</b> Later runs that day upload nothing.</li>
+          <li><b><code>history.json</code></b> lists the complete days, read from the bucket on every run. A file of any day is at <code>&lt;publicUrl&gt;/history/&lt;date&gt;/&lt;file&gt;</code>.</li>
+          <li><b>For statistics</b>, graphs will read one small file built from these folders, not the folders themselves. A database can also be built from them later.</li>
+          <li><b>Cost:</b> about 6 GB a year. R2 storage is about $0.015 per GB per month, and downloads are free.</li>
+        </ul>
+      </div>
     </section>
   </div>
 </div>
@@ -260,7 +286,7 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
 
 <script>
 (function () {
-  var W = 1430, H = 805;
+  var W = 1430, H = 990;
   var LANES = {
     src: { x: 20,   w: 240, color: 'var(--src)', name: 'Official sources' },
     scr: { x: 330,  w: 200, color: 'var(--scr)', name: 'tools/ · build scripts' },
@@ -276,7 +302,7 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
     { id: 'folder', lane: 'src', y: 64, t: 'DA*.aspx folder pages', s: 'parlamento.pt/Cidadania/Paginas',
       tip: '<p>Each open-data set (<code>DAInformacaoBase</code>, <code>DAComposicaoOrgaos</code>, <code>DAIniciativas</code>, <code>DARegistoBiografico</code>) has a SharePoint page with <b>one folder per legislature</b>.</p><p><code>arDataset()</code> downloads that page and takes the <b>first</b> folder titled "Pasta … Legislatura". That is the newest one, XVII today. It opens the folder and finds the signed link to the <code>*_json.txt</code> file.</p><p>So the legislature is discovered and never typed by hand. When XVIII starts, the next run picks it up with no code change.</p>' },
     { id: 'base', lane: 'src', y: 140, t: 'InformacaoBaseXVII_json.txt', s: 'Informação Base · 565 KB · ar-base',
-      tip: '<p>The "who is in parliament" file. Read by <code>parties.mjs</code> and <code>votes.mjs</code>.</p><ul><li><code>GruposParlamentares[]</code>: the 10 groups and their official order (PSD, CH, PS, IL, L, PCP, CDS-PP, BE, PAN, JPP). That order becomes the column order everywhere.</li><li><code>Deputados[]</code>: a deputy holds a seat when the current <code>DepSituacao</code> (no end date) starts with "Efetivo". Party = last <code>DepGP</code>, district = <code>DepCPDes</code>.</li></ul><p>Counting those gives the seats: 230 in total.</p>' },
+      tip: '<p>The "who is in parliament" file. Read by <code>parties.mjs</code> and <code>votes.mjs</code>.</p><ul><li><code>GruposParlamentares[]</code>: the 10 groups and their official order (PSD, CH, PS, IL, L, PCP, CDS-PP, BE, PAN, JPP). That order becomes the column order everywhere.</li><li><code>Deputados[]</code>: a deputy holds a seat when the <code>DepSituacao</code> in force on the build day (started, and no end date or one not yet passed) starts with "Efetivo". Party = last <code>DepGP</code>, district = <code>DepCPDes</code>.</li></ul><p>Counting those gives the seats: 230 in total. A deputy with no situation in force that day is not counted: they are listed by name in <code>noCurrentStatus</code>, shown as a warning on the home page.</p>' },
     { id: 'orgaos', lane: 'src', y: 205, t: 'OrgaoComposicaoXVII_json.txt', s: 'Composição de Órgãos · 4.9 MB · ar-orgaos',
       tip: '<p>Read for two different things:</p><ul><li><b>Leaders</b> (<code>parties.mjs</code>): from <code>ConferenciaLideres.HistoricoComposicao[]</code>, the active member with the role "Líder de Grupo Parlamentar" and no end date.</li><li><b>Themes</b> (<code>votes.mjs</code>): <code>Comissoes[]</code> minus "Eventual" and "Inquérito" committees gives the 15 standing committees. They are sorted by <code>numeroOrgao</code>, with the "Comissão de" prefix removed for the short name.</li></ul>' },
     { id: 'ini', lane: 'src', y: 270, t: 'IniciativasXVII_json.txt', s: 'Iniciativas · 96 MB · ar-iniciativas',
@@ -284,7 +310,7 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
     { id: 'bio', lane: 'src', y: 335, t: 'RegistoBiograficoXVII_json.txt', s: 'Registo Biográfico · 722 KB · ar-bio',
       tip: '<p>Official biographies. Downloaded at the end of <code>parties.mjs</code> and handed to <code>lib/deputies.mjs</code>.</p><p>Join key: <code>CadId</code> (bio) = <code>DepCadId</code> (Informação Base). The same id is the <code>BID=</code> of the official biography page, which every deputy page links to.</p>' },
     { id: 'tc', lane: 'src', y: 420, t: 'tc/partidos.html', s: 'Tribunal Constitucional · 62 KB HTML',
-      tip: '<p>The legal register of parties: 24 today, including the ones with no seats. This is HTML, not JSON, so it is scraped.</p><p><code>readRegister()</code> reads each <code>&lt;tr&gt;</code> on its own. One big regex silently skipped rows, because rows carry stray comments and the IL row closes <code>&lt;h5&gt;</code> with <code>&lt;/td&gt;</code>. From each row: name from <code>&lt;h5&gt;</code>, acronym and date from <code>td.h7b</code>, logo from <code>&lt;img src="…partidos/…"&gt;</code>.</p><p>Guard: rows read must equal the logos on the page.</p>' },
+      tip: '<p>The legal register of parties: 24 today, including the ones with no seats. This is HTML, not JSON, so it is scraped.</p><p><code>readRegister()</code> reads each <code>&lt;tr&gt;</code> on its own. One big regex silently skipped rows, because rows carry stray comments and the IL row closes <code>&lt;h5&gt;</code> with <code>&lt;/td&gt;</code>. From each row: name from <code>&lt;h5&gt;</code>, acronym and date from <code>td.h7b</code>, logo from <code>&lt;img src="…partidos/…"&gt;</code>.</p><p>Guard: rows read must equal the logos on the page.</p><p>One run makes 25 requests to this site: the page plus 24 logos.</p>' },
     { id: 'glos', lane: 'src', y: 490, t: 'Glossario.aspx', s: 'AR official glossary · 428 KB HTML',
       tip: '<p>The Assembleia\'s own glossary. Also scraped HTML. Its definitions appear verbatim in the dotted-underline pop-ups. The site never writes its own explanation of a parliamentary term.</p>' },
 
@@ -306,7 +332,7 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
     { id: 'c-ards', lane: 'cell', col: 0, row: 0, t: 'arDataset()', rel: ['folder', 'parties', 'votes', 'deplib'],
       tip: '<p>Folder page → first legislature folder → signed <code>*_json.txt</code> link. Returns <code>{ legislature, url, fileName, page }</code>.</p><p><code>fetchArDataset()</code> chains it: <code>arDataset → download → keepRaw → parseJson</code> (which strips the BOM). That chain is how all four AR datasets come in.</p>' },
     { id: 'c-dl', lane: 'cell', col: 1, row: 0, t: 'download()', rel: ['parties', 'votes', 'glosmjs'],
-      tip: '<p><code>fetch()</code> with a browser-like user agent, because some parlamento.pt pages return less without one. Three attempts with a 2 s, then 4 s wait. Any non-200 throws.</p>' },
+      tip: '<p><code>fetch()</code> with a browser-like user agent, because some parlamento.pt pages return less without one. Any non-200 throws.</p><ul><li>At least 1 s between two requests to the same site (the Tribunal Constitucional answers 429 to bursts).</li><li>Three attempts: after 2 s, then 4 s. After a 429 (rate limited), 60 s each.</li><li>Within one <code>run.mjs</code> run, a URL is downloaded once and every script reads the same bytes.</li></ul>' },
     { id: 'c-raw', lane: 'cell', col: 2, row: 0, t: 'keepRaw()', rel: ['parties', 'votes', 'glosmjs'],
       tip: '<p>SHA-256 of the bytes. Writes them <b>untouched</b> to <code>raw/&lt;first 12 hex&gt;-&lt;fileName&gt;</code>. Returns the receipt: <code>id, name, page, url, legislature, licence, fileName, copy, bytes, sha256, fetchedAt</code>.</p><p>The name starts with the hash, so two runs never overwrite each other\'s copy.</p>' },
     { id: 'c-dec', lane: 'cell', col: 0, row: 1, t: 'decode()', rel: ['parties', 'glosmjs'],
@@ -333,6 +359,20 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
       tip: '<p>Output of <code>ingest.mjs</code> for the old quiz. It still ships in <code>dist/</code> because everything in <code>public/</code> is copied. Delete it together with the old quiz files.</p>' },
     { id: 'raw', lane: 'out', y: 665, t: 'raw/', s: 'untouched copies, named by hash', rel: ['folder', 'base', 'orgaos', 'ini', 'bio', 'tc', 'glos'],
       tip: '<p>An exact byte-for-byte copy of every official file used, e.g. <code>8bdb46d9de22-IniciativasXVII_json.txt</code>. Published with the site but not committed. Anyone can download our copy, hash it, and compare it with the receipt and with the official file.</p>' },
+
+    // ---- the run around the scripts: daily job, all-or-nothing replace, archive, history
+    { id: 'job', lane: 'src', y: 800, t: 'deploy-prod.yml', s: 'GitHub Actions · daily, 05:00 UTC', color: 'var(--muted)', k: 'Daily job · .github/workflows/',
+      tip: '<p>Runs every day at 05:00 UTC and on every push to <code>release</code>. Each step runs only if the previous one passed:</p><ol><li><code>npm run data</code>: run.mjs, then archive.mjs</li><li><code>npm run history</code></li><li>commit the data, only if it changed</li><li>build and deploy to Cloudflare</li><li>ping Healthchecks.io</li></ol><p>Any failure fails the job: GitHub emails, and the site keeps the previous data. A missing ping makes Healthchecks alert, also when the job does not run at all.</p>' },
+    { id: 'run', lane: 'scr', y: 800, t: 'run.mjs', s: 'every script, all or nothing', rel: ['parties', 'votes', 'glosmjs'],
+      tip: '<p>Runs parties, votes, glossary and deputies-activity into a staging folder. A URL two scripts need is downloaded once.</p><p>Replaces <code>web/public/data</code> only if every script passed, every file comes from one legislature and every value has a receipt. Otherwise the site keeps the previous data.</p><p>Then says whether the data changed (only check times moved = no). The job commits, and history.mjs saves a day, only then.</p>' },
+    { id: 'archive', lane: 'scr', y: 860, t: 'archive.mjs', s: 'raw files → R2, create-only',
+      tip: '<p>Every official file a receipt points to goes to R2 as <code>&lt;sha256&gt;/&lt;file&gt;</code>, create-only, and is read back to check the hash. Most runs upload nothing.</p><p>Writes <code>archive.json</code>, which links every receipt to its permanent copy.</p>' },
+    { id: 'history', lane: 'scr', y: 920, t: 'history.mjs', s: 'ready JSON → R2 history/<date>/',
+      tip: '<p>On a day the data changed, copies every ready JSON (not <code>raw/</code>, not <code>logos/</code>) to <code>history/&lt;date&gt;/</code>, create-only and read back. The manifest <code>history/&lt;date&gt;.json</code> (each file and its SHA-256) is written last: a date with a manifest is complete.</p><p>The first complete run of a day wins. On every run it lists the complete days from the bucket into <code>history.json</code>.</p><p>See "Keeping every day the data changed" below.</p>' },
+    { id: 'r2', lane: 'out', y: 840, t: 'R2 bucket', s: 'locked: no overwrite, no delete', k: 'Cloudflare R2 · outside the repo',
+      tip: '<p>Public address in <code>tools/archive.config.json</code>. A lock rule means nothing in it can be replaced or deleted.</p><ul><li><code>&lt;sha256&gt;/&lt;file&gt;</code>: every official file ever used</li><li><code>history/&lt;date&gt;/…</code>: the ready data of every day it changed</li></ul><p>About $0.015 per GB per month; downloads are free.</p>' },
+    { id: 'hjson', lane: 'out', y: 920, t: 'history.json', s: 'the saved days',
+      tip: '<p><code>{ generatedAt, publicUrl, rule, dates[] }</code>, read from the bucket on every run, so it never lists a day that is not there. A file of a day: <code>&lt;publicUrl&gt;/history/&lt;date&gt;/parties.json</code>.</p><p>No screen reads it yet: it is for the statistics feature.</p>' },
 
     // ---- services
     { id: 'spar', lane: 'svc', y: 120, t: 'parties.service.ts', s: 'file$ · getParty(slug)',
@@ -401,7 +441,12 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
     ['score', 'ugame', 'score()'],
     ['uchip', 'prov', 'open(receipt)'],
     ['prov', 'upanel', 'receipt()'], ['prov', 'usrc', 'allSources()'],
-    ['raw', 'upanel', '"A nossa cópia" link', true]
+    ['raw', 'upanel', '"A nossa cópia" link', true],
+    ['job', 'run', 'npm run data'], ['job', 'history', 'data changed?'],
+    ['run', 'parties', 'runs'], ['run', 'votes', 'runs'], ['run', 'glosmjs', 'runs'],
+    ['raw', 'archive', 'new copies'], ['archive', 'r2', 'original/<date>/<sha12>-<file>'],
+    ['pjson', 'history', 'ready JSON'], ['djson', 'history', 'ready JSON'], ['vjson', 'history', 'ready JSON'], ['ajson', 'history', 'ready JSON'], ['gjson', 'history', 'ready JSON'],
+    ['history', 'r2', 'history/<date>/'], ['history', 'hjson', 'complete days']
   ];
 
   // Where each official file is published. AR datasets are downloaded through a signed link found on these pages.
@@ -426,7 +471,7 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
     if (n.lane === 'cell') {
       n.x = G.x + 10 + n.col * (CW + 10); n.y = G.y + 34 + n.row * (CH + 8); n.w = CW; n.h = CH; n.color = 'var(--scr)';
     } else {
-      var L = LANES[n.lane]; n.x = L.x; n.w = L.w; n.h = BH; n.color = L.color;
+      var L = LANES[n.lane]; n.x = L.x; n.w = L.w; n.h = BH; n.color = n.color || L.color;
     }
     byId[n.id] = n;
   });
@@ -481,7 +526,7 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
   });
   var bx = 865;
   el('line', { x1: bx, y1: 10, x2: bx, y2: H - 6, 'class': 'boundary' }, svg);
-  var t1 = el('text', { x: bx - 12, y: 24, 'text-anchor': 'end', 'class': 'time-h' }, svg); t1.textContent = 'BUILD TIME · node tools/*.mjs, run by hand';
+  var t1 = el('text', { x: bx - 12, y: 24, 'text-anchor': 'end', 'class': 'time-h' }, svg); t1.textContent = 'BUILD TIME · daily job (05:00 UTC) or by hand';
   var t2 = el('text', { x: bx + 12, y: 24, 'class': 'time-h' }, svg); t2.textContent = 'RUN TIME · static site in the browser';
   var t3 = el('text', { x: bx, y: H - 52, 'text-anchor': 'middle', 'class': 'lane-h', transform: 'rotate(-90 ' + (bx - 8) + ' ' + (H - 52) + ')' }, svg);
   t3.setAttribute('x', bx - 8); t3.textContent = 'ng build copies public/ → dist/';
@@ -612,7 +657,7 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
     var from = links ? '<div class="io"><div><b>Where it comes from</b><br>' +
       links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('<br>') +
       '</div><div class="hint">' + (id === 'tc' || id === 'glos' ? DIRECT_NOTE : AR_NOTE) + '</div></div>' : '';
-    body.innerHTML = '<div class="k">' + (laneName[n.lane] || '') + '</div><h3>' + esc(title) + '</h3>' + n.tip + from + io +
+    body.innerHTML = '<div class="k">' + (n.k || laneName[n.lane] || '') + '</div><h3>' + esc(title) + '</h3>' + n.tip + from + io +
       '<div class="pin">' + 'Click the i again or press Esc to close.' + '</div>';
   }
   function place(id) {

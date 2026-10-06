@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { TermComponent } from '../../core/glossary/term.component';
 import { Position, Vote } from '../../core/models/vote.models';
 import { sourceKey } from '../../core/provenance/provenance.service';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VotesService } from '../../core/votes.service';
 import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItems } from './vote-receipts';
@@ -14,15 +15,19 @@ type KindFilter = 'lei' | 'recomendacao' | 'todas';
 const PAGE = 40;
 
 /** "Votações": every first-reading plenary vote, filterable, no game. */
+/** Search text without case or accents: "habitacao" finds "habitação". */
+const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [FormsModule, DatePipe, SourceChipComponent, TermComponent],
+  imports: [FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
 export class VotesComponent {
   readonly file = toSignal(inject(VotesService).file$);
+  readonly checkedFiles = computed(() => [this.file()]);
 
   readonly kind = signal<KindFilter>('lei');
   readonly theme = signal<string>('all');     // theme id, 'none' or 'all'
@@ -43,15 +48,25 @@ export class VotesComponent {
   readonly authors = computed(() =>
     [...new Set(this.byKind().flatMap(v => v.authors.kind === 'deputados' ? [] : v.authors.names))].sort((a, b) => a.localeCompare(b, 'pt')));
 
+  /** Votes per theme id ('none' = no theme) for the chosen type: themes with none are not offered. */
+  readonly themeCounts = computed(() => {
+    const counts = new Map<string, number>();
+    for (const v of this.byKind()) {
+      const id = v.theme.id ?? 'none';
+      counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    return counts;
+  });
+
   readonly filtered = computed(() => {
-    const q = this.query().trim().toLowerCase();
+    const q = fold(this.query().trim());
     const rows = this.byKind().filter(v =>
       (this.theme() === 'all' || (this.theme() === 'none' ? !v.theme.id : v.theme.id === this.theme())) &&
       (this.month() === 'all' || (v.dates.generalidade ?? '').startsWith(this.month())) &&
       (this.result() === 'all' || v.result.value === this.result()) &&
       (this.author() === 'all' || v.authors.names.includes(this.author())) &&
       (!this.hideUnanimous() || !v.unanimous) &&
-      (!q || v.title.value.toLowerCase().includes(q) || v.number.toLowerCase().includes(q)));
+      (!q || fold(v.title.value).includes(q) || fold(v.number).includes(q)));
     return this.newestFirst() ? rows : [...rows].reverse();
   });
 
@@ -77,7 +92,7 @@ export class VotesComponent {
     const laws = f.votes.filter(v => v.kind === 'lei').length;
     const key = sourceKey(f.sources, 'ar-iniciativas');
     return [
-      { label: 'Votações na generalidade', value: String(f.votes.length), src: { source: key, field: 'IniEventos[] (Fase "Votação na generalidade").Votacao[]', rule: 'Uma linha por cada votação registada na fase "Votação na generalidade" de projetos de lei, propostas de lei e projetos de resolução, na legislatura actual. Projetos de resolução votados só na fase "Votação Deliberação" não estão incluídos. Uma votação registada em mais de uma iniciativa aparece em cada uma delas.' } },
+      { label: 'Votações na generalidade', value: String(f.votes.length), src: { source: key, field: 'IniEventos[] (Fase "Votação na generalidade").Votacao[]', rule: 'Uma linha por cada votação registada na fase "Votação na generalidade" de projetos de lei, propostas de lei e projetos de resolução, na legislatura atual. Projetos de resolução votados só na fase "Votação Deliberação" não estão incluídos. Uma votação registada em mais de uma iniciativa aparece em cada uma delas.' } },
       { label: 'Projetos e propostas de lei', value: String(laws), src: { source: key, field: 'IniDescTipo', rule: 'IniDescTipo = "Projeto de Lei" ou "Proposta de Lei".' } },
       { label: 'Projetos de resolução', value: String(f.votes.length - laws), src: { source: key, field: 'IniDescTipo', rule: 'IniDescTipo = "Projeto de Resolução".' } }
     ];

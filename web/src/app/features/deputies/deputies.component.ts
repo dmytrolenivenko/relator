@@ -6,19 +6,31 @@ import { TermComponent } from '../../core/glossary/term.component';
 import { DeputyProfile } from '../../core/models/deputy.models';
 import { PartiesService } from '../../core/parties.service';
 import { DEPUTIES_LIST_URL } from '../../core/provenance/party-receipts';
+import { ptDate } from '../votes/vote-receipts';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 
 /** Every current deputy, grouped by party only, in the home page's party order; names alphabetical. */
 @Component({
   selector: 'vp-deputies',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent],
+  imports: [RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent],
   template: `
     <section class="intro">
       <h1><vp-term t="Deputado">Deputados</vp-term></h1>
       @if (file(); as f) {
-        <p class="lede">Os {{ f.deputies.length }} deputados em funções na legislatura {{ f.legislature }}, por partido.
+        <p class="lede">Os {{ f.deputies.length }} deputados com situação atual "Efetivo…" na legislatura {{ f.legislature }}, por partido.
           Abre um partido para ver os deputados; cada nome abre a página do deputado.</p>
+        @if (gap()?.deputies?.length) {
+          <p class="lede">
+            Fora desta lista, porque o ficheiro oficial não indica a situação atual ({{ gap()!.deputies.length }}):
+            @for (x of gap()!.deputies; track x.id; let last = $last) {
+              {{ x.name }} ({{ x.party ?? 'sem partido no ficheiro' }}, {{ x.district }}; última situação registada: {{ x.lastStatus ?? '—' }}, até {{ date(x.lastEnd) }}){{ last ? '.' : ';' }}
+            }
+            <vp-src [src]="gap()!.src" label="Deputados sem situação atual no ficheiro" [value]="gap()!.deputies.length" />
+          </p>
+        }
+        <vp-checked [files]="checkedFiles()" />
       }
     </section>
 
@@ -32,11 +44,11 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
       @for (g of groups(); track g.code) {
         <details class="party" [id]="g.slug" [open]="opened().has(g.slug)" (toggle)="onToggle(g.slug, $event)">
           <summary>
-            <div class="logo">@if (g.logo) { <img [src]="g.logo" [alt]="'Símbolo do ' + g.name" loading="lazy"> } @else { <span>{{ g.code }}</span> }</div>
+            <div class="logo">@if (g.logo) { <img [src]="g.logo" [alt]="'Símbolo: ' + g.name" loading="lazy"> } @else { <span>{{ g.code }}</span> }</div>
             <h2>{{ g.name }}</h2>
             <span class="count">{{ g.deputies.length }} {{ g.deputies.length === 1 ? 'deputado' : 'deputados' }}</span>
             @if (g.seatsSrc) {
-              <vp-src [src]="g.seatsSrc" [label]="'Deputados do ' + g.code" [value]="g.deputies.length" [verifyUrl]="deputiesListUrl" />
+              <vp-src [src]="g.seatsSrc" [label]="'Deputados de ' + g.code" [value]="g.deputies.length" [verifyUrl]="deputiesListUrl" />
             }
             <span class="caret" aria-hidden="true">›</span>
           </summary>
@@ -55,7 +67,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
       }
       </div>
     } @else {
-      <p class="note">A carregar…</p>
+      <p class="note" data-loading>A carregar…</p>
     }
   `,
   styles: `
@@ -96,6 +108,10 @@ export class DeputiesComponent {
   private readonly parties = toSignal(inject(PartiesService).file$);
 
   readonly deputiesListUrl = DEPUTIES_LIST_URL;
+  /** Deputies the file gives no current situation for: not listed, and said so (as on the home page). */
+  readonly gap = computed(() => this.parties()?.noCurrentStatus ?? null);
+  readonly date = ptDate;
+  readonly checkedFiles = computed(() => [this.file(), this.parties()]);
 
   /** Party order, names and logos from parties.json; the people from deputies.json (same download). */
   readonly groups = computed(() => {

@@ -20,7 +20,9 @@
  *
  * Usage: node --max-old-space-size=4096 tools/votes.mjs
  */
-import { AR, fetchArDataset, fact, writeOut } from './lib/official.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { AR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, fact, writeOut } from './lib/official.mjs';
 import { RULES, buildActivity } from './lib/activity.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
@@ -113,7 +115,7 @@ const themeById = new Map(themes.map(t => [t.id, t]));
 const KIND = { 'Projeto de Lei': 'lei', 'Proposta de Lei': 'lei', 'Projeto de Resolução': 'recomendacao' };
 
 export const AUTHORS_RULE =
-  'Grupos parlamentares autores (IniAutorGruposParlamentares). Sem grupo e com autor "Deputados" (IniAutorOutros): ' +
+  'Partidos autores (lista IniAutorGruposParlamentares). Sem partido nessa lista e com autor "Deputados" (IniAutorOutros): ' +
   'os deputados autores, com o partido indicado no ficheiro (IniAutorDeputados). Nos restantes casos: o autor indicado em IniAutorOutros (ex.: "Governo").';
 
 function authorsOf(i) {
@@ -194,6 +196,8 @@ for (const i of ini.data) {
       const id = String(v.id);
       if (seen.has(id)) continue;
       seen.add(id);
+      // The rules say "em plenário": true only while every first-reading vote is a plenary meeting (RP).
+      if (v.tipoReuniao !== 'RP') throw new Error(`Vote ${id} (initiative ${i.IniId}): tipoReuniao "${v.tipoReuniao}", not "RP" (plenary), but the rules call every vote a plenary vote. Decide how to show it before publishing.`);
 
       const unanimous = v.unanime === 'unanime';
       const line = v.detalhe ? plainLine(v.detalhe) : null;
@@ -237,12 +241,12 @@ for (const i of ini.data) {
           ? fact(finalVote.resultado ?? null, 'ar-iniciativas', 'Votação final global · Votacao[].resultado',
               multiFinal ? 'A iniciativa tem várias votações na fase "Votação final global" (uma por texto); esta é a única com a mesma descrição oficial (Votacao[].descricao) que a votação na generalidade.' : undefined)
           : null,
-        status: last ? fact(`${last.Fase} (${last.DataFase})`, 'ar-iniciativas', 'IniEventos[] (última fase)') : null,
+        status: last ? fact(`${last.Fase} (${last.DataFase})`, 'ar-iniciativas', 'IniEventos[] (última fase)', 'Última entrada de IniEventos, pela ordem do ficheiro: fase (Fase) e data (DataFase).') : null,
         unanimous,
         unanime: fact(v.unanime ?? null, 'ar-iniciativas', 'IniEventos[].Votacao[].unanime', 'Valor do campo oficial, sem alterações ("unanime" ou vazio).'),
         conflict: conflict
           ? 'O ficheiro oficial marca esta votação como unânime (campo unanime), mas a linha oficial da votação (campo detalhe) mostra posições diferentes. ' +
-            'Mostramos os dois tal como estão. Esta votação não entra no jogo nem nas contagens dos partidos.'
+            'Mostramos os dois tal como estão. Esta votação não entra no Vota tu nem nas percentagens de «Como vota» e «Com quem vota».'
           : null,
         absences: v.ausencias?.length ? fact(v.ausencias, 'ar-iniciativas', 'IniEventos[].Votacao[].ausencias') : null,
         // Filled in below: other records of the same vote.
@@ -280,8 +284,8 @@ rows.sort((a, b) => (b.dates.generalidade ?? '').localeCompare(a.dates.generalid
  *     are linked, and only the lowest vote id counts in the game and the party statistics.
  * ------------------------------------------------------------------ */
 export const SAME_VOTE_RULE =
-  'O ficheiro oficial regista esta votação em mais de uma iniciativa, com a mesma data, reunião, descrição (Votacao[].descricao), ' +
-  'nota da fase (ObsFase), linha de votação (detalhe) e resultado. Conta uma só vez no jogo e nas contagens dos partidos (o registo com o número de votação mais baixo).';
+  'O ficheiro oficial regista esta votação em mais de uma iniciativa, com a mesma data, reunião e tipo de reunião, descrição (Votacao[].descricao), ' +
+  'nota da fase (ObsFase), linha de votação (detalhe), campo unânime e resultado (só registos com descrição ou nota da fase). Conta uma só vez no Vota tu e nas percentagens de «Como vota» e «Com quem vota» (o registo com o número de votação mais baixo).';
 
 const rawById = new Map();
 for (const i of ini.data) for (const ev of i.IniEventos || []) {
@@ -316,11 +320,27 @@ if (problems.length) {
   throw new Error(`${problems.length} vote lines have tokens we cannot read — the format may have changed. Nothing was written.`);
 }
 
+// A vote already published that is no longer in the file: the export can drop records it still shows on
+// its own pages (2026-10-06: Projeto de Lei 642/XVII, approved). Stop; the site keeps the last good data.
+// VP_ACCEPT_DATA_DROP=1 publishes anyway, after checking on parlamento.pt that the removal is real.
+const liveVotes = path.join(LIVE_DIR, 'votes.json');
+if (fs.existsSync(liveVotes)) {
+  const before = JSON.parse(fs.readFileSync(liveVotes, 'utf8'));
+  const now = new Set(rows.map(r => String(r.id)));
+  const gone = (before.legislature === ini.legislature ? (before.votes ?? []).filter(v => !now.has(String(v.id))) : [])
+    .map(v => `${v.type?.value ?? v.type} ${v.number} (vote ${v.id}, ${v.dates?.generalidade ?? '?'})`);
+  if (gone.length && ACCEPT_DATA_DROP) warnAccepted('published vote no longer in the official file', gone);
+  else if (gone.length) {
+    throw new Error(`${gone.length} published vote(s) no longer in the official file:\n  ` + gone.slice(0, 20).join('\n  ') +
+      '\nNothing published. Check on parlamento.pt; if the removal is real, run with VP_ACCEPT_DATA_DROP=1.');
+  }
+}
+
 writeOut('votes.json', {
   generatedAt: new Date().toISOString(),
   legislature: ini.legislature,
   parties,
-  partiesSrc: { source: 'ar-base', field: 'GruposParlamentares[].sigla', rule: 'Grupos parlamentares da legislatura actual, na ordem do ficheiro oficial.' },
+  partiesSrc: { source: 'ar-base', field: 'GruposParlamentares[].sigla', rule: 'Siglas da lista GruposParlamentares da legislatura atual, na ordem do ficheiro oficial.' },
   themes: themes.map(({ id, name, committee }) => ({ id, name, committee })),
   themesSrc: { source: 'ar-orgaos', field: 'Comissoes[].DetalheOrgao.nomeSigla', rule: 'Comissões permanentes: todas as comissões cujo nome não começa por "Comissão Eventual" nem por "Comissão Parlamentar de Inquérito". Nome oficial, sem alterações.' },
   sources: [ini.receipt, base.receipt, orgaos.receipt],
@@ -335,7 +355,7 @@ writeOut('activity.json', {
   generatedAt: new Date().toISOString(),
   legislature: ini.legislature,
   parties,
-  partiesSrc: { source: 'ar-base', field: 'GruposParlamentares[].sigla', rule: 'Grupos parlamentares da legislatura actual, na ordem do ficheiro oficial.' },
+  partiesSrc: { source: 'ar-base', field: 'GruposParlamentares[].sigla', rule: 'Siglas da lista GruposParlamentares da legislatura atual, na ordem do ficheiro oficial.' },
   src: {
     proposals: { source: 'ar-iniciativas', field: 'IniAutorGruposParlamentares[].GP, IniDescTipo', rule: RULES.proposals },
     laws: { source: 'ar-iniciativas', field: 'IniEventos[].Fase, IniEventos[].Votacao[].resultado', rule: RULES.laws },

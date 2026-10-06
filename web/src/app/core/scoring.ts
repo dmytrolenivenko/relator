@@ -13,7 +13,8 @@ export const SCORE_RULE =
   'Por pergunta: mesma posição = 2 pontos; abstenção de um lado e a favor ou contra do outro = 1 ponto; a favor de um lado e contra do outro = 0. ' +
   'Perguntas saltadas não contam. Se o partido não tem uma posição única na linha oficial (ausente, em mais de uma coluna ou não consta), a pergunta não conta para esse partido. ' +
   'Percentagem = pontos ÷ (2 × perguntas que contam), arredondada à unidade. ' +
-  'Só há um partido "mais próximo" se nenhum outro tiver a mesma percentagem. Com a mesma percentagem, a lista segue a ordem do ficheiro oficial (GruposParlamentares).';
+  'Só há um partido "mais próximo" se nenhum outro tiver a mesma percentagem. Com a mesma percentagem, a lista segue a ordem do ficheiro oficial (GruposParlamentares). ' +
+  'Partidos sem nenhuma pergunta que conte aparecem no fim, com "—".';
 
 /** Points for one question, or null when it does not count for that party. */
 export function points(answer: Answer, party: Position | null | undefined): 0 | 1 | 2 | null {

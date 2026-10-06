@@ -44,8 +44,8 @@ import { ProvenanceService } from './provenance.service';
             <div class="file">
               <strong>{{ s.name }}</strong>
               <span><code>{{ s.fileName }}</code> · {{ s.bytes | number:'1.0-0':'pt' }} bytes ·
-                verificado a {{ s.fetchedAt | date:'d MMM y, HH:mm':'':'pt' }}
-                @if (s.copiedAt && s.copiedAt !== s.fetchedAt) { · cópia de {{ s.copiedAt | date:'d MMM y, HH:mm':'':'pt' }} }</span>
+                verificado a {{ s.fetchedAt | date:'dd-MM-y, HH:mm':'':'pt' }}
+                @if (archive.rule() && s.copiedAt && s.copiedAt !== s.fetchedAt) { · cópia de {{ s.copiedAt | date:'dd-MM-y, HH:mm':'':'pt' }} }</span>
               <span class="hash-label">Impressão digital (SHA-256)</span>
               <span class="hash">
                 <code>{{ s.sha256 }}</code>
@@ -54,7 +54,7 @@ import { ProvenanceService } from './provenance.service';
               @if (s.note) { <span class="note">{{ s.note }}</span> }
               <span class="links">
                 <a [href]="s.url" target="_blank" rel="noopener">Ficheiro oficial ↗</a>
-                <a [href]="archive.urlOf(s.sha256) ?? s.copy" target="_blank" rel="noopener">A nossa cópia ↗</a>
+                @if (archive.urlOf(s.sha256); as copyUrl) { <a [href]="copyUrl" target="_blank" rel="noopener">A nossa cópia ↗</a> }
               </span>
             </div>
           }
@@ -63,14 +63,14 @@ import { ProvenanceService } from './provenance.service';
         <details>
           <summary>Como confirmar que não foi alterado</summary>
           <ol>
-            <li>Descarrega o ficheiro oficial ou a nossa cópia.</li>
+            <li>Descarrega o ficheiro oficial@if (archive.rule()) { ou a nossa cópia}.</li>
             <li>Calcula a impressão digital:<br>
               Windows <code>certutil -hashfile NOME SHA256</code><br>
               Mac / Linux <code>shasum -a 256 NOME</code></li>
-            <li>Tem de dar exactamente o valor acima.</li>
+            <li>Tem de dar exatamente o valor acima.</li>
           </ol>
           <p>Se o ficheiro oficial de hoje der outro valor, ou é uma versão nova, ou mudaram partes que não usamos
-             (nas páginas HTML, partes técnicas da página). Para saber qual, compara o conteúdo. A nossa cópia é a versão que produziu os dados desta página.</p>
+             (nas páginas HTML, partes técnicas da página). Para saber qual, compara o conteúdo.@if (archive.rule()) { A nossa cópia é a versão que produziu os dados desta página.}</p>
         </details>
 
         <a class="all" routerLink="/dados" fragment="fontes" (click)="provenance.close()">Todas as fontes e regras →</a>

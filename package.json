@@ -5,6 +5,7 @@
   "scripts": {
     "data": "node tools/run.mjs && node tools/archive.mjs",
     "archive": "node tools/archive.mjs",
+    "history": "node tools/history.mjs",
     "build": "npm run data && npm --prefix web run build"
   }
 }

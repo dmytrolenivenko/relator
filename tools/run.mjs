@@ -69,7 +69,7 @@ function jsonFiles(dir, sub = '') {
   return fs.readdirSync(path.join(dir, sub), { withFileTypes: true }).flatMap(e => {
     const rel = path.join(sub, e.name);
     if (e.isDirectory()) return e.name === 'raw' || e.name === 'logos' ? [] : jsonFiles(dir, rel);
-    return e.name.endsWith('.json') && rel !== 'archive.json' ? [rel] : [];
+    return e.name.endsWith('.json') && rel !== 'archive.json' && rel !== 'history.json' ? [rel] : [];
   });
 }
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));

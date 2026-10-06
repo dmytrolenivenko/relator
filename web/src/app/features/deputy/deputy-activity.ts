@@ -15,6 +15,8 @@ export interface Tile {
   src: SourceRef;
   one: string;
   many: string;
+  /** How the list is sorted, when it is not by date. */
+  order?: string;
 }
 
 const range = (from: string | null, to: string | null) => from === to || !to ? ptDate(from) : `${ptDate(from)} a ${ptDate(to)}`;
@@ -25,16 +27,16 @@ export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
   const pending = questions.filter(q => q.answered === null).length;
   const rap = a.rapporteur.initiatives.length + a.rapporteur.petitions.length + a.rapporteur.european.length;
   return [
-    { key: 'initiatives', label: 'Iniciativas assinadas', count: a.initiatives.length, detail: null, src: a.src.initiatives, one: 'iniciativa', many: 'iniciativas' },
+    { key: 'initiatives', label: 'Autoria de iniciativas', count: a.initiatives.length, detail: null, src: a.src.initiatives, one: 'iniciativa', many: 'iniciativas', order: 'pelo identificador (IniId), do maior para o menor' },
     { key: 'speeches', label: 'Intervenções em plenário', count: a.speeches.length, detail: null, src: a.src.speeches, one: 'intervenção', many: 'intervenções' },
     {
       key: 'questions', label: 'Perguntas e requerimentos', count: questions.length, src: a.src.questions, one: 'pergunta ou requerimento', many: 'perguntas e requerimentos',
       detail: questions.length ? `${answered} com resposta` + (pending ? ` · ${pending} ainda fora do ficheiro` : '') : null
     },
-    { key: 'dissent', label: 'Votos diferentes do grupo', count: a.dissent.length, detail: null, src: a.src.dissent, one: 'votação', many: 'votações' },
-    { key: 'rapporteur', label: 'Relator', count: rap, detail: null, src: a.src.rapporteur, one: 'relatório', many: 'relatórios' },
+    { key: 'dissent', label: 'Nome na linha de votação', count: a.dissent.length, detail: null, src: a.src.dissent, one: 'votação', many: 'votações' },
+    { key: 'rapporteur', label: 'Relatórios', count: rap, detail: null, src: a.src.rapporteur, one: 'relatório', many: 'relatórios' },
     { key: 'hearings', label: 'Audições e audiências', count: a.hearings.length, detail: null, src: a.src.hearings, one: 'audição ou audiência', many: 'audições e audiências' },
-    { key: 'votos', label: 'Votos apresentados', count: a.votos.length, detail: null, src: a.src.votos, one: 'voto', many: 'votos' },
+    { key: 'votos', label: 'Votos e outras atividades', count: a.votos.length, detail: null, src: a.src.votos, one: 'registo', many: 'registos' },
     { key: 'trips', label: 'Deslocações', count: a.trips.length, detail: null, src: a.src.trips, one: 'deslocação', many: 'deslocações' }
   ];
 }
@@ -63,17 +65,20 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
     case 'dissent':
       return a.dissent.map(v => ({
         key: v.voteId, title: v.title, url: v.url,
-        meta: `${v.type} ${v.number} · ${ptDate(v.date)} · votou ${POSITION_LABEL[v.position].toLowerCase()}, o grupo votou ` +
-          (v.groupPosition ? POSITION_LABEL[v.groupPosition].toLowerCase() : '(não consta da linha oficial)') + ` · ${v.result ?? 'resultado não indicado'}`,
+        meta: `${v.type} ${v.number} · ${ptDate(v.date)} · nome na coluna ${POSITION_LABEL[v.position].toLowerCase()}; ` +
+          (v.groupPosition === 'M' ? 'sigla do partido em mais de uma coluna'
+            : v.groupPosition === 'X' ? 'sigla do partido na coluna Ausência'
+            : v.groupPosition ? `sigla do partido na coluna ${POSITION_LABEL[v.groupPosition].toLowerCase()}` : 'sigla do partido não consta da linha oficial') +
+          ` · ${v.result ?? 'resultado não indicado'}`,
         note: v.line
       }));
     case 'rapporteur':
       // Newest first across the three kinds, no date last. A record the official file repeats is
       // shown (and counted) as many times as the file has it, so keys carry the position.
       return [
-        ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, meta: [`Relator · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · ') })),
-        ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relator · Petição ${p.number} · ${ptDate(p.date)}` })),
-        ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relator · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}` }))
+        ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, meta: [`Relatório · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · ') })),
+        ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relatório · Petição ${p.number} · ${ptDate(p.date)}` })),
+        ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relatório · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}` }))
       ].sort((x, y) => (y.date ?? '').localeCompare(x.date ?? '')).map(({ date, ...row }) => row);
     case 'hearings':
       return a.hearings.map(h => ({

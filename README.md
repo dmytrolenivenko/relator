@@ -10,13 +10,13 @@ The voting record of the Assembleia da República is public. That is where every
 
 ---
 
-## Status (30 Sep 2026)
+## Status (6 Oct 2026)
 
 | Area | State |
 |---|---|
 | Party list and party pages | ✅ Live in the app, every value with a receipt. Party page now also shows what the group proposes (F5.1) and who it votes with (F5.2) |
 | Receipts / provenance system | ✅ Live (`fonte` chip, receipt panel, `/dados` sources page) |
-| Vote dataset (`votes.json`) | ✅ Built by `tools/votes.mjs`: all 10 parties, 15 themes, 1,141 first-reading votes |
+| Vote dataset (`votes.json`) | ✅ Built by `tools/votes.mjs`: all 10 parties, 15 themes, 1,171 first-reading votes |
 | Vote list with filters (F1.8) | ✅ Live at `/votacoes`: grouped by month, filters, each party's vote, dissenting deputies, official vote line in every receipt |
 | Glossary pop-ups | ✅ Official AR glossary (129 terms, every paragraph and "V." cross-reference), word for word, on hover / tap |
 | "Vota tu" game (F1.1, F1.2, F1.4, F1.5, F1.9) | ✅ Live at `/vota-tu`: themes + period, 10 / 20 / all, proposer and result hidden until you answer, all 10 groups scored, calculation in every receipt. Questions picked at equal intervals over the period (no draw). Not yet: "count double" (F1.3), vote explanations (F1.6) |
@@ -33,7 +33,7 @@ The voting record of the Assembleia da República is public. That is where every
 
 | Route | Screen | Data |
 |---|---|---|
-| `/` | **Parties:** hemicycle of the 230 seats, parties in Parliament, parties registered without seats | `data/parties.json` |
+| `/` | **Parties:** hemicycle of the seats counted, parties in Parliament, parties registered without seats | `data/parties.json` |
 | `/partido/:slug` | **Party page:** official name, logo, seats, parliamentary leader, deputies by electoral district (each linked to the official biography); initiatives by type, projetos de lei approved at first reading and final overall vote, themes; % of votes in the same direction as each other group, split by Government proposals | `data/parties.json`, `data/activity.json` |
 | `/vota-tu` | **Vota tu:** pick themes and a period, answer 10 / 20 / all votes (official title as the question), see each group's vote after each answer, then % agreement per group and the per-question breakdown | `data/votes.json` |
 | `/votacoes` | **Votações:** every first-reading vote, newest first, grouped by month; projetos and propostas de lei / projetos de resolução / all; filters by theme, month, result, proposer, unanimity and title; the official description and notes of each vote, each party's position, named deputies, links to the official page, full text and technical note | `data/votes.json` |
@@ -50,9 +50,9 @@ Receipts are keyed by dataset **and exact bytes** (`ar-base:da13f3f1e596`), and 
 | `lib/official.mjs` | - | Shared: finds the current legislature on parlamento.pt (never hard-coded), downloads with retry, keeps an untouched copy in `data/raw/` named by its fingerprint, records the receipt (URL, SHA-256, bytes, time) and keys every `source` reference to it |
 | `parties.mjs` | `data/parties.json` + `data/logos/` | Joins the Tribunal Constitucional party register with Parliament's groups, deputies and leaders. Every value is `{ value, src }` |
 | `votes.mjs` | `data/votes.json`, `data/activity.json` | Every first-reading ("na generalidade") plenary vote of the legislature: official title word for word, competent committee as theme, each group's position, split groups, dissenting deputies, final vote, links to the official page and technical note. Stops with an error if the vote format changes. From the same download, `lib/activity.mjs` writes each group's initiatives, law approval and agreement with the other groups; stops on any vote result other than Aprovado / Rejeitado |
-| `glossary.mjs` | `data/glossary.json` | The Assembleia da República's official glossary, definitions copied word for word. Stops if fewer than 80 definitions parse |
+| `glossary.mjs` | `data/glossary.json` | The Assembleia da República's official glossary, definitions copied word for word. Stops if fewer than 100 definitions parse |
 
-Current numbers (XVII Legislature, official files of 1 Oct 2026): **1,141** first-reading vote records, **549** on laws, **526** contested laws counted once (479 with an official theme, 189 with a technical note), **10** parties in the AR group list, **15** standing committees as themes, **24** registered parties, **229** seats with a current status in the file (2 deputies have none, shown as such), **129** glossary terms. These are printed by the scripts on every run.
+Current numbers (XVII Legislature, official files of 2 Oct 2026): **1,171** first-reading vote records, **567** on laws, **544** contested laws counted once (497 with an official theme, 194 with a technical note), **10** parties in the AR group list, **15** standing committees as themes, **24** registered parties, **229** seats with a current status in the file (2 deputies have none, shown as such), **129** glossary terms. These are printed by the scripts on every run.
 
 How a vote line is read (the rule is also in every receipt): a party's position is the column where its acronym appears **without** a number; `5-PSD` in another column means 5 PSD deputies are listed there, and named deputies (`Name (PARTY)`) are shown in the column where they appear. When an acronym appears bare in two columns the line gives no single position: it is shown as "em mais de uma coluna", never as "dividido" (4 votes in XVII, each with another party missing from the line).
 

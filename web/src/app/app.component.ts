@@ -19,14 +19,14 @@ import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component
         <a routerLink="/dados" routerLinkActive="on">Como funciona</a>
       </nav>
     </header>
-    <main>
+    <main [class.load-failed]="loadError.failed()">
       @if (loadError.failed()) {
         <p class="load-error" role="alert">Não foi possível carregar os dados. Verifica a ligação e recarrega a página.</p>
       }
       <router-outlet />
     </main>
     <footer>
-      Dados abertos da
+      Dados da
       <a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">Assembleia da República ↗</a>
       e do <a href="https://www.tribunalconstitucional.pt/tc/partidos.html" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.
       Não é uma recomendação de voto.

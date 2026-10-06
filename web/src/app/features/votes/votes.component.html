@@ -4,28 +4,31 @@
     <h1>Votações</h1>
     <p class="lede">
       Cada linha é uma votação oficial no
-      <vp-term t="Plenário da Assembleia da República">plenário</vp-term>: a
-      <vp-term t="Votação na Generalidade">votação na generalidade</vp-term> de cada
+      <vp-term t="Plenário da Assembleia da República">plenário</vp-term>, registada na fase
+      "<vp-term t="Votação na Generalidade">Votação na generalidade</vp-term>" de um
       <vp-term t="Projeto de Lei">projeto</vp-term> ou <vp-term t="Proposta de Lei">proposta de lei</vp-term>
-      e de cada <vp-term t="Projeto de resolução">projeto de resolução</vp-term>.
+      ou de um <vp-term t="Projeto de resolução">projeto de resolução</vp-term>.
       <strong>{{ f.votes.length }}</strong> na legislatura
       <vp-src [items]="totalItems()" title="Votações nesta página" />
     </p>
+    <vp-checked [files]="checkedFiles()" />
   </section>
 
   <section class="filters" aria-label="Filtros">
-    <div class="kinds" role="radiogroup" aria-label="Tipo">
-      <button type="button" [class.on]="kind() === 'lei'" (click)="set(kind, 'lei')">Projetos e propostas de lei</button>
-      <button type="button" [class.on]="kind() === 'recomendacao'" (click)="set(kind, 'recomendacao')">Projetos de resolução</button>
-      <button type="button" [class.on]="kind() === 'todas'" (click)="set(kind, 'todas')">Todas</button>
+    <div class="kinds" role="group" aria-label="Tipo">
+      <button type="button" [class.on]="kind() === 'lei'" [attr.aria-pressed]="kind() === 'lei'" (click)="set(kind, 'lei')">Projetos e propostas de lei</button>
+      <button type="button" [class.on]="kind() === 'recomendacao'" [attr.aria-pressed]="kind() === 'recomendacao'" (click)="set(kind, 'recomendacao')">Projetos de resolução</button>
+      <button type="button" [class.on]="kind() === 'todas'" [attr.aria-pressed]="kind() === 'todas'" (click)="set(kind, 'todas')">Todas</button>
     </div>
 
     <div class="row">
       <label>Tema
         <select id="f-theme" [ngModel]="theme()" (ngModelChange)="set(theme, $event)">
           <option value="all">Todos</option>
-          @for (t of f.themes; track t.id) { <option [value]="t.id">{{ t.name }}</option> }
-          <option value="none">{{ noTheme }}</option>
+          @for (t of f.themes; track t.id) {
+            @if (themeCounts().get(t.id) || theme() === t.id) { <option [value]="t.id">{{ t.name }}</option> }
+          }
+          @if (themeCounts().get('none') || theme() === 'none') { <option value="none">{{ noTheme }}</option> }
         </select>
       </label>
       <label>Mês
@@ -55,7 +58,7 @@
       </label>
       <label class="check"><input id="f-unan" type="checkbox" [ngModel]="hideUnanimous()" (ngModelChange)="set(hideUnanimous, $event)"> Esconder unânimes</label>
       <button type="button" class="order" (click)="set(newestFirst, !newestFirst())">
-        {{ newestFirst() ? 'Mais recentes primeiro' : 'Mais antigas primeiro' }} ⇅
+        {{ newestFirst() ? 'Mais recentes primeiro' : 'Mais antigas primeiro' }}
       </button>
     </div>
 
@@ -90,7 +93,7 @@
             @if (v.alsoRecordedAs.length) {
               <p class="official-note">Votação registada também em
                 @for (o of v.alsoRecordedAs; track o.id; let last = $last) { {{ o.type }} {{ o.number }}{{ last ? '' : ', ' }} }
-                (mesma data, reunião, descrição e linha). Conta uma vez no jogo e nas contagens.</p>
+                (mesma data, reunião, descrição, nota da fase, linha e resultado). Conta uma vez no Vota tu e nas percentagens de «Como vota» e «Com quem vota».</p>
             }
 
             <div class="outcome">
@@ -107,8 +110,8 @@
             } @else if (v.vote.positions) {
               <ul class="parties">
                 @for (p of f.parties; track p) {
-                  <li [title]="p + ': ' + positionText(v, p)" [attr.aria-label]="p + ': ' + positionText(v, p)">
-                    <i [class]="'pos ' + (positionOf(v, p) ?? 'none')"></i>{{ p }}
+                  <li [title]="p + ': ' + positionText(v, p)">
+                    <i [class]="'pos ' + (positionOf(v, p) ?? 'none')"></i>{{ p }}<span class="sr-only">: {{ positionText(v, p) }}</span>
                   </li>
                 }
               </ul>
@@ -145,5 +148,5 @@
     <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }} restantes)</button>
   }
 } @else {
-  <p class="empty">A carregar…</p>
+  <p class="empty" data-loading>A carregar…</p>
 }

@@ -22,18 +22,20 @@ import { RouterLink } from '@angular/router';
           <span class="dot">1</span>
           <div class="body">
             <span class="who">Fontes oficiais</span>
-            <h3>O Estado publica os registos</h3>
+            <h3>A Assembleia da República e o Tribunal Constitucional publicam os registos</h3>
             <p>Todos os dados vêm de duas entidades públicas. Ninguém os escreve à mão.</p>
             <ul class="chips">
               <li>Parlamento: quem tem lugar</li>
               <li>Parlamento: comissões e líderes</li>
               <li>Parlamento: cada iniciativa e votação</li>
               <li>Parlamento: biografias dos deputados</li>
+              <li>Parlamento: atividade dos deputados</li>
+              <li>Parlamento: perguntas e requerimentos</li>
               <li>Parlamento: glossário</li>
               <li>Tribunal Constitucional: lista de partidos</li>
             </ul>
             <details>
-              <summary>Onde, exactamente</summary>
+              <summary>Onde, exatamente</summary>
               <ul>
                 <li><a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">Assembleia da República · Dados Abertos ↗</a></li>
                 <li><a href="https://www.parlamento.pt/Paginas/Glossario.aspx" target="_blank" rel="noopener">Assembleia da República · Glossário ↗</a></li>
@@ -48,12 +50,12 @@ import { RouterLink } from '@angular/router';
           <div class="body">
             <span class="who">Os nossos scripts</span>
             <h3>Descarregar e guardar uma cópia intacta</h3>
-            <p>Um pequeno programa descarrega cada ficheiro e guarda uma cópia exacta. Calcula também a <b>impressão digital</b> do ficheiro:
+            <p>Um pequeno programa descarrega cada ficheiro e guarda uma cópia exata. Calcula também a <b>impressão digital</b> do ficheiro:
                um código curto calculado a partir de todo o conteúdo. Basta mudar uma letra para a impressão digital mudar por completo.</p>
             <details>
               <summary>Porque é que isto importa</summary>
-              <p>A cópia e a impressão digital são publicadas com o site. Qualquer pessoa pode descarregar a nossa cópia e a oficial
-                 e confirmar que são iguais. O programa encontra sozinho a legislatura actual, por isso ninguém escolhe que ficheiros usar.</p>
+              <p>A impressão digital é publicada com o site. Qualquer pessoa pode calcular a impressão digital de um ficheiro e compará-la;
+                 o ficheiro oficial de hoje pode ser uma versão mais recente. O programa encontra sozinho a legislatura atual, por isso ninguém a escolhe à mão.</p>
             </details>
           </div>
         </li>
@@ -62,12 +64,13 @@ import { RouterLink } from '@angular/router';
           <span class="dot">3</span>
           <div class="body">
             <span class="who">Os nossos scripts</span>
-            <h3>Ler: copiar e contar, mais nada</h3>
-            <p>O programa lê os ficheiros e faz só duas coisas. <b>Copia</b> texto palavra por palavra (títulos, nomes, definições)
-               e <b>conta</b> (lugares, votações, quantas vezes dois partidos votaram no mesmo sentido).</p>
+            <h3>Ler: copiar e contar, com regras escritas</h3>
+            <p>O programa lê os ficheiros, <b>copia</b> texto palavra por palavra (títulos, nomes, definições)
+               e <b>conta</b> (lugares, votações, quantas vezes dois partidos votaram no mesmo sentido).
+               Quando escolhe, junta ou deixa de fora registos (por exemplo, o tema de uma votação ou registos vazios), segue uma regra escrita.</p>
             <details>
               <summary>E quando algo não bate certo?</summary>
-              <p>Se o formato oficial mudar, ou um valor não for o esperado, o programa pára com um erro. Não adivinha.
+              <p>Se o formato oficial mudar, ou um valor não for o esperado, o programa para com um erro. Não adivinha.
                  Cada regra de contagem está escrita numa frase simples, e essa frase aparece no site ao lado do resultado.</p>
             </details>
           </div>
@@ -77,15 +80,15 @@ import { RouterLink } from '@angular/router';
           <span class="dot">4</span>
           <div class="body">
             <span class="who">Os nossos scripts</span>
-            <h3>Cada valor leva uma etiqueta a dizer de onde veio</h3>
-            <p>Cada nome, número e data é guardado com a sua etiqueta: de que ficheiro oficial veio, de que parte desse ficheiro,
+            <h3>Cada valor leva a sua fonte</h3>
+            <p>Cada nome, número e data é guardado com a sua fonte: de que ficheiro oficial veio, de que parte desse ficheiro,
                e a regra usada, se foi contado.</p>
           </div>
         </li>
       </ol>
 
-      <p class="boundary">Os passos 2 a 4 correm do nosso lado, antes de o site ser publicado. O site só mostra o resultado:
-         nunca altera os dados enquanto navegas.</p>
+      <p class="boundary">Os passos 2 a 4 correm do nosso lado, antes de o site ser publicado. O site não altera os dados enquanto navegas;
+         as contas feitas no navegador (como a pontuação do Vota tu) têm a regra no botão fonte.</p>
 
       <ol class="chain" start="5">
         <li class="step">
@@ -110,12 +113,12 @@ import { RouterLink } from '@angular/router';
           <div class="body">
             <span class="who">Tu</span>
             <h3>Confirma tu mesmo</h3>
-            <p>Toca em <span class="chip">fonte</span> e vês o recibo:</p>
+            <p>Toca em <span class="chip">fonte</span> e vês de onde vem o valor:</p>
             <ul class="plain">
-              <li>o ficheiro oficial e a parte exacta de onde veio o valor</li>
-              <li>a regra, se o valor foi contado (por exemplo, "contar os deputados que hoje têm lugar")</li>
+              <li>o ficheiro oficial e a parte exata de onde veio o valor</li>
+              <li>a regra, se o valor foi contado (por exemplo, no total de lugares: «Soma dos deputados com situação atual "Efetivo…" (DepSituacao em vigor na data de geração) de todos os partidos.»)</li>
               <li>uma ligação para ver o mesmo valor no site oficial</li>
-              <li>a impressão digital do ficheiro, a data em que foi descarregado e a nossa cópia intacta</li>
+              <li>a impressão digital do ficheiro, a data em que foi verificado e, quando existe, a ligação para a nossa cópia</li>
             </ul>
             <p class="muted">No separador <a routerLink="/dados" fragment="fontes">Fontes</a> estão todos os ficheiros e os passos para confirmar a impressão digital.</p>
           </div>
@@ -125,13 +128,15 @@ import { RouterLink } from '@angular/router';
 
     <section class="card">
       <h2>Seguir uma votação</h2>
-      <p>O Parlamento publica cada votação como uma linha de texto. Esta é a forma real de uma, com os nomes dos deputados substituídos:</p>
+      <p>Quando há linha de votação, o Parlamento publica-a como texto. Exemplo encurtado da votação 172249
+         (<a href="https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315422" target="_blank" rel="noopener">Proposta de Lei 20/XVII ↗</a>):
+         a linha original tem também "3-PS" e oito nomes de deputados, aqui substituídos por "Deputado A (PSD)".</p>
       <div class="ex">
         <div>
-          <span class="lab">1 · Linha oficial</span>
+          <span class="lab">1 · Linha oficial (encurtada)</span>
           <pre>A Favor: 5-PSD, L, PCP, BE, PAN, JPP, Deputado A (PSD)
-Contra: PSD, IL, CDS-PP
-Abstenção: CH, PS</pre>
+Contra:PSD, IL, CDS-PP
+Abstenção:CH, PS</pre>
         </div>
         <div>
           <span class="lab">2 · O voto de cada partido</span>
@@ -140,12 +145,12 @@ Abstenção: CH, PS</pre>
             <tr><td>L, PCP, BE, PAN, JPP</td><td><span class="pos f">a favor</span></td></tr>
             <tr><td>CH, PS</td><td><span class="pos a">abstenção</span></td></tr>
           </table>
-          <p class="note">"5-PSD" quer dizer que 5 deputados do PSD votaram a favor. O partido, como grupo, está onde o nome aparece sozinho: contra.</p>
+          <p class="note">Regra do site (o ficheiro não tem legenda): "5-PSD" = 5 deputados do PSD estão nessa coluna; a posição do partido é a coluna onde a sigla aparece sem número: contra.</p>
         </div>
         <div>
           <span class="lab">3 · Vota tu</span>
-          <p class="note">Vês só o título oficial da lei e respondes concordo, neutro ou discordo. Depois aparecem os votos de todos os partidos.
-             Mesma posição = 2 pontos, um dos lados neutro = 1, posições opostas = 0. A tua proximidade a cada partido são os pontos dele sobre o máximo possível.</p>
+          <p class="note">Vês o título oficial da iniciativa e respondes Concordo, Abstenho-me ou Discordo. Depois aparecem os votos de cada partido, como estão na linha oficial.
+             Mesma posição = 2 pontos, abstenção de um lado e a favor ou contra do outro = 1, a favor de um lado e contra do outro = 0. A concordância com cada partido são os pontos dele sobre o máximo possível.</p>
         </div>
       </div>
     </section>
@@ -153,10 +158,10 @@ Abstenção: CH, PS</pre>
     <section>
       <h2 class="eyebrow">O que o site nunca faz</h2>
       <div class="never">
-        <div><b>Dados escritos à mão</b>Cada valor vem de um ficheiro oficial, através de um programa, com o seu recibo.</div>
+        <div><b>Dados escritos à mão</b>Cada valor vem de um ficheiro oficial, através de um programa, com a sua fonte.</div>
         <div><b>Inteligência artificial</b>Nenhum valor é gerado, resumido ou adivinhado por IA.</div>
-        <div><b>Opiniões</b>Os partidos não são avaliados nem rotulados. O tema de cada lei é a comissão que o próprio Parlamento indicou.</div>
-        <div><b>Preencher lacunas</b>Quando a fonte não diz algo, o site escreve "a fonte não indica".</div>
+        <div><b>Opiniões</b>Os partidos não são avaliados nem rotulados. O tema de cada iniciativa é a comissão que o próprio Parlamento marcou como competente.</div>
+        <div><b>Preencher lacunas</b>Quando a fonte não diz algo, o site di-lo ("a fonte não indica" ou "—").</div>
       </div>
     </section>
   `,

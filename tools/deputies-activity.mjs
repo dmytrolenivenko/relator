@@ -21,7 +21,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { AR, OUT_DIR, fetchArDataset, writeOut } from './lib/official.mjs';
+import { AR, LIVE_DIR, OUT_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, writeOut } from './lib/official.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
 const DAR_URL = 'https://debates.parlamento.pt/catalogo/r3/dar/01';
@@ -66,31 +66,44 @@ const reqById = new Map(requerimentos.data.map(r => [String(r.Id), r]));
 const records = atividade.data;
 if (!Array.isArray(records) || !records.length) throw new Error('Atividade dos Deputados is empty — the format may have changed.');
 
+// The questions rule says this correspondence holds for every question in both files: checked on every run, not assumed.
+const KIND = { PER: 'Pergunta', REQ: 'Requerimento' };
+const kindMismatch = new Set(); // one line per question, however many co-authors list it
+for (const r of records) for (const l of r.AtividadeDeputadoList || []) for (const q of l.Req || []) {
+  const req = reqById.get(String(q.ReqId));
+  if (req && KIND[q.ReqPerTp] !== text(req.Tipo)) kindMismatch.add(`question ${q.ReqId}: ReqPerTp "${q.ReqPerTp}", Tipo "${req.Tipo}"`);
+}
+if (kindMismatch.size) {
+  throw new Error(`${kindMismatch.size} question(s) where ReqPerTp does not match the Tipo of Perguntas e Requerimentos, but the questions rule says PER = Pergunta, REQ = Requerimento without exceptions:\n  ` +
+    [...kindMismatch].slice(0, 20).join('\n  ') + '\nNothing published. Fix the rule (or the mapping) first.');
+}
+
 /* ------------------------------------------------------------------ *
  * 2. Rules, published in every receipt
  * ------------------------------------------------------------------ */
 const SRC = {
-  initiatives: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Ini[]', rule: 'Iniciativas em que o deputado consta como autor. Título oficial, sem alterações.' },
+  initiatives: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Ini[]', rule: 'Iniciativas em que o deputado consta como autor, da de identificador (IniId) mais alto para a de mais baixo. Título oficial; espaços seguidos juntos num só.' },
   speeches: {
     source: 'ar-atividade', field: 'AtividadeDeputadoList[].Intev[]',
-    rule: 'Intervenções em plenário, com o tipo (TinDs) e o assunto (IntSu) do ficheiro. ' +
-      'Ligação ao Diário da Assembleia da República construída a partir da legislatura, sessão, número, data e primeira página da publicação (PubLg, PubSl, PubNr, PubDtreu, PubDar); sem publicação indicada, sem ligação.'
+    rule: 'Intervenções em plenário, com o tipo (TinDs), o assunto (IntSu) e o texto (IntTe) do ficheiro, com espaços seguidos juntos num só. ' +
+      'Ligação ao Diário da Assembleia da República construída a partir da legislatura, sessão, número, data e primeira página da publicação (PubLg, PubSl, PubNr, PubDtreu, PubDar); sem publicação indicada, sem ligação. ' +
+      'Registos do ficheiro com todos os campos vazios não são contados.'
   },
   questions: {
-    source: 'ar-requerimentos', field: 'Id, Tipo, Nr, Assunto, DataEnvio, Destinatarios[].respostas[], Ficheiro',
+    source: 'ar-requerimentos', field: 'Id, Tipo, Nr, Assunto, DataEnvio (sem ela, DtEntrada), Destinatarios[].respostas[], Ficheiro',
     rule: 'Perguntas e requerimentos de que o deputado é autor (AtividadeDeputadoList[].Req[], ligados pelo Id ao ficheiro de Perguntas e Requerimentos). ' +
-      '"Com resposta" = pelo menos um destinatário com resposta registada. O código ReqTipo não é mostrado: o ficheiro não tem legenda. ' +
+      'Data = DataEnvio; sem ela, DtEntrada. Assunto com espaços seguidos juntos num só. "Com resposta" = pelo menos um destinatário com resposta registada. O código ReqTipo não é mostrado: o ficheiro não tem legenda. ' +
       'Perguntas que ainda não constam do ficheiro de Perguntas e Requerimentos (os dois ficheiros são publicados em momentos diferentes) mostram o assunto e a data do ficheiro Atividade dos Deputados e o tipo pelo código ReqPerTp ' +
       '(PER = Pergunta, REQ = Requerimento: correspondência sem exceções em todas as perguntas presentes nos dois ficheiros).'
   },
-  rapporteur: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Rel', rule: 'Iniciativas, petições e iniciativas europeias em que o deputado foi relator.' },
-  hearings: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Audicoes[] / Audiencias[]', rule: 'Audições e audiências em que o deputado participou, com a comissão e a entidade do ficheiro.' },
+  rapporteur: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Rel', rule: 'Iniciativas, petições e iniciativas europeias com o nome do deputado como relator (campo Rel).' },
+  hearings: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Audicoes[] / Audiencias[]', rule: 'Audições e audiências registadas na atividade do deputado (Audicoes, Audiencias), com a comissão e a entidade do ficheiro. Registos do ficheiro com todos os campos vazios não são contados.' },
   votos: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].ActP[]', rule: 'Votos (de pesar, saudação, etc.) e outras atividades parlamentares de que o deputado é autor.' },
-  trips: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Deslocacoes[] / DlE[]', rule: 'Deslocações em representação da Assembleia, com local e datas do ficheiro.' },
+  trips: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Deslocacoes[] / DlE[]', rule: 'Deslocações registadas no ficheiro (Deslocacoes, DlE), com local e datas do ficheiro.' },
   dissent: {
     source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe',
-    rule: 'Votações na generalidade em que o deputado aparece nomeado na linha oficial a votar de forma diferente do seu grupo. ' +
-      'Ligação ao deputado: nome parlamentar e grupo iguais aos do ficheiro Atividade dos Deputados; nomes que coincidam com mais do que um deputado não são atribuídos.'
+    rule: 'Votações na generalidade em que o nome do deputado aparece na linha oficial ("Nome (PARTIDO)"), com a coluna onde o nome aparece e a coluna onde a sigla do partido aparece sem número. ' +
+      'Ligação ao deputado: nome parlamentar e sigla (GpSigla) iguais aos do ficheiro Atividade dos Deputados; nomes que coincidam com mais do que um deputado, ou com nenhum, não são atribuídos. Votações registadas mais do que uma vez contam uma vez.'
   },
   dates: 'Datas convertidas para AAAA-MM-DD, sem outra alteração.'
 };
@@ -144,12 +157,25 @@ const darLink = i => {
   return `${DAR_URL}/${romanToInt(i.PubLg)}/${String(i.PubSl).padStart(2, '0')}/${String(i.PubNr).padStart(3, '0')}/${iso(i.PubDtreu, 'Intev')}/${first}`;
 };
 
-const OUT = path.join(OUT_DIR, 'deputados');
-fs.rmSync(OUT, { recursive: true, force: true }); // stale files of former deputies must not linger
-fs.mkdirSync(OUT, { recursive: true });
+// Built in memory and written only after every check below passed. Run on its own (OUT_DIR = LIVE_DIR),
+// writing early would delete the published files the drop check compares with, and a stop would leave them half-written.
+const pages = [];
 
 const totals = { initiatives: 0, speeches: 0, questions: 0, dissent: 0 };
-const KIND = { PER: 'Pergunta', REQ: 'Requerimento' };
+
+// Same legislature, at least DROP_MIN before, and now none or less than half: not believed without a check.
+const DROP_MIN = 20;
+const drops = [];
+function checkDrop(id, name, legislature, now) {
+  const file = path.join(LIVE_DIR, 'deputados', `${id}.json`);
+  if (!fs.existsSync(file)) return;
+  const before = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (before.legislature !== legislature) return;
+  for (const [list, n] of Object.entries(now)) {
+    const was = before[list]?.length ?? 0;
+    if (was >= DROP_MIN && n < was / 2) drops.push(`${name} (${id}) ${list}: ${was} → ${n}`);
+  }
+}
 const sharedInitiatives = {};
 const sharedQuestions = {};
 const notYetInRequerimentos = new Set();
@@ -158,7 +184,11 @@ const allQuestionIds = new Set();
 for (const id of pageIds) {
   const rec = recordById.get(id);
   const lists = rec.AtividadeDeputadoList || [];
-  const all = key => lists.flatMap(l => l[key] || []);
+  // The file has records with every field empty in these lists: not an activity, not shown (said in their rules).
+  // Only here: an empty record anywhere else stays visible rather than being dropped without a word.
+  const SKIP_EMPTY = new Set(['Intev', 'Audicoes', 'Audiencias']);
+  const filled = r => Object.values(r).some(v => v !== null && v !== undefined && v !== '');
+  const all = key => lists.flatMap(l => l[key] || []).filter(r => !SKIP_EMPTY.has(key) || filled(r));
   const rel = key => lists.flatMap(l => l.Rel?.[key] || []);
 
   const initiatives = [...new Set(all('Ini').map(i => {
@@ -229,8 +259,9 @@ for (const id of pageIds) {
   const dissent = (dissentByDeputy.get(id) ?? []).sort(byDateDesc);
 
   totals.initiatives += initiatives.length; totals.speeches += speeches.length; totals.questions += questions.length; totals.dissent += dissent.length;
+  checkDrop(id, rec.Deputado.DepNomeParlamentar, atividade.legislature, { speeches: speeches.length, hearings: hearings.length });
 
-  writeOut(path.join('deputados', `${id}.json`), {
+  pages.push({
     generatedAt: new Date().toISOString(),
     legislature: atividade.legislature,
     id,
@@ -238,12 +269,26 @@ for (const id of pageIds) {
     src: SRC,
     sources: [atividade.receipt, requerimentos.receipt, iniSource],
     initiatives, speeches, questions, rapporteur, hearings, votos, trips, dissent
-  }, { compact: true });
+  });
+}
+
+// A valid file with wrong content (2026-10-06: party leaders' speeches moved to other deputies) passes every
+// format check. A sudden collapse in a deputy's activity stops the run; the site keeps the last good data.
+// VP_ACCEPT_DATA_DROP=1 publishes anyway, after checking on parlamento.pt that the drop is real.
+if (drops.length && ACCEPT_DATA_DROP) warnAccepted('sudden drop in a deputy\'s activity', drops);
+else if (drops.length) {
+  throw new Error(`Atividade dos Deputados: ${drops.length} sudden drop(s) against the published data, the official file may be wrong:\n  ` +
+    drops.slice(0, 20).join('\n  ') + '\nNothing published. Check on parlamento.pt; if the drop is real, run with VP_ACCEPT_DATA_DROP=1.');
 }
 
 if (notYetInRequerimentos.size > allQuestionIds.size * 0.02) {
   throw new Error(`${notYetInRequerimentos.size} of ${allQuestionIds.size} questions are missing from Perguntas e Requerimentos — more than two files published a day apart would explain.`);
 }
+
+const OUT = path.join(OUT_DIR, 'deputados');
+fs.rmSync(OUT, { recursive: true, force: true }); // stale files of former deputies must not linger
+fs.mkdirSync(OUT, { recursive: true });
+for (const page of pages) writeOut(path.join('deputados', `${page.id}.json`), page, { compact: true });
 
 writeOut(path.join('deputados', 'shared.json'), {
   generatedAt: new Date().toISOString(),
