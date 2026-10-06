@@ -12,9 +12,9 @@
  *      keeps it as it was. No local copy needed, so a fresh machine (CI) only needs the copies
  *      it downloaded this run;
  *   2. not there → checks the local copy has the SHA-256 written in its receipt (stops if it is
- *      missing or differs) and uploads it as "<sha256>/<file name>", create-only (an existing
- *      name is never touched); the request is signed over the SHA-256 of the bytes, so R2
- *      rejects a corrupted upload;
+ *      missing or differs) and uploads it as "original/<day downloaded>/<first 12 of sha256>-<file name>"
+ *      (same name as the local copy in raw/), create-only (an existing name is never touched);
+ *      the request is signed over the SHA-256 of the bytes, so R2 rejects a corrupted upload;
  *   3. reads each new upload back from the public address and checks the SHA-256 again.
  * tools/run.mjs keeps a new copy only when the published data changed, so most runs upload nothing.
  * Only then writes web/public/data/archive.json, which the site uses to link every receipt to
@@ -45,7 +45,8 @@ const accessKeyId = process.env.VP_R2_ACCESS_KEY_ID, secretAccessKey = process.e
 if (!accessKeyId || !secretAccessKey) throw new Error('Set VP_R2_ACCESS_KEY_ID and VP_R2_SECRET_ACCESS_KEY (R2 API token for this bucket) in the environment.');
 
 const sha256 = buf => crypto.createHash('sha256').update(buf).digest('hex');
-const keyOf = f => `${f.sha256}/${f.fileName}`;
+// history.mjs writes history/<date>/ next to this: original/ = the source's files, history/ = what the site showed.
+const keyOf = f => `original/${f.date}/${f.sha256.slice(0, 12)}-${f.fileName}`;
 const apiUrl = key => `${endpoint}/${config.bucket}/${key}`;
 const readUrl = key => `${publicUrl}/${key.split('/').map(encodeURIComponent).join('/')}`;
 
@@ -59,15 +60,37 @@ async function s3(method, key, body, extraHeaders = {}) {
  * 1. Every file the published data points to
  * ------------------------------------------------------------------ */
 const CONTENT_TYPES = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
-const files = new Map(); // sha256 → { fileName, local, label }
+const files = new Map(); // sha256 → { fileName, date, local, label }
+
+// The day our copy was downloaded. Not fetchedAt alone: an unchanged file keeps its first copy
+// (copiedAt, see run.mjs) while fetchedAt moves on every check, which would re-upload it daily.
+function dayOf(receipt, label) {
+  const time = receipt.copiedAt ?? receipt.fetchedAt;
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(time ?? '')) throw new Error(`${label}: no download time in its receipt.`);
+  return time.slice(0, 10);
+}
+
+// The same file cited with two days (two data files) is archived once, under the earlier day.
+function add(f) {
+  const known = files.get(f.sha256);
+  if (!known || f.date < known.date) files.set(f.sha256, f);
+}
+
 // deputados/*.json carry receipts no top-level file has (Atividade, Requerimentos).
 const dataFiles = fs.readdirSync(OUT_DIR, { recursive: true })
   .filter(f => f.endsWith('.json') && f !== 'archive.json' && !f.startsWith(`raw${path.sep}`) && !f.startsWith(`logos${path.sep}`));
 for (const name of dataFiles) {
   const data = JSON.parse(fs.readFileSync(path.join(OUT_DIR, name), 'utf8'));
-  for (const s of data.sources ?? []) files.set(s.sha256, { sha256: s.sha256, fileName: s.fileName, local: localCopy(s.copy), label: s.id });
+  const receiptById = new Map((data.sources ?? []).map(s => [s.id, s]));
+  for (const s of data.sources ?? []) {
+    add({ sha256: s.sha256, fileName: s.fileName, date: dayOf(s, s.id), local: localCopy(s.copy), label: s.id });
+  }
   for (const p of data.parties ?? []) {
-    if (p.logo) files.set(p.logo.sha256, { sha256: p.logo.sha256, fileName: path.basename(p.logo.path), local: localCopy(p.logo.path), label: `logo ${p.code}` });
+    if (!p.logo) continue;
+    // A logo has no download time of its own: it takes the day of the register page it came from.
+    const page = receiptById.get(p.logo.src?.source);
+    if (!page) throw new Error(`Logo of ${p.code} in ${name}: its source "${p.logo.src?.source}" is not among the file's receipts.`);
+    add({ sha256: p.logo.sha256, fileName: path.basename(p.logo.path), date: dayOf(page, `logo ${p.code}`), local: localCopy(p.logo.path), label: `logo ${p.code}` });
   }
 }
 if (!files.size) throw new Error('No receipts found in web/public/data — run the data scripts first.');
@@ -110,7 +133,7 @@ for (const f of files.values()) {
 fs.writeFileSync(path.join(OUT_DIR, 'archive.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
   publicUrl,
-  rule: 'Cópia permanente de cada ficheiro oficial usado, guardada com o nome "<SHA-256>/<ficheiro>" num arquivo que não permite alterar nem apagar ficheiros. ' +
+  rule: 'Cópia permanente de cada ficheiro oficial usado, guardada com o nome "original/<dia da descarga>/<início do SHA-256>-<nome do ficheiro oficial>" num arquivo que não permite alterar nem apagar ficheiros. ' +
     'As datas de cada descarga estão nos recibos (fontes) de cada ficheiro de dados, guardados no histórico do repositório.',
   files: archived
 }, null, 2));
