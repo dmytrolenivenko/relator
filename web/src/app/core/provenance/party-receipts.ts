@@ -36,7 +36,7 @@ export function partyCardItems(p: Party): ReceiptItem[] {
     });
   }
   if (p.inParliament) {
-    items.push({ label: 'Lugares no Parlamento', value: String(p.seats.value), src: p.seats.src, verifyUrl: GROUPS_URL });
+    items.push({ label: 'Lugares contados', value: String(p.seats.value), src: p.seats.src, verifyUrl: GROUPS_URL });
   } else {
     items.push({ label: 'Na lista de grupos parlamentares do Parlamento', value: 'Não consta', src: p.seats.src, verifyUrl: GROUPS_URL });
   }

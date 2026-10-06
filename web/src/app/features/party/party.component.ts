@@ -3,6 +3,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ActivityService } from '../../core/activity.service';
+import { pageTitle } from '../../core/page-title';
 import { TermComponent } from '../../core/glossary/term.component';
 import { Initiative } from '../../core/models/activity.models';
 import { Deputy } from '../../core/models/party.models';
@@ -32,6 +33,7 @@ export class PartyComponent {
   private readonly file = toSignal(inject(PartiesService).file$);
 
   readonly legislature = computed(() => this.file()?.legislature ?? '');
+  private readonly title = pageTitle(() => this.loaded() ? this.party()?.name.value ?? 'Partido não encontrado' : null);
   readonly loaded = computed(() => this.file() !== undefined);
   readonly party = computed(() => this.file()?.parties.find(p => p.slug === this.slug()));
 
@@ -66,7 +68,7 @@ export class PartyComponent {
     return named.length && named[0].count !== named[1]?.count ? named[0] : null;
   });
 
-  /** Groups sharing the highest and the lowest agreement percentage. */
+  /** Parties sharing the highest and the lowest agreement percentage. */
   readonly closest = computed(() => {
     const allies = (this.activity()?.allies ?? []).filter(a => a.all.percentage !== null);
     if (allies.length < 2) return null;
@@ -147,6 +149,8 @@ export class PartyComponent {
   }
 
   readonly noThemeLabel = NO_THEME_LABEL;
+  /** Same words on the page and in the receipt. */
+  readonly noLeader = 'Nenhum registado';
   readonly profileItems = profileItems;
   readonly summaryItems = summaryItems;
   readonly closestItems = closestItems;

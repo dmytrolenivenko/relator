@@ -1,11 +1,12 @@
 import { registerLocaleData } from '@angular/common';
-import localePt from '@angular/common/locales/pt';
+import localePtPT from '@angular/common/locales/pt-PT';
 import { ApplicationConfig, LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 
-registerLocaleData(localePt, 'pt');
+// The pipes in the templates say 'pt': give that id the European Portuguese formats (pt alone is Brazil's).
+registerLocaleData(localePtPT, 'pt');
 
 export const appConfig: ApplicationConfig = {
   providers: [

@@ -15,6 +15,15 @@ on:
   schedule:
     - cron: '0 5 * * *'
   workflow_dispatch:
+    inputs:
+      accept_data_drop:
+        description: "Publish even if published data changes suddenly (a vote vanishes, a deputy's activity collapses, a party's seats or the register change): only after checking parlamento.pt and the TC site"
+        type: boolean
+        default: false
+      skip_data:
+        description: "Deploy the site code with the data already committed: no download, no archive, no history (e.g. while an official file is wrong)"
+        type: boolean
+        default: false
   # release = the live site: a merge master → release goes live. The job's own data commit does not
   # trigger this (pushes made with GITHUB_TOKEN never start workflows), so there is no loop.
   push:
@@ -32,11 +41,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      # Always the live branch: a scheduled run starts on the default branch (master), but the data
-      # it commits and the site it deploys belong to release.
+      # Always the live branch, whatever started the run. No token left in .git/config: npm runs
+      # third-party install scripts later; only the commit step gets the token, for its push.
       - uses: actions/checkout@v4
         with:
           ref: release
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -46,14 +56,17 @@ jobs:
 
       - name: Data (run + archive)
         id: data
+        if: ${{ !inputs.skip_data }}
         run: npm run data
         env:
+          VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
           VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
           VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
 
       # A day the data changed: a copy of the ready data in R2 (history/<date>/), for statistics over
       # the years. Runs every day anyway, to rewrite the list of saved days (history.json).
       - name: History
+        if: ${{ !inputs.skip_data }}
         run: npm run history
         env:
           VP_DATA_CHANGED: ${{ steps.data.outputs.changed }}
@@ -72,8 +85,10 @@ jobs:
             echo 'No data change.'
           else
             git commit -m "data: refresh $(date -u +%Y-%m-%d)"
-            git push
+            git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:release
           fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Build
         run: |
@@ -81,10 +96,13 @@ jobs:
           npm --prefix web run build
 
       - name: Deploy
-        run: npx --yes wrangler deploy
+        # Pinned: the token below must not run whatever wrangler npm has today.
+        run: npx --yes wrangler@4.147.0 deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       - name: Ping Healthchecks
-        run: curl -fsS -m 10 --retry 3 "${{ secrets.HC_PING_URL }}"
+        run: curl -fsS -m 10 --retry 3 "$HC_PING_URL"
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}

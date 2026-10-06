@@ -11,6 +11,9 @@ export const NO_THEME = 'Nenhuma comissão marcada como competente';
 /** "2026-06-19" → "19-06-2026" */
 export const ptDate = (iso: string | null): string => iso ? iso.split('-').reverse().join('-') : '—';
 
+/** "Anúncio (2026-09-30)" → "Anúncio (30-09-2026)": the same date format as the rest of the site. */
+export const ptDateIn = (text: string): string => text.replace(/\((\d{4})-(\d{2})-(\d{2})\)$/, '($3-$2-$1)');
+
 export function authorsText(v: Vote): string {
   return v.authors.names.length ? v.authors.names.join(', ') : 'A fonte não indica';
 }

@@ -22,7 +22,7 @@ import { POSITION_LABEL, ptDate, voteItems } from '../votes/vote-receipts';
       } @else if (v.vote.positions) {
         <span class="parties">
           @for (p of parties(); track p) {
-            <span class="p" [class.me]="p === highlight()" [title]="p + ': ' + label(v, p)" [attr.aria-label]="p + ': ' + label(v, p)"><i [class]="'pos ' + (v.vote.positions[p] ?? 'none')"></i>{{ p }}</span>
+            <span class="p" [class.me]="p === highlight()" [title]="p + ': ' + label(v, p)"><i [class]="'pos ' + (v.vote.positions[p] ?? 'none')"></i>{{ p }}<span class="sr-only">: {{ label(v, p) }}</span></span>
           }
         </span>
       }

@@ -18,11 +18,15 @@
         <p class="hint">O tema é a <vp-term t="Comissões Parlamentares Permanentes">comissão parlamentar</vp-term> competente indicada pelo Parlamento.
           <vp-src [src]="f.themesSrc" label="Lista de temas (comissões permanentes)" [value]="f.themes.length + ' comissões'" /></p>
         <div class="chips">
-          <button type="button" [class.on]="!themes().size" (click)="allThemes()">Todos</button>
+          <button type="button" [class.on]="!themes().size" [attr.aria-pressed]="!themes().size" (click)="allThemes()">Todos</button>
           @for (t of f.themes; track t.id) {
-            <button type="button" [class.on]="themes().has(t.id)" (click)="toggleTheme(t.id)">{{ t.name }}</button>
+            @if (themeCounts().get(t.id) || themes().has(t.id)) {
+              <button type="button" [class.on]="themes().has(t.id)" [attr.aria-pressed]="themes().has(t.id)" (click)="toggleTheme(t.id)">{{ t.name }}</button>
+            }
           }
-          <button type="button" [class.on]="themes().has(noTheme)" (click)="toggleTheme(noTheme)">{{ noThemeLabel }}</button>
+          @if (themeCounts().get(noTheme) || themes().has(noTheme)) {
+            <button type="button" [class.on]="themes().has(noTheme)" [attr.aria-pressed]="themes().has(noTheme)" (click)="toggleTheme(noTheme)">{{ noThemeLabel }}</button>
+          }
         </div>
       </section>
 
@@ -60,10 +64,14 @@
       </section>
 
       <div class="go">
-        <p class="count">
-          <strong>{{ pool().length }}</strong> {{ pool().length === 1 ? 'votação' : 'votações' }} com estas escolhas. As perguntas são escolhidas a intervalos iguais ao longo do período, sem sorteio
-          <vp-src [items]="poolItems()" title="Votações para o jogo" />
-        </p>
+        @if (periodInverted()) {
+          <p class="count" role="status">A data «De» é posterior à data «Até».</p>
+        } @else {
+          <p class="count">
+            <strong>{{ pool().length }}</strong> {{ pool().length === 1 ? 'votação' : 'votações' }} com estas escolhas. As perguntas são escolhidas a intervalos iguais ao longo do período, sem sorteio.
+            <vp-src [items]="poolItems()" title="Votações para o Vota tu" />
+          </p>
+        }
         <button type="button" class="vote" [disabled]="!pool().length" (click)="start()">Votar</button>
       </div>
     }
@@ -80,7 +88,7 @@
           <div class="meta">
             <span class="kind">{{ v.type.value }}</span>
             <span>{{ v.theme.name ?? noThemeLabel }}</span>
-            <span>Votado a {{ date(v.dates.generalidade) }}</span>
+            <span>Votação na generalidade a {{ date(v.dates.generalidade) }}</span>
             @if (currentAnswer()) {
               <vp-src class="chip" [items]="items(v)" [title]="v.type.value + ' ' + v.number" />
             } @else {
@@ -149,8 +157,10 @@
         <p class="verdict">
           @if (r.leaders.length === 1) {
             Mais perto das tuas respostas: <strong>{{ r.leaders[0] }}</strong>
+          } @else if (r.leaders.length > 1) {
+            Empate entre <strong>{{ r.leaders.join(', ') }}</strong>: a mesma percentagem.
           } @else {
-            Empate entre <strong>{{ r.leaders.join(', ') }}</strong>: nenhum partido está mais perto do que os outros.
+            Nenhuma pergunta respondida conta: nenhum partido tem uma posição única na linha oficial.
           }
         </p>
 
@@ -197,7 +207,7 @@
               <ul class="parties compact">
                 @for (party of f.parties; track party) {
                   <li [title]="party + ': ' + positionText(p.vote, party) + (p.answer !== 'skip' ? ' (' + pointsFor(p.vote, p.answer, party) + ')' : '')">
-                    <i [class]="'pos ' + (positionOf(p.vote, party) ?? 'none')"></i>{{ party }}
+                    <i [class]="'pos ' + (positionOf(p.vote, party) ?? 'none')"></i>{{ party }}<span class="sr-only">: {{ positionText(p.vote, party) }}</span>
                     @if (p.answer !== 'skip') { <em>{{ pointsFor(p.vote, p.answer, party) }}</em> }
                   </li>
                 }
@@ -207,10 +217,10 @@
         </ol>
       </section>
 
-      <button type="button" class="next" (click)="again()">Jogar outra vez</button>
+      <button type="button" class="next" (click)="again()">Votar outra vez</button>
       }
     }
   }
 } @else {
-  <p class="empty">A carregar…</p>
+  <p class="empty" data-loading>A carregar…</p>
 }

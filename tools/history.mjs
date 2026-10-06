@@ -44,7 +44,10 @@ async function s3(method, url, body, extraHeaders = {}) {
   return fetch(url, { method, headers, body });
 }
 
-/** Create-only upload, then read back: the object must hold exactly these bytes. */
+/**
+ * Create-only upload, then read back: the object must hold exactly these bytes.
+ * Returns false when a run that stopped halfway earlier today left other bytes under this name.
+ */
 async function putChecked(key, buf) {
   const put = await s3('PUT', objectUrl(key), buf, {
     'if-none-match': '*',
@@ -55,10 +58,9 @@ async function putChecked(key, buf) {
   // 412 = already there, left by a run that stopped halfway earlier today. Fine only if it is the same file.
   const back = await s3('GET', objectUrl(key));
   if (!back.ok) throw new Error(`Reading back ${key} failed: HTTP ${back.status}`);
-  if (sha256(Buffer.from(await back.arrayBuffer())) === sha256(buf)) return;
-  throw new Error(put.status === 412
-    ? `${key} already holds other data (a run earlier today stopped halfway) and the lock forbids replacing it. This day stays out of the history; tomorrow is not affected.`
-    : `${key} does not match its fingerprint when read back. Investigate.`);
+  if (sha256(Buffer.from(await back.arrayBuffer())) === sha256(buf)) return true;
+  if (put.status === 412) return false;
+  throw new Error(`${key} does not match its fingerprint when read back. Investigate.`);
 }
 
 /* ------------------------------------------------------------------ *
@@ -85,13 +87,21 @@ if (process.env.VP_DATA_CHANGED === 'false') {
     console.log(`${PREFIX}${date} já existe: fica a primeira versão do dia.`);
   } else {
     const manifest = {};
+    let complete = true;
     for (const rel of files) {
       const buf = fs.readFileSync(path.join(OUT_DIR, rel));
-      await putChecked(`${PREFIX}${date}/${rel}`, buf);
+      if (!await putChecked(`${PREFIX}${date}/${rel}`, buf)) { complete = false; break; }
       manifest[rel] = { sha256: sha256(buf), bytes: buf.length };
     }
-    await putChecked(manifestKey, Buffer.from(JSON.stringify({ date, savedAt: new Date().toISOString(), files: manifest }, null, 2)));
-    console.log(`${PREFIX}${date}: ${files.length} ficheiros guardados e verificados.`);
+    // A half-written day can't be finished (the lock forbids replacing it): it stays out of the
+    // history, without a manifest, and the site still deploys. Tomorrow is not affected.
+    if (!complete) {
+      console.warn(`::warning::AVISO: ${PREFIX}${date} ficou a meio numa execução anterior e não pode ser completado. Este dia fica fora do histórico.`);
+    } else if (!await putChecked(manifestKey, Buffer.from(JSON.stringify({ date, savedAt: new Date().toISOString(), files: manifest }, null, 2)))) {
+      console.warn(`::warning::AVISO: ${manifestKey} já existe com outro conteúdo. Fica o primeiro.`);
+    } else {
+      console.log(`${PREFIX}${date}: ${files.length} ficheiros guardados e verificados.`);
+    }
   }
 }
 
@@ -110,16 +120,18 @@ do {
     const day = key.match(/^history\/(\d{4}-\d{2}-\d{2})\.json$/);
     if (day) dates.push(day[1]);
   }
-  token = /<IsTruncated>true<\/IsTruncated>/.test(xml) ? xml.match(/<NextContinuationToken>([^<]+)</)?.[1] : null;
+  const truncated = /<IsTruncated>true<\/IsTruncated>/.test(xml);
+  token = truncated ? xml.match(/<NextContinuationToken>([^<]+)</)?.[1] : null;
+  if (truncated && !token) throw new Error(`Listing ${PREFIX} was cut short without a continuation token.`);
 } while (token);
 dates.sort();
 
 fs.writeFileSync(path.join(OUT_DIR, INDEX), JSON.stringify({
   generatedAt: new Date().toISOString(),
   publicUrl,
-  rule: 'Cada data é um dia em que os dados publicados mudaram. Os ficheiros desse dia estão em <publicUrl>/history/<data>/<ficheiro> ' +
+  rule: 'Cada data é um dia em que os dados publicados mudaram. Os ficheiros da primeira versão completa desse dia estão em <publicUrl>/history/<data>/<ficheiro> ' +
     '(ex.: parties.json, votes.json, deputados/<id>.json) e a lista de ficheiros com a impressão digital (SHA-256) de cada um em <publicUrl>/history/<data>.json. ' +
-    'Guardados num arquivo que não permite alterar nem apagar ficheiros.',
+    'Guardados num arquivo com uma regra que impede alterar ou apagar ficheiros.',
   dates
 }, null, 2));
 

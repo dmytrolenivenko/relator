@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { SourceRef } from '../../core/models/party.models';
+import { Party, SourceRef } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
 import {
   BIO_URL, DEPUTIES_LIST_URL, GROUPS_URL, REGISTER_URL, partyCardItems
@@ -36,11 +36,11 @@ export class PartiesComponent {
   }));
   readonly groupsSrc = computed<SourceRef>(() => ({
     source: sourceKey(this.sources(), 'ar-base'), field: 'GruposParlamentares[]',
-    rule: 'Número de siglas na lista GruposParlamentares[] do ficheiro Informação Base da legislatura actual.'
+    rule: 'Número de siglas na lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual.'
   }));
   readonly totalSeatsSrc = computed<SourceRef>(() => ({
     source: sourceKey(this.sources(), 'ar-base'), field: 'Deputados[]',
-    rule: 'Soma dos deputados com situação actual "Efetivo…" (DepSituacao em vigor na data de geração) de todos os partidos.'
+    rule: 'Soma dos deputados com situação atual "Efetivo…" (DepSituacao em vigor na data de geração) de todos os partidos.'
   }));
 
   /** "Os outros 14" = registered − in parliament. Both halves have their own source. */
@@ -61,7 +61,7 @@ export class PartiesComponent {
   /** The legend repeats each party's seats; one receipt lists them all. */
   readonly legendItems = computed<ReceiptItem[]>(() =>
     this.inParliament().map(p => ({
-      label: `Lugares do ${p.code}`, value: String(p.seats.value), src: p.seats.src, verifyUrl: GROUPS_URL
+      label: `Lugares contados de ${p.code}`, value: String(p.seats.value), src: p.seats.src, verifyUrl: GROUPS_URL
     }))
   );
 
@@ -80,6 +80,16 @@ export class PartiesComponent {
   readonly deputiesListUrl = DEPUTIES_LIST_URL;
   readonly groupsUrl = GROUPS_URL;
   readonly registerUrl = REGISTER_URL;
+
+  /** In the parliamentary list, 0 counted, and the file gives no current situation for its deputies (N1). */
+  notIndicated(p: Party): boolean {
+    return p.seats.value === 0 && !!this.file()?.noCurrentStatus?.deputies?.some(x => x.party === p.code);
+  }
+
+  seatsText(p: Party): string {
+    return this.notIndicated(p) ? 'situação atual dos deputados não indicada no ficheiro'
+      : p.seats.value + (p.seats.value === 1 ? ' lugar' : ' lugares');
+  }
 
   share(seats: number): number {
     const total = this.file()?.totalSeats ?? 0;

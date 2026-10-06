@@ -12,7 +12,7 @@ export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.
 // swaps it in only when every script passed, so the site never shows a half-written run.
 export const LIVE_DIR = path.join(ROOT, 'web', 'public', 'data');
 export const OUT_DIR = process.env.VP_OUT_DIR ? path.resolve(process.env.VP_OUT_DIR) : LIVE_DIR;
-// Raw copies are published with the site (so anyone can re-check them) but not committed.
+// Raw copies: not committed and left out of the site build; tools/archive.mjs publishes them in R2.
 // Named by fingerprint, so a new copy never replaces one in use: they go straight to the live folder.
 export const RAW_DIR = path.join(LIVE_DIR, 'raw');
 
@@ -60,6 +60,8 @@ export async function download(url) {
         fs.mkdirSync(CACHE_DIR, { recursive: true });
         fs.writeFileSync(cached, buf);
       }
+      // The server's content type, for callers that check it; unknown (undefined) when read from the cache.
+      buf.contentType = res.headers.get('content-type');
       return buf;
     } catch (err) {
       if (attempt >= 3) throw err;
@@ -82,8 +84,20 @@ export function keepRaw(fileName, buf, meta) {
   fs.writeFileSync(path.join(RAW_DIR, copyName), buf);
   return {
     ...meta, fileName, copy: `data/raw/${copyName}`,
-    bytes: buf.length, sha256: hash, fetchedAt: new Date().toISOString()
+    bytes: buf.length, sha256: hash, fetchedAt: fetchedAtOf(hash)
   };
+}
+
+// Same bytes, same time: within one run every script that keeps a file gives it the time of the
+// first one, so two data files never show two download times for one file.
+function fetchedAtOf(hash) {
+  if (!CACHE_DIR) return new Date().toISOString();
+  const stamp = path.join(CACHE_DIR, `fetched-${hash}.txt`);
+  if (fs.existsSync(stamp)) return fs.readFileSync(stamp, 'utf8');
+  const now = new Date().toISOString();
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+  fs.writeFileSync(stamp, now);
+  return now;
 }
 
 // Numeric entities first (&#58; is ":"), then the named ones the official pages use.
@@ -102,6 +116,18 @@ export function assertDecoded(text, where) {
   const left = text.match(/&(#x?[0-9a-f]+|[a-z]+);/i);
   if (left) throw new Error(`Undecoded HTML entity "${left[0]}" in ${where} — extend decode() in lib/official.mjs.`);
   return text;
+}
+
+/**
+ * The stops for a file that reads fine but looks wrong against the published data (votes.mjs,
+ * parties.mjs, deputies-activity.mjs). VP_ACCEPT_DATA_DROP=1 (workflow input accept_data_drop, set only
+ * after checking the official site) lets the run go on; each accepted item is then printed as a GitHub
+ * warning annotation, so the overridden run leaves a visible trace.
+ */
+export const ACCEPT_DATA_DROP = process.env.VP_ACCEPT_DATA_DROP === '1';
+export function warnAccepted(what, items) {
+  const esc = s => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  for (const x of items) console.log(`::warning::VP_ACCEPT_DATA_DROP=1 accepted ${esc(what)}: ${esc(x)}`);
 }
 
 export const parseJson = buf => JSON.parse(buf.toString('utf8').replace(/^﻿/, ''));

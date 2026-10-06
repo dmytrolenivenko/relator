@@ -5,7 +5,7 @@
     <div class="title">
       <span class="code">
         @if (party(); as p) { <a [routerLink]="['/partido', p.slug]">{{ p.name.value }}</a> } @else { {{ d.party.value }} }
-        <vp-src [src]="d.party.src" [label]="'Grupo parlamentar de ' + d.name.value" [value]="d.party.value" [verifyUrl]="bioUrl()" />
+        <vp-src [src]="d.party.src" [label]="'Partido de ' + d.name.value" [value]="d.party.value" [verifyUrl]="bioUrl()" />
       </span>
       <h1>{{ d.name.value }} <vp-src [src]="d.name.src" label="Nome parlamentar" [value]="d.name.value" [verifyUrl]="bioUrl()" /></h1>
       <p class="official"><a [href]="bioUrl()" target="_blank" rel="noopener">Biografia na página oficial do Parlamento ↗</a></p>
@@ -30,7 +30,7 @@
       <div>
         <dt>Data de nascimento</dt>
         <dd>
-          @if (b.birthDate; as f) { {{ f.value }} <vp-src [src]="f.src" label="Data de nascimento" [value]="f.value" [verifyUrl]="bioUrl()" /> }
+          @if (b.birthDate; as f) { {{ date(f.value) }} <vp-src [src]="f.src" label="Data de nascimento" [value]="date(f.value)" [verifyUrl]="bioUrl()" /> }
           @else { <span class="none">A fonte não indica</span> }
         </dd>
       </div>
@@ -59,10 +59,10 @@
       @if (tiles().length) {
         <p class="answer">
           Na <vp-term t="Legislatura">legislatura</vp-term> {{ a.legislature }}:
-          <b>{{ tileCount('initiatives') }}</b> {{ tileCount('initiatives') === 1 ? 'iniciativa assinada' : 'iniciativas assinadas' }},
+          <b>{{ tileCount('initiatives') }}</b> {{ tileCount('initiatives') === 1 ? 'iniciativa' : 'iniciativas' }} com autoria registada,
           <b>{{ tileCount('speeches') }}</b> {{ tileCount('speeches') === 1 ? 'intervenção' : 'intervenções' }} em <vp-term t="Plenário da Assembleia da República">plenário</vp-term>,
           <b>{{ tileCount('questions') }}</b>&ngsp;<vp-term t="Perguntas">perguntas</vp-term> e <vp-term t="Requerimentos ao Governo">requerimentos</vp-term>@if (tileDetail('questions'); as qd) { ({{ qd }})},
-          <b>{{ tileCount('dissent') }}</b> {{ tileCount('dissent') === 1 ? 'votação' : 'votações' }} em que votou de forma diferente do seu <vp-term t="Grupo Parlamentar">grupo</vp-term>.
+          <b>{{ tileCount('dissent') }}</b> {{ tileCount('dissent') === 1 ? 'votação' : 'votações' }} em que o nome aparece na linha oficial da votação.
           <vp-src [items]="tileItems()" [title]="'Atividade de ' + a.name" />
         </p>
 
@@ -81,18 +81,18 @@
         @if (openTile(); as t) {
           <div class="card">
             <div class="card-head"><h3>{{ t.label }}</h3></div>
-            <vp-activity-list [rows]="openRows()" [title]="t.label + ' · ' + a.name" [src]="t.src" [one]="t.one" [many]="t.many"
+            <vp-activity-list [rows]="openRows()" [title]="t.label + ' · ' + a.name" [src]="t.src" [one]="t.one" [many]="t.many" [order]="t.order"
                               [parties]="voteParties()" [highlight]="deputy()?.party?.value" />
           </div>
         } @else {
           <p class="hint">Clica num número para ver a lista.</p>
         }
       } @else {
-        <p class="note">A carregar…</p>
+        <p class="note" data-loading>A carregar…</p>
       }
     </section>
   } @else if (activity() === null) {
-    <p class="note">O ficheiro Atividade dos Deputados não tem entrada para este deputado.</p>
+    <p class="note">O ficheiro Atividade dos Deputados não tem entrada com este número (DepCadId).</p>
   }
 
   @if (d.bio; as b) {
@@ -137,7 +137,7 @@
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Legislatura</th><th>Círculo</th><th>Grupo parlamentar</th><th>Partido</th><th>Nota</th></tr></thead>
+            <thead><tr><th>Legislatura</th><th>Círculo</th><th>Sigla GP</th><th>Partido</th><th>Nota</th></tr></thead>
             <tbody>
               @for (l of f.value; track $index) {
                 <tr><td>{{ l.legislature }}</td><td>{{ l.district ?? '' }}</td><td>{{ l.group ?? '' }}</td><td>{{ l.party ?? '' }}</td><td>{{ l.note ?? '' }}</td></tr>
@@ -152,10 +152,11 @@
       <p class="note">A fonte não indica: {{ notGiven().join(', ') }}.</p>
     }
   } @else {
-    <p class="note">O Registo Biográfico não tem entrada para este deputado. <a [href]="bioUrl()" target="_blank" rel="noopener">Ver a página oficial ↗</a></p>
+    <p class="note">O Registo Biográfico não tem entrada com este número (DepCadId). <a [href]="bioUrl()" target="_blank" rel="noopener">Ver a página oficial ↗</a></p>
   }
 } @else if (loaded()) {
-  <p class="note">Deputado não encontrado entre os deputados em funções. <a routerLink="/deputados">Ver todos</a></p>
+  <h1>Deputado não encontrado</h1>
+  <p class="note">Não está entre os deputados com situação atual "Efetivo…". <a routerLink="/deputados">Ver todos</a></p>
 } @else {
-  <p class="note">A carregar…</p>
+  <p class="note" data-loading>A carregar…</p>
 }

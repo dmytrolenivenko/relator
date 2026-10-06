@@ -15,8 +15,8 @@ import { Source } from '../models/party.models';
   template: `
     @if (oldest(); as t) {
       <a class="checked" routerLink="/dados" fragment="fontes"
-         title="Última verificação dos ficheiros oficiais desta página (o mais antigo, se forem vários). Ver todas as fontes.">
-        Verificado na fonte a {{ t | date:'d MMM y, HH:mm':'':'pt' }}
+         title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.">
+        Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}
       </a>
     }
   `,

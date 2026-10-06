@@ -4,6 +4,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { EMPTY, catchError, of, switchMap } from 'rxjs';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { LoadErrorService } from '../../core/load-error.service';
+import { pageTitle } from '../../core/page-title';
+import { ptDate } from '../votes/vote-receipts';
 import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { ActivityListComponent } from './activity-list.component';
@@ -52,8 +54,10 @@ export class DeputyComponent {
   readonly loaded = computed(() => this.file() !== undefined);
   readonly legislature = computed(() => this.file()?.legislature ?? '');
   readonly deputy = computed(() => this.file()?.deputies.find(d => d.id === this.id()));
+  private readonly title = pageTitle(() => this.loaded() ? this.deputy()?.name.value ?? 'Deputado não encontrado' : null);
   readonly party = computed(() => { const d = this.deputy(); return d ? this.parties()?.parties.find(p => p.code === d.party.value) : undefined; });
   readonly bioUrl = computed(() => BIO_URL + this.id());
+  readonly date = ptDate;
 
   private readonly activityService = inject(DeputyActivityService);
   private readonly loadError = inject(LoadErrorService);

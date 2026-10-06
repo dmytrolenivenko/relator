@@ -31,9 +31,12 @@ function committees(list, legislature) {
       name: clean(c.orgDes),
       sigla: clean(c.orgSigla),
       membership: clean(c.timDes),
-      roles: (c.cargoDes || []).map(r => clean(r.tiaDes)).filter(Boolean)
+      roles: (c.cargoDes || []).map(r => clean(r.tiaDes)).filter(r => r && !NO_LEGEND_ROLES.has(r))
     }));
 }
+
+// Codes the file uses as a role with no legend of its own (rule 9: not shown until the source gives one).
+const NO_LEGEND_ROLES = new Set(['CGP', 'Vice-CGP']);
 
 function biography(b, legislature) {
   const roles = ordered(b.CadCargosFuncoes, 'FunOrdem', 'FunId');
@@ -41,7 +44,7 @@ function biography(b, legislature) {
   const organs = (key, field) => {
     const list = committees(act[key], legislature);
     return list.length ? fact(list, 'ar-bio', `CadActividadeOrgaos.${key}[]`,
-      `Órgãos da legislatura ${legislature} (legDes = "${legislature}"). Nome (${field}), tipo de membro (timDes) e cargo (cargoDes[].tiaDes) copiados sem alterações.`) : null;
+      `Órgãos da legislatura ${legislature} (legDes = "${legislature}"). Nome (${field}), tipo de membro (timDes) e cargo (cargoDes[].tiaDes) copiados sem alterações (só espaços no início e no fim retirados); os cargos com código sem legenda no ficheiro (CGP, Vice-CGP) não são mostrados.`) : null;
   };
 
   return {
@@ -66,7 +69,7 @@ function biography(b, legislature) {
           legislature: clean(l.LegDes), district: clean(l.CeDes),
           group: clean(l.GpSigla), party: clean(l.ParSigla), note: clean(l.IndDes)
         })), 'ar-bio', 'CadDeputadoLegis[]',
-        'Uma linha por entrada do ficheiro, pela ordem do ficheiro: legislatura (LegDes), círculo (CeDes), grupo parlamentar (GpSigla), partido (ParSigla) e nota (IndDes), sem alterações.')
+        'Uma linha por entrada do ficheiro, pela ordem do ficheiro: legislatura (LegDes), círculo (CeDes), sigla GP (GpSigla), partido (ParSigla) e nota (IndDes), sem alterações (só espaços no fim de cada linha retirados).')
       : null
   };
 }
@@ -83,9 +86,9 @@ export function buildDeputies({ deputies, bios, legislature }) {
     return {
       id: d.id,
       name: fact(d.name, 'ar-base', 'Deputados[].DepNomeParlamentar'),
-      party: fact(d.party, 'ar-base', 'Deputados[].DepGP[].gpSigla', 'Último grupo parlamentar da lista DepGP do deputado.'),
+      party: fact(d.party, 'ar-base', 'Deputados[].DepGP[].gpSigla', 'Última sigla da lista DepGP do deputado.'),
       district: fact(d.district, 'ar-base', 'Deputados[].DepCPDes'),
-      status: fact(d.status, 'ar-base', 'Deputados[].DepSituacao[].sioDes', 'Situação em vigor na data de geração (a actual).'),
+      status: fact(d.status, 'ar-base', 'Deputados[].DepSituacao[].sioDes', 'Situação em vigor na data de geração (a atual).'),
       bio: b ? biography(b, legislature) : null
     };
   });
