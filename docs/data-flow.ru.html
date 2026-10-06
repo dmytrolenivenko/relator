@@ -132,33 +132,35 @@ ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
     <span><i class="sw" style="border-color:var(--out)"></i>Сгенерированный файл</span>
     <span><i class="sw" style="border-color:var(--svc)"></i>Angular-сервис</span>
     <span><i class="sw" style="border-color:var(--ui)"></i>Экран / UI-компонент</span>
-    <span><i class="sw" style="border-color:var(--out);border-style:dashed"></i>Устаревшее, на удаление</span>
+    <span><i class="sw" style="border-color:var(--muted)"></i>Workflow, деплой, хранилище</span>
   </div>
 
   <figure>
     <div class="canvas" id="canvas"></div>
-    <figcaption>Всё слева от пунктирной линии выполняется в ежедневной задаче (<code>.github/workflows/deploy-prod.yml</code>, 05:00 UTC) или вручную (<code>npm run data</code>). Всё справа — статический Angular-сайт: он загружает JSON-файлы и сам никогда не обращается к parlamento.pt. Нижняя полоса — то, что происходит вокруг скриптов: замена данных «всё или ничего», архив исходных файлов в R2 и история готовых данных по датам. Подписи стрелок появляются на том потоке, который вы прослеживаете.</figcaption>
+    <figcaption>Всё слева от пунктирной линии выполняется в ежедневной задаче PROD (<code>.github/workflows/deploy-prod.yml</code>, 05:00 UTC) или вручную (<code>npm run data</code>). Всё справа — статический Angular-сайт на Cloudflare Workers: он загружает JSON-файлы и сам никогда не обращается к parlamento.pt. Нижняя полоса — то, что происходит вокруг скриптов: два workflow деплоя, замена данных «всё или ничего», архив официальных файлов в R2 и история готовых данных по датам. Размеры и числа в блоках — по данным, закоммиченным 2 октября 2026. Подписи стрелок появляются на том потоке, который вы прослеживаете.</figcaption>
   </figure>
 
   <div class="sections">
     <section class="card wide">
       <div class="kicker">Официальные источники</div>
       <h2>Откуда берутся файлы</h2>
-      <p>Все входные данные публичные. Четыре набора данных parlamento.pt доступны со своих страниц наборов. Скрипты открывают такую страницу, заходят в папку самой новой легислатуры и скачивают файл по подписанной ссылке <code>app.parlamento.pt/webutils/docs/doc.txt?path=…</code>. Две HTML-страницы скачиваются напрямую. Точная ссылка скачивания и SHA-256 каждого файла есть в его «квитанции» на странице сайта <code>/dados</code>.</p>
+      <p>Все входные данные публичные: восемь официальных файлов. Шесть наборов данных parlamento.pt доступны со своих страниц наборов. Скрипты открывают такую страницу, заходят в папку самой новой легислатуры и скачивают файл по подписанной ссылке <code>app.parlamento.pt/webutils/docs/doc.txt?path=…</code>. Две HTML-страницы скачиваются напрямую, а символы партий — по ссылкам со страницы реестра. Точная ссылка скачивания и SHA-256 каждого файла есть в его «квитанции» на странице сайта <code>/dados</code>.</p>
       <div class="tbl">
         <table>
           <thead><tr><th>Файл</th><th>Кто публикует</th><th>Где найти</th><th>Кто читает</th></tr></thead>
           <tbody>
             <tr><td><code>InformacaoBaseXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx" target="_blank" rel="noopener">DAInformacaoBase.aspx ↗</a></td><td><code>parties.mjs</code>, <code>votes.mjs</code></td></tr>
             <tr><td><code>OrgaoComposicaoXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx" target="_blank" rel="noopener">DAComposicaoOrgaos.aspx ↗</a></td><td><code>parties.mjs</code>, <code>votes.mjs</code></td></tr>
-            <tr><td><code>IniciativasXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx" target="_blank" rel="noopener">DAIniciativas.aspx ↗</a></td><td><code>votes.mjs</code></td></tr>
+            <tr><td><code>IniciativasXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx" target="_blank" rel="noopener">DAIniciativas.aspx ↗</a></td><td><code>votes.mjs</code> → <code>lib/activity.mjs</code>; его «квитанцию» повторно использует <code>deputies-activity.mjs</code></td></tr>
             <tr><td><code>RegistoBiograficoXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DARegistoBiografico.aspx" target="_blank" rel="noopener">DARegistoBiografico.aspx ↗</a></td><td><code>parties.mjs</code> → <code>lib/deputies.mjs</code></td></tr>
+            <tr><td><code>AtividadeDeputadoXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAAtividadeDeputado.aspx" target="_blank" rel="noopener">DAAtividadeDeputado.aspx ↗</a></td><td><code>deputies-activity.mjs</code></td></tr>
+            <tr><td><code>RequerimentosXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAPerguntasRequerimentos.aspx" target="_blank" rel="noopener">DAPerguntasRequerimentos.aspx ↗</a></td><td><code>deputies-activity.mjs</code></td></tr>
             <tr><td><code>partidos.html</code> + логотипы</td><td>Tribunal Constitucional (Конституционный суд)</td><td><a href="https://www.tribunalconstitucional.pt/tc/partidos.html" target="_blank" rel="noopener">tribunalconstitucional.pt/tc/partidos.html ↗</a></td><td><code>parties.mjs</code></td></tr>
             <tr><td><code>Glossario.aspx</code></td><td>Assembleia da República</td><td><a href="https://www.parlamento.pt/Paginas/Glossario.aspx" target="_blank" rel="noopener">parlamento.pt/Paginas/Glossario.aspx ↗</a></td><td><code>glossary.mjs</code></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="hint" style="margin-top:10px">Все открытые наборы данных: <a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">parlamento.pt · Dados Abertos ↗</a>. Лицензия: свободное повторное использование с указанием Assembleia da República.</p>
+      <p class="hint" style="margin-top:10px">Все открытые наборы данных: <a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">parlamento.pt · Dados Abertos ↗</a>. Лицензия: свободное повторное использование с указанием Assembleia da República. На двух HTML-страницах лицензия не указана, и «квитанция» так и пишет.</p>
     </section>
 
     <section class="card wide">
@@ -167,14 +169,14 @@ ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
       <div class="two">
         <div>
           <p>У каждого голосования в <code>IniciativasXVII_json.txt</code> есть поле <code>detalhe</code>: HTML со списком, кто как голосовал. <code>votes.mjs</code> превращает его в одну позицию на каждую фракцию. Так выглядит реальная строка из файла (имена депутатов заменены заглушками):</p>
-<pre>A Favor: <I>5-PSD</I>, <I>L</I>, <I>PCP</I>, <I>BE</I>,
-  <I>PAN</I>, <I>JPP</I>, <I>Deputado A (PSD)</I>, <I>Deputado B (PS)</I><BR>
-Contra: <I>PSD</I>, <I>IL</I>, <I>CDS-PP</I><BR>
-Abstenção: <I>CH</I>, <I>PS</I></pre>
+<pre>A Favor: &lt;I&gt;5-PSD&lt;/I&gt;, &lt;I&gt;L&lt;/I&gt;, &lt;I&gt;PCP&lt;/I&gt;, &lt;I&gt;BE&lt;/I&gt;,
+  &lt;I&gt;PAN&lt;/I&gt;, &lt;I&gt;JPP&lt;/I&gt;, &lt;I&gt;Deputado A (PSD)&lt;/I&gt;, &lt;I&gt;Deputado B (PS)&lt;/I&gt;&lt;BR&gt;
+Contra: &lt;I&gt;PSD&lt;/I&gt;, &lt;I&gt;IL&lt;/I&gt;, &lt;I&gt;CDS-PP&lt;/I&gt;&lt;BR&gt;
+Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
           <ol class="steps">
-            <li><code>plainLine()</code> превращает <code>&lt;BR&gt;</code> в переносы строк и убирает теги. Этот простой текст также сохраняется в <code>vote.line</code> и показывается в каждой «квитанции».</li>
+            <li><code>plainLine()</code> превращает <code>&lt;BR&gt;</code> в переносы строк, убирает теги и схлопывает повторные пробелы. Этот простой текст также сохраняется в <code>vote.line</code> и показывается в каждой «квитанции».</li>
             <li>Каждая строка делится по двоеточию. Метка — это колонка: <code>A Favor→F</code> (за), <code>Contra→C</code> (против), <code>Abstenção→A</code> (воздержался), <code>Ausência→X</code> (отсутствовал).</li>
-            <li>Каждый токен между запятыми — одно из трёх. <code>Имя (ПАРТИЯ)</code> — депутат, голосовавший не так, как его фракция: идёт в <code>dissent[]</code>. <code>5-PSD</code> — число депутатов: идёт в <code>counts</code>. Просто <code>PSD</code> — сама фракция.</li>
+            <li>Каждый токен между запятыми — одно из трёх. <code>Имя (ПАРТИЯ)</code>, где в скобках фракция из файла, — депутат, названный в строке поимённо: идёт в <code>dissent[]</code>. <code>5-PSD</code> — число депутатов: идёт в <code>counts</code>. Просто <code>PSD</code> — сама фракция.</li>
             <li>Позиция фракции — та единственная колонка, где она стоит без числа. Без числа в двух колонках, или только с числами — <code>M</code> (больше чем в одной колонке). Нет в строке — <code>null</code>.</li>
           </ol>
         </div>
@@ -190,7 +192,8 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
               <tr><td>CDS-PP</td><td>Contra</td><td></td><td class="num"><span class="pos C">C</span></td></tr>
             </tbody>
           </table>
-          <p class="hint" style="margin-top:10px">Также записывается: <code>dissent: [{Deputado A, PSD, F}, {Deputado B, PS, F}]</code> и <code>counts: {PSD: {F: 5}}</code>. Если больше 2% строк содержат токен, который не подходит ни под одну из трёх форм, скрипт останавливается, а не угадывает.</p>
+          <p class="hint" style="margin-top:10px">Также записывается: <code>dissent: [{Deputado A, PSD, F}, {Deputado B, PS, F}]</code> и <code>counts: {PSD: {F: 5}}</code>. Если хотя бы в одной строке есть токен, который не подходит ни под одну из трёх форм, скрипт останавливается и ничего не пишет, а не угадывает.</p>
+          <p class="hint">Голосование с отметкой <code>unanime</code>, в строке которого позиции разные, публикуется как есть, с пометкой <code>conflict</code>, и не входит ни в один подсчёт очков и процентов. Одно и то же голосование, записанное в нескольких инициативах, связывается (<code>alsoRecordedAs</code>) и считается один раз (<code>duplicateOf</code>).</p>
         </div>
       </div>
     </section>
@@ -199,58 +202,96 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
       <div class="kicker">Происхождение данных</div>
       <h2>Как кнопка «fonte» находит свой файл</h2>
       <ol class="steps">
-        <li><code>keepRaw()</code> считает хеш скачанных байтов и сохраняет их как <code>raw/da13f3f1e596-InformacaoBaseXVII_json.txt</code>. Возвращает «квитанцию»: URL, размер, SHA-256, время.</li>
+        <li><code>keepRaw()</code> считает хеш скачанных байтов и сохраняет их без изменений как <code>raw/0b6a5b770f37-InformacaoBaseXVII_json.txt</code>. Возвращает «квитанцию»: URL, размер, SHA-256, время.</li>
         <li>Каждое значение пишется через <code>fact(value, 'ar-base', 'Deputados[]', rule)</code>, что даёт <code>{ value, src: { source, field, rule } }</code>.</li>
-        <li><code>writeOut()</code> переименовывает <code>'ar-base'</code> в <code>'ar-base:da13f3f1e596'</code> по всему файлу. Теперь значение может указывать только на те байты, из которых оно прочитано.</li>
+        <li><code>writeOut()</code> переименовывает <code>'ar-base'</code> в <code>'ar-base:0b6a5b770f37'</code> по всему файлу и останавливается, если значение ссылается на «квитанцию», которой в файле нет. Теперь значение может указывать только на те байты, из которых оно прочитано.</li>
+        <li><code>run.mjs</code>: если публикуемые данные не изменились, «квитанция» возвращается к уже имеющейся копии. <code>copiedAt</code> говорит, когда сделана эта копия, <code>fetchedAt</code> — когда источник проверяли последний раз.</li>
+        <li><code>archive.mjs</code> кладёт каждую новую копию в R2 и пишет <code>archive.json</code>: SHA-256 → постоянный адрес на <code>arquivo.relator.pt</code>.</li>
         <li>В браузере каждый сервис при загрузке вызывает <code>provenance.register(file.sources)</code>.</li>
-        <li>Клик по <code>&lt;vp-src&gt;</code> вызывает <code>provenance.open(receipt)</code>. Единственная панель «квитанции» находит каждый ключ и показывает поле, правило, хеш, официальную ссылку и «A nossa cópia» (наша копия).</li>
+        <li>Клик по <code>&lt;vp-src&gt;</code> вызывает <code>provenance.open(receipt)</code>. Единственная панель «квитанции» находит каждый ключ и показывает поле, правило, хеш, официальную ссылку и, если хеш есть в <code>archive.json</code>, «A nossa cópia» (наша копия).</li>
+        <li>Под заголовком каждой страницы «Verificado na fonte a …» (проверено в источнике) показывает самый ранний <code>fetchedAt</code> из файлов страницы и ведёт на <code>/dados#fontes</code>.</li>
       </ol>
     </section>
 
     <section class="card">
       <div class="kicker">scoring.ts</div>
       <h2>Как «Vota tu» считает ваш результат</h2>
-      <p>Ваш ответ превращается в позицию: Concordo (согласен) = F, Neutro (нейтрально) = A, Discordo (не согласен) = C. За каждый вопрос фракция получает очки:</p>
+      <p>Ваш ответ превращается в позицию: Concordo (согласен) = F, Abstenho-me (воздерживаюсь) = A, Discordo (не согласен) = C. За каждый вопрос фракция получает очки:</p>
       <div class="tbl">
         <table>
           <thead><tr><th>Вы \ фракция</th><th class="num">F</th><th class="num">A</th><th class="num">C</th><th class="num">X / M / нет</th></tr></thead>
           <tbody>
             <tr><td>Concordo (F)</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">не считается</td></tr>
-            <tr><td>Neutro (A)</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">не считается</td></tr>
+            <tr><td>Abstenho-me (A)</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">не считается</td></tr>
             <tr><td>Discordo (C)</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">не считается</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:10px">Процент = очки ÷ (2 × засчитанные вопросы), с округлением. Пропущенные вопросы не считаются никогда. Стабильная сортировка сохраняет официальный порядок фракций при равенстве, а «самая близкая партия» есть только тогда, когда ни у кого больше нет такого же процента. Вопросы — это самые новые подходящие голосования, а не случайная выборка.</p>
+      <p style="margin-top:10px">Процент = очки ÷ (2 × засчитанные вопросы), с округлением. Пропущенные вопросы не считаются никогда. Стабильная сортировка сохраняет официальный порядок фракций при равенстве, фракции без единого засчитанного вопроса идут в конце с «—», а «самая близкая партия» есть только тогда, когда ни у кого больше нет такого же процента.</p>
+      <p>Пул: голосования в первом чтении без отметки единогласия, каждое совместное голосование один раз, только законы, если не включены рекомендации, затем выбранные темы и месяцы, сначала новые. Вопросы распределяются по всему пулу: позиция ⌊k × N ÷ P⌋ для k = 0 … P − 1. Случайного выбора нет: одни и те же настройки всегда дают одни и те же вопросы.</p>
+    </section>
+
+    <section class="card wide">
+      <div class="kicker">Громкие ошибки</div>
+      <h2>Где скрипты останавливаются намеренно</h2>
+      <p>Остановка проваливает запуск. <code>web/public/data</code> не трогается, и сайт остаётся с последними хорошими данными.</p>
+      <div class="two">
+        <div>
+          <p><b>Файл не удаётся прочитать целиком</b></p>
+          <ul class="plain">
+            <li><code>arDataset()</code>: нет папки легислатуры или в ней нет ссылки на <code>*_json.txt</code>.</li>
+            <li><code>download()</code>: три неудачные попытки, у каждой тайм-аут 5 минут (через 2 с и 4 с; после 429 — через 60 с).</li>
+            <li><code>decode()</code> через <code>assertDecoded()</code>: любая неизвестная ему HTML-сущность.</li>
+            <li><code>parties.mjs</code>: строка реестра без логотипа, аббревиатуры или даты; прочитано меньше строк, чем строк партий; одна аббревиатура подходит к двум партиям; депутат с местом без фракции; логотип, который по первым байтам не PNG, GIF или JPEG или отдаётся с типом содержимого не изображения. Если мест ≠ 230, только предупреждает.</li>
+            <li><code>lib/deputies.mjs</code>: больше 2% депутатов без биографии.</li>
+            <li><code>votes.mjs</code>: любой нечитаемый токен в строке голосования; голосование в первом чтении, у которого <code>tipoReuniao</code> не <code>RP</code> (тексты правил говорят «em plenário», на пленарном заседании); профильная комиссия, которой нет в Composição de Órgãos и у которой нет <code>Nome</code>.</li>
+            <li><code>lib/activity.mjs</code>: результат голосования, отличный от Aprovado / Rejeitado; итоговые голосования одной инициативы с разными результатами; автор, который не является фракцией этой легислатуры; инициатива без фазы «Entrada»; ни одной инициативы от фракций вообще.</li>
+            <li><code>deputies-activity.mjs</code>: пустой файл Atividade; депутат без записи об активности; дата в неизвестном формате; неизвестный <code>ReqPerTp</code>; любой вопрос, у которого <code>ReqPerTp</code> не совпадает с <code>Tipo</code> (PER = Pergunta, REQ = Requerimento); больше 2% вопросов нет в Perguntas e Requerimentos; больше 20% поимённо названных в строках голосования депутатов не сопоставлено.</li>
+            <li><code>glossary.mjs</code>: не найдена область содержимого, перекрёстная ссылка или текст до первого термина, термин без текста, меньше 100 терминов.</li>
+            <li><code>writeOut()</code> и <code>run.mjs</code>: значение ссылается на «квитанцию», которой нет в его файле, или файлы из двух легислатур.</li>
+          </ul>
+        </div>
+        <div>
+          <p><b>Файл читается, но выглядит неправильно</b> по сравнению с уже опубликованными данными (только в той же легислатуре):</p>
+          <ul class="plain">
+            <li><code>votes.mjs</code>: опубликованного голосования больше нет в файле Iniciativas.</li>
+            <li><code>deputies-activity.mjs</code>: у депутата с 20 и более выступлениями или слушаниями их стало меньше половины.</li>
+            <li><code>parties.mjs</code>: места плюс депутаты без действующей ситуации изменились больше чем на 5; места партии изменились больше чем на max(3, 25%); в реестре Конституционного суда стало больше чем на 2 партии меньше; не найдено ни одного лидера фракции там, где они были опубликованы.</li>
+            <li>Обход, только после проверки на официальных сайтах: <i>Run workflow</i> с <code>accept_data_drop</code> (<code>VP_ACCEPT_DATA_DROP=1</code>). Каждое принятое изменение печатается строкой <code>::warning::</code> — жёлтой пометкой на запуске в Actions.</li>
+          </ul>
+          <p style="margin-top:12px"><b>Архив и история</b></p>
+          <ul class="plain">
+            <li><code>archive.mjs</code>: нет конфигурации или ключей; список бакета не получен или обрезан без токена продолжения; <code>arquivo.relator.pt</code> не отдаёт бакет (проверяется при каждом запуске, до любой загрузки); локальной копии нет или она не совпадает с «квитанцией»; загрузка не удалась; копию нельзя прочитать обратно или её SHA-256 другой. <code>archive.json</code> пишется только после того, как всё это прошло.</li>
+            <li><code>history.mjs</code>: неудачная загрузка или чтение обратно останавливают запуск. День, который более ранний запуск оставил записанным наполовину, дописать нельзя (мешает блокировка): он пропускается с <code>::warning::</code>, а деплой продолжается.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="card">
-      <div class="kicker">Громкие ошибки</div>
-      <h2>Где скрипты останавливаются намеренно</h2>
-      <ul class="plain">
-        <li><code>arDataset</code>: нет папки легислатуры или в ней нет ссылки на JSON.</li>
-        <li><code>parties.mjs</code>: число разобранных строк реестра ≠ числу логотипов партий на странице. Предупреждает, если мест ≠ 230.</li>
-        <li><code>lib/deputies.mjs</code>: больше 2% депутатов без биографии.</li>
-        <li><code>votes.mjs</code>: больше 2% строк голосования с нечитаемыми токенами.</li>
-        <li><code>lib/activity.mjs</code>: результат голосования, отличный от Aprovado / Rejeitado; автор, который не является текущей фракцией; инициатива без фазы «Entrada».</li>
-        <li><code>glossary.mjs</code>: текст до первого термина, термин без текста, меньше 100 терминов.</li>
-        <li><code>decode()</code> через <code>assertDecoded</code>: любая неизвестная ему HTML-сущность.</li>
-        <li><code>download()</code>: три неудачные попытки (после 429 — с интервалом 60 с).</li>
-        <li><code>run.mjs</code>: один запуск смешивает две легислатуры, или у значения нет квитанции в его файле. Сайт остаётся с прежними данными.</li>
-        <li><code>history.mjs</code>: файл уже лежит в сегодняшней папке <code>history/</code>, но с другими байтами. Блокировка не даёт его заменить, поэтому этот день не попадает в историю.</li>
-      </ul>
+      <div class="kicker">Деплой · .github/workflows/</div>
+      <h2>Два сайта из одного репозитория</h2>
+      <p><b>PROD</b> (<code>deploy-prod.yml</code>): каждый день в 05:00 UTC, при каждом push в <code>release</code> и вручную. Всегда берёт ветку <code>release</code>. Каждый шаг выполняется, только если прошёл предыдущий:</p>
+      <ol class="steps">
+        <li><code>npm run data</code>: <code>run.mjs</code>, затем <code>archive.mjs</code>.</li>
+        <li><code>npm run history</code> — ему передаётся, изменились ли данные.</li>
+        <li>Коммит <code>web/public/data</code> и push в <code>release</code>, только если <code>run.mjs</code> сказал, что данные изменились.</li>
+        <li><code>npm ci</code> и <code>ng build</code>. Продакшен-сборка не включает <code>data/raw/</code>.</li>
+        <li><code>wrangler deploy</code> (закреплённая версия) в Worker, который обслуживает <code>relator.pt</code>.</li>
+        <li>Пинг Healthchecks.io. Если пинга нет, приходит тревога — в том числе когда задача вообще не запустилась.</li>
+      </ol>
+      <p style="margin-top:10px">Ручные параметры: <code>accept_data_drop</code> (см. «Громкие ошибки») и <code>skip_data</code>, который пропускает шаги 1–3 и деплоит код с уже закоммиченными данными.</p>
+      <p><b>TEST</b> (<code>deploy-master.yml</code>): каждый push в <code>master</code> собирает сайт, добавляет файл <code>_headers</code> с <code>X-Robots-Tag: noindex</code> и загружает preview-версию под алиасом <code>master</code>. Без обновления данных и без R2: показываются данные, закоммиченные в master. Боевой сайт не затрагивается.</p>
     </section>
 
     <section class="card">
       <div class="kicker">Ещё не подключено</div>
-      <h2>Хвосты, которые вы увидите в репозитории</h2>
+      <h2>Что ещё открыто</h2>
       <ul class="plain">
-        <li>Ежедневная задача (<code>deploy-prod.yml</code>) написана, но ещё ни разу не запускалась: на GitHub нет ветки <code>release</code>, а бакет R2 не настроен (<code>tools/archive.config.json</code>, два секрета). До тех пор данные свежие ровно настолько, насколько ваш последний ручной запуск, и ничего не архивируется и не сохраняется в <code>history/</code>.</li>
-        <li><code>deputies-activity.mjs</code> читает AtividadeDeputado и Requerimentos и пишет <code>deputados/&lt;id&gt;.json</code>, по одному на депутата. Он запускается в <code>run.mjs</code>, но на этой странице пока не нарисован.</li>
-        <li>Две копии глоссария в <code>raw/</code>: два запуска получили разные байты. Сейчас используется только <code>39f1c9c0aabc</code>.</li>
-        <li>Старый квиз: <code>ingest.mjs</code>, <code>questions.json</code>, <code>features/quiz/</code>, <code>questions.service.ts</code>. Ни один маршрут на него не ведёт.</li>
-        <li>Исправления по аудиту доверия (<code>docs/auditoria.md</code>) идут в другой сессии. Они добавляют в <code>votes.json</code> поля <code>description, phaseNote, conflict, duplicateOf, alsoRecordedAs</code>. Эта страница описывает код на 1 октября 2026.</li>
-        <li><code>activity.service.ts</code> читает только страница партии. <code>/dados</code> регистрирует parties, votes, deputies и glossary.</li>
+        <li>Задача PROD настроена (ветка <code>release</code>, бакет R2 <code>relator-arquivo</code> с правилом блокировки, <code>arquivo.relator.pt</code>, секреты), но ещё ни разу не запускалась. До первого запуска сайт показывает ручной запуск от 2 октября 2026: <code>archive.json</code> нет, поэтому нет ссылок «A nossa cópia», и в <code>history/</code> ничего нет.</li>
+        <li>Эти данные от 2 октября старше части исправлений в коде: старые тексты правил (например, «actual», «activo»), у BE 0 мест (посчитано 229, у двух депутатов нет действующей ситуации) и два времени скачивания у файла Informação Base. Первый запуск PROD их перепишет. Вручную они не пересобираются, потому что это подделало бы «квитанции».</li>
+        <li><code>history.json</code> пишется, но ни один экран его пока не читает. Он для функции статистики.</li>
+        <li>Пока оставлено намеренно (<code>docs/auditoria.md</code>): Vota tu показывает тип инициативы до ответа; «Назад» при открытой панели «квитанции» уходит со страницы; официальные ссылки <code>http://</code> оставлены как в источнике; <code>shared.json</code> (3 МБ) грузится на каждой странице депутата; Actions закреплены по тегу.</li>
       </ul>
     </section>
 
@@ -259,20 +300,20 @@ Abstenção: <I>CH</I>, <I>PS</I></pre>
       <h2>Сохраняем каждый день, когда менялись данные</h2>
       <div class="two">
         <div>
-          <p>В каждый день, когда опубликованные данные меняются, ежедневная задача копирует готовые JSON (всё в <code>web/public/data</code>, кроме <code>raw/</code> и <code>logos/</code>, около 25 МБ) в бакет R2, рядом с архивом исходных файлов. Та же блокировка: ничего там нельзя заменить или удалить.</p>
+          <p>В каждый день, когда опубликованные данные меняются, ежедневная задача копирует готовые JSON (всё в <code>web/public/data</code>, кроме <code>raw/</code>, <code>logos/</code> и <code>history.json</code>, около 25 МБ, большая часть — <code>deputados/</code>) в бакет R2, рядом с архивом официальных файлов. Та же блокировка: ничего там нельзя заменить или удалить.</p>
 <pre>history/2026-10-02/parties.json
 history/2026-10-02/votes.json
 history/2026-10-02/deputados/&lt;id&gt;.json …
 history/2026-10-02.json   ← манифест, пишется последним</pre>
-          <p>Исходные файлы показывают, что опубликовали официальные источники. История показывает, что показывал сайт. Вместе они позволяют сравнить любой день с любым другим — и через годы.</p>
+          <p>Архивные файлы показывают, что опубликовали официальные источники. История показывает, что показывал сайт. Вместе они позволяют сравнить любой день с любым другим — и через годы.</p>
         </div>
         <ul class="plain">
-          <li><b>Одна папка на каждый день, когда данные изменились.</b> Нет изменений — нет папки: данные дня без папки такие же, как в последней папке перед ним.</li>
+          <li><b>Одна папка на каждый день, когда данные изменились.</b> Нет изменений — нет папки: данные дня без папки такие же, как в последней папке перед ним. Дата — день сборки данных (<code>generatedAt</code> из <code>parties.json</code>).</li>
           <li><b>Полный день или никакого.</b> Манифест перечисляет каждый файл с его SHA-256 и пишется последним, поэтому прерванный запуск никогда не считается сохранённым днём.</li>
           <li><b>Побеждает первый запуск дня.</b> Следующие запуски в тот же день ничего не загружают.</li>
           <li><b><code>history.json</code></b> перечисляет полные дни; список берётся из бакета при каждом запуске. Файл любого дня лежит по адресу <code>&lt;publicUrl&gt;/history/&lt;дата&gt;/&lt;файл&gt;</code>.</li>
           <li><b>Для статистики</b> графики будут читать один небольшой файл, собранный из этих папок, а не сами папки. Позже из них можно собрать и базу данных.</li>
-          <li><b>Стоимость:</b> около 6 ГБ в год. Хранение в R2 — около $0.015 за ГБ в месяц, скачивание бесплатно.</li>
+          <li><b>Стоимость:</b> не больше примерно 9 ГБ в год (25 МБ в день, если данные меняются каждый день). Хранение в R2 — около $0.015 за ГБ в месяц, скачивание бесплатно.</li>
         </ul>
       </div>
     </section>
@@ -286,140 +327,163 @@ history/2026-10-02.json   ← манифест, пишется последни�
 
 <script>
 (function () {
-  var W = 1430, H = 990;
+  var W = 1430, H = 960;
   var LANES = {
     src: { x: 20,   w: 240, color: 'var(--src)', name: 'Официальные источники' },
     scr: { x: 330,  w: 200, color: 'var(--scr)', name: 'tools/ · скрипты сборки' },
     out: { x: 610,  w: 200, color: 'var(--out)', name: 'web/public/data/' },
-    svc: { x: 920,  w: 200, color: 'var(--svc)', name: 'web/src/app/core/' },
+    svc: { x: 920,  w: 215, color: 'var(--svc)', name: 'web/src/app/core/' },
     ui:  { x: 1190, w: 220, color: 'var(--ui)',  name: 'web/src/app/features/' }
   };
   var BH = 48;
 
-  // Each node: id, lane, y, t (file), s (subtitle), tip (html). Cells of official.mjs carry their own box.
+  // Каждый узел: id, lane, y, t (файл), s (подпись), tip (html); по желанию full (путь в подсказке), k (заголовок подсказки), rel (подсвечиваются вместе, без стрелки).
   var N = [
-    // ---- official sources
+    // ---- официальные источники
     { id: 'folder', lane: 'src', y: 64, t: 'DA*.aspx folder pages', s: 'parlamento.pt/Cidadania/Paginas',
-      tip: '<p>У каждого набора открытых данных (<code>DAInformacaoBase</code>, <code>DAComposicaoOrgaos</code>, <code>DAIniciativas</code>, <code>DARegistoBiografico</code>) есть страница SharePoint с <b>одной папкой на каждую легислатуру</b> (созыв парламента).</p><p><code>arDataset()</code> скачивает эту страницу и берёт <b>первую</b> папку с заголовком «Pasta … Legislatura». Это самая новая, сейчас XVII. Затем открывает папку и находит подписанную ссылку на файл <code>*_json.txt</code>.</p><p>То есть легислатура определяется автоматически и нигде не прописана руками. Когда начнётся XVIII, следующий запуск подхватит её без изменений в коде.</p>' },
-    { id: 'base', lane: 'src', y: 140, t: 'InformacaoBaseXVII_json.txt', s: 'Informação Base · 565 KB · ar-base',
-      tip: '<p>Файл «кто сейчас в парламенте». Его читают <code>parties.mjs</code> и <code>votes.mjs</code>.</p><ul><li><code>GruposParlamentares[]</code>: 10 фракций и их официальный порядок (PSD, CH, PS, IL, L, PCP, CDS-PP, BE, PAN, JPP). Этот порядок становится порядком колонок везде.</li><li><code>Deputados[]</code>: депутат занимает место, если его <code>DepSituacao</code>, действующий в день сборки (уже начался, и без даты окончания или она ещё не прошла), начинается с «Efetivo». Партия = последний <code>DepGP</code>, округ = <code>DepCPDes</code>.</li></ul><p>Подсчёт таких депутатов даёт число мест: всего 230. Депутат без действующей в этот день ситуации не считается: его имя попадает в <code>noCurrentStatus</code>, и на главной странице это видно как предупреждение.</p>' },
-    { id: 'orgaos', lane: 'src', y: 205, t: 'OrgaoComposicaoXVII_json.txt', s: 'Composição de Órgãos · 4.9 MB · ar-orgaos',
-      tip: '<p>Читается для двух разных вещей:</p><ul><li><b>Лидеры</b> (<code>parties.mjs</code>): из <code>ConferenciaLideres.HistoricoComposicao[]</code> — активный член с ролью «Líder de Grupo Parlamentar» и без даты окончания.</li><li><b>Темы</b> (<code>votes.mjs</code>): <code>Comissoes[]</code> без комиссий «Eventual» (временных) и «Inquérito» (следственных) дают 15 постоянных комиссий. Они сортируются по <code>numeroOrgao</code>, а для короткого названия убирается префикс «Comissão de».</li></ul>' },
-    { id: 'ini', lane: 'src', y: 270, t: 'IniciativasXVII_json.txt', s: 'Iniciativas · 96 MB · ar-iniciativas',
-      tip: '<p>Самый большой файл. Нужен <code>--max-old-space-size=4096</code>. Одна запись на каждую инициативу (законопроект и т. п.):</p><ul><li><code>IniDescTipo</code>, <code>IniNr</code>, <code>IniTitulo</code> (официальное название; дословно используется как вопрос в квизе)</li><li>авторы: <code>IniAutorGruposParlamentares</code> / <code>IniAutorOutros</code> (например, Governo — правительство) / <code>IniAutorDeputados</code></li><li><code>IniEventos[]</code>: все фазы. В фазе могут быть <code>Comissao[]</code> (с <code>Competente: "S"</code> = тема), документы (Nota técnica — техническая записка) и <code>Votacao[]</code> с <code>resultado</code>, <code>unanime</code> и <code>detalhe</code> — официальной строкой голосования.</li></ul>' },
-    { id: 'bio', lane: 'src', y: 335, t: 'RegistoBiograficoXVII_json.txt', s: 'Registo Biográfico · 722 KB · ar-bio',
+      tip: '<p>У каждого набора открытых данных (<code>DAInformacaoBase</code>, <code>DAComposicaoOrgaos</code>, <code>DAIniciativas</code>, <code>DARegistoBiografico</code>, <code>DAAtividadeDeputado</code>, <code>DAPerguntasRequerimentos</code>) есть страница SharePoint с <b>одной папкой на каждую легислатуру</b> (созыв парламента).</p><p><code>arDataset()</code> скачивает эту страницу и берёт <b>первую</b> папку с заголовком «Pasta … Legislatura». Это самая новая, сейчас XVII. Затем открывает папку и находит подписанную ссылку на файл <code>*_json.txt</code>.</p><p>То есть легислатура определяется автоматически и нигде не прописана руками. Когда начнётся XVIII, следующий запуск подхватит её без изменений в коде. Пока на неё не перешли все страницы, <code>run.mjs</code> останавливается на смеси легислатур.</p>' },
+    { id: 'base', lane: 'src', y: 124, t: 'InformacaoBaseXVII_json.txt', s: 'Informação Base · 566 KB · ar-base',
+      tip: '<p>Файл «кто сейчас в парламенте». Его читают <code>parties.mjs</code> и <code>votes.mjs</code>.</p><ul><li><code>GruposParlamentares[]</code>: 10 фракций и их официальный порядок (PSD, CH, PS, IL, L, PCP, CDS-PP, BE, PAN, JPP). Этот порядок становится порядком колонок везде.</li><li><code>Deputados[]</code>: депутат занимает место, если его <code>DepSituacao</code>, действующий в день сборки (уже начался, и без даты окончания или она ещё не прошла), начинается с «Efetivo». В день смены побеждает запись, начавшаяся позже. Партия = последний <code>DepGP</code>, округ = <code>DepCPDes</code>.</li></ul><p>Подсчёт таких депутатов даёт число мест. Депутат без действующей в этот день ситуации не считается: его имя попадает в <code>noCurrentStatus</code> и показывается на главной, в списке депутатов и на странице его партии.</p>' },
+    { id: 'orgaos', lane: 'src', y: 184, t: 'OrgaoComposicaoXVII_json.txt', s: 'Composição de Órgãos · 4.9 MB · ar-orgaos',
+      tip: '<p>Читается для двух разных вещей:</p><ul><li><b>Лидеры</b> (<code>parties.mjs</code>): из <code>ConferenciaLideres.HistoricoComposicao[]</code> — член с действующей ситуацией «Ativo» и ролью «Líder de Grupo Parlamentar» без даты окончания.</li><li><b>Темы</b> (<code>votes.mjs</code>): <code>Comissoes[]</code> без комиссий, чьё название начинается с «Comissão Eventual» (временные) или «Comissão Parlamentar de Inquérito» (следственные), дают 15 постоянных комиссий. Они сортируются по <code>numeroOrgao</code> и сохраняют официальное название (<code>nomeSigla</code>) без сокращений.</li></ul>' },
+    { id: 'ini', lane: 'src', y: 244, t: 'IniciativasXVII_json.txt', s: 'Iniciativas · 96 MB · ar-iniciativas',
+      tip: '<p>Самый большой файл. Нужен <code>--max-old-space-size=4096</code>. Одна запись на каждую инициативу (законопроект и т. п.):</p><ul><li><code>IniDescTipo</code>, <code>IniNr</code>, <code>IniTitulo</code> (официальное название; дословно используется как вопрос в квизе)</li><li>авторы: <code>IniAutorGruposParlamentares</code> / <code>IniAutorOutros</code> (например, Governo — правительство) / <code>IniAutorDeputados</code></li><li><code>IniEventos[]</code>: все фазы, с датой и примечанием (<code>ObsFase</code>). В фазе могут быть <code>Comissao[]</code> (с <code>Competente: "S"</code> = тема), документы (Nota técnica — техническая записка) и <code>Votacao[]</code> с <code>resultado</code>, <code>unanime</code>, <code>descricao</code>, <code>tipoReuniao</code>, <code>ausencias</code> и <code>detalhe</code> — официальной строкой голосования.</li></ul><p><code>deputies-activity.mjs</code> не скачивает его повторно: строки голосований и «квитанцию» он берёт из <code>votes.json</code>.</p>' },
+    { id: 'bio', lane: 'src', y: 304, t: 'RegistoBiograficoXVII_json.txt', s: 'Registo Biográfico · 720 KB · ar-bio',
       tip: '<p>Официальные биографии. Скачиваются в конце <code>parties.mjs</code> и передаются в <code>lib/deputies.mjs</code>.</p><p>Ключ связи: <code>CadId</code> (биография) = <code>DepCadId</code> (Informação Base). Этот же id — параметр <code>BID=</code> официальной страницы биографии, на которую ссылается каждая страница депутата.</p>' },
-    { id: 'tc', lane: 'src', y: 420, t: 'tc/partidos.html', s: 'Tribunal Constitucional · 62 KB HTML',
-      tip: '<p>Юридический реестр партий: сейчас 24, включая партии без мест в парламенте. Это HTML, а не JSON, поэтому он парсится со страницы.</p><p><code>readRegister()</code> читает каждую строку <code>&lt;tr&gt;</code> отдельно. Одно большое регулярное выражение молча пропускало строки: в них есть случайные комментарии, а строка IL закрывает <code>&lt;h5&gt;</code> тегом <code>&lt;/td&gt;</code>. Из каждой строки: название из <code>&lt;h5&gt;</code>, аббревиатура и дата из <code>td.h7b</code>, логотип из <code>&lt;img src="…partidos/…"&gt;</code>.</p><p>Проверка: число прочитанных строк должно совпасть с числом логотипов на странице.</p><p>Один запуск делает 25 запросов к этому сайту: сама страница плюс 24 логотипа.</p>' },
-    { id: 'glos', lane: 'src', y: 490, t: 'Glossario.aspx', s: 'официальный глоссарий AR · 428 KB HTML',
-      tip: '<p>Собственный глоссарий Ассамблеи. Тоже парсится из HTML. Его определения дословно показываются во всплывающих подсказках у слов с пунктирным подчёркиванием. Сайт никогда не пишет собственное объяснение парламентского термина.</p>' },
+    { id: 'ativ', lane: 'src', y: 364, t: 'AtividadeDeputadoXVII_json.txt', s: 'Atividade dos Deputados · 37 MB · ar-atividade',
+      tip: '<p>Одна запись на депутата (<code>Deputado.DepCadId</code>) со списком <code>AtividadeDeputadoList[]</code>:</p><ul><li><code>Ini</code>: инициативы, автором которых он был</li><li><code>Intev</code>: выступления на пленарных заседаниях, с публикацией в Diário (<code>PubLg, PubSl, PubNr, PubDtreu, PubDar</code>)</li><li><code>Req</code>: вопросы и запросы (<code>ReqId</code>, <code>ReqPerTp</code>)</li><li><code>Rel</code>: докладчик по инициативам, петициям, европейским инициативам</li><li><code>Audicoes</code> / <code>Audiencias</code> (слушания), <code>ActP</code> (votos и другая деятельность), <code>Deslocacoes</code> / <code>DlE</code> (поездки)</li></ul><p>В <code>Intev</code>, <code>Audicoes</code> и <code>Audiencias</code> в файле есть записи, где все поля пустые. Они пропускаются (<code>SKIP_EMPTY</code>), и тексты правил об этом говорят.</p>' },
+    { id: 'req', lane: 'src', y: 424, t: 'RequerimentosXVII_json.txt', s: 'Perguntas e Requerimentos · 7.8 MB',
+      tip: '<p>Id «квитанции» <code>ar-requerimentos</code>. Каждый вопрос и запрос: <code>Id, Tipo, Nr, Assunto, DataEnvio, DtEntrada</code>, <code>Destinatarios[]</code> с их <code>respostas[]</code> (ответами) и <code>Ficheiro</code> (официальный документ).</p><p>Связывается с Atividade по id (<code>ReqId</code> = <code>Id</code>). Дата = <code>DataEnvio</code>, а если её нет — <code>DtEntrada</code>. «Com resposta» (с ответом) = хотя бы у одного адресата записан ответ.</p><p>Два файла публикуются в разное время. Вопрос, которого здесь ещё нет, показывает тему и дату из Atividade, а вид — по <code>ReqPerTp</code> (PER = Pergunta, REQ = Requerimento; при каждом запуске сверяется с <code>Tipo</code>).</p>' },
+    { id: 'tc', lane: 'src', y: 494, t: 'tc/partidos.html', s: 'Tribunal Constitucional · 62 KB HTML',
+      tip: '<p>Юридический реестр партий: сейчас 24, включая партии без мест в парламенте. Это HTML, а не JSON, поэтому он парсится со страницы. Строки внутри HTML-комментариев (партии, которые суд убрал из списка) отбрасываются первыми.</p><p><code>readRegister()</code> читает каждую строку <code>&lt;tr&gt;</code> отдельно. Одно большое регулярное выражение молча пропускало строки, потому что строка IL закрывает <code>&lt;h5&gt;</code> тегом <code>&lt;/td&gt;</code>. Из каждой строки: название из <code>&lt;h5&gt;</code>, аббревиатура и дата из <code>td.h7b</code>, примечание после даты (например, «[ex-MEP-PV]») из всей оставшейся ячейки даты и логотип из <code>&lt;img src="…partidos/…"&gt;</code>.</p><p>Проверка: каждая строка с названием должна прочитаться целиком, иначе скрипт останавливается.</p><p>Один запуск делает 25 запросов к этому сайту, не чаще раза в секунду: сама страница плюс 24 логотипа.</p>' },
+    { id: 'glos', lane: 'src', y: 554, t: 'Glossario.aspx', s: 'официальный глоссарий AR · 428 KB HTML',
+      tip: '<p>Собственный глоссарий Ассамблеи. Тоже парсится из HTML. Его определения дословно показываются во всплывающих подсказках у слов с пунктирным подчёркиванием. Сайт никогда не пишет собственное объяснение парламентского термина.</p><p>Страница при каждом запросе меняет id, защитный токен и метку времени, поэтому её байты никогда не повторяются. <code>run.mjs</code> оставляет прежнюю копию, пока определения те же, и примечание в «квитанции» это объясняет.</p>' },
 
-    // ---- scripts
-    { id: 'parties', lane: 'scr', y: 150, t: 'parties.mjs', s: '→ parties.json, logos/, deputies.json',
-      tip: '<p>Запуск: <code>node tools/parties.mjs</code>.</p><ul><li><code>readRegister()</code> читает HTML Конституционного суда. <code>readParliament()</code> читает Base и Órgãos.</li><li><b>Связь без ручной таблицы</b>: <code>norm()</code> переводит в верхний регистр, убирает точки и пробелы и делит по «/». Тогда «PSD» из AR совпадает с «PPD/PSD» из реестра, а «BE» — с «B.E.».</li><li>Партии в парламенте получают название, официальное название, дату регистрации, логотип, места, лидера и депутатов, отсортированных по округам. Строки реестра без фракции становятся «зарегистрирована, без мест».</li><li>Сортировка: по местам, затем по дате регистрации.</li></ul><p>Потом скачивает Registo Biográfico и вызывает <code>buildDeputies()</code>.</p>' },
-    { id: 'deplib', lane: 'scr', y: 225, t: 'lib/deputies.mjs', s: 'buildDeputies()',
-      tip: '<p>Получает <b>тех же депутатов с местами</b>, которых уже выбрал <code>parties.mjs</code>. Поэтому страница партии и страницы депутатов никогда не покажут разных людей.</p><p>Только копирует. Полное имя, дата рождения, пол, профессия, текст об образовании (<code>HabDes</code>), текущие и прошлые должности (по <code>FunAntiga</code> N/S), звания, награды, публикации, комиссии этой легислатуры, прошлые легислатуры.</p><p>Кодированные поля без расшифровки в файле (<code>HabTipoId</code>, <code>HabEstado</code>) пропускаются, а не угадываются. Ошибка, если больше 2% без биографии.</p>' },
-    { id: 'votes', lane: 'scr', y: 320, t: 'votes.mjs', s: '→ votes.json (+ activity)',
-      tip: '<p>Запуск: <code>node --max-old-space-size=4096 tools/votes.mjs</code>.</p><ul><li>Виды: Projeto/Proposta de Lei = <code>lei</code> (закон), Projeto de Resolução = <code>recomendacao</code> (рекомендация). Всё остальное пропускается.</li><li>Для каждого события, фаза которого начинается с «Votação na generalidade» (голосование в первом чтении), — одна строка на каждый <code>Votacao</code>, без дублей по id голосования.</li><li>Строка: официальное название, тип + номер, авторы, тема (комиссия с <code>Competente "S"</code> или никакая), даты, результат, итоговый результат, последняя фаза, флаг единогласия, <code>parseLine(detalhe)</code>, ссылки.</li><li>Сначала самые новые. Сейчас 1 141 строка.</li></ul><p>См. «Как читается одна официальная строка голосования» под схемой.</p>' },
-    { id: 'actlib', lane: 'scr', y: 395, t: 'lib/activity.mjs', s: 'buildActivity()',
-      tip: '<p>Использует ту же загрузку и те же строки, что и <code>votes.json</code>, поэтому страница партии и список голосований описывают один и тот же файл.</p><ul><li><b>Предложения</b> каждой фракции по типам. Совместная инициатива считается каждому автору.</li><li><b>Законы</b>: результат в первом чтении и в итоговом голосовании (последнее голосование в каждой фазе), принят / отклонён.</li><li><b>Профиль и союзники</b>: по 1 092 неединогласным голосованиям в первом чтении — % голосований, где две фракции заняли одну позицию. Голосование считается, только если у обеих одна позиция F/C/A. Отдельно: предложения правительства (61) и остальные.</li></ul><p>Каждое правило — это предложение в <code>RULES</code>, и оно публикуется в «квитанциях».</p>' },
-    { id: 'glosmjs', lane: 'scr', y: 490, t: 'glossary.mjs', s: '→ glossary.json',
+    // ---- скрипты
+    { id: 'parties', lane: 'scr', y: 140, t: 'parties.mjs', s: '→ parties.json, logos/, deputies.json',
+      tip: '<p>Запуск: <code>node tools/parties.mjs</code>.</p><ul><li><code>readRegister()</code> читает HTML Конституционного суда. <code>readParliament()</code> читает Base и Órgãos.</li><li><b>Связь без ручной таблицы</b>: <code>norm()</code> переводит в верхний регистр, убирает точки и пробелы и делит по «/». Тогда «PSD» из AR совпадает с «PPD/PSD» из реестра, а «BE» — с «B.E.».</li><li>Партии в парламенте получают название, официальное название, дату регистрации, примечание из реестра, логотип, места, лидера и депутатов, отсортированных по округам. Строки реестра без фракции становятся «зарегистрирована, без мест».</li><li>Сортировка: по местам, затем по дате регистрации.</li><li>До того как что-то записать, сравнивает с опубликованным <code>parties.json</code> (та же легислатура): резкое изменение мест, реестра или лидеров останавливает запуск.</li></ul><p>Потом скачивает Registo Biográfico и вызывает <code>buildDeputies()</code>.</p>' },
+    { id: 'deplib', lane: 'scr', y: 205, t: 'lib/deputies.mjs', s: 'buildDeputies()',
+      tip: '<p>Получает <b>тех же депутатов с местами</b>, которых уже выбрал <code>parties.mjs</code>. Поэтому страница партии и страницы депутатов никогда не покажут разных людей.</p><p>Только копирует. Полное имя, дата рождения, пол, профессия, текст об образовании (<code>HabDes</code>), текущие и прошлые должности (по <code>FunAntiga</code> N/S), звания, награды, публикации, комиссии этой легислатуры, прошлые легислатуры.</p><p>Кодированные поля без расшифровки в файле (<code>HabTipoId</code>, <code>HabEstado</code> и коды ролей в комиссиях <code>CGP</code> / <code>Vice-CGP</code>) пропускаются, а не угадываются. Ошибка, если больше 2% без биографии.</p>' },
+    { id: 'votes', lane: 'scr', y: 270, t: 'votes.mjs', s: '→ votes.json (+ activity)',
+      tip: '<p>Запуск: <code>node --max-old-space-size=4096 tools/votes.mjs</code>.</p><ul><li>Виды: Projeto/Proposta de Lei = <code>lei</code> (закон), Projeto de Resolução = <code>recomendacao</code> (рекомендация). Всё остальное пропускается.</li><li>Для каждого события, фаза которого начинается с «Votação na generalidade» (голосование в первом чтении), — одна строка на каждый <code>Votacao</code>, без дублей по id голосования. Каждое должно быть пленарным заседанием (<code>tipoReuniao</code> «RP»).</li><li>Строка: официальное название, собственное описание голосования и примечание фазы дословно, тип + номер, авторы, тема, даты, результат, итоговый результат, последняя фаза, <code>unanime</code> как в файле, <code>parseLine(detalhe)</code>, ссылки.</li><li>Тема = комиссия, отмеченная <code>Competente "S"</code> последней до даты голосования. Комиссия вне списка постоянных сохраняет название из файла Iniciativas.</li><li>Итоговый результат: голосование фазы «Votação final global». Если их несколько (по одному на текст) — только то, у которого тот же <code>descricao</code>; иначе никакого.</li><li>Последняя фаза = последняя запись <code>IniEventos</code> в порядке файла.</li><li>Сначала самые новые. В закоммиченных данных 1 171 строка.</li></ul><p>Останавливается, если уже опубликованное голосование пропало из файла. См. «Как читается одна официальная строка голосования» под схемой.</p>' },
+    { id: 'actlib', lane: 'scr', y: 335, t: 'lib/activity.mjs', s: 'buildActivity()',
+      tip: '<p>Использует ту же загрузку и те же строки, что и <code>votes.json</code>, поэтому страница партии и список голосований описывают один и тот же файл.</p><ul><li><b>Предложения</b> каждой фракции по типам. Совместная инициатива считается каждому автору. Инициативы только депутатов не считаются ни одной фракции.</li><li><b>Законы</b>: результат в первом чтении и в итоговом голосовании (последнее голосование в каждой фазе), принят / отклонён, а также законы, опубликованные без итогового голосования в файле.</li><li><b>Профиль и союзники</b>: по неединогласным голосованиям в первом чтении, каждое совместное один раз (1 121 в закоммиченных данных), — % голосований, где две фракции заняли одну позицию. Голосование считается, только если у обеих одна позиция F/C/A. Отдельно: предложения правительства (62) и остальные.</li></ul><p>Каждое правило — это предложение в <code>RULES</code>, и оно публикуется в «квитанциях».</p>' },
+    { id: 'depact', lane: 'scr', y: 410, t: 'deputies-activity.mjs', s: '→ deputados/<id>.json + shared.json',
+      tip: '<p>Запуск: <code>node --max-old-space-size=4096 tools/deputies-activity.mjs</code>, после <code>parties.mjs</code> и <code>votes.mjs</code>: он читает их <code>deputies.json</code> (у кого будет страница) и <code>votes.json</code> (поимённо названные в строках голосования депутаты и «квитанция» Iniciativas) из того же запуска.</p><ul><li>По каждому депутату: инициативы, выступления на пленарных заседаниях (со ссылкой на Diário, собранной из полей публикации), вопросы с ответами, роли докладчика, слушания, votos, поездки.</li><li>Голосования, где имя депутата есть в официальной строке; сопоставление по имени + фракции. Имя, подходящее к нескольким депутатам или ни к одному, не приписывается.</li><li>Значения копируются. Даты только переписываются как ГГГГ-ММ-ДД. У <code>ReqTipo</code> нет расшифровки в файле, поэтому он не публикуется.</li></ul><p>Всё собирается в памяти и записывается только после того, как прошли все проверки. Сначала очищает <code>deputados/</code>, чтобы файлы бывших депутатов не оставались.</p>' },
+    { id: 'glosmjs', lane: 'scr', y: 554, t: 'glossary.mjs', s: '→ glossary.json',
       tip: '<ul><li>Вырезает область форматированного текста страницы (от <code>ms-rtestate-field</code> до <code>ConteudoTexto</code>). Удаляет таблицы-алфавитный указатель и ссылки «Ir para o topo» (наверх).</li><li>Проходит по каждому <code>&lt;p&gt;</code> / <code>&lt;div&gt;</code>. Если весь блок жирный — начинается новый термин. «V. …» — перекрёстная ссылка. Всё остальное — ещё один абзац текущего определения.</li></ul><p>В текущей копии 129 терминов.</p>' },
-    { id: 'ingest', lane: 'scr', y: 565, t: 'ingest.mjs', s: 'старый экстрактор квиза', legacy: true,
-      tip: '<p>Первоначальный экстрактор для первого квиза. Его заменили <code>votes.mjs</code> и <code>/vota-tu</code>. Он ещё лежит на диске вместе с <code>features/quiz/</code>, <code>questions.service.ts</code> и <code>questions.json</code>. Ни один маршрут его не использует, он ждёт удаления.</p>' },
 
-    // ---- official.mjs cells
-    { id: 'c-ards', lane: 'cell', col: 0, row: 0, t: 'arDataset()', rel: ['folder', 'parties', 'votes', 'deplib'],
-      tip: '<p>Страница папок → первая папка легислатуры → подписанная ссылка на <code>*_json.txt</code>. Возвращает <code>{ legislature, url, fileName, page }</code>.</p><p><code>fetchArDataset()</code> склеивает цепочку: <code>arDataset → download → keepRaw → parseJson</code> (последний убирает BOM). Так приходят все четыре набора данных AR.</p>' },
-    { id: 'c-dl', lane: 'cell', col: 1, row: 0, t: 'download()', rel: ['parties', 'votes', 'glosmjs'],
-      tip: '<p><code>fetch()</code> с user agent как у браузера, потому что некоторые страницы parlamento.pt без него отдают меньше. Любой ответ не 200 — ошибка.</p><ul><li>Не меньше 1 с между двумя запросами к одному сайту (Конституционный суд отвечает 429 на серию запросов).</li><li>Три попытки: через 2 с, затем через 4 с. После 429 (лимит запросов) — через 60 с.</li><li>В пределах одного запуска <code>run.mjs</code> каждый URL скачивается один раз, и все скрипты читают одни и те же байты.</li></ul>' },
-    { id: 'c-raw', lane: 'cell', col: 2, row: 0, t: 'keepRaw()', rel: ['parties', 'votes', 'glosmjs'],
-      tip: '<p>SHA-256 от байтов. Записывает их <b>без изменений</b> в <code>raw/&lt;первые 12 hex&gt;-&lt;fileName&gt;</code>. Возвращает «квитанцию»: <code>id, name, page, url, legislature, licence, fileName, copy, bytes, sha256, fetchedAt</code>.</p><p>Имя начинается с хеша, поэтому два запуска никогда не перезапишут копии друг друга.</p>' },
+    // ---- ячейки official.mjs
+    { id: 'c-ards', lane: 'cell', col: 0, row: 0, t: 'arDataset()', rel: ['folder', 'parties', 'votes', 'deplib', 'depact'],
+      tip: '<p>Страница папок → первая папка легислатуры → подписанная ссылка на <code>*_json.txt</code>. Возвращает <code>{ legislature, url, fileName, page }</code>.</p><p><code>fetchArDataset()</code> склеивает цепочку: <code>arDataset → download → keepRaw → parseJson</code> (последний убирает BOM). Так приходят все шесть наборов данных AR.</p>' },
+    { id: 'c-dl', lane: 'cell', col: 1, row: 0, t: 'download()', rel: ['parties', 'votes', 'glosmjs', 'depact'],
+      tip: '<p><code>fetch()</code> с user agent как у браузера, потому что некоторые страницы parlamento.pt без него отдают меньше. Любой ответ не 200 — ошибка.</p><ul><li>Тайм-аут 5 минут: зависшее соединение падает, а не вешает запуск.</li><li>Не меньше 1 с между двумя запросами к одному сайту (Конституционный суд отвечает 429 на серию запросов).</li><li>Три попытки: через 2 с, затем через 4 с. После 429 (лимит запросов) — через 60 с.</li><li>В пределах одного запуска <code>run.mjs</code> каждый URL скачивается один раз, и все скрипты читают одни и те же байты.</li><li>Сохраняет тип содержимого из ответа сервера — для проверки логотипов.</li></ul>' },
+    { id: 'c-raw', lane: 'cell', col: 2, row: 0, t: 'keepRaw()', rel: ['parties', 'votes', 'glosmjs', 'depact'],
+      tip: '<p>SHA-256 от байтов. Записывает их <b>без изменений</b> в <code>raw/&lt;первые 12 hex&gt;-&lt;fileName&gt;</code>. Возвращает «квитанцию»: <code>id, name, page, url, legislature, licence, fileName, copy, bytes, sha256, fetchedAt</code>.</p><p>Имя начинается с хеша, поэтому новая копия никогда не заменит используемую. В пределах одного запуска одинаковые байты получают одинаковый <code>fetchedAt</code> во всех файлах.</p>' },
     { id: 'c-dec', lane: 'cell', col: 0, row: 1, t: 'decode()', rel: ['parties', 'glosmjs'],
       tip: '<p>Превращает HTML-сущности в текст: сначала числовые, потом именованные, потом ударения (<code>&amp;eacute;</code> → e + комбинируемый знак, затем NFC). <code>&amp;amp;</code> — последним. <code>assertDecoded()</code> выдаёт ошибку на любую оставшуюся сущность, чтобы «&amp;xyz;» никогда не попал на сайт как текст.</p>' },
     { id: 'c-fact', lane: 'cell', col: 1, row: 1, t: 'fact()', rel: ['parties', 'votes', 'deplib'],
-      tip: '<p><code>fact(value, source, field, rule)</code> → <code>{ value, src: { source, field, rule? } }</code>.</p><p>Это «атом» всего проекта. Каждое имя, число и дата на сайте — один такой объект, и именно его открывает кнопка «fonte».</p>' },
-    { id: 'c-out', lane: 'cell', col: 2, row: 1, t: 'writeOut()', rel: ['parties', 'votes', 'glosmjs', 'pjson', 'djson', 'vjson', 'ajson', 'gjson'],
-      tip: '<p>Сначала <code>keyReceipts()</code>: каждое <code>source: "ar-base"</code> в любом месте объекта становится <code>"ar-base:da13f3f1e596"</code> (id + первые 12 hex хеша), и id в <code>sources[]</code> переименовываются так же.</p><p>Затем пишет в <code>web/public/data/</code>, большие файлы — без отступов. Файлы, собранные в разное время, могут быть на одной странице, и одна «квитанция» не подменит другую.</p>' },
+      tip: '<p><code>fact(value, source, field, rule)</code> → <code>{ value, src: { source, field, rule? } }</code>.</p><p>Это «атом» всего проекта. Каждое имя, число и дата на сайте — такой объект или значение со своим <code>src</code>, и именно это открывает кнопка «fonte».</p>' },
+    { id: 'c-out', lane: 'cell', col: 2, row: 1, t: 'writeOut()', rel: ['parties', 'votes', 'glosmjs', 'depact', 'pjson', 'djson', 'vjson', 'ajson', 'gjson', 'dajson', 'shjson'],
+      tip: '<p>Сначала <code>keyReceipts()</code>: каждое <code>source: "ar-base"</code> в любом месте объекта становится <code>"ar-base:0b6a5b770f37"</code> (id + первые 12 hex хеша), и id в <code>sources[]</code> переименовываются так же. Затем <code>assertReceipts()</code>: каждый упомянутый ключ должен быть «квитанцией» этого файла, и все — из одной легислатуры.</p><p>Затем пишет в <code>OUT_DIR</code> (во время <code>run.mjs</code> это промежуточная папка), большие файлы — без отступов.</p>' },
 
-    // ---- outputs
-    { id: 'pjson', lane: 'out', y: 120, t: 'parties.json', s: '75 KB · 24 партии',
-      tip: '<p><code>{ generatedAt, legislature: "XVII", totalSeats: 230, sources[3], parties[24] }</code>.</p><p>У каждой партии: <code>code, slug, inParliament</code>, поля <code>name / officialName / registeredOn / seats / leader</code> как Fact, а также <code>logo</code>, <code>deputies[]</code> и <code>deputiesSrc</code>.</p>' },
-    { id: 'logos', lane: 'out', y: 185, t: 'logos/', s: 'скопированы из реестра TC',
-      tip: '<p>Символ каждой партии, скачанный из реестра функцией <code>keepLogo()</code> и названный по slug (<code>ps.gif</code>, <code>cds-pp.jpg</code>…). Его собственный SHA-256 и исходный URL хранятся в <code>parties.json → logo</code>.</p>' },
-    { id: 'djson', lane: 'out', y: 250, t: 'deputies.json', s: '1.3 MB · 230 депутатов',
-      tip: '<p>У каждого депутата: <code>id</code>, поля <code>name, party, district, status</code> как Fact из ar-base, и <code>bio</code> (каждое поле — Fact из ar-bio) или <code>null</code>.</p>' },
-    { id: 'vjson', lane: 'out', y: 320, t: 'votes.json', s: '3.0 MB · 1 141 голосование',
-      tip: '<p><code>{ parties[10], themes[15], sources[3], votes[] }</code>.</p><p>Голосование: <code>id, kind, title, authors, theme, dates, result, finalResult, unanimous, links</code> и <code>vote: { line, positions: { PSD: "C", … }, counts, dissent[] }</code>.</p><p>Коды позиций: F за · C против · A воздержался · X отсутствовал · M больше чем в одной колонке · null нет в строке.</p>' },
-    { id: 'ajson', lane: 'out', y: 390, t: 'activity.json', s: '0.95 MB · статистика фракций',
-      tip: '<p><code>byParty.PSD = { proposals, laws, themes, initiatives[ids], approved[ids], profile, allies[] }</code>, плюс общий словарь <code>initiatives</code>, <code>contested: 1092</code>, <code>governmentVotes: 61</code> и <code>src</code> с текстом правила для каждого блока.</p>' },
-    { id: 'gjson', lane: 'out', y: 470, t: 'glossary.json', s: '59 KB · 129 терминов',
+    // ---- результаты
+    { id: 'pjson', lane: 'out', y: 70, t: 'parties.json', s: '103 KB · 24 партии',
+      tip: '<p><code>{ generatedAt, legislature: "XVII", totalSeats, noCurrentStatus, sources[3], parties[24] }</code>.</p><p>У каждой партии: <code>code, slug, inParliament</code>, поля <code>name / officialName / registerCode / registeredOn / registerNote / seats / leader</code> как Fact, а также <code>logo</code>, <code>deputies[]</code> и <code>deputiesSrc</code>.</p>' },
+    { id: 'logos', lane: 'out', y: 130, t: 'logos/', s: 'скопированы из реестра TC',
+      tip: '<p>Символ каждой партии, скачанный из реестра функцией <code>keepLogo()</code> и названный по slug (<code>ps.gif</code>, <code>cds-pp.jpg</code>…). Сохраняется, только если это действительно изображение: PNG, GIF или JPEG по первым байтам и тип содержимого изображения.</p><p>Его собственный SHA-256 и исходный URL хранятся в <code>parties.json → logo</code>. Логотипы <code>archive.mjs</code> тоже архивирует.</p>' },
+    { id: 'djson', lane: 'out', y: 195, t: 'deputies.json', s: '0.8 MB · запись на каждого с местом',
+      tip: '<p>У каждого депутата: <code>id</code>, поля <code>name, party, district, status</code> как Fact из ar-base, и <code>bio</code> (каждое поле — Fact из ar-bio) или <code>null</code>.</p><p>Это же список тех, кто получает <code>deputados/&lt;id&gt;.json</code>.</p>' },
+    { id: 'vjson', lane: 'out', y: 260, t: 'votes.json', s: '4.2 MB · 1 171 голосование',
+      tip: '<p><code>{ legislature, parties[10], themes[15], sources[3], votes[] }</code>.</p><p>Голосование: <code>id, iniId, kind, type, number, title, description, phaseNote, authors, theme, dates, result, finalResult, status, unanimous, unanime, conflict, absences, alsoRecordedAs, duplicateOf, links</code> и <code>vote: { line, positions: { PSD: "C", … }, counts, dissent[] }</code>.</p><p>Коды позиций: F за · C против · A воздержался · X отсутствовал · M больше чем в одной колонке · null нет в строке.</p>' },
+    { id: 'ajson', lane: 'out', y: 325, t: 'activity.json', s: '0.96 MB · статистика фракций',
+      tip: '<p><code>byParty.PSD = { proposals, laws, themes, initiatives[ids], approved[ids], publishedNoFinal[ids], profile, allies[] }</code>, плюс общий словарь <code>initiatives</code>, <code>contested</code>, <code>governmentVotes</code> и <code>src</code> с текстом правила для каждого блока.</p>' },
+    { id: 'dajson', lane: 'out', y: 395, t: 'deputados/<id>.json', s: '~70 KB · по одному на депутата',
+      tip: '<p>Небольшой файл на каждого текущего депутата: <code>{ id, name, legislature, src, sources[3], initiatives[ids], speeches, questions[ids], rapporteur, hearings, votos, trips, dissent }</code>.</p><p>В <code>src</code> — текст правила для каждого списка. Инициативы и вопросы — это id в <code>shared.json</code>.</p>' },
+    { id: 'shjson', lane: 'out', y: 455, t: 'deputados/shared.json', s: '3.1 MB · инициативы + вопросы',
+      tip: '<p>Каждая инициатива и каждый вопрос один раз, потому что депутаты одной фракции подписывают одни и те же: <code>initiatives { iniId → type, number, title, url }</code> и <code>questions { id → kind, number, subject, date, file, recipients[], answered }</code>.</p><p>Копии в каждом файле депутата повторили бы их сотни раз.</p>' },
+    { id: 'gjson', lane: 'out', y: 545, t: 'glossary.json', s: '60 KB · 129 терминов',
       tip: '<p><code>terms[{ term, definition?, seeAlso? }]</code>, одна «квитанция» и одно правило <code>src</code>, где сказано, что текст скопирован дословно.</p>' },
-    { id: 'qjson', lane: 'out', y: 560, t: 'questions.json', s: 'данные старого квиза', legacy: true,
-      tip: '<p>Результат <code>ingest.mjs</code> для старого квиза. Всё ещё попадает в <code>dist/</code>, потому что копируется всё из <code>public/</code>. Удалить вместе со старыми файлами квиза.</p>' },
-    { id: 'raw', lane: 'out', y: 665, t: 'raw/', s: 'нетронутые копии, имя = хеш', rel: ['folder', 'base', 'orgaos', 'ini', 'bio', 'tc', 'glos'],
-      tip: '<p>Точная побайтовая копия каждого использованного официального файла, например <code>8bdb46d9de22-IniciativasXVII_json.txt</code>. Публикуется вместе с сайтом, но не коммитится. Любой может скачать нашу копию, посчитать хеш и сравнить его с «квитанцией» и с официальным файлом.</p>' },
+    { id: 'raw', lane: 'out', y: 620, t: 'raw/', s: 'локальные копии, имя = хеш', rel: ['folder', 'base', 'orgaos', 'ini', 'bio', 'ativ', 'req', 'tc', 'glos'],
+      tip: '<p>Точная побайтовая копия каждого использованного официального файла, например <code>4f1b38754948-IniciativasXVII_json.txt</code>.</p><p>Только локальная рабочая копия: не коммитится (<code>.gitignore</code>) и не входит в продакшен-сборку (<code>angular.json</code> игнорирует <code>data/raw/**</code>). <code>keepRaw()</code> пишет сюда напрямую, <code>run.mjs</code> удаляет копии, на которые не указывает ни одна «квитанция», а <code>archive.mjs</code> загружает новые. Читатели получают копию с <code>arquivo.relator.pt</code>.</p>' },
+    { id: 'archjson', lane: 'out', y: 690, t: 'archive.json', s: 'SHA-256 → постоянная копия',
+      tip: '<p><code>{ generatedAt, publicUrl, rule, files: { sha256 → URL } }</code>. Пишется <code>archive.mjs</code> только когда каждый файл подтверждён в архиве, поэтому сайт никогда не ссылается на отсутствующую копию.</p><p>До первого запуска PROD его нет. Тогда сайт вообще не показывает ссылку «A nossa cópia».</p>' },
 
-    // ---- то, что вокруг скриптов: ежедневная задача, замена «всё или ничего», архив, история
-    { id: 'job', lane: 'src', y: 800, t: 'deploy-prod.yml', s: 'GitHub Actions · ежедневно, 05:00 UTC', color: 'var(--muted)', k: 'Ежедневная задача · .github/workflows/',
-      tip: '<p>Запускается каждый день в 05:00 UTC и при каждом push в <code>release</code>. Каждый шаг выполняется, только если прошёл предыдущий:</p><ol><li><code>npm run data</code>: run.mjs, затем archive.mjs</li><li><code>npm run history</code></li><li>коммит данных, только если они изменились</li><li>сборка и деплой в Cloudflare</li><li>пинг Healthchecks.io</li></ol><p>Любая ошибка проваливает задачу: GitHub присылает письмо, а сайт остаётся с прежними данными. Если пинг не пришёл, Healthchecks шлёт тревогу — в том числе когда задача вообще не запустилась.</p>' },
-    { id: 'run', lane: 'scr', y: 800, t: 'run.mjs', s: 'все скрипты, всё или ничего', rel: ['parties', 'votes', 'glosmjs'],
-      tip: '<p>Запускает parties, votes, glossary и deputies-activity в промежуточную папку. URL, нужный двум скриптам, скачивается один раз.</p><p>Заменяет <code>web/public/data</code>, только если все скрипты прошли, все файлы из одной легислатуры и у каждого значения есть квитанция. Иначе сайт остаётся с прежними данными.</p><p>Затем сообщает, изменились ли данные (сдвинулось только время проверки = нет). Только тогда задача делает коммит, а history.mjs сохраняет день.</p>' },
-    { id: 'archive', lane: 'scr', y: 860, t: 'archive.mjs', s: 'исходные файлы → R2',
-      tip: '<p>Каждый официальный файл, на который указывает квитанция, загружается в R2 как <code>&lt;sha256&gt;/&lt;файл&gt;</code> — только создание, затем чтение обратно для проверки хеша. В большинстве запусков ничего не загружается.</p><p>Пишет <code>archive.json</code>, который связывает каждую квитанцию с её постоянной копией.</p>' },
-    { id: 'history', lane: 'scr', y: 920, t: 'history.mjs', s: 'готовые JSON → R2 history/<дата>/',
-      tip: '<p>В день, когда данные изменились, копирует все готовые JSON (без <code>raw/</code> и <code>logos/</code>) в <code>history/&lt;дата&gt;/</code> — только создание, с чтением обратно. Манифест <code>history/&lt;дата&gt;.json</code> (каждый файл и его SHA-256) пишется последним: дата с манифестом — полная.</p><p>Побеждает первый полный запуск дня. При каждом запуске список полных дней берётся из бакета и пишется в <code>history.json</code>.</p><p>См. «Сохраняем каждый день, когда менялись данные» ниже.</p>' },
-    { id: 'r2', lane: 'out', y: 840, t: 'R2 bucket', s: 'без перезаписи и удаления', k: 'Cloudflare R2 · вне репозитория',
-      tip: '<p>Публичный адрес — в <code>tools/archive.config.json</code>. Правило блокировки: ничего нельзя заменить или удалить.</p><ul><li><code>&lt;sha256&gt;/&lt;файл&gt;</code>: каждый официальный файл, который когда-либо использовался</li><li><code>history/&lt;дата&gt;/…</code>: готовые данные каждого дня, когда они менялись</li></ul><p>Около $0.015 за ГБ в месяц; скачивание бесплатно.</p>' },
-    { id: 'hjson', lane: 'out', y: 920, t: 'history.json', s: 'сохранённые дни',
+    // ---- то, что вокруг скриптов: workflow, замена «всё или ничего», архив, история
+    { id: 'job', lane: 'src', y: 770, t: 'deploy-prod.yml', s: 'PROD · ежедневно 05:00 UTC + release', color: 'var(--muted)', k: 'Ежедневная задача · .github/workflows/',
+      tip: '<p>Запускается каждый день в 05:00 UTC, при каждом push в <code>release</code> (боевая ветка) и вручную. Всегда берёт <code>release</code> и не оставляет токен в <code>.git/config</code>. Каждый шаг выполняется, только если прошёл предыдущий:</p><ol><li><code>npm run data</code>: run.mjs, затем archive.mjs</li><li><code>npm run history</code>, с <code>VP_DATA_CHANGED</code></li><li>коммит данных и push в <code>release</code>, только если они изменились</li><li>сборка, затем <code>wrangler deploy</code></li><li>пинг Healthchecks.io</li></ol><p>Параметры: <code>accept_data_drop</code> (ставит <code>VP_ACCEPT_DATA_DROP=1</code>) и <code>skip_data</code> (пропускает шаги 1–3).</p><p>Любая ошибка проваливает задачу: GitHub присылает письмо, а сайт остаётся с прежними данными. Если пинг не пришёл, Healthchecks шлёт тревогу — в том числе когда задача вообще не запустилась.</p>' },
+    { id: 'jobtest', lane: 'src', y: 830, t: 'deploy-master.yml', s: 'TEST · каждый push в master', color: 'var(--muted)', k: 'Тестовый сайт · .github/workflows/',
+      tip: '<p>Собирает сайт из <code>master</code>, добавляет файл <code>_headers</code> с <code>X-Robots-Tag: noindex</code> и запускает <code>wrangler versions upload --preview-alias master</code>: preview-версия по постоянному адресу <code>master-relator.….workers.dev</code>.</p><p>Без обновления данных и без R2: показываются данные, закоммиченные в master. Боевой сайт не затрагивается.</p>' },
+    { id: 'wrangler', lane: 'src', y: 890, t: 'wrangler.jsonc', s: 'Worker «relator» · статические файлы', color: 'var(--muted)', k: 'Cloudflare Workers · корень репозитория',
+      tip: '<p>Worker отдаёт <code>web/dist/relator-web/browser</code> и ничего больше: серверного кода нет.</p><p><code>not_found_handling: "single-page-application"</code>: на адрес без файла приходит <code>index.html</code>, и решает роутер Angular (маршрут или «Página não encontrada»).</p><p>PROD выполняет <code>wrangler deploy</code>; TEST загружает preview-версию (<code>preview_urls: true</code>). Домены <code>relator.pt</code> и <code>arquivo.relator.pt</code> настроены в Cloudflare, а не в этом файле.</p>' },
+    { id: 'run', lane: 'scr', y: 770, t: 'run.mjs', s: 'все скрипты, всё или ничего', rel: ['parties', 'votes', 'glosmjs', 'depact'],
+      tip: '<p>Запускает parties, votes, glossary и deputies-activity, именно в этом порядке, в <code>.data-next/</code>. URL, нужный двум скриптам, скачивается один раз (<code>.data-cache/</code>).</p><p>Заменяет <code>web/public/data</code>, только если все скрипты прошли, все файлы из одной легислатуры и у каждого значения есть «квитанция». Иначе сайт остаётся с прежними данными, а <code>.data-next/</code> остаётся для разбора.</p><p>Если опубликованные данные файла не изменились, его «квитанция» сохраняет уже имеющуюся копию. После замены удаляются копии в raw/, на которые не указывает ни одна «квитанция».</p><p>Затем сообщает, изменились ли данные (сдвинулось только время проверки = нет). Только тогда задача делает коммит, а history.mjs сохраняет день.</p>' },
+    { id: 'archive', lane: 'scr', y: 830, t: 'archive.mjs', s: 'официальные файлы → R2 original/',
+      tip: '<p>Каждый официальный файл и логотип, на который указывает «квитанция», уходит в R2 как <code>original/&lt;ГГГГ-ММ-ДД&gt;/&lt;sha12&gt;-&lt;файл&gt;</code>. Дата — день, когда файл попал в архив (UTC).</p><ul><li>Получает список <code>original/</code> и ищет файл по имени: уже заархивированный в любой прошлый день пропускается, и локальная копия ему не нужна. В большинстве запусков ничего не загружается.</li><li>Сначала проверяет, что <code>https://arquivo.relator.pt</code> отдаёт бакет.</li><li>Новый файл: локальная копия сверяется с «квитанцией», затем PUT только на создание (<code>If-None-Match: *</code>), подписанный по SHA-256 через <code>lib/s3.mjs</code>. HTML-страницы хранятся как <code>text/plain</code>, чтобы скрипты источника никогда не выполнялись на нашем домене.</li><li>Читается обратно с публичного адреса, и SHA-256 сверяется ещё раз.</li></ul><p>Затем пишет <code>archive.json</code>.</p>' },
+    { id: 'history', lane: 'scr', y: 890, t: 'history.mjs', s: 'готовые JSON → R2 history/<дата>/',
+      tip: '<p>В день, когда данные изменились, копирует все готовые JSON (без <code>raw/</code>, <code>logos/</code> и <code>history.json</code>) в <code>history/&lt;дата&gt;/</code> — только создание, с чтением обратно. Манифест <code>history/&lt;дата&gt;.json</code> (каждый файл и его SHA-256) пишется последним: дата с манифестом — полная.</p><p>Побеждает первый полный запуск дня. День, оставшийся записанным наполовину, пропускается с предупреждением. При каждом запуске список полных дней берётся из бакета и пишется в <code>history.json</code>.</p><p>См. «Сохраняем каждый день, когда менялись данные» ниже.</p>' },
+    { id: 'r2', lane: 'out', y: 800, t: 'R2 · relator-arquivo', s: 'бакет, без перезаписи и удаления', color: 'var(--muted)', k: 'Cloudflare R2 · вне репозитория',
+      tip: '<p>Указан в <code>tools/archive.config.json</code>, публичный адрес <code>https://arquivo.relator.pt</code>. Правило блокировки: ничего нельзя заменить или удалить.</p><ul><li><code>original/&lt;дата&gt;/&lt;sha12&gt;-&lt;файл&gt;</code>: каждый официальный файл и логотип, которые использовали данные</li><li><code>history/&lt;дата&gt;/…</code>: готовые данные каждого дня, когда они менялись</li></ul><p>Ключи есть только в секретах GitHub <code>VP_R2_ACCESS_KEY_ID</code> / <code>VP_R2_SECRET_ACCESS_KEY</code>. Около $0.015 за ГБ в месяц; скачивание бесплатно.</p>' },
+    { id: 'hjson', lane: 'out', y: 890, t: 'history.json', s: 'сохранённые дни',
       tip: '<p><code>{ generatedAt, publicUrl, rule, dates[] }</code> — берётся из бакета при каждом запуске, поэтому никогда не перечисляет день, которого там нет. Файл дня: <code>&lt;publicUrl&gt;/history/&lt;дата&gt;/parties.json</code>.</p><p>Ни один экран его пока не читает: он для функции статистики.</p>' },
 
-    // ---- services
-    { id: 'spar', lane: 'svc', y: 120, t: 'parties.service.ts', s: 'file$ · getParty(slug)',
-      tip: '<p><code>http.get(\'data/parties.json\')</code> → <code>tap(provenance.register(sources))</code> → <code>shareReplay(1)</code>.</p><p>Один HTTP-запрос на весь визит. Все экраны, которые его внедряют, используют один и тот же закешированный файл. Остальные сервисы данных устроены по тому же шаблону из трёх строк.</p>' },
-    { id: 'sdep', lane: 'svc', y: 250, t: 'deputies.service.ts', s: 'file$',
+    // ---- сервисы
+    { id: 'spar', lane: 'svc', y: 70, t: 'parties.service.ts', s: 'file$ · getParty(slug)',
+      tip: '<p><code>http.get(\'data/parties.json\')</code> → <code>tap(provenance.register(sources))</code> → <code>loadError.catch()</code> → <code>shareReplay(1)</code>.</p><p>Один HTTP-запрос на весь визит. Все экраны, которые его внедряют, используют один и тот же закешированный файл. Остальные сервисы данных устроены по тому же шаблону.</p>' },
+    { id: 'sdep', lane: 'svc', y: 195, t: 'deputies.service.ts', s: 'file$',
       tip: '<p>Тот же шаблон, что у <code>parties.service</code>, для <code>data/deputies.json</code>.</p>' },
-    { id: 'svot', lane: 'svc', y: 320, t: 'votes.service.ts', s: 'file$',
-      tip: '<p>Тот же шаблон, для <code>data/votes.json</code> (3 MB). Загружается в Vota tu, Votações, на странице партии и в /dados.</p>' },
-    { id: 'sact', lane: 'svc', y: 390, t: 'activity.service.ts', s: 'file$',
-      tip: '<p>Тот же шаблон, для <code>data/activity.json</code>. Читает только страница партии.</p>' },
-    { id: 'sglo', lane: 'svc', y: 470, t: 'glossary.service.ts', s: 'lookup(term)',
+    { id: 'svot', lane: 'svc', y: 260, t: 'votes.service.ts', s: 'file$',
+      tip: '<p>Тот же шаблон, для <code>data/votes.json</code> (4 MB). Загружается в Vota tu, Votações, на страницах партии и депутата и в /dados.</p>' },
+    { id: 'sact', lane: 'svc', y: 325, t: 'activity.service.ts', s: 'file$',
+      tip: '<p>Тот же шаблон, для <code>data/activity.json</code>. Читает страница партии; /dados загружает его ради «квитанций».</p>' },
+    { id: 'sdact', lane: 'svc', y: 425, t: 'deputy-activity.service.ts', s: 'shared$ · get(id)',
+      tip: '<ul><li><code>shared$</code>: <code>data/deputados/shared.json</code>, один раз за визит, тот же шаблон, что у остальных.</li><li><code>get(id)</code>: <code>data/deputados/&lt;id&gt;.json</code>, один запрос на страницу депутата. Тоже регистрирует свои «квитанции».</li></ul><p>Скрывает записи, где все поля пустые, чтобы данные, собранные до правила в конвейере, никогда не показывали их как активность.</p><p>Нет файла для депутата (404 или хостинг отвечает <code>index.html</code>) — значит «нет файла активности», а не ошибка. Другие сбои включают баннер ошибки загрузки.</p>' },
+    { id: 'sglo', lane: 'svc', y: 545, t: 'glossary.service.ts', s: 'lookup(term)', full: 'core/glossary/glossary.service.ts',
       tip: '<p>Загружает <code>glossary.json</code> один раз, в конструкторе, в <code>Map</code> с ключами в нижнем регистре.</p><p><code>lookup()</code> требует точный официальный термин. Если запись — только перекрёстная ссылка «V.», переходит по ней один раз. Неизвестный термин возвращает <code>undefined</code>, и слово показывается обычным текстом. Если файл не загрузился, все термины тоже обычный текст.</p>' },
-    { id: 'score', lane: 'svc', y: 540, t: 'scoring.ts', s: 'score(parties, played)',
-      tip: '<p>Чистая функция, без Angular. Зависит только от записанных голосований. Ответ → F / A / C. Та же позиция = 2, воздержание против стороны = 1, противоположная = 0. Пропуск, или у фракции X / M / null — не считается.</p><p><code>SCORE_RULE</code> — то же правило одним предложением; оно показывается в каждой «квитанции» результата вместе с расчётом (например, <code>2 × 6 + 1 × 2 + 0 × 2 = 14 de 20 = 70%</code>).</p>' },
-    { id: 'prov', lane: 'svc', y: 610, t: 'provenance.service.ts', s: 'хранилище «квитанций» (signals)',
-      tip: '<p>Два signal: <code>Map&lt;key, Source&gt;</code>, который наполняет <code>register()</code> каждого сервиса, и открытая сейчас «квитанция».</p><ul><li><code>open(receipt)</code> / <code>close()</code></li><li><code>receiptSources</code>: файлы за открытой «квитанцией», каждый по одному разу</li><li><code>sourceKey(sources, \'ar-iniciativas\')</code>: находит id с хешем для значений, которые страница считает сама, например размер пула или процент</li></ul>' },
+    { id: 'score', lane: 'svc', y: 605, t: 'scoring.ts', s: 'score(parties, played)',
+      tip: '<p>Чистая функция, без Angular. Зависит только от записанных голосований. Ответ → F / A / C. Та же позиция = 2, воздержание с одной из сторон = 1, противоположная = 0. Пропуск, или у фракции X / M / null — не считается.</p><p><code>SCORE_RULE</code> — то же правило одним предложением; оно показывается в каждой «квитанции» результата вместе с расчётом (например, <code>2 × 6 + 1 × 2 + 0 × 2 = 14 de 20 = 70%</code>).</p>' },
+    { id: 'prov', lane: 'svc', y: 665, t: 'provenance.service.ts', s: 'хранилище «квитанций» (signals)', full: 'core/provenance/provenance.service.ts',
+      tip: '<p>Два signal: <code>Map&lt;key, Source&gt;</code>, который наполняет <code>register()</code> каждого сервиса, и открытая сейчас «квитанция». Тот же ключ = те же байты: хранится самый ранний <code>fetchedAt</code>, поэтому показанное время не зависит от порядка загрузки.</p><ul><li><code>open(receipt)</code> / <code>close()</code></li><li><code>receiptSources</code>: файлы за открытой «квитанцией», каждый по одному разу</li><li><code>sourceKey(sources, \'ar-iniciativas\')</code>: находит id с хешем для значений, которые страница считает сама, например размер пула или процент</li></ul>' },
+    { id: 'sarch', lane: 'svc', y: 725, t: 'archive.service.ts', s: 'urlOf(sha256) · rule()', full: 'core/provenance/archive.service.ts',
+      tip: '<p>Загружает <code>archive.json</code> один раз. <code>urlOf(sha256)</code> даёт постоянную копию на <code>arquivo.relator.pt</code>, <code>rule()</code> — правило архива.</p><p>Нет файла или хеша в нём → <code>null</code>: ни ссылки «A nossa cópia», ни слов о нашей копии — вместо ссылки, которая может не работать.</p>' },
+    { id: 'loaderr', lane: 'svc', y: 800, t: 'load-error.service.ts', s: 'failed() · catch()', rel: ['spar', 'sdep', 'svot', 'sact', 'sdact'],
+      tip: '<p>Один signal, <code>failed</code>. Каждый сервис данных пропускает поток через <code>loadError.catch()</code>: неудачная загрузка выставляет флаг и завершает поток без значения.</p><p>Тогда оболочка приложения показывает одно сообщение («Não foi possível carregar os dados…») вместо того, чтобы каждая страница вечно висела на «A carregar…». Глоссарий и файл архива падают тихо: обычные слова, без ссылки на копию.</p>' },
 
-    // ---- screens
+    // ---- экраны
     { id: 'uparties', lane: 'ui', y: 64, t: 'parties.component.ts', s: '/ · полукруг мест + партии',
-      tip: '<p>Главная. Полукруг на 230 мест (доля партии = места ÷ всего), партии в парламенте и зарегистрированные партии без мест. У каждой карточки одна кнопка, которая перечисляет все значения на ней (<code>partyCardItems()</code>).</p>' },
-    { id: 'uparty', lane: 'ui', y: 134, t: 'party.component.ts', s: '/partido/:slug',
-      tip: '<p>Данные партии, лидер, депутаты по округам (каждый открывает <code>/deputado/:id</code>). Затем что фракция предлагает (по типу и теме, последние пять, принятые законы), её профиль голосования и с кем она голосует: самая близкая и самая далёкая фракция, отдельно по предложениям правительства.</p><p>Читает parties, activity и votes; последний — чтобы показать голосования по инициативе.</p>' },
-    { id: 'udeps', lane: 'ui', y: 204, t: 'deputies.component.ts', s: '/deputados',
-      tip: '<p>Все 230 депутатов, сгруппированы по партиям в порядке <code>parties.json</code>, отсортированы по имени. Число в каждой группе использует «квитанцию» мест партии.</p>' },
-    { id: 'udep', lane: 'ui', y: 274, t: 'deputy.component.ts', s: '/deputado/:id',
-      tip: '<p>Каждое поле Registo Biográfico под теми же заголовками, что на официальной странице биографии. Разделы, которые в файле пусты, перечисляются как «не указано». Ссылка на официальную биографию (<code>Biografia.aspx?BID=id</code>).</p>' },
-    { id: 'ugame', lane: 'ui', y: 344, t: 'game.component.ts', s: '/vota-tu',
-      tip: '<p><b>Настройка</b>: темы, диапазон месяцев, 10 / 20 / все, только законы или ещё и рекомендации.</p><p><b>Пул</b>: неединогласные голосования в первом чтении с разобранной строкой, отфильтрованные, сначала новые, затем <code>slice(0, N)</code>.</p><p><b>Игра</b>: показывает официальное название, тему и дату. Автор и результат скрыты (<code>questionItems()</code>), пока вы не ответите; потом появляется голос каждой фракции.</p><p><b>Итог</b>: <code>score()</code>, с расчётом в «квитанции» каждой фракции.</p>' },
-    { id: 'uvotes', lane: 'ui', y: 414, t: 'votes.component.ts', s: '/votacoes',
-      tip: '<p>Все голосования в первом чтении, сгруппированы по месяцам, постранично. Фильтры: вид, тема, месяц, результат, автор, единогласие, текст названия. В каждой строке — позиция каждой фракции, несогласные депутаты (<code>dissentSummary()</code> объединяет поимённых депутатов и числа) и ссылки на официальную страницу, полный текст и техническую записку.</p>' },
-    { id: 'usrc', lane: 'ui', y: 484, t: 'sources.component.ts', s: '/dados',
-      tip: '<p>Каждый официальный файл, который использует сайт: URL, размер, время скачивания, SHA-256 и как проверить самому. Загружает parties, votes, deputies и глоссарий, чтобы все их «квитанции» были зарегистрированы, затем выводит <code>provenance.allSources()</code>.</p>' },
-    { id: 'uchip', lane: 'ui', y: 580, t: 'source-chip.component.ts', s: '<vp-src> · на каждом экране',
-      tip: '<p>Маленькая зелёная кнопка «fonte» (источник) рядом со значением. Принимает одно значение (<code>src + label + value</code>) или список (<code>items</code>, например вся карточка), собирает <code>Receipt</code> и вызывает <code>provenance.open()</code>. Вызывает <code>stopPropagation</code>, потому что кнопки стоят внутри кликабельных карточек.</p>' },
-    { id: 'uterm', lane: 'ui', y: 660, t: 'term.component.ts', s: '<vp-term t="…"> · на каждом экране',
+      tip: '<p>Главная. Полукруг посчитанных мест (доля партии = места ÷ всего), партии в парламенте и зарегистрированные партии без мест. Депутаты, для которых файл не даёт действующей ситуации, перечислены отдельно, вне подсчёта. У каждой карточки одна кнопка, которая перечисляет все значения на ней (<code>partyCardItems()</code>).</p>' },
+    { id: 'uparty', lane: 'ui', y: 126, t: 'party.component.ts', s: '/partido/:slug',
+      tip: '<p>Данные партии, примечание из реестра, лидер, депутаты по округам (каждый открывает <code>/deputado/:id</code>). Затем что фракция предлагает (по типу и теме, последние пять, принятые законы), как она голосует и с кем: самая близкая и самая далёкая фракция, отдельно по предложениям правительства.</p><p>Читает parties, activity и votes; последний — чтобы показать голосования по инициативе. Заголовок вкладки — название партии или «Partido não encontrado».</p>' },
+    { id: 'udeps', lane: 'ui', y: 188, t: 'deputies.component.ts', s: '/deputados',
+      tip: '<p>Все депутаты с местами, сгруппированы по партиям в порядке <code>parties.json</code>, с символом партии, отсортированы по имени. Число в каждой группе использует «квитанцию» мест партии. Депутаты без действующей ситуации в файле перечислены отдельно.</p>' },
+    { id: 'udep', lane: 'ui', y: 250, t: 'deputy.component.ts', s: '/deputado/:id',
+      tip: '<p>Каждое поле Registo Biográfico под теми же заголовками, что на официальной странице биографии. Разделы, которые в файле пусты, один раз названы как «не указано». Ссылка на официальную биографию (<code>Biografia.aspx?BID=id</code>).</p><p>«O que faz no Parlamento» (что делает в парламенте): восемь плиток (инициативы, выступления, вопросы, имя в строке голосования, доклады, слушания, votos и другая деятельность, поездки), каждая открывает свой список. Инициатива показывает своё голосование в первом чтении из <code>votes.json</code>.</p><p>Заголовок вкладки — имя депутата или «Deputado não encontrado».</p>' },
+    { id: 'ugame', lane: 'ui', y: 312, t: 'game.component.ts', s: '/vota-tu',
+      tip: '<p><b>Настройка</b>: темы, диапазон месяцев, 10 / 20 / все, только законы или ещё и рекомендации.</p><p><b>Пул</b>: голосования в первом чтении без отметки единогласия, каждое совместное один раз, отфильтрованные, сначала новые. Вопросы равномерно распределяются по пулу (без случайного выбора).</p><p><b>Игра</b>: показывает официальное название, тип, тему и дату. Автор и результат скрыты (<code>questionItems()</code>), пока вы не ответите; потом появляется голос каждой фракции.</p><p><b>Итог</b>: <code>score()</code>, с расчётом в «квитанции» каждой фракции.</p>' },
+    { id: 'uvotes', lane: 'ui', y: 374, t: 'votes.component.ts', s: '/votacoes',
+      tip: '<p>Все голосования в первом чтении, сгруппированы по месяцам, по 40 за раз. Фильтры: вид, тема, месяц, результат, автор, единогласие, текст названия (без учёта диакритики). В каждой строке — позиция каждой фракции, поимённо названные депутаты (<code>dissentSummary()</code> объединяет имена и числа), официальное описание и примечания и ссылки на официальную страницу, полный текст и техническую записку.</p>' },
+    { id: 'usrc', lane: 'ui', y: 436, t: 'sources.component.ts', s: '/dados · Como funciona + Fontes',
+      tip: '<p>Две вкладки. «Como funciona» (как это работает) — статичный <code>how.component.ts</code>. «Fontes» (<code>/dados#fontes</code>) перечисляет каждый официальный файл: размер, время проверки, «cópia de», когда «квитанция» сохранила более старую копию, легислатуру, лицензию, SHA-256, официальный файл и «A nossa cópia». Затем символы партий и правило архива.</p><p>Загружает parties, votes, deputies, activity, <code>deputados/shared.json</code> и глоссарий, чтобы все «квитанции» были зарегистрированы, затем выводит <code>provenance.allSources()</code>.</p>' },
+    { id: 'uchecked', lane: 'ui', y: 498, t: 'checked-tag.component.ts', s: '<vp-checked> · «Verificado na fonte a …»', full: 'core/provenance/checked-tag.component.ts', rel: ['uparties', 'uparty', 'udeps', 'udep', 'ugame', 'uvotes', 'usrc'],
+      tip: '<p>Небольшая метка под заголовком страниц /, /partido, /deputados, /deputado, /vota-tu и /votacoes. Каждая страница передаёт файлы данных, которые показывает.</p><p>Метка показывает <b>самый ранний</b> <code>fetchedAt</code> их «квитанций», поэтому дата никогда не обещает больше, чем подтверждает каждый файл. «Verificado» (проверено), а не «atualizado» (обновлено): проверка не значит, что источник изменился. Ведёт на <code>/dados#fontes</code>.</p>' },
+    { id: 'uterm', lane: 'ui', y: 560, t: 'term.component.ts', s: '<vp-term t="…"> · на каждом экране', full: 'core/glossary/term.component.ts',
       tip: '<p>Парламентский термин с пунктирным подчёркиванием. Наведение (на компьютере) или нажатие (на телефоне) показывает официальное определение дословно, со ссылкой на глоссарий. Если в глоссарии нет точно такого термина, слово показывается обычным текстом, без нашего объяснения.</p>' },
-    { id: 'upanel', lane: 'ui', y: 740, t: 'receipt-panel.component.ts', s: 'одна панель, в app.component',
-      tip: '<p>Единственный UI «квитанции» на сайте. Это одна боковая панель, поэтому она одинаково работает на телефоне и на компьютере. Для каждого значения: подпись, значение, источник (ссылкой), поле, правило, «Ver no site oficial» (смотреть на официальном сайте). Для каждого файла: имя, размер, время скачивания, SHA-256 с кнопкой копирования, официальный файл, «A nossa cópia» (raw/) и как убедиться, что копия не изменена.</p>' }
+    { id: 'uchip', lane: 'ui', y: 622, t: 'source-chip.component.ts', s: '<vp-src> · на каждом экране', full: 'core/provenance/source-chip.component.ts',
+      tip: '<p>Маленькая зелёная кнопка «fonte» (источник) рядом со значением. Принимает одно значение (<code>src + label + value</code>) или список (<code>items</code>, например вся карточка), собирает <code>Receipt</code> и вызывает <code>provenance.open()</code>. Вызывает <code>stopPropagation</code>, потому что кнопки стоят внутри кликабельных карточек.</p>' },
+    { id: 'upanel', lane: 'ui', y: 684, t: 'receipt-panel.component.ts', s: 'одна панель, в app.component', full: 'core/provenance/receipt-panel.component.ts',
+      tip: '<p>Единственный UI «квитанции» на сайте. Это одна боковая панель, поэтому она одинаково работает на телефоне и на компьютере. Для каждого значения: подпись, значение, источник (ссылкой), поле, правило, «Ver no site oficial» (смотреть на официальном сайте). Для каждого файла: имя, размер, время проверки, «cópia de», когда «квитанция» — более старая копия, SHA-256 с кнопкой копирования, примечание, официальный файл, «A nossa cópia» (только если хеш есть в <code>archive.json</code>) и как убедиться, что копия не изменена.</p><p>Закрывается по Escape и при любой навигации. Пока открыта, фокус остаётся внутри.</p>' },
+    { id: 'ushell', lane: 'ui', y: 800, t: 'app.component.ts', s: 'оболочка · маршруты, заголовки, ошибки', full: 'app.component.ts + app.routes.ts', k: 'Angular · web/src/app/', rel: ['upanel'],
+      tip: '<p>Оболочка: шапка, навигация, подвал, единственная <code>&lt;vp-receipt-panel&gt;</code> и баннер, когда файл данных не загрузился.</p><p><code>app.routes.ts</code>: ленивые маршруты, у каждого свой заголовок вкладки («Relator.pt · Votações»…). Страницы партии и депутата ставят в заголовок имя (<code>page-title.ts</code>). <code>/como-funciona</code> перенаправляет на <code>/dados</code>. Любой другой адрес (<code>**</code>) показывает <code>not-found.component.ts</code>, «Página não encontrada», а не главную.</p>' }
   ];
 
-  // Edges: data flow. Lineage tracing follows these.
+  // Стрелки: поток данных. Трассировка идёт по ним.
   var E = [
-    ['folder', 'base', 'подписанная ссылка'], ['folder', 'orgaos', 'подписанная ссылка'], ['folder', 'ini', 'подписанная ссылка'], ['folder', 'bio', 'подписанная ссылка'],
+    ['folder', 'base', 'подписанная ссылка'], ['folder', 'orgaos', 'подписанная ссылка'], ['folder', 'ini', 'подписанная ссылка'], ['folder', 'bio', 'подписанная ссылка'], ['folder', 'ativ', 'подписанная ссылка'], ['folder', 'req', 'подписанная ссылка'],
     ['base', 'parties', 'фракции + депутаты'], ['base', 'votes', 'колонки партий'],
     ['orgaos', 'parties', 'лидеры'], ['orgaos', 'votes', 'комиссии = темы'],
     ['ini', 'votes', 'инициативы + строки голосований'],
     ['bio', 'parties', 'биографии'],
+    ['ativ', 'depact', 'активность депутатов'], ['req', 'depact', 'вопросы + ответы'],
     ['tc', 'parties', 'строки реестра + URL логотипов'],
     ['glos', 'glosmjs', 'HTML'],
     ['parties', 'deplib', 'депутаты с местами + биографии'],
@@ -427,36 +491,46 @@ history/2026-10-02.json   ← манифест, пишется последни�
     ['deplib', 'djson', 'writeOut'],
     ['votes', 'vjson', 'строки'], ['votes', 'actlib', 'строки + themeOf'],
     ['actlib', 'ajson', 'byParty'],
+    ['djson', 'depact', 'у кого есть страница'], ['vjson', 'depact', 'поимённые депутаты + квитанция'],
+    ['depact', 'dajson', 'файл на депутата'], ['depact', 'shjson', 'инициативы + вопросы, один раз'],
     ['glosmjs', 'gjson', 'термины'],
-    ['ingest', 'qjson', 'устаревшее'],
-    ['c-raw', 'raw', 'копия с именем-хешем', true],
+    ['c-raw', 'raw', 'копия по хешу', true],
     ['pjson', 'spar', 'один GET'], ['djson', 'sdep', 'один GET'], ['vjson', 'svot', 'один GET'], ['ajson', 'sact', 'один GET'], ['gjson', 'sglo', 'один GET'],
-    ['logos', 'uparties', '<img>'], ['logos', 'uparty', '<img>'],
-    ['spar', 'prov', 'register(sources)'], ['sdep', 'prov', 'register(sources)'], ['svot', 'prov', 'register(sources)'], ['sact', 'prov', 'register(sources)'], ['sglo', 'prov', 'register(sources)'],
+    ['dajson', 'sdact', 'GET на депутата'], ['shjson', 'sdact', 'один GET'], ['archjson', 'sarch', 'один GET'],
+    ['logos', 'uparties', '<img>'], ['logos', 'udeps', '<img>'],
+    ['spar', 'prov', 'register(sources)'], ['sdep', 'prov', 'register(sources)'], ['svot', 'prov', 'register(sources)'], ['sact', 'prov', 'register(sources)'], ['sdact', 'prov', 'register(sources)'], ['sglo', 'prov', 'register(sources)'],
     ['spar', 'uparties', 'file$'], ['spar', 'uparty', 'file$'], ['spar', 'udeps', 'file$'], ['spar', 'udep', 'file$'], ['spar', 'ugame', 'slugOf'], ['spar', 'usrc', 'file$'],
     ['sdep', 'udeps', 'file$'], ['sdep', 'udep', 'file$'], ['sdep', 'usrc', 'file$'],
-    ['svot', 'ugame', 'голосования'], ['svot', 'uvotes', 'file$'], ['svot', 'uparty', 'строки голосований'], ['svot', 'usrc', 'file$'],
-    ['sact', 'uparty', 'byParty[code]'],
+    ['svot', 'ugame', 'голосования'], ['svot', 'uvotes', 'file$'], ['svot', 'uparty', 'строки голосований'], ['svot', 'udep', 'строки голосований'], ['svot', 'usrc', 'file$'],
+    ['sact', 'uparty', 'byParty[code]'], ['sact', 'usrc', 'file$'],
+    ['sdact', 'udep', 'get(id) + shared$'], ['sdact', 'usrc', 'shared$'],
     ['sglo', 'uterm', 'lookup()'], ['sglo', 'usrc', 'квитанция'],
     ['score', 'ugame', 'score()'],
     ['uchip', 'prov', 'open(receipt)'],
     ['prov', 'upanel', 'receipt()'], ['prov', 'usrc', 'allSources()'],
-    ['raw', 'upanel', 'ссылка «A nossa cópia»', true],
-    ['job', 'run', 'npm run data'], ['job', 'history', 'данные изменились?'],
-    ['run', 'parties', 'запускает'], ['run', 'votes', 'запускает'], ['run', 'glosmjs', 'запускает'],
-    ['raw', 'archive', 'новые копии'], ['archive', 'r2', 'original/<дата>/<sha12>-<файл>'],
+    ['sarch', 'upanel', 'urlOf() · rule()'], ['sarch', 'usrc', 'urlOf() · rule()'],
+    ['r2', 'upanel', '«A nossa cópia» · arquivo.relator.pt'],
+    ['loaderr', 'ushell', 'failed()'],
+    ['job', 'run', 'npm run data'], ['job', 'archive', 'затем archive.mjs'], ['job', 'history', 'npm run history'], ['job', 'wrangler', 'сборка + wrangler deploy'],
+    ['jobtest', 'wrangler', 'versions upload --preview-alias master'],
+    ['run', 'parties', 'запускает'], ['run', 'votes', 'запускает'], ['run', 'glosmjs', 'запускает'], ['run', 'depact', 'запускает'],
+    ['raw', 'archive', 'новые копии, проверка SHA-256'], ['logos', 'archive', 'и логотипы'],
+    ['archive', 'r2', 'original/<дата>/<sha12>-<файл>'], ['archive', 'archjson', 'пишет'],
     ['pjson', 'history', 'готовый JSON'], ['djson', 'history', 'готовый JSON'], ['vjson', 'history', 'готовый JSON'], ['ajson', 'history', 'готовый JSON'], ['gjson', 'history', 'готовый JSON'],
+    ['dajson', 'history', 'готовый JSON'], ['shjson', 'history', 'готовый JSON'], ['archjson', 'history', 'готовый JSON'],
     ['history', 'r2', 'history/<дата>/'], ['history', 'hjson', 'полные дни']
   ];
 
-  // Where each official file is published. AR datasets are downloaded through a signed link found on these pages.
+  // Где публикуется каждый официальный файл. Наборы AR скачиваются по подписанной ссылке с этих страниц.
   var AR_PAGE = 'https://www.parlamento.pt/Cidadania/Paginas/';
   var SRC_LINKS = {
-    folder: [['Главная открытых данных (Dados Abertos)', AR_PAGE + 'dadosabertos.aspx'], ['DAInformacaoBase.aspx', AR_PAGE + 'DAInformacaoBase.aspx'], ['DAComposicaoOrgaos.aspx', AR_PAGE + 'DAComposicaoOrgaos.aspx'], ['DAIniciativas.aspx', AR_PAGE + 'DAIniciativas.aspx'], ['DARegistoBiografico.aspx', AR_PAGE + 'DARegistoBiografico.aspx']],
+    folder: [['Главная открытых данных (Dados Abertos)', AR_PAGE + 'dadosabertos.aspx'], ['DAInformacaoBase.aspx', AR_PAGE + 'DAInformacaoBase.aspx'], ['DAComposicaoOrgaos.aspx', AR_PAGE + 'DAComposicaoOrgaos.aspx'], ['DAIniciativas.aspx', AR_PAGE + 'DAIniciativas.aspx'], ['DARegistoBiografico.aspx', AR_PAGE + 'DARegistoBiografico.aspx'], ['DAAtividadeDeputado.aspx', AR_PAGE + 'DAAtividadeDeputado.aspx'], ['DAPerguntasRequerimentos.aspx', AR_PAGE + 'DAPerguntasRequerimentos.aspx']],
     base: [['Страница набора Informação Base', AR_PAGE + 'DAInformacaoBase.aspx']],
     orgaos: [['Страница набора Composição de Órgãos', AR_PAGE + 'DAComposicaoOrgaos.aspx']],
     ini: [['Страница набора Iniciativas', AR_PAGE + 'DAIniciativas.aspx']],
     bio: [['Страница набора Registo Biográfico', AR_PAGE + 'DARegistoBiografico.aspx']],
+    ativ: [['Страница набора Atividade dos Deputados', AR_PAGE + 'DAAtividadeDeputado.aspx']],
+    req: [['Страница набора Perguntas e Requerimentos', AR_PAGE + 'DAPerguntasRequerimentos.aspx']],
     tc: [['Tribunal Constitucional · список партий', 'https://www.tribunalconstitucional.pt/tc/partidos.html']],
     glos: [['Assembleia da República · Glossário', 'https://www.parlamento.pt/Paginas/Glossario.aspx']]
   };
@@ -464,7 +538,7 @@ history/2026-10-02.json   ← манифест, пишется последни�
   var DIRECT_NOTE = 'Скачивается напрямую по этому адресу.';
 
   // ----- geometry
-  var G = { x: 20, y: 640, w: 508, h: 116 };
+  var G = { x: 20, y: 622, w: 508, h: 116 };
   var CW = 156, CH = 34;
   var byId = {};
   N.forEach(function (n) {
@@ -528,8 +602,8 @@ history/2026-10-02.json   ← манифест, пишется последни�
   el('line', { x1: bx, y1: 10, x2: bx, y2: H - 6, 'class': 'boundary' }, svg);
   var t1 = el('text', { x: bx - 12, y: 24, 'text-anchor': 'end', 'class': 'time-h' }, svg); t1.textContent = 'СБОРКА · ежедневная задача (05:00 UTC) или вручную';
   var t2 = el('text', { x: bx + 12, y: 24, 'class': 'time-h' }, svg); t2.textContent = 'РАБОТА САЙТА · статический сайт в браузере';
-  var t3 = el('text', { x: bx - 8, y: H - 52, 'text-anchor': 'middle', 'class': 'lane-h', transform: 'rotate(-90 ' + (bx - 8) + ' ' + (H - 52) + ')' }, svg);
-  t3.textContent = 'ng build копирует public/ → dist/';
+  var t3 = el('text', { x: bx - 8, y: H - 190, 'text-anchor': 'middle', 'class': 'lane-h', transform: 'rotate(-90 ' + (bx - 8) + ' ' + (H - 190) + ')' }, svg);
+  t3.textContent = 'ng build копирует public/ → dist/ (без data/raw/)';
 
   // official.mjs group frame
   var gf = el('g', { 'class': 'node', 'data-id': 'official', tabindex: 0 }, svg);
@@ -537,8 +611,8 @@ history/2026-10-02.json   ← манифест, пишется последни�
   el('rect', { x: G.x, y: G.y, width: G.w, height: G.h, rx: 10, fill: 'transparent' }, gf);
   var gt = el('text', { x: G.x + 12, y: G.y + 20, 'class': 'group-t' }, gf); gt.textContent = 'lib/official.mjs';
   var gs = el('text', { x: G.x + 132, y: G.y + 20, 'class': 'group-s' }, gf); gs.textContent = 'общие функции, их импортирует каждый скрипт';
-  byId.official = { id: 'official', lane: 'scr', t: 'tools/lib/official.mjs', rel: ['parties', 'votes', 'glosmjs', 'deplib', 'actlib'],
-    tip: '<p>Импортируется каждым скриптом. Здесь в одном месте вся логика скачивания, хешей и «квитанций», поэтому каждый скрипт занимается только своим разбором. Нажмите <i>i</i> у каждой функции, чтобы узнать подробности.</p><p>Пути: <code>ROOT</code> = корень репозитория, <code>OUT_DIR</code> = <code>web/public/data</code>, <code>RAW_DIR</code> = <code>…/data/raw</code>.</p>' };
+  byId.official = { id: 'official', lane: 'scr', t: 'tools/lib/official.mjs', rel: ['parties', 'votes', 'glosmjs', 'deplib', 'actlib', 'depact'],
+    tip: '<p>Импортируется каждым скриптом. Здесь в одном месте вся логика скачивания, хешей и «квитанций», поэтому каждый скрипт занимается только своим разбором. Нажмите <i>i</i> у каждой функции, чтобы узнать подробности.</p><p>Пути: <code>ROOT</code> = корень репозитория, <code>OUT_DIR</code> = <code>web/public/data</code>, <code>RAW_DIR</code> = <code>…/data/raw</code>.</p><p>Здесь же <code>ACCEPT_DATA_DROP</code> и <code>warnAccepted()</code>: обход трёх защитных остановок, который печатает каждое принятое изменение строкой <code>::warning::</code>.</p>' };
 
   var edgeEls = [];
   var gEdges = el('g', {}, svg);
@@ -643,8 +717,7 @@ history/2026-10-02.json   ← манифест, пишется последни�
     var n = byId[id];
     var ins = edgeEls.filter(function (e) { return e.b.id === id; }).map(function (e) { return esc(e.a.t) + ' <span class="hint">(' + esc(e.label) + ')</span>'; });
     var outs = edgeEls.filter(function (e) { return e.a.id === id; }).map(function (e) { return esc(e.b.t) + ' <span class="hint">(' + esc(e.label) + ')</span>'; });
-    var title = n.t;
-    if (['uchip', 'uterm', 'upanel'].indexOf(id) >= 0) title = 'core/' + (id === 'uterm' ? 'glossary/' : 'provenance/') + n.t;
+    var title = n.full || n.t;
     var io = '';
     if (ins.length || outs.length) {
       io = '<div class="io">' + (ins.length ? '<div><b>Получает из</b><br>' + ins.join('<br>') + '</div>' : '') + (outs.length ? '<div><b>Передаёт в</b><br>' + outs.join('<br>') + '</div>' : '') + '</div>';

@@ -106,7 +106,7 @@ export class TermComponent implements OnDestroy {
   onPointerLeave(event: PointerEvent): void {
     if (event.pointerType !== 'mouse' || this.pinned) return;
     clearTimeout(this.closeTimer);
-    this.closeTimer = setTimeout(() => this.close(), 250);
+    this.closeTimer = setTimeout(() => this.close(), 80);
   }
 
   /** Keyboard focus moving to something outside (no target = a click elsewhere, handled below). */

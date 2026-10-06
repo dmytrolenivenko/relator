@@ -87,18 +87,41 @@ dd { margin: 0; }
 
 .verdict { margin: 0; font-size: 18px; }
 .ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.ranking li {
-  display: grid; grid-template-columns: 70px 1fr 48px auto; grid-template-areas: "party track pct src" ". detail detail .";
-  align-items: center; gap: 2px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
+.ranking > li {
+  display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; grid-template-areas: "party score src";
+  align-items: start; gap: 2px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 14px 6px 8px;
 }
-.ranking li.lead { border-color: var(--green); }
-.party { grid-area: party; font: 600 14px var(--mono); color: var(--ink); text-decoration: none; }
+.ranking > li.lead { border-color: var(--green); }
+.party { grid-area: party; padding: 6px 0 0 6px; font: 600 14px var(--mono); color: var(--ink); text-decoration: none; }
 a.party:hover { color: var(--green); text-decoration: underline; }
+/* Bar, percentage and points: one button that opens the question-by-question list. */
+.score-btn {
+  grid-area: score; display: grid; grid-template-columns: minmax(0, 1fr) 48px 12px; grid-template-areas: "track pct caret" "detail detail detail";
+  align-items: center; gap: 2px 12px; width: 100%; font: inherit; color: inherit; background: none; border: 0;
+  padding: 4px 6px; border-radius: 6px; cursor: pointer; text-align: left;
+}
+.score-btn:hover { background: var(--bg); }
+.score-btn.on { background: var(--green-soft); }
+.score-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.caret { grid-area: caret; color: var(--muted); transition: transform .15s; }
+.score-btn.on .caret { transform: rotate(90deg); color: var(--green); }
 .track { grid-area: track; height: 10px; background: var(--bg); border-radius: 5px; overflow: hidden; }
+.score-btn:hover .track, .score-btn.on .track { background: var(--surface); }
 .track span { display: block; height: 100%; background: var(--green); }
 .pct { grid-area: pct; text-align: right; font-size: 15px; }
 .detail { grid-area: detail; font-size: 12px; color: var(--muted); }
-.ranking vp-src { grid-area: src; }
+.ranking vp-src { grid-area: src; padding-top: 4px; }
+
+.per-q { grid-column: 1 / -1; display: grid; gap: 6px; margin: 4px 0 6px 6px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.per-q ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.per-q li { display: grid; gap: 2px; font-size: 13.5px; }
+.per-q a { color: var(--ink); line-height: 1.4; overflow-wrap: anywhere; }
+.per-q a:hover { color: var(--green); }
+.pq-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; font-size: 12.5px; color: var(--muted); }
+.pq-line strong { color: var(--ink); font-weight: 600; }
+.pq-pos { display: inline-flex; align-items: center; gap: 6px; }
+.pq-line em { margin-left: auto; font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pq-sum { margin: 0; font-size: 12.5px; font-weight: 600; text-align: right; }
 
 .rule { font-size: 13.5px; color: var(--muted); }
 .rule summary { cursor: pointer; color: var(--ink); }

@@ -5,11 +5,12 @@ import { RouterLink } from '@angular/router';
 import { ActivityService } from '../../core/activity.service';
 import { pageTitle } from '../../core/page-title';
 import { TermComponent } from '../../core/glossary/term.component';
-import { Initiative } from '../../core/models/activity.models';
+import { ActivityFile, Initiative } from '../../core/models/activity.models';
 import { Deputy } from '../../core/models/party.models';
-import { Vote } from '../../core/models/vote.models';
+import { Position, Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
-import { ptDate } from '../votes/vote-receipts';
+import { POSITION_LABEL, ptDate, voteItems } from '../votes/vote-receipts';
+import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { PartiesService } from '../../core/parties.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
@@ -17,6 +18,9 @@ import { BIO_URL, DEPUTIES_LIST_URL, GROUPS_URL, REGISTER_URL, partyCardItems, r
 import { NO_THEME_LABEL, allyItems, closestItems, contestedItems, lawItems, profileItems, proposalItems, summaryItems, themeItems } from './activity-receipts';
 import { InitiativeListComponent } from './initiative-list.component';
 import { VoteListComponent } from './vote-list.component';
+
+const ALLY_PAGE = 20;
+const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x === 'C' || x === 'A';
 
 /** One party: identity, seats, leader, deputies by district, what it proposes, who it votes with. */
 @Component({
@@ -121,6 +125,56 @@ export class PartyComponent {
     const f = this.activityFile(), a = this.activity();
     return f && a ? a.initiatives.map(id => f.initiatives[id]) : [];
   });
+
+  /** "Com quem vota": the pair whose votes are listed, which half, how many shown. */
+  readonly allyTab = signal<'diff' | 'same'>('diff');
+  readonly allyLimit = signal(ALLY_PAGE);
+  readonly allyPage = ALLY_PAGE;
+
+  toggleAlly(code: string): void {
+    this.allyTab.set('diff');
+    this.allyLimit.set(ALLY_PAGE);
+    this.toggle('ally:' + code);
+  }
+
+  setAllyTab(tab: 'diff' | 'same'): void {
+    this.allyTab.set(tab);
+    this.allyLimit.set(ALLY_PAGE);
+  }
+
+  /**
+   * The votes behind one pair's percentage, same rule as tools/lib/activity.mjs: first-reading votes not marked
+   * unanimous, counted once, where both groups have a single position (F, C or A). diff + same = compared.
+   */
+  readonly allyVotes = computed(() => {
+    const key = this.open(), me = this.party()?.code;
+    if (!me || !key?.startsWith('ally:')) return null;
+    const other = key.slice(5);
+    const diff: Vote[] = [], same: Vote[] = [];
+    for (const v of this.votesFile()?.votes ?? []) {
+      if (v.unanimous || v.duplicateOf || !v.vote.positions) continue;
+      const a = v.vote.positions[me], b = v.vote.positions[other];
+      if (!isSingle(a) || !isSingle(b)) continue;
+      (a === b ? same : diff).push(v);
+    }
+    return { other, diff, same };
+  });
+
+  readonly allyShown = computed(() => {
+    const x = this.allyVotes();
+    return x ? (this.allyTab() === 'diff' ? x.diff : x.same).slice(0, this.allyLimit()) : [];
+  });
+
+  allyVoteItems(f: ActivityFile, code: string, x: { other: string; diff: Vote[]; same: Vote[] }): ReceiptItem[] {
+    return [{
+      label: `${code} e ${x.other}: votações que contam`,
+      value: `${x.diff.length} em sentido diferente + ${x.same.length} no mesmo sentido = ${x.diff.length + x.same.length}`,
+      src: f.src.allies
+    }];
+  }
+
+  readonly positionLabel = POSITION_LABEL;
+  readonly voteItems = voteItems;
 
   readonly profileRows = computed(() => {
     const a = this.activity();
