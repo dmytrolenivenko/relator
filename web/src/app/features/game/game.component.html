@@ -2,19 +2,29 @@
   @switch (step()) {
 
     @case ('setup') {
-      <section class="head">
-        <p class="eyebrow"><vp-term t="Legislatura">Legislatura</vp-term> {{ f.legislature }}</p>
-        <h1>Vota tu</h1>
+      <!-- The game's own look: a deep green block, so it reads as something to do, not something to read. -->
+      <section class="hero">
+        <p class="eyebrow"><span class="tag">Vota tu</span> Legislatura {{ f.legislature }}</p>
+        <h1>Descobre quem vota como tu</h1>
         <p class="lede">
-          Vota em <vp-term t="Votação na Generalidade">votações na generalidade</vp-term> reais do
-          <vp-term t="Plenário da Assembleia da República">plenário</vp-term> e vê que partidos votaram como tu.
+          Vota em votações na generalidade reais do plenário e vê que partidos votaram como tu.
           Quem propôs e o resultado só aparecem depois de responderes.
         </p>
-        <vp-checked [files]="checkedFiles()" />
+        <ol class="steps" aria-label="Como funciona">
+          <li><span class="num">1</span>Escolhe os temas</li>
+          <li><span class="num">2</span>Escolhe o período</li>
+          <li><span class="num">3</span>Vota em cada proposta</li>
+          <li><span class="num">4</span>Vê quem votou como tu</li>
+        </ol>
       </section>
+      <vp-checked [files]="checkedFiles()" />
+
+      @if (badLink()) {
+        <p class="bad-link" role="status">A ligação não deu um resultado válido com os dados atuais.</p>
+      }
 
       <section class="panel" aria-labelledby="g-themes">
-        <h2 id="g-themes">Temas</h2>
+        <h2 id="g-themes"><span class="num">1</span>Escolhe os temas</h2>
         <p class="hint">O tema é a <vp-term t="Comissões Parlamentares Permanentes">comissão parlamentar</vp-term> competente indicada pelo Parlamento.
           <vp-src [src]="f.themesSrc" label="Lista de temas (comissões permanentes)" [value]="f.themes.length + ' comissões'" /></p>
         <div class="chips">
@@ -31,7 +41,7 @@
       </section>
 
       <section class="panel" aria-labelledby="g-period">
-        <h2 id="g-period">Período</h2>
+        <h2 id="g-period"><span class="num">2</span>Período e número de perguntas</h2>
         <div class="row">
           <label>De
             <select id="g-from" [ngModel]="from() || months()[0]" (ngModelChange)="from.set($event)">
@@ -72,17 +82,19 @@
             <vp-src [items]="poolItems()" title="Votações para o Vota tu" />
           </p>
         }
-        <button type="button" class="vote" [disabled]="!pool().length" (click)="start()">Votar</button>
+        <button type="button" class="vote" [disabled]="!pool().length" (click)="start()">Começar a votar</button>
       </div>
     }
 
     @case ('play') {
       @if (current(); as v) {
-        <div class="progress">
-          <span>Pergunta {{ index() + 1 }} de {{ questions().length }}</span>
-          @if (answers().length) { <button type="button" class="link" (click)="finish()">Terminar e ver o resultado</button> }
+        <div class="play-bar">
+          <div class="progress">
+            <span><span class="tag">Vota tu</span> Pergunta <b>{{ index() + 1 }}</b> de {{ questions().length }}</span>
+            @if (answers().length) { <button type="button" class="link" (click)="finish()">Terminar e ver o resultado</button> }
+          </div>
+          <div class="bar" aria-hidden="true"><span [style.width.%]="100 * (index() + (currentAnswer() ? 1 : 0)) / questions().length"></span></div>
         </div>
-        <div class="bar" aria-hidden="true"><span [style.width.%]="100 * (index() + (currentAnswer() ? 1 : 0)) / questions().length"></span></div>
 
         <article class="question">
           <div class="meta">
@@ -148,8 +160,8 @@
 
     @case ('results') {
       @if (result(); as r) {
-      <section class="head">
-        <p class="eyebrow">Resultado</p>
+      <section class="hero result-head">
+        <p class="eyebrow"><span class="tag">Vota tu</span> Resultado</p>
         <h1>Quem votou como tu</h1>
         <p class="lede">
           {{ r.answered }} {{ r.answered === 1 ? 'resposta' : 'respostas' }}@if (r.skipped) {, {{ r.skipped }} {{ r.skipped === 1 ? 'saltada' : 'saltadas' }}}.
@@ -160,15 +172,40 @@
       @if (!r.answered) {
         <p class="empty">Não respondeste a nenhuma pergunta, por isso não há nada para comparar.</p>
       } @else {
-        <p class="verdict">
-          @if (r.leaders.length === 1) {
-            Mais perto das tuas respostas: <strong>{{ r.leaders[0] }}</strong>
-          } @else if (r.leaders.length > 1) {
-            Empate entre <strong>{{ r.leaders.join(', ') }}</strong>: a mesma percentagem.
-          } @else {
-            Nenhuma pergunta respondida conta: nenhum partido tem uma posição única na linha oficial.
-          }
-        </p>
+        <section class="summary" aria-label="Resumo do resultado">
+          <div class="closest">
+            @if (r.leaders.length ? r.scores[0] : null; as top) {
+              <span class="closest-label">Mais perto das tuas respostas</span>
+              <span class="closest-main">
+                <strong class="closest-code">{{ r.leaders.join(', ') }}</strong>
+                <span class="closest-pct">{{ top.percentage }}%</span>
+                <vp-src [items]="scoreItems(top)" [title]="'Concordância com ' + top.party" />
+              </span>
+              @if (r.leaders.length === 1) {
+                <span class="closest-pts">{{ top.points }} de {{ top.max }} pontos em {{ top.max / 2 }} {{ top.max === 2 ? 'pergunta' : 'perguntas' }}</span>
+              } @else {
+                <span class="closest-pts">Empate entre {{ r.leaders.join(', ') }}: a mesma percentagem.</span>
+              }
+            } @else {
+              <span class="closest-pts">Nenhuma pergunta respondida conta: nenhum partido tem uma posição única na linha oficial.</span>
+            }
+          </div>
+          <div class="share">
+            @if (canShare) {
+              <button type="button" class="btn primary" (click)="share()">Partilhar</button>
+            }
+            <button type="button" class="btn" [class.primary]="!canShare" [class.secondary]="canShare" (click)="copyLink()">Copiar ligação</button>
+            <p class="share-status" role="status">
+              @if (copyState() === 'ok') { Ligação copiada }
+            </p>
+            @if (copyState() === 'manual') {
+              <label class="manual">Copia a ligação:
+                <input type="text" readonly [value]="shareUrl()" (focus)="$any($event.target).select()">
+              </label>
+            }
+            <p class="share-note">A ligação guarda só as tuas respostas. Sem dados pessoais.</p>
+          </div>
+        </section>
 
         <ol class="ranking">
           @for (s of r.scores; track s.party) {
@@ -182,9 +219,11 @@
                       [attr.aria-expanded]="openParties().has(s.party)" [attr.aria-controls]="openParties().has(s.party) ? 'g-pq-' + $index : null" (click)="toggleParty(s.party)">
                 <span class="sr-only">{{ s.party }}, pergunta a pergunta: </span>
                 <span class="track" aria-hidden="true"><span [style.width.%]="s.percentage ?? 0"></span></span>
-                <strong class="pct">{{ s.percentage === null ? '—' : s.percentage + '%' }}</strong>
-                <span class="caret" aria-hidden="true">›</span>
-                <span class="detail">{{ s.points }} de {{ s.max }} pontos · {{ s.max / 2 }} {{ s.max === 2 ? 'pergunta' : 'perguntas' }}</span>
+                <span class="nums">
+                  <strong class="pct">{{ s.percentage === null ? '—' : s.percentage + '%' }}</strong>
+                  <span class="detail">{{ s.points }} de {{ s.max }} pontos · {{ s.max / 2 }} {{ s.max === 2 ? 'pergunta' : 'perguntas' }}</span>
+                </span>
+                <span class="caret" aria-hidden="true">{{ openParties().has(s.party) ? '−' : '+' }}</span>
               </button>
               <vp-src [items]="scoreItems(s)" [title]="'Concordância com ' + s.party" />
               @if (openParties().has(s.party)) {
@@ -216,11 +255,6 @@
 
       <section class="breakdown" aria-labelledby="g-detail">
         <h2 id="g-detail">Pergunta a pergunta</h2>
-        <div class="legend" aria-hidden="true">
-          <span><i class="pos F"></i>A favor</span><span><i class="pos C"></i>Contra</span>
-          <span><i class="pos A"></i>Abstenção</span><span><i class="pos M"></i>Em mais de uma coluna</span>
-          <span><i class="pos X"></i>Ausente</span><span><i class="pos none"></i>Não consta</span>
-        </div>
         <ol class="list">
           @for (p of played(); track p.vote.id) {
             <li class="row-q">
@@ -230,22 +264,17 @@
                 <span class="res" [class.ok]="p.vote.result.value === 'Aprovado'" [class.no]="p.vote.result.value === 'Rejeitado'">{{ p.vote.result.value ?? '—' }}</span>
                 <vp-src class="chip" [items]="items(p.vote)" [title]="p.vote.type.value + ' ' + p.vote.number" />
               </div>
-              <h3>{{ p.vote.title.value }}</h3>
+              <h3><a [routerLink]="['/votacao', p.vote.id]">{{ p.vote.title.value }}</a></h3>
               <p class="you">Tu: <strong>{{ answerLabel[p.answer] }}</strong> · Proposto por {{ authors(p.vote) }}</p>
-              <ul class="parties compact">
-                @for (party of f.parties; track party) {
-                  <li [title]="party + ': ' + positionText(p.vote, party) + (p.answer !== 'skip' ? ' (' + pointsFor(p.vote, p.answer, party) + ')' : '')">
-                    <i [class]="'pos ' + (positionOf(p.vote, party) ?? 'none')"></i>{{ party }}<span class="sr-only">: {{ positionText(p.vote, party) }}</span>
-                    @if (p.answer !== 'skip') { <em>{{ pointsFor(p.vote, p.answer, party) }}</em> }
-                  </li>
-                }
-              </ul>
+              <vp-vote-columns [vote]="p.vote" [parties]="f.parties" [note]="pointNotes().get(p.vote.id)" />
             </li>
           }
         </ol>
       </section>
 
-      <button type="button" class="next" (click)="again()">Votar outra vez</button>
+      <div class="end">
+        <button type="button" class="next" (click)="again()">Votar outra vez</button>
+      </div>
       }
     }
   }

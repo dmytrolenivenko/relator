@@ -13,7 +13,7 @@
  *      machine (CI) only needs the copies it downloaded this run. Looked up by name, not by day:
  *      an unchanged file gets a new download time on every run, and must not be stored again;
  *   2. not there → checks the local copy has the SHA-256 written in its receipt (stops if it is
- *      missing or differs) and uploads it as "original/<today, UTC>/<first 12 of sha256>-<file name>"
+ *      missing or differs) and uploads it as "original/<today, UTC>/<source id, or logos>/<first 12 of sha256>-<file name>"
  *      (same name as the local copy in raw/), create-only (an existing name is never touched);
  *      the request is signed over the SHA-256 of the bytes, so R2 rejects a corrupted upload.
  *      Every run first checks the public address serves the bucket (a file uploaded while it does
@@ -53,7 +53,8 @@ const PREFIX = 'original/';
 const nameOf = f => `${f.sha256.slice(0, 12)}-${f.fileName}`;
 // The day the file enters the archive (UTC). A file already there keeps its first day (see archivedNames).
 const TODAY = new Date().toISOString().slice(0, 10);
-const keyOf = f => `${PREFIX}${TODAY}/${nameOf(f)}`;
+// One folder per day, then one per source (receipt id without its hash, e.g. "ar-iniciativas"; party logos in "logos").
+const keyOf = f => `${PREFIX}${TODAY}/${f.folder}/${nameOf(f)}`;
 // S3 lists keys XML-escaped.
 const unescapeXml = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 const apiUrl = key => `${endpoint}/${config.bucket}/${key}`;
@@ -64,6 +65,9 @@ async function s3(method, key, body, extraHeaders = {}) {
   const headers = signS3({ method, url, headers: extraHeaders, body: body ?? '', accessKeyId, secretAccessKey });
   return fetch(url, { method, headers, body });
 }
+
+/** Every file in original/, key → bytes: the site's Histórico lists them all (filled by archivedNames, then by uploads). */
+const everything = new Map();
 
 /** Every key already in original/, by file name ("<sha12>-<file>") → its key, earliest day first. */
 async function archivedNames() {
@@ -76,10 +80,12 @@ async function archivedNames() {
     const res = await fetch(url, { headers: signS3({ method: 'GET', url, accessKeyId, secretAccessKey }) });
     if (!res.ok) throw new Error(`Listing ${PREFIX} failed: HTTP ${res.status} ${await res.text()}`);
     const xml = await res.text();
-    for (const [, raw] of xml.matchAll(/<Key>([^<]+)<\/Key>/g)) {
-      const key = unescapeXml(raw);
+    for (const [, entry] of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
+      const key = unescapeXml(entry.match(/<Key>([^<]+)<\/Key>/)?.[1] ?? '');
       const name = key.split('/').pop();
-      if (name && !byName.has(name)) byName.set(name, key); // keys come sorted, so the earliest day wins; "folder" keys skipped
+      if (!name) continue; // "folder" keys
+      if (!byName.has(name)) byName.set(name, key); // keys come sorted, so the earliest day wins
+      everything.set(key, Number(entry.match(/<Size>(\d+)<\/Size>/)?.[1] ?? 0));
     }
     // A partial list would upload known files again, forever: stop instead.
     const truncated = /<IsTruncated>true<\/IsTruncated>/.test(xml);
@@ -102,9 +108,9 @@ const dataFiles = fs.readdirSync(OUT_DIR, { recursive: true })
   .filter(f => f.endsWith('.json') && f !== 'archive.json' && !f.startsWith(`raw${path.sep}`) && !f.startsWith(`logos${path.sep}`));
 for (const name of dataFiles) {
   const data = JSON.parse(fs.readFileSync(path.join(OUT_DIR, name), 'utf8'));
-  for (const s of data.sources ?? []) files.set(s.sha256, { sha256: s.sha256, fileName: s.fileName, local: localCopy(s.copy), label: s.id });
+  for (const s of data.sources ?? []) files.set(s.sha256, { sha256: s.sha256, fileName: s.fileName, local: localCopy(s.copy), label: s.id, folder: s.id.split(':')[0] });
   for (const p of data.parties ?? []) {
-    if (p.logo) files.set(p.logo.sha256, { sha256: p.logo.sha256, fileName: path.basename(p.logo.path), local: localCopy(p.logo.path), label: `logo ${p.code}` });
+    if (p.logo) files.set(p.logo.sha256, { sha256: p.logo.sha256, fileName: path.basename(p.logo.path), local: localCopy(p.logo.path), label: `logo ${p.code}`, folder: 'logos' });
   }
 }
 if (!files.size) throw new Error('No receipts found in web/public/data — run the data scripts first.');
@@ -148,6 +154,7 @@ for (const f of files.values()) {
   if (!back.ok) throw new Error(`Archived ${key} is not readable at ${readUrl(key)}: HTTP ${back.status}`);
   if (sha256(Buffer.from(await back.arrayBuffer())) !== f.sha256) throw new Error(`Archived ${key} does not match its fingerprint when read back. Investigate.`);
   archived[f.sha256] = readUrl(key);
+  everything.set(key, buf.length);
   uploaded++;
 }
 
@@ -157,9 +164,11 @@ for (const f of files.values()) {
 fs.writeFileSync(path.join(OUT_DIR, 'archive.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
   publicUrl,
-  rule: 'Cópia permanente de cada ficheiro oficial e símbolo usados, guardada em "original/<dia em que entrou no arquivo, UTC>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>" ' +
+  rule: 'Cópia permanente de cada ficheiro oficial e símbolo usados, guardada em "original/<dia em que entrou no arquivo, UTC>/<fonte (ou logos, para os símbolos dos partidos)>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>" ' +
     'num arquivo com uma regra que impede alterar ou apagar ficheiros. As páginas HTML são guardadas como texto, sem alterar um byte.',
-  files: archived
+  files: archived,
+  // Every file the archive holds, also those the current data no longer uses: read from the bucket, never typed.
+  all: [...everything].sort(([a], [b]) => a.localeCompare(b)).map(([key, bytes]) => ({ key: key.slice(PREFIX.length), url: readUrl(key), bytes }))
 }, null, 2));
 
 console.log(`${Object.keys(archived).length} ficheiros no arquivo (${uploaded} novos, verificados pela impressão digital).`);

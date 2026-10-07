@@ -20,7 +20,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { OUT_DIR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, writeOut } from './lib/official.mjs';
+import { OUT_DIR, LIVE_DIR, ACCEPT_DATA_DROP, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, versionDay, writeOut } from './lib/official.mjs';
 import { buildDeputies } from './lib/deputies.mjs';
 
 const LOGO_DIR = path.join(OUT_DIR, 'logos');
@@ -198,38 +198,47 @@ for (const p of register.parties) for (const c of codesOf(p.sigla)) {
   registerByCode.set(c, p);
 }
 
-// Files that read fine but look wrong against the published data (same legislature only; a new one starts
-// from scratch). Checked before any logo or JSON is written: a stop leaves the published folder as it was.
-// VP_ACCEPT_DATA_DROP=1 publishes anyway, after checking the official sites that the change is real.
+// Files that read fine but changed much more than usual against the published data (same legislature only;
+// a new one starts from scratch). Published as the files give them, with a flag the site shows: the official
+// export has dropped records it still shows on its own pages. A flag keeps its first baseline (value and day of
+// that file version) until the value is back within the tolerance. VP_ACCEPT_DATA_DROP=1 = the change is real, no flag.
 const SEAT_TOTAL_TOLERANCE = 5;        // seat holders + deputies without a current status: at most this change
 const PARTY_SEAT_CHANGE_MIN = 3;       // a party in Parliament: at most max(this, share below × published seats)
 const PARTY_SEAT_CHANGE_SHARE = 0.25;
 const REGISTER_DROP_MAX = 2;           // parties in the Tribunal Constitucional register: at most this many fewer
 const livePartiesFile = path.join(LIVE_DIR, 'parties.json');
 const published = fs.existsSync(livePartiesFile) ? JSON.parse(fs.readFileSync(livePartiesFile, 'utf8')) : null;
+const partyFlags = [];
 if (published && published.legislature !== parliament.legislature) console.log(`legislatura nova (${published.legislature} → ${parliament.legislature}): sem comparação com os dados publicados`);
-if (published?.legislature === parliament.legislature) {
-  const changes = [];
+if (published?.legislature === parliament.legislature && !ACCEPT_DATA_DROP) {
+  /** The baseline: a flag already published keeps its own, else the published value and its file's day. */
+  const baseline = (kind, party, value, base) => {
+    const kept = (published.flags ?? []).find(f => f.kind === kind && (f.party ?? null) === party);
+    return kept ? { was: kept.was, wasDate: kept.wasDate } : { was: value, wasDate: versionDay(published, base) };
+  };
+  const flag = (kind, party, b, now) => partyFlags.push({ kind, ...(party ? { party } : {}), was: b.was, now, wasDate: b.wasDate });
+
   const total = parliament.deputies.length + parliament.noCurrentStatus.length;
-  const totalBefore = (published.totalSeats ?? 0) + (published.noCurrentStatus?.deputies?.length ?? 0);
-  if (Math.abs(total - totalBefore) > SEAT_TOTAL_TOLERANCE) changes.push(`seats counted + deputies without current status: ${totalBefore} → ${total}`);
+  const totalB = baseline('seats-total', null, (published.totalSeats ?? 0) + (published.noCurrentStatus?.deputies?.length ?? 0), 'ar-base');
+  if (Math.abs(total - totalB.was) > SEAT_TOTAL_TOLERANCE) flag('seats-total', null, totalB, total);
+
   const groupCodes = new Set(parliament.groups.map(g => g.sigla));
   const wasIn = published.parties.filter(p => p.inParliament);
   for (const code of new Set([...wasIn.map(p => p.code), ...groupCodes])) {
-    const was = wasIn.find(p => p.code === code)?.seats?.value ?? 0;
+    const b = baseline('party-seats', code, wasIn.find(p => p.code === code)?.seats?.value ?? 0, 'ar-base');
     const now = groupCodes.has(code) ? parliament.deputies.filter(d => d.party === code).length : 0;
-    if (Math.abs(now - was) > Math.max(PARTY_SEAT_CHANGE_MIN, was * PARTY_SEAT_CHANGE_SHARE)) changes.push(`${code} seats: ${was} → ${now}`);
+    if (Math.abs(now - b.was) > Math.max(PARTY_SEAT_CHANGE_MIN, b.was * PARTY_SEAT_CHANGE_SHARE)) flag('party-seats', code, b, now);
   }
-  const registeredBefore = published.parties.filter(p => p.registerCode).length;
-  if (registeredBefore - register.parties.length > REGISTER_DROP_MAX) changes.push(`parties in the Tribunal Constitucional register: ${registeredBefore} → ${register.parties.length}`);
-  const leadersBefore = published.parties.filter(p => p.leader?.value).length;
-  if (leadersBefore && !Object.keys(parliament.leaders).length) changes.push(`parliamentary leaders: ${leadersBefore} → 0`);
 
-  if (changes.length && ACCEPT_DATA_DROP) warnAccepted('sudden change in the parties data', changes);
-  else if (changes.length) {
-    throw new Error(`Parties: ${changes.length} sudden change(s) against the published data, the official files may be wrong:\n  ` +
-      changes.join('\n  ') + '\nNothing published. Check on parlamento.pt and tribunalconstitucional.pt; if the change is real, run with VP_ACCEPT_DATA_DROP=1.');
-  }
+  const registerB = baseline('register', null, published.parties.filter(p => p.registerCode).length, 'tc-registo');
+  if (registerB.was - register.parties.length > REGISTER_DROP_MAX) flag('register', null, registerB, register.parties.length);
+
+  const leadersB = baseline('leaders', null, published.parties.filter(p => p.leader?.value).length, 'ar-orgaos');
+  const leadersNow = Object.keys(parliament.leaders).length;
+  if (leadersB.was && !leadersNow) flag('leaders', null, leadersB, leadersNow);
+
+  if (partyFlags.length) console.warn('Parties: published with a flag (the official files may be wrong):\n  ' +
+    partyFlags.map(f => `${f.kind}${f.party ? ' ' + f.party : ''}: ${f.was} (${f.wasDate}) → ${f.now}`).join('\n  '));
 }
 
 const MATCH_RULE =
@@ -314,6 +323,7 @@ const out = {
   parties
 };
 
+if (partyFlags.length) out.flags = partyFlags;
 writeOut('parties.json', out);
 
 console.log(`legislatura ${out.legislature} · ${out.totalSeats} lugares`);
@@ -328,11 +338,28 @@ if (out.totalSeats !== 230) console.warn(`ATENÇÃO: ${out.totalSeats} lugares, 
 const bio = await fetchArDataset('DARegistoBiografico', 'ar-bio', 'Assembleia da República · Registo Biográfico');
 const built = buildDeputies({ deputies: parliament.deputies, bios: bio.data, legislature: parliament.legislature });
 
+// Biographies that disappear from the Registo Biográfico file: more than BIO_DROP_SHARE fewer deputies with one
+// than published → published as the file gives it, with a flag (same rules as the flags above).
+const BIO_DROP_SHARE = 0.1;
+const liveDeputiesFile = path.join(LIVE_DIR, 'deputies.json');
+const publishedDeputies = fs.existsSync(liveDeputiesFile) ? JSON.parse(fs.readFileSync(liveDeputiesFile, 'utf8')) : null;
+const deputyFlags = [];
+if (publishedDeputies?.legislature === parliament.legislature && !ACCEPT_DATA_DROP) {
+  const kept = (publishedDeputies.flags ?? []).find(f => f.kind === 'bios');
+  const was = kept ? kept.was : publishedDeputies.deputies.filter(d => d.bio).length;
+  const now = built.deputies.filter(d => d.bio).length;
+  if (now < was * (1 - BIO_DROP_SHARE)) {
+    deputyFlags.push({ kind: 'bios', was, now, wasDate: kept ? kept.wasDate : versionDay(publishedDeputies, 'ar-bio') });
+    console.warn(`Biographies: published with a flag (the official file may be wrong): ${was} → ${now}`);
+  }
+}
+
 writeOut('deputies.json', {
   generatedAt: out.generatedAt,
   legislature: parliament.legislature,
   sources: [parliament.receipts[0], bio.receipt],
-  deputies: built.deputies
+  deputies: built.deputies,
+  ...(deputyFlags.length ? { flags: deputyFlags } : {})
 }, { compact: true });
 
 console.log(`${built.deputies.length} deputados · ${built.deputies.length - built.missing.length} com biografia`);

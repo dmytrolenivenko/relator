@@ -1,4 +1,4 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -6,7 +6,6 @@ import { ActivityService } from '../../core/activity.service';
 import { pageTitle } from '../../core/page-title';
 import { TermComponent } from '../../core/glossary/term.component';
 import { ActivityFile, Initiative } from '../../core/models/activity.models';
-import { Deputy } from '../../core/models/party.models';
 import { Position, Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { POSITION_LABEL, ptDate, voteItems } from '../votes/vote-receipts';
@@ -14,7 +13,7 @@ import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { PartiesService } from '../../core/parties.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { BIO_URL, DEPUTIES_LIST_URL, GROUPS_URL, REGISTER_URL, partyCardItems, registerDate } from '../../core/provenance/party-receipts';
+import { BIO_URL, GROUPS_URL, REGISTER_URL, partyCardItems, registerDate } from '../../core/provenance/party-receipts';
 import { NO_THEME_LABEL, allyItems, closestItems, contestedItems, lawItems, profileItems, proposalItems, summaryItems, themeItems } from './activity-receipts';
 import { InitiativeListComponent } from './initiative-list.component';
 import { VoteListComponent } from './vote-list.component';
@@ -26,7 +25,7 @@ const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x ===
 @Component({
   selector: 'vp-party',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent],
+  imports: [RouterLink, SourceChipComponent, TermComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet],
   templateUrl: './party.component.html',
   styleUrl: './party.component.css'
 })
@@ -40,15 +39,6 @@ export class PartyComponent {
   private readonly title = pageTitle(() => this.loaded() ? this.party()?.name.value ?? 'Partido não encontrado' : null);
   readonly loaded = computed(() => this.file() !== undefined);
   readonly party = computed(() => this.file()?.parties.find(p => p.slug === this.slug()));
-
-  /** Deputies grouped by electoral district, in the order tools/ sorted them. */
-  readonly districts = computed(() => {
-    const groups = new Map<string, Deputy[]>();
-    for (const d of this.party()?.deputies ?? []) {
-      groups.set(d.district, [...(groups.get(d.district) ?? []), d]);
-    }
-    return [...groups.entries()].map(([name, deputies]) => ({ name, deputies }));
-  });
 
   /** Deputies of this party the official file gives no current situation for (not counted in the seats). */
   readonly gap = computed(() => (this.file()?.noCurrentStatus?.deputies ?? []).filter(x => x.party === this.party()?.code));
@@ -176,6 +166,14 @@ export class PartyComponent {
   readonly positionLabel = POSITION_LABEL;
   readonly voteItems = voteItems;
 
+  /** Highest "Todas" percentage: its bar is the dark green one (ties too). */
+  readonly topAllyPct = computed(() => Math.max(-1, ...(this.activity()?.allies ?? []).map(a => a.all.percentage ?? -1)));
+
+  /** Government tick on the agreement track, kept inside the track at 0% and 100%. */
+  tickLeft(pct: number): string {
+    return `clamp(0px, calc(${pct}% - 1.5px), calc(100% - 3px))`;
+  }
+
   readonly profileRows = computed(() => {
     const a = this.activity();
     return a ? [
@@ -216,7 +214,6 @@ export class PartyComponent {
 
   readonly identityItems = computed(() => { const p = this.party(); return p ? partyCardItems(p) : []; });
 
-  readonly deputiesListUrl = DEPUTIES_LIST_URL;
   readonly groupsUrl = GROUPS_URL;
   readonly registerDate = registerDate;
   readonly registerUrl = REGISTER_URL;

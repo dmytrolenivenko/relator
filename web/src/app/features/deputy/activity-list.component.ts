@@ -47,18 +47,19 @@ export interface ActivityRow {
   `,
   styles: `
     :host { display: grid; gap: 8px; }
-    .head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
     ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    li { display: grid; gap: 3px; padding-left: 10px; border-left: 2px solid var(--green-soft); }
+    li { display: grid; gap: 3px; padding: 2px 0 2px 12px; border-left: 3px solid var(--line); }
     a, .t { color: var(--ink); font-size: 14px; line-height: 1.4; text-decoration-color: var(--line); text-underline-offset: 3px; overflow-wrap: anywhere; }
     a:hover { color: var(--green); text-decoration-color: var(--green); }
     small { font-size: 12.5px; color: var(--muted); }
     .note { margin: 0; font-size: 12.5px; color: var(--ink); white-space: pre-line; }
-    .badge { display: inline-block; font-weight: 600; border-radius: 999px; padding: 0 8px; margin-right: 4px; }
+    .badge { display: inline-block; font-weight: 600; border-radius: 4px; padding: 0 8px; margin-right: 4px; }
     /* Neutral on purpose: whether a question was answered is the Government's doing, not a mark on the deputy. */
-    .badge.ok, .badge.no { color: var(--ink); background: var(--bg); border: 1px solid var(--line); }
-    .badge.muted { color: var(--muted); background: var(--bg); }
-    .more { justify-self: start; font: 500 12.5px var(--sans); color: var(--green); background: none; border: 1px solid var(--green); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    .badge.ok, .badge.no { color: var(--ink); background: var(--band); border: 1px solid var(--line); }
+    .badge.muted { color: var(--muted); background: var(--band); }
+    .more { justify-self: start; min-height: 40px; font: 600 14px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 16px; cursor: pointer; }
+    .more:hover { border-color: var(--green); }
   `
 })
 export class ActivityListComponent {

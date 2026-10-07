@@ -1,0 +1,67 @@
+@if (data(); as d) {
+  <section class="hemi" aria-labelledby="hemi-title">
+    <div class="hemi-head">
+      <h2 id="hemi-title"><span class="n">{{ d.totalSeats }}</span> lugares contados</h2>
+      <vp-src [src]="totalSeatsSrc()" label="Lugares contados" [value]="d.totalSeats" [verifyUrl]="groupsUrl" />
+    </div>
+
+    <!-- The pointer picks the closest seat (no need to hit a dot); a click opens that deputy. Keyboard: the legend's party links. -->
+    <svg class="seat-map" viewBox="0 0 520 282" role="img" [class.hl]="hovered()" [class.picking]="picked()?.id"
+         [attr.aria-label]="'Os ' + d.totalSeats + ' lugares contados, um ponto por deputado, por partido'"
+         (pointermove)="pointAt($event)" (pointerdown)="press($event)" (pointerleave)="$event.pointerType !== 'touch' && leave()" (click)="open()">
+      @for (s of seats(); track $index) {
+        <circle [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR" [attr.fill]="s.color" [class.on]="hovered() === s.code" />
+      }
+      <!-- The picked seat, drawn again last so it grows over its neighbours (re-created per seat, so it grows each time). -->
+      @for (s of pickedList(); track s) {
+        <circle class="grow on" [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR * 1.7" [attr.fill]="s.color" />
+      }
+    </svg>
+    <p class="pick" aria-live="polite">
+      @if (picked(); as s) {
+        <span class="dot" [style.--c]="s.color" aria-hidden="true"></span>
+        @if (s.id) {
+          <a [routerLink]="['/deputado', s.id]">{{ s.name }}</a>
+        } @else {
+          <span>Lugar sem deputado nomeado no ficheiro</span>
+        }
+        @if (pickedParty(); as p) { <a class="party" [routerLink]="['/partido', p.slug]">{{ p.code }} · {{ p.seats.value }} lugares</a> }
+      } @else {
+        <span class="hint mouse">Passa por cima dos lugares para ver cada deputado. Clica para abrir.</span>
+        <span class="hint touch">Toca num lugar para ver o deputado.</span>
+      }
+    </p>
+
+    <div class="legend-wrap">
+      <ol class="legend" aria-label="Lugares contados por partido">
+        @for (p of inParliament(); track p.code) {
+          <!-- The whole cell opens the party page. -->
+          <li [class.on]="hovered() === p.code" (mouseenter)="hovered.set(p.code)" (mouseleave)="hovered.set(null)">
+            <a [routerLink]="['/partido', p.slug]" (focus)="hovered.set(p.code)" (blur)="hovered.set(null)">
+              <span class="dot" [class.empty]="!p.seats.value" [style.--c]="color(p.code)"></span>
+              <span class="code">{{ p.code }}</span>
+              <b>{{ p.seats.value }}</b>
+              @if (uncounted(p).length; as n) { <span class="extra">+ {{ n }} não {{ n === 1 ? 'contado' : 'contados' }}</span> }
+            </a>
+          </li>
+        }
+      </ol>
+    </div>
+
+    @if (uncountedElsewhere().length) {
+      <p class="uncounted pad">
+        <b>Lugares não contados</b> <vp-src [items]="uncountedItems(uncountedElsewhere())" title="Lugares não contados" /><br>
+        O ficheiro oficial não indica a situação atual de {{ uncountedElsewhere().length }} {{ uncountedElsewhere().length === 1 ? 'deputado' : 'deputados' }}: {{ names(uncountedElsewhere()) }}.
+      </p>
+    }
+
+    <div class="hemi-note">
+      <p>Partidos pela ordem do ficheiro oficial<vp-src [items]="legendItems()" title="Lugares contados por partido" />. {{ colorRule }}</p>
+      <p>
+        Mais <b>{{ outside().length }}</b><vp-src [items]="othersItems()" title="Partidos registados fora da lista do Parlamento" />
+        registados no Tribunal Constitucional, fora da lista do Parlamento.
+        <a routerLink="/partidos" fragment="registados">Ver todos</a>
+      </p>
+    </div>
+  </section>
+}

@@ -1,16 +1,18 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
+import { take } from 'rxjs';
 import { TermComponent } from '../../core/glossary/term.component';
-import { Position, Vote } from '../../core/models/vote.models';
+import { Position, Vote, VotesFile } from '../../core/models/vote.models';
 import { PartiesService } from '../../core/parties.service';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { ANSWER_LABEL, Answer, PartyScore, Played, SCORE_RULE, points, score } from '../../core/scoring';
 import { VotesService } from '../../core/votes.service';
+import { VoteColumnsComponent } from '../votes/vote-columns.component';
 import { NO_THEME as NO_THEME_LABEL, POSITION_LABEL, authorsText, ptDate, voteItems } from '../votes/vote-receipts';
 
 type Step = 'setup' | 'play' | 'results';
@@ -39,15 +41,37 @@ function spread<T>(items: T[], count: number): T[] {
   return Array.from({ length: count }, (_, k) => items[Math.floor((k * items.length) / count)]);
 }
 
+/**
+ * Share link: the setup and the answers, nothing else. The questions follow from the setup (no draw),
+ * so the same link gives the same result. v = fingerprint of the questions: if the data changed, the link is refused.
+ *   ?res=1&t=8447,none&de=2025-01&ate=2025-12&n=10&r=FACS…&v=…
+ */
+const ANSWER_CODE: Record<Answer, string> = { F: 'F', A: 'A', C: 'C', skip: 'S' };
+const CODE_ANSWER: Record<string, Answer> = { F: 'F', A: 'A', C: 'C', S: 'skip' };
+const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
+const SIZE_PARAM: Record<string, '10' | '20' | 'all'> = { '10': '10', '20': '20', todas: 'all' };
+
+/** Short fingerprint (FNV-1a, base 36) of the question ids, in order. */
+function fingerprint(votes: Vote[]): string {
+  let h = 0x811c9dc5;
+  for (const ch of votes.map(v => v.id).join(',')) {
+    h ^= ch.charCodeAt(0);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+}
+
 /** "Vota tu": answer real first-reading votes, see which groups voted like you. */
 @Component({
   selector: 'vp-game',
   standalone: true,
-  imports: [FormsModule, DatePipe, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent],
+  imports: [FormsModule, DatePipe, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, VoteColumnsComponent],
   templateUrl: './game.component.html',
   styleUrl: './game.component.css'
 })
 export class GameComponent {
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   readonly file = toSignal(inject(VotesService).file$);
   private readonly partiesFile = toSignal(inject(PartiesService).file$);
   readonly checkedFiles = computed(() => [this.file(), this.partiesFile()]);
@@ -68,6 +92,18 @@ export class GameComponent {
 
   // Results: parties whose question-by-question list is open
   readonly openParties = signal<Set<string>>(new Set());
+
+  // Share
+  readonly badLink = signal(false);
+  readonly copyState = signal<'idle' | 'ok' | 'manual'>('idle');
+  readonly canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  private copyTimer: ReturnType<typeof setTimeout> | undefined;
+
+  constructor() {
+    // A shared link opens straight on its result, once the votes file is in.
+    inject(VotesService).file$.pipe(take(1), takeUntilDestroyed())
+      .subscribe(f => this.restore(f, this.route.snapshot.queryParams));
+  }
 
   readonly noTheme = NO_THEME;
   readonly noThemeLabel = NO_THEME_LABEL;
@@ -151,6 +187,12 @@ export class GameComponent {
 
   readonly result = computed(() => score(this.file()?.parties ?? [], this.played()));
 
+  /** Per played vote: the points text after each party, built once so the breakdown's inputs stay stable. */
+  readonly pointNotes = computed(() => new Map(this.played().map(p => [
+    p.vote.id,
+    p.answer === 'skip' ? undefined : (party: string) => `(${this.pointsFor(p.vote, p.answer, party)})`
+  ])));
+
   toggleTheme(id: string): void {
     const next = new Set(this.themes());
     if (next.has(id)) next.delete(id); else next.add(id);
@@ -175,6 +217,8 @@ export class GameComponent {
   });
 
   start(): void {
+    this.clearLink();
+    this.badLink.set(false);
     this.questions.set(spread(this.pool(), this.count()));
     this.answers.set([]);
     this.openParties.set(new Set());
@@ -199,10 +243,14 @@ export class GameComponent {
 
   finish(): void {
     this.step.set('results');
+    this.copyState.set('idle');
+    // The address bar holds the share link: reload or copy it and the same result comes back.
+    this.router.navigate([], { relativeTo: this.route, queryParams: this.shareParams(), replaceUrl: true });
     scrollTo({ top: 0 });
   }
 
   again(): void {
+    this.clearLink();
     this.step.set('setup');
     scrollTo({ top: 0 });
   }
@@ -211,6 +259,110 @@ export class GameComponent {
     const next = new Set(this.openParties());
     if (next.has(party)) next.delete(party); else next.add(party);
     this.openParties.set(next);
+  }
+
+  /** Setup + answers, as short query params; no personal data. */
+  private shareParams(): Params {
+    const { from, to } = this.period();
+    const themes = [...this.themes()].sort();
+    return {
+      ...(this.withRecommendations() ? { res: '1' } : {}),
+      ...(themes.length ? { t: themes.join(',') } : {}),
+      de: from, ate: to,
+      n: this.size() === 'all' ? 'todas' : this.size(),
+      r: this.answers().map(a => ANSWER_CODE[a]).join(''),
+      v: fingerprint(this.questions())
+    };
+  }
+
+  readonly shareUrl = computed(() => {
+    if (this.step() !== 'results') return '';
+    const tree = this.router.createUrlTree(['/vota-tu'], { queryParams: this.shareParams() });
+    return location.origin + this.router.serializeUrl(tree);
+  });
+
+  /** Rebuilds a shared game. Anything off (unknown theme, month, size, answer, or questions changed) → normal start screen. */
+  private restore(f: VotesFile, q: Params): void {
+    if (q['r'] === undefined) return;
+    if (this.tryRestore(f, q)) return;
+    this.withRecommendations.set(false);
+    this.themes.set(new Set());
+    this.from.set('');
+    this.to.set('');
+    this.size.set('10');
+    this.questions.set([]);
+    this.answers.set([]);
+    this.badLink.set(true);
+    this.clearLink();
+  }
+
+  private tryRestore(f: VotesFile, q: Params): boolean {
+    const str = (k: string): string | null => (typeof q[k] === 'string' ? q[k] : null);
+    const res = str('res'), t = str('t'), de = str('de'), ate = str('ate'), n = str('n'), r = str('r'), v = str('v');
+    if (res !== null && res !== '1') return false;
+    if (!de || !ate || !MONTH.test(de) || !MONTH.test(ate) || de > ate) return false;
+    if (!n || !SIZE_PARAM[n] || !r || !v || !/^[FACS]{1,2000}$/.test(r)) return false;
+
+    const known = new Set([...f.themes.map(x => x.id), NO_THEME]);
+    const themes = t === null ? [] : t.split(',');
+    if (themes.some(id => !known.has(id)) || new Set(themes).size !== themes.length) return false;
+
+    this.withRecommendations.set(res === '1');
+    if (!this.months().includes(de) || !this.months().includes(ate)) return false;
+    this.from.set(de);
+    this.to.set(ate);
+    this.themes.set(new Set(themes));
+    this.size.set(SIZE_PARAM[n]);
+
+    const questions = spread(this.pool(), this.count());
+    if (r.length > questions.length || fingerprint(questions) !== v) return false;
+
+    this.questions.set(questions);
+    this.answers.set([...r].map(c => CODE_ANSWER[c]));
+    this.index.set(r.length - 1);
+    this.openParties.set(new Set());
+    this.step.set('results');
+    return true;
+  }
+
+  /** Back to a plain /vota-tu address (new game, or a link that did not work). */
+  private clearLink(): void {
+    if (Object.keys(this.route.snapshot.queryParams).length) {
+      this.router.navigate([], { relativeTo: this.route, queryParams: {}, replaceUrl: true });
+    }
+  }
+
+  async copyLink(): Promise<void> {
+    const url = this.shareUrl();
+    let ok: boolean;
+    try {
+      await navigator.clipboard.writeText(url);
+      ok = true;
+    } catch {
+      ok = this.legacyCopy(url);
+    }
+    this.copyState.set(ok ? 'ok' : 'manual');
+    clearTimeout(this.copyTimer);
+    if (ok) this.copyTimer = setTimeout(() => this.copyState.set('idle'), 4000);
+  }
+
+  /** No clipboard API or permission: the old copy command; false → the link is shown to copy by hand. */
+  private legacyCopy(text: string): boolean {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    area.remove();
+    return ok;
+  }
+
+  share(): void {
+    navigator.share({ title: 'Vota tu · Relator.pt', url: this.shareUrl() }).catch(() => undefined);
   }
 
   typeTerm(type: string): string | null {

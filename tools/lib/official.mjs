@@ -24,7 +24,7 @@ export function localCopy(sitePath) {
 }
 
 export const AR = 'https://www.parlamento.pt';
-// Word for word from the open-data page (AR_LICENCE_URL); shown on /dados with a link to it.
+// Word for word from the open-data page (AR_LICENCE_URL); shown on /sobre#fontes with a link to it.
 export const AR_LICENCE = '"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)"';
 export const AR_LICENCE_URL = `${AR}/Cidadania/Paginas/DadosAbertos.aspx`;
 
@@ -119,15 +119,20 @@ export function assertDecoded(text, where) {
 }
 
 /**
- * The stops for a file that reads fine but looks wrong against the published data (votes.mjs,
- * parties.mjs, deputies-activity.mjs). VP_ACCEPT_DATA_DROP=1 (workflow input accept_data_drop, set only
- * after checking the official site) lets the run go on; each accepted item is then printed as a GitHub
- * warning annotation, so the overridden run leaves a visible trace.
+ * Flags for a file that reads fine but changed much more than usual against the published data (votes.mjs,
+ * parties.mjs, deputies-activity.mjs): the data is published as the file gives it, with a flag the site shows.
+ * VP_ACCEPT_DATA_DROP=1 (workflow input accept_data_drop, set only after checking the official site that the
+ * change is real) publishes without flags, so the next run compares against the new values.
  */
 export const ACCEPT_DATA_DROP = process.env.VP_ACCEPT_DATA_DROP === '1';
-export function warnAccepted(what, items) {
-  const esc = s => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
-  for (const x of items) console.log(`::warning::VP_ACCEPT_DATA_DROP=1 accepted ${esc(what)}: ${esc(x)}`);
+/**
+ * The day (AAAA-MM-DD) of the official file version a published JSON was built from: its receipt for
+ * `base` ("ar-base"), copiedAt when kept from an earlier download, else fetchedAt; else the file's generatedAt.
+ * Flags say "eram N na versão de <this day>".
+ */
+export function versionDay(published, base) {
+  const s = (published?.sources ?? []).find(x => x.id.split(':')[0] === base);
+  return String(s?.copiedAt ?? s?.fetchedAt ?? published?.generatedAt ?? '').slice(0, 10) || null;
 }
 
 export const parseJson = buf => JSON.parse(buf.toString('utf8').replace(/^﻿/, ''));

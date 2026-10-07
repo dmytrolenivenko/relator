@@ -9,7 +9,9 @@
  *      later scripts read the earlier ones' output from there, never from an older run.
  *      VP_CACHE_DIR makes every script reuse the bytes of a URL already downloaded this run,
  *      so a file used by two scripts is one version, cited by one receipt;
- *   2. any script fails → stops, web/public/data is untouched, .data-next/ is kept to inspect;
+ *   2. any script fails → stops, web/public/data is untouched, .data-next/ is kept to inspect.
+ *      A file that reads fine but changed much more than usual does not fail: the scripts publish it
+ *      with flags, gathered here into flags.json (the site's notice) and .data-flags.md (the job's issue);
  *   3. all passed → keeps a new copy of an official file only when the data we publish changed.
  *      A file whose fingerprint changed (the glossary page changes ids and a timestamp on every
  *      request) but whose JSON output is the same as the live one keeps the previous copy as
@@ -30,12 +32,15 @@ import { ROOT, LIVE_DIR, RAW_DIR, localCopy, citedSources as cited, assertReceip
 const STAGING = path.join(ROOT, '.data-next');
 const PREVIOUS = path.join(ROOT, '.data-prev');
 const CACHE = path.join(ROOT, '.data-cache');
+const FLAGS_REPORT = '.data-flags.md'; // read by .github/workflows/deploy-prod.yml ("Report flagged data"); not published
 const BIG = ['--max-old-space-size=4096']; // the Iniciativas and Atividade files are ~100 MB of JSON
 
-// Order matters: deputies-activity.mjs reads deputies.json (parties.mjs) and votes.json (votes.mjs).
+// Order matters: deputies-activity.mjs reads deputies.json (parties.mjs) and votes.json (votes.mjs);
+// summary.mjs reads parties.json, votes.json and activity.json (no download).
 const STEPS = [
   { script: 'parties.mjs', args: [] },
   { script: 'votes.mjs', args: BIG },
+  { script: 'summary.mjs', args: [] },
   { script: 'glossary.mjs', args: [] },
   { script: 'deputies-activity.mjs', args: BIG }
 ];
@@ -59,6 +64,34 @@ for (const step of STEPS) {
   }
 }
 fs.rmSync(CACHE, { recursive: true, force: true });
+
+/* ------------------------------------------------------------------ *
+ * 2b. Flags: values published as the files give them but changed much more than usual
+ * ------------------------------------------------------------------ */
+// Each script keeps its flags in its own output (parties.json, votes.json, deputados/<id>.json).
+// Gathered here into flags.json (the site's notice) and FLAGS_REPORT (the daily job's GitHub issue).
+const readStaged = rel => JSON.parse(fs.readFileSync(path.join(STAGING, rel), 'utf8'));
+const flagItems = [
+  ...(readStaged('parties.json').flags ?? []),
+  ...(readStaged('votes.json').flags ?? []),
+  ...(readStaged('deputies.json').flags ?? []),
+  ...(readStaged('glossary.json').flags ?? []),
+  ...fs.readdirSync(path.join(STAGING, 'deputados')).filter(f => /^\d+\.json$/.test(f)).flatMap(f => {
+    const page = readStaged(path.join('deputados', f));
+    return (page.flags ?? []).map(x => ({ kind: 'deputy', id: page.id, name: page.name, ...x }));
+  })
+];
+const flagLine = f =>
+  f.kind === 'deputy' ? `${f.name} (${f.id}) ${f.list}: ${f.was} (${f.wasDate}) → ${f.now}` :
+  f.kind === 'vote-gone' ? `votação ${f.vote} (${f.id}, ${f.date ?? '?'}) já não está no ficheiro (estava no de ${f.wasDate})` :
+  f.kind === 'vote-changed' ? `votação ${f.vote} (${f.id}, ${f.date ?? '?'}) mudou desde o ficheiro de ${f.wasDate}: ${f.wasResult} → ${f.nowResult}${f.wasLine !== f.nowLine ? '; linha oficial diferente' : ''}` :
+  `${f.kind}${f.party ? ' ' + f.party : ''}: ${f.was} (${f.wasDate}) → ${f.now}`;
+if (flagItems.length) {
+  fs.writeFileSync(path.join(STAGING, 'flags.json'), JSON.stringify({ generatedAt: new Date().toISOString(), items: flagItems }, null, 2));
+  console.warn(`\n${flagItems.length} value(s) published with a flag (the official files may be wrong):\n  ${flagItems.map(flagLine).join('\n  ')}`);
+}
+// Sorted, so the same flags give the same report and the job only updates its issue when the list changes.
+fs.writeFileSync(path.join(ROOT, FLAGS_REPORT), flagItems.map(f => `- ${flagLine(f)}`).sort().join('\n') + (flagItems.length ? '\n' : ''));
 
 /* ------------------------------------------------------------------ *
  * 3. Same data → keep the previous copy as the receipt

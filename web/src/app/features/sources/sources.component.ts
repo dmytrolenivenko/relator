@@ -1,7 +1,6 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ActivityService } from '../../core/activity.service';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { GlossaryService } from '../../core/glossary/glossary.service';
@@ -10,22 +9,13 @@ import { PartiesService } from '../../core/parties.service';
 import { ArchiveService } from '../../core/provenance/archive.service';
 import { ProvenanceService } from '../../core/provenance/provenance.service';
 import { VotesService } from '../../core/votes.service';
-import { HowComponent } from '../how/how.component';
 
-/** Two tabs: "Como funciona" (the method) and "Fontes" (every official file, its fingerprint, and how to check it). */
+/** "Fontes" tab of Sobre: every official file the current data uses, its fingerprint, and how to check it. */
 @Component({
   selector: 'vp-sources',
   standalone: true,
-  imports: [DatePipe, DecimalPipe, RouterLink, HowComponent],
+  imports: [DatePipe, DecimalPipe],
   template: `
-    <nav class="tabs" aria-label="Secções">
-      <a routerLink="/dados" [class.on]="tab() === 'como'" [attr.aria-current]="tab() === 'como' ? 'page' : null">Como funciona</a>
-      <a routerLink="/dados" fragment="fontes" [class.on]="tab() === 'fontes'" [attr.aria-current]="tab() === 'fontes' ? 'page' : null">Fontes</a>
-    </nav>
-
-    @if (tab() === 'como') {
-      <vp-how />
-    } @else {
     <section class="intro">
       <h1 class="title">Fontes</h1>
       <p>Estes são os ficheiros oficiais usados no site. Para cada ficheiro guardamos a impressão digital (SHA-256) no momento em que foi descarregado@if (archive.rule()) {,
@@ -91,47 +81,41 @@ import { HowComponent } from '../how/how.component';
     } @else {
       <p data-loading>A carregar…</p>
     }
-    }
   `,
   styles: `
     :host { display: grid; gap: 32px; }
-    .title { margin: 0 0 12px; font-size: 30px; letter-spacing: -.02em; }
-    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: -8px; }
-    .tabs a { padding: 8px 14px; margin-bottom: -1px; font-size: 15px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; }
-    .tabs a:hover { color: var(--ink); }
-    .tabs a.on { color: var(--green); border-bottom-color: var(--green); font-weight: 600; }
-    .intro p { margin: 0 0 10px; max-width: 64ch; color: var(--ink); }
-    .chip { font: 500 10px/1 var(--mono); text-transform: uppercase; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 3px 7px; vertical-align: middle; }
+    .title { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -.02em; }
+    .intro p { margin: 0 0 10px; max-width: 64ch; font-size: 17px; color: var(--ink); }
+    /* Looks like the source button next to every value */
+    .chip { font-weight: 600; font-size: .9em; color: var(--green); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
     .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .src { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; padding: 16px; display: grid; gap: 10px; }
-    .src h2 { margin: 0; font-size: 17px; }
+    .src { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; }
+    .src h2 { margin: 0; font-size: 17px; font-weight: 600; }
     .src h2 a { color: var(--ink); text-decoration: none; }
     .src h2 a:hover { color: var(--green); }
     dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 14px; }
-    dt { color: var(--muted); }
+    dt { color: var(--muted); font-size: 13px; font-weight: 600; padding-top: 1px; }
     dd { margin: 0; min-width: 0; }
-    code { font-family: var(--mono); font-size: 12.5px; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+    code { font-family: var(--mono); font-size: 12.5px; background: var(--band); padding: 1px 5px; border-radius: 4px; }
     .hash { word-break: break-all; }
     .note { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 72ch; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .actions a { font-size: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; }
+    .actions a { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; font-weight: 600; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink); text-decoration: none; }
     .actions a:hover { border-color: var(--green); }
-    .logos h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+    .logos h2 { font-size: 20px; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
     .logos p { margin: 0 0 8px; color: var(--muted); }
     .logos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; }
-    .how h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+    .how { background: var(--band); border-radius: var(--radius); padding: 18px 20px; }
+    .how h2 { font-size: 20px; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
     .how ol { padding-left: 20px; display: grid; gap: 6px; margin: 0 0 12px; }
     .how p { margin: 0 0 8px; color: var(--muted); max-width: 64ch; }
+    .how p:last-child { margin-bottom: 0; }
     @media (max-width: 480px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
   `
 })
 export class SourcesComponent {
   readonly provenance = inject(ProvenanceService);
   readonly archive = inject(ArchiveService);
-
-  /** Which tab is open: "#fontes" in the address opens Fontes, so links can point straight at it. */
-  private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
-  readonly tab = computed(() => this.fragment() === 'fontes' ? 'fontes' : 'como');
 
   // Loading the files registers their receipts; the list shows every one of them.
   private readonly parties = toSignal(inject(PartiesService).file$);

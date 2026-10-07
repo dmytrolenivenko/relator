@@ -28,14 +28,16 @@ const PAGE = 10;
     <ol>
       @for (i of visible(); track i.iniId) {
         <li>
-          <a [href]="i.url" target="_blank" rel="noopener">{{ i.title }}</a>
-          <small>
-            {{ i.type }} {{ i.number }} · entrada {{ date(i.entrada) }}
-            @if (i.finalApproved) { · aprovado na votação final global a {{ date(i.finalApproved) }} }
-            @if (i.status) { · última fase: {{ dateIn(i.status) }} }
-          </small>
+          <span class="kind">{{ i.type }} {{ i.number }} · entrada {{ date(i.entrada) }}</span>
+          <a class="title" [href]="i.url" target="_blank" rel="noopener">{{ i.title }} <span aria-hidden="true">↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a>
+          @if (i.status || i.finalApproved) {
+            <span class="phase">
+              @if (i.finalApproved) { Aprovado na votação final global a {{ date(i.finalApproved) }}@if (i.status) { · } }
+              @if (i.status) { Última fase: {{ dateIn(i.status) }} }
+            </span>
+          }
           @if (voteOf(i.iniId); as v) {
-            <vp-vote-summary [vote]="v" [parties]="parties()" [highlight]="highlight()" />
+            <vp-vote-summary class="vote" [vote]="v" [parties]="parties()" [highlight]="highlight()" />
           }
         </li>
       }
@@ -46,15 +48,21 @@ const PAGE = 10;
   `,
   styles: `
     :host { display: grid; gap: 8px; padding: 10px 0 4px; }
-    .def { white-space: pre-line; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); background: var(--bg); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 8px 12px; }
+    .def { white-space: pre-line; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); background: var(--band); border-left: 3px solid var(--green); border-radius: 0 8px 8px 0; padding: 8px 12px; }
     .def a { font-size: 12.5px; color: var(--green); margin-left: 4px; }
     .head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
-    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-    li { display: grid; gap: 2px; padding-left: 10px; border-left: 2px solid var(--green-soft); }
-    a { color: var(--ink); font-size: 14px; line-height: 1.4; text-decoration-color: var(--line); text-underline-offset: 3px; }
-    a:hover { color: var(--green); text-decoration-color: var(--green); }
-    small { font-size: 12.5px; color: var(--muted); }
-    .more { justify-self: start; font: 500 12.5px var(--sans); color: var(--green); background: none; border: 1px solid var(--green); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    /* One initiative per row, rows split by a rule: type and date, the title (a link), the phase, then the vote in a tinted box. */
+    ol { list-style: none; margin: 0; padding: 0; display: grid; }
+    li { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); }
+    li:first-child { border-top: 0; padding-top: 4px; }
+    .kind { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .title { color: var(--green); font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; text-wrap: pretty; }
+    .title:hover { text-decoration: underline; }
+    .title span { font-weight: 400; font-size: 13px; }
+    .phase { font-size: 13px; color: var(--muted); }
+    .vote { margin-top: 6px; padding: 8px 12px; background: var(--band); border-radius: 6px; }
+    .more { justify-self: start; min-height: 44px; font: 600 14px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 16px; cursor: pointer; }
+    .more:hover { border-color: var(--green); color: var(--green); }
   `
 })
 export class InitiativeListComponent {
