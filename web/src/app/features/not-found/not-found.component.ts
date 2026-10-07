@@ -13,7 +13,10 @@ import { RouterLink } from '@angular/router';
     </section>
   `,
   styles: `
-    .title { margin: 0 0 12px; font-size: 30px; letter-spacing: -.02em; }
+    .intro { display: grid; gap: 12px; padding: 24px; background: var(--band); border-radius: var(--radius); }
+    .title { margin: 0; font-size: clamp(28px, 5vw, 40px); font-weight: 600; letter-spacing: -.02em; }
+    p { margin: 0; font-size: 17px; }
+    a { font-weight: 600; }
   `
 })
 export class NotFoundComponent {}

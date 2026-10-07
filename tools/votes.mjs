@@ -22,7 +22,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { AR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, fact, writeOut } from './lib/official.mjs';
+import { AR, LIVE_DIR, ACCEPT_DATA_DROP, fetchArDataset, fact, versionDay, writeOut } from './lib/official.mjs';
 import { RULES, buildActivity } from './lib/activity.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
@@ -320,20 +320,48 @@ if (problems.length) {
   throw new Error(`${problems.length} vote lines have tokens we cannot read — the format may have changed. Nothing was written.`);
 }
 
-// A vote already published that is no longer in the file: the export can drop records it still shows on
-// its own pages (2026-10-06: Projeto de Lei 642/XVII, approved). Stop; the site keeps the last good data.
-// VP_ACCEPT_DATA_DROP=1 publishes anyway, after checking on parlamento.pt that the removal is real.
+// A vote already published that is no longer in the file, or whose result or line changed: the export can drop records it still shows on
+// its own pages (2026-10-06: Projeto de Lei 642/XVII, approved). Published as the file gives it (without the
+// vote), with a flag the site shows; the flag stays until the vote is back in the file.
+// VP_ACCEPT_DATA_DROP=1 = the removal is real, no flag.
 const liveVotes = path.join(LIVE_DIR, 'votes.json');
-if (fs.existsSync(liveVotes)) {
+const voteFlags = [];
+if (fs.existsSync(liveVotes) && !ACCEPT_DATA_DROP) {
   const before = JSON.parse(fs.readFileSync(liveVotes, 'utf8'));
-  const now = new Set(rows.map(r => String(r.id)));
-  const gone = (before.legislature === ini.legislature ? (before.votes ?? []).filter(v => !now.has(String(v.id))) : [])
-    .map(v => `${v.type?.value ?? v.type} ${v.number} (vote ${v.id}, ${v.dates?.generalidade ?? '?'})`);
-  if (gone.length && ACCEPT_DATA_DROP) warnAccepted('published vote no longer in the official file', gone);
-  else if (gone.length) {
-    throw new Error(`${gone.length} published vote(s) no longer in the official file:\n  ` + gone.slice(0, 20).join('\n  ') +
-      '\nNothing published. Check on parlamento.pt; if the removal is real, run with VP_ACCEPT_DATA_DROP=1.');
+  if (before.legislature === ini.legislature) {
+    const now = new Set(rows.map(r => String(r.id)));
+    const label = v => `${v.type?.value ?? v.type} ${v.number}`;
+    const stillGone = (before.flags ?? []).filter(f => f.kind === 'vote-gone' && !now.has(f.id));
+    const newlyGone = (before.votes ?? []).filter(v => !now.has(String(v.id))).map(v => ({
+      kind: 'vote-gone', id: String(v.id), vote: label(v), date: v.dates?.generalidade ?? null,
+      wasDate: versionDay(before, 'ar-iniciativas')
+    }));
+    voteFlags.push(...stillGone, ...newlyGone);
+
+    // A vote is a one-off event: once published, its result and its official line (every party's position)
+    // should never change. Any change is published as the file gives it, with the earlier values; the flag
+    // keeps its first baseline until the file gives those values again.
+    const beforeById = new Map((before.votes ?? []).map(v => [String(v.id), v]));
+    const keptChange = new Map((before.flags ?? []).filter(f => f.kind === 'vote-changed').map(f => [f.id, f]));
+    for (const r of rows) {
+      const id = String(r.id);
+      const kept = keptChange.get(id);
+      const b = beforeById.get(id);
+      const was = kept ? { result: kept.wasResult, line: kept.wasLine } : b ? { result: b.result?.value ?? null, line: b.vote?.line ?? null } : null;
+      if (!was) continue; // a new vote
+      const nowResult = r.result?.value ?? null, nowLine = r.vote?.line ?? null;
+      if (was.result === nowResult && was.line === nowLine) continue;
+      voteFlags.push({
+        kind: 'vote-changed', id, vote: label(r), date: r.dates?.generalidade ?? null,
+        wasResult: was.result, wasLine: was.line, nowResult, nowLine,
+        wasDate: kept ? kept.wasDate : versionDay(before, 'ar-iniciativas')
+      });
+    }
   }
+  if (voteFlags.length) console.warn(`${voteFlags.length} published vote(s) gone from or changed in the official file, published with a flag:\n  ` +
+    voteFlags.map(f => f.kind === 'vote-gone'
+      ? `gone: ${f.vote} (vote ${f.id}, ${f.date ?? '?'}; in the file of ${f.wasDate})`
+      : `changed: ${f.vote} (vote ${f.id}): ${f.wasResult} → ${f.nowResult}${f.wasLine !== f.nowLine ? ', line changed' : ''} (since the file of ${f.wasDate})`).join('\n  '));
 }
 
 writeOut('votes.json', {
@@ -344,7 +372,8 @@ writeOut('votes.json', {
   themes: themes.map(({ id, name, committee }) => ({ id, name, committee })),
   themesSrc: { source: 'ar-orgaos', field: 'Comissoes[].DetalheOrgao.nomeSigla', rule: 'Comissões permanentes: todas as comissões cujo nome não começa por "Comissão Eventual" nem por "Comissão Parlamentar de Inquérito". Nome oficial, sem alterações.' },
   sources: [ini.receipt, base.receipt, orgaos.receipt],
-  votes: rows
+  votes: rows,
+  ...(voteFlags.length ? { flags: voteFlags } : {})
 }, { compact: true });
 
 /* ------------------------------------------------------------------ *

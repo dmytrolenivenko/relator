@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       accept_data_drop:
-        description: "Publish even if published data changes suddenly (a vote vanishes, a deputy's activity collapses, a party's seats or the register change): only after checking parlamento.pt and the TC site"
+        description: "Clear the flags (a vote gone, a deputy's activity collapsed, a party's seats or the register changed): only after checking parlamento.pt and the TC site that the changes are real"
         type: boolean
         default: false
       skip_data:
@@ -31,6 +31,7 @@ on:
 
 permissions:
   contents: write
+  issues: write # the "Report flagged data" step
 
 concurrency:
   group: data
@@ -102,7 +103,37 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      # Counts published with a flag (tools/deputies-activity.mjs → .data-flags.md): one open issue while
+      # there are any (GitHub emails the owner), updated only when the list changes, closed when it is empty.
+      - name: Report flagged data
+        if: ${{ !inputs.skip_data }}
+        run: |
+          [ -f .data-flags.md ] || exit 0
+          title='Dados suspeitos no ficheiro oficial'
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -s .data-flags.md ]; then
+            body=$(printf 'Contagens publicadas com uma nota no site: o ficheiro oficial pode estar errado. Confirmar em parlamento.pt.\n\n%s' "$(cat .data-flags.md)")
+            if [ -z "$num" ]; then
+              gh issue create --title "$title" --body "$body"
+            elif [ "$(gh issue view "$num" --json body --jq .body)" != "$body" ]; then
+              gh issue edit "$num" --body "$body"
+              gh issue comment "$num" --body "Lista atualizada a $(date -u +%F)."
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Sem contagens assinaladas a $(date -u +%F). Fechado automaticamente."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
       - name: Ping Healthchecks
         run: curl -fsS -m 10 --retry 3 "$HC_PING_URL"
+        env:
+          HC_PING_URL: ${{ secrets.HC_PING_URL }}
+
+      # Any step failed: alert now, not after the check's period and grace run out.
+      - name: Ping Healthchecks (fail)
+        if: failure()
+        run: curl -fsS -m 10 --retry 3 "$HC_PING_URL/fail"
         env:
           HC_PING_URL: ${{ secrets.HC_PING_URL }}

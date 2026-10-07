@@ -73,52 +73,62 @@ import { ProvenanceService } from './provenance.service';
              (nas páginas HTML, partes técnicas da página). Para saber qual, compara o conteúdo.@if (archive.rule()) { A nossa cópia é a versão que produziu os dados desta página.}</p>
         </details>
 
-        <a class="all" routerLink="/dados" fragment="fontes" (click)="provenance.close()">Todas as fontes e regras →</a>
+        <a class="all" routerLink="/sobre" fragment="fontes" (click)="provenance.close()">Todas as fontes e regras →</a>
       </aside>
     }
   `,
   styles: `
-    .backdrop { position: fixed; inset: 0; background: rgb(20 30 25 / .28); z-index: 40; }
+    /* White sheet, soft shadow, sentence-case headings: the same calm look as the pages */
+    .backdrop { position: fixed; inset: 0; background: rgb(20 30 25 / .22); z-index: 40; }
     .panel {
       position: fixed; z-index: 41; background: var(--surface); color: var(--ink);
-      display: grid; gap: 16px; align-content: start; overflow-y: auto;
-      padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+      display: grid; gap: 18px; align-content: start; overflow-y: auto;
+      padding: 20px 22px calc(24px + env(safe-area-inset-bottom, 0px));
       right: 0; top: 0; bottom: 0; width: min(460px, 100%);
-      border-left: 1px solid var(--line); box-shadow: -12px 0 40px rgb(20 30 25 / .12);
+      border-left: 1px solid var(--line); box-shadow: -10px 0 32px rgb(20 30 25 / .10);
     }
     .panel:focus { outline: none; } /* focused on open so the keyboard starts inside; its own controls show focus */
     @media (max-width: 640px) {
-      .panel { top: auto; left: 0; width: 100%; max-height: 88vh; border-left: 0;
-               border-top: 4px solid var(--green); border-radius: 14px 14px 0 0; }
+      .panel { top: auto; left: 0; width: 100%; max-height: 88vh; border-left: 0; padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+               border-top: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -10px 32px rgb(20 30 25 / .12); }
     }
     header { display: flex; justify-content: space-between; align-items: center; }
-    .eyebrow { font: 600 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .close { border: 0; background: none; font-size: 16px; cursor: pointer; color: var(--muted); padding: 6px; }
-    h2 { margin: -6px 0 0; font-size: 22px; letter-spacing: -.01em; line-height: 1.2; }
+    .eyebrow { font: 600 12px/1.2 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .close {
+      display: grid; place-items: center; min-width: 40px; min-height: 40px; margin: -8px -8px -8px 0;
+      border: 0; border-radius: 6px; background: none; font-size: 16px; cursor: pointer; color: var(--muted);
+    }
+    .close:hover { background: var(--band); color: var(--ink); }
+    h2 { margin: -8px 0 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
     .items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    .item { display: grid; gap: 3px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
-    .label { font-size: 12px; color: var(--muted); }
-    .value { font-size: 18px; font-weight: 700; line-height: 1.3; word-break: break-word; white-space: pre-line; }
-    .from, .field, .rule { font-size: 13px; }
+    .item { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .value { font-size: 18px; font-weight: 600; line-height: 1.3; word-break: break-word; white-space: pre-line; }
+    .from, .field, .rule { font-size: 13.5px; }
     .from a { color: var(--green); }
     .field { color: var(--muted); }
-    .rule { color: var(--ink); background: var(--bg); border-radius: 6px; padding: 6px 8px; margin-top: 2px; }
-    .verify { justify-self: start; margin-top: 4px; font-size: 13px; font-weight: 600; color: #fff; background: var(--green); padding: 6px 10px; border-radius: 7px; text-decoration: none; }
-    code { font-family: var(--mono); font-size: 12px; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
-    .files h3 { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .file { display: grid; gap: 4px; font-size: 13px; padding: 10px 0; border-top: 1px solid var(--line); }
-    .hash-label { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .rule { color: var(--ink); background: var(--band); border-radius: 6px; padding: 8px 10px; margin-top: 4px; }
+    .verify {
+      justify-self: start; display: inline-flex; align-items: center; min-height: 40px; margin-top: 6px; padding: 0 14px;
+      font-size: 14px; font-weight: 600; color: #fff; background: var(--green); border-radius: 6px; text-decoration: none;
+    }
+    .verify:hover { background: var(--green-2); }
+    code { font-family: var(--mono); font-size: 12px; background: var(--band); padding: 1px 5px; border-radius: 4px; }
+    .files h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: 0; }
+    .file { display: grid; gap: 4px; font-size: 13px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .hash-label { color: var(--muted); font-size: 13px; font-weight: 600; margin-top: 4px; }
     .hash { display: flex; gap: 8px; align-items: flex-start; }
     .hash code { word-break: break-all; flex: 1; }
-    .copy { font-size: 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+    .copy { font: 600 12.5px var(--sans); color: var(--ink); border: 1px solid var(--line-strong); background: var(--surface); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+    .copy:hover { border-color: var(--green); }
     .note { color: var(--muted); font-size: 12.5px; }
     .links { display: flex; gap: 12px; flex-wrap: wrap; }
     .links a { color: var(--green); }
-    details { font-size: 13.5px; background: var(--bg); border-radius: 8px; padding: 10px 12px; }
+    details { font-size: 13.5px; background: var(--band); border-radius: var(--radius); padding: 12px 14px; }
     summary { cursor: pointer; font-weight: 600; }
     details ol { padding-left: 18px; display: grid; gap: 6px; }
     details p { color: var(--muted); margin: 8px 0 0; }
-    .all { font-size: 14px; color: var(--green); }
+    .all { font-size: 14px; font-weight: 600; color: var(--green); }
   `
 })
 export class ReceiptPanelComponent {

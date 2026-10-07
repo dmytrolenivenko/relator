@@ -6,14 +6,15 @@ None of this runs in production.
 
 | Script | Output |
 |---|---|
-| `run.mjs` | Runs `parties`, `votes`, `glossary`, `deputies-activity` into `.data-next/` and swaps it in for `web/public/data` only when all four passed. A failure leaves the site's data untouched (the partial run stays in `.data-next/` to inspect). Each URL is downloaded once per run (`.data-cache/`), so scripts sharing a file cite the same version. **A new copy is kept only when the data we publish changes**: a file whose fingerprint changed but whose JSON output is the same keeps the previous copy as its receipt (`copiedAt`), so the locked archive gets nothing new. Raw copies no receipt points to are deleted after the swap |
+| `run.mjs` | Runs `parties`, `votes`, `summary`, `glossary`, `deputies-activity` into `.data-next/` and swaps it in for `web/public/data` only when all five passed. A failure leaves the site's data untouched (the partial run stays in `.data-next/` to inspect). Each URL is downloaded once per run (`.data-cache/`), so scripts sharing a file cite the same version. **A new copy is kept only when the data we publish changes**: a file whose fingerprint changed but whose JSON output is the same keeps the previous copy as its receipt (`copiedAt`), so the locked archive gets nothing new. Raw copies no receipt points to are deleted after the swap |
 | `lib/official.mjs` | Shared helpers: find the current legislature, download (5 min timeout, retries, shared within a run via `VP_CACHE_DIR`), keep the raw copy, build receipts (`fact()`), write output (to `VP_OUT_DIR` when `run.mjs` sets it) |
 | `deputies-activity.mjs` | `web/public/data/deputados/<id>.json` + `shared.json`: each current deputy's initiatives, speeches, questions, rapporteur roles, hearings, trips and votes against their group |
 | `parties.mjs` | `web/public/data/parties.json` + `logos/`: every registered party, seats, parliamentary leader, deputies |
 | `votes.mjs` | `web/public/data/votes.json` + `activity.json`: every first-reading plenary vote with its official description and notes, each party's position, named deputies, source contradictions and repeated records flagged |
-| `archive.mjs` | Run last. For every official file and logo referenced by the data: already in the Cloudflare R2 archive → skipped (no local copy needed, so CI works from an empty machine); otherwise uploaded as `original/<day it enters the archive, UTC>/<first 12 of sha256>-<file>` (found by name on later days, so never stored twice) (create-only; the bucket lock forbids overwrite and delete), read back and checked against its SHA-256. Then writes `web/public/data/archive.json`; the site's "A nossa cópia" links there (production builds leave `raw/` out). Bucket in `tools/archive.config.json`; keys only in `VP_R2_ACCESS_KEY_ID` / `VP_R2_SECRET_ACCESS_KEY` |
+| `archive.mjs` | Run last. For every official file and logo referenced by the data: already in the Cloudflare R2 archive → skipped (no local copy needed, so CI works from an empty machine); otherwise uploaded as `original/<day it enters the archive, UTC>/<source id, or logos>/<first 12 of sha256>-<file>` (found by name on later days, so never stored twice) (create-only; the bucket lock forbids overwrite and delete), read back and checked against its SHA-256. Then writes `web/public/data/archive.json`; the site's "A nossa cópia" links there (production builds leave `raw/` out). Bucket in `tools/archive.config.json`; keys only in `VP_R2_ACCESS_KEY_ID` / `VP_R2_SECRET_ACCESS_KEY` |
 | `history.mjs` | Run after `archive.mjs` (the PROD job does). A day the data changed: the ready JSON goes to R2 under `history/<date>/` plus a manifest `history/<date>.json` (first complete version of the day; a day left half-written is skipped with a warning). Writes `web/public/data/history.json` |
 | `lib/s3.mjs` | S3 request signing for R2, no dependency (checked against the AWS test vector) |
+| `summary.mjs` | `web/public/data/summary.json` (~50 KB, ~7 KB gzipped): the home page's numbers, the 5 latest first-reading votes, the 5 projetos/propostas de lei most recently approved in the final overall vote, and the votes per theme (the 15 permanent committees + "no competent committee", the same counts as the /votacoes theme filter with type «Todas»; stops unless they add up to the votes total, minus votes of non-permanent committees, which have no filter option). No download: derived from `votes.json`, `parties.json` and `activity.json` of the same run, citing their receipts; stops if a count disagrees with the file it repeats. `node tools/summary.mjs` alone rebuilds it from the data in `web/public/data` |
 | `glossary.mjs` | `web/public/data/glossary.json`: the AR glossary, every paragraph and cross-reference, word for word |
 
 ```bash
@@ -26,20 +27,37 @@ Every script stops with an error, and writes nothing, when it cannot read the wh
 ## When the daily PROD job stops
 
 The job stops (red in Actions, email from GitHub; the site keeps its last good data) when a file can't be
-read in full, and also when a file reads fine but looks wrong compared with what is already published:
+read in full or a rule shown to readers is no longer true:
 
 | Stop | Meaning | What to do |
 |---|---|---|
-| `published vote(s) no longer in the official file` (votes.mjs) | A vote we publish vanished from the Iniciativas file | Open the initiative on parlamento.pt. Still there → the export is wrong: wait, the job retries every day. Really removed → *Run workflow* with **accept_data_drop** |
-| `sudden drop(s) against the published data` (deputies-activity.mjs) | A deputy with 20+ speeches or hearings now has less than half | Same: check the deputy's activity page on parlamento.pt |
-| `sudden change(s) against the published data` (parties.mjs) | Same legislature, and: seats counted + deputies without a current status moved by more than 5; a party in Parliament gained or lost more than max(3, 25%) of its seats; more than 2 fewer parties in the Tribunal Constitucional register; or no parliamentary leader at all where we published some | Check the party's page and the deputies list on parlamento.pt, and the register on tribunalconstitucional.pt. Real (e.g. after a court decision) → **accept_data_drop** |
 | `Logo … not kept` (parties.mjs) | The register served something that is not an image (e.g. an error page) | Wait for the next day; still failing → check the logo link on tribunalconstitucional.pt |
 | `not "RP" (plenary)` (votes.mjs) or `ReqPerTp does not match` (deputies-activity.mjs) | A rule text shown to readers is no longer true for the file | Code change: rewrite the rule first |
 | `tokens we cannot read` (votes.mjs) | A vote line has something new (e.g. a deputy who left their party, shown with a new label) | Code change: the rule for the new token has to be written down first |
 | `… is not serving the bucket` (archive.mjs) | `arquivo.relator.pt` doesn't answer | Check the R2 custom domain in Cloudflare |
 
-A run with **accept_data_drop** never stops at the first three: it prints each accepted drop or change as a `::warning::` line
-(a yellow annotation on the run in Actions), so the override leaves a trace.
+## When the data is published with flags
+
+A file that reads fine but changed much more than usual against what is already published does **not** stop
+the job: the data is published as the file gives it, with a flag (same legislature only):
+
+| Flag | Meaning | Shown on the site |
+|---|---|---|
+| `vote-gone` (votes.mjs) | A vote we published is no longer in the Iniciativas file | Notice at the top of every page |
+| `vote-changed` (votes.mjs) | A published vote's result or official line (every party's position) changed. A vote is a one-off event: any change is flagged | Note on the vote's page with the earlier values; notice |
+| `deputy` (deputies-activity.mjs) | A deputy with 20+ entries in any activity list (initiatives, speeches, questions, reports, hearings, votos, trips) now has less than half | Note under that deputy's activity tiles, with the previous count; the deputy listed in the notice |
+| `seats-total`, `party-seats`, `register`, `leaders` (parties.mjs) | Seats counted + deputies without a current status moved by more than 5; a party's seats by more than max(3, 25%); more than 2 fewer parties in the TC register; no parliamentary leader where some were published | Notice at the top of every page |
+| `bios` (parties.mjs) | More than 10% fewer deputies with a biography in the Registo Biográfico file | Notice |
+| `glossary` (glossary.mjs) | More than 10% fewer terms in the official glossary page | Notice |
+
+A flag keeps its first baseline (the previous value and the day of that file version) until the value is back
+within the tolerance, or the vote is back in the file. `run.mjs` gathers every flag into `web/public/data/flags.json`
+(the site's notice) and `.data-flags.md`; the job keeps **one GitHub issue** "Dados suspeitos no ficheiro oficial"
+open while there are flags (GitHub emails you), updates it only when the list changes and closes it when it is empty.
+
+What to do: check on parlamento.pt / tribunalconstitucional.pt. The file is wrong → nothing, the flags stay until
+it is fixed (worth telling the AR). The change is real → *Run workflow* with **accept_data_drop**: published without
+flags, and the next runs compare against the new values.
 
 To ship a code change while an official file is wrong: *Run workflow* with **skip_data** (builds and deploys
 the data already committed; no download, no archive, no history).

@@ -73,10 +73,19 @@
               <span class="tl">{{ t.label }}</span>
               <span class="tn">{{ t.count }}</span>
               @if (t.detail) { <span class="td">{{ t.detail }}</span> }
+              @if (isFlagged(t.key)) { <span class="tf">Com nota</span> }
               @if (t.count) { <span class="go">{{ open() === t.key ? 'Fechar lista' : 'Ver lista' }} <span class="caret" aria-hidden="true">›</span></span> }
             </button>
           }
         </div>
+
+        @for (f of flagNotes(); track f.list) {
+          <p class="flag-note">
+            <b>{{ f.label }}:</b> na versão anterior do ficheiro oficial@if (f.wasDate) { ({{ date(f.wasDate) }})} eram {{ f.was }}; agora são {{ f.now }}.
+            Uma descida tão grande é invulgar e pode vir do próprio ficheiro.
+            <a [href]="officialActivityUrl(a)" target="_blank" rel="noopener">Confirmar em parlamento.pt ↗</a>
+          </p>
+        }
 
         @if (openTile(); as t) {
           <div class="card">

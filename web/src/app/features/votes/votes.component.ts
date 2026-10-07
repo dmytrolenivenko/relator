@@ -1,32 +1,37 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { take } from 'rxjs';
 import { TermComponent } from '../../core/glossary/term.component';
-import { Position, Vote } from '../../core/models/vote.models';
+import { Vote } from '../../core/models/vote.models';
 import { sourceKey } from '../../core/provenance/provenance.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { fold } from '../../core/text';
 import { VotesService } from '../../core/votes.service';
-import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItems } from './vote-receipts';
+import { VoteCardComponent } from './vote-card.component';
+import { NO_THEME } from './vote-receipts';
 
 type KindFilter = 'lei' | 'recomendacao' | 'todas';
 
 const PAGE = 40;
 
-/** "Votações": every first-reading plenary vote, filterable, no game. */
-/** Search text without case or accents: "habitacao" finds "habitação". */
-const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+/** Result filter value: approved in the final overall vote (the home page's "Aprovados recentemente"). */
+const FINAL_APPROVED = 'final-aprovado';
 
+/** "Votações": every first-reading plenary vote, filterable, no game. */
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent],
+  imports: [FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
 export class VotesComponent {
-  readonly file = toSignal(inject(VotesService).file$);
+  private readonly votes = inject(VotesService);
+  readonly file = toSignal(this.votes.file$);
   readonly checkedFiles = computed(() => [this.file()]);
 
   readonly kind = signal<KindFilter>('lei');
@@ -38,6 +43,13 @@ export class VotesComponent {
   readonly newestFirst = signal(true);
   readonly query = signal('');
   readonly limit = signal(PAGE);
+  /** Phones: the filter panel starts folded. */
+  readonly filtersOpen = signal(false);
+
+  /** How many filters differ from the defaults (shown on the phone's Filtros button). */
+  readonly activeFilters = computed(() =>
+    [this.kind() !== 'lei', this.theme() !== 'all', this.month() !== 'all', this.result() !== 'all',
+      this.author() !== 'all', this.hideUnanimous(), !!this.query().trim()].filter(Boolean).length);
 
   private readonly byKind = computed(() =>
     (this.file()?.votes ?? []).filter(v => this.kind() === 'todas' || v.kind === this.kind()));
@@ -63,12 +75,15 @@ export class VotesComponent {
     const rows = this.byKind().filter(v =>
       (this.theme() === 'all' || (this.theme() === 'none' ? !v.theme.id : v.theme.id === this.theme())) &&
       (this.month() === 'all' || (v.dates.generalidade ?? '').startsWith(this.month())) &&
-      (this.result() === 'all' || v.result.value === this.result()) &&
+      (this.result() === 'all' || (this.result() === FINAL_APPROVED ? v.finalResult?.value === 'Aprovado' : v.result.value === this.result())) &&
       (this.author() === 'all' || v.authors.names.includes(this.author())) &&
       (!this.hideUnanimous() || !v.unanimous) &&
       (!q || fold(v.title.value).includes(q) || fold(v.number).includes(q)));
     return this.newestFirst() ? rows : [...rows].reverse();
   });
+
+  /** Rows vs initiatives: an initiative voted more than once at first reading has a row per vote. */
+  readonly initiativesShown = computed(() => new Set(this.filtered().map(v => v.iniId)).size);
 
   /** Visible rows grouped by month of the vote, in the current order. */
   readonly groups = computed(() => {
@@ -98,12 +113,30 @@ export class VotesComponent {
     ];
   });
 
-  readonly positionLabel = POSITION_LABEL;
   readonly noTheme = NO_THEME;
-  readonly authorText = authorsText;
-  readonly items = voteItems;
-  readonly dissent = dissentSummary;
-  readonly date = ptDate;
+  readonly finalApproved = FINAL_APPROVED;
+
+  /**
+   * ?tema=<id> (the home page's theme chips): opens with that theme and type "Todas", the count the chip shows.
+   * Read once on load; an id that is not an option of the filter (a theme id or 'none') is ignored.
+   */
+  constructor() {
+    const params = inject(ActivatedRoute).snapshot.queryParamMap;
+    // ?q=<text> (from Procurar): the same title search, over every type.
+    if (params.get('resultado') === FINAL_APPROVED) this.result.set(FINAL_APPROVED);
+    const q = params.get('q');
+    if (q) {
+      this.kind.set('todas');
+      this.query.set(q);
+    }
+    const tema = params.get('tema');
+    if (!tema) return;
+    this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(f => {
+      if (tema !== 'none' && !f.themes.some(t => t.id === tema)) return;
+      this.kind.set('todas');
+      this.theme.set(tema);
+    });
+  }
 
   set<T>(sig: { set(v: T): void }, value: T): void {
     sig.set(value);
@@ -118,15 +151,6 @@ export class VotesComponent {
 
   more(): void {
     this.limit.update(n => n + PAGE);
-  }
-
-  positionOf(v: Vote, party: string): Position | null {
-    return v.vote.positions?.[party] ?? null;
-  }
-
-  positionText(v: Vote, party: string): string {
-    const p = this.positionOf(v, party);
-    return p ? POSITION_LABEL[p] : 'não consta da linha oficial';
   }
 
   monthStart(month: string): string {

@@ -11,7 +11,9 @@
  *
  * Usage: node tools/glossary.mjs
  */
-import { download, keepRaw, decode, assertDecoded, writeOut } from './lib/official.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { LIVE_DIR, ACCEPT_DATA_DROP, download, keepRaw, decode, assertDecoded, versionDay, writeOut } from './lib/official.mjs';
 
 const GLOSSARY_URL = 'https://www.parlamento.pt/Paginas/Glossario.aspx';
 
@@ -81,8 +83,24 @@ if (empty.length) throw new Error(`Glossary: terms with no text: ${empty.map(t =
 const headings = (body.match(/<strong>/g) || []).length;
 if (out.length < 100) throw new Error(`Glossary parse looks wrong: only ${out.length} terms for ${headings} bold blocks`);
 
+// Terms that disappear from the page: more than TERMS_DROP_SHARE fewer than published → published as the page
+// gives it, with a flag the site shows (kept, with its first baseline, until the count is back; see parties.mjs).
+const TERMS_DROP_SHARE = 0.1;
+const liveGlossary = path.join(LIVE_DIR, 'glossary.json');
+const publishedGlossary = fs.existsSync(liveGlossary) ? JSON.parse(fs.readFileSync(liveGlossary, 'utf8')) : null;
+const glossaryFlags = [];
+if (publishedGlossary && !ACCEPT_DATA_DROP) {
+  const kept = (publishedGlossary.flags ?? []).find(f => f.kind === 'glossary');
+  const was = kept ? kept.was : publishedGlossary.terms?.length ?? 0;
+  if (out.length < was * (1 - TERMS_DROP_SHARE)) {
+    glossaryFlags.push({ kind: 'glossary', was, now: out.length, wasDate: kept ? kept.wasDate : versionDay(publishedGlossary, 'ar-glossario') });
+    console.warn(`Glossary: published with a flag (the official page may be wrong): ${was} → ${out.length} terms`);
+  }
+}
+
 writeOut('glossary.json', {
   generatedAt: new Date().toISOString(),
+  ...(glossaryFlags.length ? { flags: glossaryFlags } : {}),
   sources: [receipt],
   src: {
     source: 'ar-glossario', field: 'Glossário (termo e definição)',

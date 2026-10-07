@@ -1,0 +1,54 @@
+:host { display: block; min-width: 0; }
+
+.hemi { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.hemi-head { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
+.hemi-head h2 { margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: 16px; }
+.hemi-head .n { font-size: 40px; line-height: 1; }
+.seat-map { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; padding: 16px 16px 4px; overflow: visible; }
+.seat-map { touch-action: manipulation; }
+.seat-map.picking { cursor: pointer; }
+.seat-map circle { transition: opacity .15s; }
+.seat-map.hl circle:not(.on) { opacity: .2; }
+/* The picked seat grows from its normal size; a thin white edge keeps it apart from the dots under it. */
+.seat-map circle.grow { stroke: #fff; stroke-width: 1.5; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: seat-grow .18s ease-out; }
+@keyframes seat-grow { from { transform: scale(.59); } to { transform: scale(1); } }
+
+/* Who is under the pointer: always one line high, so the chart does not jump. */
+.pick { display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0; padding: 4px 20px 10px; font-size: 14px; }
+.pick a { font-weight: 600; }
+.pick .party { margin-left: auto; font-size: 13px; color: var(--muted); }
+.pick .party:hover { color: var(--green); }
+.pick .hint { color: var(--muted); font-size: 13px; }
+
+.legend-wrap { border-top: 1px solid var(--line); }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); font-size: 14px; }
+.legend li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-right: -1px; }
+.legend a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; height: 100%; padding: 10px 14px; color: var(--green); text-decoration: none; transition: background .15s, box-shadow .15s; }
+.legend li.on a, .legend a:hover { background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); }
+.legend .code { font-weight: 600; white-space: nowrap; }
+.legend b { margin-left: auto; font-weight: 600; color: var(--ink); }
+.legend .extra { flex-basis: 100%; margin-top: -4px; font-size: 12px; color: var(--muted); }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--muted)); flex: none; }
+.dot.empty { background: none; box-shadow: inset 0 0 0 1.5px var(--c, var(--muted)); }
+
+.hemi-note { display: grid; gap: 4px; padding: 10px 20px 14px; font-size: 13px; color: var(--muted); }
+.hemi-note p { margin: 0; }
+.hemi-note b { color: var(--ink); font-weight: 600; }
+.hemi-note vp-src { margin: 0 4px 0 3px; }
+.pad { padding: 10px 20px 0; }
+
+/* Deputies the official file gives no current situation for: a calm note, not a warning */
+.uncounted { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.uncounted b { color: var(--ink); font-weight: 600; }
+.uncounted vp-src { margin-left: 4px; }
+
+@media (max-width: 480px) {
+  .hemi-head, .hemi-note { padding-inline: 14px; }
+  .seat-map { padding: 12px 8px 2px; }
+  .legend a { padding: 9px 10px; }
+  .pick { padding-inline: 14px; }
+}
+
+/* The hint that matches the device: pointer or touch. */
+.pick .touch { display: none; }
+@media (hover: none) { .pick .mouse { display: none; } .pick .touch { display: inline; } }

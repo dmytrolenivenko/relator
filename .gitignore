@@ -20,6 +20,7 @@ web/public/data/raw/
 .data-prev/
 # Downloads shared by the scripts of one run (deleted at the end of the run)
 .data-cache/
+.data-flags.md
 # Secrets (R2 keys etc.) live only in environment variables, never in the repo
 .env
 .env.*

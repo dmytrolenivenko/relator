@@ -1,8 +1,15 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./features/home/home.component').then(m => m.HomeComponent),
+    title: 'Relator.pt · Como votam os partidos'
+  },
+  {
+    path: 'partidos',
     loadComponent: () => import('./features/parties/parties.component').then(m => m.PartiesComponent),
     title: 'Relator.pt · Partidos'
   },
@@ -32,11 +39,23 @@ export const routes: Routes = [
     title: 'Relator.pt · Votações'
   },
   {
-    path: 'dados',
-    loadComponent: () => import('./features/sources/sources.component').then(m => m.SourcesComponent),
-    title: 'Relator.pt · Como funciona'
+    path: 'votacao/:id',
+    loadComponent: () => import('./features/vote/vote.component').then(m => m.VoteComponent),
+    title: 'Relator.pt · Votação'
   },
-  { path: 'como-funciona', redirectTo: 'dados' },
+  {
+    path: 'procurar',
+    loadComponent: () => import('./features/search/search.component').then(m => m.SearchComponent),
+    title: 'Relator.pt · Procurar'
+  },
+  // Old addresses, now tabs of Sobre: "/dados" was Como funciona, "/dados#fontes" was Fontes.
+  { path: 'dados', redirectTo: ({ fragment }) => inject(Router).createUrlTree(['/sobre'], { fragment: fragment || 'como-funciona' }) },
+  { path: 'como-funciona', redirectTo: () => inject(Router).createUrlTree(['/sobre'], { fragment: 'como-funciona' }) },
+  {
+    path: 'sobre',
+    loadComponent: () => import('./features/about/about.component').then(m => m.AboutComponent),
+    title: 'Relator.pt · Sobre'
+  },
   {
     path: '**',
     loadComponent: () => import('./features/not-found/not-found.component').then(m => m.NotFoundComponent),

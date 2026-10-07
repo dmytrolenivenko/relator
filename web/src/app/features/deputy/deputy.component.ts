@@ -90,6 +90,19 @@ export class DeputyComponent {
     return a && s ? tiles(a, s) : [];
   });
 
+  /** Counts published with a flag: the tile's label, the previous count and the day of that file version. */
+  readonly flagNotes = computed(() => {
+    const a = this.activity();
+    return (a?.flags ?? []).map(f => ({ ...f, label: this.tiles().find(t => t.key === f.list)?.label ?? f.list }));
+  });
+  isFlagged(key: ActivityKey): boolean {
+    return this.flagNotes().some(f => f.list === key);
+  }
+  /** The deputy's activity page on parlamento.pt, to check a flagged count. */
+  officialActivityUrl(a: { id: string; legislature: string }): string {
+    return `https://www.parlamento.pt/DeputadoGP/Paginas/ActividadeDeputado.aspx?BID=${encodeURIComponent(a.id)}&lg=${encodeURIComponent(a.legislature)}`;
+  }
+
   readonly open = signal<ActivityKey | null>(null);
   readonly openTile = computed(() => this.tiles().find(t => t.key === this.open()) ?? null);
   readonly openRows = computed(() => {

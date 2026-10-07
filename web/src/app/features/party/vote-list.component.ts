@@ -39,7 +39,8 @@ const PAGE = 10;
     a { color: var(--ink); font-size: 14px; line-height: 1.4; text-decoration-color: var(--line); text-underline-offset: 3px; }
     a:hover { color: var(--green); text-decoration-color: var(--green); }
     small { font-size: 12.5px; color: var(--muted); }
-    .more { justify-self: start; font: 500 12.5px var(--sans); color: var(--green); background: none; border: 1px solid var(--green); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    .more { justify-self: start; min-height: 44px; font: 600 14px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 16px; cursor: pointer; }
+    .more:hover { border-color: var(--green); color: var(--green); }
   `
 })
 export class VoteListComponent {

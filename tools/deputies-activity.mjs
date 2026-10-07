@@ -7,6 +7,8 @@
  *   - initiatives signed, plenary speeches, questions to the Government (with answers),
  *     rapporteur roles, hearings, votos, official trips
  *   - votes where the deputy voted differently from their group (from votes.json)
+ *   - flags: a count in any activity list that fell below half of the previous published one is
+ *     published as the file gives it, with the previous count next to it (see flagsFor)
  *
  * Nothing is typed by hand. Values are copied; dates are only reformatted to ISO (rule in
  * the receipts). Codes without an official legend (e.g. ReqTipo EI/AL/AC) are not published.
@@ -21,7 +23,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { AR, LIVE_DIR, OUT_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, writeOut } from './lib/official.mjs';
+import { AR, LIVE_DIR, OUT_DIR, ACCEPT_DATA_DROP, fetchArDataset, versionDay, writeOut } from './lib/official.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
 const DAR_URL = 'https://debates.parlamento.pt/catalogo/r3/dar/01';
@@ -105,6 +107,9 @@ const SRC = {
     rule: 'Votações na generalidade em que o nome do deputado aparece na linha oficial ("Nome (PARTIDO)"), com a coluna onde o nome aparece e a coluna onde a sigla do partido aparece sem número. ' +
       'Ligação ao deputado: nome parlamentar e sigla (GpSigla) iguais aos do ficheiro Atividade dos Deputados; nomes que coincidam com mais do que um deputado, ou com nenhum, não são atribuídos. Votações registadas mais do que uma vez contam uma vez.'
   },
+  flags: 'Quando o número de entradas de uma lista da atividade de um deputado (iniciativas, intervenções, perguntas e requerimentos, relatórios, audições e audiências, votos, deslocações; pelo menos 20 antes) desce para menos de metade ' +
+    'face à versão anterior do ficheiro oficial que publicámos, mostramos o número do ficheiro novo e, ao lado, o número e a data da versão anterior. ' +
+    'A nota mantém-se até o número voltar a pelo menos metade do anterior. Os dados não são alterados.',
   dates: 'Datas convertidas para AAAA-MM-DD, sem outra alteração.'
 };
 
@@ -163,18 +168,35 @@ const pages = [];
 
 const totals = { initiatives: 0, speeches: 0, questions: 0, dissent: 0 };
 
-// Same legislature, at least DROP_MIN before, and now none or less than half: not believed without a check.
+// Same legislature, at least DROP_MIN before, and now less than half: published as the file gives it,
+// with a flag the deputy page shows next to the count (the previous count and the date of that file).
+// The official file has done this without the change being real (2026-10-06 and 2026-10-07: leaders'
+// speeches moved or missing while parlamento.pt still listed them). A flag stays, with its first
+// baseline, until the count is back to at least half of it; VP_ACCEPT_DATA_DROP=1 = the drop is real, no flag.
 const DROP_MIN = 20;
-const drops = [];
-function checkDrop(id, name, legislature, now) {
+// Every list a deputy page shows from the Atividade and Perguntas e Requerimentos files (dissent comes from votes.mjs).
+const FLAGGED_LISTS = ['initiatives', 'speeches', 'questions', 'rapporteur', 'hearings', 'votos', 'trips'];
+/** How many entries a page shows in a list (reports: initiatives, petitions and European initiatives together). */
+const countOf = (page, list) => list === 'rapporteur'
+  ? ['initiatives', 'petitions', 'european'].reduce((n, k) => n + (page.rapporteur?.[k]?.length ?? 0), 0)
+  : page[list]?.length ?? 0;
+const flagged = []; // console lines
+function flagsFor(id, name, legislature, now) {
   const file = path.join(LIVE_DIR, 'deputados', `${id}.json`);
-  if (!fs.existsSync(file)) return;
+  if (!fs.existsSync(file)) return [];
   const before = JSON.parse(fs.readFileSync(file, 'utf8'));
-  if (before.legislature !== legislature) return;
+  if (before.legislature !== legislature) return [];
+  const beforeDate = versionDay(before, 'ar-atividade'); // the official file version the previous counts came from
+  const flags = [];
   for (const [list, n] of Object.entries(now)) {
-    const was = before[list]?.length ?? 0;
-    if (was >= DROP_MIN && n < was / 2) drops.push(`${name} (${id}) ${list}: ${was} → ${n}`);
+    const kept = (before.flags ?? []).find(f => f.list === list);
+    const was = kept ? kept.was : countOf(before, list);
+    if (was < DROP_MIN || n >= was / 2) continue;
+    const flag = { list, was, now: n, wasDate: kept ? kept.wasDate : beforeDate };
+    flags.push(flag);
+    flagged.push(`${name} (${id}) ${list}: ${was} (${flag.wasDate}) → ${n}`);
   }
+  return flags;
 }
 const sharedInitiatives = {};
 const sharedQuestions = {};
@@ -259,7 +281,8 @@ for (const id of pageIds) {
   const dissent = (dissentByDeputy.get(id) ?? []).sort(byDateDesc);
 
   totals.initiatives += initiatives.length; totals.speeches += speeches.length; totals.questions += questions.length; totals.dissent += dissent.length;
-  checkDrop(id, rec.Deputado.DepNomeParlamentar, atividade.legislature, { speeches: speeches.length, hearings: hearings.length });
+  const flags = ACCEPT_DATA_DROP ? [] : flagsFor(id, rec.Deputado.DepNomeParlamentar, atividade.legislature, Object.fromEntries(
+    FLAGGED_LISTS.map(list => [list, countOf({ initiatives, speeches, questions, rapporteur, hearings, votos, trips }, list)])));
 
   pages.push({
     generatedAt: new Date().toISOString(),
@@ -268,18 +291,13 @@ for (const id of pageIds) {
     name: rec.Deputado.DepNomeParlamentar,
     src: SRC,
     sources: [atividade.receipt, requerimentos.receipt, iniSource],
-    initiatives, speeches, questions, rapporteur, hearings, votos, trips, dissent
+    initiatives, speeches, questions, rapporteur, hearings, votos, trips, dissent,
+    ...(flags.length ? { flags } : {})
   });
 }
 
-// A valid file with wrong content (2026-10-06: party leaders' speeches moved to other deputies) passes every
-// format check. A sudden collapse in a deputy's activity stops the run; the site keeps the last good data.
-// VP_ACCEPT_DATA_DROP=1 publishes anyway, after checking on parlamento.pt that the drop is real.
-if (drops.length && ACCEPT_DATA_DROP) warnAccepted('sudden drop in a deputy\'s activity', drops);
-else if (drops.length) {
-  throw new Error(`Atividade dos Deputados: ${drops.length} sudden drop(s) against the published data, the official file may be wrong:\n  ` +
-    drops.slice(0, 20).join('\n  ') + '\nNothing published. Check on parlamento.pt; if the drop is real, run with VP_ACCEPT_DATA_DROP=1.');
-}
+// Flagged counts are published as the file gives them (see flagsFor); run.mjs gathers every flag of the run.
+if (flagged.length) console.warn(`Atividade dos Deputados: ${flagged.length} count(s) published with a flag:\n  ${flagged.join('\n  ')}`);
 
 if (notYetInRequerimentos.size > allQuestionIds.size * 0.02) {
   throw new Error(`${notYetInRequerimentos.size} of ${allQuestionIds.size} questions are missing from Perguntas e Requerimentos — more than two files published a day apart would explain.`);

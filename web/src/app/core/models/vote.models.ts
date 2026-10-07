@@ -72,6 +72,22 @@ export interface VotesFile {
   themesSrc: SourceRef;
   sources: Source[];
   votes: Vote[];
+  /** Published votes gone from or changed in the official file (tools/votes.mjs). */
+  flags?: VoteFlag[];
+}
+
+/** A published vote no longer in the file, or whose result or official line changed: values as the file gives them now. */
+export interface VoteFlag {
+  kind: 'vote-gone' | 'vote-changed';
+  id: string;
+  vote: string;
+  date: string | null;
+  /** The day of the official file version the earlier values came from. */
+  wasDate: string | null;
+  wasResult?: string | null;
+  wasLine?: string | null;
+  nowResult?: string | null;
+  nowLine?: string | null;
 }
 
 export interface GlossaryTerm {

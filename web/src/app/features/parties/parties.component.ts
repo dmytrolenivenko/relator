@@ -1,19 +1,19 @@
-import { Component, computed, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, computed, effect, inject, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PartiesFile, Party, SourceRef } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
-import {
-  BIO_URL, DEPUTIES_LIST_URL, GROUPS_URL, REGISTER_URL, partyCardItems
-} from '../../core/provenance/party-receipts';
+import { BIO_URL, GROUPS_URL, REGISTER_URL, partyCardItems } from '../../core/provenance/party-receipts';
 import { ptDate } from '../votes/vote-receipts';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { partyColor } from '../../core/party-colors';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
 
-/** Home: every party that legally exists, the ones in parliament first. */
+/** /partidos: the parties in Parliament, then every other party that legally exists. */
 @Component({
   selector: 'vp-parties',
   standalone: true,
@@ -23,45 +23,41 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
 })
 export class PartiesComponent {
   private readonly file = toSignal(inject(PartiesService).file$);
+  private readonly doc = inject(DOCUMENT);
+  private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
+  private handledFragment: string | null = null;
 
   readonly data = computed(() => this.file());
   readonly checkedFiles = computed(() => [this.file()]);
   readonly inParliament = computed(() => this.file()?.parties.filter(p => p.inParliament) ?? []);
   readonly outside = computed(() => this.file()?.parties.filter(p => !p.inParliament) ?? []);
 
-  // Counts shown in the headline are computed here, so they get their own receipts.
   private readonly sources = computed(() => this.file()?.sources);
 
-  readonly registeredSrc = computed<SourceRef>(() => ({
-    source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados',
-    rule: 'Número de partidos na lista de partidos registados do Tribunal Constitucional (linhas com nome, sigla, símbolo e data).'
-  }));
   readonly groupsSrc = computed<SourceRef>(() => ({
     source: sourceKey(this.sources(), 'ar-base'), field: 'GruposParlamentares[]',
     rule: 'Número de siglas na lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual.'
   }));
-  readonly totalSeatsSrc = computed<SourceRef>(() => ({
-    source: sourceKey(this.sources(), 'ar-base'), field: 'Deputados[]',
-    rule: 'Soma dos deputados com situação atual "Efetivo…" (DepSituacao em vigor na data de geração) de todos os partidos.'
-  }));
 
-  /** "Os outros 14" = registered − in parliament. Both halves have their own source. */
+  /** "Mais 14" = registered − in parliament. Both halves have their own source. */
   readonly othersItems = computed<ReceiptItem[]>(() => {
     const total = this.file()?.parties.length ?? 0;
     const inside = this.inParliament().length;
     return [
-      { label: 'Partidos registados', value: String(total), src: this.registeredSrc(), verifyUrl: REGISTER_URL },
+      {
+        label: 'Partidos registados', value: String(total), verifyUrl: REGISTER_URL,
+        src: {
+          source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados',
+          rule: 'Número de partidos na lista de partidos registados do Tribunal Constitucional (linhas com nome, sigla, símbolo e data).'
+        }
+      },
       { label: 'Na lista do Parlamento', value: String(inside), src: this.groupsSrc(), verifyUrl: GROUPS_URL },
       {
-        label: 'Registados fora da lista do Parlamento', value: String(total - inside),
-        src: { source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados', rule: `${total} registados − ${inside} na lista do Parlamento = ${total - inside}.` },
-        verifyUrl: REGISTER_URL
+        label: 'Registados fora da lista do Parlamento', value: String(total - inside), verifyUrl: REGISTER_URL,
+        src: { source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados', rule: `${total} registados − ${inside} na lista do Parlamento = ${total - inside}.` }
       }
     ];
   });
-
-  /** Parties with counted seats: a party with 0 gets no segment in the bar. */
-  readonly withSeats = computed(() => this.inParliament().filter(p => p.seats.value > 0));
 
   /** Deputies the file gives no current situation for (N1), by party. Shown on the party's card, not counted. */
   private readonly uncountedBy = computed(() => {
@@ -73,25 +69,20 @@ export class PartiesComponent {
     return map;
   });
 
-  /** Not counted and with no party in the parliamentary list to show them under (none in the current file). */
-  readonly uncountedElsewhere = computed(() => {
-    const codes = new Set(this.inParliament().map(p => p.code));
-    return [...this.uncountedBy().entries()].filter(([code]) => !codes.has(code)).flatMap(([, list]) => list);
-  });
-
-  /** The legend repeats each party's seats; one receipt lists them all, and the deputies not counted. */
-  readonly legendItems = computed<ReceiptItem[]>(() => [
-    ...this.inParliament().map(p => ({
-      label: `Lugares contados de ${p.code}`, value: String(p.seats.value), src: p.seats.src, verifyUrl: GROUPS_URL
-    })),
-    ...this.uncountedItems(this.file()?.noCurrentStatus?.deputies ?? [])
-  ]);
-
-  readonly date = ptDate;
+  readonly color = partyColor;
   readonly cardItems = partyCardItems;
-  readonly deputiesListUrl = DEPUTIES_LIST_URL;
   readonly groupsUrl = GROUPS_URL;
   readonly registerUrl = REGISTER_URL;
+
+  /** /partidos#registados (the "Ver todos" link under the seats on the home page): scroll there once the lists are in. */
+  constructor() {
+    effect(() => {
+      const id = this.fragment();
+      if (!id || id === this.handledFragment || !this.file()) return;
+      this.handledFragment = id;
+      untracked(() => setTimeout(() => this.scrollTo(id)));
+    });
+  }
 
   uncounted(p: Party): Uncounted[] {
     return this.uncountedBy().get(p.code) ?? [];
@@ -111,13 +102,18 @@ export class PartiesComponent {
     })) : [];
   }
 
-  seatsText(p: Party): string {
-    return p.seats.value + (p.seats.value === 1 ? ' lugar' : ' lugares');
-  }
-
   share(seats: number): number {
     const total = this.file()?.totalSeats ?? 0;
     return total ? (100 * seats) / total : 0;
+  }
+
+  /** Scroll there, then move focus (no anchor scrolling configured in the router). */
+  private scrollTo(id: string): void {
+    const el = this.doc.getElementById(id);
+    if (!el) return;
+    const calm = this.doc.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    el.focus({ preventScroll: true });
   }
 
   year(iso: string | undefined): string {

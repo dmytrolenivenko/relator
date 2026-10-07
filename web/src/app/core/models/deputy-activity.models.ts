@@ -36,6 +36,8 @@ export interface DeputyActivity {
   src: {
     initiatives: SourceRef; speeches: SourceRef; questions: SourceRef; rapporteur: SourceRef;
     hearings: SourceRef; votos: SourceRef; trips: SourceRef; dissent: SourceRef; dates: string;
+    /** The flag rule; absent in files written before flags existed. */
+    flags?: string;
   };
   sources: Source[];
   /** Ids into SharedActivity.initiatives / .questions, most recent first. */
@@ -51,6 +53,17 @@ export interface DeputyActivity {
   votos: { id: string; type: string | null; number: string | null; subject: string | null; date: string | null }[];
   trips: { name: string | null; place: string | null; from: string | null; to: string | null; committee: string | null }[];
   dissent: DissentVote[];
+  /** Counts that fell below half of the previous published version (tools/deputies-activity.mjs, flagsFor). */
+  flags?: ActivityFlag[];
+}
+
+/** A count published as the file gives it, next to the previous one: the file may be wrong. */
+export interface ActivityFlag {
+  list: 'initiatives' | 'speeches' | 'questions' | 'rapporteur' | 'hearings' | 'votos' | 'trips';
+  /** The previous count, from the official file version of wasDate. */
+  was: number;
+  now: number;
+  wasDate: string | null;
 }
 
 export interface SharedActivity {

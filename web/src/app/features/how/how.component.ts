@@ -12,7 +12,7 @@ import { RouterLink } from '@angular/router';
       <p class="lede">O Relator.pt mostra o que os partidos fizeram no Parlamento: como votaram, o que propuseram, quem são os seus deputados.
          Não é uma recomendação de voto. É uma contagem de registos públicos.</p>
       <span class="rule">Cada número do site pode ser seguido até um ficheiro oficial.</span>
-      <p class="jump"><a routerLink="/dados" fragment="fontes">Ver os ficheiros oficiais →</a></p>
+      <p class="jump"><a routerLink="/sobre" fragment="fontes">Ver os ficheiros oficiais →</a></p>
     </section>
 
     <section>
@@ -101,7 +101,7 @@ import { RouterLink } from '@angular/router';
               <li><a routerLink="/deputados">Deputados</a></li>
               <li><a routerLink="/vota-tu">Vota tu</a></li>
               <li><a routerLink="/votacoes">Todas as votações</a></li>
-              <li><a routerLink="/dados" fragment="fontes">Fontes</a></li>
+              <li><a routerLink="/sobre" fragment="fontes">Fontes</a></li>
             </ul>
             <p>Ao lado de cada valor há um pequeno botão <span class="chip">fonte</span>. As palavras parlamentares têm um sublinhado
                pontilhado: ao tocar numa, vês a definição do próprio Parlamento, copiada palavra por palavra.</p>
@@ -120,7 +120,7 @@ import { RouterLink } from '@angular/router';
               <li>uma ligação para ver o mesmo valor no site oficial</li>
               <li>a impressão digital do ficheiro, a data em que foi verificado e, quando existe, a ligação para a nossa cópia</li>
             </ul>
-            <p class="muted">No separador <a routerLink="/dados" fragment="fontes">Fontes</a> estão todos os ficheiros e os passos para confirmar a impressão digital.</p>
+            <p class="muted">No separador <a routerLink="/sobre" fragment="fontes">Fontes</a> estão todos os ficheiros e os passos para confirmar a impressão digital.</p>
           </div>
         </li>
       </ol>
@@ -167,47 +167,50 @@ Abstenção:CH, PS</pre>
   `,
   styles: `
     :host { display: grid; gap: 32px; }
-    h1 { margin: 0 0 12px; font-size: 36px; letter-spacing: -.02em; }
-    h2 { margin: 0 0 10px; font-size: 22px; letter-spacing: -.01em; }
-    h3 { margin: 0 0 4px; font-size: 18px; }
+    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -.02em; }
+    h2 { margin: 0 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+    h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
     p { margin: 0 0 8px; max-width: 64ch; }
     .lede { font-size: 18px; color: var(--muted); }
-    .rule { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 600; font-size: 14px; }
-    .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+    .rule { display: inline-block; margin-top: 6px; padding: 6px 12px; border-left: 3px solid var(--green); border-radius: 0 4px 4px 0; background: var(--green-soft); color: var(--ink); font-weight: 600; font-size: 14.5px; }
+    .eyebrow { font-size: 22px; font-weight: 600; color: var(--ink); margin: 0 0 16px; }
     .muted { color: var(--muted); font-size: 14.5px; }
     .jump { margin: 14px 0 0; font-size: 14.5px; }
-    .chip { font: 500 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--green); background: var(--green-soft); border-radius: 999px; padding: 3px 7px; vertical-align: middle; }
+    /* Looks like the source button next to every value */
+    .chip { font-weight: 600; font-size: .9em; color: var(--green); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
 
     /* The chain: a numbered dot per step, joined by a thin rail. */
     .chain { list-style: none; margin: 0; padding: 0; display: grid; }
     .step { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding-bottom: 24px; }
     .step::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
     .step:last-child::before { display: none; }
-    .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--green); color: var(--green); font-weight: 700; font-size: 17px; position: relative; }
+    .dot { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2px solid var(--green); color: var(--green); font-weight: 600; font-size: 17px; position: relative; }
     .you .dot { background: var(--green); color: var(--surface); }
     .body { min-width: 0; padding-top: 6px; }
-    .who { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+    .who { display: block; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
     .chips { list-style: none; margin: 6px 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-    .chips li { font-size: 13.5px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+    .chips li { font-size: 13.5px; padding: 3px 10px; border-radius: 4px; background: var(--band); border: 1px solid var(--line); }
     .chips.links li { padding: 0; }
-    .chips.links a { display: block; padding: 3px 10px; color: var(--ink); text-decoration: none; }
+    .chips.links li { background: var(--surface); border-color: var(--line-strong); }
+    .chips.links a { display: flex; align-items: center; min-height: 36px; padding: 0 12px; color: var(--ink); font-weight: 600; text-decoration: none; }
     .chips.links li:hover { border-color: var(--green); }
     details { font-size: 14.5px; color: var(--muted); }
-    summary { cursor: pointer; color: var(--green); font-weight: 500; width: fit-content; }
+    summary { cursor: pointer; color: var(--green); font-weight: 600; width: fit-content; padding: 4px 0; }
     details[open] summary { margin-bottom: 6px; }
     details ul, .plain { margin: 0 0 8px; padding-left: 18px; display: grid; gap: 4px; }
-    .boundary { margin: 0 0 24px 56px; padding: 8px 12px; border-left: 3px dashed var(--line); font-size: 14px; color: var(--muted); }
+    .boundary { margin: 0 0 24px 56px; padding: 10px 14px; background: var(--band); border-left: 3px solid var(--line-strong); border-radius: 0 6px 6px 0; font-size: 14px; color: var(--muted); }
+    @media (max-width: 480px) { .boundary { margin-left: 0; } }
 
     /* Worked example */
-    .card { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 10px; padding: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
     .ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; align-items: start; margin-top: 8px; }
-    .ex > div { min-width: 0; background: var(--bg); border-radius: 8px; padding: 12px 14px; }
-    .lab { display: block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .ex > div { min-width: 0; background: var(--band); border-radius: 8px; padding: 12px 14px; }
+    .lab { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     pre { margin: 0; font: 500 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
     table { border-collapse: collapse; width: 100%; font-size: 14px; }
     td { padding: 4px 0; border-bottom: 1px solid var(--line); }
-    td + td { text-align: right; }
-    .pos { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; color: var(--surface); }
+    td + td { text-align: right; font-variant-numeric: tabular-nums; }
+    .pos { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 4px; color: var(--surface); }
     .pos.f { background: var(--pos-f); }
     .pos.c { background: var(--pos-c); }
     .pos.a { background: var(--pos-a); color: var(--ink); }
@@ -215,8 +218,8 @@ Abstenção:CH, PS</pre>
     .ex > div:last-child .note { margin-top: 0; }
 
     .never { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
-    .never div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 15px; min-width: 0; }
-    .never b { display: block; margin-bottom: 2px; color: var(--red); }
+    .never div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; font-size: 15px; min-width: 0; }
+    .never b { display: block; margin-bottom: 2px; color: var(--ink); font-weight: 600; }
     .never b::before { content: "Nunca: "; color: var(--muted); font-weight: 500; }
   `
 })

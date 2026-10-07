@@ -11,7 +11,7 @@ const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.as
 const LATEST = 5;
 
 // Which votes the profile and agreement figures use. Written once so both rules say the same.
-const SCOPE =
+export const SCOPE =
   'Votações da fase "Votação na generalidade" em plenário desta legislatura, sobre projetos de lei, propostas de lei e projetos de resolução ' +
   '(não entram: votações de outras fases, como a votação final global, a votação na especialidade ou a fase "Votação Deliberação", nem outros tipos de iniciativa). ' +
   'Excluídas: as marcadas como unânimes no campo oficial unanime. A mesma votação registada em mais de uma iniciativa conta uma vez.';

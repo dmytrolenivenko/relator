@@ -14,19 +14,25 @@ import { Source } from '../models/party.models';
   imports: [DatePipe, RouterLink],
   template: `
     @if (oldest(); as t) {
-      <a class="checked" routerLink="/dados" fragment="fontes"
+      <a class="checked" routerLink="/sobre" fragment="fontes"
          title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.">
         Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}
       </a>
+      @if (daysOld() > 2) {
+        <p class="stale" role="status">Atenção: a última verificação destes dados foi há {{ daysOld() }} dias.</p>
+      }
     }
   `,
   styles: `
     :host { display: block; }
+    /* A calm tag: grey band, green rule on the left */
     .checked {
-      display: inline-block; font-size: 12.5px; color: var(--muted); text-decoration: none;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+      display: inline-block; font-size: 13px; line-height: 1.4; color: var(--muted); text-decoration: none;
+      background: var(--band); border-left: 3px solid var(--green); border-radius: 0 4px 4px 0; padding: 4px 10px;
     }
-    .checked:hover { border-color: var(--green); color: var(--ink); }
+    .checked:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    /* Old data says so in words: the date alone is easy to miss. */
+    .stale { margin: 6px 0 0; font-size: 13px; color: var(--ink); max-width: 60ch; }
     .checked:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
   `
 })
@@ -37,5 +43,11 @@ export class CheckedTagComponent {
   readonly oldest = computed(() => {
     const times = this.files().flatMap(f => f?.sources ?? []).map(s => s.fetchedAt).filter(Boolean);
     return times.length ? times.reduce((a, b) => (b < a ? b : a)) : null;
+  });
+
+  /** Whole days since that check, by the reader's clock. */
+  readonly daysOld = computed(() => {
+    const t = this.oldest();
+    return t ? Math.floor((Date.now() - new Date(t).getTime()) / 86_400_000) : 0;
   });
 }

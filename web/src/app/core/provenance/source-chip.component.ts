@@ -1,29 +1,34 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { SourceRef } from '../models/party.models';
 import { ProvenanceService, ReceiptItem } from './provenance.service';
 
 /**
- * The small "fonte" button next to a value. Opens the receipt: which official file,
- * which field, which rule, and where to check it yourself.
- *
- * Either one value (src + label + value) or several that sit together (items),
- * e.g. everything on a party card.
+ * The quiet source link next to a value: green text "Fonte" (one value) or "Fontes (N)" (several that sit
+ * together, e.g. a whole card). Opens the receipt: which official file, which field, which rule,
+ * and where to check it yourself.
  */
 @Component({
   selector: 'vp-src',
   standalone: true,
   template: `
-    <button type="button" class="src" [attr.aria-label]="'Ver a fonte de: ' + (title() ?? label())" (click)="open($event)">fonte</button>
+    @if (items(); as list) {
+      <button type="button" class="src" [attr.aria-label]="'Fontes (' + list.length + '): ' + (title() ?? label())" (click)="open($event)">Fontes ({{ list.length }})</button>
+    } @else {
+      <button type="button" class="src" [attr.aria-label]="name()" (click)="open($event)">Fonte</button>
+    }
   `,
   styles: `
-    :host { display: inline-block; vertical-align: middle; }
+    :host { display: inline-block; vertical-align: baseline; line-height: 1.2; }
+    /* Plain green text button, the same for one value (Fonte) and a list (Fontes (N)) */
     .src {
-      font: 500 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
-      color: var(--green); background: var(--green-soft); border: 1px solid transparent;
-      border-radius: 999px; padding: 3px 7px; cursor: pointer;
+      position: relative; cursor: pointer; padding: 2px 0; margin: 0; border: 0; background: none;
+      font: 600 13px/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: var(--green); white-space: nowrap;
+      text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px;
     }
-    .src:hover { border-color: var(--green); }
-    .src:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    /* 32px touch target without moving anything around it */
+    .src::before { content: ''; position: absolute; inset: -8px -4px; }
+    .src:hover { text-decoration-color: var(--green); }
+    .src:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 2px; }
   `
 })
 export class SourceChipComponent {
@@ -37,6 +42,8 @@ export class SourceChipComponent {
   /** Several values at once; when set, src/label/value are ignored. */
   readonly items = input<ReceiptItem[]>();
   readonly title = input<string>();
+
+  readonly name = computed(() => 'Fonte: ' + (this.title() ?? this.label()));
 
   open(event: Event): void {
     event.stopPropagation(); // chips sit inside clickable cards

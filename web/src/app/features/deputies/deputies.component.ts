@@ -8,6 +8,7 @@ import { PartiesFile } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
 import { BIO_URL, DEPUTIES_LIST_URL } from '../../core/provenance/party-receipts';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
+import { fold } from '../../core/text';
 import { ptDate } from '../votes/vote-receipts';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
@@ -21,15 +22,44 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
   imports: [RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent],
   template: `
     <section class="intro">
-      <h1><vp-term t="Deputado">Deputados</vp-term></h1>
+      <h1>Deputados</h1>
       @if (file(); as f) {
-        <p class="lede">Os {{ f.deputies.length }} deputados com situação atual "Efetivo…" na legislatura {{ f.legislature }}, por partido.
-          Abre um partido para ver os deputados; cada nome abre a página do deputado.</p>
+        <p class="lede">Os {{ f.deputies.length }} <vp-term t="Deputado">deputados</vp-term> com situação atual "Efetivo…" na legislatura {{ f.legislature }}, por partido.
+          Procura pelo nome ou abre um partido; cada nome abre a página do deputado.</p>
         <vp-checked [files]="checkedFiles()" />
       }
     </section>
 
     @if (groups().length) {
+      <label class="search">Procurar deputado
+        <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Nome ou círculo eleitoral" autocomplete="off">
+      </label>
+    }
+
+    @if (query().trim()) {
+      @let n = matches().length + uncountedMatches().length;
+      <p class="hits" role="status">{{ n }} {{ n === 1 ? 'deputado encontrado' : 'deputados encontrados' }}</p>
+      @if (n) {
+        <ul class="results">
+          @for (d of matches(); track d.id) {
+            <li>
+              <a [routerLink]="['/deputado', d.id]">
+                <span class="name">{{ d.name.value }}</span>
+                <span class="meta">{{ d.party.value }} · {{ d.district.value }}@if (d.status.value !== 'Efetivo') { · {{ d.status.value }} }</span>
+              </a>
+            </li>
+          }
+          @for (x of uncountedMatches(); track x.id) {
+            <li>
+              <a [href]="bioUrl + x.id" target="_blank" rel="noopener">
+                <span class="name">{{ x.name }} ↗</span>
+                <span class="meta">{{ x.party ?? 'sem partido no ficheiro' }} · {{ x.district }} · não contado: o ficheiro oficial não indica a situação atual</span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    } @else if (groups().length) {
       <nav class="jump" aria-label="Partidos">
         @for (g of groups(); track g.code) { <a [href]="'#' + g.slug" (click)="jump($event, g.slug)">{{ g.code }}@if (g.deputies.length) { <b>{{ g.deputies.length }}</b> }</a> }
         <button type="button" class="all" (click)="setAll(!allOpen())">{{ allOpen() ? 'Fechar todos' : 'Abrir todos' }}</button>
@@ -89,37 +119,46 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
   `,
   styles: `
     :host { display: grid; gap: 28px; }
-    h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 40px); letter-spacing: -.02em; }
-    .lede { margin: 0; color: var(--muted); max-width: 64ch; }
+    h1 { margin: 0 0 8px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -.02em; }
+    .intro { display: grid; gap: 10px; }
+    .intro h1 { margin: 0; }
+    .lede { margin: 0; font-size: 17px; color: var(--muted); max-width: 64ch; }
     .note { color: var(--muted); }
     .jump { display: flex; flex-wrap: wrap; gap: 6px; }
-    .jump a { font-size: 13px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; }
-    .jump a:hover { border-color: var(--green); }
-    .jump b { color: var(--muted); font-weight: 600; margin-left: 2px; font-variant-numeric: tabular-nums; }
-    .jump .all { font: 500 13px var(--sans); padding: 5px 10px; border: 0; background: none; color: var(--green); text-decoration: underline; cursor: pointer; }
+    .search { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); max-width: 480px; }
+    .search input { min-height: 44px; font: 15px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 12px; }
+    .search input:hover { border-color: var(--green); }
+    .search input:focus { outline: none; border-color: var(--green); box-shadow: var(--hover-ring); }
+    .hits { margin: 0; font-size: 14px; color: var(--muted); }
+    .jump a { display: inline-flex; align-items: center; min-height: 36px; font-size: 13.5px; font-weight: 600; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--green); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+    .jump a:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .jump b { color: var(--muted); font-weight: 400; margin-left: 2px; font-variant-numeric: tabular-nums; }
+    .jump .all { min-height: 36px; font: 600 13.5px var(--sans); padding: 4px 10px; border: 0; background: none; color: var(--green); text-decoration: underline; cursor: pointer; }
     .parties { display: grid; gap: 8px; }
-    .party { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 16px; }
+    /* Each party row opens its list: white, bordered, green name, a ring on hover. */
+    .party { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); scroll-margin-top: 16px; transition: border-color .15s, box-shadow .15s; }
+    .party:has(> summary:hover) { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .party[open] { border-color: var(--green); }
     .party[open] { padding-bottom: 12px; }
-    summary { display: flex; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer; list-style: none; border-radius: 12px; }
+    summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 60px; padding: 10px 14px; cursor: pointer; list-style: none; border-radius: var(--radius); }
+    summary:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
     summary::-webkit-details-marker { display: none; }
-    summary:hover { background: var(--bg); }
-    .caret { margin-left: auto; color: var(--muted); font-size: 18px; transition: transform .15s; }
+    .caret { margin-left: auto; color: var(--green); font-size: 18px; transition: transform .15s; }
     .party[open] .caret { transform: rotate(90deg); color: var(--green); }
-    .party-link { display: inline-block; margin: 4px 14px 10px; font-size: 13px; color: var(--green); }
+    .party-link { display: inline-block; padding-block: 8px; margin: 0 14px 4px; font-size: 14px; font-weight: 600; color: var(--green); }
     .party ul { padding: 0 14px; }
-    .logo { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+    .logo { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
     .logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
     .logo span { font-size: 11px; font-weight: 700; color: var(--muted); }
-    h2 { margin: 0; font-size: 15.5px; }
+    h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--green); }
     .count { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
     ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 6px; }
-    li a { display: grid; gap: 1px; height: 100%; box-sizing: border-box; background: var(--bg); border: 1px solid transparent; border-radius: 10px; padding: 8px 12px; color: var(--ink); text-decoration: none; }
-    li a:hover { border-color: var(--green); background: var(--surface); }
-    li a:hover .name { color: var(--green); }
-    .name { font-weight: 600; font-size: 14px; }
+    li a { display: grid; gap: 1px; height: 100%; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 12px; color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+    li a:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .name { font-weight: 600; font-size: 14px; color: var(--green); }
     .meta { font-size: 12.5px; color: var(--muted); }
     .uncounted { display: grid; gap: 8px; padding: 0 14px; }
-    .party ul + .uncounted { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+    .party ul + .uncounted { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
     .uncounted p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
     .uncounted b { color: var(--ink); font-weight: 600; }
     .uncounted vp-src { margin-left: 4px; }
@@ -158,6 +197,22 @@ export class DeputiesComponent {
         deputies: [...(byParty.get(p.code) ?? [])].sort((a, b) => a.name.value.localeCompare(b.name.value, 'pt')),
         uncounted: uncounted.get(p.code) ?? []
       }));
+  });
+
+  /** Name or district search; while it has text, one flat list replaces the parties. */
+  readonly query = signal('');
+  readonly matches = computed(() => {
+    const q = fold(this.query().trim());
+    if (!q) return [];
+    return (this.file()?.deputies ?? [])
+      .filter(d => fold(d.name.value).includes(q) || fold(d.district.value).includes(q))
+      .sort((a, b) => a.name.value.localeCompare(b.name.value, 'pt'));
+  });
+  /** The deputies with no current situation in the file match too, marked as not counted. */
+  readonly uncountedMatches = computed(() => {
+    const q = fold(this.query().trim());
+    if (!q) return [];
+    return (this.parties()?.noCurrentStatus?.deputies ?? []).filter(x => fold(x.name).includes(q) || fold(x.district).includes(q));
   });
 
   /** Parties whose list is open. All closed by default, so the page fits on one screen. */
