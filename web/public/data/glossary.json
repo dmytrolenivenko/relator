@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-02T13:36:06.882Z",
+  "generatedAt": "2026-10-07T16:37:48.419Z",
   "sources": [
     {
       "id": "ar-glossario:057ff9ce9cd5",
@@ -7,12 +7,12 @@
       "page": "https://www.parlamento.pt/Paginas/Glossario.aspx",
       "url": "https://www.parlamento.pt/Paginas/Glossario.aspx",
       "licence": "A página oficial não indica licença",
-      "note": "A página oficial muda partes técnicas (identificadores, um código de segurança e a hora em que foi gerada) a cada pedido. Por isso uma cópia descarregada hoje nunca tem esta impressão digital, mesmo sem nenhuma definição ter mudado. A impressão digital confirma que a nossa cópia não foi alterada; para comparar com a página de hoje, compara o texto das definições. Só guardamos uma cópia nova quando o texto muda.",
+      "note": "A página oficial muda partes técnicas (identificadores, um código de segurança e a hora em que foi gerada) a cada pedido. Por isso uma cópia descarregada hoje nunca tem esta impressão digital, mesmo sem nenhuma definição ter mudado. A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara o texto das definições. Só guardamos uma cópia nova quando o texto muda.",
       "fileName": "ar-glossario.html",
       "copy": "data/raw/057ff9ce9cd5-ar-glossario.html",
       "bytes": 428423,
       "sha256": "057ff9ce9cd532b29f7dd5fe129f2bbc4a20ecea1f919de926c057e2cb7e7680",
-      "fetchedAt": "2026-10-02T13:36:06.863Z",
+      "fetchedAt": "2026-10-07T16:37:48.411Z",
       "copiedAt": "2026-10-02T11:36:18.657Z"
     }
   ],

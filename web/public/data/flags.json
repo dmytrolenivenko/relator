@@ -1,0 +1,410 @@
+{
+  "generatedAt": "2026-10-07T16:38:09.346Z",
+  "items": [
+    {
+      "kind": "deputy",
+      "id": "1132",
+      "name": "António Rodrigues",
+      "list": "hearings",
+      "was": 61,
+      "now": 9,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "162",
+      "name": "Edite Estrela",
+      "list": "hearings",
+      "was": 26,
+      "now": 7,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "1713",
+      "name": "Bruno Vitorino",
+      "list": "hearings",
+      "was": 31,
+      "now": 3,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "2105",
+      "name": "José Luís Carneiro",
+      "list": "speeches",
+      "was": 56,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "2297",
+      "name": "Cristóvão Norte",
+      "list": "hearings",
+      "was": 66,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "4090",
+      "name": "Margarida Saavedra",
+      "list": "hearings",
+      "was": 129,
+      "now": 27,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "4186",
+      "name": "Eurídice Pereira",
+      "list": "hearings",
+      "was": 144,
+      "now": 8,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "4300",
+      "name": "Hugo Soares",
+      "list": "speeches",
+      "was": 159,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "4328",
+      "name": "Maurício Marques",
+      "list": "hearings",
+      "was": 88,
+      "now": 20,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "4330",
+      "name": "Ana Oliveira",
+      "list": "hearings",
+      "was": 186,
+      "now": 25,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "5595",
+      "name": "Leonor Cipriano",
+      "list": "hearings",
+      "was": 103,
+      "now": 21,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "5749",
+      "name": "Sandra Pereira",
+      "list": "hearings",
+      "was": 79,
+      "now": 7,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "6537",
+      "name": "Paulo Moniz",
+      "list": "speeches",
+      "was": 42,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "6706",
+      "name": "Miguel Matos",
+      "list": "hearings",
+      "was": 96,
+      "now": 11,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "6710",
+      "name": "Sofia Andrade",
+      "list": "hearings",
+      "was": 149,
+      "now": 14,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "6878",
+      "name": "Nuno Fazenda",
+      "list": "hearings",
+      "was": 141,
+      "now": 21,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "6937",
+      "name": "Alberto Machado",
+      "list": "hearings",
+      "was": 79,
+      "now": 4,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "6945",
+      "name": "Rodrigo Saraiva",
+      "list": "hearings",
+      "was": 44,
+      "now": 16,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7336",
+      "name": "Pedro Pinto",
+      "list": "speeches",
+      "was": 209,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7338",
+      "name": "Bruno Nunes",
+      "list": "hearings",
+      "was": 83,
+      "now": 10,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7343",
+      "name": "Carlos Guimarães Pinto",
+      "list": "speeches",
+      "was": 31,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7343",
+      "name": "Carlos Guimarães Pinto",
+      "list": "hearings",
+      "was": 53,
+      "now": 6,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7344",
+      "name": "Rui Afonso",
+      "list": "hearings",
+      "was": 110,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7346",
+      "name": "Pedro Correia",
+      "list": "hearings",
+      "was": 31,
+      "now": 7,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7359",
+      "name": "Francisco Figueira",
+      "list": "speeches",
+      "was": 45,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7494",
+      "name": "Irene Costa",
+      "list": "hearings",
+      "was": 181,
+      "now": 34,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7667",
+      "name": "Liliana Fidalgo",
+      "list": "hearings",
+      "was": 80,
+      "now": 4,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7723",
+      "name": "José Barreira Soares",
+      "list": "hearings",
+      "was": 36,
+      "now": 9,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7928",
+      "name": "Célia Freire",
+      "list": "hearings",
+      "was": 134,
+      "now": 32,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "7965",
+      "name": "Marcus Santos",
+      "list": "hearings",
+      "was": 58,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8230",
+      "name": "André Rijo",
+      "list": "hearings",
+      "was": 148,
+      "now": 15,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8425",
+      "name": "Joaquim Barbosa",
+      "list": "hearings",
+      "was": 93,
+      "now": 15,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8491",
+      "name": "Filipa Pinto",
+      "list": "hearings",
+      "was": 191,
+      "now": 34,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8525",
+      "name": "Gonçalo Valente",
+      "list": "hearings",
+      "was": 95,
+      "now": 19,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8613",
+      "name": "Maria José Aguiar",
+      "list": "hearings",
+      "was": 134,
+      "now": 35,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8723",
+      "name": "Paulo Núncio",
+      "list": "speeches",
+      "was": 226,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8730",
+      "name": "Paulo Seco",
+      "list": "hearings",
+      "was": 119,
+      "now": 18,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8783",
+      "name": "Carlos Silva Santiago",
+      "list": "hearings",
+      "was": 99,
+      "now": 7,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8869",
+      "name": "Jorge Pinto",
+      "list": "hearings",
+      "was": 188,
+      "now": 26,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8888",
+      "name": "Pedro Vaz",
+      "list": "speeches",
+      "was": 29,
+      "now": 0,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "8951",
+      "name": "Rui Cardoso",
+      "list": "hearings",
+      "was": 153,
+      "now": 30,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "9107",
+      "name": "Sofia Machado Fernandes",
+      "list": "hearings",
+      "was": 123,
+      "now": 16,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "9109",
+      "name": "Sónia Margarida Fernandes",
+      "list": "hearings",
+      "was": 137,
+      "now": 19,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "9149",
+      "name": "Joana Seabra",
+      "list": "hearings",
+      "was": 143,
+      "now": 12,
+      "wasDate": "2026-10-02"
+    },
+    {
+      "kind": "deputy",
+      "id": "9629",
+      "name": "Ana Silveira",
+      "list": "hearings",
+      "was": 152,
+      "now": 42,
+      "wasDate": "2026-10-02"
+    }
+  ]
+}
