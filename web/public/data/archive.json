@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-10-07T16:38:31.327Z",
+  "generatedAt": "2026-10-08T11:42:41.239Z",
   "publicUrl": "https://arquivo.relator.pt",
   "rule": "Cópia permanente de cada ficheiro oficial e símbolo usados, guardada em \"original/<dia em que entrou no arquivo, UTC>/<fonte (ou logos, para os símbolos dos partidos)>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>\" num arquivo com uma regra que impede alterar ou apagar ficheiros. As páginas HTML são guardadas como texto, sem alterar um byte.",
   "files": {
-    "5d6bda3a9f0737cd8c9f310cf207087b2e36e67bd74285081dee5e801777268a": "https://arquivo.relator.pt/original/2026-10-07/ar-iniciativas/5d6bda3a9f07-IniciativasXVII_json.txt",
-    "3d64fac76f6612a77c81a4812748855d6012431d20c2d29cf0d8a9d58767fb7a": "https://arquivo.relator.pt/original/2026-10-07/ar-base/3d64fac76f66-InformacaoBaseXVII_json.txt",
-    "dac66c51fa8df00647e73d61caa657831e2b6242877dee05fa5c6b9cebd334c9": "https://arquivo.relator.pt/original/2026-10-07/ar-orgaos/dac66c51fa8d-OrgaoComposicaoXVII_json.txt",
+    "fb0d48113425481e98168466f94231f37ed2c968df414e563d60f7617d1e85f3": "https://arquivo.relator.pt/original/2026-10-08/ar-iniciativas/fb0d48113425-IniciativasXVII_json.txt",
+    "7a51e9c469ae4147450142315deaa3ea52914a66994be5d02097b78f1179cedc": "https://arquivo.relator.pt/original/2026-10-08/ar-base/7a51e9c469ae-InformacaoBaseXVII_json.txt",
+    "85bc7bd629c090a94853e5bda22a700fc36c31f6469e1aa690efcd5350333eaf": "https://arquivo.relator.pt/original/2026-10-08/ar-orgaos/85bc7bd629c0-OrgaoComposicaoXVII_json.txt",
     "b4d5d7894d24b915d6e37d6b87fd6f4bcb1fd097f8ed941d5e112153caa0c0b2": "https://arquivo.relator.pt/original/2026-10-07/ar-bio/b4d5d7894d24-RegistoBiograficoXVII_json.txt",
     "057ff9ce9cd532b29f7dd5fe129f2bbc4a20ecea1f919de926c057e2cb7e7680": "https://arquivo.relator.pt/original/2026-10-07/ar-glossario/057ff9ce9cd5-ar-glossario.html",
     "a7720eaffc9eb628c69f0174196c7438340c39eb1417ccf01abe83d64d9720a3": "https://arquivo.relator.pt/original/2026-10-07/tc-registo/a7720eaffc9e-tc-partidos.html",
@@ -33,7 +33,7 @@
     "a666ebbf97eb47a170527e70bbdf7885e4fe32da2f6a235d117f1b1c70748eed": "https://arquivo.relator.pt/original/2026-10-07/logos/a666ebbf97eb-nd.png",
     "42d49f7247a0446ab9d3982ebe5fce8b5ffc5c246254b713a150a57e79d6fd5b": "https://arquivo.relator.pt/original/2026-10-07/logos/42d49f7247a0-pls.png",
     "c8002a9680631f40548a7a89ee143315305f12bf7370b5d85e35d92ff3c59ef7": "https://arquivo.relator.pt/original/2026-10-07/logos/c8002a968063-tu.png",
-    "0529f05c769842b9884fa6745faa1efb47ddfe77de933ca3e6ba089397fb1cd2": "https://arquivo.relator.pt/original/2026-10-07/ar-atividade/0529f05c7698-AtividadeDeputadoXVII_json.txt",
+    "a4f9b583ceb075800e4e80cf80b0e2a4c5704f3c957e1ff11cc19236b43c9359": "https://arquivo.relator.pt/original/2026-10-08/ar-atividade/a4f9b583ceb0-AtividadeDeputadoXVII_json.txt",
     "3d059d974ea35c40e408f2695d4e84cf02654a97a2a30e6ae4f316b311f77b07": "https://arquivo.relator.pt/original/2026-10-07/ar-requerimentos/3d059d974ea3-RequerimentosXVII_json.txt"
   },
   "all": [
@@ -226,6 +226,26 @@
       "key": "2026-10-07/tc-registo/a7720eaffc9e-tc-partidos.html",
       "url": "https://arquivo.relator.pt/original/2026-10-07/tc-registo/a7720eaffc9e-tc-partidos.html",
       "bytes": 61822
+    },
+    {
+      "key": "2026-10-08/ar-atividade/a4f9b583ceb0-AtividadeDeputadoXVII_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-10-08/ar-atividade/a4f9b583ceb0-AtividadeDeputadoXVII_json.txt",
+      "bytes": 38041811
+    },
+    {
+      "key": "2026-10-08/ar-base/7a51e9c469ae-InformacaoBaseXVII_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-10-08/ar-base/7a51e9c469ae-InformacaoBaseXVII_json.txt",
+      "bytes": 565693
+    },
+    {
+      "key": "2026-10-08/ar-iniciativas/fb0d48113425-IniciativasXVII_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-10-08/ar-iniciativas/fb0d48113425-IniciativasXVII_json.txt",
+      "bytes": 96693942
+    },
+    {
+      "key": "2026-10-08/ar-orgaos/85bc7bd629c0-OrgaoComposicaoXVII_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-10-08/ar-orgaos/85bc7bd629c0-OrgaoComposicaoXVII_json.txt",
+      "bytes": 4956139
     }
   ]
 }
