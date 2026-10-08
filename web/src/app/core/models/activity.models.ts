@@ -14,6 +14,28 @@ export interface Ally {
   other: AllyCell;
 }
 
+export interface InitiativeAuthors {
+  /** IniAutorGruposParlamentares[].GP */
+  groups: string[];
+  /** IniAutorOutros.nome, e.g. "Governo", "Cidadãos". */
+  other: string | null;
+  /** IniAutorOutros.iniAutorComissao */
+  committee: string | null;
+  /** IniAutorDeputados[].nome, only when no group is named. */
+  deputies: string[];
+}
+
+export interface InitiativeAuthors {
+  /** IniAutorGruposParlamentares[].GP */
+  groups: string[];
+  /** IniAutorOutros.nome, e.g. "Governo", "Cidadãos". */
+  other: string | null;
+  /** IniAutorOutros.iniAutorComissao */
+  committee: string | null;
+  /** IniAutorDeputados[].nome, only when no group is named. */
+  deputies: string[];
+}
+
 export interface Initiative {
   iniId: string;
   type: string;
@@ -22,7 +44,11 @@ export interface Initiative {
   entrada: string;
   status: string | null;
   url: string;
+  /** As the file states it: groups; else the other author (+ committee) and, without a group, the deputies. */
+  authors: InitiativeAuthors;
   themeId: string | null;
+  /** Result of the first-reading vote ("Votação na generalidade"), as in the file; null = no such vote. */
+  genResult: string | null;
   /** Date of the final overall vote when approved there. */
   finalApproved: string | null;
 }
@@ -64,10 +90,14 @@ export interface ActivityFile {
   src: {
     proposals: SourceRef; laws: SourceRef; themes: SourceRef; allies: SourceRef;
     latest: SourceRef; approved: SourceRef; profile: SourceRef;
+    /** Every initiative of the file (the /iniciativas page). */
+    all: SourceRef;
   };
   contested: number;
   governmentVotes: number;
   sources: Source[];
   byParty: Record<string, PartyActivity>;
+  /** Competent committees named on at least one initiative. */
+  themes: { id: string; name: string }[];
   initiatives: Record<string, Initiative>;
 }

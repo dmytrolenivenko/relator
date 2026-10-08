@@ -1,4 +1,3 @@
-<a class="back" routerLink="/partidos">← Todos os partidos</a>
 
 @if (party(); as p) {
   <header class="head">
@@ -17,8 +16,8 @@
         <p class="official">No registo: {{ p.registerNote.value }}
           <vp-src [src]="p.registerNote.src" label="Nota no registo" [value]="p.registerNote.value" [verifyUrl]="registerUrl" /></p>
       }
+      <vp-checked [files]="checkedFiles()" />
     </div>
-    <vp-checked class="checked" [files]="checkedFiles()" />
   </header>
 
 
@@ -76,7 +75,7 @@
 
     @if (gap().length) {
       <p class="note uncounted">
-        <b>Lugares não contados</b>
+        <b>Lugares não contados</b>&ngsp;
         <vp-src [src]="gapSrc()!" [label]="'Lugares não contados de ' + p.code" [value]="gap().length" [verifyUrl]="bio(gap()[0].id)" /><br>
         O ficheiro oficial não indica a situação atual de {{ gap().length }} {{ gap().length === 1 ? 'deputado' : 'deputados' }}:
         @for (x of gap(); track x.id; let last = $last) {
@@ -101,20 +100,11 @@
       <div class="section-head">
         <h2 id="prop-title">O que propõe</h2>
       </div>
-      <p class="answer">
-        <b>{{ proposalsTotal() }}</b> iniciativas na <vp-term t="Legislatura">legislatura</vp-term> {{ f.legislature }}, <b>{{ a.laws.total }}</b> delas projetos de lei.
-        @if (a.laws.genPercentage !== null) {
-          Na votação na generalidade, <b>{{ a.laws.genApproved }} de {{ a.laws.genVoted }}</b> projetos de lei foram aprovados ({{ a.laws.genPercentage }}%).
-        }
-        @if (topTheme(); as t) { Tema com mais iniciativas: <b>{{ t.name }}</b> ({{ t.count }}). }
-        <vp-src [items]="summaryItems(f, p.code, a)" [title]="'O que propõe ' + p.code" />
-      </p>
-
       <div class="card">
         <div class="card-head">
           <h3>Últimas iniciativas</h3>
         </div>
-        <vp-initiative-list [items]="latest()" title="Últimas iniciativas" [src]="f.src.latest" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+        <vp-initiative-list [items]="allInitiatives()" [initial]="a.latestCount" [moreLink]="{ partido: p.code }" title="Últimas iniciativas" [src]="f.src.latest" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
       </div>
 
       <div class="cards">
@@ -124,19 +114,25 @@
             <vp-src [items]="proposalItems(f, p.code, a)" [title]="'Iniciativas de ' + p.code" />
           </div>
           <p class="big">{{ proposalsTotal() }}</p>
+          <div class="vbar">
+            @for (t of typeParts(); track t.label) {
+              <button type="button" class="seg" [style.flex-grow]="t.count" [style.background]="t.color" (click)="toggle('type:' + t.label)"
+                 [title]="t.label + ': ' + t.count + '. Clica para ver a lista.'" [attr.aria-label]="t.label + ': ' + t.count + ', ver a lista'"></button>
+            }
+          </div>
           <ul class="types">
             @for (x of a.proposals; track x.type) {
               <li>
                 <button type="button" class="row-btn" [class.on]="open() === 'type:' + x.type" [attr.aria-expanded]="open() === 'type:' + x.type" (click)="toggle('type:' + x.type)">
-                  <span class="label">{{ x.type }}</span><span class="n">{{ x.count }}</span><span class="caret" aria-hidden="true">›</span>
+                  <span class="label"><i class="sw" [style.background]="typeColor(x.type)" aria-hidden="true"></i>{{ x.type }}</span><span class="n">{{ x.count }}</span><span class="caret" aria-hidden="true">›</span>
                 </button>
                 @if (open() === 'type:' + x.type) {
-                  <vp-initiative-list [items]="listOf('type:' + x.type)" [title]="x.type + ' de ' + p.code" [term]="x.type" [src]="f.src.proposals" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+                  <vp-initiative-list [items]="listOf('type:' + x.type)" [initial]="a.latestCount" [moreLink]="{ partido: p.code, tipo: x.type }" [title]="x.type + ' de ' + p.code" [term]="x.type" [src]="f.src.proposals" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
                 }
               </li>
             }
           </ul>
-          <p class="hint">Clica num tipo para ver as iniciativas. Inclui iniciativas apresentadas com outros partidos.</p>
+          <p class="hint">Clica num tipo ou numa cor da barra para ver as iniciativas. Inclui iniciativas apresentadas com outros partidos.</p>
         </div>
 
         <div class="card">
@@ -145,10 +141,29 @@
             <vp-src [items]="lawItems(f, p.code, a)" [title]="'Projetos de lei de ' + p.code" />
           </div>
           <p class="big">{{ a.laws.total }}</p>
+          @if (a.laws.total) {
+            <div class="vbar">
+              @for (g of genParts(a); track g.key) {
+                <button type="button" [class]="'seg ' + g.cls" [style.flex-grow]="g.n" (click)="toggle('gen:' + g.key)"
+                   [title]="g.label + ' na votação na generalidade: ' + g.n + '. Clica para ver a lista.'" [attr.aria-label]="g.label + ' na votação na generalidade: ' + g.n + ', ver a lista'"></button>
+              }
+            </div>
+          }
           <dl class="phases">
             <dt><vp-term t="Votação na Generalidade">Votação na generalidade</vp-term></dt>
             <dd>
-              <span><b>{{ a.laws.genApproved }}</b> aprovados · <b>{{ a.laws.genRejected }}</b> rejeitados · {{ a.laws.genNotVoted }} sem esta votação</span>
+              <ul class="types">
+                @for (g of genParts(a); track g.key) {
+                  <li>
+                    <button type="button" class="row-btn" [class.on]="open() === 'gen:' + g.key" [attr.aria-expanded]="open() === 'gen:' + g.key" (click)="toggle('gen:' + g.key)">
+                      <span class="label"><i [class]="'sw ' + g.cls" aria-hidden="true"></i>{{ g.label }}</span><span class="n">{{ g.n }}</span><span class="caret" aria-hidden="true">›</span>
+                    </button>
+                    @if (open() === 'gen:' + g.key) {
+                      <vp-initiative-list [items]="listOf('gen:' + g.key)" [initial]="a.latestCount" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', generalidade: g.key }" [title]="'Projetos de lei de ' + p.code + ' · ' + g.label" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+                    }
+                  </li>
+                }
+              </ul>
               @if (a.laws.genPercentage !== null) {
                 <span class="rate">{{ a.laws.genPercentage }}% dos {{ a.laws.genVoted }} votados</span>
               }
@@ -165,7 +180,7 @@
               <span class="label">Ver os aprovados na votação final global</span><span class="n">{{ a.approved.length }}</span><span class="caret" aria-hidden="true">›</span>
             </button>
             @if (open() === 'approved') {
-              <vp-initiative-list [items]="listOf('approved')" [title]="'Aprovados na votação final global: ' + p.code" term="Votação Final Global" [src]="f.src.approved" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+              <vp-initiative-list [items]="listOf('approved')" [initial]="a.latestCount" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', resultado: 'final-aprovado' }" [title]="'Aprovados na votação final global: ' + p.code" term="Votação Final Global" [src]="f.src.approved" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
             }
           }
           @if (a.publishedNoFinal.length) {
@@ -194,7 +209,7 @@
                 <span class="n">{{ t.count }}</span>
               </button>
               @if (open() === themeKey(t.id)) {
-                <vp-initiative-list [items]="listOf(themeKey(t.id))" [title]="(t.name || noThemeLabel) + ': ' + p.code" [src]="f.src.themes" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+                <vp-initiative-list [items]="listOf(themeKey(t.id))" [initial]="a.latestCount" [moreLink]="{ partido: p.code, tema: t.id || 'none' }" [title]="(t.name || noThemeLabel) + ': ' + p.code" [src]="f.src.themes" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
               }
             </li>
           }
@@ -206,47 +221,45 @@
       <div class="section-head">
         <h2 id="how-title">Como vota</h2>
       </div>
-      <p class="answer">
-        Nas {{ a.profile.all.total }} <vp-term t="Votação na Generalidade">votações na generalidade</vp-term> não marcadas como unânimes no ficheiro oficial:
-        <b>{{ a.profile.all.pct.F }}%</b> a favor, <b>{{ a.profile.all.pct.C }}%</b> contra, <b>{{ a.profile.all.pct.A }}%</b> abstenção, <b>{{ a.profile.all.pct.other }}%</b> sem posição única.
-        Nas {{ a.profile.gov.total }} sobre iniciativas do <vp-term t="Governo">Governo</vp-term>:
-        <b>{{ a.profile.gov.pct.F }}%</b> a favor, <b>{{ a.profile.gov.pct.C }}%</b> contra, <b>{{ a.profile.gov.pct.A }}%</b> abstenção, <b>{{ a.profile.gov.pct.other }}%</b> sem posição única.
-        <vp-src [items]="profileItems(f, p.code, a)" [title]="'Como vota ' + p.code" />
+      <p class="caption">
+        <vp-term t="Votação na Generalidade">Votações na generalidade</vp-term>, sem as marcadas como unânimes no ficheiro oficial.
       </p>
-      <div class="card">
+      <!-- Same system as "O que propõe": card, big number, thin bar, rows that open the list. -->
+      <div class="cards">
         @for (row of profileRows(); track row.label) {
-          <div class="profile">
-            <span class="plabel">{{ row.label }} <small>{{ row.c.total }}</small></span>
-            <span class="stack">
+          <div class="card">
+            <div class="card-head">
+              <h3>{{ row.label }}</h3>
+              <vp-src [items]="profileItems(f, p.code, a)" [title]="'Como vota ' + p.code" />
+            </div>
+            <p class="big">{{ row.c.total }}</p>
+            <div class="vbar">
               @for (x of positions; track x.key) {
                 @if (row.c[x.key]) {
-                  <button type="button" [class]="'seg ' + x.key" [class.on]="open() === 'pos:' + row.scope + ':' + x.key"
-                          [style.width.%]="100 * row.c[x.key] / row.c.total" [title]="x.label + ': ' + row.c[x.key]"
-                          [attr.aria-expanded]="open() === 'pos:' + row.scope + ':' + x.key"
-                          [attr.aria-label]="row.label + ', ' + x.label + ': ' + row.c[x.key] + ' votações'"
+                  <button type="button" [class]="'seg ' + x.key" [style.flex-grow]="row.c[x.key]"
+                          [title]="x.label + ': ' + row.c[x.key] + ' (' + row.c.pct[x.key] + '%). Clica para ver a lista.'"
+                          [attr.aria-label]="row.label + ', ' + x.label + ': ' + row.c[x.key] + ' votações, ver a lista'"
                           (click)="toggle('pos:' + row.scope + ':' + x.key)"></button>
                 }
               }
-            </span>
-          </div>
-          <div class="pos-btns">
-            @for (x of positions; track x.key) {
-              @if (row.c[x.key]) {
-                <button type="button" class="row-btn chip-btn" [class.on]="open() === 'pos:' + row.scope + ':' + x.key" [attr.aria-expanded]="open() === 'pos:' + row.scope + ':' + x.key" (click)="toggle('pos:' + row.scope + ':' + x.key)">
-                  <i [class]="'pos ' + (x.key === 'other' ? 'X' : x.key)"></i>{{ x.label }} <b>{{ row.c[x.key] }}</b>
-                </button>
+            </div>
+            <ul class="types">
+              @for (x of positions; track x.key) {
+                @if (row.c[x.key]) {
+                  <li>
+                    <button type="button" class="row-btn" [class.on]="open() === 'pos:' + row.scope + ':' + x.key" [attr.aria-expanded]="open() === 'pos:' + row.scope + ':' + x.key" (click)="toggle('pos:' + row.scope + ':' + x.key)">
+                      <span class="label"><i [class]="'sw ' + x.key" aria-hidden="true"></i>{{ x.label }}</span><span class="pc">{{ row.c.pct[x.key] }}%</span><span class="n">{{ row.c[x.key] }}</span><span class="caret" aria-hidden="true">›</span>
+                    </button>
+                    @if (open() === 'pos:' + row.scope + ':' + x.key) {
+                      <vp-vote-list [votes]="votesAt(row.scope, x.key)" [initial]="a.latestCount" [moreLink]="voteLink(p.code, row.scope, x.key)" [title]="p.code + ' · ' + x.label + ' · ' + row.label" [src]="f.src.profile" [parties]="voteParties()" [highlight]="p.code" />
+                    }
+                  </li>
+                }
               }
-            }
+            </ul>
+            <p class="hint">Clica numa posição ou numa cor da barra para ver as votações.</p>
           </div>
-          @for (x of positions; track x.key) {
-            @if (open() === 'pos:' + row.scope + ':' + x.key) {
-              <vp-vote-list [votes]="votesAt(row.scope, x.key)" [title]="p.code + ' · ' + x.label + ' · ' + row.label" [src]="f.src.profile" [parties]="voteParties()" [highlight]="p.code" />
-            }
-          }
         }
-        <div class="legend" aria-hidden="true">
-          <span>Clica numa cor para ver as votações.</span>
-        </div>
       </div>
     </section>
 
@@ -259,17 +272,10 @@
           <span><i class="key-tick"></i>Só iniciativas do Governo</span>
         </span>
       </div>
-      @if (closest(); as c) {
-        <p class="answer">
-          Maior percentagem no mesmo sentido: <b>{{ c.near.join(', ') }}</b> ({{ c.nearPct }}%).
-          Menor: <b>{{ c.far.join(', ') }}</b> ({{ c.farPct }}%).
-          <vp-src [items]="closestItems(f, p.code, a)" [title]="'Com quem vota ' + p.code" />
-        </p>
-      }
-      <p class="lede">
-        Percentagem de <vp-term t="Votação na Generalidade">votações na generalidade</vp-term> não marcadas como unânimes no ficheiro oficial
-        em que {{ p.code }} e cada um dos outros partidos votaram no mesmo sentido. Cada percentagem tem ao lado o número de votações que contam para esse par.
-        {{ f.contested }} votações no total <vp-src [items]="contestedItems(f)" title="Votações comparadas" />
+      <p class="caption">
+        % das <vp-term t="Votação na Generalidade">votações na generalidade</vp-term> em que {{ p.code }} e cada partido votaram no mesmo sentido
+        (de {{ f.contested }}, sem as marcadas como unânimes).
+        <vp-src [items]="closestItems(f, p.code, a)" [title]="'Com quem vota ' + p.code" />
       </p>
       <div class="allies" role="table" [attr.aria-label]="'Votações de ' + p.code + ' no mesmo sentido de cada partido'">
         <div class="sr-only" role="row">
@@ -283,6 +289,7 @@
             <span role="cell" class="who">
               @if (slugOf(al.party); as s) { <a class="party" [routerLink]="['/partido', s]">{{ al.party }}</a> }
               @else { <span class="party">{{ al.party }}</span> }
+              @if (rankTag(al.party); as t) { <span class="tag on-phone" aria-hidden="true">{{ t.label }}</span> }
             </span>
             @if (al.all.compared) {
               <!-- The cell wraps the button: role="cell" on it would hide that it is a button. Its name is the visible value. -->
@@ -324,7 +331,7 @@
                   <ol class="pair-list">
                     @for (v of allyShown(); track v.id) {
                       <li>
-                        <a [href]="v.links.official" target="_blank" rel="noopener">{{ v.title.value }}</a>
+                        <a class="item-title" [routerLink]="['/votacao', v.id]">{{ v.title.value }}</a>
                         <small>{{ date(v.dates.generalidade) }} · {{ v.type.value }} {{ v.number }}
                           <vp-src [items]="voteItems(v)" [title]="v.type.value + ' ' + v.number" /></small>
                         <span class="pair-pos">
@@ -335,8 +342,8 @@
                       </li>
                     }
                   </ol>
-                  @if (list.length > allyLimit()) {
-                    <button type="button" class="more" (click)="allyLimit.set(allyLimit() + allyPage)">Ver mais ({{ list.length - allyLimit() }})</button>
+                  @if (list.length > allyShown().length) {
+                    <a class="more" routerLink="/votacoes" [queryParams]="{ partido: p.code, com: x.other, sentido: allyTab() === 'diff' ? 'diferente' : 'mesmo' }">Ver todas ({{ list.length }}) ›</a>
                   }
                 </div>
               </div>
@@ -356,7 +363,9 @@
           <span class="tick" [style.left]="tickLeft(al.gov.percentage)" [title]="'Só iniciativas do Governo: ' + al.gov.percentage + '%'"></span>
         }
       </span>
-      <span class="pct"><b>{{ al.all.percentage === null ? '—' : al.all.percentage + '%' }}</b> <small>de {{ al.all.compared }}</small></span>
+      <span class="pct">
+        @if (rankTag(al.party); as t) { <span class="tag off-phone" [title]="t.title">{{ t.label }}</span> }
+        <b>{{ al.all.percentage === null ? '—' : al.all.percentage + '%' }}</b> <small>de {{ al.all.compared }}</small></span>
     </ng-template>
   }
   }

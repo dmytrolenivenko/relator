@@ -4,12 +4,13 @@
     @case ('setup') {
       <!-- The game's own look: a deep green block, so it reads as something to do, not something to read. -->
       <section class="hero">
-        <p class="eyebrow"><span class="tag">Vota tu</span> Legislatura {{ f.legislature }}</p>
+        <p class="eyebrow"><span class="tag">Vota tu</span></p>
         <h1>Descobre quem vota como tu</h1>
         <p class="lede">
-          Vota em votações na generalidade reais do plenário e vê que partidos votaram como tu.
+          Vota em votações na generalidade reais do plenário, na legislatura {{ f.legislature }}, e vê que partidos votaram como tu.
           Quem propôs e o resultado só aparecem depois de responderes.
         </p>
+        <vp-checked [files]="checkedFiles()" />
         <ol class="steps" aria-label="Como funciona">
           <li><span class="num">1</span>Escolhe os temas</li>
           <li><span class="num">2</span>Escolhe o período</li>
@@ -17,7 +18,6 @@
           <li><span class="num">4</span>Vê quem votou como tu</li>
         </ol>
       </section>
-      <vp-checked [files]="checkedFiles()" />
 
       @if (badLink()) {
         <p class="bad-link" role="status">A ligação não deu um resultado válido com os dados atuais.</p>
@@ -231,7 +231,7 @@
                   <ol>
                     @for (p of played(); track p.vote.id) {
                       <li>
-                        <a [href]="p.vote.links.official" target="_blank" rel="noopener">{{ p.vote.title.value }} ↗</a>
+                        <a class="item-title" [routerLink]="['/votacao', p.vote.id]">{{ p.vote.title.value }}</a>
                         <span class="pq-line">
                           <span>Tu: <strong>{{ answerLabel[p.answer] }}</strong></span>
                           <span class="pq-pos"><i [class]="'pos ' + (positionOf(p.vote, s.party) ?? 'none')"></i>{{ s.party }}: {{ positionText(p.vote, s.party) }}</span>

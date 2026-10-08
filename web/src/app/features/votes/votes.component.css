@@ -1,22 +1,24 @@
 :host { display: grid; gap: 24px; }
 
 .head { display: grid; gap: 10px; }
-.eyebrow { margin: 0; font-size: 13px; font-weight: 600; color: var(--green); }
-h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
 .lede { margin: 0; font-size: 17px; color: var(--muted); max-width: 64ch; }
 .lede strong { color: var(--ink); }
 .lede vp-src { margin-left: 6px; }
 
 .filters { display: grid; gap: 14px; background: var(--band); border-radius: var(--radius); padding: 16px; }
-.kinds { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--line); padding: 4px; border-radius: 8px; justify-self: start; max-width: 100%; }
-.kinds button { min-height: 36px; border: 0; background: none; font: 500 14px var(--sans); padding: 6px 14px; border-radius: 5px; cursor: pointer; color: var(--muted); }
-.kinds button.on { background: var(--green-soft); color: var(--green); font-weight: 600; }
+/* One joined group: white + border + green text (the site rule), full-height dividers; the chosen one solid green. */
+.kinds { display: inline-flex; flex-wrap: wrap; justify-self: start; max-width: 100%; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
+.kinds button { min-height: 40px; border: 0; background: none; font: 500 14px var(--sans); padding: 8px 16px; cursor: pointer; color: var(--green); }
+.kinds button + button { border-left: 1px solid var(--line-strong); }
+.kinds button:hover { background: var(--band); }
+.kinds button.on { background: var(--green); color: #fff; font-weight: 600; }
+.kinds button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
 .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; }
 label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); min-width: 0; flex: 1 1 160px; }
 label.grow { flex: 3 1 240px; }
 label.check { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; font-size: 14px; font-weight: 400; color: var(--ink); padding-bottom: 12px; }
-select, input[type="search"] { min-height: 44px; font: 14px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 10px; width: 100%; min-width: 0; }
-select:focus, input:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+select, input[type="search"] { width: 100%; }
 .order { flex: 0 0 auto; min-height: 44px; font: 600 13.5px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 14px; cursor: pointer; }
 .order:hover { border-color: var(--green); }
 .count { margin: 0; font-size: 14px; color: var(--muted); display: flex; gap: 12px; align-items: baseline; }
@@ -40,6 +42,6 @@ select:focus, input:focus { outline: 2px solid var(--green); outline-offset: 1px
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 
 
-.more { justify-self: center; min-height: 48px; font: 600 15px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 24px; cursor: pointer; }
-.more:hover { border-color: var(--green); }
+/* The page-level "Mostrar mais": the global .more, centred under the list. */
+.more { justify-self: center; }
 .empty { color: var(--muted); }

@@ -28,6 +28,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { ROOT, LIVE_DIR, RAW_DIR, localCopy, citedSources as cited, assertReceipts } from './lib/official.mjs';
+import { flagLine } from './lib/flags.mjs';
 
 const STAGING = path.join(ROOT, '.data-next');
 const PREVIOUS = path.join(ROOT, '.data-prev');
@@ -81,11 +82,6 @@ const flagItems = [
     return (page.flags ?? []).map(x => ({ kind: 'deputy', id: page.id, name: page.name, ...x }));
   })
 ];
-const flagLine = f =>
-  f.kind === 'deputy' ? `${f.name} (${f.id}) ${f.list}: ${f.was} (${f.wasDate}) → ${f.now}` :
-  f.kind === 'vote-gone' ? `votação ${f.vote} (${f.id}, ${f.date ?? '?'}) já não está no ficheiro (estava no de ${f.wasDate})` :
-  f.kind === 'vote-changed' ? `votação ${f.vote} (${f.id}, ${f.date ?? '?'}) mudou desde o ficheiro de ${f.wasDate}: ${f.wasResult} → ${f.nowResult}${f.wasLine !== f.nowLine ? '; linha oficial diferente' : ''}` :
-  `${f.kind}${f.party ? ' ' + f.party : ''}: ${f.was} (${f.wasDate}) → ${f.now}`;
 if (flagItems.length) {
   fs.writeFileSync(path.join(STAGING, 'flags.json'), JSON.stringify({ generatedAt: new Date().toISOString(), items: flagItems }, null, 2));
   console.warn(`\n${flagItems.length} value(s) published with a flag (the official files may be wrong):\n  ${flagItems.map(flagLine).join('\n  ')}`);

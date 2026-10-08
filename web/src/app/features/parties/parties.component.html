@@ -1,13 +1,15 @@
 @if (data(); as d) {
   <section class="head">
-    <p class="label">Legislatura {{ d.legislature }}</p>
     <h1>Partidos</h1>
     <p class="lede">
-      <b>{{ inParliament().length }}</b><vp-src [src]="groupsSrc()" label="Na lista de grupos parlamentares do Parlamento" [value]="inParliament().length" [verifyUrl]="groupsUrl" />
-      na lista do Parlamento e mais
-      <b>{{ outside().length }}</b><vp-src [items]="othersItems()" title="Partidos registados fora da lista do Parlamento" />
-      registados no Tribunal Constitucional.
-      Escolhe um partido para ver a sua página.
+      <strong>{{ inParliament().length }}</strong> na lista do Parlamento
+      <vp-src [src]="groupsSrc()" label="Na lista de grupos parlamentares do Parlamento" [value]="inParliament().length" [verifyUrl]="groupsUrl" />
+      · <strong>{{ outside().length }}</strong> registados fora dela
+      <vp-src [items]="othersItems()" title="Partidos registados fora da lista do Parlamento" />
+      <vp-info label="Sobre esta lista">
+        A lista de grupos parlamentares do Parlamento na legislatura {{ d.legislature }} e os outros partidos registados no Tribunal Constitucional.
+        Escolhe um partido para ver a sua página.
+      </vp-info>
     </p>
     <vp-checked [files]="checkedFiles()" />
   </section>
@@ -25,7 +27,7 @@
             <div class="body">
               <div class="top-line">
                 <span class="code"><span class="dot" [style.--c]="color(p.code)"></span>{{ p.code }}</span>
-                <vp-src [items]="cardItems(p)" [title]="p.name.value" />
+                <vp-src [items]="parliamentCardItems(p)" [title]="p.name.value" />
               </div>
               <h3>{{ p.name.value }}</h3>
               @if (p.seats.value > 0 || !uncounted(p).length) {
@@ -35,10 +37,14 @@
                 </div>
                 <div class="mini"><span [style.width.%]="share(p.seats.value)" [style.background]="color(p.code)"></span></div>
               }
+              @if (p.leader?.value; as leader) { <p class="fact">Líder parlamentar: <b>{{ leader }}</b></p> }
+              @if (activity()?.byParty?.[p.code]; as a) {
+                <p class="fact"><b>{{ total(a) }}</b> iniciativas@if (a.laws.genVoted) { · <b>{{ a.laws.genApproved }} de {{ a.laws.genVoted }}</b> projetos de lei aprovados}</p>
+              }
               @if (uncounted(p); as u) {
                 @if (u.length) {
                   <p class="uncounted">
-                    <b>Lugares não contados</b> <vp-src [items]="uncountedItems(u)" [title]="'Lugares não contados de ' + p.code" /><br>
+                    <b>Lugares não contados</b>&ngsp;<vp-src [items]="uncountedItems(u)" [title]="'Lugares não contados de ' + p.code" /><br>
                     O ficheiro oficial não indica a situação atual de {{ u.length }} {{ u.length === 1 ? 'deputado' : 'deputados' }}: {{ names(u) }}.
                   </p>
                 }
@@ -49,6 +55,13 @@
       }
     </ul>
   </section>
+
+  @if (activity(); as act) {
+    <section aria-labelledby="como-votam">
+      <h2 id="como-votam" class="section-title" tabindex="-1">Como vota cada partido</h2>
+      <vp-profiles-chart [file]="act" [parties]="inParliament()" />
+    </section>
+  }
 
   <section aria-labelledby="registados">
     <h2 id="registados" class="section-title" tabindex="-1">Registados, fora da lista do Parlamento</h2>

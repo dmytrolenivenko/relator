@@ -19,18 +19,25 @@
 .logo span { font-weight: 600; color: var(--muted); }
 .title { flex: 1 1 320px; display: grid; gap: 8px; min-width: 0; }
 .code { font-size: 15px; font-weight: 600; color: var(--green); display: flex; align-items: center; gap: 8px; }
-h1 { margin: 0; font-size: clamp(30px, 4.6vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
 .official { margin: 0; color: var(--muted); font-size: var(--fs-body); }
 .official vp-src { margin-left: 4px; }
-.head .checked { flex: none; }
 
 /* Sections land below the sticky menu; focus after a menu click shows no ring on the whole section */
-section { display: grid; gap: var(--gap); scroll-margin-top: 16px; }
+section { display: grid; gap: var(--gap); scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
 section:focus { outline: none; }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; padding: 8px 0 12px; border-bottom: 1px solid var(--line-strong); }
 .section-head h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); font-weight: 600; }
 .answer { margin: 0; font-size: var(--fs-lead); line-height: 1.55; max-width: 70ch; text-wrap: pretty; }
 .answer b { font-weight: 700; }
+/* Thin bar under a card's big number; each row/count carries a matching swatch, counts always written. */
+.vbar { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; }
+.vbar .seg { min-width: 3px; transition: filter .15s; }
+/* Every segment is a link to its list, as in the Partidos chart. */
+.sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 8px; vertical-align: -1px; }
+.ok { background: var(--green); }
+.no { background: var(--pos-a); }
+.wait { background: repeating-linear-gradient(135deg, var(--line-strong) 0 3px, var(--surface) 3px 6px); }
 .answer vp-src { margin-left: 4px; }
 .lede { margin: 0; font-size: var(--fs-body); color: var(--muted); max-width: 70ch; }
 .hint { margin: 0; font-size: var(--fs-small); color: var(--muted); }
@@ -80,6 +87,8 @@ dd a:hover { text-decoration: underline; }
 .row-btn { display: flex; align-items: center; gap: 10px; }
 .row-btn .label { flex: 1; }
 .row-btn .n, .bar-btn .n { font-variant-numeric: tabular-nums; font-weight: 600; }
+/* Rows inside a <dd> (law phases): not the summary tiles' big dd number. */
+dd .row-btn .n { font-size: inherit; letter-spacing: 0; line-height: inherit; }
 .row-btn:hover, .bar-btn:hover { background: var(--surface); box-shadow: var(--hover-ring); }
 .row-btn.on, .bar-btn.on { background: var(--green-soft); }
 .caret { color: var(--muted); transition: transform .15s; }
@@ -102,16 +111,19 @@ dd a:hover { text-decoration: underline; }
 .track > span { display: block; height: 100%; background: var(--green-2); }
 
 /* How it votes */
-.profile { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: var(--gap); font-size: var(--fs-body); }
-.plabel { font-weight: 600; }
-.plabel small { color: var(--muted); font-size: var(--fs-small); font-weight: 400; margin-left: 4px; }
-.stack { display: flex; height: 16px; border-radius: 4px; overflow: hidden; background: var(--band); }
-.stack .seg { display: block; height: 100%; border: 0; padding: 0; cursor: pointer; }
-.seg.F { background: var(--pos-f); }
-.seg.A { background: var(--pos-a); }
-.seg.C { background: var(--pos-c); }
-.seg.other { background: var(--muted); }
-.seg:hover, .seg.on { filter: brightness(1.15); box-shadow: inset 0 0 0 2px var(--ink); }
+.caption { margin: 0; font-size: var(--fs-small); color: var(--muted); max-width: 70ch; }
+.caption vp-src { margin-left: 4px; }
+.tag.on-phone { display: none; }
+.tag { display: inline-block; margin-right: 6px; padding: 1px 6px; font-size: 11.5px; font-weight: 600; color: var(--green); background: var(--green-soft); border-radius: 4px; vertical-align: 2px; }
+.seg.F, .sw.F { background: var(--pos-f); }
+.seg.A, .sw.A { background: var(--pos-a); }
+.seg.C, .sw.C { background: var(--pos-c); }
+/* "Sem posição única": hatched, as in the Partidos chart. */
+.seg.other, .sw.other { background: repeating-linear-gradient(135deg, var(--pos-a) 0 3px, var(--surface) 3px 6px); }
+/* Bar segments that open a list in place (buttons): same look as the linked ones. */
+.vbar button.seg { border: 0; padding: 0; cursor: pointer; }
+.vbar button.seg:hover, .vbar button.seg:focus-visible { filter: brightness(.85); outline: 2px solid var(--ink); outline-offset: -2px; }
+.row-btn .pc { color: var(--muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
 .pos-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-left: 202px; }
 .chip-btn { width: auto; margin: 0; display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 10px; font-size: var(--fs-small); background: var(--surface); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-small); color: var(--muted); }
@@ -121,7 +133,6 @@ dd a:hover { text-decoration: underline; }
 .pos.A { background: var(--pos-a); }
 .pos.X { background: var(--surface); border: 1.5px solid var(--muted); }
 @media (max-width: 560px) {
-  .profile { grid-template-columns: 1fr; gap: 4px; }
   .pos-btns { margin-left: 0; }
 }
 
@@ -149,6 +160,8 @@ dd a:hover { text-decoration: underline; }
 .atrack .fill.top { background: var(--green); }
 .atrack .tick { position: absolute; top: -5px; width: 3px; height: 22px; background: var(--ink); }
 .pct { flex: none; min-width: 104px; text-align: right; white-space: nowrap; }
+/* Room for the "maior / menor" tag on every row, so all tracks have the same length and the bars compare. */
+.allies .pct { width: 172px; }
 .pct b { font-size: 18px; font-weight: 600; }
 .pct small { margin-left: 4px; }
 button.all { font: inherit; color: var(--ink); background: none; border: 0; text-align: left; cursor: pointer; border-radius: 6px; padding: 4px 8px; margin: -4px -8px; width: calc(100% + 16px); }
@@ -168,18 +181,18 @@ p.ally-votes { margin-top: 8px; }
 .pair-list { list-style: none; margin: 0; padding: 0; display: grid; }
 .pair-list li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .pair-list li:last-child { border-bottom: 0; }
-.pair-list a { color: var(--ink); font-size: var(--fs-body); font-weight: 600; line-height: 1.4; text-decoration-color: var(--line-strong); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.pair-list a:hover { color: var(--green); text-decoration-color: var(--green); }
 .pair-list small { font-size: var(--fs-small); color: var(--muted); }
 .pair-list small vp-src { margin-left: 4px; }
 .pair-pos { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: var(--fs-small); }
 .pair-pos > span { display: inline-flex; align-items: center; gap: 6px; }
 .pair-pos .me { font-weight: 700; }
-.more { justify-self: start; min-height: 44px; font: 600 var(--fs-body) var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 16px; cursor: pointer; }
-.more:hover { border-color: var(--green); color: var(--green); }
 @media (max-width: 620px) {
   .ally { column-gap: 10px; }
   .ally .who { width: 52px; }
+  /* Phones: the tag goes under the party code, so the track keeps its room. */
+  .allies .pct { width: auto; }
+  .tag.off-phone { display: none; }
+  .tag.on-phone { display: table; margin: 2px 0 0; }
   /* Each number on its own line, under the bar */
   .ally .split, .ally .who + .all-cell + .split { flex: 0 1 calc(100% - 62px); margin-left: 62px; }
   .all { gap: 8px; }

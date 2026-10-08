@@ -51,19 +51,6 @@ export function contestedItems(f: ActivityFile): ReceiptItem[] {
   ];
 }
 
-/** Everything in the "O que propõe" answer line. */
-export function summaryItems(f: ActivityFile, code: string, a: PartyActivity): ReceiptItem[] {
-  const named = a.themes.filter(t => t.id);
-  const items = [...proposalItems(f, code, a).slice(0, 1), ...lawItems(f, code, a).slice(0, 2)];
-  if (named.length) {
-    const top = named.filter(t => t.count === named[0].count);
-    items.push(top.length === 1
-      ? { label: 'Tema com mais iniciativas', value: `${named[0].name}: ${named[0].count} (seguinte: ${named[1]?.count ?? 0})`, src: f.src.themes }
-      : { label: 'Tema com mais iniciativas', value: `Empate, ${named[0].count} cada: ${top.map(t => t.name).join('; ')}. Por isso a frase não indica um tema.`, src: f.src.themes });
-  }
-  return items;
-}
-
 /** The highest and lowest agreement, and every group's value so the ranking can be checked. */
 export function closestItems(f: ActivityFile, code: string, a: PartyActivity): ReceiptItem[] {
   return [

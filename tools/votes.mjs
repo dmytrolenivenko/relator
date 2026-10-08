@@ -22,8 +22,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { AR, LIVE_DIR, ACCEPT_DATA_DROP, fetchArDataset, fact, versionDay, writeOut } from './lib/official.mjs';
-import { RULES, buildActivity } from './lib/activity.mjs';
+import { AR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, fact, versionDay, writeOut } from './lib/official.mjs';
+import { logFlags } from './lib/flags.mjs';
+import { RULES, LAST_PHASE_RULE, buildActivity, lastEvent } from './lib/activity.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
 
@@ -188,7 +189,7 @@ for (const i of ini.data) {
     return same.length === 1 ? same[0] : null;
   };
   const multiFinal = finals.length > 1;
-  const last = events.at(-1);
+  const last = lastEvent(events);
 
   for (const ev of events) {
     if (!/^votação na generalidade/i.test(ev.Fase || '')) continue;
@@ -241,7 +242,7 @@ for (const i of ini.data) {
           ? fact(finalVote.resultado ?? null, 'ar-iniciativas', 'Votação final global · Votacao[].resultado',
               multiFinal ? 'A iniciativa tem várias votações na fase "Votação final global" (uma por texto); esta é a única com a mesma descrição oficial (Votacao[].descricao) que a votação na generalidade.' : undefined)
           : null,
-        status: last ? fact(`${last.Fase} (${last.DataFase})`, 'ar-iniciativas', 'IniEventos[] (última fase)', 'Última entrada de IniEventos, pela ordem do ficheiro: fase (Fase) e data (DataFase).') : null,
+        status: last ? fact(`${last.Fase} (${last.DataFase})`, 'ar-iniciativas', 'IniEventos[] (última fase)', LAST_PHASE_RULE.charAt(0).toUpperCase() + LAST_PHASE_RULE.slice(1) + '.') : null,
         unanimous,
         unanime: fact(v.unanime ?? null, 'ar-iniciativas', 'IniEventos[].Votacao[].unanime', 'Valor do campo oficial, sem alterações ("unanime" ou vazio).'),
         conflict: conflict
@@ -326,7 +327,7 @@ if (problems.length) {
 // VP_ACCEPT_DATA_DROP=1 = the removal is real, no flag.
 const liveVotes = path.join(LIVE_DIR, 'votes.json');
 const voteFlags = [];
-if (fs.existsSync(liveVotes) && !ACCEPT_DATA_DROP) {
+if (fs.existsSync(liveVotes)) {
   const before = JSON.parse(fs.readFileSync(liveVotes, 'utf8'));
   if (before.legislature === ini.legislature) {
     const now = new Set(rows.map(r => String(r.id)));
@@ -358,11 +359,21 @@ if (fs.existsSync(liveVotes) && !ACCEPT_DATA_DROP) {
       });
     }
   }
-  if (voteFlags.length) console.warn(`${voteFlags.length} published vote(s) gone from or changed in the official file, published with a flag:\n  ` +
-    voteFlags.map(f => f.kind === 'vote-gone'
-      ? `gone: ${f.vote} (vote ${f.id}, ${f.date ?? '?'}; in the file of ${f.wasDate})`
-      : `changed: ${f.vote} (vote ${f.id}): ${f.wasResult} → ${f.nowResult}${f.wasLine !== f.nowLine ? ', line changed' : ''} (since the file of ${f.wasDate})`).join('\n  '));
+  if (voteFlags.length && ACCEPT_DATA_DROP) {
+    warnAccepted(voteFlags);
+    voteFlags.length = 0;
+  } else logFlags(`${voteFlags.length} published vote(s) gone from or changed in the official file, published with a flag`, voteFlags);
 }
+
+// Party activity (section 5) is built here: its final-vote check gives flags that go into votes.json.
+const activity = buildActivity({ initiatives: ini.data, parties, themeOf, rows });
+
+// The file disagrees with itself (not a change against the published data): always a flag, also with the override.
+for (const c of activity.finalConflicts) {
+  voteFlags.push({ kind: 'final-results-differ', ...c });
+}
+logFlags(`${activity.finalConflicts.length} initiative(s) whose final overall votes disagree, published without a final result`,
+  voteFlags.filter(f => f.kind === 'final-results-differ'));
 
 writeOut('votes.json', {
   generatedAt: new Date().toISOString(),
@@ -379,7 +390,6 @@ writeOut('votes.json', {
 /* ------------------------------------------------------------------ *
  * 5. Party activity (F5.1, F5.2), from the same download
  * ------------------------------------------------------------------ */
-const activity = buildActivity({ initiatives: ini.data, parties, themeOf, rows });
 writeOut('activity.json', {
   generatedAt: new Date().toISOString(),
   legislature: ini.legislature,
@@ -392,12 +402,14 @@ writeOut('activity.json', {
     latest: { source: 'ar-iniciativas', field: 'IniEventos[] (Fase "Entrada"), IniTitulo, IniDescTipo, IniNr', rule: RULES.latest },
     approved: { source: 'ar-iniciativas', field: 'IniEventos[] (Fase "Votação final global").Votacao[].resultado, IniTitulo', rule: RULES.approved },
     profile: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe, IniAutorOutros', rule: RULES.profile },
-    allies: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe, IniAutorOutros', rule: RULES.allies }
+    allies: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe, IniAutorOutros', rule: RULES.allies },
+    all: { source: 'ar-iniciativas', field: 'IniDescTipo, IniNr, IniTitulo, IniEventos[], IniAutorGruposParlamentares, IniAutorOutros, IniAutorDeputados', rule: RULES.all }
   },
   contested: activity.contested,
   governmentVotes: activity.governmentVotes,
   sources: [ini.receipt, base.receipt, orgaos.receipt],
   byParty: activity.byParty,
+  themes: activity.themes,
   initiatives: activity.initiatives
 }, { compact: true });
 

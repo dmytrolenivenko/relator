@@ -27,11 +27,12 @@
    * and doubles (--hover-ring). What cannot be clicked sits on --band with no border.
    */
   --hover-ring: 0 0 0 1px var(--green);
-  /* "Vota tu" has its own look: a dark slate-green block with a pale sage accent, so the game reads as something to do. */
-  --game: #23352D;
-  --game-2: #2E4539;
+  /* "Vota tu": light blocks like the rest of the site (no dark slab); buttons in the site's green, white type. */
+  --game: var(--green);
+  --game-2: #03552D;
   --game-ink: #FFFFFF;
-  --game-accent: #DCE8E0;
+  --game-accent: var(--green-soft);
+  --game-block: var(--green-soft);
   /* Vote positions: no green/red, so no column reads as "good" or "bad"; blue/orange stay apart for colour-blind readers. */
   --pos-f: #2F6DB5;
   --pos-c: #D9822B;
@@ -54,10 +55,85 @@ a { color: var(--green); text-underline-offset: 3px; }
 /* A failed data load shows one banner (app shell); the pages stop saying "A carregar…" under it. */
 .load-failed [data-loading] { display: none; }
 
+/* Title of an item in a list (vote, initiative, activity): one look everywhere (README, "Design rules").
+   Opens our own page when there is one; otherwise the official page, marked with .ext (↗). */
+.item-title { color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; text-wrap: pretty; overflow-wrap: anywhere; }
+a.item-title:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.item-title.lg { font-size: 18px; line-height: 1.35; } /* home page cards */
+.item-title .ext { font-weight: 400; font-size: 13px; color: var(--muted); }
+/* Filters above a long list (a deputy's activity): search + selects in one wrapping row, then "N de M". */
+.list-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.list-filters input[type="search"] { flex: 1 1 220px; }
+.list-filters select { flex: 0 1 auto; max-width: 100%; text-overflow: ellipsis; }
+.list-filters-count { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+
+/* A long official title: 3 lines, then a "Mostrar tudo" toggle (.clamp-toggle). The words are never cut in the data. */
+.clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.clamp-toggle { justify-self: start; padding: 2px 0; font: 600 13px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
 /* Read by screen readers, not shown: the text a colour or a shape says on screen. */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+/*
+ * Form fields, one look on every page: white, thin border, small radius, green chevron;
+ * hover and focus = green border + ring (the clickable rule). Pages set only width / layout.
+ */
+select, input[type="search"], input[type="text"] {
+  min-height: 44px; min-width: 0; padding: 8px 12px; font: 14px var(--sans); color: var(--ink);
+  background-color: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px;
+  transition: border-color .15s, box-shadow .15s;
+}
+select {
+  -webkit-appearance: none; appearance: none; padding-right: 36px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23046A38' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 8px;
+}
+select:hover, input[type="search"]:hover, input[type="text"]:hover { border-color: var(--green); }
+select:focus, input[type="search"]:focus, input[type="text"]:focus { outline: none; border-color: var(--green); box-shadow: var(--hover-ring); }
+/*
+ * The open list. Browsers that can style it (Chrome / Edge 135+): the site's own list, same font, light
+ * border, green for the chosen option. Others keep their native list, which can't be styled.
+ */
+@supports (appearance: base-select) {
+  select, ::picker(select) { appearance: base-select; }
+  select { background-image: none; padding-right: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  select::picker-icon {
+    content: ''; width: 12px; height: 8px; transition: transform .15s;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23046A38' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  select:open::picker-icon { transform: rotate(180deg); }
+  ::picker(select) {
+    margin-top: 4px; padding: 4px; max-height: min(360px, 60vh); overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(15, 61, 42, .12);
+  }
+  option { padding: 8px 10px; border-radius: 4px; font: 14px var(--sans); color: var(--ink); cursor: pointer; }
+  option::checkmark { display: none; }
+  option:hover, option:focus-visible { background: var(--green-soft); color: var(--green); outline: none; }
+  option:checked { color: var(--green); font-weight: 600; }
+  optgroup { font: 600 12px var(--sans); color: var(--muted); padding: 6px 4px 2px; }
+  optgroup option { font-weight: 400; }
+}
+
+/*
+ * "Mostrar mais" / "Ver todas (N) ›" / "Mostrar todos": one button for every list, the clickable rule
+ * (white, border, green text; green border + ring on hover). A <button> opens more in place, an <a> goes to the full page.
+ */
+main .more {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  font: 600 14px var(--sans); color: var(--green); background: var(--surface); text-decoration: none; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: 6px; transition: border-color .15s, box-shadow .15s;
+}
+main .more:hover, main .more:focus-visible { border-color: var(--green); box-shadow: var(--hover-ring); }
+
 /* Phones: comfortable tap targets without moving the layout (WCAG 2.2: at least 24px, here ~40px). */
 input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: var(--green); flex: none; }
+/* The "clear" × in search fields: the site's green, a hand cursor and a 28px target instead of the browser's tiny default. */
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none;
+  width: 28px; height: 28px; margin: 0 -6px 0 6px; border-radius: 4px; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2l8 8M10 2l-8 8' stroke='%23046A38' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+input[type="search"]::-webkit-search-cancel-button:hover { background-color: var(--green-soft); }
 a.back { display: inline-block; padding-block: 10px; margin-block: -10px; }
 details > summary { padding-block: 6px; }

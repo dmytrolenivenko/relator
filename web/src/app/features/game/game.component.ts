@@ -245,7 +245,7 @@ export class GameComponent {
     this.step.set('results');
     this.copyState.set('idle');
     // The address bar holds the share link: reload or copy it and the same result comes back.
-    this.router.navigate([], { relativeTo: this.route, queryParams: this.shareParams(), replaceUrl: true });
+    this.router.navigate([], { relativeTo: this.route, queryParams: { ...this.shareParams(), voltar: this.voltar() }, replaceUrl: true });
     scrollTo({ top: 0 });
   }
 
@@ -325,11 +325,17 @@ export class GameComponent {
     return true;
   }
 
-  /** Back to a plain /vota-tu address (new game, or a link that did not work). */
+  /** Back to a plain /vota-tu address (new game, or a link that did not work); the back link's ?voltar stays. */
   private clearLink(): void {
-    if (Object.keys(this.route.snapshot.queryParams).length) {
-      this.router.navigate([], { relativeTo: this.route, queryParams: {}, replaceUrl: true });
+    if (Object.keys(this.route.snapshot.queryParams).some(k => k !== 'voltar')) {
+      this.router.navigate([], { relativeTo: this.route, queryParams: { voltar: this.voltar() }, replaceUrl: true });
     }
+  }
+
+  /** Where the page's back link goes (core/back.service.ts); kept when the game rewrites the address. */
+  private voltar(): string | null {
+    const v = this.route.snapshot.queryParams['voltar'];
+    return typeof v === 'string' ? v : null;
   }
 
   async copyLink(): Promise<void> {

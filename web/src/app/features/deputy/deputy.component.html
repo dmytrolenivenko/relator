@@ -1,4 +1,3 @@
-<a class="back" routerLink="/deputados">← Todos os deputados</a>
 
 @if (deputy(); as d) {
   <header class="head">
@@ -57,12 +56,9 @@
         <h2 id="act-title">O que faz no Parlamento</h2>
       </div>
       @if (tiles().length) {
+        <!-- The numbers live in the tiles below; this line only says what they cover. -->
         <p class="answer">
-          Na <vp-term t="Legislatura">legislatura</vp-term> {{ a.legislature }}:
-          <b>{{ tileCount('initiatives') }}</b> {{ tileCount('initiatives') === 1 ? 'iniciativa' : 'iniciativas' }} com autoria registada,
-          <b>{{ tileCount('speeches') }}</b> {{ tileCount('speeches') === 1 ? 'intervenção' : 'intervenções' }} em <vp-term t="Plenário da Assembleia da República">plenário</vp-term>,
-          <b>{{ tileCount('questions') }}</b>&ngsp;<vp-term t="Perguntas">perguntas</vp-term> e <vp-term t="Requerimentos ao Governo">requerimentos</vp-term>@if (tileDetail('questions'); as qd) { ({{ qd }})},
-          <b>{{ tileCount('dissent') }}</b> {{ tileCount('dissent') === 1 ? 'votação' : 'votações' }} em que o nome aparece na linha oficial da votação.
+          Na <vp-term t="Legislatura">legislatura</vp-term> {{ a.legislature }}, segundo os ficheiros oficiais.
           <vp-src [items]="tileItems()" [title]="'Atividade de ' + a.name" />
         </p>
 
@@ -80,17 +76,13 @@
         </div>
 
         @for (f of flagNotes(); track f.list) {
-          <p class="flag-note">
-            <b>{{ f.label }}:</b> na versão anterior do ficheiro oficial@if (f.wasDate) { ({{ date(f.wasDate) }})} eram {{ f.was }}; agora são {{ f.now }}.
-            Uma descida tão grande é invulgar e pode vir do próprio ficheiro.
-            <a [href]="officialActivityUrl(a)" target="_blank" rel="noopener">Confirmar em parlamento.pt ↗</a>
-          </p>
+          @if (f.segments; as s) { <p class="flag-note"><vp-flag-text [segments]="s" [href]="officialActivityUrl(a)" /></p> }
         }
 
         @if (openTile(); as t) {
           <div class="card">
             <div class="card-head"><h3>{{ t.label }}</h3></div>
-            <vp-activity-list [rows]="openRows()" [title]="t.label + ' · ' + a.name" [src]="t.src" [one]="t.one" [many]="t.many" [order]="t.order"
+            <vp-activity-list [rows]="openRows()" [listId]="a.id + ':' + t.key" [facets]="facets[t.key]" [title]="t.label + ' · ' + a.name" [src]="t.src" [one]="t.one" [many]="t.many" [order]="t.order"
                               [parties]="voteParties()" [highlight]="deputy()?.party?.value" />
           </div>
         } @else {
@@ -113,8 +105,11 @@
             <vp-src [src]="f.src" [label]="s.title" [value]="joined(f.value)" [verifyUrl]="bioUrl()" />
           </div>
           <ul class="texts">
-            @for (t of f.value; track $index) { <li>{{ t }}</li> }
+            @for (t of shown(s.key, f.value); track $index) { <li>{{ t }}</li> }
           </ul>
+          @if (f.value.length > short) {
+            <button type="button" class="more" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
+          }
         </section>
       }
     }
@@ -127,13 +122,16 @@
             <vp-src [src]="f.src" [label]="s.title" [value]="organsText(f.value)" [verifyUrl]="bioUrl()" />
           </div>
           <ul class="texts">
-            @for (o of f.value; track $index) {
+            @for (o of (s.key === 'committees' ? f.value : shown(s.key, f.value)); track $index) {
               <li>{{ o.name }}
                 @if (o.membership) { <small>{{ o.membership }}</small> }
                 @for (r of o.roles; track $index) { <small>{{ r }}</small> }
               </li>
             }
           </ul>
+          @if (s.key !== 'committees' && f.value.length > short) {
+            <button type="button" class="more" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
+          }
         </section>
       }
     }

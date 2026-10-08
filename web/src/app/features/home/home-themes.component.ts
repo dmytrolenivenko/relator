@@ -44,7 +44,7 @@ import { NO_THEME } from '../votes/vote-receipts';
     :host { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     .head { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
     .title-row { display: flex; align-items: baseline; gap: 10px; }
-    h2 { margin: 0; font-size: clamp(24px, 4vw, 30px); }
+    h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }
     .note { margin: 0; font-size: 14px; color: var(--muted); }
     .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
     .chips a, .chip {

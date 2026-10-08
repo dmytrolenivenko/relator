@@ -16,6 +16,8 @@ export const SCOPE =
   '(não entram: votações de outras fases, como a votação final global, a votação na especialidade ou a fase "Votação Deliberação", nem outros tipos de iniciativa). ' +
   'Excluídas: as marcadas como unânimes no campo oficial unanime. A mesma votação registada em mais de uma iniciativa conta uma vez.';
 const GOV = 'Iniciativas do Governo = votações de iniciativas com autor "Governo" (IniAutorOutros).';
+/** "Última fase": written once, used here and in votes.json. */
+export const LAST_PHASE_RULE = 'última fase = a fase (Fase) com a data (DataFase) mais recente; na mesma data, a que vem por último no ficheiro';
 const ROUNDING = 'Cada percentagem é arredondada à unidade, por isso a soma pode não dar exatamente 100%.';
 
 export const RULES = {
@@ -27,14 +29,22 @@ export const RULES = {
     'Votação final global: a votação da fase "Votação final global". Resultado = campo resultado da votação, sem alterações. ' +
     'Quando a votação é de um texto que junta várias iniciativas (ex.: texto de substituição), o Parlamento regista-a em cada uma delas, por isso conta para cada partido autor. ' +
     'Percentagem = aprovados ÷ votados nessa fase, arredondada à unidade. ' +
-    '"Publicados sem votação final global no ficheiro" = projetos de lei com a fase "Lei (Publicação DR)" mas sem votação na fase "Votação final global" no ficheiro oficial.',
+    '"Publicados sem votação final global no ficheiro" = projetos de lei com a fase "Lei (Publicação DR)" mas sem votação na fase "Votação final global" no ficheiro oficial. ' +
+    'Um projeto de lei cujas votações da fase "Votação final global" têm resultados diferentes no ficheiro não entra nas contagens dessa fase (há uma nota sobre os dados).',
   themes:
     'Tema = a comissão que o Parlamento marcou como competente (Comissao[] com Competente = "S") mais recentemente. ' +
     'Nome = nome oficial da comissão (Composição de Órgãos); uma comissão que não está entre as permanentes (por exemplo, eventual) tem o nome do campo Nome do ficheiro Iniciativas. ' +
     'Sem essa indicação: "Nenhuma comissão marcada como competente".',
   latest:
     `As ${LATEST} iniciativas do partido com a data de entrada (fase "Entrada") mais recente; na mesma data, a de identificador (IniId) mais alto primeiro. ` +
-    'Título oficial, sem alterações; última fase = a fase registada mais recente.',
+    'Título oficial, sem alterações; ' + LAST_PHASE_RULE + '.',
+  all:
+    'Todas as iniciativas do ficheiro Iniciativas da legislatura, de qualquer autor. Título, tipo, número e fases sem alterações. ' +
+    'Autor = os partidos em IniAutorGruposParlamentares; sem partido, o campo IniAutorOutros.nome (e iniAutorComissao, quando indicado) e os deputados em IniAutorDeputados. ' +
+    'IniAutorOutros.nome é mostrado tal como o ficheiro o escreve: "PAR" não tem legenda no ficheiro, e a página oficial da iniciativa mostra o mesmo ("Autor: PAR"). ' +
+    'Entrada = data da fase "Entrada"; ' + LAST_PHASE_RULE + '. ' +
+    'Votação na generalidade = resultado da votação da fase "Votação na generalidade" (se houver mais do que uma, a mais recente), sem alterações; "sem esta votação" = nenhuma votação nessa fase no ficheiro. ' +
+    '"Aprovado na votação final global" = resultado "Aprovado" na votação da fase "Votação final global"; não é indicado quando as votações dessa fase têm resultados diferentes.',
   approved:
     'Projetos de lei do partido aprovados na fase "Votação final global", do mais recente para o mais antigo. Título oficial, sem alterações.',
   profile:
@@ -54,10 +64,10 @@ const single = p => p === 'F' || p === 'C' || p === 'A';
 
 /**
  * The vote of a phase; the most recent when a phase was voted more than once.
- * `oneResult`: several votes in the phase (e.g. one final vote per text) must agree, or the
- * initiative has no single result to count and the script stops rather than pick one.
+ * `oneResult`: several votes in the phase (e.g. one final vote per text) must agree. When they don't, there is
+ * no single result: null, without picking one, and `onConflict` gets the votes (flag final-results-differ).
  */
-function phaseVote(events, re, { oneResult = false, iniId } = {}) {
+function phaseVote(events, re, { oneResult = false, onConflict } = {}) {
   const votes = events
     .filter(e => re.test(e.Fase || ''))
     .flatMap(e => (e.Votacao || []).map(v => ({ ...v, date: v.data ?? e.DataFase ?? '' })));
@@ -65,15 +75,35 @@ function phaseVote(events, re, { oneResult = false, iniId } = {}) {
   const v = votes.at(-1);
   if (v && !RESULTS.has(v.resultado)) throw new Error(`Unexpected vote result "${v.resultado}" (vote ${v.id}) — the format may have changed.`);
   if (oneResult && new Set(votes.map(x => x.resultado)).size > 1) {
-    throw new Error(`Initiative ${iniId}: its final overall votes have different results (${votes.map(x => `${x.id} ${x.resultado}`).join(', ')}). ` +
-      'The law counts need a rule for this case before publishing.');
+    onConflict(votes);
+    return null;
   }
   return v ?? null;
 }
 
+/**
+ * Who presented the initiative, as the file states it: the groups (IniAutorGruposParlamentares), else the
+ * other author (IniAutorOutros.nome, plus iniAutorComissao when given), and the deputies' names only when
+ * no group is named (a group's initiative lists every deputy of the group, which adds nothing).
+ */
+function authorsOf(i, groups) {
+  const o = i.IniAutorOutros;
+  return {
+    groups,
+    other: o?.nome?.trim() || null,
+    committee: o?.iniAutorComissao?.trim() || null,
+    deputies: groups.length ? [] : (i.IniAutorDeputados || []).map(d => d.nome?.trim()).filter(Boolean)
+  };
+}
+
+/** The event of LAST_PHASE_RULE: the most recent date; on the same date, the later one in the file. */
+export function lastEvent(events) {
+  return events.reduce((a, e) => (!a || (e.DataFase || '') >= (a.DataFase || '') ? e : a), null);
+}
+
 /** What the reader sees for one initiative: official values only, plus the official page. */
-function initiativeRef(i, events, theme, fin) {
-  const last = events.at(-1);
+function initiativeRef(i, events, theme, fin, groups, gen) {
+  const last = lastEvent(events);
   const ref = {
     iniId: String(i.IniId),
     type: i.IniDescTipo,
@@ -82,7 +112,10 @@ function initiativeRef(i, events, theme, fin) {
     entrada: events.find(e => /^entrada/i.test(e.Fase || ''))?.DataFase ?? null,
     status: last ? `${last.Fase} (${last.DataFase})` : null,
     url: INITIATIVE_URL + i.IniId,
+    authors: authorsOf(i, groups),
     themeId: theme?.id ?? null,
+    /** Result of the "Votação na generalidade" (the most recent one, as in the law counts), null when the file has none. */
+    genResult: gen?.resultado ?? null,
     /** Date of the "Votação final global" when it was approved there, else null. */
     finalApproved: fin?.resultado === 'Aprovado' ? fin.date : null
   };
@@ -107,21 +140,35 @@ export function buildActivity({ initiatives, parties, themeOf, rows }) {
   }]));
 
   const refs = {};
+  const themeNames = {};
+  /** Initiatives whose final overall votes disagree: no final result, not in the law counts (flag final-results-differ). */
+  const finalConflicts = [];
 
-  // 5.1 · what each group proposes
+  // 5.1 · what each group proposes; every initiative of the file gets a ref (the /iniciativas page lists them all)
   for (const i of initiatives) {
     const authors = [...new Set((i.IniAutorGruposParlamentares || []).map(g => g.GP).filter(Boolean))];
-    if (!authors.length) continue;
     const unknown = authors.filter(a => !byParty[a]);
     if (unknown.length) throw new Error(`Initiative ${i.IniId} has authors that are not groups of this legislature: ${unknown.join(', ')}`);
 
     const events = i.IniEventos || [];
     const theme = themeOf(i);
     const isLaw = i.IniDescTipo === 'Projeto de Lei';
-    const gen = isLaw ? phaseVote(events, /^votação na generalidade/i) : null;
-    const fin = isLaw ? phaseVote(events, /^votação final global/i, { oneResult: true, iniId: i.IniId }) : null;
-    const ref = initiativeRef(i, events, theme, fin);
+    const gen = phaseVote(events, /^votação na generalidade/i);
+    let conflict = null;
+    const fin = phaseVote(events, /^votação final global/i, { oneResult: true, onConflict: votes => { conflict = votes; } });
+    if (conflict) {
+      finalConflicts.push({
+        id: String(i.IniId), initiative: `${i.IniDescTipo} ${i.IniNr}/${i.IniLeg}`, url: INITIATIVE_URL + i.IniId, law: isLaw,
+        results: [...new Set(conflict.map(x => x.resultado))].join(', '), votes: conflict.map(x => `${x.id} ${x.resultado}`).join(', ')
+      });
+    }
+    const ref = initiativeRef(i, events, theme, fin, authors, gen);
+    if (!ref.authors.groups.length && !ref.authors.other && !ref.authors.deputies.length) {
+      throw new Error(`Initiative ${i.IniId} has no author in the file — the format may have changed.`);
+    }
     refs[ref.iniId] = ref;
+    if (theme?.id) themeNames[theme.id] = theme.name;
+    if (!authors.length) continue;
 
     for (const a of authors) {
       const row = byParty[a];
@@ -137,7 +184,7 @@ export function buildActivity({ initiatives, parties, themeOf, rows }) {
         row.laws.finalVoted++;
         if (fin.resultado === 'Aprovado') { row.laws.finalApproved++; row.approved.push(ref); }
         else row.laws.finalRejected++;
-      } else if (events.some(e => /^lei \(publicação dr\)/i.test(e.Fase || ''))) {
+      } else if (!conflict && events.some(e => /^lei \(publicação dr\)/i.test(e.Fase || ''))) {
         row.laws.publishedNoFinal++;
         row.publishedNoFinal.push(ref);
       }
@@ -197,5 +244,6 @@ export function buildActivity({ initiatives, parties, themeOf, rows }) {
 
   const sums = parties.reduce((n, p) => n + out[p].proposals.reduce((m, x) => m + x.count, 0), 0);
   if (!sums) throw new Error('No group-authored initiatives found — the author fields may have changed.');
-  return { byParty: out, initiatives: refs, contested: contested.length, governmentVotes: govVotes.length };
+  const themes = Object.entries(themeNames).map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
+  return { byParty: out, initiatives: refs, themes, finalConflicts, contested: contested.length, governmentVotes: govVotes.length };
 }

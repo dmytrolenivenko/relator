@@ -1,7 +1,11 @@
+import { ActivityService } from '../../core/activity.service';
+import { ProfilesChartComponent } from './profiles-chart.component';
+import { InfoComponent } from '../../core/info.component';
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, effect, inject, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { PartyActivity } from '../../core/models/activity.models';
 import { PartiesFile, Party, SourceRef } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
 import { BIO_URL, GROUPS_URL, REGISTER_URL, partyCardItems } from '../../core/provenance/party-receipts';
@@ -17,12 +21,14 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
 @Component({
   selector: 'vp-parties',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, CheckedTagComponent],
+  imports: [InfoComponent, RouterLink, SourceChipComponent, CheckedTagComponent, ProfilesChartComponent],
   templateUrl: './parties.component.html',
   styleUrl: './parties.component.css'
 })
 export class PartiesComponent {
   private readonly file = toSignal(inject(PartiesService).file$);
+  /** Votes per party (activity.json): the two charts. */
+  readonly activity = toSignal(inject(ActivityService).file$);
   private readonly doc = inject(DOCUMENT);
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
   private handledFragment: string | null = null;
@@ -71,6 +77,23 @@ export class PartiesComponent {
 
   readonly color = partyColor;
   readonly cardItems = partyCardItems;
+
+  /** The card's receipts: identity and seats, then the leader and the activity numbers it shows. */
+  parliamentCardItems(p: Party): ReceiptItem[] {
+    const items = partyCardItems(p);
+    if (p.leader?.value) items.push({ label: 'Líder parlamentar', value: p.leader.value, src: p.leader.src, verifyUrl: GROUPS_URL });
+    const act = this.activity(), a = act?.byParty[p.code];
+    if (act && a) {
+      items.push({ label: 'Iniciativas', value: String(this.total(a)), src: act.src.proposals });
+      if (a.laws.genVoted) items.push({ label: 'Projetos de lei aprovados na votação na generalidade', value: `${a.laws.genApproved} de ${a.laws.genVoted}`, src: act.src.laws });
+    }
+    return items;
+  }
+
+  /** All initiatives of a party, every type. */
+  total(a: PartyActivity): number {
+    return a.proposals.reduce((n, x) => n + x.count, 0);
+  }
   readonly groupsUrl = GROUPS_URL;
   readonly registerUrl = REGISTER_URL;
 

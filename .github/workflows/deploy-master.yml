@@ -33,6 +33,10 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
+      # Every flag in web/src/app/core/flags/flag-catalog.ts writes a whole sentence (no npm install needed).
+      - name: Check flag sentences
+        run: node tools/check-flags.mjs
+
       - name: Build
         run: |
           npm --prefix web ci

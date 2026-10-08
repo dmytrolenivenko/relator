@@ -17,7 +17,7 @@ h1 .accent { color: var(--green); }
 }
 .btn { transition: border-color .15s, box-shadow .15s, background .15s; }
 .btn:hover { border-color: var(--green); color: var(--green); box-shadow: var(--hover-ring); }
-/* The game's button: its own dark green, the pale tag says "this is Vota tu". */
+/* The game's button: the site's green, the pale tag says "this is Vota tu". */
 .btn.play { gap: 12px; padding-left: 10px; background: var(--game); border-color: var(--game); color: var(--game-ink); }
 .btn.play:hover { background: var(--game-2); color: var(--game-ink); box-shadow: 0 0 0 3px var(--game-accent); }
 .tag { display: inline-block; padding: 3px 8px; border-radius: 4px; background: var(--game-accent); color: var(--game); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; line-height: 1.3; }
@@ -29,11 +29,11 @@ h1 .accent { color: var(--green); }
   border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); transition: border-color .15s, box-shadow .15s, transform .15s;
 }
 .entry:hover { border-color: var(--green); box-shadow: var(--hover-ring); transform: translateY(-2px); }
-.entry.game { background: var(--game); border-color: var(--game); color: var(--game-ink); }
-.entry.game:hover { box-shadow: 0 0 0 3px var(--game-accent); }
-.entry.game .label { color: rgba(255, 255, 255, .8); }
-.entry.game .stretch, .entry.game .cta { color: var(--game-ink); }
-.entry.game .cta { color: var(--game-accent); }
+.entry.game { background: var(--game-block); border-color: var(--line-strong); color: var(--ink); }
+.entry.game:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+.entry.game .label { color: var(--muted); }
+.entry.game .stretch { color: var(--ink); }
+.entry.game .cta { color: var(--green); }
 .entry:has(.stretch:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
 .entry h2 { margin: 0; font-size: 26px; }
 .entry p { margin: 0; font-size: 15px; line-height: 1.5; }
@@ -66,7 +66,7 @@ h1 .accent { color: var(--green); }
 /* Approved and latest: the same row design as the latest votes. */
 .head { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
 .title-row { display: flex; align-items: baseline; gap: 10px; }
-.head h2 { margin: 0; font-size: clamp(24px, 4vw, 30px); }
+.head h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }
 .head .note { margin: 0; font-size: 14px; color: var(--muted); }
 .list { list-style: none; margin: 0; padding: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -76,8 +76,6 @@ h1 .accent { color: var(--green); }
 .res.ok { background: var(--green-soft); border-color: transparent; }
 .what { flex: 1 1 420px; min-width: 0; display: grid; gap: 8px; }
 .meta { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.title { font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--green); text-decoration: none; overflow-wrap: anywhere; text-wrap: pretty; }
-.title:hover { text-decoration: underline; }
 .all { justify-self: start; margin-top: 16px; font-weight: 600; }
 .by { margin: 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
 
@@ -87,5 +85,3 @@ h1 .accent { color: var(--green); }
 @media (max-width: 560px) { .when { flex-basis: 100%; flex-direction: row; align-items: center; gap: 10px; } }
 .approved { display: grid; }
 
-/* Source link on the dark "Vota tu" card. */
-.entry.game vp-src { --green: var(--game-accent); --line-strong: rgba(255, 255, 255, .4); }

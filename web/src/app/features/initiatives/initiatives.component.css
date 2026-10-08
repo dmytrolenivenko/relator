@@ -1,0 +1,3 @@
+/* Shares /votacoes' stylesheet (head, filters, month headings); only what differs is here. */
+.count vp-src { margin-left: -4px; }
+optgroup { font-weight: 600; }

@@ -49,7 +49,10 @@ Explanations of terms come from the official glossary, word for word.
 8. **Official data with errors stays as it is.** We do not "fix" names, capitalisation or values by hand.
    If normalisation is needed (e.g. `PPD/PSD` ↔ `PSD`), it is done by a rule in the script, and the rule is written down.
 9. **When in doubt, don't show it.** A code without an official legend (e.g. attendance codes `ME`, `QVJ`)
-   is not shown to the public until we have the legend from the source.
+   is not shown to the public until we have the legend from the source. One exception: when the official
+   page shows readers the same code (e.g. "Autor: PAR" on the initiative page), we show it exactly as
+   written, never expanded, and the receipt says the file has no legend. A code the official pages
+   only show in expanded form (e.g. `CGP`, shown as "Coordenador GP") stays hidden: the expansion would be ours.
 10. **Fail loudly.** If an official file changes format and the script cannot read all of it, the script
    stops with an error. It never publishes partial data silently.
 

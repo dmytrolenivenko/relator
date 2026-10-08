@@ -9,7 +9,7 @@ import { ptDate } from '../votes/vote-receipts';
 import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { ActivityListComponent } from './activity-list.component';
-import { ActivityKey, Tile, rows, tiles } from './deputy-activity';
+import { ActivityKey, FACETS, Tile, rows, tiles } from './deputy-activity';
 import { RouterLink } from '@angular/router';
 import { DeputiesService } from '../../core/deputies.service';
 import { TermComponent } from '../../core/glossary/term.component';
@@ -19,6 +19,9 @@ import { PartiesService } from '../../core/parties.service';
 import { BIO_URL } from '../../core/provenance/party-receipts';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { FLAGS } from '../../core/flags/flag-catalog';
+import { flagSegments } from '../../core/flags/flag-text';
+import { FlagTextComponent } from '../../core/flags/flag-text.component';
 
 /** Text lists of the biography, under the official biography page's own headings. */
 const TEXT_SECTIONS = [
@@ -40,7 +43,7 @@ const ORGAN_SECTIONS = [
 @Component({
   selector: 'vp-deputy',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent],
+  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent, FlagTextComponent],
   templateUrl: './deputy.component.html',
   styleUrl: './deputy.component.css'
 })
@@ -90,10 +93,13 @@ export class DeputyComponent {
     return a && s ? tiles(a, s) : [];
   });
 
-  /** Counts published with a flag: the tile's label, the previous count and the day of that file version. */
+  /** Counts published with a flag: the tile's label, the previous count and the day of that file version (sentence: flag-catalog.ts). */
   readonly flagNotes = computed(() => {
     const a = this.activity();
-    return (a?.flags ?? []).map(f => ({ ...f, label: this.tiles().find(t => t.key === f.list)?.label ?? f.list }));
+    return (a?.flags ?? []).map(f => {
+      const label = this.tiles().find(t => t.key === f.list)?.label ?? f.list;
+      return { ...f, label, segments: flagSegments(FLAGS.deputy.page, { ...f, label }) };
+    });
   });
   isFlagged(key: ActivityKey): boolean {
     return this.flagNotes().some(f => f.list === key);
@@ -104,6 +110,7 @@ export class DeputyComponent {
   }
 
   readonly open = signal<ActivityKey | null>(null);
+  readonly facets = FACETS;
   readonly openTile = computed(() => this.tiles().find(t => t.key === this.open()) ?? null);
   readonly openRows = computed(() => {
     const key = this.open(), a = this.activity(), s = this.shared();
@@ -136,6 +143,21 @@ export class DeputyComponent {
     const bio = this.deputy()?.bio;
     return bio ? ORGAN_SECTIONS.map(s => ({ ...s, fact: bio[s.key] as Fact<Organ[]> | null })) : [];
   });
+
+  /** Long lists show their first SHORT items until opened ("Mostrar todos"); committees always show in full. */
+  readonly short = 3;
+  private readonly openLists = signal(new Set<string>());
+  isOpen(key: string): boolean {
+    return this.openLists().has(key);
+  }
+  toggleList(key: string): void {
+    const next = new Set(this.openLists());
+    if (next.has(key)) next.delete(key); else next.add(key);
+    this.openLists.set(next);
+  }
+  shown<T>(key: string, list: T[]): T[] {
+    return this.isOpen(key) || list.length <= this.short ? list : list.slice(0, this.short);
+  }
 
   /** Headings the source gives nothing for, named once at the end instead of empty boxes. */
   readonly notGiven = computed(() => [...this.textSections(), ...this.organSections()].filter(s => !s.fact).map(s => s.title));

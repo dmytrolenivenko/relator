@@ -50,15 +50,15 @@
 
     @if (uncountedElsewhere().length) {
       <p class="uncounted pad">
-        <b>Lugares não contados</b> <vp-src [items]="uncountedItems(uncountedElsewhere())" title="Lugares não contados" /><br>
+        <b>Lugares não contados</b>&ngsp;<vp-src [items]="uncountedItems(uncountedElsewhere())" title="Lugares não contados" /><br>
         O ficheiro oficial não indica a situação atual de {{ uncountedElsewhere().length }} {{ uncountedElsewhere().length === 1 ? 'deputado' : 'deputados' }}: {{ names(uncountedElsewhere()) }}.
       </p>
     }
 
     <div class="hemi-note">
-      <p>Partidos pela ordem do ficheiro oficial<vp-src [items]="legendItems()" title="Lugares contados por partido" />. {{ colorRule }}</p>
+      <p>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados por partido" />. {{ colorRule }}</p>
       <p>
-        Mais <b>{{ outside().length }}</b><vp-src [items]="othersItems()" title="Partidos registados fora da lista do Parlamento" />
+        Mais <b>{{ outside().length }}</b>&ngsp;<vp-src [items]="othersItems()" title="Partidos registados fora da lista do Parlamento" />
         registados no Tribunal Constitucional, fora da lista do Parlamento.
         <a routerLink="/partidos" fragment="registados">Ver todos</a>
       </p>

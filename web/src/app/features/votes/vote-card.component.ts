@@ -20,7 +20,7 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
     </div>
 
     @if (linkTitle()) {
-      <h3><a [routerLink]="['/votacao', v.id]">{{ v.title.value }}</a></h3>
+      <h3><a class="item-title" [routerLink]="['/votacao', v.id]">{{ v.title.value }}</a></h3>
     } @else {
       <h1>{{ v.title.value }}</h1>
     }
@@ -72,9 +72,7 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
     .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; color: var(--muted); }
     .num { font-size: 13px; font-weight: 600; color: var(--ink); }
     .meta .chip { margin-left: auto; }
-    h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
-    h3 a { color: var(--ink); text-decoration: none; }
-    h3 a:hover { color: var(--green); text-decoration: underline; }
+    h3 { margin: 0; font: inherit; }
     h1 { margin: 0; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.3; text-wrap: pretty; }
     .outcome { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: var(--muted); }
     .res { font-weight: 600; font-size: 13.5px; color: var(--ink); }

@@ -1,11 +1,11 @@
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ActivityService } from '../../core/activity.service';
 import { pageTitle } from '../../core/page-title';
 import { TermComponent } from '../../core/glossary/term.component';
-import { ActivityFile, Initiative } from '../../core/models/activity.models';
+import { ActivityFile, Initiative, PartyActivity } from '../../core/models/activity.models';
 import { Position, Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { POSITION_LABEL, ptDate, voteItems } from '../votes/vote-receipts';
@@ -14,11 +14,12 @@ import { PartiesService } from '../../core/parties.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { BIO_URL, GROUPS_URL, REGISTER_URL, partyCardItems, registerDate } from '../../core/provenance/party-receipts';
-import { NO_THEME_LABEL, allyItems, closestItems, contestedItems, lawItems, profileItems, proposalItems, summaryItems, themeItems } from './activity-receipts';
+import { NO_THEME_LABEL, allyItems, closestItems, contestedItems, lawItems, profileItems, proposalItems, themeItems } from './activity-receipts';
 import { InitiativeListComponent } from './initiative-list.component';
 import { VoteListComponent } from './vote-list.component';
 
-const ALLY_PAGE = 20;
+/** Rows shown in a pair's list before "Ver todas" (same as every other list on the page). */
+const ALLY_PAGE = 5;
 const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x === 'C' || x === 'A';
 
 /** One party: identity, seats, leader, deputies by district, what it proposes, who it votes with. */
@@ -49,18 +50,35 @@ export class PartyComponent {
   readonly activity = computed(() => { const p = this.party(); return p ? this.activityFile()?.byParty[p.code] ?? null : null; });
   readonly proposalsTotal = computed(() => this.activity()?.proposals.reduce((n, x) => n + x.count, 0) ?? 0);
 
+  /**
+   * Initiatives by type for the bar, largest first: one segment per type, so every segment opens its own list
+   * (no "Outras"). Shades run from the site green to light green; the type rows carry the same swatch.
+   */
+  readonly typeParts = computed(() => {
+    const ps = [...(this.activity()?.proposals ?? [])].sort((a, b) => b.count - a.count);
+    const last = Math.max(1, ps.length - 1);
+    return ps.map((p, i) => ({ label: p.type, count: p.count, color: `color-mix(in oklab, var(--green) ${100 - Math.round(80 * i / last)}%, var(--green-soft))` }));
+  });
+
+  /** First-reading outcome of the party's bills, one linked segment each; key = the /iniciativas ?generalidade= value. */
+  genParts(a: PartyActivity): { key: string; label: string; n: number; cls: string }[] {
+    return [
+      { key: 'aprovado', label: 'Aprovados', n: a.laws.genApproved, cls: 'ok' },
+      { key: 'rejeitado', label: 'Rejeitados', n: a.laws.genRejected, cls: 'no' },
+      { key: 'sem', label: 'Sem esta votação', n: a.laws.genNotVoted, cls: 'wait' }
+    ].filter(g => g.n);
+  }
+
+  typeColor(type: string): string | null {
+    return this.typeParts().find(t => t.label === type)?.color ?? null;
+  }
+
   /** Named committees first, most initiatives first; "no committee named" last. */
   readonly themes = computed(() => {
     const all = this.activity()?.themes ?? [];
     return [...all.filter(t => t.id), ...all.filter(t => !t.id)];
   });
   readonly themeMax = computed(() => Math.max(1, ...this.themes().map(t => t.count)));
-
-  /** The named committee with most initiatives; none when there is a tie at the top. */
-  readonly topTheme = computed(() => {
-    const named = this.themes().filter(t => t.id);
-    return named.length && named[0].count !== named[1]?.count ? named[0] : null;
-  });
 
   /** Parties sharing the highest and the lowest agreement percentage. */
   readonly closest = computed(() => {
@@ -102,6 +120,11 @@ export class PartyComponent {
     });
   }
 
+  /** The same list on /votacoes, where it can be filtered and sorted (same rule as votesAt). */
+  voteLink(code: string, scope: 'all' | 'gov', pos: string): Record<string, string> {
+    return scope === 'gov' ? { partido: code, posicao: pos, autor: 'Governo' } : { partido: code, posicao: pos };
+  }
+
   readonly positions: { key: 'F' | 'A' | 'C' | 'other'; label: string }[] = [
     { key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenção' }, { key: 'C', label: 'Contra' }, { key: 'other', label: 'Sem posição única' }
   ];
@@ -109,9 +132,19 @@ export class PartyComponent {
   /** Which count is expanded into its list: "type:…", "theme:…", "approved" or "pos:{scope}:{position}". */
   readonly open = signal<string | null>(null);
 
-  readonly latest = computed(() => this.all().slice(0, this.activity()?.latestCount ?? 0));
+  /** "?votos=C" (from the Partidos page chart): opens that position's list in "Como vota" and scrolls to it. */
+  readonly votos = input<string>();
+  private readonly openFromLink = effect(() => {
+    const v = this.votos();
+    if (!v || !['F', 'A', 'C', 'other'].includes(v) || !this.activity()) return;
+    untracked(() => {
+      this.open.set('pos:all:' + v);
+      setTimeout(() => document.getElementById('como-vota')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    });
+  });
 
-  private readonly all = computed((): Initiative[] => {
+    /** Every initiative of this party, most recent entry first. */
+  readonly allInitiatives = computed((): Initiative[] => {
     const f = this.activityFile(), a = this.activity();
     return f && a ? a.initiatives.map(id => f.initiatives[id]) : [];
   });
@@ -166,6 +199,15 @@ export class PartyComponent {
   readonly positionLabel = POSITION_LABEL;
   readonly voteItems = voteItems;
 
+  /** The rows behind the old "Maior / Menor" sentence: a small tag on the highest and lowest percentage (ties tagged too). */
+  rankTag(party: string): { label: string; title: string } | null {
+    const c = this.closest();
+    if (!c) return null;
+    if (c.near.includes(party)) return { label: 'maior', title: 'Maior percentagem no mesmo sentido' };
+    if (c.far.includes(party)) return { label: 'menor', title: 'Menor percentagem no mesmo sentido' };
+    return null;
+  }
+
   /** Highest "Todas" percentage: its bar is the dark green one (ties too). */
   readonly topAllyPct = computed(() => Math.max(-1, ...(this.activity()?.allies ?? []).map(a => a.all.percentage ?? -1)));
 
@@ -196,15 +238,18 @@ export class PartyComponent {
     if (key === 'approved') return a.approved.map(id => f.initiatives[id]);
     if (key === 'published') return a.publishedNoFinal.map(id => f.initiatives[id]);
     const [kind, value] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
-    if (kind === 'type') return this.all().filter(i => i.type === value);
-    return this.all().filter(i => (i.themeId ?? 'none') === value);
+    if (kind === 'type') return this.allInitiatives().filter(i => i.type === value);
+    if (kind === 'gen') {
+      const result = ({ aprovado: 'Aprovado', rejeitado: 'Rejeitado', sem: null } as Record<string, string | null>)[value];
+      return this.allInitiatives().filter(i => i.type === 'Projeto de Lei' && (i.genResult ?? null) === result);
+    }
+    return this.allInitiatives().filter(i => (i.themeId ?? 'none') === value);
   }
 
   readonly noThemeLabel = NO_THEME_LABEL;
   /** Same words on the page and in the receipt. */
   readonly noLeader = 'Nenhum registado';
   readonly profileItems = profileItems;
-  readonly summaryItems = summaryItems;
   readonly closestItems = closestItems;
   readonly proposalItems = proposalItems;
   readonly lawItems = lawItems;

@@ -35,11 +35,13 @@ read in full or a rule shown to readers is no longer true:
 | `not "RP" (plenary)` (votes.mjs) or `ReqPerTp does not match` (deputies-activity.mjs) | A rule text shown to readers is no longer true for the file | Code change: rewrite the rule first |
 | `tokens we cannot read` (votes.mjs) | A vote line has something new (e.g. a deputy who left their party, shown with a new label) | Code change: the rule for the new token has to be written down first |
 | `… is not serving the bucket` (archive.mjs) | `arquivo.relator.pt` doesn't answer | Check the R2 custom domain in Cloudflare |
+| `has no author` / `has no "Entrada" phase` / `Unexpected vote result` (lib/activity.mjs) | An initiative lacks a field every initiative has, or a vote result other than Aprovado / Rejeitado: the format may have changed | Code change: check the file, then the rule |
 
 ## When the data is published with flags
 
-A file that reads fine but changed much more than usual against what is already published does **not** stop
-the job: the data is published as the file gives it, with a flag (same legislature only):
+A file that reads fine but changed much more than usual against what is already published, or that disagrees
+with itself, does **not** stop the job: the data is published as the file gives it, with a flag (changes: same
+legislature only):
 
 | Flag | Meaning | Shown on the site |
 |---|---|---|
@@ -49,6 +51,11 @@ the job: the data is published as the file gives it, with a flag (same legislatu
 | `seats-total`, `party-seats`, `register`, `leaders` (parties.mjs) | Seats counted + deputies without a current status moved by more than 5; a party's seats by more than max(3, 25%); more than 2 fewer parties in the TC register; no parliamentary leader where some were published | Notice at the top of every page |
 | `bios` (parties.mjs) | More than 10% fewer deputies with a biography in the Registo Biográfico file | Notice |
 | `glossary` (glossary.mjs) | More than 10% fewer terms in the official glossary page | Notice |
+| `final-results-differ` (votes.mjs, from lib/activity.mjs) | An initiative's "Votação final global" votes have different results in today's file. Not a change against the published data: raised on every run while the file says so, also with **accept_data_drop** | No final result shown; a projeto de lei is left out of the final-vote counts and of "publicados sem votação final global"; notice (second group, "o ficheiro oficial dá valores que não concordam entre si") |
+
+Every sentence about a flag (site notice, page notes, GitHub issue, Actions log) is in
+`web/src/app/core/flags/flag-catalog.ts`, with its template syntax. To add a flag: an entry there, a sample in
+`tools/check-flags.mjs` (the TEST build fails when a sentence would have a hole), then raise it in the script.
 
 A flag keeps its first baseline (the previous value and the day of that file version) until the value is back
 within the tolerance, or the vote is back in the file. `run.mjs` gathers every flag into `web/public/data/flags.json`
