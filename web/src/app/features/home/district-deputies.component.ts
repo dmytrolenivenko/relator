@@ -55,7 +55,7 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
       @if (uncounted().length; as n) {
         <p class="small">
           Mais {{ n }} {{ n === 1 ? 'deputado' : 'deputados' }} deste círculo sem situação atual no ficheiro oficial, não {{ n === 1 ? 'contado' : 'contados' }}:
-          {{ uncountedNames() }}<vp-src [items]="uncountedItems()" title="Deputados não contados" />
+          {{ uncountedNames() }}&ngsp;<vp-src [items]="uncountedItems()" title="Deputados não contados" />
         </p>
       }
       <p class="small">{{ colorRule }}</p>
@@ -64,14 +64,10 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
   styles: `
     :host { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .head { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); margin-bottom: 6px; }
-    h2 { margin: 0; font-size: clamp(24px, 4vw, 30px); }
+    h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }
     .note { margin: 0; font-size: 14px; color: var(--muted); }
     .pick { font-size: 13px; font-weight: 600; color: var(--muted); }
-    select {
-      min-height: 44px; max-width: 100%; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 6px;
-      background: var(--surface); color: var(--ink); font: inherit;
-    }
-    select:hover, select:focus { border-color: var(--green); box-shadow: var(--hover-ring); outline: none; }
+    select { max-width: 100%; }
     .count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 4px 0 0; font-size: 15px; }
     .list { list-style: none; margin: 0; padding: 0; columns: 2 220px; column-gap: 24px; }
     .list li {

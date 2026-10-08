@@ -33,7 +33,7 @@ import { ptDate, voteItems } from '../votes/vote-receipts';
               <span>{{ v.type.value }} {{ v.number }}</span>
               <vp-src [items]="items(v)" [title]="v.type.value + ' ' + v.number" />
             </div>
-            <a class="title" [routerLink]="['/votacao', v.id]">{{ v.title.value }}</a>
+            <a class="item-title lg" [routerLink]="['/votacao', v.id]">{{ v.title.value }}</a>
             @if (v.unanimous && !v.conflict) {
               <p class="unan">Marcada como unânime no ficheiro oficial.</p>
             } @else if (v.vote.positions) {
@@ -49,7 +49,7 @@ import { ptDate, voteItems } from '../votes/vote-receipts';
     :host { display: grid; gap: 0; }
     .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
     .title-row { display: flex; align-items: baseline; gap: 10px; }
-    h2 { margin: 0; font-size: clamp(24px, 4vw, 30px); }
+    h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }
     .list { list-style: none; margin: 0; padding: 0; }
     .vote { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 20px 0; border-bottom: 1px solid var(--line); }
     .when { flex: 0 0 130px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px; color: var(--muted); }
@@ -58,8 +58,6 @@ import { ptDate, voteItems } from '../votes/vote-receipts';
     .res.ok { background: var(--green-soft); border-color: transparent; }
     .what { flex: 1 1 420px; min-width: 0; display: grid; gap: 8px; }
     .meta { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
-    .title { font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; text-wrap: pretty; }
-    .title:hover { color: var(--green); text-decoration: underline; }
     .unan { margin: 0; font-size: 13px; color: var(--muted); }
     .all { justify-self: start; margin-top: 16px; font-weight: 600; }
     @media (max-width: 560px) { .when { flex-basis: 100%; flex-direction: row; align-items: center; gap: 10px; } }

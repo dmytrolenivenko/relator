@@ -1,11 +1,10 @@
 @if (parties(); as d) {
   <section class="hero">
     <div class="intro">
-      <p class="label">Legislatura {{ d.legislature }} · Assembleia da República</p>
       <h1>Como votam os partidos, <span class="accent">com a fonte de cada número.</span></h1>
-      <p class="lede">Dados oficiais da Assembleia da República e do Tribunal Constitucional, lidos diretamente dos ficheiros públicos. Cada número abre o ficheiro e o campo de onde veio.</p>
+      <p class="lede">Dados oficiais da Assembleia da República (legislatura {{ d.legislature }}) e do Tribunal Constitucional, lidos diretamente dos ficheiros públicos. Cada número abre o ficheiro e o campo de onde veio.</p>
       <div class="actions">
-        <a class="btn play" routerLink="/vota-tu"><span class="tag">Vota tu</span>Descobre quem vota como tu</a>
+        <a class="btn play" routerLink="/vota-tu"><span class="tag">Vota tu</span>Descobre quem VOTA como Tu</a>
         <a class="btn" routerLink="/votacoes">Ver votações</a>
       </div>
       <vp-checked [files]="checkedFiles()" />
@@ -30,7 +29,11 @@
       <span class="cta" aria-hidden="true">Ver partidos ›</span>
     </article>
     <article class="entry">
-      <span class="label">Legislatura {{ d.legislature }}</span>
+      <span class="label">
+        @if (summary()?.numbers?.votes; as v) {
+          {{ v.value }} votações <vp-src [src]="v.src" label="Votações na generalidade" [value]="v.value" />
+        }
+      </span>
       <h2><a class="stretch" routerLink="/votacoes">Votações</a></h2>
       <p>As votações na generalidade da legislatura, com a posição de cada partido.</p>
       <span class="cta" aria-hidden="true">Ver votações ›</span>
@@ -76,7 +79,7 @@
                 <span>{{ a.type.value }} {{ a.number }}</span>
                 <vp-src [items]="approvedItems(a)" [title]="a.type.value + ' ' + a.number" />
               </div>
-              <a class="title" [href]="a.link" target="_blank" rel="noopener">{{ a.title.value }}<span class="sr-only"> (página oficial, abre noutro separador)</span></a>
+              <a class="item-title lg" [href]="a.link" target="_blank" rel="noopener">{{ a.title.value }} <span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a>
               <p class="by">Proposto por: {{ authors(a) }}</p>
             </div>
           </li>

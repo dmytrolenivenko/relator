@@ -1,16 +1,15 @@
 :host { display: grid; gap: 48px; }
 
 /* Small labels: sentence case, muted, never all caps. */
-.label { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 
 /* Page head */
 .head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 8px; }
-h1 { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.05; }
-.lede { margin: 0; font-size: 18px; line-height: 1.55; max-width: 60ch; }
+h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; }
+.lede { margin: 0; font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 64ch; }
 .lede vp-src { margin: 0 4px 0 3px; }
 
 /* Party lists */
-.section-title { margin: 0 0 16px; font-size: 24px; scroll-margin-top: 16px; }
+.section-title { margin: 0 0 16px; font-size: clamp(22px, 3vw, 28px); scroll-margin-top: 16px; }
 .section-title:focus { outline: none; }
 .section-note { margin: -8px 0 16px; color: var(--muted); font-size: 14px; }
 
@@ -42,6 +41,9 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .mini { height: 4px; background: var(--band); border-radius: 2px; overflow: hidden; margin-top: 6px; }
 .mini span { display: block; height: 100%; border-radius: 2px; min-width: 2px; }
 .since { font-size: 13px; color: var(--muted); }
+/* The card's key facts: leader, initiatives, bills approved at the first-reading vote. */
+.fact { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.fact b { color: var(--ink); font-weight: 600; }
 
 .updated { margin: 0; font-size: 13px; color: var(--muted); }
 .loading { color: var(--muted); }
@@ -51,3 +53,4 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .uncounted b { color: var(--ink); font-weight: 600; }
 .uncounted vp-src { margin-left: 4px; }
 
+.lede strong { color: var(--ink); }

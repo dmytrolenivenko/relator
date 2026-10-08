@@ -20,7 +20,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { OUT_DIR, LIVE_DIR, ACCEPT_DATA_DROP, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, versionDay, writeOut } from './lib/official.mjs';
+import { logFlags } from './lib/flags.mjs';
+import { OUT_DIR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, versionDay, writeOut } from './lib/official.mjs';
 import { buildDeputies } from './lib/deputies.mjs';
 
 const LOGO_DIR = path.join(OUT_DIR, 'logos');
@@ -210,7 +211,7 @@ const livePartiesFile = path.join(LIVE_DIR, 'parties.json');
 const published = fs.existsSync(livePartiesFile) ? JSON.parse(fs.readFileSync(livePartiesFile, 'utf8')) : null;
 const partyFlags = [];
 if (published && published.legislature !== parliament.legislature) console.log(`legislatura nova (${published.legislature} → ${parliament.legislature}): sem comparação com os dados publicados`);
-if (published?.legislature === parliament.legislature && !ACCEPT_DATA_DROP) {
+if (published?.legislature === parliament.legislature) {
   /** The baseline: a flag already published keeps its own, else the published value and its file's day. */
   const baseline = (kind, party, value, base) => {
     const kept = (published.flags ?? []).find(f => f.kind === kind && (f.party ?? null) === party);
@@ -237,8 +238,10 @@ if (published?.legislature === parliament.legislature && !ACCEPT_DATA_DROP) {
   const leadersNow = Object.keys(parliament.leaders).length;
   if (leadersB.was && !leadersNow) flag('leaders', null, leadersB, leadersNow);
 
-  if (partyFlags.length) console.warn('Parties: published with a flag (the official files may be wrong):\n  ' +
-    partyFlags.map(f => `${f.kind}${f.party ? ' ' + f.party : ''}: ${f.was} (${f.wasDate}) → ${f.now}`).join('\n  '));
+  if (partyFlags.length && ACCEPT_DATA_DROP) {
+    warnAccepted(partyFlags);
+    partyFlags.length = 0;
+  } else logFlags('Parties: published with a flag (the official files may be wrong)', partyFlags);
 }
 
 const MATCH_RULE =
@@ -344,13 +347,15 @@ const BIO_DROP_SHARE = 0.1;
 const liveDeputiesFile = path.join(LIVE_DIR, 'deputies.json');
 const publishedDeputies = fs.existsSync(liveDeputiesFile) ? JSON.parse(fs.readFileSync(liveDeputiesFile, 'utf8')) : null;
 const deputyFlags = [];
-if (publishedDeputies?.legislature === parliament.legislature && !ACCEPT_DATA_DROP) {
+if (publishedDeputies?.legislature === parliament.legislature) {
   const kept = (publishedDeputies.flags ?? []).find(f => f.kind === 'bios');
   const was = kept ? kept.was : publishedDeputies.deputies.filter(d => d.bio).length;
   const now = built.deputies.filter(d => d.bio).length;
-  if (now < was * (1 - BIO_DROP_SHARE)) {
-    deputyFlags.push({ kind: 'bios', was, now, wasDate: kept ? kept.wasDate : versionDay(publishedDeputies, 'ar-bio') });
-    console.warn(`Biographies: published with a flag (the official file may be wrong): ${was} → ${now}`);
+  const flag = { kind: 'bios', was, now, wasDate: kept ? kept.wasDate : versionDay(publishedDeputies, 'ar-bio') };
+  if (now < was * (1 - BIO_DROP_SHARE) && ACCEPT_DATA_DROP) warnAccepted([flag]);
+  else if (now < was * (1 - BIO_DROP_SHARE)) {
+    deputyFlags.push(flag);
+    logFlags('Biographies: published with a flag (the official file may be wrong)', [flag]);
   }
 }
 

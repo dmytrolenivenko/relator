@@ -250,3 +250,95 @@ Re-tested end to end (fake R2, fresh downloads): without override the run stops 
 **Data and links:** independent parser against the raw official files, both datasets: 0 differences in 11,710 party positions, 1,171 votes field by field, every profile, agreement, law and theme count, 229 biographies (14 fields each), 129 glossary definitions verbatim, 3,297 questions; archive and history byte-identical; links: every sampled URL returns the real page (25/25 biographies, 25/25 initiatives, groups page) and page 1 of every Diário issue we link to opens (111/112; debates.parlamento.pt is slow, up to ~2 min, also verified by the owner). The one exception is a source error: Diário I série n.º 62 (plenary of 04-03-2026, as the official file says) is filed on debates.parlamento.pt under 03-03, so the ~30 links built from the official date are 404. Left as the file gives it (a hand-typed address would break rule 9); to report to the AR. Fixed*: former-name notes written straight after the date in the TC register (ADN "[ex- PDR – Partido Democrático Republicano)", A)T "[ex-PURP]") were dropped — the whole date cell is now read; rule texts now name the question date fallback (DtEntrada), the whitespace merged in subjects, trimmed committee names, and how "última fase" is chosen; the deputy page ignores empty official records even in data built before the pipeline rule (committed 2 Oct data).
 
 **Left on purpose:** until the first clean PROD run, the committed 2 Oct data keeps its old rule texts ("actual", "activo", "grupo"), BE at 0 seats and two download times for one file (the code already fixes all three; regenerating old data by hand would fake receipts); Back with the receipt open leaves the page; Vota tu shows the initiative type before the answer (decision); "Sobre"/privacy page (later); `shared.json` size; http:// official links (as the source gives them); Actions pinned by tag and npm install scripts allowed (supply-chain hardening, later); the archive grows with every new official version (by design).
+
+---
+
+## Audit 2026-10-08: changes after the 2026-10-06 audit
+
+Scope: everything after `a228b8e`, the code the previous audit covered. In production: `3c3b04d` (header, footer, data-flow docs), `7199916` (redesign, home split, `summary.mjs`, flags instead of stops) and the data run `9879247` (2026-10-07). Not committed: the `/iniciativas` page, the new `/votacoes` filters, party page cards and in-place lists, header changes, info pop-ups, the back link.
+
+Method: 4 checks, none using the site's own code as the oracle.
+
+1. **Data:** the production data (`release` at `9879247`) and the raw official files it cites, downloaded back from `arquivo.relator.pt`; an independent parser for every new or changed value.
+2. **Pipeline:** every changed script and the PROD workflow, read and run in a sandbox on the 2026-10-07 official files, in normal and override mode.
+3. **Pages:** a real browser (Chromium, Playwright) on the working tree at 1366×768 and 375×812; filter counts against independent counts; receipts opened.
+4. **Words:** every user-visible sentence added since `a228b8e`, against `docs/verificabilidade.md`.
+
+Status: `fixed*` = fixed in the working tree, not yet committed or deployed. `decision` = for the owner.
+
+### Verified OK
+
+| What | Result |
+|---|---|
+| Archive | 8/8 official files cited by the production data, downloaded from `arquivo.relator.pt`: bytes and SHA-256 equal their receipts; 24/24 logos archived = local copy = receipt |
+| Production numbers (`summary.json`, home page) | votes 1,171 (every row's id, initiative and result equal the raw file), seats 230, parties 10, contested 1,121 (= `activity.json`), approved laws 129, latest 5 votes, 16 theme counts: all equal an independent count; 0 receipts pointing to a missing source |
+| Flags published on 2026-10-07 | 45 (37 hearings, 8 speeches): "was" = the count published before (`d66afd9`) in 45/45, "now" = the published count in 45/45, the flag is stored on the deputy's page in 45/45 |
+| Pipeline, normal mode (sandbox, 2026-10-07 files) | `votes.mjs`: `votes.json` rows identical to production; `byParty` identical (nothing lost on party pages). `deputies-activity.mjs`: 231/231 deputy files identical to production apart from times and the daily download address; same 45 flags |
+| `/iniciativas` data (new) | 2,319 initiatives = 2,319 records of the official file; type, number, title, entry date, last phase, authors, first-reading result, final overall vote: 0 differences against an independent read |
+| Party links → full lists | `/iniciativas` reproduces every party's total, type and first-reading counts (10 parties); `/votacoes` reproduces "Como vota" (10 parties × 4 positions × 2 scopes = 80 states) and "Com quem vota" (90 pairs × same / different = 180 states): 0 differences, each also equal to the party page |
+| `/iniciativas` filters | 22 filter states = independent count; "Mostrar mais" reaches every row (IL 142/142) |
+| Pages | 316 routes × 2 viewports = 632 loads (229 deputies, 24 parties, 47 votes, filtered lists, not-found pages): 0 console errors, 0 broken images, 0 horizontal overflow, 0 "undefined/NaN/null"; the only failed request is the expected 404 behind `/deputado/0` ("não encontrado" shown) |
+| Receipts on new and changed pages | 260 opened on 11 pages (incl. open in-place lists): 1,902 items, each with a value, a field and a link to the official source; every file listed has its official link |
+| Back link, header, info pop-ups | chains walked forward and back (up to 12 steps), reload keeps the chain, a `voltar` pointing outside the site is ignored |
+| Stale data after a clean run | the run swaps the whole data folder, so `flags.json` is removed when there are no flags (`git add -A` records the deletion) |
+
+### Findings
+
+| # | Finding | Where | Evidence | Status |
+|---|---|---|---|---|
+| A1 | Since `7199916`, the four checks the previous audit made stop the run (N3, N5, the third stop in `parties.mjs`, biographies) publish the data with a flag instead. The 2026-10-07 run published 45 flagged counts, 11 of them now 0 (e.g. Hugo Soares speeches 159 → 0, Paulo Núncio 226 → 0, Pedro Pinto 209 → 0, Cristóvão Norte hearings 66 → 0). | deputy pages, home notice | `ar-atividade:0529f05c7698` (2026-10-07): for the 8 flagged speech counts the file has one record with every field empty; of their 797 earlier speech ids (`7c99db1dce94`, 2026-10-02), 767 are absent from the new file and 30 appear under other deputies; the file as a whole has more speech records (6,069 vs 5,503) | kept (owner, 2026-10-08): daily updates never stop because an official file is broken; the data is published as the file gives it, with automatic notes that say which data looks wrong. Fixed*: the notice now names the affected lists and how many deputies each (e.g. "Audições e audiências: 37 deputados; Intervenções em plenário: 8 deputados") |
+| A2 | `/sobre` said that a file that "parecer errado" is not published. Since `7199916` it is published with a flag. | `/sobre` | `about-text.component.ts:26`; behaviour in A1 | fixed*: two sentences, one for unreadable files (nothing published) and one for large changes (published as the file gives it, with a note and the previous value) |
+| A3 | `/sobre` said the site "não guarda nada no teu navegador". The home page keeps the last chosen district in `localStorage`. | `/sobre`, home | `district-deputies.component.ts:16-17` | fixed*: the sentence now says what is kept |
+| A4 | `/procurar` said "deputados em funções": our term. The data is the deputies with current status "Efetivo…". | `/procurar` | `search.component.ts:72`; rule in `summary.json` seats | fixed*: "deputados com situação atual "Efetivo…"" |
+| A5 | An override run (*accept_data_drop*) no longer left a trace: `warnAccepted` was removed with the stops, so accepted changes were dropped silently (previous audit, final round: "an overridden run prints every accepted change as a `::warning::` line"). | `tools/*.mjs`, Actions log | `git diff a228b8e -- tools/lib/official.mjs` | fixed*: the changes are still found in override mode and printed as `::warning::` lines (sandbox: 45 lines, 0 flags; normal mode unchanged, 45 flags) |
+| A6 | On production, the deputy summary sentence gives a flagged count without a mark ("0 intervenções em plenário"); the tile and the note below do mark it. | `relator.pt/deputado/4300` | live page text | fixed* (before this audit, in the working tree): the sentence no longer repeats the counts |
+| A7 | "Aprovado na votação final global" now also appears on 203 Projetos de Resolução and 3 Apreciações Parlamentares (before: laws only). The source has a "Votação final global" phase with result "Aprovado" for each. | `/iniciativas`, party lists | `Votacao[].resultado` in phase "Votação final global" | kept (owner, 2026-10-08): show everything the source gives |
+| A8 | Author shown as the file writes it: "PAR" on 81 initiatives. The file gives no legend for it (rule 9). | `/iniciativas` | `IniAutorOutros.nome = "PAR"`, `sigla = "R"` | kept (owner, 2026-10-08): shown as the file writes it; rule 9 squared with it in A14 |
+| A9 | Two sentences are our own judgement about the world: "Uma descida tão grande é invulgar…" (deputy flag note) and "Uma votação não costuma mudar depois de publicada" (changed-vote note). | deputy pages, `/votacao/:id` | `deputy.component.html:81`, `vote.component.ts:24` | fixed* (owner, 2026-10-08: nothing of our own): both now say "Pode ser uma mudança real ou um erro no ficheiro oficial."; the notice and `/sobre` no longer say "mais do que o habitual" but "mais do que os limites que o programa verifica" |
+| A10 | A published vote that leaves the official file is removed from `/votacoes` and the party pages, and is only named in the notice (flag `vote-gone`). None on 2026-10-07. | pipeline | `votes.mjs` flags block | kept (owner, 2026-10-08): publish the available data; a vote that leaves the file is named in the notice |
+
+### Not changed by this audit
+
+Raw-file evidence for A1 is in the archive: `original/2026-10-07/ar-atividade/7c99db1dce94-AtividadeDeputadoXVII_json.txt` (the 2026-10-02 version) and `…/0529f05c7698-AtividadeDeputadoXVII_json.txt` (2026-10-07). Checked against parlamento.pt's own pages in the second round (below): they still list the speeches.
+
+### Severity (both rounds)
+
+Same scale as the earlier audits: **Critical** = false or misleading on screen; **High** = claim without source, or our own label; **Medium**; **Low**.
+
+| # | Severity | Live on relator.pt until the next deploy |
+|---|---|---|
+| A1 | High (published counts the official file got wrong): accepted by the owner, shown with notes | yes, with notes |
+| A2 | Critical (`/sobre` said suspicious files are not published) | yes |
+| A3 | Critical (`/sobre` privacy sentence false) | yes |
+| A4 | High (our own label "em funções") | yes |
+| A5 | Medium (override left no trace) | pipeline |
+| A6 | High (flagged count in the deputy summary sentence, unmarked) | yes |
+| A9 | High (our judgement: "invulgar", "não costuma", "habitual") | yes |
+| A11 | Critical | yes |
+| A12 | Low | yes |
+| A13 | Medium | no |
+| A14 | High (code without a legend, rule 9 inconsistent) | no (/iniciativas is not deployed yet) |
+| A15 | Medium (a wrong file could stop the daily run) | pipeline |
+| A16 | Low (wording drift between the places that describe a flag) | yes (vote note spacing) |
+
+### Remaining checks (2026-10-08, second round)
+
+| What | Result |
+|---|---|
+| Vota tu | 6 games played in the browser (default 10, 20 all "Concordo", with resolutions, almost all skipped, 1 theme over 6 months, 2 themes + "sem comissão" over the whole term): questions picked, points, percentage, order and "mais perto" (incl. a tie) equal an independent calculation from `votes.json` and the published `SCORE_RULE`; every share link reopens the same result; a link with a wrong fingerprint, too many answers, an unknown theme or a bad month is refused with the message |
+| Archive list (`/sobre#historico`) | 38/38 entries (285.6 MB): address works, size = listed, fingerprint in the name = the real bytes; the 32 files the data cites are all in the list |
+| History snapshot 2026-10-07 | 239 files in the manifest; 235 byte-identical to the published data; `archive.json`, `flags.json`, `glossary.json`, `parties.json` have the same content with different formatting; sampled files read back = manifest fingerprint |
+| GitHub issue step | the step's script run with a stand-in for `gh`: opens the issue on the first flagged run, nothing while the list is the same, edits + comments when it changes, closes when it is empty, nothing on a *skip_data* run. Not checked: the real issue on GitHub (no `gh` here, private repository) |
+| External links | 36/36 open the expected page (deputy activity pages, initiative pages of every non-party author, Sobre, footer sources) |
+| Home values | seats, 230 seat dots, legend per party in the official order, "Mais 14", every district's deputy list, 16 theme counts, the latest votes in order, the 4 numbers shown: all equal the data; a theme chip opens `/votacoes` with the same count |
+| Worked example on Como funciona (typed, labelled "encurtado") | still equal to the official line of vote 172249 |
+| A1 against parlamento.pt's own pages | checked 2026-10-08 (plain HTTP fetch; the page only rejects automated browsers) for 2 of the 8 flagged speech counts. Hugo Soares (`ActividadeDeputado.aspx?BID=4300`): latest 5 speeches listed, newest 2026-07-17 "Sobre “Exames Nacionais”"; we publish 0. Paulo Núncio (BID=8723): latest 5 listed, four on 2026-07-17; we publish 0. Both speeches are in the 2026-10-02 file (`7c99db1dce94`) and missing from the 2026-10-07 file (`0529f05c7698`): the open-data file is wrong, not the deputies' activity. The flags are right |
+
+| # | Finding | Where | Evidence | Status |
+|---|---|---|---|---|
+| A11 | "Como funciona" said "Se o formato oficial mudar, ou um valor não for o esperado, o programa para com um erro." Since `7199916` an unexpected value is published with a note. | `/sobre#como-funciona` | `how.component.ts:73` | fixed*: unreadable file → stops, nothing published; value beyond the limits → published as the file gives it, with a note |
+| A12 | The `fonte` button stuck to the word before it in 6 places ("ficheiro oficialFontes (12)", "Mais 14Fontes (3)", "Lugares não contadosFontes (2)"): Angular drops a space between two elements. | home, `/partidos`, `/deputados`, party page | rendered text of every page | fixed*: `&ngsp;` (the space Angular keeps) in all 6 |
+| A13 | Starting a Vota tu game, or reaching its result, removed the page's back link: the game rewrote the address without `?voltar`. Introduced by the back link (working tree only). | `/vota-tu` | browser: "← Início" before "Começar", none after | fixed*: the game keeps `?voltar` when it rewrites the address; the shared link stays without it |
+| A14 | "PAR" (A8) was shown without a legend while `verificabilidade.md` rule 9 hides codes without one, the rule used on 2026-10-06 to hide CGP. | `/iniciativas`, rule 9 | `IniAutorOutros.nome = "PAR"` on 81 initiatives (46 Projetos de Resolução, 35 Projetos de Deliberação, none with a party); the official initiative page shows "Autor: PAR" too (e.g. DetalheIniciativa.aspx?BID=315149); no legend in the file or the glossary | fixed* (owner, 2026-10-08): rule 9 reworded (a code the official page itself shows is shown as written, never expanded; CGP stays hidden, parlamento.pt only shows "Coordenador GP"); the initiatives rule says "PAR" has no legend in the file |
+| A15 | New stops in `lib/activity.mjs` (working tree) for all 2,319 initiatives, not listed in this audit: events out of date order, and final overall votes with different results now also for non-law types. Both are content errors, against the A1 decision that a wrong file does not stop the daily run. 0 cases in the 2026-10-02 and 2026-10-07 files. | pipeline | `initiativeRef`, `phaseVote` | fixed* (owner, 2026-10-08): no stop on date order, "última fase" = the most recent date (same date: the later one in the file), same rule in `votes.json`; final votes that disagree no longer stop the run for any type (owner, 2026-10-08: not a format change, flag it): flag `final-results-differ`, no final result shown, and a projeto de lei is left out of the final-vote counts and of "publicados sem votação final global" (laws rule says so). Still stop (format): no author, no "Entrada", a result other than Aprovado / Rejeitado. Tested: same "última fase" as before on both files; synthetic cases for each path (a conflicting projeto de lei: out of `finalVoted` and `publishedNoFinal`, flag raised; a conflicting resolução: flag, no result); runbook in `tools/README.md` |
+| A16 | Flag sentences were written in five places (site notice, deputy note, vote note, GitHub issue lines in `run.mjs`, each script's log) and had drifted: issue lines printed "null", logs mixed English and Portuguese, the vote note had a space before the full stop ("«…» ."). | site notice, `/deputado/:id`, `/votacao/:id`, GitHub issue, Actions log | code | fixed* (owner, 2026-10-08): one catalogue, `web/src/app/core/flags/flag-catalog.ts` (words only, template per use, one entry per flag code), one renderer (`flag-text.ts`, also read by Node); `tools/check-flags.mjs` fails the TEST build when a sentence would have a hole. Checked in a browser with one sample flag of every kind and every vote-changed variant: notice, deputy notes and vote notes have the same text as before, bold and links included, except the space fixed; issue lines the same except "?" / "—" where they printed "null" |

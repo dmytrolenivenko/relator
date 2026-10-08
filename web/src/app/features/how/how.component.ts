@@ -70,7 +70,8 @@ import { RouterLink } from '@angular/router';
                Quando escolhe, junta ou deixa de fora registos (por exemplo, o tema de uma votação ou registos vazios), segue uma regra escrita.</p>
             <details>
               <summary>E quando algo não bate certo?</summary>
-              <p>Se o formato oficial mudar, ou um valor não for o esperado, o programa para com um erro. Não adivinha.
+              <p>Se o formato oficial mudar e o programa não conseguir ler um ficheiro por inteiro, para com um erro e nada é publicado. Não adivinha.
+                 Se um valor mudar, face à versão anterior do ficheiro oficial, mais do que os limites que o programa verifica, é publicado tal como o ficheiro o dá, com uma nota que indica o valor anterior.
                  Cada regra de contagem está escrita numa frase simples, e essa frase aparece no site ao lado do resultado.</p>
             </details>
           </div>
@@ -167,11 +168,11 @@ Abstenção:CH, PS</pre>
   `,
   styles: `
     :host { display: grid; gap: 32px; }
-    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -.02em; }
-    h2 { margin: 0 0 10px; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; }
+    h2 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -.01em; }
     h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
     p { margin: 0 0 8px; max-width: 64ch; }
-    .lede { font-size: 18px; color: var(--muted); }
+    .lede { font-size: 17px; color: var(--muted); }
     .rule { display: inline-block; margin-top: 6px; padding: 6px 12px; border-left: 3px solid var(--green); border-radius: 0 4px 4px 0; background: var(--green-soft); color: var(--ink); font-weight: 600; font-size: 14.5px; }
     .eyebrow { font-size: 22px; font-weight: 600; color: var(--ink); margin: 0 0 16px; }
     .muted { color: var(--muted); font-size: 14.5px; }

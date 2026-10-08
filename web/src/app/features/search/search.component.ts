@@ -69,14 +69,14 @@ const VOTE_LIMIT = 15;
         }
       }
     } @else {
-      <p class="note">Procura nos partidos registados, nos deputados em funções e nos títulos e números das votações na generalidade da legislatura.</p>
+      <p class="note">Procura nos partidos registados, nos deputados com situação atual "Efetivo…" e nos títulos e números das votações na generalidade da legislatura.</p>
     }
   `,
   styles: `
     :host { display: grid; gap: 20px; max-width: 860px; }
-    h1 { margin: 0; font-size: clamp(30px, 5vw, 44px); }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); }
     .box input { width: 100%; min-height: 52px; font: 17px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 14px; }
-    .box input:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+    .box input:focus { outline: none; border-color: var(--green); box-shadow: var(--hover-ring); }
     .note { margin: 0; color: var(--muted); }
     section { display: grid; gap: 8px; }
     h2 { margin: 8px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); font-size: 20px; }
@@ -86,7 +86,6 @@ const VOTE_LIMIT = 15;
     .hits a:hover b { color: var(--green); text-decoration: underline; }
     .hits b { font-weight: 600; line-height: 1.4; text-wrap: pretty; }
     .hits small { font-size: 13px; color: var(--muted); }
-    .more { justify-self: start; margin-top: 4px; font-weight: 600; }
   `
 })
 export class SearchComponent implements AfterViewInit {
@@ -133,9 +132,10 @@ export class SearchComponent implements AfterViewInit {
     });
   }
 
-  /** Focus the big field, unless the reader is already typing in the header's. */
+  /** Focus the big field on arrival (also when coming from the header's magnifier), unless the reader is elsewhere on the page. */
   ngAfterViewInit(): void {
-    if (document.activeElement === document.body || !document.activeElement) this.box().nativeElement.focus();
+    const el = document.activeElement;
+    if (!el || el === document.body || el.id === 'site-search') this.box().nativeElement.focus();
   }
 
   onInput(value: string): void {

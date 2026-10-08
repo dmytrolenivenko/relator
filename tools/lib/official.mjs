@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { flagLine } from './flags.mjs';
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..', '..');
 // What the site serves. tools/run.mjs points OUT_DIR at a staging folder (VP_OUT_DIR) and
@@ -125,6 +126,11 @@ export function assertDecoded(text, where) {
  * change is real) publishes without flags, so the next run compares against the new values.
  */
 export const ACCEPT_DATA_DROP = process.env.VP_ACCEPT_DATA_DROP === '1';
+/** With VP_ACCEPT_DATA_DROP=1 the changes are still found: each flag is printed as a GitHub warning, so the overridden run leaves a trace. */
+export function warnAccepted(flags) {
+  const esc = s => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  for (const f of flags) console.log(`::warning::VP_ACCEPT_DATA_DROP=1 accepted: ${esc(flagLine(f))}`);
+}
 /**
  * The day (AAAA-MM-DD) of the official file version a published JSON was built from: its receipt for
  * `base` ("ar-base"), copiedAt when kept from an earlier download, else fetchedAt; else the file's generatedAt.

@@ -1,5 +1,5 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivityService } from '../../core/activity.service';
 import { DeputiesService } from '../../core/deputies.service';
@@ -33,21 +33,29 @@ interface Day { date: string; folders: Folder[]; bytes: number }
     } @else if (!days().length) {
       <p class="muted">O arquivo ainda não tem ficheiros.</p>
     } @else {
-      @for (d of days(); track d.date) {
-        <section class="day">
-          <h2>{{ d.date | date:'d MMMM y':'UTC':'pt' }} <span class="muted">· {{ count(d) }} ficheiros · {{ d.bytes / 1048576 | number:'1.0-1':'pt' }} MB</span></h2>
+      <div class="pick">
+        <label for="hist-day">Dia</label>
+        <select id="hist-day" [value]="day()?.date" (change)="picked.set($any($event.target).value)">
+          @for (d of days(); track d.date) { <option [value]="d.date">{{ d.date | date:'d MMMM y':'UTC':'pt' }}</option> }
+        </select>
+        @if (day(); as d) { <span class="muted">{{ count(d) }} ficheiros · {{ d.bytes / 1048576 | number:'1.0-1':'pt' }} MB</span> }
+      </div>
+      @if (day(); as d) {
+        <ul class="folders">
           @for (f of d.folders; track f.id) {
-            <div class="folder">
-              <h3>{{ f.label }} <code>{{ f.id }}/</code></h3>
-              <ul>
-                @for (x of f.files; track x.key) {
-                  <li><a [href]="x.url" target="_blank" rel="noopener">{{ x.name }}</a>
-                    <span class="muted">· {{ x.bytes | number:'1.0-0':'pt' }} bytes · SHA-256 {{ x.sha12 }}…</span></li>
-                }
-              </ul>
-            </div>
+            <li>
+              <details>
+                <summary><span class="label">{{ f.label }}</span> <span class="muted">· {{ f.files.length }} {{ f.files.length === 1 ? 'ficheiro' : 'ficheiros' }}</span></summary>
+                <ul class="files">
+                  @for (x of f.files; track x.key) {
+                    <li><a [href]="x.url" target="_blank" rel="noopener">{{ x.name }}</a>
+                      <span class="muted">· {{ x.bytes / 1048576 | number:'1.0-1':'pt' }} MB · SHA-256 {{ x.sha12 }}…</span></li>
+                  }
+                </ul>
+              </details>
+            </li>
           }
-        </section>
+        </ul>
       }
       @if (archive.rule(); as rule) { <p class="muted rule">{{ rule }}</p> }
     }
@@ -58,14 +66,18 @@ interface Day { date: string; folders: Folder[]; bytes: number }
     .intro p { margin: 0 0 8px; max-width: 64ch; font-size: 17px; }
     .muted { color: var(--muted); font-weight: 400; }
     .intro .muted { font-size: 14px; }
-    .day { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 14px; }
-    .day h2 { margin: 0; font-size: 19px; font-weight: 600; }
-    .day h2 .muted { font-size: 14px; }
-    .folder h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
-    code { font-family: var(--mono); font-size: 12px; background: var(--band); padding: 1px 5px; border-radius: 4px; font-weight: 400; }
-    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
-    li { overflow-wrap: anywhere; }
-    li .muted { font-size: 13px; }
+    /* One day at a time: pick it, then open a source to see its files. */
+    .pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; }
+    .pick label { font-weight: 600; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .folders { border-top: 1px solid var(--line); }
+    .folders > li { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; padding: 12px 4px; font-size: 15px; }
+    summary:hover .label { color: var(--green); }
+    .label { font-weight: 600; }
+    .files { display: grid; gap: 6px; padding: 0 4px 14px 22px; font-size: 14px; }
+    .files li { overflow-wrap: anywhere; }
+    .files .muted { font-size: 13px; }
     .rule { font-size: 13.5px; max-width: 72ch; margin: 0; }
   `
 })
@@ -103,6 +115,10 @@ export class HistoryComponent {
     return [...byDay].sort(([a], [b]) => b.localeCompare(a))
       .map(([date, folders]) => ({ date, folders: [...folders.values()], bytes: bytes.get(date) ?? 0 }));
   });
+
+  /** The day the reader picked; null = the newest. */
+  readonly picked = signal<string | null>(null);
+  readonly day = computed((): Day | null => this.days().find(d => d.date === this.picked()) ?? this.days()[0] ?? null);
 
   count(d: Day): number {
     return d.folders.reduce((n, f) => n + f.files.length, 0);

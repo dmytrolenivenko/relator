@@ -1,0 +1,102 @@
+import { Component, ElementRef, HostListener, OnDestroy, inject, input, signal } from '@angular/core';
+
+/**
+ * A small (i) after a short line: the longer explanation for whoever wants it, on hover (desktop) or
+ * tap (phone). Same pop-up and the same open / close rules as the glossary terms (vp-term).
+ *
+ *   <p class="lede"><b>2315</b> iniciativas <vp-info label="Sobre esta lista">Cada linha é …</vp-info></p>
+ *
+ * The content stays in the page (hidden), so it is still read by search engines and screen readers on demand.
+ */
+@Component({
+  selector: 'vp-info',
+  standalone: true,
+  template: `
+    <button type="button" class="i" [attr.aria-label]="label()" [attr.aria-expanded]="open()" (click)="toggle($event)" (focus)="peek()">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M8 7.2v4.3" /><circle class="dot" cx="8" cy="4.8" r=".9" /></svg>
+    </button>
+    <span class="pop" role="note" [hidden]="!open()"><ng-content /></span>
+  `,
+  styles: `
+    :host { position: relative; display: inline-block; vertical-align: -2px; margin-left: 4px; }
+    .i {
+      display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -3px 0; padding: 0;
+      background: none; border: 0; border-radius: 50%; cursor: help; color: var(--green);
+    }
+    .i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+    .i svg .dot { fill: currentColor; stroke: none; }
+    .i:hover, .i[aria-expanded="true"] { background: var(--green-soft); }
+    .i:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+    /* The glossary pop-up's look. */
+    .pop {
+      position: absolute; z-index: 30; left: -8px; top: calc(100% + 6px); width: min(360px, 84vw);
+      display: block; padding: 12px 14px; text-align: left;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+      border-radius: var(--radius); box-shadow: 0 10px 28px rgb(20 30 25 / .12);
+      font: 400 13.5px/1.5 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal;
+    }
+    .pop[hidden] { display: none; }
+    @media (max-width: 600px) {
+      .pop { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; max-height: 60vh; overflow-y: auto; }
+    }
+  `
+})
+export class InfoComponent implements OnDestroy {
+  private readonly host = inject(ElementRef<HTMLElement>);
+
+  /** What the button says to screen readers, e.g. "Sobre esta lista". */
+  readonly label = input('Mais informação');
+  readonly open = signal(false);
+  private pinned = false;
+  private closeTimer: ReturnType<typeof setTimeout> | undefined;
+
+  peek(): void {
+    clearTimeout(this.closeTimer);
+    if (!this.open()) { this.open.set(true); this.pinned = false; }
+  }
+
+  toggle(event: Event): void {
+    event.stopPropagation();
+    clearTimeout(this.closeTimer);
+    if (this.open() && this.pinned) this.close();
+    else { this.open.set(true); this.pinned = true; }
+  }
+
+  close(): void {
+    clearTimeout(this.closeTimer);
+    this.open.set(false);
+    this.pinned = false;
+  }
+
+  @HostListener('pointerenter', ['$event'])
+  onPointerEnter(event: PointerEvent): void {
+    if (event.pointerType === 'mouse') this.peek();
+  }
+
+  @HostListener('pointerleave', ['$event'])
+  onPointerLeave(event: PointerEvent): void {
+    if (event.pointerType !== 'mouse' || this.pinned) return;
+    clearTimeout(this.closeTimer);
+    this.closeTimer = setTimeout(() => this.close(), 80);
+  }
+
+  @HostListener('focusout', ['$event'])
+  onFocusOut(event: FocusEvent): void {
+    const to = event.relatedTarget as Node | null;
+    if (to && !this.host.nativeElement.contains(to)) this.close();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: Event): void {
+    if (this.open() && !this.host.nativeElement.contains(event.target as Node)) this.close();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.open()) this.close();
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.closeTimer);
+  }
+}

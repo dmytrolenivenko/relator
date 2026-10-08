@@ -151,6 +151,31 @@ A backend is only needed for:
 
 ---
 
+## Design rules
+
+The site must look the same everywhere. These rules come first; a new page or component follows them.
+
+1. **Same element, same look, everywhere.** A shared look is one class in `web/src/styles.css`, never re-styled
+   inside a component. A new kind of element: add its class there and a line here.
+2. **Colours:** white surface, deep-green ink (`--ink`), thin lines (`--line`). Green (`--green`) means "you can
+   click this". Information you can't click sits on the tint (`--band`), with no border.
+3. **Clickable controls** (buttons, filters, toggles): white, with a border and green text.
+4. **List item titles** (votes, initiatives, activity): `.item-title`. Ink, semibold, 15px (`.item-title lg`,
+   18px, on the home page cards); green and underlined on hover. A title opens our own page when there is one
+   (a vote → `/votacao/:id`); otherwise the official page, marked with `.ext` (↗).
+5. **External links** open in a new tab and end with ↗, plus the hidden text "(página oficial, abre noutro separador)".
+6. **Votes and results are never red/green.** Positions use the neutral blue / orange / grey, and are always
+   written in words too, never colour alone.
+7. **No emoji or icon glyphs** in buttons and labels: plain text.
+8. **Form fields** (`select`, `input`) are styled once, in `styles.css`.
+9. **New pages** reuse the existing components and go in the header menu.
+10. **Our own text:** pt-PT (AO90), dates as DD-MM-YYYY. Official text stays exactly as the source writes it.
+11. **Long official text is folded, never cut or reshaped.** A title over ~200 characters shows 3 lines
+    (`.clamp-3`) and a "Mostrar tudo" toggle (`.clamp-toggle`), shown only when the screen really hides text
+    (`ClampDirective`). No splitting on ";" or shortening: the words stay the source's.
+12. **Long lists get filters, not new pages.** Over 10 rows: a search box, a year select and the list's own
+    filters (`.list-filters`), options in the file's own words with their counts, and "N de M" when filtered.
+
 ## Running
 
 ```bash

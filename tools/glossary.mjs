@@ -13,7 +13,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { LIVE_DIR, ACCEPT_DATA_DROP, download, keepRaw, decode, assertDecoded, versionDay, writeOut } from './lib/official.mjs';
+import { logFlags } from './lib/flags.mjs';
+import { LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, download, keepRaw, decode, assertDecoded, versionDay, writeOut } from './lib/official.mjs';
 
 const GLOSSARY_URL = 'https://www.parlamento.pt/Paginas/Glossario.aspx';
 
@@ -89,12 +90,14 @@ const TERMS_DROP_SHARE = 0.1;
 const liveGlossary = path.join(LIVE_DIR, 'glossary.json');
 const publishedGlossary = fs.existsSync(liveGlossary) ? JSON.parse(fs.readFileSync(liveGlossary, 'utf8')) : null;
 const glossaryFlags = [];
-if (publishedGlossary && !ACCEPT_DATA_DROP) {
+if (publishedGlossary) {
   const kept = (publishedGlossary.flags ?? []).find(f => f.kind === 'glossary');
   const was = kept ? kept.was : publishedGlossary.terms?.length ?? 0;
-  if (out.length < was * (1 - TERMS_DROP_SHARE)) {
-    glossaryFlags.push({ kind: 'glossary', was, now: out.length, wasDate: kept ? kept.wasDate : versionDay(publishedGlossary, 'ar-glossario') });
-    console.warn(`Glossary: published with a flag (the official page may be wrong): ${was} → ${out.length} terms`);
+  const flag = { kind: 'glossary', was, now: out.length, wasDate: kept ? kept.wasDate : versionDay(publishedGlossary, 'ar-glossario') };
+  if (out.length < was * (1 - TERMS_DROP_SHARE) && ACCEPT_DATA_DROP) warnAccepted([flag]);
+  else if (out.length < was * (1 - TERMS_DROP_SHARE)) {
+    glossaryFlags.push(flag);
+    logFlags('Glossary: published with a flag (the official page may be wrong)', [flag]);
   }
 }
 

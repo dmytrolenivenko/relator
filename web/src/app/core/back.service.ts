@@ -1,0 +1,123 @@
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, NavigationStart, Router } from '@angular/router';
+import { PartiesService } from './parties.service';
+
+export interface BackLink {
+  /** Internal URL to go to (path + query). */
+  url: string;
+  /** Where it goes, as the reader knows that page: "Chega", "Iniciativas"… */
+  label: string;
+}
+
+/** Top-level pages: their menu name. */
+const SECTION_LABEL: Record<string, string> = {
+  '': 'Início', partidos: 'Partidos', deputados: 'Deputados', iniciativas: 'Iniciativas', votacoes: 'Votações',
+  'vota-tu': 'Vota tu', procurar: 'Procurar', sobre: 'Sobre'
+};
+
+/** Detail pages and their fixed parent, used when the address does not say where the reader came from. */
+const PARENT: Record<string, string> = { partido: '/partidos', deputado: '/deputados', votacao: '/votacoes' };
+
+/** Longest "voltar" kept: each page carries its own, so the chain nests; past this the oldest steps are dropped. */
+const MAX_VOLTAR = 1500;
+
+/**
+ * "← Voltar" without the browser history: the address remembers where the reader came from.
+ *
+ * A link clicked inside a page (not the header, the footer or this back link: those start a new section)
+ * gives the new address ?voltar=<the previous address>. That address keeps its own
+ * ?voltar, so going back again and again walks the whole way, survives a reload and can be shared.
+ * Without ?voltar (opened from outside), a fixed parent: partido → Partidos, votação → Votações, a list
+ * filtered by a party → that party. Top-level pages without one show nothing: the menu is there.
+ */
+@Injectable({ providedIn: 'root' })
+export class BackService {
+  private readonly router = inject(Router);
+  private readonly parties = toSignal(inject(PartiesService).file$);
+
+  /** Page names seen in this visit (from the tab title), so a link back can say "Chega" or "Votação 123/XVII". */
+  private readonly titles = new Map<string, string>();
+  private readonly url = signal('/');
+  private from: string | null = null;
+  /** Where the last click was: the site's own menus (header, footer, the back link) or the page content. */
+  private clickedChrome = false;
+
+  readonly current = computed<BackLink | null>(() => this.resolve(this.url()));
+
+  constructor() {
+    // Capture phase: runs before the router handles the click.
+    document.addEventListener('click', e => {
+      this.clickedChrome = !!(e.target as Element | null)?.closest?.('.masthead, footer, .page-back');
+    }, true);
+    this.router.events.subscribe(e => {
+      if (e instanceof NavigationStart) {
+        // Only a link or a button press says where the reader comes from; browser back / forward does not.
+        // The first navigation is the page load itself: the reader comes from outside, not from "/".
+        // A click in the header / footer / back link is a new start, not a step to come back from.
+        this.from = e.navigationTrigger === 'imperative' && e.id > 1 && !this.clickedChrome ? this.router.url : null;
+        this.clickedChrome = false;
+        if (this.from) this.titles.set(this.from, document.title.replace(/^Relator\.pt · /, ''));
+      }
+      if (e instanceof NavigationEnd) {
+        const url = e.urlAfterRedirects;
+        this.url.set(url);
+        const from = this.from;
+        this.from = null;
+        if (from && this.wantsVoltar(url) && pathOf(from) !== pathOf(url)) {
+          this.router.navigate([], { queryParams: { voltar: trimmed(from) }, queryParamsHandling: 'merge', preserveFragment: true, replaceUrl: true });
+        }
+      }
+    });
+  }
+
+  /** Any page that does not already say where to go back to. */
+  private wantsVoltar(url: string): boolean {
+    return !('voltar' in this.router.parseUrl(url).queryParams);
+  }
+
+  private resolve(url: string): BackLink | null {
+    const q = this.router.parseUrl(url).queryParams;
+    const voltar = q['voltar'];
+    if (typeof voltar === 'string' && isInternal(voltar)) return { url: voltar, label: this.labelOf(voltar) };
+    const seg = segments(url);
+    if (seg[0] in PARENT && seg.length > 1) return { url: PARENT[seg[0]], label: this.labelOf(PARENT[seg[0]]) };
+    if ((seg[0] === 'iniciativas' || seg[0] === 'votacoes') && typeof q['partido'] === 'string') {
+      const p = this.parties()?.parties.find(x => x.code === q['partido']);
+      if (p) return { url: '/partido/' + p.slug, label: p.name.value };
+    }
+    return null;
+  }
+
+  private labelOf(url: string): string {
+    const seg = segments(url);
+    if (seg.length <= 1 && (seg[0] ?? '') in SECTION_LABEL) return SECTION_LABEL[seg[0] ?? ''];
+    const seen = this.titles.get(url);
+    if (seen) return seen;
+    if (seg[0] === 'partido') return this.parties()?.parties.find(p => p.slug === seg[1])?.name.value ?? 'Partido';
+    if (seg[0] === 'deputado') return 'Deputado';
+    if (seg[0] === 'votacao') return 'Votação';
+    return 'Voltar';
+  }
+}
+
+function pathOf(url: string): string {
+  return url.split(/[?#]/)[0];
+}
+
+function segments(url: string): string[] {
+  return pathOf(url).split('/').filter(Boolean).map(decodeURIComponent);
+}
+
+/** Only addresses of this site: "/…", never "//host" or "/\host" (no way out through ?voltar=). */
+function isInternal(url: string): boolean {
+  return url.startsWith('/') && !url.startsWith('//') && !url.startsWith('/\\') && url.length <= MAX_VOLTAR * 2;
+}
+
+/** The previous address, without its own ?voltar when the chain gets too long. */
+function trimmed(url: string): string {
+  if (url.length <= MAX_VOLTAR) return url;
+  const [path, query = ''] = url.split('?');
+  const rest = query.split('&').filter(p => !p.startsWith('voltar=')).join('&');
+  return rest ? `${path}?${rest}` : path;
+}

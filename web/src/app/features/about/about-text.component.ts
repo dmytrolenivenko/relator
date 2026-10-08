@@ -23,8 +23,10 @@ import { RouterLink } from '@angular/router';
       <h2>Como tratamos os dados</h2>
       <ul>
         <li>Os ficheiros são descarregados todos os dias dos sites oficiais, por um programa. Nenhum dado é escrito à mão.</li>
-        <li>Antes de publicar, o programa verifica cada ficheiro. Se um ficheiro oficial não puder ser lido por inteiro ou parecer
-            errado, nada é publicado: o site continua com os dados anteriores e mostra a data em que foram verificados.</li>
+        <li>Antes de publicar, o programa verifica cada ficheiro. Se um ficheiro oficial não puder ser lido por inteiro, nada é publicado:
+            o site continua com os dados anteriores e mostra a data em que foram verificados.</li>
+        <li>Se um valor mudar, face à versão anterior do ficheiro oficial, mais do que os limites que o programa verifica (por exemplo, uma votação que deixa de
+            estar no ficheiro, ou uma contagem que desce para menos de metade), é publicado tal como o ficheiro o dá, com uma nota que indica o valor anterior.</li>
         <li>Guardamos uma cópia inalterada de cada ficheiro oficial num arquivo. Quando disponível, o botão
             <span class="chip">fonte</span> tem a ligação para essa cópia.</li>
         <li>Nenhum valor, título ou resumo é gerado por inteligência artificial.</li>
@@ -46,7 +48,7 @@ import { RouterLink } from '@angular/router';
     <section>
       <h2>Privacidade</h2>
       <ul>
-        <li>O site não usa cookies, não guarda nada no teu navegador e não mede visitas.</li>
+        <li>O site não usa cookies e não mede visitas. No teu navegador fica guardado só o último círculo eleitoral que escolheste na página inicial.</li>
         <li>A ligação para partilhar o Vota tu contém só as tuas respostas e as opções que escolheste, sem dados pessoais.
             Quem abrir a ligação vê essas respostas.</li>
         <li>As letras do site são servidas pelo próprio site, não por um serviço externo.</li>
@@ -75,10 +77,10 @@ import { RouterLink } from '@angular/router';
   `,
   styles: `
     :host { display: grid; gap: 28px; max-width: 720px; }
-    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -.02em; }
-    h2 { margin: 0 0 10px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; }
+    h2 { margin: 0 0 10px; padding-top: 20px; border-top: 1px solid var(--line); font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -.01em; }
     p { margin: 0 0 8px; }
-    .lede { margin: 0; font-size: 18px; color: var(--muted); }
+    .lede { margin: 0; font-size: 17px; color: var(--muted); }
     .band { padding: 18px 20px; background: var(--band); border-radius: var(--radius); }
     .band p:last-child { margin: 0; color: var(--muted); }
     ul { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 6px; }

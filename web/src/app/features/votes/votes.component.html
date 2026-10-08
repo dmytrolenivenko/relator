@@ -1,15 +1,17 @@
 @if (file(); as f) {
   <section class="head">
-    <p class="eyebrow">Legislatura {{ f.legislature }}</p>
     <h1>Votações</h1>
     <p class="lede">
-      Cada linha é uma votação oficial no
-      <vp-term t="Plenário da Assembleia da República">plenário</vp-term>, registada na fase
-      "<vp-term t="Votação na Generalidade">Votação na generalidade</vp-term>" de um
-      <vp-term t="Projeto de Lei">projeto</vp-term> ou <vp-term t="Proposta de Lei">proposta de lei</vp-term>
-      ou de um <vp-term t="Projeto de resolução">projeto de resolução</vp-term>.
-      <strong>{{ f.votes.length }}</strong> na legislatura
+      <strong>{{ f.votes.length }}</strong> votações na generalidade na legislatura {{ f.legislature }}
       <vp-src [items]="totalItems()" title="Votações nesta página" />
+      · <a routerLink="/iniciativas">Ver as iniciativas ›</a>
+      <vp-info label="Sobre esta lista">
+        Cada linha é uma votação oficial no
+        <vp-term t="Plenário da Assembleia da República">plenário</vp-term>, registada na fase
+        "<vp-term t="Votação na Generalidade">Votação na generalidade</vp-term>" de um
+        <vp-term t="Projeto de Lei">projeto</vp-term> ou <vp-term t="Proposta de Lei">proposta de lei</vp-term>
+        ou de um <vp-term t="Projeto de resolução">projeto de resolução</vp-term>.
+      </vp-info>
     </p>
     <vp-checked [files]="checkedFiles()" />
   </section>
@@ -59,6 +61,34 @@
       </div>
 
       <div class="row">
+        <label>Partido
+          <select id="f-party" [ngModel]="party()" (ngModelChange)="set(party, $event)">
+            <option value="all">Todos</option>
+            @for (p of f.parties; track p) { <option [value]="p">{{ p }}</option> }
+          </select>
+        </label>
+        <label>Votou
+          <select id="f-position" [ngModel]="position()" (ngModelChange)="set(position, $event)" [disabled]="party() === 'all'">
+            <option value="all">Qualquer posição</option>
+            @for (o of positionOptions; track o.key) { <option [value]="o.key">{{ o.label }}</option> }
+          </select>
+        </label>
+        <label>Comparar com
+          <select id="f-other" [ngModel]="other()" (ngModelChange)="set(other, $event)" [disabled]="party() === 'all'">
+            <option value="all">Nenhum</option>
+            @for (p of f.parties; track p) { @if (p !== party()) { <option [value]="p">{{ p }}</option> } }
+          </select>
+        </label>
+        <label>Sentido
+          <select id="f-sense" [ngModel]="sense()" (ngModelChange)="set(sense, $event)" [disabled]="other() === 'all'">
+            <option value="all">Qualquer</option>
+            <option value="mesmo">Mesmo sentido</option>
+            <option value="diferente">Sentido diferente</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
         <label class="grow">Procurar no título
           <input id="f-query" type="search" [ngModel]="query()" (ngModelChange)="set(query, $event)" placeholder="ex.: habitação, IRS, 20/XVII">
         </label>
@@ -71,6 +101,7 @@
 
     <p class="count">
       <strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'votação' : 'votações' }}
+      @if (positionOn() || pairOn()) { <span>· sem as marcadas como unânimes, cada votação contada uma vez{{ pairOn() ? ', só com posição única dos dois partidos' : '' }}</span> }
       @if (initiativesShown() < filtered().length) { <span title="Algumas iniciativas tiveram mais de uma votação na generalidade.">· {{ initiativesShown() }} iniciativas</span> }
       @if (activeFilters() || !newestFirst()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
     </p>

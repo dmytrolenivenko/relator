@@ -23,7 +23,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { AR, LIVE_DIR, OUT_DIR, ACCEPT_DATA_DROP, fetchArDataset, versionDay, writeOut } from './lib/official.mjs';
+import { logFlags } from './lib/flags.mjs';
+import { AR, LIVE_DIR, OUT_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, versionDay, writeOut } from './lib/official.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
 const DAR_URL = 'https://debates.parlamento.pt/catalogo/r3/dar/01';
@@ -180,7 +181,7 @@ const FLAGGED_LISTS = ['initiatives', 'speeches', 'questions', 'rapporteur', 'he
 const countOf = (page, list) => list === 'rapporteur'
   ? ['initiatives', 'petitions', 'european'].reduce((n, k) => n + (page.rapporteur?.[k]?.length ?? 0), 0)
   : page[list]?.length ?? 0;
-const flagged = []; // console lines
+const flagged = []; // for the log: the flags with the deputy, as run.mjs gathers them
 function flagsFor(id, name, legislature, now) {
   const file = path.join(LIVE_DIR, 'deputados', `${id}.json`);
   if (!fs.existsSync(file)) return [];
@@ -194,7 +195,7 @@ function flagsFor(id, name, legislature, now) {
     if (was < DROP_MIN || n >= was / 2) continue;
     const flag = { list, was, now: n, wasDate: kept ? kept.wasDate : beforeDate };
     flags.push(flag);
-    flagged.push(`${name} (${id}) ${list}: ${was} (${flag.wasDate}) → ${n}`);
+    flagged.push({ kind: 'deputy', id, name, ...flag });
   }
   return flags;
 }
@@ -281,8 +282,9 @@ for (const id of pageIds) {
   const dissent = (dissentByDeputy.get(id) ?? []).sort(byDateDesc);
 
   totals.initiatives += initiatives.length; totals.speeches += speeches.length; totals.questions += questions.length; totals.dissent += dissent.length;
-  const flags = ACCEPT_DATA_DROP ? [] : flagsFor(id, rec.Deputado.DepNomeParlamentar, atividade.legislature, Object.fromEntries(
+  const found = flagsFor(id, rec.Deputado.DepNomeParlamentar, atividade.legislature, Object.fromEntries(
     FLAGGED_LISTS.map(list => [list, countOf({ initiatives, speeches, questions, rapporteur, hearings, votos, trips }, list)])));
+  const flags = ACCEPT_DATA_DROP ? [] : found;
 
   pages.push({
     generatedAt: new Date().toISOString(),
@@ -297,7 +299,8 @@ for (const id of pageIds) {
 }
 
 // Flagged counts are published as the file gives them (see flagsFor); run.mjs gathers every flag of the run.
-if (flagged.length) console.warn(`Atividade dos Deputados: ${flagged.length} count(s) published with a flag:\n  ${flagged.join('\n  ')}`);
+if (flagged.length && ACCEPT_DATA_DROP) warnAccepted(flagged);
+else logFlags(`Atividade dos Deputados: ${flagged.length} count(s) published with a flag`, flagged);
 
 if (notYetInRequerimentos.size > allQuestionIds.size * 0.02) {
   throw new Error(`${notYetInRequerimentos.size} of ${allQuestionIds.size} questions are missing from Perguntas e Requerimentos — more than two files published a day apart would explain.`);

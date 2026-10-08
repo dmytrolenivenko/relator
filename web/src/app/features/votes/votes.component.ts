@@ -1,8 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
+import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { take } from 'rxjs';
 import { TermComponent } from '../../core/glossary/term.component';
 import { Vote } from '../../core/models/vote.models';
@@ -25,7 +26,7 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent],
+  imports: [InfoComponent, RouterLink, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
@@ -39,6 +40,12 @@ export class VotesComponent {
   readonly month = signal<string>('all');     // 'YYYY-MM' or 'all'
   readonly result = signal<string>('all');
   readonly author = signal<string>('all');
+  /** "How did party X vote": a group code and its position (F, A, C or 'other' = no single position). */
+  readonly party = signal<string>('all');
+  readonly position = signal<string>('all');
+  /** Pair: another group, and whether the two voted the same way ('mesmo') or not ('diferente'). */
+  readonly other = signal<string>('all');
+  readonly sense = signal<string>('all');
   readonly hideUnanimous = signal(false);
   readonly newestFirst = signal(true);
   readonly query = signal('');
@@ -49,7 +56,7 @@ export class VotesComponent {
   /** How many filters differ from the defaults (shown on the phone's Filtros button). */
   readonly activeFilters = computed(() =>
     [this.kind() !== 'lei', this.theme() !== 'all', this.month() !== 'all', this.result() !== 'all',
-      this.author() !== 'all', this.hideUnanimous(), !!this.query().trim()].filter(Boolean).length);
+      this.author() !== 'all', this.party() !== 'all', this.hideUnanimous(), !!this.query().trim()].filter(Boolean).length);
 
   private readonly byKind = computed(() =>
     (this.file()?.votes ?? []).filter(v => this.kind() === 'todas' || v.kind === this.kind()));
@@ -77,10 +84,38 @@ export class VotesComponent {
       (this.month() === 'all' || (v.dates.generalidade ?? '').startsWith(this.month())) &&
       (this.result() === 'all' || (this.result() === FINAL_APPROVED ? v.finalResult?.value === 'Aprovado' : v.result.value === this.result())) &&
       (this.author() === 'all' || v.authors.names.includes(this.author())) &&
+      this.matchesPosition(v) && this.matchesPair(v) &&
       (!this.hideUnanimous() || !v.unanimous) &&
       (!q || fold(v.title.value).includes(q) || fold(v.number).includes(q)));
     return this.newestFirst() ? rows : [...rows].reverse();
   });
+
+  /** Party filter on: the votes behind the party page's "Como vota" counts, same rule (not marked unanimous, counted once, a line with positions). */
+  readonly positionOn = computed(() => this.party() !== 'all' && this.position() !== 'all');
+
+  private matchesPosition(v: Vote): boolean {
+    if (!this.positionOn()) return true;
+    if (v.unanimous || v.duplicateOf || !v.vote.positions) return false;
+    const x = v.vote.positions[this.party()];
+    const single = x === 'F' || x === 'A' || x === 'C';
+    return this.position() === 'other' ? !single : x === this.position();
+  }
+
+  /** Pair filter on: the votes behind the party page's "Com quem vota" percentage, same rule (both with a single position). */
+  readonly pairOn = computed(() => this.party() !== 'all' && this.other() !== 'all' && this.other() !== this.party() && this.sense() !== 'all');
+
+  private matchesPair(v: Vote): boolean {
+    if (!this.pairOn()) return true;
+    if (v.unanimous || v.duplicateOf || !v.vote.positions) return false;
+    const a = v.vote.positions[this.party()], b = v.vote.positions[this.other()];
+    const single = (x: unknown) => x === 'F' || x === 'A' || x === 'C';
+    if (!single(a) || !single(b)) return false;
+    return this.sense() === 'mesmo' ? a === b : a !== b;
+  }
+
+  readonly positionOptions = [
+    { key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenção' }, { key: 'C', label: 'Contra' }, { key: 'other', label: 'Sem posição única' }
+  ];
 
   /** Rows vs initiatives: an initiative voted more than once at first reading has a row per vote. */
   readonly initiativesShown = computed(() => new Set(this.filtered().map(v => v.iniId)).size);
@@ -124,6 +159,21 @@ export class VotesComponent {
     const params = inject(ActivatedRoute).snapshot.queryParamMap;
     // ?q=<text> (from Procurar): the same title search, over every type.
     if (params.get('resultado') === FINAL_APPROVED) this.result.set(FINAL_APPROVED);
+    // ?partido=CH&posicao=F[&autor=Governo] (from a party page's "Como vota"): every type, only that position.
+    const partido = params.get('partido'), posicao = params.get('posicao'), autor = params.get('autor');
+    // ?partido=CH&com=JPP&sentido=mesmo|diferente (from "Com quem vota").
+    const com = params.get('com'), sentido = params.get('sentido');
+    if (partido || autor) {
+      this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(f => {
+        if (partido && f.parties.includes(partido) && this.positionOptions.some(o => o.key === posicao)) {
+          this.kind.set('todas'); this.party.set(partido); this.position.set(posicao!);
+        }
+        if (partido && com && partido !== com && f.parties.includes(partido) && f.parties.includes(com) && (sentido === 'mesmo' || sentido === 'diferente')) {
+          this.kind.set('todas'); this.party.set(partido); this.other.set(com); this.sense.set(sentido);
+        }
+        if (autor && f.votes.some(v => v.authors.names.includes(autor))) { this.kind.set('todas'); this.author.set(autor); }
+      });
+    }
     const q = params.get('q');
     if (q) {
       this.kind.set('todas');
@@ -145,7 +195,7 @@ export class VotesComponent {
 
   reset(): void {
     this.kind.set('lei'); this.theme.set('all'); this.month.set('all'); this.result.set('all');
-    this.author.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');
+    this.author.set('all'); this.party.set('all'); this.position.set('all'); this.other.set('all'); this.sense.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');
     this.limit.set(PAGE);
   }
 

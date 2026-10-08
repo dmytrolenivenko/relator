@@ -19,6 +19,22 @@ export interface Tile {
   order?: string;
 }
 
+/**
+ * The filters of each list, above the open list (activity-list.component.ts). Each one reads a field of the
+ * official file (row.facets[key]), so its options are the file's own words; a filter with fewer than two
+ * values is not shown.
+ */
+export const FACETS: Record<ActivityKey, { key: string; label: string }[]> = {
+  initiatives: [{ key: 'type', label: 'Tipo' }, { key: 'result', label: 'Votação na generalidade' }],
+  speeches: [{ key: 'type', label: 'Tipo' }],
+  questions: [{ key: 'kind', label: 'Tipo' }, { key: 'status', label: 'Resposta' }, { key: 'to', label: 'Destinatário' }],
+  dissent: [{ key: 'type', label: 'Tipo' }, { key: 'result', label: 'Resultado' }],
+  rapporteur: [{ key: 'type', label: 'Tipo' }],
+  hearings: [{ key: 'kind', label: 'Tipo' }, { key: 'committee', label: 'Comissão' }],
+  votos: [{ key: 'type', label: 'Tipo' }],
+  trips: [{ key: 'committee', label: 'Comissão' }]
+};
+
 const range = (from: string | null, to: string | null) => from === to || !to ? ptDate(from) : `${ptDate(from)} a ${ptDate(to)}`;
 
 export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
@@ -45,13 +61,14 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
   switch (key) {
     case 'initiatives':
       return a.initiatives.map(id => s.initiatives[id]).map(i => ({
-        key: i.iniId, title: i.title, url: i.url, meta: `${i.type} ${i.number}`, vote: votesByIni.get(i.iniId) ?? null
+        key: i.iniId, title: i.title, url: i.url, meta: `${i.type} ${i.number}`, vote: votesByIni.get(i.iniId) ?? null,
+        facets: { type: i.type, result: votesByIni.get(i.iniId)?.result.value ?? null }
       }));
     case 'speeches':
       return a.speeches.map(x => ({
         key: x.id, title: x.subject ?? 'A fonte não indica o assunto', url: x.dar?.url ?? null,
         meta: [ptDate(x.date), x.type, x.dar ? `Diário n.º ${x.dar.number}${x.dar.pages ? ', p. ' + x.dar.pages : ''}` : 'sem publicação indicada'].filter(Boolean).join(' · '),
-        note: x.summary
+        note: x.summary, date: x.date, facets: { type: x.type }
       }));
     case 'questions':
       return a.questions.map(id => s.questions[id]).map(q => ({
@@ -60,7 +77,13 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
           (r.name ?? '—') + (r.answers.length ? ` (resposta a ${r.answers.map(ptDate).join(', ')})` : '') + (r.withdrawn ? ' (retirado)' : '') + (r.extended ? ' (prazo prorrogado)' : '')
         ).join('; ') : ''),
         badge: q.answered === null ? { text: 'Ainda não consta do ficheiro de Perguntas e Requerimentos', tone: 'muted' as const }
-          : q.answered ? { text: 'Com resposta', tone: 'ok' as const } : { text: 'Sem resposta registada', tone: 'no' as const }
+          : q.answered ? { text: 'Com resposta', tone: 'ok' as const } : { text: 'Sem resposta registada', tone: 'no' as const },
+        date: q.date,
+        facets: {
+          kind: q.kind,
+          status: q.answered === null ? 'Ainda não consta do ficheiro de Perguntas e Requerimentos' : q.answered ? 'Com resposta' : 'Sem resposta registada',
+          to: q.recipients.map(r => r.name).filter((n): n is string => !!n)
+        }
       }));
     case 'dissent':
       return a.dissent.map(v => ({
@@ -70,24 +93,25 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
             : v.groupPosition === 'X' ? 'sigla do partido na coluna Ausência'
             : v.groupPosition ? `sigla do partido na coluna ${POSITION_LABEL[v.groupPosition].toLowerCase()}` : 'sigla do partido não consta da linha oficial') +
           ` · ${v.result ?? 'resultado não indicado'}`,
-        note: v.line
+        note: v.line, date: v.date, facets: { type: v.type, result: v.result }
       }));
     case 'rapporteur':
       // Newest first across the three kinds, no date last. A record the official file repeats is
       // shown (and counted) as many times as the file has it, so keys carry the position.
       return [
-        ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, meta: [`Relatório · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · ') })),
-        ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relatório · Petição ${p.number} · ${ptDate(p.date)}` })),
-        ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relatório · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}` }))
-      ].sort((x, y) => (y.date ?? '').localeCompare(x.date ?? '')).map(({ date, ...row }) => row);
+        ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, meta: [`Relatório · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · '), facets: { type: i.type } })),
+        ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relatório · Petição ${p.number} · ${ptDate(p.date)}`, facets: { type: 'Petição' } })),
+        ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relatório · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}`, facets: { type: 'Iniciativa europeia' } }))
+      ].sort((x, y) => (y.date ?? '').localeCompare(x.date ?? ''));
     case 'hearings':
       return a.hearings.map(h => ({
         key: h.kind + h.id, title: h.subject ?? '—', url: null,
-        meta: [h.kind, ptDate(h.date), h.committee, h.entity].filter(Boolean).join(' · ')
+        meta: [h.kind, ptDate(h.date), h.committee, h.entity].filter(Boolean).join(' · '),
+        date: h.date, facets: { kind: h.kind, committee: h.committee }
       }));
     case 'votos':
-      return a.votos.map(v => ({ key: v.id, title: v.subject ?? '—', url: null, meta: [v.type, v.number ? 'n.º ' + v.number : null, ptDate(v.date)].filter(Boolean).join(' · ') }));
+      return a.votos.map(v => ({ key: v.id, title: v.subject ?? '—', url: null, meta: [v.type, v.number ? 'n.º ' + v.number : null, ptDate(v.date)].filter(Boolean).join(' · '), date: v.date, facets: { type: v.type } }));
     case 'trips':
-      return a.trips.map((t, i) => ({ key: String(i), title: t.name ?? '—', url: null, meta: [t.place, range(t.from, t.to), t.committee].filter(Boolean).join(' · ') }));
+      return a.trips.map((t, i) => ({ key: String(i), title: t.name ?? '—', url: null, meta: [t.place, range(t.from, t.to), t.committee].filter(Boolean).join(' · '), date: t.from, facets: { committee: t.committee } }));
   }
 }

@@ -1,7 +1,8 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { GLOSSARY_URL, GlossaryService } from '../../core/glossary/glossary.service';
 import { SourceRef } from '../../core/models/party.models';
-import { Initiative } from '../../core/models/activity.models';
+import { RouterLink } from '@angular/router';
+import { Initiative, InitiativeAuthors } from '../../core/models/activity.models';
 import { Vote } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
@@ -9,27 +10,45 @@ import { ptDate, ptDateIn } from '../votes/vote-receipts';
 import { VoteSummaryComponent } from './vote-summary.component';
 
 const PAGE = 10;
+/** Deputies named on a row before "e mais N" (the receipt lists them all). */
+const DEPUTIES_SHOWN = 3;
+
+/** Every author the file gives, in full: for the receipt. */
+export function authorText(a: InitiativeAuthors): string {
+  if (a.groups.length) return a.groups.join(', ');
+  return [a.other, a.committee, a.deputies.join(', ')].filter(Boolean).join(' · ') || 'A fonte não indica';
+}
+
+/** The same, shortened on the page when many deputies are named. */
+export function authorLine(a: InitiativeAuthors): string {
+  if (a.groups.length || a.deputies.length <= DEPUTIES_SHOWN) return 'Autor: ' + authorText(a);
+  const named = a.deputies.slice(0, DEPUTIES_SHOWN).join(', ') + ` e mais ${a.deputies.length - DEPUTIES_SHOWN}`;
+  return 'Autor: ' + [a.other, a.committee, named].filter(Boolean).join(' · ');
+}
 
 /** The initiatives behind a count: official title, number, dates, status and the official page. */
 @Component({
   selector: 'vp-initiative-list',
   standalone: true,
-  imports: [SourceChipComponent, VoteSummaryComponent],
+  imports: [RouterLink, SourceChipComponent, VoteSummaryComponent],
   template: `
     @if (definition(); as d) {
       <p class="def"><strong>{{ d.term }}:</strong> {{ d.definition }}
         @for (s of d.seeAlso ?? []; track s) { <br>V. {{ s }} }
         <a [href]="glossaryUrl" target="_blank" rel="noopener">Glossário oficial da Assembleia da República ↗</a></p>
     }
-    <div class="head">
-      <span>{{ items().length }} {{ items().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
-      <vp-src [items]="receipt()" [title]="title()" />
-    </div>
+    @if (showHead()) {
+      <div class="head">
+        <span>{{ items().length }} {{ items().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
+        <vp-src [items]="receipt()" [title]="title()" />
+      </div>
+    }
     <ol>
       @for (i of visible(); track i.iniId) {
         <li>
           <span class="kind">{{ i.type }} {{ i.number }} · entrada {{ date(i.entrada) }}</span>
-          <a class="title" [href]="i.url" target="_blank" rel="noopener">{{ i.title }} <span aria-hidden="true">↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a>
+          <a class="item-title" [href]="i.url" target="_blank" rel="noopener">{{ i.title }} <span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a>
+          @if (showAuthors()) { <span class="by">{{ authorLine(i.authors) }}</span> }
           @if (i.status || i.finalApproved) {
             <span class="phase">
               @if (i.finalApproved) { Aprovado na votação final global a {{ date(i.finalApproved) }}@if (i.status) { · } }
@@ -42,8 +61,12 @@ const PAGE = 10;
         </li>
       }
     </ol>
-    @if (items().length > limit()) {
-      <button type="button" class="more" (click)="limit.set(limit() + page)">Mostrar mais ({{ items().length - limit() }})</button>
+    @if (items().length > visible().length) {
+      @if (moreLink(); as q) {
+        <a class="more" routerLink="/iniciativas" [queryParams]="q">Ver todas ({{ items().length }}) ›</a>
+      } @else {
+        <button type="button" class="more" (click)="limit.set(limit() + page)">Mostrar mais ({{ items().length - visible().length }})</button>
+      }
     }
   `,
   styles: `
@@ -56,13 +79,9 @@ const PAGE = 10;
     li { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); }
     li:first-child { border-top: 0; padding-top: 4px; }
     .kind { font-size: 12.5px; font-weight: 600; color: var(--muted); }
-    .title { color: var(--green); font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; text-wrap: pretty; }
-    .title:hover { text-decoration: underline; }
-    .title span { font-weight: 400; font-size: 13px; }
     .phase { font-size: 13px; color: var(--muted); }
+    .by { font-size: 13px; color: var(--ink); }
     .vote { margin-top: 6px; padding: 8px 12px; background: var(--band); border-radius: 6px; }
-    .more { justify-self: start; min-height: 44px; font: 600 14px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 16px; cursor: pointer; }
-    .more:hover { border-color: var(--green); color: var(--green); }
   `
 })
 export class InitiativeListComponent {
@@ -77,6 +96,12 @@ export class InitiativeListComponent {
   readonly highlight = input<string>();
   /** Official glossary term to explain above the list, when the glossary has it. */
   readonly term = input<string>();
+  /** Count + Fontes line above the list (off when the page already shows both). */
+  readonly showHead = input(true);
+  /** Author line on each row (the /iniciativas page; a party's own lists don't need it). */
+  readonly showAuthors = input(false);
+  /** Set: past `initial`, a "Ver todas" link to /iniciativas with these filters replaces "Mostrar mais". */
+  readonly moreLink = input<Record<string, string> | null>(null);
 
   private readonly glossary = inject(GlossaryService);
   readonly glossaryUrl = GLOSSARY_URL;
@@ -95,12 +120,14 @@ export class InitiativeListComponent {
   readonly date = ptDate;
   readonly dateIn = ptDateIn;
 
-  readonly visible = computed(() => this.items().slice(0, Math.max(this.limit(), this.initial())));
+  readonly visible = computed(() => this.items().slice(0, this.moreLink() ? this.initial() : Math.max(this.limit(), this.initial())));
+
+  readonly authorLine = authorLine;
 
   readonly receipt = computed((): ReceiptItem[] =>
     this.visible().map(i => ({
       label: `${i.type} ${i.number}`,
-      value: `${i.title}\nEntrada: ${ptDate(i.entrada)}` + (i.status ? `\nÚltima fase: ${ptDateIn(i.status)}` : ''),
+      value: `${i.title}\nAutor: ${authorText(i.authors)}\nEntrada: ${ptDate(i.entrada)}` + (i.status ? `\nÚltima fase: ${ptDateIn(i.status)}` : ''),
       src: this.src(),
       verifyUrl: i.url
     })));

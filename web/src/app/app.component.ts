@@ -6,6 +6,7 @@ import { filter, map } from 'rxjs';
 import { FlagsNoticeComponent } from './core/flags-notice.component';
 import { LoadErrorService } from './core/load-error.service';
 import { PartiesService } from './core/parties.service';
+import { BackService } from './core/back.service';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
@@ -15,7 +16,7 @@ const MENU = [
   { label: 'Início', link: '/', segments: [''] },
   { label: 'Partidos', link: '/partidos', segments: ['partidos', 'partido'] },
   { label: 'Deputados', link: '/deputados', segments: ['deputados', 'deputado'] },
-  { label: 'Vota tu', link: '/vota-tu', segments: ['vota-tu'] },
+  { label: 'Iniciativas', link: '/iniciativas', segments: ['iniciativas'] },
   { label: 'Votações', link: '/votacoes', segments: ['votacoes', 'votacao'] },
   { label: 'Sobre', link: '/sobre', segments: ['sobre'] }
 ];
@@ -47,13 +48,15 @@ const SOURCES = [
           <a [routerLink]="m.link" (mouseenter)="placeFlag($any($event.target))" [class.on]="m.segments.includes(section())" [attr.aria-current]="m.segments.includes(section()) ? 'page' : null">{{ m.label }}</a>
         }
       </nav>
-      <!-- A magnifier that opens into a field; typing goes to /procurar and keeps the text in the address. -->
-      <form #searchForm class="search" role="search" (focusin)="placeFlag(searchForm)" (focusout)="placeFlag()" (submit)="$event.preventDefault(); search(box.value, 0)">
-        <label class="sr-only" for="site-search">Procurar partidos, deputados e votações</label>
+      <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item. -->
+      <a #play class="play" routerLink="/vota-tu" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
+         [class.on]="section() === 'vota-tu'" [attr.aria-current]="section() === 'vota-tu' ? 'page' : null">Vota tu!</a>
+      <!-- The magnifier opens Procurar, where the search box is (no field that expands in the header). -->
+      <a #searchLink id="site-search" class="search" routerLink="/procurar" aria-label="Procurar" title="Procurar"
+         (mouseenter)="placeFlag(searchLink)" (mouseleave)="placeFlag()" (focus)="placeFlag(searchLink)" (blur)="placeFlag()"
+         [class.on]="section() === 'procurar'" [attr.aria-current]="section() === 'procurar' ? 'page' : null">
         <svg class="lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg>
-        <input #box id="site-search" type="search" placeholder="Partidos, deputados, votações" autocomplete="off" enterkeyhint="search"
-               [value]="headerQuery()" (input)="search(box.value)">
-      </form>
+      </a>
       <button type="button" class="burger" aria-controls="site-menu" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
         <span class="sr-only">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span><span class="bars" aria-hidden="true"></span>
       </button>
@@ -64,6 +67,10 @@ const SOURCES = [
         <p class="load-error" role="alert">Não foi possível carregar os dados. Verifica a ligação e recarrega a página.</p>
       }
       <vp-flags-notice />
+      <!-- "← Voltar": one link, same place on every page; where it goes comes from the address (BackService). -->
+      @if (back.current(); as b) {
+        <a class="back page-back" [href]="b.url" (click)="goBack($event, b.url)">← {{ b.label }}</a>
+      }
       <router-outlet />
     </main>
     <footer><div class="foot">
@@ -80,6 +87,7 @@ const SOURCES = [
           <h2>Páginas</h2>
           <ul>
             @for (m of menu; track m.link) { <li><a [routerLink]="m.link">{{ m.label }}</a></li> }
+            <li><a routerLink="/vota-tu">Vota tu</a></li>
             <li><a routerLink="/procurar">Procurar</a></li>
           </ul>
         </nav>
@@ -124,6 +132,21 @@ const SOURCES = [
     .top nav a:hover { color: var(--green); }
     .top nav a.on { color: var(--green); border-bottom-color: var(--green); font-weight: 600; }
     .top nav { margin-left: auto; }
+    /* Tablets: tighter items so the 7 entries stay on one row. */
+    @media (max-width: 960px) { .top nav a { padding-inline: 7px; letter-spacing: .03em; } }
+    @media (max-width: 720px) { .top nav a { padding-inline: 5px; font-size: 12px; letter-spacing: .02em; } }
+    /* "Vota tu": the one filled button in the header (the game's green), menu lettering, before the search. */
+    .play {
+      display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 6px; white-space: nowrap;
+      background: var(--game); color: var(--game-ink); font: 600 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; transition: background .15s, height .25s;
+    }
+    /* An invisible strip over the gap before the button: moving from the last menu item to the button never
+       leaves a hover target, so the flag line slides straight across, as between two menu items. */
+    .play { position: relative; }
+    .play::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 18px; }
+    .play:hover, .play.on { background: var(--game-2); }
+    .play:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .compact .play { height: 34px; }
     /* The menu button: phones only (see the media query). Three bars drawn in CSS, an X when open. */
     .burger { display: none; align-items: center; justify-content: center; width: 40px; height: 38px; padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); cursor: pointer; }
     .burger:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
@@ -135,18 +158,15 @@ const SOURCES = [
     .burger[aria-expanded="true"] .bars { background: transparent; }
     .burger[aria-expanded="true"] .bars::before { transform: translateY(6px) rotate(45deg); }
     .burger[aria-expanded="true"] .bars::after { transform: translateY(-6px) rotate(-45deg); }
-    /* Closed: a 40px magnifier button. Open (focused or with text): a field. */
-    .search { position: relative; margin: 0; }
-    .lens { position: absolute; left: 11px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); fill: none; stroke: var(--green); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
-    .search input {
-      width: 40px; height: 40px; padding: 0 12px 0 36px; font: 500 14px var(--sans); color: var(--ink); cursor: pointer;
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; transition: width .25s ease, border-color .2s, box-shadow .2s;
+    /* The magnifier: a 40px button like the menu button (white, border, green; green ring on hover / on Procurar). */
+    .search {
+      display: inline-grid; place-items: center; width: 40px; height: 40px; position: relative;
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; transition: border-color .15s, box-shadow .15s;
     }
-    .search input::placeholder { color: transparent; }
-    .search input::-webkit-search-cancel-button { display: none; }
-    .search input:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-    .search input:focus, .search input:not(:placeholder-shown) { width: 280px; cursor: text; border-color: var(--green); outline: none; box-shadow: var(--hover-ring); }
-    .search input:focus::placeholder { color: var(--muted); }
+    .search:hover, .search.on, .search:focus-visible { border-color: var(--green); box-shadow: var(--hover-ring); outline: none; }
+    .lens { width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 2.2; stroke-linecap: round; }
+    /* A strip over the gap before it, as for the Vota tu button: the flag line slides straight across. */
+    @media (min-width: 641px) { .search::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 18px; } }
     /*
      * Phones: brand, magnifier and menu button on one row; the button opens the menu as a list
      * below it (closes on navigation and Escape). Compact: the same row, slimmer, with just "R".
@@ -154,23 +174,29 @@ const SOURCES = [
     @media (max-width: 640px) {
       /* Phones: brand, magnifier and a menu button on one row; the menu opens as a list below it. */
       .top { padding-inline: 16px; padding-block: 8px; gap: 8px; }
-      .search { order: 1; margin-left: auto; }
-      .search input { height: 38px; }
-      .search input:focus, .search input:not(:placeholder-shown) { width: calc(100vw - 190px); }
-      .burger { display: inline-flex; order: 2; }
-      .top nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+      .search { order: 2; height: 38px; }
+      .play { order: 1; margin-left: auto; height: 38px; padding: 0 10px; letter-spacing: .04em; }
+      .burger { display: inline-flex; order: 3; }
+      .top nav { display: none; order: 4; flex-basis: 100%; flex-direction: column; gap: 0; margin: 0; border-top: 1px solid var(--line); }
       .top nav.open { display: flex; }
       .top nav a { padding: 12px 10px; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
       .top nav a.on { border-bottom-color: var(--line); border-left-color: var(--green); }
       .compact .top { padding-block: 4px; }
-      /* Compact + typing: the field takes the row. */
-      .compact .top:has(.search input:focus) .search { flex: 1; }
-      .compact .search input:focus { width: 100%; }
-      .compact .search input:not(:focus):not(:placeholder-shown) { width: 40px; }
       main { padding-inline: 16px; }
       .foot { padding-inline: 16px; }
     }
+    /* Smallest phones (≤360px): brand, Vota tu, magnifier and menu button still on one row. */
+    @media (max-width: 360px) {
+      .top { gap: 6px; padding-inline: 12px; }
+      .brand { font-size: 19px; }
+      .brand .mark { width: 14px; margin-left: 5px; }
+      .play { padding: 0 8px; font-size: 12px; letter-spacing: .02em; }
+      .search { width: 36px; }
+      .burger { width: 36px; }
+    }
     main { padding-block: 24px 72px; }
+    .page-back { margin-bottom: 14px; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .page-back:hover { text-decoration: underline; }
     .load-error { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--red); border-left-width: 4px; border-radius: 8px; background: var(--surface); font-size: 14px; }
     footer { background: var(--band); border-top: 1px solid var(--line); }
     .foot { padding-block: 32px 44px; font-size: 13px; color: var(--muted); }
@@ -191,6 +217,14 @@ const SOURCES = [
 export class AppComponent {
   readonly loadError = inject(LoadErrorService);
   readonly menu = MENU;
+  readonly back = inject(BackService);
+
+  /** Same-site link: let the router handle it (plain clicks only; Ctrl/middle click opens a tab as usual). */
+  goBack(event: MouseEvent, url: string): void {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    this.router.navigateByUrl(url);
+  }
   readonly sources = SOURCES;
   readonly arOpenData = AR_PAGES + 'dadosabertos.aspx';
 
@@ -205,7 +239,8 @@ export class AppComponent {
 
   private readonly router = inject(Router);
   private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');
-  private readonly searchForm = viewChild.required<ElementRef<HTMLElement>>('searchForm');
+  private readonly searchLink = viewChild.required<ElementRef<HTMLElement>>('searchLink');
+  private readonly playLink = viewChild.required<ElementRef<HTMLElement>>('play');
 
   private readonly masthead = viewChild.required<ElementRef<HTMLElement>>('masthead');
 
@@ -273,39 +308,16 @@ export class AppComponent {
     this.onNavScroll();
   }
 
-  /** Puts the split under the middle of `el`, else of the current page's menu item (or the search on /procurar). */
+  /** Puts the split under the middle of `el`, else of the current page's menu item (the search on /procurar, the Vota tu button on /vota-tu). */
   placeFlag(el?: Element | null): void {
     const target = el
       ?? this.nav().nativeElement.querySelector('a.on')
-      ?? (this.section() === 'procurar' ? this.searchForm().nativeElement : null);
+      ?? (this.section() === 'procurar' ? this.searchLink().nativeElement : null)
+      ?? (this.section() === 'vota-tu' ? this.playLink().nativeElement : null);
     if (!target) { this.split.set(null); return; }
     const r = target.getBoundingClientRect();
     if (!r.width) { this.split.set(null); return; } // phones, menu closed: the flag keeps its own 2/5
     this.split.set(Math.max(0, Math.min(innerWidth, r.left + r.width / 2)));
-  }
-
-  private searchTimer: ReturnType<typeof setTimeout> | undefined;
-
-  /** The search text in the address while on /procurar, so the header field shows it. */
-  readonly headerQuery = toSignal(
-    this.router.events.pipe(
-      filter((e): e is NavigationEnd => e instanceof NavigationEnd),
-      map(e => {
-        const url = this.router.parseUrl(e.urlAfterRedirects);
-        return url.root.children['primary']?.segments[0]?.path === 'procurar' ? url.queryParams['q'] ?? '' : '';
-      })
-    ),
-    { initialValue: '' }
-  );
-
-  /** Typing waits a moment before searching; Enter searches at once. An empty field leaves the page alone. */
-  search(value: string, delay = 250): void {
-    clearTimeout(this.searchTimer);
-    const q = value.trim();
-    const here = this.section() === 'procurar';
-    if (!q && !here) return;
-    this.searchTimer = setTimeout(() =>
-      this.router.navigate(['/procurar'], { queryParams: { q: q || null }, replaceUrl: here }), delay);
   }
 
   /** When the published data was built from the official files (one run builds every file). */

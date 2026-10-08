@@ -76,12 +76,15 @@ export interface VotesFile {
   flags?: VoteFlag[];
 }
 
-/** A published vote no longer in the file, or whose result or official line changed: values as the file gives them now. */
+/**
+ * A published vote no longer in the file, or whose result or official line changed: values as the file gives them now.
+ * final-results-differ: an initiative whose final overall votes disagree (id = IniId). Sentences: core/flags/flag-catalog.ts.
+ */
 export interface VoteFlag {
-  kind: 'vote-gone' | 'vote-changed';
+  kind: 'vote-gone' | 'vote-changed' | 'final-results-differ';
   id: string;
-  vote: string;
-  date: string | null;
+  vote?: string;
+  date?: string | null;
   /** The day of the official file version the earlier values came from. */
   wasDate: string | null;
   wasResult?: string | null;
