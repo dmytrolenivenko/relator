@@ -1,5 +1,4 @@
 import { ActivityService } from '../../core/activity.service';
-import { ProfilesChartComponent } from './profiles-chart.component';
 import { InfoComponent } from '../../core/info.component';
 import { DOCUMENT } from '@angular/common';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
@@ -26,7 +25,7 @@ type PartyMetric = 'seats' | 'proposals' | 'approved' | 'rejected' | 'for' | 'ag
 @Component({
   selector: 'vp-parties',
   standalone: true,
-  imports: [InfoComponent, RouterLink, SourceChipComponent, CheckedTagComponent, ProfilesChartComponent, PartyWeekComponent, PickComponent],
+  imports: [InfoComponent, RouterLink, SourceChipComponent, CheckedTagComponent, PartyWeekComponent, PickComponent],
   templateUrl: './parties.component.html',
   styleUrl: './parties.component.css'
 })

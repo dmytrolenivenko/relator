@@ -63,34 +63,21 @@
     </ol>
   </section>
 
-  @if (activity(); as act) {
-    <section aria-labelledby="como-votam">
-      <div class="section-head"><h2 id="como-votam" tabindex="-1">Como vota cada partido</h2></div>
-      <vp-profiles-chart [file]="act" [parties]="inParliament()" />
-    </section>
-  }
-
   <section aria-labelledby="registados">
     <div class="section-head"><h2 id="registados" tabindex="-1">Registados, fora da lista do Parlamento</h2></div>
     <p class="section-note">
       Estão inscritos na lista oficial do
       <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.
     </p>
-    <ul class="grid small">
+    <!-- Compact: one row each (logo, sigla, name, year); the row opens the party page. -->
+    <ul class="reg-list">
       @for (p of outside(); track p.code) {
         <li>
-          <a class="card" [routerLink]="['/partido', p.slug]">
-            <div class="logo">
-              @if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo: ' + p.name.value" loading="lazy"> }
-            </div>
-            <div class="body">
-              <div class="top-line">
-                <span class="code">{{ p.code }}</span>
-                <vp-src [items]="cardItems(p)" [title]="p.name.value" />
-              </div>
-              <h3>{{ p.name.value }}</h3>
-              <span class="since">registado em {{ year(p.registeredOn?.value) }}</span>
-            </div>
+          <a class="reg-row" [routerLink]="['/partido', p.slug]">
+            <span class="reg-logo">@if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo: ' + p.name.value" loading="lazy"> }</span>
+            <span class="reg-who"><span><b>{{ p.code }}</b>&ngsp;<span class="reg-name">{{ p.name.value }}</span></span>
+              <span class="reg-year">registado em {{ year(p.registeredOn?.value) }}</span></span>
+            <vp-src [items]="cardItems(p)" [title]="p.name.value" />
           </a>
         </li>
       }

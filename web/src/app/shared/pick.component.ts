@@ -25,7 +25,7 @@ export interface PickOption {
     <button type="button" class="drop-btn" [attr.aria-expanded]="open()" [attr.aria-label]="label() + ': ' + (cur?.label ?? '')" (click)="toggle()">
       @if (prefix()) { <span class="drop-k">{{ prefix() }}</span> }
       @if (cur?.color) { <i [style.background]="cur!.color"></i> }
-      {{ cur?.label }}@if (cur?.count != null) { <b>{{ cur!.count }}</b> }
+      <span class="drop-v">{{ cur?.label }}</span>@if (cur?.count != null) { <b>{{ cur!.count }}</b> }
     </button>
     @if (open()) {
       <div class="drop" role="menu" [attr.aria-label]="label()">
