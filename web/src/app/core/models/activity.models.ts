@@ -34,6 +34,8 @@ export interface InitiativeAuthors {
   committee: string | null;
   /** IniAutorDeputados[].nome, only when no group is named. */
   deputies: string[];
+  /** IniAutorDeputados[].idCadastro: every deputy who signed it, group initiatives too (absent in older files). */
+  signers?: string[];
 }
 
 export interface Initiative {
@@ -100,4 +102,6 @@ export interface ActivityFile {
   /** Competent committees named on at least one initiative. */
   themes: { id: string; name: string }[];
   initiatives: Record<string, Initiative>;
+  /** idCadastro → name of every signing deputy (IniAutorDeputados), for the "Deputado" filter (absent in older files). */
+  deputyNames?: Record<string, string>;
 }

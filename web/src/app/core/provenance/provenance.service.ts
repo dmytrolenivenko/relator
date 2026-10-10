@@ -47,7 +47,8 @@ export class ProvenanceService {
     return ids.map(id => this.sources().get(id)).filter((s): s is Source => !!s);
   });
 
-  readonly allSources = computed(() => [...this.sources().values()]);
+  /** In a fixed order (by id), whatever file loaded first. */
+  readonly allSources = computed(() => [...this.sources().values()].sort((a, b) => a.id.localeCompare(b.id)));
 
   register(sources: Source[]): void {
     const next = new Map(this.sources());

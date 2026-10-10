@@ -23,28 +23,27 @@
 
   <section id="resumo" tabindex="-1" aria-labelledby="sum-title">
     <h2 id="sum-title" class="sr-only">Resumo</h2>
-    <dl class="facts">
+    <!-- The key numbers (.strip, styles.css): the number first, its label under it, the sources next to it. -->
+    <dl class="strip facts">
       @if (p.inParliament) {
-        <!-- The whole box opens this party's list on /deputados; a party with nobody listed there has no link. -->
-        <div class="person seats" [class.linked]="p.seats.value > 0 || gap().length > 0">
-          <dt>Deputados</dt>
-          <dd>
-            <span class="n">{{ p.seats.value }}</span>
+        <div>
+          <dt class="strip-l">Deputados</dt>
+          <dd class="strip-n">{{ p.seats.value }}
             <vp-src [src]="p.seats.src" [label]="'Deputados de ' + p.code" [value]="p.seats.value" [verifyUrl]="groupsUrl" />
-            @if (gap().length) { <span class="none">+ {{ gap().length }} não {{ gap().length === 1 ? 'contado' : 'contados' }}</span> }
+            @if (gap().length) { <small>+ {{ gap().length }} não {{ gap().length === 1 ? 'contado' : 'contados' }}</small> }
           </dd>
           @if (p.seats.value > 0 || gap().length) {
-            <dd class="go"><a class="stretch" routerLink="/deputados" [fragment]="p.slug" [attr.aria-label]="p.seats.value + ' deputados de ' + p.code + ': ver a lista'">Ver a lista</a></dd>
+            <dd class="go"><a routerLink="/deputados" [fragment]="p.slug" [attr.aria-label]="p.seats.value + ' deputados de ' + p.code + ': ver a lista'">Ver a lista ›</a></dd>
           }
         </div>
 
-        <div class="person" [class.linked]="!!p.leaderId">
-          <dt>Líder parlamentar</dt>
-          <dd>
+        <div>
+          <dt class="strip-l">Líder parlamentar</dt>
+          <dd class="strip-n text">
             @if (p.leader?.value; as leader) {
-              @if (p.leaderId) { <a class="stretch" [routerLink]="['/deputado', p.leaderId]">{{ leader }}</a> } @else { {{ leader }} }
+              @if (p.leaderId) { <a [routerLink]="['/deputado', p.leaderId]">{{ leader }}</a> } @else { {{ leader }} }
             } @else {
-              <span class="none">{{ noLeader }}</span>
+              <small>{{ noLeader }}</small>
             }
             @if (p.leader) {
               <vp-src [src]="p.leader.src" [label]="'Líder parlamentar de ' + p.code" [value]="p.leader.value ?? noLeader" [verifyUrl]="bio(p.leaderId)" />
@@ -55,8 +54,8 @@
 
       @if (p.registeredOn; as r) {
         <div>
-          <dt>Registo no Tribunal Constitucional</dt>
-          <dd>{{ registerDate(r.value) }}
+          <dt class="strip-l">Registo no Tribunal Constitucional</dt>
+          <dd class="strip-n text">{{ registerDate(r.value) }}
             <vp-src [src]="r.src" [label]="'Data de inscrição de ' + p.code + ' no Tribunal Constitucional'" [value]="registerDate(r.value)" [verifyUrl]="registerUrl" /></dd>
         </div>
       }
@@ -64,10 +63,9 @@
       @if (p.inParliament && activityFile() && activity()?.laws?.genPercentage !== null) {
         @if (activity(); as a) {
           <div>
-            <dt>Projetos de lei aprovados</dt>
-            <dd><span>{{ a.laws.genApproved }} de {{ a.laws.genVoted }} <span class="pct">({{ a.laws.genPercentage }}%)</span></span>
+            <dt class="strip-l">Projetos de lei aprovados na <vp-term t="Votação na Generalidade">votação na generalidade</vp-term></dt>
+            <dd class="strip-n">{{ a.laws.genApproved }} <small>de {{ a.laws.genVoted }} ({{ a.laws.genPercentage }}%)</small>
               <vp-src [items]="lawItems(activityFile()!, p.code, a).slice(0, 2)" [title]="'Projetos de lei de ' + p.code" /></dd>
-            <dd class="sub">na <vp-term t="Votação na Generalidade">votação na generalidade</vp-term></dd>
           </div>
         }
       }
@@ -116,7 +114,7 @@
           <p class="big">{{ proposalsTotal() }}</p>
           <div class="vbar">
             @for (t of typeParts(); track t.label) {
-              <button type="button" class="seg" [style.flex-grow]="t.count" [style.background]="t.color" (click)="toggle('type:' + t.label)"
+              <button type="button" class="seg" [style.flex-grow]="t.count" [style.background]="t.color" [attr.aria-expanded]="open() === 'type:' + t.label" (click)="toggle('type:' + t.label)"
                  [title]="t.label + ': ' + t.count + '. Clica para ver a lista.'" [attr.aria-label]="t.label + ': ' + t.count + ', ver a lista'"></button>
             }
           </div>
@@ -137,7 +135,7 @@
 
         <div class="card">
           <div class="card-head">
-            <h3><vp-term t="Projeto de Lei">Projetos de lei</vp-term></h3>
+            <h3>Projetos de lei</h3>
             <vp-src [items]="lawItems(f, p.code, a)" [title]="'Projetos de lei de ' + p.code" />
           </div>
           <p class="big">{{ a.laws.total }}</p>
@@ -200,13 +198,13 @@
           <vp-src [items]="themeItems(f, p.code, a)" [title]="'Temas das iniciativas de ' + p.code" />
         </div>
         <p class="hint">Tema = <vp-term t="Comissões Parlamentares Permanentes">comissão parlamentar</vp-term> competente indicada pelo Parlamento. Clica num tema para ver as iniciativas.</p>
-        <ul class="bars">
+        <ul class="hbars bars">
           @for (t of themes(); track $index) {
             <li [class.muted]="!t.id">
-              <button type="button" class="bar-btn" [class.on]="open() === themeKey(t.id)" [attr.aria-expanded]="open() === themeKey(t.id)" (click)="toggle(themeKey(t.id))">
-                <span class="label">{{ t.name || noThemeLabel }}</span>
-                <span class="track"><span [style.width.%]="100 * t.count / themeMax()"></span></span>
-                <span class="n">{{ t.count }}</span>
+              <button type="button" class="hbar" [class.on]="open() === themeKey(t.id)" [attr.aria-expanded]="open() === themeKey(t.id)" (click)="toggle(themeKey(t.id))">
+                <span class="hbar-label">{{ t.name || noThemeLabel }}</span>
+                <span class="hbar-track"><i [style.width.%]="100 * t.count / themeMax()"></i></span>
+                <span class="hbar-n">{{ t.count }}</span>
               </button>
               @if (open() === themeKey(t.id)) {
                 <vp-initiative-list [items]="listOf(themeKey(t.id))" [initial]="a.latestCount" [moreLink]="{ partido: p.code, tema: t.id || 'none' }" [title]="(t.name || noThemeLabel) + ': ' + p.code" [src]="f.src.themes" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
@@ -239,7 +237,7 @@
                   <button type="button" [class]="'seg ' + x.key" [style.flex-grow]="row.c[x.key]"
                           [title]="x.label + ': ' + row.c[x.key] + ' (' + row.c.pct[x.key] + '%). Clica para ver a lista.'"
                           [attr.aria-label]="row.label + ', ' + x.label + ': ' + row.c[x.key] + ' votações, ver a lista'"
-                          (click)="toggle('pos:' + row.scope + ':' + x.key)"></button>
+                          [attr.aria-expanded]="open() === 'pos:' + row.scope + ':' + x.key" (click)="toggle('pos:' + row.scope + ':' + x.key)"></button>
                 }
               }
             </div>
@@ -268,7 +266,7 @@
         <h2 id="ally-title">Com quem vota</h2>
         <!-- Visual key only: every value is also written in the row. -->
         <span class="ally-key" aria-hidden="true">
-          <span><i class="key-bar"></i>Todas as votações</span>
+          <span><i class="key-bar"></i>Todas as votações, na cor de cada partido</span>
           <span><i class="key-tick"></i>Só iniciativas do Governo</span>
         </span>
       </div>
@@ -283,12 +281,13 @@
           <span role="columnheader">Todas</span>
           <span role="columnheader">Iniciativas do Governo</span>
           <span role="columnheader">Restantes</span>
+          <span role="columnheader">Fonte</span>
         </div>
         @for (al of a.allies; track al.party) {
           <div class="ally" role="row">
             <span role="cell" class="who">
-              @if (slugOf(al.party); as s) { <a class="party" [routerLink]="['/partido', s]">{{ al.party }}</a> }
-              @else { <span class="party">{{ al.party }}</span> }
+              @if (slugOf(al.party); as s) { <a class="ptag party" [routerLink]="['/partido', s]"><i [style.background]="color(al.party)"></i>{{ al.party }}</a> }
+              @else { <span class="ptag party"><i [style.background]="color(al.party)"></i>{{ al.party }}</span> }
               @if (rankTag(al.party); as t) { <span class="tag on-phone" aria-hidden="true">{{ t.label }}</span> }
             </span>
             @if (al.all.compared) {
@@ -306,7 +305,7 @@
             }
             <span role="cell" class="split"><span aria-hidden="true">Iniciativas do Governo: </span>{{ al.gov.percentage === null ? '—' : al.gov.percentage + '%' }} <small>de {{ al.gov.compared }}</small></span>
             <span role="cell" class="split"><span aria-hidden="true">Restantes: </span>{{ al.other.percentage === null ? '—' : al.other.percentage + '%' }} <small>de {{ al.other.compared }}</small></span>
-            <span class="src"><vp-src [items]="allyItems(f, p.code, al)" [title]="p.code + ' e ' + al.party" /></span>
+            <span role="cell" class="src"><vp-src [items]="allyItems(f, p.code, al)" [title]="p.code + ' e ' + al.party" /></span>
           </div>
           @if (open() === 'ally:' + al.party) {
             @if (allyVotes(); as x) {
@@ -314,29 +313,27 @@
               @if (x.diff.length + x.same.length !== al.all.compared) {
                 <p class="hint ally-votes" role="row" [id]="'ally-' + al.party"><span role="cell">A lista destas votações não está disponível.</span></p>
               } @else {
-              <div class="ally-votes" role="row" [id]="'ally-' + al.party">
+              <div class="ally-votes panel" role="row" [id]="'ally-' + al.party">
                 <div role="cell">
-                  <div class="pos-btns tabs">
-                    <button type="button" class="row-btn chip-btn" [class.on]="allyTab() === 'diff'" [attr.aria-pressed]="allyTab() === 'diff'" (click)="setAllyTab('diff')">
-                      Votaram diferente <b>({{ x.diff.length }})</b>
-                    </button>
-                    <button type="button" class="row-btn chip-btn" [class.on]="allyTab() === 'same'" [attr.aria-pressed]="allyTab() === 'same'" (click)="setAllyTab('same')">
-                      Mesmo sentido <b>({{ x.same.length }})</b>
-                    </button>
+                  <div class="pair-head">
+                    <div class="view-tabs" role="group" [attr.aria-label]="p.code + ' e ' + x.other">
+                      <button type="button" [class.on]="allyTab() === 'diff'" [attr.aria-pressed]="allyTab() === 'diff'" (click)="setAllyTab('diff')">Votaram diferente <b>{{ x.diff.length }}</b></button>
+                      <button type="button" [class.on]="allyTab() === 'same'" [attr.aria-pressed]="allyTab() === 'same'" (click)="setAllyTab('same')">Mesmo sentido <b>{{ x.same.length }}</b></button>
+                    </div>
                     <vp-src [items]="allyVoteItems(f, p.code, x)" [title]="p.code + ' e ' + x.other" />
                   </div>
                   @let list = allyTab() === 'diff' ? x.diff : x.same;
                   <p class="hint">{{ list.length }} {{ list.length === 1 ? 'votação' : 'votações' }}
                     {{ allyTab() === 'diff' ? 'em que ' + p.code + ' e ' + x.other + ' votaram em sentido diferente' : 'em que ' + p.code + ' e ' + x.other + ' votaram no mesmo sentido' }}, as mais recentes primeiro.</p>
-                  <ol class="pair-list">
+                  <ol class="items">
                     @for (v of allyShown(); track v.id) {
                       <li>
+                        <div class="item-meta"><b>{{ v.type.value }} {{ v.number }}</b><span>{{ date(v.dates.generalidade) }}</span>
+                          <vp-src [items]="voteItems(v)" [title]="v.type.value + ' ' + v.number" /></div>
                         <a class="item-title" [routerLink]="['/votacao', v.id]">{{ v.title.value }}</a>
-                        <small>{{ date(v.dates.generalidade) }} · {{ v.type.value }} {{ v.number }}
-                          <vp-src [items]="voteItems(v)" [title]="v.type.value + ' ' + v.number" /></small>
                         <span class="pair-pos">
                           @for (c of [p.code, x.other]; track c) {
-                            <span [class.me]="c === p.code"><i [class]="'pos ' + v.vote.positions![c]"></i>{{ c }}: {{ positionLabel[v.vote.positions![c]!] }}</span>
+                            <span><span class="ptag" [class.me]="c === p.code"><i [style.background]="color(c)"></i>{{ c }}</span><i [class]="'pos ' + v.vote.positions![c]"></i>{{ positionLabel[v.vote.positions![c]!] }}</span>
                           }
                         </span>
                       </li>
@@ -352,13 +349,13 @@
           }
         }
       </div>
-      <p class="hint">Ausente, em mais de uma coluna ou fora da linha oficial não conta. Iniciativas do Governo = iniciativas com autor "Governo" no ficheiro oficial. Com a mesma percentagem, a ordem é a do ficheiro oficial.</p>
+      <p class="hint">{{ colorRule }} Ausente, em mais de uma coluna ou fora da linha oficial não conta. Iniciativas do Governo = iniciativas com autor "Governo" no ficheiro oficial. Com a mesma percentagem, a ordem é a do ficheiro oficial.</p>
     </section>
 
     <!-- One agreement bar: "Todas" as the fill, Government initiatives as the ink tick on the same track. -->
     <ng-template #bar let-al>
       <span class="atrack">
-        <span class="fill" [class.top]="al.all.percentage === topAllyPct()" [style.width.%]="al.all.percentage || 0"></span>
+        <span class="fill" [style.background]="color(al.party)" [style.width.%]="al.all.percentage || 0"></span>
         @if (al.gov.percentage !== null) {
           <span class="tick" [style.left]="tickLeft(al.gov.percentage)" [title]="'Só iniciativas do Governo: ' + al.gov.percentage + '%'"></span>
         }
@@ -374,7 +371,7 @@
 
 } @else if (loaded()) {
   <h1>Partido não encontrado</h1>
-  <p class="note"><a routerLink="/partidos">Ver todos</a></p>
+  <p class="note">Não há nenhum partido com este endereço. <a routerLink="/partidos">Ver todos os partidos</a></p>
 } @else {
   <p class="note" data-loading>A carregar…</p>
 }

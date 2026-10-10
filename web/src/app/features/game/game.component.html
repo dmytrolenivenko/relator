@@ -11,18 +11,20 @@
           Quem propôs e o resultado só aparecem depois de responderes.
         </p>
         <vp-checked [files]="checkedFiles()" />
-        <ol class="steps" aria-label="Como funciona">
-          <li><span class="num">1</span>Escolhe os temas</li>
-          <li><span class="num">2</span>Escolhe o período</li>
-          <li><span class="num">3</span>Vota em cada proposta</li>
-          <li><span class="num">4</span>Vê quem votou como tu</li>
-        </ol>
+        <!-- Quick start: the default choices, one click. Personalizar (below) holds the rest. -->
+        <div class="quick">
+          <button type="button" class="vote" [disabled]="!defaultCount()" (click)="quickStart()">Começar já</button>
+          <span class="hint">{{ defaultCount() }} {{ defaultCount() === 1 ? 'pergunta' : 'perguntas' }}, todos os temas, toda a legislatura</span>
+        </div>
       </section>
 
       @if (badLink()) {
         <p class="bad-link" role="status">A ligação não deu um resultado válido com os dados atuais.</p>
       }
 
+      <details class="custom" [open]="customOpen()" (toggle)="customOpen.set($any($event.target).open)">
+      <summary>Personalizar: temas, período e número de perguntas</summary>
+      <div class="custom-body">
       <section class="panel" aria-labelledby="g-themes">
         <h2 id="g-themes"><span class="num">1</span>Escolhe os temas</h2>
         <p class="hint">O tema é a <vp-term t="Comissões Parlamentares Permanentes">comissão parlamentar</vp-term> competente indicada pelo Parlamento.
@@ -82,19 +84,26 @@
             <vp-src [items]="poolItems()" title="Votações para o Vota tu" />
           </p>
         }
-        <button type="button" class="vote" [disabled]="!pool().length" (click)="start()">Começar a votar</button>
+        <button type="button" class="vote" [disabled]="!pool().length" (click)="start()">Começar com estas escolhas</button>
       </div>
+      </div>
+      </details>
     }
 
     @case ('play') {
       @if (current(); as v) {
-        <div class="play-bar">
+        <div #card class="play-bar">
           <div class="progress">
             <span><span class="tag">Vota tu</span> Pergunta <b>{{ index() + 1 }}</b> de {{ questions().length }}</span>
             @if (answers().length) { <button type="button" class="link" (click)="finish()">Terminar e ver o resultado</button> }
           </div>
-          <div class="bar" aria-hidden="true"><span [style.width.%]="100 * (index() + (currentAnswer() ? 1 : 0)) / questions().length"></span></div>
+          <div class="bar" role="progressbar" aria-label="Perguntas respondidas" aria-valuemin="0" [attr.aria-valuemax]="questions().length"
+               [attr.aria-valuenow]="index() + (currentAnswer() ? 1 : 0)"><span [style.width.%]="100 * (index() + (currentAnswer() ? 1 : 0)) / questions().length"></span></div>
         </div>
+        <!-- Read out once the answer is in: the reveal itself is new content a screen reader would not announce. -->
+        <p class="sr-only" aria-live="polite">
+          @if (currentAnswer(); as a) { A tua resposta: {{ answerLabel[a] }}. Proposto por {{ authors(v) }}. Resultado: {{ v.result.value ?? 'a fonte não indica' }}. }
+        </p>
 
         <article class="question">
           <div class="meta">
@@ -109,7 +118,7 @@
               <vp-src class="chip" [items]="questionItems(v)" title="Pergunta" />
             }
           </div>
-          <h2>{{ v.title.value }}</h2>
+          <h2 #heading tabindex="-1">{{ v.title.value }}</h2>
           <p class="hint">Título oficial, sem alterações.
             @if (v.links.text && !currentAnswer()) {
               <a [href]="v.links.text" target="_blank" rel="noopener">Ler o texto oficial (PDF) ↗</a>
@@ -120,7 +129,13 @@
 
           @if (currentAnswer(); as a) {
             <div class="reveal">
-              <p class="you">A tua resposta: <strong>{{ answerLabel[a] }}</strong></p>
+              <!-- "Seguinte" right under the answer, above the details: no scrolling between questions. -->
+              <div class="you-row">
+                <p class="you">A tua resposta: <strong>{{ answerLabel[a] }}</strong></p>
+                <button #nextBtn type="button" class="next" (click)="next()">
+                  {{ index() + 1 < questions().length ? 'Seguinte' : 'Ver o resultado' }}
+                </button>
+              </div>
               <dl>
                 <dt>Proposto por</dt><dd>{{ authors(v) }}</dd>
                 <dt>Iniciativa</dt><dd>{{ v.type.value }} {{ v.number }}</dd>
@@ -142,17 +157,15 @@
                 @if (v.links.text) { <a [href]="v.links.text" target="_blank" rel="noopener">Texto integral ↗</a> }
                 @if (v.links.notaTecnica) { <a [href]="v.links.notaTecnica" target="_blank" rel="noopener">Nota técnica ↗</a> }
               </div>
-              <button type="button" class="next" (click)="next()">
-                {{ index() + 1 < questions().length ? 'Seguinte' : 'Ver o resultado' }}
-              </button>
             </div>
           } @else {
-            <div class="answers">
-              <button type="button" class="a F" (click)="answer('F')">Concordo</button>
-              <button type="button" class="a A" (click)="answer('A')">Abstenho-me</button>
-              <button type="button" class="a C" (click)="answer('C')">Discordo</button>
-              <button type="button" class="skip" (click)="answer('skip')">Saltar</button>
+            <div class="answers" role="group" aria-label="A tua resposta">
+              <button type="button" class="a F" aria-keyshortcuts="1" (click)="answer('F')">Concordo</button>
+              <button type="button" class="a A" aria-keyshortcuts="2" (click)="answer('A')">Abstenho-me</button>
+              <button type="button" class="a C" aria-keyshortcuts="3" (click)="answer('C')">Discordo</button>
+              <button type="button" class="skip" aria-keyshortcuts="S" (click)="answer('skip')">Saltar</button>
             </div>
+            <p class="keys hint">Teclado: <kbd>1</kbd> Concordo · <kbd>2</kbd> Abstenho-me · <kbd>3</kbd> Discordo · <kbd>S</kbd> Saltar · <kbd>Enter</kbd> Seguinte</p>
           }
         </article>
       }
@@ -259,7 +272,7 @@
           @for (p of played(); track p.vote.id) {
             <li class="row-q">
               <div class="meta">
-                <span class="num">{{ p.vote.type.value }} {{ p.vote.number }}</span>
+                <span class="kind">{{ p.vote.type.value }} {{ p.vote.number }}</span>
                 <span>{{ date(p.vote.dates.generalidade) }}</span>
                 <span class="res" [class.ok]="p.vote.result.value === 'Aprovado'" [class.no]="p.vote.result.value === 'Rejeitado'">{{ p.vote.result.value ?? '—' }}</span>
                 <vp-src class="chip" [items]="items(p.vote)" [title]="p.vote.type.value + ' ' + p.vote.number" />

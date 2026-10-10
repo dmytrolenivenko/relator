@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { Fact, SourceRef } from '../../core/models/party.models';
 import { ApprovedInitiative } from '../../core/models/summary.models';
 import { PartiesService } from '../../core/parties.service';
@@ -25,7 +26,7 @@ interface NumberTile { label: string; fact: Fact<number>; verifyUrl?: string; }
 @Component({
   selector: 'vp-home',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, CheckedTagComponent, HemicycleComponent, LatestVotesComponent, DistrictDeputiesComponent, HomeThemesComponent],
+  imports: [RouterLink, CopyLinkComponent, SourceChipComponent, CheckedTagComponent, HemicycleComponent, LatestVotesComponent, DistrictDeputiesComponent, HomeThemesComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

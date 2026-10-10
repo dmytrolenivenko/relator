@@ -1,10 +1,10 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { take } from 'rxjs';
+import { ActivatedRoute, Router, RouterLink, Scroll } from '@angular/router';
+import { filter, take } from 'rxjs';
 import { TermComponent } from '../../core/glossary/term.component';
 import { Vote } from '../../core/models/vote.models';
 import { sourceKey } from '../../core/provenance/provenance.service';
@@ -12,8 +12,11 @@ import { CheckedTagComponent } from '../../core/provenance/checked-tag.component
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/text';
 import { VotesService } from '../../core/votes.service';
+import { ActivityService } from '../../core/activity.service';
 import { VoteCardComponent } from './vote-card.component';
+import { WeekComponent, WeekPick } from './week.component';
 import { NO_THEME } from './vote-receipts';
+import { SwitchComponent } from '../../shared/switch.component';
 
 type KindFilter = 'lei' | 'recomendacao' | 'todas';
 
@@ -26,20 +29,24 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [InfoComponent, RouterLink, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent],
+  imports: [InfoComponent, RouterLink, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
 export class VotesComponent {
   private readonly votes = inject(VotesService);
   readonly file = toSignal(this.votes.file$);
-  readonly checkedFiles = computed(() => [this.file()]);
+  /** For "Deputado": who signed each vote's initiative (activity.json, the same file as /iniciativas). */
+  private readonly activity = toSignal(inject(ActivityService).file$);
+  readonly checkedFiles = computed(() => this.deputy() !== 'all' ? [this.file(), this.activity()] : [this.file()]);
 
   readonly kind = signal<KindFilter>('lei');
   readonly theme = signal<string>('all');     // theme id, 'none' or 'all'
   readonly month = signal<string>('all');     // 'YYYY-MM' or 'all'
   readonly result = signal<string>('all');
   readonly author = signal<string>('all');
+  /** A deputy who signed the initiative (IniAutorDeputados id), as the /iniciativas "Deputado" filter. */
+  readonly deputy = signal<string>('all');
   /** "How did party X vote": a group code and its position (F, A, C or 'other' = no single position). */
   readonly party = signal<string>('all');
   readonly position = signal<string>('all');
@@ -49,6 +56,9 @@ export class VotesComponent {
   readonly hideUnanimous = signal(false);
   readonly newestFirst = signal(true);
   readonly query = signal('');
+  /** A date range (?desde=&ate=, from "Esta semana no Parlamento"): no control of its own, cleared by Limpar filtros. */
+  readonly from = signal('');
+  readonly to = signal('');
   readonly limit = signal(PAGE);
   /** Phones: the filter panel starts folded. */
   readonly filtersOpen = signal(false);
@@ -56,7 +66,31 @@ export class VotesComponent {
   /** How many filters differ from the defaults (shown on the phone's Filtros button). */
   readonly activeFilters = computed(() =>
     [this.kind() !== 'lei', this.theme() !== 'all', this.month() !== 'all', this.result() !== 'all',
-      this.author() !== 'all', this.party() !== 'all', this.hideUnanimous(), !!this.query().trim()].filter(Boolean).length);
+      this.author() !== 'all', this.deputy() !== 'all', this.party() !== 'all', this.hideUnanimous(), !!this.query().trim(), !!(this.from() || this.to())].filter(Boolean).length);
+
+  /** The phone's "Filtros (N)": only what is inside the panel (the type tabs sit above it). */
+  readonly panelFilters = computed(() => this.activeFilters() - (this.kind() !== 'lei' ? 1 : 0));
+
+  /** "Votou", "Comparar com" and "Sentido" depend on "Partido" (and "Sentido" on "Comparar com"): a stale value never stays. */
+  private readonly dependents = effect(() => {
+    const p = this.party(), o = this.other();
+    untracked(() => {
+      if (p === 'all') { this.position.set('all'); this.other.set('all'); this.sense.set('all'); }
+      else if (o === p || o === 'all') { if (o === p) this.other.set('all'); this.sense.set('all'); }
+    });
+  }, { allowSignalWrites: true });
+
+  /** A month or an author that the chosen type does not have is dropped (the select would go blank and show nothing). */
+  private readonly offered = effect(() => {
+    const months = this.months(), authors = this.authors(), deputies = this.deputies(), signersIn = !!this.activity();
+    if (!this.file()) return;
+    untracked(() => {
+      if (this.month() !== 'all' && !months.includes(this.month())) this.month.set('all');
+      if (this.author() !== 'all' && !authors.includes(this.author())) this.author.set('all');
+      // Only once the signers are in: a deputy with no vote of this type (or a file without signers) is dropped.
+      if (signersIn && this.deputy() !== 'all' && !deputies.some(d => d.id === this.deputy())) this.deputy.set('all');
+    });
+  }, { allowSignalWrites: true });
 
   private readonly byKind = computed(() =>
     (this.file()?.votes ?? []).filter(v => this.kind() === 'todas' || v.kind === this.kind()));
@@ -66,6 +100,22 @@ export class VotesComponent {
 
   readonly authors = computed(() =>
     [...new Set(this.byKind().flatMap(v => v.authors.kind === 'deputados' ? [] : v.authors.names))].sort((a, b) => a.localeCompare(b, 'pt')));
+  /** "Autor" split as on /iniciativas: the parliamentary groups (official order), then the other authors. */
+  readonly authorGroups = computed(() => (this.file()?.parties ?? []).filter(p => this.authors().includes(p)));
+  readonly otherAuthors = computed(() => this.authors().filter(a => !this.file()?.parties.includes(a)));
+
+  private signersOf(v: Vote): string[] {
+    return this.activity()?.initiatives[v.iniId]?.authors.signers ?? [];
+  }
+  /** "Deputado": every deputy who signed an initiative voted here (this type), A to Z, with how many votes. Empty = hidden. */
+  readonly deputies = computed(() => {
+    const names = this.activity()?.deputyNames;
+    if (!names) return [];
+    const n = new Map<string, number>();
+    for (const v of this.byKind()) for (const id of this.signersOf(v)) n.set(id, (n.get(id) ?? 0) + 1);
+    return [...n].filter(([id]) => names[id]).map(([id, count]) => ({ id, name: names[id], count }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'pt'));
+  });
 
   /** Votes per theme id ('none' = no theme) for the chosen type: themes with none are not offered. */
   readonly themeCounts = computed(() => {
@@ -82,8 +132,10 @@ export class VotesComponent {
     const rows = this.byKind().filter(v =>
       (this.theme() === 'all' || (this.theme() === 'none' ? !v.theme.id : v.theme.id === this.theme())) &&
       (this.month() === 'all' || (v.dates.generalidade ?? '').startsWith(this.month())) &&
+      (!this.from() || (v.dates.generalidade ?? '') >= this.from()) && (!this.to() || (v.dates.generalidade ?? '') <= this.to()) &&
       (this.result() === 'all' || (this.result() === FINAL_APPROVED ? v.finalResult?.value === 'Aprovado' : v.result.value === this.result())) &&
       (this.author() === 'all' || v.authors.names.includes(this.author())) &&
+      (this.deputy() === 'all' || this.signersOf(v).includes(this.deputy())) &&
       this.matchesPosition(v) && this.matchesPair(v) &&
       (!this.hideUnanimous() || !v.unanimous) &&
       (!q || fold(v.title.value).includes(q) || fold(v.number).includes(q)));
@@ -148,44 +200,100 @@ export class VotesComponent {
     ];
   });
 
+  /** "de 19-09-2026 a 25-09-2026", for the count line. */
+  readonly range = computed(() => {
+    const pt = (iso: string) => iso.split('-').reverse().join('-');
+    return this.from() && this.to() ? (this.from() === this.to() ? `a ${pt(this.from())}` : `de ${pt(this.from())} a ${pt(this.to())}`) : this.from() ? `desde ${pt(this.from())}` : this.to() ? `até ${pt(this.to())}` : '';
+  });
+
   readonly noTheme = NO_THEME;
   readonly finalApproved = FINAL_APPROVED;
 
+  /** The type tabs, with how many votes each holds. */
+  readonly kindOptions = [
+    { key: 'lei', label: 'Projetos e propostas de lei' },
+    { key: 'recomendacao', label: 'Projetos de resolução' },
+    { key: 'todas', label: 'Todas' }
+  ];
+
   /**
-   * ?tema=<id> (the home page's theme chips): opens with that theme and type "Todas", the count the chip shows.
-   * Read once on load; an id that is not an option of the filter (a theme id or 'none') is ignored.
+   * Filters ↔ URL, as /iniciativas: ?tipo=…&tema=…&mes=…&resultado=…&autor=…&partido=…&posicao=…&com=…&sentido=…
+   * &unanimes=nao&ordem=antigas&q=…&desde=…&ate=…, so Back, a reload or a copied link shows the same list.
+   * Links from other pages (a theme, a party's "Como vota", "Com quem vota", "Esta semana", Procurar) carry no
+   * tipo: they open every type. A value that is not an option of its filter is ignored.
    */
   constructor() {
-    const params = inject(ActivatedRoute).snapshot.queryParamMap;
-    // ?q=<text> (from Procurar): the same title search, over every type.
-    if (params.get('resultado') === FINAL_APPROVED) this.result.set(FINAL_APPROVED);
-    // ?partido=CH&posicao=F[&autor=Governo] (from a party page's "Como vota"): every type, only that position.
-    const partido = params.get('partido'), posicao = params.get('posicao'), autor = params.get('autor');
-    // ?partido=CH&com=JPP&sentido=mesmo|diferente (from "Com quem vota").
-    const com = params.get('com'), sentido = params.get('sentido');
-    if (partido || autor) {
-      this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(f => {
-        if (partido && f.parties.includes(partido) && this.positionOptions.some(o => o.key === posicao)) {
-          this.kind.set('todas'); this.party.set(partido); this.position.set(posicao!);
-        }
-        if (partido && com && partido !== com && f.parties.includes(partido) && f.parties.includes(com) && (sentido === 'mesmo' || sentido === 'diferente')) {
-          this.kind.set('todas'); this.party.set(partido); this.other.set(com); this.sense.set(sentido);
-        }
-        if (autor && f.votes.some(v => v.authors.names.includes(autor))) { this.kind.set('todas'); this.author.set(autor); }
-      });
-    }
-    const q = params.get('q');
-    if (q) {
-      this.kind.set('todas');
-      this.query.set(q);
-    }
-    const tema = params.get('tema');
-    if (!tema) return;
+    const route = inject(ActivatedRoute);
     this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(f => {
-      if (tema !== 'none' && !f.themes.some(t => t.id === tema)) return;
-      this.kind.set('todas');
-      this.theme.set(tema);
+      const p = route.snapshot.queryParamMap, get = (k: string) => p.get(k);
+      // A real date only (2026-13-45 is ignored).
+      const day = (x: string | null): x is string => !!x && /^\d{4}-\d{2}-\d{2}$/.test(x) && !isNaN(Date.parse(x)) && new Date(x).toISOString().slice(0, 10) === x;
+      let wide = false;
+      const res = get('resultado');
+      if (res === FINAL_APPROVED || res === 'Aprovado' || res === 'Rejeitado') this.result.set(res);
+      const partido = get('partido'), posicao = get('posicao'), com = get('com'), sentido = get('sentido'), autor = get('autor');
+      if (partido && f.parties.includes(partido)) {
+        this.party.set(partido); wide = true;
+        if (this.positionOptions.some(o => o.key === posicao)) this.position.set(posicao!);
+        if (com && com !== partido && f.parties.includes(com)) {
+          this.other.set(com);
+          if (sentido === 'mesmo' || sentido === 'diferente') this.sense.set(sentido);
+        }
+      }
+      if (autor && f.votes.some(v => v.authors.names.includes(autor))) { this.author.set(autor); wide = true; }
+      const deputado = get('deputado');
+      if (deputado && /^\d+$/.test(deputado)) { this.deputy.set(deputado); wide = true; }
+      const desde = get('desde'), ate = get('ate');
+      if (day(desde)) { this.from.set(desde); wide = true; }
+      if (day(ate)) { this.to.set(ate); wide = true; }
+      const q = get('q');
+      if (q) { this.query.set(q); wide = true; }
+      const tema = get('tema');
+      if (tema && (tema === 'none' || f.themes.some(t => t.id === tema))) { this.theme.set(tema); wide = true; }
+      const mes = get('mes');
+      if (mes && /^\d{4}-\d{2}$/.test(mes)) this.month.set(mes);
+      if (get('unanimes') === 'nao') this.hideUnanimous.set(true);
+      if (get('ordem') === 'antigas') this.newestFirst.set(false);
+      const tipo = get('tipo');
+      this.kind.set(tipo === 'lei' || tipo === 'recomendacao' || tipo === 'todas' ? tipo : wide ? 'todas' : 'lei');
+      this.ready.set(true);
     });
+  }
+
+  private readonly router = inject(Router);
+  private readonly ready = signal(false);
+  private readonly writeUrl = effect(() => {
+    if (!this.ready()) return;
+    const v = (s: string) => (s === 'all' ? null : s);
+    const rest = {
+      tema: v(this.theme()), mes: v(this.month()), resultado: v(this.result()), autor: v(this.author()), deputado: v(this.deputy()),
+      partido: v(this.party()), posicao: v(this.position()), com: v(this.other()), sentido: v(this.sense()),
+      unanimes: this.hideUnanimous() ? 'nao' : null, ordem: this.newestFirst() ? null : 'antigas',
+      q: this.query().trim() || null, desde: this.from() || null, ate: this.to() || null
+    };
+    // The type is written whenever anything else is, so a list read back never falls to the "every type" default by mistake.
+    const queryParams = { tipo: this.kind() !== 'lei' || Object.values(rest).some(x => x !== null) ? this.kind() : null, ...rest };
+    // Outside the effect: navigating closes the receipt panel, a signal write effects may not do.
+    queueMicrotask(() => this.router.navigate([], { queryParams, queryParamsHandling: 'merge', replaceUrl: true }));
+  });
+
+  /** A click on the weekly bars: the list below shows that week, with the bar's type, result and theme, then scrolls to it. */
+  pickWeek(p: WeekPick): void {
+    this.reset();
+    this.kind.set(p.kind ?? 'todas');
+    this.from.set(p.from);
+    this.to.set(p.to);
+    if (p.result !== 'all') this.result.set(p.result);
+    if (p.theme) this.theme.set(p.theme);
+    const go = () => {
+      const list = document.getElementById('lista');
+      list?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      list?.focus({ preventScroll: true });
+    };
+    // The filters go into the URL, and the router scrolls to the top after that navigation: scroll again after it.
+    const sub = this.router.events.pipe(filter((e): e is Scroll => e instanceof Scroll), take(1)).subscribe(() => setTimeout(go));
+    setTimeout(() => sub.unsubscribe(), 2000);
+    setTimeout(go);
   }
 
   set<T>(sig: { set(v: T): void }, value: T): void {
@@ -195,7 +303,8 @@ export class VotesComponent {
 
   reset(): void {
     this.kind.set('lei'); this.theme.set('all'); this.month.set('all'); this.result.set('all');
-    this.author.set('all'); this.party.set('all'); this.position.set('all'); this.other.set('all'); this.sense.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');
+    this.author.set('all'); this.deputy.set('all'); this.party.set('all'); this.position.set('all'); this.other.set('all'); this.sense.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');
+    this.from.set(''); this.to.set('');
     this.limit.set(PAGE);
   }
 

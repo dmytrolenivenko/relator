@@ -1,7 +1,7 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { pageTitle } from '../../core/page-title';
+import { noIndex, pageTitle } from '../../core/page-title';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { VotesService } from '../../core/votes.service';
 import { VoteCardComponent } from '../votes/vote-card.component';
@@ -22,15 +22,13 @@ import { FlagTextComponent } from '../../core/flags/flag-text.component';
         @if (changedNote(); as s) {
           <p class="flag-note"><vp-flag-text [segments]="s" [href]="v.links.official" /></p>
         }
-        <div class="bar">
-          <vp-checked [files]="[f]" />
-          <button type="button" class="copy" (click)="copy()">{{ copied() ? 'Ligação copiada' : 'Copiar ligação' }}</button>
-        </div>
+        <vp-checked [files]="[f]" />
         @if (v.alsoRecordedAs.length) {
           <p class="same">A mesma votação está registada também em
             @for (o of v.alsoRecordedAs; track o.id; let last = $last) {
-              <a [routerLink]="['/votacao', o.id]">{{ o.type }} {{ o.number }}</a>{{ last ? '' : ', ' }}
-            }.
+              <a [routerLink]="['/votacao', o.id]">{{ o.type }} {{ o.number }}</a>{{ last ? '.' : ', ' }}
+            }
+            (mesma data, reunião, descrição, nota da fase, linha e resultado).@if (!v.unanimous) { Conta uma vez no Vota tu e nas percentagens de «Como vota» e «Com quem vota».}
           </p>
         }
       } @else {
@@ -42,12 +40,9 @@ import { FlagTextComponent } from '../../core/flags/flag-text.component';
     }
   `,
   styles: `
-    :host { display: grid; gap: 16px; max-width: 860px; }
+    :host { display: grid; gap: 16px; }
     .back { font-size: 14px; justify-self: start; }
     h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); }
-    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .copy { min-height: 40px; font: 600 14px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 0 14px; cursor: pointer; }
-    .copy:hover { border-color: var(--green); }
     .same { margin: 0; font-size: 14px; color: var(--muted); }
     /* A changed vote: soft, one paragraph of context. */
     .flag-note { margin: 0; padding: 8px 12px; border-left: 3px solid var(--line-strong); font-size: 14px; color: var(--muted); }
@@ -66,7 +61,6 @@ export class VoteComponent {
     const c = this.changed();
     return c ? flagSegments(FLAGS['vote-changed'].page, flagVars({ ...c })) : null;
   });
-  readonly copied = signal(false);
 
   private readonly title = pageTitle(
     () => this.file() ? (this.vote() ? `${this.vote()!.type.value} ${this.vote()!.number}` : 'Votação não encontrada') : null,
@@ -75,11 +69,6 @@ export class VoteComponent {
       return v ? `${v.result.value ?? 'Votação'} na generalidade a ${ptDate(v.dates.generalidade)}: ${v.title.value}` : null;
     }
   );
+  private readonly notFound = noIndex(() => !!this.file() && !this.vote());
 
-  copy(): void {
-    navigator.clipboard?.writeText(location.href).then(() => {
-      this.copied.set(true);
-      setTimeout(() => this.copied.set(false), 2500);
-    }, () => {});
-  }
 }

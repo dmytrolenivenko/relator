@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map, shareReplay, tap } from 'rxjs';
-import { DeputyActivity, SharedActivity } from './models/deputy-activity.models';
+import { DeputyActivity, DeputyCounts, SharedActivity } from './models/deputy-activity.models';
 import { LoadErrorService } from './load-error.service';
 import { ProvenanceService } from './provenance/provenance.service';
 
@@ -17,6 +17,13 @@ export class DeputyActivityService {
   private readonly loadError = inject(LoadErrorService);
 
   readonly shared$: Observable<SharedActivity> = this.http.get<SharedActivity>('data/deputados/shared.json').pipe(
+    tap(file => this.provenance.register(file.sources)),
+    this.loadError.catch(),
+    shareReplay({ bufferSize: 1, refCount: false })
+  );
+
+  /** One count per deputy and list (deputados/counts.json): the /deputados ranking, without loading every page. */
+  readonly counts$: Observable<DeputyCounts> = this.http.get<DeputyCounts>('data/deputados/counts.json').pipe(
     tap(file => this.provenance.register(file.sources)),
     this.loadError.catch(),
     shareReplay({ bufferSize: 1, refCount: false })

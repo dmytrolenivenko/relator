@@ -11,7 +11,8 @@ registerLocaleData(localePtPT, 'pt');
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'top' })),
+    // Not 'top': that also jumps up on every filter written to the URL. AppComponent scrolls up when the page changes.
+    provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'disabled' })),
     provideHttpClient(),
     { provide: LOCALE_ID, useValue: 'pt' }
   ]

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { noIndex } from '../../core/page-title';
 
 /** Unknown address: say so, instead of silently showing the home page. */
 @Component({
@@ -14,9 +15,11 @@ import { RouterLink } from '@angular/router';
   `,
   styles: `
     .intro { display: grid; gap: 12px; padding: 24px; background: var(--band); border-radius: var(--radius); }
-    .title { margin: 0; font-size: clamp(28px, 5vw, 40px); font-weight: 600; letter-spacing: -.02em; }
+    .title { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; }
     p { margin: 0; font-size: 17px; }
     a { font-weight: 600; }
   `
 })
-export class NotFoundComponent {}
+export class NotFoundComponent {
+  private readonly notFound = noIndex();
+}

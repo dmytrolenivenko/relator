@@ -103,7 +103,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
-      # Counts published with a flag (tools/deputies-activity.mjs → .data-flags.md): one open issue while
+      # Data published with a flag (gathered by tools/run.mjs into .data-flags.md): one open issue while
       # there are any (GitHub emails the owner), updated only when the list changes, closed when it is empty.
       - name: Report flagged data
         if: ${{ !inputs.skip_data }}

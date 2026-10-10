@@ -22,7 +22,6 @@ interface Day { date: string; folders: Folder[]; bytes: number }
   imports: [DatePipe, DecimalPipe],
   template: `
     <section class="intro">
-      <h1 class="title">Histórico</h1>
       <p>Todas as versões dos ficheiros oficiais que o Relator.pt usou, guardadas num arquivo onde nada pode ser alterado ou apagado.
          Cada versão fica no dia em que entrou no arquivo. Um ficheiro que não mudou não é guardado outra vez.</p>
       @if (archive.generatedAt(); as t) { <p class="muted">Lista atualizada a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}.</p> }
@@ -38,14 +37,14 @@ interface Day { date: string; folders: Folder[]; bytes: number }
         <select id="hist-day" [value]="day()?.date" (change)="picked.set($any($event.target).value)">
           @for (d of days(); track d.date) { <option [value]="d.date">{{ d.date | date:'d MMMM y':'UTC':'pt' }}</option> }
         </select>
-        @if (day(); as d) { <span class="muted">{{ count(d) }} ficheiros · {{ d.bytes / 1048576 | number:'1.0-1':'pt' }} MB</span> }
+        @if (day(); as d) { <span class="muted">{{ count(d) }} {{ count(d) === 1 ? 'ficheiro' : 'ficheiros' }} · {{ d.bytes / 1048576 | number:'1.0-1':'pt' }} MB</span> }
       </div>
       @if (day(); as d) {
         <ul class="folders">
           @for (f of d.folders; track f.id) {
             <li>
               <details>
-                <summary><span class="label">{{ f.label }}</span> <span class="muted">· {{ f.files.length }} {{ f.files.length === 1 ? 'ficheiro' : 'ficheiros' }}</span></summary>
+                <summary><span class="label">{{ f.label }}</span><span class="muted">&nbsp;· {{ f.files.length }} {{ f.files.length === 1 ? 'ficheiro' : 'ficheiros' }}</span></summary>
                 <ul class="files">
                   @for (x of f.files; track x.key) {
                     <li><a [href]="x.url" target="_blank" rel="noopener">{{ x.name }}</a>
@@ -62,8 +61,7 @@ interface Day { date: string; folders: Folder[]; bytes: number }
   `,
   styles: `
     :host { display: grid; gap: 24px; }
-    .title { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -.02em; }
-    .intro p { margin: 0 0 8px; max-width: 64ch; font-size: 17px; }
+    .intro p { margin: 0 0 8px; max-width: 70ch; font-size: 17px; }
     .muted { color: var(--muted); font-weight: 400; }
     .intro .muted { font-size: 14px; }
     /* One day at a time: pick it, then open a source to see its files. */

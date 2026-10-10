@@ -22,7 +22,7 @@ npm run data     # run.mjs (all or nothing), then archive.mjs; stops at the firs
 ```
 
 Both scripts find the files on parlamento.pt themselves; no manual download needed.
-Every script stops with an error, and writes nothing, when it cannot read the whole source: any vote-line token it does not know, any register row it cannot read in full, any glossary text before the first term, any HTML entity it cannot decode, an acronym matching two parties, a seat holder with no group, a logo that is not a PNG, GIF or JPEG, or a fact a rule text states that the file no longer bears out (a first-reading vote not in a plenary meeting, `tipoReuniao` other than `RP`; a question whose `ReqPerTp` does not match its `Tipo`).
+Every script stops with an error, and writes nothing, when it cannot read the whole source: any register row it cannot read in full, any glossary text before the first term, any HTML entity it cannot decode, an acronym matching two parties, a seat holder with no group, a logo that is not a PNG, GIF or JPEG. A single record the rules cannot read (an initiative with an unknown vote-line token, a first-reading vote outside a plenary meeting, a question whose `ReqPerTp` does not match its `Tipo`, a date in an unknown format) is left out, or published without the odd value, with an `unreadable` flag; too many of them (Iniciativas: more than 1%, min 10; Atividade / Perguntas: more than 20) stops the run.
 
 ## When the daily PROD job stops
 
@@ -32,10 +32,9 @@ read in full or a rule shown to readers is no longer true:
 | Stop | Meaning | What to do |
 |---|---|---|
 | `Logo … not kept` (parties.mjs) | The register served something that is not an image (e.g. an error page) | Wait for the next day; still failing → check the logo link on tribunalconstitucional.pt |
-| `not "RP" (plenary)` (votes.mjs) or `ReqPerTp does not match` (deputies-activity.mjs) | A rule text shown to readers is no longer true for the file | Code change: rewrite the rule first |
-| `tokens we cannot read` (votes.mjs) | A vote line has something new (e.g. a deputy who left their party, shown with a new label) | Code change: the rule for the new token has to be written down first |
+| `… records cannot be read (limit N)` (votes.mjs, deputies-activity.mjs) | Too many records the rules cannot read (unknown vote-line tokens, votes outside the plenary, `ReqPerTp` vs `Tipo`, unknown dates): the format may have changed | Code change: check the file, then the rule |
 | `… is not serving the bucket` (archive.mjs) | `arquivo.relator.pt` doesn't answer | Check the R2 custom domain in Cloudflare |
-| `has no author` / `has no "Entrada" phase` / `Unexpected vote result` (lib/activity.mjs) | An initiative lacks a field every initiative has, or a vote result other than Aprovado / Rejeitado: the format may have changed | Code change: check the file, then the rule |
+| `has no author` / `has no "Entrada" phase` / `Unexpected vote result` (lib/activity.mjs) | Backstops: votes.mjs leaves such initiatives out first (flag `unreadable`), so these only fire if that check is bypassed | Code change: check the file, then the rule |
 
 ## When the data is published with flags
 
@@ -45,9 +44,10 @@ legislature only):
 
 | Flag | Meaning | Shown on the site |
 |---|---|---|
+| `unreadable` (votes.mjs, deputies-activity.mjs) | A record the rules cannot read: left out (initiative, question) or published without the odd value (e.g. a date), until the official file is corrected | Notice at the top of every page, one line per record |
 | `vote-gone` (votes.mjs) | A vote we published is no longer in the Iniciativas file | Notice at the top of every page |
 | `vote-changed` (votes.mjs) | A published vote's result or official line (every party's position) changed. A vote is a one-off event: any change is flagged | Note on the vote's page with the earlier values; notice |
-| `deputy` (deputies-activity.mjs) | A deputy with 20+ entries in any activity list (initiatives, speeches, questions, reports, hearings, votos, trips) now has less than half | Note under that deputy's activity tiles, with the previous count; the deputy listed in the notice |
+| `deputy` (deputies-activity.mjs) | A deputy with 20+ entries in any activity list (initiatives, speeches, questions, reports, hearings, votos, trips) now has less than half, or a list now at 20+ is more than double. Compared with the previous version only | Note under that deputy's activity tiles, with the previous count; one notice line per list (how many down, how many up), names folded under it |
 | `seats-total`, `party-seats`, `register`, `leaders` (parties.mjs) | Seats counted + deputies without a current status moved by more than 5; a party's seats by more than max(3, 25%); more than 2 fewer parties in the TC register; no parliamentary leader where some were published | Notice at the top of every page |
 | `bios` (parties.mjs) | More than 10% fewer deputies with a biography in the Registo Biográfico file | Notice |
 | `glossary` (glossary.mjs) | More than 10% fewer terms in the official glossary page | Notice |
@@ -58,7 +58,8 @@ Every sentence about a flag (site notice, page notes, GitHub issue, Actions log)
 `tools/check-flags.mjs` (the TEST build fails when a sentence would have a hole), then raise it in the script.
 
 A flag keeps its first baseline (the previous value and the day of that file version) until the value is back
-within the tolerance, or the vote is back in the file. `run.mjs` gathers every flag into `web/public/data/flags.json`
+within the tolerance, or the vote is back in the file. Except `deputy`: the official file moves activity counts
+both ways from day to day, so it compares with the previous version only (a rerun on the same files keeps its flags). `run.mjs` gathers every flag into `web/public/data/flags.json`
 (the site's notice) and `.data-flags.md`; the job keeps **one GitHub issue** "Dados suspeitos no ficheiro oficial"
 open while there are flags (GitHub emails you), updates it only when the list changes and closes it when it is empty.
 

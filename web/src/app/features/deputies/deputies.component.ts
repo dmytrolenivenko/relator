@@ -1,8 +1,14 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { InfoComponent } from '../../core/info.component';
+import { Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DeputiesService } from '../../core/deputies.service';
+import { DeputyActivityService } from '../../core/deputy-activity.service';
+import { ExtraValue, ListedValue } from '../../core/models/deputy-activity.models';
+import { rank } from '../../core/rank';
+import { EndsComponent, EndsPick, lowerLabel } from './ends.component';
+import { DeputyCardComponent } from './deputy-card.component';
 import { TermComponent } from '../../core/glossary/term.component';
 import { DeputyProfile } from '../../core/models/deputy.models';
 import { PartiesFile } from '../../core/models/party.models';
@@ -14,6 +20,7 @@ import { fold } from '../../core/text';
 import { ptDate } from '../votes/vote-receipts';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { PickComponent, PickOption } from '../../shared/pick.component';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
 
@@ -24,62 +31,127 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
 @Component({
   selector: 'vp-deputies',
   standalone: true,
-  imports: [InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent],
+  imports: [InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent],
   template: `
     <section class="intro">
       <h1>Deputados</h1>
       @if (file(); as f) {
-        <p class="lede"><strong>{{ f.deputies.length }}</strong>{{ " " }}<vp-term t="Deputado">deputados</vp-term> na legislatura {{ f.legislature }}
-          <vp-info label="Sobre esta lista">Os deputados com situação atual "Efetivo…" no ficheiro oficial.
-            Procura pelo nome ou filtra por partido e círculo eleitoral; cada nome abre a página do deputado.</vp-info></p>
+        <!-- The key numbers (.strip, styles.css). -->
+        <ul class="strip counts">
+          <li>
+            <span class="strip-n">{{ f.deputies.length }}
+              <vp-info label="Sobre esta lista">Os deputados com situação atual "Efetivo…" no ficheiro oficial.
+                Procura pelo nome ou filtra por partido e círculo eleitoral; cada nome abre a página do deputado.</vp-info></span>
+            <span class="strip-l"><vp-term t="Deputado">Deputados</vp-term> na legislatura {{ f.legislature }}</span>
+          </li>
+          <li>
+            <span class="strip-n">{{ efetivos() }}
+              <vp-info label="Sobre os efetivos">Os deputados com situação "Efetivo" no ficheiro oficial. Os outros {{ f.deputies.length - efetivos() }} são "Efetivo Temporário" ou "Efetivo Definitivo": substituem outro deputado. "Os mais ativos" conta só os efetivos, porque um substituto pode ter estado poucas semanas.</vp-info></span>
+            <span class="strip-l">Deputados efetivos</span>
+          </li>
+        </ul>
         <vp-checked [files]="checkedFiles()" />
       }
     </section>
 
+    @if (file(); as f) { @if (counts(); as c) { <vp-ends [deputies]="f.deputies" [counts]="c" [search]="query()" (pick)="pickSubset($event)" (chooseDeputy)="openCard($event)" />
+    } }
+
     @if (groups().length) {
+      <!-- Where a click on "Os mais ativos" lands: the filter bar and the list. -->
+      <span id="lista" class="anchor"></span>
       <!-- Pinned under the site header while the list scrolls. -->
       <div class="filters">
-        <div class="row">
-          <label class="search"><span class="sr-only">Procurar deputado</span>
-            <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Procurar pelo nome" autocomplete="off">
-          </label>
-          <label class="district"><span class="sr-only">Círculo eleitoral</span>
-            <select [value]="district()" (change)="district.set($any($event.target).value)">
-              <option value="">Todos os círculos</option>
-              @for (c of districts(); track c) { <option [value]="c">{{ c }}</option> }
-            </select>
-          </label>
-        </div>
-        <div class="chips" role="group" aria-label="Partido">
+        <!-- PC: a button per party; phones: the same in a dropdown (the buttons would wrap into three lines). -->
+        <vp-pick class="party-pick" label="Partido" [options]="partyOptions()" [value]="party()" (pick)="party.set($event)" />
+        @if (filtered() || sort() !== 'name') { <button type="button" class="reset-phone" (click)="clear()">Limpar filtros</button> }
+        <div class="choice parties" role="group" aria-label="Partido">
           <button type="button" [class.on]="!party()" [attr.aria-pressed]="!party()" (click)="party.set('')">Todos</button>
           @for (g of groups(); track g.code) {
             <button type="button" [class.on]="party() === g.code" [attr.aria-pressed]="party() === g.code" (click)="party.set(party() === g.code ? '' : g.code)" [title]="g.name">
               <i [style.background]="color(g.code)"></i>{{ g.code }} <b>{{ g.deputies.length }}</b>
             </button>
           }
+          <!-- Right after the last party, where the eye already is. -->
+          @if (filtered() || sort() !== 'name') { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
         </div>
+        <label class="search"><span class="sr-only">Procurar deputado</span>
+          <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Procurar pelo nome" autocomplete="off">
+        </label>
+        <label><span class="sr-only">Círculo eleitoral</span>
+          <select [value]="district()" (change)="district.set($any($event.target).value)">
+            <option value="">Todos os círculos</option>
+            @for (c of districts(); track c) { <option [value]="c">{{ c }}</option> }
+          </select>
+        </label>
+        <!-- Same choice as the column titles of the table: either one sorts it. -->
+        <label><span class="sr-only">Ordenar por</span>
+          <select [value]="sort()" (change)="sort.set($any($event.target).value)">
+            @for (s of sorts; track s.key) { <option [value]="s.key">Ordenar por {{ lower(s.label) }}</option> }
+          </select>
+        </label>
       </div>
 
-      <p class="hits" role="status">
+      <p class="hits" role="status" [hidden]="!filtered() && sort() === 'name'">
         <b>{{ list().length }}</b> {{ list().length === 1 ? 'deputado' : 'deputados' }}@if (uncountedList().length) {, mais {{ uncountedList().length }} não {{ uncountedList().length === 1 ? 'contado' : 'contados' }}}
         @if (partyGroup(); as g) {
           <vp-src [src]="g.seatsSrc" [label]="'Deputados de ' + g.code" [value]="g.deputies.length" [verifyUrl]="deputiesListUrl" />
           · <a [routerLink]="['/partido', g.slug]">Página do partido ({{ g.code }}) ›</a>
         }
-        @if (filtered()) { · <button type="button" class="clear" (click)="clear()">Limpar filtros</button> }
+        @if (subset(); as sub) { · {{ sub.label }} }
+        @if (sortSrc(); as s) { <vp-src [src]="s" [label]="sortLabel()" /> }
       </p>
-
-      @if (list().length || uncountedList().length) {
+      @if (subsetMix().length) {
+        <!-- The chosen group by party. -->
+        <div class="mix" role="img" [attr.aria-label]="'Por partido: ' + mixLabel()">
+          <span class="all-mix">
+            @for (m of subsetMix(); track m.code) { <i [style.flex-grow]="m.n" [style.background]="color(m.code)"></i> }
+          </span>
+          <span class="all-legend">
+            @for (m of subsetMix(); track m.code) { <span><i [style.background]="color(m.code)"></i>{{ m.code }} <b>{{ m.n }}</b></span> }
+          </span>
+        </div>
+      }
+      <!-- One table: A to Z, or ranked by the count whose title was clicked (or picked in "Os mais ativos"). -->
+      @if (list().length) {
+        <div class="stats" [style.--n]="cols().length">
+          <div class="stats-head">
+            <button type="button" class="first" [class.on]="sort() === 'name'" [attr.aria-pressed]="sort() === 'name'" (click)="sort.set('name')">Deputado, de A a Z</button>
+            @for (m of cols(); track m.key) {
+              <button type="button" [class.on]="sort() === m.key" [attr.aria-pressed]="sort() === m.key" (click)="sort.set(m.key)" [attr.aria-label]="'Ordenar por ' + lower(m.label)">{{ m.short }}</button>
+            }
+          </div>
+          <ul>
+            @for (r of rows().slice(0, limit()); track r.item.id) {
+              <li [class.open]="rowOpen(r.item.id)">
+                <!-- The name opens the deputy's page; anywhere else on the row (or "Mais") opens the card under it. -->
+                <div class="stats-row" (click)="toggleRow(r.item.id)">
+                  <span class="who">
+                    @if (sort() !== 'name') { <span class="pos">{{ r.pos ?? '—' }}</span> }
+                    <i class="dot" [style.background]="color(r.item.party.value)"></i>
+                    <span>
+                      <span><a class="name" [routerLink]="['/deputado', r.item.id]" (click)="$event.stopPropagation()">{{ r.item.name.value }}</a>@if (leaders().has(r.item.id)) { <span class="tag" title="Líder parlamentar do {{ r.item.party.value }}, segundo a Composição de Órgãos">Líder parlamentar</span> }<button type="button" class="toggle" [attr.aria-expanded]="rowOpen(r.item.id)" [attr.aria-label]="(rowOpen(r.item.id) ? 'Mostrar menos sobre ' : 'Mostrar mais sobre ') + r.item.name.value"
+                        (click)="$event.stopPropagation(); toggleRow(r.item.id)"></button></span>
+                      <span class="meta">{{ r.item.party.value }} · {{ r.item.district.value }}@if (r.item.status.value !== 'Efetivo') { · {{ r.item.status.value }} }</span>
+                    </span>
+                  </span>
+                  @for (m of cols(); track m.key) {
+                    <span class="v" [class.on]="sort() === m.key" [class.zero]="value(r.item.id, m.key) === 0" [attr.data-label]="m.short"><span class="sr-only">{{ m.label }}: </span>{{ value(r.item.id, m.key) ?? '—' }}</span>
+                  }
+                </div>
+                @if (rowOpen(r.item.id)) { <div class="inline"><vp-deputy-card [deputy]="r.item" [counts]="counts()!" (close)="toggleRow(r.item.id)" /></div> }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+      @if (moreLeft() > 0) {
+        <button type="button" class="more" (click)="limit.set(limit() + page)">Ver mais {{ moreLeft() < page ? moreLeft() : page }}<span>faltam {{ moreLeft() }}</span></button>
+      }
+      @if (!list().length && !uncountedList().length) {
+        <p class="note">Nenhum deputado com estes filtros.</p>
+      } @else if (moreLeft() <= 0 && uncountedList().length) {
         <ul class="people">
-          @for (d of list(); track d.id) {
-            <li>
-              <a [routerLink]="['/deputado', d.id]">
-                <i [style.background]="color(d.party.value)"></i>
-                <span class="name">{{ d.name.value }}@if (leaders().has(d.id)) { <span class="tag" title="Líder parlamentar do {{ d.party.value }}, segundo a Composição de Órgãos">Líder parlamentar</span> }</span>
-                <span class="meta">{{ d.party.value }} · {{ d.district.value }}@if (d.status.value !== 'Efetivo') { · {{ d.status.value }} }</span>
-              </a>
-            </li>
-          }
           @for (x of uncountedList(); track x.id) {
             <li class="uncounted">
               <a [href]="bioUrl + x.id" target="_blank" rel="noopener">
@@ -90,12 +162,8 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
             </li>
           }
         </ul>
-        @if (uncountedList().length) {
-          <p class="note">Não contados: o ficheiro oficial não indica a situação atual destes deputados.
-            <vp-src [items]="uncountedItems(uncountedList())" title="Lugares não contados" /></p>
-        }
-      } @else {
-        <p class="note">Nenhum deputado com estes filtros.</p>
+        <p class="note">Não contados: o ficheiro oficial não indica a situação atual destes deputados.
+          <vp-src [items]="uncountedItems(uncountedList())" title="Lugares não contados" /></p>
       }
     } @else {
       <p class="note" data-loading>A carregar…</p>
@@ -108,23 +176,90 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     .intro h1 { margin: 0; }
     .lede { margin: 0; font-size: 17px; color: var(--muted); max-width: 64ch; }
     .lede strong { color: var(--ink); }
+    .counts { max-width: 560px; }
     .note { margin: 0; font-size: 13px; color: var(--muted); }
     /* The filter bar stays under the site header while the list scrolls. */
-    .filters { position: sticky; top: var(--header-h, 0px); z-index: 2; display: grid; gap: 10px; padding: 12px 0; background: var(--bg, #fff); border-bottom: 1px solid var(--line); }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .search { flex: 1 1 260px; max-width: 480px; }
-    .district { flex: 0 1 240px; }
+    .anchor { display: block; scroll-margin-top: calc(var(--header-h, 0px) + 8px); }
+    .filters { position: sticky; top: var(--header-h, 0px); z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; background: var(--bg, #fff); border-bottom: 1px solid var(--line); }
+    .filters .choice { flex-basis: 100%; }
+    .party-pick, .reset-phone { display: none; }
+    .reset-phone { flex: none; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; padding: 0 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 560px) {
+      .filters .choice.parties { display: none; }
+      .filters label { flex: 1 1 140px; }
+      .filters .search { flex-basis: 100%; }
+      .party-pick { display: block; flex: 1 1 auto; }
+      .reset-phone { display: block; }
+    }
+    .filters label { flex: 0 1 220px; }
+    .filters .search { flex: 1 1 240px; }
     input, select { width: 100%; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; font: 600 13px var(--sans); padding: 4px 11px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
-    .chips button:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-    .chips button.on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
-    .chips i, .people i { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
-    .chips b { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .people i, .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
     /* Same count line as /iniciativas and /votacoes. */
     .hits { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 14px; color: var(--muted); }
     .hits b { color: var(--ink); font-size: 18px; font-weight: 600; }
-    .clear { font: inherit; color: var(--green); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+    .hits[hidden] { display: none; }
+    /* The party mix of a group picked in "Os mais ativos". */
+    .mix { display: grid; gap: 8px; margin: 4px 0 8px; }
+    .all-mix { display: flex; gap: 2px; height: 10px; }
+    .all-mix i { display: block; min-width: 3px; border-radius: 2px; }
+    .all-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+    .all-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .all-legend i { width: 8px; height: 8px; border-radius: 2px; }
+    .all-legend b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    /* Limpar filtros: a solid green button at the end of the party row, so it reads as an action, not a party. */
+    .choice button.reset { background: var(--green); border-color: var(--green); color: #fff; }
+    .choice button.reset:hover { filter: brightness(1.1); }
+    /* A to Z with every count: name, then one narrow column per count; the column titles rank by that count. */
+    /* Five equal count columns, numbers and titles both right-aligned on the same edge. */
+    /* px, not em: the header and the rows have different font sizes, and em would give them different widths. */
+    .stats { --cols: minmax(0, 1fr) repeat(var(--n, 6), 96px); }
+    .stats ul { list-style: none; margin: 0; padding: 0; }
+    .stats-head, .stats-row { display: grid; grid-template-columns: var(--cols); align-items: center; column-gap: 8px; }
+    .stats-head { padding: 0 8px 8px; border-bottom: 1px solid var(--line-strong); font-size: 12px; color: var(--muted); align-items: end; }
+    /* Column titles: quiet labels that rank the list on click (green + underline on hover, like every clickable). */
+    .stats-head button { width: 100%; font: 600 12px/1.3 var(--sans); color: var(--muted); background: none; border: 0; padding: 4px 0; text-align: right; cursor: pointer; }
+    .stats-head button:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+    .stats-head button.first { text-align: left; }
+    /* The column the list is ranked by: green title, numbers in ink. */
+    .stats-head button.on { color: var(--green); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .v.on { font-weight: 700; color: var(--ink); }
+    .pos { min-width: 2ch; text-align: right; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    /* The whole row opens the card; the name is a link to the deputy's page. */
+    .stats-row { padding: 10px 8px; color: var(--ink); border-bottom: 1px solid var(--line); cursor: pointer; }
+    .stats-row:hover { background: var(--green-soft); }
+    .stats-row .name { white-space: nowrap; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+    .stats-row .name:hover { color: var(--green); text-decoration-color: var(--green); }
+    /* Open / close: a light green button with a chevron, right of the name (the label is for screen readers). */
+    .toggle { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 26px; margin-left: 14px; vertical-align: middle; padding: 0; background: var(--green-soft); border: 1px solid transparent; border-radius: 6px; color: var(--green); cursor: pointer; }
+    .toggle::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+    .toggle[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+    .toggle:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+    /* Open: a thin frame drawn inside (a shadow, not a border), so nothing moves when it opens. */
+    li.open { box-shadow: inset 0 0 0 1px var(--line-strong); border-radius: 6px; }
+    li.open .stats-row:hover { background: none; }
+    .inline { padding: 4px 8px 8px; animation: fade .2s ease-out; }
+    @keyframes fade { from { opacity: 0; } }
+    .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    /* Name over party · district (not the global .meta column). */
+    .who > span { display: grid; gap: 1px; min-width: 0; }
+    .who .meta { grid-column: auto; }
+    .v { text-align: right; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    /* Zeros fade, so the counts that exist stand out. */
+    .v.zero { color: var(--muted); font-weight: 400; }
+    .more { justify-self: start; font: 600 14px var(--sans); padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--green); cursor: pointer; }
+    .more:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .more span { font-weight: 400; color: var(--muted); margin-left: 8px; }
+    /* Phones: the counts go under the name, each with its title. */
+    @media (max-width: 1023px) {
+      /* Phones: no row of column titles (each count has its title under the name; "Ordenar por" sorts). */
+      .stats-head { display: none; }
+      .stats ul { border-top: 1px solid var(--line-strong); }
+      .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
+      .who { grid-column: 1 / -1; }
+      .v { text-align: left; font-size: 14px; }
+      .v::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+    }
     /* Everyone, compact rows: dot, name, party · district. */
     .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 0 24px; }
     .people a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
@@ -144,7 +279,10 @@ export class DeputiesComponent {
   readonly deputiesListUrl = DEPUTIES_LIST_URL;
   readonly bioUrl = BIO_URL;
   readonly color = partyColor;
-  readonly checkedFiles = computed(() => [this.file(), this.parties()]);
+  readonly lower = lowerLabel;
+  /** Deputies with status exactly "Efetivo": the ones "Os mais ativos" counts. */
+  readonly efetivos = computed(() => (this.file()?.deputies ?? []).filter(d => d.status.value === 'Efetivo').length);
+  readonly checkedFiles = computed(() => [this.file(), this.parties(), this.counts()]);
 
   /** Parties in the home page's order (parties.json), each with its deputies (deputies.json) and the ones not counted. */
   readonly groups = computed(() => {
@@ -163,15 +301,87 @@ export class DeputiesComponent {
     }));
   });
 
+  /** Phones: the party buttons as one dropdown ("Todos" first). */
+  readonly partyOptions = computed<PickOption[]>(() => [
+    { key: '', label: 'Todos os partidos', count: this.file()?.deputies.length ?? null },
+    ...this.groups().map(g => ({ key: g.code, label: g.code, count: g.deputies.length, color: partyColor(g.code) }))
+  ]);
+
   /** The parliamentary leaders' ids (parties.json leaderId: the leader of each group, from Composição de Órgãos). */
   readonly leaders = computed(() => new Set((this.parties()?.parties ?? []).map(p => p.leaderId).filter((id): id is string => !!id)));
+
+  /** "Ordenar por": by name (the default), or ranked by one count of each deputy's activity (deputados/counts.json). */
+  readonly counts = toSignal(inject(DeputyActivityService).counts$);
+  readonly sorts: { key: 'name' | ListedValue; label: string }[] = [
+    { key: 'name', label: 'Nome' },
+    { key: 'speeches', label: 'Intervenções em plenário' },
+    { key: 'questions', label: 'Perguntas e requerimentos' },
+    { key: 'initiatives', label: 'Iniciativas' },
+    { key: 'approved', label: 'Iniciativas aprovadas' },
+    { key: 'rapporteur', label: 'Relatórios' },
+    { key: 'dissent', label: 'Votos diferentes do partido' },
+    { key: 'hearings', label: 'Audições e audiências' },
+    { key: 'trips', label: 'Deslocações' },
+    { key: 'youth', label: 'Parlamento dos Jovens' }
+  ];
+  readonly sort = signal<'name' | ListedValue>('name');
+  readonly sortLabel = computed(() => this.sorts.find(s => s.key === this.sort())!.label);
+  readonly sortSrc = computed(() => { const k = this.sort(); return k === 'name' ? null : (this.isExtra(k) ? this.counts()?.extraSrc?.[k] : this.counts()?.src[k]) ?? null; });
+
+  /** A deputy's value in one column: a count, or initiatives approved (counts.json extra). */
+  value(id: string, k: ListedValue): number | null {
+    const c = this.counts();
+    return (this.isExtra(k) ? c?.extra?.[id]?.[k] : c?.counts?.[id]?.[k]) ?? null;
+  }
+  private isExtra(k: ListedValue): k is ExtraValue {
+    return ['approved', 'speakingDays', 'answerDays', 'tripDays', 'youth'].includes(k);
+  }
+
+  /** The table's columns: the fixed ones, plus the ranked value when it is not one of them (so it is always visible). */
+  readonly cols = computed(() => {
+    const k = this.sort();
+    if (k === 'name' || this.statCols.some(c => c.key === k)) return this.statCols;
+    const label = this.sortLabel();
+    return [...this.statCols, { key: k, label, short: label }];
+  });
+
+  /** The filtered list, highest count first; ties keep alphabetical order. A deputy missing from the file: "—", last. */
+  readonly ranked = computed(() => {
+    const k = this.sort();
+    if (k === 'name' || !this.counts()) return [];
+    const rows = rank(this.list(), d => this.value(d.id, k));
+    return rows;
+  });
 
   /** The three filters; empty = everyone. */
   readonly query = signal('');
   readonly party = signal('');
   readonly district = signal('');
-  readonly filtered = computed(() => !!(this.query().trim() || this.party() || this.district()));
+  /** A set of deputies chosen in "Os mais ativos" (e.g. the ones with zero): no control of its own, cleared by Limpar filtros. */
+  readonly subset = signal<{ label: string; ids: Set<string> } | null>(null);
+  readonly filtered = computed(() => !!(this.query().trim() || this.party() || this.district() || this.subset()));
   readonly partyGroup = computed(() => this.groups().find(g => g.code === this.party()) ?? null);
+  /** Rows shown: 5 (the site's list size), plus 5 per "Ver mais"; back to 5 whenever the list changes. */
+  readonly page = 5;
+  readonly limit = signal(this.page);
+  private readonly resetLimit = effect(() => {
+    this.list();
+    this.sort();
+    untracked(() => this.limit.set(this.page));
+  });
+  /** The table's rows: A to Z (no position), or ranked by the chosen count (ties share a position). */
+  readonly rows = computed(() => this.sort() === 'name' ? this.list().map(item => ({ item, pos: null as number | null })) : this.ranked());
+  readonly moreLeft = computed(() => this.rows().length - this.limit());
+
+  /** The columns of the A-to-Z list: every count, short titles. */
+  readonly statCols: { key: ListedValue; label: string; short: string }[] = [
+    { key: 'speeches', label: 'Intervenções em plenário', short: 'Intervenções em plenário' },
+    { key: 'questions', label: 'Perguntas e requerimentos', short: 'Perguntas e requerimentos' },
+    { key: 'initiatives', label: 'Iniciativas', short: 'Iniciativas' },
+    { key: 'approved', label: 'Iniciativas aprovadas', short: 'Iniciativas aprovadas' },
+    { key: 'rapporteur', label: 'Relatórios', short: 'Relatórios' },
+    { key: 'dissent', label: 'Votos diferentes do partido', short: 'Votos diferentes do partido' }
+  ];
 
   /** Every district in the file, alphabetical. */
   readonly districts = computed(() => [...new Set((this.file()?.deputies ?? []).map(d => d.district.value))].sort((a, b) => a.localeCompare(b, 'pt')));
@@ -184,16 +394,90 @@ export class DeputiesComponent {
   }
 
   readonly list = computed(() => (this.file()?.deputies ?? [])
-    .filter(d => this.matches(d.name.value, d.party.value, d.district.value))
+    .filter(d => this.matches(d.name.value, d.party.value, d.district.value) && (!this.subset() || this.subset()!.ids.has(d.id)))
     .sort((a, b) => a.name.value.localeCompare(b.name.value, 'pt')));
+  /** The deputies picked in "Os mais ativos", counted by party, most first. */
+  readonly subsetMix = computed(() => {
+    if (!this.subset()) return [];
+    const by = new Map<string, number>();
+    for (const d of this.list()) by.set(d.party.value, (by.get(d.party.value) ?? 0) + 1);
+    return [...by].map(([code, n]) => ({ code, n })).sort((a, b) => b.n - a.n || a.code.localeCompare(b.code, 'pt'));
+  });
+  readonly mixLabel = computed(() => this.subsetMix().map(m => `${m.code} ${m.n}`).join(', '));
   readonly uncountedList = computed(() => (this.parties()?.noCurrentStatus?.deputies ?? [])
-    .filter(x => this.matches(x.name, x.party, x.district))
+    .filter(x => !this.subset() && this.matches(x.name, x.party, x.district))
     .sort((a, b) => a.name.localeCompare(b.name, 'pt')));
 
   clear(): void {
     this.query.set('');
     this.party.set('');
     this.district.set('');
+    this.sort.set('name');
+    this.subset.set(null);
+  }
+
+  /** The open card, under its row in the list (an accordion: one at a time); ?deputado=<id>, so the link can be shared. */
+  // Kept here, not in the router: a navigation scrolls to the top (scrollPositionRestoration), so the URL is only rewritten.
+  private readonly location = inject(Location);
+  private readonly cardId = signal<string | null>(inject(ActivatedRoute).snapshot.queryParamMap.get('deputado'));
+  readonly card = computed(() => {
+    const id = this.cardId();
+    return id ? this.file()?.deputies.find(d => d.id === id) ?? null : null;
+  });
+  rowOpen(id: string): boolean {
+    return this.card()?.id === id;
+  }
+
+  /** A click on a row: its card opens under it (closing any other); a second click closes it. */
+  toggleRow(id: string): void {
+    this.setCard(this.rowOpen(id) ? null : id);
+  }
+
+  /** A click on one bar (or a shared link): the list is searched for that deputy and their row opens. */
+  openCard(id: string): void {
+    const d = this.file()?.deputies.find(x => x.id === id);
+    if (!d) return;
+    this.clear();
+    this.query.set(d.name.value);
+    this.setCard(id);
+    this.scrollToList();
+  }
+
+  private setCard(id: string | null): void {
+    this.cardId.set(id);
+    const [path, hash] = this.location.path(true).split('#');
+    const url = new URL(path, 'http://x');
+    if (id) url.searchParams.set('deputado', id); else url.searchParams.delete('deputado');
+    this.location.replaceState(url.pathname + url.search + (hash ? '#' + hash : ''));
+  }
+
+  /** A shared ?deputado= link: search for that deputy once the file is in, so the open row is on screen. */
+  // Only a link that came with the page: a card opened later by a click must not filter the list.
+  private handledLink = !this.cardId();
+  private readonly openLink = effect(() => {
+    const d = this.card();
+    if (!d || this.handledLink) return;
+    this.handledLink = true;
+    untracked(() => { this.clear(); this.query.set(d.name.value); });
+    this.scrollToList();
+  });
+
+  /** The open card follows the list: a filter that hides its deputy (or an unknown id) closes it and clears the address. */
+  private readonly dropCard = effect(() => {
+    const id = this.cardId();
+    if (!id || !this.file()) return;
+    if (!this.list().some(d => d.id === id)) untracked(() => this.setCard(null));
+  }, { allowSignalWrites: true });
+
+  pickSubset(p: EndsPick): void {
+    this.clear();
+    this.subset.set({ label: p.label, ids: p.ids });
+    this.sort.set(p.metric);
+    this.scrollToList();
+  }
+
+  private scrollToList(): void {
+    setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 
   /** Each deputy not counted, as the file has them. */
@@ -216,7 +500,7 @@ export class DeputiesComponent {
       const g = this.groups().find(x => x.slug === slug);
       if (!slug || slug === this.handledFragment || !g) return;
       this.handledFragment = slug;
-      untracked(() => this.party.set(g.code));
+      untracked(() => { this.party.set(g.code); this.scrollToList(); });
     }, { allowSignalWrites: true });
   }
 }

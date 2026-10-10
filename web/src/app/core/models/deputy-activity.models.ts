@@ -1,7 +1,11 @@
 import { Source, SourceRef } from './party.models';
 import { Position } from './vote.models';
 
-export interface SharedInitiative { iniId: string; type: string; number: string; title: string; url: string }
+export interface SharedInitiative {
+  iniId: string; type: string; number: string; title: string; url: string;
+  /** Date approved in the final global vote; null = not approved there; absent in files built before it. */
+  finalApproved?: string | null;
+}
 
 export interface Question {
   id: string;
@@ -36,6 +40,8 @@ export interface DeputyActivity {
   src: {
     initiatives: SourceRef; speeches: SourceRef; questions: SourceRef; rapporteur: SourceRef;
     hearings: SourceRef; votos: SourceRef; trips: SourceRef; dissent: SourceRef; dates: string;
+    /** Absent in files built before these lists. */
+    youth?: SourceRef; friendship?: SourceRef; delegations?: SourceRef;
     /** The flag rule; absent in files written before flags existed. */
     flags?: string;
   };
@@ -51,9 +57,15 @@ export interface DeputyActivity {
   };
   hearings: Hearing[];
   votos: { id: string; type: string | null; number: string | null; subject: string | null; date: string | null }[];
-  trips: { name: string | null; place: string | null; from: string | null; to: string | null; committee: string | null }[];
+  trips: { name: string | null; place: string | null; from: string | null; to: string | null; committee: string | null; kind?: string | null }[];
   dissent: DissentVote[];
-  /** Counts that fell below half of the previous published version (tools/deputies-activity.mjs, flagsFor). */
+  /** Parlamento dos Jovens sessions (absent in files built before it). */
+  youth?: { date: string | null; school: string | null; district: string | null; kind: string | null; session: string | null }[];
+  /** Parliamentary friendship groups. */
+  friendship?: { id: string; name: string | null; role: string | null; from: string | null; to: string | null }[];
+  /** Permanent delegations to international organisations, with their meetings. */
+  delegations?: { name: string | null; role: string | null; meetings: { title: string | null; place: string | null; from: string | null; to: string | null }[] }[];
+  /** Counts below half or above double the previous published version (tools/deputies-activity.mjs, flagsFor). */
   flags?: ActivityFlag[];
 }
 
@@ -72,4 +84,31 @@ export interface SharedActivity {
   sources: Source[];
   initiatives: Record<string, SharedInitiative>;
   questions: Record<string, Question>;
+}
+
+/** The lists /deputados can rank by: one count each, the number of entries on the deputy's page. */
+export type CountedList = 'speeches' | 'questions' | 'initiatives' | 'rapporteur' | 'dissent' | 'hearings' | 'trips' | 'votos';
+
+/** Values computed from the lists (not a count of one list): initiatives approved, speaking days, answer wait, trip days, youth sessions. */
+export type ExtraValue = 'approved' | 'speakingDays' | 'answerDays' | 'tripDays' | 'youth';
+
+/** What /deputados can rank by: the counts and the computed values. */
+export type ListedValue = CountedList | ExtraValue;
+
+/** Shape of public/data/deputados/counts.json, as produced by tools/deputies-activity.mjs. */
+export interface DeputyCounts {
+  generatedAt: string;
+  legislature: string;
+  src: Record<CountedList, SourceRef>;
+  sources: Source[];
+  counts: Record<string, Record<CountedList, number>>;
+  /** Each deputy's newest date in each dated list (absent in files built before it existed). */
+  last?: Record<string, Partial<Record<CountedList, string>>>;
+  lastSrc?: string;
+  /** Each deputy's 3 most frequent initiative themes (competent committee). */
+  themes?: Record<string, { name: string; n: number }[]>;
+  themesRule?: string;
+  /** The deputy page's comparison values: one per deputy (answerDays null without any answer). */
+  extra?: Record<string, Record<ExtraValue, number | null>>;
+  extraSrc?: Record<ExtraValue, SourceRef>;
 }

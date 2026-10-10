@@ -3,8 +3,8 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink, Router } from '@angular/router';
-import { take } from 'rxjs';
+import { ActivatedRoute, RouterLink, Router, Scroll } from '@angular/router';
+import { filter, take } from 'rxjs';
 import { ActivityService } from '../../core/activity.service';
 import { Initiative } from '../../core/models/activity.models';
 import { Vote } from '../../core/models/vote.models';
@@ -15,9 +15,12 @@ import { fold } from '../../core/text';
 import { VotesService } from '../../core/votes.service';
 import { InitiativeListComponent } from '../party/initiative-list.component';
 import { NO_THEME } from '../votes/vote-receipts';
+import { MonthPick, MonthsComponent } from './months.component';
 
 const PAGE = 40;
 const FINAL_APPROVED = 'final-aprovado';
+/** Type option covering both kinds of law (?tipo=leis), the chart's own set. */
+const LAWS = 'leis';
 /** ?generalidade= value → the official result it matches (null = no vote in that phase). */
 const GEN_VALUES: Record<string, string | null> = { aprovado: 'Aprovado', rejeitado: 'Rejeitado', sem: null };
 
@@ -25,7 +28,7 @@ const GEN_VALUES: Record<string, string | null> = { aprovado: 'Aprovado', rejeit
 @Component({
   selector: 'vp-initiatives',
   standalone: true,
-  imports: [InfoComponent, RouterLink, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, InitiativeListComponent],
+  imports: [InfoComponent, RouterLink, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, InitiativeListComponent, MonthsComponent],
   templateUrl: './initiatives.component.html',
   styleUrls: ['../votes/votes.component.css', './initiatives.component.css']
 })
@@ -38,10 +41,14 @@ export class InitiativesComponent {
   readonly checkedFiles = computed(() => [this.file()]);
 
   readonly author = signal('all');   // group code, or the file's other author name
+  readonly deputy = signal('all');   // idCadastro of a deputy who signed it
   readonly type = signal('all');
   readonly theme = signal('all');    // theme id, 'none' or 'all'
   readonly phase = signal('all');    // last phase name, as in the file
   readonly month = signal('all');    // entry month 'YYYY-MM'
+  /** Entry-date range (?desde=&ate=, from the weekly bars): no control of its own, cleared by Limpar filtros. */
+  readonly from = signal('');
+  readonly to = signal('');
   readonly gen = signal('all');      // first-reading result: GEN_VALUES key or 'all'
   readonly finalOnly = signal(false);
   readonly newestFirst = signal(true);
@@ -50,6 +57,7 @@ export class InitiativesComponent {
   readonly filtersOpen = signal(false);
 
   readonly noTheme = NO_THEME;
+  readonly laws = LAWS;
 
   /** Most recent entry first; the same tie rule as the party lists (higher IniId first). */
   private readonly all = computed(() =>
@@ -64,9 +72,21 @@ export class InitiativesComponent {
   readonly types = computed(() => [...new Set(this.all().map(i => i.type))].sort((a, b) => a.localeCompare(b, 'pt')));
   readonly phases = computed(() => [...new Set(this.all().map(i => phaseOf(i)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt')));
   readonly months = computed(() => [...new Set(this.all().map(i => i.entrada.slice(0, 7)))].sort().reverse());
+  /**
+   * "Deputado": every deputy who signed an initiative (IniAutorDeputados, party initiatives too), A to Z, with how many.
+   * Empty (the filter hidden) for a file made before the signers were kept.
+   */
+  readonly deputies = computed(() => {
+    const names = this.file()?.deputyNames;
+    if (!names) return [];
+    const n = new Map<string, number>();
+    for (const i of this.all()) for (const id of i.authors.signers ?? []) n.set(id, (n.get(id) ?? 0) + 1);
+    return [...n].filter(([id]) => names[id]).map(([id, count]) => ({ id, name: names[id], count }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'pt'));
+  });
 
   readonly activeFilters = computed(() =>
-    [this.author() !== 'all', this.type() !== 'all', this.theme() !== 'all', this.phase() !== 'all', this.month() !== 'all',
+    [this.author() !== 'all', this.deputy() !== 'all', this.type() !== 'all', this.theme() !== 'all', this.phase() !== 'all', this.month() !== 'all', !!(this.from() || this.to()),
       this.gen() !== 'all', this.finalOnly(), !!this.query().trim()].filter(Boolean).length);
 
   readonly filtered = computed(() => {
@@ -74,10 +94,12 @@ export class InitiativesComponent {
     const a = this.author(), groups = this.groups();
     const rows = this.all().filter(i =>
       (a === 'all' || (groups.includes(a) ? i.authors.groups.includes(a) : !i.authors.groups.length && i.authors.other === a)) &&
-      (this.type() === 'all' || i.type === this.type()) &&
+      (this.deputy() === 'all' || !!i.authors.signers?.includes(this.deputy())) &&
+      (this.type() === 'all' || (this.type() === LAWS ? i.type === 'Projeto de Lei' || i.type === 'Proposta de Lei' : i.type === this.type())) &&
       (this.theme() === 'all' || (i.themeId ?? 'none') === this.theme()) &&
       (this.phase() === 'all' || phaseOf(i) === this.phase()) &&
       (this.month() === 'all' || i.entrada.startsWith(this.month())) &&
+      (!this.from() || i.entrada >= this.from()) && (!this.to() || i.entrada <= this.to()) &&
       (this.gen() === 'all' || (i.genResult ?? null) === GEN_VALUES[this.gen()]) &&
       (!this.finalOnly() || !!i.finalApproved) &&
       (!q || fold(i.title).includes(q) || fold(i.number).includes(q)));
@@ -124,10 +146,15 @@ export class InitiativesComponent {
       const p = this.route.snapshot.queryParamMap;
       const pick = (key: string, ok: string[]) => { const v = p.get(key); return v && ok.includes(v) ? v : 'all'; };
       this.author.set(pick('partido', [...this.groups(), ...this.otherAuthors()]));
-      this.type.set(pick('tipo', this.types()));
+      this.deputy.set(pick('deputado', this.deputies().map(d => d.id)));
+      this.type.set(pick('tipo', [LAWS, ...this.types()]));
       this.theme.set(pick('tema', ['none', ...(this.file()?.themes ?? []).map(t => t.id)]));
       this.phase.set(pick('fase', this.phases()));
       this.month.set(pick('mes', this.months()));
+      // A real date only (2026-13-45 is ignored).
+      const iso = (x: string | null) => x && /^\d{4}-\d{2}-\d{2}$/.test(x) && !isNaN(Date.parse(x)) && new Date(x).toISOString().slice(0, 10) === x ? x : '';
+      this.from.set(iso(p.get('desde')));
+      this.to.set(iso(p.get('ate')));
       this.gen.set(pick('generalidade', Object.keys(GEN_VALUES)));
       this.finalOnly.set(p.get('resultado') === FINAL_APPROVED);
       this.newestFirst.set(p.get('ordem') !== 'antigas');
@@ -141,7 +168,7 @@ export class InitiativesComponent {
     if (!this.ready()) return;
     const v = (s: string) => (s === 'all' ? null : s);
     const queryParams = {
-      partido: v(this.author()), tipo: v(this.type()), tema: v(this.theme()), fase: v(this.phase()), mes: v(this.month()), generalidade: v(this.gen()),
+      partido: v(this.author()), deputado: v(this.deputy()), tipo: v(this.type()), tema: v(this.theme()), fase: v(this.phase()), mes: v(this.month()), desde: this.from() || null, ate: this.to() || null, generalidade: v(this.gen()),
       resultado: this.finalOnly() ? FINAL_APPROVED : null, ordem: this.newestFirst() ? null : 'antigas', q: this.query().trim() || null
     };
     // Outside the effect: navigating closes the receipt panel, a signal write effects may not do.
@@ -154,14 +181,41 @@ export class InitiativesComponent {
   }
 
   reset(): void {
-    this.author.set('all'); this.type.set('all'); this.theme.set('all'); this.phase.set('all'); this.month.set('all'); this.gen.set('all');
+    this.author.set('all'); this.deputy.set('all'); this.type.set('all'); this.theme.set('all'); this.phase.set('all'); this.month.set('all'); this.gen.set('all');
+    this.from.set(''); this.to.set('');
     this.finalOnly.set(false); this.newestFirst.set(true); this.query.set('');
     this.limit.set(PAGE);
+  }
+
+  /** A click on the monthly bars (or a total): the list below shows those laws (that month, that result), then scrolls to it. */
+  pickMonth(p: MonthPick): void {
+    this.reset();
+    this.type.set(LAWS);
+    if (p.month) this.month.set(p.month);
+    if (p.from) this.from.set(p.from);
+    if (p.to) this.to.set(p.to);
+    if (p.gen !== 'all') this.gen.set(p.gen);
+    if (p.theme) this.theme.set(p.theme);
+    const go = () => {
+      const list = document.getElementById('lista');
+      list?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      list?.focus({ preventScroll: true });
+    };
+    // The filters go into the URL, and the router scrolls to the top after that navigation: scroll again after it.
+    const sub = this.router.events.pipe(filter((e): e is Scroll => e instanceof Scroll), take(1)).subscribe(() => setTimeout(go));
+    setTimeout(() => sub.unsubscribe(), 2000);
+    setTimeout(go);
   }
 
   more(): void {
     this.limit.update(n => n + PAGE);
   }
+
+  /** "de 25-09-2026 a 01-10-2026", for the count line. */
+  readonly range = computed(() => {
+    const pt = (iso: string) => iso.split('-').reverse().join('-');
+    return this.from() && this.to() ? `entradas de ${pt(this.from())} a ${pt(this.to())}` : this.from() ? `entradas desde ${pt(this.from())}` : this.to() ? `entradas até ${pt(this.to())}` : '';
+  });
 
   monthStart(month: string): string {
     return `${month}-01`;

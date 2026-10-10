@@ -205,4 +205,31 @@ export class HemicycleComponent {
     const s = this.picked();
     if (this.lastPointer !== 'touch' && s?.id) this.router.navigate(['/deputado', s.id]);
   }
+
+  /** Leaving the chart by keyboard clears the pick; not after a tap, or the caption's link would vanish under the finger. */
+  blurred(): void {
+    if (this.lastPointer === 'keyboard') this.leave();
+  }
+
+  /** Keyboard: ← → (or ↑ ↓) one seat, Home / End the first / last, Enter opens the picked deputy. */
+  onKey(event: KeyboardEvent): void {
+    const seats = this.seats();
+    if (!seats.length) return;
+    if (event.key === 'Enter') {
+      const s = this.picked();
+      if (s?.id) this.router.navigate(['/deputado', s.id]);
+      return;
+    }
+    const step: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    const at = this.picked() ? seats.indexOf(this.picked()!) : -1;
+    let next: number;
+    if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = seats.length - 1;
+    else if (step[event.key]) next = at < 0 ? 0 : Math.min(seats.length - 1, Math.max(0, at + step[event.key]));
+    else return;
+    event.preventDefault();
+    this.lastPointer = 'keyboard';
+    this.picked.set(seats[next]);
+    this.hovered.set(seats[next].code);
+  }
 }

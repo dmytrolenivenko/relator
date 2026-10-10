@@ -7,6 +7,8 @@ import { FlagsNoticeComponent } from './core/flags-notice.component';
 import { LoadErrorService } from './core/load-error.service';
 import { PartiesService } from './core/parties.service';
 import { BackService } from './core/back.service';
+import { PageCheckedService } from './core/provenance/page-checked.service';
+import { canonicalUrls } from './core/page-title';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
@@ -38,6 +40,7 @@ const SOURCES = [
   imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent],
   template: `
     <!-- Sticky: flag line, brand, menu and search stay on top; after a short scroll it shrinks to one slim row ("R" + mini flag). -->
+    <a class="skip" href="#conteudo" (click)="$event.preventDefault(); main.focus()">Saltar para o conteúdo</a>
     <div #masthead class="masthead" [class.compact]="compact()">
     <!-- The flag line: its green/red border slides to sit under the current menu item (and previews the one under the pointer). -->
     <div class="flag" aria-hidden="true"><span class="g" [style.width.px]="split()"></span><span class="r"></span></div>
@@ -62,14 +65,25 @@ const SOURCES = [
       </button>
     </div></header>
     </div>
-    <main [class.load-failed]="loadError.failed()">
+    <main #main id="conteudo" tabindex="-1" [class.load-failed]="loadError.failed()">
       @if (loadError.failed()) {
         <p class="load-error" role="alert">Não foi possível carregar os dados. Verifica a ligação e recarrega a página.</p>
       }
-      <vp-flags-notice />
-      <!-- "← Voltar": one link, same place on every page; where it goes comes from the address (BackService). -->
-      @if (back.current(); as b) {
-        <a class="back page-back" [href]="b.url" (click)="goBack($event, b.url)">← {{ b.label }}</a>
+      <!-- One quiet line on every page: when its files were checked, and the note on the data when there is one. -->
+      <div class="page-top">
+        @if (checked.at(); as t) {
+          <a class="checked" routerLink="/sobre" fragment="fontes" title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</a>
+        }
+        <vp-flags-notice />
+      </div>
+      <!-- The trail back: where it started, "…", one step back, this page ("Deputados › … › Ana › Rui"). It comes from the address (BackService). -->
+      @if (back.crumbs(); as c) {
+        <nav class="page-back" aria-label="Caminho">
+          <a [href]="c.root.url" (click)="goBack($event, c.root.url)">{{ c.root.label }}</a><span class="sep" aria-hidden="true">›</span>
+          @if (c.cut) { <span class="sep">…</span><span class="sep" aria-hidden="true">›</span> }
+          @if (c.prev; as p) { <a [href]="p.url" (click)="goBack($event, p.url)">{{ p.label }}</a><span class="sep" aria-hidden="true">›</span> }
+          <span aria-current="page">{{ back.current() }}</span>
+        </nav>
       }
       <router-outlet />
     </main>
@@ -115,6 +129,10 @@ const SOURCES = [
     .flag .g { flex: none; width: 40%; background: var(--green); transition: width .6s cubic-bezier(.22, .8, .24, 1); }
     .flag .r { flex: 1; background: var(--red); }
     .top, main, .foot { max-width: 1120px; margin: 0 auto; padding-inline: 20px; }
+    /* Keyboard: the first Tab shows a link straight to the page content. */
+    .skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; background: var(--surface); color: var(--green); font-weight: 600; border: 1px solid var(--green); border-radius: 6px; }
+    .skip:focus { top: 12px; }
+    main:focus { outline: none; }
     header { border-bottom: 1px solid var(--line); }
     .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 14px; transition: padding .25s ease; }
     .compact .top { padding-block: 4px; }
@@ -132,9 +150,8 @@ const SOURCES = [
     .top nav a:hover { color: var(--green); }
     .top nav a.on { color: var(--green); border-bottom-color: var(--green); font-weight: 600; }
     .top nav { margin-left: auto; }
-    /* Tablets: tighter items so the 7 entries stay on one row. */
+    /* Just above the menu button's width: tighter items so the entries stay on one row. */
     @media (max-width: 960px) { .top nav a { padding-inline: 7px; letter-spacing: .03em; } }
-    @media (max-width: 720px) { .top nav a { padding-inline: 5px; font-size: 12px; letter-spacing: .02em; } }
     /* "Vota tu": the one filled button in the header (the game's green), menu lettering, before the search. */
     .play {
       display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 6px; white-space: nowrap;
@@ -166,14 +183,13 @@ const SOURCES = [
     .search:hover, .search.on, .search:focus-visible { border-color: var(--green); box-shadow: var(--hover-ring); outline: none; }
     .lens { width: 18px; height: 18px; fill: none; stroke: var(--green); stroke-width: 2.2; stroke-linecap: round; }
     /* A strip over the gap before it, as for the Vota tu button: the flag line slides straight across. */
-    @media (min-width: 641px) { .search::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 18px; } }
+    @media (min-width: 921px) { .search::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 18px; } }
     /*
-     * Phones: brand, magnifier and menu button on one row; the button opens the menu as a list
-     * below it (closes on navigation and Escape). Compact: the same row, slimmer, with just "R".
+     * Up to 920px (the full menu needs ~860px on one row): brand, Vota tu, magnifier and menu button on one row;
+     * the button opens the menu as a list below it (closes on navigation and Escape). Compact: the same row, slimmer, with just "R".
      */
-    @media (max-width: 640px) {
-      /* Phones: brand, magnifier and a menu button on one row; the menu opens as a list below it. */
-      .top { padding-inline: 16px; padding-block: 8px; gap: 8px; }
+    @media (max-width: 920px) {
+      .top { gap: 8px; }
       .search { order: 2; height: 38px; }
       .play { order: 1; margin-left: auto; height: 38px; padding: 0 10px; letter-spacing: .04em; }
       .burger { display: inline-flex; order: 3; }
@@ -181,6 +197,10 @@ const SOURCES = [
       .top nav.open { display: flex; }
       .top nav a { padding: 12px 10px; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
       .top nav a.on { border-bottom-color: var(--line); border-left-color: var(--green); }
+    }
+    /* Phones: a slimmer row and 16px side gutters. */
+    @media (max-width: 640px) {
+      .top { padding-inline: 16px; padding-block: 8px; }
       .compact .top { padding-block: 4px; }
       main { padding-inline: 16px; }
       .foot { padding-inline: 16px; }
@@ -195,8 +215,16 @@ const SOURCES = [
       .burger { width: 36px; }
     }
     main { padding-block: 24px 72px; }
-    .page-back { margin-bottom: 14px; font-size: 14px; font-weight: 600; text-decoration: none; }
-    .page-back:hover { text-decoration: underline; }
+    .page-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-bottom: 10px; font-size: 12px; }
+    .checked { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
+    .checked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .checked:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .page-back { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 14px; font-size: 14px; }
+    @media (max-width: 560px) { .page-top { margin-bottom: 6px; } .page-back { margin-bottom: 8px; } }
+    .page-back a { color: var(--green); font-weight: 600; text-decoration: none; }
+    .page-back a:hover { text-decoration: underline; }
+    .page-back .sep { color: var(--muted); }
+    .page-back [aria-current] { color: var(--muted); }
     .load-error { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--red); border-left-width: 4px; border-radius: 8px; background: var(--surface); font-size: 14px; }
     footer { background: var(--band); border-top: 1px solid var(--line); }
     .foot { padding-block: 32px 44px; font-size: 13px; color: var(--muted); }
@@ -218,6 +246,8 @@ export class AppComponent {
   readonly loadError = inject(LoadErrorService);
   readonly menu = MENU;
   readonly back = inject(BackService);
+  readonly checked = inject(PageCheckedService);
+  private readonly canonical = canonicalUrls();
 
   /** Same-site link: let the router handle it (plain clicks only; Ctrl/middle click opens a tab as usual). */
   goBack(event: MouseEvent, url: string): void {
@@ -258,7 +288,22 @@ export class AppComponent {
     this.menuOpen.set(false);
   }
 
+  /** Phones: a tap anywhere outside the open menu (and its button) closes it. */
+  @HostListener('document:click', ['$event'])
+  closeMenuOutside(e: Event): void {
+    const el = e.target as Element | null;
+    if (this.menuOpen() && !el?.closest?.('#site-menu, .burger')) this.menuOpen.set(false);
+  }
+
   constructor() {
+    // A new page starts at the top; the same page with other filters (?…) or tab (#…) keeps its place.
+    let path: string | null = null;
+    this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd)).subscribe(e => {
+      const next = e.urlAfterRedirects.split(/[?#]/)[0];
+      if (next !== path) scrollTo(0, 0);
+      path = next;
+    });
+
     // After each navigation the underlined item has changed: bring it into view in the menu, move the split under it.
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => setTimeout(() => {
       this.menuOpen.set(false);

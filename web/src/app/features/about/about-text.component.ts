@@ -8,7 +8,6 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <header>
-      <h1>Sobre o Relator.pt</h1>
       <p class="lede">O Relator.pt mostra partidos, deputados e votações da Assembleia da República e os partidos registados
          no Tribunal Constitucional, a partir dos ficheiros oficiais. Cada número tem a sua fonte.</p>
     </header>
@@ -26,7 +25,7 @@ import { RouterLink } from '@angular/router';
         <li>Antes de publicar, o programa verifica cada ficheiro. Se um ficheiro oficial não puder ser lido por inteiro, nada é publicado:
             o site continua com os dados anteriores e mostra a data em que foram verificados.</li>
         <li>Se um valor mudar, face à versão anterior do ficheiro oficial, mais do que os limites que o programa verifica (por exemplo, uma votação que deixa de
-            estar no ficheiro, ou uma contagem que desce para menos de metade), é publicado tal como o ficheiro o dá, com uma nota que indica o valor anterior.</li>
+            estar no ficheiro, ou uma contagem que desce para menos de metade ou passa a mais do dobro), é publicado tal como o ficheiro o dá, com uma nota que indica o valor anterior.</li>
         <li>Guardamos uma cópia inalterada de cada ficheiro oficial num arquivo. Quando disponível, o botão
             <span class="chip">fonte</span> tem a ligação para essa cópia.</li>
         <li>Nenhum valor, título ou resumo é gerado por inteligência artificial.</li>
@@ -76,9 +75,10 @@ import { RouterLink } from '@angular/router';
     </section>
   `,
   styles: `
-    :host { display: grid; gap: 28px; max-width: 720px; }
-    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; }
-    h2 { margin: 0 0 10px; padding-top: 20px; border-top: 1px solid var(--line); font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -.01em; }
+    /* Full page width, as every page; the text keeps a comfortable line length. */
+    :host { display: grid; gap: 28px; }
+    h2 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -.01em; }
+    p, li { max-width: 70ch; }
     p { margin: 0 0 8px; }
     .lede { margin: 0; font-size: 17px; color: var(--muted); }
     .band { padding: 18px 20px; background: var(--band); border-radius: var(--radius); }

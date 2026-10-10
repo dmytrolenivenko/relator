@@ -57,9 +57,11 @@ if (activityFile && activityFile.contested !== contested) {
 }
 
 // Approved in the final overall vote: the final vote votes.json links to each first-reading vote (finalResult), the one /votacoes shows.
+// Also the rule of /iniciativas and the party pages (lib/activity.mjs): final overall votes that disagree give no result.
+const finalAgrees = iniId => !activityFile || !!activityFile.initiatives?.[iniId]?.finalApproved;
 const approvedByIni = new Map();
 for (const r of votes) {
-  if (r.kind !== 'lei' || r.finalResult?.value !== 'Aprovado' || !r.dates.finalGlobal) continue;
+  if (r.kind !== 'lei' || r.finalResult?.value !== 'Aprovado' || !r.dates.finalGlobal || !finalAgrees(r.iniId)) continue;
   const known = approvedByIni.get(r.iniId);
   if (!known || r.dates.finalGlobal > known.dates.finalGlobal || (r.dates.finalGlobal === known.dates.finalGlobal && Number(r.id) < Number(known.id))) {
     approvedByIni.set(r.iniId, r);
@@ -77,6 +79,7 @@ const APPROVED_RULE =
   'Projetos e propostas de lei (IniDescTipo) com votação na generalidade nesta legislatura cuja votação final global tem o resultado "Aprovado" (campo resultado, sem alterações). ' +
   'Votação final global = a mesma que a página Votações mostra: a única da fase "Votação final global" ou, havendo várias (uma por texto), ' +
   'a única com a mesma descrição oficial (Votacao[].descricao) que a votação na generalidade; sem essa correspondência, a iniciativa não conta. ' +
+  'Uma iniciativa cujas votações finais globais têm resultados diferentes não conta (a mesma regra da página Iniciativas). ' +
   'Cada iniciativa conta uma vez. Projetos de resolução não entram.';
 
 const numbers = {

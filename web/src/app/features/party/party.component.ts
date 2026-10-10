@@ -1,9 +1,9 @@
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ActivityService } from '../../core/activity.service';
-import { pageTitle } from '../../core/page-title';
+import { noIndex, pageTitle } from '../../core/page-title';
 import { TermComponent } from '../../core/glossary/term.component';
 import { ActivityFile, Initiative, PartyActivity } from '../../core/models/activity.models';
 import { Position, Vote } from '../../core/models/vote.models';
@@ -16,6 +16,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { BIO_URL, GROUPS_URL, REGISTER_URL, partyCardItems, registerDate } from '../../core/provenance/party-receipts';
 import { NO_THEME_LABEL, allyItems, closestItems, contestedItems, lawItems, profileItems, proposalItems, themeItems } from './activity-receipts';
 import { InitiativeListComponent } from './initiative-list.component';
+import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { VoteListComponent } from './vote-list.component';
 
 /** Rows shown in a pair's list before "Ver todas" (same as every other list on the page). */
@@ -27,6 +28,8 @@ const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x ===
   selector: 'vp-party',
   standalone: true,
   imports: [RouterLink, SourceChipComponent, TermComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet],
+  // The party's colour (--pc): the stripe by its name and its own bars (party-colors.ts, "cores indicativas").
+  host: { '[style.--pc]': 'pc()' },
   templateUrl: './party.component.html',
   styleUrl: './party.component.css'
 })
@@ -37,9 +40,22 @@ export class PartyComponent {
   private readonly file = toSignal(inject(PartiesService).file$);
 
   readonly legislature = computed(() => this.file()?.legislature ?? '');
-  private readonly title = pageTitle(() => this.loaded() ? this.party()?.name.value ?? 'Partido não encontrado' : null);
+  private readonly title = pageTitle(
+    () => this.loaded() ? this.party()?.name.value ?? 'Partido não encontrado' : null,
+    () => {
+      const p = this.party();
+      if (!p) return null;
+      return p.inParliament
+        ? `${p.name.value} (${p.code}) na Assembleia da República: como vota, o que propõe e os seus deputados, com a fonte de cada número.`
+        : `${p.name.value} (${p.code}): registo no Tribunal Constitucional, com a fonte de cada dado.`;
+    }
+  );
+  private readonly notFound = noIndex(() => this.loaded() && !this.party());
   readonly loaded = computed(() => this.file() !== undefined);
   readonly party = computed(() => this.file()?.parties.find(p => p.slug === this.slug()));
+  readonly pc = computed(() => partyColor(this.party()?.code ?? ''));
+  readonly color = partyColor;
+  readonly colorRule = PARTY_COLOR_RULE;
 
   /** Deputies of this party the official file gives no current situation for (not counted in the seats). */
   readonly gap = computed(() => (this.file()?.noCurrentStatus?.deputies ?? []).filter(x => x.party === this.party()?.code));
@@ -52,12 +68,12 @@ export class PartyComponent {
 
   /**
    * Initiatives by type for the bar, largest first: one segment per type, so every segment opens its own list
-   * (no "Outras"). Shades run from the site green to light green; the type rows carry the same swatch.
+   * (no "Outras"). Shades run from the party's colour to a light tint of it; the type rows carry the same swatch.
    */
   readonly typeParts = computed(() => {
     const ps = [...(this.activity()?.proposals ?? [])].sort((a, b) => b.count - a.count);
     const last = Math.max(1, ps.length - 1);
-    return ps.map((p, i) => ({ label: p.type, count: p.count, color: `color-mix(in oklab, var(--green) ${100 - Math.round(80 * i / last)}%, var(--green-soft))` }));
+    return ps.map((p, i) => ({ label: p.type, count: p.count, color: `color-mix(in oklab, var(--pc) ${100 - Math.round(75 * i / last)}%, var(--surface))` }));
   });
 
   /** First-reading outcome of the party's bills, one linked segment each; key = the /iniciativas ?generalidade= value. */
@@ -131,6 +147,14 @@ export class PartyComponent {
 
   /** Which count is expanded into its list: "type:…", "theme:…", "approved" or "pos:{scope}:{position}". */
   readonly open = signal<string | null>(null);
+
+  /** #o-que-propoe, #como-vota, #com-quem-vota: the section, once the activity is in. */
+  private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
+  private readonly toFragment = effect(() => {
+    const id = this.fragment();
+    if (!id || !this.activity()) return;
+    setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
+  });
 
   /** "?votos=C" (from the Partidos page chart): opens that position's list in "Como vota" and scrolls to it. */
   readonly votos = input<string>();

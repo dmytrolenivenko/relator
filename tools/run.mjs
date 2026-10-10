@@ -77,6 +77,7 @@ const flagItems = [
   ...(readStaged('votes.json').flags ?? []),
   ...(readStaged('deputies.json').flags ?? []),
   ...(readStaged('glossary.json').flags ?? []),
+  ...(readStaged(path.join('deputados', 'shared.json')).flags ?? []),
   ...fs.readdirSync(path.join(STAGING, 'deputados')).filter(f => /^\d+\.json$/.test(f)).flatMap(f => {
     const page = readStaged(path.join('deputados', f));
     return (page.flags ?? []).map(x => ({ kind: 'deputy', id: page.id, name: page.name, ...x }));

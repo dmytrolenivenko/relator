@@ -7,58 +7,35 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { NO_THEME } from '../votes/vote-receipts';
 
 /**
- * "Explorar por tema": one chip per option of the /votacoes theme filter, in the official committee
- * order (not by count), each opening /votacoes with that filter. Counts from summary.json.
+ * "Explorar por tema": one bar per option of the /votacoes theme filter, most votes first (ties in the official
+ * committee order), each opening /votacoes with that filter. Counts from summary.json.
  */
 @Component({
   selector: 'vp-home-themes',
   standalone: true,
   imports: [RouterLink, SourceChipComponent],
   template: `
-    <div class="head">
-      <div class="title-row">
-        <h2 id="themes-title">Explorar por tema</h2>
-        <vp-src [items]="items()" title="Votações por tema" />
-      </div>
-      <p class="note">Tema = a comissão parlamentar competente. Número de votações na generalidade de cada uma, pela ordem oficial das comissões.</p>
+    <div class="section-head">
+      <h2 id="themes-title">Explorar por tema</h2>
+      <vp-src [items]="items()" title="Votações por tema" />
     </div>
-    <ul class="chips">
-      @for (t of themes(); track t.id) {
+    <p class="section-note">Tema = a comissão parlamentar competente. Votações na generalidade de cada uma, da que tem mais para a que tem menos; as que não têm votações não aparecem (estão na fonte). Clica num tema para ver as votações.</p>
+    <!-- The same ranked bars as a party's themes; each row opens /votacoes with that theme. -->
+    <ul class="hbars">
+      @for (t of ranked(); track t.id) {
         <li>
-          @if (t.count.value) {
-            <a routerLink="/votacoes" [queryParams]="{ tema: t.id ?? 'none' }" [class.none]="!t.id">
-              <span class="name">{{ t.name ?? noTheme }}</span>
-              <span class="n">{{ t.count.value }}<span class="sr-only"> {{ t.count.value === 1 ? 'votação' : 'votações' }}</span></span>
-            </a>
-          } @else {
-            <span class="chip off">
-              <span class="name">{{ t.name ?? noTheme }}</span>
-              <span class="n">0<span class="sr-only"> votações</span></span>
-            </span>
-          }
+          <a class="hbar" routerLink="/votacoes" [queryParams]="{ tema: t.id ?? 'none' }" [class.none]="!t.id">
+            <span class="hbar-label">{{ t.name ?? noTheme }}</span>
+            <span class="hbar-track"><i [style.width.%]="100 * t.count.value / max()"></i></span>
+            <span class="hbar-n">{{ t.count.value }}<span class="sr-only"> {{ t.count.value === 1 ? 'votação' : 'votações' }}</span></span>
+          </a>
         </li>
       }
     </ul>
   `,
   styles: `
-    :host { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-    .head { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); }
-    .title-row { display: flex; align-items: baseline; gap: 10px; }
-    h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }
-    .note { margin: 0; font-size: 14px; color: var(--muted); }
-    .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-    .chips a, .chip {
-      display: inline-flex; align-items: baseline; gap: 10px; min-height: 40px; padding: 9px 12px; border: 1px solid var(--line-strong);
-      border-radius: 6px; background: var(--surface); color: var(--green); text-decoration: none; font-size: 14px; line-height: 1.35;
-      transition: border-color .15s, box-shadow .15s;
-    }
-    .chips a:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-    .n { color: var(--ink); }
-    /* Zero votes: not a link, so tinted and borderless. */
-    .chip.off { color: var(--muted); background: var(--band); border-color: transparent; }
-    .chip.off .n { color: var(--muted); }
-    .name { overflow-wrap: anywhere; }
-    .n { font-weight: 600; font-variant-numeric: tabular-nums; }
+    :host { display: grid; gap: 10px; min-width: 0; align-content: start; }
+    .none .hbar-label { color: var(--muted); }
   `
 })
 export class HomeThemesComponent {
@@ -67,6 +44,10 @@ export class HomeThemesComponent {
   readonly src = input.required<SourceRef>();
 
   readonly noTheme = NO_THEME;
+
+  /** Themes with votes, most first ("no committee" last); a tie keeps the official order (a stable sort). */
+  readonly ranked = computed(() => this.themes().filter(t => t.count.value).sort((a, b) => (a.id ? 0 : 1) - (b.id ? 0 : 1) || b.count.value - a.count.value));
+  readonly max = computed(() => Math.max(1, ...this.ranked().map(t => t.count.value)));
 
   /** The list's rule first, then every count with its own rule. */
   readonly items = computed<ReceiptItem[]>(() => {

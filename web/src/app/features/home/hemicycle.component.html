@@ -5,10 +5,13 @@
       <vp-src [src]="totalSeatsSrc()" label="Lugares contados" [value]="d.totalSeats" [verifyUrl]="groupsUrl" />
     </div>
 
-    <!-- The pointer picks the closest seat (no need to hit a dot); a click opens that deputy. Keyboard: the legend's party links. -->
-    <svg class="seat-map" viewBox="0 0 520 282" role="img" [class.hl]="hovered()" [class.picking]="picked()?.id"
-         [attr.aria-label]="'Os ' + d.totalSeats + ' lugares contados, um ponto por deputado, por partido'"
-         (pointermove)="pointAt($event)" (pointerdown)="press($event)" (pointerleave)="$event.pointerType !== 'touch' && leave()" (click)="open()">
+    <!-- The pointer picks the closest seat (no need to hit a dot); a click opens that deputy.
+         Keyboard: the arrows walk the seats left to right (the caption below reads the name), Enter opens. -->
+    <svg class="seat-map" viewBox="0 0 520 282" role="img" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter"
+         [class.hl]="hovered()" [class.picking]="picked()?.id"
+         [attr.aria-label]="'Os ' + d.totalSeats + ' lugares contados, um ponto por deputado, por partido. Usa as setas para percorrer os lugares e Enter para abrir o deputado.'"
+         (pointermove)="pointAt($event)" (pointerdown)="press($event)" (pointerleave)="$event.pointerType !== 'touch' && leave()" (click)="open()"
+         (keydown)="onKey($event)" (blur)="blurred()">
       @for (s of seats(); track $index) {
         <circle [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR" [attr.fill]="s.color" [class.on]="hovered() === s.code" />
       }
@@ -25,7 +28,7 @@
         } @else {
           <span>Lugar sem deputado nomeado no ficheiro</span>
         }
-        @if (pickedParty(); as p) { <a class="party" [routerLink]="['/partido', p.slug]">{{ p.code }} · {{ p.seats.value }} lugares</a> }
+        @if (pickedParty(); as p) { <a class="party" [routerLink]="['/partido', p.slug]">{{ p.code }} · {{ p.seats.value }} {{ p.seats.value === 1 ? 'lugar' : 'lugares' }}</a> }
       } @else {
         <span class="hint mouse">Passa por cima dos lugares para ver cada deputado. Clica para abrir.</span>
         <span class="hint touch">Toca num lugar para ver o deputado.</span>
