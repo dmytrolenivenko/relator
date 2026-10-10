@@ -184,16 +184,27 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     .filters .choice { flex-basis: 100%; }
     .party-pick, .reset-phone { display: none; }
     .reset-phone { flex: none; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; padding: 0 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-    @media (max-width: 560px) {
-      .filters .choice.parties { display: none; }
-      .filters label { flex: 1 1 140px; }
-      .filters .search { flex-basis: 100%; }
-      .party-pick { display: block; flex: 1 1 auto; }
-      .reset-phone { display: block; }
-    }
     .filters label { flex: 0 1 220px; }
     .filters .search { flex: 1 1 240px; }
     input, select { width: 100%; }
+    /* Phones: the four filters in a 2 × 2 grid (party, name / district, order), "Limpar filtros" on its own line under them. */
+    @media (max-width: 560px) {
+      .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      /* Party and name each on a full line; district and order side by side. */
+      .party-pick, .filters .search { grid-column: 1 / -1; }
+      .filters .choice.parties { display: none; }
+      .party-pick { display: block; min-width: 0; }
+      /* One line each, so the four boxes stay the same height. */
+      .filters select { position: relative; padding-right: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      /* The arrow on its own white patch, drawn by the label (above the select), so cut-off text ends under it, never through it. */
+      .filters label:has(select) { position: relative; }
+      .filters label:has(select)::after { content: ''; position: absolute; top: 1px; right: 1px; bottom: 1px; width: 34px; border-radius: 0 5px 5px 0; pointer-events: none;
+        background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23046A38' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 8px no-repeat; }
+      .filters select::picker-icon { visibility: hidden; }
+      .party-pick ::ng-deep .drop-v { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .party-pick ::ng-deep .drop-btn b { flex: none; }
+      .reset-phone { display: block; grid-column: 1 / -1; order: 1; justify-self: start; }
+    }
     .people i, .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
     /* Same count line as /iniciativas and /votacoes. */
     .hits { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 14px; color: var(--muted); }
@@ -259,6 +270,21 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
       .who { grid-column: 1 / -1; }
       .v { text-align: left; font-size: 14px; }
       .v::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 400; color: var(--muted); }
+    }
+    /* Phones: just the name, party · district and the open button; ranked by a count, only that count, on the right. */
+    @media (max-width: 560px) {
+      .stats-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .who { grid-column: auto; }
+      .stats-row .v:not(.on) { display: none; }
+      .stats-row .v.on { text-align: right; }
+      /* The open button at the right edge, centred on the row, the same place on every row. */
+      .stats-row { position: relative; padding-right: 52px; }
+      /* The leader tag drops under the name when there is no room, instead of running into the number. */
+      .who .tag { display: inline-block; margin: 2px 0 0 6px; }
+      .stats-row { column-gap: 12px; }
+      .stats-row .toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); margin-left: 0; width: 36px; height: 32px; }
+      .stats-row .v.on::before { display: none; } /* "Ordenar por" above already says which count it is */
+      .who .pos { display: none; }
     }
     /* Everyone, compact rows: dot, name, party · district. */
     .people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 0 24px; }

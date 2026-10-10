@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Vote } from '../../core/models/vote.models';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { VoteColumnsComponent } from './vote-columns.component';
+import { VoteBarComponent } from './vote-bar.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItems } from './vote-receipts';
 
@@ -13,13 +13,27 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
 @Component({
   selector: 'vp-vote-card',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteColumnsComponent, CopyLinkComponent],
+  imports: [RouterLink, SourceChipComponent, VoteBarComponent, CopyLinkComponent],
+  // In a list: the result in its own column (a strip on top when the card is narrow), as /iniciativas.
+  host: { '[class.boxed]': 'linkTitle()' },
   template: `
     @let v = vote();
+    <div class="card" [class.boxed]="linkTitle()">
+    @if (linkTitle()) {
+      <div class="st">
+        <span class="k">Na generalidade</span>
+        <span class="v" [class.ok]="v.result.value === 'Aprovado'" [class.no]="v.result.value === 'Rejeitado'">{{ v.result.value ?? 'A fonte não indica' }}</span>
+        <span class="s">{{ date(v.dates.generalidade) }}</span>
+        @if (v.finalResult) {
+          <span class="fin" [class.ok]="v.finalResult.value === 'Aprovado'" [class.no]="v.finalResult.value === 'Rejeitado'">Votação final global: {{ v.finalResult.value }} ({{ date(v.dates.finalGlobal) }})</span>
+        }
+      </div>
+    }
+    <div class="body">
     <div class="item-meta">
       <b>{{ v.type.value }} {{ v.number }}</b>
-      <span>{{ date(v.dates.generalidade) }}</span>
-      <span>{{ v.theme.name ?? noTheme }}</span>
+      @if (!linkTitle()) { <span>{{ date(v.dates.generalidade) }}</span> }
+      <span class="th">{{ v.theme.name ?? noTheme }}</span>
       <vp-src [items]="items(v)" [title]="v.type.value + ' ' + v.number" />
     </div>
 
@@ -40,8 +54,10 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
     }
 
     <div class="item-line">
+      @if (!linkTitle()) {
       <span class="result" [class.ok]="v.result.value === 'Aprovado'" [class.no]="v.result.value === 'Rejeitado'">{{ v.result.value ?? 'A fonte não indica' }}</span>
       @if (v.finalResult) { <span>Votação final global: {{ v.finalResult.value }} ({{ date(v.dates.finalGlobal) }})</span> }
+      }
       <span>Proposto por {{ authorText(v) }}</span>
     </div>
 
@@ -51,7 +67,7 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
     @if (v.unanimous && !v.conflict) {
       <p class="unan">Marcada como unânime no ficheiro oficial.@if (v.vote.line && !compact()) { Linha oficial: {{ v.vote.line }} }</p>
     } @else if (v.vote.positions) {
-      <vp-vote-columns [vote]="v" [parties]="parties()" [highlight]="highlight()" />
+      <vp-vote-bar [vote]="v" [parties]="parties()" [highlight]="highlight()" />
       @if (dissent(v).length && !compact()) {
         <details class="dissent" [open]="!linkTitle()">
           <summary>
@@ -72,12 +88,36 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
       <a [href]="v.links.official" target="_blank" rel="noopener">Página oficial ↗</a>
       @if (v.links.text) { <a [href]="v.links.text" target="_blank" rel="noopener">Texto integral ↗</a> }
       @if (v.links.notaTecnica && !compact()) { <a [href]="v.links.notaTecnica" target="_blank" rel="noopener">Nota técnica ↗</a> }
-      <vp-copy-link [path]="'/votacao/' + v.id" />
+      <vp-copy-link class="copy" [path]="'/votacao/' + v.id" />
+    </div>
+    </div>
     </div>
   `,
   styles: `
     /* A row of a list (.items, styles.css): no box of its own. On the vote's page the title is the page heading. */
-    :host { display: grid; gap: 8px; min-width: 0; }
+    :host { display: block; min-width: 0; container-type: inline-size; }
+    .card { display: grid; gap: 8px; min-width: 0; }
+    .body { display: grid; gap: 8px; min-width: 0; }
+    .item-meta b { font-weight: 500; }
+    /* In a list: a light box, the result in a tinted column on the left. */
+    .card.boxed { grid-template-columns: 150px minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+    .card.boxed .body { padding: 14px 16px; }
+    .st { background: var(--band); padding: 14px; display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+    .st .k { font-size: 11.5px; }
+    .st .v { font-size: 17px; font-weight: 600; color: var(--ink); }
+    .st .ok { color: #1F6A33; }
+    .st .no { color: #9E2B20; }
+    .st .fin { margin-top: 8px; font-weight: 600; line-height: 1.35; }
+    /* Narrow card (a phone, or a narrow column): the result is a strip on top. */
+    @container (max-width: 560px) {
+      .card.boxed { grid-template-columns: minmax(0, 1fr); }
+      .st { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 12px; }
+      .st .v { font-size: 15px; }
+      .st .fin { margin-top: 0; flex-basis: 100%; }
+      .card.boxed .body { padding: 12px; }
+      /* As the phone design: the theme and the copy link stay on the vote's own page. */
+      .card.boxed .th, .card.boxed .copy { display: none; }
+    }
     h3 { margin: 0; font: inherit; }
     h1 { margin: 0; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; text-wrap: pretty; }
     .unan { margin: 0; font-size: 13px; color: var(--muted); white-space: pre-line; }

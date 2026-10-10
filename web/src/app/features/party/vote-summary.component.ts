@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { Vote } from '../../core/models/vote.models';
 import { RouterLink } from '@angular/router';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { VoteColumnsComponent } from '../votes/vote-columns.component';
+import { VoteBarComponent } from '../votes/vote-bar.component';
 import { ptDate, voteItems } from '../votes/vote-receipts';
 
 /**
@@ -12,7 +12,7 @@ import { ptDate, voteItems } from '../votes/vote-receipts';
 @Component({
   selector: 'vp-vote-summary',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteColumnsComponent],
+  imports: [RouterLink, SourceChipComponent, VoteBarComponent],
   template: `
     @if (vote(); as v) {
       <div class="item-line">
@@ -29,7 +29,7 @@ import { ptDate, voteItems } from '../votes/vote-receipts';
         <a class="open" [routerLink]="['/votacao', v.id]">Ver a votação ›</a>
       </div>
       @if ((!v.unanimous || v.conflict) && v.vote.positions) {
-        <vp-vote-columns [vote]="v" [parties]="parties()" [highlight]="highlight()" />
+        <vp-vote-bar [vote]="v" [parties]="parties()" [highlight]="highlight()" />
       }
     }
   `,

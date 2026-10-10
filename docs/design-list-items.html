@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · listas: 10 opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --ls:#C9D1CC; --g:#046A38; --g2:#03552D; --gs:#EEF5F0; --band:#F5F7F5;
+  --f:#2E8540; --a:#B9C1BB; --c:#C0392B; --sans:'Schibsted Grotesk', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ECEFEC; color: var(--ink); font-family: var(--sans); }
+a { color: var(--g); } a:hover { color: var(--g2); }
+.page { max-width: 1440px; margin: 0 auto; padding: 32px 24px 80px; }
+.page > h1 { margin: 0 0 6px; font-size: 30px; }
+.page > p { margin: 0 0 28px; color: var(--muted); }
+nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 28px; font-size: 14px; font-weight: 600; }
+.opt { background: #fff; border-radius: 12px; padding: 24px 28px 32px; margin-bottom: 32px; }
+.opt > h2 { margin: 0 0 4px; font-size: 22px; }
+.opt > p.why { margin: 0 0 20px; color: var(--muted); font-size: 14px; max-width: 900px; }
+.devs { display: flex; gap: 48px; align-items: flex-start; flex-wrap: wrap; }
+.dl { margin: 0 0 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #7A857F; }
+.desk { width: 880px; max-width: 100%; }
+.mob { width: 375px; flex: none; }
+.phone { padding: 18px 16px; border: 1px solid var(--ls); border-radius: 28px; }
+.sh { margin: 22px 0 6px; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+.sh:first-child { margin-top: 0; }
+
+/* Shared bits */
+.src { font: 600 13px var(--sans); color: var(--g); background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--ls); text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.sq { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex: none; }
+.sq.F { background: var(--f); } .sq.A { background: var(--a); } .sq.C { background: var(--c); }
+.res { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.res.ok { background: #E3F1E7; color: #1F6A33; } .res.no { background: #F8E3E1; color: #9E2B20; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; font-weight: 600; }
+.acts a { text-underline-offset: 3px; text-decoration-color: var(--ls); }
+.who { display: inline-flex; align-items: center; gap: 6px; }
+.pt { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.tt { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.tt a { color: var(--ink); text-decoration: none; }
+.tt a:hover { color: var(--g); text-decoration: underline; }
+.meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 600; }
+.meta .src { margin-left: auto; }
+.mob .meta .th { flex-basis: 100%; order: 3; }
+.mob .tt { font-size: 16px; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13.5px; color: var(--muted); }
+.pos { display: flex; flex-direction: column; gap: 4px; }
+.pg { display: flex; gap: 10px; align-items: baseline; font-size: 13px; }
+.pl { display: inline-flex; align-items: center; gap: 6px; width: 84px; flex: none; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+
+/* 1 · Arrumado */
+.o1 .it { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+
+/* 2 · Coluna da data */
+.o2 .it { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.o2 .date { display: flex; flex-direction: column; gap: 2px; }
+.o2 .date .d { font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.o2 .date .m { font-size: 13px; font-weight: 500; }
+.o2 .date .k { font-size: 11px; color: var(--muted); }
+.o2 .body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.o2 .mob .it { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; }
+.o2 .mob .date .d { font-size: 22px; }
+
+/* 3 · Estado primeiro */
+.o3 .list { display: flex; flex-direction: column; gap: 10px; }
+.o3 .it { display: grid; grid-template-columns: 150px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.o3 .st { background: var(--band); padding: 14px; display: flex; flex-direction: column; gap: 3px; }
+.o3 .st .k { font-size: 11.5px; color: var(--muted); }
+.o3 .st .v { font-size: 17px; font-weight: 600; }
+.o3 .st .v.ok { color: #1F6A33; } .o3 .st .v.no { color: #9E2B20; }
+.o3 .st .s { font-size: 12px; color: var(--muted); }
+.o3 .st .fin { margin-top: 8px; font-size: 12px; color: #1F6A33; font-weight: 600; }
+.o3 .body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.o3 .inl { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; }
+.o3 .inl > span { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.o3 .inl .pl { width: auto; }
+.o3 .mob .it { grid-template-columns: 1fr; }
+.o3 .mob .st { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 14px; }
+.o3 .mob .st .fin { margin-top: 0; flex-basis: 100%; }
+
+/* 4 · Tabela */
+.o4 .thead, .o4 .row { display: grid; grid-template-columns: 140px minmax(0, 1fr) 90px 92px 150px; column-gap: 16px; align-items: start; }
+.o4 .thead { padding: 0 4px 8px; border-bottom: 1px solid var(--ls); font-size: 12px; font-weight: 600; color: var(--muted); }
+.o4 .row { padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.o4 .num { font-weight: 600; } .o4 .num small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.o4 .ttl { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.o4 .tt { font-size: 15px; }
+.o4 .th { font-size: 12.5px; color: var(--muted); }
+.o4 .state { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.o4 .state .fin { font-size: 12px; color: #1F6A33; font-weight: 600; }
+.o4 .acts { font-size: 12.5px; gap: 4px 14px; }
+.strip { display: flex; flex-wrap: wrap; gap: 3px; }
+.cell { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; padding: 1px 5px 1px 3px; border-radius: 3px; background: var(--band); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 4px 0; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.o4 .mob .thead { display: none; }
+.o4 .mob .row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; column-gap: 10px; }
+.o4 .mob .ttl { grid-column: 1 / -1; order: 3; }
+.o4 .mob .au { order: 4; } .o4 .mob .dt { display: none; } .o4 .mob .state { order: 2; align-items: flex-end; }
+
+/* 5 · Cartões em grelha */
+.o5 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.o5 .it { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--ls); border-radius: 8px; background: #fff; }
+.o5 .it:hover { border-color: var(--g); box-shadow: 0 0 0 1px var(--g); }
+.o5 .top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 13px; color: var(--muted); }
+.o5 .top b { color: var(--ink); }
+.o5 .tt { font-size: 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.o5 .more { font: 600 12.5px var(--sans); color: var(--g); background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.o5 .foot { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; }
+.o5 .mob .grid { grid-template-columns: 1fr; }
+
+/* 6 · Linha do tempo */
+.o6 .tl { position: relative; padding-left: 132px; }
+.o6 .tl::before { content: ''; position: absolute; left: 112px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.o6 .it { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 0 0 26px; }
+.o6 .it::before { content: ''; position: absolute; left: -26px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2px solid var(--g); }
+.o6 .when { position: absolute; left: -132px; top: 1px; width: 92px; text-align: right; font-size: 13px; font-weight: 600; }
+.o6 .when small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.o6 .mob .tl { padding-left: 24px; }
+.o6 .mob .tl::before { left: 4px; }
+.o6 .mob .it::before { left: -25px; }
+.o6 .mob .when { position: static; width: auto; text-align: left; }
+.o6 .mob .when small { display: inline; margin-left: 6px; }
+
+/* 7 · Título em destaque */
+.o7 .it { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 8px 28px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.o7 .tt { font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
+.o7 .main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.o7 .line { font-size: 13.5px; color: var(--muted); }
+.o7 .line b { color: var(--ink); font-weight: 600; }
+.o7 .side { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; font-size: 13.5px; font-weight: 600; }
+.o7 .side a { text-underline-offset: 3px; text-decoration-color: var(--ls); }
+.o7 .mob .it { grid-template-columns: 1fr; }
+.o7 .mob .tt { font-size: 18px; }
+.o7 .mob .side { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
+
+/* 8 · Barra de votos */
+.o8 .it { display: flex; flex-direction: column; gap: 10px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.o8 .vb { display: flex; gap: 2px; height: 12px; border-radius: 4px; overflow: hidden; }
+.o8 .vb span.F { background: var(--f); } .o8 .vb span.A { background: var(--a); } .o8 .vb span.C { background: var(--c); }
+.o8 .vrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; font-size: 13px; }
+.o8 .vrow > div { display: flex; flex-direction: column; gap: 4px; }
+.o8 .vrow .h { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.o8 .vrow .h b { color: var(--ink); }
+.o8 .phase { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.o8 .phase .pill { padding: 2px 8px; border-radius: 4px; background: var(--band); color: var(--ink); font-weight: 600; }
+.o8 .mob .vrow { grid-template-columns: 1fr; }
+.o8 .mob .vrow > div { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.o8 .mob .vrow .h { width: 96px; }
+
+/* 9 · Resumo e detalhe */
+.o9 details { border-bottom: 1px solid var(--line); }
+.o9 summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto 28px; gap: 14px; align-items: center; padding: 12px 4px; }
+.o9 summary::-webkit-details-marker { display: none; }
+.o9 summary:hover { background: var(--gs); }
+.o9 summary .n { font-size: 13px; font-weight: 600; }
+.o9 summary .n small { display: block; font-weight: 400; color: var(--muted); }
+.o9 summary .t { font-size: 15px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.o9 summary .chev { width: 28px; height: 26px; border-radius: 6px; background: var(--gs); display: grid; place-items: center; }
+.o9 summary .chev::after { content: ''; width: 6px; height: 6px; border: solid var(--g); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.o9 details[open] summary .chev::after { transform: translateY(1px) rotate(-135deg); }
+.o9 details[open] summary .t { -webkit-line-clamp: unset; }
+.o9 .det { display: flex; flex-direction: column; gap: 10px; padding: 4px 4px 16px 168px; }
+.o9 .mob summary { grid-template-columns: minmax(0, 1fr) auto 28px; row-gap: 4px; }
+.o9 .mob summary .t { grid-column: 1 / -1; grid-row: 2; }
+.o9 .mob .det { padding-left: 4px; }
+
+/* 10 · Autor primeiro */
+.o10 .it { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.o10 .au { display: flex; flex-direction: column; gap: 6px; }
+.o10 .au .code { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; }
+.o10 .au .code i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.o10 .au small { font-size: 12px; color: var(--muted); }
+.o10 .body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.o10 .mob .it { grid-template-columns: 1fr; gap: 8px; }
+.o10 .mob .au { flex-direction: row; align-items: baseline; gap: 10px; }
+.o10 .mob .au .code { font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Iniciativas e votações · 10 opções</h1>
+  <p>Os mesmos dados reais em todas (2 iniciativas, 2 votações, uma com título muito longo). À esquerda o computador (880 px), à direita o telemóvel (375 px). Os links não navegam.</p>
+  <nav class="toc" id="toc"></nav>
+  <div id="opts"></div>
+</div>
+<script>
+const P = { 'PSD': '#F28C1E', 'CH': '#1F2A6B', 'PS': '#E8559A', 'IL': '#14A6DE', 'L': '#8CBF3F', 'PCP': '#D7141A', 'CDS-PP': '#0A6FC2', 'BE': '#8E1537', 'PAN': '#0B6E4F', 'JPP': '#29B3A6' };
+const ORDER = ['PSD', 'CH', 'PS', 'IL', 'L', 'PCP', 'CDS-PP', 'BE', 'PAN', 'JPP'];
+const POSL = { F: 'A favor', A: 'Abstenção', C: 'Contra' };
+
+const INI = [
+  { num: 'Proposta de Lei 110/XVII', type: 'Proposta de Lei', nr: '110/XVII', date: '08-10-2026', day: '8', mon: 'out', yr: '2026', theme: 'Comissão de Transparência e Estatuto dos Deputados', title: 'Orçamento do Estado para 2027', author: 'Governo', aColor: '#56625B', phase: 'Anúncio', phaseDate: '09-10-2026', fontes: 'Fontes (1)' },
+  { num: 'Projeto de Lei 807/XVII', type: 'Projeto de Lei', nr: '807/XVII', date: '08-10-2026', day: '8', mon: 'out', yr: '2026', theme: 'Nenhuma comissão marcada como competente', title: 'Aprova a orgânica da Polícia Marítima', author: 'PCP', aColor: P.PCP, phase: 'Entrada', phaseDate: '08-10-2026', fontes: 'Fontes (1)' }
+];
+const VOTES = [
+  { num: 'Proposta de Lei 82/XVII', type: 'Proposta de Lei', nr: '82/XVII', date: '17-07-2026', day: '17', mon: 'jul', yr: '2026', theme: 'Comissão de Assuntos Constitucionais, Direitos, Liberdades e Garantias',
+    title: 'Transpõe a Diretiva (UE) 2024/1712, relativa à prevenção e luta contra o tráfico de seres humanos e à proteção das vítimas, alterando o Código Penal, o Código de Processo Penal e à Lei n.º 104/2009, de 14 de setembro, e procede à criação da figura do Coordenador Nacional AntiTráfico de Seres Humanos e à designação do ponto focal para a referenciação transfronteiriça das vítimas',
+    result: 'Aprovado', ok: true, final: 'Aprovado na votação final global a 17-07-2026', author: 'Governo', aColor: '#56625B', fontes: 'Fontes (9)',
+    pos: { 'PSD': 'F', 'CH': 'A', 'PS': 'F', 'IL': 'F', 'L': 'F', 'PCP': 'F', 'CDS-PP': 'F', 'BE': 'F', 'PAN': 'F', 'JPP': 'F' } },
+  { num: 'Projeto de Resolução 1252/XVII', type: 'Projeto de Resolução', nr: '1252/XVII', date: '30-09-2026', day: '30', mon: 'set', yr: '2026', theme: 'Nenhuma comissão marcada como competente',
+    title: 'Travão Caixa: travar os juros do crédito à habitação', result: 'Rejeitado', ok: false, final: '', author: 'BE', aColor: P.BE, fontes: 'Fontes (9)',
+    pos: { 'PSD': 'C', 'CH': 'A', 'PS': 'A', 'IL': 'C', 'L': 'A', 'PCP': 'F', 'CDS-PP': 'C', 'BE': 'F', 'PAN': 'F', 'JPP': 'F' } }
+];
+
+/* Shared pieces */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const who = x => `<span class="who"><i class="dot" style="background:${x.aColor}"></i>Proposto por ${esc(x.author)}</span>`;
+const pt = c => `<span class="pt"><i class="dot" style="background:${P[c]}"></i>${c}</span>`;
+const groups = v => ['F', 'A', 'C'].map(k => ({ k, label: POSL[k], list: ORDER.filter(c => v.pos[c] === k) })).filter(g => g.list.length);
+const posRows = v => `<div class="pos">${groups(v).map(g => `<div class="pg"><span class="pl"><i class="sq ${g.k}"></i>${g.label}</span><span class="chips">${g.list.map(pt).join('')}</span></div>`).join('')}</div>`;
+const posInline = v => `<div class="inl">${groups(v).map(g => `<span><span class="pl"><i class="sq ${g.k}"></i>${g.label}</span>${g.list.map(pt).join('')}</span>`).join('')}</div>`;
+const strip = v => `<div class="strip">${ORDER.map(c => `<span class="cell" title="${c}: ${POSL[v.pos[c]]}"><i class="sq ${v.pos[c]}"></i>${c}</span>`).join('')}</div>`;
+const res = v => `<span class="res ${v.ok ? 'ok' : 'no'}">${v.result}</span>`;
+const fin = v => v.final ? `<span>${v.final}</span>` : '';
+const src = x => `<button class="src" type="button">${x.fontes}</button>`;
+const titleA = x => `<h4 class="tt"><a href="#">${esc(x.title)}</a></h4>`;
+const actsI = `<div class="acts"><a href="#">Página oficial ↗</a><a href="#">Copiar ligação</a></div>`;
+const actsV = `<div class="acts"><a href="#">Página oficial ↗</a><a href="#">Texto integral ↗</a><a href="#">Copiar ligação</a></div>`;
+const legend = `<div class="legend"><span><i class="sq F"></i>A favor</span><span><i class="sq A"></i>Abstenção</span><span><i class="sq C"></i>Contra</span></div>`;
+
+/* Each option: how one initiative and one vote look; wrap() joins the items of a section. */
+const OPTS = [
+  { name: 'Arrumado', why: 'O desenho atual, só arrumado: número, data e tema numa linha; título; autor e fase; votos por posição; ações.',
+    ini: i => `<article class="it"><div class="meta"><b>${i.num}</b><span>entrada ${i.date}</span><span class="th">${i.theme}</span>${src(i)}</div>${titleA(i)}<div class="facts">${who(i)}<span>Última fase: ${i.phase} (${i.phaseDate})</span></div>${actsI}</article>`,
+    vote: v => `<article class="it"><div class="meta"><b>${v.num}</b><span>${v.date}</span><span class="th">${v.theme}</span>${src(v)}</div>${titleA(v)}<div class="facts">${res(v)}${fin(v)}${who(v)}</div>${posRows(v)}${actsV}</article>` },
+
+  { name: 'Coluna da data', why: 'Uma coluna à esquerda com a data grande: a lista lê-se como um calendário, o resto fica igual.',
+    ini: i => `<article class="it"><div class="date"><span class="d">${i.day}</span><span class="m">${i.mon} ${i.yr}</span><span class="k">entrada</span></div><div class="body"><div class="meta"><b>${i.num}</b><span class="th">${i.theme}</span>${src(i)}</div>${titleA(i)}<div class="facts">${who(i)}<span>Última fase: ${i.phase} (${i.phaseDate})</span></div>${actsI}</div></article>`,
+    vote: v => `<article class="it"><div class="date"><span class="d">${v.day}</span><span class="m">${v.mon} ${v.yr}</span><span class="k">votação</span></div><div class="body"><div class="meta"><b>${v.num}</b><span class="th">${v.theme}</span>${src(v)}</div>${titleA(v)}<div class="facts">${res(v)}${fin(v)}${who(v)}</div>${posRows(v)}${actsV}</div></article>` },
+
+  { name: 'Estado primeiro', why: 'O estado (última fase, ou resultado) numa coluna clara à esquerda; no telemóvel passa a faixa em cima. Lê-se primeiro o que aconteceu.',
+    wrap: h => `<div class="list">${h}</div>`,
+    ini: i => `<article class="it"><div class="st"><span class="k">Última fase</span><span class="v">${i.phase}</span><span class="s">${i.phaseDate}</span></div><div class="body"><div class="meta"><b>${i.num}</b><span>entrada ${i.date}</span><span class="th">${i.theme}</span>${src(i)}</div>${titleA(i)}<div class="facts">${who(i)}</div>${actsI}</div></article>`,
+    vote: v => `<article class="it"><div class="st"><span class="k">Na generalidade</span><span class="v ${v.ok ? 'ok' : 'no'}">${v.result}</span><span class="s">${v.date}</span>${v.final ? '<span class="fin">Votação final global: Aprovado</span>' : ''}</div><div class="body"><div class="meta"><b>${v.num}</b><span class="th">${v.theme}</span>${src(v)}</div>${titleA(v)}<div class="facts">${who(v)}</div>${posInline(v)}${actsV}</div></article>` },
+
+  { name: 'Tabela', why: 'Colunas fixas: comparar muitas linhas de relance. Votos numa faixa de 10 partidos sempre pela mesma ordem. No telemóvel cada linha dobra num bloco.',
+    head: k => k === 'ini' ? '<div class="thead"><span>Iniciativa</span><span>Título</span><span>Autor</span><span>Entrada</span><span>Última fase</span></div>' : '<div class="thead"><span>Votação</span><span>Título e votos dos partidos</span><span>Autor</span><span>Data</span><span>Resultado</span></div>',
+    tail: k => k === 'vote' ? legend : '',
+    ini: i => `<div class="row"><span class="num">${i.nr}<small>${i.type}</small></span><div class="ttl">${titleA(i)}<span class="th">${i.theme}</span><div class="acts"><a href="#">Página oficial ↗</a><a href="#">Copiar ligação</a>${src(i)}</div></div><span class="who au"><i class="dot" style="background:${i.aColor}"></i>${i.author}</span><span class="dt" style="color:var(--muted)">${i.date}</span><div class="state"><b>${i.phase}</b><span style="color:var(--muted)">${i.phaseDate}</span></div></div>`,
+    vote: v => `<div class="row"><span class="num">${v.nr}<small>${v.type}</small></span><div class="ttl">${titleA(v)}<span class="th">${v.theme}</span>${strip(v)}<div class="acts"><a href="#">Página oficial ↗</a><a href="#">Texto integral ↗</a><a href="#">Copiar ligação</a>${src(v)}</div></div><span class="who au"><i class="dot" style="background:${v.aColor}"></i>${v.author}</span><span class="dt" style="color:var(--muted)">${v.date}</span><div class="state">${res(v)}${v.final ? '<span class="fin">Final global: Aprovado</span>' : ''}</div></div>` },
+
+  { name: 'Cartões em grelha', why: 'Dois cartões por linha no computador (o dobro no ecrã), um no telemóvel. Títulos longos dobram em 3 linhas com «Mostrar tudo».',
+    wrap: h => `<div class="grid">${h}</div>`,
+    ini: i => `<article class="it"><div class="top"><b>${i.num}</b>${src(i)}</div>${titleA(i)}<div class="facts">${who(i)}<span>entrada ${i.date}</span></div><div class="facts"><span>Última fase: ${i.phase} (${i.phaseDate})</span></div><div class="foot"><span style="color:var(--muted)">${i.theme}</span>${actsI}</div></article>`,
+    vote: v => `<article class="it"><div class="top"><b>${v.num}</b>${src(v)}</div>${titleA(v)}${v.title.length > 120 ? '<button class="more" type="button">Mostrar tudo</button>' : ''}<div class="facts">${res(v)}${who(v)}<span>${v.date}</span></div>${strip(v)}<div class="foot">${actsV}</div></article>` },
+
+  { name: 'Linha do tempo', why: 'Uma linha vertical com a data de cada evento: mostra o ritmo (vários no mesmo dia, semanas sem nada).',
+    wrap: h => `<div class="tl">${h}</div>`,
+    ini: i => `<article class="it"><span class="when">${i.date}<small>entrada</small></span><div class="meta"><b>${i.num}</b><span class="th">${i.theme}</span>${src(i)}</div>${titleA(i)}<div class="facts">${who(i)}<span>Última fase: ${i.phase} (${i.phaseDate})</span></div>${actsI}</article>`,
+    vote: v => `<article class="it"><span class="when">${v.date}<small>votação</small></span><div class="meta"><b>${v.num}</b><span class="th">${v.theme}</span>${src(v)}</div>${titleA(v)}<div class="facts">${res(v)}${fin(v)}${who(v)}</div>${posRows(v)}${actsV}</article>` },
+
+  { name: 'Título em destaque', why: 'O título manda (maior); os detalhes numa só linha cinzenta; as ações numa coluna à direita, sempre no mesmo sítio.',
+    ini: i => `<article class="it"><div class="main">${titleA(i)}<div class="line"><b>${i.num}</b> · entrada ${i.date} · ${i.theme}</div><div class="facts">${who(i)}<span>Última fase: ${i.phase} (${i.phaseDate})</span></div></div><div class="side"><a href="#">Página oficial ↗</a><a href="#">Copiar ligação</a>${src(i)}</div></article>`,
+    vote: v => `<article class="it"><div class="main">${titleA(v)}<div class="line"><b>${v.num}</b> · ${v.date} · ${v.theme}</div><div class="facts">${res(v)}${fin(v)}${who(v)}</div>${posRows(v)}</div><div class="side"><a href="#">Página oficial ↗</a><a href="#">Texto integral ↗</a><a href="#">Copiar ligação</a>${src(v)}</div></article>` },
+
+  { name: 'Barra de votos', why: 'Cada votação com uma barra fina de 10 partidos (a mesma cor que no resto do site) e três colunas por baixo. A barra conta partidos, não deputados.',
+    ini: i => `<article class="it"><div class="meta"><b>${i.num}</b><span>entrada ${i.date}</span><span class="th">${i.theme}</span>${src(i)}</div>${titleA(i)}<div class="phase">Última fase <span class="pill">${i.phase}</span>${i.phaseDate}</div><div class="facts">${who(i)}</div>${actsI}</article>`,
+    vote: v => { const g = groups(v); return `<article class="it"><div class="meta"><b>${v.num}</b><span>${v.date}</span><span class="th">${v.theme}</span>${src(v)}</div>${titleA(v)}<div class="facts">${res(v)}${fin(v)}${who(v)}</div><div class="vb">${g.map(x => `<span class="${x.k}" style="flex-grow:${x.list.length}"></span>`).join('')}</div><div class="vrow">${['F', 'A', 'C'].map(k => { const x = g.find(y => y.k === k); return `<div><span class="h"><i class="sq ${k}"></i>${POSL[k]} <b>${x ? x.list.length : 0}</b></span><span class="chips">${x ? x.list.map(pt).join('') : '<span style="color:var(--muted)">—</span>'}</span></div>`; }).join('')}</div>${actsV}</article>`; } },
+
+  { name: 'Resumo e detalhe', why: 'Fechado: uma linha por item (número, título em 2 linhas, estado). Abre com ▾ para o resto. Muito mais itens por ecrã; a primeira votação aparece aberta.',
+    ini: (i, n) => `<details${n === 0 ? ' open' : ''}><summary><span class="n">${i.nr}<small>${i.type} · ${i.date}</small></span><span class="t">${esc(i.title)}</span><span style="font-size:13px;font-weight:600">${i.phase}</span><span class="chev" aria-hidden="true"></span></summary><div class="det"><div class="meta"><span class="th">${i.theme}</span>${src(i)}</div><div class="facts">${who(i)}<span>Última fase: ${i.phase} (${i.phaseDate})</span></div>${actsI}</div></details>`,
+    vote: (v, n) => `<details${n === 0 ? ' open' : ''}><summary><span class="n">${v.nr}<small>${v.type} · ${v.date}</small></span><span class="t">${esc(v.title)}</span>${res(v)}<span class="chev" aria-hidden="true"></span></summary><div class="det"><div class="meta"><span class="th">${v.theme}</span>${src(v)}</div><div class="facts">${fin(v)}${who(v)}</div>${posRows(v)}${actsV}</div></details>` },
+
+  { name: 'Autor primeiro', why: 'Quem propôs vem primeiro, com a cor do partido: bom para quem segue um partido. O resto como na opção 1.',
+    ini: i => `<article class="it"><div class="au"><span class="code"><i style="background:${i.aColor}"></i>${i.author}</span><small>propôs a ${i.date}</small></div><div class="body"><div class="meta"><b>${i.num}</b><span class="th">${i.theme}</span>${src(i)}</div>${titleA(i)}<div class="facts"><span>Última fase: ${i.phase} (${i.phaseDate})</span></div>${actsI}</div></article>`,
+    vote: v => `<article class="it"><div class="au"><span class="code"><i style="background:${v.aColor}"></i>${v.author}</span><small>votado a ${v.date}</small></div><div class="body"><div class="meta"><b>${v.num}</b><span class="th">${v.theme}</span>${src(v)}</div>${titleA(v)}<div class="facts">${res(v)}${fin(v)}</div>${posRows(v)}${actsV}</div></article>` }
+];
+
+const section = (o, kind) => {
+  const items = (kind === 'ini' ? INI : VOTES).map((x, n) => o[kind](x, n)).join('');
+  return `<h3 class="sh">${kind === 'ini' ? 'Iniciativas' : 'Votações'}</h3>${o.head ? o.head(kind) : ''}${o.wrap ? o.wrap(items) : items}${o.tail ? o.tail(kind) : ''}`;
+};
+document.getElementById('toc').innerHTML = OPTS.map((o, n) => `<a href="#o${n + 1}">${n + 1} · ${o.name}</a>`).join('');
+document.getElementById('opts').innerHTML = OPTS.map((o, n) => `
+  <section class="opt o${n + 1}" id="o${n + 1}">
+    <h2>${n + 1} · ${o.name}</h2><p class="why">${o.why}</p>
+    <div class="devs">
+      <div class="desk"><p class="dl">Computador · 880 px</p>${section(o, 'ini')}${section(o, 'vote')}</div>
+      <div class="mob"><p class="dl">Telemóvel · 375 px</p><div class="phone">${section(o, 'ini')}${section(o, 'vote')}</div></div>
+    </div>
+  </section>`).join('');
+</script>
+</body>
+</html>

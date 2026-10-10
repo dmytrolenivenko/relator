@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · listas: 3 + 8, telemóvel</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --ls:#C9D1CC; --g:#046A38; --g2:#03552D; --gs:#EEF5F0; --band:#F5F7F5;
+  --f:#2E8540; --a:#B9C1BB; --c:#C0392B; --sans:'Schibsted Grotesk', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ECEFEC; color: var(--ink); font-family: var(--sans); }
+a { color: var(--g); } a:hover { color: var(--g2); }
+.page { max-width: 1680px; margin: 0 auto; padding: 32px 24px 80px; }
+.page > h1 { margin: 0 0 6px; font-size: 30px; }
+.page > p { margin: 0 0 24px; color: var(--muted); max-width: 900px; }
+.block { background: #fff; border-radius: 12px; padding: 24px 28px 32px; margin-bottom: 28px; }
+.block > h2 { margin: 0 0 4px; font-size: 22px; }
+.block > p.why { margin: 0 0 18px; color: var(--muted); font-size: 14px; max-width: 900px; }
+.phones { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+.ph { width: 375px; flex: none; }
+.ph h3 { margin: 0 0 4px; font-size: 16px; }
+.ph p.why { margin: 0 0 10px; font-size: 13px; color: var(--muted); min-height: 54px; }
+.phone { padding: 18px 16px; border: 1px solid var(--ls); border-radius: 28px; }
+.sh { margin: 22px 0 8px; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+.sh:first-child { margin-top: 0; }
+
+/* Shared */
+.src { font: 600 13px var(--sans); color: var(--g); background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--ls); text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+.sq { width: 9px; height: 9px; border-radius: 2px; display: inline-block; flex: none; }
+.sq.F { background: var(--f); } .sq.A { background: var(--a); } .sq.C { background: var(--c); }
+.res { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.res.ok { background: #E3F1E7; color: #1F6A33; } .res.no { background: #F8E3E1; color: #9E2B20; }
+.ph-tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--band); white-space: nowrap; }
+.acts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; font-weight: 600; }
+.acts a { text-underline-offset: 3px; text-decoration-color: var(--ls); }
+.who { display: inline-flex; align-items: center; gap: 6px; }
+.pt { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.tt { margin: 0; font-size: 16.5px; font-weight: 600; line-height: 1.35; }
+.tt a { color: var(--ink); text-decoration: none; }
+.tt a:hover { color: var(--g); text-decoration: underline; }
+.meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 600; }
+.meta .src { margin-left: auto; }
+.facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13.5px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.vb { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; }
+.vb span.F { background: var(--f); } .vb span.A { background: var(--a); } .vb span.C { background: var(--c); }
+.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.more { font: 600 12.5px var(--sans); color: var(--g); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+
+/* Desktop: 3 + 8 */
+.desk { width: 920px; max-width: 100%; }
+.desk .list { display: flex; flex-direction: column; gap: 10px; }
+.desk .it { display: grid; grid-template-columns: 150px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.desk .st { background: var(--band); padding: 14px; display: flex; flex-direction: column; gap: 3px; }
+.desk .st .k { font-size: 11.5px; color: var(--muted); }
+.desk .st .v { font-size: 17px; font-weight: 600; }
+.desk .st .v.ok { color: #1F6A33; } .desk .st .v.no { color: #9E2B20; }
+.desk .st .s { font-size: 12px; color: var(--muted); }
+.desk .st .fin { margin-top: 8px; font-size: 12px; color: #1F6A33; font-weight: 600; }
+.desk .body { padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.desk .vrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; font-size: 13px; }
+.desk .vrow > div { display: flex; flex-direction: column; gap: 4px; }
+.vh { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.vh b { color: var(--ink); }
+
+/* A · Essencial: no theme, no party names; the bar and its three counts; links reduced to two */
+.mA .it { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.mA .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.5px; color: var(--muted); }
+.mA .top b { color: var(--ink); }
+.mA .counts { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); }
+.mA .counts span { display: inline-flex; align-items: center; gap: 5px; }
+.mA .counts b { color: var(--ink); }
+
+/* B · Faixa de estado + partidos escondidos */
+.mB .it { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+.mB .band { background: var(--band); padding: 8px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 12.5px; color: var(--muted); }
+.mB .band .v { font-size: 15px; font-weight: 600; color: var(--ink); }
+.mB .band .v.ok { color: #1F6A33; } .mB .band .v.no { color: #9E2B20; }
+.mB .band .fin { flex-basis: 100%; color: #1F6A33; font-weight: 600; font-size: 12px; }
+.mB .body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.mB details summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; gap: 6px; }
+.mB details summary::-webkit-details-marker { display: none; }
+.mB .sumline { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--muted); }
+.mB .sumline .open { font-weight: 600; color: var(--g); }
+.mB details[open] .open::after { content: ' ▴'; } .mB details:not([open]) .open::after { content: ' ▾'; }
+.mB .plist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; font-size: 13px; }
+.mB .plist > div { display: flex; gap: 8px; align-items: baseline; }
+.mB .plist .vh { width: 92px; flex: none; }
+
+/* C · Linha única + toque para abrir */
+.mC .row { display: grid; grid-template-columns: minmax(0, 1fr) 74px; gap: 4px 12px; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.mC .row .n { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.mC .row .n b { color: var(--ink); }
+.mC .row .t { font-size: 15px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mC .row .r { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.mC .row .vb { width: 74px; height: 6px; }
+.mC .note { margin: 8px 2px 0; font-size: 12.5px; color: var(--muted); }
+
+/* D · Barra no topo do cartão */
+.mD .it { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
+.mD .it .vb { height: 6px; border-radius: 0; gap: 1px; }
+.mD .it .ibar { height: 6px; background: var(--band); }
+.mD .body { padding: 12px; display: flex; flex-direction: column; gap: 7px; }
+.mD .line1 { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+.mD .line1 b { color: var(--ink); }
+.mD .line2 { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--muted); }
+.mD .line2 span { display: inline-flex; align-items: center; gap: 5px; }
+.mD .line2 b { color: var(--ink); }
+.mD .acts { font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Opções 3 + 8, e o telemóvel mais simples</h1>
+  <p>Em cima, o computador: a coluna de estado da opção 3 com a barra de votos da opção 8. Em baixo, quatro maneiras de a simplificar no telemóvel. Os mesmos dados reais. Os ▾ abrem mesmo.</p>
+
+  <section class="block">
+    <h2>Computador · 3 + 8</h2>
+    <p class="why">Estado à esquerda; à direita número, título, autor, a barra (conta partidos) e os partidos em três colunas.</p>
+    <div class="desk" id="desk"></div>
+  </section>
+
+  <section class="block">
+    <h2>Telemóvel · 4 maneiras de simplificar</h2>
+    <p class="why">O que sai em todas: o tema (fica na página da iniciativa) e «Copiar ligação» (fica na página). O que muda: quanto dos partidos se vê sem tocar.</p>
+    <div class="phones" id="phones"></div>
+  </section>
+</div>
+<script>
+const P = { 'PSD': '#F28C1E', 'CH': '#1F2A6B', 'PS': '#E8559A', 'IL': '#14A6DE', 'L': '#8CBF3F', 'PCP': '#D7141A', 'CDS-PP': '#0A6FC2', 'BE': '#8E1537', 'PAN': '#0B6E4F', 'JPP': '#29B3A6' };
+const ORDER = ['PSD', 'CH', 'PS', 'IL', 'L', 'PCP', 'CDS-PP', 'BE', 'PAN', 'JPP'];
+const POSL = { F: 'A favor', A: 'Abstenção', C: 'Contra' };
+const INI = [
+  { num: 'Proposta de Lei 110/XVII', nr: '110/XVII', type: 'Proposta de Lei', date: '08-10-2026', theme: 'Comissão de Transparência e Estatuto dos Deputados', title: 'Orçamento do Estado para 2027', author: 'Governo', aColor: '#56625B', phase: 'Anúncio', phaseDate: '09-10-2026', fontes: 'Fontes (1)' },
+  { num: 'Projeto de Lei 807/XVII', nr: '807/XVII', type: 'Projeto de Lei', date: '08-10-2026', theme: 'Nenhuma comissão marcada como competente', title: 'Aprova a orgânica da Polícia Marítima', author: 'PCP', aColor: P.PCP, phase: 'Entrada', phaseDate: '08-10-2026', fontes: 'Fontes (1)' }
+];
+const VOTES = [
+  { num: 'Proposta de Lei 82/XVII', nr: '82/XVII', type: 'Proposta de Lei', date: '17-07-2026', theme: 'Comissão de Assuntos Constitucionais, Direitos, Liberdades e Garantias',
+    title: 'Transpõe a Diretiva (UE) 2024/1712, relativa à prevenção e luta contra o tráfico de seres humanos e à proteção das vítimas, alterando o Código Penal, o Código de Processo Penal e à Lei n.º 104/2009, de 14 de setembro, e procede à criação da figura do Coordenador Nacional AntiTráfico de Seres Humanos e à designação do ponto focal para a referenciação transfronteiriça das vítimas',
+    result: 'Aprovado', ok: true, final: 'Aprovado na votação final global a 17-07-2026', author: 'Governo', aColor: '#56625B', fontes: 'Fontes (9)',
+    pos: { 'PSD': 'F', 'CH': 'A', 'PS': 'F', 'IL': 'F', 'L': 'F', 'PCP': 'F', 'CDS-PP': 'F', 'BE': 'F', 'PAN': 'F', 'JPP': 'F' } },
+  { num: 'Projeto de Resolução 1252/XVII', nr: '1252/XVII', type: 'Projeto de Resolução', date: '30-09-2026', theme: 'Nenhuma comissão marcada como competente',
+    title: 'Travão Caixa: travar os juros do crédito à habitação', result: 'Rejeitado', ok: false, final: '', author: 'BE', aColor: P.BE, fontes: 'Fontes (9)',
+    pos: { 'PSD': 'C', 'CH': 'A', 'PS': 'A', 'IL': 'C', 'L': 'A', 'PCP': 'F', 'CDS-PP': 'C', 'BE': 'F', 'PAN': 'F', 'JPP': 'F' } }
+];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const pt = c => `<span class="pt"><i class="dot" style="background:${P[c]}"></i>${c}</span>`;
+const by = (v, k) => ORDER.filter(c => v.pos[c] === k);
+const bar = v => `<div class="vb">${['F', 'A', 'C'].map(k => by(v, k).length ? `<span class="${k}" style="flex-grow:${by(v, k).length}"></span>` : '').join('')}</div>`;
+const res = v => `<span class="res ${v.ok ? 'ok' : 'no'}">${v.result}</span>`;
+const who = x => `<span class="who"><i class="dot" style="background:${x.aColor}"></i>Proposto por ${esc(x.author)}</span>`;
+const src = x => `<button class="src" type="button">${x.fontes}</button>`;
+const titleA = (x, clamp) => `<h4 class="tt${clamp ? ' clamp' : ''}"><a href="#">${esc(x.title)}</a></h4>${clamp && x.title.length > 110 ? '<button class="more" type="button">Mostrar tudo</button>' : ''}`;
+const counts = v => ['F', 'A', 'C'].map(k => `<span><i class="sq ${k}"></i>${POSL[k]} <b>${by(v, k).length}</b></span>`).join('');
+const cols = v => `<div class="vrow">${['F', 'A', 'C'].map(k => `<div><span class="vh"><i class="sq ${k}"></i>${POSL[k]} <b>${by(v, k).length}</b></span><span class="chips">${by(v, k).length ? by(v, k).map(pt).join('') : '<span style="color:var(--muted)">—</span>'}</span></div>`).join('')}</div>`;
+
+/* Desktop */
+document.getElementById('desk').innerHTML =
+  `<h3 class="sh">Iniciativas</h3><div class="list">${INI.map(i => `<article class="it"><div class="st"><span class="k">Última fase</span><span class="v">${i.phase}</span><span class="s">${i.phaseDate}</span></div><div class="body"><div class="meta"><b>${i.num}</b><span>entrada ${i.date}</span><span>${i.theme}</span>${src(i)}</div>${titleA(i)}<div class="facts">${who(i)}</div><div class="acts"><a href="#">Página oficial ↗</a><a href="#">Copiar ligação</a></div></div></article>`).join('')}</div>` +
+  `<h3 class="sh">Votações</h3><div class="list">${VOTES.map(v => `<article class="it"><div class="st"><span class="k">Na generalidade</span><span class="v ${v.ok ? 'ok' : 'no'}">${v.result}</span><span class="s">${v.date}</span>${v.final ? '<span class="fin">Votação final global: Aprovado</span>' : ''}</div><div class="body"><div class="meta"><b>${v.num}</b><span>${v.theme}</span>${src(v)}</div>${titleA(v)}<div class="facts">${who(v)}</div>${bar(v)}${cols(v)}<div class="acts"><a href="#">Página oficial ↗</a><a href="#">Texto integral ↗</a><a href="#">Copiar ligação</a></div></div></article>`).join('')}</div>`;
+
+/* Phones */
+const PHONES = [
+  { cls: 'mA', name: 'A · Essencial', why: 'Sem nomes de partidos: só a barra e as três contagens. Título em 3 linhas no máximo. Duas ligações.',
+    ini: i => `<article class="it"><div class="top"><b>${i.num}</b><span>${i.date}</span></div>${titleA(i, true)}<div class="facts"><span class="ph-tag">${i.phase}</span>${who(i)}</div><div class="acts"><a href="#">Página oficial ↗</a>${src(i)}</div></article>`,
+    vote: v => `<article class="it"><div class="top"><b>${v.num}</b><span>${v.date}</span></div>${titleA(v, true)}<div class="facts">${res(v)}${v.final ? '<span>Final global: Aprovado</span>' : ''}</div>${bar(v)}<div class="counts">${counts(v)}</div><div class="acts"><a href="#">Página oficial ↗</a>${src(v)}</div></article>` },
+  { cls: 'mB', name: 'B · Faixa de estado, partidos a abrir', why: 'A faixa da opção 3 em cima (estado e data). A barra fica; os nomes dos partidos abrem com um toque.',
+    ini: i => `<article class="it"><div class="band"><span>Última fase</span><span class="v">${i.phase}</span><span>${i.phaseDate}</span></div><div class="body"><div class="meta"><b>${i.num}</b>${src(i)}</div>${titleA(i, true)}<div class="facts">${who(i)}</div><div class="acts"><a href="#">Página oficial ↗</a></div></div></article>`,
+    vote: (v, n) => `<article class="it"><div class="band"><span>Na generalidade</span><span class="v ${v.ok ? 'ok' : 'no'}">${v.result}</span><span>${v.date}</span>${v.final ? '<span class="fin">Votação final global: Aprovado</span>' : ''}</div><div class="body"><div class="meta"><b>${v.num}</b>${src(v)}</div>${titleA(v, true)}<div class="facts">${who(v)}</div><details${n === 1 ? ' open' : ''}><summary>${bar(v)}<span class="sumline"><span>${by(v, 'F').length} a favor · ${by(v, 'A').length} abstenção · ${by(v, 'C').length} contra</span><span class="open">Partidos</span></span></summary><div class="plist">${['F', 'A', 'C'].filter(k => by(v, k).length).map(k => `<div><span class="vh"><i class="sq ${k}"></i>${POSL[k]}</span><span class="chips">${by(v, k).map(pt).join('')}</span></div>`).join('')}</div></details><div class="acts"><a href="#">Página oficial ↗</a><a href="#">Texto integral ↗</a></div></div></article>` },
+  { cls: 'mC', name: 'C · Uma linha, toca para abrir', why: 'Lista pura: número, título em 2 linhas e o estado com uma mini-barra. Tudo o resto na página da iniciativa ou da votação.',
+    wrap: (h, kind) => h + `<p class="note">Toca numa linha para abrir a ${kind === 'ini' ? 'iniciativa' : 'votação'}.</p>`,
+    ini: i => `<a class="row" href="#"><span class="n"><b>${i.num}</b><span>${i.date}</span></span><span class="t">${esc(i.title)}</span><span class="r"><span class="ph-tag">${i.phase}</span></span></a>`,
+    vote: v => `<a class="row" href="#"><span class="n"><b>${v.num}</b><span>${v.date}</span></span><span class="t">${esc(v.title)}</span><span class="r">${res(v)}${bar(v)}</span></a>` },
+  { cls: 'mD', name: 'D · Barra no topo do cartão', why: 'A barra vira a borda de cima do cartão (cinzenta numa iniciativa ainda sem votação). Uma linha de contagens, sem nomes.',
+    ini: i => `<article class="it"><div class="ibar"></div><div class="body"><div class="line1"><b>${i.num}</b><span class="ph-tag">${i.phase} · ${i.phaseDate}</span></div>${titleA(i, true)}<div class="line2">${who(i)}<span>entrada ${i.date}</span></div><div class="acts"><a href="#">Página oficial ↗</a>${src(i)}</div></div></article>`,
+    vote: v => `<article class="it">${bar(v)}<div class="body"><div class="line1"><b>${v.num}</b>${res(v)}</div>${titleA(v, true)}<div class="line2">${counts(v)}</div><div class="line2"><span>${v.date}</span>${v.final ? '<span style="color:#1F6A33;font-weight:600">Final global: Aprovado</span>' : ''}${who(v)}</div><div class="acts"><a href="#">Página oficial ↗</a>${src(v)}</div></div></article>` }
+];
+const sec = (o, kind) => { const h = (kind === 'ini' ? INI : VOTES).map((x, n) => o[kind](x, n)).join(''); return `<h3 class="sh">${kind === 'ini' ? 'Iniciativas' : 'Votações'}</h3>${o.wrap ? o.wrap(h, kind) : h}`; };
+document.getElementById('phones').innerHTML = PHONES.map(o => `<div class="ph ${o.cls}"><h3>${o.name}</h3><p class="why">${o.why}</p><div class="phone">${sec(o, 'ini')}${sec(o, 'vote')}</div></div>`).join('');
+</script>
+</body>
+</html>
