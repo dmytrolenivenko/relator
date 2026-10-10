@@ -12,6 +12,7 @@ import { CheckedTagComponent } from '../../core/provenance/checked-tag.component
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/text';
 import { VotesService } from '../../core/votes.service';
+import { ActivityService } from '../../core/activity.service';
 import { VoteCardComponent } from './vote-card.component';
 import { WeekComponent, WeekPick } from './week.component';
 import { NO_THEME } from './vote-receipts';
@@ -35,13 +36,17 @@ const FINAL_APPROVED = 'final-aprovado';
 export class VotesComponent {
   private readonly votes = inject(VotesService);
   readonly file = toSignal(this.votes.file$);
-  readonly checkedFiles = computed(() => [this.file()]);
+  /** For "Deputado": who signed each vote's initiative (activity.json, the same file as /iniciativas). */
+  private readonly activity = toSignal(inject(ActivityService).file$);
+  readonly checkedFiles = computed(() => this.deputy() !== 'all' ? [this.file(), this.activity()] : [this.file()]);
 
   readonly kind = signal<KindFilter>('lei');
   readonly theme = signal<string>('all');     // theme id, 'none' or 'all'
   readonly month = signal<string>('all');     // 'YYYY-MM' or 'all'
   readonly result = signal<string>('all');
   readonly author = signal<string>('all');
+  /** A deputy who signed the initiative (IniAutorDeputados id), as the /iniciativas "Deputado" filter. */
+  readonly deputy = signal<string>('all');
   /** "How did party X vote": a group code and its position (F, A, C or 'other' = no single position). */
   readonly party = signal<string>('all');
   readonly position = signal<string>('all');
@@ -61,7 +66,7 @@ export class VotesComponent {
   /** How many filters differ from the defaults (shown on the phone's Filtros button). */
   readonly activeFilters = computed(() =>
     [this.kind() !== 'lei', this.theme() !== 'all', this.month() !== 'all', this.result() !== 'all',
-      this.author() !== 'all', this.party() !== 'all', this.hideUnanimous(), !!this.query().trim(), !!(this.from() || this.to())].filter(Boolean).length);
+      this.author() !== 'all', this.deputy() !== 'all', this.party() !== 'all', this.hideUnanimous(), !!this.query().trim(), !!(this.from() || this.to())].filter(Boolean).length);
 
   /** The phone's "Filtros (N)": only what is inside the panel (the type tabs sit above it). */
   readonly panelFilters = computed(() => this.activeFilters() - (this.kind() !== 'lei' ? 1 : 0));
@@ -77,11 +82,13 @@ export class VotesComponent {
 
   /** A month or an author that the chosen type does not have is dropped (the select would go blank and show nothing). */
   private readonly offered = effect(() => {
-    const months = this.months(), authors = this.authors();
+    const months = this.months(), authors = this.authors(), deputies = this.deputies(), signersIn = !!this.activity();
     if (!this.file()) return;
     untracked(() => {
       if (this.month() !== 'all' && !months.includes(this.month())) this.month.set('all');
       if (this.author() !== 'all' && !authors.includes(this.author())) this.author.set('all');
+      // Only once the signers are in: a deputy with no vote of this type (or a file without signers) is dropped.
+      if (signersIn && this.deputy() !== 'all' && !deputies.some(d => d.id === this.deputy())) this.deputy.set('all');
     });
   }, { allowSignalWrites: true });
 
@@ -93,6 +100,22 @@ export class VotesComponent {
 
   readonly authors = computed(() =>
     [...new Set(this.byKind().flatMap(v => v.authors.kind === 'deputados' ? [] : v.authors.names))].sort((a, b) => a.localeCompare(b, 'pt')));
+  /** "Autor" split as on /iniciativas: the parliamentary groups (official order), then the other authors. */
+  readonly authorGroups = computed(() => (this.file()?.parties ?? []).filter(p => this.authors().includes(p)));
+  readonly otherAuthors = computed(() => this.authors().filter(a => !this.file()?.parties.includes(a)));
+
+  private signersOf(v: Vote): string[] {
+    return this.activity()?.initiatives[v.iniId]?.authors.signers ?? [];
+  }
+  /** "Deputado": every deputy who signed an initiative voted here (this type), A to Z, with how many votes. Empty = hidden. */
+  readonly deputies = computed(() => {
+    const names = this.activity()?.deputyNames;
+    if (!names) return [];
+    const n = new Map<string, number>();
+    for (const v of this.byKind()) for (const id of this.signersOf(v)) n.set(id, (n.get(id) ?? 0) + 1);
+    return [...n].filter(([id]) => names[id]).map(([id, count]) => ({ id, name: names[id], count }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'pt'));
+  });
 
   /** Votes per theme id ('none' = no theme) for the chosen type: themes with none are not offered. */
   readonly themeCounts = computed(() => {
@@ -112,6 +135,7 @@ export class VotesComponent {
       (!this.from() || (v.dates.generalidade ?? '') >= this.from()) && (!this.to() || (v.dates.generalidade ?? '') <= this.to()) &&
       (this.result() === 'all' || (this.result() === FINAL_APPROVED ? v.finalResult?.value === 'Aprovado' : v.result.value === this.result())) &&
       (this.author() === 'all' || v.authors.names.includes(this.author())) &&
+      (this.deputy() === 'all' || this.signersOf(v).includes(this.deputy())) &&
       this.matchesPosition(v) && this.matchesPair(v) &&
       (!this.hideUnanimous() || !v.unanimous) &&
       (!q || fold(v.title.value).includes(q) || fold(v.number).includes(q)));
@@ -217,6 +241,8 @@ export class VotesComponent {
         }
       }
       if (autor && f.votes.some(v => v.authors.names.includes(autor))) { this.author.set(autor); wide = true; }
+      const deputado = get('deputado');
+      if (deputado && /^\d+$/.test(deputado)) { this.deputy.set(deputado); wide = true; }
       const desde = get('desde'), ate = get('ate');
       if (day(desde)) { this.from.set(desde); wide = true; }
       if (day(ate)) { this.to.set(ate); wide = true; }
@@ -240,7 +266,7 @@ export class VotesComponent {
     if (!this.ready()) return;
     const v = (s: string) => (s === 'all' ? null : s);
     const rest = {
-      tema: v(this.theme()), mes: v(this.month()), resultado: v(this.result()), autor: v(this.author()),
+      tema: v(this.theme()), mes: v(this.month()), resultado: v(this.result()), autor: v(this.author()), deputado: v(this.deputy()),
       partido: v(this.party()), posicao: v(this.position()), com: v(this.other()), sentido: v(this.sense()),
       unanimes: this.hideUnanimous() ? 'nao' : null, ordem: this.newestFirst() ? null : 'antigas',
       q: this.query().trim() || null, desde: this.from() || null, ate: this.to() || null
@@ -277,7 +303,7 @@ export class VotesComponent {
 
   reset(): void {
     this.kind.set('lei'); this.theme.set('all'); this.month.set('all'); this.result.set('all');
-    this.author.set('all'); this.party.set('all'); this.position.set('all'); this.other.set('all'); this.sense.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');
+    this.author.set('all'); this.deputy.set('all'); this.party.set('all'); this.position.set('all'); this.other.set('all'); this.sense.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');
     this.from.set(''); this.to.set('');
     this.limit.set(PAGE);
   }

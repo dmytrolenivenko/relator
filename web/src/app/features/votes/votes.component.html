@@ -26,15 +26,39 @@
     <button type="button" class="toggle" [attr.aria-expanded]="filtersOpen()" aria-controls="vote-filters" (click)="filtersOpen.set(!filtersOpen())">
       Filtros @if (panelFilters()) { <span class="n">({{ panelFilters() }})</span> }
     </button>
-    <!-- The search on top; then the filters in two named groups: the vote itself, and how the parties voted. -->
+    <!-- The search on top; then the filters in three named groups: the initiative, the vote itself, and how the parties voted. -->
     <div id="vote-filters" class="body">
       <label class="search"><span class="sr-only">Procurar no título</span>
         <input id="f-query" type="search" [ngModel]="query()" (ngModelChange)="set(query, $event)" placeholder="Procurar no título — ex.: habitação, IRS, 20/XVII">
       </label>
 
-      <div class="group" role="group" aria-labelledby="g-vote">
-        <p class="group-label" id="g-vote">A votação</p>
+      <!-- Same order as /iniciativas: who and what first (Autor, Deputado, Tema), then the vote itself, then the parties. -->
+      <div class="group" role="group" aria-labelledby="g-ini">
+        <p class="group-label" id="g-ini">A iniciativa</p>
         <div class="fields">
+          <label>Autor
+            <select id="f-author" [ngModel]="author()" (ngModelChange)="set(author, $event)">
+              <option value="all">Todos</option>
+              @if (authorGroups().length) {
+                <optgroup label="Grupos parlamentares">
+                  @for (a of authorGroups(); track a) { <option [value]="a">{{ a }}</option> }
+                </optgroup>
+              }
+              @if (otherAuthors().length) {
+                <optgroup label="Outros autores">
+                  @for (a of otherAuthors(); track a) { <option [value]="a">{{ a }}</option> }
+                </optgroup>
+              }
+            </select>
+          </label>
+          @if (deputies().length) {
+            <label>Deputado
+              <select id="f-deputy" [ngModel]="deputy()" (ngModelChange)="set(deputy, $event)">
+                <option value="all">Todos</option>
+                @for (d of deputies(); track d.id) { <option [value]="d.id">{{ d.name }} ({{ d.count }})</option> }
+              </select>
+            </label>
+          }
           <label>Tema
             <select id="f-theme" [ngModel]="theme()" (ngModelChange)="set(theme, $event)">
               <option value="all">Todos</option>
@@ -44,7 +68,13 @@
               @if (themeCounts().get('none') || theme() === 'none') { <option value="none">{{ noTheme }}</option> }
             </select>
           </label>
-          <label>Mês
+        </div>
+      </div>
+
+      <div class="group" role="group" aria-labelledby="g-vote">
+        <p class="group-label" id="g-vote">A votação</p>
+        <div class="fields">
+          <label>Mês da votação
             <select id="f-month" [ngModel]="month()" (ngModelChange)="set(month, $event)">
               <option value="all">Todos</option>
               @for (m of months(); track m) { <option [value]="m">{{ monthStart(m) | date:'MMMM y':'':'pt' }}</option> }
@@ -56,12 +86,6 @@
               <option value="Aprovado">Aprovado</option>
               <option value="Rejeitado">Rejeitado</option>
               <option [value]="finalApproved">Aprovado na votação final global</option>
-            </select>
-          </label>
-          <label>Proposto por
-            <select id="f-author" [ngModel]="author()" (ngModelChange)="set(author, $event)">
-              <option value="all">Todos</option>
-              @for (a of authors(); track a) { <option [value]="a">{{ a }}</option> }
             </select>
           </label>
         </div>
