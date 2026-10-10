@@ -4,7 +4,7 @@ import { Vote } from '../../core/models/vote.models';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
 import { ActivityRow } from './activity-list.component';
 
-export type ActivityKey = 'initiatives' | 'speeches' | 'questions' | 'dissent' | 'rapporteur' | 'hearings' | 'votos' | 'trips';
+export type ActivityKey = 'initiatives' | 'speeches' | 'questions' | 'dissent' | 'rapporteur' | 'hearings' | 'votos' | 'trips' | 'youth' | 'friendship' | 'delegations';
 
 export interface Tile {
   key: ActivityKey;
@@ -25,14 +25,17 @@ export interface Tile {
  * values is not shown.
  */
 export const FACETS: Record<ActivityKey, { key: string; label: string }[]> = {
-  initiatives: [{ key: 'type', label: 'Tipo' }, { key: 'result', label: 'Votação na generalidade' }],
+  initiatives: [{ key: 'type', label: 'Tipo' }, { key: 'result', label: 'Votação na generalidade' }, { key: 'final', label: 'Votação final global' }],
   speeches: [{ key: 'type', label: 'Tipo' }],
   questions: [{ key: 'kind', label: 'Tipo' }, { key: 'status', label: 'Resposta' }, { key: 'to', label: 'Destinatário' }],
   dissent: [{ key: 'type', label: 'Tipo' }, { key: 'result', label: 'Resultado' }],
   rapporteur: [{ key: 'type', label: 'Tipo' }],
   hearings: [{ key: 'kind', label: 'Tipo' }, { key: 'committee', label: 'Comissão' }],
   votos: [{ key: 'type', label: 'Tipo' }],
-  trips: [{ key: 'committee', label: 'Comissão' }]
+  trips: [{ key: 'kind', label: 'Tipo' }, { key: 'committee', label: 'Comissão' }],
+  youth: [{ key: 'kind', label: 'Reunião' }, { key: 'session', label: 'Sessão' }, { key: 'district', label: 'Círculo' }],
+  friendship: [{ key: 'role', label: 'Cargo' }],
+  delegations: [{ key: 'role', label: 'Cargo' }]
 };
 
 const range = (from: string | null, to: string | null) => from === to || !to ? ptDate(from) : `${ptDate(from)} a ${ptDate(to)}`;
@@ -41,19 +44,24 @@ export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
   const questions = a.questions.map(id => s.questions[id]);
   const answered = questions.filter(q => q.answered === true).length;
   const pending = questions.filter(q => q.answered === null).length;
+  const intl = a.trips.filter(t => t.kind === 'Internacional').length;
   const rap = a.rapporteur.initiatives.length + a.rapporteur.petitions.length + a.rapporteur.european.length;
   return [
-    { key: 'initiatives', label: 'Autoria de iniciativas', count: a.initiatives.length, detail: null, src: a.src.initiatives, one: 'iniciativa', many: 'iniciativas', order: 'pelo identificador (IniId), do maior para o menor' },
+    { key: 'initiatives', label: 'Iniciativas', count: a.initiatives.length, detail: null, src: a.src.initiatives, one: 'iniciativa', many: 'iniciativas', order: 'pelo identificador (IniId), do maior para o menor' },
     { key: 'speeches', label: 'Intervenções em plenário', count: a.speeches.length, detail: null, src: a.src.speeches, one: 'intervenção', many: 'intervenções' },
     {
       key: 'questions', label: 'Perguntas e requerimentos', count: questions.length, src: a.src.questions, one: 'pergunta ou requerimento', many: 'perguntas e requerimentos',
       detail: questions.length ? `${answered} com resposta` + (pending ? ` · ${pending} ainda fora do ficheiro` : '') : null
     },
-    { key: 'dissent', label: 'Nome na linha de votação', count: a.dissent.length, detail: null, src: a.src.dissent, one: 'votação', many: 'votações' },
+    { key: 'dissent', label: 'Votos diferentes do partido', count: a.dissent.length, detail: null, src: a.src.dissent, one: 'votação', many: 'votações' },
     { key: 'rapporteur', label: 'Relatórios', count: rap, detail: null, src: a.src.rapporteur, one: 'relatório', many: 'relatórios' },
     { key: 'hearings', label: 'Audições e audiências', count: a.hearings.length, detail: null, src: a.src.hearings, one: 'audição ou audiência', many: 'audições e audiências' },
     { key: 'votos', label: 'Votos e outras atividades', count: a.votos.length, detail: null, src: a.src.votos, one: 'registo', many: 'registos' },
-    { key: 'trips', label: 'Deslocações', count: a.trips.length, detail: null, src: a.src.trips, one: 'deslocação', many: 'deslocações' }
+    { key: 'trips', label: 'Deslocações', count: a.trips.length, detail: intl ? (intl === 1 ? '1 internacional' : `${intl} internacionais`) : null, src: a.src.trips, one: 'deslocação', many: 'deslocações' },
+    // Lists added later: only when the file has them (their rule is in src).
+    ...(a.src.youth ? [{ key: 'youth' as const, label: 'Parlamento dos Jovens', count: a.youth?.length ?? 0, detail: null, src: a.src.youth, one: 'sessão', many: 'sessões' }] : []),
+    ...(a.src.friendship ? [{ key: 'friendship' as const, label: 'Grupos de amizade', count: a.friendship?.length ?? 0, detail: null, src: a.src.friendship, one: 'grupo', many: 'grupos', order: 'por nome' }] : []),
+    ...(a.src.delegations ? [{ key: 'delegations' as const, label: 'Representação internacional', count: a.delegations?.length ?? 0, detail: null, src: a.src.delegations, one: 'delegação', many: 'delegações', order: 'como no ficheiro' }] : [])
   ];
 }
 
@@ -61,8 +69,13 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
   switch (key) {
     case 'initiatives':
       return a.initiatives.map(id => s.initiatives[id]).map(i => ({
-        key: i.iniId, title: i.title, url: i.url, meta: `${i.type} ${i.number}`, vote: votesByIni.get(i.iniId) ?? null,
-        facets: { type: i.type, result: votesByIni.get(i.iniId)?.result.value ?? null }
+        key: i.iniId, title: i.title, url: i.url, link: ['/iniciativa', i.iniId], meta: `${i.type} ${i.number}`, vote: votesByIni.get(i.iniId) ?? null,
+        facets: {
+          type: i.type, result: votesByIni.get(i.iniId)?.result.value ?? null,
+          // Files built before finalApproved: no filter (null for every row).
+          final: i.finalApproved === undefined ? null : i.finalApproved ? 'Aprovada' : 'Não aprovada (ou ainda não votada)'
+        },
+        badge: i.finalApproved ? { text: `Aprovada em votação final global (${ptDate(i.finalApproved)})`, tone: 'ok' as const } : null
       }));
     case 'speeches':
       return a.speeches.map(x => ({
@@ -112,6 +125,25 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
     case 'votos':
       return a.votos.map(v => ({ key: v.id, title: v.subject ?? '—', url: null, meta: [v.type, v.number ? 'n.º ' + v.number : null, ptDate(v.date)].filter(Boolean).join(' · '), date: v.date, facets: { type: v.type } }));
     case 'trips':
-      return a.trips.map((t, i) => ({ key: String(i), title: t.name ?? '—', url: null, meta: [t.place, range(t.from, t.to), t.committee].filter(Boolean).join(' · '), date: t.from, facets: { committee: t.committee } }));
+      return a.trips.map((t, i) => ({ key: String(i), title: t.name ?? '—', url: null, meta: [t.kind, t.place, range(t.from, t.to), t.committee].filter(Boolean).join(' · '), date: t.from, facets: { kind: t.kind ?? null, committee: t.committee } }));
+    case 'youth':
+      return (a.youth ?? []).map((y, i) => ({
+        key: String(i), title: y.school ?? 'A fonte não indica a escola', url: null,
+        meta: [ptDate(y.date), y.kind, y.session, y.district].filter(Boolean).join(' · '), date: y.date,
+        facets: { kind: y.kind, session: y.session, district: y.district }
+      }));
+    case 'friendship':
+      return (a.friendship ?? []).map(g => ({
+        key: g.id, title: g.name ?? '—', url: null,
+        meta: [g.role, g.from ? 'desde ' + ptDate(g.from) : null, g.to ? 'até ' + ptDate(g.to) : null].filter(Boolean).join(' · '),
+        facets: { role: g.role }
+      }));
+    case 'delegations':
+      return (a.delegations ?? []).map((d, i) => ({
+        key: String(i), title: d.name ?? '—', url: null,
+        meta: [d.role, d.meetings.length ? `${d.meetings.length} ${d.meetings.length === 1 ? 'reunião registada' : 'reuniões registadas'}` : 'sem reuniões registadas'].filter(Boolean).join(' · '),
+        note: d.meetings.map(m => [m.title, m.place, range(m.from, m.to)].filter(Boolean).join(' · ')).join('\n') || null,
+        facets: { role: d.role }
+      }));
   }
 }

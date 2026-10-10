@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, Injector, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
@@ -84,6 +84,8 @@ export class GameComponent {
   readonly from = signal<string>('');               // 'YYYY-MM', '' = first month
   readonly to = signal<string>('');                 // 'YYYY-MM', '' = last month
   readonly size = signal<'10' | '20' | 'all'>('10');
+  /** "Personalizar" open: closed by default, the quick start covers most visits. */
+  readonly customOpen = signal(false);
 
   // Play
   readonly questions = signal<Vote[]>([]);
@@ -99,10 +101,18 @@ export class GameComponent {
   readonly canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   private copyTimer: ReturnType<typeof setTimeout> | undefined;
 
+  private readonly injector = inject(Injector);
+  private readonly card = viewChild<ElementRef<HTMLElement>>('card');
+  private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
+  private readonly nextBtn = viewChild<ElementRef<HTMLElement>>('nextBtn');
+
   constructor() {
-    // A shared link opens straight on its result, once the votes file is in.
-    inject(VotesService).file$.pipe(take(1), takeUntilDestroyed())
-      .subscribe(f => this.restore(f, this.route.snapshot.queryParams));
+    // A shared link opens straight on its result, once the votes file is in; ?comecar=1 (home page) starts with the defaults.
+    inject(VotesService).file$.pipe(take(1), takeUntilDestroyed()).subscribe(f => {
+      const q = this.route.snapshot.queryParams;
+      if (q['r'] !== undefined) this.restore(f, q);
+      else if (q['comecar'] === '1') this.quickStart();
+    });
   }
 
   readonly noTheme = NO_THEME;
@@ -118,10 +128,16 @@ export class GameComponent {
    * Selection rules 1–3 of the README: first reading, not flagged unanimous, laws unless the toggle
    * is on. A vote recorded under several initiatives is asked once.
    */
-  private readonly base = computed(() =>
-    (this.file()?.votes ?? []).filter(v =>
+  private readonly base = computed(() => this.eligible(this.withRecommendations()));
+
+  /** Questions "Começar já" gives: the default choices (laws only, every theme, the whole term, 10). */
+  readonly defaultCount = computed(() => Math.min(10, this.eligible(false).length));
+
+  private eligible(withRecommendations: boolean): Vote[] {
+    return (this.file()?.votes ?? []).filter(v =>
       !v.unanimous && !v.duplicateOf && !!v.vote.positions && !!v.dates.generalidade &&
-      (v.kind === 'lei' || this.withRecommendations())));
+      (v.kind === 'lei' || withRecommendations));
+  }
 
   readonly months = computed(() =>
     [...new Set(this.base().map(v => v.dates.generalidade!.slice(0, 7)))].sort());
@@ -216,6 +232,16 @@ export class GameComponent {
     return size !== 'all' && this.pool().length <= Number(size) ? 'all' : size;
   });
 
+  /** "Começar já": back to the default choices, then start. */
+  quickStart(): void {
+    this.withRecommendations.set(false);
+    this.themes.set(new Set());
+    this.from.set('');
+    this.to.set('');
+    this.size.set('10');
+    this.start();
+  }
+
   start(): void {
     this.clearLink();
     this.badLink.set(false);
@@ -225,20 +251,46 @@ export class GameComponent {
     this.index.set(0);
     this.step.set('play');
     scrollTo({ top: 0 });
+    this.afterRender(() => this.heading()?.nativeElement.focus({ preventScroll: true }));
   }
 
   answer(a: Answer): void {
     if (this.currentAnswer()) return; // revealed already
     this.answers.update(list => [...list, a]);
+    // The answer buttons are gone: focus moves to "Seguinte", so Enter goes on.
+    this.afterRender(() => this.nextBtn()?.nativeElement.focus({ preventScroll: true }));
   }
 
   next(): void {
     if (this.index() + 1 < this.questions().length) {
       this.index.update(i => i + 1);
+      // The progress bar and card at the top, just under the sticky header (scroll-padding-top).
+      this.afterRender(() => {
+        this.card()?.nativeElement.scrollIntoView({ block: 'start' });
+        this.heading()?.nativeElement.focus({ preventScroll: true });
+      });
     } else {
       this.finish();
     }
-    scrollTo({ top: 0 });
+  }
+
+  private afterRender(fn: () => void): void {
+    afterNextRender(fn, { injector: this.injector });
+  }
+
+  /** Keys while playing: 1 / 2 / 3 / S answer; Enter or → goes on (Enter on a focused button or link does its own thing). */
+  @HostListener('document:keydown', ['$event'])
+  onKey(e: KeyboardEvent): void {
+    if (this.step() !== 'play' || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+    const t = e.target as HTMLElement | null;
+    if (t?.closest('input, select, textarea, [contenteditable], [role="dialog"]') || document.querySelector('[aria-modal="true"]')) return;
+    if (!this.currentAnswer()) {
+      const a = ({ '1': 'F', '2': 'A', '3': 'C', s: 'skip', S: 'skip' } as Record<string, Answer>)[e.key];
+      if (a) { e.preventDefault(); this.answer(a); }
+    } else if (e.key === 'ArrowRight' || (e.key === 'Enter' && !t?.closest('button, a, summary'))) {
+      e.preventDefault();
+      this.next();
+    }
   }
 
   finish(): void {

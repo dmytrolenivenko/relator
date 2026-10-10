@@ -16,82 +16,89 @@
     <vp-checked [files]="checkedFiles()" />
   </section>
 
-  <section class="filters" [class.closed]="!filtersOpen()" aria-label="Filtros">
+  <vp-week [file]="f" (pick)="pickWeek($event)" />
+
+  <!-- What the list shows: tabs on a wide screen, a dropdown on a phone (the official type names are long). -->
+  <vp-switch label="Tipo" [options]="kindOptions" [value]="kind()" (pick)="set(kind, $any($event))" />
+
+  <section class="filters panel" [class.closed]="!filtersOpen()" aria-label="Filtros">
     <!-- Phones only: the filters fold behind one button so the first vote is on the first screen. -->
     <button type="button" class="toggle" [attr.aria-expanded]="filtersOpen()" aria-controls="vote-filters" (click)="filtersOpen.set(!filtersOpen())">
-      Filtros @if (activeFilters()) { <span class="n">({{ activeFilters() }})</span> }
+      Filtros @if (panelFilters()) { <span class="n">({{ panelFilters() }})</span> }
     </button>
+    <!-- The search on top; then the filters in two named groups: the vote itself, and how the parties voted. -->
     <div id="vote-filters" class="body">
-      <div class="kinds" role="group" aria-label="Tipo">
-        <button type="button" [class.on]="kind() === 'lei'" [attr.aria-pressed]="kind() === 'lei'" (click)="set(kind, 'lei')">Projetos e propostas de lei</button>
-        <button type="button" [class.on]="kind() === 'recomendacao'" [attr.aria-pressed]="kind() === 'recomendacao'" (click)="set(kind, 'recomendacao')">Projetos de resolução</button>
-        <button type="button" [class.on]="kind() === 'todas'" [attr.aria-pressed]="kind() === 'todas'" (click)="set(kind, 'todas')">Todas</button>
+      <label class="search"><span class="sr-only">Procurar no título</span>
+        <input id="f-query" type="search" [ngModel]="query()" (ngModelChange)="set(query, $event)" placeholder="Procurar no título — ex.: habitação, IRS, 20/XVII">
+      </label>
+
+      <div class="group" role="group" aria-labelledby="g-vote">
+        <p class="group-label" id="g-vote">A votação</p>
+        <div class="fields">
+          <label>Tema
+            <select id="f-theme" [ngModel]="theme()" (ngModelChange)="set(theme, $event)">
+              <option value="all">Todos</option>
+              @for (t of f.themes; track t.id) {
+                @if (themeCounts().get(t.id) || theme() === t.id) { <option [value]="t.id">{{ t.name }}</option> }
+              }
+              @if (themeCounts().get('none') || theme() === 'none') { <option value="none">{{ noTheme }}</option> }
+            </select>
+          </label>
+          <label>Mês
+            <select id="f-month" [ngModel]="month()" (ngModelChange)="set(month, $event)">
+              <option value="all">Todos</option>
+              @for (m of months(); track m) { <option [value]="m">{{ monthStart(m) | date:'MMMM y':'':'pt' }}</option> }
+            </select>
+          </label>
+          <label>Resultado
+            <select id="f-result" [ngModel]="result()" (ngModelChange)="set(result, $event)">
+              <option value="all">Todos</option>
+              <option value="Aprovado">Aprovado</option>
+              <option value="Rejeitado">Rejeitado</option>
+              <option [value]="finalApproved">Aprovado na votação final global</option>
+            </select>
+          </label>
+          <label>Proposto por
+            <select id="f-author" [ngModel]="author()" (ngModelChange)="set(author, $event)">
+              <option value="all">Todos</option>
+              @for (a of authors(); track a) { <option [value]="a">{{ a }}</option> }
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="group" role="group" aria-labelledby="g-parties">
+        <p class="group-label" id="g-parties">Os partidos</p>
+        <div class="fields">
+          <label>Partido
+            <select id="f-party" [ngModel]="party()" (ngModelChange)="set(party, $event)">
+              <option value="all">Todos</option>
+              @for (p of f.parties; track p) { <option [value]="p">{{ p }}</option> }
+            </select>
+          </label>
+          <label [class.off]="party() === 'all'">Votou
+            <select id="f-position" [ngModel]="position()" (ngModelChange)="set(position, $event)" [disabled]="party() === 'all'">
+              <option value="all">Qualquer posição</option>
+              @for (o of positionOptions; track o.key) { <option [value]="o.key">{{ o.label }}</option> }
+            </select>
+          </label>
+          <label [class.off]="party() === 'all'">Comparar com
+            <select id="f-other" [ngModel]="other()" (ngModelChange)="set(other, $event)" [disabled]="party() === 'all'">
+              <option value="all">Nenhum</option>
+              @for (p of f.parties; track p) { @if (p !== party()) { <option [value]="p">{{ p }}</option> } }
+            </select>
+          </label>
+          <label [class.off]="party() === 'all' || other() === 'all'">Sentido
+            <select id="f-sense" [ngModel]="sense()" (ngModelChange)="set(sense, $event)" [disabled]="party() === 'all' || other() === 'all'">
+              <option value="all">Qualquer</option>
+              <option value="mesmo">Mesmo sentido</option>
+              <option value="diferente">Sentido diferente</option>
+            </select>
+          </label>
+        </div>
       </div>
 
       <div class="row">
-        <label>Tema
-          <select id="f-theme" [ngModel]="theme()" (ngModelChange)="set(theme, $event)">
-            <option value="all">Todos</option>
-            @for (t of f.themes; track t.id) {
-              @if (themeCounts().get(t.id) || theme() === t.id) { <option [value]="t.id">{{ t.name }}</option> }
-            }
-            @if (themeCounts().get('none') || theme() === 'none') { <option value="none">{{ noTheme }}</option> }
-          </select>
-        </label>
-        <label>Mês
-          <select id="f-month" [ngModel]="month()" (ngModelChange)="set(month, $event)">
-            <option value="all">Todos</option>
-            @for (m of months(); track m) { <option [value]="m">{{ monthStart(m) | date:'MMMM y':'':'pt' }}</option> }
-          </select>
-        </label>
-        <label>Resultado
-          <select id="f-result" [ngModel]="result()" (ngModelChange)="set(result, $event)">
-            <option value="all">Todos</option>
-            <option value="Aprovado">Aprovado</option>
-            <option value="Rejeitado">Rejeitado</option>
-            <option [value]="finalApproved">Aprovado na votação final global</option>
-          </select>
-        </label>
-        <label>Proposto por
-          <select id="f-author" [ngModel]="author()" (ngModelChange)="set(author, $event)">
-            <option value="all">Todos</option>
-            @for (a of authors(); track a) { <option [value]="a">{{ a }}</option> }
-          </select>
-        </label>
-      </div>
-
-      <div class="row">
-        <label>Partido
-          <select id="f-party" [ngModel]="party()" (ngModelChange)="set(party, $event)">
-            <option value="all">Todos</option>
-            @for (p of f.parties; track p) { <option [value]="p">{{ p }}</option> }
-          </select>
-        </label>
-        <label>Votou
-          <select id="f-position" [ngModel]="position()" (ngModelChange)="set(position, $event)" [disabled]="party() === 'all'">
-            <option value="all">Qualquer posição</option>
-            @for (o of positionOptions; track o.key) { <option [value]="o.key">{{ o.label }}</option> }
-          </select>
-        </label>
-        <label>Comparar com
-          <select id="f-other" [ngModel]="other()" (ngModelChange)="set(other, $event)" [disabled]="party() === 'all'">
-            <option value="all">Nenhum</option>
-            @for (p of f.parties; track p) { @if (p !== party()) { <option [value]="p">{{ p }}</option> } }
-          </select>
-        </label>
-        <label>Sentido
-          <select id="f-sense" [ngModel]="sense()" (ngModelChange)="set(sense, $event)" [disabled]="other() === 'all'">
-            <option value="all">Qualquer</option>
-            <option value="mesmo">Mesmo sentido</option>
-            <option value="diferente">Sentido diferente</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="row">
-        <label class="grow">Procurar no título
-          <input id="f-query" type="search" [ngModel]="query()" (ngModelChange)="set(query, $event)" placeholder="ex.: habitação, IRS, 20/XVII">
-        </label>
         <label class="check"><input id="f-unan" type="checkbox" [ngModel]="hideUnanimous()" (ngModelChange)="set(hideUnanimous, $event)"> Esconder unânimes</label>
         <button type="button" class="order" (click)="set(newestFirst, !newestFirst())">
           {{ newestFirst() ? 'Mais recentes primeiro' : 'Mais antigas primeiro' }}
@@ -99,18 +106,19 @@
       </div>
     </div>
 
-    <p class="count">
+    <p class="count" id="lista" tabindex="-1">
       <strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'votação' : 'votações' }}
+      @if (range()) { <span>· votadas {{ range() }}</span> }
       @if (positionOn() || pairOn()) { <span>· sem as marcadas como unânimes, cada votação contada uma vez{{ pairOn() ? ', só com posição única dos dois partidos' : '' }}</span> }
-      @if (initiativesShown() < filtered().length) { <span title="Algumas iniciativas tiveram mais de uma votação na generalidade.">· {{ initiativesShown() }} iniciativas</span> }
+      @if (initiativesShown() < filtered().length) { <span title="Algumas iniciativas tiveram mais de uma votação na generalidade.">· {{ initiativesShown() }} {{ initiativesShown() === 1 ? 'iniciativa' : 'iniciativas' }}</span> }
       @if (activeFilters() || !newestFirst()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
     </p>
   </section>
 
   @for (g of groups(); track g.month) {
     <section class="month">
-      <h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <span>{{ g.total }}</span></h2>
-      <ol class="list">
+      <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>
+      <ol class="items">
         @for (v of g.votes; track v.id) {
           <li><vp-vote-card [vote]="v" [parties]="f.parties" /></li>
         }
@@ -121,7 +129,7 @@
   }
 
   @if (filtered().length > limit()) {
-    <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }} restantes)</button>
+    <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }})</button>
   }
 } @else {
   <p class="empty" data-loading>A carregar…</p>

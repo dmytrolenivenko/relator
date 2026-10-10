@@ -13,6 +13,16 @@ export function flagLine(flag) {
   return line ?? `${flag.kind}: (sem frase completa em flag-catalog.ts) ${JSON.stringify(flag)}`;
 }
 
+/**
+ * Records the rules cannot read (flag "unreadable"): one odd record is AR's data entry, so the run goes on without it.
+ * More than `limit` = the format changed: fail, and the published data stays as it was.
+ */
+export function failIfTooMany(unreadable, limit, where) {
+  if (unreadable.length <= limit) return;
+  throw new Error(`${where}: ${unreadable.length} records cannot be read (limit ${limit}) — the format may have changed. Nothing written.\n  ` +
+    unreadable.slice(0, 20).map(flagLine).join('\n  '));
+}
+
 /** Actions log: a header and one line per flag. */
 export function logFlags(header, flags) {
   if (flags.length) console.warn(`${header}:\n  ${flags.map(flagLine).join('\n  ')}`);

@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { AR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, fact, versionDay, writeOut } from './lib/official.mjs';
-import { logFlags } from './lib/flags.mjs';
+import { logFlags, failIfTooMany } from './lib/flags.mjs';
 import { RULES, LAST_PHASE_RULE, buildActivity, lastEvent } from './lib/activity.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
@@ -163,11 +163,50 @@ function themeOf(i, until = null) {
 
 const firstDate = (events, re) => events.find(e => re.test(e.Fase || ''))?.DataFase ?? null;
 
+/* ------------------------------------------------------------------ *
+ * 2b. Initiatives the rules cannot read: left out of votes.json and activity.json, with a flag (unreadable).
+ *     One odd record is AR's data entry (e.g. registered today, phases not entered yet), not a format change.
+ *     Checked once here, so both files leave out the same initiatives; the checks further down stay as backstops.
+ * ------------------------------------------------------------------ */
+const VOTE_RESULTS = new Set(['Aprovado', 'Rejeitado']);
+/** Why the initiative cannot be read, or null. Reasons in Portuguese: they are the site's notice line. */
+function unreadableReason(i) {
+  const events = i.IniEventos || [];
+  if (!events.length) return 'ainda sem fases no ficheiro oficial';
+  if (!events.find(e => /^entrada/i.test(e.Fase || ''))?.DataFase) return 'sem data de entrada (fase "Entrada") no ficheiro oficial';
+  const groups = (i.IniAutorGruposParlamentares || []).map(g => g.GP).filter(Boolean);
+  const notGroups = groups.filter(g => !parties.includes(g));
+  if (notGroups.length) return `autor que não é grupo parlamentar desta legislatura (${notGroups.join(', ')})`;
+  if (!groups.length && !i.IniAutorOutros?.nome?.trim() && !(i.IniAutorDeputados || []).some(d => d.nome?.trim())) return 'sem autor no ficheiro oficial';
+  for (const e of events) {
+    for (const c of e.Comissao || []) {
+      if (c.Competente === 'S' && !themeById.has(String(c.IdComissao)) && !(c.Nome ?? '').trim()) return `comissão competente ${c.IdComissao} sem nome`;
+    }
+    const gen = /^votação na generalidade/i.test(e.Fase || '');
+    if (!gen && !/^votação final global/i.test(e.Fase || '')) continue;
+    for (const v of e.Votacao || []) {
+      if (!VOTE_RESULTS.has(v.resultado)) return `votação ${v.id} com resultado "${v.resultado ?? ''}"`;
+      if (gen && v.tipoReuniao !== 'RP') return `votação na generalidade ${v.id} fora do plenário (${v.tipoReuniao ?? 'sem tipo'})`;
+      if (gen && v.detalhe && parseLine(v.detalhe, parties).unknown.length) return `votação ${v.id} com siglas que não conhecemos na linha oficial`;
+    }
+  }
+  return null;
+}
+const unreadable = [];
+const initiatives = ini.data.filter(i => {
+  const reason = unreadableReason(i);
+  if (reason) unreadable.push({ kind: 'unreadable', id: String(i.IniId), what: `${i.IniDescTipo} ${i.IniNr}/${i.IniLeg}`, reason: `${reason}; fica de fora`, url: INITIATIVE_URL + i.IniId });
+  return !reason;
+});
+failIfTooMany(unreadable, Math.max(10, Math.ceil(ini.data.length * 0.01)), 'Iniciativas');
+logFlags(`${unreadable.length} initiative(s) the rules cannot read, left out with a flag`, unreadable);
+const unreadableIds = new Set(unreadable.map(f => f.id));
+
 const rows = [];
 const seen = new Set();
 const problems = [];
 
-for (const i of ini.data) {
+for (const i of initiatives) {
   const kind = KIND[i.IniDescTipo];
   if (!kind) continue;
   const events = i.IniEventos || [];
@@ -332,9 +371,10 @@ if (fs.existsSync(liveVotes)) {
   if (before.legislature === ini.legislature) {
     const now = new Set(rows.map(r => String(r.id)));
     const label = v => `${v.type?.value ?? v.type} ${v.number}`;
-    const stillGone = (before.flags ?? []).filter(f => f.kind === 'vote-gone' && !now.has(f.id));
-    const newlyGone = (before.votes ?? []).filter(v => !now.has(String(v.id))).map(v => ({
-      kind: 'vote-gone', id: String(v.id), vote: label(v), date: v.dates?.generalidade ?? null,
+    // Votes of an initiative left out as unreadable are still in the file: that flag says why, not this one.
+    const stillGone = (before.flags ?? []).filter(f => f.kind === 'vote-gone' && !now.has(f.id) && !unreadableIds.has(f.iniId));
+    const newlyGone = (before.votes ?? []).filter(v => !now.has(String(v.id)) && !unreadableIds.has(String(v.iniId))).map(v => ({
+      kind: 'vote-gone', id: String(v.id), iniId: String(v.iniId), vote: label(v), date: v.dates?.generalidade ?? null,
       wasDate: versionDay(before, 'ar-iniciativas')
     }));
     voteFlags.push(...stillGone, ...newlyGone);
@@ -366,9 +406,10 @@ if (fs.existsSync(liveVotes)) {
 }
 
 // Party activity (section 5) is built here: its final-vote check gives flags that go into votes.json.
-const activity = buildActivity({ initiatives: ini.data, parties, themeOf, rows });
+const activity = buildActivity({ initiatives, parties, themeOf, rows });
 
 // The file disagrees with itself (not a change against the published data): always a flag, also with the override.
+voteFlags.push(...unreadable); // the file's own records, not a change against the published data: also with the override
 for (const c of activity.finalConflicts) {
   voteFlags.push({ kind: 'final-results-differ', ...c });
 }
@@ -410,6 +451,7 @@ writeOut('activity.json', {
   sources: [ini.receipt, base.receipt, orgaos.receipt],
   byParty: activity.byParty,
   themes: activity.themes,
+  deputyNames: activity.deputyNames,
   initiatives: activity.initiatives
 }, { compact: true });
 

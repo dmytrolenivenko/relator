@@ -41,6 +41,7 @@ export const RULES = {
   all:
     'Todas as iniciativas do ficheiro Iniciativas da legislatura, de qualquer autor. Título, tipo, número e fases sem alterações. ' +
     'Autor = os partidos em IniAutorGruposParlamentares; sem partido, o campo IniAutorOutros.nome (e iniAutorComissao, quando indicado) e os deputados em IniAutorDeputados. ' +
+    'Filtro Deputado = os deputados em IniAutorDeputados (idCadastro, nome), também nas iniciativas de partido: os que a assinaram. ' +
     'IniAutorOutros.nome é mostrado tal como o ficheiro o escreve: "PAR" não tem legenda no ficheiro, e a página oficial da iniciativa mostra o mesmo ("Autor: PAR"). ' +
     'Entrada = data da fase "Entrada"; ' + LAST_PHASE_RULE + '. ' +
     'Votação na generalidade = resultado da votação da fase "Votação na generalidade" (se houver mais do que uma, a mais recente), sem alterações; "sem esta votação" = nenhuma votação nessa fase no ficheiro. ' +
@@ -84,7 +85,8 @@ function phaseVote(events, re, { oneResult = false, onConflict } = {}) {
 /**
  * Who presented the initiative, as the file states it: the groups (IniAutorGruposParlamentares), else the
  * other author (IniAutorOutros.nome, plus iniAutorComissao when given), and the deputies' names only when
- * no group is named (a group's initiative lists every deputy of the group, which adds nothing).
+ * no group is named. signers: every deputy the file lists (IniAutorDeputados, by idCadastro), group initiatives
+ * included (there they are the deputies who signed it, often a few, sometimes the whole group): the "Deputado" filter.
  */
 function authorsOf(i, groups) {
   const o = i.IniAutorOutros;
@@ -92,7 +94,8 @@ function authorsOf(i, groups) {
     groups,
     other: o?.nome?.trim() || null,
     committee: o?.iniAutorComissao?.trim() || null,
-    deputies: groups.length ? [] : (i.IniAutorDeputados || []).map(d => d.nome?.trim()).filter(Boolean)
+    deputies: groups.length ? [] : (i.IniAutorDeputados || []).map(d => d.nome?.trim()).filter(Boolean),
+    signers: [...new Set((i.IniAutorDeputados || []).map(d => String(d.idCadastro ?? '').trim()).filter(Boolean))]
   };
 }
 
@@ -245,5 +248,11 @@ export function buildActivity({ initiatives, parties, themeOf, rows }) {
   const sums = parties.reduce((n, p) => n + out[p].proposals.reduce((m, x) => m + x.count, 0), 0);
   if (!sums) throw new Error('No group-authored initiatives found — the author fields may have changed.');
   const themes = Object.entries(themeNames).map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
-  return { byParty: out, initiatives: refs, themes, finalConflicts, contested: contested.length, governmentVotes: govVotes.length };
+  // The signers' names, once (idCadastro → nome as the file writes it).
+  const deputyNames = {};
+  for (const i of initiatives) for (const d of i.IniAutorDeputados || []) {
+    const id = String(d.idCadastro ?? '').trim(), name = d.nome?.trim();
+    if (id && name && !deputyNames[id]) deputyNames[id] = name;
+  }
+  return { byParty: out, initiatives: refs, themes, deputyNames, finalConflicts, contested: contested.length, governmentVotes: govVotes.length };
 }

@@ -8,16 +8,16 @@ h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; }
 .lede { margin: 0; font-size: 17px; line-height: 1.55; color: var(--muted); max-width: 64ch; }
 .lede vp-src { margin: 0 4px 0 3px; }
 
-/* Party lists */
-.section-title { margin: 0 0 16px; font-size: clamp(22px, 3vw, 28px); scroll-margin-top: 16px; }
-.section-title:focus { outline: none; }
-.section-note { margin: -8px 0 16px; color: var(--muted); font-size: 14px; }
+/* Sections: the site's heading (.section-head), then the content. */
+section { display: grid; gap: 12px; align-content: start; }
+.section-head h2 { scroll-margin-top: calc(var(--header-h, 0px) + 16px); }
+.section-head h2:focus { outline: none; }
 
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 12px; }
 .grid.small { grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 10px; }
 
 .card {
-  display: flex; gap: 14px; align-items: center; height: 100%;
+  display: flex; gap: 14px; align-items: flex-start; height: 100%;
   padding: 14px; border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--surface); color: inherit; text-decoration: none; transition: border-color .15s;
 }
@@ -28,7 +28,9 @@ h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; }
 .logo span { font-weight: 600; font-size: 13px; color: var(--muted); }
 .small .logo { width: 48px; height: 48px; border-radius: 6px; padding: 4px; }
 
-.body { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.body { display: grid; gap: 2px; align-content: start; min-width: 0; flex: 1; }
+/* In-parliament cards: the name keeps a two-line slot, so seats and facts line up across a row. */
+.grid:not(.small) h3 { min-height: 2.5em; }
 .code { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .dot { border-radius: 50%; background: var(--c, var(--muted)); flex: none; }
 .code .dot { width: 8px; height: 8px; }
@@ -44,6 +46,16 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 /* The card's key facts: leader, initiatives, bills approved at the first-reading vote. */
 .fact { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 .fact b { color: var(--ink); font-weight: 600; }
+
+/* In Parliament: one ranked list (.rank-list, styles.css), ordered by the chosen number. */
+.sort.phone { display: none; }
+@media (max-width: 560px) { .sort.wide { display: none; } .sort.phone { display: block; } }
+.logo-sm { width: 40px; height: 40px; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px; }
+.logo-sm img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.logo-sm span { font-weight: 600; font-size: 11px; color: var(--muted); }
+.rank-name .full { font-weight: 400; color: var(--muted); font-size: 13px; }
+.rank-meta vp-src { margin-left: 4px; }
+.rank-who .uncounted { margin: 4px 0 0; font-size: 12.5px; }
 
 .updated { margin: 0; font-size: 13px; color: var(--muted); }
 .loading { color: var(--muted); }

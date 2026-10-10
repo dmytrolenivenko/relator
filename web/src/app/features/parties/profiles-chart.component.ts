@@ -6,6 +6,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { VoteListComponent } from '../party/vote-list.component';
+import { partyColor } from '../../core/party-colors';
 
 /** Rows shown in place before "Ver todas", as on every list. */
 const SHOWN = 5;
@@ -37,13 +38,13 @@ const SEGMENTS = [
     <ul class="rows">
       @for (r of rows(); track r.code) {
         <li>
-          <a class="code" [routerLink]="['/partido', r.slug]" [fragment]="'como-vota'" [title]="r.name">{{ r.code }}</a>
-          <span class="bar" role="img" [attr.aria-label]="r.code + ': ' + r.text">
+          <a class="ptag code" [routerLink]="['/partido', r.slug]" [fragment]="'como-vota'" [title]="r.name"><i [style.background]="color(r.code)"></i>{{ r.code }}</a>
+          <span class="bar" role="group" [attr.aria-label]="r.code + ': ' + r.text">
             @for (s of r.parts; track s.key) {
               <button type="button" [class]="'seg ' + s.key" [class.on]="open() === r.code + ':' + s.key" [style.flex-grow]="s.n"
                  [attr.aria-expanded]="open() === r.code + ':' + s.key" (click)="toggle(r.code + ':' + s.key)"
-                 [title]="r.code + ' · ' + s.label + ': ' + s.n + ' votações (' + s.pct + '%). Clica para ver a lista.'"
-                 [attr.aria-label]="r.code + ', ' + s.label + ': ' + s.n + ' votações, ver a lista'"></button>
+                 [title]="r.code + ' · ' + s.label + ': ' + s.n + (s.n === 1 ? ' votação (' : ' votações (') + s.pct + '%). Clica para ver a lista.'"
+                 [attr.aria-label]="r.code + ', ' + s.label + ': ' + s.n + (s.n === 1 ? ' votação' : ' votações') + ', ver a lista'"></button>
             }
           </span>
           <span class="nums"><b class="f">{{ r.pct.F }}%</b> · {{ r.pct.A }}% · <b class="c">{{ r.pct.C }}%</b></span>
@@ -59,15 +60,14 @@ const SEGMENTS = [
     <p class="note">Votações na generalidade não marcadas como unânimes no ficheiro oficial. Clica numa cor para ver essas votações.</p>
   `,
   styles: `
-    /* The card system: white card, thin bars (as .vbar), square swatches, a hint line. No party colours (hemicycle only). */
-    :host { display: grid; gap: 14px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    /* On the page, no box: thin bars, square vote swatches, each party as its tag (colour dot + code), a hint line. */
+    :host { display: grid; gap: 14px; }
     .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 13px; color: var(--muted); }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
     .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
     .rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    li { display: grid; grid-template-columns: 76px 1fr auto; align-items: center; gap: 12px; }
-    .code { font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
-    .code:hover { color: var(--green); text-decoration: underline; }
+    li { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 6px 12px; }
+    .code { justify-self: start; }
     /* Thin bar, 2px surface gaps between segments, 4px rounded ends. */
     .bar { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; }
     .seg { min-width: 2px; transition: filter .15s; border: 0; padding: 0; cursor: pointer; }
@@ -81,7 +81,12 @@ const SEGMENTS = [
     .nums b { color: var(--ink); font-weight: 600; }
     .note { margin: 0; font-size: 13px; color: var(--muted); }
     .seg.other, .sw.other { background: repeating-linear-gradient(135deg, var(--pos-a) 0 3px, var(--surface) 3px 6px); }
-    @media (max-width: 480px) { li { grid-template-columns: 64px 1fr; } .nums { grid-column: 2; } }
+    /* Phones: the party and its numbers on one line, the bar under them. */
+    @media (max-width: 560px) {
+      li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+      .bar { grid-column: 1 / -1; grid-row: 2; }
+      .nums { grid-row: 1; grid-column: 2; }
+    }
   `
 })
 export class ProfilesChartComponent {
@@ -90,6 +95,7 @@ export class ProfilesChartComponent {
   readonly parties = input.required<{ code: string; slug: string; name: { value: string } }[]>();
 
   readonly segments = SEGMENTS;
+  readonly color = partyColor;
   readonly shown = SHOWN;
 
   /** Which party · position is open ("CH:F"); one at a time. */

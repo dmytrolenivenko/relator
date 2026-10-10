@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { partyColor } from '../../core/party-colors';
 import { Position, Vote } from '../../core/models/vote.models';
 import { POSITION_LABEL } from './vote-receipts';
 
@@ -11,7 +12,7 @@ const LABEL: Record<Column, string> = { ...POSITION_LABEL, none: 'Não consta da
 
 /**
  * Each group's position written the way the official line is: by column, words first.
- * No colour next to a party name, so a vote colour is never read as a party colour.
+ * The column has the vote colour (a square); each party is a tag with its own colour dot (.ptag), so the two never mix.
  */
 @Component({
   selector: 'vp-vote-columns',
@@ -23,7 +24,7 @@ const LABEL: Record<Column, string> = { ...POSITION_LABEL, none: 'Não consta da
           <dt><i [class]="'pos ' + c.key" aria-hidden="true"></i>{{ c.label }}</dt>
           <dd>
             @for (p of c.parties; track p; let last = $last) {
-              <span [class.me]="p === highlight()">{{ p }}@if (note(); as n) {@if (n(p); as t) { <em>{{ t }}</em>}}</span>{{ last ? '' : ', ' }}
+              <span class="ptag" [class.me]="p === highlight()"><i [style.background]="color(p)"></i>{{ p }}@if (note(); as n) {@if (n(p); as t) { <em>{{ t }}</em>}}</span><span class="sr-only">{{ last ? '' : ', ' }}</span>
             }
           </dd>
         </div>
@@ -32,12 +33,10 @@ const LABEL: Record<Column, string> = { ...POSITION_LABEL, none: 'Não consta da
   `,
   styles: `
     :host { display: block; }
-    dl { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13.5px; line-height: 1.45; }
-    .col { display: flex; gap: 6px; min-width: 0; }
+    dl { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; line-height: 1.45; }
+    .col { display: flex; align-items: center; gap: 4px 8px; min-width: 0; flex-wrap: wrap; }
     dt { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--muted); }
-    dt::after { content: ":"; margin-left: -6px; }
-    dd { margin: 0; font-weight: 600; color: var(--ink); }
-    .me { text-decoration: underline; text-underline-offset: 3px; }
+    dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
     em { font-style: normal; font-weight: 500; color: var(--muted); }
     .pos { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
     .pos.F { background: var(--pos-f); }
@@ -56,6 +55,8 @@ export class VoteColumnsComponent {
   readonly highlight = input<string>();
   /** Optional text after a party (e.g. the game's points). */
   readonly note = input<(party: string) => string | null>();
+
+  readonly color = partyColor;
 
   readonly columns = computed(() => {
     const positions = this.vote().vote.positions ?? {};

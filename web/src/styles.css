@@ -33,9 +33,10 @@
   --game-ink: #FFFFFF;
   --game-accent: var(--green-soft);
   --game-block: var(--green-soft);
-  /* Vote positions: no green/red, so no column reads as "good" or "bad"; blue/orange stay apart for colour-blind readers. */
-  --pos-f: #2F6DB5;
-  --pos-c: #D9822B;
+  /* Vote positions: green / red / grey, the usual vote colours (not the link green, not the flag red).
+     Always shown with the position's name, so colour is never the only cue. */
+  --pos-f: #2E8540;
+  --pos-c: #C0392B;
   --pos-a: #B9C1BB;
   --sans: 'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -43,7 +44,8 @@
 
 * { box-sizing: border-box; }
 /* In-page jumps land below the sticky header (its height is set by the app shell as --header-h). */
-html { background: var(--bg); scroll-padding-top: var(--header-h, 0px); }
+/* No browser tap flash on phones (a blue box over whatever was tapped): every control has its own pressed / chosen look. */
+html { background: var(--bg); scroll-padding-top: var(--header-h, 0px); -webkit-tap-highlight-color: transparent; }
 body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.55; color: var(--ink); background: var(--bg); }
 /* Even-width digits only where numbers line up (tables, counts): in this font tnum also widens "." and ",". */
 table, .tabular { font-variant-numeric: tabular-nums; }
@@ -62,10 +64,33 @@ a.item-title:hover { color: var(--green); text-decoration: underline; text-under
 .item-title.lg { font-size: 18px; line-height: 1.35; } /* home page cards */
 .item-title .ext { font-weight: 400; font-size: 13px; color: var(--muted); }
 /* Filters above a long list (a deputy's activity): search + selects in one wrapping row, then "N de M". */
-.list-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.list-filters input[type="search"] { flex: 1 1 220px; }
-.list-filters select { flex: 0 1 auto; max-width: 100%; text-overflow: ellipsis; }
-.list-filters-count { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+
+/* Pick one option of a short list (a party, "Ordenar por"): the clickable rule; the chosen one on the tint, green text. */
+.choice { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.choice-label { font-size: 13px; color: var(--muted); margin-right: 2px; }
+.choice button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; font: 600 13px var(--sans); padding: 4px 11px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.choice button:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+.choice button.on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.choice i { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
+.choice b { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* A list ranked by one number (parties, deputies): position, who, a bar, the value. On phones the bar drops under the name. */
+.rank-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rank-row { display: grid; grid-template-columns: 2.2em auto minmax(0, 1.2fr) minmax(0, 1.6fr) 5.5em; grid-template-areas: "pos lead who bar value";
+  gap: 4px 14px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+a.rank-row:hover .rank-name { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.rank-pos { grid-area: pos; text-align: right; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rank-lead { grid-area: lead; display: grid; place-items: center; }
+.rank-who { grid-area: who; display: grid; gap: 1px; min-width: 0; }
+.rank-name { font-weight: 600; font-size: 15px; }
+.rank-meta { font-size: 12.5px; color: var(--muted); }
+.rank-bar { grid-area: bar; height: 8px; background: var(--band); border-radius: 3px; overflow: hidden; }
+.rank-bar i { display: block; height: 100%; min-width: 2px; border-radius: 3px; transition: width .3s; }
+.rank-value { grid-area: value; text-align: right; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rank-value small { font-size: 12px; font-weight: 400; color: var(--muted); }
+@media (max-width: 560px) {
+  .rank-row { grid-template-columns: 2em auto minmax(0, 1fr) auto; grid-template-areas: "pos lead who value" "pos lead bar bar"; }
+}
 
 /* A long official title: 3 lines, then a "Mostrar tudo" toggle (.clamp-toggle). The words are never cut in the data. */
 .clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -90,6 +115,8 @@ select {
 }
 select:hover, input[type="search"]:hover, input[type="text"]:hover { border-color: var(--green); }
 select:focus, input[type="search"]:focus, input[type="text"]:focus { outline: none; border-color: var(--green); box-shadow: var(--hover-ring); }
+/* Not usable yet (it depends on another field): grey and faded, no green, no hover ring. */
+select:disabled, input[type="search"]:disabled, input[type="text"]:disabled { opacity: .5; background-color: var(--band); border-color: var(--line); color: var(--muted); cursor: not-allowed; box-shadow: none; }
 /*
  * The open list. Browsers that can style it (Chrome / Edge 135+): the site's own list, same font, light
  * border, green for the chosen option. Others keep their native list, which can't be styled.
@@ -137,3 +164,194 @@ input[type="search"]::-webkit-search-cancel-button {
 input[type="search"]::-webkit-search-cancel-button:hover { background-color: var(--green-soft); }
 a.back { display: inline-block; padding-block: 10px; margin-block: -10px; }
 details > summary { padding-block: 6px; }
+
+/* ------------------------------------------------------------------------------------------------------------
+ * The design system (README, "Design rules"): one look per element, on every page.
+ * ------------------------------------------------------------------------------------------------------------ */
+
+/* Section heading: the title, a thin rule under it, the sources on the right edge. */
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); }
+.section-head h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); font-weight: 600; }
+.section-head > vp-src { margin-left: auto; }
+.section-head h2 small { margin-left: 6px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+/* One line under a heading that says what the section counts. */
+.section-note { margin: 0; font-size: 14px; color: var(--muted); max-width: 70ch; }
+
+/* Switching what you look at: underline tabs (the chosen one green). Narrowing a list is .choice or a select. */
+.view-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.view-tabs > button, .view-tabs > a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; margin-bottom: -1px;
+  font: 600 14px var(--sans); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent;
+  text-decoration: none; white-space: nowrap; cursor: pointer; }
+.view-tabs > :hover { color: var(--green); }
+.view-tabs > .on { color: var(--green); border-bottom-color: var(--green); }
+.view-tabs b { font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .view-tabs > button, .view-tabs > a { padding: 8px 9px; font-size: 13.5px; } }
+
+/* A box only where it means something: the filter panel, an opened list, a pop-up. */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+
+/*
+ * One row per vote, initiative or activity, on every list: a meta line (type · number · date · theme, sources on
+ * the right), the title, the result and who proposed it, each party's position, the links. Rows split by a rule.
+ */
+.items { list-style: none; margin: 0; padding: 0; display: grid; }
+.items > li { display: grid; gap: 6px; min-width: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.items > li:first-child { padding-top: 6px; }
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 12.5px; color: var(--muted); }
+.item-meta b { font-weight: 600; color: var(--ink); }
+.item-meta vp-src { margin-left: auto; }
+.item-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 13px; color: var(--muted); }
+.item-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.item-links a { font-weight: 600; }
+
+/* A vote's result, always in words; the colour is the vote's (green = approved, red = rejected), never a party's. */
+.result { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--band);
+  font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--ink); white-space: nowrap; }
+.result.ok { color: var(--pos-f); background: #EAF5EC; border-color: #CFE6D4; }
+.result.no { color: var(--pos-c); background: #FBEDEB; border-color: #F2D3CF; }
+
+/* A party, wherever it is named next to data: its colour dot and its code ("cores indicativas", party-colors.ts). */
+.ptag { display: inline-flex; align-items: center; gap: 5px; padding: 1px 7px 1px 6px; border-radius: 4px; background: var(--band);
+  font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--ink); white-space: nowrap; text-decoration: none; }
+.ptag > i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+a.ptag:hover { color: var(--green); background: var(--green-soft); }
+
+/* Key numbers: one row of cells between thin rules (big number, short label, sources); 2 × 2 on a phone. */
+.strip { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.section-head + .strip { border-top: 0; }
+.strip > * { display: grid; gap: 2px; align-content: start; min-width: 0; margin: 0; padding: 12px 18px; }
+.strip > :first-child { padding-left: 0; }
+.strip > * + * { border-left: 1px solid var(--line); }
+.strip-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15;
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); overflow-wrap: anywhere; }
+.strip-n.text { font-size: 20px; letter-spacing: -.01em; padding-top: 6px; }
+.strip-n small { font-size: 15px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.strip-n vp-src { letter-spacing: 0; }
+.strip-l { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.strip-l a, .strip-go { font-size: 13px; font-weight: 600; }
+@media (max-width: 560px) {
+  .strip { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .strip > * { padding: 10px 0 10px 14px; }
+  .strip > :nth-child(odd) { padding-left: 0; border-left: 0; }
+  .strip > :nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .strip-n { font-size: 26px; }
+  .strip-n.text { font-size: 17px; }
+}
+
+/* A list ranked by one number, as bars: the name, a bar, the value; on a phone the name sits above a full-width bar. */
+.hbars { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.hbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(60px, 1fr) 44px; align-items: center; gap: 4px 12px; width: calc(100% + 16px);
+  margin: 0 -8px; padding: 7px 8px; border: 0; border-radius: 6px; background: none; font: 14px/1.4 var(--sans); color: var(--ink);
+  text-align: left; text-decoration: none; transition: background .15s, box-shadow .15s; }
+a.hbar, button.hbar { cursor: pointer; }
+a.hbar .hbar-label, button.hbar .hbar-label { color: var(--green); }
+a.hbar:hover, button.hbar:hover { background: var(--surface); box-shadow: var(--hover-ring); }
+button.hbar.on { background: var(--green-soft); }
+.hbar-label { min-width: 0; overflow-wrap: anywhere; }
+.hbar-track { display: block; height: 8px; background: var(--band); border-radius: 4px; overflow: hidden; }
+.hbar-track > i { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--bar, var(--green-2)); }
+.hbar-n { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .hbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .hbar-track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/*
+ * The weekly charts (Votações, Iniciativas, Partidos): one look. Vertical bars, rounded tops, the count above,
+ * the date (or party) below; the newest column darker. Phones: every other date, so the labels never overlap.
+ */
+.wk-sum { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 14px; color: var(--muted); }
+.wk-sum b { font-size: 22px; font-weight: 600; color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
+.wk-sum .link { font: inherit; color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.wk-sum .link b { color: var(--green); }
+.wk-chart { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; height: 190px; padding-top: 4px; }
+.wk-col { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100%; min-width: 0; justify-items: center; gap: 4px; }
+/* 14px of free space under each number: room for a hovered part to grow into without ever touching it. */
+.wk-n { align-self: end; margin-bottom: 14px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wk-stack { grid-row: 2; align-self: end; width: 100%; max-width: 44px; min-height: 0; display: flex; flex-direction: column-reverse; }
+.wk-seg { display: block; width: 100%; min-height: 3px; border: 0; padding: 0; cursor: pointer; transition: filter .15s; background: var(--green-2); }
+/* The white line between two parts: a 2px border on the upper one (a border is always drawn on whole pixels, a gap is not,
+   so every line has the same thickness). The colour stops at the border. */
+.wk-seg + .wk-seg { border-bottom: 3px solid var(--surface); background-clip: padding-box; } /* the stack is bottom-up: the bottom edge meets the part below */
+.wk-seg:last-child { border-radius: 4px 4px 0 0; }
+/*
+ * Hover: the part under the pointer grows 14px taller, upwards, and the parts above it slide up by the same 14px
+ * (the stack is column-reverse: they are the ones after it, ~). Same width, smooth, no outline; never below the line,
+ * never over the number (the 14px under .wk-n). The grown area takes the pointer, so the hover never flickers.
+ */
+.wk-seg { position: relative; transition: transform .3s ease; }
+.wk-seg::before { content: ''; position: absolute; inset: 0; background: inherit; border-radius: inherit; transition: top .3s ease; }
+@media (hover: hover) {
+  .wk-seg:hover { z-index: 1; }
+  /* Up quickly (.1s), back down gently (.3s, the rules above): it never feels sticky. */
+  .wk-seg:hover::before { top: -14px; border-top-left-radius: 3px; border-top-right-radius: 3px; transition: top .1s ease-out; }
+  .wk-seg:hover ~ .wk-seg { transform: translateY(-14px); transition: transform .1s ease-out; }
+  /* Moving from one part to another in the same column: everything at the same fast pace, so the parts move together
+     and never overlap or open a gap; the gentle drop is only for leaving the column. */
+  .wk-stack:hover .wk-seg, .wk-stack:hover .wk-seg::before { transition-duration: .1s; transition-timing-function: ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .wk-seg, .wk-seg::before { transition: none; } }
+.wk-seg:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.wk-seg.ok { background: var(--green-2); }
+.wk-seg.no { background: var(--pos-a); }
+.wk-seg.wait { background: repeating-linear-gradient(135deg, #8E9891 0 3px, var(--surface) 3px 6px); }
+/* A vote's result (approved / rejected): the vote colours, as the .result badge, at full strength on every column. */
+.wk-seg.approved { background: var(--pos-f); }
+.wk-seg.rejected { background: var(--pos-c); }
+.wk-seg.F { background: var(--pos-f); }
+.wk-seg.A { background: var(--pos-a); }
+.wk-seg.C { background: var(--pos-c); }
+/* The newest column, or every column of a chart with no time axis (.solid: one per party), in the strong colours. */
+.wk-col.now .wk-seg.ok, .wk-chart.solid .wk-seg.ok { background: var(--green); }
+.wk-col.now .wk-seg.no, .wk-chart.solid .wk-seg.no { background: #8E9891; }
+.wk-col.now .wk-seg.wait, .wk-chart.solid .wk-seg.wait { background: repeating-linear-gradient(135deg, #8E9891 0 3px, var(--surface) 3px 6px); }
+.wk-col.now .wk-n { color: var(--ink); }
+.wk-day { font: 12px var(--sans); color: var(--muted); background: none; border: 0; padding: 2px 0; cursor: pointer; white-space: nowrap; text-decoration: none; }
+.wk-day:hover:not(:disabled) { color: var(--green); text-decoration: underline; }
+.wk-day:disabled { cursor: default; }
+.wk-col.now .wk-day { color: var(--ink); font-weight: 600; }
+.wk-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); }
+.wk-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.wk-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--green); }
+.wk-legend .no { background: #8E9891; }
+.wk-legend .wait { background: repeating-linear-gradient(135deg, #8E9891 0 2px, var(--surface) 2px 4px); outline: 1px solid var(--line-strong); }
+.wk-legend .F, .wk-legend .approved { background: var(--pos-f); }
+.wk-legend .rejected { background: var(--pos-c); }
+.wk-legend .A { background: var(--pos-a); }
+.wk-legend .C { background: var(--pos-c); }
+@media (max-width: 560px) {
+  .wk-chart { gap: 3px; height: 160px; }
+  .wk-seg + .wk-seg { border-bottom-width: 2px; } /* the white line, thinner with the smaller bars */
+  .wk-n { font-size: 10.5px; }
+  .wk-day { font-size: 11px; }
+  /* Dates: every other column, counted from the newest (always labelled), so they never run into each other. */
+  .wk-chart.dates .wk-col:nth-last-child(even) .wk-day { visibility: hidden; }
+}
+
+/* A small heading inside a panel or menu (filter groups): caps, ink. */
+.group-label { margin: 0; font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+
+/* A menu that drops under its button (phones: lists, filters, parties): white, rounded, a soft shadow; 5½ rows, then it scrolls. */
+.drop { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 15; display: grid; padding: 6px; max-height: 254px; overflow-y: auto;
+  overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(28, 38, 33, .16), 0 2px 6px rgba(28, 38, 33, .06); animation: drop-in .14s ease-out; }
+.drop > button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-align: left;
+  font: 15px var(--sans); color: var(--ink); background: none; border: 0; cursor: pointer; }
+.drop > button:hover { background: var(--band); }
+.drop > button.on { background: var(--green-soft); font-weight: 600; }
+.drop > button b { margin-left: auto; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; }
+.drop > button i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.drop > button:disabled { color: var(--muted); cursor: default; }
+.drop > button:disabled b { color: var(--muted); }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-4px); } }
+/* Its button: the clickable rule, full width, the current choice and a green chevron. */
+.drop-btn { width: 100%; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font: 600 15px var(--sans); color: var(--ink);
+  text-align: left; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; cursor: pointer; }
+.drop-btn:hover { border-color: var(--green); }
+.drop-btn b { color: var(--green); font-weight: 600; font-variant-numeric: tabular-nums; }
+.drop-btn i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.drop-btn::after { content: ''; margin-left: auto; width: 7px; height: 7px; flex: none; border: solid var(--green); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.drop-btn[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.drop-btn .drop-k { font-weight: 400; color: var(--muted); }

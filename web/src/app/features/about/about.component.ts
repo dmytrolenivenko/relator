@@ -21,7 +21,8 @@ const TABS = [
   standalone: true,
   imports: [RouterLink, AboutTextComponent, HowComponent, SourcesComponent, HistoryComponent],
   template: `
-    <nav class="tabs" aria-label="Secções">
+    <h1>Sobre o Relator.pt</h1>
+    <nav class="view-tabs" aria-label="Secções">
       @for (t of tabs; track t.id) {
         <a routerLink="/sobre" [fragment]="t.id || undefined" [class.on]="tab().id === t.id" [attr.aria-current]="tab().id === t.id ? 'page' : null">{{ t.label }}</a>
       }
@@ -35,11 +36,10 @@ const TABS = [
     }
   `,
   styles: `
-    :host { display: grid; gap: 32px; }
-    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line-strong); margin-bottom: -8px; overflow-x: auto; }
-    .tabs a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; margin-bottom: -1px; font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; white-space: nowrap; }
-    .tabs a:hover { color: var(--ink); }
-    .tabs a.on { color: var(--green); border-bottom-color: var(--green); }
+    /* The page title first, then the tabs (.view-tabs, styles.css), then the chosen tab. */
+    :host { display: grid; gap: 24px; }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; }
+    .view-tabs { margin-top: -8px; }
   `
 })
 export class AboutComponent {

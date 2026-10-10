@@ -3,52 +3,29 @@
   <header class="head">
     <div class="title">
       <span class="code">
+        <i class="pdot" [style.background]="color(d.party.value)"></i>
         @if (party(); as p) { <a [routerLink]="['/partido', p.slug]">{{ p.name.value }}</a> } @else { {{ d.party.value }} }
-        <vp-src [src]="d.party.src" [label]="'Partido de ' + d.name.value" [value]="d.party.value" [verifyUrl]="bioUrl()" />
       </span>
-      <h1>{{ d.name.value }} <vp-src [src]="d.name.src" label="Nome parlamentar" [value]="d.name.value" [verifyUrl]="bioUrl()" /></h1>
-      <p class="official"><a [href]="bioUrl()" target="_blank" rel="noopener">Biografia na página oficial do Parlamento ↗</a></p>
+      <h1>{{ d.name.value }}</h1>
       <vp-checked [files]="checkedFiles()" />
     </div>
   </header>
 
-  <dl class="facts">
-    <div>
-      <dt><vp-term t="Círculo Eleitoral">Círculo eleitoral</vp-term></dt>
-      <dd>{{ d.district.value }} <vp-src [src]="d.district.src" label="Círculo eleitoral" [value]="d.district.value" [verifyUrl]="bioUrl()" /></dd>
-    </div>
-    <div>
-      <dt>Situação</dt>
-      <dd>{{ d.status.value }} <vp-src [src]="d.status.src" label="Situação" [value]="d.status.value" [verifyUrl]="bioUrl()" /></dd>
-    </div>
-    @if (d.bio; as b) {
-      <div>
-        <dt>Nome completo</dt>
-        <dd>{{ b.fullName.value }} <vp-src [src]="b.fullName.src" label="Nome completo" [value]="b.fullName.value" [verifyUrl]="bioUrl()" /></dd>
-      </div>
-      <div>
-        <dt>Data de nascimento</dt>
-        <dd>
-          @if (b.birthDate; as f) { {{ date(f.value) }} <vp-src [src]="f.src" label="Data de nascimento" [value]="date(f.value)" [verifyUrl]="bioUrl()" /> }
-          @else { <span class="none">A fonte não indica</span> }
-        </dd>
-      </div>
-      <div>
-        <dt>Sexo</dt>
-        <dd>
-          @if (b.sex; as f) { {{ f.value }} <vp-src [src]="f.src" label="Sexo" [value]="f.value" /> }
-          @else { <span class="none">A fonte não indica</span> }
-        </dd>
-      </div>
-      <div>
-        <dt>Profissão</dt>
-        <dd>
-          @if (b.profession; as f) { {{ f.value }} <vp-src [src]="f.src" label="Profissão" [value]="f.value" [verifyUrl]="bioUrl()" /> }
-          @else { <span class="none">A fonte não indica</span> }
-        </dd>
-      </div>
-    }
-  </dl>
+  <!-- The short facts, no labels: círculo, situação, idade, profissão; then the official biography and one receipt for the whole header (party and name too). -->
+  <div class="facts">
+    <ul class="cells">
+      <li><vp-term t="Círculo Eleitoral">Círculo</vp-term> {{ circle(d.district.value) }}</li>
+      <li>{{ d.status.value }}</li>
+      @if (age(); as a) { <li>{{ a }} anos</li> }
+      @if (d.bio?.profession; as f) { <li>{{ f.value }}</li> }
+    </ul>
+    <p class="links"><a [href]="bioUrl()" target="_blank" rel="noopener">Biografia oficial ↗</a><vp-src [items]="factItems()" title="Dados do deputado" /></p>
+  </div>
+
+  <!-- This deputy against every other full-term deputy: same chart as /deputados, their column lit. -->
+  @if (file(); as f) { @if (counts(); as c) {
+    <vp-ends [deputies]="f.deputies" [counts]="c" [focus]="d.id" (chooseDeputy)="goTo($event)" />
+  } }
 
   @if (activity(); as a) {
     <section aria-labelledby="act-title">
@@ -62,31 +39,37 @@
           <vp-src [items]="tileItems()" [title]="'Atividade de ' + a.name" />
         </p>
 
-        <div class="tiles">
-          @for (t of tiles(); track t.key) {
-            <button type="button" class="tile" [class.on]="open() === t.key" [disabled]="!t.count"
-                    [attr.aria-expanded]="open() === t.key" (click)="toggle(t.key)">
-              <span class="tl">{{ t.label }}</span>
-              <span class="tn">{{ t.count }}</span>
-              @if (t.detail) { <span class="td">{{ t.detail }}</span> }
-              @if (isFlagged(t.key)) { <span class="tf">Com nota</span> }
-              @if (t.count) { <span class="go">{{ open() === t.key ? 'Fechar lista' : 'Ver lista' }} <span class="caret" aria-hidden="true">›</span></span> }
-            </button>
-          }
-        </div>
-
+        <!-- Phones: every list in the site's dropdown, with its count (the tabs and buttons below are for wider screens). -->
+        @if (openTile(); as cur) {
+          <vp-pick class="pick-wrap" label="Listas de atividade" [options]="listOptions()" [value]="cur.key" (pick)="open.set($any($event))" />
+        }
         @for (f of flagNotes(); track f.list) {
           @if (f.segments; as s) { <p class="flag-note"><vp-flag-text [segments]="s" [href]="officialActivityUrl(a)" /></p> }
         }
 
+        <!-- PC, as the chart above: a tab per group, then the group's lists with their counts; the chosen list opens below. -->
+        <div class="view-tabs gtabs" role="group" aria-label="Grupo">
+          @for (g of tileGroups(); track g.name) {
+            <button type="button" [class.on]="g.name === currentGroup()?.name" [attr.aria-pressed]="g.name === currentGroup()?.name" (click)="openGroup(g.tiles)">{{ g.name }}</button>
+          }
+        </div>
+        @if (currentGroup(); as g) {
+          <div class="tabs" role="group" [attr.aria-label]="g.name">
+            @for (t of g.tiles; track t.key) {
+              <button type="button" class="tab" [class.on]="selected() === t.key" [attr.aria-pressed]="selected() === t.key" [disabled]="!t.count"
+                      (click)="open.set(t.key)">
+                {{ t.label }} <b>{{ t.count }}</b>@if (isFlagged(t.key)) { <span class="tf">com nota</span> }
+              </button>
+            }
+          </div>
+        }
+
         @if (openTile(); as t) {
-          <div class="card">
-            <div class="card-head"><h3>{{ t.label }}</h3></div>
+          <div class="card panel" role="region" [attr.aria-label]="t.label">
+            <div class="card-head"><h3>{{ t.label }}</h3>@if (t.detail) { <span class="td">{{ t.detail }}</span> }</div>
             <vp-activity-list [rows]="openRows()" [listId]="a.id + ':' + t.key" [facets]="facets[t.key]" [title]="t.label + ' · ' + a.name" [src]="t.src" [one]="t.one" [many]="t.many" [order]="t.order"
                               [parties]="voteParties()" [highlight]="deputy()?.party?.value" />
           </div>
-        } @else {
-          <p class="hint">Clica num número para ver a lista.</p>
         }
       } @else {
         <p class="note" data-loading>A carregar…</p>
@@ -97,6 +80,7 @@
   }
 
   @if (d.bio; as b) {
+    <!-- Every biography section in one style: a row per entry, the text on the left, its detail on the right. -->
     @for (s of textSections(); track s.key) {
       @if (s.fact; as f) {
         <section>
@@ -105,10 +89,10 @@
             <vp-src [src]="f.src" [label]="s.title" [value]="joined(f.value)" [verifyUrl]="bioUrl()" />
           </div>
           <ul class="texts">
-            @for (t of shown(s.key, f.value); track $index) { <li>{{ t }}</li> }
+            @for (t of shown(s.key, f.value); track $index) { <li><span class="t">{{ t }}</span></li> }
           </ul>
           @if (f.value.length > short) {
-            <button type="button" class="more" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
+            <button type="button" class="more" [attr.aria-expanded]="isOpen(s.key)" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
           }
         </section>
       }
@@ -123,14 +107,13 @@
           </div>
           <ul class="texts">
             @for (o of (s.key === 'committees' ? f.value : shown(s.key, f.value)); track $index) {
-              <li>{{ o.name }}
-                @if (o.membership) { <small>{{ o.membership }}</small> }
-                @for (r of o.roles; track $index) { <small>{{ r }}</small> }
+              <li><span class="t">{{ o.name }}</span>
+                @if (o.membership || o.roles.length) { <span class="d">{{ organDetail(o) }}</span> }
               </li>
             }
           </ul>
           @if (s.key !== 'committees' && f.value.length > short) {
-            <button type="button" class="more" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
+            <button type="button" class="more" [attr.aria-expanded]="isOpen(s.key)" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
           }
         </section>
       }
@@ -139,19 +122,18 @@
     @if (b.legislatures; as f) {
       <section>
         <div class="section-head">
-          <h2><vp-term t="Legislatura">Legislaturas</vp-term></h2>
+          <h2>Legislaturas</h2>
           <vp-src [src]="f.src" label="Legislaturas" [value]="legislaturesText(f)" [verifyUrl]="bioUrl()" />
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Legislatura</th><th>Círculo</th><th>Sigla GP</th><th>Partido</th><th>Nota</th></tr></thead>
-            <tbody>
-              @for (l of f.value; track $index) {
-                <tr><td>{{ l.legislature }}</td><td>{{ l.district ?? '' }}</td><td>{{ l.group ?? '' }}</td><td>{{ l.party ?? '' }}</td><td>{{ l.note ?? '' }}</td></tr>
-              }
-            </tbody>
-          </table>
-        </div>
+        <ul class="texts">
+          @for (l of f.value; track $index) {
+            <li>
+              <span class="t">{{ l.legislature }}@if (l.district) { · Círculo {{ circle(l.district) }} }
+                @if (l.note) { <small>{{ l.note }}</small> }</span>
+              @if (l.group || l.party) { <span class="d">{{ legislatureParty(l) }}</span> }
+            </li>
+          }
+        </ul>
       </section>
     }
 

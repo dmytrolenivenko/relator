@@ -28,6 +28,11 @@ export const FLAG_GROUPS = {
   contradicts: {
     lead: 'Nalguns casos, o ficheiro oficial dá valores que não concordam entre si. Não escolhemos entre eles.',
     close: 'Pode valer a pena confirmar em <parlamento.pt ↗>.'
+  },
+  /** A record the rules cannot read: left out (or without the value), never guessed. */
+  unreadable: {
+    lead: 'Alguns registos do ficheiro oficial não têm o formato que as nossas regras leem. Não adivinhamos: ficam de fora, ou sem o valor ilegível, até o ficheiro ser corrigido.',
+    close: 'Pode valer a pena confirmar em <parlamento.pt ↗>.'
   }
 };
 
@@ -41,8 +46,6 @@ export interface FlagEntry {
   issue: string;
   /** The note on the flagged value's own page, when it has one. */
   page?: string;
-  /** deputy: one item of the activity lists in the notice line. */
-  noticeList?: string;
 }
 
 export const FLAGS = {
@@ -96,10 +99,16 @@ export const FLAGS = {
       'Não mostramos um resultado final[?law  nem a contamos nos projetos de lei aprovados ou rejeitados].',
     issue: '{initiative} ({id}): votações finais globais com resultados diferentes: {votes}'
   },
+  unreadable: {
+    group: 'unreadable',
+    notice: '<{what}>: {reason}.',
+    issue: 'unreadable {what} ({id}): {reason}'
+  },
   deputy: {
     group: 'changed',
-    notice: 'Atividade de {n#deputado|deputados}, contagens que desceram para menos de metade ({lists}); cada página indica o valor anterior.',
-    noticeList: '{label}: {n#deputado|deputados}',
+    // One line per activity list (flags.service.ts, deputyLists): down / up are deputies, hasDown / hasUp / both say which parts apply.
+    notice: '{label}: a contagem [?hasDown desceu para menos de metade em {down#deputado|deputados}][?both  e ][?hasUp passou a mais do dobro em {up#deputado|deputados}]; ' +
+      'cada página indica o valor anterior.',
     page: '*{label}:* na versão anterior do ficheiro oficial[ ({wasDate})] eram {was}; agora são {now}. ' +
       'Pode ser uma mudança real ou um erro no ficheiro oficial. <Confirmar em parlamento.pt ↗>',
     issue: '{name} ({id}) {list}: {was} ({wasDate|?}) → {now}'

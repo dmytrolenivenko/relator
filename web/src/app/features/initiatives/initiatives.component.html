@@ -13,82 +13,102 @@
     <vp-checked [files]="checkedFiles()" />
   </section>
 
-  <section class="filters" [class.closed]="!filtersOpen()" aria-label="Filtros">
+  <vp-ini-months [file]="f" (pick)="pickMonth($event)" />
+
+  <section class="filters panel" [class.closed]="!filtersOpen()" aria-label="Filtros">
     <button type="button" class="toggle" [attr.aria-expanded]="filtersOpen()" aria-controls="ini-filters" (click)="filtersOpen.set(!filtersOpen())">
       Filtros @if (activeFilters()) { <span class="n">({{ activeFilters() }})</span> }
     </button>
+    <!-- Same panel as /votacoes: the search on top, then the filters in two named groups. -->
     <div id="ini-filters" class="body">
-      <div class="row">
-        <label>Autor
-          <select id="f-author" [ngModel]="author()" (ngModelChange)="set(author, $event)">
-            <option value="all">Todos</option>
-            <optgroup label="Grupos parlamentares">
-              @for (g of groups(); track g) { <option [value]="g">{{ g }}</option> }
-            </optgroup>
-            <optgroup label="Outros autores">
-              @for (o of otherAuthors(); track o) { <option [value]="o">{{ o }}</option> }
-            </optgroup>
-          </select>
-        </label>
-        <label>Tipo
-          <select id="f-type" [ngModel]="type()" (ngModelChange)="set(type, $event)">
-            <option value="all">Todos</option>
-            @for (t of types(); track t) { <option [value]="t">{{ t }}</option> }
-          </select>
-        </label>
-        <label>Tema
-          <select id="f-theme" [ngModel]="theme()" (ngModelChange)="set(theme, $event)">
-            <option value="all">Todos</option>
-            @for (t of f.themes; track t.id) { <option [value]="t.id">{{ t.name }}</option> }
-            <option value="none">{{ noTheme }}</option>
-          </select>
-        </label>
+      <label class="search"><span class="sr-only">Procurar no título</span>
+        <input id="f-query" type="search" [ngModel]="query()" (ngModelChange)="set(query, $event)" placeholder="Procurar no título — ex.: habitação, IRS, 20/XVII">
+      </label>
+
+      <div class="group" role="group" aria-labelledby="g-ini">
+        <p class="group-label" id="g-ini">A iniciativa</p>
+        <div class="fields">
+          <label>Autor
+            <select id="f-author" [ngModel]="author()" (ngModelChange)="set(author, $event)">
+              <option value="all">Todos</option>
+              <optgroup label="Grupos parlamentares">
+                @for (g of groups(); track g) { <option [value]="g">{{ g }}</option> }
+              </optgroup>
+              <optgroup label="Outros autores">
+                @for (o of otherAuthors(); track o) { <option [value]="o">{{ o }}</option> }
+              </optgroup>
+            </select>
+          </label>
+          @if (deputies().length) {
+            <label>Deputado
+              <select id="f-deputy" [ngModel]="deputy()" (ngModelChange)="set(deputy, $event)">
+                <option value="all">Todos</option>
+                @for (d of deputies(); track d.id) { <option [value]="d.id">{{ d.name }} ({{ d.count }})</option> }
+              </select>
+            </label>
+          }
+          <label>Tipo
+            <select id="f-type" [ngModel]="type()" (ngModelChange)="set(type, $event)">
+              <option value="all">Todos</option>
+              <option [value]="laws">Projetos e propostas de lei</option>
+              @for (t of types(); track t) { <option [value]="t">{{ t }}</option> }
+            </select>
+          </label>
+          <label>Tema
+            <select id="f-theme" [ngModel]="theme()" (ngModelChange)="set(theme, $event)">
+              <option value="all">Todos</option>
+              @for (t of f.themes; track t.id) { <option [value]="t.id">{{ t.name }}</option> }
+              <option value="none">{{ noTheme }}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="group" role="group" aria-labelledby="g-path">
+        <p class="group-label" id="g-path">O percurso</p>
+        <div class="fields">
+          <label>Mês de entrada
+            <select id="f-month" [ngModel]="month()" (ngModelChange)="set(month, $event)">
+              <option value="all">Todos</option>
+              @for (m of months(); track m) { <option [value]="m">{{ monthStart(m) | date:'MMMM y':'':'pt' }}</option> }
+            </select>
+          </label>
+          <label>Última fase
+            <select id="f-phase" [ngModel]="phase()" (ngModelChange)="set(phase, $event)">
+              <option value="all">Todas</option>
+              @for (p of phases(); track p) { <option [value]="p">{{ p }}</option> }
+            </select>
+          </label>
+          <label>Votação na generalidade
+            <select id="f-gen" [ngModel]="gen()" (ngModelChange)="set(gen, $event)">
+              <option value="all">Todas</option>
+              <option value="aprovado">Aprovado</option>
+              <option value="rejeitado">Rejeitado</option>
+              <option value="sem">Sem esta votação</option>
+            </select>
+          </label>
+        </div>
       </div>
 
       <div class="row">
-        <label>Última fase
-          <select id="f-phase" [ngModel]="phase()" (ngModelChange)="set(phase, $event)">
-            <option value="all">Todas</option>
-            @for (p of phases(); track p) { <option [value]="p">{{ p }}</option> }
-          </select>
-        </label>
-        <label>Mês de entrada
-          <select id="f-month" [ngModel]="month()" (ngModelChange)="set(month, $event)">
-            <option value="all">Todos</option>
-            @for (m of months(); track m) { <option [value]="m">{{ monthStart(m) | date:'MMMM y':'':'pt' }}</option> }
-          </select>
-        </label>
-        <label>Votação na generalidade
-          <select id="f-gen" [ngModel]="gen()" (ngModelChange)="set(gen, $event)">
-            <option value="all">Todas</option>
-            <option value="aprovado">Aprovado</option>
-            <option value="rejeitado">Rejeitado</option>
-            <option value="sem">Sem esta votação</option>
-          </select>
-        </label>
         <label class="check"><input id="f-final" type="checkbox" [ngModel]="finalOnly()" (ngModelChange)="set(finalOnly, $event)"> Aprovadas na votação final global</label>
-      </div>
-
-      <div class="row">
-        <label class="grow">Procurar no título
-          <input id="f-query" type="search" [ngModel]="query()" (ngModelChange)="set(query, $event)" placeholder="ex.: habitação, IRS, 20/XVII">
-        </label>
         <button type="button" class="order" (click)="set(newestFirst, !newestFirst())">
           {{ newestFirst() ? 'Mais recentes primeiro' : 'Mais antigas primeiro' }}
         </button>
       </div>
     </div>
 
-    <p class="count">
+    <p class="count" id="lista" tabindex="-1">
       <strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}
       <vp-src [items]="shownItems()" title="Iniciativas com estes filtros" />
+      @if (range()) { <span>· {{ range() }}</span> }
       @if (activeFilters() || !newestFirst()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
     </p>
   </section>
 
   @for (g of monthGroups(); track g.month) {
     <section class="month">
-      <h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }}</h2>
+      <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }}</h2></div>
       <vp-initiative-list [items]="g.items" [initial]="g.items.length" [showAuthors]="true"
         [title]="listTitle(g.month)" [src]="f.src.all" [votesByIni]="votesByIni()" [parties]="voteParties()" />
     </section>
@@ -97,7 +117,7 @@
   }
 
   @if (filtered().length > limit()) {
-    <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }} restantes)</button>
+    <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }})</button>
   }
 } @else {
   <p class="empty" data-loading>A carregar…</p>

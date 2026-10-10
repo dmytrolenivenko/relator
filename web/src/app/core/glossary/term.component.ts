@@ -68,7 +68,9 @@ export class TermComponent implements OnDestroy {
 
   readonly t = input.required<string>();
   readonly passive = input(false);
-  readonly entry = computed(() => this.glossary.lookup(this.t()));
+  // Phones: no pop-up, the word is plain (a long definition over the page is too much there).
+  private readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 600px)').matches;
+  readonly entry = computed(() => (this.phone ? null : this.glossary.lookup(this.t())));
   readonly open = signal(false);
   readonly glossaryUrl = GLOSSARY_URL;
   /** Opened by a click/tap/Enter: stays open when the pointer leaves. */

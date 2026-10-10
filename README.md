@@ -51,7 +51,7 @@ Receipts are keyed by dataset **and exact bytes** (`ar-base:da13f3f1e596`), and 
 |---|---|---|
 | `lib/official.mjs` | - | Shared: finds the current legislature on parlamento.pt (never hard-coded), downloads with retry, keeps an untouched copy in `data/raw/` named by its fingerprint, records the receipt (URL, SHA-256, bytes, time) and keys every `source` reference to it |
 | `parties.mjs` | `data/parties.json` + `data/logos/` | Joins the Tribunal Constitucional party register with Parliament's groups, deputies and leaders. Every value is `{ value, src }` |
-| `votes.mjs` | `data/votes.json`, `data/activity.json` | Every first-reading ("na generalidade") plenary vote of the legislature: official title word for word, competent committee as theme, each group's position, split groups, dissenting deputies, final vote, links to the official page and technical note. Stops with an error if the vote format changes. From the same download, `lib/activity.mjs` writes each group's initiatives, law approval and agreement with the other groups; stops on any vote result other than Aprovado / Rejeitado |
+| `votes.mjs` | `data/votes.json`, `data/activity.json` | Every first-reading ("na generalidade") plenary vote of the legislature: official title word for word, competent committee as theme, each group's position, split groups, dissenting deputies, final vote, links to the official page and technical note. An initiative the rules cannot read (no phases yet, no author, a vote result other than Aprovado / Rejeitado, a vote-line token it does not know…) is left out with an `unreadable` flag; more than 1% of them (min 10) stops the run. From the same download, `lib/activity.mjs` writes each group's initiatives, law approval and agreement with the other groups |
 | `glossary.mjs` | `data/glossary.json` | The Assembleia da República's official glossary, definitions copied word for word. Stops if fewer than 100 definitions parse |
 
 Current numbers (XVII Legislature, official files of 2 Oct 2026): **1,171** first-reading vote records, **567** on laws, **544** contested laws counted once (497 with an official theme, 194 with a technical note), **10** parties in the AR group list, **15** standing committees as themes, **24** registered parties, **229** seats with a current status in the file (2 deputies have none, shown as such), **129** glossary terms. These are printed by the scripts on every run.
@@ -160,21 +160,46 @@ The site must look the same everywhere. These rules come first; a new page or co
 2. **Colours:** white surface, deep-green ink (`--ink`), thin lines (`--line`). Green (`--green`) means "you can
    click this". Information you can't click sits on the tint (`--band`), with no border.
 3. **Clickable controls** (buttons, filters, toggles): white, with a border and green text.
-4. **List item titles** (votes, initiatives, activity): `.item-title`. Ink, semibold, 15px (`.item-title lg`,
-   18px, on the home page cards); green and underlined on hover. A title opens our own page when there is one
-   (a vote → `/votacao/:id`); otherwise the official page, marked with `.ext` (↗).
+4. **List rows** (votes, initiatives, activity): one row everywhere, `.items` — a meta line (`.item-meta`: type ·
+   number · date · theme, sources on the right), the title (`.item-title`: ink, semibold, 15px; green and underlined
+   on hover), the result and who proposed it (`.item-line`), each party's position, the links (`.item-links`). Rows
+   are split by a thin rule, never boxed. A vote row is `vp-vote-card` (compact outside /votacoes), an initiative row
+   `vp-initiative-card`. Votes and initiatives work the same way: the title opens our own page (`/votacao/:id`,
+   `/iniciativa/:id`), the official page is the "Página oficial ↗" link, and every row has "Copiar ligação".
 5. **External links** open in a new tab and end with ↗, plus the hidden text "(página oficial, abre noutro separador)".
-6. **Votes and results are never red/green.** Positions use the neutral blue / orange / grey, and are always
-   written in words too, never colour alone.
+6. **Vote colours** (`--pos-f` green, `--pos-c` red, `--pos-a` grey) are for positions and results (`.result`) only,
+   and are always written in words too, never colour alone. **Party colours** (`party-colors.ts`, "cores
+   indicativas") mark parties only: a party named next to data is a `.ptag` (colour dot + code). The two never mix.
 7. **No emoji or icon glyphs** in buttons and labels: plain text.
 8. **Form fields** (`select`, `input`) are styled once, in `styles.css`.
-9. **New pages** reuse the existing components and go in the header menu.
+9. **New pages** reuse the existing components and go in the header menu. Every page uses the full width; long
+   paragraphs keep ~70 characters per line.
 10. **Our own text:** pt-PT (AO90), dates as DD-MM-YYYY. Official text stays exactly as the source writes it.
 11. **Long official text is folded, never cut or reshaped.** A title over ~200 characters shows 3 lines
     (`.clamp-3`) and a "Mostrar tudo" toggle (`.clamp-toggle`), shown only when the screen really hides text
     (`ClampDirective`). No splitting on ";" or shortening: the words stay the source's.
-12. **Long lists get filters, not new pages.** Over 10 rows: a search box, a year select and the list's own
-    filters (`.list-filters`), options in the file's own words with their counts, and "N de M" when filtered.
+12. **Long lists get filters, not new pages.** Over 10 rows: a search box and the list's own filters, options in
+    the file's own words with their counts, and "N de M" when filtered. A page's filter panel is a `.panel`: the
+    search on top, then the filters in named groups (`.group-label`).
+13. **Pick one of a few options** (a party, "Ordenar por"): `.choice` buttons, the chosen one `.on`. On a phone,
+    where the buttons would wrap, the same options in the site's dropdown (`vp-pick`, `.drop`).
+14. **Ranked lists** (parties, deputies by one number): `.rank-list` rows — position, who, a bar, the value.
+    Ties share a position; a missing value goes last as "—", never 0. Ranked bars without a position (themes):
+    `.hbars` — the name, a bar, the value; on a phone the name sits above the bar.
+15. **Section headings:** `.section-head` — the title, a thin rule under it, the sources on the right edge. No
+    glossary term inside a heading.
+16. **Switching what a section shows:** underline tabs (`.view-tabs`, or `vp-switch`, which becomes a dropdown on
+    a phone). Bordered buttons only narrow a list (rule 13).
+17. **Key numbers:** `.strip` — big number, short label, sources; thin rules between the cells; 2 × 2 on a phone.
+18. **Boxes only where they mean something:** the filter panel, an opened list, a pop-up (`.panel`). Everything
+    else sits on the page, separated by headings and thin rules.
+20. **SEO: consider it in every change.** Google indexes this site page by page, so anything people may search for
+    (a vote, an initiative, a party, a deputy) gets its own page with an address that can be shared, a title that names
+    it and a description (`pageTitle`), and the site's lists link to those pages. A new kind of record gets a page
+    the same way; a page is not removed once its address may have been shared. No server rendering for now (a data app,
+    kept simple): the pages must work for a crawler that runs the JavaScript.
+19. **Weekly charts** (Votações, Iniciativas, Partidos): `.wk-*` — vertical bars, rounded tops, the newest column
+    darker; on a phone every other date.
 
 ## Running
 

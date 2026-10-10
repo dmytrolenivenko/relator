@@ -6,6 +6,7 @@ import { PartiesService } from '../../core/parties.service';
 import { fold } from '../../core/text';
 import { VotesService } from '../../core/votes.service';
 import { ptDate } from '../votes/vote-receipts';
+import { VoteCardComponent } from '../votes/vote-card.component';
 
 /** Votes shown here; the rest are one click away on /votacoes with the same search. */
 const VOTE_LIMIT = 15;
@@ -17,7 +18,7 @@ const VOTE_LIMIT = 15;
 @Component({
   selector: 'vp-search',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, VoteCardComponent],
   template: `
     <h1>Procurar</h1>
     <label class="box">
@@ -34,7 +35,7 @@ const VOTE_LIMIT = 15;
 
         @if (parties().length) {
           <section>
-            <h2>Partidos <span>{{ parties().length }}</span></h2>
+            <div class="section-head"><h2>Partidos <small>{{ parties().length }}</small></h2></div>
             <ul class="hits">
               @for (p of parties(); track p.slug) {
                 <li><a [routerLink]="['/partido', p.slug]"><b>{{ p.name.value }}</b><small>{{ p.code }} · {{ p.inParliament ? 'no Parlamento' : 'registado no Tribunal Constitucional' }}</small></a></li>
@@ -45,7 +46,7 @@ const VOTE_LIMIT = 15;
 
         @if (deputies().length) {
           <section>
-            <h2>Deputados <span>{{ deputies().length }}</span></h2>
+            <div class="section-head"><h2>Deputados <small>{{ deputies().length }}</small></h2></div>
             <ul class="hits">
               @for (d of deputies(); track d.id) {
                 <li><a [routerLink]="['/deputado', d.id]"><b>{{ d.name.value }}</b><small>{{ d.party.value }} · {{ d.district.value }}</small></a></li>
@@ -56,14 +57,14 @@ const VOTE_LIMIT = 15;
 
         @if (votes().length) {
           <section>
-            <h2>Votações <span>{{ votes().length }}</span></h2>
-            <ul class="hits">
+            <div class="section-head"><h2>Votações <small>{{ votes().length }}</small></h2></div>
+            <ol class="items">
               @for (v of votes().slice(0, voteLimit); track v.id) {
-                <li><a [routerLink]="['/votacao', v.id]"><b>{{ v.title.value }}</b><small>{{ v.type.value }} {{ v.number }} · {{ date(v.dates.generalidade) }} · {{ v.result.value ?? 'a fonte não indica' }}</small></a></li>
+                <li><vp-vote-card [vote]="v" [parties]="voteParties()" [compact]="true" /></li>
               }
-            </ul>
+            </ol>
             @if (votes().length > voteLimit) {
-              <a class="more" routerLink="/votacoes" [queryParams]="{ q: query().trim() }">Ver as {{ votes().length }} votações em Votações</a>
+              <a class="more" routerLink="/votacoes" [queryParams]="{ q: query().trim() }">Ver as {{ votes().length }} votações em Votações ›</a>
             }
           </section>
         }
@@ -73,19 +74,18 @@ const VOTE_LIMIT = 15;
     }
   `,
   styles: `
-    :host { display: grid; gap: 20px; max-width: 860px; }
+    :host { display: grid; gap: 20px; }
     h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); }
-    .box input { width: 100%; min-height: 52px; font: 17px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 14px; }
-    .box input:focus { outline: none; border-color: var(--green); box-shadow: var(--hover-ring); }
+    /* The global field (styles.css), a little taller: it is the page's one control. */
+    .box input { width: 100%; min-height: 52px; font-size: 16px; }
     .note { margin: 0; color: var(--muted); }
     section { display: grid; gap: 8px; }
-    h2 { margin: 8px 0 0; padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); font-size: 20px; }
-    h2 span { margin-left: 6px; font-size: 14px; font-weight: 400; color: var(--muted); }
+    .section-head { margin-top: 8px; }
     .hits { list-style: none; margin: 0; padding: 0; display: grid; }
     .hits a { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
     .hits a:hover b { color: var(--green); text-decoration: underline; }
     .hits b { font-weight: 600; line-height: 1.4; text-wrap: pretty; }
-    .hits small { font-size: 13px; color: var(--muted); }
+    .hits small { font-size: 12.5px; color: var(--muted); }
   `
 })
 export class SearchComponent implements AfterViewInit {
@@ -121,6 +121,9 @@ export class SearchComponent implements AfterViewInit {
       .sort((a, b) => (b.dates.generalidade ?? '').localeCompare(a.dates.generalidade ?? '')) : [];
   });
 
+  /** Party codes in the official order, for each vote's positions. */
+  readonly voteParties = computed(() => this.votesFile()?.parties ?? []);
+
   readonly total = computed(() => this.parties().length + this.deputies().length + this.votes().length);
   readonly voteLimit = VOTE_LIMIT;
   readonly date = ptDate;
@@ -140,6 +143,6 @@ export class SearchComponent implements AfterViewInit {
 
   onInput(value: string): void {
     this.query.set(value);
-    this.router.navigate([], { queryParams: { q: value.trim() || null }, replaceUrl: true });
+    this.router.navigate([], { queryParams: { q: value.trim() || null }, queryParamsHandling: 'merge', replaceUrl: true });
   }
 }

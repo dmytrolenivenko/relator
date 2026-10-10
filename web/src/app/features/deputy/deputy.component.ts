@@ -1,27 +1,32 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { EMPTY, catchError, of, switchMap } from 'rxjs';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { LoadErrorService } from '../../core/load-error.service';
-import { pageTitle } from '../../core/page-title';
+import { noIndex, pageTitle } from '../../core/page-title';
 import { ptDate } from '../votes/vote-receipts';
 import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { ActivityListComponent } from './activity-list.component';
 import { ActivityKey, FACETS, Tile, rows, tiles } from './deputy-activity';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
+import { EndsComponent } from '../deputies/ends.component';
 import { DeputiesService } from '../../core/deputies.service';
 import { TermComponent } from '../../core/glossary/term.component';
 import { Fact } from '../../core/models/party.models';
-import { Organ } from '../../core/models/deputy.models';
+import { LegislatureRow, Organ } from '../../core/models/deputy.models';
 import { PartiesService } from '../../core/parties.service';
 import { BIO_URL } from '../../core/provenance/party-receipts';
+import { partyColor } from '../../core/party-colors';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { FLAGS } from '../../core/flags/flag-catalog';
 import { flagSegments } from '../../core/flags/flag-text';
 import { FlagTextComponent } from '../../core/flags/flag-text.component';
+import { ReceiptItem } from '../../core/provenance/provenance.service';
+import { circleOf } from '../../core/text';
+import { PickComponent, PickOption } from '../../shared/pick.component';
 
 /** Text lists of the biography, under the official biography page's own headings. */
 const TEXT_SECTIONS = [
@@ -43,7 +48,8 @@ const ORGAN_SECTIONS = [
 @Component({
   selector: 'vp-deputy',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent, FlagTextComponent],
+  imports: [RouterLink, SourceChipComponent, TermComponent, ActivityListComponent, CheckedTagComponent, FlagTextComponent, EndsComponent, PickComponent],
+  // Phones: a tap outside the list menu, or Escape, closes it.
   templateUrl: './deputy.component.html',
   styleUrl: './deputy.component.css'
 })
@@ -51,13 +57,19 @@ export class DeputyComponent {
   /** Route param, bound by withComponentInputBinding. */
   readonly id = input.required<string>();
 
-  private readonly file = toSignal(inject(DeputiesService).file$);
+  readonly file = toSignal(inject(DeputiesService).file$);
   private readonly parties = toSignal(inject(PartiesService).file$);
 
   readonly loaded = computed(() => this.file() !== undefined);
   readonly legislature = computed(() => this.file()?.legislature ?? '');
   readonly deputy = computed(() => this.file()?.deputies.find(d => d.id === this.id()));
-  private readonly title = pageTitle(() => this.loaded() ? this.deputy()?.name.value ?? 'Deputado não encontrado' : null);
+  private readonly title = pageTitle(
+    () => this.loaded() ? this.deputy()?.name.value ?? 'Deputado não encontrado' : null,
+    () => this.deputy()
+      ? `${this.deputy()!.name.value}: registo biográfico e atividade parlamentar na legislatura ${this.legislature()}, a partir dos ficheiros oficiais da Assembleia da República.`
+      : null
+  );
+  private readonly notFound = noIndex(() => this.loaded() && !this.deputy());
   readonly party = computed(() => { const d = this.deputy(); return d ? this.parties()?.parties.find(p => p.code === d.party.value) : undefined; });
   readonly bioUrl = computed(() => BIO_URL + this.id());
   readonly date = ptDate;
@@ -75,8 +87,16 @@ export class DeputyComponent {
     })))
   ));
   readonly shared = toSignal(this.activityService.shared$);
+  /** Every deputy's counts, for the comparison chart. */
+  readonly counts = toSignal(this.activityService.counts$);
+  private readonly router = inject(Router);
+
+  /** A click on another deputy's column in the comparison chart: their page. */
+  goTo(id: string): void {
+    if (id !== this.id()) this.router.navigate(['/deputado', id]);
+  }
   private readonly votesFile = toSignal(inject(VotesService).file$);
-  readonly checkedFiles = computed(() => [this.file(), this.parties(), this.activity(), this.shared(), this.votesFile()]);
+  readonly checkedFiles = computed(() => [this.file(), this.parties(), this.activity(), this.shared(), this.votesFile(), this.counts()]);
 
   private readonly votesByIni = computed(() => {
     const map = new Map<string, Vote>();
@@ -109,17 +129,65 @@ export class DeputyComponent {
     return `https://www.parlamento.pt/DeputadoGP/Paginas/ActividadeDeputado.aspx?BID=${encodeURIComponent(a.id)}&lg=${encodeURIComponent(a.legislature)}`;
   }
 
+  /** The tab the reader chose; until then, the first list with entries. */
   readonly open = signal<ActivityKey | null>(null);
+  /** Phones: every list in one dropdown (the site's vp-pick), with its count; an empty list cannot be chosen. */
+  readonly listOptions = computed<PickOption[]>(() => this.tiles().map(t => ({ key: t.key, label: t.label, count: t.count, disabled: !t.count })));
+  readonly selected = computed(() => {
+    const o = this.open();
+    return (o && this.tiles().some(t => t.key === o && t.count) ? o : null) ?? this.tiles().find(t => t.count)?.key ?? null;
+  });
+  /** The page is reused from deputy to deputy (only the id changes): start each one fresh. */
+  private readonly resetOnDeputy = effect(() => {
+    this.id();
+    untracked(() => { this.open.set(null); this.openLists.set(new Set()); });
+  }, { allowSignalWrites: true });
   readonly facets = FACETS;
-  readonly openTile = computed(() => this.tiles().find(t => t.key === this.open()) ?? null);
+  /** The lists in two groups, as on the chart: in the plenary and committees, then outside them. */
+  readonly tileGroups = computed(() => {
+    const out = new Set<ActivityKey>(['hearings', 'trips', 'youth', 'friendship', 'delegations']);
+    return [
+      { name: 'Atividade', tiles: this.tiles().filter(t => !out.has(t.key)) },
+      { name: 'Fora do plenário', tiles: this.tiles().filter(t => out.has(t.key)) }
+    ].filter(g => g.tiles.length);
+  });
+  /** The group holding the open list (the first group when none is open). */
+  readonly currentGroup = computed((): { name: string; tiles: Tile[] } | null => this.tileGroups().find(g => g.tiles.some(t => t.key === this.selected())) ?? this.tileGroups()[0] ?? null);
+  /** A group tab: its first list with entries opens. */
+  openGroup(tiles: Tile[]): void {
+    const t = tiles.find(x => x.count) ?? tiles[0];
+    if (t) this.open.set(t.key);
+  }
+  readonly openTile = computed(() => this.tiles().find(t => t.key === this.selected()) ?? null);
   readonly openRows = computed(() => {
-    const key = this.open(), a = this.activity(), s = this.shared();
+    const key = this.selected(), a = this.activity(), s = this.shared();
     return key && a && s ? rows(key, a, s, this.votesByIni()) : [];
   });
 
-  toggle(key: ActivityKey): void {
-    this.open.set(this.open() === key ? null : key);
-  }
+  /** Age today, from the biography's birth date (whole years). */
+  readonly age = computed(() => {
+    const iso = this.deputy()?.bio?.birthDate?.value;
+    if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return null;
+    const now = new Date(), [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+    const before = now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d);
+    return now.getFullYear() - y - (before ? 1 : 0);
+  });
+
+  /** The short facts of the facts line, one receipt for all. */
+  readonly color = partyColor;
+  readonly factItems = computed((): ReceiptItem[] => {
+    const d = this.deputy(), url = this.bioUrl();
+    if (!d) return [];
+    const b = d.bio;
+    return [
+      { label: 'Partido', value: d.party.value, src: d.party.src, verifyUrl: url },
+      { label: 'Nome parlamentar', value: d.name.value, src: d.name.src, verifyUrl: url },
+      { label: 'Círculo eleitoral', value: d.district.value, src: d.district.src, verifyUrl: url },
+      { label: 'Situação', value: d.status.value, src: d.status.src, verifyUrl: url },
+      ...(b?.profession ? [{ label: 'Profissão', value: b.profession.value, src: b.profession.src, verifyUrl: url }] : []),
+      ...(b?.birthDate && this.age() ? [{ label: `Idade (calculada hoje a partir da data de nascimento, ${ptDate(b.birthDate.value)})`, value: `${this.age()} anos`, src: b.birthDate.src, verifyUrl: url }] : [])
+    ];
+  });
 
   /** Every tile value, for the receipt of the answer line. */
   tileItems() {
@@ -136,7 +204,9 @@ export class DeputyComponent {
 
   readonly textSections = computed(() => {
     const bio = this.deputy()?.bio;
-    return bio ? TEXT_SECTIONS.map(s => ({ ...s, fact: bio[s.key] as Fact<string[]> | null })) : [];
+    // An entry written over several lines in the file (one post per line) becomes one row per line; the words stay the file's.
+    const lines = (f: Fact<string[]> | null) => f ? { ...f, value: f.value.flatMap(t => t.split('\n').map(x => x.trim()).filter(Boolean)) } : null;
+    return bio ? TEXT_SECTIONS.map(s => ({ ...s, fact: lines(bio[s.key] as Fact<string[]> | null) })) : [];
   });
 
   readonly organSections = computed(() => {
@@ -169,6 +239,19 @@ export class DeputyComponent {
 
   organText(o: Organ): string {
     return [o.name, o.membership, ...o.roles].filter(Boolean).join(' · ');
+  }
+
+  /** "do Porto", "dos Açores", "de Lisboa". */
+  readonly circle = circleOf;
+
+  /** The right-hand detail of an organ row: membership, then roles, as the file writes them. */
+  organDetail(o: Organ): string {
+    return [o.membership, ...o.roles].filter(Boolean).join(' · ');
+  }
+
+  /** The right-hand detail of a legislature row: the group's code and the party, once when they are the same. */
+  legislatureParty(l: LegislatureRow): string {
+    return [...new Set([l.group, l.party].filter(Boolean))].join(' · ');
   }
 
   organsText(list: Organ[]): string {

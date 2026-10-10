@@ -6,10 +6,7 @@
 .tag { display: inline-block; padding: 3px 8px; border-radius: 4px; background: var(--green); color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; line-height: 1.3; }
 h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; }
 .lede { margin: 0; font-size: 17px; color: var(--muted); max-width: 64ch; }
-.steps { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; font-weight: 600; }
-.steps li { display: inline-flex; align-items: center; gap: 8px; }
 .num { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--green); color: #fff; font-size: 13px; font-weight: 700; }
-.steps .num, .panel .num { color: #fff; } /* white on green; a later .num rule (vote numbers) sets ink */
 .hint { margin: 0; font-size: 13px; color: var(--muted); }
 .empty { color: var(--muted); }
 .bad-link { margin: 0; font-size: 14px; color: var(--ink); background: var(--band); border-left: 3px solid var(--green-2); border-radius: 0 6px 6px 0; padding: 8px 12px; }
@@ -26,17 +23,30 @@ h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spac
 .vote:disabled { background: var(--band); border-color: var(--line); color: var(--muted); cursor: default; }
 .next { justify-self: start; }
 
-/* Setup */
+/* Setup: quick start in the hero; the choices folded under "Personalizar". */
+.quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 4px; }
+.quick .vote { min-height: 52px; padding: 0 32px; font-size: 16px; }
+.custom { display: grid; }
+.custom > summary {
+  list-style: none; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; cursor: pointer;
+  font-weight: 600; color: var(--green); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  transition: border-color .15s, box-shadow .15s;
+}
+.custom > summary::-webkit-details-marker { display: none; }
+.custom > summary::before { content: '+'; width: 16px; font-size: 18px; text-align: center; }
+.custom[open] > summary::before { content: '−'; }
+.custom > summary:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+.custom-body { display: grid; gap: 24px; margin-top: 16px; }
+
 .panel { display: grid; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
 .panel h2 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; }
 .panel .num { background: var(--game); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Theme toggles: white and green when off, filled with the game's green when on. */
+/* Theme toggles: the site's choice look (white and green when off, the tint with a green border when on). */
 .chips button { min-height: 40px; font: 500 14px var(--sans); color: var(--green); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 7px 14px; cursor: pointer; text-align: left; transition: background .15s, box-shadow .15s, color .15s; }
 .chips button:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-.chips button.on { color: var(--game-ink); background: var(--game); border-color: var(--game); font-weight: 600; }
-.chips button.on:hover { box-shadow: 0 0 0 2px var(--game-accent); }
+.chips button.on { color: var(--green); background: var(--green-soft); border-color: var(--green); font-weight: 600; }
 
 .row { display: flex; flex-wrap: wrap; gap: 12px 16px; }
 label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); flex: 1 1 160px; min-width: 0; }
@@ -69,9 +79,8 @@ select { width: 100%; }
 .question h2 { margin: 0; font-size: clamp(20px, 2.8vw, 26px); line-height: 1.32; font-weight: 600; text-wrap: pretty; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; color: var(--muted); }
 .meta .chip { margin-left: auto; }
-.kind { font-weight: 600; font-size: 13px; color: var(--green); background: var(--green-soft); padding: 2px 8px; border-radius: 4px; }
+.kind { font-weight: 600; font-size: 13px; color: var(--green); background: var(--green-soft); padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
 .kind.rec { color: var(--muted); background: var(--band); }
-.num { font-size: 13px; font-weight: 600; color: var(--ink); }
 
 .answers { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 10px; }
 .a { min-height: 60px; font: 600 16px var(--sans); border-radius: 8px; padding: 12px 10px; cursor: pointer; background: var(--surface); transition: background .12s, color .12s, box-shadow .12s, transform .12s; }
@@ -79,13 +88,18 @@ select { width: 100%; }
 .a { color: var(--green); border: 1px solid var(--line-strong); }
 .a:hover { background: var(--game); color: var(--game-ink); border-color: var(--game); box-shadow: 0 0 0 3px var(--game-accent); transform: translateY(-2px); }
 .a:active { transform: translateY(0); }
-.skip { min-height: 44px; font: 500 14px var(--sans); color: var(--muted); background: none; border: 0; padding: 0 8px; cursor: pointer; text-decoration: underline; }
+.skip { min-height: 44px; font: 500 14px var(--sans); color: var(--green); background: none; border: 0; padding: 0 8px; cursor: pointer; text-decoration: underline; }
 @media (max-width: 520px) {
   .question { padding: 16px; }
   .answers { grid-template-columns: 1fr; }
 }
 
+.question h2:focus { outline: none; }
+.keys kbd { font: 600 12px var(--sans); padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--band); color: var(--ink); }
+@media (hover: none) { .keys { display: none; } } /* touch screens: no keyboard to explain */
+
 .reveal { display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.you-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
 .you { margin: 0; font-size: 14px; color: var(--muted); }
 .you strong { color: var(--ink); }
 dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; }

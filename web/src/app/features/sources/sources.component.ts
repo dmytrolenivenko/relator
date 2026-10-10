@@ -17,7 +17,6 @@ import { VotesService } from '../../core/votes.service';
   imports: [DatePipe, DecimalPipe],
   template: `
     <section class="intro">
-      <h1 class="title">Fontes</h1>
       <p>Estes são os ficheiros oficiais usados no site. Para cada ficheiro guardamos a impressão digital (SHA-256) no momento em que foi descarregado@if (archive.rule()) {,
          e publicamos a cópia exata. Qualquer pessoa pode confirmar que não foi alterada.} @else {.}</p>
     </section>
@@ -84,12 +83,12 @@ import { VotesService } from '../../core/votes.service';
   `,
   styles: `
     :host { display: grid; gap: 32px; }
-    .title { margin: 0 0 12px; font-size: clamp(30px, 5vw, 44px); font-weight: 600; letter-spacing: -.02em; }
-    .intro p { margin: 0 0 10px; max-width: 64ch; font-size: 17px; color: var(--ink); }
+    .intro p { margin: 0 0 10px; max-width: 70ch; font-size: 17px; color: var(--ink); }
     /* Looks like the source button next to every value */
     .chip { font-weight: 600; font-size: .9em; color: var(--green); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-    .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .src { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; }
+    /* One file per row between thin rules (no box per file). */
+    .list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-strong); }
+    .src { display: grid; gap: 10px; padding: 18px 0; border-bottom: 1px solid var(--line); }
     .src h2 { margin: 0; font-size: 17px; font-weight: 600; }
     .src h2 a { color: var(--ink); text-decoration: none; }
     .src h2 a:hover { color: var(--green); }
@@ -100,13 +99,12 @@ import { VotesService } from '../../core/votes.service';
     .hash { word-break: break-all; }
     .note { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 72ch; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .actions a { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; font-weight: 600; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--ink); text-decoration: none; }
-    .actions a:hover { border-color: var(--green); }
-    .logos h2 { font-size: 20px; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
+    .actions a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--green); text-decoration: none; }
+    .actions a:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .logos h2, .how h2 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); font-size: clamp(22px, 3vw, 28px); font-weight: 600; color: var(--ink); }
     .logos p { margin: 0 0 8px; color: var(--muted); }
     .logos ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; }
     .how { background: var(--band); border-radius: var(--radius); padding: 18px 20px; }
-    .how h2 { font-size: 20px; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
     .how ol { padding-left: 20px; display: grid; gap: 6px; margin: 0 0 12px; }
     .how p { margin: 0 0 8px; color: var(--muted); max-width: 64ch; }
     .how p:last-child { margin-bottom: 0; }

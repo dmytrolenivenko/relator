@@ -14,57 +14,64 @@
     <vp-checked [files]="checkedFiles()" />
   </section>
 
+  @if (votes(); as v) { <vp-party-week [votes]="v" [activity]="activity()" /> }
+
   <section aria-labelledby="no-parlamento">
-    <h2 id="no-parlamento" class="section-title" tabindex="-1">No Parlamento</h2>
-    <ul class="grid">
-      @for (p of inParliament(); track p.code) {
+    <div class="section-head">
+      <h2 id="no-parlamento" tabindex="-1">No Parlamento</h2>
+      @if (metricSrc(); as s) { <vp-src [src]="s" [label]="metricLabel()" /> }
+    </div>
+    <!-- PC: the options as buttons; phones: the same in a dropdown (the buttons would wrap into three lines). -->
+    <div class="choice sort wide" role="group" aria-label="Ordenar por">
+      <span class="choice-label">Ordenar por</span>
+      @for (m of metrics; track m.key) {
+        <button type="button" [class.on]="metric() === m.key" [attr.aria-pressed]="metric() === m.key" (click)="metric.set(m.key)">{{ m.label }}</button>
+      }
+    </div>
+    <vp-pick class="sort phone" label="Ordenar por" prefix="Ordenar por" [options]="metrics" [value]="metric()" (pick)="metric.set($any($event))" />
+    <ol class="rank-list">
+      @for (r of ranked(); track r.item.code) {
+        @let p = r.item;
+        @let v = shown(p);
         <li>
-          <a class="card" [routerLink]="['/partido', p.slug]">
-            <div class="logo">
+          <a class="rank-row" [routerLink]="['/partido', p.slug]">
+            <span class="rank-pos">{{ r.pos ?? '—' }}</span>
+            <span class="rank-lead logo-sm">
               @if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo: ' + p.name.value" loading="lazy"> }
               @else { <span>{{ p.code }}</span> }
-            </div>
-            <div class="body">
-              <div class="top-line">
-                <span class="code"><span class="dot" [style.--c]="color(p.code)"></span>{{ p.code }}</span>
+            </span>
+            <span class="rank-who">
+              <span class="rank-name">{{ p.code }} <span class="full">{{ p.name.value }}</span></span>
+              <span class="rank-meta">
+                @if (p.leader?.value; as leader) { Líder parlamentar: {{ leader }} }
                 <vp-src [items]="parliamentCardItems(p)" [title]="p.name.value" />
-              </div>
-              <h3>{{ p.name.value }}</h3>
-              @if (p.seats.value > 0 || !uncounted(p).length) {
-                <div class="seats">
-                  <span class="n">{{ p.seats.value }}</span>
-                  <span class="unit">{{ p.seats.value === 1 ? 'lugar' : 'lugares' }}</span>
-                </div>
-                <div class="mini"><span [style.width.%]="share(p.seats.value)" [style.background]="color(p.code)"></span></div>
-              }
-              @if (p.leader?.value; as leader) { <p class="fact">Líder parlamentar: <b>{{ leader }}</b></p> }
-              @if (activity()?.byParty?.[p.code]; as a) {
-                <p class="fact"><b>{{ total(a) }}</b> iniciativas@if (a.laws.genVoted) { · <b>{{ a.laws.genApproved }} de {{ a.laws.genVoted }}</b> projetos de lei aprovados}</p>
-              }
+              </span>
               @if (uncounted(p); as u) {
                 @if (u.length) {
-                  <p class="uncounted">
-                    <b>Lugares não contados</b>&ngsp;<vp-src [items]="uncountedItems(u)" [title]="'Lugares não contados de ' + p.code" /><br>
-                    O ficheiro oficial não indica a situação atual de {{ u.length }} {{ u.length === 1 ? 'deputado' : 'deputados' }}: {{ names(u) }}.
-                  </p>
+                  <span class="uncounted">
+                    <b>Lugares não contados</b>&ngsp;<vp-src [items]="uncountedItems(u)" [title]="'Lugares não contados de ' + p.code" />:
+                    o ficheiro oficial não indica a situação atual de {{ u.length }} {{ u.length === 1 ? 'deputado' : 'deputados' }} ({{ names(u) }}).
+                  </span>
                 }
               }
-            </div>
+            </span>
+            <span class="rank-bar"><i [style.width.%]="r.bar" [style.background]="color(p.code)"></i></span>
+            <span class="rank-value">{{ v.n }}<small>{{ v.small }}</small></span>
           </a>
         </li>
       }
-    </ul>
+    </ol>
   </section>
 
   @if (activity(); as act) {
     <section aria-labelledby="como-votam">
-      <h2 id="como-votam" class="section-title" tabindex="-1">Como vota cada partido</h2>
+      <div class="section-head"><h2 id="como-votam" tabindex="-1">Como vota cada partido</h2></div>
       <vp-profiles-chart [file]="act" [parties]="inParliament()" />
     </section>
   }
 
   <section aria-labelledby="registados">
-    <h2 id="registados" class="section-title" tabindex="-1">Registados, fora da lista do Parlamento</h2>
+    <div class="section-head"><h2 id="registados" tabindex="-1">Registados, fora da lista do Parlamento</h2></div>
     <p class="section-note">
       Estão inscritos na lista oficial do
       <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.

@@ -7,6 +7,8 @@
 .seat-map { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; padding: 16px 16px 4px; overflow: visible; }
 .seat-map { touch-action: manipulation; }
 .seat-map.picking { cursor: pointer; }
+.seat-map:focus { outline: none; }
+.seat-map:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; border-radius: 6px; }
 .seat-map circle { transition: opacity .15s; }
 .seat-map.hl circle:not(.on) { opacity: .2; }
 /* The picked seat grows from its normal size; a thin white edge keeps it apart from the dots under it. */
@@ -34,7 +36,7 @@
 .hemi-note { display: grid; gap: 4px; padding: 10px 20px 14px; font-size: 13px; color: var(--muted); }
 .hemi-note p { margin: 0; }
 .hemi-note b { color: var(--ink); font-weight: 600; }
-.hemi-note vp-src { margin: 0 4px 0 3px; }
+.hemi-note vp-src { margin-left: 3px; }
 .pad { padding: 10px 20px 0; }
 
 /* Deputies the official file gives no current situation for: a calm note, not a warning */

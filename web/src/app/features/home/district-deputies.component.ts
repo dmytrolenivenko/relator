@@ -7,6 +7,7 @@ import { BIO_URL, DEPUTIES_LIST_URL } from '../../core/provenance/party-receipts
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { ptDate } from '../votes/vote-receipts';
+import { circleOf } from '../../core/text';
 
 interface Row { id: string; name: string; code: string; color: string; }
 
@@ -27,10 +28,8 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
   standalone: true,
   imports: [RouterLink, SourceChipComponent],
   template: `
-    <div class="head">
-      <h2 id="district-title">Os deputados do teu círculo</h2>
-      <p class="note">Os deputados contados nos lugares, por círculo eleitoral e por ordem alfabética.</p>
-    </div>
+    <div class="section-head"><h2 id="district-title">Os deputados do teu círculo</h2></div>
+    <p class="section-note">Os deputados contados nos lugares, por círculo eleitoral e por ordem alfabética.</p>
 
     <label class="pick" for="district-select">Círculo eleitoral</label>
     <select id="district-select" [value]="district()" (change)="choose($event)">
@@ -39,7 +38,7 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
     </select>
 
     <p class="count">
-      <span aria-live="polite">@if (district()) {<b>{{ rows().length }}</b> {{ rows().length === 1 ? 'deputado' : 'deputados' }} em {{ district() }}}</span>
+      <span aria-live="polite">@if (district()) {<b>{{ rows().length }}</b> {{ rows().length === 1 ? 'deputado' : 'deputados' }} no círculo {{ circle(district()) }}}</span>
       @if (district()) { <vp-src [items]="countItems()" [title]="'Deputados do círculo ' + district()" /> }
     </p>
 
@@ -48,7 +47,7 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
         @for (r of rows(); track r.id) {
           <li>
             <a [routerLink]="['/deputado', r.id]">{{ r.name }}</a>
-            <span class="party"><span class="dot" [style.--c]="r.color" aria-hidden="true"></span>{{ r.code }}</span>
+            <span class="ptag"><i [style.background]="r.color" aria-hidden="true"></i>{{ r.code }}</span>
           </li>
         }
       </ul>
@@ -63,9 +62,6 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
   `,
   styles: `
     :host { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-    .head { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); margin-bottom: 6px; }
-    h2 { margin: 0; font-size: clamp(22px, 3vw, 28px); }
-    .note { margin: 0; font-size: 14px; color: var(--muted); }
     .pick { font-size: 13px; font-weight: 600; color: var(--muted); }
     select { max-width: 100%; }
     .count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 4px 0 0; font-size: 15px; }
@@ -76,13 +72,13 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
     }
     .list a { color: var(--green); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
     .list a:hover { text-decoration: underline; }
-    .party { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 13px; font-weight: 600; color: var(--muted); }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--muted)); flex: none; }
+    .ptag { flex: none; }
     .small { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
     .small vp-src { margin-left: 4px; }
   `
 })
 export class DistrictDeputiesComponent {
+  readonly circle = circleOf;
   private readonly file = toSignal(inject(PartiesService).file$);
   private readonly inParliament = computed(() => this.file()?.parties.filter(p => p.inParliament) ?? []);
 

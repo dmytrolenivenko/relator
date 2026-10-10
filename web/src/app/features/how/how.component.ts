@@ -8,11 +8,10 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <section class="intro">
-      <h1>Como funciona</h1>
       <p class="lede">O Relator.pt mostra o que os partidos fizeram no Parlamento: como votaram, o que propuseram, quem são os seus deputados.
          Não é uma recomendação de voto. É uma contagem de registos públicos.</p>
       <span class="rule">Cada número do site pode ser seguido até um ficheiro oficial.</span>
-      <p class="jump"><a routerLink="/sobre" fragment="fontes">Ver os ficheiros oficiais →</a></p>
+      <p class="jump"><a routerLink="/sobre" fragment="fontes">Ver os ficheiros oficiais ›</a></p>
     </section>
 
     <section>
@@ -168,13 +167,12 @@ Abstenção:CH, PS</pre>
   `,
   styles: `
     :host { display: grid; gap: 32px; }
-    h1 { margin: 0 0 12px; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; }
-    h2 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -.01em; }
+    h2 { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); font-size: clamp(22px, 3vw, 28px); font-weight: 600; letter-spacing: -.01em; }
     h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; }
-    p { margin: 0 0 8px; max-width: 64ch; }
+    p { margin: 0 0 8px; max-width: 70ch; }
     .lede { font-size: 17px; color: var(--muted); }
-    .rule { display: inline-block; margin-top: 6px; padding: 6px 12px; border-left: 3px solid var(--green); border-radius: 0 4px 4px 0; background: var(--green-soft); color: var(--ink); font-weight: 600; font-size: 14.5px; }
-    .eyebrow { font-size: 22px; font-weight: 600; color: var(--ink); margin: 0 0 16px; }
+    .rule { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 6px; background: var(--green-soft); color: var(--ink); font-weight: 600; font-size: 14.5px; }
+    .eyebrow { margin-bottom: 16px; }
     .muted { color: var(--muted); font-size: 14.5px; }
     .jump { margin: 14px 0 0; font-size: 14.5px; }
     /* Looks like the source button next to every value */
@@ -199,7 +197,7 @@ Abstenção:CH, PS</pre>
     summary { cursor: pointer; color: var(--green); font-weight: 600; width: fit-content; padding: 4px 0; }
     details[open] summary { margin-bottom: 6px; }
     details ul, .plain { margin: 0 0 8px; padding-left: 18px; display: grid; gap: 4px; }
-    .boundary { margin: 0 0 24px 56px; padding: 10px 14px; background: var(--band); border-left: 3px solid var(--line-strong); border-radius: 0 6px 6px 0; font-size: 14px; color: var(--muted); }
+    .boundary { margin: 0 0 24px 56px; padding: 10px 14px; background: var(--band); border-radius: 6px; font-size: 14px; color: var(--muted); }
     @media (max-width: 480px) { .boundary { margin-left: 0; } }
 
     /* Worked example */

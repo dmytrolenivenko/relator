@@ -4,28 +4,23 @@ import { Vote } from '../../core/models/vote.models';
 import { SourceRef } from '../../core/models/party.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { authorsText } from '../votes/vote-receipts';
-import { VoteSummaryComponent } from './vote-summary.component';
+import { VoteCardComponent } from '../votes/vote-card.component';
 
-const PAGE = 10;
+const PAGE = 5;
 
-/** The votes behind a colour of "Como vota": official title, proposer, and how every group voted. */
+/** The votes behind a colour of "Como vota": the site's vote row (compact), newest first. */
 @Component({
   selector: 'vp-vote-list',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteSummaryComponent],
+  imports: [RouterLink, SourceChipComponent, VoteCardComponent],
   template: `
     <div class="head">
       <span>{{ votes().length }} {{ votes().length === 1 ? 'votação' : 'votações' }}, as mais recentes primeiro</span>
       <vp-src [items]="receipt()" [title]="title()" />
     </div>
-    <ol>
+    <ol class="items">
       @for (v of visible(); track v.id) {
-        <li>
-          <a class="item-title" [routerLink]="['/votacao', v.id]">{{ v.title.value }}</a>
-          <small>{{ v.type.value }} {{ v.number }} · proposto por {{ authors(v) }}</small>
-          <vp-vote-summary [vote]="v" [parties]="parties()" [highlight]="highlight()" />
-        </li>
+        <li><vp-vote-card [vote]="v" [parties]="parties()" [highlight]="highlight()" [compact]="true" /></li>
       }
     </ol>
     @if (votes().length > visible().length) {
@@ -39,9 +34,6 @@ const PAGE = 10;
   styles: `
     :host { display: grid; gap: 8px; padding: 10px 0 4px; }
     .head { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
-    ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    li { display: grid; gap: 3px; padding-left: 10px; border-left: 2px solid var(--green-soft); }
-    small { font-size: 12.5px; color: var(--muted); }
   `
 })
 export class VoteListComponent {
@@ -56,7 +48,6 @@ export class VoteListComponent {
 
   readonly page = PAGE;
   readonly limit = signal(PAGE);
-  readonly authors = authorsText;
 
   readonly visible = computed(() => this.votes().slice(0, this.moreLink() ? this.initial() : Math.max(this.limit(), this.initial())));
 

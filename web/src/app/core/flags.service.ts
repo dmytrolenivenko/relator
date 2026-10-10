@@ -24,11 +24,14 @@ export interface DataFlag {
   url?: string;
   law?: boolean;
   results?: string;
+  /** unreadable: the record as the reader knows it, and why it is left out */
+  what?: string;
+  reason?: string;
 }
 
 /** The deputy page tile names (features/deputy/deputy-activity.ts), for the notice. */
 const LIST_LABEL: Record<string, string> = {
-  initiatives: 'Autoria de iniciativas', speeches: 'Intervenções em plenário', questions: 'Perguntas e requerimentos',
+  initiatives: 'Iniciativas', speeches: 'Intervenções em plenário', questions: 'Perguntas e requerimentos',
   rapporteur: 'Relatórios', hearings: 'Audições e audiências', votos: 'Votos e outras atividades', trips: 'Deslocações'
 };
 
@@ -46,20 +49,18 @@ export class FlagsService {
   /** The notice groups that have something to say; deputies are in "changed". */
   readonly groups = computed(() => {
     const has = new Set(this.items().map(f => FLAGS[f.kind]?.group).filter(Boolean));
-    return (['changed', 'contradicts'] as FlagGroup[]).filter(g => has.has(g));
+    return (['changed', 'contradicts', 'unreadable'] as FlagGroup[]).filter(g => has.has(g));
   });
-  /** Deputies with a flagged count, once each (a deputy can have two lists flagged). */
-  readonly deputies = computed(() => {
-    const seen = new Map<string, string>();
-    for (const f of this.items()) if (f.kind === 'deputy' && f.id && !seen.has(f.id)) seen.set(f.id, f.name ?? f.id);
-    return [...seen].map(([id, name]) => ({ id, name }));
-  });
-
-  /** Deputy flags by list: which activity lists dropped, and for how many deputies (labels as on the deputy page tiles). */
+  /** Deputy flags by activity list: how many counts went down, how many up, and whose (labels as on the deputy page tiles). */
   readonly deputyLists = computed(() => {
-    const by = new Map<string, Set<string>>();
-    for (const f of this.items()) if (f.kind === 'deputy' && f.list && f.id) (by.get(f.list) ?? by.set(f.list, new Set()).get(f.list)!).add(f.id);
-    return [...by].map(([list, ids]) => ({ label: LIST_LABEL[list] ?? list, n: ids.size }));
+    const by = new Map<string, { list: string; label: string; down: number; up: number; deputies: { id: string; name: string }[] }>();
+    for (const f of this.items()) {
+      if (f.kind !== 'deputy' || !f.list || !f.id || f.was === undefined || f.now === undefined) continue;
+      const l = by.get(f.list) ?? by.set(f.list, { list: f.list, label: LIST_LABEL[f.list] ?? f.list, down: 0, up: 0, deputies: [] }).get(f.list)!;
+      if (f.now < f.was) l.down++; else l.up++;
+      l.deputies.push({ id: f.id, name: f.name ?? f.id });
+    }
+    return [...by.values()].map(l => ({ ...l, hasDown: l.down > 0, hasUp: l.up > 0, both: l.down > 0 && l.up > 0 }));
   });
 
   constructor() {

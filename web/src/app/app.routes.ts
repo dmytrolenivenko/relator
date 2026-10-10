@@ -44,6 +44,11 @@ export const routes: Routes = [
     title: 'Relator.pt · Iniciativas'
   },
   {
+    path: 'iniciativa/:id',
+    loadComponent: () => import('./features/initiatives/initiative.component').then(m => m.InitiativeComponent),
+    title: 'Relator.pt · Iniciativa'
+  },
+  {
     path: 'votacao/:id',
     loadComponent: () => import('./features/vote/vote.component').then(m => m.VoteComponent),
     title: 'Relator.pt · Votação'

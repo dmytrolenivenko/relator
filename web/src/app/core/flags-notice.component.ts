@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DataFlag, FlagsService } from './flags.service';
 import { FLAGS, FLAG_GROUPS, FlagGroup } from './flags/flag-catalog';
-import { FlagSegment, flagSegments, flagText, flagVars } from './flags/flag-text';
+import { FlagSegment, flagSegments, flagVars } from './flags/flag-text';
 import { FlagTextComponent } from './flags/flag-text.component';
 
 /**
@@ -23,9 +23,16 @@ import { FlagTextComponent } from './flags/flag-text.component';
             @for (f of flags.general(g); track $index) {
               @if (line(f); as s) { <li><vp-flag-text [segments]="s" [href]="f.url ?? 'https://www.parlamento.pt'" /></li> }
             }
-            @if (g === 'changed' && flags.deputies().length) {
-              @if (deputyLine(); as s) {
-                <li><vp-flag-text [segments]="s" />&ngsp;@for (d of flags.deputies(); track d.id; let last = $last) { <a [routerLink]="['/deputado', d.id]">{{ d.name }}</a>@if (!last) {, } }</li>
+            @if (g === 'changed') {
+              @for (l of flags.deputyLists(); track l.list) {
+                @if (listLine(l); as s) {
+                  <li><vp-flag-text [segments]="s" />
+                    <details class="names">
+                      <summary>Ver deputados ({{ l.deputies.length }})</summary>
+                      @for (d of l.deputies; track d.id; let last = $last) { <a [routerLink]="['/deputado', d.id]">{{ d.name }}</a>@if (!last) {, } }
+                    </details>
+                  </li>
+                }
               }
             }
           </ul>
@@ -36,7 +43,8 @@ import { FlagTextComponent } from './flags/flag-text.component';
   `,
   styles: `
     /* Closed: one small line, no box. Open: the details in a quiet panel. */
-    .flags { margin: 0 0 12px; font-size: 12px; color: var(--muted); }
+    :host:has(.flags[open]) { flex-basis: 100%; }
+    .flags { margin: 0; font-size: 12px; color: var(--muted); }
     summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; padding: 2px 0; }
     summary::-webkit-details-marker { display: none; }
     summary:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
@@ -46,6 +54,9 @@ import { FlagTextComponent } from './flags/flag-text.component';
     p { margin: 0; }
     .lead { margin-top: 6px; color: var(--ink); }
     .lead + ul + p + .lead { margin-top: 12px; }
+    .names { margin-top: 2px; }
+    .names summary { display: inline; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .names[open] summary { display: block; margin-bottom: 2px; }
   `
 })
 export class FlagsNoticeComponent {
@@ -62,8 +73,8 @@ export class FlagsNoticeComponent {
     return entry ? flagSegments(entry.notice, flagVars({ ...f })) : null;
   }
 
-  deputyLine(): FlagSegment[] | null {
-    const lists = this.flags.deputyLists().map(l => flagText(FLAGS.deputy.noticeList, l)).join('; ');
-    return flagSegments(FLAGS.deputy.notice, { n: this.flags.deputies().length, lists });
+  /** One activity list's line: how many deputies' counts went down and up. */
+  listLine(l: Record<string, unknown>): FlagSegment[] | null {
+    return flagSegments(FLAGS.deputy.notice, l);
   }
 }

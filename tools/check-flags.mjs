@@ -20,7 +20,8 @@ const SAMPLES = {
   'vote-gone': { id: '1', vote: 'Projeto de Lei 1/XVII', date: null, wasDate: null },
   'vote-changed': { id: '2', vote: 'Projeto de Lei 2/XVII', date: null, wasDate: null, wasResult: null, nowResult: 'Aprovado', wasLine: null, nowLine: 'A Favor: PS' },
   'final-results-differ': { id: '3', initiative: 'Projeto de Lei 3/XVII', url: 'https://www.parlamento.pt', law: true, results: 'Aprovado, Rejeitado', votes: '10 Aprovado, 11 Rejeitado' },
-  deputy: { id: '4', name: 'Nome', list: 'speeches', label: 'Intervenções em plenário', was: 40, now: 3, wasDate: null, n: 2, lists: 'Intervenções em plenário: 2 deputados' }
+  unreadable: { id: '5', what: 'Projeto de Resolução 5/XVII', reason: 'ainda sem fases no ficheiro oficial; fica de fora', url: 'https://www.parlamento.pt' },
+  deputy: { id: '4', name: 'Nome', list: 'speeches', label: 'Intervenções em plenário', was: 40, now: 3, wasDate: null, down: 2, up: 1, hasDown: true, hasUp: true, both: true }
 };
 
 const problems = [];

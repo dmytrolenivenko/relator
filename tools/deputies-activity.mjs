@@ -7,7 +7,7 @@
  *   - initiatives signed, plenary speeches, questions to the Government (with answers),
  *     rapporteur roles, hearings, votos, official trips
  *   - votes where the deputy voted differently from their group (from votes.json)
- *   - flags: a count in any activity list that fell below half of the previous published one is
+ *   - flags: a count in any activity list below half or above double the previous published one is
  *     published as the file gives it, with the previous count next to it (see flagsFor)
  *
  * Nothing is typed by hand. Values are copied; dates are only reformatted to ISO (rule in
@@ -23,7 +23,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { logFlags } from './lib/flags.mjs';
+import { logFlags, failIfTooMany } from './lib/flags.mjs';
 import { AR, LIVE_DIR, OUT_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, versionDay, writeOut } from './lib/official.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
@@ -32,7 +32,14 @@ const ROMAN = { I: 1, V: 5, X: 10, L: 50, C: 100 };
 
 const romanToInt = s => [...s].reduce((n, c, i, a) => (ROMAN[c] < (ROMAN[a[i + 1]] ?? 0) ? n - ROMAN[c] : n + ROMAN[c]), 0);
 
-/** "03-11-2025" or "2025-10-01 00:00:00.0" → "2025-10-01". Anything else stops the script. */
+// Records the rules cannot read (flag "unreadable"): left out, or published without the odd value; too many fails the run.
+const unreadable = [];
+const markUnreadable = (id, what, reason) => {
+  if (!unreadable.some(f => f.id === id)) unreadable.push({ kind: 'unreadable', id, what, reason });
+};
+
+/** "03-11-2025" or "2025-10-01 00:00:00.0" → "2025-10-01". Anything else: null, with an "unreadable" flag. */
+
 function iso(value, where) {
   if (!value) return null;
   const s = String(value).trim();
@@ -40,7 +47,8 @@ function iso(value, where) {
   if (m) return `${m[1]}-${m[2]}-${m[3]}`;
   m = s.match(/^(\d{2})-(\d{2})-(\d{4})$/);
   if (m) return `${m[3]}-${m[2]}-${m[1]}`;
-  throw new Error(`Unexpected date "${s}" in ${where} — the format may have changed.`);
+  markUnreadable(`date:${where}:${s}`, `Data no campo ${where}`, `«${s}» num formato que não conhecemos; publicado sem data`);
+  return null;
 }
 
 const byDateDesc = (a, b) => (b.date ?? '').localeCompare(a.date ?? '');
@@ -51,11 +59,13 @@ const text = s => (s == null ? null : String(s).replace(/\s+/g, ' ').trim() || n
  * ------------------------------------------------------------------ */
 const readOut = name => {
   const file = path.join(OUT_DIR, name);
-  if (!fs.existsSync(file)) throw new Error(`${name} not found — run ${name === 'votes.json' ? 'votes.mjs' : 'parties.mjs'} first.`);
+  if (!fs.existsSync(file)) throw new Error(`${name} not found — run ${name === 'votes.json' || name === 'activity.json' ? 'votes.mjs' : 'parties.mjs'} first.`);
   return JSON.parse(fs.readFileSync(file, 'utf8'));
 };
 const deputiesFile = readOut('deputies.json');
 const votesFile = readOut('votes.json');
+// Entry dates of initiatives, for the weekly counts (activity.json is built by votes.mjs earlier in the same run).
+const activityFile = readOut('activity.json');
 
 const atividade = await fetchArDataset('DAAtividadeDeputado', 'ar-atividade', 'Assembleia da República · Atividade dos Deputados');
 const requerimentos = await fetchArDataset('DAPerguntasRequerimentos', 'ar-requerimentos', 'Assembleia da República · Perguntas e Requerimentos');
@@ -71,19 +81,46 @@ if (!Array.isArray(records) || !records.length) throw new Error('Atividade dos D
 
 // The questions rule says this correspondence holds for every question in both files: checked on every run, not assumed.
 const KIND = { PER: 'Pergunta', REQ: 'Requerimento' };
-const kindMismatch = new Set(); // one line per question, however many co-authors list it
+// A question where the two files disagree is left out (flag unreadable); many of them = the rule is wrong, and the run fails.
+const kindMismatch = new Set(); // question ids, however many co-authors list it
 for (const r of records) for (const l of r.AtividadeDeputadoList || []) for (const q of l.Req || []) {
   const req = reqById.get(String(q.ReqId));
-  if (req && KIND[q.ReqPerTp] !== text(req.Tipo)) kindMismatch.add(`question ${q.ReqId}: ReqPerTp "${q.ReqPerTp}", Tipo "${req.Tipo}"`);
-}
-if (kindMismatch.size) {
-  throw new Error(`${kindMismatch.size} question(s) where ReqPerTp does not match the Tipo of Perguntas e Requerimentos, but the questions rule says PER = Pergunta, REQ = Requerimento without exceptions:\n  ` +
-    [...kindMismatch].slice(0, 20).join('\n  ') + '\nNothing published. Fix the rule (or the mapping) first.');
+  if (req && KIND[q.ReqPerTp] !== text(req.Tipo)) {
+    kindMismatch.add(String(q.ReqId));
+    markUnreadable(`question:${q.ReqId}`, `Pergunta/requerimento ${q.ReqId}`,
+      `tipo diferente nos dois ficheiros oficiais (ReqPerTp "${q.ReqPerTp}", Tipo "${req.Tipo}"); fica de fora`);
+  }
 }
 
 /* ------------------------------------------------------------------ *
  * 2. Rules, published in every receipt
  * ------------------------------------------------------------------ */
+/** Rules of the comparison values on the deputy page (counts.json "extra"): each one value per deputy, from the lists below. */
+const EXTRA_SRC = {
+  approved: {
+    source: 'ar-iniciativas', field: 'IniEventos[] (Fase "Votação final global", Votacao[].resultado)',
+    rule: 'Iniciativas em que o deputado consta como autor (incluindo as que assinou com o grupo parlamentar) aprovadas na votação final global.'
+  },
+  speakingDays: {
+    source: 'ar-atividade', field: 'AtividadeDeputadoList[].Intev[].PubDtreu',
+    rule: 'Dias diferentes de reunião plenária com pelo menos uma intervenção do deputado (data da reunião). Registos com todos os campos vazios não contam.'
+  },
+  answerDays: {
+    source: 'ar-requerimentos', field: 'Destinatarios[].dataEnvio, Destinatarios[].respostas[].dataResposta',
+    rule: 'Mediana, em dias, entre o envio de cada pergunta ou requerimento do deputado a um destinatário e a primeira resposta desse destinatário. ' +
+      'Só destinatários com resposta registada; retirados não contam. Mede quanto tempo o destinatário (quase sempre o Governo) demora a responder.'
+  },
+  tripDays: {
+    source: 'ar-atividade', field: 'AtividadeDeputadoList[].Deslocacoes[] (ActDtdes1, ActDtdes2) / DlE[] (DevDtini, DevDtfim)',
+    rule: 'Soma dos dias de cada deslocação (do primeiro ao último dia, ambos incluídos; sem data de fim, um dia). Deslocações sem data de início não contam.'
+  },
+  youth: {
+    source: 'ar-atividade', field: 'AtividadeDeputadoList[].ParlamentoJovens[]',
+    rule: 'Sessões do programa Parlamento dos Jovens (debates nas escolas e outras reuniões) registadas na atividade do deputado, com data.'
+  }
+};
+const extraById = {};
+
 const SRC = {
   initiatives: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Ini[]', rule: 'Iniciativas em que o deputado consta como autor, da de identificador (IniId) mais alto para a de mais baixo. Título oficial; espaços seguidos juntos num só.' },
   speeches: {
@@ -102,15 +139,18 @@ const SRC = {
   rapporteur: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Rel', rule: 'Iniciativas, petições e iniciativas europeias com o nome do deputado como relator (campo Rel).' },
   hearings: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Audicoes[] / Audiencias[]', rule: 'Audições e audiências registadas na atividade do deputado (Audicoes, Audiencias), com a comissão e a entidade do ficheiro. Registos do ficheiro com todos os campos vazios não são contados.' },
   votos: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].ActP[]', rule: 'Votos (de pesar, saudação, etc.) e outras atividades parlamentares de que o deputado é autor.' },
-  trips: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Deslocacoes[] / DlE[]', rule: 'Deslocações registadas no ficheiro (Deslocacoes, DlE), com local e datas do ficheiro.' },
+  trips: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Deslocacoes[] / DlE[]', rule: 'Deslocações registadas no ficheiro (Deslocacoes, DlE), com local e datas do ficheiro. Tipo: "Deslocação de comissão" para Deslocacoes; para DlE, o tipo do ficheiro (DevTp).' },
+  youth: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].ParlamentoJovens[]', rule: 'Sessões do programa Parlamento dos Jovens registadas na atividade do deputado, com data, escola, círculo, tipo de reunião e sessão (Básico/Secundário) do ficheiro. Sem data, não contam.' },
+  friendship: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].Gpa[]', rule: 'Grupos parlamentares de amizade de que o deputado faz parte, com o cargo e as datas do ficheiro. Cada grupo conta uma vez.' },
+  delegations: { source: 'ar-atividade', field: 'AtividadeDeputadoList[].DlP[] (DepReunioes[])', rule: 'Delegações permanentes da Assembleia a organizações internacionais de que o deputado faz parte, com o cargo, e as reuniões registadas (título, local, datas). Cada delegação conta uma vez.' },
   dissent: {
     source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe',
     rule: 'Votações na generalidade em que o nome do deputado aparece na linha oficial ("Nome (PARTIDO)"), com a coluna onde o nome aparece e a coluna onde a sigla do partido aparece sem número. ' +
       'Ligação ao deputado: nome parlamentar e sigla (GpSigla) iguais aos do ficheiro Atividade dos Deputados; nomes que coincidam com mais do que um deputado, ou com nenhum, não são atribuídos. Votações registadas mais do que uma vez contam uma vez.'
   },
-  flags: 'Quando o número de entradas de uma lista da atividade de um deputado (iniciativas, intervenções, perguntas e requerimentos, relatórios, audições e audiências, votos, deslocações; pelo menos 20 antes) desce para menos de metade ' +
-    'face à versão anterior do ficheiro oficial que publicámos, mostramos o número do ficheiro novo e, ao lado, o número e a data da versão anterior. ' +
-    'A nota mantém-se até o número voltar a pelo menos metade do anterior. Os dados não são alterados.',
+  flags: 'Quando o número de entradas de uma lista da atividade de um deputado (iniciativas, intervenções, perguntas e requerimentos, relatórios, audições e audiências, votos, deslocações) ' +
+    'desce para menos de metade (pelo menos 20 antes) ou passa a mais do dobro (pelo menos 20 agora), face à versão anterior do ficheiro oficial que publicámos, ' +
+    'mostramos o número do ficheiro novo e, ao lado, o número e a data da versão anterior. A comparação é feita só com a versão anterior. Os dados não são alterados.',
   dates: 'Datas convertidas para AAAA-MM-DD, sem outra alteração.'
 };
 
@@ -160,7 +200,9 @@ const darLink = i => {
   if (i.PubTp !== 'D' || !i.PubDar || !i.PubNr || !i.PubSl || !i.PubDtreu || !i.PubLg) return null;
   const first = String(i.PubDar).split('-')[0].trim();
   if (!/^\d+$/.test(first)) return null;
-  return `${DAR_URL}/${romanToInt(i.PubLg)}/${String(i.PubSl).padStart(2, '0')}/${String(i.PubNr).padStart(3, '0')}/${iso(i.PubDtreu, 'Intev')}/${first}`;
+  const day = iso(i.PubDtreu, 'Intev');
+  if (!day) return null; // an unreadable date: no link rather than a broken one
+  return `${DAR_URL}/${romanToInt(i.PubLg)}/${String(i.PubSl).padStart(2, '0')}/${String(i.PubNr).padStart(3, '0')}/${day}/${first}`;
 };
 
 // Built in memory and written only after every check below passed. Run on its own (OUT_DIR = LIVE_DIR),
@@ -169,12 +211,13 @@ const pages = [];
 
 const totals = { initiatives: 0, speeches: 0, questions: 0, dissent: 0 };
 
-// Same legislature, at least DROP_MIN before, and now less than half: published as the file gives it,
-// with a flag the deputy page shows next to the count (the previous count and the date of that file).
-// The official file has done this without the change being real (2026-10-06 and 2026-10-07: leaders'
-// speeches moved or missing while parlamento.pt still listed them). A flag stays, with its first
-// baseline, until the count is back to at least half of it; VP_ACCEPT_DATA_DROP=1 = the drop is real, no flag.
-const DROP_MIN = 20;
+// Same legislature, and a count below half or above double the previous published one (CHANGE_MIN on the
+// larger side): published as the file gives it, with a flag the deputy page shows next to the count (the
+// previous count and the date of that file). The official file has done this both ways without the change
+// being real (2026-10-07/08: hearings linked to other deputies, leaders' speeches missing). Compared with the
+// previous version only, so a passing high never stays the reference; the same official files again keep the
+// flags they had. VP_ACCEPT_DATA_DROP=1 = the change is real, no flag.
+const CHANGE_MIN = 20;
 // Every list a deputy page shows from the Atividade and Perguntas e Requerimentos files (dissent comes from votes.mjs).
 const FLAGGED_LISTS = ['initiatives', 'speeches', 'questions', 'rapporteur', 'hearings', 'votos', 'trips'];
 /** How many entries a page shows in a list (reports: initiatives, petitions and European initiatives together). */
@@ -187,16 +230,21 @@ function flagsFor(id, name, legislature, now) {
   if (!fs.existsSync(file)) return [];
   const before = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (before.legislature !== legislature) return [];
+  // A rerun on the same official files compares nothing new: the flags of that run stay as they were.
+  const shaOf = (page, base) => (page.sources ?? []).find(s => s.id.split(':')[0] === base)?.sha256;
+  const sameFiles = shaOf(before, 'ar-atividade') === atividade.receipt.sha256 && shaOf(before, 'ar-requerimentos') === requerimentos.receipt.sha256;
   const beforeDate = versionDay(before, 'ar-atividade'); // the official file version the previous counts came from
-  const flags = [];
-  for (const [list, n] of Object.entries(now)) {
-    const kept = (before.flags ?? []).find(f => f.list === list);
-    const was = kept ? kept.was : countOf(before, list);
-    if (was < DROP_MIN || n >= was / 2) continue;
-    const flag = { list, was, now: n, wasDate: kept ? kept.wasDate : beforeDate };
-    flags.push(flag);
-    flagged.push({ kind: 'deputy', id, name, ...flag });
+  const flags = sameFiles ? (before.flags ?? []) : [];
+  if (!sameFiles) for (const [list, n] of Object.entries(now)) {
+    const was = countOf(before, list);
+    const down = was >= CHANGE_MIN && n < was / 2;
+    const up = n >= CHANGE_MIN && n > was * 2;
+    // Back near the count before the previous run's flagged change (e.g. 163 → 1 flagged, then 1 → 163): the file recovered, no new flag.
+    const prev = (before.flags ?? []).find(f => f.list === list);
+    const recovered = prev && n >= prev.was / 2 && n <= prev.was * 2;
+    if ((down || up) && !recovered) flags.push({ list, was, now: n, wasDate: beforeDate });
   }
+  for (const flag of flags) flagged.push({ kind: 'deputy', id, name, ...flag });
   return flags;
 }
 const sharedInitiatives = {};
@@ -215,7 +263,11 @@ for (const id of pageIds) {
   const rel = key => lists.flatMap(l => l.Rel?.[key] || []);
 
   const initiatives = [...new Set(all('Ini').map(i => {
-    sharedInitiatives[i.IniId] ??= { iniId: String(i.IniId), type: i.IniTpdesc, number: `${i.IniNr}/${i.IniSelLg}`, title: text(i.IniTi), url: INITIATIVE_URL + i.IniId };
+    sharedInitiatives[i.IniId] ??= {
+      iniId: String(i.IniId), type: i.IniTpdesc, number: `${i.IniNr}/${i.IniSelLg}`, title: text(i.IniTi), url: INITIATIVE_URL + i.IniId,
+      // Date of the approval in the final global vote (activity.json), null when not approved there.
+      finalApproved: activityFile.initiatives?.[String(i.IniId)]?.finalApproved ?? null
+    };
     return String(i.IniId);
   }))].sort((a, b) => Number(b) - Number(a));
 
@@ -228,9 +280,13 @@ for (const id of pageIds) {
     const qid = String(q.ReqId);
     allQuestionIds.add(qid);
     if (sharedQuestions[qid]) return qid;
+    if (kindMismatch.has(qid)) return null;
     const r = reqById.get(qid);
     if (!r) {
-      if (!KIND[q.ReqPerTp]) throw new Error(`Unknown ReqPerTp "${q.ReqPerTp}" (question ${qid}).`);
+      if (!KIND[q.ReqPerTp]) {
+        markUnreadable(`question:${qid}`, `Pergunta/requerimento ${qid}`, `tipo "${q.ReqPerTp}" que não conhecemos; fica de fora`);
+        return null;
+      }
       notYetInRequerimentos.add(qid);
       sharedQuestions[qid] = {
         id: qid, kind: KIND[q.ReqPerTp], number: `${q.ReqNr}/${q.ReqLg}/${q.ReqSl}.ª`, subject: text(q.ReqAs),
@@ -249,7 +305,7 @@ for (const id of pageIds) {
       recipients, answered: recipients.some(d => d.answers.length > 0)
     };
     return qid;
-  }))].sort((a, b) => (sharedQuestions[b].date ?? '').localeCompare(sharedQuestions[a].date ?? '') || Number(b) - Number(a));
+  }))].filter(Boolean).sort((a, b) => (sharedQuestions[b].date ?? '').localeCompare(sharedQuestions[a].date ?? '') || Number(b) - Number(a));
 
   const rapporteur = {
     initiatives: rel('RelatoresIniciativas').map(i => ({
@@ -275,11 +331,36 @@ for (const id of pageIds) {
   })).sort(byDateDesc);
 
   const trips = [
-    ...all('Deslocacoes').map(t => ({ name: text(t.ActAs), place: text(t.ActLoc), from: iso(t.ActDtdes1, 'Deslocacoes'), to: iso(t.ActDtdes2, 'Deslocacoes'), committee: text(t.CmsNo) })),
-    ...all('DlE').map(t => ({ name: text(t.DevNo), place: text(t.DevLoc), from: iso(t.DevDtini, 'DlE'), to: iso(t.DevDtfim, 'DlE'), committee: null }))
+    ...all('Deslocacoes').map(t => ({ name: text(t.ActAs), place: text(t.ActLoc), from: iso(t.ActDtdes1, 'Deslocacoes'), to: iso(t.ActDtdes2, 'Deslocacoes'), committee: text(t.CmsNo), kind: 'Deslocação de comissão' })),
+    ...all('DlE').map(t => ({ name: text(t.DevNo), place: text(t.DevLoc), from: iso(t.DevDtini, 'DlE'), to: iso(t.DevDtfim, 'DlE'), committee: null, kind: text(t.DevTp) }))
   ].sort((a, b) => (b.from ?? '').localeCompare(a.from ?? ''));
 
+  // Parlamento dos Jovens, friendship groups and permanent delegations (rules in SRC). Repeated blocks of the file count once.
+  const youth = all('ParlamentoJovens').filter(x => x.Data).map(x => ({
+    date: iso(x.Data, 'ParlamentoJovens'), school: text(x.Estabelecimento), district: text(x.CirculoEleitoral), kind: text(x.TipoReuniao), session: text(x.Sessao)
+  })).sort(byDateDesc);
+  const friendship = [...new Map(all('Gpa').map(g => [String(g.GplId), {
+    id: String(g.GplId), name: text(g.GplNo), role: text(g.CgaCrg), from: iso(g.CgaDtini, 'Gpa'), to: iso(g.CgaDtfim, 'Gpa')
+  }])).values()].sort((a, b) => (a.name ?? '').localeCompare(b.name ?? '', 'pt'));
+  const delegations = [...new Map(all('DlP').map(x => [String(x.DepId) + text(x.DepNo), {
+    name: text(x.DepNo), role: text(x.CdeCrg),
+    meetings: (x.DepReunioes || []).map(m => ({ title: text(m.RenTi), place: text(m.RenLoc), from: iso(m.RenDtIni, 'DepReunioes'), to: iso(m.RenDtFim, 'DepReunioes') }))
+      .sort((a, b) => (b.from ?? '').localeCompare(a.from ?? ''))
+  }])).values()];
+
   const dissent = (dissentByDeputy.get(id) ?? []).sort(byDateDesc);
+
+  // The deputy page's comparison values (rules: EXTRA_SRC).
+  const dayCount = (from, to) => Math.round((Date.parse(to ?? from) - Date.parse(from)) / 864e5) + 1;
+  const waits = questions.flatMap(q => sharedQuestions[q].recipients)
+    .filter(r => !r.withdrawn && r.sent && r.answers[0]).map(r => (Date.parse(r.answers[0]) - Date.parse(r.sent)) / 864e5).sort((a, b) => a - b);
+  extraById[id] = {
+    approved: initiatives.filter(i => activityFile.initiatives?.[i]?.finalApproved).length,
+    speakingDays: new Set(speeches.map(s => s.date).filter(Boolean)).size,
+    answerDays: waits.length ? Math.round(waits.length % 2 ? waits[waits.length >> 1] : (waits[waits.length / 2 - 1] + waits[waits.length / 2]) / 2) : null,
+    tripDays: trips.filter(t => t.from).reduce((n, t) => n + dayCount(t.from, t.to), 0),
+    youth: youth.length
+  };
 
   totals.initiatives += initiatives.length; totals.speeches += speeches.length; totals.questions += questions.length; totals.dissent += dissent.length;
   const found = flagsFor(id, rec.Deputado.DepNomeParlamentar, atividade.legislature, Object.fromEntries(
@@ -293,7 +374,7 @@ for (const id of pageIds) {
     name: rec.Deputado.DepNomeParlamentar,
     src: SRC,
     sources: [atividade.receipt, requerimentos.receipt, iniSource],
-    initiatives, speeches, questions, rapporteur, hearings, votos, trips, dissent,
+    initiatives, speeches, questions, rapporteur, hearings, votos, trips, dissent, youth, friendship, delegations,
     ...(flags.length ? { flags } : {})
   });
 }
@@ -305,6 +386,8 @@ else logFlags(`Atividade dos Deputados: ${flagged.length} count(s) published wit
 if (notYetInRequerimentos.size > allQuestionIds.size * 0.02) {
   throw new Error(`${notYetInRequerimentos.size} of ${allQuestionIds.size} questions are missing from Perguntas e Requerimentos — more than two files published a day apart would explain.`);
 }
+failIfTooMany(unreadable, 20, 'Atividade dos Deputados / Perguntas e Requerimentos');
+logFlags(`${unreadable.length} record(s) the rules cannot read, left out or without the value, with a flag`, unreadable);
 
 const OUT = path.join(OUT_DIR, 'deputados');
 fs.rmSync(OUT, { recursive: true, force: true }); // stale files of former deputies must not linger
@@ -317,8 +400,76 @@ writeOut(path.join('deputados', 'shared.json'), {
   src: SRC,
   sources: [atividade.receipt, requerimentos.receipt, iniSource], // SRC.dissent cites it
   initiatives: sharedInitiatives,
-  questions: sharedQuestions
+  questions: sharedQuestions,
+  ...(unreadable.length ? { flags: unreadable } : {}) // gathered by run.mjs
 }, { compact: true });
+
+// The /deputados list ranks everyone by one count: the counts alone, so it never loads 230 pages.
+const COUNTED = ['speeches', 'questions', 'initiatives', 'rapporteur', 'dissent', 'hearings', 'trips', 'votos'];
+writeOut(path.join('deputados', 'counts.json'), {
+  generatedAt: new Date().toISOString(),
+  legislature: atividade.legislature,
+  src: Object.fromEntries(COUNTED.map(k => [k, {
+    ...SRC[k],
+    rule: SRC[k].rule + ' Contagem = número de entradas desta lista na página do deputado' + (k === 'rapporteur' ? ' (iniciativas, petições e iniciativas europeias juntas).' : '.')
+  }])),
+  sources: [atividade.receipt, requerimentos.receipt, iniSource],
+  counts: Object.fromEntries(pages.map(p => [p.id, Object.fromEntries(COUNTED.map(k => [k, k === 'dissent' ? p.dissent.length : countOf(p, k)]))])),
+  ...lastDates(),
+  ...initiativeThemes(),
+  extra: extraById,
+  extraSrc: EXTRA_SRC
+}, { compact: true });
+
+/**
+ * Each deputy's 3 most frequent initiative themes: the competent committee the file gives each initiative
+ * (activity.json themeId), counted over the initiatives on the deputy's page. Initiatives with no committee are left out.
+ */
+function initiativeThemes() {
+  const names = Object.fromEntries((activityFile.themes ?? []).map(t => [t.id, t.name.trim()]));
+  const themes = {};
+  for (const p of pages) {
+    const by = {};
+    for (const id of p.initiatives) {
+      const t = activityFile.initiatives?.[id]?.themeId;
+      if (t && names[t]) by[t] = (by[t] ?? 0) + 1;
+    }
+    themes[p.id] = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => ({ name: names[id], n }));
+  }
+  return {
+    themes,
+    themesRule: 'Temas: a comissão competente de cada iniciativa (ficheiro de Iniciativas), contada nas iniciativas da página do deputado, ' +
+      'incluindo as que assinou com o grupo parlamentar; as 3 mais frequentes. Iniciativas sem comissão ficam de fora.'
+  };
+}
+
+/**
+ * Each deputy's newest date in each list (never after today): shown next to the legislature count, so recent
+ * activity is visible without a weekly filter that is empty in weeks without plenary sittings.
+ */
+function lastDates() {
+  const DATED = {
+    speeches: p => p.speeches.map(s => s.date),
+    questions: p => p.questions.map(id => sharedQuestions[id]?.date),
+    initiatives: p => p.initiatives.map(id => activityFile.initiatives?.[id]?.entrada),
+    rapporteur: p => ['initiatives', 'petitions', 'european'].flatMap(k => (p.rapporteur?.[k] ?? []).map(x => x.date))
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  const last = {};
+  for (const p of pages) {
+    const row = {};
+    for (const [k, datesOf] of Object.entries(DATED)) {
+      const d = datesOf(p).filter(x => x && x <= today).sort().at(-1);
+      if (d) row[k] = d;
+    }
+    last[p.id] = row;
+  }
+  return {
+    last,
+    lastSrc: 'Última: a data mais recente dessa lista na página do deputado (nunca depois da data de geração). Datas: intervenções, a da reunião; ' +
+      'perguntas e requerimentos, a de envio; iniciativas, a de entrada (ficheiro de Iniciativas); relatórios, a do relatório.'
+  };
+}
 
 console.log(`legislatura ${atividade.legislature} · ${pageIds.size} deputados`);
 console.log(`iniciativas ${totals.initiatives} · intervenções ${totals.speeches} · perguntas/requerimentos ${totals.questions} · votos contra o grupo ${totals.dissent}`);
