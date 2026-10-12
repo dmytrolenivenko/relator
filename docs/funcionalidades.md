@@ -31,6 +31,8 @@ Questions:
 | 1.7 | Reproducible question selection (script, nothing by hand) | ✅ `tools/votes.mjs` → `votes.json` | Iniciativas |
 | 1.8 | See results without playing: list of all votes, filters (theme, session, month, result, type, author), each party's vote, link to the official record | ✅ page `/votacoes` | Iniciativas |
 | 1.9 | Toggle "Include recommendations (projetos de resolução)", off by default | ✅ | Iniciativas |
+| 1.10 | "A última semana de votações": the last 12 weeks with votes as bars (Resultado / Tipo, theme filter); each part opens the list with those exact filters | ✅ top of `/votacoes` | Iniciativas |
+| 1.11 | One vote on its own page, to link and share (same card and receipts as the list) | ✅ page `/votacao/:id` | Iniciativas |
 
 Decisions:
 - **Question text:** official title, word for word. A plain-language AI summary comes later, labelled "automatic summary", with the official title always underneath.
@@ -102,6 +104,7 @@ Questions:
 | 5.5 | Questions to the Government and answer rate | ➡ moved to F6.4 (signed by deputies; the party figure is the sum) | Requerimentos |
 | 5.6 | Who they are | ➡ moved to F6 | Registo Biográfico |
 | 5.10 | Deputies by district, each name opens the deputy page (F6) | ✅ on the party page | Informação Base |
+| 5.11 | The party's week next to the others: one column per party (own initiatives, how it voted, votes with another party, new initiatives), every part clickable to its list | ✅ on the party page | Iniciativas |
 
 Decisions (5.1, 5.2):
 - **Built from the same download as `votes.json`** (`tools/votes.mjs` + `tools/lib/activity.mjs` → `activity.json`), so the party page and the vote pages never describe different files.
@@ -131,7 +134,8 @@ Questions:
 | 6.5 | Votes where the deputy is named voting differently from their group, with the official vote line; matched by exact parliamentary name + group, never fuzzy | ✅ deputy page | Iniciativas (`votes.json`) + Atividade dos Deputados |
 | 6.6 | "O que faz no Parlamento": counts + clickable lists of initiatives signed (with their vote), plenary speeches (linked to the Diário page), rapporteur roles, hearings, votos, official trips | ✅ deputy page | Atividade dos Deputados |
 | 6.7 | Declarações de voto as the deputy's own speeches (Intev with type "Declaração de voto") could feed F1.6 without parsing the Diário | 💡 to discuss | Atividade dos Deputados |
-| 6.6 | Attendance (was 5.3) | ❌ blocked on the absence-code legend | Composição de Órgãos |
+| 6.8 | "Os mais ativos": one bar per efetivo deputy for each activity count (initiatives, questions, speeches…), the top 10 and those with 0 clickable to the list | ✅ on `/deputados` | Atividade dos Deputados |
+| 6.9 | Attendance (was 5.3, listed as a second 6.6 before) | ❌ blocked on the absence-code legend | Composição de Órgãos |
 
 Decisions (6.1, 6.2):
 - **Who is listed:** the same rule as the party page seats: current status starting with "Efetivo". Built in the same run as `parties.json` (`tools/parties.mjs` + `tools/lib/deputies.mjs` → `deputies.json`), from the same Informação Base download, so the two pages never disagree.
@@ -143,6 +147,20 @@ Decisions (6.1, 6.2):
 - **Not in the source:** nationality, place of birth, photo (the official photo exists at a stable URL; adding it means keeping a copy and hash per person, left for later).
 - **No rankings of people.** Official order or alphabetical; numbers without a podium.
 
+## F7 · Initiatives
+
+*Everything Parliament receives, not only what reaches a vote.*
+
+Questions:
+- "What has been proposed lately, and by whom?"
+- "What happens to the laws that are proposed?"
+
+| # | Sub-feature | Status | Data |
+|---|---|---|---|
+| 7.1 | List of every initiative in the official file, any author, filterable | ✅ page `/iniciativas` | Iniciativas |
+| 7.2 | "O que acontece às leis propostas": laws entered per week or month, and their first-reading result so far (aprovadas / rejeitadas / sem votação); every part opens the list | ✅ top of `/iniciativas` | Iniciativas |
+| 7.3 | One initiative on its own page, to link and share | ✅ page `/iniciativa/:id` | Iniciativas |
+
 ## Later / maybe
 
 - **Follow a law:** from filing to becoming law. "Did this become law?" (Iniciativas + Diplomas)
@@ -151,7 +169,9 @@ Decisions (6.1, 6.2):
 
 ## Cross-cutting
 
-- **Hover explanations (glossary):** terms like *generalidade*, *plenário*, *projeto de resolução*
+Status: glossary ✅ · search ✅ · archive history ✅ · automatic refresh ✅ · methodology 🟡 (in `/sobre`) · tests ❌
+
+- **Hover explanations (glossary)** ✅ (`vp-term`): terms like *generalidade*, *plenário*, *projeto de resolução*
   are underlined; on hover (or tap, on mobile) the **official** definition appears, word for
   word, from the [Assembleia da República Glossary](https://www.parlamento.pt/Paginas/Glossario.aspx)
   (126 terms), with a link. Read automatically by `tools/glossary.mjs`, with a receipt. Terms not in the official
@@ -159,12 +179,16 @@ Decisions (6.1, 6.2):
   labelled, with the official text underneath.
 - **How Parliament works:** link to the official guide
   ([PDF](https://www.parlamento.pt/ArquivoDocumentacao/Documents/Como-funciona-o-Parlamento.pdf)).
-- Methodology page: sources, formulas, selection rules, attendance codes
-- Automatic data refresh (scheduled pipeline, not a backend)
-- Tests, starting with scoring
+- **Search** ✅ page `/procurar`: one box for parties, deputies and votes (official title or number, e.g. "761/XVII"); matches the official text only, newest vote first.
+- **Archive history** ✅ page "Histórico": every file in the permanent archive, by the day it entered it, then by source (`tools/archive.mjs` → `archive.json`).
+- Methodology page: sources, formulas, selection rules, attendance codes. 🟡 "Como funciona" lives in `/sobre`; formulas sit in each receipt.
+- **Automatic data refresh** ✅: daily at 05:00 (`.github/workflows/deploy-prod.yml`), a scheduled pipeline, not a backend.
+- Tests, starting with scoring ❌ (no test files yet)
 
 ## Build order
 
-F5 → F1 (1.7 → 1.4 → 1.5 → 1.3) → F6 (6.1 → 6.2 → 6.3 → 6.4) → F4.1 → F2 → F3 → F4.2 / 4.3
+Done: F5 (except 5.3 / 5.4), F1 (except 1.3 / 1.6), F6 (except 6.3 / 6.9), F7.
+
+Next: 1.3 → 6.3 → scoring tests → discuss 6.7 and 5.4 → F4.1 → F2 → F3 → F4.2 / 4.3
 
 Verified data sources: [`ar-data-map.html`](ar-data-map.html).

@@ -59,12 +59,8 @@
     }
 
     <div class="hemi-note">
-      <p>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados por partido" />. {{ colorRule }}</p>
-      <p>
-        Mais <b>{{ outside().length }}</b>&ngsp;<vp-src [items]="othersItems()" title="Partidos registados fora da lista do Parlamento" />
-        registados no Tribunal Constitucional, fora da lista do Parlamento.
-        <a routerLink="/partidos" fragment="registados">Ver todos</a>
-      </p>
+      <!-- The colours' note behind the (i): ours, not the official files'. -->
+      <p>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados por partido" />&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
     </div>
   </section>
 }

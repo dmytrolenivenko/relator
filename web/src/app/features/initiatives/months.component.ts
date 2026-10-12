@@ -13,6 +13,8 @@ const isLaw = (i: Initiative) => i.type === 'Projeto de Lei' || i.type === 'Prop
 const shift = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString().slice(0, 10);
 const day = (iso: string) => `${+iso.slice(8, 10)} de ${LONG[+iso.slice(5, 7) - 1]}`;
 const dayShort = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+/** A short date range: "8 out", "2–8 out", "28 set – 4 out". */
+const span = (a: string, b: string) => a === b ? dayShort(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8, 10)}–${dayShort(b)}` : `${dayShort(a)} – ${dayShort(b)}`;
 type Gen = 'aprovado' | 'rejeitado' | 'sem';
 type Mode = 'week' | 'month';
 
@@ -49,13 +51,15 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
             </select>
           </label>
         </div>
-        <p class="wk-sum">
-          <span>{{ sum().label }}</span>
-          <span><b>{{ sum().total }}</b> leis</span>
-          <button type="button" class="link" (click)="go(sum().pick, 'aprovado')"><b>{{ sum().ok }}</b> aprovadas</button>
-          <button type="button" class="link" (click)="go(sum().pick, 'rejeitado')"><b>{{ sum().no }}</b> rejeitadas</button>
-          <button type="button" class="link" (click)="go(sum().pick, 'sem')"><b>{{ sum().none }}</b> sem votação</button>
-        </p>
+        <!-- The total leads the date line; the three results open the list (.wk-tile, styles.css). -->
+        <div class="wk-sum">
+          <p class="wk-when"><b>{{ sum().total }}</b> {{ sum().total === 1 ? 'lei entrada' : 'leis entradas' }}@if (sum().when) { · {{ sum().when }} }</p>
+          <div class="wk-tiles">
+            <button type="button" class="wk-tile" (click)="go(sum().pick, 'aprovado')"><b [class.zero]="!sum().ok">{{ sum().ok }}</b><span><i class="approved"></i>{{ sum().ok === 1 ? 'aprovada' : 'aprovadas' }}</span></button>
+            <button type="button" class="wk-tile" (click)="go(sum().pick, 'rejeitado')"><b [class.zero]="!sum().no">{{ sum().no }}</b><span><i class="rejected"></i>{{ sum().no === 1 ? 'rejeitada' : 'rejeitadas' }}</span></button>
+            <button type="button" class="wk-tile" (click)="go(sum().pick, 'sem')"><b [class.zero]="!sum().none">{{ sum().none }}</b><span><i class="wait"></i>sem votação</span></button>
+          </div>
+        </div>
 
         <!-- The site's weekly chart (.wk-*, styles.css): approved at the base, then rejected, then no vote yet. -->
         <div class="wk-chart dates" role="group" [attr.aria-label]="mode() === 'week' ? 'Leis por semana de entrada' : 'Leis por mês de entrada'">
@@ -162,14 +166,14 @@ export class MonthsComponent {
 
   readonly max = computed(() => Math.max(1, ...(this.cols() ?? []).map(c => c.total)));
 
-  /** The summary line: the latest week (week view) or every law (month view). */
+  /** The summary line (the dates after the count): the latest week (week view) or every law (month view). */
   readonly sum = computed(() => {
     if (this.mode() === 'week') {
       const last = this.byWeek().at(-1);
       if (last) {
         const age = Math.floor((Date.now() - Date.parse(last.key)) / DAY);
         return {
-          label: last.long.replace('Entradas', 'Leis entradas') + (age > 1 ? ` · há ${age} dias` : ''),
+          when: span(last.pick.from!, last.pick.to!) + (age > 1 ? ` · última há ${age} dias` : ''),
           total: last.total, ok: last.segs[0].n, no: last.segs[1].n, none: last.segs[2].n, pick: last.pick
         };
       }
@@ -177,7 +181,7 @@ export class MonthsComponent {
     const l = this.laws().filter(i => this.inTheme(i)), first = this.byMonth()[0]?.key;
     const ok = l.filter(i => i.genResult === 'Aprovado').length, no = l.filter(i => i.genResult === 'Rejeitado').length;
     return {
-      label: first ? `Leis entradas desde ${LONG[+first.slice(5, 7) - 1]} de ${first.slice(0, 4)}` : 'Leis entradas',
+      when: first ? `desde ${MONTHS[+first.slice(5, 7) - 1]} ${first.slice(0, 4)}` : '',
       total: l.length, ok, no, none: l.length - ok - no, pick: {}
     };
   });

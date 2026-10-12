@@ -142,6 +142,8 @@ export class InitiativesComponent {
 
   /** Filters ↔ URL: ?partido=CH&tipo=…&tema=…&fase=…&mes=…&resultado=final-aprovado&q=…&ordem=antigas */
   constructor() {
+    // A link ending in #lista (the bars on /partidos): once the list is in, go to it, as a click on the bars here does.
+    this.activity.file$.pipe(take(1), takeUntilDestroyed()).subscribe(() => { if (this.route.snapshot.fragment === 'lista') this.toList(); });
     this.activity.file$.pipe(take(1), takeUntilDestroyed()).subscribe(() => {
       const p = this.route.snapshot.queryParamMap;
       const pick = (key: string, ok: string[]) => { const v = p.get(key); return v && ok.includes(v) ? v : 'all'; };
@@ -196,6 +198,11 @@ export class InitiativesComponent {
     if (p.to) this.to.set(p.to);
     if (p.gen !== 'all') this.gen.set(p.gen);
     if (p.theme) this.theme.set(p.theme);
+    this.toList();
+  }
+
+  /** Scroll to the list and focus it (the monthly bars here, or a link from another page ending in #lista). */
+  private toList(): void {
     const go = () => {
       const list = document.getElementById('lista');
       list?.scrollIntoView({ behavior: 'smooth', block: 'start' });

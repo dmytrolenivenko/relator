@@ -8,6 +8,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PartyActivity } from '../../core/models/activity.models';
 import { PartiesFile, Party, SourceRef } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
+import { DeputiesService } from '../../core/deputies.service';
 import { VotesService } from '../../core/votes.service';
 import { PartyWeekComponent } from './party-week.component';
 import { BIO_URL, GROUPS_URL, REGISTER_URL, partyCardItems } from '../../core/provenance/party-receipts';
@@ -19,7 +20,7 @@ import { partyColor } from '../../core/party-colors';
 import { PickComponent } from '../../shared/pick.component';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
-type PartyMetric = 'seats' | 'proposals' | 'approved' | 'rejected' | 'for' | 'against';
+type PartyMetric = 'seats' | 'proposals' | 'laws' | 'votes';
 
 /** /partidos: the parties in Parliament, then every other party that legally exists. */
 @Component({
@@ -35,12 +36,14 @@ export class PartiesComponent {
   readonly activity = toSignal(inject(ActivityService).file$);
   /** For "A semana de cada partido". */
   readonly votes = toSignal(inject(VotesService).file$);
+  /** Every current deputy's biography (deputies.json): women per party. */
+  private readonly deputies = toSignal(inject(DeputiesService).file$);
   private readonly doc = inject(DOCUMENT);
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
   private handledFragment: string | null = null;
 
   readonly data = computed(() => this.file());
-  readonly checkedFiles = computed(() => [this.file(), this.activity(), this.votes()]);
+  readonly checkedFiles = computed(() => [this.file(), this.activity(), this.votes(), this.deputies()]);
   readonly inParliament = computed(() => this.file()?.parties.filter(p => p.inParliament) ?? []);
   readonly outside = computed(() => this.file()?.parties.filter(p => !p.inParliament) ?? []);
 
@@ -88,10 +91,8 @@ export class PartiesComponent {
   readonly metrics: { key: PartyMetric; label: string }[] = [
     { key: 'seats', label: 'Deputados' },
     { key: 'proposals', label: 'Iniciativas' },
-    { key: 'approved', label: 'Aprovados na generalidade' },
-    { key: 'rejected', label: 'Rejeitados na generalidade' },
-    { key: 'for', label: 'Votos a favor' },
-    { key: 'against', label: 'Votos contra' }
+    { key: 'laws', label: 'Projetos de lei votados' },
+    { key: 'votes', label: 'A favor e contra' }
   ];
   readonly metric = signal<PartyMetric>('seats');
   readonly metricLabel = computed(() => this.metrics.find(m => m.key === this.metric())!.label);
@@ -104,17 +105,16 @@ export class PartiesComponent {
     const prof = a.profile.all;
     switch (this.metric()) {
       case 'proposals': return this.total(a);
-      case 'approved': return a.laws.genVoted ? a.laws.genApproved : null;
-      case 'rejected': return a.laws.genVoted ? a.laws.genRejected : null;
-      case 'for': return prof.total ? prof.F / prof.total : null;
-      case 'against': return prof.total ? prof.C / prof.total : null;
+      // Ordered by approved bills, then by votes "a favor" (the green part of each bar).
+      case 'laws': return a.laws.genVoted ? a.laws.genApproved : null;
+      case 'votes': return prof.total ? prof.F / prof.total : null;
     }
     return null;
   }
 
   readonly ranked = computed(() => {
     const rows = rank(this.inParliament(), p => this.metricValue(p));
-    const share = this.metric() === 'for' || this.metric() === 'against';
+    const share = this.metric() === 'votes';
     const max = Math.max(...rows.map(r => r.value ?? 0), 0);
     return rows.map(r => ({ ...r, bar: r.value === null ? 0 : share ? r.value * 100 : max ? (100 * r.value) / max : 0 }));
   });
@@ -125,10 +125,8 @@ export class PartiesComponent {
     switch (this.metric()) {
       case 'seats': return { n: String(p.seats.value), small: '' };
       case 'proposals': return a ? { n: String(this.total(a)), small: '' } : { n: '—', small: '' };
-      case 'approved': return a?.laws.genVoted ? { n: String(a.laws.genApproved), small: ' / ' + a.laws.genVoted } : { n: '—', small: '' };
-      case 'rejected': return a?.laws.genVoted ? { n: String(a.laws.genRejected), small: ' / ' + a.laws.genVoted } : { n: '—', small: '' };
-      case 'for': return a?.profile.all.pct.F != null ? { n: String(a.profile.all.pct.F), small: '%' } : { n: '—', small: '' };
-      case 'against': return a?.profile.all.pct.C != null ? { n: String(a.profile.all.pct.C), small: '%' } : { n: '—', small: '' };
+      case 'laws': return a?.laws.genVoted ? { n: String(a.laws.genApproved), small: ' / ' + a.laws.genVoted } : { n: '—', small: '' };
+      case 'votes': return a?.profile.all.pct.F != null ? { n: String(a.profile.all.pct.F), small: '%' } : { n: '—', small: '' };
     }
   }
 
@@ -141,16 +139,99 @@ export class PartiesComponent {
         return s && { ...s, rule: (s.rule ?? '').replace(/ é [A-Z][A-Za-z-]*\. /, ' é a sigla do partido. ') };
       }
       case 'proposals': return act?.src.proposals;
-      case 'approved':
-      case 'rejected': return act?.src.laws;
+      case 'laws': return act?.src.laws;
       default: return act?.src.profile;
     }
   });
+
+  /** Per party code: deputies with CadSexo "F" and "M", as the file writes it. A deputy with no value is in neither (never a guess). */
+  readonly sexBy = computed(() => {
+    const map = new Map<string, { f: number; m: number }>();
+    for (const d of this.deputies()?.deputies ?? []) {
+      const sex = d.bio?.sex?.value;
+      if (sex !== 'F' && sex !== 'M') continue;
+      const s = map.get(d.party.value) ?? { f: 0, m: 0 };
+      if (sex === 'F') s.f++; else s.m++;
+      map.set(d.party.value, s);
+    }
+    return map;
+  });
+
+  /** Laws voted at the first reading: the longest bar of "Projetos de lei votados". */
+  private readonly maxVoted = computed(() =>
+    Math.max(1, ...this.inParliament().map(p => this.activity()?.byParty[p.code]?.laws.genVoted ?? 0)));
+
+  /**
+   * Each bar in parts, a thin white line between them. Deputados: F | M and Iniciativas: projetos de lei | other
+   * types, in the party colour. Aprovados e rejeitados (bar = laws voted at the first reading) and A favor e contra
+   * (bar = every contested vote) in the vote colours: green, grey for abstenção, red, as on every vote of the site.
+   * `bar` = the bar's length (% of the track), `segs` = its parts in order, `note` = the line under the number.
+   * Null when the data is not in yet (the plain bar is shown).
+   */
+  split(p: Party, bar: number): { bar: number; segs: { n: number; color: string }[]; note: string; aria: string } | null {
+    const c = this.color(p.code);
+    const a = this.activity()?.byParty[p.code];
+    switch (this.metric()) {
+      case 'seats': {
+        const s = this.sexBy().get(p.code);
+        if (!s || !(s.f + s.m)) return null;
+        const note = `${s.f} F · ${s.m} M`;
+        return { bar, segs: [{ n: s.f, color: c }, { n: s.m, color: c }], note, aria: note };
+      }
+      case 'proposals': {
+        if (!a) return null;
+        const laws = a.proposals.find(x => x.type === 'Projeto de Lei')?.count ?? 0, rest = this.total(a) - laws;
+        const note = `${laws} de lei · ${rest} ${rest === 1 ? 'outra' : 'outras'}`;
+        return { bar, segs: [{ n: laws, color: c }, { n: rest, color: c }], note, aria: `${laws} projetos de lei, ${rest} de outros tipos` };
+      }
+      case 'laws': {
+        if (!a?.laws.genVoted) return null;
+        const { genApproved: ok, genRejected: no, genVoted: voted } = a.laws;
+        return {
+          bar: (100 * voted) / this.maxVoted(),
+          segs: [{ n: ok, color: 'var(--pos-f)' }, { n: no, color: 'var(--pos-c)' }],
+          note: no ? `${no} ${no === 1 ? 'rejeitado' : 'rejeitados'}` : '', aria: `${ok} aprovados, ${no} rejeitados, de ${voted} votados na generalidade`
+        };
+      }
+      default: {
+        const pr = a?.profile.all;
+        if (!pr?.total) return null;
+        return {
+          bar: (100 * (pr.F + pr.A + pr.C)) / pr.total,
+          segs: [{ n: pr.F, color: 'var(--pos-f)' }, { n: pr.A, color: 'var(--pos-a)' }, { n: pr.C, color: 'var(--pos-c)' }],
+          note: `contra ${pr.pct.C}%`, aria: `a favor ${pr.pct.F}%, abstenção ${pr.pct.A}%, contra ${pr.pct.C}%`
+        };
+      }
+    }
+  }
+
+  /**
+   * The key over the list. Party-colour views: the words on each side of a small bar with a white line.
+   * Vote-colour views: one square per colour, as the site's chart legends.
+   */
+  readonly splitKey = computed<{ left: string; right: string; swatches: { cls: string; label: string }[] }>(() => {
+    switch (this.metric()) {
+      case 'seats': return { left: 'F', right: 'M', swatches: [] };
+      case 'proposals': return { left: 'Projetos de lei', right: 'Outros tipos', swatches: [] };
+      case 'laws': return { left: '', right: '', swatches: [{ cls: 'F', label: 'Aprovados na generalidade' }, { cls: 'C', label: 'Rejeitados' }] };
+      default: return { left: '', right: '', swatches: [{ cls: 'F', label: 'A favor' }, { cls: 'A', label: 'Abstenção' }, { cls: 'C', label: 'Contra' }] };
+    }
+  });
+
+  /** The key's source: the same as the chosen number's, except "Deputados" (seats come from another file than sex). */
+  readonly splitSrc = computed(() => this.metric() === 'seats' ? this.sexSrc() : this.metricSrc());
+
+  readonly sexSrc = computed<SourceRef>(() => ({
+    source: sourceKey(this.deputies()?.sources, 'ar-bio'), field: 'CadSexo',
+    rule: 'Deputados de cada partido com CadSexo "F" e "M" no Registo Biográfico, como o ficheiro escreve.'
+  }));
 
   /** The card's receipts: identity and seats, then the leader and the activity numbers it shows. */
   parliamentCardItems(p: Party): ReceiptItem[] {
     const items = partyCardItems(p);
     if (p.leader?.value) items.push({ label: 'Líder parlamentar', value: p.leader.value, src: p.leader.src, verifyUrl: GROUPS_URL });
+    const s = this.sexBy().get(p.code);
+    if (s) items.push({ label: 'Deputados por sexo', value: `${s.f} F · ${s.m} M`, src: this.sexSrc() });
     const act = this.activity(), a = act?.byParty[p.code];
     if (act && a) {
       items.push({ label: 'Iniciativas', value: String(this.total(a)), src: act.src.proposals });

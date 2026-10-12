@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · resumo da semana: 10 variantes</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --ls:#C9D1CC; --g:#046A38; --gs:#EEF5F0; --band:#F5F7F5;
+  --f:#2E8540; --c:#C0392B; --hatch:repeating-linear-gradient(135deg, #8E9891 0 2px, #fff 2px 4px);
+  --sans:'Schibsted Grotesk', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ECEFEC; color: var(--ink); font-family: var(--sans); }
+.page { max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; }
+.page > h1 { margin: 0 0 6px; font-size: 30px; }
+.page > p { margin: 0 0 16px; color: var(--muted); max-width: 900px; }
+.data { display: flex; gap: 8px; align-items: center; margin-bottom: 24px; font-size: 14px; color: var(--muted); }
+.data button { font: 600 13px var(--sans); padding: 6px 12px; border: 1px solid var(--ls); border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+.data button.on { background: var(--gs); border-color: var(--g); color: var(--g); }
+.block { background: #fff; border-radius: 12px; padding: 22px 26px 28px; margin-bottom: 24px; }
+.block > h2 { margin: 0 0 4px; font-size: 20px; }
+.block > p.why { margin: 0 0 16px; color: var(--muted); font-size: 14px; max-width: 900px; }
+.frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.frame h3 { margin: 0 0 6px; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.phone { width: 360px; padding: 18px 16px; border: 1px solid var(--ls); border-radius: 26px; }
+.desk { width: 860px; max-width: 100%; padding: 20px 24px; border: 1px solid var(--ls); border-radius: 10px; }
+.ctx { display: grid; gap: 12px; }
+
+/* The real /iniciativas section around the summary (copied from styles.css; phone rules scoped to .phone). */
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ls); }
+.section-head h2 { margin: 0; font-size: 28px; font-weight: 600; }
+.phone .section-head h2 { font-size: 22px; }
+.src { margin-left: auto; font: 600 13px var(--sans); color: var(--g); background: none; border: 0; padding: 2px 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ls); text-underline-offset: 3px; white-space: nowrap; }
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
+.views { flex: 1 1 auto; }
+.theme { flex: 0 1 300px; min-width: 0; }
+.phone .views, .phone .theme { flex: 1 1 100%; }
+.view-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.view-tabs button { min-height: 40px; padding: 8px 14px; margin-bottom: -1px; font: 600 14px var(--sans); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+.phone .view-tabs button { padding: 8px 9px; font-size: 13.5px; }
+.view-tabs button:hover { color: var(--g); }
+.view-tabs button.on { color: var(--g); border-bottom-color: var(--g); }
+select { width: 100%; min-height: 44px; padding: 8px 36px 8px 12px; font: 14px var(--sans); color: var(--ink); background: #fff no-repeat right 12px center / 12px 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23046A38' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  border: 1px solid var(--ls); border-radius: 6px; -webkit-appearance: none; appearance: none; }
+.wk-chart { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; height: 190px; padding-top: 4px; }
+.wk-col { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100%; min-width: 0; justify-items: center; gap: 4px; }
+.wk-n { align-self: end; margin-bottom: 14px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wk-stack { grid-row: 2; align-self: end; width: 100%; max-width: 44px; display: flex; flex-direction: column-reverse; }
+.wk-seg { display: block; min-height: 3px; }
+.wk-seg + .wk-seg { border-bottom: 3px solid #fff; background-clip: padding-box; }
+.wk-seg:last-child { border-radius: 4px 4px 0 0; }
+.wk-seg.approved { background: var(--f); } .wk-seg.rejected { background: var(--c); }
+.wk-seg.wait { background: repeating-linear-gradient(135deg, #8E9891 0 3px, #fff 3px 6px); }
+.wk-col.now .wk-n { color: var(--ink); }
+.wk-day { font-size: 12px; color: var(--muted); white-space: nowrap; padding: 2px 0; }
+.wk-col.now .wk-day { color: var(--ink); font-weight: 600; }
+.phone .wk-chart { gap: 3px; height: 160px; }
+.phone .wk-seg + .wk-seg { border-bottom-width: 2px; }
+.phone .wk-n { font-size: 10.5px; }
+.phone .wk-day { font-size: 11px; }
+.phone .wk-col:nth-last-child(even) .wk-day { visibility: hidden; }
+.wk-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); }
+.wk-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.hint { margin: 0; font-size: 13px; color: var(--muted); }
+/* Today's summary line, as shipped (for comparison). */
+.v0 { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 14px; color: var(--muted); }
+.v0 b { font-size: 22px; font-weight: 600; color: var(--ink); margin-right: 4px; }
+.v0 .x { color: var(--g); text-decoration: underline; text-underline-offset: 3px; }
+.v0 .x b { color: var(--g); }
+
+/* Shared bits */
+.sq { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
+.sq.ok { background: var(--f); } .sq.no { background: var(--c); } .sq.wt { background: var(--hatch); outline: 1px solid var(--ls); }
+.zero { color: var(--muted) !important; font-weight: 500 !important; }
+.lbl { font-size: 14px; color: var(--muted); }
+button.x { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+
+/* 1 · Strip with rules */
+.v1 .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.v1 .cell { padding: 10px 8px 10px 12px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid var(--line); }
+.v1 .cell:first-child { border-left: 0; padding-left: 0; }
+.v1 .n { font-size: 24px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.v1 button .n { color: var(--g); }
+.v1 .t { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.v1 button.cell:hover .t { color: var(--g); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 2 · Tiles: info on tint, clickable on white + border */
+.v2 .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.v2 .tile { padding: 10px 12px; border-radius: 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.v2 .info { background: var(--band); }
+.v2 button.tile { background: #fff; border: 1px solid var(--ls); }
+.v2 button.tile:hover { border-color: var(--g); box-shadow: 0 0 0 1px var(--g); }
+.v2 .n { font-size: 22px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.v2 button .n { color: var(--g); }
+.v2 .t { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.phone .v2 .row { grid-template-columns: 1fr 1fr; }
+
+/* 3 · One sentence */
+.v3 p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.v3 .big { font-size: 26px; font-weight: 600; color: var(--ink); }
+.v3 a { color: var(--g); font-weight: 600; text-underline-offset: 3px; text-decoration-color: var(--ls); }
+.v3 a:hover { text-decoration-color: var(--g); }
+
+/* 4 · Total + proportion bar */
+.v4 .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.v4 .big { font-size: 30px; font-weight: 600; line-height: 1; }
+.v4 .big small { font-size: 15px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+.v4 .bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; gap: 2px; margin: 10px 0 8px; background: var(--band); }
+.v4 .bar span:nth-child(1) { background: var(--f); } .v4 .bar span:nth-child(2) { background: var(--c); } .v4 .bar span:nth-child(3) { background: var(--hatch); }
+.v4 .keys { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13.5px; }
+.v4 .keys button { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.v4 .keys b { color: var(--g); font-variant-numeric: tabular-nums; }
+.v4 .keys button:hover span.t { color: var(--g); text-decoration: underline; text-underline-offset: 3px; }
+
+/* 5 · Counts live in the legend */
+.v5 .head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.v5 .head b { font-size: 24px; font-weight: 600; }
+.v5 .leg { display: flex; flex-wrap: wrap; gap: 6px; }
+.v5 .leg button { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border: 1px solid var(--ls); border-radius: 6px; background: #fff; font-size: 13px; color: var(--ink); }
+.v5 .leg button:hover { border-color: var(--g); box-shadow: 0 0 0 1px var(--g); }
+.v5 .leg b { color: var(--g); font-variant-numeric: tabular-nums; }
+
+/* 6 · Rows (phone) / columns (PC) */
+.v6 .lbl { margin-bottom: 6px; }
+.v6 .rows { border-top: 1px solid var(--line); }
+.v6 .r { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.v6 .r .n { margin-left: auto; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.v6 button.r .n { color: var(--g); }
+.v6 button.r:hover { background: var(--gs); }
+.v6 .r.tot { font-weight: 600; }
+.desk .v6 .rows { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 20px; }
+.desk .v6 .r { border-bottom: 0; }
+
+/* 7 · Segmented control */
+.v7 .top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.v7 .top b { font-size: 22px; font-weight: 600; margin-right: 4px; }
+.v7 .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--ls); border-radius: 8px; overflow: hidden; }
+.v7 .seg button { padding: 9px 10px; border-left: 1px solid var(--ls); display: flex; flex-direction: column; align-items: flex-start; gap: 2px; background: #fff; }
+.v7 .seg button:first-child { border-left: 0; }
+.v7 .seg button:hover { background: var(--gs); }
+.v7 .seg .n { font-size: 20px; font-weight: 600; color: var(--g); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.v7 .seg .t { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+
+/* 8 · Eyebrow date + numbers */
+.v8 .eye { font: 600 11.5px var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.v8 .row { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; }
+.v8 .it { display: flex; align-items: baseline; gap: 6px; font-size: 14px; color: var(--muted); }
+.v8 .it b { font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+.v8 button.it b { color: var(--g); }
+.v8 button.it:hover span { color: var(--g); text-decoration: underline; text-underline-offset: 3px; }
+.v8 .sep { width: 1px; align-self: stretch; background: var(--line); }
+
+/* 9 · Zero-aware text */
+.v9 p { margin: 0; }
+.v9 .lead { font-size: 15px; color: var(--muted); }
+.v9 .main { font-size: 20px; font-weight: 600; margin-top: 2px; }
+.v9 .main a { color: var(--g); text-underline-offset: 4px; text-decoration-color: var(--ls); }
+.v9 .main a:hover { text-decoration-color: var(--g); }
+.v9 .sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+/* 10 · Tinted panel + clickable rows */
+.v10 .panel { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.v10 .ph { background: var(--band); padding: 10px 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.v10 .ph b { font-size: 22px; font-weight: 600; margin-right: 4px; }
+.v10 .ph .when { font-size: 13px; color: var(--muted); }
+.v10 .rows { display: grid; }
+.v10 .rows button { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 14.5px; }
+.v10 .rows button:hover { background: var(--gs); }
+.v10 .rows .n { margin-left: auto; font-weight: 600; color: var(--g); font-variant-numeric: tabular-nums; }
+.desk .v10 .rows { grid-template-columns: repeat(3, 1fr); }
+.desk .v10 .rows button { border-left: 1px solid var(--line); }
+.desk .v10 .rows button:first-child { border-left: 0; }
+.desk .v10 .rows .n { margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Resumo da semana: 10 variantes</h1>
+  <p>/iniciativas, a secção "O que acontece às leis propostas" inteira, só com a linha de resumo a mudar. Cada variante em telemóvel (360px) e PC. Os separadores "Por semana / Por mês" funcionam (o resumo do mês é o de todas as leis). Troca os dados da última semana para ver como cada uma lida com zeros.</p>
+  <div class="data">Última semana:
+    <button data-set="0" class="on">5 · 0 · 0 · 5 (hoje)</button>
+    <button data-set="1">23 · 9 · 6 · 8</button>
+    <button data-set="2">1 · 1 · 0 · 0</button>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+const SETS = [
+  { total: 5, ok: 0, no: 0, none: 5 },
+  { total: 23, ok: 9, no: 6, none: 8 },
+  { total: 1, ok: 1, no: 0, none: 0 }
+];
+// Labels change with the tab (set in render()).
+let LONG, FROM, AGO, META, EYE, mode = 'week';
+const LABELS = {
+  week: { LONG: 'Leis entradas de 2 de outubro a 8 de outubro · há 4 dias', FROM: 'de 2 a 8 de outubro', AGO: 'há 4 dias', META: '2 a 8 de outubro · há 4 dias', EYE: '2–8 out · há 4 dias' },
+  month: { LONG: 'Leis entradas desde novembro de 2025', FROM: 'desde novembro de 2025', AGO: '', META: 'desde novembro de 2025', EYE: 'Desde nov 2025' }
+};
+// Older columns [aprovadas, rejeitadas, sem votação]; the newest week is the chosen data set.
+const WEEK_COLS = [[3,2,0],[5,1,1],[2,3,0],[6,2,2],[4,4,1],[1,2,3],[7,1,2],[3,0,4],[2,2,5],[1,1,6],[0,1,6]];
+const WEEK_DAYS = ['23 jul','30 jul','6 ago','13 ago','20 ago','27 ago','3 set','10 set','17 set','24 set','1 out','8 out'];
+const MONTH_COLS = [[14,9,1],[18,12,2],[22,15,3],[25,11,4],[19,16,6],[21,13,8],[16,10,9],[12,8,11],[9,6,14],[6,4,17],[3,2,19],[0,0,9]];
+const MONTH_DAYS = ['nov 25','dez 25','jan 26','fev 26','mar 26','abr 26','mai 26','jun 26','jul 26','ago 26','set 26','out 26'];
+const pl = (n, one, many) => n === 1 ? one : many;
+const z = n => n === 0 ? ' zero' : '';
+const parts = d => [
+  { k: 'ok', n: d.ok, t: pl(d.ok, 'aprovada', 'aprovadas'), T: 'Aprovadas' },
+  { k: 'no', n: d.no, t: pl(d.no, 'rejeitada', 'rejeitadas'), T: 'Rejeitadas' },
+  { k: 'wt', n: d.none, t: 'sem votação', T: 'Sem votação' }
+];
+const leis = d => pl(d.total, 'lei', 'leis');
+
+const V = [
+  { name: '1 · Faixa com réguas', why: 'Data numa linha só; por baixo, quatro colunas iguais (número em cima, palavra em baixo) separadas por réguas finas. Nunca quebra para uma segunda linha.',
+    r: d => `<div class="v1"><div class="lbl" style="margin-bottom:8px">${LONG}</div><div class="row">
+      <div class="cell"><span class="n">${d.total}</span><span class="t">${leis(d)}</span></div>
+      ${parts(d).map(p => `<button class="x cell"><span class="n${z(p.n)}">${p.n}</span><span class="t">${p.t}</span></button>`).join('')}
+    </div></div>` },
+  { name: '2 · Mosaicos', why: 'A regra do site: o total é informação (fundo cinza, sem borda); os resultados são clicáveis (branco, borda, verde). 2×2 no telemóvel, 4 em linha no PC. Quadradinho = cor do gráfico.',
+    r: d => `<div class="v2"><div class="lbl" style="margin-bottom:8px">${LONG}</div><div class="row">
+      <div class="tile info"><span class="n">${d.total}</span><span class="t">${leis(d)} no total</span></div>
+      ${parts(d).map(p => `<button class="x tile"><span class="n${z(p.n)}">${p.n}</span><span class="t"><i class="sq ${p.k}"></i>${p.t}</span></button>`).join('')}
+    </div></div>` },
+  { name: '3 · Uma frase', why: 'Lê-se como texto: o total em destaque, os resultados como links dentro da frase. O mais leve; em telemóvel quebra como um parágrafo normal.',
+    r: d => `<div class="v3"><p><span class="big">${d.total}</span> ${leis(d)} entraram ${FROM}${AGO ? " (" + AGO + ")" : ""}. Até hoje: ${parts(d).map(p => `<a href="#">${p.n} ${p.t}</a>`).join(', ').replace(/, ([^,]*)$/, ' e $1')}.</p></div>` },
+  { name: '4 · Total + barra de proporção', why: 'O total grande, uma barra fina com a mesma divisão das cores do gráfico, e as três contagens por baixo como chave clicável.',
+    r: d => `<div class="v4"><div class="top"><span class="big">${d.total}<small>${leis(d)}</small></span><span class="lbl">${META}</span></div>
+      <div class="bar">${parts(d).map(p => `<span style="flex-grow:${p.n}"></span>`).join('')}</div>
+      <div class="keys">${parts(d).map(p => `<button class="x"><i class="sq ${p.k}"></i><b class="${z(p.n).trim()}">${p.n}</b><span class="t">${p.t}</span></button>`).join('')}</div></div>` },
+  { ownLegend: true, name: '5 · Contagens na legenda', why: 'Junta o resumo com a legenda do gráfico (que deixa de existir em baixo): cada botão tem a cor, o número e a palavra. Menos uma linha no ecrã.',
+    r: d => `<div class="v5" style="display:grid;gap:8px"><div class="head"><b>${d.total}</b><span class="lbl">${leis(d)} · ${META}</span></div>
+      <div class="leg">${parts(d).map(p => `<button class="x"><i class="sq ${p.k}"></i><b class="${z(p.n).trim()}">${p.n}</b>${p.t}</button>`).join('')}</div></div>` },
+  { name: '6 · Linhas (telemóvel) / colunas (PC)', why: 'No telemóvel, uma lista com números alinhados à direita, alvos de toque largos. No PC as mesmas linhas viram quatro colunas.',
+    r: d => `<div class="v6"><div class="lbl">${LONG}</div><div class="rows">
+      <div class="r tot">Leis entradas<span class="n">${d.total}</span></div>
+      ${parts(d).map(p => `<button class="x r"><i class="sq ${p.k}"></i>${p.T}<span class="n${z(p.n)}">${p.n}</span></button>`).join('')}
+    </div></div>` },
+  { name: '7 · Controlo segmentado', why: 'Total e data numa linha; os três resultados numa caixa dividida em três, como um seletor. Fica claro que se escolhe um deles.',
+    r: d => `<div class="v7" style="display:grid;gap:8px"><div class="top"><span><b>${d.total}</b>${leis(d)}</span><span class="lbl">${META}</span></div>
+      <div class="seg">${parts(d).map(p => `<button class="x"><span class="n${z(p.n)}">${p.n}</span><span class="t"><i class="sq ${p.k}"></i>${p.t}</span></button>`).join('')}</div></div>` },
+  { name: '8 · Data em sobretítulo', why: 'A data encolhe para um sobretítulo curto em maiúsculas ("2–8 OUT · HÁ 4 DIAS"); os quatro números ficam sozinhos numa linha, separados por uma régua depois do total.',
+    r: d => `<div class="v8"><div class="eye">${EYE}</div><div class="row">
+      <span class="it"><b>${d.total}</b><span>${leis(d)}</span></span><i class="sep"></i>
+      ${parts(d).map(p => `<button class="x it"><b class="${z(p.n).trim()}">${p.n}</b><span>${p.t}</span></button>`).join('')}
+    </div></div>` },
+  { name: '9 · Texto que sabe dos zeros', why: 'Não mostra "0 aprovadas, 0 rejeitadas": diz o que é verdade ("todas ainda sem votação"). Só mostra os resultados que existem; o resto é um link discreto.',
+    r: d => {
+      const ps = parts(d).filter(p => p.n);
+      const main = ps.length === 1
+        ? `${d.total} ${leis(d)}, <a href="#">${d.total === 1 ? '' : 'todas '}${ps[0].k === 'wt' ? 'ainda sem votação' : ps[0].t}</a>`
+        : `${d.total} ${leis(d)}: ${ps.map(p => `<a href="#">${p.n} ${p.t}</a>`).join(', ')}`;
+      return `<div class="v9"><p class="lead">Entraram ${FROM}${AGO ? " · " + AGO : ""}</p><p class="main">${main}</p>
+        <p class="sub">Resultado da primeira votação até hoje.</p></div>`;
+    } },
+  { name: '10 · Painel com cabeçalho', why: 'Um bloco único: cabeçalho cinza (informação: total + data), três linhas clicáveis por baixo. No PC as linhas ficam lado a lado.',
+    r: d => `<div class="v10"><div class="panel"><div class="ph"><span><b>${d.total}</b>${leis(d)} entradas</span><span class="when">${META}</span></div>
+      <div class="rows">${parts(d).map(p => `<button class="x"><i class="sq ${p.k}"></i>${p.T}<span class="n${z(p.n)}">${p.n}</span></button>`).join('')}</div></div></div>` }
+];
+
+// Today's line, as shipped: the comparison at the top.
+V.unshift({ name: 'Hoje', why: 'O que está no site agora: a data e os quatro números numa linha que quebra onde calha, com sublinhados.',
+  r: d => `<p class="v0"><span>${LONG}</span><span><b>${d.total}</b> leis</span>${parts(d).map(p => `<button class="x"><b>${p.n}</b> ${p.t}</button>`).join('')}</p>` });
+
+// The chart columns for the current tab; the summary data follows them (week: the newest; month: all of them).
+const cols = d => mode === 'week'
+  ? [...WEEK_COLS, [d.ok, d.no, d.none]].map((c, i) => ({ c, day: WEEK_DAYS[i] }))
+  : MONTH_COLS.map((c, i) => ({ c, day: MONTH_DAYS[i] }));
+const sumOf = d => {
+  if (mode === 'week') return d;
+  const [ok, no, none] = [0, 1, 2].map(k => MONTH_COLS.reduce((s, c) => s + c[k], 0));
+  return { total: ok + no + none, ok, no, none };
+};
+const chart = d => {
+  const cs = cols(d), max = Math.max(1, ...cs.map(x => x.c[0] + x.c[1] + x.c[2]));
+  return `<div class="wk-chart">${cs.map((x, i) => {
+    const t = x.c[0] + x.c[1] + x.c[2];
+    return `<div class="wk-col${i === cs.length - 1 ? ' now' : ''}"><span class="wk-n">${t || ''}</span>
+      <div class="wk-stack" style="height:${100 * t / max}%">${x.c.map((n, k) => n ? `<i class="wk-seg ${['approved', 'rejected', 'wait'][k]}" style="flex-grow:${n}"></i>` : '').join('')}</div>
+      <span class="wk-day">${x.day}</span></div>`;
+  }).join('')}</div>`;
+};
+const section = (v, d) => `
+  <div class="section-head"><h2>O que acontece às leis propostas</h2><button class="src">Fonte</button></div>
+  <div class="controls">
+    <div class="views"><div class="view-tabs"><button data-mode="week" class="${mode === 'week' ? 'on' : ''}">Por semana</button><button data-mode="month" class="${mode === 'month' ? 'on' : ''}">Por mês</button></div></div>
+    <label class="theme"><select><option>Todos os temas</option><option>Saúde</option><option>Educação e Ciência</option><option>Orçamento e Finanças</option></select></label>
+  </div>
+  ${v.r(sumOf(d))}
+  ${chart(d)}
+  ${v.ownLegend ? '' : `<ul class="wk-legend"><li><i class="sq ok"></i>Aprovadas</li><li><i class="sq no"></i>Rejeitadas</li><li><i class="sq wt"></i>Sem votação</li></ul>`}
+  <p class="hint">Cada barra mostra as leis que entraram ${mode === 'week' ? 'nessa semana' : 'nesse mês'}, e o resultado da primeira votação até hoje. Clica numa barra para ver essas leis na lista abaixo.</p>`;
+
+let set = 0;
+function render() {
+  ({ LONG, FROM, AGO, META, EYE } = LABELS[mode]);
+  const d = SETS[set];
+  document.getElementById('out').innerHTML = V.map(v => `
+    <section class="block"><h2>${v.name}</h2><p class="why">${v.why}</p>
+      <div class="frames">
+        <div class="frame"><h3>Telemóvel</h3><div class="phone"><div class="ctx">${section(v, d)}</div></div></div>
+        <div class="frame"><h3>PC</h3><div class="desk"><div class="ctx">${section(v, d)}</div></div></div>
+      </div>
+    </section>`).join('');
+}
+document.querySelectorAll('.data button').forEach(b => b.onclick = () => {
+  set = +b.dataset.set;
+  document.querySelectorAll('.data button').forEach(x => x.classList.toggle('on', x === b));
+  render();
+});
+document.getElementById('out').addEventListener('click', e => {
+  const t = e.target.closest('[data-mode]');
+  if (t) { mode = t.dataset.mode; render(); }
+});
+render();
+</script>
+</body>
+</html>

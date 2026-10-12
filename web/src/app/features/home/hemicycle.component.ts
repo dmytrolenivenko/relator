@@ -3,9 +3,10 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { PartiesFile, Party, SourceRef } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
-import { BIO_URL, GROUPS_URL, REGISTER_URL } from '../../core/provenance/party-receipts';
+import { BIO_URL, GROUPS_URL } from '../../core/provenance/party-receipts';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { InfoComponent } from '../../core/info.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { ptDate } from '../votes/vote-receipts';
 
@@ -23,7 +24,7 @@ const PICK_DISTANCE = 30;
 @Component({
   selector: 'vp-hemicycle',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent],
+  imports: [RouterLink, SourceChipComponent, InfoComponent],
   templateUrl: './hemicycle.component.html',
   styleUrl: './hemicycle.component.css'
 })
@@ -46,7 +47,6 @@ export class HemicycleComponent {
 
   readonly data = computed(() => this.file());
   readonly inParliament = computed(() => this.file()?.parties.filter(p => p.inParliament) ?? []);
-  readonly outside = computed(() => this.file()?.parties.filter(p => !p.inParliament) ?? []);
 
   private readonly sources = computed(() => this.file()?.sources);
 
@@ -54,32 +54,6 @@ export class HemicycleComponent {
     source: sourceKey(this.sources(), 'ar-base'), field: 'Deputados[]',
     rule: 'Soma dos deputados com situação atual "Efetivo…" (DepSituacao em vigor na data de geração) de todos os partidos.'
   }));
-
-  /** "Mais 14" = registered − in parliament. Both halves have their own source. */
-  readonly othersItems = computed<ReceiptItem[]>(() => {
-    const total = this.file()?.parties.length ?? 0;
-    const inside = this.inParliament().length;
-    return [
-      {
-        label: 'Partidos registados', value: String(total), verifyUrl: REGISTER_URL,
-        src: {
-          source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados',
-          rule: 'Número de partidos na lista de partidos registados do Tribunal Constitucional (linhas com nome, sigla, símbolo e data).'
-        }
-      },
-      {
-        label: 'Na lista do Parlamento', value: String(inside), verifyUrl: GROUPS_URL,
-        src: {
-          source: sourceKey(this.sources(), 'ar-base'), field: 'GruposParlamentares[]',
-          rule: 'Número de siglas na lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual.'
-        }
-      },
-      {
-        label: 'Registados fora da lista do Parlamento', value: String(total - inside), verifyUrl: REGISTER_URL,
-        src: { source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados', rule: `${total} registados − ${inside} na lista do Parlamento = ${total - inside}.` }
-      }
-    ];
-  });
 
   /** Parties with counted seats: a party with 0 gets no dots. */
   private readonly withSeats = computed(() => this.inParliament().filter(p => p.seats.value > 0));

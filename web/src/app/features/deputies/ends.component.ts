@@ -62,16 +62,21 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
         }
         <!-- A deputy's page has no summary line: their value and place are in the card over their column, the average is a line. -->
         @if (!focus()) {
-        <p class="sum">
-          @if (!shared.includes(metric())) { <span><b>{{ v.total }}</b> {{ lower(label()) }} no total</span> }
+        <!-- The site's chart summary (.wk-sum, styles.css): the total as text, then a tile per list it opens. -->
+        <div class="wk-sum">
+          @if (!shared.includes(metric())) { <p class="wk-when"><b>{{ v.total }}</b> {{ lower(label()) }} no total</p> }
           <!-- Most active first, then those with none. -->
-          @if (v.top.length) {
-            <button type="button" class="link" (click)="emit(v.topIds, 'os ' + v.top.length + ' com mais ' + word().unit)">Os <b>{{ v.top.length }}</b> com mais {{ word().unit }}</button>
+          @if (v.top.length || v.zero) {
+            <div class="wk-tiles">
+              @if (v.top.length) {
+                <button type="button" class="wk-tile" (click)="emit(v.topIds, 'os ' + v.top.length + ' com mais ' + word().unit)"><b>{{ v.top.length }}</b><span>com mais {{ word().unit }}</span></button>
+              }
+              @if (v.zero) {
+                <button type="button" class="wk-tile" (click)="emit(v.zeroIds, 'os ' + v.zero + ' deputados com 0 ' + word().unit)"><b>{{ v.zero }}</b><span>deputados com 0 {{ word().unit }}</span></button>
+              }
+            </div>
           }
-          @if (v.zero) {
-            <button type="button" class="link" (click)="emit(v.zeroIds, 'os ' + v.zero + ' deputados com 0 ' + word().unit)"><b>{{ v.zero }}</b> deputados com 0 {{ word().unit }}</button>
-          }
-        </p>
+        </div>
         }
 
         <!-- Phones: the chart is wider than the screen and scrolls sideways, so each column can be tapped. -->
@@ -136,15 +141,11 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
     .tab { padding: 8px 14px; font: 600 14px var(--sans); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
     .tab:hover { color: var(--green); }
     .tab.on { color: var(--green); border-bottom-color: var(--green); }
-    .sum { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 14px; color: var(--muted); }
-    .sum b { font-size: 22px; font-weight: 600; color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
     /* The average: a dashed line; its value is the first item of the legend (always on screen, even scrolled). */
     .mean { position: absolute; left: 0; right: 0; z-index: 3; height: 1px; opacity: .45; pointer-events: none; }
     .mean, .legend .mean-key i { background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 9px); }
     .legend .mean-key { color: var(--ink); }
     .legend .mean-key i { width: 24px; height: 1px; border-radius: 0; opacity: .6; }
-    .link { font: inherit; color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-    .link b { color: var(--green); }
     /* One bar per deputy, most active first. */
     /* No flex gap: with fractional bar widths, a 1px gap rounds to 0 or 1px at random. A 1px border is always snapped to a whole pixel. */
     /* The whole strip above a column picks it (track()), so the whole chart shows the hand. */

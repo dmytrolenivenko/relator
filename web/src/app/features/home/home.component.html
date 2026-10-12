@@ -1,8 +1,8 @@
 @if (parties(); as d) {
   <section class="hero">
     <div class="intro">
-      <h1>Como votam os partidos, <span class="accent">com a fonte de cada número.</span></h1>
-      <p class="lede">Dados oficiais da Assembleia da República (legislatura {{ d.legislature }}) e do Tribunal Constitucional, lidos diretamente dos ficheiros públicos. Cada número abre o ficheiro e o campo de onde veio.</p>
+      <h1>Cada voto. Cada partido. Cada deputado. <span class="accent">Tudo verificável.</span></h1>
+      <!-- No intro line: where the data comes from and how to check it is in the (i) next to "Verificado na fonte", on every page. -->
       <div class="actions">
         <a class="btn play" routerLink="/vota-tu" [queryParams]="{ comecar: 1 }"><span class="tag">Vota tu</span>Descobre quem vota como tu</a>
         <a class="btn" routerLink="/votacoes" [queryParams]="{ tipo: 'todas' }">Ver votações</a>

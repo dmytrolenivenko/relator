@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { FlagsNoticeComponent } from './core/flags-notice.component';
+import { InfoComponent } from './core/info.component';
 import { LoadErrorService } from './core/load-error.service';
 import { PartiesService } from './core/parties.service';
 import { BackService } from './core/back.service';
@@ -37,7 +38,7 @@ const SOURCES = [
 @Component({
   selector: 'vp-root',
   standalone: true,
-  imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent],
+  imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent, InfoComponent],
   template: `
     <!-- Sticky: flag line, brand, menu and search stay on top; after a short scroll it shrinks to one slim row ("R" + mini flag). -->
     <a class="skip" href="#conteudo" (click)="$event.preventDefault(); main.focus()">Saltar para o conteúdo</a>
@@ -72,17 +73,27 @@ const SOURCES = [
       <!-- One quiet line on every page: when its files were checked, and the note on the data when there is one. -->
       <div class="page-top">
         @if (checked.at(); as t) {
-          <a class="checked" routerLink="/sobre" fragment="fontes" title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</a>
+          <span class="checked-row">
+            <a class="checked" routerLink="/sobre" fragment="fontes" title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</a>
+            <!-- How to check anything yourself: on every page, for whoever doubts a number (the landing text stays short). -->
+            <vp-info label="Como verificar">Todos os números vêm dos ficheiros públicos da Assembleia da República e do Tribunal Constitucional,
+              lidos diretamente. Cada «Fonte» abre o ficheiro, o campo e a regra de onde o número veio.</vp-info>
+          </span>
         }
         <vp-flags-notice />
       </div>
       <!-- The trail back: where it started, "…", one step back, this page ("Deputados › … › Ana › Rui"). It comes from the address (BackService). -->
       @if (back.crumbs(); as c) {
         <nav class="page-back" aria-label="Caminho">
-          <a [href]="c.root.url" (click)="goBack($event, c.root.url)">{{ c.root.label }}</a><span class="sep" aria-hidden="true">›</span>
-          @if (c.cut) { <span class="sep">…</span><span class="sep" aria-hidden="true">›</span> }
-          @if (c.prev; as p) { <a [href]="p.url" (click)="goBack($event, p.url)">{{ p.label }}</a><span class="sep" aria-hidden="true">›</span> }
-          <span aria-current="page">{{ back.current() }}</span>
+          <!-- PC: the whole trail. Phones: only the step back ("‹ Partidos"); the page's own title sits right below. -->
+          <span class="trail">
+            <a [href]="c.root.url" (click)="goBack($event, c.root.url)">{{ c.root.label }}</a><span class="sep" aria-hidden="true">›</span>
+            @if (c.cut) { <span class="sep">…</span><span class="sep" aria-hidden="true">›</span> }
+            @if (c.prev; as p) { <a [href]="p.url" (click)="goBack($event, p.url)">{{ p.label }}</a><span class="sep" aria-hidden="true">›</span> }
+            <span aria-current="page">{{ back.current() }}</span>
+          </span>
+          @let step = c.prev ?? c.root;
+          <a class="step-back" [href]="step.url" (click)="goBack($event, step.url)"><span aria-hidden="true">‹</span> {{ step.label }}</a>
         </nav>
       }
       <router-outlet />
@@ -216,15 +227,28 @@ const SOURCES = [
     }
     main { padding-block: 24px 72px; }
     .page-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-bottom: 10px; font-size: 12px; }
+    .checked-row { display: inline-flex; align-items: center; gap: 4px; }
     .checked { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
     .checked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
     .checked:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    .page-back { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 14px; font-size: 14px; }
-    @media (max-width: 560px) { .page-top { margin-bottom: 6px; } .page-back { margin-bottom: 8px; } }
-    .page-back a { color: var(--green); font-weight: 600; text-decoration: none; }
-    .page-back a:hover { text-decoration: underline; }
+    .page-back { margin-bottom: 14px; font-size: 15px; }
+    .page-back .trail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+    .page-back a { position: relative; color: var(--green); font-weight: 600; text-decoration: none; }
+    .page-back a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* A 32px tall target around each link without moving anything (WCAG 2.2: at least 24px). */
+    .page-back a::before { content: ''; position: absolute; inset: -8px -4px; }
     .page-back .sep { color: var(--muted); }
     .page-back [aria-current] { color: var(--muted); }
+    .page-back .step-back { display: none; }
+    @media (max-width: 560px) {
+      .page-top { margin-bottom: 6px; }
+      .page-back { margin-bottom: 4px; }
+      .page-back .trail { display: none; }
+      /* One back link on phones, 44px tall to tap. */
+      .page-back .step-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -2px; padding-right: 12px; }
+      .page-back .step-back::before { display: none; }
+      .page-back .step-back span { font-size: 20px; line-height: 1; }
+    }
     .load-error { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--red); border-left-width: 4px; border-radius: 8px; background: var(--surface); font-size: 14px; }
     footer { background: var(--band); border-top: 1px solid var(--line); }
     .foot { padding-block: 32px 44px; font-size: 13px; color: var(--muted); }

@@ -44,6 +44,19 @@ section:focus { outline: none; }
 .facts .strip-n a { color: var(--green); text-decoration: none; }
 .facts .strip-n a:hover { text-decoration: underline; }
 .facts .go a { font-size: var(--fs-small); }
+/* Compact: smaller numbers and less air than the site's other strips (four facts, not the page's subject). */
+.facts > div { padding-top: 8px; padding-bottom: 8px; }
+/* "Deputados · Ver a lista ›" on one line, under the number. */
+.facts > div:has(> .go) { grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
+.facts > div:has(> .go) > .strip-n { grid-column: 1 / -1; }
+.facts > div > dd.go { margin-top: 0; }
+.facts .strip-n { font-size: 24px; }
+.facts .strip-n.text { font-size: 17px; padding-top: 4px; }
+.facts .strip-l { font-size: 12.5px; line-height: 1.35; }
+@media (max-width: 560px) {
+  .facts .strip-n { font-size: 21px; }
+  .facts .strip-n.text { font-size: 16px; }
+}
 
 /* Thin bar under a block's big number; each row/count carries a matching swatch, counts always written. */
 .vbar { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; }

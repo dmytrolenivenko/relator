@@ -176,7 +176,16 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     .intro h1 { margin: 0; }
     .lede { margin: 0; font-size: 17px; color: var(--muted); max-width: 64ch; }
     .lede strong { color: var(--ink); }
-    .counts { max-width: 560px; }
+    /* The two key numbers, smaller than other strips; on a phone one per line, the number beside its label. */
+    .counts { max-width: 480px; }
+    .counts > li { padding-top: 8px; padding-bottom: 8px; }
+    .counts .strip-n { font-size: 24px; }
+    @media (max-width: 560px) {
+      .counts { grid-template-columns: 1fr; }
+      .counts > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 0; border-left: 0; }
+      .counts > li + li { border-top: 1px solid var(--line); }
+      .counts .strip-n { font-size: 22px; }
+    }
     .note { margin: 0; font-size: 13px; color: var(--muted); }
     /* The filter bar stays under the site header while the list scrolls. */
     .anchor { display: block; scroll-margin-top: calc(var(--header-h, 0px) + 8px); }

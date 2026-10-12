@@ -224,6 +224,8 @@ export class VotesComponent {
    */
   constructor() {
     const route = inject(ActivatedRoute);
+    // A link ending in #lista (the bars on /partidos): once the list is in, go to it, as a click on the bars here does.
+    this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(() => { if (route.snapshot.fragment === 'lista') this.toList(); });
     this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(f => {
       const p = route.snapshot.queryParamMap, get = (k: string) => p.get(k);
       // A real date only (2026-13-45 is ignored).
@@ -285,6 +287,11 @@ export class VotesComponent {
     this.to.set(p.to);
     if (p.result !== 'all') this.result.set(p.result);
     if (p.theme) this.theme.set(p.theme);
+    this.toList();
+  }
+
+  /** Scroll to the list and focus it (the weekly bars here, or a link from another page ending in #lista). */
+  private toList(): void {
     const go = () => {
       const list = document.getElementById('lista');
       list?.scrollIntoView({ behavior: 'smooth', block: 'start' });
