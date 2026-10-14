@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-10-13T11:22:24.366Z",
+  "generatedAt": "2026-10-14T09:55:41.892Z",
   "publicUrl": "https://arquivo.relator.pt",
   "rule": "Cada data é um dia em que os dados publicados mudaram. Os ficheiros da primeira versão completa desse dia estão em <publicUrl>/history/<data>/<ficheiro> (ex.: parties.json, votes.json, deputados/<id>.json) e a lista de ficheiros com a impressão digital (SHA-256) de cada um em <publicUrl>/history/<data>.json. Guardados num arquivo com uma regra que impede alterar ou apagar ficheiros.",
   "dates": [
     "2026-10-07",
     "2026-10-08",
-    "2026-10-13"
+    "2026-10-13",
+    "2026-10-14"
   ]
 }

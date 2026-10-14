@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-10-13T11:14:53.491Z",
+  "generatedAt": "2026-10-14T09:50:13.897Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
     "deputies": [],
     "src": {
-      "source": "ar-base:62acf88aee2f",
+      "source": "ar-base:6a3181c15479",
       "field": "Deputados[].DepSituacao",
       "rule": "Deputados sem nenhuma situação registada (DepSituacao) em vigor na data de geração (nenhuma em vigor nessa data): o ficheiro não indica a situação atual. Não são contados nos lugares. Mostra-se a última situação registada e a sua data de fim, sem alterações."
     }
@@ -21,35 +21,35 @@
       "copy": "data/raw/a7720eaffc9e-tc-partidos.html",
       "bytes": 61822,
       "sha256": "a7720eaffc9eb628c69f0174196c7438340c39eb1417ccf01abe83d64d9720a3",
-      "fetchedAt": "2026-10-13T11:13:55.393Z"
+      "fetchedAt": "2026-10-14T09:49:34.789Z"
     },
     {
-      "id": "ar-base:62acf88aee2f",
+      "id": "ar-base:6a3181c15479",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=Gobc%2bK4J4btQzdbAkP5SXFXqAi7lXSLB6pvADZNUs7qn6T70mA2Urf7og3%2fjW%2brYUm%2baGsvwXvEolzQ7XwnnoQpLn7TZ56QxT8My9mM5zkq%2bF8F8kDPbp0rahI%2fX6WZtgxKRnnlxwCulfrPvAfO%2fDQFfuprowEzD0r1Ne6cWxCvn06Zyx%2bPgf26AD3A6Qdsge1Y8d6TCr9OmR8%2brA%2bcOK4Rgk5PZI%2fBQPdKhwrCsG3dHdMrMPpF3HPXSPDXM%2bXQrXLKVtjv4uPVDNhCAK1CyFEyDFd4yJ5J0FwNmST3u%2fIwzPcYYbgEB9TZpr1noV3thA2dQZCtgM00gtK%2fjDgtGHj4oknp6Zs7ZsDPiX4dw0RuSR0B2zepCQC82Xu2xor%2bOAVuevKjOcGVYYHcoIhXtTg%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=cekz1Jn1mJSM8zCReKEbq2viJkmCi7aFjgw8ny1J5Q5voa%2bVmxOTyzWGnx0tN4JUqC5hT2oRhXFZ%2bmYlMj3q9t8CgVl%2fgMrkz35o%2fGD3kQbcWbI13el5Bu7npGRtPk2YlG99QYcVpdHpgVyuiYreYb9YwE53yOeMzeag6L4KTAiRS67HYxwtfzUzOzBmYsyP%2fvtqdnkNGdJmCnjvNd7KNgVtbFlfiHWNL%2fuuMfSbkYB8E3aajkPo5Wv%2b1V2uPqjgOYoWEPqG1792Q7j72TP5k2JvRT6OVuhQmSV5oEKCN9ThWNQMCFTPB4hkm2%2btioOgmkwxi7XCwkjSkrpUKS3Fv%2bTohEIpAPEfKXCGdIWbq9AcWuuEsKolp4nuqwLCbgfkc8x9oiJu8Fz4jZH3gCJDvg%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "InformacaoBaseXVII_json.txt",
-      "copy": "data/raw/62acf88aee2f-InformacaoBaseXVII_json.txt",
+      "copy": "data/raw/6a3181c15479-InformacaoBaseXVII_json.txt",
       "bytes": 565693,
-      "sha256": "62acf88aee2fdcec2a706fd8064151c5c7efab3a3769f5eead2dc5345b8be4c3",
-      "fetchedAt": "2026-10-13T11:14:17.483Z"
+      "sha256": "6a3181c15479872c43c9ab61a93151f1d22c5f71fa99beac730e3b61862ccb6f",
+      "fetchedAt": "2026-10-14T09:49:44.525Z"
     },
     {
-      "id": "ar-orgaos:4507e1b781be",
+      "id": "ar-orgaos:461d4d7837b7",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=2v5pQ1qgQemm8DX2YKmNyKEhQxIN3Z2YxNMvlnm9430tZ7a1YpgpcFt0eXequlwjnq%2fWnplcniI8BIqsBcBX5fnXTpv5sJaKUKWEV%2bYgB9U1YWPhv4F%2bqOAdtKqXl4Az%2bU0KWQx7I7n2xiGMYiMO5tYKwJmMvGPe3%2bCdG9JHDFwXrosspRIah5Jdn5CZDEOlKoRWzJbY0Qdn%2bGhCo2Q9OCfBiNepmHpvQmQNNVGVQeg6Upm5U5YY9UUxX0swuCXAVt1U2eNBbnETf0cYokVeeF7VYwvGDC9uZfn3p67fFVjI8M%2bC06Mwkmyl%2ft1prlOaXwppqJccbPgujnbGQj6WQcUAKwOZbMzmT8e8fQZHTCkojsCpLYM0Nz42lUAwX1o6wd4EQRE7KRzhpLkUF07IWhl1mOwuLDNIGbz4PgIxpYfGc3g1FE3bP3B2q7OTC1Tv&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=MgyEGXggzUzZnhJDEbNCIul618frLa%2bvyV0JHMiRSn7RD95NE257ZZ0wqMzlY8qcq%2bmjKOngR%2f%2b3pMENX98hJ5ba2MZOcZATAbFdvICYXlj6UW%2b2x5CPNMFfEBb7Hj6oB1mOfvIh0F2lBQ2CXQdDs%2bZHDS1mzgJXK4NT4%2fDEcuERXKh83SNI0%2fTeK7amkv9oUmvMnLQGkNIJhCyzKFmBmeKnj%2fGvQl6zwDQ57xMhFGXXtEdDAX5bttgqxOLXE%2flV%2f82%2bZ7RigNp5Ccfre7mJpJ2UIgkoXj8wX%2fx4aNAJHogFgPVPqXVeNu5VcXxWoq2%2fU51IlAPP92Jr6JuQdOeV9ZNwe%2bC0H1iMlPirW5TEz4YeXfquQ8NmBWLiSz4bzfnc7FhAZH5EN1j0%2bIzrGENBOkfcSmWvqd8sdFlTPM%2fgHI8%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "OrgaoComposicaoXVII_json.txt",
-      "copy": "data/raw/4507e1b781be-OrgaoComposicaoXVII_json.txt",
-      "bytes": 5059015,
-      "sha256": "4507e1b781be0cdd96db4a9c5babb1038345cf3ad12bf758b4cf4b6c146721dd",
-      "fetchedAt": "2026-10-13T11:14:27.793Z"
+      "copy": "data/raw/461d4d7837b7-OrgaoComposicaoXVII_json.txt",
+      "bytes": 5059808,
+      "sha256": "461d4d7837b7c4ba2dfb919e4de8a532fb9c116722c77b11799397a08edd5824",
+      "fetchedAt": "2026-10-14T09:49:50.389Z"
     }
   ],
   "parties": [
@@ -60,7 +60,7 @@
       "name": {
         "value": "Partido Social Democrata",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -102,7 +102,7 @@
       "seats": {
         "value": 89,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PSD. Suplentes e suspensos não contam."
         }
@@ -110,7 +110,7 @@
       "leader": {
         "value": "Hugo Soares",
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -653,7 +653,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -665,7 +665,7 @@
       "name": {
         "value": "Chega",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -707,7 +707,7 @@
       "seats": {
         "value": 60,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é CH. Suplentes e suspensos não contam."
         }
@@ -715,7 +715,7 @@
       "leader": {
         "value": "Pedro Pinto",
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1084,7 +1084,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1096,7 +1096,7 @@
       "name": {
         "value": "Partido Socialista",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -1138,7 +1138,7 @@
       "seats": {
         "value": 58,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PS. Suplentes e suspensos não contam."
         }
@@ -1146,7 +1146,7 @@
       "leader": {
         "value": "Eurico Brilhante Dias",
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1503,7 +1503,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1515,7 +1515,7 @@
       "name": {
         "value": "Iniciativa Liberal",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -1557,7 +1557,7 @@
       "seats": {
         "value": 9,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é IL. Suplentes e suspensos não contam."
         }
@@ -1565,7 +1565,7 @@
       "leader": {
         "value": "Mário Amorim Lopes",
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1628,7 +1628,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1640,7 +1640,7 @@
       "name": {
         "value": "Livre",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -1689,7 +1689,7 @@
       "seats": {
         "value": 6,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é L. Suplentes e suspensos não contam."
         }
@@ -1697,7 +1697,7 @@
       "leader": {
         "value": "Isabel Mendes Lopes",
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1742,7 +1742,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1754,7 +1754,7 @@
       "name": {
         "value": "Partido Comunista Português",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -1796,7 +1796,7 @@
       "seats": {
         "value": 3,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PCP. Suplentes e suspensos não contam."
         }
@@ -1804,7 +1804,7 @@
       "leader": {
         "value": "Paula Santos",
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1831,7 +1831,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1843,7 +1843,7 @@
       "name": {
         "value": "Centro Democrático Social - Partido Popular",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -1885,7 +1885,7 @@
       "seats": {
         "value": 2,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é CDS-PP. Suplentes e suspensos não contam."
         }
@@ -1893,7 +1893,7 @@
       "leader": {
         "value": "Paulo Núncio",
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1914,7 +1914,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1926,7 +1926,7 @@
       "name": {
         "value": "Bloco De Esquerda",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -1968,7 +1968,7 @@
       "seats": {
         "value": 1,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é BE. Suplentes e suspensos não contam."
         }
@@ -1976,7 +1976,7 @@
       "leader": {
         "value": null,
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Nenhum membro ativo com o cargo \"Líder de Grupo Parlamentar\" na data de geração."
         }
@@ -1991,7 +1991,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -2003,7 +2003,7 @@
       "name": {
         "value": "Pessoas-Animais-Natureza",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -2052,7 +2052,7 @@
       "seats": {
         "value": 1,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PAN. Suplentes e suspensos não contam."
         }
@@ -2060,7 +2060,7 @@
       "leader": {
         "value": "Inês de Sousa Real",
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -2075,7 +2075,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -2087,7 +2087,7 @@
       "name": {
         "value": "Juntos Pelo Povo",
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].nome"
         }
       },
@@ -2129,7 +2129,7 @@
       "seats": {
         "value": 1,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é JPP. Suplentes e suspensos não contam."
         }
@@ -2137,7 +2137,7 @@
       "leader": {
         "value": "Filipe Sousa",
         "src": {
-          "source": "ar-orgaos:4507e1b781be",
+          "source": "ar-orgaos:461d4d7837b7",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -2152,7 +2152,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:62acf88aee2f",
+        "source": "ar-base:6a3181c15479",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -2204,7 +2204,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PPM não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2261,7 +2261,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PCTP/MRPP não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2324,7 +2324,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PEV não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2381,7 +2381,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla MPT não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2438,7 +2438,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PTP não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2495,7 +2495,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla MAS não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2558,7 +2558,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla ADN não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2615,7 +2615,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla NC não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2678,7 +2678,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla A)T não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2735,7 +2735,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla R.I.R. não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2792,7 +2792,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla VP não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2849,7 +2849,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla ND não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2906,7 +2906,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PLS não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2963,7 +2963,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:62acf88aee2f",
+          "source": "ar-base:6a3181c15479",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla TU não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
