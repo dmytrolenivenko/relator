@@ -54,12 +54,16 @@ async function putChecked(key, buf) {
     'content-md5': crypto.createHash('md5').update(buf).digest('base64'),
     'content-type': 'application/json; charset=utf-8'
   });
-  if (!put.ok && put.status !== 412) throw new Error(`Upload of ${key} failed: HTTP ${put.status} ${await put.text()}`);
-  // 412 = already there, left by a run that stopped halfway earlier today. Fine only if it is the same file.
+  // Already there, left by a run that stopped halfway earlier today. R2 answers 412 for if-none-match,
+  // but on a locked key the bucket lock answers first: 409 ObjectLockedByBucketPolicy. Same meaning.
+  const putBody = put.ok ? '' : await put.text();
+  const exists = put.status === 412 || (put.status === 409 && putBody.includes('ObjectLockedByBucketPolicy'));
+  if (!put.ok && !exists) throw new Error(`Upload of ${key} failed: HTTP ${put.status} ${putBody}`);
+  // Fine only if it is the same file.
   const back = await s3('GET', objectUrl(key));
   if (!back.ok) throw new Error(`Reading back ${key} failed: HTTP ${back.status}`);
   if (sha256(Buffer.from(await back.arrayBuffer())) === sha256(buf)) return true;
-  if (put.status === 412) return false;
+  if (exists) return false;
   throw new Error(`${key} does not match its fingerprint when read back. Investigate.`);
 }
 
