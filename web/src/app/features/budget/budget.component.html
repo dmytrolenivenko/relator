@@ -1,0 +1,195 @@
+@if (file(); as f) {
+  @if (y(); as y) {
+  <header class="head">
+    <h1>Orçamento do Estado</h1>
+    <p class="lede">Para onde vai o dinheiro, e quem o aprovou.</p>
+    <vp-checked [files]="checkedFiles()" />
+  </header>
+
+  <!-- The year and its key numbers, kept tight together under the title (as the counts on Deputados). -->
+  <div class="top">
+  <!-- The year: two buttons, on every screen. -->
+  <div class="choice" role="group" aria-label="Ano">
+    <span class="choice-label">Ano</span>
+    @for (x of years(); track x.year) {
+      <button type="button" [class.on]="x.year === y.year" [attr.aria-pressed]="x.year === y.year" (click)="setYear(x.year)">{{ x.year }}</button>
+    }
+  </div>
+
+  <!-- Key numbers of the chosen year (.strip): the number, then its label (sources are on "Para onde vai o dinheiro"). -->
+  <dl class="strip facts">
+    <div>
+      <dt class="strip-l">Aprovado para {{ y.year }}</dt>
+      <dd class="strip-n">{{ eur(y.plan.total) }}</dd>    </div>
+    <div>
+      <dt class="strip-l">@if (until()) { Gasto até {{ until() }} } @else { Gasto }</dt>
+      <dd class="strip-n">@if (spentPct() !== null) { {{ spentPct() }}% } @else { <small>Sem dados</small> }</dd>
+    </div>
+    @if (prev(); as p) {
+      <div>
+        <dt class="strip-l">Face a {{ p.year }}</dt>
+        <dd class="strip-n">{{ sign(y.plan.total - p.plan.total) }}{{ eur(abs(y.plan.total - p.plan.total)) }}</dd>
+      </div>
+    }
+  </dl>
+  </div>
+
+  <!-- ============ Who approved the chosen year: the deputies as one bar; the parties only where they made it pass -->
+  @if (voteCard(); as vc) {
+  <section aria-labelledby="quem-aprovou">
+    <div class="section-head">
+      <h2 id="quem-aprovou">Quem aprovou <small>{{ y.year }}</small></h2>
+      <vp-src [items]="voteItems(y)" [title]="vc.v.law.value" />
+    </div>
+    <div class="vc">
+      <div class="vbar seats" role="img" [attr.aria-label]="vc.v.tally.for + ' a favor, ' + vc.v.tally.abstain + ' abstenções, ' + vc.v.tally.against + ' contra'">
+        @for (c of vc.cols; track c.key) { <span [class]="'seg ' + c.key" [style.flex-grow]="c.n"></span> }
+      </div>
+      <div class="vc-cols">
+        @for (c of vc.cols; track c.key) {
+          <div class="vc-col">
+            <span class="vc-k"><i [class]="'sw ' + c.key"></i><b>{{ c.n }}</b> {{ c.label.toLowerCase() }}</span>
+            <span class="tags">
+              @for (p of c.parties; track p.code) {
+                <a class="ptag party" [routerLink]="p.slug ? ['/partido', p.slug] : null"
+                   [title]="p.code + ': ' + p.seats + ' deputados'"><i [style.background]="color(p.code)"></i>{{ p.code }}</a>
+              }
+            </span>
+          </div>
+        }
+      </div>
+      <p class="vc-verdict">{{ vc.verdict }}
+        <vp-info label="Sobre esta votação">Votação final global da {{ vc.v.law.value }}, a {{ date(vc.v.date.value) }}. Votar o Orçamento é votar o documento inteiro: um voto a favor não quer dizer acordo com cada área. {{ colorRule }}</vp-info></p>
+    </div>
+  </section>
+  }
+
+  <!-- ============ Where the money goes: one row per area, a bar (approved) and an ink tick (spent) -->
+  <section aria-labelledby="para-onde">
+    <div class="section-head">
+      <h2 id="para-onde">Para onde vai o dinheiro <small>{{ y.year }}</small></h2>
+      <vp-src [items]="moneyItems(y)" [title]="'Orçamento de ' + y.year" />
+    </div>
+    <p class="key">
+      <span><i class="key-bar"></i>Aprovado</span>
+      <span><i class="key-tick"></i>@if (until()) { Gasto até {{ until() }} } @else { Gasto }</span>
+      <span class="muted">Toca numa área para abrir</span>
+      <vp-info label="Sobre estas áreas">Dez áreas da classificação funcional da despesa (COFOG), da Administração Central. A Segurança Social tem orçamento próprio e não está aqui. A vermelho: gasto muito abaixo do previsto.</vp-info>
+    </p>
+    <ul class="areas">
+      @for (r of rows(); track r.code) {
+        <li>
+          <button type="button" class="area" [class.on]="open() === r.code" [attr.aria-expanded]="open() === r.code" (click)="toggle(r.code)">
+            <span class="a-name">{{ r.name }}<span class="caret" aria-hidden="true"></span></span>
+            <span class="a-track"><i class="fill" [style.width.%]="r.bar"></i>@if (r.tick !== null) { <i class="tick" [style.left]="'calc(' + r.tick + '% - 1.5px)'"></i> }</span>
+            <span class="a-n">{{ eur(r.plan) }}@if (r.pct !== null) { <small [class]="r.flag ?? ''">{{ r.pct }}% gasto</small> }</span>
+          </button>
+          @if (open() === r.code) {
+            <div class="panel a-open">
+              <div class="card">
+                <div class="card-head">
+                  <h3>O que inclui <small>custo em {{ f.groupMoney.year }}</small></h3>
+                  <span class="srcs">
+                    <vp-info label="Sobre estes grupos">Grupos da classificação COFOG, com os nomes do regulamento europeu das contas públicas (SEC 2010); «n.e.» = não especificado noutro grupo.
+                      Valores do Eurostat para a administração central, em contas nacionais: perto dos do Ministério das Finanças, mas não iguais. «Sem valor»: o Eurostat não publica esse número.</vp-info>
+                    <vp-src [items]="groupItems(r.code, r.name, r.includes.value)" [title]="r.name + ' em ' + f.groupMoney.year" />
+                  </span>
+                </div>
+                <ol class="hbars groups">
+                  @for (g of groups(r.code, r.includes.value); track g.name) {
+                    <li class="hbar">
+                      <span class="hbar-label">{{ g.name }}</span>
+                      <span class="hbar-track"><i [style.width.%]="g.bar"></i></span>
+                      <span class="hbar-n">@if (g.v !== null) { {{ eur(g.v) }} } @else { <small>sem valor</small> }</span>
+                    </li>
+                  }
+                </ol>
+              </div>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- ============ Public contracts (Portal BASE): a section of its own -->
+  <section aria-labelledby="contratos">
+    <div class="section-head">
+      <h2 id="contratos">Contratos públicos <small>{{ y.year }}</small></h2>
+      @if (contracts(); as c) { <vp-src [items]="contractItems(c)" [title]="'Contratos públicos de ' + c.year" /> }
+    </div>
+    <p class="section-note">O que o Estado comprou, e a quem.
+      <vp-info label="Sobre os contratos">Contratos registados no Portal BASE: obras, serviços e bens. Não inclui salários, pensões nem transferências, por isso é só uma parte do Orçamento.
+        Inclui câmaras municipais, regiões autónomas e empresas públicas. @if (y.year === contractsLatest()) { Ano em curso: contratos registados até agora. }</vp-info></p>
+    @if (contracts(); as c) {
+      <p class="c-total"><b>{{ eurE(c.total) }}</b> em {{ c.count.toLocaleString('pt-PT') }} contratos</p>
+      @if (contractsChecked(); as t) { <p class="muted c-checked">Verificado no Portal BASE a {{ t | date:'dd-MM-y':'':'pt' }} · os contratos são atualizados uma vez por mês</p> }
+      <!-- Wide: underline tabs, the share tabs with their % in the tab. Phone: the site's dropdown (vp-pick), as on a deputy's lists. -->
+      <div class="view-tabs wide" role="group" aria-label="Ver contratos por">
+        @for (t of tabOptions(); track t.key) {
+          <button type="button" [class.on]="tab() === t.key" [attr.aria-pressed]="tab() === t.key" (click)="tab.set($any(t.key))">{{ t.label }}@if (t.count) { <b>{{ t.count }}</b> }</button>
+        }
+      </div>
+      <vp-pick class="phone" label="Ver contratos por" [options]="tabOptions()" [value]="tab()" (pick)="tab.set($any($event))" />
+      @if (share(c); as sh) { <p class="c-share"><b>{{ sh.pct }}</b> {{ sh.text }}</p> }
+      @if (contractList(); as cl) {
+        <ol class="rank-list c-rank">
+          @for (r of cl.rows; track r.key; let i = $index) {
+            <li class="rank-row">
+              <span class="rank-who"><span class="rank-name">{{ r.name }}</span><span class="rank-meta">@if (tab() === 'singleBidderBodies') { {{ r.note }} } @else { {{ r.count.toLocaleString('pt-PT') }} {{ r.count === 1 ? 'contrato' : 'contratos' }}@if (r.note) { · {{ r.note }} } }</span></span>
+              <span class="rank-bar"><i [style.width.%]="r.bar"></i></span>
+              <span class="rank-value">{{ eurE(r.amount) }}</span>
+            </li>
+          }
+          @for (r of cl.missing; track r.key) {
+            <li class="rank-row muted">
+              <span class="rank-who"><span class="rank-name">{{ r.name }}</span><span class="rank-meta">{{ r.count.toLocaleString('pt-PT') }} contratos</span></span>
+              <span class="rank-value">{{ eurE(r.amount) }}</span>
+            </li>
+          }
+          @if (tab() === 'suppliers' && c.suppliers.individuals.count) {
+            <li class="rank-row muted">
+              <span class="rank-who"><span class="rank-name">Pessoas singulares</span><span class="rank-meta">{{ c.suppliers.individuals.count.toLocaleString('pt-PT') }} contratos · nomes não mostrados</span></span>
+              <span class="rank-value">{{ eurE(c.suppliers.individuals.amount) }}</span>
+            </li>
+          }
+          @if (cl.list.others.groups) {
+            <li class="rank-row muted">
+              <span class="rank-who"><span class="rank-name">Outros {{ cl.list.others.groups.toLocaleString('pt-PT') }}</span><span class="rank-meta">{{ cl.list.others.count.toLocaleString('pt-PT') }} contratos</span></span>
+              <span class="rank-value">{{ eurE(cl.list.others.amount) }}</span>
+            </li>
+          }
+        </ol>
+      }
+      @if (tab() === 'biggest') {
+        <ol class="biggest">
+          @for (b of c.biggest.rows; track b.id; let i = $index) {
+            <li>
+              <div class="bg-body">
+                <a class="bg-what" [href]="b.url" target="_blank" rel="noopener">{{ b.what }} ↗</a>
+                <span class="bg-who">{{ b.body }} <span class="arrow">→</span> <b>{{ b.suppliers.join(' · ') }}</b></span>
+                <span class="bg-meta">{{ b.procedure }}@if (b.date) { · {{ b.date }} }</span>
+              </div>
+              <span class="bg-n">{{ eurE(b.price) }}</span>
+            </li>
+          }
+        </ol>
+      }
+    } @else if (contractYears().length) {
+      <p class="hint">Contratos só para {{ list(contractYears()) }}.
+        @for (cy of contractYears(); track cy) { <button type="button" class="link" (click)="setYear(cy)">Ver {{ cy }}</button> }</p>
+    } @else {
+      <p class="hint">Os contratos públicos não estão disponíveis.</p>
+    }
+  </section>
+
+  <p class="updated">
+    Fontes: <a href="https://dados.gov.pt/pt/organizations/entidade-orcamental/" target="_blank" rel="noopener">Entidade Orçamental ↗</a>,
+    <a href="https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx" target="_blank" rel="noopener">parlamento.pt ↗</a>,
+    <a href="https://www.base.gov.pt/" target="_blank" rel="noopener">Portal BASE ↗</a>.
+    <a routerLink="/sobre" fragment="fontes">Ver todas</a>
+  </p>
+  }
+} @else {
+  <p class="loading" data-loading>A carregar…</p>
+}

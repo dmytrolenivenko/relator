@@ -17,7 +17,7 @@ const SECTION_LABEL: Record<string, string> = {
 };
 
 /** Detail pages and their fixed parent, used when the address does not say where the reader came from. */
-const PARENT: Record<string, string> = { partido: '/partidos', deputado: '/deputados', votacao: '/votacoes', iniciativa: '/iniciativas' };
+const PARENT: Record<string, string> = { partido: '/partidos', deputado: '/deputados', votacao: '/votacoes', iniciativa: '/iniciativas', 'vota-tu': '/vota-tu' };
 
 /** Longest "voltar" kept: each page carries its own, so the chain nests; past this the oldest steps are dropped. */
 const MAX_VOLTAR = 1500;

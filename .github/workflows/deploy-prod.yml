@@ -126,6 +126,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
 
+      # An optional data step (budget, contracts) failed: the site was deployed with the rest of today's data and
+      # yesterday's copy of those pages. Fail the job here, after the deploy, so GitHub and Healthchecks still alert.
+      - name: Report kept data
+        if: ${{ !inputs.skip_data }}
+        run: |
+          [ -s .data-skipped.md ] || exit 0
+          echo "::error::Optional data steps failed; their published data was kept:"
+          cat .data-skipped.md
+          exit 1
+
       - name: Ping Healthchecks
         run: curl -fsS -m 10 --retry 3 "$HC_PING_URL"
         env:

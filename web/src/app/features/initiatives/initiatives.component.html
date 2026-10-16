@@ -1,10 +1,9 @@
 @if (file(); as f) {
   <section class="head">
-    <h1>Iniciativas</h1>
+    <vp-parliament-tabs tab="iniciativas" />
     <p class="lede">
       <strong>{{ total() }}</strong> iniciativas na legislatura {{ f.legislature }}
       <vp-src [items]="totalItems()" title="Iniciativas nesta página" />
-      · <a routerLink="/votacoes">Ver as votações ›</a>
       <vp-info label="Sobre esta lista">
         Cada linha é uma iniciativa do ficheiro oficial de iniciativas da Assembleia da República,
         de qualquer autor, com o título oficial e a última fase registada.

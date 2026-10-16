@@ -11,6 +11,7 @@ import { BackService } from './core/back.service';
 import { PageCheckedService } from './core/provenance/page-checked.service';
 import { canonicalUrls } from './core/page-title';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
+import { VotaTuLobbyService } from './features/vota-tu/vota-tu-lobby.service';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
 
@@ -19,8 +20,9 @@ const MENU = [
   { label: 'Início', link: '/', segments: [''] },
   { label: 'Partidos', link: '/partidos', segments: ['partidos', 'partido'] },
   { label: 'Deputados', link: '/deputados', segments: ['deputados', 'deputado'] },
-  { label: 'Iniciativas', link: '/iniciativas', segments: ['iniciativas'] },
-  { label: 'Votações', link: '/votacoes', segments: ['votacoes', 'votacao'] },
+  // Votações and Iniciativas: two tabs of one section (features/parliament).
+  { label: 'Parlamento', link: '/votacoes', segments: ['votacoes', 'votacao', 'iniciativas', 'iniciativa', 'parlamento'] },
+  { label: 'Orçamento', link: '/orcamento', segments: ['orcamento'] },
   { label: 'Sobre', link: '/sobre', segments: ['sobre'] }
 ];
 
@@ -53,7 +55,7 @@ const SOURCES = [
         }
       </nav>
       <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item. -->
-      <a #play class="play" routerLink="/vota-tu" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
+      <a #play class="play" routerLink="/vota-tu" (click)="votaTuLobby.open()" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
          [class.on]="section() === 'vota-tu'" [attr.aria-current]="section() === 'vota-tu' ? 'page' : null">Vota tu!</a>
       <!-- The magnifier opens Procurar, where the search box is (no field that expands in the header). -->
       <a #searchLink id="site-search" class="search" routerLink="/procurar" aria-label="Procurar" title="Procurar"
@@ -112,7 +114,7 @@ const SOURCES = [
           <h2>Páginas</h2>
           <ul>
             @for (m of menu; track m.link) { <li><a [routerLink]="m.link">{{ m.label }}</a></li> }
-            <li><a routerLink="/vota-tu">Vota tu</a></li>
+            <li><a routerLink="/vota-tu" (click)="votaTuLobby.open()">Vota tu</a></li>
             <li><a routerLink="/procurar">Procurar</a></li>
           </ul>
         </nav>
@@ -270,6 +272,7 @@ export class AppComponent {
   readonly loadError = inject(LoadErrorService);
   readonly menu = MENU;
   readonly back = inject(BackService);
+  readonly votaTuLobby = inject(VotaTuLobbyService);
   readonly checked = inject(PageCheckedService);
   private readonly canonical = canonicalUrls();
 

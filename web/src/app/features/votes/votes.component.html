@@ -1,10 +1,9 @@
 @if (file(); as f) {
   <section class="head">
-    <h1>Votações</h1>
+    <vp-parliament-tabs tab="votacoes" />
     <p class="lede">
       <strong>{{ f.votes.length }}</strong> votações na generalidade na legislatura {{ f.legislature }}
       <vp-src [items]="totalItems()" title="Votações nesta página" />
-      · <a routerLink="/iniciativas">Ver as iniciativas ›</a>
       <vp-info label="Sobre esta lista">
         Cada linha é uma votação oficial no
         <vp-term t="Plenário da Assembleia da República">plenário</vp-term>, registada na fase

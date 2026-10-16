@@ -3,7 +3,7 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink, Scroll } from '@angular/router';
+import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { filter, take } from 'rxjs';
 import { TermComponent } from '../../core/glossary/term.component';
 import { Vote } from '../../core/models/vote.models';
@@ -17,6 +17,7 @@ import { VoteCardComponent } from './vote-card.component';
 import { WeekComponent, WeekPick } from './week.component';
 import { NO_THEME } from './vote-receipts';
 import { SwitchComponent } from '../../shared/switch.component';
+import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 
 type KindFilter = 'lei' | 'recomendacao' | 'todas';
 
@@ -29,7 +30,7 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [InfoComponent, RouterLink, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent, ParliamentTabsComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })

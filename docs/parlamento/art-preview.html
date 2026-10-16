@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parlamento art library · Pontos</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Lumi's art sheet: every symbol from art.js at the size it is really used (stage viewBox 400 wide = phone width).
+   #bg=FFF7DD shows one phase background; no hash shows them all, one after another. #pal=new tries the proposed party colours. */
+:root{--ink:#1C2621;--muted:#56625B;--line:#DDE2DE}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Schibsted Grotesk',system-ui,sans-serif;color:var(--ink);background:#fff}
+header{padding:14px 16px 8px}
+h1{font-size:20px;letter-spacing:-.3px}
+header p{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+nav a{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:3px 8px 3px 4px;background:#fff}
+nav a i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+section{padding:10px 0 4px}
+section h2{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);padding:0 16px}
+section h2 b{color:var(--ink)}
+svg.s{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<script src="art.js"></script>
+<header>
+  <h1>Parlamento · art library · Pontos</h1>
+  <p>Everything at real size: 400 world units = this screen's width. Text labels here are 11 units (the minimum on stage). <code>#part=r3</code>: round 3 (neutral referees, reactions, Conselho, polling station, greenery).</p>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<script>
+const BGS = [ // every phase background the three parts use today
+  ['FFF7DD', '1 · O teu voto'], ['EAF2FB', '1 · Os círculos'], ['EEF5EC', '1 · Os lugares'], ['F6F3EC', '1 · A sala'],
+  ['F1ECF8', '2 · No boletim / programa'], ['EEF2F8', '2 · Ninguém tem 116'], ['FBEDEB', '2·3 · Belém'], ['EEF4EA', '2 · O Governo'],
+  ['EAF6EE', '2·3 · votações'], ['FFFFFF', '3 · Como se vota'], ['FFFBEF', '3 · A ideia'], ['F7F0E3', '3 · Comissão'], ['F2F2EC', '3 · Diário da República']];
+const PAL = {
+  now: { oliveira: '#9AA06F', ponte: '#D9B23A', moinho: '#9A78B8', farol: '#4C7DAE', sobreiro: '#B0765A' },
+  new: { oliveira: '#8E9A58', ponte: '#D6A42C', moinho: '#9A78B8', farol: '#5F7488', sobreiro: '#B4674A' } };
+const SEATS = { oliveira: 52, ponte: 64, moinho: 24, farol: 78, sobreiro: 12 }, ORDER = Object.keys(SEATS);
+const q = new URLSearchParams(location.hash.slice(1)), pal = PAL[q.get('pal')] || PAL.now, only = q.get('bg'), part = q.get('part');
+document.getElementById('nav').innerHTML = BGS.map(([c, n]) => `<a href="#bg=${c}${q.get('pal') ? '&pal=' + q.get('pal') : ''}" onclick="setTimeout(()=>location.reload())"><i style="background:#${c}"></i>${n}</a>`).join('')
+  + `<a href="#pal=${q.get('pal') === 'new' ? 'now' : 'new'}" onclick="setTimeout(()=>location.reload())">party colours: ${q.get('pal') === 'new' ? 'proposed' : 'current'}</a>`;
+
+const U = (id, x, y, w, h, st = '') => `<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${h}"${st ? ` style="${st}"` : ''}/>`;
+const T = (s, x, y, a = 'start', size = 11, fill = '#56625B') => `<text x="${x}" y="${y}" font-size="${size}" font-weight="800" fill="${fill}" text-anchor="${a}">${s}</text>`;
+const P = (id, cx, bottom, h, st) => { const a = ART.attrs(id, cx, bottom, h); return U(id, a.x, a.y, a.width, a.height, st); };
+const svg = (vb, body, bg) => `<svg class="s" viewBox="${vb}" style="background:#${bg}">${body}</svg>`;
+
+/* ---------------------------------------------------------------- hemicycle: plain dots, the Relator home page's geometry and order
+   (hemicycle.component.ts scaled to 400: row step 15, first radius 5.5 steps, dot radius .375 steps), as engine.js draws it */
+const CX = 200, CY = 560, ROWS = 8, DR = 15, R0 = 5.5 * DR, R1 = R0 + 7 * DR, DOT_R = .375 * DR;
+const seats = (() => { const radii = [...Array(ROWS)].map((_, i) => R0 + i * DR), sum = radii.reduce((a, b) => a + b, 0), pos = [];
+  const per = radii.map(r => Math.round(230 * r / sum)); per[ROWS - 1] += 230 - per.reduce((a, b) => a + b, 0);
+  radii.forEach((r, i) => { const n = per[i]; for (let k = 0; k < n; k++) { const a = Math.PI - Math.PI * k / (n - 1); pos.push({ x: CX + r * Math.cos(a), y: CY - r * Math.sin(a), a, row: i }); } });
+  pos.sort((p, q) => q.a - p.a || p.row - q.row); let i = 0; for (const id of ORDER) for (let k = 0; k < SEATS[id]; k++) pos[i++].party = id;
+  pos.forEach((s, i) => { s.i = i; s.acc = (i * 7 + 3) % 11 < 2 ? 1 : (i * 5 + 1) % 9 < 2 ? 2 : (i * 3 + 2) % 10 < 2 ? 3 : (i * 11 + 5) % 13 < 2 ? 4 : 0; });
+  return pos.sort((p, q) => q.row - p.row); })(); // back rows first, so the front rows overlap them
+let SEED = 3; const rnd = () => ((SEED = (SEED * 16807) % 2147483647) / 2147483647);
+const vote = seats.map(s => s.party === 'moinho' || s.party === 'farol' ? 'y' : s.party === 'ponte' ? (rnd() < .8 ? 'a' : 'y') : 'n');
+const VC = { y: '#2E8540', n: '#C0392B', a: '#B9C1BB' }, MOOD = { y: 'f', n: 's', a: 'n' };
+function hemi(mode) { // plain: party colours · vote: vote colours, abstentions smaller · focus: one party lit, the rest at .2, one dot picked (×1.7, white edge)
+  let s = `<path d="M${CX - R1 - 12} ${CY + 8} A${R1 + 12} ${R1 + 12} 0 0 1 ${CX + R1 + 12} ${CY + 8} Z" fill="#1C2621" fill-opacity=".05"/>`;
+  for (let i = 0; i < ROWS; i++) { const r = R0 + i * DR; s += `<path d="M${CX - r} ${CY + 6} A${r} ${r} 0 0 1 ${CX + r} ${CY + 6}" fill="none" stroke="#D9E1DB" stroke-width="1"/>`; }
+  let picked = '';
+  seats.forEach((p, k) => { const v = vote[k], c = mode === 'vote' ? VC[v] : pal[p.party], r = mode === 'vote' && v === 'a' ? DOT_R * .75 : DOT_R;
+    const lit = mode !== 'focus' || p.party === 'ponte';
+    s += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${c}"${lit ? '' : ' opacity=".2"'}/>`;
+    if (mode === 'focus' && p.party === 'ponte' && !picked && p.row === 3) picked = `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${DOT_R * 1.7}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`; });
+  return s + picked;
+}
+function hemiLabels() { let s = ''; for (const id of ORDER) { const ss = seats.filter(p => p.party === id), a = ss.reduce((x, p) => x + p.a, 0) / ss.length, r = R1 + 16, side = id === 'oliveira' || id === 'sobreiro';
+  const x = side ? ss.reduce((t, p) => t + p.x, 0) / ss.length : CX + r * Math.cos(a), y = side ? CY + 24 : CY - r * Math.sin(a) + 2, cx = Math.min(350, Math.max(50, x));
+  s += `<circle cx="${(cx - 34).toFixed(1)}" cy="${(y - 4).toFixed(1)}" r="4.5" fill="${pal[id]}"/>` + T(`${id[0].toUpperCase() + id.slice(1)} ${ss.length}`, (cx - 26).toFixed(1), y.toFixed(1), 'start', 11.5, '#1C2621'); } return s; } // the home page's legend: dot · name · count
+
+/* ---------------------------------------------------------------- one background panel */
+function panel(bg, name) {
+  let h = `<section style="background:#${bg}"><h2><b>#${bg}</b> · ${name}</h2>`;
+  // characters, neutral, at their stage size (40×70)
+  const ids = [['char-pr'], ['char-pm', pal.farol], ['char-cit'], ['char-min', pal.farol], ['char-min-b', pal.ponte], ['char-leader', pal.oliveira], ['char-leader-b', pal.sobreiro], ['char-leader', pal.moinho]];
+  let s = ids.map(([id, c], i) => P(id, 26 + i * 49, 84, 70, c ? `color:${c}` : '')).join('');
+  h += svg('0 0 400 92', s, bg);
+  // poses
+  s = P('char-pr-wave', 26, 84, 70) + P('char-pm-wave', 72, 84, 70, `color:${pal.farol}`) + P('char-cit-vote', 116, 84, 70) + P('char-cit-think', 160, 84, 70) + P('char-cit-cheer', 204, 84, 70)
+    + P('char-leader-point', 248, 84, 70, `color:${pal.moinho}`) + P('char-leader-b-talk', 300, 84, 70, `color:${pal.farol}`) + P('prop-chair-gov', 360, 84, 42) + P('char-pm-sit', 360, 84, 70, `color:${pal.farol}`);
+  h += svg('0 0 400 92', s, bg);
+  // desk scenes + table with seated ministers
+  s = P('char-par', 50, 74, 67) + P('char-par-bell', 128, 74, 67) + P('char-pr-desk', 206, 74, 67)
+    + P('char-min-sit', 268, 64, 56, `color:${pal.farol}`) + P('char-min-b-sit', 300, 64, 56, `color:${pal.ponte}`) + P('char-min-sit', 332, 64, 56, `color:${pal.oliveira}`) + P('prop-table', 300, 84, 54);
+  h += svg('0 0 400 88', s, bg);
+  // props
+  s = P('prop-booth', 40, 112, 100) + P('char-cit', 136, 112, 70) + P('prop-urn', 210, 112, 42.2) + P('prop-ballot', 268, 112, 50) + P('prop-ballot-fold', 268, 52, 10.7)
+    + P('prop-calendar', 316, 112, 40) + P('prop-bulb', 368, 112, 40) + P('prop-bulb-rays', 368, 106.2, 46);
+  h += svg('0 0 400 120', s, bg);
+  s = P('prop-booth-back', 56, 120, 93.75) + P('char-cit-vote', 56, 120.6, 70) + P('prop-booth-front', 56, 120, 93.75)
+    + P('prop-urn-back', 164, 120, 42.2) + P('prop-ballot-fold', 164, 96, 10.7) + P('prop-urn-front', 164, 120, 42.2) + P('char-cit-vote', 118, 120.6, 70)
+    + P('prop-desk', 248, 120, 34) + P('prop-flag-pt', 312, 120, 50) + P('prop-tree', 350, 120, 60) + P('prop-tree-pine', 230, 64, 52) + P('prop-cloud', 330, 40, 26) + P('prop-paper', 384, 120, 22);
+  h += svg('0 0 400 128', s, bg);
+  // buildings
+  s = P('bld-ar', 200, 232, 225) + U('bld-ar-door-l', 200 - 150 + 148 * 300 / 320, 7 + 160 * 225 / 240, 12 * 300 / 320, 32 * 225 / 240)
+    + `<g transform="translate(${50 + 160 * 300 / 320} ${7 + 160 * 225 / 240}) scale(.35 1)">${U('bld-ar-door-r', 0, 0, 12 * 300 / 320, 32 * 225 / 240)}</g>` + T('ASSEMBLEIA DA REPÚBLICA', 200, 252, 'middle', 11);
+  h += svg('0 0 400 260', s, bg);
+  s = P('bld-belem', 200, 196, 187.5) + T('PALÁCIO DE BELÉM', 200, 214, 'middle', 11);
+  h += svg('0 0 400 222', s, bg);
+  // the rest of the cast: voters (idle + holding), the citizen's fold/drop, seated ministers, the standing PAR
+  s = ['a', 'b', 'c'].map((v, i) => P('char-voter-' + v, 22 + i * 64, 84, 70) + P('char-voter-' + v + '-hold', 52 + i * 64, 84, 70)).join('')
+    + P('char-cit-fold', 216, 84, 70) + P('char-cit-drop', 254, 84, 70) + P('char-min-sit', 298, 84, 70, `color:${pal.farol}`) + P('char-min-b-sit', 336, 84, 70, `color:${pal.ponte}`) + P('char-par-head', 376, 84, 70);
+  h += svg('0 0 400 92', s, bg);
+  // UI chips (on the 25% party tint the parts use), icons, small props
+  s = ['pr', 'pm', 'par', 'cit', 'min', 'min-b', 'leader', 'leader-b'].map((id, i) => `<circle cx="${22 + i * 30}" cy="22" r="12" fill="${Object.values(pal)[i % 5]}" fill-opacity=".25"/>` + U('head-' + id, 10 + i * 30, 10, 24, 24, `color:${Object.values(pal)[i % 5]}`)).join('')
+    + U('icon-globe', 258, 12, 20, 20) + U('icon-pt', 286, 4, 28, 36) + U('prop-clock', 322, 8, 26, 26) + U('prop-plane', 356, 10, 34, 20)
+    + P('prop-pencil', 20, 104, 40) + P('prop-roll', 66, 70, 10) + P('prop-jar', 110, 104, 62) + P('prop-jar-back', 150, 104, 62) + P('prop-jar-front', 150, 104, 62)
+    + P('prop-window', 196, 104, 50) + P('prop-plant', 236, 104, 36) + P('prop-table-small', 280, 104, 22) + P('prop-chair-gov', 326, 104, 42) + P('prop-calendar-page', 376, 104, 18);
+  h += svg('0 0 400 112', s, bg);
+  s = P('prop-banner', 90, 50, 33) + P('prop-paper', 40, 112, 50) + P('prop-desk', 128, 112, 34) + P('prop-ballot-sheet', 230, 112, 100) + P('map-pt-main', 340, 112, 104);
+  h += svg('0 0 400 118', s, bg);
+  s = P('bld-press', 120, 150, 144.5) + U('bld-press-wheel', 35 + 4 * .85, 5.5 + 70 * .85, 51, 51) + U('bld-press-roller', 35 + 68 * .85, 5.5 + 84 * .85, 20.4, 20.4) + U('bld-press-roller', 35 + 94 * .85, 5.5 + 84 * .85, 20.4, 20.4)
+    + U('prop-paper', 35 + 132 * .85, 5.5 + 108 * .85, 30, 37) + T('IMPRENSA NACIONAL', 120, 168, 'middle', 11) + P('prop-tree', 300, 150, 66) + P('prop-tree-pine', 360, 150, 60);
+  h += svg('0 0 400 176', s, bg);
+  return h + '</section>';
+}
+
+/* ---------------------------------------------------------------- seat sheet + hemicycles */
+function seatSheet(bg) {
+  let s = '';
+  'fsn'.split('').forEach((m, r) => { for (let a = 0; a < 5; a++) s += U(`${m}a${a}`, 14 + a * 56, 18 + r * 58, 48, 48, `color:${Object.values(pal)[a]}`) + U(`${m}a${a}`, 300 + a * 18, 34 + r * 58, 12.6, 12.6, `color:${Object.values(pal)[a]}`); });
+  s += T('f · sim', 396, 12, 'end', 11) + T('s · contra', 396, 70, 'end', 11) + T('n · abstém', 396, 128, 'end', 11) + T('×3.8', 14, 186) + T('real size →', 300, 186);
+  return `<section style="background:#${bg}"><h2><b>Small faces</b> (committee tables, chips) · Pontos dots · acc 1 = tiny glasses; the others differ in eye spacing and blink phase</h2>${svg('0 0 400 194', s, bg)}`
+    + `<h2><b>230 seats</b> · plain dots, real size (cam BASE)</h2>${svg('0 352 400 244', hemi('plain') + hemiLabels(), bg)}`
+    + `<h2><b>Vote</b> · the dot takes the vote colour; abstentions grey and smaller</h2>${svg('0 352 400 244', hemi('vote') + hemiLabels(), bg)}`
+    + `<h2><b>Focus</b> · one party lit, the rest at .2, a picked dot ×1.7 with a white edge</h2>${svg('0 352 400 244', hemi('focus') + hemiLabels(), bg)}`
+    + `<h2><b>Zoom ×3</b> on "you" (Moinho front row)</h2>${svg('133 380 133 120', hemi('plain'), bg)}</section>`;
+}
+function scenes(bg) { // the library combined the way the parts will combine it, one world scale (k .625)
+  const a = P('prop-cloud', 70, 60, 26) + P('prop-cloud', 320, 40, 20) + P('bld-belem', 200, 236, 187.5) + P('prop-tree-pine', 30, 236, 70) + P('prop-tree', 372, 236, 62)
+    + P('char-leader', 112, 252, 70, `color:${pal.farol}`) + P('char-leader-b', 150, 252, 70, `color:${pal.ponte}`) + P('char-pr-wave', 250, 252, 70) + P('char-leader-point', 290, 252, 70, `color:${pal.moinho}`)
+    + T('PALÁCIO DE BELÉM', 200, 270, 'middle', 11);
+  const b = [[128, 'char-min-sit', 'farol'], [164, 'char-min-b-sit', 'ponte'], [236, 'char-min-sit', 'farol'], [272, 'char-min-b-sit', 'farol'], [200, 'char-pm-sit', 'farol']].map(([x, id, c]) => P(id, x, 100, 70, c ? `color:${pal[c]}` : '')).join('') // feet on the table-top line: the table hides the legs
+    + P('prop-table', 200, 140, 88) + P('prop-flag-pt', 360, 140, 50) + T('CONSELHO DE MINISTROS', 200, 160, 'middle', 11);
+  const c = P('prop-chair-gov', 60, 150, 42) + P('char-pm-sit', 60, 154, 70, `color:${pal.farol}`) + P('prop-chair-gov', 100, 150, 42) + P('char-min-sit', 100, 154, 70, `color:${pal.farol}`)
+    + P('char-par-bell', 200, 160, 67) + P('prop-calendar', 330, 150, 40) + T('ago', 330, 140, 'middle', 13, '#1C2621') + T('Presidente da Assembleia', 200, 176, 'middle', 11);
+  const d = P('prop-booth-back', 90, 150, 93.75) + P('char-cit-vote', 90, 150.6, 70) + P('prop-booth-front', 90, 150, 93.75) + P('prop-urn-back', 250, 150, 42.2) + P('prop-ballot-fold', 250, 124, 10.7)
+    + P('prop-urn-front', 250, 150, 42.2) + P('char-cit-cheer', 310, 150.6, 70) + P('prop-bulb', 360, 70, 30) + P('prop-bulb-rays', 360, 65.6, 39) + P('prop-ballot', 180, 150, 42);
+  return `<section style="background:#${bg}"><h2><b>Scenes</b> · one world scale</h2>${svg('0 0 400 278', a, bg)}${svg('0 0 400 168', b, bg)}${svg('0 0 400 184', c, bg)}${svg('0 0 400 160', d, bg)}</section>`;
+}
+function closeUps(bg) { // the camera gets this close in the explainer (×2.4)
+  let s = P('char-pr', 52, 176, 168) + P('char-pm', 152, 176, 168, `color:${pal.farol}`) + P('char-cit', 250, 176, 168) + P('char-par-head', 348, 176, 168);
+  let t = P('char-min', 52, 176, 168, `color:${pal.farol}`) + P('char-min-b', 152, 176, 168, `color:${pal.ponte}`) + P('char-leader', 250, 176, 168, `color:${pal.oliveira}`) + P('char-leader-b', 348, 176, 168, `color:${pal.sobreiro}`);
+  let u = P('char-par', 100, 170, 160) + P('char-pr-desk', 300, 170, 160);
+  let v = P('char-pr-wave', 52, 176, 168) + P('char-cit-vote', 152, 176, 168) + P('char-leader-point', 250, 176, 168, `color:${pal.moinho}`) + P('char-cit-think', 348, 176, 168);
+  return `<section style="background:#${bg}"><h2><b>Close-ups</b> · ×2.4</h2>${svg('0 0 400 184', s, bg)}${svg('0 0 400 184', t, bg)}${svg('0 0 400 184', v, bg)}${svg('0 0 400 178', u, bg)}</section>`;
+}
+
+/* ---------------------------------------------------------------- round 3: neutral referees, reactions, the two rooms, greenery */
+function r3(bg) {
+  const C = Object.values(pal);
+  // 1 · the referees next to every party colour, the citizen and a voter, at stage size (dot ≈ 45 px on a 390 px phone)
+  let a = P('char-pr', 26, 84, 70) + P('char-par-head', 70, 84, 70) + ORDER.map((id, i) => P('char-p', 118 + i * 44, 84, 70, `color:${pal[id]}`)).join('') + P('char-cit', 342, 84, 70) + P('char-voter-b', 380, 84, 70);
+  a += T('PR', 26, 100, 'middle', 10) + T('PAR', 70, 100, 'middle', 10) + ORDER.map((id, i) => T(id.slice(0, 4), 118 + i * 44, 100, 'middle', 10)).join('') + T('tu', 342, 100, 'middle', 10);
+  // 2 · reactions at stage size: party person (Moinho), then the citizen
+  const R = ['', '-sad', '-wow', '-clap', '-look'];
+  let b = R.map((m, i) => P('char-p' + m, 24 + i * 42, 84, 70, `color:${pal.moinho}`) + T(m.slice(1) || 'idle', 24 + i * 42, 100, 'middle', 10)).join('')
+    + ['', '-sad', '-wow', '-clap'].map((m, i) => P('char-cit' + m, 238 + i * 42, 84, 70) + T(m.slice(1) || 'idle', 238 + i * 42, 100, 'middle', 10)).join('');
+  // 3 · the same, close (×2.4)
+  let c = ['-sad', '-wow', '-clap', '-look'].map((m, i) => P('char-p' + m, 52 + i * 98, 176, 168, `color:${C[[4, 2, 1, 0][i]]}`)).join('');
+  let d = ['-sad', '-wow', '-clap'].map((m, i) => P('char-cit' + m, 66 + i * 134, 176, 168)).join('');
+  // 4 · the Conselho de Ministros, 1:1, five seated (the PM in the middle), plaque text, icons above the heads
+  const S = ART.sym['bld-conselho'];
+  let e = U('bld-conselho-back', 0, 0, 400, 300) + S.seats.map((x, i) => P(i === 2 ? 'char-pm-sit' : i % 2 ? 'char-min-b-sit' : 'char-min-sit', x, S.seatBottom, 70, `color:${pal.farol}`)).join('')
+    + U('bld-conselho-front', 0, 0, 400, 300) + `<text x="200" y="34.6" text-anchor="middle" font-size="11" font-weight="800" fill="#56625B" letter-spacing="1">CONSELHO DE MINISTROS</text>`
+    + S.seats.filter((x, i) => i !== 2).map((x, i) => `<circle cx="${x}" cy="152" r="10.5" fill="${['#2F6DB5', '#DA291C', '#046A38', '#4A8F4F'][i]}"/>`).join('');
+  // 5 · the polling station: the whole wall (scaled to fit), then a phone framing at 1:1 around the booth
+  const PS = ART.sym['bld-polling'], booth = `${P('prop-booth-back', 372, 360, 96)}${P('char-cit-vote', 372, 361, 70)}${P('prop-booth-front', 372, 360, 96)}`
+    + P('prop-table-small', 466, 360, 26) + P('prop-urn', 466, 336, 44) + P('char-voter-a-hold', 300, 360, 70) + P('char-voter-b-hold', 268, 360, 67) + P('prop-plant', 690, 360, 44)
+    + `<text x="380" y="190.5" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" letter-spacing="1.4">ASSEMBLEIA DE VOTO</text>`;
+  const room = `<rect x="-40" y="360" width="840" height="80" fill="#F1E6C8"/>` + U('bld-polling', 0, 0, 760, 360) + booth;
+  // 6 · greenery
+  let g = P('prop-hedge', 70, 60, 36) + P('prop-hedge', 190, 60, 36) + P('prop-shrub', 280, 60, 25.6) + P('prop-shrub', 316, 60, 32) + P('prop-tree', 364, 60, 52);
+  return `<section style="background:#${bg}"><h2><b>Round 3</b> · referees vs every party colour (stage size)</h2>${svg('0 0 400 106', a, bg)}`
+    + `<h2><b>Reactions</b> · char-p (Moinho) · char-cit</h2>${svg('0 0 400 106', b, bg)}${svg('0 0 400 184', c, bg)}${svg('0 0 400 184', d, bg)}`
+    + `<h2><b>bld-conselho</b> · back → seated → front, 1:1</h2>${svg('-4 -4 408 308', e, bg)}`
+    + `<h2><b>bld-polling</b> · whole wall, then a phone framing (1:1)</h2>${svg('-20 -60 800 500', room, bg)}${svg('176 80 400 300', room, bg)}`
+    + `<h2><b>Greenery</b> · prop-hedge, prop-shrub</h2>${svg('0 0 400 70', g, bg)}`
+    + `<h2><b>Belém</b> with shrubs · the desks</h2>${svg('0 0 400 200', P('bld-belem', 200, 196, 187.5), bg)}${svg('0 0 400 80', P('char-par', 70, 76, 67) + P('char-par-bell', 200, 76, 67) + P('char-pr-desk', 330, 76, 67), bg)}</section>`;
+}
+
+const main = document.getElementById('main');
+if (!part || part === 'r3') main.insertAdjacentHTML('beforeend', r3(list0()));
+function list0() { return (only ? only.toUpperCase() : 'FFF7DD'); }
+const list = only ? BGS.filter(b => b[0] === only.toUpperCase()) : BGS;
+// #part=seats | close | scenes | lib picks one block; no part shows the seats, the close-ups and then every background
+if (!part || part === 'seats') main.insertAdjacentHTML('beforeend', seatSheet(list[0][0]));
+if (!part || part === 'close') main.insertAdjacentHTML('beforeend', closeUps(list[0][0]));
+if (!part || part === 'scenes') main.insertAdjacentHTML('beforeend', scenes(list[0][0]));
+if (!part || part === 'lib') list.forEach(([c, n]) => main.insertAdjacentHTML('beforeend', panel(c, n)));
+</script>
+</body>
+</html>

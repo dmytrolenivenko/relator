@@ -1,0 +1,1221 @@
+{
+  "generatedAt": "2026-10-15T10:02:32.448Z",
+  "firstYear": 2022,
+  "parties": [
+    "PSD",
+    "CH",
+    "PS",
+    "IL",
+    "L",
+    "PCP",
+    "CDS-PP",
+    "BE",
+    "PAN",
+    "JPP"
+  ],
+  "areas": [
+    {
+      "code": "01",
+      "name": {
+        "value": "SERVIÇOS GERAIS DAS ADMINISTRAÇÕES PÚBLICAS",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Órgãos executivos e legislativos, assuntos financeiros e fiscais, assuntos externos",
+          "Ajuda económica externa",
+          "Serviços gerais",
+          "Investigação básica",
+          "Serviços públicos gerais de investigação e desenvolvimento",
+          "Serviços da administração pública em geral n.e.",
+          "Operações de dívida pública",
+          "Transferências de carácter geral entre diferentes níveis das administrações públicas"
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    },
+    {
+      "code": "02",
+      "name": {
+        "value": "DEFESA",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Defesa militar",
+          "Defesa civil",
+          "Ajuda militar ao estrangeiro",
+          "Investigação e desenvolvimento em defesa",
+          "Serviços de defesa n.e."
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    },
+    {
+      "code": "03",
+      "name": {
+        "value": "SEGURANÇA E ORDEM PÚBLICA",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Segurança pública",
+          "Serviços de bombeiros",
+          "Tribunais",
+          "Prisões",
+          "Investigação e desenvolvimento em segurança e ordem pública",
+          "Serviços de segurança e ordem pública n.e."
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    },
+    {
+      "code": "04",
+      "name": {
+        "value": "ASSUNTOS ECONÓMICOS",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Assuntos económicos gerais, comerciais e laborais",
+          "Agricultura, silvicultura, pesca e caça",
+          "Combustíveis e energia",
+          "Indústrias extrativas, indústria transformadora e construção",
+          "Transportes",
+          "Comunicações",
+          "Outras atividades",
+          "Investigação e desenvolvimento em assuntos económicos",
+          "Assuntos económicos n.e."
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    },
+    {
+      "code": "05",
+      "name": {
+        "value": "PROTEÇÃO DO AMBIENTE",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Gestão de resíduos",
+          "Gestão de águas residuais",
+          "Redução da poluição",
+          "Proteção da biodiversidade biológica e da paisagem",
+          "Investigação e desenvolvimento em proteção do ambiente",
+          "Serviços de proteção do ambiente n.e."
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    },
+    {
+      "code": "06",
+      "name": {
+        "value": "HABITAÇÃO E INFRAESTRUTURAS COLETIVAS",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Desenvolvimento da habitação",
+          "Desenvolvimento coletivo",
+          "Abastecimento de água",
+          "Iluminação das vias públicas",
+          "Investigação e desenvolvimento em habitação e desenvolvimento coletivo",
+          "Serviços de habitação e desenvolvimento coletivo, n.e."
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    },
+    {
+      "code": "07",
+      "name": {
+        "value": "SAÚDE",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Produtos, instrumentos e equipamentos médicos",
+          "Serviços de saúde ambulatórios",
+          "Serviços dos hospitais",
+          "Serviços de saúde pública",
+          "Investigação e desenvolvimento em saúde",
+          "Serviços de saúde n.e."
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    },
+    {
+      "code": "08",
+      "name": {
+        "value": "DESPORTO, RECREAÇÃO, CULTURA E RELIGIÃO",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Serviços recreativos e desportivos",
+          "Serviços culturais",
+          "Serviços de difusão e publicação",
+          "Serviços religiosos e outros serviços prestados à comunidade",
+          "Investigação e desenvolvimento em serviços recreativos, culturais e religiosos",
+          "Assuntos e serviços recreativos, culturais e religiosos n.e."
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    },
+    {
+      "code": "09",
+      "name": {
+        "value": "EDUCAÇÃO",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Ensino primário e pré-primário",
+          "Ensino secundário",
+          "Ensino pós-secundário não superior",
+          "Ensino superior",
+          "Ensino não definido por níveis",
+          "Serviços anexos à educação",
+          "Investigação e desenvolvimento em educação",
+          "Serviços de educação n.e."
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    },
+    {
+      "code": "10",
+      "name": {
+        "value": "PROTEÇÃO SOCIAL",
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Descrição"
+        }
+      },
+      "includes": {
+        "value": [
+          "Doença e incapacidade",
+          "Velhice",
+          "Sobrevivência",
+          "Família e infância",
+          "Desemprego",
+          "Habitação",
+          "Exclusão social não especificada",
+          "Investigação e desenvolvimento em proteção social",
+          "Serviços de proteção social n.e."
+        ],
+        "src": {
+          "source": "eu-sec2010:334f4ad4ef25",
+          "field": "Anexo A, capítulo 23: Classificação das funções das administrações públicas (COFOG), grupos de cada divisão"
+        }
+      }
+    }
+  ],
+  "groupMoney": {
+    "year": 2024,
+    "byArea": {
+      "10": [
+        33.6,
+        10792.1,
+        1169,
+        804.1,
+        3.2,
+        92.3,
+        26.5,
+        3.2,
+        350
+      ],
+      "01": [
+        3765.2,
+        109.7,
+        509.5,
+        981,
+        41.9,
+        6,
+        6521.6,
+        19738.6
+      ],
+      "02": [
+        2129.5,
+        null,
+        240,
+        23.5,
+        132.7
+      ],
+      "03": [
+        2677.2,
+        220.7,
+        831.8,
+        364,
+        14,
+        281.8
+      ],
+      "04": [
+        2022,
+        588.3,
+        515.7,
+        65.6,
+        3940.4,
+        147,
+        250.8,
+        570.3,
+        null
+      ],
+      "05": [
+        5.5,
+        14.5,
+        489,
+        3.8,
+        244.1,
+        98.2
+      ],
+      "06": [
+        82.9,
+        0.3,
+        13.7,
+        null,
+        15.3,
+        8.2
+      ],
+      "07": [
+        1485.8,
+        4645,
+        11005.7,
+        85.7,
+        674.7,
+        525.9
+      ],
+      "08": [
+        60.7,
+        293.2,
+        263.6,
+        50.2,
+        274.6,
+        92.2
+      ],
+      "09": [
+        3020.4,
+        3723.7,
+        0.4,
+        1990.2,
+        329.8,
+        244.7,
+        72.6,
+        291.8
+      ]
+    },
+    "src": {
+      "source": "eurostat-cofog:7108a43c5929",
+      "field": "cofog99 = GF0101 … GF1009 · time = 2024 · sector = S1311 (administração central) · na_item = TE (despesa total) · unit = MIO_EUR"
+    }
+  },
+  "years": [
+    {
+      "year": 2022,
+      "plan": {
+        "byArea": {
+          "10": 10912.9,
+          "01": 26665.3,
+          "02": 2185.3,
+          "03": 4040.3,
+          "04": 9156.4,
+          "05": 1137.5,
+          "06": 482.1,
+          "07": 14234.1,
+          "08": 731.9,
+          "09": 9755
+        },
+        "total": 79300.8,
+        "src": {
+          "source": "eo-oe-2022:d2339a6aa8a6",
+          "field": "Código, Descrição, Orçamento Aprovado",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        }
+      },
+      "spent": {
+        "byArea": {
+          "10": 11220.5,
+          "01": 25885.7,
+          "02": 2165.1,
+          "03": 3896.3,
+          "04": 8364.6,
+          "05": 2537,
+          "06": 204.1,
+          "07": 14654.3,
+          "08": 621.7,
+          "09": 9238.5
+        },
+        "total": 78787.8,
+        "src": {
+          "source": "eo-cge-2022:e7b04a2deaad",
+          "field": "Código, Descrição, Valor CGE",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        },
+        "untilMonth": null
+      },
+      "vote": {
+        "law": {
+          "value": "Proposta de Lei 4/XV",
+          "src": {
+            "source": "ar-oe-2022:a760a7653036",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "date": {
+          "value": "2022-05-27",
+          "src": {
+            "source": "ar-oe-2022:a760a7653036",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "result": {
+          "value": "Aprovado",
+          "src": {
+            "source": "ar-oe-2022:a760a7653036",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "line": {
+          "value": "Contra:PSD, CH, IL, PCP, BE\nAbstenção:3-PSD, PAN, L, Sérgio Marques (PSD), Sara Madruga Da Costa (PSD), Patrícia Dantas (PSD)\nA Favor: PS",
+          "src": {
+            "source": "ar-oe-2022:a760a7653036",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)",
+            "rule": "Posição de cada partido = a coluna da linha oficial onde a sigla aparece sem número (mesma regra das outras votações do site)."
+          }
+        },
+        "positions": {
+          "PSD": "C",
+          "CH": "C",
+          "PS": "F",
+          "IL": "C",
+          "L": "A",
+          "PCP": "C",
+          "BE": "C",
+          "PAN": "A"
+        },
+        "dissent": [
+          {
+            "name": "Sérgio Marques",
+            "party": "PSD",
+            "position": "A"
+          },
+          {
+            "name": "Sara Madruga Da Costa",
+            "party": "PSD",
+            "position": "A"
+          },
+          {
+            "name": "Patrícia Dantas",
+            "party": "PSD",
+            "position": "A"
+          }
+        ],
+        "counts": {
+          "PSD": {
+            "A": 3
+          }
+        },
+        "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=121394",
+        "seats": {
+          "value": {
+            "PS": 120,
+            "PSD": 77,
+            "CH": 12,
+            "IL": 8,
+            "PCP": 6,
+            "BE": 5,
+            "L": 1,
+            "PAN": 1
+          },
+          "src": {
+            "source": "ar-base-xv:6a5d10edcd1a",
+            "field": "Deputados[] (DepSituacao, DepGP)",
+            "rule": "Deputados com situação em vigor no dia da votação a começar por «Efetivo» (DepSituacao), contados pelo grupo parlamentar em que estavam nesse dia (DepGP). Aprovado quando a favor > contra. «Decidiu»: um partido que se absteve e que, votando contra com todos os seus deputados, faria os votos contra igualar ou passar os a favor."
+          }
+        },
+        "tally": {
+          "for": 120,
+          "abstain": 5,
+          "against": 105,
+          "total": 230,
+          "majorityAlone": true,
+          "decisive": []
+        }
+      }
+    },
+    {
+      "year": 2023,
+      "plan": {
+        "byArea": {
+          "10": 11615.6,
+          "01": 28185.6,
+          "02": 2251.4,
+          "03": 4344.1,
+          "04": 10149.8,
+          "05": 1568.7,
+          "06": 580.1,
+          "07": 15598,
+          "08": 873.4,
+          "09": 9851.4
+        },
+        "total": 85018.1,
+        "src": {
+          "source": "eo-oe-2023:c112de2bbf4d",
+          "field": "Código, Descrição, Orçamento Aprovado",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        }
+      },
+      "spent": {
+        "byArea": {
+          "10": 11709.5,
+          "01": 27293.4,
+          "02": 2038.4,
+          "03": 4172.9,
+          "04": 8577.7,
+          "05": 1225.2,
+          "06": 356.3,
+          "07": 15567,
+          "08": 667.7,
+          "09": 9340.4
+        },
+        "total": 80948.5,
+        "src": {
+          "source": "eo-cge-2023:a9b98d250b82",
+          "field": "Código, Descrição, Valor CGE",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        },
+        "untilMonth": null
+      },
+      "vote": {
+        "law": {
+          "value": "Proposta de Lei 38/XV",
+          "src": {
+            "source": "ar-oe-2023:55117907f7d4",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "date": {
+          "value": "2022-11-25",
+          "src": {
+            "source": "ar-oe-2023:55117907f7d4",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "result": {
+          "value": "Aprovado",
+          "src": {
+            "source": "ar-oe-2023:55117907f7d4",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "line": {
+          "value": "Contra:PSD, CH, IL, PCP, BE\nAbstenção:PAN, L\nA Favor: PS",
+          "src": {
+            "source": "ar-oe-2023:55117907f7d4",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)",
+            "rule": "Posição de cada partido = a coluna da linha oficial onde a sigla aparece sem número (mesma regra das outras votações do site)."
+          }
+        },
+        "positions": {
+          "PSD": "C",
+          "CH": "C",
+          "PS": "F",
+          "IL": "C",
+          "L": "A",
+          "PCP": "C",
+          "BE": "C",
+          "PAN": "A"
+        },
+        "dissent": [],
+        "counts": {},
+        "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=152005",
+        "seats": {
+          "value": {
+            "PS": 120,
+            "PSD": 77,
+            "PCP": 6,
+            "CH": 12,
+            "IL": 8,
+            "BE": 5,
+            "L": 1,
+            "PAN": 1
+          },
+          "src": {
+            "source": "ar-base-xv:6a5d10edcd1a",
+            "field": "Deputados[] (DepSituacao, DepGP)",
+            "rule": "Deputados com situação em vigor no dia da votação a começar por «Efetivo» (DepSituacao), contados pelo grupo parlamentar em que estavam nesse dia (DepGP). Aprovado quando a favor > contra. «Decidiu»: um partido que se absteve e que, votando contra com todos os seus deputados, faria os votos contra igualar ou passar os a favor."
+          }
+        },
+        "tally": {
+          "for": 120,
+          "abstain": 2,
+          "against": 108,
+          "total": 230,
+          "majorityAlone": true,
+          "decisive": []
+        }
+      }
+    },
+    {
+      "year": 2024,
+      "plan": {
+        "byArea": {
+          "10": 12642.2,
+          "01": 30230.6,
+          "02": 2427.5,
+          "03": 4744.4,
+          "04": 11248.1,
+          "05": 2465.4,
+          "06": 1384.3,
+          "07": 16553.2,
+          "08": 893.3,
+          "09": 10494.1
+        },
+        "total": 93083.1,
+        "src": {
+          "source": "eo-oe-2024:c3d6e94f2d8f",
+          "field": "Código, Descrição, Orçamento Aprovado",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        }
+      },
+      "spent": {
+        "byArea": {
+          "10": 13237.6,
+          "01": 29422.6,
+          "02": 2725.2,
+          "03": 4614.4,
+          "04": 8612.9,
+          "05": 2032.6,
+          "06": 963.9,
+          "07": 16453.7,
+          "08": 718.9,
+          "09": 10263.3
+        },
+        "total": 89045.1,
+        "src": {
+          "source": "eo-cge-2024:d88220568e0a",
+          "field": "Código, Descrição, Valor CGE",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        },
+        "untilMonth": null
+      },
+      "vote": {
+        "law": {
+          "value": "Proposta de Lei 109/XV",
+          "src": {
+            "source": "ar-oe-2024:d87486a546c5",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "date": {
+          "value": "2023-11-29",
+          "src": {
+            "source": "ar-oe-2024:d87486a546c5",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "result": {
+          "value": "Aprovado",
+          "src": {
+            "source": "ar-oe-2024:d87486a546c5",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "line": {
+          "value": "Contra:PSD, CH, IL, PCP, BE\nAbstenção:PAN, L\nA Favor: PS",
+          "src": {
+            "source": "ar-oe-2024:d87486a546c5",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)",
+            "rule": "Posição de cada partido = a coluna da linha oficial onde a sigla aparece sem número (mesma regra das outras votações do site)."
+          }
+        },
+        "positions": {
+          "PSD": "C",
+          "CH": "C",
+          "PS": "F",
+          "IL": "C",
+          "L": "A",
+          "PCP": "C",
+          "BE": "C",
+          "PAN": "A"
+        },
+        "dissent": [],
+        "counts": {},
+        "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=253373",
+        "seats": {
+          "value": {
+            "PS": 120,
+            "PSD": 77,
+            "PCP": 6,
+            "BE": 5,
+            "CH": 12,
+            "IL": 8,
+            "L": 1,
+            "PAN": 1
+          },
+          "src": {
+            "source": "ar-base-xv:6a5d10edcd1a",
+            "field": "Deputados[] (DepSituacao, DepGP)",
+            "rule": "Deputados com situação em vigor no dia da votação a começar por «Efetivo» (DepSituacao), contados pelo grupo parlamentar em que estavam nesse dia (DepGP). Aprovado quando a favor > contra. «Decidiu»: um partido que se absteve e que, votando contra com todos os seus deputados, faria os votos contra igualar ou passar os a favor."
+          }
+        },
+        "tally": {
+          "for": 120,
+          "abstain": 2,
+          "against": 108,
+          "total": 230,
+          "majorityAlone": true,
+          "decisive": []
+        }
+      }
+    },
+    {
+      "year": 2025,
+      "plan": {
+        "byArea": {
+          "10": 13546.3,
+          "01": 32788.2,
+          "02": 2601.2,
+          "03": 5279.3,
+          "04": 12353.2,
+          "05": 2587.3,
+          "06": 1604.8,
+          "07": 17281.3,
+          "08": 1014.9,
+          "09": 11135
+        },
+        "total": 100191.5,
+        "src": {
+          "source": "eo-oe-2025:2ccb81534458",
+          "field": "Código, Descrição, Orçamento Aprovado",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        }
+      },
+      "spent": {
+        "byArea": {
+          "10": 13882.7,
+          "01": 31321.6,
+          "02": 3579.3,
+          "03": 4999.3,
+          "04": 8691.4,
+          "05": 1481.9,
+          "06": 1292.6,
+          "07": 17609.4,
+          "08": 874,
+          "09": 10715.4
+        },
+        "total": 94447.6,
+        "src": {
+          "source": "eo-cge-2025:82cd1fecb362",
+          "field": "Código, Descrição, Valor CGE",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        },
+        "untilMonth": null
+      },
+      "vote": {
+        "law": {
+          "value": "Proposta de Lei 26/XVI",
+          "src": {
+            "source": "ar-oe-2025:a51b2544c575",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "date": {
+          "value": "2024-11-29",
+          "src": {
+            "source": "ar-oe-2025:a51b2544c575",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "result": {
+          "value": "Aprovado",
+          "src": {
+            "source": "ar-oe-2025:a51b2544c575",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)"
+          }
+        },
+        "line": {
+          "value": "Contra:CH, IL, BE, PCP, L, PAN\nAbstenção:PS\nA Favor: PSD, CDS-PP",
+          "src": {
+            "source": "ar-oe-2025:a51b2544c575",
+            "field": "Fase \"Votação final global\": data, resultado e linha de votação (página da iniciativa)",
+            "rule": "Posição de cada partido = a coluna da linha oficial onde a sigla aparece sem número (mesma regra das outras votações do site)."
+          }
+        },
+        "positions": {
+          "PSD": "F",
+          "CH": "C",
+          "PS": "A",
+          "IL": "C",
+          "L": "C",
+          "PCP": "C",
+          "CDS-PP": "F",
+          "BE": "C",
+          "PAN": "C"
+        },
+        "dissent": [],
+        "counts": {},
+        "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=304233",
+        "seats": {
+          "value": {
+            "PSD": 78,
+            "PS": 78,
+            "L": 4,
+            "CDS-PP": 2,
+            "CH": 50,
+            "IL": 8,
+            "BE": 5,
+            "PCP": 4,
+            "PAN": 1
+          },
+          "src": {
+            "source": "ar-base-xvi:becc7b4c5af0",
+            "field": "Deputados[] (DepSituacao, DepGP)",
+            "rule": "Deputados com situação em vigor no dia da votação a começar por «Efetivo» (DepSituacao), contados pelo grupo parlamentar em que estavam nesse dia (DepGP). Aprovado quando a favor > contra. «Decidiu»: um partido que se absteve e que, votando contra com todos os seus deputados, faria os votos contra igualar ou passar os a favor."
+          }
+        },
+        "tally": {
+          "for": 80,
+          "abstain": 78,
+          "against": 72,
+          "total": 230,
+          "majorityAlone": false,
+          "decisive": [
+            "PS"
+          ]
+        }
+      }
+    },
+    {
+      "year": 2026,
+      "plan": {
+        "byArea": {
+          "10": 14317.9,
+          "01": 34593.1,
+          "02": 3384.9,
+          "03": 5495.1,
+          "04": 12267.1,
+          "05": 2392,
+          "06": 1534.1,
+          "07": 17799.3,
+          "08": 1092.1,
+          "09": 11372.8
+        },
+        "total": 104248.4,
+        "src": {
+          "source": "eo-oe-2026:b1b19b5d7adc",
+          "field": "Código, Descrição, Orçamento Aprovado",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        }
+      },
+      "spent": {
+        "byArea": {
+          "10": 8954.5,
+          "01": 22288.2,
+          "02": 1422.3,
+          "03": 3216.3,
+          "04": 5846.3,
+          "05": 966.9,
+          "06": 874.9,
+          "07": 12416.1,
+          "08": 542.2,
+          "09": 7447.6
+        },
+        "total": 63975.3,
+        "src": {
+          "source": "eo-exec-2026:3487463bf335",
+          "field": "Código, Descrição, Mês Atual (despesa acumulada até ao fim do mês)",
+          "rule": "Total = soma das dez áreas (códigos 01 a 10). A linha \"Diferenças de consolidação\" (código 99) fica de fora."
+        },
+        "untilMonth": 8
+      },
+      "vote": {
+        "law": {
+          "value": "Proposta de Lei 37/XVII",
+          "src": {
+            "source": "ar-iniciativas:1f208633c4a3",
+            "field": "IniEventos[] (Fase \"Votação final global\") · Votacao[].data, resultado, detalhe"
+          }
+        },
+        "date": {
+          "value": "2025-11-27",
+          "src": {
+            "source": "ar-iniciativas:1f208633c4a3",
+            "field": "IniEventos[] (Fase \"Votação final global\") · Votacao[].data, resultado, detalhe"
+          }
+        },
+        "result": {
+          "value": "Aprovado",
+          "src": {
+            "source": "ar-iniciativas:1f208633c4a3",
+            "field": "IniEventos[] (Fase \"Votação final global\") · Votacao[].data, resultado, detalhe"
+          }
+        },
+        "line": {
+          "value": "A Favor: PSD, CDS-PP\nContra:CH, IL, L, PCP, BE, PAN, JPP\nAbstenção:PS",
+          "src": {
+            "source": "ar-iniciativas:1f208633c4a3",
+            "field": "IniEventos[] (Fase \"Votação final global\") · Votacao[].data, resultado, detalhe",
+            "rule": "Posição de cada partido = a coluna da linha oficial onde a sigla aparece sem número (mesma regra das outras votações do site)."
+          }
+        },
+        "positions": {
+          "PSD": "F",
+          "CH": "C",
+          "PS": "A",
+          "IL": "C",
+          "L": "C",
+          "PCP": "C",
+          "CDS-PP": "F",
+          "BE": "C",
+          "PAN": "C",
+          "JPP": "C"
+        },
+        "dissent": [],
+        "counts": {},
+        "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315671",
+        "seats": {
+          "value": {
+            "CH": 60,
+            "PS": 58,
+            "PSD": 89,
+            "IL": 9,
+            "BE": 1,
+            "CDS-PP": 2,
+            "L": 6,
+            "PAN": 1,
+            "PCP": 3,
+            "JPP": 1
+          },
+          "src": {
+            "source": "ar-base:f20d5205cf31",
+            "field": "Deputados[] (DepSituacao, DepGP)",
+            "rule": "Deputados com situação em vigor no dia da votação a começar por «Efetivo» (DepSituacao), contados pelo grupo parlamentar em que estavam nesse dia (DepGP). Aprovado quando a favor > contra. «Decidiu»: um partido que se absteve e que, votando contra com todos os seus deputados, faria os votos contra igualar ou passar os a favor."
+          }
+        },
+        "tally": {
+          "for": 91,
+          "abstain": 58,
+          "against": 81,
+          "total": 230,
+          "majorityAlone": false,
+          "decisive": [
+            "PS"
+          ]
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "eo-oe-2026:b1b19b5d7adc",
+      "name": "Entidade Orçamental · OE2026 - Despesa por classificação funcional (contabilidade pública)",
+      "page": "https://dados.gov.pt/datasets/orcamento-do-estado-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/orcamento-do-estado-despesa-por-classificacao-funcional/20260312-190751/dados-conhecer-orcamento-2026-funcional.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "dados-conhecer-orcamento-2026-funcional.xls",
+      "copy": "data/raw/b1b19b5d7adc-dados-conhecer-orcamento-2026-funcional.xls",
+      "bytes": 28160,
+      "sha256": "b1b19b5d7adcdebfec47e1d365537ce48ceedade7e706fb7be841ce9c5e4777c",
+      "fetchedAt": "2026-10-15T10:02:20.192Z"
+    },
+    {
+      "id": "eo-oe-2025:2ccb81534458",
+      "name": "Entidade Orçamental · OE2025 - Despesa por classificação funcional (contabilidade pública)",
+      "page": "https://dados.gov.pt/datasets/orcamento-do-estado-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/orcamento-do-estado-despesa-por-classificacao-funcional/20250530-180028/dados-conhecer-orcamento-2025-funcional.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "dados-conhecer-orcamento-2025-funcional.xls",
+      "copy": "data/raw/2ccb81534458-dados-conhecer-orcamento-2025-funcional.xls",
+      "bytes": 48640,
+      "sha256": "2ccb81534458d7a47d3ff3c25dbeabf7238b2e7466d5e7298d7a11cc94fca9d9",
+      "fetchedAt": "2026-10-15T10:02:21.221Z"
+    },
+    {
+      "id": "eo-oe-2024:c3d6e94f2d8f",
+      "name": "Entidade Orçamental · OE2024 - Despesa por classificação funcional (contabilidade pública",
+      "page": "https://dados.gov.pt/datasets/orcamento-do-estado-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/orcamento-do-estado-despesa-por-classificacao-funcional/20240305-151516/dados-conhecer-orcamento-2024-funcional.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "dados-conhecer-orcamento-2024-funcional.xls",
+      "copy": "data/raw/c3d6e94f2d8f-dados-conhecer-orcamento-2024-funcional.xls",
+      "bytes": 48640,
+      "sha256": "c3d6e94f2d8f663889e9709de5d01fe5038a730983c45ce4855a88ca88ecbe82",
+      "fetchedAt": "2026-10-15T10:02:22.215Z"
+    },
+    {
+      "id": "eo-oe-2023:c112de2bbf4d",
+      "name": "Entidade Orçamental · OE2023 - Despesa por classificação funcional (contabilidade pública",
+      "page": "https://dados.gov.pt/datasets/orcamento-do-estado-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/orcamento-do-estado-despesa-por-classificacao-funcional/20230207-102603/dados-conhecer-orcamento-2023-funcional.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "dados-conhecer-orcamento-2023-funcional.xls",
+      "copy": "data/raw/c112de2bbf4d-dados-conhecer-orcamento-2023-funcional.xls",
+      "bytes": 48640,
+      "sha256": "c112de2bbf4d599cd1d1a81a484f64e5b942ef4ee8331600eb185d097c48361a",
+      "fetchedAt": "2026-10-15T10:02:23.212Z"
+    },
+    {
+      "id": "eo-oe-2022:d2339a6aa8a6",
+      "name": "Entidade Orçamental · OE2022 - Despesa por classificação funcional (contabilidade pública)",
+      "page": "https://dados.gov.pt/datasets/orcamento-do-estado-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/orcamento-do-estado-despesa-por-classificacao-funcional/20221027-110028/dados-conhecer-orcamento-2022-funcional.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "dados-conhecer-orcamento-2022-funcional.xls",
+      "copy": "data/raw/d2339a6aa8a6-dados-conhecer-orcamento-2022-funcional.xls",
+      "bytes": 48640,
+      "sha256": "d2339a6aa8a6ec1758724e232ae22595e59ee55f23d5cab94c7eb890db78bb09",
+      "fetchedAt": "2026-10-15T10:02:24.307Z"
+    },
+    {
+      "id": "eo-cge-2025:82cd1fecb362",
+      "name": "Entidade Orçamental · CGE2025 - Despesa por classificação funcional (contabilidade pública)",
+      "page": "https://dados.gov.pt/datasets/conta-geral-do-estado-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/conta-geral-do-estado-despesa-por-classificacao-funcional/20260608-192047/dados-conhecer-cge-2025-funcional.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "dados-conhecer-cge-2025-funcional.xls",
+      "copy": "data/raw/82cd1fecb362-dados-conhecer-cge-2025-funcional.xls",
+      "bytes": 54272,
+      "sha256": "82cd1fecb36282f62d6b2118e6dd004436bca08a28394e05cb1a2e0f16024230",
+      "fetchedAt": "2026-10-15T10:02:26.726Z"
+    },
+    {
+      "id": "eo-cge-2024:d88220568e0a",
+      "name": "Entidade Orçamental · CGE2024 - Despesa por classificação funcional (contabilidade pública)",
+      "page": "https://dados.gov.pt/datasets/conta-geral-do-estado-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/conta-geral-do-estado-despesa-por-classificacao-funcional/20250630-110629/dados-conhecer-cge-2024-funcional.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "dados-conhecer-cge-2024-funcional.xls",
+      "copy": "data/raw/d88220568e0a-dados-conhecer-cge-2024-funcional.xls",
+      "bytes": 54272,
+      "sha256": "d88220568e0a95284a042497d73509e38652ccf9232a517fcb819eed85d9c873",
+      "fetchedAt": "2026-10-15T10:02:27.254Z"
+    },
+    {
+      "id": "eo-cge-2023:a9b98d250b82",
+      "name": "Entidade Orçamental · CGE2023 - Despesa por classificação funcional (contabilidade pública)",
+      "page": "https://dados.gov.pt/datasets/conta-geral-do-estado-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/conta-geral-do-estado-despesa-por-classificacao-funcional/20240617-211319/dados-conhecer-cge-2023-funcional.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "dados-conhecer-cge-2023-funcional.xls",
+      "copy": "data/raw/a9b98d250b82-dados-conhecer-cge-2023-funcional.xls",
+      "bytes": 54272,
+      "sha256": "a9b98d250b829c959fdee8c028ecf7abc188554c1e4e9b8ce62dfa421d7887f2",
+      "fetchedAt": "2026-10-15T10:02:28.239Z"
+    },
+    {
+      "id": "eo-cge-2022:e7b04a2deaad",
+      "name": "Entidade Orçamental · CGE2022 - Despesa por classificação funcional (contabilidade pública)",
+      "page": "https://dados.gov.pt/datasets/conta-geral-do-estado-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/conta-geral-do-estado-despesa-por-classificacao-funcional/20230606-143926/dados-conhecer-cge-2022-funcional.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "dados-conhecer-cge-2022-funcional.xls",
+      "copy": "data/raw/e7b04a2deaad-dados-conhecer-cge-2022-funcional.xls",
+      "bytes": 54272,
+      "sha256": "e7b04a2deaad79908258c5f9bc0b4fd25bb981d8265b05887631481a3180f186",
+      "fetchedAt": "2026-10-15T10:02:29.254Z"
+    },
+    {
+      "id": "eo-exec-2026:3487463bf335",
+      "name": "Entidade Orçamental · Execução Orçamental de agosto 2026 - despesa por classificação funcional",
+      "page": "https://dados.gov.pt/datasets/execucao-orcamental-despesa-por-classificacao-funcional",
+      "url": "https://dados.gov.pt/s/resources/execucao-orcamental-despesa-por-classificacao-funcional/20261006-173521-d8703e12/execucao-funcional-202608.xls",
+      "licence": "Licença CC-BY indicada em dados.gov.pt (citar a fonte: Entidade Orçamental)",
+      "fileName": "execucao-funcional-202608.xls",
+      "copy": "data/raw/3487463bf335-execucao-funcional-202608.xls",
+      "bytes": 53248,
+      "sha256": "3487463bf3359a00a06c08833e65fdb8069c4e25ed2205954ecca3237035832b",
+      "fetchedAt": "2026-10-15T10:02:31.255Z"
+    },
+    {
+      "id": "ar-oe-2022:a760a7653036",
+      "name": "Assembleia da República · Proposta de Lei 4/XV (Orçamento do Estado para 2022)",
+      "page": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=121394",
+      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=121394",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "note": "Cópia da página oficial guardada pelo Relator.pt: a votação final global não muda, e o site do Parlamento falha muitas vezes nesta página. A página tem partes que mudam a cada pedido, por isso uma nova cópia nunca dá a mesma impressão digital.",
+      "fileName": "DetalheIniciativa-BID121394.html",
+      "copy": "data/raw/a760a7653036-DetalheIniciativa-BID121394.html",
+      "bytes": 1071101,
+      "sha256": "a760a765303686d9a61d6e7f5425fa21fa84eb77e1200aa7cbd81a475ed0cf1c",
+      "fetchedAt": "2026-10-14T15:21:26Z"
+    },
+    {
+      "id": "ar-oe-2023:55117907f7d4",
+      "name": "Assembleia da República · Proposta de Lei 38/XV (Orçamento do Estado para 2023)",
+      "page": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=152005",
+      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=152005",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "note": "Cópia da página oficial guardada pelo Relator.pt: a votação final global não muda, e o site do Parlamento falha muitas vezes nesta página. A página tem partes que mudam a cada pedido, por isso uma nova cópia nunca dá a mesma impressão digital.",
+      "fileName": "DetalheIniciativa-BID152005.html",
+      "copy": "data/raw/55117907f7d4-DetalheIniciativa-BID152005.html",
+      "bytes": 1014842,
+      "sha256": "55117907f7d4a5e7cd4f25292e74ad4152fb0800e8b5617d92dd9880e0c2b5ac",
+      "fetchedAt": "2026-10-14T15:23:17Z"
+    },
+    {
+      "id": "ar-oe-2024:d87486a546c5",
+      "name": "Assembleia da República · Proposta de Lei 109/XV (Orçamento do Estado para 2024)",
+      "page": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=253373",
+      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=253373",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "note": "Cópia da página oficial guardada pelo Relator.pt: a votação final global não muda, e o site do Parlamento falha muitas vezes nesta página. A página tem partes que mudam a cada pedido, por isso uma nova cópia nunca dá a mesma impressão digital.",
+      "fileName": "DetalheIniciativa-BID253373.html",
+      "copy": "data/raw/d87486a546c5-DetalheIniciativa-BID253373.html",
+      "bytes": 1007537,
+      "sha256": "d87486a546c50c1fb0c790c4fd88748cef88280fcfe599f58df46aa8606271aa",
+      "fetchedAt": "2026-10-14T15:05:07Z"
+    },
+    {
+      "id": "ar-oe-2025:a51b2544c575",
+      "name": "Assembleia da República · Proposta de Lei 26/XVI (Orçamento do Estado para 2025)",
+      "page": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=304233",
+      "url": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=304233",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "note": "Cópia da página oficial guardada pelo Relator.pt: a votação final global não muda, e o site do Parlamento falha muitas vezes nesta página. A página tem partes que mudam a cada pedido, por isso uma nova cópia nunca dá a mesma impressão digital.",
+      "fileName": "DetalheIniciativa-BID304233.html",
+      "copy": "data/raw/a51b2544c575-DetalheIniciativa-BID304233.html",
+      "bytes": 1135731,
+      "sha256": "a51b2544c57573708256c95ebf55c81d876220629620d07d3c3badadbd53a118",
+      "fetchedAt": "2026-10-14T15:04:05Z"
+    },
+    {
+      "id": "ar-iniciativas:1f208633c4a3",
+      "name": "Assembleia da República · Iniciativas",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=sY9SEilOidFyvYss6S3oHiMToIrz0EDgT9USteZo51182pBafC3Vb8uoqYEKLfBVsGq0HWy%2bpDX6EQjU9ynBa18%2b03IjzqsK9ri6z2s5DT%2fx2reQ%2bNkMbPRVjl5PXX0pK7F0CtMMP9Qt7poM5Mf5fzZewO9t08Izf6nBKBAUBJBSHhq9rnDbkIkbUf46rjPEKBuv0qQapCKjxbQMIF%2fdy0%2bMPBvduqW4f5TdHhitx67pME8fPvIa%2b6bTD%2fdJ6l%2b6d3GBCrWd%2fX0knSMvVLMlDohHUCpWlEOG639z%2bexNANRoqrVEFCO5QyWsNJNVO2JMD1%2fd0dRPFbPc8Fe1q0hhiBmKNlAsiClubudGIWc3QbfpoQ2e%2fCVk9sI5vhk8PZr8&fich=IniciativasXVII_json.txt&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "IniciativasXVII_json.txt",
+      "copy": "data/raw/1f208633c4a3-IniciativasXVII_json.txt",
+      "bytes": 96791676,
+      "sha256": "1f208633c4a3407bc1a49061c2b7fc842e8b471208fb1cbd6c40d8a9a6e53f85",
+      "fetchedAt": "2026-10-10T10:30:39.975Z"
+    },
+    {
+      "id": "ar-base-xv:6a5d10edcd1a",
+      "name": "Assembleia da República · Informação Base, XV Legislatura",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
+      "url": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "note": "Cópia guardada pelo Relator.pt do ficheiro de uma legislatura que já terminou (não muda).",
+      "fileName": "InformacaoBaseXV_json.txt",
+      "copy": "data/raw/6a5d10edcd1a-InformacaoBaseXV_json.txt",
+      "bytes": 530791,
+      "sha256": "6a5d10edcd1acd935592260f0924f6bec2b3e6df5c0d2fae6b589d648ccb5cde",
+      "fetchedAt": "2026-10-15T10:00:00Z"
+    },
+    {
+      "id": "ar-base-xvi:becc7b4c5af0",
+      "name": "Assembleia da República · Informação Base, XVI Legislatura",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
+      "url": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "note": "Cópia guardada pelo Relator.pt do ficheiro de uma legislatura que já terminou (não muda).",
+      "fileName": "InformacaoBaseXVI_json.txt",
+      "copy": "data/raw/becc7b4c5af0-InformacaoBaseXVI_json.txt",
+      "bytes": 600300,
+      "sha256": "becc7b4c5af04bfa7a01f3c633a0518bcec8bedf700fce0e8a264e130e620dba",
+      "fetchedAt": "2026-10-15T10:00:00Z"
+    },
+    {
+      "id": "ar-base:f20d5205cf31",
+      "name": "Assembleia da República · Informação Base",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=CnGf78%2bpzi8AoykrNdekHSiSjuNUkNdTcfyHiKOPHaGS91uxMiOdkSEHc0Ez4UzsP2HMjzyyUv1xeDWcH6QuDzowcVm%2fE3HD8MUZYVE0hAEfAJsq0aTIta8aX407tuEORGgbkS1vLja9b6XoyKEj5eFh6iNWUcWJOSrVUrtOFwMsAckcVIIWYd6jVV8IhsrPJN5772sakPSeVR9QHkBA7K8U2cpMMwuralm7j%2fNc3zcQ2UcLFJMSveb8dephsL6%2fmb%2fMhaJijYiVy%2flWRR7eDX8BN4L3%2flnx1Y%2fzqUkUlpZNRbkVNKCVz2vXdIv%2b6X%2bDffc6q5FqzdqcTqcnQMnBxpD1OflHHjrlpDszyQ%2b%2b%2bNI543B3p7S99lDvX4Xtdz7pMZ60JlNngrBdX%2faPCp0KMx5gTvmyOrTH3JxzMmoMWZM%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "InformacaoBaseXVII_json.txt",
+      "copy": "data/raw/f20d5205cf31-InformacaoBaseXVII_json.txt",
+      "bytes": 565693,
+      "sha256": "f20d5205cf31ceafbb691899c6bacdbc93ca21e3009ea035c3114a77b41d7a29",
+      "fetchedAt": "2026-10-10T10:29:47.010Z"
+    },
+    {
+      "id": "eu-sec2010:334f4ad4ef25",
+      "name": "Regulamento (UE) n.º 549/2013 (SEC 2010), versão portuguesa",
+      "page": "https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32013R0549",
+      "url": "http://publications.europa.eu/resource/celex/32013R0549",
+      "licence": "Reutilização autorizada desde que a fonte seja indicada (Decisão 2011/833/UE)",
+      "note": "Cópia do Serviço das Publicações da UE guardada pelo Relator.pt (o EUR-Lex não deixa programas descarregar a página). O texto do regulamento não muda.",
+      "fileName": "CELEX-32013R0549-PT.xhtml",
+      "copy": "data/raw/334f4ad4ef25-CELEX-32013R0549-PT.xhtml",
+      "bytes": 16209196,
+      "sha256": "334f4ad4ef25e73ea220c02ad1c20b5a2daf0d4a5e4e61e041d4296e0c5cbd63",
+      "fetchedAt": "2026-10-14T17:24:00Z"
+    },
+    {
+      "id": "eurostat-cofog:7108a43c5929",
+      "name": "Eurostat · Despesa das administrações públicas por função (gov_10a_exp), Portugal, administração central",
+      "page": "https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?format=JSON&lang=EN&geo=PT&sector=S1311&na_item=TE&unit=MIO_EUR&sinceTimePeriod=2022",
+      "licence": "Reutilização autorizada desde que a fonte seja indicada (© União Europeia, Eurostat)",
+      "fileName": "eurostat-gov_10a_exp-PT-S1311.json",
+      "copy": "data/raw/7108a43c5929-eurostat-gov_10a_exp-PT-S1311.json",
+      "bytes": 10258,
+      "sha256": "7108a43c592958fabb09d1787f7ec2e21f220fa823fdc94263bc6468df1408ed",
+      "fetchedAt": "2026-10-15T10:02:32.447Z"
+    }
+  ]
+}

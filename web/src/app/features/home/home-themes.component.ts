@@ -36,6 +36,8 @@ import { NO_THEME } from '../votes/vote-receipts';
   styles: `
     :host { display: grid; gap: 10px; min-width: 0; align-content: start; }
     .none .hbar-label { color: var(--muted); }
+    /* Full width on a PC: the same list as a party's themes, in two columns (down the first, then the second). */
+    @media (min-width: 900px) { .hbars { display: block; columns: 2; column-gap: 48px; } .hbars li { break-inside: avoid; padding-bottom: 2px; } }
   `
 })
 export class HomeThemesComponent {

@@ -18,7 +18,7 @@ None of this runs in production.
 | `glossary.mjs` | `web/public/data/glossary.json`: the AR glossary, every paragraph and cross-reference, word for word |
 
 ```bash
-npm run data     # run.mjs (all or nothing), then archive.mjs; stops at the first error
+npm run data     # run.mjs (all or nothing, except budget/contracts: on failure their published copy is kept), then archive.mjs; stops at the first error
 ```
 
 Both scripts find the files on parlamento.pt themselves; no manual download needed.

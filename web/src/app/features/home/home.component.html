@@ -2,11 +2,13 @@
   <section class="hero">
     <div class="intro">
       <h1>Cada voto. Cada partido. Cada deputado. <span class="accent">Tudo verificável.</span></h1>
-      <!-- No intro line: where the data comes from and how to check it is in the (i) next to "Verificado na fonte", on every page. -->
+      <!-- Where the data comes from and how to check it is in the (i) next to "Verificado na fonte", on every page. -->
+      <p class="lede">Como votou cada partido, o que propôs e quem te representa no Parlamento.</p>
       <div class="actions">
-        <a class="btn play" routerLink="/vota-tu" [queryParams]="{ comecar: 1 }"><span class="tag">Vota tu</span>Descobre quem vota como tu</a>
+        <a class="btn play" routerLink="/vota-tu"><span class="tag">Vota tu</span>Descobre quem vota como tu</a>
         <a class="btn" routerLink="/votacoes" [queryParams]="{ tipo: 'todas' }">Ver votações</a>
       </div>
+      <button type="button" class="find" (click)="toDistrict()">Encontra os deputados do teu círculo ›</button>
       <vp-checked [files]="checkedFiles()" />
     </div>
     <vp-hemicycle class="hemi" />
@@ -14,10 +16,10 @@
 
   <section class="entries" aria-label="Explorar">
     <article class="entry game">
-      <span class="label"><span class="tag">Vota tu</span> 10 votações reais</span>
-      <h2><a class="stretch" routerLink="/vota-tu" [queryParams]="{ comecar: 1 }">Vota tu</a></h2>
-      <p>Responde a votações reais sem saber quem as propôs. No fim vês que partidos votaram como tu.</p>
-      <span class="cta" aria-hidden="true">Começar a votar ›</span>
+      <span class="label"><span class="tag">Vota tu</span> 3 jogos</span>
+      <h2><a class="stretch" routerLink="/vota-tu">Vota tu</a></h2>
+      <p>Leis reais, sem saberes quem as propôs: afunila até um partido, desliza cartas ou escolhe às cegas num quadro de taça.</p>
+      <span class="cta" aria-hidden="true">Escolher como jogar ›</span>
     </article>
     <article class="entry">
       <span class="label">

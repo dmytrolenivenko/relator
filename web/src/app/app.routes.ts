@@ -28,20 +28,26 @@ export const routes: Routes = [
     loadComponent: () => import('./features/deputy/deputy.component').then(m => m.DeputyComponent),
     title: 'Relator.pt · Deputado'
   },
+  // The previous hub and its side games, retired for the three games: old shared links land on the hub.
+  { path: 'vota-tu/finalistas', redirectTo: 'vota-tu' },
+  { path: 'vota-tu/adivinha', redirectTo: 'vota-tu' },
+  { path: 'vota-tu/antigo', redirectTo: 'vota-tu' },
   {
     path: 'vota-tu',
-    loadComponent: () => import('./features/game/game.component').then(m => m.GameComponent),
+    loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),
     title: 'Relator.pt · Vota tu'
   },
+  // Parlamento: Votações and Iniciativas are its two tabs, each at its own address (shared links keep working).
+  { path: 'parlamento', redirectTo: 'votacoes' },
   {
     path: 'votacoes',
     loadComponent: () => import('./features/votes/votes.component').then(m => m.VotesComponent),
-    title: 'Relator.pt · Votações'
+    title: 'Relator.pt · Parlamento · Votações'
   },
   {
     path: 'iniciativas',
     loadComponent: () => import('./features/initiatives/initiatives.component').then(m => m.InitiativesComponent),
-    title: 'Relator.pt · Iniciativas'
+    title: 'Relator.pt · Parlamento · Iniciativas'
   },
   {
     path: 'iniciativa/:id',
@@ -52,6 +58,11 @@ export const routes: Routes = [
     path: 'votacao/:id',
     loadComponent: () => import('./features/vote/vote.component').then(m => m.VoteComponent),
     title: 'Relator.pt · Votação'
+  },
+  {
+    path: 'orcamento',
+    loadComponent: () => import('./features/budget/budget.component').then(m => m.BudgetComponent),
+    title: 'Relator.pt · Orçamento do Estado'
   },
   {
     path: 'procurar',

@@ -31,6 +31,12 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
     <div class="section-head"><h2 id="district-title">Os deputados do teu círculo</h2></div>
     <p class="section-note">Os deputados contados nos lugares, por círculo eleitoral e por ordem alfabética.</p>
 
+    <!-- PC: every district as a button, with its seat count; phone: the same choice as a dropdown (CSS shows one). -->
+    <div class="d-chips" role="group" aria-label="Círculo eleitoral">
+      @for (d of districts(); track d) {
+        <button type="button" [attr.aria-pressed]="d === district()" (click)="pick(d)">{{ d }} <small>{{ seats()[d] }}</small></button>
+      }
+    </div>
     <label class="pick" for="district-select">Círculo eleitoral</label>
     <select id="district-select" [value]="district()" (change)="choose($event)">
       <option value="">Escolhe o teu círculo</option>
@@ -43,6 +49,7 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
     </p>
 
     @if (district()) {
+      <p class="dots" aria-hidden="true">@for (r of rows(); track r.id) {<i [style.background]="r.color"></i>}</p>
       <ul class="list" [attr.aria-label]="'Deputados do círculo ' + district()">
         @for (r of rows(); track r.id) {
           <li>
@@ -64,8 +71,21 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
     :host { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     .pick { font-size: 13px; font-weight: 600; color: var(--muted); }
     select { max-width: 100%; }
+    .d-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .d-chips button {
+      display: inline-flex; align-items: baseline; gap: 6px; min-height: 34px; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px;
+      background: var(--surface); color: var(--ink); font: 600 13px var(--sans); cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    .d-chips button small { font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .d-chips button:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .d-chips button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+    .d-chips button[aria-pressed="true"] small { color: inherit; opacity: .85; }
+    @media (min-width: 760px) { .pick, select { display: none; } }
+    @media (max-width: 759px) { .d-chips { display: none; } }
+    .dots { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+    .dots i { width: 12px; height: 12px; border-radius: 50%; }
     .count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 4px 0 0; font-size: 15px; }
-    .list { list-style: none; margin: 0; padding: 0; columns: 2 220px; column-gap: 24px; }
+    .list { list-style: none; margin: 0; padding: 0; columns: 4 220px; column-gap: 24px; }
     .list li {
       display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 8px 0;
       border-bottom: 1px solid var(--line); break-inside: avoid; font-size: 15px;
@@ -131,6 +151,16 @@ export class DistrictDeputiesComponent {
   });
 
   readonly colorRule = PARTY_COLOR_RULE;
+
+  /** Seats per district, for the PC buttons. */
+  readonly seats = computed(() => {
+    const n: Record<string, number> = {};
+    for (const p of this.inParliament()) for (const d of p.deputies) n[d.district] = (n[d.district] ?? 0) + 1;
+    return n;
+  });
+
+  /** A district button (PC). */
+  pick(d: string): void { this.chosen.set(d); writeStored(d); }
 
   choose(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;

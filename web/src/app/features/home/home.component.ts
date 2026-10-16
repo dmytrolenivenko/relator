@@ -35,6 +35,15 @@ export class HomeComponent {
   readonly summary = toSignal(inject(SummaryService).file$);
 
   readonly checkedFiles = computed(() => [this.parties(), this.summary()]);
+
+  /** The hero's "Encontra os deputados do teu círculo": down to the district picker, ready to choose. */
+  toDistrict(): void {
+    // The dropdown on a phone; on a PC it is hidden and the district buttons take its place.
+    const select = document.getElementById('district-select');
+    const sel = select?.offsetParent ? select : document.querySelector<HTMLElement>('vp-district-deputies .d-chips button');
+    sel?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    sel?.focus({ preventScroll: true });
+  }
   readonly inParliament = computed(() => this.parties()?.parties.filter(p => p.inParliament).length ?? 0);
 
   readonly groupsSrc = computed<SourceRef>(() => ({

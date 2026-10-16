@@ -10,6 +10,8 @@
  *      VP_CACHE_DIR makes every script reuse the bytes of a URL already downloaded this run,
  *      so a file used by two scripts is one version, cited by one receipt;
  *   2. any script fails → stops, web/public/data is untouched, .data-next/ is kept to inspect.
+ *      Except an optional step (budget, contracts: sources outside Parliament): its published outputs are
+ *      kept as they were and the run goes on; listed in .data-skipped.md, so the job still turns red;
  *      A file that reads fine but changed much more than usual does not fail: the scripts publish it
  *      with flags, gathered here into flags.json (the site's notice) and .data-flags.md (the job's issue);
  *   3. all passed → keeps a new copy of an official file only when the data we publish changed.
@@ -36,15 +38,33 @@ const CACHE = path.join(ROOT, '.data-cache');
 const FLAGS_REPORT = '.data-flags.md'; // read by .github/workflows/deploy-prod.yml ("Report flagged data"); not published
 const BIG = ['--max-old-space-size=4096']; // the Iniciativas and Atividade files are ~100 MB of JSON
 
-// Order matters: deputies-activity.mjs reads deputies.json (parties.mjs) and votes.json (votes.mjs);
+// Order matters: budget.mjs reads parties.json and votes.json (its Iniciativas copy);
+// deputies-activity.mjs reads deputies.json (parties.mjs) and votes.json (votes.mjs);
 // summary.mjs reads parties.json, votes.json and activity.json (no download).
+// `optional`: what the step writes (files or folders under the data folder). Its sources (dados.gov.pt, Eurostat)
+// are not Parliament's: if it fails, the published copy of those outputs is kept and the rest of the run goes on.
+// No later step reads them, so keeping yesterday's copy changes nothing else.
 const STEPS = [
   { script: 'parties.mjs', args: [] },
   { script: 'votes.mjs', args: BIG },
+  { script: 'budget.mjs', args: BIG, optional: ['budget.json'] },
+  { script: 'contracts.mjs', args: BIG, optional: ['contratos'] },
   { script: 'summary.mjs', args: [] },
   { script: 'glossary.mjs', args: [] },
   { script: 'deputies-activity.mjs', args: BIG }
 ];
+// An optional step that exits with this code has nothing new to build (contracts.mjs between monthly refreshes):
+// its published outputs are kept, without a warning.
+const KEEP_PUBLISHED = 3;
+const SKIPPED_REPORT = '.data-skipped.md'; // read by .github/workflows/deploy-prod.yml ("Report kept data"); not published
+
+/** Replaces a failed or skipped optional step's outputs in staging with the published ones (nothing, if none were). */
+function keepPublished(outputs) {
+  for (const rel of outputs) {
+    fs.rmSync(path.join(STAGING, rel), { recursive: true, force: true });
+    if (fs.existsSync(path.join(LIVE_DIR, rel))) fs.cpSync(path.join(LIVE_DIR, rel), path.join(STAGING, rel), { recursive: true });
+  }
+}
 
 /* ------------------------------------------------------------------ *
  * 1–2. Build the whole run in staging
@@ -53,18 +73,31 @@ fs.rmSync(STAGING, { recursive: true, force: true });
 fs.mkdirSync(STAGING, { recursive: true });
 fs.rmSync(CACHE, { recursive: true, force: true });
 
+const failedOptional = [];
 for (const step of STEPS) {
   console.log(`\n── ${step.script}`);
   const res = spawnSync(process.execPath, [...step.args, path.join(ROOT, 'tools', step.script)], {
     stdio: 'inherit', env: { ...process.env, VP_OUT_DIR: STAGING, VP_CACHE_DIR: CACHE }
   });
-  if (res.status !== 0) {
-    fs.rmSync(CACHE, { recursive: true, force: true });
-    console.error(`\n${step.script} failed (exit ${res.status ?? res.signal}). web/public/data not changed; this run's partial output is in .data-next/.`);
-    process.exit(1);
+  if (res.status === 0) continue;
+  if (step.optional && res.status === KEEP_PUBLISHED) {
+    keepPublished(step.optional);
+    console.log(`${step.script}: nothing new to build, keeps the published ${step.optional.join(', ')}.`);
+    continue;
   }
+  if (step.optional) {
+    keepPublished(step.optional);
+    failedOptional.push(`${step.script} (exit ${res.status ?? res.signal})`);
+    console.log(`::warning::${step.script} failed (exit ${res.status ?? res.signal}): the published ${step.optional.join(', ')} is kept as it was; the rest of the run goes on.`);
+    continue;
+  }
+  fs.rmSync(CACHE, { recursive: true, force: true });
+  console.error(`\n${step.script} failed (exit ${res.status ?? res.signal}). web/public/data not changed; this run's partial output is in .data-next/.`);
+  process.exit(1);
 }
 fs.rmSync(CACHE, { recursive: true, force: true });
+// Empty when every optional step ran: the job turns red after deploying when it is not.
+fs.writeFileSync(path.join(ROOT, SKIPPED_REPORT), failedOptional.map(s => `- ${s}`).join('\n') + (failedOptional.length ? '\n' : ''));
 
 /* ------------------------------------------------------------------ *
  * 2b. Flags: values published as the files give them but changed much more than usual
@@ -244,7 +277,7 @@ const inUse = new Set(jsonFiles(LIVE_DIR).flatMap(rel => (readJson(path.join(LIV
 const unused = fs.existsSync(RAW_DIR) ? fs.readdirSync(RAW_DIR).map(f => path.join(RAW_DIR, f)).filter(f => !inUse.has(f)) : [];
 for (const f of unused) fs.rmSync(f);
 
-console.log(`\nweb/public/data replaced: every script passed.${unused.length ? ` ${unused.length} unused raw ${unused.length === 1 ? 'copy' : 'copies'} deleted.` : ''}`);
+console.log(`\nweb/public/data replaced: ${failedOptional.length ? `every required script passed (kept the published data of ${failedOptional.join(', ')})` : 'every script passed'}.${unused.length ? ` ${unused.length} unused raw ${unused.length === 1 ? 'copy' : 'copies'} deleted.` : ''}`);
 
 /* ------------------------------------------------------------------ *
  * 6. Anything real to commit? Only times (generatedAt, fetchedAt) moved → no.

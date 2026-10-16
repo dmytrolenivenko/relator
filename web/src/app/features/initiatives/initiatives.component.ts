@@ -3,7 +3,7 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink, Router, Scroll } from '@angular/router';
+import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { filter, take } from 'rxjs';
 import { ActivityService } from '../../core/activity.service';
 import { Initiative } from '../../core/models/activity.models';
@@ -16,6 +16,7 @@ import { VotesService } from '../../core/votes.service';
 import { InitiativeListComponent } from '../party/initiative-list.component';
 import { NO_THEME } from '../votes/vote-receipts';
 import { MonthPick, MonthsComponent } from './months.component';
+import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 
 const PAGE = 40;
 const FINAL_APPROVED = 'final-aprovado';
@@ -28,7 +29,7 @@ const GEN_VALUES: Record<string, string | null> = { aprovado: 'Aprovado', rejeit
 @Component({
   selector: 'vp-initiatives',
   standalone: true,
-  imports: [InfoComponent, RouterLink, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, InitiativeListComponent, MonthsComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, InitiativeListComponent, MonthsComponent, ParliamentTabsComponent],
   templateUrl: './initiatives.component.html',
   styleUrls: ['../votes/votes.component.css', './initiatives.component.css']
 })

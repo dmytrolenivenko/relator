@@ -20,11 +20,13 @@ Questions:
 - "How did each party vote on this law?"
 - "Why did they vote that way?"
 
+> **2026-10-15:** `/vota-tu` is now a hub of three games (Funil, Cartas, Às cegas, in `features/vota-tu/`). The previous single quiz and its side pages (`/vota-tu/adivinha`, `/vota-tu/finalistas`, `/vota-tu/antigo`) were removed; those URLs redirect to `/vota-tu`. Rows below that describe the old quiz record what it did, not what is live.
+
 | # | Sub-feature | Status | Data |
 |---|---|---|---|
 | 1.1 | Pick themes and a period, see how many votes match, play 10 / 20 / all (most recent first) | ✅ page `/vota-tu` | Iniciativas (committee = theme) |
 | 1.2 | Answer: agree / neutral / disagree / skip. Proposer and result hidden until you answer | ✅ | Iniciativas |
-| 1.3 | "Count double" the questions that matter | ❌ | - |
+| 1.3 | "Count double" the questions that matter ("Importante para mim: conta a dobrar", before or after the reveal; lower-case letter in the share link) | ✅ | - |
 | 1.4 | % agreement per party, no winner on a tie | ✅ all 10 groups, calculation in each receipt | Iniciativas |
 | 1.5 | Per-question detail: your answer vs each party's vote | ✅ after each answer and at the end | Iniciativas |
 | 1.6 | Party's vote explanation (declaração de voto) | ❌ on hold: only in the Diário text, matching it to vote and party would be parsing, not reading a field | Diário |
@@ -33,6 +35,24 @@ Questions:
 | 1.9 | Toggle "Include recommendations (projetos de resolução)", off by default | ✅ | Iniciativas |
 | 1.10 | "A última semana de votações": the last 12 weeks with votes as bars (Resultado / Tipo, theme filter); each part opens the list with those exact filters | ✅ top of `/votacoes` | Iniciativas |
 | 1.11 | One vote on its own page, to link and share (same card and receipts as the list) | ✅ page `/votacao/:id` | Iniciativas |
+| 1.12 | The first question on the home page: one tap answers it and the game goes on (`summary.json` gameFirst, same rule as the game) | 🗑️ removed 2026-10-15 with the old quiz (the home page links to `/vota-tu`) | Iniciativas |
+| 1.13 | "O que é isto?" before answering: the official glossary entries (type, votação na generalidade), the full text and the Nota técnica; nothing that names the proposer | ✅ | Glossário + Iniciativas |
+| 1.14 | Reveal: result stamp, proposer, every group as a tile (position, "Igual a ti", points), "O Parlamento decidiu como tu" tally; swipe on touch screens | ✅ | Iniciativas |
+| 1.15 | Result: "Quão sólido é" (how many single answers would change the closest party, rule published), "Mais 10 perguntas" (10-set → 20-set, deterministic), where you agree / differ per party, the full grid, per theme (2+ answers), Government proposals counted | ✅ | Iniciativas |
+| 1.16 | "Começa por ti": up to 3 themes → the proposal you'd most like to become law in each (one per author, the most recent, blind) → who proposed it and who proposes most there (all groups always shown, Government on its own row, seats beside) → the game on those themes → three lenses side by side, never added up. Optional focus on some parties (the rest dimmed, never hidden) | ✅ | Iniciativas + Informação Base |
+| 1.17 | "A semana no Parlamento": every contested law vote of the 7 days up to the newest; "new since last time" from this browser only (localStorage) | ✅ | Iniciativas |
+| 1.18 | Challenge: whoever opens a shared result can answer the same questions and see "N de M respostas iguais" | ✅ | - |
+| 1.19 | "Adivinha": three short guessing games on 10 contested law votes each: how a party voted, approved or rejected, who proposed it (4 options: the author + 3 picked from the vote id, no draw; the type hidden until the guess) | 🗑️ removed 2026-10-15 (redirects to `/vota-tu`) | Iniciativas |
+| 1.20 | "Duelo": two parties, only the votes where both have a single position and they differ; the result counts the questions closer to each (ties apart). Offered from the start page and from every result (the top two) | ✅ (`?duelo=PS,L` in the share link) | Iniciativas |
+| 1.21 | In the reveal, "Votos diferentes do partido": the deputies the official line puts in another column than their group (the same wording as the vote pages) | ✅ | Iniciativas |
+| 1.22 | The result as an image to share (canvas, 1080 × 1350): answered count, closest party, every group's %, and "Não é uma recomendação de voto" | ✅ | - |
+| 1.23 | "Leis do Governo": only votes on the Government's bills (author «Governo») | ✅ (`so=governo`) | Iniciativas |
+| 1.24 | "O que já é lei": only laws approved in the final overall vote (first-reading positions) | ✅ (`so=leis`) | Iniciativas |
+| 1.25 | "Linhas vermelhas": mark deal-breakers instead of "conta a dobrar"; the result names who never voted the opposite way and who crossed which (score unchanged) | ✅ (`lv=` in the share link) | Iniciativas |
+| 1.26 | "Torneio": a round of 10 → top 3 finalists → duel 1st v 2nd → winner v 3rd (a tied duel: the higher seed goes on) | ✅ | Iniciativas |
+| 1.27 | "Este ou aquele": 10 blind pairs of real projetos de lei (one party author each), same theme; each party paired with the one 3 places after it, so every party is shown exactly twice; result = whose proposals you picked | ✅ | Iniciativas (activity.json) |
+| 1.28 | Start page: the ten ways in three groups (Descobre quem vota como tu · Decide entre partidos · Aprende a ler o Parlamento) | ✅ `/vota-tu` | - |
+| 1.29 | "Os teus finalistas": pick the 2 to 4 parties you are choosing between; 10 quick games only about them (Relâmpago, Quem votou assim?, Quem propôs?, Este ou aquele, Mais ou menos?, Passou?, Com quem vota?, Linha vermelha, Ordena, Verdadeiro ou falso), each leading to the next; the caderneta collects every game's result without adding them up. Linked from the start page and from every result (top 3, a duel's pair, a tournament's finalists) | 🗑️ removed 2026-10-15 (redirects to `/vota-tu`) | Iniciativas + activity + Informação Base |
 
 Decisions:
 - **Question text:** official title, word for word. A plain-language AI summary comes later, labelled "automatic summary", with the official title always underneath.
@@ -40,6 +60,10 @@ Decisions:
 - **Laws only, by default:** the quiz uses bills (projetos and propostas de lei), 527 contested votes in the XVII. Projetos de resolução are recommendations without force of law (official glossary: "de cariz político") and are excluded by default, with a toggle (1.9). The list (1.8) shows everything, labelled **Law** / **Recommendation**.
 - **Themes:** the theme list is the standing parliamentary committees (from the Composição de Órgãos file). Each vote's theme is the competent committee named by Parliament. No competent committee (9% of laws, 30% of everything) → **"Voted directly in plenary (no committee)"**. **No AI**, see the AI rules in [`verificabilidade.md`](verificabilidade.md).
 - **Time:** the official unit is the legislature and the legislative session; the quiz uses the current legislature (most recent first); the list (1.8) filters by session and month.
+- **Count double (1.3):** a marked question's points and maximum count twice (Wahl-O-Mat). In the rule (`SCORE_RULE`) and in every receipt.
+- **"Começa por ti" never removes a party (1.16):** proposal counts favour big groups and the opposition, and Government bills have no party author in the file, so activity is shown, never used to drop anyone. The reader may focus on some; the rest stay, dimmed. The three lenses (proposes / proposed your pick / votes like you) are never added up: weighting them would be our choice.
+- **Blind picks (1.16):** the options are real law proposals, one per author per theme (the most recent: the first row of /iniciativas filtered by that author, "Leis" and the theme), newest first, type and author hidden until the reveal. No list of "changes" written by us.
+- **No claims of ours in the result:** only counts with a published rule (`SWING_RULE`, `TALLY_RULE`, per theme); no sentence about why parties vote the way they do.
 
 ## F2 · Election programmes
 
@@ -187,8 +211,8 @@ Status: glossary ✅ · search ✅ · archive history ✅ · automatic refresh �
 
 ## Build order
 
-Done: F5 (except 5.3 / 5.4), F1 (except 1.3 / 1.6), F6 (except 6.3 / 6.9), F7.
+Done: F5 (except 5.3 / 5.4), F1 (except 1.6), F6 (except 6.3 / 6.9), F7.
 
-Next: 1.3 → 6.3 → scoring tests → discuss 6.7 and 5.4 → F4.1 → F2 → F3 → F4.2 / 4.3
+Next: 6.3 → scoring tests → discuss 6.7 and 5.4 → F4.1 → F2 → F3 → F4.2 / 4.3
 
 Verified data sources: [`ar-data-map.html`](ar-data-map.html).

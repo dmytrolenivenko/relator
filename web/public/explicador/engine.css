@@ -1,0 +1,106 @@
+/* "Como funciona o Parlamento" · shared look for the three parts (1 partidos · 2 Primeiro-Ministro · 3 lei).
+   Colours: web/src/styles.css. Party colours are fictional and differ from core/party-colors.ts.
+   --bgc is tweened by the timeline per phase: body background and the caption halo follow it. */
+:root{ --bgc:#FFFFFF; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --green:#046A38; --red:#DA291C; --yellow:#FFD500;
+  --f:#2E8540; --c:#C0392B; --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bgc);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+.stage{position:fixed;inset:0;overflow:hidden}
+.stage svg{width:100%;height:100%;display:block}
+.spacer{height:var(--h)}
+
+/* top bar: back to the index + which part / phase */
+.strip{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 28px));z-index:5;text-align:center}
+.strip .lab{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.strip .lab b{color:var(--ink)}
+.strip .dots{display:flex;gap:5px;justify-content:center;margin-top:6px;align-items:center}
+.strip .dots i{width:7px;height:7px;border-radius:50%;background:rgba(28,38,33,.16);transition:all .35s}
+.strip .dots i.done{background:rgba(4,106,56,.55)}
+.strip .dots i.on{width:22px;border-radius:4px;background:var(--green)}
+.home{position:fixed;top:6px;left:8px;z-index:6;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:800;color:var(--muted);font-size:18px}
+.home:active{background:rgba(28,38,33,.08)}
+
+/* captions */
+.caps{position:fixed;top:56px;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 32px));z-index:4;text-align:center;pointer-events:none}
+.cap{position:absolute;left:0;right:0;top:0;font-size:27px;line-height:1.12;font-weight:800;letter-spacing:-.6px;opacity:0;
+  text-shadow:0 0 14px var(--bgc),0 0 6px var(--bgc),0 0 2px var(--bgc)}
+.cap small{display:block;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.3}
+.cap .g{color:var(--green)} .cap .r{color:var(--red)} .cap .n{color:#7D8781}
+.fonte{pointer-events:auto;display:inline-block;border:1px solid var(--line);background:#fff;border-radius:99px;font-size:10px;font-weight:600;color:var(--muted);padding:1px 7px;vertical-align:middle;text-shadow:none}
+
+/* phase title card: small, in the caption zone, an art icon (or the phase number) beside the name. Positioned without a CSS
+   transform (left/right/margin auto), because GSAP owns its transform. */
+.pcard{position:fixed;top:54px;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 32px);z-index:7;display:grid;grid-template-columns:auto auto;
+  column-gap:12px;align-items:center;background:#fff;border-radius:20px;padding:10px 20px 10px 10px;box-shadow:0 14px 40px rgba(28,38,33,.14);opacity:0;pointer-events:none}
+.pcard .e{grid-row:1/3;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--bgc);color:var(--green);font-size:24px;font-weight:800}
+.pcard .e svg{width:44px;height:44px;display:none;overflow:visible}.pcard .e.ic svg{display:block}.pcard .e.ic span{display:none}
+.pcard .k{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase;align-self:end}
+.pcard .n{font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.05;align-self:start}
+/* party labels and other text inside the stage keep a halo of the page colour, so they read over seats and art */
+.stage text.lab,.stage .halo{paint-order:stroke;stroke:var(--bgc);stroke-width:3px;stroke-linejoin:round}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
+.intro .k{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.intro h1{font-size:40px;line-height:1.02;font-weight:800;letter-spacing:-1.4px;max-width:340px;margin-top:8px}
+.intro h1 span{color:var(--green)}
+.intro p{font-size:16px;color:var(--muted);margin-top:12px;font-weight:600;max-width:300px}
+.hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font-weight:700;color:var(--muted);z-index:4;font-size:14px;text-align:center}
+.hint b{display:block;font-size:22px;animation:bob 1.2s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* taps (gates): positioned by GSAP only (xPercent/yPercent), never a CSS transform */
+.gate{position:fixed;left:50%;bottom:12px;width:min(400px,calc(100vw - 20px));z-index:6;background:#fff;border-radius:22px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.2);will-change:transform}
+.gate h3{font-size:20px;font-weight:800;letter-spacing:-.4px;text-align:center}
+.gate p{font-size:13px;color:var(--muted);text-align:center;margin-top:2px}
+.btn{border:2px solid var(--line);background:#fff;border-radius:12px;font-weight:800;font-size:15px;padding:10px}
+.btn.g{background:var(--green);border-color:var(--green);color:#fff}
+
+/* end card */
+.end{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(400px,calc(100vw - 20px));z-index:6;background:#fff;border-radius:22px;padding:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,.18);text-align:center;opacity:0;pointer-events:none}
+.end.on{pointer-events:auto}
+.end .n{font-size:15px;line-height:1.4}.end .n b{font-size:21px}
+.end .row{display:flex;gap:8px;margin-top:12px}.end .row .btn{flex:1;text-decoration:none;display:block}
+.tip{position:fixed;z-index:9;max-width:290px;background:var(--ink);color:#fff;font-size:12px;line-height:1.4;padding:10px 12px;border-radius:10px;pointer-events:none;opacity:0}
+.foot{position:fixed;bottom:4px;right:8px;font-size:9px;color:var(--muted);z-index:3;transition:opacity .3s}
+body.gating .foot,body:has(.end.on) .foot{opacity:0} /* never peeks out under a tap panel or the end card */
+
+/* first paint: stage and intro appear together, after the engine drew frame 0 */
+.stage{opacity:0;transition:opacity .35s}
+html.ready .stage{opacity:1}
+/* the caption veil (engine.js sets opacity and height) */
+.veil{position:fixed;left:0;right:0;top:0;height:200px;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(var(--bgc) 70%,rgba(255,255,255,0))}
+
+/* PC: captions and title card in a left column, the stage on the right. Phone layout is untouched. */
+@media (min-width:960px) and (min-aspect-ratio:5/4){
+  /* the art bleeds past the viewBox: fade it in from the caption column instead of a hard cut. The top band
+     (stage y<130) is reserved for phone captions, which live in the left column here, so it is cropped to draw the art larger. */
+  /* the stage starts under the caption column and fades in across it, so floors and grounds run out softly instead of
+     stopping at a vertical seam; the art itself (centred, about 43vw wide at 1440) stays clear of the text column */
+  .stage{left:20vw;-webkit-mask-image:linear-gradient(90deg,transparent,#000 17%);mask-image:linear-gradient(90deg,transparent,#000 17%)}
+  .stage svg{height:120vh;margin-top:-20vh}
+  .veil{display:none}
+  .strip{left:5vw;transform:none;width:28vw;text-align:left;top:28px}
+  .strip .dots{justify-content:flex-start}
+  .home{top:22px;left:calc(5vw - 42px)}
+  .caps{left:5vw;transform:none;width:28vw;top:34vh;text-align:left}
+  .cap{font-size:clamp(30px,2.6vw,40px);text-shadow:none}
+  .cap small{font-size:clamp(16px,1.25vw,19px)}
+  .pcard{left:5vw;right:auto;margin:0;top:18vh}
+  .intro{right:auto;width:36vw;align-items:flex-start;text-align:left;padding-left:5vw}
+  .intro h1{font-size:clamp(40px,3.6vw,56px);max-width:none}
+  .intro p{max-width:none}
+  .hint{left:60vw}
+  .gate,.end{left:60vw}
+}
+
+/* Same self-hosted typeface as the site (no request to Google). */
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url('/fonts/schibsted-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Schibsted Grotesk'; font-style: normal; font-weight: 400 900; font-display: swap;
+  src: url('/fonts/schibsted-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
