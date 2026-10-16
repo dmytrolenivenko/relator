@@ -154,6 +154,9 @@ function chamberIn(tl, at) { tl.to('#chamber', { opacity: 1, duration: .6 }, at)
   if (LITE) tl.fromTo(SEAT.map(s => s.f), { scale: 1, opacity: 0 }, { opacity: 1, duration: .3, stagger: { amount: 1, from: 'end' }, immediateRender: false }, at);
   else tl.to(SEAT.map(s => s.f), { scale: 1, duration: .4, ease: 'back.out(3)', stagger: { amount: 1, from: 'end' } }, at);
   tl.to('.plabel', { opacity: 1, duration: .4, stagger: .08 }, at + .8); }
+// …or the room already in place, for a part that opens on it: behind the intro there is nothing to watch, and a pop stopped
+// half way by the scroll left half a hemicycle on screen
+function chamberShown() { gsap.set('#chamber', { opacity: 1 }); gsap.set(SEAT.map(s => s.f), { scale: 1, opacity: 1 }); gsap.set('.plabel', { opacity: 1 }); }
 // the home page's highlight language: the other dots fade to .2 (ids = the parties that stay lit); unfocus brings them back
 const focusParties = (tl, ids, at, d = .4) => tl.to(SEAT.filter(s => !ids.includes(s.party)).map(s => s.f), { opacity: .2, duration: d }, at);
 const unfocus = (tl, at, d = .4) => tl.to(SEAT.map(s => s.f), { opacity: 1, duration: d }, at);
@@ -274,7 +277,9 @@ function toSeg(i, smooth = !reduce) { const s = segs[i]; if (s) scrollTo({ top: 
 /* ================================================================ TIMELINE HELPERS */
 const camTo = (tl, c, at, d = 2, ease = 'power2.inOut') => tl.to(cam, { ...c, duration: d, ease }, at);
 const look = (tl, x, y, at, d = .6) => tl.to('.look', { x, y, duration: d, ease: 'power2.inOut' }, at);
-const introOut = tl => tl.to('#intro', { opacity: 0, y: -40, duration: .6 }, 0);
+// the intro's fade settles like a caption's: a reader who stops half way lands on the scene, never on the intro dissolving
+// into it (from .02, so a stray pixel of scroll on load does not skip the cover)
+const introOut = tl => { tl.to('#intro', { opacity: 0, y: -40, duration: .6 }, 0); FADES.push([.02, .6, 1]); };
 // the stamp pivots on its own centre (svgOrigin 0 0 = the parent's translate), never on its bbox, which changes with the word and drifted on rewind;
 // the frame widens with the word, so CHUMBA fits without a per-part font hack
 function bigStamp(tl, word, color, at, hold = 3) { const w = Math.max(124, word.length * 21 + 26);

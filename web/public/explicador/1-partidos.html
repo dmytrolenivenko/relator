@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Os partidos e o teu voto</title>
 <script src="gsap.min.js"></script>
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="engine.css">
 <!-- Parte 1 · Os partidos: your vote → 22 círculos → d'Hondt (jars) → your círculo only → 230 seats → 116 → substitution → 4 years
      → "these 230 were chosen by everyone's votes" (the thread Parts 2 and 3 pick up: the citizen votes Moinho; Inês → João).
@@ -17,7 +18,7 @@
 .intro .hero{width:176px;height:91px;margin-bottom:10px}
 </style>
 </head>
-<body>
+<body style="--bgc:#FFF7DD">
 
 <div class="stage" aria-hidden="true">
 <svg id="svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet">
@@ -28,7 +29,7 @@
     <g id="s2" opacity="0"><g id="sea"></g><g id="mapG"></g><g id="abroad"></g><g id="bubbles"></g><g id="planes"></g></g>
 
     <!-- 1 · the polling station (bld-polling is the back wall) -->
-    <g id="s1" opacity="0">
+    <g id="s1">
       <g id="s1floor"></g>
       <g id="s1back"></g>
       <g id="queue"></g>
@@ -415,9 +416,8 @@ gsap.set('#mesa', { opacity: 0 }); // the Mesa comes in once the camera has sett
 seg(tl => {
   introOut(tl);
   phase(tl, 0, 0); // phase 0 from the first frame: the strip says "O teu voto" over the title card too
-  // the room fades up behind the fading intro (a wall doesn't pop); the booth, urn and table pop onto the floor
-  tl.fromTo('#s1', { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, .2).fromTo(B1, { opacity: 0 }, { opacity: 1, duration: .5, immediateRender: false }, .2);
-  pop(tl, ['#booth > use', TABLE, '#urnIn > use'], .3, { origin: '50% 100%', ease: 'back.out(1.8)', stagger: { amount: .5 } });
+  // the room, booth, urn and table are already there at t=0, behind the intro: no fade, no pop. Scrubbed by scroll, a fade
+  // or a staggered pop stopped half way (a washed-out room, a half-grown table, an overshot booth) read as flicker.
   cap(tl, 'Tudo começa no teu <span class="g">voto</span>.', .7, 2.9);
   walk(tl, citPos, citIn, BOOTH.x - 150, BOOTH.x, .7, 1.2);
   pose(tl, cit, 'char-cit-think', 2.0); // she reads the ballot…

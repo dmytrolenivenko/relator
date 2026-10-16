@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Como nasce uma lei</title>
 <script src="gsap.min.js"></script>
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="engine.css">
 <!-- Parte 3 · Uma lei (round 3). How a vote works (party blocks, 116 is not needed) → your Moinho seat (the thread from part 1) →
      your idea (tap) → who can propose (70 em 73, 1 em cada 4) → the Mesa → generalidade: count support first (forecast), ask for
@@ -42,7 +43,7 @@
 .end .mine b{font-size:19px}.end .n{font-size:13px;color:var(--muted)}.end .n b{font-size:15px;color:var(--ink)}
 </style>
 </head>
-<body>
+<body style="--bgc:#EDF5EE">
 
 <div class="stage" aria-hidden="true">
 <svg id="svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet">
@@ -588,7 +589,7 @@ function glide(k, t) { const s = segs[k];
 seg(tl => {
   introOut(tl);
   const a = phase(tl, 0, .6) + .6;
-  chamberIn(tl, .15);
+  chamberShown();
   cap(tl, 'Para decidir, os deputados <span class="g">votam</span>.<small>Verde: sim. Vermelho: não.</small>', a, 3.2);
   const shuffled = [...SEAT].sort(() => rnd() - .5), demo = new Map(shuffled.map((s, i) => [s, i < 100 ? GREEN : i < 190 ? RED : GREY])), abst = shuffled.slice(190).map(s => s.f);
   vote(tl, s => demo.get(s), a + .6, 2.6); const b = a + 9.2; p3holdT(tl, s => demo.get(s), a + 3.2, b + 4.2);
