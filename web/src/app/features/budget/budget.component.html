@@ -73,7 +73,6 @@
     <p class="key">
       <span><i class="key-bar"></i>Aprovado</span>
       <span><i class="key-tick"></i>@if (until()) { Gasto até {{ until() }} } @else { Gasto }</span>
-      <span class="muted">Toca numa área para abrir</span>
       <vp-info label="Sobre estas áreas">Dez áreas da classificação funcional da despesa (COFOG), da Administração Central. A Segurança Social tem orçamento próprio e não está aqui. A vermelho: gasto muito abaixo do previsto.</vp-info>
     </p>
     <ul class="areas">
@@ -123,7 +122,6 @@
         Inclui câmaras municipais, regiões autónomas e empresas públicas. @if (y.year === contractsLatest()) { Ano em curso: contratos registados até agora. }</vp-info></p>
     @if (contracts(); as c) {
       <p class="c-total"><b>{{ eurE(c.total) }}</b> em {{ c.count.toLocaleString('pt-PT') }} contratos</p>
-      @if (contractsChecked(); as t) { <p class="muted c-checked">Verificado no Portal BASE a {{ t | date:'dd-MM-y':'':'pt' }} · os contratos são atualizados uma vez por mês</p> }
       <!-- Wide: underline tabs, the share tabs with their % in the tab. Phone: the site's dropdown (vp-pick), as on a deputy's lists. -->
       <div class="view-tabs wide" role="group" aria-label="Ver contratos por">
         @for (t of tabOptions(); track t.key) {
@@ -184,6 +182,8 @@
   </section>
 
   <p class="updated">
+    <!-- when the contracts were last read: here with the sources, not between the total and the tabs -->
+    @if (contractsChecked(); as t) { Verificado no Portal BASE a {{ t | date:'dd-MM-y':'':'pt' }} · os contratos são atualizados uma vez por mês.<br> }
     Fontes: <a href="https://dados.gov.pt/pt/organizations/entidade-orcamental/" target="_blank" rel="noopener">Entidade Orçamental ↗</a>,
     <a href="https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx" target="_blank" rel="noopener">parlamento.pt ↗</a>,
     <a href="https://www.base.gov.pt/" target="_blank" rel="noopener">Portal BASE ↗</a>.
