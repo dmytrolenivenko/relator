@@ -41,7 +41,7 @@ async function open(part, vp, throttle = 1) {
   await send('Emulation.setTouchEmulationEnabled', { enabled: vp.mobile });
   await send('Emulation.setCPUThrottlingRate', { rate: throttle });
   errors = [];
-  await send('Page.navigate', { url: pathToFileURL(HERE + '../' + PARTS[part]).href });
+  await send('Page.navigate', { url: pathToFileURL(HERE + '../' + PARTS[part]).href + (process.env.QS || '') });
   for (let i = 0; i < 60; i++) { await sleep(250); if (await js(`typeof master !== 'undefined' && document.documentElement.classList.contains('ready')`)) break; }
   await sleep(500);
   return await js(`typeof master !== 'undefined'`);
@@ -95,6 +95,19 @@ for (const part of parts) {
       }
       R.rewind = { samples: ys.length, mismatches: bad.length, at: bad.map(k => ({ sample: k, y: ys[k], tFwd: fwd[k].t, tBwd: bwd[k].t, changedPixels: +(fwd[k].share * 100).toFixed(3) + '%' })), worstShare: +(Math.max(...fwd.map(f => f.share || 0)) * 100).toFixed(4) + '%' };
       if (bad.length) failed = true;
+    }
+
+    if (only.includes('dead')) {
+      // dead scroll: steps of a quarter screen; a run of frames that look the same is a stretch where scrolling changes nothing on screen
+      await js(FREEZE_IDLE); const step = Math.round(vp.height / 4), runs = []; let prev = null, start = null, last = null;
+      for (let y = 0, k = 0; y <= maxY; y += step, k++) {
+        await goto(y); await js(REFREEZE); const img = await shot(), t = +(await js('master.time()')).toFixed(2);
+        const same = prev && diff(Buffer.from(prev, 'base64'), Buffer.from(img, 'base64')).share < .0005;
+        if (same) { if (!start) start = { y: y - step, t: last }; last = t; } else { if (start) runs.push({ fromY: start.y, toY: y - step, screens: +((y - step - start.y) / vp.height).toFixed(2), tFrom: start.t, tTo: last }); start = null; }
+        prev = img; last = t; }
+      if (start) runs.push({ fromY: start.y, toY: maxY, screens: +((maxY - start.y) / vp.height).toFixed(2), tFrom: start.t, tTo: last });
+      R.dead = { stepPx: step, runs: runs.filter(r => r.screens >= .5), totalDeadScreens: +runs.reduce((a, r) => a + r.screens, 0).toFixed(1), ofScreens: +(maxY / vp.height).toFixed(1) };
+      console.log('  dead scroll: ' + R.dead.totalDeadScreens + ' of ' + R.dead.ofScreens + ' screens; runs >= 0.5 screen: ' + R.dead.runs.map(r => r.screens + '@' + r.tFrom + 's').join(', '));
     }
 
     if (only.includes('fps')) {

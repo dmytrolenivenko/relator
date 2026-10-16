@@ -222,6 +222,9 @@ function cap(tl, html, at, dur = 2.6) { const p = document.createElement('p'); p
 const master = gsap.timeline({ paused: true });
 const segs = [];
 let endWhen = () => true; // a part with taps says when its story is complete
+// scroll length of every beat is multiplied by this: 1 = the original length, 0.8 = default (20% less scrolling), 0.7 = 30% less scrolling for the same animation. Try it with ?pace=0.7
+const PACE = Math.min(1.5, Math.max(.4, +new URLSearchParams(location.search).get('pace') || .8));
+document.documentElement.style.setProperty('--pace', PACE); // engine.css: .spacer height = --h × --pace (each part sets --h itself, after addSeg)
 function addSeg(vh, build) {
   const sp = document.createElement('div'); sp.className = 'spacer'; sp.style.setProperty('--h', vh + 'vh'); $('#spacers').appendChild(sp);
   SEG_T0 = master.duration(); const tl = gsap.timeline(); build(tl); master.add(tl, SEG_T0);
