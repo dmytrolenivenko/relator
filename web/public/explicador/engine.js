@@ -245,7 +245,8 @@ function onScroll() {
 }
 let idleT; addEventListener('scroll', () => { clearTimeout(idleT); idleT = setTimeout(settle, 180); }, { passive: true });
 // always settle on the side where a caption is fully shown (fade-in → its end, fade-out → its start): a hand-over never lands on a blank gap
-function settle() { if (reduce) return; for (const [a, b, fin] of FADES) if (TARGET > a && TARGET < b) { TARGET = fin ? b : a; return; } }
+// in = 2: a build-up (dots flying in, a room filling) that must not rest half done; it settles on whichever end is nearer
+function settle() { if (reduce) return; for (const [a, b, fin] of FADES) if (TARGET > a && TARGET < b) { TARGET = fin === 2 ? (TARGET - a < b - TARGET ? a : b) : fin ? b : a; return; } }
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
 // scroll → time: one exponential follow per frame (was a new 0.7 s tween on every scroll event, which churned and stuttered on flicks)
 let TARGET = 0;
