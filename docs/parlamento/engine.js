@@ -251,8 +251,10 @@ function settle() { if (reduce) return; for (const [a, b, fin] of FADES) if (TAR
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
 // scroll → time: one exponential follow per frame (was a new 0.7 s tween on every scroll event, which churned and stuttered on flicks)
 let TARGET = 0;
+// how fast the timeline chases the scroll position, per second: 7 felt floaty (≈140 ms of trailing); 12 tracks the finger. Try it with ?follow=N
+const FOLLOW = Math.min(40, Math.max(3, +new URLSearchParams(location.search).get('follow') || 12));
 gsap.ticker.add((now, dt) => { const cur = master.time(), d = TARGET - cur; if (Math.abs(d) < .0005) return;
-  master.time(Math.abs(d) < .002 ? TARGET : cur + d * (1 - Math.exp(-dt / 1000 * 7))); });
+  master.time(Math.abs(d) < .002 ? TARGET : cur + d * (1 - Math.exp(-dt / 1000 * FOLLOW))); });
 // the caption veil: a band of the page colour behind the caption, so art and dots never run through the text (phone layout)
 const VEIL = document.createElement('div'); VEIL.className = 'veil'; document.body.appendChild(VEIL);
 gsap.ticker.add(() => { let v = 0, h = 0;
