@@ -212,8 +212,15 @@ const yX = ROW_Y(2), X1 = `M33 ${yX - 4} L41 ${yX + 4}`, X2 = `M41 ${yX - 4} L33
 const x1 = el('path', { d: X1, stroke: '#0A3D8F', 'stroke-width': 2.4, 'stroke-linecap': 'round', fill: 'none' }, BI);
 const x2 = el('path', { d: X2, stroke: '#0A3D8F', 'stroke-width': 2.4, 'stroke-linecap': 'round', fill: 'none' }, BI);
 const rowHi = el('rect', { x: -52, y: yX - 11, width: 104, height: 22, rx: 6, fill: MOINHO, opacity: 0 }, BI); BI.insertBefore(rowHi, BI.children[2]);
-const penPos = el('g', {}, $('#penG')), pen = el('g', {}, penPos); el('use', { href: '#prop-pencil', x: -2, y: -32, width: 5, height: 32, transform: 'rotate(28)' }, pen); // tip at (0,0)
-gsap.set([x1, x2], { strokeDasharray: 12, strokeDashoffset: 12 }); gsap.set(BI, { transformOrigin: '50% 50%', opacity: 0 }); gsap.set(penPos, { opacity: 0 });
+// the booth pencil on its string, moved by its tip (PEN, in #penG units: the ballot's at scale 1.15). It lies on the booth's ledge
+// (r −92: body to the left), lifts to write the X, and lies back down. The string hangs from the top left and follows its back end.
+const PEN = { x: -62, y: 83.5, r: -92 }, PEN_LEN = 32;
+const penStr = el('path', { stroke: INK, 'stroke-opacity': .35, 'stroke-width': 1, fill: 'none' }, $('#penG'));
+const penPos = el('g', {}, $('#penG')); el('use', { href: '#prop-pencil', x: -2.5, y: -PEN_LEN, width: 5, height: PEN_LEN }, penPos); // tip at (0,0)
+onTick(() => { const a = PEN.r * Math.PI / 180, ex = PEN.x + PEN_LEN * Math.sin(a), ey = PEN.y - PEN_LEN * Math.cos(a);
+  penPos.setAttribute('transform', `translate(${PEN.x.toFixed(2)} ${PEN.y.toFixed(2)}) rotate(${PEN.r.toFixed(2)})`);
+  penStr.setAttribute('d', `M-118 -420C-150 40 ${(ex - 26).toFixed(1)} ${(ey - 120).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`); });
+gsap.set([x1, x2], { strokeDasharray: 12, strokeDashoffset: 12 }); gsap.set(BI, { transformOrigin: '50% 50%', opacity: 0 }); $('#penG').setAttribute('opacity', 0); // an attribute: onTick drives it with the booth (a style would win over it)
 // the party list that unrolls from the Moinho row: paper revealed by a clip that grows down, a roller riding its edge
 const LIST = { x: -1452, y: 396, w: 76, h: 152 }, L = $('#list'), NAMES = ['Ana', 'Rui', 'Inês', 'João', 'Marta', 'Luís'];
 const clip = el('clipPath', { id: 'listClip' }, $('#defs')), clipR = el('rect', { x: LIST.x - 50, y: LIST.y - 4, width: 100, height: 0 }, clip);
@@ -272,7 +279,7 @@ const slotRing = (x, y, g, c = '#B9C1BB') => { el('circle', { cx: x, cy: y, r: 9
 const SLOT = [...Array(5)].map((_, k) => { const x = J0 + (k - 2) * 30, y = 330, g = el('g', {}, $('#slots')); slotRing(x, y, g); return { x, y, g }; });
 // the sixth seat that is not there: "com mais um lugar no círculo, já entrava"
 const S6 = { x: J0 + 90, y: 330 }, slot6 = el('g', { opacity: 0 }, $('#slot6'));
-slotRing(S6.x, S6.y, slot6, INK); txt('+1', { x: S6.x, y: S6.y + 25, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: INK }, slot6);
+slotRing(S6.x, S6.y, slot6, INK); const S6RING = el('circle', { cx: S6.x, cy: S6.y, r: 6, fill: 'none', stroke: SOBREIRO, 'stroke-width': 2, opacity: 0 }, slot6); txt('+1', { x: S6.x, y: S6.y + 25, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: INK }, slot6);
 // a fictional constituency with 5 seats; d'Hondt computed, not typed. Moinho is the citizen's party (her ballot lands in its jar).
 // 10 000 / 6 000 / 2 800 → seats F M F F M; the 6th would be Sobreiro's (2 800 > 2 500 > 2 000). Sobreiro 2 800 / 18 800 ≈ 15%.
 const JAR = [{ id: 'farol', v: 10000 }, { id: 'moinho', v: 6000 }, { id: 'sobreiro', v: 2800 }];
@@ -299,11 +306,17 @@ const levelY = (j, L) => j.top + LIQ.bot * JS - (LIQ.bot - LIQ.top) * JS * L;
 // the Sobreiro person: rides its jar's lid (inside the jar group, so the wobble carries it), later hops into the 6th seat.
 // 58 tall on the lid (its face reads); on the jump it shrinks ×.74 to a seat's size (dot 20 world, centre 10 above the feet).
 const SOB = person(el('g', { opacity: 0 }, JAR[2].g), 'char-p', 58, SOBREIRO, JAR[2].x, JAR[2].top + 8);
-// the citizen's ballot, carried over from the urn: it drops into the Moinho jar before the jars fill
-const jarBal = el('use', { href: '#prop-ballot-fold', x: -8, y: -5.35, width: 16, height: 10.7, opacity: 0 }, $('#jarBal'));
+// the circle's ballots fly from Lisboa into the jars: hers first (Moinho, carried over from the urn), then a few more for every
+// jar (3 Farol, 3 Moinho, 2 Sobreiro), big enough to read at the jars' framing. Row = [jar, arc peak, end spin, x offset]
+const BALS = [[1, 330, 200, 0], [0, 318, -170, -8], [2, 340, 190, 6], [0, 326, 210, 10], [1, 344, -200, -6], [0, 336, 180, 4], [2, 322, -190, -10], [1, 334, 170, 8]]
+  .map(([j, pk, r, dx]) => ({ j: JAR[j], pk, r, dx, g: el('use', { href: '#prop-ballot-fold', x: -12, y: -8, width: 24, height: 16, opacity: 0 }, $('#jarBal')) }));
 // the five elected: dots that jump out of the winning jar into the free seat
 const JUMP = HONDT.map((ji, s) => { const g = el('g', { opacity: 0 }, $('#jumpers')), inner = el('g', {}, g);
-  el('circle', { r: 9.5, fill: PARTIES[JAR[ji].id].color }, inner); return { g, inner, j: JAR[ji], slot: SLOT[s] }; });
+  el('circle', { r: 9.5, fill: PARTIES[JAR[ji].id].color }, inner);
+  const ring = el('circle', { cx: SLOT[s].x, cy: SLOT[s].y, r: 6, fill: 'none', stroke: PARTIES[JAR[ji].id].color, 'stroke-width': 2, opacity: 0 }, $('#slots')); // the landing ripple
+  return { g, inner, ring, j: JAR[ji], slot: SLOT[s] }; });
+// a landing ripple: a ring in the lander's colour spreads and fades (weight: the seat was hit)
+const ripple = (tl, ring, at, r1 = 28) => tl.fromTo(ring, { attr: { r: 6 }, opacity: .7 }, { attr: { r: r1 }, opacity: 0, duration: .6, ease: 'power2.out', immediateRender: false }, at);
 // blank and spoiled votes: a real in-tray in front of the jars (back rim → papers → front panel), outside every jar
 const TRAY = { x: J0, y: 616 }, TR = $('#tray'), TF = $('#trayF');
 el('ellipse', { cx: TRAY.x, cy: TRAY.y + 17, rx: 56, ry: 3.4, fill: INK, opacity: .1 }, TR);
@@ -366,12 +379,16 @@ const DOOR = { x0: AR.x + 148 * AR.k, x1: AR.x + 172 * AR.k, y0: AR.y + 160 * AR
 const glow = el('path', { d: `M${DOOR.x0} ${DOOR.y1}V${DOOR.y0 + 12 * AR.k}a${12 * AR.k} ${12 * AR.k} 0 0 1 ${24 * AR.k} 0V${DOOR.y1}Z`, fill: '#C9BCA3', opacity: 0 }, EXT);
 const doorL = el('use', { href: '#bld-ar-door-l', x: DOOR.x0, y: DOOR.y0, width: 12 * AR.k, height: 32 * AR.k }, EXT);
 const doorR = el('use', { href: '#bld-ar-door-r', x: DOOR.x0 + 12 * AR.k, y: DOOR.y0, width: 12 * AR.k, height: 32 * AR.k }, EXT);
+// the light that spills out of the open door while the elected stream in (it pulses with the arrivals), and a ring at the last one
+const doorHalo = el('ellipse', { cx: (DOOR.x0 + DOOR.x1) / 2, cy: DOOR.y1 - 14, rx: 20, ry: 17, fill: '#FFF6D8', opacity: 0 }, EXT);
+const doorRing = el('ellipse', { cx: (DOOR.x0 + DOOR.x1) / 2, cy: DOOR.y1 - 10, rx: 10, ry: 8, fill: 'none', stroke: '#fff', 'stroke-width': 2.4, opacity: 0 }, EXT);
+gsap.set(doorHalo, { svgOrigin: `${(DOOR.x0 + DOOR.x1) / 2} ${DOOR.y1 - 14}` });
 txt('ASSEMBLEIA DA REPÚBLICA', { x: 200, y: 624, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.3 }, EXT);
 // the elected stream: the 50 dots of the two cards (they ARE the card dots: same place, same size), plus 24 more from the rest
 // of the country that come in from off the right edge; all land in the door. Arc peaks stay below world y 335 (under the caption).
 const DOORC = { x: (DOOR.x0 + DOOR.x1) / 2, y: DOOR.y1 - 8 };
 const FLY = [...CMP.flatMap(c => c.won.map((id, i) => ({ id, x: c.spots[i].x, y: c.spots[i].y, r: c.n < 5 ? 13 : 6.2, card: true }))),
-  ...[...Array(24)].map((_, i) => ({ id: ORDER[(i * 3) % 5], x: 430 + rnd() * 60, y: 400 + rnd() * 150, r: 6.2 }))]
+  ...[...Array(24)].map((_, i) => ({ id: ORDER[(i * 3) % 5], x: 860 + rnd() * 80, y: 400 + rnd() * 150, r: 6.2 }))] // past a desktop's edge (x 430 was in view on PC: they blinked on)
   .map((d, i) => { const g = el('g', { opacity: 0 }, $('#flyD')); el('circle', { r: d.r, fill: PARTIES[d.id].color }, g); gsap.set(g, { x: d.x, y: d.y });
     return { ...d, g, peak: 338 + rnd() * 50, dx: (rnd() - .5) * 10 }; });
 // the ALT labels and "you", the voter, at the end
@@ -417,6 +434,151 @@ const ROOM = { x: 0, y: -118, s: 1 };
 gsap.set(cam, ST);
 gsap.set('#mesa', { opacity: 0 }); // the Mesa comes in once the camera has settled in the room (no label on the footer mid-pull)
 
+/* ================================================================ SETS (Part 2's language): a light pool; the polling station lit by its
+   window and lamps; the booth around the ballot; a sea chart under the map; the counting house (jars upstairs, the two círculos
+   downstairs); Lisbon behind São Bento; the chamber's hall. Ink and white at low opacity, so each set takes its phase's colour.
+   Ambient loops are SMIL (the engine pauses them while the page scrolls). ?classic=1 leaves every set out, to compare.
+   The groups exist either way (the timeline fades them); only their contents are skipped. */
+const CLASSIC = /[?&]classic=1/.test(location.search);
+const SETC = el('g', { id: 'p1count', opacity: 0 }); $('#world').insertBefore(SETC, $('#s3')); // the counting house: shown by seg 3, gone in seg 4
+const SETUP = el('g', {}, SETC), SETDN = el('g', {}, SETC); // upstairs leaves with its jars when the camera goes down a floor
+const BOOTHSET = el('g', { id: 'p1booth' }); $('#bal').insertBefore(BOOTHSET, $('#balIn'));
+// the booth (and the pencil lying on its ledge) shows with the close-up: it follows the room's dim
+onTick(() => { const k = Math.min(1, (+gsap.getProperty('#dim', 'opacity') || 0) / .72).toFixed(3); BOOTHSET.setAttribute('opacity', k); $('#penG').setAttribute('opacity', k); });
+if (!CLASSIC) {
+  const N = (v, d = 1) => +(+v).toFixed(d), srnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(11); // its own seed: the story's rnd() sequence stays as it was
+  const loop = (attr, values, dur, begin = 0) => `<animate attributeName="${attr}" values="${values}" dur="${dur}s" begin="${begin}s" calcMode="spline" keySplines="${values.split(';').slice(1).map(() => '.45 0 .55 1').join(';')}" repeatCount="indefinite"/>`;
+  const drift = (dx, dy, dur, begin = 0) => `<animateTransform attributeName="transform" type="translate" values="0 0;${dx} ${dy};0 0" dur="${dur}s" begin="${begin}s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>`;
+  const dust = (n, x0, x1, y0, y1) => { let s = ''; for (let k = 0; k < n; k++) { const x = x0 + srnd() * (x1 - x0), y = y0 + srnd() * (y1 - y0);
+    s += `<circle cx="${N(x)}" cy="${N(y)}" r="${N(.8 + srnd() * 1.3)}" fill="#fff" opacity="0">` + loop('opacity', `0;${N(.55 + srnd() * .4, 2)};0`, N(5 + srnd() * 6), -N(srnd() * 8)) +
+      drift(N(10 + srnd() * 16), N(-12 - srnd() * 16), N(9 + srnd() * 8), -N(srnd() * 8)) + '</circle>'; } return s; };
+  const bird = (x0, x1, y, dur, begin, k) => `<g opacity=".35"><path fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" d="M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0">` +
+    `<animate attributeName="d" values="M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0;M-${5 * k} -${2 * k}Q-${2 * k} ${k} 0 0Q${2 * k} ${k} ${5 * k} -${2 * k};M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0" dur=".7s" repeatCount="indefinite"/></path>` +
+    `<animateMotion path="M${x0} ${y}C${x0 + (x1 - x0) * .33} ${y - 30} ${x0 + (x1 - x0) * .66} ${y + 20} ${x1} ${y - 10}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></g>`;
+  // a row of arched windows with their light lying on the floor (shaft + patch, breathing), pilasters between: the hall recipe
+  const windows = (xs, top, bot, floor, depth) => { let s = '';
+    xs.forEach((x, k) => { s += `<g opacity=".8">${loop('opacity', '.55;1;.55', N(8 + (k % 4) * 1.7), -N(k * 1.3))}` +
+      `<path d="M${x - 26} ${bot}L${x + 26} ${bot}L${x + 150} ${floor + depth}L${x + 70} ${floor + depth}Z" fill="url(#p1beam)" opacity=".3"/>` +
+      `<path d="M${x + 44} ${floor + 6}L${x + 100} ${floor + 6}L${x + 150} ${floor + depth}L${x + 70} ${floor + depth}Z" fill="#fff" opacity=".38"/></g>`; });
+    xs.forEach(x => { const r = 30;
+      s += `<path d="M${x - r - 6} ${bot + 4}V${top + r}a${r + 6} ${r + 6} 0 0 1 ${2 * r + 12} 0V${bot + 4}z" fill="${INK}" opacity=".06"/>` +
+        `<path d="M${x - r} ${bot}V${top + r + 2}a${r} ${r} 0 0 1 ${2 * r} 0V${bot}z" fill="#fff" opacity=".62"/>` +
+        `<path d="M${x} ${top + 8}V${bot}M${x - r} ${N(top + (bot - top) * .42)}H${x + r}M${x - r} ${N(top + (bot - top) * .72)}H${x + r}" stroke="${INK}" stroke-opacity=".08" stroke-width="2.6"/>` +
+        `<path d="M${x - 21} ${top + 50}a21 21 0 0 1 14 -22" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>` +
+        `<rect x="${x - r - 10}" y="${bot}" width="${2 * r + 20}" height="8" rx="4" fill="${INK}" opacity=".07"/>`; });
+    return s; };
+  $('#defs').insertAdjacentHTML('beforeend', `
+    <radialGradient id="p1pool"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="p1beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="p1haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="p1floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2621" stop-opacity=".06"/><stop offset="1" stop-color="#1C2621" stop-opacity=".02"/></linearGradient>
+    <radialGradient id="p1lamp"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/></radialGradient>`);
+
+  // the light pool: screen space, behind the world
+  $('#svg').insertBefore(el('ellipse', { cx: 200, cy: 430, rx: 440, ry: 420, fill: 'url(#p1pool)' }), $('#world'));
+
+  /* the polling station (in #s1back, after the wall: it fades with the room). The window (world x −1344…−1256, y 356–472) throws its
+     light down across the dado onto the floorboards; the two pendant lamps (x −1700, −1300, shade bottom y 296) glow; dust in the air. */
+  const PS = el('g', {}, B1);
+  PS.innerHTML = `<g opacity=".85">${loop('opacity', '.6;1;.6', 9.4, -2)}` +
+      `<path d="M-1344 474L-1256 474L-1178 616L-1296 616Z" fill="url(#p1beam)" opacity=".34"/>` +
+      `<path d="M-1318 568L-1232 568L-1178 616L-1296 616Z" fill="#fff" opacity=".42"/></g>` +
+    [[-1700, 0], [-1300, 1.9]].map(([x, b]) => `<ellipse cx="${x}" cy="304" rx="64" ry="44" fill="url(#p1lamp)" opacity=".5">${loop('opacity', '.38;.62;.38', 4.6, -b)}</ellipse>`).join('') +
+    dust(24, -1840, -1200, 300, 548);
+
+  /* the booth around the close-up ballot (#bal units: the ballot ±70 × ±98 at scale 1.15). Its panel runs up off every screen, a warm
+     lamp from above, a wooden ledge the ballot rests on, where the pencil lies (PEN). Shown with the dim (onTick above). */
+  BOOTHSET.innerHTML = `
+    <rect x="-176" y="-700" width="352" height="1010" rx="18" fill="#DDE5E0"/>
+    <rect x="-150" y="-700" width="300" height="980" rx="12" fill="${INK}" opacity=".035"/>
+    <rect x="-200" y="-700" width="28" height="1010" rx="12" fill="#C6D3CB"/><rect x="172" y="-700" width="28" height="1010" rx="12" fill="#C6D3CB"/>
+    <ellipse cx="0" cy="-60" rx="170" ry="140" fill="url(#p1lamp)" opacity=".5">${loop('opacity', '.4;.58;.4', 6)}</ellipse>
+    <ellipse cx="0" cy="126" rx="200" ry="7" fill="${INK}" opacity=".1"/>
+    <rect x="-200" y="100" width="400" height="22" rx="9" fill="#B98553"/><rect x="-200" y="98" width="400" height="12" rx="6" fill="#D4A16E"/>`;
+
+  /* the sea chart under the map (first in #s2: it fades with the map). A faint graticule, rows of waves out at sea (never on the land),
+     a compass rose, two gulls. Map units: (MX + u, MY + v); the mainland is u 0–210, v 0–400. */
+  const MS = el('g', {}); $('#s2').insertBefore(MS, $('#sea'));
+  let m = '';
+  for (let x = MX - 700; x <= MX + 700; x += 70) m += `<path d="M${x} ${MY - 400}V${MY + 900}" stroke="${INK}" stroke-opacity=".035" stroke-width="1"/>`;
+  for (let y = MY - 400; y <= MY + 900; y += 70) m += `<path d="M${MX - 700} ${y}H${MX + 700}" stroke="${INK}" stroke-opacity=".035" stroke-width="1"/>`;
+  for (let k = 0, n = 0; n < 44 && k < 400; k++) { const u = -640 + srnd() * 1280, v = -340 + srnd() * 1160;
+    if (u > -175 && u < 235 && v > -30 && v < 420) continue; n++; // not on the land, the islands or the abroad frame
+    m += `<path d="M${N(MX + u)} ${N(MY + v)}q4 -4 8 0t8 0" fill="none" stroke="#9DB8D3" stroke-width="1.5" stroke-linecap="round" opacity="${N(.35 + srnd() * .35, 2)}">` +
+      `<animateTransform attributeName="transform" type="translate" values="0 0;3 -1.5;0 0" dur="${N(2.6 + srnd() * 2.4)}s" begin="-${N(srnd() * 3)}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></path>`; }
+  const CR = { x: MX + 300, y: MY + 520 }; // the compass rose, out at sea to the south-east (PC; a tall phone sees its top)
+  m += `<g transform="translate(${CR.x} ${CR.y})"><circle r="30" fill="#fff" opacity=".5"/><circle r="30" fill="none" stroke="${INK}" stroke-opacity=".1" stroke-width="1.4"/><circle r="22" fill="none" stroke="${INK}" stroke-opacity=".07" stroke-width="1" stroke-dasharray="1.5 3"/>` +
+    `<path d="M0 -26L5 -5L26 0L5 5L0 26L-5 5L-26 0L-5 -5Z" fill="${INK}" opacity=".1"/><path d="M0 -26L5 -5L0 0Z M26 0L5 5L0 0Z M0 26L-5 5L0 0Z M-26 0L-5 -5L0 0Z" fill="#fff" opacity=".8"/>` +
+    `<path d="M0 -26L5 -5L0 0L-5 -5Z" fill="#C0675A" opacity=".5"/></g>`;
+  m += bird(MX - 800, MX + 700, MY - 10, 38, -6, 1.1) + bird(MX - 800, MX + 700, MY + 4, 38, -6.8, .9) + bird(MX - 800, MX + 700, MY + 640, 52, -30, 1);
+  MS.innerHTML = m;
+
+  /* the counting house: two storeys in one column at J0. Upstairs (the jars): a wall with windows either side, a counter the jars
+     stand on (top y 548), the floor at 640–700. Downstairs (the two círculos, cards y 818–1020): a wall with windows, a floor at 1080
+     where the Moinho person walks. A floor slab between (700–744), so the camera goes down a storey. Windows stay outside the phone's
+     frame (phone sees J0 ± 160 upstairs, ± 190 downstairs); PC sees them both sides. */
+  const UPW = [-690, -550, -410, -270, 270, 410, 550, 690].map(d => J0 + d), DNW = [-720, -580, -440, -300, 300, 440, 580, 720].map(d => J0 + d);
+  let c = `<rect x="${J0 - 1200}" y="640" width="2400" height="60" fill="url(#p1floor)"/>` + windows(UPW, 236, 474, 640, 40) +
+    `<rect x="${J0 - 1200}" y="112" width="2400" height="18" fill="${INK}" opacity=".05"/><rect x="${J0 - 1200}" y="130" width="2400" height="4" fill="${INK}" opacity=".04"/>` + // cornice
+    `<rect x="${J0 - 1200}" y="560" width="2400" height="80" fill="${INK}" opacity=".03"/><rect x="${J0 - 1200}" y="558" width="2400" height="4" fill="${INK}" opacity=".05"/><rect x="${J0 - 1200}" y="636" width="2400" height="4" fill="${INK}" opacity=".08"/>`;
+  for (let x = J0 - 1180; x < J0 + 1200; x += 44) c += `<rect x="${x}" y="570" width="30" height="58" rx="5" fill="${INK}" opacity=".022"/>`; // panelling
+  UPW.slice(0, -1).forEach((x, k) => { if (k !== 3) c += `<rect x="${x + 58}" y="134" width="24" height="424" rx="4" fill="${INK}" opacity=".035"/>`; }); // pilasters (none behind the jars)
+  // the counter under the jars: a top edge and a front, a little lighter than the panelling around it
+  c += `<rect x="${J0 - 196}" y="548" width="392" height="92" rx="8" fill="#fff" opacity=".35"/><rect x="${J0 - 204}" y="544" width="408" height="9" rx="4.5" fill="${INK}" opacity=".1"/>` +
+    `<rect x="${J0 - 186}" y="590" width="372" height="40" rx="6" fill="${INK}" opacity=".03"/>`;
+  c += dust(22, J0 - 560, J0 + 560, 160, 620);
+  SETUP.innerHTML = c; c = '';
+  // the slab between the storeys: one calm band (a phone sees it right under the círculos caption)
+  c += `<rect x="${J0 - 1200}" y="700" width="2400" height="50" fill="${INK}" opacity=".055"/>`;
+  // downstairs
+  c += `<rect x="${J0 - 1200}" y="1080" width="2400" height="240" fill="url(#p1floor)"/>` + windows(DNW, 790, 1000, 1080, 50) +
+    `<rect x="${J0 - 1200}" y="1010" width="2400" height="70" fill="${INK}" opacity=".03"/><rect x="${J0 - 1200}" y="1076" width="2400" height="4" fill="${INK}" opacity=".08"/>`;
+  DNW.slice(0, -1).forEach((x, k) => { if (k !== 3) c += `<rect x="${x + 58}" y="754" width="24" height="256" rx="4" fill="${INK}" opacity=".035"/>`; });
+  c += `<ellipse cx="${J0}" cy="1112" rx="230" ry="22" fill="${INK}" opacity=".045"/><ellipse cx="${J0}" cy="1112" rx="206" ry="15" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>`; // a rug where the Moinho person walks
+  c += dust(18, J0 - 600, J0 + 600, 780, 1060);
+  SETDN.innerHTML = c;
+
+  /* Lisbon behind São Bento (in #ext, right after its sky): a haze on the horizon, far hills with roofs, the 25 de Abril bridge far to
+     the right, nearer hills, birds; two lamp posts on the square, one on each wing. Ground y 596; the building x 30–370. */
+  const LX = el('g', {}); EXT.insertBefore(LX, EXT.children[1]);
+  const hill = (y0, amp, seed, op) => { let d = `M-1300 598`; for (let x = -1300; x <= 1700; x += 40) d += `L${x} ${N(y0 - amp * (.5 + .5 * Math.sin(x / 170 + seed) * Math.cos(x / 61 + seed * 2)))}`; return `<path d="${d}L1700 598Z" fill="${INK}" opacity="${op}"/>`; };
+  let l = `<rect x="-1300" y="380" width="3000" height="218" fill="url(#p1haze)"/>` + hill(560, 34, 2.2, .035);
+  for (let x = -1260; x < 1660; x += 18 + srnd() * 22) { const w = 14 + srnd() * 16, h = 10 + srnd() * 18, y = 586 - h - srnd() * 18;
+    l += `<rect x="${N(x)}" y="${N(y)}" width="${N(w)}" height="${N(598 - y)}" rx="2" fill="${INK}" opacity=".045"/><path d="M${N(x - 1)} ${N(y + 1)}L${N(x + w / 2)} ${N(y - 6)}L${N(x + w + 1)} ${N(y + 1)}Z" fill="#B7745F" opacity=".16"/>`; }
+  l += `<g opacity=".3" fill="#C0675A"><rect x="760" y="472" width="8" height="126" rx="2"/><rect x="950" y="472" width="8" height="126" rx="2"/><rect x="660" y="544" width="420" height="7" rx="2"/>` +
+    `<path d="M660 548Q764 548 764 476Q764 548 860 548Q954 548 954 476Q954 548 1080 548" stroke="#C0675A" stroke-width="2" fill="none"/></g>`;
+  l += hill(584, 20, 5.3, .05);
+  l += bird(-500, 1000, 250, 36, -4, 1.2) + bird(-500, 1000, 264, 36, -4.7, 1) + bird(-500, 1000, 242, 36, -5.3, .9) + bird(-500, 1000, 300, 49, -22, 1.1);
+  LX.innerHTML = l;
+  const lamps = el('g', {}); EXT.insertBefore(lamps, doorL); // in front of the building, behind its doors' glow
+  lamps.innerHTML = [[58, 0], [342, 1.7], [-130, .7], [530, 2.4]].map(([x, b]) => `<g transform="translate(${x} 612)"><ellipse cy="1" rx="9" ry="2" fill="${INK}" opacity=".12"/><rect x="-2" y="-64" width="4" height="65" rx="2" fill="#4F5B57"/>` +
+    `<rect x="-5" y="-6" width="10" height="6" rx="2" fill="#4F5B57"/><circle cy="-76" r="16" fill="url(#p1lamp)" opacity=".5">${loop('opacity', '.35;.6;.35', 4.4, -b)}</circle>` +
+    `<path d="M-7 -70h14l-2 -12h-10z" fill="#FFE7A0"/><path d="M-9 -70h18v3h-18zM-6 -84h12l-6 -6z" fill="#4F5B57"/></g>`).join('');
+
+  /* the chamber's hall (world, behind the room): Part 2's, so the room is the same place in every part. Darker pilasters and panelling,
+     tall bright windows, their light lying on the floor, dust, a rug under the Mesa. No people in it: in this part a dot is a seat. */
+  const H = el('g', { id: 'p1hall' }); $('#world').insertBefore(H, $('#chamber'));
+  const WX = []; for (let x = -720; x <= 1120; x += 140) WX.push(x);
+  let h = `<rect x="-900" y="586" width="2200" height="420" fill="url(#p1floor)"/>`;
+  WX.forEach((x, k) => { h += `<g opacity=".8">${loop('opacity', '.55;1;.55', N(8 + (k % 4) * 1.7), -N(k * 1.3))}` +
+    `<path d="M${x - 26} 452L${x + 26} 452L${x + 168} 652L${x + 78} 652Z" fill="url(#p1beam)" opacity=".32"/>` +
+    `<path d="M${x + 46} 598L${x + 108} 598L${x + 168} 652L${x + 78} 652Z" fill="#fff" opacity=".38"/></g>`; });
+  h += `<rect x="-900" y="498" width="2200" height="88" fill="${INK}" opacity=".035"/><rect x="-900" y="496" width="2200" height="5" fill="${INK}" opacity=".05"/>`;
+  for (let x = -880; x < 1300; x += 44) h += `<rect x="${x}" y="510" width="30" height="64" rx="5" fill="${INK}" opacity=".025"/>`;
+  h += `<rect x="-900" y="584" width="2200" height="4" fill="${INK}" opacity=".08"/>`;
+  WX.forEach(x => { h += `<rect x="${x + 58}" y="150" width="24" height="346" rx="4" fill="${INK}" opacity=".04"/>` +
+    `<path d="M${x - 34} 452V214a34 34 0 0 1 68 0V452z" fill="${INK}" opacity=".06"/><path d="M${x - 28} 448V216a28 28 0 0 1 56 0V448z" fill="#fff" opacity=".62"/>` +
+    `<path d="M${x} 190V448M${x - 28} 300H${x + 28}M${x - 28} 380H${x + 28}" stroke="${INK}" stroke-opacity=".08" stroke-width="2.6"/>` +
+    `<path d="M${x - 20} 236a20 20 0 0 1 14 -22" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/>` +
+    `<rect x="${x - 40}" y="450" width="80" height="8" rx="4" fill="${INK}" opacity=".07"/>`; });
+  h += `<rect x="-900" y="132" width="2200" height="18" fill="${INK}" opacity=".05"/><rect x="-900" y="150" width="2200" height="4" fill="${INK}" opacity=".04"/>`;
+  h += `<ellipse cx="200" cy="676" rx="150" ry="30" fill="${INK}" opacity=".05"/><ellipse cx="200" cy="676" rx="128" ry="22" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>`;
+  h += dust(28, -300, 700, 300, 620);
+  H.innerHTML = h;
+  // the hall shows only with the room, never over São Bento's square
+  onTick(() => { const ch = +gsap.getProperty('#chamber', 'opacity') || 0, ex = +gsap.getProperty('#ext', 'opacity') || 0; H.setAttribute('opacity', (ch * (1 - ex)).toFixed(3)); });
+}
+
 /* ================================================================ 1 · the vote */
 seg(tl => {
   introOut(tl);
@@ -435,13 +597,13 @@ seg(tl => {
     .fromTo(BI, { x: -10, y: CIT.hands - 452, rotation: -10 }, { x: 0, y: 0, rotation: -2, duration: 1, ease: 'power2.inOut', immediateRender: false }, c)
     .fromTo(BI, { scale: .07 }, { scale: 1.15, duration: 1, ease: 'power3.out', immediateRender: false }, c)
     .fromTo(BI, { opacity: 0 }, { opacity: 1, duration: .15, immediateRender: false }, c + .02);
-  // the pencil comes in, draws the X (two strokes), lifts away
-  const t = c + 1.0;
-  tl.fromTo(penPos, { x: 70, y: -70, opacity: 0 }, { x: 33, y: yX - 4, opacity: 1, duration: .5, ease: 'power2.inOut', immediateRender: false }, t)
-    .to(penPos, { x: 41, y: yX + 4, duration: .35, ease: 'none' }, t + .55).fromTo(x1, { strokeDashoffset: 12 }, { strokeDashoffset: 0, duration: .35, ease: 'none', immediateRender: false }, t + .55)
-    .to(penPos, { x: 41, y: yX - 4, duration: .2, ease: 'power2.inOut' }, t + .92)
-    .to(penPos, { x: 33, y: yX + 4, duration: .35, ease: 'none' }, t + 1.14).fromTo(x2, { strokeDashoffset: 12 }, { strokeDashoffset: 0, duration: .35, ease: 'none', immediateRender: false }, t + 1.14)
-    .to(penPos, { x: 80, y: yX - 50, opacity: 0, duration: .4, ease: 'power2.in' }, t + 1.6)
+  // the pencil lifts off the ledge on its string, writes the X with its tip (two strokes), and lies back down
+  const t = c + 1.0, P0 = { x: -62, y: 83.5, r: -92 }, PA = { x: 33, y: yX - 4 }, PB = { x: 41, y: yX + 4 }, PC = { x: 41, y: yX - 4 }, PD = { x: 33, y: yX + 4 };
+  tl.fromTo(PEN, { ...P0 }, { ...PA, r: 28, duration: .5, ease: 'power2.inOut', immediateRender: false }, t + .05)
+    .fromTo(PEN, { ...PA }, { ...PB, duration: .35, ease: 'none', immediateRender: false }, t + .55).fromTo(x1, { strokeDashoffset: 12 }, { strokeDashoffset: 0, duration: .35, ease: 'none', immediateRender: false }, t + .55)
+    .fromTo(PEN, { ...PB }, { ...PC, duration: .2, ease: 'power2.inOut', immediateRender: false }, t + .92)
+    .fromTo(PEN, { ...PC }, { ...PD, duration: .35, ease: 'none', immediateRender: false }, t + 1.14).fromTo(x2, { strokeDashoffset: 12 }, { strokeDashoffset: 0, duration: .35, ease: 'none', immediateRender: false }, t + 1.14)
+    .fromTo(PEN, { ...PD, r: 28 }, { ...P0, duration: .6, ease: 'power2.inOut', immediateRender: false }, t + 1.55)
     .fromTo(rowHi, { opacity: 0 }, { opacity: .16, duration: .3, immediateRender: false }, t + 1.5)
     .set(xPatch, { opacity: 0 }, t + 1.5); // the X now exists: her own ballot may show it
   // party, not person: the ballot slides left, the Moinho list unrolls to its right
@@ -521,9 +683,9 @@ seg(tl => {
   // abroad: two planes leave Lisboa for the two abroad círculos, which pop as they land
   cap(tl, 'Quem vive fora também vota.<small>Dois círculos: Europa e Fora da Europa.</small>', o + .2, 3.4);
   PLANES.forEach((p, k) => { const at = o + .8 + k * .7, b = p.b;
-    tl.set(p.g, { opacity: 1 }, at);
+    tl.fromTo(p.g, { opacity: 0 }, { opacity: 1, duration: .15, ease: 'none', immediateRender: false }, at); // out of Lisboa's bubble, not switched on
     arc(tl, p.g, LISBOA.x - 20, LISBOA.y - 6, b.x + 14, b.y - 2, Math.min(LISBOA.y, b.y) - 34, at, 1);
-    tl.set(p.g, { opacity: 0 }, at + 1)
+    tl.fromTo(p.g, { opacity: 1 }, { opacity: 0, duration: .15, ease: 'none', immediateRender: false }, at + .88)
       .fromTo(b.inner, { scale: 1 }, { scale: 1.4, duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, at + 1); });
   tl.to({}, { duration: .3 }, o + 3.6);
 });
@@ -535,15 +697,17 @@ seg(tl => {
   // record the load-time opacity (0) as its start, so scrolling back left the map invisible
   tl.fromTo('#s2', { opacity: 1 }, { opacity: 0, duration: .5, immediateRender: false }, .2);
   camTo(tl, JARV, .3, 1.6);
-  tl.set('#s3', { opacity: 1 }, .3);
+  tl.set('#s3', { opacity: 1 }, .3).fromTo(SETC, { opacity: 0 }, { opacity: 1, duration: .7, ease: 'power1.inOut', immediateRender: false }, .3);
   // the jars pop during the pan (no empty frame), then her ballot drops into Moinho's jar
   tl.fromTo(['#slots', ...JAR.map(j => j.g)], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .55, ease: 'power2.out', stagger: .1, immediateRender: false }, .5);
-  const MJ = JAR[1];
-  tl.set(jarBal, { opacity: 1 }, 1.5);
-  arc(tl, jarBal, J0 - 230, 390, MJ.x, MJ.top + 6, 338, 1.5, .8);
-  tl.fromTo(jarBal, { rotation: -20 }, { rotation: 160, duration: .8, ease: 'none', immediateRender: false }, 1.5)
-    .fromTo(jarBal, { opacity: 1 }, { opacity: 0, duration: .12, immediateRender: false }, 2.3)
-    .fromTo(MJ.g, { scaleY: 1, scaleX: 1 }, { scaleY: .95, scaleX: 1.03, transformOrigin: '50% 100%', duration: .12, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, 2.3);
+  // the ballots leave from where Lisboa was on the map (they fade in: at x −650 they are in view on PC and would blink on),
+  // one every .12; each jar gives a little as one lands (same-jar landings are ≥ .24 apart, the squash's whole length)
+  BALS.forEach((b, i) => { const at = 1.0 + i * .12, d = 1.15, hit = at + d;
+    tl.fromTo(b.g, { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none', immediateRender: false }, at);
+    arc(tl, b.g, LISBOA.x + b.dx, LISBOA.y, b.j.x + b.dx * .6, b.j.top + 8, b.pk, at, d);
+    tl.fromTo(b.g, { rotation: -20 }, { rotation: b.r, duration: d, ease: 'none', immediateRender: false }, at)
+      .fromTo(b.g, { opacity: 1 }, { opacity: 0, duration: .12, immediateRender: false }, hit)
+      .fromTo(b.j.g, { scaleY: 1, scaleX: 1 }, { scaleY: .96, scaleX: 1.025, transformOrigin: '50% 100%', duration: .1, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, hit); });
   cap(tl, 'Num círculo com <span class="g">5 lugares</span>…<small>…os votos de cada partido enchem o seu frasco.</small>', a, 3.4);
   JAR.forEach((j, k) => tl.fromTo(j, { L: 0 }, { L: j.v / 10000, duration: 1.4, ease: 'power2.inOut', immediateRender: false }, a + .9 + k * .35));
   // blank and spoiled: two papers drop in from the sides, can't go in any jar, and land in the tray
@@ -573,7 +737,9 @@ seg(tl => {
       .set(J.g, { opacity: 1 }, at + .25);
     arc(tl, J.g, j.x, levelY(j, before), J.slot.x, J.slot.y, Math.max(311, Math.min(levelY(j, before), J.slot.y) - 30), at + .25, .7);
     tl.fromTo(J.inner, { scaleX: .8, scaleY: 1.25 }, { scaleX: 1, scaleY: 1, duration: .3, immediateRender: false }, at + .25)
-      .fromTo(J.inner, { scaleX: 1.3, scaleY: .75 }, { scaleX: 1, scaleY: 1, duration: .35, ease: 'back.out(2)', immediateRender: false }, at + .95)
+      .fromTo(J.inner, { scaleX: 1.3, scaleY: .75 }, { scaleX: 1, scaleY: 1, duration: .35, ease: 'back.out(2)', immediateRender: false }, at + .95);
+    ripple(tl, J.ring, at + .95);
+    tl
       .fromTo(j, { L: before }, { L: lv[ji], duration: .5, ease: 'power2.inOut', immediateRender: false }, at + .55)
       .fromTo(WL, { y: levelY(JAR[0], prevBest) }, { y: levelY(JAR[0], best), duration: .5, ease: 'power2.inOut', immediateRender: false }, at + .55)
       .set(j.div, { textContent: '÷' + k[ji] }, at + .55)
@@ -598,7 +764,7 @@ seg(tl => {
   hop(tl, SOB.inner, z + 2.2, 0); // the crouch before the jump
   arc(tl, SOB.pos, JAR[2].x, JAR[2].top + 8, S6.x, S6.y + 10, 300, z + 2.37, .7);
   tl.fromTo(SOB.u, { scale: 1 }, { scale: .74, transformOrigin: '50% 100%', duration: .7, ease: 'power2.inOut', immediateRender: false }, z + 2.37);
-  land(tl, SOB.inner, z + 3.07);
+  land(tl, SOB.inner, z + 3.07); ripple(tl, S6RING, z + 3.05, 32);
   pose(tl, SOB.u, 'char-p-clap', z + 3.1);
   tl.to({}, { duration: .3 }, z + 4.4);
 });
@@ -606,7 +772,7 @@ seg(tl => {
 /* ================================================================ 3b · your vote only counts in your círculo */
 seg(tl => {
   camTo(tl, CMPV, .1, 1.6);
-  tl.fromTo('#s3', { opacity: 1 }, { opacity: 0, duration: .35, ease: 'power2.in', immediateRender: false }, .1).set('#s3b', { opacity: 1 }, .3); // the jars leave before the pan carries them under the caption
+  tl.fromTo('#s3', { opacity: 1 }, { opacity: 0, duration: .35, ease: 'power2.in', immediateRender: false }, .1).fromTo(SETUP, { opacity: 1 }, { opacity: 0, duration: .6, immediateRender: false }, .2).set('#s3b', { opacity: 1 }, .3); // the jars leave before the pan carries them under the caption
   cap(tl, 'O teu voto só conta no <span class="g">teu círculo</span>.<small>Cada círculo reparte os seus lugares, só com os seus votos.' + F('circulo') + '</small>', .6, 3.4);
   pop(tl, PTG.g, .45, { ease: 'back.out(1.8)' }); pop(tl, LXA.g, .8, { ease: 'back.out(1.8)' }); // during the pan: no empty frame
   const moG = MO.pos.parentNode; show(tl, moG, 1.6, .1); pop(tl, MO.inner, 1.6, { origin: '50% 100%', ease: 'back.out(1.8)' });
@@ -641,14 +807,18 @@ seg(tl => {
   tl.fromTo('#ext', { opacity: 0 }, { opacity: 1, duration: .6, immediateRender: false }, .3);
   camTo(tl, focus(200, 478, 1.1, 440), .3, 2.6);
   // the card dots themselves fly (FLY sits on them: same spots, same size), the cards fade from under them, the leaves open
-  tl.set(CMP.map(c => c.seats), { opacity: 0 }, .3).set(FLY.filter(d => d.card).map(d => d.g), { opacity: 1 }, .3).fromTo('#s3b', { opacity: 1 }, { opacity: 0, duration: .4, immediateRender: false }, .4);
+  tl.set(CMP.map(c => c.seats), { opacity: 0 }, .3).set(FLY.filter(d => d.card).map(d => d.g), { opacity: 1 }, .3).fromTo('#s3b', { opacity: 1 }, { opacity: 0, duration: .4, immediateRender: false }, .4)
+    .fromTo(SETC, { opacity: 1 }, { opacity: 0, duration: .5, immediateRender: false }, .4); // the counting house leaves with the cards
   FLY.forEach((d, i) => { const at = .3 + (d.card ? i * .02 : .9 + (i - 50) * .05), dur = 2.2;
-    if (!d.card) tl.set(d.g, { opacity: 1 }, at); // off the right edge when it appears
+    if (!d.card) tl.fromTo(d.g, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none', immediateRender: false }, at); // far off the right edge, and fading in all the same
     arc(tl, d.g, d.x, d.y, DOORC.x + d.dx, DOORC.y, d.peak, at, dur);
     tl.fromTo(d.g, { scale: 1 }, { scale: .5, duration: dur, ease: 'power1.in', immediateRender: false }, at).set(d.g, { opacity: 0 }, at + dur); });
   tl.fromTo(doorL, { scaleX: 1 }, { scaleX: .15, transformOrigin: '0% 50%', duration: .8, ease: 'power2.inOut', immediateRender: false }, 1.6)
     .fromTo(doorR, { scaleX: 1 }, { scaleX: .15, transformOrigin: '100% 50%', duration: .8, ease: 'power2.inOut', immediateRender: false }, 1.6)
-    .fromTo(glow, { opacity: 0 }, { opacity: 1, duration: .6, immediateRender: false }, 1.7);
+    .fromTo(glow, { opacity: 0 }, { opacity: 1, duration: .6, immediateRender: false }, 1.7)
+    // each wave of arrivals: the door breathes light (8 halves: it ends dark, before the push into it)
+    .fromTo(doorHalo, { opacity: 0, scale: .7 }, { opacity: .6, scale: 1.15, duration: .26, ease: 'sine.inOut', yoyo: true, repeat: 7, immediateRender: false }, 2.45)
+    .fromTo(doorRing, { attr: { rx: 10, ry: 8 }, opacity: .8 }, { attr: { rx: 46, ry: 34 }, opacity: 0, duration: .6, ease: 'power2.out', immediateRender: false }, 4.5);
   cap(tl, 'Os eleitos de todo o país…<small>…vão para a Assembleia da República.</small>', a, 3.6);
   // push into the door's light (the room's own colour) to scale 10: the outside dissolves into that colour, then cut to the room
   camTo(tl, focus(DOORC.x, DOOR.y0 + 18 * AR.k, 10, 420), 4.5, 1.5, 'power2.in');
@@ -659,13 +829,18 @@ seg(tl => {
   tl.fromTo('#mesa', { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, 7.9);
   // the 230 take their seats from the front rows while the camera pulls back, a counter in the well keeps score
   const C = { n: 0 }; onTick(() => { $('#count').textContent = Math.round(C.n); });
+  $('#chamber').insertBefore($('#countG'), $('#seats')); // behind the seats: the stream flies over the number, not through it
   const front = [...SEAT].sort((p, q) => p.row - q.row || q.a - p.a);
-  const r = 6.2;
-  tl.fromTo(front.map(s => s.f), { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.4)', stagger: { amount: 1.8 }, immediateRender: false }, r)
-    .fromTo('#countG', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, r).fromTo(C, { n: 0 }, { n: 230, duration: 1.8, ease: 'none', immediateRender: false }, r)
-    .fromTo('#count', { scale: 1 }, { scale: 1.25, transformOrigin: '50% 50%', duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, r + 1.8)
-    .to('.plabel', { opacity: 1, duration: .4, stagger: .12 }, r + 1.8)
-    .to('#par', { y: -6, duration: .15, yoyo: true, repeat: 3 }, r + 2.2);
+  // they came in through São Bento's door: here they come in through the room's, behind us (the bottom of the frame), and fountain
+  // up into their seats front rows first (y leads x: a fountain arc). The counter counts them as they land.
+  const r = 6.2, SRC = { x: 200, y: 780 }, SPR = { amount: 1.8 }, fsr = front.map(s => s.f);
+  tl.fromTo(fsr, { opacity: 0 }, { opacity: 1, duration: .12, ease: 'none', stagger: SPR, immediateRender: false }, r)
+    .fromTo(fsr, { x: i => SRC.x - front[i].x, scale: .3 }, { x: 0, scale: 1, duration: .8, ease: 'power1.inOut', stagger: SPR, immediateRender: false }, r)
+    .fromTo(fsr, { y: i => SRC.y - front[i].y }, { y: 0, duration: .8, ease: 'power3.out', stagger: SPR, immediateRender: false }, r)
+    .fromTo('#countG', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, r).fromTo(C, { n: 0 }, { n: 230, duration: 1.8, ease: 'none', immediateRender: false }, r + .7)
+    .fromTo('#count', { scale: 1 }, { scale: 1.25, transformOrigin: '50% 50%', duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, r + 2.5)
+    .to('.plabel', { opacity: 1, duration: .4, stagger: .12 }, r + 2.5)
+    .to('#par', { y: -6, duration: .15, yoyo: true, repeat: 3 }, r + 2.7);
   cap(tl, '<span class="g">230</span> deputados.<small>Cada cor, um partido.' + F('maioria') + '</small>', r, 3.6);
   tl.to('#countG', { opacity: 0, duration: .3 }, r + 3.8);
   // 116: everything dims hard, then the first 116 seats (every party: no one is favoured) light as one block, a ripple from the
@@ -702,7 +877,13 @@ const BOARD = (() => {
   const g = el('g', { id: 'p1board', 'clip-path': 'url(#p1boardClip)' }, $('#svg')), R = [172, 232, 292, 352, 412, 472], RX = 44, IX = 124;
   el('rect', { x: -2000, y: -300, width: 4400, height: 1400, fill: '#F2F2EC' }, g);
   const d = R.slice(1).reduce((s, y, i) => s + ` C${RX - 14} ${R[i] + 22} ${RX + 14} ${y - 22} ${RX} ${y}`, `M${RX} ${R[0]}`);
-  el('path', { d, fill: 'none', stroke: INK, 'stroke-opacity': .08, 'stroke-width': 12, 'stroke-linecap': 'round' }, g);
+  if (!CLASSIC) { // a printed map: a faint dot grid, a pool of light behind the stops, the road as a white lane with a dashed centre line
+    $('#defs').insertAdjacentHTML('beforeend', `<pattern id="p1grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="${INK}" opacity=".1"/></pattern>`);
+    g.insertAdjacentHTML('beforeend', `<rect x="-2000" y="-300" width="4400" height="1400" fill="url(#p1grid)"/><ellipse cx="200" cy="330" rx="330" ry="300" fill="url(#p1pool)"/>` +
+      `<path d="${d}" transform="translate(0 2.5)" fill="none" stroke="${INK}" stroke-opacity=".08" stroke-width="16" stroke-linecap="round"/>` +
+      `<path d="${d}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>` +
+      `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/>`);
+  } else el('path', { d, fill: 'none', stroke: INK, 'stroke-opacity': .08, 'stroke-width': 12, 'stroke-linecap': 'round' }, g);
   const road = el('path', { d, fill: 'none', stroke: '#046A38', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, g), L = road.getTotalLength();
   road.setAttribute('stroke-dasharray', L); road.setAttribute('stroke-dashoffset', L);
   const NAMES = ['Votas num partido', 'O voto vai para a urna', 'Conta no teu círculo', 'Os lugares dividem-se|pelos votos', '230 deputados', '116 = maioria'];
@@ -722,8 +903,15 @@ const BOARD = (() => {
     if (i === 5) txt('116', { x: IX, y: y + 6.5, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#046A38' }, icon);
     const t = el('text', { x: 166, y: NAMES[i].includes('|') ? y - 3 : y + 6, 'font-size': 16, 'font-weight': 800, fill: INK }, s);
     NAMES[i].split('|').forEach((w, k) => { el('tspan', { x: 166, dy: k ? 19 : 0 }, t).textContent = w; });
+    const ring = el('circle', { cx: RX, cy: y, r: 12, fill: 'none', stroke: '#046A38', 'stroke-width': 2, opacity: 0 }, g); // lights with the stop
     const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8A948E' }, g);
-    return { s, icon, t, dot, n }; });
+    gsap.set(dot, { svgOrigin: `${RX} ${y}` });
+    return { s, icon, t, dot, n, ring }; });
+  // the loop: from the last stop, an arrow runs up the free lane on the right and back to "Votas" (in 4 years, it starts again)
+  const back = el('path', { d: `M300 ${R[5]}Q382 ${R[5]} 382 ${R[5] - 42}V${R[0] + 42}Q382 ${R[0]} 340 ${R[0]}`, fill: 'none', stroke: '#046A38', 'stroke-width': 3.2, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, g);
+  const head = el('path', { d: `M343 ${R[0] - 9}L329 ${R[0]}L343 ${R[0] + 9}Z`, fill: '#046A38', stroke: '#046A38', 'stroke-width': 2, 'stroke-linejoin': 'round', opacity: 0 }, g);
+  const yrs = txt('4 ANOS', { x: 0, y: 0, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 800, fill: '#046A38', 'letter-spacing': 1.2, opacity: 0, transform: `translate(398 ${(R[0] + R[5]) / 2}) rotate(-90)` }, g); // reads upward, with the arrow, outside its lane
+  gsap.set(head, { svgOrigin: `336 ${R[0]}`, scale: 0 });
   // the marker: the citizen ("you"), small, walking the road; and "you" again, large, below the board for the ending
   const m = el('g', {}, g), mi = el('g', {}, m); A('char-cit', 0, 1, 28, {}, mi);
   const me = person(g, 'char-cit-cheer', 124, null, 200, 628);
@@ -740,8 +928,19 @@ const BOARD = (() => {
         .fromTo(x.icon, { scaleX: 1.14, scaleY: .78, transformOrigin: '50% 100%' }, { scaleX: 1, scaleY: 1, duration: .45, ease: 'back.out(2.4)', immediateRender: false }, t) // the squash
         .fromTo(x.t, { x: -10 }, { x: 0, duration: .4, ease: 'back.out(2)', immediateRender: false }, t)
         .fromTo(x.dot, { attr: { fill: '#DCDAD0' } }, { attr: { fill: '#046A38' }, duration: .2, immediateRender: false }, t)
-        .fromTo(x.n, { attr: { fill: '#8A948E' } }, { attr: { fill: '#FFFFFF' }, duration: .2, immediateRender: false }, t); });
-    return t0 + .8 + n * step + .3; } }; // the time the board is full
+        .fromTo(x.n, { attr: { fill: '#8A948E' } }, { attr: { fill: '#FFFFFF' }, duration: .2, immediateRender: false }, t)
+        .fromTo(x.dot, { scale: .7 }, { scale: 1, duration: .4, ease: 'back.out(3)', immediateRender: false }, t)
+        .fromTo(x.ring, { attr: { r: 12 }, opacity: .6 }, { attr: { r: 28 }, opacity: 0, duration: .55, ease: 'power2.out', immediateRender: false }, t); });
+    return t0 + .8 + n * step + .3; }, // the time the board is full
+    // the payoff: the arrow draws from the last stop back up to the first, which lights again (and the walker hops there)
+    loop(tl, at) { const s = st[0];
+      tl.fromTo(back, { attr: { 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: .9, ease: 'power2.inOut', immediateRender: false }, at)
+        .fromTo(yrs, { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, at + .4)
+        .fromTo(head, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2.6)', immediateRender: false }, at + .82)
+        .fromTo(s.ring, { attr: { r: 12 }, opacity: .7 }, { attr: { r: 32 }, opacity: 0, duration: .6, ease: 'power2.out', immediateRender: false }, at + 1.0)
+        .fromTo(s.dot, { scale: 1 }, { scale: 1.3, duration: .15, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, at + 1.0)
+        .fromTo(s.icon, { scaleX: 1.14, scaleY: .78, transformOrigin: '50% 100%' }, { scaleX: 1, scaleY: 1, duration: .45, ease: 'back.out(2.4)', immediateRender: false }, at + 1.0);
+      return at + 1.5; } };
 })();
 gsap.set(BOARD.me.pos, { opacity: 0 });
 
@@ -803,13 +1002,15 @@ seg(tl => {
   tl.fromTo(BIR, { r: 0 }, { r: 900, duration: 1.3, ease: 'power2.inOut', immediateRender: false }, j0);
   cap(tl, 'O caminho do teu <span class="g">voto</span>.', j0 + .1, 0);
   const q = BOARD.build(tl, j0 + .7), ME = BOARD.me;
-  cap(tl, 'Estes 230 foram escolhidos pelos votos de todos. <span class="g">O teu também conta.</span>', q, 4.0);
+  cap(tl, 'Estes 230 foram escolhidos pelos votos de todos. <span class="g">O teu também conta.</span>', q, 4.6);
   tl.to(MH, { hop: 12, duration: .18, ease: 'power1.out', yoyo: true, repeat: 3 }, q + .2);
-  show(tl, ME.pos, q + .4); pop(tl, ME.inner, q + .4, { origin: '50% 100%', ease: 'back.out(1.8)' });
-  hop(tl, ME.inner, q + 1.4, 14);
-  pose(tl, ME.u, 'char-cit-clap', q + 2.4);
+  // the road loops back to the first stop: every 4 years, it starts again with a vote
+  const lp = BOARD.loop(tl, q + .5);
+  show(tl, ME.pos, lp - .1); pop(tl, ME.inner, lp - .1, { origin: '50% 100%', ease: 'back.out(1.8)' });
+  hop(tl, ME.inner, lp + .9, 14);
+  pose(tl, ME.u, 'char-cit-clap', lp + 1.9);
   // the hook into Part 2: she wonders
-  const h = q + 4.2;
+  const h = lp + 3.2;
   cap(tl, 'Mas quem <span class="g">manda</span> no país?', h, 0);
   pose(tl, ME.u, 'char-cit-think', h + .2);
   tl.to({}, { duration: 2.4 }, h + .4);

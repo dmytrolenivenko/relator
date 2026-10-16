@@ -11,16 +11,26 @@ a{color:inherit}
 .stage svg{width:100%;height:100%;display:block;overflow:visible} /* the stage clips; the svg box does not: when the answer panel lifts the stage, art under its bottom edge was cut in a straight line */
 .spacer{height:calc(var(--h) * var(--pace, 1))}
 
-/* top bar: back to the index + which part / phase */
-.strip{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 28px));z-index:5;text-align:center}
-.strip .lab{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+/* top bar: a round back button, then the part, the phase's name, "2/4" and a segmented bar (engine.js renderStrip) */
+.strip{position:fixed;top:20px;left:62px;width:min(400px,calc(100vw - 76px));z-index:5;text-align:left}
+.strip .lab{display:flex;align-items:baseline;gap:10px;font-size:12px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.strip .lab span:first-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .strip .lab b{color:var(--ink)}
-.strip .dots{display:flex;gap:5px;justify-content:center;margin-top:6px;align-items:center}
-.strip .dots i{width:7px;height:7px;border-radius:50%;background:rgba(28,38,33,.16);transition:all .35s}
-.strip .dots i.done{background:rgba(4,106,56,.55)}
-.strip .dots i.on{width:22px;border-radius:4px;background:var(--green)}
-.home{position:fixed;top:6px;left:8px;z-index:6;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:800;color:var(--muted);font-size:18px}
-.home:active{background:rgba(28,38,33,.08)}
+.strip .lab .k{flex:none;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+/* each segment is a 20px-tall hit area around a 6px track; engine.js sets the fill's width (how far into the phase) */
+.strip .dots{display:flex;gap:4px;margin-top:1px}
+.strip .dots i{flex:1;height:20px;position:relative}
+.strip .dots i::before,.strip .dots i b{content:"";position:absolute;left:0;top:7px;height:6px;border-radius:3px}
+.strip .dots i::before{right:0}
+.strip .dots i::before{background:rgba(28,38,33,.13)}
+.strip .dots i b{background:var(--green);width:0}
+.strip .dots i.done b{opacity:.5}
+.strip .dots i.done{cursor:pointer}
+.strip .dots i.done:hover b{opacity:.8}
+.home{position:fixed;top:14px;left:12px;z-index:6;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;text-decoration:none;
+  color:var(--ink);background:#fff;box-shadow:0 2px 10px rgba(28,38,33,.13);transition:transform .15s}
+.home:hover{transform:scale(1.06)}
+.home:active{transform:scale(.94);background:#F1F3F1}
 
 /* captions */
 .caps{position:fixed;top:56px;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 32px));z-index:4;text-align:center;pointer-events:none}
@@ -83,9 +93,10 @@ html.ready .stage{opacity:1}
   .stage{left:20vw;-webkit-mask-image:linear-gradient(90deg,transparent,#000 17%);mask-image:linear-gradient(90deg,transparent,#000 17%)}
   .stage svg{height:120vh;margin-top:-20vh}
   .veil{display:none}
-  .strip{left:5vw;transform:none;width:28vw;text-align:left;top:28px}
-  .strip .dots{justify-content:flex-start}
-  .home{top:22px;left:calc(5vw - 42px)}
+  .strip{left:calc(5vw + 58px);width:calc(28vw - 58px);top:31px}
+  .strip .lab{font-size:13px}
+  .strip .lab span:first-child{white-space:normal}
+  .home{top:24px;left:5vw;width:44px;height:44px}
   .caps{left:5vw;transform:none;width:28vw;top:34vh;text-align:left}
   .cap{font-size:clamp(30px,2.6vw,40px);text-shadow:none}
   .cap small{font-size:clamp(16px,1.25vw,19px)}

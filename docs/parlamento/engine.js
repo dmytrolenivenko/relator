@@ -172,6 +172,7 @@ gsap.ticker.add(() => {
   if ($('#tF')) { $('#tF').textContent = Math.round(T.f); $('#tC').textContent = Math.round(T.c); $('#govFill').setAttribute('width', GB.w / 230 * 280); }
   TICKS.forEach(f => f());
   const t = master.time(); let ph = -1; for (const p of PHASE_T) if (t >= p.t - .01) ph = p.i; if (ph !== curPhase) renderStrip(ph);
+  stripFill(t);
 });
 
 /* ================================================================ PHASES: strip, background wipe, title card
@@ -180,11 +181,28 @@ gsap.ticker.add(() => {
    default the centre) under the world, then the page takes the colour. */
 let PART = { n: 0, name: '', phases: [] }; const PHASE_T = []; let curPhase = -2, SEG_T0 = 0;
 function setup(part) { PART = part; renderStrip(-1);
+  // the back button: a drawn arrow in a 40px round button (the bare "←" glyph was a 12px target)
+  const home = document.querySelector('.home'); if (home) home.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19 12H5.5M11 5.5 4.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   $('#pcE').innerHTML = `<svg viewBox="0 0 48 48" aria-hidden="true"><use id="pcU" href="" x="2" y="2" width="44" height="44"/></svg><span id="pcNum"></span>`;
   $('#svg').insertBefore(el('g', { id: 'wipes' }), $('#world')); }
-function renderStrip(ph) { curPhase = ph; const dots = $('#stripDots'); dots.innerHTML = '';
-  PART.phases.forEach((p, i) => { const d = document.createElement('i'); d.className = i === ph ? 'on' : i < ph ? 'done' : ''; d.title = p[0]; dots.appendChild(d); });
-  $('#stripLab').innerHTML = ph < 0 ? `Parte ${PART.n} · ${PART.name}` : `Parte ${PART.n} · <b>${PART.phases[ph][0]}</b>`; }
+// the strip is a segmented bar, one segment per phase: done ones full (tap one to go back to it), the current one fills with the
+// scroll, the rest empty; above it the phase's name and "2/4". (It was 7px dots: too small to read, and nothing said how far in you were.)
+function renderStrip(ph) { curPhase = ph; const bar = $('#stripDots'), n = PART.phases.length;
+  if (bar.children.length !== n) { bar.innerHTML = '';
+    PART.phases.forEach((p, i) => { const d = document.createElement('i'); d.title = p[0]; d.innerHTML = '<b></b>'; d.onclick = () => { if (i < curPhase) toPhase(i); }; bar.appendChild(d); }); }
+  [...bar.children].forEach((d, i) => { d.className = i === ph ? 'on' : i < ph ? 'done' : ''; d.firstChild.style.width = i < ph ? '100%' : '0%'; });
+  $('#stripLab').innerHTML = `<span>Parte ${PART.n} · ${ph < 0 ? PART.name : `<b>${PART.phases[ph][0]}</b>`}</span>` + (ph < 0 ? '' : `<span class="k">${ph + 1}/${n}</span>`); }
+// the current segment's fill: how far the playhead is between this phase's start and the next one's (or the end)
+function stripFill(t) { if (curPhase < 0) return; const d = $('#stripDots').children[curPhase]; if (!d) return;
+  const a = PHASE_T.find(p => p.i === curPhase), b = PHASE_T.find(p => p.i > curPhase), t1 = b ? b.t : master.duration();
+  const f = Math.min(1, Math.max(0, (t - a.t) / Math.max(.01, t1 - a.t)));
+  // width, not scaleX (a scale squashed the round ends flat), and never under 6px: narrower than its height, the pill's ends can't be
+  // round yet and it looked like it rounded off while growing. So the phase starts as a round dot ("you are here") and grows from it.
+  d.firstChild.style.width = `calc(6px + (100% - 6px) * ${f.toFixed(4)})`; }
+// back to a phase: the scroll position of its start (its title card), smooth; the timeline rewinds through the scenes on the way
+function toPhase(i) { const p = PHASE_T.find(q => q.i === i); if (!p) return; const t = p.t + .02, vh = innerHeight;
+  segs.forEach((s, k) => { if (t < s.t0 || t > s.t0 + s.dur) return; const h = s.sp.offsetHeight - (k === segs.length - 1 ? vh : 0);
+    scrollTo({ top: s.sp.offsetTop + (t - s.t0) / Math.max(.01, s.dur) * h, behavior: reduce ? 'auto' : 'smooth' }); }); }
 const CARDS = []; // absolute [start, end] of every title card: cap() never starts a caption inside one
 function phase(tl, i, at = 0, from = { x: 200, y: 380 }) {
   PHASE_T.push({ t: SEG_T0 + at, i });

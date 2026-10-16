@@ -144,13 +144,18 @@
 .vt .hub h1 { font-size: 30px; }
 .vt .hub .lede { font-size: 16px; color: var(--muted); }
 /* "How does Parliament work?": a quiet link above the games, not a fourth game (no pic, no "Sugestão"). */
-.vt .primer { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; text-decoration: none; color: inherit; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 14px 10px 10px; }
-.vt .primer:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-.vt .primer .pk { width: 34px; height: 34px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: grid; place-items: center; font-weight: 800; font-size: 18px; }
-.vt .primer .t { display: grid; gap: 2px; }
-.vt .primer .t b { font-size: 15px; }
-.vt .primer .t span { font-size: 13.5px; color: var(--muted); }
-.vt .primer .go { color: var(--green); font-weight: 800; font-size: 18px; }
+/* the explainer link, in the featured game card's shape (.feat: 14px radius, the cards' type) on the base green: white title, the
+   "?" a white disc with a green mark. A slight darker-green fall to the bottom right gives it depth; hover deepens it. The title's
+   colour is set here on purpose: `.vt .t b` paints card titles green, which on this background made it vanish. */
+.vt .primer { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; text-decoration: none; color: #FFFFFF;
+  background: linear-gradient(135deg, var(--green) 55%, var(--game-2)); border: 1px solid var(--green); border-radius: 14px; padding: 14px 18px 14px 14px; transition: box-shadow .15s, filter .15s; }
+.vt .primer:hover { box-shadow: var(--hover-ring); filter: brightness(.94); }
+.vt .primer .pk { width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: var(--green); display: grid; place-items: center; font-weight: 700; font-size: 19px; }
+.vt .primer .t { gap: 2px; }
+.vt .primer .t b { font-size: 17px; color: #FFFFFF; }
+.vt .primer .t span { font-size: 14px; color: rgba(255, 255, 255, .82); }
+.vt .primer .go { color: #FFFFFF; font-weight: 700; font-size: 20px; transition: transform .15s; }
+.vt .primer:hover .go { transform: translateX(3px); }
 .vt .gB { display: grid; gap: 10px; }
 .vt .feat { display: grid; text-align: left; border: 1px solid var(--green); border-radius: 14px; overflow: hidden; background: var(--bg); cursor: pointer; padding: 0; }
 .vt .feat:hover { box-shadow: var(--hover-ring); }

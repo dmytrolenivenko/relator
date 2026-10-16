@@ -25,6 +25,23 @@ body{min-height:100vh;background:#F6F3EC}
 .part p{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.35}
 .part .go{margin-top:6px;font-size:13px;font-weight:800;color:var(--green)}
 .foot{position:static;text-align:center;margin-top:24px}
+/* PC: the site's page width (1120, as the app's main), the three parts side by side as tall cards, the scene on top */
+@media (min-width:860px){
+  .wrap{max-width:1120px;padding:56px 20px 64px}
+  .top .back{margin-top:-30px}
+  .top h1{font-size:56px;letter-spacing:-2px}
+  .top p{font-size:18px}
+  .parts{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+  .parts li{display:flex}
+  .part{flex:1;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;gap:18px;padding:14px 14px 24px;border-radius:26px;transition:transform .2s,box-shadow .2s}
+  .part:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(28,38,33,.13)}
+  .part svg{width:100%;height:auto;aspect-ratio:5/4;border-radius:18px}
+  .part>div{display:flex;flex-direction:column;padding:0 8px}
+  .part h2{font-size:28px}
+  .part p{font-size:15px}
+  .part .go{margin-top:auto;padding-top:16px;font-size:15px}
+  .foot{margin-top:40px}
+}
 </style>
 </head>
 <body>
@@ -39,7 +56,7 @@ body{min-height:100vh;background:#F6F3EC}
   <ul class="parts">
     <!-- Each card loops a tiny scene made of art.js symbols (SMIL only: no timeline here). -->
     <li><a class="part" href="1-partidos.html">
-      <svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="#FFF7DD"/><rect y="90" width="108" height="18" fill="#F1E6C8"/>
+      <svg viewBox="0 0 108 108" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="108" fill="#FFF7DD"/><rect y="90" width="108" height="18" fill="#F1E6C8"/>
         <use href="#prop-window" x="8" y="14" width="26" height="34"/>
         <use href="#char-cit-drop" x="18" y="30" width="36" height="63"/>
         <g transform="translate(73 92)"><g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;1.06 .92;1 1;1 1" keyTimes="0;.62;.68;.76;1" dur="2.4s" repeatCount="indefinite"/><g transform="translate(-73 -92)">
@@ -50,7 +67,7 @@ body{min-height:100vh;background:#F6F3EC}
       </svg>
       <div><div class="n">Parte 1</div><h2>Os partidos</h2><p>Como o teu voto vira lugares na Assembleia.</p><div class="go">Começar →</div></div></a></li>
     <li><a class="part" href="2-governo.html">
-      <svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="#FBEDEB"/><rect y="94" width="108" height="14" fill="#F2D9D4"/>
+      <svg viewBox="0 0 108 108" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="108" fill="#FBEDEB"/><rect y="94" width="108" height="14" fill="#F2D9D4"/>
         <g><animateTransform attributeName="transform" type="translate" values="0 0;8 0;0 0" dur="9s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/><use href="#prop-cloud" x="6" y="8" width="26" height="11.7"/></g>
         <use href="#bld-belem" x="-6" y="30" width="120" height="75"/>
         <use href="#char-pr-wave" x="16" y="38" width="34" height="59.5"/>
@@ -62,7 +79,7 @@ body{min-height:100vh;background:#F6F3EC}
       </svg>
       <div><div class="n">Parte 2</div><h2>Quem governa</h2><p>Quem escolhe o Primeiro-Ministro, e quando cai.</p><div class="go">Começar →</div></div></a></li>
     <li><a class="part" href="3-lei.html">
-      <svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" fill="#F2F2EC"/><rect y="96" width="108" height="12" fill="#E4E2D8"/>
+      <svg viewBox="0 0 108 108" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="108" fill="#F2F2EC"/><rect y="96" width="108" height="12" fill="#E4E2D8"/>
         <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;26 5;26 5;26 5" keyTimes="0;.15;.45;.95;1" dur="2.8s" repeatCount="indefinite"/>
           <animate attributeName="opacity" values="0;1;1;1;0" keyTimes="0;.15;.3;.9;1" dur="2.8s" repeatCount="indefinite"/>
           <use href="#prop-paper" x="54" y="50" width="22" height="27.5"/>

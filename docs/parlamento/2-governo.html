@@ -217,6 +217,121 @@ const PMX = 352, FLOOR = 700;                                          // where 
 gsap.set(cam, CAM_BAL);
 $('#docSeal').setAttribute('fill', COL('farol'));
 
+/* ================================================================ SETS: a light pool, the booth, the chamber, Lisbon behind the road.
+   Ink and white at low opacity, so each set takes the colour of whatever phase it is in. Ambient loops are SMIL: the engine pauses them
+   while the page scrolls. ?classic=1 leaves every set out, to compare. */
+const CLASSIC = /[?&]classic=1/.test(location.search);
+const SET = { hall: null, far: null };
+const PEN = { x: -120, y: 546, r: -92 }; // the booth pencil, by its tip (bal coordinates): lying on the ledge, body to the left
+if (!CLASSIC) {
+  const N = (v, d = 1) => +v.toFixed(d), rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+  const loop = (attr, values, dur, begin = 0) => `<animate attributeName="${attr}" values="${values}" dur="${dur}s" begin="${begin}s" calcMode="spline" keySplines="${values.split(';').slice(1).map(() => '.45 0 .55 1').join(';')}" repeatCount="indefinite"/>`;
+  const drift = (dx, dy, dur, begin = 0) => `<animateTransform attributeName="transform" type="translate" values="0 0;${dx} ${dy};0 0" dur="${dur}s" begin="${begin}s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>`;
+  $('#defs').insertAdjacentHTML('beforeend', `
+    <radialGradient id="p2pool"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="p2beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="p2haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="p2floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2621" stop-opacity=".06"/><stop offset="1" stop-color="#1C2621" stop-opacity=".02"/></linearGradient>
+    <radialGradient id="p2lamp"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/></radialGradient>`);
+
+  // the light pool: screen space, behind the world. A flat page reads as lit, with a centre to look at.
+  $('#svg').insertBefore(el('ellipse', { cx: 200, cy: 430, rx: 440, ry: 420, fill: 'url(#p2pool)' }), $('#world'));
+
+  /* the booth: the ballot rests on its ledge, the pencil on its string beside it, warm light from above. The panel runs up off every
+     screen (a top rail showed under the phone's header). Local to #bal: ballot x ±110, y 300–552. */
+  const booth = el('g', {}); $('#bal').insertBefore(booth, $('#balIn'));
+  booth.innerHTML = `
+    <circle cx="0" cy="170" r="300" fill="url(#p2pool)"/>
+    <rect x="-176" y="-240" width="352" height="810" rx="18" fill="#DDE5E0"/>
+    <rect x="-150" y="-240" width="300" height="780" rx="12" fill="#1C2621" opacity=".035"/>
+    <rect x="-200" y="-240" width="28" height="810" rx="12" fill="#C6D3CB"/><rect x="172" y="-240" width="28" height="810" rx="12" fill="#C6D3CB"/>
+    <ellipse cx="0" cy="230" rx="180" ry="130" fill="url(#p2lamp)" opacity=".5">${loop('opacity', '.4;.58;.4', 6)}</ellipse>
+    <ellipse cx="0" cy="578" rx="214" ry="8" fill="#1C2621" opacity=".1"/>
+    <rect x="-214" y="552" width="428" height="22" rx="9" fill="#B98553"/><rect x="-214" y="550" width="428" height="12" rx="6" fill="#D4A16E"/>
+    `;
+  // the pencil on its string (the string hangs from the left, so the pencil never crosses the magnifier coming in from the right).
+  // It lies on the ledge; PEN moves it by its tip, the string follows its back end. Over the ballot: after #balIn.
+  const penStr = el('path', { stroke: '#1C2621', 'stroke-opacity': .35, 'stroke-width': 1.2, fill: 'none' }), penG = el('g', {});
+  el('use', { href: '#prop-pencil', x: -3.5, y: -44, width: 7, height: 44 }, penG);
+  $('#bal').insertBefore(penStr, $('#lensSh')); $('#bal').insertBefore(penG, $('#lensSh'));
+  onTick(() => { const a = PEN.r * Math.PI / 180, ex = PEN.x + 44 * Math.sin(a), ey = PEN.y - 44 * Math.cos(a);
+    penG.setAttribute('transform', `translate(${PEN.x.toFixed(2)} ${PEN.y.toFixed(2)}) rotate(${PEN.r.toFixed(2)})`);
+    penStr.setAttribute('d', `M-150 -240C-176 140 ${(ex - 30).toFixed(1)} ${(ey - 160).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`); });
+
+  /* the chamber (world, behind the room): darker pilasters and panelling, tall bright windows, the light they throw lying on the floor as
+     crisp patches (a faint shaft joins them), dust in the light, a rug under the Mesa. No people in it: in this part a dot is a seat.
+     Wide enough for a desktop window. Seats: x 12–388, y 372–566; party labels down to y 340. */
+  const H = SET.hall = el("g", { id: "p2hall" }); $("#world").insertBefore(H, $("#chamber"));
+  const WX = []; for (let x = -720; x <= 1120; x += 140) WX.push(x);                                                         // window centres (one at 200)
+  let s = "<rect x=\"-900\" y=\"586\" width=\"2200\" height=\"420\" fill=\"url(#p2floor)\"/>";                                  // the floor
+  WX.forEach((x, k) => { const d = 8 + (k % 4) * 1.7;                                                                        // its light: shaft + patch, breathing together
+    s += "<g opacity=\".8\">" + loop("opacity", ".55;1;.55", d, -k * 1.3) +
+      "<path d=\"M" + (x - 26) + " 452L" + (x + 26) + " 452L" + (x + 168) + " 652L" + (x + 78) + " 652Z\" fill=\"url(#p2beam)\" opacity=\".32\"/>" +
+      "<path d=\"M" + (x + 46) + " 598L" + (x + 108) + " 598L" + (x + 168) + " 652L" + (x + 78) + " 652Z\" fill=\"#fff\" opacity=\".38\"/></g>"; });
+  s += "<rect x=\"-900\" y=\"498\" width=\"2200\" height=\"88\" fill=\"#1C2621\" opacity=\".035\"/><rect x=\"-900\" y=\"496\" width=\"2200\" height=\"5\" fill=\"#1C2621\" opacity=\".05\"/>"; // panelling + its rail
+  for (let x = -880; x < 1300; x += 44) s += "<rect x=\"" + x + "\" y=\"510\" width=\"30\" height=\"64\" rx=\"5\" fill=\"#1C2621\" opacity=\".025\"/>";
+  s += "<rect x=\"-900\" y=\"584\" width=\"2200\" height=\"4\" fill=\"#1C2621\" opacity=\".08\"/>";                             // skirting
+  WX.forEach(x => {
+    s += "<rect x=\"" + (x + 58) + "\" y=\"150\" width=\"24\" height=\"346\" rx=\"4\" fill=\"#1C2621\" opacity=\".04\"/>";     // pilaster between windows
+    s += "<path d=\"M" + (x - 34) + " 452V214a34 34 0 0 1 68 0V452z\" fill=\"#1C2621\" opacity=\".06\"/>" +                   // window: reveal, glass, bars, sill
+      "<path d=\"M" + (x - 28) + " 448V216a28 28 0 0 1 56 0V448z\" fill=\"#fff\" opacity=\".62\"/>" +
+      "<path d=\"M" + x + " 190V448M" + (x - 28) + " 300H" + (x + 28) + "M" + (x - 28) + " 380H" + (x + 28) + "\" stroke=\"#1C2621\" stroke-opacity=\".08\" stroke-width=\"2.6\"/>" +
+      "<path d=\"M" + (x - 20) + " 236a20 20 0 0 1 14 -22\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\" opacity=\".9\"/>" +
+      "<rect x=\"" + (x - 40) + "\" y=\"450\" width=\"80\" height=\"8\" rx=\"4\" fill=\"#1C2621\" opacity=\".07\"/>"; });
+  s += "<rect x=\"-900\" y=\"132\" width=\"2200\" height=\"18\" fill=\"#1C2621\" opacity=\".05\"/><rect x=\"-900\" y=\"150\" width=\"2200\" height=\"4\" fill=\"#1C2621\" opacity=\".04\"/>"; // cornice
+  // the rug under the Mesa
+  s += "<ellipse cx=\"200\" cy=\"676\" rx=\"150\" ry=\"30\" fill=\"#1C2621\" opacity=\".05\"/><ellipse cx=\"200\" cy=\"676\" rx=\"128\" ry=\"22\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"2\" stroke-dasharray=\"1 7\" stroke-linecap=\"round\"/>";
+  // dust in the light: slow, never in step
+  for (let k = 0; k < 28; k++) { const x = -300 + rnd() * 1000, y = 300 + rnd() * 320;
+    s += "<circle cx=\"" + N(x) + "\" cy=\"" + N(y) + "\" r=\"" + N(.8 + rnd() * 1.3) + "\" fill=\"#fff\" opacity=\"0\">" + loop("opacity", "0;" + N(.55 + rnd() * .4, 2) + ";0", N(5 + rnd() * 6), -N(rnd() * 8)) + drift(N(10 + rnd() * 16), N(-12 - rnd() * 16), N(9 + rnd() * 8), -N(rnd() * 8)) + "</circle>"; }
+  H.innerHTML = s;
+
+  /* Lisbon behind the road (in #street): a haze over the horizon, far hills with roofs and the bridge (a parallax layer: it moves at a
+     third of the camera), lamp posts on the pavement, birds. Road top y 600; the palace x 560–860, y 412–600; the President at 710. */
+  const ST = $('#street'), F = SET.far = el('g', { id: 'p2far' }); ST.insertBefore(F, ST.firstChild);
+  let f = `<rect x="-600" y="380" width="3400" height="222" fill="url(#p2haze)"/>`;
+  const hill = (y0, amp, seed, op) => { let d = `M-600 602`; for (let x = -600; x <= 2800; x += 40) d += `L${x} ${N(y0 - amp * (.5 + .5 * Math.sin(x / 170 + seed) * Math.cos(x / 61 + seed * 2)))}`; return `<path d="${d}L2800 602Z" fill="#1C2621" opacity="${op}"/>`; };
+  f += hill(566, 34, 1.3, .035);
+  // roofs on the far hill: little blocks with pitched tops, a few with a lit window
+  for (let x = -560; x < 2760; x += 18 + rnd() * 22) { const w = 14 + rnd() * 16, h = 10 + rnd() * 18, y = 590 - h - rnd() * 18;
+    f += `<rect x="${N(x)}" y="${N(y)}" width="${N(w)}" height="${N(602 - y)}" rx="2" fill="#1C2621" opacity=".045"/><path d="M${N(x - 1)} ${N(y + 1)}L${N(x + w / 2)} ${N(y - 6)}L${N(x + w + 1)} ${N(y + 1)}Z" fill="#B7745F" opacity=".16"/>`; }
+  // the 25 de Abril bridge, far off to the right
+  f += `<g opacity=".3" fill="#C0675A"><rect x="1000" y="476" width="8" height="126" rx="2"/><rect x="1190" y="476" width="8" height="126" rx="2"/><rect x="900" y="548" width="420" height="7" rx="2"/>` +
+    `<path d="M900 552Q1004 552 1004 480Q1004 552 1100 552Q1194 552 1194 480Q1194 552 1320 552" stroke="#C0675A" stroke-width="2" fill="none"/></g>`;
+  f += hill(588, 20, 4.1, .05);
+  F.innerHTML = f;
+  // pavement: kerb, lamp posts framing the palace door, birds crossing the sky (behind the people, after the road)
+  const near = el('g', {}); ST.insertBefore(near, $('#gov')); // after the palace: the two lamps at its door stand in front of it
+  let n = `<rect x="-40" y="600" width="1870" height="5" fill="#1C2621" opacity=".07"/>`;
+  [[640, 0], [780, 1.7], [1010, .6], [1290, 2.3], [500, 1.1]].forEach(([x, b]) => {
+    n += `<g transform="translate(${x} 604)"><ellipse cy="1" rx="9" ry="2" fill="#1C2621" opacity=".12"/><rect x="-2" y="-64" width="4" height="65" rx="2" fill="#4F5B57"/>` +
+      `<rect x="-5" y="-6" width="10" height="6" rx="2" fill="#4F5B57"/><circle cy="-76" r="16" fill="url(#p2lamp)" opacity=".5">${loop('opacity', '.35;.6;.35', 4.4, -b)}</circle>` +
+      `<path d="M-7 -70h14l-2 -12h-10z" fill="#FFE7A0"/><path d="M-9 -70h18v3h-18zM-6 -84h12l-6 -6z" fill="#4F5B57"/></g>`; });
+  const bird = (y, dur, begin, k) => `<g opacity=".35"><path fill="none" stroke="#1C2621" stroke-width="1.6" stroke-linecap="round" d="M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0">` +
+    `<animate attributeName="d" values="M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0;M-${5 * k} -${2 * k}Q-${2 * k} ${1 * k} 0 0Q${2 * k} ${1 * k} ${5 * k} -${2 * k};M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0" dur=".7s" repeatCount="indefinite"/></path>` +
+    `<animateMotion path="M300 ${y}C700 ${y - 30} 1100 ${y + 20} 1500 ${y - 10}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></g>`;
+  F.insertAdjacentHTML('beforeend', bird(400, 34, -3, 1.2) + bird(414, 34, -3.6, 1) + bird(392, 34, -4.3, .9) + bird(440, 47, -20, 1.1)); // far: behind the palace, moving with the hills
+  near.innerHTML = n;
+  // the Conselho's building around its room (a cutaway: pediment, roof, wings with windows), first thing in #gov. Room: CONS + 400×300.
+  const GV = el('g', {}); $('#gov').insertBefore(GV, $('#gov').firstChild);
+  let g = `<rect x="${CONS.x - 150}" y="${CONS.y - 70}" width="700" height="${370 + 70}" rx="16" fill="#1C2621" opacity=".04"/>` +
+    `<rect x="${CONS.x - 166}" y="${CONS.y - 84}" width="732" height="22" rx="8" fill="#1C2621" opacity=".07"/>` +
+    `<path d="M${CONS.x + 60} ${CONS.y - 84}L${CONS.x + 200} ${CONS.y - 150}L${CONS.x + 340} ${CONS.y - 84}Z" fill="#1C2621" opacity=".06"/>` +
+    `<circle cx="${CONS.x + 200}" cy="${CONS.y - 106}" r="11" fill="#fff" opacity=".6"/>` +
+    `<rect x="${CONS.x - 150}" y="${CONS.y + 296}" width="700" height="12" rx="4" fill="#1C2621" opacity=".06"/>`;
+  [-120, -60, 460, 520].forEach(dx => { const x = CONS.x + dx;
+    g += `<path d="M${x - 18} ${CONS.y + 150}V${CONS.y + 30}a18 18 0 0 1 36 0V${CONS.y + 150}z" fill="#fff" opacity=".55"/>` +
+      `<path d="M${x} ${CONS.y + 12}V${CONS.y + 150}M${x - 18} ${CONS.y + 80}H${x + 18}" stroke="#1C2621" stroke-opacity=".08" stroke-width="2.4"/>` +
+      `<path d="M${x - 18} ${CONS.y + 270}V${CONS.y + 200}a18 18 0 0 1 36 0V${CONS.y + 270}z" fill="#fff" opacity=".55"/>` +
+      `<path d="M${x} ${CONS.y + 182}V${CONS.y + 270}" stroke="#1C2621" stroke-opacity=".08" stroke-width="2.4"/>`; });
+  [-150, -10, 412, 532].forEach(dx => g += `<rect x="${CONS.x + dx}" y="${CONS.y - 62}" width="18" height="358" rx="4" fill="#fff" opacity=".3"/>`);
+  GV.innerHTML = g;
+  // the hall shows only with the room, never over the road; the far layer moves at a third of the camera (depth)
+  onTick(() => { const st = +gsap.getProperty('#street', 'opacity') || 0, ch = +gsap.getProperty('#chamber', 'opacity') || 0;
+    H.setAttribute('opacity', (ch * (1 - st)).toFixed(3));
+    if (st > 0) { const k = 1 - .35; F.setAttribute('transform', `translate(${N(-k * (cam.x - CAM_BEL.x) / cam.s)} ${N(-k * (cam.y - CAM_BEL.y) / cam.s * .5)})`); } });
+}
+
 /* 1 · ballot rows; the dots fly into the room at the end of the scene */
 const BD = ORDER.map((id, k) => { const y = 366 + k * 36, g = $('#balRows');
   const d = el('circle', { cx: -80, cy: y, r: 9, fill: COL(id) }, g); txt(PARTIES[id].name, { x: -62, y: y + 5, fill: INK }, g);
@@ -329,7 +444,7 @@ bubble('prq', 712, 588, 140, 54,
   `<rect x="${qx(116) - 1.2}" y="-55" width="2.4" height="21" rx="1.2" fill="#1C2621"/>` +
   `<text x="${qx(116) + 4}" y="-25" font-size="9" font-weight="800" fill="#1C2621">116</text>` +
   `<text id="qCt" x="${QB.x0}" y="-25" font-size="9" font-weight="800" fill="${RED}">contra: 88</text>`, true);
-gsap.set('#qC', { scaleX: 0, transformOrigin: '0% 50%' });
+gsap.set('#qC', { scaleX: 0, transformOrigin: '0% 50%' }); gsap.set('#qCt', { opacity: 0 }); // it fades in after the bar: shown at build, it blinked out and back
 $$('.lbl').forEach(r => gsap.set(r, { scaleX: 0, transformOrigin: '0% 50%' }));
 // "responde à Assembleia": three questions from the benches, one answer from the PM
 const ASK = [['oliveira', 146, 532], ['moinho', 200, 508], ['sobreiro', 254, 532]].map(([id, x, y], k) =>
@@ -342,13 +457,17 @@ const CARDS4 = [['CENSURA', 'dots', 'Já não vos apoiamos!', 'Cai se 116 aprova
   const o = el('g', { transform: `translate(${x} ${y})` }, $('#cards')), g = el('g', { opacity: 0, 'font-weight': 800 }, o);
   el('rect', { y: 4, width: 178, height: 112, rx: 14, fill: INK, opacity: .08 }, g); el('rect', { width: 178, height: 112, rx: 14, fill: '#FFFDF8' }, g);
   txt(title, { x: 14, y: 23, 'font-size': 11.5, 'letter-spacing': 1.2, fill: INK }, g);
-  el('circle', { cx: 30, cy: 54, r: 16, fill: '#F1ECE2' }, g);
-  if (who === 'dots') [[23, 48], [37, 48], [30, 55.5], [20, 60], [40, 60]].forEach(([cx, cy], k) => el('circle', { cx, cy, r: 5.4, fill: COL(ORDER[k]) }, g));
-  if (who === 'pm') use('head-pm', 14, 38, 32, 32, { style: `color:${COL('farol')}` }, g);
-  if (who === 'doc') g.insertAdjacentHTML('beforeend', '<path d="M21 41h13l5 5v19h-18z" fill="#fff"/><path d="M34 41v5h5z" fill="#E3E6E2"/><path d="M24 51h11M24 55h9M24 59h10" stroke="#C9D1CC" stroke-width="1.6" stroke-linecap="round"/>');
-  if (says) { const w = says.length * 5.1 + 14; g.insertAdjacentHTML('beforeend', `<path d="M53 49L46 54.5L53 59Z" fill="#EEF2EF"/><rect x="52" y="41" width="${w}" height="27" rx="13.5" fill="#EEF2EF"/><text x="${52 + w / 2}" y="58.6" text-anchor="middle" font-size="9.6" fill="${INK}">${says}</text>`); }
-  else g.insertAdjacentHTML('beforeend', `<rect x="52" y="42" width="108" height="25" rx="12.5" fill="${RED}"/><text x="106" y="58.6" text-anchor="middle" font-size="11" fill="#fff">116 contra</text>`);
-  el('rect', { x: 14, y: 80, width: 150, height: 22, rx: 11, fill: INK }, g); txt(rule, { x: 89, y: 95, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#fff' }, g);
+  // three parts that act on their own when the card lights (lit): the icon bounces in, the bubble grows from its tail, the rule wipes in
+  const ic = g.ic = el('g', {}, g), bub = g.bub = el('g', {}, g), rl = g.rule = el('g', {}, g);
+  el('circle', { cx: 30, cy: 54, r: 16, fill: '#F1ECE2' }, ic);
+  if (who === 'dots') g.dots = [[23, 48], [37, 48], [30, 55.5], [20, 60], [40, 60]].map(([cx, cy], k) => el('circle', { cx, cy, r: 5.4, fill: COL(ORDER[k]) }, ic));
+  if (who === 'pm') use('head-pm', 14, 38, 32, 32, { style: `color:${COL('farol')}` }, ic);
+  if (who === 'doc') ic.insertAdjacentHTML('beforeend', '<path d="M21 41h13l5 5v19h-18z" fill="#fff"/><path d="M34 41v5h5z" fill="#E3E6E2"/><path d="M24 51h11M24 55h9M24 59h10" stroke="#C9D1CC" stroke-width="1.6" stroke-linecap="round"/>');
+  if (says) { const w = says.length * 5.1 + 14; bub.insertAdjacentHTML('beforeend', `<path d="M53 49L46 54.5L53 59Z" fill="#EEF2EF"/><rect x="52" y="41" width="${w}" height="27" rx="13.5" fill="#EEF2EF"/><text x="${52 + w / 2}" y="58.6" text-anchor="middle" font-size="9.6" fill="${INK}">${says}</text>`); }
+  else bub.insertAdjacentHTML('beforeend', `<rect x="52" y="42" width="108" height="25" rx="12.5" fill="${RED}"/><text x="106" y="58.6" text-anchor="middle" font-size="11" fill="#fff">116 contra</text>`);
+  el('rect', { x: 14, y: 80, width: 150, height: 22, rx: 11, fill: INK }, rl); txt(rule, { x: 89, y: 95, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#fff' }, rl);
+  gsap.set(ic, { svgOrigin: '30 54', scale: .3, rotation: -14 }); gsap.set(bub, { svgOrigin: '47 54', scale: 0 }); gsap.set(rl, { svgOrigin: '14 91', scaleX: 0 }); // lit() brings them in
+  if (g.dots) gsap.set(g.dots, { transformOrigin: '50% 100%' });
   // a card that is 'done' fades to a pale wash on top of itself and stays opaque: group opacity let the seats and their row lines show through it
   g.dim = el('rect', { width: 178, height: 112, rx: 14, fill: '#FFFDF8', opacity: 0 }, g);
   gsap.set(g, { transformOrigin: '50% 100%' }); return g; });
@@ -365,12 +484,14 @@ const ICON = {
   conf: `<rect x="-12" y="-11" width="24" height="18" rx="9" fill="#fff"/><path d="M-3 7l-2 6l7 -6z" fill="#fff"/><text y="3" text-anchor="middle" font-size="13" font-weight="800" fill="${INK}">?</text><path d="M-12 -12l24 24M12 -12l-24 24" stroke="${RED}" stroke-width="2.6" stroke-linecap="round"/>` };
 const CASEG = CASES.map(([yr, ic, t, d0, d1, d2], k) => { const y = CY0 + k * (CH + CG), o = el('g', { transform: `translate(0 ${y})` }, $('#cases')), g = el('g', { opacity: 0, 'font-weight': 800 }, o);
   el('circle', { cx: 24, cy: CH / 2, r: 6.5, fill: INK }, g);
+  o.ring = el('circle', { cx: 24, cy: CH / 2, r: 6.5, fill: 'none', stroke: INK, 'stroke-width': 2, opacity: 0 }, o); // the row lands: a ripple on the spine
   el('rect', { x: 40, y: 3, width: 346, height: CH, rx: 14, fill: INK, opacity: .08 }, g); el('rect', { x: 40, width: 346, height: CH, rx: 14, fill: '#FFFDF8' }, g);
   txt(yr, { x: 78, y: 32, 'text-anchor': 'middle', 'font-size': 20, fill: INK }, g);
-  const i = el('g', { transform: `translate(78 66)` }, g); el('circle', { r: 19, fill: '#F1ECE2' }, i); i.insertAdjacentHTML('beforeend', ICON[ic]);
+  const io = el('g', { transform: `translate(78 66)` }, g), i = g.icon = el('g', {}, io); el('circle', { r: 19, fill: '#F1ECE2' }, i); i.insertAdjacentHTML('beforeend', ICON[ic]);
+  g.ring = o.ring; gsap.set(i, { svgOrigin: '0 0', scale: .4, rotation: -24 }); // row() spins it in
   txt(t, { x: 122, y: 27, 'font-size': 15, fill: INK }, g);
   [d0, d1, d2].forEach((d, j) => txt(d, { x: 122, y: 49 + j * 17, 'font-size': 12, 'font-weight': 600, fill: '#56625B' }, g));
-  use('prop-urn', 336, 52, 36, 34.5, {}, g);
+  g.urn = use('prop-urn', 336, 52, 36, 34.5, {}, g); gsap.set(g.urn, { svgOrigin: '354 86.5' }); // pivots on its base
   g.dim = el('rect', { x: 40, width: 346, height: CH, rx: 14, fill: '#FFFDF8', opacity: 0 }, g);
   gsap.set(g, { transformOrigin: '30% 50%' }); return g; });
 
@@ -425,7 +546,10 @@ const stampOn = (tl, word, color, at) => { const w = Math.max(124, word.length *
 // a .15 lift before every stamp lands (anticipation): the stamp's holder rises a touch, then slams
 const SB = 495; // #bigStamp's own translate(200 495): GSAP reads it as x/y, so the lift is absolute
 const stamp = (tl, word, color, at, hold) => { fr(tl, '#bigStamp', { x: 200, y: SB }, { y: SB - 8, duration: .15, ease: 'power2.out' }, at - .15).to('#bigStamp', { y: SB, duration: .12, ease: 'power2.in' }, at);
-  hold == null ? stampOn(tl, word, color, at) : bigStamp(tl, word, color, at, hold); };
+  hold == null ? stampOn(tl, word, color, at) : bigStamp(tl, word, color, at, hold); jolt(tl, at + .16); };
+// the stamp has weight: the room (seats and walls) dips 4 on impact and springs back
+const jolt = (tl, at) => { const t = ['#chamber', SET.hall].filter(Boolean);
+  fr(tl, t, { y: 0 }, { y: 4, duration: .05, ease: 'power2.out' }, at).to(t, { y: 0, duration: .45, ease: 'elastic.out(1,.35)' }, at + .05); };
 // green, party by party, for the censura (the people voting are FOR the motion): mirrors the engine's against()
 function favor(tl, ids, at, gap = .5) { let n = 0;
   ids.forEach((id, k) => { const t = at + k * gap, ss = seatsBy(id), fs = ss.map(s => s.f), from = n; n += ss.length;
@@ -441,10 +565,16 @@ seg(tl => {
   const a = phase(tl, 0, .6) + .4;
   tl.to('#bal', { opacity: 1, duration: .4 }, .3);
   fr(tl, '#balIn', { scale: .3, opacity: 0, rotation: -6, transformOrigin: '50% 60%' }, { scale: 1, opacity: 1, rotation: 0, duration: .8, ease: 'back.out(1.8)' }, .35);
-  draw(tl, '#myX1', a - .1, .16); draw(tl, '#myX2', a + .08, .16);                                      // your X, as in Part 1
+  // the pencil on its string writes your X: up off the ledge as the ballot settles, two strokes with the tip on each line, back down
+  const P0 = { x: -120, y: 546, r: -92 }, WR = 28; // WR: a right hand's lean
+  fr(tl, PEN, P0, { x: 70.5, y: 431.5, r: WR, duration: .5, ease: 'power2.inOut' }, a - .2);
+  fr(tl, PEN, { x: 70.5, y: 431.5 }, { x: 83.5, y: 444.5, duration: .16, ease: 'none' }, a + .3); draw(tl, '#myX1', a + .3, .16);
+  fr(tl, PEN, { x: 83.5, y: 444.5 }, { x: 83.5, y: 431.5, duration: .12, ease: 'power1.inOut' }, a + .46);
+  fr(tl, PEN, { x: 83.5, y: 431.5 }, { x: 70.5, y: 444.5, duration: .16, ease: 'none' }, a + .58); draw(tl, '#myX2', a + .58, .16);
+  fr(tl, PEN, { x: 70.5, y: 444.5, r: WR }, { ...P0, duration: .55, ease: 'power2.inOut' }, a + .85);
   cap(tl, 'Votaste no Moinho. Onde estava o nome do Primeiro-Ministro?', a + .1, 3);
   // the search: first your own box, then up and down the list, slow-in/slow-out between rows
-  let t = a + .3; fr(tl, LZ, { x: 250, y: 700, r: 18 }, { x: 77, y: 438, r: 6, duration: .8, ease: 'power2.inOut' }, t); t += 1.05;
+  let t = a + .95; fr(tl, LZ, { x: 250, y: 700, r: 18 }, { x: 77, y: 438, r: 6, duration: .8, ease: 'power2.inOut' }, t); t += 1.05;
   [[-30, 368, -4], [-34, 404, 4], [-14, 440, -3], [-36, 476, 3], [-12, 512, -2]].forEach(([x, y, r]) => { tl.to(LZ, { x, y, r, duration: .38, ease: 'power2.inOut' }, t); t += .48; });
   tl.to(LZ, { x: 60, y: 540, r: 10, duration: .45, ease: 'power2.inOut' }, t);                       // a last look under the boxes…
   tl.to(LZ, { x: 260, y: 740, r: 26, duration: .4, ease: 'power2.in' }, t + .5);                      // …nothing: it leaves, fully off
@@ -473,6 +603,8 @@ seg(tl => {
     fr(tl, P, { u: 0 }, { u: 1, duration: D, ease: 'power2.inOut' }, up);
     // it touches down and its seats ripple out from that spot
     fr(tl, dt, { opacity: 1 }, { opacity: 0, duration: .3, ease: 'none' }, land);
+    const rg = el('circle', { r: 6, fill: 'none', stroke: COL(id), 'stroke-width': 2.4, opacity: 0, transform: `translate(${B.x.toFixed(1)} ${B.y.toFixed(1)})` }, FLY); // touchdown ring
+    fr(tl, rg, { attr: { r: 6 }, opacity: .7 }, { attr: { r: 30 }, opacity: 0, duration: .55, ease: 'power2.out' }, land - .05);
     const fs = [...ss].sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y)).map(s => s.f);
     if (LITE) fr(tl, fs, { scale: 1, opacity: 0 }, { opacity: 1, duration: .3, stagger: { amount: .45 } }, land - .05);
     else fr(tl, fs, { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(3)', stagger: { amount: .45 } }, land - .05);
@@ -531,7 +663,10 @@ seg(tl => {
     fr(tl, P.g, { y: c.y + 6 }, { y: Math.min(c.y, GROUND) - 40, duration: .35, ease: 'power1.out' }, at).to(P.g, { y: GROUND, duration: .45, ease: 'power2.in' }, at + .35);
     land(tl, P, at + .8); });
   // …and walks down the road into the Belém queue; the camera runs ahead of them
-  const W0 = 1.6; ORD3.forEach((id, k) => walk(tl, L[id], Q[k], W0 + k * .1, 2.7, { y: QY }));
+  // nobody walks before they have landed (Sobreiro hops down last but walks first: he used to snap 115 to the ground mid-air);
+  // a late starter walks faster, so everyone still reaches the queue when they did
+  const W0 = 1.6; ORD3.forEach((id, k) => { const w = W0 + k * .1, landed = .3 + ORDER.indexOf(id) * .18 + .85, s = Math.max(w, landed);
+    walk(tl, L[id], Q[k], s, 2.7 - (s - w), { y: QY }); });
   camTo(tl, CAM_BEL, W0, 2.6);
   cap(tl, `Quem nomeia o PM é o <span class="u">Presidente da República</span>.<small>Ouve todos os partidos primeiro. ${fonte('pm')}</small>`, 3.5, 6.6);
   href(tl, PR, 'char-pr-wave', 3.8); href(tl, PR, 'char-pr', 4.9);
@@ -630,7 +765,7 @@ seg(tl => {
     .to('#govBar', { opacity: 0, duration: .3 }, NB + .1).to('#mesa', { opacity: 1, duration: .3 }, NB + .1);
   // it answers to the Assembleia: the PM walks in to the floor, three questions pop from the benches, she answers
   cap(tl, `O Governo <span class="u">responde à Assembleia</span>.<small>Em debates e perguntas, todas as semanas. ${fonte('responde')}</small>`, NB + .2, 3.2);
-  tl.set(PMR.g, { opacity: 1 }, NB + .2).set(pmR, { opacity: 1 }, NB + .2);
+  fr(tl, PMR.g, { opacity: 0 }, { opacity: 1, duration: .3 }, NB + .2); tl.set(pmR, { opacity: 1 }, NB + .2); // fades in: x 440 is on screen on a wide window
   walk(tl, PMR, PMX, NB + .3, .8); land(tl, PMR, NB + 1.1);
   ASK.forEach((b, k) => { popIn(tl, b, NB + 1.2 + k * .3, 'back.out(2.4)', .35); popOut(tl, b, NB + 2.9 + k * .05); });
   href(tl, PMR, 'char-leader-b-talk', NB + 2.1); popIn(tl, ANS, NB + 2.1, 'back.out(1.8)', .4);
@@ -644,7 +779,12 @@ seg(tl => {
   tl.to('.plabel', { opacity: 0, duration: .3 }, .2);
   // the room goes flat and opaque behind the cards: seats at 20% opacity mixed with the pink page and the cards over them looked muddy
   tl.to(SEAT.map(s => s.f), { color: '#E6D3D0', duration: .6 }, .2);
-  const lit = (k, at) => { popIn(tl, CARDS4[k], at, 'back.out(1.8)', .5); if (k) tl.to(CARDS4.slice(0, k).map(c => c.dim), { opacity: .62, duration: .3 }, at - .1); };
+  // a card lights: it pops, then its icon bounces in, the bubble grows from its tail, the rule wipes in (the censura deputies hop)
+  const lit = (k, at) => { const c = CARDS4[k]; popIn(tl, c, at, 'back.out(1.8)', .5); if (k) tl.to(CARDS4.slice(0, k).map(c => c.dim), { opacity: .62, duration: .3 }, at - .1);
+    fr(tl, c.ic, { scale: .3, rotation: -14 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(2.6)' }, at + .1);
+    fr(tl, c.bub, { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(2)' }, at + .3);
+    fr(tl, c.rule, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, at + .48);
+    if (c.dots) c.dots.forEach((d, j) => fr(tl, d, { y: 0 }, { y: -4, duration: .12, ease: 'power1.out', yoyo: true, repeat: 3 }, at + .55 + j * .07)); };
   cap(tl, `A <span class="u">censura</span> vem dos deputados.<small>É uma moção: uma proposta que a Assembleia vota. Se 116 a aprovarem, o Governo cai. ${fonte('censura')}</small>`, a, 2.8);
   lit(0, a + .15);
   cap(tl, `A <span class="u">confiança</span> é o Governo que pede.<small>Se a Assembleia não a aprovar, o Governo cai. ${fonte('confianca')}</small>`, a + 3.1, 2.6);
@@ -702,8 +842,20 @@ const BOARD = (() => {
   const C = el('circle', { cx: 200, cy: 470, r: 0 }, el('clipPath', { id: 'p2boardClip' }, $('#defs')));
   const g = el('g', { id: 'p2board', 'clip-path': 'url(#p2boardClip)' }, $('#svg')), R = [172, 232, 292, 352, 412, 472], RX = 44, IX = 124;
   el('rect', { x: -2000, y: -300, width: 4400, height: 1400, fill: '#F2F2EC' }, g);
+  // a printed map: a faint dot grid, a pool of light behind the road and its stops
+  const pat = el('pattern', { id: 'p2grid', width: 16, height: 16, patternUnits: 'userSpaceOnUse' }, $('#defs')); el('circle', { cx: 8, cy: 8, r: 1, fill: INK, opacity: .1 }, pat);
+  el('rect', { x: -2000, y: -300, width: 4400, height: 1400, fill: 'url(#p2grid)' }, g);
+  $('#defs').insertAdjacentHTML('beforeend', '<radialGradient id="p2boardLight"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>');
+  el('ellipse', { cx: 200, cy: 330, rx: 320, ry: 280, fill: 'url(#p2boardLight)' }, g);
   const d = R.slice(1).reduce((s, y, i) => s + ` C${RX - 14} ${R[i] + 22} ${RX + 14} ${y - 22} ${RX} ${y}`, `M${RX} ${R[0]}`);
-  el('path', { d, fill: 'none', stroke: INK, 'stroke-opacity': .08, 'stroke-width': 12, 'stroke-linecap': 'round' }, g);
+  // the road: a shadow, a white road, a dashed centre line; the green trail is drawn over it by the walker
+  el('path', { d, fill: 'none', stroke: INK, 'stroke-opacity': .08, 'stroke-width': 16, 'stroke-linecap': 'round', transform: 'translate(0 2.5)' }, g);
+  el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 14, 'stroke-linecap': 'round' }, g);
+  el('path', { d, fill: 'none', stroke: INK, 'stroke-opacity': .2, 'stroke-width': 2, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, g);
+  // back to the start: an arrow up the right side from the last stop to "Votas" (drawn by loop())
+  const back = el('path', { d: 'M328 490Q378 490 378 442V214Q378 172 338 172', fill: 'none', stroke: '#046A38', 'stroke-width': 3.2, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, g);
+  const head = el('path', { d: 'M341 163L327 172L341 181Z', fill: '#046A38', 'stroke-linejoin': 'round', stroke: '#046A38', 'stroke-width': 2, opacity: 0 }, g);
+  gsap.set(head, { svgOrigin: '334 172', scale: 0 });
   const road = el('path', { d, fill: 'none', stroke: '#046A38', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, g), L = road.getTotalLength();
   road.setAttribute('stroke-dasharray', L); road.setAttribute('stroke-dashoffset', L);
   const NAMES = ['Votas', '230 deputados', 'O Presidente ouve|os partidos', 'Nomeia o|Primeiro-Ministro', 'Sem 116 contra o|programa, governa', 'Se perder o apoio|da Assembleia, cai'];
@@ -724,15 +876,23 @@ const BOARD = (() => {
     if (i === 5) use('p2-ic-fall', IX - 21, y - 21, 42, 42, {}, icon);                     // the falling pill
     const t = el('text', { x: 166, y: NAMES[i].includes('|') ? y - 3 : y + 6, 'font-size': 16, 'font-weight': 800, fill: INK }, s);
     NAMES[i].split('|').forEach((w, k) => { el('tspan', { x: 166, dy: k ? 19 : 0 }, t).textContent = w; });
+    const ring = el('circle', { cx: RX, cy: y, r: 12, fill: 'none', stroke: '#046A38', 'stroke-width': 2, opacity: 0 }, g); // a stop lights: a ripple
     const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8A948E' }, g);
-    return { s, icon, t, dot, n }; });
+    return { s, icon, t, dot, n, ring }; });
   // the marker: the citizen ("you"), small, walking the road
   const m = el('g', {}, g), mi = el('g', {}, m); A('char-cit', 0, 1, 28, {}, mi);
   const at = t => { const q = road.getPointAtLength(t * L); return { x: q.x + 30, y: q.y + 8 }; };
   onTick(() => { C.setAttribute('r', BIR.r); C.setAttribute('cx', BIR.cx); C.setAttribute('cy', BIR.cy);
     const q = at(MH.t), b = Math.abs(Math.sin(MH.t * L / 6)) * 2.2;
     m.setAttribute('transform', `translate(${q.x} ${q.y})`); mi.setAttribute('transform', `translate(0 ${-MH.hop - b})`); road.setAttribute('stroke-dashoffset', L * (1 - MH.t)); });
-  return { end: at(1), build(tl, t0, step = .6) {
+  const pulse = (tl, x, at) => tl.fromTo(x.ring, { attr: { r: 12 }, opacity: .6 }, { attr: { r: 28 }, opacity: 0, duration: .6, ease: 'power2.out', immediateRender: false }, at);
+  return { end: at(1),
+  // the arrow runs from the last stop back up to the first; the first stop lights again (it all comes back to your vote)
+  loop(tl, at) { tl.fromTo(back, { attr: { 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: .8, ease: 'power2.inOut', immediateRender: false }, at)
+      .fromTo(head, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2.6)', immediateRender: false }, at + .72);
+    pulse(tl, st[0], at + .8);
+    tl.fromTo(st[0].icon, { scaleX: 1.14, scaleY: .78 }, { scaleX: 1, scaleY: 1, duration: .45, ease: 'back.out(2.4)', immediateRender: false }, at + .8); },
+  build(tl, t0, step = .6) {
     const n = R.length - 1;
     // the whole map fades in faint (every frame a complete picture), then each stop lights as the citizen reaches it
     tl.fromTo(st.map(x => x.s), { opacity: 0, y: 10 }, { opacity: .32, y: 0, duration: .4, ease: 'power2.out', stagger: .08, immediateRender: false }, t0);
@@ -742,7 +902,7 @@ const BOARD = (() => {
         .fromTo(x.icon, { scaleX: 1.14, scaleY: .78, transformOrigin: '50% 100%' }, { scaleX: 1, scaleY: 1, duration: .45, ease: 'back.out(2.4)', immediateRender: false }, t) // the squash
         .fromTo(x.t, { x: -10 }, { x: 0, duration: .4, ease: 'back.out(2)', immediateRender: false }, t)
         .fromTo(x.dot, { attr: { fill: '#DCDAD0' } }, { attr: { fill: '#046A38' }, duration: .2, immediateRender: false }, t)
-        .fromTo(x.n, { attr: { fill: '#8A948E' } }, { attr: { fill: '#FFFFFF' }, duration: .2, immediateRender: false }, t); });
+        .fromTo(x.n, { attr: { fill: '#8A948E' } }, { attr: { fill: '#FFFFFF' }, duration: .2, immediateRender: false }, t); pulse(tl, x, t); });
     return t0 + .8 + n * step + .3; } }; // the time the board is full
 })();
 
@@ -771,8 +931,12 @@ seg(tl => {
   tl.to('.plabel', { opacity: 0, duration: .3 }, a + .2).to('#mesa', { opacity: 0, duration: .3 }, a + .2);
   fr(tl, fs, { opacity: 1, y: 0 }, { opacity: 0, y: 16, duration: .35, ease: 'power2.in', stagger: { amount: 1.2, from: 'edges' } }, a + .3);
   draw(tl, spine, a + 1.6, .8);
-  const row = (k, at) => { fr(tl, CASEG[k], { opacity: 0, scale: .7, x: -20 }, { opacity: 1, scale: 1, x: 0, duration: .5, ease: 'back.out(1.8)' }, at);
-    if (k) tl.to(CASEG.slice(0, k).map(c => c.dim), { opacity: .6, duration: .3 }, at - .1); };
+  // a row lands: a ripple on the spine, its icon spins in, its urn squashes as if a vote just went in
+  const row = (k, at) => { const c = CASEG[k]; fr(tl, c, { opacity: 0, scale: .7, x: -20 }, { opacity: 1, scale: 1, x: 0, duration: .5, ease: 'back.out(1.8)' }, at);
+    if (k) tl.to(CASEG.slice(0, k).map(c => c.dim), { opacity: .6, duration: .3 }, at - .1);
+    fr(tl, c.ring, { attr: { r: 6.5 }, opacity: .5 }, { attr: { r: 24 }, opacity: 0, duration: .6, ease: 'power2.out' }, at + .1);
+    fr(tl, c.icon, { scale: .4, rotation: -24 }, { scale: 1, rotation: 0, duration: .55, ease: 'back.out(2.4)' }, at + .18);
+    fr(tl, c.urn, { scaleX: 1, scaleY: 1 }, { scaleX: 1.1, scaleY: .86, duration: .1, ease: 'power2.out', yoyo: true, repeat: 1 }, at + .5); };
   cap(tl, `<span class="u">2021</span>: o Orçamento chumbou. O Governo <span class="u">não</span> caiu, mas o Presidente dissolveu.<small>${fonte('d2021')}</small>`, a + 3, 3.1);
   row(0, a + 3.15);
   cap(tl, `<span class="u">2023</span>: o Primeiro-Ministro demitiu-se.<small>${fonte('d2023')}</small>`, a + 6.3, 2.4);
@@ -813,8 +977,9 @@ seg(tl => {
   // the full board: the caption lands on it, the walker hops
   cap(tl, 'E volta tudo ao início: <span class="g">ao teu voto</span>.', q, 0);
   fr(tl, MH, { hop: 0 }, { hop: 12, duration: .18, ease: 'power1.out', yoyo: true, repeat: 3 }, q + .1);
+  BOARD.loop(tl, q + .3);
   // the iris closes onto the little walker; the room's citizen carries on from that side
-  const C = q + 1.1, B = BOARD.end;
+  const C = q + 1.7, B = BOARD.end; // after the arrow is home (q + 1.4) and has had a beat
   fr(tl, BIR, { r: 900, cx: 200, cy: 470 }, { r: 0, cx: B.x, cy: B.y - 12, duration: 1, ease: 'power2.inOut' }, C);
   tl.set(CIT.g, { opacity: 1 }, C + .5); walk(tl, CIT, 164, C + .5, 1.2, { y: 560 }); land(tl, CIT, C + 1.7);
   const T = C + 1.9, hand = { x: 164 + 18, y: 560 - 46 }, slot = { x: 228, y: 560 - 44 + 19.5 * 44 / 96 };
@@ -826,9 +991,13 @@ seg(tl => {
   fr(tl, URN, { scaleY: 1, scaleX: 1 }, { scaleY: .9, scaleX: 1.06, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1 }, T + .7);
   href(tl, CIT, 'char-cit-cheer', T + .85);
   tl.set(fs, { attr: { href: sym('f') } }, T + .8);
-  fr(tl, fs, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .4, ease: 'back.out(2.4)', stagger: { amount: 1.3, from: 'center' } }, T + .9);
+  // the new Assembleia comes out of the urn: every seat arcs from the slot to its place, the middle first (y leads x: an arc, not a line)
+  const SPR = { amount: 1.4, from: 'center' };
+  fr(tl, fs, { opacity: 0 }, { opacity: 1, duration: .12, ease: 'none', stagger: SPR }, T + .85);
+  fr(tl, fs, { x: i => slot.x - SEAT[i].x, scale: .3 }, { x: 0, scale: 1, duration: .75, ease: 'power1.inOut', stagger: SPR }, T + .85);
+  fr(tl, fs, { y: i => slot.y - SEAT[i].y }, { y: 0, duration: .75, ease: 'power3.out', stagger: SPR }, T + .85);
   tl.to('.plabel', { opacity: 1, duration: .4, stagger: .08 }, T + 1.9).to('#mesa', { opacity: 1, duration: .3 }, T + 1.9);
-  tl.to({}, { duration: .3 }, T + 2.4);
+  tl.to({}, { duration: .3 }, T + 3.1); // the spray ends at T + 3.0
 });
 }
 
