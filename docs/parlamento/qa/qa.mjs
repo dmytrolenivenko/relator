@@ -14,6 +14,7 @@ const opt = (k, d) => (args.find(a => a.startsWith('--' + k + '=')) || '').split
 const PARTS = { 1: '1-partidos.html', 2: '2-governo.html', 3: '3-lei.html' };
 const wanted = (args.find(a => /^[123]$|^all$/.test(a)) || 'all');
 const parts = wanted === 'all' ? [1, 2, 3] : [+wanted];
+const IDLE_OFF = opt('idle', 'on') === 'off', VP = opt('vp', 'all');
 const only = opt('only', 'pacing,rewind,fps').split(',');
 const SAMPLES = +opt('samples', 24), FPS_SECONDS = +opt('fpsSeconds', 20);
 const VIEWPORTS = [{ name: 'phone', width: 390, height: 760, dpr: 2, mobile: true }, { name: 'desktop', width: 1440, height: 900, dpr: 1, mobile: false }];
@@ -52,11 +53,15 @@ async function goto(y) {
   for (let i = 0; i < 60; i++) { await sleep(100); const d = await js(`Math.abs(TARGET - master.time())`); if (d !== undefined && d < .0006) { await sleep(260); if (await js(`Math.abs(TARGET - master.time())`) < .0006) return; } }
 }
 
+const FREEZE_IDLE = `document.querySelectorAll('svg').forEach(s => { s.pauseAnimations && s.pauseAnimations(); s.setCurrentTime && s.setCurrentTime(0); });
+  const st = document.createElement('style'); st.textContent = '*{animation:none!important}'; document.head.appendChild(st);`;
+// the page un-pauses its ambient motion 250 ms after scrolling stops (engine.js setAmbient), so the rewind pass re-pauses at time 0 right before every screenshot
+const REFREEZE = `document.querySelectorAll('svg').forEach(s => { s.pauseAnimations && s.pauseAnimations(); s.setCurrentTime && s.setCurrentTime(0); })`;
 const report = { when: new Date().toISOString(), samples: SAMPLES, parts: {} };
 let failed = false;
 for (const part of parts) {
   const P = report.parts[part] = {};
-  for (const vp of VIEWPORTS) {
+  for (const vp of VIEWPORTS.filter(v => VP === 'all' || v.name === VP)) {
     const R = P[vp.name] = {};
     const ok = await open(part, vp);
     if (!ok) { R.fatal = 'engine did not start'; failed = true; R.errors = errors.slice(); console.log(`part ${part} ${vp.name}: ENGINE DID NOT START`, errors.slice(0, 3)); continue; }
@@ -76,12 +81,11 @@ for (const part of parts) {
       const ys = Array.from({ length: SAMPLES }, (_, k) => Math.round(maxY * (k + .5) / SAMPLES));
       const fwd = [], bwd = [];
       // idle motion (blinks, breathing, swaying lamps, the hint arrow) runs on the wall clock, not on scroll: freeze it so only scroll-driven state is compared
-      await js(`document.querySelectorAll('svg').forEach(s => { s.pauseAnimations && s.pauseAnimations(); s.setCurrentTime && s.setCurrentTime(0); });
-        const st = document.createElement('style'); st.textContent = '*{animation:none!important}'; document.head.appendChild(st);`);
+      await js(FREEZE_IDLE);
       await goto(0);
-      for (const y of ys) { await goto(y); fwd.push({ y, t: +(await js(`master.time()`)).toFixed(4), img: await shot() }); }
+      for (const y of ys) { await goto(y); await js(REFREEZE); fwd.push({ y, t: +(await js(`master.time()`)).toFixed(4), img: await shot() }); }
       await goto(maxY);
-      for (const y of [...ys].reverse()) { await goto(y); bwd.unshift({ y, t: +(await js(`master.time()`)).toFixed(4), img: await shot() }); }
+      for (const y of [...ys].reverse()) { await goto(y); await js(REFREEZE); bwd.unshift({ y, t: +(await js(`master.time()`)).toFixed(4), img: await shot() }); }
       const bad = [];
       for (let k = 0; k < ys.length; k++) { const d = diff(Buffer.from(fwd[k].img, 'base64'), Buffer.from(bwd[k].img, 'base64')); fwd[k].share = d.share; if (d.share > .0005 || fwd[k].t !== bwd[k].t) bad.push(k); }
       // re-shoot the mismatches so they can be looked at: forward image, then backward image
@@ -96,7 +100,9 @@ for (const part of parts) {
     if (only.includes('fps')) {
       R.fps = {};
       for (const throttle of [1, 4]) {
-        await open(part, vp, throttle); await goto(0);
+        await open(part, vp, throttle);
+        if (IDLE_OFF) await js(FREEZE_IDLE);
+        await goto(0);
         const r = await js(`new Promise(res => { const max = document.documentElement.scrollHeight - innerHeight, T = ${FPS_SECONDS * 1000}; const d = []; let last = 0, t0 = 0;
           function f(now) { if (!t0) { t0 = now; last = now; } else { d.push(now - last); last = now; } const p = Math.min(1, (now - t0) / T); scrollTo(0, max * p); if (p < 1) requestAnimationFrame(f); else res(d); }
           requestAnimationFrame(f); })`);

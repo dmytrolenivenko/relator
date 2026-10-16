@@ -96,3 +96,6 @@ html.ready .stage{opacity:1}
   .hint{left:60vw}
   .gate,.end{left:60vw}
 }
+
+/* while the page is scrolling, CSS ambient animation pauses too (see setAmbient in engine.js) */
+html.moving *{animation-play-state:paused!important}

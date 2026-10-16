@@ -241,6 +241,11 @@ function onScroll() {
   const endOn = !gate && endWhen() && lastP > .85; $('#end').classList.toggle('on', endOn); gsap.to('#end', { opacity: endOn ? 1 : 0, y: endOn ? 0 : 30, duration: .4 });
 }
 let idleT; addEventListener('scroll', () => { clearTimeout(idleT); idleT = setTimeout(settle, 180); }, { passive: true });
+// ambient life (blinks, breathing, swaying lamps, the hint arrow) runs on the wall clock and cost a third of the frame rate while scrolling
+// (qa harness, 3 runs: 66 → 102 fps; slowed CPU 8.5 → 15). It pauses while the page moves and carries on from the same moment after 250 ms of stillness.
+let ambientPaused = false, ambientT; const setAmbient = on => { ambientPaused = !on; document.documentElement.classList.toggle('moving', !on);
+  document.querySelectorAll('svg').forEach(s => { if (s.pauseAnimations) on ? s.unpauseAnimations() : s.pauseAnimations(); }); };
+addEventListener('scroll', () => { if (reduce) return; if (!ambientPaused) setAmbient(false); clearTimeout(ambientT); ambientT = setTimeout(() => setAmbient(true), 250); }, { passive: true });
 // always settle on the side where a caption is fully shown (fade-in → its end, fade-out → its start): a hand-over never lands on a blank gap
 function settle() { if (reduce) return; for (const [a, b, fin] of FADES) if (TARGET > a && TARGET < b) { TARGET = fin ? b : a; return; } }
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
