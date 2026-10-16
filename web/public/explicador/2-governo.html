@@ -116,7 +116,7 @@
     <g id="doc" opacity="0"><g id="docIn">
       <rect x="-19" y="-25" width="44" height="56" rx="4" fill="#1C2621" opacity=".12"/>
       <path d="M-22 -28h32l12 12v44h-44z" fill="#FFFDF8"/><path d="M10 -28v12h12z" fill="#E3E6E2"/>
-      <text x="0" y="-8" font-size="9.5" font-weight="800" fill="#1C2621" text-anchor="middle">PROGRAMA</text>
+      <text x="0" y="-8" font-size="7" font-weight="800" fill="#1C2621" text-anchor="middle" letter-spacing=".3">PROGRAMA</text>
       <path d="M-14 1h28M-14 7h22M-14 13h26" stroke="#C9D1CC" stroke-width="2.2" stroke-linecap="round"/>
       <circle id="docSeal" cx="11" cy="21" r="5"/>
     </g></g>
@@ -211,7 +211,7 @@ const CAM_PR = { x: 200 - 748 * 1.9, y: 470 - 560 * 1.9, s: 1.9 };     // close 
 const CAM_BEL = { x: 200 - 712 * 1.55, y: 182 - 425 * 1.55, s: 1.55 };  // Belém: flag under the captions, the queue low in the frame
 const CAM_CON = { x: 200 - (CONS.x + 200) * 1.15, y: 185 - CONS.y * 1.15, s: 1.15 }; // the room's plaque under the captions, the tiles low
 const ROOM = { x: 0, y: -96, s: 1 };
-const GROUND = 648, SPOT = 664, QY = 708, Q = [640, 680, 720, 760, 800]; // feet line on the road; where a leader is heard; the queue
+const GROUND = 648, SPOT = 664, QY = 742, Q = [620, 670, 720, 770, 820]; // the queue: 50 apart (the sprites are 40 wide), so nobody stands behind anybody // feet line on the road; where a leader is heard; the queue
 const PMX = 352, FLOOR = 700;                                          // where the PM stands in the room (front right, on the floor)
 gsap.set(cam, CAM_BAL);
 $('#docSeal').setAttribute('fill', COL('farol'));
@@ -223,7 +223,8 @@ const BD = ORDER.map((id, k) => { const y = 366 + k * 36, g = $('#balRows');
 const LZ = { x: 250, y: 700, r: 18 }; // the magnifier, in ballot coordinates (starts fully off the right edge)
 onTick(() => { $('#lens').setAttribute('transform', `translate(${LZ.x} ${LZ.y}) rotate(${LZ.r})`);
   $('#lensMag').setAttribute('transform', `rotate(${-LZ.r}) scale(1.7) translate(${-LZ.x} ${-LZ.y})`);
-  $('#lensSh').setAttribute('transform', `translate(${LZ.x + 7} ${LZ.y + 34})`); });
+  $('#lensSh').setAttribute('transform', `translate(${LZ.x + 7} ${LZ.y + 34})`);
+  const away = LZ.y > 690 ? 'none' : ''; $('#lens').style.display = away; $('#lensSh').style.display = away; }); // parked off the ballot: on a tall view it still showed at the bottom
 
 /* 2 · the 116 bar becomes a race track (finish tape, runner tag, party marks), drawn inside the engine's #govBar */
 const GBg = $('#govBar'), gbR = $('#govBar rect'), gbX = +gbR.getAttribute('x'), gbW = +gbR.getAttribute('width'), gbY = +gbR.getAttribute('y'), gbH = +gbR.getAttribute('height');
@@ -302,7 +303,7 @@ const PRROWS = [['pr', ''], ['cit', '#CDBBA3'], ['cit', '#B5ADA5']].map(([h, dot
   el('rect', { x: -2, y: y - 1.6, width: 12, height: 3.2, rx: 1.6, fill: '#C9D1CC' }, g);
   el('rect', { x: 14, y: y - 6, width: 12, height: 12, rx: 2.4, fill: 'none', stroke: INK, 'stroke-width': 1.1 }, g);
   gsap.set(g, { transformOrigin: '50% 50%' }); return g; });
-gsap.set(['#prBal', '#prYrs'], { transformOrigin: '50% 50%' });
+gsap.set(['#prBal', '#prYrs'], { transformOrigin: '50% 50%' }); gsap.set(PRROWS, { opacity: 0 }); // the rows rise in after the ballot lands: shown at build, the ballot popped in full and its faces blinked out and back
 
 /* the room's own people (#people, over the dots): the PM on the floor, front right; later the citizen and the urn */
 const PMR = person('char-pm', COL('farol'), $('#people'), 440, FLOOR); gsap.set(PMR.g, { opacity: 0 });
@@ -344,9 +345,11 @@ const CARDS4 = [['CENSURA', 'dots', 'Já não vos apoiamos!', 'Cai se 116 aprova
   if (who === 'dots') [[23, 48], [37, 48], [30, 55.5], [20, 60], [40, 60]].forEach(([cx, cy], k) => el('circle', { cx, cy, r: 5.4, fill: COL(ORDER[k]) }, g));
   if (who === 'pm') use('head-pm', 14, 38, 32, 32, { style: `color:${COL('farol')}` }, g);
   if (who === 'doc') g.insertAdjacentHTML('beforeend', '<path d="M21 41h13l5 5v19h-18z" fill="#fff"/><path d="M34 41v5h5z" fill="#E3E6E2"/><path d="M24 51h11M24 55h9M24 59h10" stroke="#C9D1CC" stroke-width="1.6" stroke-linecap="round"/>');
-  if (says) { const w = says.length * 5.9 + 16; g.insertAdjacentHTML('beforeend', `<path d="M53 49L46 54.5L53 59Z" fill="#EEF2EF"/><rect x="52" y="41" width="${w}" height="27" rx="13.5" fill="#EEF2EF"/><text x="${52 + w / 2}" y="58.6" text-anchor="middle" font-size="10.5" fill="${INK}">${says}</text>`); }
+  if (says) { const w = says.length * 5.1 + 14; g.insertAdjacentHTML('beforeend', `<path d="M53 49L46 54.5L53 59Z" fill="#EEF2EF"/><rect x="52" y="41" width="${w}" height="27" rx="13.5" fill="#EEF2EF"/><text x="${52 + w / 2}" y="58.6" text-anchor="middle" font-size="9.6" fill="${INK}">${says}</text>`); }
   else g.insertAdjacentHTML('beforeend', `<rect x="52" y="42" width="108" height="25" rx="12.5" fill="${RED}"/><text x="106" y="58.6" text-anchor="middle" font-size="11" fill="#fff">116 contra</text>`);
   el('rect', { x: 14, y: 80, width: 150, height: 22, rx: 11, fill: INK }, g); txt(rule, { x: 89, y: 95, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#fff' }, g);
+  // a card that is 'done' fades to a pale wash on top of itself and stays opaque: group opacity let the seats and their row lines show through it
+  g.dim = el('rect', { width: 178, height: 112, rx: 14, fill: '#FFFDF8', opacity: 0 }, g);
   gsap.set(g, { transformOrigin: '50% 100%' }); return g; });
 
 /* 8 · every dissolution since 2021: three dated rows on one timeline (a spine on the left, a dot per row) */
@@ -367,6 +370,7 @@ const CASEG = CASES.map(([yr, ic, t, d0, d1, d2], k) => { const y = CY0 + k * (C
   txt(t, { x: 122, y: 27, 'font-size': 15, fill: INK }, g);
   [d0, d1, d2].forEach((d, j) => txt(d, { x: 122, y: 49 + j * 17, 'font-size': 12, 'font-weight': 600, fill: '#56625B' }, g));
   use('prop-urn', 336, 52, 36, 34.5, {}, g);
+  g.dim = el('rect', { x: 40, width: 346, height: CH, rx: 14, fill: '#FFFDF8', opacity: 0 }, g);
   gsap.set(g, { transformOrigin: '30% 50%' }); return g; });
 
 /* 9 · when the President may not dissolve: the Assembleia's first 6 months, his own last 6, a state of emergency */
@@ -445,36 +449,49 @@ seg(tl => {
   tl.to(LZ, { x: 260, y: 740, r: 26, duration: .4, ease: 'power2.in' }, t + .5);                      // …nothing: it leaves, fully off
   const p = t + .3;
   cap(tl, '<span class="u">Ninguém</span> vota no Primeiro-Ministro no boletim.<small>Só há partidos. Cada um leva os seus candidatos a deputado.</small>', p - .1, 2.8);
-  fr(tl, '#noPMIn', { opacity: 0, scale: .5, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2.4)' }, p + .6);
+  fr(tl, '#noPMIn', { opacity: 0, scale: .5, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .5, ease: 'power2.out' }, p + .6);
   draw(tl, '#x1', p + 1.05); draw(tl, '#x2', p + 1.25);
-  fr(tl, '#noPMIn', { x: 0 }, { x: 4, duration: .07, ease: 'sine.inOut', yoyo: true, repeat: 5 }, p + 1.45);
-  // the party dots lift off the ballot and fly into the room; each lands as its seats appear
-  const T1 = p + 2.9, C0 = T1 + 1.4;
-  camTo(tl, ROOM, T1, 2);
-  tl.to('#noPMIn', { opacity: 0, y: 10, duration: .35, ease: 'power2.in' }, T1).to('#chamber', { opacity: 1, duration: .6 }, T1 + .4).to('#bal', { opacity: 0, duration: .3 }, T1 + 1.7);
-  ORDER.forEach((id, k) => { const ss = seatsBy(id), mi = ss.reduce((s, x) => s + SEAT.indexOf(x), 0) / ss.length, ld = C0 + (229 - mi) / 229, at = ld - 1.3;
-    const S = scr(CAM_BAL, -680, 366 + 36 * k), E = scr(ROOM, centroid(ss).x, centroid(ss).y), d = el('circle', { r: 11.2, fill: COL(id), opacity: 0 }, $('#hudDots'));
-    gsap.set(d, { x: S.x, y: S.y, transformOrigin: '50% 50%' });
-    tl.set(BD[k], { opacity: 0 }, at);
-    fr(tl, d, { opacity: 1, x: S.x }, { x: E.x, duration: 1.3, ease: 'power2.inOut' }, at);
-    fr(tl, d, { y: S.y }, { y: Math.max(260, Math.min(S.y, E.y) - 70), duration: .55, ease: 'power1.out' }, at).to(d, { y: E.y, duration: .75, ease: 'power2.in' }, at + .55);
-    fr(tl, d, { scale: 1 }, { scale: 1.5, duration: .55, ease: 'power1.out' }, at).to(d, { scale: 0, duration: .3, ease: 'power2.in' }, at + 1.15); });
-  chamberIn(tl, C0);
-  // the flights (from C0 - 1.3) and the pops (to C0 + 1.4) never rest half way: before they start, or with the room full.
-  // Unshifted, so it wins over any caption fade inside the span (settle takes the first match).
-  FADES.unshift([SEG_T0 + C0 - 1.3, SEG_T0 + C0 + 1.4, 2]);
+  fr(tl, '#noPMIn', { x: 0 }, { x: 3, duration: .25, ease: 'sine.inOut', yoyo: true, repeat: 1 }, p + 1.45); // one slow shake: six 0.07 s shakes were a triple flick
+  // the party dots lift off the ballot and fly into the room: one after another, but as one flock, while the camera pans under them
+  const T1 = p + 2.9, D = 2.1, UP = .14; // takeoffs .14 apart; every flight 2.1, so they land in the same order and rhythm
+  camTo(tl, ROOM, T1 + .75, 1.4); // after the last takeoff (T1 + .66), done before the first landing (T1 + 2.2)
+  tl.to('#noPMIn', { opacity: 0, y: 10, duration: .35, ease: 'power2.in' }, T1).to('#chamber', { opacity: 1, duration: .6 }, T1 + .4).to('#bal', { opacity: 0, duration: .5 }, T1 + 2.4); // off screen by then
+  // Each dot flies in the screen-space #hud: from where its row is on screen under CAM_BAL to where its seats are on screen under
+  // ROOM. It leaves before the camera moves and lands after it stops, so both ends are exact at any window size, and the arc in
+  // between never depends on the pan (paths coupled to the moving camera drifted off the ballot or ran to the screen edge on some
+  // window shapes). One quadratic arc per dot, driven by a scrubbed proxy: the same in both scroll directions.
+  const ldOf = id => { const ss = seatsBy(id); return (229 - ss.reduce((s, x) => s + SEAT.indexOf(x), 0) / ss.length) / 229; }, LIFT = [...ORDER].sort((p, q) => ldOf(p) - ldOf(q));
+  const FLY = el('g', {}, $('#hudDots')), arcs = []; let last = 0;
+  ORDER.forEach((id, k) => { const r = LIFT.indexOf(id), ss = seatsBy(id), c = centroid(ss), up = T1 + .1 + r * UP, land = up + D;
+    const A = scr(CAM_BAL, -680, 366 + 36 * k), B = scr(ROOM, c.x, c.y);
+    const C = { x: (A.x + B.x) / 2, y: Math.min(A.y, B.y) - 110 - r * 12 }; // each a little higher than the one before: a flock, not a stack
+    const dt = el('circle', { r: 9 * CAM_BAL.s, fill: COL(id), opacity: 0 }, FLY), P = { u: 0 };
+    arcs.push(() => { const u = P.u, v = 1 - u, x = v * v * A.x + 2 * u * v * C.x + u * u * B.x, y = v * v * A.y + 2 * u * v * C.y + u * u * B.y;
+      dt.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(1 - .5 * u).toFixed(3)})`); }); // lands at a seat's size
+    tl.set(BD[k], { opacity: 0 }, up).set(dt, { opacity: 1 }, up);
+    fr(tl, P, { u: 0 }, { u: 1, duration: D, ease: 'power2.inOut' }, up);
+    // it touches down and its seats ripple out from that spot
+    fr(tl, dt, { opacity: 1 }, { opacity: 0, duration: .3, ease: 'none' }, land);
+    const fs = [...ss].sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y)).map(s => s.f);
+    if (LITE) fr(tl, fs, { scale: 1, opacity: 0 }, { opacity: 1, duration: .3, stagger: { amount: .45 } }, land - .05);
+    else fr(tl, fs, { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(3)', stagger: { amount: .45 } }, land - .05);
+    last = Math.max(last, land); });
+  onTick(() => arcs.forEach(f => f()));
+  tl.to('.plabel', { opacity: 1, duration: .4, stagger: .08 }, last + .2);
+  // from the first takeoff to the room full, a stop never rests half way. Unshifted, so it wins over any caption fade inside the span.
+  FADES.unshift([SEG_T0 + T1 + .1, SEG_T0 + last + .6, 2]);
   cap(tl, 'Quem governa depende <span class="g">destes 230</span>.', T1 + .3, 0);
-  tl.to({}, { duration: .3 }, C0 + 1.1);
+  tl.to({}, { duration: .3 }, last + .9);
 });
 
 /* ================================================================ 2 · nobody has 116 (a recall of Part 1, not a lesson) */
 seg(tl => {
   const a = phase(tl, 1, .3), f116 = SEAT.map(s => s.f).slice(0, 116), farol = seatsBy('farol').map(s => s.f);
-  tl.to('#govBar', { opacity: 1, duration: .4 }, .3).to('#mesa', { opacity: 0, duration: .3 }, .3).set('#govTxt', { textContent: '' }, .3)
-    .to(marker116, { opacity: 0, duration: .2 }, .3).to(tape, { opacity: 1, duration: .3 }, .4).set('#govFill', { attr: { fill: '#56625B' } }, .3);
+  tl.to('#govBar', { opacity: 1, duration: .6 }, .5).to('#mesa', { opacity: 0, duration: .6 }, .2).set('#govTxt', { textContent: '' }, .3)
+    .to(marker116, { opacity: 0, duration: .2 }, .3).to(tape, { opacity: 1, duration: .3 }, .4).fromTo('#govBar', { y: 664 }, { y: 630, duration: .7, ease: 'power2.out', immediateRender: false }, .5) /* its home is translate(0 630) */.set('#govFill', { attr: { fill: '#56625B' } }, .3);
   cap(tl, 'Lembras-te? <span class="u">116</span> é mais de metade.', a, 2.8);
   fr(tl, '#half', { opacity: 0, scaleY: 0, transformOrigin: '50% 100%' }, { opacity: .4, scaleY: 1, duration: .5, ease: 'power2.out' }, a);
-  focusParties(tl, [], a + .1);
+  focusParties(tl, [], a - .8, 1.0); // dims slowly under the title card: a 0.3 s drop to 20% was a blink after one scroll
   fr(tl, runner, { opacity: 0 }, { opacity: 1, duration: .2 }, a + .4);
   fr(tl, f116, { opacity: .2 }, { opacity: 1, duration: .12, ease: 'none', stagger: { amount: 1.3 } }, a + .5);
   fr(tl, GB, { w: 0 }, { w: 116, duration: 1.42, ease: 'none' }, a + .5);
@@ -517,11 +534,12 @@ seg(tl => {
   // …and walks down the road into the Belém queue; the camera runs ahead of them
   const W0 = 1.6; ORD3.forEach((id, k) => walk(tl, L[id], Q[k], W0 + k * .1, 2.7, { y: QY }));
   camTo(tl, CAM_BEL, W0, 2.6);
-  cap(tl, `Quem nomeia o PM é o <span class="u">Presidente da República</span>.<small>Ouve todos os partidos primeiro. ${fonte('pm')}</small>`, 3.5, 4.9);
+  cap(tl, `Quem nomeia o PM é o <span class="u">Presidente da República</span>.<small>Ouve todos os partidos primeiro. ${fonte('pm')}</small>`, 3.5, 6.6);
   href(tl, PR, 'char-pr-wave', 3.8); href(tl, PR, 'char-pr', 4.9);
   // audiences, a conveyor that speeds up: walk up, talk (a bubble in the party colour), the President leans in and nods, step aside.
   // Farol steps aside to the LEFT (622), so when she is named she never crosses the President; Ponte waits further left (588).
-  const RS = [760, 628, 796, 598, 832], S0 = 4.5, GAP = [0, .8, 1.4, 2, 2.6];
+  const RS = [790, 614, 760, 590, 830], RY = [GROUND, 684, 684, GROUND, 684], S0 = 4.5, // resting spots: two rows, 60+ apart in x within a row, away from SPOT (664) and the President (710)
+     GAP = [0, .95, 1.9, 2.85, 3.8]; // a full second each: the next leader used to step up while the last was still there, and stood behind them
   ORD3.forEach((id, k) => { const P = L[id], S = S0 + GAP[k];
     walk(tl, P, SPOT, S, .4, { y: GROUND }); ORD3.slice(k + 1).forEach((j, q) => walk(tl, L[j], Q[q], S + .08 + .05 * q, .45));
     tl.set('#lbDot', { attr: { fill: COL(id) } }, S + .4);
@@ -530,13 +548,13 @@ seg(tl => {
     popOut(tl, '#lb', S + .82);
     fr(tl, PR.inner, { rotation: 0 }, { rotation: -3, duration: .22, ease: 'power2.inOut' }, S + .4).to(PR.inner, { rotation: 0, duration: .22, ease: 'power2.inOut' }, S + .85);
     nod(tl, S + .6, 1);
-    walk(tl, P, RS[k], S + .88, .4 + Math.abs(RS[k] - SPOT) / 420, { dip: RS[k] > SPOT ? 28 : 0 }); }); // to the right: an arc in front of him
+    walk(tl, P, RS[k], S + .88, .4 + Math.abs(RS[k] - SPOT) / 420, { dip: RS[k] > SPOT ? 28 : 0, y: RY[k] }); }); // to the right: an arc in front of him
   // he has his own ballot: people, not parties, every 5 years (a push-in on him)
-  const B = 8.6;
+  const B = 10.4;
   cap(tl, `O Presidente é eleito <span class="u">à parte</span>.<small>Por voto direto, para 5 anos. ${fonte('pr')}</small>`, B, 3.2);
   camTo(tl, CAM_PR, B - .1, 1.1);
-  popIn(tl, '#prBal', B + .5, 'back.out(1.8)', .5);
-  PRROWS.forEach((r, k) => popIn(tl, r, B + .9 + k * .18));
+  popIn(tl, '#prBal', B + .5, 'power2.out', .5);
+  PRROWS.forEach((r, k) => fr(tl, r, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .35, ease: 'power2.out' }, B + .9 + k * .25)); // a plain rise-in: the springy pop left a face half-size for a moment, which read as flicker
   draw(tl, '#prX1', B + 1.5); draw(tl, '#prX2', B + 1.68);
   tl.to('.look', { x: 1.6, y: -.6, duration: .4, ease: 'power2.inOut' }, B + .5); hop(tl, PR, B + 1.9); tl.to('.look', { x: 0, y: 0, duration: .4, ease: 'power2.inOut' }, B + 1.9);
   popIn(tl, '#prYrs', B + 2.4, 'back.out(2.4)', .45);
@@ -624,8 +642,10 @@ seg(tl => {
 /* ================================================================ 5 · how a Government falls: four cards, then a censura vote */
 seg(tl => {
   const a = phase(tl, 4, .3);
-  focusParties(tl, [], .2); tl.to('.plabel', { opacity: 0, duration: .3 }, .2);
-  const lit = (k, at) => { popIn(tl, CARDS4[k], at, 'back.out(1.8)', .5); if (k) tl.to(CARDS4.slice(0, k), { opacity: .45, duration: .3 }, at - .1); };
+  tl.to('.plabel', { opacity: 0, duration: .3 }, .2);
+  // the room goes flat and opaque behind the cards: seats at 20% opacity mixed with the pink page and the cards over them looked muddy
+  tl.to(SEAT.map(s => s.f), { color: '#E6D3D0', duration: .6 }, .2);
+  const lit = (k, at) => { popIn(tl, CARDS4[k], at, 'back.out(1.8)', .5); if (k) tl.to(CARDS4.slice(0, k).map(c => c.dim), { opacity: .62, duration: .3 }, at - .1); };
   cap(tl, `A <span class="u">censura</span> vem dos deputados.<small>É uma moção: uma proposta que a Assembleia vota. Se 116 a aprovarem, o Governo cai. ${fonte('censura')}</small>`, a, 2.8);
   lit(0, a + .15);
   cap(tl, `A <span class="u">confiança</span> é o Governo que pede.<small>Se a Assembleia não a aprovar, o Governo cai. ${fonte('confianca')}</small>`, a + 3.1, 2.6);
@@ -635,7 +655,7 @@ seg(tl => {
   // the censura, for real: the cards clear, the room comes back, and the deputies FOR the motion go green, party by party
   const V = a + 9.1;
   tl.to(CARDS4, { opacity: 0, scale: .9, duration: .3, ease: 'power2.in', stagger: .06 }, V - .3);
-  unfocus(tl, V); tl.to('.plabel', { opacity: 1, duration: .3 }, V);
+  tl.to(SEAT.map(s => s.f), { color: i => COL(SEAT[i].party), duration: .5 }, V); tl.to('.plabel', { opacity: 1, duration: .3 }, V);
   tl.to('#govBar', { opacity: 1, duration: .4 }, V + .1).to('#mesa', { opacity: 0, duration: .3 }, V + .1).set('#govTxt', { textContent: '' }, V + .1).set(GB, { w: 0 }, V + .1);
   cap(tl, `<span class="g">152 aprovam</span> a censura. O Governo cai.<small>${fonte('censura')}</small>`, V + .2, 3.7);
   const done = favor(tl, ['sobreiro', 'moinho', 'oliveira', 'ponte'], V + .4, .45);
@@ -670,7 +690,7 @@ seg(tl => {
   fr(tl, '#oeIn', { rotation: 0 }, { rotation: -8, duration: .1, ease: 'sine.inOut', yoyo: true, repeat: 3 }, a + 2.9);
   href(tl, PMR, 'char-p-wow', a + 3);
   // the tap panel lifts the stage 22% (engine): pan down first, so the room lands under the caption, not behind it
-  camTo(tl, { ...ROOM, y: ROOM.y + 150 }, a + 3.2, .7);
+  // no camera move and no stage lift in this scene: the art stays where it is while the panel comes up (any pan here read as a jump)
   tl.to({}, { duration: .1 }, a + 3.8);
 });
 
@@ -753,7 +773,7 @@ seg(tl => {
   fr(tl, fs, { opacity: 1, y: 0 }, { opacity: 0, y: 16, duration: .35, ease: 'power2.in', stagger: { amount: 1.2, from: 'edges' } }, a + .3);
   draw(tl, spine, a + 1.6, .8);
   const row = (k, at) => { fr(tl, CASEG[k], { opacity: 0, scale: .7, x: -20 }, { opacity: 1, scale: 1, x: 0, duration: .5, ease: 'back.out(1.8)' }, at);
-    if (k) tl.to(CASEG.slice(0, k), { opacity: .5, duration: .3 }, at - .1); };
+    if (k) tl.to(CASEG.slice(0, k).map(c => c.dim), { opacity: .6, duration: .3 }, at - .1); };
   cap(tl, `<span class="u">2021</span>: o Orçamento chumbou. O Governo <span class="u">não</span> caiu, mas o Presidente dissolveu.<small>${fonte('d2021')}</small>`, a + 3, 3.1);
   row(0, a + 3.15);
   cap(tl, `<span class="u">2023</span>: o Primeiro-Ministro demitiu-se.<small>${fonte('d2023')}</small>`, a + 6.3, 2.4);
@@ -813,7 +833,7 @@ seg(tl => {
 });
 }
 
-openGate($('#gGuess'));
+openGate($('#gGuess'), 0);
 start();
 </script>
 </body>

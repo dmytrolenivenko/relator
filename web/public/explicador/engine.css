@@ -8,8 +8,8 @@ body{background:var(--bgc);color:var(--ink);font-family:var(--sans);-webkit-tap-
 button{font-family:inherit;cursor:pointer;color:inherit}
 a{color:inherit}
 .stage{position:fixed;inset:0;overflow:hidden}
-.stage svg{width:100%;height:100%;display:block}
-.spacer{height:var(--h)}
+.stage svg{width:100%;height:100%;display:block;overflow:visible} /* the stage clips; the svg box does not: when the answer panel lifts the stage, art under its bottom edge was cut in a straight line */
+.spacer{height:calc(var(--h) * var(--pace, 1))}
 
 /* top bar: back to the index + which part / phase */
 .strip{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 28px));z-index:5;text-align:center}

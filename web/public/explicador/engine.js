@@ -196,7 +196,7 @@ function phase(tl, i, at = 0, from = { x: 200, y: 380 }) {
   if (i === 0) { document.body.style.setProperty('--bgc', PART.phases[0][1]); return .5; }
   CARDS.push([SEG_T0 + at, SEG_T0 + at + 1.55]);
   // whatever caption is still up (dur 0, or a long one) leaves before the card arrives: no old text showing on the card
-  { const t0 = SEG_T0 + at; for (const w of CAPWIN) if (w.t0 < t0 - .3 && w.t1 > t0 - .3) { tl.to(w.p, { opacity: 0, y: -10, duration: .25 }, Math.max(0, at - .3)); /* never a negative position: GSAP pre-renders the opening tweens with wrong starts, which broke scroll-back */ w.t1 = t0 - .05; FADES.push([t0 - .3, t0 - .05, 0]); } }
+  { const t0 = SEG_T0 + at; for (const w of CAPWIN) if (w.t0 < t0 - .3 && w.t1 > t0 - .3) w.t1 = t0 - .3; }
   const [name, bg, icon] = PART.phases[i];
   const w = el('circle', { cx: from.x, cy: from.y, r: 0, fill: bg }, $('#wipes'));
   tl.fromTo(w, { attr: { r: 0 } }, { attr: { r: 820 }, duration: 1, ease: 'power2.inOut', immediateRender: false }, at)
@@ -209,17 +209,23 @@ function phase(tl, i, at = 0, from = { x: 200, y: 380 }) {
   return 1.7; // captions start after the card
 }
 
-/* ================================================================ CAPTIONS (dur 0 = stays until something hides it) */
-const CAPS = [], CAPWIN = [], FADES = []; // FADES: [a, b, in] master-time spans where some caption is mid-fade (in: 1 fading in, 0 out)
+/* ================================================================ CAPTIONS (dur 0 = stays until something hides it)
+   A caption is NOT scrubbed: the timeline only says when it is due (a window in master time); the fade itself runs on the wall clock
+   (.3 s in, .2 s out). When it was scrubbed, a flick of the wheel crossed its whole fade in a few pixels and it flickered, and the
+   "settle" snap that used to move the scroll target to a fade's edge made the art jump back and forth when you stopped mid-fade. */
+const CAPS = [], CAPWIN = [], FADES = []; // FADES: [a, b, in] spans a scroll must not rest in (the intro's fade, a build-up); captions are no longer in it
 const INTRO_END = .7; // introOut fades the intro over 0–.6: the first caption waits for it (no ghost on ghost)
-function cap(tl, html, at, dur = 2.6) { const p = document.createElement('p'); p.className = 'cap'; p.innerHTML = html; $('#caps').appendChild(p); CAPS.push(p);
+function cap(tl, html, at, dur = 2.6) { const p = document.createElement('p'); p.className = 'cap'; p.innerHTML = html; $('#caps').appendChild(p); CAPS.push(p); gsap.set(p, { y: 14 });
   if (SEG_T0 + at < INTRO_END) { const d = INTRO_END - SEG_T0 - at; at += d; if (dur) dur = Math.max(1.4, dur - d); }
   for (const [a, b] of CARDS) { const t = SEG_T0 + at; if (t > a - .2 && t < b) { const d = b - t; at += d; if (dur) dur = Math.max(1.4, dur - d); } }
-  // one caption at a time: whatever is still showing when this one starts fades out first (no ghosts behind the new text)
-  const t0 = SEG_T0 + at; for (const w of CAPWIN) if (w.t0 < t0 && w.t1 > t0 - .05) { tl.to(w.p, { opacity: 0, y: -10, duration: .2 }, Math.max(0, at - .2)); w.t1 = t0; FADES.push([t0 - .2, t0, 0]); }
-  CAPWIN.push({ p, t0, t1: dur ? t0 + dur + .4 : Infinity });
-  tl.fromTo(p, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .3, immediateRender: false }, at); FADES.push([t0, t0 + .3, 1]);
-  if (dur) { tl.to(p, { opacity: 0, y: -10, duration: .3 }, at + dur); FADES.push([t0 + dur, t0 + dur + .3, 0]); } return p; }
+  // one caption at a time: whatever is still due when this one starts ends there
+  const t0 = SEG_T0 + at; for (const w of CAPWIN) if (w.t0 < t0 && w.t1 > t0) w.t1 = t0;
+  CAPWIN.push({ p, t0, t1: dur ? t0 + dur : Infinity, on: false }); return p; }
+gsap.ticker.add(() => { const t = master.time();
+  for (const w of CAPWIN) { const on = t >= w.t0 && t < w.t1; if (on === w.on) continue; w.on = on;
+    if (on) { const busy = CAPWIN.some(o => o !== w && +gsap.getProperty(o.p, 'opacity') > .05); // an outgoing caption clears first: no ghost on ghost
+      gsap.to(w.p, { opacity: 1, y: 0, duration: .3, delay: busy ? .15 : 0, overwrite: true }); }
+    else gsap.to(w.p, { opacity: 0, y: t >= w.t1 ? -10 : 14, duration: .2, overwrite: true }); } });
 
 /* ================================================================ MASTER TIMELINE + SCROLL MAPPING + GATES */
 const master = gsap.timeline({ paused: true });
@@ -229,6 +235,9 @@ function addSeg(vh, build) {
   const sp = document.createElement('div'); sp.className = 'spacer'; sp.style.setProperty('--h', vh + 'vh'); $('#spacers').appendChild(sp);
   SEG_T0 = master.duration(); const tl = gsap.timeline(); build(tl); master.add(tl, SEG_T0);
   segs.push({ sp, t0: SEG_T0, dur: tl.duration() }); return segs.length - 1; }
+// scroll length of every beat is multiplied by this (default .72). Try ?pace=0.6
+const PACE = Math.min(1.5, Math.max(.25, +new URLSearchParams(location.search).get('pace') || .72));
+document.documentElement.style.setProperty('--pace', PACE);
 let gate = null, gateShown = false;
 function onScroll() {
   const y = scrollY, vh = innerHeight; let time = 0, lastP = 0;
@@ -240,11 +249,11 @@ function onScroll() {
   const wantGate = !!gate && lastP > .96;
   if (wantGate !== gateShown) { gateShown = wantGate; document.body.classList.toggle('gating', wantGate); // the footer line hides under a panel
     gsap.to(gate, { yPercent: wantGate ? 0 : 140, duration: .5, ease: wantGate ? 'back.out(1.4)' : 'power2.in' });
-    gsap.to('#svg', { yPercent: wantGate ? -22 : 0, duration: .6, ease: 'power2.inOut' }); } // keep the stage in view above the panel
+  } // the stage lift that keeps the art above the panel follows the scroll (below), not this toggle: a 22% slide in one step read as a jump
+  if (gate) gsap.set('#svg', { yPercent: -GATE_LIFT * Math.min(1, Math.max(0, (lastP - .22) / .4)) });
   const endOn = !gate && endWhen() && lastP > .85; $('#end').classList.toggle('on', endOn); gsap.to('#end', { opacity: endOn ? 1 : 0, y: endOn ? 0 : 30, duration: .4 });
 }
-let idleT; addEventListener('scroll', () => { clearTimeout(idleT); idleT = setTimeout(settle, 180); }, { passive: true });
-// always settle on the side where a caption is fully shown (fade-in → its end, fade-out → its start): a hand-over never lands on a blank gap
+// (no scroll 'settle' snap any more: it moved the animation time on its own when you stopped inside a span, the next scroll tick pulled it back, and the scene shook left and right)
 // in = 2: a build-up (dots flying in, a room filling) that must not rest half done; it settles on whichever end is nearer
 function settle() { if (reduce) return; for (const [a, b, fin] of FADES) if (TARGET > a && TARGET < b) { TARGET = fin === 2 ? (TARGET - a < b - TARGET ? a : b) : fin ? b : a; return; } }
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
@@ -268,7 +277,8 @@ function frameStage() { const s = $('#svg'); if (!s) return;
   s.setAttribute('preserveAspectRatio', 'xMidYMin meet'); s.setAttribute('viewBox', `0 ${(-want / k).toFixed(2)} 400 700`); }
 frameStage(); addEventListener('resize', frameStage); PCQ.addEventListener?.('change', frameStage);
 addEventListener('DOMContentLoaded', () => { master.time(.001); master.time(0); onScroll(); requestAnimationFrame(() => document.documentElement.classList.add('ready')); });
-function openGate(g) { gate = g; gsap.set(g, { xPercent: -50, yPercent: 140 }); onScroll(); }
+let GATE_LIFT = 22; // % of the stage the art is lifted by while the panel is up (0: the part pans its own camera instead)
+function openGate(g, lift = 22) { gate = g; GATE_LIFT = lift; gsap.set(g, { xPercent: -50, yPercent: 140 }); onScroll(); }
 function closeGate(nudge = true) { const g = gate; gate = null; gateShown = false; document.body.classList.remove('gating'); gsap.to(g, { yPercent: 140, duration: .4, ease: 'power2.in' }); gsap.to('#svg', { yPercent: 0, duration: .6 });
   setTimeout(() => { onScroll(); if (nudge) scrollBy({ top: innerHeight * .5, behavior: reduce ? 'auto' : 'smooth' }); }, 150); }
 gsap.set('.gate', { xPercent: -50, yPercent: 140 });

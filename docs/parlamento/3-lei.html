@@ -75,11 +75,11 @@
         <text x="8" y="25" text-anchor="middle" font-size="11.6" font-weight="800" letter-spacing=".8" fill="#1C2621">DIÁRIO DA REPÚBLICA</text>
         <path d="M-78 34H78" stroke="#1C2621" stroke-width="1.4"/><path d="M-78 37.5H78" stroke="#1C2621" stroke-width=".5"/>
         <text y="60" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2621">Lei n.º 1/2026</text>
-        <g id="newsText" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" fill="#1C2621"></g>
+        <g id="newsText" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="700" font-size="11.5" text-anchor="middle" fill="#1C2621"></g>
         <g fill="#DDE2DE"><rect x="-72" y="168" width="144" height="5" rx="2.5"/><rect x="-72" y="180" width="120" height="5" rx="2.5"/><rect x="-72" y="192" width="136" height="5" rx="2.5"/></g>
         <path d="M30 210c3 -5 5 2 8 -1s4 -5 6 0s4 2 6 -2s3 -2 5 1" fill="none" stroke="#0A3D8F" stroke-width="1.3" stroke-linecap="round"/>
       </g>
-      <use id="p3roll" href="#prop-roll" x="-98" y="-7" width="196" height="14"/>
+      <use id="p3roll" href="#prop-roll" x="-111" y="-7.5" width="222" height="15"/>
     </g></g>
 
     <!-- THE HERO: your bill. Local units: sheet 64×80 centred on 0,0; feet on y 54. Pontos limbs: no sticks, just a hand dot and a
@@ -100,8 +100,8 @@
           <path d="M19 -40L32 -27H22A3 3 0 0 1 19 -30Z" fill="#E4E2D8"/>
           <g id="plines" fill="#D3D8D4"><rect x="-23" y="-3" width="44" height="3.4" rx="1.7"/><rect x="-23" y="5" width="38" height="3.4" rx="1.7"/><rect x="-23" y="13" width="46" height="3.4" rx="1.7"/><rect x="-23" y="21" width="30" height="3.4" rx="1.7"/></g>
           <g id="ptextWrap">
-            <g id="ptext" font-family="Georgia,serif" text-anchor="middle" fill="#1C2621"></g>
-            <g id="pnew" font-family="Georgia,serif" text-anchor="middle" fill="#1C2621" opacity="0"></g>
+            <g id="ptext" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#1C2621"></g>
+            <g id="pnew" font-family="Schibsted Grotesk,system-ui,sans-serif" font-weight="700" text-anchor="middle" fill="#1C2621" opacity="0"></g>
           </g>
           <g id="pface">
             <path d="M-15 -16.5h0M15 -16.5h0" stroke="#F08F7F" stroke-width="7" stroke-linecap="round" opacity=".42"/>
@@ -116,8 +116,8 @@
           </g>
           <path id="sign" d="M1 34.5c2.4 -4 4.4 2 6.4 -.6s3 -4 4.6 0s3.4 2 5 -1.6s2.4 -2 3.6 .6" fill="none" stroke="#0A3D8F" stroke-width="1.4" stroke-linecap="round"/>
           <g id="pstamp" opacity="0"><g transform="translate(0 9) rotate(-12)">
-            <rect x="-30" y="-9" width="60" height="18" rx="3" fill="rgba(255,255,255,.9)" stroke="#046A38" stroke-width="2.4"/>
-            <text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#046A38" letter-spacing="1">ADMITIDO</text></g></g>
+            <rect x="-27" y="-8" width="54" height="16" rx="3" fill="rgba(255,255,255,.9)" stroke="#046A38" stroke-width="2.2"/>
+            <text y="3.6" text-anchor="middle" font-size="8.2" font-weight="800" fill="#046A38" letter-spacing=".4">ADMITIDO</text></g></g>
         </g>
       </g>
     </g>
@@ -153,7 +153,9 @@
 <div class="end" id="end">
   <p class="mine" id="mine"></p>
   <p class="n">Neste Parlamento entraram <b>917</b> projetos e propostas de lei. <b style="color:var(--green)">129</b> já são lei. <button class="fonte" data-f="final">fonte</button></p>
-  <div class="row"><a class="btn" href="index.html">Início</a><button class="btn g" id="again">Tenta com menos mudanças</button></div>
+  <p class="n" style="margin-top:10px">Agora joga: <b>decide tu</b> como votam os partidos.</p>
+  <div class="row"><a class="btn g" href="/vota-tu">Joga o Vota Tu →</a></div>
+  <div class="row" style="margin-top:6px"><a class="btn" href="index.html">Início</a><button class="btn" id="again">Tenta com menos mudanças</button></div>
 </div>
 <div class="tip" id="tip"></div>
 <p class="foot">Versão simplificada. Partidos, pessoas e ideias inventados. Regras e números reais.</p>
@@ -314,8 +316,8 @@ const WHO = (() => {
   slot(X[1], i => { el('ellipse', { cx: X[1], cy: LINE_Y + 1, rx: 24, ry: 4.6, fill: '#BFD8E6' }, i); el('path', { d: `M${X[1] - 19} ${LINE_Y + 1}q3.6 -8.4 19 -8.4q15.4 0 19 8.4z`, fill: '#86B592' }, i);
     el('path', { d: `M${X[1] - 19} ${LINE_Y + 1}h38q-1 -2.6 -3 -4h-32q-2 1.4 -3 4z`, fill: INK, opacity: .1 }, i);
     el('use', { ...ART.attrs('char-p', X[1], LINE_Y - 6, 62), style: 'color:#7FA6B8' }, i); }, 'Açores', 'e Madeira');
-  slot(X[2], i => { el('use', { ...ART.attrs('char-voter-a', X[2] - 11, LINE_Y, 50), style: '--dot:#CDBBA3' }, i); el('use', { ...ART.attrs('char-voter-c', X[2] + 11, LINE_Y, 50) }, i);
-    el('use', { href: '#p3-stack', x: X[2] - 12, y: LINE_Y - 26, width: 24, height: 27.6 }, i); }, 'Cidadãos');
+  slot(X[2], i => { el('use', { ...ART.attrs('char-voter-a', X[2] - 19, LINE_Y, 46), style: '--dot:#CDBBA3' }, i); el('use', { ...ART.attrs('char-voter-c', X[2] + 19, LINE_Y, 46) }, i);
+    el('use', { href: '#p3-stack', x: X[2] - 8, y: LINE_Y - 19, width: 16, height: 18.4 }, i); }, 'Cidadãos'); // two people with the pile between them: it used to sit over both and read as one creature
   slot(X[3], i => el('use', { ...ART.attrs('char-min', X[3], LINE_Y, 66), style: `color:${PARTIES.farol.color}` }, i), 'Governo');
   // the counter rides over the citizens instead of a little bill
   const cnt = lab('0', X[2], LINE_Y - 70, 16, out[2].o, { fill: '#046A38', id: 'p3cnt', opacity: 0 });
@@ -373,7 +375,7 @@ const COMMR = (() => {
     el('rect', { x: -34, y: -18, width: 68, height: 40, rx: 5, fill: INK, opacity: .08, transform: 'translate(1.2 1.6)' }, c);
     el('rect', { x: -34, y: -18, width: 68, height: 40, rx: 5, fill: PAPER }, c);
     lab(`ART. ${k + 1}.º`, -24, -8.6, 6.4, c, { 'text-anchor': 'start', 'letter-spacing': .5 });
-    const old = el('g', { 'font-family': 'Georgia,serif', 'text-anchor': 'middle', fill: INK }, c), neu = el('g', { 'font-family': 'Georgia,serif', 'text-anchor': 'middle', fill: '#046A38', opacity: 0 }, c);
+    const old = el('g', { 'font-family': 'Schibsted Grotesk,system-ui,sans-serif', 'font-weight': 700, 'text-anchor': 'middle', fill: INK }, c), neu = el('g', { 'font-family': 'Schibsted Grotesk,system-ui,sans-serif', 'font-weight': 700, 'text-anchor': 'middle', fill: '#046A38', opacity: 0 }, c);
     const strike = el('g', {}, c), t = el('g', { transform: 'translate(25 -10.6)' }, c), ti = el('g', {}, t);
     el('circle', { r: 5, fill: GREEN }, ti); el('path', { d: 'M-2.3 0l1.6 1.7l3 -3.3', stroke: '#fff', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, ti);
     return { o, c, old, neu, strike, tick: ti }; });
@@ -626,8 +628,8 @@ seg(tl => {
   // …now the seat is yours: the face squashes and comes back as yours, the name becomes TU
   const y = a + 3;
   cap(tl, 'Agora imagina que o lugar é <span class="k">teu</span>.', y, 3);
-  tl.to(TH.joao.i, { scaleY: .1, duration: .15, ease: 'power2.in' }, y + .3).set(TH.joao.o, { opacity: 0 }, y + .45).set(TH.me.o, { opacity: 1 }, y + .45);
-  fr(tl, TH.me.i, { scaleY: .1 }, { scaleY: 1, duration: .45, ease: 'back.out(2.4)' }, y + .45);
+  tl.to(TH.joao.i, { scale: .1, duration: .15, ease: 'power2.in' }, y + .3).set(TH.joao.o, { opacity: 0 }, y + .45).set(TH.me.o, { opacity: 1 }, y + .45);
+  fr(tl, TH.me.i, { scale: .1 }, { scale: 1, duration: .45, ease: 'back.out(2.4)' }, y + .45);
   tl.to(TH.tJ.i, { scale: 0, duration: .2, ease: 'power2.in' }, y + .3).set(TH.tJ.o, { opacity: 0 }, y + .5).set(TH.tU.o, { opacity: 1 }, y + .5); pop(tl, TH.tU.i, y + .5, .45);
   tl.to(halo, { opacity: 1, duration: .4 }, y + .7);
   // aha: the TU tag steps aside, the bulb flickers on over your seat, the rays turn
@@ -702,7 +704,7 @@ function buildAfterIdea() {
     const S = m + 2.9; // the thump
     tl.fromTo('#p3stIn', { x: 60, y: -80, rotation: 30, opacity: 0 }, { x: 0, y: -24, rotation: 0, opacity: 1, duration: .5, ease: 'power1.out', immediateRender: false }, S - .69)
       .to('#p3stIn', { y: 0, duration: .14, ease: 'power2.in' }, S - .14).to('#p3stIn', { x: 40, y: -50, rotation: -20, opacity: 0, duration: .4, ease: 'power2.in' }, S + .21);
-    tl.to(pp, { sq: .82, duration: .07 }, S).to(pp, { sq: 1, duration: .4, ease: 'back.out(2)' }, S + .07)
+    tl.to(pp, { hop: -2.5, duration: .07 }, S).to(pp, { hop: 0, duration: .35, ease: 'back.out(2)' }, S + .07) // the thump nudges the paper down: no squash
       .fromTo('#pstamp', { opacity: 0 }, { opacity: 1, duration: .05, immediateRender: false }, S);
     mood(tl, 'wow', S, .1); mood(tl, 'grin', S + .5); eyes(tl, 0, 0, S + .4); bounce(tl, S + .6, 12, .34);
     tl.to({}, { duration: .3 }, S + 1.2);
@@ -833,7 +835,7 @@ function buildAfterHelp() {
         .to(i, { keyframes: { x: [dx + 18, dx + 34, dx + 50], y: [dy, dy + 1, dy], easeEach: 'sine.inOut' }, duration: .6 }, t + .6)
         .to(i, { x: 0, y: 0, rotation: 0, opacity: 0, duration: .45, ease: 'power2.in' }, t + 1.3);
       lines.forEach((p, j) => fr(tl, p, { strokeDashoffset: +p.getAttribute('stroke-dasharray') }, { strokeDashoffset: 0, duration: .3, ease: 'none' }, t + .6 + j * .25));
-      tl.to([card.old, card.strike], { opacity: 0, scaleY: .2, transformOrigin: '50% 50%', duration: .2, ease: 'power2.in' }, t + 1.15);
+      tl.to([card.old, card.strike], { opacity: 0, duration: .2, ease: 'power2.in' }, t + 1.15);
       fr(tl, card.neu, { opacity: 0, scale: .5, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .4, ease: 'back.out(2.4)' }, t + 1.35);
       tl.set(C.dep[id], { attr: { href: '#char-p-look' } }, t).set(C.dep[id], { attr: { href: '#char-p' } }, t + 1.6); });
     mood(tl, 'wow', e + .5); mood(tl, 'grin', e + 2.4); eyes(tl, 0, -2, e + .5);

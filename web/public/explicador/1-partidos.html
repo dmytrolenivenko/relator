@@ -186,12 +186,13 @@ const xPatch = el('g', { transform: `translate(-20 ${CIT.feet - 70}) scale(.625)
 el('rect', { x: 32.6, y: 94.2, width: 7.2, height: 7.8, rx: 1, fill: '#fff', transform: 'rotate(-4 32 98)' }, xPatch);
 A('prop-booth-front', BOOTH.x, FLOOR, 96, {}, $('#booth'));
 // the urn on a little table (the table stays when the urn flies to the map); ballots fall between its back and its glass front
-const URN = { x: SX(448), slot: 502 }; gsap.set('#urnPos', { x: URN.x, y: 0 }); gsap.set('#urnG', { transformOrigin: '50% 100%' });
+const URN = { x: SX(448), slot: 502 }; gsap.set('#urnPos', { x: URN.x, y: 0 }); gsap.set('#urnG', { svgOrigin: '0 536' }); // the urn's base, fixed: a bbox-relative origin flipped to (0,0) on one frame and the urn jumped 40 units up when she dropped the ballot
 const TABLE = A('prop-table-small', URN.x, FLOOR, 26, {}, $('#urnTable'));
 A('prop-urn-back', 0, 536, 44, {}, $('#urnIn'));
 const pile = el('g', {}, $('#urnIn'));
-const PILE = [...Array(12)].map((_, i) => { const x = -13 + (i % 4) * 8.6 + (rnd() - .5) * 3, y = 528 - Math.floor(i / 4) * 5.6;
-  return el('use', { href: '#prop-ballot-fold', x: x - 6, y: y - 4, width: 12, height: 8, opacity: 0, transform: `rotate(${((rnd() - .5) * 40).toFixed(0)} ${x} ${y})` }, pile); });
+// the glass is x ±18 wide (symbol x 10–90 of 100 at 44/96): 10-wide ballots in three columns stay inside it, tilted or not
+const PILE = [...Array(12)].map((_, i) => { const x = -8.5 + (i % 3) * 8.5 + (rnd() - .5) * 2, y = 525 - Math.floor(i / 3) * 5;
+  return el('use', { href: '#prop-ballot-fold', x: x - 5, y: y - 3.35, width: 10, height: 6.7, opacity: 0, transform: `rotate(${((rnd() - .5) * 30).toFixed(0)} ${x} ${y})` }, pile); });
 A('prop-urn-front', 0, 536, 44, {}, $('#urnIn'));
 // the queue: three voters, a body's width apart (no overlap), off-frame left until the camera pulls back; each holds a ballot
 const QUEUE = ['a', 'b', 'c'].map((v, k) => { const g = el('g', {}, $('#queue')), inner = el('g', {}, g), h = 70 - k * 3;
@@ -348,8 +349,11 @@ const MO = person(el('g', { opacity: 0 }, $('#s3b')), 'char-p', 112, MOINHO, PTG
 
 /* ================================================================ 4 · build São Bento (the room is the engine's chamber) */
 const EXT = $('#ext');
-el('circle', { cx: 200, cy: 610, r: 290, fill: '#DCE9F2' }, EXT); // sky dome
-el('rect', { x: -900, y: 596, width: 2200, height: 400, fill: '#E6D6B8' }, EXT);
+// sky: from the room's own cream (so it melts into the caption zone and the page) to blue at the horizon, wall to wall (the PC view is wide)
+const skyG = el('linearGradient', { id: 'skyG', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 150, x2: 0, y2: 596 }, $('#defs'));
+el('stop', { offset: 0, 'stop-color': '#F6F0E4' }, skyG); el('stop', { offset: .55, 'stop-color': '#DCE9F2' }, skyG); el('stop', { offset: 1, 'stop-color': '#E8F0F0' }, skyG);
+el('rect', { x: -2400, y: -600, width: 5200, height: 1196, fill: 'url(#skyG)' }, EXT);
+el('rect', { x: -2400, y: 596, width: 5200, height: 1000, fill: '#E6D6B8' }, EXT);
 // the square in front is Lisbon pavement: tone-on-tone waves (calçada portuguesa)
 for (let y = 646; y < 780; y += 24) el('path', { d: `M-700 ${y}` + [...Array(46)].map((_, k) => `q20 ${k % 2 ? 7 : -7} 40 0`).join(''), fill: 'none', stroke: '#DCCBA9', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, EXT);
 cloud(EXT, 34, 392, 54, 18, 12); cloud(EXT, 300, 360, 46, -14, 10);
@@ -357,8 +361,8 @@ A('prop-tree-pine', 14, 604, 92, {}, EXT); A('prop-tree', 382, 604, 84, {}, EXT)
 const AR = { x: 30, y: 345, k: 340 / 320 }; // bld-ar drawn 340 wide: its top-left corner and scale
 el('use', { href: '#bld-ar', x: AR.x, y: AR.y, width: 340, height: 255 }, EXT);
 const DOOR = { x0: AR.x + 148 * AR.k, x1: AR.x + 172 * AR.k, y0: AR.y + 160 * AR.k, y1: AR.y + 192 * AR.k };
-// the door's light is the room's own colour (sand): the push ends on a frame of that colour and cuts into the room
-const glow = el('path', { d: `M${DOOR.x0} ${DOOR.y1}V${DOOR.y0 + 12 * AR.k}a${12 * AR.k} ${12 * AR.k} 0 0 1 ${24 * AR.k} 0V${DOOR.y1}Z`, fill: '#F6F0E4', opacity: 0 }, EXT);
+// the doorway is the room's own colour, in shadow: the push ends on a frame of that shade, which warms up to the room's cream just before the cut
+const glow = el('path', { d: `M${DOOR.x0} ${DOOR.y1}V${DOOR.y0 + 12 * AR.k}a${12 * AR.k} ${12 * AR.k} 0 0 1 ${24 * AR.k} 0V${DOOR.y1}Z`, fill: '#C9BCA3', opacity: 0 }, EXT);
 const doorL = el('use', { href: '#bld-ar-door-l', x: DOOR.x0, y: DOOR.y0, width: 12 * AR.k, height: 32 * AR.k }, EXT);
 const doorR = el('use', { href: '#bld-ar-door-r', x: DOOR.x0 + 12 * AR.k, y: DOOR.y0, width: 12 * AR.k, height: 32 * AR.k }, EXT);
 txt('ASSEMBLEIA DA REPÚBLICA', { x: 200, y: 624, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.3 }, EXT);
@@ -427,7 +431,7 @@ seg(tl => {
   tl.fromTo('#dim', { opacity: 0 }, { opacity: .72, duration: .6, immediateRender: false }, c + .1)
     .fromTo(cam, { ...ST }, { ...CLOSE, duration: 1, ease: 'power2.inOut', immediateRender: false }, c)
     .fromTo(BI, { x: -10, y: CIT.hands - 452, rotation: -10 }, { x: 0, y: 0, rotation: -2, duration: 1, ease: 'power2.inOut', immediateRender: false }, c)
-    .fromTo(BI, { scale: .07 }, { scale: 1.15, duration: 1, ease: 'back.out(1.6)', immediateRender: false }, c)
+    .fromTo(BI, { scale: .07 }, { scale: 1.15, duration: 1, ease: 'power3.out', immediateRender: false }, c)
     .fromTo(BI, { opacity: 0 }, { opacity: 1, duration: .15, immediateRender: false }, c + .02);
   // the pencil comes in, draws the X (two strokes), lifts away
   const t = c + 1.0;
@@ -440,26 +444,23 @@ seg(tl => {
     .set(xPatch, { opacity: 0 }, t + 1.5); // the X now exists: her own ballot may show it
   // party, not person: the ballot slides left, the Moinho list unrolls to its right
   const u = c + 2.8;
-  cap(tl, 'Votas num <span class="g">partido</span>, não numa pessoa.<small>Cada partido leva uma lista de nomes, por ordem. Partidos também podem concorrer <b>juntos</b>, numa coligação.' + F('lista') + '</small>', u - .4, 4.6);
+  cap(tl, 'Votas num <span class="g">partido</span>, não numa pessoa.<small>Cada partido leva uma lista de nomes, por ordem. Partidos também podem concorrer <b>juntos</b>, numa coligação.' + F('lista') + '</small>', u - .4, 3.6);
   tl.to(BI, { x: -30, scale: 1.0, rotation: -4, duration: .7, ease: 'power2.inOut' }, u)
     .fromTo(linkP, { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, u + .5)
     .fromTo(clipR, { attr: { height: 0 } }, { attr: { height: LIST.h + 8 }, duration: 1.3, ease: 'power2.inOut', immediateRender: false }, u + .6)
     .fromTo(roll, { y: 0 }, { y: LIST.h, duration: 1.3, ease: 'power2.inOut', immediateRender: false }, u + .6)
-    .fromTo(roll, { opacity: 1 }, { opacity: 0, duration: .25, immediateRender: false }, u + 1.8);
+    .fromTo(roll, { opacity: 0 }, { opacity: 1, duration: .15, immediateRender: false }, u + .6);
   // roll it back, fold the ballot into her hands, back to the room
-  const f = u + 4.2;
+  const f = u + 3.2;
   tl.to(clipR, { attr: { height: 0 }, duration: .5, ease: 'power2.in' }, f).to(linkP, { opacity: 0, duration: .3 }, f)
-    .fromTo(roll, { opacity: 0 }, { opacity: 1, duration: .1, immediateRender: false }, f).to(roll, { y: 0, duration: .5, ease: 'power2.in' }, f).to(roll, { opacity: 0, duration: .15 }, f + .5)
-    .to(BI, { x: 0, rotation: 0, duration: .4, ease: 'power2.inOut' }, f + .2)
-    .to(BI, { scaleY: .04, duration: .3, ease: 'power2.in' }, f + .65).to(BI, { opacity: 0, duration: .05 }, f + .95)
-    .fromTo(myFold, { opacity: 0, x: -1520, y: 452, scale: 2.2 }, { opacity: 1, scale: 2.6, duration: .25, ease: 'back.out(2.4)', immediateRender: false }, f + .9)
-    .to(myFold, { x: BOOTH.x, y: CIT.hands, scale: 1, duration: .6, ease: 'power2.inOut' }, f + 1.15)
-    .to('#dim', { opacity: 0, duration: .6 }, f + .9)
-    .set(myFold, { opacity: 0 }, f + 1.75);
-  pose(tl, cit, 'char-cit-fold', f + 1.75);
-  camTo(tl, ST, f + .8, 1.2);
+    .to(roll, { y: 0, duration: .5, ease: 'power2.in' }, f).to(roll, { opacity: 0, duration: .15 }, f + .5)
+    .to(BI, { x: -10, y: CIT.hands - 452, rotation: -10, scale: .07, duration: .9, ease: 'power2.inOut' }, f + .2)
+    .to(BI, { opacity: 0, duration: .08 }, f + 1.05)
+    .to('#dim', { opacity: 0, duration: .6 }, f + .5);
+  pose(tl, cit, 'char-cit-fold', f + 1.1);
+  camTo(tl, ST, f + .4, 1.1);
   // she walks to the urn, lifts her arm and tosses the ballot through the slot
-  const w = f + 2.2;
+  const w = f + 1.7;
   cap(tl, 'Dobras o boletim e pões na <span class="g">urna</span>.', w - .2, 3.4);
   walk(tl, citPos, citIn, BOOTH.x, URN.x - 30, w, 1.2);
   const d = w + 1.6, hx = URN.x - 30 + (61.4 - 32) * .625, hy = CIT.feet - 70 + 66.6 * .625; // the raised hand
@@ -504,25 +505,25 @@ seg(tl => {
   const others = BUB.filter(b => b !== LISBOA).sort((p, q) => p.y - q.y);
   pop(tl, others.map(b => b.inner), a + .3, { d: .45, stagger: { amount: 1.8 } });
   tl.fromTo(abroadBox, { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, a + 1.5);
-  cap(tl, 'Portugal está dividido em <span class="g">22 círculos</span>.<small>Cada um elege os seus deputados.' + F('mapa') + '</small>', a, 4.2);
+  cap(tl, 'Portugal está dividido em <span class="g">22 círculos</span>.<small>Cada um elege os seus deputados.' + F('mapa') + '</small>', a, 3.4);
   // Lisboa, Porto: big. Portalegre: tiny. (ink highlights)
-  const h = a + 4.4, hi = [LISBOA, bub('Porto')], pt = bub('Portalegre');
-  cap(tl, 'Lisboa elege <span class="g">48</span>. Portalegre, só <span class="g">2</span>.<small>Mais eleitores, mais lugares.' + F('mapa') + '</small>', h, 4.0);
+  const h = a + 3.6, hi = [LISBOA, bub('Porto')], pt = bub('Portalegre');
+  cap(tl, 'Lisboa elege <span class="g">48</span>. Portalegre, só <span class="g">2</span>.<small>Mais eleitores, mais lugares.' + F('mapa') + '</small>', h, 3.4);
   hi.forEach((b, k) => tl.to(b.disc, { attr: { fill: INK }, duration: .3 }, h + .4 + k * .3).to(b.num, { attr: { fill: '#fff' }, duration: .3 }, h + .4 + k * .3)
     .fromTo(b.inner, { scale: 1 }, { scale: 1.18, duration: .4, ease: 'back.out(2.4)', immediateRender: false }, h + .4 + k * .3));
   tl.to(pt.disc, { attr: { fill: INK }, duration: .3 }, h + 1.5).to(pt.num, { attr: { fill: '#fff' }, duration: .3 }, h + 1.5)
     .fromTo(ptRing, { attr: { r: pt.r }, opacity: 0 }, { attr: { r: pt.r + 7 }, opacity: 1, duration: .45, ease: 'back.out(2.4)', immediateRender: false }, h + 1.5)
-    .to(ptRing, { opacity: 0, duration: .3 }, h + 4.2);
-  const o = h + 4.2;
+    .to(ptRing, { opacity: 0, duration: .3 }, h + 3.6);
+  const o = h + 3.6;
   [...hi, pt].forEach(b => tl.to(b.disc, { attr: { fill: '#fff' }, duration: .3 }, o).to(b.num, { attr: { fill: INK }, duration: .3 }, o).to(b.inner, { scale: 1, duration: .3 }, o));
   // abroad: two planes leave Lisboa for the two abroad círculos, which pop as they land
-  cap(tl, 'Quem vive fora também vota.<small>Dois círculos: Europa e Fora da Europa.</small>', o + .2, 3.9);
+  cap(tl, 'Quem vive fora também vota.<small>Dois círculos: Europa e Fora da Europa.</small>', o + .2, 3.4);
   PLANES.forEach((p, k) => { const at = o + .8 + k * .7, b = p.b;
     tl.set(p.g, { opacity: 1 }, at);
     arc(tl, p.g, LISBOA.x - 20, LISBOA.y - 6, b.x + 14, b.y - 2, Math.min(LISBOA.y, b.y) - 34, at, 1);
     tl.set(p.g, { opacity: 0 }, at + 1)
       .fromTo(b.inner, { scale: 1 }, { scale: 1.4, duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, at + 1); });
-  tl.to({}, { duration: .3 }, o + 4.1);
+  tl.to({}, { duration: .3 }, o + 3.6);
 });
 
 /* ================================================================ 3 · votes become seats */
@@ -534,18 +535,18 @@ seg(tl => {
   camTo(tl, JARV, .3, 1.6);
   tl.set('#s3', { opacity: 1 }, .3);
   // the jars pop during the pan (no empty frame), then her ballot drops into Moinho's jar
-  pop(tl, ['#slots > *', '#jarSet > g'], .5, { origin: '50% 100%', ease: 'back.out(1.8)', stagger: { amount: .9 } });
+  tl.fromTo(['#slots', ...JAR.map(j => j.g)], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .55, ease: 'power2.out', stagger: .1, immediateRender: false }, .5);
   const MJ = JAR[1];
   tl.set(jarBal, { opacity: 1 }, 1.5);
   arc(tl, jarBal, J0 - 230, 390, MJ.x, MJ.top + 6, 338, 1.5, .8);
   tl.fromTo(jarBal, { rotation: -20 }, { rotation: 160, duration: .8, ease: 'none', immediateRender: false }, 1.5)
     .fromTo(jarBal, { opacity: 1 }, { opacity: 0, duration: .12, immediateRender: false }, 2.3)
     .fromTo(MJ.g, { scaleY: 1, scaleX: 1 }, { scaleY: .95, scaleX: 1.03, transformOrigin: '50% 100%', duration: .12, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, 2.3);
-  cap(tl, 'Num círculo com <span class="g">5 lugares</span>…<small>…os votos de cada partido enchem o seu frasco.</small>', a, 4.0);
+  cap(tl, 'Num círculo com <span class="g">5 lugares</span>…<small>…os votos de cada partido enchem o seu frasco.</small>', a, 3.4);
   JAR.forEach((j, k) => tl.fromTo(j, { L: 0 }, { L: j.v / 10000, duration: 1.4, ease: 'power2.inOut', immediateRender: false }, a + .9 + k * .35));
   // blank and spoiled: two papers drop in from the sides, can't go in any jar, and land in the tray
-  const b = a + 4.2;
-  cap(tl, 'Votos <span class="g">brancos e nulos</span> não elegem ninguém.<small>Branco: sem cruz. Nulo: mal preenchido (duas cruzes, desenhos). Ficam fora dos frascos.' + F('brancos') + '</small>', b, 4.2);
+  const b = a + 3.6;
+  cap(tl, 'Votos <span class="g">brancos e nulos</span> não elegem ninguém.<small>Branco: sem cruz. Nulo: mal preenchido (duas cruzes, desenhos). Ficam fora dos frascos.' + F('brancos') + '</small>', b, 3.6);
   tl.fromTo([TR, TF], { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, b + .3);
   tl.fromTo([TR, TF], { scale: 0, svgOrigin: `${TRAY.x} ${TRAY.y + 17}` }, { scale: 1, duration: .5, ease: 'back.out(1.8)', immediateRender: false }, b + .3); // one origin for back and front
   NULLS.forEach((n, k) => { const at = b + .9 + k * .7;
@@ -554,18 +555,16 @@ seg(tl => {
     tl.fromTo(n.inner, { rotation: k ? 30 : -30 }, { rotation: k ? -6 : 8, duration: .9, ease: 'power2.inOut', immediateRender: false }, at + .4);
     land(tl, n.inner, at + 1.3); });
   // turnout: fewer votes lower every jar, and the circle still has its 5 seats (they bounce: still here)
-  const n = b + 4.4;
-  cap(tl, 'Quem não vota também não muda nada: <span class="g">são sempre 230</span> lugares.<small>' + F('sempre').trim() + '</small>', n, 3.2);
-  JAR.forEach((j, k) => tl.fromTo(j, { L: j.v / 10000 }, { L: j.v / 10000 * .7, duration: .7, ease: 'power2.inOut', immediateRender: false }, n + .4 + k * .08)
-    .fromTo(j, { L: j.v / 10000 * .7 }, { L: j.v / 10000, duration: .7, ease: 'power2.inOut', immediateRender: false }, n + 2.4 + k * .08));
-  tl.fromTo(SLOT.map(s => s.g), { y: 0 }, { y: -9, duration: .22, ease: 'power2.out', stagger: { amount: .5, yoyo: true, repeat: 1 }, immediateRender: false }, n + 1.1)
-    .fromTo(slotLab, { scale: 1 }, { scale: 1.12, transformOrigin: '50% 50%', duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, n + 1.7);
+  const n = b + 3.8;
+  cap(tl, 'Quem não vota também não muda nada: <span class="g">são sempre 230</span> lugares.<small>' + F('sempre').trim() + '</small>', n, 2.8);
+  tl.fromTo(SLOT.map(s => s.g), { y: 0 }, { y: -9, duration: .22, ease: 'power2.out', stagger: { amount: .5, yoyo: true, repeat: 1 }, immediateRender: false }, n + .5)
+    .fromTo(slotLab, { scale: 1 }, { scale: 1.12, transformOrigin: '50% 50%', duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, n + 1.1);
   // d'Hondt
-  const s0 = n + 3.4;
+  const s0 = n + 2.6;
   tl.fromTo(waterG, { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, s0 + .3).fromTo(WL, { y: levelY(JAR[0], 1) }, { y: levelY(JAR[0], 1), duration: .01, immediateRender: false }, s0 + .3);
-  cap(tl, 'Cada lugar vai para o frasco <span class="g">mais cheio</span>.<small>Quem ganha um lugar passa a contar metade. Depois um terço, um quarto…</small>', s0, 6.2);
+  cap(tl, 'Cada lugar vai para o frasco <span class="g">mais cheio</span>.<small>Quem ganha um lugar passa a contar metade. Depois um terço, um quarto…</small>', s0, 5.4);
   const k = JAR.map(() => 1), lv = JAR.map(j => j.v / 10000); let prevBest = 1;
-  HONDT.forEach((ji, s) => { const at = s0 + 1.0 + s * 1.1, j = JAR[ji], J = JUMP[s]; k[ji]++;
+  HONDT.forEach((ji, s) => { const at = s0 + .8 + s * .9, j = JAR[ji], J = JUMP[s]; k[ji]++;
     const before = lv[ji]; lv[ji] = j.v / k[ji] / 10000; const best = Math.max(...lv);
     // anticipation: the winning jar crouches; then the dot jumps out on an arc and lands in the free seat (peak stays under the caption)
     tl.fromTo(j.g, { scaleY: 1, scaleX: 1 }, { scaleY: .94, scaleX: 1.04, transformOrigin: '50% 100%', duration: .15, ease: 'power2.in', yoyo: true, repeat: 1, immediateRender: false }, at)
@@ -580,7 +579,7 @@ seg(tl => {
       .fromTo(j.tag, { scale: .4 }, { scale: 1, duration: .4, ease: 'back.out(2.4)', transformOrigin: '50% 50%', immediateRender: false }, at + .55);
     prevBest = best; });
   // the guess: a Sobreiro person pops up on its jar's lid and looks hopefully at the seats; the jar wobbles
-  const g = s0 + 6.6, sobG = SOB.pos.parentNode;
+  const g = s0 + 5.8, sobG = SOB.pos.parentNode;
   tl.to(waterG, { opacity: 0, duration: .3 }, g);
   cap(tl, '<span class="g">Adivinha:</span> com 15%, quantos lugares tem o Sobreiro?', g, 1.8);
   show(tl, sobG, g + .1, .1); pop(tl, SOB.inner, g + .1, { origin: '50% 100%', ease: 'back.out(1.8)' });
@@ -648,27 +647,28 @@ seg(tl => {
   tl.fromTo(doorL, { scaleX: 1 }, { scaleX: .15, transformOrigin: '0% 50%', duration: .8, ease: 'power2.inOut', immediateRender: false }, 1.6)
     .fromTo(doorR, { scaleX: 1 }, { scaleX: .15, transformOrigin: '100% 50%', duration: .8, ease: 'power2.inOut', immediateRender: false }, 1.6)
     .fromTo(glow, { opacity: 0 }, { opacity: 1, duration: .6, immediateRender: false }, 1.7);
-  cap(tl, 'Os eleitos de todo o país…<small>…vão para a Assembleia da República.</small>', a, 4.2);
+  cap(tl, 'Os eleitos de todo o país…<small>…vão para a Assembleia da República.</small>', a, 3.6);
   // push into the door's light (the room's own colour) to scale 10: the outside dissolves into that colour, then cut to the room
-  camTo(tl, focus(DOORC.x, DOOR.y0 + 18 * AR.k, 10, 420), 4.9, 1.5, 'power2.in');
-  tl.fromTo('#ext', { opacity: 1 }, { opacity: 0, duration: .5, ease: 'power2.in', immediateRender: false }, 5.8);
-  tl.set(cam, { ...focus(200, 470, 1.9, 400) }, 6.45).fromTo('#chamber', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, 6.45);
-  camTo(tl, ROOM, 6.45, 2.2);
-  tl.fromTo('#mesa', { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, 8.6);
+  camTo(tl, focus(DOORC.x, DOOR.y0 + 18 * AR.k, 10, 420), 4.5, 1.5, 'power2.in');
+  tl.fromTo(glow, { attr: { fill: '#C9BCA3' } }, { attr: { fill: '#F6F0E4' }, duration: .45, ease: 'none', immediateRender: false }, 5.5);
+  tl.fromTo('#ext', { opacity: 1 }, { opacity: 0, duration: .4, ease: 'power2.in', immediateRender: false }, 5.7);
+  tl.set(cam, { ...focus(200, 470, 1.9, 400) }, 6.05).fromTo('#chamber', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, 6.05);
+  camTo(tl, ROOM, 6.05, 2.0);
+  tl.fromTo('#mesa', { opacity: 0 }, { opacity: 1, duration: .4, immediateRender: false }, 7.9);
   // the 230 take their seats from the front rows while the camera pulls back, a counter in the well keeps score
   const C = { n: 0 }; onTick(() => { $('#count').textContent = Math.round(C.n); });
   const front = [...SEAT].sort((p, q) => p.row - q.row || q.a - p.a);
-  const r = 6.6;
-  tl.fromTo(front.map(s => s.f), { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.4)', stagger: { amount: 2.4 }, immediateRender: false }, r)
-    .fromTo('#countG', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, r).fromTo(C, { n: 0 }, { n: 230, duration: 2.6, ease: 'none', immediateRender: false }, r)
-    .fromTo('#count', { scale: 1 }, { scale: 1.25, transformOrigin: '50% 50%', duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, r + 2.6)
-    .to('.plabel', { opacity: 1, duration: .4, stagger: .12 }, r + 2.4)
-    .to('#par', { y: -6, duration: .15, yoyo: true, repeat: 3 }, r + 2.8);
-  cap(tl, '<span class="g">230</span> deputados.<small>Cada cor, um partido.' + F('maioria') + '</small>', r, 4.4);
-  tl.to('#countG', { opacity: 0, duration: .3 }, r + 4.6);
+  const r = 6.2;
+  tl.fromTo(front.map(s => s.f), { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.4)', stagger: { amount: 1.8 }, immediateRender: false }, r)
+    .fromTo('#countG', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, r).fromTo(C, { n: 0 }, { n: 230, duration: 1.8, ease: 'none', immediateRender: false }, r)
+    .fromTo('#count', { scale: 1 }, { scale: 1.25, transformOrigin: '50% 50%', duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, r + 1.8)
+    .to('.plabel', { opacity: 1, duration: .4, stagger: .12 }, r + 1.8)
+    .to('#par', { y: -6, duration: .15, yoyo: true, repeat: 3 }, r + 2.2);
+  cap(tl, '<span class="g">230</span> deputados.<small>Cada cor, um partido.' + F('maioria') + '</small>', r, 3.6);
+  tl.to('#countG', { opacity: 0, duration: .3 }, r + 3.8);
   // 116: everything dims hard, then the first 116 seats (every party: no one is favoured) light as one block, a ripple from the
   // front row back (each row opens from its middle out). The counter counts the lit dots, under DEPUTADOS; MAIORIA only at 116.
-  const mj = r + 5.0, fs = front.map(s => s.f), maj = front.slice(0, 116), DIM = .1, ROWT = .42;
+  const mj = r + 4.0, fs = front.map(s => s.f), maj = front.slice(0, 116), DIM = .1, ROWT = .42;
   const lightAt = s => s.row * ROWT + Math.abs(s.a - Math.PI / 2) / (Math.PI / 2) * .3; // seconds after the sweep starts
   const sw = mj + 1.0, full = sw + Math.max(...maj.map(lightAt)) + .12; // .12: the last dot is past half-lit (the counter's threshold)
   onTick(() => { const g = $('#majG'); if (+gsap.getProperty(g, 'opacity') > 0) $('#majN').textContent = maj.filter(s => +gsap.getProperty(s.f, 'opacity') > .55).length; });
@@ -683,10 +683,10 @@ seg(tl => {
     .fromTo('#majM', { scale: .4, transformOrigin: '50% 50%' }, { scale: 1, duration: .4, ease: 'back.out(2.4)', immediateRender: false }, full)
     .fromTo('#majN', { scale: 1 }, { scale: 1.25, transformOrigin: '50% 50%', duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, full)
     .to('#majG', { opacity: 0, duration: .3 }, mj + 5.2)
-    .fromTo(fs.slice(116), { opacity: DIM }, { opacity: 1, duration: .4, immediateRender: false }, mj + 5.2)
     .fromTo('.plabel', { opacity: .3 }, { opacity: 1, duration: .4, immediateRender: false }, mj + 5.2);
   // one tween pair per dot (a top-level yoyo on a staggered tween would yoyo the whole group, not each dot)
-  maj.forEach(s => { const at = sw + lightAt(s);
+  // the ripple does not stop at 116: the other 114 light right behind it (a sweep that halted left the back rows ghosted and read as a stall)
+  front.forEach(s => { const at = sw + lightAt(s);
     tl.fromTo(s.f, { opacity: DIM }, { opacity: 1, duration: .2, ease: 'none', immediateRender: false }, at)
       .fromTo(s.f, { scale: 1 }, { scale: 1.3, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, at); });
   tl.to({}, { duration: .3 }, mj + 5.6);

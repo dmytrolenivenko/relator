@@ -1,0 +1,1071 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Como nasce uma lei</title>
+<script src="gsap.min.js"></script>
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine.css">
+<!-- Parte 3 · Uma lei (round 3). How a vote works (party blocks, 116 is not needed) → your Moinho seat (the thread from part 1) →
+     your idea (tap) → who can propose (70 em 73, 1 em cada 4) → the Mesa → generalidade: count support first (forecast), ask for
+     help (tap: yes with a change / não / abstemo-nos, a live "Faltam N") → the real vote → especialidade (article by article, the
+     agreed changes) → votação final global → Belém (20 days, TC in 8, veto + 116) → Diário da República: "Agora é lei!" → coda:
+     decretos-lei (Conselho, 40 days, final veto, the Assembleia can call one in) → the journey in one picture + a personal end card.
+     Segments after a tap are appended when it happens. The hero is the bill: a paper character driven by the proxy `pp` (applied
+     every frame), so every pose rewinds with the scroll.
+     World layout: the chamber (x 0–400, committee room above it, the proposers row and the pass-rate board below it), the road,
+     Belém (x 470–770; its interior is a 1/6-scale room behind the door; the Conselho de Ministros below it at y 700–1000), the road,
+     the Imprensa Nacional (x 950–1150). The closing board is drawn in stage units over the world. -->
+<style>
+.ideas{display:grid;gap:6px;margin-top:10px}
+.ideas button{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:6px 12px;font-size:15px;font-weight:700;text-align:left}
+.ideas button svg{width:38px;height:38px;flex:none}
+.ideas button:active{transform:scale(.97);border-color:var(--green)}
+.score{display:flex;justify-content:center;align-items:center;gap:16px;margin:6px 0 8px;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.score .f{color:var(--f)} .score .c{color:var(--c)} .score .a{color:#8A948E}
+.score small{display:block;font-size:10px;font-weight:700;color:var(--muted);text-align:center;letter-spacing:.4px}
+.need{background:var(--ink);color:#fff;border-radius:99px;padding:5px 12px;font-size:15px;white-space:nowrap}
+.need.ok{background:var(--green)}
+.ps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ps button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:5px 2px 5px;font-size:12px;font-weight:700;line-height:1.15}
+.ps button svg{display:block;width:34px;height:34px;margin:0 auto 2px;border-radius:50%;background:#F2F4F2}
+.ps button.yes{border-color:var(--f);background:#EEF5F0}.ps button.no{opacity:.5}.ps button.abs{border-color:#B9C1BB;background:#F3F4F3}
+.ps button .st{display:block;font-size:10px;font-weight:800;letter-spacing:.3px;margin-top:1px}
+.bubble{margin-top:8px;background:#F5F7F5;border-radius:14px;padding:10px;min-height:62px;font-size:14px;line-height:1.35;text-align:center}
+.bubble .who{width:26px;height:26px;vertical-align:-8px;margin-right:4px;border-radius:50%;background:#fff}
+.bubble del{color:var(--muted);text-decoration-thickness:2px}.bubble ins{color:var(--green);text-decoration:none;font-weight:800}
+.bubble .row{display:flex;gap:8px;margin-top:8px}.bubble .row button{flex:1}
+.go{display:block;width:100%;margin-top:8px}.go[hidden]{display:none}
+/* a highlight that is neither sim nor não: ink with the green underline (green text means "sim", red means "não") */
+.cap .k{text-shadow:none;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:4px}
+.end .mine{font-size:15px;line-height:1.4;margin-bottom:8px}.end .mine q{font-weight:800;quotes:"«" "»"}
+.end .mine b{font-size:19px}.end .n{font-size:13px;color:var(--muted)}.end .n b{font-size:15px;color:var(--ink)}
+</style>
+</head>
+<body style="--bgc:#EDF5EE">
+
+<div class="stage" aria-hidden="true">
+<svg id="svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet">
+  <defs id="defs">
+    <clipPath id="p3commClip"><circle id="p3commC" cx="200" cy="330" r="0"/></clipPath>
+    <clipPath id="p3boardClip"><circle id="p3boardC" cx="170" cy="420" r="0"/></clipPath>
+    <clipPath id="p3newsClip"><rect id="p3newsR" x="-100" y="-4" width="200" height="0"/></clipPath>
+  </defs>
+  <g id="world">
+    <g id="chamber" opacity="0"></g>
+    <g id="p3over"></g>
+    <g id="p3room" clip-path="url(#p3commClip)"></g>
+    <g id="p3ext" opacity="0"></g>
+    <g id="p3pressG"></g>
+    <g id="p3gov" opacity="0"></g>
+    <g id="p3dec" opacity="0"></g>
+    <g id="p3line" opacity="0"></g>
+    <g id="p3inside" opacity="0" transform="translate(620 529) scale(.1666667) translate(-200 -400)"></g>
+    <g id="p3bulbPos"><g id="p3bulb" opacity="0">
+      <use id="p3rays" href="#prop-bulb-rays" x="-14.3" y="-14.3" width="28.6" height="28.6"/>
+      <use href="#prop-bulb" x="-11" y="-11" width="22" height="25.3"/></g></g>
+    <g id="p3news" opacity="0" transform="translate(1020 368)"><g id="p3newsMove">
+      <g clip-path="url(#p3newsClip)">
+        <rect x="-88" y="2" width="180" height="224" rx="3" fill="#1C2621" opacity=".08"/>
+        <rect x="-90" y="0" width="180" height="224" rx="3" fill="#FFFDF8"/>
+        <path d="M-90 218h180v3a3 3 0 0 1 -3 3H-87a3 3 0 0 1 -3 -3z" fill="#1C2621" opacity=".06"/>
+        <circle cx="-77" cy="21" r="5.6" fill="#046A38"/><circle cx="-77" cy="21" r="3.4" fill="#FFFDF8"/><circle cx="-77" cy="21" r="2.2" fill="#DA291C"/>
+        <text x="8" y="25" text-anchor="middle" font-size="11.6" font-weight="800" letter-spacing=".8" fill="#1C2621">DIÁRIO DA REPÚBLICA</text>
+        <path d="M-78 34H78" stroke="#1C2621" stroke-width="1.4"/><path d="M-78 37.5H78" stroke="#1C2621" stroke-width=".5"/>
+        <text y="60" text-anchor="middle" font-size="17" font-weight="800" fill="#1C2621">Lei n.º 1/2026</text>
+        <g id="newsText" font-family="Georgia,serif" font-size="11.5" text-anchor="middle" fill="#1C2621"></g>
+        <g fill="#DDE2DE"><rect x="-72" y="168" width="144" height="5" rx="2.5"/><rect x="-72" y="180" width="120" height="5" rx="2.5"/><rect x="-72" y="192" width="136" height="5" rx="2.5"/></g>
+        <path d="M30 210c3 -5 5 2 8 -1s4 -5 6 0s4 2 6 -2s3 -2 5 1" fill="none" stroke="#0A3D8F" stroke-width="1.3" stroke-linecap="round"/>
+      </g>
+      <use id="p3roll" href="#prop-roll" x="-98" y="-7" width="196" height="14"/>
+    </g></g>
+
+    <!-- THE HERO: your bill. Local units: sheet 64×80 centred on 0,0; feet on y 54. Pontos limbs: no sticks, just a hand dot and a
+         foot dot each (paper + ink 22%), behind the sheet. Hands swing about the shoulders (±27,2), feet about the hips (±10,36).
+         Drawn after the Diário, so on "Agora é lei!" it stands ON the newspaper, not behind it. -->
+    <g id="paperPos">
+      <ellipse id="pshadow" cx="0" cy="54" rx="22" ry="3.2" fill="#1C2621" opacity=".14"/>
+      <g id="pbody">
+        <g id="legL"><ellipse cx="-11" cy="49.4" rx="7.4" ry="4.8" fill="#FFFDF8"/><ellipse cx="-11" cy="49.4" rx="7.4" ry="4.8" fill="#1C2621" opacity=".22"/></g>
+        <g id="legR"><ellipse cx="11" cy="49.4" rx="7.4" ry="4.8" fill="#FFFDF8"/><ellipse cx="11" cy="49.4" rx="7.4" ry="4.8" fill="#1C2621" opacity=".22"/></g>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -.9;0 0" dur="3.1s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
+          <g id="armL"><circle cx="-37" cy="17" r="7" fill="#FFFDF8"/><circle cx="-37" cy="17" r="7" fill="#1C2621" opacity=".22"/></g>
+          <g id="armR"><circle cx="37" cy="17" r="7" fill="#FFFDF8"/><circle cx="37" cy="17" r="7" fill="#1C2621" opacity=".22"/></g>
+          <path d="M-27 -40H19L32 -27V35A5 5 0 0 1 27 40H-27A5 5 0 0 1 -32 35V-35A5 5 0 0 1 -27 -40Z" fill="#1C2621" opacity=".08" transform="translate(1.8 2)"/>
+          <path d="M-27 -40H19L32 -27V35A5 5 0 0 1 27 40H-27A5 5 0 0 1 -32 35V-35A5 5 0 0 1 -27 -40Z" fill="#FFFDF8"/>
+          <path d="M25.5 -33.5L32 -27V35A5 5 0 0 1 27 40H25.5Z" fill="#1C2621" opacity=".05"/>
+          <path d="M-32 34H32V35A5 5 0 0 1 27 40H-27A5 5 0 0 1 -32 35Z" fill="#1C2621" opacity=".07"/>
+          <path d="M19 -40L32 -27H22A3 3 0 0 1 19 -30Z" fill="#E4E2D8"/>
+          <g id="plines" fill="#D3D8D4"><rect x="-23" y="-3" width="44" height="3.4" rx="1.7"/><rect x="-23" y="5" width="38" height="3.4" rx="1.7"/><rect x="-23" y="13" width="46" height="3.4" rx="1.7"/><rect x="-23" y="21" width="30" height="3.4" rx="1.7"/></g>
+          <g id="ptextWrap">
+            <g id="ptext" font-family="Georgia,serif" text-anchor="middle" fill="#1C2621"></g>
+            <g id="pnew" font-family="Georgia,serif" text-anchor="middle" fill="#1C2621" opacity="0"></g>
+          </g>
+          <g id="pface">
+            <path d="M-15 -16.5h0M15 -16.5h0" stroke="#F08F7F" stroke-width="7" stroke-linecap="round" opacity=".42"/>
+            <g id="peyes"><path d="M-8 -28V-23.5M8 -28V-23.5" stroke="#1C2621" stroke-width="4.6" stroke-linecap="round">
+              <animate attributeName="d" values="M-8 -28V-23.5M8 -28V-23.5;M-8 -28V-23.5M8 -28V-23.5;M-10.2 -25.8H-5.8M5.8 -25.8H10.2;M-8 -28V-23.5M8 -28V-23.5" keyTimes="0;.94;.97;1" dur="3.7s" repeatCount="indefinite"/>
+              <animate attributeName="stroke-width" values="4.6;4.6;2;4.6" keyTimes="0;.94;.97;1" dur="3.7s" repeatCount="indefinite"/></path>
+              <circle cx="-9" cy="-27" r="1" fill="#fff"/><circle cx="7" cy="-27" r="1" fill="#fff"/></g>
+            <path id="browL" d="M-12 -33.5Q-8 -35.5 -4 -33.5" stroke="#1C2621" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path id="browR" d="M4 -33.5Q8 -35.5 12 -33.5" stroke="#1C2621" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path id="mouth" d="M-6.5 -16.5Q0 -11 6.5 -16.5Q0 -11 -6.5 -16.5Z" fill="#1C2621" stroke="#1C2621" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            <path id="ptear" d="M-11 -21q-2.6 3.8 0 5.6q2.6 -1.8 0 -5.6z" fill="#7FB6E0" opacity="0"/>
+          </g>
+          <path id="sign" d="M1 34.5c2.4 -4 4.4 2 6.4 -.6s3 -4 4.6 0s3.4 2 5 -1.6s2.4 -2 3.6 .6" fill="none" stroke="#0A3D8F" stroke-width="1.4" stroke-linecap="round"/>
+          <g id="pstamp" opacity="0"><g transform="translate(0 9) rotate(-12)">
+            <rect x="-30" y="-9" width="60" height="18" rx="3" fill="rgba(255,255,255,.9)" stroke="#046A38" stroke-width="2.4"/>
+            <text y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#046A38" letter-spacing="1">ADMITIDO</text></g></g>
+        </g>
+      </g>
+    </g>
+
+    <g id="p3pens"></g>
+    <g id="p3insideTop" opacity="0" transform="translate(620 529) scale(.1666667) translate(-200 -400)"><use href="#p3-prPen" x="50" y="312" width="300" height="288"/></g>
+    <g id="p3stamper" opacity="1"><g id="p3stIn" opacity="0"><use href="#p3-stamper" x="-16" y="-46" width="32" height="46"/></g></g>
+    <g id="confetti"></g>
+  </g>
+  <g id="p3board" clip-path="url(#p3boardClip)"></g>
+</svg>
+</div>
+
+<a class="home" href="index.html" aria-label="Voltar ao índice">←</a>
+<div class="strip"><div class="lab" id="stripLab">&nbsp;</div><div class="dots" id="stripDots"></div></div>
+<div class="caps" id="caps"></div>
+<div class="pcard" id="pcard"><div class="e" id="pcE"></div><div class="k" id="pcK"></div><div class="n" id="pcN"></div></div>
+<div class="intro" id="intro">
+  <div class="k">Parte 3 de 3</div>
+  <h1>Como nasce uma <span>lei</span>?</h1>
+  <p>Tens uma ideia. Vamos levá-la até ao fim.</p>
+</div>
+<div class="hint" id="hint">Desliza<b>↓</b></div>
+
+<div class="gate" id="gIdea"><h3>Que ideia tens?</h3><div class="ideas" id="ideas"></div></div>
+<div class="gate" id="gHelp">
+  <h3>Pede ajuda!</h3><p>Precisas de mais sins do que nãos.</p>
+  <div class="score"><div><span class="f" id="sF">24</span><small>SIM</small></div><div><span class="c" id="sC">206</span><small>NÃO</small></div><div><span class="a" id="sA">0</span><small>ABSTÊM-SE</small></div><div class="need" id="sN">Faltam 183</div></div>
+  <div class="ps" id="ps"></div>
+  <div class="bubble" id="bubble">Toca num partido.</div>
+  <button class="btn g go" id="goVote" hidden>Ir a votos</button>
+</div>
+<div class="end" id="end">
+  <p class="mine" id="mine"></p>
+  <p class="n">Neste Parlamento entraram <b>917</b> projetos e propostas de lei. <b style="color:var(--green)">129</b> já são lei. <button class="fonte" data-f="final">fonte</button></p>
+  <div class="row"><a class="btn" href="index.html">Início</a><button class="btn g" id="again">Tenta com menos mudanças</button></div>
+</div>
+<div class="tip" id="tip"></div>
+<p class="foot">Versão simplificada. Partidos, pessoas e ideias inventados. Regras e números reais.</p>
+<div id="spacers"></div>
+
+<script src="art.js"></script>
+<script src="engine.js"></script>
+<script>
+/* ================================================================ local symbols (p3-*), Pontos: fills only, soft corners, ink shades */
+const INK = '#1C2621', PAPER = '#FFFDF8', NAVY = '#46423E', LIMB = `fill="${INK}" opacity=".22"`; // NAVY: the President's graphite (art.js PRC)
+$('#defs').insertAdjacentHTML('beforeend', `
+  <symbol id="p3-mini" viewBox="-11 -13 22 28" overflow="visible">
+    <ellipse cy="13.8" rx="7" ry="1.4" fill="${INK}" opacity=".13"/>
+    ${[-1, 1].map(d => `<ellipse cx="${d * 3.8}" cy="11.6" rx="2.7" ry="1.8" fill="${PAPER}"/><ellipse cx="${d * 3.8}" cy="11.6" rx="2.7" ry="1.8" ${LIMB}/><circle cx="${d * 9.4}" cy="2.8" r="2.5" fill="${PAPER}"/><circle cx="${d * 9.4}" cy="2.8" r="2.5" ${LIMB}/>`).join('')}
+    <path d="M-6.4 -11H4L8 -7V7.6A1.6 1.6 0 0 1 6.4 9.2H-6.4A1.6 1.6 0 0 1 -8 7.6V-9.4A1.6 1.6 0 0 1 -6.4 -11Z" fill="${PAPER}"/>
+    <path d="M-8 7.4H8v.2A1.6 1.6 0 0 1 6.4 9.2H-6.4A1.6 1.6 0 0 1 -8 7.6Z" fill="${INK}" opacity=".08"/><path d="M4 -11L8 -7H5A1 1 0 0 1 4 -8Z" fill="#E4E2D8"/>
+    <path d="M-2.6 -6v1.6M2.6 -6v1.6" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/><path d="M-2 -1.6Q0 .6 2 -1.6" stroke="${INK}" stroke-width="1" fill="none" stroke-linecap="round"/>
+    <path d="M-4.6 -1.6h0M4.6 -1.6h0" stroke="#F08F7F" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M-5 2.6h10M-5 5.2h7" stroke="#D3D8D4" stroke-width="1.3" stroke-linecap="round"/></symbol>
+  <symbol id="p3-stamper" viewBox="-16 -46 32 46" overflow="visible">
+    <circle cy="-38" r="6.6" fill="#B98553"/><circle cx="-2" cy="-40" r="2.2" fill="#fff" opacity=".35"/><rect x="-3.4" y="-33" width="6.8" height="19" rx="2" fill="#8A5A3B"/>
+    <rect x="-13" y="-15" width="26" height="10" rx="3" fill="#5B6770"/><path d="M4 -15h6a3 3 0 0 1 3 3v4a3 3 0 0 1 -3 3H4Z" fill="${INK}" opacity=".15"/><rect x="-14" y="-6" width="28" height="6" rx="1.6" fill="#046A38"/></symbol>
+  <!-- the President's pen hand, the exact geometry and timing of the one inside char-pr-desk (art.js): drawn again only while the
+       bill lies on the desk, so the hand and pen read on top of the paper instead of disappearing under it -->
+  <symbol id="p3-prPen" viewBox="0 0 100 96" overflow="visible"><g><animateTransform attributeName="transform" type="translate" values="0 0;5 -.4;1.5 .2;6 -.3;0 0" dur="1.4s" repeatCount="indefinite"/>
+    <path d="M58 61.6L62.4 50" stroke="${INK}" stroke-width="2" stroke-linecap="round"/><circle cx="60.4" cy="58" r="6" fill="${NAVY}"/><circle cx="60.4" cy="58" r="6" fill="${INK}" opacity=".18"/></g></symbol>
+  <!-- a decreto-lei: a blue-grey sheet with a seal (the Government's paper, distinct from the cream bill) · viewBox 0 0 40 50 -->
+  <symbol id="p3-decree" viewBox="0 0 40 50" overflow="visible"><rect x="2.4" y="2.4" width="34" height="46" rx="3" fill="${INK}" opacity=".12"/>
+    <path d="M4 1h24l9 9v35a3 3 0 0 1 -3 3H4a3 3 0 0 1 -3 -3V4a3 3 0 0 1 3 -3z" fill="#EEF3F7"/><path d="M28 1l9 9h-6a3 3 0 0 1 -3 -3z" fill="#C9D4DC"/>
+    <rect x="6" y="7" width="17" height="4" rx="2" fill="#5B6770"/><path d="M6 17h25M6 22.5h21M6 28h24M6 33.5h14" stroke="#C3CFD7" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M27.5 41l-2.6 7.6l3.6 -1.6l2 3.2l1.4 -8M31.5 41l2.6 7.6l-3.6 -1.6" fill="#046A38"/><circle cx="29.5" cy="39.5" r="5.4" fill="#FFD500"/><circle cx="29.5" cy="39.5" r="3" fill="#E1B23E"/></symbol>
+  <!-- the 20 000 signatures: a stack of sheets, blue scribbles on top · viewBox 0 0 40 46 -->
+  <symbol id="p3-stack" viewBox="0 0 40 46" overflow="visible"><ellipse cx="20" cy="44.6" rx="19" ry="2" fill="${INK}" opacity=".12"/>
+    ${[0, 1, 2, 3, 4].map(k => `<rect x="${3 + (k % 2) * 2}" y="${30 - k * 6}" width="32" height="14" rx="2.4" fill="${k % 2 ? '#F4F1E8' : PAPER}" transform="rotate(${k % 2 ? 3 : -2} 20 ${36 - k * 6})"/><rect x="${3 + (k % 2) * 2}" y="${40 - k * 6}" width="32" height="4" rx="2" fill="${INK}" opacity=".06" transform="rotate(${k % 2 ? 3 : -2} 20 ${36 - k * 6})"/>`).join('')}
+    <rect x="4" y="0" width="32" height="20" rx="2.6" fill="${PAPER}"/><path d="M8 7c2 -3 3 2 5 0s2 -3 4 0M8 14c2 -3 3 2 5 0s3 -3 5 1M22 8c2 -3 3 2 5 0s3 -2 4 .6M22 15c1.6 -3 3 2 5 0" fill="none" stroke="#0A3D8F" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="p3-newsMini" viewBox="0 0 34 42" overflow="visible"><rect x="2.4" y="2.4" width="30" height="39" rx="2" fill="${INK}" opacity=".1"/><rect x="1" y="1" width="30" height="39" rx="2" fill="${PAPER}"/>
+    <rect x="5" y="5" width="22" height="3.4" rx="1" fill="${INK}"/><path d="M5 11h22" stroke="${INK}" stroke-width=".8"/><rect x="8" y="14" width="16" height="3" rx="1" fill="#046A38"/>
+    <path d="M5 21h22M5 25h18M5 29h21M5 33h14" stroke="#C9D1CC" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="p3-commMini" viewBox="0 0 100 64" overflow="visible">
+    ${[22, 50, 78].map(x => `<rect x="${x - 12}" y="0" width="24" height="36" rx="8" fill="#3D6B58"/>`).join('')}
+    ${[[22, 'oliveira'], [50, 'moinho'], [78, 'farol']].map(([x, id]) => `<use href="#char-p" x="${x - 12.6}" y="3" width="25.2" height="44" style="color:${PARTIES[id].color}"/>`).join('')}
+    <ellipse cx="50" cy="62" rx="46" ry="2" fill="${INK}" opacity=".12"/><rect x="0" y="34" width="100" height="5" rx="2" fill="#D4A16E"/><path d="M3 39h94v21H3z" fill="#B98553"/><path d="M3 39h94v2H3z" fill="${INK}" opacity=".13"/>
+    <path d="M44 30.6l12 -1.4l1 3.6l-12 1.4z" fill="${PAPER}"/></symbol>`);
+
+/* ================================================================ parts, data */
+// the coda (decretos-lei) comes after the Diário: the hero's own story ends first
+setup({ n: 3, name: 'Uma lei', phases: [['Como se vota', '#EDF5EE', 'char-par'], ['A ideia', '#FFF7DD', 'prop-bulb'], ['Generalidade', '#EDF5EE', 'p3-mini'], ['Especialidade', '#F6F0E4', 'p3-commMini'],
+  ['Votação final global', '#EDF5EE', 'char-par-bell'], ['Belém', '#FBEDEB', 'bld-belem'], ['Diário da República', '#F2F2EC', 'p3-newsMini'], ['Decretos-lei', '#F1ECF8', 'p3-decree']] });
+buildChamber();
+const N_SEGS = 11; endWhen = () => segs.length >= N_SEGS;
+const LAW = 'Constituição da República Portuguesa, parlamento.pt · Diário da República';
+const RAR = 'Regimento da Assembleia da República n.º 1/2020 (republicado em 2023), parlamento.pt';
+Object.assign(FACTS, {
+  juntos: ['Regimento da Assembleia da República, art. 94.º n.º 1 a) e n.º 3: em regra vota-se por levantados e sentados, e o resultado regista-se pelos grupos parlamentares. Constituição, art. 155.º n.º 1: cada deputado vota livremente.', RAR + ' · ' + CRP],
+  p116: ['Constituição, art. 116.º n.º 3: as deliberações são tomadas à pluralidade de votos; as abstenções não contam. A maioria absoluta (116) só é exigida nos casos previstos, por exemplo a moção de censura (art. 195.º) e a confirmação de uma lei vetada (art. 136.º n.º 2).', CRP],
+  propor: ['Constituição, art. 167.º: podem propor leis os deputados, os grupos parlamentares, o Governo, as assembleias legislativas dos Açores e da Madeira (em matérias das regiões) e grupos de cidadãos eleitores. Lei n.º 17/2003, art. 6.º, alterada pela Lei Orgânica n.º 1/2016: são precisos 20 000 cidadãos eleitores.', LAW],
+  votacoes: ['Constituição, art. 168.º: um projeto ou proposta de lei tem votação na generalidade, votação na especialidade (que pode ser feita em comissão) e votação final global.', CRP],
+  vfg: ['Projetos e propostas de lei com a fase «Votação final global» na XVII legislatura: 130. Com votação registada: 129, todas de aprovação (no outro, a votação ainda não está registada).', XVII],
+  tc: ['Constituição, art. 278.º n.º 1 e 3: o Presidente da República pode pedir ao Tribunal Constitucional, nos 8 dias depois de receber a lei, que verifique se respeita a Constituição. Art. 279.º n.º 1: se o Tribunal disser que não respeita, o Presidente tem de vetar.', CRP],
+  veto2: ['Constituição, art. 136.º n.º 1 e 2: o Presidente tem 20 dias para promulgar ou vetar; se a Assembleia confirmar a lei por maioria absoluta (116 deputados), tem de a promulgar. N.º 3: em certas matérias (por exemplo, leis orgânicas) são precisos dois terços dos deputados presentes.', CRP],
+  decreto: ['Constituição, art. 198.º: o Governo faz decretos-lei. Art. 136.º n.º 4: o Presidente tem 40 dias para os promulgar ou vetar; se vetar, comunica-o ao Governo, e não há confirmação possível.', CRP],
+  aprecia: ['Constituição, art. 169.º: a pedido de 10 deputados, a Assembleia aprecia um decreto-lei do Governo, para o alterar ou para fazer cessar a sua vigência.', CRP],
+});
+
+// drawn icons for the idea buttons (viewBox 0 0 40 40, same flat language as art.js)
+const ICON = {
+  recreio: (() => { // a football: centre pentagon, five edge patches clipped by the ball, seams between them
+    const pent = (cx, cy, r, a0) => '<path d="M' + [0, 1, 2, 3, 4].map(k => { const a = a0 + k * 2 * Math.PI / 5; return `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`; }).join('L') + 'Z"/>';
+    const at = (r, a) => [20 + r * Math.cos(a), 19 + r * Math.sin(a)], A = k => -Math.PI / 2 + k * 2 * Math.PI / 5;
+    let s = `<clipPath id="p3ballC"><circle cx="20" cy="19" r="14.6"/></clipPath><ellipse cx="20" cy="36.6" rx="11" ry="2" fill="${INK}" opacity=".13"/>` +
+      `<circle cx="20" cy="19" r="15" fill="#D5DBD7"/><circle cx="19.3" cy="18.3" r="14.3" fill="#FFFFFF"/><g clip-path="url(#p3ballC)" fill="#2B3A41">${pent(20, 19, 5.4, A(0))}`;
+    for (let k = 0; k < 5; k++) { const [x, y] = at(16.6, A(k)); s += pent(x, y, 5.6, A(k) + Math.PI); }
+    s += `</g><g stroke="#2B3A41" stroke-width="1.4" stroke-linecap="round">` + [0, 1, 2, 3, 4].map(k => { const [x0, y0] = at(5.4, A(k)), [x1, y1] = at(11, A(k)); return `<path d="M${x0.toFixed(2)} ${y0.toFixed(2)}L${x1.toFixed(2)} ${y1.toFixed(2)}"/>`; }).join('') + `</g>`;
+    return s + `<path d="M30.6 8.4A15 15 0 0 1 20 34A15 15 0 0 0 30.6 8.4Z" fill="${INK}" opacity=".1"/><path d="M9.6 13a11 11 0 0 1 5 -5.4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".9"/>`; })(),
+  arvore: `<ellipse cx="20" cy="36.6" rx="12" ry="2" fill="${INK}" opacity=".13"/><path d="M18 22h4v14.4h-4z" fill="#8A6448"/><circle cx="20" cy="16" r="12.6" fill="#86B592"/>
+    <path d="M29.4 7.6A12.6 12.6 0 0 1 11 25.4A12.6 12.6 0 0 0 29.4 7.6Z" fill="${INK}" opacity=".1"/><circle cx="15.4" cy="11.6" r="5" fill="#A2C9AC"/>
+    <path d="M29 35.6c0-3 1.4-4.6 3.4-5.2M32.4 30.4c1.6-.2 2.6.6 3 1.8c-1.6.6-2.6.2-3-1.8zM29 33c-.8-1.8-2.2-2.4-3.4-2c.4 1.6 1.8 2.2 3.4 2z" stroke="#6E9E7A" stroke-width="1.2" fill="#86B592" stroke-linecap="round"/>`,
+  nata: `<ellipse cx="20" cy="35" rx="15" ry="2.4" fill="${INK}" opacity=".13"/><path d="M5 20Q5.6 33 20 33Q34.4 33 35 20Z" fill="#C4843A"/>
+    <path d="M9 26l1 4.4M14 28.4l.6 4M20 29.2v4M26 28.4l-.6 4M31 26l-1 4.4" stroke="#A86A2C" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="20" cy="20" rx="15" ry="8.6" fill="#E0A458"/><ellipse cx="20" cy="20.4" rx="11.4" ry="6.2" fill="#F6D06A"/>
+    <circle cx="16" cy="18.8" r="2.3" fill="#8A4F22"/><circle cx="23.6" cy="21.4" r="1.7" fill="#8A4F22"/><circle cx="21.4" cy="17.4" r="1" fill="#A8642E"/><path d="M10 17.6a11 6 0 0 1 6 -3.2" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".6"/>`,
+  // two copper coins, the small one in front
+  moedas: `<ellipse cx="20" cy="36.4" rx="15" ry="2.2" fill="${INK}" opacity=".13"/>
+    <circle cx="25" cy="16.6" r="11.6" fill="#A8642E"/><circle cx="25" cy="16.6" r="9" fill="#C9844A"/><text x="25" y="20.8" text-anchor="middle" font-size="11.5" font-weight="800" fill="#8A4F22" font-family="system-ui,sans-serif">2</text>
+    <circle cx="14" cy="24" r="10" fill="#A8642E"/><circle cx="14" cy="24" r="7.6" fill="#D29257"/><text x="14" y="27.8" text-anchor="middle" font-size="10.5" font-weight="800" fill="#8A4F22" font-family="system-ui,sans-serif">1</text>
+    <path d="M8.4 19.4a7 7 0 0 1 4 -3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".55"/>` };
+/* The four ideas. Each is three phrases, and each phrase is one artigo (the especialidade votes them one by one).
+   The answers follow one rule, so no party is "the yes party" or "the no party": across the four ideas every other party says
+   no exactly once, abstains exactly once and asks for a change twice. Each answer carries a short, reasonable reason.
+   { i, to }: helps if phrase i becomes `to` · { no }: votes não, with its reason · { abs }: abstains, with its reason. */
+const IDEAS = {
+  recreio: { short: 'Recreio de 30 minutos', p: ['Recreio de 30 minutos', 'em todas as escolas,', 'todos os dias.'],
+    ans: { ponte: { i: 1, to: 'nas escolas básicas,' }, oliveira: { i: 0, to: 'Recreio de 20 minutos' },
+      farol: { no: 'Cada escola deve decidir os seus horários.' }, sobreiro: { abs: 'Gostamos, mas há escolas sem espaço.' } } },
+  arvore: { short: 'Uma árvore por cada bebé', p: ['Plantar uma árvore', 'por cada bebé que nasce,', 'na sua terra.'],
+    ans: { oliveira: { i: 0, to: 'Plantar uma árvore nativa' }, sobreiro: { i: 2, to: 'num terreno público.' },
+      ponte: { no: 'Fica caro, e o dinheiro faz falta noutras coisas.' }, farol: { abs: 'Boa ideia, mas quem cuida das árvores?' } } },
+  nata: { short: 'Pastel de nata, doce nacional', p: ['O pastel de nata', 'é o doce nacional', 'e tem feriado.'],
+    ans: { farol: { i: 2, to: 'e tem um dia só dele.' }, sobreiro: { i: 1, to: 'é um doce nacional' },
+      oliveira: { no: 'Cada região tem o seu doce. Escolher um não é justo.' }, ponte: { abs: 'Não é assunto para uma lei.' } } },
+  moedas: { short: 'Fim das moedas de 1 e 2 cêntimos', p: ['Acabar com as moedas', 'de 1 e 2 cêntimos', 'já este ano.'],
+    ans: { farol: { i: 2, to: 'daqui a dois anos.' }, ponte: { i: 0, to: 'Deixar de fabricar as moedas' },
+      sobreiro: { no: 'Temos medo que os preços subam.' }, oliveira: { abs: 'Primeiro queremos ouvir as lojas.' } } },
+};
+// a face for each party in the help panel (art head chips, dot in the party colour)
+const HEAD = { farol: 'head-leader-b', ponte: 'head-min-b', oliveira: 'head-leader', sobreiro: 'head-min', moinho: 'head-min' };
+const chip = (id, cls = '') => `<svg class="${cls}" viewBox="15 9 34 34" style="background:${PARTIES[id].color}40"><use href="#${HEAD[id]}" x="15" y="9" width="34" height="34" style="color:${PARTIES[id].color}"/></svg>`;
+// party-coloured text on a light ground: the colour darkened 25% (STYLE.md: 3:1)
+const dark = (c, k = .75) => '#' + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+
+/* ================================================================ stage geometry */
+const HOME = { x: 8, y: -127.6, s: .96 }, HELP = { x: 8, y: -95.6, s: .96 }; // the whole 230 with a margin, framed under the captions
+Object.assign(cam, HOME);
+const SPOT = { x: 118, y: 646 }, MID = { x: 200, y: 528 }, COMM = { x: 200, y: 372 }, BULB = { x: you.x, y: you.y - 22 };
+const vb = (x, y, c = HOME) => ({ x: c.x + x * c.s, y: c.y + y * c.s }); // world → stage units for a camera
+// close-ups keep the hemicycle's top row (world y ≈ 372) below stage y 160, under the caption band
+const THREAD = focus(you.x, you.y - 8, 3.1, 430);
+const BORN = focus(200, 520, 1.6, 400), MESA = focus(160, 640, 1.7, 420), MESA_CUT = 493; // MESA: rows above y 493 would sit under the caption, they fade out
+const LINE_Y = 1010, LINECAM = focus(200, LINE_Y, 1.95, 610), RATECAM = focus(200, 842, 1.25, 418); // "who can propose": a row on the floor below the Mesa; the pass-rate board above it
+const TWO = focus(118, 626, 2.4, 470); // the bill and the forecast tally, close (the sad beat reads at ~2.4)
+const TWO2 = focus(192, 600, 1.9, 440); // the bill and the real tally (the final-vote cheer)
+const COMMCAM = focus(200, 290, 1.9, 385);
+const EXT = focus(620, 529, 1.25, 390), PUSH = focus(620, 529, 6, 390), IN = focus(620, 529, 6, 400); // zooms about Belém's door keep it still on screen
+const PRESSCAM = focus(1050, 470, 1.35, 345), NEWSCAM = focus(1045, 470, 1.45, 410);
+// coda: the Conselho de Ministros (art.js bld-conselho, 1:1) at world (420, 700); Belém's door above it; the chamber far left
+const GX0 = 420, GY0 = 700, GOVCAM = focus(610, 860, 1.25, 430), WIDE = focus(840, 640, .62, 420);
+const DECCAM = focus(639, 525, 2.1, 470), VETOCAM = focus(650, 512, 2.8, 420), CALLCAM = focus(200, 530, 1, 450);
+const RU = (x, y) => ({ x: 620 + (x - 200) / 6, y: 529 + (y - 400) / 6 }), S_IN = 1.1 / 6; // Belém interior: room units → world
+const lab = (s, x, y, fs, parent, extra = {}) => txt(s, { x, y, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 800, fill: '#56625B', ...extra }, parent);
+
+/* ================================================================ 1 · "116 is not needed for a law": part 1's counter, struck softly (in the well) */
+const L116 = el('g', { opacity: 0, transform: 'translate(200 528)' }, $('#p3over')), L116i = el('g', {}, L116);
+lab('116', 0, 0, 34, L116i, { fill: INK }); lab('MAIORIA ABSOLUTA', 0, 17, 10.5, L116i, { 'letter-spacing': 1.2 });
+const L116x = el('path', { d: 'M-34 -11H34', stroke: INK, 'stroke-width': 3.4, 'stroke-linecap': 'round', opacity: .6 }, L116);
+gsap.set(L116x, { strokeDasharray: 70, strokeDashoffset: 70 });
+
+/* ================================================================ 2 · the thread: João's face on your Moinho seat, then yours */
+const MO = PARTIES.moinho.color;
+const TH = (() => { const g = el('g', { transform: `translate(${you.x} ${you.y})` }, $('#p3over'));
+  const pill = (s, fill, col) => { const o = el('g', { opacity: 0, transform: 'translate(0 -16)' }, g), i = el('g', {}, o), w = s.length * 4.6 + 9;
+    el('path', { d: 'M-2.4 3.4L0 6.4L2.4 3.4Z', fill }, i); el('rect', { x: -w / 2, y: -5.4, width: w, height: 9.6, rx: 4.8, fill }, i);
+    txt(s, { y: 1.9, 'text-anchor': 'middle', 'font-size': 6.4, 'font-weight': 800, fill: col, 'letter-spacing': .4 }, i); return { o, i }; };
+  const face = id => { const o = el('g', { opacity: 0 }, g), i = el('g', {}, o); el('use', { href: '#' + id, x: -11, y: -11, width: 22, height: 22, style: `color:${MO}` }, i); return { o, i }; };
+  const r = { joao: face('fb2'), me: face('fa3'), tJ: pill('JOÃO', MO, '#fff'), tU: pill('TU', INK, '#FFD500') };
+  gsap.set([r.joao.i, r.me.i, r.tJ.i, r.tU.i], { smoothOrigin: false, transformOrigin: '50% 100%' }); return r; })();
+
+/* ================================================================ 3 · who can propose a law (world, below the Mesa; seen through LINECAM)
+   Four proposers on one floor; each pops in, then a little bill pops over its head. Identity from props only:
+   a deputy (party dot), the regional assemblies (standing on an island), citizens (the signature stack and the 20 000 counter),
+   the Government (a minister's portfolio). Above them, the pass-rate board (part 2's grid, moved here). */
+const WHO = (() => {
+  const g = $('#p3line'), out = [], X = [125, 175, 225, 275]; // packed so LINECAM can come close (s 1.95) on a phone
+  el('ellipse', { cx: 200, cy: LINE_Y + 2, rx: 112, ry: 10, fill: '#F1E6C8' }, g);
+  const slot = (x, draw, name, sub) => { const o = el('g', { opacity: 0 }, g), i = el('g', {}, o); draw(i);
+    const m = el('g', { opacity: 0 }, o); el('use', { href: '#p3-mini', x: x - 14, y: LINE_Y - 98, width: 28, height: 35.6 }, m);
+    lab(name, x, LINE_Y + 22, 9, o, { fill: INK }); if (sub) lab(sub, x, LINE_Y + 32.5, 9, o, { fill: INK });
+    out.push({ o, i, m }); };
+  slot(X[0], i => el('use', { ...ART.attrs('char-p', X[0], LINE_Y, 66), style: `color:${MO}` }, i), 'Deputados');
+  slot(X[1], i => { el('ellipse', { cx: X[1], cy: LINE_Y + 1, rx: 24, ry: 4.6, fill: '#BFD8E6' }, i); el('path', { d: `M${X[1] - 19} ${LINE_Y + 1}q3.6 -8.4 19 -8.4q15.4 0 19 8.4z`, fill: '#86B592' }, i);
+    el('path', { d: `M${X[1] - 19} ${LINE_Y + 1}h38q-1 -2.6 -3 -4h-32q-2 1.4 -3 4z`, fill: INK, opacity: .1 }, i);
+    el('use', { ...ART.attrs('char-p', X[1], LINE_Y - 6, 62), style: 'color:#7FA6B8' }, i); }, 'Açores', 'e Madeira');
+  slot(X[2], i => { el('use', { ...ART.attrs('char-voter-a', X[2] - 11, LINE_Y, 50), style: '--dot:#CDBBA3' }, i); el('use', { ...ART.attrs('char-voter-c', X[2] + 11, LINE_Y, 50) }, i);
+    el('use', { href: '#p3-stack', x: X[2] - 12, y: LINE_Y - 26, width: 24, height: 27.6 }, i); }, 'Cidadãos');
+  slot(X[3], i => el('use', { ...ART.attrs('char-min', X[3], LINE_Y, 66), style: `color:${PARTIES.farol.color}` }, i), 'Governo');
+  // the counter rides over the citizens instead of a little bill
+  const cnt = lab('0', X[2], LINE_Y - 70, 16, out[2].o, { fill: '#046A38', id: 'p3cnt', opacity: 0 });
+  lab('assinaturas', X[2], LINE_Y - 58, 9, out[2].o, { fill: '#046A38', id: 'p3cntL', opacity: 0 });
+  return { slots: out, X, cnt };
+})();
+// one square per bill, 29 to a row in both grids (part 2's board): 73 make three short rows, 493 make seventeen
+const RATE = (() => { const y0 = 646, g = el('g', { opacity: 0 }, $('#p3line')), i = el('g', {}, g);
+  el('rect', { x: 44, y: y0 + 5, width: 312, height: 262, rx: 16, fill: INK, opacity: .08 }, i); el('rect', { x: 44, y: y0, width: 312, height: 262, rx: 16, fill: PAPER }, i);
+  const head = (s, n, y) => { lab(s, 64, y, 12, i, { 'text-anchor': 'start', fill: INK }); return lab(n, 336, y, 12, i, { 'text-anchor': 'end', fill: '#046A38', opacity: 0 }); };
+  const waffle = (n, y) => [...Array(n)].map((_, k) => el('rect', { x: 67.4 + (k % 29) * 9.2, y: y + Math.floor(k / 29) * 9.2, width: 7.6, height: 7.6, rx: 2, fill: '#DDE3DF' }, i));
+  const nA = head('Propostas do Governo', '70 em 73', y0 + 26), A = waffle(73, y0 + 36);
+  const nB = head('Projetos dos deputados', '119 em 493', y0 + 92), B = waffle(493, y0 + 102);
+  gsap.set([...A, ...B], { scale: 0, transformOrigin: '50% 50%' });
+  return { g, i, A, B, nA, nB }; })();
+
+/* ================================================================ 4 · the forecast: a hollow ring on every seat, a hollow tally beside the bill */
+const FC = { f: 0, c: 0 };
+const RING = SEAT.map(s => el('circle', { cx: s.x.toFixed(1), cy: s.y.toFixed(1), r: 5.4, fill: 'none', 'stroke-width': 1.8, stroke: s.party === 'moinho' ? GREEN : RED, opacity: 0 }, $('#p3over')));
+gsap.set(RING, { scale: 0, transformOrigin: '50% 50%' });
+const FCT = (() => { const g = el('g', { opacity: 0 }, $('#p3over')), mk = (x, col) => { const o = el('g', { transform: `translate(${x} 590)` }, g), i = el('g', {}, o);
+    el('rect', { x: -27, y: -12, width: 54, height: 24, rx: 12, fill: '#fff', stroke: col, 'stroke-width': 2.4 }, i);
+    const t = txt('0', { x: 6, y: 5.6, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: col }, i); el('circle', { cx: -15, cy: 0, r: 3.6, fill: 'none', stroke: col, 'stroke-width': 1.8 }, i); return { i, t }; };
+  return { g, f: mk(82, GREEN), c: mk(148, RED) }; })();
+
+/* ================================================================ 6 · the committee room (world, revealed by an iris around the hero) */
+const DEPX = [124, 162, 200, 238, 276], ARTX = [128, 200, 272];
+const COMMR = (() => {
+  const r = $('#p3room'), at = (id, x, y, w, h, extra = {}) => el('use', { href: '#' + id, x, y, width: w, height: h, ...extra }, r);
+  el('rect', { x: -400, y: -400, width: 1200, height: 746, fill: '#F6F0E4' }, r);
+  el('rect', { x: -400, y: 346, width: 1200, height: 700, fill: '#EADFCB' }, r); el('rect', { x: -400, y: 343, width: 1200, height: 5, fill: '#E0D2B8' }, r);
+  el('rect', { x: -400, y: 238, width: 1200, height: 4, fill: '#FBF7EF' }, r);
+  at('prop-window', 98, 160, 40, 52.5);
+  const ck = el('g', { transform: 'translate(200 186)' }, r); // a clock whose hands race while the months go by
+  el('circle', { r: 14, fill: '#5B6770' }, ck); el('circle', { r: 11.4, fill: PAPER }, ck);
+  el('path', { d: 'M0 -9.4v2.4M9.4 0H7M0 9.4V7M-9.4 0H-7', stroke: INK, 'stroke-width': 1.4, 'stroke-linecap': 'round', opacity: .5 }, ck);
+  el('path', { id: 'p3clkH', d: 'M0 0V-5.4', stroke: INK, 'stroke-width': 2, 'stroke-linecap': 'round' }, ck);
+  el('path', { id: 'p3clkM', d: 'M0 0V-8.6', stroke: INK, 'stroke-width': 1.3, 'stroke-linecap': 'round' }, ck); el('circle', { r: 1.6, fill: '#DA291C' }, ck);
+  at('prop-calendar', 250, 166, 36, 39);
+  const pg = el('g', { id: 'p3calPage' }, r); el('use', { href: '#prop-calendar-page', x: 250.75, y: 178, width: 34.5, height: 24 }, pg);
+  txt('jan', { id: 'p3calM', x: 268, y: 195, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: INK }, pg);
+  // five deputies, one per party, in high-backed chairs (char-p: the plain party person; allies switch to -clap when they vote)
+  ORDER.forEach((_, k) => { const x = DEPX[k]; el('rect', { x: x - 16, y: 232, width: 32, height: 66, rx: 11, fill: '#3D6B58' }, r); el('rect', { x: x + 6, y: 232, width: 10, height: 66, rx: 5, fill: INK, opacity: .14 }, r); });
+  const dep = {}; ORDER.forEach((id, k) => { const x = DEPX[k], w = 60 * 64 / 112;
+    dep[id] = el('use', { href: '#char-p', class: 'p3dep', x: x - w / 2, y: 238.6, width: w, height: 60, style: `color:${PARTIES[id].color}` }, r); });
+  // the table: top, lip, front panel (hides the bodies), name tents in the party colours, and each party's weight in the room
+  el('ellipse', { cx: 200, cy: 349, rx: 118, ry: 4, fill: INK, opacity: .1 }, r);
+  el('rect', { x: 94, y: 296, width: 212, height: 50, fill: '#B98553' }, r); el('rect', { x: 94, y: 300, width: 212, height: 3, fill: INK, opacity: .14 }, r);
+  el('rect', { x: 88, y: 292, width: 224, height: 9, rx: 3, fill: '#D9AA78' }, r); el('rect', { x: 88, y: 299, width: 224, height: 2, fill: INK, opacity: .1 }, r);
+  ORDER.forEach((id, k) => { const x = DEPX[k]; el('path', { d: `M${x - 7} 300l2.4 -7.4h9.2l2.4 7.4z`, fill: PARTIES[id].color }, r); });
+  const wts = ORDER.map((id, k) => { const o = el('g', { transform: `translate(${DEPX[k]} 326)` }, r), i = el('g', { opacity: 0 }, o);
+    el('rect', { x: -15, y: -10, width: 30, height: 16, rx: 8, fill: '#FBF3E6' }, i); lab(PARTIES[id].seats, 0, 2.6, 10, i, { fill: INK }); return i; });
+  // three article cards over the table: ART. n.º, the phrase (two lines), a strike, the agreed phrase, the vote tick
+  const cards = ARTX.map((x, k) => { const o = el('g', { transform: `translate(${x} 226)` }, r), c = el('g', { opacity: 0 }, o);
+    el('rect', { x: -34, y: -18, width: 68, height: 40, rx: 5, fill: INK, opacity: .08, transform: 'translate(1.2 1.6)' }, c);
+    el('rect', { x: -34, y: -18, width: 68, height: 40, rx: 5, fill: PAPER }, c);
+    lab(`ART. ${k + 1}.º`, -24, -8.6, 6.4, c, { 'text-anchor': 'start', 'letter-spacing': .5 });
+    const old = el('g', { 'font-family': 'Georgia,serif', 'text-anchor': 'middle', fill: INK }, c), neu = el('g', { 'font-family': 'Georgia,serif', 'text-anchor': 'middle', fill: '#046A38', opacity: 0 }, c);
+    const strike = el('g', {}, c), t = el('g', { transform: 'translate(25 -10.6)' }, c), ti = el('g', {}, t);
+    el('circle', { r: 5, fill: GREEN }, ti); el('path', { d: 'M-2.3 0l1.6 1.7l3 -3.3', stroke: '#fff', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, ti);
+    return { o, c, old, neu, strike, tick: ti }; });
+  gsap.set(cards.map(c => c.tick), { scale: 0, transformOrigin: '50% 50%' });
+  return { dep, wts, cards };
+})();
+// two lines of a phrase on a card (≤ 14 characters a line), centred under the card's label
+function cardText(g, s) { g.innerHTML = ''; const L = wrapText(s, 14).slice(0, 2), fs = 7.4; L.forEach((l, i) => txt(l, { x: 0, y: (L.length === 1 ? 7 : 2.6) + i * 9, 'font-size': fs }, g)); return L; }
+
+/* ================================================================ Belém outside, the roads, the press */
+(() => {
+  const g = $('#p3ext');
+  el('path', { id: 'p3road1', d: 'M118 685C150 715 300 725 380 670S540 572 620 556', fill: 'none', stroke: INK, 'stroke-opacity': .07, 'stroke-width': 16, 'stroke-linecap': 'round' }, g);
+  el('path', { id: 'p3road2', d: 'M620 556C650 566 700 574 780 576S900 574 935 562', fill: 'none', stroke: INK, 'stroke-opacity': .07, 'stroke-width': 14, 'stroke-linecap': 'round' }, g);
+  // sky life over Belém and the press: clouds drifting (ambient SMIL, never scrubbed)
+  [[500, 352, 46, 23], [700, 372, 34, 31], [930, 300, 44, 27], [1130, 330, 36, 35]].forEach(([x, y, w, d]) => { const c = el('g', {}, g);
+    el('animateTransform', { attributeName: 'transform', type: 'translate', values: '-14 0;14 0;-14 0', dur: d + 's', calcMode: 'spline', keySplines: '.45 0 .55 1;.45 0 .55 1', repeatCount: 'indefinite' }, c);
+    el('use', { href: '#prop-cloud', x: x - w / 2, y, width: w, height: w * .45 }, c); });
+  const b = el('g', { id: 'p3belG' }, g);
+  el('ellipse', { id: 'p3belFloor', cx: 620, cy: 562, rx: 196, ry: 18, fill: '#F2D9D4' }, b);
+  el('use', ART.attrs('prop-tree-pine', 450, 562, 66), b); el('use', ART.attrs('prop-tree', 792, 564, 56), b);
+  el('use', ART.attrs('prop-hedge', 506, 564, 22), b); el('use', ART.attrs('prop-shrub', 742, 563, 20), b);
+  el('use', ART.attrs('bld-belem', 620, 560, 187.5), b);
+  txt('PALÁCIO DE BELÉM', { id: 'p3belLab', x: 620, y: 598, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.2 }, b);
+  const p = $('#p3pressG');
+  el('ellipse', { cx: 1050, cy: 566, rx: 150, ry: 16, fill: '#E4E2D8' }, p);
+  const bd = el('g', { id: 'p3pressBody' }, p);
+  el('use', ART.attrs('bld-press', 1050, 560, 170), bd);
+  el('use', { id: 'p3wheel', href: '#bld-press-wheel', x: 954, y: 460, width: 60, height: 60 }, bd);       // centre (34,100) of the press
+  el('use', { id: 'p3roll1', href: '#bld-press-roller', x: 1018, y: 474, width: 24, height: 24 }, bd);    // (80,96)
+  el('use', { id: 'p3roll2', href: '#bld-press-roller', x: 1044, y: 474, width: 24, height: 24 }, bd);    // (106,96)
+  el('path', { id: 'p3sheet', d: 'M1074 524h40v6h-40z', fill: PAPER, opacity: 0 }, p);
+  txt('IMPRENSA NACIONAL', { id: 'p3pressLab', x: 1050, y: 600, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.2 }, p);
+})();
+
+/* ================================================================ coda · decretos-lei. The Conselho de Ministros (art.js, shared with part 2) below Belém:
+   back wall → seated Government (the PM in the middle chair) → the table; one minister stands with the decree. Then at Belém's
+   door the same decree, bigger, for the 40 days and the final veto; then one is called into the chamber. */
+const GMIN = { x: GX0 + 322, y: GY0 + 294 }; // the standing minister's feet (room x 322, on the floor in front of the table's right end)
+(() => {
+  const g = $('#p3gov'), F = PARTIES.farol.color;
+  el('use', { href: '#bld-conselho-back', x: GX0, y: GY0, width: 400, height: 300 }, g);
+  [[96, 'char-min-sit'], [148, 'char-min-b-sit'], [200, 'char-pm-sit'], [252, 'char-min-sit']].forEach(([x, id]) =>
+    el('use', { ...ART.attrs(id, GX0 + x, GY0 + 209.4, 70), class: 'p3gsit', style: `color:${F}` }, g));
+  el('use', { href: '#bld-conselho-front', x: GX0, y: GY0, width: 400, height: 300 }, g);
+  txt('CONSELHO DE MINISTROS', { x: GX0 + 200, y: GY0 + 34.6, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: INK, 'letter-spacing': 1 }, g);
+  const m = el('g', { id: 'p3gmin' }, el('g', { transform: `translate(${GMIN.x} ${GMIN.y})` }, g)), mi = el('g', { id: 'p3gminIn' }, m); // GSAP owns p3gmin's x
+  el('use', { ...ART.attrs('char-min', 0, 0, 66), style: `color:${F}` }, mi);
+  el('use', { id: 'p3gdcr', href: '#p3-decree', x: -36, y: -50, width: 28, height: 35, opacity: 0 }, mi); // over the hand on its left side: held, not floating
+})();
+(() => {
+  const g = $('#p3dec');
+  const w = el('g', { transform: 'translate(684 560)' }, g), m = el('g', { id: 'p3minW' }, w);
+  el('use', { id: 'p3minU', ...ART.attrs('char-min', 0, 0, 60), style: `color:${PARTIES.farol.color}` }, m);
+  const d = el('g', { id: 'p3dcr', transform: 'translate(-40 -52)' }, m); // held in front of the minister's left hand, big enough to read on a phone
+  el('use', { href: '#p3-decree', x: 0, y: 0, width: 28, height: 35 }, d);
+  const st = el('g', { id: 'p3dstamp', opacity: 0, transform: 'translate(14 19) rotate(-12)' }, d), sti = el('g', { id: 'p3dstampIn' }, st);
+  el('rect', { x: -19, y: -8, width: 38, height: 16, rx: 3.5, fill: 'rgba(255,255,255,.94)', stroke: RED, 'stroke-width': 2 }, sti);
+  txt('VETO', { y: 4.4, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800, fill: RED, 'letter-spacing': 1 }, sti);
+  // 40 days, on a calendar beside the door
+  const cal = el('g', { id: 'p3cal40', opacity: 0, transform: 'translate(596 470)' }, g);
+  el('use', { href: '#prop-calendar', x: -20, y: -22, width: 40, height: 43.3 }, cal);
+  txt('40', { x: 0, y: 8.6, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: INK }, cal);
+  txt('dias', { x: 0, y: 17.4, 'text-anchor': 'middle', 'font-size': 7.6, 'font-weight': 800, fill: '#56625B' }, cal);
+})();
+// "a Assembleia pode chamar um decreto-lei": a decree that flies into the chamber's well, a pencil changes it, then a soft cross ends it
+const CALL = (() => { const o = el('g', { opacity: 0, transform: 'translate(200 516) scale(1.25)' }, $('#p3over')), i = el('g', {}, o);
+  el('use', { href: '#p3-decree', x: -24, y: -30, width: 48, height: 60 }, i);
+  const fix = el('path', { d: 'M-15 -4.6h22', stroke: '#046A38', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, i);
+  const pen = el('g', { opacity: 0 }, o); el('use', { href: '#prop-pencil', x: -3, y: -36, width: 6, height: 36 }, pen);
+  gsap.set(fix, { strokeDasharray: 23, strokeDashoffset: 23 }); return { o, i, fix, pen }; })();
+/* ================================================================ Belém inside (room units = stage units at the IN camera) */
+(() => {
+  const g = $('#p3inside');
+  el('rect', { x: -400, y: -300, width: 1200, height: 760, fill: '#F8E4DE' }, g);
+  el('rect', { x: -400, y: 430, width: 1200, height: 130, fill: '#F0CFC6' }, g); el('rect', { x: -400, y: 426, width: 1200, height: 8, fill: '#FBF7EF' }, g);
+  el('rect', { x: -400, y: 556, width: 1200, height: 700, fill: '#D9AE8A' }, g);
+  for (const y of [596, 652, 730]) el('rect', { x: -400, y, width: 1200, height: 3, fill: INK, opacity: .06 }, g);
+  el('path', { d: 'M248 150h22v246h-22zM382 150h22v246h-22z', fill: '#C9705A' }, g); el('path', { d: 'M262 150h8v246h-8zM396 150h8v246h-8z', fill: INK, opacity: .12 }, g);
+  el('use', { href: '#prop-window', x: 268, y: 150, width: 118, height: 155 }, g);
+  el('rect', { x: 236, y: 140, width: 180, height: 12, rx: 6, fill: '#B98553' }, g);
+  el('use', { href: '#prop-flag-pt', x: 8, y: 400, width: 114, height: 160 }, g);
+  const cal = el('g', { id: 'p3cal20', opacity: 0 }, g);
+  el('use', { href: '#prop-calendar', x: 36, y: 186, width: 84, height: 91 }, cal);
+  txt('20', { id: 'p3day', x: 78, y: 250, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 800, fill: INK }, cal);
+  [20, 19, 18].forEach(n => { const p = el('g', { class: 'p3tear', opacity: 0 }, cal); el('rect', { x: 38, y: 214, width: 80, height: 56, rx: 5, fill: '#FFFFFF' }, p);
+    el('rect', { x: 38, y: 214, width: 80, height: 3, fill: INK, opacity: .08 }, p); txt(n, { x: 78, y: 250, 'text-anchor': 'middle', 'font-size': 32, 'font-weight': 800, fill: INK }, p); });
+  txt('dias', { x: 78, y: 268, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#56625B' }, cal);
+  el('use', { href: '#char-pr-desk', x: 50, y: 312, width: 300, height: 288 }, g);
+  // the President's thought bubble (what he *could* do): first the Tribunal Constitucional's scales, then a veto
+  const bb = el('g', { id: 'p3bub' }, g);
+  const t1 = el('circle', { class: 'p3trail', cx: 252, cy: 350, r: 6, fill: '#fff' }, bb), t2 = el('circle', { class: 'p3trail', cx: 268, cy: 324, r: 9.5, fill: '#fff' }, bb);
+  const box = el('g', { id: 'p3bubBox' }, bb);
+  el('rect', { x: 250, y: 168, width: 140, height: 136, rx: 34, fill: INK, opacity: .08, transform: 'translate(3 4)' }, box);
+  el('rect', { x: 250, y: 168, width: 140, height: 136, rx: 34, fill: '#fff' }, box);
+  const tc = el('g', { id: 'p3bubTC' }, box);
+  el('ellipse', { cx: 320, cy: 262, rx: 26, ry: 3, fill: INK, opacity: .1 }, tc);
+  el('rect', { x: 306, y: 254, width: 28, height: 8, rx: 4, fill: '#B98553' }, tc); el('rect', { x: 317, y: 196, width: 6, height: 60, rx: 3, fill: '#8A5A3B' }, tc);
+  const beam = el('g', { id: 'p3beam' }, tc);
+  el('rect', { x: 286, y: 194, width: 68, height: 6, rx: 3, fill: '#5B6770' }, beam); el('circle', { cx: 320, cy: 193, r: 5, fill: '#E1B23E' }, beam);
+  for (const x of [292, 348]) { el('path', { d: `M${x} 199L${x - 9} 226M${x} 199L${x + 9} 226`, stroke: '#5B6770', 'stroke-width': 1.4, 'stroke-linecap': 'round' }, beam);
+    el('path', { d: `M${x - 13} 225h26a13 9 0 0 1 -26 0z`, fill: '#E1B23E' }, beam); }
+  txt('TRIBUNAL', { x: 320, y: 280, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800, fill: INK, 'letter-spacing': .8 }, tc);
+  txt('CONSTITUCIONAL', { x: 320, y: 293, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 800, fill: INK, 'letter-spacing': .4 }, tc);
+  const vt = el('g', { id: 'p3bubVeto', opacity: 0 }, box), vti = el('g', { id: 'p3bubVetoIn' }, vt);
+  el('rect', { x: 276, y: 196, width: 88, height: 36, rx: 18, fill: RED }, vti);
+  txt('VETO', { x: 320, y: 221, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: '#fff', 'letter-spacing': 1.6 }, vti);
+  const ins = el('g', { id: 'p3bub116', opacity: 0 }, box);
+  el('rect', { id: 'p3bub116r', x: 268, y: 248, width: 44, height: 24, rx: 12, fill: INK }, ins); txt('116', { x: 290, y: 265, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#fff' }, ins);
+  txt('ou 2/3', { x: 342, y: 265, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#56625B' }, ins);
+  // the pen comes back: a small pen beside the green 116
+  const pen = el('g', { id: 'p3bubPen', opacity: 0, transform: 'translate(320 214) rotate(35)' }, box); el('use', { href: '#prop-pencil', x: -5, y: -32, width: 10, height: 64 }, pen);
+  gsap.set([t1, t2], { scale: 0, transformOrigin: '50% 50%' }); gsap.set(box, { scale: 0, transformOrigin: '20% 100%' });
+})();
+
+/* ================================================================ committee pencils, confetti */
+const PENS = [0, 1].map(() => { const o = el('g', {}, $('#p3pens')), i = el('g', { opacity: 0 }, o); el('use', { href: '#prop-pencil', x: -2.6, y: -16.6, width: 5.2, height: 16.6 }, i); return { o, i }; });
+// confetti from the bill standing on the Diário: a low, wide fountain (it peaks below the caption band) that falls past the paper
+const CONF = [...Array(70)].map((_, i) => ({ r: el('rect', { x: -2, y: -3.4, width: 4, height: 6.8, rx: 1, fill: ['#046A38', '#DA291C', '#FFD500', '#D9B23A', '#4C7DAE', '#9A78B8'][i % 6], opacity: 0 }, $('#confetti')),
+  a: -Math.PI * (.12 + .76 * rnd()), v: 90 + rnd() * 110, spin: (rnd() - .5) * 900, fl: 3 + rnd() * 5 }));
+const CONF_AT = { x: 1020, y: 330 };
+
+/* ================================================================ proxies: the hero, its live reactions, irises, confetti, the board walker */
+const pp = { x: 200, y: 505, s: 0, r: 0, leg: 0, hop: 0, sq: 1, aL: 0, aR: 0, ex: 0, ey: 0, o: 1, tap: 0 };
+const LIVE = { hop: 0, r: 0 }, IR = { r: 0 }, BIR = { r: 0 }, NW = { h: 0 }, CF = { t: 0 }, MH = { t: 0, hop: 0 }, CNT = { n: 0 };
+const P = Object.fromEntries(['paperPos', 'pbody', 'pshadow', 'legL', 'legR', 'armL', 'armR', 'peyes', 'ptextWrap', 'plines'].map(id => [id, $('#' + id)]));
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+onTick(() => {
+  const hop = pp.hop + LIVE.hop, sw = Math.sin(pp.leg * Math.PI * 2), bob = -Math.abs(sw) * 1.8, sq = pp.sq, sx = 1 + (1 - sq) * .45;
+  P.paperPos.setAttribute('transform', `translate(${pp.x} ${pp.y}) scale(${pp.s})`); P.paperPos.setAttribute('opacity', pp.o);
+  P.pbody.setAttribute('transform', `translate(0 ${-hop + bob}) rotate(${pp.r + LIVE.r} 0 54) translate(0 54) scale(${sx} ${sq}) translate(0 -54)`);
+  const k = Math.max(.35, 1 - hop / 90); P.pshadow.setAttribute('transform', `translate(0 54) scale(${k}) translate(0 -54)`); P.pshadow.setAttribute('opacity', .14 * k);
+  // feet shuffle about the hips (a foot dot swings forward and lifts), hands swing about the shoulders
+  P.legL.setAttribute('transform', `rotate(${sw * 20} -10 36)`); P.legR.setAttribute('transform', `rotate(${-sw * 20 + pp.tap} 10 36)`);
+  P.armL.setAttribute('transform', `rotate(${pp.aL - sw * 16} -27 2)`); P.armR.setAttribute('transform', `rotate(${-pp.aR - sw * 16} 27 2)`);
+  P.peyes.setAttribute('transform', `translate(${pp.ex} ${pp.ey})`);
+  // the bill's words only render when they'd be legible (≥ ~9 px); smaller, it shows grey lines. A snap, never a cross-fade.
+  const vis = pp.s * cam.s * sq >= 1.3 ? 1 : 0; P.ptextWrap.setAttribute('opacity', vis); P.plines.setAttribute('opacity', 1 - vis);
+  const c = $('#p3commC'); c.setAttribute('cx', pp.x); c.setAttribute('cy', pp.y + 10 * pp.s); c.setAttribute('r', IR.r);
+  $('#p3boardC').setAttribute('r', BIR.r);
+  $('#p3newsR').setAttribute('height', NW.h + 4); $('#p3roll').setAttribute('y', NW.h - 7);
+  WHO.cnt.textContent = fmt(CNT.n); FCT.f.t.textContent = Math.round(FC.f); FCT.c.t.textContent = Math.round(FC.c);
+  CONF.forEach(p => { const t = CF.t; if (t <= 0 || t >= .99) { p.r.setAttribute('opacity', 0); return; } p.r.setAttribute('opacity', t > .8 ? (1 - t) * 5 : 1);
+    p.r.setAttribute('transform', `translate(${CONF_AT.x + Math.cos(p.a) * p.v * t * 1.3} ${CONF_AT.y + Math.sin(p.a) * p.v * t + 360 * t * t}) rotate(${p.spin * t}) scale(${Math.cos(t * p.fl * 6)} 1)`); });
+  if (BOARD) BOARD.tick();
+});
+
+/* ================================================================ hero helpers (all tweens on proxies or attributes: scrub-safe) */
+const MOOD = { // mouth (same command structure so they morph), brows
+  smile: ['M-6.5 -16.5Q0 -11 6.5 -16.5Q0 -11 -6.5 -16.5Z', 'M-12 -33.5Q-8 -35.5 -4 -33.5', 'M4 -33.5Q8 -35.5 12 -33.5'],
+  grin: ['M-7.5 -17.5Q0 -17 7.5 -17.5Q0 -7 -7.5 -17.5Z', 'M-12 -35.5Q-8 -38.5 -4 -36', 'M4 -36Q8 -38.5 12 -35.5'],
+  sad: ['M-5.5 -12.5Q0 -17 5.5 -12.5Q0 -17 -5.5 -12.5Z', 'M-12 -32.5Q-8 -33.5 -4.5 -36', 'M4.5 -36Q8 -33.5 12 -32.5'],
+  flat: ['M-5 -14.5Q0 -15 5 -14.5Q0 -15 -5 -14.5Z', 'M-12 -34Q-8 -35 -4 -35', 'M4 -35Q8 -35 12 -34'],
+  wow: ['M-3.6 -15Q0 -20.5 3.6 -15Q0 -9.5 -3.6 -15Z', 'M-12 -36Q-8 -39 -4 -36.5', 'M4 -36.5Q8 -39 12 -36'] };
+const mood = (tl, m, at, d = .25) => tl.to('#mouth', { attr: { d: MOOD[m][0] }, duration: d, ease: 'power2.out' }, at)
+  .to('#browL', { attr: { d: MOOD[m][1] }, duration: d }, at).to('#browR', { attr: { d: MOOD[m][2] }, duration: d }, at);
+const eyes = (tl, ex, ey, at, d = .3) => tl.to(pp, { ex, ey, duration: d, ease: 'power2.inOut' }, at);
+const dart = (tl, at, d = 2.2) => tl.to(pp, { keyframes: { ex: [-1.8, 1.8, -1.3, 1.6, 0], easeEach: 'sine.inOut' }, duration: d }, at);
+const arms = (tl, aL, aR, at, d = .3, ease = 'back.out(2)') => tl.to(pp, { aL, aR, duration: d, ease }, at);
+const walk = (tl, at, d) => tl.to(pp, { leg: '+=' + Math.max(1, Math.round(d * 2.4)), duration: d, ease: 'none' }, at);
+const walkTo = (tl, p, at, d, extra = {}) => { tl.to(pp, { x: p.x, y: p.y, ...extra, duration: d, ease: 'power2.inOut' }, at); walk(tl, at, d); };
+// a jump on an arc: anticipation squash, stretch on take-off, an arc in `hop`, landing squash + overshoot (land = false skips the landing)
+function hopTo(tl, p, at, d = .7, h = 30, land = true) {
+  tl.to(pp, { sq: .8, duration: .12, ease: 'power2.in' }, at - .12).to(pp, { sq: 1.06, duration: .16, ease: 'power2.out' }, at)
+    .to(pp, { ...p, duration: d, ease: 'power1.inOut' }, at)
+    .to(pp, { hop: h, duration: d / 2, ease: 'power1.out' }, at).to(pp, { hop: 0, duration: d / 2, ease: 'power2.in' }, at + d / 2);
+  if (land) tl.to(pp, { sq: .9, duration: .1, ease: 'power2.out' }, at + d).to(pp, { sq: 1, duration: .35, ease: 'back.out(2)' }, at + d + .1);
+}
+const bounce = (tl, at, h = 16, d = .36) => tl.to(pp, { hop: h, duration: d / 2, ease: 'power1.out' }, at).to(pp, { hop: 0, duration: d / 2, ease: 'power2.in' }, at + d / 2);
+const wave = (tl, at, d = 1.2) => { arms(tl, 0, 110, at); tl.to(pp, { keyframes: { aR: [80, 112, 80, 112], easeEach: 'sine.inOut' }, duration: d }, at + .3); arms(tl, 0, 0, at + .3 + d, .35, 'power2.inOut'); };
+// walk along a road path, feet on the road, scale easing from s0 to s1 (perspective: farther = smaller)
+function walkPath(tl, path, at, d, s0, s1, n = 30) { const L = path.getTotalLength(), kf = [];
+  for (let i = 1; i <= n; i++) { const q = path.getPointAtLength(L * i / n), s = s0 + (s1 - s0) * i / n; kf.push({ x: q.x, y: q.y - 54 * s, s, duration: d / n, ease: 'none' }); }
+  tl.to(pp, { keyframes: kf }, at); walk(tl, at, d); }
+// a camera kick toward the stamp (from the HOME framing), then back
+function punch(tl, at, x = 200, y = 495, k = 1.05) { const p = vb(x, y), s = HOME.s * k;
+  tl.to(cam, { x: p.x - x * s, y: p.y - y * s, s, duration: .16, ease: 'power2.out' }, at).to(cam, { ...HOME, duration: .6, ease: 'power2.inOut' }, at + .16); }
+// a celebration jump in place: crouch, up with arms high, land, overshoot
+function cheer(tl, at, h = 28) { tl.to(pp, { sq: .8, duration: .15, ease: 'power2.in' }, at - .15).to(pp, { sq: 1.06, duration: .15, ease: 'power2.out' }, at);
+  arms(tl, 108, 108, at); bounce(tl, at, h, .56); tl.to(pp, { sq: .9, duration: .1 }, at + .56).to(pp, { sq: 1, duration: .35, ease: 'back.out(2)' }, at + .66); }
+// pop: anything appearing (STYLE.md §7). Scale from the bottom centre unless told otherwise.
+const pop = (tl, t, at, d = .5, ease = 'back.out(2.4)', origin = '50% 100%') => tl.fromTo(t, { scale: 0, opacity: 0, transformOrigin: origin }, { scale: 1, opacity: 1, duration: d, ease, immediateRender: false }, at);
+const fr = (tl, t, a, b, at) => tl.fromTo(t, a, { ...b, immediateRender: false }, at);
+// a party's dots stand up together (the "levantados e sentados" vote): one hop with a tiny ripple through the wedge
+const standUp = (tl, ids, at, h = 5) => tl.to(ids.flatMap(seatsBy).map(s => s.f), { keyframes: [{ y: -h, duration: .18, ease: 'power1.out' }, { y: 0, duration: .22, ease: 'power2.in' }], stagger: { amount: .14, from: 'center' } }, at);
+// the tally proxy T is shared by every vote: a later vote's fromTo resets it on rewind, so after each vote hold its count over a range
+const p3holdT = (tl, colorOf, from, to) => { const f = SEAT.filter(s => colorOf(s) === GREEN).length, c = SEAT.filter(s => colorOf(s) === RED).length;
+  tl.fromTo(T, { f, c }, { f, c, duration: to - from, ease: 'none', immediateRender: false }, from); };
+// k = vh of scroll per unit of time: at 20, a 3.6-unit caption stays on screen for ~72vh
+const K = 20;
+const seg = (build, k = K, extra = 0) => { const i = addSeg(100, build); segs[i].sp.style.setProperty('--h', Math.round(segs[i].dur * k + extra) + 'vh'); return i; };
+const heroVb = () => vb(SPOT.x, SPOT.y);
+const dimSeats = (tl, at, o = .22, d = .5) => tl.to(SEAT.map(s => s.f), { opacity: o, duration: d }, at);
+$('#p3bulbPos').setAttribute('transform', `translate(${BULB.x} ${BULB.y})`);
+gsap.set('#sign', { strokeDasharray: 40, strokeDashoffset: 40 });
+['#p3road1', '#p3road2'].forEach(r => { const L = $(r).getTotalLength(); gsap.set(r, { strokeDasharray: L, strokeDashoffset: L }); });
+gsap.set('#p3beam', { svgOrigin: '320 197' });
+gsap.set('#p3minW', { x: 150 }); gsap.set('#p3dcr', { opacity: 0 }); // the minister starts off to the right, the decree not yet shown
+function setLines(g, lines, y0, dy, fs) { g.innerHTML = ''; lines.forEach((l, i) => txt(l, { y: y0 + i * dy, 'font-size': fs }, g)); }
+function heroText(g, text) { const lines = wrapText(text, text.length > 50 ? 20 : 17), dy = Math.min(8, 33 / lines.length), long = Math.max(...lines.map(l => l.length));
+  setLines(g, lines, -1 + (lines.length < 4 ? 4 : 0), dy, Math.min(6.6, dy * .86, 56 / (long * .48))); }
+// after a tap: a seamless jump to the start of segment k (it maps to the same frame), then a 600 ms glide to its local time t,
+// so the tap visibly starts the next beat instead of landing on a frame identical to the one under the panel
+function glide(k, t) { const s = segs[k];
+  // segments built after a tap come in partly played (addSeg's timeline runs on real time until it is added to the master), so
+  // their first tweens leak onto the screen: one pass back to 0 and forward again puts every element in its proper state
+  const now = master.time(); master.time(0, true); master.time(now, true);
+  scrollTo(0, s.sp.offsetTop + 2); onScroll();
+  const h = s.sp.offsetHeight - (k === segs.length - 1 ? innerHeight : 0), y1 = s.sp.offsetTop + Math.min(.95, t / s.dur) * h;
+  if (reduce) { scrollTo(0, y1); onScroll(); return; }
+  const o = { y: scrollY }; gsap.to(o, { y: y1, duration: .6, ease: 'power2.inOut', onUpdate: () => scrollTo(0, o.y) }); }
+
+/* ---------------- 1 · how a vote works: the demo vote, 116 is not needed, parties vote together */
+seg(tl => {
+  introOut(tl);
+  const a = phase(tl, 0, .6) + .6;
+  chamberShown();
+  cap(tl, 'Para decidir, os deputados <span class="g">votam</span>.<small>Verde: sim. Vermelho: não.</small>', a, 3.2);
+  const shuffled = [...SEAT].sort(() => rnd() - .5), demo = new Map(shuffled.map((s, i) => [s, i < 100 ? GREEN : i < 190 ? RED : GREY])), abst = shuffled.slice(190).map(s => s.f);
+  vote(tl, s => demo.get(s), a + .6, 2.6); const b = a + 9.2; p3holdT(tl, s => demo.get(s), a + 3.2, b + 4.2);
+  cap(tl, '<span class="g">100</span> sim. <span class="r">90</span> não.<small>Mais verdes do que vermelhos?</small>', a + 3.4, 2.6);
+  tl.to('#tF', { scale: 1.3, transformOrigin: '50% 60%', duration: .25, ease: 'back.out(3)', yoyo: true, repeat: 1 }, a + 4.1);
+  bigStamp(tl, 'PASSA!', '#046A38', a + 5, 3.4); punch(tl, a + 5.15);
+  cap(tl, 'Passa!<small>Os cinzentos abstiveram-se. Não contam. <button class="fonte" data-f="passa">fonte</button></small>', a + 6.2, 2.8);
+  tl.fromTo(abst, { scale: 1 }, { scale: 1.6, duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, stagger: { amount: .7, from: 'center' }, immediateRender: false }, a + 6.7);
+  // 116 is not needed: part 1's counter slides into the well over the 100 : 90, and a soft ink line crosses it out
+  cap(tl, 'Para uma lei, <span class="k">não é preciso 116</span>.<small>Basta haver mais sins do que nãos. Os 116 são para coisas raras: derrubar um Governo, insistir depois de um veto. <button class="fonte" data-f="p116">fonte</button></small>', b, 4);
+  fr(tl, L116, { opacity: 0 }, { opacity: 1, duration: .3 }, b + .4); fr(tl, L116i, { x: 34 }, { x: 0, duration: .55, ease: 'back.out(1.8)' }, b + .4);
+  fr(tl, L116x, { strokeDashoffset: 70 }, { strokeDashoffset: 0, duration: .35, ease: 'none' }, b + 1.5);
+  fr(tl, L116i, { opacity: 1 }, { opacity: .45, duration: .3 }, b + 1.85);
+  tl.fromTo('#tallyG', { scale: 1 }, { scale: 1.08, transformOrigin: '50% 50%', duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, b + 2.4);
+  // parties vote together: back to the party colours, then each wedge stands up as one, left to right
+  const c = b + 4.6;
+  tl.to(L116, { opacity: 0, duration: .3, ease: 'power2.in' }, c - .3); cardsDown(tl, c - .3);
+  cap(tl, 'Quase sempre, os deputados de cada partido <span class="k">votam juntos</span>.<small>Vota-se de pé ou sentado. <button class="fonte" data-f="juntos">fonte</button></small>', c, 3.8);
+  ORDER.forEach((id, k) => standUp(tl, [id], c + .6 + k * .5));
+  standUp(tl, ORDER, c + 3.4, 3);
+  tl.to({}, { duration: .2 }, c + 4);
+});
+/* ---------------- 2 · the thread: your Moinho seat, then you get an idea */
+seg(tl => {
+  const a = phase(tl, 1, 0, vb(you.x, you.y));
+  tl.to('#labels', { opacity: 0, duration: .5 }, .2);
+  camTo(tl, THREAD, .2, 2); focusParties(tl, ['moinho'], .6, .6);
+  // João sits there now (part 1's ending): his face on the seat, his name over it
+  cap(tl, 'Lembras-te da Inês e do João, do <span class="k">Moinho</span>?', a, 2.8);
+  fr(tl, you.f, { opacity: 1 }, { opacity: 0, duration: .1 }, a + .3); tl.set(TH.joao.o, { opacity: 1 }, a + .3); pop(tl, TH.joao.i, a + .3, .45, 'back.out(2.4)');
+  tl.set(TH.tJ.o, { opacity: 1 }, a + .7); pop(tl, TH.tJ.i, a + .7, .4);
+  tl.to(TH.joao.i, { keyframes: [{ scaleY: .88, duration: .12, ease: 'power2.in' }, { y: -5, scaleY: 1.04, duration: .18, ease: 'power1.out' }, { y: 0, scaleY: 1, duration: .2, ease: 'power2.in' }] }, a + 1.6);
+  // …now the seat is yours: the face squashes and comes back as yours, the name becomes TU
+  const y = a + 3;
+  cap(tl, 'Agora imagina que o lugar é <span class="k">teu</span>.', y, 3);
+  tl.to(TH.joao.i, { scaleY: .1, duration: .15, ease: 'power2.in' }, y + .3).set(TH.joao.o, { opacity: 0 }, y + .45).set(TH.me.o, { opacity: 1 }, y + .45);
+  fr(tl, TH.me.i, { scaleY: .1 }, { scaleY: 1, duration: .45, ease: 'back.out(2.4)' }, y + .45);
+  tl.to(TH.tJ.i, { scale: 0, duration: .2, ease: 'power2.in' }, y + .3).set(TH.tJ.o, { opacity: 0 }, y + .5).set(TH.tU.o, { opacity: 1 }, y + .5); pop(tl, TH.tU.i, y + .5, .45);
+  tl.to(halo, { opacity: 1, duration: .4 }, y + .7);
+  // aha: the TU tag steps aside, the bulb flickers on over your seat, the rays turn
+  const i = y + 3.1;
+  tl.to(TH.tU.i, { scale: 0, duration: .25, ease: 'power2.in' }, i - .2);
+  tl.fromTo('#p3bulb', { opacity: 0, scale: .4, transformOrigin: '50% 100%' }, { keyframes: { opacity: [0, 1, .3, 1, .6, 1] }, scale: 1, duration: .55, ease: 'back.out(2.4)', immediateRender: false }, i)
+    .fromTo('#p3rays', { scale: 0, rotation: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: .45, ease: 'back.out(2.4)', immediateRender: false }, i + .4)
+    .to('#p3rays', { rotation: 60, duration: 2, ease: 'none' }, i + .4);
+  fr(tl, TH.me.i, { y: 0 }, { keyframes: [{ y: -6, duration: .2, ease: 'power1.out' }, { y: 0, duration: .22, ease: 'power2.in' }] }, i + .1);
+  cap(tl, 'Tens uma <span class="g">ideia</span>!', i + .2, 0).id = 'cIdea';
+  tl.to({}, { duration: .4 }, i + 2);
+}, K, 40);
+
+/* ---------------- TAP 1 · the idea */
+let IDEA;
+$('#ideas').innerHTML = Object.entries(IDEAS).map(([k, v]) => `<button data-k="${k}"><svg viewBox="0 0 40 40" aria-hidden="true">${ICON[k]}</svg>${v.short}</button>`).join('');
+$$('#ideas button').forEach(b => b.onclick = () => { if (IDEA) return; IDEA = b.dataset.k; closeGate(false); buildAfterIdea(); });
+openGate($('#gIdea'));
+
+const textOf = (k, take = {}) => IDEAS[k].p.map((s, i) => take[i] || s).join(' ');
+function buildAfterIdea() {
+  heroText($('#ptext'), textOf(IDEA)); IDEAS[IDEA].p.forEach((s, k) => cardText(COMMR.cards[k].old, s)); const SEG3 = segs.length;
+  /* ---------------- 3 · the bill is born; who can propose one; the Mesa admits it */
+  seg(tl => {
+    tl.to('#cIdea', { opacity: 0, duration: .3 }, 0).to(halo, { opacity: 0, duration: .3 }, 0);
+    tl.to(TH.me.o, { opacity: 0, duration: .2 }, .5).fromTo(you.f, { opacity: 0 }, { opacity: 1, duration: .2, immediateRender: false }, .5);
+    tl.to('#p3bulb', { keyframes: { rotation: [-10, 10, -10, 10, 0], easeEach: 'sine.inOut' }, transformOrigin: '50% 100%', duration: .5 }, .1)
+      .to('#p3bulb', { scale: 1.6, opacity: 0, duration: .3, ease: 'power2.in' }, .6);
+    tl.set(pp, { x: BULB.x, y: BULB.y, s: 0, r: -25 }, .7).to(pp, { s: .72, r: 0, duration: .5, ease: 'back.out(2.4)' }, .75);
+    mood(tl, 'grin', .8);
+    // the seats step back (one focal point: the bill), the camera keeps the top row under the caption band
+    dimSeats(tl, 1.1, .3, .8); camTo(tl, BORN, .9, 1.8);
+    hopTo(tl, { x: 200, y: 505 }, 1.5, .9, 34);
+    cap(tl, 'A tua ideia vira um <span class="g">projeto de lei</span>.', 1, 2.6);
+    wave(tl, 2.5, 1); mood(tl, 'smile', 3.9);
+    // who can propose: the camera drops to a row on the floor below the Mesa; the first proposer pops during the move
+    tl.to('#p3line', { opacity: 1, duration: .01 }, 3.6).to('#mesa', { opacity: 0, duration: .4 }, 3.8); camTo(tl, LINECAM, 3.6, 1.8);
+    cap(tl, 'Quem pode propor uma lei?<small>Os deputados, as assembleias dos Açores e da Madeira, e os cidadãos: basta juntarem 20 000 assinaturas. <button class="fonte" data-f="propor">fonte</button></small>', 4.2, 4);
+    WHO.slots.slice(0, 3).forEach((w, k) => { const t = 4.4 + k * .6; pop(tl, w.o, t, .5, 'back.out(1.8)'); if (k < 2) pop(tl, w.m, t + .35, .4); });
+    fr(tl, ['#p3cnt', '#p3cntL'], { opacity: 0 }, { opacity: 1, duration: .3 }, 6.0); fr(tl, CNT, { n: 0 }, { n: 20000, duration: 1.2, ease: 'none' }, 6.0);
+    fr(tl, '#p3cnt', { scale: 1 }, { scale: 1.25, transformOrigin: '50% 70%', duration: .2, ease: 'back.out(3)', yoyo: true, repeat: 1 }, 7.2);
+    tl.to(['#p3cnt', '#p3cntL'], { opacity: 0, y: -6, duration: .3, ease: 'power2.in' }, 7.6); pop(tl, WHO.slots[2].m, 7.9, .4); // the count bows out, then its bill pops (one thing at a time)
+    tl.to(WHO.slots.slice(0, 3).map(w => w.m), { y: -3, duration: .3, ease: 'sine.inOut', yoyo: true, repeat: 1, stagger: .2 }, 7.4);
+    // …and the Government, whose bills nearly always pass: the camera pulls back, part 2's board rises over the row
+    const g = 8.6, gov = WHO.slots[3];
+    cap(tl, '…e o <span class="k">Governo</span>.<small>As propostas do Governo quase sempre passam: 70 em 73. <button class="fonte" data-f="propostas">fonte</button></small>', g, 3.8);
+    pop(tl, gov.o, g + .2, .5, 'back.out(1.8)'); pop(tl, gov.m, g + .55, .4);
+    camTo(tl, RATECAM, g + .9, 1.4);
+    tl.set(RATE.g, { opacity: 1 }, g + 1.3); fr(tl, RATE.i, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .55, ease: 'back.out(1.8)' }, g + 1.3);
+    fr(tl, RATE.A, { scale: 0 }, { scale: 1, duration: .25, ease: 'back.out(2.4)', stagger: { amount: .4 } }, g + 1.7);
+    fr(tl, RATE.A.slice(0, 70), { attr: { fill: '#DDE3DF' } }, { attr: { fill: GREEN }, duration: .1, ease: 'none', stagger: { amount: 1 } }, g + 2.2);
+    pop(tl, RATE.nA, g + 3.2, .4, 'back.out(2.4)', '100% 50%');
+    // deputies' projects: far more of them, and 1 in 4 passes
+    const d = g + 4.2;
+    cap(tl, 'Dos projetos dos deputados, só <span class="g">1 em cada 4</span> passa a 1.ª votação.<small><button class="fonte" data-f="propostas">fonte</button></small>', d, 3.8);
+    fr(tl, RATE.B, { scale: 0 }, { scale: 1, duration: .2, ease: 'back.out(2.4)', stagger: { amount: .8 } }, d + .2);
+    fr(tl, RATE.B.slice(0, 119), { attr: { fill: '#DDE3DF' } }, { attr: { fill: GREEN }, duration: .1, ease: 'none', stagger: { amount: 1.2 } }, d + 1.1);
+    pop(tl, RATE.nB, d + 2.3, .4, 'back.out(2.4)', '100% 50%');
+    fr(tl, RATE.B.slice(119), { opacity: 1 }, { opacity: .45, duration: .5 }, d + 2.6);
+    tl.to(WHO.slots[0].m, { keyframes: { rotation: [-8, 6, -4, 0], easeEach: 'sine.inOut' }, transformOrigin: '50% 100%', duration: .8 }, d + 2.6);
+    // back up to the Mesa: the bill has walked to its spot meanwhile; the seats stay dim, the Mesa is the focus
+    const m = d + 4;
+    tl.to(RATE.i, { opacity: 0, y: 20, duration: .35, ease: 'power2.in' }, m - .45); // gone before the pan: it would cross the Mesa
+    walkTo(tl, SPOT, m - 1.2, 1.4); camTo(tl, MESA, m, 2.2); tl.to(SEAT.filter(s => s.y < MESA_CUT).map(s => s.f), { opacity: 0, duration: .6 }, m);
+    tl.to('#p3line', { opacity: 0, duration: .3 }, m + 1).to('#mesa', { opacity: 1, duration: .4 }, m + 1.2);
+    look(tl, 0, 1.2, m + 1.2, 1);
+    cap(tl, 'Primeiro, a <span class="k">Mesa</span> aceita-o.<small>A Mesa é o Presidente da Assembleia e a equipa que o ajuda a dirigir as reuniões.</small>', m + .4, 4.2);
+    eyes(tl, 1.6, -.6, m + 1.6);
+    tl.to('#par', { y: -6, duration: .15, yoyo: true, repeat: 3 }, m + 2);
+    // the rubber stamp swings in from the Mesa on an arc, thumps, lifts away
+    $('#p3stamper').setAttribute('transform', `translate(${SPOT.x} ${SPOT.y + 6.5}) scale(1.45)`);
+    const S = m + 2.9; // the thump
+    tl.fromTo('#p3stIn', { x: 60, y: -80, rotation: 30, opacity: 0 }, { x: 0, y: -24, rotation: 0, opacity: 1, duration: .5, ease: 'power1.out', immediateRender: false }, S - .69)
+      .to('#p3stIn', { y: 0, duration: .14, ease: 'power2.in' }, S - .14).to('#p3stIn', { x: 40, y: -50, rotation: -20, opacity: 0, duration: .4, ease: 'power2.in' }, S + .21);
+    tl.to(pp, { sq: .82, duration: .07 }, S).to(pp, { sq: 1, duration: .4, ease: 'back.out(2)' }, S + .07)
+      .fromTo('#pstamp', { opacity: 0 }, { opacity: 1, duration: .05, immediateRender: false }, S);
+    mood(tl, 'wow', S, .1); mood(tl, 'grin', S + .5); eyes(tl, 0, 0, S + .4); bounce(tl, S + .6, 12, .34);
+    tl.to({}, { duration: .3 }, S + 1.2);
+  });
+  /* ---------------- 4 · generalidade: count your support first */
+  seg(tl => {
+    const a = phase(tl, 2, 0, heroVb());
+    // under the title card: the stamp fades, the camera pulls back to the whole room, the seats come back
+    tl.to('#pstamp', { opacity: 0, duration: .3 }, .1);
+    camTo(tl, HOME, .1, 1.6); unfocus(tl, .3, .8); look(tl, 0, 0, .3, .8);
+    mood(tl, 'flat', .5); eyes(tl, 0, -1.6, .5);
+    cap(tl, '1.ª votação: <span class="g">na generalidade</span>.<small>Vota-se a ideia. <button class="fonte" data-f="votacoes">fonte</button></small>', a, 2.8);
+    tl.to('#par', { y: -6, duration: .15, yoyo: true, repeat: 3 }, a + .6); dart(tl, a + .4, 1.8); tl.to('#labels', { opacity: 1, duration: .4 }, a + .2);
+    // the forecast: every seat gets a hollow ring (yours first, then outward), a hollow tally counts beside the bill
+    const h = a + 3, near = [...SEAT.keys()].sort((p, q) => Math.hypot(SEAT[p].x - you.x, SEAT[p].y - you.y) - Math.hypot(SEAT[q].x - you.x, SEAT[q].y - you.y));
+    cap(tl, 'Antes de ir a votos, <span class="k">contas apoios</span>.<small>Só o Moinho: 24 sim, 206 não. Assim, a tua ideia morria.</small>', h, 5);
+    tl.to(SEAT.map(s => s.f), { opacity: .3, duration: .4 }, h + .2).to('#labels', { opacity: 0, duration: .3 }, h + .2).to('#mesa', { opacity: 0, duration: .4 }, h + 1.6);
+    tl.fromTo(near.map(i => RING[i]), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: 'back.out(2.4)', stagger: { amount: 1.4 }, immediateRender: false }, h + .3);
+    fr(tl, FCT.g, { opacity: 0 }, { opacity: 1, duration: .2 }, h + .5); pop(tl, [FCT.f.i, FCT.c.i], h + .5, .45, 'back.out(2.4)', '50% 50%');
+    fr(tl, FC, { f: 0, c: 0 }, { f: 24, c: 206, duration: 1.4, ease: 'none' }, h + .5);
+    eyes(tl, -1.4, .4, h + .8); eyes(tl, 1.6, .4, h + 1.6);
+    // close: the bill reads its own count, and wilts
+    camTo(tl, TWO, h + 2, 1.2);
+    mood(tl, 'sad', h + 2.6, .4); tl.to(pp, { sq: .9, duration: .6, ease: 'power2.out' }, h + 2.6); arms(tl, -8, -8, h + 2.6, .6, 'power2.out'); eyes(tl, -1, 1.4, h + 2.6);
+    tl.fromTo('#ptear', { y: 0, opacity: 0 }, { keyframes: { y: [0, 4, 9, 14], opacity: [0, 1, 1, 0] }, duration: 1.6, immediateRender: false }, h + 3.1);
+    // help: back to the room in its party colours (no forecast while you ask), the bill walks to the middle and calls out
+    const p = h + 5.4;
+    tl.to(RING, { opacity: 0, duration: .4 }, p).to(FCT.g, { opacity: 0, duration: .3 }, p).to(SEAT.map(s => s.f), { opacity: 1, duration: .5 }, p + .2);
+    camTo(tl, HELP, p, 1.6); tl.to('#mesa', { opacity: 1, duration: .4 }, p + .6);
+    tl.to(pp, { sq: 1, duration: .4, ease: 'back.out(2)' }, p); arms(tl, 0, 0, p); mood(tl, 'smile', p + .1); eyes(tl, 0, -1, p + .1);
+    walkTo(tl, MID, p + .2, 1.6);
+    cap(tl, 'Precisas de <span class="k">ajuda</span>.', p + .2, 0).id = 'cHelp';
+    arms(tl, 38, 38, p + 1.9, .35); eyes(tl, -1.8, -1.2, p + 1.9); eyes(tl, 1.8, -1.2, p + 2.5);
+    tl.to({}, { duration: .3 }, p + 2.9);
+  }, K, 40);
+  glide(SEG3, 1.5); openGate($('#gHelp')); renderHelp();
+}
+
+/* ---------------- TAP 2 · asking for help (live, outside the timeline; the room stays in party colours: only the wedge you
+   asked reacts, and the hero reacts through LIVE, which always returns to 0) */
+const deal = {}, LIVE_TW = [];
+function score() { let f = 24, c = 0, a = 0; for (const id of OTHERS) deal[id] === 'yes' ? f += PARTIES[id].seats : deal[id] === 'abs' ? a += PARTIES[id].seats : c += PARTIES[id].seats; return { f, c, a }; }
+const STATE = { yes: 'SIM', no: 'NÃO', abs: 'ABSTÉM-SE' };
+function renderHelp() {
+  $('#ps').innerHTML = OTHERS.map(id => `<button data-id="${id}" class="${deal[id] || ''}">${chip(id)}${PARTIES[id].name}<br><span style="color:var(--muted);font-weight:600">${PARTIES[id].seats}</span>` +
+    (deal[id] ? `<span class="st" style="color:${deal[id] === 'yes' ? 'var(--f)' : deal[id] === 'no' ? 'var(--c)' : '#8A948E'}">${STATE[deal[id]]}</span>` : '') + `</button>`).join('');
+  $$('#ps button').forEach(b => b.onclick = () => ask(b.dataset.id));
+  const { f, c, a } = score(), need = c - f + 1;
+  $('#sF').textContent = f; $('#sC').textContent = c; $('#sA').textContent = a;
+  $('#sN').textContent = need > 0 ? `Faltam ${need}` : 'Já chega!'; $('#sN').classList.toggle('ok', need <= 0); $('#goVote').hidden = need > 0;
+}
+const wedgeFs = id => seatsBy(id).map(s => s.f);
+function ask(id) {
+  const a = IDEAS[IDEA].ans[id], p = PARTIES[id], b = $('#bubble'), who = `${chip(id, 'who')}<b style="color:${dark(p.color)}">${p.name}:</b>`;
+  LIVE_TW.push(gsap.fromTo(wedgeFs(id), { scale: 1 }, { scale: 1.45, duration: .22, yoyo: true, repeat: 1, stagger: { amount: .35, from: 'center' } }));
+  if (deal[id]) { b.innerHTML = `${who} ` + (deal[id] === 'yes' ? '«Combinado, votamos contigo!»' : deal[id] === 'abs' ? `«Abstemo-nos. ${a.abs}»` : `«Não. ${a.no}»`); return; }
+  if (a.no) { deal[id] = 'no'; b.innerHTML = `${who} «Não. ${a.no}»`; gsap.fromTo(b, { x: -8 }, { x: 0, duration: .5, ease: 'back.out(3)' });
+    LIVE_TW.push(gsap.fromTo(LIVE, { r: 0 }, { keyframes: { r: [-6, 5, -3, 0] }, duration: .5 })); renderHelp(); return; }
+  if (a.abs) { deal[id] = 'abs'; b.innerHTML = `${who} «Abstemo-nos. ${a.abs}»<br><span style="color:var(--muted)">Quem se abstém não conta: há menos nãos.</span>`;
+    gsap.from(b, { scale: .92, opacity: 0, duration: .3, ease: 'back.out(2)' }); renderHelp(); return; }
+  const old = IDEAS[IDEA].p[a.i];
+  b.innerHTML = `${who} «Ajudamos, se mudares <del>${old}</del> → <ins>${a.to}</ins>»<div class="row"><button class="btn" data-r="0">Não</button><button class="btn g" data-r="1">Combinado!</button></div>`;
+  gsap.from(b, { scale: .92, opacity: 0, duration: .3, ease: 'back.out(2)' });
+  b.querySelectorAll('[data-r]').forEach(x => x.onclick = () => {
+    if (x.dataset.r === '1') { deal[id] = 'yes'; b.innerHTML = `${who} «Combinado!»`;
+      LIVE_TW.push(gsap.fromTo(LIVE, { hop: 0 }, { hop: 16, duration: .18, ease: 'power1.out', yoyo: true, repeat: 1 }));
+      if (score().f > score().c) LIVE_TW.push(gsap.to('#mouth', { attr: { d: MOOD.grin[0] }, duration: .3 }));
+    } else b.innerHTML = `Sem acordo com ${p.name}. Tenta outro.`;
+    renderHelp(); });
+}
+// only with more sins than nãos: the button is hidden otherwise, but a hidden button can still be clicked from script
+let HELPED = false;
+$('#goVote').onclick = () => { const { f, c } = score(); if (HELPED || f <= c) return; HELPED = true; closeGate(false); buildAfterHelp(); };
+
+/* ---------------- after the help */
+function buildAfterHelp() {
+  const ans = IDEAS[IDEA].ans, allies = OTHERS.filter(k => deal[k] === 'yes'), absts = OTHERS.filter(k => deal[k] === 'abs');
+  const take = Object.fromEntries(allies.map(id => [ans[id].i, ans[id].to])), text = textOf(IDEA, take);
+  heroText($('#pnew'), text); setLines($('#newsText'), wrapText(text, 24), 88, 15.5, 11.5);
+  allies.forEach(id => cardText(COMMR.cards[ans[id].i].neu, ans[id].to));
+  const finalColor = s => s.party === 'moinho' || deal[s.party] === 'yes' ? GREEN : deal[s.party] === 'abs' ? GREY : RED;
+  const allyDots = allies.flatMap(seatsBy).map(s => s.f), nSim = SEAT.filter(s => finalColor(s) === GREEN).length, nNao = SEAT.filter(s => finalColor(s) === RED).length;
+  // the taps animated the room and the face live, outside the timeline: put them back (only the taps' own tweens: killTweensOf
+  // would also kill the timeline's), so the timeline owns every frame again
+  LIVE_TW.forEach(t => t.kill()); Object.assign(LIVE, { hop: 0, r: 0 }); gsap.set(SEAT.map(s => s.f), { scale: 1 }); // a pulse killed mid-way would freeze its seats at ×1.45
+  $('#mouth').setAttribute('d', MOOD.smile[0]);
+  // the personal end card
+  const name = ids => ids.map(a => PARTIES[a].name).join(' e ');
+  $('#mine').innerHTML = `A tua ideia: <q>${text}</q><br>Passou <b style="color:var(--f)">${nSim}</b>–<b style="color:var(--c)">${nNao}</b> · ${allies.length} ${allies.length === 1 ? 'aliado' : 'aliados'} · ${3 - allies.length} de 3 frases iguais.`;
+  const SEG5 = segs.length;
+  /* ---------------- 5 · the real generalidade vote */
+  seg(tl => {
+    tl.to('#cHelp', { opacity: 0, duration: .3 }, 0); mood(tl, 'grin', .02, .2);
+    arms(tl, 0, 0, .1); walkTo(tl, SPOT, .2, 1.4); eyes(tl, 0, -1.4, 1.6); tl.to(halo, { opacity: 1, duration: .4 }, .4);
+    cap(tl, 'Agora, a votação <span class="g">a sério</span>.<small>Na generalidade, com os teus aliados.</small>', .5, 3.4); mood(tl, 'flat', .9);
+    vote(tl, finalColor, 1.4, 2.6); dart(tl, 1.6); p3holdT(tl, finalColor, 4, 7.4);
+    mood(tl, 'grin', 4); cheer(tl, 4.1);
+    bigStamp(tl, 'PASSA!', '#046A38', 4.15, 3); punch(tl, 4.3);
+    cap(tl, 'Passou a <span class="g">1.ª votação</span>!<small>Com a ajuda de ' + name(allies) + '.' + (absts.length ? ' Abstenção: ' + name(absts) + '.' : '') + '</small>', 4.4, 3);
+    tl.fromTo(allyDots, { scale: 1 }, { scale: 1.5, duration: .22, ease: 'power2.out', yoyo: true, repeat: 1, stagger: { amount: .9, from: 'center' }, immediateRender: false }, 5.1);
+    standUp(tl, ['moinho', ...allies], 5.2, 5);
+    eyes(tl, 0, -1.8, 5.1); bounce(tl, 5.7, 12); arms(tl, 0, 0, 6.3, .4, 'power2.inOut'); mood(tl, 'smile', 6.6);
+    cardsDown(tl, 7.2); tl.to(halo, { opacity: 0, duration: .3 }, 7.2);
+  });
+  /* ---------------- 6 · especialidade: an iris opens around the bill and carries it to the committee room */
+  const C = COMMR, xs = Object.fromEntries(ORDER.map((id, k) => [id, DEPX[k]]));
+  seg(tl => {
+    const a = phase(tl, 3, 0, heroVb());
+    tl.to('#labels', { opacity: 0, duration: .4 }, .2);
+    tl.fromTo(IR, { r: 0 }, { r: 44, duration: .45, ease: 'back.out(2)', immediateRender: false }, .2).to(IR, { r: 620, duration: 1.5, ease: 'power2.in' }, .9);
+    hopTo(tl, { x: COMM.x, y: COMM.y, s: .7 }, .75, 1.5, 60); camTo(tl, COMMCAM, .7, 1.8);
+    tl.fromTo('.p3dep', { y: 0 }, { y: -4, duration: .2, yoyo: true, repeat: 1, stagger: .12, ease: 'power2.out', immediateRender: false }, 2.2);
+    // each artigo on a card; each party's weight in the room on the table front
+    cap(tl, 'Na especialidade, vota-se <span class="g">cada artigo</span>.<small>Cada artigo é uma parte numerada da lei. Numa comissão: poucos deputados, mas cada partido vota com o peso que tem na Assembleia.</small>', a, 4.6);
+    C.cards.forEach((c, k) => pop(tl, c.c, a + .5 + k * .35, .45, 'back.out(2.4)', '50% 50%'));
+    eyes(tl, -1.8, -1.8, a + .6); eyes(tl, 1.8, -1.8, a + 1.3); eyes(tl, 0, -1.8, a + 2);
+    C.wts.forEach((w, k) => pop(tl, w, a + 2.2 + k * .22, .4, 'back.out(2.4)', '50% 50%'));
+    // the agreed changes: each ally's pencil flies to its card, strikes the old phrase, the agreed one appears
+    const e = a + 4.8;
+    cap(tl, 'Muda o que combinaste com os aliados.<small>Pode demorar meses.</small>', e, 6.4);
+    allies.forEach((id, k) => { const { o, i } = PENS[k], card = C.cards[ans[id].i], cx = ARTX[ans[id].i], x0 = xs[id], y0 = 262, t = e + .4 + k * 1.3;
+      o.setAttribute('transform', `translate(${x0} ${y0})`); const dx = cx - 28 - x0, dy = 226 + 6 - y0;
+      // strike lines under the old phrase (built now: the card text is final)
+      const L = wrapText(IDEAS[IDEA].p[ans[id].i], 14).slice(0, 2), lines = L.map((l, j) => { const w = l.length * 3.5 + 2, y = (L.length === 1 ? 7 : 2.6) + j * 9 - 2.6;
+        const p = el('path', { d: `M${-w / 2} ${y}h${w}`, stroke: INK, 'stroke-width': 1.3, 'stroke-linecap': 'round' }, card.strike); gsap.set(p, { strokeDasharray: w, strokeDashoffset: w }); return p; });
+      tl.fromTo(i, { x: 0, y: 0, rotation: 0, opacity: 0 }, { x: dx * .5, y: dy - 26, rotation: dx > 0 ? 20 : -20, opacity: 1, duration: .35, ease: 'power1.out', immediateRender: false }, t)
+        .to(i, { x: dx, y: dy, duration: .25, ease: 'power2.in' }, t + .35)
+        .to(i, { keyframes: { x: [dx + 18, dx + 34, dx + 50], y: [dy, dy + 1, dy], easeEach: 'sine.inOut' }, duration: .6 }, t + .6)
+        .to(i, { x: 0, y: 0, rotation: 0, opacity: 0, duration: .45, ease: 'power2.in' }, t + 1.3);
+      lines.forEach((p, j) => fr(tl, p, { strokeDashoffset: +p.getAttribute('stroke-dasharray') }, { strokeDashoffset: 0, duration: .3, ease: 'none' }, t + .6 + j * .25));
+      tl.to([card.old, card.strike], { opacity: 0, scaleY: .2, transformOrigin: '50% 50%', duration: .2, ease: 'power2.in' }, t + 1.15);
+      fr(tl, card.neu, { opacity: 0, scale: .5, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .4, ease: 'back.out(2.4)' }, t + 1.35);
+      tl.set(C.dep[id], { attr: { href: '#char-p-look' } }, t).set(C.dep[id], { attr: { href: '#char-p' } }, t + 1.6); });
+    mood(tl, 'wow', e + .5); mood(tl, 'grin', e + 2.4); eyes(tl, 0, -2, e + .5);
+    // article by article: the room votes each card (yours and your allies clap, the others sit), its tick pops; the months go by
+    const v = e + .6 + allies.length * 1.3, yesIds = ['moinho', ...allies];
+    yesIds.forEach(id => tl.set(C.dep[id], { attr: { href: '#char-p-clap' } }, v));
+    C.cards.forEach((c, k) => { const t = v + .2 + k * .6; tl.fromTo(yesIds.map(id => C.dep[id]), { y: 0 }, { y: -5, duration: .15, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false }, t);
+      fr(tl, c.tick, { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.4)' }, t + .25); });
+    yesIds.forEach(id => tl.set(C.dep[id], { attr: { href: '#char-p' } }, v + 2.2));
+    ['fev', 'mar', 'abr', 'mai', 'jun'].forEach((mo, i) => { const t = v + .1 + i * .42;
+      tl.to('#p3calPage', { scaleY: 0, transformOrigin: '50% 0%', duration: .17, ease: 'power2.in' }, t).set('#p3calM', { textContent: mo }, t + .17).to('#p3calPage', { scaleY: 1, duration: .19, ease: 'back.out(2)' }, t + .19); });
+    tl.to('#p3clkM', { rotation: 1440, transformOrigin: '50% 100%', duration: 2.2, ease: 'none' }, v).to('#p3clkH', { rotation: 120, transformOrigin: '50% 100%', duration: 2.2, ease: 'none' }, v);
+    tl.to(pp, { keyframes: { tap: [0, -22, 0, -22, 0, -22, 0], easeEach: 'sine.inOut' }, duration: 1.8 }, v + .1);
+    // the cards fly into the bill: its text becomes the agreed text (a snap at the landing, with a squash)
+    const f = v + 2.4;
+    C.cards.forEach((c, k) => tl.to(c.c, { x: COMM.x - ARTX[k], y: COMM.y - 226, scale: .15, opacity: 0, duration: .5, ease: 'power2.in' }, f + k * .1));
+    tl.set('#ptext', { opacity: 0 }, f + .7).set('#pnew', { opacity: 1 }, f + .7);
+    tl.to(pp, { sq: .86, duration: .08 }, f + .7).to(pp, { sq: 1, duration: .35, ease: 'back.out(2)' }, f + .78);
+    mood(tl, 'grin', f + .7, .15); eyes(tl, 0, 0, f + .7); bounce(tl, f + 1, 10, .32);
+    tl.to({}, { duration: .3 }, f + 1.4);
+  });
+  /* ---------------- 7 · votação final global */
+  seg(tl => {
+    const a = phase(tl, 4, 0, heroVb());
+    // under the title card: the iris closes on the bill as it hops home
+    tl.to(IR, { r: 40, duration: 1.3, ease: 'power2.inOut' }, 0).to(IR, { r: 0, duration: .3, ease: 'power2.in' }, 1.3);
+    hopTo(tl, { x: SPOT.x, y: SPOT.y, s: .72 }, .15, 1.3, 60); camTo(tl, HOME, 0, 1.6); tl.to('#labels', { opacity: 1, duration: .5 }, 1.2);
+    mood(tl, 'flat', 1.5); eyes(tl, 0, -1.6, 1.5); tl.to(halo, { opacity: 1, duration: .4 }, 1.4);
+    cap(tl, '3.ª votação: a <span class="g">votação final global</span>.<small>Sim ou não à lei inteira.</small>', a, 3);
+    vote(tl, finalColor, a + .6, 1.8, true); dart(tl, a + .7, 1.6); p3holdT(tl, finalColor, a + 2.4, a + 7);
+    bigStamp(tl, 'PASSA!', '#046A38', a + 2.65, 1.6); punch(tl, a + 2.8); // short: the close-up comes after it
+    // close: the cheer, at a size you can see
+    camTo(tl, TWO2, a + 4.3, .9); tl.to('#labels', { opacity: 0, duration: .3 }, a + 4.3);
+    mood(tl, 'grin', a + 2.9); cheer(tl, a + 3.1); cheer(tl, a + 5, 22);
+    cap(tl, '129 de 130 <span class="g">passaram</span>.<small>Na votação final global, quase nenhuma lei cai. <button class="fonte" data-f="vfg">fonte</button></small>', a + 3.2, 3.4);
+    bounce(tl, a + 5.8, 10); arms(tl, 0, 0, a + 6.2, .4, 'power2.inOut'); mood(tl, 'smile', a + 6.3);
+    camTo(tl, HOME, a + 6.4, 1); cardsDown(tl, a + 6.6); tl.to(halo, { opacity: 0, duration: .3 }, a + 6.6);
+    tl.to({}, { duration: .2 }, a + 7.2);
+  });
+  /* ---------------- 8 · Belém: along the road, through the door, onto the President's desk */
+  seg(tl => {
+    const a = phase(tl, 5, 0, heroVb());
+    eyes(tl, -1.4, -1.4, 0); wave(tl, .05, .5); // a goodbye to the room, then off
+    tl.to('#p3ext', { opacity: 1, duration: .5 }, 0).to('#p3road1', { strokeDashoffset: 0, duration: 1.4, ease: 'none' }, .1);
+    tl.to('#labels', { opacity: 0, duration: .5 }, .6);
+    walkPath(tl, $('#p3road1'), .7, 2.8, .72, .3); camTo(tl, EXT, .8, 2.7);
+    cap(tl, 'Agora vai a <span class="g">Belém</span>.<small>O Presidente tem 20 dias.</small>', a, 6);
+    tl.to(pp, { o: 0, duration: .3 }, 3.5).to('#p3belLab', { opacity: 0, duration: .3 }, 3.5); // the label would blow up in the push
+    camTo(tl, PUSH, 3.5, 1.1, 'power2.in');
+    tl.fromTo('#p3inside', { opacity: 0 }, { opacity: 1, duration: .35, immediateRender: false }, 4.3);
+    camTo(tl, IN, 4.6, .9, 'power2.out');
+    const enter = RU(450, 620.6), floor = RU(336, 620.6), desk = RU(296, 438.6), lie = RU(222, 438.6);
+    tl.set(pp, { x: enter.x, y: enter.y, s: S_IN, sq: 1, hop: 0, r: 0, ex: -1.6, ey: 0 }, 4.5).to(pp, { o: 1, duration: .3 }, 4.6);
+    walkTo(tl, floor, 4.6, .7); hopTo(tl, desk, 5.45, .7, 46); eyes(tl, -1.8, -.8, 6.2);
+    pop(tl, '#p3cal20', 5.2, .5, 'back.out(2.4)', '50% 0%');
+    tl.to('#p3cal20', { keyframes: { rotation: [7, -5, 3, 0], easeEach: 'sine.inOut' }, transformOrigin: '50% 0%', duration: 1 }, 5.7)
+      .to('#p3day', { scale: 1.25, transformOrigin: '50% 60%', duration: .2, ease: 'back.out(3)', yoyo: true, repeat: 1 }, 6);
+    $$('.p3tear').forEach((p, k) => { const t = 6.4 + k * .4; tl.set('#p3day', { textContent: 19 - k }, t)
+      .fromTo(p, { opacity: 1, x: 0, y: 0, rotation: 0, transformOrigin: '20% 0%' }, { x: k % 2 ? -26 : 30, y: 210, rotation: k % 2 ? -38 : 44, duration: .75, ease: 'power2.in', immediateRender: false }, t)
+      .to(p, { opacity: 0, duration: .15 }, t + .62); });
+    // what he could do: a thought bubble. First the Tribunal Constitucional (the scales weigh), then a veto.
+    const tc = a + 6.2;
+    tl.to('#p3cal20', { opacity: 0, duration: .3, ease: 'power2.in' }, tc - .2);
+    cap(tl, 'Nos primeiros <span class="k">8 dias</span>, pode pedir ao Tribunal Constitucional.<small>Se os juízes disserem que não respeita a Constituição, tem de vetar. <button class="fonte" data-f="tc">fonte</button></small>', tc, 4);
+    eyes(tl, 1.8, -2, tc + .4);
+    tl.fromTo('.p3trail', { scale: 0 }, { scale: 1, duration: .3, ease: 'back.out(2.4)', stagger: .15, immediateRender: false }, tc + .5);
+    pop(tl, '#p3bubBox', tc + .8, .5, 'back.out(1.8)', '20% 100%');
+    tl.to('#p3beam', { keyframes: { rotation: [-9, 7, -4, 2, 0], easeEach: 'sine.inOut' }, duration: 2 }, tc + 1.3);
+    // the veto: a stamp (a small lift first), then 116 who insist: the pill turns green, the pen comes back
+    const v = tc + 4.4;
+    cap(tl, 'Ou pode <span class="k">vetar</span>.<small>Mas se 116 deputados insistirem, tem de assinar. Algumas leis precisam de 2/3. <button class="fonte" data-f="veto2">fonte</button></small>', v, 4.8);
+    tl.to('#p3bubTC', { opacity: 0, scale: .8, transformOrigin: '50% 50%', duration: .3, ease: 'power2.in' }, v + .1);
+    tl.set('#p3bubVeto', { opacity: 1 }, v + .5);
+    fr(tl, '#p3bubVetoIn', { scale: 2.4, rotation: -14, opacity: 0, svgOrigin: '320 214' }, { scale: 1, rotation: -6, opacity: 1, svgOrigin: '320 214', duration: .45, ease: 'back.out(2)' }, v + .5);
+    mood(tl, 'wow', v + .6, .12); mood(tl, 'flat', v + 1.2); eyes(tl, 1.4, -2, v + .6);
+    pop(tl, '#p3bub116', v + 1.6, .45, 'back.out(2.4)', '50% 50%');
+    tl.to('#p3bub116r', { attr: { fill: '#2E8540' }, duration: .15 }, v + 2.5)
+      .fromTo('#p3bub116', { scale: 1 }, { scale: 1.15, transformOrigin: '30% 50%', duration: .18, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, v + 2.5);
+    tl.to('#p3bubVeto', { opacity: 0, duration: .25, ease: 'power2.in' }, v + 2.9);
+    tl.set('#p3bubPen', { opacity: 1 }, v + 3.1); fr(tl, '#p3bubPen', { scale: 0, rotation: 60, svgOrigin: '320 214' }, { scale: 1, rotation: 35, svgOrigin: '320 214', duration: .45, ease: 'back.out(2.4)' }, v + 3.1);
+    mood(tl, 'smile', v + 3.1);
+    tl.to(['#p3bubBox', '.p3trail'], { scale: 0, duration: .35, ease: 'power2.in', stagger: { each: .08, from: 'end' } }, v + 4.3);
+    // he signs: the bill lies down on his paper (the pen hand is drawn again above it), then springs up signed
+    const s = v + 4.6;
+    eyes(tl, -1.6, .6, s);
+    tl.to(pp, { sq: .2, duration: .45, ease: 'power2.inOut' }, s).to(pp, { x: lie.x, duration: .5, ease: 'power2.inOut' }, s + .45);
+    tl.fromTo('#p3insideTop', { opacity: 0 }, { opacity: 1, duration: .15, immediateRender: false }, s + .5).to('#p3insideTop', { opacity: 0, duration: .15 }, s + 2.3);
+    tl.fromTo('#sign', { strokeDashoffset: 40 }, { strokeDashoffset: 0, duration: 1.2, ease: 'none', immediateRender: false }, s + .95);
+    cap(tl, 'Assinou!<small>Diz-se que o Presidente <b>promulgou</b> a lei.</small>', s + .9, 3);
+    // it springs up already hopping aside, so it never stands in front of the President's face
+    hopTo(tl, RU(304, 438.6), s + 2.45, .6, 26); mood(tl, 'wow', s + 2.3, .15); mood(tl, 'grin', s + 2.9); eyes(tl, 0, 0, s + 2.5);
+    arms(tl, 108, 108, s + 3.2); bounce(tl, s + 3.3, 18, .4); arms(tl, 0, 0, s + 3.9, .4, 'power2.inOut');
+    tl.to({}, { duration: .1 }, s + 4.1);
+  });
+  /* ---------------- 9 · out of Belém, to the Imprensa Nacional: the bill goes through the press and comes out as law */
+  seg(tl => {
+    const a = phase(tl, 6, 0, { x: 200, y: 420 });
+    // under the card: it hops off the desk and out of the door; the camera pulls back out of Belém; the bubble and inside are gone
+    hopTo(tl, RU(372, 620.6), .1, .6, 40); tl.to(pp, { o: 0, duration: .2 }, .75);
+    tl.to('#p3inside', { opacity: 0, duration: .35 }, .6); camTo(tl, EXT, .5, 1.1, 'power2.inOut');
+    tl.fromTo('#p3belLab', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, 1.3);
+    // out of the door, in front of it, in its own paper colour; then along the second road
+    const door = { x: 620, y: 556 - 54 * .3 };
+    tl.set(pp, { x: door.x, y: door.y, s: .3, sq: 1, hop: 0, r: 0, ex: 1.8, ey: 0 }, 1).to(pp, { o: 1, duration: .25 }, 1.05);
+    tl.to('#p3road1', { opacity: 0, duration: .3 }, 1).to('#p3road2', { strokeDashoffset: 0, duration: 1.2, ease: 'none' }, 1.1);
+    walkPath(tl, $('#p3road2'), 1.4, 2.6, .3, .5); camTo(tl, PRESSCAM, 1.6, 2.4);
+    tl.to('#p3belG', { opacity: 0, duration: .5 }, 3.4); // Belém has done its part: gone before the Diário appears
+    cap(tl, 'Por fim, o <span class="g">Diário da República</span>.<small>Uma lei só vale depois de publicada.</small>', a, 4.8);
+    // into the hopper
+    const h = 4.2;
+    eyes(tl, .8, -1.8, h - .2); hopTo(tl, { x: 1041, y: 392 }, h, .7, 46, false); mood(tl, 'wow', h + .4);
+    tl.to(pp, { sq: 0, y: 404, duration: .3, ease: 'power2.in' }, h + .75).to(pp, { o: 0, duration: .05 }, h + 1.05);
+    // the press runs: flywheel, rollers, a shudder
+    tl.to('#p3wheel', { rotation: 720, transformOrigin: '50% 50%', duration: 2.2, ease: 'power2.inOut' }, h + .9)
+      .to('#p3roll1, #p3roll2', { rotation: -1080, transformOrigin: '50% 50%', duration: 2.2, ease: 'power2.inOut' }, h + .9)
+      .to('#p3pressBody', { keyframes: { x: [-1.2, 1.2, -1, 1, -1.2, 1.2, -.8, .8, 0], y: [.6, 0, .6, 0, .6, 0, .4, 0, 0] }, duration: 2 }, h + 1);
+    tl.fromTo('#p3sheet', { x: 0, opacity: 0 }, { x: 30, opacity: 1, duration: .5, ease: 'power2.out', immediateRender: false }, h + 1.6);
+    // the printed sheet flies up as a roll and unrolls into the Diário
+    const n = h + 2.2;
+    tl.to('#p3sheet', { opacity: 0, duration: .1 }, n + .05).fromTo('#p3news', { opacity: 0 }, { opacity: 1, duration: .1, immediateRender: false }, n)
+      .fromTo('#p3newsMove', { x: 95, y: 158, scale: .2, rotation: 8 }, { x: 0, y: 0, scale: 1, rotation: 0, duration: .7, ease: 'power2.inOut', immediateRender: false }, n)
+      .fromTo(NW, { h: 0 }, { h: 224, duration: 1.3, ease: 'power2.inOut', immediateRender: false }, n + .7).to('#p3pressLab', { opacity: 0, duration: .3 }, n + .5);
+    camTo(tl, NEWSCAM, n - .2, 1.5);
+    // the bill pops out of the press top and lands ON the newspaper, in the middle of its own celebration
+    const top = { x: CONF_AT.x, y: 361 - 54 * .55 };
+    tl.set(pp, { x: 1041, y: 404, sq: 0, s: .5 }, n + 1.4).to(pp, { o: 1, duration: .05 }, n + 1.45).to(pp, { sq: 1, y: 392, duration: .4, ease: 'back.out(2.4)' }, n + 1.5);
+    mood(tl, 'grin', n + 1.6); hopTo(tl, { x: top.x, y: top.y, s: .55 }, n + 2.1, .7, 40); eyes(tl, 0, -1, n + 2.9);
+    cap(tl, 'Agora é <span class="g">lei</span>!<small>Toda a gente tem de a cumprir.</small>', n + 2.3, 3.6);
+    tl.fromTo(CF, { t: 0 }, { t: 1, duration: 2.6, ease: 'none', immediateRender: false }, n + 2.9);
+    cheer(tl, n + 3, 26); bounce(tl, n + 3.8, 14); arms(tl, 0, 0, n + 4.7, .4, 'power2.inOut');
+    tl.to({}, { duration: .2 }, n + 5.6);
+  });
+  /* ---------------- 10 · coda: decretos-lei. Pull out wide, tilt down to the Conselho de Ministros; then Belém's door; then the chamber */
+  seg(tl => {
+    const a = phase(tl, 7, 0, { x: 200, y: 420 });
+    tl.to('#p3gov', { opacity: 1, duration: .01 }, .05).to('#p3dec', { opacity: 1, duration: .01 }, .05);
+    wave(tl, .1, .6); camTo(tl, WIDE, .1, 1.3); camTo(tl, GOVCAM, 1.4, 1.4);
+    cap(tl, 'Muitas regras são feitas pelo próprio <span class="k">Governo</span>: os decretos-lei.<small><button class="fonte" data-f="decreto">fonte</button></small>', a, 4.2);
+    tl.fromTo('.p3gsit', { y: 0 }, { y: -4, duration: .18, yoyo: true, repeat: 1, stagger: .14, ease: 'power2.out', immediateRender: false }, a + .4);
+    pop(tl, '#p3gdcr', a + 1.2, .5, 'back.out(1.8)', '50% 100%');
+    tl.fromTo('#p3gminIn', { scaleY: 1 }, { scaleY: .92, transformOrigin: '50% 100%', duration: .12, ease: 'power2.out', immediateRender: false }, a + 1.2).to('#p3gminIn', { scaleY: 1, duration: .35, ease: 'back.out(2)' }, a + 1.32);
+    tl.fromTo('#p3gdcr', { rotation: 0 }, { keyframes: { rotation: [-6, 5, -3, 0], easeEach: 'sine.inOut' }, transformOrigin: '50% 100%', duration: .9, immediateRender: false }, a + 2);
+    // "também vão a Belém": the minister walks off with it, Belém comes back, the camera tilts up to its door
+    const b = a + 4.4;
+    cap(tl, 'Também vão a Belém.<small>Aqui, o Presidente tem 40 dias.</small>', b, 3.6);
+    tl.to('#p3gmin', { x: 70, duration: .7, ease: 'power2.in' }, b).to('#p3gminIn', { keyframes: { y: [-3, 0, -3, 0] }, duration: .7, ease: 'none' }, b);
+    fr(tl, '#p3belG', { opacity: 0 }, { opacity: 1, duration: .4 }, b + .1); camTo(tl, DECCAM, b + .2, 1.8);
+    tl.set('#p3dcr', { opacity: 1 }, b + .21); // the minister arrives with it in hand
+    tl.fromTo('#p3minW', { x: 150 }, { x: 0, duration: 1.6, ease: 'power2.inOut', immediateRender: false }, b + .6)
+      .to('#p3minW', { keyframes: { y: [-3, 0, -3, 0, -3, 0, -3, 0] }, duration: 1.6, ease: 'none' }, b + .6);
+    pop(tl, '#p3cal40', b + 2.2, .5, 'back.out(2.4)', '50% 0%');
+    tl.to('#p3cal40', { keyframes: { rotation: [7, -5, 3, 0], easeEach: 'sine.inOut' }, transformOrigin: '50% 0%', duration: 1 }, b + 2.7);
+    // the final veto, close up: VETO thumps on the decree; the minister wilts, then takes it back the way he came
+    const v = b + 3.8;
+    cap(tl, 'Se ele vetar, o Governo <span class="k">não pode insistir</span>.<small>Pode mudar o texto, ou levá-lo à Assembleia. <button class="fonte" data-f="decreto">fonte</button></small>', v, 4.4);
+    tl.to('#p3cal40', { opacity: 0, duration: .3, ease: 'power2.in' }, v).to('#p3belLab', { opacity: 0, duration: .3 }, v);
+    camTo(tl, VETOCAM, v + .1, 1);
+    tl.fromTo('#p3dcr', { y: 0 }, { y: -4, duration: .15, ease: 'power2.out', immediateRender: false }, v + .9); // the anticipation lift
+    tl.fromTo('#p3dstamp', { opacity: 0 }, { opacity: 1, duration: .1, immediateRender: false }, v + 1.1)
+      .fromTo('#p3dstampIn', { scale: 2.6, rotation: -16, transformOrigin: '50% 50%' }, { scale: 1, rotation: 0, duration: .4, ease: 'back.out(2)', immediateRender: false }, v + 1.1)
+      .to('#p3dcr', { y: 0, duration: .12, ease: 'power2.in' }, v + 1.1)
+      .to('#p3minW', { scaleY: .92, transformOrigin: '50% 100%', duration: .1, ease: 'power2.out' }, v + 1.45).to('#p3minW', { scaleY: 1, duration: .35, ease: 'back.out(2)' }, v + 1.55);
+    tl.set('#p3minU', { attr: { href: '#char-p-sad' } }, v + 1.5);
+    tl.to('#p3minW', { x: 170, duration: .9, ease: 'power2.in' }, v + 3.2).set('#p3minU', { attr: { href: '#char-min' } }, v + 4.1);
+    // the Assembleia can call a decreto-lei in: the camera goes back to the chamber, a decree lands in the well; a pencil changes it
+    const c = v + 4.6;
+    cap(tl, 'E a Assembleia pode chamar um decreto-lei para o <span class="k">mudar</span> ou para acabar com ele.<small><button class="fonte" data-f="aprecia">fonte</button></small>', c, 4.4);
+    camTo(tl, CALLCAM, c - .2, 2); tl.to(['#p3gov', '#p3dec', '#p3belG'], { opacity: 0, duration: .4 }, c + .8); // the wide PC view would still show them
+    tl.set(CALL.o, { opacity: 1 }, c + 1.5);
+    fr(tl, CALL.i, { y: -140, x: 60, rotation: 25, scale: .5 }, { keyframes: [{ y: -170, x: 30, rotation: 10, scale: .8, duration: .35, ease: 'power1.out' }, { y: 0, x: 0, rotation: 0, scale: 1, duration: .45, ease: 'power2.in' }] }, c + 1.5);
+    tl.to(CALL.i, { scaleY: .9, transformOrigin: '50% 100%', duration: .1 }, c + 2.3).to(CALL.i, { scaleY: 1, duration: .35, ease: 'back.out(2)' }, c + 2.4);
+    tl.to('#par', { y: -6, duration: .15, yoyo: true, repeat: 3 }, c + 2.3);
+    tl.set(CALL.pen, { opacity: 1 }, c + 2.8); fr(tl, CALL.pen, { x: 40, y: -40, rotation: 30 }, { x: -8, y: -6, rotation: 20, duration: .4, ease: 'power2.inOut' }, c + 2.8);
+    tl.to(CALL.pen, { x: 14, duration: .5, ease: 'sine.inOut' }, c + 3.2); fr(tl, CALL.fix, { strokeDashoffset: 23 }, { strokeDashoffset: 0, duration: .5, ease: 'none' }, c + 3.2);
+    tl.to(CALL.pen, { x: 50, y: -40, opacity: 0, duration: .35, ease: 'power2.in' }, c + 3.8);
+    tl.to({}, { duration: .3 }, c + 4.4);
+  });
+  /* ---------------- 11 · the journey in one picture (stage units, over the world) */
+  buildBoard();
+  seg(tl => {
+    tl.fromTo(BIR, { r: 0 }, { r: 900, duration: 1.3, ease: 'power2.inOut', immediateRender: false }, 0);
+    cap(tl, 'É assim que nasce uma <span class="g">lei</span>.<small>Uma ideia, três votações, o Presidente e o Diário da República.</small>', .6, 0);
+    BOARD.build(tl, .7);
+  }, K, 60);
+  glide(SEG5, 1.2);
+}
+
+/* ================================================================ the closing board: a road down the left, one stop per row */
+let BOARD = null;
+function buildBoard() {
+  const g = $('#p3board'), R = [172, 234, 296, 358, 420, 482], RX = 44, IX = 124; // the personal end card covers the stage below ~560
+  el('rect', { x: -2000, y: -300, width: 4400, height: 1400, fill: '#F2F2EC' }, g);
+  const d = R.slice(1).reduce((s, y, i) => s + ` C${RX - 14} ${R[i] + 22} ${RX + 14} ${y - 22} ${RX} ${y}`, `M${RX} ${R[0]}`);
+  el('path', { d, fill: 'none', stroke: INK, 'stroke-opacity': .08, 'stroke-width': 12, 'stroke-linecap': 'round' }, g);
+  const road = el('path', { d, fill: 'none', stroke: '#046A38', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, g), L = road.getTotalLength();
+  road.setAttribute('stroke-dasharray', L); road.setAttribute('stroke-dashoffset', L);
+  const NAMES = ['A tua ideia', 'Generalidade', 'Especialidade', 'Votação final global', 'Presidente', 'Diário da República'];
+  const st = R.map((y, i) => {
+    const s = el('g', { opacity: 0 }, g), icon = el('g', {}, s);
+    el('circle', { cx: IX, cy: y, r: 27, fill: '#E4E2D8' }, icon); // a disc behind each icon: the pale stone buildings read on the paper ground
+    if (i === 0) { el('use', { href: '#prop-bulb-rays', x: IX - 18, y: y - 22, width: 36, height: 36 }, icon); el('use', { href: '#prop-bulb', x: IX - 13, y: y - 17, width: 26, height: 30 }, icon); }
+    if (i === 1) el('use', ART.attrs('bld-ar', IX, y + 18, 40), icon);
+    if (i === 2) el('use', { href: '#p3-commMini', x: IX - 25, y: y - 16, width: 50, height: 32 }, icon);
+    if (i === 3) el('use', { href: '#char-par-bell', x: IX - 22, y: y - 22, width: 44, height: 42 }, icon);
+    if (i === 4) el('use', ART.attrs('bld-belem', IX, y + 18, 40), icon);
+    if (i === 5) el('use', { href: '#p3-newsMini', x: IX - 13, y: y - 17, width: 26, height: 32 }, icon);
+    const t = txt(NAMES[i], { x: 166, y: y + 6, 'font-size': 16, 'font-weight': 800, fill: INK }, s);
+    const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8A948E' }, g);
+    return { s, icon, t, dot, n }; });
+  // the little hero walking the road (it bobs with the distance travelled; its foot dots are in p3-mini)
+  const m = el('g', {}, g), mi = el('g', {}, m);
+  el('use', { href: '#p3-mini', x: -11, y: -27, width: 22, height: 28 }, mi);
+  BOARD = {
+    tick() { const q = road.getPointAtLength(MH.t * L), b = Math.abs(Math.sin(MH.t * L / 6)) * 2.2;
+      m.setAttribute('transform', `translate(${q.x + 30} ${q.y + 8})`); mi.setAttribute('transform', `translate(0 ${-MH.hop - b})`); road.setAttribute('stroke-dashoffset', L * (1 - MH.t)); },
+    build(tl, t0) {
+      const n = R.length - 1;
+      // the whole map fades in faint (so every frame is a complete picture), then each stop lights up as the hero reaches it
+      tl.fromTo(st.map(x => x.s), { opacity: 0, y: 10 }, { opacity: .32, y: 0, duration: .4, ease: 'power2.out', stagger: .1, immediateRender: false }, t0);
+      st.forEach((x, i) => { const t = t0 + .8 + i * .95;
+        if (i) tl.fromTo(MH, { t: (i - 1) / n }, { t: i / n, duration: .8, ease: 'power2.inOut', immediateRender: false }, t - .85);
+        tl.to(x.s, { opacity: 1, duration: .25 }, t).fromTo(x.icon, { scale: .8, transformOrigin: '50% 100%' }, { scale: 1, duration: .5, ease: 'back.out(2.4)', immediateRender: false }, t)
+          .fromTo(x.t, { x: -10 }, { x: 0, duration: .4, ease: 'back.out(2)', immediateRender: false }, t)
+          .to(x.dot, { attr: { fill: '#046A38' }, duration: .2 }, t).to(x.n, { attr: { fill: '#FFFFFF' }, duration: .2 }, t); });
+      const end = t0 + .8 + n * .95 + .4;
+      tl.to(MH, { hop: 12, duration: .18, ease: 'power1.out', yoyo: true, repeat: 3 }, end);
+      tl.to({}, { duration: .9 }, end + .8); } };
+}
+// "Tenta com menos mudanças": replay from the idea gate (a reload that lands on it; nothing to unpick in the timeline)
+$('#again').onclick = () => { sessionStorage.setItem('p3again', '1'); location.reload(); };
+start();
+if (sessionStorage.getItem('p3again')) { sessionStorage.removeItem('p3again');
+  addEventListener('load', () => requestAnimationFrame(() => { scrollTo(0, document.documentElement.scrollHeight); onScroll(); master.time(TARGET); })); }
+</script>
+</body>
+</html>

@@ -50,7 +50,7 @@ async function open(part, vp, throttle = 1) {
 async function goto(y) {
   await js(`scrollTo(0, ${y})`);
   await sleep(120);
-  for (let i = 0; i < 60; i++) { await sleep(100); const d = await js(`Math.abs(TARGET - master.time())`); if (d !== undefined && d < .0006) { await sleep(260); if (await js(`Math.abs(TARGET - master.time())`) < .0006) return; } }
+  for (let i = 0; i < 60; i++) { await sleep(100); const d = await js(`Math.abs(TARGET - master.time())`); if (d !== undefined && d < .0006) { await sleep(450); if (await js(`Math.abs(TARGET - master.time())`) < .0006) return; } }
 }
 
 const FREEZE_IDLE = `document.querySelectorAll('svg').forEach(s => { s.pauseAnimations && s.pauseAnimations(); s.setCurrentTime && s.setCurrentTime(0); });
