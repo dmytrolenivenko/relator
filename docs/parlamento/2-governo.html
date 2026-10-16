@@ -586,7 +586,7 @@ seg(tl => {
   cap(tl, 'Leva o seu <span class="u">programa</span> à Assembleia.<small>Até 10 dias depois de nomeado.</small>', 9.1, 2.9);
   tl.to(TILES, { opacity: 0, scale: .6, duration: .3, ease: 'power2.in', stagger: .05 }, 8.9);
   gsap.set('#doc', { x: D0.x, y: D0.y }); gsap.set('#docIn', { transformOrigin: '50% 100%' });
-  fr(tl, '#doc', { opacity: 0, x: D0.x, y: D0.y + 14 }, { opacity: 1, y: D0.y, duration: .45, ease: 'back.out(1.8)' }, 9.15);
+  fr(tl, '#doc', { opacity: 0, x: D0.x, y: D0.y + 14 }, { opacity: 1, y: D0.y, duration: F - 9.15, ease: 'back.out(1.8)' }, 9.15); // ends exactly where the flight starts: two overlapping y tweens do not scrub back
   camTo(tl, ROOM, F, 1.9);
   fr(tl, '#doc', { x: D0.x }, { x: 200, duration: .95, ease: 'power1.out' }, F).to('#doc', { x: D1.x, duration: .95, ease: 'power1.in' }, F + .95);
   fr(tl, '#doc', { y: D0.y }, { y: 250, duration: .95, ease: 'power1.out' }, F).to('#doc', { y: D1.y, duration: .95, ease: 'power2.in' }, F + .95);
