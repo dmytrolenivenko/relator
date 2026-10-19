@@ -289,7 +289,6 @@
   const CSEATS = [96, 148, 200, 252, 304];
   let cb = rr(0, 0, 400, 300, 18, CW) + `<rect x="0" y="150" width="400" height="50" fill="${CW2}"/>` + `<rect x="0" y="146" width="400" height="6" rx="3" fill="#FBF7EF"/>`;
   cb += `<path d="M0 200h400v82a18 18 0 0 1 -18 18H18a18 18 0 0 1 -18 -18z" fill="${CFL}"/>` + `<rect x="0" y="198" width="400" height="5" fill="#D3C5AD"/>`;
-  cb += `<ellipse cx="200" cy="256" rx="178" ry="30" fill="#2F5C4C" opacity=".16"/><ellipse cx="200" cy="256" rx="160" ry="22" fill="#2F5C4C" opacity=".08"/>`;
   cb += rr(112, 19, 176, 28, 8, `fill="${INK}" opacity=".08"`) + rr(112, 16, 176, 28, 8, '#FBF7EF'); // the plaque (engine text on it)
   cb += `<use href="#prop-window" x="312" y="44" width="64" height="84"/><use href="#prop-clock" x="36" y="52" width="36" height="36"/>`;
   cb += rr(4, 192, 17, 8, 4, WOOD2) + `<use href="#prop-flag-pt" x="10" y="140" width="40" height="56"/>`;
@@ -404,6 +403,9 @@
   sym('prop-chair-gov', '0 0 44 56', shadow(22, 54, 20, 2) + rr(7, 44, 5, 10, 2.5, WOOD2) + rr(32, 44, 5, 10, 2.5, WOOD2) + rr(6, 16, 32, 26, 12, '#3A6B59') +
     rr(3, 32, 38, 13, 6.5, '#2F5C4C') + rr(0, 27, 8, 17, 4, WOOD2) + rr(36, 27, 8, 17, 4, WOOD2));
   sym('prop-cloud', '0 0 80 36', `<g fill="#fff" opacity=".92"><rect x="2" y="16" width="76" height="18" rx="9"/><circle cx="28" cy="17" r="13"/><circle cx="50" cy="15" r="10"/></g>`);
+  // two more shapes, same 80×36 box: a long flat one (b) and a tall puffy one (c)
+  sym('prop-cloud-b', '0 0 80 36', `<g fill="#fff" opacity=".92"><rect x="2" y="22" width="76" height="12" rx="6"/><circle cx="20" cy="23" r="8"/><circle cx="36" cy="19" r="11"/><circle cx="54" cy="22" r="8"/></g>`);
+  sym('prop-cloud-c', '0 0 80 36', `<g fill="#fff" opacity=".92"><rect x="10" y="20" width="60" height="14" rx="7"/><circle cx="27" cy="20" r="10"/><circle cx="43" cy="14" r="13"/><circle cx="58" cy="21" r="8"/></g>`);
 
   // heads for UI chips, phase cards, bubbles: viewBox 15 9 34 34 (centre 32,26): the character's dot, scaled .6 and clipped to it
   for (const id of ['pr', 'pm', 'par', 'cit', 'min', 'min-b', 'leader', 'leader-b'])
@@ -434,8 +436,8 @@
     `<path d="M0 0V-8.4" stroke="${INK}" stroke-width="1.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="8s" repeatCount="indefinite"/></path><circle r="1.8" fill="${RED}"/>`);
   // window: viewBox 0 0 64 84, arched; a cloud drifts across the glass
   sym('prop-window', '0 0 64 84', `<clipPath id="winGlass"><path d="M8 78V30a24 24 0 0 1 48 0V78Z"/></clipPath><path d="M2 82V30a30 30 0 0 1 60 0V82Z" fill="#FBF7EF"/>` +
-    `<path d="M8 78V30a24 24 0 0 1 48 0V78Z" fill="#CFE3F2"/><g clip-path="url(#winGlass)"><rect x="8" y="66" width="48" height="14" fill="#BFD9B0"/><g><animateTransform attributeName="transform" type="translate" values="-34 0;64 0" dur="14s" repeatCount="indefinite"/>` +
-    `<g fill="#fff"><rect x="2" y="26" width="30" height="9" rx="4.5"/><circle cx="13" cy="26" r="6"/><circle cx="22" cy="26.6" r="4.4"/></g></g></g>` + rr(30.5, 6, 3, 72, 1.5, '#FBF7EF') + rr(8, 42.5, 48, 3, 1.5, '#FBF7EF') + rr(-1, 77, 66, 7, 3.5, STONE2));
+    `<path d="M8 78V30a24 24 0 0 1 48 0V78Z" fill="#CFE3F2"/><g clip-path="url(#winGlass)"><g><animateTransform attributeName="transform" type="translate" values="-34 0;64 0" dur="14s" repeatCount="indefinite"/>` +
+    `<g fill="#fff"><rect x="2" y="26" width="30" height="9" rx="4.5"/><circle cx="13" cy="26" r="6"/><circle cx="22" cy="26.6" r="4.4"/></g></g><g opacity=".55"><path fill="none" stroke="#1C2621" stroke-width="1.1" stroke-linecap="round" d="M-3 0Q-1.2 -1.8 0 0Q1.2 -1.8 3 0"><animate attributeName="d" values="M-3 0Q-1.2 -1.8 0 0Q1.2 -1.8 3 0;M-3 -1.2Q-1.2 0.6 0 0Q1.2 0.6 3 -1.2;M-3 0Q-1.2 -1.8 0 0Q1.2 -1.8 3 0" dur="0.62s" repeatCount="indefinite"/></path><animateMotion path="M-8 22C20 16 44 28 72 20" dur="11s" keyPoints="0;1;1" keyTimes="0;.35;1" calcMode="linear" begin="-1s" repeatCount="indefinite"/></g><g opacity=".55"><path fill="none" stroke="#1C2621" stroke-width="1.1" stroke-linecap="round" d="M-3 0Q-1.2 -1.8 0 0Q1.2 -1.8 3 0"><animate attributeName="d" values="M-3 0Q-1.2 -1.8 0 0Q1.2 -1.8 3 0;M-3 -1.2Q-1.2 0.6 0 0Q1.2 0.6 3 -1.2;M-3 0Q-1.2 -1.8 0 0Q1.2 -1.8 3 0" dur="0.7s" repeatCount="indefinite"/></path><animateMotion path="M-8 27C20 21 44 33 72 25" dur="11s" keyPoints="0;1;1" keyTimes="0;.35;1" calcMode="linear" begin="-1.35s" repeatCount="indefinite"/></g></g>` + rr(30.5, 6, 3, 72, 1.5, '#FBF7EF') + rr(8, 42.5, 48, 3, 1.5, '#FBF7EF') + rr(-1, 77, 66, 7, 3.5, STONE2));
   sym('prop-plant', '0 0 40 64', shadow(20, 63, 13, 2) + `<g>${sway(20, 44, 3, 3.8)}<ellipse cx="11" cy="32" rx="5.4" ry="11" fill="#6E9E7A" transform="rotate(-40 11 32)"/><ellipse cx="29" cy="30" rx="5.4" ry="12" fill="#86B592" transform="rotate(38 29 30)"/>` +
     `<ellipse cx="21" cy="22" rx="5.6" ry="15" fill="#7AAA86" transform="rotate(6 21 22)"/></g>` + `<path d="M8 44h24l-2.4 15a4 4 0 0 1 -4 3.4H14.4a4 4 0 0 1 -4 -3.4z" fill="#C9705A"/>` + rr(6, 40.4, 28, 6.4, 3.2, '#D98B70'));
   sym('prop-banner', '0 0 180 40', `<path d="M6 10L14 0M174 10L166 0" stroke="#7E5336" stroke-width="1.6" stroke-linecap="round"/>` + rr(0, 8, 180, 28, 9, GREEN) + rr(0, 30, 180, 6, 3, `fill="${INK}" opacity=".14"`) +

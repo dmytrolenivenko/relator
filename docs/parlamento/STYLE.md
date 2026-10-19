@@ -2,7 +2,7 @@
 
 One visual language for the three parts: **Pontos**. Every person is a dot with a face, and a dot is a seat, so your vote, the deputy and the majority are the same object from the first frame to the last. There is almost nothing to draw, which is the point: nothing can drift.
 
-The art lives in `art.js`. `art-preview.html` shows every symbol at real size on every phase background (`#bg=FFF7DD`, `#part=seats|close|scenes|lib`, `#pal=new`). The approved reference is tab A of `style-options.html`.
+The art lives in `art.js`, the places in `sets.js` (§9), both in `web/public/explicador/` (the only copy; this folder keeps the docs and tools). `art-preview.html` shows every symbol at real size on every phase background (`#bg=FFF7DD`, `#part=seats|close|scenes|lib`, `#pal=new`). The approved reference is tab A of `style-options.html`.
 
 ## 1. Palette
 
@@ -164,3 +164,63 @@ Every part uses these and nothing else:
 - **Seated characters.** Behind `prop-table`, put their feet on the table's y 40 line; on `prop-chair-gov`, align the `-sit` bottom with the chair's bottom (the chair back sits low enough to hide behind the dot).
 - **Head-relative things** (badges, bubbles, glasses or hair overlays drawn by a part): the head is now the dot. Use `ART.pontos.headTop` (y 55) and `ART.pontos.centre` (32, 81), never the old head at (32, 28).
 - **Moving parts.** São Bento door leaves at (148,160) / (160,160) in `bld-ar` units; press wheel centre (34,100); rollers (80,96) and (106,96). Rotate with `svgOrigin` / `transformOrigin: '50% 50%'` on the `<use>`.
+
+## 9. Sets (`sets.js`)
+
+`art.js` draws the **things** (people, buildings, props). `sets.js` draws the **places** they stand in, so every part stands in the same ones. A part keeps the *placing*: which set, where, and when it shows or fades. The set keeps the *drawing*. Change a set once and all three parts follow. Never paste set markup into a part.
+
+**Load order:** gsap → `<svg id="svg">` with `<defs id="defs">` and `<g id="world">` → `art.js` → `sets.js` → `engine.js` → the part. `sets.js` is self-contained and needs only the DOM.
+
+**Rules.**
+- Sets are ink and white at low opacity over the phase colour, so a set takes its phase's tint.
+- Only the Conselho's room is opaque, because it is inside a building.
+- Ambient life is SMIL, and the engine pauses it while the page moves: birds, clouds, a lamp's glow breathing.
+- **Never dust, never parallax, never a light patch on the floor.**
+
+**Tokens** (`SETS.C`):
+
+| name | colour |
+|---|---|
+| ink | `#1C2621` |
+| lamp | `#FFE7A0` |
+| metal | `#4F5B57` |
+| roof | `#B7745F` |
+| bridge | `#C0675A` |
+| wall | São Bento stone `#F3ECDF` |
+| dado | `#E7DCC8` |
+| rail | `#FBF7EF` |
+| floor | `#E6D6BC` |
+| floorLine | `#D3C5AD` |
+| paper | `#F2F2EC` |
+| booth | `#DDE5E0` |
+| curtain | `#C2CFC7` |
+| post | `#C6D3CB` |
+| wood | `#D4A16E` / `#B98553` |
+
+**Shared gradients** are defined once by `SETS.defs()`: `set-pool`, `set-haze`, `set-floor` (bbox), `set-lamp`, `set-grid`. There are no per-part copies.
+
+**The arched window** is the only window. `arch` / `arches(parent, xs, r, top, bot)` draw:
+- a reveal, bright glass, a mullion, two transoms at 114/262 and 194/262 of the height, a catch-light and a sill;
+- the outside through the glass (`outside()`: sky, clouds, a passing flock).
+
+The proportions are the hall's (r 28, top 186, bot 448), scaled by `r`. The glass apex sits at `top + 2`.
+
+**Seeded random.** A set that scatters things (`far`'s roofs) takes the part's own `SETS.rng(seed)` (Part 1: 11, Part 2: 7, Part 3: 13). The part's other random draws then keep their places.
+
+| set | draws | key options | used in |
+|---|---|---|---|
+| `pool()` | the screen-space light pool behind the world | | 1, 2, 3 |
+| `hall(world, before, o)` | the chamber's hall, x −900…1300: cornice, windows every 140 with pilasters, panelled dado, skirting, floor, rug under the Mesa | `id`, `floorH`, `floorTo` (the floor's fade end), `rugs` | 1, 2, 3 (Part 3: floor to 1300, a second rug under the proposers) |
+| `arches(parent, xs, r, top, bot, o)` | a row of the window, with the outside | `o.pause` (the flock's rest) | 1 (counting house, r 30), 3 (gallery r 24, committee room r 23); the hall uses it too |
+| `far(o)` | Lisbon on the horizon: haze, far hill with roofs, the 25 de Abril bridge, near hill, birds | `x0`, `x1`, `ground`, `bottom`, `hills`, `rnd`, `inset`, `bridge {x, deck, s}`, `birds` | 1 (behind São Bento), 2 (behind Belém), 3 (behind Belém and the press) |
+| `lamp(x, y, b)` | a street lamp, its glow breathing (`b`: loop offset) | | 1, 2, 3 |
+| `conselhoInside(o)` | the Conselho's room around `bld-conselho`: wall, rail, dado, floor, `prop-window`s either side | `cx`, `cy`, `x0`, `x1`, `top`, `band`, `cornice`, `windows` | 2, 3 |
+| `calcada(x0, x1, y0, y1)` | the calçada portuguesa's waves | | 3 |
+| `boardPaper(g, d, o)` | the closing board's paper: dot grid drifting, light breathing, the road as a white lane with a dashed centre line | `cy`, `classic` | 1, 2, 3 |
+| `outside`, `bird`, `rug`, `loop`, `drift`, `N`, `rng` | the helpers the sets are made of | | |
+
+**Not merged yet: the booth.** Parts 1 and 2 draw different booths:
+- Part 1: one curtain on the left, a full-width ledge, a lamp at y −60.
+- Part 2: two curtains, a short ledge, posts at ±186.
+
+Which design is the booth is a design decision. Once it is made, it goes into `sets.js` like the rest.

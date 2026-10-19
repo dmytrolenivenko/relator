@@ -1,0 +1,160 @@
+/* "Como funciona o Parlamento" · the set library (backgrounds), style "Pontos". Plain script, no modules: works from file://.
+   Load order: gsap → <svg> with <defs id="defs"> → art.js → sets.js → engine.js → the part. Self-contained: needs only the DOM.
+   art.js draws the things (people, buildings, props); this file draws the places they stand in, so every part stands in the same ones:
+   the chamber's hall, the arched window, Lisbon on the horizon, the street lamp, the Conselho's room, the closing board's paper.
+   Sets are ink and white at low opacity over the phase colour, so each takes the tint of the phase it is in; only the Conselho's room
+   is opaque (it is inside a building). Ambient life is SMIL (the engine pauses it while the page moves): birds,
+   clouds, a lamp's glow breathing. Never dust, never parallax, never a light patch on the floor (STYLE.md §9).
+   A part keeps the *placing* (which set, where, when it shows); the set keeps the *drawing*. Change a set here, all three parts follow. */
+const SETS = (() => {
+  const INK = '#1C2621';
+  // set tokens (STYLE.md §1, art neutrals): one value per material, every part uses these
+  const C = {
+    ink: INK, lamp: '#FFE7A0', metal: '#4F5B57', roof: '#B7745F', bridge: '#C0675A',
+    wall: '#F3ECDF', dado: '#E7DCC8', rail: '#FBF7EF', floor: '#E6D6BC', floorLine: '#D3C5AD', // São Bento stone, the Conselho's room
+    paper: '#F2F2EC', booth: '#DDE5E0', curtain: '#C2CFC7', post: '#C6D3CB', wood: '#D4A16E', wood2: '#B98553',
+  };
+  const N = (v, d = 1) => +(+v).toFixed(d);
+  const mk = (tag, attrs = {}, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+  // a seeded random (Park-Miller): a set that scatters things (roofs) takes the part's own, so the part's other draws keep their places
+  const rng = seed => (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(seed);
+  const SPL = '.45 0 .55 1';
+  // ambient loops: a value breathing (opacity of a lamp's glow) and a small drift (a curtain), sine-like in and out
+  const loop = (attr, values, dur, begin = 0) => `<animate attributeName="${attr}" values="${values}" dur="${dur}s" begin="${begin}s" calcMode="spline" keySplines="${values.split(';').slice(1).map(() => SPL).join(';')}" repeatCount="indefinite"/>`;
+  const drift = (dx, dy, dur, begin = 0) => `<animateTransform attributeName="transform" type="translate" values="0 0;${dx} ${dy};0 0" dur="${dur}s" begin="${begin}s" calcMode="spline" keySplines="${SPL};${SPL}" repeatCount="indefinite"/>`;
+
+  /* the outside, seen through a room's windows: a pale sky in the glass, clouds drifting past, now and then a small flock crossing.
+     Real things passing, repeatable, never particles. glass: the panes' path d strings (parent units); box: the span they cover;
+     over: html drawn on top (the mullions). SMIL only: the engine pauses it while the page moves, a scrub never touches it. */
+  let OUTSIDE_N = 0;
+  function outside(parent, glass, box, o = {}) {
+    const id = 'outside' + (++OUTSIDE_N), k = o.k || 1, { x0, x1, y0, y1 } = box, W = x1 - x0, H = y1 - y0, f = v => +(+v).toFixed(1);
+    let s = `<defs><clipPath id="${id}">${glass.map(d => `<path d="${d}"/>`).join('')}</clipPath></defs><g clip-path="url(#${id})">` +
+      `<rect x="${f(x0)}" y="${f(y0)}" width="${f(W)}" height="${f(H)}" fill="#CFE3F2" opacity="${o.sky ?? .6}"/>`;
+    // clouds: about one per 200 units of wall, two heights mid-glass (arch tops are often off screen), ~5 units a second left to right; each wraps round off the glass
+    const n = Math.max(2, Math.round(W / 200));
+    for (let i = 0; i < n; i++) { const w = (36 + (i * 37) % 24) * k, y = y0 + H * (i % 2 ? .52 : .3), dur = f((W + w + 60 * k) / (5 * k) * (1 + (i % 3) * .2));
+      s += `<use href="#${['prop-cloud', 'prop-cloud-b', 'prop-cloud-c'][i % 3]}" x="${f(x0 - w - 30 * k)}" y="${f(y)}" width="${f(w)}" height="${f(w * .45)}">` +
+        `<animateTransform attributeName="transform" type="translate" values="0 0;${f(W + w + 60 * k)} 0" dur="${dur}s" begin="${f(-dur * (i + .5) / n)}s" repeatCount="indefinite"/></use>`; }
+    // the flock: three birds in a loose V cross the whole wall, then the sky is quiet for a while
+    const cross = f(W / (45 * k)), period = f(cross + (o.pause ?? 10)), yb = y0 + H * .44;
+    [[0, 0, 1], [-15, 7, .8], [-27, -5, .9]].forEach(([dx, dy, sc], j) => { const b = 5 * k * sc, fl = (u, v) => `M${f(-b)} ${f(u)}Q${f(-b * .4)} ${f(v)} 0 0Q${f(b * .4)} ${f(v)} ${f(b)} ${f(u)}`;
+      s += `<g opacity=".5"><path fill="none" stroke="#1C2621" stroke-width="${f(1.6 * k)}" stroke-linecap="round" d="${fl(0, -b * .6)}">` +
+        `<animate attributeName="d" values="${fl(0, -b * .6)};${fl(-b * .4, b * .2)};${fl(0, -b * .6)}" dur="${(.62 + j * .07).toFixed(2)}s" repeatCount="indefinite"/></path>` +
+        `<animateMotion path="M${f(x0 - 40 * k + dx * k)} ${f(yb + dy * k)}C${f(x0 + W * .35)} ${f(yb - 20 * k + dy * k)} ${f(x0 + W * .65)} ${f(yb + 16 * k + dy * k)} ${f(x1 + 40 * k + dx * k)} ${f(yb - 6 * k + dy * k)}"` +
+        ` dur="${period}s" keyPoints="0;1;1" keyTimes="0;${(cross / period).toFixed(3)};1" calcMode="linear" begin="${o.begin ?? -2}s" repeatCount="indefinite"/></g>`; });
+    const g = mk('g', {}); g.innerHTML = s + '</g>' + (o.over || '');
+    o.before ? parent.insertBefore(g, o.before) : parent.appendChild(g); return g;
+  }
+
+  /* the shared paint: added to #defs once, on first use. set-floor is bbox-relative (a floor rect fades from its own top);
+     a hall makes its own user-space floor fade (its floor can run far down). */
+  let ready = false;
+  function defs() { if (ready) return; ready = true;
+    document.getElementById('defs').insertAdjacentHTML('beforeend', `
+      <radialGradient id="set-pool"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="set-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+      <linearGradient id="set-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${INK}" stop-opacity=".06"/><stop offset="1" stop-color="${INK}" stop-opacity=".02"/></linearGradient>
+      <radialGradient id="set-lamp"><stop offset="0" stop-color="${C.lamp}" stop-opacity=".9"/><stop offset="1" stop-color="${C.lamp}" stop-opacity="0"/></radialGradient>
+      <pattern id="set-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="${INK}" opacity=".1"/></pattern>`); }
+
+  // the light pool: screen space, behind the world. A flat page reads as lit, with a centre to look at.
+  function pool() { defs(); document.getElementById('svg').insertBefore(mk('ellipse', { cx: 200, cy: 430, rx: 440, ry: 420, fill: 'url(#set-pool)' }), document.getElementById('world')); }
+
+  // a bird crossing from x0 to x1 at height y (k: size), flapping; SMIL, so it never touches the story's timeline
+  const bird = (x0, x1, y, dur, begin, k) => `<g opacity=".35"><path fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" d="M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0">` +
+    `<animate attributeName="d" values="M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0;M-${5 * k} -${2 * k}Q-${2 * k} ${k} 0 0Q${2 * k} ${k} ${5 * k} -${2 * k};M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0" dur=".7s" repeatCount="indefinite"/></path>` +
+    `<animateMotion path="M${x0} ${y}C${x0 + (x1 - x0) * .33} ${y - 30} ${x0 + (x1 - x0) * .66} ${y + 20} ${x1} ${y - 10}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></g>`;
+
+  // a street lamp standing at (x, y), its glow breathing (b: the loop's offset, so a row of them never pulses in step)
+  const lamp = (x, y, b = 0) => { defs(); return `<g transform="translate(${x} ${y})"><ellipse cy="1" rx="9" ry="2" fill="${INK}" opacity=".12"/><rect x="-2" y="-64" width="4" height="65" rx="2" fill="${C.metal}"/>` +
+    `<rect x="-5" y="-6" width="10" height="6" rx="2" fill="${C.metal}"/><circle cy="-76" r="16" fill="url(#set-lamp)" opacity=".5">${loop('opacity', '.35;.6;.35', 4.4, -b)}</circle>` +
+    `<path d="M-7 -70h14l-2 -12h-10z" fill="${C.lamp}"/><path d="M-9 -70h18v3h-18zM-6 -84h12l-6 -6z" fill="${C.metal}"/></g>`; };
+
+  /* THE ARCHED WINDOW, the only one: a reveal, bright glass, the mullion and two transoms, a catch-light, the sill. r: the glass's
+     half-width; top: the arch's springing frame (the glass's apex sits at top + 2); bot: the glass's foot. Proportions are the hall's
+     (r 28, top 186, bot 448), scaled by r. glass(x) is the pane's outline, for outside(): the sky and clouds go behind the bars. */
+  const W = {
+    glass: (x, r, top, bot) => `M${x - r} ${bot}V${N(top + r + 2)}a${r} ${r} 0 0 1 ${2 * r} 0V${bot}z`,
+    bars: (x, r, top, bot, sw) => `<path d="M${x} ${N(top + 4 * r / 28)}V${bot}M${x - r} ${N(top + (bot - top) * 114 / 262)}H${x + r}M${x - r} ${N(top + (bot - top) * 194 / 262)}H${x + r}" stroke="${INK}" stroke-opacity=".08" stroke-width="${N(sw ?? 2.6 * Math.min(1, r / 28), 2)}"/>`,
+  };
+  function arch(x, r, top, bot) { const k = r / 28;
+    return `<path d="M${N(x - r - 6 * k)} ${N(bot + 4 * k)}V${N(top + r)}a${N(r + 6 * k)} ${N(r + 6 * k)} 0 0 1 ${N(2 * r + 12 * k)} 0V${N(bot + 4 * k)}z" fill="${INK}" opacity=".06"/>` +
+      `<path d="${W.glass(x, r, top, bot)}" fill="#fff" opacity=".62"/>` + W.bars(x, r, top, bot) +
+      `<path d="M${N(x - 20 * k)} ${N(top + 50 * k)}a${N(20 * k)} ${N(20 * k)} 0 0 1 ${N(14 * k)} ${N(-22 * k)}" stroke="#fff" stroke-width="${N(3 * Math.min(1, k * 1.1), 2)}" stroke-linecap="round" fill="none" opacity=".9"/>` +
+      `<rect x="${N(x - r - 12 * k)}" y="${N(bot + 2 * k)}" width="${N(2 * r + 24 * k)}" height="${N(8 * k)}" rx="${N(4 * k)}" fill="${INK}" opacity=".07"/>`; }
+  // a row of arched windows with the outside through them (sky, clouds, a passing flock), the bars drawn again over it
+  function arches(parent, xs, r, top, bot, o = {}) {
+    const g = mk('g', {}, parent); g.innerHTML = xs.map(x => arch(x, r, top, bot)).join('');
+    outside(g, xs.map(x => W.glass(x, r, top, bot)), { x0: Math.min(...xs) - r - 12, x1: Math.max(...xs) + r + 12, y0: top, y1: bot },
+      { ...o, over: xs.map(x => W.bars(x, r, top, bot)).join('') });
+    return g; }
+
+  const rug = (cx, cy, rx, ry, rx2, ry2, op = .05) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${op}"/><ellipse cx="${cx}" cy="${cy}" rx="${rx2}" ry="${ry2}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/>`;
+
+  /* THE CHAMBER'S HALL (world units, behind the hemicycle): the same room in every part. A cornice, tall arched windows every 140 with
+     pilasters between, a panelled dado with its rail, the skirting, the floor, a rug under the Mesa. Wide enough for a desktop window
+     (x −900…1300). Seats: x 12–388, y 372–566. o.floorTo: where the floor's fade ends (it runs on down in Part 3, under the proposers'
+     row); o.rugs: [cx, cy, rx, ry, rx2, ry2, opacity] each. Returns the group; the part decides when it shows (it fades it with the chamber). */
+  function hall(world, before, o = {}) { defs();
+    const id = o.id || 'hall', floorTo = o.floorTo ?? 1006, H = mk('g', { id }); world.insertBefore(H, before);
+    document.getElementById('defs').insertAdjacentHTML('beforeend', `<linearGradient id="${id}Floor" gradientUnits="userSpaceOnUse" x1="0" y1="586" x2="0" y2="${floorTo}"><stop offset="0" stop-color="${INK}" stop-opacity=".06"/><stop offset="1" stop-color="${INK}" stop-opacity=".02"/></linearGradient>`);
+    const WX = []; for (let x = -720; x <= 1120; x += 140) WX.push(x); // window centres (one at 200)
+    let s = `<rect x="-900" y="586" width="2200" height="${o.floorH ?? 420}" fill="url(#${id}Floor)"/>` +
+      `<rect x="-900" y="498" width="2200" height="88" fill="${INK}" opacity=".035"/><rect x="-900" y="496" width="2200" height="5" fill="${INK}" opacity=".05"/>`; // panelling + its rail
+    for (let x = -880; x < 1300; x += 44) s += `<rect x="${x}" y="510" width="30" height="64" rx="5" fill="${INK}" opacity=".025"/>`;
+    s += `<rect x="-900" y="584" width="2200" height="4" fill="${INK}" opacity=".08"/>`; // skirting
+    WX.forEach(x => s += `<rect x="${x + 58}" y="150" width="24" height="346" rx="4" fill="${INK}" opacity=".04"/>`); // pilasters
+    s += `<rect x="-900" y="132" width="2200" height="18" fill="${INK}" opacity=".05"/><rect x="-900" y="150" width="2200" height="4" fill="${INK}" opacity=".04"/>`; // cornice
+    s += (o.rugs || [[200, 676, 150, 30, 128, 22]]).map(r => rug(...r)).join('');
+    H.innerHTML = s; arches(H, WX, 28, 186, 448);
+    return H; }
+
+  /* LISBON ON THE HORIZON (behind São Bento, Belém, the press): a haze, a far hill with roofs (pitched tops), the 25 de Abril bridge, a
+     nearer hill, birds. No parallax: it stays put, its life is the birds and the clouds. o: x0, x1 (the span), ground (the hills' foot,
+     roofs stand 12 above it), bottom (how far down the fill runs, default ground), hills [[y0, amp, seed, opacity] far, near],
+     rnd (the part's seeded random), inset (where roofs start/stop inside the span), bridge { x, deck, s, bottom } (x: the deck's left
+     end), birds [[x0, x1, y, dur, begin, k]]. Returns the markup. */
+  function far(o) { defs();
+    const { x0, x1, ground, rnd } = o, bottom = o.bottom ?? ground, inset = o.inset ?? 40;
+    const hill = (y0, amp, seed, op) => { let d = `M${x0} ${ground}`; for (let x = x0; x <= x1; x += 40) d += `L${x} ${N(y0 - amp * (.5 + .5 * Math.sin(x / 170 + seed) * Math.cos(x / 61 + seed * 2)))}`;
+      return `<path d="${d}L${x1} ${bottom}L${x0} ${bottom}Z" fill="${INK}" opacity="${op}"/>`; };
+    let f = `<rect x="${x0}" y="380" width="${x1 - x0}" height="${ground - 380}" fill="url(#set-haze)"/>` + hill(...o.hills[0]);
+    for (let x = x0 + inset; x < x1 - inset; x += 18 + rnd() * 22) { const w = 14 + rnd() * 16, h = 10 + rnd() * 18, y = ground - 12 - h - rnd() * 18;
+      f += `<rect x="${N(x)}" y="${N(y)}" width="${N(w)}" height="${N(bottom - y)}" rx="2" fill="${INK}" opacity=".045"/><path d="M${N(x - 1)} ${N(y + 1)}L${N(x + w / 2)} ${N(y - 6)}L${N(x + w + 1)} ${N(y + 1)}Z" fill="${C.roof}" opacity=".16"/>`; }
+    if (o.bridge) { const { x, deck, s = 1 } = o.bridge, bb = o.bridge.bottom ?? bottom, t1 = N(x + 104 * s), t2 = N(x + 294 * s), top = N(deck - 72 * s), lo = N(deck + 4 * s), w = N(8 * s);
+      f += `<g opacity=".3" fill="${C.bridge}"><rect x="${N(t1 - w / 2)}" y="${top}" width="${w}" height="${N(bb - top)}" rx="2"/><rect x="${N(t2 - w / 2)}" y="${top}" width="${w}" height="${N(bb - top)}" rx="2"/><rect x="${x}" y="${deck}" width="${N(420 * s)}" height="${N(7 * s)}" rx="2"/>` +
+        `<path d="M${x} ${lo}Q${t1} ${lo} ${t1} ${N(lo - 72 * s)}Q${t1} ${lo} ${N(x + 200 * s)} ${lo}Q${t2} ${lo} ${t2} ${N(lo - 72 * s)}Q${t2} ${lo} ${N(x + 420 * s)} ${lo}" stroke="${C.bridge}" stroke-width="2" fill="none"/></g>`; }
+    f += hill(...o.hills[1]);
+    return f + (o.birds || []).map(b => bird(...b)).join(''); }
+
+  /* THE CONSELHO'S ROOM, inside (around bld-conselho, Parts 2 and 3): the wall, its rail and dado, the floor, two more windows either
+     side of the room, run on across a desktop's view. cx/cy: the room's top-left (bld-conselho's 400×300); x0/x1: the span; top: where
+     the wall starts; band: a 12-high cornice band at the top; cornice: a line over the windows; windows: dx from cx. */
+  function conselhoInside(o) {
+    const { cx, cy, x0, x1, top } = o, w = x1 - x0;
+    let s = `<rect x="${x0}" y="${top}" width="${w}" height="${cy + 150 - top}" fill="${C.wall}"/>` + (o.band ? `<rect x="${x0}" y="${top}" width="${w}" height="12" fill="${C.dado}"/>` : '') +
+      `<rect x="${x0}" y="${cy + 150}" width="${w}" height="50" fill="${C.dado}"/><rect x="${x0}" y="${cy + 146}" width="${w}" height="6" fill="${C.rail}"/>` +
+      `<rect x="${x0}" y="${cy + 200}" width="${w}" height="420" fill="${C.floor}"/><rect x="${x0}" y="${cy + 198}" width="${w}" height="5" fill="${C.floorLine}"/>` +
+      (o.cornice ? `<rect x="${x0}" y="${cy - 30}" width="${w}" height="10" fill="${C.dado}"/>` : '');
+    (o.windows || []).forEach(dx => s += `<use href="#prop-window" x="${cx + dx}" y="${cy + 44}" width="64" height="84"/>`);
+    return s; }
+
+  // the calçada portuguesa: rows of waves in ink (the classic Lisbon square) from x0 to x1, y0 to y1
+  function calcada(x0, x1, y0, y1) { let s = ''; for (let y = y0, r = 0; y < y1; y += 13, r++) { let d = `M${x0} ${y}`; for (let x = x0; x < x1; x += 26) d += `q6.5 ${r % 2 ? 5 : -5} 13 0t13 0`;
+    s += `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".07" stroke-width="3.2" stroke-linecap="round"/>`; } return s; }
+
+  /* THE CLOSING BOARD'S PAPER (stage units, every part's last scene): the paper, a faint dot grid drifting, a pool of light breathing
+     behind the stops, the road as a white lane with a dashed centre line. d: the road's path; cy: the light's centre. The part draws
+     its own stops, walker and green trail over it. ?classic=1: the bare paper and a plain road. */
+  function boardPaper(g, d, { cy = 330, classic = false } = {}) { defs();
+    mk('rect', { x: -2000, y: -300, width: 4400, height: 1400, fill: C.paper }, g);
+    if (classic) { mk('path', { d, fill: 'none', stroke: INK, 'stroke-opacity': .08, 'stroke-width': 12, 'stroke-linecap': 'round' }, g); return; }
+    g.insertAdjacentHTML('beforeend', `<rect x="-2000" y="-300" width="4400" height="1400" fill="url(#set-grid)">${drift(7, 5, 24)}</rect>` +
+      `<ellipse cx="200" cy="${cy}" rx="330" ry="300" fill="url(#set-pool)">${loop('opacity', '.72;1;.72', 7.4)}</ellipse>` +
+      `<path d="${d}" transform="translate(0 2.5)" fill="none" stroke="${INK}" stroke-opacity=".08" stroke-width="16" stroke-linecap="round"/>` +
+      `<path d="${d}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>` +
+      `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/>`); }
+
+  return { C, N, rng, loop, drift, defs, pool, outside, bird, lamp, arch, arches, glass: W.glass, rug, hall, far, conselhoInside, calcada, boardPaper };
+})();

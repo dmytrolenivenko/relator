@@ -16,6 +16,7 @@
 <style>
 .cap .u{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-skip-ink:none}
 .duo{display:flex;gap:10px;margin-top:12px}
+.tiles.guess .tile{font-size:20px}
 .duo button{flex:1;font-size:20px;padding:14px 8px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800}
 .duo button:active,.duo button.picked{border-color:var(--ink);background:#F2F4F2}
 .end .k{font-size:15px;font-weight:800;margin-top:8px}
@@ -69,13 +70,14 @@
     <g id="roomFg">
       <g id="cards"></g><g id="cases"></g><g id="lim"></g><g id="asks"></g>
       <g id="oe" opacity="0"><g id="oeIn">
-        <rect x="-30" y="-33" width="66" height="76" rx="5" fill="#1C2621" opacity=".1"/>
-        <rect x="-33" y="-36" width="66" height="76" rx="5" fill="#E2DED3"/>
-        <rect x="-33" y="-39" width="64" height="76" rx="5" fill="#FFFDF8"/>
-        <path d="M-33 -34a5 5 0 0 1 5 -5h54a5 5 0 0 1 5 5v14h-64z" fill="#046A38"/>
-        <text x="-1" y="-26" font-size="9.4" font-weight="800" fill="#fff" text-anchor="middle">ORÇAMENTO</text>
-        <circle cx="-1" cy="8" r="16" fill="#046A38" opacity=".1"/><text x="-1" y="17.5" font-size="27" font-weight="800" fill="#046A38" text-anchor="middle">€</text>
-        <path d="M-23 31h44" stroke="#C9D1CC" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- shown at scale 1 (it was .6: its title read 5.6 units tall); the title is 11 -->
+        <rect x="-37" y="-38" width="80" height="80" rx="6" fill="#1C2621" opacity=".1"/>
+        <rect x="-40" y="-41" width="80" height="80" rx="6" fill="#E2DED3"/>
+        <rect x="-40" y="-44" width="78" height="80" rx="6" fill="#FFFDF8"/>
+        <path d="M-40 -38a6 6 0 0 1 6 -6h66a6 6 0 0 1 6 6v13h-78z" fill="#046A38"/>
+        <text x="-1" y="-30.5" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">ORÇAMENTO</text>
+        <circle cx="-1" cy="4" r="18" fill="#046A38" opacity=".1"/><text x="-1" y="14.5" font-size="30" font-weight="800" fill="#046A38" text-anchor="middle">€</text>
+        <path d="M-27 29h52" stroke="#C9D1CC" stroke-width="2.4" stroke-linecap="round"/>
       </g></g>
       <g id="people"></g>
     </g>
@@ -86,10 +88,12 @@
       <path id="calc" fill="none" stroke="#1C2621" stroke-opacity=".09" stroke-width="2.4" stroke-linecap="round"/>
       <g id="clouds"></g>
       <g id="trees"></g>
-      <g transform="translate(516 614)"><ellipse cy="1" rx="10" ry="2.2" fill="#1C2621" opacity=".12"/><rect x="-1.6" y="-42" width="3.2" height="43" rx="1.4" fill="#6F7C78"/>
+      <!-- on the ground: its walls end at art y 190, so y 426 puts them on y 604, the lamp posts' feet (412.5 floated it 13 above) -->
+      <use href="#bld-belem" x="560" y="426" width="300" height="187.5"/>
+      <!-- the Belém sign stands in front of the palace's left wing (x 622: clear of the PC caption column, inside a phone's view) -->
+      <g transform="translate(622 614)"><ellipse cy="1" rx="10" ry="2.2" fill="#1C2621" opacity=".12"/><rect x="-1.6" y="-42" width="3.2" height="43" rx="1.4" fill="#6F7C78"/>
         <rect x="-27" y="-60" width="54" height="21" rx="4" fill="#FFFDF8"/><rect x="-24" y="-57" width="48" height="15" rx="2.4" fill="none" stroke="#2F6DB5" stroke-width="1"/>
         <text y="-45.6" text-anchor="middle" font-size="10" font-weight="800" fill="#2F6DB5">Belém →</text></g>
-      <use href="#bld-belem" x="560" y="412.5" width="300" height="187.5"/>
       <!-- the Conselho de Ministros (art.js bld-conselho, 1:1 at CONS): back wall → seated Government → table -->
       <g id="gov"></g>
       <g id="pr"><g id="prIn"><use id="prU" href="#char-pr" x="-20" y="-70" width="40" height="70"/></g></g>
@@ -116,7 +120,7 @@
     <g id="doc" opacity="0"><g id="docIn">
       <rect x="-19" y="-25" width="44" height="56" rx="4" fill="#1C2621" opacity=".12"/>
       <path d="M-22 -28h32l12 12v44h-44z" fill="#FFFDF8"/><path d="M10 -28v12h12z" fill="#E3E6E2"/>
-      <text x="0" y="-8" font-size="7" font-weight="800" fill="#1C2621" text-anchor="middle" letter-spacing=".3">PROGRAMA</text>
+      <text x="0" y="-9" font-size="5.6" font-weight="800" fill="#1C2621" text-anchor="middle" letter-spacing=".2">PROGRAMA</text>
       <path d="M-14 1h28M-14 7h22M-14 13h26" stroke="#C9D1CC" stroke-width="2.2" stroke-linecap="round"/>
       <circle id="docSeal" cx="11" cy="21" r="5"/>
     </g></g>
@@ -135,9 +139,10 @@
 </div>
 <div class="hint" id="hint">Desliza<b>↓</b></div>
 <div class="gate" id="gGuess"><h3>O Governo cai?</h3><p>O Orçamento chumbou. Adivinha!</p>
-  <div class="duo"><button data-a="cai">Cai</button><button data-a="fica">Fica</button></div></div>
+  <div class="tiles guess"><button class="tile" data-a="cai"><span class="tdisc"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#p2-ic-fall" width="48" height="48"/></svg></span>Cai</button>
+    <button class="tile" data-a="fica"><span class="tdisc"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40h28" stroke="#1C2621" stroke-opacity=".25" stroke-width="2.4" stroke-linecap="round"/><use href="#p2-badge" x="6" y="9" width="36" height="27"/></svg></span>Fica</button></div></div>
 <div class="end" id="end">
-  <p class="n">O Presidente nomeia o PM. Mas ele só fica se os 230 deixarem. <b>E os 230, escolhe-los tu.</b></p>
+  <p class="n">O Presidente nomeia o PM. Mas ele só fica se os&nbsp;230&nbsp;deixarem. <b style="white-space:nowrap">E os 230, escolhe-los tu.</b></p>
   <p class="k">E as leis? Também passam por eles.</p>
   <div class="row"><a class="btn" href="1-partidos.html">← Parte 1</a><a class="btn g" href="3-lei.html">Parte 3 · Uma lei →</a></div>
 </div>
@@ -163,6 +168,7 @@
       `<path d="M9 10a4 4 0 0 1 4 -4h20a4 4 0 0 1 4 4v5H9z" fill="#046A38"/><text x="23" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#046A38" ${F}>€</text></symbol>`);
 })();
 </script>
+<script src="sets.js"></script>
 <script src="engine.js"></script>
 <script>
 setup({ n: 2, name: 'Quem governa', phases: [['No boletim', '#F1ECF8', 'prop-ballot'], ['Ninguém tem 116', '#EAF2FB', 'p2-ic116'], ['Belém', '#FBEDEB', 'bld-belem'],
@@ -203,16 +209,17 @@ const VHU = 23.5, sizeSpacers = () => segs.forEach((s, k) => s.sp.style.setPrope
    tweens record their start from the build-time DOM (scrolling back showed a hidden "?", a missing caption, the camera at the
    ballot). The engine's phase() fades a lingering caption at at − .3 and cap() at at − .2, hence phase(tl, i, .3) below and no
    caption before .2 in a segment without a phase. */
-const seg = build => { const i = addSeg(0, build); sizeSpacers(); return i; };
+// step mode: every segment also rests on its own last frame
+const seg = build => { const i = addSeg(0, tl => { build(tl); rest(tl, tl.duration() - .02); }); sizeSpacers(); return i; };
 // cameras
 const CONS = { x: 1400, y: 404 };                                       // the Conselho room's top-left (bld-conselho is 400×300, 1:1)
 const CAM_BAL = { x: 200 + 600 * 1.3, y: -206, s: 1.3 };
-const CAM_PR = { x: 200 - 748 * 1.9, y: 470 - 560 * 1.9, s: 1.9 };     // close on the President, his ballot beside him
+const CAM_PR = { x: 200 - 748 * 1.9, y: 410 - 560 * 1.9, s: 1.9 };     // close on the President, his ballot beside him (y 560 at stage 410: the leaders resting at y 684 stay in a phone's frame)
 const CAM_BEL = { x: 200 - 712 * 1.55, y: 182 - 425 * 1.55, s: 1.55 };  // Belém: flag under the captions, the queue low in the frame
 const CAM_CON = { x: 200 - (CONS.x + 200) * 1.15, y: 185 - CONS.y * 1.15, s: 1.15 }; // the room's plaque under the captions, the tiles low
 const ROOM = { x: 0, y: -96, s: 1 };
 const GROUND = 648, SPOT = 664, QY = 742, Q = [620, 670, 720, 770, 820]; // the queue: 50 apart (the sprites are 40 wide), so nobody stands behind anybody // feet line on the road; where a leader is heard; the queue
-const PMX = 352, FLOOR = 700;                                          // where the PM stands in the room (front right, on the floor)
+const PMX = 352, PMN = 300, FLOOR = 700;                                          // where the PM stands in the room (front right, on the floor)
 gsap.set(cam, CAM_BAL);
 $('#docSeal').setAttribute('fill', COL('farol'));
 
@@ -220,31 +227,28 @@ $('#docSeal').setAttribute('fill', COL('farol'));
    Ink and white at low opacity, so each set takes the colour of whatever phase it is in. Ambient loops are SMIL: the engine pauses them
    while the page scrolls. ?classic=1 leaves every set out, to compare. */
 const CLASSIC = /[?&]classic=1/.test(location.search);
-const SET = { hall: null, far: null };
+const SET = { hall: null, far: null, conLight: null };
 const PEN = { x: -120, y: 546, r: -92 }; // the booth pencil, by its tip (bal coordinates): lying on the ledge, body to the left
 if (!CLASSIC) {
-  const N = (v, d = 1) => +v.toFixed(d), rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
-  const loop = (attr, values, dur, begin = 0) => `<animate attributeName="${attr}" values="${values}" dur="${dur}s" begin="${begin}s" calcMode="spline" keySplines="${values.split(';').slice(1).map(() => '.45 0 .55 1').join(';')}" repeatCount="indefinite"/>`;
-  const drift = (dx, dy, dur, begin = 0) => `<animateTransform attributeName="transform" type="translate" values="0 0;${dx} ${dy};0 0" dur="${dur}s" begin="${begin}s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>`;
-  $('#defs').insertAdjacentHTML('beforeend', `
-    <radialGradient id="p2pool"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="p2beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="p2haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
-    <linearGradient id="p2floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2621" stop-opacity=".06"/><stop offset="1" stop-color="#1C2621" stop-opacity=".02"/></linearGradient>
-    <radialGradient id="p2lamp"><stop offset="0" stop-color="#FFE7A0" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A0" stop-opacity="0"/></radialGradient>`);
-
-  // the light pool: screen space, behind the world. A flat page reads as lit, with a centre to look at.
-  $('#svg').insertBefore(el('ellipse', { cx: 200, cy: 430, rx: 440, ry: 420, fill: 'url(#p2pool)' }), $('#world'));
+  // the shared sets (sets.js): the hall, Lisbon, the lamps, the Conselho's room; this part's own seed for what they scatter
+  const { loop } = SETS, rnd = SETS.rng(7);
+  SETS.defs(); SETS.pool();
 
   /* the booth: the ballot rests on its ledge, the pencil on its string beside it, warm light from above. The panel runs up off every
      screen (a top rail showed under the phone's header). Local to #bal: ballot x ±110, y 300–552. */
   const booth = el('g', {}); $('#bal').insertBefore(booth, $('#balIn'));
   booth.innerHTML = `
-    <circle cx="0" cy="170" r="300" fill="url(#p2pool)"/>
-    <rect x="-176" y="-240" width="352" height="810" rx="18" fill="#DDE5E0"/>
+    <circle cx="0" cy="170" r="300" fill="url(#set-pool)"/>
+    <rect x="-640" y="-240" width="1280" height="810" fill="#DDE5E0"/>
     <rect x="-150" y="-240" width="300" height="780" rx="12" fill="#1C2621" opacity=".035"/>
+    <g><path d="M-620 -240H-206C-198 -100 -214 40 -200 180S-212 420 -202 570H-620Z" fill="#C2CFC7"/>${[...Array(6)].map((_, k) => `<rect x="${-600 + k * 66}" y="-240" width="28" height="810" rx="14" fill="#1C2621" opacity=".06"/>`).join('')}
+      <path d="M-206 -240C-198 -100 -214 40 -200 180S-212 420 -202 570H-226C-232 420 -220 180 -236 40S-222 -100 -230 -240Z" fill="#1C2621" opacity=".07"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0" dur="7.5s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></g>
+    <g transform="scale(-1 1)"><g><path d="M-620 -240H-206C-198 -100 -214 40 -200 180S-212 420 -202 570H-620Z" fill="#C2CFC7"/>${[...Array(6)].map((_, k) => `<rect x="${-600 + k * 66}" y="-240" width="28" height="810" rx="14" fill="#1C2621" opacity=".06"/>`).join('')}
+      <path d="M-206 -240C-198 -100 -214 40 -200 180S-212 420 -202 570H-226C-232 420 -220 180 -236 40S-222 -100 -230 -240Z" fill="#1C2621" opacity=".07"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0" dur="8.3s" begin="-3s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></g></g>
     <rect x="-200" y="-240" width="28" height="810" rx="12" fill="#C6D3CB"/><rect x="172" y="-240" width="28" height="810" rx="12" fill="#C6D3CB"/>
-    <ellipse cx="0" cy="230" rx="180" ry="130" fill="url(#p2lamp)" opacity=".5">${loop('opacity', '.4;.58;.4', 6)}</ellipse>
+    <ellipse cx="0" cy="230" rx="180" ry="130" fill="url(#set-lamp)" opacity=".5">${loop('opacity', '.4;.58;.4', 6)}</ellipse>
     <ellipse cx="0" cy="578" rx="214" ry="8" fill="#1C2621" opacity=".1"/>
     <rect x="-214" y="552" width="428" height="22" rx="9" fill="#B98553"/><rect x="-214" y="550" width="428" height="12" rx="6" fill="#D4A16E"/>
     `;
@@ -257,78 +261,57 @@ if (!CLASSIC) {
     penG.setAttribute('transform', `translate(${PEN.x.toFixed(2)} ${PEN.y.toFixed(2)}) rotate(${PEN.r.toFixed(2)})`);
     penStr.setAttribute('d', `M-150 -240C-176 140 ${(ex - 30).toFixed(1)} ${(ey - 160).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`); });
 
-  /* the chamber (world, behind the room): darker pilasters and panelling, tall bright windows, the light they throw lying on the floor as
-     crisp patches (a faint shaft joins them), dust in the light, a rug under the Mesa. No people in it: in this part a dot is a seat.
-     Wide enough for a desktop window. Seats: x 12–388, y 372–566; party labels down to y 340. */
-  const H = SET.hall = el("g", { id: "p2hall" }); $("#world").insertBefore(H, $("#chamber"));
-  const WX = []; for (let x = -720; x <= 1120; x += 140) WX.push(x);                                                         // window centres (one at 200)
-  let s = "<rect x=\"-900\" y=\"586\" width=\"2200\" height=\"420\" fill=\"url(#p2floor)\"/>";                                  // the floor
-  WX.forEach((x, k) => { const d = 8 + (k % 4) * 1.7;                                                                        // its light: shaft + patch, breathing together
-    s += "<g opacity=\".8\">" + loop("opacity", ".55;1;.55", d, -k * 1.3) +
-      "<path d=\"M" + (x - 26) + " 452L" + (x + 26) + " 452L" + (x + 168) + " 652L" + (x + 78) + " 652Z\" fill=\"url(#p2beam)\" opacity=\".32\"/>" +
-      "<path d=\"M" + (x + 46) + " 598L" + (x + 108) + " 598L" + (x + 168) + " 652L" + (x + 78) + " 652Z\" fill=\"#fff\" opacity=\".38\"/></g>"; });
-  s += "<rect x=\"-900\" y=\"498\" width=\"2200\" height=\"88\" fill=\"#1C2621\" opacity=\".035\"/><rect x=\"-900\" y=\"496\" width=\"2200\" height=\"5\" fill=\"#1C2621\" opacity=\".05\"/>"; // panelling + its rail
-  for (let x = -880; x < 1300; x += 44) s += "<rect x=\"" + x + "\" y=\"510\" width=\"30\" height=\"64\" rx=\"5\" fill=\"#1C2621\" opacity=\".025\"/>";
-  s += "<rect x=\"-900\" y=\"584\" width=\"2200\" height=\"4\" fill=\"#1C2621\" opacity=\".08\"/>";                             // skirting
-  WX.forEach(x => {
-    s += "<rect x=\"" + (x + 58) + "\" y=\"150\" width=\"24\" height=\"346\" rx=\"4\" fill=\"#1C2621\" opacity=\".04\"/>";     // pilaster between windows
-    s += "<path d=\"M" + (x - 34) + " 452V214a34 34 0 0 1 68 0V452z\" fill=\"#1C2621\" opacity=\".06\"/>" +                   // window: reveal, glass, bars, sill
-      "<path d=\"M" + (x - 28) + " 448V216a28 28 0 0 1 56 0V448z\" fill=\"#fff\" opacity=\".62\"/>" +
-      "<path d=\"M" + x + " 190V448M" + (x - 28) + " 300H" + (x + 28) + "M" + (x - 28) + " 380H" + (x + 28) + "\" stroke=\"#1C2621\" stroke-opacity=\".08\" stroke-width=\"2.6\"/>" +
-      "<path d=\"M" + (x - 20) + " 236a20 20 0 0 1 14 -22\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\" fill=\"none\" opacity=\".9\"/>" +
-      "<rect x=\"" + (x - 40) + "\" y=\"450\" width=\"80\" height=\"8\" rx=\"4\" fill=\"#1C2621\" opacity=\".07\"/>"; });
-  s += "<rect x=\"-900\" y=\"132\" width=\"2200\" height=\"18\" fill=\"#1C2621\" opacity=\".05\"/><rect x=\"-900\" y=\"150\" width=\"2200\" height=\"4\" fill=\"#1C2621\" opacity=\".04\"/>"; // cornice
-  // the rug under the Mesa
-  s += "<ellipse cx=\"200\" cy=\"676\" rx=\"150\" ry=\"30\" fill=\"#1C2621\" opacity=\".05\"/><ellipse cx=\"200\" cy=\"676\" rx=\"128\" ry=\"22\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".6\" stroke-width=\"2\" stroke-dasharray=\"1 7\" stroke-linecap=\"round\"/>";
-  // dust in the light: slow, never in step
-  for (let k = 0; k < 28; k++) { const x = -300 + rnd() * 1000, y = 300 + rnd() * 320;
-    s += "<circle cx=\"" + N(x) + "\" cy=\"" + N(y) + "\" r=\"" + N(.8 + rnd() * 1.3) + "\" fill=\"#fff\" opacity=\"0\">" + loop("opacity", "0;" + N(.55 + rnd() * .4, 2) + ";0", N(5 + rnd() * 6), -N(rnd() * 8)) + drift(N(10 + rnd() * 16), N(-12 - rnd() * 16), N(9 + rnd() * 8), -N(rnd() * 8)) + "</circle>"; }
-  H.innerHTML = s;
+  // the chamber's hall (world, behind the room): the same room in every part (sets.js). No people in it: in this part a dot is a seat.
+  const H = SET.hall = SETS.hall($('#world'), $('#chamber'), { id: 'p2hall' });
 
-  /* Lisbon behind the road (in #street): a haze over the horizon, far hills with roofs and the bridge (a parallax layer: it moves at a
+  /* Lisbon behind the road (in #street): a haze over the horizon, far hills with roofs and the bridge (it stays put: no parallax; it moved at a
      third of the camera), lamp posts on the pavement, birds. Road top y 600; the palace x 560–860, y 412–600; the President at 710. */
-  const ST = $('#street'), F = SET.far = el('g', { id: 'p2far' }); ST.insertBefore(F, ST.firstChild);
-  let f = `<rect x="-600" y="380" width="3400" height="222" fill="url(#p2haze)"/>`;
-  const hill = (y0, amp, seed, op) => { let d = `M-600 602`; for (let x = -600; x <= 2800; x += 40) d += `L${x} ${N(y0 - amp * (.5 + .5 * Math.sin(x / 170 + seed) * Math.cos(x / 61 + seed * 2)))}`; return `<path d="${d}L2800 602Z" fill="#1C2621" opacity="${op}"/>`; };
-  f += hill(566, 34, 1.3, .035);
-  // roofs on the far hill: little blocks with pitched tops, a few with a lit window
-  for (let x = -560; x < 2760; x += 18 + rnd() * 22) { const w = 14 + rnd() * 16, h = 10 + rnd() * 18, y = 590 - h - rnd() * 18;
-    f += `<rect x="${N(x)}" y="${N(y)}" width="${N(w)}" height="${N(602 - y)}" rx="2" fill="#1C2621" opacity=".045"/><path d="M${N(x - 1)} ${N(y + 1)}L${N(x + w / 2)} ${N(y - 6)}L${N(x + w + 1)} ${N(y + 1)}Z" fill="#B7745F" opacity=".16"/>`; }
-  // the 25 de Abril bridge, far off to the right
-  f += `<g opacity=".3" fill="#C0675A"><rect x="1000" y="476" width="8" height="126" rx="2"/><rect x="1190" y="476" width="8" height="126" rx="2"/><rect x="900" y="548" width="420" height="7" rx="2"/>` +
-    `<path d="M900 552Q1004 552 1004 480Q1004 552 1100 552Q1194 552 1194 480Q1194 552 1320 552" stroke="#C0675A" stroke-width="2" fill="none"/></g>`;
-  f += hill(588, 20, 4.1, .05);
-  F.innerHTML = f;
-  // pavement: kerb, lamp posts framing the palace door, birds crossing the sky (behind the people, after the road)
+  const ST = $('#street'), FC = el('g', { 'clip-path': 'url(#p2farClip)' }), F = SET.far = el('g', { id: 'p2far' }, FC); ST.insertBefore(FC, ST.firstChild);
+  // clipped at the road's top edge (the road is only 5% ink: the roofs used to slide down through it as the camera rose)
+  $('#defs').insertAdjacentHTML('beforeend', '<clipPath id="p2farClip" clipPathUnits="userSpaceOnUse"><rect x="-3000" y="-3000" width="8000" height="3600"/></clipPath>');
+  F.innerHTML = SETS.far({ x0: -600, x1: 2800, ground: 602, bottom: 720, rnd, hills: [[566, 34, 1.3, .035], [588, 20, 4.1, .05]], bridge: { x: 900, deck: 548 },
+    birds: [[300, 1500, 400, 34, -3, 1.2], [300, 1500, 414, 34, -3.6, 1], [300, 1500, 392, 34, -4.3, .9], [300, 1500, 440, 47, -20, 1.1]] }); // far: behind the palace
+  // pavement: kerb, lamp posts framing the palace door (behind the people, after the road)
   const near = el('g', {}); ST.insertBefore(near, $('#gov')); // after the palace: the two lamps at its door stand in front of it
-  let n = `<rect x="-40" y="600" width="1870" height="5" fill="#1C2621" opacity=".07"/>`;
-  [[640, 0], [780, 1.7], [1010, .6], [1290, 2.3], [500, 1.1]].forEach(([x, b]) => {
-    n += `<g transform="translate(${x} 604)"><ellipse cy="1" rx="9" ry="2" fill="#1C2621" opacity=".12"/><rect x="-2" y="-64" width="4" height="65" rx="2" fill="#4F5B57"/>` +
-      `<rect x="-5" y="-6" width="10" height="6" rx="2" fill="#4F5B57"/><circle cy="-76" r="16" fill="url(#p2lamp)" opacity=".5">${loop('opacity', '.35;.6;.35', 4.4, -b)}</circle>` +
-      `<path d="M-7 -70h14l-2 -12h-10z" fill="#FFE7A0"/><path d="M-9 -70h18v3h-18zM-6 -84h12l-6 -6z" fill="#4F5B57"/></g>`; });
-  const bird = (y, dur, begin, k) => `<g opacity=".35"><path fill="none" stroke="#1C2621" stroke-width="1.6" stroke-linecap="round" d="M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0">` +
-    `<animate attributeName="d" values="M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0;M-${5 * k} -${2 * k}Q-${2 * k} ${1 * k} 0 0Q${2 * k} ${1 * k} ${5 * k} -${2 * k};M-${5 * k} 0Q-${2 * k} -${3 * k} 0 0Q${2 * k} -${3 * k} ${5 * k} 0" dur=".7s" repeatCount="indefinite"/></path>` +
-    `<animateMotion path="M300 ${y}C700 ${y - 30} 1100 ${y + 20} 1500 ${y - 10}" dur="${dur}s" begin="${begin}s" repeatCount="indefinite"/></g>`;
-  F.insertAdjacentHTML('beforeend', bird(400, 34, -3, 1.2) + bird(414, 34, -3.6, 1) + bird(392, 34, -4.3, .9) + bird(440, 47, -20, 1.1)); // far: behind the palace, moving with the hills
-  near.innerHTML = n;
+  // Belém's pair at 590 / 830 (symmetric about the door at 710; 830 clears the President's ballot at 757–819), none under the PC caption
+  near.innerHTML = `<rect x="-40" y="600" width="1870" height="5" fill="#1C2621" opacity=".07"/>` +
+    [[590, 0], [830, 1.7], [1010, .6], [1290, 2.3], [1150, 1.1]].map(([x, b]) => SETS.lamp(x, 604, b)).join('');
   // the Conselho's building around its room (a cutaway: pediment, roof, wings with windows), first thing in #gov. Room: CONS + 400×300.
   const GV = el('g', {}); $('#gov').insertBefore(GV, $('#gov').firstChild);
-  let g = `<rect x="${CONS.x - 150}" y="${CONS.y - 70}" width="700" height="${370 + 70}" rx="16" fill="#1C2621" opacity=".04"/>` +
-    `<rect x="${CONS.x - 166}" y="${CONS.y - 84}" width="732" height="22" rx="8" fill="#1C2621" opacity=".07"/>` +
-    `<path d="M${CONS.x + 60} ${CONS.y - 84}L${CONS.x + 200} ${CONS.y - 150}L${CONS.x + 340} ${CONS.y - 84}Z" fill="#1C2621" opacity=".06"/>` +
-    `<circle cx="${CONS.x + 200}" cy="${CONS.y - 106}" r="11" fill="#fff" opacity=".6"/>` +
-    `<rect x="${CONS.x - 150}" y="${CONS.y + 296}" width="700" height="12" rx="4" fill="#1C2621" opacity=".06"/>`;
-  [-120, -60, 460, 520].forEach(dx => { const x = CONS.x + dx;
-    g += `<path d="M${x - 18} ${CONS.y + 150}V${CONS.y + 30}a18 18 0 0 1 36 0V${CONS.y + 150}z" fill="#fff" opacity=".55"/>` +
-      `<path d="M${x} ${CONS.y + 12}V${CONS.y + 150}M${x - 18} ${CONS.y + 80}H${x + 18}" stroke="#1C2621" stroke-opacity=".08" stroke-width="2.4"/>` +
-      `<path d="M${x - 18} ${CONS.y + 270}V${CONS.y + 200}a18 18 0 0 1 36 0V${CONS.y + 270}z" fill="#fff" opacity=".55"/>` +
-      `<path d="M${x} ${CONS.y + 182}V${CONS.y + 270}" stroke="#1C2621" stroke-opacity=".08" stroke-width="2.4"/>`; });
-  [-150, -10, 412, 532].forEach(dx => g += `<rect x="${CONS.x + dx}" y="${CONS.y - 62}" width="18" height="358" rx="4" fill="#fff" opacity=".3"/>`);
-  GV.innerHTML = g;
-  // the hall shows only with the room, never over the road; the far layer moves at a third of the camera (depth)
+  // an opaque façade in the page's own colour (var(--bgc), so it still takes each phase's tint), ink tones over it, bright glass:
+  // the far layer (the bridge, the roofs) no longer shows through. It stands on the street: steps under the room, a pavement, two lamps.
+  // PC sees x ≈ 1113–2087 here; the phone (1426–1774) sees only the room, the steps and the pavement.
+  const CXC = CONS.x + 200, TOP = CONS.y - 74, BASE = CONS.y + 304, W0 = CXC - 520, W1 = CXC + 520;
+  let g = `<rect x="${W0}" y="${TOP}" width="${W1 - W0}" height="${BASE - TOP}" style="fill:var(--bgc)"/>` +
+    `<rect x="${W0}" y="${TOP}" width="${W1 - W0}" height="${BASE - TOP}" fill="#1C2621" opacity=".07"/>` +
+    `<rect x="${W0 - 16}" y="${TOP - 16}" width="${W1 - W0 + 32}" height="20" rx="6" fill="#1C2621" opacity=".14"/>` +
+    `<path d="M${CXC - 150} ${TOP - 16}L${CXC} ${TOP - 88}L${CXC + 150} ${TOP - 16}Z" style="fill:var(--bgc)"/><path d="M${CXC - 150} ${TOP - 16}L${CXC} ${TOP - 88}L${CXC + 150} ${TOP - 16}Z" fill="#1C2621" opacity=".1"/>` +
+    `<circle cx="${CXC}" cy="${TOP - 42}" r="13" fill="#F4FAFD"/><circle cx="${CXC}" cy="${TOP - 42}" r="13" fill="none" stroke="#1C2621" stroke-opacity=".18" stroke-width="3"/>` +
+    `<rect x="${W0}" y="${CONS.y + 166}" width="${W1 - W0}" height="8" fill="#1C2621" opacity=".06"/>`; // the string course between the floors
+  [-300, -140, -20, 420, 540, 680].forEach(dx => g += `<rect x="${CONS.x + dx}" y="${TOP}" width="20" height="${BASE - TOP}" fill="#1C2621" opacity=".05"/>`);
+  const pane = (x, y0, y1) => `<path d="M${x - 19} ${y1}V${y0 + 19}a19 19 0 0 1 38 0V${y1}z" fill="#FFFFFF"/><path d="M${x - 15} ${y1 - 3}V${y0 + 19}a15 15 0 0 1 30 0V${y1 - 3}z" fill="#DCEBF3"/>` +
+    `<path d="M${x - 9} ${y1 - 10}L${x + 9} ${y0 + 28}" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>` +
+    `<path d="M${x} ${y0 + 6}V${y1 - 3}M${x - 15} ${(y0 + y1) / 2 + 6}H${x + 15}" stroke="#1C2621" stroke-opacity=".16" stroke-width="2.2"/>` +
+    `<rect x="${x - 23}" y="${y1}" width="46" height="5" rx="2" fill="#1C2621" opacity=".12"/>`;
+  [-200, -80, 480, 600].forEach(dx => { const x = CONS.x + dx; g += pane(x, CONS.y + 26, CONS.y + 146) + pane(x, CONS.y + 196, CONS.y + 286); });
+  // steps under the room's floor, a pavement and its kerb, two lamps (Part 2's lamp, with its breathing glow)
+  g += [0, 1, 2].map(k => `<rect x="${CXC - 226 - k * 18}" y="${BASE + k * 8}" width="${452 + k * 36}" height="9" rx="3" style="fill:var(--bgc)"/><rect x="${CXC - 226 - k * 18}" y="${BASE + k * 8}" width="${452 + k * 36}" height="9" rx="3" fill="#1C2621" opacity="${(.08 + k * .03).toFixed(2)}"/>`).join('') +
+    `<rect x="${W0 - 200}" y="${BASE + 24}" width="${W1 - W0 + 400}" height="16" fill="#1C2621" opacity=".06"/><rect x="${W0 - 200}" y="${BASE + 38}" width="${W1 - W0 + 400}" height="4" fill="#1C2621" opacity=".1"/>`;
+  [[CXC - 300, .4], [CXC + 300, 2.1]].forEach(([x, bg]) => g += SETS.lamp(x, BASE + 30, bg));
+  // no façade: between Belém and the Conselho it was a third place (the user). The whole Conselho fades in over the street instead (below)
+  // inside: the room's wall (#F3ECDF), its rail and dado (#E7DCC8) and floor (#E6D6BC) run on across a desktop's view, two more of its
+  // windows either side. Over the façade, under the room; it fades in as the camera arrives, so the walk up the street sees the façade
+  const GI = el('g', {}); $('#gov').insertBefore(GI, GV.nextSibling);
+  GI.innerHTML = SETS.conselhoInside({ cx: CONS.x, cy: CONS.y, x0: W0 - 240, x1: W1 + 240, top: CONS.y - 420, cornice: true, windows: [-250, -110, 510, 650] });
+  // Belém's street, then the Conselho room: the whole #gov (walls, room, people) cross-fades in as the camera arrives, never a box in the street
+  onTick(() => { const cx = (200 - cam.x) / cam.s; $('#gov').setAttribute('opacity', Math.min(1, Math.max(0, (cx - 880) / 320)).toFixed(3)); }); // 0 at Belém (cx 712), whole well before the room (1600)
+
+  // the Conselho room's light: none (a sun patch on the wall and a glow pool read as a reflection and a stain). The empty group keeps
+  // its place after the room's back wall (placed below, at GOV), should the room ever get a light again.
+  SET.conLight = el('g', {});
+  // the hall shows only with the room, never over the road. No parallax: the far layer stays put (its life is the birds and clouds)
   onTick(() => { const st = +gsap.getProperty('#street', 'opacity') || 0, ch = +gsap.getProperty('#chamber', 'opacity') || 0;
-    H.setAttribute('opacity', (ch * (1 - st)).toFixed(3));
-    if (st > 0) { const k = 1 - .35; F.setAttribute('transform', `translate(${N(-k * (cam.x - CAM_BEL.x) / cam.s)} ${N(-k * (cam.y - CAM_BEL.y) / cam.s * .5)})`); } });
+    H.setAttribute('opacity', (ch * (1 - st)).toFixed(3)); });
 }
 
 /* 1 · ballot rows; the dots fly into the room at the end of the scene */
@@ -345,6 +328,8 @@ onTick(() => { $('#lens').setAttribute('transform', `translate(${LZ.x} ${LZ.y}) 
 const GBg = $('#govBar'), gbR = $('#govBar rect'), gbX = +gbR.getAttribute('x'), gbW = +gbR.getAttribute('width'), gbY = +gbR.getAttribute('y'), gbH = +gbR.getAttribute('height');
 const gx = n => gbX + gbW * n / 230, MX = gx(116), gcy = gbY + gbH / 2;
 const marker116 = $$('#govBar rect').find(r => r.id !== 'govFill' && +r.getAttribute('width') > 0 && +r.getAttribute('width') <= 4);
+// the bar's own "116" pill under the line: hidden while the runner (which shows its own count) stands on 116, or two 116s stack
+const tag116 = [$$('#govBar rect').find(r => +r.getAttribute('width') === 36), $$('#govBar text').find(t => t.id !== 'govTxt' && t.textContent === '116')];
 const ghost = el('rect', { x: gx(78), y: gbY, width: gx(116) - gx(78), height: gbH, rx: gbH / 2, fill: COL('farol'), opacity: 0 }, GBg);
 el('animate', { attributeName: 'fill-opacity', values: '.3;.75;.3', dur: '1.4s', repeatCount: 'indefinite' }, ghost);
 const marks = el('g', {}, GBg);
@@ -368,8 +353,8 @@ const wave = (x0, n, y, a = 4) => `M${x0} ${y}` + [...Array(n)].map((_, i) => `L
 $('#calc').setAttribute('d', wave(420, 180, GROUND) + wave(536, 46, 680, 3.4));
 [['prop-tree-pine', 456, 72, 72], ['prop-tree', 892, 52, 69], ['prop-tree-pine', 958, 64, 64], ['prop-tree', 1120, 52, 69], ['prop-tree-pine', 1226, 72, 72], ['prop-tree', 1330, 46, 61]]
   .forEach(([id, cx, w, h]) => use(id, cx - w / 2, 604 - h, w, h, {}, $('#trees')));
-[[430, 424, 70, 6, 19], [598, 446, 52, -5, 23], [812, 418, 74, 7, 17], [1000, 436, 60, -6, 21], [1180, 448, 56, 5, 25], [1440, 360, 64, 6, 22], [1720, 372, 58, -5, 20]].forEach(([x, y, w, dx, d]) => {
-  const c = use('prop-cloud', x - w / 2, y - w * .225, w, w * .45, {}, $('#clouds'));
+[[430, 424, 70, 6, 19], [598, 446, 52, -5, 23], [812, 418, 74, 7, 17], [1000, 436, 60, -6, 21], [1180, 448, 56, 5, 25], [1440, 360, 64, 6, 22], [1720, 372, 58, -5, 20], [520, 384, 44, 6, 26], [1310, 420, 50, -5, 21], [1580, 410, 42, 5, 24]].forEach(([x, y, w, dx, d], k) => {
+  const c = use(['prop-cloud', 'prop-cloud-b', 'prop-cloud-c'][k % 3], x - w / 2, y - w * .225, w, w * .45, {}, $('#clouds'));
   el('animateTransform', { attributeName: 'transform', type: 'translate', values: `0 0;${dx} 0;0 0`, dur: d + 's', calcMode: 'spline', keySplines: '.45 0 .55 1;.45 0 .55 1', repeatCount: 'indefinite' }, c); });
 [[560, 774], [680, 774], [800, 774], [920, 774]].forEach(([cx, b], k) => k % 3 ? el('use', ART.attrs('prop-shrub', cx, b, 30), $('#hedges')) : el('use', ART.attrs('prop-hedge', cx, b, 36), $('#hedges')));
 
@@ -394,6 +379,7 @@ function cloneTiming(src, id, k, shift) { const s = document.getElementById(src)
 cloneTiming('char-min-b-sit', 'p2-min-1', 1, 0); cloneTiming('char-min-sit', 'p2-min-2', 1.12, 1.9); cloneTiming('char-min-sit', 'p2-min-3', .86, 3.1); cloneTiming('char-min-b-sit', 'p2-min-4', 1.21, .5);
 const GOV = $('#gov'), CX0 = CONS.x, SEATB = CONS.y + 209.4;
 el('use', { href: '#bld-conselho-back', x: CX0, y: CONS.y, width: 400, height: 300 }, GOV);
+if (SET.conLight) GOV.appendChild(SET.conLight); // the window's light: over the back wall, under the people and the table
 txt('CONSELHO DE MINISTROS', { x: CX0 + 200, y: CONS.y + 34.6, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1 }, GOV);
 const seated = el('g', {}, GOV);
 el('use', { href: '#bld-conselho-front', x: CX0, y: CONS.y, width: 400, height: 300 }, GOV);
@@ -448,7 +434,7 @@ $$('.lbl').forEach(r => gsap.set(r, { scaleX: 0, transformOrigin: '0% 50%' }));
 // "responde à Assembleia": three questions from the benches, one answer from the PM
 const ASK = [['oliveira', 146, 532], ['moinho', 200, 508], ['sobreiro', 254, 532]].map(([id, x, y], k) =>
   bubble('ask' + k, x, y, 40, 26, `<circle cx="-9" cy="-21" r="5.4" fill="${COL(id)}"/><text x="6" y="-15.4" text-anchor="middle" font-size="16" font-weight="800" fill="#1C2621">?</text>`, false, $('#asks')));
-const ANS = bubble('ans', PMX - 16, 640, 54, 26, '<g fill="#C9D1CC"><rect x="-17" y="-29" width="34" height="3.6" rx="1.8"/><rect x="-17" y="-23" width="26" height="3.6" rx="1.8"/><rect x="-17" y="-17" width="30" height="3.6" rx="1.8"/></g>', false, $('#asks'));
+const ANS = bubble('ans', PMN - 6, 640, 54, 26, '<g fill="#C9D1CC"><rect x="-17" y="-29" width="34" height="3.6" rx="1.8"/><rect x="-17" y="-23" width="26" height="3.6" rx="1.8"/><rect x="-17" y="-17" width="30" height="3.6" rx="1.8"/></g>', false, $('#asks'));
 
 /* 5 · the four ways a Government falls: four matching cards over the dimmed room, lit one at a time */
 const CARDS4 = [['CENSURA', 'dots', 'Já não vos apoiamos!', 'Cai se 116 aprovarem', 16, 292], ['CONFIANÇA', 'pm', 'Ainda me apoiam?', 'Cai se não passar', 206, 292],
@@ -563,7 +549,8 @@ seg(tl => {
   introOut(tl);
   const a = phase(tl, 0, .6) + .4;
   tl.to('#bal', { opacity: 1, duration: .4 }, .3);
-  fr(tl, '#balIn', { scale: .3, opacity: 0, rotation: -6, transformOrigin: '50% 60%' }, { scale: 1, opacity: 1, rotation: 0, duration: .8, ease: 'back.out(1.8)' }, .35);
+  // the ballot rises onto the ledge (no zoom from small, no tilt, no overshoot: its text re-rendered at every size and flickered)
+  fr(tl, '#balIn', { y: 34, scale: .96, opacity: 0, transformOrigin: '50% 100%' }, { y: 0, scale: 1, opacity: 1, duration: .6, ease: 'power3.out' }, .3); // starts with #bal's fade: from .35 it showed whole for a few frames, then snapped to 0 (the blink)
   // the pencil on its string writes your X: up off the ledge as the ballot settles, two strokes with the tip on each line, back down
   const P0 = { x: -120, y: 546, r: -92 }, WR = 28; // WR: a right hand's lean
   fr(tl, PEN, P0, { x: 70.5, y: 431.5, r: WR, duration: .5, ease: 'power2.inOut' }, a - .2);
@@ -577,13 +564,15 @@ seg(tl => {
   [[-30, 368, -4], [-34, 404, 4], [-14, 440, -3], [-36, 476, 3], [-12, 512, -2]].forEach(([x, y, r]) => { tl.to(LZ, { x, y, r, duration: .38, ease: 'power2.inOut' }, t); t += .48; });
   tl.to(LZ, { x: 60, y: 540, r: 10, duration: .45, ease: 'power2.inOut' }, t);                       // a last look under the boxes…
   tl.to(LZ, { x: 260, y: 740, r: 26, duration: .4, ease: 'power2.in' }, t + .5);                      // …nothing: it leaves, fully off
-  const p = t + .3;
-  cap(tl, '<span class="u">Ninguém</span> vota no Primeiro-Ministro no boletim.<small>Só há partidos. Cada um leva os seus candidatos a deputado.</small>', p - .1, 2.8);
+  rest(tl, t + .92); // step: the X written, every row searched, the magnifier gone
+  const p = t + .5;
+  cap(tl, '<span class="u">Ninguém</span> vota no Primeiro-Ministro no boletim.<small>Só há partidos. Cada um leva os seus candidatos a deputado.</small>', t + .95, 2.8);
   fr(tl, '#noPMIn', { opacity: 0, scale: .5, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: .5, ease: 'power2.out' }, p + .6);
   draw(tl, '#x1', p + 1.05); draw(tl, '#x2', p + 1.25);
   fr(tl, '#noPMIn', { x: 0 }, { x: 3, duration: .25, ease: 'sine.inOut', yoyo: true, repeat: 1 }, p + 1.45); // one slow shake: six 0.07 s shakes were a triple flick
   // the party dots lift off the ballot and fly into the room: one after another, but as one flock, while the camera pans under them
   const T1 = p + 2.9, D = 2.1, UP = .14; // takeoffs .14 apart; every flight 2.1, so they land in the same order and rhythm
+  rest(tl, T1 - .05); // step: "Primeiro-Ministro" crossed out
   camTo(tl, ROOM, T1 + .75, 1.4); // after the last takeoff (T1 + .66), done before the first landing (T1 + 2.2)
   tl.to('#noPMIn', { opacity: 0, y: 10, duration: .35, ease: 'power2.in' }, T1).to('#chamber', { opacity: 1, duration: .6 }, T1 + .4).to('#bal', { opacity: 0, duration: .5 }, T1 + 2.4); // off screen by then
   // Each dot flies in the screen-space #hud: from where its row is on screen under CAM_BAL to where its seats are on screen under
@@ -628,11 +617,13 @@ seg(tl => {
   fr(tl, f116, { opacity: .2 }, { opacity: 1, duration: .12, ease: 'none', stagger: { amount: 1.3 } }, a + .5);
   fr(tl, GB, { w: 0 }, { w: 116, duration: 1.42, ease: 'none' }, a + .5);
   pick(tl, SEAT[115], a + 1.92);
+  fr(tl, tag116, { opacity: 1 }, { opacity: 0, duration: .2 }, a + 1.55); fr(tl, tag116, { opacity: 0 }, { opacity: 1, duration: .25 }, a + 3.15); // the runner's own 116 shows
   fr(tl, tapeT, { rotation: 0 }, { rotation: -105, duration: .55, ease: 'back.out(1.8)' }, a + 1.94);
   fr(tl, tapeB, { rotation: 0 }, { rotation: 105, duration: .55, ease: 'back.out(1.8)' }, a + 1.94);
   fr(tl, spark, { opacity: 0, scale: .4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1.3, duration: .25, ease: 'power2.out' }, a + 1.94).to(spark, { opacity: 0, duration: .3 }, a + 2.24);
   fr(tl, '#govFill', { attr: { fill: '#56625B' } }, { attr: { fill: GREEN } , duration: .2 }, a + 1.94);
   // reset: the tape ties itself back; now Farol, the biggest, tries
+  rest(tl, a + 2.85); // step: 116 lit, the tape broken
   unpick(tl, SEAT[115], a + 2.9); tl.to('#half', { opacity: 0, duration: .3 }, a + 2.9);
   fr(tl, GB, { w: 116 }, { w: 0, duration: .4, ease: 'power2.in' }, a + 2.9);
   tl.to(tapeT, { rotation: 0, duration: .45, ease: 'back.out(2)' }, a + 3.1).to(tapeB, { rotation: 0, duration: .45, ease: 'back.out(2)' }, a + 3.1);
@@ -643,6 +634,7 @@ seg(tl => {
   fr(tl, tape, { x: 0 }, { x: 1.6, duration: .06, ease: 'sine.inOut', yoyo: true, repeat: 5 }, a + 4.6);
   fr(tl, ghost, { opacity: 0 }, { opacity: 1, duration: .4 }, a + 4.7);
   MARKS.forEach((m, k) => fr(tl, m, { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.4)' }, a + 5 + k * .18));
+  rest(tl, a + 6.15); // step: Farol stops at 78, the others marked short of it
   cap(tl, 'Então, quem governa?', a + 6.2, 0);
   fr(tl, '#qmarkIn', { opacity: 0, scale: 0, y: -24 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(2.4)' }, a + 6.3);
   fr(tl, '#qmarkIn', { rotation: 0 }, { rotation: 10, duration: .2, ease: 'sine.inOut', yoyo: true, repeat: 3 }, a + 6.85);
@@ -673,7 +665,9 @@ seg(tl => {
   href(tl, PR, 'char-pr-wave', 3.8); href(tl, PR, 'char-pr', 4.9);
   // audiences, a conveyor that speeds up: walk up, talk (a bubble in the party colour), the President leans in and nods, step aside.
   // Farol steps aside to the LEFT (622), so when she is named she never crosses the President; Ponte waits further left (588).
-  const RS = [790, 614, 760, 590, 830], RY = [GROUND, 684, 684, GROUND, 684], S0 = 4.5, // resting spots: two rows, 60+ apart in x within a row, away from SPOT (664) and the President (710)
+  // step mode: first the queue at Belém (rest), then the audiences: S0 waits for the last walker's settle (4.86)
+  rest(tl, 4.95);
+  const RS = [790, 614, 760, 590, 830], RY = [GROUND, 684, 684, GROUND, 684], S0 = 5.0, // resting spots: two rows, 60+ apart in x within a row, away from SPOT (664) and the President (710)
      GAP = [0, .95, 1.9, 2.85, 3.8]; // a full second each: the next leader used to step up while the last was still there, and stood behind them
   ORD3.forEach((id, k) => { const P = L[id], S = S0 + GAP[k];
     walk(tl, P, SPOT, S, .4, { y: GROUND }); ORD3.slice(k + 1).forEach((j, q) => walk(tl, L[j], Q[q], S + .08 + .05 * q, .45));
@@ -685,7 +679,7 @@ seg(tl => {
     nod(tl, S + .6, 1);
     walk(tl, P, RS[k], S + .88, .4 + Math.abs(RS[k] - SPOT) / 420, { dip: RS[k] > SPOT ? 28 : 0, y: RY[k] }); }); // to the right: an arc in front of him
   // he has his own ballot: people, not parties, every 5 years (a push-in on him)
-  const B = 10.4;
+  const B = 10.9; rest(tl, B - .15); // step: every party heard
   cap(tl, `O Presidente é eleito <span class="u">à parte</span>.<small>Por voto direto, para 5 anos. ${fonte('pr')}</small>`, B, 3.2);
   camTo(tl, CAM_PR, B - .1, 1.1);
   popIn(tl, '#prBal', B + .5, 'power2.out', .5);
@@ -695,7 +689,7 @@ seg(tl => {
   popIn(tl, '#prYrs', B + 2.4, 'back.out(2.4)', .45);
   tl.to(['#prBal', '#prYrs'], { opacity: 0, scale: .6, duration: .3, ease: 'power2.in' }, B + 3.1);
   // he looks for someone the Assembleia won't topple: who would vote against a Farol Government stays short of 116
-  const E0 = B + 3.4;
+  const E0 = B + 3.4; rest(tl, B + 3.05); // step: his own ballot, 5 ANOS
   camTo(tl, CAM_BEL, E0 - .2, 1.1);
   cap(tl, `Procura alguém que a Assembleia <span class="u">não derrube</span>.<small>Dois ou mais partidos podem juntar-se para apoiar um Governo. E o PM nem tem de ser deputado. ${fonte('pmNao')}</small>`, E0, 3.6);
   popIn(tl, '#prq', E0 + .5, 'back.out(1.8)', .45);
@@ -704,7 +698,7 @@ seg(tl => {
   hop(tl, L.farol, E0 + 2, 8); hop(tl, L.ponte, E0 + 2.1, 8);                              // the two that could back it, together
   popOut(tl, '#prq', E0 + 3.4);
   // he names Farol's leader: the pill lands on her, everyone turns to look, and cheers when it lands
-  const N0 = E0 + 3.8;
+  const N0 = E0 + 3.8; rest(tl, E0 + 3.35); // step: the count short of 116, Farol and Ponte together
   cap(tl, `O Presidente <span class="u">não governa</span>.<small>Nomeia, vigia, e pode travar. ${fonte('naoGoverna')}</small>`, N0, 3.4);
   href(tl, PR, 'char-pr-wave', N0); popIn(tl, '#prb', N0, 'back.out(1.8)', .45);
   walk(tl, L.farol, SPOT, N0 + .4, .55);
@@ -734,10 +728,12 @@ seg(tl => {
   [1, 2, 0, 3].forEach((i, k) => { const m = MIN[i], at = 3.65 + k * .42;
     fr(tl, m.g, { opacity: 0, y: SEATB + 28 }, { opacity: 1, y: SEATB, duration: .5, ease: 'back.out(1.8)' }, at); });
   // what they look after: one tile under each minister, as the caption names it
+  rest(tl, 6.05); // step: the PM in the middle chair, the four ministers in theirs
   cap(tl, 'Juntos, são o <span class="u">Governo</span>.<small>Governam o país: escolas, hospitais, polícia…</small>', 6.1, 2.8);
   TILES.forEach((t, k) => { popIn(tl, t, 6.45 + k * .4); fr(tl, MIN[k].inner, { y: 0 }, { y: -5, duration: .14, ease: 'power1.out', yoyo: true, repeat: 1 }, 6.45 + k * .4); });
   // the programme: it rises off the table in front of the PM and flies to the Mesa while the camera travels under it
-  const D0 = scr(CAM_CON, CX0 + 200, CONS.y + 186), D1 = scr(ROOM, M.x + 52, M.y - 16), F = 9.5, LD = F + 1.9;
+  const D0 = scr(CAM_CON, CX0 + 200, CONS.y + 186), D1 = scr(ROOM, M.x + 30, M.y - 46), F = 9.5, LD = F + 1.9;
+  rest(tl, 8.85); // step: the four tiles under the ministers
   cap(tl, 'Leva o seu <span class="u">programa</span> à Assembleia.<small>Até 10 dias depois de nomeado.</small>', 9.1, 2.9);
   tl.to(TILES, { opacity: 0, scale: .6, duration: .3, ease: 'power2.in', stagger: .05 }, 8.9);
   gsap.set('#doc', { x: D0.x, y: D0.y }); gsap.set('#docIn', { transformOrigin: '50% 100%' });
@@ -745,38 +741,46 @@ seg(tl => {
   camTo(tl, ROOM, F, 1.9);
   fr(tl, '#doc', { x: D0.x }, { x: 200, duration: .95, ease: 'power1.out' }, F).to('#doc', { x: D1.x, duration: .95, ease: 'power1.in' }, F + .95);
   fr(tl, '#doc', { y: D0.y }, { y: 250, duration: .95, ease: 'power1.out' }, F).to('#doc', { y: D1.y, duration: .95, ease: 'power2.in' }, F + .95);
-  fr(tl, '#docIn', { rotation: 0, scale: 1 }, { rotation: -10, scale: 1.3, duration: .95, ease: 'sine.inOut' }, F).to('#docIn', { rotation: 0, scale: .62, duration: .95, ease: 'sine.inOut' }, F + .95);
+  fr(tl, '#docIn', { rotation: 0, scale: 1 }, { rotation: -10, scale: 1.3, duration: .95, ease: 'sine.inOut' }, F).to('#docIn', { rotation: 0, scale: .45, duration: .95, ease: 'sine.inOut' }, F + .95);
   tl.to('#street', { opacity: 0, duration: .5 }, F + .3).to('#mesa', { opacity: 1, duration: .4 }, F + .9);
-  fr(tl, '#docIn', { scaleY: .62 }, { scaleY: .5, duration: .12, ease: 'power2.in' }, LD).to('#docIn', { scaleY: .62, duration: .3, ease: 'back.out(2)' }, LD + .12);
+  fr(tl, '#docIn', { scaleY: .45 }, { scaleY: .36, duration: .12, ease: 'power2.in' }, LD).to('#docIn', { scaleY: .45, duration: .3, ease: 'back.out(2)' }, LD + .12);
   fr(tl, '#par', { y: 0 }, { y: -6, duration: .14, yoyo: true, repeat: 3, ease: 'sine.inOut' }, LD + .1);
-  tl.to('#doc', { opacity: 0, duration: .3, ease: 'power2.in' }, LD + .6).to('#docIn', { scale: .3, duration: .3, ease: 'power2.in' }, LD + .6);
-  // the vote on it: only 116 against would reject it. Ponte abstains.
-  const V = LD + .8;
-  tl.to('#govBar', { opacity: 1, duration: .4 }, V).to('#mesa', { opacity: 0, duration: .3 }, V).set('#govTxt', { textContent: '' }, V);
+  // the vote on it: only 116 against would reject it. Ponte abstains. The programme stays on the Mesa's desk through the vote:
+  // the Mesa and its desk step down (MD) so the bar fits above them, and come back up as the bar leaves (step 16).
+  const V = LD + 1.0, MD = 56; rest(tl, V - .05); // step: the programme on the Mesa's desk
+  tl.to('#govBar', { opacity: 1, duration: .4 }, V).set('#govTxt', { textContent: '' }, V);
+  fr(tl, '#mesa', { y: M.y }, { y: M.y + MD, duration: .5, ease: 'power2.inOut' }, V);
+  fr(tl, '#doc', { y: D1.y }, { y: D1.y + MD, duration: .5, ease: 'power2.inOut' }, V);
   cap(tl, `Basta que não haja <span class="r">116 votos contra</span> o seu programa.<small>${fonte('programa')}</small>`, V, 3.3);
   const ids = ['sobreiro', 'moinho', 'oliveira'], done = against(tl, ids, V + .4, .55);
   ids.reduce((n, id, k) => { n += PARTIES[id].seats; tl.set('#govTxt', { textContent: `contra o programa: ${n}` }, V + .4 + k * .55); return n; }, 0);
   abstain(tl, ['ponte'], done);
   stamp(tl, 'FICA', '#046A38', done + .5, 1.6);
-  const NB = done + 2.3, keep = SEAT.filter(s => s.party !== 'ponte').map(s => s.f);
+  const NB = done + 2.3, keep = SEAT.filter(s => s.party !== 'ponte').map(s => s.f); rest(tl, done + 2.05); // step: FICA on the bar (it fades at done + 2.1)
   // cardsDown, minus the abstainers: its staggered .to would record Ponte's start mid-unabstain and rewind it to pale yellow
   tl.to(keep, { attr: { 'fill-opacity': 0 }, duration: .4, stagger: { amount: .4 } }, NB - .1).set(keep, { attr: { href: sym('f') } }, NB + .2).to('#tallyG', { opacity: 0, duration: .3 }, NB - .1);
   unabstain(tl, ['ponte'], NB - .1);
   tl.fromTo(GB, { w: 88 }, { w: 0, duration: .4, immediateRender: false }, NB - .1).set('#govTxt', { textContent: '' }, NB - .1)
-    .to('#govBar', { opacity: 0, duration: .3 }, NB + .1).to('#mesa', { opacity: 1, duration: .3 }, NB + .1);
+    .to('#govBar', { opacity: 0, duration: .3 }, NB + .1);
+  fr(tl, '#mesa', { y: M.y + MD }, { y: M.y, duration: .5, ease: 'power2.inOut' }, NB);
+  fr(tl, '#doc', { opacity: 1 }, { opacity: 0, duration: .3, ease: 'power2.in' }, NB - .1); fr(tl, '#docIn', { scale: .45 }, { scale: .3, duration: .3, ease: 'power2.in' }, NB - .1);
   // it answers to the Assembleia: the PM walks in to the floor, three questions pop from the benches, she answers
   cap(tl, `O Governo <span class="u">responde à Assembleia</span>.<small>Em debates e perguntas, todas as semanas. ${fonte('responde')}</small>`, NB + .2, 3.2);
   fr(tl, PMR.g, { opacity: 0 }, { opacity: 1, duration: .3 }, NB + .2); tl.set(pmR, { opacity: 1 }, NB + .2); // fades in: x 440 is on screen on a wide window
-  walk(tl, PMR, PMX, NB + .3, .8); land(tl, PMR, NB + 1.1);
-  ASK.forEach((b, k) => { popIn(tl, b, NB + 1.2 + k * .3, 'back.out(2.4)', .35); popOut(tl, b, NB + 2.9 + k * .05); });
-  href(tl, PMR, 'char-leader-b-talk', NB + 2.1); popIn(tl, ANS, NB + 2.1, 'back.out(1.8)', .4);
-  href(tl, PMR, 'char-pm', NB + 3.1); popOut(tl, ANS, NB + 3.05);
-  tl.to({}, { duration: .1 }, NB + 3.3);
+  // she comes in beside the Mesa; the questions and her answer stay up for the rest (P2_ASKS_OFF clears them in the next segment)
+  walk(tl, PMR, PMN, NB + .3, 1.0); land(tl, PMR, NB + 1.3);
+  ASK.forEach((b, k) => popIn(tl, b, NB + 1.4 + k * .3, 'back.out(2.4)', .35));
+  href(tl, PMR, 'char-leader-b-talk', NB + 2.3); popIn(tl, ANS, NB + 2.3, 'back.out(1.8)', .4);
+  tl.to({}, { duration: .1 }, NB + 3.0);
 });
 
 /* ================================================================ 5 · how a Government falls: four cards, then a censura vote */
 seg(tl => {
   const a = phase(tl, 4, .3);
+  // step 16's rest cleared: the bubbles go, she stops talking and walks back to her spot on the right (PMX: the cards and the censura use it)
+  ASK.forEach((b, k) => fr(tl, b, { opacity: 1, scale: 1 }, { opacity: 0, scale: .6, duration: .3, ease: 'power2.in' }, .05 + k * .04));
+  fr(tl, ANS, { opacity: 1, scale: 1 }, { opacity: 0, scale: .6, duration: .3, ease: 'power2.in' }, .05);
+  href(tl, PMR, 'char-pm', .1); walk(tl, PMR, PMX, .15, .8); land(tl, PMR, .95);
   tl.to('.plabel', { opacity: 0, duration: .3 }, .2);
   // the room goes flat and opaque behind the cards: seats at 20% opacity mixed with the pink page and the cards over them looked muddy
   tl.to(SEAT.map(s => s.f), { color: '#E6D3D0', duration: .6 }, .2);
@@ -787,20 +791,20 @@ seg(tl => {
     fr(tl, c.rule, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, at + .48);
     if (c.dots) c.dots.forEach((d, j) => fr(tl, d, { y: 0 }, { y: -4, duration: .12, ease: 'power1.out', yoyo: true, repeat: 3 }, at + .55 + j * .07)); };
   cap(tl, `A <span class="u">censura</span> vem dos deputados.<small>É uma moção: uma proposta que a Assembleia vota. Se 116 a aprovarem, o Governo cai. ${fonte('censura')}</small>`, a, 2.8);
-  lit(0, a + .15);
+  lit(0, a + .15); rest(tl, a + 3.05); // a step per card
   cap(tl, `A <span class="u">confiança</span> é o Governo que pede.<small>Se a Assembleia não a aprovar, o Governo cai. ${fonte('confianca')}</small>`, a + 3.1, 2.6);
-  lit(1, a + 3.25); hop(tl, PMR, a + 3.6, 6);
+  lit(1, a + 3.25); hop(tl, PMR, a + 3.6, 6); rest(tl, a + 5.95);
   cap(tl, `Também cai se o <span class="u">programa</span> for rejeitado…<small>…ou se o PM se demitir. ${fonte('cair')}</small>`, a + 6, 2.9);
-  lit(2, a + 6.15); lit(3, a + 7.4);
+  lit(2, a + 6.15); rest(tl, a + 7.25); lit(3, a + 7.4); // one card per step: programa, then demissão (the user's call)
   // the censura, for real: the cards clear, the room comes back, and the deputies FOR the motion go green, party by party
-  const V = a + 9.1;
+  const V = a + 9.1; rest(tl, V - .35); // the demissão card lit
   tl.to(CARDS4, { opacity: 0, scale: .9, duration: .3, ease: 'power2.in', stagger: .06 }, V - .3);
   tl.to(SEAT.map(s => s.f), { color: i => COL(SEAT[i].party), duration: .5 }, V); tl.to('.plabel', { opacity: 1, duration: .3 }, V);
   tl.to('#govBar', { opacity: 1, duration: .4 }, V + .1).to('#mesa', { opacity: 0, duration: .3 }, V + .1).set('#govTxt', { textContent: '' }, V + .1).set(GB, { w: 0 }, V + .1);
   cap(tl, `<span class="g">152 aprovam</span> a censura. O Governo cai.<small>${fonte('censura')}</small>`, V + .2, 3.7);
   const done = favor(tl, ['sobreiro', 'moinho', 'oliveira', 'ponte'], V + .4, .45);
   href(tl, PMR, 'char-p-wow', V + 1.5);
-  stamp(tl, 'CAI', INK, done + .25, 2.2);
+  stamp(tl, 'CAI', INK, done + .25); // stays: the scene rests on it; it leaves as the next scene starts
   // the PM goes sad; her pill pops up, arcs to the floor beside her, lands on its side with a squash and is gone on landing
   href(tl, PMR, 'char-p-sad', done + .5);
   const P0 = done + .8;
@@ -809,22 +813,23 @@ seg(tl => {
   fr(tl, pmR, { rotation: 0 }, { rotation: 90, duration: .75, ease: 'power1.in' }, P0);
   fr(tl, pmR, { scaleX: 1 }, { scaleX: .7, duration: .1, ease: 'power2.out' }, P0 + .75);
   fr(tl, pmR, { opacity: 1 }, { opacity: 0, duration: .12, ease: 'none' }, P0 + .76);
-  // back to the party colours
-  const R = done + 2.2;
-  cardsDown(tl, R); tl.fromTo(GB, { w: 152 }, { w: 0, duration: .4, immediateRender: false }, R).set('#govTxt', { textContent: '' }, R)
-    .to('#govBar', { opacity: 0, duration: .3 }, R + .2).to('#mesa', { opacity: 1, duration: .3 }, R + .2);
-  tl.to({}, { duration: .1 }, R + .5);
+  // back to the party colours: at the start of the next scene (step mode: a step that is only exits is no step)
+  tl.to({}, { duration: .1 }, done + 1.8);
 });
 
 /* ================================================================ 6 · the guess: the Orçamento failed. Cai ou fica? (the tap) */
 seg(tl => {
   const a = phase(tl, 5, .3);
+  // the censura clears first: CAI leaves, the party colours come back, the bar goes, the Mesa returns (under the wipe and card)
+  fr(tl, '#bigStamp', { opacity: 1 }, { opacity: 0, duration: .3 }, .05);
+  cardsDown(tl, .05); tl.fromTo(GB, { w: 152 }, { w: 0, duration: .4, immediateRender: false }, .05).set('#govTxt', { textContent: '' }, .05)
+    .fromTo('#govBar', { opacity: 1 }, { opacity: 0, duration: .3, immediateRender: false }, .25).fromTo('#mesa', { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, .25);
   // a new day: the PM is back with her pill (the card says it is a new question)
   href(tl, PMR, 'char-pm', .3);
   fr(tl, pmR, { opacity: 0, x: 0, y: -40, rotation: -30, scaleX: 1 }, { opacity: 1, x: 0, y: 0, rotation: 0, scaleX: 1, duration: .45, ease: 'power2.in' }, .5); land(tl, PMR, .95);
   cap(tl, 'O Orçamento <span class="r">chumbou</span>. O Governo cai?<small>O Orçamento são as contas do país para um ano.</small>', a, 0);
   gsap.set('#oeIn', { transformOrigin: '50% 100%' }); gsap.set('#oe', { x: 70, y: 660 });
-  fr(tl, '#oe', { opacity: 0, scale: .2 }, { opacity: 1, scale: .6, duration: .45, ease: 'back.out(2.4)' }, a + .2);
+  fr(tl, '#oe', { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2.4)' }, a + .2);
   vote(tl, s => ['farol', 'sobreiro'].includes(s.party) ? GREEN : RED, a + .8, 1.8);
   stamp(tl, 'CHUMBA', RED, a + 2.8);
   fr(tl, '#oeIn', { rotation: 0 }, { rotation: -8, duration: .1, ease: 'sine.inOut', yoyo: true, repeat: 3 }, a + 2.9);
@@ -842,17 +847,8 @@ const BOARD = (() => {
   const A = (id, cx, bottom, h, attrs = {}, parent) => el('use', { ...ART.attrs(id, cx, bottom, h), ...attrs }, parent);
   const C = el('circle', { cx: 200, cy: 470, r: 0 }, el('clipPath', { id: 'p2boardClip' }, $('#defs')));
   const g = el('g', { id: 'p2board', 'clip-path': 'url(#p2boardClip)' }, $('#svg')), R = [172, 232, 292, 352, 412, 472], RX = 44, IX = 124;
-  el('rect', { x: -2000, y: -300, width: 4400, height: 1400, fill: '#F2F2EC' }, g);
-  // a printed map: a faint dot grid, a pool of light behind the road and its stops
-  const pat = el('pattern', { id: 'p2grid', width: 16, height: 16, patternUnits: 'userSpaceOnUse' }, $('#defs')); el('circle', { cx: 8, cy: 8, r: 1, fill: INK, opacity: .1 }, pat);
-  el('rect', { x: -2000, y: -300, width: 4400, height: 1400, fill: 'url(#p2grid)' }, g);
-  $('#defs').insertAdjacentHTML('beforeend', '<radialGradient id="p2boardLight"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>');
-  el('ellipse', { cx: 200, cy: 330, rx: 320, ry: 280, fill: 'url(#p2boardLight)' }, g);
   const d = R.slice(1).reduce((s, y, i) => s + ` C${RX - 14} ${R[i] + 22} ${RX + 14} ${y - 22} ${RX} ${y}`, `M${RX} ${R[0]}`);
-  // the road: a shadow, a white road, a dashed centre line; the green trail is drawn over it by the walker
-  el('path', { d, fill: 'none', stroke: INK, 'stroke-opacity': .08, 'stroke-width': 16, 'stroke-linecap': 'round', transform: 'translate(0 2.5)' }, g);
-  el('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 14, 'stroke-linecap': 'round' }, g);
-  el('path', { d, fill: 'none', stroke: INK, 'stroke-opacity': .2, 'stroke-width': 2, 'stroke-dasharray': '1 7', 'stroke-linecap': 'round' }, g);
+  SETS.boardPaper(g, d, { cy: 330, classic: CLASSIC }); // the printed map every part ends on (sets.js); the walker draws the green trail over it
   // back to the start: an arrow up the right side from the last stop to "Votas" (drawn by loop())
   const back = el('path', { d: 'M328 490Q378 490 378 442V214Q378 172 338 172', fill: 'none', stroke: '#046A38', 'stroke-width': 3.2, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1 }, g);
   const head = el('path', { d: 'M341 163L327 172L341 181Z', fill: '#046A38', 'stroke-linejoin': 'round', stroke: '#046A38', 'stroke-width': 2, opacity: 0 }, g);
@@ -882,6 +878,7 @@ const BOARD = (() => {
     return { s, icon, t, dot, n, ring }; });
   // the marker: the citizen ("you"), small, walking the road
   const m = el('g', {}, g), mi = el('g', {}, m); A('char-cit', 0, 1, 28, {}, mi);
+  mi.insertAdjacentHTML('beforeend', '<animateTransform attributeName="transform" type="scale" additive="sum" values="1 1;.975 1.035;1 1" dur="2.6s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>'); // the walker breathes (added to the hop/bob onTick writes)
   const at = t => { const q = road.getPointAtLength(t * L); return { x: q.x + 30, y: q.y + 8 }; };
   onTick(() => { C.setAttribute('r', BIR.r); C.setAttribute('cx', BIR.cx); C.setAttribute('cy', BIR.cy);
     const q = at(MH.t), b = Math.abs(Math.sin(MH.t * L / 6)) * 2.2;
@@ -917,16 +914,18 @@ function buildAfterGuess() {
 seg(tl => {
   tl.to('#bigStamp', { opacity: 0, duration: .25 }, .05); camTo(tl, ROOM, .05, .7);
   cap(tl, `<span class="g">Fica!</span> A lei não o obriga a sair.<small>Mas o Presidente pode dissolver a Assembleia. ${fonte('oe2')}</small>`, .3, 3);
-  stamp(tl, 'FICA', '#046A38', .6, 1.9);
+  stamp(tl, 'FICA', '#046A38', .6); // stays: the reveal rests on it; the next scene clears it
   href(tl, PMR, 'char-p-clap', .75); cheer(tl, PMR, .8, 12);
-  tl.to('#oe', { opacity: 0, scale: .3, duration: .3, ease: 'power2.in' }, 2.5);
-  cardsDown(tl, 2.6); href(tl, PMR, 'char-pm', 2.9);
-  tl.to({}, { duration: .2 }, 3.3);
+  tl.to({}, { duration: .2 }, 2.0);
 });
 
 /* ================================================================ 8 · and then: every dissolution since 2021, when he can't, gestão, your vote */
 seg(tl => {
   const a = phase(tl, 6, .3), fs = SEAT.map(s => s.f);
+  // the reveal clears first: FICA and the Orçamento leave, the votes go back to the party colours, the PM stands normally
+  fr(tl, '#bigStamp', { opacity: 1 }, { opacity: 0, duration: .3 }, .05);
+  fr(tl, '#oe', { opacity: 1, scale: 1 }, { opacity: 0, scale: .5, duration: .3, ease: 'power2.in' }, .05);
+  cardsDown(tl, .1); href(tl, PMR, 'char-pm', .4);
   // dissolve: the Assembleia empties, seat by seat from the edges (it comes back, new, at the end)
   cap(tl, `<span class="u">Todas</span> as dissoluções desde 2021:<small>Dissolver: o Presidente acaba com a Assembleia antes do tempo e marca eleições. ${fonte('dissolver')}</small>`, a, 2.8);
   tl.to('.plabel', { opacity: 0, duration: .3 }, a + .2).to('#mesa', { opacity: 0, duration: .3 }, a + .2);
@@ -938,14 +937,15 @@ seg(tl => {
     fr(tl, c.ring, { attr: { r: 6.5 }, opacity: .5 }, { attr: { r: 24 }, opacity: 0, duration: .6, ease: 'power2.out' }, at + .1);
     fr(tl, c.icon, { scale: .4, rotation: -24 }, { scale: 1, rotation: 0, duration: .55, ease: 'back.out(2.4)' }, at + .18);
     fr(tl, c.urn, { scaleX: 1, scaleY: 1 }, { scaleX: 1.1, scaleY: .86, duration: .1, ease: 'power2.out', yoyo: true, repeat: 1 }, at + .5); };
+  rest(tl, a + 2.95); // step: the room emptied, the spine drawn
   cap(tl, `<span class="u">2021</span>: o Orçamento chumbou. O Governo <span class="u">não</span> caiu, mas o Presidente dissolveu.<small>${fonte('d2021')}</small>`, a + 3, 3.1);
-  row(0, a + 3.15);
+  row(0, a + 3.15); rest(tl, a + 6.25); // a step per case
   cap(tl, `<span class="u">2023</span>: o Primeiro-Ministro demitiu-se.<small>${fonte('d2023')}</small>`, a + 6.3, 2.4);
-  row(1, a + 6.45);
+  row(1, a + 6.45); rest(tl, a + 8.85);
   cap(tl, `<span class="u">2025</span>: o Governo perdeu uma moção de confiança.<small>${fonte('d2025')}</small>`, a + 8.9, 2.6);
   row(2, a + 9.05);
   // when he can't: the board of closed windows
-  const D = a + 11.7;
+  const D = a + 11.7; rest(tl, D - .35);
   tl.to(CASEG, { opacity: 0, x: -24, duration: .3, ease: 'power2.in', stagger: .06 }, D - .3).to(spine, { opacity: 0, duration: .3 }, D - .3);
   cap(tl, `Mas nem sempre pode <span class="u">dissolver</span>.<small>Nos 6 meses depois de a Assembleia ser eleita, nos últimos 6 meses do mandato <b>do Presidente</b>, ou em estado de emergência, não pode. ${fonte('dissol')}</small>`, D, 3.3);
   popIn(tl, LIM.g, D + .1, 'back.out(1.8)', .5);
@@ -954,7 +954,7 @@ seg(tl => {
     fr(tl, [r.red, r.t], { opacity: 0 }, { opacity: 1, duration: .25 }, t + .4); });
   fr(tl, LIM.em, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2.4)' }, D + 2);
   // gestão: the old Government minds only the urgent; the PM's pill turns into the dashed one
-  const G = D + 3.5;
+  const G = D + 3.5; rest(tl, G - .35); // step: the closed windows
   tl.to(LIM.g, { opacity: 0, scale: .9, duration: .3, ease: 'power2.in' }, G - .3);
   cap(tl, `Se o Governo cai, fica <span class="u">só a tratar do urgente</span> até haver outro.<small>${fonte('gestao')}</small>`, G, 2.7);
   // the PM steps into the middle of the empty room (the focal point); her pill turns into the dashed one
@@ -975,29 +975,33 @@ seg(tl => {
   const q = BOARD.build(tl, j0 + .6);
   // under the board: the PM leaves, the camera goes close on the well, the urn is already there
   tl.set(PMR.g, { opacity: 0 }, j0 + 1.3).set(URN, { opacity: 1 }, j0 + 1.3); camTo(tl, focus(200, 530, 1.5, 430), j0 + 1.3, .2);
-  // the full board: the caption lands on it, the walker hops
-  cap(tl, 'E volta tudo ao início: <span class="g">ao teu voto</span>.', q, 0);
-  fr(tl, MH, { hop: 0 }, { hop: 12, duration: .18, ease: 'power1.out', yoyo: true, repeat: 3 }, q + .1);
-  BOARD.loop(tl, q + .3);
+  // step mode, as Part 1's ending: the road and the loop arrow back to "Votas" are one step (it rests under "O caminho até ao
+  // Governo"); "E volta tudo ao início" opens the last one: the walker hops, the iris closes, you vote, the new Assembleia fills in
+  BOARD.loop(tl, q); rest(tl, q + 1.3); // the arrow is home at q + 1.25
+  const s = q + 1.35;
+  cap(tl, 'E volta tudo ao início: <span class="g">ao teu voto</span>.', s, 0);
+  fr(tl, MH, { hop: 0 }, { hop: 12, duration: .18, ease: 'power1.out', yoyo: true, repeat: 3 }, s + .1);
   // the iris closes onto the little walker; the room's citizen carries on from that side
-  const C = q + 1.7, B = BOARD.end; // after the arrow is home (q + 1.4) and has had a beat
+  const C = s + .9, B = BOARD.end; // after the walker's hops (s + .82)
   fr(tl, BIR, { r: 900, cx: 200, cy: 470 }, { r: 0, cx: B.x, cy: B.y - 12, duration: 1, ease: 'power2.inOut' }, C);
   tl.set(CIT.g, { opacity: 1 }, C + .5); walk(tl, CIT, 164, C + .5, 1.2, { y: 560 }); land(tl, CIT, C + 1.7);
   const T = C + 1.9, hand = { x: 164 + 18, y: 560 - 46 }, slot = { x: 228, y: 560 - 44 + 19.5 * 44 / 96 };
-  camTo(tl, ROOM, T + .9, 1.4);
+  // the ending rests close on the urn and the citizen cheering (the payoff), not on the full room: the camera eases in a little
+  // more while the new Assembleia pours out of the slot past it
+  camTo(tl, focus(198, 528, 1.7, 450), T + .9, 1.4);
   href(tl, CIT, 'char-cit-drop', T);
   fr(tl, FOLD, { opacity: 0, x: hand.x, rotation: 0 }, { opacity: 1, x: slot.x, rotation: 160, duration: .6, ease: 'power1.inOut' }, T + .1);
   fr(tl, FOLD, { y: hand.y }, { y: slot.y - 30, duration: .3, ease: 'power1.out' }, T + .1).to(FOLD, { y: slot.y, duration: .3, ease: 'power2.in' }, T + .4);
   tl.set(FOLD, { opacity: 0 }, T + .7);
   fr(tl, URN, { scaleY: 1, scaleX: 1 }, { scaleY: .9, scaleX: 1.06, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1 }, T + .7);
-  href(tl, CIT, 'char-cit-cheer', T + .85);
+  href(tl, CIT, 'char-cit-cheer', T + .85); cheer(tl, CIT, T + 1.0, 14); cheer(tl, CIT, T + 2.0, 10);
   tl.set(fs, { attr: { href: sym('f') } }, T + .8);
   // the new Assembleia comes out of the urn: every seat arcs from the slot to its place, the middle first (y leads x: an arc, not a line)
   const SPR = { amount: 1.4, from: 'center' };
   fr(tl, fs, { opacity: 0 }, { opacity: 1, duration: .12, ease: 'none', stagger: SPR }, T + .85);
   fr(tl, fs, { x: i => slot.x - SEAT[i].x, scale: .3 }, { x: 0, scale: 1, duration: .75, ease: 'power1.inOut', stagger: SPR }, T + .85);
   fr(tl, fs, { y: i => slot.y - SEAT[i].y }, { y: 0, duration: .75, ease: 'power3.out', stagger: SPR }, T + .85);
-  tl.to('.plabel', { opacity: 1, duration: .4, stagger: .08 }, T + 1.9).to('#mesa', { opacity: 1, duration: .3 }, T + 1.9);
+  // no party labels and no Mesa here: at this close framing they were cut at the edges and under the end card
   tl.to({}, { duration: .3 }, T + 3.1); // the spray ends at T + 3.0
 });
 }

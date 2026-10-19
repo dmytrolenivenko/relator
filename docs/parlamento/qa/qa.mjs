@@ -1,6 +1,7 @@
 // QA harness for the three explainer parts. Real headless Edge over CDP (no extra dependency; Node 22 global WebSocket).
 //   node qa/qa.mjs [part=1|2|3|all] [--only=pacing,rewind,fps] [--samples=24] [--fpsSeconds=20]
 // Writes qa/out/report.json and qa/out/fail-*.png for any rewind mismatch. Exit code 1 if anything failed.
+// Opens the live parts in web/public/explicador/ (the only copy; this folder keeps the docs and tools).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import { diff } from './pngdiff.mjs';
@@ -41,7 +42,7 @@ async function open(part, vp, throttle = 1) {
   await send('Emulation.setTouchEmulationEnabled', { enabled: vp.mobile });
   await send('Emulation.setCPUThrottlingRate', { rate: throttle });
   errors = [];
-  await send('Page.navigate', { url: pathToFileURL(HERE + '../' + PARTS[part]).href + (process.env.QS || '') });
+  await send('Page.navigate', { url: pathToFileURL(HERE + '../../../web/public/explicador/' + PARTS[part]).href + (process.env.QS || '') });
   for (let i = 0; i < 60; i++) { await sleep(250); if (await js(`typeof master !== 'undefined' && document.documentElement.classList.contains('ready')`)) break; }
   await sleep(500);
   return await js(`typeof master !== 'undefined'`);

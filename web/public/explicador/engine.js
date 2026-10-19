@@ -109,10 +109,10 @@ function buildChamber(opt = {}) {
     <path d="M${CX - R1 - 12} ${CY + 8} A${R1 + 12} ${R1 + 12} 0 0 1 ${CX + R1 + 12} ${CY + 8} Z" fill="#1C2621" fill-opacity=".05"/>
     <g id="rowsArcs" fill="none" stroke="#1C2621" stroke-opacity=".05" stroke-width="1"></g><g id="seats"></g>
     <g id="labels"></g>
-    <g id="tallyG" opacity="0" font-weight="800" font-size="20" text-anchor="middle">
-      <rect x="116" y="572" width="80" height="32" rx="16" fill="#2E8540"/><rect x="204" y="572" width="80" height="32" rx="16" fill="#C0392B"/>
-      <circle cx="134" cy="588" r="5" fill="#fff" opacity=".9"/><circle cx="222" cy="588" r="5" fill="#fff" opacity=".9"/>
-      <text id="tF" x="164" y="595" fill="#fff">0</text><text id="tC" x="252" y="595" fill="#fff">0</text></g>
+    <g id="tallyPos"><g id="tallyG" opacity="0" font-weight="800" font-size="20" text-anchor="middle">
+      <rect x="116" y="712" width="80" height="32" rx="16" fill="#2E8540"/><rect x="204" y="712" width="80" height="32" rx="16" fill="#C0392B"/>
+      <circle cx="134" cy="728" r="5" fill="#fff" opacity=".9"/><circle cx="222" cy="728" r="5" fill="#fff" opacity=".9"/>
+      <text id="tF" x="164" y="735" fill="#fff">0</text><text id="tC" x="252" y="735" fill="#fff">0</text></g></g>
     <g id="bigStamp" opacity="0" transform="translate(200 495)"><g id="bigStampIn"><rect x="-62" y="-20" width="124" height="40" rx="6" fill="rgba(255,255,255,.92)" stroke="#046A38" stroke-width="4"/>
       <text id="bigStampT" y="10" text-anchor="middle" font-size="26" font-weight="800" fill="#046A38" letter-spacing="2">PASSA!</text></g></g>
     <g id="govBar" opacity="0" transform="translate(0 630)">
@@ -172,6 +172,8 @@ const TICKS = []; const onTick = fn => TICKS.push(fn);
 gsap.ticker.add(() => {
   $('#world').setAttribute('transform', `translate(${cam.x} ${cam.y}) scale(${cam.s})`);
   if (HOLDS.length) { const t = master.time(); for (const h of HOLDS) if (t >= h.t0 && t < h.t1) { T.f = h.f; T.c = h.c; } }
+  // the vote pills sit under the Presidente da Assembleia's name (y 712 with the Mesa at 660) and follow the Mesa when a part moves it
+  if ($('#tallyPos') && $('#mesa')) $('#tallyPos').setAttribute('transform', `translate(0 ${((+gsap.getProperty('#mesa', 'y') || 660) - 660).toFixed(1)})`);
   if ($('#tF')) { $('#tF').textContent = Math.round(T.f); $('#tC').textContent = Math.round(T.c); $('#govFill').setAttribute('width', GB.w / 230 * 280); }
   TICKS.forEach(f => f());
   const t = master.time(); let ph = -1; for (const p of PHASE_T) if (t >= p.t - .01) ph = p.i; if (ph !== curPhase) renderStrip(ph);
@@ -204,6 +206,7 @@ function stripFill(t) { if (curPhase < 0) return; const d = $('#stripDots').chil
   d.firstChild.style.width = `calc(6px + (100% - 6px) * ${f.toFixed(4)})`; }
 // back to a phase: the scroll position of its start (its title card), smooth; the timeline rewinds through the scenes on the way
 function toPhase(i) { const p = PHASE_T.find(q => q.i === i); if (!p) return; const t = p.t + .02, vh = innerHeight;
+  if (STEP) { const k = STOPS.findIndex(s => s > t); if (k > 0) goStep(k); return; } // the phase's first step
   segs.forEach((s, k) => { if (t < s.t0 || t > s.t0 + s.dur) return; const h = s.sp.offsetHeight - (k === segs.length - 1 ? vh : 0);
     scrollTo({ top: s.sp.offsetTop + (t - s.t0) / Math.max(.01, s.dur) * h, behavior: reduce ? 'auto' : 'smooth' }); }); }
 const CARDS = []; // absolute [start, end] of every title card: cap() never starts a caption inside one
@@ -257,7 +260,7 @@ function addSeg(vh, build) {
 const PACE = Math.min(1.5, Math.max(.25, +new URLSearchParams(location.search).get('pace') || .72));
 document.documentElement.style.setProperty('--pace', PACE);
 let gate = null, gateShown = false;
-function onScroll() {
+function onScroll() { if (STEP) return; // step mode: the page does not scroll, the stepper drives time (see STEPS below)
   const y = scrollY, vh = innerHeight; let time = 0, lastP = 0;
   segs.forEach((s, k) => { const last = k === segs.length - 1, top = s.sp.offsetTop, h = s.sp.offsetHeight - (last ? vh : 0);
     const p = Math.min(1, Math.max(0, (y - top) / Math.max(1, h))); if (y >= top) { time = s.t0 + p * s.dur; lastP = last ? p : 0; } });
@@ -277,7 +280,7 @@ function settle() { if (reduce) return; for (const [a, b, fin] of FADES) if (TAR
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
 // scroll → time: one exponential follow per frame (was a new 0.7 s tween on every scroll event, which churned and stuttered on flicks)
 let TARGET = 0;
-gsap.ticker.add((now, dt) => { const cur = master.time(), d = TARGET - cur; if (Math.abs(d) < .0005) return;
+gsap.ticker.add((now, dt) => { if (STEP) return; const cur = master.time(), d = TARGET - cur; if (Math.abs(d) < .0005) return;
   master.time(Math.abs(d) < .002 ? TARGET : cur + d * (1 - Math.exp(-dt / 1000 * 7))); });
 // the caption veil: a band of the page colour behind the caption, so art and dots never run through the text (phone layout)
 const VEIL = document.createElement('div'); VEIL.className = 'veil'; document.body.appendChild(VEIL);
@@ -296,12 +299,16 @@ function frameStage() { const s = $('#svg'); if (!s) return;
 frameStage(); addEventListener('resize', frameStage); PCQ.addEventListener?.('change', frameStage);
 addEventListener('DOMContentLoaded', () => { master.time(.001); master.time(0); onScroll(); requestAnimationFrame(() => document.documentElement.classList.add('ready')); });
 let GATE_LIFT = 22; // % of the stage the art is lifted by while the panel is up (0: the part pans its own camera instead)
-function openGate(g, lift = 22) { gate = g; GATE_LIFT = lift; gsap.set(g, { xPercent: -50, yPercent: 140 }); onScroll(); }
+// pcLift: the lift in the PC layout, where the panel sits low in the art column (default: under half the phone lift)
+let GATE_LIFT_PC = 10; function openGate(g, lift = 22, pcLift = lift * .45) { gate = g; GATE_LIFT = lift; GATE_LIFT_PC = pcLift; gsap.set(g, { xPercent: -50, yPercent: 140 }); onScroll(); }
 function closeGate(nudge = true) { const g = gate; gate = null; gateShown = false; document.body.classList.remove('gating'); gsap.to(g, { yPercent: 140, duration: .4, ease: 'power2.in' }); gsap.to('#svg', { yPercent: 0, duration: .6 });
-  setTimeout(() => { onScroll(); if (nudge) scrollBy({ top: innerHeight * .5, behavior: reduce ? 'auto' : 'smooth' }); }, 150); }
+  setTimeout(() => { onScroll(); if (nudge) STEP ? (refreshSteps(), next()) : scrollBy({ top: innerHeight * .5, behavior: reduce ? 'auto' : 'smooth' }); }, 150); }
 gsap.set('.gate', { xPercent: -50, yPercent: 140 });
 // take the reader to the start of segment i (e.g. the first segment a tap just added). closeGate() keeps its own half-screen nudge.
-function toSeg(i, smooth = !reduce) { const s = segs[i]; if (s) scrollTo({ top: s.sp.offsetTop + 2, behavior: smooth ? 'smooth' : 'auto' }); }
+function toSeg(i, smooth = !reduce) { const s = segs[i]; if (!s) return;
+  // step mode: a tap appended segments (their rest() calls are in STOPS already): learn them, then play on into the first one
+  if (STEP) { refreshSteps(); const k = STOPS.findIndex(t => t > s.t0 + .01); if (k > 0) goStep(k); return; }
+  scrollTo({ top: s.sp.offsetTop + 2, behavior: smooth ? 'smooth' : 'auto' }); }
 
 /* ================================================================ TIMELINE HELPERS */
 const camTo = (tl, c, at, d = 2, ease = 'power2.inOut') => tl.to(cam, { ...c, duration: d, ease }, at);
@@ -314,8 +321,8 @@ const introOut = tl => { tl.to('#intro', { opacity: 0, y: -40, duration: .6 }, 0
 function bigStamp(tl, word, color, at, hold = 3) { const w = Math.max(124, word.length * 21 + 26);
   tl.set('#bigStampT', { textContent: word, attr: { fill: color } }, at).set('#bigStampIn rect', { attr: { stroke: color, x: -w / 2, width: w } }, at)
   .fromTo('#bigStamp', { opacity: 0 }, { opacity: 1, duration: .2, immediateRender: false }, at)
-  .fromTo('#bigStampIn', { scale: 3, rotation: -20, svgOrigin: '0 0' }, { scale: 1, rotation: -8, duration: .5, ease: 'back.out(2)', immediateRender: false }, at)
-  .to('#bigStamp', { opacity: 0, duration: .3 }, at + hold); }
+  .fromTo('#bigStampIn', { scale: 3, rotation: -20, svgOrigin: '0 0' }, { scale: 1, rotation: -8, duration: .5, ease: 'back.out(2)', immediateRender: false }, at);
+  if (hold) tl.to('#bigStamp', { opacity: 0, duration: .3 }, at + hold); } // hold 0: it stays (step mode: the scene rests on it, the next one clears it)
 const GREEN = '#2E8540', RED = '#C0392B', GREY = '#B9C1BB';
 const moodOf = c => c === RED ? 's' : c === GREY ? 'n' : 'f';
 // a vote: each dot pops (×1.35) and takes the vote colour, front row first; abstentions shrink (dot-n) and go grey.
@@ -360,4 +367,94 @@ document.addEventListener('click', e => { const b = e.target.closest('.fonte'), 
   const r = b.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(innerWidth - 300, r.left - 130)) + 'px'; tip.style.top = (r.bottom + 8) + 'px';
   gsap.fromTo(tip, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: .2 }); });
 
-function start() { master.progress(0); renderStrip(-1); onScroll(); }
+/* ================================================================ STEPS: one action = one step of the story
+   A part that marks rest frames (rest(tl, at): a finished, readable picture, its caption up) is told in steps instead of scrubbed:
+   one wheel burst (any size), one swipe, one key or one arrow tap plays the story to the next rest frame on the clock, at the
+   speed its motion was designed for; back plays it in reverse. Steps split by logic, so they last as long as their action does.
+   Stretches where nothing moves are crossed fast (BUSY), so an action never answers with dead air. ?scrub=1: the old scroll scrub.
+   A part with no rest() calls stays scrubbed. */
+const STOPS = []; let STEP = false, SI = 0, BUSY = [], NAV = null, ARRIVED = -1, stepEnd = false;
+const rest = (tl, at) => STOPS.push(SEG_T0 + at);
+const floorIdx = t => { let k = 0; STOPS.forEach((s, i) => { if (s <= t + .002) k = i; }); return k; };
+const ceilIdx = t => { const k = STOPS.findIndex(s => s >= t - .002); return k < 0 ? STOPS.length - 1 : k; };
+function goStep(i) { SI = Math.max(0, Math.min(STOPS.length - 1, i)); if (reduce) master.time(STOPS[SI]); }
+// queue at most one step ahead of the playhead (a burst of actions never runs the story away)
+function next() { if (gateShown) return; goStep(Math.min(SI + 1, floorIdx(master.time()) + 2)); }
+function prev() { goStep(Math.max(SI - 1, ceilIdx(master.time()) - 2)); }
+function restart() { history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); location.reload(); }
+// where something moves, in master time (dummy pauses, tl.to({}, …), are not motion)
+function buildBusy() { const iv = [];
+  for (const c of master.getChildren(true, true, false)) { const d = c.totalDuration(); if (d < .02) continue;
+    const tg = c.targets(); if (tg.length === 1 && tg[0] && tg[0].constructor === Object && !Object.keys(tg[0]).length) continue;
+    let t = c.startTime(), p = c.parent; while (p && p !== master) { t += p.startTime(); p = p.parent; } iv.push([t, t + d]); }
+  iv.sort((a, b) => a[0] - b[0]); BUSY = [];
+  for (const [a, b] of iv) { const l = BUSY[BUSY.length - 1]; if (l && a <= l[1] + .03) l[1] = Math.max(l[1], b); else BUSY.push([a, b]); } }
+// how much dead air lies ahead of t in direction dir (0 if something is moving now)
+function idleAhead(t, dir) { let best = Infinity;
+  for (const [a, b] of BUSY) { if (dir > 0 ? t >= a && t < b : t > a && t <= b) return 0;
+    const g = dir > 0 ? a - t : t - b; if (g > 0 && g < best) best = g; } return best; }
+gsap.ticker.add((now, dt) => { if (!STEP) return; const cur = master.time(), goal = STOPS[SI], d = goal - cur;
+  if (Math.abs(d) > 1e-4 && !reduce) { const dir = Math.sign(d), s = Math.min(dt, 50) / 1000;
+    const queued = dir > 0 ? SI - floorIdx(cur) > 1 : ceilIdx(cur) - SI > 1;
+    const v = (dir > 0 ? 1 : 2) * (queued ? 2.2 : 1), idle = idleAhead(cur, dir);
+    const step = idle > 0 ? Math.min(idle + .001, s * v * 9) : s * v; // dead air: nine times faster, up to where motion starts
+    master.time(cur + dir * Math.min(Math.abs(d), step)); }
+  stepUI(); });
+function stepUI() { const t = master.time(), arrived = Math.abs(t - STOPS[SI]) < .002 ? SI : -1, last = SI === STOPS.length - 1, n = STOPS.length - 1;
+  const home = SI === 0 && t < .05; $('#hint').style.opacity = home ? 1 : 0;
+  if (NAV) { NAV.classList.toggle('on', !home); NAV.querySelector('.sc').textContent = `${SI} / ${n}`;
+    NAV.querySelector('.sp').disabled = SI === 0; NAV.querySelector('.sn').disabled = last; }
+  if (arrived !== ARRIVED) { ARRIVED = arrived; if (arrived >= 0) history.replaceState(null, '', location.pathname + location.search + (arrived ? '#' + arrived : '')); }
+  const ls = segs[segs.length - 1], lastP = t >= ls.t0 ? Math.min(1, (t - ls.t0) / Math.max(.01, ls.dur)) : 0;
+  const wantGate = !!gate && last && arrived === SI;
+  if (wantGate !== gateShown) { gateShown = wantGate; document.body.classList.toggle('gating', wantGate);
+    gsap.to(gate, { yPercent: wantGate ? 0 : 140, duration: .5, ease: wantGate ? 'back.out(1.4)' : 'power2.in' }); }
+  // the stage lifts clear of a tap panel only in the step that brings the panel up, as one move with it (driven by the scene's
+  // progress, as in the scrub, it lifted during the earlier steps too: the whole frame slid up between two unrelated rest frames)
+  if (gate) { const k = STOPS.length - 1, a = STOPS[k - 1] || 0, u = Math.min(1, Math.max(0, (t - a) / Math.max(.01, STOPS[k] - a)));
+    gsap.set("#svg", { yPercent: -(PCQ.matches ? GATE_LIFT_PC : GATE_LIFT) * u * u * (3 - 2 * u) }); } // PC: the panel sits low in the art column, and the full phone lift pushed the hemicycle off the top
+  const endOn = !gate && endWhen() && last && arrived === SI;
+  if (endOn !== stepEnd) { stepEnd = endOn; $('#end').classList.toggle('on', endOn); gsap.to('#end', { opacity: endOn ? 1 : 0, y: endOn ? 0 : 30, duration: .4 }); } }
+// input: anything that is a button, a link, a panel or a chip keeps its own clicks and touches
+const OWN = 'button,a,.gate,.end,.tip,.strip,.stepnav';
+// the wheel: one burst is one step, however many notches or pixels. A burst ends after 180 ms of quiet; inside a trackpad's
+// inertia tail, a fresh flick shows as a sharp rise in delta and counts as a new action.
+let wLast = 0, wFired = 0, wSign = 0; const wHist = [];
+addEventListener('wheel', e => { if (!STEP || e.ctrlKey) return; e.preventDefault();
+  const now = performance.now(), d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX, a = Math.abs(d); if (a < 1) return;
+  const quiet = now - wLast > 180, avg = wHist.length ? wHist.reduce((x, y) => x + y, 0) / wHist.length : 0; wLast = now;
+  const rise = now - wFired > 400 && a > 25 && a > avg * 2.2, turn = Math.sign(d) !== wSign && now - wFired > 250;
+  wHist.push(a); if (wHist.length > 4) wHist.shift();
+  if (quiet || rise || turn) { wFired = now; wSign = Math.sign(d); d > 0 ? next() : prev(); } }, { passive: false });
+// touch: one swipe is one step, fired as soon as the finger has travelled 24 px (up or left: forward)
+let tch = null;
+addEventListener('touchstart', e => { if (!STEP) return; tch = e.target.closest(OWN) ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, done: false }; }, { passive: true });
+addEventListener('touchmove', e => { if (!STEP || !tch) return; e.preventDefault(); if (tch.done) return;
+  const dx = e.touches[0].clientX - tch.x, dy = e.touches[0].clientY - tch.y, m = Math.abs(dy) >= Math.abs(dx) ? dy : dx;
+  if (Math.abs(m) > 24) { tch.done = true; m < 0 ? next() : prev(); } }, { passive: false });
+addEventListener('keydown', e => { if (!STEP || e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
+  const k = e.key, onBtn = e.target.closest && e.target.closest('button,a,input,textarea,select');
+  if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(k) || (k === ' ' && !e.shiftKey && !onBtn)) { e.preventDefault(); next(); }
+  else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(k) || (k === ' ' && e.shiftKey && !onBtn)) { e.preventDefault(); prev(); }
+  else if (k === 'Home') { e.preventDefault(); goStep(0); } else if (k === 'End') { e.preventDefault(); goStep(STOPS.length - 1); } });
+const CHEV = d => `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// the stop list, the motion map and the caption windows, from what the master holds now (again after a tap appends segments)
+function refreshSteps() { STOPS.push(0, master.duration()); STOPS.sort((a, b) => a - b);
+  for (let i = STOPS.length - 1; i > 0; i--) if (STOPS[i] - STOPS[i - 1] < .05) STOPS.splice(i, 1);
+  buildBusy();
+  // a caption stays up until the next one (or a title card) takes over: whichever rest frame the reader stops on, it has its sentence
+  const ws = [...CAPWIN].sort((a, b) => a.t0 - b.t0);
+  ws.forEach((w, i) => { if (w.t1 === Infinity && i + 1 < ws.length) w.t1 = ws[i + 1].t0; // a "stays" caption, now followed
+    let until = i + 1 < ws.length ? ws[i + 1].t0 : Infinity;
+    // up to the title card itself, not .3 before it (phase()'s scrub margin): a scene's end rest sits .02 before its card
+    for (const [a] of CARDS) if (a > w.t0 && a < until) until = a;
+    w.t1 = Math.max(w.t1, until); }); }
+function startSteps() { STEP = true; document.documentElement.classList.add('step'); refreshSteps();
+  NAV = document.createElement('nav'); NAV.className = 'stepnav'; NAV.setAttribute('aria-label', 'Passos');
+  NAV.innerHTML = `<button class="sp" aria-label="Passo anterior">${CHEV('M6 15l6-6 6 6')}</button><span class="sc" aria-live="polite"></span><button class="sn" aria-label="Passo seguinte">${CHEV('M6 9l6 6 6-6')}</button>`;
+  NAV.querySelector('.sp').onclick = prev; NAV.querySelector('.sn').onclick = next; document.body.appendChild(NAV);
+  const h = +((location.hash.match(/^#(\d+)$/) || [])[1] || 0); // #12 opens step 12 (handy for testing; the address follows the reader)
+  addEventListener('DOMContentLoaded', () => { if (h) { SI = Math.min(STOPS.length - 1, h); master.time(STOPS[SI]); } stepUI(); }); }
+
+function start() { master.progress(0); renderStrip(-1);
+  if (STOPS.length && !new URLSearchParams(location.search).has('scrub')) startSteps(); else onScroll(); }
