@@ -156,5 +156,50 @@ const SETS = (() => {
       `<path d="${d}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>` +
       `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/>`); }
 
-  return { C, N, rng, loop, drift, defs, pool, outside, bird, lamp, arch, arches, glass: W.glass, rug, hall, far, conselhoInside, calcada, boardPaper };
+  /* THE BOOTH, close up (Parts 1 and 2: the reader's own ballot). Drawn in booth units with the ledge's top at y 98 (Part 1's own
+     numbers), placed by translate(x, ledge) scale(k). The panel and the ledge run ±1000 (past a PC's edges at this camera), the curtain
+     hangs on the left with its folded edge at x −196 (off a phone), a warm lamp from above, an eyelet on the panel for the pencil's cord.
+     Returns the group and the eyelet in parent units. */
+  function booth(parent, o = {}) { defs(); const x = o.x || 0, ly = o.ledge ?? 98, k = o.k || 1;
+    const g = mk('g', { transform: `translate(${x} ${ly}) scale(${k}) translate(0 -98)` });
+    const folds = [...Array(10)].map((_, i) => `<rect x="${-980 + i * 78}" y="-700" width="30" height="1080" rx="15" fill="${INK}" opacity=".06"/>`).join('');
+    g.innerHTML = `
+      <rect x="-1000" y="-700" width="2000" height="1120" fill="${C.booth}"/>
+      <rect x="-150" y="-700" width="300" height="980" rx="12" fill="${INK}" opacity=".035"/>
+      <rect x="600" y="-700" width="28" height="1120" rx="12" fill="${C.post}"/>
+      <ellipse cx="0" cy="-60" rx="170" ry="140" fill="url(#set-lamp)" opacity=".5">${loop('opacity', '.4;.58;.4', 6)}</ellipse>
+      <ellipse cx="0" cy="126" rx="1000" ry="7" fill="${INK}" opacity=".1"/>
+      <rect x="-1000" y="100" width="2000" height="22" fill="${C.wood2}"/><rect x="-1000" y="98" width="2000" height="12" fill="${C.wood}"/>
+      <rect x="-1000" y="122" width="2000" height="300" fill="${INK}" opacity=".05"/>
+      <g transform="translate(-106 -20)"><rect x="-5" y="-9" width="10" height="18" rx="5" fill="${C.post}"/><circle r="5" fill="#8A948E"/><circle r="2.4" fill="${C.booth}"/></g>
+      <g><path d="M-1000 -700H-206C-196 -560 -214 -420 -198 -280S-212 0 -196 140S-206 300 -200 420H-1000Z" fill="${C.curtain}"/>${folds}
+        <path d="M-206 -700C-196 -560 -214 -420 -198 -280S-212 0 -196 140S-206 300 -200 420H-224C-230 300 -220 140 -236 0S-222 -420 -232 -700Z" fill="${INK}" opacity=".07"/>
+        ${drift(3, 0, 7.5)}</g>`;
+    o.before ? parent.insertBefore(g, o.before) : parent.appendChild(g);
+    return { g, eye: { x: x - 106 * k, y: ly - 118 * k } }; }
+
+  /* the booth's pencil on its cord: a pencil moved by its tip (pen: { x, y, r }, r in degrees, 0 = tip down), its cord of fixed length
+     from the eyelet, sagging by the slack. Returns update(pen): call it every frame (the part's onTick). parent units throughout. */
+  function cordPencil(parent, o) { const len = o.len, w = o.w || len * 5 / 32, eye = o.eye, cord = o.cord;
+    const str = mk('path', { stroke: INK, 'stroke-opacity': .35, 'stroke-width': o.sw || 1, fill: 'none' }), pos = mk('g', {});
+    mk('use', { href: '#prop-pencil', x: -w / 2, y: -len, width: w, height: len }, pos);
+    o.before ? (parent.insertBefore(str, o.before), parent.insertBefore(pos, o.before)) : (parent.appendChild(str), parent.appendChild(pos));
+    return pen => { const a = pen.r * Math.PI / 180, ex = pen.x + len * Math.sin(a), ey = pen.y - len * Math.cos(a);
+      pos.setAttribute('transform', `translate(${pen.x.toFixed(2)} ${pen.y.toFixed(2)}) rotate(${pen.r.toFixed(2)})`);
+      const d = Math.hypot(ex - eye.x, ey - eye.y), sag = Math.sqrt(Math.max(0, cord * cord - d * d)) * .5;
+      str.setAttribute('d', `M${eye.x} ${eye.y}Q${N((eye.x + ex) / 2 - 6 * len / 32)} ${N((eye.y + ey) / 2 + sag)} ${N(ex)} ${N(ey)}`); }; }
+
+  /* THE BALLOT's paper, the only one: art.js's sheet with "BOLETIM DE VOTO" in its header band. cx, bottom, h in parent units;
+     the rows are the part's (they differ: Part 1 lists names small, Part 2 reads them under a magnifier). Returns the scale (h / 170). */
+  function ballotSheet(parent, { cx = 0, bottom, h }) { const s = h / 170;
+    mk('use', ART.attrs('prop-ballot-sheet', cx, bottom, h), parent);
+    const t = mk('text', { x: cx, y: N(bottom - h + 25 * s), 'text-anchor': 'middle', 'font-size': N(7.4 * s, 2), 'font-weight': 800, fill: '#56625B', 'letter-spacing': N(1.4 * s, 2) }, parent);
+    t.textContent = 'BOLETIM DE VOTO'; return s; }
+
+  /* A PLACE'S NAME, the only style: caps on the ground in front of the building (Assembleia da República, Palácio de Belém, Imprensa
+     Nacional). Not a street sign: every part names its places the same way. */
+  function placeName(parent, text, x, y, o = {}) { const t = mk('text', { x, y, 'text-anchor': 'middle', 'font-size': o.size || 12, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.2, ...(o.id ? { id: o.id } : {}) }, parent);
+    t.textContent = text; return t; }
+
+  return { C, N, rng, loop, drift, defs, pool, outside, bird, lamp, arch, arches, glass: W.glass, rug, hall, far, conselhoInside, calcada, boardPaper, booth, cordPencil, ballotSheet, placeName };
 })();

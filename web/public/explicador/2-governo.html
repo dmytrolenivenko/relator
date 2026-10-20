@@ -32,11 +32,7 @@
     <!-- 1 · the ballot, close (x -600): the reader's own X in Moinho's box -->
     <g id="bal" transform="translate(-600 0)" opacity="0">
       <g id="balIn">
-        <ellipse cy="557" rx="106" ry="5" fill="#1C2621" opacity=".1"/>
-        <rect x="-110" y="300" width="220" height="252" rx="8" fill="#FFFDF8"/>
-        <path d="M-110 540h220v4a8 8 0 0 1 -8 8h-204a8 8 0 0 1 -8 -8z" fill="#E6E3DA"/>
-        <path d="M-110 308a8 8 0 0 1 8 -8h204a8 8 0 0 1 8 8v32h-220z" fill="#ECE6F3"/>
-        <text y="325" text-anchor="middle" font-size="12" font-weight="800" fill="#56625B" letter-spacing="2">BOLETIM DE VOTO</text>
+        <g id="balSheet"></g><!-- the one ballot paper (sets.js ballotSheet), the same as Part 1's -->
         <g id="balRows" font-size="15" font-weight="800"></g>
         <g stroke="#1C2621" stroke-width="2.8" stroke-linecap="round" fill="none"><path id="myX1" d="M70.5 431.5l13 13" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path id="myX2" d="M83.5 431.5l-13 13" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
       </g>
@@ -90,10 +86,8 @@
       <g id="trees"></g>
       <!-- on the ground: its walls end at art y 190, so y 426 puts them on y 604, the lamp posts' feet (412.5 floated it 13 above) -->
       <use href="#bld-belem" x="560" y="426" width="300" height="187.5"/>
-      <!-- the Belém sign stands in front of the palace's left wing (x 622: clear of the PC caption column, inside a phone's view) -->
-      <g transform="translate(622 614)"><ellipse cy="1" rx="10" ry="2.2" fill="#1C2621" opacity=".12"/><rect x="-1.6" y="-42" width="3.2" height="43" rx="1.4" fill="#6F7C78"/>
-        <rect x="-27" y="-60" width="54" height="21" rx="4" fill="#FFFDF8"/><rect x="-24" y="-57" width="48" height="15" rx="2.4" fill="none" stroke="#2F6DB5" stroke-width="1"/>
-        <text y="-45.6" text-anchor="middle" font-size="10" font-weight="800" fill="#2F6DB5">Belém →</text></g>
+      <!-- the palace's name on the ground in front of it, as every place is named (sets.js placeName; built in the script) -->
+      <g id="belName"></g>
       <!-- the Conselho de Ministros (art.js bld-conselho, 1:1 at CONS): back wall → seated Government → table -->
       <g id="gov"></g>
       <g id="pr"><g id="prIn"><use id="prU" href="#char-pr" x="-20" y="-70" width="40" height="70"/></g></g>
@@ -142,9 +136,8 @@
   <div class="tiles guess"><button class="tile" data-a="cai"><span class="tdisc"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#p2-ic-fall" width="48" height="48"/></svg></span>Cai</button>
     <button class="tile" data-a="fica"><span class="tdisc"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40h28" stroke="#1C2621" stroke-opacity=".25" stroke-width="2.4" stroke-linecap="round"/><use href="#p2-badge" x="6" y="9" width="36" height="27"/></svg></span>Fica</button></div></div>
 <div class="end" id="end">
-  <p class="n">O Presidente nomeia o PM. Mas ele só fica se os&nbsp;230&nbsp;deixarem. <b style="white-space:nowrap">E os 230, escolhe-los tu.</b></p>
-  <p class="k">E as leis? Também passam por eles.</p>
-  <div class="row"><a class="btn" href="1-partidos.html">← Parte 1</a><a class="btn g" href="3-lei.html">Parte 3 · Uma lei →</a></div>
+  <p class="n">O PM só governa se os&nbsp;230 deixarem. <b>E os 230, escolhes tu.</b></p>
+  <div class="row"><a class="btn" href="/vota-tu">Joga o Vota Tu</a><a class="btn g" href="3-lei.html">Parte 3 · Uma lei →</a></div>
 </div>
 <div class="tip" id="tip"></div>
 <p class="foot">Versão simplificada. Partidos e pessoas inventados. Regras e números reais.</p>
@@ -229,37 +222,19 @@ $('#docSeal').setAttribute('fill', COL('farol'));
 const CLASSIC = /[?&]classic=1/.test(location.search);
 const SET = { hall: null, far: null, conLight: null };
 const PEN = { x: -120, y: 546, r: -92 }; // the booth pencil, by its tip (bal coordinates): lying on the ledge, body to the left
+/* the booth close-up is Part 1's, scaled to this ballot (sets.js): the paper 1.576 × the sheet, the booth 1.37 × Part 1's, ledge at y 550 */
+SETS.ballotSheet($('#balSheet'), { bottom: 552, h: 268 });
+const BOOTH_K = 1.37, BOOTH_LEDGE = 550;
+SETS.placeName($('#belName'), 'PALÁCIO DE BELÉM', 710, 650); // the palace's base is y 613.5: the same 38 below it as in Part 3
 if (!CLASSIC) {
   // the shared sets (sets.js): the hall, Lisbon, the lamps, the Conselho's room; this part's own seed for what they scatter
   const { loop } = SETS, rnd = SETS.rng(7);
   SETS.defs(); SETS.pool();
 
-  /* the booth: the ballot rests on its ledge, the pencil on its string beside it, warm light from above. The panel runs up off every
-     screen (a top rail showed under the phone's header). Local to #bal: ballot x ±110, y 300–552. */
-  const booth = el('g', {}); $('#bal').insertBefore(booth, $('#balIn'));
-  booth.innerHTML = `
-    <circle cx="0" cy="170" r="300" fill="url(#set-pool)"/>
-    <rect x="-640" y="-240" width="1280" height="810" fill="#DDE5E0"/>
-    <rect x="-150" y="-240" width="300" height="780" rx="12" fill="#1C2621" opacity=".035"/>
-    <g><path d="M-620 -240H-206C-198 -100 -214 40 -200 180S-212 420 -202 570H-620Z" fill="#C2CFC7"/>${[...Array(6)].map((_, k) => `<rect x="${-600 + k * 66}" y="-240" width="28" height="810" rx="14" fill="#1C2621" opacity=".06"/>`).join('')}
-      <path d="M-206 -240C-198 -100 -214 40 -200 180S-212 420 -202 570H-226C-232 420 -220 180 -236 40S-222 -100 -230 -240Z" fill="#1C2621" opacity=".07"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0" dur="7.5s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></g>
-    <g transform="scale(-1 1)"><g><path d="M-620 -240H-206C-198 -100 -214 40 -200 180S-212 420 -202 570H-620Z" fill="#C2CFC7"/>${[...Array(6)].map((_, k) => `<rect x="${-600 + k * 66}" y="-240" width="28" height="810" rx="14" fill="#1C2621" opacity=".06"/>`).join('')}
-      <path d="M-206 -240C-198 -100 -214 40 -200 180S-212 420 -202 570H-226C-232 420 -220 180 -236 40S-222 -100 -230 -240Z" fill="#1C2621" opacity=".07"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0" dur="8.3s" begin="-3s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></g></g>
-    <rect x="-200" y="-240" width="28" height="810" rx="12" fill="#C6D3CB"/><rect x="172" y="-240" width="28" height="810" rx="12" fill="#C6D3CB"/>
-    <ellipse cx="0" cy="230" rx="180" ry="130" fill="url(#set-lamp)" opacity=".5">${loop('opacity', '.4;.58;.4', 6)}</ellipse>
-    <ellipse cx="0" cy="578" rx="214" ry="8" fill="#1C2621" opacity=".1"/>
-    <rect x="-214" y="552" width="428" height="22" rx="9" fill="#B98553"/><rect x="-214" y="550" width="428" height="12" rx="6" fill="#D4A16E"/>
-    `;
-  // the pencil on its string (the string hangs from the left, so the pencil never crosses the magnifier coming in from the right).
-  // It lies on the ledge; PEN moves it by its tip, the string follows its back end. Over the ballot: after #balIn.
-  const penStr = el('path', { stroke: '#1C2621', 'stroke-opacity': .35, 'stroke-width': 1.2, fill: 'none' }), penG = el('g', {});
-  el('use', { href: '#prop-pencil', x: -3.5, y: -44, width: 7, height: 44 }, penG);
-  $('#bal').insertBefore(penStr, $('#lensSh')); $('#bal').insertBefore(penG, $('#lensSh'));
-  onTick(() => { const a = PEN.r * Math.PI / 180, ex = PEN.x + 44 * Math.sin(a), ey = PEN.y - 44 * Math.cos(a);
-    penG.setAttribute('transform', `translate(${PEN.x.toFixed(2)} ${PEN.y.toFixed(2)}) rotate(${PEN.r.toFixed(2)})`);
-    penStr.setAttribute('d', `M-150 -240C-176 140 ${(ex - 30).toFixed(1)} ${(ey - 160).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`); });
+  /* the booth (sets.js, Part 1's): the ballot rests on its ledge, the pencil on its cord from the eyelet on the left, so it never
+     crosses the caption or the magnifier coming in from the right. Over the ballot: after #balIn. */
+  const { eye } = SETS.booth($('#bal'), { before: $('#balIn'), ledge: BOOTH_LEDGE, k: BOOTH_K });
+  const penAt = SETS.cordPencil($('#bal'), { len: 50, eye, cord: 213, sw: 1.4, before: $('#lensSh') }); onTick(() => penAt(PEN));
 
   // the chamber's hall (world, behind the room): the same room in every part (sets.js). No people in it: in this part a dot is a seat.
   const H = SET.hall = SETS.hall($('#world'), $('#chamber'), { id: 'p2hall' });
@@ -667,6 +642,7 @@ seg(tl => {
   // Farol steps aside to the LEFT (622), so when she is named she never crosses the President; Ponte waits further left (588).
   // step mode: first the queue at Belém (rest), then the audiences: S0 waits for the last walker's settle (4.86)
   rest(tl, 4.95);
+  fr(tl, '#belName', { opacity: 1 }, { opacity: 0, duration: .4 }, 5.0); // the palace's name leaves as the leaders walk onto its square
   const RS = [790, 614, 760, 590, 830], RY = [GROUND, 684, 684, GROUND, 684], S0 = 5.0, // resting spots: two rows, 60+ apart in x within a row, away from SPOT (664) and the President (710)
      GAP = [0, .95, 1.9, 2.85, 3.8]; // a full second each: the next leader used to step up while the last was still there, and stood behind them
   ORD3.forEach((id, k) => { const P = L[id], S = S0 + GAP[k];
@@ -699,7 +675,7 @@ seg(tl => {
   popOut(tl, '#prq', E0 + 3.4);
   // he names Farol's leader: the pill lands on her, everyone turns to look, and cheers when it lands
   const N0 = E0 + 3.8; rest(tl, E0 + 3.35); // step: the count short of 116, Farol and Ponte together
-  cap(tl, `O Presidente <span class="u">não governa</span>.<small>Nomeia, vigia, e pode travar. ${fonte('naoGoverna')}</small>`, N0, 3.4);
+  cap(tl, `O Presidente <span class="u">não governa</span>.<small>Nomeia, vigia e pode travar. ${fonte('naoGoverna')}</small>`, N0, 3.4);
   href(tl, PR, 'char-pr-wave', N0); popIn(tl, '#prb', N0, 'back.out(1.8)', .45);
   walk(tl, L.farol, SPOT, N0 + .4, .55);
   ['sobreiro', 'moinho', 'oliveira', 'ponte'].forEach((id, k) => { href(tl, L[id], 'char-p-look', N0 + .9 + k * .06); if (L[id].x > SPOT) mirror(tl, L[id], true, N0 + .9 + k * .06); });

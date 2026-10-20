@@ -160,10 +160,8 @@
 <div id="askBub" role="status" aria-live="polite"></div>
 <div class="end" id="end">
   <p class="mine" id="mine"></p>
-  <p class="n">Neste Parlamento entraram <b>917</b> projetos e propostas de lei. <b style="color:var(--green)">129</b> já são lei. <button class="fonte" data-f="final">fonte</button></p>
-  <p class="n" style="margin-top:10px">Agora joga: <b>decide tu</b> como votam os partidos.</p>
-  <div class="row"><a class="btn g" href="/vota-tu">Joga o Vota Tu →</a></div>
-  <div class="row" style="margin-top:6px"><a class="btn fit" href="index.html">Início</a><button class="btn" id="again">Tenta com menos mudanças</button></div>
+  <p class="n">Agora decide tu como votam os partidos.</p>
+  <div class="row"><a class="btn" href="1-partidos.html">Ver a Parte 1</a><a class="btn g" href="/vota-tu">Joga o Vota Tu →</a></div>
 </div>
 <div class="tip" id="tip"></div>
 <p class="foot">Versão simplificada. Partidos, pessoas e ideias inventados. Regras e números reais.</p>
@@ -218,7 +216,7 @@ const LAW = 'Constituição da República Portuguesa, parlamento.pt · Diário d
 const RAR = 'Regimento da Assembleia da República n.º 1/2020 (republicado em 2023), parlamento.pt';
 Object.assign(FACTS, {
   juntos: ['Regimento da Assembleia da República, art. 94.º n.º 1 a) e n.º 3: em regra vota-se por levantados e sentados, e o resultado regista-se pelos grupos parlamentares. Constituição, art. 155.º n.º 1: cada deputado vota livremente.', RAR + ' · ' + CRP],
-  p116: ['Constituição, art. 116.º n.º 3: as deliberações são tomadas à pluralidade de votos; as abstenções não contam. A maioria absoluta (116) só é exigida nos casos previstos, por exemplo a moção de censura (art. 195.º) e a confirmação de uma lei vetada (art. 136.º n.º 2).', CRP],
+  p116: ['Constituição, art. 116.º n.º 2: a Assembleia só delibera com a maioria dos deputados presente. N.º 3: as deliberações são tomadas à pluralidade de votos; as abstenções não contam. A maioria absoluta (116) só é exigida nos casos previstos, por exemplo a moção de censura (art. 195.º) e a confirmação de uma lei vetada (art. 136.º n.º 2).', CRP],
   propor: ['Constituição, art. 167.º: podem propor leis os deputados, os grupos parlamentares, o Governo, as assembleias legislativas dos Açores e da Madeira (em matérias das regiões) e grupos de cidadãos eleitores. Lei n.º 17/2003, art. 6.º, alterada pela Lei Orgânica n.º 1/2016: são precisos 20 000 cidadãos eleitores.', LAW],
   votacoes: ['Constituição, art. 168.º: um projeto ou proposta de lei tem votação na generalidade, votação na especialidade (que pode ser feita em comissão) e votação final global.', CRP],
   vfg: ['Projetos e propostas de lei com a fase «Votação final global» na XVII legislatura: 130. Com votação registada: 129, todas de aprovação (no outro, a votação ainda não está registada).', XVII],
@@ -428,7 +426,7 @@ const ROAD1 = 'M118 685C150 715 300 725 380 670S540 572 620 556', ROAD2 = 'M620 
   const dg = el('g', { id: 'p3doorGlow', opacity: 0 }, b);
   el('path', { d: 'M606.88 550.63V522.5a13.13 13.13 0 0 1 26.25 0V550.63Z', fill: '#9C6656' }, dg);
   el('path', { d: 'M609.5 550.63L611.5 538H628.5L630.5 550.63Z', fill: '#F1D3C8', opacity: .55 }, dg);
-  txt('PALÁCIO DE BELÉM', { id: 'p3belLab', x: 620, y: 598, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.2 }, b);
+  SETS.placeName(b, 'PALÁCIO DE BELÉM', 620, 598, { id: 'p3belLab' });
   const p = $('#p3pressG');
   el('ellipse', { cx: 1050, cy: 566, rx: 150, ry: 16, fill: '#E4E2D8' }, p);
   const bd = el('g', { id: 'p3pressBody' }, p);
@@ -437,7 +435,7 @@ const ROAD1 = 'M118 685C150 715 300 725 380 670S540 572 620 556', ROAD2 = 'M620 
   el('use', { id: 'p3roll1', href: '#bld-press-roller', x: 1018, y: 474, width: 24, height: 24 }, bd);    // (80,96)
   el('use', { id: 'p3roll2', href: '#bld-press-roller', x: 1044, y: 474, width: 24, height: 24 }, bd);    // (106,96)
   el('path', { id: 'p3sheet', d: 'M1074 524h40v6h-40z', fill: PAPER, opacity: 0 }, p);
-  txt('IMPRENSA NACIONAL', { id: 'p3pressLab', x: 1050, y: 600, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.2 }, p);
+  SETS.placeName(p, 'IMPRENSA NACIONAL', 1050, 600, { id: 'p3pressLab' });
 })();
 
 /* ================================================================ coda · decretos-lei. The Conselho de Ministros (art.js, shared with part 2) below Belém:
@@ -763,14 +761,14 @@ seg(tl => {
   const shuffled = [...SEAT].sort(() => rnd() - .5), demo = new Map(shuffled.map((s, i) => [s, i < 100 ? GREEN : i < 190 ? RED : GREY])), abst = shuffled.slice(190).map(s => s.f);
   vote(tl, s => demo.get(s), a + .6, 2.6); const b = a + 9.2; p3holdT(tl, s => demo.get(s), a + 3.2, b + 4.2);
   rest(tl, a + 3.35); // step: the room has voted
-  cap(tl, '<span class="g">100</span> sim. <span class="r">90</span> não.<small>Mais verdes do que vermelhos?</small>', a + 3.4, 2.6);
+  cap(tl, '<span class="g">100</span> sim. <span class="r">90</span> não.<small>Os 40 cinzentos abstiveram-se: nem sim, nem não. Há mais verdes do que vermelhos?</small>', a + 3.4, 2.6);
   tl.to('#tF', { scale: 1.3, transformOrigin: '50% 60%', duration: .25, ease: 'back.out(3)', yoyo: true, repeat: 1 }, a + 4.1);
   rest(tl, a + 4.95); // step: the question (more greens than reds?) before the answer
   bigStamp(tl, 'PASSA!', '#046A38', a + 5, 3.4); punch(tl, a + 5.15); rest(tl, a + 8.35); // step: PASSA! (it fades at a + 8.4)
-  cap(tl, 'Passa!<small>Os cinzentos abstiveram-se. Não contam. <button class="fonte" data-f="passa">fonte</button></small>', a + 6.2, 2.8);
+  cap(tl, 'Passa!<small>Quem se abstém não conta. <button class="fonte" data-f="passa">fonte</button></small>', a + 6.2, 2.8);
   tl.fromTo(abst, { scale: 1 }, { scale: 1.6, duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, stagger: { amount: .7, from: 'center' }, immediateRender: false }, a + 6.7);
   // 116 is not needed: part 1's counter slides into the well over the 100 : 90, and a soft ink line crosses it out
-  cap(tl, 'Para uma lei, <span class="k">não é preciso 116</span>.<small>Basta haver mais sins do que nãos. Os 116 são para coisas raras: derrubar um Governo, insistir depois de um veto. <button class="fonte" data-f="p116">fonte</button></small>', b, 4);
+  cap(tl, 'Para uma lei, <span class="k">não é preciso 116</span>.<small>Basta haver mais sins do que nãos, com a maioria dos deputados na sala. <button class="fonte" data-f="p116">fonte</button></small>', b, 4);
   fr(tl, L116, { opacity: 0 }, { opacity: 1, duration: .3 }, b + .4); fr(tl, L116i, { x: 34 }, { x: 0, duration: .55, ease: 'back.out(1.8)' }, b + .4);
   fr(tl, L116x, { strokeDashoffset: 70 }, { strokeDashoffset: 0, duration: .35, ease: 'none' }, b + 1.5);
   fr(tl, L116i, { opacity: 1 }, { opacity: .45, duration: .3 }, b + 1.85);
@@ -946,7 +944,7 @@ const BADGE = Object.fromEntries(OTHERS.map((id, k) => { const ss = seatsBy(id),
 // Its own row (the vote tally is twice this size and sits under the seats, crowding the bill)
 const SC = (() => { const y = 722, row = el('g', {}, HIT), pill = (x, w, fill) => { const g = el('g', { transform: `translate(${x} ${y})` }, row);
     const r = el('rect', { x: -w / 2, y: -11, width: w, height: 22, rx: 11, fill }, g); return { g, r }; };
-  const F = pill(120, 52, '#2E8540'), C = pill(178, 56, '#C0392B'), G = pill(258, 96, INK);
+  const F = pill(120, 52, '#2E8540'), C = pill(178, 56, '#C0392B'), G = pill(272, 124, INK); // the way forward: wide enough for "Faltam 183 sins"
   for (const [p, w] of [[F, 52], [C, 56]]) el('circle', { cx: -w / 2 + 10, cy: 0, r: 3.4, fill: '#fff', opacity: .9 }, p.g);
   const t = (p, dx) => txt('', { x: dx, y: 4.4, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: '#fff' }, p.g);
   return { f: t(F, 5), c: t(C, 5), go: t(G, 0), G }; })();
@@ -964,7 +962,9 @@ HIT.addEventListener('click', e => { if (!HELP_ON() || HELPED) return; const t =
   if (!t) return hideBub(); if (t.hasAttribute('data-go')) return goVote();
   const id = t.getAttribute('data-id'); if (id === bubFor) return hideBub(); ask(id); }); // the same party again: close its bubble
 // a tap anywhere outside the bubble closes it (taps on the parties are handled above)
-addEventListener('click', e => { if (bubFor && !e.target.closest('#askBub, #p3hit')) hideBub(); });
+// composedPath, not target.closest: a reply button rewrites the bubble in its own handler, so by the time the click reaches here the
+// button is detached, closest() finds no #askBub, and the bubble was "closed" under itself (its class cleared: the tail fell inline)
+addEventListener('click', e => { if (bubFor && !e.composedPath().some(n => n.id === 'askBub' || n.id === 'p3hit')) hideBub(); });
 GO.g.setAttribute('data-go', '');
 // hover, on a mouse: the party under the pointer pops its badge (a spring), tilts its mark and lifts its whole wedge; the go pill lifts
 const HOV = Object.fromEntries(OTHERS.map(id => [id, { v: 0 }])); let hovId = null;
@@ -994,7 +994,8 @@ function badge(id) { const B = BADGE[id], d = deal[id], col = d ? ANS_COL[d] : '
   B.mark.setAttribute('stroke', d ? '#fff' : dark(PARTIES[id].color)); B.mark.setAttribute('stroke-width', id === asking && !d ? 3.6 : 2.8); B.ring.setAttribute('visibility', d || id === asking ? 'hidden' : 'visible'); }
 function renderHelp() {
   const { f, c } = score(), need = c - f + 1; SC.f.textContent = f; SC.c.textContent = c;
-  GO.t.textContent = need > 0 ? `Faltam ${need}` : 'Ir a votos →'; GO.r.setAttribute('fill', need > 0 ? INK : '#046A38'); GO.g.style.cursor = need > 0 ? 'default' : 'pointer';
+  // "sins": a bare "Faltam 183" did not say 183 of what
+  GO.t.textContent = need > 0 ? `Faltam ${need} sins` : 'Ir a votos →'; GO.r.setAttribute('fill', need > 0 ? INK : '#046A38'); GO.g.style.cursor = need > 0 ? 'default' : 'pointer';
   if (need <= 0 && !GO.ok) { GO.ok = true; LIVE_TW.push(gsap.fromTo(GO.g, { scale: 1 }, { scale: 1.15, transformOrigin: '50% 50%', duration: .2, yoyo: true, repeat: 3, ease: 'power2.out' })); }
   OTHERS.forEach(badge); if (helpWas) paintHelp(true);
 }
@@ -1049,7 +1050,7 @@ function buildAfterHelp() {
   $('#mouth').setAttribute('d', MOOD.smile[0]);
   // the personal end card
   const name = ids => ids.map(a => PARTIES[a].name).join(' e ');
-  $('#mine').innerHTML = `A tua ideia: <q>${text}</q><br>Passou <b style="color:var(--f)">${nSim}</b>–<b style="color:var(--c)">${nNao}</b> · ${allies.length} ${allies.length === 1 ? 'aliado' : 'aliados'} · ${3 - allies.length} de 3 frases iguais.`;
+  $('#mine').innerHTML = `A tua ideia passou: <b style="color:var(--f)">${nSim}</b> sim, <b style="color:var(--c)">${nNao}</b> não.`; // short: the card is a hand-off to Vota Tu, not a report
   const SEG5 = segs.length;
   /* ---------------- 5 · the real generalidade vote */
   seg(tl => {
@@ -1077,7 +1078,7 @@ function buildAfterHelp() {
     walkTo(tl, COMM, .25, 2.6, { s: .7 }); camTo(tl, COMMCAM, .2, 2.7); eyes(tl, -1.8, 0, .25); eyes(tl, 0, -1.8, 2.7);
     tl.fromTo('.p3dep', { y: 0 }, { y: -4, duration: .2, yoyo: true, repeat: 1, stagger: .12, ease: 'power2.out', immediateRender: false }, 2.7); // they look up as it comes in
     // each artigo on a card; each party's weight in the room on the table front
-    cap(tl, 'Na especialidade, vota-se <span class="g">cada artigo</span>.<small>Cada artigo é uma parte numerada da lei. Numa comissão: poucos deputados, mas cada partido vota com o peso que tem na Assembleia.</small>', a, 5.2);
+    cap(tl, '2.ª votação: <span class="g">artigo a artigo</span>.<small>Chama-se especialidade. Numa comissão, cada partido vota com o peso que tem na Assembleia.</small>', a, 5.2);
     C.cards.forEach((c, k) => pop(tl, c.c, a + 1.3 + k * .35, .45, 'back.out(2.4)', '50% 50%')); // after the pan has landed
     eyes(tl, -1.8, -1.8, a + 1.4); eyes(tl, 1.8, -1.8, a + 2.1); eyes(tl, 0, -1.8, a + 2.8);
     C.wts.forEach((w, k) => pop(tl, w, a + 2.9 + k * .22, .4, 'back.out(2.4)', '50% 50%'));
@@ -1143,7 +1144,7 @@ function buildAfterHelp() {
     tl.to('#labels', { opacity: 0, duration: .5 }, .6); fr(tl, '#mesa', { opacity: 1 }, { opacity: 0, duration: .5 }, .5); // the street runs out past the Mesa's name
     walkPath(tl, $('#p3road1'), .7, 2.8, .72, .3); camTo(tl, EXT, .8, 2.7);
     fr(tl, '#chamber', { opacity: 1 }, { opacity: 0, duration: .8 }, 1.4); // a desktop's wide view would keep half the hemicycle beside Belém
-    cap(tl, 'Agora vai a <span class="g">Belém</span>.<small>O Presidente tem 20 dias.</small>', a, 6);
+    cap(tl, 'Agora vai a <span class="g">Belém</span>.<small>O Presidente tem 20 dias para decidir. Os dias vão passando.</small>', a, 6); // the rest frame shows the calendar mid-countdown (17): the caption says so
     rest(tl, 3.48); // step: the bill at Belém's door (its walk and the camera end at 3.5)
     // it goes in, the door opens onto light, the camera pushes into that light; under the light, cut to the office (it is far off in
     // the world, life size) and pull back until the whole room is in view
@@ -1175,7 +1176,7 @@ function buildAfterHelp() {
     tl.to('#p3beam', { keyframes: { rotation: [-9, 7, -4, 2, 0], easeEach: 'sine.inOut' }, duration: 2 }, tc + 1.3);
     // the veto: a stamp (a small lift first), then 116 who insist: the pill turns green, the pen comes back
     const v = tc + 4.4; rest(tl, v - .05); // step: the Tribunal Constitucional's scales
-    cap(tl, 'Ou pode <span class="k">vetar</span>.<small>Mas se 116 deputados insistirem, tem de assinar. Algumas leis precisam de 2/3. <button class="fonte" data-f="veto2">fonte</button></small>', v, 4.8);
+    cap(tl, 'Ou pode <span class="k">vetar</span>.<small>Vetar é recusar assinar. Se 116 deputados insistirem, tem de assinar. Algumas leis precisam de 2/3. <button class="fonte" data-f="veto2">fonte</button></small>', v, 4.8);
     tl.to('#p3bubTC', { opacity: 0, scale: .8, transformOrigin: '50% 50%', duration: .3, ease: 'power2.in' }, v + .1);
     tl.set('#p3bubVeto', { opacity: 1 }, v + .5);
     fr(tl, '#p3bubVetoIn', { scale: 2.4, rotation: -14, opacity: 0, svgOrigin: '320 214' }, { scale: 1, rotation: -6, opacity: 1, svgOrigin: '320 214', duration: .45, ease: 'back.out(2)' }, v + .5);
@@ -1377,13 +1378,7 @@ function buildBoard() {
         .fromTo(g, { y: 0 }, { y: 3, duration: .06, ease: 'power2.out', immediateRender: false }, s + .16).fromTo(g, { y: 3 }, { y: 0, duration: .45, ease: 'elastic.out(1,.35)', immediateRender: false }, s + .22);
       tl.to({}, { duration: .9 }, end + 1.6); } };
 }
-// "Tenta com menos mudanças": replay from the idea gate (a reload that lands on it; nothing to unpick in the timeline)
-$('#again').onclick = () => { sessionStorage.setItem('p3again', '1'); location.reload(); };
 start();
-if (sessionStorage.getItem('p3again')) { sessionStorage.removeItem('p3again');
-  addEventListener('load', () => requestAnimationFrame(() => {
-    if (STEP) { SI = STOPS.length - 1; master.time(STOPS[SI]); return; } // straight onto the idea panel
-    scrollTo(0, document.documentElement.scrollHeight); onScroll(); master.time(TARGET); })); }
 </script>
 </body>
 </html>

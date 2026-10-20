@@ -286,7 +286,7 @@ gsap.ticker.add((now, dt) => { if (STEP) return; const cur = master.time(), d = 
 const VEIL = document.createElement('div'); VEIL.className = 'veil'; document.body.appendChild(VEIL);
 gsap.ticker.add(() => { let v = 0, h = 0;
   for (const p of CAPS) { const o = +gsap.getProperty(p, 'opacity'); if (o > v) { v = o; h = p._h || (p._h = p.offsetHeight); } }
-  VEIL.style.opacity = v.toFixed(3); if (v > 0) VEIL.style.height = (h + 96) + 'px'; });
+  VEIL.style.opacity = v.toFixed(3); if (v > 0) VEIL.style.height = (h + 118) + 'px'; });
 // draw the first frame before anything shows, then reveal (no raw-SVG frame on load)
 /* tall phones: the stage is width-bound, so every extra pixel of height used to open a band between the captions and the art.
    Pin stage y 130 just under the caption zone (where it sits on the 390×760 design phone); the rest of the extra height goes
@@ -294,7 +294,7 @@ gsap.ticker.add(() => { let v = 0, h = 0;
 const PCQ = matchMedia('(min-width:960px) and (min-aspect-ratio:5/4)');
 function frameStage() { const s = $('#svg'); if (!s) return;
   if (PCQ.matches) { s.setAttribute('viewBox', '0 0 400 700'); s.setAttribute('preserveAspectRatio', 'xMidYMid meet'); return; }
-  const k = Math.min(innerWidth / 400, innerHeight / 700), top = (innerHeight - 700 * k) / 2, want = Math.min(top, Math.max(0, 166 - 130 * k));
+  const k = Math.min(innerWidth / 400, innerHeight / 700), top = (innerHeight - 700 * k) / 2, want = Math.min(top, Math.max(0, 188 - 130 * k));
   s.setAttribute('preserveAspectRatio', 'xMidYMin meet'); s.setAttribute('viewBox', `0 ${(-want / k).toFixed(2)} 400 700`); }
 frameStage(); addEventListener('resize', frameStage); PCQ.addEventListener?.('change', frameStage);
 addEventListener('DOMContentLoaded', () => { master.time(.001); master.time(0); onScroll(); requestAnimationFrame(() => document.documentElement.classList.add('ready')); });
@@ -364,7 +364,7 @@ function unabstain(tl, ids, at) { const fs = ids.flatMap(seatsBy).map(s => s.f);
 document.addEventListener('click', e => { const b = e.target.closest('.fonte'), tip = $('#tip');
   if (!b) { gsap.to(tip, { opacity: 0, duration: .2 }); return; }
   const [t, src] = FACTS[b.dataset.f]; tip.innerHTML = t + '<br><span style="opacity:.7">' + src + '</span>';
-  const r = b.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(innerWidth - 300, r.left - 130)) + 'px'; tip.style.top = (r.bottom + 8) + 'px';
+  const r = b.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(innerWidth - Math.min(290, innerWidth - 16) - 8, r.left - 130)) + 'px'; tip.style.top = (r.bottom + 8) + 'px';
   gsap.fromTo(tip, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: .2 }); });
 
 /* ================================================================ STEPS: one action = one step of the story
@@ -373,11 +373,11 @@ document.addEventListener('click', e => { const b = e.target.closest('.fonte'), 
    speed its motion was designed for; back plays it in reverse. Steps split by logic, so they last as long as their action does.
    Stretches where nothing moves are crossed fast (BUSY), so an action never answers with dead air. ?scrub=1: the old scroll scrub.
    A part with no rest() calls stays scrubbed. */
-const STOPS = []; let STEP = false, SI = 0, BUSY = [], NAV = null, ARRIVED = -1, stepEnd = false;
+const STOPS = []; let STEP = false, SI = 0, FROM = 0, BUSY = [], NAV = null, ARRIVED = -1, stepEnd = false;
 const rest = (tl, at) => STOPS.push(SEG_T0 + at);
 const floorIdx = t => { let k = 0; STOPS.forEach((s, i) => { if (s <= t + .002) k = i; }); return k; };
 const ceilIdx = t => { const k = STOPS.findIndex(s => s >= t - .002); return k < 0 ? STOPS.length - 1 : k; };
-function goStep(i) { SI = Math.max(0, Math.min(STOPS.length - 1, i)); if (reduce) master.time(STOPS[SI]); }
+function goStep(i) { const k = Math.max(0, Math.min(STOPS.length - 1, i)); if (k !== SI) FROM = master.time(); SI = k; if (reduce) master.time(STOPS[SI]); }
 // queue at most one step ahead of the playhead (a burst of actions never runs the story away)
 function next() { if (gateShown) return; goStep(Math.min(SI + 1, floorIdx(master.time()) + 2)); }
 function prev() { goStep(Math.max(SI - 1, ceilIdx(master.time()) - 2)); }
@@ -389,6 +389,9 @@ function buildBusy() { const iv = [];
     let t = c.startTime(), p = c.parent; while (p && p !== master) { t += p.startTime(); p = p.parent; } iv.push([t, t + d]); }
   iv.sort((a, b) => a[0] - b[0]); BUSY = [];
   for (const [a, b] of iv) { const l = BUSY[BUSY.length - 1]; if (l && a <= l[1] + .03) l[1] = Math.max(l[1], b); else BUSY.push([a, b]); } }
+// timeline time as the reader lives it: dead air plays nine times faster (see the ticker below), so it counts a ninth
+const busyBefore = t => { let m = 0; for (const [a, b] of BUSY) { if (a >= t) break; m += Math.min(b, t) - a; } return m; };
+const wallT = t => { const m = busyBefore(t); return m + (t - m) / 9; };
 // how much dead air lies ahead of t in direction dir (0 if something is moving now)
 function idleAhead(t, dir) { let best = Infinity;
   for (const [a, b] of BUSY) { if (dir > 0 ? t >= a && t < b : t > a && t <= b) return 0;
@@ -402,7 +405,12 @@ gsap.ticker.add((now, dt) => { if (!STEP) return; const cur = master.time(), goa
   stepUI(); });
 function stepUI() { const t = master.time(), arrived = Math.abs(t - STOPS[SI]) < .002 ? SI : -1, last = SI === STOPS.length - 1, n = STOPS.length - 1;
   const home = SI === 0 && t < .05; $('#hint').style.opacity = home ? 1 : 0;
-  if (NAV) { NAV.classList.toggle('on', !home); NAV.querySelector('.sc').textContent = `${SI} / ${n}`;
+  // the step bar: how much of this step (or a queued run of them) has played, in watched time rather than timeline time, so it
+  // fills evenly with what moves instead of crawling through the motion and then leaping across the fast-forwarded stillness
+  const sb = $('#stepBar'), wg = wallT(STOPS[SI]), span = Math.abs(wg - wallT(FROM)),
+    f = arrived >= 0 ? 1 : span < .005 ? 0 : 1 - Math.abs(wg - wallT(t)) / span;
+  if (sb) { sb.firstChild.style.width = (Math.min(1, Math.max(0, f)) * 100).toFixed(2) + '%'; sb.classList.toggle('ready', arrived >= 0 && !last); }
+  if (NAV) { NAV.classList.toggle('on', !home); NAV.classList.toggle('ready', arrived >= 0 && !last && !home); NAV.querySelector('.sc').textContent = `${SI} / ${n}`;
     NAV.querySelector('.sp').disabled = SI === 0; NAV.querySelector('.sn').disabled = last; }
   if (arrived !== ARRIVED) { ARRIVED = arrived; if (arrived >= 0) history.replaceState(null, '', location.pathname + location.search + (arrived ? '#' + arrived : '')); }
   const ls = segs[segs.length - 1], lastP = t >= ls.t0 ? Math.min(1, (t - ls.t0) / Math.max(.01, ls.dur)) : 0;
@@ -451,7 +459,8 @@ function refreshSteps() { STOPS.push(0, master.duration()); STOPS.sort((a, b) =>
     w.t1 = Math.max(w.t1, until); }); }
 function startSteps() { STEP = true; document.documentElement.classList.add('step'); refreshSteps();
   NAV = document.createElement('nav'); NAV.className = 'stepnav'; NAV.setAttribute('aria-label', 'Passos');
-  NAV.innerHTML = `<button class="sp" aria-label="Passo anterior">${CHEV('M6 15l6-6 6 6')}</button><span class="sc" aria-live="polite"></span><button class="sn" aria-label="Passo seguinte">${CHEV('M6 9l6 6 6-6')}</button>`;
+  NAV.innerHTML = `<button class="sp" aria-label="Passo anterior">${CHEV('M15 6l-6 6 6 6')}</button><span class="sc" aria-live="polite"></span><button class="sn" aria-label="Passo seguinte">Seguinte${CHEV('M9 6l6 6-6 6')}</button>`;
+  $('.strip').insertAdjacentHTML('beforeend', '<div class="stepbar" id="stepBar" aria-hidden="true"><b></b></div>');
   NAV.querySelector('.sp').onclick = prev; NAV.querySelector('.sn').onclick = next; document.body.appendChild(NAV);
   const h = +((location.hash.match(/^#(\d+)$/) || [])[1] || 0); // #12 opens step 12 (handy for testing; the address follows the reader)
   addEventListener('DOMContentLoaded', () => { if (h) { SI = Math.min(STOPS.length - 1, h); master.time(STOPS[SI]); } stepUI(); }); }

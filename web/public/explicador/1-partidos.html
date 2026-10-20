@@ -78,7 +78,7 @@
 <div class="hint" id="hint">Desliza<b>↓</b></div>
 <div class="end" id="end">
   <p class="n">O teu voto decide <b>quantos lugares</b> tem cada partido.</p>
-  <div class="row"><button class="btn" onclick="restart()">Outra vez</button><a class="btn g" href="2-governo.html">Parte 2 · Quem governa →</a></div>
+  <div class="row"><a class="btn" href="/vota-tu">Joga o Vota Tu</a><a class="btn g" href="2-governo.html">Parte 2 · Quem governa →</a></div>
 </div>
 <div class="tip" id="tip"></div>
 <p class="foot">Versão simplificada. Partidos e pessoas inventados. Regras e números reais.</p>
@@ -203,8 +203,7 @@ const QUEUE = ['a', 'b', 'c'].map((v, k) => { const g = el('g', {}, $('#queue'))
   return { g, inner, u, v, x, hands: CIT.feet - h + 99.4 * h / 112 }; });
 // the ballot, close: paper + header + one row per party, the X in Moinho's box, the pencil
 const BI = $('#balIn');
-A('prop-ballot-sheet', 0, 85, 170, {}, BI);
-txt('BOLETIM DE VOTO', { y: -60, 'text-anchor': 'middle', 'font-size': 7.4, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.4 }, BI);
+SETS.ballotSheet(BI, { bottom: 85, h: 170 }); // the one ballot paper (sets.js), the same as Part 2's
 const ROW_Y = k => -32 + k * 24;
 ORDER.forEach((id, k) => { const y = ROW_Y(k);
   el('circle', { cx: -44, cy: y, r: 5.2, fill: PARTIES[id].color }, BI);
@@ -216,14 +215,9 @@ const x2 = el('path', { d: X2, stroke: '#0A3D8F', 'stroke-width': 2.4, 'stroke-l
 const rowHi = el('rect', { x: -52, y: yX - 11, width: 104, height: 22, rx: 6, fill: MOINHO, opacity: 0 }, BI); BI.insertBefore(rowHi, BI.children[2]);
 // the booth pencil on its string, moved by its tip (PEN, in #penG units: the ballot's at scale 1.15). It lies on the booth's ledge
 // (r −92: body to the left), lifts to write the X, and lies back down. Its cord hangs from an eyelet on the panel and follows its back end.
-const PEN = { x: -62, y: 83.5, r: -92 }, PEN_LEN = 32, EYE = { x: -92.2, y: -17.4 }, CORD = 135; // EYE = booth (−106, −20) ÷ 1.15 (inside the phone's ±120)
-const penStr = el('path', { stroke: INK, 'stroke-opacity': .35, 'stroke-width': 1, fill: 'none' }, $('#penG'));
-const penPos = el('g', {}, $('#penG')); el('use', { href: '#prop-pencil', x: -2.5, y: -PEN_LEN, width: 5, height: PEN_LEN }, penPos); // tip at (0,0)
-onTick(() => { const a = PEN.r * Math.PI / 180, ex = PEN.x + PEN_LEN * Math.sin(a), ey = PEN.y - PEN_LEN * Math.cos(a);
-  penPos.setAttribute('transform', `translate(${PEN.x.toFixed(2)} ${PEN.y.toFixed(2)}) rotate(${PEN.r.toFixed(2)})`);
-  // a cord of fixed length from the eyelet on the panel (EYE, in #penG units): it sags by the slack left between its two ends
-  const d = Math.hypot(ex - EYE.x, ey - EYE.y), sag = Math.sqrt(Math.max(0, CORD * CORD - d * d)) * .5;
-  penStr.setAttribute('d', `M${EYE.x} ${EYE.y}Q${((EYE.x + ex) / 2 - 6).toFixed(1)} ${((EYE.y + ey) / 2 + sag).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`); });
+// the pencil and its cord are the shared ones (sets.js cordPencil); EYE = the booth's eyelet (−106, −20) ÷ 1.15 (inside the phone's ±120)
+const PEN = { x: -62, y: 83.5, r: -92 };
+const penAt = SETS.cordPencil($('#penG'), { len: 32, eye: { x: -92.2, y: -17.4 }, cord: 135 }); onTick(() => penAt(PEN));
 gsap.set([x1, x2], { strokeDasharray: 12, strokeDashoffset: 12 }); gsap.set(BI, { transformOrigin: '50% 50%', opacity: 0 }); $('#penG').setAttribute('opacity', 0); // an attribute: onTick drives it with the booth (a style would win over it)
 // the party list that unrolls from the Moinho row: paper revealed by a clip that grows down, a roller riding its edge
 const LIST = { x: -1452, y: 396, w: 76, h: 152 }, L = $('#list'), NAMES = ['Ana', 'Rui', 'Inês', 'João', 'Marta', 'Luís'];
@@ -332,7 +326,8 @@ el('rect', { x: TRAY.x - 50, y: TRAY.y - 9, width: 100, height: 14, rx: 6, fill:
 el('rect', { x: TRAY.x - 54, y: TRAY.y - 3, width: 108, height: 20, rx: 8, fill: '#CBD7CE' }, TF);
 el('rect', { x: TRAY.x - 54, y: TRAY.y + 9, width: 108, height: 8, rx: 4, fill: INK, opacity: .08 }, TF);
 el('rect', { x: TRAY.x - 48, y: TRAY.y - 1, width: 96, height: 2.6, rx: 1.3, fill: '#fff', opacity: .55 }, TF);
-txt('BRANCOS E NULOS', { x: TRAY.x, y: TRAY.y + 33, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.1 }, TF);
+// the label stands left of the tray, on two lines: under it, the phone's nav pill covered "NULOS" (bottom right of the screen)
+[['BRANCOS', 4], ['E NULOS', 17]].forEach(([s, dy]) => txt(s, { x: TRAY.x - 64, y: TRAY.y + dy, 'text-anchor': 'end', 'font-size': 10.5, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.1 }, TF));
 gsap.set([TR, TF], { opacity: 0 });
 // k 0 = branco (no mark), k 1 = nulo (two crosses: filled in wrong)
 const NULLS = [0, 1].map(k => { const g = el('g', { opacity: 0 }, $('#nulls')), inner = el('g', {}, g);
@@ -383,7 +378,8 @@ el('rect', { x: -2400, y: 596, width: 5200, height: 1000, fill: '#E6D6B8' }, EXT
 for (let y = 646; y < 780; y += 24) el('path', { d: `M-700 ${y}` + [...Array(46)].map((_, k) => `q20 ${k % 2 ? 7 : -7} 40 0`).join(''), fill: 'none', stroke: '#DCCBA9', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, EXT);
 cloud(EXT, 34, 392, 54, 18, 12); cloud(EXT, 300, 360, 46, -14, 10);
 cloud(EXT, 96, 318, 36, 10, 14, 'prop-cloud-c'); cloud(EXT, 460, 330, 50, -12, 13, 'prop-cloud-b'); cloud(EXT, 640, 392, 40, 10, 15, 'prop-cloud-c'); // more sky, three shapes
-const AR = { x: 30, y: 345, k: 340 / 320 }; // bld-ar drawn 340 wide: its top-left corner and scale
+const AR = { x: 30, y: 362, k: 340 / 320 }; // bld-ar drawn 340 wide: its top-left corner and scale. Its last step (bld-ar y 228) lands on
+// world y 604, the square the trees and lamps stand on (at 345 it ended at 587, above the 596 ground line: it floated on the hills)
 el('use', { href: '#bld-ar', x: AR.x, y: AR.y, width: 340, height: 255 }, EXT);
 // the trees stand on the square, in front of the façade
 A('prop-tree-pine', 14, 604, 92, {}, EXT); A('prop-tree', 382, 604, 84, {}, EXT);
@@ -400,7 +396,7 @@ const doorBreath = el('g', { opacity: 0 }, EXT);
 doorBreath.innerHTML = `<ellipse cx="${(DOOR.x0 + DOOR.x1) / 2}" cy="${DOOR.y1 - 14}" rx="19" ry="16" fill="#FFF6D8" opacity=".3"><animate attributeName="opacity" values=".22;.55;.22" dur="2.8s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>` +
   `<animate attributeName="rx" values="17;22;17" dur="2.8s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></ellipse>`;
 gsap.set(doorHalo, { svgOrigin: `${(DOOR.x0 + DOOR.x1) / 2} ${DOOR.y1 - 14}` });
-txt('ASSEMBLEIA DA REPÚBLICA', { x: 200, y: 624, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.3 }, EXT);
+SETS.placeName(EXT, 'ASSEMBLEIA DA REPÚBLICA', 200, 632, { size: 11 });
 // the elected stream: the 50 dots of the two cards (they ARE the card dots: same place, same size), plus 24 more from the rest
 // of the country that come in from off the right edge; all land in the door. Arc peaks stay below world y 335 (under the caption).
 const DOORC = { x: (DOOR.x0 + DOOR.x1) / 2, y: DOOR.y1 - 8 };
@@ -482,19 +478,7 @@ if (!CLASSIC) {
      lamp from above, a wooden ledge the ballot rests on, where the pencil lies (PEN). Shown with the dim (onTick above). */
   // PC sees about ±940 booth units at this camera: the panel and the ledge run past both screen edges (no stubs), the booth's curtain
   // hangs on the left (its folded edge at x −196, off the phone's ±135), and the pencil's cord is tied to an eyelet on the panel.
-  const folds = [...Array(10)].map((_, k) => { const x = -980 + k * 78; return `<rect x="${x}" y="-700" width="30" height="1080" rx="15" fill="${INK}" opacity=".06"/>`; }).join('');
-  BOOTHSET.innerHTML = `
-    <rect x="-1000" y="-700" width="2000" height="1120" fill="#DDE5E0"/>
-    <rect x="-150" y="-700" width="300" height="980" rx="12" fill="${INK}" opacity=".035"/>
-    <rect x="600" y="-700" width="28" height="1120" rx="12" fill="#C6D3CB"/>
-    <ellipse cx="0" cy="-60" rx="170" ry="140" fill="url(#set-lamp)" opacity=".5">${loop('opacity', '.4;.58;.4', 6)}</ellipse>
-    <ellipse cx="0" cy="126" rx="1000" ry="7" fill="${INK}" opacity=".1"/>
-    <rect x="-1000" y="100" width="2000" height="22" fill="#B98553"/><rect x="-1000" y="98" width="2000" height="12" fill="#D4A16E"/>
-    <rect x="-1000" y="122" width="2000" height="300" fill="${INK}" opacity=".05"/>
-    <g transform="translate(-106 -20)"><rect x="-5" y="-9" width="10" height="18" rx="5" fill="#C6D3CB"/><circle r="5" fill="#8A948E"/><circle r="2.4" fill="#DDE5E0"/></g>
-    <g><path d="M-1000 -700H-206C-196 -560 -214 -420 -198 -280S-212 0 -196 140S-206 300 -200 420H-1000Z" fill="#C2CFC7"/>${folds}
-      <path d="M-206 -700C-196 -560 -214 -420 -198 -280S-212 0 -196 140S-206 300 -200 420H-224C-230 300 -220 140 -236 0S-222 -420 -232 -700Z" fill="${INK}" opacity=".07"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0" dur="7.5s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></g>`;
+  SETS.booth(BOOTHSET); // the one booth (sets.js), the same as Part 2's
 
   /* the sea chart under the map (first in #s2: it fades with the map). A faint graticule, rows of waves out at sea (never on the land),
      a compass rose, two gulls. Map units: (MX + u, MY + v); the mainland is u 0–210, v 0–400. */
@@ -711,7 +695,7 @@ seg(tl => {
     land(tl, n.inner, at + 1.3); });
   // turnout: fewer votes lower every jar, and the circle still has its 5 seats (they bounce: still here)
   const n = b + 3.8; rest(tl, n - .05); // both papers in the tray
-  cap(tl, 'Quem não vota também não muda nada: <span class="g">são sempre 230</span> lugares.<small>' + F('sempre').trim() + '</small>', n, 2.8);
+  cap(tl, 'Os lugares não dependem de quantos votam: <span class="g">são sempre 230</span>.<small>' + F('sempre').trim() + '</small>', n, 2.8);
   tl.fromTo(SLOT.map(s => s.g), { y: 0 }, { y: -9, duration: .22, ease: 'power2.out', stagger: { amount: .5, yoyo: true, repeat: 1 }, immediateRender: false }, n + .5)
     .fromTo(slotLab, { scale: 1 }, { scale: 1.12, transformOrigin: '50% 50%', duration: .2, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, n + 1.1);
   // d'Hondt
@@ -798,8 +782,14 @@ seg(tl => {
   tl.fromTo('#ext', { opacity: 0 }, { opacity: 1, duration: .6, immediateRender: false }, .3);
   camTo(tl, focus(200, 478, 1.1, 440), .3, 2.6);
   // the card dots themselves fly (FLY sits on them: same spots, same size), the cards fade from under them, the leaves open
-  tl.set(CMP.map(c => c.seats), { opacity: 0 }, .3).set(FLY.filter(d => d.card).map(d => d.g), { opacity: 1 }, .3).fromTo('#s3b', { opacity: 1 }, { opacity: 0, duration: .4, immediateRender: false }, .4)
-    .fromTo(SETC, { opacity: 1 }, { opacity: 0, duration: .5, immediateRender: false }, .4); // the counting house leaves with the cards
+  // each card stays until its own dots have lifted off it, then settles away (it used to vanish at once, and the Lisboa dots took off
+  // from bare background): Portalegre's 2 go first, Lisboa's 48 lift in turn until about 1.3
+  tl.set(CMP.map(c => c.seats), { opacity: 0 }, .3).set(FLY.filter(d => d.card).map(d => d.g), { opacity: 1 }, .3)
+    .fromTo(MO.pos.parentNode, { opacity: 1 }, { opacity: 0, duration: .35, immediateRender: false }, .35)
+    .fromTo(PTG.g, { opacity: 1, scale: 1 }, { opacity: 0, scale: .94, duration: .45, ease: 'power2.in', immediateRender: false }, .55)
+    .fromTo(LXA.g, { opacity: 1, scale: 1 }, { opacity: 0, scale: .94, duration: .45, ease: 'power2.in', immediateRender: false }, 1.15)
+    .fromTo('#s3b', { opacity: 1 }, { opacity: 0, duration: .2, immediateRender: false }, 1.6)
+    .fromTo(SETC, { opacity: 1 }, { opacity: 0, duration: 1.1, immediateRender: false }, .45); // the counting house leaves with the cards
   FLY.forEach((d, i) => { const at = .3 + (d.card ? i * .02 : .9 + (i - 50) * .05), dur = 2.2;
     if (!d.card) tl.fromTo(d.g, { opacity: 0 }, { opacity: 1, duration: .3, ease: 'none', immediateRender: false }, at); // far off the right edge, and fading in all the same
     arc(tl, d.g, d.x, d.y, DOORC.x + d.dx, DOORC.y, d.peak, at, dur);
@@ -1000,16 +990,16 @@ seg(tl => {
   rest(tl, lp + .05); // step: the road walked and the loop drawn, under "O caminho do teu voto"
   // last step: "o teu também conta" (the walker hops, she pops up big and claps), then the hook into Part 2 and the end card
   const s = lp + .1;
-  cap(tl, 'Estes 230 foram escolhidos pelos votos de todos. <span class="g">O teu também conta.</span>', s, 3.2);
+  cap(tl, 'Estes 230 foram escolhidos pelos votos de todos. <span class="g">O teu também conta.</span>', s, 2.4);
   tl.to(MH, { hop: 12, duration: .18, ease: 'power1.out', yoyo: true, repeat: 3 }, s + .2);
   show(tl, ME.pos, s + .3); pop(tl, ME.inner, s + .3, { origin: '50% 100%', ease: 'back.out(1.8)' });
-  hop(tl, ME.inner, s + 1.3, 14);
-  pose(tl, ME.u, 'char-cit-clap', s + 2.3);
+  hop(tl, ME.inner, s + 1.0, 14);
+  pose(tl, ME.u, 'char-cit-clap', s + 1.7);
   // the hook into Part 2: she wonders
-  const h = s + 3.4;
+  const h = s + 2.6; // was s + 3.4, with a 2.4 s tail: the last step took ~6 s of watching a clapping dot
   cap(tl, 'Mas quem <span class="g">manda</span> no país?', h, 0);
   pose(tl, ME.u, 'char-cit-think', h + .2);
-  tl.to({}, { duration: 2.4 }, h + .4);
+  tl.to({}, { duration: 1 }, h + .4);
 });
 // the last segment also spends one screen on reaching its end (engine: h = height − vh)
 { const s = segs[segs.length - 1]; s.sp.style.setProperty('--h', Math.round(s.dur * VH + 100) + 'vh'); }
