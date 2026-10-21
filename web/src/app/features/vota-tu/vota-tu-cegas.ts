@@ -1,0 +1,292 @@
+import { Position } from '../../core/models/vote.models';
+import { Law, POOL_SCOPE } from './vota-tu-data';
+import { Arg } from './vota-tu-types';
+import { Game, Shared } from './vota-tu-shared';
+import { createFunil } from './vota-tu-funil';
+
+type Funil = ReturnType<typeof createFunil>;
+
+/* Game 3 · Às cegas: a knock-out bracket of authors, picked blind, uncovered at the end. */
+export function createCegas(S: Shared, funil: Funil): Game {
+  const { PARTIES, nameOf, colorOf, SEATS, ALL, byDate, TODAY, later, esc, chip, list, themeLabel, shortTheme, posGrid, recap, srcOf, notRec, resWord, ruleBox, animState, resetAnim, anim, secretRes, saveCad, bar, toast, render, go, scr } = S;
+
+  type BStep = 'match' | 'out' | 'guess' | 'reveal' | 'empty';
+  /** One leg of a match: the law each side shows, and which side you picked (null while it is open). */
+  /** k is the pair slot picked (0 = a, 1 = b); flip shows b first, so the side never says which author it is. */
+  interface Leg { a: Law; b: Law; k: number | null; flip: boolean }
+  /**
+   * The bracket is of authors. Rounds: 0 Pré-eliminatória (one law each), 1 Quartos de final, 2 Meias-finais, 3 Final
+   * (best of 3: a third leg only at 1-1); win[3][0] is the champion.
+   * pre: the 2p authors with fewest deputies, in pairs; direct: the others, straight to the quarter-finals; preSlots: where the p winners land.
+   * deck: each author's laws, unseen first (newest first), then the ones seen in earlier games; cur: how many it has dealt.
+   * played: every law each author has shown in this game; picked: the ones you chose; legs: the current match so far; champLaw: the law picked in the final's last leg.
+   * outRound: the round that just ended, while its losers are being uncovered ('out' step). open: authors uncovered.
+   */
+  interface BState { step: BStep; authors: string[]; pre: string[]; direct: string[]; preSlots: number[]; round: number; m: number; win: string[][]; legs: Leg[]; deck: Record<string, Law[]>; cur: Record<string, number>; played: Record<string, Law[]>; picked: Record<string, Law[]>; champLaw: Law | null; busy: boolean; flash: number | null; guess: string | null; open: Set<string>; off: number; seen: Set<string>; fresh: [number, number] | null; enter: boolean; outRound: number }
+  const AUTHORS = [...PARTIES, 'Governo'];
+  const ROUND = ['Pré-eliminatória', 'Quartos de final', 'Meias-finais', 'Final'];
+  const DAY = Math.floor(Date.parse(TODAY) / 86400000);
+  const RULE_B = `Jogam os autores (${PARTIES.length} partidos e o Governo) que ainda tenham uma lei que não viste, só com iniciativas propostas apenas por esse autor, as mais recentes primeiro; ficam de fora títulos que dizem o autor (ex.: «Autoriza o Governo…»). O quadro tem 8 lugares: se houver mais autores, jogam antes uma pré-eliminatória os partidos com menos deputados (nos empates e nos pares decide o dia); o Governo, sem deputados próprios, entra direto nos quartos. Pré-eliminatória e quartos de final: uma escolha por jogo. Meias-finais e final: melhor de 3, ganha quem chegar a 2 (a terceira só aparece se estiver 1-1). Quando um autor já não tem iniciativas novas, voltam as mais antigas. Cada ronda dá mais uma pista, nunca o autor: só o título; depois o resultado na generalidade e quantos partidos votaram a favor; na final, como se dividiram os votos, sem nomes. No fim de cada ronda tira-se a tarja a quem saiu; o campeão fica tapado e adivinhas quem é. «Leva ao Funil»: os partidos dos 4 autores das meias-finais. Se o Governo for um deles, conta pelo partido com mais deputados entre os que votaram a favor da última iniciativa do Governo que viste; se esse partido já estiver entre os outros, entram menos de 4 partidos. ${POOL_SCOPE}`;
+  const hashStr = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+  /** An author's laws for the game: unseen ones first (newest first), then the ones seen before, so a small deck never runs dry. */
+  function deckOf(a: string, seen: Set<string>): Law[] {
+    const mine = ALL.filter(x => x.solo === a && !/Governo/.test(x.title)).sort(byDate);
+    return [...mine.filter(x => !seen.has(x.id)), ...mine.filter(x => seen.has(x.id))];
+  }
+  /** Quarter-final places the pre-round winners land in, each against a direct entrant. */
+  const PRE_SLOTS = [1, 3, 5];
+  const freshB = (off = 0, seen = new Set<string>()): BState => {
+    const deck: Record<string, Law[]> = {}, cur: Record<string, number> = {}, played: Record<string, Law[]> = {};
+    const authors = AUTHORS.filter(a => { deck[a] = deckOf(a, seen); cur[a] = 0; played[a] = []; return deck[a].length > 0 && !seen.has(deck[a][0].id); });
+    // p pairs in the pre-round (0 to 3), played by the authors with fewest deputies. Ties and pairings come from the day.
+    const mix = (xs: string[], s: number) => xs.slice().sort((x, y) => hashStr(x + s) - hashStr(y + s));
+    const p = Math.max(0, Math.min(PRE_SLOTS.length, authors.length - 8));
+    const bySeats = mix(authors.filter(a => a !== 'Governo'), DAY + off).sort((x, y) => (SEATS[x] || 0) - (SEATS[y] || 0));
+    const pre = mix(bySeats.slice(0, 2 * p), DAY + off + 1), direct = mix(authors.filter(a => !pre.includes(a)), DAY + off + 2);
+    return { step: authors.length >= 8 ? 'match' : 'empty', authors, pre, direct, preSlots: PRE_SLOTS.slice(0, p), round: p ? 0 : 1, m: 0,
+      win: [[], [], [], []], legs: [], deck, cur, played, picked: Object.fromEntries(authors.map(a => [a, [] as Law[]])), champLaw: null, busy: false, flash: null, guess: null, open: new Set(), off, seen, fresh: null, enter: false, outRound: 0 };
+  };
+  /** The 8 quarter-final places: direct entrants, plus the pre-round winners (null until their pair is played). */
+  function quarters(): (string | null)[] {
+    let d = 0;
+    return Array.from({ length: 8 }, (_, s) => { const k = B.preSlots.indexOf(s); return k >= 0 ? B.win[0][k] ?? null : B.direct[d++] ?? null; });
+  }
+  const entrants = (r: number): string[] => r === 0 ? B.pre : r === 1 ? quarters() as string[] : B.win[r - 1];
+  const pairNow = (): string[] => entrants(B.round).slice(B.m * 2, B.m * 2 + 2);
+  const needNow = (): number => B.round <= 1 ? 1 : 2;
+  const winsNow = (): number[] => [0, 1].map(s => B.legs.filter(l => l.k === s).length);
+  /** Next law from an author's deck (round and round when it runs out); it counts as seen from now on. */
+  function draw(a: string): Law {
+    const d = B.deck[a], l = d[B.cur[a]++ % d.length];
+    B.played[a].push(l); B.seen.add(l.id);
+    return l;
+  }
+  /** Deals the next leg of the current match. */
+  function deal(): void { const [x, y] = pairNow(); B.legs.push({ a: draw(x), b: draw(y), k: null, flip: Math.random() < 0.5 }); }
+  function startB(off: number, seen: Set<string>): BState { B = freshB(off, seen); if (B.step === 'match') deal(); return B; }
+  /** A Governo proposal stands for one party: the one with most deputies among those that voted for it. */
+  function govParty(l: Law): string | null { const f = PARTIES.filter(p => l.pos[p] === 'F'); return f.length ? f.reduce((a, b) => (SEATS[b] || 0) > (SEATS[a] || 0) ? b : a) : null; }
+  /** The Governo law that stands for it: the champion if it won, else the last one of its you saw. */
+  const govLaw = (): Law | null => B.win[3][0] === 'Governo' ? B.champLaw : B.played['Governo']?.[B.played['Governo'].length - 1] ?? null;
+  const authorParty = (a: string): string | null => { if (a !== 'Governo') return a; const g = govLaw(); return g ? govParty(g) : null; };
+  /** The 4 semi-finalists, champion first. */
+  function lastFour(): string[] { const champ = B.win[3][0], fin = B.win[2].find(a => a !== champ) as string; return [champ, fin, ...B.win[1].filter(a => !B.win[2].includes(a))]; }
+  /** Parties that go to the Funil: the 4 semi-finalists; the Governo counts as one party (govParty). */
+  function semiParties(): string[] { const four = lastFour(); return PARTIES.filter(p => four.some(a => authorParty(a) === p)); }
+  let B: BState = freshB();
+if (B.step === 'match') deal();
+
+  const Cegas = {
+    /** Two drawings of the same bracket: top-down and flat on phones, left-to-right and tall in the PC side panel (CSS shows one). */
+    bracket(): string {
+      const cls = (r: number, j: number, who: string | null | undefined): string => {
+        if (!who) return '';
+        const w = B.win[r][Math.floor(j / 2)];
+        return w ? (w === who ? 'won' : 'lost') : (B.step === 'match' && B.round === r && B.m === Math.floor(j / 2) ? 'now' : '');
+      };
+      const wireFrom = (r: number, j: number, who: string | null | undefined, d: string) => {
+        const won = !!who && B.win[r][Math.floor(j / 2)] === who, fresh = won && !!B.fresh && B.fresh[0] === r && B.fresh[1] === Math.floor(j / 2);
+        return `<path class="${won ? 'won' : ''} ${fresh ? 'fresh' : ''}" pathLength="100" d="${d}"/>`;
+      };
+      // lv 0..3 = quarter-final places, semi places, final places, champion; pre-round nodes hang off their quarter-final place.
+      const draw = (pos: (lv: number, j: number) => [number, number], pre: (i: number) => [number, number], wire: (a: [number, number], b: [number, number]) => string, rad: number) => {
+        let lines = '', nodes = '';
+        B.pre.forEach((who, i) => {
+          const [x, y] = pre(i);
+          lines += wireFrom(0, i, who, wire([x, y], pos(0, B.preSlots[Math.floor(i / 2)])));
+          nodes += `<circle class="${cls(0, i, who)} pre" cx="${x}" cy="${y}" r="${rad - 1}"/>`;
+        });
+        const q = quarters();
+        for (let lv = 0; lv < 4; lv++) {
+          for (let j = 0; j < 8 >> lv; j++) {
+            const who = lv === 0 ? q[j] : lv === 3 ? B.win[3][0] : B.win[lv][j], [x, y] = pos(lv, j);
+            if (lv < 3) lines += wireFrom(lv + 1, j, who, wire([x, y], pos(lv + 1, Math.floor(j / 2))));
+            nodes += `<circle class="${lv === 3 ? (who ? 'champ' : '') : cls(lv + 1, j, who)}" cx="${x}" cy="${y}" r="${lv === 3 ? rad + 2 : rad}"/>`;
+          }
+        }
+        return lines + nodes;
+      };
+      // Phone: rounds are rows, the champion at the top; the pre-round pairs sit under their quarter-final place.
+      const XM = [[20, 60, 100, 140, 180, 220, 260, 300], [40, 120, 200, 280], [80, 240], [160]], YM = [80, 54, 30, 8];
+      const preM = (i: number): [number, number] => [XM[0][B.preSlots[Math.floor(i / 2)]] + (i % 2 ? 13 : -13), 108];
+      const phone = draw((lv, j) => [XM[lv][j], YM[lv]], preM, ([x, y], [px, py]) => `M${x} ${y} V${(y + py) / 2} H${px} V${py}`, 5.5);
+      // PC: rounds are columns, left to right; the pre-round pairs sit left of their quarter-final place.
+      const XD = [80, 152, 222, 284], yd = (lv: number, j: number): number => lv === 0 ? 44 + j * 38 : (yd(lv - 1, 2 * j) + yd(lv - 1, 2 * j + 1)) / 2;
+      const preD = (i: number): [number, number] => [20, yd(0, B.preSlots[Math.floor(i / 2)]) + (i % 2 ? 11 : -11)];
+      const pc = draw((lv, j) => [XD[lv], yd(lv, j)], preD, ([x, y], [px, py]) => `M${x} ${y} H${(x + px) / 2} V${py} H${px}`, 7);
+      const heads = [...(B.pre.length ? [['Pré', 20]] : []), ['Quartos', XD[0]], ['Meias', XD[1]], ['Final', XD[2]], ['Campeão', XD[3]]]
+        .map(([t, x]) => `<text x="${x}" y="16">${t}</text>`).join('');
+      return `<svg class="brk brk-m" viewBox="0 0 320 ${B.pre.length ? 118 : 90}" aria-hidden="true">${phone}</svg><svg class="brk brk-d" viewBox="0 0 312 330" aria-hidden="true">${heads}${pc}</svg>`;
+    },
+    /** The striped tarja over an author; key names its slide-off animation (never the author: keys land in the DOM). */
+    cover(key: string, who: string, shown: boolean): string {
+      return `<span class="by">Autor: ${this.tarja(key, who, shown)}</span>`;
+    },
+    /** Until uncovered the author is not in the page at all, not under the bar nor in an attribute: screen readers,
+     *  find-in-page, copy and forced-colours mode would all show it. The name arrives with the render that slides the bar off. */
+    tarja(key: string, who: string, shown: boolean): string {
+      const inner = shown ? `<span class="who">${chip(who)}</span>` : '';
+      return `<span class="redact" ${shown ? '' : 'role="img" aria-label="autor tapado"'}>${inner}<span class="bar" ${anim('rd' + key, { transform: shown ? 'scaleX(0)' : 'scaleX(1)' })}></span></span>`;
+    },
+    /** One more clue per round, never the author (nor the number, nor "Proposta" vs "Projeto"). */
+    clue(l: Law): string {
+      if (B.round <= 1) return '';
+      const n = (v: Position) => PARTIES.filter(p => l.pos[p] === v).length, f = n('F'), a = n('A'), c = n('C');
+      if (B.round === 2) return `<span class="clue"><span class="clue-k">Pista</span><span><b>${secretRes(l)}</b> · ${f} ${f === 1 ? 'partido votou' : 'partidos votaram'} a favor (de ${PARTIES.length}; o resultado conta os deputados, não os partidos)</span></span>`;
+      return `<span class="clue"><span class="clue-k">Pistas</span><span><b>${secretRes(l)}</b></span>
+        <span class="split" role="img" aria-label="${f} a favor, ${a} abstenção, ${c} contra"><i class="p-F" style="flex:${f}"></i><i class="p-A" style="flex:${a}"></i><i class="p-C" style="flex:${c}"></i></span>
+        <small>${f} a favor · ${a} abstenção · ${c} contra · sem nomes</small></span>`;
+    },
+    match(): string {
+      const n = entrants(B.round).length / 2, pair = pairNow(), leg = B.legs[B.legs.length - 1], need = needNow();
+      // Best of 3: the same three dots on both cards, grey once a leg is played. They show how far the match is, never who leads.
+      const legs = need > 1 ? `<span class="sc" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${B.legs[i]?.k != null ? 'done' : i === B.legs.length - 1 ? 'now' : ''}"></i>`).join('')}</span>` : '';
+      const card = (l: Law, k: number) => `<button class="prop ${B.flash === null ? '' : B.flash === k ? 'pick' : 'dim'}" data-act="pick" data-arg="${k}" ${B.busy ? 'disabled' : ''}>
+        <span class="pth">${themeLabel(l.theme)}</span><span class="pt ${l.title.length > 230 ? 'cl' : ''}" title="${esc(l.title)}">${esc(l.title)}</span>${this.clue(l)}<span class="pfoot">${this.cover(l.id, pair[k], false)}${legs}</span></button>`;
+      // One line, same shape every round: three pips for how much you can see, then what that is.
+      const lvl = Math.max(1, B.round), fresh = B.round >= 2;
+      const what = ['Só o título', 'Só o título', 'o resultado', 'a divisão dos votos'][B.round];
+      const pips = [1, 2, 3].map(i => `<i class="${i <= lvl ? 'on' : ''}${fresh && i === lvl ? ' new' : ''}"></i>`).join('');
+      const hint = `<span class="pips" aria-hidden="true">${pips}</span><span>${fresh ? '<b>Nova pista:</b> ' : ''}${what}</span>`;
+      const bo3 = need > 1 ? ` · ${B.legs.length} de 3` : '';
+      return this.frame(`<div style="display:grid;gap:4px"><p class="cg-k" aria-label="${ROUND[B.round]}, jogo ${B.m + 1} de ${n}${bo3 ? ', escolha' + bo3.slice(2) : ''}">${ROUND[B.round]} · jogo ${B.m + 1} de ${n}${need > 1 ? ` · melhor de 3, ${B.legs.length}.ª escolha` : ''}</p><h2 class="cg-h">Qual destas preferias que fosse lei?</h2><p class="cg-hint" aria-label="Pistas: ${lvl} de 3. ${what}.">${hint}</p></div>
+        <div class="duo ${B.enter ? 'rise' : ''}">${(leg.flip ? [card(leg.b, 1), card(leg.a, 0)] : [card(leg.a, 0), card(leg.b, 1)]).join('<div class="ou">ou</div>')}</div>`);
+    },
+    /** One author in a list of the uncovered: the author first (under the tarja until uncovered), their laws folded underneath. */
+    authorRow(a: string, open: boolean, btn: boolean): string {
+      const ls = [...new Set(B.played[a])], n = `${ls.length} iniciativa${ls.length > 1 ? 's' : ''} que viste`;
+      const k = B.authors.indexOf(a), tarja = this.tarja('a' + k, a, open);
+      const items = ls.map(l => `<span class="rv-l"><span class="pt">${esc(l.title)}</span>${open ? `<span class="fb-meta">${esc(l.num)} · ${resWord(l)} na generalidade</span>` : ''}</span>`).join('');
+      const peel = open ? '' : `<button class="link" data-act="peel" data-arg="${k}">Destapar</button>`;
+      return `<details class="rv ag ${btn ? '' : 'out'}" data-keep="ag-${k}"><summary class="ag-h">${tarja}<span class="rs-n">${n}</span></summary><span class="rv-ls">${items}${peel}</span></details>`;
+    },
+    /** End of a round: the authors that went out lose their tarja now; the next round's new clue is announced. */
+    out(): string {
+      const r = B.outRound, lost = entrants(r).filter(a => !B.win[r].includes(a));
+      const next = ['Quartos de final: uma escolha por jogo.', 'A partir daqui, melhor de 3. Nova pista: o resultado.', 'Nova pista: a divisão dos votos.', 'Agora: quem é o teu campeão?'][r];
+      const go = ['Continuar para os quartos de final', 'Continuar para as meias-finais', 'Continuar para a final', 'Continuar'][r];
+      return this.frame(`<div style="display:grid;gap:4px"><p class="cg-k">${ROUND[r]} · fim</p><h2 class="cg-h">${lost.length === 1 ? 'Saiu este autor' : `Saíram estes ${lost.length}`}</h2></div>
+        <div class="reach">${lost.map(a => this.authorRow(a, true, false)).join('')}</div>
+        <p class="dec-next">${next}</p><button class="btn primary wide" data-act="nextRound">${go}</button>`);
+    },
+    /** Bracket in a side panel on wide screens, on top on phones. */
+    frame(main: string): string {
+      return `<div class="scr cg"><div class="cg-side"><p class="cg-k">O teu quadro</p>${this.bracket()}</div><div class="cg-main">${main}</div></div>`;
+    },
+    /** The champion is an author: shown by every law of theirs you chose (last first), under the tarja. */
+    champCard(champ: string, open: boolean, peel: boolean, limit = 99): string {
+      const ls = [...new Set(B.picked[champ])].reverse(), shown = limit < ls.length ? [...ls].sort((a, b) => a.title.length - b.title.length).slice(0, limit) : ls;
+      const body = `<span class="ck">O teu campeão</span><span class="ch-ls">${shown.map(l => `<span class="pt ${l.title.length > 230 ? 'cl' : ''}">${esc(l.title)}</span>`).join('')}${ls.length > shown.length ? `<span class="small muted">e mais ${ls.length - shown.length} que escolheste do mesmo autor</span>` : ''}</span>${this.cover('champ', champ, open)}`;
+      return peel ? `<button class="champ" data-act="peel" data-arg="${B.authors.indexOf(champ)}">${body}<span class="tap">Toca para destapar</span></button>` : `<div class="champ">${body}</div>`;
+    },
+    guess(): string {
+      const champ = B.win[3][0];
+      return this.frame(`${this.champCard(champ, false, false, 2)}
+        <h2 class="cg-h">Quem é?</h2>
+        <div class="guess">${B.authors.map(a => `<button data-act="guess" data-arg="${esc(a)}"><i style="background:${colorOf(a)}"></i>${esc(a)}</button>`).join('')}</div>
+        <button class="link" data-act="guess" data-arg="none">Não faço ideia</button>`);
+    },
+    reveal(): string {
+      const [champ, fin, ...semis] = lastFour(), law = B.champLaw as Law;
+      const quarters = entrants(1).filter(a => !B.win[1].includes(a)), preOut = B.pre.filter(a => !B.win[0].includes(a));
+      const others = [...preOut, ...quarters, ...semis, fin], allOpen = others.every(a => B.open.has(a)), champOpen = B.open.has(champ);
+      const row = (a: string) => this.authorRow(a, B.open.has(a), true);
+      const sections: [string, string[]][] = [['Pré-eliminatória', preOut], ['Quartos de final', quarters], ['Meias-finais', semis], ['Final', [fin]]];
+      let summary = '';
+      if (champOpen) {
+        const g = B.guess, right = g === champ;
+        const reach: [string, string[]][] = [['Campeão', [champ]], ['Final', [fin]], ['Meias-finais', semis]];
+        const sp = semiParties(), gov = lastFour().includes('Governo') ? govLaw() : null;
+        const govP = gov ? govParty(gov) : null;
+        summary = `<div class="dec appear"><p class="verdict">${g === 'none' || !g ? `Era ${esc(champ)}.` : right ? `Acertaste: era ${esc(champ)}.` : `Achavas ${esc(g)}. Era ${esc(champ)}.`}</p>
+          <p class="fullname">${esc(nameOf(champ))}</p>
+          <div class="endbtns"><button class="btn primary wide" data-act="share">Partilhar o jogo</button><button class="btn wide" data-act="toFunil" ${sp.length < 2 ? 'disabled' : ''}>Jogar outro jogo: leva ao Funil</button><button class="btn wide" data-act="again">Jogar outra vez</button></div>
+          <p class="small muted">É o que as tuas escolhas apontam, não um veredicto.</p>
+          <p class="dec-k">Isto decidiu</p>
+          <div class="counts">${reach.map(([k, as]) => `<span><b>${k}:</b> ${as.map(esc).join(', ')}</span>`).join('')}</div>
+          <p class="small muted">As ${new Set(B.picked[champ]).size} leis de ${esc(champ)}: ${(() => { const c = new Map<string, number>(); new Set(B.picked[champ]).forEach(l => c.set(shortTheme(l.theme), (c.get(shortTheme(l.theme)) ?? 0) + 1)); return [...c].sort((a, b) => b[1] - a[1]).map(([t, k]) => `${esc(t)} ${k}`).join(' · '); })()}.</p>
+          <p class="small muted">Das tuas ${Object.values(B.picked).reduce((t, ls) => t + new Set(ls).size, 0)} escolhas, dos 4 da frente (as outras foram de quem saiu antes): ${[champ, fin, ...semis].map(a => `${esc(a)} ${new Set(B.picked[a]).size}`).join(' · ')}.</p>
+          ${(() => {
+            const others = [...new Set(B.picked[champ])].filter(l => l.id !== law.id).sort(byDate).slice(0, 3);
+            const one = (l: Law, tag = '') => `<div class="rl">${tag ? `<span class="rl-n">${tag}</span>` : ''}<span class="rl-t">«${esc(l.title.trim())}»</span><span class="rl-m">${resWord(l)} na generalidade</span>${posGrid(l)}${srcOf(l)}</div>`;
+            return `<details class="rule more" data-keep="mine" open><summary>Como votaram os partidos nas leis de ${esc(champ)} que escolheste</summary>${one(law, 'A que decidiu a final')}${others.length ? `<details class="rule more" data-keep="mine2"><summary>Mais ${others.length}</summary>${others.map(l => one(l)).join('')}</details>` : ''}</details>`;
+          })()}${recap()}
+          <p class="dec-next"><b>A seguir:</b> no Funil vês como os partidos das meias-finais votaram nas tuas linhas vermelhas${sp.length < 2 ? ' (precisas de pelo menos 2 partidos)' : `: ${list(sp)}`}.</p>
+          ${gov ? `<p class="small muted">O Governo conta por um partido, como os outros: o que tem mais deputados entre os que votaram a favor da última iniciativa do Governo que viste${govP ? ` (${esc(govP)})` : ' (nenhum votou a favor)'}.</p>` : ''}
+          ${notRec}${ruleBox(RULE_B)}</div>`;
+      }
+      return this.frame(`<div class="dec"><h2 class="cg-h">${allOpen && !champOpen ? 'Só falta o campeão' : 'Tira as tarjas'}</h2>${allOpen ? '' : `<p class="muted small">Da ${preOut.length ? 'pré-eliminatória' : 'primeira ronda'} até ao campeão, que fica para o fim.</p>
+          <button class="link" data-act="peelAll">Destapar os ${others.length} de uma vez</button>`}</div>
+        ${allOpen ? '' : `<div class="reach">${sections.map(([k, as]) => this.section(k, as, row)).join('')}</div>`}
+        ${this.champCard(champ, champOpen, allOpen && !champOpen, 1)}
+        ${summary}`);
+    },
+    /** One round of the reveal list: closed until opened (each author can hold up to 10 laws), with how many are still covered. */
+    section(k: string, as: string[], row: (a: string) => string): string {
+      if (!as.length) return '';
+      const left = as.filter(a => !B.open.has(a)).length;
+      return `<details class="rsec" data-keep="rs-${esc(k)}"><summary><h3>${k}</h3><span class="rs-n">${left ? `${left} de ${as.length} tapado${left > 1 ? 's' : ''}` : 'todos destapados'}</span></summary>${as.map(row).join('')}</details>`;
+    },
+    empty(): string { return `<div class="scr"><h2>Já viste todas</h2><p class="muted">Já não há propostas novas de 8 autores diferentes nesta legislatura.</p><button class="btn primary" data-act="restartAll">Recomeçar do início</button></div>`; },
+    view(): string {
+      const step = B.step === 'match' ? ROUND[B.round] : B.step === 'out' ? `${ROUND[B.outRound]} · quem saiu` : B.step === 'guess' ? 'Palpite' : B.step === 'reveal' ? 'Tarjas' : '';
+      const body = B.step === 'match' ? this.match() : B.step === 'out' ? this.out() : B.step === 'guess' ? this.guess() : B.step === 'reveal' ? this.reveal() : this.empty();
+      return bar('Às cegas', step) + body + toast();
+    },
+    act(a: string, arg: Arg): void {
+      switch (a) {
+        case 'pick': {
+          if (B.busy) return;
+          // The pick stays lit (and its mark fills), then either the next leg rises in, or the match is won:
+          // the bracket line draws to the next round and the next pair rises in. No jump to the top.
+          const k = Number(arg), leg = B.legs[B.legs.length - 1], pair = pairNow();
+          leg.k = k; B.picked[pair[k]].push(k ? leg.b : leg.a);
+          const done = winsNow()[k] >= needNow();
+          B.busy = true; B.flash = k;
+          if (done) { B.win[B.round][B.m] = pair[k]; B.fresh = [B.round, B.m]; if (B.round === 3) B.champLaw = k ? leg.b : leg.a; }
+          render(false);
+          later(() => scr.querySelector('.duo')?.classList.add('fade'), 650);
+          later(() => {
+            B.flash = null; B.busy = false; B.fresh = null;
+            if (done) {
+              B.m++; B.legs = [];
+              const ent = entrants(B.round);
+              if (B.m * 2 >= ent.length) {
+                // Round over: uncover the ones that went out (they stay open in the final "Tarjas" list too).
+                const r = B.round;
+                ent.filter(x => !B.win[r].includes(x)).forEach(x => { B.open.add(x); animState.prev['rda' + B.authors.indexOf(x)] = { transform: 'scaleX(1)' }; });
+                B.outRound = r; B.round++; B.m = 0; B.step = 'out'; render(true); return;
+              }
+            }
+            deal(); B.enter = true; render(false); B.enter = false;
+          }, 880);
+          return;
+        }
+        case 'nextRound':
+          if (B.round === 4) B.step = 'guess'; else { B.step = 'match'; deal(); }
+          B.enter = true; render(true); B.enter = false; return;
+        case 'guess': B.guess = String(arg); B.step = 'reveal'; render(true); return;
+        case 'peel': {
+          // The arg is the author's index, not the name: the button sits in the DOM while the author is still covered.
+          const who = B.authors[Number(arg)];
+          if (who === undefined) break;
+          B.open.add(who);
+          if (who === B.win[3][0]) { const p = authorParty(who); saveCad('cegas', `campeão: ${who}`); saveCad('cegasP', p ? [p] : []); }
+          break;
+        }
+        case 'peelAll': { const champ = B.win[3][0]; B.authors.forEach(x => { if (x !== champ) B.open.add(x); }); break; }
+        case 'again': case 'restart': startB(B.off + 1, B.seen); resetAnim(); render(true); return;
+        case 'restartAll': startB(0, new Set()); resetAnim(); render(true); return;
+        case 'toFunil': {
+          const parties = semiParties();
+          funil.begin('cegas', { q: [...new Set(B.authors.flatMap(x => B.played[x]))], top: parties }, `Vêm das tuas meias-finais: ${list(parties)}.`);
+          go('funil'); return;
+        }
+      }
+      render(false);
+    },
+    after(): void { /* nothing to bind */ }
+  };
+
+  return Cegas;
+}
