@@ -756,7 +756,8 @@ function glide(k, t) { const s = segs[k];
 seg(tl => {
   introOut(tl);
   const a = phase(tl, 0, .6) + .6;
-  chamberShown();
+  // like parts 1 and 2, the opening is the title alone: the seats are in place (no pop to catch half way) but the room fades in after the intro leaves
+  chamberShown(); gsap.set('#chamber', { opacity: 0 }); tl.to('#chamber', { opacity: 1, duration: .6, ease: 'power1.out' }, .5);
   cap(tl, 'Para decidir, os deputados <span class="g">votam</span>.<small>Verde: sim. Vermelho: não.</small>', a, 3.2);
   const shuffled = [...SEAT].sort(() => rnd() - .5), demo = new Map(shuffled.map((s, i) => [s, i < 100 ? GREEN : i < 190 ? RED : GREY])), abst = shuffled.slice(190).map(s => s.f);
   vote(tl, s => demo.get(s), a + .6, 2.6); const b = a + 9.2; p3holdT(tl, s => demo.get(s), a + 3.2, b + 4.2);

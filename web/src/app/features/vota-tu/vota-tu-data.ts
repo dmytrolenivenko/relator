@@ -16,6 +16,10 @@ export interface Law {
   /** The single author (party code or "Governo"), null when there are several or another kind. */
   solo: string | null;
   theme: string;
+  /** The vote's own official description (e.g. "Texto de substituição…"), word for word; null when there is none. */
+  note: string | null;
+  /** The vote's official phase note (e.g. "Retirada da iniciativa pelo autor a favor do texto de substituição."), word for word; null when there is none. */
+  phase: string | null;
   pos: Record<string, Position | null>;
   link: string;
 }
@@ -36,9 +40,8 @@ export interface VotaTuData {
 
 /** Published with the games: which votes are in the pool. */
 export const POOL_SCOPE =
-  'Entram as votações na generalidade de projetos e propostas de lei desta legislatura com resultado Aprovado ou Rejeitado, ' +
-  'com comissão competente indicada, com a posição dos partidos na linha oficial e com autor identificado (grupos parlamentares ou outro autor, ex.: Governo). ' +
-  'Registos repetidos da mesma votação contam uma vez.';
+  'Entram as leis desta legislatura votadas na primeira votação (a votação na generalidade) e aprovadas ou rejeitadas, ' +
+  'com autor identificado (um grupo parlamentar ou o Governo) e com a posição dos partidos registada. Votações repetidas contam uma vez.';
 
 const official = (u: string | null | undefined): string =>
   u && /^https:\/\//.test(u) ? u : 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/IniciativasLegislativas.aspx';
@@ -70,6 +73,8 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
       auth: v.authors.names.join(', '),
       solo: v.authors.names.length === 1 ? v.authors.names[0] : null,
       theme: v.theme.id,
+      note: v.description?.value ?? null,
+      phase: v.phaseNote?.value ?? null,
       pos: Object.fromEntries(codes.map(p => [p, positions[p] ?? null])),
       link: official(v.links.official)
     });

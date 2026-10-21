@@ -39,6 +39,9 @@
 .vt .dots i.now { background: var(--yellow); }
 .vt .q-theme { font-size: 13px; font-weight: 600; color: var(--green); }
 .vt .q-title { font-size: 22px; font-weight: 600; line-height: 1.24; letter-spacing: -0.015em; text-wrap: pretty; overflow-wrap: anywhere; }
+.vt .q-title.clamp { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .q-title + .more { justify-self: start; font-size: 12px; }
+.vt .fb-more[open] { display: grid; gap: 10px; }
 .vt .q-date { font-size: 13px; color: var(--muted); }
 .vt .other { display: block; font-size: 12px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 .vt .ans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -105,6 +108,16 @@
 .vt .rc-sec { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--green); margin-top: 4px; }
 .vt .rc-f { font-size: 11px; color: var(--muted); border-top: 1px dashed var(--line-strong); padding-top: 8px; display: flex; justify-content: space-between; gap: 8px; }
 .vt .dgrid { display: grid; gap: 20px; }
+.vt .rcw { min-width: 0; contain: inline-size; }
+.vt .rcw .rcpt { overflow-x: clip; box-sizing: border-box; width: 100%; padding-bottom: 14px; border-bottom: 1px solid var(--line); border-radius: 0 0 10px 10px; -webkit-mask: none; mask: none; }
+.vt .rc-l .rc-a { justify-self: end; align-self: center; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; text-transform: capitalize; white-space: nowrap; background: var(--line); color: var(--muted); }
+.vt .rc-l .rc-a.a-F { background: color-mix(in srgb, var(--pos-f) 16%, transparent); color: var(--pos-f); }
+.vt .rc-l .rc-a.a-C { background: color-mix(in srgb, var(--pos-c) 16%, transparent); color: var(--pos-c); }
+.vt .rc-l .rc-a.a-A { background: color-mix(in srgb, var(--pos-a) 22%, transparent); color: var(--ink); }
+.vt .rcw .rc-x, .vt .rcw .rc-full, .vt .rcw .fb-meta { overflow-wrap: anywhere; }
+.vt .rule .rcpt { margin-top: 8px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.vt .rcpt details, .vt .rcpt .rc-l, .vt .rcpt .rc-x { min-width: 0; max-width: 100%; }
+@media (min-width: 760px) { .vt .rcw > summary { display: none; } .vt .rcw .rcpt { margin-top: 0; } }
 /* Receipt lines open to review a card: full title, result, how every party voted (your funnel highlighted). */
 .vt .rc-tip { font-size: 11px; color: var(--muted); }
 .vt .rc-d summary { cursor: pointer; list-style: none; padding: 2px 0; border-radius: 4px; }
@@ -295,12 +308,36 @@
 .vt .rl-m .mk { font-weight: 600; }
 .vt .rl-m .mk.must { color: var(--pos-f); }
 .vt .rl-m .mk.never { color: var(--pos-c); }
+/* Funil result: the winner on a dark card, then "Como chegaste aqui" as three steps. */
+.vt .res-h { display: grid; gap: 6px; padding: 18px 16px 16px; border-radius: 12px; background: var(--deep); color: var(--on-deep); border-bottom: 5px solid var(--pc); animation: vt-rise .5s ease both; }
+.vt .res-h .rep-k { font-size: 12px; text-transform: none; letter-spacing: 0; font-weight: 500; }
+.vt .res-h .big-who { gap: 14px; }
+.vt .res-h .big-who span { display: inline-flex; align-items: center; gap: 10px; }
+.vt .res-h .fullname { color: var(--on-deep-muted); }
+.vt .res-why { font-size: 15px; color: var(--on-deep); }
+.vt .res-why b { color: var(--yellow); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vt .rep-hd { font-size: 17px; font-weight: 700; padding: 14px 16px 2px; letter-spacing: -.01em; }
+.vt .rp-k { font-size: 12px; }
+.vt .rp-t { font-size: 16px; font-weight: 600; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.vt .rl-n { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.vt .rp-s .rl-t { -webkit-line-clamp: unset; display: block; font-weight: 500; }
+.vt .rl-sub { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 6px; }
+.vt .pl { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; color: var(--muted); }
+.vt .pl span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.vt .pl i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.vt .pl b { color: var(--ink); font-weight: 700; }
+.vt .rl .src { justify-self: start; }
+.vt .rl.won .rl-m { color: var(--ink); font-weight: 600; }
+.vt .rl-sc { justify-self: start; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--soft-yellow); border-radius: 999px; padding: 2px 10px; }
+@media (min-width: 760px) { .vt .res-h { padding: 24px 28px 22px; } .vt .res-h .big-who { font-size: 44px; } .vt .rep-hd { padding: 18px 24px 2px; } }
 .vt .rep-f { font-size: 12px; color: var(--muted); padding: 10px 16px; background: var(--band); border-top: 1px solid var(--line); }
 .vt .fcap b { color: var(--ink); }
 .vt .ttile-ex { font-size: 12px; color: var(--muted); font-weight: 500; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .vt .tiles { display: grid; grid-template-columns: 1fr; gap: 6px; }
 .vt .tile { text-align: left; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 11px; cursor: pointer; display: grid; gap: 5px; font-size: 14px; font-weight: 600; line-height: 1.25; align-content: start; }
 .vt .tile:hover:not(:disabled) { border-color: var(--green); box-shadow: var(--hover-ring); }
+.vt .tcount { color: var(--green); font-weight: 700; margin-left: 4px; }
+.vt .tnum { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 7px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; font-style: normal; font-weight: 700; vertical-align: 1px; }
 .vt .tile small.n { font-size: 12px; color: var(--muted); font-weight: 500; }
 .vt .tile[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); box-shadow: var(--hover-ring); color: var(--green); }
 .vt .tile:disabled { opacity: .45; cursor: default; }
@@ -568,3 +605,63 @@
 /* The champion card: every law of theirs you chose. */
 .vt .champ .ch-ls { display: grid; gap: 8px; }
 .vt .champ .ch-ls .pt + .pt { padding-top: 8px; border-top: 1px dashed var(--green); font-size: 15px; font-weight: 500; }
+/* Official description of a vote (e.g. "Texto de substituição…"), word for word, under a red line. */
+.vt .lnote { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.35; }
+.vt .rep-sub { font-size: 12px; color: var(--muted); }
+.vt .ft-c .ab { color: var(--muted); font-weight: 500; }
+/* Long titles on the blind pair cards: seven lines; the whole text stays in the tooltip and for screen readers. */
+.vt .prop .pt.cl { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+/* Official notes behind a tap, so the red-line rows stay short. */
+.vt .lnote-d { font-size: 12px; }
+.vt .lnote-d summary { color: var(--green); font-weight: 600; cursor: pointer; }
+.vt .lnote-d .lnote { display: block; margin-top: 4px; }
+/* The result: short answer first, the path folded. */
+.vt .rep-fold { margin-top: 2px; }
+.vt .rep-fold > .rep { margin-top: 10px; }
+.vt .res-bars { padding: 4px 2px; }
+.vt .lc .lt.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .lc .link.more { justify-self: start; font-size: 12px; }
+.vt .champ .pt.cl { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.vt details.rule.more { margin-top: 6px; }
+.vt details.rule.more > summary { font-size: 13px; }
+/* Plain grey notes instead of yellow warning boxes; the end-of-game buttons in one column: share, another game, again. */
+.vt .note { font-size: 13px; color: var(--muted); }
+.vt .endbtns { display: grid; gap: 8px; }
+.vt .rl-sc { background: var(--green-soft); color: var(--green); }
+.vt .res-cards { font-size: 13px; color: var(--on-deep-muted); font-variant-numeric: tabular-nums; }
+/* Newer Chrome lays <details> out as a flex row (title beside content): keep it a plain block. */
+.vt details { display: block; }
+.vt.g-cartas .note { color: var(--on-deep-muted); }
+/* Long official titles must wrap inside the phone column, never widen it. */
+.vt .rl { grid-template-columns: minmax(0, 1fr); }
+.vt .rl-t, .vt .rl-m, .vt .pl { min-width: 0; max-width: 100%; }
+.vt .dec, .vt .cg-main { min-width: 0; }
+.vt .dec { grid-template-columns: minmax(0, 1fr); }
+.vt details.rule > * { min-width: 0; max-width: 100%; }
+.vt details.rule.more > summary { width: auto; max-width: 100%; }
+/* Cartas is dark: the evidence blocks follow it. */
+.vt.g-cartas details.rule.more { background: var(--deep-2); border-color: var(--deep-3); color: var(--on-deep-muted); }
+.vt.g-cartas details.rule.more .rl-t, .vt.g-cartas details.rule.more .pl b { color: var(--on-deep); }
+.vt.g-cartas details.rule.more .pl { color: var(--on-deep-muted); }
+.vt.g-cartas details.rule.more .rl + .rl { border-top-color: var(--deep-3); }
+.vt.g-cartas details.rule.more .src { color: var(--yellow); }
+/* Funil result: the cards ranking as three small bars. */
+.vt .res-cards { display: grid; gap: 4px; }
+.vt .res-ck { font-size: 12px; color: var(--on-deep-muted); }
+.vt .res-cr { display: grid; grid-template-columns: 56px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.vt .res-cr b:last-child { text-align: right; }
+.vt .res-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; }
+.vt .res-bar i { display: block; height: 100%; background: var(--pc); border-radius: 3px; }
+/* The crossed-lines count sits inside the chip, not on top of the name. */
+.vt .tok em { position: static; margin-left: 5px; top: auto; right: auto; }
+.vt details.rule.more { width: 100%; box-sizing: border-box; }
+/* Small grey labels a little larger and darker. */
+.vt .pc { font-size: 12.5px; }
+.vt .pc span { color: #4A554F; }
+.vt.g-cartas .note, .vt.g-cartas .piles-f { color: var(--on-deep); opacity: .92; }
+.vt details .pos { gap: 6px 2px; }
+.vt details .pc { font-size: 11px; }
+.vt details .pc span { font-size: 10.5px; letter-spacing: -.2px; white-space: nowrap; }
+.vt details.rule.more { padding-inline: 8px; }
+.vt details .pc span { font-size: 10px; letter-spacing: -.3px; }
+@media (max-width: 400px) { .vt .pc span { font-size: 10px; letter-spacing: -.3px; white-space: nowrap; } .vt .pc b { font-size: 12px; } }
