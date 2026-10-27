@@ -37,7 +37,12 @@ import { Component, ElementRef, HostListener, OnDestroy, inject, input, signal }
     }
     .pop[hidden] { display: none; }
     @media (max-width: 600px) {
-      .pop { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; max-height: 60vh; overflow-y: auto; }
+      /* Phones: a sheet docked to the bottom over a dimmed page (the 100vmax shadow is the dimming), like every other sheet here. */
+      .pop { position: fixed; left: 0; right: 0; top: auto; bottom: 0; z-index: 1002; width: auto; max-height: 70vh; overflow-y: auto;
+        padding: 26px 20px calc(22px + env(safe-area-inset-bottom)); border: 0; border-radius: 18px 18px 0 0; font-size: 15px;
+        box-shadow: 0 -8px 30px rgb(0 0 0 / .16), 0 0 0 100vmax rgb(16 24 20 / .38); animation: pop-up .26s var(--ease-move) both; }
+      .pop::before { content: ''; position: absolute; top: 9px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--line-strong); }
+      @keyframes pop-up { from { transform: translateY(100%); } }
     }
   `
 })

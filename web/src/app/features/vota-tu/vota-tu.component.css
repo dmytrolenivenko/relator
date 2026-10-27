@@ -69,7 +69,7 @@
 .vt .dec h2 { font-size: 26px; }
 .vt .dec-next { font-size: 14px; color: var(--muted); }
 .vt .dec-next b { color: var(--ink); font-weight: 600; }
-.vt .counts { font-size: 13px; color: var(--muted); display: grid; gap: 2px; font-variant-numeric: tabular-nums; }
+.vt .counts { font-size: 13px; color: var(--muted); display: grid; gap: 2px; }
 .vt .counts b { color: var(--ink); font-weight: 600; }
 .vt .rule { font-size: 13px; color: var(--muted); }
 .vt .rule summary { cursor: pointer; color: var(--green); font-weight: 600; width: max-content; }
@@ -78,7 +78,7 @@
 .vt .rank li { display: grid; grid-template-columns: 72px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 14px; }
 .vt .rank .tr { height: 8px; background: var(--line); border-radius: 2px; overflow: hidden; }
 .vt .rank .tr span { display: block; height: 100%; background: var(--vt-green-2); }
-.vt .rank .v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.vt .rank .v { text-align: right; font-weight: 600; }
 .vt .rank li.out { color: var(--muted); }
 .vt .rank li.out .tr span { background: var(--line-strong); }
 .vt .not { font-size: 13px; color: var(--muted); padding: 10px 12px; border: 1px dashed var(--line-strong); border-radius: 8px; }
@@ -91,7 +91,7 @@
 .vt .ffoot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 /* Receipt: zig-zag on the bottom edge only (the old mask was inverted and hid the whole body). */
-.vt .rcpt { background: #FCFCFA; border: 1px solid var(--line); border-bottom: 0; padding: 16px 14px 26px; display: grid; gap: 8px; font-variant-numeric: tabular-nums; align-content: start;
+.vt .rcpt { background: #FCFCFA; border: 1px solid var(--line); border-bottom: 0; padding: 16px 14px 26px; display: grid; gap: 8px; align-content: start;
   -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 100%;
   animation: vt-print .9s cubic-bezier(.2,.8,.2,1) both; }
@@ -277,10 +277,10 @@
 .vt .ft-p b { font-size: 15px; font-weight: 700; white-space: nowrap; }
 .vt .ft-p small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vt .ft-m { grid-area: m; display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 10px; align-items: center; }
-.vt .ft-m b { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vt .ft-m b { text-align: right; font-weight: 700; }
 .vt .ft-bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
 .vt .ft-bar i { display: block; height: 100%; background: var(--pc); border-radius: 4px; animation: vt-grow .7s cubic-bezier(.3,.9,.3,1) .15s both; }
-.vt .ft-c { grid-area: c; display: flex; gap: 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vt .ft-c { grid-area: c; display: flex; gap: 10px; font-size: 12px; color: var(--muted); white-space: nowrap; }
 .vt .ft-c span:first-child { color: var(--pos-f); font-weight: 600; }
 .vt .ft-c span:last-child { color: var(--pos-c); font-weight: 600; }
 .vt.g-cartas .ft-said { background: transparent; color: var(--on-deep-muted); padding: 0; }
@@ -291,7 +291,7 @@
 .vt .rep-h { display: grid; gap: 2px; padding: 14px 16px; background: var(--deep); color: var(--on-deep); border-bottom: 5px solid var(--pc); }
 .vt .rep-k { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--on-deep-muted); }
 .vt .rep-h b { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
-.vt .rep-sc { font-size: 13px; color: var(--yellow); font-weight: 600; font-variant-numeric: tabular-nums; }
+.vt .rep-sc { font-size: 13px; color: var(--yellow); font-weight: 600; }
 .vt .rp-s { display: grid; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
 .vt .rp-s:first-of-type { border-top: 0; }
 .vt .rp-s h3 { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--green); }
@@ -315,7 +315,7 @@
 .vt .res-h .big-who span { display: inline-flex; align-items: center; gap: 10px; }
 .vt .res-h .fullname { color: var(--on-deep-muted); }
 .vt .res-why { font-size: 15px; color: var(--on-deep); }
-.vt .res-why b { color: var(--yellow); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vt .res-why b { color: var(--yellow); white-space: nowrap; }
 .vt .rep-hd { font-size: 17px; font-weight: 700; padding: 14px 16px 2px; letter-spacing: -.01em; }
 .vt .rp-k { font-size: 12px; }
 .vt .rp-t { font-size: 16px; font-weight: 600; color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
@@ -328,7 +328,7 @@
 .vt .pl b { color: var(--ink); font-weight: 700; }
 .vt .rl .src { justify-self: start; }
 .vt .rl.won .rl-m { color: var(--ink); font-weight: 600; }
-.vt .rl-sc { justify-self: start; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--soft-yellow); border-radius: 999px; padding: 2px 10px; }
+.vt .rl-sc { justify-self: start; font-size: 12px; font-weight: 700; background: var(--soft-yellow); border-radius: 999px; padding: 2px 10px; }
 @media (min-width: 760px) { .vt .res-h { padding: 24px 28px 22px; } .vt .res-h .big-who { font-size: 44px; } .vt .rep-hd { padding: 18px 24px 2px; } }
 .vt .rep-f { font-size: 12px; color: var(--muted); padding: 10px 16px; background: var(--band); border-top: 1px solid var(--line); }
 .vt .fcap b { color: var(--ink); }
@@ -421,7 +421,7 @@
 .vt .piles-h b { color: var(--yellow); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vt .prow { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; align-items: end; padding-top: 14px; }
 .vt .pile { display: grid; grid-template-rows: auto auto 2.2em; gap: 4px; justify-items: center; position: relative; min-width: 0; }
-.vt .pile .v { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vt .pile .v { font-size: 12px; font-weight: 700; }
 .vt .pile .pst { width: 100%; height: 110px; background: var(--deep-2); border-radius: 4px; display: flex; align-items: flex-end; overflow: hidden; }
 .vt .pile .pst i { display: block; width: 100%; background: var(--c); transition: height .6s cubic-bezier(.3,.9,.3,1.1); min-height: 0; }
 /* Long names (CDS-PP) wrap at the hyphen instead of running into the next column. */
@@ -435,7 +435,7 @@
 .vt .hand-list li { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 4px 10px; align-items: baseline; background: var(--bg); color: var(--ink); border-radius: 8px; padding: 10px 12px; border-left: 6px solid var(--c); animation: vt-rise .4s ease calc(var(--k, 0) * 90ms) both; }
 .vt .hand-list li b { font-size: 18px; font-weight: 700; }
 .vt .hand-list li .nm { font-size: 12px; color: var(--muted); }
-.vt .hand-list li .pc2 { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vt .hand-list li .pc2 { font-size: 20px; font-weight: 700; }
 .vt .hand-list li .hb { grid-column: 1 / -1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
 .vt .hand-list li .hb i { display: block; height: 100%; width: var(--w); background: var(--c); animation: vt-grow .8s cubic-bezier(.3,.9,.3,1) calc(var(--k, 0) * 90ms + .2s) both; }
 @keyframes vt-grow { from { width: 0; } }
@@ -628,7 +628,7 @@
 .vt .note { font-size: 13px; color: var(--muted); }
 .vt .endbtns { display: grid; gap: 8px; }
 .vt .rl-sc { background: var(--green-soft); color: var(--green); }
-.vt .res-cards { font-size: 13px; color: var(--on-deep-muted); font-variant-numeric: tabular-nums; }
+.vt .res-cards { font-size: 13px; color: var(--on-deep-muted); }
 /* Newer Chrome lays <details> out as a flex row (title beside content): keep it a plain block. */
 .vt details { display: block; }
 .vt.g-cartas .note { color: var(--on-deep-muted); }
@@ -648,7 +648,7 @@
 /* Funil result: the cards ranking as three small bars. */
 .vt .res-cards { display: grid; gap: 4px; }
 .vt .res-ck { font-size: 12px; color: var(--on-deep-muted); }
-.vt .res-cr { display: grid; grid-template-columns: 56px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.vt .res-cr { display: grid; grid-template-columns: 56px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 13px; }
 .vt .res-cr b:last-child { text-align: right; }
 .vt .res-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; }
 .vt .res-bar i { display: block; height: 100%; background: var(--pc); border-radius: 3px; }
@@ -665,3 +665,17 @@
 .vt details.rule.more { padding-inline: 8px; }
 .vt details .pc span { font-size: 10px; letter-spacing: -.3px; }
 @media (max-width: 400px) { .vt .pc span { font-size: 10px; letter-spacing: -.3px; white-space: nowrap; } .vt .pc b { font-size: 12px; } }
+
+/* Phones, the hub only: no outer panel (the page is the app's screen); the featured game in the doors' shape (thumbnail on the
+   left, same size for all three), so no tall grey picture; captions at 13px. The games keep their panel. */
+@media (max-width: 560px) {
+  .vt:has(.scr.hub) { border: 0; border-radius: 0; overflow: visible; min-height: 0; }
+  .vt .scr.hub { padding: 0 0 20px; gap: 16px; }
+  .vt .hub h1 { font-size: 28px; }
+  .vt .hub .feat { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 10px; }
+  .vt .hub .feat .pic { height: 96px; border-radius: 7px; background: var(--band); }
+  .vt .hub .feat .t { padding: 0; gap: 3px; }
+  .vt .hub .feat .t b { font-size: 22px; }
+  .vt .hub .feat .btn { grid-column: 1 / -1; }
+  .vt .hub .t small, .vt .hub .cad p { font-size: 13px; }
+}

@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- @@TITLE -->
+<title>Dinheiro Data Flow</title>
+<!-- /@@TITLE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Data-flow page. Fixed design: do not edit per diagram. Only the @@ regions in the body and the FLOW object change. */
+/* Neutral greys everywhere. The only colour is the node TYPE (stripe + label), kept low-saturation. */
+:root {
+  --bg: #f4f4f3; --surface: #ffffff; --ink: #26282b; --muted: #6a6d71; --line: #dcdddf; --edge: #b0b3b7;
+  --band: #efefee; --hl: #3e4a57; --hl-edge: #3e4a57; --hl-soft: #eceef1;
+  /* node types */
+  --t-ui: #6c7f94; --t-api: #8a7d69; --t-cs: #6b8270; --t-db: #a3885a; --t-proc: #9c7563;
+  --t-queue: #847596; --t-ext: #7c7c7c; --t-file: #8f8a7f; --t-config: #6f8a8a; --t-script: #858c63; --t-other: #8d9096;
+  --p-start: #3e4a57; --p-end: #3e4a57; --p-new: #5b7a5b; --p-changed: #8a7240; --p-removed: #8a5a52;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #18191b; --surface: #1f2023; --ink: #e2e3e5; --muted: #9a9da2; --line: #303236; --edge: #54575c;
+  --band: #1c1d20; --hl: #c3cbd4; --hl-edge: #c3cbd4; --hl-soft: #2a2e34;
+  --t-ui: #9fb0c3; --t-api: #c2b49c; --t-cs: #9fb7a4; --t-db: #d1b582; --t-proc: #c9a08d;
+  --t-queue: #b4a6c6; --t-ext: #a8a8a8; --t-file: #bcb6aa; --t-config: #9cbcbc; --t-script: #b8bf91; --t-other: #a9acb2;
+  --p-start: #c3cbd4; --p-end: #c3cbd4; --p-new: #9fbf9f; --p-changed: #cfb57d; --p-removed: #cf9a92; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #18191b; --surface: #1f2023; --ink: #e2e3e5; --muted: #9a9da2; --line: #303236; --edge: #54575c;
+  --band: #1c1d20; --hl: #c3cbd4; --hl-edge: #c3cbd4; --hl-soft: #2a2e34;
+  --t-ui: #9fb0c3; --t-api: #c2b49c; --t-cs: #9fb7a4; --t-db: #d1b582; --t-proc: #c9a08d;
+  --t-queue: #b4a6c6; --t-ext: #a8a8a8; --t-file: #bcb6aa; --t-config: #9cbcbc; --t-script: #b8bf91; --t-other: #a9acb2;
+  --p-start: #c3cbd4; --p-end: #c3cbd4; --p-new: #9fbf9f; --p-changed: #cfb57d; --p-removed: #cf9a92; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15.5px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 32px 16px 72px; }
+@media (min-width: 720px) { .wrap { padding-inline: 28px; } }
+.meta { font: 500 12px var(--mono); color: var(--muted); margin-bottom: 10px; padding-right: 260px; }
+h1 { font: 600 clamp(26px, 3.6vw, 34px)/1.15 var(--sans); letter-spacing: -.015em; margin: 0 0 10px; text-wrap: balance; }
+h2 { font: 600 21px/1.25 var(--sans); letter-spacing: -.01em; margin: 0 0 12px; text-wrap: balance; }
+h3 { font: 600 16px/1.3 var(--sans); margin: 16px 0 6px; }
+.lede { max-width: 78ch; color: var(--muted); margin: 0 0 20px; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+.wrap a, .tip a { color: var(--hl); text-underline-offset: 2px; }
+.err { background: var(--surface); border: 1px solid var(--p-removed); border-left-width: 4px; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font: 13px/1.5 var(--mono); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend svg { overflow: visible; }
+
+.walk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+.walk[hidden] { display: none; }
+.walk .wk { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.walk button { font: 500 13px var(--sans); color: var(--ink); background: var(--band); border: 1px solid var(--line); border-radius: 7px; padding: 4px 12px; cursor: pointer; }
+.walk button:hover, .walk button:focus-visible { border-color: var(--hl); outline: none; }
+.walk button:disabled { opacity: .45; cursor: default; }
+.walk .wtext { flex: 1 1 320px; min-width: 0; }
+.walk .wtext .wnote { color: var(--muted); display: block; }
+
+.canvas { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+.canvas svg { display: block; width: 100%; height: auto; color: var(--ink); }
+figure { margin: 0; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; max-width: 95ch; }
+.hint { font-size: 13px; color: var(--muted); }
+
+/* SVG */
+.band { fill: var(--band); }
+.lane-h { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+.lane-n { font: 600 10px var(--mono); fill: var(--muted); opacity: .7; }
+.zone-h { font: 500 11px var(--mono); letter-spacing: .05em; fill: var(--muted); }
+.boundary { stroke: var(--muted); stroke-dasharray: 5 6; stroke-width: 1; opacity: .7; }
+.node { cursor: pointer; transition: opacity .2s; outline: none; }
+.node rect.box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.node .t { font: 500 12px var(--mono); fill: var(--ink); }
+.node .s { font: 400 11px var(--sans); fill: var(--muted); }
+.node .ty { font: 500 9.5px var(--mono); letter-spacing: .02em; }
+.node.legacy rect.box, .node.removed rect.box { stroke-dasharray: 4 3; }
+.node.legacy .t, .node.legacy .s, .node.removed .t, .node.removed .s { opacity: .6; }
+.node:hover rect.box, .node:focus-visible rect.box { stroke: var(--hl); stroke-width: 1.8; }
+.pill rect { fill: var(--surface); stroke-width: 1; }
+.pill text { font: 600 9px var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.25; transition: opacity .2s; }
+.edge.async { stroke-dasharray: 5 4; }
+.ah { fill: var(--edge); }
+.ah-hl { fill: var(--hl-edge); }
+.elabel { font: 500 11px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; display: none; }
+.elabel.rest { display: block; }
+.stepb circle { fill: var(--surface); stroke: var(--edge); stroke-width: 1.1; }
+.stepb text { font: 600 10px var(--mono); fill: var(--muted); }
+svg.focus .node:not(.hl) { opacity: .28; }
+svg.focus .edge:not(.hl):not(.done) { opacity: .12; }
+svg.focus .stepb:not(.hl):not(.done) { opacity: .2; }
+svg.focus .elabel.rest:not(.hl) { display: none; }
+svg.focus .edge.hl { stroke: var(--hl-edge); stroke-width: 2; }
+svg.focus .edge.done { stroke: var(--hl-edge); stroke-width: 1.4; opacity: .4; }
+svg.focus .elabel.hl { display: block; fill: var(--ink); }
+svg.focus .stepb.hl circle { fill: var(--hl); stroke: var(--hl); }
+svg.focus .stepb.hl text { fill: var(--surface); }
+svg.focus .node.hl rect.box { stroke: var(--hl); }
+svg.focus .node.cur rect.box { stroke-width: 2.2; fill: var(--hl-soft); }
+
+/* Info icon: the way into every explanation. Always visible, large hit area. */
+.info { cursor: pointer; outline: none; }
+.info .hit { fill: transparent; }
+.info circle.ring { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.info text { font: italic 600 12px var(--serif); fill: var(--muted); pointer-events: none; }
+.info:hover circle.ring, .info:focus-visible circle.ring, .info.open circle.ring { fill: var(--hl); stroke: var(--hl); }
+.info:hover text, .info:focus-visible text, .info.open text { fill: var(--surface); }
+
+/* Tooltip */
+.tip { position: fixed; z-index: 50; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 24px); overflow: auto;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--hl);
+  border-radius: 10px; box-shadow: 0 12px 36px rgb(0 0 0 / .14); padding: 16px 18px 14px; font-size: 14px; line-height: 1.6; }
+.tip[hidden] { display: none; }
+.tip .k { font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-right: 28px; }
+.tip h3 { font: 600 14px var(--mono); margin: 3px 0 10px; overflow-wrap: anywhere; padding-right: 24px; }
+.tip p { margin: 0 0 9px; }
+.tip ul, .tip ol { margin: 0 0 9px; padding-left: 20px; }
+.tip li { margin: 3px 0; }
+.tip code { background: var(--band); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+.tip pre { font: 400 12px/1.5 var(--mono); background: var(--band); border-radius: 6px; padding: 8px 10px; overflow-x: auto; margin: 0 0 9px; }
+.tip .io { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; font-size: 13px; }
+.tip .io b { font: 600 10.5px var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.tip .src { border-top: 1px solid var(--line); padding-top: 9px; margin-top: 10px; font-size: 13px; }
+.tip .pin { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.tip #tipx { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: 400 20px/1 var(--sans); cursor: pointer; }
+.tip #tipx:hover, .tip #tipx:focus-visible { background: var(--band); color: var(--ink); outline: none; }
+@media (max-width: 720px) { .tip { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 62vh; } }
+/* Side-panel mode (toggle "Explain"): the explanation docks on the right and stays while you click around. */
+@media (min-width: 1100px) {
+  html.dock .wrap { margin-right: 450px; max-width: none; }
+  html.dock .tip { left: auto !important; top: 0 !important; right: 0; bottom: 0; width: 440px; max-height: none; border-radius: 0; border: 0;
+    border-left: 1px solid var(--line); box-shadow: none; padding: 60px 26px 26px; font-size: 14.5px; }
+  html.dock .tip[hidden] { display: block; }
+  html.dock .tip[hidden] #tipx { display: none; }
+  html.dock .tools { right: 462px; }
+}
+
+/* Cards below the diagram */
+.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px; margin-top: 36px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card p { margin: 0 0 11px; max-width: 78ch; }
+.kicker { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+pre { font: 400 12.5px/1.55 var(--mono); background: var(--band); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 0 0 12px; }
+.tbl { overflow-x: auto; margin-bottom: 12px; }
+table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; }
+ol.steps { margin: 0 0 8px; padding-left: 24px; display: grid; gap: 9px; }
+ol.steps li { padding-left: 4px; max-width: 80ch; }
+ul.plain { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 7px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.two > div { min-width: 0; }
+.note { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; color: var(--muted); margin: 0 0 12px; }
+.tools { position: fixed; top: 12px; right: 12px; z-index: 40; display: flex; gap: 6px; }
+.tools button { font: 500 12px var(--sans); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.tools button:hover, .tools button:focus-visible { color: var(--ink); border-color: var(--hl); outline: none; }
+.legend .ty { font: 500 11px var(--mono); }
+.legend .br { flex-basis: 100%; height: 0; }
+@media (prefers-reduced-motion: reduce) { .node, .edge { transition: none; } }
+/* Shapes: each node type has its own outline and a soft tint */
+.canvas .node .box { fill: var(--tint); stroke: var(--tline); stroke-width: 1.2; }
+.canvas .node .box.dashed { stroke-dasharray: 5 4; }
+.canvas .node .deco { fill: none; stroke: var(--tline); stroke-width: 1.1; }
+.canvas .node .dot { fill: var(--tline); }
+.canvas .node:hover .box, .canvas .node:focus-visible .box, .canvas svg.focus .node.hl .box { stroke: var(--hl); stroke-width: 1.8; }
+.canvas svg.focus .node.cur .box { fill: var(--hl-soft); stroke-width: 2.2; }
+.divider { stroke: var(--line); stroke-width: 1; }
+.canvas { background: var(--surface); }
+/* Study: the steps as a story beside the map */
+#walk { display: none !important; }
+.study { display: grid; grid-template-columns: minmax(300px, 430px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.study figure { position: sticky; top: 52px; }
+@media (max-width: 900px) { .study { grid-template-columns: 1fr; } .study figure { position: static; } }
+.story { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.story li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; outline: none; }
+.story li:hover, .story li:focus-visible { border-color: var(--edge); }
+.story li.on { border-color: var(--hl); box-shadow: inset 3px 0 0 var(--hl); }
+.story li.done { opacity: .62; }
+.story .sn { font: 600 12px var(--mono); color: var(--muted); width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; }
+.story li.on .sn { background: var(--hl); color: var(--surface); border-color: var(--hl); }
+.story .sb { min-width: 0; }
+.story .mv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.story .mv + .what + p + .mv, .story p + .mv { margin-top: 12px; }
+.story .nd { display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px var(--mono); border-left: 3px solid var(--c); padding: 2px 3px 2px 8px; background: var(--band); border-radius: 4px; max-width: 100%; }
+.story .nm { overflow-wrap: anywhere; }
+.story .nt { font: 500 10px var(--mono); }
+.story .si { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--muted); background: var(--surface); color: var(--muted); font: italic 600 12px var(--serif); cursor: pointer; padding: 0; line-height: 1; }
+.story .si:hover, .story .si:focus-visible { background: var(--hl); border-color: var(--hl); color: var(--surface); outline: none; }
+.story .ar { color: var(--muted); }
+.story .what { margin-top: 6px; font: 500 12.5px var(--mono); color: var(--muted); }
+.story p { margin: 6px 0 0; font-size: 14px; }
+
+/* Map: fills the screen height, drag to move, zoom buttons, full-screen expand */
+.mapbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12.5px; color: var(--muted); }
+.mapbar button { font: 500 12.5px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; min-width: 30px; padding: 4px 10px; cursor: pointer; }
+.mapbar button:hover, .mapbar button:focus-visible { border-color: var(--hl); outline: none; }
+.mapbar .zl { font: 500 12px var(--mono); min-width: 44px; text-align: center; }
+.mapbar .mh { margin-left: 6px; }
+.mapbar .exp { margin-left: auto; }
+.canvas { height: calc(100vh - 130px); min-height: 420px; overflow: auto; cursor: grab; overscroll-behavior: contain; }
+.canvas.panning { cursor: grabbing; user-select: none; }
+.canvas svg { max-width: none; }
+.study .canvas { height: calc(100vh - 150px); }
+.wrap { max-width: 1920px; }
+.study { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); }
+html.mapfull body { overflow: hidden; }
+html.mapfull figure { position: fixed !important; inset: 0; z-index: 45; background: var(--bg); padding: 14px 16px; margin: 0; }
+html.mapfull .canvas { height: calc(100vh - 92px); }
+html.mapfull .tools { display: none; }
+@media (max-width: 900px) { .canvas, .study .canvas { height: 72vh; } .mapbar .mh { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
+<div class="wrap">
+<!-- @@HEADER -->
+  <div class="meta">relator · scope: system — Dinheiro (budget, contracts, EU funds, tenders) · commit 8261491 + uncommitted work · generated 2026-10-26</div>
+  <h1>How public-money files become the Finanças, Mercado and Concorrência pages</h1>
+  <p class="lede">It starts at twelve inputs: the Entidade Orçamental and IMPIC datasets on dados.gov.pt, Eurostat, Parliament's budget files, the EU-funds workbooks (PRR, PT2030), the SIOE register of public bodies and the CNE election pages. It ends at <code>/orcamento</code>, <code>/financas</code>, <code>/contratos</code>, <code>/entidade/:nif</code>, <code>/mercado</code> and <code>/concorrencia</code>. Five <code>run.mjs</code> steps do the work (3 to 7 of 12); all five are optional: a failure keeps yesterday's copy and turns the job red, it never stops the Parliament data.</p>
+<!-- /@@HEADER -->
+
+  <div id="errors"></div>
+  <div class="legend" id="legend" aria-hidden="true"></div>
+  <div class="walk" id="walk" hidden>
+    <span class="wk" id="wk"></span>
+    <button type="button" id="wprev"></button>
+    <button type="button" id="wnext"></button>
+    <span class="wtext" id="wtext"></span>
+    <button type="button" id="wreset"></button>
+  </div>
+
+  <figure>
+    <div class="canvas" id="canvas"></div>
+<!-- @@CAPTION -->
+    <figcaption>Left of the dashed line runs at build time. <code>budget.mjs</code>, <code>amendments.mjs</code> and <code>concursos.mjs</code> rebuild every day; <code>contracts.mjs</code> and <code>derived.mjs</code> rebuild once a month (they exit with code 3, "nothing new", until the month changes or the cache key misses). <code>web/public/derived/</code> (235 MB, 60 225 pages) is never committed and never archived: it lives in the GitHub Actions cache and ships inside the built site. Backward arrows are build-time checks: a later step reading an earlier step's output.</figcaption>
+<!-- /@@CAPTION -->
+  </figure>
+
+  <div class="sections">
+<!-- @@CARDS -->
+    <section class="card wide">
+      <div class="kicker">The whole flow in one pass</div>
+      <h2>Five steps of the daily run</h2>
+      <div class="two">
+        <ol class="steps">
+          <li><b><code>budget.mjs</code></b> (step 3, daily) reads the Entidade Orçamental <code>.xls</code> files, Eurostat's COFOG groups and the party votes on each budget: <code>budget.json</code>.</li>
+          <li><b><code>amendments.mjs</code></b> (step 4, daily) reads Parliament's <code>DAOE</code> amendment files: <code>orcamento-alteracoes.json</code>.</li>
+          <li><b><code>contracts.mjs</code></b> (step 5, monthly) sums the BASE zips of 2025 and 2026: <code>contratos/</code>.</li>
+          <li><b><code>derived.mjs</code></b> (step 6, monthly) reads the same zips plus modifications, PRR, PT2030, SIOE and CNE, and writes 60 225 pages into <code>web/public/derived/</code>; only <code>derived-sources.json</code> goes into the data folder, so the zips get archived.</li>
+          <li><b><code>concursos.mjs</code></b> (step 7, daily) keeps today's open tenders, linking buyers through <code>entidades-index.json</code>: <code>concursos.json</code>.</li>
+          <li><b>In the browser</b>, four services and eight screens read them.</li>
+        </ol>
+        <div>
+          <p><b>Daily or monthly.</b> The job computes a cache key with <code>tools/derived-key.mjs</code>: <code>derived-v&lt;rules&gt;-c&lt;contracts rules&gt;-&lt;YYYY-MM&gt;</code> (today <code>derived-v10-c2-2026-10</code>). <code>actions/cache</code> restores <code>web/public/derived</code> under that key. A miss (first run of a month, or a rules change) sets <code>VP_CONTRACTS_REFRESH=1</code> and <code>VP_DERIVED_REFRESH=1</code>; otherwise both scripts exit 3, "nothing new".</p>
+          <p><b>Optional steps.</b> All five are optional in <code>run.mjs</code>: a failure copies the published output back, writes a <code>::warning::</code> and a line in <code>.data-skipped.md</code>. After deploy, "Report kept data" fails the job, so a kept copy is never silent. Parliament data is never held back by a money step.</p>
+          <p><b>Test site.</b> <code>deploy-master.yml</code> runs only <code>derived.mjs</code>, standalone (<code>VP_DERIVED_STANDALONE=1</code>, a zip mismatch is a warning), and shows the committed budget, contracts and tenders.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Personal data</div>
+      <h2>What is dropped before anything is stored</h2>
+      <ul class="plain">
+        <li><b>Personal-range NIFs</b> never get a page (<code>isPageableNif()</code>); individuals in the contract totals are summed in one line, never named.</li>
+        <li><b>Names that look like a person</b> on a company page are counted by <code>personShaped()</code>; above 3× the baseline the build stops.</li>
+        <li><b>SIOE</b>: no raw copy is kept and no archive upload happens (<code>copy: ''</code>), because the export lists directors and contacts. Only 12 columns are read.</li>
+        <li><b><code>takedown.json</code></b>: a NIF removed on request disappears from every page, list and tender (rule R19 / T7).</li>
+        <li>PRR and PT2030: only beneficiary organisations are listed; AD&amp;C already anonymises individuals.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Not wired yet</div>
+      <h2>What is still open</h2>
+      <ul class="plain">
+        <li><b><code>contracts.service.ts</code> is dead code:</b> nothing injects it, so <code>contratos/*.json</code> reaches no screen. It still matters at build time (the monthly guard and the SHA-256 check in <code>derived.mjs</code>).</li>
+        <li><b><code>derived/agenda/perfis.json</code></b> is built and exposed (<code>agendaProfiles$</code>) but no component reads it.</li>
+        <li><b>Licences</b> of PRR and PT2030 are "notspecified"; SIOE states none (the DGAEP answer is not awaited). To clear before selling, not before the free site.</li>
+        <li><code>lib/sioe.mjs</code>'s header comment still says "only with VP_SIOE=1"; the code turns it on by default.</li>
+        <li>The local <code>derived-sources.json</code> predates the EU-funds stage, so it cites no <code>prr-*</code> / <code>pt2030-*</code> yet; the code adds them (<code>allSources = [...sources, ...fundSources]</code>), so the next monthly build archives them.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="kicker">Pages</div>
+      <h2>The five data-flow pages</h2>
+      <ul class="plain">
+          <li><a href="data-flow.html">Overview: every source, every step</a></li>
+          <li><a href="data-flow-parlamento.html">Parlamento: votes, parties, deputies</a></li>
+          <li><b>Dinheiro: budget, contracts, funds, tenders</b> (this page)</li>
+          <li><a href="data-flow-influencia.html">Influência: hearings, opinions, EU register</a></li>
+          <li><a href="data-flow-run.html">Run and deploy: receipts, archive, Worker</a></li>
+      </ul>
+    </section>
+<!-- /@@CARDS -->
+  </div>
+</div>
+
+<div class="tip" id="tip" hidden role="dialog" aria-live="polite">
+  <button type="button" id="tipx" aria-label="Close">×</button>
+  <div id="tipbody"></div>
+</div>
+
+<!-- @@FLOW -->
+<script id="flow-data">
+const FLOW = {
+ "repoRoot": "c:/repos/relator",
+ "zones": [
+  {
+   "atLane": 3,
+   "left": "BUILD · tools/",
+   "right": "BROWSER · static site"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "src",
+   "name": "Official sources · money"
+  },
+  {
+   "id": "scr",
+   "name": "tools/ · money scripts + lib/"
+  },
+  {
+   "id": "out",
+   "name": "web/public/data · derived/"
+  },
+  {
+   "id": "svc",
+   "name": "web/src/app/core/ · services"
+  },
+  {
+   "id": "ui",
+   "name": "web/src/app/features/ · screens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "dgo",
+   "type": "ext",
+   "lane": "src",
+   "row": 0,
+   "t": "dados.gov.pt · Entidade Orçamental",
+   "s": "OE, CGE, monthly execution · .xls",
+   "tip": "<p>Three datasets by slug on the dados.gov.pt API, all \"despesa por classificação funcional\": the approved budget (<code>eo-oe-&lt;year&gt;<\/code>), the Conta Geral do Estado (<code>eo-cge-&lt;year&gt;<\/code>) and monthly execution (<code>eo-exec-&lt;year&gt;-&lt;MM&gt;<\/code>, last two years only).<\/p><p>Old binary <code>.xls<\/code> (BIFF8), read by <code>lib/xls.mjs<\/code> with no npm package. The sheet must be named <code>FUNCIONAL<\/code>; areas 01–10 and 99, each once. Licence CC-BY.<\/p>",
+   "start": true
+  },
+  {
+   "id": "eurostat",
+   "type": "ext",
+   "lane": "src",
+   "row": 1,
+   "t": "Eurostat gov_10a_exp",
+   "s": "COFOG groups, PT central gov · JSON",
+   "tip": "<p>The dissemination API (<code>geo=PT&amp;sector=S1311&amp;na_item=TE&amp;unit=MIO_EUR<\/code>), receipt <code>eurostat-cofog<\/code>. It splits each budget area into its COFOG groups.<\/p><p>Checked against the regulation's own list of groups (the frozen CELEX copy); up to 5 empty groups are allowed.<\/p>"
+  },
+  {
+   "id": "frozen",
+   "type": "file",
+   "lane": "src",
+   "row": 2,
+   "t": "tools/frozen/",
+   "s": "committed copies, no download",
+   "tip": "<p>Files that will not change, kept in the repo, each with a receipt: four <code>DetalheIniciativa<\/code> pages of past budgets (<code>ar-oe-&lt;year&gt;<\/code>), the Informação Base of legislatures XV and XVI (<code>ar-base-xv<\/code>, <code>ar-base-xvi<\/code>, gzipped) and the ESA 2010 regulation (<code>eu-sec2010<\/code>, the COFOG group list).<\/p><p>They let <code>budget.mjs<\/code> show how parties voted on budgets of earlier legislatures, which today's folder pages no longer carry.<\/p>"
+  },
+  {
+   "id": "parlin",
+   "type": "file",
+   "lane": "src",
+   "row": 3,
+   "t": "parties.json + votes.json",
+   "s": "same run, from Parlamento",
+   "tip": "<p>Not downloaded: written minutes earlier in the same run by <code>parties.mjs<\/code> and <code>votes.mjs<\/code> (steps 1 and 2). <code>budget.mjs<\/code> takes the party codes and the Iniciativas + Base receipts, so the budget votes are read from the same bytes as /votacoes. <code>amendments.mjs<\/code> takes the party codes and seat order.<\/p><p>Both scripts throw if the file is missing: they must run after Parliament.<\/p>",
+   "links": [
+    [
+     "Parlamento page",
+     "data-flow-parlamento.html"
+    ]
+   ]
+  },
+  {
+   "id": "daoe",
+   "type": "ext",
+   "lane": "src",
+   "row": 4,
+   "t": "DAOE.aspx · OEPropostasAlteracao<ano>Or_json.txt",
+   "s": "State Budget amendments · AR",
+   "tip": "<p>Parliament's \"Orçamento do Estado\" dataset. <code>arFolder('DAOE')<\/code> lists the newest legislature folder and takes every <code>OEPropostasAlteracao&lt;ano&gt;Or_json.txt<\/code>; receipt <code>ar-oe-alteracoes-&lt;ano&gt;<\/code>.<\/p><p>Each amendment: who proposed it, its official state (approved, in part, rejected, withdrawn…) and each group's vote. There is <b>no amount field<\/b> (empty on all 2 193 of OE 2026): euros are only in each PDF, so they are not read.<\/p>"
+  },
+  {
+   "id": "base",
+   "type": "ext",
+   "lane": "src",
+   "row": 5,
+   "t": "Portal BASE · contratos<year>.zip",
+   "s": "IMPIC · 35–55 MB a year · dataset 66d72d48…",
+   "tip": "<p>Every public contract, one zip per year with one JSON inside (~340 MB unzipped a year). Pinned by dataset id <code>66d72d488ca4b7cb2de28712<\/code>, never by slug or file URL; receipt <code>base-&lt;year&gt;<\/code>. Licence other-pd.<\/p><p>Read twice in one run with the <b>same bytes<\/b> (<code>.data-cache/<\/code>): <code>contracts.mjs<\/code> for the yearly totals (2025, 2026), <code>derived.mjs<\/code> for everything else (2022–2026). Also the CPV list (<code>cpv<\/code>, a dados.gov.pt JSON) names each market.<\/p>"
+  },
+  {
+   "id": "basemod",
+   "type": "ext",
+   "lane": "src",
+   "row": 6,
+   "t": "Portal BASE · modcontrats<year>.json",
+   "s": "contract modifications · 2024–2026",
+   "tip": "<p>Dataset <code>668d65dbcb1b953e80198435<\/code>, receipt <code>base-mod-&lt;year&gt;<\/code>, keyed by the <b>contract's<\/b> year. Each modification: new cumulative price, term, legal ground, date; joins the contracts 100% on <code>idcontrato<\/code>.<\/p><p>Used for Barómetro B10 and B12, the \"last modification\" of each listed contract on the entity pages, and the price rises per market and per ministry.<\/p>"
+  },
+  {
+   "id": "cne",
+   "type": "ext",
+   "lane": "src",
+   "row": 7,
+   "t": "cne.pt · eleições",
+   "s": "local-election dates · HTML",
+   "tip": "<p>The CNE index page (<code>cne-index<\/code>) and one page per local election from 2023 (<code>cne-&lt;year&gt;<\/code>), through <code>lib/elections.mjs<\/code>.<\/p><p>Only the dates are read, not results: they feed Barómetro B15 (contracts signed by municípios around an election). Stops if fewer than 14 local elections are found or an index date disagrees with its page.<\/p>"
+  },
+  {
+   "id": "sioe",
+   "type": "ext",
+   "lane": "src",
+   "row": 8,
+   "t": "SIOE · sioe.dgaep.gov.pt",
+   "s": "public bodies register · CSV export",
+   "tip": "<p><code>lib/sioe.mjs<\/code>: reads <code>/config/production.json<\/code>, logs in anonymously, and makes one <code>exportsearch<\/code> POST. The answer is a base64 CSV (~35 MB, ~1 450 columns, 12 read). Receipt <code>sioe<\/code>.<\/p><p><b>No raw copy is kept<\/b> (<code>copy: ''<\/code>): the export carries personal data (directors, CVs, contacts). On by default; <code>VP_SIOE=0<\/code> switches it off. Stops if the row count is outside 6 309 ±5% or a column is missing.<\/p><p>Gives each body's ministry and subsector: needed for <code>tutelas.json<\/code>, <code>municipios.json<\/code>, B15 and buyer types.<\/p>"
+  },
+  {
+   "id": "prr",
+   "type": "ext",
+   "lane": "src",
+   "row": 9,
+   "t": "PRR entities + projects · .xlsx",
+   "s": "Recuperar Portugal · 6717dca1… / 6717dcff…",
+   "tip": "<p>The Recovery and Resilience Plan: 782k entity rows (beneficiary, intermediary, supplier; contracted, paid) and 387k projects. Receipts <code>prr-entidades<\/code>, <code>prr-projetos<\/code>; the newest file by <code>last_modified<\/code>.<\/p><p>The entity sheet is over 300 MB of XML, streamed by <code>lib/xlsx.mjs<\/code>. Only final + direct beneficiaries are counted (25.0 thousand M€ contracted): the intermediary rows carry the same money again. Licence \"notspecified\".<\/p>"
+  },
+  {
+   "id": "pt2030",
+   "type": "ext",
+   "lane": "src",
+   "row": 10,
+   "t": "PT2030 operations · .xlsx",
+   "s": "AD&C · dataset 672265cd…",
+   "tip": "<p>24.5k operations of the 2021–2027 EU cohesion programme: amount, EU fund approved and paid, place. Individuals are already anonymised by AD&amp;C. Receipt <code>pt2030-operacoes<\/code>.<\/p><p>14.5 thousand M€ approved, 5.5 paid. Stops outside 5–40 thousand M€, or on a shrink of more than 10% since the last build.<\/p>"
+  },
+  {
+   "id": "anuncios",
+   "type": "ext",
+   "lane": "src",
+   "row": 14,
+   "t": "Portal BASE · anuncios<year>.json",
+   "s": "tender notices · dataset 66d72fbc…",
+   "tip": "<p>IMPIC's announcements: tender notices with deadline, CPV and base price, but <b>no outcome<\/b> (nothing says annulled or deserted). Receipt <code>base-anuncios-&lt;year&gt;<\/code>. The current year is read, plus the previous one during the first half of the year.<\/p><p>25 609 notices in 2026; 94% of change notices join their procedure.<\/p>"
+  },
+  {
+   "id": "budget",
+   "type": "script",
+   "lane": "scr",
+   "row": 0,
+   "t": "budget.mjs",
+   "s": "step 3 · daily · → budget.json",
+   "tip": "<p>The State Budget by COFOG area from 2022: approved, spent (CGE), and monthly execution; the COFOG groups from Eurostat; and each party's vote on every final overall budget vote, read with <code>lib/vote-line.mjs<\/code> as on /votacoes.<\/p><p>Stops on: a total outside 30 000–400 000 M€, monthly execution ≤0 or above 1.5× the plan, accumulated spending falling more than 2% month to month, seats outside 220–230.<\/p>",
+   "src": "tools/budget.mjs:32"
+  },
+  {
+   "id": "amend",
+   "type": "script",
+   "lane": "scr",
+   "row": 3,
+   "t": "amendments.mjs",
+   "s": "step 4 · daily · + lib/amendments.mjs",
+   "tip": "<p>Counts each party's budget amendments by state and lists the approved ones, per budget. No euro amounts (the file has none). The rules are pure functions in <code>lib/amendments.mjs<\/code> (<code>summarise()<\/code>), tested in <code>tools/test/<\/code>.<\/p><p>Stops on an unknown <code>Estado<\/code>, an unknown proposer, or a missing or repeated ID: a new state is never guessed.<\/p>",
+   "change": "new",
+   "src": "tools/amendments.mjs:27"
+  },
+  {
+   "id": "contracts",
+   "type": "script",
+   "lane": "scr",
+   "row": 4,
+   "t": "contracts.mjs",
+   "s": "step 5 · monthly · → contratos/",
+   "tip": "<p>Yearly totals of BASE contracts for the newest 2 years (top 12 per list), never the contract list. Individuals are summed in one line, never named.<\/p><p>Monthly guard: if <code>contratos/index.json<\/code> was refreshed this month with the same <code>rulesVersion<\/code>, it exits with code 3 and <code>run.mjs<\/code> keeps the published copy silently. <code>VP_CONTRACTS_REFRESH=1<\/code> forces it (set by the job on a cache miss).<\/p><p>Stops on: under 40 CPV divisions, not exactly one JSON in a zip, a non-numeric price, more than 1% of contracts from another year.<\/p>",
+   "src": "tools/contracts.mjs:33"
+  },
+  {
+   "id": "derived",
+   "type": "script",
+   "lane": "scr",
+   "row": 6,
+   "t": "derived.mjs",
+   "s": "step 6 · monthly · → web/public/derived/",
+   "tip": "<p>The Dinheiro build: Barómetro, 20 003 entity pages, the contracts Agenda, markets (CPV), ministries, municípios and EU funds, from the same BASE zips as <code>contracts.mjs<\/code>, with a receipt on every number. Writes into <code>derived.next<\/code>, then swaps the folder.<\/p><p>Skips (exit 3) when <code>VP_DERIVED_KEY<\/code> equals the published <code>inputKey<\/code>. If the EU-funds stage fails it builds the rest and lists it in <code>index.json → partial<\/code>, which turns the job red.<\/p><p>Also uses <code>lib/categorias.mjs<\/code>, <code>tutelas.mjs<\/code>, <code>municipios.mjs<\/code>, <code>perfis.mjs<\/code>, <code>fundos.mjs<\/code>, <code>sioe.mjs<\/code>, <code>elections.mjs<\/code>. Stops on growth or shrink against the last build beyond limits, the 2025/2026 zip SHA-256 differing from the one <code>contratos/<\/code> cites, an entity page over 150 KB, person-shaped names above 3× the baseline, and ~20 more.<\/p>",
+   "rel": [
+    "libbase",
+    "libent",
+    "libagenda",
+    "libbaro"
+   ],
+   "change": "new",
+   "src": "tools/derived.mjs:45"
+  },
+  {
+   "id": "libbase",
+   "type": "script",
+   "lane": "scr",
+   "row": 7,
+   "t": "lib/base.mjs",
+   "s": "rules R1–R20 · readContracts()",
+   "tip": "<p>The shared core rules every money output follows: which rows count, NIF check digits (<code>checkDigit()<\/code>), which NIFs may get a page (<code>isPageableNif()<\/code>: never a personal-range NIF), repeated <code>idcontrato<\/code> rows dropped, the \"last modification\" rule (<code>lastModifications()<\/code>).<\/p><p>No network. One rule, one place: the entity pages, the Agenda and the Barómetro cannot count the same contract differently.<\/p>",
+   "rel": [
+    "derived",
+    "libent",
+    "libagenda",
+    "libbaro",
+    "concursos"
+   ],
+   "src": "tools/lib/base.mjs:254"
+  },
+  {
+   "id": "libent",
+   "type": "script",
+   "lane": "scr",
+   "row": 8,
+   "t": "lib/entities.mjs",
+   "s": "EntityCollector",
+   "tip": "<p>Builds one page per public body and supplier from the 2025–26 contracts: totals, top partners, markets, each listed contract with its last modification.<\/p><p><code>personShaped()<\/code> catches names that look like a person; above 3× the baseline the build stops. NIFs in <code>takedown.json<\/code> get no page.<\/p>",
+   "rel": [
+    "derived"
+   ],
+   "src": "tools/lib/entities.mjs:35"
+  },
+  {
+   "id": "libagenda",
+   "type": "script",
+   "lane": "scr",
+   "row": 9,
+   "t": "lib/agenda.mjs",
+   "s": "AgendaCollector · + perfis.mjs",
+   "tip": "<p>Not a parliamentary agenda: the contracts that <b>end within the next year<\/b>, one shard per district, plus <code>painel.json<\/code> (the four cross-filtering charts of /mercado). <code>lib/perfis.mjs<\/code> adds buyer type and history (<code>perfis.json<\/code>). Each shard must stay under 0.7 MB gzipped.<\/p>",
+   "rel": [
+    "derived"
+   ],
+   "src": "tools/lib/agenda.mjs:31"
+  },
+  {
+   "id": "libbaro",
+   "type": "script",
+   "lane": "scr",
+   "row": 10,
+   "t": "lib/barometro.mjs",
+   "s": "figures B1–B4, B6–B14 (+ B15)",
+   "tip": "<p>One pure function per Barómetro figure (<code>b1()<\/code> … <code>b14()<\/code>), each answering one question about competition: share of direct awards, single bidders, price rises after signing (B10, from the modifications), and more. B15 (contracts around local elections) lives in <code>lib/elections.mjs<\/code> and needs SIOE and CNE.<\/p><p>Stops if B11 or B12 shares exceed 1%, or fewer than 97% of competitive winners are on their own bidder list.<\/p>",
+   "rel": [
+    "derived"
+   ],
+   "src": "tools/lib/barometro.mjs:26"
+  },
+  {
+   "id": "takedown",
+   "type": "config",
+   "lane": "scr",
+   "row": 12,
+   "t": "tools/takedown.json",
+   "s": "NIFs removed on request · rule R19",
+   "tip": "<p>A list of 9-digit NIFs removed on request (empty today). <code>derived.mjs<\/code> passes it to every collector (entities, Agenda, categories, EU funds, profiles) and <code>concursos.mjs<\/code> applies it as rule T7. An entry that is not 9 digits stops the build.<\/p><p>It never touches Parliament data.<\/p>"
+  },
+  {
+   "id": "concursos",
+   "type": "script",
+   "lane": "scr",
+   "row": 14,
+   "t": "concursos.mjs",
+   "s": "step 7 · daily · + lib/concursos.mjs",
+   "tip": "<p>Open public tenders for /mercado: daily, because deadlines are days away. <code>lib/concursos.mjs<\/code> (<code>openTenders()<\/code>, rules T1–T7) keeps notices still open on the build day and joins change notices to their procedure.<\/p><p>Runs after <code>derived.mjs<\/code> on purpose: it reads <code>derived/entidades-index.json<\/code> to link a buyer to its page (only a warning if missing). Stops if more than 1% of notices are unreadable or under 100 tenders are open.<\/p>",
+   "change": "new",
+   "src": "tools/concursos.mjs:52"
+  },
+  {
+   "id": "jbudget",
+   "type": "file",
+   "lane": "out",
+   "row": 0,
+   "t": "budget.json",
+   "s": "75 KB · areas, years, party votes",
+   "tip": "<p><code>{ firstYear, parties, areas, groupMoney, years, sources }<\/code>: per year the approved and spent amount by area, monthly execution, the COFOG groups, and the parties' votes on the budget. Committed with the data.<\/p><p>Read by /orcamento, /financas, the home page's layers and every budget vote on /votacao/:id.<\/p>"
+  },
+  {
+   "id": "jalter",
+   "type": "file",
+   "lane": "out",
+   "row": 3,
+   "t": "orcamento-alteracoes.json",
+   "s": "137 KB · amendments per party",
+   "tip": "<p><code>{ legislature, names, budgets, sources }<\/code>: per budget, each party's amendments counted by official state, and the approved ones listed with a link to the official PDF.<\/p>",
+   "change": "new"
+  },
+  {
+   "id": "jcontr",
+   "type": "file",
+   "lane": "out",
+   "row": 4,
+   "t": "contratos/<year>.json + index.json",
+   "s": "~32 KB a year · refreshedIn, rulesVersion",
+   "tip": "<p>Yearly totals of 2025 and 2026, and <code>index.json<\/code> with <code>{ refreshedIn: 'YYYY-MM', rulesVersion: 2, years }<\/code>, the monthly guard.<\/p><p>At build time <code>derived.mjs<\/code> reads the SHA-256 each year file cites and stops if its own zip differs, so /contratos and <code>derived/<\/code> always describe one week of BASE. <b>No screen fetches these files<\/b>: <code>contracts.service.ts<\/code> exists but nothing injects it.<\/p>"
+  },
+  {
+   "id": "jdsrc",
+   "type": "file",
+   "lane": "out",
+   "row": 5,
+   "t": "derived-sources.json",
+   "s": "9 KB · receipts of the zips",
+   "tip": "<p>The only thing <code>derived.mjs<\/code> writes into the data folder: <code>{ contents: [{ id, publishedAt, bytes }], sources }<\/code>, the receipts of every zip and page it read (~275 MB of BASE zips, CNE pages).<\/p><p>Why it exists: <code>run.mjs<\/code> keeps a <code>raw/<\/code> copy only if some data file cites it, and <code>archive.mjs<\/code> uploads only those. This file makes the BASE zips land in the R2 archive like Parliament's files. The browser never reads it.<\/p>",
+   "change": "new"
+  },
+  {
+   "id": "jdindex",
+   "type": "file",
+   "lane": "out",
+   "row": 6,
+   "t": "derived/index.json",
+   "s": "inputKey · refreshedIn · partial[] · counts",
+   "tip": "<p>The build's own record: <code>inputKey<\/code> (compared with <code>VP_DERIVED_KEY<\/code> to skip a rebuild), <code>refreshedIn<\/code>, <code>rulesVersion<\/code> (10 today), <code>partial[]<\/code> (stages that failed), page counts and the accounting of what was left out (below minimum, no NIF, personal range, removed).<\/p><p>Read by /financas, /seguir and <code>sitemap.mjs<\/code>.<\/p>"
+  },
+  {
+   "id": "jent",
+   "type": "file",
+   "lane": "out",
+   "row": 7,
+   "t": "derived/entidades/<NNN>.json",
+   "s": "1 000 shards · keyed on NIF digits 6–8",
+   "tip": "<p>Every entity page, grouped in 1 000 shards by <code>nif.slice(5, 8)<\/code>, so a page fetches one small shard instead of 20 003 files or one huge one. Each page must stay under 150 KB.<\/p>"
+  },
+  {
+   "id": "jeidx",
+   "type": "file",
+   "lane": "out",
+   "row": 8,
+   "t": "derived/entidades-index.json",
+   "s": "~1 MB · NIF → name",
+   "tip": "<p>NIF → name of every entity with a page. Read by /procurar (search), /seguir (names of followed entities), <code>concursos.mjs<\/code> at build time (buyer links) and <code>sitemap.mjs<\/code> (one URL per entity, split into <code>sitemap-N.xml<\/code> above 49 000).<\/p>"
+  },
+  {
+   "id": "jelist",
+   "type": "file",
+   "lane": "out",
+   "row": 9,
+   "t": "derived/entidades-lista.json",
+   "s": "the /entidades list · ≤2 MB gzipped",
+   "tip": "<p>The sortable list behind /entidades and the entity counts on /financas: one row per entity with its totals and type. Stops the build above 2 MB gzipped.<\/p>"
+  },
+  {
+   "id": "jagenda",
+   "type": "file",
+   "lane": "out",
+   "row": 10,
+   "t": "derived/agenda/",
+   "s": "<district>.json · index · painel · perfis",
+   "tip": "<p>One shard per district of contracts ending within a year, <code>index.json<\/code>, <code>painel.json<\/code> (the /mercado charts) and <code>perfis.json<\/code> (buyer profiles, ≤1.5 MB gzipped).<\/p><p><code>perfis.json<\/code> is exposed by <code>DerivedService.agendaProfiles$<\/code> but no screen uses it yet.<\/p>"
+  },
+  {
+   "id": "jbaro",
+   "type": "file",
+   "lane": "out",
+   "row": 11,
+   "t": "derived/barometro.json",
+   "s": "figures B1–B4, B6–B15",
+   "tip": "<p>Every Barómetro figure with its rule, its years and its receipts. B15 is present only when SIOE ran. Read by /concorrencia, its embeddable figures (<code>/barometro/embed/:id<\/code>), /financas and the market pages.<\/p>"
+  },
+  {
+   "id": "jcat",
+   "type": "file",
+   "lane": "out",
+   "row": 12,
+   "t": "derived/categorias.json",
+   "s": "one market per CPV division",
+   "tip": "<p>45 markets (CPV divisions) with their spending, buyers, suppliers, concentration and price rises after signing (<code>priceRises()<\/code>, from the modifications). Stops under 40 categories. Read by the Categorias tab of /contratos, /financas and /concorrencia.<\/p>"
+  },
+  {
+   "id": "jtut",
+   "type": "file",
+   "lane": "out",
+   "row": 13,
+   "t": "derived/tutelas.json",
+   "s": "spending per ministry · needs SIOE",
+   "tip": "<p>Contracts grouped by the ministry each buyer answers to, from SIOE (<code>ministryByNif()<\/code>). Written only when SIOE ran; stops under 15 ministries. Read by the Ministérios tab of /contratos, /financas and /orcamento.<\/p>"
+  },
+  {
+   "id": "jmun",
+   "type": "file",
+   "lane": "out",
+   "row": 14,
+   "t": "derived/municipios.json",
+   "s": "Raio-X do município · needs SIOE",
+   "tip": "<p>Each município's contracts against the others (p10 / p50 / p90). SIOE municípios must be 300–316, and no more than 2% may fail to join a contract. Read by the Municípios tab of /contratos (<code>/municipio/:nif<\/code> redirects there).<\/p>"
+  },
+  {
+   "id": "jfund",
+   "type": "file",
+   "lane": "out",
+   "row": 15,
+   "t": "derived/fundos.json",
+   "s": "PRR + PT2030 · only if the stage worked",
+   "tip": "<p>EU funds by recipient and project (rules F1–F4 in <code>lib/fundos.mjs<\/code>): PRR final + direct beneficiaries, PT2030 operations. If the stage fails, the previous <code>fundos.json<\/code> stays and <code>index.json → partial<\/code> says so. Read by /financas.<\/p>",
+   "change": "new"
+  },
+  {
+   "id": "jconc",
+   "type": "file",
+   "lane": "out",
+   "row": 16,
+   "t": "concursos.json",
+   "s": "669 KB · 1 074 open tenders",
+   "tip": "<p><code>{ asOf, newestNotice, years, rules, counts, rows, sources }<\/code>: every tender open on the build day, with buyer, CPV, base price, deadline and a <code>page: true<\/code> link when the buyer has an entity page.<\/p>",
+   "change": "new"
+  },
+  {
+   "id": "sbudget",
+   "type": "cs",
+   "lane": "svc",
+   "row": 0,
+   "t": "budget.service.ts",
+   "s": "file$",
+   "tip": "<p>Fetches <code>data/budget.json<\/code> once (<code>shareReplay<\/code>) and registers its receipts. A failure sets the site-wide load error.<\/p>",
+   "chip": ".ts",
+   "src": "web/src/app/core/budget.service.ts:10"
+  },
+  {
+   "id": "samend",
+   "type": "cs",
+   "lane": "svc",
+   "row": 3,
+   "t": "amendments.service.ts",
+   "s": "file$ · null-safe",
+   "tip": "<p>Fetches <code>data/orcamento-alteracoes.json<\/code> once. On failure it returns <code>null<\/code> and the amendments section simply hides: the budget page still works.<\/p>",
+   "chip": ".ts",
+   "change": "new",
+   "src": "web/src/app/core/amendments.service.ts:12"
+  },
+  {
+   "id": "sderived",
+   "type": "cs",
+   "lane": "svc",
+   "row": 9,
+   "t": "derived.service.ts",
+   "s": "13 files · shard Maps · null-safe",
+   "tip": "<p>One service for every <code>derived/<\/code> file: <code>index$<\/code>, <code>barometro$<\/code>, <code>entityIndex$<\/code>, <code>entity$(nif)<\/code> (fetches the shard, cached in a <code>Map<\/code>), <code>agendaIndex$<\/code>, <code>agendaShard$(slug)<\/code>, <code>painel$<\/code>, <code>entidadesLista$<\/code>, <code>categorias$<\/code>, <code>tutelas$<\/code>, <code>municipios$<\/code>, <code>fundos$<\/code>, <code>agendaProfiles$<\/code> (unused).<\/p><p>Receipts are registered from each file's own <code>sources<\/code>, except the entity index and the Agenda shards. Errors return <code>null<\/code>: a missing file hides one section.<\/p>",
+   "chip": ".ts",
+   "change": "new",
+   "src": "web/src/app/core/derived.service.ts:14"
+  },
+  {
+   "id": "sconc",
+   "type": "cs",
+   "lane": "svc",
+   "row": 16,
+   "t": "concursos.service.ts",
+   "s": "file$ · null-safe",
+   "tip": "<p>Fetches <code>data/concursos.json<\/code> once and registers its receipts; <code>null<\/code> on failure.<\/p>",
+   "chip": ".ts",
+   "change": "new",
+   "src": "web/src/app/core/concursos.service.ts:12"
+  },
+  {
+   "id": "uorc",
+   "type": "ui",
+   "lane": "ui",
+   "row": 0,
+   "t": "budget.component.ts",
+   "s": "/orcamento · areas, execution, votes, amendments",
+   "tip": "<p>The State Budget page: each area's approved and spent money, monthly execution, how each party voted, and <code>budget-amendments.component.ts<\/code> with each party's amendments. Ministry totals come from <code>tutelas.json<\/code>.<\/p>",
+   "end": true,
+   "src": "web/src/app/features/budget/budget.component.ts:60"
+  },
+  {
+   "id": "ufin",
+   "type": "ui",
+   "lane": "ui",
+   "row": 2,
+   "t": "financas.component.ts",
+   "s": "/financas · the hub (/dinheiro redirects)",
+   "tip": "<p>The Finanças landing page: one tile per screen (Orçamento, Contratos, Entidades, Mercado, Concorrência) with its headline numbers, read from <code>budget.json<\/code>, <code>concursos.json<\/code> and seven <code>derived/<\/code> files (index, barometro, categorias, tutelas, agenda index, entidades-lista, fundos).<\/p>",
+   "change": "new",
+   "src": "web/src/app/features/financas/financas.component.ts:107"
+  },
+  {
+   "id": "ucontr",
+   "type": "ui",
+   "lane": "ui",
+   "row": 4,
+   "t": "contratos.component.ts",
+   "s": "/contratos · 4 tabs (?lista=)",
+   "tip": "<p>Four tabs on one page: the contracts flow, Ministérios (<code>ministerios.component.ts<\/code>, <code>tutelas.json<\/code>), Categorias (<code>categorias.component.ts<\/code>, <code>categorias.json<\/code> + <code>barometro.json<\/code>) and Municípios (<code>municipios.component.ts<\/code>, <code>municipios.json<\/code>). The old addresses <code>/ministerios<\/code>, <code>/categorias<\/code>, <code>/categoria/:cpv<\/code>, <code>/municipios<\/code> and <code>/municipio/:nif<\/code> redirect here.<\/p>",
+   "change": "new",
+   "src": "web/src/app/features/financas/contratos.component.ts:28"
+  },
+  {
+   "id": "uents",
+   "type": "ui",
+   "lane": "ui",
+   "row": 6,
+   "t": "entidades.component.ts",
+   "s": "/entidades · the sortable list",
+   "tip": "<p>Every entity with a page, sortable and filterable, from <code>entidades-lista.json<\/code>. A row opens <code>/entidade/:nif<\/code>.<\/p>",
+   "change": "new",
+   "src": "web/src/app/features/financas/entidades.component.ts:225"
+  },
+  {
+   "id": "uent",
+   "type": "ui",
+   "lane": "ui",
+   "row": 8,
+   "t": "entity.component.ts",
+   "s": "/entidade/:nif · one body or company",
+   "tip": "<p>Loads one shard (<code>entidades/&lt;NNN&gt;.json<\/code>) and shows that entity: totals, partners, markets, contracts with their last modification. \"Seguir\" stores the NIF in <code>localStorage<\/code> (<code>follow.service.ts<\/code>), never on a server.<\/p><p>Reports <code>view<\/code>, <code>download<\/code>, <code>feedback<\/code> and <code>claim<\/code> events to the Worker (<code>/api/event<\/code>): see <a href=\"data-flow-run.html\">Run and deploy<\/a>.<\/p>",
+   "change": "new",
+   "src": "web/src/app/features/entity/entity.component.ts:59"
+  },
+  {
+   "id": "ubaro",
+   "type": "ui",
+   "lane": "ui",
+   "row": 11,
+   "t": "barometro.component.ts",
+   "s": "/concorrencia · the Barómetro",
+   "tip": "<p>One question per figure (<code>figure-b1<\/code> … <code>figure-b15<\/code>), from <code>barometro.json<\/code> and <code>categorias.json<\/code>. <code>barometro-embed.component.ts<\/code> serves one figure alone at <code>/barometro/embed/:id<\/code> for other sites. <code>/barometro<\/code> redirects here.<\/p>",
+   "change": "new",
+   "src": "web/src/app/features/barometro/barometro.component.ts:43"
+  },
+  {
+   "id": "upainel",
+   "type": "ui",
+   "lane": "ui",
+   "row": 15,
+   "t": "painel.component.ts",
+   "s": "/mercado · Agenda + open tenders",
+   "tip": "<p>One panel whose four charts cross-filter each other (<code>painel.json<\/code>), the contracts ending soon per district (<code>agenda/&lt;slug&gt;.json<\/code>, loaded on demand) and the open tenders (<code>concursos.json<\/code>). Rules shown on screen live in <code>agenda.rules.ts<\/code> and <code>concursos.rules.ts<\/code>. <code>/agenda<\/code> redirects to <code>/mercado#contratos<\/code>.<\/p>",
+   "change": "new",
+   "src": "web/src/app/features/painel/painel.component.ts:327"
+  },
+  {
+   "id": "ufollow",
+   "type": "ui",
+   "lane": "ui",
+   "row": 13,
+   "t": "follow.component.ts",
+   "s": "/seguir · followed entities",
+   "tip": "<p>Lists the NIFs kept in <code>localStorage<\/code> (<code>relator.follow.v1<\/code>), loads each one's shard and shows what changed since the last visit (<code>markSeen()<\/code>). Nothing leaves the browser.<\/p>",
+   "change": "new",
+   "src": "web/src/app/features/follow/follow.component.ts:128"
+  }
+ ],
+ "edges": [
+  [
+   "dgo",
+   "budget",
+   "OE, CGE, execution .xls",
+   {
+    "step": 1,
+    "note": "Step 3 of run.mjs, daily. budget.mjs reads the Entidade Orçamental files, the COFOG groups and the party votes."
+   }
+  ],
+  [
+   "eurostat",
+   "budget",
+   "COFOG groups",
+   {
+    "step": 1
+   }
+  ],
+  [
+   "frozen",
+   "budget",
+   "past budgets, XV/XVI",
+   {
+    "step": 1
+   }
+  ],
+  [
+   "parlin",
+   "budget",
+   "party codes + Iniciativas receipt",
+   {
+    "step": 1
+   }
+  ],
+  [
+   "budget",
+   "jbudget",
+   "writeOut",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "daoe",
+   "amend",
+   "amendments per budget",
+   {
+    "step": 3,
+    "note": "Step 4: Parliament's amendment files, counted by official state."
+   }
+  ],
+  [
+   "parlin",
+   "amend",
+   "party codes",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "amend",
+   "jalter",
+   "writeOut",
+   {
+    "step": 4
+   }
+  ],
+  [
+   "base",
+   "contracts",
+   "contratos2025/2026.zip",
+   {
+    "step": 5,
+    "note": "Step 5, monthly: yearly totals. On other days of the month it exits with code 3 and the published copy stays."
+   }
+  ],
+  [
+   "contracts",
+   "jcontr",
+   "totals per year",
+   {
+    "step": 6
+   }
+  ],
+  [
+   "base",
+   "derived",
+   "zips 2022–2026, same bytes",
+   {
+    "step": 7,
+    "note": "Step 6, monthly: the big build. Same zips from .data-cache, plus modifications, EU funds, SIOE and CNE."
+   }
+  ],
+  [
+   "basemod",
+   "derived",
+   "modifications",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "cne",
+   "derived",
+   "election dates (B15)",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "sioe",
+   "derived",
+   "ministry, subsector",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "prr",
+   "derived",
+   "entities + projects",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "pt2030",
+   "derived",
+   "operations",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "takedown",
+   "derived",
+   "NIFs to leave out",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "jcontr",
+   "derived",
+   "zip SHA-256 must match",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "derived",
+   "jdsrc",
+   "receipts of the zips",
+   {
+    "step": 8,
+    "note": "Everything is built in memory, checked, written to derived.next and swapped. The collectors in tools/lib/ produce the pages."
+   }
+  ],
+  [
+   "derived",
+   "jdindex",
+   "inputKey, partial, counts",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "libent",
+   "jent",
+   "entity pages",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "libent",
+   "jeidx",
+   "NIF → name",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "libent",
+   "jelist",
+   "list rows",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "libagenda",
+   "jagenda",
+   "district shards, painel, perfis",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "libbaro",
+   "jbaro",
+   "figures",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "derived",
+   "jcat",
+   "CategoryCollector",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "derived",
+   "jtut",
+   "buildTutelas()",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "derived",
+   "jmun",
+   "buildMunicipios()",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "derived",
+   "jfund",
+   "prrRecipients(), pt2030Recipients()",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "anuncios",
+   "concursos",
+   "notices",
+   {
+    "step": 9,
+    "note": "Step 7, daily: tenders still open today. It runs after derived.mjs to link buyers to their pages."
+   }
+  ],
+  [
+   "jeidx",
+   "concursos",
+   "buyer page links",
+   {
+    "step": 9
+   }
+  ],
+  [
+   "takedown",
+   "concursos",
+   "rule T7",
+   {
+    "step": 9
+   }
+  ],
+  [
+   "concursos",
+   "jconc",
+   "open tenders",
+   {
+    "step": 10
+   }
+  ],
+  [
+   "jbudget",
+   "sbudget",
+   "GET once",
+   {
+    "step": 11,
+    "note": "In the browser, four services fetch these files once each."
+   }
+  ],
+  [
+   "jalter",
+   "samend",
+   "GET once",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jconc",
+   "sconc",
+   "GET once",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jdindex",
+   "sderived",
+   "index$",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jent",
+   "sderived",
+   "entity$(nif): one shard",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jeidx",
+   "sderived",
+   "entityIndex$",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jelist",
+   "sderived",
+   "entidadesLista$",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jagenda",
+   "sderived",
+   "painel$, agendaShard$",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jbaro",
+   "sderived",
+   "barometro$",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jcat",
+   "sderived",
+   "categorias$",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jtut",
+   "sderived",
+   "tutelas$",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jmun",
+   "sderived",
+   "municipios$",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "jfund",
+   "sderived",
+   "fundos$",
+   {
+    "step": 11
+   }
+  ],
+  [
+   "sbudget",
+   "uorc",
+   "areas, years, votes",
+   {
+    "step": 12,
+    "note": "Each screen reads only what it needs; a missing derived file hides one section."
+   }
+  ],
+  [
+   "samend",
+   "uorc",
+   "amendments",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sderived",
+   "uorc",
+   "tutelas$",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sbudget",
+   "ufin",
+   "budget tile",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sderived",
+   "ufin",
+   "7 files",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sconc",
+   "ufin",
+   "tenders tile",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sderived",
+   "ucontr",
+   "tutelas, categorias, municipios",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sderived",
+   "uents",
+   "entidadesLista$",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sderived",
+   "uent",
+   "entity$, index$",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sderived",
+   "ubaro",
+   "barometro$, categorias$",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sderived",
+   "ufollow",
+   "entityIndex$, entity$",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sderived",
+   "upainel",
+   "painel$, agendaShard$",
+   {
+    "step": 12
+   }
+  ],
+  [
+   "sconc",
+   "upainel",
+   "open tenders",
+   {
+    "step": 12
+   }
+  ]
+ ],
+ "ui": {}
+};
+</script>
+<!-- /@@FLOW -->
+
+<script>
+(function () {
+  'use strict';
+  var F = FLOW;
+  var UI = Object.assign({
+    getsFrom: 'Gets from', feeds: 'Feeds', related: 'Lit together with',
+    close: 'Click the i again or press Esc to close.', openEditor: 'Open in VS Code',
+    walk: 'Walk the flow', step: 'Step', of: 'of', prev: '◀ Previous', next: 'Next ▶', reset: 'Reset', begin: 'Press Next to start at the entry point.',
+    start: 'start', end: 'end', new: 'new', changed: 'changed', removed: 'removed',
+    lgSync: 'call · data', lgAsync: 'async · event · queue', lgStep: 'step order', lgInfo: 'what it does',
+    lgPills: 'marks', lgLegacy: 'legacy · removed',
+    explain: 'Explain', diagram: 'Data flow diagram', theme: 'Theme',
+    panelEmpty: 'Click the i on any box to read what it does.',
+    explainBeside: 'Explain: beside box', explainPanel: 'Explain: side panel',
+    fit: 'Fit', expand: 'Expand ⤢', collapse: 'Close ✕', zoomIn: 'Zoom in', zoomOut: 'Zoom out', panHint: 'Drag to move · Ctrl + wheel to zoom'
+  }, F.ui || {});
+
+  // Node types: stripe colour + a short label inside the box. Set `type` on every node; guessType() is only a fallback.
+  var TYPES = {
+    ui:     { label: 'UI · component, page', chip: '.ts' },
+    api:    { label: 'API · controller, endpoint', chip: 'api' },
+    cs:     { label: 'Code · class, service, method', chip: '.cs' },
+    db:     { label: 'Table · view', chip: 'table' },
+    proc:   { label: 'Stored procedure · SQL', chip: 'sql' },
+    queue:  { label: 'Queue · topic · event', chip: 'queue' },
+    ext:    { label: 'External system', chip: 'external' },
+    file:   { label: 'File · JSON, XML, CSV', chip: 'file' },
+    config: { label: 'Config · pipeline · job', chip: 'config' },
+    script: { label: 'Script · JS, Python, PS', chip: 'script' },
+    other:  { label: 'Other', chip: '' }
+  };
+  Object.keys(F.types || {}).forEach(function (k) { TYPES[k] = Object.assign({}, TYPES[k] || {}, F.types[k]); });
+  function guessType(n) {
+    var t = String(n.t || '').toLowerCase(), s = String(n.s || '').toLowerCase();
+    if (/^dbo\.|\btable\b|\bview\b/.test(t) || /\btable\b/.test(s)) return 'db';
+    if (/^(usp_|sp_)|\.sql$|\bproc\b/.test(t)) return 'proc';
+    if (/controller|^(get|post|put|patch|delete) \//.test(t)) return 'api';
+    if (/\.(ts|tsx|jsx|html|vue|scss|css)$|component/.test(t)) return 'ui';
+    if (/\.(ya?ml|bicep|config|jsonc|tf)$|appsettings|workflow|pipeline/.test(t)) return 'config';
+    if (/\.(json|xml|csv|txt|xlsx)$/.test(t)) return 'file';
+    if (/\.(mjs|cjs|js|py|ps1|sh)$/.test(t)) return 'script';
+    if (/queue|topic|\bbus\b|kafka|rabbit/.test(t + ' ' + s)) return 'queue';
+    if (/\.cs$|service|repository|handler|calculator|provider|client|helper|manager|validator|mapper|async$|\(\)$/.test(t)) return 'cs';
+    return 'other';
+  }
+  function chipOf(n) {
+    if (n.chip != null) return n.chip;
+    var m = String(n.t || '').toLowerCase().match(/\.(cs|ts|tsx|js|mjs|html|py|ps1|json|xml|csv|yml|yaml|sql|bicep)$/);
+    return m ? '.' + m[1] : TYPES[n.type].chip;
+  }
+  // @@LAYOUT: everything from here to /@@LAYOUT builds N, E, byId, laneById, svg, nodeEls, infoEls, W.
+  var LAY = F.layout || {};
+  var LANE_W = LAY.laneWidth || 232, GAP = LAY.gap || 76, PADX = 22, TOP = 70, ROW_H = LAY.rowHeight || 68, BH = 50;
+  var errors = [];
+
+  // ---- lanes
+  var laneById = {};
+  (F.lanes || []).forEach(function (L, i) {
+    if (laneById[L.id]) errors.push('duplicate lane id: ' + L.id);
+    L.i = i; L.x = PADX + i * (LANE_W + GAP); L.w = LANE_W;
+    laneById[L.id] = L;
+  });
+  var W = PADX * 2 + F.lanes.length * LANE_W + (F.lanes.length - 1) * GAP;
+
+  // ---- nodes: explicit rows first, then auto-stack the rest per lane
+  var byId = {}, N = [];
+  var used = {}, nextRow = {};
+  (F.nodes || []).forEach(function (n) {
+    if (n.row != null && laneById[n.lane]) {
+      used[n.lane] = used[n.lane] || {};
+      if (used[n.lane][n.row]) errors.push('two nodes on lane "' + n.lane + '" row ' + n.row + ' (' + used[n.lane][n.row] + ', ' + n.id + ')');
+      used[n.lane][n.row] = n.id;
+    }
+  });
+  var maxRow = 0;
+  (F.nodes || []).forEach(function (n) {
+    var L = laneById[n.lane];
+    if (!L) { errors.push('node ' + n.id + ': unknown lane "' + n.lane + '"'); return; }
+    if (byId[n.id]) { errors.push('duplicate node id: ' + n.id); return; }
+    if (n.row == null) {
+      var u = used[n.lane] = used[n.lane] || {}, r = nextRow[n.lane] || 0;
+      while (u[r]) r++;
+      n.row = r; u[r] = n.id; nextRow[n.lane] = r + 1;
+    }
+    n.x = L.x; n.w = L.w; n.h = BH; n.y = TOP + n.row * ROW_H;
+    if (!n.type) n.type = guessType(n);
+    if (!TYPES[n.type]) { errors.push('node ' + n.id + ': unknown type "' + n.type + '"'); n.type = 'other'; }
+    n.color = n.color || 'var(--t-' + n.type + ', var(--t-other))'; n.chip = chipOf(n);
+    maxRow = Math.max(maxRow, n.row);
+    byId[n.id] = n; N.push(n);
+  });
+  var H = TOP + (maxRow + 1) * ROW_H + 18;
+
+  // ---- edges, ports spread along each side
+  var sides = {}, E = [];
+  (F.edges || []).forEach(function (raw) {
+    var a = byId[raw[0]], b = byId[raw[1]];
+    if (!a || !b) { errors.push('edge ' + raw[0] + ' → ' + raw[1] + ': unknown node'); return; }
+    var o = raw[3] || {};
+    var la = laneById[a.lane].i, lb = laneById[b.lane].i, sa, sb;
+    if (lb > la) { sa = 'r'; sb = 'l'; } else if (lb < la) { sa = 'l'; sb = 'r'; } else { sa = 'r'; sb = 'r'; }
+    var e = { a: a, b: b, label: raw[2] || '', step: o.step, async: !!o.async, rest: !!o.rest, note: o.note || '', sa: sa, sb: sb };
+    (sides[a.id + sa] = sides[a.id + sa] || []).push({ e: e, end: 'a', other: b });
+    (sides[b.id + sb] = sides[b.id + sb] || []).push({ e: e, end: 'b', other: a });
+    E.push(e);
+  });
+  Object.keys(sides).forEach(function (k) {
+    var list = sides[k];
+    list.sort(function (p, q) { return (p.other.y - q.other.y) || (p.other.x - q.other.x); });
+    list.forEach(function (it, i) {
+      var n = it.end === 'a' ? it.e.a : it.e.b, side = it.end === 'a' ? it.e.sa : it.e.sb;
+      var pad = Math.min(11, n.h * 0.24);
+      var y = list.length === 1 ? n.y + n.h / 2 : n.y + pad + (n.h - 2 * pad) * (i / (list.length - 1));
+      it.e[it.end + 'p'] = { x: side === 'r' ? n.x + n.w : n.x, y: y };
+    });
+  });
+
+  // ---- SVG helpers
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) {
+    var x = document.createElementNS(NS, tag);
+    for (var k in attrs) x.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(x);
+    return x;
+  }
+  function txt(node, s) { node.textContent = s; return node; }
+  function cut(s, max) { s = String(s || ''); return s.length > max ? s.slice(0, max - 1) + '…' : s; }
+  function bez(p, c1, c2, q, t) {
+    var u = 1 - t;
+    return { x: u * u * u * p.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * q.x,
+             y: u * u * u * p.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * q.y };
+  }
+
+  function computePorts() {
+    var sd = {};
+    E.forEach(function (e) {
+      (sd[e.a.id + e.sa] = sd[e.a.id + e.sa] || []).push({ e: e, end: 'a', other: e.b });
+      (sd[e.b.id + e.sb] = sd[e.b.id + e.sb] || []).push({ e: e, end: 'b', other: e.a });
+    });
+    Object.keys(sd).forEach(function (k) {
+      var list = sd[k];
+      list.sort(function (p, q) { return (p.other.y - q.other.y) || (p.other.x - q.other.x); });
+      list.forEach(function (it, i) {
+        var n = it.end === 'a' ? it.e.a : it.e.b, side = it.end === 'a' ? it.e.sa : it.e.sb;
+        var pad = Math.min(12, n.h * 0.24);
+        var y = list.length === 1 ? n.y + n.h / 2 : n.y + pad + (n.h - 2 * pad) * (i / (list.length - 1));
+        it.e[it.end + 'p'] = { x: side === 'r' ? n.x + n.w : n.x, y: y };
+      });
+    });
+  }
+  function arrowDefs(s) {
+    var defs = el('defs', {}, s);
+    [['ah', 'ah'], ['ahh', 'ah-hl']].forEach(function (m) {
+      var mk = el('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+      el('path', { d: 'M0,0 L10,5 L0,10 z', 'class': m[1] }, mk);
+    });
+    return defs;
+  }
+  function drawInfo(g, cx, cy, n) {
+    var b = el('g', { 'class': 'info', tabindex: 0, role: 'button', 'aria-label': UI.explain + ' ' + n.t }, g);
+    el('circle', { cx: cx, cy: cy, r: 15, 'class': 'hit' }, b);
+    el('circle', { cx: cx, cy: cy, r: 9, 'class': 'ring' }, b);
+    txt(el('text', { x: cx, y: cy + 4.2, 'text-anchor': 'middle' }, b), 'i');
+    infoEls[n.id] = b;
+  }
+  function drawPills(g, x, y, n, square) {
+    var pills = [];
+    if (n.start) pills.push(['start', UI.start]);
+    if (n.end) pills.push(['end', UI.end]);
+    if (n.change && UI[n.change]) pills.push([n.change, UI[n.change]]);
+    pills.forEach(function (p) {
+      var w = p[1].length * 6.4 + 14, pg = el('g', { 'class': 'pill' }, g);
+      el('rect', { x: x, y: y, width: w, height: 15, rx: square ? 1 : 7.5, style: 'stroke:var(--p-' + p[0] + ')' }, pg);
+      txt(el('text', { x: x + w / 2, y: y + 10.6, 'text-anchor': 'middle', style: 'fill:var(--p-' + p[0] + ')' }, pg), p[1]);
+      x += w + 5;
+    });
+  }
+  function zonesAt(xOf, y1, y2, ly) {
+    (F.zones || []).forEach(function (z) {
+      var bx = xOf(z.atLane); if (bx == null) { errors.push('zone atLane ' + z.atLane + ' out of range'); return; }
+      el('line', { x1: bx, y1: y1, x2: bx, y2: y2, 'class': 'boundary' }, svg);
+      if (z.left) txt(el('text', { x: bx - 10, y: ly, 'text-anchor': 'end', 'class': 'zone-h' }, svg), z.left);
+      if (z.right) txt(el('text', { x: bx + 10, y: ly, 'class': 'zone-h' }, svg), z.right);
+    });
+  }
+  var nodeEls = {}, infoEls = {};
+
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': UI.diagram });
+  svg.style.minWidth = W + 'px';
+  arrowDefs(svg);
+  F.lanes.forEach(function (L, i) {
+    txt(el('text', { x: L.x, y: 52, 'class': 'lane-h' }, svg), cut(L.name, Math.floor(L.w / 7.4)));
+    if (i > 0) el('line', { x1: L.x - GAP / 2, y1: 40, x2: L.x - GAP / 2, y2: H - 8, 'class': 'divider' }, svg);
+  });
+  zonesAt(function (i) { var L = F.lanes[i]; return L ? L.x - GAP / 2 : null; }, 8, H - 6, 24);
+  var gEdges = el('g', {}, svg);
+  E.forEach(function (e) {
+    var p = e.ap, q = e.bp, d, c1, c2;
+    if (e.sa === 'r' && e.sb === 'r') {
+      var cx = Math.max(p.x, q.x) + 36; c1 = { x: cx, y: p.y }; c2 = { x: cx, y: q.y };
+    } else {
+      var dx = Math.max(30, Math.abs(q.x - p.x) * 0.45) * (e.sa === 'r' ? 1 : -1); c1 = { x: p.x + dx, y: p.y }; c2 = { x: q.x - dx, y: q.y };
+    }
+    d = 'M' + p.x + ',' + p.y + ' C' + c1.x + ',' + c1.y + ' ' + c2.x + ',' + c2.y + ' ' + q.x + ',' + q.y;
+    e.mid = bez(p, c1, c2, q, 0.5);
+    e.path = el('path', { d: d, 'class': 'edge' + (e.async ? ' async' : ''), 'marker-end': 'url(#ah)' }, gEdges);
+  });
+  var gBadges = el('g', {}, svg), gLabels = el('g', {}, svg);
+  E.forEach(function (e) {
+    e.lab = txt(el('text', { x: e.mid.x, y: e.mid.y - (e.step != null ? 14 : 4), 'text-anchor': 'middle', 'class': 'elabel' + (e.rest ? ' rest' : '') }, gLabels), e.label);
+    if (e.step != null) {
+      e.badge = el('g', { 'class': 'stepb' }, gBadges);
+      el('circle', { cx: e.mid.x, cy: e.mid.y, r: 9 }, e.badge);
+      txt(el('text', { x: e.mid.x, y: e.mid.y + 3.5, 'text-anchor': 'middle' }, e.badge), String(e.step));
+    }
+  });
+  function shape(g, n, style) {
+    var x = n.x, y = n.y, w = n.w, h = n.h, t = n.type, o = { dy: 0, dx: 0, ix: 15 };
+    function P(d, cls) { return el('path', { d: d, 'class': cls || 'box', style: style }, g); }
+    if (t === 'db') {
+      P('M' + x + ',' + (y + 6) + ' A' + (w / 2) + ',6 0 0 1 ' + (x + w) + ',' + (y + 6) + ' V' + (y + h - 6) + ' A' + (w / 2) + ',6 0 0 1 ' + x + ',' + (y + h - 6) + ' Z');
+      P('M' + x + ',' + (y + 6) + ' A' + (w / 2) + ',6 0 0 0 ' + (x + w) + ',' + (y + 6), 'deco'); o.dy = 5;
+    } else if (t === 'queue') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: h / 2, 'class': 'box', style: style }, g); o.dx = 8; o.ix = 22;
+      P('M' + (x + w - 18) + ',' + (y + 2) + ' A7,' + (h / 2 - 2) + ' 0 0 0 ' + (x + w - 18) + ',' + (y + h - 2), 'deco');
+      o.ix = 36;
+    } else if (t === 'ext') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 16, 'class': 'box dashed', style: style }, g);
+    } else if (t === 'ui') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 6, 'class': 'box', style: style }, g);
+      P('M' + x + ',' + (y + 10) + ' H' + (x + w), 'deco');
+      [0, 1, 2].forEach(function (k) { el('circle', { cx: x + 9 + k * 7, cy: y + 5, r: 1.8, 'class': 'dot' }, g); });
+      o.dy = 4;
+    } else if (t === 'api') {
+      P('M' + (x + 10) + ',' + y + ' H' + (x + w - 10) + ' L' + (x + w) + ',' + (y + h / 2) + ' L' + (x + w - 10) + ',' + (y + h) + ' H' + (x + 10) + ' L' + x + ',' + (y + h / 2) + ' Z');
+      o.dx = 6; o.ix = 24;
+    } else if (t === 'cs') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 2, 'class': 'box', style: style }, g);
+      P('M' + (x + 5) + ',' + (y + 4) + ' V' + (y + h - 4), 'deco');
+      o.dx = 4;
+    } else if (t === 'proc') {
+      var c = 8;
+      P('M' + (x + c) + ',' + y + ' H' + (x + w - c) + ' L' + (x + w) + ',' + (y + c) + ' V' + (y + h - c) + ' L' + (x + w - c) + ',' + (y + h) + ' H' + (x + c) + ' L' + x + ',' + (y + h - c) + ' V' + (y + c) + ' Z');
+    } else if (t === 'file' || t === 'config' || t === 'script') {
+      P('M' + x + ',' + y + ' H' + (x + w - 12) + ' L' + (x + w) + ',' + (y + 12) + ' V' + (y + h) + ' H' + x + ' Z');
+      P('M' + (x + w - 12) + ',' + y + ' V' + (y + 12) + ' H' + (x + w), 'deco'); o.ix = 30;
+    } else {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 8, 'class': 'box', style: style }, g);
+    }
+    return o;
+  }
+  var gNodes = el('g', {}, svg);
+  N.forEach(function (n) {
+    var g = el('g', { 'class': 'node' + (n.legacy ? ' legacy' : '') + (n.change === 'removed' ? ' removed' : ''), 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': n.t + (n.s ? ', ' + n.s : '') }, gNodes);
+    txt(el('title', {}, g), (n.full || n.t) + (n.s ? '\n' + n.s : ''));
+    var o = shape(g, n, '--tint:color-mix(in srgb, ' + n.color + ' 11%, var(--surface));--tline:color-mix(in srgb, ' + n.color + ' 60%, var(--line))');
+    txt(el('text', { x: n.x + 12 + o.dx, y: n.y + 21 + o.dy, 'class': 't' }, g), cut(n.t, Math.floor((n.w - 40 - o.dx - (o.ix - 15)) / 7.25)));
+    var chipW = n.chip ? n.chip.length * 6 + 10 : 0;
+    if (n.s) txt(el('text', { x: n.x + 12 + o.dx, y: n.y + 37 + o.dy, 'class': 's' }, g), cut(n.s, Math.floor((n.w - 22 - chipW - o.dx * 2) / 5.9)));
+    if (n.chip) txt(el('text', { x: n.x + n.w - 12 - o.dx, y: n.y + 37 + o.dy, 'text-anchor': 'end', 'class': 'ty', style: 'fill:' + n.color }, g), n.chip);
+    drawPills(g, n.x + (n.type === 'ui' ? 36 : 12), n.y - 9, n);
+    drawInfo(g, n.x + n.w - o.ix, n.y + 15 + o.dy * 0.6, n);
+    nodeEls[n.id] = g;
+  });
+  svg.appendChild(gLabels);
+  document.getElementById('canvas').appendChild(svg);
+  // /@@LAYOUT
+
+  // ---- legend (only what this diagram uses)
+  var lg = [];
+  function sw(inner) { return '<svg width="30" height="14" viewBox="0 0 30 14">' + inner + '</svg>'; }
+  lg.push('<span>' + sw('<line x1="1" y1="7" x2="26" y2="7" stroke="var(--edge)" stroke-width="1.4"/><path d="M24,3 L29,7 L24,11 z" fill="var(--edge)"/>') + UI.lgSync + '</span>');
+  if (E.some(function (e) { return e.async; })) lg.push('<span>' + sw('<line x1="1" y1="7" x2="26" y2="7" stroke="var(--edge)" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M24,3 L29,7 L24,11 z" fill="var(--edge)"/>') + UI.lgAsync + '</span>');
+  if (E.some(function (e) { return e.step != null; })) lg.push('<span>' + sw('<circle cx="15" cy="7" r="6.5" fill="var(--surface)" stroke="var(--edge)"/><text x="15" y="10" text-anchor="middle" font-size="8.5" font-family="var(--mono)" fill="var(--muted)">1</text>') + UI.lgStep + '</span>');
+  lg.push('<span>' + sw('<circle cx="15" cy="7" r="6.5" fill="var(--surface)" stroke="var(--muted)"/><text x="15" y="10.5" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" font-family="var(--serif)" fill="var(--muted)">i</text>') + UI.lgInfo + '</span>');
+  if (N.some(function (n) { return n.legacy || n.change === 'removed'; })) lg.push('<span>' + sw('<rect x="2" y="2" width="26" height="10" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/>') + UI.lgLegacy + '</span>');
+  var usedTypes = [];
+  N.forEach(function (n) { if (usedTypes.indexOf(n.type) < 0) usedTypes.push(n.type); });
+  lg.push('<i class="br"></i>');
+  Object.keys(TYPES).forEach(function (k) {
+    if (usedTypes.indexOf(k) < 0) return;
+    var c = 'var(--t-' + k + ', var(--t-other))';
+    lg.push('<span><svg width="5" height="14" viewBox="0 0 5 14"><rect x="0.5" y="1" width="3.5" height="12" rx="1.5" fill="' + c + '"/></svg>' +
+      (TYPES[k].chip ? '<span class="ty" style="color:' + c + '">' + TYPES[k].chip + '</span>' : '') + TYPES[k].label + '</span>');
+  });
+  document.getElementById('legend').innerHTML = lg.join('');
+
+  // ---- lineage: everything upstream and downstream
+  function lineage(id) {
+    var on = {}, hl = [];
+    on[id] = true;
+    function walk(dir) {
+      var stack = [id], seen = {}; seen[id] = true;
+      while (stack.length) {
+        var cur = stack.pop();
+        E.forEach(function (e) {
+          var from = dir > 0 ? e.a.id : e.b.id, to = dir > 0 ? e.b.id : e.a.id;
+          if (from === cur) { if (hl.indexOf(e) < 0) hl.push(e); on[to] = true; if (!seen[to]) { seen[to] = true; stack.push(to); } }
+        });
+      }
+    }
+    walk(1); walk(-1);
+    (byId[id].rel || []).forEach(function (r) { on[r] = true; });
+    N.forEach(function (m) { if ((m.rel || []).indexOf(id) >= 0) on[m.id] = true; });
+    return { on: on, edges: hl };
+  }
+  function paint(on, hlEdges, doneEdges, cur) {
+    svg.classList.add('focus');
+    Object.keys(nodeEls).forEach(function (k) {
+      nodeEls[k].classList.toggle('hl', !!on[k]);
+      nodeEls[k].classList.toggle('cur', !!cur[k]);
+    });
+    E.forEach(function (e) {
+      var h = hlEdges.indexOf(e) >= 0, dn = !h && doneEdges.indexOf(e) >= 0;
+      e.path.classList.toggle('hl', h); e.lab.classList.toggle('hl', h);
+      e.path.classList.toggle('done', dn);
+      if (e.badge) { e.badge.classList.toggle('hl', h); e.badge.classList.toggle('done', dn); }
+      e.path.setAttribute('marker-end', h ? 'url(#ahh)' : 'url(#ah)');
+    });
+  }
+  function clearFocus() {
+    svg.classList.remove('focus');
+    Object.keys(nodeEls).forEach(function (k) { nodeEls[k].classList.remove('hl', 'cur'); });
+    E.forEach(function (e) {
+      e.path.classList.remove('hl', 'done'); e.lab.classList.remove('hl');
+      if (e.badge) e.badge.classList.remove('hl', 'done');
+      e.path.setAttribute('marker-end', 'url(#ah)');
+    });
+  }
+  function focusOn(id) { var L = lineage(id), cur = {}; cur[id] = true; paint(L.on, L.edges, [], cur); }
+
+  // ---- tooltip
+  var tip = document.getElementById('tip'), body = document.getElementById('tipbody');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function edgeLine(other, e) { return (e.step != null ? '<span class="mono">' + e.step + '.</span> ' : '') + esc(other.t) + (e.label ? ' <span class="hint">(' + esc(e.label) + ')</span>' : ''); }
+  function editorUrl(src) {
+    var m = String(src).match(/^(.*?)(?::(\d+))?$/), path = m[1].replace(/\\/g, '/');
+    var abs = /^[a-zA-Z]:\//.test(path) || path.charAt(0) === '/' ? path : String(F.repoRoot || '').replace(/\\/g, '/').replace(/\/$/, '') + '/' + path;
+    return 'vscode://file/' + abs.replace(/^\//, '') + (m[2] ? ':' + m[2] : '');
+  }
+  function fill(id) {
+    var n = byId[id], L = laneById[n.lane];
+    var ins = E.filter(function (e) { return e.b.id === id; }).map(function (e) { return edgeLine(e.a, e); });
+    var outs = E.filter(function (e) { return e.a.id === id; }).map(function (e) { return edgeLine(e.b, e); });
+    var rel = (n.rel || []).filter(function (r) { return byId[r]; }).map(function (r) { return esc(byId[r].t); });
+    var io = '';
+    if (ins.length || outs.length || rel.length) {
+      io = '<div class="io">' +
+        (ins.length ? '<div><b>' + UI.getsFrom + '</b><br>' + ins.join('<br>') + '</div>' : '') +
+        (outs.length ? '<div><b>' + UI.feeds + '</b><br>' + outs.join('<br>') + '</div>' : '') +
+        (rel.length ? '<div><b>' + UI.related + '</b><br>' + rel.join('<br>') + '</div>' : '') + '</div>';
+    }
+    var src = '';
+    if (n.src || (n.links && n.links.length)) {
+      var parts = [];
+      if (n.src) parts.push('<a href="' + esc(editorUrl(n.src)) + '">' + UI.openEditor + ' · <code>' + esc(n.src) + '</code></a>');
+      (n.links || []).forEach(function (l) { parts.push('<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'); });
+      src = '<div class="src">' + parts.join('<br>') + '</div>';
+    }
+    body.innerHTML = '<div class="k">' + esc(n.k || L.name) + '</div><h3>' + esc(n.full || n.t) + '</h3>' + (n.tip || '') + io + src + '<div class="pin">' + UI.close + '</div>';
+  }
+  function place(id) {
+    tip.hidden = false;
+    if (window.innerWidth <= 720 || (docked && window.innerWidth >= 1100)) { tip.style.left = ''; tip.style.top = ''; return; }
+    var r = nodeEls[id].getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12;
+    var left = r.right + gap;
+    if (left + tw > window.innerWidth - 8) left = r.left - tw - gap;
+    if (left < 8) left = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left));
+    var top = Math.max(8, Math.min(r.top, window.innerHeight - th - 8));
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+
+  // ---- step walker (only when edges carry step numbers)
+  var steps = [];
+  E.forEach(function (e) { if (e.step != null && steps.indexOf(e.step) < 0) steps.push(e.step); });
+  steps.sort(function (a, b) { return a - b; });
+  var wk = -1;
+  var walkEl = document.getElementById('walk'), wtext = document.getElementById('wtext');
+  var bPrev = document.getElementById('wprev'), bNext = document.getElementById('wnext'), bReset = document.getElementById('wreset');
+  document.getElementById('wk').textContent = UI.walk;
+  bPrev.textContent = UI.prev; bNext.textContent = UI.next; bReset.textContent = UI.reset;
+  function renderWalk() {
+    bPrev.disabled = wk <= 0; bNext.disabled = wk >= steps.length - 1; bReset.disabled = wk < 0;
+    if (wk < 0) { wtext.innerHTML = '<span class="wnote">' + UI.begin + '</span>'; return; }
+    var s = steps[wk], cur = E.filter(function (e) { return e.step === s; });
+    var done = E.filter(function (e) { return e.step != null && e.step < s; });
+    var on = {}, curN = {};
+    done.concat(cur).forEach(function (e) { on[e.a.id] = true; on[e.b.id] = true; });
+    cur.forEach(function (e) { curN[e.a.id] = true; curN[e.b.id] = true; });
+    paint(on, cur, done, curN);
+    wtext.innerHTML = '<b>' + UI.step + ' ' + s + ' ' + UI.of + ' ' + steps[steps.length - 1] + '</b> · ' +
+      cur.map(function (e) { return '<code>' + esc(e.a.t) + '</code> → <code>' + esc(e.b.t) + '</code>' + (e.label ? ' · ' + esc(e.label) : '') + (e.note ? '<span class="wnote">' + esc(e.note) + '</span>' : ''); }).join('<br>');
+    // keep the current step in view on narrow screens
+    var canvas = document.getElementById('canvas'), scale = svg.getBoundingClientRect().width / W;
+    if (canvas.scrollWidth > canvas.clientWidth) canvas.scrollTo({ left: Math.max(0, cur[0].mid.x * scale - canvas.clientWidth / 2), behavior: 'smooth' });
+  }
+  function stopWalk() { if (wk >= 0) { wk = -1; renderWalk(); } }
+  if (steps.length) {
+    walkEl.hidden = false; renderWalk();
+    bPrev.addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); selected = null; if (wk > 0) { wk--; renderWalk(); } });
+    bNext.addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); selected = null; if (wk < steps.length - 1) { wk++; renderWalk(); } });
+    bReset.addEventListener('click', function (ev) { ev.stopPropagation(); clearAll(); });
+  }
+
+  // ---- interaction: box = trace, i = explain
+  var selected = null, tipFor = null;
+  function closeTip() {
+    tipFor = null; tip.hidden = true;
+    body.innerHTML = '<p class="hint">' + UI.panelEmpty + '</p>';
+    Object.keys(infoEls).forEach(function (k) { infoEls[k].classList.remove('open'); });
+  }
+  function clearAll() { selected = null; closeTip(); clearFocus(); stopWalk(); }
+  function select(id) {
+    if (selected === id) { clearAll(); return; }
+    stopWalk(); selected = id; focusOn(id);
+    if (tipFor && tipFor !== id) closeTip();
+  }
+  function explain(id) {
+    if (tipFor === id) { closeTip(); return; }
+    closeTip();
+    if (wk < 0) { selected = id; focusOn(id); }
+    tipFor = id; infoEls[id].classList.add('open');
+    fill(id); place(id);
+  }
+  Object.keys(nodeEls).forEach(function (id) {
+    var g = nodeEls[id];
+    g.addEventListener('click', function (ev) { ev.stopPropagation(); select(id); });
+    g.addEventListener('keydown', function (ev) {
+      if (ev.target !== g) return;
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(id); }
+    });
+  });
+  Object.keys(infoEls).forEach(function (id) {
+    var b = infoEls[id];
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); explain(id); });
+    b.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); explain(id); }
+    });
+  });
+  document.getElementById('tipx').addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); });
+  tip.addEventListener('click', function (ev) { ev.stopPropagation(); });
+  walkEl.addEventListener('click', function (ev) { ev.stopPropagation(); });
+  document.addEventListener('click', function () { clearAll(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { if (tipFor) closeTip(); else clearAll(); return; }
+    if (!steps.length || tipFor || /input|textarea|select/i.test(ev.target.tagName)) return;
+    if (ev.key === 'ArrowRight' && wk < steps.length - 1) { selected = null; wk++; renderWalk(); }
+    if (ev.key === 'ArrowLeft' && wk > 0) { selected = null; wk--; renderWalk(); }
+  });
+  window.addEventListener('scroll', function () { if (tipFor) place(tipFor); }, { passive: true });
+  window.addEventListener('resize', function () { if (tipFor) place(tipFor); });
+  document.getElementById('canvas').addEventListener('scroll', function () { if (tipFor) place(tipFor); }, { passive: true });
+
+  closeTip();
+
+  // @@EXTRA
+  (function () {
+    if (!steps.length) return;
+    var fig = document.querySelector('figure'), grid = document.createElement('div'), story = document.createElement('ol');
+    grid.className = 'study'; story.className = 'story';
+    fig.parentNode.insertBefore(grid, fig); grid.appendChild(story); grid.appendChild(fig);
+    svg.style.minWidth = '0';
+    function chip(n) {
+      return '<span class="nd" style="--c:' + n.color + '"><span class="nm">' + esc(n.t) + '</span><span class="nt" style="color:' + n.color + '">' + esc(n.chip || '') + '</span>' +
+        '<button type="button" class="si" data-id="' + n.id + '" aria-label="' + esc(UI.explain + ' ' + n.t) + '">i</button></span>';
+    }
+    steps.forEach(function (s, idx) {
+      var es = E.filter(function (e) { return e.step === s; });
+      var li = document.createElement('li'); li.tabIndex = 0;
+      li.innerHTML = '<span class="sn">' + s + '</span><div class="sb">' + es.map(function (e) {
+        return '<div class="mv">' + chip(e.a) + '<span class="ar">' + (e.async ? '⇢' : '→') + '</span>' + chip(e.b) + '</div>' +
+          (e.label ? '<div class="what">' + esc(e.label) + '</div>' : '') + (e.note ? '<p>' + esc(e.note) + '</p>' : '');
+      }).join('') + '</div>';
+      li.addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); selected = null; wk = idx; renderWalk(); });
+      li.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); li.click(); } });
+      story.appendChild(li);
+    });
+    [].forEach.call(story.querySelectorAll('.si'), function (b) {
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); explain(b.getAttribute('data-id')); });
+    });
+    var base = renderWalk;
+    renderWalk = function () {
+      base();
+      [].forEach.call(story.children, function (li, i) { li.classList.toggle('on', i === wk); li.classList.toggle('done', wk >= 0 && i < wk); });
+      var a = story.children[wk]; if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+  })();
+
+  // ---- map: fills the screen, drag to move, zoom, expand to full screen
+  (function () {
+    var canvas = document.getElementById('canvas'), fig = canvas.parentNode, root = document.documentElement;
+    var bar = document.createElement('div'); bar.className = 'mapbar';
+    bar.innerHTML = '<button type="button" data-z="out" aria-label="' + esc(UI.zoomOut) + '">−</button><span class="zl"></span>' +
+      '<button type="button" data-z="in" aria-label="' + esc(UI.zoomIn) + '">+</button>' +
+      '<button type="button" data-z="fit">' + esc(UI.fit) + '</button><button type="button" data-z="one">100%</button>' +
+      '<span class="mh">' + esc(UI.panHint) + '</span><button type="button" data-z="exp" class="exp">' + esc(UI.expand) + '</button>';
+    fig.insertBefore(bar, canvas);
+    svg.style.minWidth = '0';
+    var scale = 1;
+    function apply(s, cx, cy) {
+      s = Math.max(0.25, Math.min(3, s));
+      if (cx == null) { cx = canvas.clientWidth / 2; cy = canvas.clientHeight / 2; }
+      var ux = (canvas.scrollLeft + cx) / scale, uy = (canvas.scrollTop + cy) / scale;
+      scale = s;
+      svg.style.width = Math.round(W * s) + 'px'; svg.style.height = Math.round(H * s) + 'px';
+      canvas.scrollLeft = ux * s - cx; canvas.scrollTop = uy * s - cy;
+      bar.querySelector('.zl').textContent = Math.round(s * 100) + '%';
+      if (tipFor) place(tipFor);
+    }
+    function fit() { apply(Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25)); canvas.scrollLeft = 0; canvas.scrollTop = 0; }
+    function setFull(on) {
+      root.classList.toggle('mapfull', on);
+      bar.querySelector('.exp').textContent = on ? UI.collapse : UI.expand;
+      fit();
+    }
+    bar.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var b = ev.target.closest('button'); if (!b) return;
+      var z = b.getAttribute('data-z');
+      if (z === 'in') apply(scale * 1.25); else if (z === 'out') apply(scale / 1.25);
+      else if (z === 'fit') fit(); else if (z === 'one') apply(1);
+      else if (z === 'exp') setFull(!root.classList.contains('mapfull'));
+    });
+    canvas.addEventListener('wheel', function (ev) {
+      if (!ev.ctrlKey && !ev.metaKey) return;
+      ev.preventDefault();
+      var r = canvas.getBoundingClientRect();
+      apply(scale * (ev.deltaY < 0 ? 1.12 : 1 / 1.12), ev.clientX - r.left, ev.clientY - r.top);
+    }, { passive: false });
+    // drag to move (mouse); touch keeps its native scrolling
+    var drag = null, moved = false;
+    canvas.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
+      drag = { x: ev.clientX, y: ev.clientY, l: canvas.scrollLeft, t: canvas.scrollTop }; moved = false;
+    });
+    window.addEventListener('pointermove', function (ev) {
+      if (!drag) return;
+      var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (!moved && Math.abs(dx) + Math.abs(dy) > 5) { moved = true; canvas.classList.add('panning'); }
+      if (moved) { canvas.scrollLeft = drag.l - dx; canvas.scrollTop = drag.t - dy; }
+    });
+    window.addEventListener('pointerup', function () {
+      drag = null; canvas.classList.remove('panning');
+      setTimeout(function () { moved = false; }, 0);
+    });
+    canvas.addEventListener('click', function (ev) { if (moved) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+    document.addEventListener('keydown', function (ev) {
+      if (/input|textarea|select/i.test(ev.target.tagName)) return;
+      if (ev.key === 'Escape' && !tipFor && root.classList.contains('mapfull')) { setFull(false); ev.stopPropagation(); }
+      if (ev.key === '+' || ev.key === '=') apply(scale * 1.25);
+      if (ev.key === '-') apply(scale / 1.25);
+    }, true);
+    // keep the step you are on in the middle of the map
+    var rw = renderWalk;
+    renderWalk = function () {
+      rw();
+      if (wk < 0) return;
+      var cur = E.filter(function (e) { return e.step === steps[wk]; });
+      if (!cur.length) return;
+      var x = 0, y = 0;
+      cur.forEach(function (e) { x += (e.a.x + e.a.w / 2 + e.b.x + e.b.w / 2) / 2; y += (e.a.y + e.a.h / 2 + e.b.y + e.b.h / 2) / 2; });
+      x /= cur.length; y /= cur.length;
+      canvas.scrollTo({ left: x * scale - canvas.clientWidth / 2, top: y * scale - canvas.clientHeight / 2, behavior: 'smooth' });
+    };
+    // open readable: fit, but never below 80%; Fit shows the whole map
+    apply(Math.max(0.8, Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25))); canvas.scrollLeft = 0; canvas.scrollTop = 0;
+    window.addEventListener('resize', function () { if (root.classList.contains('mapfull')) fit(); });
+  })();
+  // /@@EXTRA
+
+  // ---- explanation placement: beside the box, or docked side panel (remembered per browser)
+  var docked = false, db = document.getElementById('dock');
+  try { docked = localStorage.getItem('dataflow-dock') === '1'; } catch (x) { /* storage blocked */ }
+  function setDock(on) {
+    docked = on; document.documentElement.classList.toggle('dock', on);
+    db.textContent = on ? UI.explainPanel : UI.explainBeside;
+    try { localStorage.setItem('dataflow-dock', on ? '1' : '0'); } catch (x) { /* storage blocked */ }
+    if (tipFor) place(tipFor);
+  }
+  setDock(docked);
+  db.addEventListener('click', function (ev) { ev.stopPropagation(); setDock(!docked); });
+
+  // ---- theme toggle: auto → light → dark (remembered per browser)
+  var themes = ['auto', 'light', 'dark'], tb = document.getElementById('theme'), cur = 'auto';
+  try { cur = localStorage.getItem('dataflow-theme') || 'auto'; } catch (x) { /* storage blocked */ }
+  function setTheme(t) {
+    cur = t; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    tb.textContent = (UI.theme || 'Theme') + ': ' + t;
+    try { localStorage.setItem('dataflow-theme', t); } catch (x) { /* storage blocked */ }
+  }
+  setTheme(themes.indexOf(cur) >= 0 ? cur : 'auto');
+  tb.addEventListener('click', function (ev) { ev.stopPropagation(); setTheme(themes[(themes.indexOf(cur) + 1) % 3]); });
+
+  if (errors.length) document.getElementById('errors').innerHTML = '<div class="err"><b>FLOW errors</b><br>' + errors.map(esc).join('<br>') + '</div>';
+})();
+</script>
+</body>
+</html>

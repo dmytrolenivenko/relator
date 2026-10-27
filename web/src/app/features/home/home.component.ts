@@ -13,6 +13,7 @@ import { SummaryService } from '../../core/summary.service';
 import { ptDate } from '../votes/vote-receipts';
 import { DistrictDeputiesComponent } from './district-deputies.component';
 import { HemicycleComponent } from './hemicycle.component';
+import { HomeLayersComponent } from './home-layers.component';
 import { HomeThemesComponent } from './home-themes.component';
 import { LatestVotesComponent } from './latest-votes.component';
 
@@ -26,7 +27,7 @@ interface NumberTile { label: string; fact: Fact<number>; verifyUrl?: string; }
 @Component({
   selector: 'vp-home',
   standalone: true,
-  imports: [RouterLink, CopyLinkComponent, SourceChipComponent, CheckedTagComponent, HemicycleComponent, LatestVotesComponent, DistrictDeputiesComponent, HomeThemesComponent],
+  imports: [RouterLink, CopyLinkComponent, SourceChipComponent, CheckedTagComponent, HemicycleComponent, LatestVotesComponent, DistrictDeputiesComponent, HomeThemesComponent, HomeLayersComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -62,6 +63,10 @@ export class HomeComponent {
       { label: 'Partidos na lista do Parlamento', fact: n.parties, verifyUrl: GROUPS_URL }
     ];
   });
+
+  /** Phones: one "Fontes" for the whole block instead of one per number (the same four receipts). */
+  readonly numbersItems = computed<ReceiptItem[]>(() =>
+    this.numbers().map(t => ({ label: t.label, value: String(t.fact.value), src: t.fact.src, verifyUrl: t.verifyUrl })));
 
   readonly date = ptDate;
   readonly groupsUrl = GROUPS_URL;

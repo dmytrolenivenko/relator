@@ -208,7 +208,7 @@ Abstenção:CH, PS</pre>
     pre { margin: 0; font: 500 12.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
     table { border-collapse: collapse; width: 100%; font-size: 14px; }
     td { padding: 4px 0; border-bottom: 1px solid var(--line); }
-    td + td { text-align: right; font-variant-numeric: tabular-nums; }
+    td + td { text-align: right; }
     .pos { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 4px; color: var(--surface); }
     .pos.f { background: var(--pos-f); }
     .pos.c { background: var(--pos-c); }

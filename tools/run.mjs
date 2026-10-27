@@ -32,6 +32,7 @@ import { spawnSync } from 'node:child_process';
 import { ROOT, LIVE_DIR, RAW_DIR, localCopy, citedSources as cited, assertReceipts } from './lib/official.mjs';
 import { flagLine } from './lib/flags.mjs';
 
+const RUN_START = Date.now();
 const STAGING = path.join(ROOT, '.data-next');
 const PREVIOUS = path.join(ROOT, '.data-prev');
 const CACHE = path.join(ROOT, '.data-cache');
@@ -48,10 +49,22 @@ const STEPS = [
   { script: 'parties.mjs', args: [] },
   { script: 'votes.mjs', args: BIG },
   { script: 'budget.mjs', args: BIG, optional: ['budget.json'] },
+  // Budget amendments by party (D1.1): reads parties.json. Parliament's file, but a step of its own: a state it does not know
+  // stops it, and the published copy is kept rather than the whole run.
+  { script: 'amendments.mjs', args: [], optional: ['orcamento-alteracoes.json'] },
   { script: 'contracts.mjs', args: BIG, optional: ['contratos'] },
+  // The pages and figures built from the same zips (same VP_CACHE_DIR, same bytes). Writes web/public/derived (outside this folder swap);
+  // only the receipts of its zips come here, so their raw copies are kept and archived.
+  { script: 'derived.mjs', args: BIG, optional: ['derived-sources.json'] },
+  // Open tenders (D8, Oportunidades): daily, since deadlines are days away. IMPIC's notice files, not Parliament's: optional.
+  { script: 'concursos.mjs', args: BIG, optional: ['concursos.json'] },
   { script: 'summary.mjs', args: [] },
   { script: 'glossary.mjs', args: [] },
-  { script: 'deputies-activity.mjs', args: BIG }
+  { script: 'deputies-activity.mjs', args: BIG },
+  // Influência (hearings, audiences, opinions, consultations; the EU register). New screens that nothing else reads:
+  // a file they cannot read keeps their published copy rather than stopping the whole run.
+  { script: 'influence.mjs', args: BIG, optional: ['influencia.json'] },
+  { script: 'eu-register.mjs', args: BIG, optional: ['registo-ue.json'] }
 ];
 // An optional step that exits with this code has nothing new to build (contracts.mjs between monthly refreshes):
 // its published outputs are kept, without a warning.
@@ -96,6 +109,16 @@ for (const step of STEPS) {
   process.exit(1);
 }
 fs.rmSync(CACHE, { recursive: true, force: true });
+// derived.mjs builds without a stage that failed (the EU funds) rather than failing whole, and lists it in its index.json: only an
+// index written by this run counts (a derived/ restored from the cache was built by a run that passed).
+{
+  const dir = process.env.VP_DERIVED_DIR ? path.resolve(process.env.VP_DERIVED_DIR) : path.join(ROOT, 'web', 'public', 'derived');
+  const idx = path.join(dir, 'index.json');
+  const built = fs.existsSync(idx) ? JSON.parse(fs.readFileSync(idx, 'utf8')) : null;
+  if (built && Date.parse(built.builtAt) >= RUN_START && built.partial?.length) {
+    for (const p of built.partial) { failedOptional.push(`derived.mjs: ${p}`); console.log(`::warning::derived.mjs built without a stage: ${p}`); }
+  }
+}
 // Empty when every optional step ran: the job turns red after deploying when it is not.
 fs.writeFileSync(path.join(ROOT, SKIPPED_REPORT), failedOptional.map(s => `- ${s}`).join('\n') + (failedOptional.length ? '\n' : ''));
 

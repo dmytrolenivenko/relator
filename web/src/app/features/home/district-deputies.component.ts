@@ -76,7 +76,7 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
       display: inline-flex; align-items: baseline; gap: 6px; min-height: 34px; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px;
       background: var(--surface); color: var(--ink); font: 600 13px var(--sans); cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s;
     }
-    .d-chips button small { font-size: 12px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .d-chips button small { font-size: 12px; font-weight: 500; color: var(--muted); }
     .d-chips button:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
     .d-chips button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
     .d-chips button[aria-pressed="true"] small { color: inherit; opacity: .85; }

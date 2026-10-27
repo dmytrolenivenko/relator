@@ -1,0 +1,255 @@
+{
+  "contents": [
+    {
+      "bytes": 682000,
+      "id": "cpv",
+      "publishedAt": "2024-03-15T12:48:18.419000+00:00"
+    },
+    {
+      "bytes": 34752748,
+      "id": "base-2022",
+      "publishedAt": "2026-10-25T10:05:15.552000+00:00"
+    },
+    {
+      "bytes": 38957437,
+      "id": "base-2023",
+      "publishedAt": "2026-10-25T10:05:09.673000+00:00"
+    },
+    {
+      "bytes": 44611566,
+      "id": "base-2024",
+      "publishedAt": "2026-10-25T10:05:03.076000+00:00"
+    },
+    {
+      "bytes": 55383072,
+      "id": "base-2025",
+      "publishedAt": "2026-10-25T10:04:55.497000+00:00"
+    },
+    {
+      "bytes": 46720122,
+      "id": "base-2026",
+      "publishedAt": "2026-10-25T10:04:46.101000+00:00"
+    },
+    {
+      "bytes": 5332038,
+      "id": "base-mod-2024",
+      "publishedAt": "2026-10-25T10:06:41.058000+00:00"
+    },
+    {
+      "bytes": 5025542,
+      "id": "base-mod-2025",
+      "publishedAt": "2026-10-25T10:06:40.238000+00:00"
+    },
+    {
+      "bytes": 1471866,
+      "id": "base-mod-2026",
+      "publishedAt": "2026-10-25T10:06:38.979000+00:00"
+    },
+    {
+      "bytes": 667406,
+      "id": "cne-index"
+    },
+    {
+      "bytes": 61760,
+      "id": "cne-2025"
+    },
+    {
+      "bytes": 43595261,
+      "id": "prr-entidades",
+      "publishedAt": "2026-10-23T16:12:26.025000+00:00"
+    },
+    {
+      "bytes": 40216026,
+      "id": "prr-projetos",
+      "publishedAt": "2026-10-23T16:11:25.600000+00:00"
+    },
+    {
+      "bytes": 19396726,
+      "id": "pt2030-operacoes",
+      "publishedAt": "2026-10-15T13:42:41.794000+00:00"
+    }
+  ],
+  "generatedAt": "2026-10-25",
+  "sources": [
+    {
+      "bytes": 682000,
+      "copy": "data/raw/52b95afd3a03-cpv-2024.json",
+      "fetchedAt": "2026-10-27T10:47:24.431Z",
+      "fileName": "cpv-2024.json",
+      "id": "cpv:52b95afd3a03",
+      "licence": "Licença other-open indicada em dados.gov.pt",
+      "name": "dados.gov.pt · Lista de Códigos e Descrições de CPV (Vocabulário Comum para os Contratos Públicos)",
+      "page": "https://dados.gov.pt/datasets/lista-de-codigos-e-descricoes-de-cpv-vocabulario-comum-para-os-contratos-publicos",
+      "publishedAt": "2024-03-15T12:48:18.419000+00:00",
+      "sha256": "52b95afd3a031875af6812ab3319ae0885fdb9482af766fbe05c3349bdf5bc55",
+      "url": "https://dados.gov.pt/s/resources/lista-de-codigos-e-descricoes-de-cpv-vocabulario-comum-para-os-contratos-publicos/20240315-124739/cpv-2024.json"
+    },
+    {
+      "bytes": 34752748,
+      "copy": "data/raw/736c5685299b-contratos2022.zip",
+      "fetchedAt": "2026-10-27T10:50:02.122Z",
+      "fileName": "contratos2022.zip",
+      "id": "base-2022:736c5685299b",
+      "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
+      "name": "IMPIC · Portal BASE · contratos registados em 2022",
+      "page": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026",
+      "publishedAt": "2026-10-25T10:05:15.552000+00:00",
+      "sha256": "736c5685299b4ef00a3448251eed8e23fb95e91a1a9eef360959ecf1c765ca6b",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/20261025-100515-b1f1169f/contratos2022.zip"
+    },
+    {
+      "bytes": 38957437,
+      "copy": "data/raw/2d6fbab07902-contratos2023.zip",
+      "fetchedAt": "2026-10-27T10:50:29.164Z",
+      "fileName": "contratos2023.zip",
+      "id": "base-2023:2d6fbab07902",
+      "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
+      "name": "IMPIC · Portal BASE · contratos registados em 2023",
+      "page": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026",
+      "publishedAt": "2026-10-25T10:05:09.673000+00:00",
+      "sha256": "2d6fbab0790213d7ed4f4e945bf1156758594e50b8e65cb32c29cd03bb0b9261",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/20261025-100509-726fff5e/contratos2023.zip"
+    },
+    {
+      "bytes": 44611566,
+      "copy": "data/raw/e3f062c4399b-contratos2024.zip",
+      "fetchedAt": "2026-10-27T10:51:00.440Z",
+      "fileName": "contratos2024.zip",
+      "id": "base-2024:e3f062c4399b",
+      "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
+      "name": "IMPIC · Portal BASE · contratos registados em 2024",
+      "page": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026",
+      "publishedAt": "2026-10-25T10:05:03.076000+00:00",
+      "sha256": "e3f062c4399b693646ba15eed5c63fc2949fd42bf91a02ae62af8b04b032eb81",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/20261025-100503-559f1631/contratos2024.zip"
+    },
+    {
+      "bytes": 55383072,
+      "copy": "data/raw/6c46253114cc-contratos2025.zip",
+      "fetchedAt": "2026-10-27T10:48:29.022Z",
+      "fileName": "contratos2025.zip",
+      "id": "base-2025:6c46253114cc",
+      "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
+      "name": "IMPIC · Portal BASE · contratos registados em 2025",
+      "page": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026",
+      "publishedAt": "2026-10-25T10:04:55.497000+00:00",
+      "sha256": "6c46253114cca8ba1004078e1b69961b272152f81e54d2b73ff72c0a367c4a03",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/20261025-100455-fc38981a/contratos2025.zip"
+    },
+    {
+      "bytes": 46720122,
+      "copy": "data/raw/2ac78c54690f-contratos2026.zip",
+      "fetchedAt": "2026-10-27T10:47:52.903Z",
+      "fileName": "contratos2026.zip",
+      "id": "base-2026:2ac78c54690f",
+      "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
+      "name": "IMPIC · Portal BASE · contratos registados em 2026",
+      "page": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026",
+      "publishedAt": "2026-10-25T10:04:46.101000+00:00",
+      "sha256": "2ac78c54690f2e6456c071e07ba984cfacecf058f5b58a3786944d55fa938fb2",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/20261025-100446-3ec38ae4/contratos2026.zip"
+    },
+    {
+      "bytes": 5332038,
+      "copy": "data/raw/2f81a7be8a5b-modcontrats2024.json",
+      "fetchedAt": "2026-10-27T10:51:53.084Z",
+      "fileName": "modcontrats2024.json",
+      "id": "base-mod-2024:2f81a7be8a5b",
+      "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
+      "name": "IMPIC · Portal BASE · modificações contratuais dos contratos de 2024",
+      "page": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026",
+      "publishedAt": "2026-10-25T10:06:41.058000+00:00",
+      "sha256": "2f81a7be8a5bf3ea6676b198c307b94ed931ffd0290864e145ca9125ee93d658",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026/20261025-100641-380b9138/modcontrats2024.json"
+    },
+    {
+      "bytes": 5025542,
+      "copy": "data/raw/58bd79e1be38-modcontrats2025.json",
+      "fetchedAt": "2026-10-27T10:51:56.867Z",
+      "fileName": "modcontrats2025.json",
+      "id": "base-mod-2025:58bd79e1be38",
+      "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
+      "name": "IMPIC · Portal BASE · modificações contratuais dos contratos de 2025",
+      "page": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026",
+      "publishedAt": "2026-10-25T10:06:40.238000+00:00",
+      "sha256": "58bd79e1be38f005bf8c83806e55a7baaf4e4b3274dc7b87baadb3ada4825dba",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026/20261025-100640-500acd2d/modcontrats2025.json"
+    },
+    {
+      "bytes": 1471866,
+      "copy": "data/raw/ea475adb9f80-modcontrats2026.json",
+      "fetchedAt": "2026-10-27T10:51:57.740Z",
+      "fileName": "modcontrats2026.json",
+      "id": "base-mod-2026:ea475adb9f80",
+      "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
+      "name": "IMPIC · Portal BASE · modificações contratuais dos contratos de 2026",
+      "page": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026",
+      "publishedAt": "2026-10-25T10:06:38.979000+00:00",
+      "sha256": "ea475adb9f807371e8c1d9f3fb9b285b953f026949d3d775c8d1e5a3635317c2",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-modificacoes-contratuais-de-2012-a-2026/20261025-100638-5cae3b8a/modcontrats2026.json"
+    },
+    {
+      "bytes": 667406,
+      "copy": "data/raw/c76a2f3696e8-cne-eleicoes-referendos.html",
+      "fetchedAt": "2026-10-27T10:53:15.174Z",
+      "fileName": "cne-eleicoes-referendos.html",
+      "id": "cne-index:c76a2f3696e8",
+      "licence": "Licença não indicada pela CNE: só as datas, com a ligação à fonte",
+      "name": "CNE · Eleições e referendos (índice de atos eleitorais)",
+      "page": "https://www.cne.pt/content/eleicoes-referendos",
+      "sha256": "c76a2f3696e80962199caec4d02cf5e5d1f2576c72bff7a9000faa9990a1fef6",
+      "url": "https://www.cne.pt/content/eleicoes-referendos"
+    },
+    {
+      "bytes": 61760,
+      "copy": "data/raw/09d7b66a4332-cne-autarquicas-2025.html",
+      "fetchedAt": "2026-10-27T10:53:15.672Z",
+      "fileName": "cne-autarquicas-2025.html",
+      "id": "cne-2025:09d7b66a4332",
+      "licence": "Licença não indicada pela CNE: só as datas, com a ligação à fonte",
+      "name": "CNE · Eleições Autárquicas 2025",
+      "page": "https://www.cne.pt/content/eleicoes-autarquicas-2025",
+      "sha256": "09d7b66a4332961971165d0ce10c7794f053691a98e19d8e239fe9f315dc1cd7",
+      "url": "https://www.cne.pt/content/eleicoes-autarquicas-2025"
+    },
+    {
+      "bytes": 43595261,
+      "copy": "data/raw/6144af05b8d1-listagem-de-entidades-prr-20261023.xlsx",
+      "fetchedAt": "2026-10-27T10:48:53.287Z",
+      "fileName": "listagem-de-entidades-prr-20261023.xlsx",
+      "id": "prr-entidades:6144af05b8d1",
+      "licence": "Licença não indicada em dados.gov.pt (Estrutura de Missão Recuperar Portugal)",
+      "name": "Estrutura de Missão Recuperar Portugal · Dataset Estrutura de Missão PRR - Entidades",
+      "page": "https://dados.gov.pt/datasets/dataset-estrutura-de-missao-prr-entidades-1",
+      "publishedAt": "2026-10-23T16:12:26.025000+00:00",
+      "sha256": "6144af05b8d17157da40e86649b0f0fc55ce7069d0a5d7f257717eee6ff5b34a",
+      "url": "https://dados.gov.pt/s/resources/dataset-estrutura-de-missao-prr-entidades-1/20261023-161225-b120abf5/listagem-de-entidades-prr-20261023.xlsx"
+    },
+    {
+      "bytes": 40216026,
+      "copy": "data/raw/bb0c164f179f-listagem-de-projetos-prr-20261023.xlsx",
+      "fetchedAt": "2026-10-27T10:49:22.931Z",
+      "fileName": "listagem-de-projetos-prr-20261023.xlsx",
+      "id": "prr-projetos:bb0c164f179f",
+      "licence": "Licença não indicada em dados.gov.pt (Estrutura de Missão Recuperar Portugal)",
+      "name": "Estrutura de Missão Recuperar Portugal · Dataset Estrutura de Missão PRR - Projetos",
+      "page": "https://dados.gov.pt/datasets/dataset-estrutura-de-missao-prr-projetos-2",
+      "publishedAt": "2026-10-23T16:11:25.600000+00:00",
+      "sha256": "bb0c164f179fe74f626f9829578db88b20bae2d94142dcd94dae043561461d08",
+      "url": "https://dados.gov.pt/s/resources/dataset-estrutura-de-missao-prr-projetos-2/20261023-161125-ab67a007/listagem-de-projetos-prr-20261023.xlsx"
+    },
+    {
+      "bytes": 19396726,
+      "copy": "data/raw/df4efecb2b2d-03-datasets-operacoes-pt2030-30092026.xlsx",
+      "fetchedAt": "2026-10-27T10:49:42.227Z",
+      "fileName": "03-datasets-operacoes-pt2030-30092026.xlsx",
+      "id": "pt2030-operacoes:df4efecb2b2d",
+      "licence": "Licença não indicada em dados.gov.pt (Agência para o Desenvolvimento e Coesão)",
+      "name": "Agência para o Desenvolvimento e Coesão · Datasets PT2030 -03_Lista de Operações PT2030",
+      "page": "https://dados.gov.pt/datasets/datasets-pt2030-03-lista-de-operacoes-pt2030",
+      "publishedAt": "2026-10-15T13:42:41.794000+00:00",
+      "sha256": "df4efecb2b2d15a120735b0be92f45faf88cf348268c7daaf9110a64d3a72171",
+      "url": "https://dados.gov.pt/s/resources/datasets-pt2030-03-lista-de-operacoes-pt2030/20261015-134241-79591693/03-datasets-operacoes-pt2030-30092026.xlsx"
+    }
+  ]
+}

@@ -10,8 +10,9 @@
  *     pública, Administração Central), one file per year and kind, found through the dados.gov.pt API;
  *       approved  "Orçamento do Estado – Despesa por classificação funcional"   (Orçamento Aprovado)
  *       spent     "Conta Geral do Estado – Despesa por classificação funcional"  (Valor CGE)
- *       so far    "Execução orçamental – Despesa por classificação funcional"   (Mês Atual), only for a
- *                 year whose Conta Geral is not out yet: the latest month published;
+ *       by month  "Execução orçamental – Despesa por classificação funcional"   (Mês Atual, accumulated from January),
+ *                 every month published for the two budgets the screen shows (D6); for a year whose Conta Geral is
+ *                 not out yet, the latest of them is also "spent so far";
  *   - votes: the official vote line of each budget law, read with the same rule as votes.mjs
  *     (lib/vote-line.mjs). The current legislature's from the Iniciativas file; earlier ones from
  *     copies of the official initiative pages kept in tools/frozen/parlamento/ (a final vote never
@@ -115,20 +116,37 @@ for (const kind of ['plan', 'spent']) {
 }
 if (!tables.plan.size) throw new Error('dados.gov.pt: no approved budget found');
 
-// Spent so far: only for the newest approved year without its Conta Geral, the latest month published.
+// Month by month (D6): every monthly file of the two budgets the screen shows, each the spending accumulated from January to the
+// end of its month. A month the Entidade Orçamental did not publish is simply absent (never filled in). Spent so far: for the newest
+// approved year without its Conta Geral, the latest of those months.
 const lastPlan = Math.max(...tables.plan.keys());
-let soFar = null;
-if (!tables.spent.has(lastPlan)) {
+const MONTH_YEARS = [lastPlan - 1, lastPlan].filter(y => tables.plan.has(y));
+const execByYear = new Map(MONTH_YEARS.map(y => [y, []]));
+{
   const d = await dataset(KINDS.exec.slug);
   const monthOf = r => r.url.match(/execucao-funcional-(\d{4})(\d{2})\.xls$/i);
-  const latest = d.resources.map(r => ({ r, m: monthOf(r) })).filter(x => x.m && Number(x.m[1]) === lastPlan)
-    .sort((a, b) => Number(b.m[2]) - Number(a.m[2]))[0];
-  if (latest) {
-    const t = await keepTable(d, latest.r, `eo-exec-${lastPlan}`, 'exec');
-    if (t.year !== lastPlan || t.month !== Number(latest.m[2])) throw new Error(`${latest.r.title}: the file says ${t.year}-${t.month}`);
-    soFar = t;
+  const files = d.resources.map(r => ({ r, m: monthOf(r) })).filter(x => x.m && execByYear.has(Number(x.m[1])))
+    .sort((a, b) => a.m[1] - b.m[1] || a.m[2] - b.m[2]);
+  for (const { r, m } of files) {
+    const year = Number(m[1]), month = Number(m[2]), list = execByYear.get(year);
+    if (month < 1 || month > 12) throw new Error(`${r.title}: month ${m[2]} in the file name`);
+    if (list.some(x => x.month === month)) throw new Error(`dados.gov.pt: two execution files for ${year}-${m[2]}`);
+    const t = await keepTable(d, r, `eo-exec-${year}-${m[2]}`, 'exec');
+    if (t.year !== year || t.month !== month) throw new Error(`${r.title}: the file says ${t.year}-${t.month}`);
+    list.push(t);
   }
 }
+// Stop checks: the months are spending accumulated over the year, so each one is at least the one before (a correction may take a
+// little back), and in millions of euros: a whole year's spending stays within reach of the approved total.
+for (const [year, list] of execByYear) {
+  const plan = tables.plan.get(year).total;
+  for (const [i, t] of list.entries()) {
+    if (!(t.total > 0) || t.total > plan * 1.5) throw new Error(`execução ${year}-${t.month}: total ${t.total} is not in millions of euros against ${plan} approved`);
+    if (i > 0 && t.total < list[i - 1].total * 0.98) throw new Error(`execução ${year}: ${t.total} at the end of month ${t.month}, less than ${list[i - 1].total} a month before (accumulated spending fell)`);
+  }
+}
+const lastMonth = execByYear.get(lastPlan)?.at(-1) ?? null;
+const soFar = !tables.spent.has(lastPlan) ? lastMonth : null;
 
 /* ------------------------------------------------------------------ *
  * 2. Votes: the final overall vote of each budget law
@@ -278,13 +296,16 @@ for (const [year, v] of votes) {
  * 3. One row per year (areas after section 4)
  * ------------------------------------------------------------------ */
 const money = (t, field) => ({ byArea: t.byArea, total: t.total, src: { source: t.source, field, rule: TOTAL_RULE } });
+const EXEC_FIELD = 'Código, Descrição, Mês Atual (despesa acumulada até ao fim do mês)';
 const years = [...tables.plan.keys()].sort((a, b) => a - b).map(year => {
   const plan = tables.plan.get(year), spent = tables.spent.get(year);
   return {
     year,
     plan: money(plan, 'Código, Descrição, Orçamento Aprovado'),
     spent: spent ? { ...money(spent, 'Código, Descrição, Valor CGE'), untilMonth: null }
-      : soFar?.year === year ? { ...money(soFar, 'Código, Descrição, Mês Atual (despesa acumulada até ao fim do mês)'), untilMonth: soFar.month } : null,
+      : soFar?.year === year ? { ...money(soFar, EXEC_FIELD), untilMonth: soFar.month } : null,
+    // D6: one entry per monthly file published (accumulated from January), only for the two budgets the screen shows.
+    months: (execByYear.get(year) ?? []).map(t => ({ month: t.month, ...money(t, EXEC_FIELD) })),
     vote: votes.get(year) ?? null
   };
 });

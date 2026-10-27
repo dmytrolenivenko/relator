@@ -1,0 +1,185 @@
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { DerivedService } from '../../core/derived.service';
+import { pageTitle } from '../../core/page-title';
+import { FinHeadComponent } from '../financas/fin-head.component';
+import { InfoComponent } from '../../core/info.component';
+import { SwitchComponent } from '../../shared/switch.component';
+import { FinNextComponent } from '../financas/fin-next.component';
+import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { BarometroQuestionsComponent, figureRows } from './barometro-questions.component';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { FIGURES, TOPICS, hasFigure, yearOf } from './barometro.figures';
+import { dataDay, dec, eurN, isAll, nf, pct, ptDate } from './barometro.util';
+import { marketsOf } from '../financas/categoria.util';
+import { base, catShort } from '../financas/fin-format';
+
+/** The four ways to read "is there competition?" in the one chart: the tabs above it. */
+type View = 'sem-concurso' | 'um-concorrente' | 'limite' | 'desconto';
+const VIEWS: { key: View; label: string }[] = [
+  { key: 'sem-concurso', label: 'Sem concurso' }, { key: 'um-concorrente', label: 'Um só concorrente' },
+  { key: 'limite', label: 'Abaixo de 20 mil €' }, { key: 'desconto', label: 'Desconto' }
+];
+/** `group`: the name of a run of columns, under its first one (Bens under 24 25 26); `aria`: the column in full. */
+interface ChartCol { key: string; label: string; group?: string; aria?: string; top: string; hi?: boolean; gs?: boolean; h: number; segs: { cls: string; n: number; title: string }[] }
+/** `named`: the columns carry names, not years (on a phone the names stand upright under them). */
+interface Chart { fig: string; byYear: boolean; named?: boolean; big: string; text: string; info: string; label: string; ver: string | null; cols: ChartCol[]; legend: { cls: string; label: string }[] }
+
+/**
+ * Concorrência (/concorrencia, was the Barómetro): market-wide figures from the public contracts of Portal BASE. The question,
+ * two key numbers, one chart (four ways to read it), then the six strongest figures as compact rows and the others folded under
+ * "Mais gráficos" by subject (vp-baro-questions). One chip per subject, with its count, narrows the rows (?tema=); a row opens
+ * its whole figure in place (?figura=).
+ * Each figure keeps its own page (/barometro/b1…) and embed. Observations only: counts and shares side by side, no cause, no ranking of named bodies.
+ */
+@Component({
+  selector: 'vp-barometro',
+  standalone: true,
+  imports: [RouterLink, InfoComponent, SwitchComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, BarometroQuestionsComponent, FilterSheetComponent],
+  templateUrl: './barometro.component.html',
+  styleUrl: './barometro.component.css'
+})
+export class BarometroComponent {
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  /** undefined while loading, null when the file is missing. */
+  readonly file = toSignal(inject(DerivedService).barometro$);
+  private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
+  /** The subject chosen (?tema=direto), so a filtered view can be shared. */
+  readonly topic = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map(p => TOPICS.some(t => t.key === p.get('tema')) ? p.get('tema') : null)), { initialValue: null });
+  readonly topicNow = computed(() => TOPICS.find(t => t.key === this.topic()) ?? null);
+  readonly q = signal('');
+  readonly date = ptDate;
+  /** The national «sem concurso» of Contratos (categorias.json, R9), so both screens say the same number. */
+  private readonly categorias = toSignal(inject(DerivedService).categorias$);
+  readonly nation = computed(() => { const c = this.categorias(); return c ? marketsOf(c, null).nation : null; });
+  /** The contracts the national «sem concurso» is a share of: the year's contracts without a framework agreement (R9). */
+  private readonly nationBase = computed(() => { const c = this.categorias(), t = c?.total.find(x => x.year === c.year); return t ? base(t) : null; });
+  private readonly ofNation = (): string => { const b = this.nationBase(), n = this.nation(); return b && n?.direct != null ? `${nf(n.direct * b / 100)} de ${nf(b)} contratos de ${n.year}` : ''; };
+
+  /** The key numbers, as Deputados has them: the two figures that answer the question first. */
+  readonly plain = computed((): FinCount[] => {
+    const f = this.file();
+    if (!f) return [];
+    const it = f.items, out: FinCount[] = [], n = this.nation();
+    // The site's one «sem concurso» (R9): every contract of the year, framework agreements left out; the same number as Contratos.
+    if (n?.direct != null) out.push({ n: pct(n.direct, 100), label: `Sem concurso, ${n.year}`, info: `${this.ofNation() || 'Contratos de ' + n.year} foram sem concurso (ajuste direto), sem contar os feitos ao abrigo de acordos-quadro. Conta contratos, não dinheiro.` });
+    if (hasFigure(f, 'B7')) {
+      const y = yearOf(it.B7.years), a = it.B7.values.find(v => v.year === y && isAll(v.division));
+      if (a) out.push({ n: pct(a.single, a.procedures), label: `Um só concorrente, ${y}`, info: `${nf(a.single)} de ${nf(a.procedures)} procedimentos com concorrência de ${y} (concursos, consultas prévias e outros; os contratos sem concurso não entram) em que o Portal BASE indica um só concorrente.` });
+    }
+    return out;
+  });
+
+  /** The chips: every subject with how many figures it has (with data). */
+  readonly topics = computed(() => { const f = this.file(); return f ? TOPICS.map(t => ({ ...t, n: t.ids.filter(id => hasFigure(f, id)).length })).filter(t => t.n) : []; });
+  readonly total = computed(() => this.topics().reduce((s, t) => s + t.n, 0));
+  /** How many figures the chip and the search leave (the count line over the list). */
+  readonly shown = computed(() => { const f = this.file(); return f ? figureRows(f, { topic: this.topic() ?? '', query: this.q() }).total : 0; });
+  setTopic(key: string | null): void { void this.router.navigate([], { queryParams: { tema: key, figura: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
+  clear(): void { this.q.set(''); this.setTopic(null); }
+
+  /** A column: its figure opens in place below (?figura=), scrolled into view. */
+  openFigure(slug: string): void {
+    this.q.set('');
+    void this.router.navigate([], { queryParams: { figura: slug, tema: null }, queryParamsHandling: 'merge', replaceUrl: true });
+    setTimeout(() => document.getElementById('fig-' + slug)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  }
+
+  /**
+   * The one chart, switched between the four figures that answer "is there competition?" (?grafico=), each drawn from that figure's
+   * own counts (never a new one), one year at a time (?ano=) where the columns are not already years. A column opens its figure below.
+   */
+  readonly views = VIEWS;
+  private readonly qp = toSignal(inject(ActivatedRoute).queryParamMap, { initialValue: null });
+  readonly view = computed((): View => { const v = this.qp()?.get('grafico'); return VIEWS.some(x => x.key === v) ? v as View : 'sem-concurso'; });
+  readonly chartYears = computed(() => this.file()?.years.display ?? []);
+  readonly chartYear = computed(() => { const ys = this.chartYears(), y = Number(this.qp()?.get('ano')); return ys.includes(y) ? y : yearOf(ys); });
+  setChart(q: { grafico?: string | null; ano?: number | null }): void {
+    void this.router.navigate([], { queryParams: { ...q, grafico: q.grafico === 'sem-concurso' ? null : q.grafico }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  readonly chart = computed((): Chart | null => {
+    const f = this.file();
+    if (!f) return null;
+    const it = f.items, y = this.chartYear(), v = this.view();
+    const done = (c: Omit<Chart, 'cols'> & { cols: Omit<ChartCol, 'h'>[] }): Chart => {
+      const max = Math.max(1, ...c.cols.map(x => x.segs.reduce((t, g) => t + g.n, 0)));
+      return { ...c, cols: c.cols.map(x => ({ ...x, h: 100 * x.segs.reduce((t, g) => t + g.n, 0) / max })) };
+    };
+    if (v === 'um-concorrente') {
+      // As "Sem concurso": one column per category (the 8 with the most procedures), as tall as its procedures, the part with a
+      // single competitor on top. Eight, not twelve: on a phone a ninth column would be too thin to name.
+      const b7 = it.B7, all = b7.values.find(x => isAll(x.division) && x.year === y);
+      const cats = b7.values.filter(x => !isAll(x.division) && x.year === y && x.procedures >= b7.minProcedures)
+        .sort((a, b) => b.procedures - a.procedures || a.division.localeCompare(b.division)).slice(0, 8);
+      return done({ fig: 'b7', byYear: false, named: true, big: all ? pct(all.single, all.procedures) : '—', text: `dos concursos de ${y} tiveram um só concorrente; por categoria:`,
+        info: all ? `${nf(all.single)} de ${nf(all.procedures)} procedimentos com concorrência de ${y}. Cada coluna: uma das 8 categorias com mais procedimentos, tão alta como o seu número de procedimentos; em cima, os que tiveram um só concorrente.` : '',
+        label: 'Concursos com um só concorrente, nas 8 categorias com mais concursos', ver: 'um-concorrente',
+        cols: cats.map(x => {
+          const name = catShort(x.division, x.name);
+          return { key: x.division, label: name.split(/,| e /)[0], aria: `${name}, ${y}`, top: pct(x.single, x.procedures), segs: [
+            { cls: 'ok', n: x.procedures - x.single, title: nf(x.procedures - x.single) + ' com mais de um concorrente' },
+            { cls: 'no', n: x.single, title: nf(x.single) + ' com um só concorrente' }] };
+        }),
+        legend: [{ cls: 'ok', label: 'Mais de um concorrente' }, { cls: 'no', label: 'Um só concorrente' }] });
+    }
+    if (v === 'limite') {
+      const b = it.B1, cell = (lvl: number) => b.values.find(x => x.family === 'direct' && x.year === y && x.level === lvl);
+      const h = cell(b.headline.level);
+      return done({ fig: 'b1', byYear: false, big: h ? nf(h.below) : '—', text: `contratos sem concurso logo abaixo de ${eurN(b.headline.level)} em ${y}; ${h ? nf(h.above) : '—'} logo acima`,
+        info: h ? `Dos ${nf(h.below + h.above)} contratos sem concurso de ${y} entre 95% e 105% de ${eurN(b.headline.level)}, ${nf(h.below)} (${pct(h.below, h.below + h.above)}) ficam abaixo${h.above ? `: ${dec(h.below / h.above)} vezes mais do que acima` : ''}. Em cima de cada coluna: quantas vezes mais abaixo do que acima desse valor.` : '',
+        label: 'Contratos sem concurso logo abaixo e logo acima de cada valor redondo', ver: null,
+        cols: b.levels.map(lvl => { const c = cell(lvl); return { key: '' + lvl, label: lvl >= 1000 ? nf(lvl / 1000) + ' mil' : nf(lvl), hi: lvl === b.headline.level,
+          top: c && c.above ? dec(c.below / c.above) + '×' : '—', segs: [
+          { cls: 'ok', n: c?.above ?? 0, title: nf(c?.above ?? 0) + ' logo acima de ' + eurN(lvl) },
+          { cls: 'no', n: c?.below ?? 0, title: nf(c?.below ?? 0) + ' logo abaixo de ' + eurN(lvl) }] }; }),
+        legend: [{ cls: 'ok', label: 'Logo acima do valor' }, { cls: 'no', label: 'Logo abaixo do valor' }] });
+    }
+    if (v === 'desconto' && it.B13) {
+      const b = it.B13, cell = (k: string) => b.values.find(x => x.year === y && x.division === '*' && x.bucket === k);
+      const many = cell('5+'), one = cell('1');
+      const atBase = one && one.n ? `; dos ${nf(one.n)} com um só concorrente, ${nf(one.atBase)} (${pct(one.atBase, one.n)}) assinaram pelo próprio preço base` : '';
+      return done({ fig: 'b13', byYear: false, big: many?.median != null ? dec(100 * many.median) + '%' : '—', text: `de desconto mediano com 5 ou mais concorrentes, em ${y}`,
+        info: many ? `Mediana dos ${nf(many.n)} procedimentos de ${y} com 5 ou mais concorrentes${atBase}. Cada coluna: o desconto mediano com esse número de concorrentes.` : '',
+        label: 'Desconto mediano sobre o preço base, por número de concorrentes', ver: null,
+        cols: b.buckets.map(k => { const c = cell(k.key), m = c?.median ?? 0; return { key: k.key, label: k.label.replace(' concorrentes', '').replace(' concorrente', ''),
+          top: c?.median == null ? '—' : dec(100 * m) + '%', segs: [{ cls: 'ok', n: Math.round(10000 * m), title: k.label + ': ' + dec(100 * m) + '% de desconto mediano' }] }; }),
+        legend: [{ cls: 'ok', label: 'Desconto mediano sobre o preço base' }] });
+    }
+    const short: Record<string, string> = { goods: 'Bens', services: 'Serviços', works: 'Obras' };
+    const vals = it.B2.values.filter(x => f.years.display.includes(x.year)).sort((a, b) => a.category.localeCompare(b.category) || a.year - b.year);
+    // The big number is the site's one «sem concurso» (every contract, R9), not a sum of the columns: a contract with two parts
+    // counts in both of their kinds there.
+    const n = this.nation();
+    return done({ fig: 'b2', byYear: true, big: n?.direct != null ? pct(n.direct, 100) : '—', text: `dos contratos de ${n?.year ?? y} foram sem concurso; por tipo de contrato:`,
+      info: `${this.ofNation() || 'Contratos'} foram sem concurso, sem contar acordos-quadro. Cada coluna: um tipo de contrato num ano (bens, serviços, obras); em cima, a parte sem concurso. Um contrato com duas partes conta nos dois tipos.`, label: 'Sem concurso por tipo de contrato', ver: 'sem-concurso',
+      cols: vals.map((x, i) => ({ key: x.category + x.year, label: String(x.year), aria: (short[x.category] ?? x.label) + ' ' + x.year, group: i === 0 || vals[i - 1].category !== x.category ? short[x.category] ?? x.label : undefined, gs: i > 0 && vals[i - 1].category !== x.category, top: pct(x.direct, x.n), segs: [
+        { cls: 'ok', n: x.n - x.direct, title: nf(x.n - x.direct) + ' com concurso ou outro procedimento' },
+        { cls: 'no', n: x.direct, title: nf(x.direct) + ' sem concurso' }] })),
+      legend: [{ cls: 'ok', label: 'Com concurso ou outro procedimento' }, { cls: 'no', label: 'Sem concurso' }] });
+  });
+
+  private readonly title = pageTitle(
+    () => 'Concorrência',
+    () => 'O Estado compra com concorrência? Quanto se compra sem concurso, com um só concorrente, logo abaixo dos 20 000 € e quanto fica mais caro depois de assinar. Números do Portal BASE, com a fonte de cada um.'
+  );
+
+  /** The oldest publication day of the files the figures read (R18): once, at the end. */
+  readonly day = computed(() => { const f = this.file(); return f ? dataDay(f, Object.values(f.items).flatMap(i => i.src)) : null; });
+
+  /** The figures used to be one long page with anchors (/barometro#b3): those links now open the figure in place. */
+  private readonly oldAnchor = effect(() => {
+    const id = this.fragment();
+    if (id && FIGURES.some(x => x.slug === id)) this.openFigure(id);
+  });
+  /** Arriving with a figure already open (?figura=, from a bar on the Finanças card): once the figures are drawn, go to it. */
+  private arrived = false;
+  private readonly arrive = effect(() => {
+    if (!this.file() || this.arrived) return;
+    this.arrived = true;
+    const slug = this.route.snapshot.queryParamMap.get('figura');
+    if (slug) setTimeout(() => document.getElementById('fig-' + slug)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  });
+}

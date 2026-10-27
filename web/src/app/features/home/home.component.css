@@ -63,6 +63,45 @@ h1 .accent { color: var(--green); }
 .approved .section-note { margin-top: 6px; }
 .approved .more { margin-top: 12px; }
 
+/* PC: one Fontes per number; the block's single one is the phone's. */
+.numbers .section-head vp-src.all, .approved .item-meta .by { display: none; }
+
+/*
+ * Phones: an app's first screen. The heading at app size, the two ways in as full-width buttons, the district link as a quiet
+ * third; the three cards compact; one Fontes for the numbers; the approved laws as rows that open as a whole.
+ */
+@media (max-width: 560px) {
+  :host { gap: 40px; }
+  .hero { gap: 24px; padding-top: 0; }
+  .intro { align-items: stretch; gap: 16px; }
+  h1 { font-size: 28px; line-height: 1.12; letter-spacing: -.01em; }
+  .lede { font-size: 16px; }
+  .actions { flex-direction: column; gap: 10px; }
+  .actions .btn { justify-content: center; width: 100%; min-height: 48px; padding: 0 16px; border-radius: var(--radius); }
+  .find { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: var(--radius);
+    background: var(--band); font-size: 15px; text-decoration: none; }
+  .entries { gap: 10px; }
+  .entry { min-height: 0; gap: 4px; padding: 16px; }
+  .entry h2 { font-size: 22px; }
+  .entry p { font-size: 14.5px; }
+  .entry .cta { display: none; }
+  .entry h2 .stretch::before { content: '›'; float: right; font-size: 24px; line-height: 1; color: var(--green); }
+  .strip vp-src { display: none; }
+  .numbers .section-head vp-src.all { display: inline-flex; }
+  .approved .items > li { position: relative; }
+  .approved .items > li .item-title { font-size: 16px; line-height: 1.35; order: -1; }
+  .approved .items > li .item-title::after { content: ''; position: absolute; inset: 0; }
+  .approved .items > li .item-line { order: -2; gap: 2px 5px; font-size: 13px; }
+  .approved .item-line .result { padding: 0; background: none; border: 0; font-weight: 600; }
+  .approved .item-line span:last-child, .approved .item-meta > b, .approved vp-copy-link { display: none; }
+  .approved .item-meta { gap: 2px 5px; font-size: 13px; }
+  .approved .item-meta .by { display: inline; }
+  .approved .item-meta .by::before { content: '· '; }
+  .approved :is(vp-src, .item-links) { position: relative; z-index: 1; }
+  .approved .item-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px;
+    background: var(--surface); font: 600 14px var(--sans); text-decoration: none; }
+}
+
 .updated { margin: 0; font-size: 13px; color: var(--muted); }
 .loading { color: var(--muted); }
 

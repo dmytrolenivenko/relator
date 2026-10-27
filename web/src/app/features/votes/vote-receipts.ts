@@ -1,3 +1,4 @@
+import { Stage } from '../../core/models/activity.models';
 import { Position, Vote } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 
@@ -16,6 +17,13 @@ export const ptDateIn = (text: string): string => text.replace(/\((\d{4})-(\d{2}
 
 export function authorsText(v: Vote): string {
   return v.authors.names.length ? v.authors.names.join(', ') : 'A fonte não indica';
+}
+
+/** The stage line's receipt (vp-stage-line): the words, the stage number and the date, with the rule. Null without a stage or its rule. */
+export function stageItem(s: Stage | null | undefined, verifyUrl: string): ReceiptItem | null {
+  if (!s?.src) return null;
+  const when = s.date ? (s.end ? `Terminou a ${ptDate(s.date)}` : `Última fase a ${ptDate(s.date)}`) : null;
+  return { label: 'Percurso', value: [s.label, `Etapa ${s.i + 1} de ${s.n}`, when].filter(Boolean).join('\n'), src: s.src, verifyUrl };
 }
 
 /** Every value shown for one vote, each with its source. `withAuthors` is off inside the game. */
@@ -55,6 +63,8 @@ export function voteItems(v: Vote, withAuthors = true): ReceiptItem[] {
   if (v.finalResult) {
     items.push({ label: 'Resultado na votação final global', value: v.finalResult.value ?? 'A fonte não indica', src: v.finalResult.src, verifyUrl });
   }
+  const stage = stageItem(v.stage, verifyUrl);
+  if (stage) items.push(stage);
   items.push({
     label: 'Ligações', verifyUrl,
     value: [`Página oficial: ${v.links.official}`, v.links.text && `Texto integral: ${v.links.text}`, v.links.notaTecnica && `Nota técnica: ${v.links.notaTecnica}`]

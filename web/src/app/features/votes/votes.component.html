@@ -22,15 +22,20 @@
 
   <section class="filters panel" [class.closed]="!filtersOpen()" aria-label="Filtros">
     <!-- Phones only: the filters fold behind one button so the first vote is on the first screen. -->
-    <button type="button" class="toggle" [attr.aria-expanded]="filtersOpen()" aria-controls="vote-filters" (click)="filtersOpen.set(!filtersOpen())">
-      Filtros @if (panelFilters()) { <span class="n">({{ panelFilters() }})</span> }
+    <button type="button" class="toggle" [attr.aria-expanded]="filtersOpen()" aria-controls="vote-filters" (click)="setFilters(!filtersOpen())">
+      <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="10" cy="17" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+      Filtros @if (panelFilters()) { <span class="n">({{ panelFilters() }})</span> }@if (sheetFilters()) { <b class="badge">{{ sheetFilters() }}</b> }
     </button>
     <!-- The search on top; then the filters in three named groups: the initiative, the vote itself, and how the parties voted. -->
     <div id="vote-filters" class="body">
       <label class="search"><span class="sr-only">Procurar no título</span>
-        <input id="f-query" type="search" [ngModel]="query()" (ngModelChange)="set(query, $event)" placeholder="Procurar no título — ex.: habitação, IRS, 20/XVII">
+        <input id="f-query" type="search" [ngModel]="query()" (ngModelChange)="set(query, $event)" [placeholder]="phone ? 'Procurar no título' : 'Procurar no título — ex.: habitação, IRS, 20/XVII'">
       </label>
 
+      <!-- Phones: everything under the search is a sheet from the bottom of the screen (as vp-filter-sheet); a PC draws no box. -->
+      <div class="sheet-back" (click)="setFilters(false)"></div>
+      <div class="sheet">
+      <div class="sheet-head"><b>Filtros</b><button type="button" class="done" (click)="setFilters(false)">Feito</button></div>
       <!-- Same order as /iniciativas: who and what first (Autor, Deputado, Tema), then the vote itself, then the parties. -->
       <div class="group" role="group" aria-labelledby="g-ini">
         <p class="group-label" id="g-ini">A iniciativa</p>
@@ -126,6 +131,7 @@
         <button type="button" class="order" (click)="set(newestFirst, !newestFirst())">
           {{ newestFirst() ? 'Mais recentes primeiro' : 'Mais antigas primeiro' }}
         </button>
+      </div>
       </div>
     </div>
 

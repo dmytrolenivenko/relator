@@ -1,0 +1,17 @@
+/*
+ * The answers of an opened row (.answers: a ministry's rates, a category's) on a phone: flat rows split by hairlines inside the
+ * tinted band, not a card of tiles. Each row: the question and its count on the left, the number on the right, the bar with the
+ * reference tick, then the reference and the comparison in words. Shared by ministerios and category-detail; the PC look is global.
+ */
+@media (max-width: 560px) {
+  .answers { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; background: none; }
+  .answers > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; background: none; box-shadow: none; border-bottom: 1px solid var(--line); }
+  .answers > li:first-child { padding-top: 0; }
+  .answer-v, .answer-v > .answer-n:first-child { display: contents; }
+  .answer-q { grid-area: 1 / 1; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .answer-t { grid-area: 2 / 1; font-size: 13px; }
+  .answer-n:first-child > b { grid-area: 1 / 2 / 3 / 3; align-self: center; justify-self: end; font-size: 22px; }
+  .answers .vs-bar { grid-area: 3 / 1 / 4 / 3; margin: 6px 0 2px; background: var(--line); } /* the track on the tinted band */
+  .answer-v > .answer-n:last-child { grid-area: 4 / 1; display: block; font-size: 13px; }
+  .answers .vs-word { grid-area: 4 / 2; justify-self: end; font-size: 13px; font-weight: 500; color: var(--muted); }
+}

@@ -25,10 +25,14 @@ import { unzip } from './lib/zip.mjs';
 // (R2, locked). Yearly totals a few weeks old read the same. Until the month turns, exit 3: tools/run.mjs keeps the
 // published contratos/ as it is. VP_CONTRACTS_REFRESH=1 rebuilds anyway.
 const KEEP_PUBLISHED = 3;
+// Bump when a rule changes the numbers (v2: a repeated idcontrato counts once). A published build made under an older version is rebuilt
+// at once, even in the same month, or the fix would wait for the next monthly refresh.
+const RULES_VERSION = 2;
 const liveIndex = path.join(LIVE_DIR, 'contratos', 'index.json');
 if (process.env.VP_CONTRACTS_REFRESH !== '1' && fs.existsSync(liveIndex)) {
   // refreshedIn, not generatedAt: a month's refresh always changes the data, so the daily job commits it.
-  const built = JSON.parse(fs.readFileSync(liveIndex, 'utf8')).refreshedIn;
+  const published = JSON.parse(fs.readFileSync(liveIndex, 'utf8'));
+  const built = published.rulesVersion === RULES_VERSION ? published.refreshedIn : null;
   if (built === new Date().toISOString().slice(0, 7)) {
     console.log(`contratos/ built in ${built}: next refresh next month (VP_CONTRACTS_REFRESH=1 to rebuild now).`);
     process.exit(KEEP_PUBLISHED);
@@ -44,20 +48,20 @@ const BASE_SLUG = 'contratos-publicos-portal-base-impic-contratos-de-2012-a-2026
 const CPV_SLUG = 'lista-de-codigos-e-descricoes-de-cpv-vocabulario-comum-para-os-contratos-publicos';
 
 const RULES = {
-  total: 'Soma do preço contratual (precoContratual) de todos os contratos do ficheiro do ano.',
-  noTender: 'Contratos cujo procedimento (tipoprocedimento) tem «ajuste direto» no nome: adjudicados sem concurso.',
-  bodies: 'Agrupado pelo NIF da entidade adjudicante; o nome é a grafia mais frequente desse NIF no ficheiro. Soma do preço contratual.',
-  what: 'Divisão CPV = os 2 primeiros dígitos do código CPV do contrato (o primeiro, se houver vários); nome da lista oficial de códigos CPV. Soma do preço contratual.',
-  places: 'Concelho do local de execução (localExecucao = "País, Distrito, Concelho", um ou mais). Um só concelho: esse concelho. Vários: «Vários concelhos». Sem concelho: «Sem concelho indicado». Soma do preço contratual.',
-  suppliers: 'Agrupado pelo NIF do adjudicatário; com vários adjudicatários, o preço é dividido em partes iguais. Adjudicatários sem NIF no ficheiro (em regra pessoas singulares) somados numa só linha, sem nomes.',
-  procedures: 'Tipo de procedimento (tipoprocedimento), como está no ficheiro. Soma do preço contratual.',
-  noTenderBodies: 'Por NIF da entidade adjudicante: soma do preço dos contratos por ajuste direto, e essa soma ÷ tudo o que a entidade contratou no ano. Só entidades com pelo menos 1 milhão de euros contratados no ano.',
+  total: 'Soma do preço contratual (precoContratual) de todos os contratos do ficheiro do ano; um idcontrato repetido conta uma vez.',
+  noTender: 'Contratos cujo procedimento (tipoprocedimento) tem «ajuste direto» no nome: adjudicados sem concurso. Um idcontrato repetido conta uma vez.',
+  bodies: 'Agrupado pelo NIF da entidade adjudicante; o nome é a grafia mais frequente desse NIF no ficheiro. Soma do preço contratual. Um idcontrato repetido conta uma vez.',
+  what: 'Divisão CPV = os 2 primeiros dígitos do código CPV do contrato (o primeiro, se houver vários); nome da lista oficial de códigos CPV. Soma do preço contratual. Um idcontrato repetido conta uma vez.',
+  places: 'Concelho do local de execução (localExecucao = "País, Distrito, Concelho", um ou mais). Um só concelho: esse concelho. Vários: «Vários concelhos». Sem concelho: «Sem concelho indicado». Soma do preço contratual. Um idcontrato repetido conta uma vez.',
+  suppliers: 'Agrupado pelo NIF do adjudicatário; com vários adjudicatários, o preço é dividido em partes iguais. Adjudicatários sem NIF no ficheiro (em regra pessoas singulares) somados numa só linha, sem nomes. Um idcontrato repetido conta uma vez.',
+  procedures: 'Tipo de procedimento (tipoprocedimento), como está no ficheiro. Soma do preço contratual. Um idcontrato repetido conta uma vez.',
+  noTenderBodies: 'Por NIF da entidade adjudicante: soma do preço dos contratos por ajuste direto, e essa soma ÷ tudo o que a entidade contratou no ano. Só entidades com pelo menos 1 milhão de euros contratados no ano. Um idcontrato repetido conta uma vez.',
   biggest: 'Os contratos com o maior preço contratual do ano. Ficam de fora os que têm um adjudicatário sem NIF no ficheiro (em regra pessoas singulares), para não mostrar nomes de pessoas.',
-  months: 'Mês da data de celebração do contrato (dataCelebracaoContrato), só para datas desse ano. Soma do preço contratual.',
-  sme: 'Parte do preço que vai para adjudicatários cujo NIF está na lista de PME do contrato (adjudicatarioPMEs); com vários adjudicatários, o preço é dividido em partes iguais.',
-  singleBidderBodies: 'Por NIF da entidade adjudicante: soma do preço dos contratos com concorrência prevista (sem ajuste direto) e a lista de concorrentes preenchida que tiveram um único concorrente; ao lado, quantos foram de todos os desse tipo da entidade.',
-  smeSuppliers: 'Por NIF do adjudicatário, só quando esse NIF está na lista de PME do contrato (adjudicatarioPMEs): soma da sua parte do preço (com vários adjudicatários, o preço é dividido em partes iguais).',
-  singleBidder: 'Só contratos com concorrência prevista (sem ajuste direto) e com a lista de concorrentes preenchida (concorrentes): os que tiveram um único concorrente (um só NIF na lista).'
+  months: 'Mês da data de celebração do contrato (dataCelebracaoContrato), só para datas desse ano. Soma do preço contratual. Um idcontrato repetido conta uma vez.',
+  sme: 'Parte do preço que vai para adjudicatários cujo NIF está na lista de PME do contrato (adjudicatarioPMEs); com vários adjudicatários, o preço é dividido em partes iguais. Um idcontrato repetido conta uma vez.',
+  singleBidderBodies: 'Por NIF da entidade adjudicante: soma do preço dos contratos com concorrência prevista (sem ajuste direto) e a lista de concorrentes preenchida que tiveram um único concorrente; ao lado, quantos foram de todos os desse tipo da entidade. Um idcontrato repetido conta uma vez.',
+  smeSuppliers: 'Por NIF do adjudicatário, só quando esse NIF está na lista de PME do contrato (adjudicatarioPMEs): soma da sua parte do preço (com vários adjudicatários, o preço é dividido em partes iguais). Um idcontrato repetido conta uma vez.',
+  singleBidder: 'Só contratos com concorrência prevista (sem ajuste direto) e com a lista de concorrentes preenchida (concorrentes): os que tiveram um único concorrente (um só NIF na lista). Um idcontrato repetido conta uma vez.'
 };
 
 // Not computed on purpose: price paid ÷ base price (precoBaseProcedimento). The base price is the whole procedure's,
@@ -137,7 +141,12 @@ function keepTop(list, price, make, n) {
   if (list.length > n) list.pop();
 }
 
-function summarise(year, contracts, source) {
+function summarise(year, rows, source) {
+  // A repeated idcontrato is exactly two rows with the same price, differing only in flag fields (ContratEcologico, sometimes TipoCriterioAdjudicacao):
+  // the first row counts, the repeat never does. Without this every sum below counted those contracts twice (2025: 38,9 M€; 2026: 341,5 M€).
+  const seenIds = new Set();
+  const contracts = rows.filter(c => !seenIds.has(c.idcontrato) && seenIds.add(c.idcontrato));
+  if (contracts.length < rows.length) console.log(`BASE ${year}: ${rows.length - contracts.length} repeated idcontrato rows counted once.`);
   let total = 0, noTenderAmount = 0, noTenderCount = 0;
   const bodies = new Tally(), what = new Tally(), places = new Tally(), suppliers = new Tally(), procedures = new Tally(), smeSuppliers = new Tally();
   const perBody = new Map(); // NIF → { all, direct, names }
@@ -272,4 +281,4 @@ for (const [i, { r, y }] of zips.entries()) {
   console.log(`contratos/${y}.json: ${s.count} contratos, ${(s.total / 1e9).toFixed(2)} mil M€, ${Math.round(100 * s.noTender.amount / s.total)}% sem concurso.`);
 }
 if (years.length < YEARS) throw new Error(`dados.gov.pt: only ${years.length} year(s) with contracts`);
-writeOut('contratos/index.json', { generatedAt: new Date().toISOString(), refreshedIn: new Date().toISOString().slice(0, 7), years: years.sort((a, b) => a - b), sources: [] });
+writeOut('contratos/index.json', { generatedAt: new Date().toISOString(), refreshedIn: new Date().toISOString().slice(0, 7), rulesVersion: RULES_VERSION, years: years.sort((a, b) => a - b), sources: [] });

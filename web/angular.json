@@ -32,6 +32,9 @@
           "configurations": {
             "production": {
               "outputHashing": "all",
+              // The critical-CSS trick puts onload="this.media='all'" on the stylesheet link; the site's Content-Security-Policy (script-src 'self', public/_headers)
+              // blocks inline handlers, which would leave the page unstyled. One stylesheet link, no inline handler.
+              "optimization": { "scripts": true, "styles": { "minify": true, "inlineCritical": false }, "fonts": true },
               "assets": [
                 {
                   "glob": "**/*",

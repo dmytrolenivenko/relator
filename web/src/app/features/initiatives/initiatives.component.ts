@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, computed, effect, inject, signal } from '@angular/core';
 import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -57,6 +57,16 @@ export class InitiativesComponent {
   readonly limit = signal(PAGE);
   readonly filtersOpen = signal(false);
 
+  /** Phones: a short placeholder in the search (the example would be cut mid-word). */
+  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
+  /** Phones: the panel is a sheet from the bottom of the screen; the page behind it stays still while it is open. */
+  setFilters(on: boolean): void {
+    this.filtersOpen.set(on);
+    if (this.phone || !on) document.documentElement.style.overflow = on ? 'hidden' : '';
+  }
+  @HostListener('document:keydown.escape') onEscape(): void { if (this.filtersOpen()) this.setFilters(false); }
+  private readonly unlock = inject(DestroyRef).onDestroy(() => document.documentElement.style.overflow = '');
+
   readonly noTheme = NO_THEME;
   readonly laws = LAWS;
 
@@ -89,6 +99,8 @@ export class InitiativesComponent {
   readonly activeFilters = computed(() =>
     [this.author() !== 'all', this.deputy() !== 'all', this.type() !== 'all', this.theme() !== 'all', this.phase() !== 'all', this.month() !== 'all', !!(this.from() || this.to()),
       this.gen() !== 'all', this.finalOnly(), !!this.query().trim()].filter(Boolean).length);
+  /** The phone's sheet button: what is in the sheet (the search stays beside the button). */
+  readonly sheetFilters = computed(() => this.activeFilters() - (this.query().trim() ? 1 : 0) - (this.from() || this.to() ? 1 : 0));
 
   readonly filtered = computed(() => {
     const q = fold(this.query().trim());

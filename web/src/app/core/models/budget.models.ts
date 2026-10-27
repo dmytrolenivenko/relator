@@ -31,6 +31,8 @@ export interface BudgetYear {
   plan: BudgetMoney;
   /** Conta Geral do Estado; or, for the current year, spending to the end of `untilMonth`. Null before any is published. */
   spent: (BudgetMoney & { untilMonth: number | null }) | null;
+  /** D6: spending accumulated from January to the end of each month published (only the two budgets the screen shows; absent in older files). */
+  months?: (BudgetMoney & { month: number })[];
   vote: BudgetVote | null;
 }
 

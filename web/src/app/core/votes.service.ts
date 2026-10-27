@@ -13,7 +13,11 @@ export class VotesService {
   private readonly loadError = inject(LoadErrorService);
 
   readonly file$: Observable<VotesFile> = this.http.get<VotesFile>('data/votes.json').pipe(
-    tap(file => this.provenance.register(file.sources)),
+    tap(file => {
+      this.provenance.register(file.sources);
+      // The stage rule is written once in the file; each vote's stage points to it (its receipt).
+      if (file.stageSrc) for (const v of file.votes) if (v.stage) v.stage.src = file.stageSrc;
+    }),
     this.loadError.catch(),
     shareReplay({ bufferSize: 1, refCount: false })
   );

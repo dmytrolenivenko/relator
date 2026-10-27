@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · Separadores</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#FFFFFF; --band:#F5F7F5; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC;
+  --green:#046A38; --green-2:#03552D; --green-soft:#EEF5F0; --red:#DA291C; --pos-f:#2E8540; --pos-c:#C0392B; --pos-a:#B9C1BB;
+  --radius:10px; --hover-ring:0 0 0 1px var(--green); --sans:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ECEFEC; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+button { font: inherit; }
+a { color: var(--green); text-underline-offset: 3px; }
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; font-weight: 600; }
+
+/* The note above the mockup */
+.note { max-width: 1180px; margin: 0 auto; padding: 22px 16px 14px; }
+.note h1 { margin: 0 0 4px; font-size: 24px; }
+.note p { margin: 0; color: var(--muted); font-size: 14px; max-width: 860px; }
+.note .tag { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 4px; background: #FFF6CC; color: #5B4A00; font-size: 12px; font-weight: 600; }
+
+/* The browser frame */
+.site { max-width: 1180px; margin: 0 auto 60px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; }
+.flagline { height: 4px; background: linear-gradient(90deg, var(--green) 0 40%, var(--red) 40% 100%); }
+header { display: flex; align-items: center; gap: 18px; padding: 12px 22px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand { font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; cursor: pointer; }
+.brand span { color: var(--green); }
+nav { display: flex; gap: 4px; }
+nav a { padding: 8px 12px; font-weight: 600; font-size: 15px; color: var(--muted); text-decoration: none; border-bottom: 3px solid transparent; cursor: pointer; }
+nav a.on { color: var(--ink); border-bottom-color: var(--green); }
+nav a:hover { color: var(--ink); }
+.spacer { flex: 1; }
+.play { padding: 8px 16px; border-radius: 8px; background: var(--green); color: #fff; font-weight: 600; text-decoration: none; cursor: pointer; border: 0; }
+.play.on { background: var(--green-2); box-shadow: 0 0 0 3px var(--green-soft); }
+.search { width: 34px; height: 34px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; display: grid; place-items: center; color: var(--muted); }
+
+main { padding: 26px 22px 40px; min-height: 560px; }
+.page { display: none; }
+.page.on { display: block; }
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.page h1 { margin: 0 0 6px; font-size: 32px; }
+.lead { margin: 0 0 22px; color: var(--muted); max-width: 720px; }
+
+/* Sub-tabs (site rule 16: underline tabs) */
+.subtabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line); margin-bottom: 20px; overflow-x: auto; }
+.subtabs button { flex: none; padding: 8px 14px; margin-bottom: -1px; background: none; border: 0; border-bottom: 3px solid transparent; font-weight: 600; font-size: 14px; color: var(--muted); cursor: pointer; }
+.subtabs button.on { color: var(--green); border-bottom-color: var(--green); }
+.subtabs .soon { color: #9AA59E; font-weight: 500; }
+
+/* Cards and blocks */
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 16px 18px; cursor: pointer; transition: box-shadow .15s, border-color .15s; }
+.card:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+.card h3 { margin: 0 0 4px; font-size: 18px; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); }
+.card .k { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; }
+.band { background: var(--band); border-radius: var(--radius); padding: 16px 18px; }
+.band h3 { margin: 0 0 8px; font-size: 16px; }
+.section { margin-top: 26px; }
+.section > h2 { margin: 0 0 10px; font-size: 22px; padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); display: flex; align-items: baseline; gap: 10px; }
+.section > h2 .src { margin-left: auto; font-size: 13px; font-weight: 600; }
+.fonte { font-size: 12px; font-weight: 600; color: var(--green); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 6px; margin-left: 6px; white-space: nowrap; }
+.new { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--green-soft); color: var(--green); padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+.later { display: inline-block; font-size: 11px; font-weight: 600; background: #F0F0F0; color: #6F7A73; padding: 1px 6px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+
+/* Home: three blocks */
+.three { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
+.three .band ul { margin: 0; padding-left: 18px; font-size: 14px; }
+.three .band a { font-size: 14px; font-weight: 600; }
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; align-items: center; margin-bottom: 26px; }
+.hero h1 { font-size: 38px; }
+.search-big { display: flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+.search-big input { flex: 1; border: 0; padding: 12px 14px; font: inherit; }
+.search-big button { border: 0; background: var(--green); color: #fff; padding: 0 16px; font-weight: 600; }
+.hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+/* Parlamento: vote bars */
+.vote { border-bottom: 1px solid var(--line); padding: 12px 0; display: grid; grid-template-columns: 1fr 220px; gap: 16px; align-items: center; }
+.vote .t { font-weight: 600; font-size: 15px; }
+.vote .m { font-size: 13px; color: var(--muted); }
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
+
+/* Dinheiro: organisation page */
+.org-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 20px; margin-bottom: 14px; }
+.org-head .nif { font-size: 14px; color: var(--muted); }
+.roles button { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+.roles button.on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { background: var(--band); border-radius: var(--radius); padding: 12px 14px; }
+.kpi .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: 13px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; padding: 6px 8px; border-bottom: 1px solid var(--line-strong); }
+td { padding: 9px 8px; border-bottom: 1px solid var(--line); }
+td.r, th.r { text-align: right; }
+.hbar { height: 8px; background: var(--green); border-radius: 4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.locked { position: relative; }
+.locked .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.2), #fff 70%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+.cta { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--green); color: #fff; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; }
+.cta.ghost { background: #fff; color: var(--green); border: 1px solid var(--green); }
+.free-note { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* Vota tu hub */
+.games { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.game { background: var(--green-soft); border-radius: 12px; padding: 18px; cursor: pointer; border: 1px solid transparent; }
+.game:hover { border-color: var(--green); }
+.game h3 { margin: 6px 0 4px; font-size: 20px; }
+.game p { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.game .ico { font-size: 26px; }
+.explainer { margin-top: 18px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 20px; align-items: center; background: var(--band); border-radius: 12px; padding: 20px; }
+.stage { aspect-ratio: 16/9; border-radius: 10px; background: linear-gradient(180deg, #E4EEE7, #F7FAF8); position: relative; overflow: hidden; }
+.stage .dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; }
+.parts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.parts span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line-strong); }
+
+/* Empresas */
+.emp-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+.emp-hero h1 { font-size: 34px; }
+.sample { border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: #fff; }
+.sample .top { background: var(--ink); color: #fff; padding: 10px 14px; font-size: 13px; display: flex; justify-content: space-between; }
+.sample .body { padding: 14px; font-size: 14px; }
+.sample .item { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.sample .item:last-child { border-bottom: 0; }
+.sample .item b { display: block; }
+.sample .item .why { font-size: 12px; color: var(--muted); }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 4px; margin-right: 6px; }
+.pill.ren { background: #FFF1D6; color: #7A4B00; }
+.pill.win { background: var(--green-soft); color: var(--green); }
+.pill.da { background: #FBE7E5; color: #8E2318; }
+.three-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.plan { border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px; }
+.plan.hl { border-color: var(--green); box-shadow: var(--hover-ring); }
+.plan .p { font-size: 24px; font-weight: 700; }
+.plan ul { padding-left: 18px; font-size: 14px; margin: 8px 0 0; }
+
+footer { border-top: 1px solid var(--line); background: var(--band); padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
+footer a { cursor: pointer; }
+footer .emp { font-weight: 700; }
+footer .muted { color: var(--muted); margin-left: auto; }
+
+/* Callouts explaining the change (not part of the site) */
+.why-box { margin: 0 0 18px; padding: 10px 14px; border-left: 3px solid #E0B800; background: #FFFBEA; font-size: 13.5px; color: #4A3F00; border-radius: 0 8px 8px 0; }
+.why-box b { color: #3A3100; }
+body.hide-notes .why-box { display: none; }
+.toggle { margin-top: 10px; font-size: 13px; }
+
+@media (max-width: 820px) {
+  header { gap: 10px; padding: 10px 16px; }
+  nav { order: 3; width: 100%; overflow-x: auto; }
+  main { padding: 20px 16px 32px; }
+  .hero, .three, .two, .games, .explainer, .emp-hero, .three-steps, .plans { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .vote { grid-template-columns: 1fr; }
+  .page h1, .hero h1, .emp-hero h1 { font-size: 26px; }
+  footer .muted { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="note">
+  <h1>Separadores: como ficaria</h1>
+  <p>Mockup of docs/produto.md §4 (22 Oct 2026): <b>Parlamento · Dinheiro · Sobre</b>, the <b>Vota tu</b> button as a hub, and
+    <b>Para empresas</b> in the footer only. Click the menu, the button and the footer link. The yellow boxes explain each change and are not part of the site.</p>
+  <span class="tag">Dados ilustrativos: names, NIFs and amounts are invented</span>
+  <div class="toggle"><label><input type="checkbox" id="notes"> Hide the yellow notes</label></div>
+</div>
+
+<div class="site">
+  <div class="flagline"></div>
+  <header>
+    <a class="brand" data-go="inicio">Relator<span>.pt</span></a>
+    <nav>
+      <a data-go="inicio">Início</a>
+      <a data-go="parlamento">Parlamento</a>
+      <a data-go="dinheiro">Dinheiro</a>
+      <a data-go="sobre">Sobre</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="play" data-go="votatu">Vota tu</button>
+    <span class="search" aria-label="Procurar">⌕</span>
+  </header>
+
+  <main>
+    <!-- ============ INÍCIO ============ -->
+    <section class="page" id="p-inicio">
+      <div class="why-box"><b>Início:</b> one block per place (Parlamento, Dinheiro, Vota tu). The search takes a NIF or a company name, because organisation pages become the main way in from Google.</div>
+      <div class="hero">
+        <div>
+          <h1>Quem decide e quem recebe, em Portugal. Com a prova.</h1>
+          <p class="lead">Como votou cada partido e para onde vai o dinheiro público. Tudo de fontes oficiais, cada número com o seu botão <span class="fonte">fonte</span>.</p>
+        </div>
+        <div>
+          <div class="search-big"><input placeholder="Partido, deputado, lei, empresa ou NIF"><button>Procurar</button></div>
+          <div class="hint">Ex.: «Câmara Municipal de Évora», «504 000 000», «habitação»</div>
+        </div>
+      </div>
+      <div class="three">
+        <div class="band">
+          <h3>Parlamento esta semana</h3>
+          <ul><li>14 votações na generalidade</li><li>3 leis aprovadas em votação final</li><li>Mais disputada: arrendamento</li></ul>
+          <a data-go="parlamento">Ver votações →</a>
+        </div>
+        <div class="band">
+          <h3>Dinheiro este mês</h3>
+          <ul><li>9 812 contratos públicos, 1,2 mil M€</li><li>38% por ajuste direto</li><li>Maior: manutenção hospitalar, 41 M€</li></ul>
+          <a data-go="dinheiro">Ver organizações →</a>
+        </div>
+        <div class="band">
+          <h3>Vota tu</h3>
+          <ul><li>Responde a votações reais</li><li>Vê que partido votou como tu</li><li>Não é uma recomendação de voto</li></ul>
+          <a data-go="votatu">Jogar →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARLAMENTO ============ -->
+    <section class="page" id="p-parlamento">
+      <div class="why-box"><b>Parlamento:</b> Partidos, Deputados and Votações were three menu items and are now one tab with four sub-tabs. Same addresses (/partidos, /deputados, /votacoes, /iniciativas). This is the ground oparlamento.pt also covers, so we keep it and do not grow it. "Seguir uma lei" (E2) and the weekly email (E4) arrive here, not under a voter tab.</div>
+      <div class="crumb">Parlamento</div>
+      <h1>Parlamento</h1>
+      <p class="lead">O que o Parlamento vota e quem propõe.</p>
+      <div class="subtabs" data-group="parl">
+        <button>Partidos</button><button>Deputados</button><button class="on">Votações</button><button>Iniciativas</button>
+        <button class="soon">Seguir uma lei <span class="later">em breve</span></button>
+      </div>
+      <div class="vote"><div><div class="t">Projeto de Lei 412/XVII: altera o regime do arrendamento urbano</div><div class="m">16 out 2026 · generalidade · Aprovado</div></div>
+        <div class="bar"><i style="width:55%;background:var(--pos-f)"></i><i style="width:10%;background:var(--pos-a)"></i><i style="width:35%;background:var(--pos-c)"></i></div></div>
+      <div class="vote"><div><div class="t">Proposta de Lei 38/XVII: Orçamento do Estado para 2027</div><div class="m">30 out 2026 · generalidade · Aprovado</div></div>
+        <div class="bar"><i style="width:48%;background:var(--pos-f)"></i><i style="width:14%;background:var(--pos-a)"></i><i style="width:38%;background:var(--pos-c)"></i></div></div>
+      <div class="vote"><div><div class="t">Projeto de Resolução 201/XVII: recomenda ao Governo o reforço do SNS</div><div class="m">15 out 2026 · recomendação · Rejeitado</div></div>
+        <div class="bar"><i style="width:30%;background:var(--pos-f)"></i><i style="width:8%;background:var(--pos-a)"></i><i style="width:62%;background:var(--pos-c)"></i></div></div>
+      <p class="free-note">The rest of the page is as it is live today.</p>
+    </section>
+
+    <!-- ============ DINHEIRO ============ -->
+    <section class="page" id="p-dinheiro">
+      <div class="why-box"><b>Dinheiro</b> (was "Orçamento"): it opens on <b>Organizações</b>, one page per NIF (D3). That is the moat, the Google entry point, and the free half of the business pack. Contract totals and the budget become sub-tabs. EU funds and subsidies join the same organisation page later.</div>
+      <div class="crumb">Dinheiro › Organizações</div>
+      <div class="subtabs" data-group="din">
+        <button class="on">Organizações</button><button>Contratos</button><button>Orçamento</button>
+        <button class="soon">Fundos europeus <span class="later">depois</span></button><button class="soon">Subsídios <span class="later">depois</span></button>
+      </div>
+
+      <div class="org-head">
+        <div>
+          <h1>Construções Exemplo, Lda</h1>
+          <div class="nif">NIF 500 000 000 · Lisboa · pela grafia mais frequente no Portal BASE <span class="fonte">fonte</span></div>
+        </div>
+        <div class="spacer"></div>
+        <div class="roles"><button class="on">Como fornecedor</button> <button>Como comprador</button></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="v">18,4 M€</div><div class="l">contratado em 2026 (ano em curso) <span class="fonte">fonte</span></div></div>
+        <div class="kpi"><div class="v">63</div><div class="l">contratos com 22 entidades públicas</div></div>
+        <div class="kpi"><div class="v">22</div><div class="l">entidades públicas diferentes</div></div>
+        <div class="kpi"><div class="v">14,1 M€</div><div class="l">contratado em 2025</div></div>
+      </div>
+
+      <div class="two">
+        <div class="section">
+          <h2>Quem lhe compra <a class="src">fonte</a></h2>
+          <table>
+            <tr><th>Entidade</th><th class="r">Valor</th><th style="width:30%"></th></tr>
+            <tr><td><a>Câmara Municipal de Exemplo</a></td><td class="r">6,2 M€</td><td><div class="hbar" style="width:100%"></div></td></tr>
+            <tr><td><a>Infraestruturas de Exemplo, SA</a></td><td class="r">4,8 M€</td><td><div class="hbar" style="width:77%"></div></td></tr>
+            <tr><td><a>Hospital de Exemplo, EPE</a></td><td class="r">2,1 M€</td><td><div class="hbar" style="width:34%"></div></td></tr>
+            <tr><td><a>Junta de Freguesia de Exemplo</a></td><td class="r">0,9 M€</td><td><div class="hbar" style="width:15%"></div></td></tr>
+          </table>
+        </div>
+        <div class="section">
+          <h2>Maiores contratos <a class="src">fonte</a></h2>
+          <table>
+            <tr><th>Objeto</th><th>Procedimento</th><th class="r">Valor</th></tr>
+            <tr><td>Requalificação da escola básica</td><td>Concurso público</td><td class="r">3,4 M€</td></tr>
+            <tr><td>Pavimentação de vias municipais</td><td>Ajuste direto</td><td class="r">1,9 M€</td></tr>
+            <tr><td>Reabilitação do pavilhão</td><td>Consulta prévia</td><td class="r">1,2 M€</td></tr>
+          </table>
+        </div>
+      </div>
+
+            <p class="free-note">Dados do Portal BASE de 18-10-2026. 2026 é um ano em curso e os contratos são publicados com atraso (mediana 9 dias, 36% após 20).</p>
+      <div class="why-box" style="margin-top:12px"><b>v1 (docs/plano-dinheiro.md §8b):</b> only sums and counts of the BASE rows, each with its <i>fonte</i>. No paid hook, no blurred list, no direct-award share on a supplier page, no modifications, no forecast; each of those arrives as its own release, and a block with no data is not drawn. A NIF without a page shows a not-found page.</div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="page" id="p-sobre">
+      <div class="crumb">Sobre</div>
+      <h1>Sobre</h1>
+      <p class="lead">Como funciona, as fontes oficiais e o histórico de cada ficheiro. As it is live today.</p>
+      <div class="subtabs"><button class="on">Como funciona</button><button>Fontes</button><button>Histórico</button></div>
+    </section>
+
+    <!-- ============ VOTA TU ============ -->
+    <section class="page" id="p-votatu">
+      <div class="why-box"><b>Vota tu</b> replaces the "Eleitores" tab. The button already was the door, so the hub now holds the three games <b>and</b> the explainer, plus the school pack later. This is what oparlamento.pt doesn't have, and what grants (CERV, Gulbenkian, FFMS) fund.</div>
+      <div class="crumb">Vota tu</div>
+      <h1>Vota tu</h1>
+      <p class="lead">Responde a votações reais do Parlamento e vê que partidos votaram como tu. Não é uma recomendação de voto.</p>
+      <div class="games">
+        <div class="game"><div class="ico">◐</div><h3>Funil</h3><p>10 votações, de acordo ou não. No fim, quem votou como tu.</p><span class="cta">Jogar</span></div>
+        <div class="game"><div class="ico">▤</div><h3>Cartas</h3><p>Escolhe entre duas propostas reais, carta a carta.</p><span class="cta">Jogar</span></div>
+        <div class="game"><div class="ico">◌</div><h3>Às cegas</h3><p>Sem saber quem propôs. Só a proposta.</p><span class="cta">Jogar</span></div>
+      </div>
+      <div class="explainer">
+        <div>
+          <div class="k" style="font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--green)">Explicador animado</div>
+          <h2 style="margin:4px 0 6px">Como funciona o Parlamento</h2>
+          <p style="margin:0;color:var(--muted);font-size:14px">De uma ideia a uma lei, em três partes. Um passo de cada vez.</p>
+          <div class="parts"><span>1 · Os partidos</span><span>2 · O Primeiro-Ministro</span><span>3 · A lei</span></div>
+          <p style="margin-top:14px"><span class="cta ghost">Ver o explicador</span></p>
+        </div>
+        <div class="stage">
+          <i class="dot" style="left:18%;top:58%;background:#E2574C"></i><i class="dot" style="left:28%;top:62%;background:#F08A3C"></i>
+          <i class="dot" style="left:40%;top:56%;background:#3C7BD6"></i><i class="dot" style="left:52%;top:60%;background:#2E8540"></i>
+          <i class="dot" style="left:64%;top:57%;background:#7A4FC2"></i><i class="dot" style="left:74%;top:61%;background:#1C2621"></i>
+        </div>
+      </div>
+      <div class="section">
+        <h2>Para escolas <span class="later">em breve</span></h2>
+        <p class="free-note" style="font-size:14px">Planos de aula para Cidadania e Desenvolvimento, à volta do explicador e dos jogos (E5).</p>
+      </div>
+    </section>
+
+    <!-- ============ EMPRESAS ============ -->
+    <section class="page" id="p-empresas">
+      <div class="why-box"><b>/empresas</b> takes the place of the "Profissionais" tab. Footer link only, and it enters the menu once pack 1 has paying clients. The pitch is <b>competitors and renewals</b>, not new-tender alerts, which the procurement platforms already send. The name shown here can change (Relator or its own brand) without moving the address.</div>
+      <div class="crumb">Para empresas</div>
+      <div class="emp-hero">
+        <div>
+          <h1>Saiba o que os seus concorrentes ganham ao Estado. E o que vai a concurso a seguir.</h1>
+          <p class="lead">Cada contrato público do seu setor e distrito: quem ganhou, a que entidade, por que valor e por que procedimento. E os contratos que estão a terminar, antes de abrirem de novo. Tudo do Portal BASE, cada linha com a sua fonte.</p>
+          <a class="cta">Entrar no piloto gratuito (30 dias)</a>
+          <p class="free-note">Piloto para as primeiras 10 empresas. Associações: uma licença para todos os associados.</p>
+        </div>
+        <div class="sample">
+          <div class="top"><span>Exemplo · relatório semanal</span><span>CPV 45 Construção · Distrito de Évora</span></div>
+          <div class="body">
+            <div class="item"><span class="pill win">Ganhou</span><b>Concorrente A ganhou 1,4 M€ à Câmara Municipal de Exemplo</b><span class="why">Concurso público, 3 concorrentes · 14 out 2026 · fonte</span></div>
+            <div class="item"><span class="pill ren">Termina</span><b>Conservação de edifícios escolares: contrato de 0,9 M€ termina em mar 2027</b><span class="why">Celebrado em mar 2024, prazo de 36 meses · fonte</span></div>
+            <div class="item"><span class="pill da">Ajuste direto</span><b>Município de Exemplo: 62% do que contratou no seu setor em 2026 foi por ajuste direto</b><span class="why">Soma dos contratos CPV 45 · fonte</span></div>
+            <div class="item"><span class="pill win">Novo</span><b>3 concursos abertos no seu CPV e distrito esta semana</b><span class="why">Anúncios Portal BASE e TED · fonte</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="three-steps">
+        <div class="band"><h3>1 · Diga o seu setor</h3><p style="margin:0;font-size:14px;color:var(--muted)">Códigos CPV e distritos ou concelhos onde trabalha.</p></div>
+        <div class="band"><h3>2 · Siga concorrentes</h3><p style="margin:0;font-size:14px;color:var(--muted)">Por NIF. Cada contrato novo que ganharem chega-lhe por email.</p></div>
+        <div class="band"><h3>3 · Receba à segunda-feira</h3><p style="margin:0;font-size:14px;color:var(--muted)">Um relatório que pode reencaminhar à administração.</p></div>
+      </div>
+
+      <div class="section">
+        <h2>Planos <span class="later">a testar nas entrevistas</span></h2>
+        <div class="plans">
+          <div class="plan"><h3 style="margin:0">Profissional</h3><div class="p">€49–99<small style="font-size:14px;font-weight:500;color:var(--muted)"> / mês</small></div><ul><li>1 setor, distritos à escolha</li><li>Concorrentes seguidos</li><li>Relatório semanal</li></ul></div>
+          <div class="plan hl"><h3 style="margin:0">Equipa</h3><div class="p">€149<small style="font-size:14px;font-weight:500;color:var(--muted)"> / mês</small></div><ul><li>3 utilizadores, vários setores</li><li>Alertas imediatos</li><li>Relatório mensal em PDF</li></ul></div>
+          <div class="plan"><h3 style="margin:0">Associação</h3><div class="p">€500–1 500<small style="font-size:14px;font-weight:500;color:var(--muted)"> / mês</small></div><ul><li>Para todos os associados</li><li>Com o nome da associação</li><li>Relatório do setor</li></ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a data-go="sobre">Como funciona</a>
+    <a data-go="sobre">Fontes</a>
+    <a data-go="votatu">Vota tu</a>
+    <a class="emp" data-go="empresas">Para empresas</a>
+    <span class="muted">Dados recolhidos das fontes oficiais · Não é uma recomendação de voto</span>
+  </footer>
+</div>
+
+<script>
+const pages = ['inicio', 'parlamento', 'dinheiro', 'sobre', 'votatu', 'empresas'];
+function go(id) {
+  pages.forEach(p => document.getElementById('p-' + p).classList.toggle('on', p === id));
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.go === id));
+  document.querySelector('.play').classList.toggle('on', id === 'votatu');
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  document.querySelector('.site').scrollIntoView({ block: 'start' });
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go]');
+  if (t) { e.preventDefault(); go(t.dataset.go); return; }
+  const b = e.target.closest('.subtabs button:not(.soon), .roles button');
+  if (b) { b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
+});
+document.getElementById('notes').addEventListener('change', e => document.body.classList.toggle('hide-notes', e.target.checked));
+const start = location.hash.slice(1);
+go(pages.includes(start) ? start : 'inicio');
+</script>
+</body>
+</html>

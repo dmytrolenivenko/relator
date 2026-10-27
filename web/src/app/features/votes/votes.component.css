@@ -37,6 +37,40 @@ select, input[type="search"] { width: 100%; }
   .filters { padding: 12px; }
 }
 
+/* PC and tablets: the sheet's own parts are not there; its content sits in the panel as before. */
+.sheet { display: contents; }
+.sheet-back, .sheet-head, .toggle .ic, .toggle .badge { display: none; }
+/* Phones: the app pattern (as vp-filter-sheet): the search and a "Filtros" button in one line; the button opens a sheet from the
+   bottom of the screen with every filter, full width, and "Feito" to close it. The count stays a plain line under them. */
+@media (max-width: 560px) {
+  .filters, .filters.closed { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
+  .filters .body, .filters.closed .body { display: contents; }
+  .search { order: 1; }
+  .toggle { order: 2; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; font: 600 15px var(--sans); color: var(--green); border-radius: 10px; }
+  .toggle::after, .toggle .n { display: none; }
+  .toggle .ic { display: block; }
+  .toggle .badge { display: inline-block; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--green); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+  .search input { min-height: 44px; }
+  .count, .filters.closed .count { order: 3; grid-column: 1 / -1; gap: 2px 8px; padding-top: 2px; border-top: 0; }
+  .sheet { display: none; }
+  .filters:not(.closed) .sheet-back { display: block; position: fixed; inset: 0; z-index: 1000; background: rgba(16, 24, 20, .38); animation: sh-fade .2s ease both; }
+  .filters:not(.closed) .sheet { display: grid; gap: 18px; align-content: start; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001;
+    max-height: 82dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(20px + env(safe-area-inset-bottom));
+    background: var(--surface); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .16); animation: sh-up .28s var(--ease-move) both; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1;
+    margin: 0 -16px; padding: 18px 16px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .sheet-head::before { content: ''; position: absolute; top: 7px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--line-strong); }
+  .sheet-head > b { font-size: 18px; color: var(--ink); }
+  .done { min-height: 40px; padding: 0 16px; font: 600 15px var(--sans); color: #fff; background: var(--green); border: 0; border-radius: 10px; cursor: pointer; }
+  .sheet .fields { grid-template-columns: minmax(0, 1fr); }
+  .sheet select { min-height: 48px; font-size: 16px; }
+  .sheet .row { flex-direction: column; align-items: stretch; }
+  .sheet .order { width: 100%; }
+}
+@keyframes sh-up { from { transform: translateY(100%); } }
+@keyframes sh-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet-back { animation: none !important; } }
+
 /* A month of the list: the section heading (styles.css), then the rows (.items). */
 .month { display: grid; gap: 4px; margin-top: 8px; }
 .month h2::first-letter { text-transform: uppercase; } /* the date pipe writes months in lower case */

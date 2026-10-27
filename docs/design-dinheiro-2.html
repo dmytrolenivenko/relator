@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · Dinheiro, opção 2: Fluxo</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-dinheiro-common.css">
+<style>
+  .flow { width: 100%; overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--sans); }
+  .ribbon { fill: none; stroke-linecap: butt; transition: stroke-opacity .25s, stroke .3s; cursor: pointer; }
+  .node { cursor: pointer; }
+  .node rect { transition: fill .2s; }
+  .node text { font-size: 12.5px; fill: var(--ink); } .node text.v { fill: var(--muted); font-size: 11.5px; }
+  .node:hover rect { fill: var(--green); }
+  .node.on rect { fill: var(--ink); }
+  .dimmed .ribbon { stroke-opacity: .08 !important; } .dimmed .node:not(.live) text { opacity: .35; } .dimmed .node:not(.live) rect { opacity: .35; }
+  .dimmed .ribbon.live { stroke-opacity: .55 !important; }
+  .cap { display: flex; justify-content: space-between; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; }
+  .verdict .n { font-size: 34px; font-weight: 600; line-height: 1.1; } .verdict .n.w { color: var(--brick); }
+  .verdict span { font-size: 13.5px; color: var(--muted); }
+  .head-p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+  .head-p h2 small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .close { border: 0; background: var(--band); border-radius: 6px; padding: 6px 12px; font: 600 13px var(--sans); cursor: pointer; }
+</style></head>
+<body>
+<main class="wrap">
+  <header><p class="k">Dinheiro</p><h1>Quem paga, e em quê</h1>
+    <p class="lede">O dinheiro do Governo em <span id="yr"></span>: de cada ministério para a categoria onde gasta. Carregue num lado para o seguir.</p></header>
+  <div class="bar-sticky">
+    <div class="choice" id="color"><span class="l">Cor das fitas</span></div>
+    <div class="choice" id="count"><span class="l">Ministérios</span></div>
+    <button class="chip" id="reset" style="margin-left:auto" hidden>Ver tudo</button>
+  </div>
+  <div class="cap"><span>Quem paga (ministério)</span><span>Em quê (categoria)</span></div>
+  <div class="flow"><svg id="svg" viewBox="0 0 1100 620" role="img" aria-label="Fluxo do dinheiro: ministérios para categorias"></svg></div>
+  <div id="detail"></div>
+</main>
+<script src="design-dinheiro-data.js"></script><script src="design-dinheiro-common.js"></script>
+<script>
+optionsBar(2);
+document.getElementById('yr').textContent = D.year;
+const NS = 'http://www.w3.org/2000/svg';
+const s = (tag, a = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+const state = { color: 'plain', n: 8, sel: null };
+{ const p = hashParams(); if (p.sel) state.sel = { t: p.sel[0], k: p.sel.slice(2) }; if (p.color) state.color = p.color; if (p.n) state.n = +p.n; }
+const nice = n => n.replace('Presidência do Conselho de Ministros', 'Presidência (PCM)').replace('Educação, Ciência e Inovação', 'Educação e Ciência').replace('Trabalho, Solidariedade e Segurança Social', 'Trabalho e Segurança Social');
+const COLORS = { plain: 'Uma cor', direct: 'Sem concurso do ministério', rises: 'Mais caro depois de assinar' };
+const COUNTS = [6, 8, 12];
+const BRICK = [[214, 190, 178], [128, 52, 24]];
+const col = (m, mode, all) => {
+  if (mode === 'plain') return '#4A7F63';
+  const f = x => mode === 'direct' ? x.direct : 100 * x.rises / x.euros; const vals = all.map(f); const hi = Math.max(...vals);
+  const t = Math.max(0, Math.min(1, f(m) / (hi || 1)));
+  return `rgb(${BRICK[0].map((a, i) => Math.round(a + (BRICK[1][i] - a) * t)).join(',')})`;
+};
+function build() {
+  const svg = document.getElementById('svg'); svg.innerHTML = '';
+  const W = 1100, H = 620, NW = 14, GAP = 6, LX = 250, RX = W - 300;
+  const mins = D.ministries.slice(0, state.n);
+  const links = []; const catMap = new Map();
+  mins.forEach(m => m.divs.forEach(d => { links.push({ m, cpv: d.cpv, name: d.n, e: d.e }); catMap.set(d.cpv, (catMap.get(d.cpv) || { cpv: d.cpv, name: d.n, e: 0 })); catMap.get(d.cpv).e += d.e; }));
+  const cats = [...catMap.values()].sort((a, b) => b.e - a.e);
+  const MINH = 22;
+  const lay = (items, key) => { const total = items.reduce((t, i) => t + key(i), 0); const avail = H - GAP * (items.length - 1) - MINH * items.length; let y = 0; items.forEach(i => { i.h = MINH + avail * key(i) / total; i.y = y; y += i.h + GAP; }); };
+  mins.forEach(m => { m.sum = m.divs.reduce((t, d) => t + d.e, 0); }); lay(mins, m => m.sum); lay(cats, c => c.e);
+  mins.forEach(m => { m.o = 0; }); cats.forEach(c => { c.o = 0; });
+  const scale = H; // ribbons: stroke width = flow height
+  const g = s('g', { id: 'g' }); svg.append(g);
+  const ribbons = s('g'); const nodes = s('g'); g.append(ribbons, nodes);
+  const sorted = links.slice().sort((a, b) => cats.findIndex(c => c.cpv === a.cpv) - cats.findIndex(c => c.cpv === b.cpv));
+  sorted.forEach(l => {
+    const m = l.m, c = cats.find(x => x.cpv === l.cpv); const lh = m.h * l.e / m.sum, ch = c.h * l.e / c.e;
+    const y1 = m.y + m.o + lh / 2, y2 = c.y + c.o + ch / 2; m.o += lh; c.o += ch;
+    const x1 = LX + NW, x2 = RX, mx = (x1 + x2) / 2;
+    const p = s('path', { class: 'ribbon', d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, stroke: col(m, state.color, mins), 'stroke-opacity': .32, 'stroke-width': Math.max(1.5, (lh + ch) / 2) });
+    const len = 900; p.style.strokeDasharray = len; p.style.strokeDashoffset = len; p.style.transition = 'stroke-dashoffset 1s var(--ease), stroke-opacity .25s, stroke .3s'; requestAnimationFrame(() => requestAnimationFrame(() => p.style.strokeDashoffset = 0));
+    p.dataset.m = m.full; p.dataset.c = c.cpv; p.append(s('title')); p.lastChild.textContent = `${short(m.name)} → ${short(c.name)}: ${eur(l.e)}`;
+    p.addEventListener('click', () => select('m', m.full)); ribbons.append(p);
+  });
+  mins.forEach(m => {
+    const n = s('g', { class: 'node', 'data-k': 'm:' + m.full, tabindex: 0 });
+    n.append(s('rect', { x: LX, y: m.y, width: NW, height: m.h, rx: 3, fill: '#4A7F63' }));
+    const t1 = s('text', { x: LX - 8, y: m.y + m.h / 2 - 4, 'text-anchor': 'end', 'dominant-baseline': 'middle' }); t1.textContent = nice(short(m.name)); t1.style.fontWeight = 600;
+    const t2 = s('text', { x: LX - 8, y: m.y + m.h / 2 + 11, 'text-anchor': 'end', class: 'v' }); t2.textContent = eur(m.euros) + ' · ' + pc(m.direct) + ' sem concurso';
+    n.append(t1, t2); n.addEventListener('click', () => select('m', m.full)); nodes.append(n);
+  });
+  cats.forEach(c => {
+    const n = s('g', { class: 'node', 'data-k': 'c:' + c.cpv, tabindex: 0 });
+    n.append(s('rect', { x: RX, y: c.y, width: NW, height: c.h, rx: 3, fill: '#4A7F63' }));
+    const t1 = s('text', { x: RX + NW + 8, y: c.y + c.h / 2, 'dominant-baseline': 'middle' }); t1.textContent = short(c.name); t1.style.fontWeight = 600;
+    n.append(t1); n.addEventListener('click', () => select('c', c.cpv)); nodes.append(n);
+  });
+  apply();
+}
+function apply() {
+  const svg = document.getElementById('svg'); const sel = state.sel;
+  svg.classList.toggle('dimmed', !!sel);
+  svg.querySelectorAll('.ribbon').forEach(r => r.classList.toggle('live', !!sel && (sel.t === 'm' ? r.dataset.m === sel.k : r.dataset.c === sel.k)));
+  const live = new Set(); svg.querySelectorAll('.ribbon.live').forEach(r => { live.add('m:' + r.dataset.m); live.add('c:' + r.dataset.c); });
+  svg.querySelectorAll('.node').forEach(n => { n.classList.toggle('live', live.has(n.dataset.k)); n.classList.toggle('on', !!sel && n.dataset.k === sel.t + ':' + sel.k); });
+  document.getElementById('reset').hidden = !sel;
+  detail();
+}
+function select(t, k) { state.sel = state.sel && state.sel.t === t && state.sel.k === k ? null : { t, k }; apply(); if (state.sel) document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+function miniList(title, list) { const max = Math.max(1, ...list.map(x => x.e)); return h('div', { class: 'mini' }, h('h3', {}, title), list.map(x => h('div', { class: 'm' }, h('a', { href: '#' }, short(x.n)), bar(100 * x.e / max), h('b', {}, eur(x.e))))); }
+function detail() {
+  const box = document.getElementById('detail'); box.innerHTML = ''; const sel = state.sel; if (!sel) return;
+  const p = h('div', { class: 'panel' });
+  if (sel.t === 'm') {
+    const m = D.ministries.find(x => x.full === sel.k);
+    p.append(h('div', { class: 'head-p' }, h('h2', {}, m.full, h('small', {}, nf(m.contracts) + ' contratos')), h('button', { class: 'close', onclick: () => select('m', sel.k) }, 'Fechar')),
+      h('div', { class: 'verdict' }, h('div', {}, h('div', { class: 'n' }, eur(m.euros)), h('span', {}, 'em contratos')), h('div', {}, h('div', { class: 'n w' }, pc(m.direct)), h('span', {}, 'sem concurso · Governo ' + pc(D.gov.direct))), h('div', {}, h('div', { class: 'n w' }, '+' + eur(m.rises)), h('span', {}, 'pagos a mais depois de assinar'))),
+      vs('Sem concurso', m.direct, D.gov.direct, pc(m.direct), 'Governo ' + pc(D.gov.direct)),
+      m.single !== null ? vs('Um só concorrente', m.single, D.gov.single, pc(m.single), 'Governo ' + pc(D.gov.single)) : null,
+      h('div', { class: 'cols3' }, miniList('Organismos', m.bodies), miniList('Em quê', m.divs), miniList('Fornecedores', m.sup)));
+  } else {
+    const c = D.markets.find(x => x.cpv === sel.k);
+    p.append(h('div', { class: 'head-p' }, h('h2', {}, c.name, h('small', {}, eur(c.euros) + ' no país')), h('button', { class: 'close', onclick: () => select('c', sel.k) }, 'Fechar')),
+      c.direct !== null ? vs('Sem concurso', c.direct, D.nation.direct, pc(c.direct), 'todas ' + pc(D.nation.direct)) : null,
+      c.top3 !== null ? vs('Nas 3 maiores empresas', c.top3, 30, pc(c.top3), 'mediana 30%') : null,
+      h('div', { class: 'cols3' }, miniList('Quem vende', c.sup), miniList('Quem compra', c.buy)));
+  }
+  box.append(p); grow(box);
+}
+function chips() {
+  const c = document.getElementById('color'); c.querySelectorAll('button').forEach(b => b.remove());
+  Object.entries(COLORS).forEach(([k, l]) => c.append(h('button', { class: (state.color === k ? 'on' : '') + (k !== 'plain' ? ' w' : ''), onclick: () => { state.color = k; chips(); build(); } }, l)));
+  const n = document.getElementById('count'); n.querySelectorAll('button').forEach(b => b.remove());
+  COUNTS.forEach(v => n.append(h('button', { class: state.n === v ? 'on' : '', onclick: () => { state.n = v; state.sel = null; chips(); build(); } }, 'Top ' + v)));
+}
+document.getElementById('reset').addEventListener('click', () => { state.sel = null; apply(); });
+chips(); build();
+</script></body></html>

@@ -1,14 +1,22 @@
-// Cloudflare Worker that serves the built site (static assets only, no server code).
+// Cloudflare Worker that serves the built site (static assets) and, for /api/* only, two small endpoints (worker/index.mjs).
 // Live: .github/workflows/deploy-prod.yml runs `wrangler deploy` from release.
 // Test: .github/workflows/deploy-master.yml runs `wrangler versions upload` from master (preview address).
 {
   "name": "relator",
+  "main": "./worker/index.mjs",
   "compatibility_date": "2026-10-02",
   "assets": {
     "directory": "./web/dist/relator-web/browser",
+    "binding": "ASSETS",
     // Angular routes (/partido/psd …) have no file of their own: serve index.html for them.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Only /api/* runs the Worker; every other request is a static file, as before.
+    "run_worker_first": ["/api/*"]
   },
+  // Counts of what is read and the feedback lines (Analytics Engine: no database to create, kept for 3 months). VERIFY the retention.
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "relator_events" }],
+  // The Worker never logs request metadata.
+  "observability": { "enabled": false },
   // Preview addresses for master's test versions.
   "preview_urls": true
 }

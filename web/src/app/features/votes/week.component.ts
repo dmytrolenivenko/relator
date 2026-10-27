@@ -4,6 +4,7 @@ import { Vote, VotesFile } from '../../core/models/vote.models';
 import { sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SwitchComponent } from '../../shared/switch.component';
+import { RevealDirective } from '../../shared/reveal.directive';
 import { NO_THEME } from './vote-receipts';
 
 const WEEKS = 12;
@@ -44,7 +45,7 @@ const PARTS: Record<View, Part[]> = {
 @Component({
   selector: 'vp-week',
   standalone: true,
-  imports: [SourceChipComponent, SwitchComponent],
+  imports: [SourceChipComponent, SwitchComponent, RevealDirective],
   template: `
     @if (weeks(); as ws) {
       @let last = ws[ws.length - 1];
@@ -74,11 +75,11 @@ const PARTS: Record<View, Part[]> = {
         </div>
 
         <!-- The site's weekly chart (.wk-*, styles.css): the first part at the base. -->
-        <div class="wk-chart dates" role="group" [attr.aria-label]="'Votações por semana, últimas ' + ws.length + ' semanas com votações'">
-          @for (w of ws; track w.from; let isLast = $last) {
-            <div class="wk-col" [class.now]="isLast">
+        <div class="wk-chart dates" vpReveal role="group" [attr.aria-label]="'Votações por semana, últimas ' + ws.length + ' semanas com votações'">
+          @for (w of ws; track w.from; let isLast = $last; let i = $index) {
+            <div class="wk-col" [class.now]="isLast" [class.mid]="i === half(ws.length)">
               <span class="wk-n">{{ w.total || '' }}</span>
-              <div class="wk-stack" [style.height.%]="(100 * w.total) / max()">
+              <div class="wk-stack grow-y" [style.height.%]="(100 * w.total) / max()" [style.--i]="i">
                 @for (p of parts(); track p.key; let i = $index) {
                   @if (w.n[i]) {
                     <button type="button" [class]="'wk-seg ' + p.cls" [style.flex-grow]="w.n[i]"
@@ -109,6 +110,13 @@ const PARTS: Record<View, Part[]> = {
     .theme select { width: 100%; }
     @media (max-width: 560px) { .views, .theme { flex: 1 1 100%; } }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
+    /* Phones: one number (the newest bar's) and three dates (first, middle, newest); the bars say the rest, a tap opens the list. */
+    @media (max-width: 560px) {
+      .hint { display: none; }
+      .wk-col:not(.now) .wk-n { visibility: hidden; }
+      .wk-chart.dates .wk-col .wk-day { visibility: hidden; }
+      .wk-chart.dates .wk-col:is(:first-child, :last-child, .mid) .wk-day { visibility: visible; }
+    }
   `
 })
 export class WeekComponent {
@@ -160,6 +168,9 @@ export class WeekComponent {
   go(w: { from: string; to: string }, p: Partial<WeekPick>): void {
     this.pick.emit({ from: w.from, to: w.to, result: 'all', ...(this.theme() !== 'all' ? { theme: this.theme() } : {}), ...p });
   }
+
+  /** The middle column, whose date a phone keeps. */
+  readonly half = (n: number) => Math.floor((n - 1) / 2);
 
   readonly max = computed(() => Math.max(1, ...(this.weeks() ?? []).map(w => w.total)));
   private readonly age = computed(() => {

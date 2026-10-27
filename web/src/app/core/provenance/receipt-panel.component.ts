@@ -92,6 +92,16 @@ import { ProvenanceService } from './provenance.service';
       .panel { top: auto; left: 0; width: 100%; max-height: 88vh; border-left: 0; padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
                border-top: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -10px 32px rgb(20 30 25 / .12); }
     }
+    /* Phones: the sheet of the app (rounded top, a handle, above the tab bar); its items are sections split by hairlines, not cards in a sheet. */
+    @media (max-width: 560px) {
+      .backdrop { z-index: 1000; background: rgb(16 24 20 / .38); }
+      .panel { z-index: 1001; border: 0; border-radius: 18px 18px 0 0; padding-top: 24px; gap: 14px; }
+      .panel::before { content: ''; position: absolute; top: 9px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--line-strong); }
+      .panel .items { gap: 0; border-top: 1px solid var(--line); }
+      .items .item { padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+      .item .value { font-size: 17px; }
+      .item .rule { font-size: 13px; }
+    }
     header { display: flex; justify-content: space-between; align-items: center; }
     .eyebrow { font: 600 12px/1.2 var(--sans); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
     .close {

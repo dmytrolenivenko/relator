@@ -6,6 +6,7 @@
     "data": "node tools/run.mjs && node tools/archive.mjs",
     "archive": "node tools/archive.mjs",
     "history": "node tools/history.mjs",
+    "test": "node --test \"tools/test/*.test.mjs\"",
     "build": "npm run data && npm --prefix web run build"
   }
 }

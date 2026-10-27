@@ -145,7 +145,7 @@ export interface ActivityFacet { key: string; label: string }
     .fh { padding: 8px 10px 4px; font: 700 12.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
     .fgroup button { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 36px; padding: 0 10px; border-radius: 8px; text-align: left;
       font: 14px var(--sans); color: var(--ink); background: none; border: 0; cursor: pointer; }
-    .fgroup button i { font-style: normal; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .fgroup button i { font-style: normal; color: var(--muted); }
     .fgroup button:hover { background: var(--band); }
     .fgroup button.on { background: var(--green-soft); font-weight: 600; }
     .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--muted); }

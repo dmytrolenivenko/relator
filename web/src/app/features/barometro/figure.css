@@ -1,0 +1,51 @@
+/* Shared by the Barómetro figures: a block with a heading, a switch, a sentence or two, the chart or table. */
+:host { display: block; min-width: 0; }
+.fig { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.fig-body { display: grid; gap: 12px; min-width: 0; }
+.sentence { margin: 0; font-size: 17px; line-height: 1.45; max-width: 64ch; text-wrap: pretty; }
+.sentence b { white-space: nowrap; }
+.sentences { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sentences li { font-size: 15px; line-height: 1.45; max-width: 64ch; text-wrap: pretty; }
+.hint { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); max-width: 70ch; }
+.hint b { color: var(--ink); font-weight: 600; }
+h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.sub-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.sub-head small { font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
+
+/* Scrollable table: the table scrolls inside its own box, never the page. */
+.scroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); }
+.scroll:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.data caption { text-align: left; padding: 8px 12px; font-size: 13px; color: var(--muted); }
+table.data th, table.data td { padding: 8px 12px; text-align: right; border-top: 1px solid var(--line); vertical-align: top; }
+table.data thead th { font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.3; vertical-align: bottom; border-top: 0; min-width: 96px; }
+table.data th[scope=row] { font-variant-numeric: normal; }
+table.data th[scope=row], table.data td.name, table.data thead th.name { text-align: left; font-weight: 400; min-width: 200px; }
+table.data td.name b { font-weight: 600; margin-right: 6px; }
+table.data td small { display: block; font-size: 11.5px; color: var(--muted); }
+table.data tr.all td, table.data tr.all th { background: var(--band); font-weight: 600; }
+table.data .few { color: var(--muted); font-size: 12.5px; text-align: right; }
+
+/* Details: the rule behind a figure, and long tables collapsed. */
+details { font-size: 13.5px; }
+details > summary { cursor: pointer; display: inline-block; padding: 4px 0; font-weight: 600; font-size: 13px; color: var(--green); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+details > summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 2px; }
+details > :not(summary) { margin-top: 8px; }
+
+/* The mini charts of B4: two to a row on a wide screen. */
+.minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px 24px; }
+.mini { display: grid; gap: 4px; align-content: start; min-width: 0; }
+.mini h4 { margin: 0; font-size: 14px; font-weight: 600; }
+
+/* The colour key over a bar list: a square per kind of bar. */
+.key { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--muted); }
+.key i { width: 10px; height: 10px; border-radius: 2px; background: var(--green-2); flex: none; }
+.key i.tick { width: 3px; height: 14px; margin-left: 10px; border-radius: 1px; background: var(--ink); }
+/* The answer on top of a list: the site's key numbers (.strip), as on Deputados and the Orçamento. */
+.strip { max-width: 760px; }
+.strip > div > span { display: block; }
+.sub-head .key { display: inline-flex; }
+/* A way on to the page that answers the next question (Barómetro ⇄ Agenda ⇄ Orçamento). */
+.go { margin: 4px 0 0; font-size: 14.5px; font-weight: 600; }
+.go a { text-decoration: none; }
+.go a:hover { text-decoration: underline; }

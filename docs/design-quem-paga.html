@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quem paga, e em quê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff; --band:#F5F7F5; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC;
+    --green:#046A38; --green-2:#4A7F63; --green-soft:#EEF5F0; --sans:'Schibsted Grotesk', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--sans); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 18px 16px 80px; }
+  .pick { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .pick span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  .pick button { font: 600 14px var(--sans); padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+  .pick button.on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .about { margin: 12px 0 22px; color: var(--muted); font-size: 14px; max-width: 78ch; min-height: 3em; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  h2 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -.01em; } h2 small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  a.go { color: var(--green); font-weight: 600; font-size: 14px; }
+  .say { margin: 10px 0 16px; color: var(--muted); font-size: 15px; max-width: 70ch; } .say b { color: var(--ink); }
+  .hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+  .opt { display: none; } .opt.on { display: block; }
+  .tip { position: fixed; z-index: 20; pointer-events: none; padding: 8px 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(28,38,33,.16); font-size: 13px; display: none; max-width: 280px; }
+  .tip b { font-weight: 600; } .tip span { color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 14px; }
+  .legend button { display: inline-flex; align-items: center; gap: 6px; font: 500 13px var(--sans); padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 99px; background: #fff; color: var(--ink); cursor: pointer; }
+  .legend button i { width: 10px; height: 10px; border-radius: 3px; }
+  .legend button.on { border-color: var(--ink); background: var(--band); }
+  svg text { font-family: var(--sans); }
+  .dimmable { transition: opacity .2s; }
+  .dim .dimmable { opacity: .18; } .dim .dimmable.live { opacity: 1; }
+
+  /* 2: stacked bars */
+  .sb { display: grid; gap: 14px; }
+  .sb-row { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 16px; align-items: center; cursor: pointer; }
+  .sb-name { text-align: right; } .sb-name b { display: block; font-weight: 600; font-size: 15px; } .sb-name span { font-size: 13px; color: var(--muted); }
+  .sb-bar { display: flex; height: 34px; gap: 2px; }
+  .sb-bar i { display: block; height: 100%; min-width: 2px; border-radius: 3px; }
+  .sb-row:hover .sb-name b { color: var(--green); text-decoration: underline; }
+
+  /* 4: matrix */
+  table.mx { border-collapse: separate; border-spacing: 0; width: 100%; }
+  .mx th, .mx td { padding: 6px 4px; text-align: center; font-size: 12.5px; border-bottom: 1px solid var(--line); }
+  .mx thead th { vertical-align: bottom; font-weight: 600; color: var(--muted); height: 110px; }
+  .mx thead th div { writing-mode: vertical-rl; transform: rotate(180deg); margin: 0 auto; max-height: 104px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mx tbody th { text-align: right; font-weight: 600; font-size: 14px; white-space: nowrap; padding-right: 12px; }
+  .mx td .dot { display: block; margin: 0 auto; border-radius: 50%; background: var(--green-2); }
+  .mx td.tot, .mx tfoot td { font-weight: 600; color: var(--ink); }
+  .mx tr:hover th, .mx td.colhl, .mx th.colhl { background: var(--green-soft); }
+  .mx td { cursor: pointer; }
+
+  /* 5: small multiples */
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { padding: 16px 18px; border: 1px solid var(--line-strong); border-radius: 14px; display: grid; gap: 8px; align-content: start; cursor: pointer; }
+  .card:hover { border-color: var(--green); }
+  .card .k { font-weight: 600; font-size: 15px; } .card .n { font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+  .card .split { display: flex; height: 10px; gap: 2px; margin: 4px 0 6px; } .card .split i { display: block; border-radius: 2px; }
+  .card .r { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13px; color: var(--muted); }
+  .card .r i { width: 10px; height: 10px; border-radius: 3px; } .card .r b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 860px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sb-row { grid-template-columns: 140px minmax(0, 1fr); } }
+  @media (max-width: 560px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pick" role="group" aria-label="Opção">
+    <span>Opção:</span>
+    <button type="button" data-o="1" class="on">1 · Fluxo pela categoria</button>
+    <button type="button" data-o="2">2 · Barras empilhadas</button>
+    <button type="button" data-o="3">3 · Mosaico</button>
+    <button type="button" data-o="4">4 · Matriz</button>
+    <button type="button" data-o="5">5 · Um cartão por ministério</button>
+  </div>
+  <p class="about" id="about"></p>
+
+  <div class="head"><h2>Quem paga, e em quê <small>2025</small></h2><a class="go" href="#">Ver todos os ministérios ›</a></div>
+  <p class="say" id="say"></p>
+  <div class="legend" id="legend"></div>
+
+  <section class="opt" id="o1"></section>
+  <section class="opt" id="o2"></section>
+  <section class="opt" id="o3"></section>
+  <section class="opt" id="o4"></section>
+  <section class="opt" id="o5"></section>
+  <p class="hint" id="hint"></p>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+/* tutelas.json, 2025: the six ministries that spent most, their money in the eight biggest categories (M€), the rest as "Outras". */
+const RAW = {"cats":[{"k":"45","l":"Construção"},{"k":"33","l":"Equipamento médico"},{"k":"85","l":"Serviços de saúde e acção social"},{"k":"90","l":"Serviços relativos a águas residuais"},{"k":"09","l":"Produtos petrolíferos"},{"k":"60","l":"Serviços de transporte"},{"k":"79","l":"Serviços a empresas"},{"k":"50","l":"Serviços de reparação e manutenção"}],
+  "mins":[{"n":"Saúde","t":5379.3,"row":[130.2,3828.8,380,115.8,0,0,0,0]},{"n":"Presidência do Conselho de Ministros","t":3683.7,"row":[2912.2,0,0,0,0,0,63.9,116.8]},{"n":"Educação, Ciência e Inovação","t":1037.5,"row":[331.9,0,0,0,0,0,76,0]},{"n":"Defesa Nacional","t":786,"row":[57.4,0,0,0,151,232.3,0,80.2]},{"n":"Ambiente e Energia","t":775.8,"row":[287.3,0,0,172.6,75.4,0,0,0]},{"n":"Trabalho, Solidariedade e Segurança Social","t":514.3,"row":[111.9,0,0,0,23.9,0,78.1,0]}]};
+const CATS = [...RAW.cats, { k: '_o', l: 'Outras categorias' }];
+const MINS = RAW.mins.map(m => ({ ...m, row: [...m.row, Math.max(0, m.t - m.row.reduce((a, b) => a + b, 0))] }));
+/* Nine muted tones: greens for the biggest, then clay, slate and olive; grey for the rest. */
+const COL = ['#2E6B4F', '#6E9C81', '#A7C4B1', '#9A6B4B', '#C9A27A', '#5C7889', '#9EB2BF', '#858A6B', '#CDD3CE'];
+const eur = v => v >= 1000 ? (v / 1000).toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mil M€' : v.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' M€';
+const TOTAL = MINS.reduce((a, m) => a + m.t, 0);
+const catSum = CATS.map((_, j) => MINS.reduce((a, m) => a + m.row[j], 0));
+const short = s => s.length > 30 ? s.slice(0, 29) + '…' : s;
+
+let sel = null; // { kind: 'm' | 'c', i }
+const tip = document.getElementById('tip');
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = 'block'; const x = Math.min(e.clientX + 14, innerWidth - 300); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+function cellTip(i, j) { const m = MINS[i], v = m.row[j]; return `<b>${m.n}</b> → <b>${CATS[j].l}</b><br>${eur(v)} <span>· ${Math.round(100 * v / m.t)}% do ministério</span>`; }
+function live(i, j) { return !sel || (sel.kind === 'm' ? sel.i === i : sel.i === j); }
+function toggle(kind, i) { sel = sel && sel.kind === kind && sel.i === i ? null : { kind, i }; renderAll(); }
+
+function renderLegend() {
+  document.getElementById('legend').innerHTML = CATS.map((c, j) => `<button type="button" data-c="${j}" class="${sel && sel.kind === 'c' && sel.i === j ? 'on' : ''}"><i style="background:${COL[j]}"></i>${c.l}</button>`).join('');
+}
+document.getElementById('legend').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) toggle('c', +b.dataset.c); });
+
+/* 1: the Sankey, with the ribbons in the colour of the category they go to, roomier labels, values beside the names. */
+function r1() {
+  const W = 1100, H = 520, NW = 16, GAP = 10, LX = 330, RX = W - 330 - NW;
+  const place = vals => { const s = vals.reduce((a, b) => a + b, 0), room = H - GAP * (vals.length - 1); let y = 0; return vals.map(v => { const h = Math.max(22, room * v / s); const o = { y, h }; y += h + GAP; return o; }); };
+  let L = place(MINS.map(m => m.t)), R = place(catSum);
+  // rescale so both columns end at H
+  const fit = A => { const end = A.at(-1).y + A.at(-1).h, k = (H - GAP * (A.length - 1)) / (end - GAP * (A.length - 1)); let y = 0; return A.map(a => { const h = a.h * k; const o = { y, h }; y += h + GAP; return o; }); };
+  L = fit(L); R = fit(R);
+  const lo = MINS.map(() => 0), ro = CATS.map(() => 0), paths = [];
+  const lOff = {}, rOff = {};
+  for (let i = 0; i < MINS.length; i++) for (let j = 0; j < CATS.length; j++) { const v = MINS[i].row[j]; if (!v) continue; lOff[i + ',' + j] = lo[i]; lo[i] += L[i].h * v / MINS[i].t; }
+  for (let j = 0; j < CATS.length; j++) for (let i = 0; i < MINS.length; i++) { const v = MINS[i].row[j]; if (!v) continue; rOff[i + ',' + j] = ro[j]; ro[j] += R[j].h * v / catSum[j]; }
+  for (let i = 0; i < MINS.length; i++) for (let j = 0; j < CATS.length; j++) {
+    const v = MINS[i].row[j]; if (!v) continue;
+    const ha = L[i].h * v / MINS[i].t, hb = R[j].h * v / catSum[j];
+    const y1 = L[i].y + lOff[i + ',' + j], y2 = R[j].y + rOff[i + ',' + j], x1 = LX + NW, x2 = RX, mx = (x1 + x2) / 2;
+    paths.push(`<path class="dimmable ${live(i, j) && sel ? 'live' : ''}" data-i="${i}" data-j="${j}" fill="${COL[j]}" fill-opacity=".55" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2} L${x2},${y2 + hb} C${mx},${y2 + hb} ${mx},${y1 + ha} ${x1},${y1 + ha} Z"/>`);
+  }
+  const lab = (x, y, h, a, name, val, cls, attr) => `<g class="${cls}" ${attr} style="cursor:pointer"><text x="${x}" y="${y + h / 2 - 2}" text-anchor="${a}" font-size="14" font-weight="600" fill="#1C2621">${short(name)}</text><text x="${x}" y="${y + h / 2 + 15}" text-anchor="${a}" font-size="12.5" fill="#56625B">${val}</text></g>`;
+  const left = MINS.map((m, i) => `<rect class="dimmable ${sel && sel.kind === 'm' && sel.i === i ? 'live' : ''}" x="${LX}" y="${L[i].y}" width="${NW}" height="${L[i].h}" rx="3" fill="#1C2621" data-m="${i}" style="cursor:pointer"/>` + lab(LX - 12, L[i].y, L[i].h, 'end', m.n, eur(m.t), '', `data-m="${i}"`)).join('');
+  const right = CATS.map((c, j) => `<rect class="dimmable ${sel && sel.kind === 'c' && sel.i === j ? 'live' : ''}" x="${RX}" y="${R[j].y}" width="${NW}" height="${R[j].h}" rx="3" fill="${COL[j]}" data-c="${j}" style="cursor:pointer"/>` + lab(RX + NW + 12, R[j].y, R[j].h, 'start', c.l, eur(catSum[j]) + ' · ' + Math.round(100 * catSum[j] / TOTAL) + '%', '', `data-c="${j}"`)).join('');
+  document.getElementById('o1').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" class="${sel ? 'dim' : ''}">${paths.join('')}${left}${right}</svg>`;
+}
+/* 2: one bar per ministry, as long as its money, split by category. */
+function r2() {
+  const max = Math.max(...MINS.map(m => m.t));
+  document.getElementById('o2').innerHTML = `<div class="sb ${sel ? 'dim' : ''}">${MINS.map((m, i) => `
+    <div class="sb-row" data-m="${i}"><div class="sb-name"><b>${m.n}</b><span>${eur(m.t)}</span></div>
+    <div class="sb-bar" style="width:${100 * m.t / max}%">${m.row.map((v, j) => v ? `<i class="dimmable ${live(i, j) && sel ? 'live' : ''}" data-i="${i}" data-j="${j}" style="flex-grow:${v};background:${COL[j]}"></i>` : '').join('')}</div></div>`).join('')}</div>`;
+}
+/* 3: a mosaic: each ministry a column as wide as its money, cut by what it bought; the whole is 100% of the six. */
+function r3() {
+  const W = 1100, H = 440, G = 4; let x = 0; const out = [];
+  const room = W - G * (MINS.length - 1);
+  MINS.forEach((m, i) => {
+    const w = room * m.t / TOTAL; let y = 0;
+    m.row.forEach((v, j) => { if (!v) return; const h = H * v / m.t; out.push(`<rect class="dimmable ${live(i, j) && sel ? 'live' : ''}" data-i="${i}" data-j="${j}" x="${x}" y="${y}" width="${w}" height="${Math.max(0, h - 2)}" fill="${COL[j]}" rx="2"/>`);
+      if (w > 90 && h > 34) out.push(`<text x="${x + 8}" y="${y + 18}" font-size="12.5" font-weight="600" fill="${j < 1 || j === 3 || j === 5 ? '#fff' : '#1C2621'}" pointer-events="none">${short(CATS[j].l).slice(0, Math.floor(w / 7.5))}</text><text x="${x + 8}" y="${y + 33}" font-size="12" fill="${j < 1 || j === 3 || j === 5 ? '#fff' : '#1C2621'}" pointer-events="none">${eur(v)}</text>`);
+      y += h; });
+    out.push(`<g data-m="${i}" style="cursor:pointer"><text x="${x}" y="${H + 20}" font-size="13.5" font-weight="600" fill="#1C2621">${m.n.slice(0, Math.max(3, Math.floor(w / 7.8)))}${m.n.length > Math.floor(w / 7.8) ? '…' : ''}</text><text x="${x}" y="${H + 37}" font-size="12" fill="#56625B">${eur(m.t)}</text></g>`);
+    x += w + G;
+  });
+  document.getElementById('o3').innerHTML = `<svg viewBox="0 0 ${W} ${H + 44}" width="100%" class="${sel ? 'dim' : ''}">${out.join('')}</svg>`;
+}
+/* 4: a table: ministries by categories, a circle as big as the money in each crossing, the totals at the edges. */
+function r4() {
+  const max = Math.max(...MINS.flatMap(m => m.row));
+  const head = `<thead><tr><th></th>${CATS.map((c, j) => `<th data-c="${j}" style="cursor:pointer"><div>${c.l}</div></th>`).join('')}<th><div>Total</div></th></tr></thead>`;
+  const body = MINS.map((m, i) => `<tr><th data-m="${i}" style="cursor:pointer">${m.n.length > 26 ? m.n.slice(0, 25) + '…' : m.n}</th>${m.row.map((v, j) => { const d = v ? 6 + 46 * Math.sqrt(v / max) : 0; return `<td class="${live(i, j) ? '' : 'faded'}" data-i="${i}" data-j="${j}">${v ? `<span class="dot dimmable ${live(i, j) && sel ? 'live' : ''}" style="width:${d}px;height:${d}px;background:${COL[j]}"></span>` : '<span style="color:#C9D1CC">·</span>'}</td>`; }).join('')}<td class="tot">${eur(m.t)}</td></tr>`).join('');
+  const foot = `<tfoot><tr><td></td>${catSum.map(v => `<td>${eur(v)}</td>`).join('')}<td>${eur(TOTAL)}</td></tr></tfoot>`;
+  document.getElementById('o4').innerHTML = `<div style="overflow-x:auto" class="${sel ? 'dim' : ''}"><table class="mx">${head}<tbody>${body}</tbody>${foot}</table></div>`;
+}
+/* 5: one card per ministry: its money, a split bar, and what it bought most. */
+function r5() {
+  document.getElementById('o5').innerHTML = `<div class="cards ${sel ? 'dim' : ''}">${MINS.map((m, i) => {
+    const rows = m.row.map((v, j) => ({ v, j })).filter(x => x.v).sort((a, b) => (a.j === 8) - (b.j === 8) || b.v - a.v);
+    return `<div class="card dimmable ${sel && (sel.kind === 'm' ? sel.i === i : m.row[sel.i] > 0) ? 'live' : ''}" data-m="${i}"><span class="k">${m.n}</span><span class="n">${eur(m.t)}</span>
+      <div class="split">${rows.map(x => `<i data-i="${i}" data-j="${x.j}" style="flex-grow:${x.v};background:${COL[x.j]}"></i>`).join('')}</div>
+      ${rows.slice(0, 4).map(x => `<div class="r" data-i="${i}" data-j="${x.j}"><i style="background:${COL[x.j]}"></i><span>${CATS[x.j].l}</span><b>${eur(x.v)}</b></div>`).join('')}</div>`;
+  }).join('')}</div>`;
+}
+
+const ABOUT = {
+  1: '1 · O mesmo fluxo, arrumado: cada fita tem a cor da categoria para onde vai (vê-se logo o que cada ministério compra), as fitas são faixas cheias e não traços, os nomes têm mais espaço e a parte de cada categoria no total. Clica num ministério ou numa categoria (ou numa cor da legenda) para seguir só esse dinheiro.',
+  2: '2 · Sem fitas: uma barra por ministério, do comprimento do seu dinheiro, cortada pelas categorias na mesma cor. É a forma mais fácil de comparar ministérios entre si. Clica numa cor da legenda para a ver em todas as barras.',
+  3: '3 · Mosaico: o retângulo inteiro é o dinheiro dos seis. Cada coluna é um ministério, da largura do seu dinheiro, e dentro dela o que comprou, da altura da sua parte. Os blocos grandes saltam à vista (Equipamento médico da Saúde, Construção da Presidência).',
+  4: '4 · Matriz: ministérios nas linhas, categorias nas colunas, um círculo do tamanho do dinheiro em cada cruzamento, os totais nas margens. Exato e fácil de ler valor a valor; menos imediato.',
+  5: '5 · Um cartão por ministério: o total grande, uma barra com as suas categorias e as quatro maiores em texto. Lê-se como as outras páginas do site (cartões) e funciona igual no telemóvel.'
+};
+const HINT = {
+  1: 'Passa o rato sobre uma fita para ver o valor; clica num nome para seguir esse dinheiro.',
+  2: 'Passa o rato sobre uma parte para ver o valor; clica num ministério para o abrir.',
+  3: 'Passa o rato sobre um bloco para ver o valor; clica num ministério ou numa cor da legenda.',
+  4: 'Passa o rato sobre um círculo para ver o valor; clica numa linha ou coluna para a destacar.',
+  5: 'Passa o rato sobre uma parte da barra para ver o valor; clica numa cor da legenda para a procurar nos seis.'
+};
+let opt = '1';
+function renderAll() {
+  renderLegend(); r1(); r2(); r3(); r4(); r5();
+  const s = sel ? (sel.kind === 'm' ? `<b>${MINS[sel.i].n}</b>: ${eur(MINS[sel.i].t)} em 2025.` : `<b>${CATS[sel.i].l}</b>: ${eur(catSum[sel.i])} dos seis ministérios, ${Math.round(100 * catSum[sel.i] / TOTAL)}% do que gastaram.`)
+    : `Os seis ministérios que mais gastaram (<b>${eur(TOTAL)}</b>) e o que compraram. <b>Equipamento médico</b> e <b>Construção</b> levam metade.`;
+  document.getElementById('say').innerHTML = s;
+}
+function show(o) {
+  opt = o;
+  document.querySelectorAll('.pick button').forEach(b => b.classList.toggle('on', b.dataset.o === o));
+  document.querySelectorAll('.opt').forEach(s => s.classList.toggle('on', s.id === 'o' + o));
+  document.getElementById('about').textContent = ABOUT[o];
+  document.getElementById('hint').textContent = HINT[o];
+}
+document.querySelector('.pick').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) show(b.dataset.o); });
+document.addEventListener('mousemove', e => {
+  const t = e.target.closest('[data-i][data-j]');
+  if (t && t.closest('.opt')) showTip(e, cellTip(+t.dataset.i, +t.dataset.j));
+  else { const m = e.target.closest('[data-m]'), c = e.target.closest('.opt [data-c]');
+    if (m && m.closest('.opt')) showTip(e, `<b>${MINS[+m.dataset.m].n}</b><br>${eur(MINS[+m.dataset.m].t)}`);
+    else if (c) showTip(e, `<b>${CATS[+c.dataset.c].l}</b><br>${eur(catSum[+c.dataset.c])} <span>· ${Math.round(100 * catSum[+c.dataset.c] / TOTAL)}% dos seis</span>`);
+    else hideTip(); }
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.opt')) return;
+  const m = e.target.closest('[data-m]'), c = e.target.closest('[data-c]'), x = e.target.closest('[data-i][data-j]');
+  if (m) toggle('m', +m.dataset.m); else if (c) toggle('c', +c.dataset.c); else if (x) toggle('c', +x.dataset.j); else if (sel) { sel = null; renderAll(); }
+});
+renderAll(); show(new URLSearchParams(location.search).get('o') || '1');
+</script>
+</body>
+</html>

@@ -36,6 +36,8 @@ export interface Source {
   copiedAt?: string;
   /** Why a fresh download of this file never matches our fingerprint. */
   note?: string;
+  /** Day the publisher (dados.gov.pt) last updated the file: the date shown as "dados publicados em". */
+  publishedAt?: string;
 }
 
 export interface Deputy {

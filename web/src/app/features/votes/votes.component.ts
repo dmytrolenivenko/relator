@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, HostListener, computed, effect, inject, signal, untracked } from '@angular/core';
 import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -71,6 +71,18 @@ export class VotesComponent {
 
   /** The phone's "Filtros (N)": only what is inside the panel (the type tabs sit above it). */
   readonly panelFilters = computed(() => this.activeFilters() - (this.kind() !== 'lei' ? 1 : 0));
+  /** The phone's sheet button: what is in the sheet (the search stays beside the button). */
+  readonly sheetFilters = computed(() => this.panelFilters() - (this.query().trim() ? 1 : 0) - (this.from() || this.to() ? 1 : 0));
+
+  /** Phones: a short placeholder in the search (the example would be cut mid-word). */
+  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
+  /** Phones: the panel is a sheet from the bottom of the screen; the page behind it stays still while it is open. */
+  setFilters(on: boolean): void {
+    this.filtersOpen.set(on);
+    if (this.phone || !on) document.documentElement.style.overflow = on ? 'hidden' : '';
+  }
+  @HostListener('document:keydown.escape') onEscape(): void { if (this.filtersOpen()) this.setFilters(false); }
+  private readonly unlock = inject(DestroyRef).onDestroy(() => document.documentElement.style.overflow = '');
 
   /** "Votou", "Comparar com" and "Sentido" depend on "Partido" (and "Sentido" on "Comparar com"): a stale value never stays. */
   private readonly dependents = effect(() => {

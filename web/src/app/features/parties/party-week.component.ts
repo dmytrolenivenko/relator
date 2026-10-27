@@ -9,6 +9,7 @@ import { partyColor } from '../../core/party-colors';
 import { sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SwitchComponent } from '../../shared/switch.component';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 const DAY = 864e5;
 const LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -50,7 +51,7 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
 @Component({
   selector: 'vp-party-week',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, SwitchComponent],
+  imports: [RouterLink, SourceChipComponent, SwitchComponent, RevealDirective],
   template: `
     @if (week(); as w) {
       <section class="pweek" aria-labelledby="pweek-title">
@@ -84,11 +85,11 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
         </p>
 
         <!-- The site's weekly chart (.wk-*, styles.css), one column per party, its colour by the code. -->
-        <div class="wk-chart solid" role="group" [attr.aria-label]="ariaLabel()">
-          @for (c of cols(); track c.code) {
+        <div class="wk-chart solid" vpReveal role="group" [attr.aria-label]="ariaLabel()">
+          @for (c of cols(); track c.code; let i = $index) {
             <div class="wk-col">
               <span class="wk-n">{{ c.top }}</span>
-              <div class="wk-stack" [style.height.%]="c.h">
+              <div class="wk-stack grow-y" [style.height.%]="c.h" [style.--i]="i">
                 @for (s of c.segs; track s.key) {
                   @if (s.n) {
                     <a [class]="'wk-seg ' + s.cls" [style.flex-grow]="s.n" [routerLink]="s.route" [queryParams]="s.query" fragment="lista"
@@ -100,6 +101,18 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
             </div>
           }
         </div>
+        <!-- Phones: the same columns as rows (code, bar, count), so every code reads level and the bars get the width. -->
+        <ol class="pw-rows" [attr.aria-label]="ariaLabel()">
+          @for (c of cols(); track c.code) {
+            <li><a [routerLink]="c.route" [queryParams]="c.query" [fragment]="c.fragment ?? 'lista'" [title]="c.title">
+              <span class="pw-code"><i [style.background]="color(c.code)"></i>{{ c.code }}</span>
+              <span class="pw-track"><span class="pw-bar" [style.width.%]="c.h">
+                @for (s of c.segs; track s.key) { @if (s.n) { <i [class]="s.cls" [style.flex-grow]="s.n"></i> } }
+              </span></span>
+              <span class="pw-n">{{ c.top }}</span>
+            </a></li>
+          }
+        </ol>
         <ul class="wk-legend">
           @switch (view()) {
             @case ('own') { <li><i class="approved"></i>Aprovadas</li><li><i class="rejected"></i>Rejeitadas</li> }
@@ -130,6 +143,26 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
     .pw-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--ink); cursor: pointer; }
     .pw-check input { width: 18px; height: 18px; accent-color: var(--green); }
     @media (max-width: 560px) { .who { font-size: 10px; } .who i { display: none; } }
+    /* Phones: rows instead of columns (no rotated codes, no empty headroom); the whole row opens the party's list. */
+    .pw-rows { display: none; list-style: none; margin: 0; padding: 0; }
+    @media (max-width: 560px) {
+      .wk-chart.solid, .hint { display: none; }
+      .pw-rows { display: grid; border-top: 1px solid var(--line); }
+      .pw-rows a { display: grid; grid-template-columns: 64px minmax(0, 1fr) 48px; align-items: center; gap: 10px; min-height: 44px;
+        border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+      .pw-code { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+      .pw-code i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+      .pw-track { display: block; min-width: 0; }
+      .pw-bar { display: flex; gap: 2px; height: 12px; min-width: 2px; border-radius: 3px; overflow: hidden; }
+      .pw-bar i { min-width: 2px; background: var(--green-2); }
+      .pw-bar .approved, .pw-bar .F { background: var(--pos-f); }
+      .pw-bar .rejected, .pw-bar .C { background: var(--pos-c); }
+      .pw-bar .A { background: var(--pos-a); }
+      .pw-bar .ok { background: var(--green); }
+      .pw-bar .no { background: #8E9891; }
+      .pw-bar .wait { background: repeating-linear-gradient(135deg, #8E9891 0 3px, var(--surface) 3px 6px); }
+      .pw-n { text-align: right; font-size: 14px; font-weight: 600; }
+    }
   `
 })
 export class PartyWeekComponent {
