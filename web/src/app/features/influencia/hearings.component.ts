@@ -10,13 +10,14 @@ import { pageTitle } from '../../core/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/text';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { FinHeadComponent, FinTab } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { LobbyNoteComponent } from './lobby-note.component';
 import { lawPath } from './laws';
-import { GROUPS, PAGE, counted, hearingUrl, joined, monthLong, monthShort, nf, ptDate } from './influencia.util';
+import { GROUPS, PAGE, counted, cutWords, hearingUrl, joined, monthLong, monthShort, nf, ownTap, phoneSignal, ptDate } from './influencia.util';
 
 type Kind = 'audiencia' | 'audicao';
 
@@ -55,7 +56,7 @@ const MONTHS_SHOWN = 16;
 @Component({
   selector: 'vp-hearings',
   standalone: true,
-  imports: [RouterLink, ClampDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, FinCountsComponent, FinNextComponent, LobbyNoteComponent],
+  imports: [RouterLink, ClampDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, FinCountsComponent, FinNextComponent, LobbyNoteComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="audicoes" [tabs]="tabs" [active]="kind()" [files]="[file()]">
@@ -100,9 +101,9 @@ const MONTHS_SHOWN = 16;
         </section>
 
         <span id="lista" class="anchor"></span>
-        <div class="filter-bar">
+        <div class="filter-bar"><vp-filter-sheet>
           <label class="search"><span class="sr-only">Procurar entidade ou assunto</span>
-            <input type="search" autocomplete="off" placeholder="Procurar entidade ou assunto — ex.: Ordem dos Médicos, habitação" [value]="q()" (input)="go({ q: $any($event.target).value.trim() || null })">
+            <input type="search" autocomplete="off" [placeholder]="phone() ? 'Procurar entidade ou assunto' : 'Procurar entidade ou assunto — ex.: Ordem dos Médicos, habitação'" [value]="q()" (input)="go({ q: $any($event.target).value.trim() || null })">
           </label>
           <label><span class="sr-only">Quem falou</span>
             <select (change)="go({ quem: $any($event.target).value || null })">
@@ -137,7 +138,7 @@ const MONTHS_SHOWN = 16;
             </select>
           </label>
           @if (active()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-        </div>
+        </vp-filter-sheet></div>
 
         <section class="sec" aria-label="Lista">
           <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? t().one : t().many }}@if (active()) { de {{ nf(all().length) }} }@if (group(); as g) { · {{ groupLabel(g) }} }@if (month(); as m) { · {{ monthLong(m) }} }@if (law(); as i) { @if (f.initiatives[i]; as ini) { · sobre <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}</a> } }
@@ -146,20 +147,25 @@ const MONTHS_SHOWN = 16;
           <vp-lobby-note>Só o que passa pelas comissões do Parlamento. Com a lei do lobby, cada entidade pública publica as reuniões que concede.</vp-lobby-note>
           <ul class="items">
             @for (h of filtered().slice(0, limit()); track h.id) {
-              <li>
+              <!-- On a phone the item is three short lines and opens in place on a tap: the whole subject, the committee, the links. -->
+              @let shut = phone() && !open().has(h.id);
+              <li [class.tap]="phone()" [class.on]="phone() && open().has(h.id)" [attr.tabindex]="phone() ? 0 : null" [attr.aria-expanded]="phone() ? open().has(h.id) : null"
+                (click)="phone() && ownTap($event) && toggle(h.id)" (keydown.enter)="phone() && ownTap($event) && toggle(h.id)">
                 <p class="item-meta">
                   <b>{{ ptDate(h.date) }}</b>
-                  @if (h.c) { <span>{{ f.committees[h.c] }}</span> }
+                  @if (h.c) { <span class="com">{{ f.committees[h.c] }}</span> }
                   <span class="grp"><i [class]="groupCls(h.g)"></i>{{ groupLabel(h.g) }}</span>
                   @if (h.status && h.status !== 'Concedida') { <span class="status">{{ h.status }}</span> }
                 </p>
-                <p class="who">@for (w of h.who; track $index; let last = $last) {<span>{{ w }}</span>@if (!last) {<span class="sep" aria-hidden="true">·</span>}}</p>
+                @if (shut) { <p class="who">{{ cutWords(joined(h.who), 64) }}</p> }
+                @else { <p class="who">@for (w of h.who; track $index; let last = $last) {<span>{{ w }}</span>@if (!last) {<span class="sep" aria-hidden="true">·</span>}}</p> }
                 @if (h.subject) {
-                  <p class="subject" [class.clamp-3]="!open().has(h.id)" (vpClamp)="hidden(h.id, $event)">{{ h.subject }}</p>
+                  <p class="subject" [class.clamp-3]="!open().has(h.id)" (vpClamp)="hidden(h.id, $event)">{{ shut ? cutWords(h.subject, 84) : h.subject }}</p>
                   @if (cut().has(h.id) || open().has(h.id)) {
                     <button type="button" class="clamp-toggle" (click)="toggle(h.id)">{{ open().has(h.id) ? 'Mostrar menos' : 'Mostrar tudo' }}</button>
                   }
                 }
+                @if (h.c) { <p class="ph-com">{{ f.committees[h.c] }}</p> }
                 <p class="item-links">
                   @for (i of h.ini; track i) {
                     @if (f.initiatives[i]; as ini) { <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}@if (ini.stage) { <span class="fase">· {{ ini.stage.label }}</span> } ›</a> }
@@ -191,6 +197,19 @@ const MONTHS_SHOWN = 16;
     .item-links .n { margin-left: auto; font-size: 12.5px; color: var(--muted); }
     .wk-tile.on { border-color: var(--green); background: var(--green-soft); }
     .wk-day.on { color: var(--green); font-weight: 600; text-decoration: underline; }
+    .ph-com { display: none; }
+    @media (max-width: 560px) {
+      .items > li.tap .item-meta .com, .items > li.tap .clamp-toggle, .item-links .n { display: none; }
+      .items > li.tap .who { font-size: 16px; }
+      .items > li.tap .subject.clamp-3 { -webkit-line-clamp: 2; color: var(--muted); }
+      .items > li.on .ph-com { display: block; margin: 0; font-size: 13px; color: var(--muted); }
+      .items .item-meta { margin: 0; }
+      /* Line 1 is the date and who spoke: the group's colour, as in the chart's legend. */
+      .grp i.ok { background: var(--green-2); }
+      .grp i.no { background: #8E9891; }
+      .grp i.wait { background: repeating-linear-gradient(135deg, #8E9891 0 2px, var(--surface) 2px 4px); outline: 1px solid var(--line-strong); }
+      .item-links .fase { margin-inline: 4px; }
+    }
   `
 })
 export class HearingsComponent {
@@ -209,6 +228,10 @@ export class HearingsComponent {
   readonly page = PAGE;
   readonly lawPath = lawPath;
   readonly limit = signal(PAGE);
+  readonly phone = phoneSignal();
+  readonly ownTap = ownTap;
+  readonly cutWords = cutWords;
+  readonly joined = joined;
 
   private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => ({
     quem: p.get('quem') ?? '', q: p.get('q') ?? '', comissao: p.get('comissao') ?? '', mes: p.get('mes') ?? '',

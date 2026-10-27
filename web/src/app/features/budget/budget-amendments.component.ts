@@ -40,7 +40,7 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
           <div><dt class="strip-l">Rejeitadas</dt><dd class="strip-n">{{ nf(b.total.value.rejected) }}</dd></div>
         </dl>
 
-        <table class="am">
+        <div class="am-scroll"><table class="am">
           <thead><tr>
             <th scope="col">Quem propôs</th><th scope="col">Propostas</th><th scope="col">Aprovadas</th><th scope="col">Em parte</th>
             <th scope="col">Rejeitadas</th><th scope="col">{{ anyPending(b) ? 'Por votar' : 'Não votadas' }}</th>
@@ -64,7 +64,25 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
               </tr>
             }
           </tbody>
-        </table>
+        </table></div>
+        <!-- Phone: the six columns as one row per proposer, its proposals split into one bar (approved, in part, rejected, the rest). -->
+        <ul class="am-list">
+          @for (g of b.groups.value; track g.key) {
+            <li>
+              <span class="am-who who">
+                @if (g.kind === 'deputies') { <span class="dep">Deputados do</span> }
+                @for (p of g.parties; track p) {
+                  <a class="ptag" [routerLink]="slug(p) ? ['/partido', slug(p)] : null" [title]="name(p)"><i [style.background]="color(p)"></i>{{ p }}</a>
+                }
+              </span>
+              <b class="am-n">{{ nf(g.counts.proposed) }} <small>propostas</small></b>
+              <span class="am-bar" aria-hidden="true">
+                <i class="ok" [style.flex-grow]="g.counts.approved"></i><i class="part" [style.flex-grow]="g.counts.partial"></i><i class="no" [style.flex-grow]="g.counts.rejected"></i><i class="rest" [style.flex-grow]="anyPending(b) ? g.counts.pending : g.counts.notVoted"></i>
+              </span>
+              <span class="am-line"><b class="ok">{{ nf(g.counts.approved) }}</b> aprovadas · {{ nf(g.counts.partial) }} em parte · <b class="no">{{ nf(g.counts.rejected) }}</b> rejeitadas@if (anyPending(b) ? g.counts.pending : g.counts.notVoted; as r) { · {{ nf(r) }} {{ anyPending(b) ? 'por votar' : 'não votadas' }} }</span>
+            </li>
+          }
+        </ul>
         @if (hasDeputies(b)) { <p class="section-note">«Deputados do» = propostas assinadas por deputados em nome próprio, não pelo grupo parlamentar.</p> }
 
         @if (b.approved.value.length) {
@@ -85,9 +103,9 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
                 @for (a of shown(); track a.id) {
                   <li>
                     <span class="item-meta"><b>Proposta {{ a.number }}</b><span>{{ labelOf(a.proposer) }}</span>@if (a.date) { <span>{{ date(a.date) }}</span> }</span>
-                    <span>@if (a.about) { {{ a.about }}: } {{ a.title }}</span>
+                    <span class="am-title">@if (a.about) { {{ a.about }}: } {{ a.title }}</span>
                     <span class="item-line"><span class="result ok">{{ a.state }}</span>
-                      @if (a.pdf) { <a [href]="a.pdf" target="_blank" rel="noopener">Texto oficial (PDF) ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a> }</span>
+                      @if (a.pdf) { <a [href]="a.pdf" target="_blank" rel="noopener"><span class="pdf-l">Texto oficial (PDF) ↗</span><span class="pdf-s">PDF ↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a> }</span>
                   </li>
                 }
               </ul>
@@ -98,15 +116,53 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
     }
   `,
   styles: `
-    section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
-    .am { width: 100%; border-collapse: collapse; font-size: 15px; }
+    section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-content: start; min-width: 0; }
+    /* Phone: six number columns do not fit a folded card; the table scrolls inside itself, not the page. */
+    .am-scroll { overflow-x: auto; min-width: 0; scrollbar-width: thin; }
+    @media (max-width: 520px) { .am th[scope="row"], .am thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--line); padding-right: 6px; } }
+    .am { width: 100%; min-width: 320px; border-collapse: collapse; font-size: 15px; }
     .am th, .am td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; }
     .am thead th { font-size: 12.5px; font-weight: 600; color: var(--muted); vertical-align: bottom; }
     .am th[scope="row"], .am thead th:first-child { text-align: left; padding-left: 0; }
     .who { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
     .dep { font-size: 12.5px; font-weight: 400; color: var(--muted); }
     .panel { display: grid; gap: 12px; }
+    .am-list { display: none; list-style: none; margin: 0; padding: 0; }
+    @media (max-width: 560px) {
+      .am-scroll { display: none; }
+      .am-list { display: grid; border-top: 1px solid var(--line); }
+      .am-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .am-n { font-size: 17px; font-weight: 600; white-space: nowrap; }
+      .am-n small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+      .am-bar { grid-column: 1 / -1; display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: var(--band); }
+      .am-bar i { display: block; min-width: 0; }
+      .am-bar .ok { background: var(--pos-f); } .am-bar .part { background: #8DC39A; } .am-bar .no { background: var(--pos-c); } .am-bar .rest { background: var(--pos-a); }
+      .am-line { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+      .am-line b { font-weight: 600; } .am-line b.ok { color: var(--pos-f); } .am-line b.no { color: var(--pos-c); }
+      /* The approved list: flush in the fold (no card inside it), the filter full width. */
+      .panel { padding: 0; border: 0; background: none; }
+      .filter { max-width: none; }
+    }
     .filter { display: grid; gap: 4px; max-width: 280px; font-size: 13px; color: var(--muted); }
+    .pdf-s { display: none; }
+    @media (max-width: 560px) {
+      /* The four totals as one line of words: "2 193 propostas  150 aprovadas  20 aprovadas em parte  1 978 rejeitadas". */
+      .strip { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; padding: 10px 0; border-bottom: 0; }
+      .strip > div { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 5px; padding: 0; border: 0; }
+      .strip .strip-n { font-size: 17px; }
+      .strip .strip-l { font-size: 14px; text-transform: lowercase; }
+      /* An approved amendment: one muted meta line, the title, then its state and the PDF on one row. */
+      .item-meta { font-size: 13px; }
+      .item-meta b { font-weight: 500; color: var(--muted); }
+      .item-meta > span::before { content: '·'; margin-right: 8px; }
+      .item-meta { column-gap: 8px; }
+      .am-title { font-size: 15px; line-height: 1.4; }
+      .item-line { flex-wrap: nowrap; justify-content: space-between; gap: 12px; }
+      .item-line .result { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+      .item-line a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 20px; font-weight: 600; text-decoration: none; }
+      .pdf-l { display: none; }
+      .pdf-s { display: inline; }
+    }
     @media (max-width: 520px) {
       .am { font-size: 13px; }
       .am th, .am td { padding: 7px 3px; }

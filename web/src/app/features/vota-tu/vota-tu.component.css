@@ -665,3 +665,17 @@
 .vt details.rule.more { padding-inline: 8px; }
 .vt details .pc span { font-size: 10px; letter-spacing: -.3px; }
 @media (max-width: 400px) { .vt .pc span { font-size: 10px; letter-spacing: -.3px; white-space: nowrap; } .vt .pc b { font-size: 12px; } }
+
+/* Phones, the hub only: no outer panel (the page is the app's screen); the featured game in the doors' shape (thumbnail on the
+   left, same size for all three), so no tall grey picture; captions at 13px. The games keep their panel. */
+@media (max-width: 560px) {
+  .vt:has(.scr.hub) { border: 0; border-radius: 0; overflow: visible; min-height: 0; }
+  .vt .scr.hub { padding: 0 0 20px; gap: 16px; }
+  .vt .hub h1 { font-size: 28px; }
+  .vt .hub .feat { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; padding: 10px; border-radius: 10px; }
+  .vt .hub .feat .pic { height: 96px; border-radius: 7px; background: var(--band); }
+  .vt .hub .feat .t { padding: 0; gap: 3px; }
+  .vt .hub .feat .t b { font-size: 22px; }
+  .vt .hub .feat .btn { grid-column: 1 / -1; }
+  .vt .hub .t small, .vt .hub .cad p { font-size: 13px; }
+}

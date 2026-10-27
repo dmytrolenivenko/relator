@@ -116,6 +116,7 @@ function heardOn(f: InfluenceFile, test: (id: string) => boolean): Map<string, {
     .steps li { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 12.5px; line-height: 1.25; color: var(--muted); }
     .steps .d { font-weight: 600; white-space: nowrap; }
     .steps .w { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 560px) { .steps li { grid-template-columns: 82px minmax(0, 1fr); } .steps .w { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } }
     .steps li.next { color: var(--ink); }
     .steps li.next .d { color: var(--green); }
   `

@@ -60,6 +60,8 @@ export const CONTRATOS_TABS: FinTab[] = [
     .fin-top { display: grid; gap: 12px; }
     .fin-top:empty { display: none; }
     @media (max-width: 560px) { .fin-tabs { gap: 4px 18px; } .fin-tabs a { font-size: 16px; } }
+    /* Narrow phones: the grey line under each tab is the part that gets cut mid-word; the tab names alone fit. */
+    @media (max-width: 360px) { .fin-tabs a small { display: none; } }
   `
 })
 export class FinHeadComponent {

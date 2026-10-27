@@ -46,7 +46,8 @@
 
   @if (summary(); as s) {
     <section class="numbers" aria-labelledby="numbers-title">
-      <div class="section-head"><h2 id="numbers-title">A legislatura em números</h2></div>
+      <div class="section-head"><h2 id="numbers-title">A legislatura em números</h2>
+        <vp-src class="all" [items]="numbersItems()" title="A legislatura em números" /></div>
       <ul class="strip">
         @for (t of numbers(); track t.label) {
           <li>
@@ -75,6 +76,7 @@
             <div class="item-meta">
               <b>{{ a.type.value }} {{ a.number }}</b>
               <span>{{ date(a.finalDate.value) }}</span>
+              <span class="by">{{ authors(a) }}</span>
               <vp-src [items]="approvedItems(a)" [title]="a.type.value + ' ' + a.number" />
             </div>
             <a class="item-title" [routerLink]="['/iniciativa', a.iniId]">{{ a.title.value }}</a>

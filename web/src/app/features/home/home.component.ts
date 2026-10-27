@@ -64,6 +64,10 @@ export class HomeComponent {
     ];
   });
 
+  /** Phones: one "Fontes" for the whole block instead of one per number (the same four receipts). */
+  readonly numbersItems = computed<ReceiptItem[]>(() =>
+    this.numbers().map(t => ({ label: t.label, value: String(t.fact.value), src: t.fact.src, verifyUrl: t.verifyUrl })));
+
   readonly date = ptDate;
   readonly groupsUrl = GROUPS_URL;
   readonly registerUrl = REGISTER_URL;

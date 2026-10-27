@@ -40,7 +40,7 @@ import { InfluenceService } from './influence.service';
     :host { display: block; min-width: 0; }
     /* min-width 0 all the way down: on a phone the row scrolls inside itself and must never widen the page. */
     .sn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; margin-bottom: 22px; }
-    .sn-hub { justify-self: start; font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 2px 0; }
+    .sn-hub { justify-self: start; flex: none; white-space: nowrap; font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 2px 0; }
     .sn-hub:hover { color: var(--green); }
     .sn-hub::after { content: ' ›'; }
     .sn-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
@@ -55,15 +55,21 @@ import { InfluenceService } from './influence.service';
     .sn-n { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .sn-n b { margin-right: 5px; font-weight: 600; color: var(--ink); }
     .on .sn-n b { color: var(--green); }
-    /* Phones: one row that scrolls sideways, the chosen card brought into view. */
+    /* Phones: no sideways scroll (it always left a card cut off at an edge). The cards wrap to a second row where they must,
+       names only: the grey line under each name does not fit a phone, and the page title right below says the same. */
     @media (max-width: 720px) {
-      .sn { margin-bottom: 16px; margin-inline: -16px; }
-      .sn-top { padding-inline: 16px; }
-      .sn-row { grid-auto-columns: max-content; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px 16px 4px; scroll-padding-inline: 16px; }
-      .sn-row::-webkit-scrollbar { display: none; }
-      .sn-card { scroll-snap-align: start; padding: 8px 14px 9px; }
-      .sn-l { font-size: 15.5px; }
+      .sn { margin-bottom: 16px; }
+      .sn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      /* Four screens (Parlamento): one row where they fit; on narrower phones two by two, never three and one left alone. */
+      .sn-row:has(> :nth-child(4):last-child) { flex-wrap: nowrap; }
+      .sn-row:has(> :nth-child(4):last-child) > .sn-card { padding-inline: 10px; }
+      .sn-card { flex: 1 1 auto; justify-content: center; min-height: 40px; padding: 6px 14px; text-align: center; align-content: center; border-color: var(--line); border-radius: 999px; }
+      .sn-card.on { background: var(--green); border-color: var(--green); box-shadow: none; }
+      .sn-card.on .sn-l { color: #fff; }
+      .sn-n { display: none; }
+      .sn-l { font-size: 14.5px; }
     }
+    @media (max-width: 380px) { .sn-row:has(> :nth-child(4):last-child) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   `
 })
 export class SectionNavComponent implements OnDestroy {

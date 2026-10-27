@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 
 /** One month: its columns' values by way of awarding (the four kinds), already in the unit the chart shows. */
 export interface MonthItem { key: string; label: string; values: number[]; text: string }
@@ -21,7 +21,7 @@ export interface MonthItem { key: string; label: string; values: number[]; text:
               @for (s of m.segs; track $index) { <i [style.flex-grow]="s.v" [style.background]="s.color" [attr.title]="s.name + ': ' + money(s.v)"></i> }
             </span>
           </span>
-          <span class="lab">{{ m.label }}</span>
+          <span class="lab"><span>{{ m.head }}</span>@if (m.tail) { <small>{{ m.tail }}</small> }</span>
         </button>
       }
     </div>
@@ -45,9 +45,17 @@ export interface MonthItem { key: string; label: string; values: number[]; text:
     .mo.dim .stack { opacity: .35; }
     .mo:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
     @keyframes ms-rise { from { transform: scaleY(0); } }
-    /* A narrow chart (a card, a phone): the month names stand on end, one per column, and the totals hide. */
-    @container (max-width: 520px) { .top { display: none; } .mo.peak .top, .mo.on .top { display: block; } .lab { font-size: 10.5px; padding-top: 0; padding-bottom: 6px; writing-mode: vertical-rl; transform: rotate(180deg); } }
-    @media (max-width: 560px) { .cal { height: 240px; gap: 3px; } .top { display: none; } .lab { font-size: 10.5px; } .mo:not(.on) .lab { writing-mode: vertical-rl; transform: rotate(180deg); padding-top: 0; padding-bottom: 6px; } }
+    .lab > span, .lab > small { display: inline; }
+    .lab > small { margin-left: .25em; font-size: inherit; }
+    /* A narrow chart (a card, a phone): one total (the peak or the chosen month), and the month over its year in two short lines,
+       flat, never standing on end. */
+    @container (max-width: 520px) {
+      .top { display: none; } .mo.peak .top, .mo.on .top { display: block; }
+      .lab { display: grid; justify-items: center; gap: 0; padding-top: 5px; font-size: 11px; line-height: 1.15; border-top-color: var(--line); }
+      .lab > small { margin: 0; font-size: 10px; color: var(--muted); }
+      .mo.on .lab > small { color: var(--ink); }
+    }
+    @media (max-width: 560px) { .cal { height: var(--cal-h-phone, 190px); gap: 4px; } .plot { padding-top: 20px; } .stack i:last-child { border-radius: 4px 4px 1px 1px; } }
     @media (prefers-reduced-motion: reduce) { .stack { animation: none; transition: none; } }
   `
 })
@@ -64,15 +72,17 @@ export class MonthStackComponent {
   /** A segment's tooltip, in the chart's unit (euros by default). */
   readonly format = input<(v: number) => string>(v => v >= 1e6 ? (v / 1e6).toFixed(1).replace('.', ',') + ' M€' : Math.round(v / 1e3) + ' mil €');
   readonly pick = output<string>();
+  /** On a phone a chart scaled to a reference (61% of the approved budget) left its top third empty: there the tallest month fills it. */
+  private readonly phone = signal(typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches);
   money(v: number): string { return this.format()(v); }
 
   readonly cols = computed(() => {
     const only = this.only();
     const vals = (m: MonthItem) => m.values.map((v, i) => only === null || only === i ? v : 0);
     const totals = this.months().map(m => vals(m).reduce((s, v) => s + v, 0));
-    const max = Math.max(1, this.scale() ?? 0, ...totals);
+    const max = Math.max(1, this.phone() ? 0 : this.scale() ?? 0, ...totals);
     return this.months().map((m, i) => ({
-      key: m.key, label: m.label, text: m.text, h: 100 * totals[i] / max, peak: totals[i] === max,
+      key: m.key, label: m.label, head: m.label.split(' ')[0], tail: m.label.split(' ').slice(1).join(' '), text: m.text, h: 100 * totals[i] / max, peak: totals[i] === max,
       segs: vals(m).map((v, k) => ({ v, color: this.colors()[k], name: this.names()[k] })).filter(s => s.v > 0)
     }));
   });

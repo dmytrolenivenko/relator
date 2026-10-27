@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -11,7 +12,7 @@ import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { LAW_LISTS, LAW_STEPS, LAW_URLS, daysBetween, nextStep } from './lobby-law';
-import { nf, ptDate, todayIso } from './influencia.util';
+import { nf, phoneSignal, ptDate, todayIso } from './influencia.util';
 
 /** The day the law came into force: what Parliament's committees published since then is the first list it shaped. */
 const IN_FORCE = '2026-07-27';
@@ -25,7 +26,7 @@ const IN_FORCE = '2026-07-27';
 @Component({
   selector: 'vp-lobby-law-page',
   standalone: true,
-  imports: [RouterLink, InfoComponent, RevealDirective, SourceChipComponent, FinHeadComponent, FinCountsComponent, FinNextComponent],
+  imports: [NgTemplateOutlet, RouterLink, InfoComponent, RevealDirective, SourceChipComponent, FinHeadComponent, FinCountsComponent, FinNextComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="lei-do-lobby">
@@ -51,6 +52,8 @@ const IN_FORCE = '2026-07-27';
 
       <section class="sec" aria-labelledby="h-lists">
         <div class="section-head"><h2 id="h-lists">O que passa a ser público</h2></div>
+        <!-- A phone says the check once for the three lists, not once per list. -->
+        @if (watch(); as w) { @if (!w.error && unpublished) { <p class="checked-all">Verificado a {{ w.when }}</p> } }
         <ul class="lists">
           @for (l of lists; track l.key) {
             <li>
@@ -74,8 +77,22 @@ const IN_FORCE = '2026-07-27';
         </details>
       </section>
 
-      <section class="sec" aria-labelledby="h-here">
-        <div class="section-head"><h2 id="h-here">Como o Relator se prepara</h2>@if (watchItems().length) { <vp-src [items]="watchItems()" title="Verificação automática" /> }</div>
+      <!-- On a phone, how Relator gets ready is a fold: only some readers want it. -->
+      @if (phone()) {
+        <details class="fold prep">
+          <summary>Como o Relator se prepara</summary>
+          <div class="fold-body">
+            @if (watchItems().length) { <vp-src [items]="watchItems()" title="Verificação automática" /> }
+            <ng-container *ngTemplateOutlet="prep" />
+          </div>
+        </details>
+      } @else {
+        <section class="sec" aria-labelledby="h-here">
+          <div class="section-head"><h2 id="h-here">Como o Relator se prepara</h2>@if (watchItems().length) { <vp-src [items]="watchItems()" title="Verificação automática" /> }</div>
+          <ng-container *ngTemplateOutlet="prep" />
+        </section>
+      }
+      <ng-template #prep>
         @if (watch(); as w) {
           <p class="watch" [class.new]="w.unknown.length" [class.err]="w.error">
             @if (w.error) { Não foi possível verificar o catálogo de dados abertos do Parlamento na última atualização ({{ w.when }}). Volta a ser verificado na próxima. }
@@ -88,7 +105,7 @@ const IN_FORCE = '2026-07-27';
           <li>Uma organização só se liga a outra página por um número oficial: o número RTRI ou o NIF, nunca pela semelhança do nome.</li>
           <li>Uma reunião só se liga a uma lei quando o registo cita essa lei. Tudo o resto é «mesmo tema», nunca «influenciou».</li>
         </ul>
-      </section>
+      </ng-template>
 
       <vp-fin-next section="influencia" screen="lei-do-lobby">Fontes: Diário da República (Lei n.º 5-A/2026 e Lei n.º 37-A/2026) e Assembleia da República.</vp-fin-next>
     </div>
@@ -130,11 +147,29 @@ const IN_FORCE = '2026-07-27';
     .facts { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 72ch; font-size: 15px; line-height: 1.5; color: var(--ink); }
     .fold summary { cursor: pointer; font-weight: 600; color: var(--green); }
     .fold[open] summary { margin-bottom: 8px; }
+    .checked-all { display: none; }
     @media (max-width: 560px) {
       .step { grid-template-columns: minmax(0, 1fr); padding-left: 26px; }
       .step::before { left: 5px; }
       .step::after { left: 0; }
       .step-body { padding-left: 0; }
+      /* The three lists: rows between hairlines, one check date for all, the state as plain words, no field chips. */
+      .checked-all { display: block; margin: -4px 0 0; font-size: 13px; color: var(--muted); }
+      .lists { gap: 0; margin-inline: -16px; }
+      .lists > li:last-child { border-bottom: 0; }
+      /* The two folds meet the lists and each other on one hairline, as a settings list. */
+      .lists + .fold { margin-top: -12px; }
+      details.prep { margin-top: -29px; }
+      .lists > li { gap: 4px; padding: 16px; border-radius: 0; background: none; border-bottom: 1px solid var(--line); }
+      .l-k { font-size: 17px; }
+      .l-state { padding: 0; background: none; font-weight: 400; font-size: 13px; }
+      .l-state.live { padding: 0; background: none; color: var(--green); font-weight: 600; }
+      .l-checked, .lists .tags { display: none; }
+      .l-what { font-size: 14.5px; }
+      .l-go { display: inline-flex; align-items: center; min-height: 44px; margin: 0; }
+      .fold .fold-body vp-src { justify-self: start; }
+      .watch { padding: 0; background: none; font-size: 14.5px; }
+      .facts { font-size: 14.5px; }
     }
   `
 })
@@ -147,6 +182,9 @@ export class LobbyLawPageComponent {
   readonly next = nextStep(this.today);
   readonly days = this.next ? daysBetween(this.today, this.next.date) : 0;
   lawUrl(law: keyof typeof LAW_URLS): string | null { return LAW_URLS[law]; }
+  readonly phone = phoneSignal();
+  /** Some list still waits for its file: only then is a "Verificado a" worth saying. */
+  readonly unpublished = LAW_LISTS.some(l => !l.published);
 
   /** The automatic watch on Parliament's open-data catalogue (tools/lib/law-outcome.mjs CATALOGUE_RULE), from the last update. */
   readonly watch = computed(() => {

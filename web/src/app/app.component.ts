@@ -26,6 +26,15 @@ const MENU = [
   { label: 'Sobre', link: '/sobre', segments: ['sobre'] }
 ];
 
+/** Phones: the app's tab bar at the bottom of the screen (the sections, home and search; Sobre and the rest sit in the footer). */
+const TABS = [
+  { label: 'Início', link: '/', segments: [''], icon: 'M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z' },
+  { label: 'Parlamento', link: SECTIONS.parlamento.hub, segments: allSegments('parlamento'), icon: 'M3 9.5 12 4l9 5.5M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3.5 20h17' },
+  { label: 'Finanças', link: SECTIONS.financas.hub, segments: allSegments('financas'), icon: 'M17.5 6.6A6.8 6.8 0 1 0 17.5 17.4M4.5 10.5h9M4.5 13.5h9' },
+  { label: 'Influência', link: SECTIONS.influencia.hub, segments: allSegments('influencia'), icon: 'M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM15.5 11a3 3 0 1 0 0-6M3 20a5.5 5.5 0 0 1 11 0M13.5 14.6A5.5 5.5 0 0 1 21 20' },
+  { label: 'Procurar', link: '/procurar', segments: ['procurar'], icon: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20' }
+];
+
 /** Every first address segment that belongs to a section. */
 function allSegments(key: SectionKey): string[] {
   const s = SECTIONS[key];
@@ -83,7 +92,7 @@ const SOURCES = [
       <div class="page-top">
         @if (checked.at(); as t) {
           <span class="checked-row">
-            <a class="checked" routerLink="/sobre" fragment="fontes" title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</a>
+            <a class="checked" routerLink="/sobre" fragment="fontes" title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes."><span class="long">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</span><span class="short">Verificado a {{ t | date:'d MMM, HH:mm':'':'pt' }}</span></a>
             <!-- How to check anything yourself: on every page, for whoever doubts a number (the landing text stays short). -->
             <vp-info label="Como verificar">Todos os números vêm dos ficheiros públicos da Assembleia da República e do Tribunal Constitucional,
               lidos diretamente. Cada «Fonte» abre o ficheiro, o campo e a regra de onde o número veio.</vp-info>
@@ -128,7 +137,8 @@ const SOURCES = [
             <li><a routerLink="/empresas">Para empresas</a></li>
           </ul>
         </nav>
-        <div>
+        <a class="phone-src" routerLink="/sobre" fragment="fontes">Fontes oficiais ›</a>
+        <div class="src-cols">
           <h2>Fontes oficiais</h2>
           <p class="pub">Assembleia da República · <a [href]="arOpenData" target="_blank" rel="noopener">Dados Abertos ↗</a></p>
           <ul>
@@ -145,6 +155,14 @@ const SOURCES = [
         </div>
       </div>
     </div></footer>
+    <!-- Phones: the sections as an app's tab bar, always at hand (the header keeps the brand and Vota tu). -->
+    <nav class="tabbar" aria-label="Secções">
+      @for (t of tabs; track t.link) {
+        <a [routerLink]="t.link" [class.on]="t.segments.includes(section())" [attr.aria-current]="t.segments.includes(section()) ? 'page' : null">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="t.icon" /></svg><span>{{ t.label }}</span>
+        </a>
+      }
+    </nav>
     <vp-receipt-panel />
   `,
   styles: `
@@ -286,12 +304,39 @@ const SOURCES = [
     footer a { color: var(--muted); }
     footer a.brand { color: var(--ink); text-decoration: none; }
     .nowrap { white-space: nowrap; }
+    .checked .short, .phone-src, .tabbar { display: none; }
+    /*
+     * Phones: an app's frame. The sections live in a tab bar at the bottom (so the header drops the magnifier and the menu button:
+     * brand and Vota tu only); the "verified" note is one short line; the footer keeps its pages and points to the sources page.
+     */
+    @media (max-width: 560px) {
+      .search, .burger, .top nav { display: none !important; }
+      .checked .long { display: none; }
+      .checked .short { display: inline; }
+      .tabbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+        padding-bottom: env(safe-area-inset-bottom); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+        border-top: 1px solid var(--line); }
+      .tabbar a { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 56px; padding: 6px 0 5px; color: var(--muted);
+        font: 600 10.5px/1.1 var(--sans); letter-spacing: .01em; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+      .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .tabbar a.on { color: var(--green); }
+      .tabbar a.on svg { stroke-width: 2.2; }
+      .tabbar a:active { background: var(--band); }
+      footer { padding-bottom: var(--tabbar-h); }
+      .foot { padding-block: 24px 28px; }
+      .cols { gap: 18px; }
+      footer nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+      footer nav li a { display: inline-block; padding: 6px 0; }
+      .src-cols { display: none; }
+      .phone-src { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--green); }
+    }
     footer a:hover { color: var(--green); }
   `
 })
 export class AppComponent {
   readonly loadError = inject(LoadErrorService);
   readonly menu = MENU;
+  readonly tabs = TABS;
   readonly back = inject(BackService);
   readonly votaTuLobby = inject(VotaTuLobbyService);
   readonly checked = inject(PageCheckedService);

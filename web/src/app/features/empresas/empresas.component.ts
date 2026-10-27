@@ -104,6 +104,23 @@ import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
     textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; font: inherit; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; resize: vertical; }
     .fb-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
     .ok { color: var(--green); font-weight: 600; }
+    /* Phones: the six screens as rows between hairlines (name, the question it answers, a chevron), the whole row a link;
+       the longer description is on the screen itself. */
+    @media (max-width: 560px) {
+      h1 { font-size: 28px; }
+      h2 { font-size: 20px; }
+      .lede { font-size: 16px; }
+      .cards { gap: 0; border-top: 1px solid var(--line); }
+      .cards a { position: relative; gap: 2px; min-height: 56px; padding: 12px 28px 12px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+      .cards a:hover { background: none; }
+      .cards a::after { content: '›'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--muted); }
+      .cards b { order: -1; font-size: 16px; }
+      .cards i { font-size: 13px; }
+      .cards span { display: none; }
+      .box input, .box button { min-height: 48px; }
+      .box input { width: 0; }
+      .box button { flex: none; padding: 0 16px; }
+    }
   `
 })
 export class EmpresasComponent {

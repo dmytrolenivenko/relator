@@ -13,7 +13,8 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { fold } from '../../core/text';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { LobbyNoteComponent } from './lobby-note.component';
-import { PAGE, counted, euUrl, moneyText, nf, ptDate } from './influencia.util';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { PAGE, counted, euUrl, moneyText, nf, ownTap, phoneSignal, ptDate } from './influencia.util';
 
 /** "0.75" → "0,75". */
 const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDigits: 2 });
@@ -27,7 +28,7 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
 @Component({
   selector: 'vp-eu-register',
   standalone: true,
-  imports: [InfoComponent, SourceChipComponent, BarsComponent, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent],
+  imports: [InfoComponent, SourceChipComponent, BarsComponent, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="registo-ue" [files]="[file()]">
@@ -58,9 +59,9 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
       </section>
 
       <span id="lista" class="anchor"></span>
-      <div class="filter-bar">
+      <div class="filter-bar"><vp-filter-sheet>
         <label class="search"><span class="sr-only">Procurar organização ou cliente</span>
-          <input type="search" autocomplete="off" [value]="query()" (input)="set(query, $any($event.target).value)" placeholder="Procurar organização, sigla ou cliente — ex.: Galp, APED, consultoria">
+          <input type="search" autocomplete="off" [value]="query()" (input)="set(query, $any($event.target).value)" [placeholder]="phone() ? 'Procurar organização' : 'Procurar organização, sigla ou cliente — ex.: Galp, APED, consultoria'">
         </label>
         <label><span class="sr-only">Categoria</span>
           <select (change)="set(category, $any($event.target).value)">
@@ -75,7 +76,7 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
           </select>
         </label>
         @if (active()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
-      </div>
+      </vp-filter-sheet></div>
 
       <section class="sec" aria-label="Lista">
       <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} }
@@ -85,12 +86,18 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
 
       <ul class="items">
         @for (r of shown(); track r.id) {
-          <li>
-            <p class="item-meta"><b>{{ r.category }}</b>@if (r.form) { <span>{{ r.form }}</span> }<span>N.º {{ r.id }}</span>
-              @if (r.registered) { <span>Inscrita a {{ ptDate(r.registered) }}</span> }
-              @if (r.updated) { <span>Atualizada a {{ ptDate(r.updated) }}</span> }
+          <!-- On a phone the row is its category, its name and one line of what it declares; a tap opens the rest in place. -->
+          <li [class.tap]="phone()" [class.on]="phone() && opened().has(r.id)" [attr.tabindex]="phone() ? 0 : null" [attr.aria-expanded]="phone() ? opened().has(r.id) : null"
+            (click)="phone() && ownTap($event) && toggle(r.id)" (keydown.enter)="phone() && ownTap($event) && toggle(r.id)">
+            <p class="item-meta"><b>{{ r.category }}</b>@if (r.form) { <span class="reg">{{ r.form }}</span> }<span class="reg">N.º {{ r.id }}</span>
+              @if (r.registered) { <span class="reg">Inscrita a {{ ptDate(r.registered) }}</span> }
+              @if (r.updated) { <span class="reg">Atualizada a {{ ptDate(r.updated) }}</span> }
             </p>
             <p class="who">{{ r.name }}@if (r.acronym && r.acronym !== r.name) { <span class="sep" aria-hidden="true">·</span><span>{{ r.acronym }}</span> }</p>
+            @if (phone()) {
+              @if (sum(r); as s) { <p class="sum">{{ s }}</p> }
+              <p class="reg-ph">@if (r.form) { {{ r.form }} · }N.º {{ r.id }}@if (r.registered) { · inscrita a {{ ptDate(r.registered) }} }@if (r.updated) { · atualizada a {{ ptDate(r.updated) }} }</p>
+            }
             <dl class="facts">
               @if (yearText(r); as y) { <div><dt>Ano declarado</dt><dd>{{ y }}</dd></div> }
               @if (money(r.costs); as m) { <div><dt>Custos de representação</dt><dd>{{ m }}</dd></div> }
@@ -101,11 +108,12 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
             </dl>
             @if (r.represents) { <p class="note">{{ r.represents }}</p> }
             @if (r.interests.length) {
-              @if (unfolded().has(r.id) || r.interests.length <= 6) {
+              @let cap = phone() ? 2 : 6;
+              @if (unfolded().has(r.id) || r.interests.length <= cap) {
                 <p class="tags">@for (i of r.interests; track i) { <span>{{ i }}</span> }</p>
               } @else {
-                <p class="tags">@for (i of r.interests.slice(0, 6); track i) { <span>{{ i }}</span> }
-                  <button type="button" class="clamp-toggle" (click)="unfold(r.id)">Mais {{ r.interests.length - 6 }}</button></p>
+                <p class="tags">@for (i of r.interests.slice(0, cap); track i) { <span>{{ i }}</span> }
+                  <button type="button" class="clamp-toggle" (click)="unfold(r.id)">{{ phone() ? '+' : 'Mais ' }}{{ r.interests.length - cap }}</button></p>
               }
             }
             @if (r.clients.length) {
@@ -149,7 +157,21 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
     }
     </div>
   `,
-  styleUrls: ['./influencia-list.css']
+  styleUrls: ['./influencia-list.css'],
+  styles: `
+    .reg-ph { margin: 0; font-size: 13px; color: var(--muted); }
+    @media (max-width: 560px) {
+      .items .item-meta { margin: 0; }
+      .items .item-meta .reg { display: none; }
+      .items .who { font-size: 16px; }
+      .sum { margin: 0; font-size: 13px; color: var(--muted); }
+      /* Opened, the facts say it in full; the register's own data closes the detail, just above its links. */
+      .items > li.on > .sum { display: none; }
+      .items > li.on > .reg-ph { order: 1; }
+      .items > li.on > .item-links { order: 2; }
+      .facts dd { font-size: 14.5px; }
+    }
+  `
 })
 export class EuRegisterComponent {
   private readonly route = inject(ActivatedRoute);
@@ -238,6 +260,19 @@ export class EuRegisterComponent {
 
   readonly unfolded = signal(new Set<string>());
   unfold(id: string): void { this.unfolded.set(new Set(this.unfolded()).add(id)); }
+
+  /* ---------- a phone: rows closed by default, opened in place by a tap */
+  readonly phone = phoneSignal();
+  readonly ownTap = ownTap;
+  readonly opened = signal(new Set<string>());
+  toggle(id: string): void { const s = new Set(this.opened()); s.has(id) ? s.delete(id) : s.add(id); this.opened.set(s); }
+  /** "Custos 500 000 € a 599 999 € · 2 pessoas": what a closed row says, the costs first, else the budget, else the revenue. */
+  sum(r: EuRegistrant): string {
+    const m = moneyText(r.costs), b = moneyText(r.budget), v = moneyText(r.revenue);
+    const p = [m ? 'Custos ' + m : b ? 'Orçamento ' + b : v ? 'Receitas ' + v : ''];
+    if (r.people != null) p.push(`${dec(r.people)} ${r.people === 1 ? 'pessoa' : 'pessoas'}`);
+    return p.filter(Boolean).join(' · ');
+  }
 
   yearText(r: EuRegistrant): string | null {
     return r.year?.from && r.year?.to ? `${ptDate(r.year.from)} a ${ptDate(r.year.to)}` : null;

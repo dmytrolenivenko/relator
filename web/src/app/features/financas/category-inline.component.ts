@@ -30,6 +30,10 @@ import { marketsOf } from './categoria.util';
   styles: `
     :host { display: grid; gap: 16px; min-width: 0; }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
+    @media (max-width: 560px) {
+      /* The way on: a pill button, not a small underlined link. */
+      .strip-go { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 22px; background: var(--surface); font-size: 14px; text-decoration: none; }
+    }
   `
 })
 export class CategoryInlineComponent {

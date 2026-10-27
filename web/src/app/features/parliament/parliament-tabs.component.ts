@@ -14,6 +14,7 @@ type Tab = 'partidos' | 'deputados' | 'votacoes' | 'iniciativas';
   styles: `
     :host { display: block; }
     h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
+    @media (max-width: 560px) { h1 { font-size: 28px; line-height: 1.15; } }
   `
 })
 export class ParliamentTabsComponent {

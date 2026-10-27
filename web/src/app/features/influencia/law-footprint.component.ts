@@ -32,6 +32,8 @@ interface Step {
   vote?: LawVote;
   /** The law it became: "Lei n.º 64/2026". */
   law?: string;
+  /** Same committee as the step before: a phone says it once, as a heading over its run of steps. */
+  same?: boolean;
 }
 
 const KIND: Record<Kind, string> = {
@@ -61,7 +63,7 @@ const SHOWN = 8;
   imports: [RouterLink, SourceChipComponent, InfoComponent, VoteBarComponent],
   template: `
     @if (view(); as v) {
-      <section class="fp" [attr.aria-labelledby]="bare() ? null : 'h-ouvidos'" [attr.aria-label]="bare() ? 'Quem foi ouvido' : null">
+      <section class="fp" [class.bare]="bare()" [attr.aria-labelledby]="bare() ? null : 'h-ouvidos'" [attr.aria-label]="bare() ? 'Quem foi ouvido' : null">
         @if (!bare()) {
           <div class="section-head"><h2 id="h-ouvidos">Quem foi ouvido e o que mudou</h2><vp-src [items]="v.items" title="Quem foi ouvido e o que mudou nesta iniciativa" /></div>
         }
@@ -74,10 +76,11 @@ const SHOWN = 8;
           @if (v.amendments) { <span><b>{{ nf(v.amendments) }}</b> {{ v.amendments === 1 ? 'proposta de alteração' : 'propostas de alteração' }}</span> }
           @if (v.law) { <span><b>{{ v.law }}</b></span> }
           @if (bare()) { <vp-src [items]="v.items" title="Quem foi ouvido sobre esta lei" /> }
-          <vp-info label="Sobre esta pegada">A pegada desta lei como os ficheiros do Parlamento a registam hoje: os pareceres que as comissões pediram e receberam, os contributos escritos, as audições e audiências cujo registo cita esta lei e a apreciação pública; depois, o que mudou no texto (propostas de alteração, texto de substituição, quadro comparativo, texto final), como votou cada grupo e o diploma publicado. Tudo ligado à lei pelo identificador oficial, cada passo com o documento oficial. Uma reunião que não cita a lei não aparece aqui. A lei do lobby (Lei n.º 5-A/2026) vai obrigar a publicar a pegada completa.</vp-info>
+          <vp-info label="Sobre esta pegada">{{ about }}</vp-info>
         </p>
         <ol class="fp-line">
           @for (s of v.steps; track s.key) {
+            @if (s.committee && !s.same) { <li class="com">{{ s.committee }}</li> }
             <li [class]="'step ' + s.kind">
               <time [attr.datetime]="s.date">{{ ptDate(s.date) }}</time>
               <div class="step-body">
@@ -118,10 +121,12 @@ const SHOWN = 8;
           }
         </ol>
         @if (bare()) {
+          <!-- On a phone: one row of buttons, short words, with the sources and the note that sat on the counts line. -->
           <p class="goes">
-            @if (v.hearings) { <a [routerLink]="'/audicoes'" [queryParams]="{ ini: iniId() }">{{ v.hearings === 1 ? 'A audição' : 'As ' + v.hearings + ' audições' }} desta lei em Audições ›</a> }
-            @if (v.audiences) { <a [routerLink]="'/audiencias'" [queryParams]="{ ini: iniId() }">{{ v.audiences === 1 ? 'A audiência' : 'As ' + v.audiences + ' audiências' }} em Audiências ›</a> }
-            <a [routerLink]="['/iniciativa', iniId()]">Página da iniciativa, com o texto e as votações ›</a>
+            @if (v.hearings) { <a [routerLink]="'/audicoes'" [queryParams]="{ ini: iniId() }"><span class="pc">{{ v.hearings === 1 ? 'A audição' : 'As ' + v.hearings + ' audições' }} desta lei em Audições ›</span><span class="ph">{{ v.hearings === 1 ? '1 audição' : v.hearings + ' audições' }} ›</span></a> }
+            @if (v.audiences) { <a [routerLink]="'/audiencias'" [queryParams]="{ ini: iniId() }"><span class="pc">{{ v.audiences === 1 ? 'A audiência' : 'As ' + v.audiences + ' audiências' }} em Audiências ›</span><span class="ph">{{ v.audiences === 1 ? '1 audiência' : v.audiences + ' audiências' }} ›</span></a> }
+            <a [routerLink]="['/iniciativa', iniId()]"><span class="pc">Página da iniciativa, com o texto e as votações ›</span><span class="ph">Página da iniciativa ›</span></a>
+            <span class="ph src"><vp-src [items]="v.items" title="Quem foi ouvido sobre esta lei" /><vp-info label="Sobre esta pegada">{{ about }}</vp-info></span>
           </p>
         }
       </section>
@@ -163,11 +168,37 @@ const SHOWN = 8;
     .step-link { justify-self: start; font-size: 13px; font-weight: 600; }
     .link { margin-left: 6px; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .goes { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; font-size: 14px; }
+    .com, .ph { display: none; }
     @media (max-width: 560px) {
-      .step { grid-template-columns: minmax(0, 1fr); padding-left: 22px; }
+      .step { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 0; padding-left: 22px; }
       .step::before { left: 4px; top: 8px; }
-      .step::after { left: 0; }
-      .step-body { padding-left: 0; }
+      .step::after { left: 0; top: 5px; }
+      .step.diploma::after { left: -2px; top: 3px; }
+      .bare .step::after { box-shadow: 0 0 0 3px var(--band); }
+      /* One line per step: the date in bold, then what happened; everything else full width under it. */
+      .step-body { display: contents; }
+      .step-body > :not(.step-k) { grid-column: 1 / -1; }
+      time { font-size: 14px; color: var(--ink); padding: 0; }
+      .step-k { font-size: 14px; font-weight: 400; color: var(--ink); }
+      .step-k::before { content: '·'; padding-inline: 6px; color: var(--muted); }
+      /* The committee once, over its run of steps, not in grey under every one. */
+      .step-k small { display: none; }
+      .com { display: block; position: relative; padding: 2px 0 10px 22px; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.35; }
+      .com::before { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+      .fp-line > .com:first-child::before { top: 8px; }
+      .step-who { font-size: 14px; font-weight: 400; line-height: 1.5; }
+      .step-txt { font-size: 13.5px; }
+      .state.open { padding: 0; background: none; color: var(--green); font-weight: 600; }
+      .fp-sum { gap: 2px 12px; font-size: 13px; }
+      .fp-sum b { font-size: 15px; }
+      .bare .fp-sum > :is(vp-src, vp-info) { display: none; }
+      /* The way on: one row of buttons. */
+      .goes { gap: 8px; }
+      .goes .pc { display: none; }
+      .goes .ph { display: inline; }
+      .goes > a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+        background: var(--surface); font-size: 14px; text-decoration: none; }
+      .goes > .src { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
     }
   `
 })
@@ -180,6 +211,7 @@ export class LawFootprintComponent {
   readonly nf = nf;
   readonly ptDate = ptDate;
   readonly SHOWN = SHOWN;
+  readonly about = 'A pegada desta lei como os ficheiros do Parlamento a registam hoje: os pareceres que as comissões pediram e receberam, os contributos escritos, as audições e audiências cujo registo cita esta lei e a apreciação pública; depois, o que mudou no texto (propostas de alteração, texto de substituição, quadro comparativo, texto final), como votou cada grupo e o diploma publicado. Tudo ligado à lei pelo identificador oficial, cada passo com o documento oficial. Uma reunião que não cita a lei não aparece aqui. A lei do lobby (Lei n.º 5-A/2026) vai obrigar a publicar a pegada completa.';
   private readonly today = todayIso();
 
   readonly all = signal(new Set<string>());
@@ -239,6 +271,7 @@ export class LawFootprintComponent {
     if (o.diploma?.date) steps.push({ key: 'diploma', date: o.diploma.date, kind: 'diploma', committee: null, who: [], law, page: o.diploma.url ?? undefined });
     if (!steps.length) return null;
     steps.sort((a, b) => (a.date ?? '9').localeCompare(b.date ?? '9') || a.key.localeCompare(b.key));
+    steps.forEach((s, i) => s.same = !!s.committee && s.committee === steps[i - 1]?.committee);
 
     const opinions = f.opinions.filter(x => x.ini === id);
     const asked = opinions.reduce((s, o) => s + o.asked.length, 0), got = opinions.reduce((s, o) => s + o.got.length, 0);

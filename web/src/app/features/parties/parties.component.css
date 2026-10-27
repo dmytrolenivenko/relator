@@ -70,6 +70,24 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .rank-meta vp-src { margin-left: 4px; }
 .rank-who .uncounted { margin: 4px 0 0; font-size: 12.5px; }
 
+/*
+ * Phones: one calm row per party: the logo, "CODE · name", the number on the right, the bar under. The leader, the row's Fontes
+ * and the parts' key move off the row (the party's page has them; the section's Fonte stays in its heading).
+ */
+@media (max-width: 560px) {
+  :host { gap: 40px; }
+  .rank-row { gap: 4px 12px; padding: 12px 0; }
+  .rank-name { font-size: 16px; }
+  .rank-name .full { font-size: 14px; }
+  .rank-name .full::before { content: '· '; }
+  .rank-meta, .part-key, .part-n { display: none; }
+  .rank-value { font-size: 18px; }
+  .reg-row { grid-template-columns: 32px minmax(0, 1fr); min-height: 56px; padding: 8px 0; }
+  .reg-row vp-src { display: none; }
+  .reg-who { font-size: 15px; }
+  .reg-year { font-size: 13px; }
+}
+
 .updated { margin: 0; font-size: 13px; color: var(--muted); }
 .loading { color: var(--muted); }
 

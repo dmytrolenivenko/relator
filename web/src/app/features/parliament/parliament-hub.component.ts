@@ -96,6 +96,16 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
     .latest .d { font-size: 12px; color: var(--muted); }
     .latest .t { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .note { margin: 0; font-size: 12.5px; color: var(--muted); }
+    /* Phones: compact cards. The seat bar without its legend of tags (Partidos below has them), the two newest laws
+       in full instead of four cut mid-word. */
+    @media (max-width: 560px) {
+      .hub-head h1 { font-size: 28px; }
+      .tags { display: none; }
+      .latest li:nth-child(n + 3) { display: none; }
+      .latest li { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 14px; }
+      .latest .t { white-space: normal; }
+      .note { font-size: 13px; }
+    }
   `
 })
 export class ParliamentHubComponent {

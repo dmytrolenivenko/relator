@@ -16,6 +16,7 @@ import { CONTRATOS_TABS, FinHeadComponent } from './fin-head.component';
 import { InfoComponent } from '../../core/info.component';
 import { FinCount, FinCountsComponent } from './fin-counts.component';
 import { FinNextComponent } from './fin-next.component';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { base, baseEuros, eurS, short } from './fin-format';
 
 type Region = Ministry['region'];
@@ -37,7 +38,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
 @Component({
   selector: 'vp-ministerios',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, CategoryInlineComponent, ContractsFlowComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, InfoComponent],
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, CategoryInlineComponent, ContractsFlowComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, InfoComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="ministerios" [files]="[file()]">
@@ -70,7 +71,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                         <section>
                           <h3>Organismos</h3>
                           <ol class="rank-list mini">
-                            @for (b of m.bodies.slice(0, 6); track b.nif) {
+                            @for (b of m.bodies.slice(0, cap('org', 6)); track b.nif) {
                               <li class="rank-row">
                                 @if (b.linked) { <a class="rank-name" [routerLink]="['/entidade', b.nif]">{{ b.name }}</a> } @else { <span class="rank-name">{{ b.name }}</span> }
                                 <span class="rank-bar"><i data-grow="x" [style.width.%]="100 * (b.euros ?? 0) / top(m.bodies)"></i></span>
@@ -78,11 +79,12 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                               </li>
                             }
                           </ol>
+                          @if (cap('org', 6) < Math.min(6, m.bodies.length)) { <button type="button" class="see-all" (click)="more.set(more().concat('org'))">Ver mais</button> }
                         </section>
                         <section>
                           <h3>Em quê</h3>
                           <ol class="rank-list mini">
-                            @for (d of m.divisions; track d.division) {
+                            @for (d of m.divisions.slice(0, cap('em', m.divisions.length)); track d.division) {
                               <li class="rank-row" [class.on]="cat() === d.division">
                                 <button type="button" class="rank-name link" [attr.aria-expanded]="cat() === d.division" (click)="cat.set(cat() === d.division ? null : d.division)">{{ d.name }}</button>
                                 <span class="rank-bar"><i data-grow="x" [style.width.%]="100 * d.euros / top(m.divisions)"></i></span>
@@ -90,11 +92,12 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                               </li>
                             }
                           </ol>
+                          @if (cap('em', m.divisions.length) < Math.min(m.divisions.length, m.divisions.length)) { <button type="button" class="see-all" (click)="more.set(more().concat('em'))">Ver mais</button> }
                         </section>
                         <section>
                           <h3>Fornecedores</h3>
                           <ol class="rank-list mini">
-                            @for (s of m.suppliers.slice(0, 6); track s.nif) {
+                            @for (s of m.suppliers.slice(0, cap('sup', 6)); track s.nif) {
                               <li class="rank-row">
                                 @if (s.linked) { <a class="rank-name" [routerLink]="['/entidade', s.nif]">{{ s.name }}</a> } @else { <span class="rank-name">{{ s.name }}</span> }
                                 <span class="rank-bar"><i data-grow="x" [style.width.%]="100 * (s.euros ?? 0) / top(m.suppliers)"></i></span>
@@ -102,6 +105,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                               </li>
                             }
                           </ol>
+                          @if (cap('sup', 6) < Math.min(6, m.suppliers.length)) { <button type="button" class="see-all" (click)="more.set(more().concat('sup'))">Ver mais</button> }
                         </section>
                       </div>
                       @if (cat(); as c) { <div class="panel inner"><p class="country">Esta categoria em todo o país</p><vp-category-inline [code]="c" /></div> }
@@ -144,7 +148,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
           <section class="sec" aria-label="Lista dos ministérios">
             <span id="lista" class="anchor"></span>
             <!-- The same bar on every Finanças list: search, narrowing, order, Limpar; pinned while the list scrolls. -->
-            <div class="filter-bar">
+            <div class="filter-bar"><vp-filter-sheet>
               <div class="choice" role="group" aria-label="Ordenar por">
                 <span class="choice-label">Ordenar por</span>
                 @for (o of sorts; track o.key) {
@@ -162,9 +166,9 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                 </select>
               </label>
               @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-            </div>
-            <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } · {{ sortLabel() }}@if (joint(); as j) { · {{ j }} de organismos com dois ou três ministérios }</p>
-            <ol class="rank-list mins">
+            </vp-filter-sheet></div>
+            <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }</p>
+            <ol class="rank-list mins ph-list">
               @for (m of rows(); track m.name) {
                 @let y = head(m);
                 <li>
@@ -194,6 +198,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
       }
     </div>
   `,
+  styleUrls: ['./rows.phone.css', './answers.phone.css'],
   styles: `
     :host { display: block; }
     .strip-n { font-variant-numeric: normal; }
@@ -224,7 +229,16 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
     .inner { padding: 16px; }
     .country { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
     @media (max-width: 760px) { .three { grid-template-columns: minmax(0, 1fr); } }
-    @media (max-width: 560px) { .mins .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; } }
+    @media (max-width: 560px) {
+      /* Its three lists: three names each (Ver mais for the rest), name and amount on one line, no bars. */
+      .three { gap: 22px; }
+      .three h3 { margin-bottom: 2px; }
+      .mini .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value"; gap: 12px; align-items: baseline; padding: 11px 0; }
+      .mini .rank-bar { display: none; }
+      .mini .rank-name { font-size: 15px; line-height: 1.35; overflow-wrap: break-word; }
+      .mini .rank-row.on { margin: 0 -16px; padding: 11px 16px; }
+      .inner { padding: 16px 0 0; border: 0; border-radius: 0; background: none; border-top: 1px solid var(--line); }
+    }
   `
 })
 export class MinisteriosComponent {
@@ -235,6 +249,11 @@ export class MinisteriosComponent {
   readonly file = toSignal(inject(DerivedService).tutelas$);
   readonly regions = REGIONS;
   readonly cat = signal<string | null>(null);
+  /** On a phone an opened ministry lists three names per list; "Ver mais" shows the rest of that list (org, em, sup). */
+  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
+  readonly more = signal<string[]>([]);
+  readonly Math = Math;
+  cap(list: string, n: number): number { return this.phone && !this.more().includes(list) ? Math.min(3, n) : n; }
   readonly shown = signal(8);
   /** Narrowing the list: by name, by size (contracts of the year), ordered by one number. */
   readonly q = signal('');
@@ -356,6 +375,7 @@ export class MinisteriosComponent {
 
   go(q: { governo?: string | null; abrir?: string | null }): void {
     this.cat.set(null);
+    this.more.set([]);
     void this.router.navigate([], { queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
   }
 }

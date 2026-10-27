@@ -23,7 +23,7 @@ import { BASE_URL, eurS } from './fin-format';
     <ul class="hbars years">
       @for (y of years(); track y.year) {
         <li class="hbar">
-          <span class="hbar-label">{{ yearLabel(y.year) }}<small> · {{ nf(y.contracts) }} contratos · {{ nf(y.direct) }} sem concurso</small></span>
+          <span class="hbar-label">{{ yearLabel(y.year) }}<small><span class="sep"> · </span>{{ nf(y.contracts) }} contratos · {{ nf(y.direct) }} sem concurso</small></span>
           <span class="hbar-track"><i data-grow="x" [style.width.%]="y.pct"></i></span>
           <span class="hbar-n">{{ eur(y.euros) }}</span>
         </li>
@@ -56,7 +56,7 @@ import { BASE_URL, eurS } from './fin-format';
           </div>
           @if (side.list.length) {
             <ol class="rank-list">
-              @for (p of side.list; track p.nif; let i = $index) {
+              @for (p of side.list.slice(0, cap(side.key, side.list.length)); track p.nif; let i = $index) {
                 <li class="rank-row">
                   <span class="rank-pos">{{ i + 1 }}</span>
                   <span class="rank-who">
@@ -68,6 +68,7 @@ import { BASE_URL, eurS } from './fin-format';
                 </li>
               }
             </ol>
+            @if (cap(side.key, side.list.length) < side.list.length) { <button type="button" class="see-all" (click)="more.set(more().concat(side.key))">Ver mais</button> }
             <p class="foot">{{ side.foot }}</p>
           } @else {
             <p class="foot">Nenhuma empresa ou organismo com NIF a nomear.</p>
@@ -106,6 +107,7 @@ import { BASE_URL, eurS } from './fin-format';
       </section>
     }
   `,
+  styleUrls: ['./rows.phone.css', './answers.phone.css'],
   styles: `
     :host { display: grid; gap: 22px; min-width: 0; }
     .sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; }
@@ -130,6 +132,22 @@ import { BASE_URL, eurS } from './fin-format';
     .years .hbar-n { font-variant-numeric: normal; }
     .item-line a { font-weight: 600; }
     @media (max-width: 760px) { .sides { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 560px) {
+      /* Phone: the year under its number, the bar under both. */
+      .years .hbar { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; margin: 0; padding: 6px 0; }
+      .years .hbar-label { font-weight: 600; }
+      .years .hbar-label small { display: block; font-weight: 400; }
+      .years .hbar-label .sep { display: none; }
+      .years .hbar-track { grid-column: 1 / -1; height: 6px; margin-top: 4px; background: var(--line); }
+      /* Who sells, who buys: five names (Ver mais for the rest), name and amount on one line, the count under, no bars. */
+      .sides .rank-list .rank-row { grid-template-areas: "who value"; align-items: baseline; padding: 11px 0; }
+      .sides .rank-bar { display: none; }
+      .rank-name { font-size: 15px; overflow-wrap: break-word; }
+      /* The biggest contracts: the object (2 lines), its amount; who to whom in at most two muted lines; no bar. */
+      .big .rank-row { align-items: baseline; padding: 12px 0; }
+      .big .rank-bar { display: none; }
+      .big .rank-meta { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font-size: 13px; }
+    }
     @media (max-width: 560px) { .big .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; } .big .rank-pos { display: none; } .rank-list .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; } }
   `
 })
@@ -166,6 +184,11 @@ export class CategoryDetailComponent {
       side('buy', 'Quem compra', c.topBuyers, `de ${nf(c.buyers)}`)
     ];
   });
+
+  /** On a phone each side lists five names; "Ver mais" shows the rest of that side (sup, buy). */
+  private readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
+  readonly more = signal<string[]>([]);
+  cap(side: string, n: number): number { return this.phone && !this.more().includes(side) ? Math.min(5, n) : n; }
 
   readonly bigMax = computed(() => Math.max(1, ...this.biggest().map(b => b.euros)));
   readonly overflowing = signal(new Set<string>());

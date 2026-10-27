@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { DerivedService } from '../../core/derived.service';
@@ -32,7 +32,7 @@ const SELLERS_SHOWN = 2;
                  leftCaption="" middleCaption="Quem compra" rightCaption="A quem paga" [label]="'Os ' + d.n + ' maiores compradores de ' + d.year + ' e a quem pagaram'" (pick)="open($event)" />
         <p class="flow-note">Os {{ d.n }} maiores compradores somam <b>{{ d.held }}</b>, {{ d.share }}% dos {{ d.all }} assinados em {{ d.year }}.</p>
         <!-- Phone: the buyers as rows, a buyer's biggest seller under it. -->
-        <ul class="fl-list" vpReveal>
+        <ul class="fl-list" [class.all]="all()" vpReveal>
           @for (r of d.rows; track r.key) {
             <li>
               @if (r.link) { <a [routerLink]="r.link"><span>{{ r.label }}</span><b>{{ r.text }}</b></a> } @else { <span class="row"><span>{{ r.label }}</span><b>{{ r.text }}</b></span> }
@@ -40,6 +40,7 @@ const SELLERS_SHOWN = 2;
             </li>
           }
         </ul>
+        @if (d.rows.length > 5) { <button type="button" class="fl-more" [attr.aria-expanded]="all()" (click)="all.set(!all())">{{ all() ? 'Ver menos' : 'Ver os ' + d.rows.length }}</button> }
       </section>
     }
   `,
@@ -56,10 +57,21 @@ const SELLERS_SHOWN = 2;
       .fl-list b { font-weight: 600; white-space: nowrap; }
       .fl-list .sub { display: block; padding: 0 0 8px 14px; color: var(--muted); font-size: 13.5px; }
     }
+    .fl-more { display: none; }
+    /* Phone: five buyers (the rest behind one button), each name on two lines at most rather than cut, its biggest seller one muted line. */
+    @media (max-width: 560px) {
+      .fl-list:not(.all) li:nth-child(n + 6) { display: none; }
+      .fl-list a, .fl-list .row { align-items: flex-start; min-height: 0; padding: 12px 0 2px; font-size: 16px; }
+      .fl-list a span, .fl-list .row span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; line-height: 1.3; font-weight: 600; }
+      .fl-list .sub { padding: 0 0 12px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; }
+      .fl-more { display: block; justify-self: start; min-height: 44px; text-align: left; padding: 0; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer; }
+    }
   `
 })
 export class ContractsFlowComponent {
   private readonly router = inject(Router);
+  /** Phone: the whole list of buyers, not only the first five. */
+  readonly all = signal(false);
   private readonly file = toSignal(inject(DerivedService).categorias$);
 
   readonly d = computed(() => {

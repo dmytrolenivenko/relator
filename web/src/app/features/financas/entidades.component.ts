@@ -15,6 +15,7 @@ import { eurS } from './fin-format';
 import { FinHeadComponent } from './fin-head.component';
 import { FinCount, FinCountsComponent } from './fin-counts.component';
 import { FinNextComponent } from './fin-next.component';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 
 /** Positions in a row (EntidadesLista). */
 const NIF = 0, NAME = 1, BC = 2, BE = 3, SC = 4, SE = 5, TYPE = 8, MIN = 9, UNIT = 10, FP = 11, FC = 12;
@@ -36,7 +37,7 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
 @Component({
   selector: 'vp-entidades',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent],
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="entidades" [files]="[data()]">
@@ -80,7 +81,7 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
 
         <span id="lista" class="anchor"></span>
         <!-- The same bar on every Finanças list: search, narrowing, Limpar; pinned while the list scrolls. -->
-        <div class="filter-bar">
+        <div class="filter-bar"><vp-filter-sheet>
           <label class="search"><span class="sr-only">Procurar por nome ou NIF</span>
             <input type="search" autocomplete="off" placeholder="Procurar por nome ou NIF" [value]="q() ?? ''" (input)="set({ q: $any($event.target).value.trim() || null })">
           </label>
@@ -111,7 +112,7 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
             </label>
           }
           @if (anyFilter()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-        </div>
+        </vp-filter-sheet></div>
 
         <section class="sec" aria-label="Lista">
           <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(d.rows.length) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} com mais {{ orderUnit() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} }
@@ -121,6 +122,9 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
               <span class="emp-main">
                 <a class="emp-name" [routerLink]="['/entidade', r[0]]">{{ r[1] }} <span class="go-page" aria-hidden="true">›</span></a>
                 @if (unitLine(r); as u) { <span class="emp-meta">{{ u }}</span> }
+                <!-- Phone: the total beside the name and one muted line; the buy / sell split is on the entity's page. -->
+                <b class="emp-ph-n">{{ phoneTotal(r) }}</b>
+                <span class="emp-ph-m">{{ phoneMeta(r) }}</span>
                 <span class="emp-bar" aria-hidden="true"><i data-grow="x" [style.width.%]="pct(r)"></i></span>
               </span>
               <span class="emp-side">
@@ -171,6 +175,7 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
       }
     </div>
   `,
+  styleUrl: './rows.phone.css',
   styles: `
     :host { display: block; }
     /* A name that leads to its own page (not a row that opens in place): an arrow, not the caret. */
@@ -182,7 +187,7 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
     @media (max-width: 560px) {
       .choice-row { flex-direction: column; align-items: stretch; }
       .choice-row > .choice + .choice { padding-left: 0; border-left: 0; }
-      .choice-row > .choice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .choice-row > .choice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%; }
       .choice-row > .choice > button { flex: none; }
     }
     .list { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -215,10 +220,32 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
     .grp-n { font-size: 13.5px; color: var(--muted); }
     @media (max-width: 760px) {
       .emp { grid-template-columns: minmax(0, 1fr); }
-      .emp-side { justify-content: flex-start; }
-      .emp-col { text-align: left; width: auto; min-width: 130px; }
+      .emp-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-content: stretch; align-items: start; }
+      .emp-col { text-align: left; width: auto; min-width: 0; align-content: start; }
       .emp-col small { white-space: normal; }
       .choice button { min-height: 44px; }
+    }
+    .emp-ph-n, .emp-ph-m { display: none; }
+    @media (max-width: 560px) {
+      /* Phone: both chip groups on one line that scrolls sideways, the divider between them. */
+      .choice-row { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 2px; }
+      .choice-row::-webkit-scrollbar { display: none; }
+      .choice-row > .choice { flex: none; overflow: visible; }
+      .choice-row > .choice + .choice { padding-left: 10px; border-left: 1px solid var(--line-strong); }
+      .wk-tiles { flex-direction: row; }
+      .wk-tiles > .wk-tile { flex: 1 1 0; }
+      /* 40 bars of a long tail are a smear on a phone; the tiles above and the list below say the same. */
+      vp-bars, .how { display: none; }
+      /* A row: the name (two lines at most) and its total, one muted line under; the whole row opens the page. */
+      .list { margin: 0 -16px; }
+      .emp { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding: 14px 16px; }
+      .emp-main { display: contents; }
+      .emp-name { grid-area: 1 / 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding: 0; line-height: 1.3; }
+      .emp-ph-n { grid-area: 1 / 2; display: block; font-size: 17px; font-weight: 600; white-space: nowrap; }
+      .emp-ph-m { grid-area: 2 / 1 / 3 / 3; display: block; font-size: 13px; color: var(--muted); }
+      .go-page, .emp-meta, .emp-bar:not(.grp-bar), .emp-side { display: none; }
+      .grp .list { margin-top: 0; }
+      .grp-head { padding-top: 6px; }
     }
   `
 })
@@ -366,6 +393,19 @@ export class EntidadesComponent {
   }
   sub(contracts: number, direct: number): string {
     return `${nf(contracts)} ${contracts === 1 ? 'contrato' : 'contratos'}${direct >= 0 ? ` · ${direct}% sem concurso` : ''}`;
+  }
+  /** Phone row: the number the list is ordered by, beside the name. */
+  phoneTotal(r: EntidadeRow): string {
+    return this.order() === 'contratos' && this.papelSel() !== 'fundos' ? nf(this.contractsOf(r)) + ' contratos' : eurS(this.valueOf(r));
+  }
+  /** Phone row's one muted line: the ministry (else the kind of unit; the unit when the ministry is already the group or the filter), then the other number. */
+  phoneMeta(r: EntidadeRow): string {
+    const d = this.data()!, n = this.contractsOf(r);
+    const unit = r[UNIT] >= 0 ? d.units[r[UNIT]] : '', byMin = this.group() === 'ministerio' || this.minSel() >= 0;
+    const who = !byMin && r[MIN] >= 0 ? d.ministries[r[MIN]] : unit;
+    const other = this.papelSel() === 'fundos' ? 'pagos de ' + eurS(r[FC] ?? 0)
+      : this.order() === 'contratos' ? eurS(this.valueOf(r)) : `${nf(n)} ${n === 1 ? 'contrato' : 'contratos'}`;
+    return who ? who + ' · ' + other : other;
   }
   showBuy(r: EntidadeRow): boolean { return r[BC] > 0 && this.papelSel() !== 'vende' && this.papelSel() !== 'fundos'; }
   showSell(r: EntidadeRow): boolean { return r[SC] > 0 && this.papelSel() !== 'compra' && this.papelSel() !== 'fundos'; }

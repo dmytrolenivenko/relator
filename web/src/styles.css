@@ -366,8 +366,13 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
   .wk-day { font-size: 11px; }
   /* Dates: every other column, counted from the newest (always labelled), so they never run into each other. */
   .wk-chart.dates .wk-col:nth-last-child(even) .wk-day { visibility: hidden; }
+  /* A long row of named columns (the ministries): values only on the opened one (the list below has every figure), names read upwards in full. */
+  .wk-chart.solid { height: 250px; }
+  .wk-chart.solid:has(.wk-col:nth-child(7)) .wk-col:not(.now) .wk-n { visibility: hidden; }
+  .wk-chart.solid .wk-day.who { writing-mode: vertical-rl; transform: rotate(180deg); max-height: 92px; max-width: none; padding: 0; line-height: 1.1; }
 }
 
+@media (max-width: 360px) { .wk-chart .wk-day { font-size: 10px; letter-spacing: -.02em; } }
 /* A small heading inside a panel or menu (filter groups): caps, ink. */
 .group-label { margin: 0; font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
 
@@ -439,6 +444,8 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
    rows stay one line each, the name cut short (it has the most room); the screen has it in full. */
 .hub-cards.five .mv-rows { grid-template-columns: minmax(0, 1.8fr) minmax(32px, 1fr) auto; }
 .hub-cards.five .mv-row > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Phone: a long name (an association, a law) takes two lines rather than a stub; the bar and value stay on the first. */
+@media (max-width: 560px) { .hub-cards.five .mv-row > span:first-child, .hub-cards .mv-row > span:first-child { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .hub-cards .mv-row { align-items: start; } }
 @media (min-width: 720px) {
   .hub-cards.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hub-cards.five > li:last-child { grid-column: 1 / -1; }
@@ -582,7 +589,7 @@ button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset
  * that open in place (name + .caret, bar, value) → folds (details.fold) → next links (.hub-also) → sources (.updated).
  * ------------------------------------------------------------------------------------------------------------ */
 .fin-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.fin-page > section, .fin-page .sec { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.fin-page > section, .fin-page .sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; }
 .fin-page .hint { margin: 0; max-width: 70ch; font-size: 13px; color: var(--muted); }
 .fin-page .loading { color: var(--muted); }
 /* Key numbers: the number over its label, between thin rules; on a phone one per line, the number beside its label. */
@@ -622,7 +629,7 @@ details.fold > summary::before { content: '›'; display: inline-block; transiti
 details.fold[open] > summary::before { transform: rotate(90deg); }
 details.fold > summary small { font-size: 14px; font-weight: 400; color: var(--muted); }
 details.fold > summary:hover { background: var(--green-soft); }
-details.fold > .fold-body { display: grid; gap: 12px; padding: 0 18px 16px; }
+details.fold > .fold-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 0 18px 16px; }
 /* The last line of a screen: where the numbers come from. */
 .updated { margin: 0; font-size: 13px; color: var(--muted); }
 .updated a { color: var(--green); }
@@ -659,10 +666,61 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
  * (the (i), Fontes, the strip's links, text buttons); controls that sit in a row of their own simply grow to 40px.
  */
 @media (max-width: 640px) {
-  vp-info button.i, vp-src button.src, a.sn-hub, a.sn-extra, vp-flags-notice button, button.link { position: relative; }
-  vp-info button.i::after, vp-src button.src::after, a.sn-hub::after, a.sn-extra::after, vp-flags-notice button::after, button.link::after {
-    content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 40px; min-width: 40px; transform: translateY(-50%);
+  vp-info button.i, button.clamp-toggle, vp-src button.src, a.sn-hub, a.sn-extra, vp-flags-notice button, button.link { position: relative; }
+  a.sn-hub::before, vp-info button.i::after, button.clamp-toggle::after, vp-src button.src::after, a.sn-extra::after, vp-flags-notice button::after, button.link::after {
+    content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 40px; min-width: 40px; transform: translateY(-50%);
   }
   .wk-day { min-height: 40px; }
   a.mv-row { min-height: 40px; }
+}
+
+/* ------------------------------------------------------------------------------------------------------------
+ * THE PHONE LAYER (2026-10-27): on a phone the site reads as an app, not a desktop page squeezed down. Everything here sits
+ * behind a phone query; the PC look above is untouched. Rules: lists run edge to edge, split by hairlines; what a row opens is a
+ * tinted band under it, never a box inside a box; no hover look sticks to whatever was tapped; desktop-only extras may go.
+ * ------------------------------------------------------------------------------------------------------------ */
+/* A touch screen has no hover: the green ring would stay on the last thing tapped. */
+@media (hover: none), (max-width: 560px) { :root { --hover-ring: 0 0 0 0 transparent; } }
+/* The same for a list row's hover tint: after a tap it stayed on, looking opened. An opened row keeps its tint. */
+@media (hover: none), (max-width: 560px) { button.rank-row:hover:not([aria-expanded="true"]) { background: none; } }
+/* The tab bar at the bottom of a phone (app.component): anything fixed to the bottom sits above it. */
+:root { --tabbar-h: 0px; }
+@media (max-width: 560px) { :root { --tabbar-h: calc(57px + env(safe-area-inset-bottom)); } }
+@media (max-width: 560px) {
+  /* What a row opens: a band the width of the screen under the tinted row, no border, no card inside it. */
+  .fin-page .rank-list .panel.open, .areas > li > .panel.a-open {
+    margin: 0 -16px; padding: 18px 16px 20px; border: 0; border-radius: 0; background: var(--band); box-shadow: inset 0 1px 0 var(--line);
+  }
+  .areas > li > .panel.a-open .card, .fin-page .rank-list .panel.open .card { padding: 0; border: 0; background: none; box-shadow: none; }
+  /* Bar tracks are --band, the band's own colour: inside it they vanished. */
+  .fin-page .rank-list .panel.open :is(.vs-bar, .hbar-track, .mv-track) { background: var(--line); }
+  /* A heading inside an opened band: the title, its note on the next line, the sources on the right. */
+  :is(.a-open, .rank-list .panel.open) .card-head { flex-wrap: wrap; align-items: center; row-gap: 2px; border-bottom-color: var(--line); }
+  :is(.a-open, .rank-list .panel.open) .card-head h3 { font-size: 17px; }
+  :is(.a-open, .rank-list .panel.open) .card-head h3 small { display: block; margin: 2px 0 0; }
+  /* A fold: a full-width row between two hairlines (an app's disclosure row), its content flush under it, no box around both. */
+  details.fold { margin: 0 -16px; border: 0; border-radius: 0; border-block: 1px solid var(--line); }
+  details.fold > summary { padding: 14px 16px; }
+  details.fold[open] > summary { background: var(--green-soft); }
+  details.fold[open]:has(vp-budget-amendments) > summary small { display: none; } /* said again, in full, by its first line inside */
+  details.fold > .fold-body { padding: 4px 16px 18px; }
+  /* A list's jump target is an empty grid item: it adds a second 28px gap above what follows it (the filter bar). */
+  .fin-page > .anchor + * { margin-top: -28px; }
+  /* The landing pages' cards: widgets of an app (soft edge, a hint of depth, a press that gives), not outlined boxes. */
+  .hub-card { padding: 16px 16px 14px; border-color: var(--line); border-radius: 18px; box-shadow: 0 1px 2px rgba(15, 61, 42, .05), 0 6px 18px rgba(15, 61, 42, .05); }
+  .hub-card:active { transform: scale(.985); }
+  /* Count tiles over a chart: two to a row, the number over its words, not a column of input-like boxes. */
+  .wk-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .wk-tiles > .wk-tile:only-child { grid-column: 1 / -1; }
+  .wk-tiles:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* three: one row, no orphan */
+  /* A landing card's dot chart (230 seats): smaller dots, so the card is not a wall of them. */
+  .hub-card .mv-dots { grid-template-columns: repeat(auto-fill, 7px); gap: 2px; }
+  .hub-card .mv-dots > i { width: 7px; height: 7px; }
+  .wk-tile { display: grid; align-content: start; gap: 2px; padding: 10px 12px; border-radius: 12px; font-size: 13px; }
+  .wk-tile b { font-size: 20px; }
+  button.wk-tile, a.wk-tile { border-color: var(--line); }
+  /* Chips (pick one of a few): rounded, the app way. */
+  .choice button { min-height: 38px; padding: 4px 14px; border-radius: 999px; }
+  /* "Ver mais": the full width of the screen to tap, the words centred. */
+  main .more { justify-self: stretch; justify-content: center; min-height: 48px; border-radius: 12px; }
 }

@@ -8,6 +8,7 @@ import { pageTitle } from '../../core/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/text';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { FinHeadComponent } from '../financas/fin-head.component';
@@ -15,7 +16,7 @@ import { FinNextComponent } from '../financas/fin-next.component';
 import { ConsultCalendarComponent } from './consult-calendar.component';
 import { LawFootprintComponent } from './law-footprint.component';
 import { Law, inForce, lawPath, lawsOf } from './laws';
-import { counted, nf, ptDate, todayIso } from './influencia.util';
+import { counted, cutWords, dayMonth, nf, phoneSignal, ptDate, todayIso } from './influencia.util';
 
 /** Leis: the laws in force. Em discussão: the ones still on their way (and, one click away, the ones that stopped). */
 type Mode = 'vigor' | 'discussao';
@@ -76,7 +77,7 @@ const FIRST = 15, PAGE = 15;
 @Component({
   selector: 'vp-leis',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, BarsComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent],
+  imports: [RouterLink, SourceChipComponent, InfoComponent, BarsComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" [screen]="m().screen" [files]="[file()]">
@@ -111,9 +112,9 @@ const FIRST = 15, PAGE = 15;
         </section>
 
         <span id="lista" class="anchor"></span>
-        <div class="filter-bar">
+        <div class="filter-bar"><vp-filter-sheet>
           <label class="search"><span class="sr-only">Procurar lei ou entidade</span>
-            <input type="search" autocomplete="off" placeholder="Procurar lei ou entidade ouvida — ex.: habitação, Ordem dos Advogados" [value]="q()" (input)="go({ q: $any($event.target).value.trim() || null, abrir: null })">
+            <input type="search" autocomplete="off" [placeholder]="phone() ? 'Procurar lei ou entidade' : 'Procurar lei ou entidade ouvida — ex.: habitação, Ordem dos Advogados'" [value]="q()" (input)="go({ q: $any($event.target).value.trim() || null, abrir: null })">
           </label>
           @if (mode() === 'discussao') {
             <label><span class="sr-only">Fase</span>
@@ -135,7 +136,7 @@ const FIRST = 15, PAGE = 15;
             </select>
           </label>
           @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-        </div>
+        </vp-filter-sheet></div>
 
         <section class="sec" aria-label="Lista das leis">
           <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? m().one : m().many }}@if (filtered()) { de {{ nf(laws().length) }} } · {{ order() === 'ouvidas' ? 'mais ouvidas primeiro' : orderLabel().toLowerCase() }}@if (other(); as o) { · <a [routerLink]="o.link" [queryParams]="{ q: q() }">+{{ nf(o.n) }} em {{ o.label }} ›</a> }</p>
@@ -144,7 +145,7 @@ const FIRST = 15, PAGE = 15;
               <li>
                 <button type="button" class="rank-row" [attr.aria-expanded]="opened() === l.id" (click)="open(l.id)">
                   <span class="rank-who">
-                    <span class="rank-meta">@if (l.diploma; as d) { <b>{{ d.type }} n.º {{ d.number }}</b><span>{{ l.kind }}</span> } @else { <b>{{ l.kind }}</b> }
+                    <span class="rank-meta pc">@if (l.diploma; as d) { <b>{{ d.type }} n.º {{ d.number }}</b><span>{{ l.kind }}</span> } @else { <b>{{ l.kind }}</b> }
                       @if (mode() === 'vigor') { <span>publicada a {{ ptDate(l.diploma?.date ?? l.stage?.date) }}</span> }
                       @else {
                         @if (l.consultation; as c) { @if (c.state !== 'Terminada' && !l.stage?.end) { <span class="state open">{{ c.state === 'Aberta' ? 'Consulta aberta até ' + ptDate(c.to) : 'Consulta a abrir' }}</span> } }
@@ -152,13 +153,26 @@ const FIRST = 15, PAGE = 15;
                         <span>último registo {{ ptDate(l.last) }}</span>
                       }
                     </span>
-                    <span class="rank-name"><span class="t">{{ l.title }}</span><span class="caret" aria-hidden="true"></span></span>
-                    <span class="rank-meta">{{ parts(l) }}</span>
+                    <!-- A phone: one quiet line (the law and its date, or where it is); the initiative's id only in the opened part. -->
+                    <span class="rank-meta ph">
+                      @if (mode() === 'vigor') { <span>{{ lawName(l) }}</span><span>{{ dayMonth(l.diploma?.date ?? l.stage?.date) }}</span> }
+                      @else {
+                        @if (l.consultation; as c) { @if (c.state !== 'Terminada' && !l.stage?.end) { <span class="cons">{{ c.state === 'Aberta' ? 'Consulta até ' + dayMonth(c.to) : 'Consulta a abrir' }}</span> } }
+                        @if (l.stage; as s) { <span>{{ s.label }}</span> }
+                      }
+                    </span>
+                    <span class="rank-name"><span class="t pc">{{ l.title }}</span><span class="t ph">{{ cutWords(l.title, 96) }}</span><span class="caret" aria-hidden="true"></span></span>
+                    <span class="rank-meta pc">{{ parts(l) }}</span>
                   </span>
                   <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="100 * l.heard / maxHeard()"></i></span>
                   <span class="rank-value" [class.zero]="!l.heard">{{ nf(l.heard) }}<small>{{ l.heard === 1 ? 'ouvido' : 'ouvidos' }}</small></span>
                 </button>
-                @if (opened() === l.id) { <div class="panel open"><vp-law-footprint [iniId]="l.id" [bare]="true" /></div> }
+                @if (opened() === l.id) {
+                  <div class="panel open">
+                    <p class="ph-id">{{ l.kind }} · {{ mode() === 'vigor' ? 'publicada a ' + ptDate(l.diploma?.date ?? l.stage?.date) : 'último registo ' + ptDate(l.last) }}</p>
+                    <vp-law-footprint [iniId]="l.id" [bare]="true" />
+                  </div>
+                }
               </li>
             }
             @empty { <li><p class="hint">Nenhuma lei com estes filtros. <button type="button" class="link" (click)="clear()">Limpar filtros</button></p></li> }
@@ -192,8 +206,31 @@ const FIRST = 15, PAGE = 15;
     .state.open { background: var(--green); color: #fff; }
     .state.stop { color: var(--muted); }
     .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+    .laws .rank-meta.ph, .laws .rank-name .t.ph, .laws .ph-id { display: none; }
     @media (max-width: 560px) {
-      .laws .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
+      /* Rows edge to edge between hairlines: one quiet line, a short title, then a thin bar with its count. */
+      .laws { margin-inline: -16px; }
+      .laws .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who who" "bar value"; gap: 10px 12px; padding: 14px 16px; }
+      .laws .rank-row:hover { background: none; }
+      .laws .rank-row[aria-expanded="true"] { background: var(--band); border-bottom-color: transparent; }
+      .laws .rank-who { gap: 4px; }
+      .laws .pc { display: none; }
+      .laws .rank-meta.ph { display: flex; order: -1; gap: 0; }
+      .laws .rank-meta.ph > span + span::before { content: '·'; padding-inline: 6px; color: var(--muted); font-weight: 400; }
+      .laws .cons { display: inline-flex; align-items: center; gap: 6px; color: var(--green); font-weight: 600; }
+      .laws .cons::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+      .laws .rank-name .t.pc { display: none; }
+      .laws .rank-name .t.ph { display: block; overflow-wrap: normal; }
+      /* Opened: the whole title in place of the short one. */
+      .laws [aria-expanded="true"] .rank-name .t.ph { display: none; }
+      .laws [aria-expanded="true"] .rank-name .t.pc { display: block; }
+      .laws .caret { width: 18px; height: 22px; margin-left: 8px; background: none; border: 0; color: var(--muted); }
+      .laws .vs-bar { height: 6px; align-self: center; }
+      .laws .rank-value { display: flex; align-items: baseline; gap: 4px; font-size: 15px; }
+      .laws .rank-value small { font-size: 13px; }
+      /* What it opens carries on the row's tint: one section, no rule between them. */
+      .laws .panel.open { margin: 0; padding: 0 16px 20px; box-shadow: none; border-bottom: 1px solid var(--line); gap: 12px; }
+      .laws .ph-id { display: block; margin: 0; font-size: 13px; color: var(--muted); }
     }
   `
 })
@@ -209,6 +246,9 @@ export class LeisComponent {
   readonly orders = ORDERS;
   readonly PAGE = PAGE;
   readonly limit = signal(FIRST);
+  readonly phone = phoneSignal();
+  readonly dayMonth = dayMonth;
+  readonly cutWords = cutWords;
 
   private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => ({
     ver: (p.get('ver') ?? '') as Scope, q: p.get('q') ?? '', comissao: p.get('comissao') ?? '', fase: p.get('fase') ?? '',
@@ -292,6 +332,12 @@ export class LeisComponent {
       { label: 'Diplomas publicados', value: nf(l.filter(x => x.diploma).length), src: f.src.diplomas }
     ];
   });
+
+  /** "Lei 63/2026", "Resolução da AR 264/2026": the law a row became, short, for a phone; without one, the kind of initiative. */
+  lawName(l: Law): string {
+    const d = l.diploma;
+    return d ? `${d.type.replace(' da Assembleia da República', ' da AR')} ${d.number}` : l.kind.replace(/\s+\S+$/, '');
+  }
 
   parts(l: Law): string {
     const p: string[] = [];

@@ -23,6 +23,7 @@ import { ConcursosService } from '../../core/concursos.service';
 import { Tender } from '../../core/models/concursos.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dayLong, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
 
 const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
@@ -50,7 +51,7 @@ interface ListRow {
 @Component({
   selector: 'vp-painel',
   standalone: true,
-  imports: [RouterLink, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, SourceChipComponent],
+  imports: [RouterLink, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, SourceChipComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
     <vp-fin-head screen="oportunidades" [files]="[file()]">
@@ -134,9 +135,9 @@ interface ListRow {
       <section class="sec" id="contratos" aria-label="Os contratos">
         <!-- Same bar as Deputados, on one row: name, value and order; pinned while the list scrolls. District, category, way of
              awarding and month come from the charts and show as chips above. -->
-        <div class="filter-bar list-bar" role="group" aria-label="Filtrar os contratos">
+        <div class="filter-bar list-bar" role="group" aria-label="Filtrar os contratos"><vp-filter-sheet>
           <label class="search"><span class="sr-only">Procurar quem compra ou quem tem o contrato</span>
-            <input type="search" [value]="lq()" (input)="typed($any($event.target).value)" placeholder="Procurar quem compra ou quem tem o contrato" autocomplete="off">
+            <input type="search" [value]="lq()" (input)="typed($any($event.target).value)" [placeholder]="phone ? 'Comprador ou fornecedor' : 'Procurar quem compra ou quem tem o contrato'" autocomplete="off">
           </label>
           <label><span class="sr-only">Valor</span>
             <select (change)="set({ valor: $any($event.target).value || null })">
@@ -150,9 +151,9 @@ interface ListRow {
             </select>
           </label>
           @if (listFiltered() || anyFilter()) { <button type="button" class="reset" (click)="clearAll()">Limpar</button> }
-        </div>
+        </vp-filter-sheet></div>
         <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} }
-          @if (listRows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
+          @if (listRows().length && !phone) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
           <vp-info label="Sobre esta lista">@if (full()) { Todos os contratos de {{ dLabel() }} com fim previsto até {{ monthLabel(f.months[f.months.length - 1]) }} e sem contrato seguinte registado. } @else { Os {{ nf(bigCount()) }} maiores contratos do país. Escolha um distrito para ver todos os seus contratos, com o objeto de cada um e o calendário. } {{ endNote }}</vp-info></p>
         @if (shardLoading()) { <p class="hint" data-loading>A carregar os contratos de {{ dLabel() }}…</p> }
         <ol class="contracts">
@@ -164,6 +165,7 @@ interface ListRow {
                 <span class="kind"><i [style.background]="'var(--kind-' + r.k + ')'"></i>{{ kindName(r.k) }}</span>
                 <span class="end">{{ r.end }}</span>
                 <span class="eur">{{ eur(r.e) }}</span>
+                <span class="ph-meta"><i [style.background]="'var(--kind-' + r.k + ')'"></i>{{ r.cat }} · {{ kindName(r.k) }} · {{ r.end }}</span>
               </button>
               @if (openId() === r.id + r.h) {
                 <!-- An opened contract, the same parts as every opened row (.od, styles.css): what it is, its facts, who, two actions. -->
@@ -219,6 +221,7 @@ interface ListRow {
                 <span class="kind">{{ t.urgent ? 'Urgente' : t.model }}</span>
                 <span class="end">{{ timeLeft(t) }}</span>
                 <span class="eur">{{ t.price === null ? '—' : eur(t.price) }}</span>
+                <span class="ph-meta">{{ tenderCat(t) }} · {{ t.urgent ? 'Urgente' : t.model }} · {{ timeLeft(t) }}</span>
               </button>
               @if (openId() === 't:' + t.id) {
                 <div class="od">
@@ -280,8 +283,8 @@ interface ListRow {
     .filter-bar .search { flex: 1 1 260px; min-width: 0; }
     .filter-bar label:not(.search) { flex: 0 0 200px; } .filter-bar select { width: 100%; }
     .filter-bar .reset { flex: none; }
-    /* Phones: search on its own line, value and order side by side, Limpar under them. */
-    @media (max-width: 640px) {
+    /* Small tablets: search on its own line, value and order side by side, Limpar under them (phones: the filter sheet). */
+    @media (max-width: 640px) and (min-width: 561px) {
       .filter-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .filter-bar .search, .filter-bar .reset { grid-column: 1 / -1; }
       .filter-bar .reset { justify-self: start; }
@@ -322,6 +325,37 @@ interface ListRow {
     @media (max-width: 900px) { .duo { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 640px) { .phone-list { display: block; } .kinds b { font-size: 22px; } }
     @media (prefers-reduced-motion: reduce) { .panel { animation: none; } }
+    .ph-meta { display: none; }
+    /*
+     * Phone: a contract or tender is three lines at most, edge to edge: the buyer and the amount, who has it now (or what is bought)
+     * in one line, then category · way of awarding · when in one muted line; a chevron in its own column. The files are a desk thing.
+     */
+    @media (max-width: 560px) {
+      .hits { display: block; }
+      .contracts { margin: 0 -16px; }
+      .crow { grid-template-columns: minmax(0, 1fr) auto 14px; gap: 2px 12px; padding: 14px 16px; }
+      .crow::after { content: ''; grid-area: 1 / 3; align-self: center; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+      .crow[aria-expanded="true"]::after { transform: rotate(-135deg); border-color: var(--green); }
+      .crow .who { grid-area: 1 / 1; gap: 2px; }
+      .crow .who b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16px; line-height: 1.3; }
+      .crow .who b .caret { display: none; }
+      .crow .who small, .crow .t-what { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--ink); }
+      .crow .eur { grid-area: 1 / 2; align-self: start; font-size: 16px; }
+      .crow .cat, .crow .kind, .crow .end { display: none; }
+      .crow .ph-meta { grid-area: 2 / 1 / 3 / 3; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--muted); }
+      .crow .ph-meta i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
+      li.open > .crow .who b { -webkit-line-clamp: unset; }
+      li.open > .od { gap: 14px; padding: 16px; background: var(--band); box-shadow: inset 0 1px 0 var(--line); }
+      /* What it opens, flat on the band: facts as label / value rows, who as link rows, the actions as two pills. */
+      .od-facts { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; background: none; }
+      .od-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; background: none; box-shadow: none; border-bottom: 1px solid var(--line); }
+      .od-facts dt { flex: none; font-size: 13px; }
+      .od-facts dd { font-size: 15px; text-align: right; }
+      .od-who { gap: 0; }
+      .od-card { padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+      .od-card b { font-size: 15px; }
+      .od-btn { flex: 1 1 150px; white-space: nowrap; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 22px; text-align: center; }
+    }
   `
 })
 export class PainelComponent {
@@ -584,6 +618,8 @@ export class PainelComponent {
 
   /* ---------- the list: the slice the charts chose, narrowed by name, value and order */
   /** The search box answers at once; the address follows a moment later (one history step per pause, not per letter). */
+  /** A phone gets a shorter search placeholder (the long one is cut mid-word). */
+  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   readonly lq = signal(this.route.snapshot.queryParamMap.get('q') ?? '');
   private typing: ReturnType<typeof setTimeout> | null = null;
   typed(v: string): void {

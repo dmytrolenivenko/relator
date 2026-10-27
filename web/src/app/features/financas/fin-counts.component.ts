@@ -24,14 +24,17 @@ export interface FinCount { n: string; label: string; info?: string }
   `,
   styles: `
     :host { display: block; }
-    /* Deputados' two key numbers: smaller than other strips; on a phone one per line, the number beside its label. */
+    /* Deputados' two key numbers: smaller than other strips. */
     .counts { max-width: 720px; }
     .counts > li { padding-top: 8px; padding-bottom: 8px; }
+    /* Phone: the first number is the headline, its label under it; the others in one row of small cells under a hairline. */
     @media (max-width: 560px) {
-      .counts { grid-auto-flow: row; grid-template-columns: 1fr; }
-      .counts > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 0; border-left: 0; }
-      .counts > li + li { border-top: 1px solid var(--line); }
-      .counts .strip-n { font-size: 22px; }
+      .counts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+      .counts > li { display: grid; gap: 1px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); }
+      .counts > li:first-child { grid-column: 1 / -1; padding-top: 6px; border-top: 0; }
+      .counts > li:first-child .strip-n { font-size: 30px; }
+      .counts > li:not(:first-child) .strip-n { font-size: 20px; }
+      .counts .strip-l { font-size: 13px; }
     }
   `
 })

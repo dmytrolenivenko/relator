@@ -10,6 +10,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { BarometroQuestionsComponent, figureRows } from './barometro-questions.component';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { FIGURES, TOPICS, hasFigure, yearOf } from './barometro.figures';
 import { dataDay, dec, eurN, isAll, nf, pct, ptDate } from './barometro.util';
 import { marketsOf } from '../financas/categoria.util';
@@ -36,7 +37,7 @@ interface Chart { fig: string; byYear: boolean; named?: boolean; big: string; te
 @Component({
   selector: 'vp-barometro',
   standalone: true,
-  imports: [RouterLink, InfoComponent, SwitchComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, BarometroQuestionsComponent],
+  imports: [RouterLink, InfoComponent, SwitchComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, BarometroQuestionsComponent, FilterSheetComponent],
   templateUrl: './barometro.component.html',
   styleUrl: './barometro.component.css'
 })

@@ -14,10 +14,11 @@
   <!-- The short facts, no labels: círculo, situação, idade, profissão; then the official biography and one receipt for the whole header (party and name too). -->
   <div class="facts">
     <ul class="cells">
-      <li><vp-term t="Círculo Eleitoral">Círculo</vp-term> {{ circle(d.district.value) }}</li>
-      <li>{{ d.status.value }}</li>
-      @if (age(); as a) { <li>{{ a }} anos</li> }
-      @if (d.bio?.profession; as f) { <li>{{ f.value }}</li> }
+      <!-- Phones: label and value rows (.k only shows there). -->
+      <li><vp-term t="Círculo Eleitoral">Círculo</vp-term>&ngsp;<span class="v">{{ circle(d.district.value) }}</span><span class="pv">{{ d.district.value }}</span></li>
+      <li><span class="k">Situação</span><span>{{ d.status.value }}</span></li>
+      @if (age(); as a) { <li><span class="k">Idade</span><span>{{ a }} anos</span></li> }
+      @if (d.bio?.profession; as f) { <li><span class="k">Profissão</span><span>{{ f.value }}</span></li> }
     </ul>
     <p class="links"><a [href]="bioUrl()" target="_blank" rel="noopener">Biografia oficial ↗</a><vp-src [items]="factItems()" title="Dados do deputado" /></p>
   </div>
@@ -83,28 +84,35 @@
     <!-- Every biography section in one style: a row per entry, the text on the left, its detail on the right. -->
     @for (s of textSections(); track s.key) {
       @if (s.fact; as f) {
-        <section>
+        <section class="bio" [class.acc-on]="accOpen(s.key)">
+          <!-- Phones: the section is one row (title, count, chevron) that opens its list in a tinted band, the source inside. -->
+          <button type="button" class="acc" [attr.aria-expanded]="accOpen(s.key)" (click)="toggleAcc(s.key)"><span>{{ s.title }}</span><b>{{ f.value.length }}</b></button>
           <div class="section-head">
             <h2>{{ s.title }}</h2>
             <vp-src [src]="f.src" [label]="s.title" [value]="joined(f.value)" [verifyUrl]="bioUrl()" />
           </div>
+          <div class="acc-body">
           <ul class="texts">
             @for (t of shown(s.key, f.value); track $index) { <li><span class="t">{{ t }}</span></li> }
           </ul>
           @if (f.value.length > short) {
             <button type="button" class="more" [attr.aria-expanded]="isOpen(s.key)" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
           }
+          <vp-src class="in" [src]="f.src" [label]="s.title" [value]="joined(f.value)" [verifyUrl]="bioUrl()" />
+          </div>
         </section>
       }
     }
 
     @for (s of organSections(); track s.key) {
       @if (s.fact; as f) {
-        <section>
+        <section class="bio" [class.acc-on]="accOpen(s.key)">
+          <button type="button" class="acc" [attr.aria-expanded]="accOpen(s.key)" (click)="toggleAcc(s.key)"><span>{{ s.title }}</span><b>{{ f.value.length }}</b></button>
           <div class="section-head">
             <h2>{{ s.title }}</h2>
             <vp-src [src]="f.src" [label]="s.title" [value]="organsText(f.value)" [verifyUrl]="bioUrl()" />
           </div>
+          <div class="acc-body">
           <ul class="texts">
             @for (o of (s.key === 'committees' ? f.value : shown(s.key, f.value)); track $index) {
               <li><span class="t">{{ o.name }}</span>
@@ -115,16 +123,20 @@
           @if (s.key !== 'committees' && f.value.length > short) {
             <button type="button" class="more" [attr.aria-expanded]="isOpen(s.key)" (click)="toggleList(s.key)">{{ isOpen(s.key) ? 'Mostrar menos' : 'Mostrar todos (' + f.value.length + ')' }}</button>
           }
+          <vp-src class="in" [src]="f.src" [label]="s.title" [value]="organsText(f.value)" [verifyUrl]="bioUrl()" />
+          </div>
         </section>
       }
     }
 
     @if (b.legislatures; as f) {
-      <section>
+      <section class="bio" [class.acc-on]="accOpen('legislatures')">
+        <button type="button" class="acc" [attr.aria-expanded]="accOpen('legislatures')" (click)="toggleAcc('legislatures')"><span>Legislaturas</span><b>{{ f.value.length }}</b></button>
         <div class="section-head">
           <h2>Legislaturas</h2>
           <vp-src [src]="f.src" label="Legislaturas" [value]="legislaturesText(f)" [verifyUrl]="bioUrl()" />
         </div>
+        <div class="acc-body">
         <ul class="texts">
           @for (l of f.value; track $index) {
             <li>
@@ -134,6 +146,8 @@
             </li>
           }
         </ul>
+        <vp-src class="in" [src]="f.src" label="Legislaturas" [value]="legislaturesText(f)" [verifyUrl]="bioUrl()" />
+        </div>
       </section>
     }
 

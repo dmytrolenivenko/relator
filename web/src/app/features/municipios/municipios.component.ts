@@ -15,6 +15,7 @@ import { FinNextComponent } from '../financas/fin-next.component';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { MunicipioInlineComponent } from './municipio-inline.component';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 
 /** "Município de Faro", "Câmara Municipal da Calheta" → "Faro", "Calheta": the place, which is what a reader looks for. */
 /** Rows per screenful. */
@@ -29,7 +30,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
 @Component({
   selector: 'vp-municipios',
   standalone: true,
-  imports: [RouterLink, InfoComponent, BarsComponent, SwitchComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, MunicipioInlineComponent],
+  imports: [RouterLink, InfoComponent, BarsComponent, SwitchComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, MunicipioInlineComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="municipios" [files]="[file()]">
@@ -58,7 +59,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
         <section class="sec" aria-label="Lista dos municípios">
           <span id="lista" class="anchor"></span>
           <!-- The same bar on every Finanças list: search, order, Limpar; pinned while the list scrolls. -->
-          <div class="filter-bar">
+          <div class="filter-bar"><vp-filter-sheet>
             <label class="search"><span class="sr-only">Procurar o seu município</span>
               <input type="search" placeholder="Procurar o seu município" autocomplete="off" [value]="query()" (input)="query.set($any($event.target).value)">
             </label>
@@ -68,10 +69,10 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
               </select>
             </label>
             @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-          </div>
+          </vp-filter-sheet></div>
           <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'município' : 'municípios' }}@if (filtered()) { de {{ nf(rows().length) }} }@if (subset(); as sub) { · {{ sub.label }} }
             <vp-info label="Sobre esta lista">Os contratos que cada município celebrou em 2025 e 2026 no Portal BASE. A barra mede a ordem escolhida e cada linha abre o município.</vp-info></p>
-          <ol class="rank-list muns">
+          <ol class="rank-list muns ph-list">
             @for (r of visible(); track r.m.nif) {
               <li>
                 <button type="button" class="rank-row" [id]="'mun-' + r.m.nif" [attr.aria-expanded]="opened() === r.m.nif" (click)="toggle(r.m.nif)">
@@ -98,12 +99,19 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
       }
     </div>
   `,
+  styleUrl: '../financas/rows.phone.css',
   styles: `
     :host { display: block; }
     .muns .rank-row { grid-template-columns: 2.2em minmax(0, 1.4fr) minmax(0, 1.4fr) 6.5em; grid-template-areas: "pos who bar value"; padding: 11px 6px; }
     .muns .rank-row > .vs-bar { grid-area: bar; }
     .muns .rank-value { font-size: 17px; font-variant-numeric: normal; }
-    @media (max-width: 560px) { .muns .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; } }
+    @media (max-width: 560px) {
+      .muns .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
+      /* 308 bars are a smear on a phone; the tiles above and the list below say the same. */
+      vp-bars, .how { display: none; }
+      .wk-tiles { flex-direction: row; }
+      .wk-tiles > .wk-tile { flex: 1 1 0; }
+    }
   `
 })
 export class MunicipiosComponent {

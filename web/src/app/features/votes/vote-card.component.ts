@@ -34,6 +34,8 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
     <div class="item-meta">
       <b>{{ v.type.value }} {{ v.number }}</b>
       @if (!linkTitle()) { <span>{{ date(v.dates.generalidade) }}</span> }
+      <!-- Phones: who proposed it takes the place of the number (the vote's page has the number). -->
+      @if (linkTitle()) { <span class="by">Proposto por {{ authorText(v) }}</span> }
       <span class="th">{{ v.theme.name ?? noTheme }}</span>
       <vp-src [items]="items(v)" [title]="v.type.value + ' ' + v.number" />
     </div>
@@ -62,7 +64,7 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
       <span>Proposto por {{ authorText(v) }}</span>
     </div>
     <!-- Where its initiative is now (this vote may be months behind it). In lists only: the vote's page has the whole route below. -->
-    @if (v.stage && linkTitle()) { <vp-stage-line [stage]="v.stage" /> }
+    @if (v.stage && linkTitle()) { <vp-stage-line [stage]="v.stage" [class.dup]="v.stage.end === 'rejeitada'" /> }
 
     @if (v.conflict) {
       <p class="conflict"><b>A fonte contradiz-se.</b> {{ v.conflict }}</p>
@@ -90,7 +92,7 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
     <div class="item-links">
       <a [href]="v.links.official" target="_blank" rel="noopener">Página oficial ↗</a>
       @if (v.links.text) { <a [href]="v.links.text" target="_blank" rel="noopener">Texto integral ↗</a> }
-      @if (v.links.notaTecnica && !compact()) { <a [href]="v.links.notaTecnica" target="_blank" rel="noopener">Nota técnica ↗</a> }
+      @if (v.links.notaTecnica && !compact()) { <a class="nt" [href]="v.links.notaTecnica" target="_blank" rel="noopener">Nota técnica ↗</a> }
       <vp-copy-link class="copy" [path]="'/votacao/' + v.id" />
     </div>
     </div>
@@ -120,6 +122,37 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
       .card.boxed .body { padding: 12px; }
       /* As the phone design: the theme and the copy link stay on the vote's own page. */
       .card.boxed .th, .card.boxed .copy { display: none; }
+    }
+    .item-meta .by { display: none; }
+    /* Phones: no box. A row between hairlines: the result in one small first line, the title, one muted line, the bar,
+       the links as buttons. The whole row opens the vote (the title's link covers it; what does something of its own sits above). */
+    @media (max-width: 560px) {
+      :host(.boxed) { padding: 6px 0 16px; border-bottom: 1px solid var(--line); }
+      .card.boxed { position: relative; gap: 6px; border: 0; border-radius: 0; overflow: visible; background: none; }
+      .card.boxed .body { padding: 0; gap: 8px; }
+      .card.boxed .st { padding: 0; background: none; gap: 2px 6px; font-size: 13px; }
+      .card.boxed .st .k { display: none; }
+      .card.boxed .st .v { font-size: 13px; }
+      .card.boxed .st .s::before { content: '· '; }
+      .card.boxed .st .fin { font-size: 13px; font-weight: 500; }
+      .card.boxed h3 { order: -1; }
+      .card.boxed .item-title { font-size: 16px; line-height: 1.35; }
+      .card.boxed .item-title::after { content: ''; position: absolute; inset: 0; }
+      .card.boxed .item-meta { font-size: 13px; }
+      .card.boxed .item-meta > b { display: none; }
+      .card.boxed .item-meta .by { display: inline; }
+      .card.boxed .item-line, .card.boxed .official-note, .card.boxed .item-links a.nt, .card.boxed vp-stage-line.dup { display: none; }
+      .card.boxed :is(vp-src, vp-stage-line, vp-vote-bar, .dissent, .conflict, .item-links) { position: relative; z-index: 1; }
+      .card.boxed .item-links { gap: 8px; margin-top: 2px; }
+      .card.boxed .item-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px;
+        background: var(--surface); font: 600 14px var(--sans); text-decoration: none; }
+      /* Its own page: the title at app size, no committee line, the links as two buttons side by side (more wrap under). */
+      .card:not(.boxed) h1 { font-size: 22px; line-height: 1.3; }
+      .card:not(.boxed) .th { display: none; }
+      .card:not(.boxed) .item-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+      .card:not(.boxed) .item-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong);
+        border-radius: 999px; background: var(--surface); font: 600 14px var(--sans); text-align: center; text-decoration: none; }
+      .card:not(.boxed) .item-links vp-copy-link { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 999px; }
     }
     h3 { margin: 0; font: inherit; }
     h1 { margin: 0; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; text-wrap: pretty; }

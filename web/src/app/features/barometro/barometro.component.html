@@ -28,7 +28,7 @@
               @if (g.n) { <button type="button" [class]="'wk-seg ' + g.cls" [style.flex-grow]="g.n" [title]="(c.aria ?? c.label) + ': ' + g.title" [attr.aria-label]="(c.aria ?? c.label) + ': ' + g.title" (click)="openFigure(ch.fig)"></button> }
             }
           </div>
-          <button type="button" class="wk-day" [attr.aria-label]="c.aria ?? c.label" (click)="openFigure(ch.fig)">{{ c.label }}@if (c.group) { <b class="wk-g">{{ c.group }}</b> }</button>
+          <button type="button" class="wk-day" [attr.aria-label]="c.aria ?? c.label" (click)="openFigure(ch.fig)"><span class="wk-y">{{ c.label }}</span>@if (c.group) { <b class="wk-g">{{ c.group }}</b> }</button>
         </div>
       }
     </div>
@@ -40,7 +40,7 @@
   <section class="sec" aria-label="Todos os gráficos">
   <span id="lista" class="anchor"></span>
   <!-- The same bar on every Finanças list: search, narrowing, Limpar; pinned while the list scrolls. -->
-  <div class="filter-bar">
+  <div class="filter-bar"><vp-filter-sheet>
     <div class="choice" role="group" aria-label="Assunto">
       <button type="button" [class.on]="!topic()" [attr.aria-pressed]="!topic()" (click)="setTopic(null)">Todos <b>{{ total() }}</b></button>
       @for (t of topics(); track t.key) {
@@ -51,7 +51,7 @@
       <input type="search" [value]="q()" (input)="q.set($any($event.target).value)" placeholder="Procurar um gráfico" autocomplete="off">
     </label>
     @if (topic() || q().trim()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-  </div>
+  </vp-filter-sheet></div>
   <p class="hits" role="status"><b>{{ shown() }}</b> {{ shown() === 1 ? 'gráfico' : 'gráficos' }}@if (topicNow(); as t) { sobre {{ t.label.toLowerCase() }}. } @else { em {{ topics().length }} assuntos }</p>
   <vp-baro-questions [file]="f" [topic]="topic() ?? ''" [query]="q()" />
   @if (!shown()) { <p class="hint">Nenhum gráfico com «{{ q() }}». <button type="button" class="link" (click)="clear()">Limpar</button></p> }

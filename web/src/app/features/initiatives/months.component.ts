@@ -63,8 +63,8 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
 
         <!-- The site's weekly chart (.wk-*, styles.css): approved at the base, then rejected, then no vote yet. -->
         <div class="wk-chart dates" role="group" [attr.aria-label]="mode() === 'week' ? 'Leis por semana de entrada' : 'Leis por mês de entrada'">
-          @for (c of cs; track c.key; let isLast = $last) {
-            <div class="wk-col" [class.now]="isLast">
+          @for (c of cs; track c.key; let isLast = $last; let i = $index) {
+            <div class="wk-col" [class.now]="isLast" [class.mid]="i === half(cs.length)">
               <span class="wk-n">{{ c.total || '' }}</span>
               <div class="wk-stack" [style.height.%]="(100 * c.total) / max()">
                 @for (s of c.segs; track s.gen) {
@@ -101,12 +101,21 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
     .theme select { width: 100%; }
     @media (max-width: 560px) { .views, .theme { flex: 1 1 100%; } }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
+    /* Phones: one number (the newest bar's) and three dates (first, middle, newest); the bars say the rest, a tap opens the list. */
+    @media (max-width: 560px) {
+      .hint { display: none; }
+      .wk-col:not(.now) .wk-n { visibility: hidden; }
+      .wk-chart.dates .wk-col .wk-day { visibility: hidden; }
+      .wk-chart.dates .wk-col:is(:first-child, :last-child, .mid) .wk-day { visibility: visible; }
+    }
   `
 })
 export class MonthsComponent {
   readonly file = input.required<ActivityFile>();
   readonly pick = output<MonthPick>();
   readonly mode = signal<Mode>('week');
+  /** The middle column, whose date a phone keeps. */
+  readonly half = (n: number) => Math.floor((n - 1) / 2);
   readonly modes = [{ key: 'week', label: 'Por semana' }, { key: 'month', label: 'Por mês' }];
   /** Each first-reading result as a segment of the site's chart. */
   readonly segClass: Record<Gen, string> = { aprovado: 'approved', rejeitado: 'rejected', sem: 'wait' };

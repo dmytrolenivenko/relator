@@ -16,6 +16,7 @@ import { CategoryDetailComponent } from './category-detail.component';
 import { CONTRATOS_TABS, FinHeadComponent } from './fin-head.component';
 import { FinCount, FinCountsComponent } from './fin-counts.component';
 import { FinNextComponent } from './fin-next.component';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { LENSES, Lens, LensKey, Nation, categoryReceipts, findings, lensOf, marketsOf } from './categoria.util';
 import { eurS, catShort } from './fin-format';
 
@@ -35,7 +36,7 @@ const FOLD = 10;
 @Component({
   selector: 'vp-categorias',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent],
+  imports: [RouterLink, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="categorias" [files]="[file()]">
@@ -51,7 +52,7 @@ const FOLD = 10;
             <h2 id="h-ends">Cada categoria <small>{{ d.nation.year }}</small></h2>
             @if (file(); as f) { <vp-src [items]="receiptsFor(f)" title="Categorias de contratos públicos" /> }
           </div>
-          <div class="choice" role="group" aria-label="Medir por">
+          <div class="choice ph-chips" role="group" aria-label="Medir por">
             @for (l of lenses; track l.key) {
               <button type="button" [class.on]="lens().key === l.key" [attr.aria-pressed]="lens().key === l.key" (click)="setLens(l.key)">{{ l.label }}</button>
             }
@@ -73,9 +74,9 @@ const FOLD = 10;
         <section class="sec" aria-label="Lista das categorias">
           <span id="lista" class="anchor"></span>
           <!-- The same bar on every Finanças list: search, narrowing, order, Limpar; pinned while the list scrolls. -->
-          <div class="filter-bar">
-            <label class="search"><span class="sr-only">Procurar uma categoria</span>
-              <input type="search" [value]="q()" (input)="q.set($any($event.target).value)" placeholder="Procurar uma categoria ou código CPV" autocomplete="off">
+          <div class="filter-bar"><vp-filter-sheet>
+            <label class="search"><span class="sr-only">Procurar uma categoria ou código CPV</span>
+              <input type="search" [value]="q()" (input)="q.set($any($event.target).value)" [placeholder]="phone ? 'Categoria ou código CPV' : 'Procurar uma categoria ou código CPV'" autocomplete="off">
             </label>
             <label><span class="sr-only">Tamanho</span>
               <select [value]="size()" (change)="size.set($any($event.target).value)">
@@ -89,12 +90,12 @@ const FOLD = 10;
               </select>
             </label>
             @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-          </div>
+          </vp-filter-sheet></div>
           <p class="hits" role="status">
             <b>{{ ranked().length }}</b> {{ ranked().length === 1 ? 'categoria' : 'categorias' }}@if (filtered()) { de {{ d.markets.length }} } · por {{ lens().label.toLowerCase() }}@if (subset(); as sub) { · {{ sub.label }} }
-            @if (opened()) { · <button type="button" class="link" (click)="toggle(opened()!)">Fechar a categoria aberta</button> }
+            @if (opened() && !phone) { · <button type="button" class="link" (click)="toggle(opened()!)">Fechar a categoria aberta</button> }
           </p>
-          <ol class="rank-list cats">
+          <ol class="rank-list cats ph-list">
             @for (r of shown(); track r.m.code) {
               <li>
                 <button type="button" class="rank-row" [attr.aria-expanded]="opened() === r.m.code" [attr.aria-controls]="'cat-' + r.m.code" (click)="toggle(r.m.code)">
@@ -134,6 +135,7 @@ const FOLD = 10;
       <vp-fin-next screen="contratos">Fontes: Portal BASE (contratos por código CPV).</vp-fin-next>
     </div>
   `,
+  styleUrl: './rows.phone.css',
   styles: `
     :host { display: block; }
     .go-on { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 14px; font-weight: 600; }
@@ -145,6 +147,11 @@ const FOLD = 10;
     .cats .few { grid-column: bar / value; font-size: 13px; color: var(--muted); }
     @media (max-width: 560px) {
       .cats .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
+      /* Phone: 45 bars of a long tail are a smear; the tiles above and the ranked list below say the same. */
+      vp-bars, .how { display: none; }
+      .cats .few { grid-column: 1 / -1; }
+      .go-on { display: grid; gap: 0; }
+      .go-on a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid var(--line); }
     }
   `
 })
@@ -153,6 +160,8 @@ export class CategoriasComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly derived = inject(DerivedService);
   readonly all = signal(false);
+  /** A phone gets a shorter search placeholder (the long one is cut mid-word). */
+  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   /** Narrowing the list: by size (contracts in the year) and by direction; the lens and the opened row live in the address. */
   readonly size = signal('');
   readonly dir = signal<'desc' | 'asc'>('desc');

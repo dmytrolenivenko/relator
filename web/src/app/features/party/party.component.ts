@@ -147,6 +147,8 @@ export class PartyComponent {
 
   /** Which count is expanded into its list: "type:…", "theme:…", "approved" or "pos:{scope}:{position}". */
   readonly open = signal<string | null>(null);
+  /** Phones: "Temas das iniciativas" shows five until "Ver todos". */
+  readonly allThemes = signal(false);
 
   /** #o-que-propoe, #como-vota, #com-quem-vota: the section, once the activity is in. */
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);

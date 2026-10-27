@@ -1,3 +1,4 @@
+import { DestroyRef, Signal, inject, signal } from '@angular/core';
 import { HearingGroup, Money } from '../../core/models/influence.models';
 import { MONTHS, nf, ptDate } from '../barometro/barometro.util';
 
@@ -47,6 +48,34 @@ export function shortName(who: string): string {
 /** "2026-11-30" → "30 de novembro de 2026" (a sentence) and → "30 nov 2026" (a list row). */
 export const longDate = (iso: string): string => `${+iso.slice(8, 10)} de ${MONTHS[+iso.slice(5, 7) - 1]} de ${iso.slice(0, 4)}`;
 export const shortDate = (iso: string): string => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1].slice(0, 3)} ${iso.slice(0, 4)}`;
+
+/** "2026-10-19" → "19 out" this year, "19 out 2025" before: the one muted line of a row on a phone. */
+export const dayMonth = (iso: string | null | undefined): string => {
+  if (!iso) return '';
+  const s = shortDate(iso);
+  return iso.slice(0, 4) === todayIso().slice(0, 4) ? s.slice(0, -5) : s;
+};
+
+/** "Projeto de Lei 255/XVII …" cut to `max` characters at a word, never mid-word: a row's title on a phone. */
+export const cutWords = (t: string, max: number): string => t.length <= max ? t : t.slice(0, max).replace(/[\s,;:.–—-]+\S*$/, '') + '…';
+
+/**
+ * The site's phone width (styles.css), live. Only for what CSS cannot do on its own: a shorter placeholder, a row that opens
+ * on a tap, fewer tags before "+N". The PC look never reads it.
+ */
+export function phoneSignal(): Signal<boolean> {
+  const mq = typeof matchMedia === 'function' ? matchMedia('(max-width: 560px)') : null;
+  const s = signal(!!mq?.matches);
+  if (mq) {
+    const on = (e: MediaQueryListEvent) => s.set(e.matches);
+    mq.addEventListener('change', on);
+    inject(DestroyRef).onDestroy(() => mq.removeEventListener('change', on));
+  }
+  return s.asReadonly();
+}
+
+/** A tap on a phone row opens it, unless it landed on a link or a button of its own. */
+export const ownTap = (e: Event): boolean => !(e.target as HTMLElement).closest('a, button, vp-src, vp-info');
 
 /** "Rui; Ana" style list of the file's entities, for search: folded once per row. */
 export const joined = (xs: string[]): string => xs.join(' · ');

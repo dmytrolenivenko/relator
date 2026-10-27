@@ -309,6 +309,8 @@ export class EntityComponent {
     const when = d <= 60 ? `em ${d} ${d === 1 ? 'dia' : 'dias'}` : `em ${Math.round(d / 30.4)} meses`;
     return `${when} (${ptDate(iso)})`;
   }
+  /** Phone: "em 41 dias" without the date, so a contract's meta stays one line. */
+  endShort(iso: string): string { return this.endIn(iso).split(' (')[0]; }
   baseUrl(id: string): string { return `https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=${encodeURIComponent(id)}`; }
   endingItems(v: SideView): ReceiptItem[] {
     const ix = this.index();
@@ -425,6 +427,9 @@ export class EntityComponent {
 
   /* ---------- feedback and the claim test */
   readonly contact = PRIVACY_CONTACT;
+  /** On a phone the footer's tools (cite, download, feedback, claim) fold behind one "Mais" row. */
+  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
+  readonly footOpen = signal(false);
   readonly text = signal('');
   readonly sent = signal(false);
   readonly claimed = signal(false);

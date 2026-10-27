@@ -20,6 +20,10 @@ import {
 /* ------------------------------------------------------------------ *
  * Text
  * ------------------------------------------------------------------ */
+/** Windows-1252 punctuation that arrives as a C1 control (U+0080–U+009F: quotes, dashes) when a notice's text was read as Latin-1: put back. Slots cp1252 leaves undefined, and zero-width marks, drop. */
+const CP1252 = { 0x80: '€', 0x82: '‚', 0x83: 'ƒ', 0x84: '„', 0x85: '…', 0x86: '†', 0x87: '‡', 0x88: 'ˆ', 0x89: '‰', 0x8a: 'Š', 0x8b: '‹', 0x8c: 'Œ', 0x8e: 'Ž', 0x91: '‘', 0x92: '’', 0x93: '“', 0x94: '”', 0x95: '•', 0x96: '–', 0x97: '—', 0x98: '˜', 0x99: '™', 0x9a: 'š', 0x9b: '›', 0x9c: 'œ', 0x9e: 'ž', 0x9f: 'Ÿ' };
+const fixC1 = s => s.replace(/[\u0080-\u009f]/g, c => CP1252[c.charCodeAt(0)] ?? '').replace(/[\u200b-\u200d\ufeff]/g, '');
+
 /**
  * Text as the file gives it, HTML entities decoded (R3: buyers, suppliers and bidders alike). Decoded until it stops changing:
  * IMPIC double-encodes some names ("Assertivo &amp;amp; Dinâmico"), and an "&amp;" left on a page would read as a bug.
@@ -27,7 +31,7 @@ import {
 export const text = s => {
   let v = String(s ?? '');
   for (let i = 0; i < 3; i++) { const d = decode(v); if (d === v) break; v = d; }
-  return v.trim();
+  return fixC1(v).trim();
 };
 
 /** Empty in the file: null, '' or the literal string 'null' (stop check 9). */

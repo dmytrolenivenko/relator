@@ -33,7 +33,7 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
   host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'menu.set(null)' },
   template: `
     @if (view(); as v) {
-      <section class="ends" aria-labelledby="ends-title">
+      <section class="ends" [class.focus]="!!focus()" aria-labelledby="ends-title">
         <div class="section-head">
           <h2 id="ends-title">{{ focus() ? 'Em comparação com os outros deputados' : 'Os mais ativos' }}</h2>
           <vp-src [src]="src()" [label]="label()" [value]="v.total" />
@@ -112,6 +112,19 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
           <span>{{ word().hi }}</span><span>{{ word().lo }}</span>
         </div>
         </div>
+        <!-- Phones on /deputados: the ten at the top as a ranked list (192 one-pixel columns say nothing on a phone). -->
+        @if (!focus()) {
+          <ol class="top10" [attr.aria-label]="'Os 10 com mais ' + word().unit">
+            @for (r of v.active.slice(0, 10); track r.d.id; let i = $index) {
+              <li><button type="button" (click)="chooseDeputy.emit(r.d.id)">
+                <span class="pos">{{ i + 1 }}</span>
+                <span class="nm"><i [style.background]="color(r.d.party.value)"></i><span>{{ r.d.name.value }}</span><small>{{ r.d.party.value }}</small></span>
+                <b>{{ r.n }}</b>
+                <span class="tr"><i [style.width.%]="r.h" [style.background]="color(r.d.party.value)"></i></span>
+              </button></li>
+            }
+          </ol>
+        }
         <ul class="legend">
           @if (focus()) {
             <li class="mean-key"><i></i>média <b>{{ v.mean }}</b></li>
@@ -195,15 +208,30 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
     /* Touch: the card takes taps (its name is a button). */
     .tip.tap { pointer-events: auto; cursor: pointer; }
     .tip .who { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .top10 { display: none; }
     /* Phones: 8px per column, scrolled sideways; room on top for the card. */
     @media (max-width: 560px) {
-      /* All four tabs on one line; each tab opens its menu instead of the buttons. */
-      .tab { padding: 8px 4px; font-size: 13px; white-space: nowrap; }
-      .tab-wrap + .tab-wrap { margin-left: 6px; }
-      .tab::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-      .tab[aria-expanded="true"] { color: var(--ink); }
-      .tab[aria-expanded="true"]::after { transform: translateY(3px) rotate(-135deg); }
-      .choice { display: none; }
+      /* The groups as plain tabs in one line that scrolls sideways; under them the group's choices as a row of chips that scrolls too. */
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { min-height: 44px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+      .tab-wrap:first-child .tab { padding-left: 0; }
+      .choice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+      .choice::-webkit-scrollbar { display: none; }
+      .choice button { flex: none; min-height: 40px; white-space: nowrap; border-radius: 999px; padding: 0 14px; }
+      /* /deputados: the ranked ten instead of the chart and its long note. */
+      .ends:not(.focus) :is(.scroll, .legend, .note) { display: none; }
+      .top10 { display: grid; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .top10 button { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "pos nm n" "pos tr tr"; align-items: center; gap: 4px 10px;
+        width: 100%; min-height: 52px; padding: 8px 0; font: inherit; text-align: left; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+      .top10 .pos { grid-area: pos; font-size: 13px; font-weight: 600; color: var(--muted); text-align: right; }
+      .top10 .nm { grid-area: nm; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 15px; font-weight: 600; }
+      .top10 .nm > span { min-width: 0; }
+      .top10 .nm i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+      .top10 .nm small { flex: none; font-size: 13px; font-weight: 400; color: var(--muted); }
+      .top10 b { grid-area: n; font-size: 16px; font-weight: 600; }
+      .top10 .tr { grid-area: tr; height: 6px; border-radius: 3px; background: var(--band); overflow: hidden; }
+      .top10 .tr i { display: block; height: 100%; min-width: 2px; border-radius: 3px; }
       .scroll { overflow-x: auto; overscroll-behavior-x: contain; padding-top: 8px; }
       /* The card sits at the top of the chart (over the empty space, arrow down to its column), so no room is kept above the chart. */
       .tip { top: 0; bottom: auto !important; }
@@ -273,11 +301,10 @@ export class EndsComponent {
   outside(e: Event): void {
     if (this.menu() && !(e.target as Element | null)?.closest?.('.tabs')) this.menu.set(null);
   }
-  /** A tab: on a phone it opens (or closes) its menu; on a wider screen it picks the group's first choice. */
+  /** A tab picks the group's first choice (the group's other choices are the buttons, or the chip row on a phone). */
   pickGroup(g: { name: string; metrics: { key: Metric }[] }): void {
-    this.phone.set(typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches);
-    if (this.phone()) this.menu.set(this.menu() === g.name ? null : g.name);
-    else this.metric.set(g.metrics[0].key);
+    // Phones too now pick the group's first choice: its other choices are the chip row under the tabs (no menu).
+    this.metric.set(g.metrics[0].key);
   }
   /** The group whose buttons show: the one holding the chosen value. */
   readonly group = computed(() => this.groups().find(g => g.metrics.some(m => m.key === this.metric())) ?? this.groups()[0] ?? null);

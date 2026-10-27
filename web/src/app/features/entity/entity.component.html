@@ -9,7 +9,7 @@
   </header>
 
   @if (sides().length > 1) {
-    <vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" [tabsOnPhone]="true" (pick)="setSide($event)" />
+    <div class="side-seg"><vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" [tabsOnPhone]="true" (pick)="setSide($event)" /></div>
   }
 
   @if (fundsOnly() && e.funds; as fu) {
@@ -108,7 +108,7 @@
                 <li class="er">
                   <span class="er-what">
                     @if (r.object === 0) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="r.object || ''">{{ r.object || 'Sem objeto publicado' }}</b> }
-                    <small>@if (r.other[2]) { <a [routerLink]="['/entidade', r.other[0]]">{{ r.other[1] }}</a> } @else { {{ r.other[1] }} } · {{ kindLabel(r.kind) }}</small>
+                    <small>@if (r.other[2]) { <a [routerLink]="['/entidade', r.other[0]]">{{ r.other[1] }}</a> } @else { {{ r.other[1] }} }<span class="er-kind"> · {{ kindLabel(r.kind) }}</span><span class="er-end"> · termina {{ endShort(r.end) }}</span></small>
                   </span>
                   <span class="er-when">termina {{ endIn(r.end) }}</span>
                   <span class="er-eur">{{ eurS(r.euros) }}</span>
@@ -203,6 +203,13 @@
       <p class="fresh">@if (fundsOnly()) { Dados das listas do PRR e do Portugal 2030 publicados em {{ date(day) }}. } @else { Dados do Portal BASE publicados em {{ date(day) }}. {{ fresh }} }</p>
     }
 
+    <!-- Phone: citing, downloading, asking and claiming wait behind one "Mais" row; on a PC they are always there. -->
+    @if (phone) {
+      <button type="button" class="foot-more" [attr.aria-expanded]="footOpen()" aria-controls="foot-more" (click)="footOpen.set(!footOpen())">Mais <small>citar, descarregar, sugerir</small></button>
+    }
+    @if (!phone || footOpen()) {
+    <div class="foot-rest" id="foot-more">
+
     @if (cite(); as c) {
       <div class="block">
         <h2>Como citar</h2>
@@ -238,6 +245,8 @@
         <button type="button" class="btn" (click)="claim()">É a sua empresa?</button>
       }
     </div>
+    </div>
+    }
   </footer>
 } @else if (notFound()) {
   <vp-not-found />

@@ -23,7 +23,7 @@ import { authorLine, authorText } from '../party/initiative-authors';
   host: { '[class.boxed]': 'linkTitle()' },
   template: `
     @let i = item();
-    <div class="card" [class.boxed]="linkTitle()">
+    <div class="card" [class.boxed]="linkTitle()" [class.staged]="!!i.stage">
     @if (linkTitle()) {
       <div class="st">
         <span class="k">Última fase</span>
@@ -37,7 +37,9 @@ import { authorLine, authorText } from '../party/initiative-authors';
     <div class="body">
     <div class="item-meta">
       <b>{{ i.type }} {{ i.number }}</b>
-      <span>entrada {{ date(i.entrada) }}</span>
+      <span class="in">entrada {{ date(i.entrada) }}</span>
+      <!-- Phones: who proposed it takes the place of the number (the initiative's page has the number). -->
+      @if (linkTitle() && showAuthors()) { <span class="by">{{ authors(i.authors) }}</span> }
       @if (themeName()) { <span class="th">{{ themeName() }}</span> }
       <vp-src [items]="receipt()" [title]="i.type + ' ' + i.number" />
     </div>
@@ -67,6 +69,8 @@ import { authorLine, authorText } from '../party/initiative-authors';
     <div class="item-links">
       <a [href]="i.url" target="_blank" rel="noopener">Página oficial ↗<span class="sr-only"> (abre noutro separador)</span></a>
       <vp-copy-link class="copy" [path]="'/iniciativa/' + i.iniId" />
+      <!-- Phones, in a list without the authors line (a party's page): the sources sit here, not alone on a line of their own. -->
+      @if (linkTitle() && !showAuthors()) { <vp-src class="links-src" [items]="receipt()" [title]="i.type + ' ' + i.number" /> }
     </div>
     </div>
     </div>
@@ -95,6 +99,41 @@ import { authorLine, authorText } from '../party/initiative-authors';
       /* As the phone design: the theme and the copy link stay on the initiative's own page. */
       .card.boxed .th, .card.boxed .copy { display: none; }
       .st .v.long { font-size: 14px; }
+    }
+    .item-meta .by { display: none; }
+    .links-src { display: none; }
+    /* Phones: no box. A row between hairlines: where it is now in one small first line (the route's line when there is one,
+       else the last phase), the title, one muted line, the vote, the link as a button. The whole row opens the initiative. */
+    @media (max-width: 560px) {
+      :host(.boxed) { padding: 6px 0 16px; border-bottom: 1px solid var(--line); }
+      .card.boxed { position: relative; gap: 6px; border: 0; border-radius: 0; overflow: visible; background: none; }
+      .card.boxed .body { padding: 0; gap: 8px; }
+      .card.boxed .st { padding: 0; background: none; gap: 2px 6px; font-size: 13px; }
+      .card.boxed .st .k { display: none; }
+      .card.boxed .st .v, .card.boxed .st .v.long { font-size: 13px; }
+      .card.boxed .st .s::before { content: '· '; }
+      .card.boxed .st .fin { font-size: 13px; font-weight: 500; }
+      .card.boxed.staged .st { display: none; }
+      .card.boxed vp-stage-line { order: -2; }
+      .card.boxed h3 { order: -1; }
+      .card.boxed .item-title { font-size: 16px; line-height: 1.35; }
+      .card.boxed .item-title::after { content: ''; position: absolute; inset: 0; }
+      .card.boxed .item-meta { font-size: 13px; }
+      .card.boxed .item-meta > b, .card.boxed .item-meta .in, .card.boxed .item-line { display: none; }
+      .card.boxed .item-meta .by { display: inline; }
+      .card.boxed .item-meta:not(:has(.by)) { display: none; }
+      .card.boxed .links-src { display: inline-flex; align-items: center; margin-left: auto; }
+      .card.boxed :is(vp-src, vp-stage-line, vp-vote-summary, .item-links) { position: relative; z-index: 1; }
+      .card.boxed .item-links { gap: 8px; margin-top: 2px; }
+      .card.boxed .item-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px;
+        background: var(--surface); font: 600 14px var(--sans); text-decoration: none; }
+      /* Its own page: the title at app size, no committee line, the links as two buttons side by side (more wrap under). */
+      .card:not(.boxed) h1 { font-size: 22px; line-height: 1.3; }
+      .card:not(.boxed) .th { display: none; }
+      .card:not(.boxed) .item-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+      .card:not(.boxed) .item-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong);
+        border-radius: 999px; background: var(--surface); font: 600 14px var(--sans); text-align: center; text-decoration: none; }
+      .card:not(.boxed) .item-links vp-copy-link { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 999px; }
     }
     h3 { margin: 0; font: inherit; }
     h1 { margin: 0; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; text-wrap: pretty; }

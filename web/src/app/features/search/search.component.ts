@@ -36,8 +36,15 @@ const LAW_LIMIT = 10;
     <label class="box">
       <span class="sr-only">Procurar partidos, deputados, votações, empresas e leis</span>
       <input #box type="search" [value]="query()" (input)="onInput($any($event.target).value)"
-             placeholder="Partido, deputado, título ou número (ex.: habitação, 761/XVII)" autocomplete="off">
+             [placeholder]="phone ? 'Partido, deputado, lei…' : 'Partido, deputado, título ou número (ex.: habitação, 761/XVII)'" autocomplete="off">
     </label>
+    <!-- Phones, before anything is typed: the lists themselves, one tap away. -->
+    @if (!q()) {
+      <nav class="sugg" aria-label="Ver as listas">
+        <a routerLink="/partidos">Partidos</a><a routerLink="/deputados">Deputados</a><a routerLink="/votacoes">Votações</a>
+        <a routerLink="/iniciativas">Iniciativas</a><a routerLink="/entidades">Empresas</a><a routerLink="/leis">Leis</a>
+      </nav>
+    }
 
     @if (q()) {
       @if (loading()) {
@@ -119,6 +126,16 @@ const LAW_LIMIT = 10;
     /* The global field (styles.css), a little taller: it is the page's one control. */
     .box input { width: 100%; min-height: 52px; font-size: 16px; }
     .note { margin: 0; color: var(--muted); }
+    .sugg { display: none; }
+    @media (max-width: 560px) {
+      h1 { font-size: 28px; }
+      .box input { min-height: 48px; }
+      .sugg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -6px; }
+      .sugg a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+        background: var(--surface); font: 600 14px var(--sans); color: var(--green); text-decoration: none; }
+      .hits a { min-height: 44px; padding: 12px 0; }
+      .hits small { font-size: 13px; }
+    }
     section { display: grid; gap: 8px; }
     .section-head { margin-top: 8px; }
     .hits { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -138,6 +155,8 @@ export class SearchComponent implements AfterViewInit {
 
   /** ?q= keeps the search in the address, so it can be shared and survives Back; the header's field writes it too. */
   readonly query = signal('');
+  /** Phones: a short placeholder (the example would be cut mid-word). */
+  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   readonly q = computed(() => fold(this.query().trim()));
   readonly loading = computed(() => !this.partiesFile() || !this.deputiesFile() || !this.votesFile());
 

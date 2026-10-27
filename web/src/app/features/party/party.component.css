@@ -181,3 +181,20 @@ p.ally-votes { margin-top: 8px; }
 .note.uncounted { font-size: var(--fs-small); line-height: 1.5; }
 .note.uncounted b { color: var(--ink); font-weight: 600; }
 .note.uncounted vp-src { margin-left: 4px; }
+
+/*
+ * Phones: rows, not boxes. A row that opens a list is the whole row, with a plain chevron at its end (no green box); the open row
+ * and its list sit on a light band. "Temas das iniciativas": the five biggest, then "Ver todos".
+ */
+.themes-all { display: none; }
+@media (max-width: 560px) {
+  .row-btn { min-height: 48px; width: 100%; margin: 0; padding: 8px 0; border-radius: 0; }
+  .row-btn:hover { box-shadow: none; background: none; }
+  .row-btn.on { background: none; }
+  .types li:has(> .row-btn.on) { margin: 0 -16px; padding: 0 16px 8px; background: var(--band); }
+  .caret { width: auto; height: auto; margin-left: 4px; background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; }
+  .caret::after { display: none; }
+  .card > .row-btn { border-radius: 0; }
+  .bars:not(.all-themes) > li:nth-child(n + 6) { display: none; }
+  .themes-all { display: inline-flex; }
+}

@@ -225,6 +225,16 @@ export class DeputyComponent {
     if (next.has(key)) next.delete(key); else next.add(key);
     this.openLists.set(next);
   }
+  /** Phones: each biography section is a closed row until tapped. */
+  private readonly accOpenSet = signal(new Set<string>());
+  accOpen(key: string): boolean {
+    return this.accOpenSet().has(key);
+  }
+  toggleAcc(key: string): void {
+    const next = new Set(this.accOpenSet());
+    if (next.has(key)) next.delete(key); else next.add(key);
+    this.accOpenSet.set(next);
+  }
   shown<T>(key: string, list: T[]): T[] {
     return this.isOpen(key) || list.length <= this.short ? list : list.slice(0, this.short);
   }

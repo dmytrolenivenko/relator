@@ -61,7 +61,14 @@ export interface BarItem { key: string; label: string; value: number; text: stri
     @keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
     .axis { display: flex; justify-content: space-between; margin-top: 4px; font-size: 12px; color: var(--muted); }
     @media (max-width: 560px) {
-      .scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+      /* A soft edge shadow shows on whichever side has more to scroll to (and nowhere when the chart fits). */
+      .scroll { overflow-x: auto; overscroll-behavior-x: contain;
+        background: linear-gradient(to right, var(--surface) 30%, transparent) left / 28px 100% no-repeat local,
+                    linear-gradient(to left, var(--surface) 30%, transparent) right / 28px 100% no-repeat local,
+                    linear-gradient(to right, rgba(0, 0, 0, .14), transparent) left / 12px 100% no-repeat scroll,
+                    linear-gradient(to left, rgba(0, 0, 0, .14), transparent) right / 12px 100% no-repeat scroll; }
+      /* A 7px bar is not tappable: its hit area is the whole column above it. */
+      .bar::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: 0; top: -300px; }
       .scroll .sky, .scroll .axis { min-width: calc(var(--n) * 8px); }
       .sky { height: 160px; }
       .tip { white-space: normal; width: max-content; max-width: 220px; }

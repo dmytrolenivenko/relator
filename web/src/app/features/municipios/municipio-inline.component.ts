@@ -67,6 +67,7 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
       <a class="strip-go" [routerLink]="['/entidade', m.nif]">Contratos e fornecedores da câmara ›</a>
     }
   `,
+  styleUrl: '../financas/answers.phone.css',
   styles: `
     :host { display: grid; gap: 16px; min-width: 0; }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
@@ -79,7 +80,18 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
     .rank-list .rank-value { font-size: 16px; font-variant-numeric: normal; }
     .inner { display: grid; gap: 14px; margin: 6px 0 12px; }
     .country { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    @media (max-width: 560px) { .rank-list .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; } }
+    @media (max-width: 560px) {
+      .rank-list .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
+      /* In the opened band: each category a row (name and amount, a thin bar), the row is the button, no pill after the name. */
+      .rank-list .rank-row { gap: 6px 12px; padding: 12px 0; }
+      .rank-list .rank-row[aria-expanded="true"] { margin: 0 -16px; padding: 12px 16px; width: calc(100% + 32px); }
+      .rank-list .rank-name { font-size: 15px; line-height: 1.35; }
+      .rank-list .rank-name .caret { display: none; }
+      .rank-list .rank-row > .vs-bar { height: 6px; background: var(--line); }
+      /* The way on: a pill button, not a small underlined link. */
+      .strip-go { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 22px; background: var(--surface); font-size: 14px; text-decoration: none; }
+      .inner { margin: 0 0 8px; padding: 14px 0 0; border: 0; border-radius: 0; background: none; }
+    }
   `
 })
 export class MunicipioInlineComponent {

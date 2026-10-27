@@ -124,7 +124,16 @@ import { FigureB15Component } from './figure-b15.component';
       .fig-row { gap: 8px; }
       vp-mini-viz { max-width: none; }
     }
-    @media (max-width: 560px) { .fig-open { padding: 14px 12px; } }
+    /* Phone: rows edge to edge, the whole row the button with a chevron at its right, no pill after the name; the opened figure a band. */
+    @media (max-width: 560px) {
+      .fig-rows { margin: 0 -16px; }
+      .fig-row { margin: 0; padding: 12px 40px 14px 16px; border-radius: 0; }
+      .fig-row::after { content: ''; position: absolute; top: 26px; right: 20px; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; pointer-events: none; }
+      .fig-row:has(.fig-hit[aria-expanded="true"])::after { transform: rotate(-135deg); border-color: var(--green); }
+      .fig-name { font-size: 16px; }
+      .fig-name .caret { display: none; }
+      .fig-open { margin: 0; padding: 18px 16px 20px; border: 0; border-radius: 0; background: var(--band); box-shadow: inset 0 1px 0 var(--line); }
+    }
     @media (prefers-reduced-motion: reduce) { .fig-open, .rest { animation: none; } }
   `
 })

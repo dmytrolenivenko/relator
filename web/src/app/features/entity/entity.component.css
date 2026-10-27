@@ -11,6 +11,7 @@ section { display: grid; gap: 10px; align-content: start; min-width: 0; }
   .more { display: none !important; }
   .cp.opened { padding: 0; background: none; border: 0; animation: none; }
   .cp.folded .hbars > li:nth-child(n+9), .cp.folded .closing { display: none; }
+  .cp.folded .more-list { display: none; } /* "Ver todos" opens the whole list; "Ver mais" only pages it once open */
   .more-phone { justify-self: start; min-height: 44px; padding: 0 16px; font: 600 15px var(--sans); color: var(--green); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 }
 /* The folded lists: the tabs, then the chosen list. */
@@ -98,3 +99,52 @@ textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var
 .fund-h { margin: 14px 0 6px; font-size: 16px; font-weight: 600; }
 .fund-h:first-of-type { margin-top: 0; }
 .fund-h small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
+/* Phone: the shared stacked row (name + value, bar under) wins over the three-column money/why row above. */
+@media (max-width: 560px) { .hbars.money .hbar, .hbars.why .hbar { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* The footer's tools: one block on a PC; on a phone behind the "Mais" row. */
+.foot-rest { display: grid; gap: 18px; min-width: 0; }
+.er-end { display: none; }
+
+/*
+ * THE PHONE PAGE (2026-10-27): an app's screen, not a squeezed desktop page. The title row carries a compact Seguir; the two sides
+ * are one segmented control; key numbers and contracts are rows between hairlines, the whole row the link; the tools fold away.
+ */
+@media (max-width: 560px) {
+  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .who { display: contents; }
+  .who > h1 { grid-area: 1 / 1; }
+  .who > :not(h1) { grid-column: 1 / -1; }
+  .follow { grid-area: 1 / 2; align-self: start; min-height: 36px; margin-top: 4px; padding: 0 12px; font-size: 13px; border-radius: 18px; }
+  .answer { font-size: 15px; }
+  .answer b { font-size: 22px; }
+  .nif { font-size: 13px; }
+  /* Como fornecedor / Como comprador: a full-width segmented control. */
+  .side-seg ::ng-deep .view-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border: 0; border-radius: 10px; background: var(--band); }
+  .side-seg ::ng-deep .view-tabs > button { justify-content: center; min-height: 40px; margin: 0; padding: 0 8px; border: 0; border-radius: 8px; font-size: 14px; color: var(--muted); }
+  .side-seg ::ng-deep .view-tabs > button.on { background: var(--surface); color: var(--green); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
+  /* Em números: one row per number between hairlines: what it counts and its detail on the left, the number on the right. */
+  .strip.facts { grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
+  .strip.facts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); }
+  .strip.facts > div > dt { grid-area: 1 / 1; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .strip.facts > div > dd.strip-n { grid-column: 2; grid-row: 1 / span 4; align-self: center; font-size: 22px; white-space: nowrap; }
+  .strip.facts > div > dd.strip-l { grid-column: 1; font-size: 13px; }
+  /* Contract rows: edge to edge, the whole row opens the contract on the Portal BASE; one muted line under the title. */
+  .er-list { margin: 0 -16px; }
+  .er { position: relative; grid-template-areas: "what eur" "when when"; gap: 2px 12px; padding: 12px 16px; }
+  .er-base { grid-area: 1 / 1; width: 0; height: 0; border: 0; font-size: 0; overflow: visible; }
+  .er-base::after { content: ''; position: absolute; inset: 0; }
+  .er-what small a { position: relative; z-index: 1; display: inline; padding: 0; margin: 0; font-weight: 500; color: var(--muted); }
+  .er-eur { align-self: start; }
+  .er:has(.er-end) .er-when, .er-kind { display: none; }
+  .er-end { display: inline; }
+  .er-when small { display: inline; }
+  .er-when small::before { content: ' · '; }
+  /* The footer's tools behind one row. */
+  .foot-more { display: flex; align-items: center; gap: 8px; min-height: 52px; margin: 0 -16px; padding: 0 16px; font: 600 16px var(--sans); color: var(--green); text-align: left;
+    background: none; border: 0; border-block: 1px solid var(--line); cursor: pointer; }
+  .foot-more small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .foot-more::after { content: '›'; margin-left: auto; font-size: 24px; font-weight: 400; color: var(--muted); transition: transform .2s; }
+  .foot-more[aria-expanded="true"] { background: var(--green-soft); }
+  .foot-more[aria-expanded="true"]::after { transform: rotate(90deg); }
+}

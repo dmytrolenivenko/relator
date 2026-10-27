@@ -48,6 +48,8 @@ interface Followed {
     @if (follow.follows().length === 0) {
       <section class="empty">
         <p>Ainda não segue ninguém. Para seguir uma empresa ou um organismo, abra a sua página (a partir de <a routerLink="/procurar">Procurar</a>) e clique em «Seguir».</p>
+        <!-- Phones: the way out as a real button. -->
+        <a class="cta" routerLink="/entidades">Encontrar uma empresa ou organismo</a>
         <p class="hint">Nada é guardado no seu navegador até clicar em «Seguir». A lista fica só neste navegador e nunca é enviada.</p>
       </section>
     } @else if (rows()) {
@@ -107,6 +109,13 @@ interface Followed {
     .loading { margin: 0; color: var(--muted); }
     .empty { display: grid; gap: 10px; }
     .empty p { margin: 0; max-width: 64ch; }
+    .empty .cta { display: none; }
+    @media (max-width: 560px) {
+      .head h1 { font-size: 28px; }
+      .empty { gap: 14px; padding: 20px 16px; border-radius: var(--radius); background: var(--band); }
+      .empty .cta { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: var(--radius);
+        background: var(--green); color: #fff; font-weight: 600; text-decoration: none; }
+    }
     .follows, .news { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
     .card { display: grid; gap: 10px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
     .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
