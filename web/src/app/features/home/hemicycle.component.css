@@ -25,9 +25,9 @@
 .pick .hint { color: var(--muted); font-size: 13px; }
 
 .legend-wrap { border-top: 1px solid var(--line); }
-.legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); font-size: 14px; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); font-size: 14px; }
 .legend li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-right: -1px; }
-.legend a { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; height: 100%; padding: 10px 14px; color: var(--green); text-decoration: none; transition: background .15s, box-shadow .15s; }
+.legend a { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 6px; height: 100%; min-height: 44px; box-sizing: border-box; padding: 10px; color: var(--green); text-decoration: none; transition: background .15s, box-shadow .15s; }
 .legend li.on a, .legend a:hover { background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); }
 .legend .code { font-weight: 600; white-space: nowrap; }
 .legend b { margin-left: auto; font-weight: 600; color: var(--ink); }
@@ -49,7 +49,8 @@
 @media (max-width: 480px) {
   .hemi-head, .hemi-note { padding-inline: 14px; }
   .seat-map { padding: 12px 8px 2px; }
-  .legend a { padding: 9px 10px; }
+  .legend { grid-template-columns: repeat(3, 1fr); }
+  .legend a { padding: 9px 8px; }
   .pick { padding-inline: 14px; }
 }
 

@@ -1,7 +1,7 @@
 :host { display: grid; gap: 48px; }
 
 /* First screen: the vote card on the left, the seats on the right; on a phone the card first (the hook), the seats under it. */
-.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px 40px; align-items: center; padding-top: 8px; }
+.hero { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px 40px; align-items: start; padding-top: 8px; }
 .intro { display: grid; gap: 16px; min-width: 0; }
 .kick { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }
 h1 { margin: 0; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
