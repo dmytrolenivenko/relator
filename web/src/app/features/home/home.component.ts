@@ -13,6 +13,7 @@ import { SummaryService } from '../../core/summary.service';
 import { ptDate } from '../votes/vote-receipts';
 import { DistrictDeputiesComponent } from './district-deputies.component';
 import { HemicycleComponent } from './hemicycle.component';
+import { HomeLayersComponent } from './home-layers.component';
 import { HomeThemesComponent } from './home-themes.component';
 import { LatestVotesComponent } from './latest-votes.component';
 
@@ -26,7 +27,7 @@ interface NumberTile { label: string; fact: Fact<number>; verifyUrl?: string; }
 @Component({
   selector: 'vp-home',
   standalone: true,
-  imports: [RouterLink, CopyLinkComponent, SourceChipComponent, CheckedTagComponent, HemicycleComponent, LatestVotesComponent, DistrictDeputiesComponent, HomeThemesComponent],
+  imports: [RouterLink, CopyLinkComponent, SourceChipComponent, CheckedTagComponent, HemicycleComponent, LatestVotesComponent, DistrictDeputiesComponent, HomeThemesComponent, HomeLayersComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

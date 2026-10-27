@@ -4,6 +4,7 @@ import { Vote } from '../../core/models/vote.models';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VoteBarComponent } from './vote-bar.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
+import { StageLineComponent } from '../../shared/stage-line.component';
 import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItems } from './vote-receipts';
 
 /**
@@ -13,7 +14,7 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
 @Component({
   selector: 'vp-vote-card',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteBarComponent, CopyLinkComponent],
+  imports: [RouterLink, SourceChipComponent, VoteBarComponent, CopyLinkComponent, StageLineComponent],
   // In a list: the result in its own column (a strip on top when the card is narrow), as /iniciativas.
   host: { '[class.boxed]': 'linkTitle()' },
   template: `
@@ -60,6 +61,8 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
       }
       <span>Proposto por {{ authorText(v) }}</span>
     </div>
+    <!-- Where its initiative is now (this vote may be months behind it). In lists only: the vote's page has the whole route below. -->
+    @if (v.stage && linkTitle()) { <vp-stage-line [stage]="v.stage" /> }
 
     @if (v.conflict) {
       <p class="conflict"><b>A fonte contradiz-se.</b> {{ v.conflict }}</p>

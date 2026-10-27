@@ -1,0 +1,355 @@
+# Relator.pt: how it is built
+
+How the parts fit, today and once the paid side exists. **What Relator is:** [`produto.md`](produto.md). **What it
+does:** [`funcionalidades.md`](funcionalidades.md). **Where the data comes from:** [`fontes.md`](fontes.md). **How
+every value is proved:** [`verificabilidade.md`](verificabilidade.md).
+
+Updated 22 Oct 2026. Sections 1–3 describe what runs today. Sections 4–9 are the **proposed** backend for alerts,
+emails, SMS, notifications and subscriptions: nothing there is built yet, and section 10 lists the decisions still open.
+
+---
+
+## 1. The whole picture
+
+```
+                       official sources (fontes.md)
+                                  │
+                    tools/  pipeline, daily at 05:00          ← the only thing that reads sources
+          download → receipt (URL, SHA-256, locked copy in R2) → fixed-rule parse
+                                  │
+              ┌───────────────────┼─────────────────────────┐
+              ▼                   ▼                         ▼
+     web/public/data/*.json   events/*.ndjson (R2)     archive (R2, locked)
+              │                   │
+              ▼                   ▼
+   relator.pt  (Angular,      engine/  (Worker: cron + queues)      app/  (Next.js)
+   static, Cloudflare)        match → deliveries → send             accounts, profiles,
+   Parlamento · Dinheiro ·     email · SMS · push · Slack           packs, billing, API
+   Influência · Profissionais      │                                     │
+                                   └──────────── Postgres ───────────────┘
+```
+
+Three rules hold across all of it:
+
+1. **One producer.** Only `tools/` reads official sources. The site, the engine and the app read what `tools/`
+   wrote, never a source directly. A receipt therefore always points to a file the pipeline fetched and fingerprinted.
+2. **The civic site stays static.** The data is the same for everyone, visitors write nothing, the scoring is meant to
+   be public. A server in front of it would add latency and a deploy target for nothing.
+3. **Nothing by hand** ([`produto.md` §2](produto.md#2-rules-for-every-feature)). Every job is scheduled; a source
+   changing shape stops the run, it is never patched by a person.
+
+---
+
+## 2. Today: the pipeline (`tools/`, Node, runs at build time)
+
+| Script | Output | What it does |
+|---|---|---|
+| `run.mjs` | `.data-next/` → `web/public/data/` | Runs every data script; the published data is replaced only if **all** passed |
+| `lib/official.mjs` | – | Finds the current legislature on parlamento.pt (never hard-coded), downloads with retry, keeps an untouched copy named by its fingerprint, records the receipt and keys every `source` reference to it |
+| `parties.mjs` | `parties.json`, `logos/` | Tribunal Constitucional party register joined with Parliament's groups, deputies and leaders |
+| `votes.mjs` (+ `lib/activity.mjs`, `lib/stages.mjs`) | `votes.json`, `activity.json`, `percurso.json` | Every first-reading vote; each group's initiatives, approval and agreement; each initiative's stage (short form on every vote and initiative) and its whole route (`percurso.json`, ~60 KB gzipped, read only by `/iniciativa/:id` and `/votacao/:id`). Initiatives the rules cannot read are left out with `unreadable`; over 1% (min 10) stops the run. A phase name the stage rule does not know: one `unreadable` flag per name, the phase shown without a stage |
+| `deputies-activity.mjs` | `deputados/<id>.json`, `deputados/shared.json` | Each deputy's initiatives, questions, speeches, roles |
+| `glossary.mjs` | `glossary.json` | The official AR glossary, word for word; stops under 100 definitions |
+| `influence.mjs` (+ `lib/influence.mjs`) | `influencia.json` | Influência: committee hearings and audiences (AR Atividades), opinions requested and received and public consultations (Iniciativas); joined only on official ids; optional step, over 20 unreadable records stops it |
+| `eu-register.mjs` (+ `lib/influence.mjs`) | `registo-ue.json` | The EU Transparency Register's Portuguese organisations; individuals and personal fields dropped by rule; optional step, stops under 150 rows or on a count mismatch |
+| `budget.mjs` | `budget.json` | State Budget: Entidade Orçamental files and Parliament's amendments |
+| `contracts.mjs` | `contratos/<ano>.json`, `contratos/index.json` | Portal BASE totals by year; individuals summed in one line, never named; refreshed monthly |
+| `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the same BASE zips as `contracts.mjs` with a receipt on every number; the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
+| `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
+| `summary.mjs`, `history.mjs`, `archive.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `archive.json`, `sitemap.xml` | Home numbers, the permanent archive (R2, locked) and its page, the sitemap, data flags |
+
+Receipts are keyed by dataset **and exact bytes** (`ar-base:da13f3f1e596`), and each raw copy is named by its
+fingerprint, so files built at different moments never stand in for each other.
+
+Deploy: `deploy-master.yml` uploads a preview version from `master` (test, `noindex`); `deploy-prod.yml` runs the
+pipeline daily at 05:00 and deploys `release` to relator.pt (Cloudflare Workers, static assets, SPA fallback,
+`wrangler.jsonc`).
+
+---
+
+## 3. Today: the civic site (`web/`, Angular 18, standalone, static)
+
+```
+web/src/app/
+  core/
+    models/        Fact<T>, SourceRef and the data types
+    provenance/    fonte chip, receipt panel, receipts service
+    glossary/      <vp-term> pop-up + glossary service
+    scoring.ts     "Vota tu" scoring (pure): answers + official positions → % per group
+  features/        home, parties, party, deputies, deputy, vota-tu, votes, vote, initiatives, budget, search, about…
+  shared/
+```
+
+Every value on screen is a `Fact<T>` with its `SourceRef`; the `fonte` chip opens one side panel, the same on phone
+and desktop. Computed values show their arithmetic.
+
+### Design rules
+
+The site must look the same everywhere. These rules come first; a new page or component follows them.
+
+1. **Same element, same look, everywhere.** A shared look is one class in `web/src/styles.css`, never re-styled
+   inside a component. A new kind of element: add its class there and a line here.
+2. **Colours:** white surface, deep-green ink (`--ink`), thin lines (`--line`). Green (`--green`) means "you can
+   click this". Information you can't click sits on the tint (`--band`), with no border.
+3. **Clickable controls** (buttons, filters, toggles): white, with a border and green text.
+4. **List rows** (votes, initiatives, activity): one row everywhere, `.items` — a meta line (`.item-meta`: type ·
+   number · date · theme, sources on the right), the title (`.item-title`: ink, semibold, 15px; green and underlined
+   on hover), the result and who proposed it (`.item-line`), each party's position, the links (`.item-links`). Rows
+   are split by a thin rule, never boxed. A vote row is `vp-vote-card` (compact outside /votacoes), an initiative row
+   `vp-initiative-card`. The title opens our own page (`/votacao/:id`, `/iniciativa/:id`), the official page is the
+   "Página oficial ↗" link, and every row has "Copiar ligação".
+5. **External links** open in a new tab and end with ↗, plus the hidden text "(página oficial, abre noutro separador)".
+6. **Vote colours** (`--pos-f` green, `--pos-c` red, `--pos-a` grey) are for positions and results (`.result`) only,
+   and are always written in words too, never colour alone. **Party colours** (`party-colors.ts`, "cores
+   indicativas") mark parties only: a party named next to data is a `.ptag` (colour dot + code). The two never mix.
+7. **No emoji or icon glyphs** in buttons and labels: plain text.
+8. **Form fields** (`select`, `input`) are styled once, in `styles.css`.
+9. **New pages** reuse the existing components and go in the header menu, under one of the three data tabs (Parlamento, Dinheiro, Influência), or in the Vota tu hub (`produto.md` §4). Every page uses
+   the full width; long paragraphs keep ~70 characters per line.
+10. **Our own text:** pt-PT (AO90), dates as DD-MM-YYYY. Official text stays exactly as the source writes it.
+11. **Long official text is folded, never cut or reshaped.** A title over ~200 characters shows 3 lines
+    (`.clamp-3`) and a "Mostrar tudo" toggle (`.clamp-toggle`), shown only when the screen really hides text
+    (`ClampDirective`).
+12. **Long lists get filters, not new pages.** Over 10 rows: a search box and the list's own filters, options in
+    the file's own words with their counts, and "N de M" when filtered. The filter panel is a `.panel`: search on
+    top, then the filters in named groups (`.group-label`).
+13. **Pick one of a few options:** `.choice` buttons, the chosen one `.on`; on a phone, the site's dropdown
+    (`vp-pick`, `.drop`).
+14. **Ranked lists:** `.rank-list` rows — position, who, a bar, the value. Ties share a position; a missing value goes
+    last as "—", never 0. Bars without a position: `.hbars`.
+15. **Section headings:** `.section-head` — the title, a thin rule under it, the sources on the right edge. No
+    glossary term inside a heading.
+16. **Switching what a section shows:** underline tabs (`.view-tabs`, or `vp-switch`, a dropdown on a phone).
+    Moving between the **screens** of Parlamento or Dinheiro is not a tab: it is the card strip
+    (`vp-section-nav`, in the app shell, fed by `core/sections.ts`) — one card per screen, the chosen one green,
+    sliding to the next. Each section opens on its landing page (`/parlamento`, `/dinheiro`: `.hub-cards`), one
+    big card per screen with its number and a small chart from real data (`vp-mini-viz`), never decoration.
+17. **Key numbers:** `.strip` — big number, short label, sources; 2 × 2 on a phone.
+18. **Boxes only where they mean something:** the filter panel, an opened list, a pop-up (`.panel`).
+19. **Weekly charts:** `.wk-*` — vertical bars, rounded tops, the newest column darker; on a phone every other date.
+    Every other bar chart is built the same way (HTML bars, the site's green and grey): `vp-chart-bars` for grouped
+    columns, `vp-bar-list` for one value per category, `.hbars` / `.rank-list` for lists. A table of numbers is a
+    last resort, not the default.
+20. **SEO in every change.** Anything people may search for gets its own page with a shareable address, a title that
+    names it and a description (`pageTitle`); lists link to those pages. **A page is never removed once its address
+    may have been shared** (moving it under a tab keeps the address). No server rendering: pages must work for a
+    crawler that runs JavaScript ([`seo.md`](seo.md)).
+21. **Motion is the same everywhere: every bar rises.** On every page, old and new, each bar grows in from its base the
+    first time it scrolls into view, neighbours one after another (the whole chart within ~0.7 s). This is automatic:
+    `core/auto-reveal.service.ts` (started by the app shell) finds every bar with a shared bar class (`.rank-bar`,
+    `.hbar-track`, `.wk-stack`, `.vb`/`.vbar` segments, `.mv-*`…). **A new chart must use those classes, or mark
+    its bars `data-grow="x"` (grows from the left) / `data-grow="y"` (rises from the base)**; a chart that needs its own
+    choreography uses `[vpReveal]` on the block with `.grow-x` / `.grow-y` / `.pop` / `.fade` and `--i`. One ease,
+    `--ease-grow` (a touch of overshoot). A bar that changes because a filter changed glides to its new size
+    (`--ease-move`). Hover lifts or darkens, never jumps. Reduced motion and no JavaScript show everything at once.
+    Moving from a section's landing page to one of its screens morphs the clicked card into its card on the strip
+    (View Transitions, `view-transition-name: vt-<screen>`), so the reader sees it is the same thing, smaller.
+22. **Every page leads on.** A screen ends by linking to the screen that answers the next question (Barómetro ⇄ Agenda
+    ⇄ Orçamento ⇄ Parlamento: `.hub-also`, `.go`), and every filter that changes what a page shows is in its address.
+23. **A value beside its reference:** `.vs-bar` — the bar is the thing, the dark tick the reference (all categories, or
+    their median), and the comparison is written in words (`.vs-word`: "acima / abaixo / perto da referência"), never colour
+    alone. Used by the lenses on `/dinheiro` and by every answer of a category.
+24. **Questions answered by the data:** `.answers` rows — the question, one sentence built from the numbers, the value beside
+    its reference. A page that holds many figures leads with them, and the lists come after. A question that folds open is
+    `.ask` (the question in green, its answer in one line); a figure inside it is a `.fig-row` (name, number, sentence, small
+    chart); the row opens the whole figure in place, as an accordion, one at a time, in the address (`?figura=`), with a link to
+    its own page. The Barómetro is three questions, not a wall of cards. A section landing page (`/parlamento`, `/dinheiro`) stays cards only.
+25. **A list row that opens in place:** `button.rank-row` with `aria-expanded`; the opened part is a `.panel`, and the
+    opened row and the list's lens are in the address (`?abrir=`, `?ver=`). Everything opened in place also has its own page.
+26. **Few words.** A number carries a label of a few words; the sentence that explains it sits behind a click (a fold,
+    a row that opens, a `<details>`), never above the number. An intro is one line.
+27. **The picture first, the list on demand (Dinheiro).** Every Dinheiro screen opens with an **answer** (a sentence computed from the
+    data, never a question), then the money drawn as a flow, a calendar, a map or cards, then a list behind a button. Shared charts in
+    `web/src/app/shared/viz/`: `vp-flow` (ribbons from who pays to where it goes; hidden under 640 px, the page's own list carries the
+    phone), `vp-month-stack` (when it ends, by way of awarding), `vp-tile-map` (districts on a grid) and `vp-rank-card` (a finding as a
+    sentence plus its rows as bars; a row is a filter or opens in place). No plain vertical bar charts and no treemaps: the user rejected both. Exception (26 Oct): Concorrência's chart is
+    stacked columns in all four tabs (`.wk-chart`, as /partidos); with names under the columns (`named`) they stand upright on a phone.
+    `/mercado` is one panel (`features/painel/`) whose four charts cross-filter each other from `derived/agenda/painel.json` (district,
+    category, way of awarding, month in the address as `?d= ?c= ?k= ?m= ?lens= ?p=`). Colour means something: green is size, brick
+    (`--warn`) is a rate to look at twice, the four `--kind-*` colours are the ways of awarding. **A named company or body is never
+    coloured, scored or ranked by a rate** (R16): ribbons between named buyers and holders are always plain green, ordered by amount.
+    Aggregates (categories, ministries, districts, months) may carry a rate colour. Charts draw themselves in once and glide when
+    the lens changes; reduced motion switches it all off.
+28. **Finanças is one system of five pages** (2026-10-26). **Influência uses the same skeleton** (26 Oct 2026: Leis · Em discussão · Audições · Registo UE · Lei do lobby; public consultations are a view of Em discussão; `vp-fin-head` / `vp-fin-next` take `section="influencia"`, a tab may be a route). Orçamento · Contratos · Entidades · Concorrência · Oportunidades, each built from the
+    same parts in the same order: `vp-fin-head` (name, question from `core/sections.ts`, Contratos' four lists as tabs `?lista=`) →
+    `vp-fin-counts`, two or three key numbers exactly as Deputados has them (`.strip.counts`: number + (i), a few-word label; the
+    explanation behind the (i); the user rejected sentence cards above the numbers, 26 Oct) → one chart (its form
+    is the screen's own; its "how to read" behind *Como ler* ⓘ; the filters that change it, as Deputados: underline tabs and .choice buttons inside the chart section) → the sticky `.filter-bar` (search · narrowing · order · Limpar) →
+    `.hits` → rows that open in place (name + `.caret`; a name that leads to a page ends in `›`) → `vp-fin-next` (the other screens
+    as their questions, then the sources). Every block shows under every filter: an empty slice says so, it never disappears.
+    **The only Finanças detail page is `/entidade/:nif`.** A category, a ministry, a município and a Barómetro figure open in place;
+    their old addresses (`/categoria/:cpv`, `/municipio/:nif`, `/barometro/b1`, `/ministerios`, `/categorias`, `/empresas`,
+    `/municipios`, `/agenda`) redirect to the open row, and the sitemap lists only the four pages (this replaces rule 20's "own page"
+    and rule 25's "also has its own page" for Finanças). The Agenda is Oportunidades' list: with a district chosen it lists every
+    contract of that district, with CSV and `.ics`.
+
+---
+
+## 4. The paid side: what the backend has to do
+
+| Job | Examples | Notes |
+|---|---|---|
+| **Accounts** | Sign up, magic-link sign-in, organisations with members, roles | No passwords |
+| **Profiles** | A pack + filters: topics, initiatives, NIFs, CPV, municípios, committees, keywords | A profession is not a political opinion: profiles may live on the server |
+| **Subscriptions** | Plans, trials, pilots, annual billing, association licences, invoices | Stripe + a certified invoicing service (section 8) |
+| **Matching** | New events × profiles → deliveries | Scheduled, after each pipeline run |
+| **Channels** | Email (instant / daily / weekly), SMS (urgent only), web push, Slack / Teams webhooks, Telegram later, RSS | One delivery log for all |
+| **Generated documents** | Weekly dossier, monthly report (PDF / Word), briefings, sector reports | Built from data + labelled AI, never written by a person |
+| **Public follows** | A citizen follows one **law** by email or push, no account | Party and deputy follows stay in the browser or RSS: never on the server (GDPR art. 9) |
+| **Data API** | `/api/v1/…` for licensed clients | Later (P10), serving our normalised data |
+
+---
+
+## 5. Proposed stack
+
+| Part | Choice | Why |
+|---|---|---|
+| **App** (`app/`) | **Next.js** (App Router, TypeScript) on Cloudflare via the OpenNext adapter, at `app.relator.pt` | Pages that need a server: sign-up, profile editor, billing portal, pack landing pages rendered for SEO, webhooks, the data API. Same vendor as the civic site and the R2 archive |
+| **Engine** (`engine/`) | A Cloudflare **Worker** with Cron Triggers + Queues | Matching and sending are background work: they must not run inside page requests, retry on their own, and scale with the number of deliveries |
+| **Database** | **Postgres** in an EU region (e.g. Neon), Drizzle ORM, migrations in the repo | Relational data (accounts, profiles, deliveries), unique constraints for idempotency, point-in-time restore |
+| **Event store** | NDJSON files in R2, written by `tools/` | Same place and same receipts as the archive; the engine reads them, never the sources |
+| **Auth** | Magic link by email (Auth.js or Better Auth) | No passwords to leak; email is the identity anyway |
+| **Payments** | **Stripe**: Checkout, Customer Portal, webhooks | Plans, trials, annual, cards and SEPA |
+| **Invoices** | A Portuguese AT-certified invoicing API (e.g. InvoiceXpress, Moloni, Vendus), triggered by the Stripe webhook | Invoices in Portugal must come from certified software; Stripe's invoices are not. Confirm the obligation with the accountant |
+| **Email** | One transactional provider with a DPA (Postmark or Amazon SES), separate streams for alerts and digests | Deliverability, bounces and complaints handled by the provider |
+| **SMS** | One EU-friendly provider (e.g. Twilio, Vonage), alphanumeric sender "Relator" | Costly: only paid plans, only urgent alerts (a tender or consultation closing) |
+| **Push** | Web Push (VAPID), service worker on `app.relator.pt` | Free, no provider |
+| **Chat** | Slack / Teams incoming webhooks; Telegram bot later | The client pastes a webhook URL; no app review needed |
+| **Errors, logs** | Sentry (or Cloudflare logs) without personal data in messages | – |
+
+### Repository layout
+
+```
+relator/
+  tools/              pipeline (exists) + events.mjs (new: writes events/*.ndjson)
+  web/                civic site, Angular, static (exists)
+  app/                Next.js: accounts, profiles, packs, billing, webhooks, API
+  engine/             Worker: cron + queues (match, send, digest)
+  packages/contracts/ the event schema (JSON Schema + TypeScript types), shared by tools, engine and app
+  docs/
+```
+
+One repository, npm workspaces. `packages/contracts` is the only code shared between the pipeline and the backend.
+
+---
+
+## 6. Events: the contract between the pipeline and the backend
+
+Every fact that can trigger an alert is **one event**: one dated record with its receipt. `tools/events.mjs` writes
+them after each successful run, comparing the new data with the previous run.
+
+```jsonc
+{
+  "id": "ini-761-XVII:vote-generalidade:2026-10-16",   // stable: same fact → same id, so replays are harmless
+  "type": "initiative.voted",                         // initiative.filed | initiative.voted | law.published |
+                                                      // consultation.opened | consultation.closing |
+                                                      // tender.published | contract.awarded | funds.paid |
+                                                      // subsidy.granted | meeting.published | dr.act | …
+  "occurredAt": "2026-10-16",                         // when it happened, per the source
+  "publishedAt": "2026-10-17T05:12:00Z",              // when our pipeline first saw it
+  "keys": {                                           // official keys only: what profiles match on
+    "initiative": "761/XVII", "committee": "6.ª Comissão",
+    "nif": ["500000000"], "cpv": ["45000000"], "municipio": ["1106"], "dr": null
+  },
+  "title": "…official title, word for word…",
+  "url": "https://relator.pt/votacao/…",              // our page; the official link is in the receipt
+  "receipt": { "source": "ar-iniciativas:da13f3f1e596", "field": "…", "sha256": "…" }
+}
+```
+
+- Files: `events/YYYY-MM-DD.ndjson` in R2, append-only, never edited.
+- A **schema change** is a new version in `packages/contracts`; the engine reads every version it knows and stops on
+  one it does not.
+- Personal data never enters an event: the pipeline has already dropped individuals' rows ([`fontes.md` §6](fontes.md#6-identity-personal-data-licences)).
+
+---
+
+## 7. The engine: match, deliver, digest
+
+```
+cron (after the 05:00 pipeline, and hourly for urgent types)
+  → read new events from R2
+  → match: SQL over profile_filter (key + value), per event
+  → insert deliveries  UNIQUE (event_id, profile_id, channel_id)   ← idempotent: a rerun sends nothing twice
+  → enqueue instant deliveries; leave daily / weekly ones for the digest jobs
+queue consumers, one per channel
+  → render (fixed templates + one labelled AI line) → send → status (sent / bounced / failed, retries with backoff)
+digest jobs (daily 07:00, weekly Monday 07:00)
+  → group a profile's pending deliveries into one email or document
+```
+
+- **Quiet hours** for SMS and push: 21:00–08:00 Lisbon; held until morning.
+- **Rate limits** per channel and account; a burst (e.g. 300 DR acts in one day) becomes a digest, not 300 messages.
+- **One-click unsubscribe** in every email (`List-Unsubscribe` + `List-Unsubscribe-Post`), "STOP" for SMS.
+- **Generated documents** (P3–P5) are rendered by the engine from the same deliveries and stored in R2; the app links
+  to them.
+
+### Data model (first cut)
+
+| Table | Holds |
+|---|---|
+| `account` | An organisation or a person who pays: name, billing NIF, plan, Stripe customer id |
+| `user`, `membership` | People, and their role in an account |
+| `subscription` | Plan, status, period, trial / pilot, Stripe subscription id |
+| `profile` | A pack inside an account, with a name ("Obras no Algarve") |
+| `profile_filter` | `(profile_id, kind, value)`: kind = topic, initiative, nif, cpv, municipio, committee, keyword |
+| `channel` | Where to send: email, sms, push, slack, telegram; address, verified at, **consent at** |
+| `delivery` | `(event_id, profile_id, channel_id)`, status, sent at, error |
+| `public_follow` | Citizen follows of **one law**, by verified email or push endpoint, no account; double opt-in |
+| `consent_log` | Every opt-in and opt-out with time and wording shown (proof under GDPR) |
+| `api_key` | Licensed data API clients (later) |
+
+---
+
+## 8. Billing
+
+- **Stripe** holds plans and prices (section 7.3 of [`produto.md`](produto.md)), trials (the 30-day pilot), annual
+  discounts and SEPA debit.
+- On `invoice.paid`, the app calls the **certified invoicing API** to issue the legal invoice with the client's NIF,
+  and stores its number.
+- **Association licences** are one account with a sending profile and a member list, billed monthly.
+- Access is checked on every request from `subscription.status`; a lapsed plan stops alerts, never deletes data.
+
+---
+
+## 9. Privacy and security
+
+- **Data in the EU**; a DPA with every processor (database, email, SMS, payments, invoicing, errors), listed on the
+  privacy page.
+- **No political opinion on the server:** no stored quiz answers, no server-side party or deputy follows. Laws,
+  topics, companies and professions only.
+- **Retention:** deliveries 12 months, consent log as long as the law requires, an account deleted on request with
+  all its profiles and channels.
+- **Secrets** only in Cloudflare and GitHub environments, never in a bundle or the repo. Webhooks (Stripe, providers)
+  verify their signature. Every query is scoped to the caller's account.
+- **Backups:** Postgres point-in-time restore; R2 is already the locked archive.
+
+---
+
+## 10. Open decisions
+
+| Decision | Proposed | Alternative |
+|---|---|---|
+| App framework | Next.js on Cloudflare (OpenNext) | Next.js on Vercel; a plain Worker API (Hono) if the app needs no pages |
+| Database | Postgres (Neon, EU) | Cloudflare D1 (SQLite) for a smaller start |
+| Email provider | Postmark | Amazon SES |
+| Invoicing | One AT-certified API | Manual invoices for the first pilots (breaks "nothing by hand": temporary only) |
+| Domain and brand of the paid side | `app.relator.pt` | A separate brand ([`produto.md`](produto.md), open question) |
+| Phase 1 scope | Email only, profile form, Stripe Checkout; no login beyond the magic link | – |
+
+29. **One meaning per Finanças word** (2026-10-26). «Sem concurso» is always the share of contracts by ajuste direto over the
+    contracts without a framework agreement (R9), in tutelas, categorias, municípios, entities and B2 alike; the national figure
+    (categorias `total`, `ofContracts`) is the one the hub, Concorrência and Contratos print. Every number names its period
+    ("2025", "2025–26", "até out 27"). A named company, body, ministry or câmara is ordered by amount or count, never by a rate.
+    A chart node is a whole total: what the named rows do not hold goes to one grey "Todos os outros" node, which is never
+    clickable and never ranked (`FlowNode.passive`, colour `FLOW_REST`). A cut category name is never cut at ":" or ",":
+    `catShort(code, name)` (`features/financas/fin-format.ts`) names every CPV division in a few words, everywhere.
+    The hub `/financas` is cards only (as Parlamento); the two flows live on the screens they belong to, never in one pipe,
+    because the budget (plan, newest year) and the contracts (signed, `categorias.flow` year) are different years and scopes:
+    `/orcamento` opens with "De onde para onde" (the total → its ten areas, `vp-flow` in `budget.component`), and `/contratos`
+    (Ministérios tab) with "Quem compra e a quem paga" (`contracts-flow.component.ts`: the 12 biggest buyers, `FLOW_BUYERS` in
+    `tools/lib/categorias.mjs`, and each one's two biggest sellers). The contracts flow draws only the named buyers and says
+    what share of all contracts they are: thousands of small buyers as one grey node would be three quarters of the chart.
+    `vp-flow` takes an optional `middle` column (total → buyers → sellers), draws its ribbons in from left to right on reveal;
+    on a phone the diagram is hidden and the page's own list says the same. On a phone every control has a 40 px tap area
+    (`styles.css`, "Tap targets on a phone").

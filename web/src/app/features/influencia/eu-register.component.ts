@@ -1,0 +1,264 @@
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { InfluenceService } from '../../core/influence.service';
+import { InfoComponent } from '../../core/info.component';
+import { EuRegistrant } from '../../core/models/influence.models';
+import { pageTitle } from '../../core/page-title';
+import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { FinHeadComponent } from '../financas/fin-head.component';
+import { FinNextComponent } from '../financas/fin-next.component';
+import { ReceiptItem } from '../../core/provenance/provenance.service';
+import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { fold } from '../../core/text';
+import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
+import { LobbyNoteComponent } from './lobby-note.component';
+import { PAGE, counted, euUrl, moneyText, nf, ptDate } from './influencia.util';
+
+/** "0.75" → "0,75". */
+const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDigits: 2 });
+
+/**
+ * Registo UE (/registo-ue): the organisations with a Portuguese head office in the EU Transparency Register, as the register
+ * publishes them (tools/eu-register.mjs). Categories, interests and the client's subjects stay in the register's own words
+ * (English). Same chart section as /entidades: one bar per organisation by declared costs or people (by amount only, R16),
+ * tiles that open the top 10 or 50 in the list. Self-declared by each organisation; the register's id is not a NIF, so nothing here links to Dinheiro.
+ */
+@Component({
+  selector: 'vp-eu-register',
+  standalone: true,
+  imports: [InfoComponent, SourceChipComponent, BarsComponent, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent],
+  template: `
+    <div class="fin-page">
+      <vp-fin-head section="influencia" screen="registo-ue" [files]="[file()]">
+        <span lede>O que as organizações com sede em Portugal declaram em Bruxelas: interesses, pessoas, custos e clientes.</span>
+        <ng-container top>@if (counts(); as c) { <vp-fin-counts [items]="c" /> }</ng-container>
+      </vp-fin-head>
+    @if (file(); as f) {
+      <!-- As "Quem mais compra e vende" on /entidades: buttons, the count and the tiles that open a set in the list, one bar per name. -->
+      <section class="sec" aria-labelledby="h-top">
+        <div class="section-head">
+          <h2 id="h-top">Quem mais declara <small>último ano encerrado</small></h2>
+          <vp-src [items]="totalItems()" title="Registo de Transparência da UE nesta página" />
+        </div>
+        <div class="choice" role="group" aria-label="Medir por">
+          @for (o of measures; track o.key) {
+            <button type="button" [class.on]="measure() === o.key" [attr.aria-pressed]="measure() === o.key" (click)="setMeasure(o.key)">{{ o.label }}</button>
+          }
+        </div>
+        <div class="wk-sum">
+          <p class="wk-when"><b>{{ nf(ranked().length) }}</b> {{ measure() === 'custos' ? 'declaram custos de lobby' : 'declaram pessoas envolvidas' }}@if (concentration(); as c) { · as 10 maiores têm <b>{{ c }}%</b> {{ measure() === 'custos' ? 'dos custos' : 'das pessoas' }} }</p>
+          <div class="wk-tiles">
+            <button type="button" class="wk-tile" (click)="pickTop(10)"><b>10</b><span>com mais {{ unit() }}</span></button>
+            <button type="button" class="wk-tile" (click)="pickTop(50)"><b>50</b><span>com mais {{ unit() }}</span></button>
+          </div>
+        </div>
+        <vp-bars [items]="barItems()" [key]="measure()" [selected]="picked()" label="As organizações que mais declaram" hi="maior" lo="menor" (pick)="findOrg($event)" />
+        <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma organização, das {{ nf(barItems().length) }} que mais declaram {{ measure() === 'custos' ? 'em custos de representação de interesses no último ano encerrado (de um intervalo conta o valor mais baixo; de «até X», o próprio X)' : 'em pessoas envolvidas na representação de interesses' }}. Declarado pela própria organização. Clica numa barra para encontrar o nome na lista abaixo, ou num número acima para ver esses nomes.</vp-info></p>
+      </section>
+
+      <span id="lista" class="anchor"></span>
+      <div class="filter-bar">
+        <label class="search"><span class="sr-only">Procurar organização ou cliente</span>
+          <input type="search" autocomplete="off" [value]="query()" (input)="set(query, $any($event.target).value)" placeholder="Procurar organização, sigla ou cliente — ex.: Galp, APED, consultoria">
+        </label>
+        <label><span class="sr-only">Categoria</span>
+          <select (change)="set(category, $any($event.target).value)">
+            <option value="" [selected]="!category()">Todas as categorias</option>
+            @for (c of categories(); track c.value) { <option [value]="c.value" [selected]="category() === c.value">{{ c.value }} ({{ c.count }})</option> }
+          </select>
+        </label>
+        <label><span class="sr-only">Área de interesse</span>
+          <select (change)="set(interest, $any($event.target).value)">
+            <option value="" [selected]="!interest()">Todas as áreas de interesse</option>
+            @for (c of interests(); track c.value) { <option [value]="c.value" [selected]="interest() === c.value">{{ c.value }} ({{ c.count }})</option> }
+          </select>
+        </label>
+        @if (active()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
+      </div>
+
+      <section class="sec" aria-label="Lista">
+      <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} }
+        <vp-src [items]="shownItems()" title="Organizações com estes filtros" />
+        <vp-info label="Sobre esta lista">Os dados são declarados por cada organização e publicados pela Comissão Europeia, nas palavras do registo (em inglês). Ficam de fora as pessoas singulares (categoria «Self-employed individuals»), as moradas, os telefones e os nomes das pessoas. O número do registo não é um NIF: estas organizações não se ligam às páginas de Finanças.</vp-info></p>
+      <vp-lobby-note>É o registo de Bruxelas. O registo português (RTRI) funciona por inteiro a partir de 1 de janeiro de 2027, com clientes, rendimentos e apoios públicos declarados.</vp-lobby-note>
+
+      <ul class="items">
+        @for (r of shown(); track r.id) {
+          <li>
+            <p class="item-meta"><b>{{ r.category }}</b>@if (r.form) { <span>{{ r.form }}</span> }<span>N.º {{ r.id }}</span>
+              @if (r.registered) { <span>Inscrita a {{ ptDate(r.registered) }}</span> }
+              @if (r.updated) { <span>Atualizada a {{ ptDate(r.updated) }}</span> }
+            </p>
+            <p class="who">{{ r.name }}@if (r.acronym && r.acronym !== r.name) { <span class="sep" aria-hidden="true">·</span><span>{{ r.acronym }}</span> }</p>
+            <dl class="facts">
+              @if (yearText(r); as y) { <div><dt>Ano declarado</dt><dd>{{ y }}</dd></div> }
+              @if (money(r.costs); as m) { <div><dt>Custos de representação</dt><dd>{{ m }}</dd></div> }
+              @if (money(r.revenue); as m) { <div><dt>Receitas anuais</dt><dd>{{ m }}</dd></div> }
+              @if (money(r.budget); as m) { <div><dt>Orçamento total</dt><dd>{{ m }}</dd></div> }
+              @if (r.people != null) { <div><dt>Pessoas envolvidas</dt><dd>{{ dec(r.people) }}@if (r.fte != null) { (equivalente a {{ dec(r.fte) }} a tempo inteiro) }</dd></div> }
+              @if (r.ep) { <div><dt>Acessos ao Parlamento Europeu</dt><dd>{{ r.ep }}</dd></div> }
+            </dl>
+            @if (r.represents) { <p class="note">{{ r.represents }}</p> }
+            @if (r.interests.length) {
+              @if (unfolded().has(r.id) || r.interests.length <= 6) {
+                <p class="tags">@for (i of r.interests; track i) { <span>{{ i }}</span> }</p>
+              } @else {
+                <p class="tags">@for (i of r.interests.slice(0, 6); track i) { <span>{{ i }}</span> }
+                  <button type="button" class="clamp-toggle" (click)="unfold(r.id)">Mais {{ r.interests.length - 6 }}</button></p>
+              }
+            }
+            @if (r.clients.length) {
+              <div class="pair">
+                <div><h3>Clientes declarados ({{ r.clients.length }})</h3>
+                  <ul>@for (c of r.clients; track $index) { <li>{{ c.name }}@if (money(c.revenue); as m) { <span class="d"> · {{ m }}</span> }@if (c.about) { <span class="d"> · {{ c.about }}</span> }</li> }</ul>
+                </div>
+              </div>
+            }
+            @if (r.intermediaries.length) {
+              <div class="pair">
+                <div><h3>Consultoras contratadas ({{ r.intermediaries.length }})</h3>
+                  <ul>@for (c of r.intermediaries; track $index) { <li>{{ c.name }}@if (money(c.cost); as m) { <span class="d"> · {{ m }}</span> }</li> }</ul>
+                </div>
+              </div>
+            }
+            @if (r.grants.length) {
+              <div class="pair">
+                <div><h3>Financiamento da UE declarado ({{ r.grants.length }})</h3>
+                  <ul>@for (g of r.grants; track $index) { <li>{{ g.from }}@if (money(g.amount); as m) { <span class="d"> · {{ m }}</span> }</li> }</ul>
+                </div>
+              </div>
+            }
+            <p class="item-links">
+              <a [href]="url(r.id)" target="_blank" rel="noopener">Página no registo ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a>
+              @if (site(r.web); as w) { <a [href]="w" target="_blank" rel="noopener nofollow">Sítio da organização ↗<span class="sr-only"> (abre noutro separador)</span></a> }
+            </p>
+          </li>
+        } @empty {
+          <li class="empty">Nenhuma organização com estes filtros. <button type="button" class="reset" (click)="reset()">Limpar filtros</button></li>
+        }
+      </ul>
+      @if (filtered().length > limit()) {
+        <button type="button" class="more" (click)="limit.set(limit() + page)">Ver mais {{ nf(min(page, filtered().length - limit())) }}<span>faltam {{ nf(filtered().length - limit()) }}</span></button>
+      }
+      </section>
+
+      <vp-fin-next section="influencia" screen="registo-ue">Fonte: Comissão Europeia, Registo de Transparência (ficheiro XML aberto).</vp-fin-next>
+    } @else {
+      <p class="hint" data-loading>A carregar…</p>
+    }
+    </div>
+  `,
+  styleUrls: ['./influencia-list.css']
+})
+export class EuRegisterComponent {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  readonly file = toSignal(inject(InfluenceService).eu$);
+  readonly nf = nf;
+  readonly ptDate = ptDate;
+  readonly dec = dec;
+  readonly money = moneyText;
+  readonly page = PAGE;
+
+  private readonly params = this.route.snapshot.queryParamMap;
+  readonly query = signal(this.params.get('q') ?? '');
+  readonly category = signal(this.params.get('categoria') ?? '');
+  readonly interest = signal(this.params.get('interesse') ?? '');
+  readonly limit = signal(PAGE);
+  readonly filtersOpen = signal(false);
+
+  private readonly rows = computed(() => this.file()?.rows ?? []);
+  private readonly haystack = computed(() => new Map(this.rows().map(r =>
+    [r.id, fold([r.name, r.acronym, r.id, ...r.clients.map(c => c.name), ...r.intermediaries.map(c => c.name)].filter(Boolean).join(' '))])));
+  readonly categories = computed(() => counted(this.rows().map(r => r.category)));
+  readonly interests = computed(() => counted(this.rows().flatMap(r => r.interests)));
+
+  readonly active = computed(() => [!!this.query().trim(), !!this.category(), !!this.interest(), !!this.top()].filter(Boolean).length);
+  readonly filtered = computed(() => {
+    const q = fold(this.query().trim()), hay = this.haystack();
+    // A tile: the N that declare most, in that order.
+    const base = this.top() ? this.ranked().slice(0, this.top()) : this.rows();
+    return base.filter(r =>
+      (!q || hay.get(r.id)!.includes(q)) && (!this.category() || r.category === this.category()) && (!this.interest() || r.interests.includes(this.interest())));
+  });
+  readonly shown = computed(() => this.filtered().slice(0, this.limit()));
+
+  readonly totalItems = computed((): ReceiptItem[] => {
+    const f = this.file();
+    return f ? [
+      { label: 'Organizações com sede em Portugal', value: nf(f.rows.length), src: f.src },
+      { label: 'Organizações em todo o registo', value: nf(f.total), src: { ...f.src, field: 'metaData.numberOfIR' } },
+      { label: 'Pessoas singulares deixadas de fora', value: nf(f.individuals), src: f.src }
+    ] : [];
+  });
+  readonly shownItems = computed((): ReceiptItem[] => {
+    const f = this.file();
+    return f ? [{ label: 'Organizações com estes filtros', value: nf(this.filtered().length), src: f.src }] : [];
+  });
+
+  readonly min = Math.min;
+  readonly measures = [{ key: 'custos', label: 'Custos declarados' }, { key: 'pessoas', label: 'Pessoas envolvidas' }] as const;
+  readonly measure = signal<'custos' | 'pessoas'>(this.params.get('medir') === 'pessoas' ? 'pessoas' : 'custos');
+  /** ?top=N: only the N that declare most (a tile); ?medir=pessoas: people instead of costs. */
+  readonly top = signal(Number(this.params.get('top')) || 0);
+  readonly unit = computed(() => this.measure() === 'custos' ? 'custos' : 'pessoas');
+  private value(r: EuRegistrant): number { return this.measure() === 'custos' ? (r.costs ? (r.costs.abs ?? r.costs.min ?? r.costs.max ?? 0) : 0) : (r.people ?? 0); }
+  /** Organisations by the chosen measure, by amount only (R16): never by a rate. */
+  readonly ranked = computed(() => this.rows().filter(r => this.value(r) > 0).sort((a, b) => this.value(b) - this.value(a) || a.name.localeCompare(b.name, 'pt')));
+  readonly barItems = computed((): BarItem[] => this.ranked().slice(0, 60).map(r => ({
+    key: r.id, label: r.name, value: this.value(r),
+    text: this.measure() === 'custos' ? (moneyText(r.costs) ?? '') : `${dec(r.people ?? 0)} ${r.people === 1 ? 'pessoa' : 'pessoas'}`, sub: r.category })));
+  /** The bar of the organisation the search names exactly (after a click on a bar). */
+  readonly picked = computed(() => this.barItems().find(b => b.label === this.query())?.key ?? null);
+  readonly concentration = computed(() => {
+    const all = this.ranked().reduce((s, r) => s + this.value(r), 0);
+    return all ? Math.round(100 * this.ranked().slice(0, 10).reduce((s, r) => s + this.value(r), 0) / all) : null;
+  });
+  setMeasure(m: 'custos' | 'pessoas'): void { this.measure.set(m); this.top.set(0); }
+  pickTop(n: number): void {
+    this.query.set(''); this.top.set(n); this.limit.set(Math.max(PAGE, n));
+    setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth' }), 60);
+  }
+  findOrg(id: string): void {
+    const r = this.rows().find(x => x.id === id);
+    if (!r) return;
+    this.top.set(0); this.set(this.query, r.name);
+    setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth' }), 60);
+  }
+
+  readonly counts = computed((): FinCount[] | null => {
+    const f = this.file();
+    return f ? [
+      { n: nf(f.rows.length), label: 'organizações com sede em Portugal', info: `De ${nf(f.total)} no registo inteiro. Ficam de fora ${nf(f.individuals)} pessoas singulares.` },
+      { n: nf(f.rows.filter(r => r.costs).length), label: 'declaram custos de lobby' },
+      { n: nf(f.rows.filter(r => r.clients.length).length), label: 'trabalham para clientes', info: 'Consultoras e escritórios que declaram representar os interesses de outros, com a lista desses clientes.' }
+    ] : null;
+  });
+
+  readonly unfolded = signal(new Set<string>());
+  unfold(id: string): void { this.unfolded.set(new Set(this.unfolded()).add(id)); }
+
+  yearText(r: EuRegistrant): string | null {
+    return r.year?.from && r.year?.to ? `${ptDate(r.year.from)} a ${ptDate(r.year.to)}` : null;
+  }
+  url(id: string): string { return euUrl(id); }
+  /** The organisation's own site, only when the register gives a full web address (never completed by us). */
+  site(web: string | null): string | null { return web && /^https?:\/\//i.test(web) ? web : null; }
+
+  set<T>(s: { set(v: T): void }, v: T): void { s.set(v); this.limit.set(PAGE); }
+  reset(): void { this.query.set(''); this.category.set(''); this.interest.set(''); this.top.set(0); this.limit.set(PAGE); }
+
+  private readonly title = pageTitle(
+    () => 'Registo UE',
+    () => 'Empresas, associações e outras organizações com sede em Portugal no Registo de Transparência da UE: interesses, pessoas envolvidas, custos e clientes declarados.'
+  );
+
+  constructor() {
+    effect(() => {
+      const queryParams = { q: this.query().trim() || null, categoria: this.category() || null, interesse: this.interest() || null,
+        medir: this.measure() === 'pessoas' ? 'pessoas' : null, top: this.top() || null };
+      void this.router.navigate([], { relativeTo: this.route, queryParams, replaceUrl: true });
+    });
+  }
+}

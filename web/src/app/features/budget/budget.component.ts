@@ -1,24 +1,40 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { of, switchMap } from 'rxjs';
-import { Router, RouterLink } from '@angular/router';
+import { Component, computed, effect, inject, input } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BudgetService } from '../../core/budget.service';
-import { ContractsService } from '../../core/contracts.service';
-import { ContractsYear } from '../../core/models/contracts.models';
+import { AmendmentsService } from '../../core/amendments.service';
+import { DerivedService } from '../../core/derived.service';
 import { BudgetYear } from '../../core/models/budget.models';
 import { PartiesService } from '../../core/parties.service';
 import { InfoComponent } from '../../core/info.component';
-import { PickComponent, PickOption } from '../../shared/pick.component';
 import { pageTitle } from '../../core/page-title';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
-import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
+import { FinHeadComponent } from '../financas/fin-head.component';
+import { FinNextComponent } from '../financas/fin-next.component';
+import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
+import { RevealDirective } from '../../shared/reveal.directive';
+import { BudgetAmendmentsComponent } from './budget-amendments.component';
+import { FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
+import { MonthItem, MonthStackComponent } from '../../shared/viz/month-stack.component';
+import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
+import { AREA_SHORT } from '../financas/fin-format';
 
 type Pos = 'F' | 'A' | 'C' | 'M' | null;
-type ContractTab = 'bodies' | 'what' | 'places' | 'suppliers' | 'noTenderBodies' | 'singleBidderBodies' | 'smeSuppliers' | 'biggest';
+
+/**
+ * Which ministry of the Government runs each area (COFOG division), so an area leads to that ministry's contracts on Contratos.
+ * A fixed rule, by the ministries' remits; an area with no single ministry (06, housing and collective infrastructure) has none,
+ * and a name is only linked when tutelas.json has that ministry.
+ */
+const AREA_MINISTRIES: Record<string, string[]> = {
+  '01': ['Ministério das Finanças'], '02': ['Ministério da Defesa Nacional'], '03': ['Ministério da Administração Interna', 'Ministério da Justiça'],
+  '04': ['Ministério da Economia e da Coesão Territorial'], '05': ['Ministério do Ambiente e Energia'], '07': ['Ministério da Saúde'],
+  '08': ['Ministério da Cultura, Juventude e Desporto'], '09': ['Ministério da Educação, Ciência e Inovação'], '10': ['Ministério do Trabalho, Solidariedade e Segurança Social']
+};
 
 const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
@@ -31,13 +47,13 @@ export const eur = (m: number): string => Math.abs(m) >= 1000
 const sentence = (s: string): string => { const t = s.trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 /**
- * Orçamento do Estado: each year's money by area (approved and spent), and how each group voted that budget.
- * Same building blocks as the party page: key numbers, ranked bars that open in place, party tags in their colours.
+ * Orçamento do Estado (Finanças): each year's money by area (approved and spent) first, then how each group voted that budget,
+ * and the amendments folded under it. The public contracts are their own screen (Contratos), not repeated here.
  */
 @Component({
   selector: 'vp-budget',
   standalone: true,
-  imports: [RouterLink, DatePipe, SourceChipComponent, CheckedTagComponent, PickComponent, InfoComponent],
+  imports: [RouterLink, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, RevealDirective, FlowComponent, MonthStackComponent, MiniVizComponent],
   templateUrl: './budget.component.html',
   styleUrl: './budget.component.css'
 })
@@ -48,15 +64,14 @@ export class BudgetComponent {
   private readonly router = inject(Router);
   readonly file = toSignal(inject(BudgetService).file$);
   private readonly partiesFile = toSignal(inject(PartiesService).file$);
-  // The contracts too: the page's date is the oldest check of what it shows, and they refresh only monthly.
-  readonly checkedFiles = computed(() => [this.file(), this.contracts()]);
+  readonly checkedFiles = computed(() => [this.file()]);
 
   private readonly title = pageTitle(
     () => 'Orçamento do Estado',
     () => 'Para onde vai o dinheiro do Orçamento do Estado, área a área, e como cada partido votou cada Orçamento, com a fonte de cada número.'
   );
 
-  /** Only the last two budgets: last year and this year (the same two years as the contracts). */
+  /** Only the last two budgets: last year and this year. */
   readonly years = computed(() => (this.file()?.years ?? []).slice(-2));
   /** The chosen year: ?ano= if it exists, otherwise the newest budget. */
   readonly y = computed((): BudgetYear | null => {
@@ -65,6 +80,14 @@ export class BudgetComponent {
   });
   readonly prev = computed(() => { const ys = this.file()?.years ?? [], y = this.y(); return y ? ys.find(x => x.year === y.year - 1) ?? null : null; });
   setYear(year: number | string): void { this.go({ ano: String(year) }); }
+
+  /** #quem-aprovou and #contratos (linked from the landing pages): the router does not scroll there by itself, so once the page is drawn, go. */
+  private readonly doc = inject(DOCUMENT);
+  private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
+  private readonly jump = effect(() => {
+    const f = this.fragment(), y = this.y();
+    if (f && y) setTimeout(() => this.doc.getElementById(f)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  });
   private go(q: Record<string, string | null>): void {
     this.router.navigate([], { queryParams: q, queryParamsHandling: 'merge', replaceUrl: true, preserveFragment: true });
   }
@@ -130,83 +153,100 @@ export class BudgetComponent {
     }).sort((a, b) => b.plan - a.plan);
   });
 
+  /** The chosen year as one flow: the total at the left, one ribbon per area (all ten), as wide as the approved money. */
+  readonly flow = computed(() => {
+    const f = this.file(), y = this.y();
+    if (!f || !y || !(y.plan.total > 0)) return null;
+    const areas = f.areas.map(a => ({ code: a.code, name: AREA_SHORT[a.code] ?? sentence(a.name.value), v: y.plan.byArea[a.code] ?? 0 })).filter(a => a.v > 0).sort((a, b) => b.v - a.v);
+    const right: FlowNode[] = areas.map(a => ({ key: a.code, label: a.name, value: a.v, text: eur(a.v) }));
+    const total = areas.reduce((t, a) => t + a.v, 0);
+    return {
+      left: [{ key: 'total', label: `Orçamento ${y.year}`, value: total, text: eur(y.plan.total) }] as FlowNode[], right,
+      links: areas.map((a): FlowLink => ({ l: 'total', r: a.code, value: a.v, title: `${a.name}: ${eur(a.v)}` })),
+      height: Math.max(360, 44 * areas.length)
+    };
+  });
+  /* ---------- month by month (D6) */
+  /** ?mes=5, bound like ?ano=: the month compared with the same month of the year before. */
+  readonly mes = input<string>();
+  /** The chosen year's columns: January to its last month published (all twelve once the year is over); a month without a file stays empty. */
+  readonly pace = computed(() => {
+    const y = this.y(), ms = y?.months ?? [];
+    if (!y || ms.length < 2) return null;
+    const last = Math.max(...ms.map(m => m.month));
+    const months: MonthItem[] = Array.from({ length: last }, (_, i) => {
+      const m = ms.find(x => x.month === i + 1);
+      return { key: String(i + 1), label: MONTHS[i].slice(0, 3), values: [m?.total ?? 0], text: m ? `${this.pctOf(m.total, y.plan.total)}%` : 'sem dados' };
+    });
+    const sel = ms.find(m => String(m.month) === this.mes()) ?? ms.at(-1)!;
+    const before = this.prev()?.months?.find(m => m.month === sel.month);
+    const name = MONTHS[sel.month - 1];
+    const sentence = `Até ao fim de ${name}: ${this.pctOf(sel.total, y.plan.total)}% do aprovado (${eur(sel.total)}).`
+      + (before && this.prev() ? ` Em ${this.prev()!.year}, no fim de ${name}: ${this.pctOf(before.total, this.prev()!.plan.total)}%.` : '');
+    return { months, sel: { key: String(sel.month), month: sel.month }, sentence };
+  });
+  setMonth(key: string): void { this.go({ mes: this.mes() === key ? null : key }); }
+  /** An opened area's months, as the landing cards' small columns: accumulated spending over the area's approved money; the chosen month stands out. */
+  areaPace(code: string, plan: number): MiniViz | null {
+    const p = this.pace(), ms = this.y()?.months ?? [];
+    if (!p || !(plan > 0)) return null;
+    return {
+      kind: 'cols', axis: [p.months[0].label, p.months.at(-1)!.label],
+      cols: p.months.map(c => {
+        const m = ms.find(x => String(x.month) === c.key), v = m ? m.byArea[code] ?? 0 : null;
+        return v === null ? { h: 0, tone: 'dim' as const, title: `${c.label}: sem dados` }
+          : { h: Math.min(100, 100 * v / plan), tone: c.key === p.sel.key ? 'hi' as const : undefined, title: `${c.label}: ${this.pctOf(v, plan)}% (${eur(v)})` };
+      })
+    };
+  }
+  monthItems(y: BudgetYear): ReceiptItem[] {
+    return (y.months ?? []).map(m => ({ label: `Gasto em ${y.year} até ao fim de ${MONTHS[m.month - 1]}`, value: `${eur(m.total)} · ${this.pctOf(m.total, y.plan.total)}% do aprovado`, src: m.src }));
+  }
+
+  /** An area of the flow opens its row in the list below. */
+  openFlow(p: FlowPick): void { if (p.key !== 'total') this.go({ area: p.key }); this.scrollTo('para-onde'); }
+  private scrollTo(id: string): void { setTimeout(() => this.doc.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }
+
+  /** The year's key numbers, as Deputados has them: approved, spent so far, against the year before. */
+  readonly findings = computed((): FinCount[] => {
+    const y = this.y(), p = this.prev(), spent = this.spentPct();
+    if (!y) return [];
+    const out: FinCount[] = [{ n: eur(y.plan.total), label: `Aprovados para ${y.year}`, info: 'O Orçamento do Estado aprovado pela Assembleia da República, sem a Segurança Social (que tem orçamento próprio).' }];
+    if (spent !== null) out.push({ n: spent + '%', label: this.until() ? `Gasto até ${this.until()}` : 'Gasto', info: 'Quanto do dinheiro aprovado já foi gasto (Entidade Orçamental). Cada área abaixo mostra o seu.' });
+    if (p) { const d = y.plan.total - p.plan.total; out.push({ n: (d >= 0 ? '+' : '−') + eur(Math.abs(d)), label: `Face a ${p.year}` }); }
+    return out;
+  });
+
+  /** The budget years that have the amendments by party (the fold is shown only for those). */
+  private readonly amendments = toSignal(inject(AmendmentsService).file$);
+  readonly amendmentYears = computed(() => (this.amendments()?.budgets ?? []).map(b => b.year));
+
   /** The area opened under its row (?area=01): what it includes. */
   readonly area = input<string>();
   readonly open = computed(() => this.area() ?? null);
   toggle(code: string): void { this.go({ area: this.open() === code ? null : code }); }
+  /** The share of the area's known cost that one group is. */
+  share(code: string, v: number | null): number | null {
+    const vals = this.file()?.groupMoney.byArea[code] ?? [], total = vals.reduce((t: number, x) => t + (x ?? 0), 0);
+    return v === null || total <= 0 ? null : Math.round(100 * v / total);
+  }
+  private readonly tutelas = toSignal(inject(DerivedService).tutelas$);
+  /** The ministries that run an area, as they are named on Contratos (only those it has). */
+  ministries(code: string): { name: string; short: string }[] {
+    const known = new Set((this.tutelas()?.ministries ?? []).map(m => m.name));
+    return (AREA_MINISTRIES[code] ?? []).filter(n => known.has(n)).map(name => ({ name, short: name.replace(/^Ministério d[aeo]s? /, '') }));
+  }
   /** The area's groups with what each cost (Eurostat), most money first; groups without a value last. */
   groups(code: string, includes: string[]) {
     const gm = this.file()?.groupMoney, vals = gm?.byArea[code] ?? [];
-    const max = Math.max(1, ...vals.map(v => v ?? 0));
-    return includes.map((name, i) => ({ name, v: vals[i] ?? null, bar: 100 * (vals[i] ?? 0) / max }))
+    const total = vals.reduce((t: number, v) => t + (v ?? 0), 0);
+    return includes.map((name, i) => ({ name, v: vals[i] ?? null, bar: total > 0 ? 100 * (vals[i] ?? 0) / total : 0 }))
       .sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
   }
   groupItems(code: string, name: string, includes: string[]): ReceiptItem[] {
     const gm = this.file()?.groupMoney;
     if (!gm) return [];
     return [{ label: `${name}: quanto custou cada grupo em ${gm.year} (Eurostat)`, value: this.groups(code, includes).map(g => `${g.name}: ${g.v === null ? 'sem valor' : eur(g.v)}`).join('; '), src: gm.src }];
-  }
-
-  /* ---------- public contracts (Portal BASE) of the chosen year */
-  private readonly contractsSvc = inject(ContractsService);
-  readonly contracts = toSignal(toObservable(computed(() => this.y()?.year ?? null)).pipe(
-    switchMap(y => y ? this.contractsSvc.year$(y) : of(null))
-  ));
-  readonly contractYears = toSignal(this.contractsSvc.years$, { initialValue: [] as number[] });
-  readonly contractsLatest = computed(() => this.contractYears().at(-1) ?? null);
-  /** When the Portal BASE file behind the contracts was last checked (tools/contracts.mjs runs once a month). */
-  readonly contractsChecked = computed(() => this.contracts()?.sources.find(s => s.id.startsWith('base-'))?.fetchedAt ?? null);
-  readonly tab = signal<ContractTab>('bodies');
-  readonly tabs: { key: ContractTab; label: string }[] = [
-    { key: 'bodies', label: 'Quem compra' }, { key: 'suppliers', label: 'Quem recebe' }, { key: 'what', label: 'O quê' },
-    { key: 'places', label: 'Onde' }, { key: 'noTenderBodies', label: 'Sem concurso' },
-    { key: 'singleBidderBodies', label: 'Um só concorrente' }, { key: 'smeSuppliers', label: 'PME' }, { key: 'biggest', label: 'Maiores' }
-  ];
-  /** The tabs, the three shares with their % (the same options feed the phone dropdown). */
-  readonly tabOptions = computed((): PickOption[] => {
-    const c = this.contracts();
-    const pctOf: Partial<Record<ContractTab, number>> = c ? {
-      noTenderBodies: this.pct(c.noTender.amount, c.total),
-      singleBidderBodies: this.pct(c.singleBidder.count, c.singleBidder.of),
-      smeSuppliers: this.pct(c.sme.amount, c.total)
-    } : {};
-    return this.tabs.map(t => ({ key: t.key, label: t.label, count: pctOf[t.key] != null ? `${pctOf[t.key]}%` : null }));
-  });
-  /** Over a share tab's list: what its percentage counts, in one line. */
-  share(c: ContractsYear): { pct: string; text: string } | null {
-    switch (this.tab()) {
-      case 'noTenderBodies': return { pct: `${this.pct(c.noTender.amount, c.total)}%`, text: `do valor sem concurso (ajuste direto): ${this.eurE(c.noTender.amount)}. Quem mais contratou assim:` };
-      case 'singleBidderBodies': return { pct: `${this.pct(c.singleBidder.count, c.singleBidder.of)}%`, text: `dos concursos tiveram um só concorrente (${c.singleBidder.count.toLocaleString('pt-PT')} de ${c.singleBidder.of.toLocaleString('pt-PT')}). Onde mais aconteceu:` };
-      case 'smeSuppliers': return { pct: `${this.pct(c.sme.amount, c.total)}%`, text: `do valor foi para pequenas e médias empresas: ${this.eurE(c.sme.amount)}. As que mais receberam:` };
-      default: return null;
-    }
-  }
-  /** The bar lists (every tab but "Maiores"). */
-  readonly contractList = computed(() => {
-    const c = this.contracts(), t = this.tab();
-    if (!c || t === 'biggest') return null;
-    const list = c[t];
-    // "Sem concelho indicado", "Vários concelhos", "Sem código CPV", "Entidade sem NIF": not a place or a thing, so they go last, grey, without a bar.
-    const real = list.rows.filter(r => !r.key.startsWith('sem-')), missing = list.rows.filter(r => r.key.startsWith('sem-'));
-    const max = Math.max(1, ...real.map(r => r.amount));
-    return { list, rows: real.map(r => ({ ...r, bar: 100 * r.amount / max })), missing };
-  });
-  /** "16,4 mil M€" from euros. */
-  eurE(v: number): string { return eur(v / 1e6); }
-  pct(a: number, b: number): number { return b ? Math.round(100 * a / b) : 0; }
-  contractItems(c: ContractsYear): ReceiptItem[] {
-    const t = this.tab(), label = `${this.tabs.find(x => x.key === t)!.label}, ${c.year}`;
-    const tabItem: ReceiptItem = t === 'biggest'
-      ? { label, value: c.biggest.rows.map(b => `${b.what.slice(0, 60)}: ${this.eurE(b.price)}`).join('; '), src: c.biggest.src }
-      : { label, value: c[t].rows.map(r => `${r.name}: ${this.eurE(r.amount)}`).join('; '), src: c[t].src };
-    return [
-      { label: `Contratos públicos de ${c.year}: total`, value: `${this.eurE(c.total)} em ${c.count.toLocaleString('pt-PT')} contratos`, src: c.totalSrc },
-      { label: `Sem concurso (ajuste direto), ${c.year}`, value: `${this.eurE(c.noTender.amount)} em ${c.noTender.count.toLocaleString('pt-PT')} contratos`, src: c.noTender.src },
-      { label: `Para PME, ${c.year}`, value: this.eurE(c.sme.amount), src: c.sme.src },
-      { label: `Um só concorrente, ${c.year}`, value: `${c.singleBidder.count.toLocaleString('pt-PT')} de ${c.singleBidder.of.toLocaleString('pt-PT')} contratos`, src: c.singleBidder.src },
-      tabItem,
-      ...(this.tab() === 'what' ? [{ label: 'Nomes das divisões CPV', value: 'Lista oficial de códigos CPV', src: c.what.namesSrc }] : [])
-    ];
   }
 
   /* ---------- receipts */
@@ -247,6 +287,7 @@ export class BudgetComponent {
   }
 
   readonly eur = eur;
+  pctOf(a: number, b: number): number { return b > 0 ? Math.round(100 * a / b) : 0; }
   readonly date = ptDate;
   readonly color = partyColor;
   readonly colorRule = PARTY_COLOR_RULE;

@@ -9,6 +9,7 @@ import { partyColor } from '../../core/party-colors';
 import { sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SwitchComponent } from '../../shared/switch.component';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 const DAY = 864e5;
 const LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -50,7 +51,7 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
 @Component({
   selector: 'vp-party-week',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, SwitchComponent],
+  imports: [RouterLink, SourceChipComponent, SwitchComponent, RevealDirective],
   template: `
     @if (week(); as w) {
       <section class="pweek" aria-labelledby="pweek-title">
@@ -84,11 +85,11 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
         </p>
 
         <!-- The site's weekly chart (.wk-*, styles.css), one column per party, its colour by the code. -->
-        <div class="wk-chart solid" role="group" [attr.aria-label]="ariaLabel()">
-          @for (c of cols(); track c.code) {
+        <div class="wk-chart solid" vpReveal role="group" [attr.aria-label]="ariaLabel()">
+          @for (c of cols(); track c.code; let i = $index) {
             <div class="wk-col">
               <span class="wk-n">{{ c.top }}</span>
-              <div class="wk-stack" [style.height.%]="c.h">
+              <div class="wk-stack grow-y" [style.height.%]="c.h" [style.--i]="i">
                 @for (s of c.segs; track s.key) {
                   @if (s.n) {
                     <a [class]="'wk-seg ' + s.cls" [style.flex-grow]="s.n" [routerLink]="s.route" [queryParams]="s.query" fragment="lista"

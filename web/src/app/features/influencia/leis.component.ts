@@ -1,0 +1,336 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { InfluenceService } from '../../core/influence.service';
+import { InfoComponent } from '../../core/info.component';
+import { pageTitle } from '../../core/page-title';
+import { ReceiptItem } from '../../core/provenance/provenance.service';
+import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { fold } from '../../core/text';
+import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
+import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { FinHeadComponent } from '../financas/fin-head.component';
+import { FinNextComponent } from '../financas/fin-next.component';
+import { ConsultCalendarComponent } from './consult-calendar.component';
+import { LawFootprintComponent } from './law-footprint.component';
+import { Law, inForce, lawPath, lawsOf } from './laws';
+import { counted, nf, ptDate, todayIso } from './influencia.util';
+
+/** Leis: the laws in force. Em discussão: the ones still on their way (and, one click away, the ones that stopped). */
+type Mode = 'vigor' | 'discussao';
+type Scope = '' | 'consulta' | 'pareceres' | 'audicoes' | 'mudancas' | 'paradas';
+interface ScopeDef { key: Scope; label: string; test: (l: Law) => boolean }
+
+const heardOn = (l: Law) => l.hearings + l.audiences > 0;
+const onItsWay = (l: Law) => !l.stage?.end;
+/** Its text was changed in committee: amendments or a substitute text (CHANGE_RULE). */
+const changed = (l: Law) => l.amendments > 0;
+
+const MODES: Record<Mode, {
+  screen: string; base: (l: Law) => boolean; scopes: ScopeDef[]; lede: string; chart: string; one: string; many: string;
+  title: string; description: string;
+}> = {
+  vigor: {
+    screen: 'leis', base: inForce,
+    scopes: [
+      { key: '', label: 'Todas', test: () => true },
+      { key: 'pareceres', label: 'Com pareceres', test: l => l.got > 0 },
+      { key: 'audicoes', label: 'Com audições', test: heardOn },
+      { key: 'mudancas', label: 'Mudaram na comissão', test: changed }
+    ],
+    lede: 'As leis já publicadas e quem foi ouvido antes de serem aprovadas.',
+    chart: 'Quem foi ouvido, lei a lei', one: 'lei em vigor', many: 'leis em vigor',
+    title: 'Leis em vigor: quem foi ouvido',
+    description: 'As leis aprovadas e publicadas nesta legislatura, com quem foi ouvido antes da votação: pareceres, audições, audiências e consulta pública, por data e com a fonte.'
+  },
+  discussao: {
+    screen: 'em-discussao', base: l => !inForce(l),
+    scopes: [
+      { key: '', label: 'A caminho', test: onItsWay },
+      { key: 'consulta', label: 'Consulta aberta', test: l => onItsWay(l) && (l.consultation?.state === 'Aberta' || l.consultation?.state === 'A abrir') },
+      { key: 'pareceres', label: 'Com pareceres', test: l => onItsWay(l) && l.got > 0 },
+      { key: 'audicoes', label: 'Com audições', test: l => onItsWay(l) && heardOn(l) },
+      { key: 'mudancas', label: 'Mudaram na comissão', test: l => onItsWay(l) && changed(l) },
+      { key: 'paradas', label: 'Já não avançam', test: l => !onItsWay(l) }
+    ],
+    lede: 'As leis que o Parlamento ainda discute e quem está a ser ouvido sobre elas.',
+    chart: 'Quem está a ser ouvido, lei a lei', one: 'lei', many: 'leis',
+    title: 'Leis em discussão: quem está a ser ouvido',
+    description: 'As leis em discussão no Parlamento com quem está a ser ouvido: pareceres pedidos e recebidos, audições, audiências e as consultas públicas abertas, por data e com a fonte.'
+  }
+};
+const ORDERS = [{ key: '', label: 'Mais recentes' }, { key: 'ouvidas', label: 'Mais ouvidas' }];
+/** Laws drawn in the chart, the most heard first. */
+const BARS = 40;
+const FIRST = 15, PAGE = 15;
+
+/**
+ * Leis (/leis) and Em discussão (/em-discussao): one component, two cards (route data `mode`). Each law with its footprint
+ * (law-footprint.component) opened in place: the lobbying law's "pegada legislativa", as far as Parliament's files already carry
+ * it. Leis holds the laws in force (published, STAGE_RULE), Em discussão the ones still on their way, the stopped ones one click
+ * away. Under "Consulta aberta" the chart is the consultations' calendar (the old /consultas). Same skeleton as Finanças (rule 28).
+ * Every choice is in the address (?ver= ?q= ?comissao= ?fase= ?ordem= ?abrir=); a law asked for on the wrong card is sent to its own.
+ * Laws are ordered by date or by how many were heard; nobody heard is ever ranked (produto.md §2 rule 9).
+ */
+@Component({
+  selector: 'vp-leis',
+  standalone: true,
+  imports: [RouterLink, SourceChipComponent, InfoComponent, BarsComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent],
+  template: `
+    <div class="fin-page">
+      <vp-fin-head section="influencia" [screen]="m().screen" [files]="[file()]">
+        <span lede>{{ m().lede }}</span>
+        <ng-container top>@if (counts(); as c) { <vp-fin-counts [items]="c" /> }</ng-container>
+      </vp-fin-head>
+
+      @if (file(); as f) {
+        <section class="sec" aria-labelledby="h-leis">
+          <div class="section-head">
+            <h2 id="h-leis">{{ m().chart }} <small>legislatura {{ f.legislature }}</small></h2>
+            <vp-src [items]="receipts()" [title]="m().title" />
+          </div>
+          <div class="choice" role="group" aria-label="Que leis">
+            @for (s of scopes(); track s.key) {
+              <button type="button" [class.on]="scope() === s.key" [attr.aria-pressed]="scope() === s.key" (click)="go({ ver: s.key || null, fase: null, abrir: null })">{{ s.label }} <b>{{ nf(s.n) }}</b></button>
+            }
+          </div>
+          @if (scope() === 'consulta') {
+            <div class="wk-sum"><p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? 'lei aberta' : 'leis abertas' }} à opinião de qualquer pessoa · cada uma até ao fim da sua barra</p></div>
+            <vp-consult-calendar [laws]="laws()" (pick)="open($event)" />
+            <p class="hint how">Como ler <vp-info label="Como ler este calendário">Cada barra é uma consulta pública (apreciação pública), do primeiro ao último dia; a linha vertical é hoje. A verde as abertas, a cinzento as que terminaram nos últimos 45 dias. Durante esse período qualquer pessoa ou organização pode enviar ao Parlamento a sua opinião: a forma de participar está na página oficial da lei. Clica numa barra para abrir essa lei.</vp-info></p>
+          } @else {
+            <div class="wk-sum">
+              <p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? m().one : m().many }} · <b>{{ nf(heardIn()) }}</b> pareceres, contributos, audições e audiências</p>
+            </div>
+            @if (barItems().length) {
+              <vp-bars [items]="barItems()" [key]="mode() + scope()" [selected]="barSelected()" label="As leis com mais entidades ouvidas" hi="mais ouvidas" lo="menos" (pick)="open($event)" />
+            } @else { <p class="hint">Nenhuma lei com esta escolha.</p> }
+            <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma lei: as {{ nf(barItems().length) }} com mais registos de quem foi ouvido (pareceres recebidos, contributos escritos, audições e audiências que citam a lei). Clica numa barra para abrir essa lei na lista.</vp-info></p>
+          }
+        </section>
+
+        <span id="lista" class="anchor"></span>
+        <div class="filter-bar">
+          <label class="search"><span class="sr-only">Procurar lei ou entidade</span>
+            <input type="search" autocomplete="off" placeholder="Procurar lei ou entidade ouvida — ex.: habitação, Ordem dos Advogados" [value]="q()" (input)="go({ q: $any($event.target).value.trim() || null, abrir: null })">
+          </label>
+          @if (mode() === 'discussao') {
+            <label><span class="sr-only">Fase</span>
+              <select (change)="go({ fase: $any($event.target).value || null, abrir: null })">
+                <option value="" [selected]="!phase()">Todas as fases</option>
+                @for (p of phases(); track p.value) { <option [value]="p.value" [selected]="phase() === p.value">{{ p.value }} ({{ p.count }})</option> }
+              </select>
+            </label>
+          }
+          <label><span class="sr-only">Comissão</span>
+            <select (change)="go({ comissao: $any($event.target).value || null, abrir: null })">
+              <option value="" [selected]="!committee()">Todas as comissões</option>
+              @for (c of committees(); track c.value) { <option [value]="c.value" [selected]="committee() === c.value">{{ c.value }} ({{ c.count }})</option> }
+            </select>
+          </label>
+          <label><span class="sr-only">Ordenar</span>
+            <select (change)="go({ ordem: $any($event.target).value || null })">
+              @for (o of orders; track o.key) { <option [value]="o.key" [selected]="order() === o.key">{{ o.key ? o.label : orderLabel() }}</option> }
+            </select>
+          </label>
+          @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+        </div>
+
+        <section class="sec" aria-label="Lista das leis">
+          <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? m().one : m().many }}@if (filtered()) { de {{ nf(laws().length) }} } · {{ order() === 'ouvidas' ? 'mais ouvidas primeiro' : orderLabel().toLowerCase() }}@if (other(); as o) { · <a [routerLink]="o.link" [queryParams]="{ q: q() }">+{{ nf(o.n) }} em {{ o.label }} ›</a> }</p>
+          <ol class="rank-list laws">
+            @for (l of listed().slice(0, limit()); track l.id) {
+              <li>
+                <button type="button" class="rank-row" [attr.aria-expanded]="opened() === l.id" (click)="open(l.id)">
+                  <span class="rank-who">
+                    <span class="rank-meta">@if (l.diploma; as d) { <b>{{ d.type }} n.º {{ d.number }}</b><span>{{ l.kind }}</span> } @else { <b>{{ l.kind }}</b> }
+                      @if (mode() === 'vigor') { <span>publicada a {{ ptDate(l.diploma?.date ?? l.stage?.date) }}</span> }
+                      @else {
+                        @if (l.consultation; as c) { @if (c.state !== 'Terminada' && !l.stage?.end) { <span class="state open">{{ c.state === 'Aberta' ? 'Consulta aberta até ' + ptDate(c.to) : 'Consulta a abrir' }}</span> } }
+                        @if (l.stage; as s) { <span class="state" [class.stop]="s.end">{{ s.label }}</span> }
+                        <span>último registo {{ ptDate(l.last) }}</span>
+                      }
+                    </span>
+                    <span class="rank-name"><span class="t">{{ l.title }}</span><span class="caret" aria-hidden="true"></span></span>
+                    <span class="rank-meta">{{ parts(l) }}</span>
+                  </span>
+                  <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="100 * l.heard / maxHeard()"></i></span>
+                  <span class="rank-value" [class.zero]="!l.heard">{{ nf(l.heard) }}<small>{{ l.heard === 1 ? 'ouvido' : 'ouvidos' }}</small></span>
+                </button>
+                @if (opened() === l.id) { <div class="panel open"><vp-law-footprint [iniId]="l.id" [bare]="true" /></div> }
+              </li>
+            }
+            @empty { <li><p class="hint">Nenhuma lei com estes filtros. <button type="button" class="link" (click)="clear()">Limpar filtros</button></p></li> }
+          </ol>
+          @if (listed().length > limit()) {
+            <button type="button" class="more" (click)="limit.set(limit() + PAGE)">Ver mais {{ nf(min(PAGE, listed().length - limit())) }}<span>faltam {{ nf(listed().length - limit()) }}</span></button>
+          }
+        </section>
+
+        <vp-fin-next section="influencia" [screen]="m().screen">Fonte: Assembleia da República, ficheiros Iniciativas e Atividades. Cada lei liga-se a um registo só pelo identificador oficial; a fase de cada lei, pela regra do percurso.</vp-fin-next>
+      } @else {
+        <p class="hint" data-loading>A carregar…</p>
+      }
+    </div>
+  `,
+  styles: `
+    :host { display: block; }
+    .choice b { margin-left: 2px; font-weight: 600; }
+    .laws .rank-row { grid-template-columns: minmax(0, 1fr) minmax(80px, 160px) 5.5em; grid-template-areas: "who bar value"; gap: 4px 18px; padding: 12px 6px; align-items: center; }
+    .laws .rank-who { grid-area: who; display: grid; gap: 3px; min-width: 0; }
+    .laws .rank-name { display: flex; align-items: flex-start; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+    .laws .rank-name .t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .laws [aria-expanded="true"] .rank-name .t { -webkit-line-clamp: unset; }
+    .laws .rank-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: 13px; color: var(--muted); }
+    .laws .rank-meta b { color: var(--ink); font-weight: 600; }
+    .laws .vs-bar { grid-area: bar; }
+    .laws .rank-value { grid-area: value; display: grid; justify-items: end; font-size: 18px; font-weight: 600; color: var(--ink); }
+    .laws .rank-value.zero { color: var(--muted); font-weight: 400; }
+    .laws .rank-value small { font-size: 12px; font-weight: 400; color: var(--muted); }
+    .state { padding: 1px 7px; border-radius: 4px; background: var(--band); color: var(--ink); font-size: 12.5px; font-weight: 600; }
+    .state.open { background: var(--green); color: #fff; }
+    .state.stop { color: var(--muted); }
+    .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+    @media (max-width: 560px) {
+      .laws .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
+    }
+  `
+})
+export class LeisComponent {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  readonly file = toSignal(inject(InfluenceService).file$);
+  readonly mode = signal<Mode>(this.route.snapshot.data['mode'] === 'discussao' ? 'discussao' : 'vigor');
+  readonly m = computed(() => MODES[this.mode()]);
+  readonly nf = nf;
+  readonly ptDate = ptDate;
+  readonly min = Math.min;
+  readonly orders = ORDERS;
+  readonly PAGE = PAGE;
+  readonly limit = signal(FIRST);
+
+  private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => ({
+    ver: (p.get('ver') ?? '') as Scope, q: p.get('q') ?? '', comissao: p.get('comissao') ?? '', fase: p.get('fase') ?? '',
+    ordem: p.get('ordem') ?? '', abrir: p.get('abrir')
+  }))), { requireSync: true });
+  readonly scope = computed(() => this.m().scopes.some(s => s.key === this.params().ver) ? this.params().ver : '');
+  readonly q = computed(() => this.params().q);
+  readonly committee = computed(() => this.params().comissao);
+  readonly phase = computed(() => this.params().fase);
+  readonly order = computed(() => this.params().ordem === 'ouvidas' ? 'ouvidas' : '');
+  readonly opened = computed(() => this.params().abrir);
+
+  /** Every law of the file; this card's laws; the chosen button's laws. */
+  private readonly all = computed(() => { const f = this.file(); return f ? lawsOf(f, todayIso()) : []; });
+  readonly laws = computed(() => this.all().filter(this.m().base));
+  readonly scopes = computed(() => this.m().scopes.map(s => ({ ...s, n: this.laws().filter(s.test).length })));
+  readonly scoped = computed(() => { const t = this.m().scopes.find(s => s.key === this.scope())!.test; return this.laws().filter(t); });
+  readonly heardIn = computed(() => this.scoped().reduce((s, l) => s + l.heard, 0));
+  readonly maxHeard = computed(() => Math.max(1, ...this.laws().map(l => l.heard)));
+
+  readonly phases = computed(() => counted(this.scoped().map(l => l.stage?.label)));
+  readonly committees = computed(() => {
+    const n = new Map<string, number>();
+    for (const l of this.scoped()) for (const c of l.committees) n.set(c, (n.get(c) ?? 0) + 1);
+    return [...n].map(([value, count]) => ({ value, count })).sort((a, b) => a.value.localeCompare(b.value, 'pt'));
+  });
+  readonly filtered = computed(() => !!(this.q() || this.committee() || this.phase() || this.order() || this.scope()));
+  readonly orderLabel = computed(() => this.mode() === 'vigor' ? 'Publicadas mais recentes' : this.scope() === 'consulta' ? 'A fechar primeiro' : 'Registo mais recente');
+  readonly listed = computed(() => {
+    const q = fold(this.q()), c = this.committee(), p = this.phase();
+    const rows = this.scoped().filter(l => (!q || l.hay.includes(q)) && (!c || l.committees.includes(c)) && (!p || l.stage?.label === p));
+    if (this.order() === 'ouvidas') return [...rows].sort((a, b) => b.heard - a.heard || b.last.localeCompare(a.last));
+    if (this.mode() === 'vigor') return [...rows].sort((a, b) => (b.stage?.date ?? '').localeCompare(a.stage?.date ?? '') || a.id.localeCompare(b.id));
+    // Open to everyone: the one closing first leads.
+    if (this.scope() === 'consulta') return [...rows].sort((a, b) => (a.consultation?.to ?? '').localeCompare(b.consultation?.to ?? ''));
+    return rows;
+  });
+
+  /** A search that also matches laws of the other card: how many, and the way there. */
+  readonly other = computed(() => {
+    const q = fold(this.q());
+    if (!q) return null;
+    const n = this.all().filter(l => !this.m().base(l) && l.hay.includes(q)).length;
+    return n ? (this.mode() === 'vigor' ? { n, label: 'Em discussão', link: '/em-discussao' } : { n, label: 'Leis em vigor', link: '/leis' }) : null;
+  });
+
+  readonly barItems = computed((): BarItem[] => [...this.scoped()].filter(l => l.heard > 0).sort((a, b) => b.heard - a.heard).slice(0, BARS)
+    .map(l => ({ key: l.id, label: l.kind, value: l.heard, text: `${nf(l.heard)} ${l.heard === 1 ? 'ouvido' : 'ouvidos'}`, sub: l.title.length > 70 ? l.title.slice(0, 68) + '…' : l.title })));
+
+  /** The opened law, lit in the chart only when it is one of its bars (otherwise every bar would fade). */
+  readonly barSelected = computed(() => { const o = this.opened(); return o && this.barItems().some(b => b.key === o) ? o : null; });
+
+  readonly counts = computed((): FinCount[] | null => {
+    if (!this.file()) return null;
+    const l = this.laws(), going = l.filter(onItsWay);
+    const asked = l.reduce((s, x) => s + x.asked, 0), got = l.reduce((s, x) => s + x.got, 0);
+    return this.mode() === 'vigor' ? [
+      { n: nf(l.length), label: 'leis publicadas nesta legislatura', info: 'Leis e resoluções que chegaram à publicação no Diário da República (ou da Assembleia, para as resoluções) e em que alguém foi ouvido, pela regra do percurso de cada iniciativa.' },
+      { n: nf(got), label: `pareceres recebidos, de ${nf(asked)} pedidos`, info: 'Antes de cada lei ser aprovada. Um pedido sem parecer na lista quer dizer só que o ficheiro de Iniciativas não regista um parecer recebido.' },
+      { n: nf(l.filter(changed).length), label: 'mudaram na comissão antes da votação', info: 'Leis com propostas de alteração ou um texto de substituição registados pela comissão, cada um com o documento oficial e o partido que o assina. Abra a lei para ver o quadro comparativo e como votou cada grupo.' }
+    ] : [
+      { n: nf(going.length), label: 'leis a caminho', info: 'Ainda sem fim no percurso: na comissão, na generalidade, na especialidade, na votação final ou no Presidente da República.' },
+      { n: nf(going.filter(x => x.consultation?.state === 'Aberta').length), label: 'abertas hoje à opinião de todos', info: 'Em apreciação pública na data de hoje do seu dispositivo: qualquer pessoa ou organização pode enviar a sua opinião ao Parlamento.' },
+      { n: nf(going.reduce((s, x) => s + x.heard, 0)), label: 'pareceres, contributos, audições e audiências até agora' }
+    ];
+  });
+
+  readonly receipts = computed((): ReceiptItem[] => {
+    const f = this.file();
+    if (!f) return [];
+    const l = this.scoped();
+    return [
+      { label: 'Leis listadas', value: nf(l.length), src: f.src.initiatives },
+      { label: 'Fase de cada lei', value: nf(l.filter(x => x.stage).length), src: f.src.stages ?? f.src.initiatives },
+      { label: 'Pareceres pedidos e recebidos', value: nf(l.reduce((s, x) => s + x.asked + x.got, 0)), src: f.src.opinions },
+      { label: 'Audições que citam uma lei', value: nf(l.reduce((s, x) => s + x.hearings, 0)), src: f.src.audicoes },
+      { label: 'Audiências que citam uma lei', value: nf(l.reduce((s, x) => s + x.audiences, 0)), src: f.src.audiencias },
+      { label: 'Apreciações públicas', value: nf(l.filter(x => x.consultation).length), src: f.src.consultations },
+      { label: 'Contributos escritos', value: nf(l.reduce((s, x) => s + x.contributions, 0)), src: f.src.contributions },
+      { label: 'Propostas de alteração e textos de substituição', value: nf(l.reduce((s, x) => s + x.amendments, 0)), src: f.src.changes },
+      { label: 'Diplomas publicados', value: nf(l.filter(x => x.diploma).length), src: f.src.diplomas }
+    ];
+  });
+
+  parts(l: Law): string {
+    const p: string[] = [];
+    if (l.asked) p.push(`${nf(l.got)} de ${nf(l.asked)} pareceres`);
+    if (l.hearings) p.push(`${nf(l.hearings)} ${l.hearings === 1 ? 'audição' : 'audições'}`);
+    if (l.audiences) p.push(`${nf(l.audiences)} ${l.audiences === 1 ? 'audiência' : 'audiências'}`);
+    if (l.contributions) p.push(`${nf(l.contributions)} ${l.contributions === 1 ? 'contributo' : 'contributos'}`);
+    if (l.amendments) p.push(`${nf(l.amendments)} ${l.amendments === 1 ? 'proposta de alteração' : 'propostas de alteração'}`);
+    if (l.consultation && !p.length) p.push('consulta pública');
+    return p.join(' · ');
+  }
+
+  /** Opens a law in place (a row, or a bar of the chart); a law of the other card is opened there. */
+  open(id: string): void {
+    if (this.opened() === id) { this.go({ abrir: null }); return; }
+    const law = this.all().find(l => l.id === id);
+    if (law && !this.m().base(law)) {
+      void this.router.navigate([lawPath(law.stage)], { queryParams: { abrir: id } });
+      return;
+    }
+    const inScope = this.listed().findIndex(l => l.id === id);
+    if (inScope < 0) {
+      const scope = law && !this.m().scopes.find(s => s.key === this.scope())!.test(law) ? null : this.scope() || null;
+      this.go({ q: null, comissao: null, fase: null, ver: scope, abrir: id });
+    } else this.go({ abrir: id });
+    const i = inScope < 0 ? 0 : inScope;
+    if (i >= this.limit()) this.limit.set(i + 1);
+    setTimeout(() => {
+      const at = this.listed().findIndex(l => l.id === id);
+      if (at >= this.limit()) this.limit.set(at + 1);
+      setTimeout(() => document.querySelector('.laws .panel.open')?.closest('li')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+    }, 60);
+  }
+
+  go(q: Record<string, string | null>): void {
+    if ('q' in q || 'comissao' in q || 'ver' in q || 'fase' in q) this.limit.set(FIRST);
+    void this.router.navigate([], { relativeTo: this.route, queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  clear(): void { this.go({ ver: null, q: null, comissao: null, fase: null, ordem: null, abrir: null }); }
+
+  private readonly title = pageTitle(() => this.m().title, () => this.m().description);
+}

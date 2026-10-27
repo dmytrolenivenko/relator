@@ -76,6 +76,10 @@ if (!iniReceipt) throw new Error('votes.json has no Iniciativas receipt.');
 const iniSource = { ...iniReceipt, id: 'ar-iniciativas' };
 
 const reqById = new Map(requerimentos.data.map(r => [String(r.Id), r]));
+// The newest question in Perguntas e Requerimentos: a question dated after it is one that file has not caught up with yet (Parliament
+// updates the two files on different days, sometimes weeks apart), not one it lost.
+const reqNewest = requerimentos.data.map(r => /^\d{4}-\d{2}-\d{2}/.exec(String(r.DtEntrada ?? ''))?.[0]).filter(Boolean).sort().at(-1) ?? null;
+if (!reqNewest) throw new Error('Perguntas e Requerimentos has no entry date (DtEntrada) — the format may have changed.');
 const records = atividade.data;
 if (!Array.isArray(records) || !records.length) throw new Error('Atividade dos Deputados is empty — the format may have changed.');
 
@@ -383,8 +387,15 @@ for (const id of pageIds) {
 if (flagged.length && ACCEPT_DATA_DROP) warnAccepted(flagged);
 else logFlags(`Atividade dos Deputados: ${flagged.length} count(s) published with a flag`, flagged);
 
-if (notYetInRequerimentos.size > allQuestionIds.size * 0.02) {
-  throw new Error(`${notYetInRequerimentos.size} of ${allQuestionIds.size} questions are missing from Perguntas e Requerimentos — more than two files published a day apart would explain.`);
+// Missing questions dated after that file's newest entry: it is behind, and they are published without their answers ("ainda fora do
+// ficheiro"), with a warning. Missing questions it should already have: lost, and more than 2% stops the run.
+const lagging = [...notYetInRequerimentos].filter(qid => (sharedQuestions[qid]?.date ?? '') > reqNewest);
+const lost = notYetInRequerimentos.size - lagging.length;
+if (lost > allQuestionIds.size * 0.02) {
+  throw new Error(`${lost} of ${allQuestionIds.size} questions dated up to ${reqNewest} are missing from Perguntas e Requerimentos, which already goes up to that day — the files no longer match.`);
+}
+if (lagging.length) {
+  console.log(`::warning::Perguntas e Requerimentos stops at ${reqNewest}: ${lagging.length} newer question(s) published without their answers until Parliament updates that file.`);
 }
 failIfTooMany(unreadable, 20, 'Atividade dos Deputados / Perguntas e Requerimentos');
 logFlags(`${unreadable.length} record(s) the rules cannot read, left out or without the value, with a flag`, unreadable);

@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../shared/reveal.directive';
 import { Component, DestroyRef, ElementRef, computed, effect, inject, input, output, signal, untracked, viewChild } from '@angular/core';
 import { CountedList, DeputyCounts, ExtraValue, ListedValue } from '../../core/models/deputy-activity.models';
 import { DeputyProfile } from '../../core/models/deputy.models';
@@ -27,7 +28,7 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
 @Component({
   selector: 'vp-ends',
   standalone: true,
-  imports: [SourceChipComponent],
+  imports: [SourceChipComponent, RevealDirective],
   // Phones: a tap outside the tabs, or Escape, closes the open menu.
   host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'menu.set(null)' },
   template: `
@@ -82,8 +83,10 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
         <!-- Phones: the chart is wider than the screen and scrolls sideways, so each column can be tapped. -->
         <div #scroller class="scroll" [style.--n]="v.active.length">
         <!-- The pointer's horizontal position picks the column: its whole strip counts, even the empty space above it. -->
-        <div #sky class="sky" [style.max-width.px]="v.active.length * maxBar" [class.spot]="hover() !== null || selectedShown()" role="group" [attr.aria-label]="'Deputados efetivos, de ' + word().hi + ' a ' + word().lo + ', ' + lower(label())"
+        @for (m of [metric()]; track m) {
+        <div #sky class="sky" vpReveal [style.max-width.px]="v.active.length * maxBar" [class.spot]="hover() !== null || selectedShown()" role="group" [attr.aria-label]="'Deputados efetivos, de ' + word().hi + ' a ' + word().lo + ', ' + lower(label())"
           (pointermove)="track($event)" (pointerleave)="hover.set(null)" (click)="clickAt($event)" (keydown)="keyMove($event)">
+          <!-- The chart block is rebuilt per list (the @for over [metric()] above), so every list plays the rise. -->
           @for (r of v.active; track r.d.id) {
             <button type="button" class="bar" [attr.tabindex]="$first ? 0 : -1" [class.hl]="hover() === r.d.id || (touch() && selected() === r.d.id)" [class.on]="lit() === r.d.id" [style.height.%]="r.h" [style.background]="color(r.d.party.value)"
               [style.--gw]="hover() === r.d.id || lit() === r.d.id ? grow(r.h).w + 'px' : null" [style.--gh]="hover() === r.d.id || lit() === r.d.id ? grow(r.h).h + 'px' : null"
@@ -104,6 +107,7 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
             </div>
           }
         </div>
+        }
         <div class="axis" [style.max-width.px]="v.active.length * maxBar">
           <span>{{ word().hi }}</span><span>{{ word().lo }}</span>
         </div>
@@ -150,6 +154,11 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
     /* No flex gap: with fractional bar widths, a 1px gap rounds to 0 or 1px at random. A 1px border is always snapped to a whole pixel. */
     /* The whole strip above a column picks it (track()), so the whole chart shows the hand. */
     .sky { position: relative; display: flex; align-items: flex-end; height: 200px; cursor: pointer; }
+    /* The chart rises as one piece from its base (not 230 bars each scaling on its own: the tiny ones popped in last and the 1px separators blurred while a transform was still on). Backwards fill: nothing is left on the chart once it has risen. */
+    .sky.rv-pre { transform: scaleY(0); }
+    .sky { transform-origin: 50% 100%; }
+    .sky.rv-in { animation: sky-rise var(--rv-dur) var(--ease-move) backwards; }
+    @keyframes sky-rise { from { transform: scaleY(0); } }
     .bar { position: relative; flex: 1 1 0; min-width: 1px; min-height: 2px; border: 0; border-right: 1px solid var(--surface); background-clip: padding-box; padding: 0; border-radius: 2px 2px 0 0; cursor: pointer;
       /* Grow from the middle of the coloured part (the box minus its 1px right border). */
       transition: opacity .22s ease; }
@@ -176,7 +185,7 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
     .tip i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
     .tip b { font-weight: 600; }
     .tip .p { color: var(--muted); }
-    .tip .n { color: var(--muted); font-size: 12.5px; } .tip .n b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .tip .n { color: var(--muted); font-size: 12.5px; } .tip .n b { color: var(--ink); }
     @keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
     .axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
     .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }

@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 import { InfoComponent } from '../../core/info.component';
 import { Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -31,10 +32,10 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
 @Component({
   selector: 'vp-deputies',
   standalone: true,
-  imports: [InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent],
+  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent],
   template: `
     <section class="intro">
-      <h1>Deputados</h1>
+      <vp-parliament-tabs tab="deputados" />
       @if (file(); as f) {
         <!-- The key numbers (.strip, styles.css). -->
         <ul class="strip counts">
@@ -226,7 +227,7 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     .all-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
     .all-legend span { display: inline-flex; align-items: center; gap: 5px; }
     .all-legend i { width: 8px; height: 8px; border-radius: 2px; }
-    .all-legend b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .all-legend b { color: var(--ink); font-weight: 600; }
     /* Limpar filtros: a solid green button at the end of the party row, so it reads as an action, not a party. */
     .choice button.reset { background: var(--green); border-color: var(--green); color: #fff; }
     .choice button.reset:hover { filter: brightness(1.1); }
@@ -244,7 +245,7 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     /* The column the list is ranked by: green title, numbers in ink. */
     .stats-head button.on { color: var(--green); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .v.on { font-weight: 700; color: var(--ink); }
-    .pos { min-width: 2ch; text-align: right; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pos { min-width: 2ch; text-align: right; font-weight: 600; color: var(--muted); }
     /* The whole row opens the card; the name is a link to the deputy's page. */
     .stats-row { padding: 10px 8px; color: var(--ink); border-bottom: 1px solid var(--line); cursor: pointer; }
     .stats-row:hover { background: var(--green-soft); }
@@ -264,12 +265,9 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     /* Name over party · district (not the global .meta column). */
     .who > span { display: grid; gap: 1px; min-width: 0; }
     .who .meta { grid-column: auto; }
-    .v { text-align: right; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .v { text-align: right; font-size: 15px; font-weight: 500; }
     /* Zeros fade, so the counts that exist stand out. */
     .v.zero { color: var(--muted); font-weight: 400; }
-    .more { justify-self: start; font: 600 14px var(--sans); padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--green); cursor: pointer; }
-    .more:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-    .more span { font-weight: 400; color: var(--muted); margin-left: 8px; }
     /* Phones: the counts go under the name, each with its title. */
     @media (max-width: 1023px) {
       /* Phones: no row of column titles (each count has its title under the name; "Ordenar por" sorts). */

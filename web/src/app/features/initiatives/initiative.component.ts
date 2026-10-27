@@ -8,16 +8,22 @@ import { VotesService } from '../../core/votes.service';
 import { authorText } from '../party/initiative-authors';
 import { ptDate } from '../votes/vote-receipts';
 import { InitiativeCardComponent } from './initiative-card.component';
+import { LawFootprintComponent } from '../influencia/law-footprint.component';
+import { PercursoComponent } from './percurso.component';
 
 /** One initiative on its own page, so it can be linked, shared and found: the same row as on /iniciativas, in full. As /votacao/:id. */
 @Component({
   selector: 'vp-initiative',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, InitiativeCardComponent],
+  imports: [RouterLink, CheckedTagComponent, InitiativeCardComponent, LawFootprintComponent, PercursoComponent],
   template: `
     @if (file(); as f) {
       @if (item(); as i) {
-        <vp-initiative-card [item]="i" [src]="f.src.all" [vote]="vote()" [parties]="parties()" [theme]="theme()" [linkTitle]="false" />
+        <!-- With its route: every vote, the first-reading one too, sits in the route at its phase. Without (older data): the vote under the card. -->
+        <vp-initiative-card [item]="i" [src]="f.src.all" [vote]="i.stage ? null : vote()" [parties]="parties()" [theme]="theme()" [linkTitle]="false" />
+        @if (i.stage) { <vp-percurso [iniId]="i.iniId" [stage]="i.stage" /> }
+        <!-- Influência: opinions, hearings and the public consultation of this initiative; nothing when the file has none. -->
+        <vp-law-footprint [iniId]="i.iniId" />
         <vp-checked [files]="[f, votesFile()]" />
       } @else {
         <h1>Iniciativa não encontrada</h1>

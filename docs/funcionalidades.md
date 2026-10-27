@@ -1,218 +1,265 @@
-# Features
+# Relator.pt: what it does
 
-Agreed list of features, sub-features, and the questions each one answers.
+Every feature, by tab, with its status and the decisions behind it. **What Relator is** and why: [`produto.md`](produto.md).
+**Where the data comes from:** [`fontes.md`](fontes.md). **How every value is proved:** [`verificabilidade.md`](verificabilidade.md).
 
-**Rule:** every screen must answer one of these questions. If it answers none, it goes.
+**22 Oct 2026, note:** the menu is now Parlamento · Finanças (Dinheiro until 23 Oct 2026) · Influência · Sobre plus the Vota tu button (`produto.md` §4; Influência added 22 Oct 2026). The headings "Eleitores" and "Profissionais" below are **feature groups**, not menu tabs; Profissionais is on hold until the free product has been tested. The Dinheiro features and their release order are in [`plano-dinheiro.md`](plano-dinheiro.md) (§3, §8b); where the two differ, the plan is newer.
 
-**Golden rule:** every number, name, link, quote and logo must be verifiable at the official source.
-See [`verificabilidade.md`](verificabilidade.md). No feature ships without it.
+Updated 22 Oct 2026. Status: ✅ live · 🟡 partial · 🆕 to build · ⏳ waits for a source not published yet · 🗑️ cut
 
-Status: ✅ done · 🟡 partial · ❌ to do
+Feature numbers from the old list (1.x, 5.x, 6.x, 7.x) are kept, because code comments use them. New ones are
+**D** (Dinheiro; D10–D14 now sit under Influência, numbers kept), **I** (Influência), **E** (Eleitores), **P** (Profissionais) and **X** (cross-cutting).
+
+Every feature follows the rules in [`produto.md` §2](produto.md#2-rules-for-every-feature): a question it answers, a
+receipt, nothing by hand, nothing oparlamento.pt already covers.
 
 ---
 
-## F1 · Quiz on real votes
+## Parlamento (free)
 
-*Wahl-O-Mat with real votes, not promises.*
-
-Questions:
-- "Which party votes the way I would?"
-- "How did each party vote on this law?"
-- "Why did they vote that way?"
-
-> **2026-10-15:** `/vota-tu` is now a hub of three games (Funil, Cartas, Às cegas, in `features/vota-tu/`). The previous single quiz and its side pages (`/vota-tu/adivinha`, `/vota-tu/finalistas`, `/vota-tu/antigo`) were removed; those URLs redirect to `/vota-tu`. Rows below that describe the old quiz record what it did, not what is live.
-
-| # | Sub-feature | Status | Data |
+| # | Feature | Status | Data |
 |---|---|---|---|
-| 1.1 | Pick themes and a period, see how many votes match, play 10 / 20 / all (most recent first) | ✅ page `/vota-tu` | Iniciativas (committee = theme) |
-| 1.2 | Answer: agree / neutral / disagree / skip. Proposer and result hidden until you answer | ✅ | Iniciativas |
-| 1.3 | "Count double" the questions that matter ("Importante para mim: conta a dobrar", before or after the reveal; lower-case letter in the share link) | ✅ | - |
-| 1.4 | % agreement per party, no winner on a tie | ✅ all 10 groups, calculation in each receipt | Iniciativas |
-| 1.5 | Per-question detail: your answer vs each party's vote | ✅ after each answer and at the end | Iniciativas |
-| 1.6 | Party's vote explanation (declaração de voto) | ❌ on hold: only in the Diário text, matching it to vote and party would be parsing, not reading a field | Diário |
-| 1.7 | Reproducible question selection (script, nothing by hand) | ✅ `tools/votes.mjs` → `votes.json` | Iniciativas |
-| 1.8 | See results without playing: list of all votes, filters (theme, session, month, result, type, author), each party's vote, link to the official record | ✅ page `/votacoes` | Iniciativas |
-| 1.9 | Toggle "Include recommendations (projetos de resolução)", off by default | ✅ | Iniciativas |
-| 1.10 | "A última semana de votações": the last 12 weeks with votes as bars (Resultado / Tipo, theme filter); each part opens the list with those exact filters | ✅ top of `/votacoes` | Iniciativas |
-| 1.11 | One vote on its own page, to link and share (same card and receipts as the list) | ✅ page `/votacao/:id` | Iniciativas |
-| 1.12 | The first question on the home page: one tap answers it and the game goes on (`summary.json` gameFirst, same rule as the game) | 🗑️ removed 2026-10-15 with the old quiz (the home page links to `/vota-tu`) | Iniciativas |
-| 1.13 | "O que é isto?" before answering: the official glossary entries (type, votação na generalidade), the full text and the Nota técnica; nothing that names the proposer | ✅ | Glossário + Iniciativas |
-| 1.14 | Reveal: result stamp, proposer, every group as a tile (position, "Igual a ti", points), "O Parlamento decidiu como tu" tally; swipe on touch screens | ✅ | Iniciativas |
-| 1.15 | Result: "Quão sólido é" (how many single answers would change the closest party, rule published), "Mais 10 perguntas" (10-set → 20-set, deterministic), where you agree / differ per party, the full grid, per theme (2+ answers), Government proposals counted | ✅ | Iniciativas |
-| 1.16 | "Começa por ti": up to 3 themes → the proposal you'd most like to become law in each (one per author, the most recent, blind) → who proposed it and who proposes most there (all groups always shown, Government on its own row, seats beside) → the game on those themes → three lenses side by side, never added up. Optional focus on some parties (the rest dimmed, never hidden) | ✅ | Iniciativas + Informação Base |
-| 1.17 | "A semana no Parlamento": every contested law vote of the 7 days up to the newest; "new since last time" from this browser only (localStorage) | ✅ | Iniciativas |
-| 1.18 | Challenge: whoever opens a shared result can answer the same questions and see "N de M respostas iguais" | ✅ | - |
-| 1.19 | "Adivinha": three short guessing games on 10 contested law votes each: how a party voted, approved or rejected, who proposed it (4 options: the author + 3 picked from the vote id, no draw; the type hidden until the guess) | 🗑️ removed 2026-10-15 (redirects to `/vota-tu`) | Iniciativas |
-| 1.20 | "Duelo": two parties, only the votes where both have a single position and they differ; the result counts the questions closer to each (ties apart). Offered from the start page and from every result (the top two) | ✅ (`?duelo=PS,L` in the share link) | Iniciativas |
-| 1.21 | In the reveal, "Votos diferentes do partido": the deputies the official line puts in another column than their group (the same wording as the vote pages) | ✅ | Iniciativas |
-| 1.22 | The result as an image to share (canvas, 1080 × 1350): answered count, closest party, every group's %, and "Não é uma recomendação de voto" | ✅ | - |
-| 1.23 | "Leis do Governo": only votes on the Government's bills (author «Governo») | ✅ (`so=governo`) | Iniciativas |
-| 1.24 | "O que já é lei": only laws approved in the final overall vote (first-reading positions) | ✅ (`so=leis`) | Iniciativas |
-| 1.25 | "Linhas vermelhas": mark deal-breakers instead of "conta a dobrar"; the result names who never voted the opposite way and who crossed which (score unchanged) | ✅ (`lv=` in the share link) | Iniciativas |
-| 1.26 | "Torneio": a round of 10 → top 3 finalists → duel 1st v 2nd → winner v 3rd (a tied duel: the higher seed goes on) | ✅ | Iniciativas |
-| 1.27 | "Este ou aquele": 10 blind pairs of real projetos de lei (one party author each), same theme; each party paired with the one 3 places after it, so every party is shown exactly twice; result = whose proposals you picked | ✅ | Iniciativas (activity.json) |
-| 1.28 | Start page: the ten ways in three groups (Descobre quem vota como tu · Decide entre partidos · Aprende a ler o Parlamento) | ✅ `/vota-tu` | - |
-| 1.29 | "Os teus finalistas": pick the 2 to 4 parties you are choosing between; 10 quick games only about them (Relâmpago, Quem votou assim?, Quem propôs?, Este ou aquele, Mais ou menos?, Passou?, Com quem vota?, Linha vermelha, Ordena, Verdadeiro ou falso), each leading to the next; the caderneta collects every game's result without adding them up. Linked from the start page and from every result (top 3, a duel's pair, a tournament's finalists) | 🗑️ removed 2026-10-15 (redirects to `/vota-tu`) | Iniciativas + activity + Informação Base |
+| 1.8 | `/votacoes`: every first-reading vote, filters (theme, session, month, result, type, author, deputy), each party's position, dissenting deputies, links to the official record | ✅ | Iniciativas |
+| 1.10 | "A última semana de votações": last 12 weeks as bars (Resultado / Tipo, theme filter), each part opens the list | ✅ | Iniciativas |
+| 1.11 | `/votacao/:id`: one vote on its own page | ✅ | Iniciativas |
+| 5.1 | Party: what it proposes (count, themes, approval rate) | ✅ | Iniciativas |
+| 5.2 | Party: closest parties, Government initiatives apart | ✅ | Iniciativas |
+| 5.7 / 5.8 | Party: latest initiatives; how it votes; every count opens its list | ✅ | Iniciativas |
+| 5.10 / 5.11 | Party: deputies by district; the party's week next to the others | ✅ | Informação Base, Iniciativas |
+| 6.1 / 6.2 | `/deputados` and `/deputado/:id`: every official biography field, official headings | ✅ | Informação Base, Registo Biográfico |
+| 6.4 / 6.5 / 6.6 | Deputy: questions to the Government, votes against the group, "O que faz no Parlamento" | ✅ | Atividade dos Deputados, Requerimentos |
+| 6.8 | "Os mais ativos" on `/deputados` | ✅ (kept as is) | Atividade dos Deputados |
+| 7.1–7.3 | `/iniciativas`, "O que acontece às leis propostas", `/iniciativa/:id` | ✅ | Iniciativas |
+| X1 | `/procurar`: parties, deputies, votes; official text only | ✅ | – |
+| 7.4 | On each initiative page, "Quem foi ouvido": opinions requested and received, the hearings and audiences that cite it, its public consultation (as Parliament writes them) | ✅ | AR Atividades + Iniciativas (I1–I4) |
+| 7.5 | Public consultations open now, with deadlines | 🟡 apreciação pública only (I4); the AR consultation pages and ConsultaLEX are not read | Iniciativas |
+| 7.6 | Each law's path to the end: final vote, promulgation or veto, Diário da República | 🆕 | Iniciativas, Presidency RSS, DR RSS |
 
 Decisions:
-- **Question text:** official title, word for word. A plain-language AI summary comes later, labelled "automatic summary", with the official title always underneath.
-- **Scoring:** Wahl-O-Mat style: same = 2 points, neutral vs one side = 1, opposite = 0. Agree = for, disagree = against, neutral = abstain. Skipped questions do not count. A group that was absent, split or not in the official line gets no points and no maximum for that question (the source gives no single position). % = points ÷ (2 × questions that count), rounded. Only one "closest" party if no other has the same %; equal % keep the official order. Code: `web/src/app/core/scoring.ts`.
-- **Laws only, by default:** the quiz uses bills (projetos and propostas de lei), 527 contested votes in the XVII. Projetos de resolução are recommendations without force of law (official glossary: "de cariz político") and are excluded by default, with a toggle (1.9). The list (1.8) shows everything, labelled **Law** / **Recommendation**.
-- **Themes:** the theme list is the standing parliamentary committees (from the Composição de Órgãos file). Each vote's theme is the competent committee named by Parliament. No competent committee (9% of laws, 30% of everything) → **"Voted directly in plenary (no committee)"**. **No AI**, see the AI rules in [`verificabilidade.md`](verificabilidade.md).
-- **Time:** the official unit is the legislature and the legislative session; the quiz uses the current legislature (most recent first); the list (1.8) filters by session and month.
-- **Count double (1.3):** a marked question's points and maximum count twice (Wahl-O-Mat). In the rule (`SCORE_RULE`) and in every receipt.
-- **"Começa por ti" never removes a party (1.16):** proposal counts favour big groups and the opposition, and Government bills have no party author in the file, so activity is shown, never used to drop anyone. The reader may focus on some; the rest stay, dimmed. The three lenses (proposes / proposed your pick / votes like you) are never added up: weighting them would be our choice.
-- **Blind picks (1.16):** the options are real law proposals, one per author per theme (the most recent: the first row of /iniciativas filtered by that author, "Leis" and the theme), newest first, type and author hidden until the reveal. No list of "changes" written by us.
-- **No claims of ours in the result:** only counts with a published rule (`SWING_RULE`, `TALLY_RULE`, per theme); no sentence about why parties vote the way they do.
 
-## F2 · Election programmes
+- **Laws vs recommendations:** projetos and propostas de lei are laws; projetos de resolução are recommendations
+  ("de cariz político", official glossary) and are labelled so.
+- **Themes = the competent committee** named by Parliament. None named → "no competent committee named" (shown last;
+  not "voted in plenary").
+- **Who votes with whom:** % of contested first-reading votes where both groups took the same position; absent,
+  split or not in the line don't count; Government-authored initiatives apart (author field, never our label).
+- **Approval rate:** projetos de lei only, first reading and final overall vote side by side. Resolutions are counted
+  but get no rate (voted in several different phases).
+- **Party and vote pages come from the same download** (`tools/votes.mjs` + `lib/activity.mjs`), so they never
+  describe different files.
+- **Deputies listed** = current status starting "Efetivo", same run as `parties.json`. Fields word for word; coded
+  fields without an official legend are not shown; missing → "A fonte não indica". No podium for people.
+- **Hearings (7.4) are shown unjoined**: organisations as Parliament writes them, no link to an organisation page
+  until an official key exists.
 
-Questions:
-- "What does each party promise on housing / health / migration?"
-- "I'm worried about X: who says what?"
+---
 
-| # | Sub-feature | Status | Data |
+## Eleitores (free)
+
+### Vota tu (`/vota-tu`: three games, Funil, Cartas, Às cegas)
+
+| # | Feature | Status |
+|---|---|---|
+| 1.1 / 1.2 | Themes and period; 10 / 20 / all; agree / neutral / disagree / skip; proposer and result hidden until you answer | ✅ |
+| 1.3 / 1.25 | "Conta a dobrar"; "Linhas vermelhas" (who never voted the opposite way) | ✅ |
+| 1.4 / 1.5 | % agreement for all 10 groups, no winner on a tie; per-question detail | ✅ |
+| 1.7 | Question selection by script (`tools/votes.mjs`), at equal intervals over the period | ✅ |
+| 1.9 / 1.23 / 1.24 | Toggles: include recommendations; only Government bills; only what became law | ✅ |
+| 1.13 / 1.14 / 1.21 | "O que é isto?" (official glossary, full text, technical note); the reveal; deputies voting apart | ✅ |
+| 1.15 | Result: "Quão sólido é", "Mais 10 perguntas", agree / differ per party, per theme | ✅ |
+| 1.16 | "Começa por ti": blind picks of real proposals, three lenses never added up | ✅ |
+| 1.18 / 1.20 / 1.26 / 1.27 | Challenge a friend; Duelo; Torneio; Este ou aquele | ✅ |
+| 1.22 | Result as an image to share, with "Não é uma recomendação de voto" | ✅ |
+| 1.28 | Start page: the ways in, in three groups | ✅ |
+
+Game decisions:
+
+- **Question text:** official title, word for word. A plain-language summary (E3) comes labelled, official title
+  underneath.
+- **Scoring (`web/src/app/core/scoring.ts`):** same = 2, neutral vs one side = 1, opposite = 0; agree = for,
+  disagree = against, neutral = abstain; skipped questions don't count; a group absent, split or not in the line gets
+  no points and no maximum; % = points ÷ (2 × questions that count). Count double: points and maximum twice. One
+  "closest" party only if no other has the same %.
+- **Laws only by default** (1.9 toggles recommendations in).
+- **"Começa por ti" never removes a party:** activity is shown, never used to drop anyone; the three lenses are never
+  added up (weighting them would be our choice).
+- **No AI in the games**, no claims of ours in the result.
+
+### Also in Eleitores
+
+| # | Feature | Status | Data |
 |---|---|---|---|
-| 2.1 | Pick themes, see promises side by side, literal quote | ❌ | party programmes |
-| 2.2 | "Write your concern" box → routes to a theme | ❌ | - (in the browser) |
-| 2.3 | Link to the source + frozen copy of the programme | ❌ | party websites + Arquivo.pt |
+| E0 | "Como funciona o Parlamento", the animated explainer (3 parts) | ✅ | – |
+| X2 | Official glossary on hover / tap (`vp-term`), word for word | ✅ | AR glossary |
+| E1 | "Quem me representa": the deputies of your district (now on the home page) | ✅ | Informação Base |
+| 1.17 | "A semana no Parlamento": the week's contested law votes, "new since last time" in this browser | ✅ | Iniciativas |
+| E2.0 | **Percurso (26 Oct 2026)**: where every initiative is on its route, free. Every list that shows an initiative or its vote (vote and initiative rows: /votacoes, /iniciativas, home, party pages, search) has one line: a block per stage, the stage in words, "etapa 4 de 7 · último passo há N dias", or the day it ended. The initiative's page and its vote's page show the whole route, stage by stage, every official phase and every vote with each group's position. One fixed rule (`tools/lib/stages.mjs`, STAGE_RULE in the receipts): the ~70 official phase names by exact name to 7 stages, one route per type (laws 7 stages, resolutions 4, treaties 5, deliberations 3, apreciações 4); ended = withdrawn, not admitted, published (DR/DAR) or rejected in the latest deciding vote. A new phase name: an `unreadable` flag, shown without a stage. Daily, from the Iniciativas file alone | ✅ | Iniciativas |
+| E2 | Follow a law (from filing to the Diário da República): free, kept **in the browser**; the stage changes it shows come from E2.0. Then **paid**: an SMS or email when a followed initiative changes stage | 🆕 | Iniciativas |
+| E3 | Plain-language summary of each initiative, labelled, official title underneath | 🆕 | AI over the official text |
+| E4 | "A semana no Parlamento" as a free weekly email, the same for everyone | 🆕 | Iniciativas |
+| E5 | School pack for Cidadania e Desenvolvimento: lesson plans around the explainer and games | 🆕 | – |
 
-## F3 · Values questionnaire
+---
 
-*The Wahl-O-Mat proper.*
+## Dinheiro → Finanças (free pages, paid detail)
 
-Questions:
-- "Which party shares my values?"
-- "Where do I disagree with the party I like?"
+**23 Oct 2026, the section was renamed Finanças and cut to four screens, one question each; Entidades came back as the fifth on 26 Oct 2026** (`core/sections.ts` is the list) (user: "not even I understand
+it; if it answers no question, cut it"). The rows below keep their history; where they name an old screen, this is where
+it went:
 
-| # | Sub-feature | Status | Data |
+| Screen | Question | Made of | Cut or folded |
 |---|---|---|---|
-| 3.1 | Neutral statements built from what the parties stand for | ❌ | programmes + manifestoberta |
-| 3.2 | Each party's position with the quote that supports it | ❌ | programmes |
-| 3.3 | % agreement + per-statement detail | ❌ | same engine as 1.4 / 1.5 |
-| 3.4 | (optional) Parties answer themselves | ❌ | one email per party |
+| `/financas` (was `/dinheiro`, redirects) | — | the year's answer, one search box, one card per screen (question, number, small chart) | the ministry → category Sankey (repeated Contratos) |
+| Orçamento `/orcamento` | Quanto dinheiro tem o Estado, e para onde vai? | areas first, then Quem aprovou | the area Sankey (repeated the bars); amendments (D1.1) folded under "Propostas de alteração"; the "Contratos públicos" block (repeated Contratos) removed, so `data/contratos/*.json` is no longer read by the site |
+| Contratos `/contratos` (`?lista=` ministerios · categorias · empresas · municipios) | Quem gasta, em quê, e a quem paga? | one page, four tabs, one shared head (`fin-head.component.ts`, 26 Oct 2026); a category or município opens in place (its old page redirects there); the entity page lights this card | the four-number strips; Ministérios' "Ver" views; Categorias' group tabs (all lenses now one row of buttons) |
+| Concorrência `/concorrencia` (was `/barometro`, redirects; figure pages and embeds keep `/barometro/…`) | O Estado compra com concorrência? | one chart (B2), then all 14 figures grouped by subject (Sem concurso, Concorrentes, Depois de assinar, Quando acabam, Valores e prazos, Calendário), each subject with one line on what it looks at; one chip per subject with its count (`?tema=`) and a search | the three-question grouping, the Tema and Ver por selects |
+| Entidades `/entidades` (was `/empresas`) | Quem recebe o dinheiro? | every company and body with a page; «Recebem fundos» (D4) beside Compram and Vendem | — |
+| Oportunidades `/mercado` | Que contratos públicos posso disputar no meu setor? | O meu mercado, renamed; since 26 Oct 2026 one panel whatever the filters, the Agenda folded in as its list (a district: every contract, CSV, .ics), and the open tenders (D8) under it | the Agenda as a separate tab |
 
-## F4 · Words vs deeds
+Seguidos (`/seguir`) is no longer a card: a "♡ Seguidos" link beside the strip.
 
-Questions:
-- "Do they vote the way they talk?"
-- "They promised X: did they vote for it?"
-- "They answered 'agree': what do the votes say?"
-
-| # | Sub-feature | Status | Data |
+| # | Feature | Status | Data ([`fontes.md`](fontes.md)) |
 |---|---|---|---|
-| 4.1 | Plenary speeches vs the party's vote on that initiative | ❌ | Iniciativas + Diário |
-| 4.2 | Programme promises vs related votes | ❌ | F2 + F1 |
-| 4.3 | Questionnaire answer vs actual votes | ❌ | F3 + F1 |
+| D1 | `/orcamento`: State Budget, where the money goes, who approved | ✅ | Entidade Orçamental, AR amendments |
+| D1.1 (was 5.4) | Budget amendments by party on `/orcamento`: proposed, approved, in part, rejected, not voted; the approved ones listed with their official PDF. **Counts only, no euros** (user, 22 Oct 2026: the file has no amount field). Seat order, never a ranking | ✅ | AR "Orçamento do Estado" (`tools/amendments.mjs`) |
+| D2 | Public contracts: who buys, what, from whom, how much without a tender (totals) | ✅ | Portal BASE |
+| D2.3 | **Quem decide (`/ministerios`, built 23 Oct 2026)**: every public buyer joined to its ministry by NIF (SIOE «Ministério/Secretaria Regional»); per ministry, by amount only: money, % without a tender, % of tenders with one bidder, € added after signing (B10's rule), each beside the whole government (Governo · Açores · Madeira tabs); a row opens into its bodies, categories (open in place) and suppliers, and links to who approved the Budget. The same € after signing is a lens and an answer on `/categorias` | ✅ | BASE + SIOE (`tools/lib/tutelas.mjs` → `derived/tutelas.json`) |
+| D2.4 | **Barómetro B11–B15 (built 23 Oct 2026)**, five more figures on `/barometro`: B11 when contracts reach the Portal BASE (after the year closes, after the planned end, days to publish); B12 when contracts are first modified and whether the term changed; B13 the discount below the base price by number of bidders listed (single-contract tenders only); B14 the total price of contracts already signed by the year their planned end falls in; B15 the municípios' contracts in the 90 days before the 2025 local election against the same days of 2024 and 2023 (the election date is read from the CNE). Market-wide counts with a receipt each; no named body ranked, no cause stated. Spec: [`build-spec-dinheiro-addendum-b11-b14.md`](build-spec-dinheiro-addendum-b11-b14.md) | ✅ | BASE + modifications + SIOE + CNE (`tools/lib/barometro.mjs`, `tools/lib/elections.mjs` → `derived/barometro.json`)
+| D2.2 | **O meu mercado (`/mercado`, first card of Dinheiro, built 22 Oct 2026)**: the supplier's question "onde está o meu próximo contrato público?". Pick what you sell (CPV division or 4-digit group, searched by its official name) and a district; the page answers from the Agenda's files: contracts ending in the next 12 months not yet renewed (count, value), as ONE list the reader filters and sorts (24 Oct 2026, after the Mika/Jessica/Jimmy playtest): chips with live counts for how it was awarded, value band (fixed: 25 mil, 150 mil, 1 M€) and end window (3/6/12 months), sort by value or end date, a buyer filter, "Guardar" for a local shortlist (localStorage `relator.alvos.v1`, never sent), every state in the address (`?proc=&valor=&fim=&ordem=&comprador=&guardados=`); the views are on the first screen (Dinheiro's card strip is one row of names; the form becomes two chips once a category and district are chosen; a company search by name or NIF opens the entity page); the landing has one "Ver por" list (categoria, distrito, compradores, fornecedores, maiores contratos), the answer opens on Termina primeiro; a shared filter bar (award way and end window, then Mais filtros: value band, buyer type, one or several suppliers) over three grouped views (Contratos, Compradores, Fornecedores atuais): "Contratos", "Quem compra" (each buyer's type and award history since 2024: % direct award and tender, counts under N_CELL; sort by value, direct award, contracts or end; "Ver os contratos") and "Quem os tem hoje" (value split equally between joint holders, said on screen; each holder's public-contract volume since 2024). Buyer type = SIOE subsector code (+ Saúde by ministry; the rest "fora do SIOE"), history and volume are counted from the same BASE rows, all in `agenda/perfis.json` (rules version 5); company size is NOT shown: no open official file has it; the national landing also ranks the top buyers and holders (`outlook.buyers/holders`) and links to Procurar; an entity page opened directly goes back to `/mercado`; and the national market of the category opened in place. Before a choice (23 Oct 2026) it shows the national outlook from `agenda/index.json` (`outlook`, rules version 4): total not renewed, share by tender and direct award, what opens by category or by district (rows open in place to the top districts/categories, each leading into the answer), and the 8 biggest ending; with only a category, where it opens most; with only a district, what opens most there. Free preview of plano-dinheiro M1 + M2; alerts and the Monday report (M5) are the paid step | ✅ | BASE (Agenda shards) |
+| D2.3 | **Empresas e organismos (`/empresas`, second card of Dinheiro, 24 Oct 2026)**: every company and public body that has a page (3 contracts or more in 2025–26) in one list: search by name or NIF, what they do (compram, vendem), ministry and kind of unit as SIOE writes them (Direção-geral, Instituto Público, Tribunal, Estabelecimento de ensino…, plus «Fora do SIOE»), sorted by value, contracts or share of direct awards (from 30 contracts); each row shows what it buys and sells and opens its page. Data: `entidades-lista.json` (rules version 6). The entity page also gets **A terminar** (the contracts it holds or buys that end in the Agenda window, not renewed, with the next six), **Em que mercados** (its top five CPV divisions, each leading to O meu mercado), the buyer type with its SIOE source, and a note on names without a page (under 3 contracts) | ✅ | BASE, SIOE |
+| D2.8 | **Dinheiro as a platform (24 Oct 2026, after the Mika/Jimmy/Jessica rounds on `docs/design-dinheiro-1…7.html`)**: every Dinheiro screen opens with a computed answer and the money drawn, lists one button away. `/dinheiro`: the Government's money as a flow from the six biggest ministries to the categories (a node opens its screen). `/mercado` (`features/painel/`): one panel of linked charts, a calendar of when contracts end, a map of districts, a card of categories and ribbons from buyers to holders, all cross-filtering each other (district, category, way of awarding, month; shareable address) from `agenda/painel.json` (rules version 9); a name opens its holders or buyers in place with **Seguir**. `/ministerios`: flow ministry → category plus two finding cards (direct awards, price rises after signing). `/categorias`: four finding cards; a row opens who buys and who sells as two fans. `/empresas`, `/municipios`: finding cards, list on demand. `/orcamento`: the ten areas flowing to spent and still to spend. `/entidade`: a fan of its counterparts, opened on the side with more money. `/seguir`: when the followed ones' contracts end and with whom they trade. Charts: `web/src/app/shared/viz/` (arquitetura.md rule 27). No named company or body is coloured or scored by a rate | ✅ | BASE, SIOE, COFOG |
+| D2.1 | **Categories (markets) on `/categorias` (first card and screen of Dinheiro) and `/categoria/:cpv`** (free part of plano-dinheiro M1, built 22 Oct 2026): the 45 CPV divisions in one list, read by one lens at a time (value, growth, no tender, one bidder, few companies, the wall at 20 000 €) against all categories; a row opens into answers (how much and how it moved, who takes the money, tender and competition, repeat buyer–supplier pairs, the wall, when it is bought), who sells and who buys **by amount only**, the biggest contracts. The Barómetro's nine figures regrouped as three questions; every CPV division in a figure links to its page | ✅ | BASE (`tools/lib/categorias.mjs` → `derived/categorias.json`) |
+| D3 | **Organisation page, one per NIF:** contracts + PRR + PT2030 + subsidies + EU direct funding; later meetings and register entry | 🆕 (the moat) | BASE, PRR, PT2030, IGF, FTS |
+| D3.4 | Organisation page, buyer side: «Porque sem concurso», direct awards by the exact legal ground written in BASE (top 10, rest in one line); the direct-award share back on supplier pages | ✅ (v1.1; wording review before public launch) | BASE `fundamentacao` |
+| D3.9 | Organisation page: each listed contract's published modifications (count, initial and latest price, date, ground), fixed template, footnote "N de M" | ✅ (v1.2; wording review before public launch) | BASE modifications |
+| D4 | **EU funds by NIF (26 Oct 2026)**: PRR (final or direct beneficiary only: the file repeats each euro on the intermediary) and PT2030 (EU fund part), contracted/approved and paid, the 5 biggest projects or operations, on the entity page (tab «Fundos europeus»), on Entidades («Recebem fundos») and on the Finanças landing card. **A company or body with funds but no contract page gets a page of its own, funds only** (`fundsOnly`: same /entidade/:nif, in the index, the sitemap, the search and Entidades). People and sole traders one line, never named. Monthly, with derived/; a failed funds stage builds the pages without funds and turns the job red. PT2020 not read | ✅ | Recuperar Portugal (entities + projects), AD&C (`lib/fundos.mjs`, rules F1–F4) |
+| D5 | Public subsidies and benefits to private entities (Lei 64/2013) | 🆕 | IGF |
+| D6 | **Budget execution month by month (26 Oct 2026)**: on Orçamento, the spending accumulated each month over the approved total, by the same ten areas, the chosen month against the same month a year before; each opened area shows its own months. **By area, not by programme**: the per-programme table is only in the eo.gov.pt annex, behind a link that changes, so it is not read (rule: automation only) | ✅ (by area) | Entidade Orçamental, execução funcional (dados.gov.pt, one .xls per month) |
+| D7 | Município page: money received and spent, contracts, tenders | 🆕 | BASE, INE, DGAL |
+| D8 | **Open tenders (26 Oct 2026)** on Oportunidades: every procedure notice whose deadline (or its latest change) has not passed, filtered by the panel's category, sorted by deadline or base price; each opens in place with the DR notice, the procedure documents and the buyer. Daily (`tools/concursos.mjs`, rules T1–T7). TED not read: a Portuguese tender above the EU threshold is also in the DR, so already here. The notices never say how a tender ended: the site says so | ✅ | BASE announcements (IMPIC) |
+| D9 | Direct-award watch by entity and sector | 🆕 | BASE |
 
-## F5 · Party profile
+Decisions:
 
-Questions:
-- "Which parties exist, anyway?"
-- "What does this party actually do in Parliament?"
-- "Who are its real allies?"
-- "Do its deputies show up?"
-- "What did they try to change in the Budget?"
-- "What do they ask the Government about?"
-- "Who are these people?"
+- **D2 publishes totals; D3 shows organisations by name** as the file gives them. Individuals are never named: their
+  rows are dropped, leaving "N individuals, €X".
+- **D2.1 orders markets, never names by a pattern metric.** Categories are CPV divisions, not named bodies, so they may be
+  ordered by a rate; companies and bodies inside a category are listed by amount only, people and removed NIFs never named.
+- **D3 joins on NIF only.** Meetings join D3 only through an official key (the RTRI number, from 2027).
 
-| # | Sub-feature | Status | Data |
+---
+
+## Influência (free)
+
+Who influences: built 22 Oct 2026 from what is already published, before the lobbying law's own lists exist
+(Lei 5-A/2026 and Lei 37-A/2026, [`produto.md` §6](produto.md)). **Rebuilt 26 Oct 2026 on the Finanças skeleton** (arquitetura
+rule 28): five cards, each led by its question: **Leis** (in force: published, by STAGE_RULE, with who was heard before the vote) · **Em discussão** (on their way, consultations included; the stopped ones one click away) · **Audições** (cross-linked with Em discussão as Votações with Iniciativas: a hearing row names its law and stage, a law's footprint links to its hearings, `?ini=`) · **Registo UE** (same chart section as Entidades: one bar per organisation by declared costs or people) · **Lei do lobby** (its card says «o que vem aí»), and a landing page
+built as `/financas` (an answer, a search, one card per screen with a chart from its data) (`core/sections.ts`). Pipeline: `tools/influence.mjs` → `influencia.json`, `tools/eu-register.mjs` → `registo-ue.json`,
+rules in `tools/lib/influence.mjs` (tested).
+
+| # | Feature | Status | Data ([`fontes.md`](fontes.md)) |
 |---|---|---|---|
-| 5.1 | What they propose: count, themes, approval rate | ✅ on the party page | Iniciativas |
-| 5.2 | Closest parties, split by Government vs other initiatives | ✅ on the party page | Iniciativas |
-| 5.7 | Latest initiatives; every count clickable to the list of initiatives behind it (type, theme, approved laws), each linked to its official page | ✅ on the party page | Iniciativas |
-| 5.8 | How it votes: % for / against / abstention in contested votes, and on Government proposals; each colour clickable to the list of those votes. Every initiative in a list shows its first-reading vote (same data as /votacoes) | ✅ on the party page | Iniciativas |
-| 5.9 | Election results (votes, %, seats) | ⏸ dropped for now: the legal result (CNE Mapa Oficial) is PDF only; the SGMAI data files are the provisional count and differ by a few hundred votes; AD (PSD + CDS-PP) has no separate figures | CNE / SGMAI |
-| 5.3 | Attendance: % present, absences and reasons | ❌ | Composição de Órgãos |
-| 5.4 | Budget: amendment proposals and how they voted | ❌ | Orçamento 2026 |
-| 5.5 | Questions to the Government and answer rate | ➡ moved to F6.4 (signed by deputies; the party figure is the sum) | Requerimentos |
-| 5.6 | Who they are | ➡ moved to F6 | Registo Biográfico |
-| 5.10 | Deputies by district, each name opens the deputy page (F6) | ✅ on the party page | Informação Base |
-| 5.11 | The party's week next to the others: one column per party (own initiatives, how it voted, votes with another party, new initiatives), every part clickable to its list | ✅ on the party page | Iniciativas |
+| I3 | `/leis` (in force) and `/em-discussao` (one component, route `mode`; each law's stage in `influencia.json` from `stageOf`): every law someone was heard on, its **partial legislative footprint** opened in place (`law-footprint.component`, also on `/iniciativa/:id`): opinions asked and received (with the PDF), hearings and audiences citing the law, the consultation, as one dated line. Chart: the laws by how many were heard (a bar opens its row). Search covers every name heard. `/pareceres` and `/consultas` redirect to Em discussão; a search matching the other card says «+N em …» | ✅ | Iniciativas + Atividades |
+| I1–I2 | `/audicoes` and `/audiencias`: one screen, two tabs. Who spoke, by **GROUP_RULE** (fixed rule on titles/words, `hearingGroup`): Governo · Peticionários · Parlamentos e embaixadas · Organizações e pessoas. Tiles and a monthly stacked chart filter the list (`?quem= ?mes=`); everything stays listed (user, 26 Oct). Private citizens shown as Parliament publishes them (user decision, 26 Oct) | ✅ | AR Atividades (`Audicoes`, `Audiencias`) |
+| I4 | Public consultations: Leis under «Consulta aberta», whose chart becomes a calendar (`consult-calendar.component`: each window, today marked, days left), closing first; the footprint's consultation step links to the official page to take part. `/consultas` redirects there (26 Oct: its rows were the same laws) | ✅ | Iniciativas (`DatainicioApreciacaoPublica`, `DatafimApreciacaoPublica`) |
+| I5 | `/registo-ue`: the organisations with a Portuguese head office in the EU Transparency Register; one bar per organisation by declared costs or people (by amount only, R16), tiles open the top 10 / 50 (`?medir= ?top=`) | ✅ | EU Transparency Register XML |
+| I6 | `/lei-do-lobby`: the calendar of Lei 5-A/2026 + Lei 37-A/2026 (`lobby-law.ts`), the three lists the law creates (fields, who publishes, state), what Relator shows meanwhile, what the law does not say | ✅ | Diário da República |
+| I7 | **Outcome** of each law, in its footprint (`tools/lib/law-outcome.mjs`, tested): written contributions («Contributo…», spontaneous flagged), amendments with the party in their title, substitute text, quadro comparativo, final text, the plenary votes (vp-vote-bar; on `/iniciativa` the Percurso draws them, not repeated) and the diploma «Lei n.º 58/2026» with its DR link. Leis rows lead with the diploma number; «Mudaram na comissão» filter | ✅ | Iniciativas (documents, votes) + Diplomas Aprovados |
+| I8 | **Watch for the law's lists**: Parliament's open-data catalogue checked on every run; a new dataset is listed on `/lei-do-lobby` and warned in the run. The RTRI and the meetings join the day they appear, with a rule of their own | ✅ watch · ⏳ data | Dados Abertos catalogue |
+| D10 | Lobbying meetings, one search, locked copies: Parliament's monthly lists, the Government's quarterly lists, later each entity | ⏳ | Lei 5-A/2026 |
+| D11 | "Quem já publica?": which **centrally listed** bodies (Government cabinets, Parliament's committees and groups) published on time | ⏳ | Portal do Governo, AR |
+| D12 | Legislative footprint on each law's page | ⏳ | Each body's footprint publication |
+| D13 | RTRI mirror: who represents whom, declared clients, revenue, public funding | ⏳ 1 Jan 2027 | RTRI |
+| D14 | Timelines for newsrooms: dated facts of one organisation side by side, fixed templates, never a causal claim | 🆕 after D3 + D10 | join |
 
-Decisions (5.1, 5.2):
-- **Built from the same download as `votes.json`** (`tools/votes.mjs` + `tools/lib/activity.mjs` → `activity.json`), so the party page and the vote pages never describe different files.
-- **Proposals:** initiatives where the group is an author (`IniAutorGruposParlamentares`), by official type. Co-authored initiatives count for each author.
-- **Approval rate (option C):** projetos de lei only, both phases side by side: first reading (voted / approved / rejected / not voted, % approved of voted) and final overall vote (voted / approved / rejected). Projetos de resolução are counted but get **no** approval rate: they are voted in several different phases ("Votação Deliberação", "Votação final"…) and a two-phase rate would misrepresent them.
-- **Themes:** competent committee; none → "no competent committee named" (shown last). This is **not** "voted directly in plenary": many of these were never voted.
-- **Who votes with whom:** % of contested first-reading votes (laws and resolutions) where both groups took the same position; absent / split / not in the line don't count. Split by initiatives authored by the Government vs the rest (author field, never our own label of who governs).
+Decisions:
 
-## F6 · Deputies
+- **Lists, not statistics** (`produto.md` §2 rule 5): counts of what each list holds, no ranking of who was heard
+  most, no charts.
+- **Organisations as the file writes them, never joined by name.** The only joins are official ids: a hearing to an
+  initiative by the hearing's id cited in the Iniciativas file, a committee by its code (`CmsAb` → `CmsNo`). The EU
+  register's id is not a NIF: I5 does not link to Dinheiro. From 2027 the RTRI number is the key (D3, D13).
+- **A request for an opinion with no opinion received** is shown as "nenhum registado", never as "did not answer".
+- **Hearings list people by name when Parliament does** (Government members, officials heard by inquiry committees,
+  and some private citizens who asked for an audience), as on the deputy pages (6.6). **Open decision for the user:**
+  no fixed rule can tell a private person from an organisation in this free-text field.
+- **EU register: personal data dropped by rule** — the "Self-employed individuals" category, addresses, phones and the
+  names in `infoMembers` are never stored. Categories and interests stay in the register's own words (English).
+- **D10 links a meeting to a law only through an official reference**; anything else is labelled "mesmo tema", never
+  "influenced".
+- Left out: AR "Reuniões e Visitas" (international meetings of Parliament, not influence); Entidade para a
+  Transparência declarations (fontes.md §3: personal NIF, Cloudflare).
 
-*People, not parties. The party page lists its deputies; each name opens the deputy page.*
+---
 
-Data: `tools/deputies-activity.mjs` (run after `parties.mjs` and `votes.mjs`) writes `data/deputados/<id>.json` per deputy plus `deputados/shared.json` (each initiative and question once: a group's deputies co-sign the same ones, so per-deputy copies were 55 MB). The `ReqTipo` code (EI/AL/AC) has no legend and is not shown.
+## Profissionais (paid)
 
-Questions:
-- "Who are these people?"
-- "What did they do before, and what else do they do now?"
-- "Which committees are they on?"
-- "What do they ask the Government about?"
+**Live today: `/empresas`** (footer), the free page for companies: what they can use now and what is planned. The
+packs and features below are not on it; they wait until the free product has been tested.
 
-| # | Sub-feature | Status | Data |
-|---|---|---|---|
-| 6.1 | List `/deputados`: every current deputy, grouped by party (same order as the home page), with district and status | ✅ | Informação Base |
-| 6.2 | Deputy page `/deputado/:id`: every field of the official biography, with the official page's own headings | ✅ | Registo Biográfico |
-| 6.3 | Charts, grouped by party only: sex, and any other field the source gives in a form that can be counted without our own grouping | ❌ | Registo Biográfico |
-| 6.4 | Questions to the Government, each with recipients and answer dates; "com resposta" = at least one recipient answered; questions not yet in the Requerimentos file are labelled so | ✅ deputy page | Perguntas e Requerimentos + Atividade dos Deputados |
-| 6.5 | Votes where the deputy is named voting differently from their group, with the official vote line; matched by exact parliamentary name + group, never fuzzy | ✅ deputy page | Iniciativas (`votes.json`) + Atividade dos Deputados |
-| 6.6 | "O que faz no Parlamento": counts + clickable lists of initiatives signed (with their vote), plenary speeches (linked to the Diário page), rapporteur roles, hearings, votos, official trips | ✅ deputy page | Atividade dos Deputados |
-| 6.7 | Declarações de voto as the deputy's own speeches (Intev with type "Declaração de voto") could feed F1.6 without parsing the Diário | 💡 to discuss | Atividade dos Deputados |
-| 6.8 | "Os mais ativos": one bar per efetivo deputy for each activity count (initiatives, questions, speeches…), the top 10 and those with 0 clickable to the list | ✅ on `/deputados` | Atividade dos Deputados |
-| 6.9 | Attendance (was 5.3, listed as a second 6.6 before) | ❌ blocked on the absence-code legend | Composição de Órgãos |
+**One engine, many packs.** A pack is a set of tag rules plus its own landing page and weekly email, not a separate
+product:
 
-Decisions (6.1, 6.2):
-- **Who is listed:** the same rule as the party page seats: current status starting with "Efetivo". Built in the same run as `parties.json` (`tools/parties.mjs` + `tools/lib/deputies.mjs` → `deputies.json`), from the same Informação Base download, so the two pages never disagree.
-- **No grouping of our own.** Grouped by party only. Profession, education, roles are shown word for word, never put into categories.
-- **Headings are the official page's own:** "Nome completo", "Data de nascimento", "Profissão", "Habilitações literárias", "Cargos que desempenha" (`FunAntiga = N`), "Cargos exercidos" (`FunAntiga = S`), "Títulos académicos e científicos", "Condecorações e Louvores", "Obras Publicadas", "Comissões Parlamentares a que pertence". The N / S split was checked against the official biography page.
-- **Coded fields without a legend are not shown:** `HabTipoId` (education level) and `HabEstado` in the file are codes with no legend. The official page writes "Doutoramento em Finanças" where the file only says "Finanças"; we show "Finanças" and link the official page. Level charts wait for an official legend.
-- **Sex:** shown as the file writes it (`CadSexo`: M / F). The official biography page does not show it.
-- **Missing field** → "A fonte não indica", never a guess.
-- **Not in the source:** nationality, place of birth, photo (the official photo exists at a stable URL; adding it means keeping a copy and hash per person, left for later).
-- **No rankings of people.** Official order or alphabetical; numbers without a podium.
+```
+sources (Parliament, DR I + II, BASE, TED, PRR, PT2030, IGF, consultations, later RTRI)
+  → events: one fact = one dated record with its receipt
+  → tags from official keys only: CPV, INE município code, NIF, type of act, committee, keywords per pack
+  → match each subscriber's profile (pack + municípios + CPV + topics)
+  → send instant / daily / weekly, with one labelled AI line "o que muda para si"
+```
 
-## F7 · Initiatives
+### The packs (one at a time; the next only after the previous has paying clients)
 
-*Everything Parliament receives, not only what reaches a vote.*
+| Order | Pack | Who pays | What triggers an alert | Data ready? | Price to test |
+|---|---|---|---|---|---|
+| 1 | **Fornecedores do Estado** | Companies selling to the State | New tender in your CPV and district; who won what in your sector; a competitor's contracts and EU funds | ✅ BASE announcements + TED + BASE contracts, all automatable now | €49–99 / month |
+| 2 | **Construção** | Builders, developers, architects | Pack 1 for CPV 45 + PDM changes and public discussions in your municípios + licensing and construction-VAT laws | 🟡 PDM needs DR Série II (collect from now) | €49–99 / month |
+| 3 | **Senhorios e AL** | Landlords, AL owners, managers | Your câmara opens a discussion on an AL rule or containment zone; rent and tax laws at every step | 🟡 DR Série II + Parliament | €9–19 / month |
+| 4 | **Jurídico** | Law firms, accountants | Laws changed by area; consultation deadlines; certified copies | 🟡 DR + Parliament | €49–149 / month |
+| 5 | **Jornalistas** | Newsrooms, researchers | New money or meetings for organisations you follow; timelines; data licence | 🟡 after D3 / D10 | licence |
 
-Questions:
-- "What has been proposed lately, and by whom?"
-- "What happens to the laws that are proposed?"
+Later packs, each only a set of tags: suppliers to municípios, energy, health and pharmacy, agriculture.
 
-| # | Sub-feature | Status | Data |
-|---|---|---|---|
-| 7.1 | List of every initiative in the official file, any author, filterable | ✅ page `/iniciativas` | Iniciativas |
-| 7.2 | "O que acontece às leis propostas": laws entered per week or month, and their first-reading result so far (aprovadas / rejeitadas / sem votação); every part opens the list | ✅ top of `/iniciativas` | Iniciativas |
-| 7.3 | One initiative on its own page, to link and share | ✅ page `/iniciativa/:id` | Iniciativas |
+### Paid features shared by all packs
 
-## Later / maybe
+| # | Feature | Notes |
+|---|---|---|
+| P1 | Follow a topic, initiative, organisation, município, CPV | The engine above. Profile on the server (a profession is not a political opinion) |
+| P2 | Alerts: instant / daily / weekly by email; RSS; calendar file; Slack / Teams on the top plan | – |
+| P3 | Weekly pack dossier; monthly report (PDF / Word) that clients forward to their board | Generated |
+| P4 | Briefing before a meeting: an organisation's or a party's record on one topic | Generated |
+| P5 | Self-serve sector report: pick sector + period, generated on the spot (€99–299 one-off) | Generated |
+| P6 | Consultation deadline alerts (7 and 2 days left) | Parliament + Government consultations |
+| P7 | Team workspace: shared watchlists, notes and tags ("we support / oppose"), who follows what, export with receipts | Once 3 paying clients ask |
+| P8 | Labelled AI: questions over the data with receipts; draft consultation response (*parecer*); compare versions | – |
+| P9 | Certified copy: proof of what was published, when, unchanged (SHA-256, locked archive) | Also an add-on to every pack |
+| P10 | Data licence (money and influence, not votes), embeddable widgets, API when someone asks | Newsrooms, researchers |
 
-- **Follow a law:** from filing to becoming law. "Did this become law?" (Iniciativas + Diplomas)
-- **Aggregate statistics:** needs a backend
-- **Upcoming votes:** "What are they voting next week?" (Agenda)
+---
 
 ## Cross-cutting
 
-Status: glossary ✅ · search ✅ · archive history ✅ · automatic refresh ✅ · methodology 🟡 (in `/sobre`) · tests ❌
+| # | Feature | Status |
+|---|---|---|
+| X3 | Receipt on every value (`Fact<T>` + `SourceRef`), one side panel, computed values show their arithmetic | ✅ |
+| X4 | Permanent archive: every official file by fingerprint, "Histórico" page (`tools/archive.mjs`) | ✅ |
+| X5 | Daily automatic refresh at 05:00 (`deploy-prod.yml`) | ✅ |
+| X6 | SEO: canonical URLs, sitemap, a page per record ([`arquitetura.md`](arquitetura.md) design rule 20, [`seo.md`](seo.md)) | ✅ |
+| X7 | Methodology: "Como funciona" in `/sobre`, formulas in each receipt | 🟡 |
+| X8 | Tests, starting with `scoring.ts` | 🆕 |
+| X9 | Cookie-free analytics and a feedback link | 🆕 |
 
-- **Hover explanations (glossary)** ✅ (`vp-term`): terms like *generalidade*, *plenário*, *projeto de resolução*
-  are underlined; on hover (or tap, on mobile) the **official** definition appears, word for
-  word, from the [Assembleia da República Glossary](https://www.parlamento.pt/Paginas/Glossario.aspx)
-  (126 terms), with a link. Read automatically by `tools/glossary.mjs`, with a receipt. Terms not in the official
-  glossary get no explanation until there is an official source (e.g. the Regimento). Later: a simple AI sentence,
-  labelled, with the official text underneath.
-- **How Parliament works:** link to the official guide
-  ([PDF](https://www.parlamento.pt/ArquivoDocumentacao/Documents/Como-funciona-o-Parlamento.pdf)).
-- **Search** ✅ page `/procurar`: one box for parties, deputies and votes (official title or number, e.g. "761/XVII"); matches the official text only, newest vote first.
-- **Archive history** ✅ page "Histórico": every file in the permanent archive, by the day it entered it, then by source (`tools/archive.mjs` → `archive.json`).
-- Methodology page: sources, formulas, selection rules, attendance codes. 🟡 "Como funciona" lives in `/sobre`; formulas sit in each receipt.
-- **Automatic data refresh** ✅: daily at 05:00 (`.github/workflows/deploy-prod.yml`), a scheduled pipeline, not a backend.
-- Tests, starting with scoring ❌ (no test files yet)
+---
 
-## Build order
+## Cut
 
-Done: F5 (except 5.3 / 5.4), F1 (except 1.6), F6 (except 6.3 / 6.9), F7.
-
-Next: 6.3 → scoring tests → discuss 6.7 and 5.4 → F4.1 → F2 → F3 → F4.2 / 4.3
-
-Verified data sources: [`ar-data-map.html`](ar-data-map.html).
+| What | Cut on | Why |
+|---|---|---|
+| F2 election programmes, F3 values questionnaire, F4 words vs deeds | 21 Oct 2026 | No new Parliament statistics; oparlamento.pt shows speeches; F3 had the highest bias risk |
+| 1.6 / 6.7 vote explanations | 21 Oct 2026 | Only in the Diário text: parsing, not reading a field |
+| 5.3 / 6.9 attendance, 6.3 deputy charts | 21 Oct 2026 | No new statistics; attendance codes have no official legend |
+| 5.9 election results | dropped | Legal result is PDF only; data files are the provisional count |
+| 1.12, 1.19 Adivinha, 1.29 Os teus finalistas, the old quiz | 15 Oct 2026 | Replaced by the three games; old URLs redirect to `/vota-tu` |
+| Paid vote database, vote CSV / API, older legislatures | 21 Oct 2026 | oparlamento.pt gives them away |
+| Aggregate "X% of visitors voted…" statistics | earlier | Political opinions are special-category data; could read as a poll (Lei 10/2000) |
+| Per-entity meeting pages without an official index | 21 Oct 2026 | Would need a person to find each page |

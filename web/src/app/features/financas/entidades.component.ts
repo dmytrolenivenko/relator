@@ -1,0 +1,410 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { DerivedService } from '../../core/derived.service';
+import { EntidadeRow } from '../../core/models/derived.models';
+import { pageTitle } from '../../core/page-title';
+import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { InfoComponent } from '../../core/info.component';
+import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
+import { norm } from '../../shared/viz/viz.util';
+import { fold } from '../../core/text';
+import { nf } from '../barometro/barometro.util';
+import { eurS } from './fin-format';
+import { FinHeadComponent } from './fin-head.component';
+import { FinCount, FinCountsComponent } from './fin-counts.component';
+import { FinNextComponent } from './fin-next.component';
+
+/** Positions in a row (EntidadesLista). */
+const NIF = 0, NAME = 1, BC = 2, BE = 3, SC = 4, SE = 5, TYPE = 8, MIN = 9, UNIT = 10, FP = 11, FC = 12;
+/** Rows per screenful. */
+const FIRST = 10, PAGE = 10;
+/** Rows shown under each group heading; the rest is one click (the group becomes a filter). */
+const GROUP_ROWS = 5;
+/** By amount or count only: a named company or body is never ranked by a rate (rule 27). */
+const ORDERS = [{ key: 'valor', label: 'Maior valor' }, { key: 'contratos', label: 'Mais contratos' }];
+const FUNDS_RULE = 'Fundos europeus pagos = PRR pago (beneficiário final ou direto) + PT2030 fundo pago, pelo NIF; ao lado, o contratado (PRR) mais o aprovado (PT2030). Só as entidades com página (3 contratos ou mais).';
+const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empresa ou organismo: compra = como adjudicante, vende = como adjudicatário (com vários adjudicatários, o preço reparte-se por igual). Ajuste direto: sem contar contratos ao abrigo de acordo-quadro; a percentagem só se mostra com pelo menos 30 contratos. Ministério e tipo de unidade: como o SIOE (DGAEP) os escreve, pelo NIPC igual ao NIF; sem correspondência: «Fora do SIOE».';
+
+/**
+ * Entidades (/entidades): every company and public body that has a page, in one list the reader filters and sorts: by what they do
+ * (buy, sell), by ministry and kind of unit (SIOE: Direção-geral, Instituto Público, Tribunal, Estabelecimento de ensino…), by value
+ * or contracts. A row opens the entity page. Every choice is in the address (?q= ?papel= ?ministerio= ?unidade= ?agrupar= ?ordem=
+ * ?subset=). Ordered by amount or count only (R16, then the NIF); nothing here scores or labels a name.
+ */
+@Component({
+  selector: 'vp-entidades',
+  standalone: true,
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent],
+  template: `
+    <div class="fin-page">
+      <vp-fin-head screen="entidades" [files]="[data()]">
+        <ng-container top>
+          @if (data(); as d) {
+            <vp-fin-counts [items]="plain()" />
+          }
+        </ng-container>
+      </vp-fin-head>
+
+      @if (data(); as d) {
+        <!-- As "Os mais ativos" on /deputados: tabs (what they do), a button per number, the count and the tiles that open a set in the list, one bar per name. -->
+        <section class="sec" aria-labelledby="h-top">
+          <div class="section-head">
+            <h2 id="h-top">{{ papelSel() === 'fundos' ? 'Quem mais recebe fundos europeus' : 'Quem mais compra e vende' }} <small>{{ papelSel() === 'fundos' ? 'PRR e Portugal 2030, desde o início' : d.years.join(' e ') }}</small></h2>
+            <vp-src [items]="receipts()" title="Entidades" />
+          </div>
+          <!-- Who (all, buyers, sellers) and by what, on one row. -->
+          <div class="choice-row">
+          <div class="choice" role="group" aria-label="O que fazem">
+            @for (o of papelOptions(); track o.key) {
+              <button type="button" [class.on]="papelSel() === o.key" [attr.aria-pressed]="papelSel() === o.key" (click)="set({ papel: o.key || null, subset: null })">{{ o.label }}</button>
+            }
+          </div>
+          <div class="choice" role="group" aria-label="Medir por">
+            @for (o of orderOptions(); track o.key) {
+              <button type="button" [class.on]="order() === o.key" [attr.aria-pressed]="order() === o.key" (click)="set({ ordem: o.key === 'valor' ? null : o.key })">{{ o.label }}</button>
+            }
+          </div>
+          </div>
+          <div class="wk-sum">
+            <p class="wk-when"><b>{{ nf(listed().length) }}</b> {{ papelSel() === 'compra' ? 'compram' : papelSel() === 'vende' ? 'vendem' : papelSel() === 'fundos' ? 'receberam fundos europeus' : 'compram ou vendem' }}@if (concentration(); as c) { · os 10 maiores têm <b>{{ c }}%</b> do valor }</p>
+            <div class="wk-tiles">
+              <button type="button" class="wk-tile" (click)="pickTop(10)"><b>10</b><span>com mais {{ orderUnit() }}</span></button>
+              <button type="button" class="wk-tile" (click)="pickTop(100)"><b>100</b><span>com mais {{ orderUnit() }}</span></button>
+            </div>
+          </div>
+          <vp-bars [items]="barItems()" [key]="order() + papelSel()" [selected]="q() && barItems().length === 1 ? barItems()[0].key : null" label="As maiores empresas e organismos" hi="maior" lo="menor" (pick)="findEntity($event)" />
+          <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma empresa ou organismo, das {{ nf(barItems().length) }} maiores por {{ orderLabel() }}. Clica numa barra para encontrar o nome na lista abaixo, ou num número acima para ver esses nomes.</vp-info></p>
+        </section>
+
+        <span id="lista" class="anchor"></span>
+        <!-- The same bar on every Finanças list: search, narrowing, Limpar; pinned while the list scrolls. -->
+        <div class="filter-bar">
+          <label class="search"><span class="sr-only">Procurar por nome ou NIF</span>
+            <input type="search" autocomplete="off" placeholder="Procurar por nome ou NIF" [value]="q() ?? ''" (input)="set({ q: $any($event.target).value.trim() || null })">
+          </label>
+          @if (d.withTypes) {
+            <label><span class="sr-only">Ministério</span>
+              <select (change)="set({ ministerio: $any($event.target).value || null })">
+                <option value="" [selected]="minSel() < 0">Todos os ministérios</option>
+                @for (m of d.ministries; track $index; let i = $index) {
+                  <option [value]="i" [selected]="minSel() === i" [disabled]="!facets().min[i] && minSel() !== i">{{ m }} ({{ nf(facets().min[i]) }})</option>
+                }
+              </select>
+            </label>
+            <label><span class="sr-only">Tipo de unidade</span>
+              <select (change)="set({ unidade: $any($event.target).value || null })">
+                <option value="" [selected]="unitSel() === -1">Todos os tipos de unidade</option>
+                <option value="fora" [selected]="unitSel() === -2">Fora do SIOE ({{ nf(facets().fora) }})</option>
+                @for (u of d.units; track $index; let i = $index) {
+                  <option [value]="i" [selected]="unitSel() === i" [disabled]="!facets().unit[i] && unitSel() !== i">{{ u }} ({{ nf(facets().unit[i]) }})</option>
+                }
+              </select>
+            </label>
+            <label><span class="sr-only">Agrupar por</span>
+              <select (change)="set({ agrupar: $any($event.target).value || null })">
+                <option value="" [selected]="!group()">Sem grupos</option>
+                <option value="ministerio" [selected]="group() === 'ministerio'">Agrupar por ministério</option>
+                <option value="unidade" [selected]="group() === 'unidade'">Agrupar por tipo de unidade</option>
+              </select>
+            </label>
+          }
+          @if (anyFilter()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+        </div>
+
+        <section class="sec" aria-label="Lista">
+          <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(d.rows.length) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} com mais {{ orderUnit() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} }
+            <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida e cada linha abre a página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
+          <ng-template #row let-r>
+            <li class="emp">
+              <span class="emp-main">
+                <a class="emp-name" [routerLink]="['/entidade', r[0]]">{{ r[1] }} <span class="go-page" aria-hidden="true">›</span></a>
+                @if (unitLine(r); as u) { <span class="emp-meta">{{ u }}</span> }
+                <span class="emp-bar" aria-hidden="true"><i data-grow="x" [style.width.%]="pct(r)"></i></span>
+              </span>
+              <span class="emp-side">
+                @if (showBuy(r)) { <span class="emp-col"><i>Compra</i><b>{{ eur(r[3]) }}</b><small>{{ sub(r[2], r[6]) }}</small></span> }
+                @if (showSell(r)) { <span class="emp-col"><i>Vende</i><b>{{ eur(r[5]) }}</b><small>{{ sub(r[4], r[7]) }}</small></span> }
+                @if (papelSel() === 'fundos') { <span class="emp-col"><i>Fundos europeus</i><b>{{ eur(r[11] ?? 0) }}</b><small>pagos de {{ eur(r[12] ?? 0) }}</small></span> }
+              </span>
+            </li>
+          </ng-template>
+
+          @if (group()) {
+            @for (g of shownGroups(); track g.key) {
+              <section class="grp" [attr.aria-label]="g.name">
+                <header class="grp-head">
+                  @if (g.index >= 0) { <button type="button" class="grp-open" (click)="open(g)"><h3>{{ g.name }}</h3></button> } @else { <h3>{{ g.name }}</h3> }
+                  <span class="grp-n">{{ nf(g.rows.length) }} {{ g.rows.length === 1 ? 'entidade' : 'entidades' }} · {{ eur(g.euros) }}</span>
+                  <span class="emp-bar grp-bar" aria-hidden="true"><i data-grow="x" [style.width.%]="100 * g.euros / groups()[0].euros"></i></span>
+                </header>
+                <ol class="list">
+                  @for (r of g.rows.slice(0, GROUP_ROWS); track r[0]) { <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: r }" /> }
+                </ol>
+                @if (g.rows.length > GROUP_ROWS && g.index >= 0) {
+                  <button type="button" class="more" (click)="open(g)">Ver as {{ nf(g.rows.length) }}</button>
+                }
+              </section>
+            }
+            @if (groups().length > shownGroups().length) {
+              <button type="button" class="more" (click)="count.set(count() + 8)">Ver mais {{ nf(min(8, groups().length - shownGroups().length)) }} grupos<span>faltam {{ nf(groups().length - shownGroups().length) }}</span></button>
+            }
+          } @else {
+            <ol class="list">
+              @for (r of shown(); track r[0]) { <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: r }" /> }
+              @empty {
+                <li><p class="hint">Nenhuma com estes filtros. <button type="button" class="link" (click)="clear()">Limpar filtros</button></p></li>
+              }
+            </ol>
+            @if (listed().length > shown().length) {
+              <button type="button" class="more" (click)="count.set(count() + PAGE)">Ver mais {{ nf(min(PAGE, listed().length - shown().length)) }}<span>faltam {{ nf(listed().length - shown().length) }}</span></button>
+            }
+          }
+        </section>
+
+        <vp-fin-next screen="entidades">Fontes: Portal BASE (contratos por NIF) e SIOE (ministério e tipo de unidade). Cada nome abre a página da empresa ou do organismo.</vp-fin-next>
+      } @else if (data() === null) {
+        <p class="hint">A lista de empresas e organismos não está disponível.</p>
+      } @else {
+        <p class="hint" data-loading>A carregar…</p>
+      }
+    </div>
+  `,
+  styles: `
+    :host { display: block; }
+    /* A name that leads to its own page (not a row that opens in place): an arrow, not the caret. */
+    .go-page { display: inline-block; margin-left: 4px; color: var(--green); transition: transform .15s; }
+    .emp:hover .go-page { transform: translateX(3px); }
+    .choice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+    .choice-row > .choice + .choice { padding-left: 10px; border-left: 1px solid var(--line-strong); }
+    /* Phone: each group one line that scrolls sideways, one under the other, no divider. */
+    @media (max-width: 560px) {
+      .choice-row { flex-direction: column; align-items: stretch; }
+      .choice-row > .choice + .choice { padding-left: 0; border-left: 0; }
+      .choice-row > .choice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .choice-row > .choice > button { flex: none; }
+    }
+    .list { list-style: none; margin: 0; padding: 0; display: grid; }
+    .emp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: start; padding: 12px 2px; border-bottom: 1px solid var(--line); }
+    .emp-main { display: grid; gap: 3px; min-width: 0; }
+    .emp { position: relative; }
+    .emp-bar { display: block; height: 6px; margin-top: 3px; border-radius: 3px; background: var(--band); overflow: hidden; max-width: 520px; }
+    .emp-bar > i { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--green-2); transition: width .45s var(--ease-move), background .15s; }
+    .emp:hover { background: var(--green-soft); }
+    .emp:hover .emp-bar > i { background: var(--green); }
+    /* The whole row opens the page: the name's link is stretched over it. */
+    .emp-name::after { content: ''; position: absolute; inset: 0; }
+    .grp-head { position: relative; }
+    .grp-bar { flex: 1 1 100%; max-width: none; }
+    .grp-open { padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+    .grp-open:hover h3 { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+    .emp-name { font-size: 16px; font-weight: 600; color: var(--green); text-decoration: none; overflow-wrap: anywhere; padding: 2px 0; }
+    .emp-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .emp-meta { font-size: 13px; color: var(--muted); }
+    /* What they buy and what they sell: two aligned columns, the amount first. */
+    .emp-side { display: flex; gap: 8px 28px; }
+    .emp-col { display: grid; gap: 1px; width: 200px; text-align: right; }
+    .emp-col small { white-space: nowrap; }
+    .emp-col i { font: 600 11px var(--sans); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .emp-col b { font-size: 17px; font-weight: 600; white-space: nowrap; }
+    .emp-col small { font-size: 12.5px; color: var(--muted); }
+    .grp { display: grid; gap: 4px; margin-top: 10px; }
+    .grp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+    .grp-head h3 { margin: 0; font-size: 19px; font-weight: 600; }
+    .grp-n { font-size: 13.5px; color: var(--muted); }
+    @media (max-width: 760px) {
+      .emp { grid-template-columns: minmax(0, 1fr); }
+      .emp-side { justify-content: flex-start; }
+      .emp-col { text-align: left; width: auto; min-width: 130px; }
+      .emp-col small { white-space: normal; }
+      .choice button { min-height: 44px; }
+    }
+  `
+})
+export class EntidadesComponent {
+  private readonly derived = inject(DerivedService);
+  private readonly router = inject(Router);
+
+  private readonly qp = toSignal(inject(ActivatedRoute).queryParamMap, { initialValue: null });
+  private param(k: string): string | undefined { return this.qp()?.get(k) ?? undefined; }
+  readonly q = computed(() => this.param('q'));
+  readonly papel = computed(() => this.param('papel'));
+  readonly ministerio = computed(() => this.param('ministerio'));
+  readonly unidade = computed(() => this.param('unidade'));
+  readonly ordem = computed(() => this.param('ordem'));
+  readonly agrupar = computed(() => this.param('agrupar'));
+  /** ?subset=10: only the N biggest by the chosen order (a tile above the chart). */
+  readonly subset = computed(() => this.param('subset'));
+  readonly subsetN = computed(() => { const n = Number(this.subset()); return n > 0 ? n : 0; });
+
+  readonly data = toSignal(this.derived.entidadesLista$);
+  readonly nf = nf;
+  readonly eur = eurS;
+  readonly min = Math.min;
+  readonly PAGE = PAGE;
+  readonly GROUP_ROWS = GROUP_ROWS;
+  readonly orders = ORDERS;
+  readonly papeis = [{ key: '', label: 'Todos', idx: 0 }, { key: 'compra', label: 'Compram', idx: 1 }, { key: 'vende', label: 'Vendem', idx: 2 }, { key: 'fundos', label: 'Recebem fundos', idx: 3 }];
+  readonly count = signal(FIRST);
+
+  private readonly title = pageTitle(
+    () => 'Entidades: empresas e organismos',
+    () => 'Todas as empresas e organismos públicos com contratos no Portal BASE, por ministério, tipo de unidade e valor: o que compram e o que vendem ao Estado.'
+  );
+
+  /** D4 «Recebem fundos» only when the build filled the fund columns (withFunds). */
+  readonly papelSel = computed(() => this.papel() === 'compra' || this.papel() === 'vende' || (this.papel() === 'fundos' && !!this.data()?.withFunds) ? this.papel()! : '');
+  readonly minSel = computed(() => { const i = Number(this.ministerio()); return this.ministerio() !== undefined && this.ministerio() !== '' && i >= 0 && i < (this.data()?.ministries.length ?? 0) ? i : -1; });
+  /** -1 all, -2 outside SIOE, else the position in `units`. */
+  readonly unitSel = computed(() => {
+    if (this.unidade() === 'fora') return -2;
+    const i = Number(this.unidade());
+    return this.unidade() !== undefined && this.unidade() !== '' && i >= 0 && i < (this.data()?.units.length ?? 0) ? i : -1;
+  });
+  /** EU funds are money, not contracts: under «Recebem fundos» the list is by the funds paid only. */
+  readonly orderOptions = computed(() => this.papelSel() === 'fundos' ? [{ key: 'valor', label: 'Mais recebido' }] : ORDERS);
+  readonly order = computed(() => this.orderOptions().some(o => o.key === this.ordem()) ? this.ordem()! : 'valor');
+  readonly orderLabel = computed(() => this.orderOptions().find(o => o.key === this.order())!.label.toLowerCase());
+  /** Grouping needs the SIOE columns; grouping by what is already filtered would be one group, so it is not applied. */
+  readonly group = computed((): 'ministerio' | 'unidade' | '' => {
+    const g = this.agrupar();
+    return this.data()?.withTypes && ((g === 'ministerio' && this.minSel() < 0) || (g === 'unidade' && this.unitSel() === -1)) ? g : '';
+  });
+  readonly anyFilter = computed(() => !!this.q() || this.minSel() >= 0 || this.unitSel() !== -1 || !!this.subsetN());
+  private readonly words = computed(() => fold(this.q() ?? '').split(/\s+/).filter(w => w.length >= 2));
+  private readonly keys = computed(() => new Map((this.data()?.rows ?? []).map(r => [r[NIF], fold(r[NAME])])));
+  private readonly outIdx = computed(() => this.data()?.types.findIndex(t => t.key === 'out') ?? -1);
+
+  /** The rows left by every filter but `skip` (the counts on a chip or an option are what it would show with the others kept). */
+  private matching(skip: 'papel' | 'min' | 'unit' | null): EntidadeRow[] {
+    const d = this.data();
+    if (!d) return [];
+    const q = (this.q() ?? '').trim(), digits = /^\d{3,9}$/.test(q), words = this.words(), keys = this.keys();
+    const p = this.papelSel(), m = this.minSel(), u = this.unitSel(), out = this.outIdx();
+    return d.rows.filter(r =>
+      (!q || (digits ? r[NIF].startsWith(q) : words.every(w => keys.get(r[NIF])!.includes(w)))) &&
+      (skip === 'papel' || !p || (p === 'compra' ? r[BC] > 0 : p === 'vende' ? r[SC] > 0 : (r[FP] ?? 0) > 0)) &&
+      (skip === 'min' || m < 0 || r[MIN] === m) &&
+      (skip === 'unit' || u === -1 || (u === -2 ? r[TYPE] === out : r[UNIT] === u)));
+  }
+  readonly facets = computed(() => {
+    const d = this.data();
+    const papel = [0, 0, 0, 0], min = (d?.ministries ?? []).map(() => 0), unit = (d?.units ?? []).map(() => 0);
+    let fora = 0;
+    for (const r of this.matching('papel')) { papel[0]++; if (r[BC] > 0) papel[1]++; if (r[SC] > 0) papel[2]++; if ((r[FP] ?? 0) > 0) papel[3]++; }
+    for (const r of this.matching('min')) if (r[MIN] >= 0) min[r[MIN]]++;
+    for (const r of this.matching('unit')) { if (r[UNIT] >= 0) unit[r[UNIT]]++; if (r[TYPE] === this.outIdx() && this.outIdx() >= 0) fora++; }
+    return { papel, min, unit, fora };
+  });
+
+  /** The number the list is ordered by, for one row: contracts or value, as buyer, seller or both. */
+  private metric(r: EntidadeRow): number { return this.order() === 'contratos' ? this.contractsOf(r) : this.valueOf(r); }
+
+  /** The row's bar: the number the list is ordered by, against the biggest of the list. */
+  pct(r: EntidadeRow): number {
+    const top = this.listed()[0];
+    return top ? 100 * Math.max(0, this.metric(r)) / Math.max(1, this.metric(top)) : 0;
+  }
+  /** The biggest 40 of the list as filtered now (more becomes a smear of slivers): one bar each, by the number the list is ordered by (never a score). */
+  readonly barItems = computed((): BarItem[] => {
+    const byCount = this.order() === 'contratos';
+    return this.listed().slice(0, 40).map(r => ({ key: r[NIF], label: r[NAME], value: this.metric(r), text: byCount ? nf(this.metric(r)) + ' contratos' : eurS(this.metric(r)), sub: this.unitLine(r) || undefined }));
+  });
+  /** A bar: the list is searched for that NIF, so its row is the one shown. */
+  findEntity(nif: string): void {
+    this.set({ q: nif, subset: null });
+    setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+  }
+  /** The key numbers, as Deputados has them: how many names, how many buy, how many sell. */
+  readonly plain = computed((): FinCount[] => {
+    const d = this.data();
+    if (!d) return [];
+    return [
+      { n: nf(d.rows.length), label: 'Entidades', info: 'Com pelo menos 3 contratos públicos em ' + d.years.join(' e ') + (d.withFunds ? ', ou que receberam fundos europeus (PRR, Portugal 2030)' : '') + ': cada uma tem a sua página.' },
+      { n: nf(this.facets().papel[1]), label: 'Compram', info: 'Entidades que compraram como adjudicantes no Portal BASE: organismos públicos e também misericórdias, escolas privadas e empresas que contratam por concurso público.' },
+      { n: nf(this.facets().papel[2]), label: 'Vendem', info: 'Empresas e organismos que venderam em contratos públicos (como adjudicatários). Uma entidade pode comprar e vender.' }
+    ];
+  });
+
+  /**
+   * "os 10 maiores têm X% do valor": only for buyers or sellers ordered by value over the whole list. With "Todos" a contract
+   * between two listed entities would count twice (bought and sold), and under another order "maiores" would not mean money.
+   */
+  readonly concentration = computed(() => {
+    if (!this.papelSel() || this.order() !== 'valor' || this.subsetN()) return null;
+    const l = this.listed();
+    const total = l.reduce((t, r) => t + this.valueOf(r), 0);
+    return total > 0 && l.length > 20 ? Math.round(100 * l.slice(0, 10).reduce((t, r) => t + this.valueOf(r), 0) / total) : null;
+  });
+
+  valueOf(r: EntidadeRow): number { const p = this.papelSel(); return p === 'compra' ? r[BE] : p === 'vende' ? r[SE] : p === 'fundos' ? r[FP] ?? 0 : r[BE] + r[SE]; }
+  private contractsOf(r: EntidadeRow): number { const p = this.papelSel(); return p === 'compra' ? r[BC] : p === 'vende' ? r[SC] : r[BC] + r[SC]; }
+  /** Ties always fall to the NIF (R16). */
+  readonly listed = computed(() => {
+    const all = this.matching(null).sort((a, b) => this.metric(b) - this.metric(a) || (a[NIF] < b[NIF] ? -1 : 1));
+    return this.subsetN() ? all.slice(0, this.subsetN()) : all;
+  });
+  readonly shown = computed(() => this.listed().slice(0, this.count()));
+
+  /** The listed rows cut by ministry or kind of unit, the biggest group (by what its rows add up to) first; rows keep the chosen order inside. */
+  readonly groups = computed(() => {
+    const g = this.group(), d = this.data();
+    if (!g || !d) return [];
+    const by = new Map<number, EntidadeRow[]>();
+    for (const r of this.listed()) { const k = g === 'ministerio' ? r[MIN] : r[UNIT]; (by.get(k) ?? by.set(k, []).get(k)!).push(r); }
+    const none = g === 'ministerio' ? 'Sem ministério' : 'Sem tipo de unidade';
+    return [...by].map(([index, rows]) => ({
+      key: index, index, rows, name: index >= 0 ? (g === 'ministerio' ? d.ministries[index] : d.units[index]) : none,
+      euros: rows.reduce((s, r) => s + this.valueOf(r), 0)
+    })).sort((a, b) => b.euros - a.euros || (a.name < b.name ? -1 : 1));
+  });
+  readonly shownGroups = computed(() => this.groups().slice(0, Math.max(8, this.count() - FIRST + 8)));
+  /** A group's heading becomes the filter, so the whole group is one list. */
+  open(g: { index: number }): void {
+    this.set(this.group() === 'ministerio' ? { ministerio: g.index, agrupar: null } : { unidade: g.index, agrupar: null });
+  }
+  sub(contracts: number, direct: number): string {
+    return `${nf(contracts)} ${contracts === 1 ? 'contrato' : 'contratos'}${direct >= 0 ? ` · ${direct}% sem concurso` : ''}`;
+  }
+  showBuy(r: EntidadeRow): boolean { return r[BC] > 0 && this.papelSel() !== 'vende' && this.papelSel() !== 'fundos'; }
+  showSell(r: EntidadeRow): boolean { return r[SC] > 0 && this.papelSel() !== 'compra' && this.papelSel() !== 'fundos'; }
+  /** "Instituto Público · Ministério da Saúde" (SIOE's words), or the bucket when SIOE has no unit. */
+  unitLine(r: EntidadeRow): string {
+    const d = this.data()!;
+    const parts = [r[UNIT] >= 0 ? d.units[r[UNIT]] : '', r[MIN] >= 0 ? d.ministries[r[MIN]] : ''].filter(Boolean);
+    return parts.length ? parts.join(' · ') : r[TYPE] === this.outIdx() && r[BC] > 0 ? 'Fora do SIOE' : '';
+  }
+
+  readonly receipts = computed(() => {
+    const d = this.data();
+    if (!d) return [];
+    // The receipts are keyed ("sioe:3f2a…"): read by their base id.
+    const FUNDS: Record<string, [string, string]> = {
+      'prr-entidades': ['Fundos europeus: PRR, por entidade', 'nif_entidade, papel_entidade, valor_contratado, valor_pago'],
+      'prr-projetos': ['Fundos europeus: PRR, projetos', 'cd_projeto, ds_projeto'],
+      'pt2030-operacoes': ['Fundos europeus: PT2030, operações', 'Nif Beneficiário, Fundo Aprovado, Fundo Pago']
+    };
+    return d.sources.map(s => {
+      const id = s.id.split(':')[0], fund = FUNDS[id];
+      return {
+        label: id === 'sioe' ? 'SIOE (ministério e tipo de unidade)' : fund ? fund[0] : `Contratos de ${id.replace(/^base-/, '').slice(0, 4)}`,
+        value: `${nf(d.rows.length)} empresas e organismos`,
+        src: { source: s.id, field: id === 'sioe' ? 'Ministério/Secretaria Regional, Tipo de Entidade' : fund ? fund[1] : 'adjudicante, adjudicatarios, precoContratual, tipoprocedimento', rule: fund ? FUNDS_RULE : RULE }
+      };
+    });
+  });
+
+  set(q: Record<string, string | number | null>): void {
+    this.count.set(FIRST);
+    void this.router.navigate([], { queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  clear(): void { this.set({ q: null, ministerio: null, unidade: null, subset: null }); }
+  /** A tile: the list narrows to the N biggest by the chosen number. */
+  pickTop(n: number): void {
+    this.set({ q: null, subset: n });
+    setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+  readonly papelOptions = computed(() => this.papeis.filter(p => p.key !== 'fundos' || this.data()?.withFunds).map(p => ({ key: p.key, label: p.label + ' · ' + nf(this.facets().papel[p.idx]) })));
+  readonly orderUnit = computed(() => this.order() === 'contratos' ? 'contratos' : 'valor');
+}

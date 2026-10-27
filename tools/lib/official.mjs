@@ -106,7 +106,7 @@ function fetchedAtOf(hash) {
 export const decode = s => s
   .replace(/&#(\d+);/g, (_, n) => n === '160' ? ' ' : String.fromCodePoint(Number(n)))
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => n.toLowerCase() === 'a0' ? ' ' : String.fromCodePoint(parseInt(n, 16)))
-  .replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&ordm;/g, 'º').replace(/&ordf;/g, 'ª')
+  .replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&ordm;/g, 'º').replace(/&ordf;/g, 'ª')
   .replace(/&([a-z])(acute|grave|circ|tilde|cedil|uml);/gi, (_, c, m) =>
     c.normalize('NFD') + ({ acute: '́', grave: '̀', circ: '̂', tilde: '̃', cedil: '̧', uml: '̈' })[m.toLowerCase()])
   .replace(/&amp;/g, '&')
@@ -149,14 +149,21 @@ export const parseJson = buf => JSON.parse(buf.toString('utf8').replace(/^﻿/, 
  * never hard-coded.
  */
 export async function arDataset(page) {
+  const { legislature, files, page: pageUrl } = await arFolder(page);
+  if (!files.length) throw new Error(`No JSON file in ${page} / ${legislature}`);
+  return { legislature, url: files[0].url, fileName: files[0].fileName, page: pageUrl };
+}
+
+/** Every JSON file in the newest legislature's folder of a dataset page, in the folder's order. */
+export async function arFolder(page) {
   const html = (await download(`${AR}/Cidadania/Paginas/${page}.aspx`)).toString('utf8');
   const folder = html.match(/title="Pasta ([^"]+ Legislatura)"[^>]*href="([^"]+)"/);
   if (!folder) throw new Error(`No legislature folder on ${page}`);
   const legislature = folder[1].replace(' Legislatura', '');
   const listing = (await download(AR + decode(folder[2]))).toString('utf8');
-  const json = listing.match(/href="(https:\/\/app\.parlamento\.pt\/webutils\/docs\/doc\.txt\?[^"]+fich=([^"&]+_json\.txt)[^"]*)"/);
-  if (!json) throw new Error(`No JSON file in ${page} / ${legislature}`);
-  return { legislature, url: decode(json[1]), fileName: json[2], page: `${AR}/Cidadania/Paginas/${page}.aspx` };
+  const files = [...listing.matchAll(/href="(https:\/\/app\.parlamento\.pt\/webutils\/docs\/doc\.txt\?[^"]+fich=([^"&]+_json\.txt)[^"]*)"/g)]
+    .map(m => ({ url: decode(m[1]), fileName: m[2] }));
+  return { legislature, files, page: `${AR}/Cidadania/Paginas/${page}.aspx` };
 }
 
 /** Download an AR dataset of the current legislature, keep it, return { receipt, data }. */
@@ -214,9 +221,10 @@ export function assertReceipts(where, obj) {
   if (legislatures.size > 1) throw new Error(`${where}: official files from different legislatures (${[...legislatures].join(', ')}). The official pages may still be updating after an election. Nothing published.`);
 }
 
-export function writeOut(fileName, raw, { compact = false } = {}) {
+/** `dir` (default the data folder) lets tools/derived.mjs write its own folder with the same receipt keying. */
+export function writeOut(fileName, raw, { compact = false, dir = OUT_DIR } = {}) {
   const obj = keyReceipts(raw);
   assertReceipts(fileName, obj);
-  fs.mkdirSync(OUT_DIR, { recursive: true });
-  fs.writeFileSync(path.join(OUT_DIR, fileName), compact ? JSON.stringify(obj) : JSON.stringify(obj, null, 2));
+  fs.mkdirSync(path.dirname(path.join(dir, fileName)), { recursive: true });
+  fs.writeFileSync(path.join(dir, fileName), compact ? JSON.stringify(obj) : JSON.stringify(obj, null, 2));
 }

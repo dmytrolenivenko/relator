@@ -3,8 +3,10 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { noIndex, pageTitle } from '../../core/page-title';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
+import { BudgetService } from '../../core/budget.service';
 import { VotesService } from '../../core/votes.service';
 import { VoteCardComponent } from '../votes/vote-card.component';
+import { PercursoComponent } from '../initiatives/percurso.component';
 import { ptDate } from '../votes/vote-receipts';
 import { FLAGS } from '../../core/flags/flag-catalog';
 import { flagSegments, flagVars } from '../../core/flags/flag-text';
@@ -14,13 +16,18 @@ import { FlagTextComponent } from '../../core/flags/flag-text.component';
 @Component({
   selector: 'vp-vote',
   standalone: true,
-  imports: [RouterLink, VoteCardComponent, CheckedTagComponent, FlagTextComponent],
+  imports: [RouterLink, VoteCardComponent, CheckedTagComponent, FlagTextComponent, PercursoComponent],
   template: `
     @if (file(); as f) {
       @if (vote(); as v) {
         <vp-vote-card [vote]="v" [parties]="f.parties" [linkTitle]="false" />
         @if (changedNote(); as s) {
           <p class="flag-note"><vp-flag-text [segments]="s" [href]="v.links.official" /></p>
+        }
+        <!-- The initiative's whole route: this vote is one step of it. -->
+        @if (v.stage) { <vp-percurso [iniId]="v.iniId" [stage]="v.stage" [shownVote]="v.id" /> }
+        @if (isBudget()) {
+          <p class="same"><a routerLink="/orcamento">Ver o Orçamento do Estado</a></p>
         }
         <vp-checked [files]="[f]" />
         @if (v.alsoRecordedAs.length) {
@@ -54,6 +61,12 @@ export class VoteComponent {
 
   readonly file = toSignal(inject(VotesService).file$);
   readonly vote = computed(() => this.file()?.votes.find(v => v.id === this.id()));
+  private readonly budget = toSignal(inject(BudgetService).file$);
+  /** The vote is on a State Budget law (the one /orcamento shows the group votes of): the money side links to it. */
+  readonly isBudget = computed(() => {
+    const v = this.vote();
+    return !!v && !!this.budget()?.years.some(y => y.vote?.law.value === `${v.type.value} ${v.number}`);
+  });
   /** Set when this vote's result or official line changed in the file since it was first published. */
   readonly changed = computed(() => this.file()?.flags?.find(f => f.kind === 'vote-changed' && f.id === this.id()) ?? null);
   /** The note for a changed vote (sentence: flag-catalog.ts). */

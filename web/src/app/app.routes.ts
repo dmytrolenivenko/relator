@@ -1,5 +1,9 @@
 import { inject } from '@angular/core';
-import { Router, Routes } from '@angular/router';
+import { Params, Router, Routes } from '@angular/router';
+
+/** A Contratos list (?lista=, the first is the default), keeping the old address's own choices; `fragment` scrolls to the list. */
+const contratos = (lista: string, queryParams: Params, fragment?: string) =>
+  inject(Router).createUrlTree(['/contratos'], { queryParams: { ...queryParams, lista: lista === 'ministerios' ? null : lista }, fragment });
 
 export const routes: Routes = [
   {
@@ -37,8 +41,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),
     title: 'Relator.pt · Vota tu'
   },
-  // Parlamento: Votações and Iniciativas are its two tabs, each at its own address (shared links keep working).
-  { path: 'parlamento', redirectTo: 'votacoes' },
+  // Parlamento: the section's landing page, one card per screen (Partidos, Deputados, Votações, Iniciativas), as /financas.
+  {
+    path: 'parlamento',
+    loadComponent: () => import('./features/parliament/parliament-hub.component').then(m => m.ParliamentHubComponent),
+    title: 'Relator.pt · Parlamento'
+  },
   {
     path: 'votacoes',
     loadComponent: () => import('./features/votes/votes.component').then(m => m.VotesComponent),
@@ -63,6 +71,115 @@ export const routes: Routes = [
     path: 'orcamento',
     loadComponent: () => import('./features/budget/budget.component').then(m => m.BudgetComponent),
     title: 'Relator.pt · Orçamento do Estado'
+  },
+  // Finanças (was Dinheiro): four screens, Orçamento · Contratos · Concorrência · Oportunidades (core/sections.ts).
+  {
+    path: 'financas',
+    loadComponent: () => import('./features/financas/financas.component').then(m => m.FinancasComponent),
+    title: 'Relator.pt · Finanças'
+  },
+  { path: 'dinheiro', redirectTo: 'financas' },
+  // Contratos: one screen, four lists as tabs (?lista=). The lists' old addresses, and the pages of a category and of a município,
+  // now open that list with the row open in place; only a company or body keeps a page of its own (/entidade/:nif).
+  {
+    path: 'contratos',
+    loadComponent: () => import('./features/financas/contratos.component').then(m => m.ContratosComponent),
+    title: 'Relator.pt · Contratos'
+  },
+  { path: 'ministerios', redirectTo: ({ queryParams }) => contratos('ministerios', queryParams) },
+  { path: 'categorias', redirectTo: ({ queryParams }) => contratos('categorias', queryParams) },
+  { path: 'categoria/:cpv', redirectTo: ({ params }) => contratos('categorias', { abrir: String(params['cpv'] ?? '').padStart(2, '0').slice(0, 2) }, 'lista') },
+  // Entidades: every company and public body, the list of the pages /entidade/:nif (was the Contratos tab ?lista=empresas).
+  {
+    path: 'entidades',
+    loadComponent: () => import('./features/financas/entidades.component').then(m => m.EntidadesComponent),
+    title: 'Relator.pt · Entidades'
+  },
+  { path: 'municipios', redirectTo: ({ queryParams }) => contratos('municipios', queryParams) },
+  { path: 'municipio/:nif', redirectTo: ({ params }) => contratos('municipios', { abrir: params['nif'] }, 'lista') },
+  // Oportunidades: the contracts that end in the next twelve months, one panel (features/painel). The Agenda's list now lives in it.
+  {
+    path: 'mercado',
+    loadComponent: () => import('./features/painel/painel.component').then(m => m.PainelComponent),
+    title: 'Relator.pt · Oportunidades'
+  },
+  // Concorrência: every Barómetro figure as a row that opens in place (?figura=). Embeds keep /barometro/embed/…; the old figure
+  // pages open their row.
+  {
+    path: 'concorrencia',
+    loadComponent: () => import('./features/barometro/barometro.component').then(m => m.BarometroComponent),
+    title: 'Relator.pt · Concorrência'
+  },
+  { path: 'barometro', pathMatch: 'full', redirectTo: 'concorrencia' },
+  {
+    path: 'barometro/embed/:id',
+    loadComponent: () => import('./features/barometro/barometro-embed.component').then(m => m.BarometroEmbedComponent),
+    title: 'Relator.pt · Gráfico do Barómetro'
+  },
+  { path: 'barometro/:id', redirectTo: ({ params }) => inject(Router).createUrlTree(['/concorrencia'], { queryParams: { figura: String(params['id'] ?? '').toLowerCase() }, fragment: 'lista' }) },
+  {
+    path: 'entidade/:nif',
+    loadComponent: () => import('./features/entity/entity.component').then(m => m.EntityComponent),
+    title: 'Relator.pt · Empresa ou organismo'
+  },
+  {
+    path: 'privacidade',
+    loadComponent: () => import('./features/privacy/privacy.component').then(m => m.PrivacyComponent),
+    title: 'Relator.pt · Privacidade'
+  },
+  { path: 'agenda', redirectTo: ({ queryParams }) => inject(Router).createUrlTree(['/mercado'], { queryParams: { d: queryParams['distrito'] || null, c: String(queryParams['categoria'] ?? '').slice(0, 2) || null }, fragment: 'contratos' }) },
+  {
+    path: 'seguir',
+    loadComponent: () => import('./features/follow/follow.component').then(m => m.FollowComponent),
+    title: 'Relator.pt · Seguir'
+  },
+  // Influência: the section's landing page, its three screens (core/sections.ts) and the lobbying law's page. Audiências and
+  // Audições are two tabs of one screen; /pareceres and /consultas became views of Leis, their addresses kept as redirects.
+  {
+    path: 'influencia',
+    loadComponent: () => import('./features/influencia/influencia.component').then(m => m.InfluenciaComponent),
+    title: 'Relator.pt · Influência'
+  },
+  {
+    path: 'audiencias',
+    loadComponent: () => import('./features/influencia/hearings.component').then(m => m.HearingsComponent),
+    data: { kind: 'audiencia' },
+    title: 'Relator.pt · Influência · Audiências'
+  },
+  {
+    path: 'audicoes',
+    loadComponent: () => import('./features/influencia/hearings.component').then(m => m.HearingsComponent),
+    data: { kind: 'audicao' },
+    title: 'Relator.pt · Influência · Audições'
+  },
+  {
+    path: 'leis',
+    loadComponent: () => import('./features/influencia/leis.component').then(m => m.LeisComponent),
+    data: { mode: 'vigor' },
+    title: 'Relator.pt · Influência · Leis'
+  },
+  {
+    path: 'em-discussao',
+    loadComponent: () => import('./features/influencia/leis.component').then(m => m.LeisComponent),
+    data: { mode: 'discussao' },
+    title: 'Relator.pt · Influência · Em discussão'
+  },
+  { path: 'pareceres', redirectTo: ({ queryParams }) => inject(Router).createUrlTree(['/em-discussao'], { queryParams: { q: queryParams['q'] || null } }) },
+  { path: 'consultas', redirectTo: ({ queryParams }) => inject(Router).createUrlTree(['/em-discussao'], { queryParams: { ver: 'consulta', q: queryParams['q'] || null } }) },
+  {
+    path: 'registo-ue',
+    loadComponent: () => import('./features/influencia/eu-register.component').then(m => m.EuRegisterComponent),
+    title: 'Relator.pt · Influência · Registo de Transparência da UE'
+  },
+  {
+    path: 'lei-do-lobby',
+    loadComponent: () => import('./features/influencia/lobby-law-page.component').then(m => m.LobbyLawPageComponent),
+    title: 'Relator.pt · Influência · Lei do lobby'
+  },
+  {
+    path: 'empresas',
+    loadComponent: () => import('./features/empresas/empresas.component').then(m => m.EmpresasComponent),
+    title: 'Relator.pt · Para empresas'
   },
   {
     path: 'procurar',

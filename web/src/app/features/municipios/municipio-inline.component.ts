@@ -1,0 +1,121 @@
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { DerivedService } from '../../core/derived.service';
+import { Municipio, MunicipioMetric } from '../../core/models/derived.models';
+import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
+import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { InfoComponent } from '../../core/info.component';
+import { dec, nf } from '../barometro/barometro.util';
+import { CategoryInlineComponent } from '../financas/category-inline.component';
+import { eurS } from '../financas/fin-format';
+
+/** §8 MUN, word for word: with every município. */
+const MUN = 'Este quadro só inclui contratos celebrados pelo próprio município (o NIF do município no Portal BASE). Não inclui empresas municipais, serviços municipalizados, associações de municípios nem freguesias, que são entidades separadas. Em 2025–2026 os municípios somam 76% do valor dos contratos do subsetor da administração local (SIOE).';
+
+/** The field of each metric's receipt lines in `Municipio.src`. */
+const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } as const;
+
+/**
+ * One município opened in place in Contratos › Municípios (was its own page, /municipio/:nif, which now opens this row): each rate
+ * beside the median município (the tick, never a rank), then where its money went, each category opening in place too. The câmara's
+ * contracts and suppliers are on its entity page, the one Finanças detail page.
+ */
+@Component({
+  selector: 'vp-municipio-inline',
+  standalone: true,
+  imports: [RouterLink, SourceChipComponent, InfoComponent, CategoryInlineComponent],
+  template: `
+    @if (m(); as m) {
+      @if (!m.few) {
+        <ul class="answers">
+          @for (l of lines(m); track l.q) {
+            <li>
+              <div><p class="answer-q">{{ l.q }}</p><p class="answer-t">{{ l.note }}</p></div>
+              <div class="answer-v">
+                <span class="answer-n"><b>{{ l.value }}</b><span class="vs-word">{{ l.vs }}</span></span>
+                <span class="vs-bar"><i class="fill" data-grow="x" [style.width.%]="l.pct"></i><i class="tick" [style.left]="'calc(' + l.tick + '% - 1.5px)'"></i></span>
+                <span class="answer-n">{{ l.ref }}</span>
+              </div>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="hint">Poucos contratos ({{ nf(m.contracts) }}) para comparar com os outros municípios.</p>
+      }
+
+      @if (m.topCategories.length) {
+        <section class="cats-sec" [attr.aria-label]="'Em que gastou ' + m.name">
+          <div class="section-head sm">
+            <h3>Em que gastou <vp-info label="Só a câmara">{{ mun }}</vp-info></h3>
+            <vp-src [items]="items(m, 'categories', 'Valor por divisão CPV', nf(m.topCategories.length) + ' divisões')" title="Categorias do município" />
+          </div>
+          <ol class="rank-list">
+            @for (c of m.topCategories; track c.division) {
+              <li>
+                <button type="button" class="rank-row" [attr.aria-expanded]="open() === c.division" (click)="open.set(open() === c.division ? null : c.division)">
+                  <span class="rank-who"><span class="rank-name">{{ c.name }}<span class="caret" aria-hidden="true"></span></span></span>
+                  <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="100 * c.euros / m.topCategories[0].euros"></i></span>
+                  <span class="rank-value">{{ eur(c.euros) }}</span>
+                </button>
+                @if (open() === c.division) { <div class="panel inner"><p class="country">{{ c.name }} em todo o país</p><vp-category-inline [code]="c.division" /></div> }
+              </li>
+            }
+          </ol>
+        </section>
+      }
+      <a class="strip-go" [routerLink]="['/entidade', m.nif]">Contratos e fornecedores da câmara ›</a>
+    }
+  `,
+  styles: `
+    :host { display: grid; gap: 16px; min-width: 0; }
+    .hint { margin: 0; font-size: 13px; color: var(--muted); }
+    .cats-sec { display: grid; gap: 8px; }
+    .section-head.sm h3 { margin: 0; font-size: 17px; font-weight: 600; }
+    .rank-list > li { display: grid; }
+    .rank-list .rank-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; grid-template-areas: "who bar value"; padding: 9px 6px; }
+    .rank-list .rank-row > .vs-bar { grid-area: bar; }
+    .rank-list .rank-name { font-size: 14.5px; color: var(--green); }
+    .rank-list .rank-value { font-size: 16px; font-variant-numeric: normal; }
+    .inner { display: grid; gap: 14px; margin: 6px 0 12px; }
+    .country { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    @media (max-width: 560px) { .rank-list .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; } }
+  `
+})
+export class MunicipioInlineComponent {
+  /** The município's NIF. */
+  readonly nif = input.required<string>();
+  readonly file = toSignal(inject(DerivedService).municipios$);
+  readonly m = computed((): Municipio | null => this.file()?.municipios.find(x => x.nif === this.nif()) ?? null);
+  readonly open = signal<string | null>(null);
+  readonly mun = MUN;
+  readonly nf = nf;
+  readonly eur = eurS;
+
+  private pct = (v: number | null): string => v === null ? '—' : `${dec(v)}%`;
+  private days = (v: number | null): string => v === null ? '—' : `${dec(v, Number.isInteger(v) ? 0 : 1)} ${v === 1 ? 'dia' : 'dias'}`;
+
+  /** Each rate beside the median município (the tick), with p10–p90 in the line under it. Never a rank. */
+  lines(m: Municipio) {
+    const line = (q: string, x: MunicipioMetric, fmt: (v: number | null) => string, note: string) => {
+      const v = x.value ?? 0, r = x.p50 ?? 0, max = Math.max(v, x.p90 ?? 0, r) * 1.1 || 1;
+      const vs = x.value === null || x.p50 === null ? '' : v > r * 7 / 6 ? 'acima' : v < r * 5 / 6 ? 'abaixo' : 'perto';
+      return { q, note, value: fmt(x.value), pct: 100 * v / max, tick: 100 * r / max, vs, ref: `Mediana: ${fmt(x.p50)} · 8 em 10 entre ${fmt(x.p10)} e ${fmt(x.p90)}` };
+    };
+    return [
+      line('Sem concurso', m.directShare, this.pct, 'Depende do que compra: veja abaixo de 5 000 €'),
+      line('Abaixo de 5 000 €', m.smallShare, this.pct, 'Contratos pequenos'),
+      line('Dias até publicar', m.publishDays, this.days, 'Mediana')
+    ];
+  }
+
+  /** One receipt line per file read for the metric, saying what it contributed. */
+  items(m: Municipio, metric: keyof typeof FIELD, label: string, value: string): ReceiptItem[] {
+    const sources = this.file()?.sources;
+    return m.src.filter(s => s.field === FIELD[metric]).map(s => ({
+      label: `${label} (ficheiro de ${s.year ?? s.source.slice(5)})`,
+      value,
+      src: { source: sourceKey(sources, s.source), field: s.field, rule: s.rule }
+    }));
+  }
+}

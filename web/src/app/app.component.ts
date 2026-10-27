@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, HostListener, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, NgZone, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -12,19 +12,25 @@ import { PageCheckedService } from './core/provenance/page-checked.service';
 import { canonicalUrls } from './core/page-title';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
 import { VotaTuLobbyService } from './features/vota-tu/vota-tu-lobby.service';
+import { SectionNavComponent } from './core/section-nav.component';
+import { AutoRevealService } from './core/auto-reveal.service';
+import { SECTIONS, SectionKey, segmentsOf } from './core/sections';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
 
 /** Menu entry and the first URL segments that belong to it (a party page is under Partidos, a deputy under Deputados). */
 const MENU = [
   { label: 'Início', link: '/', segments: [''] },
-  { label: 'Partidos', link: '/partidos', segments: ['partidos', 'partido'] },
-  { label: 'Deputados', link: '/deputados', segments: ['deputados', 'deputado'] },
-  // Votações and Iniciativas: two tabs of one section (features/parliament).
-  { label: 'Parlamento', link: '/votacoes', segments: ['votacoes', 'votacao', 'iniciativas', 'iniciativa', 'parlamento'] },
-  { label: 'Orçamento', link: '/orcamento', segments: ['orcamento'] },
+  // The two data sections open on their landing page (cards over their screens); every screen and detail page lights them up (core/sections.ts).
+  ...Object.values(SECTIONS).map(s => ({ label: s.label, link: s.hub, segments: allSegments(s.key) })),
   { label: 'Sobre', link: '/sobre', segments: ['sobre'] }
 ];
+
+/** Every first address segment that belongs to a section. */
+function allSegments(key: SectionKey): string[] {
+  const s = SECTIONS[key];
+  return [s.key, ...(s.extra ? [s.extra.key] : []), ...s.screens.flatMap(segmentsOf)];
+}
 
 /** The official files the site is built from, as their publishers name them. */
 const SOURCES = [
@@ -34,17 +40,18 @@ const SOURCES = [
   { label: 'Registo Biográfico', url: AR_PAGES + 'DARegistoBiografico.aspx' },
   { label: 'Atividade dos Deputados', url: AR_PAGES + 'DAAtividadeDeputado.aspx' },
   { label: 'Perguntas e Requerimentos', url: AR_PAGES + 'DAPerguntasRequerimentos.aspx' },
+  { label: 'Atividades (audições e audiências)', url: AR_PAGES + 'DAatividades.aspx' },
   { label: 'Glossário', url: 'https://www.parlamento.pt/Paginas/Glossario.aspx' }
 ];
 
 @Component({
   selector: 'vp-root',
   standalone: true,
-  imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent, InfoComponent],
+  imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent, InfoComponent, SectionNavComponent],
   template: `
     <!-- Sticky: flag line, brand, menu and search stay on top; after a short scroll it shrinks to one slim row ("R" + mini flag). -->
     <a class="skip" href="#conteudo" (click)="$event.preventDefault(); main.focus()">Saltar para o conteúdo</a>
-    <div #masthead class="masthead" [class.compact]="compact()">
+    <div class="slot"><div #masthead class="masthead" [class.compact]="compact()">
     <!-- The flag line: its green/red border slides to sit under the current menu item (and previews the one under the pointer). -->
     <div class="flag" aria-hidden="true"><span class="g" [style.width.px]="split()"></span><span class="r"></span></div>
     <header><div class="top">
@@ -67,7 +74,7 @@ const SOURCES = [
         <span class="sr-only">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span><span class="bars" aria-hidden="true"></span>
       </button>
     </div></header>
-    </div>
+    </div></div>
     <main #main id="conteudo" tabindex="-1" [class.load-failed]="loadError.failed()">
       @if (loadError.failed()) {
         <p class="load-error" role="alert">Não foi possível carregar os dados. Verifica a ligação e recarrega a página.</p>
@@ -98,6 +105,8 @@ const SOURCES = [
           <a class="step-back" [href]="step.url" (click)="goBack($event, step.url)"><span aria-hidden="true">‹</span> {{ step.label }}</a>
         </nav>
       }
+      <!-- The section's screens as cards (Parlamento, Finanças, Influência): here and not in the pages, so the chosen card slides from one to the next. -->
+      <vp-section-nav />
       <router-outlet />
     </main>
     <footer><div class="foot">
@@ -116,6 +125,7 @@ const SOURCES = [
             @for (m of menu; track m.link) { <li><a [routerLink]="m.link">{{ m.label }}</a></li> }
             <li><a routerLink="/vota-tu" (click)="votaTuLobby.open()">Vota tu</a></li>
             <li><a routerLink="/procurar">Procurar</a></li>
+            <li><a routerLink="/empresas">Para empresas</a></li>
           </ul>
         </nav>
         <div>
@@ -128,6 +138,10 @@ const SOURCES = [
           <ul>
             <li><a href="https://www.tribunalconstitucional.pt/tc/partidos.html" target="_blank" rel="noopener">Partidos registados ↗</a></li>
           </ul>
+          <p class="pub">Comissão Europeia</p>
+          <ul>
+            <li><a href="https://transparency-register.europa.eu/" target="_blank" rel="noopener">Registo de Transparência da UE ↗</a></li>
+          </ul>
         </div>
       </div>
     </div></footer>
@@ -136,8 +150,15 @@ const SOURCES = [
   styles: `
     :host { display: block; }
     /* The flag in its real proportions: 2/5 green, 3/5 red. */
-    .masthead { position: sticky; top: 0; z-index: 20; background: var(--bg); }
-    .masthead.compact { box-shadow: 0 2px 12px rgba(15, 61, 42, .08); }
+    /* The header is fixed, not sticky, and .slot holds its expanded height in the page: the shrink animation then
+       re-lays out the header alone, not the whole page under it on every frame. --slot-h / --header-h are set from the
+       class (measure()): the slot keeps the expanded height, --header-h is the slim one the sticky bars below sit under. */
+    .slot { height: var(--slot-h, 72px); }
+    .masthead { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--bg); }
+    /* The shadow lives on a pseudo-element faded by opacity: animating box-shadow itself repaints the header every frame. */
+    .masthead::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+      background: linear-gradient(rgba(15, 61, 42, .08), transparent); }
+    .masthead.compact::after { opacity: 1; }
     .flag { display: flex; height: 5px; }
     .flag .g { flex: none; width: 40%; background: var(--green); transition: width .6s cubic-bezier(.22, .8, .24, 1); }
     .flag .r { flex: 1; background: var(--red); }
@@ -295,11 +316,14 @@ export class AppComponent {
   );
 
   private readonly router = inject(Router);
+  private readonly zone = inject(NgZone);
   private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');
   private readonly searchLink = viewChild.required<ElementRef<HTMLElement>>('searchLink');
   private readonly playLink = viewChild.required<ElementRef<HTMLElement>>('play');
 
   private readonly masthead = viewChild.required<ElementRef<HTMLElement>>('masthead');
+  private readonly mainEl = viewChild.required<ElementRef<HTMLElement>>('main');
+  private readonly autoReveal = inject(AutoRevealService);
 
   /** Where the flag turns from green to red (px from the left); null = the flag's own 2/5. */
   readonly split = signal<number | null>(null);
@@ -340,27 +364,53 @@ export class AppComponent {
 
     // The header's height, as --header-h, so sticky bars and anchored sections land below it.
     afterNextRender(() => {
-      const el = this.masthead().nativeElement;
-      const set = (): void => document.documentElement.style.setProperty('--header-h', el.offsetHeight + 'px');
-      const ro = new ResizeObserver(() => { set(); this.placeFlag(); });
-      ro.observe(el);
-      set();
+      // Every bar on every page rises the first time it is seen (design rule 21).
+      this.autoReveal.start(this.mainEl().nativeElement);
+      const ro = new ResizeObserver(() => { if (this.animating) return; this.measure(); this.placeFlag(); });
+      ro.observe(this.masthead().nativeElement);
+      this.measure();
       this.onNavScroll();
+      this.listenForScroll();
     });
   }
 
   @HostListener('window:resize')
   onResize(): void {
+    this.compactH = 0; // a breakpoint may have changed it; re-read the next time the header is slim
     this.placeFlag();
     this.onNavScroll();
   }
 
-  /** Shrinks after 60px of scroll, grows back above 10px (the gap stops it flickering at the threshold). */
-  @HostListener('window:scroll')
+  /** Shrinks after 60px of scroll, grows back above 10px (the gap stops it flickering at the threshold).
+   *  Listens outside the zone (passive): a scroll event no longer starts a change-detection pass unless the state flips. */
+  private listenForScroll(): void {
+    this.zone.runOutsideAngular(() => addEventListener('scroll', () => this.onScroll(), { passive: true }));
+  }
+
   onScroll(): void {
     const y = scrollY;
-    if (!this.compact() && y > 60) this.compact.set(true);
-    else if (this.compact() && y < 10) this.compact.set(false);
+    const next = !this.compact() && y > 60 ? true : this.compact() && y < 10 ? false : null;
+    if (next === null) return;
+    // Heights are read only once the transition has settled: mid-way they are in between, and would be written as the header's size.
+    this.animating = true;
+    clearTimeout(this.settleTimer);
+    this.settleTimer = setTimeout(() => { this.animating = false; this.measure(); this.placeFlag(); }, 350);
+    this.compact.set(next);
+  }
+
+  private animating = false;
+  private settleTimer: ReturnType<typeof setTimeout> | undefined;
+  private expandedH = 0;
+  private compactH = 0;
+
+  /** The slot keeps the expanded height (the header is out of the page's flow); --header-h is the slim one once it has been seen. A phone's open menu overlays the page instead of pushing it. */
+  private measure(): void {
+    const h = this.masthead().nativeElement.offsetHeight;
+    if (this.compact()) this.compactH = h;
+    else if (!this.menuOpen()) this.expandedH = h;
+    const root = document.documentElement.style;
+    if (this.expandedH) root.setProperty('--slot-h', this.expandedH + 'px');
+    root.setProperty('--header-h', (this.compactH || this.expandedH) + 'px');
   }
 
   onNavScroll(): void {

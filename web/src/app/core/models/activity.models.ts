@@ -38,6 +38,24 @@ export interface InitiativeAuthors {
   signers?: string[];
 }
 
+/**
+ * Where an initiative is on its route (tools/lib/stages.mjs), short form: what every list shows.
+ * The whole route, phase by phase, is in percurso.json (PercursoFile).
+ */
+export interface Stage {
+  /** The words shown, e.g. "Em especialidade", "Rejeitada na generalidade". */
+  label: string;
+  /** How it ended; null = still on its way. */
+  end: 'publicada' | 'rejeitada' | 'retirada' | 'nao-admitida' | 'caducada' | null;
+  /** The stage reached (0-based) of the route's n stages. */
+  i: number;
+  n: number;
+  /** Ended: the day it ended. On its way: the day of its last phase. */
+  date: string | null;
+  /** The rule, attached when the file loads (votes.service / activity.service): not in the JSON. */
+  src?: SourceRef;
+}
+
 export interface Initiative {
   iniId: string;
   type: string;
@@ -53,6 +71,8 @@ export interface Initiative {
   genResult: string | null;
   /** Date of the final overall vote when approved there. */
   finalApproved: string | null;
+  /** Where it is on its route (absent in files built before the Percurso). */
+  stage?: Stage | null;
 }
 
 export interface ProfileCounts {
@@ -94,6 +114,8 @@ export interface ActivityFile {
     latest: SourceRef; approved: SourceRef; profile: SourceRef;
     /** Every initiative of the file (the /iniciativas page). */
     all: SourceRef;
+    /** The stage rule (Initiative.stage). */
+    stage?: SourceRef;
   };
   contested: number;
   governmentVotes: number;
@@ -104,4 +126,26 @@ export interface ActivityFile {
   initiatives: Record<string, Initiative>;
   /** idCadastro → name of every signing deputy (IniAutorDeputados), for the "Deputado" filter (absent in older files). */
   deputyNames?: Record<string, string>;
+}
+
+/**
+ * Shape of public/data/percurso.json (tools/votes.mjs, section 4b): every phase of every initiative.
+ * e = [date, official phase name, stage index into its route (-1: a name the rule does not know), votes];
+ * a vote = [vote id, result, positions (one letter per party in `parties` order: F C A X M, "-" = not in the line), unanime 0/1].
+ */
+export type PercursoVote = [id: string, result: string | null, positions: string | null, unanime: 0 | 1];
+export type PercursoEvent = [date: string | null, fase: string, stage: number, votes: PercursoVote[]];
+
+export interface PercursoFile {
+  generatedAt: string;
+  legislature: string;
+  parties: string[];
+  /** Stage key → its name. */
+  stages: Record<string, string>;
+  /** Route → its stage keys, in order. */
+  routes: Record<string, string[]>;
+  src: SourceRef;
+  voteSrc: SourceRef;
+  sources: Source[];
+  initiatives: Record<string, { r: string; e: PercursoEvent[] }>;
 }

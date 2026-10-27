@@ -37,6 +37,30 @@ jobs:
       - name: Check flag sentences
         run: node tools/check-flags.mjs
 
+      - name: Tests (data rules)
+        run: npm test
+
+      # The pages built from the Portal BASE zips (web/public/derived, not committed). The test site has its own cache (a branch's caches are
+      # not shared with release): the first run is slow, later ones of the same month hit it. It does not run contracts.mjs, so the zips may be
+      # newer than the committed /contratos: that only warns here (VP_DERIVED_STANDALONE).
+      - name: Derived cache key
+        id: dkey
+        run: node tools/derived-key.mjs
+
+      - name: Derived pages (cache)
+        id: dcache
+        uses: actions/cache@v4
+        with:
+          path: web/public/derived
+          key: ${{ steps.dkey.outputs.key }}
+
+      - name: Derived pages (build)
+        run: node --max-old-space-size=4096 tools/derived.mjs || [ $? -eq 3 ]
+        env:
+          VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
+          VP_DERIVED_STANDALONE: '1'
+          VP_DERIVED_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
+
       - name: Build
         run: |
           npm --prefix web ci
@@ -45,7 +69,7 @@ jobs:
       # The test site must stay out of search engines (Workers static assets read _headers).
       - name: No indexing
         run: |
-          printf '/*\n  X-Robots-Tag: noindex\n' > web/dist/relator-web/browser/_headers
+          printf '\n/*\n  X-Robots-Tag: noindex\n' >> web/dist/relator-web/browser/_headers
 
       # Uploads a new version without deploying it; --preview-alias keeps the same address.
       - name: Upload preview

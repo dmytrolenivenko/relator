@@ -1,0 +1,67 @@
+<div class="fin-page">
+<vp-fin-head screen="concorrencia" [files]="[file()]">
+  <ng-container top><vp-fin-counts [items]="plain()" /></ng-container>
+</vp-fin-head>
+@if (file(); as f) {
+
+  <!-- As "O que fez cada partido" on /partidos: one column per kind of contract and year, the part without a tender on top. -->
+  <!-- One chart, four ways to read "is there competition?" (tabs, ?grafico=), one year at a time (?ano=). A column opens its figure. -->
+  @if (chart(); as ch) {
+  <section class="sec" aria-labelledby="h-top">
+    <div class="section-head">
+      <h2 id="h-top">Há concorrência?</h2>
+      @if (ch.ver) { <a class="more-link" routerLink="/contratos" [queryParams]="{ lista: 'categorias', ver: ch.ver }" fragment="lista">Por categoria ›</a> }
+    </div>
+    <vp-switch label="Ver" [options]="views" [value]="view()" [tabsOnPhone]="true" (pick)="setChart({ grafico: $event })" />
+    @if (!ch.byYear) {
+      <div class="choice" role="group" aria-label="Ano">
+        @for (y of chartYears(); track y) { <button type="button" [class.on]="y === chartYear()" [attr.aria-pressed]="y === chartYear()" (click)="setChart({ ano: y })">{{ y }}</button> }
+      </div>
+    }
+    <p class="wk-when"><b>{{ ch.big }}</b> {{ ch.text }}@if (ch.info) {<vp-info label="Sobre este gráfico">{{ ch.info }}</vp-info>}</p>
+    <div class="wk-chart solid" [class.named]="ch.named" role="group" [attr.aria-label]="ch.label">
+      @for (c of ch.cols; track c.key) {
+        <div class="wk-col" [class.hi]="c.hi" [class.gs]="c.gs">
+          <span class="wk-n">{{ c.top }}</span>
+          <div class="wk-stack" [style.height.%]="c.h">
+            @for (g of c.segs; track g.cls) {
+              @if (g.n) { <button type="button" [class]="'wk-seg ' + g.cls" [style.flex-grow]="g.n" [title]="(c.aria ?? c.label) + ': ' + g.title" [attr.aria-label]="(c.aria ?? c.label) + ': ' + g.title" (click)="openFigure(ch.fig)"></button> }
+            }
+          </div>
+          <button type="button" class="wk-day" [attr.aria-label]="c.aria ?? c.label" (click)="openFigure(ch.fig)">{{ c.label }}@if (c.group) { <b class="wk-g">{{ c.group }}</b> }</button>
+        </div>
+      }
+    </div>
+    <ul class="wk-legend">@for (l of ch.legend; track l.cls) { <li><i [class]="l.cls"></i>{{ l.label }}</li> }</ul>
+  </section>
+  }
+
+  <!-- The six strongest figures as compact rows, the others under "Mais gráficos". A chip narrows them to one subject. -->
+  <section class="sec" aria-label="Todos os gráficos">
+  <span id="lista" class="anchor"></span>
+  <!-- The same bar on every Finanças list: search, narrowing, Limpar; pinned while the list scrolls. -->
+  <div class="filter-bar">
+    <div class="choice" role="group" aria-label="Assunto">
+      <button type="button" [class.on]="!topic()" [attr.aria-pressed]="!topic()" (click)="setTopic(null)">Todos <b>{{ total() }}</b></button>
+      @for (t of topics(); track t.key) {
+        <button type="button" [class.on]="topic() === t.key" [attr.aria-pressed]="topic() === t.key" (click)="setTopic(t.key)">{{ t.label }} <b>{{ t.n }}</b></button>
+      }
+    </div>
+    <label class="search"><span class="sr-only">Procurar um gráfico</span>
+      <input type="search" [value]="q()" (input)="q.set($any($event.target).value)" placeholder="Procurar um gráfico" autocomplete="off">
+    </label>
+    @if (topic() || q().trim()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+  </div>
+  <p class="hits" role="status"><b>{{ shown() }}</b> {{ shown() === 1 ? 'gráfico' : 'gráficos' }}@if (topicNow(); as t) { sobre {{ t.label.toLowerCase() }}. } @else { em {{ topics().length }} assuntos }</p>
+  <vp-baro-questions [file]="f" [topic]="topic() ?? ''" [query]="q()" />
+  @if (!shown()) { <p class="hint">Nenhum gráfico com «{{ q() }}». <button type="button" class="link" (click)="clear()">Limpar</button></p> }
+
+  </section>
+
+  <vp-fin-next screen="concorrencia" [extra]="[{ label: 'Que ministérios compram mais sem concurso', link: '/contratos' }]">Fontes: Portal BASE@if (day(); as d) {, publicado em {{ date(d) }}}. Só observações: contagens e partes lado a lado, sem dizer porquê.</vp-fin-next>
+} @else if (file() === null) {
+  <p class="hint">Os números da concorrência não estão disponíveis.</p>
+} @else {
+  <p class="loading" data-loading>A carregar…</p>
+}
+</div>

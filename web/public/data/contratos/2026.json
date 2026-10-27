@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-10-15T13:51:35.031Z",
+  "generatedAt": "2026-10-27T10:47:56.183Z",
   "year": 2026,
-  "count": 189783,
-  "total": 16362177634.37,
+  "count": 198668,
+  "total": 16655115887.09,
   "totalSrc": {
-    "source": "base-2026:36b8e32410e0",
+    "source": "base-2026:2ac78c54690f",
     "field": "precoContratual",
-    "rule": "Soma do preço contratual (precoContratual) de todos os contratos do ficheiro do ano."
+    "rule": "Soma do preço contratual (precoContratual) de todos os contratos do ficheiro do ano; um idcontrato repetido conta uma vez."
   },
   "noTender": {
-    "amount": 2646477751.89,
-    "count": 79562,
+    "amount": 2778260419.74,
+    "count": 83972,
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "tipoprocedimento, precoContratual",
-      "rule": "Contratos cujo procedimento (tipoprocedimento) tem «ajuste direto» no nome: adjudicados sem concurso."
+      "rule": "Contratos cujo procedimento (tipoprocedimento) tem «ajuste direto» no nome: adjudicados sem concurso. Um idcontrato repetido conta uma vez."
     }
   },
   "procedures": {
@@ -22,49 +22,49 @@
       {
         "key": "Concurso público",
         "name": "Concurso público",
-        "amount": 7988920782.65,
-        "count": 30600
+        "amount": 7993423630.95,
+        "count": 31300
       },
       {
         "key": "Ajuste Direto Regime Geral",
         "name": "Ajuste Direto Regime Geral",
-        "amount": 2642039257.23,
-        "count": 79051
+        "amount": 2773718052.11,
+        "count": 83440
       },
       {
         "key": "Ao abrigo de acordo-quadro (art.º 259.º)",
         "name": "Ao abrigo de acordo-quadro (art.º 259.º)",
-        "amount": 2403288588.54,
-        "count": 27761
+        "amount": 2450484423.73,
+        "count": 29319
       },
       {
         "key": "Consulta Prévia",
         "name": "Consulta Prévia",
-        "amount": 968699658.9,
-        "count": 30385
+        "amount": 1011187209.03,
+        "count": 31617
       },
       {
         "key": "Contratação excluída II",
         "name": "Contratação excluída II",
-        "amount": 907502284.89,
-        "count": 14539
+        "amount": 941789208.82,
+        "count": 15204
       },
       {
         "key": "Ao abrigo de acordo-quadro (art.º 258.º)",
         "name": "Ao abrigo de acordo-quadro (art.º 258.º)",
-        "amount": 634328778.53,
-        "count": 4759
+        "amount": 646458837.08,
+        "count": 4971
       }
     ],
     "others": {
-      "amount": 817398283.63,
-      "count": 2688,
+      "amount": 838054525.37,
+      "count": 2817,
       "groups": 12
     },
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "tipoprocedimento, precoContratual",
-      "rule": "Tipo de procedimento (tipoprocedimento), como está no ficheiro. Soma do preço contratual."
+      "rule": "Tipo de procedimento (tipoprocedimento), como está no ficheiro. Soma do preço contratual. Um idcontrato repetido conta uma vez."
     }
   },
   "bodies": {
@@ -72,85 +72,85 @@
       {
         "key": "503933813",
         "name": "Infraestruturas de Portugal, SA",
-        "amount": 1095407899.57,
-        "count": 601
+        "amount": 1070843295.63,
+        "count": 641
       },
       {
         "key": "508481287",
         "name": "Unidade Local de Saúde de Santa Maria, E. P. E.",
-        "amount": 523948324.98,
-        "count": 4204
+        "amount": 530859235.38,
+        "count": 4325
       },
       {
         "key": "510103448",
         "name": "Unidade Local de Saúde de Coimbra, E. P. E.",
-        "amount": 422363286.13,
-        "count": 4023
+        "amount": 436933649.33,
+        "count": 4201
       },
       {
         "key": "517392259",
         "name": "Unidade Local de Saúde de Santo António, E. P. E.",
-        "amount": 397214907.13,
-        "count": 1257
+        "amount": 401276757.71,
+        "count": 1305
       },
       {
         "key": "508080142",
         "name": "Unidade Local de Saúde de São José, E. P. E.",
-        "amount": 359344026.6,
-        "count": 3235
+        "amount": 363773666.37,
+        "count": 3330
       },
       {
         "key": "506362299",
         "name": "Instituto Português de Oncologia do Porto Francisco Gentil, EPE",
-        "amount": 264661374.24,
-        "count": 8936
+        "amount": 271490937.48,
+        "count": 9525
       },
       {
         "key": "509821197",
         "name": "Unidade Local de Saúde de São João, EPE",
-        "amount": 236702571.75,
-        "count": 1371
+        "amount": 241502535.54,
+        "count": 1408
       },
       {
         "key": "507618319",
         "name": "Unidade Local de Saúde de Lisboa Ocidental, E. P. E.",
-        "amount": 233819623.7,
-        "count": 1895
+        "amount": 239001126,
+        "count": 1967
       },
       {
         "key": "512012032",
         "name": "EDA - Electricidade dos Açores, SA",
-        "amount": 198320280.35,
-        "count": 70
+        "amount": 199085040.81,
+        "count": 77
       },
       {
         "key": "515545180",
         "name": "Unidade Local Saúde de Braga, E.P.E.",
-        "amount": 191397575.83,
-        "count": 1721
-      },
-      {
-        "key": "505187531",
-        "name": "Município de Cascais",
-        "amount": 181340398.09,
-        "count": 414
+        "amount": 194112701.49,
+        "count": 1751
       },
       {
         "key": "510745997",
         "name": "Unidade Local de Saúde do Algarve, EPE",
-        "amount": 179233888.62,
-        "count": 2766
+        "amount": 179862907.25,
+        "count": 2807
+      },
+      {
+        "key": "505187531",
+        "name": "Município de Cascais",
+        "amount": 178924523.04,
+        "count": 426
       }
     ],
     "others": {
-      "amount": 12078423477.38,
-      "count": 159290,
-      "groups": 4332
+      "amount": 12347449511.06,
+      "count": 166905,
+      "groups": 4416
     },
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "adjudicante (NIF - nome), precoContratual",
-      "rule": "Agrupado pelo NIF da entidade adjudicante; o nome é a grafia mais frequente desse NIF no ficheiro. Soma do preço contratual."
+      "rule": "Agrupado pelo NIF da entidade adjudicante; o nome é a grafia mais frequente desse NIF no ficheiro. Soma do preço contratual. Um idcontrato repetido conta uma vez."
     }
   },
   "what": {
@@ -158,85 +158,85 @@
       {
         "key": "33",
         "name": "Equipamento médico, medicamentos e produtos para cuidados pessoais",
-        "amount": 4062527767.51,
-        "count": 59016
+        "amount": 4156992876.08,
+        "count": 61613
       },
       {
         "key": "45",
         "name": "Construção",
-        "amount": 3706419537.88,
-        "count": 9343
+        "amount": 3766377886.31,
+        "count": 9830
       },
       {
         "key": "09",
         "name": "Produtos petrolíferos, combustíveis, electricidade e outras fontes de energia",
-        "amount": 1015321135.79,
-        "count": 1892
+        "amount": 946971190.64,
+        "count": 1924
       },
       {
         "key": "90",
         "name": "Serviços relativos a águas residuais, resíduos, limpeza e ambiente",
-        "amount": 720210931.32,
-        "count": 4502
+        "amount": 738384459,
+        "count": 4673
       },
       {
         "key": "79",
         "name": "Serviços a empresas: direito, comercialização, consultoria, recrutamento, impressão e segurança",
-        "amount": 596299677.03,
-        "count": 11959
-      },
-      {
-        "key": "34",
-        "name": "Equipamento e produtos auxiliares de transporte",
-        "amount": 584613442.86,
-        "count": 3746
+        "amount": 617647733.51,
+        "count": 12530
       },
       {
         "key": "72",
         "name": "Serviços de TI: consultoria, desenvolvimento de software, Internet e apoio",
-        "amount": 529510118.85,
-        "count": 6555
+        "amount": 553988180.97,
+        "count": 6846
+      },
+      {
+        "key": "34",
+        "name": "Equipamento e produtos auxiliares de transporte",
+        "amount": 550867118.68,
+        "count": 3872
       },
       {
         "key": "50",
         "name": "Serviços de reparação e manutenção",
-        "amount": 525829350.11,
-        "count": 8486
+        "amount": 549906303.62,
+        "count": 8840
       },
       {
         "key": "71",
         "name": "Serviços de arquitectura, construção, engenharia e inspecção",
-        "amount": 476397475.28,
-        "count": 6782
+        "amount": 499975953.18,
+        "count": 7145
       },
       {
         "key": "85",
         "name": "Serviços de saúde e acção social",
-        "amount": 437568185.95,
-        "count": 5470
+        "amount": 461315367.79,
+        "count": 5724
       },
       {
         "key": "39",
         "name": "Mobiliário (incl. de escritório), acessórios, aparelhos domésticos (excl. iluminação) e produtos de limpeza",
-        "amount": 318866119.87,
-        "count": 5682
+        "amount": 319671153.41,
+        "count": 5872
       },
       {
         "key": "60",
         "name": "Serviços de transporte (excl. transporte de resíduos)",
-        "amount": 309018321.98,
-        "count": 3437
+        "amount": 317754265.14,
+        "count": 3750
       }
     ],
     "others": {
-      "amount": 3079595569.94,
-      "count": 62913,
+      "amount": 3175263398.76,
+      "count": 66049,
       "groups": 34
     },
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "cpv, precoContratual",
-      "rule": "Divisão CPV = os 2 primeiros dígitos do código CPV do contrato (o primeiro, se houver vários); nome da lista oficial de códigos CPV. Soma do preço contratual."
+      "rule": "Divisão CPV = os 2 primeiros dígitos do código CPV do contrato (o primeiro, se houver vários); nome da lista oficial de códigos CPV. Soma do preço contratual. Um idcontrato repetido conta uma vez."
     },
     "namesSrc": {
       "source": "cpv:52b95afd3a03",
@@ -248,116 +248,116 @@
       {
         "key": "sem-concelho",
         "name": "Sem concelho indicado",
-        "amount": 3475406000.58,
-        "count": 26663
+        "amount": 3572719736.48,
+        "count": 27905
       },
       {
         "key": "Lisboa|Lisboa",
         "name": "Lisboa",
-        "amount": 2511882885.86,
-        "count": 26252,
+        "amount": 2536288070.56,
+        "count": 27590,
         "note": "Lisboa"
       },
       {
         "key": "Porto|Porto",
         "name": "Porto",
-        "amount": 1183020418.26,
-        "count": 15862,
+        "amount": 1200410784.36,
+        "count": 16711,
         "note": "Porto"
       },
       {
         "key": "sem-um-concelho",
         "name": "Vários concelhos",
-        "amount": 1007183558.61,
-        "count": 2330
+        "amount": 949008446.98,
+        "count": 2402
       },
       {
         "key": "Coimbra|Coimbra",
         "name": "Coimbra",
-        "amount": 680942540.11,
-        "count": 8489,
+        "amount": 693542880.47,
+        "count": 8873,
         "note": "Coimbra"
       },
       {
         "key": "Região Autónoma da Madeira|Funchal",
         "name": "Funchal",
-        "amount": 333889072.84,
-        "count": 2506,
+        "amount": 356931194.92,
+        "count": 2617,
         "note": "Região Autónoma da Madeira"
       },
       {
         "key": "Braga|Braga",
         "name": "Braga",
-        "amount": 311032871.56,
-        "count": 4528,
+        "amount": 316720857.61,
+        "count": 4707,
         "note": "Braga"
       },
       {
         "key": "Lisboa|Cascais",
         "name": "Cascais",
-        "amount": 272071955.02,
-        "count": 1299,
+        "amount": 266877103.64,
+        "count": 1372,
         "note": "Lisboa"
       },
       {
         "key": "Setúbal|Almada",
         "name": "Almada",
-        "amount": 248333484.14,
-        "count": 5790,
+        "amount": 253578094.42,
+        "count": 6049,
         "note": "Setúbal"
-      },
-      {
-        "key": "Lisboa|Loures",
-        "name": "Loures",
-        "amount": 223360851.61,
-        "count": 1999,
-        "note": "Lisboa"
       },
       {
         "key": "Leiria|Leiria",
         "name": "Leiria",
-        "amount": 206098686.31,
-        "count": 2988,
+        "amount": 214402311.37,
+        "count": 3197,
         "note": "Leiria"
       },
       {
-        "key": "Porto|Vila Nova de Gaia",
-        "name": "Vila Nova de Gaia",
-        "amount": 201911405.72,
-        "count": 4995,
-        "note": "Porto"
+        "key": "Lisboa|Amadora",
+        "name": "Amadora",
+        "amount": 206723639.23,
+        "count": 3031,
+        "note": "Lisboa"
+      },
+      {
+        "key": "Lisboa|Loures",
+        "name": "Loures",
+        "amount": 204344661.58,
+        "count": 2150,
+        "note": "Lisboa"
       }
     ],
     "others": {
-      "amount": 5707043903.75,
-      "count": 86082,
+      "amount": 5883568105.47,
+      "count": 92064,
       "groups": 309
     },
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "localExecucao, precoContratual",
-      "rule": "Concelho do local de execução (localExecucao = \"País, Distrito, Concelho\", um ou mais). Um só concelho: esse concelho. Vários: «Vários concelhos». Sem concelho: «Sem concelho indicado». Soma do preço contratual."
+      "rule": "Concelho do local de execução (localExecucao = \"País, Distrito, Concelho\", um ou mais). Um só concelho: esse concelho. Vários: «Vários concelhos». Sem concelho: «Sem concelho indicado». Soma do preço contratual. Um idcontrato repetido conta uma vez."
     }
   },
   "suppliers": {
     "rows": [
       {
-        "key": "502124083",
-        "name": "Iberdrola Clientes Portugal Unipessoal",
-        "amount": 244129357.63,
-        "count": 164
+        "key": "500189412",
+        "name": "JANSSEN CILAG FARMACEUTICA, LDA.",
+        "amount": 234451698.07,
+        "count": 618
       },
       {
-        "key": "500189412",
-        "name": "JANSSEN CILAG FARMACEUTICA, LDA",
-        "amount": 229954135.04,
-        "count": 592
+        "key": "500697370",
+        "name": "Petrogal, S.A.",
+        "amount": 198258432.08,
+        "count": 537
       },
       {
         "key": "500233810",
         "name": "ROCHE FARMACÊUTICA QUIMICA, LDA.",
-        "amount": 190508115.81,
-        "count": 430
+        "amount": 195028219.24,
+        "count": 451
       },
       {
         "key": "514799633",
@@ -366,16 +366,10 @@
         "count": 8
       },
       {
-        "key": "500697370",
-        "name": "Petrogal, S.A.",
-        "amount": 179912036.27,
-        "count": 517
-      },
-      {
         "key": "501323325",
         "name": "Uniself - Sociedade de Restaurantes Públicos e Privados, S.A.",
-        "amount": 174181074.58,
-        "count": 94
+        "amount": 175737354.49,
+        "count": 100
       },
       {
         "key": "512033838",
@@ -390,43 +384,49 @@
         "count": 1
       },
       {
-        "key": "500063524",
-        "name": "NOVARTIS FARMA-PROD.FARMACÊUTICOS,SA.",
-        "amount": 150518636.53,
-        "count": 547
-      },
-      {
-        "key": "500191360",
-        "name": "MERCK SHARP DOHME",
-        "amount": 147807054.62,
-        "count": 305
+        "key": "502124083",
+        "name": "Iberdrola Clientes Portugal Unipessoal",
+        "amount": 160161531.89,
+        "count": 152
       },
       {
         "key": "500900469",
         "name": "Serviço de Utilização Comum dos Hospitais",
-        "amount": 142533111.47,
-        "count": 331
+        "amount": 153825056.09,
+        "count": 349
       },
       {
-        "key": "500097488",
-        "name": "Teixeira Duarte - Engenharia e Construções, S.A.",
-        "amount": 140185990.92,
-        "count": 16
+        "key": "500063524",
+        "name": "NOVARTIS FARMA-PROD.FARMACÊUTICOS,SA.",
+        "amount": 152222777.87,
+        "count": 564
+      },
+      {
+        "key": "500191360",
+        "name": "MERCK SHARP DOHME",
+        "amount": 150768024.83,
+        "count": 326
+      },
+      {
+        "key": "503604704",
+        "name": "GILEAD SCIENCES LDA.",
+        "amount": 141920279.39,
+        "count": 309
       }
     ],
     "others": {
-      "amount": 13487579818.93,
-      "count": 166134,
-      "groups": 28093
+      "amount": 13790589128.05,
+      "count": 173309,
+      "groups": 28958
     },
     "individuals": {
-      "amount": 748499382.28,
-      "count": 22218
+      "amount": 775721464.84,
+      "count": 23537
     },
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "adjudicatarios (NIF - nome), precoContratual",
-      "rule": "Agrupado pelo NIF do adjudicatário; com vários adjudicatários, o preço é dividido em partes iguais. Adjudicatários sem NIF no ficheiro (em regra pessoas singulares) somados numa só linha, sem nomes."
+      "rule": "Agrupado pelo NIF do adjudicatário; com vários adjudicatários, o preço é dividido em partes iguais. Adjudicatários sem NIF no ficheiro (em regra pessoas singulares) somados numa só linha, sem nomes. Um idcontrato repetido conta uma vez."
     }
   },
   "noTenderBodies": {
@@ -434,121 +434,121 @@
       {
         "key": "503933813",
         "name": "Infraestruturas de Portugal, SA",
-        "amount": 237817914.27,
-        "count": 264,
-        "share": 22,
-        "of": 1095407899.57,
-        "note": "22% de 1095,4 M€"
+        "amount": 264762230.21,
+        "count": 283,
+        "share": 25,
+        "of": 1070843295.63,
+        "note": "25% de 1070,8 M€"
       },
       {
         "key": "510103448",
         "name": "Unidade Local de Saúde de Coimbra, E. P. E.",
-        "amount": 142074454.87,
-        "count": 2592,
-        "share": 34,
-        "of": 422363286.13,
-        "note": "34% de 422,4 M€"
+        "amount": 151992283.44,
+        "count": 2715,
+        "share": 35,
+        "of": 436933649.33,
+        "note": "35% de 436,9 M€"
       },
       {
         "key": "508481287",
         "name": "Unidade Local de Saúde de Santa Maria, E. P. E.",
-        "amount": 98983391.13,
-        "count": 880,
+        "amount": 100334029.92,
+        "count": 917,
         "share": 19,
-        "of": 523948324.98,
-        "note": "19% de 523,9 M€"
+        "of": 530859235.38,
+        "note": "19% de 530,9 M€"
       },
       {
         "key": "506362299",
         "name": "Instituto Português de Oncologia do Porto Francisco Gentil, EPE",
-        "amount": 78945505.91,
-        "count": 8275,
+        "amount": 80978131.91,
+        "count": 8843,
         "share": 30,
-        "of": 264661374.24,
-        "note": "30% de 264,7 M€"
+        "of": 271490937.48,
+        "note": "30% de 271,5 M€"
       },
       {
         "key": "515545180",
         "name": "Unidade Local Saúde de Braga, E.P.E.",
-        "amount": 69705125.13,
-        "count": 760,
+        "amount": 70786450.45,
+        "count": 775,
         "share": 36,
-        "of": 191397575.83,
-        "note": "36% de 191,4 M€"
+        "of": 194112701.49,
+        "note": "36% de 194,1 M€"
       },
       {
         "key": "508080142",
         "name": "Unidade Local de Saúde de São José, E. P. E.",
-        "amount": 65075597.99,
-        "count": 648,
+        "amount": 65353270.24,
+        "count": 672,
         "share": 18,
-        "of": 359344026.6,
-        "note": "18% de 359,3 M€"
+        "of": 363773666.37,
+        "note": "18% de 363,8 M€"
       },
       {
         "key": "600012662",
         "name": "Ministério da Defesa Nacional - Marinha",
-        "amount": 60025111.67,
-        "count": 692,
-        "share": 45,
-        "of": 133268406.1,
-        "note": "45% de 133,3 M€"
+        "amount": 60753028.31,
+        "count": 724,
+        "share": 44,
+        "of": 137059037.65,
+        "note": "44% de 137,1 M€"
       },
       {
         "key": "509821197",
         "name": "Unidade Local de Saúde de São João, EPE",
-        "amount": 58988760.94,
-        "count": 724,
+        "amount": 60352584.5,
+        "count": 746,
         "share": 25,
-        "of": 236702571.75,
-        "note": "25% de 236,7 M€"
+        "of": 241502535.54,
+        "note": "25% de 241,5 M€"
       },
       {
         "key": "508142156",
         "name": "Unidade Local de Saúde de Gaia/Espinho, EPE",
-        "amount": 47944699.81,
-        "count": 2432,
-        "share": 32,
-        "of": 147642975.06,
-        "note": "32% de 147,6 M€"
+        "amount": 49215628.68,
+        "count": 2560,
+        "share": 33,
+        "of": 149940830.99,
+        "note": "33% de 149,9 M€"
       },
       {
         "key": "517392259",
         "name": "Unidade Local de Saúde de Santo António, E. P. E.",
-        "amount": 42722205.63,
-        "count": 213,
+        "amount": 43763373.73,
+        "count": 219,
         "share": 11,
-        "of": 397214907.13,
-        "note": "11% de 397,2 M€"
+        "of": 401276757.71,
+        "note": "11% de 401,3 M€"
       },
       {
         "key": "510745997",
         "name": "Unidade Local de Saúde do Algarve, EPE",
-        "amount": 39432301.39,
-        "count": 1439,
+        "amount": 39680008.89,
+        "count": 1470,
         "share": 22,
-        "of": 179233888.62,
-        "note": "22% de 179,2 M€"
+        "of": 179862907.25,
+        "note": "22% de 179,9 M€"
       },
       {
         "key": "507618319",
         "name": "Unidade Local de Saúde de Lisboa Ocidental, E. P. E.",
-        "amount": 34726041.48,
-        "count": 451,
+        "amount": 36960517.6,
+        "count": 470,
         "share": 15,
-        "of": 233819623.7,
-        "note": "15% de 233,8 M€"
+        "of": 239001126,
+        "note": "15% de 239 M€"
       }
     ],
     "others": {
-      "amount": 1546796797.74,
-      "count": 50695,
-      "groups": 870
+      "amount": 1627514589.17,
+      "count": 53787,
+      "groups": 889
     },
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "adjudicante, tipoprocedimento, precoContratual",
-      "rule": "Por NIF da entidade adjudicante: soma do preço dos contratos por ajuste direto, e essa soma ÷ tudo o que a entidade contratou no ano. Só entidades com pelo menos 1 milhão de euros contratados no ano."
+      "rule": "Por NIF da entidade adjudicante: soma do preço dos contratos por ajuste direto, e essa soma ÷ tudo o que a entidade contratou no ano. Só entidades com pelo menos 1 milhão de euros contratados no ano. Um idcontrato repetido conta uma vez."
     }
   },
   "months": {
@@ -556,62 +556,62 @@
       {
         "key": "1",
         "name": "janeiro",
-        "amount": 1458725472.69,
-        "count": 22476
+        "amount": 1460013680.76,
+        "count": 22597
       },
       {
         "key": "2",
         "name": "fevereiro",
-        "amount": 1792706685.85,
-        "count": 22900
+        "amount": 1777546635.56,
+        "count": 23085
       },
       {
         "key": "3",
         "name": "março",
-        "amount": 2052749211.06,
-        "count": 24832
+        "amount": 2021948276.48,
+        "count": 24926
       },
       {
         "key": "4",
         "name": "abril",
-        "amount": 2626181583.2,
-        "count": 23129
+        "amount": 2625714104.92,
+        "count": 23186
       },
       {
         "key": "5",
         "name": "maio",
-        "amount": 1932588912.31,
-        "count": 22503
+        "amount": 1933459244.26,
+        "count": 22579
       },
       {
         "key": "6",
         "name": "junho",
-        "amount": 1675872898.78,
-        "count": 20810
+        "amount": 1674572583.1,
+        "count": 20982
       },
       {
         "key": "7",
         "name": "julho",
-        "amount": 2289528319.76,
-        "count": 21080
+        "amount": 2171922591.52,
+        "count": 21249
       },
       {
         "key": "8",
         "name": "agosto",
-        "amount": 1217557775.99,
-        "count": 15672
+        "amount": 1205468066.44,
+        "count": 16300
       },
       {
         "key": "9",
         "name": "setembro",
-        "amount": 1165397380.91,
-        "count": 14115
+        "amount": 1229820112.16,
+        "count": 16099
       },
       {
         "key": "10",
         "name": "outubro",
-        "amount": 146815271.32,
-        "count": 1764
+        "amount": 550492596.42,
+        "count": 7142
       },
       {
         "key": "11",
@@ -628,13 +628,13 @@
     ],
     "others": {
       "amount": 0,
-      "count": 502,
+      "count": 523,
       "groups": 0
     },
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "dataCelebracaoContrato, precoContratual",
-      "rule": "Mês da data de celebração do contrato (dataCelebracaoContrato), só para datas desse ano. Soma do preço contratual."
+      "rule": "Mês da data de celebração do contrato (dataCelebracaoContrato), só para datas desse ano. Soma do preço contratual. Um idcontrato repetido conta uma vez."
     }
   },
   "biggest": {
@@ -749,20 +749,6 @@
         "url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=15711944"
       },
       {
-        "id": "15711944",
-        "price": 66809160,
-        "what": "Empreitada IP8(A26) - LIGAÇÃO ENTRE SINES E A A2 - LANÇO RONCÃO / GRÂNDOLA NORTE (IC1) - AUMENTO DE CAPACIDADE",
-        "body": "Infraestruturas de Portugal, SA",
-        "suppliers": [
-          "Construções JJR & Filhos, SA",
-          "Tecnovia Sociedade de Empreitadas S.A."
-        ],
-        "procedure": "Concurso público",
-        "date": "16/09/2026",
-        "cpv": "Construção",
-        "url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=15711944"
-      },
-      {
         "id": "15425782",
         "price": 65000000,
         "what": "Prestação de serviços de manutenção para 25 Locomotivas Elétricas 5600",
@@ -774,10 +760,24 @@
         "date": "30/07/2026",
         "cpv": "Serviços de reparação e manutenção",
         "url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=15425782"
+      },
+      {
+        "id": "14093020",
+        "price": 62499722,
+        "what": "Exploração dos serviços aéreos regulares, em regime de concessão, nas rotas Lisboa/ Horta/Lisboa, Funchal/Ponta Delgada/Funchal, Lisboa/Santa Maria/Lisboa, Lisboa/Pico/Lisboa e Funchal/Terceira/Funchal",
+        "body": "Gabinete do Secretário de Estado das Infraestruturas",
+        "suppliers": [
+          "SATA Internacional - Azores Airlines, S.A.",
+          "TAP PORTUGAL"
+        ],
+        "procedure": "Concurso público",
+        "date": "13/03/2026",
+        "cpv": "Serviços de transporte (excl. transporte de resíduos)",
+        "url": "https://www.base.gov.pt/Base4/pt/detalhe/?type=contratos&id=14093020"
       }
     ],
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "idcontrato, objectoContrato, adjudicante, adjudicatarios, tipoprocedimento, dataCelebracaoContrato, precoContratual",
       "rule": "Os contratos com o maior preço contratual do ano. Ficam de fora os que têm um adjudicatário sem NIF no ficheiro (em regra pessoas singulares), para não mostrar nomes de pessoas."
     }
@@ -787,97 +787,97 @@
       {
         "key": "505187531",
         "name": "Município de Cascais",
-        "amount": 80465790.23,
-        "count": 68,
-        "note": "68 de 219 concursos"
+        "amount": 81466244.51,
+        "count": 73,
+        "note": "73 de 224 concursos"
       },
       {
         "key": "500498601",
         "name": "CP - Comboios de Portugal, EPE",
         "amount": 74369409.47,
         "count": 45,
-        "note": "45 de 90 concursos"
+        "note": "45 de 92 concursos"
       },
       {
         "key": "506362299",
         "name": "Instituto Português de Oncologia do Porto Francisco Gentil, EPE",
-        "amount": 58240998.44,
-        "count": 50,
-        "note": "50 de 232 concursos"
+        "amount": 61697660.91,
+        "count": 52,
+        "note": "52 de 241 concursos"
       },
       {
         "key": "511228848",
         "name": "Serviço de Saúde da Região Autónoma da Madeira, EPERAM (SESARAM, EPERAM)",
-        "amount": 55011213.65,
-        "count": 417,
-        "note": "417 de 1262 concursos"
+        "amount": 56066121.61,
+        "count": 429,
+        "note": "429 de 1296 concursos"
       },
       {
         "key": "600010686",
         "name": "Estado Maior da Força Aérea",
-        "amount": 43833789.99,
-        "count": 56,
-        "note": "56 de 295 concursos"
+        "amount": 43976553.05,
+        "count": 61,
+        "note": "61 de 311 concursos"
       },
       {
         "key": "600012662",
         "name": "Ministério da Defesa Nacional - Marinha",
-        "amount": 38516525.93,
-        "count": 228,
-        "note": "228 de 603 concursos"
+        "amount": 39609025.25,
+        "count": 241,
+        "note": "241 de 631 concursos"
       },
       {
         "key": "508481287",
         "name": "Unidade Local de Saúde de Santa Maria, E. P. E.",
-        "amount": 36929832.12,
-        "count": 280,
-        "note": "280 de 992 concursos"
+        "amount": 38015868.43,
+        "count": 292,
+        "note": "292 de 1035 concursos"
       },
       {
         "key": "505176300",
         "name": "Águas do Algarve, SA",
-        "amount": 35892572.24,
-        "count": 53,
-        "note": "53 de 104 concursos"
+        "amount": 36343088.24,
+        "count": 54,
+        "note": "54 de 105 concursos"
       },
       {
         "key": "508080142",
         "name": "Unidade Local de Saúde de São José, E. P. E.",
-        "amount": 33177677.48,
-        "count": 213,
-        "note": "213 de 747 concursos"
+        "amount": 33719038.82,
+        "count": 223,
+        "note": "223 de 785 concursos"
       },
       {
         "key": "510103448",
         "name": "Unidade Local de Saúde de Coimbra, E. P. E.",
-        "amount": 32871096.3,
-        "count": 54,
-        "note": "54 de 194 concursos"
+        "amount": 33084790.49,
+        "count": 60,
+        "note": "60 de 205 concursos"
       },
       {
         "key": "503933813",
         "name": "Infraestruturas de Portugal, SA",
-        "amount": 31722818.92,
-        "count": 75,
-        "note": "75 de 304 concursos"
+        "amount": 32045120.92,
+        "count": 78,
+        "note": "78 de 324 concursos"
       },
       {
         "key": "500745471",
         "name": "Santa Casa da Misericórdia de Lisboa",
-        "amount": 27222270.87,
-        "count": 126,
-        "note": "126 de 714 concursos"
+        "amount": 28087122.87,
+        "count": 133,
+        "note": "133 de 720 concursos"
       }
     ],
     "others": {
-      "amount": 1792858525.09,
-      "count": 19980,
-      "groups": 2179
+      "amount": 1860373747.29,
+      "count": 20781,
+      "groups": 2225
     },
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "adjudicante, tipoprocedimento, concorrentes, precoContratual",
-      "rule": "Por NIF da entidade adjudicante: soma do preço dos contratos com concorrência prevista (sem ajuste direto) e a lista de concorrentes preenchida que tiveram um único concorrente; ao lado, quantos foram de todos os desse tipo da entidade."
+      "rule": "Por NIF da entidade adjudicante: soma do preço dos contratos com concorrência prevista (sem ajuste direto) e a lista de concorrentes preenchida que tiveram um único concorrente; ao lado, quantos foram de todos os desse tipo da entidade. Um idcontrato repetido conta uma vez."
     }
   },
   "smeSuppliers": {
@@ -891,56 +891,56 @@
       {
         "key": "501323325",
         "name": "Uniself - Sociedade de Restaurantes Públicos e Privados, S.A.",
-        "amount": 133757615.63,
-        "count": 60
+        "amount": 134859072.98,
+        "count": 64
       },
       {
         "key": "500189412",
         "name": "JANSSEN CILAG FARMACEUTICA, LDA.",
-        "amount": 132558338.73,
-        "count": 321
+        "amount": 134607574.78,
+        "count": 337
       },
       {
         "key": "500233810",
         "name": "ROCHE FARMACÊUTICA QUIMICA, LDA.",
-        "amount": 101852189.58,
-        "count": 236
+        "amount": 104291977.16,
+        "count": 246
       },
       {
         "key": "500900469",
         "name": "Serviço de Utilização Comum dos Hospitais",
-        "amount": 88933208,
-        "count": 227
+        "amount": 95308722.89,
+        "count": 238
       },
       {
         "key": "500191360",
         "name": "MERCK SHARP DOHME",
-        "amount": 88836098.4,
-        "count": 147
-      },
-      {
-        "key": "500063524",
-        "name": "NOVARTIS FARMA-PROD.FARMACÊUTICOS,SA.",
-        "amount": 77292903.41,
-        "count": 288
+        "amount": 89760521.42,
+        "count": 154
       },
       {
         "key": "504223933",
         "name": "Medtronic Portugal, Lda.",
-        "amount": 75922983,
-        "count": 765
+        "amount": 77808886.4,
+        "count": 790
+      },
+      {
+        "key": "500063524",
+        "name": "NOVARTIS FARMA-PROD.FARMACÊUTICOS,SA.",
+        "amount": 77516837.87,
+        "count": 297
       },
       {
         "key": "503531588",
         "name": "Lusopalex - Produtos de Saude Unipessoal Lda",
-        "amount": 75200049.07,
-        "count": 1009
+        "amount": 77225033.45,
+        "count": 1050
       },
       {
         "key": "503604704",
         "name": "GILEAD SCIENCES LDA.",
-        "amount": 74223169.87,
-        "count": 174
+        "amount": 75471357.99,
+        "count": 186
       },
       {
         "key": "509118909",
@@ -951,51 +951,51 @@
       {
         "key": "509117961",
         "name": "VIIVHIV HEALTHCARE, UNIPESSOAL. LDA",
-        "amount": 67084049.17,
-        "count": 85
+        "amount": 67100443.09,
+        "count": 87
       }
     ],
     "others": {
-      "amount": 9290354367.62,
-      "count": 144231,
-      "groups": 27429
+      "amount": 9538374274.74,
+      "count": 150654,
+      "groups": 28265
     },
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "adjudicatarios, adjudicatarioPMEs, precoContratual",
-      "rule": "Por NIF do adjudicatário, só quando esse NIF está na lista de PME do contrato (adjudicatarioPMEs): soma da sua parte do preço (com vários adjudicatários, o preço é dividido em partes iguais)."
+      "rule": "Por NIF do adjudicatário, só quando esse NIF está na lista de PME do contrato (adjudicatarioPMEs): soma da sua parte do preço (com vários adjudicatários, o preço é dividido em partes iguais). Um idcontrato repetido conta uma vez."
     }
   },
   "sme": {
-    "amount": 10458722728.36,
+    "amount": 10725032458.6,
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "adjudicatarios, adjudicatarioPMEs, precoContratual",
-      "rule": "Parte do preço que vai para adjudicatários cujo NIF está na lista de PME do contrato (adjudicatarioPMEs); com vários adjudicatários, o preço é dividido em partes iguais."
+      "rule": "Parte do preço que vai para adjudicatários cujo NIF está na lista de PME do contrato (adjudicatarioPMEs); com vários adjudicatários, o preço é dividido em partes iguais. Um idcontrato repetido conta uma vez."
     }
   },
   "singleBidder": {
-    "count": 21645,
-    "of": 63484,
-    "amount": 2341112520.73,
+    "count": 22522,
+    "of": 65890,
+    "amount": 2418853791.86,
     "src": {
-      "source": "base-2026:36b8e32410e0",
+      "source": "base-2026:2ac78c54690f",
       "field": "concorrentes, precoContratual",
-      "rule": "Só contratos com concorrência prevista (sem ajuste direto) e com a lista de concorrentes preenchida (concorrentes): os que tiveram um único concorrente (um só NIF na lista)."
+      "rule": "Só contratos com concorrência prevista (sem ajuste direto) e com a lista de concorrentes preenchida (concorrentes): os que tiveram um único concorrente (um só NIF na lista). Um idcontrato repetido conta uma vez."
     }
   },
   "sources": [
     {
-      "id": "base-2026:36b8e32410e0",
+      "id": "base-2026:2ac78c54690f",
       "name": "IMPIC · Portal BASE · contratos registados em 2026",
       "page": "https://dados.gov.pt/datasets/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026",
-      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/20261011-090413-aa4c1eee/contratos2026.zip",
+      "url": "https://dados.gov.pt/s/resources/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/20261025-100446-3ec38ae4/contratos2026.zip",
       "licence": "Licença other-pd indicada em dados.gov.pt (IMPIC)",
       "fileName": "contratos2026.zip",
-      "copy": "data/raw/36b8e32410e0-contratos2026.zip",
-      "bytes": 44401648,
-      "sha256": "36b8e32410e0f363beb7207495a7c3d9f3b08ad6d74afe1bf4d854d716dcb616",
-      "fetchedAt": "2026-10-15T13:51:31.557Z"
+      "copy": "data/raw/2ac78c54690f-contratos2026.zip",
+      "bytes": 46720122,
+      "sha256": "2ac78c54690f2e6456c071e07ba984cfacecf058f5b58a3786944d55fa938fb2",
+      "fetchedAt": "2026-10-27T10:47:52.903Z"
     },
     {
       "id": "cpv:52b95afd3a03",
@@ -1007,7 +1007,7 @@
       "copy": "data/raw/52b95afd3a03-cpv-2024.json",
       "bytes": 682000,
       "sha256": "52b95afd3a031875af6812ab3319ae0885fdb9482af766fbe05c3349bdf5bc55",
-      "fetchedAt": "2026-10-15T13:51:19.459Z"
+      "fetchedAt": "2026-10-27T10:47:24.431Z"
     }
   ]
 }

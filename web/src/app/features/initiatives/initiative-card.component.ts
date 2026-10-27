@@ -6,8 +6,9 @@ import { Vote } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
+import { StageLineComponent } from '../../shared/stage-line.component';
 import { VoteSummaryComponent } from '../party/vote-summary.component';
-import { NO_THEME, ptDate, ptDateIn } from '../votes/vote-receipts';
+import { NO_THEME, ptDate, ptDateIn, stageItem } from '../votes/vote-receipts';
 import { authorLine, authorText } from '../party/initiative-authors';
 
 /**
@@ -17,7 +18,7 @@ import { authorLine, authorText } from '../party/initiative-authors';
 @Component({
   selector: 'vp-initiative-card',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, CopyLinkComponent, VoteSummaryComponent],
+  imports: [RouterLink, SourceChipComponent, CopyLinkComponent, VoteSummaryComponent, StageLineComponent],
   // In a list: the last phase in its own column (a strip on top when the card is narrow), as /votacoes.
   host: { '[class.boxed]': 'linkTitle()' },
   template: `
@@ -47,15 +48,18 @@ import { authorLine, authorText } from '../party/initiative-authors';
       <h1>{{ i.title }}</h1>
     }
 
-    @if (showAuthors() || (!linkTitle() && (i.status || i.finalApproved))) {
+    <!-- On the page without a route (older data): the final vote and the last phase here. With one, the route below says it. -->
+    @if (showAuthors() || (!linkTitle() && !i.stage && (i.status || i.finalApproved))) {
       <div class="item-line">
         @if (showAuthors()) { <span>{{ authors(i.authors) }}</span> }
-        @if (!linkTitle()) {
+        @if (!linkTitle() && !i.stage) {
           @if (i.finalApproved) { <span>Aprovado na votação final global a {{ date(i.finalApproved) }}</span> }
           @if (i.status) { <span>Última fase: {{ dateIn(i.status) }}</span> }
         }
       </div>
     }
+    <!-- In lists only: the initiative's page has the whole route below. -->
+    @if (i.stage && linkTitle()) { <vp-stage-line [stage]="i.stage" /> }
     @if (vote(); as v) {
       <vp-vote-summary [vote]="v" [parties]="parties()" [highlight]="highlight()" />
     }
@@ -125,11 +129,12 @@ export class InitiativeCardComponent {
 
   readonly receipt = computed((): ReceiptItem[] => {
     const i = this.item();
+    const stage = stageItem(i.stage, i.url);
     return [{
       label: `${i.type} ${i.number}`,
       value: `${i.title}\nProposto por ${authorText(i.authors)}\nEntrada: ${ptDate(i.entrada)}` + (i.status ? `\nÚltima fase: ${ptDateIn(i.status)}` : ''),
       src: this.src(),
       verifyUrl: i.url
-    }];
+    }, ...(stage ? [stage] : [])];
   });
 }

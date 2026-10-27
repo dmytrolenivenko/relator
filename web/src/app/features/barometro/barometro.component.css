@@ -1,0 +1,23 @@
+/* The Barómetro overview: the same rhythm as the landing pages (styles.css, .hub-*), the figures under three questions (.ask, .fig-row). */
+/* Concorrência: the Finanças system (styles.css, .fin-page); only what is its own here. */
+:host { display: block; }
+.more-link { font-weight: 600; font-size: 14px; }
+.wk-n, .wk-when b { font-variant-numeric: normal; }
+/* The round value the figure is about (20 000 €): its label stands out. */
+.wk-col.hi .wk-day { color: var(--ink); font-weight: 700; }
+/* The main chart: taller, wider columns; a kind of contract starts a new group (a gap before it). */
+.wk-chart { height: 250px; }
+.wk-stack { max-width: 56px; }
+.wk-col.gs { margin-left: 18px; }
+
+/* A run of columns (one kind of contract over the years) is named once, under its first column; the columns carry the year. */
+.wk-day { position: relative; }
+.wk-g { position: absolute; left: 0; top: 100%; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.wk-chart:has(.wk-g) { margin-bottom: 22px; }
+@media (max-width: 640px) { .wk-chart .wk-n { font-size: 10px; letter-spacing: -.02em; } }
+/* A category's name under its column wraps onto two lines; on a phone (columns ~40 px) it stands upright, read from the base, never cut mid-word. */
+.wk-chart.named .wk-day { white-space: normal; line-height: 1.2; text-align: center; }
+@media (max-width: 640px) {
+  .wk-chart.named { height: 372px; }
+  .wk-chart.named .wk-day { position: relative; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); text-align: right; font-size: 11.5px; height: 128px; flex: none; overflow: hidden; text-overflow: ellipsis; align-self: center; }
+}
