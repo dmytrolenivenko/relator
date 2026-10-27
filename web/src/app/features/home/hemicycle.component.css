@@ -10,6 +10,8 @@
 .seat-map:focus { outline: none; }
 .seat-map:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; border-radius: 6px; }
 .seat-map circle { transition: opacity .15s; }
+/* Lit by the vote card (no pointer): the fade runs slower, so the change reads as the chamber answering. */
+.seat-map.answer circle { transition: opacity .45s; }
 .seat-map.hl circle:not(.on) { opacity: .2; }
 /* The picked seat grows from its normal size; a thin white edge keeps it apart from the dots under it. */
 .seat-map circle.grow { stroke: #fff; stroke-width: 1.5; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: seat-grow .18s ease-out; }

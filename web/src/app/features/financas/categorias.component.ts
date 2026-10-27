@@ -1,9 +1,11 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { DerivedService } from '../../core/derived.service';
 import { CategoriasFile } from '../../core/models/derived.models';
+type Market = ReturnType<typeof marketsOf>['markets'][number];
 import { pageTitle } from '../../core/page-title';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { InfoComponent } from '../../core/info.component';
@@ -36,7 +38,7 @@ const FOLD = 10;
 @Component({
   selector: 'vp-categorias',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent],
+  imports: [NgTemplateOutlet, RouterLink, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="categorias" [files]="[file()]">
@@ -67,7 +69,21 @@ const FOLD = 10;
               </div>
             }
           </div>
-          <vp-bars [items]="bars()" [key]="lens().key" [selected]="opened()" [label]="'Categorias, ' + lens().label.toLowerCase()" hi="maior" lo="menor" (pick)="toggleTo($event)" />
+          <vp-bars [items]="bars()" [key]="lens().key" [selected]="opened()" [label]="'Categorias, ' + lens().label.toLowerCase()" hi="maior" lo="menor" (pick)="peekCat($event)" />
+          @if (peekedRow(); as r) {
+            @if (file(); as f) {
+              <div class="panel open peek" role="region" [attr.aria-label]="r.m.name">
+                <div class="peek-head"><h3>{{ r.m.name }}</h3><span class="peek-actions"><button type="button" class="link" (click)="toggleTo(r.m.code)">Ver na lista ›</button><button type="button" class="link" (click)="peek.set(null)">Fechar</button></span></div>
+                <ng-container *ngTemplateOutlet="detail; context: { $implicit: r, d: d, f: f }" />
+              </div>
+            }
+          }
+          <ng-template #detail let-r let-d="d" let-f="f">
+            <vp-flow [left]="fanOf(r.m).buy.left" [right]="fanOf(r.m).buy.right" [links]="fanOf(r.m).buy.links" leftCaption="Quem compra" rightCaption="" [height]="fanOf(r.m).buy.h" label="Quem compra esta categoria" (pick)="openParty($event.key)" />
+            <vp-flow [left]="fanOf(r.m).sell.left" [right]="fanOf(r.m).sell.right" [links]="fanOf(r.m).sell.links" leftCaption="" rightCaption="Quem vende" [height]="fanOf(r.m).sell.h" label="Quem vende nesta categoria" (pick)="openParty($event.key)" />
+            <vp-category-detail [market]="r.m" [nation]="d.nation" [file]="f" [page]="true" />
+            <p class="go-on"><a routerLink="/mercado" [queryParams]="{ c: r.m.code }" fragment="contratos">Contratos desta categoria a terminar ›</a> <a routerLink="/concorrencia">Concorrência em todas as categorias ›</a></p>
+          </ng-template>
           <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma categoria, com os contratos de {{ d.nation.year }}; só as que têm casos para medir. Clica numa barra para encontrar a categoria na lista abaixo, ou num número acima para ver essas categorias.</vp-info></p>
         </section>
 
@@ -112,10 +128,7 @@ const FOLD = 10;
                 </button>
                 @if (opened() === r.m.code && file(); as f) {
                   <div class="panel open" [id]="'cat-' + r.m.code">
-                    <vp-flow [left]="fan().buy.left" [right]="fan().buy.right" [links]="fan().buy.links" leftCaption="Quem compra" rightCaption="" [height]="fan().buy.h" label="Quem compra esta categoria" (pick)="openParty($event.key)" />
-                    <vp-flow [left]="fan().sell.left" [right]="fan().sell.right" [links]="fan().sell.links" leftCaption="" rightCaption="Quem vende" [height]="fan().sell.h" label="Quem vende nesta categoria" (pick)="openParty($event.key)" />
-                    <vp-category-detail [market]="r.m" [nation]="d.nation" [file]="f" [page]="true" />
-                    <p class="go-on"><a routerLink="/mercado" [queryParams]="{ c: r.m.code }" fragment="contratos">Contratos desta categoria a terminar ›</a> <a routerLink="/concorrencia">Concorrência em todas as categorias ›</a></p>
+                    <ng-container *ngTemplateOutlet="detail; context: { $implicit: r, d: d, f: f }" />
                   </div>
                 }
               </li>
@@ -138,6 +151,11 @@ const FOLD = 10;
   styleUrl: './rows.phone.css',
   styles: `
     :host { display: block; }
+    .peek { display: grid; gap: 14px; margin-top: 14px; }
+    .peek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .peek-head h3 { margin: 0; font-size: 17px; color: var(--ink); }
+    .peek-actions { display: flex; gap: 16px; white-space: nowrap; }
+    .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     .go-on { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 14px; font-weight: 600; }
     .cats .rank-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 6.5em; grid-template-areas: "who bar value"; padding: 11px 6px; }
     .cats .rank-name { line-height: 1.35; }
@@ -268,8 +286,19 @@ export class CategoriasComponent {
     if (p?.linked) void this.router.navigate(['/entidade', nif]);
   }
   /** Who buys (left, into the category) and who sells (the category, out to the right): by amount only, plain ribbons, a name opens its page. */
-  readonly fan = computed(() => {
-    const m = this.openedRow()?.m, c = m?.c, label = m ? catShort(m.code, m.name) : '';
+  private readonly fans = new WeakMap<object, ReturnType<CategoriasComponent['buildFan']>>();
+  /** The flows of one category (the list's opened one, or the one picked on the chart): built once per category. */
+  fanOf(m: Market): ReturnType<CategoriasComponent['buildFan']> {
+    let f = this.fans.get(m);
+    if (!f) { f = this.buildFan(m); this.fans.set(m, f); }
+    return f;
+  }
+  readonly peek = signal<string | null>(null);
+  readonly peekedRow = computed(() => this.ranked().find(r => r.m.code === this.peek()) ?? null);
+  /** A bar: the category opens under the chart, where the eye already is. */
+  peekCat(code: string): void { this.peek.set(this.peek() === code ? null : code); }
+  private buildFan(m: Market) {
+    const c = m.c, label = m ? catShort(m.code, m.name) : '';
     const empty = { left: [] as FlowNode[], right: [] as FlowNode[], links: [] as FlowLink[], h: 200 };
     if (!c) return { buy: empty, sell: empty };
     const side = (list: typeof c.topBuyers, mine: 'l' | 'r') => {
@@ -283,7 +312,7 @@ export class CategoriasComponent {
       return { left: mine === 'r' ? them : [me], right: mine === 'r' ? [me] : them, links, h: Math.min(380, 90 + 40 * rows.length) };
     };
     return { buy: side(c.topBuyers, 'r'), sell: side(c.topSuppliers, 'l') };
-  });
+  }
   readonly openedRow = computed(() => this.ranked().find(r => r.m.code === this.opened()) ?? null);
   pickTile(key: string): void {
     if (key === '__rest') { setTimeout(() => document.querySelector('.cats')?.scrollIntoView({ behavior: 'smooth', block: 'start' })); return; }

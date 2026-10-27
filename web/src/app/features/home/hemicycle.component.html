@@ -8,12 +8,12 @@
     <!-- The pointer picks the closest seat (no need to hit a dot); a click opens that deputy.
          Keyboard: the arrows walk the seats left to right (the caption below reads the name), Enter opens. -->
     <svg class="seat-map" viewBox="0 0 520 282" role="img" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter"
-         [class.hl]="hovered()" [class.picking]="picked()?.id"
+         [class.hl]="lit()" [class.answer]="!hovered() && match()" [class.picking]="picked()?.id"
          [attr.aria-label]="'Os ' + d.totalSeats + ' lugares contados, um ponto por deputado, por partido. Usa as setas para percorrer os lugares e Enter para abrir o deputado.'"
          (pointermove)="pointAt($event)" (pointerdown)="press($event)" (pointerleave)="$event.pointerType !== 'touch' && leave()" (click)="open()"
          (keydown)="onKey($event)" (blur)="blurred()">
       @for (s of seats(); track $index) {
-        <circle [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR" [attr.fill]="s.color" [class.on]="hovered() === s.code" />
+        <circle [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR" [attr.fill]="s.color" [class.on]="lit()?.includes(s.code)" />
       }
       <!-- The picked seat, drawn again last so it grows over its neighbours (re-created per seat, so it grows each time). -->
       @for (s of pickedList(); track s) {
@@ -39,7 +39,7 @@
       <ol class="legend" aria-label="Lugares contados por partido">
         @for (p of inParliament(); track p.code) {
           <!-- The whole cell opens the party page. -->
-          <li [class.on]="hovered() === p.code" (mouseenter)="hovered.set(p.code)" (mouseleave)="hovered.set(null)">
+          <li [class.on]="lit()?.includes(p.code)" (mouseenter)="hovered.set(p.code)" (mouseleave)="hovered.set(null)">
             <a [routerLink]="['/partido', p.slug]" (focus)="hovered.set(p.code)" (blur)="hovered.set(null)">
               <span class="dot" [class.empty]="!p.seats.value" [style.--c]="color(p.code)"></span>
               <span class="code">{{ p.code }}</span>

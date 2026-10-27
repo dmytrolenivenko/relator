@@ -48,6 +48,9 @@ const eurM = (m: number): string => Math.abs(m) >= 1000
   `,
   styles: `
     :host { display: block; }
+    /* No rule under this heading: it has no sources to sit beside, and the cards right under it are their own frame. */
+    section { display: grid; gap: 14px; }
+    .section-head { padding-bottom: 0; border-bottom: 0; }
     .hub-ask { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--ink); }
     .hub-use { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
   `
