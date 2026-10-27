@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · Dinheiro, opção 4: Quem compra a quem</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-dinheiro-common.css">
+<style>
+  svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--sans); }
+  .flow { overflow-x: auto; }
+  .rib { fill: none; cursor: pointer; transition: stroke-opacity .25s; }
+  .nd { cursor: pointer; } .nd text { font-size: 12.5px; fill: var(--ink); font-weight: 600; } .nd text.v { font-weight: 400; fill: var(--muted); font-size: 11.5px; }
+  .nd rect { transition: fill .2s; } .nd:hover rect { fill: var(--green); } .nd.on rect { fill: var(--ink); }
+  .dim .rib { stroke-opacity: .06 !important; } .dim .rib.live { stroke-opacity: .6 !important; } .dim .nd:not(.live) { opacity: .3; }
+  .cap { display: flex; justify-content: space-between; }
+  .mixbar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px; }
+  .mixbar i { display: block; min-width: 3px; }
+  .leg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); } .leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+  .head-p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .close { border: 0; background: var(--band); border-radius: 6px; padding: 6px 12px; font: 600 13px var(--sans); cursor: pointer; }
+  .pairrow { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 6em; gap: 4px 12px; align-items: center; padding: 6px 0; font-size: 14px; border-bottom: 1px solid var(--line); }
+  .pairrow b { text-align: right; } .pairrow small { color: var(--muted); display: block; }
+</style></head>
+<body>
+<main class="wrap">
+  <header><p class="k">Dinheiro · contratos a terminar até <span id="to"></span></p><h1>Quem compra a quem</h1>
+    <p class="lede" id="ans"></p></header>
+  <div class="strip" id="strip"></div>
+  <div class="bar-sticky">
+    <div class="choice" id="kind"><span class="l">Contrato</span></div>
+    <div class="choice" id="topn"><span class="l">Nomes</span></div>
+    <button class="chip" id="reset" style="margin-left:auto" hidden>Ver tudo</button>
+  </div>
+  <div class="cap k"><span>Quem compra</span><span>Quem fornece hoje</span></div>
+  <div class="flow"><svg id="svg" viewBox="0 0 1100 640" role="img" aria-label="Compradores e fornecedores"></svg></div>
+  <div class="leg" id="leg"></div>
+  <div id="detail"></div>
+</main>
+<script src="design-dinheiro-data2.js"></script><script src="design-dinheiro-common.js"></script>
+<script>
+optionsBar(4);
+document.getElementById('to').textContent = monLabel(A.to.slice(0, 7));
+const NS = 'http://www.w3.org/2000/svg';
+const s = (t, a = {}) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); return e; };
+const state = Object.assign({ kind: -1, n: 9, sel: null }, hashParams());
+state.kind = +state.kind; state.n = +state.n;
+const cutName = (n, k = 34) => (nm(n).length > k ? nm(n).slice(0, k - 1) + '…' : nm(n));
+const pairsNow = () => A.pairs.map(p => state.kind < 0 ? p : { ...p, e: p.e * p.k[state.kind] / p.n }).filter(p => p.e > 0);
+function agg(list, key) { const m = new Map(); list.forEach(p => m.set(p[key], (m.get(p[key]) || 0) + p.e)); return [...m].map(([k, e]) => ({ k, e })).sort((a, b) => b.e - a.e); }
+function build() {
+  const svg = document.getElementById('svg'); svg.innerHTML = '';
+  const all = pairsNow(), B = agg(all, 'b').slice(0, state.n), H = agg(all, 'h').slice(0, state.n);
+  const bs = new Set(B.map(x => x.k)), hs = new Set(H.map(x => x.k));
+  const links = all.filter(p => bs.has(p.b) && hs.has(p.h));
+  B.forEach(x => x.e = links.filter(l => l.b === x.k).reduce((t, l) => t + l.e, 0)); H.forEach(x => x.e = links.filter(l => l.h === x.k).reduce((t, l) => t + l.e, 0));
+  [B, H].forEach(L => { for (let i = L.length - 1; i >= 0; i--) if (L[i].e <= 0) L.splice(i, 1); });
+  const Hh = 640, NW = 14, GAP = 8, MIN = 24, LX = 330, RX = 1100 - 330;
+  const lay = items => { const tot = items.reduce((t, i) => t + i.e, 0); const av = Hh - GAP * (items.length - 1) - MIN * items.length; let y = 0; items.forEach(i => { i.h = MIN + av * i.e / tot; i.y = y; i.o = 0; y += i.h + GAP; }); };
+  lay(B); lay(H);
+  const rg = s('g'), ng = s('g'); svg.append(rg, ng);
+  [...links].sort((a, b) => H.findIndex(x => x.k === a.h) - H.findIndex(x => x.k === b.h)).forEach(l => {
+    const b = B.find(x => x.k === l.b), h = H.find(x => x.k === l.h);
+    const bh = (b.h - MIN) * l.e / b.e + MIN * l.e / b.e, hh = (h.h - MIN) * l.e / h.e + MIN * l.e / h.e;
+    const y1 = b.y + b.o + bh / 2, y2 = h.y + h.o + hh / 2; b.o += bh; h.o += hh;
+    const x1 = LX + NW, x2 = RX, mx = (x1 + x2) / 2;
+    const direct = l.k[2] / l.n > .5;
+    const p = s('path', { class: 'rib', d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, stroke: direct ? '#B0623C' : '#4A7F63', 'stroke-opacity': .3, 'stroke-width': Math.max(2, (bh + hh) / 2) });
+    p.style.strokeDasharray = 900; p.style.strokeDashoffset = 900; p.style.transition = 'stroke-dashoffset 1s var(--ease), stroke-opacity .25s'; requestAnimationFrame(() => requestAnimationFrame(() => p.style.strokeDashoffset = 0));
+    p.dataset.b = l.b; p.dataset.h = l.h; const t = s('title'); t.textContent = `${cutName(l.b)} → ${cutName(l.h)}: ${eur(l.e)} · ${l.n} contratos`; p.append(t);
+    p.addEventListener('click', () => pick('b', l.b)); rg.append(p);
+  });
+  const node = (it, side) => {
+    const x = side === 'b' ? LX : RX; const g = s('g', { class: 'nd', tabindex: 0, 'data-k': side + ':' + it.k });
+    g.append(s('rect', { x, y: it.y, width: NW, height: it.h, rx: 3, fill: '#4A7F63' }));
+    const tx = side === 'b' ? x - 8 : x + NW + 8, anc = side === 'b' ? 'end' : 'start';
+    const a = s('text', { x: tx, y: it.y + it.h / 2 - 3, 'text-anchor': anc, 'dominant-baseline': 'middle' }); a.textContent = cutName(it.k);
+    const v = s('text', { x: tx, y: it.y + it.h / 2 + 12, 'text-anchor': anc, class: 'v' }); v.textContent = eur(it.e);
+    g.append(a, v); g.addEventListener('click', () => pick(side, it.k)); ng.append(g);
+  };
+  B.forEach(i => node(i, 'b')); H.forEach(i => node(i, 'h'));
+  apply();
+}
+function pick(t, k) { state.sel = state.sel && state.sel.t === t && state.sel.k === k ? null : { t, k }; apply(); if (state.sel) document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+function apply() {
+  const svg = document.getElementById('svg'), sel = state.sel; svg.classList.toggle('dim', !!sel);
+  svg.querySelectorAll('.rib').forEach(r => r.classList.toggle('live', !!sel && r.dataset[sel.t] === sel.k));
+  const live = new Set(); svg.querySelectorAll('.rib.live').forEach(r => { live.add('b:' + r.dataset.b); live.add('h:' + r.dataset.h); });
+  svg.querySelectorAll('.nd').forEach(n => { n.classList.toggle('live', live.has(n.dataset.k)); n.classList.toggle('on', !!sel && n.dataset.k === sel.t + ':' + sel.k); });
+  document.getElementById('reset').hidden = !sel; detail();
+}
+function mix(k) { const t = k.reduce((a, b) => a + b, 0) || 1; return h('div', {}, h('div', { class: 'mixbar' }, k.map((v, i) => v ? h('i', { style: `flex-grow:${v};background:${KCOL[i]}`, title: KIND[i] + ': ' + v }) : null)), h('small', { class: 'hint' }, k.map((v, i) => v ? KIND[i].toLowerCase() + ' ' + Math.round(100 * v / t) + '%' : null).filter(Boolean).join(' · '))); }
+function detail() {
+  const box = document.getElementById('detail'); box.innerHTML = ''; const sel = state.sel; if (!sel) return;
+  const mine = A.pairs.filter(p => p[sel.t] === sel.k); const other = sel.t === 'b' ? 'h' : 'b';
+  const tot = mine.reduce((t, p) => t + p.e, 0), n = mine.reduce((t, p) => t + p.n, 0), k = [0, 0, 0, 0]; mine.forEach(p => p.k.forEach((v, i) => k[i] += v));
+  const rows = mine.sort((a, b) => b.e - a.e).slice(0, 8), mx = rows[0].e;
+  const p = h('div', { class: 'panel' }, h('div', { class: 'head-p' }, h('h2', {}, nm(sel.k)), h('button', { class: 'close', onclick: () => pick(sel.t, sel.k) }, 'Fechar')),
+    h('div', { class: 'strip' }, h('div', {}, h('b', {}, eur(tot)), h('span', {}, 'em contratos a terminar')), h('div', {}, h('b', {}, nf(n)), h('span', {}, sel.t === 'b' ? 'contratos que compra' : 'contratos que tem')), h('div', { class: k[2] / n > .5 ? 'warn' : '' }, h('b', {}, pc(100 * k[2] / n)), h('span', {}, 'por ajuste direto'))),
+    mix(k), h('h3', { class: 'k' }, sel.t === 'b' ? 'Quem lhe fornece' : 'Quem lhe compra'),
+    rows.map(r => h('div', { class: 'pairrow' }, h('span', {}, nm(r[other]), h('small', {}, nf(r.n) + (r.n === 1 ? ' contrato · ' : ' contratos · ') + KIND.map((x, i) => r.k[i] ? x.toLowerCase() : null).filter(Boolean).join(', '))), bar(100 * r.e / mx), h('b', {}, eur(r.e)))));
+  box.append(p); grow(box);
+}
+function chips() {
+  const k = document.getElementById('kind'); k.querySelectorAll('button').forEach(b => b.remove());
+  [[-1, 'Todos'], [0, 'Concurso'], [2, 'Ajuste direto']].forEach(([v, l]) => k.append(h('button', { class: (state.kind === v ? 'on' : '') + (v === 2 ? ' w' : ''), onclick: () => { state.kind = v; state.sel = null; chips(); build(); } }, l)));
+  const n = document.getElementById('topn'); n.querySelectorAll('button').forEach(b => b.remove());
+  [6, 9, 12].forEach(v => n.append(h('button', { class: state.n === v ? 'on' : '', onclick: () => { state.n = v; state.sel = null; chips(); build(); } }, v + ' de cada lado')));
+}
+function strip() {
+  const tot = A.pairs.reduce((t, p) => t + p.e, 0), n = A.pairs.reduce((t, p) => t + p.n, 0), dk = A.pairs.reduce((t, p) => t + p.k[2], 0), dev = A.pairs.reduce((t, p) => t + p.e * p.k[2] / p.n, 0);
+  const go = v => () => { state.kind = v; state.sel = null; chips(); build(); };
+  document.getElementById('strip').append(h('button', { onclick: go(-1) }, h('b', {}, eur(tot)), h('span', {}, 'nas 400 maiores ligações ›')), h('button', { class: 'warn', onclick: go(2) }, h('b', {}, pc(100 * dk / n)), h('span', {}, 'dos contratos por ajuste direto · ' + pc(100 * dev / tot) + ' do valor ›')), h('button', { onclick: go(0) }, h('b', {}, pc(100 * A.pairs.reduce((t, p) => t + p.k[0], 0) / n)), h('span', {}, 'a concurso ›')));
+  document.getElementById('leg').append(...KIND.slice(0, 3).map((x, i) => h('span', {}, h('i', { style: 'background:' + KCOL[i] }), x)), h('span', {}, 'Fita castanha = sobretudo ajuste direto'));
+}
+document.getElementById('reset').addEventListener('click', () => { state.sel = null; apply(); });
+if (hashParams().sel) state.sel = { t: hashParams().sel[0], k: hashParams().sel.slice(2) };
+{ const tot = A.pairs.reduce((t, p) => t + p.e, 0), top = [...agg(A.pairs, 'h')].slice(0, 10).reduce((t, x) => t + x.e, 0), tb = agg(A.pairs, 'b')[0]; document.getElementById('ans').innerHTML = `<b>${pc(100 * top / tot)}</b> do dinheiro que termina está nas mãos de 10 fornecedores. O maior comprador, <b>${nm(tb.k)}</b>, tem ${eur(tb.e)} a terminar.`; }
+strip(); chips(); build();
+</script></body></html>

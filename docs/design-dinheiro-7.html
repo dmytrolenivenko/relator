@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · Dinheiro, opção 7: Matriz</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="design-dinheiro-common.css">
+<style>
+  .mx { overflow-x: auto; }
+  table { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 820px; }
+  th { font: 600 12px var(--sans); color: var(--muted); text-align: left; padding: 2px 4px; }
+  thead th { vertical-align: bottom; height: 96px; } thead th div { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; max-height: 92px; overflow: hidden; }
+  tbody th { text-align: right; white-space: nowrap; color: var(--ink); font-size: 13px; }
+  td { padding: 0; } td button { width: 100%; height: 34px; border: 0; border-radius: 5px; cursor: pointer; font: 600 11px var(--sans); color: #fff; transition: transform .12s, filter .12s, background .4s; animation: pop .5s var(--ease) both; animation-delay: calc(var(--i) * 6ms); }
+  @keyframes pop { from { opacity: 0; transform: scale(.7); } }
+  td button:hover { transform: scale(1.2); z-index: 3; position: relative; filter: brightness(1.1); } td button.on { outline: 3px solid var(--ink); outline-offset: 1px; }
+  td button.e { background: var(--band); cursor: default; }
+  .legend { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); } .grad { width: 160px; height: 8px; border-radius: 4px; }
+  .head-p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .close { border: 0; background: var(--band); border-radius: 6px; padding: 6px 12px; font: 600 13px var(--sans); cursor: pointer; }
+</style></head>
+<body>
+<main class="wrap">
+  <header><p class="k">Dinheiro · O meu mercado</p><h1>Quem abre o quê, onde</h1><p class="lede" id="ans"></p></header>
+  <div class="strip" id="strip"></div>
+  <div class="bar-sticky"><div class="choice" id="lens"><span class="l">Medir</span></div><div class="choice" id="rows"><span class="l">Mostrar</span></div></div>
+  <div class="mx"><table id="t"></table></div>
+  <div class="legend"><span>menos</span><i class="grad" style="background:linear-gradient(90deg,#D6E4DA,#046A38)"></i><span>mais dinheiro a terminar</span></div>
+  <div id="detail"></div>
+</main>
+<script src="design-dinheiro-data2.js"></script><script src="design-dinheiro-common.js"></script>
+<script>
+optionsBar(7);
+const state = Object.assign({ m: 'e', nd: 12, nc: 12, sel: null }, hashParams()); state.nd = +state.nd; state.nc = +state.nc;
+const mixc = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+const val = c => state.m === 'e' ? c.e : c.n;
+const txt = v => state.m === 'e' ? eur(v) : nf(v);
+function table() {
+  const t = document.getElementById('t'); t.innerHTML = '';
+  const ds = A.dist.slice(0, state.nd), cs = A.cat.slice(0, state.nc);
+  const get = (d, c) => A.cell.find(x => x.d === d && x.c === c);
+  const max = Math.max(...A.cell.map(val));
+  t.append(h('thead', {}, h('tr', {}, h('th'), cs.map(c => h('th', {}, h('div', {}, short(A.cpv[c.c] || c.c)))))));
+  const tb = h('tbody'); let i = 0;
+  ds.forEach(d => tb.append(h('tr', {}, h('th', {}, d.label), cs.map(c => { const x = get(d.slug, c.c); if (!x) return h('td', {}, h('button', { class: 'e', disabled: true })); const v = val(x), tt = Math.pow(Math.min(1, v / (max * .35)), .6), k = d.slug + '|' + c.c;
+      return h('td', {}, h('button', { class: state.sel === k ? 'on' : '', style: `background:rgb(${mixc([214, 228, 218], [4, 106, 56], tt).join(',')});--i:${i++}`, title: `${d.label} · ${short(A.cpv[c.c] || c.c)}: ${txt(v)}`, onclick: () => { state.sel = state.sel === k ? null : k; table(); detail(); if (state.sel) document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, tt > .55 ? txt(v) : '')); }))));
+  t.append(tb);
+}
+function detail() {
+  const box = document.getElementById('detail'); box.innerHTML = ''; if (!state.sel) return;
+  const [ds, cs] = state.sel.split('|'); const x = A.cell.find(c => c.d === ds && c.c === cs); const d = A.dist.find(z => z.slug === ds);
+  const colTot = A.cat.find(c => c.c === cs), rowShare = 100 * x.e / d.e, colShare = 100 * x.e / colTot.e;
+  const big = A.big.filter(b => b.d === ds && b.c === cs).slice(0, 4);
+  box.append(h('div', { class: 'panel' }, h('div', { class: 'head-p' }, h('h2', {}, short(A.cpv[cs] || cs) + ' em ' + d.label), h('button', { class: 'close', onclick: () => { state.sel = null; table(); detail(); } }, 'Fechar')),
+    h('div', { class: 'strip' }, h('div', {}, h('b', {}, eur(x.e)), h('span', {}, nf(x.n) + (x.n === 1 ? ' contrato a terminar' : ' contratos a terminar'))), h('div', {}, h('b', {}, pc(rowShare)), h('span', {}, 'do dinheiro de ' + d.label)), h('div', {}, h('b', {}, pc(colShare)), h('span', {}, 'do país nesta categoria'))),
+    vs('Peso no distrito', rowShare, 100 * colTot.e / A.dist.reduce((t, z) => t + z.e, 0), pc(rowShare), 'no país ' + pc(100 * colTot.e / A.dist.reduce((t, z) => t + z.e, 0))),
+    big.length ? h('div', { class: 'mini' }, h('h3', {}, 'Os maiores contratos que terminam'), big.map(b => h('div', { class: 'm', style: 'grid-template-columns:minmax(0,1fr) auto' }, h('span', {}, (b.o || '').slice(0, 70) + ' · ' + nm(b.b).slice(0, 30) + ' → ' + nm(b.h).slice(0, 28)), h('b', {}, eur(b.e))))) : h('p', { class: 'hint' }, 'Os contratos maiores desta célula não estão entre os 60 maiores do país.')));
+  grow(box);
+}
+function chips() {
+  const a = document.getElementById('lens'); a.querySelectorAll('button').forEach(b => b.remove());
+  [['e', 'Valor'], ['n', 'N.º de contratos']].forEach(([k, l]) => a.append(h('button', { class: state.m === k ? 'on' : '', onclick: () => { state.m = k; chips(); table(); } }, l)));
+  const r = document.getElementById('rows'); r.querySelectorAll('button').forEach(b => b.remove());
+  [[8, 8], [12, 12], [18, 16]].forEach(([d, c]) => r.append(h('button', { class: state.nd === d ? 'on' : '', onclick: () => { state.nd = d; state.nc = c; chips(); table(); } }, d + ' distritos × ' + c + ' categorias')));
+}
+{
+  const tot = A.dist.reduce((t, d) => t + d.e, 0), top = [...A.cell].sort((a, b) => b.e - a.e)[0], dn = A.dist.find(d => d.slug === top.d);
+  document.getElementById('ans').innerHTML = `A maior célula é <b>${short(A.cpv[top.c])}</b> em <b>${dn.label}</b>: ${eur(top.e)}, ${pc(100 * top.e / tot)} de tudo o que termina no continente.`;
+  const cat = A.cat[0];
+  document.getElementById('strip').append(h('button', { onclick: () => { state.sel = top.d + '|' + top.c; table(); detail(); } }, h('b', {}, eur(top.e)), h('span', {}, 'a maior célula ›')), h('button', { onclick: () => { state.sel = null; state.m = 'n'; chips(); table(); detail(); } }, h('b', {}, nf(A.cell.reduce((t, c) => t + c.n, 0))), h('span', {}, 'contratos no total ›')), h('div', {}, h('b', {}, short(A.cpv[cat.c])), h('span', {}, 'a categoria que mais abre: ' + eur(cat.e))));
+}
+chips(); table(); detail();
+</script></body></html>

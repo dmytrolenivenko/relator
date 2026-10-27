@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percurso de uma lei</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Site tokens (web/src/styles.css), copied as they are. */
+:root {
+  --bg: #FFFFFF; --band: #F5F7F5; --surface: #FFFFFF; --ink: #1C2621; --muted: #56625B;
+  --line: #DDE2DE; --line-strong: #C9D1CC; --green: #046A38; --green-2: #4A7F63; --green-soft: #EEF5F0;
+  --pos-f: #2E8540; --pos-c: #C0392B; --pos-a: #B9C1BB; --ok: #1F6A33; --no: #9E2B20;
+  --sans: 'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.55; color: var(--ink); background: var(--bg); }
+a { color: var(--green); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 80px; }
+h1.doc { font-size: 26px; margin: 0 0 4px; }
+.lede { color: var(--muted); font-size: 14px; margin: 0 0 18px; max-width: 760px; }
+
+/* Controls */
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.grp { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.grp > span { color: var(--muted); margin-right: 2px; }
+.grp[hidden] { display: none; }
+.grp button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); cursor: pointer; }
+.grp button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.optnote { font-size: 13.5px; color: var(--muted); margin: -6px 0 16px; max-width: 760px; }
+.optnote b { color: var(--ink); }
+
+.stage-area { margin: 0 auto; transition: max-width .2s; }
+.stage-area.phone { max-width: 390px; border: 1px solid var(--line); border-radius: 22px; padding: 14px 10px; }
+
+/* Month header, as /votacoes */
+.month { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--line-strong); padding-bottom: 8px; margin-bottom: 10px; }
+.month h2 { margin: 0; font-size: 28px; }
+.month span { color: var(--muted); font-size: 13px; }
+
+/* ---------- The site's card (vote-card.component.ts) ---------- */
+.items { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cardhost { container-type: inline-size; }
+.card { display: grid; grid-template-columns: 150px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.st { background: var(--band); padding: 14px; display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+.st .k { font-size: 11.5px; }
+.st .v { font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.25; }
+.st .v.long { font-size: 15px; }
+.ok { color: var(--ok) !important; } .no { color: var(--no) !important; }
+.body { padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 12.5px; color: var(--muted); }
+.item-meta b { font-weight: 600; color: var(--ink); }
+.item-meta .src { margin-left: auto; font-weight: 600; color: var(--green); text-decoration: underline; }
+.item-title { color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.item-title:hover { color: var(--green); text-decoration: underline; }
+.item-line { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; color: var(--muted); }
+@container (max-width: 560px) {
+  .card { grid-template-columns: minmax(0, 1fr); }
+  .st { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 12px; }
+  .st .v { font-size: 15px; }
+  .st .full { flex-basis: 100%; }
+  .body { padding: 12px; }
+  .item-meta .th { display: none; }
+}
+
+/* Party chips (vote-bar.component.ts) */
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; background: var(--band); border-radius: 4px; padding: 2px 7px; }
+.chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+/* ---------- Simple mode: shared bits ---------- */
+.segs { display: flex; gap: 3px; }
+.segs i { flex: 1; height: 6px; border-radius: 2px; background: var(--line); }
+.segs i.done { background: var(--green-2); }
+.segs i.now { background: var(--green); }
+.segs i.endno { background: var(--no); }
+.segs i.endok { background: var(--ok); }
+.idle { font-size: 12px; color: var(--muted); }
+
+/* Option A: the left column becomes "Onde está" */
+.st .segs { margin: 6px 0 2px; width: 100%; max-width: 120px; }
+.st .vote { margin-top: 8px; font-size: 11.5px; line-height: 1.35; }
+.st .vote b { font-weight: 600; }
+
+/* Option B: a labelled track under the title */
+.track { display: grid; gap: 4px; }
+.track .ticks { display: grid; gap: 3px; }
+.track .ticks i { height: 5px; border-radius: 2px; background: var(--line); }
+.track .ticks i.done { background: var(--green-2); } .track .ticks i.now { background: var(--green); }
+.track .ticks i.endno { background: var(--no); } .track .ticks i.endok { background: var(--ok); }
+.track .labels { display: grid; gap: 3px; font-size: 10.5px; color: var(--muted); line-height: 1.2; }
+.track .labels span.now { color: var(--ink); font-weight: 600; }
+.track .say { font-size: 13px; }
+.track .say b { font-weight: 600; }
+@container (max-width: 560px) { .track .labels { display: none; } }
+
+/* Option C: one line */
+.oneline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; }
+.oneline .segs { width: 84px; }
+.oneline b { font-weight: 600; }
+
+/* ---------- Detailed mode ---------- */
+.page-meta { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.page-meta b { color: var(--ink); font-weight: 600; }
+.page h1 { font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; margin: 6px 0 8px; }
+.tag { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+.tag.no { background: #F6E7E5; } .tag.ok { background: var(--green-soft); } .tag.run { background: var(--band); color: var(--ink); }
+.page .who { font-size: 13px; color: var(--muted); margin-left: 8px; }
+.sec { margin-top: 26px; }
+.sec h2 { font-size: 19px; margin: 0 0 4px; }
+.sec .sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+
+.ev { font-size: 13.5px; line-height: 1.4; }
+.ev .d { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ev .res { font-weight: 600; }
+.vote-mini { display: grid; gap: 5px; margin: 6px 0 2px; }
+.vote-mini .bar3 { display: flex; height: 6px; border-radius: 3px; overflow: hidden; gap: 2px; max-width: 360px; }
+.vote-mini .bar3 i { display: block; }
+.vote-mini .row { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; font-size: 12px; color: var(--muted); }
+
+/* D-A: steps */
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps > li { position: relative; padding: 0 0 18px 30px; }
+.steps > li::before { content: ''; position: absolute; left: 8px; top: 18px; bottom: 0; width: 2px; background: var(--line); }
+.steps > li:last-child::before { display: none; }
+.steps > li.done::before { background: var(--green-2); }
+.steps .dot { position: absolute; left: 0; top: 2px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); }
+.steps li.done .dot { background: var(--green-2); border-color: var(--green-2); }
+.steps li.now .dot { border-color: var(--green); box-shadow: 0 0 0 4px var(--green-soft); background: var(--surface); }
+.steps li.endno .dot { background: var(--no); border-color: var(--no); }
+.steps li.endok .dot { background: var(--ok); border-color: var(--ok); }
+.steps li.never { color: var(--muted); }
+.steps li.never .dot { border-style: dashed; }
+.steps .h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.steps .h b { font-size: 15.5px; }
+.steps .h span { font-size: 12.5px; color: var(--muted); }
+.steps details { margin-top: 4px; }
+.steps summary { cursor: pointer; font-size: 12.5px; color: var(--green); }
+.steps .evs { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 7px; }
+
+/* D-B: track + panel */
+.htrack { display: grid; gap: 0; margin-bottom: 14px; }
+.htrack button { font: inherit; text-align: left; background: none; border: 0; padding: 0 4px 0 0; cursor: pointer; color: var(--muted); display: grid; gap: 6px; min-width: 0; }
+.htrack .ln { height: 6px; border-radius: 3px; background: var(--line); }
+.htrack .done .ln { background: var(--green-2); } .htrack .now .ln { background: var(--green); }
+.htrack .endno .ln { background: var(--no); } .htrack .endok .ln { background: var(--ok); }
+.htrack .nm { font-size: 12px; line-height: 1.25; }
+.htrack .dt { font-size: 11px; }
+.htrack button.sel .nm { color: var(--ink); font-weight: 700; }
+.htrack button.sel .ln { outline: 2px solid var(--ink); outline-offset: 2px; }
+.panel { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--surface); }
+.panel h3 { margin: 0 0 8px; font-size: 16px; }
+.panel .evs { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.panel .empty { color: var(--muted); font-size: 13.5px; margin: 0; }
+@container (max-width: 560px) {
+  .htrack { grid-template-columns: 1fr !important; gap: 4px; }
+  .htrack button { grid-template-columns: 6px 1fr auto; align-items: center; gap: 10px; padding: 4px 0; }
+  .htrack .ln { height: 22px; width: 6px; }
+}
+
+/* D-C: diary */
+.diary { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.diary th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line-strong); padding: 6px 8px 6px 0; }
+.diary td { border-bottom: 1px solid var(--line); padding: 8px 8px 8px 0; vertical-align: top; }
+.diary td.d { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+.diary .stg { display: inline-block; font-size: 11.5px; padding: 1px 6px; border-radius: 3px; background: var(--band); color: var(--ink); white-space: nowrap; }
+.diary tr.gap td { border: 0; padding: 2px 0; font-size: 11.5px; color: var(--muted); }
+.diary tr.gap td span { background: var(--band); border-radius: 999px; padding: 1px 8px; }
+.diary tr.stagebreak td { padding-top: 14px; }
+.summary-line { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 13.5px; margin-bottom: 12px; }
+.summary-line .segs { width: 160px; }
+@container (max-width: 560px) {
+  .diary thead { display: none; }
+  .diary tr:not(.gap) { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .diary td { border: 0; padding: 0; }
+  .diary td.s { grid-column: 2; }
+  .diary td.r { grid-column: 2; }
+}
+.note-box { margin-top: 26px; padding: 12px 14px; border-left: 3px solid var(--line-strong); font-size: 13.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="doc">Percurso de uma lei: opções</h1>
+  <p class="lede">Sete iniciativas reais do ficheiro oficial (XVII, eventos até 21-10-2026). Modo simples nas listas,
+    modo detalhado na página da iniciativa ou da votação. Escolha uma opção de cada.</p>
+
+  <div class="bar">
+    <div class="grp" id="g-mode"><span>Ver</span>
+      <button data-v="list" aria-pressed="true">Lista (simples)</button>
+      <button data-v="page">Página (detalhado)</button>
+    </div>
+    <div class="grp" id="g-opt"><span>Opção</span>
+      <button data-v="A" aria-pressed="true">A</button><button data-v="B">B</button><button data-v="C">C</button>
+    </div>
+    <div class="grp" id="g-width"><span>Ecrã</span>
+      <button data-v="pc" aria-pressed="true">Computador</button><button data-v="phone">Telemóvel</button>
+    </div>
+    <div class="grp" id="g-ex" hidden><span>Iniciativa</span></div>
+  </div>
+  <p class="optnote" id="optnote"></p>
+  <div class="stage-area cardhost" id="area"></div>
+</div>
+
+<script>
+const EX = [{"id":"377227","type":"Projeto de Lei","nr":"760","title":"Alteração ao Regime do Arrendamento Urbano","authors":"PCP","committee":"Comissão de Infraestruturas, Mobilidade e Habitação","route":"lei","steps":["entrada","comissao","generalidade","especialidade","final","presidente","publicada"],"at":"generalidade","outcome":"rejeitada","days":null,"timeline":[{"fase":"Entrada","date":"2026-09-18","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão","date":"2026-09-23","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Baixa comissão distribuição inicial generalidade","date":"2026-09-23","stage":"comissao","result":null,"detalhe":null,"unanime":null},{"fase":"Anúncio","date":"2026-09-23","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Discussão generalidade","date":"2026-09-30","stage":"generalidade","result":null,"detalhe":null,"unanime":null},{"fase":"Votação na generalidade","date":"2026-09-30","stage":"generalidade","result":"Rejeitado","detalhe":"A Favor: L, PCP, BEContra:PSD, CH, PS, IL, CDS-PPAbstenção:PAN, JPP","unanime":null}]},{"id":"315047","type":"Projeto de Lei","nr":"6","title":"Consagra a natureza pública dos crimes de violação e outros crimes contra a liberdade sexual, procedendo à alteração do Código Penal e do Código do Processo Penal ","authors":"PAN","committee":"Comissão de Assuntos Constitucionais, Direitos, Liberdades e Garantias ","route":"lei","steps":["entrada","comissao","generalidade","especialidade","final","presidente","publicada"],"at":"especialidade","outcome":null,"days":472,"timeline":[{"fase":"Entrada","date":"2025-06-03","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Publicação","date":"2025-06-03","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão","date":"2025-06-06","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Anúncio","date":"2025-06-17","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Baixa comissão distribuição inicial generalidade","date":"2025-06-27","stage":"comissao","result":null,"detalhe":null,"unanime":null},{"fase":"Discussão generalidade","date":"2025-07-10","stage":"generalidade","result":null,"detalhe":null,"unanime":null},{"fase":"Votação na generalidade","date":"2025-07-11","stage":"generalidade","result":"Aprovado","detalhe":"A Favor: PSD, CH, 11-PS, L, CDS-PP, BE, PAN, JPP, Pedro Nuno Santos (PS), Sandra Lopes (PS), Catarina Louro (PS), Eva Cruzeiro (PS), Miguel Matos (PS), Sofia Canha (PS), Sofia Pereira (PS), José Carlos Barbosa (PS), Margarida Afonso (PS), Rui Jorge Santos (PS), Elza Pais (PS)Abstenção:PS, IL, PCP","unanime":null},{"fase":"Baixa comissão especialidade","date":"2025-07-11","stage":"especialidade","result":null,"detalhe":null,"unanime":null}]},{"id":"356938","type":"Proposta de Lei","nr":"86","title":"Altera o Código do Imposto sobre o Valor Acrescentado, alargando o âmbito de aplicação do regime de tributação aplicável aos revendedores dos combustíveis líquidos e o Decreto-Lei n.º 31/2006, de 15 de fevereiro, reforçando a rastreabilidade, a certificação e o controlo das atividades do Sistema Petrolífero Nacional","authors":"Governo","committee":"Comissão de Orçamento, Finanças e Administração Pública ","route":"lei","steps":["entrada","comissao","generalidade","especialidade","final","presidente","publicada"],"at":"presidente","outcome":null,"days":14,"timeline":[{"fase":"Entrada","date":"2026-06-18","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão","date":"2026-06-19","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Baixa comissão distribuição inicial generalidade","date":"2026-06-19","stage":"comissao","result":null,"detalhe":null,"unanime":null},{"fase":"Anúncio","date":"2026-06-19","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Discussão generalidade","date":"2026-10-07","stage":"generalidade","result":null,"detalhe":null,"unanime":null},{"fase":"Votação na generalidade","date":"2026-10-09","stage":"generalidade","result":"Aprovado","detalhe":"A Favor: PSD, CH, IL, L, BE, JPPAbstenção:PS, PCP, CDS-PP","unanime":null},{"fase":"Votação na especialidade","date":"2026-10-09","stage":"especialidade","result":"Aprovado","detalhe":"A Favor: PSD, CH, IL, L, BE, JPPAbstenção:PS, PCP, CDS-PP","unanime":null},{"fase":"Votação final global","date":"2026-10-09","stage":"final","result":"Aprovado","detalhe":"A Favor: PSD, CH, IL, L, BE, JPPAbstenção:PS, PCP, CDS-PP","unanime":null},{"fase":"Decreto (Publicação)","date":"2026-10-09","stage":"final","result":null,"detalhe":null,"unanime":null},{"fase":"Envio para promulgação","date":"2026-10-12","stage":"presidente","result":null,"detalhe":null,"unanime":null}]},{"id":"377272","type":"Proposta de Lei","nr":"108","title":"Autoriza o Governo a alterar o Código do Imposto sobre o Rendimento das Pessoas Singulares, procedendo à redução das taxas gerais aplicáveis aos primeiros seis escalões de rendimento coletável","authors":"Governo","committee":"Comissão de Orçamento, Finanças e Administração Pública ","route":"lei","steps":["entrada","comissao","generalidade","especialidade","final","presidente","publicada"],"at":"publicada","outcome":null,"days":5,"timeline":[{"fase":"Entrada","date":"2026-09-21","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão","date":"2026-09-23","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Baixa comissão distribuição inicial generalidade","date":"2026-09-23","stage":"comissao","result":null,"detalhe":null,"unanime":null},{"fase":"Anúncio","date":"2026-09-23","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Discussão generalidade","date":"2026-10-07","stage":"generalidade","result":null,"detalhe":null,"unanime":null},{"fase":"Votação na generalidade","date":"2026-10-09","stage":"generalidade","result":"Aprovado","detalhe":"A Favor: PSD, CH, IL, CDS-PP, JPPContra:PCPAbstenção:PS, L, BE","unanime":null},{"fase":"Votação na especialidade","date":"2026-10-09","stage":"especialidade","result":"Aprovado","detalhe":"A Favor: PSD, CH, IL, CDS-PP, JPPContra:PCPAbstenção:PS, L, BE","unanime":null},{"fase":"Votação final global","date":"2026-10-09","stage":"final","result":"Aprovado","detalhe":"A Favor: PSD, CH, IL, CDS-PP, JPPContra:PCPAbstenção:PS, L, BE","unanime":null},{"fase":"Requerimento dispensa redação final","date":"2026-10-09","stage":"final","result":"Aprovado","detalhe":"Ausência: PAN","unanime":"unanime"},{"fase":"Decreto (Publicação)","date":"2026-10-09","stage":"final","result":null,"detalhe":null,"unanime":null},{"fase":"Envio para promulgação","date":"2026-10-12","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Promulgação","date":"2026-10-20","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Referenda","date":"2026-10-21","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Envio INCM","date":"2026-10-21","stage":"publicada","result":null,"detalhe":null,"unanime":null}]},{"id":"315387","type":"Proposta de Lei","nr":"17","title":"Autoriza o Governo a aprovar um regime jurídico que regula determinados aspetos da organização do tempo de trabalho dos trabalhadores móveis em atividades de transporte rodoviário e a transpor para a ordem jurídica interna várias diretivas","authors":"Governo","committee":"Comissão de Infraestruturas, Mobilidade e Habitação","route":"lei","steps":["entrada","comissao","generalidade","especialidade","final","presidente","publicada"],"at":"publicada","outcome":"publicada","days":null,"timeline":[{"fase":"Entrada","date":"2025-07-18","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão","date":"2025-07-22","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Baixa comissão distribuição inicial generalidade","date":"2025-07-22","stage":"comissao","result":null,"detalhe":null,"unanime":null},{"fase":"Baixa comissão distribuição inicial generalidade","date":"2025-07-28","stage":"comissao","result":null,"detalhe":null,"unanime":null},{"fase":"Anúncio","date":"2025-09-10","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Discussão generalidade","date":"2025-09-29","stage":"generalidade","result":null,"detalhe":null,"unanime":null},{"fase":"Votação na generalidade","date":"2025-09-30","stage":"generalidade","result":"Aprovado","detalhe":"A Favor: PSD, CH, PS, CDS-PP, JPPContra:L, PCP, BEAbstenção:IL, PAN","unanime":null},{"fase":"Baixa comissão especialidade","date":"2025-09-30","stage":"especialidade","result":null,"detalhe":null,"unanime":null},{"fase":"Votação final global","date":"2025-12-19","stage":"final","result":"Aprovado","detalhe":"A Favor: PSD, PS, CDS-PP, JPPContra:L, PCP, BEAbstenção:CH, IL, PAN","unanime":null},{"fase":"Requerimento dispensa do prazo previsto Artº 157 RAR","date":"2025-12-19","stage":"comissao","result":"Aprovado","detalhe":null,"unanime":"unanime"},{"fase":"Decreto (Publicação)","date":"2025-12-19","stage":"final","result":null,"detalhe":null,"unanime":null},{"fase":"Envio para promulgação","date":"2025-12-19","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Promulgação","date":"2025-12-29","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Referenda","date":"2025-12-30","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Envio INCM","date":"2026-01-02","stage":"publicada","result":null,"detalhe":null,"unanime":null},{"fase":"Lei (Publicação DR)","date":"2026-01-06","stage":"publicada","result":null,"detalhe":null,"unanime":null}]},{"id":"315160","type":"Proposta de Lei","nr":"1","title":"Altera a Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade","authors":"Governo","committee":"Comissão de Assuntos Constitucionais, Direitos, Liberdades e Garantias ","route":"lei","steps":["entrada","comissao","generalidade","especialidade","final","presidente","publicada"],"at":"publicada","outcome":"publicada","days":null,"timeline":[{"fase":"Entrada","date":"2025-06-25","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Publicação","date":"2025-06-25","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão","date":"2025-07-03","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Anúncio","date":"2025-07-03","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Baixa comissão distribuição inicial generalidade","date":"2025-07-03","stage":"comissao","result":null,"detalhe":null,"unanime":null},{"fase":"Discussão generalidade","date":"2025-07-04","stage":"generalidade","result":null,"detalhe":null,"unanime":null},{"fase":"Requerimento Baixa Comissão sem Votação (Generalidade)","date":"2025-07-04","stage":"comissao","result":"Aprovado","detalhe":"A Favor: PSD, CH, PS, IL, L, CDS-PP, PAN, JPPContra:PCP, BE","unanime":null},{"fase":"Nova apreciação comissão generalidade","date":"2025-07-04","stage":"comissao","result":null,"detalhe":null,"unanime":null},{"fase":"Processo de urgência","date":"2025-07-10","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão Proposta de Alteração","date":"2025-10-27","stage":"especialidade","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão Proposta de Alteração","date":"2025-10-28","stage":"especialidade","result":null,"detalhe":null,"unanime":null},{"fase":"Votação na generalidade","date":"2025-10-28","stage":"generalidade","result":"Aprovado","detalhe":"A Favor: PSD, CH, IL, CDS-PPContra:PS, L, PCP, BE, PANAbstenção:JPP","unanime":null},{"fase":"Votação na generalidade","date":"2025-10-28","stage":"generalidade","result":"Aprovado","detalhe":"A Favor: PSD, CH, IL, CDS-PPContra:CH, L, PCP, BE, PANAbstenção:JPP","unanime":null},{"fase":"Votação na especialidade","date":"2025-10-28","stage":"especialidade","result":null,"detalhe":null,"unanime":null},{"fase":"Votação final global","date":"2025-10-28","stage":"final","result":"Aprovado","detalhe":"A Favor: 86-PSD, 59-CH, 9-IL, 2-CDS-PP, 1-JPPContra:54-PS, 5-L, 3-PCP, 1-BE, 1-PAN","unanime":null},{"fase":"Envio à Comissão para fixação da Redação final","date":"2025-11-04","stage":"final","result":null,"detalhe":null,"unanime":null},{"fase":"Decreto (Publicação)","date":"2025-11-05","stage":"final","result":null,"detalhe":null,"unanime":null},{"fase":"Envio para promulgação","date":"2025-11-11","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Veto (Receção)","date":"2025-12-19","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Veto (Leitura)","date":"2026-01-07","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Veto (Publicação)","date":"2026-01-07","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão Proposta de Alteração decreto","date":"2026-03-31","stage":"especialidade","result":null,"detalhe":null,"unanime":null},{"fase":"Reapreciação do decreto","date":"2026-04-01","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Votação na especialidade","date":"2026-04-01","stage":"especialidade","result":null,"detalhe":null,"unanime":null},{"fase":"Votação novo decreto","date":"2026-04-01","stage":"presidente","result":"Aprovado","detalhe":"A Favor: 85-PSD, 57-CH, 8-IL, 2-CDS-PPContra:54-PS, 6-L, 2-PCP, 1-BE, 1-PANAbstenção:1-JPP","unanime":null},{"fase":"Votação novo decreto","date":"2026-04-01","stage":"presidente","result":"Aprovado","detalhe":"A Favor: 85-PSD, 56-CH, 8-IL, 2-CDS-PPContra:54-PS, 6-L, 2-PCP, 1-BE, 1-PAN, 1-JPP","unanime":null},{"fase":"Decreto (2ª versão) (Publicação)","date":"2026-04-07","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Envio para promulgação (2ª versão)","date":"2026-04-13","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Promulgação (2ª versão)","date":"2026-05-03","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Referenda (2ª versão)","date":"2026-05-04","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Envio INCM (2ª versão)","date":"2026-05-06","stage":"publicada","result":null,"detalhe":null,"unanime":null},{"fase":"Veto (Receção)","date":"2026-05-13","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Veto (Leitura)","date":"2026-05-14","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Veto (Publicação)","date":"2026-05-14","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Lei (Publicação DR)","date":"2026-05-18","stage":"publicada","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão Proposta de Alteração","date":"2026-07-02","stage":"especialidade","result":null,"detalhe":null,"unanime":null},{"fase":"Reapreciação do decreto","date":"2026-07-03","stage":"presidente","result":null,"detalhe":null,"unanime":null},{"fase":"Votação na especialidade","date":"2026-07-03","stage":"especialidade","result":null,"detalhe":null,"unanime":null},{"fase":"Confirmação do decreto","date":"2026-07-03","stage":"presidente","result":"Rejeitado","detalhe":"A Favor: 54-CH, 2-CDS-PPContra:80-PSD, 53-PS, 7-IL, 6-L, 3-PCP, 1-BE, 1-PAN, 1-JPP","unanime":null}]},{"id":"377265","type":"Projeto de Resolução","nr":"1270","title":"Pela garantia dos direitos das mulheres nos cuidados de saúde materna ","authors":"PAN","committee":"Comissão de Saúde ","route":"resolucao","steps":["entrada","comissao","votacao","publicada"],"at":"votacao","outcome":null,"days":31,"timeline":[{"fase":"Entrada","date":"2026-09-21","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Admissão","date":"2026-09-23","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Anúncio","date":"2026-09-23","stage":"entrada","result":null,"detalhe":null,"unanime":null},{"fase":"Votação na generalidade","date":"2026-09-25","stage":"votacao","result":"Aprovado","detalhe":"A Favor: CH, PS, IL, L, PCP, BE, PAN, JPPAbstenção:PSD, CDS-PP","unanime":null},{"fase":"Baixa comissão especialidade","date":"2026-09-25","stage":"votacao","result":null,"detalhe":null,"unanime":null},{"fase":"Apreciação","date":"2026-09-25","stage":"votacao","result":null,"detalhe":null,"unanime":null}]}];
+const PARTY = { PSD:'#F28C1E', CH:'#1F2A6B', PS:'#E8559A', IL:'#14A6DE', L:'#8CBF3F', PCP:'#D7141A', 'CDS-PP':'#0A6FC2', BE:'#8E1537', PAN:'#0B6E4F', JPP:'#29B3A6' };
+const LABEL = { entrada:'Entrada', comissao:'Em comissão', generalidade:'Votação na generalidade', especialidade:'Especialidade',
+  final:'Votação final global', votacao:'Votação', presidente:'Presidente da República', publicada:'Publicada' };
+const SHORT = { entrada:'Entrada', comissao:'Comissão', generalidade:'Generalidade', especialidade:'Especialidade',
+  final:'Final global', votacao:'Votação', presidente:'Presidente', publicada:'Publicada' };
+const NOTES = {
+  list: {
+    A: '<b>A · Coluna.</b> A coluna da esquerda passa a dizer onde a iniciativa está, com a barra de etapas e há quanto tempo não se mexe. O resultado desta votação desce para uma linha pequena na mesma coluna.',
+    B: '<b>B · Faixa.</b> A coluna fica como hoje (resultado da votação). Por baixo do título, uma faixa com as etapas pelo nome e a atual marcada. No telemóvel, sem nomes: só a faixa e a frase.',
+    C: '<b>C · Linha.</b> O mínimo: uma linha de texto com uma barra pequena, junto a «Proposto por». A coluna fica como hoje.'
+  },
+  page: {
+    A: '<b>A · Degraus.</b> As etapas de cima para baixo, cada uma com as datas; abre para ver todas as fases oficiais e as votações com os partidos. As etapas onde não chegou ficam a tracejado.',
+    B: '<b>B · Trilho.</b> As etapas lado a lado; tocar numa mostra, ali por baixo, o que aconteceu nela. Abre na etapa atual.',
+    C: '<b>C · Diário.</b> Todas as fases oficiais por ordem de data, com a etapa ao lado e quantos dias passaram entre elas. A barra de etapas fica em cima, numa linha.'
+  }
+};
+
+const s = { mode: 'list', opt: 'A', width: 'pc', ex: 0 };
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const dt = iso => iso ? iso.slice(8,10) + '-' + iso.slice(5,7) + '-' + iso.slice(0,4) : '';
+const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const TODAY = '2026-10-26';
+
+/** Where it is, in a few words: { title, sub, cls }. */
+function where(x) {
+  const last = x.timeline.at(-1);
+  const at = x.at;
+  if (x.outcome === 'publicada') {
+    const p = [...x.timeline].reverse().find(t => /publica[çc][ãa]o (dr|dar)\)$/i.test(t.fase) && t.stage === 'publicada');
+    return { title: 'Publicada', sub: (/DR\)$/.test(p.fase) ? 'no Diário da República' : 'no Diário da AR') + ' a ' + dt(p.date), cls: 'ok' };
+  }
+  if (x.outcome === 'rejeitada') {
+    const v = [...x.timeline].reverse().find(t => t.result === 'Rejeitado');
+    const IN = { generalidade: 'na generalidade', final: 'na votação final global', votacao: 'na votação', presidente: 'na nova votação do decreto' };
+    return { title: 'Rejeitada', sub: (IN[v.stage] ?? 'na ' + LABEL[v.stage].toLowerCase()) + ' a ' + dt(v.date), cls: 'no' };
+  }
+  if (x.outcome === 'retirada') return { title: 'Retirada', sub: 'pelos autores a ' + dt(last.date), cls: 'no' };
+  if (x.outcome === 'nao-admitida') return { title: 'Não admitida', sub: dt(last.date), cls: 'no' };
+  const idle = days(last.date, TODAY);
+  const sub = 'último passo há ' + idle + (idle === 1 ? ' dia' : ' dias');
+  if (at === 'publicada') return { title: 'A aguardar publicação', sub, cls: '' };
+  if (at === 'presidente') {
+    if (/^veto/i.test(last.fase)) return { title: 'Vetada', sub: 'voltou ao Parlamento · ' + sub, cls: '' };
+    if (/^(promulga|referenda)/i.test(last.fase)) return { title: 'Promulgada', sub, cls: '' };
+    return { title: 'No Presidente da República', sub, cls: '' };
+  }
+  if (at === 'final') return { title: 'Aprovada em votação final global', sub, cls: '' };
+  if (at === 'especialidade') return { title: 'Em especialidade', sub, cls: '' };
+  if (at === 'generalidade') return { title: 'Para votação na generalidade', sub, cls: '' };
+  if (at === 'votacao') return { title: 'Em votação', sub, cls: '' };
+  if (at === 'comissao') return { title: 'Na comissão', sub, cls: '' };
+  return { title: 'Entrou', sub, cls: '' };
+}
+
+/** Per stage of the route: done / now / endno / endok / never, plus first and last date. */
+function stagesOf(x) {
+  const idx = x.steps.indexOf(x.at);
+  return x.steps.map((st, i) => {
+    const evs = x.timeline.filter(t => t.stage === st);
+    let state = i < idx ? 'done' : i === idx ? 'now' : 'never';
+    if (i === idx && x.outcome === 'rejeitada') state = 'endno';
+    if (i === idx && (x.outcome === 'retirada' || x.outcome === 'nao-admitida')) state = 'endno';
+    if (i === idx && x.outcome === 'publicada') state = 'endok';
+    if (i > idx && !x.outcome) state = 'todo';
+    return { st, i, state, evs, from: evs[0]?.date, to: evs.at(-1)?.date };
+  });
+}
+const segs = x => '<div class="segs">' + stagesOf(x).map(g => `<i class="${g.state === 'todo' || g.state === 'never' ? '' : g.state}"></i>`).join('') + '</div>';
+
+/** The generalidade vote of this initiative (what /votacoes lists today). */
+const genVote = x => x.timeline.filter(t => /^vota[çc][ãa]o na generalidade/i.test(t.fase) && t.result).at(-1)
+  ?? x.timeline.filter(t => /^vota[çc][ãa]o/i.test(t.fase) && t.result)[0];
+
+function parseVote(d) {
+  const out = { f: [], a: [], c: [] };
+  if (!d) return out;
+  const re = /(A Favor|Contra|Absten[çc][ãa]o)\s*:\s*/gi;
+  const parts = d.split(re);
+  for (let i = 1; i < parts.length; i += 2) {
+    const k = /favor/i.test(parts[i]) ? 'f' : /contra/i.test(parts[i]) ? 'c' : 'a';
+    out[k].push(...parts[i + 1].split(',').map(p => p.trim()).filter(p => p && !/^\d/.test(p)));
+  }
+  return out;
+}
+const chip = p => `<span class="chip"><i style="background:${PARTY[p] ?? '#8A948E'}"></i>${esc(p)}</span>`;
+function voteMini(t) {
+  const v = parseVote(t.detalhe);
+  const n = v.f.length + v.a.length + v.c.length;
+  if (!n) return t.unanime ? '<div class="vote-mini"><div class="row">Unânime</div></div>' : '';
+  const w = k => (v[k].length / n * 100).toFixed(1) + '%';
+  return `<div class="vote-mini"><div class="bar3"><i style="width:${w('f')};background:var(--pos-f)"></i><i style="width:${w('a')};background:var(--pos-a)"></i><i style="width:${w('c')};background:var(--pos-c)"></i></div>
+    ${[['f','A favor'],['a','Abstenção'],['c','Contra']].filter(([k]) => v[k].length).map(([k, l]) => `<div class="row">${l}: <span class="chips">${v[k].map(chip).join('')}</span></div>`).join('')}</div>`;
+}
+const evLine = t => `<li class="ev"><span class="d">${dt(t.date)}</span> · ${esc(t.fase)}${t.result ? ` · <span class="res ${t.result === 'Aprovado' ? 'ok' : t.result === 'Rejeitado' ? 'no' : ''}">${esc(t.result)}</span>` : ''}${t.result ? voteMini(t) : ''}</li>`;
+
+/* ---------- Lists ---------- */
+function card(x) {
+  const w = where(x);
+  const gv = genVote(x);
+  const meta = `<div class="item-meta"><b>${esc(x.type)} ${esc(x.nr)}/XVII</b><span class="th">${esc(x.committee ?? '')}</span><a class="src" href="#">Fontes</a></div>
+    <a class="item-title" href="#" data-open="${x.id}">${esc(x.title)}</a>`;
+  const authors = `<span>Proposto por ${esc(x.authors)}</span>`;
+  const voteCol = gv
+    ? `<span class="k">Na generalidade</span><span class="v ${gv.result === 'Aprovado' ? 'ok' : gv.result === 'Rejeitado' ? 'no' : ''}">${esc(gv.result)}</span><span class="s">${dt(gv.date)}</span>`
+    : `<span class="k">Na generalidade</span><span class="v">Ainda não votada</span>`;
+  if (s.opt === 'A') {
+    return `<li class="cardhost"><div class="card"><div class="st">
+        <span class="k">Onde está</span>
+        <span class="v ${w.cls} ${w.title.length > 18 ? 'long' : ''}">${esc(w.title)}</span>
+        <span class="s full">${esc(w.sub)}</span>
+        ${segs(x)}
+        ${gv && x.outcome !== 'rejeitada' ? `<span class="vote full">Na generalidade: <b class="${gv.result === 'Aprovado' ? 'ok' : 'no'}">${esc(gv.result)}</b></span>` : ''}
+      </div><div class="body">${meta}<div class="item-line">${authors}</div></div></div></li>`;
+  }
+  if (s.opt === 'B') {
+    const g = stagesOf(x);
+    const cols = `grid-template-columns:repeat(${g.length},1fr)`;
+    return `<li class="cardhost"><div class="card"><div class="st">${voteCol}</div><div class="body">${meta}
+      <div class="track">
+        <div class="ticks" style="${cols}">${g.map(z => `<i class="${z.state === 'todo' || z.state === 'never' ? '' : z.state}"></i>`).join('')}</div>
+        <div class="labels" style="${cols}">${g.map(z => `<span class="${['now','endno','endok'].includes(z.state) ? 'now' : ''}">${SHORT[z.st]}</span>`).join('')}</div>
+        <div class="say"><b class="${w.cls}">${esc(w.title)}</b> · <span class="idle">${esc(w.sub)}</span></div>
+      </div>
+      <div class="item-line">${authors}</div></div></div></li>`;
+  }
+  const idx = x.steps.indexOf(x.at) + 1;
+  return `<li class="cardhost"><div class="card"><div class="st">${voteCol}</div><div class="body">${meta}
+    <div class="item-line">${authors}</div>
+    <div class="oneline">${segs(x)}<b class="${w.cls}">${esc(w.title)}</b><span class="idle">${x.outcome ? esc(w.sub) : 'etapa ' + idx + ' de ' + x.steps.length + ' · ' + esc(w.sub)}</span></div>
+    </div></div></li>`;
+}
+function renderList() {
+  return `<div class="month"><h2>Percurso</h2><span>${EX.length} iniciativas de exemplo</span></div><ul class="items">${EX.map(card).join('')}</ul>`;
+}
+
+/* ---------- Page ---------- */
+function pageHead(x) {
+  const w = where(x);
+  return `<div class="page"><div class="page-meta"><b>${esc(x.type)} ${esc(x.nr)}/XVII</b><span>entrada ${dt(x.timeline[0].date)}</span><span>${esc(x.committee ?? '')}</span></div>
+    <h1>${esc(x.title)}</h1>
+    <span class="tag ${w.cls || 'run'}">${esc(w.title)}</span><span class="who">Proposto por ${esc(x.authors)}</span></div>`;
+}
+function pageA(x) {
+  const g = stagesOf(x);
+  return `<ol class="steps">${g.map(z => {
+    const range = z.from ? (z.from === z.to ? dt(z.from) : dt(z.from) + ' a ' + dt(z.to)) : '';
+    const tag = z.state === 'never' ? 'não chegou aqui' : z.state === 'todo' ? 'ainda não' : range;
+    const votes = z.evs.filter(t => t.result);
+    const open = ['now','endno','endok'].includes(z.state) || votes.length;
+    return `<li class="${z.state}"><span class="dot"></span>
+      <div class="h"><b>${LABEL[z.st]}</b><span>${esc(tag)}${z.evs.length ? ' · ' + z.evs.length + (z.evs.length === 1 ? ' fase' : ' fases') : ''}</span></div>
+      ${z.evs.length ? `<details ${open ? 'open' : ''}><summary>Fases oficiais</summary><ul class="evs">${z.evs.map(evLine).join('')}</ul></details>` : ''}
+    </li>`; }).join('')}</ol>`;
+}
+let selStage = null;
+function pageB(x) {
+  const g = stagesOf(x);
+  const cur = g.find(z => ['now','endno','endok'].includes(z.state)) ?? g[0];
+  const sel = g.find(z => z.st === selStage) ?? cur;
+  return `<div class="htrack" style="grid-template-columns:repeat(${g.length},1fr)">${g.map(z => `
+      <button class="${z.state} ${z === sel ? 'sel' : ''}" data-stage="${z.st}"><span class="ln"></span>
+        <span class="nm">${SHORT[z.st]}</span><span class="dt">${z.from ? dt(z.from) : z.state === 'never' ? 'não chegou' : '—'}</span></button>`).join('')}</div>
+    <div class="panel"><h3>${LABEL[sel.st]}</h3>${sel.evs.length ? `<ul class="evs">${sel.evs.map(evLine).join('')}</ul>`
+      : `<p class="empty">${sel.state === 'never' ? 'A iniciativa terminou antes desta etapa.' : 'Ainda não chegou a esta etapa.'}</p>`}</div>`;
+}
+function pageC(x) {
+  const w = where(x);
+  let prev = null, prevStage = null;
+  const rows = x.timeline.map(t => {
+    let gap = '';
+    if (prev) { const d = days(prev, t.date); if (d >= 7) gap = `<tr class="gap"><td colspan="4"><span>${d} dias depois</span></td></tr>`; }
+    const brk = prevStage && t.stage !== prevStage ? ' class="stagebreak"' : '';
+    prev = t.date; prevStage = t.stage;
+    return gap + `<tr${brk}><td class="d">${dt(t.date)}</td><td>${esc(t.fase)}${t.result ? voteMini(t) : ''}</td><td class="s"><span class="stg">${SHORT[t.stage]}</span></td>
+      <td class="r">${t.result ? `<b class="${t.result === 'Aprovado' ? 'ok' : t.result === 'Rejeitado' ? 'no' : ''}">${esc(t.result)}</b>` : ''}</td></tr>`;
+  }).join('');
+  return `<div class="summary-line">${segs(x)}<b class="${w.cls}">${esc(w.title)}</b><span class="idle">${esc(w.sub)}</span></div>
+    <table class="diary"><thead><tr><th>Data</th><th>Fase oficial</th><th>Etapa</th><th>Resultado</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function renderPage() {
+  const x = EX[s.ex];
+  const body = s.opt === 'A' ? pageA(x) : s.opt === 'B' ? pageB(x) : pageC(x);
+  return pageHead(x) + `<section class="sec"><h2>Percurso</h2>
+    <p class="sub">${x.timeline.length} fases no ficheiro oficial · fonte: Iniciativas (IniEventos[].Fase, DataFase, Votacao)</p>${body}</section>
+    <p class="note-box">Hoje a página mostra o cartão da votação na generalidade; o percurso entra por baixo dele.</p>`;
+}
+
+/* ---------- Wiring ---------- */
+function render() {
+  const area = document.getElementById('area');
+  area.classList.toggle('phone', s.width === 'phone');
+  area.innerHTML = s.mode === 'list' ? renderList() : renderPage();
+  document.getElementById('optnote').innerHTML = NOTES[s.mode][s.opt];
+  document.getElementById('g-ex').hidden = s.mode !== 'page';
+}
+function group(id, key) {
+  const g = document.getElementById(id);
+  g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    s[key] = key === 'ex' ? +b.dataset.v : b.dataset.v;
+    if (key === 'ex') selStage = null;
+    g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    render();
+  });
+}
+document.getElementById('g-ex').insertAdjacentHTML('beforeend', EX.map((x, i) =>
+  `<button data-v="${i}" aria-pressed="${i === 0}">${x.type.replace('Projeto de Resolução','PJR').replace('Projeto de Lei','PJL').replace('Proposta de Lei','PPL')} ${x.nr}</button>`).join(''));
+['g-mode:mode','g-opt:opt','g-width:width','g-ex:ex'].forEach(p => { const [id, k] = p.split(':'); group(id, k); });
+// A state can be linked: ?mode=page&opt=B&width=phone&ex=5
+const q = new URLSearchParams(location.search);
+for (const [k, id] of [['mode','g-mode'],['opt','g-opt'],['width','g-width'],['ex','g-ex']]) {
+  if (!q.has(k)) continue;
+  s[k] = k === 'ex' ? +q.get(k) : q.get(k);
+  document.querySelectorAll('#' + id + ' button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === q.get(k))));
+}
+document.getElementById('area').addEventListener('click', e => {
+  const st = e.target.closest('[data-stage]');
+  if (st) { selStage = st.dataset.stage; render(); return; }
+  const o = e.target.closest('[data-open]');
+  if (o) {
+    e.preventDefault();
+    s.mode = 'page'; s.ex = EX.findIndex(x => x.id === o.dataset.open); selStage = null;
+    document.querySelectorAll('#g-mode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === 'page')));
+    document.querySelectorAll('#g-ex button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.v === s.ex)));
+    render(); window.scrollTo(0, 0);
+  }
+});
+render();
+</script>
+</body>
+</html>
