@@ -130,7 +130,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
             <p class="wk-when"><b>{{ cols().length }}</b> {{ cols().length === 1 ? 'ministério' : 'ministérios' }} · {{ f.year }} · {{ viewNote() }}</p>
             <div class="wk-chart solid" role="group" aria-label="Ministérios: como comprou">
               @for (c of cols(); track c.name) {
-                <div class="wk-col" [class.now]="opened() === c.name">
+                <div class="wk-col" [class.now]="(peek() ?? opened()) === c.name">
                   <span class="wk-n">{{ c.top }}</span>
                   <div class="wk-stack" [style.height.%]="c.h">
                     @for (g of c.segs; track g.cls) {
@@ -142,7 +142,13 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
               }
             </div>
             <ul class="wk-legend"><li><i class="ok"></i>Com concurso ou outro procedimento</li><li><i class="no"></i>Sem concurso</li></ul>
-            <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada coluna é um ministério, com os organismos que dele dependem, em {{ f.year }}: os {{ cols().length }} que mais gastaram. Clica numa coluna para ver esse ministério na lista abaixo.</vp-info></p>
+            <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada coluna é um ministério, com os organismos que dele dependem, em {{ f.year }}: os {{ cols().length }} que mais gastaram. Clica numa coluna para ver esse ministério aqui mesmo.</vp-info></p>
+            @if (peeked(); as m) {
+              <div class="peek">
+                <div class="peek-head"><h3>{{ m.name }}</h3><span class="peek-actions"><button type="button" class="link" (click)="openInList(m.name)">Ver na lista ›</button><button type="button" class="link" (click)="peek.set(null)">Fechar</button></span></div>
+                <ng-container *ngTemplateOutlet="panelTpl; context: { m: m, g: g }" />
+              </div>
+            }
           </section>
 
           <section class="sec" aria-label="Lista dos ministérios">
@@ -228,6 +234,11 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
     .link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
     .inner { padding: 16px; }
     .country { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+    .peek { display: grid; gap: 14px; margin-top: 14px; }
+    .peek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .peek-head h3 { margin: 0; font-size: 17px; line-height: 1.35; color: var(--ink); }
+    .peek-actions { display: flex; gap: 16px; white-space: nowrap; }
+    .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     @media (max-width: 760px) { .three { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 560px) {
       /* Its three lists: three names each (Ver mais for the rest), name and amount on one line, no bars. */
@@ -336,7 +347,13 @@ export class MinisteriosComponent {
     const max = Math.max(1, ...raw.map(c => c.total));
     return raw.map(c => ({ ...c, h: 100 * c.total / max }));
   });
-  pickMinistry(name: string): void {
+  /** A column of the chart: the ministry opens under the chart, where the eye already is (on a phone too). */
+  readonly peek = signal<string | null>(null);
+  readonly peeked = computed(() => { const n = this.peek(); return n ? this.list().find(m => m.name === n) ?? null : null; });
+  pickMinistry(name: string): void { this.peek.set(this.peek() === name ? null : name); }
+  /** "Ver na lista": the same ministry opened in the list below. */
+  openInList(name: string): void {
+    this.peek.set(null);
     this.clear();
     this.go({ abrir: this.opened() === name ? null : name });
     setTimeout(() => document.querySelector('.panel.open')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);

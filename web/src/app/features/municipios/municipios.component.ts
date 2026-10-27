@@ -52,8 +52,14 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
               }
             </div>
           </div>
-          <vp-bars [items]="bars()" [key]="metric()" [selected]="opened()" label="Municípios" hi="mais" lo="menos" (pick)="openFromChart($event)" />
-          <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é um município. Por valor e por número de contratos: não é uma classificação de qualidade. Clica numa barra para abrir o município na lista abaixo, ou num número acima para ver esses municípios.</vp-info></p>
+          <vp-bars [items]="bars()" [key]="metric()" [selected]="peek() ?? opened()" label="Municípios" hi="mais" lo="menos" (pick)="peekMun($event)" />
+          @if (peeked(); as p) {
+            <div class="panel open peek" role="region" [attr.aria-label]="p.name">
+              <div class="peek-head"><h3>{{ p.name }}</h3><span class="peek-actions"><button type="button" class="link" (click)="openFromChart(p.nif)">Ver na lista ›</button><button type="button" class="link" (click)="peek.set(null)">Fechar</button></span></div>
+              <vp-municipio-inline [nif]="p.nif" />
+            </div>
+          }
+          <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é um município. Por valor e por número de contratos: não é uma classificação de qualidade. Clica numa barra para ver o município aqui mesmo, ou num número acima para ver esses municípios.</vp-info></p>
         </section>
 
         <section class="sec" aria-label="Lista dos municípios">
@@ -102,6 +108,11 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
   styleUrl: '../financas/rows.phone.css',
   styles: `
     :host { display: block; }
+    .peek { display: grid; gap: 14px; margin-top: 14px; }
+    .peek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .peek-head h3 { margin: 0; font-size: 17px; color: var(--ink); }
+    .peek-actions { display: flex; gap: 16px; white-space: nowrap; }
+    .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     .muns .rank-row { grid-template-columns: 2.2em minmax(0, 1.4fr) minmax(0, 1.4fr) 6.5em; grid-template-areas: "pos who bar value"; padding: 11px 6px; }
     .muns .rank-row > .vs-bar { grid-area: bar; }
     .muns .rank-value { font-size: 17px; font-variant-numeric: normal; }
@@ -188,8 +199,13 @@ export class MunicipiosComponent {
   toggle(nif: string): void {
     void this.router.navigate([], { queryParams: { abrir: this.opened() === nif ? null : nif }, queryParamsHandling: 'merge', replaceUrl: true });
   }
-  /** A bar: the município opens in the list below, the filters that would hide it let go. */
+  /** A bar: the município opens under the chart, where the eye already is. */
+  readonly peek = signal<string | null>(null);
+  readonly peeked = computed(() => { const n = this.peek(); return n ? this.file()?.municipios.find(m => m.nif === n) ?? null : null; });
+  peekMun(nif: string): void { this.peek.set(this.peek() === nif ? null : nif); }
+  /** "Ver na lista": the município opens in the list below, the filters that would hide it let go. */
   openFromChart(nif: string): void {
+    this.peek.set(null);
     if (this.opened() !== nif) this.clear();
     this.toggle(nif);
     if (this.opened() !== nif) setTimeout(() => document.getElementById('mun-' + nif)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);

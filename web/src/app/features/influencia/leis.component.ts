@@ -98,16 +98,29 @@ const FIRST = 15, PAGE = 15;
           </div>
           @if (scope() === 'consulta') {
             <div class="wk-sum"><p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? 'lei aberta' : 'leis abertas' }} à opinião de qualquer pessoa · cada uma até ao fim da sua barra</p></div>
-            <vp-consult-calendar [laws]="laws()" (pick)="open($event)" />
+            <vp-consult-calendar [laws]="laws()" (pick)="peekLaw($event)" />
             <p class="hint how">Como ler <vp-info label="Como ler este calendário">Cada barra é uma consulta pública (apreciação pública), do primeiro ao último dia; a linha vertical é hoje. A verde as abertas, a cinzento as que terminaram nos últimos 45 dias. Durante esse período qualquer pessoa ou organização pode enviar ao Parlamento a sua opinião: a forma de participar está na página oficial da lei. Clica numa barra para abrir essa lei.</vp-info></p>
           } @else {
             <div class="wk-sum">
               <p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? m().one : m().many }} · <b>{{ nf(heardIn()) }}</b> pareceres, contributos, audições e audiências</p>
             </div>
             @if (barItems().length) {
-              <vp-bars [items]="barItems()" [key]="mode() + scope()" [selected]="barSelected()" label="As leis com mais entidades ouvidas" hi="mais ouvidas" lo="menos" (pick)="open($event)" />
+              <vp-bars [items]="barItems()" [key]="mode() + scope()" [selected]="barSelected()" label="As leis com mais entidades ouvidas" hi="mais ouvidas" lo="menos" (pick)="peekLaw($event)" />
             } @else { <p class="hint">Nenhuma lei com esta escolha.</p> }
-            <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma lei: as {{ nf(barItems().length) }} com mais registos de quem foi ouvido (pareceres recebidos, contributos escritos, audições e audiências que citam a lei). Clica numa barra para abrir essa lei na lista.</vp-info></p>
+            <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma lei: as {{ nf(barItems().length) }} com mais registos de quem foi ouvido (pareceres recebidos, contributos escritos, audições e audiências que citam a lei). Clica numa barra para ver essa lei aqui mesmo.</vp-info></p>
+          }
+          @if (peeked(); as p) {
+            <div class="panel open peek" role="region" [attr.aria-label]="p.title">
+              <div class="peek-head">
+                <div>
+                  <p class="peek-meta">{{ p.kind }} · {{ mode() === 'vigor' ? 'publicada a ' + ptDate(p.diploma?.date ?? p.stage?.date) : 'último registo ' + ptDate(p.last) }} · <b>{{ nf(p.heard) }}</b> {{ p.heard === 1 ? 'ouvido' : 'ouvidos' }}</p>
+                  <h3>{{ p.title }}</h3>
+                </div>
+                <button type="button" class="link" (click)="peek.set(null)">Fechar</button>
+              </div>
+              <vp-law-footprint [iniId]="p.id" [bare]="true" />
+              <button type="button" class="link" (click)="open(p.id)">Ver na lista ›</button>
+            </div>
           }
         </section>
 
@@ -202,6 +215,12 @@ const FIRST = 15, PAGE = 15;
     .laws .rank-value { grid-area: value; display: grid; justify-items: end; font-size: 18px; font-weight: 600; color: var(--ink); }
     .laws .rank-value.zero { color: var(--muted); font-weight: 400; }
     .laws .rank-value small { font-size: 12px; font-weight: 400; color: var(--muted); }
+    .peek { display: grid; gap: 14px; margin-top: 14px; }
+    .peek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .peek-head h3 { margin: 2px 0 0; font-size: 17px; line-height: 1.35; color: var(--ink); }
+    .peek-meta { margin: 0; font-size: 13px; color: var(--muted); }
+    .peek-meta b { color: var(--ink); font-weight: 600; }
+    .peek .link { align-self: start; white-space: nowrap; }
     .state { padding: 1px 7px; border-radius: 4px; background: var(--band); color: var(--ink); font-size: 12.5px; font-weight: 600; }
     .state.open { background: var(--green); color: #fff; }
     .state.stop { color: var(--muted); }
@@ -299,7 +318,10 @@ export class LeisComponent {
     .map(l => ({ key: l.id, label: l.kind, value: l.heard, text: `${nf(l.heard)} ${l.heard === 1 ? 'ouvido' : 'ouvidos'}`, sub: l.title.length > 70 ? l.title.slice(0, 68) + '…' : l.title })));
 
   /** The opened law, lit in the chart only when it is one of its bars (otherwise every bar would fade). */
-  readonly barSelected = computed(() => { const o = this.opened(); return o && this.barItems().some(b => b.key === o) ? o : null; });
+  /** A law picked on the chart is shown right under it (no scrolling away); the list's own opening is separate. */
+  readonly peek = signal<string | null>(null);
+  readonly peeked = computed(() => { const id = this.peek(); return id ? this.all().find(l => l.id === id) ?? null : null; });
+  readonly barSelected = computed(() => { const o = this.peek() ?? this.opened(); return o && this.barItems().some(b => b.key === o) ? o : null; });
 
   readonly counts = computed((): FinCount[] | null => {
     if (!this.file()) return null;
@@ -350,7 +372,14 @@ export class LeisComponent {
     return p.join(' · ');
   }
 
-  /** Opens a law in place (a row, or a bar of the chart); a law of the other card is opened there. */
+  /** A bar of the chart: the law opens under the chart, where the eye already is; a law of the other card is opened there. */
+  peekLaw(id: string): void {
+    const law = this.all().find(l => l.id === id);
+    if (law && !this.m().base(law)) { this.open(id); return; }
+    this.peek.set(this.peek() === id ? null : id);
+  }
+
+  /** Opens a law in place (a row, or "Ver na lista"); a law of the other card is opened there. */
   open(id: string): void {
     if (this.opened() === id) { this.go({ abrir: null }); return; }
     const law = this.all().find(l => l.id === id);
@@ -374,6 +403,7 @@ export class LeisComponent {
 
   go(q: Record<string, string | null>): void {
     if ('q' in q || 'comissao' in q || 'ver' in q || 'fase' in q) this.limit.set(FIRST);
+    if ('ver' in q) this.peek.set(null);
     void this.router.navigate([], { relativeTo: this.route, queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
   }
   clear(): void { this.go({ ver: null, q: null, comissao: null, fase: null, ordem: null, abrir: null }); }

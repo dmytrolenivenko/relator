@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { PartiesFile, Party, SourceRef } from '../../core/models/party.models';
@@ -35,6 +35,10 @@ export class HemicycleComponent {
 
   /** Party code under the pointer (seat or legend row): its seats stay bright, the others fade. */
   readonly hovered = signal<string | null>(null);
+  /** Parties to keep lit when nothing is under the pointer (the home's vote card: those that voted as the reader). null = none. */
+  readonly match = input<readonly string[] | null>(null);
+  /** What is lit now: the party under the pointer first, else the matched ones. */
+  readonly lit = computed<readonly string[] | null>(() => { const h = this.hovered(); return h ? [h] : this.match(); });
   /** The seat closest to the pointer (or the one tapped): named under the chart, opened on click. */
   readonly picked = signal<Seat | null>(null);
   /** The picked seat as a list of 0 or 1, for the template's re-created "grow" circle. */

@@ -28,14 +28,18 @@ export interface FinCount { n: string; label: string; info?: string }
     .counts { max-width: 720px; }
     .counts > li { padding-top: 8px; padding-bottom: 8px; }
     /* Phone: the first number is the headline, its label under it; the others in one row of small cells under a hairline. */
+    /* Phones: one compact row, the numbers side by side in equal cells split by thin rules, the words small under them. */
     @media (max-width: 560px) {
-      .counts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-      .counts > li { display: grid; gap: 1px; padding: 10px 0; border: 0; border-top: 1px solid var(--line); }
-      .counts > li:first-child { grid-column: 1 / -1; padding-top: 6px; border-top: 0; }
-      .counts > li:first-child .strip-n { font-size: 30px; }
-      .counts > li:not(:first-child) .strip-n { font-size: 20px; }
-      .counts .strip-l { font-size: 13px; }
+      .counts { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; column-gap: 0; border-block: 1px solid var(--line); }
+      .counts > li { display: grid; align-content: start; gap: 2px; min-width: 0; padding: 8px 10px; border: 0; }
+      .counts > li:first-child { padding-left: 0; }
+      .counts > li + li { border-left: 1px solid var(--line); }
+      .counts .strip-n { gap: 4px; font-size: 18px; line-height: 1.2; white-space: nowrap; }
+      .counts .strip-l { font-size: 11.5px; line-height: 1.25; text-wrap: balance; }
+      /* No (i) in the row on a phone: next to a long number it fell to a line of its own. The section's Fontes and Como ler stay. */
+      .counts vp-info { display: none; }
     }
+    @media (max-width: 360px) { .counts .strip-n { font-size: 16px; } .counts > li { padding-inline: 8px; } }
   `
 })
 export class FinCountsComponent {
