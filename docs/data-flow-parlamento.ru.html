@@ -223,7 +223,7 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">relator · охват: система — Parlamento (голосования, партии, депутаты, глоссарий) · коммит 8261491 + незакоммиченная работа · создано 2026-10-26</div>
+  <div class="meta">relator · охват: система — Parlamento (голосования, партии, депутаты, глоссарий) · коммит 0e47e1b · создано 2026-10-27</div>
   <h1>Как официальные файлы парламента становятся страницами Parlamento</h1>
   <p class="lede">Поток начинается на страницах папок открытых данных parlamento.pt и в реестре партий Tribunal Constitucional, а заканчивается экранами <code>/parlamento</code>, <code>/vota-tu</code> и главной страницей. Каждый блок — реальный файл. Шаги слева повторяют одну ежедневную сборку; щёлкните блок, чтобы увидеть, что его питает и что питает он, а маленькое <b><i>i</i></b> объясняет, что он делает. Запуск вокруг этих скриптов (квитанции, архив, деплой) описан на <a href="data-flow-run.ru.html">отдельной странице</a>.</p>
 <!-- /@@HEADER -->
@@ -253,12 +253,12 @@ html.mapfull .tools { display: none; }
       <ol class="steps">
         <li><b>05:00 UTC.</b> <code>deploy-prod.yml</code> запускает <code>run.mjs</code>. Каждый скрипт пишет в <code>.data-next/</code>, никогда сразу в живую папку.</li>
         <li><b><code>parties.mjs</code></b> разбирает реестр Tribunal Constitucional и соединяет его с Informação Base, Órgãos и биографиями: <code>parties.json</code>, <code>logos/</code>, <code>deputies.json</code>.</li>
-        <li><b><code>votes.mjs</code></b> читает каждое голосование в первом чтении из 96-МБ файла Iniciativas через <code>lib/vote-line.mjs</code>, затем <code>lib/activity.mjs</code> считает по группам: <code>votes.json</code>, <code>activity.json</code>.</li>
+        <li><b><code>votes.mjs</code></b> читает каждое голосование в первом чтении из 96-МБ файла Iniciativas через <code>lib/vote-line.mjs</code>, затем <code>lib/activity.mjs</code> считает по группам: <code>votes.json</code>, <code>activity.json</code>. С помощью <code>lib/stages.mjs</code> он также ставит каждую инициативу на её маршрут (этап в каждой строке) и пишет <code>percurso.json</code>.</li>
         <li><b>Денежные шаги</b> (budget, amendments, contracts, derived, concursos) идут следом и читают <code>parties.json</code> и <code>votes.json</code>: см. <a href="data-flow-dinheiro.ru.html">Dinheiro</a>.</li>
         <li><b><code>summary.mjs</code></b> и <b><code>glossary.mjs</code></b> пишут числа главной и 129 официальных терминов.</li>
         <li><b><code>deputies-activity.mjs</code></b> пишет по файлу на депутата, общие инициативы и вопросы и счётчики всех депутатов.</li>
         <li><b><code>run.mjs</code></b> заменяет папку одним движением, только если все обязательные шаги прошли; затем сайт собирается и деплоится (<a href="data-flow-run.ru.html">Запуск и деплой</a>).</li>
-        <li><b>В браузере</b> семь сервисов загружают эти файлы по одному разу, и двенадцать экранов их читают.</li>
+        <li><b>В браузере</b> восемь сервисов загружают эти файлы по одному разу, и двенадцать экранов их читают.</li>
       </ol>
     </section>
 
@@ -519,7 +519,7 @@ const FLOW = {
    "t": "votes.mjs",
    "s": "→ votes.json (+ activity)",
    "tip": "<p>Запуск: <code>node --max-old-space-size=4096 tools/votes.mjs<\/code>.<\/p><ul><li>Виды: Projeto/Proposta de Lei = <code>lei<\/code> (закон), Projeto de Resolução = <code>recomendacao<\/code> (рекомендация). Всё остальное пропускается.<\/li><li>Для каждого события, фаза которого начинается с «Votação na generalidade» (голосование в первом чтении), — одна строка на каждый <code>Votacao<\/code>, без дублей по id голосования. Каждое должно быть пленарным заседанием (<code>tipoReuniao<\/code> «RP»).<\/li><li>Строка: официальное название, собственное описание голосования и примечание фазы дословно, тип + номер, авторы, тема, даты, результат, итоговый результат, последняя фаза, <code>unanime<\/code> как в файле, <code>parseLine(detalhe)<\/code>, ссылки.<\/li><li>Тема = комиссия, отмеченная <code>Competente \"S\"<\/code> последней до даты голосования. Комиссия вне списка постоянных сохраняет название из файла Iniciativas.<\/li><li>Итоговый результат: голосование фазы «Votação final global». Если их несколько (по одному на текст) — только то, у которого тот же <code>descricao<\/code>; иначе никакого.<\/li><li>Последняя фаза = фаза с самой поздней датой (при одинаковой дате — та, что позже в файле).<\/li><li>Сначала самые новые. В закоммиченных данных 1 171 строка.<\/li><\/ul><p>Опубликованное голосование, которое пропало из файла или у которого изменились результат или строка, публикуется с флагом (<code>vote-gone<\/code>, <code>vote-changed<\/code>); так же и инициатива, итоговые голосования которой расходятся (<code>final-results-differ<\/code>). Голосование инициативы, исключённой как нечитаемая, не считается ещё и пропавшим. См. «Как читается одна официальная строка голосования» под схемой.<\/p><p><b>Сначала <code>unreadableReason()<\/code><\/b> один раз проверяет каждую инициативу: ещё нет фаз, нет даты «Entrada», автор не фракция этой легислатуры, автора нет вообще, профильная комиссия без названия, результат голосования не Aprovado / Rejeitado, голосование в первом чтении вне пленарного заседания или незнакомый токен в строке голосования. Такая инициатива исключается и из <code>votes.json<\/code>, и из <code>activity.json<\/code> с флагом <code>unreadable<\/code>. Больше 1% файла (минимум 10) останавливает запуск: значит, изменился формат.<\/p>",
-   "src": "tools/votes.mjs:112"
+   "src": "tools/votes.mjs:113"
   },
   {
    "id": "vline",
@@ -534,6 +534,20 @@ const FLOW = {
    ],
    "change": "new",
    "src": "tools/lib/vote-line.mjs:26"
+  },
+  {
+   "id": "libstages",
+   "type": "script",
+   "lane": "scr",
+   "row": 9,
+   "t": "lib/stages.mjs",
+   "s": "stageOf() · маршрут закона",
+   "tip": "<p>Правило Percurso. Около 70 официальных названий фаз относятся к одному из 8 этапов (entrada, comissão, generalidade, especialidade, votação final global, votação, Presidente, publicação) по точному названию; у каждого типа инициативы свой маршрут (<code>ROUTES<\/code>: lei, resolução, tratado, deliberação, apreciação). Достигнутый этап — самый дальний из этапов её фаз; чем закончилось (опубликован, отклонён, отозван, не допущен), берётся из фаз и результатов голосований, а не угадывается.<\/p><p>Название фазы, которого нет в списке, остаётся с официальным именем без этапа, а <code>votes.mjs<\/code> поднимает по одному флагу <code>unreadable<\/code> на название. Тесты: <code>tools/test/stages.test.mjs<\/code>. Им пользуется и <code>influence.mjs<\/code>.<\/p>",
+   "rel": [
+    "votes"
+   ],
+   "change": "new",
+   "src": "tools/lib/stages.mjs:14"
   },
   {
    "id": "actlib",
@@ -581,7 +595,7 @@ const FLOW = {
    "lane": "out",
    "row": 0,
    "t": "parties.json",
-   "s": "105 КБ · 24 партии",
+   "s": "107 КБ · 24 партии",
    "tip": "<p><code>{ generatedAt, legislature: \"XVII\", totalSeats, noCurrentStatus, sources[3], parties[24] }<\/code>.<\/p><p>У каждой партии: <code>code, slug, inParliament<\/code>, поля <code>name / officialName / registerCode / registeredOn / registerNote / seats / leader<\/code> как Fact, а также <code>logo<\/code>, <code>deputies[]<\/code> и <code>deputiesSrc<\/code>.<\/p><p>Во время сборки его также читают <code>budget.mjs<\/code> и <code>amendments.mjs<\/code> (коды партий, порядок мест): см. <a href=\"data-flow-dinheiro.ru.html\">Dinheiro<\/a>.<\/p>"
   },
   {
@@ -599,7 +613,7 @@ const FLOW = {
    "lane": "out",
    "row": 2,
    "t": "deputies.json",
-   "s": "879 КБ · одна запись на депутата",
+   "s": "920 КБ · одна запись на депутата",
    "tip": "<p>У каждого депутата: <code>id<\/code>, поля <code>name, party, district, status<\/code> как Fact из ar-base, и <code>bio<\/code> (каждое поле — Fact из ar-bio) или <code>null<\/code>.<\/p><p>Это же список тех, кто получает <code>deputados/&lt;id&gt;.json<\/code>.<\/p>"
   },
   {
@@ -608,7 +622,7 @@ const FLOW = {
    "lane": "out",
    "row": 3,
    "t": "votes.json",
-   "s": "4,2 МБ · 1 171 голосование",
+   "s": "4,7 МБ · 1 235 голосований",
    "tip": "<p><code>{ legislature, parties[10], themes[15], sources[3], votes[] }<\/code>.<\/p><p>Голосование: <code>id, iniId, kind, type, number, title, description, phaseNote, authors, theme, dates, result, finalResult, status, unanimous, unanime, conflict, absences, alsoRecordedAs, duplicateOf, links<\/code> и <code>vote: { line, positions: { PSD: \"C\", … }, counts, dissent[] }<\/code>.<\/p><p>Коды позиций: F за · C против · A воздержался · X отсутствовал · M больше чем в одной колонке · null нет в строке.<\/p><p><code>budget.mjs<\/code> читает его квитанции Iniciativas и Base, поэтому голосования по бюджету берутся из тех же байтов.<\/p>"
   },
   {
@@ -617,8 +631,18 @@ const FLOW = {
    "lane": "out",
    "row": 4,
    "t": "activity.json",
-   "s": "1,5 МБ · статистика групп + все инициативы",
+   "s": "1,8 МБ · статистика групп + все инициативы",
    "tip": "<p><code>byParty.PSD = { proposals, laws, themes, initiatives[ids], approved[ids], publishedNoFinal[ids], profile, allies[] }<\/code>, плюс общий словарь <code>initiatives<\/code>, <code>contested<\/code>, <code>governmentVotes<\/code> и <code>src<\/code> с текстом правила для каждого блока.<\/p>"
+  },
+  {
+   "id": "pcjson",
+   "type": "file",
+   "lane": "out",
+   "row": 10,
+   "t": "percurso.json",
+   "s": "866 КБ · 2 354 инициативы · каждая фаза и голосование",
+   "tip": "<p>Весь маршрут каждой инициативы, пишется <code>votes.mjs<\/code> через <code>writeOut('percurso.json', …, { compact: true })<\/code>: <code>{ parties, stages, routes, src, voteSrc, sources, initiatives }<\/code>. На инициативу: <code>r<\/code> (её маршрут) и <code>e<\/code> — по записи на фазу: дата, официальное название фазы, номер этапа и голосования этой фазы как <code>[id, result, positions, unanime]<\/code>, по одной букве на партию в порядке <code>parties<\/code> (F C A X M, «-» = нет в строке).<\/p><p>Читается только страницами инициативы и голосования: поэтому это отдельный файл, а не часть 4,7-МБ файла голосований. Итоговые голосования часто дают число для каждой группы («86-PSD»); здесь группа ровно в одной колонке считается стоящей в этой колонке (<code>PERCURSO_LINE_RULE<\/code>).<\/p>",
+   "change": "new"
   },
   {
    "id": "sumjson",
@@ -626,7 +650,7 @@ const FLOW = {
    "lane": "out",
    "row": 5,
    "t": "summary.json",
-   "s": "47 КБ · главная страница",
+   "s": "48 КБ · главная страница",
    "tip": "<p><code>{ numbers, latestVotes, recentlyApproved, themes, sources }<\/code>. У каждого значения есть правило и «квитанция», как в файлах, которые оно повторяет.<\/p>"
   },
   {
@@ -662,7 +686,7 @@ const FLOW = {
    "lane": "out",
    "row": 9,
    "t": "glossary.json",
-   "s": "59 КБ · 129 терминов",
+   "s": "60 КБ · 129 терминов",
    "tip": "<p><code>terms[{ term, definition?, seeAlso? }]<\/code>, одна «квитанция» и одно правило <code>src<\/code>, где сказано, что текст скопирован дословно.<\/p>"
   },
   {
@@ -732,6 +756,18 @@ const FLOW = {
    "src": "web/src/app/core/deputy-activity.service.ts:14"
   },
   {
+   "id": "sperc",
+   "type": "cs",
+   "lane": "svc",
+   "row": 8,
+   "t": "percurso.service.ts",
+   "s": "file$ · percurso.json",
+   "tip": "<p>Загружает <code>data/percurso.json<\/code> один раз (<code>shareReplay<\/code>), регистрирует его квитанции и при сбое включает общую ошибку загрузки. Внедряется только в <code>percurso.component.ts<\/code> (<code>&lt;vp-percurso&gt;<\/code>), который рисует маршрут одной инициативы с голосованиями каждой фазы, вместе с <code>VotesService<\/code> для колонок партий.<\/p>",
+   "chip": ".ts",
+   "change": "new",
+   "src": "web/src/app/core/percurso.service.ts:10"
+  },
+  {
    "id": "sglo",
    "type": "cs",
    "lane": "svc",
@@ -751,7 +787,7 @@ const FLOW = {
    "s": "/ · места, округа, последние, слои",
    "tip": "<p>Главная: полукруг и места (<code>parties.json<\/code>), депутаты по округам (последний выбранный округ хранится в <code>localStorage<\/code>), последние голосования и темы из <code>summary.json<\/code> — около 50 КБ вместо 4-МБ файла голосований.<\/p><p>Его <code>home-layers.component.ts<\/code> добавляет по строке на раздел: Parlamento (<code>summary.json<\/code>), Orçamento (<code>budget.json<\/code>) и Influência (<code>influencia.json<\/code>, необязательный: строка скрывается, если файла нет).<\/p>",
    "end": true,
-   "src": "web/src/app/features/home/home.component.ts:34"
+   "src": "web/src/app/features/home/home.component.ts:27"
   },
   {
    "id": "uhub",
@@ -762,7 +798,22 @@ const FLOW = {
    "s": "/parlamento · хаб",
    "tip": "<p>Входная страница раздела Parlamento: по плитке на экран (партии, депутаты, голосования, инициативы) с главными числами из <code>summary.json<\/code> и <code>parties.json<\/code>. <code>parliament-tabs.component.ts<\/code> — общая строка вкладок четырёх экранов.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/parliament/parliament-hub.component.ts:105"
+   "src": "web/src/app/features/parliament/parliament-hub.component.ts:111"
+  },
+  {
+   "id": "ustage",
+   "type": "ui",
+   "lane": "ui",
+   "row": 12,
+   "t": "stage-line.component.ts",
+   "s": "shared/ · этап в каждой строке списка",
+   "tip": "<p>Одна короткая строка («Rejeitada na generalidade», «этап 2 из 4», дата) на каждой карточке голосования и инициативы. Читает <code>stage<\/code>, который <code>votes.mjs<\/code> ставит на каждую строку голосования и инициативу, поэтому списку <code>percurso.json<\/code> не нужен.<\/p>",
+   "rel": [
+    "uvotes",
+    "uinit"
+   ],
+   "change": "new",
+   "src": "web/src/app/shared/stage-line.component.ts:41"
   },
   {
    "id": "uparties",
@@ -792,7 +843,7 @@ const FLOW = {
    "t": "deputies.component.ts",
    "s": "/deputados · рейтинг по активности",
    "tip": "<p>Все депутаты с местами, с фильтром по партии, по имени или по любому показателю активности (выступления, вопросы, инициативы, принятые, доклады, голоса против своей партии, слушания, поездки, Parlamento dos Jovens) из <code>deputados/counts.json<\/code>: ни один файл депутата не загружается.<\/p><p><code>ends.component.ts<\/code>: каждый депутат с полным мандатом («Efetivo») — тонкая полоса цвета его партии, от самого активного к наименее активному по выбранному показателю; «com atividade», «com zero» и «Os 10 mais ativos» открывают список ниже. Строка раскрывает <code>deputy-card.component.ts<\/code>: несколько простых строк (кому идут его вопросы, где голосовал не как партия, последняя активность). Депутаты без действующей ситуации в файле перечислены отдельно.<\/p>",
-   "src": "web/src/app/features/deputies/deputies.component.ts:308"
+   "src": "web/src/app/features/deputies/deputies.component.ts:349"
   },
   {
    "id": "udep",
@@ -821,8 +872,8 @@ const FLOW = {
    "row": 7,
    "t": "vote.component.ts",
    "s": "/votacao/:id",
-   "tip": "<p>Одно голосование на своём адресе, чтобы им делиться или ссылаться, с той же карточкой, что на /votacoes. Если голосование изменилось в файле после публикации, пометка показывает прежние значения (флаг <code>vote-changed<\/code>).<\/p><p>Также читает <code>budget.json<\/code>: голосование по госбюджету ссылается на свой раздел в /orcamento.<\/p>",
-   "src": "web/src/app/features/vote/vote.component.ts:55"
+   "tip": "<p>Одно голосование на своём адресе, чтобы им делиться или ссылаться, с той же карточкой, что на /votacoes. Если голосование изменилось в файле после публикации, пометка показывает прежние значения (флаг <code>vote-changed<\/code>).<\/p><p>Также читает <code>budget.json<\/code>: голосование по бюджету ссылается на свой раздел в /orcamento. Встраивает <code>&lt;vp-percurso&gt;<\/code>: маршрут инициативы этого голосования с отметкой этого голосования.<\/p>",
+   "src": "web/src/app/features/vote/vote.component.ts:58"
   },
   {
    "id": "uinit",
@@ -841,8 +892,8 @@ const FLOW = {
    "row": 9,
    "t": "initiative.component.ts",
    "s": "/iniciativa/:id",
-   "tip": "<p>Одна инициатива по собственному адресу, чтобы на неё можно было сослаться, поделиться ею и найти её в поисковиках: та же строка, что на /iniciativas (<code>initiative-card.component.ts<\/code>), полностью, с её голосованиями в первом чтении из <code>votes.json<\/code>. Как /votacao/:id для голосований. Каждый id инициативы есть в sitemap.<\/p><p>Встраивает <code>&lt;vp-initiative-influence&gt;<\/code>: слушания, заключения и консультации этой инициативы из <code>influencia.json<\/code> (см. <a href=\"data-flow-influencia.ru.html\">Influência<\/a>).<\/p>",
-   "src": "web/src/app/features/initiatives/initiative.component.ts:39"
+   "tip": "<p>Одна инициатива по собственному адресу, чтобы на неё можно было сослаться, поделиться ею и найти её в поисковиках: та же строка, что на /iniciativas (<code>initiative-card.component.ts<\/code>), полностью, с её голосованиями в первом чтении из <code>votes.json<\/code>. Как /votacao/:id для голосований. Каждый id инициативы есть в sitemap.<\/p><p>Встраивает <code>&lt;vp-percurso&gt;<\/code> (маршрут инициативы из <code>percurso.json<\/code>) и <code>&lt;vp-law-footprint&gt;<\/code>: кого слушали и что изменилось, из <code>influencia.json<\/code> (см. <a href=\"data-flow-influencia.ru.html\">Influência<\/a>).<\/p>",
+   "src": "web/src/app/features/initiatives/initiative.component.ts:42"
   },
   {
    "id": "ugame",
@@ -863,7 +914,7 @@ const FLOW = {
    "t": "search.component.ts",
    "s": "/procurar · партии, депутаты, голосования, организации",
    "tip": "<p>Одно поле поиска по партиям, депутатам и названиям голосований, а с появлением раздела Dinheiro — и по 20 000 организаций из <code>derived/entidades-index.json<\/code>.<\/p><p>Отправляет одно событие в Worker (<code>/api/event<\/code>, вид <code>search<\/code>): только NIF найденной страницы или «(sem resultado)», никогда не набранный текст.<\/p>",
-   "src": "web/src/app/features/search/search.component.ts:111"
+   "src": "web/src/app/features/search/search.component.ts:148"
   }
  ],
  "edges": [
@@ -1007,9 +1058,33 @@ const FLOW = {
    }
   ],
   [
+   "libstages",
+   "votes",
+   "stageOf(): маршрут + этап",
+   {
+    "step": 5
+   }
+  ],
+  [
+   "vline",
+   "votes",
+   "parseLine()",
+   {
+    "step": 5
+   }
+  ],
+  [
    "votes",
    "vjson",
-   "строки голосований",
+   "строки голосований + этап",
+   {
+    "step": 6
+   }
+  ],
+  [
+   "votes",
+   "pcjson",
+   "каждая фаза + голосование",
    {
     "step": 6
    }
@@ -1180,6 +1255,14 @@ const FLOW = {
   [
    "sumjson",
    "ssum",
+   "GET один раз",
+   {
+    "step": 14
+   }
+  ],
+  [
+   "pcjson",
+   "sperc",
    "GET один раз",
    {
     "step": 14
@@ -1406,6 +1489,38 @@ const FLOW = {
    "svot",
    "uini1",
    "строки голосований",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "sperc",
+   "uini1",
+   "маршрут инициативы",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "sperc",
+   "uvote",
+   "маршрут + это голосование",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "svot",
+   "ustage",
+   "этап в каждой строке голосования",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "sact",
+   "ustage",
+   "этап каждой инициативы",
    {
     "step": 15
    }

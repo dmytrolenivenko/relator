@@ -3,634 +3,1434 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- @@TITLE -->
 <title>Поток данных Relator.pt</title>
+<!-- /@@TITLE -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
 <style>
-/* Layout: one wide wiring diagram (left = official files, right = screens), build/run boundary down the middle, worked examples below. */
+/* Data-flow page. Fixed design: do not edit per diagram. Only the @@ regions in the body and the FLOW object change. */
+/* Neutral greys everywhere. The only colour is the node TYPE (stripe + label), kept low-saturation. */
 :root {
-  --bg: #f2f4f3; --surface: #ffffff; --ink: #16201b; --muted: #5a6862; --line: #d3dcd8; --edge: #a9b6b0;
-  --hl: #c2410c; --hl-soft: #fdebe1;
-  --src: #a86a12; --scr: #355c9b; --out: #6a7178; --svc: #0b7a4b; --ui: #8a4aa6;
-  --band: #e8ecea;
-  --display: "Literata", Georgia, serif;
+  --bg: #f4f4f3; --surface: #ffffff; --ink: #26282b; --muted: #6a6d71; --line: #dcdddf; --edge: #b0b3b7;
+  --band: #efefee; --hl: #3e4a57; --hl-edge: #3e4a57; --hl-soft: #eceef1;
+  /* node types */
+  --t-ui: #6c7f94; --t-api: #8a7d69; --t-cs: #6b8270; --t-db: #a3885a; --t-proc: #9c7563;
+  --t-queue: #847596; --t-ext: #7c7c7c; --t-file: #8f8a7f; --t-config: #6f8a8a; --t-script: #858c63; --t-other: #8d9096;
+  --p-start: #3e4a57; --p-end: #3e4a57; --p-new: #5b7a5b; --p-changed: #8a7240; --p-removed: #8a5a52;
+  --serif: "Source Serif 4", Georgia, serif;
   --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0f1412; --surface: #18201c; --ink: #e4ebe7; --muted: #95a39c; --line: #2b3631; --edge: #46544d;
-  --hl: #ff8b52; --hl-soft: #3a2117;
-  --src: #e2a54b; --scr: #84a7e4; --out: #a6adb3; --svc: #4cc68c; --ui: #c993e2; --band: #141a17; color-scheme: dark } }
+  --bg: #18191b; --surface: #1f2023; --ink: #e2e3e5; --muted: #9a9da2; --line: #303236; --edge: #54575c;
+  --band: #1c1d20; --hl: #c3cbd4; --hl-edge: #c3cbd4; --hl-soft: #2a2e34;
+  --t-ui: #9fb0c3; --t-api: #c2b49c; --t-cs: #9fb7a4; --t-db: #d1b582; --t-proc: #c9a08d;
+  --t-queue: #b4a6c6; --t-ext: #a8a8a8; --t-file: #bcb6aa; --t-config: #9cbcbc; --t-script: #b8bf91; --t-other: #a9acb2;
+  --p-start: #c3cbd4; --p-end: #c3cbd4; --p-new: #9fbf9f; --p-changed: #cfb57d; --p-removed: #cf9a92; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #0f1412; --surface: #18201c; --ink: #e4ebe7; --muted: #95a39c; --line: #2b3631; --edge: #46544d;
-  --hl: #ff8b52; --hl-soft: #3a2117;
-  --src: #e2a54b; --scr: #84a7e4; --out: #a6adb3; --svc: #4cc68c; --ui: #c993e2; --band: #141a17; color-scheme: dark }
+  --bg: #18191b; --surface: #1f2023; --ink: #e2e3e5; --muted: #9a9da2; --line: #303236; --edge: #54575c;
+  --band: #1c1d20; --hl: #c3cbd4; --hl-edge: #c3cbd4; --hl-soft: #2a2e34;
+  --t-ui: #9fb0c3; --t-api: #c2b49c; --t-cs: #9fb7a4; --t-db: #d1b582; --t-proc: #c9a08d;
+  --t-queue: #b4a6c6; --t-ext: #a8a8a8; --t-file: #bcb6aa; --t-config: #9cbcbc; --t-script: #b8bf91; --t-other: #a9acb2;
+  --p-start: #c3cbd4; --p-end: #c3cbd4; --p-new: #9fbf9f; --p-changed: #cfb57d; --p-removed: #cf9a92; color-scheme: dark }
 
-body { background: var(--bg); color: var(--ink); font: 400 15px/1.6 var(--sans); }
-.wrap { max-width: 1480px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; }
-h1 { font: 600 clamp(26px, 4vw, 38px)/1.15 var(--display); margin: 0 0 8px; text-wrap: balance; letter-spacing: -.01em; }
-h2 { font: 600 22px/1.25 var(--display); margin: 0 0 10px; text-wrap: balance; }
-.lede { max-width: 76ch; color: var(--muted); margin: 0 0 18px; }
-code, .mono { font-family: var(--mono); font-size: .9em; }
-.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.sw { width: 12px; height: 12px; border-radius: 3px; border: 2px solid; background: var(--surface); }
-.hint { font-size: 13px; color: var(--muted); }
-.wrap a, .tip a { color: var(--scr); text-underline-offset: 2px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15.5px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 32px 16px 72px; }
+@media (min-width: 720px) { .wrap { padding-inline: 28px; } }
+.meta { font: 500 12px var(--mono); color: var(--muted); margin-bottom: 10px; padding-right: 260px; }
+h1 { font: 600 clamp(26px, 3.6vw, 34px)/1.15 var(--sans); letter-spacing: -.015em; margin: 0 0 10px; text-wrap: balance; }
+h2 { font: 600 21px/1.25 var(--sans); letter-spacing: -.01em; margin: 0 0 12px; text-wrap: balance; }
+h3 { font: 600 16px/1.3 var(--sans); margin: 16px 0 6px; }
+.lede { max-width: 78ch; color: var(--muted); margin: 0 0 20px; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+.wrap a, .tip a { color: var(--hl); text-underline-offset: 2px; }
+.err { background: var(--surface); border: 1px solid var(--p-removed); border-left-width: 4px; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font: 13px/1.5 var(--mono); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend svg { overflow: visible; }
+
+.walk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+.walk[hidden] { display: none; }
+.walk .wk { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.walk button { font: 500 13px var(--sans); color: var(--ink); background: var(--band); border: 1px solid var(--line); border-radius: 7px; padding: 4px 12px; cursor: pointer; }
+.walk button:hover, .walk button:focus-visible { border-color: var(--hl); outline: none; }
+.walk button:disabled { opacity: .45; cursor: default; }
+.walk .wtext { flex: 1 1 320px; min-width: 0; }
+.walk .wtext .wnote { color: var(--muted); display: block; }
 
 .canvas { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
-.canvas svg { display: block; width: 100%; min-width: 1180px; height: auto; color: var(--ink); }
+.canvas svg { display: block; width: 100%; height: auto; color: var(--ink); }
 figure { margin: 0; }
-figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; max-width: 95ch; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; max-width: 95ch; }
+.hint { font-size: 13px; color: var(--muted); }
 
-/* SVG parts */
+/* SVG */
 .band { fill: var(--band); }
 .lane-h { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
-.time-h { font: 600 11px var(--mono); letter-spacing: .04em; fill: var(--muted); }
-.boundary { stroke: var(--muted); stroke-dasharray: 5 5; stroke-width: 1.2; }
-.node { cursor: pointer; transition: opacity .15s; outline: none; }
+.lane-n { font: 600 10px var(--mono); fill: var(--muted); opacity: .7; }
+.zone-h { font: 500 11px var(--mono); letter-spacing: .05em; fill: var(--muted); }
+.boundary { stroke: var(--muted); stroke-dasharray: 5 6; stroke-width: 1; opacity: .7; }
+.node { cursor: pointer; transition: opacity .2s; outline: none; }
 .node rect.box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
-.node rect.stripe { stroke: none; }
-.node .t { font: 600 12px var(--mono); fill: var(--ink); }
-.node .s { font: 400 10.5px var(--sans); fill: var(--muted); }
-.node.legacy rect.box { stroke-dasharray: 4 3; }
-.node.legacy .t, .node.legacy .s { opacity: .6; }
-.node:hover rect.box, .node:focus-visible rect.box { stroke: var(--hl); stroke-width: 2; }
-.group-frame { fill: none; stroke: var(--scr); stroke-width: 1.2; stroke-dasharray: 3 3; }
-.group-t { font: 600 12px var(--mono); fill: var(--ink); }
-.group-s { font: 400 10.5px var(--sans); fill: var(--muted); }
-.edge { fill: none; stroke: var(--edge); stroke-width: 1.3; transition: opacity .15s; }
+.node .t { font: 500 12px var(--mono); fill: var(--ink); }
+.node .s { font: 400 11px var(--sans); fill: var(--muted); }
+.node .ty { font: 500 9.5px var(--mono); letter-spacing: .02em; }
+.node.legacy rect.box, .node.removed rect.box { stroke-dasharray: 4 3; }
+.node.legacy .t, .node.legacy .s, .node.removed .t, .node.removed .s { opacity: .6; }
+.node:hover rect.box, .node:focus-visible rect.box { stroke: var(--hl); stroke-width: 1.8; }
+.pill rect { fill: var(--surface); stroke-width: 1; }
+.pill text { font: 600 9px var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.25; transition: opacity .2s; }
+.edge.async { stroke-dasharray: 5 4; }
 .ah { fill: var(--edge); }
-.ah-hl { fill: var(--hl); }
-.elabel { font: 500 10.5px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; display: none; }
+.ah-hl { fill: var(--hl-edge); }
+.elabel { font: 500 11px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; display: none; }
 .elabel.rest { display: block; }
-svg.focus .node:not(.hl) { opacity: .22; }
-svg.focus .edge:not(.hl) { opacity: .1; }
+.stepb circle { fill: var(--surface); stroke: var(--edge); stroke-width: 1.1; }
+.stepb text { font: 600 10px var(--mono); fill: var(--muted); }
+svg.focus .node:not(.hl) { opacity: .28; }
+svg.focus .edge:not(.hl):not(.done) { opacity: .12; }
+svg.focus .stepb:not(.hl):not(.done) { opacity: .2; }
 svg.focus .elabel.rest:not(.hl) { display: none; }
-svg.focus .edge.hl { stroke: var(--hl); stroke-width: 2; }
+svg.focus .edge.hl { stroke: var(--hl-edge); stroke-width: 2; }
+svg.focus .edge.done { stroke: var(--hl-edge); stroke-width: 1.4; opacity: .4; }
 svg.focus .elabel.hl { display: block; fill: var(--ink); }
+svg.focus .stepb.hl circle { fill: var(--hl); stroke: var(--hl); }
+svg.focus .stepb.hl text { fill: var(--surface); }
 svg.focus .node.hl rect.box { stroke: var(--hl); }
-svg.focus .node.cur rect.box { stroke-width: 2.6; fill: var(--hl-soft); }
+svg.focus .node.cur rect.box { stroke-width: 2.2; fill: var(--hl-soft); }
+
+/* Info icon: the way into every explanation. Always visible, large hit area. */
 .info { cursor: pointer; outline: none; }
-.info circle { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
-.info text { font: italic 600 11px var(--display); fill: var(--muted); pointer-events: none; }
-.info:hover circle, .info:focus-visible circle, .info.open circle { fill: var(--hl); stroke: var(--hl); }
+.info .hit { fill: transparent; }
+.info circle.ring { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.info text { font: italic 600 12px var(--serif); fill: var(--muted); pointer-events: none; }
+.info:hover circle.ring, .info:focus-visible circle.ring, .info.open circle.ring { fill: var(--hl); stroke: var(--hl); }
 .info:hover text, .info:focus-visible text, .info.open text { fill: var(--surface); }
 
 /* Tooltip */
-.tip { position: fixed; z-index: 50; width: min(390px, calc(100vw - 32px)); max-height: calc(100vh - 24px); overflow: auto;
+.tip { position: fixed; z-index: 50; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 24px); overflow: auto;
   background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--hl);
-  border-radius: 10px; box-shadow: 0 14px 40px rgb(0 0 0 / .18); padding: 14px 16px; font-size: 13.5px; line-height: 1.55; }
-.tip .k { font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.tip h3 { font: 600 14px var(--mono); margin: 2px 0 8px; overflow-wrap: anywhere; padding-right: 20px; }
-.tip p { margin: 0 0 8px; }
-.tip ul { margin: 0 0 8px; padding-left: 18px; }
-.tip li { margin: 2px 0; }
-.tip code { background: var(--band); padding: 1px 4px; border-radius: 4px; font-size: 12px; overflow-wrap: anywhere; }
-.tip .io { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; display: grid; gap: 4px; font-size: 12.5px; }
-.tip .io b { font-weight: 600; color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
-.tip .pin { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-.tip .x { position: absolute; top: 8px; right: 10px; border: 0; background: none; color: var(--muted); font-size: 16px; cursor: pointer; display: none; }
-.tip.pinned .x { display: block; }
-@media (max-width: 720px) {
-  .tip { left: 12px !important; right: 12px; top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; max-height: 55vh; }
+  border-radius: 10px; box-shadow: 0 12px 36px rgb(0 0 0 / .14); padding: 16px 18px 14px; font-size: 14px; line-height: 1.6; }
+.tip[hidden] { display: none; }
+.tip .k { font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-right: 28px; }
+.tip h3 { font: 600 14px var(--mono); margin: 3px 0 10px; overflow-wrap: anywhere; padding-right: 24px; }
+.tip p { margin: 0 0 9px; }
+.tip ul, .tip ol { margin: 0 0 9px; padding-left: 20px; }
+.tip li { margin: 3px 0; }
+.tip code { background: var(--band); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+.tip pre { font: 400 12px/1.5 var(--mono); background: var(--band); border-radius: 6px; padding: 8px 10px; overflow-x: auto; margin: 0 0 9px; }
+.tip .io { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; font-size: 13px; }
+.tip .io b { font: 600 10.5px var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.tip .src { border-top: 1px solid var(--line); padding-top: 9px; margin-top: 10px; font-size: 13px; }
+.tip .pin { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.tip #tipx { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: 400 20px/1 var(--sans); cursor: pointer; }
+.tip #tipx:hover, .tip #tipx:focus-visible { background: var(--band); color: var(--ink); outline: none; }
+@media (max-width: 720px) { .tip { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 62vh; } }
+/* Side-panel mode (toggle "Explain"): the explanation docks on the right and stays while you click around. */
+@media (min-width: 1100px) {
+  html.dock .wrap { margin-right: 450px; max-width: none; }
+  html.dock .tip { left: auto !important; top: 0 !important; right: 0; bottom: 0; width: 440px; max-height: none; border-radius: 0; border: 0;
+    border-left: 1px solid var(--line); box-shadow: none; padding: 60px 26px 26px; font-size: 14.5px; }
+  html.dock .tip[hidden] { display: block; }
+  html.dock .tip[hidden] #tipx { display: none; }
+  html.dock .tools { right: 462px; }
 }
 
-/* Sections below */
-.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; margin-top: 32px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+/* Cards below the diagram */
+.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px; margin-top: 36px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; min-width: 0; }
 .card.wide { grid-column: 1 / -1; }
-.card p { margin: 0 0 10px; max-width: 78ch; }
+.card p { margin: 0 0 11px; max-width: 78ch; }
 .kicker { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
 pre { font: 400 12.5px/1.55 var(--mono); background: var(--band); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 0 0 12px; }
-.tbl { overflow-x: auto; }
+.tbl { overflow-x: auto; margin-bottom: 12px; }
 table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
-th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
-td.num, th.num { font-variant-numeric: tabular-nums; text-align: center; }
-.pos { font: 600 12px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--band); }
-.pos.F { color: var(--svc); } .pos.C { color: var(--hl); } .pos.A { color: var(--src); }
-ol.steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
-ol.steps li { padding-left: 4px; }
-ul.plain { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; }
+ol.steps { margin: 0 0 8px; padding-left: 24px; display: grid; gap: 9px; }
+ol.steps li { padding-left: 4px; max-width: 80ch; }
+ul.plain { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 7px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
 .two > div { min-width: 0; }
+.note { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; color: var(--muted); margin: 0 0 12px; }
+.tools { position: fixed; top: 12px; right: 12px; z-index: 40; display: flex; gap: 6px; }
+.tools button { font: 500 12px var(--sans); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.tools button:hover, .tools button:focus-visible { color: var(--ink); border-color: var(--hl); outline: none; }
+.legend .ty { font: 500 11px var(--mono); }
+.legend .br { flex-basis: 100%; height: 0; }
 @media (prefers-reduced-motion: reduce) { .node, .edge { transition: none; } }
+/* Shapes: each node type has its own outline and a soft tint */
+.canvas .node .box { fill: var(--tint); stroke: var(--tline); stroke-width: 1.2; }
+.canvas .node .box.dashed { stroke-dasharray: 5 4; }
+.canvas .node .deco { fill: none; stroke: var(--tline); stroke-width: 1.1; }
+.canvas .node .dot { fill: var(--tline); }
+.canvas .node:hover .box, .canvas .node:focus-visible .box, .canvas svg.focus .node.hl .box { stroke: var(--hl); stroke-width: 1.8; }
+.canvas svg.focus .node.cur .box { fill: var(--hl-soft); stroke-width: 2.2; }
+.divider { stroke: var(--line); stroke-width: 1; }
+.canvas { background: var(--surface); }
+/* Study: the steps as a story beside the map */
+#walk { display: none !important; }
+.study { display: grid; grid-template-columns: minmax(300px, 430px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.study figure { position: sticky; top: 52px; }
+@media (max-width: 900px) { .study { grid-template-columns: 1fr; } .study figure { position: static; } }
+.story { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.story li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; outline: none; }
+.story li:hover, .story li:focus-visible { border-color: var(--edge); }
+.story li.on { border-color: var(--hl); box-shadow: inset 3px 0 0 var(--hl); }
+.story li.done { opacity: .62; }
+.story .sn { font: 600 12px var(--mono); color: var(--muted); width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; }
+.story li.on .sn { background: var(--hl); color: var(--surface); border-color: var(--hl); }
+.story .sb { min-width: 0; }
+.story .mv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.story .mv + .what + p + .mv, .story p + .mv { margin-top: 12px; }
+.story .nd { display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px var(--mono); border-left: 3px solid var(--c); padding: 2px 3px 2px 8px; background: var(--band); border-radius: 4px; max-width: 100%; }
+.story .nm { overflow-wrap: anywhere; }
+.story .nt { font: 500 10px var(--mono); }
+.story .si { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--muted); background: var(--surface); color: var(--muted); font: italic 600 12px var(--serif); cursor: pointer; padding: 0; line-height: 1; }
+.story .si:hover, .story .si:focus-visible { background: var(--hl); border-color: var(--hl); color: var(--surface); outline: none; }
+.story .ar { color: var(--muted); }
+.story .what { margin-top: 6px; font: 500 12.5px var(--mono); color: var(--muted); }
+.story p { margin: 6px 0 0; font-size: 14px; }
+
+/* Map: fills the screen height, drag to move, zoom buttons, full-screen expand */
+.mapbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12.5px; color: var(--muted); }
+.mapbar button { font: 500 12.5px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; min-width: 30px; padding: 4px 10px; cursor: pointer; }
+.mapbar button:hover, .mapbar button:focus-visible { border-color: var(--hl); outline: none; }
+.mapbar .zl { font: 500 12px var(--mono); min-width: 44px; text-align: center; }
+.mapbar .mh { margin-left: 6px; }
+.mapbar .exp { margin-left: auto; }
+.canvas { height: calc(100vh - 130px); min-height: 420px; overflow: auto; cursor: grab; overscroll-behavior: contain; }
+.canvas.panning { cursor: grabbing; user-select: none; }
+.canvas svg { max-width: none; }
+.study .canvas { height: calc(100vh - 150px); }
+.wrap { max-width: 1920px; }
+.study { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); }
+html.mapfull body { overflow: hidden; }
+html.mapfull figure { position: fixed !important; inset: 0; z-index: 45; background: var(--bg); padding: 14px 16px; margin: 0; }
+html.mapfull .canvas { height: calc(100vh - 92px); }
+html.mapfull .tools { display: none; }
+@media (max-width: 900px) { .canvas, .study .canvas { height: 72vh; } .mapbar .mh { display: none; } }
 </style>
-<style>body{margin:0}</style>
 </head>
 <body>
 
+<div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
-  <h1>Как Relator.pt получает, разбирает и показывает данные</h1>
-  <p class="lede">Каждый блок — реальный файл в репозитории <code>relator</code>. Данные идут слева направо: официальные файлы parlamento.pt и Конституционного суда (Tribunal Constitucional), Node-скрипты в <code>tools/</code>, которые их разбирают, JSON, который они пишут, затем Angular-сервисы и экраны, которые этот JSON читают. Нажмите на блок, чтобы проследить его поток: подсветится всё, что выше и ниже по цепочке. Нажмите маленькую <b><i>i</i></b> на блоке, чтобы прочитать, что делает этот файл. Повторный клик по блоку или клик в пустое место сбрасывает выделение.</p>
+<!-- @@HEADER -->
+  <div class="meta">relator · охват: проект — Relator.pt (обзор) · коммит 0e47e1b · создано 2026-10-27</div>
+  <h1>Каждый официальный источник Relator.pt и где он оказывается на экране</h1>
+  <p class="lede">Relator.pt читает около двадцати публичных файлов и страниц, разбирает их фиксированными правилами в скриптах Node и публикует статический JSON, который сайт на Angular показывает с квитанцией у каждого числа. Эта страница — карта целого: источники слева, двенадцать шагов <code>run.mjs</code>, файлы, которые они пишут, и экраны справа. Каждый блок ведёт на страницу, которая раскрывает его (Parlamento, Dinheiro, Influência, Запуск и деплой). Щёлкните блок, чтобы проследить его; <b><i>i</i></b> объясняет, что это и какую страницу открыть.</p>
+<!-- /@@HEADER -->
 
-  <div class="legend" aria-hidden="true">
-    <span><i class="sw" style="border-color:var(--src)"></i>Официальный источник</span>
-    <span><i class="sw" style="border-color:var(--scr)"></i>Скрипт сборки (Node)</span>
-    <span><i class="sw" style="border-color:var(--out)"></i>Сгенерированный файл</span>
-    <span><i class="sw" style="border-color:var(--svc)"></i>Angular-сервис</span>
-    <span><i class="sw" style="border-color:var(--ui)"></i>Экран / UI-компонент</span>
-    <span><i class="sw" style="border-color:var(--muted)"></i>Workflow, деплой, хранилище</span>
+  <div id="errors"></div>
+  <div class="legend" id="legend" aria-hidden="true"></div>
+  <div class="walk" id="walk" hidden>
+    <span class="wk" id="wk"></span>
+    <button type="button" id="wprev"></button>
+    <button type="button" id="wnext"></button>
+    <span class="wtext" id="wtext"></span>
+    <button type="button" id="wreset"></button>
   </div>
 
   <figure>
     <div class="canvas" id="canvas"></div>
-    <figcaption>Всё слева от пунктирной линии выполняется в ежедневной задаче PROD (<code>.github/workflows/deploy-prod.yml</code>, 05:00 UTC) или вручную (<code>npm run data</code>). Всё справа — статический Angular-сайт на Cloudflare Workers: он загружает JSON-файлы и сам никогда не обращается к parlamento.pt. Нижняя полоса — то, что происходит вокруг скриптов: два workflow деплоя, замена данных «всё или ничего», архив официальных файлов в R2, история готовых данных по датам и sitemap, который пишется после сборки. Размеры и числа в блоках приблизительные (данные 10 октября 2026). Подписи стрелок появляются на том потоке, который вы прослеживаете.</figcaption>
+<!-- @@CAPTION -->
+    <figcaption>Слева от пунктира — время сборки (ежедневная задача PROD, <code>.github/workflows/deploy-prod.yml</code>). Справа — статический сайт в браузере: он только загружает JSON-файлы и никогда не обращается к официальному источнику. <code>derived/</code> (235 МБ, 60 225 страниц) собирается раз в месяц, не коммитится и не архивируется. Блоки сгруппированы намеренно: отдельные файлы, квитанции и правила остановки — на связанных страницах.</figcaption>
+<!-- /@@CAPTION -->
   </figure>
 
   <div class="sections">
+<!-- @@CARDS -->
     <section class="card wide">
       <div class="kicker">Вся система за один проход</div>
       <h2>Один день, шаг за шагом</h2>
-      <div class="two">
-        <ol class="steps">
-          <li><b>05:00 UTC.</b> GitHub Actions запускает <code>deploy-prod.yml</code> на ветке <code>release</code> (а также при каждом push в <code>release</code> и вручную).</li>
-          <li><b><code>run.mjs</code></b> запускает parties → votes (+ activity) → summary → glossary → deputies-activity в <code>.data-next/</code>. Каждый официальный файл скачивается один раз (всего ~250 MB), хешируется и сохраняется нетронутым в <code>raw/</code>.</li>
-          <li><b>Проверки.</b> Файл, который нельзя прочитать полностью, останавливает задачу: сайт остаётся со вчерашними данными, GitHub присылает письмо, Healthchecks шлёт тревогу. Одна странная запись или резкое изменение публикуются с <b>флагом</b>.</li>
-          <li><b>Замена.</b> <code>web/public/data</code> заменяется одним движением. Данные те же → «квитанции» сохраняют уже имеющуюся копию, и запуск сообщает «ничего не изменилось».</li>
-          <li><b><code>archive.mjs</code></b> навсегда кладёт каждый новый официальный файл в R2 (<code>arquivo.relator.pt</code>) и пишет <code>archive.json</code>. <b><code>history.mjs</code></b> в день, когда данные изменились, сохраняет датированную копию готовых JSON.</li>
-          <li><b>Коммит</b> <code>data: refresh &lt;дата&gt;</code> в <code>release</code>, только если данные изменились.</li>
-          <li><b>Сборка и деплой.</b> <code>ng build</code>, <code>sitemap.mjs</code>, <code>wrangler deploy</code>: <code>relator.pt</code> отдаёт новые статические файлы.</li>
-          <li><b>Отчёт.</b> Один issue на GitHub со списком помеченных данных (открыть, обновить или закрыть), затем пинг Healthchecks: задача отработала.</li>
-        </ol>
-        <div>
-          <p><b>Потом посетитель открывает страницу.</b> Cloudflare отдаёт Angular-приложение и JSON-файлы; серверного кода и базы данных нет. Каждая страница загружает только нужные ей файлы, один раз за визит (главная ~150 KB, /votacoes — файл голосований 4 MB, страница депутата — его собственный файл ~70 KB). У каждого значения есть источник: кнопка «fonte» открывает «квитанцию» с полем, правилом, SHA-256, официальной ссылкой и нашей архивной копией.</p>
-          <p><b>Ветки.</b> <code>master</code> = TEST: каждый push собирает preview по постоянному адресу <code>workers.dev</code>, без обновления данных и без индексации. <code>release</code> = PROD: слияние <code>master</code> в неё запускает всю задачу выше, включая данные.</p>
-          <p><b>Вручную.</b> <code>npm run data</code> = <code>run.mjs</code> + <code>archive.mjs</code> (для архива нужны ключи R2); <code>cd web &amp;&amp; npm start</code> поднимает сайт локально. Один скрипт отдельно (<code>node tools/votes.mjs</code>) пишет прямо в <code>web/public/data</code>: годится для отладки, не для публикации.</p>
-          <p><b>Схема</b> выше показывает каждый задействованный файл; карточки ниже объясняют самые важные части.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="card wide">
-      <div class="kicker">Официальные источники</div>
-      <h2>Откуда берутся файлы</h2>
-      <p>Все входные данные публичные: восемь официальных файлов. Шесть наборов данных parlamento.pt доступны со своих страниц наборов. Скрипты открывают такую страницу, заходят в папку самой новой легислатуры и скачивают файл по подписанной ссылке <code>app.parlamento.pt/webutils/docs/doc.txt?path=…</code>. Две HTML-страницы скачиваются напрямую, а символы партий — по ссылкам со страницы реестра. Точная ссылка скачивания и SHA-256 каждого файла есть в его «квитанции» на странице сайта <code>/sobre#fontes</code>.</p>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Файл</th><th>Кто публикует</th><th>Где найти</th><th>Кто читает</th></tr></thead>
-          <tbody>
-            <tr><td><code>InformacaoBaseXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx" target="_blank" rel="noopener">DAInformacaoBase.aspx ↗</a></td><td><code>parties.mjs</code>, <code>votes.mjs</code></td></tr>
-            <tr><td><code>OrgaoComposicaoXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx" target="_blank" rel="noopener">DAComposicaoOrgaos.aspx ↗</a></td><td><code>parties.mjs</code>, <code>votes.mjs</code></td></tr>
-            <tr><td><code>IniciativasXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx" target="_blank" rel="noopener">DAIniciativas.aspx ↗</a></td><td><code>votes.mjs</code> → <code>lib/activity.mjs</code>; его «квитанцию» повторно использует <code>deputies-activity.mjs</code></td></tr>
-            <tr><td><code>RegistoBiograficoXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DARegistoBiografico.aspx" target="_blank" rel="noopener">DARegistoBiografico.aspx ↗</a></td><td><code>parties.mjs</code> → <code>lib/deputies.mjs</code></td></tr>
-            <tr><td><code>AtividadeDeputadoXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAAtividadeDeputado.aspx" target="_blank" rel="noopener">DAAtividadeDeputado.aspx ↗</a></td><td><code>deputies-activity.mjs</code></td></tr>
-            <tr><td><code>RequerimentosXVII_json.txt</code></td><td>Assembleia da República · Dados Abertos</td><td><a href="https://www.parlamento.pt/Cidadania/Paginas/DAPerguntasRequerimentos.aspx" target="_blank" rel="noopener">DAPerguntasRequerimentos.aspx ↗</a></td><td><code>deputies-activity.mjs</code></td></tr>
-            <tr><td><code>partidos.html</code> + логотипы</td><td>Tribunal Constitucional (Конституционный суд)</td><td><a href="https://www.tribunalconstitucional.pt/tc/partidos.html" target="_blank" rel="noopener">tribunalconstitucional.pt/tc/partidos.html ↗</a></td><td><code>parties.mjs</code></td></tr>
-            <tr><td><code>Glossario.aspx</code></td><td>Assembleia da República</td><td><a href="https://www.parlamento.pt/Paginas/Glossario.aspx" target="_blank" rel="noopener">parlamento.pt/Paginas/Glossario.aspx ↗</a></td><td><code>glossary.mjs</code></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="hint" style="margin-top:10px">Все открытые наборы данных: <a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">parlamento.pt · Dados Abertos ↗</a>. Лицензия: свободное повторное использование с указанием Assembleia da República. На двух HTML-страницах лицензия не указана, и «квитанция» так и пишет.</p>
-    </section>
-
-    <section class="card wide">
-      <div class="kicker">Самый важный разбор</div>
-      <h2>Как читается одна официальная строка голосования</h2>
-      <div class="two">
-        <div>
-          <p>У каждого голосования в <code>IniciativasXVII_json.txt</code> есть поле <code>detalhe</code>: HTML со списком, кто как голосовал. <code>votes.mjs</code> превращает его в одну позицию на каждую фракцию. Так выглядит реальная строка из файла (имена депутатов заменены заглушками):</p>
-<pre>A Favor: &lt;I&gt;5-PSD&lt;/I&gt;, &lt;I&gt;L&lt;/I&gt;, &lt;I&gt;PCP&lt;/I&gt;, &lt;I&gt;BE&lt;/I&gt;,
-  &lt;I&gt;PAN&lt;/I&gt;, &lt;I&gt;JPP&lt;/I&gt;, &lt;I&gt;Deputado A (PSD)&lt;/I&gt;, &lt;I&gt;Deputado B (PS)&lt;/I&gt;&lt;BR&gt;
-Contra: &lt;I&gt;PSD&lt;/I&gt;, &lt;I&gt;IL&lt;/I&gt;, &lt;I&gt;CDS-PP&lt;/I&gt;&lt;BR&gt;
-Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
-          <ol class="steps">
-            <li><code>plainLine()</code> превращает <code>&lt;BR&gt;</code> в переносы строк, убирает теги и схлопывает повторные пробелы. Этот простой текст также сохраняется в <code>vote.line</code> и показывается в каждой «квитанции».</li>
-            <li>Каждая строка делится по двоеточию. Метка — это колонка: <code>A Favor→F</code> (за), <code>Contra→C</code> (против), <code>Abstenção→A</code> (воздержался), <code>Ausência→X</code> (отсутствовал).</li>
-            <li>Каждый токен между запятыми — одно из трёх. <code>Имя (ПАРТИЯ)</code>, где в скобках фракция из файла, — депутат, названный в строке поимённо: идёт в <code>dissent[]</code>. <code>5-PSD</code> — число депутатов: идёт в <code>counts</code>. Просто <code>PSD</code> — сама фракция.</li>
-            <li>Позиция фракции — та единственная колонка, где она стоит без числа. Без числа в двух колонках, или только с числами — <code>M</code> (больше чем в одной колонке). Нет в строке — <code>null</code>.</li>
-          </ol>
-        </div>
-        <div class="tbl">
-          <table>
-            <thead><tr><th>Фракция</th><th>Без числа в</th><th>Числа</th><th class="num">Позиция</th></tr></thead>
-            <tbody>
-              <tr><td>PSD</td><td>Contra</td><td>5 в A Favor</td><td class="num"><span class="pos C">C</span></td></tr>
-              <tr><td>CH</td><td>Abstenção</td><td></td><td class="num"><span class="pos A">A</span></td></tr>
-              <tr><td>PS</td><td>Abstenção</td><td></td><td class="num"><span class="pos A">A</span></td></tr>
-              <tr><td>IL</td><td>Contra</td><td></td><td class="num"><span class="pos C">C</span></td></tr>
-              <tr><td>L, PCP, BE, PAN, JPP</td><td>A Favor</td><td></td><td class="num"><span class="pos F">F</span></td></tr>
-              <tr><td>CDS-PP</td><td>Contra</td><td></td><td class="num"><span class="pos C">C</span></td></tr>
-            </tbody>
-          </table>
-          <p class="hint" style="margin-top:10px">Также записывается: <code>dissent: [{Deputado A, PSD, F}, {Deputado B, PS, F}]</code> и <code>counts: {PSD: {F: 5}}</code>. Строка с токеном, который не подходит ни под одну из трёх форм, никогда не угадывается: вся инициатива исключается из <code>votes.json</code> и <code>activity.json</code> с флагом <code>unreadable</code> (см. «Громкие ошибки»).</p>
-          <p class="hint">Голосование с отметкой <code>unanime</code>, в строке которого позиции разные, публикуется как есть, с пометкой <code>conflict</code>, и не входит ни в один подсчёт очков и процентов. Одно и то же голосование, записанное в нескольких инициативах, связывается (<code>alsoRecordedAs</code>) и считается один раз (<code>duplicateOf</code>).</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="kicker">Происхождение данных</div>
-      <h2>Как кнопка «fonte» находит свой файл</h2>
       <ol class="steps">
-        <li><code>keepRaw()</code> считает хеш скачанных байтов и сохраняет их без изменений как <code>raw/0b6a5b770f37-InformacaoBaseXVII_json.txt</code>. Возвращает «квитанцию»: URL, размер, SHA-256, время.</li>
-        <li>Каждое значение пишется через <code>fact(value, 'ar-base', 'Deputados[]', rule)</code>, что даёт <code>{ value, src: { source, field, rule } }</code>.</li>
-        <li><code>writeOut()</code> переименовывает <code>'ar-base'</code> в <code>'ar-base:0b6a5b770f37'</code> по всему файлу и останавливается, если значение ссылается на «квитанцию», которой в файле нет. Теперь значение может указывать только на те байты, из которых оно прочитано.</li>
-        <li><code>run.mjs</code>: если публикуемые данные не изменились, «квитанция» возвращается к уже имеющейся копии. <code>copiedAt</code> говорит, когда сделана эта копия, <code>fetchedAt</code> — когда источник проверяли последний раз.</li>
-        <li><code>archive.mjs</code> кладёт каждую новую копию в R2 и пишет <code>archive.json</code>: SHA-256 → постоянный адрес на <code>arquivo.relator.pt</code>.</li>
-        <li>В браузере каждый сервис данных при загрузке вызывает <code>provenance.register(file.sources)</code>.</li>
-        <li>Клик по <code>&lt;vp-src&gt;</code> вызывает <code>provenance.open(receipt)</code>. Единственная панель «квитанции» находит каждый ключ и показывает поле, правило, хеш, официальную ссылку и, если хеш есть в <code>archive.json</code>, «A nossa cópia» (наша копия).</li>
-        <li>Под заголовком каждой страницы «Verificado na fonte a …» (проверено в источнике) показывает самый ранний <code>fetchedAt</code> из файлов страницы и ведёт на <code>/sobre#fontes</code>.</li>
+        <li><b>05:00 UTC.</b> GitHub Actions запускает <code>deploy-prod.yml</code> на <code>release</code> (а также при каждом push в неё или вручную). Сначала идут тесты.</li>
+        <li><b><code>run.mjs</code></b> запускает двенадцать скриптов в <code>.data-next/</code>: парламент (parties, votes), затем budget, amendments, contracts, derived и тендеры, затем summary, glossary и депутаты, затем influence и реестр ЕС. Каждый источник скачивается один раз и хранится нетронутым под хешем.</li>
+        <li><b>Необязательные и обязательные.</b> Семь денежных шагов и шагов influence необязательные: при сбое остаётся вчерашний файл, а задача краснеет после деплоя. Сбой шага парламента останавливает всё, и сайт сохраняет последние хорошие данные.</li>
+        <li><b>Замена.</b> <code>web/public/data</code> заменяется одним движением; неизменные данные сохраняют старые квитанции. <code>web/public/derived</code> (собирается раз в месяц) приходит из кеша Actions.</li>
+        <li><b><code>archive.mjs</code></b> и <b><code>history.mjs</code></b> кладут новые официальные файлы и, в дни изменений, файлы, на которые стоит оглянуться (каждый один раз), и числа дня (пульс) в заблокированный бакет R2.</li>
+        <li><b>Коммит, сборка, деплой.</b> Данные коммитятся, только если изменились; идут <code>ng build</code> и <code>sitemap.mjs</code>; <code>wrangler deploy</code> публикует <code>relator.pt</code>.</li>
+        <li><b>Читатель</b> открывает экран: он загружает статический JSON, а не официальный источник. Чип «fonte» у числа открывает квитанцию и нашу архивную копию.</li>
+        <li><b>Отчёты.</b> Одно issue на GitHub перечисляет помеченные данные; Healthchecks получает пинг.</li>
       </ol>
     </section>
 
-    <section class="card">
-      <div class="kicker">scoring.ts</div>
-      <h2>Как «Vota tu» считает ваш результат</h2>
-      <p>Ваш ответ превращается в позицию: Concordo (согласен) = F, Abstenho-me (воздерживаюсь) = A, Discordo (не согласен) = C. За каждый вопрос фракция получает очки:</p>
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Вы \ фракция</th><th class="num">F</th><th class="num">A</th><th class="num">C</th><th class="num">X / M / нет</th></tr></thead>
-          <tbody>
-            <tr><td>Concordo (F)</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td class="num">не считается</td></tr>
-            <tr><td>Abstenho-me (A)</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num">не считается</td></tr>
-            <tr><td>Discordo (C)</td><td class="num">0</td><td class="num">1</td><td class="num">2</td><td class="num">не считается</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p style="margin-top:10px">Процент = очки ÷ (2 × засчитанные вопросы), с округлением. Пропущенные вопросы не считаются никогда. Стабильная сортировка сохраняет официальный порядок фракций при равенстве, фракции без единого засчитанного вопроса идут в конце с «—», а «самая близкая партия» есть только тогда, когда ни у кого больше нет такого же процента.</p>
-      <p>Пул: голосования в первом чтении без отметки единогласия, каждое совместное голосование один раз, только законы, если не включены рекомендации, затем выбранные темы и месяцы, сначала новые. Вопросы распределяются по всему пулу: позиция ⌊k × N ÷ P⌋ для k = 0 … P − 1. Случайного выбора нет: одни и те же настройки всегда дают одни и те же вопросы.</p>
-    </section>
-
     <section class="card wide">
-      <div class="kicker">Громкие ошибки</div>
-      <h2>Где скрипты останавливаются намеренно</h2>
-      <p>Остановка проваливает запуск. <code>web/public/data</code> не трогается, и сайт остаётся с последними хорошими данными.</p>
-      <div class="two">
-        <div>
-          <p><b>Файл не удаётся прочитать целиком</b></p>
-          <ul class="plain">
-            <li><code>arDataset()</code>: нет папки легислатуры или в ней нет ссылки на <code>*_json.txt</code>.</li>
-            <li><code>download()</code>: три неудачные попытки, у каждой тайм-аут 5 минут (через 2 с и 4 с; после 429 — через 60 с).</li>
-            <li><code>decode()</code> через <code>assertDecoded()</code>: любая неизвестная ему HTML-сущность.</li>
-            <li><code>parties.mjs</code>: строка реестра без логотипа, аббревиатуры или даты; прочитано меньше строк, чем строк партий; одна аббревиатура подходит к двум партиям; депутат с местом без фракции; логотип, который по первым байтам не PNG, GIF или JPEG или отдаётся с типом содержимого не изображения. Если мест ≠ 230, только предупреждает.</li>
-            <li><code>lib/deputies.mjs</code>: больше 2% депутатов без биографии.</li>
-            <li><code>votes.mjs</code>: больше 1% инициатив (минимум 10), которые правила не могут прочитать (незнакомый токен в строке голосования, голосование в первом чтении вне пленарного заседания, нет фаз, нет автора, комиссия без названия…). Одна или несколько — это ошибки ввода AR, они только помечаются флагом (справа); столько — значит, изменился формат.</li>
-            <li><code>lib/activity.mjs</code>: ни одной инициативы от фракций вообще. Его проверки результатов, авторов и «Entrada» остаются страховкой за <code>votes.mjs</code>.</li>
-            <li><code>deputies-activity.mjs</code>: пустой файл Atividade; депутат без записи об активности; больше 20 нечитаемых записей (дата в неизвестном формате, неизвестный <code>ReqPerTp</code>, вопрос, у которого <code>ReqPerTp</code> не совпадает с <code>Tipo</code>); больше 2% вопросов нет в Perguntas e Requerimentos; больше 20% поимённо названных в строках голосования депутатов не сопоставлено.</li>
-            <li><code>glossary.mjs</code>: не найдена область содержимого, перекрёстная ссылка или текст до первого термина, термин без текста, меньше 100 терминов.</li>
-            <li><code>writeOut()</code> и <code>run.mjs</code>: значение ссылается на «квитанцию», которой нет в его файле, или файлы из двух легислатур.</li>
-          </ul>
-        </div>
-        <div>
-          <p><b>Файл читается, но выглядит неправильно</b> по сравнению с уже опубликованными данными (только в той же легислатуре) <b>или противоречит сам себе</b>: запуск не останавливается, данные публикуются как в файле, с флагом (см. <code>tools/README.md</code>), который виден на сайте, а задача держит открытым один issue на GitHub:</p>
-          <ul class="plain">
-            <li><b><code>unreadable</code></b> (<code>votes.mjs</code>, <code>deputies-activity.mjs</code>): одна запись, которую правила не могут прочитать, исключается (инициатива, вопрос) или публикуется без странного значения (дата), по одной строке пометки на запись, пока официальный файл не исправят. <code>accept_data_drop</code> этот флаг не снимает.</li>
-            <li><code>votes.mjs</code>: опубликованного голосования больше нет в файле Iniciativas, или у него изменились результат или строка; итоговые голосования инициативы с разными результатами.</li>
-            <li><code>deputies-activity.mjs</code>: у депутата с 20 и более записями в любом списке деятельности их стало меньше половины, или в списке теперь 20 и более и это больше чем вдвое (сравнение только с предыдущей версией).</li>
-            <li><code>parties.mjs</code>: места плюс депутаты без действующей ситуации изменились больше чем на 5; места партии изменились больше чем на max(3, 25%); в реестре Конституционного суда стало больше чем на 2 партии меньше; не найдено ни одного лидера фракции там, где они были опубликованы; биографий стало больше чем на 10% меньше. <code>glossary.mjs</code>: терминов стало больше чем на 10% меньше.</li>
-            <li>Обход, только после проверки на официальных сайтах: <i>Run workflow</i> с <code>accept_data_drop</code> (<code>VP_ACCEPT_DATA_DROP=1</code>). Изменения публикуются без флагов, каждое печатается строкой <code>::warning::</code> — жёлтой пометкой на запуске в Actions. Файл, который противоречит сам себе, остаётся с флагом.</li><li>Каждая фраза о флаге — в <code>web/src/app/core/flags/flag-catalog.ts</code>.</li>
-          </ul>
-          <p style="margin-top:12px"><b>Архив и история</b></p>
-          <ul class="plain">
-            <li><code>archive.mjs</code>: нет конфигурации или ключей; список бакета не получен или обрезан без токена продолжения; <code>arquivo.relator.pt</code> не отдаёт бакет (проверяется при каждом запуске, до любой загрузки); локальной копии нет или она не совпадает с «квитанцией»; загрузка не удалась; копию нельзя прочитать обратно или её SHA-256 другой. <code>archive.json</code> пишется только после того, как всё это прошло.</li>
-            <li><code>history.mjs</code>: неудачная загрузка или чтение обратно останавливают запуск. День, который более ранний запуск оставил записанным наполовину, дописать нельзя (мешает блокировка): он пропускается с <code>::warning::</code>, а деплой продолжается.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="kicker">Деплой · .github/workflows/</div>
-      <h2>Два сайта из одного репозитория</h2>
-      <p><b>PROD</b> (<code>deploy-prod.yml</code>): каждый день в 05:00 UTC, при каждом push в <code>release</code> и вручную. Всегда берёт ветку <code>release</code>. Каждый шаг выполняется, только если прошёл предыдущий:</p>
-      <ol class="steps">
-        <li><code>npm run data</code>: <code>run.mjs</code>, затем <code>archive.mjs</code>.</li>
-        <li><code>npm run history</code> — ему передаётся, изменились ли данные.</li>
-        <li>Коммит <code>web/public/data</code> и push в <code>release</code>, только если <code>run.mjs</code> сказал, что данные изменились.</li>
-        <li><code>npm ci</code>, <code>ng build</code>, затем <code>sitemap.mjs</code> пишет <code>sitemap.xml</code> в собранный сайт. Продакшен-сборка не включает <code>data/raw/</code>.</li>
-        <li><code>wrangler deploy</code> (закреплённая версия) в Worker, который обслуживает <code>relator.pt</code>.</li>
-        <li>Отчёт о флагах: один issue на GitHub «Dados suspeitos no ficheiro oficial» — открыть, обновить или закрыть.</li>
-        <li>Пинг Healthchecks.io. Если пинга нет, приходит тревога — в том числе когда задача вообще не запустилась.</li>
-      </ol>
-      <p style="margin-top:10px">Ручные параметры: <code>accept_data_drop</code> (см. «Громкие ошибки») и <code>skip_data</code>, который пропускает шаги 1–3 (и шаг с issue) и деплоит код с уже закоммиченными данными.</p>
-      <p><b>TEST</b> (<code>deploy-master.yml</code>): каждый push в <code>master</code> запускает <code>check-flags.mjs</code>, собирает сайт (вместе с sitemap), добавляет файл <code>_headers</code> с <code>X-Robots-Tag: noindex</code> и загружает preview-версию под алиасом <code>master</code>. Без обновления данных и без R2: показываются данные, закоммиченные в master. Боевой сайт не затрагивается.</p>
+      <div class="kicker">Что нового</div>
+      <h2>Источники, добавленные с версии этой страницы от 12 октября</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Источник</th><th>Читает</th><th>Пишет</th><th>Страница</th></tr></thead>
+        <tbody>
+          <tr><td>Entidade Orçamental OE / CGE / исполнение, Eurostat COFOG, замороженные прошлые бюджеты</td><td><code>budget.mjs</code></td><td><code>budget.json</code></td><td><a href="data-flow-dinheiro.ru.html">Dinheiro</a></td></tr>
+          <tr><td>Parliament <code>DAOE</code> (поправки к бюджету)</td><td><code>amendments.mjs</code></td><td><code>orcamento-alteracoes.json</code></td><td><a href="data-flow-dinheiro.ru.html">Dinheiro</a></td></tr>
+          <tr><td>Контракты Portal BASE</td><td><code>contracts.mjs</code>, <code>derived.mjs</code></td><td><code>contratos/</code>, <code>derived/</code></td><td><a href="data-flow-dinheiro.ru.html">Dinheiro</a></td></tr>
+          <tr><td>Изменения контрактов Portal BASE</td><td><code>derived.mjs</code></td><td><code>derived/</code></td><td><a href="data-flow-dinheiro.ru.html">Dinheiro</a></td></tr>
+          <tr><td>Объявления о тендерах Portal BASE</td><td><code>concursos.mjs</code></td><td><code>concursos.json</code></td><td><a href="data-flow-dinheiro.ru.html">Dinheiro</a></td></tr>
+          <tr><td>PRR, PT2030 (фонды ЕС)</td><td><code>derived.mjs</code></td><td><code>derived/fundos.json</code></td><td><a href="data-flow-dinheiro.ru.html">Dinheiro</a></td></tr>
+          <tr><td>SIOE (DGAEP), страницы выборов CNE</td><td><code>derived.mjs</code></td><td><code>derived/tutelas.json</code>, <code>municipios.json</code>, B15</td><td><a href="data-flow-dinheiro.ru.html">Dinheiro</a></td></tr>
+          <tr><td>Parliament Atividades, Diplomas Aprovados, каталог открытых данных</td><td><code>influence.mjs</code></td><td><code>influencia.json</code></td><td><a href="data-flow-influencia.ru.html">Influência</a></td></tr>
+          <tr><td>Реестр прозрачности ЕС</td><td><code>eu-register.mjs</code></td><td><code>registo-ue.json</code></td><td><a href="data-flow-influencia.ru.html">Influência</a></td></tr>
+          <tr><td>Фазы Iniciativas (без нового скачивания)</td><td><code>votes.mjs</code> + <code>lib/stages.mjs</code></td><td><code>percurso.json</code></td><td><a href="data-flow-parlamento.ru.html">Parlamento</a></td></tr>
+        </tbody></table></div>
+      <p class="hint" style="margin-top:10px">Также новое: Worker с двумя endpoint <code>/api</code>, кеш derived, заголовок CSP, <code>npm test</code> в обоих workflow и правило необязательных шагов. Все пять детальных страниц — на английском и русском.</p>
     </section>
 
     <section class="card">
       <div class="kicker">Ещё не подключено</div>
-      <h2>Что ещё открыто</h2>
+      <h2>Что ещё открыто, по всем страницам</h2>
       <ul class="plain">
-        <li>Задача PROD работает каждый день с 7 октября 2026: архив, ссылки «A nossa cópia» и <code>history/</code> уже действуют. <code>master</code> (TEST) показывает те данные, что были закоммичены туда последними (слияние <code>release</code> → <code>master</code> или данные вместе с изменением кода): сам он данные не обновляет.</li>
-        <li><code>history.json</code> пишется, но ни один экран его пока не читает (Sobre → Histórico показывает архив, а не этот файл). Он для функции статистики.</li>
-        <li>Пока оставлено намеренно (<code>docs/auditoria.md</code>): Vota tu показывает тип инициативы до ответа; официальные ссылки <code>http://</code> оставлены как в источнике; <code>shared.json</code> (3 МБ) грузится на каждой странице депутата; Actions закреплены по тегу.</li>
+        <li><code>core/contracts.service.ts</code> нигде не внедряется: <code>contratos/*.json</code> служит только сборке. У <code>DerivedService.agendaProfiles$</code> (<code>perfis.json</code>) тоже нет компонента.</li>
+        <li>Числа каждого дня изменений (пульс) сохраняются в его манифесте истории, но ни один экран их пока не использует (экраны статистики отменены 21 октября 2026).</li>
+        <li>RTRI и списки встреч Lei 5-A/2026 не опубликованы; наблюдение за каталогом лишь замечает новый набор.</li>
+        <li>Influence не связан с деньгами: общего официального ключа нет, а названия никогда не сопоставляются.</li>
+        <li>Лицензии PRR, PT2030 и SIOE не согласованы; решить до продаж, не до бесплатного сайта.</li>
       </ul>
     </section>
 
-    <section class="card wide">
-      <div class="kicker">История · tools/history.mjs</div>
-      <h2>Сохраняем каждый день, когда менялись данные</h2>
-      <div class="two">
-        <div>
-          <p>В каждый день, когда опубликованные данные меняются, ежедневная задача копирует готовые JSON (всё в <code>web/public/data</code>, кроме <code>raw/</code>, <code>logos/</code> и <code>history.json</code>, около 25 МБ, большая часть — <code>deputados/</code>) в бакет R2, рядом с архивом официальных файлов. Та же блокировка: ничего там нельзя заменить или удалить.</p>
-<pre>history/2026-10-02/parties.json
-history/2026-10-02/votes.json
-history/2026-10-02/deputados/&lt;id&gt;.json …
-history/2026-10-02.json   ← манифест, пишется последним</pre>
-          <p>Архивные файлы показывают, что опубликовали официальные источники. История показывает, что показывал сайт. Вместе они позволяют сравнить любой день с любым другим — и через годы.</p>
-        </div>
-        <ul class="plain">
-          <li><b>Одна папка на каждый день, когда данные изменились.</b> Нет изменений — нет папки: данные дня без папки такие же, как в последней папке перед ним. Дата — день сборки данных (<code>generatedAt</code> из <code>parties.json</code>).</li>
-          <li><b>Полный день или никакого.</b> Манифест перечисляет каждый файл с его SHA-256 и пишется последним, поэтому прерванный запуск никогда не считается сохранённым днём.</li>
-          <li><b>Побеждает первый запуск дня.</b> Следующие запуски в тот же день ничего не загружают.</li>
-          <li><b><code>history.json</code></b> перечисляет полные дни; список берётся из бакета при каждом запуске. Файл любого дня лежит по адресу <code>&lt;publicUrl&gt;/history/&lt;дата&gt;/&lt;файл&gt;</code>.</li>
-          <li><b>Для статистики</b> графики будут читать один небольшой файл, собранный из этих папок, а не сами папки. Позже из них можно собрать и базу данных.</li>
-          <li><b>Стоимость:</b> не больше примерно 9 ГБ в год (25 МБ в день, если данные меняются каждый день). Хранение в R2 — около $0.015 за ГБ в месяц, скачивание бесплатно.</li>
-        </ul>
-      </div>
+    <section class="card">
+      <div class="kicker">Страницы</div>
+      <h2>Пять страниц потока данных</h2>
+      <ul class="plain">
+          <li><b>Обзор: все источники, все шаги</b> (эта страница)</li>
+          <li><a href="data-flow-parlamento.ru.html">Parlamento: голосования, партии, депутаты</a></li>
+          <li><a href="data-flow-dinheiro.ru.html">Dinheiro: бюджет, контракты, фонды, тендеры</a></li>
+          <li><a href="data-flow-influencia.ru.html">Influência: слушания, заключения, реестр ЕС</a></li>
+          <li><a href="data-flow-run.ru.html">Запуск и деплой: квитанции, архив, Worker</a></li>
+      </ul>
     </section>
+<!-- /@@CARDS -->
   </div>
 </div>
 
-<div class="tip" id="tip" role="tooltip" hidden>
-  <button class="x" id="tipx" type="button" aria-label="Закрыть">✕</button>
+<div class="tip" id="tip" hidden role="dialog" aria-live="polite">
+  <button type="button" id="tipx" aria-label="Close">×</button>
   <div id="tipbody"></div>
 </div>
 
+<!-- @@FLOW -->
+<script id="flow-data">
+const FLOW = {
+ "repoRoot": "c:/repos/relator",
+ "zones": [
+  {
+   "atLane": 3,
+   "left": "СБОРКА · ежедневная задача",
+   "right": "БРАУЗЕР · статический сайт"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "src",
+   "name": "Официальные источники"
+  },
+  {
+   "id": "scr",
+   "name": "tools/ · шаги run.mjs 1–12"
+  },
+  {
+   "id": "out",
+   "name": "web/public/ · файлы, R2"
+  },
+  {
+   "id": "site",
+   "name": "web/src/app/ · экраны"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ar",
+   "type": "ext",
+   "lane": "src",
+   "row": 0,
+   "t": "parlamento.pt · 6 open-data files + glossary",
+   "s": "Base, Órgãos, Iniciativas, Bio, Atividade, Requerimentos",
+   "tip": "<p>Шесть наборов JSON, найденных через страницы папок открытых данных (новейшая легислатура, никогда не вписывается вручную), плюс страница глоссария Assembleia. 96-МБ файл Iniciativas читают и шаги бюджета и influence. Подробности и правила разбора: <a href=\"data-flow-parlamento.ru.html\">Parlamento<\/a>.<\/p>",
+   "start": true,
+   "links": [
+    [
+     "Страница Parlamento",
+     "data-flow-parlamento.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "tc",
+   "type": "ext",
+   "lane": "src",
+   "row": 1,
+   "t": "Tribunal Constitucional · partidos.html",
+   "s": "реестр партий + логотипы",
+   "tip": "<p>Юридический реестр партий (сегодня 24) и их логотипы, разобранные из HTML. Соединяется с группами парламента, чтобы сказать, какие зарегистрированные партии имеют места. См. <a href=\"data-flow-parlamento.ru.html\">Parlamento<\/a>.<\/p>",
+   "links": [
+    [
+     "Страница Parlamento",
+     "data-flow-parlamento.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "dgo",
+   "type": "ext",
+   "lane": "src",
+   "row": 2,
+   "t": "dados.gov.pt · Entidade Orçamental + Eurostat",
+   "s": "OE, CGE, месячное исполнение (.xls) · COFOG",
+   "tip": "<p>Госбюджет по функциональной классификации: утверждённый, исполненный, месячное исполнение; плюс группы COFOG из Eurostat и несколько замороженных копий прошлых бюджетов в <code>tools/frozen/<\/code>. См. <a href=\"data-flow-dinheiro.ru.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "daoe",
+   "type": "ext",
+   "lane": "src",
+   "row": 3,
+   "t": "parlamento.pt · DAOE",
+   "s": "поправки к госбюджету по партиям",
+   "tip": "<p>Набор парламента «Orçamento do Estado»: каждая поправка, кто предложил, её статус и голос каждой группы. Без сумм в евро. См. <a href=\"data-flow-dinheiro.ru.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "base",
+   "type": "ext",
+   "lane": "src",
+   "row": 4,
+   "t": "dados.gov.pt · Portal BASE (IMPIC)",
+   "s": "контракты · изменения · объявления о тендерах",
+   "tip": "<p>Три закреплённых набора: все публичные контракты (zip на год, 35–55 МБ), изменения контрактов и объявления о тендерах. Одни и те же zip питают годовые итоги и 60 225 страниц derived. См. <a href=\"data-flow-dinheiro.ru.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "funds",
+   "type": "ext",
+   "lane": "src",
+   "row": 5,
+   "t": "PRR + PT2030 workbooks",
+   "s": "фонды ЕС · .xlsx · Recuperar Portugal, AD&C",
+   "tip": "<p>План восстановления (782 тыс. строк организаций, 387 тыс. проектов) и операции PT2030 (24,5 тыс.). Читаются потоком, так как лист организаций — более 300 МБ XML. См. <a href=\"data-flow-dinheiro.ru.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "sioe",
+   "type": "ext",
+   "lane": "src",
+   "row": 6,
+   "t": "SIOE (DGAEP) + CNE",
+   "s": "реестр публичных органов · даты выборов",
+   "tip": "<p>SIOE даёт каждому публичному органу министерство и подсектор (сырая копия не хранится: персональные данные). CNE даёт даты местных выборов для одной фигуры Барометра. См. <a href=\"data-flow-dinheiro.ru.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "arinf",
+   "type": "ext",
+   "lane": "src",
+   "row": 7,
+   "t": "parlamento.pt · Atividades + Diplomas + catalogue",
+   "s": "слушания · дипломы · DadosAbertos.aspx",
+   "tip": "<p>Слушания и приёмы комиссий, утверждённые дипломы (законы как опубликованы) и страница каталога открытых данных парламента, за которой следят на предмет новых наборов. См. <a href=\"data-flow-influencia.ru.html\">Influência<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Influência",
+     "data-flow-influencia.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "euxml",
+   "type": "ext",
+   "lane": "src",
+   "row": 8,
+   "t": "EU Transparency Register",
+   "s": "118 МБ XML · только португальские записи",
+   "tip": "<p>Брюссельский реестр лоббирования; остаются только 268 записей с головным офисом в Португалии, а персональные поля отбрасываются по правилу. См. <a href=\"data-flow-influencia.ru.html\">Influência<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Influência",
+     "data-flow-influencia.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "parties",
+   "type": "script",
+   "lane": "scr",
+   "row": 0,
+   "t": "parties.mjs · votes.mjs",
+   "s": "шаги 1–2 · обязательные",
+   "tip": "<p>Шаг 1 строит <code>parties.json<\/code>, <code>logos/<\/code> и <code>deputies.json<\/code>; шаг 2 читает каждое голосование в первом чтении и ставит каждую инициативу на её маршрут (<code>lib/stages.mjs<\/code>): <code>votes.json<\/code>, <code>activity.json<\/code>, <code>percurso.json<\/code>. Каждый следующий шаг, которому нужны коды партий, читает эти два вывода того же запуска.<\/p>",
+   "src": "tools/run.mjs:49",
+   "links": [
+    [
+     "Страница Parlamento",
+     "data-flow-parlamento.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "budget",
+   "type": "script",
+   "lane": "scr",
+   "row": 1,
+   "t": "budget.mjs · amendments.mjs",
+   "s": "шаги 3–4 · необязательные · ежедневно",
+   "tip": "<p>Бюджет по разделам с голосом каждой партии (читает <code>parties.json<\/code> и <code>votes.json<\/code>), затем поправки по партиям. Необязательные: сбой сохраняет вчерашний файл.<\/p>",
+   "change": "new",
+   "src": "tools/run.mjs:51",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "contracts",
+   "type": "script",
+   "lane": "scr",
+   "row": 2,
+   "t": "contracts.mjs · derived.mjs",
+   "s": "шаги 5–6 · необязательные · ежемесячно",
+   "tip": "<p>Годовые итоги контрактов BASE, затем большая месячная сборка Барометра, страниц организаций, Agenda, рынков, министерств, муниципалитетов и фондов ЕС в <code>web/public/derived/<\/code>. Оба выходят с кодом 3 («ничего нового») до смены месяца или промаха ключа кеша.<\/p>",
+   "change": "new",
+   "src": "tools/run.mjs:58",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "concursos",
+   "type": "script",
+   "lane": "scr",
+   "row": 3,
+   "t": "concursos.mjs",
+   "s": "шаг 7 · необязательный · ежедневно",
+   "tip": "<p>Открытые тендеры для экрана Mercado, пересобираются ежедневно, потому что до сроков считанные дни. Идёт после <code>derived.mjs<\/code>, чтобы связать покупателей с их страницами организаций.<\/p>",
+   "change": "new",
+   "src": "tools/run.mjs:60",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "small",
+   "type": "script",
+   "lane": "scr",
+   "row": 4,
+   "t": "summary · glossary · deputies-activity",
+   "s": "шаги 8–10 · обязательные",
+   "tip": "<p>Числа главной (без скачивания), 129 официальных терминов глоссария и по файлу на депутата с общими инициативами, вопросами и счётчиками.<\/p>",
+   "src": "tools/run.mjs:61",
+   "links": [
+    [
+     "Страница Parlamento",
+     "data-flow-parlamento.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "influence",
+   "type": "script",
+   "lane": "scr",
+   "row": 5,
+   "t": "influence.mjs · eu-register.mjs",
+   "s": "шаги 11–12 · необязательные · ежедневно",
+   "tip": "<p>Слушания, приёмы, заключения, консультации, исход каждого закона (документы, голосования, диплом), наблюдение за каталогом и реестр ЕС. Читает <code>parties.json<\/code> того же запуска.<\/p>",
+   "change": "changed",
+   "src": "tools/run.mjs:66",
+   "links": [
+    [
+     "Страница Influência",
+     "data-flow-influencia.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "run",
+   "type": "script",
+   "lane": "scr",
+   "row": 7,
+   "t": "run.mjs",
+   "s": "все обязательные шаги прошли, иначе ничего не публикуется",
+   "tip": "<p>Рамка вокруг двенадцати скриптов: подготовка в <code>.data-next/<\/code>, необязательные шаги при сбое сохраняют старую копию, флаги собираются, каждая квитанция проверяется, а <code>web/public/data<\/code> заменяется одним движением. См. <a href=\"data-flow-run.ru.html\">Запуск и деплой<\/a>.<\/p>",
+   "rel": [
+    "parties",
+    "budget",
+    "contracts",
+    "concursos",
+    "small",
+    "influence"
+   ],
+   "change": "changed",
+   "src": "tools/run.mjs:48",
+   "links": [
+    [
+     "Страница запуска и деплоя",
+     "data-flow-run.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "job",
+   "type": "config",
+   "lane": "scr",
+   "row": 8,
+   "t": "deploy-prod.yml",
+   "s": "ежедневно 05:00 UTC · release · вручную",
+   "tip": "<p>Тесты, ключ кеша derived, <code>npm run data<\/code>, history, коммит, сборка, <code>wrangler deploy<\/code>, отчёты и пинг Healthchecks. <code>deploy-master.yml<\/code> собирает ТЕСТОВЫЙ сайт из <code>master<\/code> без обновления данных. См. <a href=\"data-flow-run.ru.html\">Запуск и деплой<\/a>.<\/p>",
+   "src": ".github/workflows/deploy-prod.yml:16",
+   "links": [
+    [
+     "Страница запуска и деплоя",
+     "data-flow-run.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "archive",
+   "type": "script",
+   "lane": "scr",
+   "row": 9,
+   "t": "archive.mjs · history.mjs",
+   "s": "официальные файлы + готовый JSON → R2",
+   "tip": "<p>Каждый новый официальный файл попадает в заблокированный бакет R2 по SHA-256, только на создание, и читается обратно; в день изменения данных файлы, на которые стоит оглянуться, сохраняются по одному разу в <code>history/files/</code>, а манифест дня с его числами (пульс) — в <code>history/&lt;date&gt;.json</code>. См. <a href=\"data-flow-run.ru.html\">Запуск и деплой<\/a>.<\/p>",
+   "src": "tools/archive.mjs:29",
+   "links": [
+    [
+     "Страница запуска и деплоя",
+     "data-flow-run.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "pdata",
+   "type": "file",
+   "lane": "out",
+   "row": 0,
+   "t": "parties · votes · activity · percurso · summary · deputados/ · glossary",
+   "s": "~30 МБ JSON · коммитится",
+   "tip": "<p>Выводы парламента: <code>parties.json<\/code>, <code>deputies.json<\/code>, <code>votes.json<\/code> (4,7 МБ, 1 235 голосований), <code>activity.json<\/code>, <code>percurso.json<\/code> (новый: каждая фаза и голосование 2 354 инициатив), <code>summary.json<\/code>, <code>deputados/<\/code> (19 МБ) и <code>glossary.json<\/code>.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Страница Parlamento",
+     "data-flow-parlamento.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "bud",
+   "type": "file",
+   "lane": "out",
+   "row": 1,
+   "t": "budget.json · orcamento-alteracoes.json",
+   "s": "75 КБ · 137 КБ · коммитится",
+   "tip": "<p>Госбюджет по разделам, годам и голосам партий и поправки по партиям и официальному статусу.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "contr",
+   "type": "file",
+   "lane": "out",
+   "row": 2,
+   "t": "contratos/ · concursos.json",
+   "s": "годовые итоги · 1 074 открытых тендера",
+   "tip": "<p><code>contratos/&lt;year&gt;.json<\/code> и <code>index.json<\/code> (используются сборкой; ни один экран их сегодня не загружает) и <code>concursos.json<\/code> для экрана Mercado.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "derived",
+   "type": "file",
+   "lane": "out",
+   "row": 3,
+   "t": "web/public/derived/",
+   "s": "235 МБ · 60 225 страниц · НЕ коммитится",
+   "tip": "<p>Барометр, 1 000 шардов организаций, список и индекс организаций, Agenda по округам и её панель, рынки, министерства, муниципалитеты и фонды ЕС. Живёт в кеше Actions и уходит внутри собранного сайта; в папку данных идёт только <code>derived-sources.json<\/code> (квитанции zip), чтобы zip архивировались.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "infl",
+   "type": "file",
+   "lane": "out",
+   "row": 5,
+   "t": "influencia.json · registo-ue.json",
+   "s": "1,6 МБ · 238 КБ · коммитится",
+   "tip": "<p>959 слушаний, 247 приёмов, 234 строки заключений, 83 консультации, 232 исхода законов и наблюдение за каталогом; и 268 португальских строк реестра ЕС.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Страница Influência",
+     "data-flow-influencia.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "raw",
+   "type": "file",
+   "lane": "out",
+   "row": 7,
+   "t": "raw/ · archive.json · history.json",
+   "s": "копии с именем-хешем · SHA-256 → адрес",
+   "tip": "<p>Побайтовые копии каждого использованного официального файла (локально, не коммитятся), индекс <code>archive.json<\/code> от SHA-256 к постоянному адресу и <code>history.json<\/code> со списком сохранённых дней.<\/p>",
+   "links": [
+    [
+     "Страница запуска и деплоя",
+     "data-flow-run.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "ext",
+   "lane": "out",
+   "row": 9,
+   "t": "R2 · relator-arquivo",
+   "s": "arquivo.relator.pt · заблокирован, только создание",
+   "tip": "<p>Постоянная копия: <code>original/&lt;date&gt;/…<\/code> для официальных файлов и <code>history/</code> для сохраняемых файлов, манифеста и чисел каждого дня. Блокировка означает, что ничего нельзя заменить или удалить. Ссылки «A nossa cópia» в панели квитанции ведут сюда.<\/p>",
+   "links": [
+    [
+     "Страница запуска и деплоя",
+     "data-flow-run.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "cf",
+   "type": "ext",
+   "lane": "out",
+   "row": 11,
+   "t": "Cloudflare Workers · relator.pt",
+   "s": "статические файлы + Worker /api/*",
+   "tip": "<p>Отдаёт собранное приложение Angular и JSON как статические файлы и выполняет код только для <code>/api/*<\/code>. Базы данных нет. См. <a href=\"data-flow-run.ru.html\">Запуск и деплой<\/a>.<\/p>",
+   "links": [
+    [
+     "Страница запуска и деплоя",
+     "data-flow-run.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "sparl",
+   "type": "ui",
+   "lane": "site",
+   "row": 0,
+   "t": "Parlamento · /parlamento",
+   "s": "partidos · deputados · votações · iniciativas",
+   "tip": "<p>Хаб и его четыре экрана с детальными страницами; каждая инициатива и голосование теперь показывают свой маршрут (Percurso). См. <a href=\"data-flow-parlamento.ru.html\">Parlamento<\/a>.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Страница Parlamento",
+     "data-flow-parlamento.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "sgame",
+   "type": "ui",
+   "lane": "site",
+   "row": 1,
+   "t": "Vota tu · /vota-tu",
+   "s": "три игры · ответы остаются в браузере",
+   "tip": "<p>Funil, Cartas и Cegas по голосованиям в первом чтении из <code>votes.json<\/code>. Ни один ответ не покидает браузер.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Страница Parlamento",
+     "data-flow-parlamento.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "sorc",
+   "type": "ui",
+   "lane": "site",
+   "row": 2,
+   "t": "Orçamento · /orcamento",
+   "s": "разделы, исполнение, голоса партий, поправки",
+   "tip": "<p>Куда идёт каждый евро госбюджета и кто его одобрил. См. <a href=\"data-flow-dinheiro.ru.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "sfin",
+   "type": "ui",
+   "lane": "site",
+   "row": 3,
+   "t": "Finanças · /financas · /contratos · /entidades · /entidade/:nif",
+   "s": "хаб · 4 списка · каждая компания и орган",
+   "tip": "<p>Хаб Finanças; Contratos (министерства, рынки, муниципалитеты); список Entidades; и по странице на каждую из 20 003 компаний и публичных органов. См. <a href=\"data-flow-dinheiro.ru.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "smerc",
+   "type": "ui",
+   "lane": "site",
+   "row": 4,
+   "t": "Mercado · Concorrência · /mercado · /concorrencia",
+   "s": "истекающие контракты + открытые тендеры · Барометр",
+   "tip": "<p>Панель контрактов, заканчивающихся в течение года, с открытыми тендерами и Барометр конкуренции (каждая фигура также встраиваема). См. <a href=\"data-flow-dinheiro.ru.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница Dinheiro",
+     "data-flow-dinheiro.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "sinf",
+   "type": "ui",
+   "lane": "site",
+   "row": 5,
+   "t": "Influência · /influencia",
+   "s": "audiências · audições · leis · lei do lobby · registo UE",
+   "tip": "<p>Кого парламент слушает по каждому закону, что изменилось в комиссии, исход закона, календарь закона о лоббировании и реестр ЕС. См. <a href=\"data-flow-influencia.ru.html\">Influência<\/a>.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Страница Influência",
+     "data-flow-influencia.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "shome",
+   "type": "ui",
+   "lane": "site",
+   "row": 6,
+   "t": "Home · /procurar · /seguir",
+   "s": "три слоя · поиск · отслеживаемые организации",
+   "tip": "<p>Главная читает парламент, бюджет и influence в одном месте; поиск охватывает партии, депутатов, голосования и организации; «Seguir» хранит отслеживаемые NIF только в браузере.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Страница Parlamento",
+     "data-flow-parlamento.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "sabout",
+   "type": "ui",
+   "lane": "site",
+   "row": 8,
+   "t": "Receipts · Sobre · \"fonte\" chips",
+   "s": "каждое число открывает свой источник и нашу копию",
+   "tip": "<p>Каждое значение несёт квитанцию: поле, правило, SHA-256, официальную ссылку и, если <code>archive.json<\/code> знает хеш, нашу постоянную копию в R2. <code>/sobre<\/code> перечисляет все источники, архив и историю. См. <a href=\"data-flow-run.ru.html\">Запуск и деплой<\/a>.<\/p>",
+   "end": true,
+   "links": [
+    [
+     "Страница запуска и деплоя",
+     "data-flow-run.ru.html"
+    ]
+   ]
+  },
+  {
+   "id": "sworker",
+   "type": "api",
+   "lane": "site",
+   "row": 10,
+   "t": "Worker · POST /api/event · /api/feedback",
+   "s": "только счётчики · после redact · всегда 204",
+   "tip": "<p>Единственный серверный код. Страницы компаний, организаций и поиск сообщают о просмотре, поиске (только найденный NIF) или строке отзыва, после redact, в Analytics Engine. Ни IP, ни cookie, ни аккаунта. См. <a href=\"data-flow-run.ru.html\">Запуск и деплой<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Страница запуска и деплоя",
+     "data-flow-run.ru.html"
+    ]
+   ]
+  }
+ ],
+ "edges": [
+  [
+   "job",
+   "run",
+   "npm run data",
+   {
+    "step": 1,
+    "note": "05:00 UTC, push в release или вручную: задача запускает run.mjs."
+   }
+  ],
+  [
+   "ar",
+   "parties",
+   "6 наборов + глоссарий",
+   {
+    "step": 2,
+    "note": "Двенадцать скриптов читают свои источники в таком порядке: parties, votes, budget, amendments, contracts, derived, concursos, summary, glossary, deputies-activity, influence, eu-register."
+   }
+  ],
+  [
+   "tc",
+   "parties",
+   "реестр + логотипы",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "dgo",
+   "budget",
+   ".xls + COFOG",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "daoe",
+   "budget",
+   "поправки",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "base",
+   "contracts",
+   "zip контрактов, изменения",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "funds",
+   "contracts",
+   "PRR + PT2030",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "sioe",
+   "contracts",
+   "министерство, даты выборов",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "base",
+   "concursos",
+   "объявления о тендерах",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "ar",
+   "small",
+   "Atividade, Requerimentos, глоссарий",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "arinf",
+   "influence",
+   "слушания, дипломы, каталог",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "euxml",
+   "influence",
+   "португальские записи",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "parties",
+   "pdata",
+   "writeOut",
+   {
+    "step": 3,
+    "note": "Каждый скрипт пишет в .data-next/, а папка заменяется, только если прошли все обязательные шаги."
+   }
+  ],
+  [
+   "small",
+   "pdata",
+   "summary, deputados/, glossary",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "budget",
+   "bud",
+   "бюджет + поправки",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "contracts",
+   "contr",
+   "итоги",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "contracts",
+   "derived",
+   "страницы derived",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "concursos",
+   "contr",
+   "открытые тендеры",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "influence",
+   "infl",
+   "writeOut",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "run",
+   "raw",
+   "копии с именем-хешем",
+   {
+    "step": 4
+   }
+  ],
+  [
+   "raw",
+   "archive",
+   "новые копии, SHA-256 проверен",
+   {
+    "step": 4
+   }
+  ],
+  [
+   "pdata",
+   "archive",
+   "готовый JSON в дни изменений",
+   {
+    "step": 4
+   }
+  ],
+  [
+   "archive",
+   "r2",
+   "original/ и history/",
+   {
+    "step": 5
+   }
+  ],
+  [
+   "job",
+   "cf",
+   "сборка + wrangler deploy",
+   {
+    "step": 6,
+    "note": "Сайт собирается и деплоится; данные, derived/ и Worker выходят в живую вместе."
+   }
+  ],
+  [
+   "pdata",
+   "sparl",
+   "GET один раз",
+   {
+    "step": 7,
+    "note": "В браузере каждый экран загружает только нужные файлы, один раз за визит."
+   }
+  ],
+  [
+   "pdata",
+   "sgame",
+   "votes.json",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "pdata",
+   "shome",
+   "summary + parties",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "bud",
+   "sorc",
+   "GET один раз",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "derived",
+   "sfin",
+   "шарды организаций, списки, рынки",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "derived",
+   "smerc",
+   "painel, agenda, barometro",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "contr",
+   "smerc",
+   "concursos.json",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "infl",
+   "sinf",
+   "GET один раз",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "infl",
+   "sparl",
+   "след закона на страницах инициатив",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "derived",
+   "shome",
+   "индекс организаций (поиск, отслеживание)",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "r2",
+   "sabout",
+   "«A nossa cópia»",
+   {
+    "step": 8,
+    "note": "Чип «fonte» открывает квитанцию; с archive.json он ведёт на нашу собственную постоянную копию."
+   }
+  ],
+  [
+   "raw",
+   "sabout",
+   "archive.json, history.json",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "cf",
+   "sworker",
+   "только /api/*",
+   {
+    "step": 9,
+    "async": true
+   }
+  ],
+  [
+   "sfin",
+   "sworker",
+   "view, download, feedback, claim",
+   {
+    "step": 9,
+    "async": true
+   }
+  ],
+  [
+   "shome",
+   "sworker",
+   "поиск (только NIF)",
+   {
+    "step": 9,
+    "async": true
+   }
+  ]
+ ],
+ "ui": {
+  "getsFrom": "Получает от",
+  "feeds": "Передаёт в",
+  "related": "Подсвечивается вместе с",
+  "close": "Нажмите i ещё раз или Esc, чтобы закрыть.",
+  "openEditor": "Открыть в VS Code",
+  "walk": "Пройти поток",
+  "step": "Шаг",
+  "of": "из",
+  "prev": "◀ Назад",
+  "next": "Дальше ▶",
+  "reset": "Сброс",
+  "begin": "Нажмите «Дальше», чтобы начать с точки входа.",
+  "start": "начало",
+  "end": "конец",
+  "new": "новое",
+  "changed": "изменено",
+  "removed": "удалено",
+  "lgSync": "вызов · данные",
+  "lgAsync": "асинхронно · событие · очередь",
+  "lgStep": "порядок шагов",
+  "lgInfo": "что делает",
+  "lgPills": "отметки",
+  "lgLegacy": "устаревшее · удалённое",
+  "explain": "Объяснить",
+  "diagram": "Схема потока данных",
+  "theme": "Тема",
+  "panelEmpty": "Нажмите i на любом блоке, чтобы прочитать, что он делает.",
+  "explainBeside": "Пояснение: рядом с блоком",
+  "explainPanel": "Пояснение: боковая панель",
+  "fit": "Вписать",
+  "expand": "Развернуть ⤢",
+  "collapse": "Закрыть ✕",
+  "zoomIn": "Увеличить",
+  "zoomOut": "Уменьшить",
+  "panHint": "Перетащите, чтобы сдвинуть · Ctrl + колесо — масштаб"
+ },
+ "types": {
+  "ui": {
+   "label": "UI · компонент, страница"
+  },
+  "api": {
+   "label": "API · контроллер, endpoint"
+  },
+  "cs": {
+   "label": "Код · класс, сервис, метод"
+  },
+  "db": {
+   "label": "Таблица · view"
+  },
+  "proc": {
+   "label": "Хранимая процедура · SQL"
+  },
+  "queue": {
+   "label": "Очередь · топик · событие"
+  },
+  "ext": {
+   "label": "Внешняя система"
+  },
+  "file": {
+   "label": "Файл · JSON, XML, CSV"
+  },
+  "config": {
+   "label": "Конфиг · пайплайн · задание"
+  },
+  "script": {
+   "label": "Скрипт · JS, Python, PS"
+  },
+  "other": {
+   "label": "Другое"
+  }
+ }
+};
+</script>
+<!-- /@@FLOW -->
+
 <script>
 (function () {
-  var W = 1430, H = 1140;
-  var LANES = {
-    src: { x: 20,   w: 240, color: 'var(--src)', name: 'Официальные источники' },
-    scr: { x: 330,  w: 200, color: 'var(--scr)', name: 'tools/ · скрипты сборки' },
-    out: { x: 610,  w: 200, color: 'var(--out)', name: 'web/public/data/' },
-    svc: { x: 920,  w: 215, color: 'var(--svc)', name: 'web/src/app/core/' },
-    ui:  { x: 1190, w: 220, color: 'var(--ui)',  name: 'web/src/app/features/' }
+  'use strict';
+  var F = FLOW;
+  var UI = Object.assign({
+    getsFrom: 'Gets from', feeds: 'Feeds', related: 'Lit together with',
+    close: 'Click the i again or press Esc to close.', openEditor: 'Open in VS Code',
+    walk: 'Walk the flow', step: 'Step', of: 'of', prev: '◀ Previous', next: 'Next ▶', reset: 'Reset', begin: 'Press Next to start at the entry point.',
+    start: 'start', end: 'end', new: 'new', changed: 'changed', removed: 'removed',
+    lgSync: 'call · data', lgAsync: 'async · event · queue', lgStep: 'step order', lgInfo: 'what it does',
+    lgPills: 'marks', lgLegacy: 'legacy · removed',
+    explain: 'Explain', diagram: 'Data flow diagram', theme: 'Theme',
+    panelEmpty: 'Click the i on any box to read what it does.',
+    explainBeside: 'Explain: beside box', explainPanel: 'Explain: side panel',
+    fit: 'Fit', expand: 'Expand ⤢', collapse: 'Close ✕', zoomIn: 'Zoom in', zoomOut: 'Zoom out', panHint: 'Drag to move · Ctrl + wheel to zoom'
+  }, F.ui || {});
+
+  // Node types: stripe colour + a short label inside the box. Set `type` on every node; guessType() is only a fallback.
+  var TYPES = {
+    ui:     { label: 'UI · component, page', chip: '.ts' },
+    api:    { label: 'API · controller, endpoint', chip: 'api' },
+    cs:     { label: 'Code · class, service, method', chip: '.cs' },
+    db:     { label: 'Table · view', chip: 'table' },
+    proc:   { label: 'Stored procedure · SQL', chip: 'sql' },
+    queue:  { label: 'Queue · topic · event', chip: 'queue' },
+    ext:    { label: 'External system', chip: 'external' },
+    file:   { label: 'File · JSON, XML, CSV', chip: 'file' },
+    config: { label: 'Config · pipeline · job', chip: 'config' },
+    script: { label: 'Script · JS, Python, PS', chip: 'script' },
+    other:  { label: 'Other', chip: '' }
   };
-  var BH = 48;
+  Object.keys(F.types || {}).forEach(function (k) { TYPES[k] = Object.assign({}, TYPES[k] || {}, F.types[k]); });
+  function guessType(n) {
+    var t = String(n.t || '').toLowerCase(), s = String(n.s || '').toLowerCase();
+    if (/^dbo\.|\btable\b|\bview\b/.test(t) || /\btable\b/.test(s)) return 'db';
+    if (/^(usp_|sp_)|\.sql$|\bproc\b/.test(t)) return 'proc';
+    if (/controller|^(get|post|put|patch|delete) \//.test(t)) return 'api';
+    if (/\.(ts|tsx|jsx|html|vue|scss|css)$|component/.test(t)) return 'ui';
+    if (/\.(ya?ml|bicep|config|jsonc|tf)$|appsettings|workflow|pipeline/.test(t)) return 'config';
+    if (/\.(json|xml|csv|txt|xlsx)$/.test(t)) return 'file';
+    if (/\.(mjs|cjs|js|py|ps1|sh)$/.test(t)) return 'script';
+    if (/queue|topic|\bbus\b|kafka|rabbit/.test(t + ' ' + s)) return 'queue';
+    if (/\.cs$|service|repository|handler|calculator|provider|client|helper|manager|validator|mapper|async$|\(\)$/.test(t)) return 'cs';
+    return 'other';
+  }
+  function chipOf(n) {
+    if (n.chip != null) return n.chip;
+    var m = String(n.t || '').toLowerCase().match(/\.(cs|ts|tsx|js|mjs|html|py|ps1|json|xml|csv|yml|yaml|sql|bicep)$/);
+    return m ? '.' + m[1] : TYPES[n.type].chip;
+  }
+  // @@LAYOUT: everything from here to /@@LAYOUT builds N, E, byId, laneById, svg, nodeEls, infoEls, W.
+  var LAY = F.layout || {};
+  var LANE_W = LAY.laneWidth || 232, GAP = LAY.gap || 76, PADX = 22, TOP = 70, ROW_H = LAY.rowHeight || 68, BH = 50;
+  var errors = [];
 
-  // Каждый узел: id, lane, y, t (файл), s (подпись), tip (html); по желанию full (путь в подсказке), k (заголовок подсказки), rel (подсвечиваются вместе, без стрелки).
-  var N = [
-    // ---- официальные источники
-    { id: 'folder', lane: 'src', y: 64, t: 'DA*.aspx folder pages', s: 'parlamento.pt/Cidadania/Paginas',
-      tip: '<p>У каждого набора открытых данных (<code>DAInformacaoBase</code>, <code>DAComposicaoOrgaos</code>, <code>DAIniciativas</code>, <code>DARegistoBiografico</code>, <code>DAAtividadeDeputado</code>, <code>DAPerguntasRequerimentos</code>) есть страница SharePoint с <b>одной папкой на каждую легислатуру</b> (созыв парламента).</p><p><code>arDataset()</code> скачивает эту страницу и берёт <b>первую</b> папку с заголовком «Pasta … Legislatura». Это самая новая, сейчас XVII. Затем открывает папку и находит подписанную ссылку на файл <code>*_json.txt</code>.</p><p>То есть легислатура определяется автоматически и нигде не прописана руками. Когда начнётся XVIII, следующий запуск подхватит её без изменений в коде. Пока на неё не перешли все страницы, <code>run.mjs</code> останавливается на смеси легислатур.</p>' },
-    { id: 'base', lane: 'src', y: 124, t: 'InformacaoBaseXVII_json.txt', s: 'Informação Base · 566 KB · ar-base',
-      tip: '<p>Файл «кто сейчас в парламенте». Его читают <code>parties.mjs</code> и <code>votes.mjs</code>.</p><ul><li><code>GruposParlamentares[]</code>: 10 фракций и их официальный порядок (PSD, CH, PS, IL, L, PCP, CDS-PP, BE, PAN, JPP). Этот порядок становится порядком колонок везде.</li><li><code>Deputados[]</code>: депутат занимает место, если его <code>DepSituacao</code>, действующий в день сборки (уже начался, и без даты окончания или она ещё не прошла), начинается с «Efetivo». В день смены побеждает запись, начавшаяся позже. Партия = последний <code>DepGP</code>, округ = <code>DepCPDes</code>.</li></ul><p>Подсчёт таких депутатов даёт число мест. Депутат без действующей в этот день ситуации не считается: его имя попадает в <code>noCurrentStatus</code> и показывается на главной, в списке депутатов и на странице его партии.</p>' },
-    { id: 'orgaos', lane: 'src', y: 184, t: 'OrgaoComposicaoXVII_json.txt', s: 'Composição de Órgãos · 4.9 MB · ar-orgaos',
-      tip: '<p>Читается для двух разных вещей:</p><ul><li><b>Лидеры</b> (<code>parties.mjs</code>): из <code>ConferenciaLideres.HistoricoComposicao[]</code> — член с действующей ситуацией «Ativo» и ролью «Líder de Grupo Parlamentar» без даты окончания.</li><li><b>Темы</b> (<code>votes.mjs</code>): <code>Comissoes[]</code> без комиссий, чьё название начинается с «Comissão Eventual» (временные) или «Comissão Parlamentar de Inquérito» (следственные), дают 15 постоянных комиссий. Они сортируются по <code>numeroOrgao</code> и сохраняют официальное название (<code>nomeSigla</code>) без сокращений.</li></ul>' },
-    { id: 'ini', lane: 'src', y: 244, t: 'IniciativasXVII_json.txt', s: 'Iniciativas · 96 MB · ar-iniciativas',
-      tip: '<p>Самый большой файл. Нужен <code>--max-old-space-size=4096</code>. Одна запись на каждую инициативу (законопроект и т. п.):</p><ul><li><code>IniDescTipo</code>, <code>IniNr</code>, <code>IniTitulo</code> (официальное название; дословно используется как вопрос в квизе)</li><li>авторы: <code>IniAutorGruposParlamentares</code> / <code>IniAutorOutros</code> (например, Governo — правительство) / <code>IniAutorDeputados</code></li><li><code>IniEventos[]</code>: все фазы, с датой и примечанием (<code>ObsFase</code>). В фазе могут быть <code>Comissao[]</code> (с <code>Competente: "S"</code> = тема), документы (Nota técnica — техническая записка) и <code>Votacao[]</code> с <code>resultado</code>, <code>unanime</code>, <code>descricao</code>, <code>tipoReuniao</code>, <code>ausencias</code> и <code>detalhe</code> — официальной строкой голосования.</li></ul><p><code>deputies-activity.mjs</code> не скачивает его повторно: строки голосований и «квитанцию» он берёт из <code>votes.json</code>.</p>' },
-    { id: 'bio', lane: 'src', y: 304, t: 'RegistoBiograficoXVII_json.txt', s: 'Registo Biográfico · 720 KB · ar-bio',
-      tip: '<p>Официальные биографии. Скачиваются в конце <code>parties.mjs</code> и передаются в <code>lib/deputies.mjs</code>.</p><p>Ключ связи: <code>CadId</code> (биография) = <code>DepCadId</code> (Informação Base). Этот же id — параметр <code>BID=</code> официальной страницы биографии, на которую ссылается каждая страница депутата.</p>' },
-    { id: 'ativ', lane: 'src', y: 364, t: 'AtividadeDeputadoXVII_json.txt', s: 'Atividade dos Deputados · 37 MB · ar-atividade',
-      tip: '<p>Одна запись на депутата (<code>Deputado.DepCadId</code>) со списком <code>AtividadeDeputadoList[]</code>:</p><ul><li><code>Ini</code>: инициативы, автором которых он был</li><li><code>Intev</code>: выступления на пленарных заседаниях, с публикацией в Diário (<code>PubLg, PubSl, PubNr, PubDtreu, PubDar</code>)</li><li><code>Req</code>: вопросы и запросы (<code>ReqId</code>, <code>ReqPerTp</code>)</li><li><code>Rel</code>: докладчик по инициативам, петициям, европейским инициативам</li><li><code>Audicoes</code> / <code>Audiencias</code> (слушания), <code>ActP</code> (votos и другая деятельность), <code>Deslocacoes</code> / <code>DlE</code> (поездки)</li></ul><p>В <code>Intev</code>, <code>Audicoes</code> и <code>Audiencias</code> в файле есть записи, где все поля пустые. Они пропускаются (<code>SKIP_EMPTY</code>), и тексты правил об этом говорят.</p>' },
-    { id: 'req', lane: 'src', y: 424, t: 'RequerimentosXVII_json.txt', s: 'Perguntas e Requerimentos · 7.8 MB',
-      tip: '<p>Id «квитанции» <code>ar-requerimentos</code>. Каждый вопрос и запрос: <code>Id, Tipo, Nr, Assunto, DataEnvio, DtEntrada</code>, <code>Destinatarios[]</code> с их <code>respostas[]</code> (ответами) и <code>Ficheiro</code> (официальный документ).</p><p>Связывается с Atividade по id (<code>ReqId</code> = <code>Id</code>). Дата = <code>DataEnvio</code>, а если её нет — <code>DtEntrada</code>. «Com resposta» (с ответом) = хотя бы у одного адресата записан ответ.</p><p>Два файла публикуются в разное время. Вопрос, которого здесь ещё нет, показывает тему и дату из Atividade, а вид — по <code>ReqPerTp</code> (PER = Pergunta, REQ = Requerimento; при каждом запуске сверяется с <code>Tipo</code>).</p>' },
-    { id: 'tc', lane: 'src', y: 494, t: 'tc/partidos.html', s: 'Tribunal Constitucional · 62 KB HTML',
-      tip: '<p>Юридический реестр партий: сейчас 24, включая партии без мест в парламенте. Это HTML, а не JSON, поэтому он парсится со страницы. Строки внутри HTML-комментариев (партии, которые суд убрал из списка) отбрасываются первыми.</p><p><code>readRegister()</code> читает каждую строку <code>&lt;tr&gt;</code> отдельно. Одно большое регулярное выражение молча пропускало строки, потому что строка IL закрывает <code>&lt;h5&gt;</code> тегом <code>&lt;/td&gt;</code>. Из каждой строки: название из <code>&lt;h5&gt;</code>, аббревиатура и дата из <code>td.h7b</code>, примечание после даты (например, «[ex-MEP-PV]») из всей оставшейся ячейки даты и логотип из <code>&lt;img src="…partidos/…"&gt;</code>.</p><p>Проверка: каждая строка с названием должна прочитаться целиком, иначе скрипт останавливается.</p><p>Один запуск делает 25 запросов к этому сайту, не чаще раза в секунду: сама страница плюс 24 логотипа.</p>' },
-    { id: 'glos', lane: 'src', y: 554, t: 'Glossario.aspx', s: 'официальный глоссарий AR · 428 KB HTML',
-      tip: '<p>Собственный глоссарий Ассамблеи. Тоже парсится из HTML. Его определения дословно показываются во всплывающих подсказках у слов с пунктирным подчёркиванием. Сайт никогда не пишет собственное объяснение парламентского термина.</p><p>Страница при каждом запросе меняет id, защитный токен и метку времени, поэтому её байты никогда не повторяются. <code>run.mjs</code> оставляет прежнюю копию, пока определения те же, и примечание в «квитанции» это объясняет.</p>' },
-
-    // ---- скрипты
-    { id: 'parties', lane: 'scr', y: 140, t: 'parties.mjs', s: '→ parties.json, logos/, deputies.json',
-      tip: '<p>Запуск: <code>node tools/parties.mjs</code>.</p><ul><li><code>readRegister()</code> читает HTML Конституционного суда. <code>readParliament()</code> читает Base и Órgãos.</li><li><b>Связь без ручной таблицы</b>: <code>norm()</code> переводит в верхний регистр, убирает точки и пробелы и делит по «/». Тогда «PSD» из AR совпадает с «PPD/PSD» из реестра, а «BE» — с «B.E.».</li><li>Партии в парламенте получают название, официальное название, дату регистрации, примечание из реестра, логотип, места, лидера и депутатов, отсортированных по округам. Строки реестра без фракции становятся «зарегистрирована, без мест».</li><li>Сортировка: по местам, затем по дате регистрации.</li><li>До того как что-то записать, сравнивает с опубликованным <code>parties.json</code> (та же легислатура): резкое изменение мест, реестра или лидеров публикуется с флагом (<code>seats-total</code>, <code>party-seats</code>, <code>register</code>, <code>leaders</code>; биографии: <code>bios</code>).</li></ul><p>Потом скачивает Registo Biográfico и вызывает <code>buildDeputies()</code>.</p>' },
-    { id: 'deplib', lane: 'scr', y: 205, t: 'lib/deputies.mjs', s: 'buildDeputies()',
-      tip: '<p>Получает <b>тех же депутатов с местами</b>, которых уже выбрал <code>parties.mjs</code>. Поэтому страница партии и страницы депутатов никогда не покажут разных людей.</p><p>Только копирует. Полное имя, дата рождения, пол, профессия, текст об образовании (<code>HabDes</code>), текущие и прошлые должности (по <code>FunAntiga</code> N/S), звания, награды, публикации, комиссии этой легислатуры, прошлые легислатуры.</p><p>Кодированные поля без расшифровки в файле (<code>HabTipoId</code>, <code>HabEstado</code> и коды ролей в комиссиях <code>CGP</code> / <code>Vice-CGP</code>) пропускаются, а не угадываются. Ошибка, если больше 2% без биографии.</p>' },
-    { id: 'votes', lane: 'scr', y: 270, t: 'votes.mjs', s: '→ votes.json (+ activity)',
-      tip: '<p>Запуск: <code>node --max-old-space-size=4096 tools/votes.mjs</code>.</p><ul><li>Виды: Projeto/Proposta de Lei = <code>lei</code> (закон), Projeto de Resolução = <code>recomendacao</code> (рекомендация). Всё остальное пропускается.</li><li>Для каждого события, фаза которого начинается с «Votação na generalidade» (голосование в первом чтении), — одна строка на каждый <code>Votacao</code>, без дублей по id голосования. Каждое должно быть пленарным заседанием (<code>tipoReuniao</code> «RP»).</li><li>Строка: официальное название, собственное описание голосования и примечание фазы дословно, тип + номер, авторы, тема, даты, результат, итоговый результат, последняя фаза, <code>unanime</code> как в файле, <code>parseLine(detalhe)</code>, ссылки.</li><li>Тема = комиссия, отмеченная <code>Competente "S"</code> последней до даты голосования. Комиссия вне списка постоянных сохраняет название из файла Iniciativas.</li><li>Итоговый результат: голосование фазы «Votação final global». Если их несколько (по одному на текст) — только то, у которого тот же <code>descricao</code>; иначе никакого.</li><li>Последняя фаза = фаза с самой поздней датой (при одинаковой дате — та, что позже в файле).</li><li>Сначала самые новые. В закоммиченных данных 1 171 строка.</li></ul><p>Опубликованное голосование, которое пропало из файла или у которого изменились результат или строка, публикуется с флагом (<code>vote-gone</code>, <code>vote-changed</code>); так же и инициатива, итоговые голосования которой расходятся (<code>final-results-differ</code>). Голосование инициативы, исключённой как нечитаемая, не считается ещё и пропавшим. См. «Как читается одна официальная строка голосования» под схемой.</p><p><b>Сначала <code>unreadableReason()</code></b> один раз проверяет каждую инициативу: ещё нет фаз, нет даты «Entrada», автор не фракция этой легислатуры, автора нет вообще, профильная комиссия без названия, результат голосования не Aprovado / Rejeitado, голосование в первом чтении вне пленарного заседания или незнакомый токен в строке голосования. Такая инициатива исключается и из <code>votes.json</code>, и из <code>activity.json</code> с флагом <code>unreadable</code>. Больше 1% файла (минимум 10) останавливает запуск: значит, изменился формат.</p>' },
-    { id: 'actlib', lane: 'scr', y: 335, t: 'lib/activity.mjs', s: 'buildActivity()',
-      tip: '<p>Использует ту же загрузку и те же строки, что и <code>votes.json</code>, поэтому страница партии и список голосований описывают один и тот же файл.</p><ul><li><b>Предложения</b> каждой фракции по типам. Совместная инициатива считается каждому автору. Инициативы только депутатов не считаются ни одной фракции.</li><li><b>Законы</b>: результат в первом чтении и в итоговом голосовании (последнее голосование в каждой фазе), принят / отклонён, а также законы, опубликованные без итогового голосования в файле. Итоговые голосования, которые расходятся: результата нет, в эти подсчёты не входит, ставится флаг.</li><li><b>Каждая инициатива</b> файла, любого автора, для /iniciativas и /iniciativa/:id: тип, номер, название, авторы так, как их пишет файл, дата поступления, последняя фаза, результат первого чтения, принятие в итоговом голосовании (<code>finalApproved</code>), тема (<code>themeId</code>).</li><li><b>Подписавшие</b>: каждый депутат из <code>IniAutorDeputados</code> (по <code>idCadastro</code>), включая инициативы фракций, плюс одна карта <code>deputyNames</code> (id → имя так, как его пишет файл). Это фильтр «Deputado» на /iniciativas и /votacoes.</li><li><b>Профиль и союзники</b>: по неединогласным голосованиям в первом чтении, каждое совместное один раз (1 121 в закоммиченных данных), — % голосований, где две фракции заняли одну позицию. Голосование считается, только если у обеих одна позиция F/C/A. Отдельно: предложения правительства (62) и остальные.</li></ul><p>Получает только те инициативы, которые смог прочитать <code>votes.mjs</code>, поэтому оба файла исключают одни и те же; его собственные остановки (нет автора, нет «Entrada», странный результат) теперь лишь страховка. Каждое правило — это предложение в <code>RULES</code>, и оно публикуется в «квитанциях».</p>' },
-    { id: 'summary', lane: 'scr', y: 400, t: 'summary.mjs', s: '→ summary.json · без скачивания',
-      tip: '<p>Запускается после <code>votes.mjs</code>. Читает <code>votes.json</code>, <code>parties.json</code> и <code>activity.json</code> того же запуска и ссылается на их «квитанции»: числа главной страницы, 5 последних голосований в первом чтении, 5 законов, недавно принятых в итоговом голосовании, и голосования по темам.</p><p>Те же определения, что на /votacoes и на страницах партий: инициатива, итоговые голосования которой расходятся, не считается «недавно принятой», как и на /iniciativas. Останавливается, если число расходится с файлом, который оно повторяет. Главная загружает около 50 KB вместо 4 MB <code>votes.json</code>.</p>' },
-    { id: 'depact', lane: 'scr', y: 465, t: 'deputies-activity.mjs', s: '→ deputados/<id>.json, shared, counts',
-      tip: '<p>Запуск: <code>node --max-old-space-size=4096 tools/deputies-activity.mjs</code>, после <code>parties.mjs</code> и <code>votes.mjs</code>: он читает их <code>deputies.json</code> (у кого будет страница) и <code>votes.json</code> (поимённо названные в строках голосования депутаты и «квитанция» Iniciativas) из того же запуска.</p><ul><li>По каждому депутату: инициативы, выступления на пленарных заседаниях (со ссылкой на Diário, собранной из полей публикации), вопросы с ответами, роли докладчика, слушания, votos, поездки (с их видом), сессии Parlamento dos Jovens, группы дружбы и постоянные делегации.</li><li>Голосования, где имя депутата есть в официальной строке; сопоставление по имени + фракции. Имя, подходящее к нескольким депутатам или ни к одному, не приписывается.</li><li>Значения копируются. Даты только переписываются как ГГГГ-ММ-ДД. У <code>ReqTipo</code> нет расшифровки в файле, поэтому он не публикуется.</li><li><b><code>counts.json</code></b> — для рейтинга на /deputados и графика на странице каждого депутата: число записей каждого депутата в каждом списке, самая свежая дата в каждом списке (<code>last</code>), 3 самые частые темы его инициатив и пять вычисляемых значений со своим правилом (<code>extra</code>: инициативы, принятые в итоговом голосовании, дни с выступлением, медиана дней до ответа, дни в поездках, сессии Parlamento dos Jovens). Для принятий, дат поступления и тем читает <code>activity.json</code>.</li></ul><p>Дата в неизвестном формате публикуется без даты, а вопрос, вид которого в двух файлах не совпадает, исключается — каждый с флагом <code>unreadable</code>; больше 20 таких останавливает запуск.</p><p>Депутат с 20 и более записями в списке, где их стало меньше половины, или со списком, где теперь 20 и более и больше чем вдвое: публикуется как в файле, с флагом на странице депутата (<code>deputy</code>). Сравнение только с предыдущей версией. Повторный запуск на тех же официальных файлах сохраняет прежние флаги, а число, вернувшееся к значению до помеченного изменения, повторно не помечается.</p><p>Всё собирается в памяти и записывается только после того, как прошли все проверки. Сначала очищает <code>deputados/</code>, чтобы файлы бывших депутатов не оставались.</p>' },
-    { id: 'glosmjs', lane: 'scr', y: 554, t: 'glossary.mjs', s: '→ glossary.json',
-      tip: '<ul><li>Вырезает область форматированного текста страницы (от <code>ms-rtestate-field</code> до <code>ConteudoTexto</code>). Удаляет таблицы-алфавитный указатель и ссылки «Ir para o topo» (наверх).</li><li>Проходит по каждому <code>&lt;p&gt;</code> / <code>&lt;div&gt;</code>. Если весь блок жирный — начинается новый термин. «V. …» — перекрёстная ссылка. Всё остальное — ещё один абзац текущего определения.</li></ul><p>В текущей копии 129 терминов.</p>' },
-
-    // ---- ячейки official.mjs
-    { id: 'c-ards', lane: 'cell', col: 0, row: 0, t: 'arDataset()', rel: ['folder', 'parties', 'votes', 'deplib', 'depact'],
-      tip: '<p>Страница папок → первая папка легислатуры → подписанная ссылка на <code>*_json.txt</code>. Возвращает <code>{ legislature, url, fileName, page }</code>.</p><p><code>fetchArDataset()</code> склеивает цепочку: <code>arDataset → download → keepRaw → parseJson</code> (последний убирает BOM). Так приходят все шесть наборов данных AR.</p>' },
-    { id: 'c-dl', lane: 'cell', col: 1, row: 0, t: 'download()', rel: ['parties', 'votes', 'glosmjs', 'depact'],
-      tip: '<p><code>fetch()</code> с user agent как у браузера, потому что некоторые страницы parlamento.pt без него отдают меньше. Любой ответ не 200 — ошибка.</p><ul><li>Тайм-аут 5 минут: зависшее соединение падает, а не вешает запуск.</li><li>Не меньше 1 с между двумя запросами к одному сайту (Конституционный суд отвечает 429 на серию запросов).</li><li>Три попытки: через 2 с, затем через 4 с. После 429 (лимит запросов) — через 60 с.</li><li>В пределах одного запуска <code>run.mjs</code> каждый URL скачивается один раз, и все скрипты читают одни и те же байты.</li><li>Сохраняет тип содержимого из ответа сервера — для проверки логотипов.</li></ul>' },
-    { id: 'c-raw', lane: 'cell', col: 2, row: 0, t: 'keepRaw()', rel: ['parties', 'votes', 'glosmjs', 'depact'],
-      tip: '<p>SHA-256 от байтов. Записывает их <b>без изменений</b> в <code>raw/&lt;первые 12 hex&gt;-&lt;fileName&gt;</code>. Возвращает «квитанцию»: <code>id, name, page, url, legislature, licence, fileName, copy, bytes, sha256, fetchedAt</code>.</p><p>Имя начинается с хеша, поэтому новая копия никогда не заменит используемую. В пределах одного запуска одинаковые байты получают одинаковый <code>fetchedAt</code> во всех файлах.</p>' },
-    { id: 'c-dec', lane: 'cell', col: 0, row: 1, t: 'decode()', rel: ['parties', 'glosmjs'],
-      tip: '<p>Превращает HTML-сущности в текст: сначала числовые, потом именованные, потом ударения (<code>&amp;eacute;</code> → e + комбинируемый знак, затем NFC). <code>&amp;amp;</code> — последним. <code>assertDecoded()</code> выдаёт ошибку на любую оставшуюся сущность, чтобы «&amp;xyz;» никогда не попал на сайт как текст.</p>' },
-    { id: 'c-fact', lane: 'cell', col: 1, row: 1, t: 'fact()', rel: ['parties', 'votes', 'deplib'],
-      tip: '<p><code>fact(value, source, field, rule)</code> → <code>{ value, src: { source, field, rule? } }</code>.</p><p>Это «атом» всего проекта. Каждое имя, число и дата на сайте — такой объект или значение со своим <code>src</code>, и именно это открывает кнопка «fonte».</p>' },
-    { id: 'c-out', lane: 'cell', col: 2, row: 1, t: 'writeOut()', rel: ['parties', 'votes', 'summary', 'glosmjs', 'depact', 'sumjson', 'pjson', 'djson', 'vjson', 'ajson', 'gjson', 'dajson', 'shjson', 'cntjson'],
-      tip: '<p>Сначала <code>keyReceipts()</code>: каждое <code>source: "ar-base"</code> в любом месте объекта становится <code>"ar-base:0b6a5b770f37"</code> (id + первые 12 hex хеша), и id в <code>sources[]</code> переименовываются так же. Затем <code>assertReceipts()</code>: каждый упомянутый ключ должен быть «квитанцией» этого файла, и все — из одной легислатуры.</p><p>Затем пишет в <code>OUT_DIR</code> (во время <code>run.mjs</code> это промежуточная папка), большие файлы — без отступов.</p>' },
-
-    // ---- результаты
-    { id: 'pjson', lane: 'out', y: 70, t: 'parties.json', s: '103 KB · 24 партии',
-      tip: '<p><code>{ generatedAt, legislature: "XVII", totalSeats, noCurrentStatus, sources[3], parties[24] }</code>.</p><p>У каждой партии: <code>code, slug, inParliament</code>, поля <code>name / officialName / registerCode / registeredOn / registerNote / seats / leader</code> как Fact, а также <code>logo</code>, <code>deputies[]</code> и <code>deputiesSrc</code>.</p>' },
-    { id: 'logos', lane: 'out', y: 130, t: 'logos/', s: 'скопированы из реестра TC',
-      tip: '<p>Символ каждой партии, скачанный из реестра функцией <code>keepLogo()</code> и названный по slug (<code>ps.gif</code>, <code>cds-pp.jpg</code>…). Сохраняется, только если это действительно изображение: PNG, GIF или JPEG по первым байтам и тип содержимого изображения.</p><p>Его собственный SHA-256 и исходный URL хранятся в <code>parties.json → logo</code>. Логотипы <code>archive.mjs</code> тоже архивирует.</p>' },
-    { id: 'djson', lane: 'out', y: 195, t: 'deputies.json', s: '0.8 MB · запись на каждого с местом',
-      tip: '<p>У каждого депутата: <code>id</code>, поля <code>name, party, district, status</code> как Fact из ar-base, и <code>bio</code> (каждое поле — Fact из ar-bio) или <code>null</code>.</p><p>Это же список тех, кто получает <code>deputados/&lt;id&gt;.json</code>.</p>' },
-    { id: 'vjson', lane: 'out', y: 260, t: 'votes.json', s: '4.2 MB · 1 171 голосование',
-      tip: '<p><code>{ legislature, parties[10], themes[15], sources[3], votes[] }</code>.</p><p>Голосование: <code>id, iniId, kind, type, number, title, description, phaseNote, authors, theme, dates, result, finalResult, status, unanimous, unanime, conflict, absences, alsoRecordedAs, duplicateOf, links</code> и <code>vote: { line, positions: { PSD: "C", … }, counts, dissent[] }</code>.</p><p>Коды позиций: F за · C против · A воздержался · X отсутствовал · M больше чем в одной колонке · null нет в строке.</p>' },
-    { id: 'ajson', lane: 'out', y: 325, t: 'activity.json', s: '0.96 MB · статистика фракций',
-      tip: '<p><code>byParty.PSD = { proposals, laws, themes, initiatives[ids], approved[ids], publishedNoFinal[ids], profile, allies[] }</code>, плюс общий словарь <code>initiatives</code>, <code>contested</code>, <code>governmentVotes</code> и <code>src</code> с текстом правила для каждого блока.</p>' },
-    { id: 'sumjson', lane: 'out', y: 390, t: 'summary.json', s: '~50 KB · главная страница',
-      tip: '<p><code>{ numbers, latestVotes, recentlyApproved, themes, sources }</code>. У каждого значения есть правило и «квитанция», как в файлах, которые оно повторяет.</p>' },
-    { id: 'dajson', lane: 'out', y: 455, t: 'deputados/<id>.json', s: '~70 KB · по одному на депутата',
-      tip: '<p>Небольшой файл на каждого текущего депутата: <code>{ id, name, legislature, src, sources[3], initiatives[ids], speeches, questions[ids], rapporteur, hearings, votos, trips, dissent }</code>.</p><p>В <code>src</code> — текст правила для каждого списка. Инициативы и вопросы — это id в <code>shared.json</code>.</p>' },
-    { id: 'shjson', lane: 'out', y: 510, t: 'deputados/shared.json', s: '3.1 MB · инициативы + вопросы',
-      tip: '<p>Каждая инициатива и каждый вопрос один раз, потому что депутаты одной фракции подписывают одни и те же: <code>initiatives { iniId → type, number, title, url }</code> и <code>questions { id → kind, number, subject, date, file, recipients[], answered }</code>.</p><p>Копии в каждом файле депутата повторили бы их сотни раз. Здесь же флаги <code>unreadable</code> этого скрипта.</p>' },
-    { id: 'cntjson', lane: 'out', y: 565, t: 'deputados/counts.json', s: '~125 KB · числа всех депутатов',
-      tip: '<p><code>{ counts { id → speeches, questions, initiatives, rapporteur, dissent, hearings, trips, votos }, last, themes, extra, src, extraSrc, lastSrc, themesRule, sources }</code>.</p><p>Только числа, чтобы /deputados мог упорядочить всех 230 депутатов, не загружая 230 файлов. Каждое число = количество строк этого списка на странице депутата: то же правило, что у списка, плюс эта фраза.</p>' },
-    { id: 'gjson', lane: 'out', y: 620, t: 'glossary.json', s: '60 KB · 129 терминов',
-      tip: '<p><code>terms[{ term, definition?, seeAlso? }]</code>, одна «квитанция» и одно правило <code>src</code>, где сказано, что текст скопирован дословно.</p>' },
-    { id: 'fjson', lane: 'out', y: 680, t: 'flags.json', s: 'только пока есть флаги',
-      tip: '<p>Пишется <code>run.mjs</code>: все флаги запуска, собранные из <code>parties.json</code>, <code>votes.json</code>, <code>deputies.json</code>, <code>glossary.json</code>, <code>deputados/shared.json</code> и каждого <code>deputados/&lt;id&gt;.json</code>. Каждый скрипт хранит флаги и в своём файле, поэтому страницы голосования и депутата показывают свои пометки без этого файла.</p><p>Нет флагов — нет файла: сайт получает 404 и ничего не показывает. Тот же список идёт в <code>.data-flags.md</code>, из которого задача PROD делает один issue на GitHub.</p>' },
-    { id: 'raw', lane: 'out', y: 740, t: 'raw/', s: 'локальные копии, имя = хеш', rel: ['folder', 'base', 'orgaos', 'ini', 'bio', 'ativ', 'req', 'tc', 'glos'],
-      tip: '<p>Точная побайтовая копия каждого использованного официального файла, например <code>4f1b38754948-IniciativasXVII_json.txt</code>.</p><p>Только локальная рабочая копия: не коммитится (<code>.gitignore</code>) и не входит в продакшен-сборку (<code>angular.json</code> игнорирует <code>data/raw/**</code>). <code>keepRaw()</code> пишет сюда напрямую, <code>run.mjs</code> удаляет копии, на которые не указывает ни одна «квитанция», а <code>archive.mjs</code> загружает новые. Читатели получают копию с <code>arquivo.relator.pt</code>.</p>' },
-    { id: 'archjson', lane: 'out', y: 800, t: 'archive.json', s: 'SHA-256 → постоянная копия',
-      tip: '<p><code>{ generatedAt, publicUrl, rule, files: { sha256 → URL } }</code>. Пишется <code>archive.mjs</code> только когда каждый файл подтверждён в архиве, поэтому сайт никогда не ссылается на отсутствующую копию.</p><p>Ещё <code>all</code>: все файлы архива, прочитанные из бакета, — список в Sobre → Histórico. Без этого файла сайт вообще не показывает ссылку «A nossa cópia».</p>' },
-
-    // ---- то, что вокруг скриптов: workflow, замена «всё или ничего», архив, история
-    { id: 'job', lane: 'src', y: 890, t: 'deploy-prod.yml', s: 'PROD · ежедневно 05:00 UTC + release', color: 'var(--muted)', k: 'Ежедневная задача · .github/workflows/',
-      tip: '<p>Запускается каждый день в 05:00 UTC, при каждом push в <code>release</code> (боевая ветка) и вручную. Всегда берёт <code>release</code> и не оставляет токен в <code>.git/config</code>. Каждый шаг выполняется, только если прошёл предыдущий:</p><ol><li><code>npm run data</code>: run.mjs, затем archive.mjs</li><li><code>npm run history</code>, с <code>VP_DATA_CHANGED</code></li><li>коммит данных и push в <code>release</code>, только если они изменились</li><li>сборка (<code>ng build</code>, затем <code>sitemap.mjs</code>), затем <code>wrangler deploy</code></li><li>отчёт о флагах: один issue на GitHub — открыть, обновить или закрыть</li><li>пинг Healthchecks.io</li></ol><p>Параметры: <code>accept_data_drop</code> (ставит <code>VP_ACCEPT_DATA_DROP=1</code>) и <code>skip_data</code> (пропускает шаги 1–3).</p><p>Любая ошибка проваливает задачу: GitHub присылает письмо, а сайт остаётся с прежними данными. Если пинг не пришёл, Healthchecks шлёт тревогу — в том числе когда задача вообще не запустилась.</p>' },
-    { id: 'jobtest', lane: 'src', y: 950, t: 'deploy-master.yml', s: 'TEST · каждый push в master', color: 'var(--muted)', k: 'Тестовый сайт · .github/workflows/',
-      tip: '<p>Запускает <code>tools/check-flags.mjs</code> (все фразы флагов полные), собирает сайт из <code>master</code> (вместе с sitemap), добавляет файл <code>_headers</code> с <code>X-Robots-Tag: noindex</code> и запускает <code>wrangler versions upload --preview-alias master</code>: preview-версия по постоянному адресу <code>master-relator.….workers.dev</code>.</p><p>Без обновления данных и без R2: показываются данные, закоммиченные в master. Боевой сайт не затрагивается.</p>' },
-    { id: 'wrangler', lane: 'src', y: 1010, t: 'wrangler.jsonc', s: 'Worker «relator» · статические файлы', color: 'var(--muted)', k: 'Cloudflare Workers · корень репозитория',
-      tip: '<p>Worker отдаёт <code>web/dist/relator-web/browser</code> и ничего больше: серверного кода нет.</p><p><code>not_found_handling: "single-page-application"</code>: на адрес без файла приходит <code>index.html</code>, и решает роутер Angular (маршрут или «Página não encontrada»).</p><p>PROD выполняет <code>wrangler deploy</code>; TEST загружает preview-версию (<code>preview_urls: true</code>). Домены <code>relator.pt</code> и <code>arquivo.relator.pt</code> настроены в Cloudflare, а не в этом файле.</p>' },
-    { id: 'run', lane: 'scr', y: 890, t: 'run.mjs', s: 'все скрипты, всё или ничего', rel: ['parties', 'votes', 'summary', 'glosmjs', 'depact'],
-      tip: '<p>Запускает parties, votes, summary, glossary и deputies-activity, именно в этом порядке, в <code>.data-next/</code>. Порядок важен: следующий скрипт читает результат предыдущих в том же запуске (deputies-activity читает <code>deputies.json</code>, <code>votes.json</code> и <code>activity.json</code>). URL, нужный двум скриптам, скачивается один раз (<code>.data-cache/</code>).</p><p>Заменяет <code>web/public/data</code>, только если все скрипты прошли, все файлы из одной легислатуры и у каждого значения есть «квитанция». Иначе сайт остаётся с прежними данными, а <code>.data-next/</code> остаётся для разбора.</p><p>Если опубликованные данные файла не изменились, его «квитанция» сохраняет уже имеющуюся копию. После замены удаляются копии в raw/, на которые не указывает ни одна «квитанция».</p><p>Собирает все флаги в <code>flags.json</code> и <code>.data-flags.md</code> (строки из каталога флагов).</p><p>Затем сообщает, изменились ли данные (сдвинулось только время проверки = нет). Только тогда задача делает коммит, а history.mjs сохраняет день.</p>' },
-    { id: 'archive', lane: 'scr', y: 950, t: 'archive.mjs', s: 'официальные файлы → R2 original/',
-      tip: '<p>Каждый официальный файл и логотип, на который указывает «квитанция», уходит в R2 как <code>original/&lt;ГГГГ-ММ-ДД&gt;/&lt;источник&gt;/&lt;sha12&gt;-&lt;файл&gt;</code>. Дата — день, когда файл попал в архив (UTC).</p><ul><li>Получает список <code>original/</code> и ищет файл по имени: уже заархивированный в любой прошлый день пропускается, и локальная копия ему не нужна. В большинстве запусков ничего не загружается.</li><li>Сначала проверяет, что <code>https://arquivo.relator.pt</code> отдаёт бакет.</li><li>Новый файл: локальная копия сверяется с «квитанцией», затем PUT только на создание (<code>If-None-Match: *</code>), подписанный по SHA-256 через <code>lib/s3.mjs</code>. HTML-страницы хранятся как <code>text/plain</code>, чтобы скрипты источника никогда не выполнялись на нашем домене.</li><li>Читается обратно с публичного адреса, и SHA-256 сверяется ещё раз.</li></ul><p>Затем пишет <code>archive.json</code>.</p>' },
-    { id: 'history', lane: 'scr', y: 1010, t: 'history.mjs', s: 'готовые JSON → R2 history/<дата>/',
-      tip: '<p>В день, когда данные изменились, копирует все готовые JSON (без <code>raw/</code>, <code>logos/</code> и <code>history.json</code>) в <code>history/&lt;дата&gt;/</code> — только создание, с чтением обратно. Манифест <code>history/&lt;дата&gt;.json</code> (каждый файл и его SHA-256) пишется последним: дата с манифестом — полная.</p><p>Побеждает первый полный запуск дня. День, оставшийся записанным наполовину, пропускается с предупреждением. При каждом запуске список полных дней берётся из бакета и пишется в <code>history.json</code>.</p><p>См. «Сохраняем каждый день, когда менялись данные» ниже.</p>' },
-    { id: 'sitemap', lane: 'scr', y: 1070, t: 'sitemap.mjs', s: 'после ng build · без скачивания', k: 'Скрипт сборки · tools/ (SEO)',
-      tip: '<p>Вторая половина <code>npm --prefix web run build</code> (<code>ng build &amp;&amp; node ../tools/sitemap.mjs</code>), в обоих workflow.</p><p>Читает данные, которые несёт сборка (<code>dist/…/data/</code>), и пишет по адресу на каждую страницу: основные страницы, затем <code>/partido/:slug</code>, <code>/deputado/:id</code>, <code>/votacao/:id</code> и <code>/iniciativa/:id</code> для каждой партии, депутата, голосования и инициативы. Останавливается, если файла нет или изменилась его структура.</p><p>Серверного рендеринга нет, поэтому Google нужен этот список, чтобы найти каждую страницу; страницы должны работать для краулера, который выполняет JavaScript.</p>' },
-    { id: 'smxml', lane: 'out', y: 1070, t: 'sitemap.xml + robots.txt', s: 'только в сборке, не в git', color: 'var(--muted)', k: 'Собранный сайт · web/dist/relator-web/browser',
-      tip: '<p><code>sitemap.xml</code> есть только в собранном сайте. <code>robots.txt</code> (в <code>web/public/</code>) разрешает всё и указывает на него.</p><p>Тестовый сайт вместо этого получает файл <code>_headers</code> с <code>X-Robots-Tag: noindex</code>, чтобы не попасть в поисковики.</p>' },
-    { id: 'r2', lane: 'out', y: 920, t: 'R2 · relator-arquivo', s: 'бакет, без перезаписи и удаления', color: 'var(--muted)', k: 'Cloudflare R2 · вне репозитория',
-      tip: '<p>Указан в <code>tools/archive.config.json</code>, публичный адрес <code>https://arquivo.relator.pt</code>. Правило блокировки: ничего нельзя заменить или удалить.</p><ul><li><code>original/&lt;дата&gt;/&lt;источник&gt;/&lt;sha12&gt;-&lt;файл&gt;</code>: каждый официальный файл и логотип, которые использовали данные</li><li><code>history/&lt;дата&gt;/…</code>: готовые данные каждого дня, когда они менялись</li></ul><p>Ключи есть только в секретах GitHub <code>VP_R2_ACCESS_KEY_ID</code> / <code>VP_R2_SECRET_ACCESS_KEY</code>. Около $0.015 за ГБ в месяц; скачивание бесплатно.</p>' },
-    { id: 'hjson', lane: 'out', y: 1010, t: 'history.json', s: 'сохранённые дни',
-      tip: '<p><code>{ generatedAt, publicUrl, rule, dates[] }</code> — берётся из бакета при каждом запуске, поэтому никогда не перечисляет день, которого там нет. Файл дня: <code>&lt;publicUrl&gt;/history/&lt;дата&gt;/parties.json</code>.</p><p>Ни один экран его пока не читает: он для функции статистики.</p>' },
-
-    // ---- сервисы
-    { id: 'spar', lane: 'svc', y: 70, t: 'parties.service.ts', s: 'file$ · getParty(slug)',
-      tip: '<p><code>http.get(\'data/parties.json\')</code> → <code>tap(provenance.register(sources))</code> → <code>loadError.catch()</code> → <code>shareReplay(1)</code>.</p><p>Один HTTP-запрос на весь визит. Все экраны, которые его внедряют, используют один и тот же закешированный файл. Остальные сервисы данных устроены по тому же шаблону.</p>' },
-    { id: 'sdep', lane: 'svc', y: 195, t: 'deputies.service.ts', s: 'file$',
-      tip: '<p>Тот же шаблон, что у <code>parties.service</code>, для <code>data/deputies.json</code>.</p>' },
-    { id: 'svot', lane: 'svc', y: 260, t: 'votes.service.ts', s: 'file$',
-      tip: '<p>Тот же шаблон, для <code>data/votes.json</code> (4 MB). Загружается в /partidos, Vota tu, Votações, /votacao, /iniciativas, /iniciativa/:id, /procurar, на страницах партий и депутата и в Sobre.</p>' },
-    { id: 'sact', lane: 'svc', y: 325, t: 'activity.service.ts', s: 'file$',
-      tip: '<p>Тот же шаблон, для <code>data/activity.json</code>. Читают /partidos, страницы партий, /iniciativas, /iniciativa/:id и /votacoes (подписавшие, для фильтра «Deputado»); Sobre загружает его ради «квитанций».</p>' },
-    { id: 'ssum', lane: 'svc', y: 390, t: 'summary.service.ts', s: 'file$',
-      tip: '<p>Тот же шаблон, для <code>data/summary.json</code>. Читает только главная страница.</p>' },
-    { id: 'sdact', lane: 'svc', y: 455, t: 'deputy-activity.service.ts', s: 'shared$ · counts$ · get(id)',
-      tip: '<ul><li><code>shared$</code>: <code>data/deputados/shared.json</code>, один раз за визит, тот же шаблон, что у остальных.</li><li><code>counts$</code>: <code>data/deputados/counts.json</code>, один раз за визит: рейтинг на /deputados и график на странице каждого депутата.</li><li><code>get(id)</code>: <code>data/deputados/&lt;id&gt;.json</code>, один запрос на страницу депутата. Тоже регистрирует свои «квитанции».</li></ul><p>Скрывает записи, где все поля пустые, чтобы данные, собранные до правила в конвейере, никогда не показывали их как активность.</p><p>Нет файла для депутата (404 или хостинг отвечает <code>index.html</code>) — значит «нет файла активности», а не ошибка. Другие сбои включают баннер ошибки загрузки.</p>' },
-    { id: 'sglo', lane: 'svc', y: 545, t: 'glossary.service.ts', s: 'lookup(term)', full: 'core/glossary/glossary.service.ts',
-      tip: '<p>Загружает <code>glossary.json</code> один раз, в конструкторе, в <code>Map</code> с ключами в нижнем регистре.</p><p><code>lookup()</code> требует точный официальный термин. Если запись — только перекрёстная ссылка «V.», переходит по ней один раз. Неизвестный термин возвращает <code>undefined</code>, и слово показывается обычным текстом. Если файл не загрузился, все термины тоже обычный текст.</p>' },
-    { id: 'score', lane: 'svc', y: 605, t: 'scoring.ts', s: 'score(parties, played)',
-      tip: '<p>Чистая функция, без Angular. Зависит только от записанных голосований. Ответ → F / A / C. Та же позиция = 2, воздержание с одной из сторон = 1, противоположная = 0. Пропуск, или у фракции X / M / null — не считается.</p><p><code>SCORE_RULE</code> — то же правило одним предложением; оно показывается в каждой «квитанции» результата вместе с расчётом (например, <code>2 × 6 + 1 × 2 + 0 × 2 = 14 de 20 = 70%</code>).</p>' },
-    { id: 'prov', lane: 'svc', y: 665, t: 'provenance.service.ts', s: 'хранилище «квитанций» (signals)', full: 'core/provenance/provenance.service.ts',
-      tip: '<p>Два signal: <code>Map&lt;key, Source&gt;</code>, который наполняет <code>register()</code> каждого сервиса, и открытая сейчас «квитанция». Тот же ключ = те же байты: хранится самый ранний <code>fetchedAt</code>, поэтому показанное время не зависит от порядка загрузки.</p><ul><li><code>open(receipt)</code> / <code>close()</code></li><li><code>receiptSources</code>: файлы за открытой «квитанцией», каждый по одному разу</li><li><code>sourceKey(sources, \'ar-iniciativas\')</code>: находит id с хешем для значений, которые страница считает сама, например размер пула или процент</li></ul>' },
-    { id: 'sarch', lane: 'svc', y: 725, t: 'archive.service.ts', s: 'urlOf(sha256) · rule()', full: 'core/provenance/archive.service.ts',
-      tip: '<p>Загружает <code>archive.json</code> один раз. <code>urlOf(sha256)</code> даёт постоянную копию на <code>arquivo.relator.pt</code>, <code>rule()</code> — правило архива.</p><p>Нет файла или хеша в нём → <code>null</code>: ни ссылки «A nossa cópia», ни слов о нашей копии — вместо ссылки, которая может не работать.</p>' },
-    { id: 'sflags', lane: 'svc', y: 785, t: 'flags.service.ts', s: 'items() · flags/flag-catalog.ts',
-      tip: '<p>Загружает <code>flags.json</code> один раз; 404 значит, что флагов нет.</p><p>Каждая фраза о флаге, на сайте и в issue на GitHub, берётся из <code>core/flags/flag-catalog.ts</code>: одна запись на код флага, шаблоны, заполняемые значениями флага. <code>tools/lib/flags.mjs</code> читает тот же файл в Node, а <code>tools/check-flags.mjs</code> проваливает сборку TEST, если во фразе осталась бы дыра.</p>' },
-    { id: 'loaderr', lane: 'svc', y: 920, t: 'load-error.service.ts', s: 'failed() · catch()', rel: ['spar', 'sdep', 'svot', 'sact', 'sdact'],
-      tip: '<p>Один signal, <code>failed</code>. Каждый сервис данных пропускает поток через <code>loadError.catch()</code>: неудачная загрузка выставляет флаг и завершает поток без значения.</p><p>Тогда оболочка приложения показывает одно сообщение («Não foi possível carregar os dados…») вместо того, чтобы каждая страница вечно висела на «A carregar…». Глоссарий и файл архива падают тихо: обычные слова, без ссылки на копию.</p>' },
-
-    // ---- экраны
-    { id: 'uhome', lane: 'ui', y: 64, t: 'home.component.ts', s: '/ · места, округа, темы, последние', full: 'features/home/',
-      tip: '<p>Главная. Полукруг посчитанных мест (<code>hemicycle.component.ts</code>, точка на депутата, ведёт на его страницу), депутаты выбранного округа (<code>district-deputies</code>, последний выбор хранится только в этом браузере), голосования по темам (<code>home-themes</code>, каждая полоса открывает /votacoes с фильтром), последние голосования (<code>latest-votes</code>) и недавно принятые законы.</p><p>Числа берутся из <code>summary.json</code>, места и округа — из <code>parties.json</code>: главная никогда не загружает 4 MB голосований.</p>' },
-    { id: 'uparties', lane: 'ui', y: 120, t: 'parties.component.ts', s: '/partidos · партии и как они голосуют',
-      tip: '<p>Партии в парламенте и зарегистрированные партии без мест. Депутаты, для которых файл не даёт действующей ситуации, перечислены отдельно, вне подсчёта. У каждой карточки одна кнопка, которая перечисляет все значения на ней.</p><p>Под заголовком <code>party-week.component.ts</code>: каждая партия за последнюю неделю, месяц или всю легислатуру, в четырёх видах (её предложения, поставленные на голосование; как она голосовала; с кем голосовала одинаково; новые предложения), из <code>votes.json</code> и <code>activity.json</code>. Список можно упорядочить по местам, инициативам, принятым / отклонённым в первом чтении, голосам за / против.</p>' },
-    { id: 'uparty', lane: 'ui', y: 176, t: 'party.component.ts', s: '/partido/:slug',
-      tip: '<p>Данные партии, примечание из реестра, лидер, депутаты по округам (каждый открывает <code>/deputado/:id</code>). Затем что фракция предлагает (по типу и теме, последние пять, принятые законы), как она голосует и с кем: самая близкая и самая далёкая фракция, отдельно по предложениям правительства.</p><p>Каждое число открывает свой список на месте и ведёт к полному списку на /votacoes или /iniciativas с фильтром по партии.</p><p>Читает parties, activity и votes; последний — чтобы показать голосования по инициативе. Заголовок вкладки — название партии или «Partido não encontrado».</p>' },
-    { id: 'udeps', lane: 'ui', y: 232, t: 'deputies.component.ts', s: '/deputados · рейтинг по активности',
-      tip: '<p>Все депутаты с местами, с фильтром по партии, по имени или по любому показателю активности (выступления, вопросы, инициативы, принятые, доклады, голоса против своей партии, слушания, поездки, Parlamento dos Jovens) из <code>deputados/counts.json</code>: ни один файл депутата не загружается.</p><p><code>ends.component.ts</code>: каждый депутат с полным мандатом («Efetivo») — тонкая полоса цвета его партии, от самого активного к наименее активному по выбранному показателю; «com atividade», «com zero» и «Os 10 mais ativos» открывают список ниже. Строка раскрывает <code>deputy-card.component.ts</code>: несколько простых строк (кому идут его вопросы, где голосовал не как партия, последняя активность). Депутаты без действующей ситуации в файле перечислены отдельно.</p>' },
-    { id: 'udep', lane: 'ui', y: 288, t: 'deputy.component.ts', s: '/deputado/:id',
-      tip: '<p>Каждое поле Registo Biográfico под теми же заголовками, что на официальной странице биографии. Разделы, которые в файле пусты, один раз названы как «не указано». Ссылка на официальную биографию (<code>Biografia.aspx?BID=id</code>).</p><p>Под биографией — тот же график, что на /deputados, с выделенной полосой этого депутата (<code>counts.json</code>).</p><p>«O que faz no Parlamento» (что делает в парламенте): плитки — инициативы, выступления, вопросы, имя в строке голосования, доклады, слушания, votos и другая деятельность, поездки, Parlamento dos Jovens, группы дружбы и делегации; каждая открывает свой список с фильтрами в словах самого файла. Инициатива показывает своё голосование в первом чтении из <code>votes.json</code>.</p><p>У числа с флагом на плитке стоит «Com nota», а под плитками — пометка с прежним значением.</p><p>Заголовок вкладки — имя депутата или «Deputado não encontrado».</p>' },
-    { id: 'ugame', lane: 'ui', y: 344, t: 'game.component.ts', s: '/vota-tu',
-      tip: '<p><b>Настройка</b>: темы, диапазон месяцев, 10 / 20 / все, только законы или ещё и рекомендации.</p><p><b>Пул</b>: голосования в первом чтении без отметки единогласия, каждое совместное один раз, отфильтрованные, сначала новые. Вопросы равномерно распределяются по пулу (без случайного выбора).</p><p><b>Игра</b>: показывает официальное название, тип, тему и дату. Автор и результат скрыты (<code>questionItems()</code>), пока вы не ответите; потом появляется голос каждой фракции.</p><p><b>Итог</b>: <code>score()</code>, с расчётом в «квитанции» каждой фракции.</p>' },
-    { id: 'uvotes', lane: 'ui', y: 400, t: 'votes.component.ts', s: '/votacoes · недельный график + фильтры',
-      tip: '<p>Все голосования в первом чтении, сгруппированы по месяцам, по 40 за раз. Под заголовком <code>week.component.ts</code>: голосования по неделям, клик по столбцу ставит фильтры списка. Фильтры: вид, тема, месяц, результат, автор, депутат (кто подписал инициативу, из <code>activity.json</code>, также <code>?deputado=</code>), единогласие, текст названия (без учёта диакритики). Позиции в каждой строке рисуют <code>vote-bar.component.ts</code> (одна часть на фракцию) и <code>vote-columns</code>. В каждой строке — позиция каждой фракции, поимённо названные депутаты (<code>dissentSummary()</code> объединяет имена и числа), официальное описание и примечания и ссылки на официальную страницу, полный текст и техническую записку.</p>' },
-    { id: 'uvote', lane: 'ui', y: 456, t: 'vote.component.ts', s: '/votacao/:id',
-      tip: '<p>Одно голосование на своём адресе, чтобы им делиться или ссылаться, с той же карточкой, что на /votacoes. Если голосование изменилось в файле после публикации, пометка показывает прежние значения (флаг <code>vote-changed</code>).</p>' },
-    { id: 'uinit', lane: 'ui', y: 512, t: 'initiatives.component.ts', s: '/iniciativas · недельный график + фильтры',
-      tip: '<p>Каждая инициатива файла Iniciativas, любого автора: тип, номер, официальное название, авторы так, как их пишет файл (например, «PAR», у которого в файле нет расшифровки), дата поступления, последняя фаза, результат первого чтения, принятие в итоговом голосовании. Фильтры по автору, депутату (подписавшие), типу, теме и результату; страницы партий ведут сюда с выбранной партией. Под заголовком <code>months.component.ts</code>: законы, поступившие за каждую неделю, по результату первого чтения.</p>' },
-    { id: 'uini1', lane: 'ui', y: 568, t: 'initiative.component.ts', s: '/iniciativa/:id', full: 'features/initiatives/initiative.component.ts',
-      tip: '<p>Одна инициатива по собственному адресу, чтобы на неё можно было сослаться, поделиться ею и найти её в поисковиках: та же строка, что на /iniciativas (<code>initiative-card.component.ts</code>), полностью, с её голосованиями в первом чтении из <code>votes.json</code>. Как /votacao/:id для голосований. Каждый id инициативы есть в sitemap.</p>' },
-    { id: 'usearch', lane: 'ui', y: 624, t: 'search.component.ts', s: '/procurar',
-      tip: '<p>Одно поле поиска по партиям, депутатам с действующей ситуацией «Efetivo…» и названиям голосований. Диакритика не учитывается.</p>' },
-    { id: 'usrc', lane: 'ui', y: 680, t: 'about.component.ts', s: '/sobre · Como funciona, Fontes, Histórico', full: 'features/about/ (+ how/, sources/, history/)',
-      tip: '<p>Одна страница из четырёх частей: как сайт обращается с данными (приватность, ошибки, лицензии), «Como funciona» (<code>how.component.ts</code>), «Fontes» (<code>sources.component.ts</code>, <code>/sobre#fontes</code>: каждый официальный файл с размером, временем проверки, легислатурой, лицензией, SHA-256, официальным файлом и «A nossa cópia») и «Histórico» (все файлы архива, из <code>archive.json</code>).</p><p>Fontes загружает все файлы данных, чтобы все «квитанции» были зарегистрированы, затем выводит <code>provenance.allSources()</code>. <code>/dados</code> и <code>/como-funciona</code> перенаправляют сюда.</p>' },
-    { id: 'uchecked', lane: 'ui', y: 736, t: 'checked-tag.component.ts', s: '<vp-checked> · «Verificado na fonte a …»', full: 'core/provenance/checked-tag.component.ts', rel: ['uhome', 'uparties', 'uparty', 'udeps', 'udep', 'ugame', 'uvotes', 'uvote', 'uinit', 'uini1'],
-      tip: '<p>Небольшая метка под заголовком страниц /, /partidos, /partido, /deputados, /deputado, /vota-tu, /votacoes, /votacao, /iniciativas и /iniciativa. Каждая страница передаёт файлы данных, которые показывает.</p><p>Метка показывает <b>самый ранний</b> <code>fetchedAt</code> их «квитанций», поэтому дата никогда не обещает больше, чем подтверждает каждый файл. «Verificado» (проверено), а не «atualizado» (обновлено): проверка не значит, что источник изменился. Ведёт на <code>/sobre#fontes</code>.</p>' },
-    { id: 'uterm', lane: 'ui', y: 792, t: 'term.component.ts', s: '<vp-term t="…"> · на каждом экране', full: 'core/glossary/term.component.ts',
-      tip: '<p>Парламентский термин с пунктирным подчёркиванием. Наведение (на компьютере) или нажатие (на телефоне) показывает официальное определение дословно, со ссылкой на глоссарий. Если в глоссарии нет точно такого термина, слово показывается обычным текстом, без нашего объяснения.</p>' },
-    { id: 'uchip', lane: 'ui', y: 848, t: 'source-chip.component.ts', s: '<vp-src> · на каждом экране', full: 'core/provenance/source-chip.component.ts',
-      tip: '<p>Маленькая зелёная кнопка «fonte» (источник) рядом со значением. Принимает одно значение (<code>src + label + value</code>) или список (<code>items</code>, например вся карточка), собирает <code>Receipt</code> и вызывает <code>provenance.open()</code>. Вызывает <code>stopPropagation</code>, потому что кнопки стоят внутри кликабельных карточек.</p>' },
-    { id: 'upanel', lane: 'ui', y: 904, t: 'receipt-panel.component.ts', s: 'одна панель, в app.component', full: 'core/provenance/receipt-panel.component.ts',
-      tip: '<p>Единственный UI «квитанции» на сайте. Это одна боковая панель, поэтому она одинаково работает на телефоне и на компьютере. Для каждого значения: подпись, значение, источник (ссылкой), поле, правило, «Ver no site oficial» (смотреть на официальном сайте). Для каждого файла: имя, размер, время проверки, «cópia de», когда «квитанция» — более старая копия, SHA-256 с кнопкой копирования, примечание, официальный файл, «A nossa cópia» (только если хеш есть в <code>archive.json</code>) и как убедиться, что копия не изменена.</p><p>Закрывается по Escape и при любой навигации. Пока открыта, фокус остаётся внутри.</p>' },
-    { id: 'ushell', lane: 'ui', y: 975, t: 'app.component.ts', s: 'оболочка · маршруты, пометка, «назад»', full: 'app.component.ts + app.routes.ts', k: 'Angular · web/src/app/', rel: ['upanel'],
-      tip: '<p>Оболочка: шапка, навигация, подвал, единственная <code>&lt;vp-receipt-panel&gt;</code>, баннер, когда файл данных не загрузился, пометка о данных (<code>&lt;vp-flags-notice&gt;</code>, из flags.service) и ссылка «назад» (<code>back.service.ts</code>: адрес помнит, откуда вы пришли, <code>?voltar=</code>).</p><p><code>app.routes.ts</code>: ленивые маршруты, у каждого свой заголовок вкладки («Relator.pt · Votações»…). Страницы партии и депутата ставят в заголовок имя (<code>page-title.ts</code>). <code>/dados</code> и <code>/como-funciona</code> перенаправляют на <code>/sobre</code>. Любой другой адрес (<code>**</code>) показывает <code>not-found.component.ts</code>, «Página não encontrada», а не главную.</p><p><b>SEO</b> (<code>page-title.ts</code>): после каждой навигации — одна canonical-ссылка и <code>og:url</code> на адрес; страница с данными заменяет заголовок и описание на партию, депутата, голосование или инициативу, которые показывает; состояние «не найдено» добавляет <code>noindex</code>. В <code>index.html</code> — описание сайта, <code>og.png</code> и WebSite JSON-LD.</p>' }
-  ];
-
-  // Стрелки: поток данных. Трассировка идёт по ним.
-  var E = [
-    ['folder', 'base', 'подписанная ссылка'], ['folder', 'orgaos', 'подписанная ссылка'], ['folder', 'ini', 'подписанная ссылка'], ['folder', 'bio', 'подписанная ссылка'], ['folder', 'ativ', 'подписанная ссылка'], ['folder', 'req', 'подписанная ссылка'],
-    ['base', 'parties', 'фракции + депутаты'], ['base', 'votes', 'колонки партий'],
-    ['orgaos', 'parties', 'лидеры'], ['orgaos', 'votes', 'комиссии = темы'],
-    ['ini', 'votes', 'инициативы + строки голосований'],
-    ['bio', 'parties', 'биографии'],
-    ['ativ', 'depact', 'активность депутатов'], ['req', 'depact', 'вопросы + ответы'],
-    ['tc', 'parties', 'строки реестра + URL логотипов'],
-    ['glos', 'glosmjs', 'HTML'],
-    ['parties', 'deplib', 'депутаты с местами + биографии'],
-    ['parties', 'pjson', 'writeOut'], ['parties', 'logos', 'keepLogo'],
-    ['deplib', 'djson', 'writeOut'],
-    ['votes', 'vjson', 'строки'], ['votes', 'actlib', 'строки + themeOf'],
-    ['actlib', 'ajson', 'byParty'],
-    ['vjson', 'summary', 'голосования'], ['pjson', 'summary', 'места'], ['ajson', 'summary', 'законы'], ['summary', 'sumjson', 'writeOut'],
-    ['djson', 'depact', 'у кого есть страница'], ['vjson', 'depact', 'поимённые депутаты + квитанция'],
-    ['depact', 'dajson', 'файл на депутата'], ['depact', 'shjson', 'инициативы + вопросы, один раз'], ['depact', 'cntjson', 'числа по депутатам'], ['ajson', 'depact', 'принятия, даты поступления, темы'],
-    ['glosmjs', 'gjson', 'термины'],
-    ['c-raw', 'raw', 'копия по хешу', true],
-    ['pjson', 'spar', 'один GET'], ['djson', 'sdep', 'один GET'], ['vjson', 'svot', 'один GET'], ['ajson', 'sact', 'один GET'], ['gjson', 'sglo', 'один GET'],
-    ['dajson', 'sdact', 'GET на депутата'], ['shjson', 'sdact', 'один GET'], ['cntjson', 'sdact', 'один GET'], ['archjson', 'sarch', 'один GET'], ['sumjson', 'ssum', 'один GET'], ['fjson', 'sflags', 'GET (404 = нет флагов)'],
-    ['logos', 'uparties', '<img>'], ['logos', 'udeps', '<img>'],
-    ['spar', 'prov', 'register(sources)'], ['sdep', 'prov', 'register(sources)'], ['svot', 'prov', 'register(sources)'], ['sact', 'prov', 'register(sources)'], ['sdact', 'prov', 'register(sources)'], ['sglo', 'prov', 'register(sources)'], ['ssum', 'prov', 'register(sources)'],
-    ['ssum', 'uhome', 'file$'], ['spar', 'uhome', 'места + округа'], ['spar', 'uparties', 'file$'], ['spar', 'usearch', 'file$'], ['spar', 'uparty', 'file$'], ['spar', 'udeps', 'file$'], ['spar', 'udep', 'file$'], ['spar', 'ugame', 'slugOf'], ['spar', 'usrc', 'file$'],
-    ['sdep', 'udeps', 'file$'], ['sdep', 'usearch', 'file$'], ['sdep', 'udep', 'file$'], ['sdep', 'usrc', 'file$'],
-    ['svot', 'ugame', 'голосования'], ['svot', 'uvote', 'file$'], ['svot', 'uinit', 'строки голосований'], ['svot', 'uini1', 'строки голосований'], ['svot', 'uparties', 'виды по неделям'], ['svot', 'usearch', 'названия'], ['svot', 'uvotes', 'file$'], ['svot', 'uparty', 'строки голосований'], ['svot', 'udep', 'строки голосований'], ['svot', 'usrc', 'file$'],
-    ['sact', 'uparty', 'byParty[code]'], ['sact', 'uinit', 'инициативы + подписавшие'], ['sact', 'uini1', 'initiatives[id]'], ['sact', 'uvotes', 'подписавшие (фильтр Deputado)'], ['sact', 'uparties', 'числа'], ['sact', 'usrc', 'file$'],
-    ['sdact', 'udep', 'get(id) + shared$ + counts$'], ['sdact', 'udeps', 'counts$ (рейтинг)'], ['sdact', 'usrc', 'shared$'],
-    ['sglo', 'uterm', 'lookup()'], ['sglo', 'usrc', 'квитанция'],
-    ['score', 'ugame', 'score()'],
-    ['uchip', 'prov', 'open(receipt)'],
-    ['prov', 'upanel', 'receipt()'], ['prov', 'usrc', 'allSources()'],
-    ['sarch', 'upanel', 'urlOf() · rule()'], ['sarch', 'usrc', 'urlOf() · rule()'],
-    ['r2', 'upanel', '«A nossa cópia» · arquivo.relator.pt'],
-    ['loaderr', 'ushell', 'failed()'], ['sflags', 'ushell', 'пометка'],
-    ['job', 'run', 'npm run data'], ['job', 'archive', 'затем archive.mjs'], ['job', 'history', 'npm run history'], ['job', 'wrangler', 'сборка + wrangler deploy'],
-    ['jobtest', 'wrangler', 'versions upload --preview-alias master'],
-    ['run', 'parties', 'запускает'], ['run', 'summary', 'запускает'], ['run', 'fjson', 'собирает флаги'], ['run', 'votes', 'запускает'], ['run', 'glosmjs', 'запускает'], ['run', 'depact', 'запускает'],
-    ['raw', 'archive', 'новые копии, проверка SHA-256'], ['logos', 'archive', 'и логотипы'],
-    ['archive', 'r2', 'original/<дата>/<источник>/<sha12>-<файл>'], ['archive', 'archjson', 'пишет'],
-    ['pjson', 'history', 'готовый JSON'], ['djson', 'history', 'готовый JSON'], ['vjson', 'history', 'готовый JSON'], ['ajson', 'history', 'готовый JSON'], ['gjson', 'history', 'готовый JSON'],
-    ['dajson', 'history', 'готовый JSON'], ['shjson', 'history', 'готовый JSON'], ['cntjson', 'history', 'готовый JSON'], ['archjson', 'history', 'готовый JSON'], ['sumjson', 'history', 'готовый JSON'], ['fjson', 'history', 'готовый JSON'],
-    ['history', 'r2', 'history/<дата>/'], ['history', 'hjson', 'полные дни'],
-    ['job', 'sitemap', 'npm run build'], ['jobtest', 'sitemap', 'npm run build'],
-    ['pjson', 'sitemap', 'список страниц'], ['djson', 'sitemap', 'список страниц'], ['vjson', 'sitemap', 'список страниц'], ['ajson', 'sitemap', 'список страниц'],
-    ['sitemap', 'smxml', 'пишет']
-  ];
-
-  // Где публикуется каждый официальный файл. Наборы AR скачиваются по подписанной ссылке с этих страниц.
-  var AR_PAGE = 'https://www.parlamento.pt/Cidadania/Paginas/';
-  var SRC_LINKS = {
-    folder: [['Главная открытых данных (Dados Abertos)', AR_PAGE + 'dadosabertos.aspx'], ['DAInformacaoBase.aspx', AR_PAGE + 'DAInformacaoBase.aspx'], ['DAComposicaoOrgaos.aspx', AR_PAGE + 'DAComposicaoOrgaos.aspx'], ['DAIniciativas.aspx', AR_PAGE + 'DAIniciativas.aspx'], ['DARegistoBiografico.aspx', AR_PAGE + 'DARegistoBiografico.aspx'], ['DAAtividadeDeputado.aspx', AR_PAGE + 'DAAtividadeDeputado.aspx'], ['DAPerguntasRequerimentos.aspx', AR_PAGE + 'DAPerguntasRequerimentos.aspx']],
-    base: [['Страница набора Informação Base', AR_PAGE + 'DAInformacaoBase.aspx']],
-    orgaos: [['Страница набора Composição de Órgãos', AR_PAGE + 'DAComposicaoOrgaos.aspx']],
-    ini: [['Страница набора Iniciativas', AR_PAGE + 'DAIniciativas.aspx']],
-    bio: [['Страница набора Registo Biográfico', AR_PAGE + 'DARegistoBiografico.aspx']],
-    ativ: [['Страница набора Atividade dos Deputados', AR_PAGE + 'DAAtividadeDeputado.aspx']],
-    req: [['Страница набора Perguntas e Requerimentos', AR_PAGE + 'DAPerguntasRequerimentos.aspx']],
-    tc: [['Tribunal Constitucional · список партий', 'https://www.tribunalconstitucional.pt/tc/partidos.html']],
-    glos: [['Assembleia da República · Glossário', 'https://www.parlamento.pt/Paginas/Glossario.aspx']]
-  };
-  var AR_NOTE = 'Скрипт открывает эту страницу, заходит в папку самой новой легислатуры и скачивает файл по подписанной ссылке (app.parlamento.pt/webutils/docs/doc.txt?path=…). Эта точная ссылка хранится в каждой «квитанции» и показывается на /sobre#fontes.';
-  var DIRECT_NOTE = 'Скачивается напрямую по этому адресу.';
-
-  // ----- geometry
-  var G = { x: 20, y: 622, w: 508, h: 116 };
-  var CW = 156, CH = 34;
-  var byId = {};
-  N.forEach(function (n) {
-    if (n.lane === 'cell') {
-      n.x = G.x + 10 + n.col * (CW + 10); n.y = G.y + 34 + n.row * (CH + 8); n.w = CW; n.h = CH; n.color = 'var(--scr)';
-    } else {
-      var L = LANES[n.lane]; n.x = L.x; n.w = L.w; n.h = BH; n.color = n.color || L.color;
-    }
-    byId[n.id] = n;
+  // ---- lanes
+  var laneById = {};
+  (F.lanes || []).forEach(function (L, i) {
+    if (laneById[L.id]) errors.push('duplicate lane id: ' + L.id);
+    L.i = i; L.x = PADX + i * (LANE_W + GAP); L.w = LANE_W;
+    laneById[L.id] = L;
   });
-  var laneIdx = { src: 0, scr: 1, cell: 1, out: 2, svc: 3, ui: 4 };
+  var W = PADX * 2 + F.lanes.length * LANE_W + (F.lanes.length - 1) * GAP;
 
-  // Sides and anchor spreading
-  var sides = {};
-  var edges = E.map(function (e) {
-    var a = byId[e[0]], b = byId[e[1]];
-    var la = laneIdx[a.lane], lb = laneIdx[b.lane];
-    var sa, sb;
+  // ---- nodes: explicit rows first, then auto-stack the rest per lane
+  var byId = {}, N = [];
+  var used = {}, nextRow = {};
+  (F.nodes || []).forEach(function (n) {
+    if (n.row != null && laneById[n.lane]) {
+      used[n.lane] = used[n.lane] || {};
+      if (used[n.lane][n.row]) errors.push('two nodes on lane "' + n.lane + '" row ' + n.row + ' (' + used[n.lane][n.row] + ', ' + n.id + ')');
+      used[n.lane][n.row] = n.id;
+    }
+  });
+  var maxRow = 0;
+  (F.nodes || []).forEach(function (n) {
+    var L = laneById[n.lane];
+    if (!L) { errors.push('node ' + n.id + ': unknown lane "' + n.lane + '"'); return; }
+    if (byId[n.id]) { errors.push('duplicate node id: ' + n.id); return; }
+    if (n.row == null) {
+      var u = used[n.lane] = used[n.lane] || {}, r = nextRow[n.lane] || 0;
+      while (u[r]) r++;
+      n.row = r; u[r] = n.id; nextRow[n.lane] = r + 1;
+    }
+    n.x = L.x; n.w = L.w; n.h = BH; n.y = TOP + n.row * ROW_H;
+    if (!n.type) n.type = guessType(n);
+    if (!TYPES[n.type]) { errors.push('node ' + n.id + ': unknown type "' + n.type + '"'); n.type = 'other'; }
+    n.color = n.color || 'var(--t-' + n.type + ', var(--t-other))'; n.chip = chipOf(n);
+    maxRow = Math.max(maxRow, n.row);
+    byId[n.id] = n; N.push(n);
+  });
+  var H = TOP + (maxRow + 1) * ROW_H + 18;
+
+  // ---- edges, ports spread along each side
+  var sides = {}, E = [];
+  (F.edges || []).forEach(function (raw) {
+    var a = byId[raw[0]], b = byId[raw[1]];
+    if (!a || !b) { errors.push('edge ' + raw[0] + ' → ' + raw[1] + ': unknown node'); return; }
+    var o = raw[3] || {};
+    var la = laneById[a.lane].i, lb = laneById[b.lane].i, sa, sb;
     if (lb > la) { sa = 'r'; sb = 'l'; } else if (lb < la) { sa = 'l'; sb = 'r'; } else { sa = 'r'; sb = 'r'; }
-    var ed = { a: a, b: b, label: e[2], rest: !!e[3], sa: sa, sb: sb };
-    (sides[a.id + sa] = sides[a.id + sa] || []).push({ e: ed, end: 'a', other: b });
-    (sides[b.id + sb] = sides[b.id + sb] || []).push({ e: ed, end: 'b', other: a });
-    return ed;
+    var e = { a: a, b: b, label: raw[2] || '', step: o.step, async: !!o.async, rest: !!o.rest, note: o.note || '', sa: sa, sb: sb };
+    (sides[a.id + sa] = sides[a.id + sa] || []).push({ e: e, end: 'a', other: b });
+    (sides[b.id + sb] = sides[b.id + sb] || []).push({ e: e, end: 'b', other: a });
+    E.push(e);
   });
   Object.keys(sides).forEach(function (k) {
     var list = sides[k];
-    list.sort(function (p, q) { return (p.other.y + p.other.h / 2) - (q.other.y + q.other.h / 2); });
+    list.sort(function (p, q) { return (p.other.y - q.other.y) || (p.other.x - q.other.x); });
     list.forEach(function (it, i) {
-      var n = it.end === 'a' ? it.e.a : it.e.b;
-      var side = it.end === 'a' ? it.e.sa : it.e.sb;
-      var pad = Math.min(10, n.h * 0.25);
+      var n = it.end === 'a' ? it.e.a : it.e.b, side = it.end === 'a' ? it.e.sa : it.e.sb;
+      var pad = Math.min(11, n.h * 0.24);
       var y = list.length === 1 ? n.y + n.h / 2 : n.y + pad + (n.h - 2 * pad) * (i / (list.length - 1));
-      var x = side === 'r' ? n.x + n.w : n.x;
-      it.e[it.end + 'p'] = { x: x, y: y };
+      it.e[it.end + 'p'] = { x: side === 'r' ? n.x + n.w : n.x, y: y };
     });
   });
 
-  // ----- build SVG
+  // ---- SVG helpers
   var NS = 'http://www.w3.org/2000/svg';
   function el(tag, attrs, parent) {
     var x = document.createElementNS(NS, tag);
@@ -638,156 +1438,246 @@ history/2026-10-02.json   ← манифест, пишется последни�
     if (parent) parent.appendChild(x);
     return x;
   }
-  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img',
-    'aria-label': 'Поток данных Relator.pt: официальные файлы parlamento.pt и Конституционного суда скачиваются и разбираются Node-скриптами в tools, записываются как JSON в web/public/data, затем загружаются Angular-сервисами и показываются на экранах; каждое значение связано с «квитанцией».' });
-  var defs = el('defs', {}, svg);
-  [['ah', 'ah'], ['ahh', 'ah-hl']].forEach(function (m) {
-    var mk = el('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
-    el('path', { d: 'M0,0 L10,5 L0,10 z', 'class': m[1] }, mk);
-  });
+  function txt(node, s) { node.textContent = s; return node; }
+  function cut(s, max) { s = String(s || ''); return s.length > max ? s.slice(0, max - 1) + '…' : s; }
+  function bez(p, c1, c2, q, t) {
+    var u = 1 - t;
+    return { x: u * u * u * p.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * q.x,
+             y: u * u * u * p.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * q.y };
+  }
 
-  // lane bands and headers
-  Object.keys(LANES).forEach(function (k) {
-    var L = LANES[k];
-    el('rect', { x: L.x - 10, y: 36, width: L.w + 20, height: H - 44, rx: 10, 'class': 'band' }, svg);
-    var t = el('text', { x: L.x, y: 54, 'class': 'lane-h' }, svg); t.textContent = L.name;
-  });
-  var bx = 865;
-  el('line', { x1: bx, y1: 10, x2: bx, y2: H - 6, 'class': 'boundary' }, svg);
-  var t1 = el('text', { x: bx - 12, y: 24, 'text-anchor': 'end', 'class': 'time-h' }, svg); t1.textContent = 'СБОРКА · ежедневная задача (05:00 UTC) или вручную';
-  var t2 = el('text', { x: bx + 12, y: 24, 'class': 'time-h' }, svg); t2.textContent = 'РАБОТА САЙТА · статический сайт в браузере';
-  var t3 = el('text', { x: bx - 8, y: H - 300, 'text-anchor': 'middle', 'class': 'lane-h', transform: 'rotate(-90 ' + (bx - 8) + ' ' + (H - 300) + ')' }, svg);
-  t3.textContent = 'ng build копирует public/ → dist/ (без data/raw/)';
-
-  // official.mjs group frame
-  var gf = el('g', { 'class': 'node', 'data-id': 'official', tabindex: 0 }, svg);
-  el('rect', { x: G.x, y: G.y, width: G.w, height: G.h, rx: 10, 'class': 'group-frame' }, gf);
-  el('rect', { x: G.x, y: G.y, width: G.w, height: G.h, rx: 10, fill: 'transparent' }, gf);
-  var gt = el('text', { x: G.x + 12, y: G.y + 20, 'class': 'group-t' }, gf); gt.textContent = 'lib/official.mjs';
-  var gs = el('text', { x: G.x + 132, y: G.y + 20, 'class': 'group-s' }, gf); gs.textContent = 'общие функции, их импортирует каждый скрипт';
-  byId.official = { id: 'official', lane: 'scr', t: 'tools/lib/official.mjs', rel: ['parties', 'votes', 'glosmjs', 'deplib', 'actlib', 'depact'],
-    tip: '<p>Импортируется каждым скриптом. Здесь в одном месте вся логика скачивания, хешей и «квитанций», поэтому каждый скрипт занимается только своим разбором. Нажмите <i>i</i> у каждой функции, чтобы узнать подробности.</p><p>Пути: <code>ROOT</code> = корень репозитория, <code>OUT_DIR</code> = <code>web/public/data</code>, <code>RAW_DIR</code> = <code>…/data/raw</code>.</p><p>Здесь же <code>ACCEPT_DATA_DROP</code> и <code>warnAccepted()</code>: обход трёх защитных остановок, который печатает каждое принятое изменение строкой <code>::warning::</code>.</p>' };
-
-  var edgeEls = [];
-  var gEdges = el('g', {}, svg);
-  var gLabels = el('g', {}, svg);
-  edges.forEach(function (e) {
-    var p = e.ap, q = e.bp, d, mid;
-    if (e.sa === 'r' && e.sb === 'r') {
-      var cx = Math.max(p.x, q.x) + 34;
-      d = 'M' + p.x + ',' + p.y + ' C' + cx + ',' + p.y + ' ' + cx + ',' + q.y + ' ' + (q.x + 2) + ',' + q.y;
-      mid = { x: cx - 8, y: (p.y + q.y) / 2 };
-    } else {
-      var dx = Math.max(30, Math.abs(q.x - p.x) * 0.45) * (e.sa === 'r' ? 1 : -1);
-      var c1 = { x: p.x + dx, y: p.y }, c2 = { x: q.x - dx, y: q.y };
-      d = 'M' + p.x + ',' + p.y + ' C' + c1.x + ',' + c1.y + ' ' + c2.x + ',' + c2.y + ' ' + q.x + ',' + q.y;
-      mid = { x: (p.x + 3 * c1.x + 3 * c2.x + q.x) / 8, y: (p.y + 3 * c1.y + 3 * c2.y + q.y) / 8 };
-    }
-    var path = el('path', { d: d, 'class': 'edge', 'marker-end': 'url(#ah)' }, gEdges);
-    var lab = el('text', { x: mid.x, y: mid.y - 3, 'text-anchor': 'middle', 'class': 'elabel' + (e.rest ? ' rest' : '') }, gLabels);
-    lab.textContent = e.label;
-    e.path = path; e.lab = lab;
-    edgeEls.push(e);
-  });
-
-  // nodes
-  var nodeEls = {}, infoEls = {};
-  function addInfo(g, cx, cy, n) {
-    var b = el('g', { 'class': 'info', tabindex: 0, role: 'button', 'aria-label': 'Объяснить ' + n.t }, g);
-    el('circle', { cx: cx, cy: cy, r: 8 }, b);
-    var t = el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle' }, b); t.textContent = 'i';
+  function computePorts() {
+    var sd = {};
+    E.forEach(function (e) {
+      (sd[e.a.id + e.sa] = sd[e.a.id + e.sa] || []).push({ e: e, end: 'a', other: e.b });
+      (sd[e.b.id + e.sb] = sd[e.b.id + e.sb] || []).push({ e: e, end: 'b', other: e.a });
+    });
+    Object.keys(sd).forEach(function (k) {
+      var list = sd[k];
+      list.sort(function (p, q) { return (p.other.y - q.other.y) || (p.other.x - q.other.x); });
+      list.forEach(function (it, i) {
+        var n = it.end === 'a' ? it.e.a : it.e.b, side = it.end === 'a' ? it.e.sa : it.e.sb;
+        var pad = Math.min(12, n.h * 0.24);
+        var y = list.length === 1 ? n.y + n.h / 2 : n.y + pad + (n.h - 2 * pad) * (i / (list.length - 1));
+        it.e[it.end + 'p'] = { x: side === 'r' ? n.x + n.w : n.x, y: y };
+      });
+    });
+  }
+  function arrowDefs(s) {
+    var defs = el('defs', {}, s);
+    [['ah', 'ah'], ['ahh', 'ah-hl']].forEach(function (m) {
+      var mk = el('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+      el('path', { d: 'M0,0 L10,5 L0,10 z', 'class': m[1] }, mk);
+    });
+    return defs;
+  }
+  function drawInfo(g, cx, cy, n) {
+    var b = el('g', { 'class': 'info', tabindex: 0, role: 'button', 'aria-label': UI.explain + ' ' + n.t }, g);
+    el('circle', { cx: cx, cy: cy, r: 15, 'class': 'hit' }, b);
+    el('circle', { cx: cx, cy: cy, r: 9, 'class': 'ring' }, b);
+    txt(el('text', { x: cx, y: cy + 4.2, 'text-anchor': 'middle' }, b), 'i');
     infoEls[n.id] = b;
   }
-  N.forEach(function (n) {
-    var g = el('g', { 'class': 'node' + (n.legacy ? ' legacy' : ''), 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': n.t + (n.s ? ', ' + n.s : '') }, svg);
-    el('rect', { x: n.x, y: n.y, width: n.w, height: n.h, rx: 7, 'class': 'box' }, g);
-    el('rect', { x: n.x, y: n.y + 6, width: 3.5, height: n.h - 12, rx: 1.5, 'class': 'stripe', style: 'fill:' + n.color }, g);
-    if (n.lane === 'cell') {
-      var tc = el('text', { x: n.x + 12, y: n.y + n.h / 2 + 4, 'class': 't' }, g); tc.textContent = n.t;
-    } else {
-      var tt = el('text', { x: n.x + 12, y: n.y + 20, 'class': 't' }, g); tt.textContent = n.t;
-      var ss = el('text', { x: n.x + 12, y: n.y + 36, 'class': 's' }, g); ss.textContent = n.s;
-    }
-    nodeEls[n.id] = g;
-    addInfo(g, n.x + n.w - 3, n.y + 3, n);
+  function drawPills(g, x, y, n, square) {
+    var pills = [];
+    if (n.start) pills.push(['start', UI.start]);
+    if (n.end) pills.push(['end', UI.end]);
+    if (n.change && UI[n.change]) pills.push([n.change, UI[n.change]]);
+    pills.forEach(function (p) {
+      var w = p[1].length * 6.4 + 14, pg = el('g', { 'class': 'pill' }, g);
+      el('rect', { x: x, y: y, width: w, height: 15, rx: square ? 1 : 7.5, style: 'stroke:var(--p-' + p[0] + ')' }, pg);
+      txt(el('text', { x: x + w / 2, y: y + 10.6, 'text-anchor': 'middle', style: 'fill:var(--p-' + p[0] + ')' }, pg), p[1]);
+      x += w + 5;
+    });
+  }
+  function zonesAt(xOf, y1, y2, ly) {
+    (F.zones || []).forEach(function (z) {
+      var bx = xOf(z.atLane); if (bx == null) { errors.push('zone atLane ' + z.atLane + ' out of range'); return; }
+      el('line', { x1: bx, y1: y1, x2: bx, y2: y2, 'class': 'boundary' }, svg);
+      if (z.left) txt(el('text', { x: bx - 10, y: ly, 'text-anchor': 'end', 'class': 'zone-h' }, svg), z.left);
+      if (z.right) txt(el('text', { x: bx + 10, y: ly, 'class': 'zone-h' }, svg), z.right);
+    });
+  }
+  var nodeEls = {}, infoEls = {};
+
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': UI.diagram });
+  svg.style.minWidth = W + 'px';
+  arrowDefs(svg);
+  F.lanes.forEach(function (L, i) {
+    txt(el('text', { x: L.x, y: 52, 'class': 'lane-h' }, svg), cut(L.name, Math.floor(L.w / 7.4)));
+    if (i > 0) el('line', { x1: L.x - GAP / 2, y1: 40, x2: L.x - GAP / 2, y2: H - 8, 'class': 'divider' }, svg);
   });
-  nodeEls.official = gf;
-  addInfo(gf, G.x + G.w - 16, G.y + 16, byId.official);
-  // keep the group frame behind its cells
-  svg.insertBefore(gf, gEdges);
+  zonesAt(function (i) { var L = F.lanes[i]; return L ? L.x - GAP / 2 : null; }, 8, H - 6, 24);
+  var gEdges = el('g', {}, svg);
+  E.forEach(function (e) {
+    var p = e.ap, q = e.bp, d, c1, c2;
+    if (e.sa === 'r' && e.sb === 'r') {
+      var cx = Math.max(p.x, q.x) + 36; c1 = { x: cx, y: p.y }; c2 = { x: cx, y: q.y };
+    } else {
+      var dx = Math.max(30, Math.abs(q.x - p.x) * 0.45) * (e.sa === 'r' ? 1 : -1); c1 = { x: p.x + dx, y: p.y }; c2 = { x: q.x - dx, y: q.y };
+    }
+    d = 'M' + p.x + ',' + p.y + ' C' + c1.x + ',' + c1.y + ' ' + c2.x + ',' + c2.y + ' ' + q.x + ',' + q.y;
+    e.mid = bez(p, c1, c2, q, 0.5);
+    e.path = el('path', { d: d, 'class': 'edge' + (e.async ? ' async' : ''), 'marker-end': 'url(#ah)' }, gEdges);
+  });
+  var gBadges = el('g', {}, svg), gLabels = el('g', {}, svg);
+  E.forEach(function (e) {
+    e.lab = txt(el('text', { x: e.mid.x, y: e.mid.y - (e.step != null ? 14 : 4), 'text-anchor': 'middle', 'class': 'elabel' + (e.rest ? ' rest' : '') }, gLabels), e.label);
+    if (e.step != null) {
+      e.badge = el('g', { 'class': 'stepb' }, gBadges);
+      el('circle', { cx: e.mid.x, cy: e.mid.y, r: 9 }, e.badge);
+      txt(el('text', { x: e.mid.x, y: e.mid.y + 3.5, 'text-anchor': 'middle' }, e.badge), String(e.step));
+    }
+  });
+  function shape(g, n, style) {
+    var x = n.x, y = n.y, w = n.w, h = n.h, t = n.type, o = { dy: 0, dx: 0, ix: 15 };
+    function P(d, cls) { return el('path', { d: d, 'class': cls || 'box', style: style }, g); }
+    if (t === 'db') {
+      P('M' + x + ',' + (y + 6) + ' A' + (w / 2) + ',6 0 0 1 ' + (x + w) + ',' + (y + 6) + ' V' + (y + h - 6) + ' A' + (w / 2) + ',6 0 0 1 ' + x + ',' + (y + h - 6) + ' Z');
+      P('M' + x + ',' + (y + 6) + ' A' + (w / 2) + ',6 0 0 0 ' + (x + w) + ',' + (y + 6), 'deco'); o.dy = 5;
+    } else if (t === 'queue') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: h / 2, 'class': 'box', style: style }, g); o.dx = 8; o.ix = 22;
+      P('M' + (x + w - 18) + ',' + (y + 2) + ' A7,' + (h / 2 - 2) + ' 0 0 0 ' + (x + w - 18) + ',' + (y + h - 2), 'deco');
+      o.ix = 36;
+    } else if (t === 'ext') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 16, 'class': 'box dashed', style: style }, g);
+    } else if (t === 'ui') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 6, 'class': 'box', style: style }, g);
+      P('M' + x + ',' + (y + 10) + ' H' + (x + w), 'deco');
+      [0, 1, 2].forEach(function (k) { el('circle', { cx: x + 9 + k * 7, cy: y + 5, r: 1.8, 'class': 'dot' }, g); });
+      o.dy = 4;
+    } else if (t === 'api') {
+      P('M' + (x + 10) + ',' + y + ' H' + (x + w - 10) + ' L' + (x + w) + ',' + (y + h / 2) + ' L' + (x + w - 10) + ',' + (y + h) + ' H' + (x + 10) + ' L' + x + ',' + (y + h / 2) + ' Z');
+      o.dx = 6; o.ix = 24;
+    } else if (t === 'cs') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 2, 'class': 'box', style: style }, g);
+      P('M' + (x + 5) + ',' + (y + 4) + ' V' + (y + h - 4), 'deco');
+      o.dx = 4;
+    } else if (t === 'proc') {
+      var c = 8;
+      P('M' + (x + c) + ',' + y + ' H' + (x + w - c) + ' L' + (x + w) + ',' + (y + c) + ' V' + (y + h - c) + ' L' + (x + w - c) + ',' + (y + h) + ' H' + (x + c) + ' L' + x + ',' + (y + h - c) + ' V' + (y + c) + ' Z');
+    } else if (t === 'file' || t === 'config' || t === 'script') {
+      P('M' + x + ',' + y + ' H' + (x + w - 12) + ' L' + (x + w) + ',' + (y + 12) + ' V' + (y + h) + ' H' + x + ' Z');
+      P('M' + (x + w - 12) + ',' + y + ' V' + (y + 12) + ' H' + (x + w), 'deco'); o.ix = 30;
+    } else {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 8, 'class': 'box', style: style }, g);
+    }
+    return o;
+  }
+  var gNodes = el('g', {}, svg);
+  N.forEach(function (n) {
+    var g = el('g', { 'class': 'node' + (n.legacy ? ' legacy' : '') + (n.change === 'removed' ? ' removed' : ''), 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': n.t + (n.s ? ', ' + n.s : '') }, gNodes);
+    txt(el('title', {}, g), (n.full || n.t) + (n.s ? '\n' + n.s : ''));
+    var o = shape(g, n, '--tint:color-mix(in srgb, ' + n.color + ' 11%, var(--surface));--tline:color-mix(in srgb, ' + n.color + ' 60%, var(--line))');
+    txt(el('text', { x: n.x + 12 + o.dx, y: n.y + 21 + o.dy, 'class': 't' }, g), cut(n.t, Math.floor((n.w - 40 - o.dx - (o.ix - 15)) / 7.25)));
+    var chipW = n.chip ? n.chip.length * 6 + 10 : 0;
+    if (n.s) txt(el('text', { x: n.x + 12 + o.dx, y: n.y + 37 + o.dy, 'class': 's' }, g), cut(n.s, Math.floor((n.w - 22 - chipW - o.dx * 2) / 5.9)));
+    if (n.chip) txt(el('text', { x: n.x + n.w - 12 - o.dx, y: n.y + 37 + o.dy, 'text-anchor': 'end', 'class': 'ty', style: 'fill:' + n.color }, g), n.chip);
+    drawPills(g, n.x + (n.type === 'ui' ? 36 : 12), n.y - 9, n);
+    drawInfo(g, n.x + n.w - o.ix, n.y + 15 + o.dy * 0.6, n);
+    nodeEls[n.id] = g;
+  });
   svg.appendChild(gLabels);
-
   document.getElementById('canvas').appendChild(svg);
+  // /@@LAYOUT
 
-  // ----- lineage
+  // ---- legend (only what this diagram uses)
+  var lg = [];
+  function sw(inner) { return '<svg width="30" height="14" viewBox="0 0 30 14">' + inner + '</svg>'; }
+  lg.push('<span>' + sw('<line x1="1" y1="7" x2="26" y2="7" stroke="var(--edge)" stroke-width="1.4"/><path d="M24,3 L29,7 L24,11 z" fill="var(--edge)"/>') + UI.lgSync + '</span>');
+  if (E.some(function (e) { return e.async; })) lg.push('<span>' + sw('<line x1="1" y1="7" x2="26" y2="7" stroke="var(--edge)" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M24,3 L29,7 L24,11 z" fill="var(--edge)"/>') + UI.lgAsync + '</span>');
+  if (E.some(function (e) { return e.step != null; })) lg.push('<span>' + sw('<circle cx="15" cy="7" r="6.5" fill="var(--surface)" stroke="var(--edge)"/><text x="15" y="10" text-anchor="middle" font-size="8.5" font-family="var(--mono)" fill="var(--muted)">1</text>') + UI.lgStep + '</span>');
+  lg.push('<span>' + sw('<circle cx="15" cy="7" r="6.5" fill="var(--surface)" stroke="var(--muted)"/><text x="15" y="10.5" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" font-family="var(--serif)" fill="var(--muted)">i</text>') + UI.lgInfo + '</span>');
+  if (N.some(function (n) { return n.legacy || n.change === 'removed'; })) lg.push('<span>' + sw('<rect x="2" y="2" width="26" height="10" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/>') + UI.lgLegacy + '</span>');
+  var usedTypes = [];
+  N.forEach(function (n) { if (usedTypes.indexOf(n.type) < 0) usedTypes.push(n.type); });
+  lg.push('<i class="br"></i>');
+  Object.keys(TYPES).forEach(function (k) {
+    if (usedTypes.indexOf(k) < 0) return;
+    var c = 'var(--t-' + k + ', var(--t-other))';
+    lg.push('<span><svg width="5" height="14" viewBox="0 0 5 14"><rect x="0.5" y="1" width="3.5" height="12" rx="1.5" fill="' + c + '"/></svg>' +
+      (TYPES[k].chip ? '<span class="ty" style="color:' + c + '">' + TYPES[k].chip + '</span>' : '') + TYPES[k].label + '</span>');
+  });
+  document.getElementById('legend').innerHTML = lg.join('');
+
+  // ---- lineage: everything upstream and downstream
   function lineage(id) {
-    var on = {}; on[id] = true;
-    var hlEdges = [];
-    function walk(start, dir) {
-      var stack = [start], seen = {}; seen[start] = true;
+    var on = {}, hl = [];
+    on[id] = true;
+    function walk(dir) {
+      var stack = [id], seen = {}; seen[id] = true;
       while (stack.length) {
         var cur = stack.pop();
-        edgeEls.forEach(function (e) {
+        E.forEach(function (e) {
           var from = dir > 0 ? e.a.id : e.b.id, to = dir > 0 ? e.b.id : e.a.id;
-          if (from === cur) { hlEdges.push(e); on[to] = true; if (!seen[to]) { seen[to] = true; stack.push(to); } }
+          if (from === cur) { if (hl.indexOf(e) < 0) hl.push(e); on[to] = true; if (!seen[to]) { seen[to] = true; stack.push(to); } }
         });
       }
     }
-    walk(id, 1); walk(id, -1);
-    var n = byId[id];
-    (n.rel || []).forEach(function (r) { on[r] = true; });
+    walk(1); walk(-1);
+    (byId[id].rel || []).forEach(function (r) { on[r] = true; });
     N.forEach(function (m) { if ((m.rel || []).indexOf(id) >= 0) on[m.id] = true; });
-    return { on: on, edges: hlEdges };
+    return { on: on, edges: hl };
   }
-
-  function focusOn(id) {
+  function paint(on, hlEdges, doneEdges, cur) {
     svg.classList.add('focus');
-    var L = lineage(id);
     Object.keys(nodeEls).forEach(function (k) {
-      nodeEls[k].classList.toggle('hl', !!L.on[k]);
-      nodeEls[k].classList.toggle('cur', k === id);
+      nodeEls[k].classList.toggle('hl', !!on[k]);
+      nodeEls[k].classList.toggle('cur', !!cur[k]);
     });
-    if (id === 'official') {
-      N.forEach(function (m) { if (m.lane === 'cell') nodeEls[m.id].classList.add('hl'); });
-    }
-    if (byId[id].lane === 'cell') nodeEls.official.classList.add('hl');
-    edgeEls.forEach(function (e) {
-      var on = L.edges.indexOf(e) >= 0;
-      e.path.classList.toggle('hl', on); e.lab.classList.toggle('hl', on);
-      e.path.setAttribute('marker-end', on ? 'url(#ahh)' : 'url(#ah)');
+    E.forEach(function (e) {
+      var h = hlEdges.indexOf(e) >= 0, dn = !h && doneEdges.indexOf(e) >= 0;
+      e.path.classList.toggle('hl', h); e.lab.classList.toggle('hl', h);
+      e.path.classList.toggle('done', dn);
+      if (e.badge) { e.badge.classList.toggle('hl', h); e.badge.classList.toggle('done', dn); }
+      e.path.setAttribute('marker-end', h ? 'url(#ahh)' : 'url(#ah)');
     });
   }
   function clearFocus() {
     svg.classList.remove('focus');
     Object.keys(nodeEls).forEach(function (k) { nodeEls[k].classList.remove('hl', 'cur'); });
-    edgeEls.forEach(function (e) { e.path.classList.remove('hl'); e.lab.classList.remove('hl'); e.path.setAttribute('marker-end', 'url(#ah)'); });
+    E.forEach(function (e) {
+      e.path.classList.remove('hl', 'done'); e.lab.classList.remove('hl');
+      if (e.badge) e.badge.classList.remove('hl', 'done');
+      e.path.setAttribute('marker-end', 'url(#ah)');
+    });
   }
+  function focusOn(id) { var L = lineage(id), cur = {}; cur[id] = true; paint(L.on, L.edges, [], cur); }
 
-  // ----- tooltip
+  // ---- tooltip
   var tip = document.getElementById('tip'), body = document.getElementById('tipbody');
-  var laneName = { src: 'Официальный источник', scr: 'Скрипт сборки · tools/', cell: 'Функция в tools/lib/official.mjs', out: 'Сгенерированный файл · web/public/data/', svc: 'Angular · web/src/app/core/', ui: 'Angular · web/src/app/features/' };
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function edgeLine(other, e) { return (e.step != null ? '<span class="mono">' + e.step + '.</span> ' : '') + esc(other.t) + (e.label ? ' <span class="hint">(' + esc(e.label) + ')</span>' : ''); }
+  function editorUrl(src) {
+    var m = String(src).match(/^(.*?)(?::(\d+))?$/), path = m[1].replace(/\\/g, '/');
+    var abs = /^[a-zA-Z]:\//.test(path) || path.charAt(0) === '/' ? path : String(F.repoRoot || '').replace(/\\/g, '/').replace(/\/$/, '') + '/' + path;
+    return 'vscode://file/' + abs.replace(/^\//, '') + (m[2] ? ':' + m[2] : '');
+  }
   function fill(id) {
-    var n = byId[id];
-    var ins = edgeEls.filter(function (e) { return e.b.id === id; }).map(function (e) { return esc(e.a.t) + ' <span class="hint">(' + esc(e.label) + ')</span>'; });
-    var outs = edgeEls.filter(function (e) { return e.a.id === id; }).map(function (e) { return esc(e.b.t) + ' <span class="hint">(' + esc(e.label) + ')</span>'; });
-    var title = n.full || n.t;
+    var n = byId[id], L = laneById[n.lane];
+    var ins = E.filter(function (e) { return e.b.id === id; }).map(function (e) { return edgeLine(e.a, e); });
+    var outs = E.filter(function (e) { return e.a.id === id; }).map(function (e) { return edgeLine(e.b, e); });
+    var rel = (n.rel || []).filter(function (r) { return byId[r]; }).map(function (r) { return esc(byId[r].t); });
     var io = '';
-    if (ins.length || outs.length) {
-      io = '<div class="io">' + (ins.length ? '<div><b>Получает из</b><br>' + ins.join('<br>') + '</div>' : '') + (outs.length ? '<div><b>Передаёт в</b><br>' + outs.join('<br>') + '</div>' : '') + '</div>';
+    if (ins.length || outs.length || rel.length) {
+      io = '<div class="io">' +
+        (ins.length ? '<div><b>' + UI.getsFrom + '</b><br>' + ins.join('<br>') + '</div>' : '') +
+        (outs.length ? '<div><b>' + UI.feeds + '</b><br>' + outs.join('<br>') + '</div>' : '') +
+        (rel.length ? '<div><b>' + UI.related + '</b><br>' + rel.join('<br>') + '</div>' : '') + '</div>';
     }
-    var links = SRC_LINKS[id];
-    var from = links ? '<div class="io"><div><b>Откуда берётся</b><br>' +
-      links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'; }).join('<br>') +
-      '</div><div class="hint">' + (id === 'tc' || id === 'glos' ? DIRECT_NOTE : AR_NOTE) + '</div></div>' : '';
-    body.innerHTML = '<div class="k">' + (n.k || laneName[n.lane] || '') + '</div><h3>' + esc(title) + '</h3>' + n.tip + from + io +
-      '<div class="pin">Нажмите i ещё раз или Esc, чтобы закрыть.</div>';
+    var src = '';
+    if (n.src || (n.links && n.links.length)) {
+      var parts = [];
+      if (n.src) parts.push('<a href="' + esc(editorUrl(n.src)) + '">' + UI.openEditor + ' · <code>' + esc(n.src) + '</code></a>');
+      (n.links || []).forEach(function (l) { parts.push('<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'); });
+      src = '<div class="src">' + parts.join('<br>') + '</div>';
+    }
+    body.innerHTML = '<div class="k">' + esc(n.k || L.name) + '</div><h3>' + esc(n.full || n.t) + '</h3>' + (n.tip || '') + io + src + '<div class="pin">' + UI.close + '</div>';
   }
   function place(id) {
-    var r = nodeEls[id].getBoundingClientRect();
     tip.hidden = false;
-    if (window.innerWidth <= 720) return;
-    var tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12;
+    if (window.innerWidth <= 720 || (docked && window.innerWidth >= 1100)) { tip.style.left = ''; tip.style.top = ''; return; }
+    var r = nodeEls[id].getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12;
     var left = r.right + gap;
     if (left + tw > window.innerWidth - 8) left = r.left - tw - gap;
     if (left < 8) left = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left));
@@ -795,26 +1685,58 @@ history/2026-10-02.json   ← манифест, пишется последни�
     tip.style.left = left + 'px'; tip.style.top = top + 'px';
   }
 
-  // Box click = trace the flow. The "i" = open the explanation.
+  // ---- step walker (only when edges carry step numbers)
+  var steps = [];
+  E.forEach(function (e) { if (e.step != null && steps.indexOf(e.step) < 0) steps.push(e.step); });
+  steps.sort(function (a, b) { return a - b; });
+  var wk = -1;
+  var walkEl = document.getElementById('walk'), wtext = document.getElementById('wtext');
+  var bPrev = document.getElementById('wprev'), bNext = document.getElementById('wnext'), bReset = document.getElementById('wreset');
+  document.getElementById('wk').textContent = UI.walk;
+  bPrev.textContent = UI.prev; bNext.textContent = UI.next; bReset.textContent = UI.reset;
+  function renderWalk() {
+    bPrev.disabled = wk <= 0; bNext.disabled = wk >= steps.length - 1; bReset.disabled = wk < 0;
+    if (wk < 0) { wtext.innerHTML = '<span class="wnote">' + UI.begin + '</span>'; return; }
+    var s = steps[wk], cur = E.filter(function (e) { return e.step === s; });
+    var done = E.filter(function (e) { return e.step != null && e.step < s; });
+    var on = {}, curN = {};
+    done.concat(cur).forEach(function (e) { on[e.a.id] = true; on[e.b.id] = true; });
+    cur.forEach(function (e) { curN[e.a.id] = true; curN[e.b.id] = true; });
+    paint(on, cur, done, curN);
+    wtext.innerHTML = '<b>' + UI.step + ' ' + s + ' ' + UI.of + ' ' + steps[steps.length - 1] + '</b> · ' +
+      cur.map(function (e) { return '<code>' + esc(e.a.t) + '</code> → <code>' + esc(e.b.t) + '</code>' + (e.label ? ' · ' + esc(e.label) : '') + (e.note ? '<span class="wnote">' + esc(e.note) + '</span>' : ''); }).join('<br>');
+    // keep the current step in view on narrow screens
+    var canvas = document.getElementById('canvas'), scale = svg.getBoundingClientRect().width / W;
+    if (canvas.scrollWidth > canvas.clientWidth) canvas.scrollTo({ left: Math.max(0, cur[0].mid.x * scale - canvas.clientWidth / 2), behavior: 'smooth' });
+  }
+  function stopWalk() { if (wk >= 0) { wk = -1; renderWalk(); } }
+  if (steps.length) {
+    walkEl.hidden = false; renderWalk();
+    bPrev.addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); selected = null; if (wk > 0) { wk--; renderWalk(); } });
+    bNext.addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); selected = null; if (wk < steps.length - 1) { wk++; renderWalk(); } });
+    bReset.addEventListener('click', function (ev) { ev.stopPropagation(); clearAll(); });
+  }
+
+  // ---- interaction: box = trace, i = explain
   var selected = null, tipFor = null;
   function closeTip() {
     tipFor = null; tip.hidden = true;
+    body.innerHTML = '<p class="hint">' + UI.panelEmpty + '</p>';
     Object.keys(infoEls).forEach(function (k) { infoEls[k].classList.remove('open'); });
   }
-  function clearAll() { selected = null; closeTip(); clearFocus(); }
+  function clearAll() { selected = null; closeTip(); clearFocus(); stopWalk(); }
   function select(id) {
     if (selected === id) { clearAll(); return; }
-    selected = id; focusOn(id);
+    stopWalk(); selected = id; focusOn(id);
     if (tipFor && tipFor !== id) closeTip();
   }
   function explain(id) {
     if (tipFor === id) { closeTip(); return; }
     closeTip();
-    selected = id; focusOn(id);
+    if (wk < 0) { selected = id; focusOn(id); }
     tipFor = id; infoEls[id].classList.add('open');
-    tip.classList.add('pinned'); fill(id); place(id);
+    fill(id); place(id);
   }
-
   Object.keys(nodeEls).forEach(function (id) {
     var g = nodeEls[id];
     g.addEventListener('click', function (ev) { ev.stopPropagation(); select(id); });
@@ -831,10 +1753,160 @@ history/2026-10-02.json   ← манифест, пишется последни�
     });
   });
   document.getElementById('tipx').addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); });
-  document.addEventListener('click', function (ev) { if (!tip.contains(ev.target)) clearAll(); });
-  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { if (tipFor) closeTip(); else clearAll(); } });
+  tip.addEventListener('click', function (ev) { ev.stopPropagation(); });
+  walkEl.addEventListener('click', function (ev) { ev.stopPropagation(); });
+  document.addEventListener('click', function () { clearAll(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { if (tipFor) closeTip(); else clearAll(); return; }
+    if (!steps.length || tipFor || /input|textarea|select/i.test(ev.target.tagName)) return;
+    if (ev.key === 'ArrowRight' && wk < steps.length - 1) { selected = null; wk++; renderWalk(); }
+    if (ev.key === 'ArrowLeft' && wk > 0) { selected = null; wk--; renderWalk(); }
+  });
   window.addEventListener('scroll', function () { if (tipFor) place(tipFor); }, { passive: true });
+  window.addEventListener('resize', function () { if (tipFor) place(tipFor); });
   document.getElementById('canvas').addEventListener('scroll', function () { if (tipFor) place(tipFor); }, { passive: true });
+
+  closeTip();
+
+  // @@EXTRA
+  (function () {
+    if (!steps.length) return;
+    var fig = document.querySelector('figure'), grid = document.createElement('div'), story = document.createElement('ol');
+    grid.className = 'study'; story.className = 'story';
+    fig.parentNode.insertBefore(grid, fig); grid.appendChild(story); grid.appendChild(fig);
+    svg.style.minWidth = '0';
+    function chip(n) {
+      return '<span class="nd" style="--c:' + n.color + '"><span class="nm">' + esc(n.t) + '</span><span class="nt" style="color:' + n.color + '">' + esc(n.chip || '') + '</span>' +
+        '<button type="button" class="si" data-id="' + n.id + '" aria-label="' + esc(UI.explain + ' ' + n.t) + '">i</button></span>';
+    }
+    steps.forEach(function (s, idx) {
+      var es = E.filter(function (e) { return e.step === s; });
+      var li = document.createElement('li'); li.tabIndex = 0;
+      li.innerHTML = '<span class="sn">' + s + '</span><div class="sb">' + es.map(function (e) {
+        return '<div class="mv">' + chip(e.a) + '<span class="ar">' + (e.async ? '⇢' : '→') + '</span>' + chip(e.b) + '</div>' +
+          (e.label ? '<div class="what">' + esc(e.label) + '</div>' : '') + (e.note ? '<p>' + esc(e.note) + '</p>' : '');
+      }).join('') + '</div>';
+      li.addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); selected = null; wk = idx; renderWalk(); });
+      li.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); li.click(); } });
+      story.appendChild(li);
+    });
+    [].forEach.call(story.querySelectorAll('.si'), function (b) {
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); explain(b.getAttribute('data-id')); });
+    });
+    var base = renderWalk;
+    renderWalk = function () {
+      base();
+      [].forEach.call(story.children, function (li, i) { li.classList.toggle('on', i === wk); li.classList.toggle('done', wk >= 0 && i < wk); });
+      var a = story.children[wk]; if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+  })();
+
+  // ---- map: fills the screen, drag to move, zoom, expand to full screen
+  (function () {
+    var canvas = document.getElementById('canvas'), fig = canvas.parentNode, root = document.documentElement;
+    var bar = document.createElement('div'); bar.className = 'mapbar';
+    bar.innerHTML = '<button type="button" data-z="out" aria-label="' + esc(UI.zoomOut) + '">−</button><span class="zl"></span>' +
+      '<button type="button" data-z="in" aria-label="' + esc(UI.zoomIn) + '">+</button>' +
+      '<button type="button" data-z="fit">' + esc(UI.fit) + '</button><button type="button" data-z="one">100%</button>' +
+      '<span class="mh">' + esc(UI.panHint) + '</span><button type="button" data-z="exp" class="exp">' + esc(UI.expand) + '</button>';
+    fig.insertBefore(bar, canvas);
+    svg.style.minWidth = '0';
+    var scale = 1;
+    function apply(s, cx, cy) {
+      s = Math.max(0.25, Math.min(3, s));
+      if (cx == null) { cx = canvas.clientWidth / 2; cy = canvas.clientHeight / 2; }
+      var ux = (canvas.scrollLeft + cx) / scale, uy = (canvas.scrollTop + cy) / scale;
+      scale = s;
+      svg.style.width = Math.round(W * s) + 'px'; svg.style.height = Math.round(H * s) + 'px';
+      canvas.scrollLeft = ux * s - cx; canvas.scrollTop = uy * s - cy;
+      bar.querySelector('.zl').textContent = Math.round(s * 100) + '%';
+      if (tipFor) place(tipFor);
+    }
+    function fit() { apply(Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25)); canvas.scrollLeft = 0; canvas.scrollTop = 0; }
+    function setFull(on) {
+      root.classList.toggle('mapfull', on);
+      bar.querySelector('.exp').textContent = on ? UI.collapse : UI.expand;
+      fit();
+    }
+    bar.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var b = ev.target.closest('button'); if (!b) return;
+      var z = b.getAttribute('data-z');
+      if (z === 'in') apply(scale * 1.25); else if (z === 'out') apply(scale / 1.25);
+      else if (z === 'fit') fit(); else if (z === 'one') apply(1);
+      else if (z === 'exp') setFull(!root.classList.contains('mapfull'));
+    });
+    canvas.addEventListener('wheel', function (ev) {
+      if (!ev.ctrlKey && !ev.metaKey) return;
+      ev.preventDefault();
+      var r = canvas.getBoundingClientRect();
+      apply(scale * (ev.deltaY < 0 ? 1.12 : 1 / 1.12), ev.clientX - r.left, ev.clientY - r.top);
+    }, { passive: false });
+    // drag to move (mouse); touch keeps its native scrolling
+    var drag = null, moved = false;
+    canvas.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
+      drag = { x: ev.clientX, y: ev.clientY, l: canvas.scrollLeft, t: canvas.scrollTop }; moved = false;
+    });
+    window.addEventListener('pointermove', function (ev) {
+      if (!drag) return;
+      var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (!moved && Math.abs(dx) + Math.abs(dy) > 5) { moved = true; canvas.classList.add('panning'); }
+      if (moved) { canvas.scrollLeft = drag.l - dx; canvas.scrollTop = drag.t - dy; }
+    });
+    window.addEventListener('pointerup', function () {
+      drag = null; canvas.classList.remove('panning');
+      setTimeout(function () { moved = false; }, 0);
+    });
+    canvas.addEventListener('click', function (ev) { if (moved) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+    document.addEventListener('keydown', function (ev) {
+      if (/input|textarea|select/i.test(ev.target.tagName)) return;
+      if (ev.key === 'Escape' && !tipFor && root.classList.contains('mapfull')) { setFull(false); ev.stopPropagation(); }
+      if (ev.key === '+' || ev.key === '=') apply(scale * 1.25);
+      if (ev.key === '-') apply(scale / 1.25);
+    }, true);
+    // keep the step you are on in the middle of the map
+    var rw = renderWalk;
+    renderWalk = function () {
+      rw();
+      if (wk < 0) return;
+      var cur = E.filter(function (e) { return e.step === steps[wk]; });
+      if (!cur.length) return;
+      var x = 0, y = 0;
+      cur.forEach(function (e) { x += (e.a.x + e.a.w / 2 + e.b.x + e.b.w / 2) / 2; y += (e.a.y + e.a.h / 2 + e.b.y + e.b.h / 2) / 2; });
+      x /= cur.length; y /= cur.length;
+      canvas.scrollTo({ left: x * scale - canvas.clientWidth / 2, top: y * scale - canvas.clientHeight / 2, behavior: 'smooth' });
+    };
+    // open readable: fit, but never below 80%; Fit shows the whole map
+    apply(Math.max(0.8, Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25))); canvas.scrollLeft = 0; canvas.scrollTop = 0;
+    window.addEventListener('resize', function () { if (root.classList.contains('mapfull')) fit(); });
+  })();
+  // /@@EXTRA
+
+  // ---- explanation placement: beside the box, or docked side panel (remembered per browser)
+  var docked = false, db = document.getElementById('dock');
+  try { docked = localStorage.getItem('dataflow-dock') === '1'; } catch (x) { /* storage blocked */ }
+  function setDock(on) {
+    docked = on; document.documentElement.classList.toggle('dock', on);
+    db.textContent = on ? UI.explainPanel : UI.explainBeside;
+    try { localStorage.setItem('dataflow-dock', on ? '1' : '0'); } catch (x) { /* storage blocked */ }
+    if (tipFor) place(tipFor);
+  }
+  setDock(docked);
+  db.addEventListener('click', function (ev) { ev.stopPropagation(); setDock(!docked); });
+
+  // ---- theme toggle: auto → light → dark (remembered per browser)
+  var themes = ['auto', 'light', 'dark'], tb = document.getElementById('theme'), cur = 'auto';
+  try { cur = localStorage.getItem('dataflow-theme') || 'auto'; } catch (x) { /* storage blocked */ }
+  function setTheme(t) {
+    cur = t; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    tb.textContent = (UI.theme || 'Theme') + ': ' + t;
+    try { localStorage.setItem('dataflow-theme', t); } catch (x) { /* storage blocked */ }
+  }
+  setTheme(themes.indexOf(cur) >= 0 ? cur : 'auto');
+  tb.addEventListener('click', function (ev) { ev.stopPropagation(); setTheme(themes[(themes.indexOf(cur) + 1) % 3]); });
+
+  if (errors.length) document.getElementById('errors').innerHTML = '<div class="err"><b>FLOW errors</b><br>' + errors.map(esc).join('<br>') + '</div>';
 })();
 </script>
 </body>

@@ -223,7 +223,7 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">relator · scope: system — Dinheiro (budget, contracts, EU funds, tenders) · commit 8261491 + uncommitted work · generated 2026-10-26</div>
+  <div class="meta">relator · scope: system — Dinheiro (budget, contracts, EU funds, tenders) · commit 0e47e1b · generated 2026-10-27</div>
   <h1>How public-money files become the Finanças, Mercado and Concorrência pages</h1>
   <p class="lede">It starts at twelve inputs: the Entidade Orçamental and IMPIC datasets on dados.gov.pt, Eurostat, Parliament's budget files, the EU-funds workbooks (PRR, PT2030), the SIOE register of public bodies and the CNE election pages. It ends at <code>/orcamento</code>, <code>/financas</code>, <code>/contratos</code>, <code>/entidade/:nif</code>, <code>/mercado</code> and <code>/concorrencia</code>. Five <code>run.mjs</code> steps do the work (3 to 7 of 12); all five are optional: a failure keeps yesterday's copy and turns the job red, it never stops the Parliament data.</p>
 <!-- /@@HEADER -->
@@ -523,7 +523,7 @@ const FLOW = {
     "libbaro",
     "concursos"
    ],
-   "src": "tools/lib/base.mjs:254"
+   "src": "tools/lib/base.mjs:258"
   },
   {
    "id": "libent",
@@ -790,7 +790,7 @@ const FLOW = {
    "s": "/financas · the hub (/dinheiro redirects)",
    "tip": "<p>The Finanças landing page: one tile per screen (Orçamento, Contratos, Entidades, Mercado, Concorrência) with its headline numbers, read from <code>budget.json<\/code>, <code>concursos.json<\/code> and seven <code>derived/<\/code> files (index, barometro, categorias, tutelas, agenda index, entidades-lista, fundos).<\/p>",
    "change": "new",
-   "src": "web/src/app/features/financas/financas.component.ts:107"
+   "src": "web/src/app/features/financas/financas.component.ts:84"
   },
   {
    "id": "ucontr",
@@ -812,7 +812,7 @@ const FLOW = {
    "s": "/entidades · the sortable list",
    "tip": "<p>Every entity with a page, sortable and filterable, from <code>entidades-lista.json<\/code>. A row opens <code>/entidade/:nif<\/code>.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/financas/entidades.component.ts:225"
+   "src": "web/src/app/features/financas/entidades.component.ts:252"
   },
   {
    "id": "uent",
@@ -834,7 +834,7 @@ const FLOW = {
    "s": "/concorrencia · the Barómetro",
    "tip": "<p>One question per figure (<code>figure-b1<\/code> … <code>figure-b15<\/code>), from <code>barometro.json<\/code> and <code>categorias.json<\/code>. <code>barometro-embed.component.ts<\/code> serves one figure alone at <code>/barometro/embed/:id<\/code> for other sites. <code>/barometro<\/code> redirects here.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/barometro/barometro.component.ts:43"
+   "src": "web/src/app/features/barometro/barometro.component.ts:44"
   },
   {
    "id": "upainel",
@@ -845,7 +845,7 @@ const FLOW = {
    "s": "/mercado · Agenda + open tenders",
    "tip": "<p>One panel whose four charts cross-filter each other (<code>painel.json<\/code>), the contracts ending soon per district (<code>agenda/&lt;slug&gt;.json<\/code>, loaded on demand) and the open tenders (<code>concursos.json<\/code>). Rules shown on screen live in <code>agenda.rules.ts<\/code> and <code>concursos.rules.ts<\/code>. <code>/agenda<\/code> redirects to <code>/mercado#contratos<\/code>.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/painel/painel.component.ts:327"
+   "src": "web/src/app/features/painel/painel.component.ts:361"
   },
   {
    "id": "ufollow",
@@ -856,7 +856,7 @@ const FLOW = {
    "s": "/seguir · followed entities",
    "tip": "<p>Lists the NIFs kept in <code>localStorage<\/code> (<code>relator.follow.v1<\/code>), loads each one's shard and shows what changed since the last visit (<code>markSeen()<\/code>). Nothing leaves the browser.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/follow/follow.component.ts:128"
+   "src": "web/src/app/features/follow/follow.component.ts:137"
   }
  ],
  "edges": [
