@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-27T10:47:22.714Z",
+  "generatedAt": "2026-10-28T09:26:58.009Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -32,7 +32,7 @@
       "id": "ar-oe-alteracoes-2026:bfc962e80ea2",
       "name": "Assembleia da República · Orçamento do Estado 2026: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=01i7R5gbcD7hyngAQSodWFXLjL7LED5H2wOfdtYNRoXe09%2fFnIO1JuNjE96InrX54Jc%2fQ%2fJLUSq71dYBpIRd7ZFCOSxKrDV7Gcwb44hATl8da8dATsjOdKlkEgi43VMmeFNNIUJLNyx%2bWhpYVbU0x%2b32%2bkY20XsHmZLB3qVlSingFSPWJS7zn9WFSTi%2bRyehsEhTO7bM%2b7iscH2g3p3AscP81voQAtAdQJpO3SK87p1KdyoFi2FypOsg%2flPHf1FVA37a2tcwLvu6eKpRAdcis12G4neEUb0TXTZf0Ih%2bSmH8aE98aF1O98Q0ov9VBqzMYKxEznGOEoMbgL%2f0xKWHmGrDVU%2fyUspocQHl3yeOWHge9fokIPg3EWPOtWeML9m%2fRoOB8Zp5KL4OyTOYbTS2OwRjMAqmozNg%2fnvrWAJAgoDvDT4mtviH1TEY28dwMroO&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=JGcvUiKhNkqD2iwZeBnRxZOfETne4hgd%2bc9cw35JZ2on%2bv5bh2LEugfRQsqJAhsjAHMy77MNXdUFSRoencOd%2bp9jIw0sw76Q3ZwHt8ewSuuNbIWW79iUrA%2fkA%2b2Cyyb34k93F0tfmRYtE5728OtCEBmjk6vejSB2wGdZXwEXE%2b5tcjw6TGIyPC%2fRzX9XTHCZwdjkEVbayHkUee8HNqEm%2fs4ya0LA6SIKO%2boJ%2bzswl1Lkv8TP2X2GREVaP%2fvfFVAInaQ8YjocdbfQIXRF49e6Gcqw1gVi0%2fjMRxlSGzPgqqYVrxU%2fFjrx88sIfETUjyibUvPKy3okXS%2brT0mbCIxqOnhCpbZeAAGmqv06etoKl5hfkk0Qk%2fAOUyXEHq41XODbobj3nK783RKWclpUrju7BZuRUOxnsJOwC8tohQtDgeEJHnf4ZaKXd69HJNdPAjJZ&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -40,7 +40,7 @@
       "copy": "data/raw/bfc962e80ea2-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6925364,
       "sha256": "bfc962e80ea299895cc8ca4a6238cd0a3f5d37c3e19f660f03d732e4d5ca5d48",
-      "fetchedAt": "2026-10-27T10:47:22.619Z"
+      "fetchedAt": "2026-10-28T09:26:57.922Z"
     }
   ],
   "budgets": [
