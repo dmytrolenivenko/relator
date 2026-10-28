@@ -61,10 +61,25 @@ const unescapeXml = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/
 const apiUrl = key => `${endpoint}/${config.bucket}/${key}`;
 const readUrl = key => `${publicUrl}/${key.split('/').map(encodeURIComponent).join('/')}`;
 
+/**
+ * A network hiccup (a reset connection, a timeout) in the middle of hundreds of uploads must not end the run: retried a few times.
+ * Safe for every call here: uploads are create-only (a repeat answers 412, "já existia") and the rest are reads.
+ * An HTTP answer, even an error one, is returned as it is: only a failed connection is retried.
+ */
+async function retrying(call, what) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await call(); } catch (err) {
+      if (attempt >= 4) throw err;
+      console.log(`↻ ${what}: ${err.cause?.code ?? err.message} (tentativa ${attempt} de 4)`);
+      await new Promise(r => setTimeout(r, 2000 * attempt));
+    }
+  }
+}
+
 async function s3(method, key, body, extraHeaders = {}) {
   const url = apiUrl(key);
   const headers = signS3({ method, url, headers: extraHeaders, body: body ?? '', accessKeyId, secretAccessKey });
-  return fetch(url, { method, headers, body });
+  return retrying(() => fetch(url, { method, headers, body }), `${method} ${key.split('/').pop()}`);
 }
 
 /** Every file in original/, key → bytes: the site's Histórico lists them all (filled by archivedNames, then by uploads). */
@@ -161,9 +176,13 @@ for (const f of files.values()) {
   else console.log('arquivado ', key, buf.length, 'bytes', gzip ? `(gzip: ${body.length})` : '');
 
   // What a reader downloads must be exactly what we checked.
-  const back = await fetch(readUrl(key));
+  // (The read-back, body included, is one retried unit: a connection reset while the file is being read is as transient as one at the start.)
+  const back = await retrying(async () => {
+    const res = await fetch(readUrl(key));
+    return { ok: res.ok, status: res.status, bytes: res.ok ? Buffer.from(await res.arrayBuffer()) : null };
+  }, `ler ${nameOf(f)}`);
   if (!back.ok) throw new Error(`Archived ${key} is not readable at ${readUrl(key)}: HTTP ${back.status}`);
-  if (sha256(Buffer.from(await back.arrayBuffer())) !== f.sha256) throw new Error(`Archived ${key} does not match its fingerprint when read back. Investigate.`);
+  if (sha256(back.bytes) !== f.sha256) throw new Error(`Archived ${key} does not match its fingerprint when read back. Investigate.`);
   archived[f.sha256] = readUrl(key);
   everything.set(key, body.length); // stored size, same as the bucket listing reports on later runs
   uploaded++;
