@@ -34,46 +34,71 @@ jobs:
           cache-dependency-path: web/package-lock.json
 
       # Every flag in web/src/app/core/flags/flag-catalog.ts writes a whole sentence (no npm install needed).
-      - name: Check flag sentences
+      - name: '1/8 · Check flag sentences (flag-catalog.ts)'
+        id: flags
         run: node tools/check-flags.mjs
 
-      - name: Tests (data rules)
+      - name: '2/8 · Check the data rules (npm test)'
+        id: tests
         run: npm test
 
       # The pages built from the Portal BASE zips (web/public/derived, not committed). The test site has its own cache (a branch's caches are
       # not shared with release): the first run is slow, later ones of the same month hit it. It does not run contracts.mjs, so the zips may be
       # newer than the committed /contratos: that only warns here (VP_DERIVED_STANDALONE).
-      - name: Derived cache key
+      - name: '3/8 · Work out the monthly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
 
-      - name: Derived pages (cache)
+      - name: '3/8 · Restore derived pages from cache (a miss = rebuilt next step)'
         id: dcache
         uses: actions/cache@v4
         with:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
 
-      - name: Derived pages (build)
+      - name: '4/8 · Build derived pages (company pages, Agenda, Barómetro; slow on a cache miss)'
+        id: derived
         run: node --max-old-space-size=4096 tools/derived.mjs || [ $? -eq 3 ]
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
           VP_DERIVED_STANDALONE: '1'
           VP_DERIVED_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
 
-      - name: Build
+      - name: '5/8 · Build the site (Angular)'
+        id: build
         run: |
           npm --prefix web ci
           npm --prefix web run build
 
       # The test site must stay out of search engines (Workers static assets read _headers).
-      - name: No indexing
+      - name: '6/8 · Mark the test site noindex'
+        id: noindex
         run: |
           printf '\n/*\n  X-Robots-Tag: noindex\n' >> web/dist/relator-web/browser/_headers
 
       # Uploads a new version without deploying it; --preview-alias keeps the same address.
-      - name: Upload preview
+      - name: '7/8 · Upload the test version to Cloudflare (preview alias "master"; live site untouched)'
+        id: upload
         run: npx --yes wrangler@4.147.0 versions upload --preview-alias master
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # Always runs: one table on the run's summary page saying which step passed, failed or was skipped.
+      - name: '8/8 · Run summary'
+        if: always()
+        run: |
+          {
+            echo '## Test site (master)'
+            echo
+            echo '| Step | Result | If it failed |'
+            echo '|---|---|---|'
+            echo '| 1 Flag sentences | ${{ steps.flags.outcome }} | a flag in flag-catalog.ts has no full sentence |'
+            echo '| 2 Data rules | ${{ steps.tests.outcome }} | a rule broke: fix the code |'
+            echo '| 4 Derived pages | ${{ steps.derived.outcome }} | the Portal BASE zips could not be read or built |'
+            echo '| 5 Build | ${{ steps.build.outcome }} | Angular build error; the log names the file |'
+            echo '| 6 Noindex | ${{ steps.noindex.outcome }} | the built site folder is missing |'
+            echo '| 7 Upload | ${{ steps.upload.outcome }} | Cloudflare token/account secrets |'
+            echo
+            echo 'success = done, failure = this is where it broke, skipped = an earlier step failed.'
+          } >> "$GITHUB_STEP_SUMMARY"

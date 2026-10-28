@@ -55,24 +55,26 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
-      - name: Tests (data rules)
+      - name: '1/10 · Check the data rules (npm test)'
+        id: tests
         run: npm test
 
       # web/public/derived (the company pages, the Agenda, the Barómetro) is not committed: it is built from the same zips as /contratos
       # and kept in the Actions cache for the month (tools/derived-key.mjs). A hit downloads nothing; a miss (a new month, a branch's first
       # run, an evicted entry) refreshes contracts and derived together so /contratos and /entidade always cite the same files.
-      - name: Derived cache key
+      - name: '2/10 · Work out the monthly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
 
-      - name: Derived pages (cache)
+      - name: '3/10 · Restore derived pages from cache (a miss = rebuilt in step 4)'
         id: dcache
         uses: actions/cache@v4
         with:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
 
-      - name: Data (run + archive)
+      # Opens as 12 collapsible blocks "── [n/12] script.mjs — what it does": the failing one stays open, with the script's own error.
+      - name: '4/10 · Download official data, rebuild it, archive raw copies (12 scripts)'
         id: data
         if: ${{ !inputs.skip_data }}
         run: npm run data
@@ -86,7 +88,8 @@ jobs:
 
       # A day the data changed: a copy of the ready data in R2 (history/<date>/), for statistics over
       # the years. Runs every day anyway, to rewrite the list of saved days (history.json).
-      - name: History
+      - name: '5/10 · Save a dated copy of the data in R2 (history/)'
+        id: history
         if: ${{ !inputs.skip_data }}
         run: npm run history
         env:
@@ -96,7 +99,8 @@ jobs:
 
       # Only when the data changed (run.mjs decides). A day with only new check times is
       # deployed (the site shows today's "Verificado") but not committed: git history dates changes.
-      - name: Commit data
+      - name: '6/10 · Commit the changed data to release (skipped when nothing changed)'
+        id: commit
         if: steps.data.outputs.changed == 'true'
         run: |
           git config user.name 'github-actions[bot]'
@@ -111,12 +115,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      - name: Build
+      - name: '7/10 · Build the site (Angular)'
+        id: build
         run: |
           npm --prefix web ci
           npm --prefix web run build
 
-      - name: Deploy
+      - name: '8/10 · Deploy to Cloudflare Workers (this is the step that makes it live)'
+        id: deploy
         # Pinned: the token below must not run whatever wrangler npm has today.
         run: npx --yes wrangler@4.147.0 deploy
         env:
@@ -125,7 +131,8 @@ jobs:
 
       # Data published with a flag (gathered by tools/run.mjs into .data-flags.md): one open issue while
       # there are any (GitHub emails the owner), updated only when the list changes, closed when it is empty.
-      - name: Report flagged data
+      - name: '9/10 · Report flagged data (GitHub issue)'
+        id: flags
         if: ${{ !inputs.skip_data }}
         run: |
           [ -f .data-flags.md ] || exit 0
@@ -148,7 +155,8 @@ jobs:
 
       # An optional data step (budget, contracts) failed: the site was deployed with the rest of today's data and
       # yesterday's copy of those pages. Fail the job here, after the deploy, so GitHub and Healthchecks still alert.
-      - name: Report kept data
+      - name: '10/10 · Fail if an optional data step was skipped (runs after the deploy)'
+        id: kept
         if: ${{ !inputs.skip_data }}
         run: |
           [ -s .data-skipped.md ] || exit 0
@@ -156,13 +164,36 @@ jobs:
           cat .data-skipped.md
           exit 1
 
-      - name: Ping Healthchecks
+      - name: Ping Healthchecks (job OK)
         run: curl -fsS -m 10 --retry 3 "$HC_PING_URL"
         env:
           HC_PING_URL: ${{ secrets.HC_PING_URL }}
 
+      # Always runs: one table on the run's summary page saying which step passed, failed or was skipped, and what a failure there means.
+      - name: Run summary
+        if: always()
+        run: |
+          {
+            echo '## Daily data refresh'
+            echo
+            echo '| Step | Result | If it failed |'
+            echo '|---|---|---|'
+            echo '| 1 Data rules (npm test) | ${{ steps.tests.outcome }} | a rule broke: fix the code; nothing was downloaded |'
+            echo '| 4 Official data | ${{ steps.data.outcome }} | an official site is down or a file changed: open the step, find the failing `── [n/12]` block. The site keeps yesterday data |'
+            echo '| 5 History (R2) | ${{ steps.history.outcome }} | R2 bucket or VP_R2_* secrets |'
+            echo '| 6 Commit data | ${{ steps.commit.outcome }} | push to release refused (branch protection?) |'
+            echo '| 7 Build | ${{ steps.build.outcome }} | Angular build error; the log names the file |'
+            echo '| 8 Deploy | ${{ steps.deploy.outcome }} | Cloudflare token/account secrets |'
+            echo '| 9 Flag issue | ${{ steps.flags.outcome }} | the gh issue call failed |'
+            echo '| 10 Optional data | ${{ steps.kept.outcome }} | an optional script failed; site deployed with its published copy (see warnings in step 4) |'
+            echo
+            echo 'success = done, failure = this is where it broke, skipped = an earlier step failed (or not needed today), cancelled = timeout/cancel.'
+            echo
+            echo 'Data changed today: ${{ steps.data.outputs.changed || 'n/a' }}'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # Any step failed: alert now, not after the check's period and grace run out.
-      - name: Ping Healthchecks (fail)
+      - name: Ping Healthchecks (job FAILED)
         if: failure()
         run: curl -fsS -m 10 --retry 3 "$HC_PING_URL/fail"
         env:
