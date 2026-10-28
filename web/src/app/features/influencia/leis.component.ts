@@ -15,6 +15,7 @@ import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { ConsultCalendarComponent } from './consult-calendar.component';
 import { LawFootprintComponent } from './law-footprint.component';
+import { ResumoComponent } from '../initiatives/resumo.component';
 import { Law, inForce, lawPath, lawsOf } from './laws';
 import { counted, cutWords, dayMonth, nf, phoneSignal, ptDate, todayIso } from './influencia.util';
 import { LIST_PAGE } from '../../core/list-page';
@@ -78,7 +79,7 @@ const FIRST = LIST_PAGE, PAGE = LIST_PAGE;
 @Component({
   selector: 'vp-leis',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, BarsComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, FilterSheetComponent],
+  imports: [RouterLink, SourceChipComponent, InfoComponent, BarsComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" [screen]="m().screen" [files]="[file()]">
@@ -119,6 +120,8 @@ const FIRST = LIST_PAGE, PAGE = LIST_PAGE;
                 </div>
                 <button type="button" class="link" (click)="peek.set(null)">Fechar</button>
               </div>
+              <!-- E3: what the law would change, in plain words, before who was heard (AI, labelled; nothing when there is no checked summary). -->
+              <vp-resumo [iniId]="p.id" />
               <vp-law-footprint [iniId]="p.id" [bare]="true" />
               <button type="button" class="link" (click)="open(p.id)">Ver na lista ›</button>
             </div>
@@ -184,6 +187,7 @@ const FIRST = LIST_PAGE, PAGE = LIST_PAGE;
                 @if (opened() === l.id) {
                   <div class="panel open">
                     <p class="ph-id">{{ l.kind }} · {{ mode() === 'vigor' ? 'publicada a ' + ptDate(l.diploma?.date ?? l.stage?.date) : 'último registo ' + ptDate(l.last) }}</p>
+                    <vp-resumo [iniId]="l.id" />
                     <vp-law-footprint [iniId]="l.id" [bare]="true" />
                   </div>
                 }
