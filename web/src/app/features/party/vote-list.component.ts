@@ -5,8 +5,9 @@ import { SourceRef } from '../../core/models/party.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VoteCardComponent } from '../votes/vote-card.component';
+import { LIST_PAGE } from '../../core/list-page';
 
-const PAGE = 5;
+const PAGE = LIST_PAGE;
 
 /** The votes behind a colour of "Como vota": the site's vote row (compact), newest first. */
 @Component({

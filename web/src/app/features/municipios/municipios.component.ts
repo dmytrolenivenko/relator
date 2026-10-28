@@ -16,10 +16,11 @@ import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { MunicipioInlineComponent } from './municipio-inline.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { LIST_PAGE } from '../../core/list-page';
 
 /** "Município de Faro", "Câmara Municipal da Calheta" → "Faro", "Calheta": the place, which is what a reader looks for. */
 /** Rows per screenful. */
-const PAGE = 10;
+const PAGE = LIST_PAGE;
 const place = (name: string): string => name.replace(/^(município|câmara municipal)\s+(de|da|do|das|dos)\s+/i, '');
 
 /**
@@ -221,7 +222,7 @@ export class MunicipiosComponent {
     const max = Math.max(1, ...list.map(key));
     return list.map((m, i) => ({ m, pct: 100 * key(m) / max, pos: i + 1 }));
   });
-  /** Ten at a time ("Ver mais" adds ten); a município opened further down is always shown. New filters start again at ten. */
+  /** The site's list size at a time (5 on a phone, 10 on a PC); a município opened further down is always shown. New filters start again there. */
   readonly PAGE = PAGE;
   readonly min = Math.min;
   readonly count = signal(PAGE);

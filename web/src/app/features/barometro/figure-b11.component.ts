@@ -23,16 +23,16 @@ import { byCode, eurM, nf, pct, receiptItems, share, yearLabel } from './baromet
       @if (v(); as x) {
         <div class="strip">
           @if (!x.partYear) {
-            <div><span class="strip-n">{{ pct(x.afterYear.n, x.contracts) }}</span><span class="strip-l">publicados só depois de 31 de dezembro de {{ x.year }}</span></div>
+            <div><span class="strip-n">{{ pct(x.afterYear.n, x.contracts) }}</span><span class="strip-l">publicados depois do fim do ano</span></div>
           }
-          <div><span class="strip-n">{{ x.lag.median ?? '—' }} dias</span><span class="strip-l">mediana entre a assinatura e a publicação</span></div>
-          <div><span class="strip-n">{{ pct(x.lag.over, x.lag.n) }}</span><span class="strip-l">publicados mais de {{ it.lagDays }} dias depois da assinatura</span></div>
+          <div><span class="strip-n">{{ x.lag.median ?? '—' }} dias</span><span class="strip-l">mediana até publicar</span></div>
+          <div><span class="strip-n">{{ pct(x.lag.over, x.lag.n) }}</span><span class="strip-l">mais de {{ it.lagDays }} dias até publicar</span></div>
         </div>
         <ul class="sentences">
           @if (!x.partYear) {
             <li>{{ nf(x.afterYear.n) }} contratos de {{ x.year }} ({{ pct(x.afterYear.n, x.contracts) }}), no valor de {{ eurM(x.afterYear.euros) }}, foram publicados só depois do fim desse ano; entre os {{ nf(x.contracts) }} contratos do ficheiro.</li>
           }
-          <li>Em metade dos contratos a publicação demorou até {{ x.lag.median ?? '—' }} dias; em três quartos até {{ x.lag.p75 ?? '—' }}; em nove em cada dez até {{ x.lag.p90 ?? '—' }}.</li>
+          <li>Em metade dos contratos a publicação demorou até {{ x.lag.median ?? '—' }} dias depois da assinatura; em três quartos até {{ x.lag.p75 ?? '—' }}; em nove em cada dez até {{ x.lag.p90 ?? '—' }}.</li>
           <li>{{ nf(x.afterEnd.n) }} contratos ({{ pct(x.afterEnd.n, x.afterEnd.of) }} dos {{ nf(x.afterEnd.of) }} com fim previsto), no valor de {{ eurM(x.afterEnd.euros) }}, foram publicados depois da data de fim prevista.</li>
         </ul>
         <p class="hint">Contratos que nunca foram publicados não constam do ficheiro e não entram nestas contas. @if (x.negative) { {{ nf(x.negative) }} contratos têm data de publicação anterior à de celebração e ficam fora das contas de dias. } O fim previsto é a data de celebração mais o prazo de execução: pode não coincidir com o fim real.</p>

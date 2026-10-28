@@ -15,8 +15,10 @@ import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { ConsultCalendarComponent } from './consult-calendar.component';
 import { LawFootprintComponent } from './law-footprint.component';
+import { ResumoComponent } from '../initiatives/resumo.component';
 import { Law, inForce, lawPath, lawsOf } from './laws';
 import { counted, cutWords, dayMonth, nf, phoneSignal, ptDate, todayIso } from './influencia.util';
+import { LIST_PAGE } from '../../core/list-page';
 
 /** Leis: the laws in force. Em discussão: the ones still on their way (and, one click away, the ones that stopped). */
 type Mode = 'vigor' | 'discussao';
@@ -64,7 +66,7 @@ const MODES: Record<Mode, {
 const ORDERS = [{ key: '', label: 'Mais recentes' }, { key: 'ouvidas', label: 'Mais ouvidas' }];
 /** Laws drawn in the chart, the most heard first. */
 const BARS = 40;
-const FIRST = 15, PAGE = 15;
+const FIRST = LIST_PAGE, PAGE = LIST_PAGE;
 
 /**
  * Leis (/leis) and Em discussão (/em-discussao): one component, two cards (route data `mode`). Each law with its footprint
@@ -77,7 +79,7 @@ const FIRST = 15, PAGE = 15;
 @Component({
   selector: 'vp-leis',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, BarsComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, FilterSheetComponent],
+  imports: [RouterLink, SourceChipComponent, InfoComponent, BarsComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FilterSheetComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" [screen]="m().screen" [files]="[file()]">
@@ -118,6 +120,8 @@ const FIRST = 15, PAGE = 15;
                 </div>
                 <button type="button" class="link" (click)="peek.set(null)">Fechar</button>
               </div>
+              <!-- E3: what the law would change, in plain words, before who was heard (AI, labelled; nothing when there is no checked summary). -->
+              <vp-resumo [iniId]="p.id" />
               <vp-law-footprint [iniId]="p.id" [bare]="true" />
               <button type="button" class="link" (click)="open(p.id)">Ver na lista ›</button>
             </div>
@@ -183,6 +187,7 @@ const FIRST = 15, PAGE = 15;
                 @if (opened() === l.id) {
                   <div class="panel open">
                     <p class="ph-id">{{ l.kind }} · {{ mode() === 'vigor' ? 'publicada a ' + ptDate(l.diploma?.date ?? l.stage?.date) : 'último registo ' + ptDate(l.last) }}</p>
+                    <vp-resumo [iniId]="l.id" />
                     <vp-law-footprint [iniId]="l.id" [bare]="true" />
                   </div>
                 }
@@ -329,12 +334,12 @@ export class LeisComponent {
     const asked = l.reduce((s, x) => s + x.asked, 0), got = l.reduce((s, x) => s + x.got, 0);
     return this.mode() === 'vigor' ? [
       { n: nf(l.length), label: 'leis publicadas nesta legislatura', info: 'Leis e resoluções que chegaram à publicação no Diário da República (ou da Assembleia, para as resoluções) e em que alguém foi ouvido, pela regra do percurso de cada iniciativa.' },
-      { n: nf(got), label: `pareceres recebidos, de ${nf(asked)} pedidos`, info: 'Antes de cada lei ser aprovada. Um pedido sem parecer na lista quer dizer só que o ficheiro de Iniciativas não regista um parecer recebido.' },
-      { n: nf(l.filter(changed).length), label: 'mudaram na comissão antes da votação', info: 'Leis com propostas de alteração ou um texto de substituição registados pela comissão, cada um com o documento oficial e o partido que o assina. Abra a lei para ver o quadro comparativo e como votou cada grupo.' }
+      { n: nf(got), label: 'pareceres recebidos', info: `De ${nf(asked)} pedidos, antes de cada lei ser aprovada. Um pedido sem parecer na lista quer dizer só que o ficheiro de Iniciativas não regista um parecer recebido.` },
+      { n: nf(l.filter(changed).length), label: 'mudaram na comissão', info: 'Leis com propostas de alteração ou um texto de substituição registados pela comissão antes da votação, cada um com o documento oficial e o partido que o assina. Abra a lei para ver o quadro comparativo e como votou cada grupo.' }
     ] : [
       { n: nf(going.length), label: 'leis a caminho', info: 'Ainda sem fim no percurso: na comissão, na generalidade, na especialidade, na votação final ou no Presidente da República.' },
-      { n: nf(going.filter(x => x.consultation?.state === 'Aberta').length), label: 'abertas hoje à opinião de todos', info: 'Em apreciação pública na data de hoje do seu dispositivo: qualquer pessoa ou organização pode enviar a sua opinião ao Parlamento.' },
-      { n: nf(going.reduce((s, x) => s + x.heard, 0)), label: 'pareceres, contributos, audições e audiências até agora' }
+      { n: nf(going.filter(x => x.consultation?.state === 'Aberta').length), label: 'abertas à opinião hoje', info: 'Em apreciação pública na data de hoje do seu dispositivo: qualquer pessoa ou organização pode enviar a sua opinião ao Parlamento.' },
+      { n: nf(going.reduce((s, x) => s + x.heard, 0)), label: 'pareceres e audições', info: 'Pareceres, contributos, audições e audiências registados até agora, somados em todas as leis a caminho.' }
     ];
   });
 

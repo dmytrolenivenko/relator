@@ -189,6 +189,8 @@ export const routes: Routes = [
   // Old addresses, now tabs of Sobre: "/dados" was Como funciona, "/dados#fontes" was Fontes.
   { path: 'dados', redirectTo: ({ fragment }) => inject(Router).createUrlTree(['/sobre'], { fragment: fragment || 'como-funciona' }) },
   { path: 'como-funciona', redirectTo: () => inject(Router).createUrlTree(['/sobre'], { fragment: 'como-funciona' }) },
+  // The address people type or cite for the method: the Método tab of Sobre.
+  { path: 'metodologia', redirectTo: () => inject(Router).createUrlTree(['/sobre'], { fragment: 'metodo' }) },
   {
     path: 'sobre',
     loadComponent: () => import('./features/about/about.component').then(m => m.AboutComponent),

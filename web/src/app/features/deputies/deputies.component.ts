@@ -22,6 +22,7 @@ import { ptDate } from '../votes/vote-receipts';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { PickComponent, PickOption } from '../../shared/pick.component';
+import { LIST_PAGE } from '../../core/list-page';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
 
@@ -445,8 +446,8 @@ export class DeputiesComponent {
   readonly subset = signal<{ label: string; ids: Set<string> } | null>(null);
   readonly filtered = computed(() => !!(this.query().trim() || this.party() || this.district() || this.subset()));
   readonly partyGroup = computed(() => this.groups().find(g => g.code === this.party()) ?? null);
-  /** Rows shown: 5 (the site's list size), plus 5 per "Ver mais"; back to 5 whenever the list changes. */
-  readonly page = 5;
+  /** Rows shown: the site's list size (5 on a phone, 10 on a PC), as many more per "Ver mais"; back to it whenever the list changes. */
+  readonly page = LIST_PAGE;
   readonly limit = signal(this.page);
   private readonly resetLimit = effect(() => {
     this.list();

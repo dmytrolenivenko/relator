@@ -17,8 +17,9 @@ import { InitiativeListComponent } from '../party/initiative-list.component';
 import { NO_THEME } from '../votes/vote-receipts';
 import { MonthPick, MonthsComponent } from './months.component';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
+import { LIST_PAGE } from '../../core/list-page';
 
-const PAGE = 40;
+const PAGE = LIST_PAGE;
 const FINAL_APPROVED = 'final-aprovado';
 /** Type option covering both kinds of law (?tipo=leis), the chart's own set. */
 const LAWS = 'leis';

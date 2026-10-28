@@ -10,6 +10,7 @@ import { DerivedService } from '../../core/derived.service';
 import { FollowService } from '../../core/follow.service';
 import { ContractRow, Counterpart, Entity, EntityFunds, EntityShard, GroundsView, Rule, SideView } from '../../core/models/derived.models';
 import { noIndex, pageTitle } from '../../core/page-title';
+import { entityDescription } from '../../core/seo-text';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SwitchComponent } from '../../shared/switch.component';
@@ -21,6 +22,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
 import { eurCent, eurFull, eurShort, plural, today } from './entity.format';
+import { LIST_PAGE } from '../../core/list-page';
 
 type Side = 'supplier' | 'buyer';
 /** The folded lists under the flow, one underline tab each (?ver=). */
@@ -79,8 +81,7 @@ export class EntityComponent {
   private readonly robots = noIndex(() => this.notFound());
   private readonly title = pageTitle(
     () => this.entity()?.name,
-    () => this.entity()?.fundsOnly ? `Fundos europeus recebidos por ${this.entity()!.name} (NIF ${this.entity()!.nif}): PRR e Portugal 2030, projetos e valores pagos, com a fonte de cada número.`
-      : this.entity() && `Contratos públicos de ${this.entity()!.name} (NIF ${this.entity()!.nif}) no Portal BASE em 2025 e 2026: valores, entidades com quem contratou e maiores contratos, com a fonte de cada número.`
+    () => this.entity() && entityDescription(this.entity()!.name, this.entity()!.nif, !!this.entity()!.fundsOnly)
   );
 
   /* ---------- the two views */
@@ -162,11 +163,12 @@ export class EntityComponent {
     if (!v) return [];
     const tiles: Tile[] = v.perYear.map(p => {
       const src = this.rule(p.src), ano = p.year === CURRENT_YEAR ? `${p.year} (ano em curso)` : `${p.year}`;
+      // Little text (28 Oct 2026): the number, the year, one line. The entity count stays in Fontes.
       return {
         key: `y${p.year}`,
-        head: ano,
+        head: p.year === CURRENT_YEAR ? `${p.year} (até hoje)` : `${p.year}`,
         big: eurShort(p.euros),
-        lines: [plural(p.contracts, 'contrato', 'contratos'), plural(p.counterparts, 'entidade diferente', 'entidades diferentes')],
+        lines: [plural(p.contracts, 'contrato', 'contratos')],
         items: [
           { label: `Valor em ${ano}`, value: eurCent(p.euros), src },
           { label: `Contratos em ${ano}`, value: nf(p.contracts), src },
@@ -179,7 +181,7 @@ export class EntityComponent {
     if (d && this.side() === 'buyer' && d.ofContracts >= 30) {
       const share = `${Math.round(100 * d.share)}%`, of = `${nf(d.contracts)} de ${nf(d.ofContracts)} contratos`;
       tiles.push({
-        key: 'direct', head: 'Sem concurso', big: share, lines: [`${of}, ${this.period()}`],
+        key: 'direct', head: 'Sem concurso', big: share, lines: [of],
         info: 'Contratos por ajuste direto, em proporção dos contratos que não foram feitos ao abrigo de um acordo-quadro.',
         items: [{ label: 'Contratos por ajuste direto, sem contar acordos-quadro', value: `${of} (${share})`, src: this.rule(d.src) }]
       });
@@ -188,7 +190,7 @@ export class EntityComponent {
     if (s && s.ofContracts > 0) {
       const share = `${Math.round(100 * s.contracts / s.ofContracts)}%`, of = `${nf(s.contracts)} de ${nf(s.ofContracts)} contratos`;
       tiles.push({
-        key: 'small', head: 'Contratos pequenos', big: share, lines: [`abaixo de ${eurFull(s.limit)}`, `${of}, ${this.period()}`],
+        key: 'small', head: `Abaixo de ${eurFull(s.limit)}`, big: share, lines: [of],
         items: [{ label: `Contratos com valor abaixo de ${eurFull(s.limit)}`, value: `${of} (${share})`, src: this.rule(s.src) }]
       });
     }
@@ -249,7 +251,8 @@ export class EntityComponent {
   readonly FAN = 8;
   readonly cpQuery = signal('');
   readonly cpRest = signal(false);
-  readonly cpShown = signal(20);
+  readonly cpShown = signal(LIST_PAGE);
+  readonly listPage = LIST_PAGE;
   readonly cpRows = computed((): { all: number; rows: Counterpart[]; more: number } => {
     const list = this.view()?.counterparts ?? [], q = fold(this.cpQuery().trim());
     const base = this.cpRest() ? list.slice(this.FAN) : list;
@@ -258,7 +261,7 @@ export class EntityComponent {
     return { all: hit.length, rows, more: hit.length - rows.length };
   });
   restCount(): number { return Math.max(0, (this.view()?.counterparts.length ?? 0) - this.FAN); }
-  setRest(on: boolean): void { this.cpRest.set(on); this.cpShown.set(20); }
+  setRest(on: boolean): void { this.cpRest.set(on); this.cpShown.set(LIST_PAGE); }
   showRest(): void {
     this.listOpen.set(true); this.setRest(true);
     setTimeout(() => this.doc.getElementById('cp-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);

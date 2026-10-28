@@ -21,7 +21,7 @@ import { eurM, nf, receiptItems, share } from './barometro.util';
     <vp-figure fid="b14" heading="Contratos já assinados, por ano do fim previsto" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [page]="page()">
       @if (all(); as a) {
         <div class="strip">
-          <div><span class="strip-n">{{ eurM(a.future.euros) }}</span><span class="strip-l">preço total de {{ nf(a.future.n) }} contratos com fim previsto depois de hoje</span></div>
+          <div><span class="strip-n">{{ eurM(a.future.euros) }}</span><span class="strip-l">{{ nf(a.future.n) }} contratos ainda por terminar</span></div>
           <div><span class="strip-n">{{ eurM(nextYear()?.euros ?? 0) }}</span><span class="strip-l">com fim previsto em {{ it.asOfYear + 1 }}</span></div>
         </div>
         <p class="hint">É o <b>preço contratual total</b> de cada contrato, não o que será gasto nesse ano. Contratos celebrados desde {{ it.years[0] }}; os mais antigos não são lidos. Fim previsto = data de celebração + prazo de execução; os contratos podem ser modificados.</p>

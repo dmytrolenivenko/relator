@@ -146,6 +146,18 @@ test('entities: pages, price split, closing lines add up, person range never nam
   assert.equal(closing[0].year, 2025);
 });
 
+test('entities: one contract of 1 M€ or more earns a page; just under it does not', () => {
+  const buyer = `${BODY_6} - Infraestruturas de Exemplo`;
+  const cs = [
+    [contract({ idcontrato: '1', adjudicante: buyer, adjudicatarios: `${COMPANY_A} - Concessionária, SA`, precoContratual: 1_000_000 }), 2025],
+    [contract({ idcontrato: '2', adjudicante: buyer, adjudicatarios: `${COMPANY_B} - Beta, Lda`, precoContratual: 999_999 }), 2025]
+  ];
+  const { pages } = collect(cs).finish(keys);
+  assert.ok(pages.has(COMPANY_A));
+  assert.ok(!pages.has(COMPANY_B));
+  assert.deepEqual(pages.get(BODY_6).buyer.counterparts.map(c => [c.nif, c.linked]), [[COMPANY_A, true], [COMPANY_B, false]]);
+});
+
 test('entities v1.1: grounds of direct awards by exact text, framework call-offs out; supplier direct-award share', () => {
   const buyer = `${BODY_6} - Município de Exemplo`;
   const ad = 'Ajuste Direto Regime Geral';

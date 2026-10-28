@@ -18,11 +18,14 @@ import { FinCount, FinCountsComponent } from './fin-counts.component';
 import { FinNextComponent } from './fin-next.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { base, baseEuros, eurS, short } from './fin-format';
+import { LIST_PAGE } from '../../core/list-page';
 
 type Region = Ministry['region'];
 const REGIONS: { key: Region; label: string }[] = [
   { key: 'republica', label: 'Governo' }, { key: 'acores', label: 'Açores' }, { key: 'madeira', label: 'Madeira' }
 ];
+/** Ministries (and a ministry's markets) shown at first, and added per «Ver mais». */
+const PAGE = LIST_PAGE;
 const pct = (a: number, b: number): number | null => b > 0 ? 100 * a / b : null;
 const pc = (v: number | null): string => v === null ? '—' : `${Math.round(v)}%`;
 
@@ -84,7 +87,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                         <section>
                           <h3>Em quê</h3>
                           <ol class="rank-list mini">
-                            @for (d of m.divisions.slice(0, cap('em', m.divisions.length)); track d.division) {
+                            @for (d of m.divisions.slice(0, emShown(m)); track d.division) {
                               <li class="rank-row" [class.on]="cat() === d.division">
                                 <button type="button" class="rank-name link" [attr.aria-expanded]="cat() === d.division" (click)="cat.set(cat() === d.division ? null : d.division)">{{ d.name }}</button>
                                 <span class="rank-bar"><i data-grow="x" [style.width.%]="100 * d.euros / top(m.divisions)"></i></span>
@@ -92,7 +95,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                               </li>
                             }
                           </ol>
-                          @if (cap('em', m.divisions.length) < Math.min(m.divisions.length, m.divisions.length)) { <button type="button" class="see-all" (click)="more.set(more().concat('em'))">Ver mais</button> }
+                          @if (emShown(m) < m.divisions.length) { <button type="button" class="see-all" (click)="more.set(more().concat('em'))">Ver mais</button> }
                         </section>
                         <section>
                           <h3>Fornecedores</h3>
@@ -175,7 +178,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
             </vp-filter-sheet></div>
             <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }</p>
             <ol class="rank-list mins ph-list">
-              @for (m of rows(); track m.name) {
+              @for (m of shownRows(); track m.name) {
                 @let y = head(m);
                 <li>
                   <button type="button" class="rank-row" [attr.aria-expanded]="opened() === m.name" (click)="go({ abrir: opened() === m.name ? null : m.name })">
@@ -193,6 +196,9 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
               }
               @empty { <li><p class="hint">Nenhum ministério com estes filtros.</p></li> }
             </ol>
+            @if (rows().length > limit()) {
+              <button type="button" class="more" (click)="limit.set(limit() + PAGE)">Ver mais {{ Math.min(PAGE, rows().length - limit()) }}<span>faltam {{ rows().length - limit() }}</span></button>
+            }
           </section>
 
           <vp-fin-next screen="contratos" [extra]="[{ label: 'Quem aprovou o dinheiro', link: '/orcamento', fragment: 'quem-aprovou' }]">Fontes: Portal BASE (contratos de {{ f.year }}) e SIOE (organismo → ministério).</vp-fin-next>
@@ -241,7 +247,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
     .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     @media (max-width: 760px) { .three { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 560px) {
-      /* Its three lists: three names each (Ver mais for the rest), name and amount on one line, no bars. */
+      /* Its three lists: five names each (Ver mais for the rest), name and amount on one line, no bars. */
       .three { gap: 22px; }
       .three h3 { margin-bottom: 2px; }
       .mini .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value"; gap: 12px; align-items: baseline; padding: 11px 0; }
@@ -260,16 +266,20 @@ export class MinisteriosComponent {
   readonly file = toSignal(inject(DerivedService).tutelas$);
   readonly regions = REGIONS;
   readonly cat = signal<string | null>(null);
-  /** On a phone an opened ministry lists three names per list; "Ver mais" shows the rest of that list (org, em, sup). */
+  /** On a phone an opened ministry lists the site's list size (5) per list; "Ver mais" shows the rest of that list (org, em, sup). */
   readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   readonly more = signal<string[]>([]);
   readonly Math = Math;
-  cap(list: string, n: number): number { return this.phone && !this.more().includes(list) ? Math.min(3, n) : n; }
+  cap(list: string, n: number): number { return this.phone && !this.more().includes(list) ? Math.min(PAGE, n) : n; }
   readonly shown = signal(8);
   /** Narrowing the list: by name, by size (contracts of the year), ordered by one number. */
   readonly q = signal('');
   readonly size = signal('');
   readonly sort = signal<'valor' | 'rises' | 'contratos'>('valor');
+  /** The list shows PAGE rows, then PAGE more at a time; an opened ministry further down is always shown. Back to PAGE on any filter. */
+  readonly PAGE = PAGE;
+  readonly limit = signal(PAGE);
+  private readonly limitReset = effect(() => { this.q(); this.size(); this.sort(); this.region(); untracked(() => this.limit.set(PAGE)); });
   readonly sorts = [{ key: 'valor', label: 'Valor' }, { key: 'contratos', label: 'Contratos' }, { key: 'rises', label: 'Mais caro depois' }];
   readonly filtered = computed(() => !!(this.q().trim() || this.size() || this.sort() !== 'valor'));
   readonly sortLabel = computed(() => 'por ' + this.sorts.find(o => o.key === this.sort())!.label.toLowerCase());
@@ -305,6 +315,12 @@ export class MinisteriosComponent {
     const words = fold(this.q()).split(' ').filter(Boolean), min = Number(this.size()) || 0;
     return this.list().filter(m => this.head(m).contracts >= min && words.every(w => fold(m.name).includes(w))).sort((a, b) => this.metric(b) - this.metric(a) || this.head(b).euros - this.head(a).euros);
   });
+  readonly shownRows = computed(() => {
+    const all = this.rows(), head = all.slice(0, this.limit()), o = this.opened();
+    return o && !head.some(m => m.name === o) ? [...head, ...all.filter(m => m.name === o)] : head;
+  });
+  /** A ministry's markets: the first PAGE until «Ver mais». */
+  emShown(m: Ministry): number { return this.more().includes('em') ? m.divisions.length : this.cap('em', Math.min(PAGE, m.divisions.length)); }
   private readonly rowMax = computed(() => Math.max(1e-9, ...this.rows().map(m => this.metric(m))));
   barOf(m: Ministry): number { return 100 * Math.max(0, this.metric(m)) / this.rowMax(); }
   valueText(m: Ministry): string {

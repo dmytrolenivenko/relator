@@ -3,24 +3,27 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ActivityService } from '../../core/activity.service';
 import { noIndex, pageTitle } from '../../core/page-title';
+import { initiativeDescription, initiativeName } from '../../core/seo-text';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { VotesService } from '../../core/votes.service';
 import { authorText } from '../party/initiative-authors';
-import { ptDate } from '../votes/vote-receipts';
 import { InitiativeCardComponent } from './initiative-card.component';
 import { LawFootprintComponent } from '../influencia/law-footprint.component';
 import { PercursoComponent } from './percurso.component';
+import { ResumoComponent } from './resumo.component';
 
 /** One initiative on its own page, so it can be linked, shared and found: the same row as on /iniciativas, in full. As /votacao/:id. */
 @Component({
   selector: 'vp-initiative',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, InitiativeCardComponent, LawFootprintComponent, PercursoComponent],
+  imports: [RouterLink, CheckedTagComponent, InitiativeCardComponent, LawFootprintComponent, PercursoComponent, ResumoComponent],
   template: `
     @if (file(); as f) {
       @if (item(); as i) {
         <!-- With its route: every vote, the first-reading one too, sits in the route at its phase. Without (older data): the vote under the card. -->
         <vp-initiative-card [item]="i" [src]="f.src.all" [vote]="i.stage ? null : vote()" [parties]="parties()" [theme]="theme()" [linkTitle]="false" />
+        <!-- E3: the law's text in plain words, under its official title (AI, labelled; nothing when there is no checked summary). -->
+        <vp-resumo [iniId]="i.iniId" />
         @if (i.stage) { <vp-percurso [iniId]="i.iniId" [stage]="i.stage" /> }
         <!-- Influência: opinions, hearings and the public consultation of this initiative; nothing when the file has none. -->
         <vp-law-footprint [iniId]="i.iniId" />
@@ -57,10 +60,10 @@ export class InitiativeComponent {
   });
 
   private readonly title = pageTitle(
-    () => this.file() ? (this.item() ? `${this.item()!.type} ${this.item()!.number}` : 'Iniciativa não encontrada') : null,
+    () => this.file() ? (this.item() ? initiativeName(this.item()!.type, this.item()!.number) : 'Iniciativa não encontrada') : null,
     () => {
       const i = this.item();
-      return i ? `${i.type} ${i.number}, entrada a ${ptDate(i.entrada)}, proposto por ${authorText(i.authors)}: ${i.title}` : null;
+      return i ? initiativeDescription(i.type, i.number, i.entrada, authorText(i.authors), i.title) : null;
     }
   );
   private readonly notFound = noIndex(() => !!this.file() && !this.item());

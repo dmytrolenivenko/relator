@@ -9,7 +9,7 @@
  * and a supplier with no NIF, appear only in counted closing lines, so every list still adds up to the total.
  */
 import {
-  B3_SMALL_EUROS, BASE_CONTRACT_URL, DAY_MS, PAGE_MIN_CONTRACTS, PAGE_TOP_CONTRACTS, PAGE_TOP_GROUNDS, PAGE_TOP_COUNTERPARTS, RECENT_CAP, RECENT_DAYS, STOP
+  B3_SMALL_EUROS, BASE_CONTRACT_URL, DAY_MS, PAGE_MIN_CONTRACTS, PAGE_MIN_EUROS, PAGE_TOP_CONTRACTS, PAGE_TOP_GROUNDS, PAGE_TOP_COUNTERPARTS, RECENT_CAP, RECENT_DAYS, STOP
 } from './constants.mjs';
 import { byAmountThenId, commonName, dayIso, isPageableNif, nameAfter, objectText, parseParties, text } from './base.mjs';
 import { ORG_MARKERS } from './constants.mjs';
@@ -135,13 +135,15 @@ export class EntityCollector {
   /** The names of every pageable NIF seen (for counterpart lists): most frequent spelling, R3. */
   nameFor(nif) { const r = this.recs.get(nif); return r ? commonName(r.names) : null; }
 
-  /** The ids of NIFs that get a page: pageable, at least PAGE_MIN_CONTRACTS contracts (one counted once), not removed. */
+  /** The ids of NIFs that get a page: pageable, not removed, and at least PAGE_MIN_CONTRACTS contracts (one counted once)
+   *  or PAGE_MIN_EUROS on one side (the larger side, so a contract with itself is not counted twice). */
   pageSet() {
     const set = new Set();
     for (const [nif, r] of this.recs) {
       if (this.takedown.has(nif)) continue;
       const n = (r.sup ? [...r.sup.perYear.values()].reduce((s, x) => s + x.contracts, 0) : 0) + (r.buy ? [...r.buy.perYear.values()].reduce((s, x) => s + x.contracts, 0) : 0) - r.self;
-      if (n >= PAGE_MIN_CONTRACTS) set.add(nif);
+      const euros = Math.max(...[r.sup, r.buy].map(side => side ? [...side.perYear.values()].reduce((s, x) => s + x.euros, 0) : 0));
+      if (n >= PAGE_MIN_CONTRACTS || euros >= PAGE_MIN_EUROS) set.add(nif);
     }
     return set;
   }

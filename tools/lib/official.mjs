@@ -156,9 +156,17 @@ export async function arDataset(page) {
 
 /** Every JSON file in the newest legislature's folder of a dataset page, in the folder's order. */
 export async function arFolder(page) {
-  const html = (await download(`${AR}/Cidadania/Paginas/${page}.aspx`)).toString('utf8');
+  const pageUrl = `${AR}/Cidadania/Paginas/${page}.aspx`;
+  const html = (await download(pageUrl)).toString('utf8');
   const folder = html.match(/title="Pasta ([^"]+ Legislatura)"[^>]*href="([^"]+)"/);
-  if (!folder) throw new Error(`No legislature folder on ${page}`);
+  if (!folder) {
+    // The page answered (HTTP 200) but lists no folders. On 28 Oct 2026 this was parlamento.pt's file area being down:
+    // the page said "Caminho não encontrado". Say which of the two it is, so the log tells a site outage from a layout change.
+    const down = /Caminho não encontrado/i.test(html);
+    throw new Error(down
+      ? `parlamento.pt is not serving its dataset files right now: ${pageUrl} answers "Caminho não encontrado" instead of the legislature folders. Their outage, not our parser: re-run later.`
+      : `No legislature folder on ${page} (${pageUrl}): the page loaded but has no 'Pasta … Legislatura' link. The page layout may have changed: check arFolder() in tools/lib/official.mjs against the live page.`);
+  }
   const legislature = folder[1].replace(' Legislatura', '');
   const listing = (await download(AR + decode(folder[2]))).toString('utf8');
   const files = [...listing.matchAll(/href="(https:\/\/app\.parlamento\.pt\/webutils\/docs\/doc\.txt\?[^"]+fich=([^"&]+_json\.txt)[^"]*)"/g)]

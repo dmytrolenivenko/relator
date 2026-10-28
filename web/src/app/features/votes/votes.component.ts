@@ -18,10 +18,11 @@ import { WeekComponent, WeekPick } from './week.component';
 import { NO_THEME } from './vote-receipts';
 import { SwitchComponent } from '../../shared/switch.component';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
+import { LIST_PAGE } from '../../core/list-page';
 
 type KindFilter = 'lei' | 'recomendacao' | 'todas';
 
-const PAGE = 40;
+const PAGE = LIST_PAGE;
 
 /** Result filter value: approved in the final overall vote (the home page's "Aprovados recentemente"). */
 const FINAL_APPROVED = 'final-aprovado';

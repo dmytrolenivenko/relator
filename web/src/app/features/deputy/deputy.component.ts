@@ -5,6 +5,7 @@ import { EMPTY, catchError, of, switchMap } from 'rxjs';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { LoadErrorService } from '../../core/load-error.service';
 import { noIndex, pageTitle } from '../../core/page-title';
+import { deputyDescription } from '../../core/seo-text';
 import { ptDate } from '../votes/vote-receipts';
 import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
@@ -66,7 +67,7 @@ export class DeputyComponent {
   private readonly title = pageTitle(
     () => this.loaded() ? this.deputy()?.name.value ?? 'Deputado não encontrado' : null,
     () => this.deputy()
-      ? `${this.deputy()!.name.value}: registo biográfico e atividade parlamentar na legislatura ${this.legislature()}, a partir dos ficheiros oficiais da Assembleia da República.`
+      ? deputyDescription(this.deputy()!.name.value, this.legislature())
       : null
   );
   private readonly notFound = noIndex(() => this.loaded() && !this.deputy());

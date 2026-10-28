@@ -53,7 +53,9 @@ interface ShownEvent { date: string | null; fase: string; votes: ShownVote[] }
                               @if (v.result) { <span class="result" [class.ok]="v.result === 'Aprovado'" [class.no]="v.result === 'Rejeitado'">{{ v.result }}</span> }
                               @if (v.above) { <span>a votação acima</span> }
                               @else if (v.unanimous) { <span>Marcada como unânime no ficheiro oficial</span> }
-                              @if (v.page) { <a class="open" [routerLink]="['/votacao', v.id]">Ver a votação ›</a> }
+                              <!-- The vote's page repeats this page (title, summary, this same route); only a split vote has more there
+                                   (each party's column and the deputies who voted apart). A unanimous one has nothing to add: no link. -->
+                              @if (v.page && !v.unanimous) { <a class="open" [routerLink]="['/votacao', v.id]">Quem votou como ›</a> }
                             </div>
                             @if (v.positions && !v.unanimous && !v.above) { <vp-vote-bar [positions]="v.positions" [parties]="r.parties" /> }
                           </div>
