@@ -22,7 +22,7 @@ const TABS = [
   imports: [RouterLink, AboutTextComponent, HowComponent, SourcesComponent, HistoryComponent],
   template: `
     <h1>Sobre o Relator.pt</h1>
-    <nav class="view-tabs" aria-label="Secções">
+    <nav class="view-tabs" aria-label="Secções de Sobre">
       @for (t of tabs; track t.id) {
         <a routerLink="/sobre" [fragment]="t.id || undefined" [class.on]="tab().id === t.id" [attr.aria-current]="tab().id === t.id ? 'page' : null">{{ t.label }}</a>
       }

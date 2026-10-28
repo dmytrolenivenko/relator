@@ -39,6 +39,7 @@ import { TUTELA_RULES, buildTutelas, ministryByNif, priceRises } from './lib/tut
 import { fetchSioe, municipiosOf, parseSioe } from './lib/sioe.mjs';
 import { buildMunicipios } from './lib/municipios.mjs';
 import { xlsxRows } from './lib/xlsx.mjs';
+import { entidadesTop } from './lib/entidades-top.mjs';
 import { FUNDS_RULES, biggest, prrProjects, prrRecipients, pt2030Recipients, r2, topItems } from './lib/fundos.mjs';
 
 const KEEP_PUBLISHED = 3; // nothing new to build: tools/run.mjs keeps the published derived/
@@ -508,6 +509,10 @@ if (sioeAll) {
   if (gz > 2) stop(`entidades-lista.json is ${gz.toFixed(2)} MB gzipped (budget 2 MB)`);
   write('entidades-lista.json', lista);
   console.log(`entidades-lista: ${rows.length} rows, ${gz.toFixed(2)} MB gzipped.`);
+
+  const top = entidadesTop(lista);
+  write('entidades-top.json', top);
+  console.log(`entidades-top: ${top.rows.length} of ${rows.length} rows, ${(zlib.gzipSync(JSON.stringify(top)).length / 1e3).toFixed(0)} kB gzipped.`);
 }
 // D4: the country's EU funds, for the Finanças landing card and Entidades: totals, everyone not named as one line (F3), and the 20
 // named recipients that were paid most, with whether they have a page. Only when the funds stage read its three files.

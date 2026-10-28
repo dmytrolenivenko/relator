@@ -81,10 +81,35 @@ const SHORT_TITLE = 170;
     .go { font-size: 22px; font-weight: 700; color: var(--green); transition: transform .15s; }
     .play:hover .go { transform: translateX(3px); }
     @media (prefers-reduced-motion: reduce) { .play, .play:hover, .play:hover .go { transition: none; transform: none; } }
+    /* Desktop: the card shares a row with the seats panel and takes its height; the game link sits at the foot. */
+    @media (min-width: 901px) {
+      .card { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; padding: 28px; }
+      .meta { font-size: 13.5px; }
+      .t { margin: 14px 0 26px; font-size: 26px; line-height: 1.25; }
+      .ch button { min-height: 60px; font-size: 17px; }
+      .big { font-size: 28px; }
+      .sm { margin-bottom: 14px; font-size: 16px; }
+      .with, .nx { margin-bottom: 4px; }
+      .play { margin-top: auto; }
+      .out, .ch { margin-bottom: 22px; }
+    }
+    /* Phone: no green glow around the card; the pinned seats above it are the only thing that floats. */
+    @media (max-width: 900px) { .card { box-shadow: none; } }
+    /* Phone: the card shares one screen with the headline and the seats, so it is packed tighter. */
     @media (max-width: 560px) {
-      .card { padding: 18px; }
-      .t { font-size: 17.5px; }
-      .ch button { font-size: 14.5px; }
+      .card { padding: 12px; border-radius: 14px; }
+      .meta { font-size: 11px; }
+      .t { margin: 4px 0 10px; font-size: 15.5px; line-height: 1.28; }
+      .ch button { min-height: 42px; font-size: 14px; }
+      .big { font-size: 19px; }
+      .sm { margin-bottom: 8px; font-size: 12.5px; }
+      .with { margin-bottom: 10px; }
+      .b { min-height: 38px; }
+      .play { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; margin-top: 10px; padding: 7px 12px 7px 8px; border-radius: 11px; }
+      .pk { width: 30px; height: 30px; }
+      .pk svg { width: 14px; height: 14px; margin-left: 1px; }
+      .pt b { font-size: 14px; }
+      .pt span { font-size: 12px; line-height: 1.25; }
     }
   `
 })

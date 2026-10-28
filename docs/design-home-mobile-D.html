@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · Home no telemóvel · títulos, hemi e cartão do mesmo tamanho</title>
+<style>
+  :root { --green:#046A38; --green-2:#03552D; --green-soft:#EEF5F0; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-2:#C9D1CC; --off:#dfe3e0; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:var(--sans); color:var(--ink); background:#eceeec; }
+  header.top { max-width:1200px; margin:0 auto; padding:28px 20px 6px; }
+  header.top h1 { margin:0 0 6px; font-size:24px; }
+  header.top p { margin:0 0 10px; color:var(--muted); font-size:15px; max-width:76ch; line-height:1.45; }
+  .ctl { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); }
+  .grid { max-width:1320px; margin:0 auto; padding:20px; display:flex; flex-wrap:wrap; gap:40px 28px; justify-content:center; }
+  figure { margin:0; width:376px; }
+  figcaption { padding:14px 4px 0; font-size:14px; line-height:1.45; }
+  figcaption h2 { margin:0 0 4px; font-size:17px; }
+  figcaption .tag { display:inline-block; min-width:26px; margin-right:6px; padding:1px 8px; border-radius:999px; background:var(--green); color:#fff; font-size:12px; font-weight:700; text-align:center; vertical-align:2px; }
+  figcaption p { margin:4px 0; color:var(--muted); }
+  figcaption b { color:var(--ink); }
+
+  .phone { position:relative; width:360px; height:740px; margin:0 auto; border:8px solid #1c2621; border-radius:34px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+  .appbar { flex:none; height:50px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; border-bottom:1px solid var(--line); font-weight:800; font-size:20px; }
+  .appbar i { display:inline-block; width:18px; height:8px; margin-left:4px; border-radius:2px; background:linear-gradient(90deg,#046A38 40%,#DA291C 40%); }
+  .appbar b { padding:8px 12px; border-radius:6px; background:var(--green); color:#fff; font-size:12px; }
+  .tabs { flex:none; height:54px; display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); background:#fff; }
+  .tabs span { display:grid; place-items:center; align-content:center; gap:1px; font-size:10px; color:var(--muted); }
+  .tabs span:first-child { color:var(--green); font-weight:700; }
+  .tabs span::before { content:attr(data-g); font-size:17px; line-height:1; }
+  .scr { flex:1; min-height:0; overflow-y:auto; padding:16px 14px 14px; }
+  .stack { display:grid; gap:12px; align-content:start; }
+
+  /* ---- titles ---- */
+  .ttl { margin:0; letter-spacing:-.025em; text-wrap:balance; }
+  .ttl .g { color:var(--green); }
+  .sub { margin:6px 0 0; font-size:14px; line-height:1.35; color:var(--muted); }
+  .kk { margin:0 0 6px; font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--green); }
+  #o1 .ttl { font-size:36px; line-height:1.02; font-weight:800; }
+  #o2 .ttl { font-size:40px; line-height:1; font-weight:800; }
+  #o3 .ttl { font-size:30px; line-height:1.06; font-weight:800; }
+  #o3 .ttl .n { font-size:46px; color:var(--green); letter-spacing:-.04em; }
+  #o4 .ttl { font-size:32px; line-height:1.08; font-weight:800; }
+  #o4 .ttl u { text-decoration:none; background:linear-gradient(transparent 62%, #cfe6d7 62%, #cfe6d7 92%, transparent 92%); }
+  #o5 .ttl { font-size:33px; line-height:1.05; font-weight:800; }
+  #o5 .pill { display:inline-block; margin-bottom:8px; padding:3px 10px; border-radius:999px; background:var(--green); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.04em; }
+
+  /* ---- two blocks, same size (height fixed, both the same frame) ---- */
+  .blk { height:252px; border-radius:16px; padding:12px; display:flex; flex-direction:column; }
+  .hb { border:1px solid var(--line-2); background:#fff; }
+  .hb .counth { display:flex; align-items:baseline; gap:6px; margin:0; font-size:13px; }
+  .hb .counth .num { font-size:26px; font-weight:800; letter-spacing:-.03em; line-height:1; }
+  .hb .src { margin-left:auto; color:var(--green); font-size:12px; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+  .hb .map { flex:1; min-height:0; display:grid; place-items:center; }
+  .hb svg { width:100%; max-width:292px; max-height:100%; }
+  .gc { color:#fff; background:linear-gradient(160deg,var(--green),var(--green-2)); }
+  .gc .mt { display:flex; justify-content:space-between; margin:0 0 4px; font-size:11px; opacity:.75; }
+  .gc .t { margin:0; font-size:16px; font-weight:700; line-height:1.28; }
+  .gc .mid { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .ans { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+  .ans button { min-height:44px; border:0; border-radius:10px; background:#ffffff26; color:#fff; font:700 14px var(--sans); cursor:pointer; }
+  .ans button:active { background:#fff; color:var(--green); }
+  .out { display:none; } .answered .out { display:block; } .answered .ans { display:none; }
+  .big { margin:0; font-size:20px; font-weight:800; line-height:1.15; }
+  .sm { margin:2px 0 8px; font-size:12.5px; opacity:.9; }
+  .nx { display:flex; align-items:center; gap:12px; }
+  .nx button { min-height:38px; padding:0 15px; border:0; border-radius:999px; background:#fff; color:var(--green); font:700 13.5px var(--sans); cursor:pointer; }
+  .nx a { color:inherit; font-size:13px; font-weight:600; text-underline-offset:3px; }
+  .play { display:flex; align-items:center; gap:10px; padding:7px 12px 7px 8px; border-radius:11px; background:#fff; color:var(--ink); font-size:12.5px; text-decoration:none; }
+  .play .pk { width:28px; height:28px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--green); color:#fff; font-size:10px; }
+  .play b { color:var(--green); font-size:14px; } .play em { flex:1; font-style:normal; color:var(--muted); line-height:1.2; }
+  .play .go { color:var(--green); font-weight:700; }
+
+  .lchips { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; flex:none; margin-top:8px; }
+  .lchips::-webkit-scrollbar { display:none; }
+  .lchips span { flex:none; display:inline-flex; align-items:center; gap:5px; height:28px; padding:0 10px 0 8px; border:1px solid var(--line-2); border-radius:999px; font-size:12.5px; font-weight:600; color:var(--green); transition:opacity .25s; }
+  .lchips span b { color:var(--ink); font-weight:600; } .lchips i { width:9px; height:9px; border-radius:50%; background:var(--c); }
+  .lchips .off { opacity:.3; }
+
+  svg.hemi { display:block; width:100%; height:auto; overflow:visible; }
+  svg.hemi circle { transition:fill .12s linear; }
+  svg.hemi circle.gone { fill:var(--off); }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Título chamativo + hemiciclo e cartão do mesmo tamanho</h1>
+  <p>O título passa a ser a primeira coisa que se vê, grande e com graça. Por baixo, <b>dois blocos com a mesma altura e a mesma moldura</b>: o hemiciclo (contagem, lugares, partidos) e o cartão de voto. Os cinco telemóveis só mudam o título; os blocos são iguais para comparares. A varredura é de 400 ms, sem "estalo".</p>
+</header>
+<main class="grid" id="grid"></main>
+
+<script>
+const PARTIES = [['BE',1,'#8c3a5a'],['PCP',3,'#b5453f'],['L',6,'#8fb35a'],['PAN',1,'#4a9a8c'],['PS',58,'#d4688c'],['JPP',1,'#8a8f98'],['PSD',91,'#e8a04c'],['IL',9,'#5ba3c9'],['CH',60,'#3d5a99']];
+const SEATS = Object.fromEntries(PARTIES.map(p => [p[0], p[1]]));
+const BY_SEATS = [...PARTIES].sort((a, b) => b[1] - a[1]);
+const TOTAL = 230, DUR = 400;
+const VOTES = [
+  { t:'Aprova medidas de apoio ao arrendamento jovem', d:'12 jun 2026', res:'Aprovada', pos:{PS:'F',PSD:'F',CH:'A',IL:'C',L:'F',PCP:'F',BE:'F',PAN:'F',JPP:'A'} },
+  { t:'Reduz o IRS para jovens até aos 35 anos', d:'3 jul 2026', res:'Aprovada', pos:{PS:'A',PSD:'F',CH:'F',IL:'F',L:'C',PCP:'C',BE:'C',PAN:'A',JPP:'F'} },
+  { t:'Cria um regime de teletrabalho de escolha do trabalhador', d:'18 set 2026', res:'Rejeitada', pos:{PS:'F',PSD:'C',CH:'C',IL:'C',L:'F',PCP:'F',BE:'F',PAN:'F',JPP:'C'} }
+];
+const LABEL = { F:'A favor', C:'Contra', A:'Abstenção' };
+
+function hemi() {
+  const rows = 9, r0 = 95, r1 = 250, cx = 260, cy = 268;
+  const radii = [...Array(rows)].map((_, k) => r0 + (r1 - r0) * k / (rows - 1));
+  const sum = radii.reduce((a, b) => a + b, 0);
+  const counts = radii.map(r => Math.round(TOTAL * r / sum));
+  counts[rows - 1] += TOTAL - counts.reduce((a, b) => a + b, 0);
+  const pts = [];
+  radii.forEach((r, k) => { for (let j = 0; j < counts[k]; j++) { const t = Math.PI * (1 - j / (counts[k] - 1)); pts.push({ x: cx + r * Math.cos(t), y: cy - r * Math.sin(t), t }); } });
+  pts.sort((a, b) => b.t - a.t);
+  let i = 0, c = '';
+  PARTIES.forEach(([code, n, col]) => { for (let k = 0; k < n; k++) { const p = pts[i++]; c += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="7" fill="${col}" data-p="${code}"/>`; } });
+  return `<svg class="hemi" viewBox="0 0 520 282" role="img" aria-label="Hemiciclo: 230 lugares">${c}</svg>`;
+}
+const HEMI = hemi();
+const CHIPS = '<div class="lchips">' + BY_SEATS.map(([c, n, col]) => `<span data-pc="${c}"><i style="--c:${col}"></i>${c} <b>${n}</b></span>`).join('') + '</div>';
+const HB = `<div class="blk hb"><p class="counth"><span class="num">230</span> lugares contados <a class="src" href="#" onclick="return false">Fonte</a></p><div class="map">${HEMI}</div>${CHIPS}</div>`;
+const GC = '<div class="blk gc"><p class="mt"><span>Votada a <span data-date></span></span><span data-n></span></p><div class="mid"><p class="t" data-t style="margin-bottom:10px"></p>' +
+  '<div class="ans">' + ['F','C','A'].map(p => `<button type="button" data-ans="${p}">${LABEL[p]}</button>`).join('') + '</div>' +
+  '<div class="out" aria-live="polite"><p class="big" data-big></p><p class="sm">Resultado: <b data-res></b></p><div class="nx"><button type="button" data-next>Próxima lei ›</button><a href="#" onclick="return false">Ver a votação</a></div></div></div>' +
+  '<a class="play" href="#" onclick="return false"><span class="pk">▶</span><em><b>Joga o Vota tu</b> · 3 jogos com leis reais</em><span class="go">→</span></a></div>';
+
+const OPTS = [
+  { id:'o1', n:1, name:'O Parlamento votou. E tu?', d:'Duas frases curtas, a segunda em verde. Direta, um desafio.',
+    title:'<p class="kk">Lei real · sem o nome de quem a propôs</p><h1 class="ttl">O Parlamento votou. <span class="g">E tu?</span></h1>' },
+  { id:'o2', n:2, name:'Quem vota como tu?', d:'A pergunta é o título, enorme, com uma linha a explicar. Mais curiosidade do que ordem.',
+    title:'<h1 class="ttl">Quem vota <span class="g">como tu?</span></h1><p class="sub">Responde a uma lei real e vê os 230 lugares acenderem.</p>' },
+  { id:'o3', n:3, name:'230 deputados. 1 lei. A tua vez.', d:'O número em destaque dá peso e liga ao hemiciclo logo por baixo.',
+    title:'<h1 class="ttl"><span class="n">230</span> deputados.<br>1 lei. <span class="g">A tua vez.</span></h1>' },
+  { id:'o4', n:4, name:'Vota como se fosses deputado.', d:'Convite a brincar, com o marcador a sublinhar a palavra-chave.',
+    title:'<h1 class="ttl">Vota como se fosses <u>deputado</u>.</h1><p class="sub">Uma lei real, sem o nome de quem a propôs.</p>' },
+  { id:'o5', n:5, name:'Concordas com o Parlamento?', d:'Pergunta de sim ou não, com uma etiqueta "Vota tu" a dar o nome ao jogo.',
+    title:'<span class="pill">VOTA TU</span><h1 class="ttl">Concordas com o <span class="g">Parlamento?</span></h1>' }
+];
+
+const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+
+function build(o) {
+  const fig = document.createElement('figure');
+  fig.innerHTML = `<div class="phone" id="${o.id}"><div class="appbar"><span>R<i></i></span><b>VOTA TU!</b></div><div class="scr"><div class="stack"><div>${o.title}</div>${HB}${GC}</div></div>` +
+    '<div class="tabs"><span data-g="⌂">Início</span><span data-g="▥">Parlamento</span><span data-g="€">Finanças</span><span data-g="☍">Influência</span><span data-g="⌕">Procurar</span></div></div>' +
+    `<figcaption><h2><span class="tag">${o.n}</span>${o.name}</h2><p>${o.d}</p></figcaption>`;
+  document.getElementById('grid').appendChild(fig);
+  game(document.getElementById(o.id));
+}
+
+function game(root) {
+  const $$ = s => [...root.querySelectorAll(s)];
+  const circles = $$('svg.hemi circle');
+  let i = 0;
+  const light = set => {
+    $$('[data-pc]').forEach(e => e.classList.toggle('off', !!set && !set.has(e.dataset.pc)));
+    if (!set) { circles.forEach(c => { c.style.transitionDelay = '0ms'; c.classList.remove('gone'); }); return; }
+    const off = shuffle(circles.filter(c => !set.has(c.dataset.p)));
+    off.forEach((c, k) => { c.style.transitionDelay = Math.round(k * DUR / off.length) + 'ms'; c.classList.add('gone'); });
+  };
+  const show = () => {
+    const v = VOTES[i];
+    $$('[data-t]').forEach(e => e.textContent = v.t);
+    $$('[data-date]').forEach(e => e.textContent = v.d);
+    $$('[data-n]').forEach(e => e.textContent = (i + 1) + ' de ' + VOTES.length);
+  };
+  const answer = p => {
+    const v = VOTES[i];
+    const same = Object.keys(v.pos).filter(k => v.pos[k] === p);
+    const n = same.reduce((a, k) => a + SEATS[k], 0);
+    $$('[data-big]').forEach(e => e.textContent = n ? n + ' deputados votaram como tu.' : 'Nenhum partido votou como tu.');
+    $$('[data-res]').forEach(e => e.textContent = v.res);
+    light(new Set(same));
+    root.classList.add('answered');
+  };
+  const next = () => { root.classList.remove('answered'); i = (i + 1) % VOTES.length; show(); light(null); };
+  root.addEventListener('click', e => {
+    const a = e.target.closest('[data-ans]'); if (a) return answer(a.dataset.ans);
+    if (e.target.closest('[data-next]')) next();
+  });
+  show();
+}
+OPTS.forEach(build);
+</script>
+</body>
+</html>

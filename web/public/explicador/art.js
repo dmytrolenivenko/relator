@@ -319,7 +319,7 @@
   pl += rr(132, 196, 108, 72, 9, WOOD2) + rr(138, 202, 96, 60, 6, '#E8CFA3');
   [[148, 208, 28, 36, -3, RED], [184, 206, 28, 42, 2, YELLOW], [218, 214, 11, 20, -4, GREEN]].forEach(([x, y, w, h, a, pin]) => {
     pl += `<g transform="rotate(${a} ${x + w / 2} ${y})">` + rr(x, y, w, h, 2.4, '#fff');
-    for (let ly = y + 9; ly < y + h - 4; ly += 6) pl += rr(x + 5, ly, w - 10 - (ly % 4) * 1.6, 2, 1, '#D9DDD8');
+    for (let ly = y + 9; ly < y + h - 4; ly += 6) pl += rr(x + 5, ly, Math.max(1.5, w - 10 - (ly % 4) * 1.6), 2, 1, '#D9DDD8');
     pl += `<circle cx="${x + w / 2}" cy="${y + 3}" r="2.4" fill="${pin}"/></g>`; });
   // the banner area (green cloth on two cords from a hook rail)
   pl += `<path d="M282 170L300 146M478 170L460 146" stroke="#7E5336" stroke-width="2" stroke-linecap="round"/>` + rr(292, 142, 176, 6, 3, WOOD2);

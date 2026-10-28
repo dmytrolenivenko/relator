@@ -173,6 +173,19 @@ export interface EntidadesLista {
   sources: Source[];
 }
 
+/** One role's counts over ALL rows (entidades-top.json): rows, per ministry, per kind of unit, outside SIOE. */
+export interface EntidadesTopCounts { n: number; min: number[]; unit: number[]; fora: number; }
+
+/** entidades-top.json: the head of the list (the biggest rows of every role) and the counts of all of it, so /entidades paints before the full list arrives. */
+export interface EntidadesTop extends EntidadesLista {
+  /** Rows in the full list. */
+  total: number;
+  /** Per role ('', compra, vende, fundos). */
+  by: Record<string, EntidadesTopCounts>;
+  /** Share of the value held by the 10 biggest, per role (null when not shown). */
+  conc: Record<string, number | null>;
+}
+
 /** [nif, name] of every page. */
 export type EntityIndex = [string, string][];
 

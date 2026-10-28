@@ -227,7 +227,7 @@ details > summary { padding-block: 6px; }
 /* A vote's result, always in words; the colour is the vote's (green = approved, red = rejected), never a party's. */
 .result { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--band);
   font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--ink); white-space: nowrap; }
-.result.ok { color: var(--pos-f); background: #EAF5EC; border-color: #CFE6D4; }
+.result.ok { color: #1F6A33; background: #EAF5EC; border-color: #CFE6D4; }
 .result.no { color: var(--pos-c); background: #FBEDEB; border-color: #F2D3CF; }
 
 /* A party, wherever it is named next to data: its colour dot and its code ("cores indicativas", party-colors.ts). */

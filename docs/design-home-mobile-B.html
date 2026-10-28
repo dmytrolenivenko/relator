@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · Home no telemóvel · A polido, 5 variantes</title>
+<style>
+  :root { --green:#046A38; --green-2:#03552D; --green-soft:#EEF5F0; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --off:#dfe3e0; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:var(--sans); color:var(--ink); background:#eceeec; }
+  header.top { max-width:1200px; margin:0 auto; padding:28px 20px 6px; }
+  header.top h1 { margin:0 0 6px; font-size:24px; }
+  header.top p { margin:0 0 10px; color:var(--muted); font-size:15px; max-width:74ch; line-height:1.45; }
+  .ctl { display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); }
+  .grid { max-width:1280px; margin:0 auto; padding:20px; display:flex; flex-wrap:wrap; gap:36px 28px; justify-content:center; }
+  figure { margin:0; width:376px; }
+  figcaption { padding:14px 4px 0; font-size:14px; line-height:1.45; }
+  figcaption h2 { margin:0 0 4px; font-size:17px; }
+  figcaption .tag { display:inline-block; margin-right:6px; padding:1px 8px; border-radius:999px; background:var(--green); color:#fff; font-size:12px; font-weight:700; vertical-align:2px; }
+  figcaption p { margin:4px 0; color:var(--muted); }
+  figcaption b { color:var(--ink); }
+
+  /* ---- phone with the app's real chrome ---- */
+  .phone { position:relative; width:360px; height:740px; margin:0 auto; border:8px solid #1c2621; border-radius:34px; overflow:hidden; background:#fff; display:flex; flex-direction:column; }
+  .appbar { flex:none; height:50px; display:flex; align-items:center; justify-content:space-between; padding:0 14px; border-bottom:1px solid var(--line); background:#fff; font-weight:800; font-size:20px; }
+  .appbar i { font-style:normal; display:inline-block; width:18px; height:8px; margin-left:4px; border-radius:2px; background:linear-gradient(90deg,#046A38 40%,#DA291C 40%); }
+  .appbar b { padding:8px 12px; border-radius:6px; background:var(--green); color:#fff; font-size:12px; letter-spacing:.02em; }
+  .tabs { flex:none; height:54px; display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--line); background:#fff; }
+  .tabs span { display:grid; place-items:center; align-content:center; gap:1px; font-size:10px; color:var(--muted); }
+  .tabs span:first-child { color:var(--green); font-weight:700; }
+  .tabs span::before { content:attr(data-g); font-size:17px; line-height:1; }
+  .scr { flex:1; min-height:0; overflow-y:auto; padding:14px 14px 40px; }
+  .hero { position:relative; }
+  .kick { margin:0 0 5px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green); }
+  h1.h { margin:0 0 10px; font-size:24px; line-height:1.1; letter-spacing:-.02em; text-wrap:balance; }
+  h1.h .a { color:var(--green); }
+  .filler { margin-top:20px; padding:18px; border-radius:12px; background:#f3f5f3; color:var(--muted); font-size:13px; line-height:1.5; }
+  .filler b { display:block; margin-bottom:4px; color:var(--ink); font-size:15px; }
+
+  /* ---- vote card ---- */
+  .card { position:relative; z-index:1; border-radius:18px; padding:16px; margin-top:12px; color:#fff; background:linear-gradient(160deg,var(--green),var(--green-2)); box-shadow:0 18px 40px -22px #046a38aa; }
+  .meta { display:flex; justify-content:space-between; margin:0; font-size:12px; opacity:.78; }
+  .t { margin:8px 0 14px; font-size:17px; font-weight:700; line-height:1.3; }
+  .ans { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .ans button { min-height:46px; border:0; border-radius:12px; background:#ffffff24; color:#fff; font:700 14.5px var(--sans); cursor:pointer; }
+  .ans button:active { background:#fff; color:var(--green); }
+  .out { display:none; }
+  .big { margin:0 0 4px; font-size:20px; font-weight:800; line-height:1.2; }
+  .sm { margin:0 0 8px; font-size:13.5px; opacity:.9; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin:0 0 12px; }
+  .chip { display:inline-flex; align-items:center; gap:5px; padding:2px 9px 2px 7px; border-radius:999px; background:#fff; color:var(--ink); font-size:12.5px; font-weight:600; }
+  .chip i { width:9px; height:9px; border-radius:50%; background:var(--c); }
+  .nx button { min-height:40px; padding:0 16px; border:0; border-radius:999px; background:#fff; color:var(--green); font:700 14px var(--sans); cursor:pointer; }
+  .answered .out { display:block; }
+  .answered .ans { display:none; }
+  .play { display:grid; grid-template-columns:38px 1fr auto; gap:12px; align-items:center; margin-top:14px; padding:10px 14px 10px 10px; border-radius:14px; background:#fff; color:var(--ink); text-decoration:none; }
+  .play .pk { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:var(--green); color:#fff; font-size:13px; }
+  .play b { display:block; color:var(--green); font-size:16px; }
+  .play span.s { font-size:12px; color:var(--muted); }
+  .play .go { color:var(--green); font-size:20px; font-weight:700; }
+
+  /* ---- seats: grey out one by one, matching seats snap with a small pop ---- */
+  svg.hemi { display:block; width:100%; height:auto; overflow:visible; }
+  svg.hemi circle { transition:fill .12s linear; transform-box:fill-box; transform-origin:center; }
+  svg.hemi circle.gone { fill:var(--off); }
+  svg.hemi circle.pop { animation:pop .42s ease-out both; }
+  @keyframes pop { 0% { transform:scale(1); } 45% { transform:scale(1.6); } 100% { transform:scale(1); } }
+  .pin { z-index:5; background:#fff; transition:box-shadow .2s; }
+  .pin.stuck { box-shadow:0 12px 22px -16px #000a; }
+  .num { font-weight:800; letter-spacing:-.03em; line-height:1; }
+  .answered .num { color:var(--green); }
+  .cap { margin:0; text-align:center; font-size:12.5px; color:var(--muted); }
+  .cap b { color:var(--green); font-size:16px; }
+
+  /* 1 shrink on scroll: the box keeps one height; it sticks with its top cut off, the chart scales down as it goes */
+  #o1 .pin { position:sticky; top:-108px; height:204px; margin:0 -14px; overflow:hidden; border-bottom:1px solid var(--line); }
+  #o1 .in { position:absolute; left:0; right:0; bottom:0; padding:0 12px 6px; transform-origin:50% 100%; transform:scale(calc(1 - .5 * var(--p, 0))); }
+  #o1 .in .cap { transform:scale(calc(1 / (1 - .5 * var(--p, 0)))); transform-origin:50% 0; }
+  #o1 .in svg { width:100%; }
+
+  /* 2 number in the hole, tinted band */
+  #o2 .pin { position:sticky; top:0; margin:0 -14px; padding:10px 14px 8px; background:var(--green-soft); border-bottom:1px solid var(--line); }
+  #o2 .wrap { position:relative; width:82%; margin:0 auto; }
+  #o2 .mid { position:absolute; left:50%; bottom:2%; transform:translateX(-50%); width:50%; text-align:center; }
+  #o2 .mid .num { display:block; font-size:34px; }
+  #o2 .mid .lab { display:block; margin-top:3px; font-size:11px; color:var(--muted); line-height:1.15; }
+
+  /* 3 compact: chart left, count + parties right */
+  #o3 .pin { position:sticky; top:0; margin:0 -14px; padding:10px 14px; display:grid; grid-template-columns:168px 1fr; gap:12px; align-items:center; border-bottom:1px solid var(--line); }
+  #o3 .side .num { display:block; font-size:38px; }
+  #o3 .side .lab { display:block; margin:2px 0 6px; font-size:12px; color:var(--muted); line-height:1.2; }
+  #o3 .side .pc { display:flex; flex-wrap:wrap; gap:3px 5px; min-height:20px; }
+  #o3 .pc span { display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:700; color:var(--ink); }
+  #o3 .pc i { width:8px; height:8px; border-radius:50%; background:var(--c); }
+
+  /* 4 flattened arc: wide and low */
+  #o4 .pin { position:sticky; top:0; margin:0 -14px; padding:10px 14px 8px; border-bottom:1px solid var(--line); }
+  #o4 .cap { margin-top:4px; }
+
+  /* 5 chart + how the whole house split */
+  #o5 .pin { position:sticky; top:0; margin:0 -14px; padding:8px 14px 10px; border-bottom:1px solid var(--line); }
+  #o5 .pin svg { width:66%; margin:0 auto; }
+  #o5 .split { display:flex; height:14px; margin:8px 0 5px; border-radius:7px; overflow:hidden; background:var(--off); }
+  #o5 .split span { height:100%; transition:flex-grow .5s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+  #o5 .split .f { background:#2E8540; } #o5 .split .c { background:#C0392B; } #o5 .split .a { background:#B9C1BB; }
+  #o5 .split span.mine { outline:2px solid var(--ink); outline-offset:-2px; }
+  #o5 .keys { display:flex; justify-content:space-between; font-size:11.5px; color:var(--muted); min-height:16px; }
+  #o5 .keys b { color:var(--ink); }
+  #o5 .keys .m { color:var(--ink); }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>Hemiciclo fixo · A polido, 5 variantes</h1>
+  <p>Mesma ideia (hemiciclo preso no topo, lugares a ficar cinzentos um a um), mas desenhada com cuidado. Em todas: sombra só quando está preso, os lugares que votaram como tu dão um pequeno "estalo" no fim da varredura, e o número sobe a contar. Cada telemóvel tem o cabeçalho e a barra de baixo reais, para veres o espaço que sobra para a pergunta. Faz scroll dentro do telemóvel.</p>
+  <div class="ctl"><label for="dur">Duração da varredura</label><input id="dur" type="range" min="200" max="1500" step="50" value="600"><output id="durv">600 ms</output></div>
+</header>
+
+<main class="grid">
+  <figure><div class="phone" id="o1"></div><figcaption><h2><span class="tag">1</span>Grande, encolhe ao fazer scroll</h2><p>Em repouso mostra-se <b>grande</b>, a convidar. Ao descer, vai <b>encolhendo de forma contínua</b> até uma faixa de ~95 px que fica presa. Sem saltos: a página não muda de altura.</p><p><b>Bom:</b> impacto à chegada, pouco espaço depois. <b>Cuidado:</b> a animação ligada ao scroll tem de ser suave.</p></figcaption></figure>
+
+  <figure><div class="phone" id="o2"></div><figcaption><h2><span class="tag">2</span>Número no buraco, faixa tingida</h2><p>Faixa verde-clara presa ao topo; no <b>centro do hemiciclo</b> o número grande ("230 lugares" → "142 como tu"). Menos texto, tudo no mesmo sítio.</p><p><b>Bom:</b> parece um painel de resultados, limpo. <b>Cuidado:</b> ~140 px de altura e o hemiciclo tem menos filas.</p></figcaption></figure>
+
+  <figure><div class="phone" id="o3"></div><figcaption><h2><span class="tag">3</span>Compacto: gráfico + número lado a lado</h2><p>Hemiciclo à esquerda, à direita o <b>número</b> e os <b>partidos</b> que votaram como tu. É a mais baixa das normais (~110 px).</p><p><b>Bom:</b> sobra espaço para a pergunta, e mostra logo <i>quem</i>. <b>Cuidado:</b> o gráfico é mais pequeno (168 px).</p></figcaption></figure>
+
+  <figure><div class="phone" id="o4"></div><figcaption><h2><span class="tag">4</span>Arco achatado, largo e baixo</h2><p>Os 230 lugares num <b>arco baixo</b> que usa a largura toda: ~95 px de altura com pontos legíveis. Deixa de ser um hemiciclo clássico, mas ainda se lê como um parlamento.</p><p><b>Bom:</b> a que menos ocupa, com gráfico largo. <b>Cuidado:</b> forma diferente da do desktop.</p></figcaption></figure>
+
+  <figure><div class="phone" id="o5"></div><figcaption><h2><span class="tag">5</span>Hemiciclo + como votou a casa toda</h2><p>Por baixo do hemiciclo, uma <b>barra com a divisão</b> A favor / Contra / Abstenção em lugares, com a tua escolha contornada. Responde à pergunta "e o resto?".</p><p><b>Bom:</b> dá contexto, não só a tua parte. <b>Cuidado:</b> mais informação, ~165 px.</p></figcaption></figure>
+</main>
+
+<script>
+const PARTIES = [['BE',1,'#8c3a5a'],['PCP',3,'#b5453f'],['L',6,'#8fb35a'],['PAN',1,'#4a9a8c'],['PS',58,'#d4688c'],['JPP',1,'#8a8f98'],['PSD',91,'#e8a04c'],['IL',9,'#5ba3c9'],['CH',60,'#3d5a99']];
+const SEATS = Object.fromEntries(PARTIES.map(p => [p[0], p[1]]));
+const COLOR = Object.fromEntries(PARTIES.map(p => [p[0], p[2]]));
+const TOTAL = 230;
+const VOTES = [
+  { t:'Aprova medidas de apoio ao arrendamento jovem', d:'12 jun 2026', res:'Aprovada', pos:{PS:'F',PSD:'F',CH:'A',IL:'C',L:'F',PCP:'F',BE:'F',PAN:'F',JPP:'A'} },
+  { t:'Reduz o IRS para jovens até aos 35 anos', d:'3 jul 2026', res:'Aprovada', pos:{PS:'A',PSD:'F',CH:'F',IL:'F',L:'C',PCP:'C',BE:'C',PAN:'A',JPP:'F'} },
+  { t:'Cria um regime de teletrabalho de escolha do trabalhador', d:'18 set 2026', res:'Rejeitada', pos:{PS:'F',PSD:'C',CH:'C',IL:'C',L:'F',PCP:'F',BE:'F',PAN:'F',JPP:'C'} }
+];
+const LABEL = { F:'A favor', C:'Contra', A:'Abstenção' };
+
+/* rows of seats on (half-)ellipses, filled left to right so each party is a wedge */
+function gen({ rows, rx0, rx1, ry0, ry1, cx, cy, r, vb }) {
+  const rx = k => rx0 + (rx1 - rx0) * k / (rows - 1), ry = k => ry0 + (ry1 - ry0) * k / (rows - 1);
+  const w = [...Array(rows)].map((_, k) => rx(k) + ry(k));
+  const sum = w.reduce((a, b) => a + b, 0);
+  const counts = w.map(x => Math.round(TOTAL * x / sum));
+  counts[rows - 1] += TOTAL - counts.reduce((a, b) => a + b, 0);
+  const pts = [];
+  for (let k = 0; k < rows; k++) for (let j = 0; j < counts[k]; j++) {
+    const t = Math.PI * (1 - j / (counts[k] - 1));
+    pts.push({ x: cx + rx(k) * Math.cos(t), y: cy - ry(k) * Math.sin(t), t });
+  }
+  pts.sort((a, b) => b.t - a.t);
+  let i = 0, c = '';
+  PARTIES.forEach(([code, n, col]) => { for (let k = 0; k < n; k++) { const p = pts[i++]; c += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${col}" data-p="${code}"/>`; } });
+  return `<svg class="hemi" viewBox="${vb}" role="img" aria-label="Hemiciclo: 230 lugares">${c}</svg>`;
+}
+const STD  = gen({ rows:9, rx0:95,  rx1:250, ry0:95,  ry1:250, cx:260, cy:268, r:7,   vb:'0 0 520 282' });
+const HOLE = gen({ rows:6, rx0:150, rx1:250, ry0:150, ry1:250, cx:260, cy:268, r:9.2, vb:'0 0 520 282' });
+const FLAT = gen({ rows:5, rx0:150, rx1:250, ry0:60,  ry1:130, cx:260, cy:142, r:5.6, vb:'0 0 520 150' });
+
+const HEAD = '<p class="kick">Vota tu · uma lei real, sem o nome de quem a propôs</p><h1 class="h">Vota tu primeiro. <span class="a">Depois vê</span> quem votou como tu.</h1>';
+const CARD = '<div class="card"><p class="meta"><span>Votada a <span data-date></span></span><span data-n></span></p><p class="t" data-t></p>' +
+  '<div class="ans">' + ['F','C','A'].map(p => `<button type="button" data-ans="${p}">${LABEL[p]}</button>`).join('') + '</div>' +
+  '<div class="out" aria-live="polite"><p class="big" data-big></p><p class="sm">Resultado: <b data-res></b></p><p class="chips" data-chips></p><div class="nx"><button type="button" data-next>Próxima lei ›</button></div></div>' +
+  '<a class="play" href="#" onclick="return false"><span class="pk">▶</span><span><b>Joga o Vota tu</b><span class="s">3 jogos com leis reais</span></span><span class="go">→</span></a></div>';
+const FILLER = '<div class="filler"><b>Como funciona o Parlamento</b>O explicador, as votações de hoje e as camadas do Relator continuam aqui por baixo, como na página real.</div>'.repeat(2);
+const CAP = '<p class="cap" data-cap></p>';
+const wrap = pin => `<div class="appbar"><span>R<i></i></span><b>VOTA TU!</b></div><div class="scr">${HEAD}<div class="hero">${pin}${CARD}</div>${FILLER}</div>` +
+  '<div class="tabs"><span data-g="⌂">Início</span><span data-g="▥">Parlamento</span><span data-g="€">Finanças</span><span data-g="☍">Influência</span><span data-g="⌕">Procurar</span></div>';
+
+const TPL = {
+  o1: wrap(`<div class="pin" data-pin="shrink"><div class="in">${STD}${CAP}</div></div>`),
+  o2: wrap(`<div class="pin" data-pin><div class="wrap">${HOLE}<div class="mid"><span class="num" data-count>230</span><span class="lab" data-clab>lugares contados</span></div></div></div>`),
+  o3: wrap(`<div class="pin" data-pin>${STD}<div class="side"><span class="num" data-count>230</span><span class="lab" data-clab>lugares contados</span><div class="pc" data-pc></div></div></div>`),
+  o4: wrap(`<div class="pin" data-pin>${FLAT}${CAP}</div>`),
+  o5: wrap(`<div class="pin" data-pin>${STD}<div class="split" data-split><span class="f"></span><span class="c"></span><span class="a"></span></div><div class="keys" data-keys></div></div>`)
+};
+
+let dur = 600;
+const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+
+function game(root) {
+  const $$ = s => [...root.querySelectorAll(s)];
+  const scr = root.querySelector('.scr');
+  const circles = $$('svg.hemi circle');
+  let i = 0, raf = 0;
+  const light = set => {
+    circles.forEach(c => { c.classList.remove('pop'); c.style.animationDelay = ''; });
+    if (!set) { circles.forEach(c => { c.style.transitionDelay = '0ms'; c.classList.remove('gone'); }); return; }
+    const off = shuffle(circles.filter(c => !set.has(c.dataset.p)));
+    off.forEach((c, k) => { c.style.transitionDelay = Math.round(k * dur / off.length) + 'ms'; c.classList.add('gone'); });
+    void root.offsetWidth;
+    circles.filter(c => set.has(c.dataset.p)).forEach(c => { c.style.animationDelay = Math.round(dur * .85) + 'ms'; c.classList.add('pop'); });
+  };
+  const countTo = n => {
+    cancelAnimationFrame(raf); const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / (dur + 100)), e = 1 - Math.pow(1 - k, 3); $$('[data-count]').forEach(el => el.textContent = Math.round(n * e)); if (k < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step);
+  };
+  const show = () => {
+    const v = VOTES[i];
+    $$('[data-t]').forEach(e => e.textContent = v.t);
+    $$('[data-date]').forEach(e => e.textContent = v.d);
+    $$('[data-n]').forEach(e => e.textContent = (i + 1) + ' de ' + VOTES.length);
+    $$('[data-cap]').forEach(e => e.textContent = TOTAL + ' lugares contados · vota e vê quem votou como tu');
+    $$('[data-count]').forEach(e => e.textContent = TOTAL);
+    $$('[data-clab]').forEach(e => e.textContent = 'lugares contados');
+    $$('[data-pc]').forEach(e => e.innerHTML = '<span style="color:#56625B;font-weight:400">vota e vê quem</span>');
+    $$('[data-split] span').forEach(s => { s.style.flexGrow = 0; s.classList.remove('mine'); });
+    $$('[data-keys]').forEach(e => e.innerHTML = '<span>Responde para ver como votou a casa toda</span>');
+  };
+  const answer = p => {
+    const v = VOTES[i];
+    const same = Object.keys(v.pos).filter(k => v.pos[k] === p);
+    const n = same.reduce((a, k) => a + SEATS[k], 0);
+    const tot = { F:0, C:0, A:0 };
+    Object.entries(v.pos).forEach(([k, x]) => tot[x] += SEATS[k]);
+    $$('[data-big]').forEach(e => e.textContent = n ? n + ' deputados votaram como tu.' : 'Nenhum partido votou como tu.');
+    $$('[data-res]').forEach(e => e.textContent = v.res);
+    $$('[data-chips]').forEach(e => e.innerHTML = same.map(k => '<span class="chip"><i style="--c:' + COLOR[k] + '"></i>' + k + '</span>').join(''));
+    $$('[data-cap]').forEach(e => e.innerHTML = n ? '<b>' + n + '</b> de ' + TOTAL + ' lugares votaram como tu' : 'Nenhum partido votou como tu');
+    $$('[data-clab]').forEach(e => e.textContent = 'deputados como tu');
+    $$('[data-pc]').forEach(e => e.innerHTML = same.map(k => '<span><i style="--c:' + COLOR[k] + '"></i>' + k + '</span>').join(''));
+    $$('[data-split]').forEach(sp => { ['f','c','a'].forEach((k, x) => { const s = sp.querySelector('.' + k); s.style.flexGrow = tot['FCA'[x]]; s.classList.toggle('mine', 'FCA'[x] === p); }); });
+    $$('[data-keys]').forEach(e => e.innerHTML = ['F','C','A'].map(k => '<span class="' + (k === p ? 'm' : '') + '"><b>' + tot[k] + '</b> ' + LABEL[k].toLowerCase() + (k === p ? ' · tu' : '') + '</span>').join(''));
+    countTo(n);
+    light(new Set(same));
+    root.classList.add('answered');
+  };
+  const next = () => { root.classList.remove('answered'); i = (i + 1) % VOTES.length; show(); light(null); $$('[data-count]').forEach(e => e.textContent = TOTAL); };
+  root.addEventListener('click', e => {
+    const a = e.target.closest('[data-ans]'); if (a) return answer(a.dataset.ans);
+    if (e.target.closest('[data-next]')) next();
+  });
+  /* stuck shadow, and (variant 1) the shrink progress from how far the box has travelled into its stuck position */
+  const pin = root.querySelector('[data-pin]');
+  const onScroll = () => {
+    const top = parseFloat(getComputedStyle(pin).top) || 0;
+    const rel = pin.getBoundingClientRect().top - scr.getBoundingClientRect().top;
+    pin.classList.toggle('stuck', rel <= top + 0.5);
+    if (pin.dataset.pin === 'shrink') pin.style.setProperty('--p', Math.max(0, Math.min(1, -rel / -top)).toFixed(3));
+  };
+  scr.addEventListener('scroll', onScroll, { passive: true });
+  show(); onScroll();
+}
+for (const [id, html] of Object.entries(TPL)) { const el = document.getElementById(id); el.innerHTML = html; game(el); }
+document.getElementById('dur').addEventListener('input', e => { dur = +e.target.value; document.getElementById('durv').textContent = dur + ' ms'; });
+</script>
+</body>
+</html>

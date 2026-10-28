@@ -225,7 +225,7 @@ export class EntityComponent {
     const total = v.perYear.reduce((t, p) => t + p.euros, 0), rest = Math.max(0, total - list.reduce((t, c) => t + c.euros, 0));
     // Only a counterpart with a page is clickable; the entity itself and the rest are plain (passive) nodes.
     const me: FlowNode = { key: e.nif, label: e.name, value: total, text: eurShort(total), passive: true };
-    const others = list.map((c, i): FlowNode => ({ key: c.nif ?? '#' + i, label: this.nameOf(c), value: c.euros, text: eurShort(c.euros), sub: plural(c.contracts, 'contrato', 'contratos'), passive: !this.linkOf(c) }));
+    const others = list.map((c, i): FlowNode => ({ key: c.nif ?? '#' + i, label: this.nameOf(c), value: c.euros, text: eurShort(c.euros), sub: plural(c.contracts, 'contrato', 'contratos') + (this.linkOf(c) || c.removed ? '' : ' · sem página'), passive: !this.linkOf(c) }));
     if (rest >= 1) others.push({ key: '#outros', label: `Todos os outros (${nf(Math.max(0, v.counterpartsCount - list.length))})`, value: rest, text: eurShort(rest), color: FLOW_REST });
     const links = others.map((c): FlowLink => ({ l: s === 'supplier' ? c.key : e.nif, r: s === 'supplier' ? e.nif : c.key, value: c.value, tone: 0, title: `${c.label}: ${c.text}`, color: c.key === '#outros' ? FLOW_REST : undefined }));
     const height = Math.min(460, 110 + 44 * list.length);

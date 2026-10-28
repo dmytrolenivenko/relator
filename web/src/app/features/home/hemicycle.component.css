@@ -9,10 +9,11 @@
 .seat-map.picking { cursor: pointer; }
 .seat-map:focus { outline: none; }
 .seat-map:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; border-radius: 6px; }
-.seat-map circle { transition: opacity .15s; }
-/* Lit by the vote card (no pointer): the fade runs slower, so the change reads as the chamber answering. */
-.seat-map.answer circle { transition: opacity .45s; }
-.seat-map.hl circle:not(.on) { opacity: .2; }
+/* A seat that is not lit turns light grey (still visible, so the whole chamber stays readable). */
+.seat-map circle { transition: fill .12s linear; }
+.seat-map.hl circle:not(.on) { fill: var(--seat-off, #dfe3e0); }
+@media (prefers-reduced-motion: reduce) { .seat-map circle { transition: none; } }
+
 /* The picked seat grows from its normal size; a thin white edge keeps it apart from the dots under it. */
 .seat-map circle.grow { stroke: #fff; stroke-width: 1.5; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: seat-grow .18s ease-out; }
 @keyframes seat-grow { from { transform: scale(.59); } to { transform: scale(1); } }
@@ -52,6 +53,23 @@
   .legend { grid-template-columns: repeat(3, 1fr); }
   .legend a { padding: 9px 8px; }
   .pick { padding-inline: 14px; }
+}
+
+/* Home page on a desktop: the panel shares a row with the vote card and takes the row height; the legend sits at the foot. */
+@media (min-width: 901px) {
+  :host(.home-hemi) { height: 100%; }
+  :host(.home-hemi) .hemi { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; }
+  :host(.home-hemi) .legend-wrap { margin-top: auto; }
+}
+/* Home page on a phone: the panel sits above the vote card and has to leave room for it, so the count, chart and legend are packed tighter. */
+@media (max-width: 900px) {
+  :host(.home-hemi) .hemi-head { padding: 8px 12px 0; border-bottom: 0; }
+  :host(.home-hemi) .hemi-head .n { font-size: 26px; }
+  :host(.home-hemi) .hemi-head h2 { font-size: 13px; gap: 6px; }
+  :host(.home-hemi) .seat-map { max-width: 290px; padding: 2px 0 0; }
+  :host(.home-hemi) .pick { min-height: 26px; padding: 2px 12px 4px; }
+  :host(.home-hemi) .legend a { min-height: 32px; padding: 4px 9px; }
+  :host(.home-hemi) .hemi-note { padding: 6px 12px 8px; }
 }
 
 /* The hint that matches the device: pointer or touch. */
