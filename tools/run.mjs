@@ -220,7 +220,10 @@ if (legislatures.size > 1) {
   const list = [...legislatures].map(([l, files]) => `${l} (${files.slice(0, 3).join(', ')}${files.length > 3 ? ', …' : ''})`);
   throw new Error(`This run mixes legislatures: ${list.join(' vs ')}. The official pages may still be updating after an election. web/public/data not changed.`);
 }
-const liveArchive = fs.existsSync(path.join(LIVE_DIR, 'archive.json')) ? readJson(path.join(LIVE_DIR, 'archive.json')) : null;
+// VP_REBUILD_ARCHIVE=1 (the "rebuild_archive" run of deploy-prod.yml): the bucket was emptied, so archive.json no longer says what is
+// stored. Without it a download whose content is unchanged would keep its old receipt "because the archive has it", and archive.mjs
+// would then find neither the old copy nor a bucket holding it. With it, every source of the run keeps its fresh copy and is uploaded again.
+const liveArchive = process.env.VP_REBUILD_ARCHIVE !== '1' && fs.existsSync(path.join(LIVE_DIR, 'archive.json')) ? readJson(path.join(LIVE_DIR, 'archive.json')) : null;
 
 const unchanged = new Set();
 const live = new Map();

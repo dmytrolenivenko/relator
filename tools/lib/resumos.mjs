@@ -47,8 +47,10 @@ export const MAX_PAGES = 100;
  */
 export const SHORT_PAGES = 20;
 export const LIMITS = {
-  short: { minSentences: 2, maxSentences: 4, askWords: 55, maxWords: 70 },
-  long: { minSentences: 3, maxSentences: 7, askWords: 120, maxWords: 150 }
+  // The ask is what the prompt says; the check is only a ceiling for a runaway answer. Models land 20–30% over a word count
+  // (first prod run, 28 Oct 2026: two short texts at 71 words against a ceiling of 70), so the ceiling sits well above the ask.
+  short: { minSentences: 2, maxSentences: 4, askWords: 55, maxWords: 90 },
+  long: { minSentences: 3, maxSentences: 7, askWords: 120, maxWords: 180 }
 };
 export const limitsFor = pages => pages > SHORT_PAGES ? LIMITS.long : LIMITS.short;
 
@@ -136,6 +138,16 @@ export function plan(allLaws, stored, today) {
   make.sort((a, b) => (b.lastMove ?? '').localeCompare(a.lastMove ?? '') || a.id.localeCompare(b.id));
   return { keep, make, drop };
 }
+
+/** File name of a saved API answer: the same PDF bytes, model and prompt always give the same name. */
+export const cacheName = (sha256, model = MODEL, version = PROMPT_VERSION) => `${sha256}-${model}-${version}.json`;
+
+/**
+ * A saved answer may stand in for a new call, except for a retry: when these bytes already failed the checks in a published
+ * run, asking again is the point (the model does not answer the same way twice), so the saved answer is not reused.
+ */
+export const canReuseAnswer = (previous, sha256) =>
+  !(previous?.failed && previous.model && previous.sha256 === sha256 && previous.model === MODEL && previous.promptVersion === PROMPT_VERSION);
 
 /** True when the API has to be called: no summary yet for these exact bytes with this model and prompt. */
 export function needsCall(previous, sha256) {

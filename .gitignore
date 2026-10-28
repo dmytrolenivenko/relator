@@ -32,3 +32,5 @@ web/public/derived.next/
 # wrangler dev state
 .wrangler/
 .pulse-backfill.json
+# Answers the AI step already paid for (tools/resumos.mjs), kept by the job between runs
+.resumos-cache/

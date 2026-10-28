@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import {
-  LIMITS, MODEL, PROMPT_VERSION, check, costOf, inWindow, isPdf, lastMove, laws, needsCall, numbersIn, pageCount, plan,
+  LIMITS, MODEL, PROMPT_VERSION, cacheName, canReuseAnswer, check, costOf, inWindow, isPdf, lastMove, laws, needsCall, numbersIn, pageCount, plan,
   request, toSentences, wordCount
 } from '../lib/resumos.mjs';
 
@@ -75,6 +75,16 @@ test('a failed summary is tried again on later runs, up to three times; a too-lo
   assert.deepEqual(p.keep.sort(), ['2', '3']);
 });
 
+test('a paid answer is saved by its bytes, model and prompt, and reused unless it is a retry of a published failure', () => {
+  assert.equal(cacheName('abc', 'm', 'r5'), 'abc-m-r5.json');
+  assert.equal(cacheName('abc'), `abc-${MODEL}-${PROMPT_VERSION}.json`);
+  const cur = { model: MODEL, promptVersion: PROMPT_VERSION };
+  assert.equal(canReuseAnswer(undefined, 'abc'), true, 'a failed run published nothing: its answers are reused');
+  assert.equal(canReuseAnswer({ link: 'a', sha256: 'abc', ...cur, sentences: [] }, 'abc'), true);
+  assert.equal(canReuseAnswer({ link: 'a', sha256: 'abc', ...cur, failed: ['x'] }, 'abc'), false, 'a published failure is asked again');
+  assert.equal(canReuseAnswer({ link: 'a', sha256: 'old', ...cur, failed: ['x'] }, 'abc'), true, 'other bytes: not a retry');
+});
+
 test('the API is called again only for new bytes, a new model or a new prompt', () => {
   const prev = { sha256: 'abc', model: MODEL, promptVersion: PROMPT_VERSION };
   assert.equal(needsCall(prev, 'abc'), false);
@@ -142,9 +152,10 @@ test('no summary when a sentence cites nothing, a number is not in its excerpt, 
 test('the bigger the text, the longer the summary may be', () => {
   const words = n => toSentences([{ type: 'text', text: `${'palavra '.repeat(n - 5)}fim. Segunda frase. Terceira aqui.`, citations: [cit(1, 'x')] }]);
   const five = toSentences([1, 2, 3, 4, 5].map(i => ({ type: 'text', text: `Frase ${'a'.repeat(i)} acaba aqui. `, citations: [cit(i, 'x')] })));
-  assert.match(check(words(90), 'end_turn', 20).join(), /90 palavras \(máximo 70\)/); // 20 pages: short
-  assert.deepEqual(check(words(140), 'end_turn', 21), []); // 21 pages: long, up to 150 words
-  assert.match(check(words(160), 'end_turn', 60).join(), /160 palavras \(máximo 150\)/);
+  assert.deepEqual(check(words(75), 'end_turn', 20), []); // the first prod run's 71 words must pass
+  assert.match(check(words(100), 'end_turn', 20).join(), /100 palavras \(máximo 90\)/); // 20 pages: short
+  assert.deepEqual(check(words(170), 'end_turn', 21), []); // 21 pages: long, up to 180 words
+  assert.match(check(words(200), 'end_turn', 60).join(), /200 palavras \(máximo 180\)/);
   assert.match(check(five, 'end_turn', 10).join(), /5 frases \(2 a 4\)/);
   assert.deepEqual(check(five, 'end_turn', 60), []);
 });
