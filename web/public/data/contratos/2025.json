@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-28T09:27:36.508Z",
+  "generatedAt": "2026-10-28T18:01:41.804Z",
   "year": 2025,
   "count": 247730,
   "total": 23751624527.94,
@@ -993,7 +993,7 @@
       "copy": "data/raw/6c46253114cc-contratos2025.zip",
       "bytes": 55383072,
       "sha256": "6c46253114cca8ba1004078e1b69961b272152f81e54d2b73ff72c0a367c4a03",
-      "fetchedAt": "2026-10-28T09:27:32.467Z"
+      "fetchedAt": "2026-10-28T18:01:38.309Z"
     },
     {
       "id": "cpv:52b95afd3a03",
@@ -1005,7 +1005,7 @@
       "copy": "data/raw/52b95afd3a03-cpv-2024.json",
       "bytes": 682000,
       "sha256": "52b95afd3a031875af6812ab3319ae0885fdb9482af766fbe05c3349bdf5bc55",
-      "fetchedAt": "2026-10-28T09:26:59.890Z"
+      "fetchedAt": "2026-10-28T18:01:05.450Z"
     }
   ]
 }

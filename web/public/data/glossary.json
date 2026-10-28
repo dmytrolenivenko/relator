@@ -1,23 +1,22 @@
 {
-  "generatedAt": "2026-10-28T10:55:46.352Z",
+  "generatedAt": "2026-10-28T18:05:17.912Z",
   "sources": [
     {
-      "id": "ar-glossario:057ff9ce9cd5",
+      "id": "ar-glossario:368119c183fb",
       "name": "Assembleia da República · Glossário",
       "page": "https://www.parlamento.pt/Paginas/Glossario.aspx",
       "url": "https://www.parlamento.pt/Paginas/Glossario.aspx",
       "licence": "A página oficial não indica licença",
       "note": "A página oficial muda partes técnicas (identificadores, um código de segurança e a hora em que foi gerada) a cada pedido. Por isso uma cópia descarregada hoje nunca tem esta impressão digital, mesmo sem nenhuma definição ter mudado. A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara o texto das definições. Só guardamos uma cópia nova quando o texto muda.",
       "fileName": "ar-glossario.html",
-      "copy": "data/raw/057ff9ce9cd5-ar-glossario.html",
-      "bytes": 428423,
-      "sha256": "057ff9ce9cd532b29f7dd5fe129f2bbc4a20ecea1f919de926c057e2cb7e7680",
-      "fetchedAt": "2026-10-28T10:55:46.342Z",
-      "copiedAt": "2026-10-02T11:36:18.657Z"
+      "copy": "data/raw/368119c183fb-ar-glossario.html",
+      "bytes": 433359,
+      "sha256": "368119c183fb8463f316a2289a6a6ef8f3755edb0af33ac51a0738644770b86f",
+      "fetchedAt": "2026-10-28T18:05:17.902Z"
     }
   ],
   "src": {
-    "source": "ar-glossario:057ff9ce9cd5",
+    "source": "ar-glossario:368119c183fb",
     "field": "Glossário (termo e definição)",
     "rule": "Definição copiada palavra por palavra do glossário oficial, com todos os parágrafos e mudanças de linha da página. As remissões \"V. …\" da página são mostradas tal como estão."
   },
