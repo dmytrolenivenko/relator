@@ -39,7 +39,7 @@ const MAIN: Column[] = ['F', 'A', 'C'];
       }
     </dl>
     <!-- Narrow -->
-    <details class="fold">
+    <details class="pfold">
       <summary><span class="counts">{{ summary() }}</span><span class="open">Partidos</span></summary>
       <dl class="rows">
         @for (c of columns(); track c.key) {
@@ -74,24 +74,26 @@ const MAIN: Column[] = ['F', 'A', 'C'];
     .pos.M { background: repeating-linear-gradient(135deg, var(--pos-f) 0 3px, var(--pos-c) 3px 6px); }
     .pos.X { background: var(--surface); border: 1.5px solid var(--muted); }
     .pos.none { background: var(--surface); border: 1.5px dashed var(--line-strong); }
-    .fold { display: none; font-size: 13px; }
-    .fold summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); min-height: 32px; }
-    .fold summary::-webkit-details-marker { display: none; }
-    .fold .open { font-weight: 600; color: var(--green); white-space: nowrap; }
-    .fold .open::after { content: ' ▾'; }
-    .fold[open] .open::after { content: ' ▴'; }
+    .pfold { display: none; font-size: 13px; }
+    .pfold summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); min-height: 32px; }
+    .pfold summary::-webkit-details-marker { display: none; }
+    .pfold .open { font-weight: 600; color: var(--green); white-space: nowrap; }
+    .pfold .open::after { content: ' ▾'; }
+    .pfold[open] .open::after { content: ' ▴'; }
     .rows { display: grid; gap: 6px; margin-top: 6px; }
     .row { display: flex; gap: 8px; align-items: baseline; }
     .row dt { width: 96px; flex: none; }
     /* Narrow card: counts in one line, the groups one tap away. */
     @container (max-width: 480px) {
       .cols { display: none; }
-      .fold { display: block; }
+      .pfold { display: block; }
     }
   `
 })
 export class VoteBarComponent {
-  readonly vote = input.required<Vote>();
+  /** A vote row (votes.json); or, for a vote with no row of its own (e.g. a final vote on the Percurso), `positions`. */
+  readonly vote = input<Vote>();
+  readonly positions = input<Record<string, Position | null> | null>(null);
   /** Party codes in the official order; each column lists them in this order. */
   readonly parties = input.required<string[]>();
   /** The group whose page this is: its tag is outlined. */
@@ -100,7 +102,7 @@ export class VoteBarComponent {
   readonly color = partyColor;
 
   readonly columns = computed(() => {
-    const positions = this.vote().vote.positions ?? {};
+    const positions = this.positions() ?? this.vote()?.vote.positions ?? {};
     return ORDER
       .map(key => ({ key, label: LABEL[key], parties: this.parties().filter(p => (positions[p] ?? 'none') === key) }))
       .filter(c => c.parties.length || MAIN.includes(c.key));

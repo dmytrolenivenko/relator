@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análises: três formas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff; --band:#F5F7F5; --surface:#fff; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC;
+    --green:#046A38; --green-2:#4A7F63; --green-soft:#EEF5F0; --grey:#8E9891; --warn:#9A4B2B;
+    --sans:'Schibsted Grotesk', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 var(--sans); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 80px; }
+  .pick { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .pick span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+  .pick button { font: 600 14px var(--sans); padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+  .pick button.on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+  .about { margin: 14px 0 26px; color: var(--muted); font-size: 14px; max-width: 75ch; }
+  h1 { font-size: 44px; margin: 6px 0 4px; letter-spacing: -.02em; font-weight: 600; }
+  .lede { margin: 0 0 22px; color: var(--muted); font-size: 17px; max-width: 64ch; }
+  .opt { display: none; } .opt.on { display: block; }
+  h2 { font-size: 26px; margin: 0; font-weight: 600; letter-spacing: -.01em; }
+  .ans { color: var(--muted); font-size: 15px; margin: 4px 0 0; } .ans b { color: var(--ink); }
+  .note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  a.go { color: var(--green); font-weight: 600; font-size: 14px; text-decoration: none; } a.go:hover { text-decoration: underline; }
+
+  /* charts */
+  .rows { display: grid; gap: 7px; }
+  .rows .r { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(40px, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); }
+  .rows .t { height: 9px; border-radius: 5px; background: var(--band); overflow: hidden; } .rows .t i { display: block; height: 100%; background: var(--green-2); border-radius: 5px; }
+  .rows .r.hi .t i { background: var(--green); } .rows b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .cols { display: flex; align-items: flex-end; gap: 4px; height: 90px; } .cols i { flex: 1; background: var(--green-2); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .cols i.dim { background: #B9C2BC; } .cols i.hi { background: var(--green); }
+  .axis { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .big .cols { height: 220px; gap: 8px; } .big .rows { gap: 12px; } .big .rows .r { font-size: 15px; } .big .rows .t { height: 16px; }
+  .big .colwrap { display: grid; gap: 4px; } .big .collab { display: flex; gap: 8px; } .big .collab span { flex: 1; text-align: center; font-size: 12px; color: var(--muted); }
+  .big .colval { display: flex; gap: 8px; } .big .colval span { flex: 1; text-align: center; font-size: 12px; font-weight: 600; }
+
+  /* A: mural of cards */
+  .qband { padding: 26px 0 8px; border-top: 1px solid var(--line); margin-top: 18px; }
+  .qhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 16px; }
+  .card { display: grid; gap: 10px; align-content: start; padding: 18px; border: 1px solid var(--line-strong); border-radius: 14px; background: #fff; cursor: pointer; text-align: left; font: inherit; color: inherit; transition: border-color .15s, box-shadow .15s; }
+  .card:hover { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+  .card.on { border-color: var(--green); background: var(--green-soft); }
+  .card .k { font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .card .n { font-size: 38px; font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+  .card .s { font-size: 14.5px; color: var(--muted); }
+  .detail { grid-column: 1 / -1; padding: 22px; border: 1px solid var(--line-strong); border-radius: 14px; background: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 28px; animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(-4px); } }
+  .detail h3 { margin: 0 0 6px; font-size: 22px; } .detail .n { font-size: 54px; font-weight: 600; line-height: 1; }
+
+  /* B: master-detail */
+  .md { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; margin-top: 18px; align-items: start; }
+  .tabs { display: flex; border-bottom: 1px solid var(--line); margin-top: 8px; }
+  .tabs button { font: 600 15px var(--sans); padding: 10px 14px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); cursor: pointer; }
+  .tabs button.on { color: var(--green); border-bottom-color: var(--green); }
+  .tiles { display: grid; gap: 8px; }
+  .tile { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; align-items: baseline; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .tile b { font-size: 22px; font-weight: 600; grid-row: span 2; min-width: 4.2ch; }
+  .tile span { font-weight: 600; font-size: 14.5px; } .tile small { font-size: 12.5px; color: var(--muted); }
+  .tile:hover { border-color: var(--green); } .tile.on { border-color: var(--green); background: var(--green-soft); } .tile.on b { color: var(--green); }
+  .stage { position: sticky; top: 70px; padding: 24px; border: 1px solid var(--line-strong); border-radius: 16px; background: #fff; display: grid; gap: 14px; }
+  .stage .n { font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -.02em; } .stage h3 { margin: 0; font-size: 20px; } .stage .s { font-size: 17px; color: var(--muted); max-width: 52ch; }
+
+  /* C: editorial story */
+  .story { margin-top: 10px; }
+  .chap { padding: 34px 0 10px; } .chap h2 { font-size: 32px; }
+  .scene { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding: 34px 0; border-bottom: 1px solid var(--line); }
+  .scene:nth-child(even) .txt { order: 2; }
+  .scene .k { font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+  .scene .n { font-size: 72px; font-weight: 600; line-height: 1; letter-spacing: -.03em; margin: 8px 0; }
+  .scene .s { font-size: 18px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .md, .detail, .scene { grid-template-columns: minmax(0, 1fr); } .scene:nth-child(even) .txt { order: 0; }
+    .stage { position: static; } .scene .n { font-size: 52px; } h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pick" role="group" aria-label="Opção">
+    <span>Opção:</span>
+    <button type="button" data-o="a" class="on">A · Mural de cartões</button>
+    <button type="button" data-o="b">B · Painel com destaque</button>
+    <button type="button" data-o="c">C · Uma história</button>
+  </div>
+  <p class="about" id="about"></p>
+
+  <h1>Barómetro</h1>
+  <p class="lede">Como o Estado compra, em três perguntas. Números do Portal BASE, só observações.</p>
+
+  <section class="opt on" id="opt-a"></section>
+  <section class="opt" id="opt-b"></section>
+  <section class="opt" id="opt-c"></section>
+</div>
+<script>
+const ABOUT = {
+  a: 'A: cada pergunta é uma faixa com os seus gráficos em cartões lado a lado (número grande, frase, gráfico pequeno). Lê-se de relance como um painel. Um clique abre o gráfico em grande logo por baixo da linha de cartões, sem acordeão.',
+  b: 'B: uma pergunta de cada vez (separadores). À esquerda, os números dessa pergunta em fichas curtas; à direita, o escolhido em grande, que fica fixo enquanto se desce. Como o painel de O meu mercado: escolher à esquerda, ver à direita.',
+  c: 'C: o Barómetro como uma reportagem. Cada gráfico é uma cena a toda a largura: o número enorme e a frase de um lado, o gráfico grande do outro, alternando. Para ler de cima a baixo, sem cliques.'
+};
+const Q = [
+  { key: 'c', q: 'Há concorrência?', ans: '<b>53%</b> dos contratos de serviços sem concurso · <b>48,6%</b> dos concursos com um só concorrente' },
+  { key: 'q', q: 'Quanto e quando?', ans: '<b>29,9%</b> dos contratos abaixo de 5 000 € · <b>10,5 mil M€</b> já contratados para 2027' },
+  { key: 'd', q: 'E depois de assinar?', ans: '<b>10 366</b> contratos modificados · <b>226 dias</b> até à primeira modificação' }
+];
+const F = [
+  { q: 'c', id: 'b2', name: 'Ajuste direto', big: '53,0%', s: 'dos contratos de serviços em 2025 foram por ajuste direto; 19,7% do valor.',
+    chart: { t: 'rows', d: [['Bens', 58.2, '58,2%'], ['Serviços', 53.0, '53,0%', 1], ['Obras', 24.2, '24,2%']] } },
+  { q: 'c', id: 'b7', name: 'Um só concorrente', big: '48,6%', s: 'dos concursos de 2025 tiveram um só concorrente; em 2024, 41,8%.',
+    chart: { t: 'rows', d: [['2024', 41.8, '41,8%'], ['2025', 48.6, '48,6%', 1], ['2026', 52.2, '52,2%']] } },
+  { q: 'c', id: 'b1', name: 'A parede dos 20 mil', big: '6 580', s: 'ajustes diretos logo abaixo de 20 000 € em 2025; só 670 logo acima.',
+    chart: { t: 'pairs', axis: ['5 000 €', '150 000 €'], d: [[1122, 1193], [3231, 2075], [6580, 670, 1], [1047, 468], [342, 347], [544, 234], [276, 167], [180, 151]], labels: ['5 mil', '10 mil', '20 mil', '30 mil', '50 mil', '75 mil', '100 mil', '150 mil'] } },
+  { q: 'c', id: 'b13', name: 'Desconto sobre o preço base', big: '15,8%', s: 'de desconto mediano com 5 ou mais concorrentes; com 1 só, 0%.',
+    chart: { t: 'rows', d: [['1 concorrente', 0, '0,0%'], ['2', 3.1, '3,1%'], ['3 ou 4', 5.6, '5,6%'], ['5 ou mais', 15.8, '15,8%', 1]] } },
+  { q: 'q', id: 'b3', name: 'Pequenos e gigantes', big: '29,9%', s: 'dos contratos de 2025 ficaram abaixo de 5 000 € e somam 0,5% do valor. Os de 1 M€ ou mais são 1,1% e somam 55%.',
+    chart: { t: 'rows', d: [['< 5 000 € · contratos', 29.9, '29,9%'], ['< 5 000 € · valor', 0.5, '0,5%'], ['≥ 1 M€ · contratos', 1.1, '1,1%'], ['≥ 1 M€ · valor', 55.4, '55,4%', 1]] } },
+  { q: 'q', id: 'b14', name: 'Já contratado', big: '10,5 mil M€', s: 'em contratos já assinados com fim previsto em 2027. Não é o que será gasto nesse ano.',
+    chart: { t: 'cols', axis: ['2026', '2034'], d: [[2026, 4576, '4,6 mil M€'], [2027, 10487, '10,5 mil M€', 1], [2028, 4922, '4,9 mil M€'], [2029, 3323, '3,3 mil M€'], [2030, 2950, '3,0 mil M€'], [2031, 488, '0,5'], [2032, 1021, '1,0'], [2033, 139, '0,1'], [2034, 220, '0,2']] } },
+  { q: 'q', id: 'b4', name: 'Meses de pico', big: '9', s: 'categorias assinam todos os anos muito mais num mês do que no mês médio; dezembro e janeiro à frente.',
+    chart: { t: 'cols', axis: ['jan', 'dez'], d: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'].map((m, i) => [m, [4, 1, 0, 0, 0, 0, 0, 0, 2, 1, 0, 5][i], String([4, 1, 0, 0, 0, 0, 0, 0, 2, 1, 0, 5][i]), i === 11 || i === 0 ? 1 : 0]) } },
+  { q: 'q', id: 'b15', name: 'Antes das autárquicas', big: '16 593', s: 'contratos dos municípios nos 90 dias antes das eleições de 2025; 14 372 nos mesmos dias de 2024.',
+    chart: { t: 'rows', d: [['2025 (eleições)', 16593, '16 593', 1], ['2024', 14372, '14 372'], ['2023', 12968, '12 968']] } },
+  { q: 'd', id: 'b10', name: 'Modificações', big: '10 366', s: 'contratos de 2025 modificados depois de assinados; 5 745 ficaram mais caros (+584 M€).',
+    chart: { t: 'rows', d: [['2024', 10505, '10 505'], ['2025', 10366, '10 366', 1], ['2026 (a meio)', 3641, '3 641']] } },
+  { q: 'd', id: 'b12', name: 'Até à primeira modificação', big: '226 dias', s: 'é a mediana até à primeira modificação; por ajuste direto, 178 dias.',
+    chart: { t: 'rows', d: [['Concurso', 275, '275 dias'], ['Consulta prévia', 201, '201 dias'], ['Ajuste direto', 178, '178 dias'], ['Todos', 226, '226 dias', 1]] } },
+  { q: 'd', id: 'b6', name: 'Serviços que terminaram', big: '70%', s: 'tiveram depois outro contrato do mesmo comprador e código; 28% desses com o mesmo fornecedor.',
+    chart: { t: 'rows', d: [['Com novo contrato', 70.3, '70%', 1], ['Mesmo fornecedor', 28.5, '28%']] } },
+  { q: 'd', id: 'b8', name: 'Até publicar', big: '8 dias', s: 'é a mediana entre assinar e publicar no Portal BASE; 1 em cada 10 demora 84 dias ou mais.',
+    chart: { t: 'rows', d: [['Decidir → assinar (mediana)', 6, '6 dias'], ['Assinar → publicar (mediana)', 8, '8 dias', 1], ['Assinar → publicar (1 em 10)', 84, '84 dias']] } },
+  { q: 'd', id: 'b11', name: 'Publicados tarde', big: '22,6%', s: 'dos contratos de 2024 só chegaram ao Portal BASE depois do fim previsto.',
+    chart: { t: 'rows', d: [['Depois do fim previsto', 22.6, '22,6%', 1], ['Depois do fim do ano', 12.5, '12,5%']] } },
+  { q: 'd', id: 'b9', name: 'Acordos-quadro e critérios ecológicos', big: '16,1%', s: 'dos contratos ao abrigo de acordo-quadro; 6,6% por compra centralizada, 1,7% com critérios ecológicos.',
+    chart: { t: 'rows', d: [['Acordo-quadro', 16.1, '16,1%', 1], ['Compra centralizada', 6.6, '6,6%'], ['Critérios ecológicos', 1.7, '1,7%']] } }
+];
+
+function chart(c, big) {
+  if (c.t === 'rows') {
+    const max = Math.max(...c.d.map(x => x[1])) || 1;
+    return `<div class="rows">${c.d.map(x => `<div class="r${x[3] ? ' hi' : ''}"><span>${x[0]}</span><span class="t"><i style="width:${100 * x[1] / max}%"></i></span><b>${x[2]}</b></div>`).join('')}</div>`;
+  }
+  if (c.t === 'pairs') {
+    const max = Math.max(...c.d.flat().filter(v => v > 1));
+    const bars = c.d.map(x => `<i class="${x[2] ? 'hi' : ''}" style="height:${100 * x[0] / max}%" title="${x[0]} abaixo"></i><i class="dim" style="height:${100 * x[1] / max}%" title="${x[1]} acima"></i>`).join('');
+    return big
+      ? `<div class="colwrap"><div class="cols">${bars}</div><div class="collab">${c.labels.map(l => `<span>${l}</span>`).join('')}</div><p class="note">Verde: logo abaixo do valor; cinzento: logo acima.</p></div>`
+      : `<div class="cols">${bars}</div><div class="axis"><span>${c.axis[0]}</span><span>${c.axis[1]}</span></div>`;
+  }
+  const max = Math.max(...c.d.map(x => x[1])) || 1;
+  const bars = c.d.map(x => `<i class="${x[3] ? 'hi' : ''}" style="height:${Math.max(1, 100 * x[1] / max)}%" title="${x[0]}: ${x[2]}"></i>`).join('');
+  return big
+    ? `<div class="colwrap"><div class="colval">${c.d.map(x => `<span>${x[2]}</span>`).join('')}</div><div class="cols">${bars}</div><div class="collab">${c.d.map(x => `<span>${x[0]}</span>`).join('')}</div></div>`
+    : `<div class="cols">${bars}</div><div class="axis"><span>${c.axis[0]}</span><span>${c.axis[1]}</span></div>`;
+}
+
+/* A */
+let openA = null;
+function renderA() {
+  document.getElementById("opt-a").innerHTML = Q.map(q => {
+    const figs = F.filter(f => f.q === q.key);
+    const cards = figs.map(f => `<button type="button" class="card${openA === f.id ? ' on' : ''}" data-a="${f.id}"><span class="k">${f.name}</span><span class="n">${f.big}</span><span class="s">${f.s}</span>${chart(f.chart)}</button>`);
+    const i = figs.findIndex(f => f.id === openA);
+    if (i >= 0) {
+      const f = figs[i], per = Math.max(1, Math.floor(Math.min(1100, innerWidth - 32) / 316)), at = Math.min(figs.length, (Math.floor(i / per) + 1) * per);
+      cards.splice(at, 0, `<div class="detail"><div><h3>${f.name}</h3><div class="n">${f.big}</div><p class="s">${f.s}</p><p><a class="go" href="#">Abrir a página deste gráfico ›</a></p><p class="note">Aqui entram os interruptores do gráfico (ano, categoria), a regra e a fonte.</p></div><div class="big">${chart(f.chart, true)}</div></div>`);
+    }
+    return `<div class="qband"><div class="qhead"><h2>${q.q}</h2><a class="go" href="#">Ver só esta pergunta ›</a></div><p class="ans">${q.ans}</p><div class="grid">${cards.join('')}</div></div>`;
+  }).join('');
+}
+document.getElementById("opt-a").addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; openA = openA === b.dataset.a ? null : b.dataset.a; renderA(); });
+
+/* B */
+let qB = 'c', fB = 'b2';
+function renderB() {
+  const figs = F.filter(f => f.q === qB), f = F.find(x => x.id === fB) || figs[0], q = Q.find(x => x.key === qB);
+  document.getElementById("opt-b").innerHTML = `
+    <div class="tabs">${Q.map(x => `<button type="button" data-q="${x.key}" class="${x.key === qB ? 'on' : ''}">${x.q}</button>`).join('')}</div>
+    <p class="ans" style="margin-top:12px">${q.ans}</p>
+    <div class="md">
+      <div class="tiles">${figs.map(x => `<button type="button" class="tile${x.id === f.id ? ' on' : ''}" data-f="${x.id}"><b>${x.big}</b><span>${x.name}</span><small>${x.s.split(';')[0]}</small></button>`).join('')}</div>
+      <div class="stage"><h3>${f.name}</h3><div class="n">${f.big}</div><p class="s">${f.s}</p><div class="big">${chart(f.chart, true)}</div><a class="go" href="#">Abrir a página deste gráfico, com a regra e a fonte ›</a></div>
+    </div>`;
+}
+document.getElementById("opt-b").addEventListener('click', e => {
+  const q = e.target.closest('[data-q]'), t = e.target.closest('[data-f]');
+  if (q) { qB = q.dataset.q; fB = F.find(x => x.q === qB).id; renderB(); }
+  if (t) { fB = t.dataset.f; renderB(); }
+});
+
+/* C */
+function renderC() {
+  document.getElementById("opt-c").innerHTML = `<div class="story">${Q.map(q => `
+    <div class="chap"><h2>${q.q}</h2><p class="ans">${q.ans}</p></div>
+    <div>${F.filter(f => f.q === q.key).map(f => `<div class="scene"><div class="txt"><span class="k">${f.name}</span><div class="n">${f.big}</div><p class="s">${f.s}</p><a class="go" href="#">Ver o gráfico completo ›</a></div><div class="big">${chart(f.chart, true)}</div></div>`).join('')}</div>`).join('')}</div>`;
+}
+
+function show(o) {
+  document.querySelectorAll('.pick button').forEach(b => b.classList.toggle('on', b.dataset.o === o));
+  document.querySelectorAll('.opt').forEach(s => s.classList.toggle('on', s.id === "opt-" + o));
+  document.getElementById('about').textContent = ABOUT[o];
+}
+document.querySelector('.pick').addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) show(b.dataset.o); });
+renderA(); renderB(); renderC(); show(location.hash.slice(1) || 'a');
+addEventListener('resize', renderA);
+</script>
+</body>
+</html>

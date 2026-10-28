@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DataFlag, FlagsService } from './flags.service';
 import { FLAGS, FLAG_GROUPS, FlagGroup } from './flags/flag-catalog';
@@ -7,6 +7,9 @@ import { FlagTextComponent } from './flags/flag-text.component';
 
 /**
  * A quiet, closed-by-default note while the last run published values the official files may have wrong.
+ * A button and a panel, not one <details>: the host is `display: contents`, so both sit in the page-top line as their own items.
+ * The button stays exactly where it was; the open panel takes the next row. (As a <details>, opening it made the whole thing
+ * full-width, and the "Nota sobre os dados" line jumped from beside the date to under it.)
  * Every sentence comes from flags/flag-catalog.ts, filled with the values in flags.json.
  */
 @Component({
@@ -15,8 +18,10 @@ import { FlagTextComponent } from './flags/flag-text.component';
   imports: [RouterLink, FlagTextComponent],
   template: `
     @if (flags.items().length) {
-      <details class="flags">
-        <summary><span class="dot" aria-hidden="true"></span>Nota sobre os dados</summary>
+      <button type="button" class="toggle" [class.on]="open()" [attr.aria-expanded]="open()" aria-controls="flags-panel" (click)="open.set(!open())">
+        <span class="dot" aria-hidden="true"></span>Nota sobre os dados</button>
+      @if (open()) {
+      <div class="flags" id="flags-panel">
         @for (g of flags.groups(); track g) {
           <p class="lead"><vp-flag-text [segments]="text(groups[g].lead)" /></p>
           <ul>
@@ -38,18 +43,18 @@ import { FlagTextComponent } from './flags/flag-text.component';
           </ul>
           <p><vp-flag-text [segments]="text(groups[g].close)" /></p>
         }
-      </details>
+      </div>
+      }
     }
   `,
   styles: `
-    /* Closed: one small line, no box. Open: the details in a quiet panel. */
-    :host:has(.flags[open]) { flex-basis: 100%; }
-    .flags { margin: 0; font-size: 12px; color: var(--muted); }
-    summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; padding: 2px 0; }
-    summary::-webkit-details-marker { display: none; }
-    summary:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    /* Closed: one small line, no box. Open: the same line stays put, the details in a quiet panel on the row below. */
+    :host { display: contents; }
+    .toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; padding: 2px 0; border: 0; background: none; font: inherit; font-size: 12px; color: var(--muted); }
+    .toggle:hover, .toggle.on { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
     .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
-    .flags[open] { padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 13px; }
+    .flags { flex-basis: 100%; margin: 4px 0 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 13px; color: var(--muted); }
+    .lead:first-child { margin-top: 0; }
     ul { margin: 8px 0; padding-left: 20px; display: grid; gap: 4px; }
     p { margin: 0; }
     .lead { margin-top: 6px; color: var(--ink); }
@@ -61,6 +66,7 @@ import { FlagTextComponent } from './flags/flag-text.component';
 })
 export class FlagsNoticeComponent {
   readonly flags = inject(FlagsService);
+  readonly open = signal(false);
   readonly groups: Record<FlagGroup, { lead: string; close: string }> = FLAG_GROUPS;
 
   text(template: string): FlagSegment[] {

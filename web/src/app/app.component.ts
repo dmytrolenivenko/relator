@@ -1,27 +1,45 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, HostListener, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, NgZone, afterNextRender, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { FlagsNoticeComponent } from './core/flags-notice.component';
+import { InfoComponent } from './core/info.component';
 import { LoadErrorService } from './core/load-error.service';
 import { PartiesService } from './core/parties.service';
 import { BackService } from './core/back.service';
 import { PageCheckedService } from './core/provenance/page-checked.service';
 import { canonicalUrls } from './core/page-title';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
+import { VotaTuLobbyService } from './features/vota-tu/vota-tu-lobby.service';
+import { SectionNavComponent } from './core/section-nav.component';
+import { AutoRevealService } from './core/auto-reveal.service';
+import { SECTIONS, SectionKey, segmentsOf } from './core/sections';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
 
 /** Menu entry and the first URL segments that belong to it (a party page is under Partidos, a deputy under Deputados). */
 const MENU = [
   { label: 'Início', link: '/', segments: [''] },
-  { label: 'Partidos', link: '/partidos', segments: ['partidos', 'partido'] },
-  { label: 'Deputados', link: '/deputados', segments: ['deputados', 'deputado'] },
-  { label: 'Iniciativas', link: '/iniciativas', segments: ['iniciativas'] },
-  { label: 'Votações', link: '/votacoes', segments: ['votacoes', 'votacao'] },
+  // The two data sections open on their landing page (cards over their screens); every screen and detail page lights them up (core/sections.ts).
+  ...Object.values(SECTIONS).map(s => ({ label: s.label, link: s.hub, segments: allSegments(s.key) })),
   { label: 'Sobre', link: '/sobre', segments: ['sobre'] }
 ];
+
+/** Phones: the app's tab bar at the bottom of the screen (the sections, home and search; Sobre and the rest sit in the footer). */
+const TABS = [
+  { label: 'Início', link: '/', segments: [''], icon: 'M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z' },
+  { label: 'Parlamento', link: SECTIONS.parlamento.hub, segments: allSegments('parlamento'), icon: 'M3 9.5 12 4l9 5.5M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3.5 20h17' },
+  { label: 'Finanças', link: SECTIONS.financas.hub, segments: allSegments('financas'), icon: 'M17.5 6.6A6.8 6.8 0 1 0 17.5 17.4M4.5 10.5h9M4.5 13.5h9' },
+  { label: 'Influência', link: SECTIONS.influencia.hub, segments: allSegments('influencia'), icon: 'M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM15.5 11a3 3 0 1 0 0-6M3 20a5.5 5.5 0 0 1 11 0M13.5 14.6A5.5 5.5 0 0 1 21 20' },
+  { label: 'Procurar', link: '/procurar', segments: ['procurar'], icon: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20' }
+];
+
+/** Every first address segment that belongs to a section. */
+function allSegments(key: SectionKey): string[] {
+  const s = SECTIONS[key];
+  return [s.key, ...(s.extra ? [s.extra.key] : []), ...s.screens.flatMap(segmentsOf)];
+}
 
 /** The official files the site is built from, as their publishers name them. */
 const SOURCES = [
@@ -31,17 +49,18 @@ const SOURCES = [
   { label: 'Registo Biográfico', url: AR_PAGES + 'DARegistoBiografico.aspx' },
   { label: 'Atividade dos Deputados', url: AR_PAGES + 'DAAtividadeDeputado.aspx' },
   { label: 'Perguntas e Requerimentos', url: AR_PAGES + 'DAPerguntasRequerimentos.aspx' },
+  { label: 'Atividades (audições e audiências)', url: AR_PAGES + 'DAatividades.aspx' },
   { label: 'Glossário', url: 'https://www.parlamento.pt/Paginas/Glossario.aspx' }
 ];
 
 @Component({
   selector: 'vp-root',
   standalone: true,
-  imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent],
+  imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent, InfoComponent, SectionNavComponent],
   template: `
     <!-- Sticky: flag line, brand, menu and search stay on top; after a short scroll it shrinks to one slim row ("R" + mini flag). -->
     <a class="skip" href="#conteudo" (click)="$event.preventDefault(); main.focus()">Saltar para o conteúdo</a>
-    <div #masthead class="masthead" [class.compact]="compact()">
+    <div class="slot"><div #masthead class="masthead" [class.compact]="compact()">
     <!-- The flag line: its green/red border slides to sit under the current menu item (and previews the one under the pointer). -->
     <div class="flag" aria-hidden="true"><span class="g" [style.width.px]="split()"></span><span class="r"></span></div>
     <header><div class="top">
@@ -52,7 +71,7 @@ const SOURCES = [
         }
       </nav>
       <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item. -->
-      <a #play class="play" routerLink="/vota-tu" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
+      <a #play class="play" routerLink="/vota-tu" (click)="votaTuLobby.open()" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
          [class.on]="section() === 'vota-tu'" [attr.aria-current]="section() === 'vota-tu' ? 'page' : null">Vota tu!</a>
       <!-- The magnifier opens Procurar, where the search box is (no field that expands in the header). -->
       <a #searchLink id="site-search" class="search" routerLink="/procurar" aria-label="Procurar" title="Procurar"
@@ -64,7 +83,7 @@ const SOURCES = [
         <span class="sr-only">{{ menuOpen() ? 'Fechar menu' : 'Abrir menu' }}</span><span class="bars" aria-hidden="true"></span>
       </button>
     </div></header>
-    </div>
+    </div></div>
     <main #main id="conteudo" tabindex="-1" [class.load-failed]="loadError.failed()">
       @if (loadError.failed()) {
         <p class="load-error" role="alert">Não foi possível carregar os dados. Verifica a ligação e recarrega a página.</p>
@@ -72,19 +91,31 @@ const SOURCES = [
       <!-- One quiet line on every page: when its files were checked, and the note on the data when there is one. -->
       <div class="page-top">
         @if (checked.at(); as t) {
-          <a class="checked" routerLink="/sobre" fragment="fontes" title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</a>
+          <span class="checked-row">
+            <a class="checked" routerLink="/sobre" fragment="fontes" title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes."><span class="long">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</span><span class="short">Verificado a {{ t | date:'d MMM, HH:mm':'':'pt' }}</span></a>
+            <!-- How to check anything yourself: on every page, for whoever doubts a number (the landing text stays short). -->
+            <vp-info label="Como verificar">Todos os números vêm dos ficheiros públicos da Assembleia da República e do Tribunal Constitucional,
+              lidos diretamente. Cada «Fonte» abre o ficheiro, o campo e a regra de onde o número veio.</vp-info>
+          </span>
         }
         <vp-flags-notice />
       </div>
       <!-- The trail back: where it started, "…", one step back, this page ("Deputados › … › Ana › Rui"). It comes from the address (BackService). -->
       @if (back.crumbs(); as c) {
         <nav class="page-back" aria-label="Caminho">
-          <a [href]="c.root.url" (click)="goBack($event, c.root.url)">{{ c.root.label }}</a><span class="sep" aria-hidden="true">›</span>
-          @if (c.cut) { <span class="sep">…</span><span class="sep" aria-hidden="true">›</span> }
-          @if (c.prev; as p) { <a [href]="p.url" (click)="goBack($event, p.url)">{{ p.label }}</a><span class="sep" aria-hidden="true">›</span> }
-          <span aria-current="page">{{ back.current() }}</span>
+          <!-- PC: the whole trail. Phones: only the step back ("‹ Partidos"); the page's own title sits right below. -->
+          <span class="trail">
+            <a [href]="c.root.url" (click)="goBack($event, c.root.url)">{{ c.root.label }}</a><span class="sep" aria-hidden="true">›</span>
+            @if (c.cut) { <span class="sep">…</span><span class="sep" aria-hidden="true">›</span> }
+            @if (c.prev; as p) { <a [href]="p.url" (click)="goBack($event, p.url)">{{ p.label }}</a><span class="sep" aria-hidden="true">›</span> }
+            <span aria-current="page">{{ back.current() }}</span>
+          </span>
+          @let step = c.prev ?? c.root;
+          <a class="step-back" [href]="step.url" (click)="goBack($event, step.url)"><span aria-hidden="true">‹</span> {{ step.label }}</a>
         </nav>
       }
+      <!-- The section's screens as cards (Parlamento, Finanças, Influência): here and not in the pages, so the chosen card slides from one to the next. -->
+      <vp-section-nav />
       <router-outlet />
     </main>
     <footer><div class="foot">
@@ -101,11 +132,13 @@ const SOURCES = [
           <h2>Páginas</h2>
           <ul>
             @for (m of menu; track m.link) { <li><a [routerLink]="m.link">{{ m.label }}</a></li> }
-            <li><a routerLink="/vota-tu">Vota tu</a></li>
+            <li><a routerLink="/vota-tu" (click)="votaTuLobby.open()">Vota tu</a></li>
             <li><a routerLink="/procurar">Procurar</a></li>
+            <li><a routerLink="/empresas">Para empresas</a></li>
           </ul>
         </nav>
-        <div>
+        <a class="phone-src" routerLink="/sobre" fragment="fontes">Fontes oficiais ›</a>
+        <div class="src-cols">
           <h2>Fontes oficiais</h2>
           <p class="pub">Assembleia da República · <a [href]="arOpenData" target="_blank" rel="noopener">Dados Abertos ↗</a></p>
           <ul>
@@ -115,16 +148,35 @@ const SOURCES = [
           <ul>
             <li><a href="https://www.tribunalconstitucional.pt/tc/partidos.html" target="_blank" rel="noopener">Partidos registados ↗</a></li>
           </ul>
+          <p class="pub">Comissão Europeia</p>
+          <ul>
+            <li><a href="https://transparency-register.europa.eu/" target="_blank" rel="noopener">Registo de Transparência da UE ↗</a></li>
+          </ul>
         </div>
       </div>
     </div></footer>
+    <!-- Phones: the sections as an app's tab bar, always at hand (the header keeps the brand and Vota tu). -->
+    <nav class="tabbar" aria-label="Secções">
+      @for (t of tabs; track t.link) {
+        <a [routerLink]="t.link" [class.on]="t.segments.includes(section())" [attr.aria-current]="t.segments.includes(section()) ? 'page' : null">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="t.icon" /></svg><span>{{ t.label }}</span>
+        </a>
+      }
+    </nav>
     <vp-receipt-panel />
   `,
   styles: `
     :host { display: block; }
     /* The flag in its real proportions: 2/5 green, 3/5 red. */
-    .masthead { position: sticky; top: 0; z-index: 20; background: var(--bg); }
-    .masthead.compact { box-shadow: 0 2px 12px rgba(15, 61, 42, .08); }
+    /* The header is fixed, not sticky, and .slot holds its expanded height in the page: the shrink animation then
+       re-lays out the header alone, not the whole page under it on every frame. --slot-h / --header-h are set from the
+       class (measure()): the slot keeps the expanded height, --header-h is the slim one the sticky bars below sit under. */
+    .slot { height: var(--slot-h, 72px); }
+    .masthead { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--bg); }
+    /* The shadow lives on a pseudo-element faded by opacity: animating box-shadow itself repaints the header every frame. */
+    .masthead::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+      background: linear-gradient(rgba(15, 61, 42, .08), transparent); }
+    .masthead.compact::after { opacity: 1; }
     .flag { display: flex; height: 5px; }
     .flag .g { flex: none; width: 40%; background: var(--green); transition: width .6s cubic-bezier(.22, .8, .24, 1); }
     .flag .r { flex: 1; background: var(--red); }
@@ -216,15 +268,28 @@ const SOURCES = [
     }
     main { padding-block: 24px 72px; }
     .page-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-bottom: 10px; font-size: 12px; }
+    .checked-row { display: inline-flex; align-items: center; gap: 4px; }
     .checked { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
     .checked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
     .checked:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-    .page-back { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-bottom: 14px; font-size: 14px; }
-    @media (max-width: 560px) { .page-top { margin-bottom: 6px; } .page-back { margin-bottom: 8px; } }
-    .page-back a { color: var(--green); font-weight: 600; text-decoration: none; }
-    .page-back a:hover { text-decoration: underline; }
+    .page-back { margin-bottom: 14px; font-size: 15px; }
+    .page-back .trail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+    .page-back a { position: relative; color: var(--green); font-weight: 600; text-decoration: none; }
+    .page-back a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    /* A 32px tall target around each link without moving anything (WCAG 2.2: at least 24px). */
+    .page-back a::before { content: ''; position: absolute; inset: -8px -4px; }
     .page-back .sep { color: var(--muted); }
     .page-back [aria-current] { color: var(--muted); }
+    .page-back .step-back { display: none; }
+    @media (max-width: 560px) {
+      .page-top { margin-bottom: 6px; }
+      .page-back { margin-bottom: 4px; }
+      .page-back .trail { display: none; }
+      /* One back link on phones, 44px tall to tap. */
+      .page-back .step-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -2px; padding-right: 12px; }
+      .page-back .step-back::before { display: none; }
+      .page-back .step-back span { font-size: 20px; line-height: 1; }
+    }
     .load-error { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--red); border-left-width: 4px; border-radius: 8px; background: var(--surface); font-size: 14px; }
     footer { background: var(--band); border-top: 1px solid var(--line); }
     .foot { padding-block: 32px 44px; font-size: 13px; color: var(--muted); }
@@ -239,13 +304,41 @@ const SOURCES = [
     footer a { color: var(--muted); }
     footer a.brand { color: var(--ink); text-decoration: none; }
     .nowrap { white-space: nowrap; }
+    .checked .short, .phone-src, .tabbar { display: none; }
+    /*
+     * Phones: an app's frame. The sections live in a tab bar at the bottom (so the header drops the magnifier and the menu button:
+     * brand and Vota tu only); the "verified" note is one short line; the footer keeps its pages and points to the sources page.
+     */
+    @media (max-width: 560px) {
+      .search, .burger, .top nav { display: none !important; }
+      .checked .long { display: none; }
+      .checked .short { display: inline; }
+      .tabbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+        padding-bottom: env(safe-area-inset-bottom); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+        border-top: 1px solid var(--line); }
+      .tabbar a { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 56px; padding: 6px 0 5px; color: var(--muted);
+        font: 600 10.5px/1.1 var(--sans); letter-spacing: .01em; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+      .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .tabbar a.on { color: var(--green); }
+      .tabbar a.on svg { stroke-width: 2.2; }
+      .tabbar a:active { background: var(--band); }
+      footer { padding-bottom: var(--tabbar-h); }
+      .foot { padding-block: 24px 28px; }
+      .cols { gap: 18px; }
+      footer nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+      footer nav li a { display: inline-block; padding: 6px 0; }
+      .src-cols { display: none; }
+      .phone-src { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--green); }
+    }
     footer a:hover { color: var(--green); }
   `
 })
 export class AppComponent {
   readonly loadError = inject(LoadErrorService);
   readonly menu = MENU;
+  readonly tabs = TABS;
   readonly back = inject(BackService);
+  readonly votaTuLobby = inject(VotaTuLobbyService);
   readonly checked = inject(PageCheckedService);
   private readonly canonical = canonicalUrls();
 
@@ -268,11 +361,14 @@ export class AppComponent {
   );
 
   private readonly router = inject(Router);
+  private readonly zone = inject(NgZone);
   private readonly nav = viewChild.required<ElementRef<HTMLElement>>('nav');
   private readonly searchLink = viewChild.required<ElementRef<HTMLElement>>('searchLink');
   private readonly playLink = viewChild.required<ElementRef<HTMLElement>>('play');
 
   private readonly masthead = viewChild.required<ElementRef<HTMLElement>>('masthead');
+  private readonly mainEl = viewChild.required<ElementRef<HTMLElement>>('main');
+  private readonly autoReveal = inject(AutoRevealService);
 
   /** Where the flag turns from green to red (px from the left); null = the flag's own 2/5. */
   readonly split = signal<number | null>(null);
@@ -313,27 +409,53 @@ export class AppComponent {
 
     // The header's height, as --header-h, so sticky bars and anchored sections land below it.
     afterNextRender(() => {
-      const el = this.masthead().nativeElement;
-      const set = (): void => document.documentElement.style.setProperty('--header-h', el.offsetHeight + 'px');
-      const ro = new ResizeObserver(() => { set(); this.placeFlag(); });
-      ro.observe(el);
-      set();
+      // Every bar on every page rises the first time it is seen (design rule 21).
+      this.autoReveal.start(this.mainEl().nativeElement);
+      const ro = new ResizeObserver(() => { if (this.animating) return; this.measure(); this.placeFlag(); });
+      ro.observe(this.masthead().nativeElement);
+      this.measure();
       this.onNavScroll();
+      this.listenForScroll();
     });
   }
 
   @HostListener('window:resize')
   onResize(): void {
+    this.compactH = 0; // a breakpoint may have changed it; re-read the next time the header is slim
     this.placeFlag();
     this.onNavScroll();
   }
 
-  /** Shrinks after 60px of scroll, grows back above 10px (the gap stops it flickering at the threshold). */
-  @HostListener('window:scroll')
+  /** Shrinks after 60px of scroll, grows back above 10px (the gap stops it flickering at the threshold).
+   *  Listens outside the zone (passive): a scroll event no longer starts a change-detection pass unless the state flips. */
+  private listenForScroll(): void {
+    this.zone.runOutsideAngular(() => addEventListener('scroll', () => this.onScroll(), { passive: true }));
+  }
+
   onScroll(): void {
     const y = scrollY;
-    if (!this.compact() && y > 60) this.compact.set(true);
-    else if (this.compact() && y < 10) this.compact.set(false);
+    const next = !this.compact() && y > 60 ? true : this.compact() && y < 10 ? false : null;
+    if (next === null) return;
+    // Heights are read only once the transition has settled: mid-way they are in between, and would be written as the header's size.
+    this.animating = true;
+    clearTimeout(this.settleTimer);
+    this.settleTimer = setTimeout(() => { this.animating = false; this.measure(); this.placeFlag(); }, 350);
+    this.compact.set(next);
+  }
+
+  private animating = false;
+  private settleTimer: ReturnType<typeof setTimeout> | undefined;
+  private expandedH = 0;
+  private compactH = 0;
+
+  /** The slot keeps the expanded height (the header is out of the page's flow); --header-h is the slim one once it has been seen. A phone's open menu overlays the page instead of pushing it. */
+  private measure(): void {
+    const h = this.masthead().nativeElement.offsetHeight;
+    if (this.compact()) this.compactH = h;
+    else if (!this.menuOpen()) this.expandedH = h;
+    const root = document.documentElement.style;
+    if (this.expandedH) root.setProperty('--slot-h', this.expandedH + 'px');
+    root.setProperty('--header-h', (this.compactH || this.expandedH) + 'px');
   }
 
   onNavScroll(): void {

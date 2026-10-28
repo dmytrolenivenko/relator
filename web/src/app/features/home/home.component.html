@@ -1,100 +1,29 @@
 @if (parties(); as d) {
-  <section class="hero">
+  <!-- First screen: one real vote to answer, and the seats answering back. -->
+  <section class="hero" aria-labelledby="hero-title">
     <div class="intro">
-      <h1>Como votam os partidos, <span class="accent">com a fonte de cada número.</span></h1>
-      <p class="lede">Dados oficiais da Assembleia da República (legislatura {{ d.legislature }}) e do Tribunal Constitucional, lidos diretamente dos ficheiros públicos. Cada número abre o ficheiro e o campo de onde veio.</p>
-      <div class="actions">
-        <a class="btn play" routerLink="/vota-tu" [queryParams]="{ comecar: 1 }"><span class="tag">Vota tu</span>Descobre quem vota como tu</a>
-        <a class="btn" routerLink="/votacoes" [queryParams]="{ tipo: 'todas' }">Ver votações</a>
-      </div>
+      <p class="kick">Vota tu · uma lei real, sem o nome de quem a propôs</p>
+      <h1 id="hero-title">Vota tu primeiro. <span class="accent">Depois vê</span> quem votou como tu.</h1>
+      @if (summary(); as s) {
+        <vp-home-vote [votes]="s.latestVotes" [seats]="seats()" (matched)="matched.set($event)" />
+      }
       <vp-checked [files]="checkedFiles()" />
     </div>
-    <vp-hemicycle class="hemi" />
+    <vp-hemicycle class="hemi home-hemi" [match]="matched()" />
   </section>
 
-  <section class="entries" aria-label="Explorar">
-    <article class="entry game">
-      <span class="label"><span class="tag">Vota tu</span> 10 votações reais</span>
-      <h2><a class="stretch" routerLink="/vota-tu" [queryParams]="{ comecar: 1 }">Vota tu</a></h2>
-      <p>Responde a votações reais sem saber quem as propôs. No fim vês que partidos votaram como tu.</p>
-      <span class="cta" aria-hidden="true">Começar a votar ›</span>
-    </article>
-    <article class="entry">
-      <span class="label">
-        {{ inParliament() }} no Parlamento
-        <vp-src [src]="groupsSrc()" label="Na lista de grupos parlamentares do Parlamento" [value]="inParliament()" [verifyUrl]="groupsUrl" />
-      </span>
-      <h2><a class="stretch" routerLink="/partidos">Partidos</a></h2>
-      <p>Quem são, o que propõem, como votam e com quem votam mais vezes.</p>
-      <span class="cta" aria-hidden="true">Ver partidos ›</span>
-    </article>
-    <article class="entry">
-      <span class="label">
-        @if (summary()?.numbers?.votes; as v) {
-          {{ v.value }} votações <vp-src [src]="v.src" label="Votações na generalidade" [value]="v.value" />
-        }
-      </span>
-      <h2><a class="stretch" routerLink="/votacoes" [queryParams]="{ tipo: 'todas' }">Votações</a></h2>
-      <p>As votações na generalidade da legislatura, com a posição de cada partido.</p>
-      <span class="cta" aria-hidden="true">Ver votações ›</span>
-    </article>
-  </section>
+  <section aria-labelledby="explainer-title"><vp-home-explainer /></section>
 
   @if (summary(); as s) {
-    <section class="numbers" aria-labelledby="numbers-title">
-      <div class="section-head"><h2 id="numbers-title">A legislatura em números</h2></div>
-      <ul class="strip">
-        @for (t of numbers(); track t.label) {
-          <li>
-            <span class="strip-n">{{ t.fact.value }}</span>
-            <span class="strip-l">{{ t.label }}</span>
-            <vp-src [src]="t.fact.src" [label]="t.label" [value]="t.fact.value" [verifyUrl]="t.verifyUrl" />
-          </li>
-        }
-      </ul>
-    </section>
-
-    <div class="explore">
-      <section aria-labelledby="district-title"><vp-district-deputies /></section>
-      <section aria-labelledby="themes-title"><vp-home-themes [themes]="s.themes" [src]="s.themesSrc" /></section>
+    <div class="today">
+      <section aria-labelledby="feed-title"><vp-home-feed /></section>
+      <section aria-labelledby="latest-title"><vp-latest-votes [votes]="s.latestVotes.slice(0, 3)" [parties]="s.parties" [src]="s.latestVotesSrc" /></section>
     </div>
-
-    <section class="approved" aria-labelledby="approved-title">
-      <div class="section-head">
-        <h2 id="approved-title">Aprovados recentemente</h2>
-        <vp-src [src]="s.recentlyApprovedSrc" label="Iniciativas mostradas" [value]="s.recentlyApproved.length" />
-      </div>
-      <p class="section-note">Os projetos e propostas de lei aprovados mais recentemente na votação final global.</p>
-      <ol class="items">
-        @for (a of s.recentlyApproved; track a.iniId) {
-          <li>
-            <div class="item-meta">
-              <b>{{ a.type.value }} {{ a.number }}</b>
-              <span>{{ date(a.finalDate.value) }}</span>
-              <vp-src [items]="approvedItems(a)" [title]="a.type.value + ' ' + a.number" />
-            </div>
-            <a class="item-title" [routerLink]="['/iniciativa', a.iniId]">{{ a.title.value }}</a>
-            <div class="item-line">
-              <span class="result ok">{{ a.finalResult.value ?? '—' }}</span>
-              <span>na votação final global</span>
-              <span>Proposto por {{ authors(a) }}</span>
-            </div>
-            <div class="item-links">
-              <a [href]="a.link" target="_blank" rel="noopener">Página oficial ↗<span class="sr-only"> (abre noutro separador)</span></a>
-              <vp-copy-link [path]="'/iniciativa/' + a.iniId" />
-            </div>
-          </li>
-        }
-      </ol>
-      <a class="more" routerLink="/iniciativas" [queryParams]="{ tipo: 'leis', resultado: 'final-aprovado' }">Ver todos os aprovados na votação final global ›</a>
-    </section>
-
-    <section class="latest" aria-labelledby="latest-title">
-      <vp-latest-votes [votes]="s.latestVotes" [parties]="s.parties" [src]="s.latestVotesSrc" />
-    </section>
   } @else {
     <p class="loading" data-loading>A carregar…</p>
   }
+
+  <vp-home-layers />
 
   <p class="updated">
     Dados de

@@ -1,11 +1,12 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { PartiesFile, Party, SourceRef } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
-import { BIO_URL, GROUPS_URL, REGISTER_URL } from '../../core/provenance/party-receipts';
+import { BIO_URL, GROUPS_URL } from '../../core/provenance/party-receipts';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { InfoComponent } from '../../core/info.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { ptDate } from '../votes/vote-receipts';
 
@@ -18,12 +19,14 @@ interface Seat { x: number; y: number; code: string; color: string; id: string |
 const ROWS = 8, CX = 260, CY = 270, R0 = 110, DR = 20, SEAT_R = 7.5;
 /** How far from a seat the pointer still picks it (SVG units: about two seats). */
 const PICK_DISTANCE = 30;
+/** When the vote card answers, the seats that did not vote as the reader turn grey one by one over this long. */
+const GREY_OUT_MS = 400;
 
 /** The seats counted, one dot per deputy, by party (parties.json, which is small). */
 @Component({
   selector: 'vp-hemicycle',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent],
+  imports: [RouterLink, SourceChipComponent, InfoComponent],
   templateUrl: './hemicycle.component.html',
   styleUrl: './hemicycle.component.css'
 })
@@ -34,6 +37,26 @@ export class HemicycleComponent {
 
   /** Party code under the pointer (seat or legend row): its seats stay bright, the others fade. */
   readonly hovered = signal<string | null>(null);
+  /** Parties to keep lit when nothing is under the pointer (the home's vote card: those that voted as the reader). null = none. */
+  readonly match = input<readonly string[] | null>(null);
+  /**
+   * Per seat, the wait (ms) before it turns grey: the seats that did not match, in random order, spread evenly over
+   * GREY_OUT_MS so they go one at a time. All 0 with no answer, so "Próxima" gives every seat its colour back at once.
+   */
+  readonly delays = computed<number[]>(() => {
+    const m = this.match(), seats = this.seats();
+    const wait = seats.map(() => 0);
+    if (!m) return wait;
+    const off = seats.map((_, i) => i).filter(i => !m.includes(seats[i].code));
+    for (let k = off.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [off[k], off[j]] = [off[j], off[k]];
+    }
+    off.forEach((seat, k) => wait[seat] = Math.round((k * GREY_OUT_MS) / off.length));
+    return wait;
+  });
+  /** What is lit now: the party under the pointer first, else the matched ones. */
+  readonly lit = computed<readonly string[] | null>(() => { const h = this.hovered(); return h ? [h] : this.match(); });
   /** The seat closest to the pointer (or the one tapped): named under the chart, opened on click. */
   readonly picked = signal<Seat | null>(null);
   /** The picked seat as a list of 0 or 1, for the template's re-created "grow" circle. */
@@ -46,7 +69,6 @@ export class HemicycleComponent {
 
   readonly data = computed(() => this.file());
   readonly inParliament = computed(() => this.file()?.parties.filter(p => p.inParliament) ?? []);
-  readonly outside = computed(() => this.file()?.parties.filter(p => !p.inParliament) ?? []);
 
   private readonly sources = computed(() => this.file()?.sources);
 
@@ -54,32 +76,6 @@ export class HemicycleComponent {
     source: sourceKey(this.sources(), 'ar-base'), field: 'Deputados[]',
     rule: 'Soma dos deputados com situação atual "Efetivo…" (DepSituacao em vigor na data de geração) de todos os partidos.'
   }));
-
-  /** "Mais 14" = registered − in parliament. Both halves have their own source. */
-  readonly othersItems = computed<ReceiptItem[]>(() => {
-    const total = this.file()?.parties.length ?? 0;
-    const inside = this.inParliament().length;
-    return [
-      {
-        label: 'Partidos registados', value: String(total), verifyUrl: REGISTER_URL,
-        src: {
-          source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados',
-          rule: 'Número de partidos na lista de partidos registados do Tribunal Constitucional (linhas com nome, sigla, símbolo e data).'
-        }
-      },
-      {
-        label: 'Na lista do Parlamento', value: String(inside), verifyUrl: GROUPS_URL,
-        src: {
-          source: sourceKey(this.sources(), 'ar-base'), field: 'GruposParlamentares[]',
-          rule: 'Número de siglas na lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual.'
-        }
-      },
-      {
-        label: 'Registados fora da lista do Parlamento', value: String(total - inside), verifyUrl: REGISTER_URL,
-        src: { source: sourceKey(this.sources(), 'tc-registo'), field: 'Partidos registados', rule: `${total} registados − ${inside} na lista do Parlamento = ${total - inside}.` }
-      }
-    ];
-  });
 
   /** Parties with counted seats: a party with 0 gets no dots. */
   private readonly withSeats = computed(() => this.inParliament().filter(p => p.seats.value > 0));

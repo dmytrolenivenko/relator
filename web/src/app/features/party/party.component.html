@@ -198,7 +198,7 @@
           <vp-src [items]="themeItems(f, p.code, a)" [title]="'Temas das iniciativas de ' + p.code" />
         </div>
         <p class="hint">Tema = <vp-term t="Comissões Parlamentares Permanentes">comissão parlamentar</vp-term> competente indicada pelo Parlamento. Clica num tema para ver as iniciativas.</p>
-        <ul class="hbars bars">
+        <ul class="hbars bars" [class.all-themes]="allThemes()">
           @for (t of themes(); track $index) {
             <li [class.muted]="!t.id">
               <button type="button" class="hbar" [class.on]="open() === themeKey(t.id)" [attr.aria-expanded]="open() === themeKey(t.id)" (click)="toggle(themeKey(t.id))">
@@ -212,6 +212,8 @@
             </li>
           }
         </ul>
+        <!-- Phones: the five biggest themes, then this. -->
+        @if (themes().length > 5 && !allThemes()) { <button type="button" class="more themes-all" (click)="allThemes.set(true)">Ver todos os temas ({{ themes().length }})</button> }
       </div>
     </section>
 

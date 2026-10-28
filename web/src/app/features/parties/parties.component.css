@@ -54,8 +54,39 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .logo-sm img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .logo-sm span { font-weight: 600; font-size: 11px; color: var(--muted); }
 .rank-name .full { font-weight: 400; color: var(--muted); font-size: 13px; }
+
+/* Every bar in parts, a thin white line between them (the key above the list names the parts). */
+.segs { display: flex; height: 100%; border-radius: 3px; overflow: hidden; }
+.segs i { min-width: 2px; border-radius: 0; }
+.segs i + i { border-left: 3px solid var(--surface); }
+.part-key .sample { overflow: hidden; }
+.part-key .cut { position: absolute; top: 0; bottom: 0; left: 40%; width: 3px; margin-left: -1.5px; background: var(--surface); }
+.part-legend { margin: 0; }
+@media (max-width: 560px) { .segs i + i { border-left-width: 2px; } .part-key .cut { width: 2px; margin-left: -1px; } }
+.part-n { display: block; margin-top: 1px; font-size: 11.5px; line-height: 1.2; }
+.part-key { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.part-key .sample { position: relative; width: 44px; height: 8px; border-radius: 3px; background: var(--green); }
+.part-key vp-src { margin-left: 6px; font-weight: 400; }
 .rank-meta vp-src { margin-left: 4px; }
 .rank-who .uncounted { margin: 4px 0 0; font-size: 12.5px; }
+
+/*
+ * Phones: one calm row per party: the logo, "CODE · name", the number on the right, the bar under. The leader, the row's Fontes
+ * and the parts' key move off the row (the party's page has them; the section's Fonte stays in its heading).
+ */
+@media (max-width: 560px) {
+  :host { gap: 40px; }
+  .rank-row { gap: 4px 12px; padding: 12px 0; }
+  .rank-name { font-size: 16px; }
+  .rank-name .full { font-size: 14px; }
+  .rank-name .full::before { content: '· '; }
+  .rank-meta, .part-key, .part-n { display: none; }
+  .rank-value { font-size: 18px; }
+  .reg-row { grid-template-columns: 32px minmax(0, 1fr); min-height: 56px; padding: 8px 0; }
+  .reg-row vp-src { display: none; }
+  .reg-who { font-size: 15px; }
+  .reg-year { font-size: 13px; }
+}
 
 .updated { margin: 0; font-size: 13px; color: var(--muted); }
 .loading { color: var(--muted); }

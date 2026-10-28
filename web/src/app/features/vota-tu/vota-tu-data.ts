@@ -1,0 +1,92 @@
+import { Position, VotesFile } from '../../core/models/vote.models';
+import { PartiesFile } from '../../core/models/party.models';
+
+/** One law vote as the three games use it. Every field is copied from votes.json / parties.json. */
+export interface Law {
+  id: string;
+  /** "Projeto de Lei 760/XVII" */
+  num: string;
+  /** Official title, word for word. */
+  title: string;
+  /** Day of the vote on the generalidade. */
+  date: string;
+  res: 'Aprovado' | 'Rejeitado';
+  /** Authors as the file names them, e.g. "PCP", "PSD, CDS-PP", "Governo". */
+  auth: string;
+  /** The single author (party code or "Governo"), null when there are several or another kind. */
+  solo: string | null;
+  theme: string;
+  /** The vote's own official description (e.g. "Texto de substituição…"), word for word; null when there is none. */
+  note: string | null;
+  /** The vote's official phase note (e.g. "Retirada da iniciativa pelo autor a favor do texto de substituição."), word for word; null when there is none. */
+  phase: string | null;
+  pos: Record<string, Position | null>;
+  link: string;
+}
+
+export interface GameTheme { id: string; name: string; count: number; laws: Law[] }
+
+export interface VotaTuData {
+  legislature: string;
+  /** Parties in the official vote line, in the file's order. */
+  parties: string[];
+  names: Record<string, string>;
+  seats: Record<string, number>;
+  themes: GameTheme[];
+  all: Law[];
+  /** Official glossary entry for "Votação na Generalidade", word for word; null while or when the glossary is missing. */
+  gloss: () => string | null;
+}
+
+/** Published with the games: which votes are in the pool. */
+export const POOL_SCOPE =
+  'Entram as leis desta legislatura votadas na primeira votação (a votação na generalidade) e aprovadas ou rejeitadas, ' +
+  'com autor identificado (um grupo parlamentar ou o Governo) e com a posição dos partidos registada. Votações repetidas contam uma vez.';
+
+const official = (u: string | null | undefined): string =>
+  u && /^https:\/\//.test(u) ? u : 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/IniciativasLegislativas.aspx';
+
+/** Builds the pool from the site's own files. Same files, same pool, for every visitor. */
+export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: () => string | null): VotaTuData {
+  const codes = votes.parties;
+  const names: Record<string, string> = {};
+  const seats: Record<string, number> = {};
+  for (const p of parties.parties) {
+    names[p.code] = p.name.value;
+    seats[p.code] = p.seats.value;
+  }
+
+  const all: Law[] = [];
+  for (const v of votes.votes) {
+    const res = v.result.value;
+    const date = v.dates.generalidade;
+    if (v.kind !== 'lei' || v.duplicateOf || !v.vote.positions || !v.theme.id || !date) continue;
+    if (res !== 'Aprovado' && res !== 'Rejeitado') continue;
+    if ((v.authors.kind !== 'grupo' && v.authors.kind !== 'outro') || !v.authors.names.length) continue;
+    const positions = v.vote.positions;
+    all.push({
+      id: v.id,
+      num: `${v.type.value} ${v.number}`,
+      title: v.title.value,
+      date,
+      res,
+      auth: v.authors.names.join(', '),
+      solo: v.authors.names.length === 1 ? v.authors.names[0] : null,
+      theme: v.theme.id,
+      note: v.description?.value ?? null,
+      phase: v.phaseNote?.value ?? null,
+      pos: Object.fromEntries(codes.map(p => [p, positions[p] ?? null])),
+      link: official(v.links.official)
+    });
+  }
+
+  // Themes: the official committee names (trimmed), most laws first.
+  const themes: GameTheme[] = votes.themes
+    .map(t => ({ id: t.id, name: t.name.trim(), laws: all.filter(l => l.theme === t.id) }))
+    .filter(t => t.laws.length)
+    .map(t => ({ ...t, count: t.laws.length }))
+    .sort((a, b) => b.count - a.count);
+
+  // Only laws whose committee is in the themes list (so every law has a theme name to show).
+  return { legislature: votes.legislature, parties: codes, names, seats, themes, all: themes.flatMap(t => t.laws), gloss };
+}

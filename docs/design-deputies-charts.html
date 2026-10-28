@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · 6.3 Quem são</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --ls:#C9D1CC; --g:#046A38; --g2:#4A7F63; --gs:#EEF5F0; --band:#F5F7F5;
+  --sans:'Schibsted Grotesk', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ECEFEC; color: var(--ink); font-family: var(--sans); }
+.page { max-width: 1400px; margin: 0 auto; padding: 32px 24px 80px; }
+.page > h1 { margin: 0 0 6px; font-size: 30px; }
+.page > p { margin: 0 0 20px; color: var(--muted); max-width: 900px; }
+.block { background: #fff; border-radius: 12px; padding: 22px 26px 28px; margin-bottom: 24px; }
+.block > h2 { margin: 0 0 12px; font-size: 20px; }
+.frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.frame h3 { margin: 0 0 6px; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.phone { width: 360px; padding: 18px 16px; border: 1px solid var(--ls); border-radius: 26px; }
+.desk { width: 860px; max-width: 100%; padding: 20px 24px; border: 1px solid var(--ls); border-radius: 10px; }
+.notes { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.6; max-width: 900px; }
+.notes b { color: var(--ink); }
+
+/* The section, in the site's look */
+.sec { display: grid; gap: 12px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ls); }
+.section-head h2 { margin: 0; font-size: 28px; font-weight: 600; }
+.phone .section-head h2 { font-size: 22px; }
+.src { margin-left: auto; font: 600 13px var(--sans); color: var(--g); text-decoration: underline; text-decoration-color: var(--ls); text-underline-offset: 3px; cursor: pointer; }
+.view-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.view-tabs button { min-height: 40px; padding: 8px 14px; margin-bottom: -1px; font: 600 14px var(--sans); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
+.phone .view-tabs button { padding: 8px 9px; font-size: 13.5px; }
+.view-tabs button:hover { color: var(--g); }
+.view-tabs button.on { color: var(--g); border-bottom-color: var(--g); }
+.when { margin: 0; font-size: 14px; color: var(--muted); }
+.when b { font-size: 18px; font-weight: 600; color: var(--ink); }
+.hint { margin: 0; font-size: 13px; color: var(--muted); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; }
+
+/* One row per party: code on the left, the chart on the right */
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 6px; margin: 0 -6px; border-radius: 6px; cursor: pointer; }
+.row:hover { background: var(--gs); }
+.row.all { border-bottom: 1px solid var(--ls); margin-bottom: 4px; padding-bottom: 9px; border-radius: 6px 6px 0 0; }
+.who { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.who i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.row.all .who { color: var(--ink); }
+.n { font-size: 12.5px; color: var(--muted); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; min-width: 64px; }
+.phone .row { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 8px; }
+.phone .who { font-size: 13px; }
+.phone .n { min-width: 0; font-size: 11.5px; }
+
+/* 100% stacked bar */
+.bar { display: flex; height: 16px; border-radius: 3px; overflow: hidden; gap: 2px; background: var(--band); }
+.bar span { min-width: 3px; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 600; color: #fff; overflow: hidden; }
+
+/* Dot strip: one dot per deputy, stacked when the year repeats */
+.dots { position: relative; }
+.dots i { position: absolute; width: 5px; height: 5px; border-radius: 50%; margin-left: -2.5px; background: var(--g2); }
+.dots .med { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.axis { position: relative; height: 16px; font-size: 11px; color: var(--muted); }
+.axis span { position: absolute; transform: translateX(-50%); }
+.axisrow { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 10px; }
+.phone .axisrow { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 8px; }
+.axisrow .n { visibility: hidden; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>6.3 · Quem são (deputados por partido)</h1>
+  <p>Proposta para /deputados, por baixo de "Os mais ativos". <b>Dados reais</b> do ficheiro de hoje (230 deputados). Quatro separadores, um gráfico de cada vez; uma linha por partido (mesma ordem da página inicial) e uma linha "Parlamento" no topo. Clicar numa linha abriria a lista de deputados filtrada por esse partido.</p>
+
+  <section class="block"><h2>Como fica</h2>
+    <div class="frames">
+      <div class="frame"><h3>Telemóvel</h3><div class="phone" data-frame></div></div>
+      <div class="frame"><h3>PC</h3><div class="desk" data-frame></div></div>
+    </div>
+  </section>
+
+  <section class="block"><h2>Decisões para ti</h2>
+    <ul class="notes">
+      <li><b>Sexo: "F" e "M", como o ficheiro escreve</b> (<code>CadSexo</code>). A regra atual diz isso. Alternativa: "Mulheres / Homens", mas são palavras nossas.</li>
+      <li><b>Cores neutras</b> (verde e cinza), não as dos partidos, para não parecer que uma cor "ganha". As cores dos partidos só no ponto ao lado da sigla, como no resto do site.</li>
+      <li><b>Ano de nascimento: pontos, sem faixas etárias</b> (faixas seriam um agrupamento nosso). O traço é a <b>mediana</b>, um cálculo; mostraria a conta no recibo. Podemos tirar.</li>
+      <li><b>Legislaturas:</b> número de legislaturas distintas em <code>CadDeputadoLegis</code> (inclui a XVII). Cada número tem a sua cor; sem "5 ou mais".</li>
+      <li><b>Situação:</b> os três valores tal como o ficheiro (<code>sioDes</code>).</li>
+      <li><b>1 deputado do PSD sem data de nascimento</b> no ficheiro: fica fora dos pontos e dito por baixo ("1 sem data de nascimento no ficheiro"), nunca adivinhado.</li>
+      <li>Profissão e habilitações <b>não entram</b>: são texto livre, contar exigiria categorias nossas.</li>
+    </ul>
+  </section>
+</div>
+<script>
+// Real data, aggregated from web/public/data/deputies.json (generated today).
+const P = [
+  { p: 'PSD', c: '#F28C1E', n: 89, sex: { F: 33, M: 56 }, st: { 'Efetivo': 60, 'Efetivo Temporário': 25, 'Efetivo Definitivo': 4 }, noBirth: 1,
+    y: [1952,1952,1957,1958,1958,1958,1959,1959,1960,1961,1962,1962,1963,1963,1964,1964,1965,1965,1965,1966,1966,1966,1966,1967,1967,1968,1969,1969,1969,1969,1971,1971,1971,1971,1971,1972,1972,1973,1973,1973,1974,1974,1974,1974,1974,1974,1974,1975,1976,1976,1977,1977,1977,1978,1979,1979,1980,1980,1980,1980,1980,1980,1980,1980,1981,1982,1983,1983,1983,1984,1984,1984,1985,1989,1990,1991,1992,1992,1993,1994,1995,1995,1996,1996,1997,1997,1999,1999],
+    leg: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,6,6,7,7,7,7,8,14] },
+  { p: 'CH', c: '#1F2A6B', n: 60, sex: { F: 19, M: 41 }, st: { 'Efetivo': 57, 'Efetivo Temporário': 0, 'Efetivo Definitivo': 3 }, noBirth: 0,
+    y: [1948,1949,1952,1956,1959,1960,1963,1963,1964,1964,1964,1965,1966,1967,1968,1968,1969,1969,1971,1972,1972,1973,1973,1973,1974,1974,1974,1974,1975,1975,1976,1976,1976,1977,1978,1978,1979,1979,1979,1979,1980,1980,1981,1981,1981,1983,1983,1985,1987,1987,1988,1989,1992,1992,1993,1995,1998,1999,2002,2003],
+    leg: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4] },
+  { p: 'PS', c: '#E8559A', n: 58, sex: { F: 21, M: 37 }, st: { 'Efetivo': 54, 'Efetivo Temporário': 0, 'Efetivo Definitivo': 4 }, noBirth: 0,
+    y: [1949,1958,1960,1961,1962,1963,1968,1968,1969,1969,1969,1970,1970,1971,1971,1971,1971,1972,1972,1972,1972,1972,1973,1973,1973,1976,1976,1976,1976,1976,1977,1977,1978,1978,1978,1979,1979,1979,1980,1980,1980,1982,1983,1983,1983,1983,1983,1983,1984,1984,1986,1986,1987,1988,1988,1988,1994,1999],
+    leg: [1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,9] },
+  { p: 'IL', c: '#14A6DE', n: 9, sex: { F: 3, M: 6 }, st: { 'Efetivo': 9 }, noBirth: 0, y: [1970,1975,1976,1977,1982,1983,1984,1984,1994], leg: [1,1,1,2,2,3,3,3,3] },
+  { p: 'L', c: '#8CBF3F', n: 6, sex: { F: 3, M: 3 }, st: { 'Efetivo': 6 }, noBirth: 0, y: [1971,1971,1972,1982,1987,1990], leg: [1,2,2,2,2,3] },
+  { p: 'PCP', c: '#D7141A', n: 3, sex: { F: 1, M: 2 }, st: { 'Efetivo': 3 }, noBirth: 0, y: [1962,1976,1980], leg: [2,3,7] },
+  { p: 'CDS-PP', c: '#0A6FC2', n: 2, sex: { F: 0, M: 2 }, st: { 'Efetivo': 1, 'Efetivo Temporário': 1 }, noBirth: 0, y: [1968,1976], leg: [2,8] },
+  { p: 'BE', c: '#8E1537', n: 1, sex: { F: 0, M: 1 }, st: { 'Efetivo Definitivo': 1 }, noBirth: 0, y: [1989], leg: [3] },
+  { p: 'PAN', c: '#0B6E4F', n: 1, sex: { F: 1, M: 0 }, st: { 'Efetivo': 1 }, noBirth: 0, y: [1980], leg: [4] },
+  { p: 'JPP', c: '#29B3A6', n: 1, sex: { F: 0, M: 1 }, st: { 'Efetivo': 1 }, noBirth: 0, y: [1964], leg: [1] }
+];
+// The whole Parliament, from the same rows.
+const ALL = { p: 'Parlamento', c: null, n: 0, sex: { F: 0, M: 0 }, st: {}, noBirth: 0, y: [], leg: [] };
+for (const r of P) {
+  ALL.n += r.n; ALL.noBirth += r.noBirth; ALL.sex.F += r.sex.F; ALL.sex.M += r.sex.M;
+  for (const k in r.st) ALL.st[k] = (ALL.st[k] || 0) + r.st[k];
+  ALL.y.push(...r.y); ALL.leg.push(...r.leg);
+}
+ALL.y.sort((a, b) => a - b); ALL.leg.sort((a, b) => a - b);
+const ROWS = [ALL, ...P];
+
+const median = a => { const m = a.length >> 1; return a.length % 2 ? a[m] : Math.round((a[m - 1] + a[m]) / 2); };
+const who = r => `<span class="who">${r.c ? `<i style="background:${r.c}"></i>` : ''}${r.p}</span>`;
+const row = (r, chart, n) => `<div class="row${r === ALL ? ' all' : ''}" title="${r === ALL ? 'Todos os deputados' : 'Ver os deputados do ' + r.p}">${who(r)}<div>${chart}</div><span class="n">${n}</span></div>`;
+const stacked = parts => `<div class="bar">${parts.filter(x => x.v).map(x => `<span style="flex-grow:${x.v};background:${x.col}" title="${x.v} ${x.k}">${x.label ?? ''}</span>`).join('')}</div>`;
+
+// Legislature shades: one per number, light (first) to dark (most).
+const LEG_MAX = Math.max(...ALL.leg);
+const legCol = k => `hsl(150, ${30 + 30 * (k - 1) / (LEG_MAX - 1)}%, ${80 - 58 * (k - 1) / (LEG_MAX - 1)}%)`;
+const ST = [['Efetivo', '#046A38'], ['Efetivo Temporário', '#8E9891'], ['Efetivo Definitivo', '#B9C1BB']];
+
+const VIEWS = {
+  sex: {
+    tab: 'Sexo',
+    when: () => `<b>${ALL.sex.F}</b> F · <b>${ALL.sex.M}</b> M, como o ficheiro escreve`,
+    legend: () => `<li><i style="background:#4A7F63"></i>F</li><li><i style="background:#B9C1BB"></i>M</li>`,
+    rows: () => ROWS.map(r => row(r, stacked([{ k: 'F', v: r.sex.F, col: '#4A7F63', label: r.sex.F >= 3 ? r.sex.F : '' }, { k: 'M', v: r.sex.M, col: '#B9C1BB', label: r.sex.M >= 3 ? r.sex.M : '' }]), `${Math.round(100 * r.sex.F / r.n)}% F`)).join(''),
+    hint: 'Uma barra por partido: deputados com sexo F e M no Registo Biográfico (CadSexo). A percentagem é F ÷ deputados do partido.'
+  },
+  age: {
+    tab: 'Ano de nascimento',
+    when: () => `Mediana <b>${median(ALL.y)}</b> · do mais velho (${ALL.y[0]}) ao mais novo (${ALL.y.at(-1)})`,
+    legend: () => `<li><i style="background:var(--g2);border-radius:50%"></i>Um deputado</li><li><i style="background:var(--ink);width:2px"></i>Mediana</li>`,
+    rows: () => {
+      const lo = 1945, hi = 2005, x = y => 100 * (y - lo) / (hi - lo);
+      const out = ROWS.map(r => {
+        const seen = {}, max = Math.max(1, ...r.y.map(y => (seen[y] = (seen[y] || 0) + 1)));
+        const h = Math.min(max, 10) * 6 + 2, cnt = {};
+        // Above 10 in one year (only the whole Parliament): dots overlap, height stays readable.
+        const dots = r.y.map(y => { const k = cnt[y] = (cnt[y] || 0) + 1; return `<i style="left:${x(y)}%;bottom:${Math.min(k - 1, 9) * 6 + (k > 10 ? 2 : 0)}px"></i>`; }).join('');
+        return row(r, `<div class="dots" style="height:${h}px">${dots}<span class="med" style="left:${x(median(r.y))}%" title="Mediana ${median(r.y)}"></span></div>`, `${median(r.y)}`);
+      }).join('');
+      const ticks = [1950, 1960, 1970, 1980, 1990, 2000].map(t => `<span style="left:${x(t)}%">${t}</span>`).join('');
+      return out + `<div class="axisrow"><span></span><div class="axis">${ticks}</div><span class="n">0000</span></div>`;
+    },
+    hint: 'Um ponto por deputado, no ano de nascimento (CadDtNascimento); o traço é a mediana do partido, o número à direita também. 1 deputado (PSD) sem data de nascimento no ficheiro.'
+  },
+  leg: {
+    tab: 'Legislaturas',
+    when: () => `<b>${ALL.leg.filter(k => k === 1).length}</b> deputados na primeira legislatura (a XVII)`,
+    legend: () => [...new Set(ALL.leg)].map(k => `<li><i style="background:${legCol(k)}"></i>${k}</li>`).join(''),
+    rows: () => ROWS.map(r => {
+      const by = {}; r.leg.forEach(k => by[k] = (by[k] || 0) + 1);
+      return row(r, stacked(Object.keys(by).map(Number).sort((a, b) => a - b).map(k => ({ k: k === 1 ? 'na primeira legislatura' : 'em ' + k + ' legislaturas', v: by[k], col: legCol(k), label: by[k] >= 4 ? by[k] : '' }))), `${by[1] || 0} na 1.ª`);
+    }).join(''),
+    hint: 'Quantas legislaturas cada deputado já fez, contando a XVII (legislaturas distintas em CadDeputadoLegis). Cada cor é um número: do mais claro (1) ao mais escuro.'
+  },
+  st: {
+    tab: 'Situação',
+    when: () => ST.map(([k]) => `<b>${ALL.st[k] || 0}</b> ${k}`).join(' · '),
+    legend: () => ST.map(([k, c]) => `<li><i style="background:${c}"></i>${k}</li>`).join(''),
+    rows: () => ROWS.map(r => row(r, stacked(ST.map(([k, c]) => ({ k, v: r.st[k] || 0, col: c, label: (r.st[k] || 0) >= 4 ? r.st[k] : '' }))), `${r.n} deputados`)).join(''),
+    hint: 'A situação atual de cada deputado, tal como o ficheiro a escreve (DepSituacao). "Efetivo Temporário" e "Efetivo Definitivo" substituem outro deputado.'
+  }
+};
+
+let view = 'sex';
+function section() {
+  const v = VIEWS[view];
+  return `<div class="sec">
+    <div class="section-head"><h2>Quem são</h2><span class="src">Fonte</span></div>
+    <div class="view-tabs">${Object.entries(VIEWS).map(([k, x]) => `<button data-view="${k}" class="${k === view ? 'on' : ''}">${x.tab}</button>`).join('')}</div>
+    <p class="when">${v.when()}</p>
+    <div class="rows">${v.rows()}</div>
+    <ul class="legend">${v.legend()}</ul>
+    <p class="hint">${v.hint}</p>
+  </div>`;
+}
+function render() { document.querySelectorAll('[data-frame]').forEach(f => f.innerHTML = section()); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) { view = b.dataset.view; render(); } });
+render();
+</script>
+</body>
+</html>

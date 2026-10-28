@@ -1,4 +1,5 @@
 import { Fact, Source, SourceRef } from './party.models';
+import { Stage } from './activity.models';
 
 /**
  * F = a favor, C = contra, A = abstenção, X = ausência, null = não consta da linha.
@@ -34,6 +35,8 @@ export interface Vote {
   result: Fact<string | null>;
   finalResult: Fact<string | null> | null;
   status: Fact<string> | null;
+  /** Where its initiative is on its route (absent in files built before the Percurso). */
+  stage?: Stage | null;
   /** The official field unanime is "unanime". */
   unanimous: boolean;
   unanime: Fact<string | null>;
@@ -71,6 +74,8 @@ export interface VotesFile {
   themes: Theme[];
   themesSrc: SourceRef;
   sources: Source[];
+  /** The stage rule (Vote.stage). */
+  stageSrc?: SourceRef;
   votes: Vote[];
   /** Published votes gone from or changed in the official file (tools/votes.mjs). */
   flags?: VoteFlag[];

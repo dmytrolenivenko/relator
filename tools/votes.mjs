@@ -25,73 +25,13 @@ import path from 'node:path';
 import { AR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, fact, versionDay, writeOut } from './lib/official.mjs';
 import { logFlags, failIfTooMany } from './lib/flags.mjs';
 import { RULES, LAST_PHASE_RULE, buildActivity, lastEvent } from './lib/activity.mjs';
+import { parseLine, plainLine } from './lib/vote-line.mjs';
+import { ROUTES, STAGE_LABEL, STAGE_RULE, stageOf } from './lib/stages.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
 
 /* ------------------------------------------------------------------ *
- * 1. Official vote line → positions
- *    The line looks like:
- *      "A Favor: <I>PSD</I>, <I> CDS-PP</I><BR>Contra:<I>PS</I>, <I>Sofia Pereira (PS)</I>"
- *    or, in roll-call votes, "A Favor: 86-PSD, 59-CH<BR>…" (deputy counts).
- *    Tokens are either a party code or a named deputy "Name (PARTY)" voting apart
- *    from their group.
- * ------------------------------------------------------------------ */
-const BUCKETS = [
-  [/^a\s*favor$/i, 'F'],
-  [/^contra$/i, 'C'],
-  [/^absten[çc][ãa]o$/i, 'A'],
-  [/^aus[êe]ncia$/i, 'X']
-];
-
-/** The official line as plain text, one bucket per line — shown in every receipt. */
-export const plainLine = detalhe => detalhe
-  .replace(/<BR\s*\/?>/gi, '\n').replace(/<\/?[A-Za-z][^>]*>/g, '').replace(/&nbsp;/gi, ' ')
-  .split('\n').map(l => l.replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', ').trim()).filter(Boolean).join('\n');
-
-function parseLine(detalhe, parties) {
-  const byParty = {};    // party -> Set of buckets its group token appeared in
-  const counts = {};     // party -> { F: n, … } in roll-call votes
-  const dissent = [];    // deputies named individually
-  const unknown = [];
-
-  for (const line of plainLine(detalhe).split('\n')) {
-    const m = line.match(/^([^:]+):\s*(.*)$/);
-    if (!m) { unknown.push(line); continue; }
-    const bucket = BUCKETS.find(([re]) => re.test(m[1].trim()))?.[1];
-    if (!bucket) { unknown.push(line); continue; }
-
-    for (const raw of m[2].split(',')) {
-      const tok = raw.trim();
-      if (!tok) continue;
-      const deputy = tok.match(/^(.+?)\s*\(([^)]+)\)$/);
-      if (deputy && parties.includes(deputy[2].trim())) {
-        dissent.push({ name: deputy[1].trim(), party: deputy[2].trim(), position: bucket });
-        continue;
-      }
-      const rc = tok.match(/^(\d+)\s*-\s*(.+)$/);
-      const party = (rc ? rc[2] : tok).trim();
-      if (!parties.includes(party)) { unknown.push(tok); continue; }
-      if (rc) (counts[party] ??= {})[bucket] = (counts[party][bucket] ?? 0) + Number(rc[1]);
-      else (byParty[party] ??= new Set()).add(bucket);
-    }
-  }
-
-  // The group's position is the column where the party appears WITHOUT a number.
-  // "5-PSD" in another column = 5 of its deputies are listed there (they are usually also
-  // named). Bare in two columns, or only numbers → no single position in the line ("M").
-  // "M" says only what the line shows; it does not claim the group split.
-  const positions = {};
-  for (const p of parties) {
-    const bare = byParty[p];
-    if (bare?.size === 1) positions[p] = [...bare][0];
-    else if (bare?.size > 1 || counts[p]) positions[p] = 'M';
-    else positions[p] = null;
-  }
-  return { positions, counts, dissent, unknown };
-}
-
-/* ------------------------------------------------------------------ *
- * 2. Load the three official files
+ * 1. Load the three official files
  * ------------------------------------------------------------------ */
 const ini = await fetchArDataset('DAIniciativas', 'ar-iniciativas', 'Assembleia da República · Iniciativas');
 const base = await fetchArDataset('DAInformacaoBase', 'ar-base', 'Assembleia da República · Informação Base');
@@ -111,7 +51,7 @@ const themes = orgaos.data.Comissoes
 const themeById = new Map(themes.map(t => [t.id, t]));
 
 /* ------------------------------------------------------------------ *
- * 3. Walk initiatives → one row per first-reading plenary vote
+ * 2. Walk initiatives → one row per first-reading plenary vote
  * ------------------------------------------------------------------ */
 const KIND = { 'Projeto de Lei': 'lei', 'Proposta de Lei': 'lei', 'Projeto de Resolução': 'recomendacao' };
 
@@ -202,6 +142,38 @@ failIfTooMany(unreadable, Math.max(10, Math.ceil(ini.data.length * 0.01)), 'Inic
 logFlags(`${unreadable.length} initiative(s) the rules cannot read, left out with a flag`, unreadable);
 const unreadableIds = new Set(unreadable.map(f => f.id));
 
+/* ------------------------------------------------------------------ *
+ * 2c. Where each initiative is on its route (lib/stages.mjs): the short form goes on every vote row and initiative,
+ *     the whole route (every phase and vote) into percurso.json, read only by the initiative and vote pages.
+ *     A phase name the rule does not know: one "unreadable" flag per name; the phase is shown without a stage.
+ * ------------------------------------------------------------------ */
+const STAGE_SRC = { source: 'ar-iniciativas', field: 'IniEventos[]: Fase, DataFase, Votacao[].resultado', rule: STAGE_RULE };
+const stageById = new Map(initiatives.map(i => [String(i.IniId), stageOf(i)]));
+/** What a list shows: the words, how it ended (null = on its way), the stage number of the route's n, and the date. */
+const stageShort = id => {
+  const s = stageById.get(id);
+  return s ? { label: s.label, end: s.end, i: s.index, n: s.steps.length, date: s.date } : null;
+};
+const unknownPhases = new Map();
+for (const i of initiatives) for (const name of stageById.get(String(i.IniId)).unknown) {
+  const u = unknownPhases.get(name) ?? { count: 0, first: i };
+  u.count++;
+  unknownPhases.set(name, u);
+}
+const phaseFlags = [...unknownPhases].map(([name, u]) => ({
+  kind: 'unreadable', id: `fase:${name}`, what: `Fase «${name}»`, url: INITIATIVE_URL + u.first.IniId,
+  reason: `nome de fase que a regra do percurso não conhece (${u.count} ${u.count === 1 ? 'iniciativa' : 'iniciativas'}); aparece com o nome oficial, sem etapa`
+}));
+logFlags(`${phaseFlags.length} official phase name(s) the stage rule does not know, shown without a stage`, phaseFlags);
+
+/** How a party's position is read from the official line: every vote row, and every vote of percurso.json. */
+const VOTE_LINE_RULE =
+  'Posição de cada partido = a coluna da linha oficial (mostrada ao lado) onde a sigla aparece sem número. ' +
+  'Um número antes da sigla (ex.: "5-PSD") = esse número de deputados do partido está nessa coluna. ' +
+  'Deputados com nome na linha ("Nome (PARTIDO)") são mostrados na coluna onde aparecem. ' +
+  'Sigla sem número em mais de uma coluna, ou só com números = "em mais de uma coluna": a linha não dá uma posição única. ' +
+  'Sigla que não aparece na linha = "não consta da linha oficial".';
+
 const rows = [];
 const seen = new Set();
 const problems = [];
@@ -281,6 +253,7 @@ for (const i of initiatives) {
           ? fact(finalVote.resultado ?? null, 'ar-iniciativas', 'Votação final global · Votacao[].resultado',
               multiFinal ? 'A iniciativa tem várias votações na fase "Votação final global" (uma por texto); esta é a única com a mesma descrição oficial (Votacao[].descricao) que a votação na generalidade.' : undefined)
           : null,
+        stage: stageShort(String(i.IniId)),
         status: last ? fact(`${last.Fase} (${last.DataFase})`, 'ar-iniciativas', 'IniEventos[] (última fase)', LAST_PHASE_RULE.charAt(0).toUpperCase() + LAST_PHASE_RULE.slice(1) + '.') : null,
         unanimous,
         unanime: fact(v.unanime ?? null, 'ar-iniciativas', 'IniEventos[].Votacao[].unanime', 'Valor do campo oficial, sem alterações ("unanime" ou vazio).'),
@@ -298,14 +271,7 @@ for (const i of initiatives) {
           positions: parsed?.positions ?? null,
           counts: parsed && Object.keys(parsed.counts).length ? parsed.counts : null,
           dissent: parsed?.dissent ?? [],
-          src: {
-            source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe',
-            rule: 'Posição de cada partido = a coluna da linha oficial (mostrada ao lado) onde a sigla aparece sem número. ' +
-              'Um número antes da sigla (ex.: "5-PSD") = esse número de deputados do partido está nessa coluna. ' +
-              'Deputados com nome na linha ("Nome (PARTIDO)") são mostrados na coluna onde aparecem. ' +
-              'Sigla sem número em mais de uma coluna, ou só com números = "em mais de uma coluna": a linha não dá uma posição única. ' +
-              'Sigla que não aparece na linha = "não consta da linha oficial".'
-          }
+          src: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe', rule: VOTE_LINE_RULE }
         },
         links: { official: INITIATIVE_URL + i.IniId, text: i.IniLinkTexto ?? null, notaTecnica }
       });
@@ -353,7 +319,7 @@ for (const group of byKey.values()) {
 }
 
 /* ------------------------------------------------------------------ *
- * 4. Fail loudly if the official format changed under us
+ * 3. Fail loudly if the official format changed under us
  * ------------------------------------------------------------------ */
 if (problems.length) {
   console.error(problems.slice(0, 10));
@@ -409,7 +375,8 @@ if (fs.existsSync(liveVotes)) {
 const activity = buildActivity({ initiatives, parties, themeOf, rows });
 
 // The file disagrees with itself (not a change against the published data): always a flag, also with the override.
-voteFlags.push(...unreadable); // the file's own records, not a change against the published data: also with the override
+voteFlags.push(...unreadable, ...phaseFlags); // the file's own records, not a change against the published data: also with the override
+for (const [id, ref] of Object.entries(activity.initiatives)) ref.stage = stageShort(id);
 for (const c of activity.finalConflicts) {
   voteFlags.push({ kind: 'final-results-differ', ...c });
 }
@@ -424,12 +391,13 @@ writeOut('votes.json', {
   themes: themes.map(({ id, name, committee }) => ({ id, name, committee })),
   themesSrc: { source: 'ar-orgaos', field: 'Comissoes[].DetalheOrgao.nomeSigla', rule: 'Comissões permanentes: todas as comissões cujo nome não começa por "Comissão Eventual" nem por "Comissão Parlamentar de Inquérito". Nome oficial, sem alterações.' },
   sources: [ini.receipt, base.receipt, orgaos.receipt],
+  stageSrc: STAGE_SRC,
   votes: rows,
   ...(voteFlags.length ? { flags: voteFlags } : {})
 }, { compact: true });
 
 /* ------------------------------------------------------------------ *
- * 5. Party activity (F5.1, F5.2), from the same download
+ * 4. Party activity (F5.1, F5.2), from the same download
  * ------------------------------------------------------------------ */
 writeOut('activity.json', {
   generatedAt: new Date().toISOString(),
@@ -444,7 +412,8 @@ writeOut('activity.json', {
     approved: { source: 'ar-iniciativas', field: 'IniEventos[] (Fase "Votação final global").Votacao[].resultado, IniTitulo', rule: RULES.approved },
     profile: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe, IniAutorOutros', rule: RULES.profile },
     allies: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe, IniAutorOutros', rule: RULES.allies },
-    all: { source: 'ar-iniciativas', field: 'IniDescTipo, IniNr, IniTitulo, IniEventos[], IniAutorGruposParlamentares, IniAutorOutros, IniAutorDeputados', rule: RULES.all }
+    all: { source: 'ar-iniciativas', field: 'IniDescTipo, IniNr, IniTitulo, IniEventos[], IniAutorGruposParlamentares, IniAutorOutros, IniAutorDeputados', rule: RULES.all },
+    stage: STAGE_SRC
   },
   contested: activity.contested,
   governmentVotes: activity.governmentVotes,
@@ -455,8 +424,43 @@ writeOut('activity.json', {
   initiatives: activity.initiatives
 }, { compact: true });
 
+/* ------------------------------------------------------------------ *
+ * 4b. Percurso: every phase of every initiative, for its page and its vote's page
+ *     e = [date, phase (official name), stage (index into its route; -1 = a name the rule does not know), votes]
+ *     votes = [[vote id, result, positions (one letter per party, in `parties` order: F C A X M, "-" = not in the line), unanime 0/1]]
+ * ------------------------------------------------------------------ */
+// Final votes often give a number for every group ("86-PSD", "54-PS"): the vote-row rule reads "only with numbers" as
+// "em mais de uma coluna". Here a group in exactly one column, with or without a number, is in that column (PERCURSO_LINE_RULE).
+const PERCURSO_LINE_RULE = VOTE_LINE_RULE + ' Nas votações do percurso, uma sigla que aparece numa só coluna, mesmo só com número ' +
+  '(ex.: "86-PSD" e nenhum outro "PSD" na linha), está nessa coluna: as votações finais dão muitas vezes um número para cada partido.';
+const positionsCode = line => {
+  if (!line) return null;
+  const { positions, counts } = parseLine(line, parties);
+  return parties.map(p => {
+    const cols = Object.keys(counts[p] ?? {});
+    return positions[p] === 'M' && cols.length === 1 ? cols[0] : positions[p] ?? '-';
+  }).join('');
+};
+writeOut('percurso.json', {
+  generatedAt: new Date().toISOString(),
+  legislature: ini.legislature,
+  parties,
+  stages: STAGE_LABEL,
+  routes: ROUTES,
+  src: STAGE_SRC,
+  voteSrc: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[]: id, resultado, detalhe, unanime', rule: PERCURSO_LINE_RULE },
+  sources: [ini.receipt],
+  initiatives: Object.fromEntries(initiatives.map(i => {
+    const s = stageById.get(String(i.IniId));
+    return [String(i.IniId), {
+      r: s.route,
+      e: s.events.map(e => [e.date, e.fase, e.index, e.votes.map(v => [v.id, v.result, positionsCode(v.line), v.unanime ? 1 : 0])])
+    }];
+  }))
+}, { compact: true });
+
 const laws = rows.filter(r => r.kind === 'lei');
-const contested = laws.filter(r => !r.unanimous && r.vote.line && !r.duplicateOf);
+const contested =laws.filter(r => !r.unanimous && r.vote.line && !r.duplicateOf);
 console.log(`registos repetidos da mesma votação: ${rows.filter(r => r.duplicateOf).map(r => `${r.id}=${r.duplicateOf}`).join(', ') || 'nenhum'}`);
 console.log(`unânimes com linha contraditória: ${rows.filter(r => r.conflict).map(r => r.id).join(', ') || 'nenhuma'}`);
 console.log(`com descrição oficial: ${rows.filter(r => r.description).length} · com nota da fase: ${rows.filter(r => r.phaseNote).length}`);

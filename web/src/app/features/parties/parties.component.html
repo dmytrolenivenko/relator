@@ -1,6 +1,6 @@
 @if (data(); as d) {
   <section class="head">
-    <h1>Partidos</h1>
+    <vp-parliament-tabs tab="partidos" />
     <p class="lede">
       <strong>{{ inParliament().length }}</strong> na lista do Parlamento
       <vp-src [src]="groupsSrc()" label="Na lista de grupos parlamentares do Parlamento" [value]="inParliament().length" [verifyUrl]="groupsUrl" />
@@ -18,7 +18,8 @@
 
   <section aria-labelledby="no-parlamento">
     <div class="section-head">
-      <h2 id="no-parlamento" tabindex="-1">No Parlamento</h2>
+      <!-- The whole legislature; the recent weeks are the chart above. -->
+      <h2 id="no-parlamento" tabindex="-1">No Parlamento <small>na legislatura {{ d.legislature }}</small></h2>
       @if (metricSrc(); as s) { <vp-src [src]="s" [label]="metricLabel()" /> }
     </div>
     <!-- PC: the options as buttons; phones: the same in a dropdown (the buttons would wrap into three lines). -->
@@ -29,6 +30,19 @@
       }
     </div>
     <vp-pick class="sort phone" label="Ordenar por" prefix="Ordenar por" [options]="metrics" [value]="metric()" (pick)="metric.set($any($event))" />
+    <!-- The key: a small bar like the ones below, the words on each side of its white lines. -->
+    @let k = splitKey();
+    @if (k.swatches.length) {
+      <!-- Vote colours: the site's chart legend. -->
+      <ul class="wk-legend part-legend">
+        @for (s of k.swatches; track s.cls) { <li><i [class]="s.cls"></i>{{ s.label }}</li> }
+      </ul>
+    } @else {
+      <p class="part-key" [attr.aria-label]="'Em cada barra: ' + k.left + ' à esquerda, ' + k.right + ' à direita'">
+        {{ k.left }} <span class="sample" aria-hidden="true"><span class="cut"></span></span> {{ k.right }}
+        @if (splitSrc(); as src) { <vp-src [src]="src" [label]="metricLabel()" /> }
+      </p>
+    }
     <ol class="rank-list">
       @for (r of ranked(); track r.item.code) {
         @let p = r.item;
@@ -55,8 +69,18 @@
                 }
               }
             </span>
-            <span class="rank-bar"><i [style.width.%]="r.bar" [style.background]="color(p.code)"></i></span>
-            <span class="rank-value">{{ v.n }}<small>{{ v.small }}</small></span>
+            @let sp = split(p, r.bar);
+            <!-- The party's bar, cut by thin white lines between its parts (the key above says which). -->
+            @if (sp) {
+              <span class="rank-bar" [attr.aria-label]="sp.aria">
+                <span class="segs" [style.width.%]="sp.bar">
+                  @for (g of sp.segs; track $index) { @if (g.n) { <i [style.flex-grow]="g.n" [style.background]="g.color"></i> } }
+                </span>
+              </span>
+            } @else {
+              <span class="rank-bar"><i [style.width.%]="r.bar" [style.background]="color(p.code)"></i></span>
+            }
+            <span class="rank-value">{{ v.n }}<small>{{ v.small }}</small>@if (sp?.note) { <small class="part-n">{{ sp?.note }}</small> }</span>
           </a>
         </li>
       }

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Os partidos e o teu voto</title>
+<script src="gsap.min.js"></script>
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine.css">
+<!-- Parte 1 · Os partidos: your vote → 22 círculos → d'Hondt (jars) → your círculo only → 230 seats → 116 → substitution → 4 years
+     → "these 230 were chosen by everyone's votes" (the thread Parts 2 and 3 pick up: the citizen votes Moinho; Inês → João).
+     The world runs left to right in story order: polling station (x ≈ −1900…−1140) → map (≈ −950) → jars (≈ −420, y 300–650)
+     → "your círculo" cards (≈ −420, y 820–1090) → São Bento / the room (0–400).
+     Carry-overs between scenes: the urn becomes Lisboa on the map; the citizen's ballot drops into the Moinho jar; the elected
+     dots of the two círculo cards fly into São Bento; a name from the party list walks into the empty seat.
+     Pacing: one caption per screen and a bit (seg() sizes the scroll); the guess beat ("Adivinha") is the part's one check. -->
+<style>
+.intro .hero{width:176px;height:91px;margin-bottom:10px}
+</style>
+</head>
+<body style="--bgc:#FFF7DD">
+
+<div class="stage" aria-hidden="true">
+<svg id="svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet">
+  <defs id="defs"></defs>
+  <g id="world">
+
+    <!-- 2 · 22 constituencies (drawn first: the urn flies over it) -->
+    <g id="s2" opacity="0"><g id="sea"></g><g id="mapG"></g><g id="abroad"></g><g id="bubbles"></g><g id="planes"></g></g>
+
+    <!-- 1 · the polling station (bld-polling is the back wall) -->
+    <g id="s1">
+      <g id="s1floor"></g>
+      <g id="s1back"></g>
+      <g id="queue"></g>
+      <g id="booth"></g>
+      <g id="urnTable"></g>
+      <g id="citFront"></g><!-- she stands in front of the urn table (behind it, its leg cut her) -->
+      <g id="urnPos"><g id="urnG"><g id="urnIn"></g></g></g>
+      <rect id="dim" x="-2300" y="-400" width="1200" height="1500" fill="#FFF7DD" opacity="0"/>
+      <g id="link" fill="none" stroke="#9A78B8" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round"></g>
+      <g id="bal" transform="translate(-1520 452)"><g id="balIn"></g><g transform="scale(1.15)"><g id="penG"></g></g></g>
+      <g id="list"></g>
+      <g id="flyB"></g>
+    </g>
+
+    <!-- 3 · votes become seats; 3b · the same vote in two círculos -->
+    <g id="s3" opacity="0"><g id="slots"></g><g id="slot6"></g><g id="jarSet"></g><g id="tray"></g><g id="jumpers"></g><g id="nulls"></g><g id="trayF"></g><g id="jarBal"></g></g>
+    <g id="s3b" opacity="0"></g>
+
+    <!-- 4 · São Bento, then the room -->
+    <g id="ext" opacity="0"></g>
+    <g id="chamber" opacity="0"></g>
+    <g id="countG" opacity="0" text-anchor="middle"><text id="count" x="200" y="540" font-size="34" font-weight="800" fill="#1C2621">0</text>
+      <text x="200" y="556" font-size="11" font-weight="800" fill="#56625B" letter-spacing="1.4">DEPUTADOS</text></g>
+    <g id="majG" opacity="0" text-anchor="middle"><text id="majN" x="200" y="540" font-size="34" font-weight="800" fill="#1C2621">0</text>
+      <text id="majD" x="200" y="556" font-size="11" font-weight="800" fill="#56625B" letter-spacing="1.4">DEPUTADOS</text>
+      <text id="majM" x="200" y="556" font-size="11" font-weight="800" fill="#046A38" letter-spacing="1.4" opacity="0">MAIORIA</text></g>
+    <g id="calG" opacity="0"></g>
+    <g id="subG"></g>
+    <g id="flyD"></g>
+    <g id="youG" opacity="0"></g>
+  </g>
+</svg>
+</div>
+
+<a class="home" href="index.html" aria-label="Voltar ao índice">←</a>
+<div class="strip"><div class="lab" id="stripLab">&nbsp;</div><div class="dots" id="stripDots"></div></div>
+<div class="caps" id="caps"></div>
+<div class="pcard" id="pcard"><div class="e" id="pcE"></div><div class="k" id="pcK"></div><div class="n" id="pcN"></div></div>
+<div class="intro" id="intro">
+  <!-- the citizen beside the urn, not behind it -->
+  <svg class="hero" viewBox="0 86 132 68" aria-hidden="true"><use href="#char-cit-cheer" x="0" y="40" width="64" height="112"/><use href="#prop-urn" x="70" y="96" width="56" height="54"/></svg>
+  <div class="k">Parte 1 de 3</div>
+  <h1>Como é que o teu voto vira <span>lugares</span>?</h1>
+  <p>Do boletim até aos 230 deputados.</p>
+</div>
+<div class="hint" id="hint">Desliza<b>↓</b></div>
+<div class="end" id="end">
+  <p class="n">O teu voto decide <b>quantos lugares</b> tem cada partido.</p>
+  <div class="row"><a class="btn" href="/vota-tu">Joga o Vota Tu</a><a class="btn g" href="2-governo.html">Parte 2 · Quem governa →</a></div>
+</div>
+<div class="tip" id="tip"></div>
+<p class="foot">Versão simplificada. Partidos e pessoas inventados. Regras e números reais.</p>
+<div id="spacers"></div>
+
+<script src="art.js"></script>
+<script src="sets.js"></script>
+<script src="engine.js"></script>
+<script src="1-partidos.js"></script>
+</body>
+</html>

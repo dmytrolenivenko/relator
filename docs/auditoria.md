@@ -78,7 +78,7 @@ Evidence references: **Ini** = `IniciativasXVII_json.txt`, **Glos** = `ar-glossa
 | M16 | `/dados` says "Nada neste site é escrito à mão" (overclaims); licence texts are our own wording with no link. | `/dados` (`sources.component.ts:17,32`) | n/a | fixed: /dados text says data, not "nothing"; AR licence quoted word for word with link; TC and glossary say the page states no licence (checked) |
 | M17 | Google Fonts sends visitor IPs to Google (GDPR on a political site). | `index.html:8-9` | n/a | fixed: Google Fonts removed, system fonts |
 | M18 | "Named deputies voted differently from their group" is our reading of the line format; no official legend. (0 violations in data.) | every vote receipt | Ini · `detalhe` format | fixed: rule only says where named deputies appear in the line |
-| M19 | Raw files ~103 MB (one 96 MB): over some hosts' per-file limit; doc says 5.5 MB. Raw copies not in version control, no timestamped public record. | deploy, `/dados` | `docs/estrategia-negocio.md` | open: hosting decision (96 MB raw file vs host limits) and first commit are yours |
+| M19 | Raw files ~103 MB (one 96 MB): over some hosts' per-file limit; doc says 5.5 MB. Raw copies not in version control, no timestamped public record. | deploy, `/dados` | `docs/estrategia-negocio.md` (since merged into docs/produto.md) | open: hosting decision (96 MB raw file vs host limits) and first commit are yours |
 
 #### Low
 

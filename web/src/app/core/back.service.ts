@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { PartiesService } from './parties.service';
+import { screenOf } from './sections';
 
 export interface BackLink {
   /** Internal URL to go to (path + query). */
@@ -13,11 +14,13 @@ export interface BackLink {
 /** Top-level pages: their menu name. */
 const SECTION_LABEL: Record<string, string> = {
   '': 'Início', partidos: 'Partidos', deputados: 'Deputados', iniciativas: 'Iniciativas', votacoes: 'Votações',
-  'vota-tu': 'Vota tu', procurar: 'Procurar', sobre: 'Sobre'
+  'vota-tu': 'Vota tu', procurar: 'Procurar', sobre: 'Sobre', parlamento: 'Parlamento', financas: 'Finanças', influencia: 'Influência',
+  concorrencia: 'Concorrência', barometro: 'Concorrência', agenda: 'Agenda', orcamento: 'Orçamento', municipios: 'Municípios', mercado: 'Oportunidades',
+  contratos: 'Contratos', ministerios: 'Contratos', categorias: 'Contratos', empresas: 'Para empresas', entidades: 'Entidades', seguir: 'Seguidos'
 };
 
 /** Detail pages and their fixed parent, used when the address does not say where the reader came from. */
-const PARENT: Record<string, string> = { partido: '/partidos', deputado: '/deputados', votacao: '/votacoes', iniciativa: '/iniciativas' };
+const PARENT: Record<string, string> = { partido: '/partidos', deputado: '/deputados', votacao: '/votacoes', iniciativa: '/iniciativas', 'vota-tu': '/vota-tu', barometro: '/concorrencia', entidade: '/entidades' };
 
 /** Longest "voltar" kept: each page carries its own, so the chain nests; past this the oldest steps are dropped. */
 const MAX_VOLTAR = 1500;
@@ -41,8 +44,11 @@ export class BackService {
   private readonly titles = new Map<string, string>(readTitles());
   private readonly url = signal('/');
   private from: string | null = null;
-  /** Where the last click was: the site's own menus (header, footer, the back link) or the page content. */
+  /** Where the last click was: the site's own menus (header, footer, the back link, the section's card strip) or the page content. */
   private clickedChrome = false;
+  /** The last click was a card of the section's strip: a move sideways, whose trail starts at the section's landing page. */
+  private clickedCard = false;
+  private sideways = false;
 
   /** This page's name, as the page puts it in the tab title (pageTitle); null until its data is in. */
   readonly name = signal<string | null>(null);
@@ -77,7 +83,9 @@ export class BackService {
   constructor() {
     // Capture phase: runs before the router handles the click.
     document.addEventListener('click', e => {
-      this.clickedChrome = !!(e.target as Element | null)?.closest?.('.masthead, footer, .page-back');
+      const t = e.target as Element | null;
+      this.clickedChrome = !!t?.closest?.('.masthead, footer, .page-back, vp-section-nav');
+      this.clickedCard = !!t?.closest?.('vp-section-nav .sn-card');
     }, true);
     this.router.events.subscribe(e => {
       if (e instanceof NavigationStart) {
@@ -86,14 +94,17 @@ export class BackService {
         // The first navigation is the page load itself: the reader comes from outside, not from "/".
         // A click in the header / footer / back link is a new start, not a step to come back from.
         this.from = e.navigationTrigger === 'imperative' && e.id > 1 && !this.clickedChrome ? this.router.url : null;
-        this.clickedChrome = false;
+        this.sideways = e.navigationTrigger === 'imperative' && this.clickedCard;
+        this.clickedChrome = this.clickedCard = false;
         if (this.from) { this.titles.set(this.from, document.title.replace(/^Relator\.pt · /, '')); saveTitles(this.titles); }
       }
       if (e instanceof NavigationEnd) {
         const url = e.urlAfterRedirects;
         this.url.set(url);
-        const from = this.from;
+        // A card of the strip (Partidos → Deputados): the trail is always "Parlamento › Deputados", wherever the previous screen's started.
+        const from = this.sideways ? screenOf(segments(url))?.section.hub ?? null : this.from;
         this.from = null;
+        this.sideways = false;
         if (from && this.wantsVoltar(url) && pathOf(from) !== pathOf(url)) {
           this.router.navigate([], { queryParams: { voltar: trimmed(from) }, queryParamsHandling: 'merge', preserveFragment: true, replaceUrl: true });
         }

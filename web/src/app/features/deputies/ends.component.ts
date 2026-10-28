@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../shared/reveal.directive';
 import { Component, DestroyRef, ElementRef, computed, effect, inject, input, output, signal, untracked, viewChild } from '@angular/core';
 import { CountedList, DeputyCounts, ExtraValue, ListedValue } from '../../core/models/deputy-activity.models';
 import { DeputyProfile } from '../../core/models/deputy.models';
@@ -27,12 +28,12 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
 @Component({
   selector: 'vp-ends',
   standalone: true,
-  imports: [SourceChipComponent],
+  imports: [SourceChipComponent, RevealDirective],
   // Phones: a tap outside the tabs, or Escape, closes the open menu.
   host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'menu.set(null)' },
   template: `
     @if (view(); as v) {
-      <section class="ends" aria-labelledby="ends-title">
+      <section class="ends" [class.focus]="!!focus()" aria-labelledby="ends-title">
         <div class="section-head">
           <h2 id="ends-title">{{ focus() ? 'Em comparação com os outros deputados' : 'Os mais ativos' }}</h2>
           <vp-src [src]="src()" [label]="label()" [value]="v.total" />
@@ -62,23 +63,30 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
         }
         <!-- A deputy's page has no summary line: their value and place are in the card over their column, the average is a line. -->
         @if (!focus()) {
-        <p class="sum">
-          @if (!shared.includes(metric())) { <span><b>{{ v.total }}</b> {{ lower(label()) }} no total</span> }
+        <!-- The site's chart summary (.wk-sum, styles.css): the total as text, then a tile per list it opens. -->
+        <div class="wk-sum">
+          @if (!shared.includes(metric())) { <p class="wk-when"><b>{{ v.total }}</b> {{ lower(label()) }} no total</p> }
           <!-- Most active first, then those with none. -->
-          @if (v.top.length) {
-            <button type="button" class="link" (click)="emit(v.topIds, 'os ' + v.top.length + ' com mais ' + word().unit)">Os <b>{{ v.top.length }}</b> com mais {{ word().unit }}</button>
+          @if (v.top.length || v.zero) {
+            <div class="wk-tiles">
+              @if (v.top.length) {
+                <button type="button" class="wk-tile" (click)="emit(v.topIds, 'os ' + v.top.length + ' com mais ' + word().unit)"><b>{{ v.top.length }}</b><span>com mais {{ word().unit }}</span></button>
+              }
+              @if (v.zero) {
+                <button type="button" class="wk-tile" (click)="emit(v.zeroIds, 'os ' + v.zero + ' deputados com 0 ' + word().unit)"><b>{{ v.zero }}</b><span>deputados com 0 {{ word().unit }}</span></button>
+              }
+            </div>
           }
-          @if (v.zero) {
-            <button type="button" class="link" (click)="emit(v.zeroIds, 'os ' + v.zero + ' deputados com 0 ' + word().unit)"><b>{{ v.zero }}</b> deputados com 0 {{ word().unit }}</button>
-          }
-        </p>
+        </div>
         }
 
         <!-- Phones: the chart is wider than the screen and scrolls sideways, so each column can be tapped. -->
         <div #scroller class="scroll" [style.--n]="v.active.length">
         <!-- The pointer's horizontal position picks the column: its whole strip counts, even the empty space above it. -->
-        <div #sky class="sky" [style.max-width.px]="v.active.length * maxBar" [class.spot]="hover() !== null || selectedShown()" role="group" [attr.aria-label]="'Deputados efetivos, de ' + word().hi + ' a ' + word().lo + ', ' + lower(label())"
+        @for (m of [metric()]; track m) {
+        <div #sky class="sky" vpReveal [style.max-width.px]="v.active.length * maxBar" [class.spot]="hover() !== null || selectedShown()" role="group" [attr.aria-label]="'Deputados efetivos, de ' + word().hi + ' a ' + word().lo + ', ' + lower(label())"
           (pointermove)="track($event)" (pointerleave)="hover.set(null)" (click)="clickAt($event)" (keydown)="keyMove($event)">
+          <!-- The chart block is rebuilt per list (the @for over [metric()] above), so every list plays the rise. -->
           @for (r of v.active; track r.d.id) {
             <button type="button" class="bar" [attr.tabindex]="$first ? 0 : -1" [class.hl]="hover() === r.d.id || (touch() && selected() === r.d.id)" [class.on]="lit() === r.d.id" [style.height.%]="r.h" [style.background]="color(r.d.party.value)"
               [style.--gw]="hover() === r.d.id || lit() === r.d.id ? grow(r.h).w + 'px' : null" [style.--gh]="hover() === r.d.id || lit() === r.d.id ? grow(r.h).h + 'px' : null"
@@ -99,10 +107,24 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
             </div>
           }
         </div>
+        }
         <div class="axis" [style.max-width.px]="v.active.length * maxBar">
           <span>{{ word().hi }}</span><span>{{ word().lo }}</span>
         </div>
         </div>
+        <!-- Phones on /deputados: the ten at the top as a ranked list (192 one-pixel columns say nothing on a phone). -->
+        @if (!focus()) {
+          <ol class="top10" [attr.aria-label]="'Os 10 com mais ' + word().unit">
+            @for (r of v.active.slice(0, 10); track r.d.id; let i = $index) {
+              <li><button type="button" (click)="chooseDeputy.emit(r.d.id)">
+                <span class="pos">{{ i + 1 }}</span>
+                <span class="nm"><i [style.background]="color(r.d.party.value)"></i><span>{{ r.d.name.value }}</span><small>{{ r.d.party.value }}</small></span>
+                <b>{{ r.n }}</b>
+                <span class="tr"><i [style.width.%]="r.h" [style.background]="color(r.d.party.value)"></i></span>
+              </button></li>
+            }
+          </ol>
+        }
         <ul class="legend">
           @if (focus()) {
             <li class="mean-key"><i></i>média <b>{{ v.mean }}</b></li>
@@ -136,19 +158,20 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
     .tab { padding: 8px 14px; font: 600 14px var(--sans); color: var(--muted); background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
     .tab:hover { color: var(--green); }
     .tab.on { color: var(--green); border-bottom-color: var(--green); }
-    .sum { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; font-size: 14px; color: var(--muted); }
-    .sum b { font-size: 22px; font-weight: 600; color: var(--ink); margin-right: 4px; font-variant-numeric: tabular-nums; }
     /* The average: a dashed line; its value is the first item of the legend (always on screen, even scrolled). */
     .mean { position: absolute; left: 0; right: 0; z-index: 3; height: 1px; opacity: .45; pointer-events: none; }
     .mean, .legend .mean-key i { background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 9px); }
     .legend .mean-key { color: var(--ink); }
     .legend .mean-key i { width: 24px; height: 1px; border-radius: 0; opacity: .6; }
-    .link { font: inherit; color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-    .link b { color: var(--green); }
     /* One bar per deputy, most active first. */
     /* No flex gap: with fractional bar widths, a 1px gap rounds to 0 or 1px at random. A 1px border is always snapped to a whole pixel. */
     /* The whole strip above a column picks it (track()), so the whole chart shows the hand. */
     .sky { position: relative; display: flex; align-items: flex-end; height: 200px; cursor: pointer; }
+    /* The chart rises as one piece from its base (not 230 bars each scaling on its own: the tiny ones popped in last and the 1px separators blurred while a transform was still on). Backwards fill: nothing is left on the chart once it has risen. */
+    .sky.rv-pre { transform: scaleY(0); }
+    .sky { transform-origin: 50% 100%; }
+    .sky.rv-in { animation: sky-rise var(--rv-dur) var(--ease-move) backwards; }
+    @keyframes sky-rise { from { transform: scaleY(0); } }
     .bar { position: relative; flex: 1 1 0; min-width: 1px; min-height: 2px; border: 0; border-right: 1px solid var(--surface); background-clip: padding-box; padding: 0; border-radius: 2px 2px 0 0; cursor: pointer;
       /* Grow from the middle of the coloured part (the box minus its 1px right border). */
       transition: opacity .22s ease; }
@@ -175,7 +198,7 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
     .tip i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
     .tip b { font-weight: 600; }
     .tip .p { color: var(--muted); }
-    .tip .n { color: var(--muted); font-size: 12.5px; } .tip .n b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .tip .n { color: var(--muted); font-size: 12.5px; } .tip .n b { color: var(--ink); }
     @keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
     .axis { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
     .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); }
@@ -185,15 +208,30 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
     /* Touch: the card takes taps (its name is a button). */
     .tip.tap { pointer-events: auto; cursor: pointer; }
     .tip .who { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .top10 { display: none; }
     /* Phones: 8px per column, scrolled sideways; room on top for the card. */
     @media (max-width: 560px) {
-      /* All four tabs on one line; each tab opens its menu instead of the buttons. */
-      .tab { padding: 8px 4px; font-size: 13px; white-space: nowrap; }
-      .tab-wrap + .tab-wrap { margin-left: 6px; }
-      .tab::after { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-      .tab[aria-expanded="true"] { color: var(--ink); }
-      .tab[aria-expanded="true"]::after { transform: translateY(3px) rotate(-135deg); }
-      .choice { display: none; }
+      /* The groups as plain tabs in one line that scrolls sideways; under them the group's choices as a row of chips that scrolls too. */
+      .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab { min-height: 44px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+      .tab-wrap:first-child .tab { padding-left: 0; }
+      .choice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; }
+      .choice::-webkit-scrollbar { display: none; }
+      .choice button { flex: none; min-height: 40px; white-space: nowrap; border-radius: 999px; padding: 0 14px; }
+      /* /deputados: the ranked ten instead of the chart and its long note. */
+      .ends:not(.focus) :is(.scroll, .legend, .note) { display: none; }
+      .top10 { display: grid; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+      .top10 button { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-areas: "pos nm n" "pos tr tr"; align-items: center; gap: 4px 10px;
+        width: 100%; min-height: 52px; padding: 8px 0; font: inherit; text-align: left; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+      .top10 .pos { grid-area: pos; font-size: 13px; font-weight: 600; color: var(--muted); text-align: right; }
+      .top10 .nm { grid-area: nm; display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 15px; font-weight: 600; }
+      .top10 .nm > span { min-width: 0; }
+      .top10 .nm i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+      .top10 .nm small { flex: none; font-size: 13px; font-weight: 400; color: var(--muted); }
+      .top10 b { grid-area: n; font-size: 16px; font-weight: 600; }
+      .top10 .tr { grid-area: tr; height: 6px; border-radius: 3px; background: var(--band); overflow: hidden; }
+      .top10 .tr i { display: block; height: 100%; min-width: 2px; border-radius: 3px; }
       .scroll { overflow-x: auto; overscroll-behavior-x: contain; padding-top: 8px; }
       /* The card sits at the top of the chart (over the empty space, arrow down to its column), so no room is kept above the chart. */
       .tip { top: 0; bottom: auto !important; }
@@ -263,11 +301,10 @@ export class EndsComponent {
   outside(e: Event): void {
     if (this.menu() && !(e.target as Element | null)?.closest?.('.tabs')) this.menu.set(null);
   }
-  /** A tab: on a phone it opens (or closes) its menu; on a wider screen it picks the group's first choice. */
+  /** A tab picks the group's first choice (the group's other choices are the buttons, or the chip row on a phone). */
   pickGroup(g: { name: string; metrics: { key: Metric }[] }): void {
-    this.phone.set(typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches);
-    if (this.phone()) this.menu.set(this.menu() === g.name ? null : g.name);
-    else this.metric.set(g.metrics[0].key);
+    // Phones too now pick the group's first choice: its other choices are the chip row under the tabs (no menu).
+    this.metric.set(g.metrics[0].key);
   }
   /** The group whose buttons show: the one holding the chosen value. */
   readonly group = computed(() => this.groups().find(g => g.metrics.some(m => m.key === this.metric())) ?? this.groups()[0] ?? null);

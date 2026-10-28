@@ -4,6 +4,7 @@ import { Vote, VotesFile } from '../../core/models/vote.models';
 import { sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SwitchComponent } from '../../shared/switch.component';
+import { RevealDirective } from '../../shared/reveal.directive';
 import { NO_THEME } from './vote-receipts';
 
 const WEEKS = 12;
@@ -12,6 +13,8 @@ const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', '
 const LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const short = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
 const long = (iso: string) => `${+iso.slice(8, 10)} de ${LONG[+iso.slice(5, 7) - 1]}`;
+/** A short date range: "30 set", "24–30 set", "28 ago – 3 set". */
+const span = (a: string, b: string) => a === b ? short(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8, 10)}–${short(b)}` : `${short(a)} – ${short(b)}`;
 const shift = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString().slice(0, 10);
 
 /** What a click asks the list below to show (every value is one of the list's own filters). */
@@ -42,7 +45,7 @@ const PARTS: Record<View, Part[]> = {
 @Component({
   selector: 'vp-week',
   standalone: true,
-  imports: [SourceChipComponent, SwitchComponent],
+  imports: [SourceChipComponent, SwitchComponent, RevealDirective],
   template: `
     @if (weeks(); as ws) {
       @let last = ws[ws.length - 1];
@@ -61,20 +64,22 @@ const PARTS: Record<View, Part[]> = {
             </select>
           </label>
         </div>
-        <p class="wk-sum">
-          <span>{{ last.label }}@if (ago()) { · {{ ago() }} }</span>
-          <button type="button" class="link" (click)="go(last, {})"><b>{{ last.total }}</b> {{ last.total === 1 ? 'votação' : 'votações' }}</button>
-          @for (p of parts(); track p.key; let i = $index) {
-            <button type="button" class="link" (click)="go(last, p.pick)"><b>{{ last.n[i] }}</b> {{ last.n[i] === 1 ? p.one : p.many }}</button>
-          }
-        </p>
+        <!-- The total leads the date line (the newest date under the chart opens them all); each part opens the list (.wk-tile, styles.css). -->
+        <div class="wk-sum">
+          <p class="wk-when"><b>{{ last.total }}</b> {{ last.total === 1 ? 'votação' : 'votações' }} · {{ last.when }}@if (ago()) { · última {{ ago() }} }</p>
+          <div class="wk-tiles">
+            @for (p of parts(); track p.key; let i = $index) {
+              <button type="button" class="wk-tile" (click)="go(last, p.pick)"><b [class.zero]="!last.n[i]">{{ last.n[i] }}</b><span><i [class]="p.cls"></i>{{ last.n[i] === 1 ? p.one : p.many }}</span></button>
+            }
+          </div>
+        </div>
 
         <!-- The site's weekly chart (.wk-*, styles.css): the first part at the base. -->
-        <div class="wk-chart dates" role="group" [attr.aria-label]="'Votações por semana, últimas ' + ws.length + ' semanas com votações'">
-          @for (w of ws; track w.from; let isLast = $last) {
-            <div class="wk-col" [class.now]="isLast">
+        <div class="wk-chart dates" vpReveal role="group" [attr.aria-label]="'Votações por semana, últimas ' + ws.length + ' semanas com votações'">
+          @for (w of ws; track w.from; let isLast = $last; let i = $index) {
+            <div class="wk-col" [class.now]="isLast" [class.mid]="i === half(ws.length)">
               <span class="wk-n">{{ w.total || '' }}</span>
-              <div class="wk-stack" [style.height.%]="(100 * w.total) / max()">
+              <div class="wk-stack grow-y" [style.height.%]="(100 * w.total) / max()" [style.--i]="i">
                 @for (p of parts(); track p.key; let i = $index) {
                   @if (w.n[i]) {
                     <button type="button" [class]="'wk-seg ' + p.cls" [style.flex-grow]="w.n[i]"
@@ -105,6 +110,13 @@ const PARTS: Record<View, Part[]> = {
     .theme select { width: 100%; }
     @media (max-width: 560px) { .views, .theme { flex: 1 1 100%; } }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
+    /* Phones: one number (the newest bar's) and three dates (first, middle, newest); the bars say the rest, a tap opens the list. */
+    @media (max-width: 560px) {
+      .hint { display: none; }
+      .wk-col:not(.now) .wk-n { visibility: hidden; }
+      .wk-chart.dates .wk-col .wk-day { visibility: hidden; }
+      .wk-chart.dates .wk-col:is(:first-child, :last-child, .mid) .wk-day { visibility: visible; }
+    }
   `
 })
 export class WeekComponent {
@@ -140,10 +152,12 @@ export class WeekComponent {
       const all = dated.filter(v => v.dates.generalidade! >= from && v.dates.generalidade! <= to);
       const votes = th === 'all' ? all : all.filter(v => (v.theme.id ?? 'none') === th);
       const days = [...new Set(all.map(v => v.dates.generalidade!))].sort();
+      const on = days.length ? 'de ' + (days.length === 1 ? long(days[0]) : days.slice(0, -1).map(long).join(', ') + ' e ' + long(days.at(-1)!)) : '';
       return {
         from, to, short: short(days.at(-1) ?? to),
-        label: days.length ? 'Votações de ' + (days.length === 1 ? long(days[0]) : days.slice(0, -1).map(long).join(', ') + ' e ' + long(days.at(-1)!))
-          : `Semana de ${long(from)} a ${long(to)}`,
+        label: on ? 'Votações ' + on : `Semana de ${long(from)} a ${long(to)}`,
+        /** The summary line's dates, after the count ("67 votações · 24–30 set"). */
+        when: days.length ? span(days[0], days.at(-1)!) : span(from, to),
         total: votes.length,
         n: parts.map(p => votes.filter(p.has).length)
       };
@@ -154,6 +168,9 @@ export class WeekComponent {
   go(w: { from: string; to: string }, p: Partial<WeekPick>): void {
     this.pick.emit({ from: w.from, to: w.to, result: 'all', ...(this.theme() !== 'all' ? { theme: this.theme() } : {}), ...p });
   }
+
+  /** The middle column, whose date a phone keeps. */
+  readonly half = (n: number) => Math.floor((n - 1) / 2);
 
   readonly max = computed(() => Math.max(1, ...(this.weeks() ?? []).map(w => w.total)));
   private readonly age = computed(() => {

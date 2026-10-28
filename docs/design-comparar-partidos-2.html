@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · Comparar partidos: 10 ideias provocadoras</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --band:#F5F7F5; --surface:#FFFFFF; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC; --green:#046A38; --green-soft:#EEF5F0;
+  --pos-f:#2E8540; --pos-a:#B9C1BB; --pos-c:#C0392B; --sans:'Schibsted Grotesk', system-ui, sans-serif;
+  --PSD:#F28C1E; --CH:#1F2A6B; --PS:#E8559A; --IL:#14A6DE; --L:#8CBF3F; --PCP:#D7141A; --CDS:#0A6FC2; --BE:#8E1537; --PAN:#0B6E4F; --JPP:#29B3A6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #ECEFEC; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+.page { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+.page > h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+.page > p { margin: 0 0 14px; color: var(--muted); max-width: 920px; }
+.rule { background: #fff; border-left: 4px solid var(--green); padding: 10px 16px; border-radius: 6px; font-size: 14px; max-width: 920px; margin-bottom: 18px; }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 22px; padding: 0; list-style: none; font-size: 14px; }
+.toc a { color: var(--green); }
+
+.block { background: #fff; border-radius: 12px; padding: 20px 26px 24px; margin-bottom: 22px; }
+.block > h2 { margin: 0 0 12px; font-size: 21px; display: flex; gap: 10px; align-items: baseline; }
+.no { font-size: 14px; font-weight: 700; color: #fff; background: var(--green); border-radius: 50%; width: 26px; height: 26px; display: inline-grid; place-items: center; flex: none; transform: translateY(-2px); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 26px; align-items: start; }
+.mock { border: 1px solid var(--line-strong); border-radius: 10px; padding: 20px 22px; min-width: 0; overflow-x: auto; }
+.notes { font-size: 13.5px; color: var(--muted); display: grid; gap: 10px; }
+.notes h4 { margin: 0 0 2px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.notes ul { margin: 0; padding-left: 16px; } .notes li { margin: 2px 0; }
+
+/* The provocative line: the headline of every mock */
+.hook { margin: 0 0 4px; font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.hook em { font-style: normal; }
+.sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+.src { font: 600 13px var(--sans); color: var(--green); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.p { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; white-space: nowrap; }
+.p::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.chip { display: inline-grid; place-items: center; min-width: 50px; height: 24px; padding: 0 6px; border-radius: 5px; color: #fff; font: 700 11.5px var(--sans); white-space: nowrap; }
+.chip.F { background: var(--pos-f); } .chip.C { background: var(--pos-c); } .chip.A { background: var(--pos-a); color: var(--ink); }
+.num { font-variant-numeric: tabular-nums; }
+.more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--green); }
+
+/* 1 scoreboard */
+.score { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; background: var(--ink); color: #fff; border-radius: 12px; overflow: hidden; }
+.score .side { padding: 18px 20px; display: grid; gap: 4px; }
+.score .side:last-child { text-align: right; }
+.score .team { font-weight: 800; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.score .side:last-child .team { justify-content: flex-end; }
+.score .team i { width: 14px; height: 14px; border-radius: 3px; }
+.score .big { font-size: 64px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.score .cap { font-size: 13px; color: #C9D1CC; }
+.score .mid { display: grid; place-items: center; padding: 0 10px; font-size: 13px; color: #8A948E; font-weight: 700; letter-spacing: .1em; }
+.waff { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+.waff i { width: 10px; height: 10px; border-radius: 2px; }
+.waff .F { background: #5FBF73; } .waff .A { background: #7D8882; } .waff .C { background: #E05A4B; }
+.score .side:last-child .waff { justify-content: flex-end; }
+
+/* 2 keys */
+.keyrow { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 4px 16px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.keyrow:first-of-type { border-top: 1px solid var(--line); }
+.keyrow .who { font-size: 14px; } .keyrow .who b { display: block; font-size: 26px; line-height: 1.1; }
+.grid { display: flex; flex-wrap: wrap; gap: 3px; }
+.grid i { width: 13px; height: 13px; border-radius: 3px; background: var(--pos-f); position: relative; }
+.grid i.k { background: #fff; box-shadow: inset 0 0 0 2px var(--pos-c); }
+.grid i.k::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--pos-c); }
+.keys { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 13.5px; }
+.keys span::before { content: '🔑 '; }
+
+/* 3 same idea */
+.same { width: 100%; border-collapse: collapse; font-size: 14px; }
+.same th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 6px 8px; border-bottom: 1px solid var(--line-strong); }
+.same td { padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.same td.t { line-height: 1.35; }
+.same td.hl { background: #FFF6E9; }
+.same tr.own td { font-weight: 600; }
+.cases { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.cases button { font: 600 13px var(--sans); padding: 4px 11px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; cursor: pointer; }
+.cases button.on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+
+/* 4 hemicycle */
+.hemi-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: center; }
+.stat { border-top: 1px solid var(--line); padding: 10px 0; font-size: 14px; }
+.stat b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
+/* 5 tug of war */
+.tug { position: relative; height: 66px; margin: 30px 0 10px; }
+.tug .rope { position: absolute; left: 0; right: 0; top: 30px; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, #C9A86A 0 8px, #B08E52 8px 12px); }
+.tug .end { position: absolute; top: -6px; font-weight: 800; font-size: 18px; }
+.tug .end.l { left: 0; } .tug .end.r { right: 0; }
+.tug .knot { position: absolute; top: 18px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: var(--CH); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line-strong); }
+.tug .knot b { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); font-size: 12px; white-space: nowrap; }
+.tug .mid { position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dashed var(--line-strong); }
+.split3 { display: flex; height: 34px; border-radius: 6px; overflow: hidden; font-size: 13px; font-weight: 700; color: #fff; }
+.split3 > span { display: grid; place-items: center; min-width: 0; }
+
+/* 6 alone */
+.alone { display: grid; gap: 10px; }
+.vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.6fr); align-items: center; gap: 10px 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.vs .t { font-size: 14.5px; line-height: 1.35; font-weight: 600; }
+.vs .t small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.side-box { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.pill { font: 700 11.5px var(--sans); color: #fff; border-radius: 4px; padding: 2px 6px; }
+.vsx { font-weight: 800; color: var(--muted); }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.counts span { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+.counts b { font-size: 18px; margin-right: 4px; }
+
+/* 7 winners */
+.podium { display: grid; gap: 10px; }
+.win { display: grid; grid-template-columns: 70px minmax(0, 1fr) 64px; gap: 12px; align-items: center; }
+.win .bar { height: 26px; background: var(--band); border-radius: 4px; overflow: hidden; display: flex; }
+.win .bar i { display: block; height: 100%; }
+.win .v { font-weight: 800; font-size: 20px; text-align: right; }
+
+/* 8 discipline */
+.disc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.disc .col { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.disc .bigN { font-size: 40px; font-weight: 800; line-height: 1; }
+.disc .dots { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 10px; }
+.disc .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.disc .dots i.x { background: var(--pos-c); }
+
+/* 9 diary */
+.days { display: flex; gap: 3px; align-items: flex-end; height: 120px; border-bottom: 1px solid var(--line-strong); padding-top: 6px; }
+.days i { flex: 1; min-width: 4px; border-radius: 2px 2px 0 0; position: relative; }
+.days i.best { outline: 2px solid var(--ink); }
+.days i.worst { outline: 2px solid var(--pos-c); }
+.dlab { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.moments { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.moments div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+.moments b { display: block; font-size: 22px; line-height: 1.1; }
+
+/* 10 let it pass */
+.gate { display: grid; gap: 12px; }
+.gate .g { display: grid; grid-template-columns: 150px minmax(0, 1fr) 46px; align-items: center; gap: 12px; font-size: 14px; }
+.gate .g .doors { display: flex; gap: 3px; flex-wrap: wrap; }
+.gate .g .doors i { width: 16px; height: 22px; border-radius: 3px 3px 0 0; background: var(--pos-a); position: relative; }
+.gate .g .doors i::after { content: ''; position: absolute; left: 3px; right: 3px; top: 4px; bottom: 0; background: #fff; border-radius: 2px 2px 0 0; }
+
+@media (max-width: 900px) {
+  .row { grid-template-columns: 1fr; }
+  .hemi-wrap { grid-template-columns: 1fr; }
+  .score .big { font-size: 46px; }
+  .vs { grid-template-columns: 1fr; }
+  .disc { grid-template-columns: 1fr; }
+  .moments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gate .g { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Comparar partidos · 10 ideias provocadoras</h1>
+  <p>Só 2 ou 3 partidos de cada vez, frente a frente. Cada ideia começa por uma frase forte, e todas as frases saem dos dados reais (<code>votes.json</code>, legislatura XVII, 1&nbsp;124 votações na generalidade). A regra: <b>provocar com factos, nunca com adjetivos.</b> A frase não insulta ninguém, mostra o número, e o recibo está a um clique.</p>
+  <div class="rule"><b>Como se sabe quem "decidiu":</b> soma-se os deputados de cada partido em cada posição (lugares atuais: PSD 89, CH 60, PS 58, IL 9, L 6, PCP 3, CDS-PP 2, BE, PAN e JPP 1). Este modelo reproduz <b>1&nbsp;121 dos 1&nbsp;124</b> resultados oficiais. Um partido "tinha a chave" quando, se tivesse votado de outra forma sozinho, o resultado mudava.</div>
+  <ul class="toc" id="toc"></ul>
+  <div id="blocks"></div>
+</div>
+<script>
+const COL = { PSD:'#F28C1E', CH:'#1F2A6B', PS:'#E8559A', IL:'#14A6DE', L:'#8CBF3F', PCP:'#D7141A', 'CDS-PP':'#0A6FC2', BE:'#8E1537', PAN:'#0B6E4F', JPP:'#29B3A6' };
+const p = c => `<span class="p" style="--c:${COL[c]}">${c}</span>`;
+const W = { F:'A favor', A:'Abstenção', C:'Contra' };
+const chip = x => `<span class="chip ${x}">${W[x]}</span>`;
+const rep = (n, cls) => Array.from({ length: n }, () => `<i class="${cls}"></i>`).join('');
+
+const IDEAS = [
+/* 1 ─────────────────────────────── */
+{ id:'placar', name:'O placar', notes:{
+  why:['Formato de jogo: lê-se em 2 segundos e partilha-se','A assimetria é a notícia: um partido aprova muito do outro, o outro quase nada','Cada quadrado é uma proposta e abre a votação'],
+  care:['Não é "quem é mais simpático": quem governa vota contra a maioria das propostas de quem está na oposição. Dizer isto numa linha por baixo do placar','Só conta propostas com um único autor (sem coautoria)'],
+  data:'votes.json, cálculo no browser (regra igual ao bloco "Nas propostas de cada um" que já existe).' },
+  html:() => {
+    const side = (who, n, f, a, c, cap) => `<div class="side"><span class="team"><i style="background:${COL[who]}"></i>${who}</span>
+      <span class="big">${Math.round(100 * f / n)}%</span><span class="cap">${cap}</span>
+      <div class="waff">${rep(f, 'F')}${rep(a, 'A')}${rep(c, 'C')}</div></div>`;
+    return `<p class="hook">O ${p('PS')} aprova 65% do que o PSD propõe. O ${p('PSD')} aprova 13% do que o PS propõe.</p>
+      <p class="sub">Votos a favor nas propostas do outro · cada quadrado é uma proposta (verde a favor, cinza abstenção, vermelho contra)</p>
+      <div class="score">
+        ${side('PS', 26, 17, 5, 4, 'votou a favor de 17 das 26 propostas do PSD')}
+        <div class="mid">VS</div>
+        ${side('PSD', 105, 14, 31, 60, 'votou a favor de 14 das 105 propostas do PS')}
+      </div>
+      <p class="sub" style="margin:14px 0 0">Outros jogos: ${p('CH')} aprova 77% das do PSD (20 de 26), e o ${p('PSD')} aprova 10% das do CH (19 de 186). O ${p('CH')} aprova 63% das da IL (52 de 83), e a ${p('IL')} 36% das do CH (68 de 187).</p>`;
+  } },
+/* 2 ─────────────────────────────── */
+{ id:'chave', name:'Quem tinha a chave', notes:{
+  why:['Muda a pergunta de "como votou" para "o que é que isso mudou"','Frase forte e verdadeira: todas as 110 chumbadas do CH dependiam do PSD ou do PS','Com 3 partidos mostra quem segura a porta a quem'],
+  care:['"Tinha a chave" quer dizer que só esse voto mudava o resultado, não que o partido "matou" a proposta. Evitar verbos como matar ou trair','Usa os lugares atuais. Se um deputado mudar de bancada, os números mudam'],
+  data:'votes.json + lugares de parties.json; modelo verificado em 1 121 de 1 124 votações.' },
+  html:() => {
+    const row = (who, total, ok, killed, keys) => `<div class="keyrow"><div class="who">${p(who)}<b>${total}</b>propostas</div>
+      <div><div class="grid">${rep(ok, '')}${rep(killed, 'k')}</div>
+      <div class="keys">${keys}</div></div></div>`;
+    return `<p class="hook">O Chega viu 110 propostas chumbadas. Se o ${p('PSD')} tivesse votado a favor, passavam todas. E se o ${p('PS')} tivesse votado a favor, também.</p>
+      <p class="sub">Verde = aprovada · círculo vermelho = chumbada, mas um só partido tinha o voto que a fazia passar</p>
+      ${row('CH', 187, 77, 110, `<span>PSD tinha a chave de 110</span><span>PS tinha a chave de 110</span>`)}
+      ${row('PS', 105, 65, 40, `<span>PSD tinha a chave de 40</span><span>CH tinha a chave de 40</span>`)}
+      ${row('PSD', 26, 25, 1, `<span>PS ou CH tinham a chave da única chumbada</span>`)}
+      <a class="more" href="#">Ver as 110 do CH, com o voto do PSD e do PS →</a>`;
+  } },
+/* 3 ─────────────────────────────── */
+{ id:'mesma', name:'Mesma ideia, outro autor', notes:{
+  why:['A comparação mais provocadora possível, e é só um facto: a mesma ideia, no mesmo dia, votada de forma diferente consoante quem a assina','É exatamente o tipo de caso que um cidadão não consegue encontrar sozinho','Cada linha leva ao texto oficial: a pessoa pode ler e decidir se os textos são mesmo iguais'],
+  care:['Títulos parecidos não querem dizer textos iguais (um pode pedir um prazo, outro um valor). Dizer "títulos parecidos, lê os textos" e nunca "a mesma proposta"','A seleção dos casos tem de ser automática (semelhança de títulos + mesmo dia), não escolhida à mão'],
+  data:'votes.json: semelhança de palavras no título (Jaccard ≥ 0,45) + mesma data. Encontra 6 a 14 casos por partido.' },
+  html:() => `<p class="hook">27 de junho de 2025: seis projetos para construir o Hospital Central do Algarve. O ${p('PSD')} votou a favor de três e contra dois.</p>
+    <p class="sub">Todos votados no mesmo dia. Títulos parecidos: lê os textos oficiais antes de concluir.</p>
+    <div class="cases"><button class="on">Hospital Central do Algarve · 6 projetos</button><button>Pessoas com demência · 4</button><button>Paliativos pediátricos · 5</button></div>
+    <table class="same"><thead><tr><th>Proposta de</th><th>Título oficial</th><th>PSD</th><th>PS</th><th>CH</th><th>Resultado</th></tr></thead><tbody>
+      <tr class="own"><td>${p('PSD')}</td><td class="t">Recomenda ao Governo a construção de um novo Hospital Central do Algarve</td><td class="hl">${chip('F')}</td><td>${chip('F')}</td><td>${chip('F')}</td><td>Aprovado</td></tr>
+      <tr><td>${p('CH')}</td><td class="t">…que proceda ao lançamento do concurso para a construção do Hospital Central do Algarve</td><td class="hl">${chip('F')}</td><td>${chip('F')}</td><td>${chip('F')}</td><td>Aprovado</td></tr>
+      <tr><td>${p('PAN')}</td><td class="t">Pela construção do novo Hospital Central do Algarve e do Centro Oncológico do Algarve</td><td class="hl">${chip('F')}</td><td>${chip('F')}</td><td>${chip('F')}</td><td>Aprovado</td></tr>
+      <tr><td>${p('L')}</td><td class="t">…a construção do Novo Hospital Central do Algarve e do Centro Oncológico</td><td class="hl">${chip('A')}</td><td>${chip('F')}</td><td>${chip('F')}</td><td>Aprovado</td></tr>
+      <tr><td>${p('PCP')}</td><td class="t">Recomenda ao Governo a construção do Hospital Central do Algarve</td><td class="hl">${chip('C')}</td><td>${chip('F')}</td><td>${chip('A')}</td><td>Rejeitado</td></tr>
+      <tr><td>${p('BE')}</td><td class="t">…que desencadeie as ações necessárias para a rápida construção do Hospital Central do Algarve</td><td class="hl">${chip('C')}</td><td>${chip('F')}</td><td>${chip('C')}</td><td>Rejeitado</td></tr>
+    </tbody></table>
+    <p class="sub" style="margin:12px 0 0">Também acontece aos outros: em 22 mai 2026 o ${p('PS')} votou <b>contra</b> o projeto do CH "Pela prevenção do desaparecimento de pessoas com demência" e <b>a favor</b> do seu "Pela prevenção e resposta ao desaparecimento de pessoas com demência".</p>` },
+/* 4 ─────────────────────────────── */
+{ id:'maioria', name:'A maioria que existe no papel', notes:{
+  why:['Mostra o poder que dois partidos têm juntos e o pouco que o usam','"Se o PSD votasse como o CH, 485 resultados mudavam" mostra a escala de uma forma que nenhum gráfico de percentagens mostra','O hemiciclo é uma imagem que toda a gente conhece'],
+  care:['É uma simulação ("se"), por isso tem de estar escrito assim','Não sugerir que devia haver coligação: só mostrar o que os números permitem'],
+  data:'votes.json + lugares. Simulação com o mesmo modelo de lugares.' },
+  html:() => `<div class="hemi-wrap"><div><svg id="hemi" viewBox="0 0 400 215" width="100%"></svg></div>
+    <div><p class="hook" style="font-size:21px">${p('PSD')} + ${p('CH')} = 149 deputados. A maioria absoluta é 116. Votaram no mesmo sentido em 30% das votações.</p>
+      <div class="stat"><b>485</b>resultados mudavam se o PSD tivesse votado sempre como o CH</div>
+      <div class="stat"><b>105</b>resultados mudavam se o CH tivesse votado sempre como o PSD</div>
+      <div class="stat" style="color:var(--muted)">E ${p('PSD')} + ${p('PS')} = 147 · juntos em 27% · 459 resultados mudavam</div></div></div>`,
+  after: () => {
+    const svg = document.getElementById('hemi'); const seats = [];
+    const rows = 8, total = 230; let left = total; const radii = Array.from({ length: rows }, (_, i) => 80 + i * 15);
+    const cap = radii.map(r => r); const sum = cap.reduce((a, b) => a + b, 0);
+    radii.forEach((r, i) => { const n = i === rows - 1 ? left : Math.round(total * cap[i] / sum); left -= n;
+      for (let k = 0; k < n; k++) { const a = Math.PI - (k + .5) * Math.PI / n; seats.push({ a, x: 200 + r * Math.cos(a), y: 200 - r * Math.sin(a) }); } });
+    seats.sort((s, t) => t.a - s.a);
+    const order = [['PSD', 89], ['CH', 60], ['IL', 9], ['CDS-PP', 2], ['PS', 58], ['L', 6], ['PCP', 3], ['BE', 1], ['PAN', 1], ['JPP', 1]];
+    let i = 0, html = '';
+    for (const [party, n] of order) for (let k = 0; k < n; k++, i++) { const s = seats[i]; const on = party === 'PSD' || party === 'CH';
+      html += `<circle cx="${s.x.toFixed(1)}" cy="${s.y.toFixed(1)}" r="5" fill="${on ? COL[party] : '#D5DBD7'}"/>`; }
+    html += `<line x1="200" y1="88" x2="200" y2="205" stroke="#1C2621" stroke-dasharray="3 3"/><text x="200" y="80" text-anchor="middle" font-size="11" font-family="Schibsted Grotesk" fill="#56625B">116</text>`;
+    svg.innerHTML = html;
+  } },
+/* 5 ─────────────────────────────── */
+{ id:'fiel', name:'O fiel da balança (3 partidos)', notes:{
+  why:['Usa 3 partidos de propósito: quando dois se opõem, de que lado fica o terceiro?','O resultado contraria a intuição: quando PSD e PS se opõem, o CH fica tantas vezes com um como com o outro, e abstém-se ainda mais','A corda é divertida sem deixar de ser rigorosa'],
+  care:['A diferença 96 contra 90 é pequena: a frase deve dizer "quase empate", não "o CH prefere o PS"','Só conta votações frontais (um a favor, o outro contra)'],
+  data:'votes.json, sem modelo de lugares.' },
+  html:() => `<p class="hook">Quando o ${p('PSD')} e o ${p('PS')} votam um contra o outro, de que lado fica o ${p('CH')}? Quase empate, e na maior parte das vezes abstém-se.</p>
+    <p class="sub">311 votações em que um votou a favor e o outro contra</p>
+    <div class="tug"><span class="end l">${p('PSD')}</span><span class="end r">${p('PS')}</span><div class="rope"></div><div class="mid"></div>
+      <div class="knot" style="left:${50 + (96 - 90) / (96 + 90) * 50}%"><b>CH</b></div></div>
+    <div class="split3"><span style="flex:90;background:${COL.PSD}">com o PSD · 90</span><span style="flex:125;background:#8A948E">abstém-se · 125</span><span style="flex:96;background:${COL.PS}">com o PS · 96</span></div>
+    <p class="sub" style="margin:14px 0 0">Ao contrário: quando o PSD e o CH se opõem (351 vezes), o ${p('PS')} fica com o PSD 102 vezes, com o CH 96 e abstém-se 153.</p>` },
+/* 6 ─────────────────────────────── */
+{ id:'sozinhos', name:'Sozinhos contra o Parlamento', notes:{
+  why:['As votações em que os dois escolhidos ficaram juntos e todos os outros oito votaram diferente','São poucas, por isso cada uma é uma história. Exemplo: PSD e CH, sozinhos, contra aumentar o subsídio de funeral de crianças','Também mostra alianças improváveis: PSD + PS sozinhos 3 vezes'],
+  care:['Mexe com emoções: mostrar sempre o resultado, o autor e o link, sem comentário','Uma votação sozinha não define um partido. Mostrar a contagem total ao lado'],
+  data:'votes.json.' },
+  html:() => {
+    const row = (t, meta, us, them) => `<div class="vs"><div class="t">${t}<small>${meta}</small></div><span class="vsx">vs</span>
+      <div class="side-box">${us}<span class="vsx" style="margin:0 6px">|</span>${them}</div></div>`;
+    const pills = (list, pos) => list.map(c => `<span class="pill" style="background:${COL[c]}">${c}</span>`).join('') + ' ' + chip(pos);
+    return `<p class="hook">Duas vezes, ${p('PSD')} e ${p('CH')} votaram sozinhos contra os outros oito partidos. As duas vezes sobre o subsídio de funeral de crianças.</p>
+      <div class="counts"><span><b>20</b>${p('CH')} + ${p('IL')}</span><span><b>3</b>${p('PSD')} + ${p('PS')}</span><span><b>2</b>${p('PSD')} + ${p('CH')}</span><span><b>2</b>${p('PSD')} + ${p('IL')}</span><span><b>0</b>${p('PS')} + ${p('CH')}</span></div>
+      <div class="alone">
+        ${row('Aumenta o valor do subsídio de funeral a atribuir pela Segurança Social em caso de morte de uma criança', '10 abr 2026 · proposta do L · Rejeitado', pills(['PSD', 'CH'], 'C'), '<span class="sub" style="margin:0">os outros 8: a favor ou abstenção</span>')}
+        ${row('Aumenta o subsídio de funeral de crianças e jovens', '10 abr 2026 · proposta da IL · Rejeitado', pills(['PSD', 'CH'], 'C'), '<span class="sub" style="margin:0">os outros 8: a favor ou abstenção</span>')}
+      </div>`;
+  } },
+/* 7 ─────────────────────────────── */
+{ id:'vencedor', name:'Do lado vencedor', notes:{
+  why:['Uma pergunta simples: quantas vezes o teu voto acabou por ganhar?','O PSD ganha 9 em cada 10 votações (governa e tem a maior bancada). O PCP perde 6 em cada 10','Ajuda a perceber o poder real, mais do que os lugares'],
+  care:['"Ganhar" = o voto a favor ou contra coincidiu com o resultado. As abstenções não contam','Mostrar ao lado o tamanho da bancada, senão parece mérito'],
+  data:'votes.json.' },
+  html:() => {
+    const r = (c, w, n) => `<div class="win">${p(c)}<span class="bar"><i style="width:${100 * w / n}%;background:${COL[c]}"></i></span><span class="v">${Math.round(100 * w / n)}%</span></div>`;
+    return `<p class="hook">O ${p('PSD')} está do lado vencedor em 90% das votações. O ${p('CH')}, a segunda maior bancada, em 65%. Menos do que o ${p('PS')}.</p>
+      <p class="sub">% das vezes em que o voto a favor ou contra coincidiu com o resultado final</p>
+      <div class="podium">${r('PSD', 848, 944)}${r('PS', 504, 723)}${r('CH', 516, 790)}</div>
+      <p class="sub" style="margin:12px 0 0">Para comparar: IL 74% · L 41% · PCP 39%.</p>`;
+  } },
+/* 8 ─────────────────────────────── */
+{ id:'disciplina', name:'Quem sai da linha', notes:{
+  why:['Compara a coesão interna: o PS tem deputados a votar contra o próprio partido muito mais vezes do que o PSD, e o CH nunca','Uma bolinha por voto de deputado fora da linha mostra o volume',''],
+  care:['Não mostrar nomes nesta vista (vão para a página do deputado, que já existe)','Votos fora da linha podem ser liberdade de voto combinada pelo partido. Dizê-lo'],
+  data:'votes.json (vote.dissent, já existe).' },
+  html:() => {
+    const col = (c, n, votes, seats) => `<div class="col">${p(c)}<div class="bigN">${n}</div><div class="sub" style="margin:2px 0 0">votos de deputados fora da linha, em ${votes} votações</div>
+      <div class="dots">${rep(n, 'x')}${rep(Math.max(0, 90 - n), '')}</div></div>`;
+    return `<p class="hook">Deputados do ${p('PS')} votaram contra a própria bancada 82 vezes. No ${p('PSD')}, 26. No ${p('CH')}, nunca.</p>
+      <p class="sub">Contagem de deputados que se afastaram da posição do grupo, na linha oficial de cada votação</p>
+      <div class="disc">${col('PS', 82, 17)}${col('PSD', 26, 7)}${col('CH', 0, 0)}</div>`;
+  } },
+/* 9 ─────────────────────────────── */
+{ id:'diario', name:'Diário de uma relação', notes:{
+  why:['Conta a relação como uma história: o melhor dia, o pior dia, a maior série de votos juntos','Uma barra por dia de votações: altura = % no mesmo sentido','Muito partilhável: "o pior dia de PSD e PS foi 24 de abril"'],
+  care:['Dias com poucas votações exageram, por isso só os dias com 20 ou mais entram nos "momentos"','As séries contam votações seguidas pela ordem oficial'],
+  data:'votes.json (dates.generalidade).' },
+  html:() => {
+    const D = '25-06-27:8/26 25-07-04:19/60 25-07-11:18/61 25-07-16:2/12 25-09-17:1/1 25-09-19:10/41 25-09-25:6/13 25-09-26:4/31 25-09-30:3/5 25-10-16:1/15 25-10-17:5/15 25-10-28:8/17 25-12-05:8/26 25-12-11:6/7 25-12-12:5/13 25-12-18:2/17 25-12-19:2/27 26-01-09:19/49 26-01-23:5/9 26-01-30:11/32 26-02-12:1/1 26-02-13:1/4 26-02-18:0/3 26-02-20:6/20 26-02-25:3/17 26-02-27:12/43 26-03-06:3/11 26-03-13:16/36 26-03-20:8/40 26-03-26:1/3 26-04-10:5/37 26-04-17:9/34 26-04-24:1/29 26-04-30:5/9 26-05-08:9/42 26-05-13:0/2 26-05-14:3/16 26-05-15:1/5 26-05-22:16/51 26-05-29:1/2 26-06-03:7/22 26-06-12:5/44 26-06-19:6/28 26-06-24:0/5 26-06-25:2/10 26-07-02:3/16 26-07-03:10/20 26-07-17:7/13 26-09-18:3/12 26-09-24:5/14 26-09-25:7/22 26-09-30:7/30'
+      .split(' ').map(s => { const [d, r] = s.split(':'); const [a, n] = r.split('/').map(Number); return { d, a, n, v: a / n }; });
+    const bars = D.map(x => `<i class="${x.d === '26-07-03' ? 'best' : x.d === '26-04-24' ? 'worst' : ''}" style="height:${Math.max(3, x.v * 100)}%;background:${x.n < 20 ? '#C9D1CC' : 'var(--green)'}" title="${x.d}: ${x.a} de ${x.n}"></i>`).join('');
+    return `<p class="hook">${p('PSD')} e ${p('PS')}: o melhor dia foi 3 de julho de 2026, juntos em metade das votações. O pior foi 24 de abril, juntos em 1 de 29.</p>
+      <p class="sub">Um traço por dia de votações · altura = % no mesmo sentido · cinza = menos de 20 votações nesse dia</p>
+      <div class="days">${bars}</div><div class="dlab"><span>jun 2025</span><span>jan 2026</span><span>set 2026</span></div>
+      <div class="moments"><div><b>50%</b>melhor dia · 3 jul 2026 (10 de 20)</div><div><b>3%</b>pior dia · 24 abr 2026 (1 de 29)</div>
+        <div><b>12</b>votos seguidos juntos · 9 jan 2026</div><div><b>25</b>votos seguidos em lados diferentes · 11 jul 2025</div></div>`;
+  } },
+/* 10 ─────────────────────────────── */
+{ id:'deixa', name:'A abstenção que deixa passar', notes:{
+  why:['A abstenção parece neutra mas não é: às vezes é ela que deixa uma proposta passar','O PSD é quem mais "deixa passar": 9 do PS, 10 do CH, 8 da IL. O PS nunca deixou passar uma do CH','Explica bem um mecanismo do Parlamento que quase ninguém conhece'],
+  care:['"Deixou passar" quer dizer que, com um voto contra em vez da abstenção, a proposta era chumbada (pelo modelo de lugares)','Dizer que a abstenção é muitas vezes uma escolha deliberada, não uma distração'],
+  data:'votes.json + lugares.' },
+  html:() => {
+    const g = (label, n) => `<div class="g"><span>${label}</span><span class="doors">${rep(n, '')}</span><b class="num">${n}</b></div>`;
+    return `<p class="hook">O ${p('PSD')} absteve-se, e por isso passaram 10 propostas do Chega e 9 do PS. Se tivesse votado contra, eram chumbadas.</p>
+      <p class="sub">Propostas aprovadas que teriam sido chumbadas se este partido tivesse votado contra em vez de se abster</p>
+      <div class="gate">
+        ${g(`${p('PSD')} → do ${p('CH')}`, 10)}${g(`${p('PSD')} → do ${p('PS')}`, 9)}${g(`${p('PSD')} → da ${p('IL')}`, 8)}
+        ${g(`${p('CH')} → do ${p('PS')}`, 1)}${g(`${p('PS')} → do ${p('CH')}`, 0)}
+      </div>`;
+  } },
+];
+
+document.getElementById('toc').innerHTML = IDEAS.map((o, i) => `<li><a href="#${o.id}">${i + 1}. ${o.name}</a></li>`).join('');
+document.getElementById('blocks').innerHTML = IDEAS.map((o, i) => `
+  <section class="block" id="${o.id}"><h2><span class="no">${i + 1}</span>${o.name}</h2>
+    <div class="row"><div class="mock">${o.html()}</div>
+      <div class="notes"><div><h4>Porque funciona</h4><ul>${o.notes.why.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div><h4>Cuidado com o rigor</h4><ul>${o.notes.care.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div><h4>Dados</h4>${o.notes.data}</div></div></div></section>`).join('');
+IDEAS.forEach(o => o.after && o.after());
+</script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, DestroyRef, HostListener, computed, effect, inject, signal } from '@angular/core';
 import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink, Router, Scroll } from '@angular/router';
+import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { filter, take } from 'rxjs';
 import { ActivityService } from '../../core/activity.service';
 import { Initiative } from '../../core/models/activity.models';
@@ -16,6 +16,7 @@ import { VotesService } from '../../core/votes.service';
 import { InitiativeListComponent } from '../party/initiative-list.component';
 import { NO_THEME } from '../votes/vote-receipts';
 import { MonthPick, MonthsComponent } from './months.component';
+import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 
 const PAGE = 40;
 const FINAL_APPROVED = 'final-aprovado';
@@ -28,7 +29,7 @@ const GEN_VALUES: Record<string, string | null> = { aprovado: 'Aprovado', rejeit
 @Component({
   selector: 'vp-initiatives',
   standalone: true,
-  imports: [InfoComponent, RouterLink, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, InitiativeListComponent, MonthsComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, InitiativeListComponent, MonthsComponent, ParliamentTabsComponent],
   templateUrl: './initiatives.component.html',
   styleUrls: ['../votes/votes.component.css', './initiatives.component.css']
 })
@@ -55,6 +56,16 @@ export class InitiativesComponent {
   readonly query = signal('');
   readonly limit = signal(PAGE);
   readonly filtersOpen = signal(false);
+
+  /** Phones: a short placeholder in the search (the example would be cut mid-word). */
+  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
+  /** Phones: the panel is a sheet from the bottom of the screen; the page behind it stays still while it is open. */
+  setFilters(on: boolean): void {
+    this.filtersOpen.set(on);
+    if (this.phone || !on) document.documentElement.style.overflow = on ? 'hidden' : '';
+  }
+  @HostListener('document:keydown.escape') onEscape(): void { if (this.filtersOpen()) this.setFilters(false); }
+  private readonly unlock = inject(DestroyRef).onDestroy(() => document.documentElement.style.overflow = '');
 
   readonly noTheme = NO_THEME;
   readonly laws = LAWS;
@@ -88,6 +99,8 @@ export class InitiativesComponent {
   readonly activeFilters = computed(() =>
     [this.author() !== 'all', this.deputy() !== 'all', this.type() !== 'all', this.theme() !== 'all', this.phase() !== 'all', this.month() !== 'all', !!(this.from() || this.to()),
       this.gen() !== 'all', this.finalOnly(), !!this.query().trim()].filter(Boolean).length);
+  /** The phone's sheet button: what is in the sheet (the search stays beside the button). */
+  readonly sheetFilters = computed(() => this.activeFilters() - (this.query().trim() ? 1 : 0) - (this.from() || this.to() ? 1 : 0));
 
   readonly filtered = computed(() => {
     const q = fold(this.query().trim());
@@ -142,6 +155,8 @@ export class InitiativesComponent {
 
   /** Filters ↔ URL: ?partido=CH&tipo=…&tema=…&fase=…&mes=…&resultado=final-aprovado&q=…&ordem=antigas */
   constructor() {
+    // A link ending in #lista (the bars on /partidos): once the list is in, go to it, as a click on the bars here does.
+    this.activity.file$.pipe(take(1), takeUntilDestroyed()).subscribe(() => { if (this.route.snapshot.fragment === 'lista') this.toList(); });
     this.activity.file$.pipe(take(1), takeUntilDestroyed()).subscribe(() => {
       const p = this.route.snapshot.queryParamMap;
       const pick = (key: string, ok: string[]) => { const v = p.get(key); return v && ok.includes(v) ? v : 'all'; };
@@ -196,6 +211,11 @@ export class InitiativesComponent {
     if (p.to) this.to.set(p.to);
     if (p.gen !== 'all') this.gen.set(p.gen);
     if (p.theme) this.theme.set(p.theme);
+    this.toList();
+  }
+
+  /** Scroll to the list and focus it (the monthly bars here, or a link from another page ending in #lista). */
+  private toList(): void {
     const go = () => {
       const list = document.getElementById('lista');
       list?.scrollIntoView({ behavior: 'smooth', block: 'start' });

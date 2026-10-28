@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, HostListener, computed, effect, inject, signal, untracked } from '@angular/core';
 import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink, Scroll } from '@angular/router';
+import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { filter, take } from 'rxjs';
 import { TermComponent } from '../../core/glossary/term.component';
 import { Vote } from '../../core/models/vote.models';
@@ -17,6 +17,7 @@ import { VoteCardComponent } from './vote-card.component';
 import { WeekComponent, WeekPick } from './week.component';
 import { NO_THEME } from './vote-receipts';
 import { SwitchComponent } from '../../shared/switch.component';
+import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 
 type KindFilter = 'lei' | 'recomendacao' | 'todas';
 
@@ -29,7 +30,7 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [InfoComponent, RouterLink, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent, ParliamentTabsComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
@@ -70,6 +71,18 @@ export class VotesComponent {
 
   /** The phone's "Filtros (N)": only what is inside the panel (the type tabs sit above it). */
   readonly panelFilters = computed(() => this.activeFilters() - (this.kind() !== 'lei' ? 1 : 0));
+  /** The phone's sheet button: what is in the sheet (the search stays beside the button). */
+  readonly sheetFilters = computed(() => this.panelFilters() - (this.query().trim() ? 1 : 0) - (this.from() || this.to() ? 1 : 0));
+
+  /** Phones: a short placeholder in the search (the example would be cut mid-word). */
+  readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
+  /** Phones: the panel is a sheet from the bottom of the screen; the page behind it stays still while it is open. */
+  setFilters(on: boolean): void {
+    this.filtersOpen.set(on);
+    if (this.phone || !on) document.documentElement.style.overflow = on ? 'hidden' : '';
+  }
+  @HostListener('document:keydown.escape') onEscape(): void { if (this.filtersOpen()) this.setFilters(false); }
+  private readonly unlock = inject(DestroyRef).onDestroy(() => document.documentElement.style.overflow = '');
 
   /** "Votou", "Comparar com" and "Sentido" depend on "Partido" (and "Sentido" on "Comparar com"): a stale value never stays. */
   private readonly dependents = effect(() => {
@@ -224,6 +237,8 @@ export class VotesComponent {
    */
   constructor() {
     const route = inject(ActivatedRoute);
+    // A link ending in #lista (the bars on /partidos): once the list is in, go to it, as a click on the bars here does.
+    this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(() => { if (route.snapshot.fragment === 'lista') this.toList(); });
     this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(f => {
       const p = route.snapshot.queryParamMap, get = (k: string) => p.get(k);
       // A real date only (2026-13-45 is ignored).
@@ -285,6 +300,11 @@ export class VotesComponent {
     this.to.set(p.to);
     if (p.result !== 'all') this.result.set(p.result);
     if (p.theme) this.theme.set(p.theme);
+    this.toList();
+  }
+
+  /** Scroll to the list and focus it (the weekly bars here, or a link from another page ending in #lista). */
+  private toList(): void {
     const go = () => {
       const list = document.getElementById('lista');
       list?.scrollIntoView({ behavior: 'smooth', block: 'start' });

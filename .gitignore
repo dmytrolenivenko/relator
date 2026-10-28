@@ -15,12 +15,20 @@ out-tsc/
 *.log
 # Raw official files (downloaded by tools/, never committed)
 web/public/data/raw/
+# Derived pages and figures (tools/derived.mjs): built at deploy, never committed
+web/public/derived/
+web/public/derived.next/
 # Staging of tools/run.mjs (a run in progress, or a failed one kept to inspect)
 .data-next/
 .data-prev/
 # Downloads shared by the scripts of one run (deleted at the end of the run)
 .data-cache/
 .data-flags.md
+.data-skipped.md
 # Secrets (R2 keys etc.) live only in environment variables, never in the repo
 .env
 .env.*
+
+# wrangler dev state
+.wrangler/
+.pulse-backfill.json

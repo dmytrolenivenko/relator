@@ -9,12 +9,17 @@ import { partyColor } from '../../core/party-colors';
 import { sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SwitchComponent } from '../../shared/switch.component';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 const DAY = 864e5;
 const LONG = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const long = (iso: string) => `${+iso.slice(8, 10)} de ${LONG[+iso.slice(5, 7) - 1]}`;
+const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const short = (iso: string) => `${+iso.slice(8, 10)} ${MONTHS[+iso.slice(5, 7) - 1]}`;
+/** A short date range, as on /votacoes: "30 set", "24–30 set", "28 ago – 3 set". */
+const span = (a: string, b: string) => a === b ? short(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8, 10)}–${short(b)}` : `${short(a)} – ${short(b)}`;
 type View = 'own' | 'how' | 'with' | 'new';
-type Period = 'week' | 'month' | 'all';
+type Period = 'week' | 'month';
 const POS = [
   { key: 'F', label: 'a favor' },
   { key: 'A', label: 'abstenção' },
@@ -32,8 +37,8 @@ interface Seg { key: string; cls: string; n: number; title: string; route: strin
 interface Col { code: string; total: number; top: string; h: number; title: string; route: string; query: Record<string, string>; fragment?: string; segs: Seg[] }
 
 /**
- * /partidos, under the title: each party over a period (the last week or month up to the newest vote in the file,
- * or the whole legislature). Four views:
+ * /partidos, under the title: each party over a recent period (the last week or month up to the newest vote in the file;
+ * the whole legislature is the "No Parlamento" list below, so it is not repeated here). Four views:
  * - Propostas: its own proposals voted in the period (aprovadas / rejeitadas);
  * - Como votou: its position in the period's votes (a favor / abstenção / contra; votes marked unanimous left out, as the
  *   party page's "Como vota");
@@ -46,7 +51,7 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
 @Component({
   selector: 'vp-party-week',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, SwitchComponent],
+  imports: [RouterLink, SourceChipComponent, SwitchComponent, RevealDirective],
   template: `
     @if (week(); as w) {
       <section class="pweek" aria-labelledby="pweek-title">
@@ -69,32 +74,45 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
           <label class="pw-check"><input id="pw-gov" type="checkbox" [checked]="govOnly()" (change)="govOnly.set($any($event.target).checked)"> Só iniciativas do Governo</label>
         </div>
         }
-        <p class="wk-sum">
-          <span>{{ w.label }}@if (w.ago) { · {{ w.ago }} }</span>
+        <!-- The count leads the short date line (as on /votacoes) and opens the list. -->
+        <p class="wk-when">
           @if (view() === 'new') {
-            <a class="link" routerLink="/iniciativas" [queryParams]="iniBase()"><b>{{ newTotal() }}</b> {{ period() === 'all' ? 'iniciativas' : 'novas iniciativas' }}</a>
+            <a class="count" routerLink="/iniciativas" [queryParams]="iniBase()" fragment="lista"><b>{{ newTotal() }}</b> {{ newTotal() === 1 ? 'nova iniciativa' : 'novas iniciativas' }}</a>
           } @else {
-            <a class="link" routerLink="/votacoes" [queryParams]="voteBase()"><b>{{ scoped().length }}</b> votações</a>
+            <a class="count" routerLink="/votacoes" [queryParams]="voteBase()" fragment="lista"><b>{{ scoped().length }}</b> {{ scoped().length === 1 ? 'votação' : 'votações' }}</a>
           }
+          · {{ w.when }}@if (w.ago) { · última {{ w.ago }} }
         </p>
 
         <!-- The site's weekly chart (.wk-*, styles.css), one column per party, its colour by the code. -->
-        <div class="wk-chart solid" role="group" [attr.aria-label]="ariaLabel()">
-          @for (c of cols(); track c.code) {
+        <div class="wk-chart solid" vpReveal role="group" [attr.aria-label]="ariaLabel()">
+          @for (c of cols(); track c.code; let i = $index) {
             <div class="wk-col">
               <span class="wk-n">{{ c.top }}</span>
-              <div class="wk-stack" [style.height.%]="c.h">
+              <div class="wk-stack grow-y" [style.height.%]="c.h" [style.--i]="i">
                 @for (s of c.segs; track s.key) {
                   @if (s.n) {
-                    <a [class]="'wk-seg ' + s.cls" [style.flex-grow]="s.n" [routerLink]="s.route" [queryParams]="s.query"
+                    <a [class]="'wk-seg ' + s.cls" [style.flex-grow]="s.n" [routerLink]="s.route" [queryParams]="s.query" fragment="lista"
                        [title]="c.code + ': ' + s.title + '. Clica para ver a lista.'" [attr.aria-label]="c.code + ': ' + s.title"></a>
                   }
                 }
               </div>
-              <a class="wk-day who" [routerLink]="c.route" [queryParams]="c.query" [fragment]="c.fragment" [title]="c.title"><i [style.background]="color(c.code)"></i>{{ c.code }}</a>
+              <a class="wk-day who" [routerLink]="c.route" [queryParams]="c.query" [fragment]="c.fragment ?? 'lista'" [title]="c.title"><i [style.background]="color(c.code)"></i>{{ c.code }}</a>
             </div>
           }
         </div>
+        <!-- Phones: the same columns as rows (code, bar, count), so every code reads level and the bars get the width. -->
+        <ol class="pw-rows" [attr.aria-label]="ariaLabel()">
+          @for (c of cols(); track c.code) {
+            <li><a [routerLink]="c.route" [queryParams]="c.query" [fragment]="c.fragment ?? 'lista'" [title]="c.title">
+              <span class="pw-code"><i [style.background]="color(c.code)"></i>{{ c.code }}</span>
+              <span class="pw-track"><span class="pw-bar" [style.width.%]="c.h">
+                @for (s of c.segs; track s.key) { @if (s.n) { <i [class]="s.cls" [style.flex-grow]="s.n"></i> } }
+              </span></span>
+              <span class="pw-n">{{ c.top }}</span>
+            </a></li>
+          }
+        </ol>
         <ul class="wk-legend">
           @switch (view()) {
             @case ('own') { <li><i class="approved"></i>Aprovadas</li><li><i class="rejected"></i>Rejeitadas</li> }
@@ -110,11 +128,14 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
   styles: `
     /* Same chart as "Esta semana" on /votacoes, one column per party. */
     .pweek { display: grid; gap: 12px; }
-    .wk-sum a.link { color: var(--green); }
     .who { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: var(--ink); }
     .who i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
     .wk-n { color: var(--ink); }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
+    /* The count opens the list: green, underlined like the site's other text links. */
+    .wk-when .count { color: var(--green); text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+    .wk-when .count:hover { text-decoration-color: var(--green); }
+    .wk-when .count b { color: var(--green); }
     /* Period, the party to compare with and the Government filter: one row, wrapping on phones. */
     .pw-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 18px; }
     .pw-pick { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
@@ -122,6 +143,26 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
     .pw-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; color: var(--ink); cursor: pointer; }
     .pw-check input { width: 18px; height: 18px; accent-color: var(--green); }
     @media (max-width: 560px) { .who { font-size: 10px; } .who i { display: none; } }
+    /* Phones: rows instead of columns (no rotated codes, no empty headroom); the whole row opens the party's list. */
+    .pw-rows { display: none; list-style: none; margin: 0; padding: 0; }
+    @media (max-width: 560px) {
+      .wk-chart.solid, .hint { display: none; }
+      .pw-rows { display: grid; border-top: 1px solid var(--line); }
+      .pw-rows a { display: grid; grid-template-columns: 64px minmax(0, 1fr) 48px; align-items: center; gap: 10px; min-height: 44px;
+        border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+      .pw-code { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+      .pw-code i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+      .pw-track { display: block; min-width: 0; }
+      .pw-bar { display: flex; gap: 2px; height: 12px; min-width: 2px; border-radius: 3px; overflow: hidden; }
+      .pw-bar i { min-width: 2px; background: var(--green-2); }
+      .pw-bar .approved, .pw-bar .F { background: var(--pos-f); }
+      .pw-bar .rejected, .pw-bar .C { background: var(--pos-c); }
+      .pw-bar .A { background: var(--pos-a); }
+      .pw-bar .ok { background: var(--green); }
+      .pw-bar .no { background: #8E9891; }
+      .pw-bar .wait { background: repeating-linear-gradient(135deg, #8E9891 0 3px, var(--surface) 3px 6px); }
+      .pw-n { text-align: right; font-size: 14px; font-weight: 600; }
+    }
   `
 })
 export class PartyWeekComponent {
@@ -144,33 +185,31 @@ export class PartyWeekComponent {
   readonly period = signal<Period>('week');
   readonly periods: { key: Period; label: string }[] = [
     { key: 'week', label: 'Última semana' },
-    { key: 'month', label: 'Último mês' },
-    { key: 'all', label: 'Legislatura' }
+    { key: 'month', label: 'Último mês' }
   ];
   /** "Com quem votou": the party the others are compared with (default: the first in the official order). */
   readonly ref = signal('');
   readonly refCode = computed(() => this.ref() || this.votes().parties[0] || '');
   readonly govOnly = signal(false);
 
-  /** The period's first-reading votes: 7 or 30 days up to the newest vote in the file, or all of them. */
+  /** The period's first-reading votes: 7 or 30 days up to the newest vote in the file. */
   readonly week = computed(() => {
     const dated = this.votes().votes.filter(v => v.dates.generalidade);
     if (!dated.length) return null;
     const sorted = dated.map(v => v.dates.generalidade!).sort();
     const to = sorted.at(-1)!;
     const period = this.period();
-    const from = period === 'all' ? sorted[0] : new Date(Date.parse(to) - (period === 'week' ? 6 : 29) * DAY).toISOString().slice(0, 10);
+    const from = new Date(Date.parse(to) - (period === 'week' ? 6 : 29) * DAY).toISOString().slice(0, 10);
     const votes = dated.filter(v => v.dates.generalidade! >= from && v.dates.generalidade! <= to);
     const days = [...new Set(votes.map(v => v.dates.generalidade!))].sort();
     const age = Math.floor((Date.now() - Date.parse(to)) / DAY);
-    const label = period === 'all' ? `Todas as votações da legislatura ${this.votes().legislature}`
-      : period === 'month' ? `Votações de ${long(days[0])} a ${long(to)}`
-      : 'Votações de ' + (days.length === 1 ? long(days[0]) : days.slice(0, -1).map(long).join(', ') + ' e ' + long(days.at(-1)!));
-    return { from, to, votes, label, ago: age <= 0 ? '' : age === 1 ? 'há 1 dia' : `há ${age} dias` };
+    // The summary line's dates, after the count ("67 votações · 24–30 set"); the long form stays in titles.
+    const label = 'Votações de ' + (days.length === 1 ? long(days[0]) : days.slice(0, -1).map(long).join(', ') + ' e ' + long(days.at(-1)!));
+    return { from, to, votes, label, when: span(days[0] ?? from, to), ago: age <= 0 ? '' : age === 1 ? 'há 1 dia' : `há ${age} dias` };
   });
 
   /** Words for the period in titles and hints. */
-  private readonly when = computed(() => ({ week: 'nesta semana', month: 'no último mês', all: 'na legislatura' })[this.period()]);
+  private readonly when = computed(() => ({ week: 'nesta semana', month: 'no último mês' })[this.period()]);
   /** The Government filter applies to the two vote views only. */
   private readonly gov = computed(() => this.govOnly() && (this.view() === 'how' || this.view() === 'with'));
   /** The period's votes, narrowed to Government initiatives when that filter is on. */
@@ -180,23 +219,23 @@ export class PartyWeekComponent {
     const w = this.week();
     return {
       tipo: 'todas',
-      ...(w && this.period() !== 'all' ? { desde: w.from, ate: w.to } : {}),
+      ...(w ? { desde: w.from, ate: w.to } : {}),
       ...(this.gov() ? { autor: 'Governo' } : {})
     };
   });
   /** /iniciativas with the same period (by entry date). */
   readonly iniBase = computed<Record<string, string>>(() => {
     const w = this.week(), out: Record<string, string> = {};
-    if (w && this.period() !== 'all') { out['desde'] = w.from; out['ate'] = w.to; }
+    if (w) { out['desde'] = w.from; out['ate'] = w.to; }
     return out;
   });
 
-  /** Initiatives entered in the period (for "Novas propostas"); the whole legislature = every initiative of the file. */
+  /** Initiatives entered in the period (for "Novas propostas"). */
   private readonly newIni = computed(() => {
     const w = this.week(), act = this.activity();
     if (!w || !act) return [];
     const all = Object.values(act.initiatives);
-    return this.period() === 'all' ? all : all.filter(i => i.entrada >= w.from && i.entrada <= w.to);
+    return all.filter(i => i.entrada >= w.from && i.entrada <= w.to);
   });
   readonly newTotal = computed(() => this.newIni().length);
 
@@ -296,13 +335,13 @@ export class PartyWeekComponent {
   readonly src = computed<SourceRef>(() => ({
     source: sourceKey(this.votes().sources, 'ar-iniciativas'),
     field: 'IniEventos[] (Fase "Votação na generalidade").Votacao[] (data, resultado, detalhe), IniAutorGruposParlamentares, IniAutorOutros, IniDescTipo, data de entrada',
-    rule: 'Período: última semana = votações na generalidade com data nos 7 dias até à votação mais recente do ficheiro; último mês = nos 30 dias até essa votação; ' +
-      'legislatura = todas. Uma linha por votação registada (as mesmas linhas da lista de Votações). ' +
+    rule: 'Período: última semana = votações na generalidade com data nos 7 dias até à votação mais recente do ficheiro; último mês = nos 30 dias até essa votação. ' +
+      'Uma linha por votação registada (as mesmas linhas da lista de Votações). ' +
       'Propostas: votações de iniciativas de que o partido é autor, aprovadas e rejeitadas. ' +
       'Como votou: a posição de cada partido nas votações do período, sem as marcadas como unânimes (a mesma regra de "Como vota" na página de cada partido; ausente, em mais de uma coluna ou fora da linha = sem posição única); em cima, a percentagem a favor sobre todas. ' +
       'Com quem votou: votações do período sem as marcadas como unânimes em que os dois partidos têm uma posição única (a favor, contra ou abstenção); mesmo sentido = a mesma posição ' +
       '(a mesma regra de "Com quem vota" na página de cada partido); em cima, a percentagem no mesmo sentido. ' +
       'Só iniciativas do Governo: votações de iniciativas com autor "Governo" (IniAutorOutros). ' +
-      'Novas propostas: iniciativas de que o partido é autor com data de entrada no período (legislatura: todas as do ficheiro), por tipo.'
+      'Novas propostas: iniciativas de que o partido é autor com data de entrada no período, por tipo.'
   }));
 }

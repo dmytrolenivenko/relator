@@ -1,0 +1,145 @@
+@if (file(); as f) {
+  @if (y(); as y) {
+  <!-- The Finanças head (the same on the four screens): name, question, answer, then the year and its key numbers. -->
+  <vp-fin-head screen="orcamento" title="Orçamento do Estado" [files]="checkedFiles()">
+    <ng-container top>
+      <div class="choice" role="group" aria-label="Ano">
+        <span class="choice-label">Ano</span>
+        @for (x of years(); track x.year) {
+          <button type="button" [class.on]="x.year === y.year" [attr.aria-pressed]="x.year === y.year" (click)="setYear(x.year)">{{ x.year }}</button>
+        }
+      </div>
+      <vp-fin-counts [items]="findings()" />
+    </ng-container>
+  </vp-fin-head>
+
+  <!-- ============ The whole at one glance: the year's total fanning out to its ten areas (hidden on a phone, where the list below says the same) -->
+  @if (flow(); as fl) {
+  <section class="flow-card" aria-labelledby="de-onde">
+    <div class="section-head">
+      <h2 id="de-onde">De onde para onde <small>{{ y.year }}</small></h2>
+    </div>
+    <vp-flow [left]="fl.left" [right]="fl.right" [links]="fl.links" [leftRoom]="170" [inline]="true" [height]="fl.height"
+             leftCaption="" rightCaption="Por área" [label]="'Orçamento de ' + y.year + ' repartido pelas dez áreas'" (pick)="openFlow($event)" />
+  </section>
+  }
+
+  <!-- ============ Month by month (D6): the spending accumulated from January, one column per month published, on the approved total's scale -->
+  @if (pace(); as p) {
+  <section aria-labelledby="mes-a-mes">
+    <div class="section-head">
+      <h2 id="mes-a-mes">Mês a mês <small>{{ y.year }}</small></h2>
+      <vp-src [items]="monthItems(y)" [title]="'Execução do Orçamento de ' + y.year" />
+    </div>
+    <vp-month-stack [months]="p.months" [scale]="y.plan.total" [format]="eur" [colors]="['var(--green-2)']" [names]="['Gasto até ao fim do mês']"
+                    [selected]="p.sel.key" [label]="'Gasto acumulado de ' + y.year + ', mês a mês, sobre o Orçamento aprovado'" (pick)="setMonth($event)" />
+    <p class="pace">{{ p.sentence }}<vp-info label="Sobre a execução mês a mês">Cada coluna é o que a Administração Central já tinha gasto do início do ano até ao fim desse mês (Entidade Orçamental, execução orçamental), sobre o Orçamento aprovado: a coluna inteira seria o aprovado todo. Um mês sem coluna é um mês cujo ficheiro não foi publicado. Clica num mês para o comparar com o mesmo mês do ano anterior; cada área abaixo mostra o seu.</vp-info></p>
+  </section>
+  }
+
+  <!-- ============ Where the money goes: one row per area, a bar (approved) and an ink tick (spent) -->
+  <section aria-labelledby="para-onde">
+    <div class="section-head">
+      <h2 id="para-onde">Para onde vai o dinheiro <small>{{ y.year }}</small></h2>
+      <vp-src [items]="moneyItems(y)" [title]="'Orçamento de ' + y.year" />
+    </div>
+    <p class="key">
+      <span><i class="key-bar"></i>Aprovado</span>
+      <span><i class="key-tick"></i>@if (until()) { Gasto até {{ until() }} } @else { Gasto }</span>
+      <vp-info label="Sobre estas áreas">Dez áreas da classificação funcional da despesa (COFOG), da Administração Central. A Segurança Social tem orçamento próprio e não está aqui. A vermelho: gasto muito abaixo do ritmo do ano. A negrito: gasto acima de 110% do aprovado. O gasto compara-se com o Orçamento aprovado no início do ano, sem as alterações feitas durante o ano.</vp-info>
+    </p>
+    <ul class="areas" vpReveal>
+      @for (r of rows(); track r.code; let i = $index) {
+        <li>
+          <button type="button" class="area" [class.on]="open() === r.code" [attr.aria-expanded]="open() === r.code" (click)="toggle(r.code)">
+            <span class="a-name">{{ r.name }}<span class="caret" aria-hidden="true"></span></span>
+            <span class="a-track"><i class="fill grow-x" [style.width.%]="r.bar" [style.--i]="i"></i>@if (r.tick !== null) { <i class="tick fade" [style.left]="'calc(' + r.tick + '% - 1.5px)'" [style.--i]="i + 4"></i> }</span>
+            <span class="a-n">{{ eur(r.plan) }}@if (r.pct !== null) { <small [class]="r.flag ?? ''">{{ r.pct }}% gasto</small> }</span>
+          </button>
+          @if (open() === r.code) {
+            <div class="panel a-open">
+              @if (areaPace(r.code, r.plan); as ap) {
+              <div class="card a-pace">
+                <div class="card-head">
+                  <h3>Mês a mês <small>gasto acumulado, sobre o aprovado da área</small></h3>
+                </div>
+                <div class="a-months"><vp-mini-viz [viz]="ap" [label]="r.name + ': gasto acumulado em ' + y.year + ', mês a mês'" /></div>
+              </div>
+              }
+              <div class="card">
+                <div class="card-head">
+                  <h3>O que inclui <small>peso de cada parte em {{ f.groupMoney.year }}</small></h3>
+                  <span class="srcs">
+                    <vp-info label="Sobre estes grupos">As partes de cada área e o peso de cada uma, nas contas nacionais da administração central (Eurostat, {{ f.groupMoney.year }}). É outro ano e outra contabilidade que a do Orçamento acima: serve para ver de que é feita a área, não para somar euros. «n.e.» = não especificado noutro grupo.</vp-info>
+                    <vp-src [items]="groupItems(r.code, r.name, r.includes.value)" [title]="r.name + ' em ' + f.groupMoney.year" />
+                  </span>
+                </div>
+                <!-- One row per group; the bar is its share of the area, so the bar and the % say the same thing. -->
+                <ol class="groups">
+                  @for (g of groups(r.code, r.includes.value); track g.name) {
+                    <li>
+                      <div class="hbar g-row">
+                        <span class="hbar-label">{{ g.name }}</span>
+                        <span class="hbar-track"><i [style.width.%]="g.bar"></i></span>
+                        <span class="hbar-n">@if (share(r.code, g.v); as s) { {{ s }}% } @else if (g.v !== null) { &lt;1% } @else { <small>sem valor</small> }</span>
+                      </div>
+                    </li>
+                  }
+                </ol>
+                @if (ministries(r.code).length) {
+                  <p class="go">@for (m of ministries(r.code); track m.name) { <a routerLink="/contratos" [queryParams]="{ abrir: m.name }" fragment="lista">Contratos de {{ m.short }} ›</a> }</p>
+                }
+              </div>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+
+  <!-- ============ Who approved the chosen year: the deputies as one bar; the parties only where they made it pass -->
+  @if (voteCard(); as vc) {
+  <section aria-labelledby="quem-aprovou">
+    <div class="section-head">
+      <h2 id="quem-aprovou">Quem aprovou <small>{{ y.year }}</small></h2>
+      <vp-src [items]="voteItems(y)" [title]="vc.v.law.value" />
+    </div>
+    <div class="vc">
+      <div class="vbar seats" vpReveal role="img" [attr.aria-label]="vc.v.tally.for + ' a favor, ' + vc.v.tally.abstain + ' abstenções, ' + vc.v.tally.against + ' contra'">
+        @for (c of vc.cols; track c.key; let i = $index) { <span [class]="'seg grow-x ' + c.key" [style.flex-grow]="c.n" [style.--i]="i"></span> }
+      </div>
+      <div class="vc-cols">
+        @for (c of vc.cols; track c.key) {
+          <div class="vc-col">
+            <span class="vc-k"><i [class]="'sw ' + c.key"></i><b>{{ c.n }}</b> {{ c.key === 'A' ? (c.n === 1 ? 'abstenção' : 'abstenções') : c.label.toLowerCase() }}</span>
+            <span class="tags">
+              @for (p of c.parties; track p.code) {
+                <a class="ptag party" [routerLink]="p.slug ? ['/partido', p.slug] : null"
+                   [title]="p.code + ': ' + p.seats + ' deputados'"><i [style.background]="color(p.code)"></i>{{ p.code }}</a>
+              }
+            </span>
+          </div>
+        }
+      </div>
+      <p class="vc-verdict">{{ vc.verdict }}
+        <vp-info label="Sobre esta votação">Votação final global da {{ vc.v.law.value }}, a {{ date(vc.v.date.value) }}. Os números são os lugares de cada partido, pela posição oficial do partido; não descontam ausências. Votar o Orçamento é votar o documento inteiro: um voto a favor não quer dizer acordo com cada área. {{ colorRule }}</vp-info></p>
+    </div>
+  </section>
+  }
+
+  <!-- ============ Amendments by party (D1.1), folded: what each party proposed, for whoever wants it -->
+  @if (amendmentYears().includes(y.year)) {
+  <details class="fold">
+    <summary>Propostas de alteração <small>o que cada partido propôs mudar no Orçamento de {{ y.year }}, e o que foi aprovado</small></summary>
+    <div class="fold-body"><vp-budget-amendments [year]="y.year" /></div>
+  </details>
+  }
+
+  <vp-fin-next screen="orcamento" [extra]="[{ label: 'Como vota cada partido no resto do ano', link: '/partidos' }]">
+    Fontes: <a href="https://dados.gov.pt/pt/organizations/entidade-orcamental/" target="_blank" rel="noopener">Entidade Orçamental ↗</a>,
+    <a href="https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx" target="_blank" rel="noopener">parlamento.pt ↗</a>.
+  </vp-fin-next>
+  }
+} @else {
+  <p class="loading" data-loading>A carregar…</p>
+}
