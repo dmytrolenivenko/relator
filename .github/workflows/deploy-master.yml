@@ -1,7 +1,7 @@
 # Test environment: every push to master builds the site and uploads it to Cloudflare as a
 # preview version, at a fixed address: https://master-relator.<subdomain>.workers.dev
 # The live site (release) is not touched. No data refresh, no R2: it uses the data committed in
-# master as it is.
+# master as it is, except the AI summaries (resumos.json), copied from the live site (step 5).
 #
 # Needs the same repo secrets as deploy-prod.yml: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 name: Deploy MASTER (test site)
@@ -63,6 +63,22 @@ jobs:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
           VP_DERIVED_STANDALONE: '1'
           VP_DERIVED_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
+
+      # The AI summaries (E3) are made only by the live site's daily run (deploy-prod.yml, the only place with the API key) and committed
+      # to release. The test site copies the live file instead of calling the API: same summaries, no cost, no merge needed. Before the
+      # build, so the pages and the prerendered HTML both carry them. No file there yet, or relator.pt down: a warning, pages without them.
+      # Their receipts link the live archive's copies only once master's archive.json has caught up; the summaries themselves are the same.
+      - name: '5/8 · Copy the AI summaries from the live site (relator.pt)'
+        id: resumos
+        run: |
+          if curl -fsSL --max-time 60 -o web/public/data/resumos.json.new https://relator.pt/data/resumos.json \
+             && node -e "const f=JSON.parse(require('fs').readFileSync('web/public/data/resumos.json.new','utf8')); if(!f.items||typeof f.items!=='object') process.exit(1)"; then
+            mv web/public/data/resumos.json.new web/public/data/resumos.json
+            echo "AI summaries copied from relator.pt."
+          else
+            rm -f web/public/data/resumos.json.new
+            echo "::warning title=Resumos::relator.pt/data/resumos.json not available; the test site builds with the summaries committed in master (or none)."
+          fi
 
       - name: '5/8 · Build the site (Angular)'
         id: build
