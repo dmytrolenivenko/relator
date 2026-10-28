@@ -34,6 +34,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import zlib from 'node:zlib';
 import { ROOT, OUT_DIR, localCopy } from './lib/official.mjs';
 import { signS3 } from './lib/s3.mjs';
 
@@ -101,6 +102,9 @@ async function archivedNames() {
 // HTML pages are kept as text: served as pages, the source's scripts would run on our domain.
 // The bytes, and so the SHA-256, are the same either way.
 const CONTENT_TYPES = { '.html': 'text/plain; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg' };
+// Text compresses 5-30x; zip/xlsx are already compressed (gain 0-4%), so they are stored as they are.
+const GZIP_TYPES = new Set(['.txt', '.json', '.xml', '.html', '.xhtml', '.csv']);
+const GZIP_MIN_BYTES = 1_000_000;
 const files = new Map(); // sha256 → { fileName, local, label }
 
 // deputados/*.json carry receipts no top-level file has (Atividade, Requerimentos).
@@ -140,21 +144,28 @@ for (const f of files.values()) {
   if (!fs.existsSync(f.local)) throw new Error(`Local copy missing for ${f.label}: ${f.local}`);
   const buf = fs.readFileSync(f.local);
   if (sha256(buf) !== f.sha256) throw new Error(`Local copy of ${f.label} does not match its receipt. Nothing published.`);
-  const put = await s3('PUT', key, buf, {
+  // Big text files change daily and each change is a whole new locked copy: store them gzipped
+  // (Content-Encoding), 6-18x smaller. Readers' browsers/fetch decompress transparently, so they
+  // download the original bytes and the receipt's SHA-256 still matches; the read-back below checks it.
+  const ext = path.extname(f.fileName).toLowerCase();
+  const gzip = buf.length > GZIP_MIN_BYTES && GZIP_TYPES.has(ext);
+  const body = gzip ? zlib.gzipSync(buf, { level: 9 }) : buf;
+  const put = await s3('PUT', key, body, {
     'if-none-match': '*', // create-only
-    'content-md5': crypto.createHash('md5').update(buf).digest('base64'),
-    'content-type': CONTENT_TYPES[path.extname(f.fileName).toLowerCase()] ?? 'application/octet-stream'
+    'content-md5': crypto.createHash('md5').update(body).digest('base64'),
+    'content-type': CONTENT_TYPES[ext] ?? 'application/octet-stream',
+    ...(gzip && { 'content-encoding': 'gzip' })
   });
   if (put.status === 412) console.log('já existia', key); // created meanwhile: fine, verified below
   else if (!put.ok) throw new Error(`Upload of ${key} failed: HTTP ${put.status} ${await put.text()}`);
-  else console.log('arquivado ', key, buf.length, 'bytes');
+  else console.log('arquivado ', key, buf.length, 'bytes', gzip ? `(gzip: ${body.length})` : '');
 
   // What a reader downloads must be exactly what we checked.
   const back = await fetch(readUrl(key));
   if (!back.ok) throw new Error(`Archived ${key} is not readable at ${readUrl(key)}: HTTP ${back.status}`);
   if (sha256(Buffer.from(await back.arrayBuffer())) !== f.sha256) throw new Error(`Archived ${key} does not match its fingerprint when read back. Investigate.`);
   archived[f.sha256] = readUrl(key);
-  everything.set(key, buf.length);
+  everything.set(key, body.length); // stored size, same as the bucket listing reports on later runs
   uploaded++;
 }
 
