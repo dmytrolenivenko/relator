@@ -139,14 +139,14 @@ export class FinancasComponent {
       all: all && all.year === t.year ? eurS(all.euros) : '', share: all && all.year === t.year && all.euros > 0 ? Math.round(100 * total / all.euros) : null };
   });
 
-  /** Entidades: how many companies and bodies have a page, and the three that received most (as sellers). */
-  private readonly lista = toSignal(this.derived.entidadesLista$);
+  /** Entidades: how many companies and bodies have a page, and the three that received most (as sellers); read from the head of the list, which holds the biggest sellers. */
+  private readonly lista = toSignal(this.derived.entidadesTop$);
   readonly entidades = computed(() => {
     const d = this.lista();
     if (!d?.rows.length) return null;
     const top = [...d.rows].sort((a, b) => b[5] - a[5] || (a[0] < b[0] ? -1 : 1)).slice(0, 3), max = Math.max(1, top[0][5]);
     const viz: MiniViz = { kind: 'rows', rows: top.map(x => ({ label: shortName(x[1]), pct: 100 * x[5] / max, text: eurS(x[5]) })) };
-    return { n: d.rows.length, viz };
+    return { n: d.total, viz };
   });
 
   /** Concorrência: the site's «sem concurso» count share, and the same share per kind of contract as bars. */

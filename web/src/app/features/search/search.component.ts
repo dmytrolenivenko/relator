@@ -184,7 +184,7 @@ export class SearchComponent implements AfterViewInit {
   readonly voteParties = computed(() => this.votesFile()?.parties ?? []);
 
   /** Company and body names: the index (~1 MB) is fetched only once the reader has typed 3 characters or a 9-digit NIF. */
-  private readonly wantEntities = computed(() => this.query().trim().length >= 3 || /^d{9}$/.test(this.query().trim()));
+  private readonly wantEntities = computed(() => this.query().trim().length >= 3 || /^\d{9}$/.test(this.query().trim()));
   private readonly derived = inject(DerivedService);
   private readonly entityIndex = toSignal(toObservable(this.wantEntities).pipe(
     filter(Boolean), take(1), switchMap(() => this.derived.entityIndex$)
@@ -194,7 +194,7 @@ export class SearchComponent implements AfterViewInit {
   private readonly entityHits = computed(() => {
     const text = this.query().trim();
     if (!this.wantEntities() || !this.entityIndex()) return [];
-    const digits = /^d+$/.test(text), key = normaliseName(text);
+    const digits = /^\d+$/.test(text), key = normaliseName(text);
     if (!digits && !key) return [];
     return this.entityNames().filter(e => digits ? e.nif.startsWith(text) : e.key.includes(key)).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
   });

@@ -13,7 +13,7 @@
          (pointermove)="pointAt($event)" (pointerdown)="press($event)" (pointerleave)="$event.pointerType !== 'touch' && leave()" (click)="open()"
          (keydown)="onKey($event)" (blur)="blurred()">
       @for (s of seats(); track $index) {
-        <circle [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR" [attr.fill]="s.color" [class.on]="lit()?.includes(s.code)" />
+        <circle [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR" [attr.fill]="s.color" [class.on]="lit()?.includes(s.code)" [style.transition-delay.ms]="!hovered() && match() ? delays()[$index] : 0" />
       }
       <!-- The picked seat, drawn again last so it grows over its neighbours (re-created per seat, so it grows each time). -->
       @for (s of pickedList(); track s) {

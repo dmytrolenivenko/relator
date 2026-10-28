@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, of, shareReplay, tap } from 'rxjs';
-import { AgendaIndex, AgendaProfiles, EntidadesLista, AgendaShard, PainelFile, BarometroFile, CategoriasFile, TutelasFile, DerivedIndex, EntityIndexFile, EntityShard, Entity, MunicipiosFile, FundosFile } from './models/derived.models';
+import { AgendaIndex, AgendaProfiles, EntidadesLista, EntidadesTop, AgendaShard, PainelFile, BarometroFile, CategoriasFile, TutelasFile, DerivedIndex, EntityIndexFile, EntityShard, Entity, MunicipiosFile, FundosFile } from './models/derived.models';
 import { ProvenanceService } from './provenance/provenance.service';
 
 const once = <T>(o: Observable<T | null>) => o.pipe(shareReplay({ bufferSize: 1, refCount: false }));
@@ -63,8 +63,13 @@ export class DerivedService {
     tap(f => this.provenance.register(f.sources)), catchError(() => of(null))
   ));
 
-  /** The directory of every company and body with a page (~1.5 MB): /empresas only. */
+  /** The directory of every company and body with a page (~1.1 MB compressed): loaded behind entidadesTop$, for search and the filters. */
   readonly entidadesLista$ = once(this.http.get<EntidadesLista>('derived/entidades-lista.json').pipe(
+    tap(f => this.provenance.register(f.sources)), catchError(() => of(null))
+  ));
+
+  /** The head of that directory (~30 kB): the biggest names of every role and the counts of all of them. /entidades paints from it, then loads the full list. */
+  readonly entidadesTop$ = once(this.http.get<EntidadesTop>('derived/entidades-top.json').pipe(
     tap(f => this.provenance.register(f.sources)), catchError(() => of(null))
   ));
 

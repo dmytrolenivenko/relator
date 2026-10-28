@@ -223,7 +223,7 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">relator · охват: система — Dinheiro (бюджет, контракты, фонды ЕС, тендеры) · коммит 8261491 + незакоммиченная работа · создано 2026-10-26</div>
+  <div class="meta">relator · охват: система — Dinheiro (бюджет, контракты, фонды ЕС, тендеры) · коммит 0e47e1b · создано 2026-10-27</div>
   <h1>Как файлы о публичных деньгах становятся страницами Finanças, Mercado и Concorrência</h1>
   <p class="lede">Поток начинается с двенадцати входов: наборы Entidade Orçamental и IMPIC на dados.gov.pt, Eurostat, бюджетные файлы парламента, таблицы фондов ЕС (PRR, PT2030), реестр публичных органов SIOE и страницы выборов CNE. Заканчивается он на <code>/orcamento</code>, <code>/financas</code>, <code>/contratos</code>, <code>/entidade/:nif</code>, <code>/mercado</code> и <code>/concorrencia</code>. Работу делают пять шагов <code>run.mjs</code> (с 3 по 7 из 12); все пять необязательные: сбой оставляет вчерашнюю копию и делает задачу красной, но никогда не останавливает данные парламента.</p>
 <!-- /@@HEADER -->
@@ -523,7 +523,7 @@ const FLOW = {
     "libbaro",
     "concursos"
    ],
-   "src": "tools/lib/base.mjs:254"
+   "src": "tools/lib/base.mjs:258"
   },
   {
    "id": "libent",
@@ -790,7 +790,7 @@ const FLOW = {
    "s": "/financas · хаб (/dinheiro перенаправляет)",
    "tip": "<p>Входная страница Finanças: по плитке на экран (Orçamento, Contratos, Entidades, Mercado, Concorrência) с главными числами из <code>budget.json<\/code>, <code>concursos.json<\/code> и семи файлов <code>derived/<\/code> (index, barometro, categorias, tutelas, индекс agenda, entidades-lista, fundos).<\/p>",
    "change": "new",
-   "src": "web/src/app/features/financas/financas.component.ts:107"
+   "src": "web/src/app/features/financas/financas.component.ts:84"
   },
   {
    "id": "ucontr",
@@ -812,7 +812,7 @@ const FLOW = {
    "s": "/entidades · сортируемый список",
    "tip": "<p>Все организации со страницей, с сортировкой и фильтрами, из <code>entidades-lista.json<\/code>. Строка открывает <code>/entidade/:nif<\/code>.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/financas/entidades.component.ts:225"
+   "src": "web/src/app/features/financas/entidades.component.ts:252"
   },
   {
    "id": "uent",
@@ -834,7 +834,7 @@ const FLOW = {
    "s": "/concorrencia · Барометр",
    "tip": "<p>Один вопрос на фигуру (<code>figure-b1<\/code> … <code>figure-b15<\/code>), из <code>barometro.json<\/code> и <code>categorias.json<\/code>. <code>barometro-embed.component.ts<\/code> отдаёт одну фигуру отдельно по <code>/barometro/embed/:id<\/code> для других сайтов. <code>/barometro<\/code> перенаправляет сюда.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/barometro/barometro.component.ts:43"
+   "src": "web/src/app/features/barometro/barometro.component.ts:44"
   },
   {
    "id": "upainel",
@@ -845,7 +845,7 @@ const FLOW = {
    "s": "/mercado · Agenda + открытые тендеры",
    "tip": "<p>Одна панель, четыре графика которой фильтруют друг друга (<code>painel.json<\/code>), контракты, скоро истекающие, по округам (<code>agenda/&lt;slug&gt;.json<\/code>, по запросу) и открытые тендеры (<code>concursos.json<\/code>). Правила на экране — в <code>agenda.rules.ts<\/code> и <code>concursos.rules.ts<\/code>. <code>/agenda<\/code> перенаправляет на <code>/mercado#contratos<\/code>.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/painel/painel.component.ts:327"
+   "src": "web/src/app/features/painel/painel.component.ts:361"
   },
   {
    "id": "ufollow",
@@ -856,7 +856,7 @@ const FLOW = {
    "s": "/seguir · отслеживаемые организации",
    "tip": "<p>Показывает NIF из <code>localStorage<\/code> (<code>relator.follow.v1<\/code>), загружает шард каждого и показывает, что изменилось с прошлого визита (<code>markSeen()<\/code>). Ничего не покидает браузер.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/follow/follow.component.ts:128"
+   "src": "web/src/app/features/follow/follow.component.ts:137"
   }
  ],
  "edges": [

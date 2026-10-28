@@ -19,6 +19,8 @@ interface Seat { x: number; y: number; code: string; color: string; id: string |
 const ROWS = 8, CX = 260, CY = 270, R0 = 110, DR = 20, SEAT_R = 7.5;
 /** How far from a seat the pointer still picks it (SVG units: about two seats). */
 const PICK_DISTANCE = 30;
+/** When the vote card answers, the seats that did not vote as the reader turn grey one by one over this long. */
+const GREY_OUT_MS = 400;
 
 /** The seats counted, one dot per deputy, by party (parties.json, which is small). */
 @Component({
@@ -37,6 +39,22 @@ export class HemicycleComponent {
   readonly hovered = signal<string | null>(null);
   /** Parties to keep lit when nothing is under the pointer (the home's vote card: those that voted as the reader). null = none. */
   readonly match = input<readonly string[] | null>(null);
+  /**
+   * Per seat, the wait (ms) before it turns grey: the seats that did not match, in random order, spread evenly over
+   * GREY_OUT_MS so they go one at a time. All 0 with no answer, so "Próxima" gives every seat its colour back at once.
+   */
+  readonly delays = computed<number[]>(() => {
+    const m = this.match(), seats = this.seats();
+    const wait = seats.map(() => 0);
+    if (!m) return wait;
+    const off = seats.map((_, i) => i).filter(i => !m.includes(seats[i].code));
+    for (let k = off.length - 1; k > 0; k--) {
+      const j = Math.floor(Math.random() * (k + 1));
+      [off[k], off[j]] = [off[j], off[k]];
+    }
+    off.forEach((seat, k) => wait[seat] = Math.round((k * GREY_OUT_MS) / off.length));
+    return wait;
+  });
   /** What is lit now: the party under the pointer first, else the matched ones. */
   readonly lit = computed<readonly string[] | null>(() => { const h = this.hovered(); return h ? [h] : this.match(); });
   /** The seat closest to the pointer (or the one tapped): named under the chart, opened on click. */

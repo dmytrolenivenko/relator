@@ -223,7 +223,7 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">relator · scope: system — Parlamento (votes, parties, deputies, glossary) · commit 8261491 + uncommitted work · generated 2026-10-26</div>
+  <div class="meta">relator · scope: system — Parlamento (votes, parties, deputies, glossary) · commit 0e47e1b · generated 2026-10-27</div>
   <h1>How Parliament's official files become the Parlamento pages</h1>
   <p class="lede">It starts at the open-data folder pages on parlamento.pt and the Tribunal Constitucional party register, and ends at the screens under <code>/parlamento</code>, <code>/vota-tu</code> and the home page. Every box is a real file. The steps on the left follow one day's build; click a box to trace what feeds it and what it feeds, and click the small <b><i>i</i></b> to read what it does. The run around these scripts (receipts, archive, deploy) has <a href="data-flow-run.html">its own page</a>.</p>
 <!-- /@@HEADER -->
@@ -253,12 +253,12 @@ html.mapfull .tools { display: none; }
       <ol class="steps">
         <li><b>05:00 UTC.</b> <code>deploy-prod.yml</code> runs <code>run.mjs</code>. Every script writes into <code>.data-next/</code>, never straight into the live folder.</li>
         <li><b><code>parties.mjs</code></b> scrapes the Tribunal Constitucional register and joins it with Informação Base, Órgãos and the biographies: <code>parties.json</code>, <code>logos/</code>, <code>deputies.json</code>.</li>
-        <li><b><code>votes.mjs</code></b> reads every first-reading vote of the 96 MB Iniciativas file through <code>lib/vote-line.mjs</code>, then <code>lib/activity.mjs</code> counts per group: <code>votes.json</code>, <code>activity.json</code>.</li>
+        <li><b><code>votes.mjs</code></b> reads every first-reading vote of the 96 MB Iniciativas file through <code>lib/vote-line.mjs</code>, then <code>lib/activity.mjs</code> counts per group: <code>votes.json</code>, <code>activity.json</code>. With <code>lib/stages.mjs</code> it also places every initiative on its route (a stage on every row) and writes <code>percurso.json</code>.</li>
         <li><b>The money steps</b> (budget, amendments, contracts, derived, concursos) run next and read <code>parties.json</code> and <code>votes.json</code>: see <a href="data-flow-dinheiro.html">Dinheiro</a>.</li>
         <li><b><code>summary.mjs</code></b> and <b><code>glossary.mjs</code></b> write the home numbers and the 129 official terms.</li>
         <li><b><code>deputies-activity.mjs</code></b> writes one file per deputy, the shared initiatives and questions, and every deputy's counts.</li>
         <li><b><code>run.mjs</code></b> swaps the folder in one move only if every required step passed; then the site is built and deployed (<a href="data-flow-run.html">Run and deploy</a>).</li>
-        <li><b>In the browser</b>, seven services fetch these files once each, and twelve screens read them.</li>
+        <li><b>In the browser</b>, eight services fetch these files once each, and twelve screens read them.</li>
       </ol>
     </section>
 
@@ -519,7 +519,7 @@ const FLOW = {
    "t": "votes.mjs",
    "s": "→ votes.json (+ activity)",
    "tip": "<p>Run with <code>node --max-old-space-size=4096 tools/votes.mjs<\/code>.<\/p><ul><li>Kinds: Projeto/Proposta de Lei = <code>lei<\/code>, Projeto de Resolução = <code>recomendacao<\/code>. Everything else is skipped.<\/li><li>For each event whose phase starts \"Votação na generalidade\", one row per <code>Votacao<\/code>, deduplicated by vote id. Each must be a plenary meeting (<code>tipoReuniao<\/code> \"RP\").<\/li><li>Row: official title, the vote's own description and the phase note word for word, type + number, authors, theme, dates, result, final overall result, last phase, <code>unanime<\/code> as given, <code>parseLine(detalhe)<\/code>, links.<\/li><li>Theme = the committee flagged <code>Competente \"S\"<\/code> most recently up to the vote date. One outside the permanent list keeps its name from the Iniciativas file.<\/li><li>Final overall result: the vote of the \"Votação final global\" phase. With several (one per text), only the one with the same <code>descricao<\/code>; otherwise none.<\/li><li>Last phase = the phase with the latest date (same date: the later one in the file).<\/li><li>Newest first. 1,171 rows in the committed data.<\/li><\/ul><p><b>First, <code>unreadableReason()<\/code><\/b> checks every initiative once: no phases yet, no \"Entrada\" date, an author that is not a group of this legislature, no author at all, a competent committee with no name, a vote result other than Aprovado / Rejeitado, a first-reading vote outside the plenary, or a vote-line token it does not know. Such an initiative is left out of both <code>votes.json<\/code> and <code>activity.json<\/code> with an <code>unreadable<\/code> flag. More than 1% of the file (min 10) stops the run: the format has changed.<\/p><p>A published vote gone from the file, or whose result or line changed, is published with a flag (<code>vote-gone<\/code>, <code>vote-changed<\/code>), and so is an initiative whose final overall votes disagree (<code>final-results-differ<\/code>). A vote of an initiative left out as unreadable is not also called gone. See \"Reading one official vote line\" below the diagram.<\/p>",
-   "src": "tools/votes.mjs:112"
+   "src": "tools/votes.mjs:113"
   },
   {
    "id": "vline",
@@ -534,6 +534,20 @@ const FLOW = {
    ],
    "change": "new",
    "src": "tools/lib/vote-line.mjs:26"
+  },
+  {
+   "id": "libstages",
+   "type": "script",
+   "lane": "scr",
+   "row": 9,
+   "t": "lib/stages.mjs",
+   "s": "stageOf() · the route of a law",
+   "tip": "<p>The Percurso rule. About 70 official phase names each belong to one of 8 stages (entrada, comissão, generalidade, especialidade, votação final global, votação, Presidente, publicação) by exact name; each initiative type has its own route (<code>ROUTES<\/code>: lei, resolução, tratado, deliberação, apreciação). The stage reached is the furthest stage of any of its phases; how it ended (published, rejected, withdrawn, not admitted) comes from the phases and the vote results, never from a guess.<\/p><p>A phase name the list does not have keeps its official name with no stage, and <code>votes.mjs<\/code> raises one <code>unreadable<\/code> flag per name. Tested in <code>tools/test/stages.test.mjs<\/code>. <code>influence.mjs<\/code> uses it too.<\/p>",
+   "rel": [
+    "votes"
+   ],
+   "change": "new",
+   "src": "tools/lib/stages.mjs:14"
   },
   {
    "id": "actlib",
@@ -581,7 +595,7 @@ const FLOW = {
    "lane": "out",
    "row": 0,
    "t": "parties.json",
-   "s": "105 KB · 24 parties",
+   "s": "107 KB · 24 parties",
    "tip": "<p><code>{ generatedAt, legislature: \"XVII\", totalSeats, noCurrentStatus, sources[3], parties[24] }<\/code>.<\/p><p>Per party: <code>code, slug, inParliament<\/code>, with <code>name / officialName / registerCode / registeredOn / registerNote / seats / leader<\/code> as Facts, plus <code>logo<\/code>, <code>deputies[]<\/code> and <code>deputiesSrc<\/code>.<\/p><p>Also read at build time by <code>budget.mjs<\/code> and <code>amendments.mjs<\/code> (party codes, seat order): see <a href=\"data-flow-dinheiro.html\">Dinheiro<\/a>.<\/p>"
   },
   {
@@ -599,7 +613,7 @@ const FLOW = {
    "lane": "out",
    "row": 2,
    "t": "deputies.json",
-   "s": "879 KB · one entry per seat holder",
+   "s": "920 KB · one entry per seat holder",
    "tip": "<p>Per deputy: <code>id<\/code> plus <code>name, party, district, status<\/code> as Facts from ar-base, and <code>bio<\/code> (every field a Fact from ar-bio) or <code>null<\/code>.<\/p><p>Also the list of who gets a <code>deputados/&lt;id&gt;.json<\/code>.<\/p>"
   },
   {
@@ -608,7 +622,7 @@ const FLOW = {
    "lane": "out",
    "row": 3,
    "t": "votes.json",
-   "s": "4.2 MB · 1,171 votes",
+   "s": "4.7 MB · 1,235 votes",
    "tip": "<p><code>{ legislature, parties[10], themes[15], sources[3], votes[] }<\/code>.<\/p><p>A vote: <code>id, iniId, kind, type, number, title, description, phaseNote, authors, theme, dates, result, finalResult, status, unanimous, unanime, conflict, absences, alsoRecordedAs, duplicateOf, links<\/code> and <code>vote: { line, positions: { PSD: \"C\", … }, counts, dissent[] }<\/code>.<\/p><p>Position codes: F a favor · C contra · A abstenção · X ausência · M in more than one column · null not in the line.<\/p><p><code>budget.mjs<\/code> reads its Iniciativas and Base receipts, so the budget votes come from the same bytes.<\/p>"
   },
   {
@@ -617,8 +631,18 @@ const FLOW = {
    "lane": "out",
    "row": 4,
    "t": "activity.json",
-   "s": "1.5 MB · per-group stats + every initiative",
+   "s": "1.8 MB · per-group stats + every initiative",
    "tip": "<p><code>byParty.PSD = { proposals, laws, themes, initiatives[ids], approved[ids], publishedNoFinal[ids], profile, allies[] }<\/code>, plus a shared <code>initiatives<\/code> map, <code>contested<\/code>, <code>governmentVotes<\/code>, and <code>src<\/code> with the rule text for every block.<\/p>"
+  },
+  {
+   "id": "pcjson",
+   "type": "file",
+   "lane": "out",
+   "row": 10,
+   "t": "percurso.json",
+   "s": "866 KB · 2,354 initiatives · every phase and vote",
+   "tip": "<p>The whole route of every initiative, written by <code>votes.mjs<\/code> with <code>writeOut('percurso.json', …, { compact: true })<\/code>: <code>{ parties, stages, routes, src, voteSrc, sources, initiatives }<\/code>. Per initiative: <code>r<\/code> (its route) and <code>e<\/code>, one entry per phase: date, official phase name, stage number and the votes of that phase as <code>[id, result, positions, unanime]<\/code>, with one letter per party in <code>parties<\/code> order (F C A X M, \"-\" = not in the line).<\/p><p>Read only by the initiative and vote pages: that is why it is a file of its own and not part of the 4.7 MB votes file. Final votes often give a number for every group (\"86-PSD\"); here a group in exactly one column counts as being in that column (<code>PERCURSO_LINE_RULE<\/code>).<\/p>",
+   "change": "new"
   },
   {
    "id": "sumjson",
@@ -626,7 +650,7 @@ const FLOW = {
    "lane": "out",
    "row": 5,
    "t": "summary.json",
-   "s": "47 KB · the home page",
+   "s": "48 KB · the home page",
    "tip": "<p><code>{ numbers, latestVotes, recentlyApproved, themes, sources }<\/code>. Every value has its rule and its receipt, like the files it repeats.<\/p>"
   },
   {
@@ -662,7 +686,7 @@ const FLOW = {
    "lane": "out",
    "row": 9,
    "t": "glossary.json",
-   "s": "59 KB · 129 terms",
+   "s": "60 KB · 129 terms",
    "tip": "<p><code>terms[{ term, definition?, seeAlso? }]<\/code>, one receipt, and one <code>src<\/code> rule saying the text is copied word for word.<\/p>"
   },
   {
@@ -732,6 +756,18 @@ const FLOW = {
    "src": "web/src/app/core/deputy-activity.service.ts:14"
   },
   {
+   "id": "sperc",
+   "type": "cs",
+   "lane": "svc",
+   "row": 8,
+   "t": "percurso.service.ts",
+   "s": "file$ · percurso.json",
+   "tip": "<p>Fetches <code>data/percurso.json<\/code> once (<code>shareReplay<\/code>), registers its receipts and sets the site-wide load error on failure. Injected only by <code>percurso.component.ts<\/code> (<code>&lt;vp-percurso&gt;<\/code>), which draws the route of one initiative with the votes of each phase, next to <code>VotesService<\/code> for the party columns.<\/p>",
+   "chip": ".ts",
+   "change": "new",
+   "src": "web/src/app/core/percurso.service.ts:10"
+  },
+  {
    "id": "sglo",
    "type": "cs",
    "lane": "svc",
@@ -751,7 +787,7 @@ const FLOW = {
    "s": "/ · seats, districts, latest, the layers",
    "tip": "<p>The home page: the hemicycle and seats (<code>parties.json<\/code>), deputies by district (the last district chosen is kept in <code>localStorage<\/code>), and the latest votes and themes from <code>summary.json<\/code>, about 50 KB instead of the 4 MB votes file.<\/p><p>Its <code>home-layers.component.ts<\/code> adds one line per area: Parlamento (<code>summary.json<\/code>), Orçamento (<code>budget.json<\/code>) and Influência (<code>influencia.json<\/code>, optional: the line hides if the file is missing).<\/p>",
    "end": true,
-   "src": "web/src/app/features/home/home.component.ts:34"
+   "src": "web/src/app/features/home/home.component.ts:27"
   },
   {
    "id": "uhub",
@@ -762,7 +798,22 @@ const FLOW = {
    "s": "/parlamento · the hub",
    "tip": "<p>The landing page of the Parlamento area: one tile per screen (parties, deputies, votes, initiatives) with its headline numbers, from <code>summary.json<\/code> and <code>parties.json<\/code>. <code>parliament-tabs.component.ts<\/code> is the tab row shared by the four screens.<\/p>",
    "change": "new",
-   "src": "web/src/app/features/parliament/parliament-hub.component.ts:105"
+   "src": "web/src/app/features/parliament/parliament-hub.component.ts:111"
+  },
+  {
+   "id": "ustage",
+   "type": "ui",
+   "lane": "ui",
+   "row": 12,
+   "t": "stage-line.component.ts",
+   "s": "shared/ · the stage on every list row",
+   "tip": "<p>One short line (\"Rejeitada na generalidade\", \"stage 2 of 4\", the date) shown on each vote card and initiative card. It reads the <code>stage<\/code> that <code>votes.mjs<\/code> stamps on every vote row and every initiative, so a list needs no <code>percurso.json<\/code>.<\/p>",
+   "rel": [
+    "uvotes",
+    "uinit"
+   ],
+   "change": "new",
+   "src": "web/src/app/shared/stage-line.component.ts:41"
   },
   {
    "id": "uparties",
@@ -792,7 +843,7 @@ const FLOW = {
    "t": "deputies.component.ts",
    "s": "/deputados · ranked by activity",
    "tip": "<p>Every seat holder, filtered by party, sorted by name or by any activity count (speeches, questions, initiatives, approved, reports, votes against the party, hearings, trips, Parlamento dos Jovens), from <code>deputados/counts.json<\/code>: no deputy file is loaded.<\/p><p><code>ends.component.ts<\/code>: every full-term deputy (\"Efetivo\") as one thin bar in the party's colour, most to least active in the chosen count, with \"com atividade\", \"com zero\" and \"Os 10 mais ativos\" opening the list below. A row opens <code>deputy-card.component.ts<\/code>: a few plain lines (who their questions go to, where they voted against their party, last activity). Deputies with no current situation in the file are listed apart.<\/p>",
-   "src": "web/src/app/features/deputies/deputies.component.ts:308"
+   "src": "web/src/app/features/deputies/deputies.component.ts:349"
   },
   {
    "id": "udep",
@@ -821,8 +872,8 @@ const FLOW = {
    "row": 7,
    "t": "vote.component.ts",
    "s": "/votacao/:id",
-   "tip": "<p>One vote on its own address, to share or link to, with the same card as /votacoes. When the vote changed in the file after it was published, a note gives the earlier values (flag <code>vote-changed<\/code>).<\/p><p>Also reads <code>budget.json<\/code>: a State Budget vote links to its area on /orcamento.<\/p>",
-   "src": "web/src/app/features/vote/vote.component.ts:55"
+   "tip": "<p>One vote on its own address, to share or link to, with the same card as /votacoes. When the vote changed in the file after it was published, a note gives the earlier values (flag <code>vote-changed<\/code>).<\/p><p>Also reads <code>budget.json<\/code>: a State Budget vote links to its area on /orcamento. Embeds <code>&lt;vp-percurso&gt;<\/code>: the route of this vote's initiative, with this vote marked.<\/p>",
+   "src": "web/src/app/features/vote/vote.component.ts:58"
   },
   {
    "id": "uinit",
@@ -841,8 +892,8 @@ const FLOW = {
    "row": 9,
    "t": "initiative.component.ts",
    "s": "/iniciativa/:id",
-   "tip": "<p>One initiative on its own address, so it can be linked, shared and found by search engines: the same row as on /iniciativas (<code>initiative-card.component.ts<\/code>) in full, with its first-reading votes from <code>votes.json<\/code>. As /votacao/:id for votes. Every initiative id is in the sitemap.<\/p><p>Embeds <code>&lt;vp-initiative-influence&gt;<\/code>: the hearings, opinions and consultations of this initiative from <code>influencia.json<\/code> (see <a href=\"data-flow-influencia.html\">Influência<\/a>).<\/p>",
-   "src": "web/src/app/features/initiatives/initiative.component.ts:39"
+   "tip": "<p>One initiative on its own address, so it can be linked, shared and found by search engines: the same row as on /iniciativas (<code>initiative-card.component.ts<\/code>) in full, with its first-reading votes from <code>votes.json<\/code>. As /votacao/:id for votes. Every initiative id is in the sitemap.<\/p><p>Embeds <code>&lt;vp-percurso&gt;<\/code> (the route of the initiative, from <code>percurso.json<\/code>) and <code>&lt;vp-law-footprint&gt;<\/code>: who was heard and what changed, from <code>influencia.json<\/code> (see <a href=\"data-flow-influencia.html\">Influência<\/a>).<\/p>",
+   "src": "web/src/app/features/initiatives/initiative.component.ts:42"
   },
   {
    "id": "ugame",
@@ -863,7 +914,7 @@ const FLOW = {
    "t": "search.component.ts",
    "s": "/procurar · parties, deputies, votes, entities",
    "tip": "<p>One search box over parties, deputies and vote titles, and since the Dinheiro pages, over the 20 000 entities of <code>derived/entidades-index.json<\/code>.<\/p><p>It reports one event to the Worker (<code>/api/event<\/code>, kind <code>search<\/code>): only the NIF of the page found or \"(sem resultado)\", never the typed text.<\/p>",
-   "src": "web/src/app/features/search/search.component.ts:111"
+   "src": "web/src/app/features/search/search.component.ts:148"
   }
  ],
  "edges": [
@@ -1007,9 +1058,33 @@ const FLOW = {
    }
   ],
   [
+   "libstages",
+   "votes",
+   "stageOf(): route + stage",
+   {
+    "step": 5
+   }
+  ],
+  [
+   "vline",
+   "votes",
+   "parseLine()",
+   {
+    "step": 5
+   }
+  ],
+  [
    "votes",
    "vjson",
-   "vote rows",
+   "vote rows + stage",
+   {
+    "step": 6
+   }
+  ],
+  [
+   "votes",
+   "pcjson",
+   "every phase + vote",
    {
     "step": 6
    }
@@ -1180,6 +1255,14 @@ const FLOW = {
   [
    "sumjson",
    "ssum",
+   "GET once",
+   {
+    "step": 14
+   }
+  ],
+  [
+   "pcjson",
+   "sperc",
    "GET once",
    {
     "step": 14
@@ -1406,6 +1489,38 @@ const FLOW = {
    "svot",
    "uini1",
    "vote rows",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "sperc",
+   "uini1",
+   "route of the initiative",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "sperc",
+   "uvote",
+   "route + this vote",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "svot",
+   "ustage",
+   "stage on each vote row",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "sact",
+   "ustage",
+   "stage on each initiative",
    {
     "step": 15
    }
