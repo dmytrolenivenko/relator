@@ -141,7 +141,7 @@ for (const f of files.values()) {
   if (existing) { archived[f.sha256] = readUrl(existing); continue; }
   const key = keyOf(f);
 
-  if (!fs.existsSync(f.local)) throw new Error(`Local copy missing for ${f.label}: ${f.local}`);
+  if (!fs.existsSync(f.local)) throw new Error(`Local copy missing for ${f.label}: ${f.local}. If the archive bucket was emptied, archive.json still says this file is stored and run.mjs kept its old receipt: run deploy-prod.yml by hand with "rebuild_archive" ticked.`);
   const buf = fs.readFileSync(f.local);
   if (sha256(buf) !== f.sha256) throw new Error(`Local copy of ${f.label} does not match its receipt. Nothing published.`);
   // Big text files change daily and each change is a whole new locked copy: store them gzipped
