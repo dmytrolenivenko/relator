@@ -13,7 +13,7 @@
   }
 
   @if (fundsOnly() && e.funds; as fu) {
-    <p class="section-note">Sem página de contratos públicos: menos de 3 contratos no Portal BASE em 2025–26. Esta página mostra o que recebeu de fundos europeus.</p>
+    <p class="section-note">Sem página de contratos públicos: menos de 3 contratos e menos de 1 M€ no Portal BASE em 2025–26. Esta página mostra o que recebeu de fundos europeus.</p>
     <ng-container [ngTemplateOutlet]="fundsTpl" [ngTemplateOutletContext]="{ $implicit: fu, e: e }" />
   }
 
@@ -66,7 +66,7 @@
               <li class="hbar">
                 <span class="hbar-label">
                   @if (linkOf(c); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(c) }}</a> } @else { <span [class.quiet]="c.removed">{{ nameOf(c) }}</span> }
-                  <small>{{ plural(c.contracts, 'contrato', 'contratos') }}@if (!linkOf(c) && !c.removed) { · sem página (menos de 3 contratos) }</small>
+                  <small>{{ plural(c.contracts, 'contrato', 'contratos') }}@if (!linkOf(c) && !c.removed) { · sem página (menos de 3 contratos e de 1 M€) }</small>
                 </span>
                 <span class="hbar-track"><i [style.width.%]="share(c.euros, v.counterparts[0].euros)"></i></span>
                 <span class="hbar-n">{{ eurS(c.euros) }}</span>
@@ -74,7 +74,7 @@
             }
           </ol>
           @if (cpRows().more > 0) {
-            <button type="button" class="more-list" (click)="cpShown.set(cpShown() + 20)">Ver mais ({{ cpRows().more }})</button>
+            <button type="button" class="more-list" (click)="cpShown.set(cpShown() + listPage)">Ver mais ({{ cpRows().more }})</button>
           } @else if (!cpRows().all && cpQuery()) { <p class="closing">Nenhuma entidade com esse nome nesta lista.</p> }
           <!-- Phone: the fan is hidden, so the list shows its first 8 (the fan's names) and folds the rest behind one button. -->
           @if (fan() && v.counterparts.length > 8) {

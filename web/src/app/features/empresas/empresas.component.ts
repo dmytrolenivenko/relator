@@ -58,7 +58,7 @@ import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
       <input id="eq" type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Nome da empresa ou NIF" autocomplete="off">
       <button type="submit">Procurar</button>
     </form>
-    <p class="small">Há uma página para cada empresa e organismo com pelo menos 3 contratos em 2025 e 2026.</p>
+    <p class="small">Há uma página para cada empresa e organismo com pelo menos 3 contratos, ou 1 M€ em contratos, em 2025 e 2026.</p>
 
     <h2>Em preparação</h2>
     <ul class="plain">

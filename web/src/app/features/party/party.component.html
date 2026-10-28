@@ -63,7 +63,7 @@
       @if (p.inParliament && activityFile() && activity()?.laws?.genPercentage !== null) {
         @if (activity(); as a) {
           <div>
-            <dt class="strip-l">Projetos de lei aprovados na <vp-term t="Votação na Generalidade">votação na generalidade</vp-term></dt>
+            <dt class="strip-l">Projetos aprovados na <vp-term t="Votação na Generalidade">generalidade</vp-term></dt>
             <dd class="strip-n">{{ a.laws.genApproved }} <small>de {{ a.laws.genVoted }} ({{ a.laws.genPercentage }}%)</small>
               <vp-src [items]="lawItems(activityFile()!, p.code, a).slice(0, 2)" [title]="'Projetos de lei de ' + p.code" /></dd>
           </div>
@@ -102,7 +102,7 @@
         <div class="card-head">
           <h3>Últimas iniciativas</h3>
         </div>
-        <vp-initiative-list [items]="allInitiatives()" [initial]="a.latestCount" [moreLink]="{ partido: p.code }" title="Últimas iniciativas" [src]="f.src.latest" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+        <vp-initiative-list [items]="allInitiatives()" [initial]="allyPage" [moreLink]="{ partido: p.code }" title="Últimas iniciativas" [src]="f.src.latest" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
       </div>
 
       <div class="cards">
@@ -125,7 +125,7 @@
                   <span class="label"><i class="sw" [style.background]="typeColor(x.type)" aria-hidden="true"></i>{{ x.type }}</span><span class="n">{{ x.count }}</span><span class="caret" aria-hidden="true">›</span>
                 </button>
                 @if (open() === 'type:' + x.type) {
-                  <vp-initiative-list [items]="listOf('type:' + x.type)" [initial]="a.latestCount" [moreLink]="{ partido: p.code, tipo: x.type }" [title]="x.type + ' de ' + p.code" [term]="x.type" [src]="f.src.proposals" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+                  <vp-initiative-list [items]="listOf('type:' + x.type)" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: x.type }" [title]="x.type + ' de ' + p.code" [term]="x.type" [src]="f.src.proposals" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
                 }
               </li>
             }
@@ -157,7 +157,7 @@
                       <span class="label"><i [class]="'sw ' + g.cls" aria-hidden="true"></i>{{ g.label }}</span><span class="n">{{ g.n }}</span><span class="caret" aria-hidden="true">›</span>
                     </button>
                     @if (open() === 'gen:' + g.key) {
-                      <vp-initiative-list [items]="listOf('gen:' + g.key)" [initial]="a.latestCount" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', generalidade: g.key }" [title]="'Projetos de lei de ' + p.code + ' · ' + g.label" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+                      <vp-initiative-list [items]="listOf('gen:' + g.key)" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', generalidade: g.key }" [title]="'Projetos de lei de ' + p.code + ' · ' + g.label" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
                     }
                   </li>
                 }
@@ -178,7 +178,7 @@
               <span class="label">Ver os aprovados na votação final global</span><span class="n">{{ a.approved.length }}</span><span class="caret" aria-hidden="true">›</span>
             </button>
             @if (open() === 'approved') {
-              <vp-initiative-list [items]="listOf('approved')" [initial]="a.latestCount" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', resultado: 'final-aprovado' }" [title]="'Aprovados na votação final global: ' + p.code" term="Votação Final Global" [src]="f.src.approved" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+              <vp-initiative-list [items]="listOf('approved')" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', resultado: 'final-aprovado' }" [title]="'Aprovados na votação final global: ' + p.code" term="Votação Final Global" [src]="f.src.approved" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
             }
           }
           @if (a.publishedNoFinal.length) {
@@ -207,7 +207,7 @@
                 <span class="hbar-n">{{ t.count }}</span>
               </button>
               @if (open() === themeKey(t.id)) {
-                <vp-initiative-list [items]="listOf(themeKey(t.id))" [initial]="a.latestCount" [moreLink]="{ partido: p.code, tema: t.id || 'none' }" [title]="(t.name || noThemeLabel) + ': ' + p.code" [src]="f.src.themes" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
+                <vp-initiative-list [items]="listOf(themeKey(t.id))" [initial]="allyPage" [moreLink]="{ partido: p.code, tema: t.id || 'none' }" [title]="(t.name || noThemeLabel) + ': ' + p.code" [src]="f.src.themes" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
               }
             </li>
           }
@@ -251,7 +251,7 @@
                       <span class="label"><i [class]="'sw ' + x.key" aria-hidden="true"></i>{{ x.label }}</span><span class="pc">{{ row.c.pct[x.key] }}%</span><span class="n">{{ row.c[x.key] }}</span><span class="caret" aria-hidden="true">›</span>
                     </button>
                     @if (open() === 'pos:' + row.scope + ':' + x.key) {
-                      <vp-vote-list [votes]="votesAt(row.scope, x.key)" [initial]="a.latestCount" [moreLink]="voteLink(p.code, row.scope, x.key)" [title]="p.code + ' · ' + x.label + ' · ' + row.label" [src]="f.src.profile" [parties]="voteParties()" [highlight]="p.code" />
+                      <vp-vote-list [votes]="votesAt(row.scope, x.key)" [initial]="allyPage" [moreLink]="voteLink(p.code, row.scope, x.key)" [title]="p.code + ' · ' + x.label + ' · ' + row.label" [src]="f.src.profile" [parties]="voteParties()" [highlight]="p.code" />
                     }
                   </li>
                 }

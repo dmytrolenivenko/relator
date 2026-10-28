@@ -29,7 +29,7 @@ const GAPS: PickOption[] = [{ key: 'publish', label: 'Celebração → publicaç
         @if (shown(a[gap()]); as s) {
           <div class="strip">
             <div><span class="strip-n">{{ days(s.median) }}</span><span class="strip-l">mediana, {{ gapLabel() }}</span></div>
-            <div><span class="strip-n">{{ days(s.p90) }}</span><span class="strip-l">percentil 90: nove em cada dez, até aqui</span></div>
+            <div><span class="strip-n">{{ days(s.p90) }}</span><span class="strip-l">percentil 90</span></div>
             <div><span class="strip-n">{{ nf(a[gap()].n) }}</span><span class="strip-l">contratos com as duas datas</span></div>
           </div>
         }

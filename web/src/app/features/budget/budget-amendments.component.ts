@@ -9,6 +9,7 @@ import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { ptDate } from '../votes/vote-receipts';
+import { LIST_PAGE } from '../../core/list-page';
 
 /** "2 193": the site's grouping (pt-PT leaves four digits ungrouped). */
 const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
@@ -94,13 +95,13 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
           @if (open()) {
             <div class="panel">
               <label class="filter">Quem propôs
-                <select [value]="who()" (change)="who.set($any($event.target).value)">
+                <select [value]="who()" (change)="who.set($any($event.target).value); limit.set(PAGE)">
                   <option value="">Todos</option>
                   @for (g of withApproved(b); track g.key) { <option [value]="g.key">{{ label(g) }}</option> }
                 </select>
               </label>
               <ul class="items">
-                @for (a of shown(); track a.id) {
+                @for (a of shown().slice(0, limit()); track a.id) {
                   <li>
                     <span class="item-meta"><b>Proposta {{ a.number }}</b><span>{{ labelOf(a.proposer) }}</span>@if (a.date) { <span>{{ date(a.date) }}</span> }</span>
                     <span class="am-title">@if (a.about) { {{ a.about }}: } {{ a.title }}</span>
@@ -109,6 +110,9 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
                   </li>
                 }
               </ul>
+              @if (shown().length > limit()) {
+                <button type="button" class="more" (click)="limit.set(limit() + PAGE)">Ver mais {{ nf(Math.min(PAGE, shown().length - limit())) }}<span>faltam {{ nf(shown().length - limit()) }}</span></button>
+              }
             </div>
           }
         }
@@ -180,6 +184,10 @@ export class BudgetAmendmentsComponent {
 
   readonly open = signal(false);
   readonly who = signal('');
+  /** The approved proposals: PAGE at first, PAGE more at a time. */
+  readonly PAGE = LIST_PAGE;
+  readonly limit = signal(LIST_PAGE);
+  readonly Math = Math;
   readonly shown = computed(() => {
     const list = this.b()?.approved.value ?? [], w = this.who();
     return w ? list.filter(a => a.proposer === w) : list;

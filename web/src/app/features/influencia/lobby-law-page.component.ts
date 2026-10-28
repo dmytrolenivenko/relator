@@ -207,8 +207,8 @@ export class LobbyLawPageComponent {
     const since = f ? f.audiencias.filter(a => a.date && a.date >= IN_FORCE).length : null;
     return [
       ...(this.next ? [{ n: nf(this.days), label: `dias até ${ptDate(this.next.date)}`, info: this.next.what }] : []),
-      { n: `${LAW_LISTS.filter(l => l.published).length} de ${LAW_LISTS.length}`, label: 'listas da lei já em dados abertos', info: 'Reuniões, registo RTRI e pegada legislativa. Cada uma entra aqui quando for publicada em ficheiro aberto.' },
-      ...(since !== null ? [{ n: nf(since), label: 'audiências das comissões desde 27-07-2026', info: 'As audiências que as comissões do Parlamento registaram desde a entrada em vigor da lei, no ficheiro Atividades. Estão em Audições, separador Audiências.' }] : [])
+      { n: `${LAW_LISTS.filter(l => l.published).length} de ${LAW_LISTS.length}`, label: 'listas em dados abertos', info: 'Reuniões, registo RTRI e pegada legislativa. Cada uma entra aqui quando for publicada em ficheiro aberto.' },
+      ...(since !== null ? [{ n: nf(since), label: 'audiências desde 27-07-2026', info: 'As audiências que as comissões do Parlamento registaram desde a entrada em vigor da lei (27-07-2026), no ficheiro Atividades. Estão em Audições, separador Audiências.' }] : [])
     ];
   });
 

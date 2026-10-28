@@ -87,12 +87,12 @@ const MONTHS_SHOWN = 16;
                 <div class="wk-stack grow-y" [style.height.%]="c.h" [style.--i]="i">
                   @for (s of c.segs; track s.key) {
                     @if (s.n) {
-                      <button type="button" [class]="'wk-seg ' + s.cls" [style.flex-grow]="s.n" (click)="go({ mes: c.key, quem: s.key })"
+                      <button type="button" [class]="'wk-seg ' + s.cls" [style.flex-grow]="s.n" (click)="go({ mes: c.key, quem: s.key }, true)"
                         [title]="monthLong(c.key) + ' · ' + s.label + ': ' + s.n + '. Clica para ver a lista.'" [attr.aria-label]="monthLong(c.key) + ', ' + s.label + ': ' + s.n"></button>
                     }
                   }
                 </div>
-                <button type="button" class="wk-day" [class.on]="month() === c.key" (click)="go({ mes: month() === c.key ? null : c.key })">{{ monthShort(c.key) }}</button>
+                <button type="button" class="wk-day" [class.on]="month() === c.key" (click)="go({ mes: month() === c.key ? null : c.key }, month() !== c.key)">{{ monthShort(c.key) }}</button>
               </div>
             }
           </div>
@@ -324,8 +324,11 @@ export class HearingsComponent {
 
   url(id: string): string { return hearingUrl(this.kind(), id); }
 
-  go(q: Record<string, string | null>): void {
+  /** `toList`: a pick in the chart (not its undo) also takes the reader down to the list it filtered, like the other pages. */
+  go(q: Record<string, string | null>, toList = false): void {
     this.limit.set(PAGE);
+    // The list's anchor is already on the page: move at the click, not after the navigation (a pause, then a jump).
+    if (toList) document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     void this.router.navigate([], { relativeTo: this.route, queryParams: { ...q, iniciativa: null }, queryParamsHandling: 'merge', replaceUrl: true });
   }
   clear(): void { this.go({ quem: null, q: null, comissao: null, mes: null, estado: null, lei: null, ini: null }); }

@@ -1,6 +1,7 @@
 import { DestroyRef, Signal, inject, signal } from '@angular/core';
 import { HearingGroup, Money } from '../../core/models/influence.models';
 import { MONTHS, nf, ptDate } from '../barometro/barometro.util';
+import { LIST_PAGE } from '../../core/list-page';
 
 export { nf, ptDate };
 
@@ -93,8 +94,8 @@ export function counted(values: (string | null | undefined)[]): { value: string;
   return [...n].map(([value, count]) => ({ value, count })).sort((a, b) => a.value.localeCompare(b.value, 'pt'));
 }
 
-/** Rows shown per page before "Mostrar mais". */
-export const PAGE = 40;
+/** Rows shown per page before "Ver mais": the site's list size (5 on a phone, 10 on a PC). */
+export const PAGE = LIST_PAGE;
 
 /** The four groups of who spoke (GROUP_RULE), in the order of the tiles and the chart, with their few-word labels. */
 export const GROUPS: { key: HearingGroup; label: string; cls: string }[] = [

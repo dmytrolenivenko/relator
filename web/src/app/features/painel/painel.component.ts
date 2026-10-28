@@ -25,6 +25,7 @@ import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dayLong, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
+import { LIST_PAGE } from '../../core/list-page';
 
 const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const monthLabel = (k: string): string => `${MON[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`;
@@ -90,7 +91,7 @@ interface ListRow {
         </div>
         @switch (view()) {
           @case ('quando') {
-            <vp-month-stack [months]="months()" [only]="k() >= 0 ? k() : null" [selected]="m() || null" (pick)="set({ m: m() === $event ? null : $event })" />
+            <vp-month-stack [months]="months()" [only]="k() >= 0 ? k() : null" [selected]="m() || null" (pick)="pickTo({ m: m() === $event ? null : $event })" />
             <ul class="wk-legend">@for (i of [0, 1, 2, 3]; track i) { <li><i [style.background]="'var(--kind-' + i + ')'"></i>{{ kindLabel(i) }}</li> }</ul>
             <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada coluna é um mês: o valor dos contratos que terminam nele, por forma de atribuição; {{ whenSay() }}. Clica num mês para ver só esses contratos.</vp-info></p>
           }
@@ -100,11 +101,11 @@ interface ListRow {
               <button type="button" [class.on]="lens() === 'e'" [attr.aria-pressed]="lens() === 'e'" (click)="set({ lens: null })">Valor</button>
               <button type="button" [class.on]="lens() === 'direto'" [attr.aria-pressed]="lens() === 'direto'" (click)="set({ lens: 'direto' })">Sem concurso</button>
             </div>
-            <vp-tile-map [items]="tiles()" [palette]="lens() === 'direto' ? 'warn' : 'green'" [selected]="d() || null" label="Distritos" (pick)="set({ d: d() === $event ? null : $event })" />
+            <vp-tile-map [items]="tiles()" [palette]="lens() === 'direto' ? 'warn' : 'green'" [selected]="d() || null" label="Distritos" (pick)="pickTo({ d: d() === $event ? null : $event })" />
             <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada quadrado é um distrito, no seu lugar no mapa; {{ whereSay() }}. {{ islands() }} Clica num distrito para ver só os seus contratos.</vp-info></p>
           }
           @case ('o-que') {
-            <vp-rank-card heading="O que abre" [rows]="categoryRows()" [selected]="c() || null" [fold]="10" (pick)="set({ c: c() === $event ? null : $event })">{{ catSay() }}</vp-rank-card>
+            <vp-rank-card heading="O que abre" [rows]="categoryRows()" [selected]="c() || null" [fold]="10" (pick)="pickTo({ c: c() === $event ? null : $event })">{{ catSay() }}</vp-rank-card>
             <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada linha é uma categoria, pelo valor dos contratos que terminam. Clica numa para ver só os seus contratos.</vp-info></p>
           }
           @case ('quem') {
@@ -192,7 +193,7 @@ interface ListRow {
           } @empty { <li><p class="hint">Nenhum contrato com estes filtros. <button type="button" class="link" (click)="clearAll()">Limpar filtros</button></p></li> }
         </ol>
         @if (listRows().length > limit()) {
-          <button type="button" class="more" (click)="limit.set(limit() + 10)">Ver mais {{ listRows().length - limit() < 10 ? listRows().length - limit() : 10 }}<span>faltam {{ nf(listRows().length - limit()) }}</span></button>
+          <button type="button" class="more" (click)="limit.set(limit() + listPage)">Ver mais {{ listRows().length - limit() < listPage ? listRows().length - limit() : listPage }}<span>faltam {{ nf(listRows().length - limit()) }}</span></button>
         }
       </section>
 
@@ -249,7 +250,7 @@ interface ListRow {
           } @empty { <li><p class="hint">Nenhum concurso aberto @if (cLabel()) { em {{ cLabel() }} } neste momento.</p></li> }
         </ol>
         @if (openTenders().length > tLimit()) {
-          <button type="button" class="more" (click)="tLimit.set(tLimit() + 10)">Ver mais {{ openTenders().length - tLimit() < 10 ? openTenders().length - tLimit() : 10 }}<span>faltam {{ nf(openTenders().length - tLimit()) }}</span></button>
+          <button type="button" class="more" (click)="tLimit.set(tLimit() + listPage)">Ver mais {{ openTenders().length - tLimit() < listPage ? openTenders().length - tLimit() : listPage }}<span>faltam {{ nf(openTenders().length - tLimit()) }}</span></button>
         }
       </section>
       }
@@ -392,8 +393,14 @@ export class PainelComponent {
 
   /** Every choice is a step in the history (back undoes it), except typing and the old addresses, which replace the step. */
   set(p: Record<string, string | number | null>, replace = false): void {
-    if (['d', 'c', 'k', 'm', 'q', 'valor', 'ordem'].some(x => x in p)) this.limit.set(10);
+    if (['d', 'c', 'k', 'm', 'q', 'valor', 'ordem'].some(x => x in p)) this.limit.set(LIST_PAGE);
     void this.router.navigate([], { queryParams: p, queryParamsHandling: 'merge', replaceUrl: replace });
+  }
+  /** A pick in the month, district or category chart filters as set() does and, unless it was the undo, scrolls to the list it filtered. */
+  pickTo(p: Record<string, string | null>): void {
+    // The list is already on the page: move at the click, not after the navigation (a pause, then a jump).
+    if (Object.values(p).some(v => v !== null)) document.getElementById('contratos')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.set(p);
   }
   clear(): void { this.set({ d: null, c: null, k: null, m: null, p: null }); }
   clearAll(): void { this.lq.set(''); this.set({ d: null, c: null, k: null, m: null, p: null, q: null, valor: null, ordem: null }); }
@@ -473,7 +480,8 @@ export class PainelComponent {
   readonly tenderNote = TENDER_NOTE;
   readonly dayLong = dayLong;
   readonly tOrder = computed((): TenderOrder => this.q().tordem === 'valor' ? 'valor' : 'prazo');
-  readonly tLimit = signal(10);
+  readonly tLimit = signal(LIST_PAGE);
+  readonly listPage = LIST_PAGE;
   private readonly tenderLimitReset = effect(() => { this.c(); this.tOrder(); untracked(() => this.tLimit.set(10)); }, { allowSignalWrites: true });
   readonly openTenders = computed((): Tender[] => {
     const rows = (this.tenders()?.rows ?? []).filter(t => stillOpen(t, this.today) && (!this.c() || t.division === this.c()));
@@ -631,7 +639,7 @@ export class PainelComponent {
   private readonly fromUrl = effect(() => { const q = this.q().q; untracked(() => { if (!this.typing && q.trim() !== this.lq().trim()) this.lq.set(q); }); }, { allowSignalWrites: true });
   readonly band = computed(() => this.bands.some(b => b.key === this.q().valor) ? this.q().valor : '');
   readonly order = computed((): 'valor' | 'valor-asc' | 'fim' => this.q().ordem === 'valor-asc' || this.q().ordem === 'fim' ? this.q().ordem as 'valor-asc' | 'fim' : 'valor');
-  readonly limit = signal(10);
+  readonly limit = signal(LIST_PAGE);
   /** How many contracts the national list holds (the file has one row per holder: 4 095 rows for 4 000 contracts). */
   readonly bigCount = computed(() => new Set((this.file()?.contracts ?? []).map(r => r[0])).size);
   /** The opened contract (?abrir=<id>), so it can be shared and survives a reload. */

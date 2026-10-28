@@ -18,10 +18,10 @@ import { nf, pct, ptDate, receiptItems, share } from './barometro.util';
   template: `
     @let it = file().items.B6;
     <vp-figure fid="b6" heading="Contratos de serviços que terminaram: o que veio depois" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [page]="page()">
-      <p class="hint">O novo contrato conta se foi assinado depois do fim previsto e até um ano depois, noutro procedimento. Por baixo de cada categoria: quantos terminaram, quantos dos novos foram para o mesmo fornecedor, e quantos dos primeiros foram por consulta prévia ou sem concurso. Só categorias com pelo menos 30 contratos terminados. Dados até {{ date(it.asOf) }}.</p>
+      <p class="hint">O novo contrato conta se foi assinado pelo mesmo comprador, com o mesmo código CPV, depois do fim previsto e até um ano depois, noutro procedimento. Por baixo de cada categoria: quantos terminaram, quantos dos novos foram para o mesmo fornecedor, e quantos dos primeiros foram por consulta prévia ou sem concurso. Só categorias com pelo menos 30 contratos terminados. Dados até {{ date(it.asOf) }}.</p>
       <div class="strip">
-        <div><span class="strip-n">{{ pct(it.total.withSuccessor, it.total.leads) }}</span><span class="strip-l">com novo contrato do mesmo comprador e código</span></div>
-        <div><span class="strip-n">{{ pct(it.total.sameSupplier, it.total.withSuccessor) }}</span><span class="strip-l">desses, com o mesmo fornecedor</span></div>
+        <div><span class="strip-n">{{ pct(it.total.withSuccessor, it.total.leads) }}</span><span class="strip-l">com novo contrato</span></div>
+        <div><span class="strip-n">{{ pct(it.total.sameSupplier, it.total.withSuccessor) }}</span><span class="strip-l">desses, mesmo fornecedor</span></div>
         <div><span class="strip-n">{{ nf(it.total.leads) }}</span><span class="strip-l">contratos de serviços terminados</span></div>
       </div>
       <div class="sub-head"><h3>Por categoria</h3><small>barra: com novo contrato do mesmo comprador e código</small></div>

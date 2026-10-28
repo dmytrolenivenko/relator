@@ -20,9 +20,9 @@ import { nf, pct, receiptItems, yearLabel } from './barometro.util';
       <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano do contrato" [tabsOnPhone]="true" (pick)="picked.set(+$event)" />
       @if (all(); as a) {
         <div class="strip">
-          <div><span class="strip-n">{{ a.median ?? '—' }} dias</span><span class="strip-l">mediana até à primeira modificação publicada</span></div>
-          <div><span class="strip-n">{{ pct(a.within, a.timed) }}</span><span class="strip-l">com a primeira modificação até {{ it.within }} dias</span></div>
-          <div><span class="strip-n">{{ pct(a.termLonger, a.termWith) }}</span><span class="strip-l">com prazo de execução superior ao inicial</span></div>
+          <div><span class="strip-n">{{ a.median ?? '—' }} dias</span><span class="strip-l">mediana até à 1.ª modificação</span></div>
+          <div><span class="strip-n">{{ pct(a.within, a.timed) }}</span><span class="strip-l">1.ª modificação até {{ it.within }} dias</span></div>
+          <div><span class="strip-n">{{ pct(a.termLonger, a.termWith) }}</span><span class="strip-l">com prazo mais longo</span></div>
         </div>
         <ul class="sentences">
           <li>{{ nf(a.contracts) }} contratos de {{ year() }} com pelo menos uma modificação publicada. Em metade a primeira veio até {{ a.median ?? '—' }} dias depois da assinatura; em três quartos até {{ a.p75 ?? '—' }}.</li>

@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { pageTitle } from '../../core/page-title';
 import { HistoryComponent } from '../history/history.component';
 import { HowComponent } from '../how/how.component';
+import { MethodComponent } from '../method/method.component';
 import { SourcesComponent } from '../sources/sources.component';
 import { AboutTextComponent } from './about-text.component';
 
@@ -11,15 +12,16 @@ import { AboutTextComponent } from './about-text.component';
 const TABS = [
   { id: '', label: 'Sobre' },
   { id: 'como-funciona', label: 'Como funciona' },
+  { id: 'metodo', label: 'Método' },
   { id: 'fontes', label: 'Fontes' },
   { id: 'historico', label: 'Histórico' }
 ] as const;
 
-/** "Sobre": the site, the method, the files it uses now, and every file it ever archived. One tab at a time. */
+/** "Sobre": the site, how it works, the method (cadence, rules, limits, errors), the files it uses now, and every file it ever archived. One tab at a time. */
 @Component({
   selector: 'vp-about',
   standalone: true,
-  imports: [RouterLink, AboutTextComponent, HowComponent, SourcesComponent, HistoryComponent],
+  imports: [RouterLink, AboutTextComponent, HowComponent, MethodComponent, SourcesComponent, HistoryComponent],
   template: `
     <h1>Sobre o Relator.pt</h1>
     <nav class="view-tabs" aria-label="Secções de Sobre">
@@ -30,6 +32,7 @@ const TABS = [
 
     @switch (tab().id) {
       @case ('como-funciona') { <vp-how /> }
+      @case ('metodo') { <vp-method /> }
       @case ('fontes') { <vp-sources /> }
       @case ('historico') { <vp-history /> }
       @default { <vp-about-text /> }

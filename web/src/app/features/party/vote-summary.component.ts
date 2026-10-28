@@ -35,7 +35,8 @@ import { ptDate, voteItems } from '../votes/vote-receipts';
   `,
   styles: `
     :host { display: grid; gap: 6px; }
-    .open { margin-left: auto; font-weight: 600; text-decoration: none; }
+    /* In the line after the receipt, like the other items: pushed right, it wrapped alone to the far edge of a full line. */
+    .open { font-weight: 600; text-decoration: none; white-space: nowrap; }
     .open:hover { text-decoration: underline; }
   `
 })

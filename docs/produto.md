@@ -11,7 +11,7 @@ written here, or in the three documents below, is not decided.
 | How is it built? | [`arquitetura.md`](arquitetura.md): pipeline, site, design rules, the backend |
 | How is every value proved? | [`verificabilidade.md`](verificabilidade.md) |
 
-Competitors last checked: **21 Oct 2026** (re-check monthly and update this date).
+Competitors last checked: **28 Oct 2026** (re-check monthly and update this date). Full comparison with oparlamento.pt: [`concorrente-oparlamento.md`](concorrente-oparlamento.md).
 
 ---
 
@@ -64,7 +64,7 @@ members; newsrooms pay for data; grants and schools fund Vota tu and the explain
 
 | Who | What it is | For us |
 |---|---|---|
-| **oparlamento.pt** | Independent, anonymous, since ~Sep 2026. 16,190 votes (XII–XVII), who votes with whom, 7,441 deputies, debates with video, petitions, agenda, free CSV and API | **Main competitor.** Owns Parliament data: we leave that ground |
+| **oparlamento.pt** | Independent, anonymous, since ~Sep 2026. 16,214 votes (XII–XVII), who votes with whom, 7,441 deputies, debates with video, petitions, agenda, free CSV and API | **Main competitor.** Owns Parliament data: we leave that ground |
 | quemvotou.pt | One person, donations. AI summaries, attendance, one quiz, weekly newsletter | Civic only |
 | LegisMotion | Parliament + Diário da República + contracts search; alerts at €2.99–5.99 | Sets the price ceiling for plain alerts |
 | votacoes.pt | Party positions in Parliament's votes | Same ground as oparlamento.pt |
