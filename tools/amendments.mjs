@@ -33,6 +33,13 @@ const budgets = [];
 for (const f of files) {
   const year = yearOfFile(f.fileName);
   const buf = await download(f.url);
+  // Parliament opens each budget year's file before its first amendment: on 28 Oct 2026 the 2027 one held the four letters "null".
+  // That is "no amendments yet", not a format change: the year is left out (nothing published for it, no receipt for an empty file).
+  // Any other shape still stops the step below, as before.
+  if (parseJson(buf) === null) {
+    console.log(`amendments ${year}: o ficheiro oficial está vazio (null): ainda não há propostas de alteração. Ano não publicado.`);
+    continue;
+  }
   const id = `ar-oe-alteracoes-${year}`;
   sources.push(keepRaw(f.fileName, buf, {
     id, name: `Assembleia da República · Orçamento do Estado ${year}: propostas de alteração`, page: folder.page, url: f.url,
