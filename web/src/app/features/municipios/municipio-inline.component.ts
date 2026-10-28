@@ -115,7 +115,7 @@ export class MunicipioInlineComponent {
       return { q, note, value: fmt(x.value), pct: 100 * v / max, tick: 100 * r / max, vs, ref: `Mediana: ${fmt(x.p50)} · 8 em 10 entre ${fmt(x.p10)} e ${fmt(x.p90)}` };
     };
     return [
-      line('Sem concurso', m.directShare, this.pct, 'Depende do que compra: veja abaixo de 5 000 €'),
+      line('Sem concurso', m.directShare, this.pct, 'Depende do que compra'),
       line('Abaixo de 5 000 €', m.smallShare, this.pct, 'Contratos pequenos'),
       line('Dias até publicar', m.publishDays, this.days, 'Mediana')
     ];

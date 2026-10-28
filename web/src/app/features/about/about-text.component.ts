@@ -8,8 +8,8 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <header>
-      <p class="lede">O Relator.pt mostra partidos, deputados e votações da Assembleia da República e os partidos registados
-         no Tribunal Constitucional, a partir dos ficheiros oficiais. Cada número tem a sua fonte.</p>
+      <p class="lede">O Relator.pt mostra o que decide o Parlamento, para onde vai o dinheiro público e quem é ouvido nas leis,
+         a partir dos ficheiros oficiais. Cada número tem a sua fonte.</p>
     </header>
 
     <div class="band">
@@ -21,16 +21,20 @@ import { RouterLink } from '@angular/router';
     <section>
       <h2>Como tratamos os dados</h2>
       <ul>
-        <li>Os ficheiros são descarregados todos os dias dos sites oficiais, por um programa. Nenhum dado é escrito à mão.</li>
+        <li>Os ficheiros são descarregados dos sites oficiais por um programa, todos os dias ou uma vez por mês, conforme a fonte
+            (<a routerLink="/sobre" fragment="metodo">Método</a>). Nenhum dado é escrito à mão.</li>
         <li>Antes de publicar, o programa verifica cada ficheiro. Se um ficheiro oficial não puder ser lido por inteiro, nada é publicado:
             o site continua com os dados anteriores e mostra a data em que foram verificados.</li>
         <li>Se um valor mudar, face à versão anterior do ficheiro oficial, mais do que os limites que o programa verifica (por exemplo, uma votação que deixa de
             estar no ficheiro, ou uma contagem que desce para menos de metade ou passa a mais do dobro), é publicado tal como o ficheiro o dá, com uma nota que indica o valor anterior.</li>
         <li>Guardamos uma cópia inalterada de cada ficheiro oficial num arquivo. Quando disponível, o botão
             <span class="chip">fonte</span> tem a ligação para essa cópia.</li>
-        <li>Nenhum valor, título ou resumo é gerado por inteligência artificial.</li>
+        <li>Nenhum valor, título ou voto é gerado por inteligência artificial. A IA é usada num só sítio: o resumo em linguagem simples do texto
+            dos Projetos e Propostas de Lei, marcado como automático, com a página do texto oficial em cada frase
+            (<a routerLink="/sobre" fragment="metodo">regras</a>).</li>
       </ul>
-      <p><a routerLink="/sobre" fragment="como-funciona">Como funciona, passo a passo</a></p>
+      <p><a routerLink="/sobre" fragment="como-funciona">Como funciona, passo a passo</a> ·
+         <a routerLink="/sobre" fragment="metodo">Regras, limites e erros corrigidos</a></p>
     </section>
 
     <section>
@@ -47,7 +51,9 @@ import { RouterLink } from '@angular/router';
     <section>
       <h2>Privacidade</h2>
       <ul>
-        <li>O site não usa cookies e não mede visitas. No teu navegador fica guardado só o último círculo eleitoral que escolheste na página inicial.</li>
+        <li>O site não usa cookies. Contamos as páginas vistas sem guardar o endereço IP nem nada que ligue duas visitas
+            (<a routerLink="/privacidade">o que contamos</a>).</li>
+        <li>O que escolhes seguir, os teus resultados do Vota tu e o teu círculo eleitoral ficam só no teu navegador. Nunca nos são enviados.</li>
         <li>A ligação para partilhar o Vota tu contém só as tuas respostas e as opções que escolheste, sem dados pessoais.
             Quem abrir a ligação vê essas respostas.</li>
         <li>As letras do site são servidas pelo próprio site, não por um serviço externo.</li>
@@ -70,6 +76,8 @@ import { RouterLink } from '@angular/router';
             devendo apenas ser mencionada a fonte (Assembleia da República)"
             · <a href="https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx" target="_blank" rel="noopener">ver na página oficial ↗</a></li>
         <li>Lista de partidos do Tribunal Constitucional e glossário da Assembleia da República: a página oficial não indica licença.</li>
+        <li>As outras fontes (Portal BASE, Entidade Orçamental, fundos europeus, SIOE, Comissão Europeia): a licença de cada ficheiro está em
+            <a routerLink="/sobre" fragment="fontes">Fontes</a>.</li>
         <li>Tipo de letra Schibsted Grotesk: <a href="/fonts/OFL.txt" target="_blank" rel="noopener">SIL Open Font License</a>.</li>
       </ul>
     </section>

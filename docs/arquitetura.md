@@ -55,8 +55,13 @@ Three rules hold across all of it:
 | `budget.mjs` | `budget.json` | State Budget: Entidade Orçamental files and Parliament's amendments |
 | `contracts.mjs` | `contratos/<ano>.json`, `contratos/index.json` | Portal BASE totals by year; individuals summed in one line, never named; refreshed monthly |
 | `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the same BASE zips as `contracts.mjs` with a receipt on every number; the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
+| `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every Projeto and Proposta de Lei that moved in the last 90 days, by `claude-sonnet-5-5` over the PDF with citations on; each sentence cites its page and is checked in code (citation, numbers in the cited excerpt, length by page count) before it is kept. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. First fill: `resumos_batch` on a manual run (Message Batches, half price). Choice of model and prompt: [`ai-bakeoff.md`](ai-bakeoff.md) |
 | `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
 | `summary.mjs`, `history.mjs`, `archive.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `archive.json`, `sitemap.xml` | Home numbers, the permanent archive (R2, locked) and its page, the sitemap, data flags |
+
+**Dependencies.** Until 28 Oct 2026 the pipeline had none (Node built-ins only). It now has one: `@anthropic-ai/sdk`,
+pinned to an exact version in the root `package.json`/`package-lock.json`, installed in CI with `npm ci --ignore-scripts`
+(no package's install script ever runs), and imported only by `resumos.mjs`. The tests do not load it.
 
 Receipts are keyed by dataset **and exact bytes** (`ar-base:da13f3f1e596`), and each raw copy is named by its
 fingerprint, so files built at different moments never stand in for each other.

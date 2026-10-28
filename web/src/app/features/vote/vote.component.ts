@@ -2,12 +2,13 @@ import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { noIndex, pageTitle } from '../../core/page-title';
+import { voteDescription, voteName } from '../../core/seo-text';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { BudgetService } from '../../core/budget.service';
 import { VotesService } from '../../core/votes.service';
 import { VoteCardComponent } from '../votes/vote-card.component';
 import { PercursoComponent } from '../initiatives/percurso.component';
-import { ptDate } from '../votes/vote-receipts';
+import { ResumoComponent } from '../initiatives/resumo.component';
 import { FLAGS } from '../../core/flags/flag-catalog';
 import { flagSegments, flagVars } from '../../core/flags/flag-text';
 import { FlagTextComponent } from '../../core/flags/flag-text.component';
@@ -16,11 +17,13 @@ import { FlagTextComponent } from '../../core/flags/flag-text.component';
 @Component({
   selector: 'vp-vote',
   standalone: true,
-  imports: [RouterLink, VoteCardComponent, CheckedTagComponent, FlagTextComponent, PercursoComponent],
+  imports: [RouterLink, VoteCardComponent, CheckedTagComponent, FlagTextComponent, PercursoComponent, ResumoComponent],
   template: `
     @if (file(); as f) {
       @if (vote(); as v) {
         <vp-vote-card [vote]="v" [parties]="f.parties" [linkTitle]="false" />
+        <!-- E3: the law's text in plain words, under its official title (laws only; nothing for other votes). -->
+        <vp-resumo [iniId]="v.iniId" />
         @if (changedNote(); as s) {
           <p class="flag-note"><vp-flag-text [segments]="s" [href]="v.links.official" /></p>
         }
@@ -76,10 +79,10 @@ export class VoteComponent {
   });
 
   private readonly title = pageTitle(
-    () => this.file() ? (this.vote() ? `${this.vote()!.type.value} ${this.vote()!.number}` : 'Votação não encontrada') : null,
+    () => this.file() ? (this.vote() ? voteName(this.vote()!.type.value, this.vote()!.number) : 'Votação não encontrada') : null,
     () => {
       const v = this.vote();
-      return v ? `${v.result.value ?? 'Votação'} na generalidade a ${ptDate(v.dates.generalidade)}: ${v.title.value}` : null;
+      return v ? voteDescription(v.result.value, v.dates.generalidade, v.title.value) : null;
     }
   );
   private readonly notFound = noIndex(() => !!this.file() && !this.vote());

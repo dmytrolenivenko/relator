@@ -74,8 +74,7 @@ Decisions:
 
 Game decisions:
 
-- **Question text:** official title, word for word. A plain-language summary (E3) comes labelled, official title
-  underneath.
+- **Question text:** official title, word for word. The plain-language summaries (E3) are not used in the games.
 - **Scoring (`web/src/app/core/scoring.ts`):** same = 2, neutral vs one side = 1, opposite = 0; agree = for,
   disagree = against, neutral = abstain; skipped questions don't count; a group absent, split or not in the line gets
   no points and no maximum; % = points ÷ (2 × questions that count). Count double: points and maximum twice. One
@@ -95,7 +94,7 @@ Game decisions:
 | 1.17 | "A semana no Parlamento": the week's contested law votes, "new since last time" in this browser | ✅ | Iniciativas |
 | E2.0 | **Percurso (26 Oct 2026)**: where every initiative is on its route, free. Every list that shows an initiative or its vote (vote and initiative rows: /votacoes, /iniciativas, home, party pages, search) has one line: a block per stage, the stage in words, "etapa 4 de 7 · último passo há N dias", or the day it ended. The initiative's page and its vote's page show the whole route, stage by stage, every official phase and every vote with each group's position. One fixed rule (`tools/lib/stages.mjs`, STAGE_RULE in the receipts): the ~70 official phase names by exact name to 7 stages, one route per type (laws 7 stages, resolutions 4, treaties 5, deliberations 3, apreciações 4); ended = withdrawn, not admitted, published (DR/DAR) or rejected in the latest deciding vote. A new phase name: an `unreadable` flag, shown without a stage. Daily, from the Iniciativas file alone | ✅ | Iniciativas |
 | E2 | Follow a law (from filing to the Diário da República): free, kept **in the browser**; the stage changes it shows come from E2.0. Then **paid**: an SMS or email when a followed initiative changes stage | 🆕 | Iniciativas |
-| E3 | Plain-language summary of each initiative, labelled, official title underneath | 🆕 | AI over the official text |
+| E3 | **Plain-language summary (28 Oct 2026)** of the official text of each Projeto and Proposta de Lei that moved in the last 90 days: a closed fold "Resumo em linguagem simples" under the official title on `/iniciativa/:id` and `/votacao/:id`, "pág. N" after each sentence (links to the PDF page), the label "Resumo automático, feito por IA (Claude Sonnet 5.5). Pode conter erros. Só o texto oficial faz fé.", the receipt with model, prompt version, the exact prompt and the PDF's fingerprint; in the prerendered HTML too, never in the description or share tags. Made in the daily run (`tools/resumos.mjs`), checked in code (every sentence cites a page, every number is in the cited excerpt, 2–4 sentences/70 words up to 20 pages, 3–7/150 above); fails = nothing shown, retried up to 3 times. Over 100 pages: "texto demasiado longo para resumir". A replaced text loses its old summary at once. Not for votes, resolutions, debates, hearings, contributions, budget amendments or Vota tu. Model and prompt chosen in [`ai-bakeoff.md`](ai-bakeoff.md). Live once the `ANTHROPIC_RELATOR_API_KEY` secret is set and the first fill has run | 🟡 | AI over the official text (Iniciativas: IniLinkTexto) |
 | E4 | "A semana no Parlamento" as a free weekly email, the same for everyone | 🆕 | Iniciativas |
 | E5 | School pack for Cidadania e Desenvolvimento: lesson plans around the explainer and games | 🆕 | – |
 
@@ -244,8 +243,8 @@ Later packs, each only a set of tags: suppliers to municípios, energy, health a
 | X3 | Receipt on every value (`Fact<T>` + `SourceRef`), one side panel, computed values show their arithmetic | ✅ |
 | X4 | Permanent archive: every official file by fingerprint, "Histórico" page (`tools/archive.mjs`) | ✅ |
 | X5 | Daily automatic refresh at 05:00 (`deploy-prod.yml`) | ✅ |
-| X6 | SEO: canonical URLs, sitemap, a page per record ([`arquitetura.md`](arquitetura.md) design rule 20, [`seo.md`](seo.md)) | ✅ |
-| X7 | Methodology: "Como funciona" in `/sobre`, formulas in each receipt | 🟡 |
+| X6 | SEO: canonical URLs, sitemap, a page per record ([`arquitetura.md`](arquitetura.md) design rule 20, [`seo.md`](seo.md)); **28 Oct 2026: every Parliament page and the 10,000 biggest companies written as HTML at build time (`tools/prerender.mjs`), plus `llms.txt`** | ✅ |
+| X7 | Methodology: "Como funciona" and **Método** (28 Oct 2026: when each source is read, the main counting rules, what the data cannot say, the AI rules, errors found and fixed; `/metodologia` opens it) in `/sobre`, formulas in each receipt; Fontes lists every area's files, grouped | ✅ |
 | X8 | Tests, starting with `scoring.ts` | 🆕 |
 | X9 | Cookie-free analytics and a feedback link | 🆕 |
 

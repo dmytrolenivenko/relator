@@ -4,6 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ActivityService } from '../../core/activity.service';
 import { noIndex, pageTitle } from '../../core/page-title';
+import { partyDescription } from '../../core/seo-text';
 import { TermComponent } from '../../core/glossary/term.component';
 import { ActivityFile, Initiative, PartyActivity } from '../../core/models/activity.models';
 import { Position, Vote } from '../../core/models/vote.models';
@@ -18,9 +19,10 @@ import { NO_THEME_LABEL, allyItems, closestItems, contestedItems, lawItems, prof
 import { InitiativeListComponent } from './initiative-list.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { VoteListComponent } from './vote-list.component';
+import { LIST_PAGE } from '../../core/list-page';
 
 /** Rows shown in a pair's list before "Ver todas" (same as every other list on the page). */
-const ALLY_PAGE = 5;
+const ALLY_PAGE = LIST_PAGE;
 const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x === 'C' || x === 'A';
 
 /** One party: identity, seats, leader, deputies by district, what it proposes, who it votes with. */
@@ -45,9 +47,7 @@ export class PartyComponent {
     () => {
       const p = this.party();
       if (!p) return null;
-      return p.inParliament
-        ? `${p.name.value} (${p.code}) na Assembleia da República: como vota, o que propõe e os seus deputados, com a fonte de cada número.`
-        : `${p.name.value} (${p.code}): registo no Tribunal Constitucional, com a fonte de cada dado.`;
+      return partyDescription(p.name.value, p.code, p.inParliament);
     }
   );
   private readonly notFound = noIndex(() => this.loaded() && !this.party());

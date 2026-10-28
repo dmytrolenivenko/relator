@@ -17,16 +17,17 @@ import { FinHeadComponent } from './fin-head.component';
 import { FinCount, FinCountsComponent } from './fin-counts.component';
 import { FinNextComponent } from './fin-next.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { LIST_PAGE } from '../../core/list-page';
 
 /** Positions in a row (EntidadesLista). */
 const NIF = 0, NAME = 1, BC = 2, BE = 3, SC = 4, SE = 5, TYPE = 8, MIN = 9, UNIT = 10, FP = 11, FC = 12;
 /** Rows per screenful. */
-const FIRST = 10, PAGE = 10;
+const FIRST = LIST_PAGE, PAGE = LIST_PAGE;
 /** Rows shown under each group heading; the rest is one click (the group becomes a filter). */
 const GROUP_ROWS = 5;
 /** By amount or count only: a named company or body is never ranked by a rate (rule 27). */
 const ORDERS = [{ key: 'valor', label: 'Maior valor' }, { key: 'contratos', label: 'Mais contratos' }];
-const FUNDS_RULE = 'Fundos europeus pagos = PRR pago (beneficiário final ou direto) + PT2030 fundo pago, pelo NIF; ao lado, o contratado (PRR) mais o aprovado (PT2030). Só as entidades com página (3 contratos ou mais).';
+const FUNDS_RULE = 'Fundos europeus pagos = PRR pago (beneficiário final ou direto) + PT2030 fundo pago, pelo NIF; ao lado, o contratado (PRR) mais o aprovado (PT2030). Só as entidades com página (3 contratos ou mais, ou 1 M€ ou mais).';
 const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empresa ou organismo: compra = como adjudicante, vende = como adjudicatário (com vários adjudicatários, o preço reparte-se por igual). Ajuste direto: sem contar contratos ao abrigo de acordo-quadro; a percentagem só se mostra com pelo menos 30 contratos. Ministério e tipo de unidade: como o SIOE (DGAEP) os escreve, pelo NIPC igual ao NIF; sem correspondência: «Fora do SIOE».';
 
 /**
@@ -120,7 +121,7 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
             <p class="hits" role="status" data-loading>A carregar a lista completa…</p>
           } @else {
           <p class="hits" role="status"><b>{{ nf(total()) }}</b> {{ total() === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(allCount()) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} com mais {{ orderUnit() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} }
-            <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida e cada linha abre a página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
+            <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos ou 1 M€ em contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida e cada linha abre a página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
           }
           <ng-template #row let-r>
             <li class="emp">
@@ -369,7 +370,7 @@ export class EntidadesComponent {
     const d = this.data();
     if (!d) return [];
     return [
-      { n: nf(this.allCount()), label: 'Entidades', info: 'Com pelo menos 3 contratos públicos em ' + d.years.join(' e ') + (d.withFunds ? ', ou que receberam fundos europeus (PRR, Portugal 2030)' : '') + ': cada uma tem a sua página.' },
+      { n: nf(this.allCount()), label: 'Entidades', info: 'Com pelo menos 3 contratos públicos (ou 1 M€ em contratos) em ' + d.years.join(' e ') + (d.withFunds ? ', ou que receberam fundos europeus (PRR, Portugal 2030)' : '') + ': cada uma tem a sua página.' },
       { n: nf(this.facets().papel[1]), label: 'Compram', info: 'Entidades que compraram como adjudicantes no Portal BASE: organismos públicos e também misericórdias, escolas privadas e empresas que contratam por concurso público.' },
       { n: nf(this.facets().papel[2]), label: 'Vendem', info: 'Empresas e organismos que venderam em contratos públicos (como adjudicatários). Uma entidade pode comprar e vender.' }
     ];

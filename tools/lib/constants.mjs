@@ -58,6 +58,9 @@ export const PAGE_YEARS = [2025, 2026];
 export const PAGEABLE_PREFIXES = ['5', '6', '71', '72', '98', '99'];
 // A page needs this many contracts (as buyer or supplier, one contract counted once) in 2025+2026: 20,003 pages (22 Oct 2026).
 export const PAGE_MIN_CONTRACTS = 3;
+// ...or this many euros on one side (buyer or supplier), however few contracts: a 1.7 bn EUR concession is one contract and must
+// not print "sem página" at the top of its buyer's chart (28 Oct 2026, AVAN Norte under Infraestruturas de Portugal).
+export const PAGE_MIN_EUROS = 1_000_000;
 export const PAGE_TOP_COUNTERPARTS = 100;
 export const PAGE_TOP_CONTRACTS = 10;
 /** Legal grounds of direct awards listed on a buyer page (D3.4, v1.1); the rest go into one closing line. */
@@ -202,7 +205,7 @@ export const STOP = {
 export const RETENTION_DAYS = 90;
 export const TAKEDOWN_FILE = 'tools/takedown.json';
 // Bump when a rule changes the numbers: a published derived/ built under an older version is rebuilt at once.
-export const DERIVED_RULES_VERSION = 10; // 10: EU funds (D4) on the entity pages, funds-only pages for recipients without contracts, fundos.json, two fund columns in entidades-lista.json; 9: agenda/painel.json (cross-filter cells + biggest contracts); 8: agenda/index.json outlook gains pairs (who buys from whom), months (when it ends, by award kind) and a kinds count per district; 7: B11–B15 (publication, modifications over time, discount by bidders, committed future, local elections); 6: entidades-lista.json, entity ending/topCategories/buyerType; 5: agenda/perfis.json (buyer type, buyer history, holder volume); 4: agenda/index.json outlook (O meu mercado before a choice); 3: categorias.json (one market per CPV division); 2: grounds of direct awards (v1.1), modifications on rows (v1.2), supplier direct-award share
+export const DERIVED_RULES_VERSION = 11; // 11: a page also for 1 M€ or more in contracts (PAGE_MIN_EUROS), however few; 10: EU funds (D4) on the entity pages, funds-only pages for recipients without contracts, fundos.json, two fund columns in entidades-lista.json; 9: agenda/painel.json (cross-filter cells + biggest contracts); 8: agenda/index.json outlook gains pairs (who buys from whom), months (when it ends, by award kind) and a kinds count per district; 7: B11–B15 (publication, modifications over time, discount by bidders, committed future, local elections); 6: entidades-lista.json, entity ending/topCategories/buyerType; 5: agenda/perfis.json (buyer type, buyer history, holder volume); 4: agenda/index.json outlook (O meu mercado before a choice); 3: categorias.json (one market per CPV division); 2: grounds of direct awards (v1.1), modifications on rows (v1.2), supplier direct-award share
 export const FLAGS = {
   refresh: 'VP_DERIVED_REFRESH',    // =1 rebuilds even when derived/ is as new as contratos/
   sioe: 'VP_SIOE',                  // =0 skips the SIOE export (on by default: the licence answer is not awaited, user 22 Oct 2026)

@@ -24,6 +24,10 @@ on:
         description: "Deploy the site code with the data already committed: no download, no archive, no history (e.g. while an official file is wrong)"
         type: boolean
         default: false
+      resumos_batch:
+        description: "AI summaries, first fill: every law that moved in the last 90 days, in one Message Batch (half price; waits up to ~3 h). Daily runs do not need it"
+        type: boolean
+        default: false
   # release = the live site: a merge master → release goes live. The job's own data commit does not
   # trigger this (pushes made with GITHUB_TOKEN never start workflows), so there is no loop.
   push:
@@ -40,7 +44,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # A first fill of the AI summaries waits for a Message Batch (usually under an hour): more room only then.
+    timeout-minutes: ${{ inputs.resumos_batch && 240 || 60 }}
     steps:
       # Always the live branch, whatever started the run. No token left in .git/config: npm runs
       # third-party install scripts later; only the commit step gets the token, for its push.
@@ -53,7 +58,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+
+      # The pipeline's one dependency: the Anthropic SDK (pinned in package-lock.json) for tools/resumos.mjs. --ignore-scripts:
+      # nothing a package ships runs here.
+      - name: 'Install the pipeline dependency (Anthropic SDK)'
+        run: npm ci --ignore-scripts
 
       - name: '1/10 · Check the data rules (npm test)'
         id: tests
@@ -73,8 +85,8 @@ jobs:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
 
-      # Opens as 12 collapsible blocks "── [n/12] script.mjs — what it does": the failing one stays open, with the script's own error.
-      - name: '4/10 · Download official data, rebuild it, archive raw copies (12 scripts)'
+      # Opens as 13 collapsible blocks "── [n/13] script.mjs — what it does": the failing one stays open, with the script's own error.
+      - name: '4/10 · Download official data, rebuild it, archive raw copies (13 scripts)'
         id: data
         if: ${{ !inputs.skip_data }}
         run: npm run data
@@ -85,6 +97,11 @@ jobs:
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
           VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
           VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
+          # Only tools/resumos.mjs receives it: run.mjs removes it from every other step's environment.
+          ANTHROPIC_RELATOR_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
+          VP_RESUMOS_BATCH: ${{ inputs.resumos_batch && '1' || '' }}
+          VP_RESUMOS_MAX: ${{ inputs.resumos_batch && '400' || '50' }}
+          VP_RESUMOS_MAX_USD: ${{ inputs.resumos_batch && '10' || '3' }}
 
       # A day the data changed: a copy of the ready data in R2 (history/<date>/), for statistics over
       # the years. Runs every day anyway, to rewrite the list of saved days (history.json).
@@ -179,7 +196,7 @@ jobs:
             echo '| Step | Result | If it failed |'
             echo '|---|---|---|'
             echo '| 1 Data rules (npm test) | ${{ steps.tests.outcome }} | a rule broke: fix the code; nothing was downloaded |'
-            echo '| 4 Official data | ${{ steps.data.outcome }} | an official site is down or a file changed: open the step, find the failing `── [n/12]` block. The site keeps yesterday data |'
+            echo '| 4 Official data | ${{ steps.data.outcome }} | an official site is down or a file changed: open the step, find the failing `── [n/13]` block. The site keeps yesterday data |'
             echo '| 5 History (R2) | ${{ steps.history.outcome }} | R2 bucket or VP_R2_* secrets |'
             echo '| 6 Commit data | ${{ steps.commit.outcome }} | push to release refused (branch protection?) |'
             echo '| 7 Build | ${{ steps.build.outcome }} | Angular build error; the log names the file |'

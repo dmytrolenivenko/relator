@@ -24,14 +24,16 @@ const SHORT_TITLE = 170;
     @if (vote(); as v) {
       <div class="card" [class.done]="answer()">
         <p class="meta"><span>Votada a {{ date(v.dates.generalidade) }}</span><span>{{ i() + 1 }} de {{ pool().length }}</span></p>
-        <p class="t">{{ v.title.value }}</p>
+        <p class="t">{{ v.title.value.trim() }}</p>
         @if (answer(); as a) {
           <div class="out" aria-live="polite">
-            <p class="big">{{ same().length ? seatsSame() + ' deputados votaram como tu.' : 'Nenhum partido votou como tu.' }}</p>
-            <p class="sm">Resultado: <b>{{ v.result.value ?? 'a fonte não indica' }}</b> · Proposta por {{ authors(v) }}</p>
-            @if (same().length) {
-              <p class="with">@for (k of same(); track k) { <span class="chip"><span class="dot" [style.--c]="color(k)"></span>{{ k }}</span> }</p>
-            }
+            <div class="res">
+              <p class="big">{{ same().length ? seatsSame() + ' deputados votaram como tu.' : 'Nenhum partido votou como tu.' }}</p>
+              <p class="sm">Resultado: <b>{{ v.result.value ?? 'a fonte não indica' }}</b> · Proposta por {{ authors(v) }}</p>
+              @if (same().length) {
+                <p class="with">@for (k of same(); track k) { <span class="chip"><span class="dot" [style.--c]="color(k)"></span>{{ k }}</span> }</p>
+              }
+            </div>
             <div class="nx">
               <button type="button" class="b wh" (click)="next()">Próxima lei ›</button>
               <a class="b ghost" [routerLink]="['/votacao', v.id]">Ver a votação</a>
@@ -42,74 +44,47 @@ const SHORT_TITLE = 170;
             @for (o of answers; track o.pos) { <button type="button" (click)="pick(o.pos)">{{ o.label }}</button> }
           </div>
         }
-        <a class="play" routerLink="/vota-tu">
-          <span class="pk" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 4.5v11l9-5.5z" fill="currentColor"/></svg></span>
-          <span class="pt"><b>Joga o Vota tu</b><span>3 jogos com leis reais · descobre o teu partido</span></span>
-          <span class="go" aria-hidden="true">→</span>
-        </a>
       </div>
     }
   `,
   styles: `
-    :host { display: block; }
-    .card { border-radius: 18px; padding: 22px; color: #fff; background: linear-gradient(160deg, var(--game), var(--game-2)); box-shadow: 0 18px 40px -22px #046a38aa; }
-    .meta { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 12.5px; opacity: .78; }
-    .t { margin: 10px 0 18px; font-size: 19px; font-weight: 700; line-height: 1.32; }
+    :host { display: block; min-width: 0; }
+    /* The question in the game's green, next to the seats: the law on top, the three answers below; the result replaces them. */
+    .card { display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; height: 100%; padding: 28px; border-radius: 20px; color: #fff; background: linear-gradient(160deg, var(--game), var(--game-2)); }
+    .meta { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 13.5px; opacity: .78; }
+    .t { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; text-wrap: pretty; }
+    /* Answers and result sit at the foot of the card. */
+    .ch, .out { margin-top: auto; }
     .ch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .ch button { min-height: 48px; border: 0; border-radius: 12px; background: #ffffff24; color: #fff; font: 700 15px var(--sans); cursor: pointer; transition: background .15s, color .15s; }
-    .ch button:hover, .ch button:focus-visible { background: #fff; color: var(--green); outline: none; }
-    .big { margin: 0 0 6px; font-size: 21px; font-weight: 800; line-height: 1.2; }
-    .sm { margin: 0 0 10px; font-size: 14.5px; opacity: .9; }
-    .with { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+    .ch button { min-height: 60px; padding: 0 10px; border: 0; border-radius: 14px; background: #ffffff24; color: #fff; font: 700 17px var(--sans); cursor: pointer; transition: background .15s, color .15s, transform .12s; }
+    .ch button:hover, .ch button:focus-visible { background: #fff; color: var(--green); outline: none; transform: translateY(-2px); }
+    .out { display: grid; gap: 14px; padding-top: 14px; border-top: 1px solid #ffffff33; }
+    .big { margin: 0 0 4px; font-size: 28px; font-weight: 800; line-height: 1.15; }
+    .sm { margin: 0; font-size: 14.5px; opacity: .9; }
+    .with { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
     .chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
-    .nx { display: flex; flex-wrap: wrap; gap: 10px; }
+    .nx { display: flex; flex-wrap: wrap; gap: 8px; }
     .b { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font: 700 14.5px var(--sans); text-decoration: none; cursor: pointer; }
     .b.wh { border: 0; background: #fff; color: var(--green); }
     .b.ghost { border: 1.5px solid #ffffff88; color: #fff; background: none; }
     .b.ghost:hover { border-color: #fff; }
-    /* The way into the game: a white row at the foot of the card, the explainer link's shape (14px radius, disc, title, arrow). */
-    .play { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; align-items: center; margin-top: 18px; padding: 12px 18px 12px 12px;
-      border-radius: 14px; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 6px 18px -8px #0006; transition: transform .15s, box-shadow .15s; }
-    .play:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -10px #0007; }
-    .play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-    .pk { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; }
-    .pk svg { width: 20px; height: 20px; margin-left: 2px; }
-    .pt { display: grid; gap: 1px; min-width: 0; }
-    .pt b { font-size: 18px; color: var(--green); line-height: 1.2; }
-    .pt span { font-size: 13.5px; color: var(--muted); }
-    .go { font-size: 22px; font-weight: 700; color: var(--green); transition: transform .15s; }
-    .play:hover .go { transform: translateX(3px); }
-    @media (prefers-reduced-motion: reduce) { .play, .play:hover, .play:hover .go { transition: none; transform: none; } }
-    /* Desktop: the card shares a row with the seats panel and takes its height; the game link sits at the foot. */
-    @media (min-width: 901px) {
-      .card { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; padding: 28px; }
-      .meta { font-size: 13.5px; }
-      .t { margin: 14px 0 26px; font-size: 26px; line-height: 1.25; }
-      .ch button { min-height: 60px; font-size: 17px; }
-      .big { font-size: 28px; }
-      .sm { margin-bottom: 14px; font-size: 16px; }
-      .with, .nx { margin-bottom: 4px; }
-      .play { margin-top: auto; }
-      .out, .ch { margin-bottom: 22px; }
+    @media (prefers-reduced-motion: reduce) { .ch button, .ch button:hover { transition: none; transform: none; } }
+    @media (max-width: 900px) {
+      .card { height: auto; padding: 20px; }
+      .t { font-size: 20px; }
+      .ch button { min-height: 50px; font-size: 16px; }
+      .big { font-size: 24px; }
     }
-    /* Phone: no green glow around the card; the pinned seats above it are the only thing that floats. */
-    @media (max-width: 900px) { .card { box-shadow: none; } }
-    /* Phone: the card shares one screen with the headline and the seats, so it is packed tighter. */
+    /* Phone: packed tighter, so the headline, the seats and the bar share a screen. */
     @media (max-width: 560px) {
-      .card { padding: 12px; border-radius: 14px; }
+      .card { padding: 14px; border-radius: 16px; gap: 10px; }
       .meta { font-size: 11px; }
-      .t { margin: 4px 0 10px; font-size: 15.5px; line-height: 1.28; }
-      .ch button { min-height: 42px; font-size: 14px; }
-      .big { font-size: 19px; }
-      .sm { margin-bottom: 8px; font-size: 12.5px; }
-      .with { margin-bottom: 10px; }
+      .t { font-size: 16px; line-height: 1.28; }
+      .ch button { min-height: 44px; padding: 0 6px; font-size: 14px; }
+      .big { font-size: 20px; }
+      .sm { font-size: 12.5px; }
       .b { min-height: 38px; }
-      .play { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; margin-top: 10px; padding: 7px 12px 7px 8px; border-radius: 11px; }
-      .pk { width: 30px; height: 30px; }
-      .pk svg { width: 14px; height: 14px; margin-left: 1px; }
-      .pt b { font-size: 14px; }
-      .pt span { font-size: 12px; line-height: 1.25; }
     }
   `
 })

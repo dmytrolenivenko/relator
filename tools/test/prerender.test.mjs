@@ -1,0 +1,130 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { STATIC_PAGES, deputyPage, entityPage, initiativePage, llmsTxt, partyPage, render, staticPage, votePage } from '../lib/prerender.mjs';
+import { deputyDescription, entityDescription, initiativeDescription, partyDescription, voteDescription } from '../../web/src/app/core/seo-text.ts';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+// The built index.html's head and body, as `ng build` writes them (the tags render() edits).
+const TEMPLATE = `<!doctype html><html lang="pt-PT"><head><title>Relator.pt</title>
+<meta name="description" content="Site description.">
+<meta property="og:title" content="Relator.pt">
+<meta property="og:description" content="Site description.">
+<meta property="og:url" content="https://relator.pt/">
+<base href="/"></head><body><vp-root></vp-root></body></html>`;
+
+const party = { code: 'PSD', slug: 'psd', inParliament: true, name: { value: 'Partido Social Democrata' }, seats: { value: 89 }, leader: { value: 'Hugo Soares' },
+  registeredOn: { value: '1975-01-17' }, deputies: [{ id: '4300', name: 'Hugo Soares', district: 'Braga' }] };
+const deputy = { id: '4300', name: { value: 'Hugo Soares' }, party: { value: 'PSD' }, district: { value: 'Braga' }, status: { value: 'Efetivo' } };
+const vote = { id: '193218', iniId: '377299', type: { value: 'Projeto de Resolução' }, number: '1288/XVII', title: { value: ' Pela valorização\n dos bombeiros ' }, description: null,
+  authors: { kind: 'grupo', names: ['PAN'] }, theme: { name: null }, dates: { generalidade: '2026-10-21' }, result: { value: 'Rejeitado' }, stage: { label: 'Rejeitada na generalidade' },
+  vote: { line: 'A Favor: CH, PAN\nContra:PSD\nAbstenção:PS', positions: { PSD: 'C', CH: 'F', PS: 'A', BE: 'M', L: 'X', JPP: null } }, links: { official: 'https://www.parlamento.pt/x' } };
+const initiative = { iniId: '377299', type: 'Projeto de Resolução', number: '1288/XVII', title: 'Pela valorização', entrada: '2026-09-25', status: 'Votação na generalidade (2026-10-21)',
+  url: 'https://www.parlamento.pt/y', authors: { groups: ['PAN'], other: null, committee: null, deputies: [] } };
+
+const text = html => html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+
+test('a page keeps the words the components give the tab: one source for both readers', () => {
+  const p = partyPage(party);
+  assert.equal(p.description, partyDescription('Partido Social Democrata', 'PSD', true));
+  assert.equal(deputyPage(deputy, 'XVII', c => (c === 'PSD' ? party : undefined)).description, deputyDescription('Hugo Soares', 'XVII'));
+  assert.equal(votePage(vote, new Set()).description, voteDescription('Rejeitado', '2026-10-21', 'Pela valorização dos bombeiros'));
+  assert.equal(initiativePage(initiative).description, initiativeDescription('Projeto de Resolução', '1288/XVII', '2026-09-25', 'PAN', 'Pela valorização'));
+  assert.equal(entityPage(['500006148', 'ABBOTT, LDA.', 0, 0, 272, 42444746, -1, 78, -1, -1, -1, 0, 0], [2025, 2026]).description, entityDescription('ABBOTT, LDA.', '500006148', false));
+});
+
+test('a vote page shows the official line as written and only the positions the file gives', () => {
+  const t = text(votePage(vote, new Set(['377299'])).body);
+  assert.match(t, /A Favor: CH, PAN Contra:PSD Abstenção:PS/);
+  assert.match(t, /PSD: contra/);
+  assert.match(t, /CH: a favor/);
+  assert.match(t, /PS: abstenção/);
+  assert.doesNotMatch(t, /BE:|L:|JPP:/, 'no single position (M, X, none): not written');
+  assert.match(votePage(vote, new Set(['377299'])).body, /href="\/iniciativa\/377299"/);
+  assert.doesNotMatch(votePage(vote, new Set()).body, /href="\/iniciativa\//, 'a link only to an initiative that has a page');
+});
+
+test('a law\'s AI summary goes in the page with its pages and label, never in the description or share tags', () => {
+  const resumos = {
+    377299: { link: 'https://app.parlamento.pt/t.pdf', modelLabel: 'Claude Sonnet 5.5', sentences: [{ text: 'Ficaria <proibido> X.', pages: [2] }, { text: 'Y mudaria.', pages: [3, 4] }] },
+    1: { link: 'https://app.parlamento.pt/l.pdf', tooLong: true, pages: 282 },
+    2: { link: 'https://app.parlamento.pt/f.pdf', failed: ['frase sem citação'] }
+  };
+  const ini = initiativePage(initiative, resumos);
+  const t = text(ini.body);
+  assert.match(t, /Resumo em linguagem simples Ficaria &lt;proibido&gt; X\. \(pág\. 2\) Y mudaria\. \(pág\. 3, 4\)/);
+  assert.match(t, /Resumo automático, feito por IA \(Claude Sonnet 5\.5\)\. Pode conter erros\. Só o texto oficial faz fé\./);
+  assert.match(ini.body, /Ficaria &lt;proibido&gt;/, 'the model\'s text is escaped like any other');
+  assert.equal(ini.description, initiativePage(initiative).description, 'the description stays the official one');
+  assert.doesNotMatch(render(TEMPLATE, ini).match(/<head>[\s\S]*<\/head>/)[0], /Ficaria|Resumo/);
+  assert.match(text(votePage(vote, new Set(), resumos).body), /Resumo em linguagem simples/);
+  assert.match(text(initiativePage({ ...initiative, iniId: '1' }, resumos).body), /Texto demasiado longo para resumir \(282 páginas\)/);
+  assert.doesNotMatch(initiativePage({ ...initiative, iniId: '2' }, resumos).body, /Resumo|frase sem citação/, 'a failed summary: nothing');
+  assert.doesNotMatch(initiativePage(initiative).body, /Resumo/);
+});
+
+test('a company page gives its own numbers, the years they cover and nothing it does not have', () => {
+  const t = text(entityPage(['500006148', 'ABBOTT, LDA.', 0, 0, 272, 42444746, -1, 78, -1, -1, -1, 0, 0], [2025, 2026]).body);
+  assert.match(t, /Como fornecedor \(2025–2026\) 272 contratos, 42 444 746 €/);
+  assert.doesNotMatch(t, /Como comprador|Fundos europeus/);
+  const f = entityPage(['509999999', 'Só fundos, SA', 0, 0, 0, 0, -1, -1, -1, -1, -1, 1000, 5000], [2025, 2026]);
+  assert.equal(f.description, entityDescription('Só fundos, SA', '509999999', true));
+  assert.match(text(f.body), /Fundos europeus \(PRR e Portugal 2030\) 5000 € contratados, 1000 € pagos/);
+  assert.match(text(f.body), /Fonte: Recuperar Portugal \(PRR\) e AD&amp;C \(Portugal 2030\)\. /, 'a funds-only page does not credit the contracts portal');
+  assert.match(text(entityPage(['500000001', 'X', 1, 5, 0, 0, -1, -1, -1, -1, -1, 0, 0], [2025, 2026]).body), /Fonte: IMPIC · Portal BASE\. /);
+});
+
+test('render writes title, description and address, escapes names, and puts the text inside vp-root', () => {
+  const html = render(TEMPLATE, partyPage({ ...party, name: { value: 'A & "B" <C>' } }));
+  assert.match(html, /<title>Relator\.pt · A &amp; &quot;B&quot; &lt;C&gt;<\/title>/);
+  assert.match(html, /<meta name="description" content="A &amp; &quot;B&quot; &lt;C&gt; \(PSD\) na Assembleia/);
+  assert.match(html, /<meta property="og:url" content="https:\/\/relator\.pt\/partido\/psd">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/relator\.pt\/partido\/psd">/);
+  assert.match(html, /<vp-root><main class="pre"><h1>A &amp; &quot;B&quot; &lt;C&gt;<\/h1>/);
+  assert.doesNotMatch(html, /<vp-root><\/vp-root>/);
+  assert.match(html, /<base href="\/">/, 'the rest of the template is untouched');
+});
+
+test('the home text goes into the shell with no canonical, so an address with no page of its own does not claim to be the home', () => {
+  const html = render(TEMPLATE, staticPage(STATIC_PAGES[0], {}));
+  assert.match(html, /<title>Relator\.pt<\/title>/);
+  assert.doesNotMatch(html, /rel="canonical"/);
+  assert.match(html, /<main class="pre"><h1>Relator\.pt<\/h1>/);
+});
+
+test('a template the build changed is refused, not guessed at', () => {
+  assert.throws(() => render(TEMPLATE.replace('<vp-root></vp-root>', '<app-root></app-root>'), partyPage(party)), /no <vp-root><\/vp-root>/);
+  assert.throws(() => render(TEMPLATE.replace('<title>Relator.pt</title>', ''), partyPage(party)), /no <title>/);
+});
+
+test('list pages link to their records and hubs to their sections', () => {
+  const list = staticPage(STATIC_PAGES.find(s => s.path === '/partidos'), { '/partidos': [['/partido/psd', 'Partido Social Democrata']] });
+  assert.match(list.body, /<a href="\/partido\/psd">Partido Social Democrata<\/a>/);
+  const hub = staticPage(STATIC_PAGES.find(s => s.path === '/financas'), {});
+  for (const p of ['/orcamento', '/contratos', '/concorrencia', '/mercado']) assert.match(hub.body, new RegExp(`href="${p}"`));
+});
+
+test('every static page is a real route and appears once', () => {
+  const routes = fs.readFileSync(path.join(ROOT, 'web', 'src', 'app', 'app.routes.ts'), 'utf8');
+  const paths = STATIC_PAGES.map(s => s.path);
+  assert.equal(new Set(paths).size, paths.length);
+  for (const p of paths) if (p !== '/') assert.ok(routes.includes(`path: '${p.slice(1)}'`), `${p} has no route in app.routes.ts`);
+  for (const s of STATIC_PAGES) assert.ok(s.description.length >= 20 && s.name.trim(), `${s.path} needs a name and a description`);
+});
+
+test('every page has a file name of its own', () => {
+  const files = [...STATIC_PAGES.filter(s => s.path !== '/').map(s => s.path.slice(1)), 'partido/psd', 'deputado/4300', 'votacao/1', 'iniciativa/1', 'entidade/500000000'];
+  assert.equal(new Set(files).size, files.length);
+});
+
+test('llms.txt says what the site is, where the proof is and how many pages each kind has', () => {
+  const t = llmsTxt({ parties: 24, deputies: 230, votes: 1235, initiatives: 2354, entities: 10000 });
+  assert.match(t, /^# Relator\.pt\n\n> /);
+  assert.match(t, /\/sobre#metodo/);
+  assert.match(t, /\/sobre#fontes/);
+  assert.match(t, /\/votacao\/<id> \(1235\)/);
+  assert.match(t, /sitemap\.xml/);
+});

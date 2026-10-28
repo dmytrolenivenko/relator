@@ -1,8 +1,9 @@
 # SEO report — 2026-10-10
 
 How Relator.pt can be found on Google, Bing and the rest. The scope is the working tree on master,
-not yet committed. The constraint is the 2026-10-08 decision: no SSR, no prerender and no per-page
-HTML. Everything below works inside the SPA as it is today.
+not yet committed. The constraint was the 2026-10-08 decision: no SSR, no prerender and no per-page
+HTML. **Reversed in part on 28 Oct 2026 (section 6):** the build now writes each public page as its own HTML
+file, still with no server. Sections 1–5 are the state of 10 Oct and still hold.
 
 **Bottom line:** Google runs JavaScript, so it can index every page. It was missing the basics: no
 sitemap, no robots.txt, and no canonical URL while every internal link adds `?voltar=…`. Those basics
@@ -45,8 +46,8 @@ b. **Descriptions for the list pages** (/partidos, /deputados, /votacoes, /inici
 
 c. **AI crawlers (GPTBot, ClaudeBot, PerplexityBot…).** Cloudflare may block them by default on new
    zones. For a transparency site, being quoted by AI answers is reach. Allow them or block them, your
-   call. Note: these crawlers do not run JavaScript, so today they only see the generic home page text
-   (the accepted cost of no prerender).
+   call. These crawlers do not run JavaScript: until 28 Oct 2026 they saw only the generic home page text;
+   with the prerender (section 6) they read each page, and `/llms.txt` is a short guide for them.
 
 d. **Deputy page weight.** `/deputado/:id` loads `deputados/shared.json`, which is 3.5 MB (≈580 KB gzipped).
    It is slow on a phone, and Core Web Vitals (LCP) is a ranking signal. Splitting it per deputy is a
@@ -58,7 +59,7 @@ d. **Deputy page weight.** `/deputado/:id` loads `deputados/shared.json`, which 
 - Name slugs in URLs (`/deputado/andre-ventura`): a small gain, and names change while ids don't.
 - BreadcrumbList, Person and Dataset structured data: little gain for this kind of site, and more to keep 100% true.
 - hreflang: there is one language.
-- Per-page share images or titles for social networks: these need server-side HTML, already rejected.
+- Per-page share images (one picture per page): still one static `og.png`. Per-page share **titles and descriptions** now work, from the prerender (section 6).
 
 ## 5. How to check it is working (after go-live)
 
@@ -66,3 +67,28 @@ d. **Deputy page weight.** `/deputado/:id` loads `deputados/shared.json`, which 
 - Search Console → *Pages* after 1–2 weeks: indexed count should approach about 3,700. "Duplicate without
   user-selected canonical" should stay near 0, which is what the canonical is for.
 - `site:relator.pt` on Google: the titles and descriptions look right.
+
+---
+
+## 6. Prerender (28 Oct 2026)
+
+**Decision (user, 28 Oct 2026):** reverse the 8 Oct "no per-page HTML" rule for what a crawler needs. Not SSR: no server, no
+change to the app. `tools/prerender.mjs` runs after `ng build` and `sitemap.mjs` (`web/package.json` "build", so
+`deploy-prod.yml` and `deploy-master.yml` both run it) and writes each public page as `<path>.html` next to the app.
+
+| What | How |
+|---|---|
+| Pages written | 24 parties, 230 deputies, every vote (1,235) and initiative (2,354), the 20 sections, and the 10,000 biggest companies and bodies (by the largest of their euros as buyer, supplier or in EU funds): 13,864 pages |
+| What a crawler reads | The page's own title, description, canonical address and share tags, plus its main facts inside `<vp-root>` (a vote: the official line and each party's position; a company: its contracts and funds for 2025–2026; a party: seats, leader, deputies). Facts only, from the same data, with the official link |
+| What a browser sees | The same text for a moment; Angular clears `<vp-root>` when it starts and the page works as before (checked in headless Chrome) |
+| One source for the words | `web/src/app/core/seo-text.ts` (no imports) holds the descriptions; the page components and the prerender both use it, so a crawler and a browser read the same thing |
+| Serving | Cloudflare serves `partido/psd.html` at `/partido/psd` with no redirect (checked with `wrangler dev`: 200 on every kind of page). Any address with no file (the other ~50,000 companies, `/seguir`…) still gets the app's `index.html`, as before |
+| The home | `index.html` is also the fallback for every address with no page, so it carries the generic site text and **no canonical tag** (the app sets one per route) |
+| Limit | Cloudflare takes 20,000 files per version on the Free plan, 100,000 on Paid. The site is ~15,300 files; the build **fails above 19,500** (`FILE_LIMIT`). On Paid, raise `ENTITY_PAGES` in `tools/prerender.mjs` toward all 60,225 |
+| Fails loudly | A data file with a new shape, a page with no name or text, two pages for one address, a built `index.html` whose tags changed, or a build already prerendered |
+| `llms.txt` | Written at the site root: what Relator is, how to cite it, the pages worth citing, the kinds of record pages, and where the method and sources are |
+| Tests | `tools/test/prerender.test.mjs` (builders, escaping, routes, `llms.txt`) |
+
+**Still your call:** Cloudflare → Security → Bots → "Block AI bots" / "Manage robots.txt" (section 3c). If it blocks
+GPTBot, ClaudeBot and the rest, the prerender helps search engines but not AI assistants. `robots.txt` allows everyone.
+**Not done:** structured data per page (still judged low value in section 4), and a page title with the searched word first (3a).

@@ -107,7 +107,7 @@ Ordered by value for the effort. None of them enters their ground.
 
 | # | What | Why | They have it? | Size |
 |---|---|---|---|---|
-| 1 | **Prerender the public pages at build time** (the data is already a daily static build; write each page's HTML with its title, description and main text) | Search and AI crawlers see nothing today; they see all of oparlamento. The moat "trusted pages indexed early" does not start until this is done. Revisits the 8 Oct no-SSR decision: prerender at build is not a server | ✅ | M |
+| 1 | ✅ **Built 28 Oct 2026** (`tools/prerender.mjs`, seo.md §6). **Prerender the public pages at build time** (the data is already a daily static build; write each page's HTML with its title, description and main text) | Search and AI crawlers see nothing today; they see all of oparlamento. The moat "trusted pages indexed early" does not start until this is done. Revisits the 8 Oct no-SSR decision: prerender at build is not a server | ✅ | M |
 | 2 | **E2 Follow a law** (browser, free) and **E4 the weekly email** | The one thing neither site gives: a reason to come back. Their visitor has to remember to check | ❌ | M |
 | 3 | **E3 Plain-language summary**, labelled AI, official title underneath | Their vote page literally says "main points not yet available". Feeds Vota tu and the email too | ❌ | M |
 | 4 | **Theme pages that cross the three layers**: Saúde = health votes + the Saúde budget area + SNS contracts + who was heard on health laws | Their 16 theme guides are Parliament-only. This page is the join made visible, and only we can build it | 🟡 Parliament only | M |

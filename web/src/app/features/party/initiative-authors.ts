@@ -1,13 +1,11 @@
 import { InitiativeAuthors } from '../../core/models/activity.models';
+import { authorText } from '../../core/seo-text';
+
+/** Every author the file gives, in full: for the receipt (it lives in core/seo-text.ts, which the build's prerender also reads). */
+export { authorText };
 
 /** Deputies named on a row before "e mais N" (the receipt lists them all). */
 const DEPUTIES_SHOWN = 3;
-
-/** Every author the file gives, in full: for the receipt. */
-export function authorText(a: InitiativeAuthors): string {
-  if (a.groups.length) return a.groups.join(', ');
-  return [a.other, a.committee, a.deputies.join(', ')].filter(Boolean).join(' · ') || 'A fonte não indica';
-}
 
 /** The same, shortened on the page when many deputies are named. */
 export function authorLine(a: InitiativeAuthors): string {

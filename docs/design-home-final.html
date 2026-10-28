@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · Página inicial · versão final</title>
+<style>
+  @font-face { font-family:'Schibsted Grotesk'; font-weight:400 900; src:url('../web/public/fonts/schibsted-grotesk-latin.woff2') format('woff2'); }
+  :root {
+    --bg:#FFFFFF; --band:#F5F7F5; --surface:#FFFFFF; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC;
+    --green:#046A38; --green-2:#03552D; --green-soft:#EEF5F0; --red:#DA291C;
+    --pos-f:#2E8540; --pos-c:#C0392B; --pos-a:#B9C1BB;
+    --sans:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { font-family:var(--sans); color:var(--ink); background:#E9ECEA; line-height:1.5; }
+  button { font-family:inherit; }
+  a { color:var(--green); }
+
+  /* preview switcher (not part of the design) */
+  .sw { position:sticky; top:0; z-index:100; display:flex; gap:8px; align-items:center; padding:10px 16px; background:#1C2621; color:#fff; font-size:13px; }
+  .sw b { margin-right:auto; }
+  .sw button { border:0; border-radius:999px; padding:6px 12px; background:#ffffff14; color:#fff; font-size:13px; font-weight:600; cursor:pointer; }
+  .sw button.on { background:#fff; color:var(--ink); }
+  .frame { margin:14px auto 60px; max-width:1240px; padding:0 16px; }
+  .stage { container:s / inline-size; background:var(--bg); border-radius:14px; overflow:hidden; box-shadow:0 30px 60px -40px #0006; position:relative; }
+  .frame.phone .stage { max-width:390px; border:8px solid #1C2621; border-radius:36px; height:800px; overflow-y:auto; }
+
+  .wrap { max-width:1120px; margin:0 auto; padding-inline:24px; }
+  .ico { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+
+  /* ---------- header: flag line, brand, menu, Vota tu, search ---------- */
+  header { position:sticky; top:0; z-index:5; background:#fff; }
+  .flag { display:flex; height:5px; } .flag i { flex:2; background:var(--green); } .flag i + i { flex:3; background:var(--red); }
+  .bar { display:flex; align-items:center; gap:22px; padding-block:14px; border-bottom:1px solid var(--line); }
+  .brand { display:inline-flex; align-items:center; font-weight:750; font-size:24px; letter-spacing:-.025em; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  .brand .tld { color:var(--green); }
+  .brand .mark { width:18px; height:6px; margin-left:8px; border-radius:1px; background:linear-gradient(90deg,var(--green) 0 40%,var(--red) 40%); }
+  nav.menu { display:flex; gap:22px; margin-left:12px; }
+  nav.menu a { position:relative; padding:6px 0; font-size:15px; font-weight:600; color:var(--muted); text-decoration:none; }
+  nav.menu a:hover { color:var(--ink); }
+  nav.menu a.on { color:var(--ink); }
+  nav.menu a.on::after { content:""; position:absolute; left:0; right:0; bottom:-15px; height:2px; background:var(--green); }
+  .right { margin-left:auto; display:flex; align-items:center; gap:8px; }
+  .sbtn { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; color:var(--ink); border:1px solid var(--line); background:#fff; }
+  .sbtn:hover { border-color:var(--green); color:var(--green); }
+  .vt { display:inline-flex; align-items:center; gap:8px; height:40px; padding:0 16px; border-radius:10px; background:var(--green); color:#fff; font-weight:700; font-size:14px; text-decoration:none; white-space:nowrap; }
+  .vt:hover { background:var(--green-2); }
+  .burger { display:none; width:40px; height:40px; border:1px solid var(--line-strong); border-radius:10px; background:#fff; place-items:center; color:var(--green); }
+
+  /* ---------- the running line: latest laws ---------- */
+  .ticker { display:flex; align-items:stretch; border-bottom:1px solid var(--line); background:var(--band); font-size:13.5px; overflow:hidden; }
+  .ticker .lab { flex:none; display:flex; align-items:center; gap:8px; padding:0 16px; background:var(--ink); color:#fff; font-weight:700; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  .ticker .lab i { width:7px; height:7px; border-radius:50%; background:#6FBF8E; animation:pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.25; } }
+  .ticker .run { display:flex; gap:34px; padding:9px 0 9px 24px; white-space:nowrap; animation:tick 52s linear infinite; }
+  .ticker:hover .run { animation-play-state:paused; }
+  .ticker a { display:inline-flex; align-items:center; gap:8px; color:var(--ink); text-decoration:none; }
+  .ticker a:hover span { text-decoration:underline; text-underline-offset:3px; }
+  .ticker em { font-style:normal; padding:1px 7px; border-radius:5px; font-size:11.5px; font-weight:700; }
+  .ticker em.ok { background:#E5F2E8; color:var(--pos-f); } .ticker em.no { background:#F7E6E3; color:var(--pos-c); }
+  @keyframes tick { to { transform:translateX(-50%); } }
+
+  /* ---------- first screen ---------- */
+  .hero { padding-block:38px 12px; }
+  .headrow { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px 40px; align-items:end; margin-bottom:24px; }
+  .kick { margin:0; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green); }
+  h1 { margin:10px 0 0; font-size:clamp(38px,5.6cqi,68px); line-height:1; letter-spacing:-.04em; font-weight:800; text-wrap:balance; max-width:16ch; }
+  h1 .accent { color:var(--green); }
+  .nums { display:flex; gap:28px; } .nums div { display:grid; } .nums b { font-size:32px; letter-spacing:-.03em; line-height:1; } .nums span { font-size:13px; color:var(--muted); }
+
+  /* the question bar */
+  .vc { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 28px; align-items:center; padding:22px 24px; border-radius:20px; background:var(--ink); color:#fff; }
+  .vc-meta { grid-column:1 / -1; display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0; font-size:12.5px; color:#ffffffaa; }
+  .vc-dots { display:flex; gap:5px; } .vc-dots i { width:6px; height:6px; border-radius:50%; background:#fff; opacity:.3; } .vc-dots i.on { opacity:1; width:16px; border-radius:3px; }
+  .vc-t { margin:0; font-size:22px; font-weight:700; line-height:1.3; text-wrap:pretty; }
+  .vc-ch { display:grid; grid-template-columns:repeat(3,auto); gap:8px; }
+  .vc-ch button { min-height:52px; padding:0 22px; border:0; border-radius:14px; background:#fff; color:var(--ink); font-size:16px; font-weight:700; cursor:pointer; transition:transform .12s, background .15s, color .15s; }
+  .vc-ch button:hover { transform:translateY(-2px); }
+  .vc-ch button[data-pick="F"]:hover { background:var(--pos-f); color:#fff; }
+  .vc-ch button[data-pick="C"]:hover { background:var(--pos-c); color:#fff; }
+  .vc-ch button[data-pick="A"]:hover { background:var(--pos-a); }
+  .out { grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 24px; align-items:center; padding-top:14px; border-top:1px solid #ffffff22; animation:rise .35s ease both; }
+  @keyframes rise { from { opacity:0; transform:translateY(6px); } }
+  .vc-big { margin:0; font-size:26px; font-weight:800; line-height:1.15; } .vc-big .cnt { color:#8FD3A8; }
+  .vc-sm { margin:0; color:#ffffffbb; font-size:14.5px; }
+  .vc-with { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 0; }
+  .chip { display:inline-flex; align-items:center; gap:5px; padding:2px 9px 2px 7px; border-radius:999px; background:#fff; color:var(--ink); font-size:13px; font-weight:600; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--c); flex:none; }
+  .vc-nx { grid-column:2; grid-row:1 / span 3; display:flex; gap:8px; flex-wrap:wrap; }
+  .b { display:inline-flex; align-items:center; min-height:40px; padding:0 16px; border-radius:999px; font:700 14px var(--sans); text-decoration:none; cursor:pointer; }
+  .b.wh { background:#fff; color:var(--ink); border:0; } .b.gh { border:1px solid #ffffff55; color:#fff; background:none; }
+
+  /* under the bar: the seats, and the way into Vota tu */
+  .under { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:28px; margin-top:22px; align-items:center; }
+  .hemi svg { display:block; width:100%; height:auto; overflow:visible; }
+  .hemi circle { transition:opacity .35s ease; }
+  .hemi svg.lit circle { opacity:.13; } .hemi svg.lit circle.on { opacity:1; }
+  .hemi .cap { min-height:22px; margin:6px 0 0; font-size:13px; color:var(--muted); text-align:center; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 0; padding:0; list-style:none; justify-content:center; }
+  .legend li { display:inline-flex; align-items:center; gap:6px; padding:4px 10px 4px 8px; border:1px solid var(--line); border-radius:999px; font-size:12.5px; font-weight:600; background:#fff; cursor:pointer; transition:opacity .25s, border-color .15s; }
+  .legend li:hover { border-color:var(--green); } .legend li b { color:var(--muted); }
+  .legend.lit li { opacity:.35; } .legend.lit li.on { opacity:1; }
+  .side { display:grid; gap:14px; }
+  .side h2 { margin:0; font-size:26px; letter-spacing:-.03em; } .side h2 .n { color:var(--green); }
+  .side p { margin:0; color:var(--muted); }
+  .go { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:14px; align-items:center; padding:14px 16px; border:1px solid var(--line); border-radius:16px; color:var(--ink); text-decoration:none; }
+  .go:hover { border-color:var(--green); box-shadow:0 0 0 1px var(--green); }
+  .go .pk { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--green); color:#fff; }
+  .go b { display:block; color:var(--green); font-size:17px; } .go small { color:var(--muted); font-size:13px; }
+  .go .arrow { font-size:22px; font-weight:700; color:var(--green); }
+  .checked { display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); flex-wrap:wrap; }
+  .checked .tick { width:16px; height:16px; border-radius:50%; background:var(--green-soft); color:var(--green); display:grid; place-items:center; font-size:10px; font-weight:800; }
+  .checked a { font-weight:600; text-decoration:none; }
+
+  .rest { display:grid; gap:14px; padding:40px 24px 50px; max-width:1120px; margin:0 auto; }
+  .rest div { padding:26px; border-radius:14px; background:var(--band); color:var(--muted); font-size:14px; }
+  .rest b { display:block; color:var(--ink); font-size:16px; margin-bottom:2px; }
+
+  @container s (max-width:900px) {
+    nav.menu { display:none; } .burger { display:grid; }
+    .headrow, .under { grid-template-columns:1fr; }
+    .vc { grid-template-columns:1fr; } .vc-ch { grid-template-columns:repeat(3,1fr); }
+    .out { grid-template-columns:1fr; } .vc-nx { grid-row:auto; grid-column:1; margin-top:8px; }
+  }
+  @container s (max-width:600px) {
+    .wrap { padding-inline:16px; }
+    .bar { gap:8px; padding-block:10px; } .brand { font-size:20px; } .vt { padding:0 12px; height:38px; } .sbtn, .burger { width:38px; height:38px; }
+    .ticker .lab { padding:0 10px; font-size:10.5px; }
+    .hero { padding-block:18px 6px; } h1 { font-size:31px; } .kick { font-size:11px; } .headrow { margin-bottom:16px; }
+    .nums { gap:18px; } .nums b { font-size:24px; }
+    .vc { padding:16px; } .vc-t { font-size:17px; } .vc-ch button { padding:0 6px; min-height:46px; font-size:14px; } .vc-big { font-size:20px; }
+    .under { margin-top:14px; } .side h2 { font-size:22px; }
+    .rest { padding-inline:16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="sw"><b>Relator · página inicial · versão final</b><button data-dev="pc" class="on">PC</button><button data-dev="phone">Telemóvel</button></div>
+<div class="frame" id="frame"><div class="stage" id="stage"></div></div>
+
+<script>
+/* real data (parties.json / summary.json, 27-10-2026) */
+const COLORS = { PSD:'#F28C1E', CH:'#1F2A6B', PS:'#E8559A', IL:'#14A6DE', L:'#8CBF3F', PCP:'#D7141A', 'CDS-PP':'#0A6FC2', BE:'#8E1537', PAN:'#0B6E4F', JPP:'#29B3A6' };
+const SEATS = { PSD:89, CH:60, PS:58, IL:9, L:6, PCP:3, 'CDS-PP':2, BE:1, PAN:1, JPP:1 };
+const FILE_ORDER = ['PSD','CH','PS','IL','L','PCP','CDS-PP','BE','PAN','JPP'];
+const ARC_ORDER = ['BE','PCP','L','PAN','PS','JPP','PSD','CDS-PP','IL','CH'];
+const VOTES = [
+  { t:'Pela valorização e financiamento dos corpos de bombeiros profissionais', d:'21 out 2026', r:'Rejeitado', a:'PAN', p:{PSD:'C',CH:'F',PS:'A',IL:'F',L:'F',PCP:'F','CDS-PP':'C',BE:'F',PAN:'F',JPP:'F'} },
+  { t:'Recomenda ao governo o reforço da Proteção Civil e valorização dos Bombeiros das Associações Humanitárias', d:'21 out 2026', r:'Rejeitado', a:'CH', p:{PSD:'C',CH:'F',PS:'A',IL:'F',L:'A',PCP:'A','CDS-PP':'C',BE:'A',PAN:'F',JPP:'F'} },
+  { t:'Recomenda ao Governo que seja estabelecido um modelo nacional de financiamento dos corpos de bombeiros municipais', d:'21 out 2026', r:'Rejeitado', a:'L', p:{PSD:'C',CH:'A',PS:'A',IL:'F',L:'F',PCP:'F','CDS-PP':'C',BE:'F',PAN:'F',JPP:'F'} }
+];
+const TICKER = [
+  ['ok','Aprovado','Alargamento da Licença Parental Inicial'],
+  ['no','Rejeitado','Pela valorização e financiamento dos corpos de bombeiros profissionais'],
+  ['ok','Aprovado','Nova lei de organização e processo do Tribunal de Contas'],
+  ['no','Rejeitado','Reforço da Proteção Civil e valorização dos Bombeiros'],
+  ['ok','Aprovado','Prorroga os limites mínimos do imposto sobre produtos petrolíferos'],
+  ['ok','Aprovado','Registo Nacional de Agressores de Animais']
+];
+const MENU = ['Início','Parlamento','Finanças','Influência','Sobre'];
+const SEARCH = 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20';
+const svg = d => `<svg class="ico" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+
+const SEAT_DOTS = (() => {
+  const rows = 8, R0 = 112, R1 = 250, total = 230, cx = 260, cy = 262;
+  const radii = Array.from({ length: rows }, (_, i) => R0 + i * (R1 - R0) / (rows - 1));
+  const sum = radii.reduce((a, b) => a + b, 0), counts = radii.map(r => Math.round(total * r / sum));
+  counts[rows - 1] += total - counts.reduce((a, b) => a + b, 0);
+  const dots = [];
+  radii.forEach((r, i) => { const n = counts[i]; for (let k = 0; k < n; k++) { const th = Math.PI - k * Math.PI / (n - 1); dots.push({ x: cx + r * Math.cos(th), y: cy - r * Math.sin(th), th }); } });
+  dots.sort((a, b) => b.th - a.th);
+  let j = 0; ARC_ORDER.forEach(c => { for (let s = 0; s < SEATS[c]; s++) dots[j++].code = c; });
+  return dots;
+})();
+const hemi = () => `<div class="hemi"><svg viewBox="0 -4 520 274" role="img" aria-label="230 lugares, um ponto por deputado">${
+  SEAT_DOTS.map(d => `<circle data-p="${d.code}" cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="7.4" fill="${COLORS[d.code]}" style="transition-delay:${Math.round((Math.PI - d.th) / Math.PI * 260)}ms"/>`).join('')
+}</svg><p class="cap">Passa por cima dos lugares para ver cada partido. Clica para abrir.</p>
+<ul class="legend">${FILE_ORDER.map(c => `<li data-p="${c}"><span class="dot" style="--c:${COLORS[c]}"></span>${c} <b>${SEATS[c]}</b></li>`).join('')}</ul></div>`;
+
+const state = { i: 0, answer: null };
+const matched = () => state.answer ? FILE_ORDER.filter(c => VOTES[state.i].p[c] === state.answer) : null;
+function card() {
+  const v = VOTES[state.i];
+  let body;
+  if (state.answer) {
+    const same = matched(), n = same.reduce((s, c) => s + SEATS[c], 0);
+    body = `<div class="out" aria-live="polite">
+      <p class="vc-big">${same.length ? `<span class="cnt" data-n="${n}">${n}</span> deputados votaram como tu.` : 'Nenhum partido votou como tu.'}</p>
+      <p class="vc-sm">Resultado: <b>${v.r}</b> · Proposta por ${v.a}</p>
+      ${same.length ? `<p class="vc-with">${same.map(c => `<span class="chip"><span class="dot" style="--c:${COLORS[c]}"></span>${c}</span>`).join('')}</p>` : ''}
+      <div class="vc-nx"><button class="b wh" data-next>Próxima lei ›</button><a class="b gh" href="#">Ver a votação</a></div></div>`;
+  } else {
+    body = `<div class="vc-ch" role="group" aria-label="A tua resposta">${[['F','A favor'],['C','Contra'],['A','Abstenção']].map(([p, l]) => `<button data-pick="${p}">${l}</button>`).join('')}</div>`;
+  }
+  return `<div class="vc" id="card"><p class="vc-meta"><span>Votada a ${v.d} · ${state.i + 1} de ${VOTES.length}</span><span class="vc-dots">${VOTES.map((_, k) => `<i class="${k === state.i ? 'on' : ''}"></i>`).join('')}</span></p>
+    <p class="vc-t">${v.t}</p>${body}</div>`;
+}
+function light(list) {
+  const s = document.querySelector('.hemi svg'), l = document.querySelector('.legend');
+  s.classList.toggle('lit', !!list); l.classList.toggle('lit', !!list);
+  s.querySelectorAll('circle').forEach(c => c.classList.toggle('on', !!list && list.includes(c.dataset.p)));
+  l.querySelectorAll('li').forEach(li => li.classList.toggle('on', !!list && list.includes(li.dataset.p)));
+}
+function countUp(el, to) { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 700); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function refresh() { document.getElementById('card').outerHTML = card(); light(matched()); document.querySelectorAll('.cnt').forEach(el => countUp(el, +el.dataset.n)); }
+
+document.getElementById('stage').innerHTML = `
+<header>
+  <div class="flag" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap bar">
+    <a class="brand" href="#">Relator<span class="tld">.pt</span><span class="mark"></span></a>
+    <nav class="menu" aria-label="Menu">${MENU.map((m, i) => `<a href="#" class="${i === 0 ? 'on' : ''}">${m}</a>`).join('')}</nav>
+    <div class="right"><a class="sbtn" href="#" aria-label="Procurar">${svg(SEARCH)}</a><a class="vt" href="#">${svg('M8 5v14l11-7z')}Vota tu</a>
+      <button class="burger" aria-label="Menu">${svg('M4 7h16M4 12h16M4 17h16')}</button></div>
+  </div>
+  <div class="ticker" aria-label="Últimas leis votadas"><span class="lab"><i></i>Últimas leis</span>
+    <div class="run">${[...TICKER, ...TICKER].map(([c, r, t]) => `<a href="#"><em class="${c}">${r}</em><span>${t}</span></a>`).join('')}</div></div>
+</header>
+<section class="wrap hero" aria-labelledby="hero-title">
+  <div class="headrow"><div><p class="kick">Vota tu · uma lei real, sem o nome de quem a propôs</p>
+    <h1 id="hero-title">Vota tu primeiro. <span class="accent">Depois vê</span> quem votou como tu.</h1></div>
+    <div class="nums"><div><b>1 235</b><span>votações</span></div><div><b>134</b><span>aprovadas</span></div><div><b>230</b><span>deputados</span></div></div></div>
+  ${card()}
+  <div class="under">${hemi()}
+    <div class="side">
+      <h2><span class="n">230</span> lugares contados</h2>
+      <p>Um ponto por deputado. Depois de responderes, ficam acesos os partidos que votaram como tu.</p>
+      <a class="go" href="#"><span class="pk">${svg('M8 5v14l11-7z')}</span><span><b>Descobre o teu partido</b><small>3 perguntas com leis reais · vê quem pensa como tu</small></span><span class="arrow">→</span></a>
+      <span class="checked"><span class="tick">✓</span>Verificado na fonte a 27-10-2026, 10:46 · <a href="#">Como verificar</a></span>
+    </div>
+  </div>
+</section>
+<div class="rest"><div><b>Como funciona o Parlamento</b>(explicador, sem alterações)</div><div><b>Hoje no Parlamento · Últimas votações</b>(sem alterações)</div><div><b>Camadas · Dados de parlamento.pt</b>(sem alterações)</div></div>`;
+
+const stage = document.getElementById('stage');
+stage.addEventListener('click', e => {
+  const pick = e.target.closest('[data-pick]'), nx = e.target.closest('[data-next]'), a = e.target.closest('a');
+  if (pick) { state.answer = pick.dataset.pick; refresh(); return; }
+  if (nx) { state.answer = null; state.i = (state.i + 1) % VOTES.length; refresh(); return; }
+  if (a) { e.preventDefault(); if (a.closest('nav')) { a.parentElement.querySelectorAll('a').forEach(x => x.classList.toggle('on', x === a)); } }
+});
+const CAP = 'Passa por cima dos lugares para ver cada partido. Clica para abrir.';
+stage.addEventListener('pointerover', e => { const el = e.target.closest('[data-p]'); if (!el || state.answer) return; light([el.dataset.p]); stage.querySelector('.cap').textContent = `${el.dataset.p} · ${SEATS[el.dataset.p]} lugares`; });
+stage.addEventListener('pointerout', e => { const el = e.target.closest('[data-p]'); if (!el || state.answer) return; light(null); stage.querySelector('.cap').textContent = CAP; });
+document.querySelector('.sw').addEventListener('click', e => {
+  const b = e.target.closest('[data-dev]'); if (!b) return;
+  document.querySelectorAll('[data-dev]').forEach(x => x.classList.toggle('on', x === b));
+  document.getElementById('frame').classList.toggle('phone', b.dataset.dev === 'phone');
+});
+if (location.hash === '#p') document.querySelector('[data-dev=phone]').click();
+</script>
+</body>
+</html>

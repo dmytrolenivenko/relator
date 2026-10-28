@@ -21,12 +21,13 @@ import { FinNextComponent } from './fin-next.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { LENSES, Lens, LensKey, Nation, categoryReceipts, findings, lensOf, marketsOf } from './categoria.util';
 import { eurS, catShort } from './fin-format';
+import { LIST_PAGE } from '../../core/list-page';
 
 /** "acima de todas as categorias", "acima da mediana": the preposition joins the article. */
 const joinDe = (w: string, ref: string): string => ref.startsWith('a ') ? `${w} da ${ref.slice(2)}` : ref.startsWith('o ') ? `${w} do ${ref.slice(2)}` : `${w} de ${ref}`;
 const above = (ref: string) => joinDe('acima', ref), below = (ref: string) => joinDe('abaixo', ref);
 /** Rows shown before "Mostrar todas". */
-const FOLD = 10;
+const FOLD = LIST_PAGE;
 
 /**
  * Categorias (/categorias): where the money goes, market by market. Four findings that join the figures (two categories hold half

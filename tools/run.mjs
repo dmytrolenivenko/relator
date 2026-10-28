@@ -65,8 +65,13 @@ const STEPS = [
   // Influência (hearings, audiences, opinions, consultations; the EU register). New screens that nothing else reads:
   // a file they cannot read keeps their published copy rather than stopping the whole run.
   { script: 'influence.mjs', args: BIG, optional: ['influencia.json'], what: 'Influência: hearings, audiences, opinions, consultations' },
-  { script: 'eu-register.mjs', args: BIG, optional: ['registo-ue.json'], what: 'EU transparency register' }
+  { script: 'eu-register.mjs', args: BIG, optional: ['registo-ue.json'], what: 'EU transparency register' },
+  // Plain-language summaries of law texts (E3), made by AI and checked in code. Last: nothing reads them, and a first fill
+  // waits for a Message Batch. The only step that gets the API key (`keys`); every other step runs without it.
+  { script: 'resumos.mjs', args: BIG, optional: ['resumos.json'], keys: ['ANTHROPIC_RELATOR_API_KEY'], what: 'AI summaries of law texts (Anthropic API over the official PDFs)' }
 ];
+// Secrets only some steps need: removed from every other step's environment.
+const STEP_SECRETS = new Set(STEPS.flatMap(s => s.keys ?? []));
 const fmtSecs = ms => `${Math.round(ms / 1000)}s`;
 // An optional step that exits with this code has nothing new to build (contracts.mjs between monthly refreshes):
 // its published outputs are kept, without a warning.
@@ -96,9 +101,9 @@ for (const [i, step] of STEPS.entries()) {
   // ::group:: makes each script a collapsible block in the GitHub log, with the title always visible.
   console.log(`\n::group::── ${tag} — ${step.what}${step.optional ? ' (optional: a failure keeps the published copy)' : ' (required: a failure stops the run)'}`);
   const t0 = Date.now();
-  const res = spawnSync(process.execPath, [...step.args, path.join(ROOT, 'tools', step.script)], {
-    stdio: 'inherit', env: { ...process.env, VP_OUT_DIR: STAGING, VP_CACHE_DIR: CACHE }
-  });
+  const env = { ...process.env, VP_OUT_DIR: STAGING, VP_CACHE_DIR: CACHE };
+  for (const k of STEP_SECRETS) if (!step.keys?.includes(k)) delete env[k];
+  const res = spawnSync(process.execPath, [...step.args, path.join(ROOT, 'tools', step.script)], { stdio: 'inherit', env });
   const took = fmtSecs(Date.now() - t0);
   const code = res.status ?? res.signal;
   // A failed script's own error is inside the group; leave the group open on failure so it is not hidden.

@@ -71,6 +71,18 @@ destroy it. AI is the easiest place for that to happen, so:
    gives the same visible output.
 5. **Any new use of AI is discussed before it is done.** When in doubt, it is not used.
 
+### Where AI is used today (one place)
+
+**E3, plain-language summaries of law texts** (approved 28 Oct 2026; the test that chose the model and prompt is
+[`ai-bakeoff.md`](ai-bakeoff.md)). How each rule above holds:
+
+| Rule | How |
+|---|---|
+| 1. Never replaces missing data | Only Projetos and Propostas de Lei with an official text (IniLinkTexto). No text, no summary; over 100 pages, "texto demasiado longo para resumir". Never for votes, resolutions, debates, hearings, contributions, budget amendments or Vota tu |
+| 2. Never scores or ranks parties | The prompt forbids opinion, evaluation, prediction and party names not in the text; long texts list their changes in article order, so the model does not pick what matters most |
+| 3. Only makes the official readable | Model `claude-sonnet-5-5` reads the official PDF with citations on: **every sentence carries the PDF page it rests on**. Checked in code before it is kept: every sentence cites, every number is in the excerpt it cites, the length is within limits for its page count. Any failure: no summary. Shown folded under the official title, labelled "Resumo automático, feito por IA. Pode conter erros. Só o texto oficial faz fé." |
+| 4. Published and reproducible | Runs in the daily build, never while a reader waits; stored in `resumos.json`. The receipt shows the model, the prompt version, the exact prompt (every version still in use is kept word for word), the date and the PDF's SHA-256; the PDF itself is archived (R2, locked). A replaced text (new link) or a vanished link removes the old summary at once. Model or prompt changes only by editing `tools/lib/resumos.mjs` |
+
 ## How it is implemented
 
 | Piece | Where |

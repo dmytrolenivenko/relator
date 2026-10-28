@@ -11,10 +11,11 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { InitiativeCardComponent } from '../initiatives/initiative-card.component';
 import { ptDate, ptDateIn } from '../votes/vote-receipts';
 import { authorText } from './initiative-authors';
+import { LIST_PAGE } from '../../core/list-page';
 
 export { authorLine, authorText } from './initiative-authors';
 
-const PAGE = 5;
+const PAGE = LIST_PAGE;
 
 /** The initiatives behind a count: the site's initiative row (vp-initiative-card), five at a time. */
 @Component({

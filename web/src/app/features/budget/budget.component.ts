@@ -131,20 +131,26 @@ export class BudgetComponent {
     return t.decisive;
   }
   /* ---------- money */
-  readonly until = computed(() => { const m = this.y()?.spent?.untilMonth; return m ? MONTHS[m - 1] : null; });
-  readonly spentPct = computed(() => { const y = this.y(); return y?.spent ? Math.round(100 * y.spent.total / y.plan.total) : null; });
+  /** The spending the areas are read against: the month picked in «Mês a mês» (?mes=), else the latest published (or the year's account). */
+  private readonly spentAt = computed(() => {
+    const y = this.y(), mes = this.mes(), m = mes ? y?.months?.find(x => String(x.month) === mes) : null;
+    return m ? { byArea: m.byArea, total: m.total, untilMonth: m.month } : y?.spent ?? null;
+  });
+  readonly until = computed(() => { const m = this.spentAt()?.untilMonth; return m ? MONTHS[m - 1] : null; });
+  readonly spentPct = computed(() => { const y = this.y(), s = this.spentAt(); return y && s ? Math.round(100 * s.total / y.plan.total) : null; });
 
   /** The ten areas of the chosen year, largest approved first; bar = approved, tick = spent, on one scale. */
   readonly rows = computed(() => {
     const f = this.file(), y = this.y(), prev = this.prev();
     if (!f || !y) return [];
-    const max = Math.max(...f.areas.map(a => Math.max(y.plan.byArea[a.code], y.spent && !y.spent.untilMonth ? y.spent.byArea[a.code] : 0)));
+    const at = this.spentAt();
+    const max = Math.max(...f.areas.map(a => Math.max(y.plan.byArea[a.code], at && !at.untilMonth ? at.byArea[a.code] : 0)));
     return f.areas.map(a => {
-      const plan = y.plan.byArea[a.code], spent = y.spent?.byArea[a.code] ?? null;
+      const plan = y.plan.byArea[a.code], spent = at ? at.byArea[a.code] ?? null : null;
       const pct = spent === null ? null : Math.round(100 * spent / plan);
       // Below 90% or above 110% of the approved money; for the current year, well behind the months gone by.
-      const pace = y.spent?.untilMonth ? y.spent.untilMonth / 12 : 1;
-      const flag = pct === null ? null : pct < 100 * pace - 10 ? 'under' : !y.spent?.untilMonth && pct > 110 ? 'over' : null;
+      const pace = at?.untilMonth ? at.untilMonth / 12 : 1;
+      const flag = pct === null ? null : pct < 100 * pace - 10 ? 'under' : !at?.untilMonth && pct > 110 ? 'over' : null;
       return {
         code: a.code, name: sentence(a.name.value), includes: a.includes, plan, spent, pct, flag,
         change: prev ? plan - prev.plan.byArea[a.code] : null,
@@ -185,7 +191,13 @@ export class BudgetComponent {
       + (before && this.prev() ? ` Em ${this.prev()!.year}, no fim de ${name}: ${this.pctOf(before.total, this.prev()!.plan.total)}%.` : '');
     return { months, sel: { key: String(sel.month), month: sel.month }, sentence };
   });
-  setMonth(key: string): void { this.go({ mes: this.mes() === key ? null : key }); }
+  /** A month picked redraws «Para onde vai o dinheiro» as spent by the end of it, and goes there; the second click lets it go. */
+  setMonth(key: string): void {
+    const on = this.mes() !== key;
+    // The section is already on the page: start moving at the click, not after the navigation (that read as a pause, then a jump).
+    if (on) this.doc.getElementById('para-onde')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    this.go({ mes: on ? key : null });
+  }
   /** An opened area's months, as the landing cards' small columns: accumulated spending over the area's approved money; the chosen month stands out. */
   areaPace(code: string, plan: number): MiniViz | null {
     const p = this.pace(), ms = this.y()?.months ?? [];

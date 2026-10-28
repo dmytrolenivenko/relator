@@ -7,8 +7,9 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { VoteSummaryComponent } from '../party/vote-summary.component';
 import { ClampDirective } from '../../core/clamp.directive';
 import { RouterLink } from '@angular/router';
+import { LIST_PAGE } from '../../core/list-page';
 
-const PAGE = 5;
+const PAGE = LIST_PAGE;
 /** The year, as one more group of the filter menu. */
 const YEAR = '__year';
 /** Longer titles (e.g. a joint debate: every initiative in the subject) show 3 lines and a "Mostrar tudo" toggle. */

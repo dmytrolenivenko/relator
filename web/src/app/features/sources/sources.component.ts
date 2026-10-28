@@ -2,6 +2,11 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivityService } from '../../core/activity.service';
+import { AmendmentsService } from '../../core/amendments.service';
+import { BudgetService } from '../../core/budget.service';
+import { ConcursosService } from '../../core/concursos.service';
+import { DerivedService } from '../../core/derived.service';
+import { InfluenceService } from '../../core/influence.service';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { GlossaryService } from '../../core/glossary/glossary.service';
 import { DeputiesService } from '../../core/deputies.service';
@@ -9,6 +14,15 @@ import { PartiesService } from '../../core/parties.service';
 import { ArchiveService } from '../../core/provenance/archive.service';
 import { ProvenanceService } from '../../core/provenance/provenance.service';
 import { VotesService } from '../../core/votes.service';
+
+/** The areas of the Fontes list, each claiming the source ids that start with its publishers' prefixes (tools/*.mjs sets the ids). */
+const SOURCE_GROUPS = [
+  { label: 'Parlamento e partidos', ids: /^(ar|tc)-/ },
+  { label: 'Orçamento', ids: /^(eo|eurostat|eu-sec)/ },
+  { label: 'Contratos e concursos', ids: /^(base|cpv|sioe|cne)/ },
+  { label: 'Fundos europeus', ids: /^(prr|pt2030)/ },
+  { label: 'Registo de transparência da UE', ids: /^eu-registo/ }
+];
 
 /** "Fontes" tab of Sobre: every official file the current data uses, its fingerprint, and how to check it. */
 @Component({
@@ -22,8 +36,11 @@ import { VotesService } from '../../core/votes.service';
     </section>
 
     @if (loaded()) {
+      @for (g of groups(); track g.label) {
+      <details class="group">
+      <summary><h2>{{ g.label }}</h2><span class="count">{{ g.sources.length }} {{ g.sources.length === 1 ? 'ficheiro' : 'ficheiros' }}</span></summary>
       <ul class="list">
-        @for (s of provenance.allSources(); track s.id) {
+        @for (s of g.sources; track s.id) {
           <li class="src">
             <h2><a [href]="s.page" target="_blank" rel="noopener">{{ s.name }} ↗</a></h2>
             <dl>
@@ -42,6 +59,8 @@ import { VotesService } from '../../core/votes.service';
           </li>
         }
       </ul>
+      </details>
+      }
 
       @if (logos().length) {
         <section class="logos">
@@ -86,9 +105,17 @@ import { VotesService } from '../../core/votes.service';
     .intro p { margin: 0 0 10px; max-width: 70ch; font-size: 17px; color: var(--ink); }
     /* Looks like the source button next to every value */
     .chip { font-weight: 600; font-size: .9em; color: var(--green); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-    /* One file per row between thin rules (no box per file). */
-    .list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-strong); }
+    /* One group per area, closed: its name and how many files; open, one file per row between thin rules (no box per file). */
+    .group { border-bottom: 1px solid var(--line-strong); }
+    .group:first-of-type { border-top: 1px solid var(--line-strong); }
+    .group > summary { display: flex; align-items: baseline; gap: 12px; min-height: 52px; padding: 12px 0; cursor: pointer; list-style: none; }
+    .group > summary::-webkit-details-marker { display: none; }
+    .group > summary h2 { margin: 0; flex: 1; font-size: 19px; font-weight: 600; color: var(--ink); }
+    .group[open] > summary h2 { color: var(--green); }
+    .count { font-size: 14px; color: var(--muted); }
+    .list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
     .src { display: grid; gap: 10px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .src:last-child { border-bottom: 0; }
     .src h2 { margin: 0; font-size: 17px; font-weight: 600; }
     .src h2 a { color: var(--ink); text-decoration: none; }
     .src h2 a:hover { color: var(--green); }
@@ -122,6 +149,28 @@ export class SourcesComponent {
   private readonly activity = toSignal(inject(ActivityService).file$);
   private readonly deputyActivity = toSignal(inject(DeputyActivityService).shared$);
   private readonly glossary = inject(GlossaryService);
+  // Finanças and Influência: optional here, so the tab shows Parliament's files even while (or if) one of these fails to load.
+  private readonly budget = toSignal(inject(BudgetService).file$);
+  private readonly amendments = toSignal(inject(AmendmentsService).file$);
+  private readonly concursos = toSignal(inject(ConcursosService).file$);
+  private readonly influence = toSignal(inject(InfluenceService).optional$);
+  private readonly euRegister = toSignal(inject(InfluenceService).eu$);
+  private readonly derivedIndex = toSignal(inject(DerivedService).index$);
+  private readonly barometro = toSignal(inject(DerivedService).barometro$);
+  private readonly fundos = toSignal(inject(DerivedService).fundos$);
+
+  /** Every registered file, by area (the publisher's id prefix); an id no area claims goes in «Outros». */
+  readonly groups = computed(() => {
+    const all = this.provenance.allSources();
+    const claimed = new Set<string>();
+    const out = SOURCE_GROUPS.map(g => {
+      const sources = all.filter(s => !claimed.has(s.id) && g.ids.test(s.id));
+      sources.forEach(s => claimed.add(s.id));
+      return { label: g.label, sources };
+    });
+    out.push({ label: 'Outros', sources: all.filter(s => !claimed.has(s.id)) });
+    return out.filter(g => g.sources.length);
+  });
 
   /** Every logo shown on the site, with where it came from and its fingerprint. */
   readonly logos = computed(() => (this.parties()?.parties ?? []).filter(p => p.logo).map(p => ({ code: p.code, logo: p.logo! })));

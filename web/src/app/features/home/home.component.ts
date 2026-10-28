@@ -9,6 +9,7 @@ import { HemicycleComponent } from './hemicycle.component';
 import { HomeExplainerComponent } from './home-explainer.component';
 import { HomeFeedComponent } from './home-feed.component';
 import { HomeLayersComponent } from './home-layers.component';
+import { HomeTickerComponent } from './home-ticker.component';
 import { HomeVoteComponent } from './home-vote.component';
 import { LatestVotesComponent } from './latest-votes.component';
 
@@ -20,7 +21,7 @@ import { LatestVotesComponent } from './latest-votes.component';
 @Component({
   selector: 'vp-home',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, HemicycleComponent, HomeVoteComponent, HomeExplainerComponent, HomeFeedComponent, LatestVotesComponent, HomeLayersComponent],
+  imports: [RouterLink, CheckedTagComponent, HomeTickerComponent, HemicycleComponent, HomeVoteComponent, HomeExplainerComponent, HomeFeedComponent, LatestVotesComponent, HomeLayersComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -38,4 +39,12 @@ export class HomeComponent {
   readonly matched = signal<string[] | null>(null);
 
   readonly registerUrl = REGISTER_URL;
+
+  /** The ways into Vota tu: three answers to "who do I vote for?", the same three the Vota tu hub offers (?jogo= opens one). Shortest first.
+   *  Each card leads with a question to the reader (pre + you + post, the pronoun stressed); the game's name is the small tag above it. */
+  readonly ways = [
+    { id: 'cartas', name: 'Cartas · 1 min', pre: 'Qual é o ', you: 'teu', post: ' partido?', text: 'Descobre-o carta a carta' },
+    { id: 'funil', name: 'Funil', pre: 'O que ', you: 'te', post: ' preocupa?', text: 'Do teu problema até ao teu partido' },
+    { id: 'cegas', name: 'Às cegas', pre: 'Quem vota como ', you: 'tu', post: '?', text: 'Escolhe leis sem saber de quem são' }
+  ];
 }

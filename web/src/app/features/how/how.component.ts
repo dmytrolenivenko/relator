@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <section class="intro">
-      <p class="lede">O Relator.pt mostra o que os partidos fizeram no Parlamento: como votaram, o que propuseram, quem são os seus deputados.
+      <p class="lede">O Relator.pt mostra o que os partidos fizeram no Parlamento, para onde vai o dinheiro público e quem é ouvido nas leis.
          Não é uma recomendação de voto. É uma contagem de registos públicos.</p>
       <span class="rule">Cada número do site pode ser seguido até um ficheiro oficial.</span>
       <p class="jump"><a routerLink="/sobre" fragment="fontes">Ver os ficheiros oficiais ›</a></p>
@@ -21,25 +21,21 @@ import { RouterLink } from '@angular/router';
           <span class="dot">1</span>
           <div class="body">
             <span class="who">Fontes oficiais</span>
-            <h3>A Assembleia da República e o Tribunal Constitucional publicam os registos</h3>
-            <p>Todos os dados vêm de duas entidades públicas. Ninguém os escreve à mão.</p>
+            <h3>Entidades públicas publicam os registos</h3>
+            <p>Todos os dados vêm de ficheiros publicados por entidades públicas. Ninguém os escreve à mão.</p>
             <ul class="chips">
-              <li>Parlamento: quem tem lugar</li>
-              <li>Parlamento: comissões e líderes</li>
-              <li>Parlamento: cada iniciativa e votação</li>
-              <li>Parlamento: biografias dos deputados</li>
-              <li>Parlamento: atividade dos deputados</li>
-              <li>Parlamento: perguntas e requerimentos</li>
-              <li>Parlamento: glossário</li>
+              <li>Parlamento: deputados, votações, iniciativas, audições</li>
               <li>Tribunal Constitucional: lista de partidos</li>
+              <li>Portal BASE: contratos e concursos</li>
+              <li>Entidade Orçamental: Orçamento e execução</li>
+              <li>PRR e PT2030: fundos europeus</li>
+              <li>SIOE: organismos e ministérios</li>
+              <li>Comissão Europeia: registo de transparência</li>
             </ul>
             <details>
               <summary>Onde, exatamente</summary>
-              <ul>
-                <li><a href="https://www.parlamento.pt/Cidadania/Paginas/dadosabertos.aspx" target="_blank" rel="noopener">Assembleia da República · Dados Abertos ↗</a></li>
-                <li><a href="https://www.parlamento.pt/Paginas/Glossario.aspx" target="_blank" rel="noopener">Assembleia da República · Glossário ↗</a></li>
-                <li><a href="https://www.tribunalconstitucional.pt/tc/partidos.html" target="_blank" rel="noopener">Tribunal Constitucional · Lista de Partidos ↗</a>, com os símbolos de cada partido</li>
-              </ul>
+              <p>Cada ficheiro, com a ligação para a página oficial, está em <a routerLink="/sobre" fragment="fontes">Fontes</a>.
+                 Quando cada um é lido: <a routerLink="/sobre" fragment="metodo">Método</a>.</p>
             </details>
           </div>
         </li>
@@ -97,10 +93,10 @@ import { RouterLink } from '@angular/router';
             <span class="who">O site</span>
             <h3>O que vês</h3>
             <ul class="chips links">
-              <li><a routerLink="/">Partidos e lugares</a></li>
-              <li><a routerLink="/deputados">Deputados</a></li>
+              <li><a routerLink="/parlamento">Parlamento</a></li>
+              <li><a routerLink="/financas">Finanças</a></li>
+              <li><a routerLink="/influencia">Influência</a></li>
               <li><a routerLink="/vota-tu">Vota tu</a></li>
-              <li><a routerLink="/votacoes">Todas as votações</a></li>
               <li><a routerLink="/sobre" fragment="fontes">Fontes</a></li>
             </ul>
             <p>Ao lado de cada valor há um pequeno botão <span class="chip">fonte</span>. As palavras parlamentares têm um sublinhado
@@ -159,7 +155,7 @@ Abstenção:CH, PS</pre>
       <h2 class="eyebrow">O que o site nunca faz</h2>
       <div class="never">
         <div><b>Dados escritos à mão</b>Cada valor vem de um ficheiro oficial, através de um programa, com a sua fonte.</div>
-        <div><b>Inteligência artificial</b>Nenhum valor é gerado, resumido ou adivinhado por IA.</div>
+        <div><b>Valores feitos por IA</b>Nenhum número, título, voto ou tema vem de IA. O único texto de IA é o resumo das leis, sempre marcado como automático e com a página oficial de cada frase.</div>
         <div><b>Opiniões</b>Os partidos não são avaliados nem rotulados. O tema de cada iniciativa é a comissão que o próprio Parlamento marcou como competente.</div>
         <div><b>Preencher lacunas</b>Quando a fonte não diz algo, o site di-lo ("a fonte não indica" ou "—").</div>
       </div>
