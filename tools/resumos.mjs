@@ -26,17 +26,43 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import Anthropic from '@anthropic-ai/sdk';
-import { AR_LICENCE, AR_LICENCE_URL, LIVE_DIR, download, fact, fetchArDataset, keepRaw, sha256, writeOut } from './lib/official.mjs';
+import { AR_LICENCE, AR_LICENCE_URL, LIVE_DIR, ROOT, download, fact, fetchArDataset, keepRaw, sha256, writeOut } from './lib/official.mjs';
 import {
   MAX_ATTEMPTS, MAX_PAGES, MODEL, MODEL_LABEL, PROMPT_VERSION, SUMMARY_RULE, SYSTEM_PROMPT,
-  check, costOf, instruction, isPdf, laws, needsCall, pageCount, plan, request, toSentences
+  cacheName, canReuseAnswer, check, costOf, instruction, isPdf, laws, needsCall, pageCount, plan, request, toSentences
 } from './lib/resumos.mjs';
 
 const KEY = process.env.ANTHROPIC_RELATOR_API_KEY;
 const MAX_NEW = Number(process.env.VP_RESUMOS_MAX ?? 50);
 const MAX_USD = Number(process.env.VP_RESUMOS_MAX_USD ?? 3);
 const BATCH = process.env.VP_RESUMOS_BATCH === '1';
-const CONCURRENCY = 4;
+const CONCURRENCY = 2;
+// The account allows 500,000 input tokens a minute (28 Oct 2026: four calls at once hit it, and the run gave up for the day). A
+// per-minute 429 is waited out (the SDK has already retried it twice within seconds); a spend or credit 429 is not retried.
+const RATE_WAIT_MS = 65_000;
+const RATE_TRIES = 4;
+const callApi = async job => {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await client.messages.create(request(job.buf.toString('base64'), `${job.law.type} ${job.law.number}`, job.pages));
+    } catch (e) {
+      const perMinute = e instanceof Anthropic.RateLimitError && !/spend limit|usage limit|credit/i.test(e.message ?? '');
+      if (!perMinute || attempt >= RATE_TRIES) throw e;
+      console.log(`↻ limite por minuto na Anthropic (tentativa ${attempt} de ${RATE_TRIES}): espera ${RATE_WAIT_MS / 1000} s`);
+      await new Promise(r => setTimeout(r, RATE_WAIT_MS));
+    }
+  }
+};
+// Every paid answer is saved here the moment it arrives. The daily job keeps this folder in the GitHub Actions cache even when it
+// fails later (the archive step runs after this one): a failed run used to throw its summaries away, and the next run paid again.
+const ANSWERS = path.join(ROOT, '.resumos-cache');
+const savedAnswer = job => {
+  try { return JSON.parse(fs.readFileSync(path.join(ANSWERS, cacheName(job.sha)), 'utf8')); } catch { return null; }
+};
+const saveAnswer = (job, message) => {
+  fs.mkdirSync(ANSWERS, { recursive: true });
+  fs.writeFileSync(path.join(ANSWERS, cacheName(job.sha)), JSON.stringify({ content: message.content, usage: message.usage, stop_reason: message.stop_reason }));
+};
 const BATCH_WAIT_MS = 3 * 60 * 60 * 1000;
 const BATCH_MAX_BYTES = 150 * 1024 * 1024; // the API takes 256 MB per batch; PDFs travel as base64
 // Before a call, its price is estimated from the pages (B0: about 2,300 input tokens a page, 700 for the prompt).
@@ -66,7 +92,7 @@ for (const id of keep) {
 }
 if (keep.some(id => items[id].src && !receipts.get(textId(id)))) throw new Error('resumos.json: a kept summary has no receipt in the published file. Nothing published.');
 
-const counts = { made: 0, reused: 0, kept: keep.length, dropped: drop.length, tooLong: 0, failed: 0, notPdf: 0, notToday: 0 };
+const counts = { made: 0, reused: 0, fromCache: 0, kept: keep.length, dropped: drop.length, tooLong: 0, failed: 0, notPdf: 0, notToday: 0 };
 let spent = 0, tokensIn = 0, tokensOut = 0;
 let stopCalls = KEY ? null : 'no ANTHROPIC_RELATOR_API_KEY';
 const client = KEY ? new Anthropic({ apiKey: KEY, timeout: 5 * 60 * 1000 }) : null;
@@ -109,10 +135,10 @@ async function prepare(law) {
 }
 
 /** The model's answer for one text → a published summary, or a failure recorded without its text. */
-function record(job, message, batch) {
+function record(job, message, batch, paidNow = true) {
   const usage = message.usage;
-  tokensIn += usage.input_tokens; tokensOut += usage.output_tokens;
-  spent += costOf(usage, batch);
+  if (paidNow) { tokensIn += usage.input_tokens; tokensOut += usage.output_tokens; spent += costOf(usage, batch); saveAnswer(job, message); }
+  else counts.fromCache++;
   const sentences = toSentences(message.content);
   const fails = check(sentences, message.stop_reason, job.pages);
   const base = { link: job.law.link, sha256: job.sha, pages: job.pages, model: MODEL, promptVersion: PROMPT_VERSION, instruction: instruction(job.pages), checkedAt: new Date().toISOString() };
@@ -157,9 +183,14 @@ for (const law of todo) {
 
 if (jobs.length && !stopCalls && BATCH) {
   // First fill: every request in one batch (or a few, by size), half price; results are matched by custom_id, never by order.
+  const toSend = [];
+  for (const j of jobs) {
+    const saved = canReuseAnswer(live.items?.[j.law.id], j.sha) ? savedAnswer(j) : null;
+    if (saved) record(j, saved, true, false); else toSend.push(j);
+  }
   let planned = 0;
-  const chosen = jobs.filter(j => (planned += estimate(j.pages)) <= MAX_USD);
-  counts.notToday += jobs.length - chosen.length;
+  const chosen = toSend.filter(j => (planned += estimate(j.pages)) <= MAX_USD);
+  counts.notToday += toSend.length - chosen.length;
   const groups = [[]];
   let size = 0;
   for (const j of chosen) {
@@ -197,9 +228,11 @@ if (jobs.length && !stopCalls && BATCH) {
   await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
     while (next < jobs.length) {
       const job = jobs[next++];
+      const saved = canReuseAnswer(live.items?.[job.law.id], job.sha) ? savedAnswer(job) : null;
+      if (saved) { record(job, saved, false, false); continue; }
       if (stopCalls || spent + estimate(job.pages) > MAX_USD) { counts.notToday++; continue; }
       try {
-        record(job, await client.messages.create(request(job.buf.toString('base64'), `${job.law.type} ${job.law.number}`, job.pages)), false);
+        record(job, await callApi(job), false);
       } catch (e) { apiError(job, e); }
     }
   }));
@@ -228,7 +261,7 @@ writeOut('resumos.json', {
 });
 
 const shown = Object.values(sorted).filter(x => x.sentences).length;
-console.log(`resumos: ${shown} publicados (${counts.made} novos, ${counts.reused} reaproveitados, ${counts.kept} mantidos sem descarregar), ` +
+console.log(`resumos: ${shown} publicados (${counts.made} novos, ${counts.reused} reaproveitados, ${counts.fromCache} de respostas já pagas e guardadas, ${counts.kept} mantidos sem descarregar), ` +
   `${counts.dropped} retirados (texto substituído ou sem ligação), ${counts.tooLong} demasiado longos, ${counts.failed} falharam a verificação, ` +
   `${counts.notPdf} sem PDF, ${counts.notToday} ficam para amanhã; ${make.length} leis com movimento a precisar de resumo. ` +
   `Tokens: ${tokensIn} entrada / ${tokensOut} saída; custo estimado US$ ${spent.toFixed(2)}${BATCH ? ' (batch, metade do preço)' : ''}.`);

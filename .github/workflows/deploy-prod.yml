@@ -24,6 +24,10 @@ on:
         description: "Deploy the site code with the data already committed: no download, no archive, no history (e.g. while an official file is wrong)"
         type: boolean
         default: false
+      rebuild_archive:
+        description: "Rebuild the archive after the R2 bucket was emptied: every source is downloaded fresh (contracts and company pages too, slow) and every cited file is uploaded again. Tick it only for that; the old versions of files that changed upstream since are gone"
+        type: boolean
+        default: false
       resumos_batch:
         description: "AI summaries, first fill: every law that moved in the last 90 days, in one Message Batch (half price; waits up to ~3 h). Daily runs do not need it"
         type: boolean
@@ -44,8 +48,9 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    # A first fill of the AI summaries waits for a Message Batch (usually under an hour): more room only then.
-    timeout-minutes: ${{ inputs.resumos_batch && 240 || 60 }}
+    # A first fill of the AI summaries waits for a Message Batch (usually under an hour); an archive rebuild downloads and uploads
+    # everything again: more room only then.
+    timeout-minutes: ${{ (inputs.resumos_batch || inputs.rebuild_archive) && 240 || 60 }}
     steps:
       # Always the live branch, whatever started the run. No token left in .git/config: npm runs
       # third-party install scripts later; only the commit step gets the token, for its push.
@@ -85,6 +90,16 @@ jobs:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
 
+      # The AI summaries' paid answers (tools/resumos.mjs saves each one the moment it arrives). Restored here and saved again after the
+      # data step even when that step fails later (the archive runs after the AI step): a failed run no longer throws paid work away.
+      - name: 'Restore the AI answers already paid for'
+        if: ${{ !inputs.skip_data }}
+        uses: actions/cache/restore@v4
+        with:
+          path: .resumos-cache
+          key: resumos-answers-${{ github.run_id }}
+          restore-keys: resumos-answers-
+
       # Opens as 13 collapsible blocks "── [n/13] script.mjs — what it does": the failing one stays open, with the script's own error.
       - name: '4/10 · Download official data, rebuild it, archive raw copies (13 scripts)'
         id: data
@@ -92,8 +107,9 @@ jobs:
         run: npm run data
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
-          VP_CONTRACTS_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
-          VP_DERIVED_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
+          VP_CONTRACTS_REFRESH: ${{ (steps.dcache.outputs.cache-hit != 'true' || inputs.rebuild_archive) && '1' || '' }}
+          VP_DERIVED_REFRESH: ${{ (steps.dcache.outputs.cache-hit != 'true' || inputs.rebuild_archive) && '1' || '' }}
+          VP_REBUILD_ARCHIVE: ${{ inputs.rebuild_archive && '1' || '' }}
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
           VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
           VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
@@ -102,6 +118,13 @@ jobs:
           VP_RESUMOS_BATCH: ${{ inputs.resumos_batch && '1' || '' }}
           VP_RESUMOS_MAX: ${{ inputs.resumos_batch && '400' || '50' }}
           VP_RESUMOS_MAX_USD: ${{ inputs.resumos_batch && '10' || '3' }}
+
+      - name: 'Keep the AI answers paid for in this run (also when the data step failed)'
+        if: ${{ always() && !inputs.skip_data }}
+        uses: actions/cache/save@v4
+        with:
+          path: .resumos-cache
+          key: resumos-answers-${{ github.run_id }}-${{ github.run_attempt }}
 
       # A day the data changed: a copy of the ready data in R2 (history/<date>/), for statistics over
       # the years. Runs every day anyway, to rewrite the list of saved days (history.json).

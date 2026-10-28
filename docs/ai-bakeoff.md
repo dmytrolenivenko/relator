@@ -10,7 +10,7 @@ Propostas de Lei) **before anything is built**. Nothing in the pipeline or on th
 | Model | **Claude Sonnet 5.5** (`claude-sonnet-5-5`). Haiku is cheaper, but about 1 in 3 of its summaries is vague or misses the main point while still passing the checks. |
 | Which texts | Laws with **any movement in the last 90 days** (an event in `percurso.json`). A summary, once made, is never removed when the law leaves the window. |
 | First fill | One local run through the **Message Batches API** (half price). Daily runs call the API normally. |
-| Prompt | r2 plus the **conditional** tense ("passaria a ser"), since most texts never become law, and a **length that grows with the text**: up to 20 pages, 2–4 sentences (asks ≤55 words, check ≤70); 21–100 pages, 3–7 sentences in article order (asks ≤120, check ≤150). Each request states its own target (prompt r5: when both lengths were in the prompt, r4, short texts came out at 77–81 words). r5 passed 6 of 6 test texts (3 to 60 pages). A failed summary is retried on up to 3 runs. |
+| Prompt | r2 plus the **conditional** tense ("passaria a ser"), since most texts never become law, and a **length that grows with the text**: up to 20 pages, 2–4 sentences (asks ≤55 words, check ≤90); 21–100 pages, 3–7 sentences in article order (asks ≤120, check ≤180). Each request states its own target (prompt r5: when both lengths were in the prompt, r4, short texts came out at 77–81 words). r5 passed 6 of 6 test texts (3 to 60 pages). A failed summary is retried on up to 3 runs. |
 | Page cap | **100 pages** (was 40). Texts over 100 pages (~3%) show "texto demasiado longo para resumir". |
 | Number check | **Strict**: every number must appear in the excerpt its sentence cites. |
 
