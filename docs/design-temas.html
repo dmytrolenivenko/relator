@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temas · opções</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Tokens: design.md §4.1, §4.2. Theme values come from the data file (core/themes.ts). */
+:root { color-scheme: light; --bg:#FFFFFF; --band:#F5F7F5; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC;
+  --green:#046A38; --green-2:#4A7F63; --green-soft:#EEF5F0; --pos-f:#2E8540; --pos-c:#C0392B; --pos-a:#B9C1BB; --radius:10px;
+  --hover-ring:0 0 0 1px var(--green); --theme:#9E4C5C;
+  --sans:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+html { background: #ECEFED; }
+body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.55; color: var(--ink); background: #ECEFED; }
+button { font-family: inherit; }
+h1, h2, h3 { letter-spacing: -.02em; line-height: 1.12; font-weight: 600; }
+a { color: var(--green); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+/* Mock frame (not site UI) */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 80px; }
+.mock-h { margin: 0 0 6px; font-size: 24px; }
+.mock-lead { margin: 0; color: var(--muted); font-size: 14px; max-width: 900px; }
+.ctl { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 16px -20px 0; padding: 10px 20px;
+  background: rgba(236,239,237,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.ctl .g { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.seg { display: inline-flex; flex-wrap: wrap; padding: 2px; border-radius: 9px; background: #fff; border: 1px solid var(--line); }
+.seg button { border: 0; background: none; padding: 5px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.seg button.on { background: var(--ink); color: #fff; }
+.part { margin: 34px 0 4px; font-size: 20px; }
+.part small { display: block; margin-top: 3px; font-size: 13.5px; font-weight: 400; color: var(--muted); max-width: 900px; }
+.frame { margin-top: 12px; background: var(--bg); border-radius: 14px; padding: 24px 24px 32px; box-shadow: 0 1px 2px rgb(20 30 25 / .06); }
+.why { margin: 10px 0 0; padding: 10px 14px; border-radius: 10px; background: #fff; font-size: 13px; color: var(--muted); }
+.why b { color: var(--ink); }
+.optA, .optB, .optC { display: none; } body[data-opt="A"] .optA, body[data-opt="B"] .optB, body[data-opt="C"] .optC { display: block; }
+
+/* Shared site classes (design.md §7) */
+.sq { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }   /* theme = square */
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }   /* party = circle */
+.ttag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.ptag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; border-radius: 4px; background: var(--band); font-size: 12px; color: var(--ink); }
+.result { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.result.ok { color: var(--pos-f); background: #EAF4EC; } .result.no { color: var(--pos-c); background: #F8EAE8; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.head h1 { margin: 0; font-size: clamp(30px, 5vw, 44px); display: flex; align-items: center; gap: 12px; }
+.head h1 .sq { width: 18px; height: 18px; border-radius: 3px; }
+.q { margin: 4px 0 0; font-size: 18px; color: var(--muted); max-width: 62ch; }
+.comms { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; }
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 20px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.strip > div { padding: 12px 14px; border-left: 1px solid var(--line); min-width: 0; }
+.strip > div:first-child { border-left: 0; padding-left: 0; }
+.strip b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+.strip span { font-size: 13px; color: var(--muted); }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 28px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line-strong); }
+.section-head h2 { margin: 0; font-size: clamp(20px, 3vw, 26px); }
+.section-head .src { font-size: 12.5px; color: var(--green); }
+.section-note { margin: 8px 0 0; font-size: 14px; color: var(--muted); max-width: 70ch; }
+.view-tabs { display: flex; gap: 2px 18px; flex-wrap: wrap; margin-top: 24px; border-bottom: 1px solid var(--line); }
+.view-tabs button { border: 0; background: none; padding: 10px 0; font-size: 15px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.view-tabs button.on { color: var(--green); border-bottom-color: var(--green); }
+.view-tabs button small { font-weight: 400; margin-left: 4px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items > li { border-bottom: 1px solid var(--line); }
+.row { width: 100%; text-align: left; border: 0; background: none; padding: 12px 6px; cursor: pointer; display: grid; gap: 4px; color: inherit; border-radius: 8px; }
+.row:hover { background: var(--green-soft); }
+.row[aria-expanded="true"] { background: var(--green-soft); }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.title { font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.row:hover .title { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.caret { color: var(--green); font-weight: 700; }
+.opened { display: none; padding: 10px 6px 16px; background: var(--band); border-radius: 0 0 8px 8px; font-size: 13.5px; }
+.row[aria-expanded="true"] + .opened { display: block; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts div { background: #fff; border-radius: 8px; padding: 6px 10px; }
+.facts b { display: block; font-size: 17px; }
+.facts span { font-size: 12px; color: var(--muted); }
+.acts { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 12px; background: #fff; color: var(--green); font-weight: 600; font-size: 13.5px; text-decoration: none; }
+.btn:hover { box-shadow: var(--hover-ring); border-color: var(--green); }
+.more { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; }
+.empty { padding: 14px 0; color: var(--muted); font-size: 14px; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+
+/* Charts: HTML bars (design.md §8). Columns = vote result colours; bars = theme shades (who). */
+.wk { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; align-items: end; height: 170px; margin-top: 16px; }
+.wk-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 100%; min-width: 0; }
+.wk-n { text-align: center; font-size: 12px; color: var(--muted); }
+.wk-stack { display: flex; flex-direction: column; border-radius: 4px 4px 0 0; overflow: hidden; transform-origin: bottom; animation: rise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(var(--i) * 20ms); }
+.wk-seg { border-top: 2px solid #fff; } .wk-seg:first-child { border-top: 0; }
+.wk-d { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.wk-col:last-child .wk-d { color: var(--ink); font-weight: 600; }
+.wk-col:not(:last-child) .wk-stack { opacity: .72; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.hbars { display: grid; grid-template-columns: minmax(120px, 34%) minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; margin-top: 12px; font-size: 14px; }
+.hbars .lab { display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.track { height: 14px; background: var(--band); border-radius: 3px; position: relative; overflow: visible; }
+.fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; transform-origin: left; animation: grow .55s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(var(--i) * 30ms); }
+.tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); border-radius: 1px; }
+.val { font-size: 13.5px; text-align: right; white-space: nowrap; }
+@keyframes rise { from { transform: scaleY(0); } } @keyframes grow { from { transform: scaleX(0); } }
+
+/* Index (/temas): hub cards */
+.hub-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.hub-card { display: block; border: 1px solid var(--line-strong); border-radius: 14px; padding: 16px 16px 14px; background: #fff; color: inherit; text-decoration: none; cursor: pointer; text-align: left; font: inherit; transition: transform .2s, box-shadow .2s; }
+.hub-card:hover { transform: translateY(-2px); box-shadow: var(--hover-ring), 0 8px 20px rgb(20 30 25 / .08); }
+.hub-card.on { box-shadow: 0 0 0 2px var(--green); }
+.hub-card h3 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.hub-card h3 .go { margin-left: auto; color: var(--green); }
+.hub-n { font-size: 30px; font-weight: 600; letter-spacing: -.02em; margin-top: 8px; }
+.hub-n small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; letter-spacing: 0; }
+.mv { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; margin-top: 10px; font-size: 12px; color: var(--muted); }
+.mv .track { height: 8px; }
+.about { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+/* B: three layers, blocks side by side */
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
+.block h3 { margin: 18px 0 0; font-size: 15px; padding-bottom: 6px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
+.block h3 small { font-weight: 400; color: var(--muted); }
+.mini { list-style: none; margin: 0; padding: 0; }
+.mini li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.mini .t { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.layer { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 30px 0 0; }
+
+/* C: one ranked feed of "what matters", each row tagged by the rule that put it there */
+.rule-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.chip { border: 1px solid var(--line-strong); background: #fff; border-radius: 6px; padding: 5px 10px; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; }
+.chip.on { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+.chip small { font-weight: 400; color: var(--muted); margin-left: 4px; }
+.why-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: var(--band); color: var(--ink); }
+.feed-side { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+.side { position: sticky; top: 64px; background: var(--band); border-radius: var(--radius); padding: 14px 16px; }
+.side h3 { margin: 0 0 4px; font-size: 15px; }
+
+@media (max-width: 920px) { .hub-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .feed-side { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
+@media (max-width: 640px) { .wrap { padding: 16px 12px 60px; } .ctl { margin: 12px -12px 0; padding: 8px 12px; } .frame { padding: 16px; border-radius: 12px; }
+  .two { grid-template-columns: minmax(0, 1fr); } .hbars { grid-template-columns: minmax(0, 1fr) auto; } .hbars .track { grid-column: 1 / -1; order: 3; }
+  .wk-d { font-size: 10.5px; } .wk-col:nth-last-child(even) .wk-d { visibility: hidden; } }
+@media (max-width: 560px) { .hub-cards { grid-template-columns: minmax(0, 1fr); } .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip > div:nth-child(3) { border-left: 0; padding-left: 0; } .strip > div:nth-child(n+3) { border-top: 1px solid var(--line); } .strip b { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body data-opt="A">
+<div class="wrap">
+  <h1 class="mock-h">Temas: uma página por assunto</h1>
+  <p class="mock-lead">Três formas de uma página de tema, com dados reais de 29-10-2026 (votes.json, influencia.json, budget.json, tutelas.json). As cores são o alfabeto de design.md §4: <b>quadrado</b> = tema, <b>círculo</b> = partido, verde/vermelho/cinza = como se votou, verde do site = clicável. Escolha um tema e uma opção.</p>
+
+  <div class="ctl">
+    <div class="g">Tema <span class="seg" id="themeSeg"></span></div>
+    <div class="g">Opção <span class="seg" id="optSeg">
+      <button data-o="A" class="on">A · Dossiê com separadores</button><button data-o="B">B · Três camadas</button><button data-o="C">C · O que mais importa</button>
+    </span></div>
+  </div>
+
+  <h2 class="part">0 · /temas, a entrada <small>Comum às três opções. Seis cartões, um por tema, como as outras páginas de entrada (§6.5): um número, um gráfico pequeno com dados reais e uma linha. A barra de cada cartão é o Orçamento de 2026 nos tons das áreas do tema; o traço escuro mostra o que já foi gasto.</small></h2>
+  <div class="frame"><div class="head"><h1>Temas</h1></div><p class="q">O que o Parlamento decide, quem é ouvido e quanto se gasta, assunto a assunto.</p><div class="hub-cards" id="hub"></div></div>
+
+  <div class="optA">
+    <h2 class="part">A · Dossiê com separadores <small>O esqueleto de uma página de Finanças ou de Influência (§6.5): números-chave, <b>um</b> gráfico e depois listas em separadores, cada uma com uma regra fixa. A cor do tema aparece só no quadrado do título, nas etiquetas das comissões e nas barras do dinheiro. Os resultados ficam nas cores da votação.</small></h2>
+    <div class="frame" id="A"></div>
+    <p class="why"><b>A favor:</b> é o que já existe; nada de novo para aprender, e encaixa no código atual (fin-page, view-tabs, rows que abrem no sítio). <b>Contra:</b> o dinheiro fica escondido num quinto separador, e a junção das três camadas, que é a razão de ser da página, não se vê à primeira.</p>
+  </div>
+
+  <div class="optB">
+    <h2 class="part">B · Três camadas, umas por baixo das outras <small>Uma página de detalhe (§6.5, como partido ou entidade): Parlamento → Influência → Finanças, cada camada com dois blocos lado a lado, os 3 primeiros de cada lista e um "Ver todas ›" para o ecrã que já existe, filtrado pelo tema.</small></h2>
+    <div class="frame" id="B"></div>
+    <p class="why"><b>A favor:</b> a junção vê-se de uma vez; cada bloco leva a um ecrã que já existe (Votações, Leis, Audições, Orçamento, Contratos), por isso quase não há listas novas para construir. <b>Contra:</b> é uma página longa no telemóvel; não diz o que é <i>mais</i> importante, só mostra tudo um pouco.</p>
+  </div>
+
+  <div class="optC">
+    <h2 class="part">C · O que mais importa, numa lista <small>Uma só lista ordenada por regras fixas e publicadas, com cada linha a dizer porque está ali (a etiqueta). Primeiro o que está a ser decidido agora, depois as leis aprovadas, depois as iniciativas mais ouvidas. O dinheiro fica ao lado, como contexto. É a página que responde à pergunta "o que é importante neste tema?".</small></h2>
+    <div class="frame" id="C"></div>
+    <p class="why"><b>A favor:</b> responde à pergunta do utilizador ("as coisas mais importantes"), e "seguir este tema" (alertas pagos) cai naturalmente sobre esta lista. <b>Contra:</b> é preciso publicar a regra de ordenação em Sobre › Método, e "Por poucos lugares" é uma estimativa a partir dos lugares, não uma contagem nominal; fica marcada assim ou sai.</p>
+  </div>
+</div>
+
+<script src="design-temas-data.js"></script>
+<script>
+const DATA = window.TEMAS;
+const PARTY = { 'PSD':'#F28C1E','CH':'#1F2A6B','PS':'#E8559A','IL':'#14A6DE','L':'#8CBF3F','PCP':'#D7141A','CDS-PP':'#0A6FC2','BE':'#8E1537','PAN':'#0B6E4F','JPP':'#29B3A6' };
+const MES = ['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.'];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]);
+const nf = (n, d = 0) => n.toLocaleString('pt-PT', { minimumFractionDigits: d, maximumFractionDigits: d });
+const date = s => s ? s.split('-').reverse().join('-') : '—';
+const mshort = m => MES[+m.slice(5, 7) - 1];
+/** M€ (budget files) → "17,8 mil M€" / "540 M€". */
+const meur = m => m >= 1000 ? nf(m / 1000, 1) + ' mil M€' : nf(m) + ' M€';
+const eur = e => meur(e / 1e6);
+const sq = c => `<i class="sq" style="background:${c}"></i>`;
+const ptag = p => `<span class="ptag"><i class="dot" style="background:${PARTY[p] || '#8A948E'}"></i>${esc(p)}</span>`;
+const authors = a => a.map(n => PARTY[n] ? ptag(n) : `<span>${esc(n)}</span>`).join(' ');
+let theme = DATA.themes[0];
+const ctag = (code, t = theme) => `<span class="ttag">${sq(t.color)}${esc(code)}</span>`;
+const res = r => `<span class="result ${r === 'Aprovado' ? 'ok' : 'no'}">${esc(r)}</span>`;
+
+function head(t, q) {
+  return `<div class="head"><h1>${sq(t.color)}${esc(t.label)}</h1></div>
+    <p class="q">${q}</p>
+    <div class="comms">${t.committees.map(c => `<span class="ttag" title="${esc(c.name)}">${sq(t.color)}${esc(c.name)}</span>`).join('')}</div>`;
+}
+function strip(t) {
+  const plan = t.areas.reduce((n, a) => n + a.plan, 0);
+  return `<div class="strip">
+    <div><b>${nf(t.counts.votes)}</b><span>votações na generalidade</span></div>
+    <div><b>${nf(t.counts.laws)}</b><span>leis aprovadas em votação final</span></div>
+    <div><b>${nf(t.counts.hearings)}</b><span>audições e audiências</span></div>
+    <div><b>${meur(plan)}</b><span>no Orçamento de 2026</span></div></div>`;
+}
+function monthsChart(t) {
+  const max = Math.max(...t.months.map(m => m.a + m.r), 1);
+  return `<div class="wk">${t.months.map((m, i) => `<div class="wk-col" style="--i:${i}"><div class="wk-n">${m.a + m.r}</div>
+      <div class="wk-stack" style="height:${(m.a + m.r) / max * 120}px">
+        <div class="wk-seg" style="flex:${m.a};background:var(--pos-f)" title="${m.a} aprovadas"></div>
+        <div class="wk-seg" style="flex:${m.r};background:var(--pos-c)" title="${m.r} rejeitadas"></div></div>
+      <div class="wk-d">${mshort(m.m)}</div></div>`).join('')}</div>
+    <div class="key"><span><i class="sq" style="background:var(--pos-f)"></i>Aprovadas</span><span><i class="sq" style="background:var(--pos-c)"></i>Rejeitadas</span><span>por mês, na generalidade</span></div>`;
+}
+function moneyBars(t) {
+  const max = Math.max(...t.areas.map(a => a.plan));
+  const areas = t.areas.map((a, i) => `<div class="lab">${sq(a.color)}${esc(a.name)}</div>
+    <div class="track"><div class="fill" style="--i:${i};width:${a.plan / max * 100}%;background:${a.color}"></div><div class="tick" style="left:${a.spent / max * 100}%"></div></div>
+    <div class="val">${meur(a.plan)}</div>`).join('');
+  const mmax = Math.max(...t.ministries.map(m => m.euros), 1);
+  const mins = t.ministries.map((m, i) => { const c = t.areas.find(a => a.code === m.area)?.color || '#C2C8C4';
+    return `<div class="lab">${sq(c)}${esc(m.name.replace('Ministério d', 'M. d'))}</div>
+    <div class="track"><div class="fill" style="--i:${i};width:${m.euros / mmax * 100}%;background:${c}"></div></div>
+    <div class="val">${eur(m.euros)}</div>`; }).join('');
+  return { areas, mins, missing: t.ministries.length < t.areas.length };
+}
+function row(id, metaHtml, title, lineHtml, openedHtml) {
+  return `<li><button class="row" aria-expanded="false" data-id="${id}"><div class="meta">${metaHtml}</div><div class="title">${esc(title)} <span class="caret">›</span></div>${lineHtml ? `<div class="line">${lineHtml}</div>` : ''}</button><div class="opened">${openedHtml}</div></li>`;
+}
+const lawRow = (x, i) => row('l' + i, `Lei · ${esc(x.number)} · aprovada a ${date(x.date)} · ${ctag(x.committee)}`, x.title,
+  `Proposta por ${authors(x.authors)}${x.stage ? ` · <span>${esc(x.stage)}</span>` : ''}`,
+  `<div class="facts"><div><b>${date(x.date)}</b><span>votação final global</span></div><div><b>${esc(x.stage || '—')}</b><span>onde está agora</span></div></div><div class="acts"><a class="btn" href="#">Abrir iniciativa ›</a><a class="btn" href="#">Página oficial ↗</a></div>`);
+const heardRow = (x, i) => row('h' + i, `${esc(x.type || '')} · ${esc(x.number || '')}${x.stage ? ` · ${esc(x.stage)}` : ''}`, x.title,
+  `<b style="color:var(--ink)">${x.total}</b>&nbsp;vezes ouvidas: ${x.h} audições · ${x.o} pareceres pedidos · ${x.c} consulta pública`,
+  `<div class="facts"><div><b>${x.h}</b><span>audições e audiências</span></div><div><b>${x.o}</b><span>pareceres pedidos</span></div><div><b>${x.c}</b><span>consultas públicas</span></div></div><div class="acts"><a class="btn" href="#">Quem foi ouvido ›</a><a class="btn" href="${esc(x.url)}">Página oficial ↗</a></div>`);
+const openRow = (x, i) => row('o' + i, `Consulta pública até <b style="color:var(--ink)">${date(x.to)}</b> · ${ctag(x.committee)}`, x.title,
+  `${esc(x.type || '')} ${esc(x.number || '')} · aberta desde ${date(x.from)}`,
+  `<div class="acts"><a class="btn" href="#">Participar na consulta ↗</a><a class="btn" href="#">Seguir esta lei</a></div>`);
+const closeRow = (x, i) => row('c' + i, `${x.kind === 'lei' ? 'Lei' : 'Recomendação'} · ${esc(x.number)} · ${date(x.date)}`, x.title,
+  `${res(x.result)} · cerca de ${x.f} a favor, ${x.c} contra pelos lugares dos partidos`,
+  `<div class="line">${Object.entries(x.positions).map(([p, v]) => ptag(p) + `<small>${v === 'F' ? 'a favor' : v === 'C' ? 'contra' : 'abst.'}</small>`).join(' ')}</div><p class="hint">Estimativa: soma os lugares de cada partido pela posição na linha oficial. Não é uma contagem nominal.</p>`);
+const list = (rows, empty) => rows.length ? `<ul class="items">${rows.join('')}</ul>` : `<p class="empty">${empty}</p>`;
+
+/* ---------- index ---------- */
+function renderHub() {
+  const max = Math.max(...DATA.themes.map(t => t.areas.reduce((n, a) => n + a.plan, 0)));
+  document.getElementById('hub').innerHTML = DATA.themes.map(t => {
+    const plan = t.areas.reduce((n, a) => n + a.plan, 0);
+    let x = 0;
+    const segs = t.areas.map(a => { const s = `<div class="fill" style="--i:0;left:${x / max * 100}%;width:${a.plan / max * 100}%;background:${a.color};border-radius:0"></div>`; x += a.plan; return s; }).join('');
+    const spent = t.areas.reduce((n, a) => n + a.spent, 0);
+    return `<button class="hub-card ${t === theme ? 'on' : ''}" data-k="${t.key}">
+      <h3>${sq(t.color)}${esc(t.label)}<span class="go">›</span></h3>
+      <div class="hub-n">${nf(t.counts.laws)}<small>leis aprovadas · ${nf(t.counts.votes)} votações</small></div>
+      <div class="mv"><span>Orçamento</span><div class="track">${segs}<div class="tick" style="left:${spent / max * 100}%"></div></div><span>${meur(plan)}</span></div>
+      <p class="about">${t.counts.open ? `<b style="color:var(--ink)">${t.counts.open}</b> em consulta pública agora` : `${nf(t.counts.hearings)} audições e audiências`}</p></button>`;
+  }).join('');
+}
+
+/* ---------- A ---------- */
+let tabA = 'laws';
+function renderA() {
+  const t = theme, m = moneyBars(t);
+  const tabs = [['laws', 'Leis aprovadas', t.laws.length], ['heard', 'Mais ouvidas', t.heard.length], ['open', 'Em decisão', t.open.length], ['close', 'Por poucos lugares', t.close.length], ['money', 'Dinheiro', t.ministries.length + t.areas.length]];
+  const body = {
+    laws: `<p class="section-note">Projetos e propostas de lei aprovados em votação final global, os mais recentes primeiro.</p>` + list(t.laws.map(lawRow), 'Nenhuma lei aprovada em votação final neste tema.'),
+    heard: `<p class="section-note">Iniciativas com mais audições, pareceres pedidos e consultas públicas, pelas ligações oficiais.</p>` + list(t.heard.map(heardRow), 'Nenhuma iniciativa com audições ligadas.'),
+    open: `<p class="section-note">Consultas públicas abertas hoje, por data de fim.</p>` + list(t.open.map(openRow), 'Nenhuma consulta pública aberta neste tema.'),
+    close: `<p class="section-note">Votações com menos diferença entre a favor e contra, estimada pelos lugares.</p>` + list(t.close.map(closeRow), 'Nenhuma votação dividida.'),
+    money: `<p class="section-note">Orçamento de 2026 por área (o traço escuro é o gasto até ${MES[DATA.themes[0].spentUntil - 1]}) e contratos de 2026 dos ministérios do tema.</p>
+      <div class="hbars">${m.areas}</div><div class="hbars" style="margin-top:18px">${m.mins}</div>${m.missing ? '<p class="hint">Uma área sem ministério na lista fixa (AREA_MINISTRIES) fica sem contratos.</p>' : ''}`
+  }[tabA];
+  document.getElementById('A').innerHTML = head(t, `O que se decide sobre ${t.label.toLowerCase()}, quem é ouvido e quanto custa.`) + strip(t) +
+    `<div class="section-head"><h2>Votações por mês</h2><a class="src" href="#">Fontes (2)</a></div>` + monthsChart(t) +
+    `<div class="view-tabs">${tabs.map(([k, l, n]) => `<button data-tab="${k}" class="${k === tabA ? 'on' : ''}">${l}<small>${n}</small></button>`).join('')}</div>` + body +
+    `<p class="hint" style="margin-top:22px">Tema = a comissão que o Parlamento marcou como competente; o dinheiro, as áreas do Orçamento (COFOG) desse tema. Cores escolhidas pelo Relator.pt.</p>`;
+}
+
+/* ---------- B ---------- */
+function renderB() {
+  const t = theme, m = moneyBars(t);
+  const lay = (n, name) => `<div class="layer">${n} · ${name}</div>`;
+  const mini = (rows, empty) => rows.length ? `<ul class="mini">${rows.join('')}</ul>` : `<p class="empty">${empty}</p>`;
+  document.getElementById('B').innerHTML = head(t, `Tudo o que passa por ${t.committees.length > 1 ? 'estas comissões' : 'esta comissão'}, e o dinheiro das mesmas áreas.`) + strip(t) +
+    lay(1, 'Parlamento') + `<div class="section-head"><h2>O que se votou</h2><a class="src" href="#">Fontes</a></div>
+    <div class="two"><div class="block"><h3>Por mês <small>${t.counts.approved} de ${t.counts.votes} aprovadas</small></h3>${monthsChart(t)}</div>
+    <div class="block"><h3>Leis aprovadas <small>${t.counts.laws}</small></h3>${mini(t.laws.slice(0, 3).map(x => `<li><div class="meta">${esc(x.number)} · ${date(x.date)} · ${ctag(x.committee)}</div><div class="t">${esc(x.title)}</div><div class="line">${authors(x.authors)}</div></li>`), 'Nenhuma.')}<a class="more" href="#">Ver todas (${t.counts.laws}) ›</a></div></div>` +
+    lay(2, 'Influência') + `<div class="section-head"><h2>Quem foi ouvido</h2><a class="src" href="#">Fontes</a></div>
+    <div class="two"><div class="block"><h3>Mais ouvidas <small>${t.counts.hearings} audições · ${t.counts.opinions} pareceres</small></h3>${mini(t.heard.slice(0, 3).map(x => `<li><div class="meta">${esc(x.number || '')} · ${esc(x.stage || '')}</div><div class="t">${esc(x.title)}</div><div class="line">${x.h} audições · ${x.o} pareceres · ${x.c} consulta</div></li>`), 'Nenhuma.')}<a class="more" href="#">Ver em Audições ›</a></div>
+    <div class="block"><h3>Em consulta pública <small>${t.counts.open} abertas</small></h3>${mini(t.open.slice(0, 3).map(x => `<li><div class="meta">até <b style="color:var(--ink)">${date(x.to)}</b> · ${ctag(x.committee)}</div><div class="t">${esc(x.title)}</div></li>`), 'Nenhuma consulta aberta agora.')}<a class="more" href="#">Ver em Em discussão ›</a></div></div>` +
+    lay(3, 'Finanças') + `<div class="section-head"><h2>Quanto custa</h2><a class="src" href="#">Fontes</a></div>
+    <div class="two"><div class="block"><h3>Orçamento de 2026 <small>traço: gasto até ${MES[t.spentUntil - 1]}</small></h3><div class="hbars">${m.areas}</div><a class="more" href="#">Ver no Orçamento ›</a></div>
+    <div class="block"><h3>Contratos de 2026 <small>pelos ministérios</small></h3><div class="hbars">${m.mins}</div>
+    ${t.ministries.map(mm => mm.bodies.length ? `<p class="hint">${esc(mm.name)}: ${mm.bodies.map(b => `${esc(b.name)} ${eur(b.euros)}`).join(' · ')}</p>` : '').join('')}<a class="more" href="#">Ver em Contratos ›</a></div></div>`;
+}
+
+/* ---------- C ---------- */
+let ruleC = 'all';
+function renderC() {
+  const t = theme, m = moneyBars(t);
+  const feed = [
+    ...t.open.map((x, i) => ({ k: 'open', html: openRow(x, i), tag: 'Em decisão' })),
+    ...t.laws.slice(0, 6).map((x, i) => ({ k: 'laws', html: lawRow(x, i), tag: 'Lei aprovada' })),
+    ...t.heard.filter(h => !t.laws.some(l => l.number === h.number)).slice(0, 5).map((x, i) => ({ k: 'heard', html: heardRow(x, i), tag: 'Mais ouvida' })),
+    ...t.close.slice(0, 3).map((x, i) => ({ k: 'close', html: closeRow(x, i), tag: 'Por poucos lugares' }))
+  ];
+  const counts = feed.reduce((o, f) => (o[f.k] = (o[f.k] || 0) + 1, o), {});
+  const chips = [['all', 'Tudo', feed.length], ['open', 'Em decisão agora', counts.open || 0], ['laws', 'Leis aprovadas', counts.laws || 0], ['heard', 'Mais ouvidas', counts.heard || 0], ['close', 'Por poucos lugares', counts.close || 0]];
+  const shown = feed.filter(f => ruleC === 'all' || f.k === ruleC);
+  document.getElementById('C').innerHTML = head(t, `O que mais importa em ${t.label.toLowerCase()}, por regras fixas.`) +
+    `<div class="rule-chips">${chips.map(([k, l, n]) => `<button class="chip ${k === ruleC ? 'on' : ''}" data-rule="${k}">${l}<small>${n}</small></button>`).join('')}</div>
+    <div class="feed-side"><div>${shown.length ? `<ul class="items">${shown.map(f => f.html.replace('<div class="meta">', `<div class="meta"><span class="why-tag">${sq(t.color)}${esc(f.tag)}</span>`)).join('')}</ul>` : '<p class="empty">Nada nesta regra.</p>'}
+      <p class="hint" style="margin-top:14px">Ordem: consultas abertas (fim mais próximo primeiro) · leis aprovadas (mais recentes) · mais ouvidas (audições + pareceres + consultas) · votações mais renhidas. A regra está em Sobre › Método.</p></div>
+    <aside class="side"><h3>${sq(t.color)} O dinheiro do tema</h3><p class="hint" style="margin:0 0 6px">Orçamento de 2026; traço = gasto até ${MES[t.spentUntil - 1]}</p><div class="hbars" style="grid-template-columns:minmax(0,1fr) auto">${t.areas.map((a, i) => `<div class="lab">${sq(a.color)}${esc(a.name)}</div><div class="val">${meur(a.plan)}</div><div class="track" style="grid-column:1/-1"><div class="fill" style="--i:${i};width:${a.plan / Math.max(...t.areas.map(z => z.plan)) * 100}%;background:${a.color}"></div><div class="tick" style="left:${a.spent / Math.max(...t.areas.map(z => z.plan)) * 100}%"></div></div>`).join('')}</div>
+      <p class="hint" style="margin-top:12px">Contratos de 2026: ${t.ministries.map(mm => `<b style="color:var(--ink)">${eur(mm.euros)}</b> ${esc(mm.name.replace('Ministério d', 'M. d'))}`).join(' · ') || '—'}</p>
+      <a class="more" href="#">Seguir este tema ›</a></aside></div>`;
+}
+
+/* ---------- wiring ---------- */
+function renderAll() { document.documentElement.style.setProperty('--theme', theme.color); renderHub(); renderA(); renderB(); renderC();
+  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.k === theme.key)); }
+document.getElementById('themeSeg').innerHTML = DATA.themes.map(t => `<button data-k="${t.key}">${sq(t.color)}${esc(t.label.split(' ')[0])}</button>`).join('');
+document.addEventListener('click', e => {
+  const k = e.target.closest('[data-k]'); if (k) { theme = DATA.themes.find(t => t.key === k.dataset.k); renderAll(); return; }
+  const o = e.target.closest('[data-o]'); if (o) { document.body.dataset.opt = o.dataset.o; document.querySelectorAll('#optSeg button').forEach(b => b.classList.toggle('on', b === o)); return; }
+  const tb = e.target.closest('[data-tab]'); if (tb) { tabA = tb.dataset.tab; renderA(); return; }
+  const r = e.target.closest('[data-rule]'); if (r) { ruleC = r.dataset.rule; renderC(); return; }
+  const row = e.target.closest('.row'); if (row) row.setAttribute('aria-expanded', row.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+});
+const start = location.hash.slice(1).toUpperCase();
+if (['A', 'B', 'C'].includes(start)) { document.body.dataset.opt = start; document.querySelectorAll('#optSeg button').forEach(b => b.classList.toggle('on', b.dataset.o === start)); }
+renderAll();
+</script>
+</body>
+</html>

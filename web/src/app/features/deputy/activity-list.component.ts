@@ -1,4 +1,6 @@
-import { Component, computed, effect, input, signal, untracked } from '@angular/core';
+import { Component, computed, effect, input, output, signal, untracked } from '@angular/core';
+import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, themeFilterOn } from '../../core/themes';
+import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
 import { fold } from '../../core/text';
 import { SourceRef } from '../../core/models/party.models';
 import { Vote } from '../../core/models/vote.models';
@@ -30,6 +32,11 @@ export interface ActivityRow {
   date?: string | null;
   /** Values for the list's filters (deputy-activity.ts, FACETS), as the official file writes them. */
   facets?: Record<string, string | string[] | null>;
+  /**
+   * The competent committee's name, for the page's theme filter (docs/design.md §6.6). Absent (undefined) in a list whose
+   * file names no committee (that list's Tema is switched off); null for a row of a themed list with none named.
+   */
+  committee?: string | null;
 }
 
 /** One filter of a list: a field of the rows and its label. */
@@ -40,19 +47,24 @@ export interface ActivityFacet { key: string; label: string }
   selector: 'vp-activity-list',
   standalone: true,
   host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'menuOpen.set(false)' },
-  imports: [RouterLink, SourceChipComponent, VoteSummaryComponent, ClampDirective],
+  imports: [RouterLink, SourceChipComponent, VoteSummaryComponent, ClampDirective, ThemePickComponent, ThemeActiveComponent],
   template: `
     <div class="head">
       <span>{{ rows().length }} {{ rows().length === 1 ? one() : many() }}, {{ order() ?? 'mais recentes primeiro' }}</span>
       <vp-src [items]="receipt()" [title]="title()" />
+      @if (themed()) { <vp-theme-active [value]="theme()" (clear)="themeChange.emit(noTheme)" /> }
     </div>
-    @if (rows().length > filterFrom) {
+    @if (rows().length > filterFrom || themeOn()) {
       <!-- PC: the search (it takes the room the filters leave) and every filter as the site's usual dropdown, its name above.
            Phones: search and one "Filtros" button with every filter in a menu; the chosen ones show as chips (× removes). -->
       <div class="bar" role="search" [attr.aria-label]="'Filtrar ' + many()">
         <label class="fs"><span class="lt">Procurar</span>
           <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Procurar nesta lista" [attr.aria-label]="'Procurar em ' + many()">
         </label>
+        <!-- The page's theme (the address keeps it from list to list); off where the file names no committee. -->
+        <div class="ft theme-field"><span class="theme-label">Tema</span>
+          <vp-theme-pick [value]="themed() ? theme() : noTheme" [counts]="themeCounts()" [off]="!themed()" (themeChange)="themeChange.emit($event)" />
+        </div>
         @for (g of groups(); track g.key) {
           <label class="fl">{{ g.label }}
             <select (change)="set(g.key, $any($event.target).value)">
@@ -86,7 +98,7 @@ export interface ActivityFacet { key: string; label: string }
             <span class="chip">{{ c.label }}: {{ c.value }}<button type="button" [attr.aria-label]="'Remover filtro ' + c.label" (click)="set(c.key, '')">×</button></span>
           }
           <span class="count">{{ filtered().length }} de {{ rows().length }}</span>
-          <button type="button" class="clamp-toggle" (click)="clear()">Limpar</button>
+          <button type="button" class="clamp-toggle" (click)="clearAll()">Limpar</button>
         </div>
       }
     }
@@ -122,12 +134,15 @@ export interface ActivityFacet { key: string; label: string }
     .fs { flex: 1 1 220px; }
     .fl { flex: 0 1 auto; }
     .fl select { max-width: 260px; text-overflow: ellipsis; }
+    .ft { flex: 0 1 260px; }
     .fwrap { display: none; }
     @media (max-width: 560px) {
-      .bar { flex-wrap: nowrap; align-items: center; gap: 8px; }
-      .fs { flex: 1 1 auto; }
+      .bar { align-items: center; gap: 8px; }
+      .fs { flex: 1 1 0; }
       .lt, .fl { display: none; }
       .fwrap { display: block; }
+      /* The theme is the page's, not one of this list's: its own full line under the search, as in the filter sheets. */
+      .ft { flex: 1 1 100%; order: 1; }
     }
     /* PC shows the values in the fields: the chips are for phones. */
     @media (min-width: 561px) { .chips .chip { display: none; } }
@@ -176,12 +191,21 @@ export class ActivityListComponent {
   /** Which list this is (deputy + tile). The rows are rebuilt when a later file arrives (votes.json); only a new list resets the filters. */
   readonly listId = input.required<string>();
 
+  /** The page's theme filter (?tema=&sub=, docs/design.md §6.6): kept from list to list, so the page owns it. */
+  readonly theme = input<ThemeFilter>(NO_THEME_FILTER);
+  readonly themeChange = output<ThemeFilter>();
+  readonly noTheme = NO_THEME_FILTER;
+  /** The list names a committee per row (initiatives, dissent, reports, hearings, trips); the others cannot be filtered by theme. */
+  readonly themed = computed(() => this.rows().some(r => r.committee !== undefined));
+  readonly themeOn = computed(() => this.themed() && themeFilterOn(this.theme()));
+  readonly themeCounts = computed(() => this.themed() ? themePickCounts(this.rows().map(r => committeeCode(r.committee))) : null);
+
   /** Lists this short need no filters. */
   readonly filterFrom = 10;
   readonly query = signal('');
   readonly year = signal('');
   readonly picked = signal<Record<string, string>>({});
-  readonly active = computed(() => !!this.query().trim() || !!this.year() || Object.values(this.picked()).some(Boolean));
+  readonly active = computed(() => !!this.query().trim() || !!this.year() || Object.values(this.picked()).some(Boolean) || this.themeOn());
   readonly menuOpen = signal(false);
   /** The menu's groups: the year (when the list spans several), then the list's own filters. */
   readonly groups = computed(() => [
@@ -212,6 +236,11 @@ export class ActivityListComponent {
   clear(): void {
     this.query.set(''); this.year.set(''); this.picked.set({}); this.menuOpen.set(false);
   }
+  /** "Limpar": this list's filters and the page's theme. */
+  clearAll(): void {
+    this.clear();
+    if (this.themeOn()) this.themeChange.emit(NO_THEME_FILTER);
+  }
   pick(key: string, value: string): void {
     this.picked.set({ ...this.picked(), [key]: value });
   }
@@ -236,7 +265,9 @@ export class ActivityListComponent {
 
   readonly filtered = computed(() => {
     const q = fold(this.query().trim()), y = this.year(), picked = Object.entries(this.picked()).filter(([, v]) => v);
+    const tf = this.themeOn() ? this.theme() : NO_THEME_FILTER;
     return this.rows().filter(r =>
+      matchesCommitteeName(r.committee, tf) &&
       (!y || r.date?.startsWith(y)) &&
       picked.every(([k, v]) => this.valuesOf(r, k).includes(v)) &&
       (!q || fold([r.title, r.meta, r.note, r.badge?.text].filter(Boolean).join(' ')).includes(q)));

@@ -12,7 +12,7 @@ import { createHub } from './vota-tu-hub';
  * Every value shown goes through esc(); links are official https addresses only (vota-tu-data.ts).
  * This file is only the shell (render, navigation, clicks); each game lives in its own vota-tu-<game>.ts.
  */
-export function mountVotaTu(scr: HTMLElement, d: VotaTuData): { destroy(): void; home(): void; open(g: string): void } {
+export function mountVotaTu(scr: HTMLElement, d: VotaTuData): { destroy(): void; home(): void; open(g: string): void; theme(tema: string | null, sub: string | null, comissao: string | null): boolean } {
   const S = createShared(scr, d);
   const { later, timers, animState, resetAnim } = S;
   const funil = createFunil(S);
@@ -94,6 +94,16 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData): { destroy(): void;
     home(): void { if (G !== 'hub') go('hub'); },
     /** Straight into one game (the home page's "jogo" link). Unknown names stay on the hub. */
     open(g: string): void { if (g === 'funil' || g === 'cartas' || g === 'cegas') go(g); },
+    /**
+     * A link with a theme (?tema=social&sub=saude, or an old committee: ?tema=<committee id or name>, ?comissao=<code>): the
+     * Funil, that theme chosen. A value that names no theme is ignored. Returns whether it opened.
+     */
+    theme(tema: string | null, sub: string | null, comissao: string | null): boolean {
+      const pick = S.pickOf(tema, sub, comissao);
+      if (!pick) return false;
+      funil.preset(pick); go('funil');
+      return true;
+    },
     destroy(): void {
       scr.removeEventListener('click', onClick);
       timers.forEach(t => clearTimeout(t));

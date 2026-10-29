@@ -19,6 +19,9 @@ import { NO_THEME } from './vote-receipts';
 import { SwitchComponent } from '../../shared/switch.component';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 import { LIST_PAGE } from '../../core/list-page';
+import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, readThemeFilter, themeFilterOn } from '../../core/themes';
+import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
+import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
 
 type KindFilter = 'lei' | 'recomendacao' | 'todas';
 
@@ -31,7 +34,7 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent, ParliamentTabsComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
@@ -43,7 +46,12 @@ export class VotesComponent {
   readonly checkedFiles = computed(() => this.deputy() !== 'all' ? [this.file(), this.activity()] : [this.file()]);
 
   readonly kind = signal<KindFilter>('lei');
-  readonly theme = signal<string>('all');     // theme id, 'none' or 'all'
+  /** The theme filter (docs/design.md §6.6), and "no committee named", the one option of this list's own. */
+  readonly themeF = signal<ThemeFilter>(NO_THEME_FILTER);
+  readonly noCommittee = signal(false);
+  /** Inside a theme page (/tema/:key/votacoes) the theme is fixed by the path: no theme control, and the ✕ leaves the theme. */
+  themeFixed = false;
+  clearTheme(): void { if (this.themeFixed) leaveTheme(this.router, this.route, 'votacoes'); else this.setTheme(NO_THEME_FILTER); }
   readonly month = signal<string>('all');     // 'YYYY-MM' or 'all'
   readonly result = signal<string>('all');
   readonly author = signal<string>('all');
@@ -67,7 +75,7 @@ export class VotesComponent {
 
   /** How many filters differ from the defaults (shown on the phone's Filtros button). */
   readonly activeFilters = computed(() =>
-    [this.kind() !== 'lei', this.theme() !== 'all', this.month() !== 'all', this.result() !== 'all',
+    [this.kind() !== 'lei', themeFilterOn(this.themeF()) || this.noCommittee(), this.month() !== 'all', this.result() !== 'all',
       this.author() !== 'all', this.deputy() !== 'all', this.party() !== 'all', this.hideUnanimous(), !!this.query().trim(), !!(this.from() || this.to())].filter(Boolean).length);
 
   /** The phone's "Filtros (N)": only what is inside the panel (the type tabs sit above it). */
@@ -131,20 +139,20 @@ export class VotesComponent {
       .sort((a, b) => a.name.localeCompare(b.name, 'pt'));
   });
 
-  /** Votes per theme id ('none' = no theme) for the chosen type: themes with none are not offered. */
+  /** Votes per theme and sub-theme for the chosen type, and "no committee named" ('none'). */
   readonly themeCounts = computed(() => {
-    const counts = new Map<string, number>();
-    for (const v of this.byKind()) {
-      const id = v.theme.id ?? 'none';
-      counts.set(id, (counts.get(id) ?? 0) + 1);
-    }
+    const counts = themePickCounts(this.byKind().map(v => committeeCode(v.theme.name)));
+    counts.set('none', this.byKind().filter(v => !v.theme.id).length);
     return counts;
   });
+  readonly themeExtras = computed(() => [{ key: 'none', label: this.noTheme }]);
+  setTheme(f: ThemeFilter): void { this.noCommittee.set(false); this.set(this.themeF, f); }
+  setNoCommittee(): void { this.themeF.set(NO_THEME_FILTER); this.set(this.noCommittee, true); }
 
   readonly filtered = computed(() => {
     const q = fold(this.query().trim());
     const rows = this.byKind().filter(v =>
-      (this.theme() === 'all' || (this.theme() === 'none' ? !v.theme.id : v.theme.id === this.theme())) &&
+      (this.noCommittee() ? !v.theme.id : matchesCommitteeName(v.theme.name, this.themeF())) &&
       (this.month() === 'all' || (v.dates.generalidade ?? '').startsWith(this.month())) &&
       (!this.from() || (v.dates.generalidade ?? '') >= this.from()) && (!this.to() || (v.dates.generalidade ?? '') <= this.to()) &&
       (this.result() === 'all' || (this.result() === FINAL_APPROVED ? v.finalResult?.value === 'Aprovado' : v.result.value === this.result())) &&
@@ -236,8 +244,9 @@ export class VotesComponent {
    * Links from other pages (a theme, a party's "Como vota", "Com quem vota", "Esta semana", Procurar) carry no
    * tipo: they open every type. A value that is not an option of its filter is ignored.
    */
+  private readonly route = inject(ActivatedRoute);
   constructor() {
-    const route = inject(ActivatedRoute);
+    const route = this.route;
     // A link ending in #lista (the bars on /partidos): once the list is in, go to it, as a click on the bars here does.
     this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(() => { if (route.snapshot.fragment === 'lista') this.toList(); });
     this.votes.file$.pipe(take(1), takeUntilDestroyed()).subscribe(f => {
@@ -264,8 +273,14 @@ export class VotesComponent {
       if (day(ate)) { this.to.set(ate); wide = true; }
       const q = get('q');
       if (q) { this.query.set(q); wide = true; }
-      const tema = get('tema');
-      if (tema && (tema === 'none' || f.themes.some(t => t.id === tema))) { this.theme.set(tema); wide = true; }
+      // /tema/social/votacoes or ?tema=social&sub=saude; an old ?tema=<committee id> is read as the sub-theme of that committee.
+      const tema = get('tema'), rt = themeFromRoute(route);
+      this.themeFixed = rt.fixed;
+      if (tema === 'none' && !rt.fixed) { this.noCommittee.set(true); wide = true; }
+      else {
+        const tf = rt.fixed || !tema ? rt.filter : readThemeFilter(f.themes.find(t => t.id === tema)?.name ?? tema, get('sub'));
+        if (themeFilterOn(tf)) { this.themeF.set(tf); wide = true; }
+      }
       const mes = get('mes');
       if (mes && /^\d{4}-\d{2}$/.test(mes)) this.month.set(mes);
       if (get('unanimes') === 'nao') this.hideUnanimous.set(true);
@@ -282,7 +297,7 @@ export class VotesComponent {
     if (!this.ready()) return;
     const v = (s: string) => (s === 'all' ? null : s);
     const rest = {
-      tema: v(this.theme()), mes: v(this.month()), resultado: v(this.result()), autor: v(this.author()), deputado: v(this.deputy()),
+      ...(this.noCommittee() ? { tema: 'none', sub: null } : themeQuery(this.themeF(), this.themeFixed)), mes: v(this.month()), resultado: v(this.result()), autor: v(this.author()), deputado: v(this.deputy()),
       partido: v(this.party()), posicao: v(this.position()), com: v(this.other()), sentido: v(this.sense()),
       unanimes: this.hideUnanimous() ? 'nao' : null, ordem: this.newestFirst() ? null : 'antigas',
       q: this.query().trim() || null, desde: this.from() || null, ate: this.to() || null
@@ -293,14 +308,15 @@ export class VotesComponent {
     queueMicrotask(() => this.router.navigate([], { queryParams, queryParamsHandling: 'merge', replaceUrl: true }));
   });
 
-  /** A click on the weekly bars: the list below shows that week, with the bar's type, result and theme, then scrolls to it. */
+  /** A click on the weekly bars: the list below shows that week, with the bar's type and result, then scrolls to it; the theme stays. */
   pickWeek(p: WeekPick): void {
+    const tf = this.themeF(), none = this.noCommittee();
     this.reset();
     this.kind.set(p.kind ?? 'todas');
     this.from.set(p.from);
     this.to.set(p.to);
     if (p.result !== 'all') this.result.set(p.result);
-    if (p.theme) this.theme.set(p.theme);
+    this.themeF.set(tf); this.noCommittee.set(none);
     this.toList();
   }
 
@@ -323,7 +339,7 @@ export class VotesComponent {
   }
 
   reset(): void {
-    this.kind.set('lei'); this.theme.set('all'); this.month.set('all'); this.result.set('all');
+    this.kind.set('lei'); this.themeF.set(NO_THEME_FILTER); this.noCommittee.set(false); this.month.set('all'); this.result.set('all');
     this.author.set('all'); this.deputy.set('all'); this.party.set('all'); this.position.set('all'); this.other.set('all'); this.sense.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');
     this.from.set(''); this.to.set('');
     this.limit.set(PAGE);

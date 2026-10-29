@@ -425,8 +425,10 @@ for (const f of agendaOut.files) {
   if (gz > C.STOP.districtShardMbGzip) stop(`Agenda shard ${f.slug} is ${gz.toFixed(2)} MB gzipped (budget ${C.STOP.districtShardMbGzip} MB)`);
   write(`agenda/${f.slug}.json`, f);
 }
-write('agenda/index.json', { generatedAt, asOf, ...agendaOut.index, sources: C.PAGE_YEARS.concat(C.BASE_YEARS.filter(y => !C.PAGE_YEARS.includes(y))).sort().map(y => sources.find(s => s.id === `base-${y}`)).concat(sources.find(s => s.id === 'cpv')) });
-write('agenda/painel.json', { generatedAt, asOf, ...agendaOut.painel, sources: [] });
+// Same contracts as the index, so the same files: the checked tag on /mercado needs them (empty sources drew no date at all).
+const agendaSources = C.PAGE_YEARS.concat(C.BASE_YEARS.filter(y => !C.PAGE_YEARS.includes(y))).sort().map(y => sources.find(s => s.id === `base-${y}`)).concat(sources.find(s => s.id === 'cpv'));
+write('agenda/index.json', { generatedAt, asOf, ...agendaOut.index, sources: agendaSources });
+write('agenda/painel.json', { generatedAt, asOf, ...agendaOut.painel, sources: agendaSources });
 console.log(`entidades: ${pages.size} pages in ${shardsOf.size} shards; ${personShapedNow} person-shaped names; agenda: ${agendaOut.rows} rows in ${agendaOut.files.length} shards.`);
 
 // Categorias: one market per CPV division. Names and page links come from the entity pages, like the Agenda's.

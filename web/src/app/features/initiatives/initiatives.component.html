@@ -12,7 +12,7 @@
     <vp-checked [files]="checkedFiles()" />
   </section>
 
-  <vp-ini-months [file]="f" (pick)="pickMonth($event)" />
+  <vp-ini-months [file]="f" [filter]="themeF()" [noCommittee]="noCommittee()" (pick)="pickMonth($event)" />
 
   <section class="filters panel" [class.closed]="!filtersOpen()" aria-label="Filtros">
     <button type="button" class="toggle" [attr.aria-expanded]="filtersOpen()" aria-controls="ini-filters" (click)="setFilters(!filtersOpen())">
@@ -58,13 +58,12 @@
               @for (t of types(); track t) { <option [value]="t">{{ t }}</option> }
             </select>
           </label>
-          <label>Tema
-            <select id="f-theme" [ngModel]="theme()" (ngModelChange)="set(theme, $event)">
-              <option value="all">Todos</option>
-              @for (t of f.themes; track t.id) { <option [value]="t.id">{{ t.name }}</option> }
-              <option value="none">{{ noTheme }}</option>
-            </select>
-          </label>
+          @if (!themeFixed) {
+            <div class="theme-field"><span class="theme-label">Tema</span>
+              <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" [extras]="themeExtras()" [extraValue]="noCommittee() ? 'none' : null"
+                             (themeChange)="setTheme($event)" (extra)="setNoCommittee()" />
+            </div>
+          }
         </div>
       </div>
 
@@ -106,6 +105,7 @@
     <p class="count" id="lista" tabindex="-1">
       <strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}
       <vp-src [items]="shownItems()" title="Iniciativas com estes filtros" />
+      <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
       @if (range()) { <span>· {{ range() }}</span> }
       @if (activeFilters() || !newestFirst()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
     </p>
@@ -114,7 +114,7 @@
   @for (g of monthGroups(); track g.month) {
     <section class="month">
       <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }}</h2></div>
-      <vp-initiative-list [items]="g.items" [initial]="g.items.length" [showAuthors]="true"
+      <vp-initiative-list [items]="g.items" [initial]="g.items.length" [showAuthors]="true" [themeDot]="true"
         [title]="listTitle(g.month)" [src]="f.src.all" [votesByIni]="votesByIni()" [parties]="voteParties()" />
     </section>
   } @empty {

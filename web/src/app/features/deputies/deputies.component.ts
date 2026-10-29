@@ -22,6 +22,7 @@ import { ptDate } from '../votes/vote-receipts';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { PickComponent, PickOption } from '../../shared/pick.component';
+import { ThemePickComponent } from '../../shared/theme-pick.component';
 import { LIST_PAGE } from '../../core/list-page';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
@@ -33,7 +34,7 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
 @Component({
   selector: 'vp-deputies',
   standalone: true,
-  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent],
+  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent, ThemePickComponent],
   template: `
     <section class="intro">
       <vp-parliament-tabs tab="deputados" />
@@ -93,6 +94,8 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
             @for (c of districts(); track c) { <option [value]="c">{{ c }}</option> }
           </select>
         </label>
+        <!-- The site's theme filter, switched off: nothing official links a deputy to a subject (docs/design.md §6.6). -->
+        <div class="theme-field"><span class="theme-label">Tema</span><vp-theme-pick [off]="true" /></div>
         <!-- Same choice as the column titles of the table: either one sorts it. -->
         <label><span class="sr-only">Ordenar por</span>
           <select [value]="sort()" (change)="sort.set($any($event.target).value)">
@@ -206,6 +209,11 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     .reset-phone { flex: none; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; padding: 0 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .filters label { flex: 0 1 220px; }
     .filters .search { flex: 1 1 240px; }
+    .filters .theme-field { flex: 0 1 260px; }
+    /* PC: this bar names its fields inside them (no label above), so "Tema" is read out but not shown; the phone sheet shows it. */
+    @media (min-width: 561px) {
+      .filters .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
     input, select { width: 100%; }
     /* PC: the sheet is not there; its controls sit in the bar as before. */
     .sheet { display: contents; }

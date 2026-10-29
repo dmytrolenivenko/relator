@@ -11,6 +11,7 @@ import { FinNextComponent } from '../financas/fin-next.component';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { BarometroQuestionsComponent, figureRows } from './barometro-questions.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { ThemePickComponent } from '../../shared/theme-pick.component';
 import { FIGURES, TOPICS, hasFigure, yearOf } from './barometro.figures';
 import { dataDay, dec, eurN, isAll, nf, pct, ptDate } from './barometro.util';
 import { marketsOf } from '../financas/categoria.util';
@@ -30,14 +31,14 @@ interface Chart { fig: string; byYear: boolean; named?: boolean; big: string; te
 /**
  * Concorrência (/concorrencia, was the Barómetro): market-wide figures from the public contracts of Portal BASE. The question,
  * two key numbers, one chart (four ways to read it), then the six strongest figures as compact rows and the others folded under
- * "Mais gráficos" by subject (vp-baro-questions). One chip per subject, with its count, narrows the rows (?tema=); a row opens
+ * "Mais gráficos" by subject (vp-baro-questions). One chip per subject, with its count, narrows the rows (?assunto=); a row opens
  * its whole figure in place (?figura=).
  * Each figure keeps its own page (/barometro/b1…) and embed. Observations only: counts and shares side by side, no cause, no ranking of named bodies.
  */
 @Component({
   selector: 'vp-barometro',
   standalone: true,
-  imports: [RouterLink, InfoComponent, SwitchComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, BarometroQuestionsComponent, FilterSheetComponent],
+  imports: [RouterLink, InfoComponent, SwitchComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, BarometroQuestionsComponent, FilterSheetComponent, ThemePickComponent],
   templateUrl: './barometro.component.html',
   styleUrl: './barometro.component.css'
 })
@@ -47,8 +48,16 @@ export class BarometroComponent {
   /** undefined while loading, null when the file is missing. */
   readonly file = toSignal(inject(DerivedService).barometro$);
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
-  /** The subject chosen (?tema=direto), so a filtered view can be shared. */
-  readonly topic = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map(p => TOPICS.some(t => t.key === p.get('tema')) ? p.get('tema') : null)), { initialValue: null });
+  /**
+   * The subject chosen (?assunto=direto), so a filtered view can be shared. It was ?tema= until the site's theme filter took that
+   * name (docs/design.md §6.6): an old ?tema=<subject> is read as the subject and the address rewritten; a ?tema=<site theme> stays.
+   */
+  readonly topic = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map(p => TOPICS.some(t => t.key === p.get('assunto')) ? p.get('assunto') : null)), { initialValue: null });
+  private readonly legacyTopic = (() => {
+    const old = this.route.snapshot.queryParamMap.get('tema');
+    if (old && TOPICS.some(t => t.key === old)) queueMicrotask(() => void this.router.navigate([], { queryParams: { tema: null, assunto: old }, queryParamsHandling: 'merge', replaceUrl: true, preserveFragment: true }));
+    return true;
+  })();
   readonly topicNow = computed(() => TOPICS.find(t => t.key === this.topic()) ?? null);
   readonly q = signal('');
   readonly date = ptDate;
@@ -78,13 +87,13 @@ export class BarometroComponent {
   readonly total = computed(() => this.topics().reduce((s, t) => s + t.n, 0));
   /** How many figures the chip and the search leave (the count line over the list). */
   readonly shown = computed(() => { const f = this.file(); return f ? figureRows(f, { topic: this.topic() ?? '', query: this.q() }).total : 0; });
-  setTopic(key: string | null): void { void this.router.navigate([], { queryParams: { tema: key, figura: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
+  setTopic(key: string | null): void { void this.router.navigate([], { queryParams: { assunto: key, figura: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
   clear(): void { this.q.set(''); this.setTopic(null); }
 
   /** A column: its figure opens in place below (?figura=), scrolled into view. */
   openFigure(slug: string): void {
     this.q.set('');
-    void this.router.navigate([], { queryParams: { figura: slug, tema: null }, queryParamsHandling: 'merge', replaceUrl: true });
+    void this.router.navigate([], { queryParams: { figura: slug, assunto: null }, queryParamsHandling: 'merge', replaceUrl: true });
     setTimeout(() => document.getElementById('fig-' + slug)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
   }
 
@@ -98,7 +107,11 @@ export class BarometroComponent {
   readonly chartYears = computed(() => this.file()?.years.display ?? []);
   readonly chartYear = computed(() => { const ys = this.chartYears(), y = Number(this.qp()?.get('ano')); return ys.includes(y) ? y : yearOf(ys); });
   setChart(q: { grafico?: string | null; ano?: number | null }): void {
-    void this.router.navigate([], { queryParams: { ...q, grafico: q.grafico === 'sem-concurso' ? null : q.grafico }, queryParamsHandling: 'merge', replaceUrl: true });
+    // Only the keys passed are touched: a year change must not send an undefined grafico, which merge would turn into "drop the tab".
+    const qp: Record<string, string | number | null> = {};
+    if (q.ano !== undefined) qp['ano'] = q.ano;
+    if (q.grafico !== undefined) qp['grafico'] = q.grafico === 'sem-concurso' ? null : q.grafico;
+    void this.router.navigate([], { queryParams: qp, queryParamsHandling: 'merge', replaceUrl: true });
   }
   readonly chart = computed((): Chart | null => {
     const f = this.file();

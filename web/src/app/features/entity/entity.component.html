@@ -3,7 +3,7 @@
     <div class="who">
       <h1>{{ e.name }}</h1>
       @if (answer(); as a) { <p class="answer"><b>{{ a.big }}</b> {{ a.text }}</p> }
-      <p class="nif">NIF {{ e.nif }}@if (e.buyerType; as t) { · {{ t.label }} <vp-src [items]="typeItems(e)" [title]="'Tipo do comprador: ' + e.name" /> }</p>
+      <p class="nif">NIF {{ e.nif }}@if (e.buyerType; as t) { · <i class="type-sq" aria-hidden="true" [style.background]="typeColor(t.key)"></i>{{ t.label }} <vp-src [items]="typeItems(e)" [title]="'Tipo do comprador: ' + e.name" /> }@if (theme(); as t) { · <a class="theme-chip th-link" [routerLink]="['/tema', t.key]" [style.--tc]="t.color"><i></i>Tema: {{ t.label }} ›</a> }</p>
     </div>
     <button type="button" class="follow" [class.on]="following()" [attr.aria-pressed]="following()" (click)="toggleFollow()">{{ following() ? 'A seguir' : 'Seguir' }}</button>
   </header>
@@ -108,7 +108,7 @@
                 <li class="er">
                   <span class="er-what">
                     @if (r.object === 0) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="r.object || ''">{{ r.object || 'Sem objeto publicado' }}</b> }
-                    <small>@if (r.other[2]) { <a [routerLink]="['/entidade', r.other[0]]">{{ r.other[1] }}</a> } @else { {{ r.other[1] }} }<span class="er-kind"> · {{ kindLabel(r.kind) }}</span><span class="er-end"> · termina {{ endShort(r.end) }}</span></small>
+                    <small>@if (r.other[2]) { <a [routerLink]="['/entidade', r.other[0]]">{{ r.other[1] }}</a> } @else { {{ r.other[1] }} }<span class="er-kind"> · <i class="kind-sq" aria-hidden="true" [style.background]="'var(--kind-' + r.kind + ')'"></i>{{ kindLabel(r.kind) }}</span><span class="er-end"> · termina {{ endShort(r.end) }}</span></small>
                   </span>
                   <span class="er-when">termina {{ endIn(r.end) }}</span>
                   <span class="er-eur">{{ eurS(r.euros) }}</span>

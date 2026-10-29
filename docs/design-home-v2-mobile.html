@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home no telemóvel · 5 opções</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC; --green:#046A38; --green-soft:#EEF5F0; --game-2:#03552D; --band:#F4F6F4;
+  --sans:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: #ECEFED; line-height: 1.45; }
+button { font-family: inherit; }
+
+/* ---- the review page ---- */
+.intro { max-width: 1100px; padding: 24px 28px 4px; }
+.intro h1 { margin: 0 0 6px; font-size: 22px; }
+.intro p { margin: 0; color: var(--muted); font-size: 14px; }
+.intro a { color: var(--green); font-weight: 600; }
+.tabs { display: none; }
+.row { display: flex; gap: 28px; overflow-x: auto; padding: 20px 28px 32px; }
+.opt { flex: none; width: 404px; }
+.opt h2 { margin: 0 0 2px; font-size: 16px; }
+.opt h2 span { color: var(--green); margin-right: 6px; }
+.why { margin: 0 0 12px; font-size: 13px; color: var(--muted); min-height: 56px; }
+.screen { position: relative; width: 404px; height: 760px; border: 10px solid #1b1f1d; border-radius: 34px; overflow: hidden; background: #fff; }
+.scroll { height: 100%; overflow-y: auto; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* On a real phone: one option at a time, full screen, chosen from the tabs. */
+@media (max-width: 700px) {
+  body { background: #fff; }
+  .intro { display: none; }
+  .tabs { display: flex; position: sticky; top: 0; z-index: 20; gap: 4px; padding: 6px 8px; background: #1b1f1d; overflow-x: auto; }
+  .tabs button { flex: none; border: 0; border-radius: 8px; padding: 8px 11px; background: none; color: #cfd6d2; font: 700 13px var(--sans); }
+  .tabs button.cur { background: #fff; color: var(--ink); }
+  .row { display: block; padding: 0; }
+  .opt { display: none; width: auto; }
+  .opt.cur { display: block; }
+  .opt h2, .why { display: none; }
+  .screen { width: 100%; height: calc(100dvh - 46px); border: 0; border-radius: 0; }
+}
+
+/* ---- shared pieces of the site ---- */
+.hm { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+.hm circle { transition: fill .12s linear; }
+.hm.hl circle:not(.on):not(.grow) { fill: var(--seat-off, #dfe3e0); }
+.hm circle.grow { stroke: #fff; stroke-width: 1.5; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: grow .18s ease-out; }
+@keyframes grow { from { transform: scale(.59); } }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 12.5px; font-weight: 600; }
+.pick { display: flex; align-items: center; gap: 7px; min-height: 22px; margin: 0; font-size: 13px; color: var(--muted); }
+.pick a { font-weight: 600; color: var(--green); }
+.pick .pp { margin-left: auto; font-size: 12.5px; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; height: 52px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 6px; font-size: 21px; font-weight: 900; }
+.logo i { width: 18px; height: 6px; border-radius: 2px; background: linear-gradient(90deg, var(--green) 40%, #D7141A 40%); }
+.vt { padding: 9px 12px; border-radius: 8px; background: var(--green); color: #fff; font-size: 13px; font-weight: 800; text-decoration: none; }
+.mm { display: grid; gap: 12px; padding: 14px 16px 28px; }
+.mm h1 { margin: 0; font-size: 25px; line-height: 1.08; letter-spacing: -.03em; font-weight: 800; }
+.mm h1 span { color: var(--green); }
+
+.gcard { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; color: #fff; background: linear-gradient(160deg, var(--green), var(--game-2)); }
+.gcard .meta { display: flex; justify-content: space-between; margin: 0; font-size: 11px; opacity: .78; }
+.gcard .t { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.28; text-wrap: pretty; }
+.ch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gcard .ch button { min-height: 44px; border: 0; border-radius: 12px; background: #ffffff24; color: #fff; font: 700 14px var(--sans); cursor: pointer; }
+.gcard .ch button:hover { background: #fff; color: var(--green); }
+.out { display: grid; gap: 10px; padding-top: 10px; border-top: 1px solid #ffffff33; }
+.big { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.15; }
+.sm { margin: 3px 0 0; font-size: 12.5px; opacity: .9; }
+.with { display: flex; flex-wrap: wrap; gap: 5px; margin: 7px 0 0; }
+.nx { display: flex; flex-wrap: wrap; gap: 8px; }
+.b { display: inline-flex; align-items: center; min-height: 38px; padding: 0 15px; border-radius: 999px; font: 700 14px var(--sans); text-decoration: none; cursor: pointer; }
+.b.wh { border: 0; background: #fff; color: var(--green); }
+.b.ghost { border: 1.5px solid #ffffff88; color: #fff; background: none; }
+
+.waysh { margin: 10px 0 0; font-size: 19px; letter-spacing: -.02em; }
+.ways { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.way { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 11px; align-items: center; padding: 10px 12px 10px 10px; border: 1.5px solid var(--line-strong); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.pk { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: #fff; }
+.pk svg { width: 14px; height: 14px; margin-left: 2px; }
+.pt { display: grid; gap: 1px; min-width: 0; }
+.pt small { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pt b { font-size: 16px; font-weight: 800; color: var(--green); line-height: 1.2; }
+.pt em { font-style: normal; text-transform: uppercase; }
+.pt span { font-size: 12.5px; color: var(--muted); }
+.arrow { color: var(--green); font-weight: 700; }
+
+/* ---- 1 · Compacto ---- */
+.m1 .seats { display: grid; gap: 6px; }
+.m1 .chart { width: 100%; max-width: 310px; margin: 0 auto; }
+.m1 .pick { justify-content: center; }
+.m1 .pick .pp { margin-left: 4px; }
+.leg-inline { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.leg-inline button { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border: 0; border-radius: 999px; background: none; color: var(--green); font: 600 12.5px var(--sans); cursor: pointer; }
+.leg-inline b { color: var(--ink); font-weight: 600; }
+.leg-inline button.on { background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); }
+
+/* ---- 2 · Pergunta primeiro ---- */
+.m2 h1 { font-size: 22px; }
+.m2 .seats { display: grid; gap: 8px; padding-top: 4px; }
+.m2 .chart { width: 100%; max-width: 290px; margin: 0 auto; }
+.m2 .lbl { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.leg-scroll { display: flex; gap: 6px; margin: 0 -16px; padding: 0 16px 2px; overflow-x: auto; list-style: none; scrollbar-width: none; }
+.leg-scroll::-webkit-scrollbar { display: none; }
+.leg-scroll button { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--green); font: 600 13px var(--sans); cursor: pointer; }
+.leg-scroll b { color: var(--ink); font-weight: 600; }
+.leg-scroll button.on { border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); background: var(--green-soft); }
+
+/* ---- 3 · Tudo num cartão ---- */
+.m3 .gcard { padding: 8px 8px 14px; gap: 0; }
+.m3 .win { padding: 10px 10px 6px; border-radius: 11px; background: #fff; color: var(--ink); }
+.m3 .chart { width: 100%; max-width: 280px; margin: 0 auto; }
+.m3 .pick { justify-content: center; }
+.m3 .pick .pp { margin-left: 4px; }
+.m3 .body { display: flex; flex-direction: column; gap: 10px; padding: 12px 6px 0; }
+.m3 details { font-size: 13px; }
+.m3 summary { color: var(--green); font-weight: 600; cursor: pointer; list-style: none; }
+.m3 summary::after { content: ' ›'; }
+.m3 details[open] summary::after { content: ' ⌄'; }
+.m3 details ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 8px 0 0; padding: 0; list-style: none; }
+.m3 details li { display: flex; align-items: center; gap: 7px; padding: 5px 4px; border-bottom: 1px solid var(--line); }
+.m3 details li b { margin-left: auto; font-weight: 600; }
+.m3 details li.on { background: var(--green-soft); }
+
+/* ---- 4 · Lista ao lado ---- */
+.m4 .split { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 10px; align-items: end; padding-top: 4px; }
+.leg-col { display: grid; margin: 0; padding: 0; list-style: none; }
+.leg-col button { display: flex; align-items: center; gap: 6px; width: 100%; padding: 2px 5px; border: 0; border-radius: 5px; background: none; color: var(--green); font: 600 12px/1.25 var(--sans); cursor: pointer; }
+.leg-col button b { margin-left: auto; color: var(--ink); font-weight: 600; }
+.leg-col button.on { background: var(--green-soft); }
+.m4 .dot { width: 8px; height: 8px; }
+
+/* ---- 5 · App: resposta em baixo ---- */
+.m5 h1 { font-size: 22px; }
+.m5 .chart { width: 100%; }
+.m5 .bar { display: flex; align-items: center; gap: 8px; }
+.m5 .bar .pick { flex: 1; min-width: 0; }
+.m5 .bar .pick .pp { display: none; }
+.m5 .open { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--green); font: 600 12.5px var(--sans); cursor: pointer; }
+.m5 .q { display: grid; gap: 4px; padding: 12px 0 0; border-top: 1px solid var(--line); }
+.m5 .q .meta { display: flex; justify-content: space-between; margin: 0; font-size: 11.5px; color: var(--muted); }
+.m5 .q .t { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.28; }
+.m5 .dock { position: sticky; bottom: 0; z-index: 4; margin: 4px -16px -28px; padding: 10px 12px 12px; background: #fffffff2; border-top: 1px solid var(--line); box-shadow: 0 -6px 18px #0000000f; }
+.m5 .dock .ch button { min-height: 48px; border: 0; border-radius: 12px; background: var(--green); color: #fff; font: 700 15px var(--sans); cursor: pointer; }
+.m5 .dock .gcard { gap: 8px; padding: 12px 14px; }
+.m5 .dock .out { padding-top: 0; border-top: 0; }
+.m5 .dock .big { font-size: 18px; }
+.m5 .dock .with { margin-top: 5px; }
+.m5 .dock .b { min-height: 34px; }
+.m5 .veil { position: absolute; inset: 0; z-index: 9; background: #0006; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.m5 .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; padding: 8px 16px 20px; border-radius: 18px 18px 0 0; background: #fff; transform: translateY(105%); transition: transform .25s ease; }
+.m5.sheet-open .veil { opacity: 1; pointer-events: auto; }
+.m5.sheet-open .sheet { transform: none; }
+.m5 .grab { width: 40px; height: 4px; margin: 0 auto 10px; border-radius: 4px; background: var(--line-strong); }
+.m5 .sheet h3 { margin: 0 0 6px; font-size: 16px; }
+.m5 .sheet ul { margin: 0; padding: 0; list-style: none; }
+.m5 .sheet li a { display: flex; align-items: center; gap: 9px; padding: 8px 2px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 14px; text-decoration: none; }
+.m5 .sheet li a span.c { font-weight: 700; color: var(--green); width: 52px; }
+.m5 .sheet li a small { color: var(--muted); font-size: 12.5px; flex: 1; }
+.m5 .sheet li a b { font-weight: 600; }
+.m5 .sheet li.on a { background: var(--green-soft); }
+.m5 .sheet .note { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Home no telemóvel · 5 opções</h1>
+  <p>Cada ecrã tem 384 × 740 px, mais ou menos o que o Samsung S25 FE mostra no Chrome sem rolar. Tudo funciona: responde, toca num lugar, passa por cima de um partido, rola dentro do ecrã.
+  Abre esta página no telemóvel para ver uma de cada vez. <a href="design-home-v2-pc.html">Ver as 5 opções para PC →</a></p>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<div class="row" id="row"></div>
+
+<script src="design-home-v2.js"></script>
+<script>
+const head = `<header class="top"><span class="logo">R<i></i></span><a class="vt" href="#">VOTA TU!</a></header>`;
+const h1 = `<h1>E se fosses <span>TU a votar</span> no Parlamento?</h1>`;
+const tail = `<h2 class="waysh">Ainda não sabes em quem votar?</h2>${waysHTML()}`;
+const touchHint = 'Toca num lugar para ver o deputado.';
+const partyBtns = () => PARTIES.map(([k, n]) => `<li><button type="button" data-party="${k}">${dot(k)}${k}<b>${n}</b></button></li>`).join('');
+
+const OPTIONS = [
+  { name: 'Compacto', why: 'A ordem de hoje, mas sem o “230”, sem caixas: os partidos ficam numa linha de nomes pequenos debaixo do arco. A pergunta já aparece no primeiro ecrã.',
+    mount: root => mountOption(root, { html: svg => `${head}<main class="mm m1">${h1}
+      <section class="seats"><div class="chart">${svg}</div><p class="pick" data-pick data-hint="${touchHint}"></p><ul class="leg-inline">${partyBtns()}</ul></section>
+      <div class="gcard" data-card></div>${tail}</main>` }) },
+
+  { name: 'Pergunta primeiro', why: 'A lei é o gancho, por isso vem logo a seguir ao título. O arco fica por baixo e acende quando respondes; os partidos são uma fila que desliza para o lado.',
+    mount: root => mountOption(root, { html: svg => `${head}<main class="mm m2">${h1}<div class="gcard" data-card></div>
+      <section class="seats"><p class="lbl">Quem está no Parlamento</p><div class="chart">${svg}</div><p class="pick" data-pick data-hint="${touchHint}"></p><ul class="leg-scroll">${partyBtns()}</ul></section>
+      ${tail}</main>` }) },
+
+  { name: 'Tudo num cartão', why: 'O arco e a pergunta são uma só peça: o arco numa janela branca no topo do cartão verde. Sem legenda à vista; a lista dos partidos abre-se só se quiseres.',
+    mount: root => mountOption(root, {
+      html: svg => `${head}<main class="mm m3">${h1}<div class="gcard"><div class="win"><div class="chart">${svg}</div><p class="pick" data-pick data-hint="${touchHint}"></p></div><div class="body" data-card></div></div>
+        <details><summary>Ver os 10 partidos e os lugares</summary><ul>${PARTIES.map(([k, n]) => `<li data-party="${k}">${dot(k)}${k}<b>${n}</b></li>`).join('')}</ul></details>${tail}</main>` }) },
+
+  { name: 'Lista ao lado', why: 'O arco à esquerda e os partidos numa coluna estreita à direita, à mesma altura. Ocupa metade da altura de hoje e continua a mostrar todos os números.',
+    mount: root => mountOption(root, { html: svg => `${head}<main class="mm m4">${h1}
+      <section><div class="split"><div class="chart">${svg}</div><ul class="leg-col">${partyBtns()}</ul></div><p class="pick" data-pick data-hint="${touchHint}"></p></section>
+      <div class="gcard" data-card></div>${tail}</main>` }) },
+
+  { name: 'App: resposta em baixo', why: 'Como uma app: o arco grande em cima, a lei em texto normal e os três botões presos ao fundo do ecrã, onde o polegar está. Os partidos abrem numa folha que sobe de baixo.',
+    mount: root => {
+      const card = g => g.answer ? `<div class="gcard">${resultBlock(g)}</div>` : answerButtons();
+      const o = mountOption(root, {
+        card,
+        html: svg => `${head}<main class="mm m5">${h1}<div class="chart">${svg}</div>
+          <div class="bar"><p class="pick" data-pick data-hint="${touchHint}"></p><button type="button" class="open" data-sheet>10 partidos ▴</button></div>
+          <section class="q" data-q></section>${tail}<div class="dock" data-card></div></main>`,
+        after: (g, r) => { r.querySelector('[data-q]').innerHTML = `<p class="meta"><span>Votada a ${g.v.date}</span><span>${g.i + 1} de ${VOTES.length}</span></p><p class="t">${g.v.title}</p>`; }
+      });
+      // The sheet lives on the screen, not in the scroll, so it covers the screen like a real bottom sheet.
+      const screen = root.closest('.screen');
+      screen.insertAdjacentHTML('beforeend', `<div class="veil" data-close></div><div class="sheet"><div class="grab"></div><h3>Lugares por partido</h3>
+        <ul>${PARTIES.map(([k, n]) => `<li data-party="${k}"><a href="#"><span class="c">${k}</span><small>${NAME[k]}</small><b>${n}</b>${dot(k)}</a></li>`).join('')}</ul>
+        <p class="note">Partidos pela ordem do ficheiro oficial · Fontes</p></div>`);
+      screen.classList.add('m5');
+      root.addEventListener('click', e => { if (e.target.closest('[data-sheet]')) screen.classList.add('sheet-open'); });
+      screen.querySelector('[data-close]').addEventListener('click', () => screen.classList.remove('sheet-open'));
+      screen.querySelector('.sheet').addEventListener('click', e => { const p = e.target.closest('[data-party]'); if (p) { e.preventDefault(); o.ctl.setHover(p.dataset.party); screen.classList.remove('sheet-open'); setTimeout(() => o.ctl.setHover(null), 1600); } });
+      screen.querySelector('.sheet').addEventListener('mouseover', e => { const p = e.target.closest('[data-party]'); if (p) o.ctl.setHover(p.dataset.party); });
+    } }
+];
+
+const row = document.getElementById('row'), tabs = document.getElementById('tabs');
+OPTIONS.forEach((o, i) => {
+  row.insertAdjacentHTML('beforeend', `<section class="opt${i ? '' : ' cur'}"><h2><span>${i + 1}</span>${o.name}</h2><p class="why">${o.why}</p><div class="screen"><div class="scroll"></div></div></section>`);
+  tabs.insertAdjacentHTML('beforeend', `<button type="button"${i ? '' : ' class="cur"'}>${i + 1} · ${o.name}</button>`);
+  o.mount(row.lastElementChild.querySelector('.scroll'));
+});
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = [...tabs.children].indexOf(b);
+  [...tabs.children].forEach((x, j) => x.classList.toggle('cur', j === i));
+  [...row.children].forEach((x, j) => x.classList.toggle('cur', j === i));
+});
+</script>
+</body>
+</html>

@@ -32,7 +32,7 @@ export class VotaTuComponent {
   private readonly glossary = inject(GlossaryService);
   private readonly screen = viewChild.required<ElementRef<HTMLElement>>('screen');
   readonly checkedFiles = computed(() => [this.votes(), this.parties()]);
-  private widget: { destroy(): void; home(): void; open(g: string): void } | null = null;
+  private widget: ReturnType<typeof mountVotaTu> | null = null;
   private readonly lobby = inject(VotaTuLobbyService);
   private readonly route = inject(ActivatedRoute);
 
@@ -46,7 +46,9 @@ export class VotaTuComponent {
         const gloss = () => this.glossary.lookup('Votação na Generalidade')?.definition ?? null;
         this.widget = mountVotaTu(el.nativeElement, buildVotaTuData(votes, parties, gloss));
         // ?jogo=funil|cartas|cegas (the home page's game card) opens that game instead of the hub.
-        const jogo = this.route.snapshot.queryParamMap.get('jogo');
+        // ?tema=&sub= (or an old ?tema=<committee>, ?comissao=<code>) opens the Funil with that theme chosen (docs/design.md §6.6).
+        const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo');
+        if ((q.get('tema') || q.get('comissao')) && this.widget.theme(q.get('tema'), q.get('sub'), q.get('comissao'))) return;
         if (jogo) this.widget.open(jogo);
       });
     });

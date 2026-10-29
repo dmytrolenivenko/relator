@@ -8,6 +8,10 @@ export interface PickOption {
   count?: number | string | null;
   /** A party colour dot before the label. */
   color?: string | null;
+  /** The colour mark is a square: a theme or a type (docs/design.md §4.6: parties are circles). */
+  square?: boolean;
+  /** One step in (a sub-theme under its theme). */
+  indent?: boolean;
   disabled?: boolean;
 }
 
@@ -24,15 +28,15 @@ export interface PickOption {
     @let cur = current();
     <button type="button" class="drop-btn" [attr.aria-expanded]="open()" [attr.aria-label]="label() + ': ' + (cur?.label ?? '')" (click)="toggle()">
       @if (prefix()) { <span class="drop-k">{{ prefix() }}</span> }
-      @if (cur?.color) { <i [style.background]="cur!.color"></i> }
+      @if (cur?.color) { <i [class.sq]="cur!.square" [style.background]="cur!.color"></i> }
       <span class="drop-v">{{ cur?.label }}</span>@if (cur?.count != null) { <b>{{ cur!.count }}</b> }
     </button>
     @if (open()) {
       <div class="drop" role="menu" [attr.aria-label]="label()">
         @for (o of options(); track o.key) {
-          <button type="button" role="menuitemradio" [class.on]="o.key === value()" [attr.aria-checked]="o.key === value()" [disabled]="o.disabled"
+          <button type="button" role="menuitemradio" [class.on]="o.key === value()" [class.ind]="o.indent" [attr.aria-checked]="o.key === value()" [disabled]="o.disabled"
                   (click)="choose(o.key)">
-            @if (o.color) { <i [style.background]="o.color"></i> }{{ o.label }}@if (o.count != null) { <b>{{ o.count }}</b> }
+            @if (o.color) { <i [class.sq]="o.square" [style.background]="o.color"></i> }{{ o.label }}@if (o.count != null) { <b>{{ o.count }}</b> }
           </button>
         }
       </div>

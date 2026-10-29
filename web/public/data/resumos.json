@@ -1,0 +1,2541 @@
+{
+  "generatedAt": "2026-10-28T18:08:57.767Z",
+  "legislature": "XVII",
+  "sources": [
+    {
+      "id": "ar-iniciativas:a307971e3d3b",
+      "name": "Assembleia da República · Iniciativas",
+      "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=YNkEh3p%2fBwF1xejWkCZPaGmf5SFFi8MwrrcQb5Wea4rjOj%2ffH35uTQcuFWzExH398ja9czaBV8ktIuRU8gUfFWzmE2DQoveTuKNMd78zj7RZUoAP%2bKOMxh9r%2fA%2fzoJ1Sz1dZ%2bQpxwGebN3iANU9K%2bIrlEKZS6c3hgO4u%2fJy1ZB1ec5DTZieu%2foeDLWlVBYPI3rgwLn3Njq2A5bWTagc2jE4nr8HN7DeldQLqS8OywMQTfu%2fG3avZMvBuPtpxXxmx3%2fiUaB%2fTh%2fBdEHs5ZkfvaXFSymyoos9r1Ej9oIDGCMu8XXjrnngc16ITEkv1uNRPR5544NZpkSbWN%2b9mqofsOxq5kadawsJj6N2XxJ%2fnHj4%3d&fich=IniciativasXVII_json.txt&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "IniciativasXVII_json.txt",
+      "copy": "data/raw/a307971e3d3b-IniciativasXVII_json.txt",
+      "bytes": 101278301,
+      "sha256": "a307971e3d3bbb79ded8f817967ae8bcd7d43f65a07e47491033df18c83137ff",
+      "fetchedAt": "2026-10-28T18:00:19.914Z"
+    },
+    {
+      "id": "ar-texto-315309:ed3aa7700be2",
+      "name": "Assembleia da República · Texto do Projeto de Lei 107/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251334e54686c4f44686a4c5445314d7a67744e47517a596930354f5441794c5759334d6a55354e6a6335597a4e684d43356b62324e34&fich=d758e88c-1538-4d3b-9902-f7259679c3a0.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-315309.pdf",
+      "copy": "data/raw/ed3aa7700be2-texto-315309.pdf",
+      "bytes": 134369,
+      "sha256": "ed3aa7700be2d9122c91c1e493f514edcb6aaa7eae3e12ae9b0c2e05b3da8127",
+      "fetchedAt": "2026-10-28T18:08:57.749Z"
+    },
+    {
+      "id": "ar-texto-315351:089d379c5d98",
+      "name": "Assembleia da República · Texto do Projeto de Lei 123/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325a6859546b34596d4a684c575a6b593249744e44426a4d7930344f5745334c574d334e6d45785a6d51314e6d49335a69356b62324e34&fich=faa98bba-fdcb-40c3-89a7-c76a1fd56b7f.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-315351.pdf",
+      "copy": "data/raw/089d379c5d98-texto-315351.pdf",
+      "bytes": 125278,
+      "sha256": "089d379c5d98b2eeca4114c560f1d950adc6e249b2969d2f2b9601f7f08c13d1",
+      "fetchedAt": "2026-10-28T18:08:57.766Z"
+    },
+    {
+      "id": "ar-texto-315360:f78c863de90d",
+      "name": "Assembleia da República · Texto da Proposta de Lei 13/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49355a6d51334d6d51784c54426c5a4449744e4459794d6930354f5455344c546c6d4d6a55314e4749314e6d4a694d79356b62324e34&fich=29fd72d1-0ed2-4622-9958-9f2554b56bb3.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-315360.pdf",
+      "copy": "data/raw/f78c863de90d-texto-315360.pdf",
+      "bytes": 143497,
+      "sha256": "f78c863de90d9cd5d9d9f00420ad0e1c149eff7137bfef1e6c5ee5b7127e5125",
+      "fetchedAt": "2026-10-28T18:08:57.747Z"
+    },
+    {
+      "id": "ar-texto-315518:f9d8e8b36774",
+      "name": "Assembleia da República · Texto do Projeto de Lei 176/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63324f5451345a475a6a4c574d30595455744e4467304e5330354d6d466b4c575a69597a4a6a4e5441345a47466b4d69356b62324e34&fich=76948dfc-c4a5-4845-92ad-fbc2c508dad2.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-315518.pdf",
+      "copy": "data/raw/f9d8e8b36774-texto-315518.pdf",
+      "bytes": 156295,
+      "sha256": "f9d8e8b36774a7311fd59ae9665ea807e0af32b594bde4973f55a70a9991f7ea",
+      "fetchedAt": "2026-10-28T18:08:57.757Z"
+    },
+    {
+      "id": "ar-texto-315651:5ba045a5c13e",
+      "name": "Assembleia da República · Texto do Projeto de Lei 241/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67354d474d784d6d526d4c575a694d4455744e44426d4f5331684f4759344c5441324d7a4579596a45314d5749774e69356b62324e34&fich=890c12df-fb05-40f9-a8f8-06312b151b06.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-315651.pdf",
+      "copy": "data/raw/5ba045a5c13e-texto-315651.pdf",
+      "bytes": 215134,
+      "sha256": "5ba045a5c13ec22843ff997ff1dd9d0eac6e61ee9f6c68c5913bd34530696be3",
+      "fetchedAt": "2026-10-28T18:08:57.749Z"
+    },
+    {
+      "id": "ar-texto-315680:9e6f3729cbdd",
+      "name": "Assembleia da República · Texto do Projeto de Lei 255/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a557a5a47597a4d6a51314c5459784f5759744e47597a4e5331695a4755324c574e685a6a4132596a6b335a546b324d43356b62324e34&fich=53df3245-619f-4f35-bde6-caf06b97e960.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-315680.pdf",
+      "copy": "data/raw/9e6f3729cbdd-texto-315680.pdf",
+      "bytes": 137389,
+      "sha256": "9e6f3729cbdddbeff17265313bedbb29c6d851f6dda51aaa832202de03571063",
+      "fetchedAt": "2026-10-28T18:08:57.757Z"
+    },
+    {
+      "id": "ar-texto-356278:a8d93b80d02a",
+      "name": "Assembleia da República · Texto da Proposta de Lei 62/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526a5a57466c5a5441354c5451794e4451744e4451774f5330344f544d304c5755304e7a4d355a474d7a4d5445354d53356b62324e34&fich=4ceaee09-4244-4409-8934-e4739dc31191.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356278.pdf",
+      "copy": "data/raw/a8d93b80d02a-texto-356278.pdf",
+      "bytes": 140325,
+      "sha256": "a8d93b80d02a69f8b6cfec4a711c3325f445311c0ed37a78ff508a7e9fb37de0",
+      "fetchedAt": "2026-10-28T18:08:57.746Z"
+    },
+    {
+      "id": "ar-texto-356411:cd3f856127d6",
+      "name": "Assembleia da República · Texto do Projeto de Lei 526/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259305a474d794d6a5a684c5463794d4467744e44513259693169595441344c5751794f57513559544e6c596d466b4d53356b62324e34&fich=f4dc226a-7208-446b-ba08-d29d9a3ebad1.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356411.pdf",
+      "copy": "data/raw/cd3f856127d6-texto-356411.pdf",
+      "bytes": 152613,
+      "sha256": "cd3f856127d6153e99c2144a71cdc488c38cbe8a63b69ccb13b66f9697defae3",
+      "fetchedAt": "2026-10-28T18:08:57.759Z"
+    },
+    {
+      "id": "ar-texto-356468:fa2c999dbbbe",
+      "name": "Assembleia da República · Texto do Projeto de Lei 539/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51354e544d32596a51794c574a6c4e7a59744e444e6d4e7931694e6a4d344c545130596d466b4d4449354d44466b4e43356b62324e34&fich=49536b42-be76-43f7-b638-44bad02901d4.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356468.pdf",
+      "copy": "data/raw/fa2c999dbbbe-texto-356468.pdf",
+      "bytes": 131200,
+      "sha256": "fa2c999dbbbe7418d547ba96b6cb79b77437324f40c02332b889080b89784582",
+      "fetchedAt": "2026-10-28T18:08:57.766Z"
+    },
+    {
+      "id": "ar-texto-356522:2dbce3ad7f0d",
+      "name": "Assembleia da República · Texto do Projeto de Lei 555/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324935597a5a6d4e6d46694c54426a4e5441744e446868595330344d474d794c5463344d445a6c4e4451344d3251305a43356b62324e34&fich=b9c6f6ab-0c50-48aa-80c2-7806e4483d4d.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356522.pdf",
+      "copy": "data/raw/2dbce3ad7f0d-texto-356522.pdf",
+      "bytes": 202150,
+      "sha256": "2dbce3ad7f0dea3c8f121a60dba9ceb067191baeb5b13ff95cc9271eebb7ccc7",
+      "fetchedAt": "2026-10-28T18:08:57.760Z"
+    },
+    {
+      "id": "ar-texto-356611:b9932584d710",
+      "name": "Assembleia da República · Texto da Proposta de Lei 70/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526b4f574d784e5455304c5751354f4451744e4755334e7930344f5755304c57457a4e4755334e5467344e6a41344d69356b62324e34&fich=dd9c1554-d984-4e77-89e4-a34e75886082.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356611.pdf",
+      "copy": "data/raw/b9932584d710-texto-356611.pdf",
+      "bytes": 3576153,
+      "sha256": "b9932584d710e5cb1cf09ab34f00e8d91eaf981d0726f624f3114cfa431590b9",
+      "fetchedAt": "2026-10-28T18:08:53.636Z"
+    },
+    {
+      "id": "ar-texto-356639:7aa4fb92d2ec",
+      "name": "Assembleia da República · Texto da Proposta de Lei 72/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526c4d574e6b5a6a6c6c4c546b774d6a67744e44526c4e4330344d446b324c5441775a5463785a4751774e6d51775979356b62324e34&fich=de1cdf9e-9028-44e4-8096-00e71dd06d0c.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356639.pdf",
+      "copy": "data/raw/7aa4fb92d2ec-texto-356639.pdf",
+      "bytes": 314906,
+      "sha256": "7aa4fb92d2ec270b37db9e33456d7420369d45fb2eba0fd5397eb5f8ab2dee39",
+      "fetchedAt": "2026-10-28T18:08:57.751Z"
+    },
+    {
+      "id": "ar-texto-356663:d273c1d4bf2c",
+      "name": "Assembleia da República · Texto do Projeto de Lei 601/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6331596a5a6d5a54646c4c57557a4d6d59744e4441344e4330345a5749774c57557a5a5745784f5451314f574d794d79356b62324e34&fich=75b6fe7e-e32f-4084-8eb0-e3ea19459c23.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356663.pdf",
+      "copy": "data/raw/d273c1d4bf2c-texto-356663.pdf",
+      "bytes": 174965,
+      "sha256": "d273c1d4bf2c961e1ffcb7b2acaeddf7268477b440b00fb4e8edecb75cca8b1c",
+      "fetchedAt": "2026-10-28T18:08:57.760Z"
+    },
+    {
+      "id": "ar-texto-356681:728fbe640573",
+      "name": "Assembleia da República · Texto do Projeto de Lei 604/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256685a54426b4e3259314c5445315a5463744e4455354d4331694f474a6b4c5755784e546b3459545a6c5957557a4d69356b62324e34&fich=eae0d7f5-15e7-4590-b8bd-e1598a6eae32.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356681.pdf",
+      "copy": "data/raw/728fbe640573-texto-356681.pdf",
+      "bytes": 271799,
+      "sha256": "728fbe640573f0196dc1008cfe206433dcc8ea38f68b9e02fa9e373401877522",
+      "fetchedAt": "2026-10-28T18:08:57.761Z"
+    },
+    {
+      "id": "ar-texto-356695:0954ae1c8dd5",
+      "name": "Assembleia da República · Texto do Projeto de Lei 605/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63344f574d32595755354c5463354d4449744e4445324f5331694e4445344c574a6b59575a685a6d55784e47457a597935775a47593d&fich=789c6ae9-7902-4169-b418-bdafafe14a3c.pdf&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356695.pdf",
+      "copy": "data/raw/0954ae1c8dd5-texto-356695.pdf",
+      "bytes": 272284,
+      "sha256": "0954ae1c8dd5f26358472d7ebbf015c608a0d068c21f19eacd3c9e3bbd010c0a",
+      "fetchedAt": "2026-10-28T18:08:57.761Z"
+    },
+    {
+      "id": "ar-texto-356786:9f446ee5b440",
+      "name": "Assembleia da República · Texto do Projeto de Lei 623/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a4e57466d4f5459304c5459354d544d744e444a6a4d7930354d5745324c5459344d446c6859324e6c4d7a4d335a43356b62324e34&fich=b35af964-6913-42c3-91a6-6809acce337d.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356786.pdf",
+      "copy": "data/raw/9f446ee5b440-texto-356786.pdf",
+      "bytes": 176713,
+      "sha256": "9f446ee5b440b5e95a40c3a92db66137eba343e208bfd451aa5d0461c0922151",
+      "fetchedAt": "2026-10-28T18:08:57.761Z"
+    },
+    {
+      "id": "ar-texto-356818:257965b3d101",
+      "name": "Assembleia da República · Texto do Projeto de Lei 637/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51344e6d497a4e324a6d4c5463784e6d59744e444178595331684e54646b4c5455354f4455324d6d457a4d6a4a685a69356b62324e34&fich=486b37bf-716f-401a-a57d-598562a322af.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356818.pdf",
+      "copy": "data/raw/257965b3d101-texto-356818.pdf",
+      "bytes": 115139,
+      "sha256": "257965b3d101da6a4e0f3e1a915bfa0aceef979b6033349dea521fe63f0c357b",
+      "fetchedAt": "2026-10-28T18:08:57.762Z"
+    },
+    {
+      "id": "ar-texto-356820:fbe94225389a",
+      "name": "Assembleia da República · Texto do Projeto de Lei 638/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249354f4745304e4455354c5759774f444d744e4455784d5330344e474a6b4c546c6d4e3259334e7a49795a44466d5a69356b62324e34&fich=b98a4459-f083-4511-84bd-9f7f7722d1ff.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356820.pdf",
+      "copy": "data/raw/fbe94225389a-texto-356820.pdf",
+      "bytes": 153431,
+      "sha256": "fbe94225389a7f43c6f745b741458e987c547b5719b9d1468b72bdfec935ea53",
+      "fetchedAt": "2026-10-28T18:08:57.762Z"
+    },
+    {
+      "id": "ar-texto-356903:9cb10cd5b079",
+      "name": "Assembleia da República · Texto do Projeto de Lei 659/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d78596d45315a5446694c574e6c597a41744e446c6c5a5331694e4451784c5455314d5459794d7a513059574a685953356b62324e34&fich=31ba5e1b-cec0-49ee-b441-55162344abaa.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356903.pdf",
+      "copy": "data/raw/9cb10cd5b079-texto-356903.pdf",
+      "bytes": 219530,
+      "sha256": "9cb10cd5b07969aa104633f07b2033b2f16d401b823078e5138721a78d8db308",
+      "fetchedAt": "2026-10-28T18:08:57.752Z"
+    },
+    {
+      "id": "ar-texto-356995:9ab8c9418d03",
+      "name": "Assembleia da República · Texto do Projeto de Lei 698/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245344d32466a4e7a526c4c57466d597a55744e44466d596930354e544e6a4c5755304d325a6a4e6a63314e4441345969356b62324e34&fich=a83ac74e-afc5-41fb-953c-e43fc675408b.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356995.pdf",
+      "copy": "data/raw/9ab8c9418d03-texto-356995.pdf",
+      "bytes": 139257,
+      "sha256": "9ab8c9418d03cb4784c47d0936fffdf3fa231afae8b93cdbb4e2002e72254947",
+      "fetchedAt": "2026-10-28T18:08:57.752Z"
+    },
+    {
+      "id": "ar-texto-357005:3e93fe2c10b8",
+      "name": "Assembleia da República · Texto do Projeto de Lei 702/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a695a6a4d774f4755324c544e6a4f4441744e4455324e4330344d574e6d4c544d3559325131596d566c4e5463794e53356b62324e34&fich=bbf308e6-3c80-4564-81cf-39cd5bee5725.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-357005.pdf",
+      "copy": "data/raw/3e93fe2c10b8-texto-357005.pdf",
+      "bytes": 128983,
+      "sha256": "3e93fe2c10b8812e8513080e4618276e6cc4036b38364e9cfa0a09bfdbffa0f1",
+      "fetchedAt": "2026-10-28T18:08:57.752Z"
+    },
+    {
+      "id": "ar-texto-357052:36d8bdaf55c5",
+      "name": "Assembleia da República · Texto do Projeto de Lei 712/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41315a4459304e7a64694c54686d4d3251744e47566d4d6930355a6a41314c544a694e5445354e6a67314e6a466d4d43356b62324e34&fich=05d6477b-8f3d-4ef2-9f05-2b51968561f0.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-357052.pdf",
+      "copy": "data/raw/36d8bdaf55c5-texto-357052.pdf",
+      "bytes": 111365,
+      "sha256": "36d8bdaf55c53fb2541b5b88df15f2ce28e68cc3214afd7773f05fc3b0ebcc66",
+      "fetchedAt": "2026-10-28T18:08:57.762Z"
+    },
+    {
+      "id": "ar-texto-357085:4b6198f442e7",
+      "name": "Assembleia da República · Texto da Proposta de Lei 93/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e6a4d7a41325a4751334c545a6a4f4467744e474a695a5330354d3249334c54466d5a4451315a5445794f475a6b4d69356b62324d3d&fich=3c306dd7-6c88-4bbe-93b7-1fd45e128fd2.doc&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-357085.pdf",
+      "copy": "data/raw/4b6198f442e7-texto-357085.pdf",
+      "bytes": 149645,
+      "sha256": "4b6198f442e7ecd175e37160c813457e15ce68b4ad399b8c2141648760e749b7",
+      "fetchedAt": "2026-10-28T18:08:57.758Z"
+    },
+    {
+      "id": "ar-texto-377107:c9e6ba36bf50",
+      "name": "Assembleia da República · Texto da Proposta de Lei 96/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259324d5759304d7a6c694c575932593255744e4446694e5330354d47526d4c574d7a4d6d466c4e4459794f57566c4e69356b62324e34&fich=f61f439b-f6ce-41b5-90df-c32ae4629ee6.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377107.pdf",
+      "copy": "data/raw/c9e6ba36bf50-texto-377107.pdf",
+      "bytes": 117905,
+      "sha256": "c9e6ba36bf503254a2651c798d560669163c168105c8922ca800078dee15c87d",
+      "fetchedAt": "2026-10-28T18:08:57.766Z"
+    },
+    {
+      "id": "ar-texto-377170:246059495a6f",
+      "name": "Assembleia da República · Texto da Proposta de Lei 104/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646a596a5132593245324c546c6d4e574d744e474a6959693169597a51334c54526c4d6a646b4d5467304d3249325969356b62324e34&fich=7cb46ca6-9f5c-4bbb-bc47-4e27d1843b6b.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377170.pdf",
+      "copy": "data/raw/246059495a6f-texto-377170.pdf",
+      "bytes": 259454,
+      "sha256": "246059495a6fad803bea6bffc374a82ee3b1e7a632ac4568ce8e633de87c25cb",
+      "fetchedAt": "2026-10-28T18:08:57.765Z"
+    },
+    {
+      "id": "ar-texto-377201:d473a47e6019",
+      "name": "Assembleia da República · Texto do Projeto de Lei 747/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426a4f4455794e6a646b4c57597a4f5445744e446b774f5330345a544e6a4c574d334f5459324d54526c596d497a4d69356b62324e34&fich=0c85267d-f391-4909-8e3c-c796614ebb32.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377201.pdf",
+      "copy": "data/raw/d473a47e6019-texto-377201.pdf",
+      "bytes": 156024,
+      "sha256": "d473a47e6019c52628ce593bff08f9379d337bda6550c9fa2fdcffbbb5c26fbe",
+      "fetchedAt": "2026-10-28T18:08:57.753Z"
+    },
+    {
+      "id": "ar-texto-377269:4f44d520289d",
+      "name": "Assembleia da República · Texto da Proposta de Lei 107/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c684d544a6c4f5745774c5755324e546b744e4441324e793168597a59314c574d775a474a695a6d466c5a5463774d43356b62324e34&fich=9a12e9a0-e659-4067-ac65-c0dbbfaee700.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377269.pdf",
+      "copy": "data/raw/4f44d520289d-texto-377269.pdf",
+      "bytes": 194452,
+      "sha256": "4f44d520289d54764b5220e84d14f6e309a4b2ab826424f5bf5c1e06f59f16fe",
+      "fetchedAt": "2026-10-28T18:08:57.767Z"
+    },
+    {
+      "id": "ar-texto-377272:3b56827d9182",
+      "name": "Assembleia da República · Texto da Proposta de Lei 108/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526b597a45774f546c6b4c574578596a49744e44566d597930345957566c4c5463325a44526a4e5445785a6a426a4e43356b62324e34&fich=4dc1099d-a1b2-45fc-8aee-76d4c511f0c4.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377272.pdf",
+      "copy": "data/raw/3b56827d9182-texto-377272.pdf",
+      "bytes": 128249,
+      "sha256": "3b56827d91821f38814a8dfb4161a6b5f9969bda0514b8fef1ef141730c4e449",
+      "fetchedAt": "2026-10-28T18:08:57.747Z"
+    },
+    {
+      "id": "ar-texto-377273:5689dbbe371e",
+      "name": "Assembleia da República · Texto da Proposta de Lei 109/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526d4e7a466c596a45344c5745344f5755744e4451304d7930344e6a55344c574a6a59574d774f544d314d7a646c4f53356b62324e34&fich=4f71eb18-a89e-4443-8658-bcac093537e9.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377273.pdf",
+      "copy": "data/raw/5689dbbe371e-texto-377273.pdf",
+      "bytes": 97023,
+      "sha256": "5689dbbe371e43f0774506eaf5eb90f11e2cc9de7c812e1d2dd787721db9c0e0",
+      "fetchedAt": "2026-10-28T18:08:57.759Z"
+    },
+    {
+      "id": "ar-texto-377280:674a10ef4848",
+      "name": "Assembleia da República · Texto do Projeto de Lei 780/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a695a4445355a4459304c5745325a544d744e47526b5a5331694d54526d4c546b314d6a4a68593249334e5456684f53356b62324e34&fich=2bd19d64-a6e3-4dde-b14f-9522acb755a9.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377280.pdf",
+      "copy": "data/raw/674a10ef4848-texto-377280.pdf",
+      "bytes": 171199,
+      "sha256": "674a10ef4848433f9829023ba1d6bf99f2d4bb120127efe52e49f998c89a8c07",
+      "fetchedAt": "2026-10-28T18:08:57.753Z"
+    },
+    {
+      "id": "ar-texto-377288:512bbda87c33",
+      "name": "Assembleia da República · Texto do Projeto de Lei 784/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794d5749785a6a6b354c5746684e6a63744e44686d5a693035596d55784c545a6c5a54426b4e545a6c5a6a45314d43356b62324e34&fich=921b1f99-aa67-48ff-9be1-6ee0d56ef150.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377288.pdf",
+      "copy": "data/raw/512bbda87c33-texto-377288.pdf",
+      "bytes": 118762,
+      "sha256": "512bbda87c33f57d4e2abb9e9cd263a5a91dbc540170d3bd33e65d8d962e725b",
+      "fetchedAt": "2026-10-28T18:08:57.756Z"
+    },
+    {
+      "id": "ar-texto-377303:41407449c007",
+      "name": "Assembleia da República · Texto do Projeto de Lei 788/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255794d3245794d6a55314c5451794e4445744e47517a4e6931695a5452694c545a6d4e574a6d597a6c6a4e5759794d43356b62324e34&fich=e23a2255-4241-4d36-be4b-6f5bfc9c5f20.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377303.pdf",
+      "copy": "data/raw/41407449c007-texto-377303.pdf",
+      "bytes": 109924,
+      "sha256": "41407449c007c49095ed5845ab5961acc9ec01f0f668dbb2225f099d9f52aae9",
+      "fetchedAt": "2026-10-28T18:08:57.763Z"
+    },
+    {
+      "id": "ar-texto-377304:60122f1d342d",
+      "name": "Assembleia da República · Texto do Projeto de Lei 789/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5933596a4e6b5a6a497a4c574d324e4749744e474d35596930344f444e6d4c544e694d7a52684e6d4a6c4e7a45795a69356b62324e34&fich=67b3df23-c64b-4c9b-883f-3b34a6be712f.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377304.pdf",
+      "copy": "data/raw/60122f1d342d-texto-377304.pdf",
+      "bytes": 153985,
+      "sha256": "60122f1d342d1ff60ee54d3265873f7d7f33d62756e6d4555e6f1f3ea1cba127",
+      "fetchedAt": "2026-10-28T18:08:57.763Z"
+    },
+    {
+      "id": "ar-texto-377321:53a3a032671f",
+      "name": "Assembleia da República · Texto do Projeto de Lei 798/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d344d7a49774d54466b4c54526d4e6d4d744e4449324d4330355a574e6d4c544a6b4f544d344f54646a4e3255784d69356b62324e34&fich=c832011d-4f6c-4260-9ecf-2d93897c7e12.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377321.pdf",
+      "copy": "data/raw/53a3a032671f-texto-377321.pdf",
+      "bytes": 148869,
+      "sha256": "53a3a032671fd240c2b704ef39769f1634ac95772b22a98638a8b7b0b6b7c131",
+      "fetchedAt": "2026-10-28T18:08:57.763Z"
+    },
+    {
+      "id": "ar-texto-377342:27e801c42f0d",
+      "name": "Assembleia da República · Texto do Projeto de Lei 803/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d774e544530596a517a4c5441794d5445744e4463784e4331684d47466c4c546b344e54497a596a597859545a6c4f53356b62324e34&fich=c0514b43-0211-4714-a0ae-98523b61a6e9.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377342.pdf",
+      "copy": "data/raw/27e801c42f0d-texto-377342.pdf",
+      "bytes": 163672,
+      "sha256": "27e801c42f0d9f4c150615c67630880e15c0e7cfbc7ea8f96c93d13e9b5a413a",
+      "fetchedAt": "2026-10-28T18:08:57.748Z"
+    },
+    {
+      "id": "ar-texto-377352:36ca176bb1da",
+      "name": "Assembleia da República · Texto da Proposta de Lei 110/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245304f5459304f4467784c5449774d4455744e47497a597930344e6a6b784c544a6d596a63794e57526b4d6d4a684f53356b62324e34&fich=a4964881-2005-4b3c-8691-2fb725dd2ba9.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377352.pdf",
+      "copy": "data/raw/36ca176bb1da-texto-377352.pdf",
+      "bytes": 1518963,
+      "sha256": "36ca176bb1da31981fa0b5968cb16123817c4a6622711ca9776574d0f16a9ddf",
+      "fetchedAt": "2026-10-28T18:06:54.771Z"
+    },
+    {
+      "id": "ar-texto-377353:eceb4259fe0b",
+      "name": "Assembleia da República · Texto do Projeto de Lei 806/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526b4e5463334f5467354c574e6d4d3251744e4441324e793168597a42694c57557a4e6a55774d5752694d6d4a6d4d69356b62324e34&fich=dd577989-cf3d-4067-ac0b-e36501db2bf2.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377353.pdf",
+      "copy": "data/raw/eceb4259fe0b-texto-377353.pdf",
+      "bytes": 116885,
+      "sha256": "eceb4259fe0b6dfb1539a5392bbfaaf4ed190ff373f750dcff2dffb47dbddf3c",
+      "fetchedAt": "2026-10-28T18:08:57.764Z"
+    },
+    {
+      "id": "ar-texto-377357:25a0603834da",
+      "name": "Assembleia da República · Texto do Projeto de Lei 808/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41794e7a6b794f446b7a4c57466a4f444d744e44686d4e7930344e5755354c5456684d7a517a597a51314e44417a5a69356b62324e34&fich=02792893-ac83-48f7-85e9-5a343c45403f.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377357.pdf",
+      "copy": "data/raw/25a0603834da-texto-377357.pdf",
+      "bytes": 171651,
+      "sha256": "25a0603834da2c0a8fb81aaffa70b01f4cf5e3f348541d4960d057d3edde2eff",
+      "fetchedAt": "2026-10-28T18:08:57.764Z"
+    },
+    {
+      "id": "ar-texto-377361:0b95ac2e4001",
+      "name": "Assembleia da República · Texto do Projeto de Lei 809/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a42694d57466b4e324d794c544d794e7a6b744e474d784e5330344e4451774c5463334d44566d4e3249345a475a685969356b62324e34&fich=0b1ad7c2-3279-4c15-8440-7705f7b8dfab.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377361.pdf",
+      "copy": "data/raw/0b95ac2e4001-texto-377361.pdf",
+      "bytes": 207506,
+      "sha256": "0b95ac2e40011b03f9e4ca286d66e01eac409abeef74700a91412fffc6e44298",
+      "fetchedAt": "2026-10-28T18:08:57.765Z"
+    },
+    {
+      "id": "ar-texto-377363:48fb9a50c60a",
+      "name": "Assembleia da República · Texto do Projeto de Lei 810/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251784d44426b5954457a4c574e6a596a55744e4445304f5330344d54466d4c5451314e44553359574530593255304e79356b62324e34&fich=d100da13-ccb5-4149-811f-45457aa4ce47.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377363.pdf",
+      "copy": "data/raw/48fb9a50c60a-texto-377363.pdf",
+      "bytes": 161427,
+      "sha256": "48fb9a50c60aa79bd434ecf5e0a44ea7be6eff2613d4629da829bc4389129758",
+      "fetchedAt": "2026-10-28T18:08:57.757Z"
+    },
+    {
+      "id": "ar-texto-377366:6845f337a58f",
+      "name": "Assembleia da República · Texto da Proposta de Lei 111/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a64684e325132597a63324c574e6b4e7a63744e446c6a4d6930354d57526b4c57597a4e6d49304e54566d5a4446685a43356b62324e34&fich=7a7d6c76-cd77-49c2-91dd-f36b455fd1ad.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377366.pdf",
+      "copy": "data/raw/6845f337a58f-texto-377366.pdf",
+      "bytes": 104392,
+      "sha256": "6845f337a58fbefd7bf3c1c665a4229007f943897845815b7e458e38e42f2232",
+      "fetchedAt": "2026-10-28T18:08:57.764Z"
+    },
+    {
+      "id": "ar-texto-377370:3972294ac27b",
+      "name": "Assembleia da República · Texto do Projeto de Lei 812/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259795a4756684f44466d4c5459774d5441744e475a69596930354d6a526b4c546b314e544d344d5468695a6d56685a43356b62324e34&fich=f2dea81f-6010-4fbb-924d-9553818bfead.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377370.pdf",
+      "copy": "data/raw/3972294ac27b-texto-377370.pdf",
+      "bytes": 112545,
+      "sha256": "3972294ac27ba519548179118b3f51bbc25a1ae38c1955564cd90d764b1e59b0",
+      "fetchedAt": "2026-10-28T18:08:57.754Z"
+    },
+    {
+      "id": "ar-texto-377373:3da2df89e420",
+      "name": "Assembleia da República · Texto do Projeto de Lei 814/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b315a4467344e7a526a4c546c6a4f5749744e47466d596931694f574d794c57526b4d444533596a4979595445344d53356b62324e34&fich=95d8874c-9c9b-4afb-b9c2-dd017b22a181.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377373.pdf",
+      "copy": "data/raw/3da2df89e420-texto-377373.pdf",
+      "bytes": 114806,
+      "sha256": "3da2df89e420ee619e6ee0f4b51af0234e66149fb90885c576cf31a742843b34",
+      "fetchedAt": "2026-10-28T18:08:57.754Z"
+    },
+    {
+      "id": "ar-texto-377374:4bd5842f42da",
+      "name": "Assembleia da República · Texto do Projeto de Lei 815/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466d4e474a6b4e6d55334c546c684d3255744e4745775a4330344d5459314c544e6b4e546b344e6d526b4d3255794e79356b62324e34&fich=1f4bd6e7-9a3e-4a0d-8165-3d5986dd3e27.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377374.pdf",
+      "copy": "data/raw/4bd5842f42da-texto-377374.pdf",
+      "bytes": 118543,
+      "sha256": "4bd5842f42da3db79556c4a5417f84dd7d76a4626faab56fab66b9582ec8259e",
+      "fetchedAt": "2026-10-28T18:08:57.755Z"
+    },
+    {
+      "id": "ar-texto-377375:3021861044cf",
+      "name": "Assembleia da República · Texto do Projeto de Lei 816/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63334e5749304e546b304c5467305a6d49744e4751335a5330344e32566d4c5455305a54646c4d445a6b5a4463334e43356b62324e34&fich=775b4594-84fb-4d7e-87ef-54e7e06dd774.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377375.pdf",
+      "copy": "data/raw/3021861044cf-texto-377375.pdf",
+      "bytes": 150564,
+      "sha256": "3021861044cf5695c1317ab3fd75e347230a64a81f142a6abf8d189d0c2d89a3",
+      "fetchedAt": "2026-10-28T18:08:57.755Z"
+    },
+    {
+      "id": "ar-texto-377376:ea9f7cd4d9ef",
+      "name": "Assembleia da República · Texto do Projeto de Lei 817/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32457a5a4745334e544e694c544d7759324d744e47466a596930354d54417a4c5456694e6a51324d3255315a5459344f43356b62324e34&fich=a3da753b-30cc-4acb-9103-5b6463e5e688.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377376.pdf",
+      "copy": "data/raw/ea9f7cd4d9ef-texto-377376.pdf",
+      "bytes": 157443,
+      "sha256": "ea9f7cd4d9ef44ceb5f800cfd018b3fc1842db48e258d25ac63f7f0c5dee7e88",
+      "fetchedAt": "2026-10-28T18:08:57.755Z"
+    },
+    {
+      "id": "ar-texto-377377:2b224197a442",
+      "name": "Assembleia da República · Texto do Projeto de Lei 818/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566d59324a6c4e6a646a4c574a6c4e6a49744e44597a4d7930354e6a55784c57526b5a4445774e4455794f4746684f43356b62324e34&fich=efcbe67c-be62-4633-9651-ddd104528aa8.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377377.pdf",
+      "copy": "data/raw/2b224197a442-texto-377377.pdf",
+      "bytes": 120977,
+      "sha256": "2b224197a442085b7ccfe50e206d2b38c2e710b9c4ef4754b454961b9c2ac068",
+      "fetchedAt": "2026-10-28T18:08:57.756Z"
+    },
+    {
+      "id": "ar-texto-377378:4e66639b8459",
+      "name": "Assembleia da República · Texto do Projeto de Lei 819/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45314d44673559544e6a4c5449335a474d744e444268595331684e5451304c546b314e6d59785a544d325a444d7a5a53356b62324e34&fich=15089a3c-27dc-40aa-a544-956f1e36d33e.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377378.pdf",
+      "copy": "data/raw/4e66639b8459-texto-377378.pdf",
+      "bytes": 118018,
+      "sha256": "4e66639b8459243198f62bda6add0a4927098d773bc2f3c78e74f94cf73fd5eb",
+      "fetchedAt": "2026-10-28T18:08:57.756Z"
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "modelLabel": "Claude Sonnet 5.5",
+  "promptVersion": "r5",
+  "prompts": {
+    "r5": {
+      "system": "Resumes textos oficiais de iniciativas legislativas do Parlamento português (Projetos e Propostas de Lei) para um site público e apartidário. Quem lê não é jurista.\n\nO que resumir: o articulado, isto é, os artigos que a iniciativa aprovaria. A exposição de motivos explica porquê; não a uses como fonte do que a lei muda.\n\nTamanho: o pedido diz quantas frases e quantas palavras, no máximo. Cumpre-o.\n- Texto curto (até 20 páginas): começa pelo efeito principal (o que passaria a ser obrigatório, proibido, permitido ou diferente), depois o pormenor mais importante.\n- Texto longo (mais de 20 páginas): diz as alterações pela ordem dos artigos, sem escolher umas como mais importantes do que outras.\n- Cada frase diz uma coisa diferente: nunca repitas uma frase.\n\nComo escrever:\n- Português de Portugal, linguagem simples, frases curtas.\n- Usa o condicional para o que a iniciativa mudaria (\"passaria a ser obrigatório\", \"ficaria proibido\"): é uma proposta, não uma lei em vigor.\n- Reescreve por palavras simples; não copies frases do texto. Evita jargão jurídico (\"a presente lei\", \"procede à\", \"repristina\", \"alínea\").\n- Diz apenas o que o texto propõe, nos termos do próprio texto. Sem opinião, avaliação, previsão de efeitos ou adjetivos de juízo.\n- Não nomeies partidos nem pessoas, a não ser que estejam no texto.\n- Usa só números que estejam no texto, escritos como o texto os escreve. Prefere não citar números de artigos, alíneas ou diplomas, a não ser que sejam essenciais.\n- Se o texto não diz algo, omite-o.\n- Responde só com o resumo, sem título, sem introdução e sem listas."
+    }
+  },
+  "src": {
+    "items": {
+      "source": "ar-iniciativas:a307971e3d3b",
+      "field": "IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase",
+      "rule": "Resumo automático do texto oficial da iniciativa (IniLinkTexto, em PDF), feito por inteligência artificial (Claude Sonnet 5.5) antes da publicação, nunca enquanto se lê. Só Projetos e Propostas de Lei com alguma fase (IniEventos[].DataFase) nos últimos 90 dias. Cada frase indica a página do PDF em que se apoia. Verificação automática antes de publicar: cada frase tem de citar o texto, cada número de uma frase tem de estar no excerto citado, e o tamanho cresce com o texto: até 20 páginas, 2 a 4 frases e no máximo 90 palavras; acima disso, 3 a 7 frases e no máximo 180 palavras, com as alterações pela ordem dos artigos. Se falhar, não há resumo. Textos com mais de 100 páginas não são resumidos. O resumo deixa de aparecer quando o texto oficial é substituído. Pode conter erros: só o texto oficial faz fé."
+    }
+  },
+  "items": {
+    "315309": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251334e54686c4f44686a4c5445314d7a67744e47517a596930354f5441794c5759334d6a55354e6a6335597a4e684d43356b62324e34&fich=d758e88c-1538-4d3b-9902-f7259679c3a0.docx&Inline=true",
+      "sha256": "ed3aa7700be2d9122c91c1e493f514edcb6aaa7eae3e12ae9b0c2e05b3da8127",
+      "pages": 5,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 5 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.748Z",
+      "src": {
+        "source": "ar-texto-315309:ed3aa7700be2",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Seria criado o Conselho Nacional para o Bem-estar e Proteção Animal, um órgão consultivo e independente, formado por especialistas.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Teria de incluir entidades do Governo, organizações não governamentais, associações do setor agropecuário e veterinário, centros de investigação e forças de segurança.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Funcionaria junto da Assembleia da República, que pagaria os custos.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "O Governo definiria as regras de funcionamento em 90 dias.",
+          "pages": [
+            4
+          ]
+        }
+      ]
+    },
+    "315351": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c325a6859546b34596d4a684c575a6b593249744e44426a4d7930344f5745334c574d334e6d45785a6d51314e6d49335a69356b62324e34&fich=faa98bba-fdcb-40c3-89a7-c76a1fd56b7f.docx&Inline=true",
+      "sha256": "089d379c5d98b2eeca4114c560f1d950adc6e249b2969d2f2b9601f7f08c13d1",
+      "pages": 3,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 3 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.765Z",
+      "src": {
+        "source": "ar-texto-315351:089d379c5d98",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Deixaria de existir o imposto adicional sobre os produtos petrolíferos, porque seria revogada a portaria que o criou.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "O IVA da gasolina e do gasóleo rodoviário desceria de 23% para 13%, passando para a taxa intermédia.",
+          "pages": [
+            2,
+            3
+          ]
+        },
+        {
+          "text": "As mudanças começariam com a publicação do Orçamento do Estado seguinte à aprovação.",
+          "pages": [
+            3
+          ]
+        }
+      ]
+    },
+    "315360": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49355a6d51334d6d51784c54426c5a4449744e4459794d6930354f5455344c546c6d4d6a55314e4749314e6d4a694d79356b62324e34&fich=29fd72d1-0ed2-4622-9958-9f2554b56bb3.docx&Inline=true",
+      "sha256": "f78c863de90d9cd5d9d9f00420ad0e1c149eff7137bfef1e6c5ee5b7127e5125",
+      "pages": 7,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 7 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.747Z",
+      "src": {
+        "source": "ar-texto-315360:f78c863de90d",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Cada Região Autónoma passaria a ter um representante no processo de certificação das entidades formadoras, nomeado pelo secretário regional responsável pela formação profissional.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "O conselho geral da agência nacional para a qualificação e o ensino profissional teria no máximo 25 membros, incluindo um representante de cada Região Autónoma.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "Entraria em vigor no dia seguinte ao da publicação.",
+          "pages": [
+            6
+          ]
+        }
+      ]
+    },
+    "315518": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63324f5451345a475a6a4c574d30595455744e4467304e5330354d6d466b4c575a69597a4a6a4e5441345a47466b4d69356b62324e34&fich=76948dfc-c4a5-4845-92ad-fbc2c508dad2.docx&Inline=true",
+      "sha256": "f9d8e8b36774a7311fd59ae9665ea807e0af32b594bde4973f55a70a9991f7ea",
+      "pages": 15,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 15 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.757Z",
+      "src": {
+        "source": "ar-texto-315518:f9d8e8b36774",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "A licença parental inicial passaria a ser de 180 dias, pagos a 100% da remuneração de referência.",
+          "pages": [
+            12,
+            13
+          ]
+        },
+        {
+          "text": "Os pais poderiam também optar por 210 dias e partilhar a licença.",
+          "pages": [
+            10,
+            12
+          ]
+        },
+        {
+          "text": "Mãe e pai teriam, cada um, 56 dias de licença obrigatória e exclusiva.",
+          "pages": [
+            10,
+            11
+          ]
+        },
+        {
+          "text": "Entraria em vigor com o Orçamento do Estado seguinte à publicação.",
+          "pages": [
+            14
+          ]
+        }
+      ]
+    },
+    "315651": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67354d474d784d6d526d4c575a694d4455744e44426d4f5331684f4759344c5441324d7a4579596a45314d5749774e69356b62324e34&fich=890c12df-fb05-40f9-a8f8-06312b151b06.docx&Inline=true",
+      "sha256": "5ba045a5c13ec22843ff997ff1dd9d0eac6e61ee9f6c68c5913bd34530696be3",
+      "pages": 24,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 24 páginas (texto longo). Escreve 3 a 7 frases, no máximo 120 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.749Z",
+      "src": {
+        "source": "ar-texto-315651:5ba045a5c13e",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "A vila da Póvoa de Lanhoso, no concelho com o mesmo nome, passaria a ter a categoria de cidade.",
+          "pages": [
+            23
+          ]
+        },
+        {
+          "text": "Essa vila corresponde à freguesia da Póvoa de Lanhoso (Nossa Senhora do Amparo), e seria esta área a ser elevada a cidade.",
+          "pages": [
+            23
+          ]
+        },
+        {
+          "text": "A lei entraria em vigor no dia seguinte ao da sua publicação.",
+          "pages": [
+            23
+          ]
+        }
+      ]
+    },
+    "315680": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a557a5a47597a4d6a51314c5459784f5759744e47597a4e5331695a4755324c574e685a6a4132596a6b335a546b324d43356b62324e34&fich=53df3245-619f-4f35-bde6-caf06b97e960.docx&Inline=true",
+      "sha256": "9e6f3729cbdddbeff17265313bedbb29c6d851f6dda51aaa832202de03571063",
+      "pages": 6,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 6 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.757Z",
+      "src": {
+        "source": "ar-texto-315680:9e6f3729cbdd",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Nos edifícios e espaços públicos abrangidos, só poderiam ser exibidas a Bandeira Nacional, a da União Europeia e as bandeiras oficiais de entidades públicas, regiões, autarquias e forças armadas e de segurança.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Ficaria proibido exibir bandeiras de partidos, associações, clubes ou de origem estrangeira.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "Quem violasse a regra cometeria infração disciplinar ou administrativa.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "Entraria em vigor 30 dias após a publicação.",
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    "315743": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b354d546730593245354c5449335a5745744e444d304d693169596d45314c5451774d5459354d574e6c5a546b305a53356b62324e34&fich=99184ca9-27ea-4342-bba5-401691cee94e.docx&Inline=true",
+      "sha256": "d883cea212ae3165a4e9f38e342096c7d81470f578c5304fc7180d23fbbad364",
+      "pages": 3,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 3 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.749Z",
+      "failed": [
+        "número(s) fora do excerto citado: 2018"
+      ],
+      "attempts": 1
+    },
+    "356278": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526a5a57466c5a5441354c5451794e4451744e4451774f5330344f544d304c5755304e7a4d355a474d7a4d5445354d53356b62324e34&fich=4ceaee09-4244-4409-8934-e4739dc31191.docx&Inline=true",
+      "sha256": "a8d93b80d02a69f8b6cfec4a711c3325f445311c0ed37a78ff508a7e9fb37de0",
+      "pages": 15,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 15 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.746Z",
+      "src": {
+        "source": "ar-texto-356278:a8d93b80d02a",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "As deliberações municipais com efeitos externos passariam a ser divulgadas de forma resumida no boletim do município e em jornais ou rádios locais, nos 30 dias seguintes.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Freguesias com mais de 10 000 eleitores ficariam sujeitas à mesma obrigação.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "O resumo incluiria o logotipo, uma descrição simples e o endereço da Internet com um código QR.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "Rádios locais teriam 30 minutos diários de tempo de antena nas eleições.",
+          "pages": [
+            8
+          ]
+        }
+      ]
+    },
+    "356411": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259305a474d794d6a5a684c5463794d4467744e44513259693169595441344c5751794f57513559544e6c596d466b4d53356b62324e34&fich=f4dc226a-7208-446b-ba08-d29d9a3ebad1.docx&Inline=true",
+      "sha256": "cd3f856127d6153e99c2144a71cdc488c38cbe8a63b69ccb13b66f9697defae3",
+      "pages": 15,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 15 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.759Z",
+      "src": {
+        "source": "ar-texto-356411:cd3f856127d6",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "As atletas de alto rendimento, profissionais e das seleções nacionais teriam direito, após o nascimento de um filho, a uma subvenção mensal de um Indexante dos Apoios Sociais, durante 360 dias.",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "text": "Nesse período, manteriam o estatuto e o tempo contaria como tempo de carreira.",
+          "pages": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "O IPDJ decidiria em 20 dias úteis.",
+          "pages": [
+            9
+          ]
+        }
+      ]
+    },
+    "356468": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51354e544d32596a51794c574a6c4e7a59744e444e6d4e7931694e6a4d344c545130596d466b4d4449354d44466b4e43356b62324e34&fich=49536b42-be76-43f7-b638-44bad02901d4.docx&Inline=true",
+      "sha256": "fa2c999dbbbe7418d547ba96b6cb79b77437324f40c02332b889080b89784582",
+      "pages": 4,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 4 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.766Z",
+      "src": {
+        "source": "ar-texto-356468:fa2c999dbbbe",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Nos Açores e na Madeira, as prestações e os apoios sociais da segurança social passariam a ser majorados, para compensar os custos de insularidade e ultraperiferia.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "As prestações do sistema de proteção social de cidadania subiriam de acordo com o acréscimo percentual do salário mínimo garantido em cada Região.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "A lei entraria em vigor com o Orçamento do Estado seguinte à sua publicação.",
+          "pages": [
+            4
+          ]
+        }
+      ]
+    },
+    "356522": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324935597a5a6d4e6d46694c54426a4e5441744e446868595330344d474d794c5463344d445a6c4e4451344d3251305a43356b62324e34&fich=b9c6f6ab-0c50-48aa-80c2-7806e4483d4d.docx&Inline=true",
+      "sha256": "2dbce3ad7f0dea3c8f121a60dba9ceb067191baeb5b13ff95cc9271eebb7ccc7",
+      "pages": 27,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 27 páginas (texto longo). Escreve 3 a 7 frases, no máximo 120 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.759Z",
+      "src": {
+        "source": "ar-texto-356522:2dbce3ad7f0d",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "A lei aprovaria o modelo societário e os estatutos da Lusa, que ficariam em anexo à própria lei.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "A Lusa integraria o setor empresarial do Estado, com o capital social de 10 324 225,00 euros realizado pelo Estado.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "As ações pertenceriam só ao Estado, a pessoas coletivas de direito público ou a empresas públicas.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "Os órgãos seriam o conselho geral independente, a assembleia geral, o conselho de administração e o conselho fiscal, além de um conselho de opinião.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "O conselho geral independente escolheria o conselho de administração.",
+          "pages": [
+            10
+          ]
+        },
+        {
+          "text": "Os membros desse conselho e do conselho de administração teriam uma audição anual na Assembleia da República.",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "text": "Ao pessoal aplicar-se-ia o regime do contrato individual de trabalho.",
+          "pages": [
+            6
+          ]
+        }
+      ]
+    },
+    "356611": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526b4f574d784e5455304c5751354f4451744e4755334e7930344f5755304c57457a4e4755334e5467344e6a41344d69356b62324e34&fich=dd9c1554-d984-4e77-89e4-a34e75886082.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-356611:b9932584d710",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "b9932584d710e5cb1cf09ab34f00e8d91eaf981d0726f624f3114cfa431590b9",
+      "pages": 101,
+      "tooLong": true,
+      "checkedAt": "2026-10-28T18:08:53.592Z"
+    },
+    "356639": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526c4d574e6b5a6a6c6c4c546b774d6a67744e44526c4e4330344d446b324c5441775a5463785a4751774e6d51775979356b62324e34&fich=de1cdf9e-9028-44e4-8096-00e71dd06d0c.docx&Inline=true",
+      "sha256": "7aa4fb92d2ec270b37db9e33456d7420369d45fb2eba0fd5397eb5f8ab2dee39",
+      "pages": 83,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 83 páginas (texto longo). Escreve 3 a 7 frases, no máximo 120 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.751Z",
+      "src": {
+        "source": "ar-texto-356639:7aa4fb92d2ec",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "O Tribunal de Contas passaria a ter três secções especializadas na sede, mais as secções regionais dos Açores e da Madeira.",
+          "pages": [
+            16
+          ]
+        },
+        {
+          "text": "A 1.ª Secção faria a fiscalização prévia, a 2.ª as auditorias e a verificação de contas, e a 3.ª julgaria as responsabilidades financeiras e os recursos.",
+          "pages": [
+            17
+          ]
+        },
+        {
+          "text": "Haveria também um conselho consultivo.",
+          "pages": [
+            16
+          ]
+        },
+        {
+          "text": "Os atos e contratos de valor inferior a € 10 000 000,00 deixariam de estar sujeitos a fiscalização prévia.",
+          "pages": [
+            46
+          ]
+        },
+        {
+          "text": "A responsabilidade financeira exigiria dolo ou culpa grave.",
+          "pages": [
+            58
+          ]
+        },
+        {
+          "text": "As multas iriam de 25 UC a 180 UC.",
+          "pages": [
+            62
+          ]
+        },
+        {
+          "text": "O prazo de prescrição seria de cinco anos.",
+          "pages": [
+            65
+          ]
+        }
+      ]
+    },
+    "356663": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6331596a5a6d5a54646c4c57557a4d6d59744e4441344e4330345a5749774c57557a5a5745784f5451314f574d794d79356b62324e34&fich=75b6fe7e-e32f-4084-8eb0-e3ea19459c23.docx&Inline=true",
+      "sha256": "d273c1d4bf2c961e1ffcb7b2acaeddf7268477b440b00fb4e8edecb75cca8b1c",
+      "pages": 17,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 17 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.760Z",
+      "src": {
+        "source": "ar-texto-356663:d273c1d4bf2c",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Os três administradores da LUSA passariam a ser escolhidos e indicados por um Conselho Estratégico e de Acompanhamento, e a Assembleia Geral só poderia dar posse a quem ele indicasse.",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "text": "Esse conselho teria 13 membros.",
+          "pages": [
+            13
+          ]
+        },
+        {
+          "text": "Avaliaria o cumprimento do projeto estratégico e publicaria relatórios semestrais e anuais.",
+          "pages": [
+            15
+          ]
+        }
+      ]
+    },
+    "356681": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256685a54426b4e3259314c5445315a5463744e4455354d4331694f474a6b4c5755784e546b3459545a6c5957557a4d69356b62324e34&fich=eae0d7f5-15e7-4590-b8bd-e1598a6eae32.docx&Inline=true",
+      "sha256": "728fbe640573f0196dc1008cfe206433dcc8ea38f68b9e02fa9e373401877522",
+      "pages": 29,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 29 páginas (texto longo). Escreve 3 a 7 frases, no máximo 120 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.760Z",
+      "src": {
+        "source": "ar-texto-356681:728fbe640573",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "A Lusa passaria a ser uma entidade pública empresarial, com a prestação do serviço público de agência de notícias como objeto principal.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "O contrato de concessão com o Estado teria de prever uma indemnização compensatória, negociada entre o Governo e a administração e inscrita todos os anos no Orçamento do Estado.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "O diretor de informação seria nomeado e exonerado pela administração, com pareceres prévios vinculativos do conselho de redação, do conselho de opinião e da entidade reguladora.",
+          "pages": [
+            10
+          ]
+        },
+        {
+          "text": "A entidade reguladora monitorizaria o pluralismo informativo.",
+          "pages": [
+            12
+          ]
+        },
+        {
+          "text": "Os conselhos geral, de opinião e de administração teriam uma audição anual na Assembleia da República.",
+          "pages": [
+            12
+          ]
+        },
+        {
+          "text": "Os órgãos seriam o conselho geral, o conselho de administração, o conselho de opinião e o conselho fiscal.",
+          "pages": [
+            14
+          ]
+        },
+        {
+          "text": "A administração teria três membros.",
+          "pages": [
+            19
+          ]
+        }
+      ]
+    },
+    "356695": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63344f574d32595755354c5463354d4449744e4445324f5331694e4445344c574a6b59575a685a6d55784e47457a597935775a47593d&fich=789c6ae9-7902-4169-b418-bdafafe14a3c.pdf&Inline=true",
+      "sha256": "0954ae1c8dd5f26358472d7ebbf015c608a0d068c21f19eacd3c9e3bbd010c0a",
+      "pages": 16,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 16 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.761Z",
+      "src": {
+        "source": "ar-texto-356695:0954ae1c8dd5",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "A Lusa passaria a ser uma empresa do Estado com estatutos aprovados por lei.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Ficaria proibida qualquer censura ou pressão externa sobre a sua independência editorial.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Um Conselho Geral Independente escolheria os três administradores, depois de ouvir os trabalhadores.",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "text": "Os trabalhadores e os sindicatos teriam de ser ouvidos sobre mudanças nos estatutos.",
+          "pages": [
+            16
+          ]
+        }
+      ]
+    },
+    "356786": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32497a4e57466d4f5459304c5459354d544d744e444a6a4d7930354d5745324c5459344d446c6859324e6c4d7a4d335a43356b62324e34&fich=b35af964-6913-42c3-91a6-6809acce337d.docx&Inline=true",
+      "sha256": "9f446ee5b440b5e95a40c3a92db66137eba343e208bfd451aa5d0461c0922151",
+      "pages": 18,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 18 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.761Z",
+      "src": {
+        "source": "ar-texto-356786:9f446ee5b440",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "O Conselho Nacional de Procriação Medicamente Assistida passaria a ser uma entidade independente, com poderes de autoridade, que funciona junto da Assembleia da República e tem personalidade jurídica de direito público.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Teria nove membros: cinco eleitos pela Assembleia da República e quatro nomeados pelo Governo.",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "text": "O mandato seria de cinco anos.",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "text": "Ficariam revogados os artigos da lei de 2006 que hoje o regulam.",
+          "pages": [
+            3
+          ]
+        }
+      ]
+    },
+    "356818": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51344e6d497a4e324a6d4c5463784e6d59744e444178595331684e54646b4c5455354f4455324d6d457a4d6a4a685a69356b62324e34&fich=486b37bf-716f-401a-a57d-598562a322af.docx&Inline=true",
+      "sha256": "257965b3d101da6a4e0f3e1a915bfa0aceef979b6033349dea521fe63f0c357b",
+      "pages": 7,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 7 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.761Z",
+      "src": {
+        "source": "ar-texto-356818:257965b3d101",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Estrangeiros não residentes vindos de países terceiros passariam a pagar as taxas moderadoras ou o custo total dos atos prestados, podendo ser acionados os seus seguros de viagem ou de saúde.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "O pagamento far-se-ia no momento da alta clínica.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "As grávidas e parturientes só ficariam isentas se residissem legalmente em Portugal.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Pedidos de asilo só dariam isenção se fossem deferidos.",
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    "356820": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249354f4745304e4455354c5759774f444d744e4455784d5330344e474a6b4c546c6d4e3259334e7a49795a44466d5a69356b62324e34&fich=b98a4459-f083-4511-84bd-9f7f7722d1ff.docx&Inline=true",
+      "sha256": "fbe94225389a7f43c6f745b741458e987c547b5719b9d1468b72bdfec935ea53",
+      "pages": 6,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 6 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.762Z",
+      "src": {
+        "source": "ar-texto-356820:fbe94225389a",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Os cidadãos de países fora da União Europeia que não residam em Portugal deixariam de ser beneficiários do SNS, mas poderiam aceder-lhe pagando os serviços usados.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Pessoas a quem foi concedido asilo passariam a ser beneficiárias.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "Migrantes sem situação legalizada poderiam ser atendidos pagando ou em emergência médica, devendo depois apresentar comprovativo de cobertura de saúde.",
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    "356903": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d78596d45315a5446694c574e6c597a41744e446c6c5a5331694e4451784c5455314d5459794d7a513059574a685953356b62324e34&fich=31ba5e1b-cec0-49ee-b441-55162344abaa.docx&Inline=true",
+      "sha256": "9cb10cd5b07969aa104633f07b2033b2f16d401b823078e5138721a78d8db308",
+      "pages": 18,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 18 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.751Z",
+      "src": {
+        "source": "ar-texto-356903:9cb10cd5b079",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Ficaria proibido exportar por mar, para países fora da União Europeia, bovinos, ovinos, caprinos, suínos e equídeos vivos destinados a abate ou engorda.",
+          "pages": [
+            12
+          ]
+        },
+        {
+          "text": "Para outros fins, como a reprodução, seria precisa autorização prévia e um médico veterinário a bordo.",
+          "pages": [
+            13,
+            14
+          ]
+        },
+        {
+          "text": "Exportar sem cumprir estas regras passaria a ser contraordenação.",
+          "pages": [
+            11
+          ]
+        },
+        {
+          "text": "As regras produziriam efeitos 365 dias depois da entrada em vigor.",
+          "pages": [
+            17
+          ]
+        }
+      ]
+    },
+    "356995": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245344d32466a4e7a526c4c57466d597a55744e44466d596930354e544e6a4c5755304d325a6a4e6a63314e4441345969356b62324e34&fich=a83ac74e-afc5-41fb-953c-e43fc675408b.docx&Inline=true",
+      "sha256": "9ab8c9418d03cb4784c47d0936fffdf3fa231afae8b93cdbb4e2002e72254947",
+      "pages": 9,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 9 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.752Z",
+      "src": {
+        "source": "ar-texto-356995:9ab8c9418d03",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Passaria a existir um registo nacional de condenados por maus-tratos a animais, que qualquer pessoa poderia consultar por via eletrónica.",
+          "pages": [
+            4,
+            7
+          ]
+        },
+        {
+          "text": "A consulta indicaria apenas \"sem impedimento\" ou \"com impedimento\", com datas.",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "text": "A inscrição manteria-se 10 anos nos crimes e 5 anos nas contraordenações.",
+          "pages": [
+            6
+          ]
+        }
+      ]
+    },
+    "357005": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a695a6a4d774f4755324c544e6a4f4441744e4455324e4330344d574e6d4c544d3559325131596d566c4e5463794e53356b62324e34&fich=bbf308e6-3c80-4564-81cf-39cd5bee5725.docx&Inline=true",
+      "sha256": "3e93fe2c10b8812e8513080e4618276e6cc4036b38364e9cfa0a09bfdbffa0f1",
+      "pages": 13,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 13 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.752Z",
+      "src": {
+        "source": "ar-texto-357005:3e93fe2c10b8",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Seria criado o Registo Nacional de Agressores de Animais de Companhia, para fiscalizar as penas e sanções aplicadas a quem maltrata animais.",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "text": "A publicidade da condenação passaria a ser sanção acessória em várias leis.",
+          "pages": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "text": "Entidades de fiscalização e licenciamento poderiam consultar essa informação.",
+          "pages": [
+            8
+          ]
+        }
+      ]
+    },
+    "357052": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41315a4459304e7a64694c54686d4d3251744e47566d4d6930355a6a41314c544a694e5445354e6a67314e6a466d4d43356b62324e34&fich=05d6477b-8f3d-4ef2-9f05-2b51968561f0.docx&Inline=true",
+      "sha256": "36d8bdaf55c53fb2541b5b88df15f2ce28e68cc3214afd7773f05fc3b0ebcc66",
+      "pages": 5,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 5 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.762Z",
+      "src": {
+        "source": "ar-texto-357052:36d8bdaf55c5",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Comprar uma casa em ruínas, ou que precise de obras, para a reconstruir e nela morar passaria a contar como reinvestimento do valor de venda da casa anterior, desde que os prazos legais fossem cumpridos.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Uma casa também usada em parte para trabalho ou arrendamento continuaria a ser habitação própria e permanente, se nela se viver de forma estável.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Os efeitos retroagiriam a 2008.",
+          "pages": [
+            4
+          ]
+        }
+      ]
+    },
+    "357085": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e6a4d7a41325a4751334c545a6a4f4467744e474a695a5330354d3249334c54466d5a4451315a5445794f475a6b4d69356b62324d3d&fich=3c306dd7-6c88-4bbe-93b7-1fd45e128fd2.doc&Inline=true",
+      "sha256": "4b6198f442e7ecd175e37160c813457e15ce68b4ad399b8c2141648760e749b7",
+      "pages": 5,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 5 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.757Z",
+      "src": {
+        "source": "ar-texto-357085:4b6198f442e7",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "O domínio público marítimo continuaria a pertencer ao Estado, mas as regiões autónomas passariam a ter poderes sobre as políticas públicas, a gestão, a fiscalização e o uso dos bens.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Ficariam salvaguardados os estatutos das regiões e a unidade do Estado na segurança e na defesa.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Os terrenos deixados pelas águas, ou as parcelas invadidas por elas, também passariam a poder ficar ou ser expropriados pelas regiões.",
+          "pages": [
+            3
+          ]
+        }
+      ]
+    },
+    "377107": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259324d5759304d7a6c694c575932593255744e4446694e5330354d47526d4c574d7a4d6d466c4e4459794f57566c4e69356b62324e34&fich=f61f439b-f6ce-41b5-90df-c32ae4629ee6.docx&Inline=true",
+      "sha256": "c9e6ba36bf503254a2651c798d560669163c168105c8922ca800078dee15c87d",
+      "pages": 9,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 9 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.766Z",
+      "src": {
+        "source": "ar-texto-377107:c9e6ba36bf50",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "O Conselho das Finanças Públicas passaria a ter como missão avaliar as finanças públicas antes, durante e depois da execução orçamental.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Todas as entidades públicas ficariam obrigadas a fornecer-lhe a informação necessária a tempo.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "O conselho superior teria dois membros não nacionais.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "A contratação do seu pessoal deixaria de depender de autorização do Governo.",
+          "pages": [
+            9
+          ]
+        }
+      ]
+    },
+    "377170": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646a596a5132593245324c546c6d4e574d744e474a6959693169597a51334c54526c4d6a646b4d5467304d3249325969356b62324e34&fich=7cb46ca6-9f5c-4bbb-bc47-4e27d1843b6b.docx&Inline=true",
+      "sha256": "246059495a6fad803bea6bffc374a82ee3b1e7a632ac4568ce8e633de87c25cb",
+      "pages": 62,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 62 páginas (texto longo). Escreve 3 a 7 frases, no máximo 120 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.765Z",
+      "src": {
+        "source": "ar-texto-377170:246059495a6f",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Passariam a existir os grupos informais de jovens, com pelo menos três jovens, sem personalidade jurídica e sem fins lucrativos.",
+          "pages": [
+            20
+          ]
+        },
+        {
+          "text": "Os pedidos de constituição e reconhecimento de associações de jovens poderiam ser feitos no portal gov.pt.",
+          "pages": [
+            21
+          ]
+        },
+        {
+          "text": "As associações juvenis seriam reconhecidas mediante inscrição no Registo Nacional do Associativismo Jovem.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "Haveria apoios anuais, pontuais, estruturais e em espécie.",
+          "pages": [
+            22
+          ]
+        },
+        {
+          "text": "A atualização do registo seria obrigatória até 31 de outubro de cada ano, sob pena de exclusão dos programas de apoio.",
+          "pages": [
+            14
+          ]
+        },
+        {
+          "text": "Seria criada uma Comissão de Acompanhamento do registo e dos programas de apoio.",
+          "pages": [
+            23
+          ]
+        },
+        {
+          "text": "A regulamentação deveria ser aprovada no prazo de 180 dias.",
+          "pages": [
+            25
+          ]
+        }
+      ]
+    },
+    "377201": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426a4f4455794e6a646b4c57597a4f5445744e446b774f5330345a544e6a4c574d334f5459324d54526c596d497a4d69356b62324e34&fich=0c85267d-f391-4909-8e3c-c796614ebb32.docx&Inline=true",
+      "sha256": "d473a47e6019c52628ce593bff08f9379d337bda6550c9fa2fdcffbbb5c26fbe",
+      "pages": 10,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 10 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.753Z",
+      "src": {
+        "source": "ar-texto-377201:d473a47e6019",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "O quadro de comando dos bombeiros profissionais das câmaras teria comandante, 2.º comandante e adjuntos, e o presidente da câmara escolheria comandantes através de um procedimento público.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Os cargos de comando exigiriam um curso específico de direção e comando.",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "text": "A idade máxima para o estágio de bombeiro sapador passaria a ser inferior a 30 anos.",
+          "pages": [
+            6
+          ]
+        }
+      ]
+    },
+    "377269": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c684d544a6c4f5745774c5755324e546b744e4441324e793168597a59314c574d775a474a695a6d466c5a5463774d43356b62324e34&fich=9a12e9a0-e659-4067-ac65-c0dbbfaee700.docx&Inline=true",
+      "sha256": "4f44d520289d54764b5220e84d14f6e309a4b2ab826424f5bf5c1e06f59f16fe",
+      "pages": 29,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 29 páginas (texto longo). Escreve 3 a 7 frases, no máximo 120 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.766Z",
+      "src": {
+        "source": "ar-texto-377269:4f44d520289d",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "O Parlamento autorizaria o Governo a aprovar o regime da interoperabilidade de dados e documentos da administração pública, por 180 dias.",
+          "pages": [
+            4,
+            7
+          ]
+        },
+        {
+          "text": "A autorização fixaria o princípio «só uma vez», pelo qual não se pediria a cidadãos e empresas dados que o Estado já tem.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "As entidades públicas ficariam obrigadas a usar a plataforma iAP, sem pedir o consentimento do titular dos dados.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "Os dados só seriam usados para o serviço que justifica a sua recolha, e a ARTE, I.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "P. seria subcontratante das entidades.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "A ARTE criaria uma funcionalidade para os cidadãos consultarem os acessos aos seus dados.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "Entidades não abrangidas poderiam aderir por protocolo.",
+          "pages": [
+            6
+          ]
+        }
+      ]
+    },
+    "377272": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526b597a45774f546c6b4c574578596a49744e44566d597930345957566c4c5463325a44526a4e5445785a6a426a4e43356b62324e34&fich=4dc1099d-a1b2-45fc-8aee-76d4c511f0c4.docx&Inline=true",
+      "sha256": "3b56827d91821f38814a8dfb4161a6b5f9969bda0514b8fef1ef141730c4e449",
+      "pages": 6,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 6 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.747Z",
+      "src": {
+        "source": "ar-texto-377272:3b56827d9182",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "O Parlamento autorizaria o Governo a alterar o Código do IRS, baixando as taxas dos primeiros seis escalões de rendimento.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Essas taxas passariam a ser 12,2 %, 15,2 %, 20,7 %, 23,6 %, 30,6 % e 34,6 %.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "A autorização duraria 180 dias.",
+          "pages": [
+            2
+          ]
+        }
+      ]
+    },
+    "377273": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526d4e7a466c596a45344c5745344f5755744e4451304d7930344e6a55344c574a6a59574d774f544d314d7a646c4f53356b62324e34&fich=4f71eb18-a89e-4443-8658-bcac093537e9.docx&Inline=true",
+      "sha256": "5689dbbe371e43f0774506eaf5eb90f11e2cc9de7c812e1d2dd787721db9c0e0",
+      "pages": 2,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 2 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.759Z",
+      "src": {
+        "source": "ar-texto-377273:5689dbbe371e",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "A descida temporária dos limites mínimos do imposto sobre os combustíveis, prevista numa lei de abril de 2026, passaria a durar até 31 de dezembro de 2026.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "A alteração entraria em vigor no dia seguinte ao da publicação.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Os seus efeitos contariam desde 30 de junho de 2026.",
+          "pages": [
+            2
+          ]
+        }
+      ]
+    },
+    "377280": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4a695a4445355a4459304c5745325a544d744e47526b5a5331694d54526d4c546b314d6a4a68593249334e5456684f53356b62324e34&fich=2bd19d64-a6e3-4dde-b14f-9522acb755a9.docx&Inline=true",
+      "sha256": "674a10ef4848433f9829023ba1d6bf99f2d4bb120127efe52e49f998c89a8c07",
+      "pages": 10,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 10 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.753Z",
+      "src": {
+        "source": "ar-texto-377280:674a10ef4848",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Passaria a ser crime ofender sexualmente um animal de companhia, sem motivo legítimo, e a pena seria de 6 meses a 1 ano de prisão ou multa de 60 a 120 dias.",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "text": "Isto incluiria cópula, coito anal ou oral, e a introdução de partes do corpo ou objetos.",
+          "pages": [
+            9
+          ]
+        },
+        {
+          "text": "A lei de proteção dos animais passaria a listar também estas ofensas sexuais.",
+          "pages": [
+            10
+          ]
+        },
+        {
+          "text": "Entraria em vigor no dia seguinte ao da publicação.",
+          "pages": [
+            10
+          ]
+        }
+      ]
+    },
+    "377288": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794d5749785a6a6b354c5746684e6a63744e44686d5a693035596d55784c545a6c5a54426b4e545a6c5a6a45314d43356b62324e34&fich=921b1f99-aa67-48ff-9be1-6ee0d56ef150.docx&Inline=true",
+      "sha256": "512bbda87c33f57d4e2abb9e9cd263a5a91dbc540170d3bd33e65d8d962e725b",
+      "pages": 4,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 4 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.756Z",
+      "src": {
+        "source": "ar-texto-377288:512bbda87c33",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Os membros do conselho superior do Conselho das Finanças Públicas só poderiam ser nomeados depois de a comissão competente da Assembleia da República os ouvir e emitir um parecer fundamentado.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "O Conselho poderia fazer acordos com as entidades públicas que têm os dados, incluindo os serviços de finanças das regiões autónomas, sobre calendário, formatos e detalhe da informação.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Esses acordos não afastariam o dever de fornecer a informação.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "A lei entraria em vigor no dia seguinte ao da publicação.",
+          "pages": [
+            3
+          ]
+        }
+      ]
+    },
+    "377303": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255794d3245794d6a55314c5451794e4445744e47517a4e6931695a5452694c545a6d4e574a6d597a6c6a4e5759794d43356b62324e34&fich=e23a2255-4241-4d36-be4b-6f5bfc9c5f20.docx&Inline=true",
+      "sha256": "41407449c007c49095ed5845ab5961acc9ec01f0f668dbb2225f099d9f52aae9",
+      "pages": 5,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 5 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.762Z",
+      "src": {
+        "source": "ar-texto-377303:41407449c007",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Ficariam isentos de IRS os ganhos da venda de terrenos para construção ou de casas que não sejam a habitação própria e permanente, se o dinheiro for usado para pagar dívida de crédito à habitação do vendedor ou dos descendentes.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Esse pagamento teria de ser feito em seis meses.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "O prazo de reinvestimento, noutra situação, passaria para 60 meses depois da venda.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Entraria em vigor com o Orçamento de Estado seguinte.",
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    "377304": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5933596a4e6b5a6a497a4c574d324e4749744e474d35596930344f444e6d4c544e694d7a52684e6d4a6c4e7a45795a69356b62324e34&fich=67b3df23-c64b-4c9b-883f-3b34a6be712f.docx&Inline=true",
+      "sha256": "60122f1d342d1ff60ee54d3265873f7d7f33d62756e6d4555e6f1f3ea1cba127",
+      "pages": 14,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 14 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.763Z",
+      "src": {
+        "source": "ar-texto-377304:60122f1d342d",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Uma desportista profissional grávida na última época do contrato teria direito a prorrogá-lo por uma época.",
+          "pages": [
+            10
+          ]
+        },
+        {
+          "text": "Atletas de alto rendimento sem contrato desportivo poderiam receber a subvenção por mais 120 dias, no máximo.",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "text": "Ausência de competição por causa da maternidade não poderia, por si só, levar ao fim ou à redução das bolsas.",
+          "pages": [
+            8
+          ]
+        }
+      ]
+    },
+    "377321": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d344d7a49774d54466b4c54526d4e6d4d744e4449324d4330355a574e6d4c544a6b4f544d344f54646a4e3255784d69356b62324e34&fich=c832011d-4f6c-4260-9ecf-2d93897c7e12.docx&Inline=true",
+      "sha256": "53a3a032671fd240c2b704ef39769f1634ac95772b22a98638a8b7b0b6b7c131",
+      "pages": 3,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 3 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.763Z",
+      "src": {
+        "source": "ar-texto-377321:53a3a032671f",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Todas as prestações de saúde no Serviço Nacional de Saúde ficariam isentas de taxa moderadora.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Seriam também eliminados os artigos da lei atual que tratam de outras regras sobre estas taxas.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "A mudança começaria a valer com o Orçamento do Estado seguinte à aprovação.",
+          "pages": [
+            3
+          ]
+        }
+      ]
+    },
+    "377342": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d774e544530596a517a4c5441794d5445744e4463784e4331684d47466c4c546b344e54497a596a597859545a6c4f53356b62324e34&fich=c0514b43-0211-4714-a0ae-98523b61a6e9.docx&Inline=true",
+      "sha256": "27e801c42f0d9f4c150615c67630880e15c0e7cfbc7ea8f96c93d13e9b5a413a",
+      "pages": 7,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 7 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.748Z",
+      "src": {
+        "source": "ar-texto-377342:27e801c42f0d",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Nos serviços que respondem a necessidades sociais impreteríveis, passaria a ser devida a prestação de serviços mínimos durante a greve.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "Na educação, durante o período letivo, os serviços mínimos teriam de incluir um reforço para proteger alunos em contextos vulneráveis e com necessidades educativas especiais.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "Esses serviços definir-se-iam por acordo coletivo ou, sem acordo, por um colégio arbitral.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "Entraria em vigor 180 dias após a publicação.",
+          "pages": [
+            7
+          ]
+        }
+      ]
+    },
+    "377352": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245304f5459304f4467784c5449774d4455744e47497a597930344e6a6b784c544a6d596a63794e57526b4d6d4a684f53356b62324e34&fich=a4964881-2005-4b3c-8691-2fb725dd2ba9.docx&Inline=true",
+      "src": {
+        "source": "ar-texto-377352:36ca176bb1da",
+        "field": "IniLinkTexto"
+      },
+      "sha256": "36ca176bb1da31981fa0b5968cb16123817c4a6622711ca9776574d0f16a9ddf",
+      "pages": 282,
+      "tooLong": true,
+      "checkedAt": "2026-10-28T18:06:54.712Z"
+    },
+    "377353": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526b4e5463334f5467354c574e6d4d3251744e4441324e793168597a42694c57557a4e6a55774d5752694d6d4a6d4d69356b62324e34&fich=dd577989-cf3d-4067-ac0b-e36501db2bf2.docx&Inline=true",
+      "sha256": "eceb4259fe0b6dfb1539a5392bbfaaf4ed190ff373f750dcff2dffb47dbddf3c",
+      "pages": 5,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 5 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.764Z",
+      "src": {
+        "source": "ar-texto-377353:eceb4259fe0b",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "A Autoridade Marítima Nacional passaria a ser uma entidade civil, e o diretor-geral da Autoridade Marítima seria, por inerência, essa autoridade.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "O diretor-geral e o subdiretor-geral seriam nomeados pelo membro do Governo da Defesa Nacional, e os capitães de portos pelo diretor-geral.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Até haver nova lei orgânica, oficiais da Armada poderiam continuar a ocupar cargos da Direção-Geral.",
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    "377357": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41794e7a6b794f446b7a4c57466a4f444d744e44686d4e7930344e5755354c5456684d7a517a597a51314e44417a5a69356b62324e34&fich=02792893-ac83-48f7-85e9-5a343c45403f.docx&Inline=true",
+      "sha256": "25a0603834da2c0a8fb81aaffa70b01f4cf5e3f348541d4960d057d3edde2eff",
+      "pages": 17,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 17 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.764Z",
+      "src": {
+        "source": "ar-texto-377357:25a0603834da",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Cada município teria uma Carta Municipal de Habitação, com o diagnóstico da habitação e a estratégia local.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "A câmara municipal elaboraria a Carta, e a assembleia municipal aprová-la-ia.",
+          "pages": [
+            10,
+            13
+          ]
+        },
+        {
+          "text": "Haveria discussão pública de, no mínimo, 30 dias, com sessões em todas as freguesias.",
+          "pages": [
+            13
+          ]
+        }
+      ]
+    },
+    "377361": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a42694d57466b4e324d794c544d794e7a6b744e474d784e5330344e4451774c5463334d44566d4e3249345a475a685969356b62324e34&fich=0b1ad7c2-3279-4c15-8440-7705f7b8dfab.docx&Inline=true",
+      "sha256": "0b95ac2e40011b03f9e4ca286d66e01eac409abeef74700a91412fffc6e44298",
+      "pages": 33,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 33 páginas (texto longo). Escreve 3 a 7 frases, no máximo 120 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.764Z",
+      "src": {
+        "source": "ar-texto-377361:0b95ac2e4001",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Os fins e os princípios da política de solos passariam a incluir o combate à especulação imobiliária, o uso racional do solo como recurso escasso e a ponderação do solo necessário às atividades que o inutilizam.",
+          "pages": [
+            3,
+            4
+          ]
+        },
+        {
+          "text": "Quando uma atividade que inutiliza o solo acabasse, o solo teria de voltar a ser compatível com o uso natural anterior, sendo exigida uma caução.",
+          "pages": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "Os espaços, equipamentos e infraestruturas de uso coletivo integrariam o domínio público.",
+          "pages": [
+            13,
+            14
+          ]
+        },
+        {
+          "text": "Em caso de incumprimento de deveres ou de não aproveitamento do solo, poderia ser imposto o uso e exploração de áreas delimitadas, sem perda da propriedade.",
+          "pages": [
+            18
+          ]
+        },
+        {
+          "text": "Os municípios teriam de criar um fundo de sustentabilidade ambiental e urbanística.",
+          "pages": [
+            28
+          ]
+        },
+        {
+          "text": "O Governo teria de desenvolver normas técnicas e promover formação.",
+          "pages": [
+            30
+          ]
+        },
+        {
+          "text": "O uso ilegal do solo obrigaria a uma ordem de reposição, a cumprir em trinta dias.",
+          "pages": [
+            31
+          ]
+        }
+      ]
+    },
+    "377363": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251784d44426b5954457a4c574e6a596a55744e4445304f5330344d54466d4c5451314e44553359574530593255304e79356b62324e34&fich=d100da13-ccb5-4149-811f-45457aa4ce47.docx&Inline=true",
+      "sha256": "48fb9a50c60aa79bd434ecf5e0a44ea7be6eff2613d4629da829bc4389129758",
+      "pages": 8,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 8 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.756Z",
+      "src": {
+        "source": "ar-texto-377363:48fb9a50c60a",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Os anúncios de emprego passariam a ter de indicar a remuneração inicial ou a faixa salarial.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "As empresas com 10 ou mais trabalhadores passariam a publicar todos os anos um relatório sobre os salários praticados.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Ficariam impedidas de concorrer a contratos públicos as entidades que não tivessem negociado convenções coletivas no último ano.",
+          "pages": [
+            7
+          ]
+        }
+      ]
+    },
+    "377366": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a64684e325132597a63324c574e6b4e7a63744e446c6a4d6930354d57526b4c57597a4e6d49304e54566d5a4446685a43356b62324e34&fich=7a7d6c76-cd77-49c2-91dd-f36b455fd1ad.docx&Inline=true",
+      "sha256": "6845f337a58fbefd7bf3c1c665a4229007f943897845815b7e458e38e42f2232",
+      "pages": 9,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 9 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.763Z",
+      "src": {
+        "source": "ar-texto-377366:6845f337a58f",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "A lei passaria a fixar, em texto de lei, uma lista de atividades de elevado valor acrescentado para o regime dos residentes não habituais.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Aplicar-se-ia a quem esteja inscrito nesse regime e ainda dentro do respetivo prazo.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Quem se inscreveu com efeitos a 2019 ou antes teria também uma segunda lista de atividades.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Entraria em vigor no dia seguinte ao da publicação.",
+          "pages": [
+            4
+          ]
+        }
+      ]
+    },
+    "377370": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259795a4756684f44466d4c5459774d5441744e475a69596930354d6a526b4c546b314e544d344d5468695a6d56685a43356b62324e34&fich=f2dea81f-6010-4fbb-924d-9553818bfead.docx&Inline=true",
+      "sha256": "3972294ac27ba519548179118b3f51bbc25a1ae38c1955564cd90d764b1e59b0",
+      "pages": 4,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 4 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.753Z",
+      "src": {
+        "source": "ar-texto-377370:3972294ac27b",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Os postos de combustível passariam a afixar, para cada combustível, o valor total dos impostos cobrados por litro e a percentagem que esses impostos representam no preço por litro.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "O aviso, em local bem visível junto das bombas, passaria a ter a menção «Carga fiscal sobre os combustíveis».",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Ficaria revogado o número 3 do artigo em causa.",
+          "pages": [
+            3
+          ]
+        }
+      ]
+    },
+    "377371": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794d6a686d5a4463304c574a6c4f4449744e474d794d4330344e4464684c5445325a6a55324e7a59324e6d5a6a4f43356b62324e34&fich=9228fd74-be82-4c20-847a-16f567666fc8.docx&Inline=true",
+      "sha256": "6cbec44daed49ce05d5b8c814f1ee6904f25bf85c0bda9c2011a4e20e713fb6b",
+      "pages": 10,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 10 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.754Z",
+      "failed": [
+        "número(s) fora do excerto citado: 21,25"
+      ],
+      "attempts": 1
+    },
+    "377373": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b315a4467344e7a526a4c546c6a4f5749744e47466d596931694f574d794c57526b4d444533596a4979595445344d53356b62324e34&fich=95d8874c-9c9b-4afb-b9c2-dd017b22a181.docx&Inline=true",
+      "sha256": "3da2df89e420ee619e6ee0f4b51af0234e66149fb90885c576cf31a742843b34",
+      "pages": 4,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 4 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.754Z",
+      "src": {
+        "source": "ar-texto-377373:3da2df89e420",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Propinas, taxas e emolumentos do ensino superior público deixariam de existir de forma faseada, em dois anos, para estudantes nacionais e de países com protocolos de cooperação bilateral com Portugal.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Em 2027, acabariam as taxas e emolumentos pela entrega de tese ou dissertação, e as propinas desceriam 50%.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "O Estado transferiria para as instituições o valor das receitas perdidas.",
+          "pages": [
+            3
+          ]
+        }
+      ]
+    },
+    "377374": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a466d4e474a6b4e6d55334c546c684d3255744e4745775a4330344d5459314c544e6b4e546b344e6d526b4d3255794e79356b62324e34&fich=1f4bd6e7-9a3e-4a0d-8165-3d5986dd3e27.docx&Inline=true",
+      "sha256": "4bd5842f42da3db79556c4a5417f84dd7d76a4626faab56fab66b9582ec8259e",
+      "pages": 5,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 5 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.754Z",
+      "src": {
+        "source": "ar-texto-377374:4bd5842f42da",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "O Estado ficaria obrigado a garantir uma educação pré-escolar universal e gratuita em todas as componentes.",
+          "pages": [
+            3,
+            4
+          ]
+        },
+        {
+          "text": "O Governo teria de planear o alargamento da rede pública até 2030, com pelo menos 150 novas salas em 2027/2028.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Cada sala teria no máximo 19 crianças.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "O custo sairia do Orçamento do Estado.",
+          "pages": [
+            5
+          ]
+        }
+      ]
+    },
+    "377375": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63334e5749304e546b304c5467305a6d49744e4751335a5330344e32566d4c5455305a54646c4d445a6b5a4463334e43356b62324e34&fich=775b4594-84fb-4d7e-87ef-54e7e06dd774.docx&Inline=true",
+      "sha256": "3021861044cf5695c1317ab3fd75e347230a64a81f142a6abf8d189d0c2d89a3",
+      "pages": 18,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 18 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.755Z",
+      "src": {
+        "source": "ar-texto-377375:3021861044cf",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Passaria a existir uma rede pública de creches, com frequência gratuita em todas as componentes.",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "text": "O Governo teria de assegurar 100 mil vagas até 2030 e 148 mil até 2034.",
+          "pages": [
+            12
+          ]
+        },
+        {
+          "text": "Cada grupo teria no máximo oito, dez ou doze crianças, conforme a idade.",
+          "pages": [
+            10
+          ]
+        },
+        {
+          "text": "Cada grupo teria um educador e pelo menos dois auxiliares.",
+          "pages": [
+            11
+          ]
+        }
+      ]
+    },
+    "377376": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32457a5a4745334e544e694c544d7759324d744e47466a596930354d54417a4c5456694e6a51324d3255315a5459344f43356b62324e34&fich=a3da753b-30cc-4acb-9103-5b6463e5e688.docx&Inline=true",
+      "sha256": "ea9f7cd4d9ef44ceb5f800cfd018b3fc1842db48e258d25ac63f7f0c5dee7e88",
+      "pages": 10,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 10 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.755Z",
+      "src": {
+        "source": "ar-texto-377376:ea9f7cd4d9ef",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Passaria a ser discriminação excluir alguém do emprego ou da formação por ter filhos a cargo, e o direito a trabalhar a tempo parcial abrangeria filhos menores de 16 anos ou com doença crónica ou deficiência.",
+          "pages": [
+            3,
+            4
+          ]
+        },
+        {
+          "text": "A mudança de local de trabalho só seria permitida se o estabelecimento mudasse ou fechasse.",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "text": "Os empregadores deveriam afastar o trabalho por turnos e noturno de quem tem filhos menores de 16 anos.",
+          "pages": [
+            8
+          ]
+        }
+      ]
+    },
+    "377377": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566d59324a6c4e6a646a4c574a6c4e6a49744e44597a4d7930354e6a55784c57526b5a4445774e4455794f4746684f43356b62324e34&fich=efcbe67c-be62-4633-9651-ddd104528aa8.docx&Inline=true",
+      "sha256": "2b224197a442085b7ccfe50e206d2b38c2e710b9c4ef4754b454961b9c2ac068",
+      "pages": 3,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 3 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.755Z",
+      "src": {
+        "source": "ar-texto-377377:2b224197a442",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Os utentes do Serviço Nacional de Saúde até aos 18 anos passariam a ter comparticipação total em óculos graduados, calçado ortopédico e aparelho dentário.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Ficariam também cobertas as consultas dentárias de acompanhamento do tratamento ortodôntico.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Seria preciso apresentar prescrição médica.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "A lei começaria a valer com a publicação do Orçamento do Estado seguinte à sua aprovação.",
+          "pages": [
+            3
+          ]
+        }
+      ]
+    },
+    "377378": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45314d44673559544e6a4c5449335a474d744e444268595331684e5451304c546b314e6d59785a544d325a444d7a5a53356b62324e34&fich=15089a3c-27dc-40aa-a544-956f1e36d33e.docx&Inline=true",
+      "sha256": "4e66639b8459243198f62bda6add0a4927098d773bc2f3c78e74f94cf73fd5eb",
+      "pages": 6,
+      "model": "claude-sonnet-5-5",
+      "promptVersion": "r5",
+      "instruction": "Este texto tem 6 páginas (texto curto). Escreve 2 a 4 frases, no máximo 55 palavras no total. Resume-o segundo as regras.",
+      "checkedAt": "2026-10-28T18:08:57.756Z",
+      "src": {
+        "source": "ar-texto-377378:4e66639b8459",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Sonnet 5.5",
+      "sentences": [
+        {
+          "text": "Voltariam a ser pagos o 4.º, 5.º e 6.º escalões do abono de família, nos termos a fixar pelo Governo em portaria.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "O abono pré-natal passaria a exigir rendimentos do agregado inferiores a 33 000,00€.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Esse abono seria de 250,00€, com majoração igual à do abono de família nos primeiros 12 meses de vida.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "Entraria em vigor com o Orçamento do Estado seguinte.",
+          "pages": [
+            6
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -17,6 +17,18 @@ import { FinHeadComponent, FinTab } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { LobbyNoteComponent } from './lobby-note.component';
 import { lawPath } from './laws';
+import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, committeeCode, committeeColor, committeeTheme, matchesCommittee, readThemeFilter, subOfCommittee, themeFilterOn } from '../../core/themes';
+import { leaveTheme, themeQuery } from '../../core/theme-route';
+import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
+
+/** The theme pick's own last option (?tema=outras): the committees with no theme (inquiries, CTED, working groups, subcommittees). */
+const OTHER = 'outras';
+
+/** "Comissão de Saúde" → "Saúde"; "Comissão Parlamentar de Inquérito ao …" → "Inquérito ao …": the bar's label, the full name stays in the filter. */
+const committeeShort = (name: string): string => {
+  const s = name.replace(/^Comissão (Parlamentar |Eventual )?(de |da |do |dos |das |para a |para o )?/, '');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
 import { GROUPS, PAGE, counted, cutWords, hearingUrl, joined, monthLong, monthShort, nf, ownTap, phoneSignal, ptDate } from './influencia.util';
 
 type Kind = 'audiencia' | 'audicao';
@@ -51,12 +63,14 @@ const MONTHS_SHOWN = 16;
  * Audições (/audicoes) and Audiências (/audiencias): one screen, two tabs, from the Atividades file (tools/influence.mjs). Same
  * skeleton as Finanças (rule 28): head with the two lists as tabs, key numbers, one chart (each month split by who spoke, by the
  * fixed GROUP_RULE; a part filters the list), the filter bar, the rows. Everything stays listed: the groups only filter, they
- * never hide (the user, 26 Oct 2026). Every filter is in the address (?quem= ?q= ?comissao= ?mes= ?estado= ?lei=).
+ * never hide (the user, 26 Oct 2026). Every filter is in the address (?quem= ?q= ?tema= ?sub= ?mes= ?estado= ?lei=).
+ * The theme (docs/design.md §6.6) narrows the whole screen, chart and Por comissão included; at /tema/:key/audicoes it is fixed by
+ * the path, and an old ?comissao=<code> is read as its sub-theme (a committee with no theme as "Outras comissões").
  */
 @Component({
   selector: 'vp-hearings',
   standalone: true,
-  imports: [RouterLink, ClampDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, FinCountsComponent, FinNextComponent, LobbyNoteComponent, FilterSheetComponent],
+  imports: [RouterLink, ClampDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, FinCountsComponent, FinNextComponent, LobbyNoteComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="audicoes" [tabs]="tabs" [active]="kind()" [files]="[file()]">
@@ -71,7 +85,7 @@ const MONTHS_SHOWN = 16;
             <vp-src [items]="groupItems()" [title]="label() + ' por grupo'" />
           </div>
           <div class="wk-sum">
-            <p class="wk-when"><b>{{ nf(all().length) }}</b> {{ t().many }}@if (months().length) { · {{ monthLong(months()[0].key) }} a {{ monthLong(months()[months().length - 1].key) }} }</p>
+            <p class="wk-when"><b>{{ nf(base().length) }}</b> {{ t().many }}@if (months().length) { · {{ monthLong(months()[0].key) }} a {{ monthLong(months()[months().length - 1].key) }} }</p>
             <div class="wk-tiles">
               @for (g of groups(); track g.key) {
                 <button type="button" class="wk-tile" [class.on]="group() === g.key" [attr.aria-pressed]="group() === g.key" (click)="go({ quem: group() === g.key ? null : g.key })">
@@ -100,6 +114,48 @@ const MONTHS_SHOWN = 16;
           <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada coluna é um mês; as partes dizem quem falou, por uma regra fixa sobre o texto do registo: Governo (ministros e secretários de Estado), peticionários, parlamentos e embaixadas de outros países, e todas as outras organizações e pessoas. Clica numa parte ou num número acima para filtrar a lista. Nada é escondido: os grupos só filtram.</vp-info></p>
         </section>
 
+        <!-- By committee, with the two colour systems of Parlamento (docs/design.md §3): "Quantas" — the bar is the committee's
+             theme (core/themes.ts); "Quem falou" — the theme stays on the dot and the bar is split by who spoke (the chart's groups). -->
+        <section class="sec" aria-labelledby="h-com">
+          <div class="section-head">
+            <h2 id="h-com">Por comissão <small>{{ nf(byCommittee().length) }} comissões</small></h2>
+            <vp-info label="Sobre as cores">{{ themeRule }}</vp-info>
+          </div>
+          <div class="choice" role="group" aria-label="Ver">
+            <span class="choice-label">Ver</span>
+            <button type="button" [class.on]="!byWho()" [attr.aria-pressed]="!byWho()" (click)="go({ ver: null })">Quantas</button>
+            <button type="button" [class.on]="byWho()" [attr.aria-pressed]="byWho()" (click)="go({ ver: 'quem' })">Quem falou</button>
+          </div>
+          <ol class="hbars cm" vpReveal>
+            @for (c of shownCommittees(); track c.code) {
+              <li>
+                <button type="button" class="hbar" [class.on]="committeeOn(c.code)" [attr.aria-pressed]="committeeOn(c.code)" [style.--bar]="c.color"
+                  (click)="pickCommittee(c.code)">
+                  <span class="hbar-label"><i class="cm-dot" [style.background]="c.color"></i><span>{{ c.name }} <small>{{ c.theme }}</small></span></span>
+                  <span class="hbar-track">
+                    @if (byWho()) {
+                      <i class="cm-stack" [style.width.%]="c.w">
+                        @for (s of c.segs; track s.key) { @if (s.n) { <span [class]="'cm-seg ' + s.cls" [style.flex-grow]="s.n" [title]="s.label + ': ' + s.n"></span> } }
+                      </i>
+                    } @else {
+                      <i [style.width.%]="c.w"></i>
+                    }
+                  </span>
+                  <span class="hbar-n">{{ nf(c.n) }}</span>
+                </button>
+              </li>
+            }
+          </ol>
+          @if (byCommittee().length > COMMITTEES_SHOWN) {
+            <button type="button" class="link cm-all" (click)="allCommittees.set(!allCommittees())">{{ allCommittees() ? 'Ver menos' : 'Ver as ' + byCommittee().length + ' comissões' }}</button>
+          }
+          @if (byWho()) {
+            <ul class="wk-legend">@for (g of groups(); track g.key) { <li><i [class]="g.cls"></i>{{ g.label }}</li> }<li class="cm-note">o ponto é o tema</li></ul>
+          } @else {
+            <ul class="wk-legend">@for (th of themes; track th.key) { <li><i [style.background]="th.color"></i>{{ th.label }}</li> }<li><i [style.background]="themeGrey"></i>Sem tema</li></ul>
+          }
+        </section>
+
         <span id="lista" class="anchor"></span>
         <div class="filter-bar"><vp-filter-sheet>
           <label class="search"><span class="sr-only">Procurar entidade ou assunto</span>
@@ -111,12 +167,12 @@ const MONTHS_SHOWN = 16;
               @for (g of groups(); track g.key) { <option [value]="g.key" [selected]="group() === g.key">{{ g.label }} ({{ g.n }})</option> }
             </select>
           </label>
-          <label><span class="sr-only">Comissão</span>
-            <select (change)="go({ comissao: $any($event.target).value || null })">
-              <option value="" [selected]="!committee()">Todas as comissões</option>
-              @for (c of committees(); track c.value) { <option [value]="c.value" [selected]="committee() === c.value">{{ f.committees[c.value] }} ({{ c.count }})</option> }
-            </select>
-          </label>
+          @if (!themeFixed()) {
+            <div class="theme-field"><span class="theme-label sr-only">Tema</span>
+              <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" [extras]="themeExtras()" [extraValue]="otherOnly() ? OTHER : null"
+                             (themeChange)="setTheme($event)" (extra)="go({ tema: OTHER, sub: null, comissao: null })" />
+            </div>
+          }
           <label><span class="sr-only">Mês</span>
             <select (change)="go({ mes: $any($event.target).value || null })">
               <option value="" [selected]="!month()">Todos os meses</option>
@@ -141,7 +197,7 @@ const MONTHS_SHOWN = 16;
         </vp-filter-sheet></div>
 
         <section class="sec" aria-label="Lista">
-          <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? t().one : t().many }}@if (active()) { de {{ nf(all().length) }} }@if (group(); as g) { · {{ groupLabel(g) }} }@if (month(); as m) { · {{ monthLong(m) }} }@if (law(); as i) { @if (f.initiatives[i]; as ini) { · sobre <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}</a> } }
+          <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? t().one : t().many }}@if (active()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" />@if (group(); as g) { · {{ groupLabel(g) }} }@if (month(); as m) { · {{ monthLong(m) }} }@if (law(); as i) { @if (f.initiatives[i]; as ini) { · sobre <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}</a> } }
             <vp-src [items]="shownItems()" [title]="label() + ' com estes filtros'" />
             <vp-info label="Sobre esta lista">{{ t().info }} Não se liga nenhuma organização a outras páginas pelo nome.</vp-info></p>
           <vp-lobby-note>Só o que passa pelas comissões do Parlamento. Com a lei do lobby, cada entidade pública publica as reuniões que concede.</vp-lobby-note>
@@ -153,7 +209,7 @@ const MONTHS_SHOWN = 16;
                 (click)="phone() && ownTap($event) && toggle(h.id)" (keydown.enter)="phone() && ownTap($event) && toggle(h.id)">
                 <p class="item-meta">
                   <b>{{ ptDate(h.date) }}</b>
-                  @if (h.c) { <span class="com">{{ f.committees[h.c] }}</span> }
+                  @if (h.c) { <span class="com"><i class="th-dot" [style.background]="committeeColor(h.c)" [title]="themeLabel(h.c)"></i>{{ f.committees[h.c] }}</span> }
                   <span class="grp"><i [class]="groupCls(h.g)"></i>{{ groupLabel(h.g) }}</span>
                   @if (h.status && h.status !== 'Concedida') { <span class="status">{{ h.status }}</span> }
                 </p>
@@ -165,7 +221,7 @@ const MONTHS_SHOWN = 16;
                     <button type="button" class="clamp-toggle" (click)="toggle(h.id)">{{ open().has(h.id) ? 'Mostrar menos' : 'Mostrar tudo' }}</button>
                   }
                 }
-                @if (h.c) { <p class="ph-com">{{ f.committees[h.c] }}</p> }
+                @if (h.c) { <p class="ph-com"><i class="th-dot" [style.background]="committeeColor(h.c)" [title]="themeLabel(h.c)"></i>{{ f.committees[h.c] }}</p> }
                 <p class="item-links">
                   @for (i of h.ini; track i) {
                     @if (f.initiatives[i]; as ini) { <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}@if (ini.stage) { <span class="fase">· {{ ini.stage.label }}</span> } ›</a> }
@@ -198,6 +254,24 @@ const MONTHS_SHOWN = 16;
     .wk-tile.on { border-color: var(--green); background: var(--green-soft); }
     .wk-day.on { color: var(--green); font-weight: 600; text-decoration: underline; }
     .ph-com { display: none; }
+    /* Each row's committee carries its theme's dot (core/themes.ts), named on hover and in the Por comissão key above. */
+    .com { display: inline-flex; align-items: center; gap: 6px; }
+    .th-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex: none; margin-right: 6px; vertical-align: 1px; }
+    .com .th-dot { margin-right: 0; }
+    /* Por comissão: the dot is the theme; in "Quem falou" the bar is split by the chart's groups, in the chart's colours. */
+    .cm { margin-top: 12px; }
+    .cm .hbar-label { display: flex; align-items: center; gap: 8px; }
+    .cm .hbar-label small { font-size: 12px; font-weight: 400; color: var(--muted); }
+    .cm-dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+    .hbar-track > i.cm-stack { display: flex; background: none; overflow: hidden; }
+    .cm-seg { display: block; height: 100%; min-width: 2px; }
+    .cm-seg.ok { background: var(--green-2); }
+    .cm-seg.no { background: var(--pos-a); }
+    .cm-seg.wait { background: repeating-linear-gradient(135deg, #8E9891 0 2px, var(--surface) 2px 4px); }
+    .cm-seg.ext { background: #3E4A44; }
+    .cm-all { margin-top: 8px; }
+    .cm-note { color: var(--muted); }
+    .filter-bar .theme-field { flex: 0 1 300px; }
     @media (max-width: 560px) {
       .items > li.tap .item-meta .com, .items > li.tap .clamp-toggle, .item-links .n { display: none; }
       .items > li.tap .who { font-size: 16px; }
@@ -235,11 +309,13 @@ export class HearingsComponent {
 
   private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => ({
     quem: p.get('quem') ?? '', q: p.get('q') ?? '', comissao: p.get('comissao') ?? '', mes: p.get('mes') ?? '',
-    estado: p.get('estado') ?? '', ini: p.get('ini') ?? '', lei: p.get('lei') === '1' || p.get('iniciativa') === '1'
+    estado: p.get('estado') ?? '', ini: p.get('ini') ?? '', lei: p.get('lei') === '1' || p.get('iniciativa') === '1',
+    ver: p.get('ver') ?? '', tema: p.get('tema') ?? '', sub: p.get('sub')
   }))), { requireSync: true });
+  /** /tema/:key/audicoes: the theme's key from the path (null anywhere else). */
+  private readonly pathKey = toSignal(this.route.paramMap.pipe(map(p => p.get('key'))), { requireSync: true });
   readonly group = computed(() => GROUPS.some(g => g.key === this.params().quem) ? this.params().quem as HearingGroup : '');
   readonly q = computed(() => this.params().q);
-  readonly committee = computed(() => this.params().comissao);
   readonly month = computed(() => this.params().mes);
   readonly status = computed(() => this.params().estado);
   readonly withLaw = computed(() => this.params().lei);
@@ -248,29 +324,69 @@ export class HearingsComponent {
 
   readonly all = computed((): Hearing[] => { const f = this.file(); return f ? (this.kind() === 'audiencia' ? f.audiencias : f.audicoes) : []; });
   private readonly haystack = computed(() => new Map(this.all().map(h => [h.id, fold(`${joined(h.who)} ${h.subject} ${h.n}`)])));
-  readonly committees = computed(() => counted(this.all().map(h => h.c)));
-  readonly monthOptions = computed(() => counted(this.all().map(h => h.date?.slice(0, 7))).sort((a, b) => b.value.localeCompare(a.value)));
-  readonly statuses = computed(() => counted(this.all().map(h => h.status)));
-  readonly linked = computed(() => this.all().filter(h => h.ini.length).length);
-  readonly groups = computed(() => GROUPS.map(g => ({ ...g, n: this.all().filter(h => h.g === g.key).length })));
 
-  readonly active = computed(() => [this.group(), this.q(), this.committee(), this.month(), this.status(), this.withLaw(), this.law()].filter(Boolean).length);
+  /* ---------- the theme filter (docs/design.md §6.6): ?tema=&sub=, or fixed by /tema/:key/…; an old ?comissao= is its sub-theme. */
+  readonly OTHER = OTHER;
+  readonly themeFixed = computed(() => !!readThemeFilter(this.pathKey()).theme);
+  readonly themeF = computed((): ThemeFilter => {
+    const p = this.params(), key = this.pathKey();
+    if (key) return readThemeFilter(key, p.sub);
+    if (p.tema === OTHER) return NO_THEME_FILTER;
+    return readThemeFilter(p.tema, p.sub, p.comissao ? committeeCode(p.comissao) ?? p.comissao : null);
+  });
+  /** "Outras comissões": ?tema=outras, or an old ?comissao= naming a committee with no theme. */
+  readonly otherOnly = computed(() => !this.themeFixed() && (this.params().tema === OTHER || (!!this.params().comissao && !themeFilterOn(this.themeF()))));
+  private inTheme(h: Hearing): boolean {
+    return this.otherOnly() ? !!h.c && !subOfCommittee(h.c) : matchesCommittee(h.c, this.themeF());
+  }
+  /** The list under the theme: the chart, the tiles, Por comissão and the list all count from it. */
+  readonly base = computed(() => this.all().filter(h => this.inTheme(h)));
+  readonly total = computed(() => this.themeFixed() ? this.base().length : this.all().length);
+  readonly themeCounts = computed(() => {
+    const n = themePickCounts(this.all().map(h => h.c));
+    n.set(OTHER, this.all().filter(h => h.c && !subOfCommittee(h.c)).length);
+    return n;
+  });
+  readonly themeExtras = computed(() => [{ key: OTHER, label: 'Outras comissões', count: this.themeCounts().get(OTHER) ?? 0 }]);
+  setTheme(f: ThemeFilter): void { this.go({ ...themeQuery(f, this.themeFixed()), comissao: null }); }
+  /** The ✕ on the chip: leave the theme, keep the screen and its other filters (inside a theme page, the same screen outside it). */
+  clearTheme(): void {
+    if (this.themeFixed()) leaveTheme(this.router, this.route, this.kind() === 'audiencia' ? 'audiencias' : 'audicoes');
+    else this.go({ tema: null, sub: null, comissao: null });
+  }
+  /** A bar of Por comissão is on when the filter is its sub-theme (or "Outras comissões", for a committee with no theme). */
+  committeeOn(code: string): boolean {
+    const s = subOfCommittee(code);
+    return s ? this.themeF().sub === s.key : this.otherOnly();
+  }
+  /** A bar picks its committee's sub-theme (a committee with no theme picks "Outras comissões"); again, it lets go. */
+  pickCommittee(code: string): void {
+    const s = subOfCommittee(code), on = this.committeeOn(code);
+    if (!s) { if (on) this.clearTheme(); else this.go({ tema: OTHER, sub: null, comissao: null }, true); return; }
+    this.go({ ...themeQuery(on ? (this.themeFixed() ? { theme: s.theme, sub: null } : NO_THEME_FILTER) : { theme: s.theme, sub: s.key }, this.themeFixed()), comissao: null }, !on);
+  }
+
+  readonly monthOptions = computed(() => counted(this.base().map(h => h.date?.slice(0, 7))).sort((a, b) => b.value.localeCompare(a.value)));
+  readonly statuses = computed(() => counted(this.base().map(h => h.status)));
+  readonly linked = computed(() => this.base().filter(h => h.ini.length).length);
+  readonly groups = computed(() => GROUPS.map(g => ({ ...g, n: this.base().filter(h => h.g === g.key).length })));
+
+  readonly active = computed(() => [this.group(), this.q(), !this.themeFixed() && (themeFilterOn(this.themeF()) || this.otherOnly()), this.month(), this.status(), this.withLaw(), this.law()].filter(Boolean).length);
   readonly filtered = computed(() => {
     const q = fold(this.q()), hay = this.haystack();
-    return this.all().filter(h =>
+    return this.base().filter(h =>
       (!this.group() || h.g === this.group()) &&
       (!q || hay.get(h.id)!.includes(q)) &&
-      (!this.committee() || h.c === this.committee()) &&
       (!this.month() || (h.date ?? '').startsWith(this.month())) &&
       (!this.status() || h.status === this.status()) &&
       (!this.withLaw() || h.ini.length > 0) &&
       (!this.law() || h.ini.includes(this.law())));
   });
 
-  /** The newest months, each split by group; the chart is the whole list, not the filtered one (it is the way in). */
+  /** The newest months, each split by group; the chart is the whole list under the theme, not the filtered one (it is the way in). */
   readonly months = computed(() => {
     const by = new Map<string, Record<HearingGroup, number>>();
-    for (const h of this.all()) {
+    for (const h of this.base()) {
       const m = h.date?.slice(0, 7);
       if (!m) continue;
       if (!by.has(m)) by.set(m, { outros: 0, governo: 0, peticao: 0, externo: 0 });
@@ -286,12 +402,45 @@ export class HearingsComponent {
     });
   });
 
+  /* ---------- Por comissão: every committee with its count, its theme (core/themes.ts) and its split by who spoke. */
+  readonly COMMITTEES_SHOWN = 8;
+  readonly themes = THEMES;
+  readonly themeGrey = THEME_GREY;
+  readonly themeRule = THEME_RULE;
+  readonly allCommittees = signal(false);
+  readonly committeeColor = committeeColor;
+  /** A row's dot: its committee's theme, or "Sem tema". */
+  themeLabel(code: string): string { return committeeTheme(code)?.label ?? 'Sem tema'; }
+  /** ?ver=quem: the bars split by who spoke; otherwise the bars are the committee's theme. */
+  readonly byWho = computed(() => this.params().ver === 'quem');
+  readonly byCommittee = computed(() => {
+    const f = this.file();
+    if (!f) return [];
+    const by = new Map<string, Record<HearingGroup, number>>();
+    for (const h of this.base()) {
+      if (!h.c) continue;
+      if (!by.has(h.c)) by.set(h.c, { outros: 0, governo: 0, peticao: 0, externo: 0 });
+      by.get(h.c)![h.g]++;
+    }
+    const rows = [...by].map(([code, g]) => ({ code, g, n: Object.values(g).reduce((s, x) => s + x, 0) })).sort((a, b) => b.n - a.n);
+    const top = Math.max(1, ...rows.map(r => r.n));
+    return rows.map(r => ({
+      code: r.code, n: r.n, w: 100 * r.n / top,
+      name: committeeShort(f.committees[r.code] ?? r.code),
+      color: committeeColor(r.code), theme: committeeTheme(r.code)?.label ?? 'Sem tema',
+      segs: GROUPS.map(g => ({ key: g.key, label: g.label, cls: g.cls, n: r.g[g.key] }))
+    }));
+  });
+  /** The biggest first; the rest behind "Ver as N comissões" (and always the one chosen in the filter). */
+  readonly shownCommittees = computed(() => this.allCommittees() ? this.byCommittee()
+    : this.byCommittee().filter((c, i) => i < this.COMMITTEES_SHOWN || this.committeeOn(c.code)));
+
   readonly counts = computed((): FinCount[] | null => {
     const f = this.file();
     if (!f) return null;
-    const outros = this.all().filter(h => h.g === 'outros').length;
+    const outros = this.base().filter(h => h.g === 'outros').length;
     return [
-      { n: nf(this.all().length), label: `${this.t().many} na legislatura ${f.legislature}`, info: this.t().info },
+      { n: nf(this.base().length), label: `${this.t().many} na legislatura ${f.legislature}`, info: this.t().info },
       { n: nf(outros), label: 'com organizações e pessoas', info: 'Sem o Governo, os peticionários e as visitas de parlamentos e embaixadas de outros países: o que mais se aproxima de quem procura influenciar uma lei. A regra é fixa e está nas fontes; todos os registos continuam na lista.' },
       { n: nf(this.linked()), label: 'ligadas a uma lei', info: 'Só quando o registo da lei, no ficheiro de Iniciativas, cita o identificador desta audição ou audiência. Cada uma abre a pegada dessa lei em Leis.' }
     ];
@@ -302,7 +451,7 @@ export class HearingsComponent {
     if (!f) return [];
     const src = this.kind() === 'audiencia' ? f.src.audiencias : f.src.audicoes;
     return [
-      { label: `${this.label()} na legislatura`, value: nf(this.all().length), src },
+      { label: `${this.label()} na legislatura`, value: nf(this.base().length), src },
       ...this.groups().map(g => ({ label: g.label, value: nf(g.n), src: f.src.groups })),
       { label: 'Nome de cada comissão', value: `${Object.keys(f.committees).length} comissões e grupos de trabalho`, src: f.src.committees }
     ];
@@ -331,7 +480,7 @@ export class HearingsComponent {
     if (toList) document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     void this.router.navigate([], { relativeTo: this.route, queryParams: { ...q, iniciativa: null }, queryParamsHandling: 'merge', replaceUrl: true });
   }
-  clear(): void { this.go({ quem: null, q: null, comissao: null, mes: null, estado: null, lei: null, ini: null }); }
+  clear(): void { this.go({ quem: null, q: null, tema: null, sub: null, comissao: null, mes: null, estado: null, lei: null, ini: null }); }
 
   private readonly title = pageTitle(() => this.t().title, () => this.t().description);
 }

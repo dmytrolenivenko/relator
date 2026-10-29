@@ -3,8 +3,8 @@ import { Ans, Answered, Arg, FinalAns, FinalItem, Tb, has, isPair, lawsOf } from
 import { Game, Shared } from './vota-tu-shared';
 
 /* Game 1 · Funil: from what worries you to one party (cards, red lines, a final of locked cards). */
-export function createFunil(S: Shared): Game & { begin(from: 'cartas' | 'cegas', init: { ans?: Answered[]; q: Law[]; top: string[] }, note: string): void; startLines(note?: string): void } {
-  const { PARTIES, nameOf, colorOf, THEMES, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, dt, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
+export function createFunil(S: Shared): Game & { begin(from: 'cartas' | 'cegas', init: { ans?: Answered[]; q: Law[]; top: string[] }, note: string): void; startLines(note?: string): void; preset(pick: string): void } {
+  const { PARTIES, nameOf, colorOf, PICKS, inPicks, pickLabel, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, dt, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
 
   type FStep = 'themes' | 'swipe' | 'd1' | 'lines' | 'd2' | 'final' | 'result';
   interface FState {
@@ -19,7 +19,9 @@ export function createFunil(S: Shared): Game & { begin(from: 'cartas' | 'cegas',
   const RULE_FINAL = 'Só leis em que os finalistas votaram de forma diferente: primeiro dos teus temas e de autores ainda não usados, e dentro de cada grupo as que mais os dividem; nunca duas do mesmo tema e dia. Respondes a cada carta sem veres os votos e a resposta fica fechada. Depois cada finalista ganha 2 pontos se votou como tu, 1 se um dos lados se absteve, 0 se votou ao contrário, e os pontos somam-se. «Não sei» não conta. São até 5 cartas: acaba antes se já ninguém pode apanhar o primeiro. Se houver empate, até 2 cartas de desempate entre os empatados; se continuar, fica empate. Se acabarem as leis que os separam, a final acaba aí e o ecrã diz.';
   const freshF = (): FState => ({ step: 'themes', themes: [], q: [], i: 0, ans: [], rev: false, justRev: false, tb: null, top: [], tiedNote: '', lines: [], marks: {}, fin: [], out: [], fq: [], fans: [], sudden: null, from: null, fromNote: '', nc: neutralMap(), mo: [] });
   let F = freshF();
-  const inMine = (l: Law) => !F.themes.length || F.themes.includes(l.theme);
+  /** `F.themes` holds pick keys (vota-tu-shared.ts): a theme ('social') or one of its sub-themes ('social:saude'), one per theme, up to 3. */
+  const inMine = (l: Law) => !F.themes.length || inPicks(F.themes, l);
+  const themeOfPick = (pick: string): string => pick.split(':')[0];
   const usedF = () => new Set([...F.q, ...F.lines, ...F.fq.flatMap(lawsOf)].map(l => l.id));
   const crossedOn = (k: 'F' | 'C' | undefined, law: Law, p: string) => (k === 'F' && law.pos[p] === 'C') || (k === 'C' && law.pos[p] === 'F');
   const marked = () => F.lines.filter(l => F.marks[l.id]);
@@ -117,14 +119,21 @@ export function createFunil(S: Shared): Game & { begin(from: 'cartas' | 'cegas',
     },
     themes(): string {
       const q = F.themes.length ? dealCards(F.themes, 8) : [];
-      const outside = q.filter(l => !F.themes.includes(l.theme)).length;
+      const outside = q.filter(l => !inPicks(F.themes, l)).length;
+      const at = (key: string) => F.themes.findIndex(p => themeOfPick(p) === key);
+      // Under each chosen theme with more than one sub-theme: "Tudo" or one sub-theme, to narrow it.
+      const narrow = PICKS.filter(t => at(t.key) >= 0 && t.subs.length).map(t => {
+        const cur = F.themes[at(t.key)], b = (key: string, label: string, color: string | null, n: number) =>
+          `<button type="button" class="${cur === key ? 'on' : ''}" data-act="sub" data-arg="${esc(key)}" aria-pressed="${cur === key}" ${n ? '' : 'disabled'}>${color ? `<i style="background:${esc(color)}"></i>` : ''}${esc(label)} <b>${n}</b></button>`;
+        return `<div class="choice tsubs" role="group" aria-label="${esc(t.label)}"><span class="choice-label">${esc(t.label)}:</span>${b(t.key, 'Tudo', null, t.count)}${t.subs.map(s => b(s.key, s.label, s.color, s.count)).join('')}</div>`;
+      }).join('');
       return `<div class="intro"><h2>O que te preocupa?</h2>
         <p>Escolhe <b>até 3 temas</b> <span class="tcount">${F.themes.length} de 3</span></p>
-        <details class="rule"><summary>O que é um tema?</summary><p>Cada tema é uma comissão do Parlamento, o grupo de deputados que trata desse assunto. As tuas 8 cartas são leis reais desses temas.</p></details></div>
-        <div class="tiles" role="group" aria-label="Temas">${THEMES.map(t => {
-          const on = F.themes.includes(t.id);
-          return `<button type="button" class="tile" data-act="theme" data-arg="${esc(t.id)}" aria-pressed="${on}" ${!on && F.themes.length >= 3 ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${F.themes.indexOf(t.id) + 1}</em>` : ''}${esc(shortTheme(t.id))}</span><small class="n">${t.count} leis</small></button>`;
-        }).join('')}</div>
+        <details class="rule"><summary>O que é um tema?</summary><p>Cada tema junta as comissões do Parlamento que tratam desse assunto (os mesmos seis temas de todo o site). As tuas 8 cartas são leis reais desses temas.</p></details></div>
+        <div class="tiles" role="group" aria-label="Temas">${PICKS.map(t => {
+          const k = at(t.key), on = k >= 0;
+          return `<button type="button" class="tile" data-act="theme" data-arg="${esc(t.key)}" aria-pressed="${on}" ${!on && (F.themes.length >= 3 || !t.count) ? 'disabled' : ''}><span class="tname">${on ? `<em class="tnum">${k + 1}</em>` : `<i class="tsq" style="background:${esc(t.color)}"></i>`}${esc(t.label)}</span><small class="n">${t.count} leis</small></button>`;
+        }).join('')}</div>${narrow}
         <div class="ready"><p>${!F.themes.length ? 'Escolhe pelo menos um.' : `<b>8 cartas</b>, metade aprovadas e metade rejeitadas. ${outside ? `Os teus temas dão ${8 - outside}; <b>${outside === 1 ? '1 vem de outro tema' : outside + ' vêm de outros temas'}</b>, marcada${outside === 1 ? '' : 's'}.` : 'Todas dos teus temas.'}`}</p>
           <button class="btn primary wide" data-act="go-swipe" ${F.themes.length ? '' : 'disabled'}>Começar</button></div>`;
     },
@@ -228,7 +237,7 @@ export function createFunil(S: Shared): Game & { begin(from: 'cartas' | 'cegas',
       const step = (n: number, k: string, title: string, body: string) => `<section class="rp-s"><h3><span class="rp-n">${n}</span><span class="rp-k">${k}</span></h3><p class="rp-t">${title}</p>${body}</section>`;
 
       // 1 · Who fell into the funnel, and with what.
-      const where = F.from ? esc(F.fromNote.replace(/<[^>]+>/g, '')) : `Em ${pl(F.ans.length, 'lei', 'leis')} de ${F.themes.map(id => esc(shortTheme(id))).join(', ')}.`;
+      const where = F.from ? esc(F.fromNote.replace(/<[^>]+>/g, '')) : `Em ${pl(F.ans.length, 'lei', 'leis')} de ${F.themes.map(p => esc(pickLabel(p))).join(', ')}.`;
       const s1 = step(1, F.from === 'cartas' ? 'Da tua mão' : F.from === 'cegas' ? 'Das tuas propostas' : 'Cartas', `Entraram no funil ${chips(F.top)}`,
         `<p class="rep-t">${where}${F.from ? '' : ' Entraram os ' + F.top.length + ' que mais votaram como tu.'}</p>${F.tiedNote ? `<p class="rep-t">${F.tiedNote}</p>` : ''}
         ${F.ans.length ? `<div class="rep-bars">${F.top.map(p => `<div class="ft-r" style="--pc:${colorOf(p)}"><span class="ft-p"><b>${esc(p)}</b></span><span class="ft-m"><span class="ft-bar"><i style="width:${sc[p].pct ?? 0}%"></i></span><b>${sc[p].pct === null ? '—' : sc[p].pct + '%'}</b></span></div>`).join('')}</div>${rankBox(F.ans, F.top)}` : ''}`);
@@ -268,6 +277,8 @@ export function createFunil(S: Shared): Game & { begin(from: 'cartas' | 'cegas',
       return bar('Funil', this.stepName()) + this.funnel() + `<div class="scr">${screens[F.step]()}</div>` + toast();
     },
     /** Cartas and Às cegas hand their parties over: a fresh Funil that starts at the red lines. */
+    /** A link with a theme (?tema=…): a fresh Funil at its first step, that theme already chosen. */
+    preset(pick: string): void { F = freshF(); F.themes = [pick]; },
     begin(from: 'cartas' | 'cegas', init: { ans?: Answered[]; q: Law[]; top: string[] }, note: string): void {
       F = freshF(); F.from = from; if (init.ans) F.ans = init.ans; F.q = init.q; F.top = init.top;
       this.startLines(note);
@@ -294,7 +305,8 @@ export function createFunil(S: Shared): Game & { begin(from: 'cartas' | 'cegas',
     act(a: string, arg: Arg): void {
       const before = F.step + F.i;
       switch (a) {
-        case 'theme': { const id = String(arg), k = F.themes.indexOf(id); if (k >= 0) F.themes.splice(k, 1); else if (F.themes.length < 3) F.themes.push(id); break; }
+        case 'theme': { const id = String(arg), k = F.themes.findIndex(p => themeOfPick(p) === id); if (k >= 0) F.themes.splice(k, 1); else if (F.themes.length < 3) F.themes.push(id); break; }
+        case 'sub': { const id = String(arg), k = F.themes.findIndex(p => themeOfPick(p) === themeOfPick(id)); if (k >= 0) F.themes[k] = id; break; }
         case 'go-swipe': F.q = dealCards(F.themes, 8); F.ans = []; F.i = 0; F.rev = false; F.tb = null; F.step = 'swipe'; break;
         case 'ans':
           if (F.rev) return; // once the votes are shown the answer is closed

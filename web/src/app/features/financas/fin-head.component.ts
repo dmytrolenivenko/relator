@@ -62,6 +62,12 @@ export const CONTRATOS_TABS: FinTab[] = [
     @media (max-width: 560px) { .fin-tabs { gap: 4px 18px; } .fin-tabs a { font-size: 16px; } }
     /* Narrow phones: the grey line under each tab is the part that gets cut mid-word; the tab names alone fit. */
     @media (max-width: 360px) { .fin-tabs a small { display: none; } }
+    /* Phones: the strip above already names the screen (its chosen symbol carries the name), so the title and the question would
+       repeat it: they stay for screen readers only, and the page starts with what it says. Up to 720px, as the strip's symbol row. */
+    @media (max-width: 720px) {
+      h1, .question { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .head { padding-top: 0; }
+    }
   `
 })
 export class FinHeadComponent {

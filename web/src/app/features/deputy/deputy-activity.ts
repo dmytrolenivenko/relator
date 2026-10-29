@@ -65,11 +65,19 @@ export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
   ];
 }
 
-export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, votesByIni: Map<string, Vote>): ActivityRow[] {
+/**
+ * The competent committee of an initiative (its name, from activity.json), for the theme filter; null until that file is in,
+ * so a list waits as "not themed" rather than as "no committee named".
+ */
+export type IniCommittee = ((iniId: string) => string | null) | null;
+
+export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, votesByIni: Map<string, Vote>, iniCommittee: IniCommittee = null): ActivityRow[] {
+  const ofIni = (iniId: string) => iniCommittee ? { committee: iniCommittee(iniId) } : {};
+  const named = (committee: string | null) => ({ committee });
   switch (key) {
     case 'initiatives':
       return a.initiatives.map(id => s.initiatives[id]).map(i => ({
-        key: i.iniId, title: i.title, url: i.url, link: ['/iniciativa', i.iniId], meta: `${i.type} ${i.number}`, vote: votesByIni.get(i.iniId) ?? null,
+        key: i.iniId, title: i.title, url: i.url, link: ['/iniciativa', i.iniId], meta: `${i.type} ${i.number}`, vote: votesByIni.get(i.iniId) ?? null, ...ofIni(i.iniId),
         facets: {
           type: i.type, result: votesByIni.get(i.iniId)?.result.value ?? null,
           // Files built before finalApproved: no filter (null for every row).
@@ -106,26 +114,27 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
             : v.groupPosition === 'X' ? 'sigla do partido na coluna Ausência'
             : v.groupPosition ? `sigla do partido na coluna ${POSITION_LABEL[v.groupPosition].toLowerCase()}` : 'sigla do partido não consta da linha oficial') +
           ` · ${v.result ?? 'resultado não indicado'}`,
-        note: v.line, date: v.date, facets: { type: v.type, result: v.result }
+        note: v.line, date: v.date, facets: { type: v.type, result: v.result }, ...ofIni(v.iniId)
       }));
     case 'rapporteur':
       // Newest first across the three kinds, no date last. A record the official file repeats is
       // shown (and counted) as many times as the file has it, so keys carry the position.
       return [
-        ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, meta: [`Relatório · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · '), facets: { type: i.type } })),
-        ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relatório · Petição ${p.number} · ${ptDate(p.date)}`, facets: { type: 'Petição' } })),
-        ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relatório · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}`, facets: { type: 'Iniciativa europeia' } }))
+        ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, meta: [`Relatório · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · '), facets: { type: i.type }, ...ofIni(i.iniId) })),
+        // Petitions and European initiatives name no committee here: under a theme they are left out, as a vote with none.
+        ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relatório · Petição ${p.number} · ${ptDate(p.date)}`, facets: { type: 'Petição' }, ...(iniCommittee ? named(null) : {}) })),
+        ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relatório · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}`, facets: { type: 'Iniciativa europeia' }, ...(iniCommittee ? named(null) : {}) }))
       ].sort((x, y) => (y.date ?? '').localeCompare(x.date ?? ''));
     case 'hearings':
       return a.hearings.map(h => ({
         key: h.kind + h.id, title: h.subject ?? '—', url: null,
         meta: [h.kind, ptDate(h.date), h.committee, h.entity].filter(Boolean).join(' · '),
-        date: h.date, facets: { kind: h.kind, committee: h.committee }
+        date: h.date, facets: { kind: h.kind, committee: h.committee }, ...named(h.committee)
       }));
     case 'votos':
       return a.votos.map(v => ({ key: v.id, title: v.subject ?? '—', url: null, meta: [v.type, v.number ? 'n.º ' + v.number : null, ptDate(v.date)].filter(Boolean).join(' · '), date: v.date, facets: { type: v.type } }));
     case 'trips':
-      return a.trips.map((t, i) => ({ key: String(i), title: t.name ?? '—', url: null, meta: [t.kind, t.place, range(t.from, t.to), t.committee].filter(Boolean).join(' · '), date: t.from, facets: { kind: t.kind ?? null, committee: t.committee } }));
+      return a.trips.map((t, i) => ({ key: String(i), title: t.name ?? '—', url: null, meta: [t.kind, t.place, range(t.from, t.to), t.committee].filter(Boolean).join(' · '), date: t.from, facets: { kind: t.kind ?? null, committee: t.committee }, ...named(t.committee) }));
     case 'youth':
       return (a.youth ?? []).map((y, i) => ({
         key: String(i), title: y.school ?? 'A fonte não indica a escola', url: null,

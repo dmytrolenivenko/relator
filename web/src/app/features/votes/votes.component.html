@@ -15,7 +15,7 @@
     <vp-checked [files]="checkedFiles()" />
   </section>
 
-  <vp-week [file]="f" (pick)="pickWeek($event)" />
+  <vp-week [file]="f" [filter]="themeF()" [noCommittee]="noCommittee()" (pick)="pickWeek($event)" />
 
   <!-- What the list shows: tabs on a wide screen, a dropdown on a phone (the official type names are long). -->
   <vp-switch label="Tipo" [options]="kindOptions" [value]="kind()" (pick)="set(kind, $any($event))" />
@@ -63,15 +63,12 @@
               </select>
             </label>
           }
-          <label>Tema
-            <select id="f-theme" [ngModel]="theme()" (ngModelChange)="set(theme, $event)">
-              <option value="all">Todos</option>
-              @for (t of f.themes; track t.id) {
-                @if (themeCounts().get(t.id) || theme() === t.id) { <option [value]="t.id">{{ t.name }}</option> }
-              }
-              @if (themeCounts().get('none') || theme() === 'none') { <option value="none">{{ noTheme }}</option> }
-            </select>
-          </label>
+          @if (!themeFixed) {
+            <div class="theme-field"><span class="theme-label">Tema</span>
+              <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" [extras]="themeExtras()" [extraValue]="noCommittee() ? 'none' : null"
+                             (themeChange)="setTheme($event)" (extra)="setNoCommittee()" />
+            </div>
+          }
         </div>
       </div>
 
@@ -137,6 +134,7 @@
 
     <p class="count" id="lista" tabindex="-1">
       <strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'votação' : 'votações' }}
+      <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
       @if (range()) { <span>· votadas {{ range() }}</span> }
       @if (positionOn() || pairOn()) { <span>· sem as marcadas como unânimes, cada votação contada uma vez{{ pairOn() ? ', só com posição única dos dois partidos' : '' }}</span> }
       @if (initiativesShown() < filtered().length) { <span title="Algumas iniciativas tiveram mais de uma votação na generalidade.">· {{ initiativesShown() }} {{ initiativesShown() === 1 ? 'iniciativa' : 'iniciativas' }}</span> }
@@ -149,7 +147,7 @@
       <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>
       <ol class="items">
         @for (v of g.votes; track v.id) {
-          <li><vp-vote-card [vote]="v" [parties]="f.parties" /></li>
+          <li><vp-vote-card [vote]="v" [parties]="f.parties" [themeDot]="true" /></li>
         }
       </ol>
     </section>

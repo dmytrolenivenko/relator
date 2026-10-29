@@ -1,5 +1,6 @@
-import { Component, computed, effect, ElementRef, input, output, signal, viewChild } from '@angular/core';
+import { Component, computed, effect, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { RevealDirective } from '../reveal.directive';
+import { TapPeekService } from '../../core/tap-peek.service';
 
 /** One bar: `value` sets its height (drawn in the order given); `text` is the value on the name card; `color` its fill. */
 export interface BarItem { key: string; label: string; value: number; text: string; sub?: string; color?: string }
@@ -23,7 +24,7 @@ export interface BarItem { key: string; label: string; value: number; text: stri
               [style.--gw]="hover() === i || b.key === selected() ? grow(b.value).w + 'px' : null" [style.--gh]="hover() === i || b.key === selected() ? grow(b.value).h + 'px' : null"
               [attr.aria-label]="b.label + ', ' + b.text" (focus)="hover.set(i)" (blur)="hover.set(null)"></button>
           }
-          @if (tip(); as t) {
+          @if (!touch() && tip(); as t) {
             <div class="tip" [class.l]="t.x < 12" [class.r]="t.x > 88" [style.left.%]="t.x" [style.bottom]="'calc(' + t.h + '% + ' + (t.up + 14) + 'px)'" aria-hidden="true">
               <span class="t">@if (t.b.color) { <i [style.background]="t.b.color"></i> }<b>{{ t.b.label }}</b></span>
               <span class="n"><b>{{ t.b.text }}</b> · {{ t.i + 1 }}.º de {{ items().length }}</span>
@@ -42,10 +43,12 @@ export interface BarItem { key: string; label: string; value: number; text: stri
     .sky.rv-in { animation: sky-rise var(--rv-dur) var(--ease-move) backwards; }
     @keyframes sky-rise { from { transform: scaleY(0); } }
     .bar { position: relative; flex: 1 1 0; min-width: 1px; min-height: 2px; border: 0; border-right: 1px solid var(--surface); background-clip: padding-box; padding: 0; border-radius: 2px 2px 0 0; cursor: pointer; transition: opacity .22s ease; }
-    .sky.spot .bar { opacity: .32; }
-    .sky.spot .bar.hl, .sky.spot .bar.on { opacity: 1; transition: none; }
+    .sky.spot .bar, .sky:has(.bar.peeked) .bar { opacity: .32; }
+    .sky.spot .bar.hl, .sky.spot .bar.on, .sky .bar.peeked { opacity: 1; transition: none; }
+    /* Touch: the tapped bar is lit like a pointed one while its card (TapPeekService) is open. */
+    .bar.peeked { outline: none; z-index: 2; }
     .bar.hl, .bar.on, .bar:focus-visible { z-index: 2; outline: none; }
-    .bar.hl::before, .bar.on::before, .bar:focus-visible::before { content: ""; position: absolute; left: 50%; bottom: 0; width: var(--gw, calc(100% + 6px)); height: var(--gh, calc(100% + 8px));
+    .bar.hl::before, .bar.on::before, .bar.peeked::before, .bar:focus-visible::before { content: ""; position: absolute; left: 50%; bottom: 0; width: var(--gw, calc(100% + 6px)); height: var(--gh, calc(100% + 8px));
       transform: translateX(-50%); background: inherit; background-clip: border-box; border-radius: 3px 3px 0 0; pointer-events: none; }
     .tip { position: absolute; z-index: 5; display: grid; gap: 2px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
       box-shadow: 0 6px 18px rgba(28, 38, 33, .16); font-size: 13px; color: var(--ink); white-space: nowrap; pointer-events: none;
@@ -85,6 +88,9 @@ export class BarsComponent {
   readonly key = input('');
   readonly pick = output<string>();
   readonly hover = signal<number | null>(null);
+  private readonly peek = inject(TapPeekService);
+  /** The last click was a tap: the shared card stands in for the name card over the chart (which a sideways scroll would clip). */
+  readonly touch = signal(false);
   private readonly max = computed(() => Math.max(1e-9, ...this.items().map(b => b.value)));
   h(v: number): number { return 100 * Math.max(0, v) / this.max(); }
   /** The name card over the pointed bar (or the selected one). */
@@ -123,9 +129,14 @@ export class BarsComponent {
     const i = this.columnAt(e);
     if (this.hover() !== i) this.hover.set(i);
   }
+  /** Touch: a tap opens the shared card over the bar (its name, value and place); a tap on the card picks it. */
   clickAt(e: MouseEvent): void {
     if (!this.items().length) return;
     const i = (e as PointerEvent).pointerType === 'mouse' ? (this.hover() ?? this.columnAt(e)) : this.columnAt(e);
-    this.pick.emit(this.items()[i].key);
+    const b = this.items()[i];
+    this.touch.set(this.peek.isTap(e));
+    if (!this.touch()) { this.pick.emit(b.key); return; }
+    const bar = (e.currentTarget as HTMLElement).querySelectorAll('.bar')[i];
+    if (bar) this.peek.show(bar, { head: b.label, lines: [`${b.text} · ${i + 1}.º de ${this.items().length}`, b.sub ?? ''], color: b.color }, () => this.pick.emit(b.key));
   }
 }

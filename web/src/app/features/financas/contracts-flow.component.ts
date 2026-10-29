@@ -1,5 +1,6 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { of, switchMap } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
 import { DerivedService } from '../../core/derived.service';
 import { InfoComponent } from '../../core/info.component';
@@ -7,6 +8,7 @@ import { RevealDirective } from '../../shared/reveal.directive';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
 import { nf } from '../barometro/barometro.util';
 import { eurS, shortName } from './fin-format';
+import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn } from '../../core/themes';
 
 /** How many of a buyer's sellers are drawn; the rest of its money goes to one grey node. */
 const SELLERS_SHOWN = 2;
@@ -72,14 +74,30 @@ export class ContractsFlowComponent {
   private readonly router = inject(Router);
   /** Phone: the whole list of buyers, not only the first five. */
   readonly all = signal(false);
-  private readonly file = toSignal(inject(DerivedService).categorias$);
+  private readonly derived = inject(DerivedService);
+  private readonly file = toSignal(this.derived.categorias$);
+  /**
+   * The page's theme filter (docs/design.md §6.6), passed by Ministérios: only the buyers in it are drawn, as on Orçamento. A
+   * buyer passes through its NIF's ministry (tutelas.json, SIOE), loaded only under a theme.
+   */
+  readonly theme = input<ThemeFilter>(NO_THEME_FILTER);
+  private readonly tutelas = toSignal(toObservable(computed(() => themeFilterOn(this.theme()))).pipe(switchMap(on => on ? this.derived.tutelas$ : of(null))));
+  private readonly passes = computed(() => {
+    const f = this.theme(), t = this.tutelas();
+    if (!themeFilterOn(f)) return (_: string) => true;
+    const ok = (t?.ministries ?? []).map(m => matchesMinistry(m.name, f));
+    return (nif: string) => { const i = t?.buyers[nif]; return i !== undefined && !!ok[i]; };
+  });
 
   readonly d = computed(() => {
     const flow = this.file()?.flow;
     if (!flow?.buyers.length || !(flow.euros > 0)) return null;
     const mid: FlowNode[] = [], right = new Map<string, FlowNode>(), links: FlowLink[] = [], rows: { key: string; label: string; text: string; sub: string; link?: unknown[] }[] = [];
     let held = 0, otherSellers = 0;
-    for (const b of flow.buyers) {
+    // Under a theme only its buyers, and the sellers they paid.
+    const pass = this.passes(), buyers = flow.buyers.filter(b => pass(b.nif));
+    if (!buyers.length) return null;
+    for (const b of buyers) {
       const key = 'b' + b.nif, name = shortName(b.name);
       held += b.euros;
       mid.push({ key, label: name, value: b.euros, text: eurS(b.euros) });
@@ -97,7 +115,7 @@ export class ContractsFlowComponent {
     }
     const sellers = [...right.values()].sort((a, b) => b.value - a.value);
     if (otherSellers > 0) sellers.push({ key: '#rest', label: 'Outros fornecedores', value: otherSellers, text: eurS(otherSellers), color: FLOW_REST });
-    const n = flow.buyers.length;
+    const n = buyers.length;
     return {
       year: flow.year, n, sellersShown: SELLERS_SHOWN, held: eurS(held), all: eurS(flow.euros), share: Math.round(100 * held / flow.euros),
       otherBuyers: nf(flow.others.count),

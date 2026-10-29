@@ -8,6 +8,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { StageLineComponent } from '../../shared/stage-line.component';
 import { VoteSummaryComponent } from '../party/vote-summary.component';
+import { committeeCode, subOfCommittee, themeChip } from '../../core/themes';
 import { NO_THEME, ptDate, ptDateIn, stageItem } from '../votes/vote-receipts';
 import { authorLine, authorText } from '../party/initiative-authors';
 
@@ -40,7 +41,15 @@ import { authorLine, authorText } from '../party/initiative-authors';
       <span class="in">entrada {{ date(i.entrada) }}</span>
       <!-- Phones: who proposed it takes the place of the number (the initiative's page has the number). -->
       @if (linkTitle() && showAuthors()) { <span class="by">{{ authors(i.authors) }}</span> }
-      @if (themeName()) { <span class="th">{{ themeName() }}</span> }
+      @if (themeDot() && theme() !== undefined) {
+        <!-- Every theme square is a door (docs/design.md §6.6): the chip opens its theme's page, on the committee's sub-theme. -->
+        @if (door(); as d) {
+          <a class="theme-chip" [routerLink]="d.link" [queryParams]="d.query" [style.--tc]="chip().color" [title]="'Ver o tema ' + chip().label"><i aria-hidden="true"></i><span class="sr-only">Tema: </span>{{ chip().label }}</a>
+        } @else {
+          <span class="theme-chip" [class.none]="chip().none" [style.--tc]="chip().color"><i aria-hidden="true"></i><span class="sr-only">Tema: </span>{{ chip().label }}</span>
+        }
+        @if (chip().committee) { <span class="th">{{ chip().committee }}</span> }
+      } @else if (themeName()) { <span class="th">{{ themeName() }}</span> }
       <vp-src [items]="receipt()" [title]="i.type + ' ' + i.number" />
     </div>
 
@@ -79,6 +88,7 @@ import { authorLine, authorText } from '../party/initiative-authors';
     /* A row of a list (.items, styles.css): no box of its own. On the initiative's page the title is the page heading. */
     :host { display: block; min-width: 0; container-type: inline-size; }
     .card { display: grid; gap: 8px; min-width: 0; }
+    /* The chip as a door to its theme: no underline; pointed at, the ring of its own colour. */
     .body { display: grid; gap: 8px; min-width: 0; }
     .item-meta b { font-weight: 500; }
     /* In a list: a light box, the last phase in a tinted column on the left (the same box as a vote row). */
@@ -153,6 +163,8 @@ export class InitiativeCardComponent {
   readonly showAuthors = input(true);
   /** In a list the title opens the initiative's page; on that page it is the heading. */
   readonly linkTitle = input(true);
+  /** Lists and the initiative page: the theme label (.theme-chip, styles.css) leads the meta line, the committee's short name after it; also on phones. */
+  readonly themeDot = input(true);
 
   readonly date = ptDate;
   readonly dateIn = ptDateIn;
@@ -165,6 +177,12 @@ export class InitiativeCardComponent {
     return m ? { name: m[1], date: ptDate(m[2]) } : { name: s, date: null };
   });
   readonly themeName = computed(() => this.theme() === undefined ? '' : this.theme() ?? NO_THEME);
+  readonly chip = computed(() => themeChip(this.theme(), !!this.item().stage?.end));
+  /** The chip's door: the theme page of the committee's sub-theme (none for a committee with no theme). */
+  readonly door = computed(() => {
+    const s = subOfCommittee(committeeCode(this.theme()));
+    return s ? { link: ['/tema', s.theme], query: { sub: s.key } } : null;
+  });
 
   readonly receipt = computed((): ReceiptItem[] => {
     const i = this.item();

@@ -1,11 +1,30 @@
 import { inject } from '@angular/core';
-import { Params, Router, Routes } from '@angular/router';
+import { CanActivateFn, Params, Route, Router, Routes } from '@angular/router';
+import { THEMES } from './core/themes';
+import { THEME_SCREENS } from './core/theme-route';
 
 /** A Contratos list (?lista=, the first is the default), keeping the old address's own choices; `fragment` scrolls to the list. */
 const contratos = (lista: string, queryParams: Params, fragment?: string) =>
   inject(Router).createUrlTree(['/contratos'], { queryParams: { ...queryParams, lista: lista === 'ministerios' ? null : lista }, fragment });
 
-export const routes: Routes = [
+/** A theme page opens only with a known theme key; any other (a typo, a theme renamed long ago) lands on the list of themes. */
+const knownTheme: CanActivateFn = route => THEMES.some(t => t.key === route.paramMap.get('key')) || inject(Router).createUrlTree(['/temas']);
+
+/**
+ * Inside a theme (docs/design.md §6.6) each screen opens at /tema/:key/<screen> with the theme fixed by the path: the SAME component
+ * and data as its plain address (the screen reads the theme from the :key param, core/theme-route.ts). Built from the plain routes so
+ * the two never drift apart; placed before the catch-all.
+ */
+function withThemes(all: Routes): Routes {
+  const themed = THEME_SCREENS.map((screen): Route => {
+    const plain = all.find(r => r.path === screen)!;
+    return { ...plain, path: `tema/:key/${screen}`, canActivate: [knownTheme] };
+  });
+  const last = all.findIndex(r => r.path === '**');
+  return [...all.slice(0, last), ...themed, ...all.slice(last)];
+}
+
+export const routes: Routes = withThemes([
   {
     path: '',
     pathMatch: 'full',
@@ -181,6 +200,18 @@ export const routes: Routes = [
     loadComponent: () => import('./features/empresas/empresas.component').then(m => m.EmpresasComponent),
     title: 'Relator.pt · Para empresas'
   },
+  // Temas: the six themes, then one page per theme (cards over its nine screens, each opened with the theme fixed: withThemes above).
+  {
+    path: 'temas',
+    loadComponent: () => import('./features/temas/temas.component').then(m => m.TemasComponent),
+    title: 'Relator.pt · Temas'
+  },
+  {
+    path: 'tema/:key',
+    canActivate: [knownTheme],
+    loadComponent: () => import('./features/temas/tema.component').then(m => m.TemaComponent),
+    title: 'Relator.pt · Tema'
+  },
   {
     path: 'procurar',
     loadComponent: () => import('./features/search/search.component').then(m => m.SearchComponent),
@@ -201,4 +232,4 @@ export const routes: Routes = [
     loadComponent: () => import('./features/not-found/not-found.component').then(m => m.NotFoundComponent),
     title: 'Relator.pt · Página não encontrada'
   }
-];
+]);

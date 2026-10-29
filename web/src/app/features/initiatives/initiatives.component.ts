@@ -18,6 +18,9 @@ import { NO_THEME } from '../votes/vote-receipts';
 import { MonthPick, MonthsComponent } from './months.component';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 import { LIST_PAGE } from '../../core/list-page';
+import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, readThemeFilter, themeFilterOn } from '../../core/themes';
+import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
+import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
 
 const PAGE = LIST_PAGE;
 const FINAL_APPROVED = 'final-aprovado';
@@ -30,7 +33,7 @@ const GEN_VALUES: Record<string, string | null> = { aprovado: 'Aprovado', rejeit
 @Component({
   selector: 'vp-initiatives',
   standalone: true,
-  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, InitiativeListComponent, MonthsComponent, ParliamentTabsComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, InitiativeListComponent, MonthsComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent],
   templateUrl: './initiatives.component.html',
   styleUrls: ['../votes/votes.component.css', './initiatives.component.css']
 })
@@ -45,7 +48,12 @@ export class InitiativesComponent {
   readonly author = signal('all');   // group code, or the file's other author name
   readonly deputy = signal('all');   // idCadastro of a deputy who signed it
   readonly type = signal('all');
-  readonly theme = signal('all');    // theme id, 'none' or 'all'
+  /** The theme filter (docs/design.md §6.6), and "no committee named", the one option of this list's own. */
+  readonly themeF = signal<ThemeFilter>(NO_THEME_FILTER);
+  readonly noCommittee = signal(false);
+  /** Inside a theme page (/tema/:key/iniciativas) the theme is fixed by the path: no theme control, and the ✕ leaves the theme. */
+  themeFixed = false;
+  clearTheme(): void { if (this.themeFixed) leaveTheme(this.router, this.route, 'iniciativas'); else this.setTheme(NO_THEME_FILTER); }
   readonly phase = signal('all');    // last phase name, as in the file
   readonly month = signal('all');    // entry month 'YYYY-MM'
   /** Entry-date range (?desde=&ate=, from the weekly bars): no control of its own, cleared by Limpar filtros. */
@@ -97,8 +105,22 @@ export class InitiativesComponent {
       .sort((a, b) => a.name.localeCompare(b.name, 'pt'));
   });
 
+  /** The competent committee's name of each committee id in the file (initiatives carry only the id). */
+  private readonly committeeNames = computed(() => new Map((this.file()?.themes ?? []).map(t => [t.id, t.name])));
+  private committeeOf(i: Initiative): string | null { return i.themeId ? this.committeeNames().get(i.themeId) ?? null : null; }
+
+  /** Initiatives per theme and sub-theme, and "no committee named" ('none'). */
+  readonly themeCounts = computed(() => {
+    const counts = themePickCounts(this.all().map(i => committeeCode(this.committeeOf(i))));
+    counts.set('none', this.all().filter(i => !i.themeId).length);
+    return counts;
+  });
+  readonly themeExtras = computed(() => [{ key: 'none', label: this.noTheme }]);
+  setTheme(f: ThemeFilter): void { this.noCommittee.set(false); this.set(this.themeF, f); }
+  setNoCommittee(): void { this.themeF.set(NO_THEME_FILTER); this.set(this.noCommittee, true); }
+
   readonly activeFilters = computed(() =>
-    [this.author() !== 'all', this.deputy() !== 'all', this.type() !== 'all', this.theme() !== 'all', this.phase() !== 'all', this.month() !== 'all', !!(this.from() || this.to()),
+    [this.author() !== 'all', this.deputy() !== 'all', this.type() !== 'all', themeFilterOn(this.themeF()) || this.noCommittee(), this.phase() !== 'all', this.month() !== 'all', !!(this.from() || this.to()),
       this.gen() !== 'all', this.finalOnly(), !!this.query().trim()].filter(Boolean).length);
   /** The phone's sheet button: what is in the sheet (the search stays beside the button). */
   readonly sheetFilters = computed(() => this.activeFilters() - (this.query().trim() ? 1 : 0) - (this.from() || this.to() ? 1 : 0));
@@ -110,7 +132,7 @@ export class InitiativesComponent {
       (a === 'all' || (groups.includes(a) ? i.authors.groups.includes(a) : !i.authors.groups.length && i.authors.other === a)) &&
       (this.deputy() === 'all' || !!i.authors.signers?.includes(this.deputy())) &&
       (this.type() === 'all' || (this.type() === LAWS ? i.type === 'Projeto de Lei' || i.type === 'Proposta de Lei' : i.type === this.type())) &&
-      (this.theme() === 'all' || (i.themeId ?? 'none') === this.theme()) &&
+      (this.noCommittee() ? !i.themeId : matchesCommitteeName(this.committeeOf(i), this.themeF())) &&
       (this.phase() === 'all' || phaseOf(i) === this.phase()) &&
       (this.month() === 'all' || i.entrada.startsWith(this.month())) &&
       (!this.from() || i.entrada >= this.from()) && (!this.to() || i.entrada <= this.to()) &&
@@ -164,7 +186,11 @@ export class InitiativesComponent {
       this.author.set(pick('partido', [...this.groups(), ...this.otherAuthors()]));
       this.deputy.set(pick('deputado', this.deputies().map(d => d.id)));
       this.type.set(pick('tipo', [LAWS, ...this.types()]));
-      this.theme.set(pick('tema', ['none', ...(this.file()?.themes ?? []).map(t => t.id)]));
+      // /tema/social/iniciativas or ?tema=social&sub=saude; an old ?tema=<committee id> is read as the sub-theme of that committee.
+      const tema = p.get('tema'), rt = themeFromRoute(this.route);
+      this.themeFixed = rt.fixed;
+      if (tema === 'none' && !rt.fixed) this.noCommittee.set(true);
+      else this.themeF.set(rt.fixed || !tema ? rt.filter : readThemeFilter(this.committeeNames().get(tema) ?? tema, p.get('sub')));
       this.phase.set(pick('fase', this.phases()));
       this.month.set(pick('mes', this.months()));
       // A real date only (2026-13-45 is ignored).
@@ -184,7 +210,8 @@ export class InitiativesComponent {
     if (!this.ready()) return;
     const v = (s: string) => (s === 'all' ? null : s);
     const queryParams = {
-      partido: v(this.author()), deputado: v(this.deputy()), tipo: v(this.type()), tema: v(this.theme()), fase: v(this.phase()), mes: v(this.month()), desde: this.from() || null, ate: this.to() || null, generalidade: v(this.gen()),
+      partido: v(this.author()), deputado: v(this.deputy()), tipo: v(this.type()),
+      ...(this.noCommittee() ? { tema: 'none', sub: null } : themeQuery(this.themeF(), this.themeFixed)), fase: v(this.phase()), mes: v(this.month()), desde: this.from() || null, ate: this.to() || null, generalidade: v(this.gen()),
       resultado: this.finalOnly() ? FINAL_APPROVED : null, ordem: this.newestFirst() ? null : 'antigas', q: this.query().trim() || null
     };
     // Outside the effect: navigating closes the receipt panel, a signal write effects may not do.
@@ -197,7 +224,7 @@ export class InitiativesComponent {
   }
 
   reset(): void {
-    this.author.set('all'); this.deputy.set('all'); this.type.set('all'); this.theme.set('all'); this.phase.set('all'); this.month.set('all'); this.gen.set('all');
+    this.author.set('all'); this.deputy.set('all'); this.type.set('all'); this.themeF.set(NO_THEME_FILTER); this.noCommittee.set(false); this.phase.set('all'); this.month.set('all'); this.gen.set('all');
     this.from.set(''); this.to.set('');
     this.finalOnly.set(false); this.newestFirst.set(true); this.query.set('');
     this.limit.set(PAGE);
@@ -205,13 +232,15 @@ export class InitiativesComponent {
 
   /** A click on the monthly bars (or a total): the list below shows those laws (that month, that result), then scrolls to it. */
   pickMonth(p: MonthPick): void {
+    // The bars follow the page's theme: it stays.
+    const tf = this.themeF(), none = this.noCommittee();
     this.reset();
     this.type.set(LAWS);
     if (p.month) this.month.set(p.month);
     if (p.from) this.from.set(p.from);
     if (p.to) this.to.set(p.to);
     if (p.gen !== 'all') this.gen.set(p.gen);
-    if (p.theme) this.theme.set(p.theme);
+    this.themeF.set(tf); this.noCommittee.set(none);
     this.toList();
   }
 

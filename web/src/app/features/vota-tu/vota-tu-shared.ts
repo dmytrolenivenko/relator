@@ -1,5 +1,6 @@
 import { Position } from '../../core/models/vote.models';
 import { partyColor } from '../../core/party-colors';
+import { THEMES as SITE_THEMES, ThemeFilter, committeeCode, matchesCommittee, readThemeFilter, subColor, subsOf, themeFilterLabel, themeFilterOn } from '../../core/themes';
 import { Law, POOL_SCOPE, VotaTuData } from './vota-tu-data';
 import { Ans, Answered, Arg, Cad, GameId, Score, has } from './vota-tu-types';
 
@@ -18,6 +19,27 @@ export function createShared(scr: HTMLElement, d: VotaTuData) {
   const THEMES = d.themes;
   const ALL = d.all;
   const themeOf = (id: string) => THEMES.find(t => t.id === id);
+  /*
+   * What the player chooses: the site's six themes, or one sub-theme (docs/design.md §4.4, §6.6), as a pick key: 'social' or
+   * 'social:saude'. A law belongs to a pick through its committee (its name in votes.json → code → sub-theme); a law of a
+   * committee with no theme belongs to none and only ever comes in as "de outro tema".
+   */
+  const CODE = new Map(THEMES.map(t => [t.id, committeeCode(t.name)]));
+  const pickFilter = (pick: string): ThemeFilter => { const [t, s] = pick.split(':'); return readThemeFilter(t, s ?? null); };
+  const inPick = (pick: string, l: Law): boolean => { const f = pickFilter(pick); return themeFilterOn(f) && matchesCommittee(CODE.get(l.theme), f); };
+  const inPicks = (picks: string[], l: Law): boolean => picks.some(p => inPick(p, l));
+  const pickLabel = (pick: string): string => themeFilterLabel(pickFilter(pick))?.label ?? '';
+  const pickColor = (pick: string): string => themeFilterLabel(pickFilter(pick))?.color ?? '';
+  /** The six themes, each with its laws in the pool and its sub-themes (only for a theme that has more than one). */
+  const PICKS = SITE_THEMES.map(t => ({
+    key: t.key as string, label: t.label, color: t.color, count: ALL.filter(l => inPick(t.key, l)).length,
+    subs: subsOf(t.key).length > 1 ? subsOf(t.key).map(s => ({ key: `${t.key}:${s.key}`, label: s.label, color: subColor(s), count: ALL.filter(l => inPick(`${t.key}:${s.key}`, l)).length })) : []
+  }));
+  /** A link's theme (?tema=&sub=, or an old committee: ?tema=<committee id, code or name>, ?comissao=<code>) as a pick key. */
+  const pickOf = (tema: string | null, sub: string | null, comissao: string | null): string | null => {
+    const f = readThemeFilter(THEMES.find(t => t.id === tema)?.name ?? tema, sub, comissao);
+    return f.theme ? f.theme + (f.sub && subsOf(f.theme).length > 1 ? ':' + f.sub : '') : null;
+  };
   const byDate = (a: Law, b: Law): number => b.date.localeCompare(a.date) || b.id.localeCompare(a.id);
   const now = new Date();
   const TODAY = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -60,23 +82,24 @@ export function createShared(scr: HTMLElement, d: VotaTuData) {
     }
     return out;
   }
-  /** The Funil's 8 cards: your themes take turns (so a run of recent votes on one theme cannot crowd out the others), alternating rejected / approved, no two laws of one theme voted the same day. */
+  /** The Funil's 8 cards: your themes take turns (so a run of recent votes on one theme cannot crowd out the others), alternating rejected / approved, no two laws of one committee voted the same day. `themes` are pick keys. */
   function dealCards(themes: string[], n: number): Law[] {
     if (!themes.length) return [];
     const out: Law[] = [], authors = new Set<string>(), list = [...ALL].sort(byDate);
+    const mine = (c: Law) => inPicks(themes, c);
     for (let k = 0; k < n; k++) {
       const th = themes[(k + Math.floor(k / themes.length)) % themes.length], want = k % 2 === 0 ? 'Rejeitado' : 'Aprovado';
-      const twin = (c: Law) => out.some(o => o.theme === c.theme && o.date === c.date);
+      const twin = (c: Law) => out.some(o => o.theme === c.theme && o.date === c.date), inTh = (c: Law) => inPick(th, c);
       const tiers: ((c: Law) => boolean)[] = [
-        c => c.theme === th && c.res === want && !authors.has(c.auth), c => c.theme === th && !authors.has(c.auth), c => c.theme === th && c.res === want, c => c.theme === th,
-        c => themes.includes(c.theme) && c.res === want && !authors.has(c.auth), c => themes.includes(c.theme) && !authors.has(c.auth), c => themes.includes(c.theme)
+        c => inTh(c) && c.res === want && !authors.has(c.auth), c => inTh(c) && !authors.has(c.auth), c => inTh(c) && c.res === want, inTh,
+        c => mine(c) && c.res === want && !authors.has(c.auth), c => mine(c) && !authors.has(c.auth), mine
       ];
       let pick: Law | undefined;
       for (const strict of [true, false]) { for (const t of tiers) { pick = list.find(c => !out.includes(c) && (!strict || !twin(c)) && t(c)); if (pick) break; } if (pick) break; }
       if (!pick) break;
       out.push(pick); authors.add(pick.auth);
     }
-    if (out.length < n) out.push(...balanced(ALL.filter(l => !out.includes(l)), n - out.length, l => themes.includes(l.theme)));
+    if (out.length < n) out.push(...balanced(ALL.filter(l => !out.includes(l)), n - out.length, mine));
     return out;
   }
   const pts = (a: Ans, p: Position | null | undefined): 0 | 1 | 2 | null => a === 'skip' || !has(p) ? null : a === p ? 2 : (a === 'A' || p === 'A') ? 1 : 0;
@@ -255,7 +278,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData) {
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, swipeCard, swipeButtons, bindSwipe, flipIn, secretRes, secretLine, backFace, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d };
+  return { PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, swipeCard, swipeButtons, bindSwipe, flipIn, secretRes, secretLine, backFace, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d };
 }
 
 export type Shared = ReturnType<typeof createShared>;

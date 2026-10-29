@@ -7,24 +7,26 @@ type Funil = ReturnType<typeof createFunil>;
 
 /* Game 2 · Cartas: swipe ten laws, see which parties pile up with you. */
 export function createCartas(S: Shared, funil: Funil): Game {
-  const { PARTIES, nameOf, colorOf, THEMES, ALL, byDate, shuffled, POOL_RULE, balanced, pts, scoreOf, rankOf, shortlist, isTie, countsLine, esc, list, separating, recap, dots, ruleBox, rankBox, resetAnim, anim, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render, go } = S;
+  const { PARTIES, nameOf, colorOf, PICKS, inPick, ALL, byDate, shuffled, POOL_RULE, balanced, pts, scoreOf, rankOf, shortlist, isTie, countsLine, esc, list, separating, recap, dots, ruleBox, rankBox, resetAnim, anim, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render, go } = S;
 
   type KStep = 'decks' | 'play' | 'hand';
   interface KState { step: KStep; deck: string | null; cards: Law[]; i: number; ans: Answered[]; rev: boolean; justRev: boolean; dbl: boolean; joker: number; tb: Tb | null }
   const DECKS: { id: string; name: string; note: string; cards: () => Law[] }[] = [
     { id: 'recentes', name: 'As mais recentes', note: 'as votações mais recentes', cards: () => balanced(ALL, 10, () => true) },
     {
-      id: 'temas', name: 'Um de cada tema', note: 'a mais recente de cada comissão', cards: () => {
+      id: 'temas', name: 'Um de cada tema', note: 'a mais recente de cada assunto dos seis temas', cards: () => {
         let a = 0, r = 0;
-        return THEMES.slice(0, 10).map(th => {
-          const ls = [...th.laws].sort(byDate), want = a < r ? 'Aprovado' : 'Rejeitado';
+        // The sub-themes of the six themes (a theme with one sub-theme counts as one), the 10 with most laws.
+        const subs = PICKS.flatMap(t => t.subs.length ? t.subs : [t]).filter(s => s.count).sort((x, y) => y.count - x.count).slice(0, 10);
+        return subs.map(s => {
+          const ls = ALL.filter(l => inPick(s.key, l)).sort(byDate), want = a < r ? 'Aprovado' : 'Rejeitado';
           const l = ls.find(x => x.res === want) || ls[0]; if (l.res === 'Aprovado') a++; else r++; return l;
         });
       }
     },
     { id: 'divididas', name: 'As mais divididas', note: 'só leis com pelo menos 3 partidos a favor e 3 contra', cards: () => { const ok = ALL.filter(l => { const v = Object.values(l.pos); return Math.min(v.filter(x => x === 'F').length, v.filter(x => x === 'C').length) >= 3; }); return balanced(shuffled(ok).slice(0, Math.max(30, Math.round(ok.length * 0.6))), 10, () => true); } }
   ];
-  const RULE_K = 'Baralhos: «As mais recentes» pela regra de escolha; «Um de cada tema», a mais recente de cada uma das 10 comissões com mais leis votadas, alternando aprovadas e rejeitadas; «As mais divididas», só leis com pelo menos 3 partidos a favor e 3 contra, pela regra de escolha, entre uma amostra sorteada (60%) dessas leis, para não saírem sempre as mesmas. Cada camada de uma pilha é 1 ponto: mesma posição que tu = 2; abstenção de um dos lados = 1; a favor de um e contra do outro = 0. O joker «Conta a dobrar» duplica uma carta, uma vez por baralho. «Não sei» não conta. Mão: as 5 pilhas com maior percentagem. Empate com a 5.ª: uma carta de desempate, uma lei que divide os empatados; se continuarem empatados, entram todos. A mão precisa de pelo menos 5 cartas a que respondeste concordo ou discordo.';
+  const RULE_K = 'Baralhos: «As mais recentes» pela regra de escolha; «Um de cada tema», a mais recente de cada um dos 10 assuntos dos seis temas do site (cada assunto é uma ou duas comissões do Parlamento) com mais leis votadas, alternando aprovadas e rejeitadas; «As mais divididas», só leis com pelo menos 3 partidos a favor e 3 contra, pela regra de escolha, entre uma amostra sorteada (60%) dessas leis, para não saírem sempre as mesmas. Cada camada de uma pilha é 1 ponto: mesma posição que tu = 2; abstenção de um dos lados = 1; a favor de um e contra do outro = 0. O joker «Conta a dobrar» duplica uma carta, uma vez por baralho. «Não sei» não conta. Mão: as 5 pilhas com maior percentagem. Empate com a 5.ª: uma carta de desempate, uma lei que divide os empatados; se continuarem empatados, entram todos. A mão precisa de pelo menos 5 cartas a que respondeste concordo ou discordo.';
   const freshK = (): KState => ({ step: 'decks', deck: null, cards: [], i: 0, ans: [], rev: false, justRev: false, dbl: false, joker: 1, tb: null });
   let K = freshK();
   const deckFacts = (cards: Law[]) => { const a = cards.filter(l => l.res === 'Aprovado').length; return `${a} aprovadas · ${cards.length - a} rejeitadas`; };

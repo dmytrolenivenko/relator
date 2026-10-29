@@ -99,10 +99,19 @@ const manifestKey = `${PREFIX}${date}.json`;
  */
 async function keep(buf, hash) {
   const key = `${FILES}${hash}.json`;
-  const head = await s3('HEAD', objectUrl(key));
+  // identity: fetch asks for gzip/br by default, and Cloudflare then compresses JSON and drops Content-Length,
+  // which read as "0 bytes" for a file that was fine.
+  const head = await s3('HEAD', objectUrl(key), undefined, { 'accept-encoding': 'identity' });
   if (head.ok) {
-    const size = Number(head.headers.get('content-length'));
-    if (size !== buf.length) throw new Error(`${key} holds ${size} bytes, expected ${buf.length}. Investigate.`);
+    const length = head.headers.get('content-length');
+    if (length === null) {
+      // Still no size: compare the bytes themselves.
+      const back = await s3('GET', objectUrl(key), undefined, { 'accept-encoding': 'identity' });
+      if (!back.ok) throw new Error(`Reading back ${key} failed: HTTP ${back.status}`);
+      if (sha256(Buffer.from(await back.arrayBuffer())) !== hash) throw new Error(`${key} does not match its fingerprint. Investigate.`);
+      return false;
+    }
+    if (Number(length) !== buf.length) throw new Error(`${key} holds ${length} bytes, expected ${buf.length}. Investigate.`);
     return false;
   }
   if (head.status !== 404) throw new Error(`Checking ${key} failed: HTTP ${head.status}`);

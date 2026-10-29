@@ -46,8 +46,8 @@ export class FigureB2Component {
 
   readonly picked = signal<number | null>(null);
   readonly series: BarSeries[] = [
-    { name: '% dos contratos sem concurso', tone: 'dark' },
-    { name: '% do valor (€) sem concurso', tone: 'green' }
+    { name: '% dos contratos sem concurso', tone: 'warn' },
+    { name: '% do valor (€) sem concurso', tone: 'warn-light' }
   ];
 
   readonly years = computed(() => this.file().years.display.filter(y => this.file().items.B2.years.includes(y)));

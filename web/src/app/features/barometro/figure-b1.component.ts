@@ -41,8 +41,8 @@ export class FigureB1Component {
 
   readonly item = computed((): B1Item => this.file().items.B1);
   readonly series: BarSeries[] = [
-    { name: '95%–100% de L (abaixo)', tone: 'dark' },
-    { name: '100%–105% de L (acima)', tone: 'green' }
+    { name: '95%–100% de L (abaixo)', tone: 'warn' },
+    { name: '100%–105% de L (acima)', tone: 'dark' }
   ];
 
   readonly pickedFamily = signal<string | null>(null);

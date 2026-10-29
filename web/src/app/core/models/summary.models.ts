@@ -11,6 +11,8 @@ export interface ApprovedInitiative {
   /** Official title, word for word. */
   title: Fact<string>;
   authors: Vote['authors'];
+  /** The competent committee, as the vote row has it (tools/summary.mjs); absent in files built before it. */
+  theme?: Vote['theme'];
   /** Date of that final overall vote (ISO). */
   finalDate: Fact<string>;
   finalResult: Fact<string | null>;

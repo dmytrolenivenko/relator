@@ -1,5 +1,8 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ORG_TYPES, ORG_TYPE_RULE } from '../../core/org-types';
+import { AREA_THEME, THEMES, THEME_RULE, ThemeKey } from '../../core/themes';
+import { AREA_SHORT } from '../financas/fin-format';
 
 /**
  * "Método" tab of Sobre: when each source is read, the main counting rules, what the data cannot say, the AI rules and the
@@ -68,6 +71,22 @@ import { RouterLink } from '@angular/router';
         <details>
           <summary>Fundos europeus</summary>
           <p>Só o beneficiário final: o ficheiro do PRR repete cada euro no intermediário.</p>
+        </details>
+        <details>
+          <summary>As cores dos temas</summary>
+          <p>{{ themeRule }}</p>
+          <ul class="themes">
+            @for (t of themes; track t.key) {
+              <li><i [style.background]="t.color"></i><b>{{ t.label }}</b> · {{ areasOf(t.key) }}</li>
+            }
+          </ul>
+        </details>
+        <details>
+          <summary>As cores dos tipos de organização</summary>
+          <p>{{ orgTypeRule }}</p>
+          <ul class="themes">
+            @for (t of orgTypes; track t.key) { <li><i [style.background]="t.color"></i><b>{{ t.label }}</b></li> }
+          </ul>
         </details>
         <details>
           <summary>Pessoas</summary>
@@ -153,6 +172,10 @@ import { RouterLink } from '@angular/router';
     .rules summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; }
     .rules details[open] summary { color: var(--green); }
     .rules details p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+    .themes { list-style: none; padding: 0; margin: 0 0 12px; font-size: 15px; color: var(--muted); }
+    .themes li { display: flex; align-items: baseline; gap: 8px; }
+    .themes i { flex: none; width: 10px; height: 10px; border-radius: 3px; }
+    .themes b { font-weight: 600; color: var(--ink); }
 
     /* Phones: each table row stacks its cells, the first one as the row's title */
     @media (max-width: 560px) {
@@ -164,4 +187,13 @@ import { RouterLink } from '@angular/router';
     }
   `
 })
-export class MethodComponent {}
+export class MethodComponent {
+  readonly themes = THEMES;
+  readonly themeRule = THEME_RULE;
+  readonly orgTypes = ORG_TYPES;
+  readonly orgTypeRule = ORG_TYPE_RULE;
+  /** "Saúde, Proteção social": the budget areas of a theme, by their short names. */
+  areasOf(key: ThemeKey): string {
+    return Object.entries(AREA_THEME).filter(([, a]) => a.theme === key).map(([code]) => AREA_SHORT[code] ?? code).join(', ');
+  }
+}

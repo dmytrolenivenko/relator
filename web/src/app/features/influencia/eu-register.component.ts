@@ -14,6 +14,8 @@ import { fold } from '../../core/text';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { LobbyNoteComponent } from './lobby-note.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
+import { ThemePickComponent } from '../../shared/theme-pick.component';
+import { ORG_TYPE_RULE, euType, orgColor, orgTypeKey } from '../../core/org-types';
 import { PAGE, counted, euUrl, moneyText, nf, ownTap, phoneSignal, ptDate } from './influencia.util';
 
 /** "0.75" → "0,75". */
@@ -28,7 +30,7 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
 @Component({
   selector: 'vp-eu-register',
   standalone: true,
-  imports: [InfoComponent, SourceChipComponent, BarsComponent, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent],
+  imports: [InfoComponent, SourceChipComponent, BarsComponent, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="registo-ue" [files]="[file()]">
@@ -55,7 +57,8 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
           </div>
         </div>
         <vp-bars [items]="barItems()" [key]="measure()" [selected]="picked()" label="As organizações que mais declaram" hi="maior" lo="menor" (pick)="findOrg($event)" />
-        <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma organização, das {{ nf(barItems().length) }} que mais declaram {{ measure() === 'custos' ? 'em custos de representação de interesses no último ano encerrado (de um intervalo conta o valor mais baixo; de «até X», o próprio X)' : 'em pessoas envolvidas na representação de interesses' }}. Declarado pela própria organização. Clica numa barra para encontrar o nome na lista abaixo, ou num número acima para ver esses nomes.</vp-info></p>
+        <p class="ot-key">@for (k of barKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }</p>
+        <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma organização, das {{ nf(barItems().length) }} que mais declaram {{ measure() === 'custos' ? 'em custos de representação de interesses no último ano encerrado (de um intervalo conta o valor mais baixo; de «até X», o próprio X)' : 'em pessoas envolvidas na representação de interesses' }}. Declarado pela própria organização. Clica numa barra para encontrar o nome na lista abaixo, ou num número acima para ver esses nomes. {{ orgTypeRule }}</vp-info></p>
       </section>
 
       <span id="lista" class="anchor"></span>
@@ -75,6 +78,8 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
             @for (c of interests(); track c.value) { <option [value]="c.value" [selected]="interest() === c.value">{{ c.value }} ({{ c.count }})</option> }
           </select>
         </label>
+        <!-- No official link from a registrant to a subject (docs/design.md §6.6): the theme control is here, switched off, with its line. -->
+        <div class="theme-field"><span class="theme-label sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
         @if (active()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
       </vp-filter-sheet></div>
 
@@ -89,7 +94,7 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
           <!-- On a phone the row is its category, its name and one line of what it declares; a tap opens the rest in place. -->
           <li [class.tap]="phone()" [class.on]="phone() && opened().has(r.id)" [attr.tabindex]="phone() ? 0 : null" [attr.aria-expanded]="phone() ? opened().has(r.id) : null"
             (click)="phone() && ownTap($event) && toggle(r.id)" (keydown.enter)="phone() && ownTap($event) && toggle(r.id)">
-            <p class="item-meta"><b>{{ r.category }}</b>@if (r.form) { <span class="reg">{{ r.form }}</span> }<span class="reg">N.º {{ r.id }}</span>
+            <p class="item-meta"><b class="cat"><i class="ot-dot" [style.background]="typeColor(r.category)" [title]="typeLabel(r.category)"></i>{{ r.category }}</b>@if (r.form) { <span class="reg">{{ r.form }}</span> }<span class="reg">N.º {{ r.id }}</span>
               @if (r.registered) { <span class="reg">Inscrita a {{ ptDate(r.registered) }}</span> }
               @if (r.updated) { <span class="reg">Atualizada a {{ ptDate(r.updated) }}</span> }
             </p>
@@ -159,7 +164,14 @@ const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDi
   `,
   styleUrls: ['./influencia-list.css'],
   styles: `
+    .filter-bar .theme-field { flex: 0 1 260px; align-self: flex-start; }
     .reg-ph { margin: 0; font-size: 13px; color: var(--muted); }
+    /* The type of organisation (core/org-types.ts): the bars' fill, a dot before each row's category, the key under the chart. */
+    .cat { display: inline-flex; align-items: center; gap: 6px; }
+    .ot-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+    .ot-key { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
+    .ot-key span { display: inline-flex; align-items: center; gap: 5px; }
+    .ot-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
     @media (max-width: 560px) {
       .items .item-meta { margin: 0; }
       .items .item-meta .reg { display: none; }
@@ -230,7 +242,13 @@ export class EuRegisterComponent {
   readonly ranked = computed(() => this.rows().filter(r => this.value(r) > 0).sort((a, b) => this.value(b) - this.value(a) || a.name.localeCompare(b.name, 'pt')));
   readonly barItems = computed((): BarItem[] => this.ranked().slice(0, 60).map(r => ({
     key: r.id, label: r.name, value: this.value(r),
-    text: this.measure() === 'custos' ? (moneyText(r.costs) ?? '') : `${dec(r.people ?? 0)} ${r.people === 1 ? 'pessoa' : 'pessoas'}`, sub: r.category })));
+    text: this.measure() === 'custos' ? (moneyText(r.costs) ?? '') : `${dec(r.people ?? 0)} ${r.people === 1 ? 'pessoa' : 'pessoas'}`, sub: r.category,
+    color: orgColor(euType(r.category)) })));
+  /** The types of organisation in the chart, each named once (orgTypeKey). */
+  readonly barKey = computed(() => orgTypeKey(this.ranked().slice(0, 60).map(r => euType(r.category))));
+  readonly orgTypeRule = ORG_TYPE_RULE;
+  typeColor(category: string): string { return orgColor(euType(category)); }
+  typeLabel(category: string): string { return euType(category)?.label ?? 'Sem tipo'; }
   /** The bar of the organisation the search names exactly (after a click on a bar). */
   readonly picked = computed(() => this.barItems().find(b => b.label === this.query())?.key ?? null);
   readonly concentration = computed(() => {

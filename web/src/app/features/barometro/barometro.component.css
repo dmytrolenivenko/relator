@@ -23,3 +23,14 @@
 }
 /* Narrow phones: three year labels no longer fit side by side under their columns, so they read upwards (the group name stays below). */
 @media (max-width: 360px) { .wk-y { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); } .wk-chart:has(.wk-g) { margin-bottom: 30px; } }
+/* Phones: the upright names go (they read badly at this width); a tap on a column opens its card with the name (TapPeekService). PC keeps them. */
+@media (max-width: 560px) {
+  .wk-chart.named { height: 200px; }
+  .wk-chart.named .wk-day { display: none; }
+}
+/* The part worth a second look (sem concurso, um só concorrente, logo abaixo do valor) is brick, as everywhere on the site
+   (docs/design.md §4.2), not the grey of "the rest": the alert is the point of each chart. */
+.wk-chart .wk-seg.no, .wk-chart.solid .wk-col .wk-seg.no, .wk-legend .no { background: var(--warn); }
+
+/* The site's theme control, switched off, beside the search (docs/design.md §6.6). */
+.filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }

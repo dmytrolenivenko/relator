@@ -37,7 +37,7 @@ const PAGE = LIST_PAGE;
     <ol class="items">
       @for (i of visible(); track i.iniId) {
         <li><vp-initiative-card [item]="i" [src]="src()" [vote]="voteOf(i.iniId)" [parties]="parties()" [highlight]="highlight()"
-                                [theme]="themeOf(i)" [showAuthors]="showAuthors()" /></li>
+                                [theme]="themeOf(i)" [showAuthors]="showAuthors()" [themeDot]="themeDot()" /></li>
       }
     </ol>
     @if (items().length > visible().length) {
@@ -71,6 +71,8 @@ export class InitiativeListComponent {
   readonly showHead = input(true);
   /** "Proposto por" on each row (the /iniciativas page; a party's own lists don't need it). */
   readonly showAuthors = input(false);
+  /** Each row's theme label (.theme-chip), as everywhere an initiative is listed. */
+  readonly themeDot = input(true);
   /** Set: past `initial`, a "Ver todas" link to /iniciativas with these filters replaces "Mostrar mais". */
   readonly moreLink = input<Record<string, string> | null>(null);
 

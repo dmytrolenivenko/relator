@@ -140,7 +140,7 @@ import { FigureB15Component } from './figure-b15.component';
 export class BarometroQuestionsComponent {
   private readonly router = inject(Router);
   readonly file = input.required<BarometroFile>();
-  /** The page's filters: a subject chip (?tema=) and the search; empty = every figure. */
+  /** The page's filters: a subject chip (?assunto=) and the search; empty = every figure. */
   readonly topic = input('');
   readonly query = input('');
   /** The figure opened in place, from the address (?figura=b2). */

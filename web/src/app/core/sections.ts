@@ -27,6 +27,12 @@ export interface Section {
   key: SectionKey;
   label: string;
   hub: string;
+  /**
+   * The section's own colour, on its navigation only (the strip of symbols, the tab bar's chosen tab, a faint band behind the
+   * strip), never on data: greyed on purpose so it recalls no theme and no party. Parlamento keeps the site's green.
+   */
+  tint: string;
+  band: string;
   screens: Screen[];
   /** A page of the section that is not a screen (Seguidos): a small link beside the strip; it lights the menu, not a card. */
   extra?: { label: string; link: string; key: string };
@@ -34,7 +40,7 @@ export interface Section {
 
 export const SECTIONS: Record<SectionKey, Section> = {
   parlamento: {
-    key: 'parlamento', label: 'Parlamento', hub: '/parlamento',
+    key: 'parlamento', label: 'Parlamento', hub: '/parlamento', tint: '#046A38', band: '#F3F8F4',
     screens: [
       { key: 'partidos', label: 'Partidos', link: '/partidos', details: ['partido'], note: 'Grupos parlamentares',
         about: 'Como vota cada grupo, e com quem.' },
@@ -49,7 +55,7 @@ export const SECTIONS: Record<SectionKey, Section> = {
   // Finanças (was Dinheiro): five screens (Entidades: every company and body, each with its page), one question each, one row of cards. Every old address still works: /dinheiro and
   // /barometro redirect, and the screens folded into Contratos and Oportunidades light up the card they now belong to.
   financas: {
-    key: 'financas', label: 'Finanças', hub: '/financas', extra: { label: 'Seguidos', link: '/seguir', key: 'seguir' },
+    key: 'financas', label: 'Finanças', hub: '/financas', tint: '#6B5D49', band: '#F7F5F0', extra: { label: 'Seguidos', link: '/seguir', key: 'seguir' },
     screens: [
       { key: 'orcamento', label: 'Orçamento', link: '/orcamento', note: 'Quanto há e para onde vai',
         about: 'Para onde vai cada euro, e quem o aprovou.',
@@ -80,7 +86,7 @@ export const SECTIONS: Record<SectionKey, Section> = {
   // (the EU register now; the RTRI joins it as a tab from 2027). Last, the lobbying law itself: what is coming (the user, 26 Oct
   // 2026: the card tells readers something new is on its way).
   influencia: {
-    key: 'influencia', label: 'Influência', hub: '/influencia',
+    key: 'influencia', label: 'Influência', hub: '/influencia', tint: '#5F5168', band: '#F6F4F7',
     screens: [
       { key: 'leis', label: 'Leis', link: '/leis', note: 'Em vigor, e quem as moldou',
         about: 'Quem foi ouvido antes de cada lei.',
@@ -105,6 +111,30 @@ export const SECTIONS: Record<SectionKey, Section> = {
     ]
   }
 };
+
+/**
+ * A theme page's nine screens (docs/design.md §6.5 "A theme page", §6.6), in the order of its three groups: what the strip shows in
+ * place of a section's screens on /tema/:key/<screen>. `themed` false: the screen cannot be filtered by theme yet (Partidos), so it
+ * opens at its plain address, outside the theme. The names are the theme page's own ("Quem propõe", "Quem recebe").
+ */
+export interface ThemeScreen { key: string; label: string; section: SectionKey; note: string; themed: boolean; link: string }
+export const THEME_STRIP: readonly ThemeScreen[] = [
+  { key: 'votacoes', label: 'Votações', section: 'parlamento', note: 'Na generalidade', themed: true, link: 'votacoes' },
+  { key: 'iniciativas', label: 'Iniciativas', section: 'parlamento', note: 'Projetos e propostas', themed: true, link: 'iniciativas' },
+  { key: 'partidos', label: 'Quem propõe', section: 'parlamento', note: 'Partidos, sem tema', themed: false, link: '/partidos' },
+  { key: 'leis', label: 'Leis', section: 'influencia', note: 'Aprovadas', themed: true, link: 'leis' },
+  { key: 'em-discussao', label: 'Em discussão', section: 'influencia', note: 'Ainda no Parlamento', themed: true, link: 'em-discussao' },
+  { key: 'audicoes', label: 'Audições', section: 'influencia', note: 'Quem foi ouvido', themed: true, link: 'audicoes' },
+  { key: 'orcamento', label: 'Orçamento', section: 'financas', note: 'As áreas do tema', themed: true, link: 'orcamento' },
+  { key: 'contratos', label: 'Contratos', section: 'financas', note: 'Dos seus ministérios', themed: true, link: 'contratos' },
+  { key: 'entidades', label: 'Quem recebe', section: 'financas', note: 'Fornecedores', themed: true, link: 'entidades' }
+];
+
+/** /tema/:key/<screen>: the theme key and the screen (the strip of the theme shows there); null anywhere else. */
+export function themeScreenOf(segments: string[]): { key: string; screen: string } | null {
+  const [first, key, screen, more] = segments;
+  return first === 'tema' && key && screen && !more ? { key, screen } : null;
+}
 
 /** Every first address segment that belongs to a screen and to its detail pages. */
 export function segmentsOf(x: Screen): string[] {

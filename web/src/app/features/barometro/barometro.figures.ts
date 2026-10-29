@@ -70,7 +70,8 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
           cols: b.levels.flatMap(lvl => {
             const x = cell(lvl), hi = lvl === l;
             return [
-              { h: 100 * (x?.below ?? 0) / max, tone: hi ? 'hi' as const : undefined, title: `${nf(x?.below ?? 0)} logo abaixo de ${eurN(lvl)}` },
+              // The wall itself is a count worth a second look: brick (docs/design.md §4.2), the rest size green.
+              { h: 100 * (x?.below ?? 0) / max, color: hi ? 'var(--warn)' : undefined, title: `${nf(x?.below ?? 0)} logo abaixo de ${eurN(lvl)}` },
               { h: 100 * (x?.above ?? 0) / max, tone: 'dim' as const, title: `${nf(x?.above ?? 0)} logo acima de ${eurN(lvl)}` }
             ];
           })
@@ -88,7 +89,7 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
         short: `do dinheiro sem concurso, ${y}`,
         info: `Em ${y}, ${eurM(de)} de ${eurM(e)} em contratos de bens, serviços e obras foram sem concurso (sem contar acordos-quadro). Em número são ${nf(d)} de ${nf(n)} contratos (${pct(d, n)}): muitos contratos pequenos, pouco dinheiro. As barras: a mesma parte do dinheiro em bens, serviços e obras.`,
         text: `do dinheiro em contratos de ${y} foi sem concurso, em ${pct(d, n)} dos contratos.`,
-        viz: { kind: 'rows', rows: rows.map(v => ({ label: TYPE_SHORT[v.category] ?? v.label, pct: share(v.directEuros, v.euros), text: pct(v.directEuros, v.euros) })) }
+        viz: { kind: 'rows', rows: rows.map(v => ({ label: TYPE_SHORT[v.category] ?? v.label, pct: share(v.directEuros, v.euros), text: pct(v.directEuros, v.euros), color: 'var(--warn)' })) }
       };
     }
     case 'B3': {
@@ -139,7 +140,7 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
         short: `com um só concorrente, ${y}`,
         info: `${nf(a.single)} de ${nf(a.procedures)} procedimentos com concorrência de ${y} (concursos, consultas e outros; os contratos sem concurso não entram) tiveram um só concorrente indicado no Portal BASE. As barras: o mesmo em cada ano.`,
         text: `dos procedimentos de ${y} tiveram um só concorrente indicado.`,
-        viz: { kind: 'rows', rows: ys.map(yr => { const x = all(yr)!; return { label: String(yr), pct: share(x.single, x.procedures), text: pct(x.single, x.procedures) }; }) }
+        viz: { kind: 'rows', rows: ys.map(yr => { const x = all(yr)!; return { label: String(yr), pct: share(x.single, x.procedures), text: pct(x.single, x.procedures), color: 'var(--warn)' }; }) }
       };
     }
     case 'B8': {

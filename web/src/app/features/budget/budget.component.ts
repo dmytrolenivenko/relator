@@ -10,6 +10,9 @@ import { PartiesService } from '../../core/parties.service';
 import { InfoComponent } from '../../core/info.component';
 import { pageTitle } from '../../core/page-title';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
+import { AREA_MINISTRIES, NO_THEME_FILTER, THEMES, THEME_RULE, THEME_SUBS, ThemeFilter, areaColor, areaTheme, filterAreas, matchesArea, themeFilterLabel, themeFilterOn } from '../../core/themes';
+import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
+import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
@@ -25,17 +28,6 @@ import { AREA_SHORT } from '../financas/fin-format';
 
 type Pos = 'F' | 'A' | 'C' | 'M' | null;
 
-/**
- * Which ministry of the Government runs each area (COFOG division), so an area leads to that ministry's contracts on Contratos.
- * A fixed rule, by the ministries' remits; an area with no single ministry (06, housing and collective infrastructure) has none,
- * and a name is only linked when tutelas.json has that ministry.
- */
-const AREA_MINISTRIES: Record<string, string[]> = {
-  '01': ['Ministério das Finanças'], '02': ['Ministério da Defesa Nacional'], '03': ['Ministério da Administração Interna', 'Ministério da Justiça'],
-  '04': ['Ministério da Economia e da Coesão Territorial'], '05': ['Ministério do Ambiente e Energia'], '07': ['Ministério da Saúde'],
-  '08': ['Ministério da Cultura, Juventude e Desporto'], '09': ['Ministério da Educação, Ciência e Inovação'], '10': ['Ministério do Trabalho, Solidariedade e Segurança Social']
-};
-
 const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 
 /** "26665.3" (millions) → "26,7 mil M€"; under a thousand millions → "874 M€". */
@@ -46,6 +38,13 @@ export const eur = (m: number): string => Math.abs(m) >= 1000
 /** "SERVIÇOS GERAIS DAS ADMINISTRAÇÕES PÚBLICAS " → "Serviços gerais das administrações públicas" (the file writes them in capitals). */
 const sentence = (s: string): string => { const t = s.trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
 
+/** The theme control's counts: budget areas per theme and sub-theme (a sub-theme with no area of its own shows 0, muted). */
+const AREA_COUNTS: ReadonlyMap<string, number> = (() => {
+  const m = new Map<string, number>();
+  for (const s of THEME_SUBS) if (s.area) { m.set(s.theme, (m.get(s.theme) ?? 0) + 1); m.set(`${s.theme}:${s.key}`, 1); }
+  return m;
+})();
+
 /**
  * Orçamento do Estado (Finanças): each year's money by area (approved and spent) first, then how each group voted that budget,
  * and the amendments folded under it. The public contracts are their own screen (Contratos), not repeated here.
@@ -53,7 +52,7 @@ const sentence = (s: string): string => { const t = s.trim().toLowerCase(); retu
 @Component({
   selector: 'vp-budget',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, RevealDirective, FlowComponent, MonthStackComponent, MiniVizComponent],
+  imports: [RouterLink, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, RevealDirective, FlowComponent, MonthStackComponent, MiniVizComponent, ThemePickComponent, ThemeActiveComponent],
   templateUrl: './budget.component.html',
   styleUrl: './budget.component.css'
 })
@@ -83,7 +82,26 @@ export class BudgetComponent {
 
   /** #quem-aprovou and #contratos (linked from the landing pages): the router does not scroll there by itself, so once the page is drawn, go. */
   private readonly doc = inject(DOCUMENT);
-  private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
+  private readonly route = inject(ActivatedRoute);
+  private readonly fragment = toSignal(this.route.fragment);
+
+  /* ---------- the theme filter (docs/design.md §6.6): only the theme's areas are shown */
+  private readonly qp = toSignal(this.route.queryParamMap);
+  private readonly pm = toSignal(this.route.paramMap);
+  /** ?tema=social&sub=saude, or /tema/social/orcamento (the theme fixed by the path: no control, and the ✕ leaves the theme). */
+  private readonly rt = computed(() => { this.qp(); this.pm(); return themeFromRoute(this.route); });
+  readonly themeF = computed(() => this.rt().filter);
+  readonly themeFixed = computed(() => this.rt().fixed);
+  readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+  readonly themeLabel = computed(() => themeFilterLabel(this.themeF()));
+  /** A sub-theme with no budget area of its own (Agricultura, Assuntos externos, Reforma do Estado): nothing to light. */
+  readonly noArea = computed(() => this.themeOn() && filterAreas(this.themeF())!.size === 0);
+  readonly themeCounts = AREA_COUNTS;
+  inTheme(code: string): boolean { return matchesArea(code, this.themeF()); }
+  setTheme(f: ThemeFilter): void { this.go(themeQuery(f, this.themeFixed())); }
+  clearTheme(): void { if (this.themeFixed()) leaveTheme(this.router, this.route, 'orcamento'); else this.setTheme(NO_THEME_FILTER); }
+  /** An opened area's way to its theme page ("Ver o tema … ›"). */
+  readonly areaTheme = areaTheme;
   private readonly jump = effect(() => {
     const f = this.fragment(), y = this.y();
     if (f && y) setTimeout(() => this.doc.getElementById(f)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
@@ -144,8 +162,10 @@ export class BudgetComponent {
     const f = this.file(), y = this.y(), prev = this.prev();
     if (!f || !y) return [];
     const at = this.spentAt();
-    const max = Math.max(...f.areas.map(a => Math.max(y.plan.byArea[a.code], at && !at.untilMonth ? at.byArea[a.code] : 0)));
-    return f.areas.map(a => {
+    // Under a theme only its areas, on their own scale.
+    const shown = f.areas.filter(a => this.inTheme(a.code));
+    const max = Math.max(...shown.map(a => Math.max(y.plan.byArea[a.code], at && !at.untilMonth ? at.byArea[a.code] : 0)));
+    return shown.map(a => {
       const plan = y.plan.byArea[a.code], spent = at ? at.byArea[a.code] ?? null : null;
       const pct = spent === null ? null : Math.round(100 * spent / plan);
       // Below 90% or above 110% of the approved money; for the current year, well behind the months gone by.
@@ -163,12 +183,14 @@ export class BudgetComponent {
   readonly flow = computed(() => {
     const f = this.file(), y = this.y();
     if (!f || !y || !(y.plan.total > 0)) return null;
-    const areas = f.areas.map(a => ({ code: a.code, name: AREA_SHORT[a.code] ?? sentence(a.name.value), v: y.plan.byArea[a.code] ?? 0 })).filter(a => a.v > 0).sort((a, b) => b.v - a.v);
-    const right: FlowNode[] = areas.map(a => ({ key: a.code, label: a.name, value: a.v, text: eur(a.v) }));
-    const total = areas.reduce((t, a) => t + a.v, 0);
+    // Under a theme only its areas, and the total at the left is theirs.
+    const areas = f.areas.filter(a => this.inTheme(a.code)).map(a => ({ code: a.code, name: AREA_SHORT[a.code] ?? sentence(a.name.value), v: y.plan.byArea[a.code] ?? 0 })).filter(a => a.v > 0).sort((a, b) => b.v - a.v);
+    if (!areas.length) return null;
+    const right: FlowNode[] = areas.map(a => ({ key: a.code, label: a.name, value: a.v, text: eur(a.v), color: areaColor(a.code) }));
+    const total = areas.reduce((t, a) => t + a.v, 0), on = this.themeLabel();
     return {
-      left: [{ key: 'total', label: `Orçamento ${y.year}`, value: total, text: eur(y.plan.total) }] as FlowNode[], right,
-      links: areas.map((a): FlowLink => ({ l: 'total', r: a.code, value: a.v, title: `${a.name}: ${eur(a.v)}` })),
+      left: [{ key: 'total', label: on ? `${on.label}, ${y.year}` : `Orçamento ${y.year}`, value: total, text: eur(on ? total : y.plan.total) }] as FlowNode[], right,
+      links: areas.map((a): FlowLink => ({ l: 'total', r: a.code, value: a.v, title: `${a.name}: ${eur(a.v)}`, color: areaColor(a.code) })),
       height: Math.max(360, 44 * areas.length)
     };
   });
@@ -180,15 +202,19 @@ export class BudgetComponent {
     const y = this.y(), ms = y?.months ?? [];
     if (!y || ms.length < 2) return null;
     const last = Math.max(...ms.map(m => m.month));
+    // Under a theme only its areas (docs/design.md §6.6): spent and approved are summed over them.
+    const on = this.themeOn(), codes = this.file()?.areas.map(a => a.code).filter(c => this.inTheme(c)) ?? [];
+    const sum = (byArea: Record<string, number> | undefined, total: number) => on ? codes.reduce((t, c) => t + (byArea?.[c] ?? 0), 0) : total;
+    const plan = (x: BudgetYear) => sum(x.plan.byArea, x.plan.total);
     const months: MonthItem[] = Array.from({ length: last }, (_, i) => {
-      const m = ms.find(x => x.month === i + 1);
-      return { key: String(i + 1), label: MONTHS[i].slice(0, 3), values: [m?.total ?? 0], text: m ? `${this.pctOf(m.total, y.plan.total)}%` : 'sem dados' };
+      const m = ms.find(x => x.month === i + 1), v = m ? sum(m.byArea, m.total) : 0;
+      return { key: String(i + 1), label: MONTHS[i].slice(0, 3), values: [v], text: m ? `${this.pctOf(v, plan(y))}%` : 'sem dados' };
     });
-    const sel = ms.find(m => String(m.month) === this.mes()) ?? ms.at(-1)!;
+    const sel = ms.find(m => String(m.month) === this.mes()) ?? ms.at(-1)!, selV = sum(sel.byArea, sel.total);
     const before = this.prev()?.months?.find(m => m.month === sel.month);
     const name = MONTHS[sel.month - 1];
-    const sentence = `Até ao fim de ${name}: ${this.pctOf(sel.total, y.plan.total)}% do aprovado (${eur(sel.total)}).`
-      + (before && this.prev() ? ` Em ${this.prev()!.year}, no fim de ${name}: ${this.pctOf(before.total, this.prev()!.plan.total)}%.` : '');
+    const sentence = `Até ao fim de ${name}: ${this.pctOf(selV, plan(y))}% do aprovado (${eur(selV)}).`
+      + (before && this.prev() ? ` Em ${this.prev()!.year}, no fim de ${name}: ${this.pctOf(sum(before.byArea, before.total), plan(this.prev()!))}%.` : '');
     return { months, sel: { key: String(sel.month), month: sel.month }, sentence };
   });
   /** A month picked redraws «Para onde vai o dinheiro» as spent by the end of it, and goes there; the second click lets it go. */
@@ -223,6 +249,16 @@ export class BudgetComponent {
   readonly findings = computed((): FinCount[] => {
     const y = this.y(), p = this.prev(), spent = this.spentPct();
     if (!y) return [];
+    // Under a theme with areas, the same three numbers for the theme's areas only, named.
+    const codes = filterAreas(this.themeF()), lbl = this.themeLabel()?.label;
+    if (codes?.size && lbl) {
+      const f = this.file(), at = this.spentAt(), sum = (by: Record<string, number> | undefined) => [...codes].reduce((t, c) => t + (by?.[c] ?? 0), 0);
+      const plan = sum(y.plan.byArea), names = (f?.areas ?? []).filter(a => codes.has(a.code)).map(a => sentence(a.name.value));
+      const th: FinCount[] = [{ n: eur(plan), label: `${lbl}, ${y.year}`, info: `${this.list2(names)}: ${this.pctOf(plan, y.plan.total)}% dos ${eur(y.plan.total)} aprovados para ${y.year}.` }];
+      if (at) th.push({ n: this.pctOf(sum(at.byArea), plan) + '%', label: this.until() ? `Gasto até ${this.until()}` : 'Gasto', info: `Quanto do dinheiro aprovado para ${lbl} já foi gasto (Entidade Orçamental).` });
+      if (p) { const d = plan - sum(p.plan.byArea); th.push({ n: (d >= 0 ? '+' : '−') + eur(Math.abs(d)), label: `Face a ${p.year}` }); }
+      return th;
+    }
     const out: FinCount[] = [{ n: eur(y.plan.total), label: `Aprovados para ${y.year}`, info: 'O Orçamento do Estado aprovado pela Assembleia da República, sem a Segurança Social (que tem orçamento próprio).' }];
     if (spent !== null) out.push({ n: spent + '%', label: this.until() ? `Gasto até ${this.until()}` : 'Gasto', info: 'Quanto do dinheiro aprovado já foi gasto (Entidade Orçamental). Cada área abaixo mostra o seu.' });
     if (p) { const d = y.plan.total - p.plan.total; out.push({ n: (d >= 0 ? '+' : '−') + eur(Math.abs(d)), label: `Face a ${p.year}` }); }
@@ -303,6 +339,13 @@ export class BudgetComponent {
   readonly date = ptDate;
   readonly color = partyColor;
   readonly colorRule = PARTY_COLOR_RULE;
+  /** Each area's colour is its theme's shade (core/themes.ts): who the money is for. What was spent stays the ink tick. */
+  readonly areaColor = areaColor;
+  /** The colour key: under a theme only that theme. */
+  readonly themes = computed(() => this.themeOn() ? THEMES.filter(t => t.key === this.themeF().theme) : THEMES);
+  readonly themeRule = THEME_RULE;
+  /** The key's "Aprovado" swatch: the bars are in many colours now, so the swatch shows three of them. */
+  readonly keyBar = `linear-gradient(90deg, ${THEMES.slice(0, 3).map((t, i) => `${t.color} ${i * 34}% ${(i + 1) * 34}%`).join(', ')})`;
   slugOf(code: string): string | null { return this.partiesFile()?.parties.find(p => p.code === code)?.slug ?? null; }
   sign(n: number): string { return n > 0 ? '+' : n < 0 ? '−' : ''; }
   abs = Math.abs;
