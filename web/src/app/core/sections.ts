@@ -17,7 +17,7 @@ export interface Screen {
   /** The question the screen answers, and what a reader does with the answer: the landing cards of Influência and Finanças lead with them. */
   ask?: string;
   use?: string;
-  /** Detail pages that belong to this screen (a party under Partidos): the strip is not shown there, the menu still lights up. */
+  /** Detail pages that belong to this screen (a party under Partidos): the strip shows there with this screen lit, and so does the menu. */
   details?: string[];
   /** First address segments, besides `key`, that light this screen up (a company page lights Contratos). */
   segments?: string[];
@@ -151,18 +151,16 @@ export function sectionOf(segment: string): SectionKey | null {
 }
 
 /**
- * The screen whose strip shows on this address. Parlamento and Influência: a screen's own address only (and the Barómetro's
- * figure pages), not a detail page. Finanças keeps the strip on its detail pages too (a company lights up Contratos), so a
- * reader always sees which screen they are in. Never on an embed.
+ * The screen whose strip shows on this address: the screen's own address and its detail pages in every section (a company lights
+ * up Entidades, an initiative lights up Iniciativas, a party lights up Partidos), so a reader always sees which screen they are
+ * in. Never on an embed.
  */
 export function screenOf(segments: string[]): { section: Section; screen: Screen } | null {
   const [first, second] = segments;
   for (const s of Object.values(SECTIONS)) {
     const screen = s.screens.find(x => segmentsOf(x).includes(first));
     if (!screen) continue;
-    if (s.key === 'financas') return second === 'embed' ? null : { section: s, screen };
-    if (second) return null;
-    return { section: s, screen };
+    return second === 'embed' ? null : { section: s, screen };
   }
   return null;
 }

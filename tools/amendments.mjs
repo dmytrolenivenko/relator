@@ -46,6 +46,7 @@ for (const f of files) {
     legislature: folder.legislature, licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
   }));
   const s = summarise(parseJson(buf).PropostaDeAlteracao, seatOrder, codes);
+  for (const w of s.warnings) console.warn(`amendments ${year}: AVISO ${w}`);
   budgets.push({
     year,
     total: fact(s.total, id, 'PropostaDeAlteracao[] (ID, Estado)', STATE_RULE),

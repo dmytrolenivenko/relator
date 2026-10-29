@@ -52,9 +52,24 @@ if (!accessKeyId || !secretAccessKey) throw new Error('Set VP_R2_ACCESS_KEY_ID a
 const sha256 = buf => crypto.createHash('sha256').update(buf).digest('hex');
 const objectUrl = key => `${endpoint}/${config.bucket}/${key}`;
 
+/**
+ * One signed call, retried on a dropped connection, a timeout or a 5xx/429 (3 tries, growing wait). Safe for every call here:
+ * GET/HEAD read, and the PUT is create-only and read back, so a PUT that did land before the connection dropped answers 412/409
+ * on the retry, which putChecked already treats as "exists, verify the bytes". Signed again each try (the signature carries the time).
+ */
 async function s3(method, url, body, extraHeaders = {}) {
-  const headers = signS3({ method, url, headers: extraHeaders, body: body ?? '', accessKeyId, secretAccessKey });
-  return fetch(url, { method, headers, body });
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const headers = signS3({ method, url, headers: extraHeaders, body: body ?? '', accessKeyId, secretAccessKey });
+      const res = await fetch(url, { method, headers, body, signal: AbortSignal.timeout(60_000) });
+      if ((res.status >= 500 || res.status === 429) && attempt < 3) { await res.arrayBuffer().catch(() => {}); throw new Error(`HTTP ${res.status}`); }
+      return res;
+    } catch (err) {
+      if (attempt >= 3) throw err;
+      console.warn(`R2 ${method} ${url.split('/').slice(-1)[0].slice(0, 20)}: ${err.cause?.code ?? err.message}; trying again (${attempt}/3).`);
+      await new Promise(r => setTimeout(r, 2000 * attempt));
+    }
+  }
 }
 
 /**
@@ -103,15 +118,13 @@ async function keep(buf, hash) {
   // which read as "0 bytes" for a file that was fine.
   const head = await s3('HEAD', objectUrl(key), undefined, { 'accept-encoding': 'identity' });
   if (head.ok) {
-    const length = head.headers.get('content-length');
-    if (length === null) {
-      // Still no size: compare the bytes themselves.
-      const back = await s3('GET', objectUrl(key), undefined, { 'accept-encoding': 'identity' });
-      if (!back.ok) throw new Error(`Reading back ${key} failed: HTTP ${back.status}`);
-      if (sha256(Buffer.from(await back.arrayBuffer())) !== hash) throw new Error(`${key} does not match its fingerprint. Investigate.`);
-      return false;
-    }
-    if (Number(length) !== buf.length) throw new Error(`${key} holds ${length} bytes, expected ${buf.length}. Investigate.`);
+    // A HEAD size is a hint, not proof: through Cloudflare it has come back missing, and as 0 for a file that was fine (CI, 2026-10-29).
+    // Only the same size is taken as is; anything else is settled by the bytes themselves, and only a real mismatch stops the run.
+    if (Number(head.headers.get('content-length')) === buf.length) return false;
+    const back = await s3('GET', objectUrl(key), undefined, { 'accept-encoding': 'identity' });
+    if (!back.ok) throw new Error(`Reading back ${key} failed: HTTP ${back.status}`);
+    const got = Buffer.from(await back.arrayBuffer());
+    if (sha256(got) !== hash) throw new Error(`${key} holds ${got.length} bytes (fingerprint differs), expected ${buf.length}. Investigate.`);
     return false;
   }
   if (head.status !== 404) throw new Error(`Checking ${key} failed: HTTP ${head.status}`);

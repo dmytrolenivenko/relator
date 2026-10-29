@@ -83,7 +83,7 @@ const all = laws(ini.data);
 if (!all.length) throw new Error('Iniciativas: no Projeto or Proposta de Lei found — the format may have changed. Nothing published.');
 const lawById = new Map(all.map(l => [l.id, l]));
 
-const { keep, make, drop } = plan(all, live.items ?? {}, today);
+const { keep, make, drop, noText } = plan(all, live.items ?? {}, today);
 const items = {};
 const receipts = new Map();
 for (const id of keep) {
@@ -257,6 +257,7 @@ writeOut('resumos.json', {
   src: {
     items: fact(null, 'ar-iniciativas', 'IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase', SUMMARY_RULE).src
   },
+  noText,
   items: sorted
 });
 

@@ -452,6 +452,8 @@ addresses redirect to the screen, tab or open row that replaced them.
   the landing page.
 - **≤640:** the band runs edge to edge.
 - Counts come only from files the screen already loads.
+- **It shows on detail pages too** (`screenOf` in `sections.ts`): a party lights Partidos, an initiative Iniciativas, a company Entidades,
+  so a reader always sees which screen they are in. Only an embed has none.
 - Votações and Iniciativas carry the filters that mean the same on both (`carry`). `tema` and `sub` travel to every screen (§6.6).
 - **Inside a theme** (`/tema/:key/<screen>`) the strip is the theme's: "‹ ■ <theme>" back to `/tema/:key`, then its nine screens
   (`THEME_STRIP` in `sections.ts`) on the neutral `--band`; each symbol keeps its section's tint, the chosen card is the site green.

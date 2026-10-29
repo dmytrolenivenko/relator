@@ -13,15 +13,19 @@ export const STATES = {
   approved: ['Aprovado(a) em Comissão', 'Aprovado(a) por Unanimidade em Comissão', 'Aprovado(a) em Plenário', 'Aprovado(a) por Unanimidade em Plenário'],
   partial: ['Aprovado(a) Parcialmente em Comissão', 'Aprovado(a) Parcialmente em Plenário'],
   rejected: ['Rejeitado(a) em Comissão', 'Rejeitado(a) em Plenário'],
-  notVoted: ['Retirado(a)', 'Não Admitida', 'Prejudicado(a)']
+  notVoted: ['Retirado(a)', 'Não Admitida', 'Prejudicado(a)'],
+  // Entered or admitted, not voted yet: the 2027 file on 29 Oct 2026 held Admitida (53), Entrada (via IPA) (33) and Não Admitida (7).
+  pending: ['Entrada (via IPA)', 'Admitida']
 };
 /** Bucket of an amendment with no state yet (a budget still being voted). */
 export const PENDING = 'pending';
-export const BUCKETS = ['approved', 'partial', 'rejected', 'notVoted', PENDING];
+/** Bucket of a state the rules do not list yet: counted, never read as approved/rejected/pending. */
+export const OTHER = 'other';
+export const BUCKETS = ['approved', 'partial', 'rejected', 'notVoted', PENDING, OTHER];
 
 export const STATE_RULE =
   'Contagem pelo campo Estado, sem alterações. Aprovadas: ' + STATES.approved.join('; ') + '. Aprovadas em parte: ' + STATES.partial.join('; ') +
-  '. Rejeitadas: ' + STATES.rejected.join('; ') + '. Não votadas: ' + STATES.notVoted.join('; ') + '. Sem estado no ficheiro: ainda por votar.';
+  '. Rejeitadas: ' + STATES.rejected.join('; ') + '. Não votadas: ' + STATES.notVoted.join('; ') + '. Ainda por votar: ' + STATES.pending.join('; ') + ', ou sem estado no ficheiro. Qualquer outro estado conta em "outro estado", com o texto oficial.';
 export const PROPOSER_RULE =
   'Proponente = campo GrupoParlamentar_Partido, sem alterações. Uma proposta conjunta (ex.: "PSD, CDS-PP") conta uma vez, na linha conjunta. ' +
   'Quando o campo traz nomes de deputados em vez de um grupo, conta na linha "Deputados do <partido>", com o partido do campo Proponentes[].GP_Partido.';
@@ -35,12 +39,15 @@ export function yearOfFile(fileName) {
   return m ? Number(m[1]) : null;
 }
 
-/** Bucket of one official state; throws on a state the rules do not know. */
+/**
+ * Bucket of one official state. A state the rules do not list is NOT guessed from its wording (a wrong guess would be a wrong
+ * published number): it is counted as OTHER, shown word for word in byState, and reported as a warning. The run goes on.
+ */
 export function bucketOf(estado) {
   const s = (estado ?? '').trim();
   if (!s) return PENDING;
   for (const [bucket, list] of Object.entries(STATES)) if (list.includes(s)) return bucket;
-  throw new Error(`amendments: unknown Estado "${s}" — add it to STATES in tools/lib/amendments.mjs after reading the official tutorial.`);
+  return OTHER;
 }
 
 /**
@@ -56,7 +63,8 @@ export function proposerOf(a, codes) {
   // Names of deputies instead of a group: their party from Proponentes, which must be one known code.
   const parties = [...new Set(arr(a.Proponentes?.Proponente).map(p => String(p.GP_Partido ?? '').trim()))];
   if (parties.length === 1 && codes.includes(parties[0])) return { key: `deputados:${parties[0]}`, parties, kind: 'deputies' };
-  throw new Error(`amendments: amendment ${a.ID} has proposer "${field}" and Proponentes parties [${parties.join(', ')}] — not a known group.`);
+  // A proposer parties.json does not know: kept under its official wording (no party is claimed for it), reported.
+  return { key: field || '(sem proponente)', parties: [], kind: 'group', unknown: true };
 }
 
 const emptyCounts = () => Object.fromEntries(['proposed', ...BUCKETS].map(b => [b, 0]));
@@ -71,11 +79,14 @@ export function summarise(amendments, seatOrder, codes = seatOrder) {
   const groups = new Map();
   const total = emptyCounts();
   const approved = [];
+  const warnings = new Set();
   for (const a of amendments) {
     if (!a?.ID || seen.has(a.ID)) throw new Error(`amendments: missing or repeated ID "${a?.ID}".`);
     seen.add(a.ID);
     const who = proposerOf(a, codes);
     const bucket = bucketOf(a.Estado);
+    if (who.unknown) warnings.add(`proponente desconhecido "${who.key}" (ex.: proposta ${a.ID}): contado com o texto oficial`);
+    if (bucket === OTHER) warnings.add(`estado desconhecido "${(a.Estado ?? '').trim()}" (ex.: proposta ${a.ID}): contado em "outro estado". Classificar em STATES depois de ler o tutorial oficial`);
     const g = groups.get(who.key) ?? { key: who.key, kind: who.kind, parties: who.parties, counts: emptyCounts(), byState: {} };
     groups.set(who.key, g);
     for (const c of [g.counts, total]) { c.proposed++; c[bucket]++; }
@@ -97,7 +108,7 @@ export function summarise(amendments, seatOrder, codes = seatOrder) {
     return a[0] - b[0] || a[1] - b[1] || a[2].localeCompare(b[2]);
   });
   approved.sort((x, y) => list.findIndex(g => g.key === x.proposer) - list.findIndex(g => g.key === y.proposer) || x.id.localeCompare(y.id, 'en', { numeric: true }));
-  return { total, groups: list, approved };
+  return { total, groups: list, approved, warnings: [...warnings] };
 }
 
 /** Official titles of the articles an amendment touches (Iniciativas_Artigos[].Titulo), distinct, joined; null if none. */
