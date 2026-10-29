@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cores e símbolos · 3 + 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC; --green:#046A38; --green-2:#4A7F63; --green-soft:#EEF5F0; --band:#F5F7F5;
+  --sans:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: #ECEFED; line-height: 1.45; }
+button { font-family: inherit; }
+a { color: var(--green); }
+
+/* ---- review page ---- */
+.wrap { max-width: 1320px; margin: 0 auto; padding: 24px 24px 60px; }
+.top h1 { margin: 0 0 8px; font-size: 24px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+.facts li { padding: 12px 14px; border-radius: 10px; background: #fff; font-size: 13.5px; color: var(--muted); }
+.facts b { display: block; margin-bottom: 2px; color: var(--ink); font-size: 14px; }
+.part { margin: 40px 0 6px; font-size: 20px; }
+.part small { display: block; font-size: 13.5px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 16px; }
+.opt h3 { margin: 0 0 2px; font-size: 16px; }
+.opt h3 span { color: var(--green); margin-right: 6px; }
+.why { margin: 0 0 6px; font-size: 13px; color: var(--muted); min-height: 58px; }
+.pro, .con { margin: 0 0 4px; font-size: 12.5px; }
+.pro::before { content: '+ '; color: var(--green); font-weight: 800; }
+.con::before { content: '– '; color: #9A4B2B; font-weight: 800; }
+.phone { position: relative; width: 360px; max-width: 100%; height: 700px; margin: 12px auto 0; border: 9px solid #1b1f1d; border-radius: 32px; overflow: hidden; background: #fff; }
+.extra { margin-top: 12px; padding: 12px; border-radius: 10px; background: #fff; }
+.extra h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (max-width: 1100px) { .row { grid-template-columns: minmax(0, 1fr); } .phone { width: 360px; } }
+
+/* ---- the little app inside each phone ---- */
+.app { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.app .bar { flex: none; display: flex; justify-content: space-between; align-items: center; height: 50px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.logo { display: flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 800; }
+.logo i { width: 16px; height: 6px; border-radius: 2px; background: linear-gradient(90deg, var(--green) 40%, #D7141A 40%); }
+.vt { padding: 7px 10px; border-radius: 8px; background: var(--green); color: #fff; font-size: 12px; font-weight: 800; }
+.app .body { flex: 1; overflow-y: auto; scrollbar-width: none; padding: 10px 14px 20px; }
+.app .body::-webkit-scrollbar { display: none; }
+.back { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; }
+.back .ic { width: 18px; height: 18px; }
+.app h2 { margin: 6px 0 2px; font-size: 24px; letter-spacing: -.02em; }
+.app .ask { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+.ph { height: 64px; border-radius: 10px; background: var(--band); margin-bottom: 10px; }
+.ph.tall { height: 140px; }
+.ph.line { height: 14px; width: 70%; border-radius: 6px; }
+
+/* The strip of the section's screens on every sub-page: symbols only, the current one also named. */
+.strip { display: flex; gap: 4px; margin: 0 -2px 4px; }
+.strip button { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 42px; min-width: 42px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; color: var(--muted); font: 700 13px var(--sans); cursor: pointer; }
+.strip button .ic { width: 22px; height: 22px; }
+.strip button .lb { display: none; white-space: nowrap; }
+.strip button.on { flex: 1 1 auto; border-color: var(--acc, var(--green)); background: var(--acc-soft, var(--green-soft)); color: var(--acc, var(--green)); box-shadow: inset 0 0 0 1px var(--acc, var(--green)); }
+.strip button.on .lb { display: inline; }
+
+/* Hub cards: symbol + name + note. */
+.hub { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hub button { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 1.5px solid var(--line-strong); border-radius: 16px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
+.hub .k { display: block; font-size: 17px; font-weight: 800; color: var(--green); }
+.hub .n { display: block; font-size: 13px; color: var(--muted); }
+.hub .ic { width: 30px; height: 30px; justify-self: center; color: var(--acc, var(--green)); }
+.hub .go { color: var(--green); font-weight: 700; }
+
+/* Bottom tab bar. */
+.tabs { flex: none; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); background: #fffffff2; }
+.tabs button { display: grid; justify-items: center; gap: 2px; padding: 7px 0 9px; border: 0; background: none; color: var(--muted); font: 600 10.5px var(--sans); cursor: pointer; }
+.tabs .ic { width: 24px; height: 24px; }
+.tabs button.on { color: var(--acc, var(--green)); }
+
+/* ---- symbol styles ---- */
+.ic { display: block; overflow: visible; }
+.ic.stroke path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ic.dots circle { fill: currentColor; }
+/* Pastilha: the glyph in a rounded tile; the tile is filled when it is the current one. */
+.tile { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--band); color: var(--ink); flex: none; }
+.tile .ic { width: 20px !important; height: 20px !important; }
+.tile .ic path { stroke-width: 2; }
+.on > .tile, .hub .tile { background: var(--acc, var(--green)); color: #fff; }
+.s2 .strip button { padding: 0 4px; min-width: 44px; height: 44px; }
+.s2 .strip button.on { padding-right: 10px; }
+.s2 .tabs .tile { width: 40px; height: 30px; border-radius: 15px; background: none; color: inherit; }
+.s2 .tabs button.on .tile { background: var(--acc-soft, var(--green-soft)); color: var(--acc, var(--green)); }
+.s2 .hub .tile { width: 44px; height: 44px; border-radius: 13px; }
+.s2 .hub .tile .ic { width: 26px !important; height: 26px !important; }
+
+.sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px 4px; }
+.sheet div { display: grid; justify-items: center; gap: 4px; font-size: 10.5px; color: var(--muted); text-align: center; line-height: 1.15; }
+.sheet .ic { width: 26px; height: 26px; color: var(--ink); }
+.sheet h5 { grid-column: 1 / -1; margin: 6px 0 0; font-size: 11px; color: var(--ink); }
+.desk { display: flex; gap: 6px; flex-wrap: wrap; }
+.desk span { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--green); background: #fff; }
+.desk span.on { border-color: var(--green); background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); }
+.desk .ic { width: 20px; height: 20px; }
+
+/* ---- colour mocks ---- */
+.areas { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.areas li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; padding: 7px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.areas .sw { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.areas .nm { font-weight: 600; }
+.areas .v { font-size: 12px; color: var(--muted); }
+.areas .tr { grid-column: 2 / -1; position: relative; height: 8px; border-radius: 4px; background: var(--band); }
+.areas .tr i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--c); }
+.areas .tr b { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); }
+.areas .tr s { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--c); opacity: .35; }
+.stack { display: flex; height: 22px; border-radius: 6px; overflow: hidden; margin: 4px 0 6px; }
+.stack i { background: var(--c); border-right: 1.5px solid #fff; }
+.key { display: flex; flex-wrap: wrap; gap: 3px 10px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 11.5px; color: var(--muted); }
+.key li { display: inline-flex; align-items: center; gap: 5px; }
+.key i { width: 9px; height: 9px; border-radius: 3px; background: var(--c); }
+.hr { display: flex; align-items: center; gap: 8px; margin: 18px 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hr::before, .hr::after { content: ''; flex: 1; height: 1px; background: var(--line-strong); }
+.sub { margin: 0 0 6px; font-size: 16px; }
+.hear { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.hear li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.hear .sw { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.hear small { display: block; font-size: 11.5px; color: var(--muted); }
+.hear b { font-weight: 600; }
+.hbars { display: grid; gap: 7px; }
+.hbars div { display: grid; grid-template-columns: 112px minmax(0, 1fr) 26px; gap: 8px; align-items: center; font-size: 12.5px; }
+.hbars i { display: block; height: 10px; border-radius: 3px; background: var(--c); }
+.hbars b { text-align: right; font-weight: 600; }
+/* "Ver" switch, as on the Partidos page. */
+.vsw { display: inline-flex; gap: 2px; margin: 0 0 10px; padding: 3px; border-radius: 10px; background: var(--band); }
+.vsw button { padding: 6px 12px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 700 12.5px var(--sans); cursor: pointer; }
+.vsw button.on { background: #fff; color: var(--green); box-shadow: 0 0 0 1px var(--line-strong); }
+.areas .two { display: block; height: 100%; border-radius: 4px; background: #DCE1DD; overflow: hidden; }
+.areas .two i { position: static; display: block; height: 100%; background: var(--green-2); }
+.dotk { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: conic-gradient(#A85A6A 0 33%, #3F7FA0 0 66%, #B08A3E 0); }
+.hatch { background: repeating-linear-gradient(135deg, #8E9891 0 2px, #fff 2px 4px) !important; outline: 1px solid var(--line-strong); }
+.hear .seg { display: flex; height: 7px; margin-top: 4px; border-radius: 3px; overflow: hidden; }
+.hear .seg i { display: block; height: 100%; }
+.note { margin: 6px 0 0; font-size: 11px; color: var(--muted); }
+.mini-strip { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+.mini-strip span { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 9px; border: 1px solid var(--line-strong); font-size: 11.5px; font-weight: 700; color: var(--muted); background: #fff; }
+.mini-strip span.on { color: var(--acc); border-color: var(--acc); background: var(--acc-soft); box-shadow: inset 0 0 0 1px var(--acc); }
+.mini-strip .ic { width: 16px; height: 16px; }
+.pal { display: flex; flex-wrap: wrap; gap: 4px; }
+.pal span { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
+.pal i { width: 14px; height: 14px; border-radius: 4px; background: var(--c); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="top">
+    <h1>Cores e símbolos · 3 versões de cada</h1>
+    <p style="margin:0;color:var(--muted);font-size:14px">Telemóvel primeiro. Nos telemóveis toca nos separadores de baixo, nos cartões e na fila de símbolos: é tudo navegável, para sentires se sabes sempre onde estás. Valores do Orçamento 2026 reais (aprovado e gasto até agosto); contagens de audições e Registo UE reais.</p>
+    <ul class="facts">
+      <li><b>As áreas só existem no Orçamento</b>As 10 áreas aparecem só em Orçamento e no cartão dele em Finanças. Contratos agrupam por ministério e por categoria CPV, nunca por área.</li>
+      <li><b>CPV não é área</b>CPV diz o que se comprou, a área diz para quê. Construção (8,7 mil M€, a maior) serve todas as áreas. Ligar categorias a áreas seria inventar.</li>
+      <li><b>Ministérios sem área</b>Os dados não dão área a nenhum ministério; 9 são ministérios conjuntos. Só o Orçamento tem uma lista fixa área → ministério.</li>
+      <li><b>As cores já têm dono</b>Verde = clicável e tamanho · tijolo = taxa a ver duas vezes · 4 cores = forma de adjudicação · 10 cores de partido ocupam quase toda a roda. Uma cor nova não pode parecer nenhuma destas.</li>
+      <li><b>Influência tem tipos oficiais</b>Registo UE: categoria (87 empresas, 60 associações empresariais, 58 ONG…). Audições: a comissão, e ~10 comissões coincidem com uma área (Saúde, Educação, Defesa…).</li>
+      <li><b>A fila de ecrãs já existe</b>Cada subpágina tem a fila dos ecrãs da secção (vp-section-nav), mas sem símbolos. Os cartões dos hubs também não têm. Os únicos ícones são os 5 da barra de baixo.</li>
+    </ul>
+  </section>
+
+  <h2 class="part">Cores · 3 estratégias<small>Não são 3 paletas: são 3 sítios diferentes onde a cor pode viver. 2 e 3 usam os dois sistemas do Parlamento (troca "Quanto" / "O que aconteceu" no topo do ecrã). A 1 junta-se a qualquer uma das outras. Os símbolos nestes ecrãs são os da versão 1 (traço).</small></h2>
+  <div class="row" id="colours"></div>
+
+  <h2 class="part">Símbolos · 3 estilos<small>Os mesmos 19 desenhos em 3 estilos. Cada telemóvel abre em Finanças › Contratos; muda de ecrã na fila de cima e de secção na barra de baixo.</small></h2>
+  <div class="row" id="symbols"></div>
+</div>
+
+<script>
+/* ---- the 19 symbols (24 × 24, one stroke path each) ---- */
+const ICON = {
+  inicio: 'M4 11 12 4.5 20 11V19.5H14.5V14H9.5V19.5H4Z',
+  parlamento: 'M2.5 18.5h19M4 18.5a8 8 0 0 1 16 0M8 18.5a4 4 0 0 1 8 0M12 6.5v4',
+  financas: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15 8.8a4 4 0 1 0 0 6.4M7.5 11h5.5M7.5 13.3h5.5',
+  influencia: 'M12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM8.3 8.3a5.2 5.2 0 0 0 0 7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.4 5.4a9.3 9.3 0 0 0 0 13.2M18.6 5.4a9.3 9.3 0 0 1 0 13.2',
+  procurar: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20',
+  partidos: 'M5.5 21V3.5M5.5 4.5h12l-2.5 4 2.5 4h-12',
+  deputados: 'M12 11a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6zM4.5 20.5a7.5 7.5 0 0 1 15 0',
+  votacoes: 'M4 11.5h16V20H4zM8 11.5V4h8v7.5M9.8 7.8l1.6 1.6 3-3',
+  iniciativas: 'M6.5 3h7.5l4 4v14H6.5zM14 3v4h4M12.25 11v6.5M9 14.25h6.5',
+  orcamento: 'M11 4a8.5 8.5 0 1 0 8.5 8.5H11zM14 2.5a7.5 7.5 0 0 1 7.5 7.5H14z',
+  contratos: 'M6 3h12v18H6zM9 7.5h6M9 10.5h6M8.8 16.5c1.2-1.8 2-1.8 2.6-.2.6 1.5 1.5 1.5 2.5-.3.5-.8 1-.8 1.4 0',
+  entidades: 'M3.5 20.5h17M6 20.5V8.5l6-4.5 6 4.5v12M10 20.5V16h4v4.5M9 11h1.5M13.5 11H15M9 13.8h1.5M13.5 13.8H15',
+  concorrencia: 'M12 4v16M8 20h8M5 7.5h14M5 7.5l-2.8 6a2.8 2.8 0 0 0 5.6 0zM19 7.5l-2.8 6a2.8 2.8 0 0 0 5.6 0z',
+  oportunidades: 'M4 6h16v14H4zM4 10h16M8.5 3.5V7M15.5 3.5V7M12 13v2.5l1.8 1.2',
+  leis: 'M3 5.5c3-1.2 6-.8 9 1 3-1.8 6-2.2 9-1v13c-3-1.2-6-.8-9 1-3-1.8-6-2.2-9-1zM12 6.5v13.5',
+  discussao: 'M3.5 4.5h11v8H8.5l-3 3v-3h-2zM17.5 8.5h3v8h-2v3l-3-3H11v-2.2',
+  audicoes: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7',
+  registo: 'M12 4.5v0M15.5 5.4v0M18.1 8v0M19 11.5v0M18.1 15v0M15.5 17.6v0M12 18.5v0M8.5 17.6v0M5.9 15v0M5 11.5v0M5.9 8v0M8.5 5.4v0',
+  lobby: 'M12 3v18M12 5h6.5l2.5 2.6-2.5 2.6H12M12 12.5H5.5L3 15.1l2.5 2.6H12M9 21h6'
+};
+/* The EU ring is twelve dots: drawn as zero-length strokes, a touch heavier so they read as stars. */
+const DOTTY = new Set(['registo']);
+
+const SECTIONS = {
+  parlamento: { label: 'Parlamento', screens: [['partidos', 'Partidos', 'Grupos parlamentares'], ['deputados', 'Deputados', 'Quem tem lugar'], ['votacoes', 'Votações', 'Na generalidade'], ['iniciativas', 'Iniciativas', 'Projetos e propostas']] },
+  financas: { label: 'Finanças', screens: [['orcamento', 'Orçamento', 'Quanto há e para onde vai'], ['contratos', 'Contratos', 'Quem gasta e em quê'], ['entidades', 'Entidades', 'Empresas e organismos'], ['concorrencia', 'Concorrência', 'O Estado compra bem?'], ['oportunidades', 'Oportunidades', 'A terminar e abertos']] },
+  influencia: { label: 'Influência', screens: [['leis', 'Leis', 'Em vigor, e quem as moldou'], ['discussao', 'Em discussão', 'Ainda no Parlamento'], ['audicoes', 'Audições', 'Quem falou às comissões'], ['registo', 'Registo UE', 'Lobby em Bruxelas'], ['lobby', 'Lei do lobby', 'O que vem aí']] }
+};
+const TABS = [['inicio', 'Início'], ['parlamento', 'Parlamento'], ['financas', 'Finanças'], ['influencia', 'Influência'], ['procurar', 'Procurar']];
+
+/* ---- the three ways of drawing a symbol ---- */
+function strokeIcon(k) {
+  const w = DOTTY.has(k) ? ' style="stroke-width:2.6"' : '';
+  return `<svg class="ic stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"${w}/></svg>`;
+}
+/* "Pontos": the same line, sampled every ~3.3 units into dots, like the seats of the hemicycle. */
+const NS = 'http://www.w3.org/2000/svg';
+const probe = document.createElementNS(NS, 'svg'); probe.style.cssText = 'position:absolute;width:0;height:0'; document.body.append(probe);
+const dotCache = {};
+function dotIcon(k) {
+  if (!dotCache[k]) {
+    const out = [];
+    // One subpath at a time, so every stroke starts and ends on a dot.
+    for (const sub of ICON[k].match(/M[^M]*/g)) {
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('d', sub); probe.append(p);
+      const L = p.getTotalLength();
+      if (L < .2) { const q = p.getPointAtLength(0); out.push([q.x, q.y, 1.5]); p.remove(); continue; }
+      const n = Math.max(1, Math.round(L / 3.3));
+      for (let i = 0; i <= n; i++) { const q = p.getPointAtLength(L * i / n); out.push([q.x, q.y, 1.3]); }
+      p.remove();
+    }
+    // Drop dots that land on top of each other where two strokes meet.
+    const kept = [];
+    for (const d of out) if (!kept.some(e => (e[0] - d[0]) ** 2 + (e[1] - d[1]) ** 2 < 4.5)) kept.push(d);
+    dotCache[k] = kept.map(([x, y, r]) => `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${r}"/>`).join('');
+  }
+  return `<svg class="ic dots" viewBox="0 0 24 24" aria-hidden="true">${dotCache[k]}</svg>`;
+}
+const STYLES = {
+  traco: k => strokeIcon(k),
+  pastilha: k => `<span class="tile">${strokeIcon(k)}</span>`,
+  pontos: k => dotIcon(k)
+};
+
+/* ---- one phone: header, back link, strip of the section's screens, content, tab bar ---- */
+function phone(el, { style = 'traco', tint = null, start = ['financas', 'contratos'], content = null, cls = '' }) {
+  const draw = STYLES[style];
+  let sec = start[0], scr = start[1], view = 0;
+  el.innerHTML = `<div class="app ${cls}"><div class="bar"><span class="logo">Relator.pt<i></i></span><span class="vt">VOTA TU!</span></div><div class="body"></div><nav class="tabs"></nav></div>`;
+  const body = el.querySelector('.body'), tabs = el.querySelector('.tabs'), app = el.querySelector('.app');
+  const render = () => {
+    const t = tint?.[sec];
+    app.style.setProperty('--acc', t ? t[0] : 'var(--green)');
+    app.style.setProperty('--acc-soft', t ? t[1] : 'var(--green-soft)');
+    tabs.innerHTML = TABS.map(([k, l]) => `<button type="button" data-tab="${k}" class="${k === sec ? 'on' : ''}">${draw(k)}<span>${l}</span></button>`).join('');
+    const S = SECTIONS[sec];
+    if (!S) { body.innerHTML = `<h2>${TABS.find(t => t[0] === sec)[1]}</h2><p class="ask">Fora das secções: aqui não há fila de ecrãs.</p><div class="ph tall"></div><div class="ph"></div><div class="ph"></div>`; return; }
+    if (!scr) {
+      body.innerHTML = `<h2>${S.label}</h2><p class="ask">Escolhe por onde começar.</p><ul class="hub">${S.screens.map(([k, l, n]) => `<li><button type="button" data-scr="${k}">${draw(k)}<span><span class="k">${l}</span><span class="n">${n}</span></span><span class="go">›</span></button></li>`).join('')}</ul>`;
+      return;
+    }
+    const cur = S.screens.find(s => s[0] === scr);
+    body.innerHTML = `<button type="button" class="back" data-hub>‹ ${S.label}</button>
+      <div class="strip" role="navigation" aria-label="Ecrãs de ${S.label}">${S.screens.map(([k, l]) => `<button type="button" data-scr="${k}" class="${k === scr ? 'on' : ''}" title="${l}">${draw(k)}<span class="lb">${l}</span></button>`).join('')}</div>
+      <h2>${cur[1]}</h2><p class="ask">${cur[2]}</p>${content?.(sec, scr, view) ?? '<div class="ph tall"></div><div class="ph line"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div>'}`;
+  };
+  el.addEventListener('click', e => {
+    const t = e.target.closest('[data-tab]'), s = e.target.closest('[data-scr]');
+    const v = e.target.closest('[data-view]');
+    if (v) { view = +v.dataset.view; const y = body.scrollTop; render(); body.scrollTop = y; return; }
+    if (t) { sec = t.dataset.tab; scr = null; }
+    else if (s) scr = s.dataset.scr;
+    else if (e.target.closest('[data-hub]')) scr = null;
+    else return;
+    render(); body.scrollTop = 0;
+  });
+  render();
+}
+
+/* ---- data for the colour mocks (Orçamento 2026, M€; hearings by committee; EU register by category) ---- */
+const AREAS = [
+  ['01', 'Serviços gerais do Estado', 34593.1, 22288.2], ['02', 'Defesa', 3384.9, 1422.3], ['03', 'Segurança', 5495.1, 3216.3], ['04', 'Economia', 12267.1, 5846.3],
+  ['05', 'Ambiente', 2392, 966.9], ['06', 'Habitação', 1534.1, 874.9], ['07', 'Saúde', 17799.3, 12416.1], ['08', 'Desporto e cultura', 1092.1, 542.2],
+  ['09', 'Educação', 11372.8, 7447.6], ['10', 'Proteção social', 14317.9, 8954.5]
+];
+const MAX = 34593.1;
+const mil = v => (v / 1000).toLocaleString('pt-PT', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' mil M€';
+/* Version 2: one muted colour per area, kept away from the greens, the brick and the party colours' saturation. */
+const AREA_C = { '01': '#7D838A', '02': '#4F5D73', '03': '#76709E', '04': '#B08A3E', '05': '#87903F', '06': '#8E735C', '07': '#A85A6A', '08': '#9A7BB0', '09': '#3F7FA0', '10': '#C0895A' };
+/* Version 3: six themes that also exist in Influência (committees), so Saúde is the same colour in both. */
+const THEMES = { social: ['Saúde e social', '#A85A6A'], educ: ['Educação e cultura', '#3F7FA0'], econ: ['Economia e infraestruturas', '#B08A3E'], amb: ['Ambiente', '#87903F'], seg: ['Segurança e defesa', '#4F5D73'], est: ['Estado e finanças', '#7D838A'] };
+const AREA_THEME = { '01': 'est', '02': 'seg', '03': 'seg', '04': 'econ', '05': 'amb', '06': 'econ', '07': 'social', '08': 'educ', '09': 'educ', '10': 'social' };
+const COMMITTEES = [
+  ['COFAP', 'Orçamento, Finanças e Adm. Pública', 141, 'est'], ['CIMH', 'Infraestruturas, Mobilidade e Habitação', 123, 'econ'], ['CS', 'Saúde', 110, 'social'],
+  ['CECT', 'Economia e Coesão Territorial', 97, 'econ'], ['CEC', 'Educação e Ciência', 93, 'educ'], ['CAPes', 'Agricultura e Pescas', 87, 'econ'],
+  ['CAEne', 'Ambiente e Energia', 66, 'amb'], ['CCCJD', 'Cultura, Juventude e Desporto', 55, 'educ'], ['CTSSI', 'Trabalho e Segurança Social', 50, 'social'],
+  ['CDN', 'Defesa Nacional', 39, 'seg'], ['CACDLG', 'Assuntos Constitucionais e Direitos', null, null]
+];
+/* Version 2, Registo UE: hue = whom they represent (commercial blue / not commercial plum), shade = the register's category. */
+const EU = [['Empresas', 87, '#4F6488'], ['Assoc. empresariais', 60, '#7486A8'], ['Consultoras', 13, '#A7B3CB'], ['ONG', 58, '#86587A'], ['Sindicatos e ordens', 12, '#B28AA8'], ['Academia e think tanks', 23, '#8C8F7C'], ['Outras', 16, '#B9C0BB']];
+
+/*
+ * Two layers, as in Parlamento (vote-columns: "the column has the vote colour, each party is a tag with its own dot, the two never mix").
+ * View 0 "Quanto": the bar is the area's colour (who). View 1 "O que aconteceu": the area shrinks to its dot and the bar
+ * takes the site's meaning colours (spent green, still to spend grey; or who was heard).
+ */
+const VIEWS = ['Quanto', 'O que aconteceu'];
+const viewSwitch = view => `<div class="vsw" role="group" aria-label="Ver">${VIEWS.map((l, i) => `<button type="button" data-view="${i}" class="${i === view ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+const pct = (a, b) => Math.round(100 * a / b);
+const areaRows = (colourOf, view) => `<ul class="areas">${AREAS.map(([c, n, plan, spent]) => view === 0
+  ? `<li style="--c:${colourOf(c)}"><span class="sw"></span><span class="nm">${n}</span><span class="v">${mil(plan)}</span><span class="tr"><i style="width:${plan / MAX * 100}%"></i></span></li>`
+  : `<li style="--c:${colourOf(c)}"><span class="sw"></span><span class="nm">${n}</span><span class="v">${pct(spent, plan)}% gasto</span><span class="tr"><span class="two" style="width:${plan / MAX * 100}%"><i style="width:${pct(spent, plan)}%"></i></span></span></li>`).join('')}</ul>`;
+const areaStack = colourOf => `<div class="stack">${AREAS.map(([c, , plan]) => `<i style="--c:${colourOf(c)};flex:${plan}"></i>`).join('')}</div>`;
+const spentKey = `<ul class="key"><li style="--c:var(--green-2)"><i></i>Gasto até agosto</li><li style="--c:#DCE1DD"><i></i>Por gastar</li><li><span class="dotk"></span>cor da área = só o ponto</li></ul>`;
+/* Who was heard, per committee: the split is illustrative (the real file has it per hearing, not summed per committee here). */
+const HEARD = [['Comissões e outros', 'var(--green-2)'], ['Governo', '#B9C1BB'], ['Petições', 'hatch']];
+const heardSplit = (v, i) => { const g = Math.round(v * (.14 + (i % 4) * .05)), p = Math.round(v * (.03 + (i % 3) * .02)); return [v - g - p, g, p]; };
+
+/* Section tints for version 1: on the navigation only, never on data. */
+const SEC_TINT = { parlamento: ['#4E6A85', '#EDF1F5'], financas: ['#8A6E26', '#F6F1E4'], influencia: ['#73577A', '#F3EEF4'] };
+
+const COLOURS = [
+  { name: 'Cor da secção, só na navegação', why: 'Parlamento, Finanças e Influência ganham uma cor calma cada uma, mas só na barra de baixo, na fila de ecrãs e nos símbolos dos cartões. Os gráficos continuam verde e cinzento.',
+    pro: ['Ajuda exatamente o teu problema: a cor diz em que secção estás, o símbolo diz em que ecrã.', 'Nenhum dado muda de cor: as regras de hoje (verde, tijolo, partidos) ficam intactas.'],
+    con: ['A barra deixa de ser só verde: o verde passa a ser "Início, Procurar e clicável".', 'Não agrupa nada dentro das páginas: Saúde continua igual a Defesa.'],
+    mount: el => phone(el, { tint: SEC_TINT, start: ['financas', 'contratos'], content: () => `<div class="ph tall"></div><div class="ph line"></div><div class="ph"></div><div class="ph"></div>` }),
+    extra: () => `<h4>As três secções</h4>${Object.entries(SECTIONS).map(([k, S]) => `<div class="mini-strip" style="--acc:${SEC_TINT[k][0]};--acc-soft:${SEC_TINT[k][1]}">${S.screens.map(([s, l], i) => `<span class="${i === 1 ? 'on' : ''}">${strokeIcon(s)}${i === 1 ? l : ''}</span>`).join('')}</div>`).join('')}` },
+
+  { name: 'Cor por área, com dois sistemas', why: 'As 10 áreas do Orçamento ganham uma cor fixa, usada como em Parlamento: em "Quanto" a barra é a cor da área; em "O que aconteceu" a área fica só no ponto e a barra mostra o gasto a verde. O Registo UE colore pela categoria oficial.',
+    pro: ['A regra do Parlamento, igual em todo o site: cor de quem no ponto, cor do que aconteceu na barra, nunca as duas na mesma marca.', 'Honesto: só se pinta o que a fonte oficial classifica.'],
+    con: ['As áreas só vivem no Orçamento: contratos e entidades não têm área nos dados.', 'Dez cores é o limite do que se distingue; no telemóvel a legenda ocupa três linhas.'],
+    mount: el => phone(el, { start: ['financas', 'orcamento'], content: (s, x, view) => `${viewSwitch(view)}<p class="sub">Para onde vai o dinheiro</p>${view === 0 ? areaStack(c => AREA_C[c]) + `<ul class="key">${AREAS.map(([c, n]) => `<li style="--c:${AREA_C[c]}"><i></i>${n}</li>`).join('')}</ul>` : spentKey}${areaRows(c => AREA_C[c], view)}
+      <div class="hr">Noutro ecrã · Registo UE</div><p class="sub">Quem faz lobby em Bruxelas</p><div class="hbars">${EU.map(([n, v, c]) => `<div style="--c:${c}"><span>${n}</span><i style="width:${v / 87 * 100}%"></i><b>${v}</b></div>`).join('')}</div>` }),
+    extra: () => `<h4>As 10 cores das áreas</h4><div class="pal">${AREAS.map(([c, n]) => `<span style="--c:${AREA_C[c]}"><i></i>${n}</span>`).join('')}</div>` },
+
+  { name: 'Temas que atravessam secções, com dois sistemas', why: 'Seis temas com a mesma cor no Orçamento e nas comissões de Influência, com a regra do Parlamento: em "Quanto" a barra é a cor do tema; em "O que aconteceu" o tema fica no ponto e a barra mostra o gasto, ou quem foi ouvido.',
+    pro: ['É o "agrupar" entre secções: o rosa de Saúde no Orçamento é o mesmo nas audições da Comissão de Saúde.', 'Só 6 cores, e a mesma regra de dois sistemas que o Parlamento já usa.'],
+    con: ['A regra área → tema e comissão → tema é nossa, não oficial (Agricultura vai para Economia ou Ambiente?).', 'Comissões sem tema (Assuntos Constitucionais, inquéritos) ficam cinzentas; contratos continuam sem tema.'],
+    mount: el => phone(el, { start: ['financas', 'orcamento'], content: (sec, scr, view) => {
+      const col = c => THEMES[AREA_THEME[c]][1];
+      const themed = COMMITTEES.filter(x => x[2]);
+      const hear = view === 0
+        ? `<div class="hbars">${themed.map(([k, n, v, t]) => `<div style="--c:${THEMES[t][1]}"><span>${n.split(',')[0]}</span><i style="width:${v / 141 * 100}%"></i><b>${v}</b></div>`).join('')}</div>`
+        : `<ul class="key">${HEARD.map(([n, c]) => `<li style="--c:${c === 'hatch' ? '#fff' : c}"><i class="${c === 'hatch' ? 'hatch' : ''}"></i>${n}</li>`).join('')}<li><span class="dotk"></span>cor do tema = só o ponto</li></ul>
+           <ul class="hear">${themed.map(([k, n, v, t], i) => { const s = heardSplit(v, i); return `<li style="--c:${THEMES[t][1]}"><span class="sw"></span><span><b>${n.split(',')[0]}</b><span class="seg" style="width:${v / 141 * 100}%">${s.map((m, j) => `<i class="${HEARD[j][1] === 'hatch' ? 'hatch' : ''}" style="flex:${m};background:${HEARD[j][1] === 'hatch' ? '' : HEARD[j][1]}"></i>`).join('')}</span></span><span>${v}</span></li>`; }).join('')}</ul><p class="note">Divisão por grupo ilustrativa; os totais por comissão são reais.</p>`;
+      return `${viewSwitch(view)}<p class="sub">Para onde vai o dinheiro</p>${view === 0 ? areaStack(col) + `<ul class="key">${Object.values(THEMES).map(([n, c]) => `<li style="--c:${c}"><i></i>${n}</li>`).join('')}</ul>` : spentKey}${areaRows(col, view)}
+        <div class="hr">Noutra secção · Audições</div><p class="sub">Quem falou às comissões</p>${hear}`;
+    } }),
+    extra: () => `<h4>As 6 cores dos temas</h4><div class="pal">${Object.values(THEMES).map(([n, c]) => `<span style="--c:${c}"><i></i>${n}</span>`).join('')}</div>` }
+];
+
+const SYMBOLS = [
+  { key: 'traco', name: 'Traço', why: 'Linha de 1,7 px, pontas redondas: o mesmo peso dos ícones de hoje, mas cada desenho pensado para o seu ecrã (o hemiciclo no Parlamento, a balança na Concorrência, as estrelas no Registo UE).',
+    pro: ['O mais leve: não compete com os gráficos.', 'Lê-se bem a 20 px, na fila e na barra.'], con: ['Discreto: o ecrã atual depende do contorno verde, não do símbolo.'] },
+  { key: 'pastilha', name: 'Pastilha', why: 'O símbolo dentro de um quadrado arredondado, como um ícone de app. O atual fica cheio a verde; na barra de baixo, uma cápsula verde-clara marca a secção.',
+    pro: ['O "onde estou" vê-se de longe: um só quadrado cheio na fila.', 'Os cartões dos hubs ficam com cara de app.'], con: ['Mais pesado: 5 quadrados no topo de cada página ocupam mais olhar.'] },
+  { key: 'pontos', name: 'Pontos', why: 'Os mesmos desenhos feitos de pontos, como os lugares do hemiciclo e o estilo dos explicadores. Identidade própria do Relator.',
+    pro: ['Único: liga a navegação ao hemiciclo e aos explicadores.', 'Fica bonito grande, nos cartões dos hubs.'], con: ['Pequeno (barra de baixo) perde detalhe; precisa de 24 px no mínimo.', 'Desenhos finos (Contratos, Oportunidades) ficam menos claros.'] }
+];
+
+const card = (o, i) => `<section class="opt"><h3><span>${i + 1}</span>${o.name}</h3><p class="why">${o.why}</p>${o.pro.map(p => `<p class="pro">${p}</p>`).join('')}${o.con.map(p => `<p class="con">${p}</p>`).join('')}<div class="phone"></div><div class="extra"></div></section>`;
+
+const colours = document.getElementById('colours');
+COLOURS.forEach((o, i) => {
+  colours.insertAdjacentHTML('beforeend', card(o, i));
+  const s = colours.lastElementChild;
+  o.mount(s.querySelector('.phone'));
+  s.querySelector('.extra').innerHTML = o.extra();
+});
+
+const symbols = document.getElementById('symbols');
+SYMBOLS.forEach((o, i) => {
+  symbols.insertAdjacentHTML('beforeend', card(o, i));
+  const s = symbols.lastElementChild;
+  phone(s.querySelector('.phone'), { style: o.key, cls: 's' + (i + 1) });
+  const d = STYLES[o.key];
+  const sheet = (title, list) => `<h5>${title}</h5>` + list.map(([k, l]) => `<div>${o.key === 'pastilha' ? strokeIcon(k) : d(k)}<span>${l}</span></div>`).join('');
+  s.querySelector('.extra').innerHTML = `<h4>Os 19 símbolos</h4><div class="sheet">${sheet('Barra de baixo', TABS)}${Object.values(SECTIONS).map(S => sheet(S.label, S.screens)).join('')}</div>
+    <h4 style="margin-top:14px">No PC (fila de Finanças, com nome)</h4><div class="desk">${SECTIONS.financas.screens.map(([k, l], j) => `<span class="${j === 1 ? 'on' : ''}">${o.key === 'pontos' ? dotIcon(k) : strokeIcon(k)}${l}</span>`).join('')}</div>`;
+});
+</script>
+</body>
+</html>

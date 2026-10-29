@@ -1,10 +1,11 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Vote } from '../../core/models/vote.models';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VoteBarComponent } from './vote-bar.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { StageLineComponent } from '../../shared/stage-line.component';
+import { committeeCode, subOfCommittee, themeChip } from '../../core/themes';
 import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItems } from './vote-receipts';
 
 /**
@@ -36,7 +37,15 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
       @if (!linkTitle()) { <span>{{ date(v.dates.generalidade) }}</span> }
       <!-- Phones: who proposed it takes the place of the number (the vote's page has the number). -->
       @if (linkTitle()) { <span class="by">Proposto por {{ authorText(v) }}</span> }
-      <span class="th">{{ v.theme.name ?? noTheme }}</span>
+      @if (themeDot()) {
+        <!-- Every theme square is a door (docs/design.md §6.6): the chip opens its theme's page, on the committee's sub-theme. -->
+        @if (door(); as d) {
+          <a class="theme-chip" [routerLink]="d.link" [queryParams]="d.query" [style.--tc]="chip().color" [title]="'Ver o tema ' + chip().label"><i aria-hidden="true"></i><span class="sr-only">Tema: </span>{{ chip().label }}</a>
+        } @else {
+          <span class="theme-chip" [class.none]="chip().none" [style.--tc]="chip().color"><i aria-hidden="true"></i><span class="sr-only">Tema: </span>{{ chip().label }}</span>
+        }
+        @if (chip().committee) { <span class="th">{{ chip().committee }}</span> }
+      } @else { <span class="th">{{ v.theme.name ?? noTheme }}</span> }
       <vp-src [items]="items(v)" [title]="v.type.value + ' ' + v.number" />
     </div>
 
@@ -102,6 +111,7 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
     /* A row of a list (.items, styles.css): no box of its own. On the vote's page the title is the page heading. */
     :host { display: block; min-width: 0; container-type: inline-size; }
     .card { display: grid; gap: 8px; min-width: 0; }
+    /* The chip as a door to its theme: no underline; pointed at, the ring of its own colour. */
     .body { display: grid; gap: 8px; min-width: 0; }
     .item-meta b { font-weight: 500; }
     /* In a list: a light box, the result in a tinted column on the left. */
@@ -174,6 +184,14 @@ export class VoteCardComponent {
   readonly compact = input(false);
   /** The group whose page this is: its tag is outlined. */
   readonly highlight = input<string>();
+  /** Lists and the vote page: the theme label (.theme-chip, styles.css) leads the meta line, the committee's short name after it; also on phones. */
+  readonly themeDot = input(true);
+  readonly chip = computed(() => themeChip(this.vote().theme.name, !!this.vote().stage?.end));
+  /** The chip's door: the theme page of the committee's sub-theme (none for a committee with no theme). */
+  readonly door = computed(() => {
+    const s = subOfCommittee(committeeCode(this.vote().theme.name));
+    return s ? { link: ['/tema', s.theme], query: { sub: s.key } } : null;
+  });
 
   readonly positionLabel = POSITION_LABEL;
   readonly noTheme = NO_THEME;

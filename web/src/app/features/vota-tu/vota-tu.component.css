@@ -341,6 +341,12 @@
 .vt .tile small.n { font-size: 12px; color: var(--muted); font-weight: 500; }
 .vt .tile[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); box-shadow: var(--hover-ring); color: var(--green); }
 .vt .tile:disabled { opacity: .45; cursor: default; }
+/* The theme's square (docs/design.md §4.4), in place of the order number until the theme is chosen. */
+.vt .tsq { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; vertical-align: 0; }
+/* Under a chosen theme: "Tudo" or one sub-theme (the site's .choice buttons, squares instead of dots). */
+.vt .tsubs { margin-top: 10px; }
+.vt .tsubs i { border-radius: 2px; }
+.vt .tsubs button:disabled { opacity: .45; cursor: default; }
 .vt .ready { display: grid; gap: 8px; position: sticky; bottom: 0; background: var(--bg); padding: 12px 0 4px; border-top: 1px solid var(--line); z-index: 4; }
 .vt .ready p { font-size: 13px; color: var(--muted); }
 .vt .ready b { color: var(--ink); }

@@ -1,4 +1,6 @@
 import { Component, computed, effect, inject, input, signal, untracked, viewChild, ElementRef } from '@angular/core';
+import { orgColor, sioeType } from '../../core/org-types';
+import { areaTheme, ministryArea } from '../../core/themes';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { DOCUMENT } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -77,6 +79,16 @@ export class EntityComponent {
   readonly shard = computed((): EntityShard | null => this.loaded()?.shard ?? null);
   readonly notFound = computed(() => this.loaded() !== undefined && !this.entity());
   private readonly index = toSignal(this.derived.index$);
+  /**
+   * A public buyer's theme (docs/design.md §6.6, "every theme square is a door"): its NIF → its ministry (tutelas.json, SIOE) → the
+   * budget area that ministry runs → the theme. Only a buyer with a SIOE type loads the map; a supplier or a body without one has none.
+   */
+  private readonly tutelas = toSignal(toObservable(computed(() => !!this.entity()?.buyerType)).pipe(switchMap(b => b ? this.derived.tutelas$ : of(null))));
+  readonly theme = computed(() => {
+    const e = this.entity(), t = this.tutelas(), i = e && t ? t.buyers[e.nif] : undefined;
+    const area = i !== undefined ? ministryArea(t!.ministries[i].name) : null;
+    return area ? areaTheme(area) : null;
+  });
 
   private readonly robots = noIndex(() => this.notFound());
   private readonly title = pageTitle(
@@ -305,6 +317,8 @@ export class EntityComponent {
   }
 
   /* ---------- A terminar and the buyer's type */
+  /** The type of organisation's colour (org-types.ts), as on the Entidades list. */
+  typeColor(sioeKey: string): string { return orgColor(sioeType(sioeKey)); }
   kindLabel(k: number): string { return ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro tipo'][k] ?? ''; }
   /** "em 41 dias" / "em 5 meses (mar 2027)", from the reader's today. */
   endIn(iso: string): string {

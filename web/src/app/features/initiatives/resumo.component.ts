@@ -8,7 +8,8 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
  * A law's plain-language summary (E3), under its official title on /iniciativa/:id and /votacao/:id: a closed fold (details.fold,
  * styles.css) that opens in place. Each sentence links to the PDF page it cites; the label says it is AI and that only the
  * official text counts; the receipt carries the model, the prompt version, the exact prompt and the PDF's fingerprint.
- * A text over the page limit gets one line instead. No entry, or one that failed the checks: nothing at all, never an empty fold.
+ * A text over the page limit gets one line instead, and so does a law Parliament has published no text for (`noText`), so the gap
+ * does not read as a bug. Any other case without a summary (not made yet, or failed the checks): nothing, never an empty fold.
  */
 @Component({
   selector: 'vp-resumo',
@@ -37,6 +38,8 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
         <p class="long">Texto demasiado longo para resumir ({{ e.pages }} páginas).
           <a [href]="e.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
       }
+    } @else if (noText()) {
+      <p class="long">Sem resumo: o Parlamento ainda não publicou o texto desta iniciativa.</p>
     }
   `,
   styles: `
@@ -60,6 +63,9 @@ export class ResumoComponent {
     const e = this.file()?.items[this.iniId()];
     return e && (e.sentences?.length || e.tooLong) ? e : null;
   });
+
+  /** A law Parliament has published no text for: one line saying why there is no summary. */
+  readonly noText = computed(() => this.file()?.noText?.includes(this.iniId()) ?? false);
 
   /** "10 000" never breaks across two lines: a no-break space between digit groups. */
   keepNumbers(text: string): string {

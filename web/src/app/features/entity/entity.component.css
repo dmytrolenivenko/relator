@@ -26,6 +26,9 @@ h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); font-weight: 600; line-height
 .answer { margin: 4px 0 0; font-size: 17px; color: var(--muted); }
 .answer b { color: var(--ink); font-size: 24px; font-weight: 600; }
 .nif { margin: 0; font-size: 15px; color: var(--muted); }
+/* A public buyer's theme (its ministry's budget area): the site's .theme-chip, as a door to the theme page. */
+.th-link { text-decoration: none; vertical-align: 1px; }
+.th-link:hover { filter: brightness(.94); text-decoration: underline; text-underline-offset: 3px; }
 
 /* The clickable rule of the site: white, a border, green text; on hover the border turns green. */
 .btn, .follow {
@@ -148,3 +151,6 @@ textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var
   .foot-more[aria-expanded="true"] { background: var(--green-soft); }
   .foot-more[aria-expanded="true"]::after { transform: rotate(90deg); }
 }
+/* The buyer's type of organisation (org-types.ts) and a contract's way of awarding (--kind-0..3): a square before the words,
+   as on the Entidades and Oportunidades lists (docs/design.md §4.7, §4.2). */
+.type-sq, .kind-sq { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }

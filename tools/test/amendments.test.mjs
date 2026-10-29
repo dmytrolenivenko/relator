@@ -22,14 +22,18 @@ test('states: fixed lists, empty is pending, unknown stops', () => {
   assert.equal(bucketOf('Retirado(a)'), 'notVoted');
   assert.equal(bucketOf(null), PENDING);
   assert.equal(bucketOf('  '), PENDING);
-  assert.throws(() => bucketOf('Aprovado(a) com Alterações'), /unknown Estado/);
+  assert.equal(bucketOf('Admitida'), PENDING);
+  assert.equal(bucketOf('Entrada (via IPA)'), PENDING);
+  // not listed: never stops, never guessed from the wording
+  assert.equal(bucketOf('Aprovado(a) com Alterações'), 'other');
+  assert.equal(bucketOf('Em votação'), 'other');
 });
 
 test('proposer: group, joint, deputies by name, unknown stops', () => {
   assert.deepEqual(proposerOf(am(1, 'CH', ''), SEATS), { key: 'CH', parties: ['CH'], kind: 'group' });
   assert.deepEqual(proposerOf(am(2, 'PSD, CDS-PP', '', 'PSD'), SEATS), { key: 'PSD, CDS-PP', parties: ['PSD', 'CDS-PP'], kind: 'joint' });
   assert.deepEqual(proposerOf(am(3, 'Ana Inventada, Rui Inventado', '', 'PSD'), SEATS), { key: 'deputados:PSD', parties: ['PSD'], kind: 'deputies' });
-  assert.throws(() => proposerOf(am(4, 'XYZ', '', 'XYZ'), SEATS), /not a known group/);
+  assert.deepEqual(proposerOf(am(4, 'XYZ', '', 'XYZ'), SEATS), { key: 'XYZ', parties: [], kind: 'group', unknown: true });
 });
 
 test('summary: counts add up, seat order, approved list, repeated id stops', () => {
@@ -43,16 +47,28 @@ test('summary: counts add up, seat order, approved list, repeated id stops', () 
     am(16, 'L', null)
   ], SEATS);
   assert.deepEqual(s.groups.map(g => g.key), ['PSD', 'PSD, CDS-PP', 'deputados:PSD', 'CH', 'PS', 'L']);
-  assert.deepEqual(s.total, { proposed: 7, approved: 2, partial: 1, rejected: 2, notVoted: 1, pending: 1 });
+  assert.deepEqual(s.total, { proposed: 7, approved: 2, partial: 1, rejected: 2, notVoted: 1, pending: 1, other: 0 });
+  assert.deepEqual(s.warnings, []);
   for (const g of s.groups) {
     const c = g.counts;
-    assert.equal(c.approved + c.partial + c.rejected + c.notVoted + c.pending, c.proposed, g.key);
+    assert.equal(c.approved + c.partial + c.rejected + c.notVoted + c.pending + c.other, c.proposed, g.key);
     assert.equal(Object.values(g.byState).reduce((a, b) => a + b, 0), c.proposed, g.key);
   }
   assert.deepEqual(s.approved.map(a => a.id), ['15', '13', '11']);
   assert.equal(s.approved[0].date, '2025-11-07');
   assert.throws(() => summarise([am(1, 'PS', ''), am(1, 'PS', '')], SEATS), /repeated ID/);
   assert.throws(() => summarise([], SEATS), /no PropostaDeAlteracao/);
+});
+
+test('summary: a new state or proposer never stops the run, is counted as other, kept word for word, and reported', () => {
+  const s = summarise([am(1, 'PS', 'Aprovado(a) com Alterações'), am(2, 'XYZ', 'Admitida'), am(3, 'PS', 'Rejeitado(a) em Comissão')], SEATS);
+  assert.equal(s.total.proposed, 3);
+  assert.equal(s.total.other, 1);
+  assert.equal(s.total.approved, 0, 'an unlisted "Aprovado(a)…" is not published as approved');
+  assert.equal(s.approved.length, 0);
+  assert.equal(s.groups.find(g => g.key === 'PS').byState['Aprovado(a) com Alterações'], 1);
+  assert.equal(s.groups.find(g => g.key === 'XYZ').counts.pending, 1);
+  assert.equal(s.warnings.length, 2);
 });
 
 test('article titles: distinct, one or many, none', () => {

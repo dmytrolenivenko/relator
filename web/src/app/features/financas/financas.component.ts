@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { IconComponent } from '../../core/icon.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { BudgetService } from '../../core/budget.service';
@@ -6,6 +7,8 @@ import { DerivedService } from '../../core/derived.service';
 import { InfoComponent } from '../../core/info.component';
 import { pageTitle } from '../../core/page-title';
 import { SECTIONS } from '../../core/sections';
+import { orgColor, orgTypeKey, sioeType } from '../../core/org-types';
+import { areaColor, areaTheme, ministryArea, ministryColor, themeKey } from '../../core/themes';
 import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { TYPE_SHORT } from '../barometro/barometro.figures';
@@ -13,6 +16,9 @@ import { dec, nf } from '../barometro/barometro.util';
 import { ptDate } from '../votes/vote-receipts';
 import { marketsOf } from './categoria.util';
 import { AREA_SHORT, eurS, sentence, shortName } from './fin-format';
+
+/** Ways of awarding, in the order of the outlook's arrays and of --kind-0..3 (Painel's KIND_SHORT). */
+const KIND_LABEL = ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro'];
 
 /**
  * Finanças: the landing page of the money side, as /influencia. The year's contracts in one line, the one way in most readers
@@ -23,7 +29,8 @@ import { AREA_SHORT, eurS, sentence, shortName } from './fin-format';
 @Component({
   selector: 'vp-financas',
   standalone: true,
-  imports: [RouterLink, MiniVizComponent, RevealDirective, InfoComponent],
+  host: { '[style.--sec]': 'tint' },
+  imports: [RouterLink, IconComponent, MiniVizComponent, RevealDirective, InfoComponent],
   template: `
     <div class="hub">
       <header class="hub-head">
@@ -34,35 +41,35 @@ import { AREA_SHORT, eurS, sentence, shortName } from './fin-format';
       <!-- One card per screen, the whole card one link to it: its name, one number with one line of words, one small chart. -->
       <ul class="hub-cards five" vpReveal>
         <li><a class="hub-card" routerLink="/orcamento">
-          <span class="hub-k">{{ screen('orcamento').label }}</span>
+          <span class="hub-k"><vp-icon name="orcamento" />{{ screen('orcamento').label }}</span>
           @if (orcamento(); as o) {
             <p class="hub-n"><b>{{ o.big }}</b> aprovados para {{ o.year }}</p>
             <div class="hub-viz"><vp-mini-viz [viz]="o.viz" label="As áreas com mais dinheiro no Orçamento" /></div>
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/contratos">
-          <span class="hub-k">{{ screen('contratos').label }}</span>
+          <span class="hub-k"><vp-icon name="contratos" />{{ screen('contratos').label }}</span>
           @if (contratos(); as c) {
             <p class="hub-n"><b>{{ c.big }}</b> dos ministérios em {{ c.year }}@if (c.share !== null) { · {{ c.share }}% do total }</p>
             <div class="hub-viz"><vp-mini-viz [viz]="c.viz" label="Os ministérios que mais gastaram" /></div>
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/entidades">
-          <span class="hub-k">{{ screen('entidades').label }}</span>
+          <span class="hub-k"><vp-icon name="entidades" />{{ screen('entidades').label }}</span>
           @if (entidades(); as e) {
             <p class="hub-n"><b>{{ nf(e.n) }}</b> empresas e organismos</p>
-            <div class="hub-viz"><vp-mini-viz [viz]="e.viz" label="Quem mais vendeu em contratos públicos, 2025 e 2026" /></div>
+            <div class="hub-viz"><vp-mini-viz [viz]="e.viz" label="Quem mais comprou em contratos públicos, 2025 e 2026, por tipo de organismo" /></div>
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/concorrencia">
-          <span class="hub-k">{{ screen('concorrencia').label }}</span>
+          <span class="hub-k"><vp-icon name="concorrencia" />{{ screen('concorrencia').label }}</span>
           @if (concorrencia(); as h) {
             <p class="hub-n"><b>{{ h.big }}</b> sem concurso em {{ h.year }}</p>
             @if (h.viz; as v) { <div class="hub-viz"><vp-mini-viz [viz]="v" label="Sem concurso, por tipo de contrato" /></div> }
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/mercado">
-          <span class="hub-k"><span>{{ screen('oportunidades').label }} <small class="tag">para empresas</small></span></span>
+          <span class="hub-k"><vp-icon name="oportunidades" /><span>{{ screen('oportunidades').label }} <small class="tag">para empresas</small></span></span>
           @if (mercado(); as m) {
             <p class="hub-n"><b>{{ m.big }}</b> a acabar até {{ m.to }}</p>
             <div class="hub-viz"><vp-mini-viz [viz]="m.viz" [label]="'Por mês do fim previsto; o pico em ' + m.peak" /></div>
@@ -82,6 +89,8 @@ import { AREA_SHORT, eurS, sentence, shortName } from './fin-format';
   `
 })
 export class FinancasComponent {
+  /** The section's colour for the symbols on its cards (sections.ts). */
+  readonly tint = SECTIONS.financas.tint;
   private readonly derived = inject(DerivedService);
   readonly date = ptDate;
   readonly nf = nf;
@@ -116,7 +125,7 @@ export class FinancasComponent {
     const top = f.areas.map(a => ({ code: a.code, name: AREA_SHORT[a.code] ?? sentence(a.name.value), v: y.plan.byArea[a.code] ?? 0 }))
       .sort((a, b) => b.v - a.v).slice(0, 3);
     const viz: MiniViz = { kind: 'rows', rows: top.map(a => ({
-      label: a.name, pct: 100 * a.v / y.plan.total, text: `${Math.round(100 * a.v / y.plan.total)}%` })) };
+      label: a.name, pct: 100 * a.v / y.plan.total, text: `${Math.round(100 * a.v / y.plan.total)}%`, color: areaColor(a.code) })) };
     return { big: eurS(y.plan.total * 1e6), year: y.year, viz };
   });
 
@@ -132,20 +141,27 @@ export class FinancasComponent {
     const top = t.ministries.filter(m => m.region === 'republica' && !m.name.includes(' / ')).sort((a, b) => val(b) - val(a)).slice(0, 3);
     if (!top.length) return null;
     const max = Math.max(1, ...top.map(val));
+    // Each ministry in the theme of the budget area it runs (themes.ts AREA_MINISTRIES), as on Orçamento; grey with none.
     const viz: MiniViz = { kind: 'rows', rows: top.map(m => ({
-      label: m.name.replace(/^Ministério d[aeo]s? /, ''), pct: 100 * val(m) / max, text: eurS(val(m)) })) };
+      label: m.name.replace(/^Ministério d[aeo]s? /, ''), pct: 100 * val(m) / max, text: eurS(val(m)), color: ministryColor(m.name) })),
+      key: themeKey(top.map(m => { const a = ministryArea(m.name); return a ? areaTheme(a) : null; })) };
     const all = c ? marketsOf(c, null).nation : null;
     return { big: eurS(total), year: t.year, viz,
       all: all && all.year === t.year ? eurS(all.euros) : '', share: all && all.year === t.year && all.euros > 0 ? Math.round(100 * total / all.euros) : null };
   });
 
-  /** Entidades: how many companies and bodies have a page, and the three that received most (as sellers); read from the head of the list, which holds the biggest sellers. */
+  /**
+   * Entidades: how many companies and bodies have a page, and the three public bodies that bought most, each in the colour of its
+   * type (org-types.ts: SIOE). Read from the head of the list, which holds the biggest buyers. Sellers have no official type.
+   */
   private readonly lista = toSignal(this.derived.entidadesTop$);
   readonly entidades = computed(() => {
     const d = this.lista();
     if (!d?.rows.length) return null;
-    const top = [...d.rows].sort((a, b) => b[5] - a[5] || (a[0] < b[0] ? -1 : 1)).slice(0, 3), max = Math.max(1, top[0][5]);
-    const viz: MiniViz = { kind: 'rows', rows: top.map(x => ({ label: shortName(x[1]), pct: 100 * x[5] / max, text: eurS(x[5]) })) };
+    const top = [...d.rows].sort((a, b) => b[3] - a[3] || (a[0] < b[0] ? -1 : 1)).slice(0, 3), max = Math.max(1, top[0][3]);
+    const type = (x: (typeof top)[number]) => d.withTypes ? sioeType(d.types[x[8]]?.key) : null;
+    const viz: MiniViz = { kind: 'rows', rows: top.map(x => ({ label: shortName(x[1]), pct: 100 * x[3] / max, text: eurS(x[3]), color: orgColor(type(x)) })),
+      key: orgTypeKey(top.map(type)) };
     return { n: d.total, viz };
   });
 
@@ -156,13 +172,14 @@ export class FinancasComponent {
     const b = this.barometro(), c = this.categorias(), n = c ? marketsOf(c, null).nation : null;
     if (!b?.items.B2 || n?.direct == null) return null;
     const rows = b.items.B2.values.filter(v => v.year === n.year && v.n > 0);
+    // A rate to look at twice, so brick (--warn), never the size green (docs/design.md §2).
     const viz: MiniViz | null = rows.length ? { kind: 'rows', rows: rows.map(v => ({ label: TYPE_SHORT[v.category] ?? v.label, pct: 100 * v.direct / v.n,
-      text: `${dec(100 * v.direct / v.n)}%` })) } : null;
+      text: `${dec(100 * v.direct / v.n)}%`, color: 'var(--warn)' })) } : null;
     const t = c!.total.find(x => x.year === n.year);
     return { big: `${dec(n.direct)}%`, viz, year: n.year, of: t?.ofContracts ? `${nf(t.direct)} de ${nf(t.ofContracts)} contratos` : null };
   });
 
-  /** Oportunidades: the contracts ending in the next 12 months, one column per month. */
+  /** Oportunidades: the contracts ending in the next 12 months, one column per month, stacked by way of awarding (--kind-0..3, as Painel). */
   readonly mercado = computed(() => {
     const o = this.agenda()?.outlook;
     if (!o?.months?.length) return null;
@@ -170,7 +187,9 @@ export class FinancasComponent {
     const lab = (k: string) => MON[+k.slice(5, 7) - 1] + ' ' + k.slice(2, 4);
     const tot = o.months.map(m => m.euros.reduce((t, v) => t + v, 0)), max = Math.max(1, ...tot), top = tot.indexOf(Math.max(...tot));
     const viz: MiniViz = { kind: 'cols', axis: [lab(o.months[0].month), lab(o.months.at(-1)!.month)], cols: o.months.map((m, i) => ({
-      h: 100 * tot[i] / max, tone: i === top ? 'hi' as const : undefined, title: lab(m.month) + ': ' + eurS(tot[i]) })) };
+      h: 100 * tot[i] / max, title: lab(m.month) + ': ' + eurS(tot[i]),
+      segs: tot[i] > 0 ? m.euros.map((v, k) => ({ share: v / tot[i], color: `var(--kind-${k})` })) : undefined })),
+      key: KIND_LABEL.map((label, k) => ({ label, color: `var(--kind-${k})` })) };
     return { big: eurS(o.total.euros), contracts: o.total.contracts, to: lab(o.months.at(-1)!.month), peak: lab(o.months[top].month), viz };
   });
 

@@ -6,6 +6,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { SwitchComponent } from '../../shared/switch.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { NO_THEME } from './vote-receipts';
+import { NO_THEME_FILTER, ThemeFilter, matchesCommitteeName, themeFilterLabel } from '../../core/themes';
 
 const WEEKS = 12;
 const DAY = 864e5;
@@ -17,8 +18,8 @@ const long = (iso: string) => `${+iso.slice(8, 10)} de ${LONG[+iso.slice(5, 7) -
 const span = (a: string, b: string) => a === b ? short(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8, 10)}–${short(b)}` : `${short(a)} – ${short(b)}`;
 const shift = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString().slice(0, 10);
 
-/** What a click asks the list below to show (every value is one of the list's own filters). */
-export interface WeekPick { from: string; to: string; result: 'all' | 'Aprovado' | 'Rejeitado'; kind?: 'lei' | 'recomendacao'; theme?: string }
+/** What a click asks the list below to show (every value is one of the list's own filters; the theme is the page's, kept as it is). */
+export interface WeekPick { from: string; to: string; result: 'all' | 'Aprovado' | 'Rejeitado'; kind?: 'lei' | 'recomendacao' }
 
 type View = 'result' | 'kind';
 
@@ -39,8 +40,9 @@ const PARTS: Record<View, Part[]> = {
 /**
  * /votacoes, under the title: the last 12 weeks with votes as vertical bars, the newest highlighted. A week = 7 days
  * ending on the newest vote in the file, then the 7 before, and so on; weeks with no vote (recesses) are skipped.
- * Two views (Resultado: aprovadas / rejeitadas; Tipo: laws / resolutions) and a theme to narrow to. Clicking a part
- * (or a week's date) sets the list's filters to exactly those votes and scrolls to it: the list shows the bar's number.
+ * Two views (Resultado: aprovadas / rejeitadas; Tipo: laws / resolutions). The theme is the page's own filter (docs/design.md
+ * §6.6), not a control of its own: the bars count what the list's Tema keeps. Clicking a part (or a week's date) sets the list's
+ * other filters to exactly those votes and scrolls to it: the list shows the bar's number.
  */
 @Component({
   selector: 'vp-week',
@@ -54,15 +56,9 @@ const PARTS: Record<View, Part[]> = {
           <h2 id="week-title">{{ recent() ? 'Esta semana no Parlamento' : 'A última semana de votações' }}</h2>
           <vp-src [src]="src()" label="Votações por semana" [value]="last.total" />
         </div>
-        <!-- What the bars show (tabs; a dropdown on phones), and a theme to narrow them to. -->
+        <!-- What the bars show (tabs; a dropdown on phones). The theme is the page's filter, under the list's Tema. -->
         <div class="controls">
           <vp-switch class="views" label="Ver" [options]="views" [value]="view()" [tabsOnPhone]="true" (pick)="view.set($any($event))" />
-          <label class="theme"><span class="sr-only">Tema</span>
-            <select [value]="theme()" (change)="theme.set($any($event.target).value)">
-              <option value="all">Todos os temas</option>
-              @for (t of themes(); track t.id) { <option [value]="t.id" [selected]="t.id === theme()">{{ t.name }}</option> }
-            </select>
-          </label>
         </div>
         <!-- The total leads the date line (the newest date under the chart opens them all); each part opens the list (.wk-tile, styles.css). -->
         <div class="wk-sum">
@@ -97,18 +93,14 @@ const PARTS: Record<View, Part[]> = {
           @if (view() === 'result') { <li><i class="approved"></i>Aprovadas</li><li><i class="rejected"></i>Rejeitadas</li> }
           @else { <li><i class="ok"></i>Projetos e propostas de lei</li><li><i class="no"></i>Projetos de resolução</li> }
         </ul>
-        <p class="hint">Cada barra é uma semana de votações@if (themeName()) { sobre o tema «{{ themeName() }}» }. Clica numa barra para ver essas votações na lista abaixo.</p>
+        <p class="hint">Cada barra é uma semana de votações@if (themeName()) { sobre o tema «{{ themeName() }}»}. Clica numa barra para ver essas votações na lista abaixo.</p>
       </section>
     }
   `,
   styles: `
     .week { display: grid; gap: 12px; }
-    /* Tabs on the left, the theme on the right; on a phone each takes the whole width. */
-    .controls { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; }
     .views { flex: 1 1 auto; }
-    .theme { flex: 0 1 300px; min-width: 0; }
-    .theme select { width: 100%; }
-    @media (max-width: 560px) { .views, .theme { flex: 1 1 100%; } }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
     /* Phones: one number (the newest bar's) and three dates (first, middle, newest); the bars say the rest, a tap opens the list. */
     @media (max-width: 560px) {
@@ -121,21 +113,16 @@ const PARTS: Record<View, Part[]> = {
 })
 export class WeekComponent {
   readonly file = input.required<VotesFile>();
+  /** The page's theme filter (Votações' Tema), and its own extra "no committee named". */
+  readonly filter = input<ThemeFilter>(NO_THEME_FILTER);
+  readonly noCommittee = input(false);
   readonly pick = output<WeekPick>();
 
   readonly views = [{ key: 'result', label: 'Resultado' }, { key: 'kind', label: 'Tipo' }];
   readonly view = signal<View>('result');
-  /** A theme id, 'none' (no committee named) or 'all'. */
-  readonly theme = signal('all');
   readonly parts = computed(() => PARTS[this.view()]);
 
-  /** The themes with at least one vote, in the file's order, then "no committee". */
-  readonly themes = computed(() => {
-    const used = new Set(this.file().votes.map(v => v.theme.id ?? 'none'));
-    return [...this.file().themes.filter(t => used.has(t.id)), ...(used.has('none') ? [{ id: 'none', name: NO_THEME }] : [])];
-  });
-  readonly themeName = computed(() => this.themes().find(t => t.id === this.theme())?.name ?? '');
-
+  readonly themeName = computed(() => this.noCommittee() ? NO_THEME : themeFilterLabel(this.filter())?.label ?? '');
   readonly weeks = computed(() => {
     const dated = this.file().votes.filter(v => v.dates.generalidade);
     if (!dated.length) return null;
@@ -147,10 +134,10 @@ export class WeekComponent {
       const from = shift(to, -6);
       if (dates.some(d => d >= from && d <= to)) found.unshift({ from, to });
     }
-    const th = this.theme(), parts = this.parts();
+    const parts = this.parts(), tf = this.filter(), none = this.noCommittee();
     return found.map(({ from, to }) => {
       const all = dated.filter(v => v.dates.generalidade! >= from && v.dates.generalidade! <= to);
-      const votes = th === 'all' ? all : all.filter(v => (v.theme.id ?? 'none') === th);
+      const votes = all.filter(v => none ? !v.theme.id : matchesCommitteeName(v.theme.name, tf));
       const days = [...new Set(all.map(v => v.dates.generalidade!))].sort();
       const on = days.length ? 'de ' + (days.length === 1 ? long(days[0]) : days.slice(0, -1).map(long).join(', ') + ' e ' + long(days.at(-1)!)) : '';
       return {
@@ -164,9 +151,9 @@ export class WeekComponent {
     });
   });
 
-  /** A click: that week (every type unless a part says one), the theme, and the part's own filter. */
+  /** A click: that week (every type unless a part says one) and the part's own filter; the page keeps its theme. */
   go(w: { from: string; to: string }, p: Partial<WeekPick>): void {
-    this.pick.emit({ from: w.from, to: w.to, result: 'all', ...(this.theme() !== 'all' ? { theme: this.theme() } : {}), ...p });
+    this.pick.emit({ from: w.from, to: w.to, result: 'all', ...p });
   }
 
   /** The middle column, whose date a phone keeps. */

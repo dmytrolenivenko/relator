@@ -115,17 +115,22 @@ export const isCurrent = entry => entry.model === MODEL && entry.promptVersion =
  *         (an older summary stays, labelled with the model that made it); no download at all;
  *   make: a law in the window with a link and no current entry for that link (new, its text was replaced, or the model
  *         or prompt was changed on purpose);
- *   drop: a stored entry whose law has another link, no link, or is gone.
+ *   drop: a stored entry whose law has another link, no link, or is gone;
+ *   noText: a law in the window that Parliament has published no text for (IniLinkTexto empty). Nothing can be summarised, and the
+ *           page says so instead of showing a gap that reads as a bug. Worked out afresh every run; it needs no stored state.
  */
 export function plan(allLaws, stored, today) {
-  const keep = [], make = [], drop = [];
+  const keep = [], make = [], drop = [], noText = [];
   const byId = new Map(allLaws.map(l => [l.id, l]));
   for (const id of Object.keys(stored)) {
     const law = byId.get(id);
     if (!law || law.link !== stored[id].link) drop.push(id);
   }
   for (const law of allLaws) {
-    if (!law.link) continue;
+    if (!law.link) {
+      if (inWindow(law.lastMove, today)) noText.push(law.id);
+      continue;
+    }
     const entry = stored[law.id]?.link === law.link ? stored[law.id] : null;
     const moved = inWindow(law.lastMove, today);
     // An entry the API never saw (too long, not a PDF) has no model: it stands until its link changes.
@@ -136,7 +141,7 @@ export function plan(allLaws, stored, today) {
   }
   // Most recent first: when the run's cap is reached, what moved last is what gets a summary today.
   make.sort((a, b) => (b.lastMove ?? '').localeCompare(a.lastMove ?? '') || a.id.localeCompare(b.id));
-  return { keep, make, drop };
+  return { keep, make, drop, noText: noText.sort((a, b) => Number(a) - Number(b)) };
 }
 
 /** File name of a saved API answer: the same PDF bytes, model and prompt always give the same name. */

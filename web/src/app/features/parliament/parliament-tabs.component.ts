@@ -14,7 +14,8 @@ type Tab = 'partidos' | 'deputados' | 'votacoes' | 'iniciativas';
   styles: `
     :host { display: block; }
     h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
-    @media (max-width: 560px) { h1 { font-size: 28px; line-height: 1.15; } }
+    /* Phones: the strip of symbols above names the screen; the title stays for screen readers only (as in fin-head). */
+    @media (max-width: 720px) { h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
   `
 })
 export class ParliamentTabsComponent {

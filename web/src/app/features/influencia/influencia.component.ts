@@ -1,9 +1,12 @@
 import { Component, computed, inject } from '@angular/core';
+import { IconComponent } from '../../core/icon.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { InfluenceService } from '../../core/influence.service';
 import { pageTitle } from '../../core/page-title';
+import { euType, orgColor, orgTypeKey } from '../../core/org-types';
 import { SECTIONS } from '../../core/sections';
+import { THEMES, THEME_GREY, Theme, committeeTheme, committeeThemeByName, themeKey } from '../../core/themes';
 import { fold } from '../../core/text';
 import { InfluenceFile } from '../../core/models/influence.models';
 import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
@@ -42,13 +45,14 @@ function heardOn(f: InfluenceFile, test: (id: string) => boolean): Map<string, {
  * Influência: the landing page of "who influences", built as /financas. One line that answers (what is open to everyone today),
  * one card per screen in the order of the strip
  * (five), the same shape as Finanças' (.hub-cards.five): its name, one number, and three one-line rows that answer it with names —
- * who was heard on most laws, what is open to your opinion, who spoke most, who declares most in Brussels, the law's next dates.
+ * the laws in force by theme, what is open to your opinion, who spoke most, who declares most in Brussels, the law's next dates.
  * The whole card is one link to its screen; nothing inside it is a link of its own.
  */
 @Component({
   selector: 'vp-influencia',
   standalone: true,
-  imports: [RouterLink, MiniVizComponent, RevealDirective],
+  host: { '[style.--sec]': 'tint' },
+  imports: [RouterLink, IconComponent, MiniVizComponent, RevealDirective],
   template: `
     <div class="hub">
       <header class="hub-head">
@@ -61,35 +65,35 @@ function heardOn(f: InfluenceFile, test: (id: string) => boolean): Map<string, {
 
       <ul class="hub-cards five" vpReveal>
         <li><a class="hub-card" routerLink="/leis">
-          <span class="hub-k">{{ screen('leis').label }}</span>
+          <span class="hub-k"><vp-icon name="leis" />{{ screen('leis').label }}</span>
           @if (leis(); as l) {
             <p class="hub-n"><b>{{ nf(l.n) }}</b> leis em vigor desta legislatura</p>
-            <div class="hub-viz"><vp-mini-viz [viz]="l.viz" label="As entidades ouvidas sobre mais leis em vigor" /></div>
+            <div class="hub-viz"><vp-mini-viz [viz]="l.viz" label="As leis em vigor por tema, os três temas com mais" /></div>
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/em-discussao">
-          <span class="hub-k">{{ screen('em-discussao').label }}</span>
+          <span class="hub-k"><vp-icon name="em-discussao" />{{ screen('em-discussao').label }}</span>
           @if (discussao(); as d) {
             <p class="hub-n"><b>{{ nf(d.n) }}</b> ainda no Parlamento · {{ d.cap }}</p>
             <div class="hub-viz"><vp-mini-viz [viz]="d.viz" [label]="d.cap" /></div>
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/audicoes">
-          <span class="hub-k">{{ screen('audicoes').label }}</span>
+          <span class="hub-k"><vp-icon name="audicoes" />{{ screen('audicoes').label }}</span>
           @if (audicoes(); as a) {
             <p class="hub-n"><b>{{ nf(a.n) }}</b> audições e audiências</p>
-            <div class="hub-viz"><vp-mini-viz [viz]="a.viz" label="As organizações e pessoas ouvidas mais vezes nas comissões" /></div>
+            <div class="hub-viz"><vp-mini-viz [viz]="a.viz" label="As organizações e pessoas ouvidas mais vezes nas comissões, por tema da comissão" /></div>
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/registo-ue">
-          <span class="hub-k">{{ screen('registo-ue').label }}</span>
+          <span class="hub-k"><vp-icon name="registo-ue" />{{ screen('registo-ue').label }}</span>
           @if (eu(); as e) {
             <p class="hub-n"><b>{{ nf(e.n) }}</b> organizações portuguesas</p>
-            <div class="hub-viz"><vp-mini-viz [viz]="e.viz" label="As organizações que declaram gastar mais em representação de interesses, por ano" /></div>
+            <div class="hub-viz"><vp-mini-viz [viz]="e.viz" label="As organizações que declaram gastar mais em representação de interesses, por ano, por tipo de organização" /></div>
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/lei-do-lobby">
-          <span class="hub-k"><span>{{ screen('lei-do-lobby').label }} <small class="tag">o que vem aí</small></span></span>
+          <span class="hub-k"><vp-icon name="lei-do-lobby" /><span>{{ screen('lei-do-lobby').label }} <small class="tag">o que vem aí</small></span></span>
           @if (next) {
             <p class="hub-n"><b>{{ nf(days) }}</b> {{ days === 1 ? 'dia' : 'dias' }} até ao próximo passo</p>
           } @else { <p class="hub-n">A lei está toda em vigor.</p> }
@@ -122,6 +126,8 @@ function heardOn(f: InfluenceFile, test: (id: string) => boolean): Map<string, {
   `
 })
 export class InfluenciaComponent {
+  /** The section's colour for the symbols on its cards (sections.ts). */
+  readonly tint = SECTIONS.influencia.tint;
   private readonly influence = inject(InfluenceService);
   readonly file = toSignal(this.influence.file$);
   private readonly euFile = toSignal(this.influence.eu$);
@@ -148,8 +154,12 @@ export class InfluenciaComponent {
   readonly leis = computed(() => {
     const f = this.file(), laws = this.laws();
     if (!f || !laws) return null;
-    const ids = new Set(laws.filter(inForce).map(l => l.id));
-    return { n: ids.size, viz: nameRows(heardOn(f, id => ids.has(id)), unit('lei', 'leis')) };
+    // Each law in force once, in the theme of its first committee (themes.ts); the three themes with most laws.
+    const live = laws.filter(inForce), by = new Map<Theme | null, number>();
+    for (const l of live) { const t = committeeThemeByName(l.committees[0]); by.set(t, (by.get(t) ?? 0) + 1); }
+    const top = [...by].sort((a, b) => b[1] - a[1]).slice(0, 3), max = Math.max(1, top[0]?.[1] ?? 1), words = unit('lei', 'leis');
+    const viz: MiniViz = { kind: 'rows', rows: top.map(([t, n]) => ({ label: t?.label ?? 'Sem tema', pct: 100 * n / max, text: words(n), color: t?.color ?? THEME_GREY })) };
+    return { n: live.length, viz };
   });
 
   /**
@@ -166,8 +176,10 @@ export class InfluenciaComponent {
     open.splice(3);
     if (!open.length) return { n: ids.size, cap: 'quem foi mais ouvido', viz: nameRows(heardOn(f, id => ids.has(id)), unit('projeto', 'projetos')) };
     const left = (to: string) => daysBetween(this.today, to) + 1, max = Math.max(...open.map(c => left(c.to!)));
+    // Each consultation in the theme of its committee (themes.ts), named in the key.
     const viz: MiniViz = { kind: 'rows', rows: open.map(c => ({ label: shortTitle(f.initiatives[c.ini].title), pct: 100 * left(c.to!) / max,
-      text: `até ${shortDate(c.to!).slice(0, -5)}` })) };
+      text: `até ${shortDate(c.to!).slice(0, -5)}`, color: committeeThemeByName(c.committee)?.color ?? THEME_GREY })),
+      key: themeKey(open.map(c => committeeThemeByName(c.committee))) };
     return { n: ids.size, cap: `${nf(all)} ${all === 1 ? 'aberta' : 'abertas'} à sua opinião`, viz };
   });
 
@@ -175,12 +187,20 @@ export class InfluenciaComponent {
   readonly audicoes = computed(() => {
     const f = this.file();
     if (!f) return null;
-    const all = [...f.audicoes, ...f.audiencias], by = new Map<string, { name: string; n: number }>();
+    // Who spoke most; each bar split by the theme of the committees that heard them (themes.ts), in the legend's order.
+    const all = [...f.audicoes, ...f.audiencias], by = new Map<string, { name: string; n: number; themes: Map<Theme | null, number> }>();
     for (const r of all) if (r.g === 'outros') for (const name of new Set(r.who.map(shortName))) {
-      const k = fold(name), e = by.get(k);
-      if (e) e.n++; else by.set(k, { name, n: 1 });
+      const k = fold(name), t = committeeTheme(r.c);
+      let e = by.get(k);
+      if (!e) by.set(k, e = { name, n: 0, themes: new Map() });
+      e.n++; e.themes.set(t, (e.themes.get(t) ?? 0) + 1);
     }
-    return { n: all.length, viz: nameRows(by, unit('vez', 'vezes')) };
+    const top = [...by.values()].sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, 'pt')).slice(0, 3), max = Math.max(1, top[0]?.n ?? 1);
+    const order = [...THEMES, null], words = unit('vez', 'vezes');
+    const viz: MiniViz = { kind: 'rows', rows: top.map(e => ({ label: e.name, pct: 100 * e.n / max, text: words(e.n),
+      segs: order.filter(t => e.themes.has(t)).map(t => ({ share: e.themes.get(t)! / e.n, color: t?.color ?? THEME_GREY })) })),
+      key: themeKey(top.flatMap(e => [...e.themes.keys()])) };
+    return { n: all.length, viz };
   });
 
   /** Laws open to everyone's opinion today (CONSULTATION_RULE): the lede's answer. */
@@ -196,7 +216,9 @@ export class InfluenciaComponent {
     const value = (c: { abs?: number; min?: number; max?: number } | null) => c ? c.abs ?? c.min ?? c.max ?? 0 : 0;
     const top = e.rows.filter(r => value(r.costs) > 0).sort((a, b) => value(b.costs) - value(a.costs) || a.name.localeCompare(b.name, 'pt')).slice(0, 3);
     const max = Math.max(1, value(top[0]?.costs ?? null));
-    const viz: MiniViz = { kind: 'rows', rows: top.map(r => ({ label: shortName(r.name), pct: 100 * value(r.costs) / max, text: moneyShort(r.costs) ?? '' })) };
+    // Each organisation in the colour of its type (org-types.ts: the register's category).
+    const viz: MiniViz = { kind: 'rows', rows: top.map(r => ({ label: shortName(r.name), pct: 100 * value(r.costs) / max, text: moneyShort(r.costs) ?? '',
+      color: orgColor(euType(r.category)) })), key: orgTypeKey(top.map(r => euType(r.category))) };
     return { n: e.rows.length, viz };
   });
 

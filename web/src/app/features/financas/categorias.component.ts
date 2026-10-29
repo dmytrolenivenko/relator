@@ -22,6 +22,7 @@ import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { LENSES, Lens, LensKey, Nation, categoryReceipts, findings, lensOf, marketsOf } from './categoria.util';
 import { eurS, catShort } from './fin-format';
 import { LIST_PAGE } from '../../core/list-page';
+import { ThemePickComponent } from '../../shared/theme-pick.component';
 
 /** "acima de todas as categorias", "acima da mediana": the preposition joins the article. */
 const joinDe = (w: string, ref: string): string => ref.startsWith('a ') ? `${w} da ${ref.slice(2)}` : ref.startsWith('o ') ? `${w} do ${ref.slice(2)}` : `${w} de ${ref}`;
@@ -39,7 +40,7 @@ const FOLD = LIST_PAGE;
 @Component({
   selector: 'vp-categorias',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent],
+  imports: [NgTemplateOutlet, RouterLink, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="categorias" [files]="[file()]">
@@ -106,6 +107,8 @@ const FOLD = LIST_PAGE;
                 <option value="asc" [selected]="dir() === 'asc'">Ordenar: menor primeiro</option>
               </select>
             </label>
+            <!-- The site's theme filter, switched off: CPV says what was bought, not what for (docs/design.md §6.6). -->
+            <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
             @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
           </vp-filter-sheet></div>
           <p class="hits" role="status">
@@ -123,7 +126,7 @@ const FOLD = LIST_PAGE;
                   @if (r.v === null) {
                     <span class="few">poucos casos para medir</span>
                   } @else {
-                    <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="r.pct"></i>@if (r.tick !== null) { <i class="tick" [style.left]="'calc(' + r.tick + '% - 1.5px)'"></i> }</span>
+                    <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="r.pct" [style.background]="warnLens() ? 'var(--warn)' : null"></i>@if (r.tick !== null) { <i class="tick" [style.left]="'calc(' + r.tick + '% - 1.5px)'"></i> }</span>
                     <span class="rank-value">{{ lens().text(r.v) }}</span>
                   }
                 </button>
@@ -152,6 +155,7 @@ const FOLD = LIST_PAGE;
   styleUrl: './rows.phone.css',
   styles: `
     :host { display: block; }
+    .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
     .peek { display: grid; gap: 14px; margin-top: 14px; }
     .peek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .peek-head h3 { margin: 0; font-size: 17px; color: var(--ink); }
@@ -266,7 +270,7 @@ export class CategoriasComponent {
     return [...head, ...extra];
   });
 
-  /** Lenses that read a rate to be looked at twice (not value, not growth): the map turns from green to brick. */
+  /** Lenses that read a rate to be looked at twice (not value, not growth): the map and the list turn from green to brick. */
   readonly warnLens = computed(() => !['valor', 'crescimento'].includes(this.lens().key));
   /** One bar per measured category, in the list's order and under its filters. */
   readonly bars = computed((): BarItem[] => this.ranked().filter(r => r.v !== null).map(r => ({

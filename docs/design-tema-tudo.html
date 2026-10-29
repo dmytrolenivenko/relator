@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tema: tudo junto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Tokens: design.md §4.1, §4.2; section tints §4.5 (navigation only: the layer headings link to the screens). */
+:root { color-scheme: light; --bg:#FFFFFF; --band:#F5F7F5; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC;
+  --green:#046A38; --green-2:#4A7F63; --green-soft:#EEF5F0; --red:#DA291C; --pos-f:#2E8540; --pos-c:#C0392B; --radius:10px;
+  --t-parl:#046A38; --t-fin:#6B5D49; --t-inf:#5F5168; --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+html { background: #ECEFED; scroll-padding-top: 120px; }
+body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.55; color: var(--ink); background: #ECEFED; }
+button { font-family: inherit; }
+h1, h2, h3 { letter-spacing: -.02em; line-height: 1.12; font-weight: 600; }
+a { color: var(--green); text-underline-offset: 3px; }
+svg.i { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sq { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+
+/* Mock frame */
+.mock { max-width: 1180px; margin: 0 auto; padding: 20px 20px 0; }
+.mock h1 { margin: 0; font-size: 22px; }
+.mock p { margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 920px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 9px; background: #fff; border: 1px solid var(--line); margin-top: 10px; }
+.seg button { border: 0; background: none; padding: 5px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.seg button.on { background: var(--ink); color: #fff; }
+.site { max-width: 1180px; margin: 14px auto 60px; background: var(--bg); border-radius: 14px; overflow: clip; box-shadow: 0 1px 2px rgb(20 30 25 / .08), 0 8px 24px rgb(20 30 25 / .06); }
+
+/* Shell (§6.3) with option 2: TEMAS in the menu */
+.flag { height: 5px; display: flex; } .flag i:first-child { flex: 2; background: var(--green); } .flag i:last-child { flex: 3; background: var(--red); }
+.top { display: flex; align-items: center; gap: 22px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 800; font-size: 19px; letter-spacing: -.03em; color: var(--ink); text-decoration: none; }
+.brand em { color: var(--green); font-style: normal; }
+.menu { display: flex; gap: 18px; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.menu a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.menu a.on { border-bottom-color: var(--green); }
+.vota { margin-left: auto; background: var(--green); color: #fff; border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+.mag { width: 34px; height: 34px; border: 1px solid var(--line-strong); border-radius: 6px; display: grid; place-items: center; color: var(--green); }
+main { padding: 18px 28px 40px; }
+.trail { font-size: 13px; color: var(--muted); } .trail a { text-decoration: none; }
+
+/* Identity + key facts (detail page, §6.5) */
+.idn h1 { margin: 6px 0 0; font-size: clamp(30px, 5vw, 46px); display: flex; align-items: center; gap: 12px; }
+.idn h1 .sq { width: 18px; height: 18px; border-radius: 3px; }
+.idn .q { margin: 4px 0 0; font-size: 18px; color: var(--muted); max-width: 62ch; }
+.comms { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.comms span { display: inline-flex; gap: 6px; align-items: center; }
+.follow { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 7px 14px; background: #fff; color: var(--green); font-weight: 600; font-size: 14px; }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 18px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.strip a { padding: 10px 14px; border-left: 1px solid var(--line); min-width: 0; text-decoration: none; color: inherit; }
+.strip a:first-child { border-left: 0; padding-left: 0; }
+.strip a:hover b { color: var(--green); }
+.strip b { display: block; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+.strip span { font-size: 13px; color: var(--muted); }
+
+/* Jump bar: sticky, one chip per layer */
+.jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; flex-wrap: wrap; margin: 16px -28px 0; padding: 8px 28px; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.jump a { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 10px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: var(--ink); background: #fff; }
+.jump a svg { font-size: 16px; }
+.jump a:hover { border-color: var(--green); color: var(--green); }
+
+/* Layers and blocks */
+.layer { margin-top: 30px; scroll-margin-top: 60px; }
+.layer > h2 { margin: 0; display: flex; align-items: center; gap: 10px; font-size: clamp(22px, 3vw, 28px); padding-bottom: 8px; border-bottom: 1px solid var(--line-strong); }
+.layer > h2 svg { font-size: 24px; }
+.layer > h2 small { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 36px; }
+.block { min-width: 0; }
+.block h3 { margin: 18px 0 0; font-size: 15.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.block h3 svg { font-size: 17px; }
+.block h3 small { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.more { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 600; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.meta { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.ttl { font-size: 14.5px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.ttl a { color: var(--ink); text-decoration: none; } .ttl a:hover { color: var(--green); text-decoration: underline; }
+.result { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 11.5px; font-weight: 600; }
+.result.ok { color: var(--pos-f); background: #EAF4EC; } .result.no { color: var(--pos-c); background: #F8EAE8; }
+.ptag { display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: 4px; background: var(--band); font-size: 12px; color: var(--ink); }
+.why { display: inline-flex; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 4px; background: var(--band); color: var(--ink); }
+.steps { display: inline-flex; gap: 2px; vertical-align: middle; } .steps i { width: 12px; height: 5px; border-radius: 2px; background: var(--line); } .steps i.d { background: var(--green-2); } .steps i.n { background: var(--green); }
+.hbars { display: grid; grid-template-columns: minmax(110px, 42%) minmax(0, 1fr) auto; grid-auto-flow: row dense; gap: 7px 10px; align-items: center; margin-top: 10px; font-size: 13.5px; }
+.hbars .lab { display: flex; align-items: center; gap: 7px; min-width: 0; overflow-wrap: anywhere; line-height: 1.25; }
+.track { height: 12px; background: var(--band); border-radius: 3px; position: relative; }
+.fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; transform-origin: left; animation: grow .55s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(var(--i, 0) * 30ms); }
+.tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.val { font-size: 13px; text-align: right; white-space: nowrap; }
+.hbars .lab { grid-column: 1; } .hbars .track { grid-column: 2; } .hbars .val { grid-column: 3; }
+.note { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+.wk { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; align-items: end; height: 120px; margin-top: 12px; }
+.wk-col { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-width: 0; }
+.wk-n { text-align: center; font-size: 11px; color: var(--muted); }
+.wk-stack { display: flex; flex-direction: column; border-radius: 3px 3px 0 0; overflow: hidden; transform-origin: bottom; animation: rise .5s cubic-bezier(.2,.8,.3,1) both; animation-delay: calc(var(--i) * 20ms); }
+.wk-seg { border-top: 2px solid #fff; } .wk-seg:first-child { border-top: 0; }
+.wk-d { text-align: center; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.wk-col:last-child .wk-d { color: var(--ink); font-weight: 600; }
+.wk-col:not(:last-child) .wk-stack { opacity: .72; }
+.key { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+.key span { display: inline-flex; align-items: center; gap: 5px; }
+@keyframes rise { from { transform: scaleY(0); } } @keyframes grow { from { transform: scaleX(0); } }
+.now { margin-top: 22px; background: var(--band); border-radius: var(--radius); padding: 14px 18px 8px; }
+.now h2 { margin: 0; font-size: 20px; display: flex; gap: 10px; align-items: baseline; }
+.now h2 small { font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.now .items li:last-child { border-bottom: 0; }
+.nothem { margin-top: 30px; padding: 12px 16px; background: var(--band); border-radius: var(--radius); font-size: 13.5px; color: var(--muted); }
+.nothem b { color: var(--ink); }
+.updated { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.next { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.next a { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line-strong); border-radius: 6px; padding: 6px 12px; text-decoration: none; font-weight: 600; font-size: 14px; }
+.next a:hover { box-shadow: var(--hover-ring); border-color: var(--green); }
+
+@media (max-width: 920px) { .menu { display: none; } }
+@media (max-width: 720px) { .blocks { grid-template-columns: minmax(0, 1fr); } .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip a:nth-child(odd) { border-left: 0; padding-left: 0; } .strip a:nth-child(n+3) { border-top: 1px solid var(--line); } .strip b { font-size: 19px; } }
+@media (max-width: 560px) { main { padding: 12px 16px 30px; } .jump { margin: 12px -16px 0; padding: 8px 16px; flex-wrap: nowrap; overflow-x: auto; } .jump a { flex: none; }
+  .mock { padding: 14px 12px 0; } .site { border-radius: 0; margin-top: 10px; } .hbars { grid-template-columns: minmax(0, 1fr) auto; } .hbars .lab { grid-column: 1; } .hbars .val { grid-column: 2; } .hbars .track { grid-column: 1 / -1; margin-top: -4px; }
+  .wk-col:nth-last-child(even) .wk-d { visibility: hidden; } .layer > h2 small { display: none; } .strip a:last-child { grid-column: 1 / -1; border-top: 1px solid var(--line); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="mock">
+  <h1>Página de tema: tudo sobre um assunto, num sítio</h1>
+  <p>Entradas: <b>2</b> (TEMAS no menu, Procurar no telemóvel) + <b>1</b> (cada quadrado de tema no site leva aqui). A página junta, por tema, um bloco de cada ecrã que tem tema: Parlamento, Influência e Finanças. Cada bloco termina em "Ver todas ›", que abre o ecrã completo já filtrado (<code>?tema=social</code>). Dados reais de 29-10-2026.</p>
+  <div class="seg" id="themeSeg"></div>
+</div>
+
+<div class="site">
+  <div class="flag"><i></i><i></i></div>
+  <div class="top"><a class="brand">Relator<em>.pt</em></a><nav class="menu"><a>Parlamento</a><a>Finanças</a><a>Influência</a><a class="on">Temas</a></nav><span class="vota">Vota tu!</span><span class="mag"><svg class="i" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span></div>
+  <main id="page"></main>
+</div>
+
+<script src="design-temas-data.js"></script>
+<script>
+const D = window.TEMAS;
+const ICON = {
+  parlamento: '<path d="M2.5 18a9.5 9.5 0 0 1 19 0z"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/>',
+  financas: '<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.3a3.6 3.6 0 1 0 0 5.4M8.6 11h4.4M8.6 13h4.4"/>',
+  influencia: '<circle cx="12" cy="12" r="2.8"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>',
+  partidos: '<path d="M6.5 21V3.5"/><path d="M6.5 4.5h11l-2.5 3.75 2.5 3.75h-11z"/>',
+  votacoes: '<rect x="8" y="3.5" width="8" height="8" rx="1"/><rect x="4" y="11" width="16" height="9.5" rx="2"/><path d="M9.5 14.5h5"/>',
+  iniciativas: '<rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M12 8.5v7M8.5 12h7"/>',
+  orcamento: '<circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5M12 12l6 6"/>',
+  contratos: '<rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  entidades: '<rect x="5.5" y="5" width="13" height="15.5" rx="1.5"/><path d="M9 9h2M13 9h2M9 13h2M13 13h2"/><path d="M3 20.5h18"/>',
+  leis: '<path d="M3.5 5.5h6a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 0-2.5-2.5h-6z"/><path d="M20.5 5.5h-6A2.5 2.5 0 0 0 12 8v12a2.5 2.5 0 0 1 2.5-2.5h6z"/>',
+  'em-discussao': '<path d="M4 5h16v11h-9l-4.5 3.5V16H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>',
+  audicoes: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4"/>'
+};
+const PARTY = { 'PSD':'#F28C1E','CH':'#1F2A6B','PS':'#E8559A','IL':'#14A6DE','L':'#8CBF3F','PCP':'#D7141A','CDS-PP':'#0A6FC2','BE':'#8E1537','PAN':'#0B6E4F','JPP':'#29B3A6' };
+const MES = ['jan.','fev.','mar.','abr.','mai.','jun.','jul.','ago.','set.','out.','nov.','dez.'];
+const GROUP = { governo: 'Governo', peticao: 'Peticionários', outros: 'Ordens, associações e outros', externo: 'Parlamentos estrangeiros' };
+const ic = (k, tint) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true" ${tint ? `style="color:${tint}"` : ''}>${ICON[k]}</svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' })[c]);
+const nf = (n, d = 0) => n.toLocaleString('pt-PT', { minimumFractionDigits: d, maximumFractionDigits: d });
+const meur = m => m >= 1000 ? nf(m / 1000, 1) + ' mil M€' : m >= 10 ? nf(m) + ' M€' : nf(m, 1) + ' M€';
+const eur = e => meur(e / 1e6);
+const date = s => s ? s.split('-').reverse().join('-') : '—';
+const sq = c => `<i class="sq" style="background:${c}"></i>`;
+const ptag = p => `<span class="ptag"><i class="dot" style="background:${PARTY[p] || '#8A948E'}"></i>${esc(p)}</span>`;
+const res = r => `<span class="result ${r === 'Aprovado' ? 'ok' : 'no'}">${esc(r)}</span>`;
+const steps = (i, n) => `<span class="steps">${Array.from({ length: n }, (_, k) => `<i class="${k < i - 1 ? 'd' : k === i - 1 ? 'n' : ''}"></i>`).join('')}</span>`;
+const bars = (rows, color) => { const max = Math.max(...rows.map(r => r.v), 1);
+  return `<div class="hbars">${rows.map((r, i) => `<div class="lab">${r.mark || ''}${esc(r.l)}</div><div class="val">${r.txt}</div><div class="track"><div class="fill" style="--i:${i};width:${r.v / max * 100}%;background:${r.c || color}"></div>${r.tick != null ? `<div class="tick" style="left:${r.tick / max * 100}%"></div>` : ''}</div>`).join('')}</div>`; };
+const block = (icon, tint, title, small, body, more) => `<div class="block"><h3>${ic(icon, tint)}${title}<small>${small}</small></h3>${body}${more ? `<a class="more" href="#">${more} ›</a>` : ''}</div>`;
+const empty = s => `<p class="note">${s}</p>`;
+let T = D.themes[0];
+
+function render() {
+  const t = T, key = t.key, plan = t.areas.reduce((n, a) => n + a.plan, 0), spent = t.areas.reduce((n, a) => n + a.spent, 0);
+  const mmax = Math.max(...t.months.map(m => m.a + m.r), 1);
+  const now = [
+    ...t.open.map(x => ({ why: `Em consulta até ${date(x.to)}`, meta: `${esc(x.type)} ${esc(x.number)}`, title: x.title })),
+    ...t.laws.slice(0, 2).map(x => ({ why: 'Lei aprovada', meta: `${esc(x.number)} · ${date(x.date)}`, title: x.title })),
+    ...t.moving.list.slice(0, 1).map(x => ({ why: 'Na especialidade', meta: `${esc(x.number)} · ${steps(x.step, x.of)}`, title: x.title }))
+  ].slice(0, 5);
+
+  document.getElementById('page').innerHTML = `
+  <div class="trail"><a href="#">Temas</a> › ${esc(t.label)}</div>
+  <div class="idn"><h1>${sq(t.color)}${esc(t.label)}</h1>
+    <p class="q">Tudo o que o Parlamento decide, quem é ouvido e quanto se gasta em ${esc(t.label.toLowerCase())}.</p>
+    <div class="comms">${t.committees.map(c => `<span>${sq(t.color)}${esc(c.name)}</span>`).join('')}</div>
+    <span class="follow">Seguir este tema</span></div>
+  <div class="strip">
+    <a href="#parlamento"><b>${nf(t.counts.votes)}</b><span>votações</span></a>
+    <a href="#parlamento"><b>${nf(t.moving.total)}</b><span>iniciativas a andar</span></a>
+    <a href="#influencia"><b>${nf(t.counts.laws)}</b><span>leis aprovadas</span></a>
+    <a href="#influencia"><b>${nf(t.counts.hearings)}</b><span>audições</span></a>
+    <a href="#financas"><b>${meur(plan)}</b><span>Orçamento 2026</span></a></div>
+  <nav class="jump"><a href="#agora">Agora</a><a href="#parlamento">${ic('parlamento', 'var(--t-parl)')}Parlamento</a><a href="#influencia">${ic('influencia', 'var(--t-inf)')}Influência</a><a href="#financas">${ic('financas', 'var(--t-fin)')}Finanças</a></nav>
+
+  <section class="now" id="agora"><h2>O mais importante agora <small>por regra fixa: consultas abertas · leis aprovadas · o que está na especialidade</small></h2>
+    <ul class="items">${now.map(x => `<li><div class="meta"><span class="why">${x.why}</span>${x.meta}</div><div class="ttl"><a href="#">${esc(x.title)}</a></div></li>`).join('')}</ul></section>
+
+  <section class="layer" id="parlamento"><h2>${ic('parlamento', 'var(--t-parl)')}Parlamento<small>o que se propõe e como se vota</small></h2>
+    <div class="blocks">
+      ${block('votacoes', 'var(--t-parl)', 'Votações', `${t.counts.approved} de ${t.counts.votes} aprovadas`,
+        `<div class="wk">${t.months.map((m, i) => `<div class="wk-col" style="--i:${i}"><div class="wk-n">${m.a + m.r}</div><div class="wk-stack" style="height:${(m.a + m.r) / mmax * 85}px"><div class="wk-seg" style="flex:${m.a};background:var(--pos-f)"></div><div class="wk-seg" style="flex:${m.r};background:var(--pos-c)"></div></div><div class="wk-d">${MES[+m.m.slice(5) - 1]}</div></div>`).join('')}</div>
+         <div class="key"><span><i class="sq" style="background:var(--pos-f)"></i>Aprovadas</span><span><i class="sq" style="background:var(--pos-c)"></i>Rejeitadas</span><span>por mês, na generalidade</span></div>
+         <ul class="items">${t.latest.slice(0, 3).map(x => `<li><div class="meta">${x.kind === 'lei' ? 'Lei' : 'Recomendação'} · ${esc(x.number)} · ${date(x.date)} · ${res(x.result)}</div><div class="ttl"><a href="#">${esc(x.title)}</a></div></li>`).join('')}</ul>`,
+        `Ver em Votações (${t.counts.votes})`)}
+      ${block('iniciativas', 'var(--t-parl)', 'Iniciativas a andar', `${t.moving.total} aprovadas na generalidade`,
+        (t.moving.total ? bars(t.moving.stages.map(([l, n]) => ({ l, v: n, txt: nf(n), c: 'var(--green-2)' }))) +
+          `<ul class="items">${t.moving.list.map(x => `<li><div class="meta">${esc(x.number)} · ${steps(x.step, x.of)} etapa ${x.step} de ${x.of}</div><div class="ttl"><a href="#">${esc(x.title)}</a></div></li>`).join('')}</ul>` : empty('Nenhuma iniciativa a andar neste tema.')),
+        `Ver em Iniciativas (${t.moving.total})`)}
+      ${block('partidos', 'var(--t-parl)', 'Quem propõe', 'votações por autor',
+        bars(t.authors.slice(0, 6).map(a => ({ l: a.party, mark: `<i class="dot" style="background:${PARTY[a.party]}"></i>`, v: a.n, txt: `${a.n} · ${a.ok} aprovadas`, c: 'var(--green-2)' }))) +
+        `<p class="note">${t.others ? `Mais ${t.others} do Governo, dos Açores, da Madeira ou de cidadãos. ` : ''}Cores dos partidos indicativas, escolhidas pelo Relator.pt.</p>`, 'Ver em Partidos')}
+    </div></section>
+
+  <section class="layer" id="influencia"><h2>${ic('influencia', 'var(--t-inf)')}Influência<small>o que já é lei, o que se discute, quem foi ouvido</small></h2>
+    <div class="blocks">
+      ${block('leis', 'var(--t-inf)', 'Leis aprovadas', `${t.lawsAll} em votação final`,
+        t.laws.length ? `<ul class="items">${t.laws.slice(0, 4).map(x => `<li><div class="meta">${esc(x.number)} · ${date(x.date)} · ${x.authors.map(a => PARTY[a] ? ptag(a) : esc(a)).join(' ')}</div><div class="ttl"><a href="#">${esc(x.title)}</a></div>${x.stage ? `<div class="meta">${esc(x.stage)}</div>` : ''}</li>`).join('')}</ul>` : empty('Nenhuma lei aprovada em votação final.'),
+        `Ver em Leis (${t.lawsAll})`)}
+      ${block('em-discussao', 'var(--t-inf)', 'Em discussão', `${t.consultOpen} consultas abertas · ${t.counts.opinions} pareceres pedidos`,
+        t.open.length ? `<ul class="items">${t.open.slice(0, 4).map(x => `<li><div class="meta">Consulta pública até <b style="color:var(--ink)">${date(x.to)}</b> · ${esc(x.number)}</div><div class="ttl"><a href="#">${esc(x.title)}</a></div></li>`).join('')}</ul>` : empty(`Nenhuma consulta pública aberta hoje. ${t.counts.consultations} consultas e ${t.counts.opinions} pareceres pedidos nesta legislatura.`),
+        'Ver em Em discussão')}
+      ${block('audicoes', 'var(--t-inf)', 'Quem foi ouvido', `${t.counts.hearings} audições e audiências`,
+        bars(Object.entries(t.groups).sort((a, b) => b[1] - a[1]).map(([g, n]) => ({ l: GROUP[g] || g, v: n, txt: nf(n), c: 'var(--green-2)' }))) +
+        `<ul class="items">${t.lastHeard.slice(0, 3).map(h => `<li><div class="meta">${date(h.date)} · ${esc(h.c)}</div><div class="ttl">${esc(h.who)}</div></li>`).join('')}</ul>`,
+        `Ver em Audições (${t.counts.hearings})`)}
+    </div></section>
+
+  <section class="layer" id="financas"><h2>${ic('financas', 'var(--t-fin)')}Finanças<small>quanto custa e quem recebe</small></h2>
+    <div class="blocks">
+      ${block('orcamento', 'var(--t-fin)', 'Orçamento de 2026', `${meur(spent)} gastos até ${MES[t.spentUntil - 1]}`,
+        bars(t.areas.map(a => ({ l: a.name, mark: sq(a.color), v: a.plan, tick: a.spent, txt: meur(a.plan), c: a.color }))) + `<p class="note">Barra: aprovado. Traço: gasto até ${MES[t.spentUntil - 1]}.</p>`, 'Ver no Orçamento')}
+      ${block('contratos', 'var(--t-fin)', 'Contratos dos ministérios', '2026',
+        bars(t.ministries.map(m => ({ l: m.name.replace('Ministério d', 'M. d'), mark: sq(t.areas.find(a => a.code === m.area)?.color), v: m.euros, txt: eur(m.euros), c: t.areas.find(a => a.code === m.area)?.color }))) +
+        (t.ministries.length < t.areas.length ? `<p class="note">${t.areas.filter(a => !t.ministries.some(m => m.area === a.code)).map(a => a.name).join(', ')}: nenhum ministério com este nome no SIOE, por isso sem contratos ligados.</p>` : '') +
+        `<p class="note" style="margin-top:12px"><b style="color:var(--ink)">O que se compra</b> (2025)</p>` + bars(t.divisions.slice(0, 3).map(d => ({ l: d.name, v: d.euros, txt: eur(d.euros), c: 'var(--green-2)' }))),
+        'Ver em Contratos')}
+      ${block('entidades', 'var(--t-fin)', 'Quem compra e quem vende', '2025, por valor',
+        `<p class="note"><b style="color:var(--ink)">Organismos que mais compram</b></p>` + bars(t.bodies.slice(0, 3).map(b => ({ l: b.name, v: b.euros, txt: eur(b.euros), c: 'var(--green-2)' }))) +
+        `<p class="note" style="margin-top:12px"><b style="color:var(--ink)">Fornecedores que mais recebem</b></p>` + bars(t.suppliers.slice(0, 3).map(b => ({ l: b.name, v: b.euros, txt: eur(b.euros), c: 'var(--green-2)' }))),
+        'Ver em Entidades')}
+    </div></section>
+
+  <div class="nothem"><b>Sem tema nos dados oficiais:</b> Registo UE, Lei do lobby, Concorrência e Oportunidades. Os ficheiros não dizem a que assunto pertencem, por isso não aparecem aqui; nada é adivinhado.</div>
+  <h3 style="margin:26px 0 0;font-size:17px">Outros temas</h3>
+  <div class="next">${D.themes.filter(x => x !== t).map(x => `<a href="#" data-k="${x.key}">${sq(x.color)}${esc(x.label)}</a>`).join('')}</div>
+  <p class="updated">Tema = a comissão que o Parlamento marcou como competente; o dinheiro, as áreas do Orçamento (COFOG) desse tema e os ministérios que as tutelam. Cores escolhidas pelo Relator.pt. Fontes: Iniciativas, Composição de Órgãos, Orçamento do Estado, Portal BASE, SIOE.</p>`;
+  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('on', b.dataset.k === t.key));
+}
+document.getElementById('themeSeg').innerHTML = D.themes.map(t => `<button data-k="${t.key}">${sq(t.color)}${esc(t.label)}</button>`).join('');
+document.addEventListener('click', e => { const k = e.target.closest('[data-k]'); if (k) { e.preventDefault(); T = D.themes.find(t => t.key === k.dataset.k); render(); window.scrollTo(0, 0); } });
+const h = location.hash.slice(1); if (D.themes.some(t => t.key === h)) T = D.themes.find(t => t.key === h);
+render();
+</script>
+</body>
+</html>

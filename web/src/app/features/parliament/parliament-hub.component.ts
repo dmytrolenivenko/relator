@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { IconComponent } from '../../core/icon.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { pageTitle } from '../../core/page-title';
@@ -6,6 +7,7 @@ import { PartiesService } from '../../core/parties.service';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { SECTIONS } from '../../core/sections';
 import { SummaryService } from '../../core/summary.service';
+import { THEMES, THEME_GREY, committeeThemeByName, themeChip, themeKey } from '../../core/themes';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { ptDate } from '../votes/vote-receipts';
 
@@ -19,7 +21,8 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
 @Component({
   selector: 'vp-parliament-hub',
   standalone: true,
-  imports: [RouterLink, RevealDirective],
+  host: { '[style.--sec]': 'tint' },
+  imports: [RouterLink, IconComponent, RevealDirective],
   template: `
     <div class="hub">
       <header class="hub-head">
@@ -30,7 +33,7 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
       <ul class="hub-cards" vpReveal>
         <!-- Partidos: the seats as one bar, in the official order of the groups -->
         <li><a class="hub-card" routerLink="/partidos">
-          <span class="hub-k">{{ screen('partidos').label }}</span>
+          <span class="hub-k"><vp-icon name="partidos" />{{ screen('partidos').label }}</span>
           <p class="hub-n">@if (groups().length) { <b>{{ groups().length }}</b> grupos parlamentares }</p>
           <div class="hub-viz">
             <div class="mv-strip" role="img" [attr.aria-label]="seatsText()">
@@ -44,7 +47,7 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
 
         <!-- Deputados: one dot per seat, coloured by group -->
         <li><a class="hub-card" routerLink="/deputados">
-          <span class="hub-k">{{ screen('deputados').label }}</span>
+          <span class="hub-k"><vp-icon name="deputados" />{{ screen('deputados').label }}</span>
           <p class="hub-n">@if (seats(); as s) { <b>{{ nf(s) }}</b> lugares }</p>
           <div class="hub-viz">
             <div class="mv-dots" role="img" [attr.aria-label]="seatsText()">
@@ -55,24 +58,27 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
 
         <!-- Votações: how many votes each committee had -->
         <li><a class="hub-card" routerLink="/votacoes">
-          <span class="hub-k">{{ screen('votacoes').label }}</span>
+          <span class="hub-k"><vp-icon name="votacoes" />{{ screen('votacoes').label }}</span>
           <p class="hub-n">@if (summary(); as s) { <b>{{ nf(s.numbers.votes.value) }}</b> votações na generalidade }</p>
           <div class="hub-viz">
             <div class="mv-cols" role="img" [attr.aria-label]="themesText()">
-              @for (t of themes(); track t.key; let i = $index) { <i class="grow-y" [style.height.%]="t.h" [style.--i]="i" [attr.title]="t.name + ': ' + t.n"></i> }
+              @for (t of themes(); track t.key; let i = $index) { <i class="grow-y c" [style.--mv-c]="t.color" [style.height.%]="t.h" [style.--i]="i" [attr.title]="t.name + ': ' + t.n"></i> }
             </div>
-            <div class="mv-axis"><span>Por comissão parlamentar</span>@if (themes().length) { <span>a maior: {{ topTheme() }}</span> }</div>
+            <div class="mv-axis"><span>Por comissão, agrupadas por tema</span>@if (themes().length) { <span>a maior: {{ topTheme() }}</span> }</div>
+            <span class="mv-key" aria-hidden="true">@for (k of themesKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }</span>
           </div>
         </a></li>
 
         <!-- Iniciativas: the laws approved last -->
         <li><a class="hub-card" routerLink="/iniciativas" [queryParams]="{ resultado: 'final-aprovado' }">
-          <span class="hub-k">{{ screen('iniciativas').label }}</span>
+          <span class="hub-k"><vp-icon name="iniciativas" />{{ screen('iniciativas').label }}</span>
           <p class="hub-n">@if (summary(); as s) { <b>{{ nf(s.numbers.approved.value) }}</b> leis aprovadas na votação final global }</p>
           <div class="hub-viz">
             <ol class="latest">
               @for (a of approved(); track a.iniId; let i = $index) {
-                <li class="fade" [style.--i]="i"><span class="d">{{ date(a.finalDate.value) }}</span><span class="t">{{ a.title.value }}</span></li>
+                <li class="fade" [style.--i]="i"><span class="d">{{ date(a.finalDate.value) }}</span><span class="t">{{ a.title.value }}</span>
+                  @if (a.theme; as th) { @let c = chip(th.name); <span class="theme-chip" [class.none]="c.none" [style.--tc]="c.color"><i aria-hidden="true"></i><span class="sr-only">Tema: </span>{{ c.label }}</span> }
+                </li>
               }
             </ol>
           </div>
@@ -95,6 +101,9 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
     .latest li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 13.5px; line-height: 1.35; }
     .latest .d { font-size: 12px; color: var(--muted); }
     .latest .t { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* Each law's theme (themes.ts themeChip), as on the Iniciativas list: the label in the third column. */
+    .latest li:has(.theme-chip) { grid-template-columns: auto minmax(0, 1fr) auto; }
+    .latest .theme-chip { font-size: 11px; padding: 1px 7px; }
     .note { margin: 0; font-size: 12.5px; color: var(--muted); }
     /* Phones: compact cards. The seat bar without its legend of tags (Partidos below has them), the two newest laws
        in full instead of four cut mid-word. */
@@ -102,13 +111,16 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
       .hub-head h1 { font-size: 28px; }
       .tags { display: none; }
       .latest li:nth-child(n + 3) { display: none; }
-      .latest li { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 14px; }
+      .latest li, .latest li:has(.theme-chip) { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 14px; }
+      .latest .theme-chip { justify-self: start; margin-top: 4px; }
       .latest .t { white-space: normal; }
       .note { font-size: 13px; }
     }
   `
 })
 export class ParliamentHubComponent {
+  /** The section's colour for the symbols on its cards (sections.ts). */
+  readonly tint = SECTIONS.parlamento.tint;
   private readonly title = pageTitle(
     () => 'Parlamento',
     () => 'Partidos, deputados, votações e iniciativas da Assembleia da República, lidos dos ficheiros oficiais, com a fonte de cada número.'
@@ -132,8 +144,16 @@ export class ParliamentHubComponent {
   readonly themes = computed(() => {
     const ts = (this.summary()?.themes ?? []).filter(t => t.count.value > 0);
     const max = Math.max(1, ...ts.map(t => t.count.value));
-    return ts.map((t, i) => ({ key: t.id ?? 'none-' + i, name: (t.name ?? 'Sem comissão').trim(), n: t.count.value, h: 100 * t.count.value / max }));
+    // Each committee in its theme's colour (themes.ts), grouped by theme in the legend's order, biggest first; no theme last.
+    const rank = (n: string | null) => { const t = committeeThemeByName(n); return t ? THEMES.indexOf(t) : THEMES.length; };
+    return [...ts].sort((a, b) => rank(a.name) - rank(b.name) || b.count.value - a.count.value).map((t, i) => {
+      const th = committeeThemeByName(t.name);
+      return { key: t.id ?? 'none-' + i, name: (t.name ?? 'Sem comissão').trim(), n: t.count.value, h: 100 * t.count.value / max, theme: th, color: th?.color ?? THEME_GREY };
+    });
   });
+  /** A law's theme label: the laws here are approved, so one without a committee has ended without one. */
+  chip(name: string | null) { return themeChip(name, true); }
+  readonly themesKey = computed(() => themeKey(this.themes().map(t => t.theme)));
   readonly topTheme = computed(() => { const t = [...this.themes()].sort((a, b) => b.n - a.n)[0]; return t ? nf(t.n) : ''; });
   readonly themesText = computed(() => 'Votações por comissão: ' + this.themes().map(t => `${t.name} ${t.n}`).join('; '));
 

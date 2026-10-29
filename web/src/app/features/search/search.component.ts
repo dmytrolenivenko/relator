@@ -14,6 +14,11 @@ import { todayIso } from '../influencia/influencia.util';
 import { VotesService } from '../../core/votes.service';
 import { ptDate } from '../votes/vote-receipts';
 import { VoteCardComponent } from '../votes/vote-card.component';
+import { NO_THEME_FILTER, THEMES, THEME_SUBS, ThemeFilter, committeeCode, matchesCommitteeName, matchesMinistry, ministryArea, readThemeFilter, subOfCommittee, themeFilterOn, themeFilterParams } from '../../core/themes';
+import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
+
+/** The theme picker's keys an item counts under ('social', 'social:saude'), from its sub-theme. */
+const pickKeys = (s: { theme: string; key: string } | undefined): string[] => s ? [s.theme, `${s.theme}:${s.key}`] : [];
 
 /** Votes shown here; the rest are one click away on /votacoes with the same search. */
 const VOTE_LIMIT = 15;
@@ -30,7 +35,7 @@ const LAW_LIMIT = 10;
 @Component({
   selector: 'vp-search',
   standalone: true,
-  imports: [RouterLink, VoteCardComponent],
+  imports: [RouterLink, VoteCardComponent, ThemePickComponent, ThemeActiveComponent],
   template: `
     <h1>Procurar</h1>
     <label class="box">
@@ -44,13 +49,30 @@ const LAW_LIMIT = 10;
         <a routerLink="/partidos">Partidos</a><a routerLink="/deputados">Deputados</a><a routerLink="/votacoes">Votações</a>
         <a routerLink="/iniciativas">Iniciativas</a><a routerLink="/entidades">Empresas</a><a routerLink="/leis">Leis</a>
       </nav>
+      <!-- The six themes (docs/design.md §6.2: on a phone, Temas lives here). -->
+      <nav class="temas" aria-labelledby="h-temas">
+        <h2 id="h-temas">Temas</h2>
+        <ul>
+          @for (t of themes; track t.key) {
+            <li><a [routerLink]="['/tema', t.key]"><i [style.background]="t.color"></i><span>{{ t.label }}</span><span class="chev" aria-hidden="true">›</span></a></li>
+          }
+        </ul>
+      </nav>
     }
 
     @if (q()) {
       @if (loading()) {
         <p class="note" data-loading>A carregar…</p>
       } @else {
-        <p class="note" role="status">{{ total() }} {{ total() === 1 ? 'resultado' : 'resultados' }} para «{{ query().trim() }}»</p>
+        <div class="filter-row">
+          <div class="theme-field"><span class="theme-label">Tema</span>
+            <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" (themeChange)="setTheme($event)" />
+          </div>
+        </div>
+        <p class="note" role="status"><vp-theme-active [value]="themeF()" (clear)="setTheme(noTheme)" /> {{ total() }} {{ total() === 1 ? 'resultado' : 'resultados' }} para «{{ query().trim() }}»</p>
+        @if (themeOn() && hiddenNoTheme()) {
+          <p class="note">{{ hiddenNoTheme() }} {{ hiddenNoTheme() === 1 ? 'resultado sem tema não aparece' : 'resultados sem tema não aparecem' }}: só as votações e leis (pela comissão) e os organismos de um ministério têm tema.</p>
+        }
 
         @if (parties().length) {
           <section>
@@ -97,7 +119,7 @@ const LAW_LIMIT = 10;
               }
             </ul>
             @if (laws().length > lawLimit) {
-              <a class="more" routerLink="/em-discussao" [queryParams]="{ q: query().trim() }">Ver as {{ laws().length }} leis em Influência ›</a>
+              <a class="more" routerLink="/em-discussao" [queryParams]="moreParams()">Ver as {{ laws().length }} leis em Influência ›</a>
             }
           </section>
         }
@@ -111,7 +133,7 @@ const LAW_LIMIT = 10;
               }
             </ol>
             @if (votes().length > voteLimit) {
-              <a class="more" routerLink="/votacoes" [queryParams]="{ q: query().trim() }">Ver as {{ votes().length }} votações em Votações ›</a>
+              <a class="more" routerLink="/votacoes" [queryParams]="moreParams()">Ver as {{ votes().length }} votações em Votações ›</a>
             }
           </section>
         }
@@ -143,6 +165,18 @@ const LAW_LIMIT = 10;
     .hits a:hover b { color: var(--green); text-decoration: underline; }
     .hits b { font-weight: 600; line-height: 1.4; text-wrap: pretty; }
     .hits small { font-size: 12.5px; color: var(--muted); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .filter-row .theme-field { width: min(100%, 320px); }
+    /* The six themes: one row each, the theme's square, its name, a chevron (docs/design.md §6.2). */
+    .temas { display: grid; gap: 4px; }
+    .temas h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted); }
+    .temas ul { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+    .temas a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
+    .temas a:hover span:not(.chev) { color: var(--green); text-decoration: underline; }
+    .temas i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+    .temas .chev { margin-left: auto; color: var(--green); font-size: 18px; font-weight: 400; }
+    .temas a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 3px; }
+    @media (min-width: 561px) { .temas ul { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; } }
   `
 })
 export class SearchComponent implements AfterViewInit {
@@ -160,25 +194,39 @@ export class SearchComponent implements AfterViewInit {
   readonly q = computed(() => fold(this.query().trim()));
   readonly loading = computed(() => !this.partiesFile() || !this.deputiesFile() || !this.votesFile());
 
-  readonly parties = computed(() => {
+  /** The six themes, for the list under the field (each opens /tema/<key>). */
+  readonly themes = THEMES;
+  readonly noTheme = NO_THEME_FILTER;
+  /**
+   * The theme filter (docs/design.md §6.6), ?tema=&sub= in the address. It keeps what has a theme of its own: a vote or a law
+   * by its competent committee, a public body by its ministry (tutelas.json). Parties, deputies, companies and bodies with no
+   * ministry have none, so a chosen theme hides them, and a line says how many.
+   */
+  readonly themeF = signal<ThemeFilter>(NO_THEME_FILTER);
+  readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+
+  private readonly allParties = computed(() => {
     const q = this.q();
     return q ? (this.partiesFile()?.parties ?? []).filter(p => fold(p.code).includes(q) || fold(p.name.value).includes(q)) : [];
   });
+  readonly parties = computed(() => this.themeOn() ? [] : this.allParties());
 
-  readonly deputies = computed(() => {
+  private readonly allDeputies = computed(() => {
     const q = this.q();
     return q ? (this.deputiesFile()?.deputies ?? [])
       .filter(d => fold(d.name.value).includes(q))
       .sort((a, b) => a.name.value.localeCompare(b.name.value, 'pt')) : [];
   });
+  readonly deputies = computed(() => this.themeOn() ? [] : this.allDeputies());
 
   /** Newest first; a vote recorded under several initiatives appears under each, as on /votacoes. */
-  readonly votes = computed(() => {
+  private readonly allVotes = computed(() => {
     const q = this.q();
     return q ? (this.votesFile()?.votes ?? [])
       .filter(v => fold(v.title.value).includes(q) || fold(v.number).includes(q))
       .sort((a, b) => (b.dates.generalidade ?? '').localeCompare(a.dates.generalidade ?? '')) : [];
   });
+  readonly votes = computed(() => { const f = this.themeF(); return this.allVotes().filter(v => matchesCommitteeName(v.theme.name, f)); });
 
   /** Party codes in the official order, for each vote's positions. */
   readonly voteParties = computed(() => this.votesFile()?.parties ?? []);
@@ -198,8 +246,20 @@ export class SearchComponent implements AfterViewInit {
     if (!digits && !key) return [];
     return this.entityNames().filter(e => digits ? e.nif.startsWith(text) : e.key.includes(key)).sort((a, b) => a.name.localeCompare(b.name, 'pt'));
   });
-  readonly entityMatches = computed(() => this.entityHits().length);
-  readonly entities = computed(() => this.entityHits().slice(0, ENTITY_LIMIT));
+  /** Each public buyer's ministry (~150 KB), fetched with the company index: a body's theme is its ministry's. */
+  private readonly tutelas = toSignal(toObservable(this.wantEntities).pipe(
+    filter(Boolean), take(1), switchMap(() => this.derived.tutelas$)
+  ));
+  private ministryOf(nif: string): string | null {
+    const t = this.tutelas(), i = t?.buyers[nif];
+    return t && i !== undefined ? t.ministries[i]?.name ?? null : null;
+  }
+  private readonly themedEntityHits = computed(() => {
+    const f = this.themeF();
+    return themeFilterOn(f) ? this.entityHits().filter(e => matchesMinistry(this.ministryOf(e.nif), f)) : this.entityHits();
+  });
+  readonly entityMatches = computed(() => this.themedEntityHits().length);
+  readonly entities = computed(() => this.themedEntityHits().slice(0, ENTITY_LIMIT));
 
   /** The Influência file (~1.6 MB) is fetched, like the company index, only once the reader has typed 3 characters. */
   private readonly influence = inject(InfluenceService);
@@ -207,10 +267,40 @@ export class SearchComponent implements AfterViewInit {
     filter(Boolean), take(1), switchMap(() => this.influence.file$)
   ));
   private readonly allLaws = computed(() => { const f = this.influenceFile(); return f ? lawsOf(f, todayIso()) : []; });
-  readonly laws = computed(() => {
+  private readonly lawHits = computed(() => {
     const q = this.q();
     return q && this.wantEntities() ? this.allLaws().filter(l => l.hay.includes(q)) : [];
   });
+  /** A law passes when any of its committees is in the theme. */
+  readonly laws = computed(() => {
+    const f = this.themeF();
+    return themeFilterOn(f) ? this.lawHits().filter(l => l.committees.some(c => matchesCommitteeName(c, f))) : this.lawHits();
+  });
+
+  /** The picker's keys of every hit that has a theme, before the theme filter (a law with two committees counts once per key). */
+  private readonly hitKeys = computed(() => {
+    const ofCommittee = (name: string | null) => pickKeys(subOfCommittee(committeeCode(name)));
+    const ofEntity = (nif: string) => { const m = this.ministryOf(nif), a = m ? ministryArea(m) : null; return pickKeys(a ? THEME_SUBS.find(s => s.area === a) : undefined); };
+    return [
+      ...this.allVotes().map(v => ofCommittee(v.theme.name)),
+      ...this.lawHits().map(l => [...new Set(l.committees.flatMap(ofCommittee))]),
+      ...this.entityHits().map(e => ofEntity(e.nif))
+    ];
+  });
+  readonly themeCounts = computed(() => {
+    const m = new Map<string, number>();
+    for (const keys of this.hitKeys()) for (const k of keys) m.set(k, (m.get(k) ?? 0) + 1);
+    return m;
+  });
+  /** Hits with no theme of their own, hidden while a theme is chosen. */
+  readonly hiddenNoTheme = computed(() => this.allParties().length + this.allDeputies().length + this.hitKeys().filter(k => !k.length).length);
+
+  /** "Ver as … ›": the same search and theme on the full list. */
+  readonly moreParams = computed(() => ({ q: this.query().trim(), ...themeFilterParams(this.themeF()) }));
+  setTheme(f: ThemeFilter): void {
+    this.themeF.set(f);
+    this.router.navigate([], { queryParams: themeFilterParams(f), queryParamsHandling: 'merge', replaceUrl: true });
+  }
   readonly lawLimit = LAW_LIMIT;
   readonly lawPath = lawPath;
 
@@ -225,7 +315,7 @@ export class SearchComponent implements AfterViewInit {
   constructor() {
     // A company search that finds nothing is counted once it has rested for a moment (not at every keystroke): never the typed text.
     effect(onCleanup => {
-      const ready = this.entityIndex() && this.wantEntities(), key = this.q(), none = this.entityMatches() === 0;
+      const ready = this.entityIndex() && this.wantEntities(), key = this.q(), none = this.entityHits().length === 0;
       if (!ready || !none || this.counted.has(key)) return;
       const t = setTimeout(() => { this.counted.add(key); this.analytics.event('search', { q: NO_RESULT }); }, 1500);
       onCleanup(() => clearTimeout(t));
@@ -233,6 +323,9 @@ export class SearchComponent implements AfterViewInit {
     inject(ActivatedRoute).queryParamMap.pipe(takeUntilDestroyed()).subscribe(m => {
       const q = m.get('q') ?? '';
       if (q.trim() !== this.query().trim()) this.query.set(q);
+      // ?tema=&sub= (an old ?tema=<committee> or ?comissao=<code> is read as its sub-theme).
+      const f = readThemeFilter(m.get('tema'), m.get('sub'), m.get('comissao')), cur = this.themeF();
+      if (f.theme !== cur.theme || f.sub !== cur.sub) this.themeF.set(f);
     });
   }
 

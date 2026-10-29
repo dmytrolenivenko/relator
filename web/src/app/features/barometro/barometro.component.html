@@ -50,6 +50,9 @@
     <label class="search"><span class="sr-only">Procurar um gráfico</span>
       <input type="search" [value]="q()" (input)="q.set($any($event.target).value)" placeholder="Procurar um gráfico" autocomplete="off">
     </label>
+    <!-- The site's theme filter, switched off: these figures are counted for the whole market, not per theme (docs/design.md §6.6,
+         "later"). The subjects (direto, concorrentes…) are this screen's own ?assunto=; ?tema= is left to the site's theme. -->
+    <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" [offText]="'Por tema, ainda não: precisa de uma contagem por tema na recolha diária.'" /></div>
     @if (topic() || q().trim()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
   </vp-filter-sheet></div>
   <p class="hits" role="status"><b>{{ shown() }}</b> {{ shown() === 1 ? 'gráfico' : 'gráficos' }}@if (topicNow(); as t) { sobre {{ t.label.toLowerCase() }}. } @else { em {{ topics().length }} assuntos }</p>

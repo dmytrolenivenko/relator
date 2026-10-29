@@ -3,7 +3,7 @@ import { ActivityFile, Initiative } from '../../core/models/activity.models';
 import { SourceRef } from '../../core/models/party.models';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SwitchComponent } from '../../shared/switch.component';
-import { NO_THEME } from '../votes/vote-receipts';
+import { NO_THEME_FILTER, ThemeFilter, matchesCommitteeName } from '../../core/themes';
 
 const DAY = 864e5;
 const WEEKS = 12;
@@ -18,8 +18,8 @@ const span = (a: string, b: string) => a === b ? dayShort(a) : a.slice(0, 7) ===
 type Gen = 'aprovado' | 'rejeitado' | 'sem';
 type Mode = 'week' | 'month';
 
-/** What a click asks the list below to show: laws entered that month (or those days), with that first-reading result. */
-export interface MonthPick { month?: string | null; from?: string; to?: string; gen: Gen | 'all'; theme?: string }
+/** What a click asks the list below to show: laws entered that month (or those days), with that first-reading result; the theme is the page's, kept as it is. */
+export interface MonthPick { month?: string | null; from?: string; to?: string; gen: Gen | 'all' }
 
 interface Col { key: string; short: string; long: string; total: number; segs: { gen: Gen; label: string; n: number }[]; pick: Omit<MonthPick, 'gen'> }
 
@@ -28,7 +28,7 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
  * with entries, a week = the 7 days ending on the newest entry, as "Esta semana" on /votacoes) or each month, and what
  * happened to them at the first-reading vote so far: aprovadas, rejeitadas, sem votação. Counts are the list's own
  * filters (type "Projetos e propostas de lei" + entry month or date range + first-reading result), so a click shows
- * exactly the bar's number.
+ * exactly the bar's number. The theme is the page's own filter (docs/design.md §6.6), not a control of its own.
  */
 @Component({
   selector: 'vp-ini-months',
@@ -41,15 +41,9 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
           <h2 id="months-title">O que acontece às leis propostas</h2>
           <vp-src [src]="src()" [label]="mode() === 'week' ? 'Leis por semana de entrada' : 'Leis por mês de entrada'" [value]="sum().total" />
         </div>
-        <!-- How the bars group (tabs), and a theme to narrow them to. -->
+        <!-- How the bars group (tabs). The theme is the page's filter, under the list's Tema. -->
         <div class="controls">
           <vp-switch class="views" label="Agrupar" [options]="modes" [value]="mode()" [tabsOnPhone]="true" (pick)="mode.set($any($event))" />
-          <label class="theme"><span class="sr-only">Tema</span>
-            <select [value]="theme()" (change)="theme.set($any($event.target).value)">
-              <option value="all">Todos os temas</option>
-              @for (t of themes(); track t.id) { <option [value]="t.id" [selected]="t.id === theme()">{{ t.name }}</option> }
-            </select>
-          </label>
         </div>
         <!-- The total leads the date line; the three results open the list (.wk-tile, styles.css). -->
         <div class="wk-sum">
@@ -94,12 +88,8 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
   styles: `
     /* The same chart as "Esta semana" on /votacoes (.wk-*, styles.css). */
     .months { display: grid; gap: 12px; }
-    /* Tabs on the left, the theme on the right; on a phone each takes the whole width. */
-    .controls { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; }
     .views { flex: 1 1 auto; }
-    .theme { flex: 0 1 300px; min-width: 0; }
-    .theme select { width: 100%; }
-    @media (max-width: 560px) { .views, .theme { flex: 1 1 100%; } }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
     /* Phones: one number (the newest bar's) and three dates (first, middle, newest); the bars say the rest, a tap opens the list. */
     @media (max-width: 560px) {
@@ -121,16 +111,14 @@ export class MonthsComponent {
   readonly segClass: Record<Gen, string> = { aprovado: 'approved', rejeitado: 'rejected', sem: 'wait' };
 
   private readonly laws = computed(() => Object.values(this.file().initiatives).filter(i => isLaw(i) && i.entrada));
-  /** A theme id, 'none' (no committee named) or 'all'. */
-  readonly theme = signal('all');
+  /** The page's theme filter (Iniciativas' Tema), and its own extra "no committee named". */
+  readonly filter = input<ThemeFilter>(NO_THEME_FILTER);
+  readonly noCommittee = input(false);
+  /** The competent committee's name of each committee id in the file (initiatives carry only the id). */
+  private readonly committeeNames = computed(() => new Map(this.file().themes.map(t => [t.id, t.name])));
   private inTheme(i: Initiative): boolean {
-    return this.theme() === 'all' || (i.themeId ?? 'none') === this.theme();
+    return this.noCommittee() ? !i.themeId : matchesCommitteeName(i.themeId ? this.committeeNames().get(i.themeId) ?? null : null, this.filter());
   }
-  /** The themes of at least one law, in the file's order, then "no committee". */
-  readonly themes = computed(() => {
-    const used = new Set(this.laws().map(i => i.themeId ?? 'none'));
-    return [...this.file().themes.filter(t => used.has(t.id)), ...(used.has('none') ? [{ id: 'none', name: NO_THEME }] : [])];
-  });
 
   private col(key: string, short: string, long: string, all: Initiative[], pick: Omit<MonthPick, 'gen'>): Col {
     const x = all.filter(i => this.inTheme(i));
@@ -195,9 +183,9 @@ export class MonthsComponent {
     };
   });
 
-  /** A click: those laws, with that result (templates cannot spread objects). */
+  /** A click: those laws, with that result (templates cannot spread objects); the page keeps its theme. */
   go(p: Omit<MonthPick, 'gen'>, gen: MonthPick['gen']): void {
-    this.pick.emit({ ...p, gen, ...(this.theme() !== 'all' ? { theme: this.theme() } : {}) });
+    this.pick.emit({ ...p, gen });
   }
 
   readonly src = computed<SourceRef>(() => ({

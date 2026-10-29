@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { PartiesFile, Party, SourceRef } from '../../core/models/party.models';
@@ -26,7 +27,7 @@ const GREY_OUT_MS = 400;
 @Component({
   selector: 'vp-hemicycle',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent],
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, InfoComponent],
   templateUrl: './hemicycle.component.html',
   styleUrl: './hemicycle.component.css'
 })
@@ -181,6 +182,20 @@ export class HemicycleComponent {
     }
     this.picked.set(best);
     this.hovered.set(best?.code ?? null);
+  }
+
+  /** A screen with no hover (a phone): a tap is the only way to light a party, so the legend's names are buttons, not links. */
+  readonly noHover = typeof matchMedia === 'function' && matchMedia('(hover: none)').matches;
+
+  /** Mouse or keyboard over a party in the legend lights its seats; phones ignore it (their tap fires it too, see tapParty). */
+  hoverParty(code: string | null): void {
+    if (!this.noHover) this.hovered.set(code);
+  }
+
+  /** Phone: a tap on a party lights its seats and stays on the home; a second tap lets go. */
+  tapParty(code: string): void {
+    this.picked.set(null);
+    this.hovered.update(h => h === code ? null : code);
   }
 
   leave(): void {

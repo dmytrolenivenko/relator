@@ -9,6 +9,8 @@ export interface AmendmentCounts {
   notVoted: number;
   /** No state in the file yet: a budget still being voted. */
   pending: number;
+  /** A state the rules did not list when this was built: counted, word for word in byState, never read as approved/rejected. Absent in older files. */
+  other?: number;
 }
 
 /** One proposer row, in seat order (never a ranking). */

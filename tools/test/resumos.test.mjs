@@ -53,6 +53,12 @@ test('keep the summary of an unchanged link, even out of the window; make one fo
   assert.deepEqual(p.keep, ['1']);
   assert.deepEqual(p.make.map(l => l.id), ['3', '2']); // most recent movement first
   assert.deepEqual(p.drop.sort(), ['2', '5', '9']);
+  assert.deepEqual(p.noText, ['5']); // in the window, no text published: the page says so
+});
+
+test('a law with no text and no recent movement is not listed as waiting for one', () => {
+  const p = plan(laws([ini('1', 'Proposta de Lei', '', '2025-01-01'), ini('2', 'Proposta de Lei', '', '2026-10-09')]), {}, '2026-10-28');
+  assert.deepEqual(p.noText, ['2']);
 });
 
 test('a new prompt or model remakes summaries in the window and leaves older ones labelled as they are', () => {

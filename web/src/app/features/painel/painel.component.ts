@@ -26,6 +26,9 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dayLong, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
 import { LIST_PAGE } from '../../core/list-page';
+import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn } from '../../core/themes';
+import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
+import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
 const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const monthLabel = (k: string): string => `${MON[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`;
@@ -52,10 +55,10 @@ interface ListRow {
 @Component({
   selector: 'vp-painel',
   standalone: true,
-  imports: [RouterLink, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, SourceChipComponent, FilterSheetComponent],
+  imports: [RouterLink, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, SourceChipComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent],
   template: `
     <div class="fin-page">
-    <vp-fin-head screen="oportunidades" [files]="[file()]">
+    <vp-fin-head screen="oportunidades" [files]="[file(), tenders()]">
       <ng-container top>
         @if (file(); as f) {
           <!-- What the charts chose, one chip each: a click on × lets it go (the charts set them, so the bar below has no selects for them). -->
@@ -67,12 +70,15 @@ interface ListRow {
               @if (chips().length > 1) { <button type="button" class="link" (click)="clear()">ver todo o país</button> }
             </div>
           }
-          <vp-fin-counts [items]="plain()" />
+          <!-- Under a theme only the theme (docs/design.md §6.6): these market totals say no buyer, so they go. -->
+          @if (!themeOn()) { <vp-fin-counts [items]="plain()" /> }
         }
       </ng-container>
     </vp-fin-head>
     @if (file(); as f) {
-      <!-- As "O que fez cada partido" on /partidos: what to see (one chart at a time), the count, tiles that narrow everything, the chart. -->
+      <!-- As "O que fez cada partido" on /partidos: what to see (one chart at a time), the count, tiles that narrow everything, the chart.
+           Market-wide (no buyer behind the bars): not shown under a theme. -->
+      @if (!themeOn()) {
       <section class="sec" aria-labelledby="h-ends">
         <div class="section-head">
           <h2 id="h-ends">Contratos a terminar <small>até {{ monthLabel(f.months[f.months.length - 1]) }}</small></h2>
@@ -131,6 +137,7 @@ interface ListRow {
           }
         }
       </section>
+      }
 
       <!-- The charts above choose a slice; here the same slice as a list, narrowed further by name, value and order. -->
       <section class="sec" id="contratos" aria-label="Os contratos">
@@ -151,12 +158,17 @@ interface ListRow {
               @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
             </select>
           </label>
-          @if (listFiltered() || anyFilter()) { <button type="button" class="reset" (click)="clearAll()">Limpar</button> }
+          <!-- The site's theme filter (docs/design.md §6.6): the buyer's NIF → its ministry (SIOE) → budget area → theme. -->
+          @if (!themeFixed()) {
+            <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [value]="themeF()" (themeChange)="setTheme($event)" /></div>
+          }
+          @if (listFiltered() || anyFilter() || (themeOn() && !themeFixed())) { <button type="button" class="reset" (click)="clearAll()">Limpar</button> }
         </vp-filter-sheet></div>
-        <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} }
+        <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
           @if (listRows().length && !phone) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
           <vp-info label="Sobre esta lista">@if (full()) { Todos os contratos de {{ dLabel() }} com fim previsto até {{ monthLabel(f.months[f.months.length - 1]) }} e sem contrato seguinte registado. } @else { Os {{ nf(bigCount()) }} maiores contratos do país. Escolha um distrito para ver todos os seus contratos, com o objeto de cada um e o calendário. } {{ endNote }}</vp-info></p>
         @if (shardLoading()) { <p class="hint" data-loading>A carregar os contratos de {{ dLabel() }}…</p> }
+        @if (themeOn()) { <p class="hint th-note">Só os compradores dos ministérios deste tema, pelo NIF (SIOE). Os gráficos e os totais do mercado não dizem quem comprou, por isso não aparecem com um tema.</p> }
         <ol class="contracts">
           @for (r of listRows().slice(0, limit()); track r.id + r.h) {
             <li [class.open]="openId() === r.id + r.h">
@@ -211,7 +223,7 @@ interface ListRow {
             <button type="button" [class.on]="tOrder() === o.key" [attr.aria-pressed]="tOrder() === o.key" (click)="set({ tordem: o.key === 'prazo' ? null : o.key })">{{ o.label }}</button>
           }
         </div>
-        <p class="hits" role="status"><b>{{ nf(openTenders().length) }}</b> {{ openTenders().length === 1 ? 'concurso aberto' : 'concursos abertos' }}@if (tenderEuros()) { · {{ eur(tenderEuros()) }} de preço base }@if (d()) { · de todo o país: os anúncios não dizem o distrito }
+        <p class="hits" role="status"><b>{{ nf(openTenders().length) }}</b> {{ openTenders().length === 1 ? 'concurso aberto' : 'concursos abertos' }}@if (tenderEuros()) { · {{ eur(tenderEuros()) }} de preço base }@if (d()) { · de todo o país: os anúncios não dizem o distrito } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
           <vp-info label="Sobre estes concursos">Concursos públicos anunciados no Diário da República (Portal BASE) com o prazo para propostas ainda a correr, de todos os compradores públicos. {{ tenderNote }} Anúncios publicados até {{ tf.newestNotice ? dayLong(tf.newestNotice) : '—' }}.</vp-info></p>
         <ol class="contracts">
           @for (t of openTenders().slice(0, tLimit()); track t.id) {
@@ -284,6 +296,8 @@ interface ListRow {
     .filter-bar .search { flex: 1 1 260px; min-width: 0; }
     .filter-bar label:not(.search) { flex: 0 0 200px; } .filter-bar select { width: 100%; }
     .filter-bar .reset { flex: none; }
+    .filter-bar .theme-field { flex: 0 0 220px; min-width: 0; }
+    .th-note { margin: 0; }
     /* Small tablets: search on its own line, value and order side by side, Limpar under them (phones: the filter sheet). */
     @media (max-width: 640px) and (min-width: 561px) {
       .filter-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -391,9 +405,29 @@ export class PainelComponent {
   readonly pick = computed((): FlowPick | null => { const v = this.q().p; return v.length > 3 && (v[0] === 'b' || v[0] === 'h') && v[1] === ':' ? { side: v[0] === 'b' ? 'l' : 'r', key: v.slice(2) } : null; });
   readonly anyFilter = computed(() => !!(this.d() || this.c() || this.m()) || this.k() >= 0);
 
+  /* ---------- the theme filter (docs/design.md §6.6): a contract or tender passes when its buyer's ministry (tutelas.json, SIOE) runs
+     a budget area of the theme. The charts and key numbers are counts without the buyer, so they stay the whole market (said on screen). */
+  private readonly tutelas = toSignal(this.derived.tutelas$);
+  private readonly qpAll = toSignal(this.route.queryParamMap);
+  private readonly pm = toSignal(this.route.paramMap);
+  /** ?tema=social&sub=saude, or /tema/social/mercado (the theme fixed by the path: no control, and the ✕ leaves the theme). */
+  private readonly rt = computed(() => { this.qpAll(); this.pm(); return themeFromRoute(this.route); });
+  readonly themeF = computed(() => this.rt().filter);
+  readonly themeFixed = computed(() => this.rt().fixed);
+  readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+  /** Does a buyer pass the theme: by its NIF's ministry; a buyer outside SIOE (municipalities, companies) never passes a theme. */
+  private readonly buyerPass = computed(() => {
+    const f = this.themeF(), t = this.tutelas();
+    if (!themeFilterOn(f)) return (_: string) => true;
+    const pass = (t?.ministries ?? []).map(m => matchesMinistry(m.name, f));
+    return (nif: string) => { const i = t?.buyers[nif]; return i !== undefined && !!pass[i]; };
+  });
+  setTheme(f: ThemeFilter): void { this.set(themeQuery(f, this.themeFixed())); }
+  clearTheme(): void { if (this.themeFixed()) leaveTheme(this.router, this.route, 'mercado'); else this.setTheme(NO_THEME_FILTER); }
+
   /** Every choice is a step in the history (back undoes it), except typing and the old addresses, which replace the step. */
   set(p: Record<string, string | number | null>, replace = false): void {
-    if (['d', 'c', 'k', 'm', 'q', 'valor', 'ordem'].some(x => x in p)) this.limit.set(LIST_PAGE);
+    if (['d', 'c', 'k', 'm', 'q', 'valor', 'ordem', 'tema', 'sub'].some(x => x in p)) this.limit.set(LIST_PAGE);
     void this.router.navigate([], { queryParams: p, queryParamsHandling: 'merge', replaceUrl: replace });
   }
   /** A pick in the month, district or category chart filters as set() does and, unless it was the undo, scrolls to the list it filtered. */
@@ -403,7 +437,7 @@ export class PainelComponent {
     this.set(p);
   }
   clear(): void { this.set({ d: null, c: null, k: null, m: null, p: null }); }
-  clearAll(): void { this.lq.set(''); this.set({ d: null, c: null, k: null, m: null, p: null, q: null, valor: null, ordem: null }); }
+  clearAll(): void { this.lq.set(''); this.set({ d: null, c: null, k: null, m: null, p: null, q: null, valor: null, ordem: null, ...(this.themeFixed() ? {} : { tema: null, sub: null }) }); }
   drop(key: Dim): void { this.set({ [key]: null }); }
   readonly other = OTHER;
   /** "Todos os outros" opens like a name: the panel then says who is in it (the biggest of the rest). */
@@ -484,7 +518,8 @@ export class PainelComponent {
   readonly listPage = LIST_PAGE;
   private readonly tenderLimitReset = effect(() => { this.c(); this.tOrder(); untracked(() => this.tLimit.set(10)); }, { allowSignalWrites: true });
   readonly openTenders = computed((): Tender[] => {
-    const rows = (this.tenders()?.rows ?? []).filter(t => stillOpen(t, this.today) && (!this.c() || t.division === this.c()));
+    const pass = this.buyerPass();
+    const rows = (this.tenders()?.rows ?? []).filter(t => stillOpen(t, this.today) && (!this.c() || t.division === this.c()) && pass(t.nif));
     return sortTenders(rows, this.tOrder());
   });
   readonly tenderEuros = computed(() => this.openTenders().reduce((s, t) => s + (t.price ?? 0), 0));
@@ -671,7 +706,8 @@ export class PainelComponent {
         names: fold(f.parties[b][1] + ' ' + f.parties[h][1])
       });
     }
-    const out = [...byId.values()].filter(r => (!band || (r.e >= band.min && r.e < band.max)) && words.every(w => r.names!.includes(w)));
+    const pass = this.buyerPass();
+    const out = [...byId.values()].filter(r => (!band || (r.e >= band.min && r.e < band.max)) && words.every(w => r.names!.includes(w)) && pass(r.buyerNif));
     return this.sorted(out);
   });
   private sorted(rows: ListRow[]): ListRow[] {
@@ -684,14 +720,14 @@ export class PainelComponent {
     if (!f || !sh) return [];
     const ci = this.ci(), code = ci >= 0 ? f.divisions[ci].code : '', ki = this.k(), m = this.m(), first = f.months[0], last = f.months[f.months.length - 1];
     const words = fold(this.lq()).split(' ').filter(Boolean), band = this.bands.find(b => b.key === this.band());
-    const name = (nif: string) => sh.names[nif] ?? [nif, 0];
+    const name = (nif: string) => sh.names[nif] ?? [nif, 0], pass = this.buyerPass();
     const out: ListRow[] = [];
     for (const r of sh.rows) {
       const [id, buyer, holders, e, end, k, , cpv8, , , renewed, obj] = r;
       const mon = end.slice(0, 7);
       if (renewed || mon < first || mon > last || end < f.from || end > f.to) continue;
       if ((code && !cpv8.startsWith(code)) || (ki >= 0 && k !== ki) || (m && mon !== m)) continue;
-      if (band && (e < band.min || e >= band.max)) continue;
+      if ((band && (e < band.min || e >= band.max)) || !pass(buyer)) continue;
       const b = name(buyer), h = name(holders[0] ?? '');
       if (words.length && !words.every(w => fold(b[0] + ' ' + holders.map(x => name(x)[0]).join(' ')).includes(w))) continue;
       const div = f.divisions.find(x => x.code === cpv8.slice(0, 2));

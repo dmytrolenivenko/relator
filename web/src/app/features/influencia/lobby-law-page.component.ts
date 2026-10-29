@@ -29,7 +29,7 @@ const IN_FORCE = '2026-07-27';
   imports: [NgTemplateOutlet, RouterLink, InfoComponent, RevealDirective, SourceChipComponent, FinHeadComponent, FinCountsComponent, FinNextComponent],
   template: `
     <div class="fin-page">
-      <vp-fin-head section="influencia" screen="lei-do-lobby">
+      <vp-fin-head section="influencia" screen="lei-do-lobby" [files]="[file()]">
         <span lede>A Lei n.º 5-A/2026 obriga quem decide a publicar com quem se reúne, e quem faz lobby a registar-se.</span>
         <ng-container top><vp-fin-counts [items]="counts()" /></ng-container>
       </vp-fin-head>
@@ -174,7 +174,7 @@ const IN_FORCE = '2026-07-27';
   `
 })
 export class LobbyLawPageComponent {
-  private readonly file = toSignal(inject(InfluenceService).optional$);
+  protected readonly file = toSignal(inject(InfluenceService).optional$);
   readonly steps = LAW_STEPS;
   readonly lists = LAW_LISTS;
   readonly ptDate = ptDate;

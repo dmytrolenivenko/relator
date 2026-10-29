@@ -10,8 +10,10 @@ import { ptDate } from '../votes/vote-receipts';
 import { Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
 import { ActivityListComponent } from './activity-list.component';
-import { ActivityKey, FACETS, Tile, rows, tiles } from './deputy-activity';
-import { Router, RouterLink } from '@angular/router';
+import { ActivityKey, FACETS, IniCommittee, Tile, rows, tiles } from './deputy-activity';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivityService } from '../../core/activity.service';
+import { ThemeFilter, readThemeFilter, themeFilterParams } from '../../core/themes';
 import { EndsComponent } from '../deputies/ends.component';
 import { DeputiesService } from '../../core/deputies.service';
 import { TermComponent } from '../../core/glossary/term.component';
@@ -97,7 +99,26 @@ export class DeputyComponent {
     if (id !== this.id()) this.router.navigate(['/deputado', id]);
   }
   private readonly votesFile = toSignal(inject(VotesService).file$);
-  readonly checkedFiles = computed(() => [this.file(), this.parties(), this.activity(), this.shared(), this.votesFile(), this.counts()]);
+  /** The initiatives file of /iniciativas: the competent committee of each initiative, for the lists' theme filter. */
+  private readonly iniFile = toSignal(inject(ActivityService).file$);
+  readonly checkedFiles = computed(() => [this.file(), this.parties(), this.activity(), this.shared(), this.votesFile(), this.counts(), this.iniFile()]);
+
+  /**
+   * The theme filter of the lists (docs/design.md §6.6), in the address (?tema=&sub=) so it stays from list to list and
+   * from deputy to deputy, and travels on to Votações and Iniciativas.
+   */
+  private readonly route = inject(ActivatedRoute);
+  private readonly query = toSignal(this.route.queryParamMap);
+  readonly themeF = computed<ThemeFilter>(() => readThemeFilter(this.query()?.get('tema'), this.query()?.get('sub')));
+  setTheme(f: ThemeFilter): void {
+    void this.router.navigate([], { relativeTo: this.route, queryParams: themeFilterParams(f), queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  private readonly iniCommittee = computed((): IniCommittee => {
+    const f = this.iniFile();
+    if (!f) return null;
+    const names = new Map(f.themes.map(t => [t.id, t.name]));
+    return id => { const t = f.initiatives[id]?.themeId; return t ? names.get(t) ?? null : null; };
+  });
 
   private readonly votesByIni = computed(() => {
     const map = new Map<string, Vote>();
@@ -162,7 +183,7 @@ export class DeputyComponent {
   readonly openTile = computed(() => this.tiles().find(t => t.key === this.selected()) ?? null);
   readonly openRows = computed(() => {
     const key = this.selected(), a = this.activity(), s = this.shared();
-    return key && a && s ? rows(key, a, s, this.votesByIni()) : [];
+    return key && a && s ? rows(key, a, s, this.votesByIni(), this.iniCommittee()) : [];
   });
 
   /** Age today, from the biography's birth date (whole years). */

@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Law } from './laws';
+import { committeeColorByName, committeeThemeByName, themeKey } from '../../core/themes';
 import { daysBetween, ptDate, todayIso } from './influencia.util';
 
 /** Days before today the calendar starts: the consultations that closed lately stay in sight beside the open ones. */
@@ -20,12 +21,13 @@ const BACK = 45;
         @for (l of rows(); track l.id; let i = $index) {
           <li>
             <button type="button" class="cal-row" [class.open]="l.consultation!.state === 'Aberta'" (click)="pick.emit(l.id)" [title]="l.title">
-              <span class="cal-name"><b>{{ l.kind }}</b><span>{{ when(l) }}</span></span>
+              <span class="cal-name"><i class="th-dot" [style.background]="color(l)" [title]="theme(l)"></i><b>{{ l.kind }}</b><span>{{ when(l) }}</span></span>
               <span class="cal-track"><i data-grow="x" [style.left.%]="pos(l.consultation!.from)" [style.width.%]="pos(l.consultation!.to) - pos(l.consultation!.from)"></i></span>
             </button>
           </li>
         }
       </ol>
+      <p class="th-key">@for (k of key(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<span>· o ponto é o tema da comissão</span></p>
     } @else {
       <p class="hint">Nenhuma consulta aberta, a abrir ou terminada nos últimos {{ back }} dias.</p>
     }
@@ -39,6 +41,12 @@ const BACK = 45;
     .cal-row:hover { background: var(--green-soft); }
     .cal-name { display: flex; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cal-name b { color: var(--ink); font-weight: 600; }
+    /* The consultation's committee by its theme (core/themes.ts): a dot before the law, named in the key under the calendar. */
+    .cal-name { align-items: center; }
+    .th-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+    .th-key { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
+    .th-key span { display: inline-flex; align-items: center; gap: 5px; }
+    .th-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
     .cal-row.open .cal-name span { color: var(--green); font-weight: 600; }
     .cal-track { position: relative; height: 12px; border-radius: 3px; background: var(--band); }
     .cal-track::after { content: ''; position: absolute; top: -5px; bottom: -5px; left: var(--today); width: 2px; background: var(--ink); }
@@ -55,6 +63,8 @@ const BACK = 45;
 })
 export class ConsultCalendarComponent {
   readonly laws = input.required<Law[]>();
+  /** The committee of each law's consultation (IniId → name, as the file writes it); without one, the law's first committee. */
+  readonly committees = input<ReadonlyMap<string, string | null>>(new Map());
   readonly pick = output<string>();
   readonly ptDate = ptDate;
   readonly back = BACK;
@@ -66,6 +76,10 @@ export class ConsultCalendarComponent {
     .sort((a, b) => ConsultCalendarComponent.ORDER[a.consultation!.state] - ConsultCalendarComponent.ORDER[b.consultation!.state]
       || (a.consultation!.to ?? '').localeCompare(b.consultation!.to ?? '')));
   readonly until = computed(() => this.rows().reduce((m, l) => l.consultation!.to! > m ? l.consultation!.to! : m, this.today));
+  private committee(l: Law): string | null { return this.committees().get(l.id) ?? l.committees[0] ?? null; }
+  color(l: Law): string { return committeeColorByName(this.committee(l)); }
+  theme(l: Law): string { return committeeThemeByName(this.committee(l))?.label ?? 'Sem tema'; }
+  readonly key = computed(() => themeKey(this.rows().map(l => committeeThemeByName(this.committee(l)))));
   private readonly span = computed(() => Math.max(1, daysBetween(this.from, this.until())));
   pos(d: string | null): number { return d ? Math.min(100, Math.max(0, 100 * daysBetween(this.from, d < this.from ? this.from : d) / this.span())) : 0; }
 

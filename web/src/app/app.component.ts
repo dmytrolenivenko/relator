@@ -13,26 +13,32 @@ import { canonicalUrls } from './core/page-title';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
 import { VotaTuLobbyService } from './features/vota-tu/vota-tu-lobby.service';
 import { SectionNavComponent } from './core/section-nav.component';
+import { IconComponent } from './core/icon.component';
 import { AutoRevealService } from './core/auto-reveal.service';
+import { TapPeekService } from './core/tap-peek.service';
 import { SECTIONS, SectionKey, segmentsOf } from './core/sections';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
 
 /** Menu entry and the first URL segments that belong to it (a party page is under Partidos, a deputy under Deputados). */
 const MENU = [
-  { label: 'Início', link: '/', segments: [''] },
+  { label: 'Início', link: '/', segments: [''], tint: 'var(--green)' },
   // The two data sections open on their landing page (cards over their screens); every screen and detail page lights them up (core/sections.ts).
-  ...Object.values(SECTIONS).map(s => ({ label: s.label, link: s.hub, segments: allSegments(s.key) })),
-  { label: 'Sobre', link: '/sobre', segments: ['sobre'] }
+  ...Object.values(SECTIONS).map(s => ({ label: s.label, link: s.hub, segments: allSegments(s.key), tint: s.tint })),
+  // Temas: not a fourth data section but the other three seen through one filter (docs/design.md §6.1); the site's green. A theme
+  // page and its screens (/tema/:key/<screen>) light it, not the section the screen comes from. Phones reach it through Procurar.
+  { label: 'Temas', link: '/temas', segments: ['temas', 'tema'], tint: 'var(--green)' },
+  { label: 'Sobre', link: '/sobre', segments: ['sobre'], tint: 'var(--green)' }
 ];
 
 /** Phones: the app's tab bar at the bottom of the screen (the sections, home and search; Sobre and the rest sit in the footer). */
+/* Symbols from core/icon.component.ts; the chosen tab sits in a filled square of its section's colour (sections.ts), green for the rest. */
 const TABS = [
-  { label: 'Início', link: '/', segments: [''], icon: 'M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z' },
-  { label: 'Parlamento', link: SECTIONS.parlamento.hub, segments: allSegments('parlamento'), icon: 'M3 9.5 12 4l9 5.5M5.5 10v7.5M10 10v7.5M14 10v7.5M18.5 10v7.5M3.5 20h17' },
-  { label: 'Finanças', link: SECTIONS.financas.hub, segments: allSegments('financas'), icon: 'M17.5 6.6A6.8 6.8 0 1 0 17.5 17.4M4.5 10.5h9M4.5 13.5h9' },
-  { label: 'Influência', link: SECTIONS.influencia.hub, segments: allSegments('influencia'), icon: 'M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM15.5 11a3 3 0 1 0 0-6M3 20a5.5 5.5 0 0 1 11 0M13.5 14.6A5.5 5.5 0 0 1 21 20' },
-  { label: 'Procurar', link: '/procurar', segments: ['procurar'], icon: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20' }
+  { label: 'Início', link: '/', segments: [''], icon: 'inicio', tint: 'var(--green)' },
+  { label: 'Parlamento', link: SECTIONS.parlamento.hub, segments: allSegments('parlamento'), icon: 'parlamento', tint: SECTIONS.parlamento.tint },
+  { label: 'Finanças', link: SECTIONS.financas.hub, segments: allSegments('financas'), icon: 'financas', tint: SECTIONS.financas.tint },
+  { label: 'Influência', link: SECTIONS.influencia.hub, segments: allSegments('influencia'), icon: 'influencia', tint: SECTIONS.influencia.tint },
+  { label: 'Procurar', link: '/procurar', segments: ['procurar'], icon: 'procurar', tint: 'var(--green)' }
 ];
 
 /** Every first address segment that belongs to a section. */
@@ -56,7 +62,7 @@ const SOURCES = [
 @Component({
   selector: 'vp-root',
   standalone: true,
-  imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent, InfoComponent, SectionNavComponent],
+  imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent, InfoComponent, SectionNavComponent, IconComponent],
   template: `
     <!-- Sticky: flag line, brand, menu and search stay on top; after a short scroll it shrinks to one slim row ("R" + mini flag). -->
     <a class="skip" href="#conteudo" (click)="$event.preventDefault(); main.focus()">Saltar para o conteúdo</a>
@@ -67,7 +73,7 @@ const SOURCES = [
       <a class="brand" routerLink="/" aria-label="Relator.pt, página inicial"><span class="initial">R</span><span class="rest">elator<span class="tld">.pt</span></span><span class="mark" aria-hidden="true"></span></a>
       <nav #nav id="site-menu" aria-label="Menu" [class.more]="navMore()" [class.open]="menuOpen()" (scroll)="onNavScroll()" (mouseleave)="placeFlag()">
         @for (m of menu; track m.link) {
-          <a [routerLink]="m.link" (mouseenter)="placeFlag($any($event.target))" [class.on]="m.segments.includes(section())" [attr.aria-current]="m.segments.includes(section()) ? 'page' : null">{{ m.label }}</a>
+          <a [routerLink]="m.link" [style.--sec]="m.tint" (mouseenter)="placeFlag($any($event.target))" [class.on]="m.segments.includes(section())" [attr.aria-current]="m.segments.includes(section()) ? 'page' : null">{{ m.label }}</a>
         }
       </nav>
       <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item. -->
@@ -159,7 +165,7 @@ const SOURCES = [
     <nav class="tabbar" aria-label="Secções">
       @for (t of tabs; track t.link) {
         <a [routerLink]="t.link" [class.on]="t.segments.includes(section())" [attr.aria-current]="t.segments.includes(section()) ? 'page' : null">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="t.icon" /></svg><span>{{ t.label }}</span>
+          <span class="ti" [style.--sec]="t.tint"><vp-icon [name]="t.icon" /></span><span>{{ t.label }}</span>
         </a>
       }
     </nav>
@@ -172,9 +178,11 @@ const SOURCES = [
        re-lays out the header alone, not the whole page under it on every frame. --slot-h / --header-h are set from the
        class (measure()): the slot keeps the expanded height, --header-h is the slim one the sticky bars below sit under. */
     .slot { height: var(--slot-h, 72px); }
-    .masthead { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--bg); }
+    /* Its own compositing layer (will-change): without it, Chrome could leave the band the slim header and its shadow covered
+       unrepainted when the header grew back at the top of a page, showing stale slices of the content scrolled past. */
+    .masthead { position: fixed; top: 0; left: 0; right: 0; z-index: 20; background: var(--bg); will-change: transform; }
     /* The shadow lives on a pseudo-element faded by opacity: animating box-shadow itself repaints the header every frame. */
-    .masthead::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+    .masthead::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; pointer-events: none; opacity: 0; transition: opacity .2s ease; will-change: opacity;
       background: linear-gradient(rgba(15, 61, 42, .08), transparent); }
     .masthead.compact::after { opacity: 1; }
     .flag { display: flex; height: 5px; }
@@ -200,7 +208,8 @@ const SOURCES = [
     .top nav a { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); text-decoration: none; padding: 10px 12px; border-bottom: 3px solid transparent; transition: padding .25s ease; }
     .compact .top nav a { padding-block: 8px; }
     .top nav a:hover { color: var(--green); }
-    .top nav a.on { color: var(--green); border-bottom-color: var(--green); font-weight: 600; }
+    /* The current section underlined in its own colour (sections.ts, docs/design.md §5); Início and Sobre stay green. */
+    .top nav a.on { color: var(--sec, var(--green)); border-bottom-color: var(--sec, var(--green)); font-weight: 600; }
     .top nav { margin-left: auto; }
     /* Just above the menu button's width: tighter items so the entries stay on one row. */
     @media (max-width: 960px) { .top nav a { padding-inline: 7px; letter-spacing: .03em; } }
@@ -248,7 +257,7 @@ const SOURCES = [
       .top nav { display: none; order: 4; flex-basis: 100%; flex-direction: column; gap: 0; margin: 0; border-top: 1px solid var(--line); }
       .top nav.open { display: flex; }
       .top nav a { padding: 12px 10px; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
-      .top nav a.on { border-bottom-color: var(--line); border-left-color: var(--green); }
+      .top nav a.on { border-bottom-color: var(--line); border-left-color: var(--sec, var(--green)); }
     }
     /* Phones: a slimmer row and 16px side gutters. */
     @media (max-width: 640px) {
@@ -318,9 +327,10 @@ const SOURCES = [
         border-top: 1px solid var(--line); }
       .tabbar a { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 56px; padding: 6px 0 5px; color: var(--muted);
         font: 600 10.5px/1.1 var(--sans); letter-spacing: .01em; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-      .tabbar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-      .tabbar a.on { color: var(--green); }
-      .tabbar a.on svg { stroke-width: 2.2; }
+      /* A thin outline is hard to see in the bar's grey: the chosen tab gets a filled square in its section's colour, the symbol in white. */
+      .tabbar .ti { display: grid; place-items: center; width: 40px; height: 28px; border-radius: 9px; font-size: 22px; transition: background-color .15s, color .15s; }
+      .tabbar a.on { color: var(--ink); }
+      .tabbar a.on .ti { background: var(--sec); color: #fff; --icon-stroke: 1.9; }
       .tabbar a:active { background: var(--band); }
       footer { padding-bottom: var(--tabbar-h); }
       .foot { padding-block: 24px 28px; }
@@ -369,6 +379,7 @@ export class AppComponent {
   private readonly masthead = viewChild.required<ElementRef<HTMLElement>>('masthead');
   private readonly mainEl = viewChild.required<ElementRef<HTMLElement>>('main');
   private readonly autoReveal = inject(AutoRevealService);
+  private readonly tapPeek = inject(TapPeekService);
 
   /** Where the flag turns from green to red (px from the left); null = the flag's own 2/5. */
   readonly split = signal<number | null>(null);
@@ -411,6 +422,8 @@ export class AppComponent {
     afterNextRender(() => {
       // Every bar on every page rises the first time it is seen (design rule 21).
       this.autoReveal.start(this.mainEl().nativeElement);
+      // Touch: a tap on a bar shows its name and value first; a tap on that card does what the click does.
+      this.tapPeek.start();
       const ro = new ResizeObserver(() => { if (this.animating) return; this.measure(); this.placeFlag(); });
       ro.observe(this.masthead().nativeElement);
       this.measure();
@@ -450,8 +463,12 @@ export class AppComponent {
 
   /** The slot keeps the expanded height (the header is out of the page's flow); --header-h is the slim one once it has been seen. A phone's open menu overlays the page instead of pushing it. */
   private measure(): void {
-    const h = this.masthead().nativeElement.offsetHeight;
-    if (this.compact()) this.compactH = h;
+    const el = this.masthead().nativeElement;
+    const h = el.offsetHeight;
+    // Which state the header is physically in, read from the DOM: the signal can already say "expanded" while the class
+    // has not been applied yet, and the slim height would then be stored as the expanded one (the slot too short, the
+    // page's first lines hidden under the header).
+    if (el.classList.contains('compact')) this.compactH = h;
     else if (!this.menuOpen()) this.expandedH = h;
     const root = document.documentElement.style;
     if (this.expandedH) root.setProperty('--slot-h', this.expandedH + 'px');

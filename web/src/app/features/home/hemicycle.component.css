@@ -1,9 +1,6 @@
 :host { display: block; min-width: 0; }
 
 .hemi { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
-.hemi-head { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-bottom: 1px solid var(--line); }
-.hemi-head h2 { margin: 0; display: flex; align-items: baseline; gap: 10px; font-size: 16px; }
-.hemi-head .n { font-size: 40px; line-height: 1; }
 .seat-map { display: block; width: 100%; max-width: 540px; height: auto; margin: 0 auto; padding: 16px 16px 4px; overflow: visible; }
 .seat-map { touch-action: manipulation; }
 .seat-map.picking { cursor: pointer; }
@@ -25,18 +22,23 @@
 .pick .party:hover { color: var(--green); }
 .pick .hint { color: var(--muted); font-size: 13px; }
 
-.legend-wrap { border-top: 1px solid var(--line); }
-.legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); font-size: 14px; }
-.legend li { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-right: -1px; }
-.legend a { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 4px 6px; height: 100%; min-height: 44px; box-sizing: border-box; padding: 10px; color: var(--green); text-decoration: none; transition: background .15s, box-shadow .15s; }
-.legend li.on a, .legend a:hover { background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); }
+.legend-wrap { border-top: 1px solid var(--line); padding: 10px 14px 0; }
+/* One line of names, not a grid of boxes: the arc gets the height the boxes took. */
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; font-size: 14px; }
+.legend .cell { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-height: 32px; box-sizing: border-box; padding: 4px 10px; border-radius: 999px; color: var(--green); text-decoration: none; transition: background .15s, box-shadow .15s; }
+.legend li.on .cell { background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); }
+/* Only a real hover: on a phone :hover sticks after a tap and the party would look lit after the second tap let it go. */
+@media (hover: hover) { .legend .cell:hover { background: var(--green-soft); box-shadow: inset 0 0 0 1px var(--green); } }
+/* On a phone the name is a button (see the template): no button look of its own. */
+.legend button.cell { border: 0; background: none; font: inherit; cursor: pointer; }
 .legend .code { font-weight: 600; white-space: nowrap; }
-.legend b { margin-left: auto; font-weight: 600; color: var(--ink); }
-.legend .extra { flex-basis: 100%; margin-top: -4px; font-size: 12px; color: var(--muted); }
+.legend b { font-weight: 600; color: var(--ink); }
+.legend .extra { flex-basis: 100%; font-size: 12px; color: var(--muted); }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--muted)); flex: none; }
 .dot.empty { background: none; box-shadow: inset 0 0 0 1.5px var(--c, var(--muted)); }
 
-.hemi-note { display: grid; gap: 4px; padding: 10px 20px 14px; font-size: 13px; color: var(--muted); }
+/* The count sits in the foot note now, next to its source, instead of a heading over the chart. */
+.hemi-note { display: grid; gap: 4px; padding: 8px 20px 14px; font-size: 13px; color: var(--muted); }
 .hemi-note p { margin: 0; }
 .hemi-note b { color: var(--ink); font-weight: 600; }
 .hemi-note vp-src { margin-left: 3px; }
@@ -48,10 +50,8 @@
 .uncounted vp-src { margin-left: 4px; }
 
 @media (max-width: 480px) {
-  .hemi-head, .hemi-note { padding-inline: 14px; }
+  .hemi-note { padding-inline: 14px; }
   .seat-map { padding: 12px 8px 2px; }
-  .legend { grid-template-columns: repeat(3, 1fr); }
-  .legend a { padding: 9px 8px; }
   .pick { padding-inline: 14px; }
 }
 
@@ -61,15 +61,19 @@
   :host(.home-hemi) .hemi { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; }
   :host(.home-hemi) .legend-wrap { margin-top: auto; }
 }
-/* Home page on a phone: the panel sits above the vote card and has to leave room for it, so the count, chart and legend are packed tighter. */
+/* Home page on a phone: no frame and no count, the arc with one centred line of party names under it, so the vote card
+   below still fits on the first screen. A tap on a name lights its seats and stays on the home (see tapParty). */
 @media (max-width: 900px) {
-  :host(.home-hemi) .hemi-head { padding: 8px 12px 0; border-bottom: 0; }
-  :host(.home-hemi) .hemi-head .n { font-size: 26px; }
-  :host(.home-hemi) .hemi-head h2 { font-size: 13px; gap: 6px; }
-  :host(.home-hemi) .seat-map { max-width: 290px; padding: 2px 0 0; }
-  :host(.home-hemi) .pick { min-height: 26px; padding: 2px 12px 4px; }
-  :host(.home-hemi) .legend a { min-height: 32px; padding: 4px 9px; }
-  :host(.home-hemi) .hemi-note { padding: 6px 12px 8px; }
+  :host(.home-hemi) .hemi { border: 0; border-radius: 0; background: none; overflow: visible; }
+  :host(.home-hemi) .seat-map { max-width: 310px; padding: 2px 0 0; }
+  :host(.home-hemi) .pick { justify-content: center; min-height: 26px; padding: 2px 0 4px; }
+  :host(.home-hemi) .pick .party { margin-left: 4px; }
+  :host(.home-hemi) .legend-wrap { border-top: 0; padding: 0; }
+  :host(.home-hemi) .legend { justify-content: center; gap: 0; font-size: 12.5px; }
+  :host(.home-hemi) .legend .cell { min-height: 30px; padding: 3px 6px; gap: 2px 4px; }
+  :host(.home-hemi) .hemi-note { padding: 4px 0 0; text-align: center; font-size: 12px; }
+  :host(.home-hemi) .count { display: none; }
+  :host(.home-hemi) .pad { padding-inline: 0; }
 }
 
 /* The hint that matches the device: pointer or touch. */

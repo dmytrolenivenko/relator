@@ -656,6 +656,22 @@
       "rule": "Resumo automático do texto oficial da iniciativa (IniLinkTexto, em PDF), feito por inteligência artificial (Claude Sonnet 5.5) antes da publicação, nunca enquanto se lê. Só Projetos e Propostas de Lei com alguma fase (IniEventos[].DataFase) nos últimos 90 dias. Cada frase indica a página do PDF em que se apoia. Verificação automática antes de publicar: cada frase tem de citar o texto, cada número de uma frase tem de estar no excerto citado, e o tamanho cresce com o texto: até 20 páginas, 2 a 4 frases e no máximo 90 palavras; acima disso, 3 a 7 frases e no máximo 180 palavras, com as alterações pela ordem dos artigos. Se falhar, não há resumo. Textos com mais de 100 páginas não são resumidos. O resumo deixa de aparecer quando o texto oficial é substituído. Pode conter erros: só o texto oficial faz fé."
     }
   },
+  "noText": [
+    "315409",
+    "356938",
+    "357048",
+    "357056",
+    "377171",
+    "377231",
+    "377296",
+    "377309",
+    "377315",
+    "377319",
+    "377340",
+    "377345",
+    "377354",
+    "377369"
+  ],
   "items": {
     "315309": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251334e54686c4f44686a4c5445314d7a67744e47517a596930354f5441794c5759334d6a55354e6a6335597a4e684d43356b62324e34&fich=d758e88c-1538-4d3b-9902-f7259679c3a0.docx&Inline=true",

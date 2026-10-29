@@ -17,6 +17,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { MunicipioInlineComponent } from './municipio-inline.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { LIST_PAGE } from '../../core/list-page';
+import { ThemePickComponent } from '../../shared/theme-pick.component';
 
 /** "Município de Faro", "Câmara Municipal da Calheta" → "Faro", "Calheta": the place, which is what a reader looks for. */
 /** Rows per screenful. */
@@ -31,7 +32,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
 @Component({
   selector: 'vp-municipios',
   standalone: true,
-  imports: [RouterLink, InfoComponent, BarsComponent, SwitchComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, MunicipioInlineComponent, FilterSheetComponent],
+  imports: [RouterLink, InfoComponent, BarsComponent, SwitchComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, MunicipioInlineComponent, FilterSheetComponent, ThemePickComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="municipios" [files]="[file()]">
@@ -75,6 +76,8 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
                 @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">Ordenar por {{ o.label.toLowerCase() }}</option> }
               </select>
             </label>
+            <!-- The site's theme filter, switched off: a câmara's contracts have no subject in the official files (docs/design.md §6.6). -->
+            <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
             @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
           </vp-filter-sheet></div>
           <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'município' : 'municípios' }}@if (filtered()) { de {{ nf(rows().length) }} }@if (subset(); as sub) { · {{ sub.label }} }
@@ -109,6 +112,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
   styleUrl: '../financas/rows.phone.css',
   styles: `
     :host { display: block; }
+    .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
     .peek { display: grid; gap: 14px; margin-top: 14px; }
     .peek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
     .peek-head h3 { margin: 0; font-size: 17px; color: var(--ink); }

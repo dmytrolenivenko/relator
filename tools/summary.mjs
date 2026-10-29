@@ -111,6 +111,8 @@ const recentlyApproved = [...approvedByIni.values()]
     numberSrc: r.numberSrc,
     title: r.title,
     authors: r.authors,
+    // The competent committee, as the vote row has it (with its receipt): the theme of the law on the Parlamento card.
+    theme: r.theme,
     finalDate: fact(r.dates.finalGlobal, INI, 'Votação final global · Votacao[].data (sem data: IniEventos[].DataFase)'),
     finalResult: r.finalResult,
     link: r.links.official

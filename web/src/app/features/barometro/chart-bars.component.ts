@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 /** One kind of bar (a column of the legend). Tones are the weekly charts' own (.wk-*): the site's green and its grey, never a scale. */
-export interface BarSeries { name: string; tone: 'green' | 'dark' | 'light'; }
+export interface BarSeries { name: string; tone: 'green' | 'dark' | 'light' | 'warn' | 'warn-light'; }
 
 /** One cluster: a bar per series. `texts` is what is written at each bar (already formatted); `mark` shades the cluster. */
 export interface BarGroup { label: string; sub?: string; values: number[]; texts: string[]; mark?: boolean; }
@@ -75,6 +75,9 @@ export interface BarGroup { label: string; sub?: string; values: number[]; texts
     [data-tone="green"] { background: var(--green); }
     [data-tone="dark"] { background: #8E9891; }
     [data-tone="light"] { background: var(--pos-a); }
+    /* A share worth a second look (sem concurso, logo abaixo do valor): brick, and its lighter twin for a second measure of the same. */
+    [data-tone="warn"] { background: var(--warn); }
+    [data-tone="warn-light"] { background: color-mix(in srgb, var(--warn) 50%, var(--surface)); }
 
     /* ---- vertical: clusters side by side, the bars of one cluster touching, values above */
     .v { display: grid; gap: 6px; }

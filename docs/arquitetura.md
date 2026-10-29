@@ -90,12 +90,14 @@ and desktop. Computed values show their arithmetic.
 
 ### Design rules
 
-The site must look the same everywhere. These rules come first; a new page or component follows them.
+The site must look the same everywhere. **The design system is owned by [`design.md`](design.md)**: principles,
+foundations, colour, symbols, navigation, components, charts, motion, the phone layer, words and accessibility. The rules below
+are its short summary. Where they differ, design.md wins.
 
 1. **Same element, same look, everywhere.** A shared look is one class in `web/src/styles.css`, never re-styled
    inside a component. A new kind of element: add its class there and a line here.
 2. **Colours:** white surface, deep-green ink (`--ink`), thin lines (`--line`). Green (`--green`) means "you can
-   click this". Information you can't click sits on the tint (`--band`), with no border.
+   click this". Information you can't click sits on the tint (`--band`), with no border. Every colour role: [design.md §2](design.md#2-colour-roles).
 3. **Clickable controls** (buttons, filters, toggles): white, with a border and green text.
 4. **List rows** (votes, initiatives, activity): one row everywhere, `.items` — a meta line (`.item-meta`: type ·
    number · date · theme, sources on the right), the title (`.item-title`: ink, semibold, 15px; green and underlined
@@ -106,7 +108,7 @@ The site must look the same everywhere. These rules come first; a new page or co
 5. **External links** open in a new tab and end with ↗, plus the hidden text "(página oficial, abre noutro separador)".
 6. **Vote colours** (`--pos-f` green, `--pos-c` red, `--pos-a` grey) are for positions and results (`.result`) only,
    and are always written in words too, never colour alone. **Party colours** (`party-colors.ts`, "cores
-   indicativas") mark parties only: a party named next to data is a `.ptag` (colour dot + code). The two never mix.
+   indicativas") mark parties only: a party named next to data is a `.ptag` (colour dot + code). The two never mix: the double system, [design.md §3](design.md#3-the-double-system-who--what-happened).
 7. **No emoji or icon glyphs** in buttons and labels: plain text.
 8. **Form fields** (`select`, `input`) are styled once, in `styles.css`.
 9. **New pages** reuse the existing components and go in the header menu, under one of the three data tabs (Parlamento, Dinheiro, Influência), or in the Vota tu hub (`produto.md` §4). Every page uses
@@ -126,7 +128,7 @@ The site must look the same everywhere. These rules come first; a new page or co
     glossary term inside a heading.
 16. **Switching what a section shows:** underline tabs (`.view-tabs`, or `vp-switch`, a dropdown on a phone).
     Moving between the **screens** of Parlamento or Dinheiro is not a tab: it is the card strip
-    (`vp-section-nav`, in the app shell, fed by `core/sections.ts`) — one card per screen, the chosen one green,
+    (`vp-section-nav`, in the app shell, fed by `core/sections.ts`) — one card per screen with its symbol, the chosen one in the section's tint ([design.md §5, §7, §8](design.md#8-navigation)),
     sliding to the next. Each section opens on its landing page (`/parlamento`, `/dinheiro`: `.hub-cards`), one
     big card per screen with its number and a small chart from real data (`vp-mini-viz`), never decoration.
 17. **Key numbers:** `.strip` — big number, short label, sources; 2 × 2 on a phone.
@@ -170,7 +172,7 @@ The site must look the same everywhere. These rules come first; a new page or co
     sentence plus its rows as bars; a row is a filter or opens in place). No plain vertical bar charts and no treemaps: the user rejected both. Exception (26 Oct): Concorrência's chart is
     stacked columns in all four tabs (`.wk-chart`, as /partidos); with names under the columns (`named`) they stand upright on a phone.
     `/mercado` is one panel (`features/painel/`) whose four charts cross-filter each other from `derived/agenda/painel.json` (district,
-    category, way of awarding, month in the address as `?d= ?c= ?k= ?m= ?lens= ?p=`). Colour means something: green is size, brick
+    category, way of awarding, month in the address as `?d= ?c= ?k= ?m= ?lens= ?p=`). Colour means something ([design.md §2](design.md#2-colour-roles)): green is size, brick
     (`--warn`) is a rate to look at twice, the four `--kind-*` colours are the ways of awarding. **A named company or body is never
     coloured, scored or ranked by a rate** (R16): ribbons between named buyers and holders are always plain green, ordered by amount.
     Aggregates (categories, ministries, districts, months) may carry a rate colour. Charts draw themselves in once and glide when

@@ -247,6 +247,7 @@ Later packs, each only a set of tags: suppliers to municípios, energy, health a
 | X7 | Methodology: "Como funciona" and **Método** (28 Oct 2026: when each source is read, the main counting rules, what the data cannot say, the AI rules, errors found and fixed; `/metodologia` opens it) in `/sobre`, formulas in each receipt; Fontes lists every area's files, grouped | ✅ |
 | X8 | Tests, starting with `scoring.ts` | 🆕 |
 | X9 | Cookie-free analytics and a feedback link | 🆕 |
+| X10 | **Temas (29 Oct 2026):** six themes and 13 sub-themes (a committee + its budget area + ministries, [`design.md`](design.md) §4.4) as **one filter on every screen** (`?tema=&sub=`, `vp-theme-pick`, carried between screens; old committee links still read), `/temas`, and `/tema/:key`: "Agora" + nine cards (Votações, Iniciativas, Quem propõe, Leis, Em discussão, Audições, Orçamento, Contratos, Quem recebe), each opening its screen inside the theme (`/tema/:key/<screen>`). Ways in: TEMAS in the menu, the theme list in Procurar, every theme chip. Screens with no official subject show the control switched off with why (Deputados, Registo UE, Categorias, Municípios, Concorrência). Still to do: Partidos and Concorrência per theme (needs a per-theme count in the daily run), following a theme (with the alerts) | ✅ |
 
 ---
 

@@ -19,6 +19,9 @@ import { FinNextComponent } from './fin-next.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { base, baseEuros, eurS, short } from './fin-format';
 import { LIST_PAGE } from '../../core/list-page';
+import { NO_THEME_FILTER, THEME_RULE, THEME_SUBS, ThemeFilter, areaTheme, filterAreas, matchesMinistry, ministryArea, ministryColor, themeFilterOn, themeKey } from '../../core/themes';
+import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
+import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
 type Region = Ministry['region'];
 const REGIONS: { key: Region; label: string }[] = [
@@ -41,7 +44,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
 @Component({
   selector: 'vp-ministerios',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, CategoryInlineComponent, ContractsFlowComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, InfoComponent, FilterSheetComponent],
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, CategoryInlineComponent, ContractsFlowComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, InfoComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="ministerios" [files]="[file()]">
@@ -117,7 +120,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
           </ng-template>
 
           <!-- The whole picture first: the biggest buyers and whom they paid. -->
-          <vp-contracts-flow />
+          <vp-contracts-flow [theme]="themeF()" />
 
           <!-- As "O que fez cada partido" on /partidos: who (the government), what to see, the count, one column per ministry. -->
           <section class="sec" aria-labelledby="h-top">
@@ -137,14 +140,17 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                   <span class="wk-n">{{ c.top }}</span>
                   <div class="wk-stack" [style.height.%]="c.h">
                     @for (g of c.segs; track g.cls) {
-                      @if (g.n) { <button type="button" [class]="'wk-seg ' + g.cls" [style.flex-grow]="g.n" [title]="c.name + ': ' + g.title" [attr.aria-label]="c.name + ': ' + g.title" (click)="pickMinistry(c.name)"></button> }
+                      @if (g.n) { <button type="button" [class]="'wk-seg ' + g.cls" [style.flex-grow]="g.n" [style.background]="segColor(g.cls, c.color)" [style.box-shadow]="g.cls === 'no' ? 'inset 0 0 0 1px ' + c.color : null" [title]="c.name + ': ' + g.title" [attr.aria-label]="c.name + ': ' + g.title" (click)="pickMinistry(c.name)"></button> }
                     }
                   </div>
                   <button type="button" class="wk-day who" [title]="c.name" (click)="pickMinistry(c.name)">{{ c.label }}</button>
                 </div>
               }
             </div>
-            <ul class="wk-legend"><li><i class="ok"></i>Com concurso ou outro procedimento</li><li><i class="no"></i>Sem concurso</li></ul>
+            <!-- One colour per column, the ministry's theme (who); what happened is the split: solid with a tender, a light tint of the
+                 same colour without one (docs/design.md §4.3, "one row shows both"). Two unrelated colours made a grey column unreadable. -->
+            <ul class="wk-legend"><li><i class="tone"></i>Com concurso ou outro procedimento</li><li><i class="tone light"></i>Sem concurso: a parte clara</li></ul>
+            <p class="th-key">@for (k of chartKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<vp-info label="Sobre as cores">{{ themeRule }}</vp-info></p>
             <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada coluna é um ministério, com os organismos que dele dependem, em {{ f.year }}: os {{ cols().length }} que mais gastaram. Clica numa coluna para ver esse ministério aqui mesmo.</vp-info></p>
             @if (peeked(); as m) {
               <div class="peek">
@@ -167,6 +173,11 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
               <label class="search"><span class="sr-only">Procurar um ministério</span>
                 <input type="search" [value]="q()" (input)="q.set($any($event.target).value)" placeholder="Procurar um ministério" autocomplete="off">
               </label>
+              @if (!themeFixed()) {
+                <div class="theme-field"><span class="sr-only">Tema</span>
+                  <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" (themeChange)="setTheme($event)" />
+                </div>
+              }
               <label><span class="sr-only">Tamanho</span>
                 <select [value]="size()" (change)="size.set($any($event.target).value)">
                   <option value="">Todos os tamanhos</option>
@@ -174,9 +185,10 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                   <option value="3000">3 000 ou mais contratos</option>
                 </select>
               </label>
-              @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+              @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
             </vp-filter-sheet></div>
-            <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }</p>
+            <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" /> · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }</p>
+            <p class="th-key">@for (k of listKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }</p>
             <ol class="rank-list mins ph-list">
               @for (m of shownRows(); track m.name) {
                 @let y = head(m);
@@ -186,7 +198,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                       <span class="rank-name">{{ m.name }}<span class="caret" aria-hidden="true"></span></span>
                       <span class="rank-meta">{{ pc(pct(y.direct, base(y))) }} sem concurso · +{{ eur(m.rises.exceedsEuros) }}</span>
                     </span>
-                    <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="barOf(m)"></i></span>
+                    <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="barOf(m)" [style.background]="color(m.name)"></i></span>
                     <span class="rank-value">{{ valueText(m) }}</span>
                   </button>
                   @if (opened() === m.name) {
@@ -194,7 +206,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
                   }
                 </li>
               }
-              @empty { <li><p class="hint">Nenhum ministério com estes filtros.</p></li> }
+              @empty { <li><p class="hint">@if (noArea()) { Nenhum ministério: o Orçamento não separa este assunto. } @else { Nenhum ministério com estes filtros. }</p></li> }
             </ol>
             @if (rows().length > limit()) {
               <button type="button" class="more" (click)="limit.set(limit() + PAGE)">Ver mais {{ Math.min(PAGE, rows().length - limit()) }}<span>faltam {{ rows().length - limit() }}</span></button>
@@ -215,11 +227,21 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
     :host { display: block; }
     .strip-n { font-variant-numeric: normal; }
     .wk-col.now .wk-day { color: var(--ink); font-weight: 600; }
+    .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
     .wk-n { font-variant-numeric: normal; }
     .wk-day.who { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
     .mins .rank-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; grid-template-areas: "who bar value"; padding: 11px 6px; }
     .mins .rank-row > .vs-bar { grid-area: bar; }
     .mins .rank-value { font-variant-numeric: normal; }
+    /* Themed bars darken on hover and when open, as everywhere else: they never turn the site green. */
+    .wk-legend i.tone { background: #7B8188; }
+    .wk-legend i.tone.light { background: color-mix(in srgb, #7B8188 38%, #fff); box-shadow: inset 0 0 0 1px #7B8188; }
+    .wk-seg.no:hover,
+    .wk-seg.ok:hover, .mins .rank-row:is(:hover, [aria-expanded="true"]) .vs-bar > .fill { filter: brightness(.88); }
+    /* The themes' key, as .mv-key: each theme present once, then "Sem tema". */
+    .th-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 6px 0 0; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+    .th-key > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .th-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
     .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 28px; }
     .three h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
     /* Name on its own line, bar and amount under it: three narrow columns never squeeze a name into five lines. */
@@ -279,15 +301,54 @@ export class MinisteriosComponent {
   /** The list shows PAGE rows, then PAGE more at a time; an opened ministry further down is always shown. Back to PAGE on any filter. */
   readonly PAGE = PAGE;
   readonly limit = signal(PAGE);
-  private readonly limitReset = effect(() => { this.q(); this.size(); this.sort(); this.region(); untracked(() => this.limit.set(PAGE)); });
+  private readonly limitReset = effect(() => { this.q(); this.size(); this.sort(); this.region(); this.themeF(); untracked(() => this.limit.set(PAGE)); });
   readonly sorts = [{ key: 'valor', label: 'Valor' }, { key: 'contratos', label: 'Contratos' }, { key: 'rises', label: 'Mais caro depois' }];
-  readonly filtered = computed(() => !!(this.q().trim() || this.size() || this.sort() !== 'valor'));
+  readonly filtered = computed(() => !!(this.q().trim() || this.size() || this.sort() !== 'valor') || this.themeOn());
+
+  /* ---------- the theme filter (docs/design.md §6.6): a ministry passes through the budget area it runs (AREA_MINISTRIES) */
+  private readonly route = inject(ActivatedRoute);
+  private readonly qpAll = toSignal(this.route.queryParamMap);
+  private readonly pm = toSignal(this.route.paramMap);
+  /** ?tema=social&sub=saude, or /tema/social/contratos (the theme fixed by the path: no control, and the ✕ leaves the theme). */
+  private readonly rt = computed(() => { this.qpAll(); this.pm(); return themeFromRoute(this.route); });
+  readonly themeF = computed(() => this.rt().filter);
+  readonly themeFixed = computed(() => this.rt().fixed);
+  readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+  /** A sub-theme with no budget area (Agricultura, Assuntos externos, Reforma do Estado) has no ministry. */
+  readonly noArea = computed(() => this.themeOn() && filterAreas(this.themeF())!.size === 0);
+  inTheme(name: string): boolean { return matchesMinistry(name, this.themeF()); }
+  /** Ministries of the chosen government per theme and sub-theme (joint rows and ministries with no area count for none). */
+  readonly themeCounts = computed(() => {
+    const m = new Map<string, number>();
+    for (const x of this.list()) {
+      const a = ministryArea(x.name), s = a ? THEME_SUBS.find(t => t.area === a) : undefined;
+      if (!s) continue;
+      m.set(s.theme, (m.get(s.theme) ?? 0) + 1);
+      m.set(`${s.theme}:${s.key}`, (m.get(`${s.theme}:${s.key}`) ?? 0) + 1);
+    }
+    return m;
+  });
+  setTheme(f: ThemeFilter): void { void this.router.navigate([], { queryParams: { ...themeQuery(f, this.themeFixed()), abrir: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
+  clearTheme(): void { if (this.themeFixed()) leaveTheme(this.router, this.route, 'contratos'); else this.setTheme(NO_THEME_FILTER); }
+  /** Limpar: every filter of the bar, the theme too (inside a theme page the theme stays: the ✕ on its chip leaves it). */
+  reset(): void { this.clear(); if (this.themeOn() && !this.themeFixed()) this.setTheme(NO_THEME_FILTER); }
   readonly sortLabel = computed(() => 'por ' + this.sorts.find(o => o.key === this.sort())!.label.toLowerCase());
   readonly eur = eurS;
   readonly nf = nf;
   readonly pc = pc;
   readonly pct = pct;
   readonly base = base;
+  readonly themeRule = THEME_RULE;
+  /** A ministry's colour: the theme of the budget area it runs (themes.ts), as on Orçamento; grey with none (joint, regional). */
+  readonly color = ministryColor;
+  /** A column part's colour: the ministry's theme, solid with a tender, a light tint of it without one. */
+  segColor(cls: string, color: string): string | null {
+    return cls === 'ok' ? color : cls === 'no' ? `color-mix(in srgb, ${color} 38%, #fff)` : null;
+  }
+  private themeOf(name: string) { const a = ministryArea(name); return a ? areaTheme(a) : null; }
+  /** The keys under the chart and over the list: only the themes their bars show. */
+  readonly chartKey = computed(() => themeKey(this.cols().map(c => this.themeOf(c.name))));
+  readonly listKey = computed(() => themeKey(this.shownRows().map(m => this.themeOf(m.name))));
 
   private readonly title = pageTitle(() => 'Contratos: quem gasta, por ministério',
     () => 'Quanto gastou cada ministério em contratos públicos, quanto foi sem concurso, quantos concursos tiveram um só concorrente e quanto ficou mais caro depois de assinado. Do Portal BASE e do SIOE.');
@@ -313,7 +374,7 @@ export class MinisteriosComponent {
   }
   readonly rows = computed(() => {
     const words = fold(this.q()).split(' ').filter(Boolean), min = Number(this.size()) || 0;
-    return this.list().filter(m => this.head(m).contracts >= min && words.every(w => fold(m.name).includes(w))).sort((a, b) => this.metric(b) - this.metric(a) || this.head(b).euros - this.head(a).euros);
+    return this.list().filter(m => this.head(m).contracts >= min && this.inTheme(m.name) && words.every(w => fold(m.name).includes(w))).sort((a, b) => this.metric(b) - this.metric(a) || this.head(b).euros - this.head(a).euros);
   });
   readonly shownRows = computed(() => {
     const all = this.rows(), head = all.slice(0, this.limit()), o = this.opened();
@@ -339,6 +400,16 @@ export class MinisteriosComponent {
   readonly findings = computed((): FinCount[] => {
     const g = this.gov(), f = this.file();
     if (!g || !f) return [];
+    // Under a theme: the theme's ministries added up, named (one rate over all their contracts, as the Government's).
+    if (this.themeOn()) {
+      const ms = this.list().filter(m => !m.name.includes(' / ') && this.inTheme(m.name)), ys = ms.map(m => this.head(m));
+      const euros = ys.reduce((t, y) => t + y.euros, 0), direct = ys.reduce((t, y) => t + y.direct, 0), of = ys.reduce((t, y) => t + base(y), 0);
+      return [
+        { n: eurS(euros), label: `Em contratos, ${f.year}`, info: `Os contratos públicos dos ministérios deste tema (${ms.map(m => m.name).join('; ') || 'nenhum'}), pelo NIF de cada organismo no SIOE.` },
+        { n: nf(ms.length), label: ms.length === 1 ? 'Ministério' : 'Ministérios', info: 'Um ministério tem o tema da área do Orçamento que tutela, por uma lista fixa do Relator.pt (os ficheiros oficiais não ligam ministérios a áreas).' },
+        { n: pc(pct(direct, of)), label: `Sem concurso, ${f.year}`, info: 'A parte dos contratos feita por ajuste direto, sem contar os contratos ao abrigo de acordos-quadro. Conta contratos, não dinheiro.' }
+      ];
+    }
     return [
       { n: eurS(g.euros), label: `Em contratos, ${f.year}`, info: 'Todos os contratos públicos do Portal BASE cujo comprador depende de um ministério (pelo NIF, no SIOE).' },
       { n: nf(this.list().filter(m => !m.name.includes(' / ')).length), label: 'Ministérios', info: 'Cada ministério junta os organismos que dele dependem no SIOE. Os organismos que dependem de dois ou três ministérios aparecem à parte, numa linha conjunta.' },
@@ -352,11 +423,12 @@ export class MinisteriosComponent {
   readonly viewNote = computed(() => { const g = this.gov(); return g ? `${pc(pct(g.directEuros, baseEuros(g)))} do valor sem concurso` : ''; });
   /** One column per ministry (the 12 that spent most): with a tender or other procedure, and by direct award; its height is the amount. */
   readonly cols = computed(() => {
-    const mins = this.list().filter(m => !m.name.includes(' / ')).slice(0, 12);
+    // Under a theme only its ministries (docs/design.md §6.6).
+    const mins = this.list().filter(m => !m.name.includes(' / ') && this.inTheme(m.name)).slice(0, 12);
     const raw = mins.map(m => {
       const y = this.head(m);
       const label = m.name.replace(/^(Ministério|Secretaria Regional) d[aeo]s? /, '').split(/[ ,]/)[0];
-      return { name: m.name, label, total: y.euros, top: eurS(y.euros), segs: [
+      return { name: m.name, label, color: ministryColor(m.name), total: y.euros, top: eurS(y.euros), segs: [
         { cls: 'ok', n: y.euros - y.directEuros, title: `${eurS(y.euros - y.directEuros)} com concurso ou outro procedimento` },
         { cls: 'no', n: y.directEuros, title: `${eurS(y.directEuros)} sem concurso (${pc(pct(y.direct, base(y)))} dos contratos)` }] };
     });

@@ -1,7 +1,9 @@
-import { Component, computed, effect, inject, untracked } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
-import { forkJoin, of, switchMap } from 'rxjs';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { filter, forkJoin, of, switchMap, take } from 'rxjs';
+import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, matchesMinistry, ministryArea, readThemeFilter, themeFilterOn, themeFilterParams } from '../../core/themes';
+import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 import { DerivedService } from '../../core/derived.service';
 import { FollowService } from '../../core/follow.service';
 import { Entity } from '../../core/models/derived.models';
@@ -38,7 +40,7 @@ interface Followed {
 @Component({
   selector: 'vp-follow',
   standalone: true,
-  imports: [RouterLink, FlowComponent, MonthStackComponent],
+  imports: [RouterLink, FlowComponent, MonthStackComponent, ThemePickComponent, ThemeActiveComponent],
   template: `
     <header class="head">
       <h1>Seguir</h1>
@@ -56,6 +58,15 @@ interface Followed {
       @let list = rows()!;
       <p class="hint">Dados publicados em {{ ptDate(day()) }}; a lista atualiza-se uma vez por mês. Os contratos aparecem no Portal BASE com atraso. A lista fica só neste navegador e nunca é enviada.</p>
       @if (!seenDay) { <p class="hint">Sem novidades desde que começou a seguir.</p> }
+      <div class="theme-field"><span class="theme-label">Tema</span>
+        <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" (themeChange)="setTheme($event)" />
+      </div>
+      @if (themeOn()) {
+        <p class="hint"><vp-theme-active [value]="themeF()" (clear)="setTheme(noTheme)" />
+          {{ shown().length }} de {{ list.length }}.
+          @if (unknown()) { {{ unknown() === 1 ? '1 não tem tema conhecido' : unknown() + ' não têm tema conhecido' }} (só um organismo de um ministério tem tema) e só {{ unknown() === 1 ? 'aparece' : 'aparecem' }} em «Todos os temas». }
+        </p>
+      }
       <!-- What the ones you follow have at stake: when their contracts end, and with whom the money moves. -->
       @if (endings().length) {
         <section class="vis" aria-labelledby="h-end">
@@ -70,7 +81,7 @@ interface Followed {
         </section>
       }
       <ul class="follows">
-        @for (f of list; track f.nif) {
+        @for (f of shown(); track f.nif) {
           <li class="card">
             <div class="top">
               @if (f.page) { <a class="name" [routerLink]="['/entidade', f.nif]">{{ f.name }}</a> } @else { <span class="name">{{ f.name }}</span> }
@@ -94,6 +105,8 @@ interface Followed {
               <p class="hint">Sem novidades desde a última visita.</p>
             }
           </li>
+        } @empty {
+          <li class="hint">Nenhum dos que segue é deste tema.</li>
         }
       </ul>
     } @else {
@@ -103,6 +116,7 @@ interface Followed {
   styles: `
     :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .head { display: grid; gap: 10px; padding-top: 8px; }
+    .theme-field { width: min(100%, 320px); }
     h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
     .lede { margin: 0; font-size: 17px; line-height: 1.5; color: var(--muted); max-width: 64ch; }
     .hint { margin: 0; font-size: 14px; color: var(--muted); max-width: 70ch; }
@@ -186,10 +200,57 @@ export class FollowComponent {
     });
   });
 
+  /**
+   * The theme filter (docs/design.md §6.6), ?tema=&sub= in the address. A followed page has a theme only as a public body under
+   * a ministry (tutelas.json → the ministry's budget area); a company, or a body with no ministry, has none and shows only under
+   * "Todos os temas". The charts above the list follow the filter too.
+   */
+  readonly themeF = signal<ThemeFilter>(NO_THEME_FILTER);
+  readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+  readonly noTheme = NO_THEME_FILTER;
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  /** Each public buyer's ministry (~150 KB), fetched only once something is followed. */
+  private readonly tutelas = toSignal(toObservable(computed(() => this.follow.follows().length > 0)).pipe(
+    filter(Boolean), take(1), switchMap(() => this.derived.tutelas$)
+  ));
+  private ministryOf(nif: string): string | null {
+    const t = this.tutelas(), i = t?.buyers[nif];
+    return t && i !== undefined ? t.ministries[i]?.name ?? null : null;
+  }
+  /** The sub-theme of a followed page, through its ministry's area; undefined = no theme known. */
+  private subOf(nif: string) {
+    const m = this.ministryOf(nif), a = m ? ministryArea(m) : null;
+    return a ? THEME_SUBS.find(s => s.area === a) : undefined;
+  }
+  readonly shown = computed(() => {
+    const f = this.themeF(), list = this.rows() ?? [];
+    return themeFilterOn(f) ? list.filter(r => matchesMinistry(this.ministryOf(r.nif), f)) : list;
+  });
+  private readonly shownNifs = computed(() => new Set(this.shown().map(r => r.nif)));
+  /** Followed pages with no theme known: hidden under a theme, said in one line. */
+  readonly unknown = computed(() => (this.rows() ?? []).filter(r => !this.subOf(r.nif)).length);
+  readonly themeCounts = computed(() => {
+    const m = new Map<string, number>();
+    for (const r of this.rows() ?? []) {
+      const s = this.subOf(r.nif);
+      if (s) for (const k of [s.theme, `${s.theme}:${s.key}`]) m.set(k, (m.get(k) ?? 0) + 1);
+    }
+    return m;
+  });
+  setTheme(f: ThemeFilter): void {
+    this.themeF.set(f);
+    void this.router.navigate([], { queryParams: themeFilterParams(f), queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  constructor() {
+    // ?tema=&sub= (an old ?tema=<committee> or ?comissao=<code> is read as its sub-theme).
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(q => this.themeF.set(readThemeFilter(q.get('tema'), q.get('sub'), q.get('comissao'))));
+  }
+
   /** When the contracts of the followed pages end (the next few of each), by month and way of awarding. */
   readonly endings = computed((): MonthItem[] => {
-    const by = new Map<string, number[]>();
-    for (const e of this.entities() ?? []) for (const v of [e?.buyer, e?.supplier]) for (const r of v?.ending?.rows ?? []) {
+    const by = new Map<string, number[]>(), shown = this.shownNifs();
+    for (const e of (this.entities() ?? []).filter(x => x && shown.has(x.nif))) for (const v of [e?.buyer, e?.supplier]) for (const r of v?.ending?.rows ?? []) {
       const m = r.end.slice(0, 7), a = by.get(m) ?? [0, 0, 0, 0];
       a[r.kind] += r.euros; by.set(m, a);
     }
@@ -198,7 +259,7 @@ export class FollowComponent {
   });
   /** The followed on the left, their biggest counterparts on the right; plain ribbons, by amount only. */
   readonly fan = computed((): { left: FlowNode[]; right: FlowNode[]; links: FlowLink[]; h: number } => {
-    const ents = (this.entities() ?? []).filter((e): e is Entity => !!e);
+    const shown = this.shownNifs(), ents = (this.entities() ?? []).filter((e): e is Entity => !!e && shown.has(e.nif));
     const right = new Map<string, FlowNode>(), links: FlowLink[] = [], left: FlowNode[] = [];
     for (const e of ents) {
       const v = [e.buyer, e.supplier].filter(x => !!x).sort((a, b) => (b!.counterparts[0]?.euros ?? 0) - (a!.counterparts[0]?.euros ?? 0))[0];

@@ -18,6 +18,10 @@ import { FinCount, FinCountsComponent } from './fin-counts.component';
 import { FinNextComponent } from './fin-next.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { LIST_PAGE } from '../../core/list-page';
+import { ORG_TYPE_RULE, orgColor, orgTypeKey, sioeType } from '../../core/org-types';
+import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, filterAreas, matchesMinistry, ministryArea, themeFilterLabel, themeFilterOn } from '../../core/themes';
+import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
+import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
 /** Positions in a row (EntidadesLista). */
 const NIF = 0, NAME = 1, BC = 2, BE = 3, SC = 4, SE = 5, TYPE = 8, MIN = 9, UNIT = 10, FP = 11, FC = 12;
@@ -39,7 +43,7 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
 @Component({
   selector: 'vp-entidades',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent],
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="entidades" [files]="[data()]">
@@ -113,20 +117,31 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
               </select>
             </label>
           }
+          <!-- The site's theme filter (docs/design.md §6.6): a public buyer through its ministry (SIOE) → budget area → theme. -->
+          @if (!themeFixed()) {
+            <div class="theme-field"><span class="sr-only">Tema</span>
+              <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" [off]="!d.withTypes" (themeChange)="setTheme($event)" />
+            </div>
+          }
           @if (anyFilter()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
         </vp-filter-sheet></div>
+        <!-- A <select> cannot colour its options: the type colours are named here, under the filters, once. -->
+        @if (typesKey().length) {
+          <p class="ty-key">@for (k of typesKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<vp-info label="Sobre as cores">{{ orgTypeRule }}</vp-info></p>
+        }
 
         <section class="sec" aria-label="Lista">
           @if (needsFull()) {
             <p class="hits" role="status" data-loading>A carregar a lista completa…</p>
           } @else {
-          <p class="hits" role="status"><b>{{ nf(total()) }}</b> {{ total() === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(allCount()) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} com mais {{ orderUnit() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} }
+          <p class="hits" role="status"><b>{{ nf(total()) }}</b> {{ total() === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(allCount()) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} com mais {{ orderUnit() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
             <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos ou 1 M€ em contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida e cada linha abre a página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
           }
+          @if (themeOn()) { <p class="hint th-note">Só organismos públicos: um fornecedor não tem ministério nos ficheiros oficiais, e é o ministério (SIOE) que dá o tema.</p> }
           <ng-template #row let-r>
             <li class="emp">
               <span class="emp-main">
-                <a class="emp-name" [routerLink]="['/entidade', r[0]]">{{ r[1] }} <span class="go-page" aria-hidden="true">›</span></a>
+                <a class="emp-name" [routerLink]="['/entidade', r[0]]">@if (typeOf(r); as t) { <i class="emp-type" role="img" [style.background]="t.color" [title]="t.label" [attr.aria-label]="t.label"></i> }{{ r[1] }} <span class="go-page" aria-hidden="true">›</span></a>
                 @if (unitLine(r); as u) { <span class="emp-meta">{{ u }}</span> }
                 <!-- Phone: the total beside the name and one muted line; the buy / sell split is on the entity's page. -->
                 <b class="emp-ph-n">{{ phoneTotal(r) }}</b>
@@ -166,7 +181,7 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
             <ol class="list">
               @for (r of shown(); track r[0]) { <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: r }" /> }
               @empty {
-                <li><p class="hint">Nenhuma com estes filtros. <button type="button" class="link" (click)="clear()">Limpar filtros</button></p></li>
+                <li><p class="hint">@if (noArea()) { Nenhum organismo: o Orçamento não separa este assunto, por isso nenhum ministério o tem. } @else { Nenhuma com estes filtros. } <button type="button" class="link" (click)="clear()">Limpar filtros</button></p></li>
               }
             </ol>
             @if (total() > shown().length) {
@@ -190,6 +205,8 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
     .go-page { display: inline-block; margin-left: 4px; color: var(--green); transition: transform .15s; }
     .emp:hover .go-page { transform: translateX(3px); }
     .choice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+    .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
+    .th-note { margin: 0 0 4px; }
     .choice-row > .choice + .choice { padding-left: 10px; border-left: 1px solid var(--line-strong); }
     /* Phone: each group one line that scrolls sideways, one under the other, no divider. */
     @media (max-width: 560px) {
@@ -215,6 +232,12 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
     .emp-name { font-size: 16px; font-weight: 600; color: var(--green); text-decoration: none; overflow-wrap: anywhere; padding: 2px 0; }
     .emp-name:hover { text-decoration: underline; text-underline-offset: 3px; }
     .emp-meta { font-size: 13px; color: var(--muted); }
+    /* A buyer's type (org-types.ts, from SIOE): a small square before the name, over the row's link so its title shows. */
+    .emp-type { position: relative; z-index: 1; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 2px; vertical-align: 1px; }
+    /* The types' key, as .mv-key: each type of the file once. */
+    .ty-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 8px 0 0; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
+    .ty-key > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .ty-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
     /* What they buy and what they sell: two aligned columns, the amount first. */
     .emp-side { display: flex; gap: 8px 28px; }
     .emp-col { display: grid; gap: 1px; width: 200px; text-align: right; }
@@ -261,7 +284,8 @@ export class EntidadesComponent {
   private readonly derived = inject(DerivedService);
   private readonly router = inject(Router);
 
-  private readonly qp = toSignal(inject(ActivatedRoute).queryParamMap, { initialValue: null });
+  private readonly route = inject(ActivatedRoute);
+  private readonly qp = toSignal(this.route.queryParamMap, { initialValue: null });
   private param(k: string): string | undefined { return this.qp()?.get(k) ?? undefined; }
   readonly q = computed(() => this.param('q'));
   readonly papel = computed(() => this.param('papel'));
@@ -273,6 +297,35 @@ export class EntidadesComponent {
   readonly subset = computed(() => this.param('subset'));
   readonly subsetN = computed(() => { const n = Number(this.subset()); return n > 0 ? n : 0; });
 
+  /* ---------- the theme filter (docs/design.md §6.6): a public buyer passes through its ministry (SIOE, the row's own column) and
+     the budget area that ministry runs (AREA_MINISTRIES). A supplier has no ministry, so under a theme only public bodies are listed. */
+  private readonly pm = toSignal(this.route.paramMap);
+  /** ?tema=social&sub=saude, or /tema/social/entidades (the theme fixed by the path: no control, and the ✕ leaves the theme). */
+  private readonly rt = computed(() => { this.qp(); this.pm(); return themeFromRoute(this.route); });
+  readonly themeF = computed(() => this.rt().filter);
+  readonly themeFixed = computed(() => this.rt().fixed);
+  readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+  /** A sub-theme with no budget area (Agricultura, Assuntos externos, Reforma do Estado) has no ministry, so no body. */
+  readonly noArea = computed(() => this.themeOn() && filterAreas(this.themeF())!.size === 0);
+  /** Per ministry of the file (by position): does it pass the theme. */
+  private readonly minPass = computed(() => (this.data()?.ministries ?? []).map(n => matchesMinistry(n, this.themeF())));
+  setTheme(f: ThemeFilter): void { this.set(themeQuery(f, this.themeFixed())); }
+  clearTheme(): void { if (this.themeFixed()) leaveTheme(this.router, this.route, 'entidades'); else this.setTheme(NO_THEME_FILTER); }
+  /** Bodies per theme and sub-theme under the other filters: from the head's counts per ministry while only the head is loaded. */
+  readonly themeCounts = computed(() => {
+    const d = this.data(), h = this.head(), m = new Map<string, number>();
+    if (!d) return m;
+    const per = h ? h.by[this.papelSel()].min : d.ministries.map(() => 0);
+    if (!h) for (const r of this.matching('theme')) if (r[MIN] >= 0) per[r[MIN]]++;
+    d.ministries.forEach((name, i) => {
+      const a = ministryArea(name), s = a ? THEME_SUBS.find(t => t.area === a) : undefined;
+      if (!s || !per[i]) return;
+      m.set(s.theme, (m.get(s.theme) ?? 0) + per[i]);
+      m.set(s.theme + ':' + s.key, (m.get(s.theme + ':' + s.key) ?? 0) + per[i]);
+    });
+    return m;
+  });
+
   /** First the head (~30 kB: the biggest names of every role and the counts of all), so the page paints at once; the full list follows behind it. */
   private readonly topFile = toSignal(this.derived.entidadesTop$);
   private readonly fullFile = toSignal(this.derived.entidadesTop$.pipe(switchMap(() => this.derived.entidadesLista$)));
@@ -280,7 +333,7 @@ export class EntidadesComponent {
   /** The head, while it is all there is. */
   private readonly head = computed((): EntidadesTop | null => this.fullFile() ? null : this.topFile() ?? null);
   /** A search, a ministry, a kind of unit or a grouping needs every row: the head cannot answer it. */
-  readonly needsFull = computed(() => !!this.head() && (!!this.q() || this.minSel() >= 0 || this.unitSel() !== -1 || !!this.group()));
+  readonly needsFull = computed(() => !!this.head() && (!!this.q() || this.minSel() >= 0 || this.unitSel() !== -1 || !!this.group() || this.themeOn()));
   /** Names in the list as filtered: counted from all rows even while only the head is loaded. */
   readonly total = computed(() => { const h = this.head(); return h && !this.needsFull() && !this.subsetN() ? h.by[this.papelSel()].n : this.listed().length; });
   readonly allCount = computed(() => this.head()?.total ?? this.data()?.rows.length ?? 0);
@@ -289,6 +342,14 @@ export class EntidadesComponent {
   readonly min = Math.min;
   readonly PAGE = PAGE;
   readonly GROUP_ROWS = GROUP_ROWS;
+  readonly orgTypeRule = ORG_TYPE_RULE;
+  /** A buyer's type: the colour of its org type, named by SIOE's own label. None for a supplier or a build without SIOE: never guessed. */
+  typeOf(r: EntidadeRow): { label: string; color: string } | null {
+    const d = this.data(), t = d?.withTypes && r[TYPE] >= 0 ? d.types[r[TYPE]] : null;
+    return t ? { label: t.label, color: orgColor(sioeType(t.key)) } : null;
+  }
+  /** The key under the filters: every type of the file, by its org type (two SIOE types can share one colour). */
+  readonly typesKey = computed(() => { const d = this.data(); return d?.withTypes ? orgTypeKey(d.types.map(t => sioeType(t.key))) : []; });
   readonly orders = ORDERS;
   readonly papeis = [{ key: '', label: 'Todos', idx: 0 }, { key: 'compra', label: 'Compram', idx: 1 }, { key: 'vende', label: 'Vendem', idx: 2 }, { key: 'fundos', label: 'Recebem fundos', idx: 3 }];
   readonly count = signal(FIRST);
@@ -316,22 +377,23 @@ export class EntidadesComponent {
     const g = this.agrupar();
     return this.data()?.withTypes && ((g === 'ministerio' && this.minSel() < 0) || (g === 'unidade' && this.unitSel() === -1)) ? g : '';
   });
-  readonly anyFilter = computed(() => !!this.q() || this.minSel() >= 0 || this.unitSel() !== -1 || !!this.subsetN());
+  readonly anyFilter = computed(() => !!this.q() || this.minSel() >= 0 || this.unitSel() !== -1 || !!this.subsetN() || this.themeOn());
   private readonly words = computed(() => fold(this.q() ?? '').split(/\s+/).filter(w => w.length >= 2));
   private readonly keys = computed(() => new Map((this.data()?.rows ?? []).map(r => [r[NIF], fold(r[NAME])])));
   private readonly outIdx = computed(() => this.data()?.types.findIndex(t => t.key === 'out') ?? -1);
 
   /** The rows left by every filter but `skip` (the counts on a chip or an option are what it would show with the others kept). */
-  private matching(skip: 'papel' | 'min' | 'unit' | null, ignoreQ = false): EntidadeRow[] {
+  private matching(skip: 'papel' | 'min' | 'unit' | 'theme' | null, ignoreQ = false): EntidadeRow[] {
     const d = this.data();
     if (!d) return [];
     const q = ignoreQ ? '' : (this.q() ?? '').trim(), digits = /^\d{3,9}$/.test(q), words = this.words(), keys = this.keys();
-    const p = this.papelSel(), m = this.minSel(), u = this.unitSel(), out = this.outIdx();
+    const p = this.papelSel(), m = this.minSel(), u = this.unitSel(), out = this.outIdx(), th = skip !== 'theme' && this.themeOn(), pass = this.minPass();
     return d.rows.filter(r =>
       (!q || (digits ? r[NIF].startsWith(q) : words.every(w => keys.get(r[NIF])!.includes(w)))) &&
       (skip === 'papel' || !p || (p === 'compra' ? r[BC] > 0 : p === 'vende' ? r[SC] > 0 : (r[FP] ?? 0) > 0)) &&
       (skip === 'min' || m < 0 || r[MIN] === m) &&
-      (skip === 'unit' || u === -1 || (u === -2 ? r[TYPE] === out : r[UNIT] === u)));
+      (skip === 'unit' || u === -1 || (u === -2 ? r[TYPE] === out : r[UNIT] === u)) &&
+      (!th || (r[MIN] >= 0 && pass[r[MIN]])));
   }
   readonly facets = computed(() => {
     const h = this.head();
@@ -369,6 +431,13 @@ export class EntidadesComponent {
   readonly plain = computed((): FinCount[] => {
     const d = this.data();
     if (!d) return [];
+    // Under a theme: the public bodies of its ministries (the list's own count), named; buyers and sellers among them.
+    const th = this.themeOn() && !this.head() ? themeFilterLabel(this.themeF()) : null;
+    if (th) return [
+      { n: nf(this.matching('papel').length), label: 'Organismos, ' + th.label, info: 'Organismos públicos cujo ministério (SIOE) tutela uma área do Orçamento deste tema. Os fornecedores não têm ministério e não entram.' },
+      { n: nf(this.facets().papel[1]), label: 'Compram' },
+      { n: nf(this.facets().papel[2]), label: 'Vendem' }
+    ];
     return [
       { n: nf(this.allCount()), label: 'Entidades', info: 'Com pelo menos 3 contratos públicos (ou 1 M€ em contratos) em ' + d.years.join(' e ') + (d.withFunds ? ', ou que receberam fundos europeus (PRR, Portugal 2030)' : '') + ': cada uma tem a sua página.' },
       { n: nf(this.facets().papel[1]), label: 'Compram', info: 'Entidades que compraram como adjudicantes no Portal BASE: organismos públicos e também misericórdias, escolas privadas e empresas que contratam por concurso público.' },
@@ -398,7 +467,7 @@ export class EntidadesComponent {
   }
   readonly listed = computed(() => this.needsFull() ? [] : this.sorted(this.matching(null)));
   /** The chart's names: the same list without the search, so a click on a bar (which searches its NIF) leaves the chart whole. */
-  readonly chartRows = computed(() => this.head() && (this.minSel() >= 0 || this.unitSel() !== -1 || this.group()) ? [] : this.sorted(this.matching(null, true)));
+  readonly chartRows = computed(() => this.head() && (this.minSel() >= 0 || this.unitSel() !== -1 || this.group() || this.themeOn()) ? [] : this.sorted(this.matching(null, true)));
   readonly chartTotal = computed(() => { const h = this.head(); return h && !this.subsetN() && this.chartRows().length ? h.by[this.papelSel()].n : this.chartRows().length; });
   readonly shown = computed(() => this.listed().slice(0, this.count()));
 
@@ -467,7 +536,8 @@ export class EntidadesComponent {
     this.count.set(FIRST);
     void this.router.navigate([], { queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
   }
-  clear(): void { this.set({ q: null, ministerio: null, unidade: null, subset: null }); }
+  /** Limpar: every filter of the bar, the theme too (inside a theme page the theme stays: the ✕ on its chip leaves it). */
+  clear(): void { this.set({ q: null, ministerio: null, unidade: null, subset: null, ...(this.themeFixed() ? {} : { tema: null, sub: null }) }); }
   /** A tile: the list narrows to the N biggest by the chosen number. */
   pickTop(n: number): void {
     this.set({ q: null, subset: n });

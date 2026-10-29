@@ -3,10 +3,18 @@
   <!-- The Finanças head (the same on the four screens): name, question, answer, then the year and its key numbers. -->
   <vp-fin-head screen="orcamento" title="Orçamento do Estado" [files]="checkedFiles()">
     <ng-container top>
-      <div class="choice" role="group" aria-label="Ano">
-        <span class="choice-label">Ano</span>
-        @for (x of years(); track x.year) {
-          <button type="button" [class.on]="x.year === y.year" [attr.aria-pressed]="x.year === y.year" (click)="setYear(x.year)">{{ x.year }}</button>
+      <div class="head-row">
+        <div class="choice" role="group" aria-label="Ano">
+          <span class="choice-label">Ano</span>
+          @for (x of years(); track x.year) {
+            <button type="button" [class.on]="x.year === y.year" [attr.aria-pressed]="x.year === y.year" (click)="setYear(x.year)">{{ x.year }}</button>
+          }
+        </div>
+        <!-- The site's one theme filter (docs/design.md §6.6); inside a theme page the path holds it. -->
+        @if (!themeFixed()) {
+          <div class="theme-field"><span class="theme-label">Tema</span>
+            <vp-theme-pick [value]="themeF()" [counts]="themeCounts" (themeChange)="setTheme($event)" />
+          </div>
         }
       </div>
       <vp-fin-counts [items]="findings()" />
@@ -43,17 +51,27 @@
       <h2 id="para-onde">Para onde vai o dinheiro <small>{{ y.year }}</small></h2>
       <vp-src [items]="moneyItems(y)" [title]="'Orçamento de ' + y.year" />
     </div>
+    <!-- Two systems, as in Parlamento (docs/design.md §3): the bar's colour is the area's theme (who the money is for),
+         the ink tick is what was spent (what happened). -->
     <p class="key">
-      <span><i class="key-bar"></i>Aprovado</span>
+      <span><i class="key-bar" [style.--pc]="keyBar"></i>Aprovado</span>
       <span><i class="key-tick"></i>@if (until()) { Gasto até {{ until() }} } @else { Gasto }</span>
-      <vp-info label="Sobre estas áreas">Dez áreas da classificação funcional da despesa (COFOG), da Administração Central. A Segurança Social tem orçamento próprio e não está aqui. A vermelho: gasto muito abaixo do ritmo do ano. A negrito: gasto acima de 110% do aprovado. O gasto compara-se com o Orçamento aprovado no início do ano, sem as alterações feitas durante o ano.</vp-info>
+      <vp-info label="Sobre estas áreas">Dez áreas da classificação funcional da despesa (COFOG), da Administração Central. A Segurança Social tem orçamento próprio e não está aqui. Cor de tijolo: gasto muito abaixo do ritmo do ano. A negrito: gasto acima de 110% do aprovado. O gasto compara-se com o Orçamento aprovado no início do ano, sem as alterações feitas durante o ano.</vp-info>
     </p>
+    <p class="key small themes">
+      @for (t of themes(); track t.key) { <span><i class="sw" [style.background]="t.color"></i>{{ t.label }}</span> }
+      <vp-info label="Sobre as cores">{{ themeRule }}</vp-info>
+    </p>
+    @if (themeOn()) {
+      <p class="theme-line"><vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
+        @if (noArea()) { <span>O Orçamento não separa este assunto.</span> }</p>
+    }
     <ul class="areas" vpReveal>
       @for (r of rows(); track r.code; let i = $index) {
         <li>
           <button type="button" class="area" [class.on]="open() === r.code" [attr.aria-expanded]="open() === r.code" (click)="toggle(r.code)">
             <span class="a-name">{{ r.name }}<span class="caret" aria-hidden="true"></span></span>
-            <span class="a-track"><i class="fill grow-x" [style.width.%]="r.bar" [style.--i]="i"></i>@if (r.tick !== null) { <i class="tick fade" [style.left]="'calc(' + r.tick + '% - 1.5px)'" [style.--i]="i + 4"></i> }</span>
+            <span class="a-track"><i class="fill grow-x" [style.width.%]="r.bar" [style.--pc]="areaColor(r.code)" [style.--i]="i"></i>@if (r.tick !== null) { <i class="tick fade" [style.left]="'calc(' + r.tick + '% - 1.5px)'" [style.--i]="i + 4"></i> }</span>
             <span class="a-n">{{ eur(r.plan) }}@if (r.pct !== null) { <small [class]="r.flag ?? ''">{{ r.pct }}% gasto</small> }</span>
           </button>
           @if (open() === r.code) {
@@ -86,8 +104,8 @@
                     </li>
                   }
                 </ol>
-                @if (ministries(r.code).length) {
-                  <p class="go">@for (m of ministries(r.code); track m.name) { <a routerLink="/contratos" [queryParams]="{ abrir: m.name }" fragment="lista">Contratos de {{ m.short }} ›</a> }</p>
+                @if (areaTheme(r.code) || ministries(r.code).length) {
+                  <p class="go">@if (areaTheme(r.code); as t) { <a [routerLink]="['/tema', t.key]">Ver o tema {{ t.label }} ›</a> }@for (m of ministries(r.code); track m.name) { <a routerLink="/contratos" [queryParams]="{ abrir: m.name }" fragment="lista">Contratos de {{ m.short }} ›</a> }</p>
                 }
               </div>
             </div>

@@ -44,7 +44,7 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
         <div class="am-scroll"><table class="am">
           <thead><tr>
             <th scope="col">Quem propôs</th><th scope="col">Propostas</th><th scope="col">Aprovadas</th><th scope="col">Em parte</th>
-            <th scope="col">Rejeitadas</th><th scope="col">{{ anyPending(b) ? 'Por votar' : 'Não votadas' }}</th>
+            <th scope="col">Rejeitadas</th><th scope="col">Não votadas</th>
           </tr></thead>
           <tbody>
             @for (g of b.groups.value; track g.key) {
@@ -61,7 +61,7 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
                 <td>{{ nf(g.counts.approved) }}</td>
                 <td>{{ nf(g.counts.partial) }}</td>
                 <td>{{ nf(g.counts.rejected) }}</td>
-                <td>{{ nf(anyPending(b) ? g.counts.pending : g.counts.notVoted) }}</td>
+                <td>{{ nf(unvoted(g.counts)) }}</td>
               </tr>
             }
           </tbody>
@@ -78,9 +78,9 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
               </span>
               <b class="am-n">{{ nf(g.counts.proposed) }} <small>propostas</small></b>
               <span class="am-bar" aria-hidden="true">
-                <i class="ok" [style.flex-grow]="g.counts.approved"></i><i class="part" [style.flex-grow]="g.counts.partial"></i><i class="no" [style.flex-grow]="g.counts.rejected"></i><i class="rest" [style.flex-grow]="anyPending(b) ? g.counts.pending : g.counts.notVoted"></i>
+                <i class="ok" [style.flex-grow]="g.counts.approved"></i><i class="part" [style.flex-grow]="g.counts.partial"></i><i class="no" [style.flex-grow]="g.counts.rejected"></i><i class="rest" [style.flex-grow]="unvoted(g.counts)"></i>
               </span>
-              <span class="am-line"><b class="ok">{{ nf(g.counts.approved) }}</b> aprovadas · {{ nf(g.counts.partial) }} em parte · <b class="no">{{ nf(g.counts.rejected) }}</b> rejeitadas@if (anyPending(b) ? g.counts.pending : g.counts.notVoted; as r) { · {{ nf(r) }} {{ anyPending(b) ? 'por votar' : 'não votadas' }} }</span>
+              <span class="am-line"><b class="ok">{{ nf(g.counts.approved) }}</b> aprovadas · {{ nf(g.counts.partial) }} em parte · <b class="no">{{ nf(g.counts.rejected) }}</b> rejeitadas@if (unvoted(g.counts); as r) { · {{ nf(r) }} não votadas }</span>
             </li>
           }
         </ul>
@@ -202,13 +202,15 @@ export class BudgetAmendmentsComponent {
   label(g: AmendmentGroup): string { return g.kind === 'deputies' ? `Deputados do ${g.parties[0]}` : g.key; }
   labelOf(key: string): string { const g = this.b()?.groups.value.find(x => x.key === key); return g ? this.label(g) : key; }
   anyPending(b: BudgetAmendments): boolean { return b.total.value.pending > 0; }
+  /** Everything with no vote: still to vote, withdrawn / not admitted, or a state the rules do not list yet. Rows add up to Propostas. */
+  unvoted(c: { notVoted: number; pending: number; other?: number }): number { return c.notVoted + c.pending + (c.other ?? 0); }
   hasDeputies(b: BudgetAmendments): boolean { return b.groups.value.some(g => g.kind === 'deputies'); }
   withApproved(b: BudgetAmendments): AmendmentGroup[] { return b.groups.value.filter(g => g.counts.approved + g.counts.partial > 0); }
 
   items(b: BudgetAmendments): ReceiptItem[] {
     const t = b.total.value;
     return [
-      { label: `Propostas de alteração, ${b.year}`, value: `${nf(t.proposed)} propostas: ${nf(t.approved)} aprovadas, ${nf(t.partial)} em parte, ${nf(t.rejected)} rejeitadas, ${nf(t.notVoted)} não votadas${t.pending ? `, ${nf(t.pending)} por votar` : ''}`, src: b.total.src },
+      { label: `Propostas de alteração, ${b.year}`, value: `${nf(t.proposed)} propostas: ${nf(t.approved)} aprovadas, ${nf(t.partial)} em parte, ${nf(t.rejected)} rejeitadas, ${nf(this.unvoted(t))} não votadas`, src: b.total.src },
       { label: `Por proponente, ${b.year}`, value: b.groups.value.map(g => `${this.label(g)}: ${nf(g.counts.proposed)} (${nf(g.counts.approved)} aprovadas, ${nf(g.counts.partial)} em parte)`).join('; '), src: b.groups.src },
       { label: `Propostas aprovadas, ${b.year}`, value: `${nf(b.approved.value.length)} propostas, cada uma com o seu PDF oficial`, src: b.approved.src }
     ];

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temas · onde entram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Tokens: design.md §4.1, §4.5 (section tints). */
+:root { color-scheme: light; --bg:#FFFFFF; --band:#F5F7F5; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC;
+  --green:#046A38; --green-2:#4A7F63; --green-soft:#EEF5F0; --red:#DA291C; --pos-f:#2E8540; --pos-c:#C0392B; --radius:10px;
+  --t-parl:#046A38; --b-parl:#F3F8F4; --t-fin:#6B5D49; --b-fin:#F7F5F0; --t-inf:#5F5168; --b-inf:#F6F4F7;
+  --hover-ring:0 0 0 1px var(--green);
+  --sans:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+html, body { background: #ECEFED; }
+body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--ink); }
+button { font-family: inherit; }
+a { color: var(--green); text-underline-offset: 3px; }
+svg.i { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sq { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+
+/* Mock frame */
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 80px; }
+.mock-h { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; }
+.mock-lead { margin: 0; color: var(--muted); font-size: 14px; max-width: 920px; }
+.nav-opts { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px -20px 0; padding: 10px 20px; background: rgba(236,239,237,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.nav-opts a { padding: 5px 10px; border-radius: 7px; background: #fff; border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.nav-opts a:hover { border-color: var(--green); color: var(--green); }
+.opt { margin-top: 42px; scroll-margin-top: 60px; }
+.opt > h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.opt > h2 .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 14px; }
+.opt > p.d { margin: 4px 0 0; color: var(--muted); font-size: 14px; max-width: 900px; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 22px; margin-top: 14px; align-items: start; }
+.cap { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.pc, .phone { background: var(--bg); overflow: hidden; box-shadow: 0 1px 2px rgb(20 30 25 / .08), 0 8px 24px rgb(20 30 25 / .06); }
+.pc { border-radius: 12px; }
+.phone { border-radius: 30px; border: 8px solid #1C2621; width: 360px; position: relative; }
+.verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.verdict div { background: #fff; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--muted); }
+.verdict b { display: block; color: var(--ink); font-size: 13px; margin-bottom: 2px; }
+.path { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.path span { background: #fff; border-radius: 6px; padding: 3px 8px; color: var(--ink); }
+.hl { outline: 2px dashed #B0623C; outline-offset: 3px; border-radius: 6px; }
+.new { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #B0623C; margin-left: 6px; vertical-align: 2px; }
+
+/* Site shell (design.md §6.3) */
+.flag { height: 5px; display: flex; } .flag i:first-child { flex: 2; background: var(--green); } .flag i:last-child { flex: 3; background: var(--red); }
+.top { display: flex; align-items: center; gap: 22px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 800; font-size: 19px; letter-spacing: -.03em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brand em { color: var(--green); font-style: normal; }
+.menu { display: flex; gap: 18px; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.menu a { color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.menu a.on { border-bottom-color: var(--tint, var(--green)); }
+.vota { margin-left: auto; background: var(--green); color: #fff; border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.mag { width: 34px; height: 34px; border: 1px solid var(--line-strong); border-radius: 6px; display: grid; place-items: center; color: var(--green); font-size: 18px; }
+.page { padding: 18px 20px 22px; }
+.strip-nav { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; padding: 10px 20px; background: var(--band-s, var(--b-parl)); }
+.sn-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.sn-card .nm { display: flex; align-items: center; gap: 6px; color: var(--green); font-weight: 600; font-size: 14px; }
+.sn-card .nm svg { color: var(--tint, var(--t-parl)); font-size: 18px; }
+.sn-card small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sn-card.on { border-color: var(--tint, var(--t-parl)); box-shadow: inset 0 0 0 1px var(--tint, var(--t-parl)); }
+h3.ph { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+.q { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line-strong); }
+.section-head h4 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.key span, .key a { display: inline-flex; align-items: center; gap: 6px; }
+.key a { color: var(--ink); text-decoration: none; border-radius: 4px; padding: 1px 4px; margin: -1px -4px; }
+.key a:hover { background: var(--green-soft); color: var(--green); text-decoration: underline; }
+.key a::after { content: '›'; color: var(--green); font-weight: 700; }
+.cols { display: flex; gap: 6px; align-items: end; height: 110px; margin-top: 12px; }
+.cols div { flex: 1; border-radius: 3px 3px 0 0; }
+.rows { margin-top: 8px; }
+.arow { display: grid; grid-template-columns: 150px minmax(0, 1fr) 80px; gap: 10px; align-items: center; padding: 8px 6px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.arow.open { background: var(--green-soft); border-radius: 8px 8px 0 0; }
+.arow .lab { display: flex; gap: 8px; align-items: center; color: var(--green); font-weight: 600; }
+.track { height: 12px; background: var(--band); border-radius: 3px; position: relative; }
+.fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; }
+.tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); }
+.val { text-align: right; font-size: 13.5px; }
+.od { background: var(--band); padding: 10px 12px 12px; border-radius: 0 0 8px 8px; font-size: 13px; }
+.od-facts { display: flex; gap: 8px; flex-wrap: wrap; }
+.od-facts div { background: #fff; border-radius: 8px; padding: 5px 9px; } .od-facts b { display: block; font-size: 15px; } .od-facts span { font-size: 11.5px; color: var(--muted); }
+.od-acts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--line-strong); border-radius: 6px; padding: 5px 11px; background: #fff; color: var(--green); font-weight: 600; font-size: 13px; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12px; color: var(--muted); }
+.ttl { font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+.ttag { display: inline-flex; gap: 5px; align-items: center; }
+a.ttag { color: var(--muted); text-decoration: none; } a.ttag:hover { color: var(--green); text-decoration: underline; }
+.result { display: inline-block; padding: 0 6px; border-radius: 4px; font-size: 11.5px; font-weight: 600; color: var(--pos-f); background: #EAF4EC; }
+
+/* Phone shell (design.md §10) */
+.p-top { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.p-top .vota { margin: 0; padding: 5px 10px; font-size: 12.5px; }
+.p-body { padding: 12px 14px 16px; height: 560px; overflow: hidden; position: relative; }
+.p-body.tall { height: 600px; }
+.tabbar { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); background: rgba(255,255,255,.96); padding: 6px 4px 10px; }
+.tab { display: grid; justify-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
+.tab .ti { width: 34px; height: 28px; border-radius: 9px; display: grid; place-items: center; font-size: 19px; color: var(--ink); }
+.tab.on .ti { background: var(--tint, var(--green)); color: #fff; }
+.tab.on { color: var(--ink); }
+.p-strip { margin: -12px -14px 10px; padding: 8px 14px; background: var(--band-s, var(--b-parl)); }
+.p-strip .back { font-size: 12px; color: var(--green); font-weight: 600; }
+.p-strip .ico { display: flex; gap: 6px; margin-top: 6px; }
+.p-strip .ico span { height: 34px; min-width: 34px; border-radius: 9px; background: #fff; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 18px; color: var(--tint, var(--t-parl)); }
+.p-strip .ico span.on { flex: 1; border-color: var(--tint, var(--t-parl)); font-size: 13px; font-weight: 600; color: var(--green); }
+.p-strip .ico span.on svg { font-size: 18px; color: var(--tint, var(--t-parl)); }
+.search { height: 44px; border: 1px solid var(--line-strong); border-radius: 6px; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: var(--muted); font-size: 15px; }
+.glabel { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+.trow { display: flex; align-items: center; gap: 10px; padding: 11px 2px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+.trow small { margin-left: auto; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.trow .go { color: var(--green); font-weight: 700; }
+.trow .sq { width: 12px; height: 12px; }
+
+/* Home fragments */
+.hero { font-size: 30px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; margin: 4px 0 6px; }
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+.door { border: 1px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; font-size: 13px; color: var(--muted); }
+.door b { display: block; font-size: 16px; color: var(--ink); }
+.tgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 18px; margin-top: 8px; }
+.tline { display: flex; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.tline b { color: var(--green); font-weight: 600; } .tline small { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+/* Lens (option 5) */
+.lens { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 20px; border-bottom: 1px solid var(--line); background: #fff; font-size: 13px; color: var(--muted); }
+.lens .pick { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--green); background: var(--green-soft); color: var(--green); border-radius: 6px; padding: 4px 10px; font-weight: 600; }
+.lens .pick .x { color: var(--muted); font-weight: 400; margin-left: 4px; }
+.lens a { margin-left: auto; font-weight: 600; }
+.dim { opacity: .28; }
+
+@media (max-width: 1000px) { .stage { grid-template-columns: minmax(0, 1fr); } .phone { margin: 0 auto; } .verdict { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .menu { display: none; } .doors, .tgrid { grid-template-columns: minmax(0, 1fr); } .strip-nav { grid-auto-flow: row; } .arow { grid-template-columns: 110px minmax(0, 1fr) 64px; } }
+@media (max-width: 400px) { .phone { width: 100%; border-width: 6px; } .wrap { padding: 16px 12px 60px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="mock-h">Temas: cinco formas de entrar</h1>
+  <p class="mock-lead">A página de tema é a mesma em todas (A + C: números, um gráfico, separadores com "O mais importante" primeiro). O que muda é <b>por onde se chega lá</b>. Cada opção mostra o PC e o telemóvel; o tracejado laranja marca o que é novo. Dados reais de 29-10-2026. As opções podem combinar-se: no fim, a recomendação.</p>
+  <nav class="nav-opts">
+    <a href="#o1">1 · As cores são portas</a><a href="#o2">2 · Item no menu</a><a href="#o3">3 · Separador no telemóvel</a><a href="#o4">4 · No Início</a><a href="#o5">5 · Lente por tema</a><a href="#rec">Recomendação</a>
+  </nav>
+
+  <!-- 1 -->
+  <section class="opt" id="o1">
+    <h2><span class="n">1</span>As cores são portas</h2>
+    <p class="d">Nada muda nos menus. Cada quadrado de tema que já existe (legendas, linhas do Orçamento, barras dos Ministérios, etiquetas de comissão nas listas) passa a ser um link para o seu tema. Quem vê um quadrado rosa e quer saber mais, carrega nele.</p>
+    <div class="stage">
+      <div><p class="cap">PC · Orçamento, uma área aberta</p>
+        <div class="pc" style="--tint:var(--t-fin);--band-s:var(--b-fin)">
+          <div class="flag"><i></i><i></i></div>
+          <div class="top"><a class="brand">Relator<em>.pt</em></a><nav class="menu"><a>Parlamento</a><a class="on">Finanças</a><a>Influência</a></nav><span class="vota">Vota tu!</span><span class="mag">⌕</span></div>
+          <div class="strip-nav" data-strip="fin"></div>
+          <div class="page">
+            <h3 class="ph">Orçamento</h3><p class="q">Quanto dinheiro tem o Estado, e para onde vai?</p>
+            <div class="section-head"><h4>Por área, 2026</h4><a style="font-size:12.5px">Fontes (3)</a></div>
+            <div class="rows" id="o1rows"></div>
+          </div>
+        </div>
+      </div>
+      <div><p class="cap">Telemóvel · Votações, etiqueta de comissão</p>
+        <div class="phone" style="--tint:var(--t-parl)">
+          <div class="flag"><i></i><i></i></div>
+          <div class="p-top"><a class="brand">Relator<em>.pt</em></a><span class="vota">Vota tu!</span></div>
+          <div class="p-body">
+            <div class="p-strip" data-pstrip="parl:votacoes"></div>
+            <ul class="items" id="o1items"></ul>
+          </div>
+          <div class="tabbar" data-tabbar="parlamento"></div>
+        </div>
+      </div>
+    </div>
+    <div class="path">Caminho: <span>Orçamento</span>›<span>abrir Saúde</span>›<span>Ver o tema Saúde e social ›</span></div>
+    <div class="verdict"><div><b>A favor</b>Nenhum espaço novo; a cor ganha uma função (princípio 2: a cor significa algo, agora também leva a algum lado). Funciona logo em 10 ecrãs.</div><div><b>Contra</b>Ninguém sabe que os temas existem até carregar num quadrado. Não há uma entrada à vista; sozinha, esta opção esconde a página.</div><div><b>Custo</b>Pequeno: um <code>routerLink</code> em <code>themeKey()</code>, nas etiquetas e no painel aberto de cada área.</div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="opt" id="o2">
+    <h2><span class="n">2</span>Item no menu (PC) e no Procurar (telemóvel)</h2>
+    <p class="d">"Temas" entra no menu do PC depois de Influência, sem cor de secção (é transversal, usa o verde do site). No telemóvel a barra de baixo não muda: o separador Procurar abre com os seis temas por cima da pesquisa.</p>
+    <div class="stage">
+      <div><p class="cap">PC · /temas</p>
+        <div class="pc">
+          <div class="flag"><i></i><i></i></div>
+          <div class="top"><a class="brand">Relator<em>.pt</em></a><nav class="menu"><a>Parlamento</a><a>Finanças</a><a>Influência</a><a class="on hl">Temas</a></nav><span class="vota">Vota tu!</span><span class="mag">⌕</span></div>
+          <div class="page">
+            <h3 class="ph">Temas</h3><p class="q">O que se decide, quem é ouvido e quanto se gasta, assunto a assunto.</p>
+            <div class="tgrid" id="o2grid"></div>
+          </div>
+        </div>
+      </div>
+      <div><p class="cap">Telemóvel · separador Procurar</p>
+        <div class="phone">
+          <div class="flag"><i></i><i></i></div>
+          <div class="p-top"><a class="brand">Relator<em>.pt</em></a><span class="vota">Vota tu!</span></div>
+          <div class="p-body">
+            <div class="search">⌕ Partido, lei, empresa, NIF…</div>
+            <div class="hl" style="margin-top:6px"><div class="glabel">Temas</div><div id="o2rows"></div></div>
+          </div>
+          <div class="tabbar" data-tabbar="procurar"></div>
+        </div>
+      </div>
+    </div>
+    <div class="path">Caminho: <span>TEMAS</span>›<span>Saúde e social</span> · no telemóvel <span>Procurar</span>›<span>Saúde e social</span></div>
+    <div class="verdict"><div><b>A favor</b>Uma entrada à vista no PC, sem tocar na barra do telemóvel. Procurar já é "encontrar por assunto", os temas cabem lá naturalmente.</div><div><b>Contra</b>No telemóvel continua escondido atrás de um separador que diz "Procurar". Quatro itens no menu do PC ainda cabem; um quinto já não (≤920 dobra).</div><div><b>Custo</b>Pequeno: uma rota, um item em <code>app.component</code>, uma lista em <code>search</code>.</div></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="opt" id="o3">
+    <h2><span class="n">3</span>Um separador próprio no telemóvel</h2>
+    <p class="d">Temas fica ao nível das secções: menu no PC e um separador na barra de baixo, no lugar de Procurar. A pesquisa passa para uma lupa no cabeçalho do telemóvel, como já está no PC.</p>
+    <div class="stage">
+      <div><p class="cap">PC · /tema/saude</p>
+        <div class="pc">
+          <div class="flag"><i></i><i></i></div>
+          <div class="top"><a class="brand">Relator<em>.pt</em></a><nav class="menu"><a>Parlamento</a><a>Finanças</a><a>Influência</a><a class="on">Temas</a></nav><span class="vota">Vota tu!</span><span class="mag">⌕</span></div>
+          <div class="strip-nav hl" id="o3strip" style="--band-s:var(--band)"></div>
+          <div class="page" id="o3page"></div>
+        </div>
+      </div>
+      <div><p class="cap">Telemóvel · barra com Temas</p>
+        <div class="phone">
+          <div class="flag"><i></i><i></i></div>
+          <div class="p-top"><a class="brand">Relator<em>.pt</em></a><span style="display:flex;gap:8px;align-items:center"><span class="mag hl" style="width:32px;height:32px">⌕</span><span class="vota">Vota tu!</span></span></div>
+          <div class="p-body" id="o3phone"></div>
+          <div class="tabbar hl" data-tabbar="temas" data-swap="1"></div>
+        </div>
+      </div>
+    </div>
+    <div class="path">Caminho: <span>Temas</span> (sempre à vista) ›<span>Saúde e social</span>; entre temas, a faixa de seis cartões, como entre ecrãs de uma secção</div>
+    <div class="verdict"><div><b>A favor</b>A entrada mais visível. A faixa de seis temas no topo (§6.4) deixa saltar de Saúde para Educação sem voltar atrás.</div><div><b>Contra</b>Muda a barra do telemóvel, que é a coisa mais estável do site; a pesquisa perde o seu separador. O cabeçalho do telemóvel fica com dois botões.</div><div><b>Custo</b>Médio: barra, cabeçalho, uma faixa de temas em <code>vp-section-nav</code>, e rever design.md §6.2 e §10.</div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="opt" id="o4">
+    <h2><span class="n">4</span>No Início, por baixo das três portas</h2>
+    <p class="d">Uma linha "Por tema" no Início, depois de Parlamento · Finanças · Influência: seis temas, cada um com o que está a acontecer agora. Em 29-10 decidiu-se que o Início fica sem cores; aqui o quadrado aparece só como legenda pequena, ao lado do nome. Ver também a variante sem quadrados.</p>
+    <div class="stage">
+      <div><p class="cap">PC · Início</p>
+        <div class="pc">
+          <div class="flag"><i></i><i></i></div>
+          <div class="top"><a class="brand">Relator<em>.pt</em></a><nav class="menu"><a>Parlamento</a><a>Finanças</a><a>Influência</a></nav><span class="vota">Vota tu!</span><span class="mag">⌕</span></div>
+          <div class="page">
+            <div class="hero">O que o Estado decide,<br>e quanto custa.</div>
+            <div class="doors"><div class="door"><b>Parlamento</b>Votações, partidos, deputados</div><div class="door"><b>Finanças</b>Orçamento, contratos, empresas</div><div class="door"><b>Influência</b>Leis, audições, lóbi</div></div>
+            <div class="hl" style="margin-top:16px"><div class="section-head" style="margin-top:0"><h4>Por tema</h4><a style="font-size:13px">Todos os temas ›</a></div><div class="tgrid" id="o4grid"></div></div>
+          </div>
+        </div>
+      </div>
+      <div><p class="cap">Telemóvel · Início, variante sem cor</p>
+        <div class="phone">
+          <div class="flag"><i></i><i></i></div>
+          <div class="p-top"><a class="brand">Relator<em>.pt</em></a><span class="vota">Vota tu!</span></div>
+          <div class="p-body">
+            <div class="hero" style="font-size:26px">O que o Estado decide, e quanto custa.</div>
+            <div class="trow" style="font-weight:600">Parlamento <span class="go" style="margin-left:auto">›</span></div><div class="trow">Finanças <span class="go" style="margin-left:auto">›</span></div><div class="trow">Influência <span class="go" style="margin-left:auto">›</span></div>
+            <div class="hl" style="margin-top:6px"><div class="glabel">Por tema</div><div id="o4rows"></div></div>
+          </div>
+          <div class="tabbar" data-tabbar="inicio"></div>
+        </div>
+      </div>
+    </div>
+    <div class="path">Caminho: <span>Início</span>›<span>Saúde e social · 3 em consulta</span></div>
+    <div class="verdict"><div><b>A favor</b>Quem chega pela primeira vez vê logo os assuntos, na linguagem dele ("saúde", não "Comissão de Saúde"). A linha "3 em consulta" dá uma razão para entrar hoje.</div><div><b>Contra</b>Mexe na decisão de 29-10 (Início sem cor). Mais um bloco num Início que já tem hemiciclo, últimas votações e explicador.</div><div><b>Custo</b>Pequeno: um bloco em <code>home.component</code>, lido de <code>derived/temas.json</code>.</div></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="opt" id="o5">
+    <h2><span class="n">5</span>Lente por tema, em todo o site</h2>
+    <p class="d">O tema não é só uma página, é um filtro que viaja. Escolhido um tema (<code>?tema=social</code>), todos os ecrãs que têm tema mostram só esse, e uma barra fina por baixo da faixa lembra-o, com "Limpar" e "Abrir a página do tema ›". O que não tem tema (Entidades, Concorrência) mostra tudo e diz porquê.</p>
+    <div class="stage">
+      <div><p class="cap">PC · Votações com a lente Saúde e social</p>
+        <div class="pc" style="--tint:var(--t-parl)">
+          <div class="flag"><i></i><i></i></div>
+          <div class="top"><a class="brand">Relator<em>.pt</em></a><nav class="menu"><a class="on">Parlamento</a><a>Finanças</a><a>Influência</a></nav><span class="vota">Vota tu!</span><span class="mag">⌕</span></div>
+          <div class="strip-nav" data-strip="parl"></div>
+          <div class="lens hl" id="o5lens"></div>
+          <div class="page">
+            <h3 class="ph">Votações</h3><p class="q">Como votou cada partido, iniciativa a iniciativa.</p>
+            <div class="section-head"><h4>Por tema, últimos 12 meses</h4></div>
+            <div class="cols" id="o5cols"></div><div class="key" id="o5key"></div>
+          </div>
+        </div>
+      </div>
+      <div><p class="cap">Telemóvel · Orçamento com a mesma lente</p>
+        <div class="phone" style="--tint:var(--t-fin);--band-s:var(--b-fin)">
+          <div class="flag"><i></i><i></i></div>
+          <div class="p-top"><a class="brand">Relator<em>.pt</em></a><span class="vota">Vota tu!</span></div>
+          <div class="p-body">
+            <div class="p-strip" data-pstrip="fin:orcamento"></div>
+            <div class="lens hl" id="o5plens" style="margin:0 -14px 10px;padding:8px 14px"></div>
+            <div id="o5prows"></div>
+          </div>
+          <div class="tabbar" data-tabbar="financas"></div>
+        </div>
+      </div>
+    </div>
+    <div class="path">Caminho: <span>qualquer quadrado ou a página do tema</span>›<span>"Ver o site só com este tema"</span>›<span>Votações, Leis, Audições, Orçamento… filtrados</span></div>
+    <div class="verdict"><div><b>A favor</b>A junção das três camadas vira a forma de navegar, não só uma página. É exatamente o que "Seguir este tema" depois vigia.</div><div><b>Contra</b>O maior trabalho: cada ecrã tem de saber filtrar por tema e dizer o que não pode filtrar. Uma lente esquecida ligada confunde ("onde estão as outras votações?").</div><div><b>Custo</b>Grande: <code>?tema=</code> em 10 ecrãs, transportado entre eles (<code>carry</code>), mais o aviso em cada ecrã sem tema.</div></div>
+  </section>
+
+  <section class="opt" id="rec">
+    <h2><span class="n">★</span>Recomendação: 1 + 2 agora, 5 depois</h2>
+    <p class="d"><b>1</b> (as cores são portas) custa quase nada e liga o que já existe. <b>2</b> dá a entrada à vista sem mexer na barra do telemóvel. Juntos cobrem quem procura e quem tropeça. <b>4</b> só se decidir reabrir o Início. <b>5</b> é o passo natural quando "Seguir este tema" (alertas pagos) estiver pronto, porque a lente e o alerta são o mesmo filtro. <b>3</b> só se Temas se tornar a forma principal de usar o site.</p>
+  </section>
+</div>
+
+<script src="design-temas-data.js"></script>
+<script>
+const D = window.TEMAS;
+const ICON = {
+  inicio: '<path d="M4.5 10.5 12 4.5l7.5 6V19.5h-15z"/><path d="M10 19.5v-4.5h4v4.5"/>',
+  parlamento: '<path d="M2.5 18a9.5 9.5 0 0 1 19 0z"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/>',
+  financas: '<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.3a3.6 3.6 0 1 0 0 5.4M8.6 11h4.4M8.6 13h4.4"/>',
+  influencia: '<circle cx="12" cy="12" r="2.8"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>',
+  procurar: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  temas: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  partidos: '<path d="M6.5 21V3.5"/><path d="M6.5 4.5h11l-2.5 3.75 2.5 3.75h-11z"/>',
+  deputados: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5a7 7 0 0 1 14 0z"/>',
+  votacoes: '<rect x="8" y="3.5" width="8" height="8" rx="1"/><rect x="4" y="11" width="16" height="9.5" rx="2"/><path d="M9.5 14.5h5"/>',
+  iniciativas: '<rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M12 8.5v7M8.5 12h7"/>',
+  orcamento: '<circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5M12 12l6 6"/>',
+  contratos: '<rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  entidades: '<rect x="5.5" y="5" width="13" height="15.5" rx="1.5"/><path d="M9 9h2M13 9h2M9 13h2M13 13h2"/><path d="M3 20.5h18"/>',
+  concorrencia: '<rect x="4" y="12" width="4" height="8.5" rx="1"/><rect x="10" y="6" width="4" height="14.5" rx="1"/><rect x="16" y="9.5" width="4" height="11" rx="1"/>',
+  oportunidades: '<rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16"/><path d="M8.5 3.5v3.5M15.5 3.5v3.5"/>'
+};
+const ic = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ''}</svg>`;
+const sq = c => `<i class="sq" style="background:${c}"></i>`;
+const nf = (n, d = 0) => n.toLocaleString('pt-PT', { minimumFractionDigits: d, maximumFractionDigits: d });
+const meur = m => m >= 1000 ? nf(m / 1000, 1) + ' mil M€' : nf(m) + ' M€';
+const short = t => ({ social: 'Saúde', educacao: 'Educação', economia: 'Economia', seguranca: 'Segurança', ambiente: 'Ambiente', estado: 'Estado' })[t.key];
+const S = D.themes.find(t => t.key === 'social');
+const now = t => t.counts.open ? `${t.counts.open} em consulta` : `${t.counts.laws} leis aprovadas`;
+const SCREENS = {
+  parl: [['partidos', 'Partidos', 'Grupos parlamentares'], ['deputados', 'Deputados', 'Quem tem lugar'], ['votacoes', 'Votações', 'Na generalidade'], ['iniciativas', 'Iniciativas', 'Projetos e propostas']],
+  fin: [['orcamento', 'Orçamento', 'Quanto há e para onde vai'], ['contratos', 'Contratos', 'Quem gasta e em quê'], ['entidades', 'Entidades', 'Empresas e organismos'], ['concorrencia', 'Concorrência', 'O Estado compra bem?'], ['oportunidades', 'Oportunidades', 'A terminar e abertos']]
+};
+const ON = { parl: 'votacoes', fin: 'orcamento' };
+
+document.querySelectorAll('[data-strip]').forEach(el => { const s = el.dataset.strip;
+  el.innerHTML = SCREENS[s].map(([k, l, n]) => `<div class="sn-card ${k === ON[s] ? 'on' : ''}"><div class="nm">${ic(k)}${l}</div><small>${n}</small></div>`).join(''); });
+document.querySelectorAll('[data-pstrip]').forEach(el => { const [s, on] = el.dataset.pstrip.split(':');
+  el.innerHTML = `<div class="back">‹ ${s === 'parl' ? 'Parlamento' : 'Finanças'}</div><div class="ico">${SCREENS[s].map(([k, l]) => `<span class="${k === on ? 'on' : ''}">${ic(k)}${k === on ? l : ''}</span>`).join('')}</div>`; });
+const TINT = { parlamento: 'var(--t-parl)', financas: 'var(--t-fin)', influencia: 'var(--t-inf)', inicio: 'var(--green)', procurar: 'var(--green)', temas: 'var(--green)' };
+document.querySelectorAll('[data-tabbar]').forEach(el => { const on = el.dataset.tabbar;
+  const tabs = el.dataset.swap ? [['inicio', 'Início'], ['parlamento', 'Parlamento'], ['financas', 'Finanças'], ['influencia', 'Influência'], ['temas', 'Temas']]
+    : [['inicio', 'Início'], ['parlamento', 'Parlamento'], ['financas', 'Finanças'], ['influencia', 'Influência'], ['procurar', 'Procurar']];
+  el.innerHTML = tabs.map(([k, l]) => `<div class="tab ${k === on ? 'on' : ''}" style="--tint:${TINT[k]}"><span class="ti">${ic(k)}</span>${l}</div>`).join(''); });
+
+/* 1 */
+const areas = D.themes.flatMap(t => t.areas.map(a => ({ ...a, t }))).sort((a, b) => b.plan - a.plan).slice(0, 6);
+const amax = areas[0].plan;
+document.getElementById('o1rows').innerHTML = areas.map(a => {
+  const open = a.code === '07';
+  return `<div class="arow ${open ? 'open' : ''}"><span class="lab">${sq(a.color)}${a.name} ›</span><div class="track"><div class="fill" style="width:${a.plan / amax * 100}%;background:${a.color}"></div><div class="tick" style="left:${a.spent / amax * 100}%"></div></div><span class="val">${meur(a.plan)}</span></div>` +
+    (open ? `<div class="od"><div class="od-facts"><div><b>${meur(a.plan)}</b><span>aprovado</span></div><div><b>${meur(a.spent)}</b><span>gasto até ago.</span></div></div><div class="od-acts"><a class="btn">Ver contratos ›</a><a class="btn hl">${sq(a.t.color)}Ver o tema ${a.t.label} ›</a></div></div>` : '');
+}).join('');
+document.getElementById('o1items').innerHTML = S.laws.slice(0, 4).map((x, i) => `<li><div class="meta">Lei · ${x.number} · <a class="ttag ${i === 0 ? 'hl' : ''}">${sq(S.color)}${x.committee} ›</a></div><div class="ttl">${x.title}</div><div class="meta" style="margin-top:3px"><span class="result">Aprovado</span></div></li>`).join('');
+
+/* 2 */
+document.getElementById('o2grid').innerHTML = D.themes.map(t => `<div class="tline">${sq(t.color)}<b>${t.label}</b><small>${now(t)}</small></div>`).join('');
+document.getElementById('o2rows').innerHTML = D.themes.map(t => `<div class="trow">${sq(t.color)}${t.label}<small>${now(t)}</small><span class="go">›</span></div>`).join('');
+
+/* 3 */
+document.getElementById('o3strip').innerHTML = D.themes.map(t => `<div class="sn-card ${t === S ? 'on' : ''}" style="--tint:${t.color}"><div class="nm">${sq(t.color)}${short(t)}</div><small>${now(t)}</small></div>`).join('');
+document.getElementById('o3page').innerHTML = `<h3 class="ph" style="display:flex;gap:10px;align-items:center">${sq(S.color).replace('10px;', '14px;')}${S.label}</h3><p class="q">O que se decide sobre saúde e social?</p>
+  <div class="key" style="margin-top:10px"><span><b style="color:var(--ink);font-size:18px">${S.counts.laws}</b>&nbsp;leis aprovadas</span><span><b style="color:var(--ink);font-size:18px">${S.counts.open}</b>&nbsp;em consulta agora</span><span><b style="color:var(--ink);font-size:18px">${meur(S.areas.reduce((n, a) => n + a.plan, 0))}</b>&nbsp;no Orçamento</span></div>
+  <ul class="items" style="margin-top:8px">${S.open.slice(0, 2).map(x => `<li><div class="meta"><span style="background:var(--band);padding:1px 6px;border-radius:4px;color:var(--ink);font-weight:600">Em decisão</span> até ${x.to.split('-').reverse().join('-')}</div><div class="ttl">${x.title}</div></li>`).join('')}</ul>`;
+document.getElementById('o3phone').innerHTML = `<div class="p-strip" style="--band-s:var(--band)"><div class="back">‹ Temas</div><div class="ico">${D.themes.map(t => `<span class="${t === S ? 'on' : ''}" style="--tint:${t.color}">${sq(t.color)}${t === S ? short(t) : ''}</span>`).join('')}</div></div>
+  <div style="font-size:22px;font-weight:600;letter-spacing:-.02em">${S.label}</div><p class="q" style="font-size:14px">O que se decide sobre saúde e social?</p>
+  <ul class="items">${[...S.open.slice(0, 2).map(x => ['Em decisão', x.title]), ...S.laws.slice(0, 2).map(x => ['Lei aprovada', x.title])].map(([tag, t]) => `<li><div class="meta"><span style="background:var(--band);padding:1px 6px;border-radius:4px;color:var(--ink);font-weight:600">${tag}</span></div><div class="ttl">${t}</div></li>`).join('')}</ul>`;
+
+/* 4 */
+document.getElementById('o4grid').innerHTML = D.themes.map(t => `<div class="tline">${sq(t.color)}<b>${t.label}</b><small>${now(t)}</small></div>`).join('');
+document.getElementById('o4rows').innerHTML = D.themes.map(t => `<div class="trow">${t.label}<small>${now(t)}</small><span class="go">›</span></div>`).join('');
+
+/* 5 */
+const lens = `<span>A ver só</span><span class="pick">${sq(S.color)}${S.label}<span class="x">✕</span></span><a>Abrir a página do tema ›</a>`;
+document.getElementById('o5lens').innerHTML = lens;
+document.getElementById('o5plens').innerHTML = `<span class="pick">${sq(S.color)}${short(S)}<span class="x">✕</span></span><a>Página do tema ›</a>`;
+const cols = D.themes.map(t => ({ t, n: t.counts.votes }));
+const cmax = Math.max(...cols.map(c => c.n));
+document.getElementById('o5cols').innerHTML = cols.map(c => `<div class="${c.t === S ? '' : 'dim'}" style="height:${c.n / cmax * 100}%;background:${c.t.color}" title="${c.n}"></div>`).join('');
+document.getElementById('o5key').innerHTML = cols.map(c => `<span class="${c.t === S ? '' : 'dim'}">${sq(c.t.color)}${short(c.t)} ${c.n}</span>`).join('') + '<span>· os outros temas ficam esbatidos, não escondidos</span>';
+document.getElementById('o5prows').innerHTML = areas.map(a => `<div class="arow ${a.t === S ? '' : 'dim'}" style="grid-template-columns:100px minmax(0,1fr) 62px;font-size:13px"><span class="lab">${sq(a.color)}${a.name}</span><div class="track"><div class="fill" style="width:${a.plan / amax * 100}%;background:${a.color}"></div></div><span class="val">${meur(a.plan)}</span></div>`).join('');
+</script>
+</body>
+</html>

@@ -1,10 +1,5 @@
 @if (data(); as d) {
-  <section class="hemi" aria-labelledby="hemi-title">
-    <div class="hemi-head">
-      <h2 id="hemi-title"><span class="n">{{ d.totalSeats }}</span> lugares contados</h2>
-      <vp-src [src]="totalSeatsSrc()" label="Lugares contados" [value]="d.totalSeats" [verifyUrl]="groupsUrl" />
-    </div>
-
+  <section class="hemi" [attr.aria-label]="d.totalSeats + ' lugares contados'">
     <!-- The pointer picks the closest seat (no need to hit a dot); a click opens that deputy.
          Keyboard: the arrows walk the seats left to right (the caption below reads the name), Enter opens. -->
     <svg class="seat-map" viewBox="0 0 520 282" role="img" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter"
@@ -38,17 +33,27 @@
     <div class="legend-wrap">
       <ol class="legend" aria-label="Lugares contados por partido">
         @for (p of inParliament(); track p.code) {
-          <!-- The whole cell opens the party page. -->
-          <li [class.on]="lit()?.includes(p.code)" (mouseenter)="hovered.set(p.code)" (mouseleave)="hovered.set(null)">
-            <a [routerLink]="['/partido', p.slug]" (focus)="hovered.set(p.code)" (blur)="hovered.set(null)">
-              <span class="dot" [class.empty]="!p.seats.value" [style.--c]="color(p.code)"></span>
-              <span class="code">{{ p.code }}</span>
-              <b>{{ p.seats.value }}</b>
-              @if (uncounted(p).length; as n) { <span class="extra">+ {{ n }} não {{ n === 1 ? 'contado' : 'contados' }}</span> }
-            </a>
+          <!-- With a mouse the name opens the party page; on a touch screen it is a button that only lights its seats
+               (a routerLink would navigate on the tap whatever the handler does). -->
+          <li [class.on]="lit()?.includes(p.code)" (mouseenter)="hoverParty(p.code)" (mouseleave)="hoverParty(null)">
+            @if (noHover) {
+              <button type="button" class="cell" [attr.aria-pressed]="hovered() === p.code" (click)="tapParty(p.code)">
+                <ng-container *ngTemplateOutlet="cell; context: { $implicit: p }" />
+              </button>
+            } @else {
+              <a class="cell" [routerLink]="['/partido', p.slug]" (focus)="hoverParty(p.code)" (blur)="hoverParty(null)">
+                <ng-container *ngTemplateOutlet="cell; context: { $implicit: p }" />
+              </a>
+            }
           </li>
         }
       </ol>
+      <ng-template #cell let-p>
+        <span class="dot" [class.empty]="!p.seats.value" [style.--c]="color(p.code)"></span>
+        <span class="code">{{ p.code }}</span>
+        <b>{{ p.seats.value }}</b>
+        @if (uncounted(p).length; as n) { <span class="extra">+ {{ n }} não {{ n === 1 ? 'contado' : 'contados' }}</span> }
+      </ng-template>
     </div>
 
     @if (uncountedElsewhere().length) {
@@ -60,7 +65,7 @@
 
     <div class="hemi-note">
       <!-- The colours' note behind the (i): ours, not the official files'. -->
-      <p>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados por partido" />&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
+      <p><span class="count"><b>{{ d.totalSeats }}</b> lugares contados&ngsp;<vp-src [src]="totalSeatsSrc()" label="Lugares contados" [value]="d.totalSeats" [verifyUrl]="groupsUrl" /> · </span>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados por partido" />&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
     </div>
   </section>
 }
