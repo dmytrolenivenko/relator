@@ -39,6 +39,8 @@ const CACHE_DIR = process.env.VP_CACHE_DIR ? path.resolve(process.env.VP_CACHE_D
 // Official sites rate-limit bursts (the Tribunal Constitucional answers 429): space requests to the same site.
 const GAP_MS = 1000;
 const RATE_LIMITED_WAIT_MS = 60 * 1000;
+const NETWORK_TRIES = 5;
+const NETWORK_WAIT_MS = 15 * 1000;
 const lastHit = new Map();
 async function pace(url) {
   const host = new URL(url).host;
@@ -47,7 +49,7 @@ async function pace(url) {
   lastHit.set(host, Date.now());
 }
 
-/** Fetch with a browser-like user agent (some parlamento.pt pages return less without one), a timeout and two retries. */
+/** Fetch with a browser-like user agent (some parlamento.pt pages return less without one), a timeout, two retries on an HTTP error and four on a failed connection. */
 export async function download(url) {
   const cached = CACHE_DIR && path.join(CACHE_DIR, sha256(url));
   if (cached && fs.existsSync(cached)) return fs.readFileSync(cached);
@@ -65,9 +67,15 @@ export async function download(url) {
       buf.contentType = res.headers.get('content-type');
       return buf;
     } catch (err) {
-      if (attempt >= 3) throw err;
+      // No HTTP status = the connection itself failed (refused, reset, timed out). parlamento.pt does that to GitHub's runners for
+      // a minute or more (28 Oct 2026: ECONNREFUSED on the fourth download of a run that had three behind it), so it gets
+      // longer waits and more tries than an answer the server did give.
+      const network = err.status === undefined;
+      if (attempt >= (network ? NETWORK_TRIES : 3)) throw err;
       // Rate-limited: retrying in seconds only hits it again.
-      await new Promise(r => setTimeout(r, err.status === 429 ? RATE_LIMITED_WAIT_MS : 2000 * attempt));
+      const wait = err.status === 429 ? RATE_LIMITED_WAIT_MS : network ? NETWORK_WAIT_MS * attempt : 2000 * attempt;
+      console.log(`↻ ${url}: ${err.cause?.code ?? err.message} (tentativa ${attempt}); nova tentativa em ${wait / 1000} s`);
+      await new Promise(r => setTimeout(r, wait));
     }
   }
 }
