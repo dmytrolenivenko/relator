@@ -187,7 +187,7 @@ const PLANES = [bub('Europa'), bub('Fora da Europa')].map(b => { const g = el('g
 /* ================================================================ 3 · build the jars */
 const J0 = -420; // the scene's centre x
 const slotLab = txt('UM CÍRCULO · 5 LUGARES', { x: J0, y: 294, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.5 }, $('#slots'));
-const slotRing = (x, y, g, c = '#B9C1BB') => { el('circle', { cx: x, cy: y, r: 9.5, fill: INK, 'fill-opacity': .06 }, g); el('circle', { cx: x, cy: y, r: 9.5, fill: 'none', stroke: c, 'stroke-width': 1.6, 'stroke-dasharray': '3 2.6' }, g); };
+const slotRing = (x, y, g, c = '#C2C8C4') => { el('circle', { cx: x, cy: y, r: 9.5, fill: INK, 'fill-opacity': .06 }, g); el('circle', { cx: x, cy: y, r: 9.5, fill: 'none', stroke: c, 'stroke-width': 1.6, 'stroke-dasharray': '3 2.6' }, g); };
 const SLOT = [...Array(5)].map((_, k) => { const x = J0 + (k - 2) * 30, y = 330, g = el('g', {}, $('#slots')); slotRing(x, y, g); return { x, y, g }; });
 // the sixth seat that is not there: "com mais um lugar no círculo, já entrava"
 const S6 = { x: J0 + 90, y: 330 }, slot6 = el('g', { opacity: 0 }, $('#slot6'));
@@ -795,7 +795,7 @@ const BOARD = (() => {
     const t = el('text', { x: 166, y: NAMES[i].includes('|') ? y - 3 : y + 6, 'font-size': 16, 'font-weight': 800, fill: INK }, s);
     NAMES[i].split('|').forEach((w, k) => { el('tspan', { x: 166, dy: k ? 19 : 0 }, t).textContent = w; });
     const ring = el('circle', { cx: RX, cy: y, r: 12, fill: 'none', stroke: '#046A38', 'stroke-width': 2, opacity: 0 }, g); // lights with the stop
-    const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8A948E' }, g);
+    const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8B958E' }, g);
     gsap.set(dot, { svgOrigin: `${RX} ${y}` });
     return { s, icon, t, dot, n, ring }; });
   // the loop: from the last stop, an arrow runs up the free lane on the right and back to "Votas" (in 4 years, it starts again)
@@ -820,7 +820,7 @@ const BOARD = (() => {
         .fromTo(x.icon, { scaleX: 1.14, scaleY: .78, transformOrigin: '50% 100%' }, { scaleX: 1, scaleY: 1, duration: .45, ease: 'back.out(2.4)', immediateRender: false }, t) // the squash
         .fromTo(x.t, { x: -10 }, { x: 0, duration: .4, ease: 'back.out(2)', immediateRender: false }, t)
         .fromTo(x.dot, { attr: { fill: '#DCDAD0' } }, { attr: { fill: '#046A38' }, duration: .2, immediateRender: false }, t)
-        .fromTo(x.n, { attr: { fill: '#8A948E' } }, { attr: { fill: '#FFFFFF' }, duration: .2, immediateRender: false }, t)
+        .fromTo(x.n, { attr: { fill: '#8B958E' } }, { attr: { fill: '#FFFFFF' }, duration: .2, immediateRender: false }, t)
         .fromTo(x.dot, { scale: .7 }, { scale: 1, duration: .4, ease: 'back.out(3)', immediateRender: false }, t)
         .fromTo(x.ring, { attr: { r: 12 }, opacity: .6 }, { attr: { r: 28 }, opacity: 0, duration: .55, ease: 'power2.out', immediateRender: false }, t); });
     return t0 + .8 + n * step + .3; }, // the time the board is full

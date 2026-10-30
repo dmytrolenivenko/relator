@@ -27,14 +27,14 @@ const DAY = 864e5;
     :host { display: block; min-width: 0; }
     .sl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
     .sl b { font-weight: 600; color: var(--ink); }
-    .sl b.ok { color: #1F6A33; }
-    .sl b.no { color: #9E2B20; }
+    .sl b.ok { color: var(--pos-f); }
+    .sl b.no { color: var(--pos-c); }
     .segs { display: inline-flex; gap: 3px; width: 84px; flex: none; }
     .segs i { flex: 1; height: 6px; border-radius: 2px; background: var(--line); }
     .segs i.done { background: var(--green-2); }
     .segs i.now { background: var(--green); }
-    .segs i.ok { background: #1F6A33; }
-    .segs i.no { background: #9E2B20; }
+    .segs i.ok { background: var(--pos-f); }
+    .segs i.no { background: var(--pos-c); }
     .segs i.stop { background: var(--muted); }
   `
 })

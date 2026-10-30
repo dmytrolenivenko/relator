@@ -77,7 +77,7 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
             <ol class="latest">
               @for (a of approved(); track a.iniId; let i = $index) {
                 <li class="fade" [style.--i]="i"><span class="d">{{ date(a.finalDate.value) }}</span><span class="t">{{ a.title.value }}</span>
-                  @if (a.theme; as th) { @let c = chip(th.name); <span class="theme-chip" [class.none]="c.none" [style.--tc]="c.color"><i aria-hidden="true"></i><span class="sr-only">Tema: </span>{{ c.label }}</span> }
+                  @if (a.theme; as th) { @let c = chip(th.name); <span class="theme-chip" [class.none]="c.none" [style.--tc]="c.color"><i aria-hidden="true">@if (c.icon; as ic) { <vp-icon [name]="ic" /> }</i><span class="sr-only">Tema: </span>{{ c.label }}</span> }
                 </li>
               }
             </ol>

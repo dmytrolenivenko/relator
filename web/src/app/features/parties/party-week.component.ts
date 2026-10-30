@@ -159,8 +159,8 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
       .pw-bar .rejected, .pw-bar .C { background: var(--pos-c); }
       .pw-bar .A { background: var(--pos-a); }
       .pw-bar .ok { background: var(--green); }
-      .pw-bar .no { background: #8E9891; }
-      .pw-bar .wait { background: repeating-linear-gradient(135deg, #8E9891 0 3px, var(--surface) 3px 6px); }
+      .pw-bar .no { background: var(--rest); }
+      .pw-bar .wait { background: repeating-linear-gradient(135deg, var(--rest) 0 3px, var(--surface) 3px 6px); }
       .pw-n { text-align: right; font-size: 14px; font-weight: 600; }
     }
   `

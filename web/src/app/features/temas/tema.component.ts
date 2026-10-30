@@ -9,7 +9,7 @@ import { InfluenceService } from '../../core/influence.service';
 import { pageTitle } from '../../core/page-title';
 import { partyColor } from '../../core/party-colors';
 import { SECTIONS, SectionKey } from '../../core/sections';
-import { THEMES, ThemeFilter, readThemeFilter, subColor, subsOf, themeOf } from '../../core/themes';
+import { THEMES, ThemeFilter, readThemeFilter, subColor, subIcon, subsOf, themeOf } from '../../core/themes';
 import { VotesService } from '../../core/votes.service';
 import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
 import { RevealDirective } from '../../shared/reveal.directive';
@@ -73,7 +73,7 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
           <a [routerLink]="[]" [queryParams]="{ sub: null }" queryParamsHandling="merge" [class.on]="!sub()" [attr.aria-current]="!sub() ? 'page' : null">Tudo</a>
           @for (s of subs(); track s.key) {
             <a [routerLink]="[]" [queryParams]="{ sub: s.key }" queryParamsHandling="merge" [class.on]="sub()?.key === s.key" [attr.aria-current]="sub()?.key === s.key ? 'page' : null">
-              <i class="sq" [style.background]="s.color" aria-hidden="true"></i>{{ s.label }}</a>
+              <i class="sq ic" [style.background]="s.color" aria-hidden="true"><vp-icon [name]="s.icon" /></i>{{ s.label }}</a>
           }
         </nav>
       }
@@ -241,7 +241,7 @@ export class TemaComponent {
     return f.theme ? f : { theme: THEMES[0].key, sub: null };
   });
   readonly theme = computed(() => themeOf(this.filter().theme!));
-  readonly subs = computed(() => subsOf(this.theme().key).map(s => ({ ...s, color: subColor(s) })));
+  readonly subs = computed(() => subsOf(this.theme().key).map(s => ({ ...s, color: subColor(s), icon: subIcon(s)! })));
   readonly sub = computed(() => this.subs().find(s => s.key === this.filter().sub) ?? null);
   readonly filterLabel = computed(() => this.sub()?.label ?? this.theme().label);
 

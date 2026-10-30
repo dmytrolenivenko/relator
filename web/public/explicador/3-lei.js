@@ -772,7 +772,7 @@ const BADGE = Object.fromEntries(OTHERS.map((id, k) => { const ss = seatsBy(id),
 // Its own row (the vote tally is twice this size and sits under the seats, crowding the bill)
 const SC = (() => { const y = 722, row = el('g', {}, HIT), pill = (x, w, fill) => { const g = el('g', { transform: `translate(${x} ${y})` }, row);
     const r = el('rect', { x: -w / 2, y: -11, width: w, height: 22, rx: 11, fill }, g); return { g, r }; };
-  const F = pill(120, 52, '#2E8540'), C = pill(178, 56, '#C0392B'), G = pill(272, 124, INK); // the way forward: wide enough for "Faltam 183 sins"
+  const F = pill(120, 52, '#4E783D'), C = pill(178, 56, '#C0392B'), G = pill(272, 124, INK); // the way forward: wide enough for "Faltam 183 sins"
   for (const [p, w] of [[F, 52], [C, 56]]) el('circle', { cx: -w / 2 + 10, cy: 0, r: 3.4, fill: '#fff', opacity: .9 }, p.g);
   const t = (p, dx) => txt('', { x: dx, y: 4.4, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: '#fff' }, p.g);
   return { f: t(F, 5), c: t(C, 5), go: t(G, 0), G }; })();
@@ -842,7 +842,7 @@ function hideBub() { if (+gsap.getProperty(BUB, 'opacity') > 0) gsap.to(BUB, { o
 function say(id, html) { BUB.innerHTML = html; bubFor = id; placeBub(id); }
 // the wedge you tapped answers: its dots hop once (y, not scale: the breathing owns the scale)
 // the reply tiles' marks: the badges' own strokes, on the cream disc
-const TICON = Object.fromEntries([['yes', '#2E8540'], ['no', '#C0392B']].map(([k, c]) => [k, `<span class="tdisc"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="${MARK[k]}" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`]));
+const TICON = Object.fromEntries([['yes', '#4E783D'], ['no', '#C0392B']].map(([k, c]) => [k, `<span class="tdisc"><svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="${MARK[k]}" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`]));
 const hopWedge = id => LIVE_TW.push(gsap.fromTo(wedgeFs(id), { y: 0 }, { keyframes: [{ y: -5, duration: .16, ease: 'power1.out' }, { y: 0, duration: .2, ease: 'power2.in' }], stagger: { amount: .25, from: 'center' } }));
 function ask(id) {
   const a = IDEAS[IDEA].ans[id], p = PARTIES[id], who = `<span class="hd">${chip(id, 'who')}<span style="color:${dark(p.color)}">${p.name}</span></span>`;
@@ -1012,7 +1012,7 @@ function buildAfterHelp() {
     // VETO stays: it shrinks up to the top of the bubble so "116 ou 2/3" fits under it (the rest shows all three)
     fr(tl, '#p3bubVetoIn', { scale: 1, rotation: -6, y: 0, svgOrigin: '320 214' }, { scale: .6, rotation: -4, y: -20, svgOrigin: '320 214', duration: .4, ease: 'power2.inOut' }, v + 1.3);
     pop(tl, '#p3bub116', v + 1.7, .45, 'back.out(2.4)', '50% 50%');
-    tl.to('#p3bub116r', { attr: { fill: '#2E8540' }, duration: .15 }, v + 2.5)
+    tl.to('#p3bub116r', { attr: { fill: '#4E783D' }, duration: .15 }, v + 2.5)
       .fromTo('#p3bub116', { scale: 1 }, { scale: 1.15, transformOrigin: '30% 50%', duration: .18, ease: 'power2.out', yoyo: true, repeat: 1, immediateRender: false }, v + 2.5);
     tl.set('#p3bubPen', { opacity: 1 }, v + 3.1); fr(tl, '#p3bubPenIn', { scale: 0, rotation: 140 }, { scale: .8, rotation: 78, transformOrigin: '50% 50%', duration: .45, ease: 'back.out(2.4)' }, v + 3.1);
     mood(tl, 'smile', v + 3.1);
@@ -1162,7 +1162,7 @@ function buildBoard() {
     if (i === 5) el('use', { href: '#p3-newsMini', x: IX - 13, y: y - 17, width: 26, height: 32 }, icon);
     const t = txt(NAMES[i], { x: 160, y: y + 5.5, 'font-size': 15, 'font-weight': 800, fill: INK }, s);
     const ring = el('circle', { cx: RX, cy: y, r: 12, fill: 'none', stroke: '#046A38', 'stroke-width': 2, opacity: 0 }, g); // lights with the stop
-    const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8A948E' }, g);
+    const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8B958E' }, g);
     gsap.set(dot, { svgOrigin: `${RX} ${y}` });
     return { s, icon: icon0, t, dot, n, ring }; });
   // the payoff: when the bill reaches the Diário, the last stop bursts (paper confetti in the law's colours) and a LEI stamp lands

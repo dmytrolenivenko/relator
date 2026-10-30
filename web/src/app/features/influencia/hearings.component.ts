@@ -267,8 +267,8 @@ const MONTHS_SHOWN = 16;
     .cm-seg { display: block; height: 100%; min-width: 2px; }
     .cm-seg.ok { background: var(--green-2); }
     .cm-seg.no { background: var(--pos-a); }
-    .cm-seg.wait { background: repeating-linear-gradient(135deg, #8E9891 0 2px, var(--surface) 2px 4px); }
-    .cm-seg.ext { background: #3E4A44; }
+    .cm-seg.wait { background: repeating-linear-gradient(135deg, var(--rest) 0 2px, var(--surface) 2px 4px); }
+    .cm-seg.ext { background: var(--ext); }
     .cm-all { margin-top: 8px; }
     .cm-note { color: var(--muted); }
     .filter-bar .theme-field { flex: 0 1 300px; }
@@ -280,8 +280,8 @@ const MONTHS_SHOWN = 16;
       .items .item-meta { margin: 0; }
       /* Line 1 is the date and who spoke: the group's colour, as in the chart's legend. */
       .grp i.ok { background: var(--green-2); }
-      .grp i.no { background: #8E9891; }
-      .grp i.wait { background: repeating-linear-gradient(135deg, #8E9891 0 2px, var(--surface) 2px 4px); outline: 1px solid var(--line-strong); }
+      .grp i.no { background: var(--rest); }
+      .grp i.wait { background: repeating-linear-gradient(135deg, var(--rest) 0 2px, var(--surface) 2px 4px); outline: 1px solid var(--line-strong); }
       .item-links .fase { margin-inline: 4px; }
     }
   `

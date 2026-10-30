@@ -1,6 +1,7 @@
+import { IconComponent } from '../core/icon.component';
 import { Component, computed, input, output } from '@angular/core';
 import { PickComponent, PickOption } from './pick.component';
-import { NO_THEME_FILTER, THEMES, THEME_FILTER_OFF, ThemeFilter, subColor, subOfCommittee, subsOf, themeFilterLabel } from '../core/themes';
+import { NO_THEME_FILTER, THEMES, THEME_FILTER_OFF, ThemeFilter, subColor, subIcon, subOfCommittee, subsOf, themeFilterLabel } from '../core/themes';
 
 /**
  * The theme filter, the same on every screen (docs/design.md §6.6, §7.2): "Todos os temas", the six themes and, under the chosen
@@ -10,7 +11,7 @@ import { NO_THEME_FILTER, THEMES, THEME_FILTER_OFF, ThemeFilter, subColor, subOf
 @Component({
   selector: 'vp-theme-pick',
   standalone: true,
-  imports: [PickComponent],
+  imports: [PickComponent, IconComponent],
   template: `
     @if (off()) {
       <button type="button" class="drop-btn" disabled aria-disabled="true">Todos os temas</button>
@@ -49,7 +50,7 @@ export class ThemePickComponent {
       out.push({ key: t.key, label: t.label, color: t.color, square: true, count: n(t.key) });
       const subs = subsOf(t.key);
       if (t.key === chosen && subs.length > 1)
-        for (const s of subs) out.push({ key: `${t.key}:${s.key}`, label: s.label, color: subColor(s), square: true, indent: true, count: n(`${t.key}:${s.key}`) });
+        for (const s of subs) out.push({ key: `${t.key}:${s.key}`, label: s.label, color: subColor(s), square: true, icon: subIcon(s), indent: true, count: n(`${t.key}:${s.key}`) });
     }
     return [...out, ...this.extras()];
   });
@@ -78,12 +79,13 @@ export function themePickCounts(codes: Iterable<string | null>): Map<string, num
 @Component({
   selector: 'vp-theme-active',
   standalone: true,
+  imports: [IconComponent],
   template: `
     @if (extraLabel()) {
       <span class="theme-active"><i class="none"></i>Só {{ extraLabel() }}<button type="button" (click)="clear.emit()" [attr.aria-label]="'Tirar o filtro ' + extraLabel()">✕</button></span>
     } @else if (shown()) {
       @let s = shown()!;
-      <span class="theme-active"><i [style.background]="s.color"></i>Só {{ s.label }}<button type="button" (click)="clear.emit()" [attr.aria-label]="'Tirar o filtro ' + s.label">✕</button></span>
+      <span class="theme-active"><i [style.background]="s.color" [class.ic]="s.icon">@if (s.icon) { <vp-icon [name]="s.icon" /> }</i>Só {{ s.label }}<button type="button" (click)="clear.emit()" [attr.aria-label]="'Tirar o filtro ' + s.label">✕</button></span>
     }
   `,
   styles: `:host { display: inline; }`

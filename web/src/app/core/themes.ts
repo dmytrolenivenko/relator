@@ -14,8 +14,8 @@ export const THEMES: readonly Theme[] = [
   { key: 'educacao', label: 'Educação e cultura', short: 'Educação', color: '#2F6E8F' },
   { key: 'economia', label: 'Economia e infraestruturas', short: 'Economia', color: '#9C7629' },
   { key: 'seguranca', label: 'Segurança e justiça', short: 'Segurança', color: '#3D4A61' },
-  { key: 'ambiente', label: 'Ambiente', short: 'Ambiente', color: '#7C8835' },
-  { key: 'estado', label: 'Estado e finanças', short: 'Estado', color: '#7B8188' }
+  { key: 'ambiente', label: 'Ambiente', short: 'Ambiente', color: '#616200' },
+  { key: 'estado', label: 'Estado e finanças', short: 'Estado', color: '#AB836E' }
 ];
 
 /** The ten budget areas (COFOG codes in budget.json): their theme and their own shade, so two areas of a theme stay apart. */
@@ -28,8 +28,8 @@ export const AREA_THEME: Readonly<Record<string, { theme: ThemeKey; color: strin
   '06': { theme: 'economia', color: '#AA915A' },
   '02': { theme: 'seguranca', color: '#3D4A61' },
   '03': { theme: 'seguranca', color: '#6A7AAE' },
-  '05': { theme: 'ambiente', color: '#7C8835' },
-  '01': { theme: 'estado', color: '#7B8188' }
+  '05': { theme: 'ambiente', color: '#616200' },
+  '01': { theme: 'estado', color: '#AB836E' }
 };
 
 /**
@@ -103,10 +103,10 @@ export const ministryColor = (name: string): string => { const a = ministryArea(
  * Without a committee it says why: "Ainda sem comissão" while the initiative is still on its way (Parliament assigns one a few days
  * after it comes in), "Sem comissão" once it has ended without one (rejected, withdrawn, lapsed).
  */
-export function themeChip(committeeName: string | null | undefined, ended: boolean): { label: string; color: string; none: boolean; committee: string | null } {
+export function themeChip(committeeName: string | null | undefined, ended: boolean): { label: string; color: string; none: boolean; committee: string | null; icon: string | null } {
   const t = committeeThemeByName(committeeName), committee = committeeName ? committeeName.trim().replace(/^Comissão d[aeo]s? /, '') : null;
-  return t ? { label: t.label, color: t.color, none: false, committee }
-    : { label: committeeName ? 'Sem tema' : ended ? 'Sem comissão' : 'Ainda sem comissão', color: THEME_GREY, none: true, committee };
+  return t ? { label: t.label, color: t.color, none: false, committee, icon: subIcon(subOfCommittee(committeeCode(committeeName))) }
+    : { label: committeeName ? 'Sem tema' : ended ? 'Sem comissão' : 'Ainda sem comissão', color: THEME_GREY, none: true, committee, icon: null };
 }
 
 /** A chart's key: each theme present once, in the legend's order, then "Sem tema" if any mark has none. */
@@ -136,6 +136,8 @@ export const THEME_SUBS: readonly SubTheme[] = [
   { key: 'reforma', theme: 'estado', label: 'Reforma do Estado e poder local', committees: ['CREPL'], area: null }
 ];
 export const subsOf = (k: ThemeKey): SubTheme[] => THEME_SUBS.filter(s => s.theme === k);
+/** A sub-theme's symbol (core/icon.component.ts, `t-<key>`): inside its square, it says which sub-theme where two share a shade. */
+export const subIcon = (s: SubTheme | undefined | null): string | null => s ? `t-${s.key}` : null;
 export const subColor = (s: SubTheme): string => s.area ? areaColor(s.area) : themeOf(s.theme).color;
 
 /**
@@ -184,10 +186,10 @@ export const matchesMinistry = (name: string | null | undefined, f: ThemeFilter)
 };
 
 /** What a filter is called and coloured (the chip over a filtered list, the button of the control). */
-export function themeFilterLabel(f: ThemeFilter): { label: string; color: string } | null {
+export function themeFilterLabel(f: ThemeFilter): { label: string; color: string; icon: string | null } | null {
   if (!f.theme) return null;
   const s = f.sub ? THEME_SUBS.find(x => x.key === f.sub) : undefined;
-  return s ? { label: s.label, color: subColor(s) } : { label: themeOf(f.theme).label, color: themeOf(f.theme).color };
+  return s ? { label: s.label, color: subColor(s), icon: subIcon(s) } : { label: themeOf(f.theme).label, color: themeOf(f.theme).color, icon: null };
 }
 /** Shown where a screen cannot be filtered by theme: nothing is guessed. */
 export const THEME_FILTER_OFF = 'Os ficheiros oficiais não dizem o assunto.';

@@ -9,7 +9,8 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
  * styles.css) that opens in place. Each sentence links to the PDF page it cites; the label says it is AI and that only the
  * official text counts; the receipt carries the model, the prompt version, the exact prompt and the PDF's fingerprint.
  * A text over the page limit gets one line instead, and so does a law Parliament has published no text for (`noText`), so the gap
- * does not read as a bug. Any other case without a summary (not made yet, or failed the checks): nothing, never an empty fold.
+ * does not read as a bug. Every other case says why too (failed the checks, not made yet, or outside the
+ * current legislature's initiatives the summaries cover); only a page whose file did not load shows nothing, never an empty fold.
  */
 @Component({
   selector: 'vp-resumo',
@@ -40,6 +41,13 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
       }
     } @else if (noText()) {
       <p class="long">Sem resumo: o Parlamento ainda não publicou o texto desta iniciativa.</p>
+    } @else if (failed()) {
+      <p class="long">{{ failedText() }}
+        <a [href]="failed()!.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
+    } @else if (waiting()) {
+      <p class="long">Resumo ainda não feito: é preparado nas próximas atualizações diárias.</p>
+    } @else if (outside()) {
+      <p class="long">Sem resumo: só resumimos as iniciativas da legislatura em curso.</p>
     }
   `,
   styles: `
@@ -66,6 +74,28 @@ export class ResumoComponent {
 
   /** A law Parliament has published no text for: one line saying why there is no summary. */
   readonly noText = computed(() => this.file()?.noText?.includes(this.iniId()) ?? false);
+
+  /** A text whose summary failed the checks (or whose PDF could not be read): the reason, never silence. */
+  readonly failed = computed(() => {
+    const e = this.file()?.items[this.iniId()];
+    // "Tried again" only when the pipeline put it on its waiting list (tools/resumos.mjs decides, with isSettled), never guessed here.
+    return e?.failed?.length ? { link: e.link, model: !!e.model, retry: this.waiting() } : null;
+  });
+
+  readonly failedText = computed(() => {
+    const f = this.failed();
+    if (!f) return '';
+    if (f.retry) return 'Sem resumo por agora: o resumo feito por IA não passou na verificação automática. Pode ser tentado outra vez nas próximas atualizações.';
+    return f.model
+      ? 'Sem resumo: o resumo feito por IA não passou na verificação automática, mesmo depois de várias tentativas.'
+      : 'Sem resumo: o endereço do texto oficial não devolveu um documento que se possa ler.';
+  });
+
+  /** A text the next run will try: not made yet, or a failure with tries left. */
+  readonly waiting = computed(() => this.file()?.waiting?.includes(this.iniId()) ?? false);
+
+  /** Everything else once the file is loaded: older laws and other kinds of initiative. Nothing before it loads or without an id. */
+  readonly outside = computed(() => !!this.file() && !!this.iniId());
 
   /** "10 000" never breaks across two lines: a no-break space between digit groups. */
   keepNumbers(text: string): string {

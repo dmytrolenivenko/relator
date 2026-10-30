@@ -165,7 +165,7 @@ historic exceptions listed under "Greys" and in §14.
 | `--muted` | `#56625B` | labels, meta, secondary text |
 | `--line` / `--line-strong` | `#DDE2DE` / `#C9D1CC` | rules / clickable borders |
 | `--green` | `#046A38` | "you can click this", the chosen item, the brand |
-| `--green-2` | `#4A7F63` | an amount: a bar's length |
+| `--green-2` | `#669467` | an amount: a bar's length (a sage, apart from the brand green: ΔE ≥ 17 to every other colour) |
 | `--green-soft` | `#EEF5F0` | chosen and opened backgrounds, hover tint |
 | `--red` / `--yellow` | `#DA291C` / `#FFD500` | **the flag only**: the flag line, the brand mark. Never data. |
 | `--radius` | 10px | see §2.4 |
@@ -178,17 +178,17 @@ The site has **no dark theme**. Every page declares `color-scheme: light`.
 |---|---|---|---|---|---|
 | Base | `--ink` `--muted` `--line` `--line-strong` `--band` `--surface` | `#1C2621` `#56625B` `#DDE2DE` `#C9D1CC` `#F5F7F5` `#FFFFFF` | text, rules, non-clickable tint | everywhere | — |
 | Clickable | `--green` | `#046A38` | "you can click this"; the chosen item | links, buttons, chosen tab | a result |
-| Size | `--green-2` | `#4A7F63` | an amount (a bar's length) | bars without another system | a rate |
+| Size | `--green-2` | `#669467` | an amount (a bar's length) | bars without another system | a rate |
 | Look twice | `--warn` / `--warn-soft` | `#9A4B2B` / `#F6EEEA` | a rate worth a second look (direct awards, price rises, budget far below pace) | aggregates only: Concorrência (card, main chart, B1/B2/B7 rows and figures), Orçamento's pace | a named company or body (R16) |
-| Way of awarding | `--kind-0..3` | `#2F6F4F` `#8FB59E` `#B0623C` `#B9C0BB` | Concurso · Consulta prévia · Ajuste direto · Outro (open → closed: green to brick, so brick keeps meaning "no competition") | `vp-month-stack`, Painel, Seguidos, Oportunidades card | anything else |
-| Vote position | `--pos-f` `--pos-c` `--pos-a` | `#2E8540` `#C0392B` `#B9C1BB` | A favor · Contra · Abstenção, and results | votes, `.result`, Quem aprovou | anything that is not a vote |
-| Party | `core/party-colors.ts` | 10 colours, fallback `#8A948E` | which party ("cores indicativas", said under every party chart) | Parlamento, vote tags, Quem aprovou | the same chart as themes |
+| Way of awarding | `--kind-0..3` | `#1F5C48` `#86B3A0` `#B0623C` `--none` | Concurso · Consulta prévia · Ajuste direto · Outro (open → closed: deep teal-green to brick, so brick keeps meaning "no competition"; the green is a teal on purpose, so it is never read as the brand green or a vote) | `vp-month-stack`, Painel, Seguidos, Oportunidades card | anything else |
+| Vote position | `--pos-f` `--pos-c` `--pos-a` | `#4E783D` `#C0392B` `--none` | A favor · Contra · Abstenção, and results | votes, `.result`, Quem aprovou | anything that is not a vote |
+| Party | `core/party-colors.ts` | 10 colours (all ≥3:1 on white), fallback `--rest` | which party ("cores indicativas", said under every party chart) | Parlamento, vote tags, Quem aprovou | the same chart as themes |
 | **Theme** | `core/themes.ts` | §4.4 | *what it is about*: a budget area, a committee, a ministry, and what passes through a committee (votes, laws, consultations, hearings) | §4.8 | a result; the same chart as parties or types |
 | **Type of organisation** | `core/org-types.ts` | §4.7 | *who it is*: a public body (teal) or private and civil society (violet) | §4.8 | a result; the same chart as themes or parties |
 | **Section tint** | `core/sections.ts` (`tint`, `band`) | §4.5 | which section you are in | navigation only | any data |
 | Game | `--game` `--game-2` `--game-ink` | `--green` / `#03552D` / `#FFFFFF` | Vota tu's filled buttons | Vota tu only | data |
-| Greys | `#8E9891` (strong), `FLOW_REST #B9C0BB`, `THEME_GREY #C2C8C4`, `.ext #3E4A44` | — | "no data", "the rest", "no theme", Audições' foreign parliaments | as named | a category of its own |
-| Waiting | `repeating-linear-gradient(135deg, #8E9891 0 3px, white 3px 6px)` | hatched | still to be decided ("aguarda"), "sem posição única" | weekly charts, legends | a value |
+| Greys | **three only:** `--none #C2C8C4` (none, other, abstain, rest: `THEME_GREY`, `ORG_GREY`, `FLOW_REST`, `--kind-3`, `--pos-a` all point at it), `--rest #8B958E` (no data; also the party fallback), `--ext #3E4A44` / `--ext-now #2A332E` (Audições' foreign parliaments) | — | "no data", "the rest", "no theme", Audições' foreign parliaments | as named | a category of its own |
+| Waiting | `repeating-linear-gradient(135deg, var(--rest) 0 3px, white 3px 6px)` | hatched | still to be decided ("aguarda"), "sem posição única" | weekly charts, legends | a value |
 
 ### 4.3 The double system (who · what happened)
 
@@ -216,8 +216,8 @@ the Comissão de Saúde share a rose. Code: `core/themes.ts` (`THEMES`, `AREA_TH
 | Educação e cultura | `#2F6E8F` | 09 Educação `#2F6E8F` · 08 Desporto e cultura `#739AAF` | CEC, CCCJD |
 | Economia e infraestruturas | `#9C7629` | 04 Economia `#9C7629` · 06 Habitação `#AA915A` | CECT, CIMH, CAPes |
 | Segurança e justiça | `#3D4A61` | 02 Defesa `#3D4A61` · 03 Segurança e justiça `#6A7AAE` | CDN, CACDLG |
-| Ambiente | `#7C8835` | 05 Ambiente `#7C8835` | CAEne |
-| Estado e finanças | `#7B8188` | 01 Serviços gerais `#7B8188` | COFAP, CNECP, CAE, CREPL |
+| Ambiente | `#616200` | 05 Ambiente `#616200` | CAEne |
+| Estado e finanças | `#AB836E` | 01 Serviços gerais `#AB836E` | COFAP, CNECP, CAE, CREPL |
 | *Sem tema* | `#C2C8C4` | — | CTED, CEPTRR, every inquiry (CPI…), working groups |
 
 **Rules.** Readers see these too, as `THEME_RULE`, in an (i) beside every themed chart and in Sobre › Método.
@@ -259,6 +259,14 @@ unnamed side by side. Code: `THEME_SUBS` in `core/themes.ts`.
 | Estado e finanças | Finanças e administração pública (`financas`) | COFAP | 01 |
 | | Assuntos externos e europeus (`externos`) | CNECP, CAE | — |
 | | Reforma do Estado e poder local (`reforma`) | CREPL | — |
+
+**Sub-theme symbols** (30-10-2026, mock `docs/design-tema-icones.html`). Colour says the family, the shade says the area, and the
+**symbol says which sub-theme**, so two that share a shade (Economia / Agricultura; the three of Estado e finanças) never rely on the
+name alone. One line drawing per sub-theme, white inside the theme square: `t-<key>` in `ICONS` (`core/icon.component.ts`),
+`subIcon()` in `themes.ts`. Every shade is ≥3:1 against white. It appears where the square is already a door or a label:
+`.theme-chip` on vote/initiative/law rows (the chip keeps the theme's colour and name; the symbol is the committee's sub-theme), the
+sub-theme tabs on a theme page, and the sub-theme options of `vp-theme-pick`. 16px (18px in a dropdown) on phone and PC alike, never
+smaller: below that the line drawing stops reading. Parties stay circles without symbols; "Sem tema" has none.
 
 A sub-theme with no area has no budget and no ministry, so its Orçamento and Contratos say so ("O Orçamento não separa este
 assunto") instead of showing an empty bar. Open question for the user: link Agricultura e Mar to `agricultura` and Negócios
@@ -304,10 +312,17 @@ page uses §4.2, §4.4 and §4.7, never `#6B5D49`. Hover stays the site green ev
 - **Shape says the family too: a party is a circle, a theme or a type is a square** (2px radius), in tags, dots, markers and
   keys. A vote card shows a theme square in its top line and party circles in its columns; some pairs are close in hue (CDS-PP blue
   and Educação, ΔE 8), so the shape keeps them apart.
-- **Light grey always means "none or other"**: Sem tema `#C2C8C4`, Outro `#B9C0BB`, Abstenção `#B9C1BB` are one meaning (the
+- **Light grey always means "none or other"**: Sem tema, Outro and Abstenção are one token, `--none` (`#C2C8C4`), one meaning (the
   residual), always named in words; never a value of its own.
+- **Colour-blind check.** The ΔE ≥ 14 rule is for normal vision; inside one system every pair must also keep ΔE ≥ 10 under a
+  deuteranopia simulation (Machado 1.0). Checked 30-10-2026: parties, themes (Economia `#9C7629` vs Ambiente `#616200` are told
+  apart by lightness, not hue) and the ways of awarding pass; known weak pairs are listed in the 30-10-2026 audit below.
+- **Greys are three tokens, never new hex.** A fourth grey is a bug; a real category is never grey (that is why Estado e finanças is a
+  dusty taupe, not slate: a grey theme read as "no theme").
 - **Every coloured chart has its names beside it:** the label of the mark itself (Orçamento's rows), or a key under it (`.mv-key`
   on a card, `MiniViz.key`; the same short line on a screen).
+
+**Audit of 30-10-2026** (`node tools/check-colours.mjs` keeps it from drifting: it fails on a retired value or a hex a token already owns). Changed: vote green `#4E783D` (one value for tokens, cards and the explainer), sage `--green-2` `#669467`, teal-green `--kind-0` `#1F5C48`, one `--none` grey, `--rest #8B958E` (≥3:1), parties PSD `#E57001`, IL `#169BCD`, L `#7C9C00`, JPP `#1A9479`, PS `#C03D96`, PAN `#405112`, PCP `#C4121A`, themes Ambiente `#616200` and Estado `#AB836E`. Known and accepted: Educação `#2F6E8F` vs Segurança light `#6A7AAE` is ΔE 9.9 under deuteranopia (a theme square beside its name always says which); the Influência tint is ΔE 11.6 from Segurança (navigation only); `--warn` and `--kind-2` are both brick on purpose ("look twice"); the org teals and violets are shades of one family, ΔE 12–13 apart.
 
 ### 4.7 Types of organisation (who is it)
 
@@ -729,7 +744,8 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
 12. **No hover look sticks to a tap.** `--hover-ring` is transparent on touch, and a row's hover tint is cleared unless the row is
     open. There is no browser tap flash (`-webkit-tap-highlight-color: transparent`); every control has its own pressed look.
 13. **Tap targets:** at least 44px in a row of their own. Small inline controls (the (i), Fontes, `.clamp-toggle`, text buttons,
-    strip links) get an invisible 40px area. Chart dates and card rows are 40px tall.
+    strip links, and since the 30-10-2026 sweep the small chips: `.checked`, `.ptag`, `.theme-chip`, `.open`, `.step-link`, `.more-link`, copy and reset) get an invisible 40px area. Chart dates and card rows are 40px tall.
+    **The test** (headless Edge, 390 and 320 wide, touch): no sideways scroll on 36 pages, no console errors, 15 tap flows (sheets, filters, accordions, rows) open without overflow.
 14. **Desktop-only extras may go:** the full trail (only "‹ step back" stays), the footer's source columns, `vp-flow`, the page
     title under the strip, and the long "Verificado" line (it becomes "Verificado a 27 out., 10:45").
 
@@ -835,7 +851,7 @@ Found in the code on 29-10-2026. Each item breaks a rule above. Fix the code, no
 1. **Hex in components.**
    - `.result.ok` uses `#1F6A33 / #EAF5EC / #CFE6D4` and `.result.no` uses `#FBEDEB / #F2D3CF`.
    - `vp-stage-line` uses `#1F6A33 / #9E2B20`.
-   - The strong grey `#8E9891` is repeated in about 6 rules.
+   - The strong grey `#8B958E` is repeated in about 6 rules.
    - The white `#fff` on the tab bar's chosen tab, the filter-sheet badge and "Feito", and the hemicycle's picked seat.
    - Shadow rgba values are written out per component.
 

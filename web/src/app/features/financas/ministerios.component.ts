@@ -19,7 +19,7 @@ import { FinNextComponent } from './fin-next.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { base, baseEuros, eurS, short } from './fin-format';
 import { LIST_PAGE } from '../../core/list-page';
-import { NO_THEME_FILTER, THEME_RULE, THEME_SUBS, ThemeFilter, areaTheme, filterAreas, matchesMinistry, ministryArea, ministryColor, themeFilterOn, themeKey } from '../../core/themes';
+import { NO_THEME_FILTER, areaColor, THEME_RULE, THEME_SUBS, ThemeFilter, areaTheme, filterAreas, matchesMinistry, ministryArea, ministryColor, themeFilterOn, themeKey } from '../../core/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
@@ -149,7 +149,7 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
             </div>
             <!-- One colour per column, the ministry's theme (who); what happened is the split: solid with a tender, a light tint of the
                  same colour without one (docs/design.md §4.3, "one row shows both"). Two unrelated colours made a grey column unreadable. -->
-            <ul class="wk-legend"><li><i class="tone"></i>Com concurso ou outro procedimento</li><li><i class="tone light"></i>Sem concurso: a parte clara</li></ul>
+            <ul class="wk-legend"><li><i class="tone" [style.--tc]="legendColor"></i>Com concurso ou outro procedimento</li><li><i class="tone light" [style.--tc]="legendColor"></i>Sem concurso: a parte clara</li></ul>
             <p class="th-key">@for (k of chartKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<vp-info label="Sobre as cores">{{ themeRule }}</vp-info></p>
             <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada coluna é um ministério, com os organismos que dele dependem, em {{ f.year }}: os {{ cols().length }} que mais gastaram. Clica numa coluna para ver esse ministério aqui mesmo.</vp-info></p>
             @if (peeked(); as m) {
@@ -234,8 +234,8 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
     .mins .rank-row > .vs-bar { grid-area: bar; }
     .mins .rank-value { font-variant-numeric: normal; }
     /* Themed bars darken on hover and when open, as everywhere else: they never turn the site green. */
-    .wk-legend i.tone { background: #7B8188; }
-    .wk-legend i.tone.light { background: color-mix(in srgb, #7B8188 38%, #fff); box-shadow: inset 0 0 0 1px #7B8188; }
+    .wk-legend i.tone { background: var(--tc); }
+    .wk-legend i.tone.light { background: color-mix(in srgb, var(--tc) 38%, #fff); box-shadow: inset 0 0 0 1px var(--tc); }
     .wk-seg.no:hover,
     .wk-seg.ok:hover, .mins .rank-row:is(:hover, [aria-expanded="true"]) .vs-bar > .fill { filter: brightness(.88); }
     /* The themes' key, as .mv-key: each theme present once, then "Sem tema". */
@@ -281,6 +281,8 @@ interface Line { q: string; value: string; note: string; pct: number; tick: numb
   `
 })
 export class MinisteriosComponent {
+  /** The legend swatch: the theme of COFOG 01, whose colour Ministérios bars take. */
+  readonly legendColor = areaColor('01');
   private readonly router = inject(Router);
   /** ?governo= acores | madeira; ?abrir= the ministry's name. */
   private readonly params = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map(p => ({ governo: p.get('governo') ?? '', abrir: p.get('abrir') }))), { initialValue: { governo: '', abrir: null as string | null } });

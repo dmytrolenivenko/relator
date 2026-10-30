@@ -171,7 +171,7 @@ const SETS = (() => {
       <ellipse cx="0" cy="126" rx="1000" ry="7" fill="${INK}" opacity=".1"/>
       <rect x="-1000" y="100" width="2000" height="22" fill="${C.wood2}"/><rect x="-1000" y="98" width="2000" height="12" fill="${C.wood}"/>
       <rect x="-1000" y="122" width="2000" height="300" fill="${INK}" opacity=".05"/>
-      <g transform="translate(-106 -20)"><rect x="-5" y="-9" width="10" height="18" rx="5" fill="${C.post}"/><circle r="5" fill="#8A948E"/><circle r="2.4" fill="${C.booth}"/></g>
+      <g transform="translate(-106 -20)"><rect x="-5" y="-9" width="10" height="18" rx="5" fill="${C.post}"/><circle r="5" fill="#8B958E"/><circle r="2.4" fill="${C.booth}"/></g>
       <g><path d="M-1000 -700H-206C-196 -560 -214 -420 -198 -280S-212 0 -196 140S-206 300 -200 420H-1000Z" fill="${C.curtain}"/>${folds}
         <path d="M-206 -700C-196 -560 -214 -420 -198 -280S-212 0 -196 140S-206 300 -200 420H-224C-230 300 -220 140 -236 0S-222 -420 -232 -700Z" fill="${INK}" opacity=".07"/>
         ${drift(3, 0, 7.5)}</g>`;

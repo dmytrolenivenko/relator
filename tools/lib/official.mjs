@@ -31,6 +31,21 @@ export const AR_LICENCE_URL = `${AR}/Cidadania/Paginas/DadosAbertos.aspx`;
 
 export const sha256 = buf => crypto.createHash('sha256').update(buf).digest('hex');
 
+// A script that dies because an official site could not be reached (not because a file changed) exits with this code.
+// tools/run.mjs then keeps that step's published outputs and goes on, instead of stopping the whole run: parlamento.pt
+// refuses GitHub's runners for minutes at a time (30 Oct 2026: 150 s of retries, all refused). A file that downloaded
+// but did not read right still exits 1 and stops the run: that is a change to look at, not an outage.
+export const UNREACHABLE = 4;
+const SITE_DOWN_STATUS = new Set([403, 408, 429, 500, 502, 503, 504]);
+/** Marks an error as "the site was not there"; the exit code below reads the mark, also through a wrapping error's `cause`. */
+const unreachable = err => Object.assign(err, { unreachable: true });
+const isUnreachable = err => !!err && (err.unreachable || isUnreachable(err.cause));
+process.on('uncaughtException', err => {
+  console.error(err);
+  if (isUnreachable(err)) console.error(`\nUnreachable site, not a parse error: exit ${UNREACHABLE} (tools/run.mjs keeps this step's published data).`);
+  process.exit(isUnreachable(err) ? UNREACHABLE : 1);
+});
+
 const DOWNLOAD_TIMEOUT_MS = 5 * 60 * 1000; // a stalled connection fails (and is retried) instead of hanging the run
 // Set by tools/run.mjs: within one run, a URL is downloaded once and every later script reads the
 // same bytes, so parties.mjs and votes.mjs cite the same version of the files they share.
@@ -70,8 +85,10 @@ export async function download(url) {
       // No HTTP status = the connection itself failed (refused, reset, timed out). parlamento.pt does that to GitHub's runners for
       // a minute or more (28 Oct 2026: ECONNREFUSED on the fourth download of a run that had three behind it), so it gets
       // longer waits and more tries than an answer the server did give.
-      const network = err.status === undefined;
-      if (attempt >= (network ? NETWORK_TRIES : 3)) throw err;
+      // fetch() reports a dead connection as "fetch failed" with the socket error as `cause`, a timeout as TimeoutError.
+      // Anything else without a status (a malformed URL) is our bug: not a network failure, and not "unreachable".
+      const network = err.status === undefined && (err.name === 'TimeoutError' || err.cause !== undefined);
+      if (attempt >= (network ? NETWORK_TRIES : 3)) throw network || SITE_DOWN_STATUS.has(err.status) ? unreachable(err) : err;
       // Rate-limited: retrying in seconds only hits it again.
       const wait = err.status === 429 ? RATE_LIMITED_WAIT_MS : network ? NETWORK_WAIT_MS * attempt : 2000 * attempt;
       console.log(`↻ ${url}: ${err.cause?.code ?? err.message} (tentativa ${attempt}); nova tentativa em ${wait / 1000} s`);
@@ -171,9 +188,10 @@ export async function arFolder(page) {
     // The page answered (HTTP 200) but lists no folders. On 28 Oct 2026 this was parlamento.pt's file area being down:
     // the page said "Caminho não encontrado". Say which of the two it is, so the log tells a site outage from a layout change.
     const down = /Caminho não encontrado/i.test(html);
-    throw new Error(down
+    const err = new Error(down
       ? `parlamento.pt is not serving its dataset files right now: ${pageUrl} answers "Caminho não encontrado" instead of the legislature folders. Their outage, not our parser: re-run later.`
       : `No legislature folder on ${page} (${pageUrl}): the page loaded but has no 'Pasta … Legislatura' link. The page layout may have changed: check arFolder() in tools/lib/official.mjs against the live page.`);
+    throw down ? unreachable(err) : err;
   }
   const legislature = folder[1].replace(' Legislatura', '');
   const listing = (await download(AR + decode(folder[2]))).toString('utf8');

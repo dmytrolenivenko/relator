@@ -140,7 +140,7 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
       .am-n small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
       .am-bar { grid-column: 1 / -1; display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: var(--band); }
       .am-bar i { display: block; min-width: 0; }
-      .am-bar .ok { background: var(--pos-f); } .am-bar .part { background: #8DC39A; } .am-bar .no { background: var(--pos-c); } .am-bar .rest { background: var(--pos-a); }
+      .am-bar .ok { background: var(--pos-f); } .am-bar .part { background: color-mix(in srgb, var(--pos-f) 45%, #fff); } .am-bar .no { background: var(--pos-c); } .am-bar .rest { background: var(--pos-a); }
       .am-line { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
       .am-line b { font-weight: 600; } .am-line b.ok { color: var(--pos-f); } .am-line b.no { color: var(--pos-c); }
       /* The approved list: flush in the fold (no card inside it), the filter full width. */

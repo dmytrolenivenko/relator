@@ -8,7 +8,7 @@ The art lives in `art.js`, the places in `sets.js` (§9), both in `web/public/ex
 
 **Relator tokens:** ink `#1C2621` · muted `#56625B` · line `#DDE2DE` · green `#046A38` · red `#DA291C` · yellow `#FFD500`.
 
-**Vote colours.** Only for votes: yes `#2E8540`, no `#C0392B`, abstain `#B9C1BB`.
+**Vote colours.** Only for votes: yes `#4E783D`, no `#C0392B`, abstain `#C2C8C4`.
 
 **Party colours** (fictional; they reach the art through `currentColor`): Oliveira `#9AA06F` · Ponte `#D9B23A` · Moinho `#9A78B8` · Farol `#4C7DAE` · Sobreiro `#B0765A`. Party-coloured text needs 3:1: weight 800, ≥ 11.5 units, or the colour darkened 25%.
 

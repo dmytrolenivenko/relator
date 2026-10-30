@@ -49,9 +49,9 @@ const SECONDS_PER_ITEM = 16;
     .set { display: flex; gap: 34px; padding: 9px 34px 9px 24px; white-space: nowrap; }
     a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
     a:hover span { text-decoration: underline; text-underline-offset: 3px; }
-    em { font-style: normal; padding: 1px 7px; border-radius: 5px; font-size: 11.5px; font-weight: 700; background: #E7ECE8; color: var(--muted); }
-    em.ok { background: #E5F2E8; color: var(--pos-f); }
-    em.no { background: #F7E6E3; color: var(--pos-c); }
+    em { font-style: normal; padding: 1px 7px; border-radius: 5px; font-size: 11.5px; font-weight: 700; background: var(--band-2); color: var(--muted); }
+    em.ok { background: var(--tint-ok); color: var(--pos-f); }
+    em.no { background: var(--tint-no); color: var(--pos-c); }
     @media (prefers-reduced-motion: reduce) {
       .run { animation: none; }
       .view { overflow-x: auto; }

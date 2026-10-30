@@ -684,7 +684,7 @@ const BOARD = (() => {
     const t = el('text', { x: 166, y: NAMES[i].includes('|') ? y - 3 : y + 6, 'font-size': 16, 'font-weight': 800, fill: INK }, s);
     NAMES[i].split('|').forEach((w, k) => { el('tspan', { x: 166, dy: k ? 19 : 0 }, t).textContent = w; });
     const ring = el('circle', { cx: RX, cy: y, r: 12, fill: 'none', stroke: '#046A38', 'stroke-width': 2, opacity: 0 }, g); // a stop lights: a ripple
-    const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8A948E' }, g);
+    const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8B958E' }, g);
     return { s, icon, t, dot, n, ring }; });
   // the marker: the citizen ("you"), small, walking the road
   const m = el('g', {}, g), mi = el('g', {}, m); A('char-cit', 0, 1, 28, {}, mi);
@@ -710,7 +710,7 @@ const BOARD = (() => {
         .fromTo(x.icon, { scaleX: 1.14, scaleY: .78, transformOrigin: '50% 100%' }, { scaleX: 1, scaleY: 1, duration: .45, ease: 'back.out(2.4)', immediateRender: false }, t) // the squash
         .fromTo(x.t, { x: -10 }, { x: 0, duration: .4, ease: 'back.out(2)', immediateRender: false }, t)
         .fromTo(x.dot, { attr: { fill: '#DCDAD0' } }, { attr: { fill: '#046A38' }, duration: .2, immediateRender: false }, t)
-        .fromTo(x.n, { attr: { fill: '#8A948E' } }, { attr: { fill: '#FFFFFF' }, duration: .2, immediateRender: false }, t); pulse(tl, x, t); });
+        .fromTo(x.n, { attr: { fill: '#8B958E' } }, { attr: { fill: '#FFFFFF' }, duration: .2, immediateRender: false }, t); pulse(tl, x, t); });
     return t0 + .8 + n * step + .3; } }; // the time the board is full
 })();
 

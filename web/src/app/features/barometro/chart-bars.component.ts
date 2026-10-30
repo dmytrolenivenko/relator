@@ -73,7 +73,7 @@ export interface BarGroup { label: string; sub?: string; values: number[]; texts
   styles: `
     :host { display: block; min-width: 0; }
     [data-tone="green"] { background: var(--green); }
-    [data-tone="dark"] { background: #8E9891; }
+    [data-tone="dark"] { background: var(--rest); }
     [data-tone="light"] { background: var(--pos-a); }
     /* A share worth a second look (sem concurso, logo abaixo do valor): brick, and its lighter twin for a second measure of the same. */
     [data-tone="warn"] { background: var(--warn); }

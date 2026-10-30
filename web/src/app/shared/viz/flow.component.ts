@@ -1,5 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output, signal } from '@angular/core';
+import { THEME_GREY } from '../../core/themes';
 import { RevealDirective } from '../reveal.directive';
 
 /**
@@ -16,7 +17,7 @@ type Placed = FlowNode & { y: number; h: number; side: Side; x: number };
 
 const W = 1100, NODE_W = 14, GAP = 8, MIN_H = 30, SIDE = 320, SIDE_PER = 90;
 /** The grey of "Todos os outros", for nodes and their ribbons. */
-export const FLOW_REST = '#B9C0BB';
+export const FLOW_REST = THEME_GREY;
 const cut = (s: string, n: number): string => s.length > n ? s.slice(0, n - 1) + '…' : s;
 const mix = (a: number[], b: number[], t: number): string => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
 
@@ -196,7 +197,7 @@ export class FlowComponent {
         out.push({
           key: ls + k.l + '>' + rs + k.r, l: k.l, r: k.r, ls, rs, live, opens: !!this.ribbonTarget({ l: k.l, r: k.r, ls, rs }), title: k.title ?? `${a.label} → ${b.label}`,
           d: `M${x1},${a0} C${mx},${a0} ${mx},${b0} ${x2},${b0} L${x2},${b1} C${mx},${b1} ${mx},${a1} ${x1},${a1} Z`,
-          color: k.color ?? mix([74, 127, 99], [154, 75, 43], Math.max(0, Math.min(1, k.tone ?? 0)))
+          color: k.color ?? mix([102, 148, 103], [154, 75, 43], Math.max(0, Math.min(1, k.tone ?? 0)))
         });
       }
     });

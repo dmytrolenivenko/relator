@@ -328,7 +328,7 @@
   pl += `<use href="#prop-window" x="556" y="156" width="88" height="115.5"/>` + rr(566, 312, 68, 32, 8, '#FBF7EF');
   for (let x = 576; x < 628; x += 11) pl += rr(x, 316, 5, 24, 2.5, `fill="${INK}" opacity=".07"`);
   // two pendant lamps, swaying slowly out of phase (ambient life for the waits)
-  [[200, 0], [600, 1.7]].forEach(([x, b]) => pl += `<g>${loopRot(-1.1, 1.1, x, -300, 5.6, b)}<path d="M${x} -300V80" stroke="#8A948E" stroke-width="2"/>` +
+  [[200, 0], [600, 1.7]].forEach(([x, b]) => pl += `<g>${loopRot(-1.1, 1.1, x, -300, 5.6, b)}<path d="M${x} -300V80" stroke="#8B958E" stroke-width="2"/>` +
     `<path d="M${x - 24} 96a24 20 0 0 1 48 0z" fill="${GREEN}"/><path d="M${x - 24} 96a24 20 0 0 1 12 -17.4" fill="#fff" opacity=".18"/><ellipse cx="${x}" cy="97" rx="10" ry="4.6" fill="${YELLOW}"/></g>`);
   sym('bld-polling', '0 0 760 360', pl);
 
@@ -392,7 +392,7 @@
   // bulb: viewBox -20 -20 40 46, glass centre at 0,0. prop-bulb-rays: viewBox -26 -26 52 52, same centre (rotate it).
   sym('prop-bulb', '-20 -20 40 46', `<circle r="16" fill="${YELLOW}" opacity=".22"><animate attributeName="r" values="14;18;14" dur="1.6s" ${SPL} repeatCount="indefinite"/></circle>` +
     `<path d="M-10 0a10 10 0 1 1 20 0c0 4 -2.6 6.2 -4.2 8.6c-1 1.4 -1.2 2.6 -1.2 3.8h-9.2c0 -1.2 -.2 -2.4 -1.2 -3.8C-7.4 6.2 -10 4 -10 0Z" fill="${YELLOW}"/>` +
-    `<circle cx="-3.8" cy="-4.4" r="2.4" fill="#fff" opacity=".6"/>` + rr(-5.4, 11.6, 10.8, 9, 3.4, '#8A948E') + rr(-5.4, 14.6, 10.8, 2, 1, `fill="${INK}" opacity=".14"`) + rr(-2.6, 19.6, 5.2, 3.4, 1.7, '#5B6770'));
+    `<circle cx="-3.8" cy="-4.4" r="2.4" fill="#fff" opacity=".6"/>` + rr(-5.4, 11.6, 10.8, 9, 3.4, '#8B958E') + rr(-5.4, 14.6, 10.8, 2, 1, `fill="${INK}" opacity=".14"`) + rr(-2.6, 19.6, 5.2, 3.4, 1.7, '#5B6770'));
   sym('prop-bulb-rays', '-26 -26 52 52', `<g stroke="#FFC400" stroke-width="2.6" stroke-linecap="round">` +
     [...Array(8)].map((_, i) => { const a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a), r0 = i % 2 ? 18.5 : 17.5, r1 = i % 2 ? 21.5 : 23.5; return `<path d="M${(c * r0).toFixed(2)} ${(s * r0).toFixed(2)}L${(c * r1).toFixed(2)} ${(s * r1).toFixed(2)}"/>`; }).join('') + `</g>`);
   // calendar: viewBox 0 0 48 52; the page area is x 1–47, y 16–48 (month text centred at 24,33). prop-calendar-page (viewBox 0 0 46 32) sits at (1,16).
@@ -538,7 +538,7 @@
     // <use> of `id` with height h (world units), centred on cx with its bottom edge on `bottom`. Width follows the viewBox.
     attrs(id, cx, bottom, h) { const [, , w0, h0] = S[id].vb, w = h * w0 / h0; return { href: '#' + id, x: +(cx - w / 2).toFixed(2), y: +(bottom - h).toFixed(2), width: +w.toFixed(2), height: h }; },
     geo: { proj: (lon, lat) => [GX(lon), GY(lat)], note: 'mainland only; the islands in map-pt are insets' },
-    color: { ink: INK, muted: '#56625B', line: '#DDE2DE', green: GREEN, red: RED, yellow: YELLOW, yes: '#2E8540', no: '#C0392B', abst: '#B9C1BB',
+    color: { ink: INK, muted: '#56625B', line: '#DDE2DE', green: GREEN, red: RED, yellow: YELLOW, yes: '#4E783D', no: '#C0392B', abst: '#C2C8C4',
       pr: PRC, par: PARC, navy: PRC, plum: PARC, citizen: '#C3BAA8' },
   };
 })();
