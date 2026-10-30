@@ -93,8 +93,8 @@ interface ShownEvent { date: string | null; fase: string; votes: ShownVote[] }
     .dot { position: absolute; left: 0; top: 3px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); box-sizing: border-box; }
     li.done .dot { background: var(--green-2); border-color: var(--green-2); }
     li.now .dot { border-color: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
-    li.ok .dot { background: #1F6A33; border-color: #1F6A33; }
-    li.no .dot { background: #9E2B20; border-color: #9E2B20; }
+    li.ok .dot { background: var(--pos-f); border-color: var(--pos-f); }
+    li.no .dot { background: var(--pos-c); border-color: var(--pos-c); }
     li.stop .dot { background: var(--muted); border-color: var(--muted); }
     li.never, li.todo { color: var(--muted); }
     li.never .dot { border-style: dashed; }

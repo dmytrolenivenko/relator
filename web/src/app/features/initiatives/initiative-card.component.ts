@@ -8,6 +8,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { StageLineComponent } from '../../shared/stage-line.component';
 import { VoteSummaryComponent } from '../party/vote-summary.component';
+import { IconComponent } from '../../core/icon.component';
 import { committeeCode, subOfCommittee, themeChip } from '../../core/themes';
 import { NO_THEME, ptDate, ptDateIn, stageItem } from '../votes/vote-receipts';
 import { authorLine, authorText } from '../party/initiative-authors';
@@ -19,7 +20,7 @@ import { authorLine, authorText } from '../party/initiative-authors';
 @Component({
   selector: 'vp-initiative-card',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, CopyLinkComponent, VoteSummaryComponent, StageLineComponent],
+  imports: [RouterLink, SourceChipComponent, CopyLinkComponent, VoteSummaryComponent, StageLineComponent, IconComponent],
   // In a list: the last phase in its own column (a strip on top when the card is narrow), as /votacoes.
   host: { '[class.boxed]': 'linkTitle()' },
   template: `
@@ -44,9 +45,9 @@ import { authorLine, authorText } from '../party/initiative-authors';
       @if (themeDot() && theme() !== undefined) {
         <!-- Every theme square is a door (docs/design.md §6.6): the chip opens its theme's page, on the committee's sub-theme. -->
         @if (door(); as d) {
-          <a class="theme-chip" [routerLink]="d.link" [queryParams]="d.query" [style.--tc]="chip().color" [title]="'Ver o tema ' + chip().label"><i aria-hidden="true"></i><span class="sr-only">Tema: </span>{{ chip().label }}</a>
+          <a class="theme-chip" [routerLink]="d.link" [queryParams]="d.query" [style.--tc]="chip().color" [title]="'Ver o tema ' + chip().label"><i aria-hidden="true">@if (chip().icon; as ic) { <vp-icon [name]="ic" /> }</i><span class="sr-only">Tema: </span>{{ chip().label }}</a>
         } @else {
-          <span class="theme-chip" [class.none]="chip().none" [style.--tc]="chip().color"><i aria-hidden="true"></i><span class="sr-only">Tema: </span>{{ chip().label }}</span>
+          <span class="theme-chip" [class.none]="chip().none" [style.--tc]="chip().color"><i aria-hidden="true">@if (chip().icon; as ic) { <vp-icon [name]="ic" /> }</i><span class="sr-only">Tema: </span>{{ chip().label }}</span>
         }
         @if (chip().committee) { <span class="th">{{ chip().committee }}</span> }
       } @else if (themeName()) { <span class="th">{{ themeName() }}</span> }
@@ -98,7 +99,7 @@ import { authorLine, authorText } from '../party/initiative-authors';
     .st .k { font-size: 11.5px; }
     .st .v { font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
     .st .v.long { font-size: 14px; }
-    .st .ok { color: #1F6A33; }
+    .st .ok { color: var(--pos-f); }
     .st .fin { margin-top: 8px; font-weight: 600; line-height: 1.35; }
     @container (max-width: 560px) {
       .card.boxed { grid-template-columns: minmax(0, 1fr); }

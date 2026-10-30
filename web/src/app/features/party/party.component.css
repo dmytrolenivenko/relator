@@ -125,7 +125,7 @@ section:focus { outline: none; }
 /* Who it votes with: one row per party (its tag), "Todas" as the bar in that party's colour, Government initiatives as the ink tick. */
 .ally-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-small); font-weight: 600; }
 .ally-key > span { display: inline-flex; align-items: center; gap: 8px; }
-.key-bar { display: inline-block; width: 22px; height: 10px; border-radius: 2px; background: linear-gradient(90deg, #F28C1E 0 33%, #1F2A6B 33% 66%, #E8559A 66%); }
+.key-bar { display: inline-block; width: 22px; height: 10px; border-radius: 2px; background: var(--green-2); }
 .key-tick { display: inline-block; width: 3px; height: 18px; background: var(--ink); }
 
 .allies { display: grid; }

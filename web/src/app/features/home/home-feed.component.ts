@@ -65,8 +65,8 @@ const daysTo = (iso: string, today: string): number => Math.round((Date.parse(is
     .row { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 12px 0; color: var(--ink); text-decoration: none; }
     .row:hover b { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
     .ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 17px; border: 1px solid var(--line); }
-    .ic.aberta { background: var(--warn-soft); border-color: #ebd9d0; color: var(--warn); }
-    .ic.aprovada { background: var(--green-soft); border-color: #cfe5d5; color: var(--green); }
+    .ic.aberta { background: var(--warn-soft); border-color: var(--warn-line); color: var(--warn); }
+    .ic.aprovada { background: var(--green-soft); border-color: var(--green-line); color: var(--green); }
     .tx { display: grid; gap: 2px; min-width: 0; }
     .when { font-size: 12.5px; color: var(--muted); }
     .when.soon { color: var(--warn); font-weight: 600; }

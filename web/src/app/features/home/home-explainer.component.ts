@@ -42,7 +42,7 @@ const BASE = '/explicador/';
     }
   `,
   styles: `
-    :host { display: grid; gap: 18px; padding: 30px 28px 32px; border-radius: 22px; background: #F6F3EC; }
+    :host { display: grid; gap: 18px; padding: 30px 28px 32px; border-radius: 22px; background: var(--paper); }
     .defs { position: absolute; }
     .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; }
     .kick { margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green); }

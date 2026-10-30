@@ -118,8 +118,8 @@ const IN_FORCE = '2026-07-27';
     .step::before { content: ''; position: absolute; left: 114px; top: 8px; bottom: -8px; width: 2px; background: var(--line); }
     .step:last-child::before { display: none; }
     .step::after { content: ''; position: absolute; left: 109px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); outline: 2px solid var(--line-strong); outline-offset: -2px; }
-    .step.done::after { background: #8E9891; outline-color: #8E9891; }
-    .step.done::before { background: #8E9891; }
+    .step.done::after { background: var(--rest); outline-color: var(--rest); }
+    .step.done::before { background: var(--rest); }
     .step.next::after { background: var(--green); outline-color: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
     time { font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
     .step.next time { color: var(--green); }

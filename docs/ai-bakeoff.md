@@ -3,6 +3,11 @@
 Run on 2026-10-28. This test decides the model and the prompt for E3 (plain-language summaries of Projetos and
 Propostas de Lei) **before anything is built**. Nothing in the pipeline or on the site has changed.
 
+> **Changed 2026-10-30 (user):** the model is now **Claude Haiku 5.5**, for cost, and it covers **every initiative with a text**,
+> with no 90-day window (prompt r7, length by page count, see `tools/lib/resumos.mjs`). Haiku's known weakness found here (a
+> summary that passes the checks but is vague) is accepted; the user may move to a better model if the site gets readers. The
+> Sonnet summaries already published stay and show their own model. The table below is the original decision.
+
 ## 0. Decided (2026-10-28, after reading this report)
 
 | Question | Decision |

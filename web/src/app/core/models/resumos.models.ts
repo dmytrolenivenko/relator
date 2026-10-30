@@ -25,6 +25,8 @@ export interface ResumoItem {
   sentences?: ResumoSentence[];
   tooLong?: boolean;
   failed?: string[];
+  /** Runs that failed the checks for these bytes (a model-made entry is tried again until MAX_ATTEMPTS). */
+  attempts?: number;
 }
 
 /** web/public/data/resumos.json: AI summaries of law texts (E3), made before publication and checked in code. */
@@ -39,8 +41,10 @@ export interface ResumosFile {
   /** Every system prompt a published summary was made with, word for word (each summary carries its own request, `instruction`). */
   prompts: Record<string, { system: string }>;
   src: { items: SourceRef };
-  /** Laws in the window whose official text Parliament has not published: no summary is possible, and the page says so. */
+  /** Initiatives whose official text Parliament has not published: no summary is possible, and the page says so. */
   noText?: string[];
+  /** Initiatives the next run will try: not summarised yet (the run's cap, a limit or an outage) or failed with tries left. */
+  waiting?: string[];
   /** Per law (IniId). */
   items: Record<string, ResumoItem>;
 }

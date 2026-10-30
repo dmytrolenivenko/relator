@@ -26,7 +26,22 @@ export const ICONS: Record<string, Part[]> = {
   'em-discussao': [['sh', 'path', 'M4 5h16v11h-9l-4.5 3.5V16H4z'], ['ct', 'path', 'M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01']],
   audicoes: [['sh', 'rect', 9, 3, 6, 11, 3], ['ln', 'path', 'M6 11a6 6 0 0 0 12 0M12 17v4']],
   'registo-ue': Array.from({ length: 12 }, (_, i): Part => ['pt', 'circle', +(12 + 8 * Math.sin(i * Math.PI / 6)).toFixed(2), +(12 - 8 * Math.cos(i * Math.PI / 6)).toFixed(2), 1.35]),
-  'lei-do-lobby': [['sh', 'path', 'M5 5.5h11l3 3-3 3H5z'], ['ln', 'path', 'M9 11.5V21']]
+  'lei-do-lobby': [['sh', 'path', 'M5 5.5h11l3 3-3 3H5z'], ['ln', 'path', 'M9 11.5V21']],
+  // Sub-themes (docs/design.md §4.4, docs/design-tema-icones.html): `t-<key of THEME_SUBS>`. They sit in a square of the theme's colour, so
+  // they are plain lines that read at 12px; the symbol says WHICH sub-theme where two of them share a shade.
+  't-saude': [['ln', 'path', 'M12 5v14M5 12h14']],
+  't-trabalho': [['sh', 'rect', 4, 8, 16, 11, 2], ['ln', 'path', 'M9 8V6h6v2']],
+  't-educacao': [['sh', 'path', 'M3 9l9-4 9 4-9 4z'], ['ln', 'path', 'M7 11.5V16c3 2 7 2 10 0v-4.5']],
+  't-cultura': [['ln', 'path', 'M9 17V6l10-2v11'], ['sh', 'circle', 7, 17, 2], ['sh', 'circle', 17, 15, 2]],
+  't-economia': [['ln', 'path', 'M5 19V11M12 19V6M19 19v-6']],
+  't-habitacao': [['ln', 'path', 'M4 11l8-6 8 6M6 10v9h12v-9']],
+  't-agricultura': [['ln', 'path', 'M12 20V8M12 12c-3 0-4-2-4-4 3 0 4 2 4 4zM12 12c3 0 4-2 4-4-3 0-4 2-4 4zM12 17c-3 0-4-2-4-4 3 0 4 2 4 4zM12 17c3 0 4-2 4-4-3 0-4 2-4 4z']],
+  't-defesa': [['sh', 'path', 'M12 4l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V7z']],
+  't-justica': [['ln', 'path', 'M12 5v14M7 19h10M5 8h14M5 8l-2 5h4zM19 8l-2 5h4z']],
+  't-ambiente': [['sh', 'circle', 12, 12, 3.5], ['ln', 'path', 'M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4']],
+  't-financas': [['ln', 'path', 'M3 9l9-5 9 5M6 10v8M10 10v8M14 10v8M18 10v8M4 19h16']],
+  't-externos': [['sh', 'circle', 12, 12, 8], ['ln', 'path', 'M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16']],
+  't-reforma': [['sh', 'circle', 12, 12, 3], ['ln', 'path', 'M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1']]
 };
 
 /** A symbol by key, drawn in the current text colour. Decorative: the name always sits next to it (or in the link's label). */

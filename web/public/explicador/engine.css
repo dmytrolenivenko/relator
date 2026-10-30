@@ -2,7 +2,7 @@
    Colours: web/src/styles.css. Party colours are fictional and differ from core/party-colors.ts.
    --bgc is tweened by the timeline per phase: body background and the caption halo follow it. */
 :root{ --bgc:#FFFFFF; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --green:#046A38; --red:#DA291C; --yellow:#FFD500;
-  --f:#2E8540; --c:#C0392B; --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  --f:#4E783D; --c:#C0392B; --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bgc);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
 button{font-family:inherit;cursor:pointer;color:inherit}

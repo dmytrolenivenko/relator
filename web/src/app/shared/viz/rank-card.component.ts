@@ -46,7 +46,7 @@ export interface RankRow { key: string; label: string; sub?: string; pct: number
     .who small { display: block; font-size: 12px; color: var(--muted); }
     .trk { display: block; height: 9px; border-radius: 4px; background: var(--band); overflow: hidden; }
     .trk > i { display: block; height: 100%; min-width: 2px; border-radius: 4px; background: var(--green-2); transform-origin: 0 50%; transition: width .6s var(--ease-move), background .2s; animation: rc-grow .7s var(--ease-move) both; animation-delay: calc(var(--i) * 40ms); }
-    .row.warn .trk > i { background: #B98B76; }
+    .row.warn .trk > i { background: var(--warn-mid); }
     .row:hover .trk > i, .row.on .trk > i { background: var(--green); }
     .row.warn:hover .trk > i, .row.warn.on .trk > i { background: var(--warn); }
     .val { text-align: right; font-size: 15px; font-weight: 600; white-space: nowrap; }

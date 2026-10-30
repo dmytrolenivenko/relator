@@ -313,7 +313,7 @@ export class CategoriasComponent {
       const me: FlowNode = { key: 'cat', label, value: total, text: eurS(total) };
       const them = rows.map((x): FlowNode => ({ key: x.nif ?? x.name ?? '', label: x.name ?? '', value: x.euros ?? 0, text: eurS(x.euros ?? 0), sub: `${nf(x.contracts ?? 0)} ${x.contracts === 1 ? 'contrato' : 'contratos'}` }));
       if (rest > 0) them.push({ key: 'outros', label: 'Todos os outros', value: rest, text: eurS(rest), color: FLOW_REST });
-      const links = them.map((x): FlowLink => ({ l: mine === 'r' ? x.key : 'cat', r: mine === 'r' ? 'cat' : x.key, value: x.value, tone: 0, color: x.key === 'outros' ? 'rgb(185,192,187)' : undefined }));
+      const links = them.map((x): FlowLink => ({ l: mine === 'r' ? x.key : 'cat', r: mine === 'r' ? 'cat' : x.key, value: x.value, tone: 0, color: x.key === 'outros' ? FLOW_REST : undefined }));
       return { left: mine === 'r' ? them : [me], right: mine === 'r' ? [me] : them, links, h: Math.min(380, 90 + 40 * rows.length) };
     };
     return { buy: side(c.topBuyers, 'r'), sell: side(c.topSuppliers, 'l') };

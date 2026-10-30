@@ -1,19 +1,19 @@
 /** Colour per party code, used to tell parties apart in charts. Not from any official file. */
 export const PARTY_COLORS: Readonly<Record<string, string>> = {
-  'PSD': '#F28C1E',
+  'PSD': '#E57001',
   'CH': '#1F2A6B',
-  'PS': '#E8559A',
-  'IL': '#14A6DE',
-  'L': '#8CBF3F',
-  'PCP': '#D7141A',
+  'PS': '#C03D96',
+  'IL': '#169BCD',
+  'L': '#7C9C00',
+  'PCP': '#C4121A',
   'CDS-PP': '#0A6FC2',
   'BE': '#8E1537',
-  'PAN': '#0B6E4F',
-  'JPP': '#29B3A6'
+  'PAN': '#405112',
+  'JPP': '#1A9479'
 };
 
 /** Any code not in the map (a new party, a rename) gets a neutral grey. */
-export const PARTY_COLOR_FALLBACK = '#8A948E';
+export const PARTY_COLOR_FALLBACK = '#8B958E';
 
 /** Shown wherever these colours appear. */
 export const PARTY_COLOR_RULE = 'Cores indicativas, escolhidas pelo Relator.pt para distinguir os partidos; não vêm dos ficheiros oficiais.';

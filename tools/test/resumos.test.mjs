@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import {
-  LIMITS, MODEL, PROMPT_VERSION, cacheName, canReuseAnswer, check, costOf, inWindow, isPdf, lastMove, laws, needsCall, numbersIn, pageCount, plan,
+  MODEL, PROMPT_VERSION, cacheName, canReuseAnswer, check, costOf, isPdf, isSettled, lastMove, laws, limitsFor, needsCall, numbersIn, pageCount, plan,
   request, toSentences, wordCount
 } from '../lib/resumos.mjs';
 
@@ -28,45 +28,45 @@ test('the latest phase date, whatever the order of the events', () => {
   assert.equal(lastMove(ini('1', 'Projeto de Lei', 'u')), null);
 });
 
-test('only Projetos and Propostas de Lei; an empty link is no link', () => {
+test('every kind of initiative, with its type; an empty link is no link', () => {
   const list = laws([ini('1', 'Projeto de Lei', 'a', '2026-10-01'), ini('2', 'Projeto de Resolução', 'b'), ini('3', 'Proposta de Lei', ' ')]);
-  assert.deepEqual(list.map(l => [l.id, l.link, l.number]), [['1', 'a', '1/XVII'], ['3', null, '1/XVII']]);
+  assert.deepEqual(list.map(l => [l.id, l.type, l.link, l.number]), [['1', 'Projeto de Lei', 'a', '1/XVII'], ['2', 'Projeto de Resolução', 'b', '1/XVII'], ['3', 'Proposta de Lei', null, '1/XVII']]);
 });
 
-test('the window counts days back from today, inclusive', () => {
-  assert.equal(inWindow('2026-07-30', '2026-10-28'), true);
-  assert.equal(inWindow('2026-07-29', '2026-10-28'), false);
-  assert.equal(inWindow(null, '2026-10-28'), false);
-});
-
-test('keep the summary of an unchanged link, even out of the window; make one for a new or replaced text', () => {
+test('keep what is settled for an unchanged link, whatever its age; make one for a new or replaced text, newest movement first', () => {
   const all = laws([
     ini('1', 'Projeto de Lei', 'link-1', '2025-01-01'), // summarised long ago, still the same text
     ini('2', 'Projeto de Lei', 'link-2-new', '2026-10-20'), // the author replaced the text
     ini('3', 'Proposta de Lei', 'link-3', '2026-10-27'), // new
-    ini('4', 'Projeto de Lei', 'link-4', '2026-01-01'), // never summarised, quiet: nothing
-    ini('5', 'Projeto de Lei', '', '2026-10-27') // replaced, no link yet
+    ini('4', 'Projeto de Lei', 'link-4', '2026-01-01'), // never summarised, quiet: still made (there is no window any more)
+    ini('5', 'Projeto de Lei', '', '2026-10-27'), // replaced, no link yet
+    ini('6', 'Projeto de Lei', 'link-6', '2024-05-01') // summarised with an earlier model and prompt: stays
   ]);
   const cur = { model: MODEL, promptVersion: PROMPT_VERSION };
-  const stored = { 1: { link: 'link-1', ...cur }, 2: { link: 'link-2-old', ...cur }, 5: { link: 'link-5-old', ...cur }, 9: { link: 'gone', ...cur } };
-  const p = plan(all, stored, '2026-10-28');
-  assert.deepEqual(p.keep, ['1']);
-  assert.deepEqual(p.make.map(l => l.id), ['3', '2']); // most recent movement first
+  const made = { sentences: [{ text: 'x.', pages: [1] }] };
+  const stored = {
+    1: { link: 'link-1', ...cur, ...made }, 2: { link: 'link-2-old', ...cur }, 5: { link: 'link-5-old', ...cur },
+    6: { link: 'link-6', model: 'claude-sonnet-5-5', promptVersion: 'r5', ...made }, 9: { link: 'gone', ...cur }
+  };
+  const p = plan(all, stored);
+  assert.deepEqual(p.keep.sort(), ['1', '6']);
+  assert.deepEqual(p.make.map(l => l.id), ['3', '2', '4']); // most recent movement first
   assert.deepEqual(p.drop.sort(), ['2', '5', '9']);
-  assert.deepEqual(p.noText, ['5']); // in the window, no text published: the page says so
+  assert.deepEqual(p.noText, ['5']); // no text published: the page says so
 });
 
-test('a law with no text and no recent movement is not listed as waiting for one', () => {
-  const p = plan(laws([ini('1', 'Proposta de Lei', '', '2025-01-01'), ini('2', 'Proposta de Lei', '', '2026-10-09')]), {}, '2026-10-28');
-  assert.deepEqual(p.noText, ['2']);
+test('a law with no text is listed as waiting for one, whatever its age', () => {
+  const p = plan(laws([ini('1', 'Proposta de Lei', '', '2025-01-01'), ini('2', 'Proposta de Lei', '', '2026-10-20')]), {});
+  assert.deepEqual(p.noText, ['1', '2']);
 });
 
-test('a new prompt or model remakes summaries in the window and leaves older ones labelled as they are', () => {
+test('a new prompt or model remakes a failure, never a published summary', () => {
   const all = laws([ini('1', 'Projeto de Lei', 'a', '2026-10-01'), ini('2', 'Projeto de Lei', 'b', '2025-01-01')]);
   const old = { model: MODEL, promptVersion: 'r0' };
-  const p = plan(all, { 1: { link: 'a', ...old }, 2: { link: 'b', ...old } }, '2026-10-28');
+  const p = plan(all, { 1: { link: 'a', ...old, failed: ['x'], attempts: 3 }, 2: { link: 'b', ...old, sentences: [{ text: 'x.', pages: [1] }] } });
   assert.deepEqual(p.make.map(l => l.id), ['1']);
   assert.deepEqual(p.keep, ['2']);
+  assert.equal(isSettled({ link: 'a', ...old, failed: ['x'], attempts: 3 }), false);
 });
 
 test('a failed summary is tried again on later runs, up to three times; a too-long text is not downloaded again', () => {
@@ -76,7 +76,7 @@ test('a failed summary is tried again on later runs, up to three times; a too-lo
     1: { link: 'a', ...cur, failed: ['x'], attempts: 2 },
     2: { link: 'b', ...cur, failed: ['x'], attempts: 3 },
     3: { link: 'c', tooLong: true, pages: 282 }
-  }, '2026-10-28');
+  });
   assert.deepEqual(p.make.map(l => l.id), ['1']);
   assert.deepEqual(p.keep.sort(), ['2', '3']);
 });
@@ -148,34 +148,48 @@ test('no summary when a sentence cites nothing, a number is not in its excerpt, 
   const wrongNumber = toSentences([{ type: 'text', text: 'A isenção duraria 8 anos. Aplica-se a casas.', citations: [cit(2, 'seis anos, prorrogáveis por mais dois')] }]);
   assert.match(check(wrongNumber, 'end_turn', 3).join(), /fora do excerto citado: 8/);
 
-  const long = toSentences([{ type: 'text', text: `${'palavra '.repeat(LIMITS.short.maxWords)}fim. Outra frase.`, citations: [cit(1, 'x')] }]);
+  const long = toSentences([{ type: 'text', text: `${'palavra '.repeat(limitsFor(3).maxWords)}fim. Outra frase.`, citations: [cit(1, 'x')] }]);
   assert.match(check(long, 'end_turn', 3).join(), /palavras/);
 
   assert.match(check(toSentences(IMI), 'max_tokens', 3).join(), /stop_reason max_tokens/);
   assert.match(check(toSentences(IMI.slice(0, 1)), 'end_turn', 3).join(), /1 frases/);
 });
 
-test('the bigger the text, the longer the summary may be', () => {
+test('the bigger the text, the longer the summary may be: a straight line in the page count', () => {
   const words = n => toSentences([{ type: 'text', text: `${'palavra '.repeat(n - 5)}fim. Segunda frase. Terceira aqui.`, citations: [cit(1, 'x')] }]);
-  const five = toSentences([1, 2, 3, 4, 5].map(i => ({ type: 'text', text: `Frase ${'a'.repeat(i)} acaba aqui. `, citations: [cit(i, 'x')] })));
+  const six = toSentences([1, 2, 3, 4, 5, 6].map(i => ({ type: 'text', text: `Frase ${'a'.repeat(i)} acaba aqui. `, citations: [cit(i, 'x')] })));
+  assert.deepEqual([3, 20, 60, 100].map(n => limitsFor(n).askWords), [40, 67, 131, 195]);
+  assert.deepEqual([3, 20, 60, 100].map(n => limitsFor(n).maxWords), [120, 134, 262, 390]); // the check allows twice the ask, never under 120
+  assert.deepEqual([3, 20, 21, 60, 100].map(n => [limitsFor(n).minSentences, limitsFor(n).maxSentences]), [[2, 5], [2, 5], [3, 5], [3, 9], [3, 12]]);
   assert.deepEqual(check(words(75), 'end_turn', 20), []); // the first prod run's 71 words must pass
-  assert.match(check(words(100), 'end_turn', 20).join(), /100 palavras \(máximo 90\)/); // 20 pages: short
-  assert.deepEqual(check(words(170), 'end_turn', 21), []); // 21 pages: long, up to 180 words
-  assert.match(check(words(200), 'end_turn', 60).join(), /200 palavras \(máximo 180\)/);
-  assert.match(check(five, 'end_turn', 10).join(), /5 frases \(2 a 4\)/);
-  assert.deepEqual(check(five, 'end_turn', 60), []);
+  assert.match(check(words(150), 'end_turn', 20).join(), /150 palavras \(máximo 134\)/);
+  assert.deepEqual(check(words(200), 'end_turn', 60), []); // a bigger text may say more
+  assert.match(check(words(300), 'end_turn', 60).join(), /300 palavras \(máximo 262\)/);
+  assert.match(check(six, 'end_turn', 10).join(), /6 frases \(2 a 5\)/);
+  assert.deepEqual(check(six, 'end_turn', 60), []);
 });
 
 test('the request: the PDF first with citations on, then the instruction', () => {
-  const r = request('QUJD', 'Projeto de Lei 1/XVII', 37);
+  const r = request('QUJD', 'Projeto de Lei 1/XVII', 37, 'Projeto de Lei');
   assert.equal(r.model, MODEL);
   assert.equal(r.messages[0].content[0].type, 'document');
   assert.deepEqual(r.messages[0].content[0].citations, { enabled: true });
-  assert.equal(r.messages[0].content[1].text, 'Este texto tem 37 páginas (texto longo). Escreve 3 a 7 frases, no máximo 120 palavras no total. Resume-o segundo as regras.');
-  assert.match(request('QUJD', 'x', 7).messages[0].content[1].text, /7 páginas \(texto curto\)\. Escreve 2 a 4 frases, no máximo 55 palavras/);
+  assert.equal(r.messages[0].content[1].text, 'Tipo de iniciativa: Projeto de Lei. Este texto tem 37 páginas (texto longo). Escreve 3 a 7 frases, no máximo 94 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.');
+  assert.match(request('QUJD', 'x', 7).messages[0].content[1].text, /7 páginas \(texto curto\)\. Escreve 2 a 5 frases, no máximo 46 palavras/);
 });
 
-test('cost: standard and batch (half)', () => {
-  assert.equal(costOf({ input_tokens: 1_000_000, output_tokens: 100_000 }), 3);
-  assert.equal(costOf({ input_tokens: 1_000_000, output_tokens: 100_000 }, true), 1.5);
+test('cost: Haiku standard and batch (half); a call over 100,000 input tokens is priced at the higher rate', () => {
+  assert.equal(costOf({ input_tokens: 50_000, output_tokens: 10_000 }), 0.01);
+  assert.equal(costOf({ input_tokens: 50_000, output_tokens: 10_000 }, true), 0.005);
+  assert.equal(costOf({ input_tokens: 1_000_000, output_tokens: 100_000 }), 0.75);
+  assert.equal(costOf({ input_tokens: 1_000_000, output_tokens: 100_000 }, true), 0.375);
+});
+
+test('a note the model wrote to itself, or a list of article numbers, never reaches a reader, even with a citation', () => {
+  const one = text => check([{ text, pages: [2], cited: '1700 2059 2080 2089' }, { text: 'Outra frase.', pages: [2], cited: '' }], 'end_turn', 10);
+  assert.match(one('Assim: No uso da autorização legislativa — não usar; começar pelo conteúdo.').join(), /nota do modelo no resumo/);
+  assert.match(one('Frase 1: o prazo passaria a ser de dois anos.').join(), /nota do modelo no resumo/);
+  assert.match(one('Os artigos 1700.º, 2059.º, 2080.º e 2089.º passam a ter nova redação.').join(), /lista de artigos numa frase/);
+  assert.deepEqual(one('O artigo 1700.º e o artigo 2059.º mudariam as regras da herança.'), []);
+  assert.deepEqual(one('O prazo para aceitar a herança passaria a ser de dois anos.'), []);
 });

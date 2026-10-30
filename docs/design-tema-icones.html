@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temas: cor + símbolo</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --green:#046A38; --grey:#C2C8C4;
+  --sans:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: #E6EAE7; }
+button { font-family: inherit; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 20px 20px 48px; }
+h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+h2 { margin: 0 0 4px; font-size: 16px; }
+.lead { margin: 4px 0 0; font-size: 14px; color: var(--muted); max-width: 900px; }
+.ctl { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 14px -20px 0; padding: 10px 20px; background: rgba(230,234,231,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.g { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border-radius: 9px; background: #fff; border: 1px solid var(--line); }
+.seg button { border: 0; background: none; padding: 5px 10px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.seg button.on { background: var(--ink); color: #fff; }
+.card { background: #fff; border-radius: 12px; padding: 16px 18px; margin-top: 16px; box-shadow: 0 1px 2px rgb(20 30 25 / .08); }
+.note { font-size: 13px; color: var(--muted); margin: 0 0 12px; max-width: 900px; }
+.pro { font-size: 12.5px; color: var(--muted); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.pro b { color: var(--ink); }
+.cap { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+/* the test filter: the colour-blind / colour-alone / symbol-alone check */
+body.f-grey .test { filter: grayscale(1); }
+body.f-nosym .test .ico { visibility: hidden; }
+body.f-nocol .test .tile { background: #fff !important; color: var(--ink) !important; border: 1.5px solid var(--ink); }
+/* tile = the theme square, now carrying a symbol */
+.tile { width: 28px; height: 28px; border-radius: 4px; display: inline-grid; place-items: center; color: #fff; flex: none; }
+.tile svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tile.s { width: 18px; height: 18px; border-radius: 3px; } .tile.s svg { width: 12px; height: 12px; stroke-width: 2.1; }
+.tile.l { width: 44px; height: 44px; border-radius: 6px; } .tile.l svg { width: 26px; height: 26px; }
+.tile.soft { background: var(--tc-soft) !important; color: var(--tc-ink) !important; }
+.sqonly { width: 12px; height: 12px; border-radius: 2px; display: inline-block; flex: none; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.tcard { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; gap: 10px; align-items: flex-start; }
+.tcard b { display: block; font-size: 14px; }
+.tcard span.d { font-size: 12px; color: var(--muted); }
+.tcard .links { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--green); display: flex; gap: 10px; flex-wrap: wrap; }
+.fam { margin-top: 10px; }
+.famh { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; margin-bottom: 6px; }
+.famh i { width: 4px; height: 16px; border-radius: 2px; }
+.subs { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.sub { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; font-size: 13.5px; font-weight: 600; }
+.sub small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+.rows { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.row { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.row:last-child { border: 0; }
+.meta { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-bottom: 3px; flex-wrap: wrap; }
+.row .t { font-size: 14px; font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px 2px 4px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--tc-soft); color: var(--tc-ink); }
+.chip.sq { border-radius: 5px; padding: 2px 8px 2px 6px; }
+.chip.sq i { width: 9px; height: 9px; border-radius: 2px; background: var(--tc); }
+.phone { width: 390px; max-width: 100%; border: 8px solid #1C2621; border-radius: 30px; overflow: hidden; background: #fff; }
+.two { display: grid; grid-template-columns: minmax(0,1fr) 406px; gap: 20px; align-items: start; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0,1fr); } }
+.cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.cmp > div { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.cmp h3 { margin: 0 0 8px; font-size: 13px; }
+.oicon { width: 28px; height: 28px; border-radius: 6px; background: #E8ECF3; display: inline-grid; place-items: center; color: #3D4A61; flex: none; }
+.oicon svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #EEF1EF; color: var(--muted); }
+.hide { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Temas: cor + símbolo</h1>
+  <p class="lead">O oparlamento.pt separa os temas só por <b>ícone</b> (16, sem cor). O Relator separa só por <b>cor</b> (6 famílias, 2 tons). Aqui estão quatro formas de juntar as duas coisas, para ver o que ganhamos. Os símbolos são provisórios, desenhados só para a comparação. As cores são as do design.md §4.4, sem mudar nenhuma.</p>
+  <div class="ctl">
+    <div class="g">Teste de leitura <span class="seg" id="flt">
+      <button data-f="" class="on">Normal</button><button data-f="f-grey">Sem cor (cinza)</button><button data-f="f-nosym">Sem símbolo</button><button data-f="f-nocol">Só símbolo</button></span></div>
+    <div class="g">Passa o teste em: <span class="pill">A, B, C, D</span> — o teste aplica-se aos blocos marcados "teste"</div>
+  </div>
+
+  <!-- A -->
+  <section class="card test">
+    <h2>A · O quadrado do tema passa a levar um símbolo</h2>
+    <p class="note">Mantemos tudo: a cor diz a <b>família</b>, o tom diz o subtema com área própria, o nome fica ao lado. O símbolo entra dentro do quadrado e diz <b>qual subtema</b>, mesmo quando dois subtemas têm o mesmo tom (hoje Agricultura e Economia, ou Assuntos externos e Reforma do Estado, que são iguais e só se distinguem pelo nome).</p>
+    <div id="A"></div>
+    <p class="pro"><b>Ganha:</b> 13 subtemas distinguíveis sem aumentar a paleta (regra §4.6: máximo 2 tons). Quadrado continua a querer dizer "tema" (partidos continuam círculos). <b>Custo:</b> 13 símbolos a manter; o símbolo só se lê a partir de 16 px.</p>
+  </section>
+
+  <!-- B -->
+  <section class="card test">
+    <h2>B · Temas por assunto (como o cidadão procura), cor continua por família</h2>
+    <p class="note">Em vez de "uma comissão = um subtema", o leitor vê assuntos: Habitação, Infraestruturas, Direitos, Proteção civil. As 6 famílias de cor ficam como estão, mas passam a ter 17 portas. O símbolo carrega a diferença que o tom não consegue.</p>
+    <div id="B"></div>
+    <p class="pro"><b>Ganha:</b> encontra-se "Habitação" à primeira, é o assunto público mais procurado. Cobre o que o oparlamento.pt cobre e nós não: Direitos e liberdades, Proteção civil, Governação parlamentar. <b>Custo:</b> Governação e Institucional não têm comissão nem COFOG, por isso ficam cinzentos e nomeados (regra do "sem tema"), como hoje.</p>
+  </section>
+
+  <!-- C -->
+  <section class="card test">
+    <h2>C · Cartão de tema: o deles vs. o nosso vs. misto</h2>
+    <p class="note">O mesmo tema (Habitação) em três cartões. O do meio é o que o oparlamento.pt faz. O da direita junta o nosso quadrado de cor com o que eles têm de bom: uma ação clara por cartão.</p>
+    <div class="cmp" id="C"></div>
+    <p class="pro"><b>Ganha o misto:</b> cor de família + símbolo + "Ver partidos neste tema" (a afinidade deles, que já temos como filtro <code>?tema=</code> em todos os ecrãs). <b>Cuidado:</b> sem cor o cartão deles é um ícone azulado igual em todos os temas; é por isso que no teste "Sem símbolo" o deles fica ilegível e o nosso não.</p>
+  </section>
+
+  <!-- D -->
+  <section class="card test">
+    <h2>D · A etiqueta na linha de uma votação, em quatro versões</h2>
+    <p class="note">O sítio onde o tema mais aparece (design.md §6: <code>.theme-chip</code>). Em telemóvel a etiqueta tem de caber numa linha com a comissão. Experimenta o teste de leitura em cima.</p>
+    <div class="two">
+      <div id="D"></div>
+      <div class="phone" id="Dp"></div>
+    </div>
+    <p class="pro"><b>D1</b> é o que existe hoje. <b>D2</b> troca o quadrado por quadrado+símbolo (pequeno, 18 px). <b>D3</b> usa o tom suave com o símbolo na cor do tema (mais leve, menos barulho numa lista longa). <b>D4</b> só o símbolo e o nome, sem fundo. Dois olhos: D2 é o mais legível em cinza; D3 é o mais calmo.</p>
+  </section>
+
+  <section class="card">
+    <h2>Legenda dos símbolos (provisórios)</h2>
+    <div class="legend" id="leg"></div>
+  </section>
+</div>
+
+<script>
+const P = {
+  saude:'<path d="M12 5v14M5 12h14"/>',
+  trabalho:'<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6h6v2"/>',
+  educacao:'<path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5V16c3 2 7 2 10 0v-4.5"/>',
+  cultura:'<path d="M9 17V6l10-2v11"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="15" r="2"/>',
+  economia:'<path d="M5 19V11M12 19V6M19 19v-6"/>',
+  habitacao:'<path d="M4 11l8-6 8 6"/><path d="M6 10v9h12v-9"/>',
+  infra:'<path d="M3 17h18"/><path d="M5 17V9M19 17V9M5 9c4 4 10 4 14 0"/>',
+  agricultura:'<path d="M12 20V8"/><path d="M12 12c-3 0-4-2-4-4 3 0 4 2 4 4zM12 12c3 0 4-2 4-4-3 0-4 2-4 4zM12 17c-3 0-4-2-4-4 3 0 4 2 4 4zM12 17c3 0 4-2 4-4-3 0-4 2-4 4z"/>',
+  defesa:'<path d="M12 4l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V7l7-3z"/>',
+  justica:'<path d="M12 5v14M7 19h10M5 8h14"/><path d="M5 8l-2 5h4zM19 8l-2 5h4z"/>',
+  ambiente:'<circle cx="12" cy="12" r="3.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4"/>',
+  financas:'<path d="M3 9l9-5 9 5"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8M4 19h16"/>',
+  externos:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',
+  reforma:'<circle cx="12" cy="12" r="3"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/>',
+  direitos:'<circle cx="12" cy="8" r="3"/><path d="M6 20c0-4 3-6 6-6s6 2 6 6"/>',
+  protecao:'<path d="M12 4l9 15H3L12 4z"/><path d="M12 10v4M12 17v.5"/>',
+  governacao:'<path d="M4 20h16M6 20V10M12 20V10M18 20V10M3 10l9-6 9 6"/>',
+  institucional:'<path d="M6 4v16"/><path d="M6 5h11l-2 3.5 2 3.5H6"/>',
+  indet:'<path d="M9 9a3 3 0 1 1 4 2.8c-.9.5-1 1.2-1 2.2M12 17.5v.5"/>'
+};
+const ico = k => `<svg class="ico" viewBox="0 0 24 24">${P[k]}</svg>`;
+const FAM = {
+  social:{n:'Saúde e social',c:'#9E4C5C',soft:'#F4E7EA',ink:'#7A3646'},
+  edu:{n:'Educação e cultura',c:'#2F6E8F',soft:'#E4EEF3',ink:'#1F5370'},
+  eco:{n:'Economia e infraestruturas',c:'#9C7629',soft:'#F3ECDD',ink:'#745615'},
+  seg:{n:'Segurança e justiça',c:'#3D4A61',soft:'#E6E9EE',ink:'#2D384C'},
+  amb:{n:'Ambiente',c:'#7C8835',soft:'#EDF0DE',ink:'#5A6524'},
+  est:{n:'Estado e finanças',c:'#7B8188',soft:'#ECEDEF',ink:'#555B62'},
+  none:{n:'Sem tema',c:'#C2C8C4',soft:'#F1F3F2',ink:'#56625B'}
+};
+// [key, name, family, shade, icon, note]
+const SUBS = [
+  ['saude','Saúde','social','#9E4C5C','saude','CS · área 07'],
+  ['trabalho','Trabalho e proteção social','social','#BF8590','trabalho','CTSSI · área 10'],
+  ['educacao','Educação e ciência','edu','#2F6E8F','educacao','CEC · área 09'],
+  ['cultura','Cultura, comunicação e desporto','edu','#739AAF','cultura','CCCJD · área 08'],
+  ['economia','Economia','eco','#9C7629','economia','CECT · área 04'],
+  ['habitacao','Infraestruturas e habitação','eco','#AA915A','habitacao','CIMH · área 06'],
+  ['agricultura','Agricultura e pescas','eco','#9C7629','agricultura','CAPes · sem área (mesmo tom que Economia)'],
+  ['defesa','Defesa','seg','#3D4A61','defesa','CDN · área 02'],
+  ['justica','Justiça, direitos e segurança','seg','#6A7AAE','justica','CACDLG · área 03'],
+  ['ambiente','Ambiente e energia','amb','#7C8835','ambiente','CAEne · área 05'],
+  ['financas','Finanças e administração pública','est','#7B8188','financas','COFAP · área 01'],
+  ['externos','Assuntos externos e europeus','est','#7B8188','externos','CNECP, CAE · sem área (mesmo tom que Finanças)'],
+  ['reforma','Reforma do Estado e poder local','est','#7B8188','reforma','CREPL · sem área (mesmo tom que Finanças)']
+];
+const tile = (s, size='') => {
+  const f = FAM[s[2]];
+  return `<span class="tile ${size}" style="background:${s[3]}">${ico(s[4])}</span>`;
+};
+const tileF = (fam, ic, size='', bg) => `<span class="tile ${size}" style="background:${bg||FAM[fam].c}">${ico(ic)}</span>`;
+
+// A
+(function(){
+  let h = '';
+  Object.keys(FAM).filter(k=>k!=='none').forEach(fk => {
+    const f = FAM[fk];
+    h += `<div class="fam"><div class="famh"><i style="background:${f.c}"></i>${f.n}</div><div class="subs">`;
+    SUBS.filter(s=>s[2]===fk).forEach(s => {
+      h += `<div class="sub">${tile(s)}<div>${s[1]}<small>${s[5]}</small></div></div>`;
+    });
+    h += '</div></div>';
+  });
+  document.getElementById('A').innerHTML = h;
+})();
+
+// B  — subject-led: 17 doors
+const B = [
+  ['Saúde','social','#9E4C5C','saude'],['Trabalho e proteção social','social','#BF8590','trabalho'],
+  ['Educação','edu','#2F6E8F','educacao'],['Cultura, desporto e media','edu','#739AAF','cultura'],
+  ['Economia e finanças','eco','#9C7629','economia'],['Habitação','eco','#AA915A','habitacao'],
+  ['Infraestruturas e transportes','eco','#AA915A','infra'],['Agricultura e pescas','eco','#9C7629','agricultura'],
+  ['Defesa','seg','#3D4A61','defesa'],['Justiça e segurança','seg','#6A7AAE','justica'],
+  ['Direitos e liberdades','seg','#6A7AAE','direitos'],['Proteção civil e resiliência','seg','#3D4A61','protecao'],
+  ['Ambiente e energia','amb','#7C8835','ambiente'],
+  ['Finanças públicas','est','#7B8188','financas'],['Política externa e europeia','est','#7B8188','externos'],
+  ['Governação parlamentar','est','#7B8188','governacao'],
+  ['Institucional / simbólico','none','#C2C8C4','institucional']
+];
+(function(){
+  let h = '';
+  Object.keys(FAM).forEach(fk => {
+    const rows = B.filter(b=>b[1]===fk); if(!rows.length) return;
+    const f = FAM[fk];
+    h += `<div class="fam"><div class="famh"><i style="background:${f.c}"></i>${f.n}</div><div class="subs">`;
+    rows.forEach(b => { h += `<div class="sub">${tileF(fk,b[3],'',b[2])}<div>${b[0]}</div></div>`; });
+    h += '</div></div>';
+  });
+  document.getElementById('B').innerHTML = h;
+})();
+
+// C
+(function(){
+  const f = FAM.eco;
+  const ours = `<div class="tcard"><span class="sqonly" style="background:#AA915A;margin-top:4px"></span><div><b>Infraestruturas e habitação</b><span class="d">Economia e infraestruturas · CIMH</span><div class="links"><span>Ver votos</span><span>Ver leis</span></div></div></div>`;
+  const theirs = `<div class="tcard"><span class="oicon">${ico('habitacao')}</span><div><span class="pill">Guia curto</span><b>Habitação</b><span class="d">Votações e iniciativas sobre casa, rendas e arrendamento.</span><div class="links"><span>Ver votos</span><span>Ver afinidade</span><span>Abrir guia</span></div></div></div>`;
+  const mix = `<div class="tcard" style="--tc-soft:${f.soft}">${tileF('eco','habitacao','l','#AA915A')}<div><span class="pill" style="background:${f.soft};color:${f.ink}">Economia e infraestruturas</span><b>Habitação</b><span class="d">Votações, leis e contratos sobre casa, rendas e arrendamento.</span><div class="links"><span>Ver votos</span><span>Ver partidos neste tema</span><span>Ver orçamento</span></div></div></div>`;
+  document.getElementById('C').innerHTML =
+    `<div><h3>Hoje (Relator)</h3>${ours}</div><div><h3>oparlamento.pt</h3>${theirs}</div><div><h3>Misto proposto</h3>${mix}</div>`;
+})();
+
+// D
+const VOTES = [
+  ['Projeto de Lei 412/XVII — Apoio ao arrendamento jovem','eco','#AA915A','habitacao','CIMH','Aprovado'],
+  ['Projeto de Resolução 98/XVII — Reforço de médicos no SNS','social','#9E4C5C','saude','CS','Rejeitado'],
+  ['Projeto de Lei 377/XVII — Alteração ao Código do Trabalho','social','#BF8590','trabalho','CTSSI','Aprovado'],
+  ['Projeto de Lei 301/XVII — Tribunais administrativos','seg','#6A7AAE','justica','CACDLG','Aprovado'],
+  ['Voto de pesar pelo falecimento de ...','none','#C2C8C4','institucional','','Aprovado'],
+  ['Projeto de Lei 450/XVII — Reflorestação de áreas ardidas','amb','#7C8835','ambiente','CAEne','Rejeitado']
+];
+const varChip = (v, r) => {
+  const f = FAM[r[1]], st = `--tc:${r[2]};--tc-soft:${f.soft};--tc-ink:${f.ink}`;
+  const name = r[1]==='none' ? 'Sem tema' : r[4]? FAM[r[1]].n : '';
+  const lab = r[1]==='none' ? 'Sem tema' : SUBS.find(s=>s[0]===r[3])?.[1] || name;
+  if (v==='D1') return `<span class="chip sq" style="${st}"><i></i>${lab}</span>`;
+  if (v==='D2') return `<span class="chip sq" style="${st};padding-left:3px">${tileF(r[1],r[3],'s',r[2])}${lab}</span>`;
+  if (v==='D3') return `<span class="chip sq" style="${st};padding-left:3px"><span class="tile s soft" style="--tc-soft:${f.soft};--tc-ink:${f.ink};background:#fff !important;border:1.5px solid ${r[2]}">${ico(r[3])}</span>${lab}</span>`;
+  return `<span class="chip" style="${st};background:none;padding-left:0"><span style="color:${r[2]};display:inline-grid">${ico(r[3]).replace('class="ico"','class="ico" style="width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"')}</span>${lab}</span>`;
+};
+(function(){
+  const list = v => `<div class="rows" style="margin-bottom:12px">` + VOTES.map(r =>
+    `<div class="row"><div class="meta"><b style="color:var(--ink)">${v}</b>${varChip(v,r)}<span>${r[4]||'Sem comissão'}</span></div><div class="t">${r[0]}</div></div>`).join('') + '</div>';
+  document.getElementById('D').innerHTML = ['D1','D2','D3','D4'].map(list).join('');
+  document.getElementById('Dp').innerHTML = ['D1','D2','D3','D4'].map(v => VOTES.slice(0,2).map(r =>
+    `<div class="row"><div class="meta"><b style="color:var(--ink)">${v}</b>${varChip(v,r)}<span>${r[4]}</span></div><div class="t" style="font-size:13px">${r[0]}</div></div>`).join('')).join('');
+})();
+
+// legend
+document.getElementById('leg').innerHTML = [...SUBS.map(s=>[s[1],s[4],s[3]]), ['Direitos','direitos','#6A7AAE'],['Proteção civil','protecao','#3D4A61'],['Governação','governacao','#7B8188'],['Institucional','institucional','#C2C8C4'],['Infraestruturas','infra','#AA915A']]
+  .map(l=>`<span>${tileF('',l[1],'s',l[2])}${l[0]}</span>`).join('');
+
+// the test filter
+document.getElementById('flt').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on', x===b));
+  document.body.classList.remove('f-grey','f-nosym','f-nocol');
+  if (b.dataset.f) document.body.classList.add(b.dataset.f);
+});
+</script>
+</body>
+</html>

@@ -114,12 +114,12 @@ import { AREA_SHORT } from '../financas/fin-format';
 
     <section>
       <h2>Inteligência artificial</h2>
-      <p class="band"><b>A IA é usada num só sítio: o resumo em linguagem simples do texto dos Projetos e Propostas de Lei. Nenhum valor, título ou voto do site é feito por IA.</b></p>
+      <p class="band"><b>A IA é usada num só sítio: o resumo em linguagem simples do texto das iniciativas do Parlamento (leis, resoluções, deliberações). Nenhum valor, título ou voto do site é feito por IA.</b></p>
       <p>Como funciona:</p>
       <ul>
-        <li>Só leis: Projetos e Propostas de Lei com alguma fase nos últimos 90 dias. Não há resumo de votações, resoluções, debates, audições nem do Vota tu.
+        <li>Todas as iniciativas com texto publicado: leis, resoluções, deliberações, inquéritos e apreciações. Não há resumo de votações, debates, audições nem do Vota tu.
             Textos com mais de 100 páginas não são resumidos.</li>
-        <li>O modelo é o Claude Sonnet 5.5 (Anthropic). Lê o PDF oficial e cada frase do resumo indica a página em que se apoia.
+        <li>O modelo é o Claude Haiku 5.5 (Anthropic); os primeiros resumos, de outubro de 2026, foram feitos com o Claude Sonnet 5.5, e cada resumo diz qual o modelo que o fez. Lê o PDF oficial e cada frase do resumo indica a página em que se apoia.
             Quanto maior o texto, mais longo o resumo; nos textos longos, as alterações vêm pela ordem dos artigos.</li>
         <li>Verificação em código antes de publicar: cada frase tem de citar o texto, cada número tem de estar no excerto citado e o tamanho tem limites.
             Se alguma coisa falhar, não há resumo.</li>

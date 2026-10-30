@@ -1,30 +1,31 @@
 /**
  * Plain-language summaries of law texts (E3): the rules, pure and tested. tools/resumos.mjs does the downloads and the calls.
  *
- * Which texts: Projetos and Propostas de Lei with an official text link (IniLinkTexto) and any phase (IniEventos[].DataFase)
- * in the last WINDOW_DAYS days. A summary is shown only while its link is the initiative's current link: an author's
+ * Which texts: every initiative with an official text link (IniLinkTexto), of any type (laws, resolutions, deliberations, inquiries,
+ * reviews), newest movement first (30 Oct 2026: the
+ * 90-day window went with the move to Haiku, which costs cents for the whole set). A summary is shown only while its link is the initiative's current link: an author's
  * replacement gives the text a new link (seen 13–14 Oct 2026, Projetos de Resolução 416 and 1297), and sometimes no
  * link for a while (Projetos de Lei 793 and 801): either way the old summary describes a text that is no longer the
- * official one, so it stops being shown at once. Leaving the window never removes a summary.
+ * official one, so it stops being shown at once.
  *
  * How it is checked (docs/ai-bakeoff.md, B0): the model cites the PDF page of every claim (citations on the document
  * block). A summary is kept only if every sentence carries a citation, every number in a sentence appears in the
- * excerpt it cites, it is within the LIMITS for its length (the bigger the text, the longer the summary; over MAX_PAGES,
- * none), and the model ended on its own (stop_reason end_turn). Anything else: no summary, never a partial one.
+ * excerpt it cites, it is within the limits for its length (the bigger the text, the longer the summary, see limitsFor; over
+ * MAX_PAGES, none), and the model ended on its own (stop_reason end_turn). Anything else: no summary, never a partial one.
  *
  * MODEL and PROMPT_VERSION change only by editing them here: a new value makes every summary again (each one is
  * stored with the model, the prompt version and the PDF's SHA-256 it was made from).
  */
 
-export const MODEL = 'claude-sonnet-5-5';
-export const MODEL_LABEL = 'Claude Sonnet 5.5';
-export const PROMPT_VERSION = 'r5';
-export const SYSTEM_PROMPT = `Resumes textos oficiais de iniciativas legislativas do Parlamento português (Projetos e Propostas de Lei) para um site público e apartidário. Quem lê não é jurista.
+export const MODEL = 'claude-haiku-5-5';
+export const MODEL_LABEL = 'Claude Haiku 5.5';
+export const PROMPT_VERSION = 'r7';
+export const SYSTEM_PROMPT = `Resumes textos oficiais de iniciativas do Parlamento português (leis, resoluções, deliberações, inquéritos, apreciações) para um site público e apartidário. Quem lê não é jurista.
 
-O que resumir: o articulado, isto é, os artigos que a iniciativa aprovaria. A exposição de motivos explica porquê; não a uses como fonte do que a lei muda.
+O que resumir: o articulado, isto é, o que a iniciativa aprovaria: as mudanças a uma lei, ou o que a Assembleia recomendaria ao Governo ou decidiria (o pedido diz o tipo de iniciativa). A exposição de motivos explica porquê; não a uses como fonte do que a iniciativa faz.
 
 Tamanho: o pedido diz quantas frases e quantas palavras, no máximo. Cumpre-o.
-- Texto curto (até 20 páginas): começa pelo efeito principal (o que passaria a ser obrigatório, proibido, permitido ou diferente), depois o pormenor mais importante.
+- Texto curto (até 20 páginas): começa pelo efeito principal (o que passaria a ser obrigatório, proibido, permitido ou diferente, ou o que seria recomendado ao Governo), depois o pormenor mais importante.
 - Texto longo (mais de 20 páginas): diz as alterações pela ordem dos artigos, sem escolher umas como mais importantes do que outras.
 - Cada frase diz uma coisa diferente: nunca repitas uma frase.
 
@@ -35,30 +36,35 @@ Como escrever:
 - Diz apenas o que o texto propõe, nos termos do próprio texto. Sem opinião, avaliação, previsão de efeitos ou adjetivos de juízo.
 - Não nomeies partidos nem pessoas, a não ser que estejam no texto.
 - Usa só números que estejam no texto, escritos como o texto os escreve. Prefere não citar números de artigos, alíneas ou diplomas, a não ser que sejam essenciais.
+- Cada frase tem de se apoiar no texto e levar a sua citação. Não escrevas frases de abertura ("O projeto altera…"), de ligação nem de conclusão que não citem um excerto: começa logo pelo conteúdo.
+- Respeita o máximo de palavras do pedido: é um teto, não uma meta. Se o texto tiver muita coisa, escolhe o mais importante em vez de dizer tudo.
 - Se o texto não diz algo, omite-o.
+- Nunca listes números de artigos: diz o assunto por palavras ("as regras da herança", não "os artigos 2059.º, 2080.º…").
 - Responde só com o resumo, sem título, sem introdução e sem listas.`;
-export const LAW_TYPES = ['Projeto de Lei', 'Proposta de Lei'];
-export const WINDOW_DAYS = 90;
 export const MAX_PAGES = 100;
 /**
- * The bigger the text, the longer the summary. `askWords` is what the request asks for; `maxWords` what the check allows
- * (models overshoot a word count: r4 asked for 30–60 and got 77–81 when both lengths were in the prompt, so each request now
- * states only its own target, worked out here from the page count).
+ * The bigger the text, the longer the summary, in a straight line: `askWords` is what the request asks for (about 40 words for a 3
+ * page text, 67 for 20 pages, 131 for 60, 195 for 100); `maxWords` is what the check allows: twice the ask, and never under 120. Models land 20-30% over a word count
+ * (first prod run, 28 Oct 2026: two short texts at 71 words against a ceiling of 70) and Haiku does not count words at all
+ * (B0: asked for 30-55, it wrote 45-84), so the check allows twice the ask (30 Oct 2026, 24 real texts through Haiku: it lands at 1.0-1.9x the ask; a ceiling of ask + 20 words passed 3 and 7 of 24 on two runs, twice the ask passed 16 to 18 of 24; a short bill with many provisions needs 85-115 words whatever the ask, so the floor is 120; the rest is retried on later runs). Each request states only its own target (r4, with two
+ * lengths in the prompt, came out at 77-81 words on short texts). Sentences grow with it: 2 to 5 up to 20 pages, then at least 3 and up to 12; never under 5 as the top (Haiku writes one sentence more than it is asked).
  */
 export const SHORT_PAGES = 20;
-export const LIMITS = {
-  // The ask is what the prompt says; the check is only a ceiling for a runaway answer. Models land 20–30% over a word count
-  // (first prod run, 28 Oct 2026: two short texts at 71 words against a ceiling of 70), so the ceiling sits well above the ask.
-  short: { minSentences: 2, maxSentences: 4, askWords: 55, maxWords: 90 },
-  long: { minSentences: 3, maxSentences: 7, askWords: 120, maxWords: 180 }
-};
-export const limitsFor = pages => pages > SHORT_PAGES ? LIMITS.long : LIMITS.short;
+export function limitsFor(pages) {
+  const askWords = Math.round(35 + 1.6 * pages);
+  return {
+    minSentences: pages > SHORT_PAGES ? 3 : 2,
+    maxSentences: Math.min(12, Math.max(5, Math.ceil(askWords / 15))),
+    askWords,
+    maxWords: Math.max(askWords * 2, 120)
+  };
+}
 
 /** The request's words after the PDF: the page count and that text's own length target. Stored with each summary. */
-export function instruction(pages) {
+export function instruction(pages, type) {
   const l = limitsFor(pages);
-  return `Este texto tem ${pages} páginas (${pages > SHORT_PAGES ? 'texto longo' : 'texto curto'}). ` +
-    `Escreve ${l.minSentences} a ${l.maxSentences} frases, no máximo ${l.askWords} palavras no total. Resume-o segundo as regras.`;
+  return `${type ? `Tipo de iniciativa: ${type}. ` : ''}Este texto tem ${pages} páginas (${pages > SHORT_PAGES ? 'texto longo' : 'texto curto'}). ` +
+    `Escreve ${l.minSentences} a ${l.maxSentences} frases, no máximo ${l.askWords} palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.`;
 }
 /**
  * A summary that fails the checks is tried again on later runs, up to this many times in all: the model does not answer the
@@ -67,17 +73,18 @@ export function instruction(pages) {
 export const MAX_ATTEMPTS = 3;
 // Room for the model's thinking as well as the answer: a low cap ends a call on max_tokens, and that call is lost.
 export const MAX_TOKENS = 4000;
-/** US$ per million tokens (claude-sonnet-5-5, standard). The Batch API costs half. */
-export const PRICE = { input: 2, output: 10 };
+/**
+ * US$ per million tokens (claude-haiku-5-5, standard). Above 100,000 input tokens (about 43 pages) the whole call is priced at the
+ * higher rate. The Batch API costs half.
+ */
+export const PRICE = { input: 0.1, output: 0.5, bigInput: 0.5, bigOutput: 2.5, bigAbove: 100_000 };
 
 export const SUMMARY_RULE =
   `Resumo automático do texto oficial da iniciativa (IniLinkTexto, em PDF), feito por inteligência artificial (${MODEL_LABEL}) ` +
-  'antes da publicação, nunca enquanto se lê. Só Projetos e Propostas de Lei com alguma fase (IniEventos[].DataFase) nos ' +
-  `últimos ${WINDOW_DAYS} dias. Cada frase indica a página do PDF em que se apoia. Verificação automática antes de publicar: ` +
-  'cada frase tem de citar o texto, cada número de uma frase tem de estar no excerto citado, ' +
-  `e o tamanho cresce com o texto: até ${SHORT_PAGES} páginas, ${LIMITS.short.minSentences} a ${LIMITS.short.maxSentences} frases e no máximo ` +
-  `${LIMITS.short.maxWords} palavras; acima disso, ${LIMITS.long.minSentences} a ${LIMITS.long.maxSentences} frases e no máximo ${LIMITS.long.maxWords} ` +
-  'palavras, com as alterações pela ordem dos artigos. Se falhar, não há resumo. ' +
+  'antes da publicação, nunca enquanto se lê. Todas as iniciativas com texto publicado (leis, resoluções, deliberações, inquéritos, apreciações). Cada frase indica a página do PDF em que se apoia. ' +
+  'Verificação automática antes de publicar: cada frase tem de citar o texto, cada número de uma frase tem de estar no excerto citado, ' +
+  'e o tamanho cresce com o texto, em linha reta: cerca de 40 palavras num texto de 3 páginas, 67 em 20, 131 em 60 e 195 em 100 ' +
+  '(a verificação aceita até ao dobro, e nunca menos de 120); a partir de 20 páginas as alterações vêm pela ordem dos artigos. Se falhar, não há resumo. ' +
   `Textos com mais de ${MAX_PAGES} páginas não são resumidos. O resumo deixa de aparecer quando o texto oficial é substituído. ` +
   'Pode conter erros: só o texto oficial faz fé.';
 
@@ -91,35 +98,36 @@ export function lastMove(ini) {
   return last;
 }
 
-/** Every Projeto/Proposta de Lei in the Iniciativas file, as the summary step needs it. */
+/** Every initiative in the Iniciativas file, of any type, as the summary step needs it (the name stayed from when it was laws only). */
 export function laws(iniData) {
   const list = Array.isArray(iniData) ? iniData : Object.values(iniData).find(Array.isArray) ?? [];
-  return list.filter(x => LAW_TYPES.includes(x.IniDescTipo)).map(x => ({
+  return list.filter(x => x.IniDescTipo).map(x => ({
     id: String(x.IniId), type: x.IniDescTipo, number: `${x.IniNr}/${x.IniLeg}`,
     link: (x.IniLinkTexto ?? '').trim() || null, lastMove: lastMove(x)
   }));
-}
-
-/** True when `date` (YYYY-MM-DD) is no more than `days` days before `today` (YYYY-MM-DD). */
-export function inWindow(date, today, days = WINDOW_DAYS) {
-  if (!date) return false;
-  return (Date.parse(today) - Date.parse(date)) / 86_400_000 <= days;
 }
 
 /** True when a stored entry was made with today's MODEL and PROMPT_VERSION. */
 export const isCurrent = entry => entry.model === MODEL && entry.promptVersion === PROMPT_VERSION;
 
 /**
- * What to do with each law. `stored` is the published items (id → entry with `link`, `model`, `promptVersion`).
- *   keep: a stored entry whose link is still the law's link, made with today's model and prompt, or out of the window
- *         (an older summary stays, labelled with the model that made it); no download at all;
- *   make: a law in the window with a link and no current entry for that link (new, its text was replaced, or the model
- *         or prompt was changed on purpose);
- *   drop: a stored entry whose law has another link, no link, or is gone;
- *   noText: a law in the window that Parliament has published no text for (IniLinkTexto empty). Nothing can be summarised, and the
- *           page says so instead of showing a gap that reads as a bug. Worked out afresh every run; it needs no stored state.
+ * A stored entry that needs no new call: a summary, a too-long text, an entry the API never saw (not a PDF, unreadable: it stands until
+ * its link changes), or a failure already tried MAX_ATTEMPTS times with today's model and prompt. A summary made with an earlier model
+ * or prompt stays and is labelled with the model that made it. A failure made with an earlier model or prompt, or with attempts left,
+ * is tried again.
  */
-export function plan(allLaws, stored, today) {
+export const isSettled = entry =>
+  !!(entry.sentences?.length || entry.tooLong || !entry.model || (entry.failed && isCurrent(entry) && (entry.attempts ?? 1) >= MAX_ATTEMPTS));
+
+/**
+ * What to do with each law. `stored` is the published items (id → entry with `link`, `model`, `promptVersion`).
+ *   keep: a stored entry whose link is still the law's link and that is settled (see isSettled); no download at all;
+ *   make: a law with a link and no settled entry for that link (new, its text was replaced, or a failure to try again), newest movement first;
+ *   drop: a stored entry whose law has another link, no link, or is gone;
+ *   noText: a law Parliament has published no text for (IniLinkTexto empty). Nothing can be summarised, and the page says so instead of
+ *           showing a gap that reads as a bug. Worked out afresh every run; it needs no stored state.
+ */
+export function plan(allLaws, stored) {
   const keep = [], make = [], drop = [], noText = [];
   const byId = new Map(allLaws.map(l => [l.id, l]));
   for (const id of Object.keys(stored)) {
@@ -127,19 +135,12 @@ export function plan(allLaws, stored, today) {
     if (!law || law.link !== stored[id].link) drop.push(id);
   }
   for (const law of allLaws) {
-    if (!law.link) {
-      if (inWindow(law.lastMove, today)) noText.push(law.id);
-      continue;
-    }
+    if (!law.link) { noText.push(law.id); continue; }
     const entry = stored[law.id]?.link === law.link ? stored[law.id] : null;
-    const moved = inWindow(law.lastMove, today);
-    // An entry the API never saw (too long, not a PDF) has no model: it stands until its link changes.
-    const retry = entry?.failed && entry.model && (entry.attempts ?? 1) < MAX_ATTEMPTS;
-    const settled = entry && (entry.model ? isCurrent(entry) && !retry : true);
-    if (entry && (settled || !moved)) keep.push(law.id);
-    else if (moved) make.push(law);
+    if (entry && isSettled(entry)) keep.push(law.id);
+    else make.push(law);
   }
-  // Most recent first: when the run's cap is reached, what moved last is what gets a summary today.
+  // Most recent first: when the run's cap is reached, what moved last is what gets a summary first.
   make.sort((a, b) => (b.lastMove ?? '').localeCompare(a.lastMove ?? '') || a.id.localeCompare(b.id));
   return { keep, make, drop, noText: noText.sort((a, b) => Number(a) - Number(b)) };
 }
@@ -184,7 +185,7 @@ export function pageCount(buf, inflate) {
 }
 
 /** The request for one text: the PDF first, with citations on, then the instruction. */
-export function request(pdfBase64, title, pages) {
+export function request(pdfBase64, title, pages, type) {
   return {
     model: MODEL,
     max_tokens: MAX_TOKENS,
@@ -192,7 +193,7 @@ export function request(pdfBase64, title, pages) {
     system: SYSTEM_PROMPT,
     messages: [{ role: 'user', content: [
       { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdfBase64 }, title, citations: { enabled: true } },
-      { type: 'text', text: instruction(pages) }
+      { type: 'text', text: instruction(pages, type) }
     ] }]
   };
 }
@@ -235,6 +236,14 @@ export function toSentences(content) {
   return out;
 }
 
+/**
+ * Haiku sometimes writes its own notes into the answer ("— não usar; começar pelo conteúdo", "Frase 1:", "Total ≈ 91?"), and such a line can
+ * still carry a citation, so the citation check lets it through (30 Oct 2026, a 69-page text). These markers never belong in a summary.
+ */
+export const NOTE_TO_SELF = /\b(n[ãa]o usar|come[çc]ar pelo|preciso de|hmm|let me|draft|keep (it|cites|to)|frases?\s*\d|count|total\s*[≈=~]|resumo:|rascunho)|^\s*(assim|nota|ok|good)\s*[:—-]/i;
+/** More article numbers than this in one sentence is a list copied from the text, not a summary a reader can use. */
+export const MAX_ARTICLE_NUMBERS = 3;
+
 /** Why a summary of a text of `pages` pages may not be published ([] when it may). */
 export function check(sentences, stopReason, pages) {
   const fails = [];
@@ -244,6 +253,8 @@ export function check(sentences, stopReason, pages) {
   if (words > maxWords) fails.push(`${words} palavras (máximo ${maxWords})`);
   if (sentences.length < minSentences || sentences.length > maxSentences) fails.push(`${sentences.length} frases (${minSentences} a ${maxSentences})`);
   for (const s of sentences) {
+    if (NOTE_TO_SELF.test(s.text)) fails.push(`nota do modelo no resumo: "${s.text.slice(0, 60)}"`);
+    if ((s.text.match(/\d+\.\s?[ºo]/g) ?? []).length > MAX_ARTICLE_NUMBERS) fails.push(`lista de artigos numa frase: "${s.text.slice(0, 60)}"`);
     if (!s.pages.length) { fails.push(`frase sem citação: "${s.text.slice(0, 60)}"`); continue; }
     const cited = new Set(numbersIn(s.cited));
     const missing = numbersIn(s.text).filter(n => !cited.has(n));
@@ -253,5 +264,8 @@ export function check(sentences, stopReason, pages) {
 }
 
 /** US$ for one call's usage; the Batch API costs half. */
-export const costOf = (usage, batch = false) =>
-  ((usage.input_tokens ?? 0) * PRICE.input + (usage.output_tokens ?? 0) * PRICE.output) / 1e6 * (batch ? 0.5 : 1);
+export function costOf(usage, batch = false) {
+  const i = usage.input_tokens ?? 0, o = usage.output_tokens ?? 0;
+  const big = i > PRICE.bigAbove;
+  return (i * (big ? PRICE.bigInput : PRICE.input) + o * (big ? PRICE.bigOutput : PRICE.output)) / 1e6 * (batch ? 0.5 : 1);
+}

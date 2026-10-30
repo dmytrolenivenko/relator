@@ -29,7 +29,7 @@ on:
         type: boolean
         default: false
       resumos_batch:
-        description: "AI summaries, first fill: every law that moved in the last 90 days, in one Message Batch (half price; waits up to ~3 h). Daily runs do not need it"
+        description: "AI summaries, first fill: every initiative with a text (about 2,300), in one Message Batch (half price; waits up to ~3 h). Daily runs do not need it"
         type: boolean
         default: false
   # release = the live site: a merge master → release goes live. The job's own data commit does not
@@ -116,7 +116,7 @@ jobs:
           # Only tools/resumos.mjs receives it: run.mjs removes it from every other step's environment.
           ANTHROPIC_RELATOR_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
           VP_RESUMOS_BATCH: ${{ inputs.resumos_batch && '1' || '' }}
-          VP_RESUMOS_MAX: ${{ inputs.resumos_batch && '400' || '50' }}
+          VP_RESUMOS_MAX: ${{ inputs.resumos_batch && '2500' || '300' }}
           VP_RESUMOS_MAX_USD: ${{ inputs.resumos_batch && '10' || '3' }}
 
       - name: 'Keep the AI answers paid for in this run (also when the data step failed)'

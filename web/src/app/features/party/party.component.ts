@@ -36,6 +36,8 @@ const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x ===
   styleUrl: './party.component.css'
 })
 export class PartyComponent {
+  /** The key under Quem vota com quem: three party colours side by side. */
+  readonly keyGradient = `linear-gradient(90deg, ${partyColor('PSD')} 0 33%, ${partyColor('CH')} 33% 66%, ${partyColor('PS')} 66%)`;
   /** Route param, bound by withComponentInputBinding. */
   readonly slug = input.required<string>();
 

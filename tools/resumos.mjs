@@ -1,8 +1,7 @@
 /**
  * resumos.mjs — relator.pt
  *
- * Builds web/public/data/resumos.json: a plain-language summary of the official text of each Projeto and Proposta de Lei
- * that moved in the last 90 days (E3), made by AI before publication and checked in code. The rules (which texts, the
+ * Builds web/public/data/resumos.json: a plain-language summary of the official text of each initiative (law, resolution, deliberation, inquiry, review) (E3), made by AI before publication and checked in code. The rules (which texts, the
  * checks, the prompt) live in lib/resumos.mjs (tested); docs/ai-bakeoff.md has the test that chose the model and prompt.
  *
  *   ar-iniciativas   Iniciativas (IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase)
@@ -18,8 +17,9 @@
  *
  * Usage: node tools/resumos.mjs
  *   ANTHROPIC_RELATOR_API_KEY   the key (a GitHub secret given only to this step; an environment variable locally)
- *   VP_RESUMOS_MAX=50           at most this many new summaries per run
+ *   VP_RESUMOS_MAX=300          at most this many new summaries per run
  *   VP_RESUMOS_MAX_USD=3        stop calling once a run has spent this much (estimated before each call, read after)
+ *   VP_RESUMOS_MINUTES=25       daily runs: start no download or call after this many minutes (the whole job has 60)
  *   VP_RESUMOS_BATCH=1          first fill: one Message Batch at half price; waits for it (usually under an hour)
  */
 import fs from 'node:fs';
@@ -29,13 +29,15 @@ import Anthropic from '@anthropic-ai/sdk';
 import { AR_LICENCE, AR_LICENCE_URL, LIVE_DIR, ROOT, download, fact, fetchArDataset, keepRaw, sha256, writeOut } from './lib/official.mjs';
 import {
   MAX_ATTEMPTS, MAX_PAGES, MODEL, MODEL_LABEL, PROMPT_VERSION, SUMMARY_RULE, SYSTEM_PROMPT,
-  cacheName, canReuseAnswer, check, costOf, instruction, isPdf, laws, needsCall, pageCount, plan, request, toSentences
+  cacheName, canReuseAnswer, check, costOf, instruction, isPdf, isSettled, laws, needsCall, pageCount, plan, request, toSentences
 } from './lib/resumos.mjs';
 
 const KEY = process.env.ANTHROPIC_RELATOR_API_KEY;
-const MAX_NEW = Number(process.env.VP_RESUMOS_MAX ?? 50);
+const MAX_NEW = Number(process.env.VP_RESUMOS_MAX ?? 300);
 const MAX_USD = Number(process.env.VP_RESUMOS_MAX_USD ?? 3);
 const BATCH = process.env.VP_RESUMOS_BATCH === '1';
+// Daily runs only (a batch has its own wait): 300 texts, one call each, would not fit the job's 60 minutes beside the other steps.
+const DEADLINE = BATCH ? Infinity : Date.now() + Number(process.env.VP_RESUMOS_MINUTES ?? 25) * 60_000;
 const CONCURRENCY = 2;
 // The account allows 500,000 input tokens a minute (28 Oct 2026: four calls at once hit it, and the run gave up for the day). A
 // per-minute 429 is waited out (the SDK has already retried it twice within seconds); a spend or credit 429 is not retried.
@@ -44,7 +46,7 @@ const RATE_TRIES = 4;
 const callApi = async job => {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await client.messages.create(request(job.buf.toString('base64'), `${job.law.type} ${job.law.number}`, job.pages));
+      return await client.messages.create(request(job.buf.toString('base64'), `${job.law.type} ${job.law.number}`, job.pages, job.law.type));
     } catch (e) {
       const perMinute = e instanceof Anthropic.RateLimitError && !/spend limit|usage limit|credit/i.test(e.message ?? '');
       if (!perMinute || attempt >= RATE_TRIES) throw e;
@@ -66,9 +68,8 @@ const saveAnswer = (job, message) => {
 const BATCH_WAIT_MS = 3 * 60 * 60 * 1000;
 const BATCH_MAX_BYTES = 150 * 1024 * 1024; // the API takes 256 MB per batch; PDFs travel as base64
 // Before a call, its price is estimated from the pages (B0: about 2,300 input tokens a page, 700 for the prompt).
-const estimate = pages => costOf({ input_tokens: 2300 * pages + 700, output_tokens: 300 }, BATCH);
+const estimate = pages => costOf({ input_tokens: 2300 * pages + 700, output_tokens: 2000 }, BATCH);
 
-const today = new Date().toISOString().slice(0, 10);
 const baseId = key => key.split(':')[0];
 const textId = id => `ar-texto-${id}`;
 
@@ -80,10 +81,10 @@ const unkey = entry => entry.src ? { ...entry, src: { ...entry.src, source: base
 
 const ini = await fetchArDataset('DAIniciativas', 'ar-iniciativas', 'Assembleia da República · Iniciativas');
 const all = laws(ini.data);
-if (!all.length) throw new Error('Iniciativas: no Projeto or Proposta de Lei found — the format may have changed. Nothing published.');
+if (!all.length) throw new Error('Iniciativas: no initiative found — the format may have changed. Nothing published.');
 const lawById = new Map(all.map(l => [l.id, l]));
 
-const { keep, make, drop, noText } = plan(all, live.items ?? {}, today);
+const { keep, make, drop, noText } = plan(all, live.items ?? {});
 const items = {};
 const receipts = new Map();
 for (const id of keep) {
@@ -110,7 +111,7 @@ async function prepare(law) {
   const pages = pageCount(buf, zlib.inflateSync);
   const previous = live.items?.[law.id];
   const receipt = () => keepRaw(`texto-${law.id}.pdf`, buf, {
-    id: textId(law.id), name: `Assembleia da República · Texto ${law.type.startsWith('Proposta') ? 'da' : 'do'} ${law.type} ${law.number}`, url: law.link,
+    id: textId(law.id), name: `Assembleia da República · Texto ${/^(Proposta|Apreciação)/.test(law.type) ? 'da' : 'do'} ${law.type} ${law.number}`, url: law.link,
     legislature: ini.legislature, licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
   });
   if (!pages) {
@@ -141,7 +142,7 @@ function record(job, message, batch, paidNow = true) {
   else counts.fromCache++;
   const sentences = toSentences(message.content);
   const fails = check(sentences, message.stop_reason, job.pages);
-  const base = { link: job.law.link, sha256: job.sha, pages: job.pages, model: MODEL, promptVersion: PROMPT_VERSION, instruction: instruction(job.pages), checkedAt: new Date().toISOString() };
+  const base = { link: job.law.link, sha256: job.sha, pages: job.pages, model: MODEL, promptVersion: PROMPT_VERSION, instruction: instruction(job.pages, job.law.type), checkedAt: new Date().toISOString() };
   if (fails.length) {
     counts.failed++;
     const before = live.items?.[job.law.id];
@@ -172,6 +173,7 @@ const todo = stopCalls ? [] : make.slice(0, MAX_NEW);
 counts.notToday += make.length - todo.length;
 const jobs = [];
 for (const law of todo) {
+  if (Date.now() > DEADLINE) { counts.notToday++; continue; }
   try {
     const job = await prepare(law);
     if (job) jobs.push(job);
@@ -201,7 +203,7 @@ if (jobs.length && !stopCalls && BATCH) {
     const byId = new Map(group.map(j => [j.law.id, j]));
     try {
       const created = await client.messages.batches.create({
-        requests: group.map(j => ({ custom_id: j.law.id, params: request(j.buf.toString('base64'), `${j.law.type} ${j.law.number}`, j.pages) }))
+        requests: group.map(j => ({ custom_id: j.law.id, params: request(j.buf.toString('base64'), `${j.law.type} ${j.law.number}`, j.pages, j.law.type) }))
       });
       console.log(`Batch ${created.id}: ${group.length} textos enviados; à espera do resultado (normalmente menos de 1 hora)…`);
       const t0 = Date.now();
@@ -230,7 +232,7 @@ if (jobs.length && !stopCalls && BATCH) {
       const job = jobs[next++];
       const saved = canReuseAnswer(live.items?.[job.law.id], job.sha) ? savedAnswer(job) : null;
       if (saved) { record(job, saved, false, false); continue; }
-      if (stopCalls || spent + estimate(job.pages) > MAX_USD) { counts.notToday++; continue; }
+      if (stopCalls || Date.now() > DEADLINE || spent + estimate(job.pages) > MAX_USD) { counts.notToday++; continue; }
       try {
         record(job, await callApi(job), false);
       } catch (e) { apiError(job, e); }
@@ -239,9 +241,16 @@ if (jobs.length && !stopCalls && BATCH) {
 }
 if (stopCalls) console.log(`::warning title=Resumos: sem chamadas à IA::${stopCalls}. Os resumos publicados ficam; os textos em falta são tentados amanhã.`);
 
+// A failure with tries left that this run did not reach stays as it was: its reason stays on the page, and its attempts are not
+// counted from 1 again.
+for (const law of make) {
+  const before = live.items?.[law.id];
+  if (!items[law.id] && before?.link === law.link && before.failed && before.model) items[law.id] = unkey(before);
+}
+
 // Sorted by id, so the same summaries give the same file.
 const sorted = Object.fromEntries(Object.keys(items).sort((a, b) => Number(a) - Number(b)).map(id => [id, items[id]]));
-// Every prompt a published summary was made with, word for word (an older summary out of the window keeps its own).
+// Every prompt a published summary was made with, word for word (an older summary keeps its own).
 const inUse = new Set([PROMPT_VERSION, ...Object.values(sorted).filter(x => x.sentences).map(x => x.promptVersion)]);
 const prompts = Object.fromEntries([...inUse].sort().map(v => [v, v === PROMPT_VERSION
   ? { system: SYSTEM_PROMPT }
@@ -258,11 +267,13 @@ writeOut('resumos.json', {
     items: fact(null, 'ar-iniciativas', 'IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase', SUMMARY_RULE).src
   },
   noText,
+  // Texts the next run will try (today's cap, a limit, an outage, a failure with tries left): the page says so for these.
+  waiting: make.filter(l => !sorted[l.id] || !isSettled(sorted[l.id])).map(l => l.id).sort((a, b) => Number(a) - Number(b)),
   items: sorted
 });
 
 const shown = Object.values(sorted).filter(x => x.sentences).length;
 console.log(`resumos: ${shown} publicados (${counts.made} novos, ${counts.reused} reaproveitados, ${counts.fromCache} de respostas já pagas e guardadas, ${counts.kept} mantidos sem descarregar), ` +
   `${counts.dropped} retirados (texto substituído ou sem ligação), ${counts.tooLong} demasiado longos, ${counts.failed} falharam a verificação, ` +
-  `${counts.notPdf} sem PDF, ${counts.notToday} ficam para amanhã; ${make.length} leis com movimento a precisar de resumo. ` +
+  `${counts.notPdf} sem PDF, ${counts.notToday} ficam para amanhã; ${make.length} textos a precisar de resumo. ` +
   `Tokens: ${tokensIn} entrada / ${tokensOut} saída; custo estimado US$ ${spent.toFixed(2)}${BATCH ? ' (batch, metade do preço)' : ''}.`);

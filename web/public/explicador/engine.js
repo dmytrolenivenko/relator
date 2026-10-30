@@ -110,7 +110,7 @@ function buildChamber(opt = {}) {
     <g id="rowsArcs" fill="none" stroke="#1C2621" stroke-opacity=".05" stroke-width="1"></g><g id="seats"></g>
     <g id="labels"></g>
     <g id="tallyPos"><g id="tallyG" opacity="0" font-weight="800" font-size="20" text-anchor="middle">
-      <rect x="116" y="712" width="80" height="32" rx="16" fill="#2E8540"/><rect x="204" y="712" width="80" height="32" rx="16" fill="#C0392B"/>
+      <rect x="116" y="712" width="80" height="32" rx="16" fill="#4E783D"/><rect x="204" y="712" width="80" height="32" rx="16" fill="#C0392B"/>
       <circle cx="134" cy="728" r="5" fill="#fff" opacity=".9"/><circle cx="222" cy="728" r="5" fill="#fff" opacity=".9"/>
       <text id="tF" x="164" y="735" fill="#fff">0</text><text id="tC" x="252" y="735" fill="#fff">0</text></g></g>
     <g id="bigStamp" opacity="0" transform="translate(200 495)"><g id="bigStampIn"><rect x="-62" y="-20" width="124" height="40" rx="6" fill="rgba(255,255,255,.92)" stroke="#046A38" stroke-width="4"/>
@@ -323,7 +323,7 @@ function bigStamp(tl, word, color, at, hold = 3) { const w = Math.max(124, word.
   .fromTo('#bigStamp', { opacity: 0 }, { opacity: 1, duration: .2, immediateRender: false }, at)
   .fromTo('#bigStampIn', { scale: 3, rotation: -20, svgOrigin: '0 0' }, { scale: 1, rotation: -8, duration: .5, ease: 'back.out(2)', immediateRender: false }, at);
   if (hold) tl.to('#bigStamp', { opacity: 0, duration: .3 }, at + hold); } // hold 0: it stays (step mode: the scene rests on it, the next one clears it)
-const GREEN = '#2E8540', RED = '#C0392B', GREY = '#B9C1BB';
+const GREEN = '#4E783D', RED = '#C0392B', GREY = '#C2C8C4';
 const moodOf = c => c === RED ? 's' : c === GREY ? 'n' : 'f';
 // a vote: each dot pops (×1.35) and takes the vote colour, front row first; abstentions shrink (dot-n) and go grey.
 // colorOf(seat) → GREEN / RED / GREY. Scrub-safe: every tween is a fromTo or a set.

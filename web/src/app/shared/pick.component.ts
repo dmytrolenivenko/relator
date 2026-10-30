@@ -1,4 +1,5 @@
 import { Component, ElementRef, inject, input, output, signal } from '@angular/core';
+import { IconComponent } from '../core/icon.component';
 
 /** One option of a dropdown or a tab row. */
 export interface PickOption {
@@ -10,6 +11,8 @@ export interface PickOption {
   color?: string | null;
   /** The colour mark is a square: a theme or a type (docs/design.md §4.6: parties are circles). */
   square?: boolean;
+  /** A symbol (core/icon.component.ts) inside the square: a sub-theme. */
+  icon?: string | null;
   /** One step in (a sub-theme under its theme). */
   indent?: boolean;
   disabled?: boolean;
@@ -23,12 +26,13 @@ export interface PickOption {
 @Component({
   selector: 'vp-pick',
   standalone: true,
+  imports: [IconComponent],
   host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'open.set(false)' },
   template: `
     @let cur = current();
     <button type="button" class="drop-btn" [attr.aria-expanded]="open()" [attr.aria-label]="label() + ': ' + (cur?.label ?? '')" (click)="toggle()">
       @if (prefix()) { <span class="drop-k">{{ prefix() }}</span> }
-      @if (cur?.color) { <i [class.sq]="cur!.square" [style.background]="cur!.color"></i> }
+      @if (cur?.color) { <i [class.sq]="cur!.square" [class.ic]="cur!.icon" [style.background]="cur!.color">@if (cur!.icon) { <vp-icon [name]="cur!.icon!" /> }</i> }
       <span class="drop-v">{{ cur?.label }}</span>@if (cur?.count != null) { <b>{{ cur!.count }}</b> }
     </button>
     @if (open()) {
@@ -36,7 +40,7 @@ export interface PickOption {
         @for (o of options(); track o.key) {
           <button type="button" role="menuitemradio" [class.on]="o.key === value()" [class.ind]="o.indent" [attr.aria-checked]="o.key === value()" [disabled]="o.disabled"
                   (click)="choose(o.key)">
-            @if (o.color) { <i [class.sq]="o.square" [style.background]="o.color"></i> }{{ o.label }}@if (o.count != null) { <b>{{ o.count }}</b> }
+            @if (o.color) { <i [class.sq]="o.square" [class.ic]="o.icon" [style.background]="o.color">@if (o.icon) { <vp-icon [name]="o.icon" /> }</i> }{{ o.label }}@if (o.count != null) { <b>{{ o.count }}</b> }
           </button>
         }
       </div>

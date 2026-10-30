@@ -109,7 +109,7 @@ export class ContractsFlowComponent {
         else right.set(k, { key: k, label: shortName(s.name), value: s.euros, text: eurS(s.euros) });
         links.push({ l: key, r: k, value: s.euros, title: `${name} → ${shortName(s.name)}: ${eurS(s.euros)}` });
       }
-      if (restV > 0) { links.push({ l: key, r: '#rest', value: restV, color: 'rgb(185,192,187)' }); otherSellers += restV; }
+      if (restV > 0) { links.push({ l: key, r: '#rest', value: restV, color: FLOW_REST }); otherSellers += restV; }
       rows.push({ key, label: name, text: eurS(b.euros), link: b.linked ? ['/entidade', b.nif] : undefined,
         sub: sellers[0] ? `${shortName(sellers[0].name)} ${eurS(sellers[0].euros)}` : '' });
     }

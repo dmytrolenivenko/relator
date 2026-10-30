@@ -1,4 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
+import { THEME_GREY } from '../../core/themes';
 import { Palette, ramp } from './viz.util';
 
 export interface TileItem { slug: string; label: string; text: string; tone: number | null }
@@ -63,5 +64,5 @@ export class TileMapComponent {
       return { key: k, t, i: Math.floor(k / COLS) * 2 + (k % COLS) };
     });
   });
-  color(tone: number | null): string { return tone === null ? '#B9C0BB' : ramp(tone, this.palette()); }
+  color(tone: number | null): string { return tone === null ? THEME_GREY : ramp(tone, this.palette()); }
 }

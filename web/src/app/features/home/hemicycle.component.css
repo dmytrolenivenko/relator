@@ -8,7 +8,7 @@
 .seat-map:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; border-radius: 6px; }
 /* A seat that is not lit turns light grey (still visible, so the whole chamber stays readable). */
 .seat-map circle { transition: fill .12s linear; }
-.seat-map.hl circle:not(.on) { fill: var(--seat-off, #dfe3e0); }
+.seat-map.hl circle:not(.on) { fill: var(--seat-off, var(--line)); }
 @media (prefers-reduced-motion: reduce) { .seat-map circle { transition: none; } }
 
 /* The picked seat grows from its normal size; a thin white edge keeps it apart from the dots under it. */
