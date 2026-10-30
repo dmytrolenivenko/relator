@@ -129,22 +129,39 @@ jobs:
           path: .resumos-cache
           key: resumos-answers-${{ github.run_id }}-${{ github.run_attempt }}
 
+      # The data step failed (no published copy for a required step, the cross-file checks, the archive): put back the data as
+      # committed, so the build below still deploys today's code with yesterday's data. A code release never waits on a data source.
+      - name: 'Data step failed: put back the committed data'
+        if: ${{ failure() && steps.data.outcome == 'failure' }}
+        run: |
+          git checkout HEAD -- web/public/data
+          git clean -fdq web/public/data
+
       # A day the data changed: a copy of the ready data in R2 (history/<date>/), for statistics over
       # the years. Runs every day anyway, to rewrite the list of saved days (history.json).
+      # Not needed to publish: a failure does not stop the commit or the deploy (see the next step).
       - name: '5/10 · Save a dated copy of the data in R2 (history/)'
         id: history
-        if: ${{ !inputs.skip_data }}
+        if: ${{ !inputs.skip_data && steps.data.outcome == 'success' }}
+        continue-on-error: true
         run: npm run history
         env:
           VP_DATA_CHANGED: ${{ steps.data.outputs.changed }}
           VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
           VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
 
+      # run.mjs's folder swap drops history.json; only history.mjs writes it back. Failed: the committed one, never a deleted one.
+      - name: 'History failed: keep the committed list of saved days'
+        if: ${{ steps.history.outcome == 'failure' }}
+        run: git checkout HEAD -- web/public/data/history.json
+
       # Only when the data changed (run.mjs decides). A day with only new check times is
       # deployed (the site shows today's "Verificado") but not committed: git history dates changes.
+      # A refused push (release moved during the run) does not stop the deploy: the next run finds the data changed and commits it.
       - name: '6/10 · Commit the changed data to release (skipped when nothing changed)'
         id: commit
         if: steps.data.outputs.changed == 'true'
+        continue-on-error: true
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -158,14 +175,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      # Also after a failed data step (with the committed data put back): only a failed test (step 1) stops the deploy.
       - name: '7/10 · Build the site (Angular)'
         id: build
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         run: |
           npm --prefix web ci
           npm --prefix web run build
 
       - name: '8/10 · Deploy to Cloudflare Workers (this is the step that makes it live)'
         id: deploy
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         # Pinned: the token below must not run whatever wrangler npm has today.
         run: npx --yes wrangler@4.147.0 deploy
         env:
@@ -196,15 +216,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
 
-      # An optional data step (budget, contracts) failed: the site was deployed with the rest of today's data and
-      # yesterday's copy of those pages. Same when parlamento.pt could not be reached for a required step (run.mjs `ifUnreachable`).
-      # Fail the job here, after the deploy, so GitHub and Healthchecks still alert.
+      # A data step failed, or a source was read from its last copy (site unreachable): the site was deployed with the rest
+      # of today's data and yesterday's copy of those. Fail the job here, after the deploy, so GitHub and Healthchecks still alert.
       - name: '10/10 · Fail if a data step kept yesterday''s data (runs after the deploy)'
         id: kept
         if: ${{ !inputs.skip_data }}
         run: |
           [ -s .data-skipped.md ] || exit 0
-          echo "::error::Data steps failed or their site was unreachable; their published data was kept:"
+          echo "::error::Kept yesterday's data for:"
           cat .data-skipped.md
           exit 1
 
@@ -223,13 +242,13 @@ jobs:
             echo '| Step | Result | If it failed |'
             echo '|---|---|---|'
             echo '| 1 Data rules (npm test) | ${{ steps.tests.outcome }} | a rule broke: fix the code; nothing was downloaded |'
-            echo '| 4 Official data | ${{ steps.data.outcome }} | an official site is down or a file changed: open the step, find the failing `── [n/13]` block. The site keeps yesterday data |'
-            echo '| 5 History (R2) | ${{ steps.history.outcome }} | R2 bucket or VP_R2_* secrets |'
-            echo '| 6 Commit data | ${{ steps.commit.outcome }} | push to release refused (branch protection?) |'
+            echo '| 4 Official data | ${{ steps.data.outcome }} | a cross-file check, the archive (R2), or a first run: open the step. The code was still deployed, with the committed data |'
+            echo '| 5 History (R2) | ${{ steps.history.outcome }} | R2 bucket or VP_R2_* secrets; does not stop the deploy (the committed history.json is kept) |'
+            echo '| 6 Commit data | ${{ steps.commit.outcome }} | push to release refused (release moved during the run?); deployed anyway, the next run commits |'
             echo '| 7 Build | ${{ steps.build.outcome }} | Angular build error; the log names the file |'
             echo '| 8 Deploy | ${{ steps.deploy.outcome }} | Cloudflare token/account secrets |'
             echo '| 9 Flag issue | ${{ steps.flags.outcome }} | the gh issue call failed |'
-            echo '| 10 Optional data | ${{ steps.kept.outcome }} | an optional script failed; site deployed with its published copy (see warnings in step 4) |'
+            echo '| 10 Kept data | ${{ steps.kept.outcome }} | a script failed or a site was unreachable; its published copy was deployed (warnings in step 4) |'
             echo
             echo 'success = done, failure = this is where it broke, skipped = an earlier step failed (or not needed today), cancelled = timeout/cancel.'
             echo

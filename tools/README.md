@@ -40,14 +40,14 @@ A step that stops no longer stops the run. In order:
 2. **Each source** whose site cannot be reached is read from the copy the published data cites (raw/, else
    `arquivo.relator.pt`), checked by SHA-256 and cited with its own download date (`fetchOrKept` in
    `lib/official.mjs`). Every script of the run then uses that same copy, so no two files cite two versions of one file.
-3. **Each step** that still fails, for any reason, keeps its published outputs (`optional` / `keeps` in `run.mjs`).
-4. **Second try**, after the last step and at least 5 min later: failed steps, and steps that read a last copy, run
-   again; when one now gets fresh data, every step that read its outputs (`reads`) runs again too.
-5. **13:00 UTC catch-up run**: whatever was still on yesterday's data at 05:00.
+3. **Each step** that still fails, for any reason, keeps its published outputs (`outputs` in `run.mjs`).
+4. **13:00 UTC catch-up run**: whatever was still on yesterday's data at 05:00.
 
-Whatever is still on yesterday's data after that is deployed with the rest and listed in `.data-skipped.md`: the job
-turns red after the deploy. Only a step with no published copy (a first run) or the checks after the steps (one
-legislature, every value backed by a receipt) stop the run.
+A failed step is deployed with its published copy and listed in `.data-skipped.md`: the job turns red after the deploy.
+A source read from its last copy is only a warning, until that copy is more than 7 days old (`COPY_STALE_DAYS`): the
+Tribunal Constitucional refuses GitHub's runners most mornings, and its register changes a few times a year.
+Only a required step with no published copy (a first run) or the checks after the steps (one legislature, every
+value backed by a receipt) stop the data step; the job then still deploys the code, with the committed data.
 
 The script errors below therefore no longer stop the run on their own; they show up in that list, and the step keeps
 yesterday's data until it is fixed:
