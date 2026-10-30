@@ -67,7 +67,6 @@ async function pace(url) {
 
 // A site that refused every try is not tried again for DOWN_FOR_MS, by this script or a later one of the run (a mark in
 // VP_CACHE_DIR): each download would otherwise wait out the same 150 s, and a few of those reach the job's timeout.
-// tools/run.mjs waits longer than this before its second try, so the second try asks the site again.
 export const DOWN_FOR_MS = 3 * 60 * 1000;
 const downHere = new Map();
 const downMark = host => CACHE_DIR && path.join(CACHE_DIR, `down-${host}`);
@@ -249,7 +248,7 @@ export async function fetchArDataset(page, id, name) {
 // again, checked against its fingerprint and cited as it was, with its own download time. Nothing else changes.
 // One version per run: once a script falls back for a source, a mark in VP_CACHE_DIR makes every later script asking for
 // it use the same copy without trying the site (votes.json and parties.json must cite the same Informação Base, or
-// summary.mjs stops). tools/run.mjs reads the marks: it runs those scripts again after the last step, and reports them.
+// summary.mjs stops). tools/run.mjs reads the marks to report them; the daily job's 13:00 run asks the site again.
 let publishedReceipts = null; // source id → every receipt the published data carries for it
 function publishedReceipt(id) {
   if (!publishedReceipts) {
@@ -318,7 +317,7 @@ export async function fetchOrKept(id, get) {
   const copy = await lastCopy(id);
   if (!copy) throw err ?? unreachable(new Error(`${id}: an earlier script of this run read its last copy, which is no longer readable`));
   markKept(id, copy.receipt);
-  console.log(`::warning title=Last copy: ${id}::${err ? `${err.cause?.code ?? err.message}. ` : 'Same copy as an earlier script of this run. '}${id} is read from its copy downloaded ${copy.receipt.fetchedAt}; tools/run.mjs tries the site again after the last step.`);
+  console.log(`::warning title=Last copy: ${id}::${err ? `${err.cause?.code ?? err.message}. ` : 'Same copy as an earlier script of this run. '}${id} is read from its copy downloaded ${copy.receipt.fetchedAt}; the 13:00 run asks the site again.`);
   return { ...copy, kept: true };
 }
 

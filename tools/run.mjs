@@ -9,11 +9,10 @@
  *      later scripts read the earlier ones' output from there, never from an older run.
  *      VP_CACHE_DIR makes every script reuse the bytes of a URL already downloaded this run,
  *      so a file used by two scripts is one version, cited by one receipt;
- *   2. any script fails → stops, web/public/data is untouched, .data-next/ is kept to inspect.
- *      Except an optional step (budget, contracts: sources outside Parliament): its published outputs are
- *      kept as they were and the run goes on; listed in .data-skipped.md, so the job still turns red.
- *      Same for a required step that failed (`keeps`), when there is a published copy to keep. Either kind is run
- *      again after the last step ("Second try"), with every step that read its outputs;
+ *   2. a script fails → its published outputs are kept as they were and the run goes on; listed in .data-skipped.md,
+ *      so the job turns red after the deploy. Only a required step with no published copy (a first run) stops the run.
+ *      A source whose site cannot be reached is read from its last copy inside the scripts (lib/official.mjs
+ *      fetchOrKept), so most outages never fail a step; they are listed in the same report.
  *      A file that reads fine but changed much more than usual does not fail: the scripts publish it
  *      with flags, gathered here into flags.json (the site's notice) and .data-flags.md (the job's issue);
  *   3. all passed → keeps a new copy of an official file only when the data we publish changed.
@@ -44,51 +43,41 @@ const BIG = ['--max-old-space-size=4096']; // the Iniciativas and Atividade file
 // Order matters: budget.mjs reads parties.json and votes.json (its Iniciativas copy);
 // deputies-activity.mjs reads deputies.json (parties.mjs) and votes.json (votes.mjs);
 // summary.mjs reads parties.json, votes.json and activity.json (no download).
-// `optional`: what the step writes (files or folders under the data folder). Its sources (dados.gov.pt, Eurostat)
-// are not Parliament's: if it fails, the published copy of those outputs is kept and the rest of the run goes on.
-// No later step reads them, so keeping yesterday's copy changes nothing else.
+// `outputs`: what the step writes (files or folders under the data folder). If the step fails, for any reason (a file that
+// changed shape, a check of ours refusing its inputs, an outage with no last copy), the published copy of those outputs is
+// kept and the run goes on; their receipts point at raw/ copies already in place. A later step then reads yesterday's
+// copy; summary.mjs refuses two versions of one source, and then keeps its own published copy too.
+// `required`: later steps read its outputs, so with no published copy to fall back on (a first run) the run stops.
 // `what` is only for the log: it says, in the job output, what the step is doing and where its data comes from.
-// `keeps`: what a required step writes. A site that cannot be reached is mostly absorbed inside the scripts (each source
-// falls back to its last copy, lib/official.mjs fetchOrKept). If the step still fails — an outage with no copy, a file
-// that changed shape, a check of ours that refuses its inputs — the published copy of those outputs is used and the run
-// goes on, the same way as an optional step: listed in .data-skipped.md, the job turns red after the deploy, and the
-// step is tried again after the last one. Their receipts point at raw/ copies already in place. What still stops the
-// run: no published copy to fall back on (a first run), and the checks after the steps (one legislature, receipts).
-// `reads`: the files of earlier steps a step builds on. A step that failed is tried once more after the last one (see
-// "Second try"); when that works, every step that read its outputs is run again, so the run is still one download.
 const STEPS = [
-  { script: 'parties.mjs', args: [], keeps: ['parties.json', 'deputies.json', 'logos'], what: 'parties, deputies and seats (parlamento.pt: Informação Base + Composição de Órgãos)' },
-  { script: 'votes.mjs', args: BIG, keeps: ['votes.json', 'activity.json', 'percurso.json'], what: 'initiatives and their votes (parlamento.pt: Iniciativas)' },
-  { script: 'budget.mjs', args: BIG, optional: ['budget.json'], reads: ['parties.json', 'votes.json'], what: 'State Budget figures (Parliament votes + Eurostat/dados.gov.pt)' },
-  // Budget amendments by party (D1.1): reads parties.json. Parliament's file, but a step of its own: a state it does not know
-  // stops it, and the published copy is kept rather than the whole run.
-  { script: 'amendments.mjs', args: [], optional: ['orcamento-alteracoes.json'], reads: ['parties.json'], what: 'budget amendments by party (parlamento.pt)' },
-  { script: 'contracts.mjs', args: BIG, optional: ['contratos'], what: 'public contracts (Portal BASE zips, monthly refresh)' },
+  { script: 'parties.mjs', args: [], required: true, outputs: ['parties.json', 'deputies.json', 'logos'], what: 'parties, deputies and seats (parlamento.pt: Informação Base + Composição de Órgãos)' },
+  { script: 'votes.mjs', args: BIG, required: true, outputs: ['votes.json', 'activity.json', 'percurso.json'], what: 'initiatives and their votes (parlamento.pt: Iniciativas)' },
+  { script: 'budget.mjs', args: BIG, outputs: ['budget.json'], what: 'State Budget figures (Parliament votes + Eurostat/dados.gov.pt)' },
+  { script: 'amendments.mjs', args: [], outputs: ['orcamento-alteracoes.json'], what: 'budget amendments by party (parlamento.pt)' },
+  { script: 'contracts.mjs', args: BIG, outputs: ['contratos'], what: 'public contracts (Portal BASE zips, monthly refresh)' },
   // The pages and figures built from the same zips (same VP_CACHE_DIR, same bytes). Writes web/public/derived (outside this folder swap);
   // only the receipts of its zips come here, so their raw copies are kept and archived.
-  { script: 'derived.mjs', args: BIG, optional: ['derived-sources.json'], what: 'company pages, Agenda, Barómetro (built from the contracts zips)' },
-  // Open tenders (D8, Oportunidades): daily, since deadlines are days away. IMPIC's notice files, not Parliament's: optional.
-  { script: 'concursos.mjs', args: BIG, optional: ['concursos.json'], what: 'open tenders (IMPIC notices)' },
-  { script: 'summary.mjs', args: [], keeps: ['summary.json'], reads: ['parties.json', 'votes.json', 'activity.json'], what: 'site summary (no download: reads the files above)' },
-  { script: 'glossary.mjs', args: [], keeps: ['glossary.json'], what: 'glossary (parlamento.pt glossary page)' },
-  { script: 'deputies-activity.mjs', args: BIG, keeps: ['deputados'], reads: ['deputies.json', 'votes.json', 'activity.json'], what: 'each deputy\'s activity (parlamento.pt: Atividade)' },
-  // Influência (hearings, audiences, opinions, consultations; the EU register). New screens that nothing else reads:
-  // a file they cannot read keeps their published copy rather than stopping the whole run.
-  { script: 'influence.mjs', args: BIG, optional: ['influencia.json'], reads: ['parties.json'], what: 'Influência: hearings, audiences, opinions, consultations' },
-  { script: 'eu-register.mjs', args: BIG, optional: ['registo-ue.json'], what: 'EU transparency register' },
+  { script: 'derived.mjs', args: BIG, outputs: ['derived-sources.json'], what: 'company pages, Agenda, Barómetro (built from the contracts zips)' },
+  // Open tenders (D8, Oportunidades): daily, since deadlines are days away.
+  { script: 'concursos.mjs', args: BIG, outputs: ['concursos.json'], what: 'open tenders (IMPIC notices)' },
+  { script: 'summary.mjs', args: [], required: true, outputs: ['summary.json'], what: 'site summary (no download: reads the files above)' },
+  { script: 'glossary.mjs', args: [], required: true, outputs: ['glossary.json'], what: 'glossary (parlamento.pt glossary page)' },
+  { script: 'deputies-activity.mjs', args: BIG, required: true, outputs: ['deputados'], what: 'each deputy\'s activity (parlamento.pt: Atividade)' },
+  { script: 'influence.mjs', args: BIG, outputs: ['influencia.json'], what: 'Influência: hearings, audiences, opinions, consultations' },
+  { script: 'eu-register.mjs', args: BIG, outputs: ['registo-ue.json'], what: 'EU transparency register' },
   // Plain-language summaries of law texts (E3), made by AI and checked in code. Last: nothing reads them, and a first fill
   // waits for a Message Batch. The only step that gets the API key (`keys`); every other step runs without it.
-  { script: 'resumos.mjs', args: BIG, optional: ['resumos.json'], keys: ['ANTHROPIC_RELATOR_API_KEY'], what: 'AI summaries of law texts (Anthropic API over the official PDFs)' }
+  { script: 'resumos.mjs', args: BIG, outputs: ['resumos.json'], keys: ['ANTHROPIC_RELATOR_API_KEY'], what: 'AI summaries of law texts (Anthropic API over the official PDFs)' }
 ];
 // Secrets only some steps need: removed from every other step's environment.
 const STEP_SECRETS = new Set(STEPS.flatMap(s => s.keys ?? []));
 const fmtSecs = ms => `${Math.round(ms / 1000)}s`;
-// An optional step that exits with this code has nothing new to build (contracts.mjs between monthly refreshes):
+// A step that exits with this code has nothing new to build (contracts.mjs between monthly refreshes):
 // its published outputs are kept, without a warning.
 const KEEP_PUBLISHED = 3;
 const SKIPPED_REPORT = '.data-skipped.md'; // read by .github/workflows/deploy-prod.yml ("Report kept data"); not published
 
-/** Replaces a failed or skipped optional step's outputs in staging with the published ones (nothing, if none were). */
+/** Replaces a failed or skipped step's outputs in staging with the published ones (nothing, if none were). */
 function keepPublished(outputs) {
   for (const rel of outputs) {
     fs.rmSync(path.join(STAGING, rel), { recursive: true, force: true });
@@ -105,140 +94,60 @@ fs.rmSync(CACHE, { recursive: true, force: true });
 
 const timings = []; // for the table printed at the end (and on the failure path)
 const printTimings = () => console.log(`\nSteps of this run:\n${timings.map(t => `  ${t.result.padEnd(24)} ${t.script.padEnd(24)} ${t.took}`).join('\n')}`);
-const outputsOf = step => step.optional ?? step.keeps ?? [];
-
-/**
- * Runs one script into staging. Returns 'ok' (fresh outputs), 'nothing-new' (published outputs kept, no warning),
- * or { kept } (it failed, its published outputs are in staging; `kept` is the line for the job report).
- * A required step with no published copy to keep (a first run) stops the run here.
- * `soft` (a re-run of a step that already built once this run): any failure returns { kept } and touches nothing;
- * the caller puts the first build back.
- */
-function runStep(step, i, pass = '', { soft = false } = {}) {
-  const tag = `[${i + 1}/${STEPS.length}${pass}] ${step.script}`;
+const failedOptional = []; // lines for the job report (.data-skipped.md)
+for (const [i, step] of STEPS.entries()) {
+  const tag = `[${i + 1}/${STEPS.length}] ${step.script}`;
   // ::group:: makes each script a collapsible block in the GitHub log, with the title always visible.
-  console.log(`\n::group::── ${tag} — ${step.what}${step.optional ? ' (optional: a failure keeps the published copy)' : ' (required: a failure keeps the published copy and is tried again)'}`);
+  console.log(`\n::group::── ${tag} — ${step.what} (a failure keeps the published copy)`);
   const t0 = Date.now();
   const env = { ...process.env, VP_OUT_DIR: STAGING, VP_CACHE_DIR: CACHE };
   for (const k of STEP_SECRETS) if (!step.keys?.includes(k)) delete env[k];
   const res = spawnSync(process.execPath, [...step.args, path.join(ROOT, 'tools', step.script)], { stdio: 'inherit', env });
   const took = fmtSecs(Date.now() - t0);
   const code = res.status ?? res.signal;
-  const script = step.script + pass;
   // A failed script's own error is inside the group; leave the group open on failure so it is not hidden.
   if (res.status === 0) {
     console.log('::endgroup::');
     console.log(`✔ ${tag} done in ${took}`);
-    timings.push({ script, result: 'ok', took });
-    return 'ok';
+    timings.push({ script: step.script, result: 'ok', took });
+    continue;
   }
-  if (step.optional && res.status === KEEP_PUBLISHED) {
+  if (res.status === KEEP_PUBLISHED) {
     console.log('::endgroup::');
-    keepPublished(step.optional);
-    console.log(`↷ ${tag}: nothing new to build, keeps the published ${step.optional.join(', ')} (${took}).`);
-    timings.push({ script, result: 'nothing new (kept)', took });
-    return 'nothing-new';
+    keepPublished(step.outputs);
+    console.log(`↷ ${tag}: nothing new to build, keeps the published ${step.outputs.join(', ')} (${took}).`);
+    timings.push({ script: step.script, result: 'nothing new (kept)', took });
+    continue;
   }
-  if (soft) {
-    console.log('::endgroup::');
-    console.log(`::warning title=Re-run failed: ${tag}::${step.what} failed (exit ${code}) after ${took}. This run's first build of it is kept.`);
-    timings.push({ script, result: 'FAILED (first build kept)', took });
-    return { kept: `${step.script}: re-run failed (exit ${code}), keeps this run's first build` };
-  }
-  if (step.optional) {
-    console.log('::endgroup::');
-    keepPublished(step.optional);
-    console.log(`::warning title=Optional step failed: ${tag}::${step.what} failed (exit ${code}) after ${took}. The published ${step.optional.join(', ')} is kept as it was; the rest of the run goes on, and the job turns red after the deploy.`);
-    timings.push({ script, result: 'FAILED (kept published)', took });
-    return { kept: `${step.script} (exit ${code})` };
-  }
-  if (step.keeps?.every(rel => fs.existsSync(path.join(LIVE_DIR, rel)))) {
+  if (!step.required || step.outputs.every(rel => fs.existsSync(path.join(LIVE_DIR, rel)))) {
     const why = res.status === UNREACHABLE ? 'site unreachable, no last copy' : `exit ${code}`;
     console.log('::endgroup::');
-    keepPublished(step.keeps);
-    console.log(`::warning title=Required step failed: ${tag}::${step.what} failed (${why}) after ${took}. The published ${step.keeps.join(', ')} is kept as it was; the rest of the run goes on, it is tried again after the last step, and the job turns red after the deploy.`);
-    timings.push({ script, result: res.status === UNREACHABLE ? 'UNREACHABLE (kept)' : 'FAILED (kept published)', took });
-    return { kept: `${step.script} (${why}; published data kept)` };
+    keepPublished(step.outputs);
+    failedOptional.push(`${step.script} (${why})`);
+    console.log(`::warning title=Step failed: ${tag}::${step.what} failed (${why}) after ${took}. The published ${step.outputs.join(', ')} is kept as it was; the rest of the run goes on, and the job turns red after the deploy.`);
+    timings.push({ script: step.script, result: 'FAILED (kept published)', took });
+    continue;
   }
   console.log('::endgroup::');
   fs.rmSync(CACHE, { recursive: true, force: true });
-  timings.push({ script, result: 'FAILED (run stopped)', took });
+  timings.push({ script: step.script, result: 'FAILED (run stopped)', took });
   printTimings();
-  console.log(`::error title=Data step failed: ${step.script}::${step.what} failed (exit ${code}) after ${took}. Scroll up to the "${tag}" block for the script's own error. web/public/data is unchanged; the site keeps yesterday's data.`);
+  console.log(`::error title=Data step failed: ${step.script}::${step.what} failed (exit ${code}) after ${took}, and there is no published copy to keep. Scroll up to the "${tag}" block for the script's own error. web/public/data is unchanged.`);
   console.error(`\n${step.script} failed (exit ${code}). web/public/data not changed; this run's partial output is in .data-next/.`);
   process.exit(1);
 }
-
-const kept = new Map(); // script → why its published outputs are in this run (the job report)
-let lastFailureAt = 0;
-for (const [i, step] of STEPS.entries()) {
-  const r = runStep(step, i);
-  if (r.kept) { kept.set(step.script, r.kept); lastFailureAt = Date.now(); }
+// Sources read from their last copy (lib/official.mjs fetchOrKept leaves a mark per source): published. A recent copy is
+// only a warning: the Tribunal Constitucional refuses GitHub's runners most mornings and its register changes a few times
+// a year, so a red job every day would say nothing. A copy older than COPY_STALE_DAYS turns the job red: the site has not
+// been reached for that long. The 13:00 run of the daily job asks the site again.
+const COPY_STALE_DAYS = 7;
+for (const f of fs.existsSync(CACHE) ? fs.readdirSync(CACHE).filter(f => /^kept-.+\.json$/.test(f)) : []) {
+  const m = JSON.parse(fs.readFileSync(path.join(CACHE, f), 'utf8'));
+  const days = Math.floor((Date.now() - Date.parse(m.copyOf)) / 86_400_000);
+  const line = `${m.id}: site unreachable, read from its copy of ${m.copyOf.slice(0, 10)}, ${days} day(s) old (${m.scripts.join(', ')})`;
+  if (days > COPY_STALE_DAYS) failedOptional.push(line);
+  else console.log(`::warning title=Last copy: ${m.id}::${line}`);
 }
-
-/* ------------------------------------------------------------------ *
- * 2a. Second try: what failed or read a last copy is run once more, after the last step
- * ------------------------------------------------------------------ */
-// Sites refuse GitHub's runners for minutes, then answer again: the rest of the run is the wait, topped up to RETRY_GAP_MS
-// (longer than DOWN_FOR_MS, so every site is asked again). Two kinds of step run again:
-//   - failed: its published outputs are in staging; a pass replaces them;
-//   - on a copy: it built fine, but a source came from its last copy (fetchOrKept's marks in VP_CACHE_DIR). The marks are
-//     cleared first, so the first of them to run asks the site again and the others share what it got (one version per run).
-// A step that now has fresh outputs makes every later step that read them run again (`reads`), on the same downloads.
-// A re-run that fails puts that step's first build back.
-const RETRY_GAP_MS = 5 * 60 * 1000;
-const RETRY_STASH = path.join(ROOT, '.data-retry');
-/** fetchOrKept's marks: { id, copyOf, at, scripts } for each source read from its last copy this run. */
-const copyMarks = () => fs.existsSync(CACHE)
-  ? fs.readdirSync(CACHE).filter(f => /^kept-.+\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(CACHE, f), 'utf8')))
-  : [];
-const onCopy = marks => {
-  const by = new Map(); // script → source ids it read from their last copy
-  for (const m of marks) for (const s of m.scripts) by.set(s, [...(by.get(s) ?? []), m.id]);
-  return by;
-};
-const firstCopies = copyMarks();
-const usedCopy = onCopy(firstCopies);
-for (const m of firstCopies) lastFailureAt = Math.max(lastFailureAt, m.at);
-if (kept.size || usedCopy.size) {
-  const wait = lastFailureAt + RETRY_GAP_MS - Date.now();
-  console.log(`\n── Second try of ${[...new Set([...kept.keys(), ...usedCopy.keys()])].join(', ')}${wait > 0 ? `, in ${fmtSecs(wait)}` : ''}`);
-  if (wait > 0) await new Promise(r => setTimeout(r, wait));
-  for (const f of fs.readdirSync(CACHE).filter(f => /^(kept|down)-/.test(f))) fs.rmSync(path.join(CACHE, f));
-  const fresh = new Set(); // outputs rebuilt from today's files by this pass
-  const recovered = [];
-  for (const [i, step] of STEPS.entries()) {
-    const failed = kept.has(step.script);
-    const rebuild = !failed && (usedCopy.has(step.script) || step.reads?.some(rel => fresh.has(rel)));
-    if (!failed && !rebuild) continue;
-    fs.rmSync(RETRY_STASH, { recursive: true, force: true });
-    for (const rel of rebuild ? outputsOf(step) : []) {
-      if (fs.existsSync(path.join(STAGING, rel))) fs.cpSync(path.join(STAGING, rel), path.join(RETRY_STASH, rel), { recursive: true });
-    }
-    const r = runStep(step, i, failed ? ' (retry)' : ' (re-run)', { soft: rebuild });
-    const stillOnCopy = copyMarks().some(m => m.scripts.includes(step.script));
-    if (r === 'ok' && !stillOnCopy) outputsOf(step).forEach(rel => fresh.add(rel));
-    if (failed && !r.kept) { kept.delete(step.script); recovered.push(step.script); }
-    else if (failed) kept.set(step.script, `${r.kept}, twice`);
-    else if (r === 'ok') { if (usedCopy.has(step.script) && !stillOnCopy) recovered.push(step.script); }
-    else {
-      for (const rel of outputsOf(step)) {
-        fs.rmSync(path.join(STAGING, rel), { recursive: true, force: true });
-        if (fs.existsSync(path.join(RETRY_STASH, rel))) fs.cpSync(path.join(RETRY_STASH, rel), path.join(STAGING, rel), { recursive: true });
-      }
-      kept.set(step.script, usedCopy.has(step.script)
-        ? `${step.script}: re-run failed; keeps this run's first build, made on the last copy of ${usedCopy.get(step.script).join(', ')}`
-        : r.kept);
-    }
-  }
-  fs.rmSync(RETRY_STASH, { recursive: true, force: true });
-  // Still on a copy after the second try: published, and reported.
-  for (const [script, ids] of onCopy(copyMarks())) {
-    if (!kept.has(script)) kept.set(script, `${script}: ${ids.join(', ')} read from the last copy (site unreachable on both tries)`);
-  }
-  console.log(recovered.length ? `Second try recovered ${recovered.join(', ')}.` : 'Second try recovered nothing.');
-}
-const failedOptional = [...kept.values()];
 printTimings();
 fs.rmSync(CACHE, { recursive: true, force: true });
 // derived.mjs builds without a stage that failed (the EU funds) rather than failing whole, and lists it in its index.json: only an
