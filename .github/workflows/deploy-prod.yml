@@ -194,13 +194,14 @@ jobs:
           GH_REPO: ${{ github.repository }}
 
       # An optional data step (budget, contracts) failed: the site was deployed with the rest of today's data and
-      # yesterday's copy of those pages. Fail the job here, after the deploy, so GitHub and Healthchecks still alert.
-      - name: '10/10 · Fail if an optional data step was skipped (runs after the deploy)'
+      # yesterday's copy of those pages. Same when parlamento.pt could not be reached for a required step (run.mjs `ifUnreachable`).
+      # Fail the job here, after the deploy, so GitHub and Healthchecks still alert.
+      - name: '10/10 · Fail if a data step kept yesterday''s data (runs after the deploy)'
         id: kept
         if: ${{ !inputs.skip_data }}
         run: |
           [ -s .data-skipped.md ] || exit 0
-          echo "::error::Optional data steps failed; their published data was kept:"
+          echo "::error::Data steps failed or their site was unreachable; their published data was kept:"
           cat .data-skipped.md
           exit 1
 

@@ -44,8 +44,8 @@ Three rules hold across all of it:
 
 | Script | Output | What it does |
 |---|---|---|
-| `run.mjs` | `.data-next/` → `web/public/data/` | Runs every data script; the published data is replaced only if **all** passed |
-| `lib/official.mjs` | – | Finds the current legislature on parlamento.pt (never hard-coded), downloads with retry, keeps an untouched copy named by its fingerprint, records the receipt and keys every `source` reference to it |
+| `run.mjs` | `.data-next/` → `web/public/data/` | Runs every data script; the published data is replaced only if **all** required ones passed. A step that failed (optional, or required with its site unreachable, exit 4) keeps its published outputs and is tried once more after the last step, at least 5 min after the failure; when that works, the steps that read its outputs (`reads`) run again on the same downloads. Kept data turns the job red after the deploy |
+| `lib/official.mjs` | – | Finds the current legislature on parlamento.pt (never hard-coded), downloads with retry (a refused or timed-out connection, 403/408/429/5xx, or parlamento.pt's "Caminho não encontrado" outage page after every retry = exit 4, "unreachable"; anything else = exit 1), keeps an untouched copy named by its fingerprint, records the receipt and keys every `source` reference to it |
 | `parties.mjs` | `parties.json`, `logos/` | Tribunal Constitucional party register joined with Parliament's groups, deputies and leaders |
 | `votes.mjs` (+ `lib/activity.mjs`, `lib/stages.mjs`) | `votes.json`, `activity.json`, `percurso.json` | Every first-reading vote; each group's initiatives, approval and agreement; each initiative's stage (short form on every vote and initiative) and its whole route (`percurso.json`, ~60 KB gzipped, read only by `/iniciativa/:id` and `/votacao/:id`). Initiatives the rules cannot read are left out with `unreadable`; over 1% (min 10) stops the run. A phase name the stage rule does not know: one `unreadable` flag per name, the phase shown without a stage |
 | `deputies-activity.mjs` | `deputados/<id>.json`, `deputados/shared.json` | Each deputy's initiatives, questions, speeches, roles |
