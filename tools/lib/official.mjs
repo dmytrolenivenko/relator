@@ -39,13 +39,14 @@ export const UNREACHABLE = 4;
 const SITE_DOWN_STATUS = new Set([403, 408, 429, 500, 502, 503, 504]);
 /** Marks an error as "the site was not there"; the exit code below reads the mark, also through a wrapping error's `cause`. */
 const unreachable = err => Object.assign(err, { unreachable: true });
-const isUnreachable = err => !!err && (err.unreachable || isUnreachable(err.cause));
+export const isUnreachable = err => !!err && (err.unreachable || isUnreachable(err.cause));
 process.on('uncaughtException', err => {
   console.error(err);
   if (isUnreachable(err)) console.error(`\nUnreachable site, not a parse error: exit ${UNREACHABLE} (tools/run.mjs keeps this step's published data).`);
   process.exit(isUnreachable(err) ? UNREACHABLE : 1);
 });
 
+const fmtAgo = since => `${Math.round((Date.now() - since) / 1000)} s`;
 const DOWNLOAD_TIMEOUT_MS = 5 * 60 * 1000; // a stalled connection fails (and is retried) instead of hanging the run
 // Set by tools/run.mjs: within one run, a URL is downloaded once and every later script reads the
 // same bytes, so parties.mjs and votes.mjs cite the same version of the files they share.
@@ -64,10 +65,32 @@ async function pace(url) {
   lastHit.set(host, Date.now());
 }
 
+// A site that refused every try is not tried again for DOWN_FOR_MS, by this script or a later one of the run (a mark in
+// VP_CACHE_DIR): each download would otherwise wait out the same 150 s, and a few of those reach the job's timeout.
+// tools/run.mjs waits longer than this before its second try, so the second try asks the site again.
+export const DOWN_FOR_MS = 3 * 60 * 1000;
+const downHere = new Map();
+const downMark = host => CACHE_DIR && path.join(CACHE_DIR, `down-${host}`);
+function downSince(host) {
+  const mark = downMark(host);
+  return downHere.get(host) ?? (mark && fs.existsSync(mark) ? Number(fs.readFileSync(mark, 'utf8')) : 0);
+}
+function markDown(host) {
+  downHere.set(host, Date.now());
+  if (!CACHE_DIR) return;
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+  fs.writeFileSync(downMark(host), String(Date.now()));
+}
+
 /** Fetch with a browser-like user agent (some parlamento.pt pages return less without one), a timeout, two retries on an HTTP error and four on a failed connection. */
 export async function download(url) {
   const cached = CACHE_DIR && path.join(CACHE_DIR, sha256(url));
   if (cached && fs.existsSync(cached)) return fs.readFileSync(cached);
+  const host = new URL(url).host;
+  const since = downSince(host);
+  if (Date.now() - since < DOWN_FOR_MS) {
+    throw unreachable(new Error(`${host} refused every try ${fmtAgo(since)} ago: ${url} not tried again yet`));
+  }
   for (let attempt = 1; ; attempt++) {
     try {
       await pace(url);
@@ -88,7 +111,12 @@ export async function download(url) {
       // fetch() reports a dead connection as "fetch failed" with the socket error as `cause`, a timeout as TimeoutError.
       // Anything else without a status (a malformed URL) is our bug: not a network failure, and not "unreachable".
       const network = err.status === undefined && (err.name === 'TimeoutError' || err.cause !== undefined);
-      if (attempt >= (network ? NETWORK_TRIES : 3)) throw network || SITE_DOWN_STATUS.has(err.status) ? unreachable(err) : err;
+      if (attempt >= (network ? NETWORK_TRIES : 3)) {
+        if (!network && !SITE_DOWN_STATUS.has(err.status)) throw err;
+        // Only a host that took no connection at all: an HTTP error is about one file, the next may be served.
+        if (network) markDown(host);
+        throw unreachable(err);
+      }
       // Rate-limited: retrying in seconds only hits it again.
       const wait = err.status === 429 ? RATE_LIMITED_WAIT_MS : network ? NETWORK_WAIT_MS * attempt : 2000 * attempt;
       console.log(`↻ ${url}: ${err.cause?.code ?? err.message} (tentativa ${attempt}); nova tentativa em ${wait / 1000} s`);
@@ -200,14 +228,98 @@ export async function arFolder(page) {
   return { legislature, files, page: `${AR}/Cidadania/Paginas/${page}.aspx` };
 }
 
-/** Download an AR dataset of the current legislature, keep it, return { receipt, data }. */
+/** Download an AR dataset of the current legislature, keep it, return { receipt, data } (`kept`: from its last copy, see fetchOrKept). */
 export async function fetchArDataset(page, id, name) {
-  const ds = await arDataset(page);
-  const buf = await download(ds.url);
-  const receipt = keepRaw(ds.fileName, buf, {
-    id, name, page: ds.page, url: ds.url, legislature: ds.legislature, licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
+  const { buf, receipt, kept } = await fetchOrKept(id, async () => {
+    const ds = await arDataset(page);
+    const buf = await download(ds.url);
+    return { buf, receipt: keepRaw(ds.fileName, buf, {
+      id, name, page: ds.page, url: ds.url, legislature: ds.legislature, licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
+    }) };
   });
-  return { receipt, data: parseJson(buf), legislature: ds.legislature };
+  return { receipt, data: parseJson(buf), legislature: receipt.legislature, kept };
+}
+
+/* ------------------------------------------------------------------ *
+ * The last copy, when a site cannot be reached
+ * ------------------------------------------------------------------ */
+// Official sites refuse GitHub's runners for minutes at a time (parlamento.pt 28 Oct 2026, the Tribunal Constitucional
+// 29–30 Oct: every connection refused for 150 s). Every file the site publishes is backed by a copy we keep (raw/, and
+// the archive, which is ours and public): when the site cannot be reached, the copy the published data cites is read
+// again, checked against its fingerprint and cited as it was, with its own download time. Nothing else changes.
+// One version per run: once a script falls back for a source, a mark in VP_CACHE_DIR makes every later script asking for
+// it use the same copy without trying the site (votes.json and parties.json must cite the same Informação Base, or
+// summary.mjs stops). tools/run.mjs reads the marks: it runs those scripts again after the last step, and reports them.
+let publishedReceipts = null; // source id → every receipt the published data carries for it
+function publishedReceipt(id) {
+  if (!publishedReceipts) {
+    publishedReceipts = new Map();
+    const walk = sub => fs.existsSync(path.join(LIVE_DIR, sub)) ? fs.readdirSync(path.join(LIVE_DIR, sub), { withFileTypes: true }).flatMap(e => {
+      const rel = path.join(sub, e.name);
+      if (e.isDirectory()) return e.name === 'raw' || e.name === 'logos' ? [] : walk(rel);
+      return e.name.endsWith('.json') && rel !== 'archive.json' && rel !== 'history.json' ? [rel] : [];
+    }) : [];
+    for (const rel of walk('')) {
+      let data;
+      try { data = JSON.parse(fs.readFileSync(path.join(LIVE_DIR, rel), 'utf8')); } catch { continue; }
+      for (const s of data.sources ?? []) {
+        const base = s.id.split(':')[0];
+        if (!publishedReceipts.has(base)) publishedReceipts.set(base, []);
+        publishedReceipts.get(base).push(s);
+      }
+    }
+  }
+  // The version most published files cite; between equals, the newest download.
+  const count = new Map();
+  for (const s of publishedReceipts.get(id) ?? []) count.set(s.sha256, (count.get(s.sha256) ?? 0) + 1);
+  return (publishedReceipts.get(id) ?? []).sort((a, b) => count.get(b.sha256) - count.get(a.sha256) || b.fetchedAt.localeCompare(a.fetchedAt))[0] ?? null;
+}
+
+/** The bytes behind the published receipt of `id` (raw/, else the archive), checked by fingerprint; null when there are none. */
+async function lastCopy(id) {
+  const old = publishedReceipt(id);
+  if (!old?.copy) return null;
+  const local = localCopy(old.copy);
+  let buf = fs.existsSync(local) ? fs.readFileSync(local) : null;
+  if (!buf) {
+    const archiveFile = path.join(LIVE_DIR, 'archive.json');
+    const archived = fs.existsSync(archiveFile) ? JSON.parse(fs.readFileSync(archiveFile, 'utf8')).files?.[old.sha256] : null;
+    if (!archived) return null;
+    try { buf = await download(archived); } catch { return null; }
+  }
+  if (sha256(buf) !== old.sha256) return null;
+  fs.mkdirSync(path.dirname(local), { recursive: true });
+  fs.writeFileSync(local, buf);
+  return { buf, receipt: { ...old, id } };
+}
+
+const keptMark = id => CACHE_DIR && path.join(CACHE_DIR, `kept-${id}.json`);
+function markKept(id, receipt) {
+  const mark = keptMark(id);
+  if (!mark) return;
+  const script = path.basename(process.argv[1] ?? '');
+  const was = fs.existsSync(mark) ? JSON.parse(fs.readFileSync(mark, 'utf8')) : { id, copyOf: receipt.fetchedAt, at: Date.now(), scripts: [] };
+  if (!was.scripts.includes(script)) was.scripts.push(script);
+  fs.mkdirSync(CACHE_DIR, { recursive: true });
+  fs.writeFileSync(mark, JSON.stringify(was));
+}
+
+/**
+ * Source `id` from `get()` (downloads and keeps it: → { buf, receipt }), or, when its site cannot be reached, from the
+ * copy the published data cites. Returns { buf, receipt, kept }. Anything but an unreachable site still throws; so does
+ * an unreachable site with no copy to fall back on (exit UNREACHABLE: tools/run.mjs keeps the step's published outputs).
+ */
+export async function fetchOrKept(id, get) {
+  const mark = keptMark(id);
+  let err;
+  if (!mark || !fs.existsSync(mark)) {
+    try { return { ...(await get()), kept: false }; } catch (e) { if (!isUnreachable(e)) throw e; err = e; }
+  }
+  const copy = await lastCopy(id);
+  if (!copy) throw err ?? unreachable(new Error(`${id}: an earlier script of this run read its last copy, which is no longer readable`));
+  markKept(id, copy.receipt);
+  console.log(`::warning title=Last copy: ${id}::${err ? `${err.cause?.code ?? err.message}. ` : 'Same copy as an earlier script of this run. '}${id} is read from its copy downloaded ${copy.receipt.fetchedAt}; tools/run.mjs tries the site again after the last step.`);
+  return { ...copy, kept: true };
 }
 
 /** A value plus where it came from. This is what the site's source chips render. */

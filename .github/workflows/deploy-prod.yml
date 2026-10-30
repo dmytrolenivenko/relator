@@ -14,6 +14,9 @@ name: Deploy PROD (release + daily data)
 on:
   schedule:
     - cron: '0 5 * * *'
+    # Catch-up: a morning run that kept yesterday's copy of something (a site down on both tries) gets it fresh here.
+    # Same data as the morning = nothing to commit (run.mjs `changed`); the `data` group queues it behind a running one.
+    - cron: '0 13 * * *'
   workflow_dispatch:
     inputs:
       accept_data_drop:

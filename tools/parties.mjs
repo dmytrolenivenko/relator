@@ -21,7 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { logFlags } from './lib/flags.mjs';
-import { OUT_DIR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, versionDay, writeOut } from './lib/official.mjs';
+import { OUT_DIR, LIVE_DIR, fetchOrKept, isUnreachable, ACCEPT_DATA_DROP, warnAccepted, AR, AR_LICENCE, AR_LICENCE_URL, download, keepRaw, decode, assertDecoded, arDataset, fetchArDataset, parseJson, sha256, fact, versionDay, writeOut } from './lib/official.mjs';
 import { buildDeputies } from './lib/deputies.mjs';
 
 const LOGO_DIR = path.join(OUT_DIR, 'logos');
@@ -40,15 +40,22 @@ const slugOf = code => code.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 /* ------------------------------------------------------------------ *
  * 3. Tribunal Constitucional — every legally registered party
  * ------------------------------------------------------------------ */
+// The Tribunal Constitucional's site refuses GitHub's runners for minutes at a time (29–30 Oct 2026). When it cannot be
+// reached, the register is read from its last copy (fetchOrKept) and the logos are the published ones: the register
+// changes a few times a year, and every Parliament file is still today's.
+let registerFromCopy = false;
 async function readRegister() {
-  const buf = await download(TC_LIST);
-  const receipt = keepRaw('tc-partidos.html', buf, {
-    id: 'tc-registo',
-    name: 'Tribunal Constitucional · Lista de Partidos',
-    page: TC_LIST,
-    url: TC_LIST,
-    licence: 'A página oficial não indica licença'
+  const { buf, receipt, kept } = await fetchOrKept('tc-registo', async () => {
+    const buf = await download(TC_LIST);
+    return { buf, receipt: keepRaw('tc-partidos.html', buf, {
+      id: 'tc-registo',
+      name: 'Tribunal Constitucional · Lista de Partidos',
+      page: TC_LIST,
+      url: TC_LIST,
+      licence: 'A página oficial não indica licença'
+    }) };
   });
+  registerFromCopy = kept;
 
   // Read each table row on its own: rows carry stray HTML comments and extra notes,
   // so one big regex silently skips some of them.
@@ -98,20 +105,25 @@ const currentOf = list => (list || []).filter(isCurrent)
   .sort((x, y) => (y.sioDtInicio || '').localeCompare(x.sioDtInicio || ''))[0];
 
 async function readParliament() {
-  const base = await arDataset('DAInformacaoBase');
-  const baseBuf = await download(base.url);
-  const baseReceipt = keepRaw(base.fileName, baseBuf, {
-    id: 'ar-base', name: 'Assembleia da República · Informação Base',
-    page: base.page, url: base.url, legislature: base.legislature,
-    licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
+  // The same receipts votes.mjs makes (fetchArDataset): one version of each file per run, also when it is the last copy.
+  const { receipt: baseReceipt, buf: baseBuf } = await fetchOrKept('ar-base', async () => {
+    const base = await arDataset('DAInformacaoBase');
+    const buf = await download(base.url);
+    return { buf, receipt: keepRaw(base.fileName, buf, {
+      id: 'ar-base', name: 'Assembleia da República · Informação Base',
+      page: base.page, url: base.url, legislature: base.legislature,
+      licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
+    }) };
   });
 
-  const orgaos = await arDataset('DAComposicaoOrgaos');
-  const orgaosBuf = await download(orgaos.url);
-  const orgaosReceipt = keepRaw(orgaos.fileName, orgaosBuf, {
-    id: 'ar-orgaos', name: 'Assembleia da República · Composição de Órgãos',
-    page: orgaos.page, url: orgaos.url, legislature: orgaos.legislature,
-    licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
+  const { receipt: orgaosReceipt, buf: orgaosBuf } = await fetchOrKept('ar-orgaos', async () => {
+    const orgaos = await arDataset('DAComposicaoOrgaos');
+    const buf = await download(orgaos.url);
+    return { buf, receipt: keepRaw(orgaos.fileName, buf, {
+      id: 'ar-orgaos', name: 'Assembleia da República · Composição de Órgãos',
+      page: orgaos.page, url: orgaos.url, legislature: orgaos.legislature,
+      licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
+    }) };
   });
 
   const info = parseJson(baseBuf);
@@ -156,7 +168,7 @@ async function readParliament() {
     if (active && role && party) leaders[party] = { id: String(m.depCadId), name: m.depNomeParlamentar };
   }
 
-  return { receipts: [baseReceipt, orgaosReceipt], legislature: base.legislature, groups, deputies, leaders, noCurrentStatus };
+  return { receipts: [baseReceipt, orgaosReceipt], legislature: baseReceipt.legislature, groups, deputies, leaders, noCurrentStatus };
 }
 
 /* ------------------------------------------------------------------ *
@@ -177,8 +189,30 @@ function assertImage(buf, url) {
   }
 }
 
+/** The published logo for this image address, if its file is here and still has its fingerprint. */
+function publishedLogo(url) {
+  const livePartiesFile = path.join(LIVE_DIR, 'parties.json');
+  if (!fs.existsSync(livePartiesFile)) return null;
+  const logo = JSON.parse(fs.readFileSync(livePartiesFile, 'utf8')).parties.map(p => p.logo).find(l => l?.sourceUrl === url);
+  const file = logo && path.join(LIVE_DIR, logo.path.slice('data/'.length));
+  if (!file || !fs.existsSync(file) || sha256(fs.readFileSync(file)) !== logo.sha256) return null;
+  fs.mkdirSync(LOGO_DIR, { recursive: true });
+  fs.copyFileSync(file, path.join(LOGO_DIR, path.basename(file)));
+  return { path: logo.path, sourceUrl: logo.sourceUrl, sha256: logo.sha256 };
+}
+
 async function keepLogo(code, url) {
-  const buf = await download(url);
+  // Register read from its copy = the Tribunal's site is down: each logo would wait out the same 150 s of retries.
+  const kept = registerFromCopy && publishedLogo(url);
+  if (kept) return kept;
+  let buf;
+  try { buf = await download(url); } catch (err) {
+    // The site went away between the register and this logo: the published one, if this address had one.
+    const published = isUnreachable(err) && publishedLogo(url);
+    if (!published) throw err;
+    console.log(`::warning title=Logo from its published copy::${url}: ${err.cause?.code ?? err.message}`);
+    return published;
+  }
   assertImage(buf, url);
   const ext = path.extname(new URL(url).pathname) || '.png';
   const file = `${slugOf(code)}${ext}`;

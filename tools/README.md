@@ -33,8 +33,24 @@ Every script stops with an error, and writes nothing, when it cannot read the wh
 
 ## When the daily PROD job stops
 
-The job stops (red in Actions, email from GitHub; the site keeps its last good data) when a file can't be
-read in full or a rule shown to readers is no longer true:
+A step that stops no longer stops the run. In order:
+
+1. **Each download** retries (5 tries over 150 s on a refused connection). A site that refused every try is not asked
+   again for 3 min (`DOWN_FOR_MS`).
+2. **Each source** whose site cannot be reached is read from the copy the published data cites (raw/, else
+   `arquivo.relator.pt`), checked by SHA-256 and cited with its own download date (`fetchOrKept` in
+   `lib/official.mjs`). Every script of the run then uses that same copy, so no two files cite two versions of one file.
+3. **Each step** that still fails, for any reason, keeps its published outputs (`optional` / `keeps` in `run.mjs`).
+4. **Second try**, after the last step and at least 5 min later: failed steps, and steps that read a last copy, run
+   again; when one now gets fresh data, every step that read its outputs (`reads`) runs again too.
+5. **13:00 UTC catch-up run**: whatever was still on yesterday's data at 05:00.
+
+Whatever is still on yesterday's data after that is deployed with the rest and listed in `.data-skipped.md`: the job
+turns red after the deploy. Only a step with no published copy (a first run) or the checks after the steps (one
+legislature, every value backed by a receipt) stop the run.
+
+The script errors below therefore no longer stop the run on their own; they show up in that list, and the step keeps
+yesterday's data until it is fixed:
 
 | Stop | Meaning | What to do |
 |---|---|---|

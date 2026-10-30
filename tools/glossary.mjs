@@ -14,23 +14,26 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { logFlags } from './lib/flags.mjs';
-import { LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, download, keepRaw, decode, assertDecoded, versionDay, writeOut } from './lib/official.mjs';
+import { LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, download, fetchOrKept, keepRaw, decode, assertDecoded, versionDay, writeOut } from './lib/official.mjs';
 
 const GLOSSARY_URL = 'https://www.parlamento.pt/Paginas/Glossario.aspx';
 
-const buf = await download(GLOSSARY_URL);
 // The page's ids, security token and cache timestamp change on every request, so its bytes never
 // repeat. tools/run.mjs keeps the previous copy while the definitions stay the same.
-const receipt = keepRaw('ar-glossario.html', buf, {
-  id: 'ar-glossario',
-  name: 'Assembleia da República · Glossário',
-  page: GLOSSARY_URL,
-  url: GLOSSARY_URL,
-  licence: 'A página oficial não indica licença',
-  note: 'A página oficial muda partes técnicas (identificadores, um código de segurança e a hora em que foi gerada) a cada pedido. ' +
-    'Por isso uma cópia descarregada hoje nunca tem esta impressão digital, mesmo sem nenhuma definição ter mudado. ' +
-    'A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara o texto das definições. ' +
-    'Só guardamos uma cópia nova quando o texto muda.'
+// parlamento.pt unreachable: the copy the published glossary cites (fetchOrKept).
+const { buf, receipt } = await fetchOrKept('ar-glossario', async () => {
+  const buf = await download(GLOSSARY_URL);
+  return { buf, receipt: keepRaw('ar-glossario.html', buf, {
+    id: 'ar-glossario',
+    name: 'Assembleia da República · Glossário',
+    page: GLOSSARY_URL,
+    url: GLOSSARY_URL,
+    licence: 'A página oficial não indica licença',
+    note: 'A página oficial muda partes técnicas (identificadores, um código de segurança e a hora em que foi gerada) a cada pedido. ' +
+      'Por isso uma cópia descarregada hoje nunca tem esta impressão digital, mesmo sem nenhuma definição ter mudado. ' +
+      'A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara o texto das definições. ' +
+      'Só guardamos uma cópia nova quando o texto muda.'
+  }) };
 });
 
 /** Text of an HTML fragment: <br> = line break, tags removed, spaces inside a line collapsed. */
