@@ -1,56 +1,55 @@
 {
-  "generatedAt": "2026-10-30T18:34:55.748Z",
+  "generatedAt": "2026-10-31T10:39:52.181Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
     "deputies": [],
     "src": {
-      "source": "ar-base:6d404745f1f3",
+      "source": "ar-base:9e2320d189db",
       "field": "Deputados[].DepSituacao",
       "rule": "Deputados sem nenhuma situação registada (DepSituacao) em vigor na data de geração (nenhuma em vigor nessa data): o ficheiro não indica a situação atual. Não são contados nos lugares. Mostra-se a última situação registada e a sua data de fim, sem alterações."
     }
   },
   "sources": [
     {
-      "id": "tc-registo:a7720eaffc9e",
+      "id": "tc-registo:9910e4d72083",
       "name": "Tribunal Constitucional · Lista de Partidos",
       "page": "https://www.tribunalconstitucional.pt/tc/partidos.html",
       "url": "https://www.tribunalconstitucional.pt/tc/partidos.html",
       "licence": "A página oficial não indica licença",
       "fileName": "tc-partidos.html",
-      "copy": "data/raw/a7720eaffc9e-tc-partidos.html",
-      "bytes": 61822,
-      "sha256": "a7720eaffc9eb628c69f0174196c7438340c39eb1417ccf01abe83d64d9720a3",
-      "fetchedAt": "2026-10-30T14:37:45.605Z",
-      "copiedAt": "2026-10-29T17:46:10.586Z"
+      "copy": "data/raw/9910e4d72083-tc-partidos.html",
+      "bytes": 61810,
+      "sha256": "9910e4d72083ebd066dc67bd282188ada213ccdc25e45d67b459b3c70bc4f00c",
+      "fetchedAt": "2026-10-31T10:39:20.657Z"
     },
     {
-      "id": "ar-base:6d404745f1f3",
+      "id": "ar-base:9e2320d189db",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=ZyBalsQAK%2fopnBPLJsyNG4hbWzzHF5QbaI17H%2blatS%2bepRC2uSeymfwVajsu8bdwD32dGUhIauK4h4BgIpYKLdhmv8IpNWySq%2beEHm2G6DuKJl33LoiV1Y8mwMO3QSJuo7L3BOJjcjcoOUjo4nFMo%2f%2bRfpEocDZuonmP5jwZBft5g9auHFuaB3NBqNianuLEYhcZU63JFgQRAI5fSZfiLuM6ZOqF5YmN8CZ18FzrVIFE8dpdiIVS8GYmkxnJmm6RYD3SyOvLh%2fh9TVSVWRZqNDKDmMqOpKNpP%2f9kAPk1%2bHzCFpKb9ry3jvEkPECOzDtqg%2bpkje6Fbe2jiRCP8PT6OdQgNNIHKYwrVFmvAMJolMR0tXw9HwxsjIUtSnk16Yp2%2fxZV0PrLBNpCymcDfbPhoyn5Mwf50YeFQbDmCXFRkrA%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=amLxpQFf9hjFL9wRDAXsQd%2f7M4TuHf6qz89Irntsu4YpWcqyx%2bKL9v%2bRvVlRZ9ar8PcJAjsr7DKGB7MqGrm5fiiO42CRmiYnLLHir%2bAg2240C1JO4Et3M5taC8yOmNQbjhGZb9%2fSPGvfmh3GmdpecQPmTk2ua1nnIlfCEl5A3hXyrvLtidd9cuG1fccG7HW4oRGxk1XQp6%2f9HdhAfBmGVuqV1c34VKCFvK4m77AHGtruQwg%2bQKT4npoPdQa7m1MKcYj9IQFh4RgTEzU7j6aetC461WRGzD%2fpwqZg6vG2sSNQzC2VF7wDIZuiiukmKZ49Wox2wd%2bDJ%2bEF8tkIv00XmbVmP%2bjLyy88FwtKx43K2BT9Kov0fih3PJscNOyuKpfMaYEzy2mRmTzF42cfIHO9XjyMgtLfN00uKfZ2GR%2f0%2fZI%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "InformacaoBaseXVII_json.txt",
-      "copy": "data/raw/6d404745f1f3-InformacaoBaseXVII_json.txt",
-      "bytes": 565866,
-      "sha256": "6d404745f1f31095d3decce3a321a7925ffadd151ebcd8b252fd0deaab8ae04d",
-      "fetchedAt": "2026-10-30T18:34:40.223Z"
+      "copy": "data/raw/9e2320d189db-InformacaoBaseXVII_json.txt",
+      "bytes": 565872,
+      "sha256": "9e2320d189db5dc1b32b3d05358f158f38485c7f692d844619d206c135553281",
+      "fetchedAt": "2026-10-31T10:39:24.229Z"
     },
     {
-      "id": "ar-orgaos:85a79e0321ae",
+      "id": "ar-orgaos:e727f5950b08",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=4bl082JJzfnOyV0muGWqM23e1l9wKX3tFm%2fDXaGNZAgXUTZw6Nu07cFar9%2bLwr6XvtVKGnw5NTgKMVI126mzrVzues1zxnPsvknguLW1GltS0olrhsZxfWQJ2Z7gryr3fS30RmEGzJjmrL%2brYfXfZK9cF%2bMyMhMtzEJMAAXXY3wLHNhuNv%2fO7qBD9SqQ2TZvk%2b7iAa2Yer6nV97rmmZPCIJz%2bXQFW1TfkQKznx4CPWGFUWkQaQAC3y%2fM20%2fKG%2fovz7QczMoYCjMacN89Z50YFn0ASpf2HNUngjOC%2bApinfKTRXO1miPo9daiMV6uaUJgWqUEnQGwGbFi4NwJEkoV3XxFU4YwNPstJhcpYOz08MM8Dg6hitB5%2fvdSbX%2fAlsVIAMXj5V%2b7K7d7KY9J6utGas%2bamGpTNsSjiswJNirDdlrb9bZoncMacRpxPc3XhCTx&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=VW1m7GbpQi0aa6okLBOPgvEHA1vT5H%2bESZyaeGwld65Zfx25Y1VYOHt79YKDSnvctHzBDtzE%2fDCLEbgNQH8xIji%2bs4nyoRnp1%2ft4O6FdYDqqO9y%2bcjpaM5%2bIrwmtEtPUyJhj8Tu1aavOXkCKS17HeFBS5VRNGcYu2%2fresyixq77aypcqEelYl6umY9QXK4sTFDd3P81ds3h0FhhV7g0Fe3pQwA2808Wa6R%2bbdWQGPxXGuRq89mTKcrFkvlkbJ%2bIBAV61dwdmvbkgciL7BFeQeSaJpECeIMB%2fU7hK%2bsOLxaQ1IgMqAS9zgoKLalk%2f%2fxD8YMjGOL7GxVTFjLRymkDKvdyPnj3cXA5dnWtgxMVUAF43QUcPwLEhHNmo%2fILCGZhtO983Vbg57tiaoxGDDcX1F92yyw8NjYISylBNPZ%2bvgpg%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "OrgaoComposicaoXVII_json.txt",
-      "copy": "data/raw/85a79e0321ae-OrgaoComposicaoXVII_json.txt",
-      "bytes": 5315257,
-      "sha256": "85a79e0321ae563fbadf1eef379f34509e393830d3d8a3de5cf5ca349433e98a",
-      "fetchedAt": "2026-10-30T18:34:55.654Z"
+      "copy": "data/raw/e727f5950b08-OrgaoComposicaoXVII_json.txt",
+      "bytes": 5322452,
+      "sha256": "e727f5950b08c9896cc98803c1134672fd25bb55498086e1314560d115c2d5e6",
+      "fetchedAt": "2026-10-31T10:39:29.015Z"
     }
   ],
   "parties": [
@@ -61,14 +60,14 @@
       "name": {
         "value": "Partido Social Democrata",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "PPD/PSD",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -76,7 +75,7 @@
       "officialName": {
         "value": "Partido Social Democrata",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -84,7 +83,7 @@
       "registeredOn": {
         "value": "1975-01-17",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"17-01-1975\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -95,7 +94,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/psd.gif",
         "sha256": "7136dba19ab248827b2c353aa1a94868656fb65297355bb0112bcf1ae26de30b",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -103,7 +102,7 @@
       "seats": {
         "value": 89,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PSD. Suplentes e suspensos não contam."
         }
@@ -111,7 +110,7 @@
       "leader": {
         "value": "Hugo Soares",
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -414,7 +413,7 @@
         },
         {
           "id": "9357",
-          "name": "Paulo Marcelo",
+          "name": "Paulo Lopes Marcelo",
           "district": "Lisboa",
           "status": "Efetivo Temporário"
         },
@@ -654,7 +653,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -666,14 +665,14 @@
       "name": {
         "value": "Chega",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "CH",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -681,7 +680,7 @@
       "officialName": {
         "value": "CHEGA",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -689,7 +688,7 @@
       "registeredOn": {
         "value": "2019-04-09",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"09-04-2019\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -700,7 +699,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/chega.png",
         "sha256": "227a2b010c5fd893a42062cdfcf9058609a2a435ba2888171f5116486cd262cd",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -708,7 +707,7 @@
       "seats": {
         "value": 60,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é CH. Suplentes e suspensos não contam."
         }
@@ -716,7 +715,7 @@
       "leader": {
         "value": "Pedro Pinto",
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1085,7 +1084,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1097,14 +1096,14 @@
       "name": {
         "value": "Partido Socialista",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "PS",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1112,7 +1111,7 @@
       "officialName": {
         "value": "Partido Socialista",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1120,7 +1119,7 @@
       "registeredOn": {
         "value": "1975-02-01",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"01-02-1975\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1131,7 +1130,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/ps.gif",
         "sha256": "9f981a106d97e2a02d304d70e2ae786459965f0b0874f14d28b402f2e7d8926f",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1139,7 +1138,7 @@
       "seats": {
         "value": 58,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PS. Suplentes e suspensos não contam."
         }
@@ -1147,7 +1146,7 @@
       "leader": {
         "value": "Eurico Brilhante Dias",
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1504,7 +1503,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1516,14 +1515,14 @@
       "name": {
         "value": "Iniciativa Liberal",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "IL",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1531,7 +1530,7 @@
       "officialName": {
         "value": "Iniciativa Liberal",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1539,7 +1538,7 @@
       "registeredOn": {
         "value": "2017-12-13",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"13-12-2017\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1550,7 +1549,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/il.png",
         "sha256": "69f791e34e6d63c87a05d97093475d6bfd85a63f7c779d706fc1e37e5e42435e",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1558,7 +1557,7 @@
       "seats": {
         "value": 9,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é IL. Suplentes e suspensos não contam."
         }
@@ -1566,7 +1565,7 @@
       "leader": {
         "value": "Mário Amorim Lopes",
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1629,7 +1628,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1641,14 +1640,14 @@
       "name": {
         "value": "Livre",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "L",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1656,7 +1655,7 @@
       "officialName": {
         "value": "LIVRE",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1664,7 +1663,7 @@
       "registeredOn": {
         "value": "2014-03-19",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"19-03-2014\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1672,7 +1671,7 @@
       "registerNote": {
         "value": "[ex-Livre (L) e ex- Livre/Tempo de Avançar (L/TDA )]",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "nota junto à data de inscrição",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1682,7 +1681,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/livre.jpg",
         "sha256": "2c51b6d8e2d5c4f0e6a333ff8d399b8e26d21bb7489981a3c7690db26952c3da",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1690,7 +1689,7 @@
       "seats": {
         "value": 6,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é L. Suplentes e suspensos não contam."
         }
@@ -1698,7 +1697,7 @@
       "leader": {
         "value": "Isabel Mendes Lopes",
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1743,7 +1742,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1755,14 +1754,14 @@
       "name": {
         "value": "Partido Comunista Português",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "PCP",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1770,7 +1769,7 @@
       "officialName": {
         "value": "Partido Comunista Português",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1778,7 +1777,7 @@
       "registeredOn": {
         "value": "1974-12-26",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"26-12-1974\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1789,7 +1788,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/pcp1.gif",
         "sha256": "779fc561a7b24b4dc25ea1d2fae6b7e1de4787d9ca871b2975d77c3609734266",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1797,7 +1796,7 @@
       "seats": {
         "value": 3,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PCP. Suplentes e suspensos não contam."
         }
@@ -1805,7 +1804,7 @@
       "leader": {
         "value": "Paula Santos",
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1832,7 +1831,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1844,14 +1843,14 @@
       "name": {
         "value": "Centro Democrático Social - Partido Popular",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "CDS-PP",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1859,7 +1858,7 @@
       "officialName": {
         "value": "CDS - Partido Popular",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1867,7 +1866,7 @@
       "registeredOn": {
         "value": "1975-01-13",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"13-01-1975\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1878,7 +1877,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/cds-pp.jpg",
         "sha256": "d9f352a95d312ea1d655de991301cc868957cd47ccb48d7157099ddf7ba0835e",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1886,7 +1885,7 @@
       "seats": {
         "value": 2,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é CDS-PP. Suplentes e suspensos não contam."
         }
@@ -1894,7 +1893,7 @@
       "leader": {
         "value": "Paulo Núncio",
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -1915,7 +1914,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -1927,14 +1926,14 @@
       "name": {
         "value": "Bloco De Esquerda",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "B.E.",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1942,7 +1941,7 @@
       "officialName": {
         "value": "Bloco de Esquerda",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1950,7 +1949,7 @@
       "registeredOn": {
         "value": "1999-03-24",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"24-03-1999\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1961,7 +1960,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/be.gif",
         "sha256": "be22eff4b6cc75fb467939d6d3e12fa916f6ad255f45fad79cc7621e34424132",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -1969,7 +1968,7 @@
       "seats": {
         "value": 1,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é BE. Suplentes e suspensos não contam."
         }
@@ -1977,7 +1976,7 @@
       "leader": {
         "value": null,
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Nenhum membro ativo com o cargo \"Líder de Grupo Parlamentar\" na data de geração."
         }
@@ -1992,7 +1991,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -2004,14 +2003,14 @@
       "name": {
         "value": "Pessoas-Animais-Natureza",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "PAN",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -2019,7 +2018,7 @@
       "officialName": {
         "value": "PESSOAS-ANIMAIS-NATUREZA",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -2027,7 +2026,7 @@
       "registeredOn": {
         "value": "2011-01-13",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"13-01-2011\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -2035,7 +2034,7 @@
       "registerNote": {
         "value": "[ex-Partido pelos Animais e pela Natureza (PAN)]",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "nota junto à data de inscrição",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -2045,7 +2044,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/pan.gif",
         "sha256": "1e5c5974023f5c394e8327e9f39686dc862be891ced57dd85e605d77b9d0153b",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -2053,7 +2052,7 @@
       "seats": {
         "value": 1,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é PAN. Suplentes e suspensos não contam."
         }
@@ -2061,7 +2060,7 @@
       "leader": {
         "value": "Inês de Sousa Real",
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -2076,7 +2075,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -2088,14 +2087,14 @@
       "name": {
         "value": "Juntos Pelo Povo",
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].nome"
         }
       },
       "registerCode": {
         "value": "JPP",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -2103,7 +2102,7 @@
       "officialName": {
         "value": "Juntos pelo Povo",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação",
           "rule": "Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -2111,7 +2110,7 @@
       "registeredOn": {
         "value": "2015-01-27",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"27-01-2015\". Guardada como ano-mês-dia. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -2122,7 +2121,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/jpp.png",
         "sha256": "91ed12fa5c1df1d41d932618892f775e93707133562ec7b6a632d5fc88ca59c6",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado. Linha do registo do Tribunal Constitucional encontrada pela sigla: as duas siglas em maiúsculas, sem pontos nem espaços, e a sigla do registo separada em \"/\" (ex.: \"PPD/PSD\" corresponde a \"PSD\", \"B.E.\" a \"BE\"). Valor copiado do registo, sem alterações."
         }
@@ -2130,7 +2129,7 @@
       "seats": {
         "value": 1,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "Deputados[] (DepSituacao, DepGP)",
           "rule": "Contagem de deputados cuja situação em vigor na data de geração (DepSituacao com início até essa data e sem data de fim ou com fim ainda não passado) começa por \"Efetivo\" e cujo último grupo registado (último elemento de DepGP) é JPP. Suplentes e suspensos não contam."
         }
@@ -2138,7 +2137,7 @@
       "leader": {
         "value": "Filipe Sousa",
         "src": {
-          "source": "ar-orgaos:85a79e0321ae",
+          "source": "ar-orgaos:e727f5950b08",
           "field": "ConferenciaLideres.HistoricoComposicao[]",
           "rule": "Membro ativo da Conferência de Líderes com o cargo \"Líder de Grupo Parlamentar\" sem data de fim."
         }
@@ -2153,7 +2152,7 @@
         }
       ],
       "deputiesSrc": {
-        "source": "ar-base:6d404745f1f3",
+        "source": "ar-base:9e2320d189db",
         "field": "Deputados[]",
         "rule": "Deputados com situação atual \"Efetivo…\", agrupados por círculo eleitoral (campo DepCPDes). O número ao lado de cada círculo é a contagem dos nomes listados; a situação (\"Efetivo Definitivo\", etc.) é a do campo DepSituacao do ficheiro de dados abertos, não a da página de deputados do site do Parlamento. Cada nome abre a página do deputado neste site."
       }
@@ -2165,28 +2164,28 @@
       "name": {
         "value": "Partido Popular Monárquico",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "PPM",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Partido Popular Monárquico",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "1975-02-17",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"17-02-1975\". Guardada como ano-mês-dia."
         }
@@ -2197,7 +2196,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/ppm20110412.png",
         "sha256": "80f21f5e6fc430648d3a4ff9cae4f48e8f8eac80169f49954cd6f333c20d7eb8",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2205,7 +2204,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PPM não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2222,28 +2221,28 @@
       "name": {
         "value": "Partido Comunista dos Trabalhadores Portugueses",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "PCTP/MRPP",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Partido Comunista dos Trabalhadores Portugueses",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "1975-02-18",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"18-02-1975\". Guardada como ano-mês-dia."
         }
@@ -2254,7 +2253,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/mrpp1.gif",
         "sha256": "8289eb89a7f71217e6822bb0a1c91e116f08fb73d4d3ba28784590ac7d928683",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2262,7 +2261,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PCTP/MRPP não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2279,28 +2278,28 @@
       "name": {
         "value": "Partido Ecologista \"Os Verdes\"",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "PEV",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Partido Ecologista \"Os Verdes\"",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "1982-12-15",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"15-12-1982\". Guardada como ano-mês-dia."
         }
@@ -2308,7 +2307,7 @@
       "registerNote": {
         "value": "[ex-MEP-PV]",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "nota junto à data de inscrição"
         }
       },
@@ -2317,7 +2316,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/verdes.gif",
         "sha256": "8a3ca5627705c7a66d80dab01b863dd53a213f0f5ecef0114a5b69e66006da73",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2325,7 +2324,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PEV não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2342,28 +2341,28 @@
       "name": {
         "value": "Partido da Terra",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "MPT",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Partido da Terra",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "1993-08-12",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"12-08-1993\". Guardada como ano-mês-dia."
         }
@@ -2374,7 +2373,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/terrareconstruido.gif",
         "sha256": "f56db18ca579910cff7d7858b79ea41f98da598602228eaa4f0586ec9f8cd68b",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2382,7 +2381,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla MPT não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2399,28 +2398,28 @@
       "name": {
         "value": "Partido Trabalhista Português",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "PTP",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Partido Trabalhista Português",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2009-07-01",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"01-07-2009\". Guardada como ano-mês-dia."
         }
@@ -2431,7 +2430,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/conteudo/files/partidos/ptp.png",
         "sha256": "ddcc509659a1651d26532e7fc4f8f94820d108af24b3bcdce6a4003e103570f7",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2439,7 +2438,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PTP não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2456,28 +2455,28 @@
       "name": {
         "value": "Movimento Alternativa Socialista",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "MAS",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Movimento Alternativa Socialista",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2013-07-29",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"29-07-2013\". Guardada como ano-mês-dia."
         }
@@ -2488,7 +2487,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/mas.png",
         "sha256": "1ecb6e9be60533c7bd5d5f500e1710090527765a48ae5086ae1ac10437039494",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2496,7 +2495,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla MAS não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2513,28 +2512,28 @@
       "name": {
         "value": "ALTERNATIVA DEMOCRÁTICA NACIONAL",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "ADN",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "ALTERNATIVA DEMOCRÁTICA NACIONAL",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2015-02-11",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"11-02-2015\". Guardada como ano-mês-dia."
         }
@@ -2542,7 +2541,7 @@
       "registerNote": {
         "value": "[ex- PDR – Partido Democrático Republicano)",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "nota junto à data de inscrição"
         }
       },
@@ -2551,7 +2550,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/adn.png",
         "sha256": "d624dc0f65b2e67cb592fe033899d2941e24a279e8cb0dfd091733aa5b967ada",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2559,7 +2558,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla ADN não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2576,28 +2575,28 @@
       "name": {
         "value": "Nós, Cidadãos!",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "NC",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Nós, Cidadãos!",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2015-06-23",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"23-06-2015\". Guardada como ano-mês-dia."
         }
@@ -2608,7 +2607,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/nos.png",
         "sha256": "7defa58309d3c2aeb77aeab86179a5719091d7485865cae9e2c7264dea819011",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2616,7 +2615,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla NC não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2633,28 +2632,28 @@
       "name": {
         "value": "(A)TUA",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "A)T",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "(A)TUA",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2015-07-13",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"13-07-2015\". Guardada como ano-mês-dia."
         }
@@ -2662,7 +2661,7 @@
       "registerNote": {
         "value": "[ex-PURP]",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "nota junto à data de inscrição"
         }
       },
@@ -2671,7 +2670,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/a_tua.png",
         "sha256": "55e19c5e0c638524a9f0c1790161ae09140b3f2772879f98a043eeae783d806a",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2679,7 +2678,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla A)T não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2696,28 +2695,28 @@
       "name": {
         "value": "Reagir Incluir Reciclar",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "R.I.R.",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Reagir Incluir Reciclar",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2019-05-30",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"30-05-2019\". Guardada como ano-mês-dia."
         }
@@ -2728,7 +2727,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/rir.png",
         "sha256": "590982b4a9b47dc83a495592952899bdefbde51ca38f64cea7d49437274099b9",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2736,7 +2735,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla R.I.R. não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2753,28 +2752,28 @@
       "name": {
         "value": "Volt Portugal",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "VP",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Volt Portugal",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2020-06-25",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"25-06-2020\". Guardada como ano-mês-dia."
         }
@@ -2785,7 +2784,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/vp.png",
         "sha256": "10a444ff2777359582278fcfa0ae8707e154b0873af5ec4ea1cbae5f86890951",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2793,7 +2792,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla VP não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2810,28 +2809,28 @@
       "name": {
         "value": "NOVA DIREITA",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "ND",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "NOVA DIREITA",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2024-01-09",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"09-01-2024\". Guardada como ano-mês-dia."
         }
@@ -2842,7 +2841,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/nd.png",
         "sha256": "a666ebbf97eb47a170527e70bbdf7885e4fe32da2f6a235d117f1b1c70748eed",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2850,7 +2849,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla ND não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2867,28 +2866,28 @@
       "name": {
         "value": "Partido Liberal Social",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "PLS",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Partido Liberal Social",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2025-03-11",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"11-03-2025\". Guardada como ano-mês-dia."
         }
@@ -2899,7 +2898,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/pls.png",
         "sha256": "42d49f7247a0446ab9d3982ebe5fce8b5ffc5c246254b713a150a57e79d6fd5b",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2907,7 +2906,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla PLS não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
@@ -2924,28 +2923,28 @@
       "name": {
         "value": "Trabalhadores Unidos",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registerCode": {
         "value": "TU",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "sigla"
         }
       },
       "officialName": {
         "value": "Trabalhadores Unidos",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "denominação"
         }
       },
       "registeredOn": {
         "value": "2026-07-21",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "data de inscrição",
           "rule": "No registo: \"21-07-2026\". Guardada como ano-mês-dia."
         }
@@ -2956,7 +2955,7 @@
         "sourceUrl": "https://www.tribunalconstitucional.pt/tc/content/files/partidos/tu.png",
         "sha256": "c8002a9680631f40548a7a89ee143315305f12bf7370b5d85e35d92ff3c59ef7",
         "src": {
-          "source": "tc-registo:a7720eaffc9e",
+          "source": "tc-registo:9910e4d72083",
           "field": "símbolo (imagem)",
           "rule": "Imagem descarregada do registo do Tribunal Constitucional e publicada sem alterações; a impressão digital (SHA-256) é a do ficheiro descarregado."
         }
@@ -2964,7 +2963,7 @@
       "seats": {
         "value": 0,
         "src": {
-          "source": "ar-base:6d404745f1f3",
+          "source": "ar-base:9e2320d189db",
           "field": "GruposParlamentares[].sigla",
           "rule": "A sigla TU não consta da lista GruposParlamentares[] do ficheiro Informação Base da legislatura atual (nenhuma sigla corresponde pela regra: maiúsculas, sem pontos nem espaços)."
         }
