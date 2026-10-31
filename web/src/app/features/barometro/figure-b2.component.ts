@@ -21,7 +21,7 @@ const lower = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
     @let it = file().items.B2;
     <vp-figure fid="b2" heading="Sem concurso: contratos e valor" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()"
                [showsCurrent]="true" [embeddable]="true" [embed]="embed()" [page]="page()" embedTitle="Barómetro: sem concurso, contratos e valor por tipo de contrato">
-      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" [tabsOnPhone]="true" (pick)="picked.set(+$event)" />
+      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" (pick)="picked.set(+$event)" />
       <vp-chart-bars orientation="horizontal" [groups]="groups()" [series]="series" [max]="100" [title]="chartTitle()" />
       <ul class="sentences">
         @for (r of rows(); track r.category) {

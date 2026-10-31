@@ -45,7 +45,8 @@ export class VotesComponent {
   private readonly activity = toSignal(inject(ActivityService).file$);
   readonly checkedFiles = computed(() => this.deputy() !== 'all' ? [this.file(), this.activity()] : [this.file()]);
 
-  readonly kind = signal<KindFilter>('lei');
+  /** Every type by default, everywhere (a plain /votacoes, a theme, a link from another page): the lede's count is the list's. */
+  readonly kind = signal<KindFilter>('todas');
   /** The theme filter (docs/design.md §6.6), and "no committee named", the one option of this list's own. */
   readonly themeF = signal<ThemeFilter>(NO_THEME_FILTER);
   readonly noCommittee = signal(false);
@@ -75,11 +76,11 @@ export class VotesComponent {
 
   /** How many filters differ from the defaults (shown on the phone's Filtros button). */
   readonly activeFilters = computed(() =>
-    [this.kind() !== 'lei', themeFilterOn(this.themeF()) || this.noCommittee(), this.month() !== 'all', this.result() !== 'all',
+    [this.kind() !== 'todas', themeFilterOn(this.themeF()) || this.noCommittee(), this.month() !== 'all', this.result() !== 'all',
       this.author() !== 'all', this.deputy() !== 'all', this.party() !== 'all', this.hideUnanimous(), !!this.query().trim(), !!(this.from() || this.to())].filter(Boolean).length);
 
   /** The phone's "Filtros (N)": only what is inside the panel (the type tabs sit above it). */
-  readonly panelFilters = computed(() => this.activeFilters() - (this.kind() !== 'lei' ? 1 : 0));
+  readonly panelFilters = computed(() => this.activeFilters() - (this.kind() !== 'todas' ? 1 : 0));
   /** The phone's sheet button: what is in the sheet (the search stays beside the button). */
   readonly sheetFilters = computed(() => this.panelFilters() - (this.query().trim() ? 1 : 0) - (this.from() || this.to() ? 1 : 0));
 
@@ -233,16 +234,16 @@ export class VotesComponent {
 
   /** The type tabs, with how many votes each holds. */
   readonly kindOptions = [
+    { key: 'todas', label: 'Todas' },
     { key: 'lei', label: 'Projetos e propostas de lei' },
-    { key: 'recomendacao', label: 'Projetos de resolução' },
-    { key: 'todas', label: 'Todas' }
+    { key: 'recomendacao', label: 'Projetos de resolução' }
   ];
 
   /**
    * Filters ↔ URL, as /iniciativas: ?tipo=…&tema=…&mes=…&resultado=…&autor=…&partido=…&posicao=…&com=…&sentido=…
    * &unanimes=nao&ordem=antigas&q=…&desde=…&ate=…, so Back, a reload or a copied link shows the same list.
-   * Links from other pages (a theme, a party's "Como vota", "Com quem vota", "Esta semana", Procurar) carry no
-   * tipo: they open every type. A value that is not an option of its filter is ignored.
+   * No tipo = every type, the default everywhere (so the lede's count is the list's). A value that is not an option of its
+   * filter is ignored.
    */
   private readonly route = inject(ActivatedRoute);
   constructor() {
@@ -253,40 +254,39 @@ export class VotesComponent {
       const p = route.snapshot.queryParamMap, get = (k: string) => p.get(k);
       // A real date only (2026-13-45 is ignored).
       const day = (x: string | null): x is string => !!x && /^\d{4}-\d{2}-\d{2}$/.test(x) && !isNaN(Date.parse(x)) && new Date(x).toISOString().slice(0, 10) === x;
-      let wide = false;
       const res = get('resultado');
       if (res === FINAL_APPROVED || res === 'Aprovado' || res === 'Rejeitado') this.result.set(res);
       const partido = get('partido'), posicao = get('posicao'), com = get('com'), sentido = get('sentido'), autor = get('autor');
       if (partido && f.parties.includes(partido)) {
-        this.party.set(partido); wide = true;
+        this.party.set(partido);
         if (this.positionOptions.some(o => o.key === posicao)) this.position.set(posicao!);
         if (com && com !== partido && f.parties.includes(com)) {
           this.other.set(com);
           if (sentido === 'mesmo' || sentido === 'diferente') this.sense.set(sentido);
         }
       }
-      if (autor && f.votes.some(v => v.authors.names.includes(autor))) { this.author.set(autor); wide = true; }
+      if (autor && f.votes.some(v => v.authors.names.includes(autor))) { this.author.set(autor); }
       const deputado = get('deputado');
-      if (deputado && /^\d+$/.test(deputado)) { this.deputy.set(deputado); wide = true; }
+      if (deputado && /^\d+$/.test(deputado)) { this.deputy.set(deputado); }
       const desde = get('desde'), ate = get('ate');
-      if (day(desde)) { this.from.set(desde); wide = true; }
-      if (day(ate)) { this.to.set(ate); wide = true; }
+      if (day(desde)) { this.from.set(desde); }
+      if (day(ate)) { this.to.set(ate); }
       const q = get('q');
-      if (q) { this.query.set(q); wide = true; }
+      if (q) { this.query.set(q); }
       // /tema/social/votacoes or ?tema=social&sub=saude; an old ?tema=<committee id> is read as the sub-theme of that committee.
       const tema = get('tema'), rt = themeFromRoute(route);
       this.themeFixed = rt.fixed;
-      if (tema === 'none' && !rt.fixed) { this.noCommittee.set(true); wide = true; }
+      if (tema === 'none' && !rt.fixed) { this.noCommittee.set(true); }
       else {
         const tf = rt.fixed || !tema ? rt.filter : readThemeFilter(f.themes.find(t => t.id === tema)?.name ?? tema, get('sub'));
-        if (themeFilterOn(tf)) { this.themeF.set(tf); wide = true; }
+        if (themeFilterOn(tf)) { this.themeF.set(tf); }
       }
       const mes = get('mes');
       if (mes && /^\d{4}-\d{2}$/.test(mes)) this.month.set(mes);
       if (get('unanimes') === 'nao') this.hideUnanimous.set(true);
       if (get('ordem') === 'antigas') this.newestFirst.set(false);
       const tipo = get('tipo');
-      this.kind.set(tipo === 'lei' || tipo === 'recomendacao' || tipo === 'todas' ? tipo : wide ? 'todas' : 'lei');
+      this.kind.set(tipo === 'lei' || tipo === 'recomendacao' ? tipo : 'todas');
       this.ready.set(true);
     });
   }
@@ -302,8 +302,7 @@ export class VotesComponent {
       unanimes: this.hideUnanimous() ? 'nao' : null, ordem: this.newestFirst() ? null : 'antigas',
       q: this.query().trim() || null, desde: this.from() || null, ate: this.to() || null
     };
-    // The type is written whenever anything else is, so a list read back never falls to the "every type" default by mistake.
-    const queryParams = { tipo: this.kind() !== 'lei' || Object.values(rest).some(x => x !== null) ? this.kind() : null, ...rest };
+    const queryParams = { tipo: this.kind() === 'todas' ? null : this.kind(), ...rest };
     // Outside the effect: navigating closes the receipt panel, a signal write effects may not do.
     queueMicrotask(() => this.router.navigate([], { queryParams, queryParamsHandling: 'merge', replaceUrl: true }));
   });
@@ -339,7 +338,7 @@ export class VotesComponent {
   }
 
   reset(): void {
-    this.kind.set('lei'); this.themeF.set(NO_THEME_FILTER); this.noCommittee.set(false); this.month.set('all'); this.result.set('all');
+    this.kind.set('todas'); this.themeF.set(NO_THEME_FILTER); this.noCommittee.set(false); this.month.set('all'); this.result.set('all');
     this.author.set('all'); this.deputy.set('all'); this.party.set('all'); this.position.set('all'); this.other.set('all'); this.sense.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');
     this.from.set(''); this.to.set('');
     this.limit.set(PAGE);

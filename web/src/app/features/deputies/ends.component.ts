@@ -25,10 +25,11 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
  * /votacoes and /iniciativas; the two counts open those deputies in the list below.
  */
 
+import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-ends',
   standalone: true,
-  imports: [SourceChipComponent, RevealDirective],
+  imports: [SourceChipComponent, RevealDirective, SwitchComponent],
   // Phones: a tap outside the tabs, or Escape, closes the open menu.
   host: { '(document:click)': 'outside($event)', '(document:keydown.escape)': 'menu.set(null)' },
   template: `
@@ -54,6 +55,13 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
             </span>
           }
         </div>
+        <!-- Phones: the group and its choice as two pickers on one row (vp-switch, docs/design.md §7.2); the tabs and chips are PC's. -->
+        @if (group(); as g) {
+          <div class="sw-row ph-sw">
+            <vp-switch label="Grupo" phone="sheet" [options]="groupOptions()" [value]="g.name" (pick)="pickGroupNamed($event)" />
+            @if (g.metrics.length > 1) { <vp-switch label="Medir" phone="sheet" [options]="metricOptions()" [value]="metric()" (pick)="metric.set($any($event))" /> }
+          </div>
+        }
         @if (group(); as g) {
           <div class="choice" role="group" [attr.aria-label]="g.name">
             @for (m of g.metrics; track m.key) {
@@ -209,9 +217,12 @@ export const lowerLabel = (label: string): string => label === 'Parlamento dos J
     .tip.tap { pointer-events: auto; cursor: pointer; }
     .tip .who { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .top10 { display: none; }
+    .ph-sw { display: none; }
     /* Phones: 8px per column, scrolled sideways; room on top for the card. */
     @media (max-width: 560px) {
-      /* The groups as plain tabs in one line that scrolls sideways; under them the group's choices as a row of chips that scrolls too. */
+      /* The tabs and chips give way to the two pickers (.ph-sw). */
+      .tabs, .choice { display: none; }
+      .ph-sw { display: grid; }
       .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
       .tabs::-webkit-scrollbar { display: none; }
       .tab { min-height: 44px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
@@ -308,6 +319,9 @@ export class EndsComponent {
   }
   /** The group whose buttons show: the one holding the chosen value. */
   readonly group = computed(() => this.groups().find(g => g.metrics.some(m => m.key === this.metric())) ?? this.groups()[0] ?? null);
+  readonly groupOptions = computed(() => this.groups().map(g => ({ key: g.name, label: g.name })));
+  readonly metricOptions = computed(() => (this.group()?.metrics ?? []).map(m => ({ key: m.key, label: m.label })));
+  pickGroupNamed(name: string): void { const g = this.groups().find(x => x.name === name); if (g) this.pickGroup(g); }
   readonly word = computed(() => this.metrics.find(m => m.key === this.metric())!);
   readonly label = computed(() => this.word().label);
   /** A label inside a sentence: lower case, except a proper name (Parlamento dos Jovens). */

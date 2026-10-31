@@ -5,10 +5,10 @@
 .wk-n, .wk-when b { font-variant-numeric: normal; }
 /* The round value the figure is about (20 000 €): its label stands out. */
 .wk-col.hi .wk-day { color: var(--ink); font-weight: 700; }
-/* The main chart: taller, wider columns; a kind of contract starts a new group (a gap before it). */
+/* The main chart: taller, wider columns; a kind of contract starts a new group (a spacer column before it, so every bar keeps the same width). */
 .wk-chart { height: 250px; }
 .wk-stack { max-width: 56px; }
-.wk-col.gs { margin-left: 18px; }
+.wk-sp { min-width: 0; }
 
 /* A run of columns (one kind of contract over the years) is named once, under its first column; the columns carry the year. */
 .wk-day { position: relative; }
@@ -34,3 +34,6 @@
 
 /* The site's theme control, switched off, beside the search (docs/design.md §6.6). */
 .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
+
+/* The subject chips inside the phone's Filtros sheet: 48px, as every control in a sheet (docs/design.md §10.5). */
+@media (max-width: 560px) { vp-filter-sheet.fs-open .choice button { min-height: 48px; } }

@@ -22,7 +22,7 @@ import { AR, OUT_DIR, download, fetchArDataset, fact, writeOut } from './lib/off
 import { parseLine } from './lib/vote-line.mjs';
 import {
   CATALOGUE_RULE, CHANGE_RULE, CONTRIBUTION_RULE, DIPLOMA_RULE, LAW_VOTE_RULE,
-  catalogueCheck, diplomasByInitiative, lawDocuments, lawVotes
+  catalogueCheck, diplomasByInitiative, lawDocuments, lawVotes, standingCounts
 } from './lib/law-outcome.mjs';
 import { STAGE_RULE, stageOf } from './lib/stages.mjs';
 import {
@@ -122,6 +122,7 @@ writeOut('influencia.json', {
   },
   parties: inParliament,
   committees,
+  counts: standingCounts(ini.data, atividades.legislature, stageOf, diplomas),
   initiatives: initiativeIndex(ini.data, used, stageOf),
   audicoes: audicoes.rows,
   audiencias: audiencias.rows,

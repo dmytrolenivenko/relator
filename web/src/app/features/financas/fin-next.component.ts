@@ -1,6 +1,9 @@
-import { Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, input } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { SECTIONS, SectionKey } from '../../core/sections';
+import { THEME_SCREENS, themeFromRoute } from '../../core/theme-route';
+import { themeFilterOn, themeFilterParams } from '../../core/themes';
 
 /** A link to another screen's view (with its query), said as the question it answers. */
 export interface FinLink { label: string; link: string; query?: Record<string, string>; fragment?: string }
@@ -8,7 +11,9 @@ export interface FinLink { label: string; link: string; query?: Record<string, s
 /**
  * The end of every Finanças screen, the same on all four: the other screens as the questions they answer (from core/sections.ts),
  * plus the few links this screen has into another one's view (`extra`, e.g. this category's contracts ending), then the sources
- * line. So the four screens read as one connected thing: from any answer, the next question is one click away.
+ * line. So the four screens read as one connected thing: from any answer, the next question is one click away. The theme travels
+ * (docs/design.md §6.6, as the strip's `carry`): ?tema=&sub= go with every link, and inside a theme page (/tema/:key/<screen>) a
+ * screen the theme page also has opens there, so a reader who chose Saúde stays in Saúde.
  */
 @Component({
   selector: 'vp-fin-next',
@@ -17,10 +22,10 @@ export interface FinLink { label: string; link: string; query?: Record<string, s
   template: `
     <nav class="hub-also" aria-label="Próximas perguntas">
       @for (x of extra(); track x.label) {
-        <a [routerLink]="x.link" [queryParams]="x.query ?? null" [fragment]="x.fragment">{{ x.label }}<span class="arr" aria-hidden="true"> ›</span></a>
+        <a [routerLink]="to(x.link)" [queryParams]="withTheme(x.query)" [fragment]="x.fragment">{{ x.label }}<span class="arr" aria-hidden="true"> ›</span></a>
       }
       @for (s of others(); track s.key) {
-        <a [routerLink]="s.link">{{ s.ask }}<span class="arr" aria-hidden="true"> ›</span></a>
+        <a [routerLink]="to(s.link)" [queryParams]="withTheme()">{{ s.ask }}<span class="arr" aria-hidden="true"> ›</span></a>
       }
     </nav>
     <p class="updated"><ng-content />{{ ' ' }}<a routerLink="/sobre" fragment="fontes">Ver todas as fontes</a></p>
@@ -43,4 +48,22 @@ export class FinNextComponent {
   readonly screen = input.required<string>();
   readonly extra = input<FinLink[]>([]);
   readonly others = computed(() => SECTIONS[this.section()].screens.filter(s => s.key !== this.screen()));
+
+  /* ---------- the theme travels with the links */
+  private readonly route = inject(ActivatedRoute);
+  private readonly qp = toSignal(this.route.queryParamMap);
+  private readonly pm = toSignal(this.route.paramMap);
+  private readonly theme = computed(() => { this.qp(); this.pm(); const t = themeFromRoute(this.route); return themeFilterOn(t.filter) ? { ...t, key: t.filter.theme } : null; });
+  /** /orcamento inside /tema/social/… → /tema/social/orcamento (a screen the theme page has); any other link as it is. */
+  to(link: string): string | string[] {
+    const t = this.theme(), path = link.replace(/^\//, '');
+    return t?.fixed && t.key && (THEME_SCREENS as readonly string[]).includes(path) ? ['/tema', t.key, path] : link;
+  }
+  /** A link's own query plus ?tema=&sub= (only ?sub= inside a theme page, where the path holds the theme). */
+  withTheme(q?: Record<string, string>): Record<string, string | null> | null {
+    const t = this.theme();
+    if (!t) return q ?? null;
+    const p = themeFilterParams(t.filter);
+    return { ...(q ?? {}), ...(t.fixed ? { sub: p.sub } : p) };
+  }
 }

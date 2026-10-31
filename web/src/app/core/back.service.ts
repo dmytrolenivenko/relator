@@ -16,7 +16,7 @@ const SECTION_LABEL: Record<string, string> = {
   '': 'Início', partidos: 'Partidos', deputados: 'Deputados', iniciativas: 'Iniciativas', votacoes: 'Votações',
   'vota-tu': 'Vota tu', procurar: 'Procurar', sobre: 'Sobre', parlamento: 'Parlamento', financas: 'Finanças', influencia: 'Influência',
   concorrencia: 'Concorrência', barometro: 'Concorrência', agenda: 'Agenda', orcamento: 'Orçamento', municipios: 'Municípios', mercado: 'Oportunidades',
-  contratos: 'Contratos', ministerios: 'Contratos', categorias: 'Contratos', empresas: 'Para empresas', entidades: 'Entidades', seguir: 'Seguidos', temas: 'Temas'
+  contratos: 'Contratos', ministerios: 'Contratos', categorias: 'Contratos', empresas: 'Para empresas', entidades: 'Entidades', seguir: 'Seguidos', temas: 'Temas', acompanhar: 'Acompanhar'
 };
 
 /** Detail pages and their fixed parent, used when the address does not say where the reader came from. */
@@ -28,7 +28,7 @@ const MAX_VOLTAR = 1500;
 /**
  * "← Voltar" without the browser history: the address remembers where the reader came from.
  *
- * A link clicked inside a page (not the header, the footer or this back link: those start a new section)
+ * A link clicked inside a page (not the header, the tab bar, the footer or this back link: those start a new section)
  * gives the new address ?voltar=<the previous address>. That address keeps its own
  * ?voltar, so going back again and again walks the whole way, survives a reload and can be shared.
  * Without ?voltar (opened from outside), a fixed parent: partido → Partidos, votação → Votações, a list
@@ -84,7 +84,10 @@ export class BackService {
     // Capture phase: runs before the router handles the click.
     document.addEventListener('click', e => {
       const t = e.target as Element | null;
-      this.clickedChrome = !!t?.closest?.('.masthead, footer, .page-back, vp-section-nav');
+      // The phone's tab bar too: a tab is a new start, never a step to come back from (it used to nest ?voltar= six deep).
+      // The page-top "Verificado" link too: it goes to the sources page like a menu item does, and used to leave "Início › Fontes" there
+      // while the same page opened from the tabs showed no trail.
+      this.clickedChrome = !!t?.closest?.('.masthead, footer, .page-back, vp-section-nav, .tabbar, .page-top');
       this.clickedCard = !!t?.closest?.('vp-section-nav .sn-card');
     }, true);
     this.router.events.subscribe(e => {

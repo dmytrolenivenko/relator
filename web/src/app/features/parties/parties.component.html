@@ -3,9 +3,8 @@
     <vp-parliament-tabs tab="partidos" />
     <p class="lede">
       <strong>{{ inParliament().length }}</strong> na lista do Parlamento
-      <vp-src [src]="groupsSrc()" label="Na lista de grupos parlamentares do Parlamento" [value]="inParliament().length" [verifyUrl]="groupsUrl" />
       · <strong>{{ outside().length }}</strong> registados fora dela
-      <vp-src [items]="othersItems()" title="Partidos registados fora da lista do Parlamento" />
+      <vp-src [items]="othersItems()" title="Partidos no Parlamento e registados fora dele" />
       <vp-info label="Sobre esta lista">
         A lista de grupos parlamentares do Parlamento na legislatura {{ d.legislature }} e os outros partidos registados no Tribunal Constitucional.
         Escolhe um partido para ver a sua página.
@@ -20,7 +19,7 @@
     <div class="section-head">
       <!-- The whole legislature; the recent weeks are the chart above. -->
       <h2 id="no-parlamento" tabindex="-1">No Parlamento <small>na legislatura {{ d.legislature }}</small></h2>
-      @if (metricSrc(); as s) { <vp-src [src]="s" [label]="metricLabel()" /> }
+      @if (rankItems().length) { <vp-src [items]="rankItems()" [title]="'No Parlamento, por ' + metricLabel().toLowerCase()" /> }
     </div>
     <!-- PC: the options as buttons; phones: the same in a dropdown (the buttons would wrap into three lines). -->
     <div class="choice sort wide" role="group" aria-label="Ordenar por">
@@ -40,7 +39,6 @@
     } @else {
       <p class="part-key" [attr.aria-label]="'Em cada barra: ' + k.left + ' à esquerda, ' + k.right + ' à direita'">
         {{ k.left }} <span class="sample" aria-hidden="true"><span class="cut"></span></span> {{ k.right }}
-        @if (splitSrc(); as src) { <vp-src [src]="src" [label]="metricLabel()" /> }
       </p>
     }
     <ol class="rank-list">
@@ -58,12 +56,11 @@
               <span class="rank-name">{{ p.code }} <span class="full">{{ p.name.value }}</span></span>
               <span class="rank-meta">
                 @if (p.leader?.value; as leader) { Líder parlamentar: {{ leader }} }
-                <vp-src [items]="parliamentCardItems(p)" [title]="p.name.value" />
               </span>
               @if (uncounted(p); as u) {
                 @if (u.length) {
                   <span class="uncounted">
-                    <b>Lugares não contados</b>&ngsp;<vp-src [items]="uncountedItems(u)" [title]="'Lugares não contados de ' + p.code" />:
+                    <b>Lugares não contados</b>:
                     o ficheiro oficial não indica a situação atual de {{ u.length }} {{ u.length === 1 ? 'deputado' : 'deputados' }} ({{ names(u) }}).
                   </span>
                 }
@@ -88,7 +85,7 @@
   </section>
 
   <section aria-labelledby="registados">
-    <div class="section-head"><h2 id="registados" tabindex="-1">Registados, fora da lista do Parlamento</h2></div>
+    <div class="section-head"><h2 id="registados" tabindex="-1">Registados, fora da lista do Parlamento</h2><vp-src [items]="registeredItems()" title="Registados, fora da lista do Parlamento" /></div>
     <p class="section-note">
       Estão inscritos na lista oficial do
       <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.
@@ -101,7 +98,6 @@
             <span class="reg-logo">@if (p.logo) { <img [src]="p.logo.path" [alt]="'Símbolo: ' + p.name.value" loading="lazy"> }</span>
             <span class="reg-who"><span><b>{{ p.code }}</b>&ngsp;<span class="reg-name">{{ p.name.value }}</span></span>
               <span class="reg-year">registado em {{ year(p.registeredOn?.value) }}</span></span>
-            <vp-src [items]="cardItems(p)" [title]="p.name.value" />
           </a>
         </li>
       }

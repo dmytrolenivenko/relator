@@ -20,7 +20,7 @@ export interface BarItem { key: string; label: string; value: number; text: stri
         <div #sky class="sky" vpReveal [style.max-width.px]="items().length * 28" [class.spot]="hover() !== null || !!selected()" role="group" [attr.aria-label]="label()"
           (pointermove)="track($event)" (pointerleave)="hover.set(null)" (click)="clickAt($event)">
           @for (b of items(); track b.key; let i = $index) {
-            <button type="button" class="bar" [class.hl]="hover() === i" [class.on]="b.key === selected()" [style.height.%]="h(b.value)" [style.background]="b.color ?? 'var(--green-2)'"
+            <button type="button" class="bar" [class.hl]="hover() === i" [class.on]="b.key === selected()" [style.height.%]="h(b.value)" [style.background]="b.color ?? 'var(--amount)'"
               [style.--gw]="hover() === i || b.key === selected() ? grow(b.value).w + 'px' : null" [style.--gh]="hover() === i || b.key === selected() ? grow(b.value).h + 'px' : null"
               [attr.aria-label]="b.label + ', ' + b.text" (focus)="hover.set(i)" (blur)="hover.set(null)"></button>
           }
@@ -50,6 +50,16 @@ export interface BarItem { key: string; label: string; value: number; text: stri
     .bar.hl, .bar.on, .bar:focus-visible { z-index: 2; outline: none; }
     .bar.hl::before, .bar.on::before, .bar.peeked::before, .bar:focus-visible::before { content: ""; position: absolute; left: 50%; bottom: 0; width: var(--gw, calc(100% + 6px)); height: var(--gh, calc(100% + 8px));
       transform: translateX(-50%); background: inherit; background-clip: border-box; border-radius: 3px 3px 0 0; pointer-events: none; }
+    /* Touch: the tapped bar grows in quickly (.1s) and settles back gently (.3s), the pace of the weekly charts; the others fade the
+       same way. Its grown copy is always there, the bar's own size at rest, so letting go can animate too. (PC hover stays instant:
+       it follows the pointer across the bars.) */
+    @media (hover: none) {
+      .bar { transition: opacity .3s ease; }
+      .sky:has(.bar.peeked) .bar:not(.peeked) { transition: opacity .1s ease-out; }
+      .bar::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 100%; height: 100%; transform: translateX(-50%); background: inherit;
+        border-radius: 2px 2px 0 0; pointer-events: none; transition: width .3s ease, height .3s ease; }
+      .bar.peeked::before { transition: width .1s ease-out, height .1s ease-out; }
+    }
     .tip { position: absolute; z-index: 5; display: grid; gap: 2px; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
       box-shadow: 0 6px 18px rgba(28, 38, 33, .16); font-size: 13px; color: var(--ink); white-space: nowrap; pointer-events: none;
       transform: translateX(-50%); transition: left .08s linear, bottom .08s linear; animation: tip-in .12s ease-out; }

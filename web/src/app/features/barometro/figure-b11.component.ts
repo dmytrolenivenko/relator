@@ -19,7 +19,7 @@ import { byCode, eurM, nf, pct, receiptItems, share, yearLabel } from './baromet
   template: `
     @let it = file().items.B11!;
     <vp-figure fid="b11" heading="Quando os contratos chegam ao Portal BASE" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="true" [page]="page()">
-      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" [tabsOnPhone]="true" (pick)="picked.set(+$event)" />
+      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" (pick)="picked.set(+$event)" />
       @if (v(); as x) {
         <div class="strip">
           @if (!x.partYear) {

@@ -7,7 +7,7 @@
  *
  * Runs last, after the data scripts (`npm run data` runs everything in order).
  *
- * For every official file and party logo referenced by web/public/data/**.json:
+ * For every official file and party logo referenced by web/public/data/**.json (except the initiative texts, see NOT_ARCHIVED):
  *   1. already in the archive, under any day (found by listing original/) → nothing to do: it was
  *      checked when uploaded and the lock keeps it as it was. No local copy needed, so a fresh
  *      machine (CI) only needs the copies it downloaded this run. Looked up by name, not by day:
@@ -121,13 +121,16 @@ const CONTENT_TYPES = { '.html': 'text/plain; charset=utf-8', '.txt': 'text/plai
 const GZIP_TYPES = new Set(['.txt', '.json', '.xml', '.html', '.xhtml', '.csv']);
 const GZIP_MIN_BYTES = 1_000_000;
 const files = new Map(); // sha256 → { fileName, local, label }
+// Not archived: the initiative texts the AI summaries read (resumos.mjs, ~3,000 PDFs). Parliament keeps them online, the
+// summary stops showing when the link changes, and a locked copy of each would be kept forever for nothing.
+const NOT_ARCHIVED = /^ar-texto-/;
 
 // deputados/*.json carry receipts no top-level file has (Atividade, Requerimentos).
 const dataFiles = fs.readdirSync(OUT_DIR, { recursive: true })
   .filter(f => f.endsWith('.json') && f !== 'archive.json' && !f.startsWith(`raw${path.sep}`) && !f.startsWith(`logos${path.sep}`));
 for (const name of dataFiles) {
   const data = JSON.parse(fs.readFileSync(path.join(OUT_DIR, name), 'utf8'));
-  for (const s of data.sources ?? []) files.set(s.sha256, { sha256: s.sha256, fileName: s.fileName, local: localCopy(s.copy), label: s.id, folder: s.id.split(':')[0] });
+  for (const s of data.sources ?? []) if (!NOT_ARCHIVED.test(s.id)) files.set(s.sha256, { sha256: s.sha256, fileName: s.fileName, local: localCopy(s.copy), label: s.id, folder: s.id.split(':')[0] });
   for (const p of data.parties ?? []) {
     if (p.logo) files.set(p.logo.sha256, { sha256: p.logo.sha256, fileName: path.basename(p.logo.path), local: localCopy(p.logo.path), label: `logo ${p.code}`, folder: 'logos' });
   }
@@ -194,7 +197,7 @@ for (const f of files.values()) {
 fs.writeFileSync(path.join(OUT_DIR, 'archive.json'), JSON.stringify({
   generatedAt: new Date().toISOString(),
   publicUrl,
-  rule: 'Cópia permanente de cada ficheiro oficial e símbolo usados, guardada em "original/<dia em que entrou no arquivo, UTC>/<fonte (ou logos, para os símbolos dos partidos)>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>" ' +
+  rule: 'Cópia permanente de cada ficheiro oficial de onde vêm os dados e de cada símbolo usado (os textos das iniciativas ficam só no site do Parlamento), guardada em "original/<dia em que entrou no arquivo, UTC>/<fonte (ou logos, para os símbolos dos partidos)>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>" ' +
     'num arquivo com uma regra que impede alterar ou apagar ficheiros. As páginas HTML são guardadas como texto, sem alterar um byte.',
   files: archived,
   // Every file the archive holds, also those the current data no longer uses: read from the bucket, never typed.

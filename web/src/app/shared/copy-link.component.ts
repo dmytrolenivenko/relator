@@ -24,7 +24,8 @@ import { Component, computed, input, signal } from '@angular/core';
 export class CopyLinkComponent {
   /** The page's path, e.g. /votacao/123. */
   readonly path = input.required<string>();
-  readonly url = computed(() => (typeof location === 'undefined' ? '' : location.origin) + this.path());
+  /** Without ?voltar=: a shared link opens the page, not the sharer's way back through the site. */
+  readonly url = computed(() => (typeof location === 'undefined' ? '' : location.origin) + withoutVoltar(this.path()));
   readonly copied = signal(false);
   readonly failed = signal(false);
 
@@ -33,4 +34,12 @@ export class CopyLinkComponent {
     if (!navigator.clipboard) { this.failed.set(true); return; }
     navigator.clipboard.writeText(this.url()).then(done, () => this.failed.set(true));
   }
+}
+
+/** The path with its ?voltar= (BackService) taken out, every other parameter and the #fragment kept. */
+function withoutVoltar(path: string): string {
+  const [rest, hash = ''] = path.split('#');
+  const [base, query = ''] = rest.split('?');
+  const q = query.split('&').filter(p => p && !p.startsWith('voltar=')).join('&');
+  return base + (q ? '?' + q : '') + (hash ? '#' + hash : '');
 }

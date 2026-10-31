@@ -7,6 +7,18 @@ import { NavigationStart, Router } from '@angular/router';
  */
 const MARKS = ['.wk-seg', '.mv-col', 'vp-month-stack .mo', '.vbar > button.seg', '.vb > button.seg'].join(', ');
 
+/**
+ * How far above its own box a tapped mark is drawn (styles.css: a weekly part grows 14px up; vp-bars grows a bar by 8px). The card
+ * is measured from there, so its arrow rests on the bar's top edge (the white line) instead of sinking into the grown part.
+ */
+const LIFT: [string, number][] = [['.wk-seg', 14], ['.bar', 8], ['vp-month-stack .mo', 14]];
+
+/**
+ * Marks whose own box is taller than the bar they stand for: a month button (headroom + bar + label) and a mini-chart column
+ * (full height, the bar sits at its foot). The card is measured from the bar inside, else it floats in the empty sky above it.
+ */
+const BAR_INSIDE: [string, string][] = [['vp-month-stack .mo', '.stack'], ['.mv-col', ':scope > i']];
+
 /** What the card says: a name (the line that opens) and up to two quiet lines, with the mark's colour as a square. */
 export interface Peek { head: string; lines?: string[]; color?: string }
 
@@ -17,7 +29,7 @@ export interface Peek { head: string; lines?: string[]; color?: string }
  *
  * Marks with the shared classes above are handled for their page, from their aria-label (or title). A chart that draws its bars its
  * own way (vp-bars) calls show() with its own words and action. The card is fixed to the screen, over the header, so no chart
- * that scrolls sideways can clip it. A scroll, a tap elsewhere, Escape or a new page closes it.
+ * that scrolls sideways can clip it. A second tap on the same bar, a scroll, a tap elsewhere, Escape or a new page closes it.
  */
 @Injectable({ providedIn: 'root' })
 export class TapPeekService {
@@ -52,6 +64,8 @@ export class TapPeekService {
 
   /** Opens the card over this mark; a tap on it runs act (in Angular's zone). */
   show(mark: Element, peek: Peek, act: () => void): void {
+    // A second tap on the bar whose card is open closes it (until then the card covers what is above the chart).
+    if (mark === this.mark) { this.hide(); return; }
     this.hide();
     const card = document.createElement('button');
     card.type = 'button';
@@ -78,16 +92,18 @@ export class TapPeekService {
   }
 
   /**
-   * Over the mark, its arrow on the mark's middle; near a screen edge the card shifts inward and the arrow stays on the mark.
+   * Over the mark (as drawn, grown part included), its arrow on the mark's middle; near a screen edge the card shifts inward and the arrow stays on the mark.
    * Never under the header: if the mark is too high, the card stops just below it.
    */
   private place(): void {
-    const card = this.card!, r = this.mark!.getBoundingClientRect();
+    const card = this.card!, lift = LIFT.find(([s]) => this.mark!.matches(s))?.[1] ?? 0;
+    const inside = BAR_INSIDE.find(([s]) => this.mark!.matches(s))?.[1];
+    const r = ((inside && this.mark!.querySelector(inside)) || this.mark!).getBoundingClientRect();
     const w = card.offsetWidth, h = card.offsetHeight, vw = document.documentElement.clientWidth, gap = 12;
     const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 0;
     const mid = r.left + r.width / 2, left = Math.min(Math.max(mid - w / 2, gap), vw - gap - w);
     card.style.left = left + 'px';
-    card.style.top = Math.max(header + 8, r.top - h - 10) + 'px';
+    card.style.top = Math.max(header + 8, r.top - lift - h - 10) + 'px';
     card.style.setProperty('--arrow', Math.min(Math.max(mid - left, 14), w - 14) + 'px');
   }
 
@@ -97,7 +113,7 @@ export class TapPeekService {
     if (!mark || (mark as HTMLButtonElement).disabled) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (mark === this.mark) return; // a second tap on the same bar: the card stays, the card is what opens
+    if (mark === this.mark) { this.hide(); return; } // a second tap on the same bar closes its card
     const words = (mark.getAttribute('aria-label') || mark.getAttribute('title') || '').replace(/[.,]\s*(clica|ver)\b.*$/i, '').trim();
     if (!words) return;
     const cut = words.indexOf(': ');

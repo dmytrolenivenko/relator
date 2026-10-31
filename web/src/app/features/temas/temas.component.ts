@@ -61,6 +61,8 @@ import { MONTH_SHORT, themeSlice } from './tema-slice';
   `,
   styles: `
     :host { display: block; }
+    /* Each card is the theme's door: its title, hover and focus wear the theme's own colour, as a section's hub wears the section's. */
+    .hub-card { --sec: var(--th); }
     .sq { display: inline-block; flex: none; width: 14px; height: 14px; border-radius: 3px; background: var(--th); }
     .nm { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
     .six { grid-template-columns: repeat(3, minmax(0, 1fr)); }

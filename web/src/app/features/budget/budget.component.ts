@@ -21,7 +21,6 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { BudgetAmendmentsComponent } from './budget-amendments.component';
-import { FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
 import { MonthItem, MonthStackComponent } from '../../shared/viz/month-stack.component';
 import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
 import { AREA_SHORT } from '../financas/fin-format';
@@ -38,6 +37,9 @@ export const eur = (m: number): string => Math.abs(m) >= 1000
 /** "SERVIÇOS GERAIS DAS ADMINISTRAÇÕES PÚBLICAS " → "Serviços gerais das administrações públicas" (the file writes them in capitals). */
 const sentence = (s: string): string => { const t = s.trim().toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
 
+/** What an area's short name hides, said under it: COFOG 01 holds "Operações de dívida pública", the interest on the debt. */
+const AREA_NOTE: Record<string, string> = { '01': 'inclui os juros da dívida pública' };
+
 /** The theme control's counts: budget areas per theme and sub-theme (a sub-theme with no area of its own shows 0, muted). */
 const AREA_COUNTS: ReadonlyMap<string, number> = (() => {
   const m = new Map<string, number>();
@@ -49,10 +51,11 @@ const AREA_COUNTS: ReadonlyMap<string, number> = (() => {
  * Orçamento do Estado (Finanças): each year's money by area (approved and spent) first, then how each group voted that budget,
  * and the amendments folded under it. The public contracts are their own screen (Contratos), not repeated here.
  */
+import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-budget',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, RevealDirective, FlowComponent, MonthStackComponent, MiniVizComponent, ThemePickComponent, ThemeActiveComponent],
+  imports: [RouterLink, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, RevealDirective, MonthStackComponent, MiniVizComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
   templateUrl: './budget.component.html',
   styleUrl: './budget.component.css'
 })
@@ -72,6 +75,7 @@ export class BudgetComponent {
 
   /** Only the last two budgets: last year and this year. */
   readonly years = computed(() => (this.file()?.years ?? []).slice(-2));
+  readonly yearOptions = computed(() => this.years().map(x => ({ key: '' + x.year, label: '' + x.year })));
   /** The chosen year: ?ano= if it exists, otherwise the newest budget. */
   readonly y = computed((): BudgetYear | null => {
     const ys = this.years();
@@ -83,7 +87,8 @@ export class BudgetComponent {
   /** #quem-aprovou and #contratos (linked from the landing pages): the router does not scroll there by itself, so once the page is drawn, go. */
   private readonly doc = inject(DOCUMENT);
   private readonly route = inject(ActivatedRoute);
-  private readonly fragment = toSignal(this.route.fragment);
+  /** #quem-aprovou opens its fold. */
+  readonly fragment = toSignal(this.route.fragment);
 
   /* ---------- the theme filter (docs/design.md §6.6): only the theme's areas are shown */
   private readonly qp = toSignal(this.route.queryParamMap);
@@ -172,28 +177,16 @@ export class BudgetComponent {
       const pace = at?.untilMonth ? at.untilMonth / 12 : 1;
       const flag = pct === null ? null : pct < 100 * pace - 10 ? 'under' : !at?.untilMonth && pct > 110 ? 'over' : null;
       return {
-        code: a.code, name: sentence(a.name.value), includes: a.includes, plan, spent, pct, flag,
+        code: a.code, name: this.areaName(a.code, a.name.value), note: AREA_NOTE[a.code] ?? null, includes: a.includes, plan, spent, pct, flag,
         change: prev ? plan - prev.plan.byArea[a.code] : null,
         bar: 100 * plan / max, tick: spent === null ? null : Math.min(100, 100 * spent / max)
       };
     }).sort((a, b) => b.plan - a.plan);
   });
 
-  /** The chosen year as one flow: the total at the left, one ribbon per area (all ten), as wide as the approved money. */
-  readonly flow = computed(() => {
-    const f = this.file(), y = this.y();
-    if (!f || !y || !(y.plan.total > 0)) return null;
-    // Under a theme only its areas, and the total at the left is theirs.
-    const areas = f.areas.filter(a => this.inTheme(a.code)).map(a => ({ code: a.code, name: AREA_SHORT[a.code] ?? sentence(a.name.value), v: y.plan.byArea[a.code] ?? 0 })).filter(a => a.v > 0).sort((a, b) => b.v - a.v);
-    if (!areas.length) return null;
-    const right: FlowNode[] = areas.map(a => ({ key: a.code, label: a.name, value: a.v, text: eur(a.v), color: areaColor(a.code) }));
-    const total = areas.reduce((t, a) => t + a.v, 0), on = this.themeLabel();
-    return {
-      left: [{ key: 'total', label: on ? `${on.label}, ${y.year}` : `Orçamento ${y.year}`, value: total, text: eur(on ? total : y.plan.total) }] as FlowNode[], right,
-      links: areas.map((a): FlowLink => ({ l: 'total', r: a.code, value: a.v, title: `${a.name}: ${eur(a.v)}`, color: areaColor(a.code) })),
-      height: Math.max(360, 44 * areas.length)
-    };
-  });
+  /** One name per area on this page, the short one every Finanças screen uses (AREA_SHORT); the official one only behind its (i). */
+  areaName(code: string, official: string): string { return AREA_SHORT[code] ?? sentence(official); }
+
   /* ---------- month by month (D6) */
   /** ?mes=5, bound like ?ano=: the month compared with the same month of the year before. */
   readonly mes = input<string>();
@@ -215,7 +208,10 @@ export class BudgetComponent {
     const name = MONTHS[sel.month - 1];
     const sentence = `Até ao fim de ${name}: ${this.pctOf(selV, plan(y))}% do aprovado (${eur(selV)}).`
       + (before && this.prev() ? ` Em ${this.prev()!.year}, no fim de ${name}: ${this.pctOf(sum(before.byArea, before.total), plan(this.prev()!))}%.` : '');
-    return { months, sel: { key: String(sel.month), month: sel.month }, sentence };
+    // The scale is what the bar labels are shares of: the whole budget, or under a theme its areas' approved total (a bar
+    // labelled 67% is drawn at 67%).
+    // `picked` is only an explicit ?mes=: the latest month is what the page reads by default, not a choice, so it is not drawn as one.
+    return { months, sel: { key: String(sel.month), month: sel.month }, picked: ms.some(m => String(m.month) === this.mes()) ? String(sel.month) : null, sentence, scale: plan(y), of: on ? `o aprovado de ${this.themeLabel()?.label ?? 'este tema'}` : 'o Orçamento aprovado' };
   });
   /** A month picked redraws «Para onde vai o dinheiro» as spent by the end of it, and goes there; the second click lets it go. */
   setMonth(key: string): void {
@@ -241,9 +237,6 @@ export class BudgetComponent {
     return (y.months ?? []).map(m => ({ label: `Gasto em ${y.year} até ao fim de ${MONTHS[m.month - 1]}`, value: `${eur(m.total)} · ${this.pctOf(m.total, y.plan.total)}% do aprovado`, src: m.src }));
   }
 
-  /** An area of the flow opens its row in the list below. */
-  openFlow(p: FlowPick): void { if (p.key !== 'total') this.go({ area: p.key }); this.scrollTo('para-onde'); }
-  private scrollTo(id: string): void { setTimeout(() => this.doc.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }
 
   /** The year's key numbers, as Deputados has them: approved, spent so far, against the year before. */
   readonly findings = computed((): FinCount[] => {
@@ -253,7 +246,7 @@ export class BudgetComponent {
     const codes = filterAreas(this.themeF()), lbl = this.themeLabel()?.label;
     if (codes?.size && lbl) {
       const f = this.file(), at = this.spentAt(), sum = (by: Record<string, number> | undefined) => [...codes].reduce((t, c) => t + (by?.[c] ?? 0), 0);
-      const plan = sum(y.plan.byArea), names = (f?.areas ?? []).filter(a => codes.has(a.code)).map(a => sentence(a.name.value));
+      const plan = sum(y.plan.byArea), names = (f?.areas ?? []).filter(a => codes.has(a.code)).map(a => this.areaName(a.code, a.name.value));
       const th: FinCount[] = [{ n: eur(plan), label: `${lbl}, ${y.year}`, info: `${this.list2(names)}: ${this.pctOf(plan, y.plan.total)}% dos ${eur(y.plan.total)} aprovados para ${y.year}.` }];
       if (at) th.push({ n: this.pctOf(sum(at.byArea), plan) + '%', label: this.until() ? `Gasto até ${this.until()}` : 'Gasto', info: `Quanto do dinheiro aprovado para ${lbl} já foi gasto (Entidade Orçamental).` });
       if (p) { const d = plan - sum(p.plan.byArea); th.push({ n: (d >= 0 ? '+' : '−') + eur(Math.abs(d)), label: `Face a ${p.year}` }); }
@@ -273,6 +266,14 @@ export class BudgetComponent {
   readonly area = input<string>();
   readonly open = computed(() => this.area() ?? null);
   toggle(code: string): void { this.go({ area: this.open() === code ? null : code }); }
+  /** Arriving with an area open (?area=, from a theme page or a shared link): once the rows are drawn, go to it, once. */
+  private arrivedArea = false;
+  private readonly arriveArea = effect(() => {
+    const code = this.route.snapshot.queryParamMap.get('area');
+    if (this.arrivedArea || !code || !this.rows().length) return;
+    this.arrivedArea = true;
+    setTimeout(() => this.doc.getElementById('area-' + code)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  });
   /** The share of the area's known cost that one group is. */
   share(code: string, v: number | null): number | null {
     const vals = this.file()?.groupMoney.byArea[code] ?? [], total = vals.reduce((t: number, x) => t + (x ?? 0), 0);
@@ -304,8 +305,8 @@ export class BudgetComponent {
     return items;
   }
   /**
-   * Who decided the result, from the seats: one group with a majority of its own, or the group whose abstention
-   * let it pass (voting against, it would have sunk it). Only arithmetic on the official counts.
+   * How the result came out, from the seats: one group with a majority of its own, or for set against against, with the abstentions
+   * named as counting on neither side. Only arithmetic on the official counts; no one group is named as the cause.
    */
   verdict(y: BudgetYear): string {
     const v = y.vote;
@@ -314,11 +315,12 @@ export class BudgetComponent {
     if (t.majorityAlone) return d.length
       ? `${d[0]} tinha maioria absoluta (${t.for} de ${t.total}) e aprovou sozinho.`
       : `Aprovado com maioria absoluta (${t.for} de ${t.total}).`;
-    if (d.length) {
-      const p = this.list2(d), n = d.reduce((s, c) => s + (v.seats.value[c] ?? 0), 0), many = d.length > 1;
-      return `Passou porque ${p} se ${many ? 'abstiveram' : 'absteve'}. Se ${many ? 'votassem' : 'votasse'} contra, chumbava: ${t.for} a favor, ${t.against + n} contra.`;
-    }
-    return t.for > t.against ? `Aprovado: ${t.for} a favor, ${t.against} contra.` : `Chumbado: ${t.for} a favor, ${t.against} contra.`;
+    // Plain arithmetic, no single cause: more for than against passes; the abstentions count on neither side.
+    const abst = this.columnsOf(y).find(c => c.key === 'A')?.parties ?? [];
+    const res = t.for > t.against ? 'Passou' : 'Chumbou';
+    return abst.length && t.abstain
+      ? `${res} com ${t.for} a favor e ${t.against} contra; as ${t.abstain} ${t.abstain === 1 ? 'abstenção' : 'abstenções'} (${this.list2(abst)}) não contam para nenhum dos lados.`
+      : `${res} com ${t.for} a favor e ${t.against} contra.`;
   }
   private list2(xs: string[]): string { return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs.at(-1)}`; }
 
@@ -330,7 +332,7 @@ export class BudgetComponent {
       { label: 'Votação final global', value: `${ptDate(v.date.value)} · ${v.result.value}`, src: v.date.src, verifyUrl: v.url },
       { label: 'Linha de votação oficial', value: v.line.value, src: v.line.src, verifyUrl: v.url },
       ...(v.seats ? [{ label: `Deputados de cada partido a ${ptDate(v.date.value)}`, value: Object.entries(v.seats.value).map(([p, n]) => `${p} ${n}`).join(', '), src: v.seats.src },
-        { label: 'Quem decidiu', value: this.verdict(y), src: v.seats.src }] : [])
+        { label: 'Como passou', value: this.verdict(y), src: v.seats.src }] : [])
     ];
   }
 

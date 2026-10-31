@@ -22,7 +22,7 @@ const pc = (f: number | null): string => (f === null ? '—' : `${dec(100 * f)}%
   template: `
     @let it = file().items.B13!;
     <vp-figure fid="b13" heading="O preço contratado face ao preço base" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="true" [page]="page()">
-      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" [tabsOnPhone]="true" (pick)="picked.set(+$event)" />
+      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" (pick)="picked.set(+$event)" />
       <p class="hint">Procedimentos com um só contrato, feitos com concorrência (não sem concurso) e fora de acordos-quadro, com preço base e pelo menos um concorrente com NIF indicado no Portal BASE. Desconto = quanto o preço contratual ficou abaixo do preço base.</p>
       <div class="scroll" tabindex="0" role="region" [attr.aria-label]="'Desconto face ao preço base em ' + year() + ', por número de concorrentes indicados'">
         <table class="data">
@@ -42,10 +42,11 @@ const pc = (f: number | null): string => (f === null ? '—' : `${dec(100 * f)}%
           </tbody>
         </table>
       </div>
+      @if (zeroOne(); as z) { <p class="hint">Com 1 concorrente, o desconto mediano é 0,0% porque {{ z }} assinaram exatamente pelo preço base: mais de metade. Não é um erro de conta.</p> }
       <p class="hint">«Metade central» = do percentil 25 ao 75. «Pelo preço base» = preço contratual igual ao preço base. Contratos com preço acima do preço base contam à parte e não entram no desconto. @if (pop(); as p) { {{ nf(p.used) }} dos {{ nf(p.singleProcedures) }} procedimentos de {{ year() }} com um só contrato têm os dados todos para esta comparação. }</p>
       @if (rows().length) {
         <div class="sub-head"><h3>Por categoria</h3><small>barra: desconto mediano com {{ labelOf(bucket()) }}; só categorias com pelo menos {{ it.minN }} procedimentos nesse grupo</small></div>
-        <vp-switch [options]="bucketOptions()" [value]="bucket()" label="Concorrentes indicados" [tabsOnPhone]="true" (pick)="bucketPicked.set('' + $event)" />
+        <vp-switch [options]="bucketOptions()" [value]="bucket()" label="Concorrentes indicados" (pick)="bucketPicked.set('' + $event)" />
         <vp-bar-list [rows]="rows()" valueLabel="Desconto" [label]="'Desconto mediano face ao preço base em ' + year() + ', por divisão CPV'" />
       }
     </vp-figure>
@@ -77,6 +78,9 @@ export class FigureB13Component {
     const c = this.file().items.B13!.values.find(v => v.year === this.year() && v.division === '*' && v.bucket === b.key);
     return { key: b.key, label: b.label, n: c?.n ?? 0, median: c?.median ?? null, p25: c?.p25 ?? null, p75: c?.p75 ?? null, atBase: c?.atBase ?? 0, above: c?.above ?? 0 };
   }));
+
+  /** A median of 0,0% with one bidder: more than half signed at the base price itself (the share, for the line under the table). */
+  readonly zeroOne = computed(() => { const r = this.table().find(x => x.key === '1'); return r && r.median === 0 && 2 * r.atBase > r.n ? `${nf(r.atBase)} de ${nf(r.n)} (${pct(r.atBase, r.n)})` : null; });
 
   /** Median discount per division for the chosen bucket; rows by code. Bars scale to the largest median shown. */
   readonly rows = computed((): BarRow[] => {

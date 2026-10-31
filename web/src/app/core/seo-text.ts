@@ -44,6 +44,7 @@ export interface StaticPage { path: string; name: string; description: string; }
 
 export const STATIC_PAGES: StaticPage[] = [
   { path: '/', name: 'Início', description: 'O que decide o Parlamento, para onde vai o dinheiro público e quem é ouvido nas leis, a partir dos ficheiros oficiais. Cada valor mostra o ficheiro de onde veio.' },
+  { path: '/acompanhar', name: 'Acompanhar', description: 'Tudo o que se pode acompanhar: o que o Parlamento decide, para onde vai o dinheiro público, quem é ouvido nas leis, os temas e o que segues.' },
   { path: '/parlamento', name: 'Parlamento', description: 'Partidos, deputados, votações e iniciativas da Assembleia da República, com a fonte oficial de cada número.' },
   { path: '/partidos', name: 'Partidos', description: 'Os partidos com lugar na Assembleia da República e os registados no Tribunal Constitucional: lugares, líder e como votam.' },
   { path: '/deputados', name: 'Deputados', description: 'Os deputados da Assembleia da República: partido, círculo eleitoral e atividade, a partir dos ficheiros oficiais.' },

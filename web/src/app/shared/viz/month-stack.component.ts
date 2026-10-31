@@ -31,18 +31,33 @@ export interface MonthItem { key: string; label: string; values: number[]; text:
     .cal { display: grid; grid-template-columns: repeat(var(--n, 13), minmax(0, 1fr)); gap: 6px; height: var(--cal-h, 300px); }
     .mo { display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; color: var(--ink); }
     .plot { flex: 1; display: flex; align-items: flex-end; justify-content: center; padding-top: 24px; min-height: 0; }
-    .stack { position: relative; width: min(100%, 46px); display: flex; flex-direction: column-reverse; gap: 1px; transform-origin: 50% 100%; transition: height .6s var(--ease-move), opacity .25s;
-      animation: ms-rise .8s var(--ease-move) both; animation-delay: calc(var(--i) * 40ms); }
+    .stack { position: relative; width: min(100%, 46px); display: flex; flex-direction: column-reverse; gap: 1px; transform-origin: 50% 100%; transition: height var(--move), opacity .25s;
+      animation: ms-rise var(--rv-dur) var(--ease-grow) both; animation-delay: min(calc(var(--i) * var(--rv-step)), var(--rv-cap)); }
     .stack i:last-child { border-radius: 5px 5px 2px 2px; }
-    .stack i { display: block; min-height: 0; border-radius: 2px; transition: flex-grow .6s var(--ease-move), filter .15s; }
-    .mo:hover .stack i { filter: brightness(1.12); }
+    .stack i { display: block; min-height: 0; border-radius: 2px; position: relative; transition: flex-grow var(--move), transform .3s ease; }
+    .stack i::before { content: ''; position: absolute; inset: 0; background: inherit; border-radius: inherit; transition: top .3s ease; }
+    /* As the weekly bars of Votações: the part under the pointer rises 14px, the parts above and the total slide up with it; up in .1s, back in .3s. */
+    @media (hover: hover) {
+      .stack i:hover { z-index: 1; }
+      .stack i:hover::before { top: -14px; border-radius: 5px 5px 2px 2px; transition: top .1s ease-out; }
+      .stack i:hover ~ i { transform: translateY(-14px); transition: flex-grow var(--move), transform .1s ease-out; }
+      .mo:has(.stack i:hover) .top { transform: translateX(-50%) translateY(-14px); }
+    }
     /* One total at a time, above its own column: the one pointed at, else the chosen month, else the peak. Never a box over the others. */
-    .top { position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; }
+    .top { position: absolute; left: 50%; bottom: calc(100% + 5px); transform: translateX(-50%); font-size: 12px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .15s, transform .3s ease; pointer-events: none; }
     .mo.peak .top, .mo.on .top, .mo:hover .top { opacity: 1; }
     .cal.has-sel .mo.peak:not(.on) .top, .cal:has(.mo:hover) .mo:not(:hover) .top { opacity: 0; }
     .lab { padding-top: 6px; margin-top: 4px; border-top: 1px solid var(--line-strong); text-align: center; font-size: 12.5px; color: var(--muted); }
     .mo.on .lab { color: var(--ink); font-weight: 700; border-top: 3px solid var(--ink); margin-top: 2px; }
     .mo.dim .stack { opacity: .35; }
+    /* Touch: the tapped month while its card is open (TapPeekService): the top part rises 14px, the others faded, as the weekly bars.
+       In quickly (.1s), back gently (.3s): the pace of the weekly charts. */
+    .stack { transition: height var(--move), opacity .3s ease; }
+    .mo.peeked .stack i:last-child::before { top: -14px; border-radius: 5px 5px 2px 2px; transition: top .1s ease-out; }
+    /* The card already says the total: no number above any column while it is open (never the same figure twice). */
+    .cal:has(.mo.peeked) .top { opacity: 0 !important; }
+    .cal:has(.mo.peeked) .mo:not(.peeked) .stack { opacity: .35; transition: height var(--move), opacity .1s ease-out; }
+    .mo.peeked .lab { color: var(--ink); font-weight: 700; }
     .mo:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
     @keyframes ms-rise { from { transform: scaleY(0); } }
     .lab > span, .lab > small { display: inline; }

@@ -118,7 +118,7 @@ import { BASE_URL, eurS } from './fin-format';
     .rank-name { font-size: 14.5px; overflow-wrap: anywhere; }
     a.rank-name { color: var(--green); text-decoration: none; }
     a.rank-name:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .rank-bar i { background: var(--green-2); }
+    .rank-bar i { background: var(--amount); }
     .rank-value.sm { font-size: 15px; font-variant-numeric: normal; }
     .big .rank-row { grid-template-columns: 1.6em minmax(0, 2fr) minmax(40px, 1fr) auto; grid-template-areas: "pos who bar value"; align-items: start; padding: 9px 2px; }
     .big .rank-name.obj { font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; -webkit-line-clamp: 2; overflow-wrap: anywhere; }

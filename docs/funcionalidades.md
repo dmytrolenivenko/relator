@@ -241,7 +241,7 @@ Later packs, each only a set of tags: suppliers to municípios, energy, health a
 | # | Feature | Status |
 |---|---|---|
 | X3 | Receipt on every value (`Fact<T>` + `SourceRef`), one side panel, computed values show their arithmetic | ✅ |
-| X4 | Permanent archive: every official file by fingerprint, "Histórico" page (`tools/archive.mjs`) | ✅ |
+| X4 | Permanent archive: every official data file by fingerprint (not the initiative texts the AI summaries read: those stay on parlamento.pt), "Histórico" page (`tools/archive.mjs`) | ✅ |
 | X5 | Daily automatic refresh at 05:00 (`deploy-prod.yml`) | ✅ |
 | X6 | SEO: canonical URLs, sitemap, a page per record ([`arquitetura.md`](arquitetura.md) design rule 20, [`seo.md`](seo.md)); **28 Oct 2026: every Parliament page and the 10,000 biggest companies written as HTML at build time (`tools/prerender.mjs`), plus `llms.txt`** | ✅ |
 | X7 | Methodology: "Como funciona" and **Método** (28 Oct 2026: when each source is read, the main counting rules, what the data cannot say, the AI rules, errors found and fixed; `/metodologia` opens it) in `/sobre`, formulas in each receipt; Fontes lists every area's files, grouped | ✅ |

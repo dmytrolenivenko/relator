@@ -8,7 +8,7 @@ import { RevealDirective } from '../reveal.directive';
  * not a thing to open (the grey "Todos os outros"): never clickable, never lit as a choice.
  */
 export interface FlowNode { key: string; label: string; value: number; text: string; sub?: string; color?: string; passive?: boolean }
-/** One ribbon between nodes of two neighbouring columns; `tone` 0..1 turns it from green to brick (how much of it is a warning, e.g. direct awards). */
+/** One ribbon between nodes of two neighbouring columns; `tone` 0..1 turns it from the amount colour to brick (how much of it is a warning, e.g. direct awards). */
 export interface FlowLink { l: string; r: string; value: number; tone?: number; title?: string; color?: string }
 export interface FlowPick { side: 'l' | 'm' | 'r'; key: string }
 
@@ -19,7 +19,13 @@ const W = 1100, NODE_W = 14, GAP = 8, MIN_H = 30, SIDE = 320, SIDE_PER = 90;
 /** The grey of "Todos os outros", for nodes and their ribbons. */
 export const FLOW_REST = THEME_GREY;
 const cut = (s: string, n: number): string => s.length > n ? s.slice(0, n - 1) + '…' : s;
-const mix = (a: number[], b: number[], t: number): string => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+/** A ribbon's colour: the page's amount colour (--amount, the section tint; docs/design.md §4.5), turned toward --warn by `t`. */
+const tone = (t: number): string => `color-mix(in srgb, var(--amount), var(--warn) ${Math.round(100 * t)}%)`;
+/** A band from [a0, a1] at x1 to [b0, b1] at x2, curving at the middle. */
+const band = (x1: number, a0: number, a1: number, x2: number, b0: number, b1: number): string => {
+  const mx = (x1 + x2) / 2;
+  return `M${x1},${a0} C${mx},${a0} ${mx},${b0} ${x2},${b0} L${x2},${b1} C${mx},${b1} ${mx},${a1} ${x1},${a1} Z`;
+};
 
 /**
  * Money flowing from the ones who pay (left) to where it goes (right): ribbons as wide as the amount. An optional middle column
@@ -39,17 +45,21 @@ const mix = (a: number[], b: number[], t: number): string => `rgb(${a.map((v, i)
     <svg [attr.viewBox]="'0 0 ' + W + ' ' + H()" role="img" [attr.aria-label]="label()" [class.dim]="!!lit() || !!hoverRib()">
       <g class="ribs">
         @for (r of ribbons(); track r.key; let i = $index) {
-          <path class="rib" [class.shut]="!r.opens" [class.live]="hoverRib() ? hoverRib() === r.key : r.live" [attr.d]="r.d" [attr.fill]="r.color" [style.--i]="i"
+          <path class="rib" [class.shut]="!r.opens" [class.live]="hoverRib() ? hoverRib() === r.key : r.live" [attr.d]="r.d" [style.fill]="r.color" [style.--i]="i"
                 (pointerenter)="hoverRib.set(r.key)" (pointerleave)="hoverRib.set(null)" (click)="ribbonPick(r)"><title>{{ r.title }}</title></path>
         }
       </g>
       <!-- SVG has no z-index: the lit ribbons are drawn again over the rest (fading in and out), so the pointed one is always on top. -->
       <g>
         @for (r of ribbons(); track r.key) {
-          <path class="rib-top" [class.shut]="!r.opens" [class.live]="hoverRib() ? hoverRib() === r.key : r.live" [attr.d]="r.d" [attr.fill]="r.color"
+          <path class="rib-top" [class.shut]="!r.opens" [class.live]="hoverRib() ? hoverRib() === r.key : r.live" [attr.d]="r.d" [style.fill]="r.color"
                 (pointerenter)="hoverRib.set(r.key)" (pointerleave)="hoverRib.set(null)" (click)="ribbonPick(r)"><title>{{ r.title }}</title></path>
         }
       </g>
+      <!-- The pointed ribbon's thread back to the left (trace): only its own width of the band that feeds it. -->
+      @if (trace(); as t) {
+        <g class="trace">@for (p of t.paths; track $index) { <path class="rib-trace" [attr.d]="p" [style.fill]="t.color" /> }</g>
+      }
       <g>
         @for (n of nodes(); track n.side + n.key) { <ng-container *ngTemplateOutlet="nodeTpl; context: { n: n }" /> }
       </g>
@@ -87,7 +97,7 @@ const mix = (a: number[], b: number[], t: number): string => `rgb(${a.map((v, i)
     .nd.passive { cursor: default; }
     /* A ribbon between two passive ends (a company's fan to one with no page) opens nothing: no hand. */
     .rib.shut, .rib-top.shut { cursor: default; }
-    .nd rect { fill: var(--green-2); transition: fill .35s ease .09s; }
+    .nd rect { fill: var(--amount); transition: fill .35s ease .09s; }
     .nd text { font-size: 13px; font-weight: 600; fill: var(--ink); } .nd text.v, .nd tspan.v { font-weight: 400; font-size: 11.5px; fill: var(--muted); }
     .nd tspan.v { font-size: 12.5px; }
     /* A middle label sits over the ribbons that leave its node: a halo of the page colour keeps it readable. */
@@ -104,6 +114,7 @@ const mix = (a: number[], b: number[], t: number): string => `rgb(${a.map((v, i)
        A transition is read from the state being entered: these lit states carry the fast one, the plain states the slow one. */
     svg.dim .rib, svg.dim .rib-top.live, svg.dim .nd:not(.live) { transition-duration: .12s; transition-delay: 0s; }
     .nd:not(.passive):hover rect, .nd:not(.passive):focus-visible rect, .nd.on rect { transition-duration: .12s; transition-delay: 0s; }
+    .rib-trace { fill-opacity: .72; pointer-events: none; animation: fl-trace .12s ease both; } @keyframes fl-trace { from { fill-opacity: 0; } }
     @media (max-width: 640px) { :host { display: none; } }
     @media (prefers-reduced-motion: reduce) { :host(.rv-in) .ribs, :host(.rv-in) .nd { animation: none; } }
   `
@@ -179,7 +190,8 @@ export class FlowComponent {
   readonly nodes = computed(() => this.placed().flat());
 
   readonly ribbons = computed(() => {
-    const sel = this.lit(), out: { key: string; l: string; r: string; ls: Side; rs: Side; live: boolean; opens: boolean; title: string; d: string; color: string }[] = [];
+    const sel = this.lit(), out: { key: string; l: string; r: string; ls: Side; rs: Side; live: boolean; opens: boolean; title: string; d: string; color: string;
+      x1: number; x2: number; a0: number; a1: number; b0: number; b1: number }[] = [];
     this.steps().forEach((links, i) => {
       const A = new Map(this.placed()[i].map(n => [n.key, { ...n, o: 0 }])), B = new Map(this.placed()[i + 1].map(n => [n.key, { ...n, o: 0 }]));
       const ta = this.totals()[i], tb = this.totals()[i + 1];
@@ -191,17 +203,38 @@ export class FlowComponent {
       for (const k of [...ok].sort((a, b) => ao.indexOf(a.l) - ao.indexOf(b.l))) { const b = B.get(k.r)!; sb.set(k, b.o); b.o += b.h * k.value / tb.get(k.r)!; }
       const ls = this.cols()[i].side, rs = this.cols()[i + 1].side;
       for (const k of ok) {
-        const a = A.get(k.l)!, b = B.get(k.r)!, x1 = a.x + NODE_W, x2 = b.x, mx = (x1 + x2) / 2;
+        const a = A.get(k.l)!, b = B.get(k.r)!, x1 = a.x + NODE_W, x2 = b.x;
         const a0 = a.y + sa.get(k)!, a1 = a0 + a.h * k.value / ta.get(k.l)!, b0 = b.y + sb.get(k)!, b1 = b0 + b.h * k.value / tb.get(k.r)!;
         const live = !!sel && ((sel.side === ls && sel.key === k.l) || (sel.side === rs && sel.key === k.r));
         out.push({
           key: ls + k.l + '>' + rs + k.r, l: k.l, r: k.r, ls, rs, live, opens: !!this.ribbonTarget({ l: k.l, r: k.r, ls, rs }), title: k.title ?? `${a.label} → ${b.label}`,
-          d: `M${x1},${a0} C${mx},${a0} ${mx},${b0} ${x2},${b0} L${x2},${b1} C${mx},${b1} ${mx},${a1} ${x1},${a1} Z`,
-          color: k.color ?? mix([102, 148, 103], [154, 75, 43], Math.max(0, Math.min(1, k.tone ?? 0)))
+          d: band(x1, a0, a1, x2, b0, b1), x1, x2, a0, a1, b0, b1,
+          color: k.color ?? tone(Math.max(0, Math.min(1, k.tone ?? 0)))
         });
       }
     });
     return out;
+  });
+
+  /**
+   * A ribbon pointed at that leaves a middle node is followed back to the left: where its money came in, as a thread exactly as
+   * wide as this ribbon (the slice of the incoming band that lines up with it at the middle bar), not the middle node's whole band.
+   */
+  readonly trace = computed(() => {
+    const h = this.hoverRib();
+    if (!h) return null;
+    const all = this.ribbons(), r = all.find(x => x.key === h);
+    if (!r || r.ls !== 'm') return null;
+    const paths: string[] = [], nodes = new Set<string>();
+    for (const u of all) {
+      if (u.rs !== 'm' || u.r !== r.l) continue;
+      const t0 = Math.max(u.b0, r.a0), t1 = Math.min(u.b1, r.a1);
+      if (t1 - t0 < .01) continue;
+      const k = (u.a1 - u.a0) / (u.b1 - u.b0);
+      paths.push(band(u.x1, u.a0 + (t0 - u.b0) * k, u.a0 + (t1 - u.b0) * k, u.x2, t0, t1));
+      nodes.add(u.ls + u.l);
+    }
+    return paths.length ? { color: r.color, paths, nodes } : null;
   });
 
   /** Where a node's label starts: left of a left bar, right of the others. */
@@ -221,7 +254,10 @@ export class FlowComponent {
   isOn(side: string, key: string): boolean { const s = this.selected(); return !!s && s.side === side && s.key === key; }
   isLive(side: Side, key: string): boolean {
     const h = this.hoverRib();
-    if (h) { const r = this.ribbons().find(x => x.key === h); return !!r && ((side === r.ls && key === r.l) || (side === r.rs && key === r.r)); }
+    if (h) {
+      const r = this.ribbons().find(x => x.key === h);
+      return !!r && ((side === r.ls && key === r.l) || (side === r.rs && key === r.r) || !!this.trace()?.nodes.has(side + key));
+    }
     const s = this.lit();
     if (!s) return false;
     if (s.side === side && s.key === key) return true;

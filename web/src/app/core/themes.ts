@@ -103,9 +103,9 @@ export const ministryColor = (name: string): string => { const a = ministryArea(
  * Without a committee it says why: "Ainda sem comissão" while the initiative is still on its way (Parliament assigns one a few days
  * after it comes in), "Sem comissão" once it has ended without one (rejected, withdrawn, lapsed).
  */
-export function themeChip(committeeName: string | null | undefined, ended: boolean): { label: string; color: string; none: boolean; committee: string | null; icon: string | null } {
-  const t = committeeThemeByName(committeeName), committee = committeeName ? committeeName.trim().replace(/^Comissão d[aeo]s? /, '') : null;
-  return t ? { label: t.label, color: t.color, none: false, committee, icon: subIcon(subOfCommittee(committeeCode(committeeName))) }
+export function themeChip(committeeName: string | null | undefined, ended: boolean, code: string | null = committeeCode(committeeName)): { label: string; color: string; none: boolean; committee: string | null; icon: string | null } {
+  const t = committeeTheme(code), committee = committeeName ? committeeName.trim().replace(/^Comissão d[aeo]s? /, '') : null;
+  return t ? { label: t.label, color: t.color, none: false, committee, icon: subIcon(subOfCommittee(code)) }
     : { label: committeeName ? 'Sem tema' : ended ? 'Sem comissão' : 'Ainda sem comissão', color: THEME_GREY, none: true, committee, icon: null };
 }
 
@@ -194,4 +194,9 @@ export function themeFilterLabel(f: ThemeFilter): { label: string; color: string
 /** Shown where a screen cannot be filtered by theme: nothing is guessed. */
 export const THEME_FILTER_OFF = 'Os ficheiros oficiais não dizem o assunto.';
 /** The sub-theme that holds a committee (by code); undefined for a committee with no theme. */
+/** The theme page a committee's chip opens: its sub-theme, inside its theme (null for a committee with no theme). */
+export const themeDoor = (code: string | null | undefined): { link: string[]; query: { sub: string } } | null => {
+  const s = subOfCommittee(code);
+  return s ? { link: ['/tema', s.theme], query: { sub: s.key } } : null;
+};
 export const subOfCommittee = (code: string | null | undefined): SubTheme | undefined => code ? THEME_SUBS.find(s => s.committees.includes(code)) : undefined;

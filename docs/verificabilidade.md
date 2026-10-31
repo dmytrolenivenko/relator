@@ -92,7 +92,7 @@ destroy it. AI is the easiest place for that to happen, so:
 | `fonte` button | `web/src/app/core/provenance/source-chip.component.ts` |
 | Receipt panel | `web/src/app/core/provenance/receipt-panel.component.ts` |
 | Sources page | `web/src/app/features/sources/` → `/dados` |
-| Exact copies of the files | `web/public/data/raw/` locally (not versioned, not in the site build); archived by `tools/archive.mjs` at `arquivo.relator.pt/original/` |
+| Exact copies of the files | `web/public/data/raw/` locally (not versioned, not in the site build); archived by `tools/archive.mjs` at `arquivo.relator.pt/original/`, except the initiative texts (`ar-texto-*`), which stay on parlamento.pt |
 
 ## Checklist for any new feature
 

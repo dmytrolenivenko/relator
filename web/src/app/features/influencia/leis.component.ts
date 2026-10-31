@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -9,28 +9,29 @@ import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/text';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
-import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
+import { RevealDirective } from '../../shared/reveal.directive';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { ConsultCalendarComponent } from './consult-calendar.component';
 import { LawFootprintComponent } from './law-footprint.component';
 import { ResumoComponent } from '../initiatives/resumo.component';
-import { Law, inForce, lawPath, lawsOf } from './laws';
+import { Law, diplomaWords, diplomasOf, inForce, lawPath, lawsOf } from './laws';
+import { ThemeChipComponent } from '../../core/theme-chip.component';
 import { counted, cutWords, dayMonth, nf, phoneSignal, ptDate, todayIso } from './influencia.util';
 import { LIST_PAGE } from '../../core/list-page';
-import { NO_THEME_FILTER, THEME_RULE, ThemeFilter, committeeCode, committeeColorByName, committeeThemeByName, matchesCommitteeName, readThemeFilter, subOfCommittee, themeFilterOn, themeFilterParams, themeKey } from '../../core/themes';
+import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, ThemeKey, committeeCode, committeeColorByName, committeeThemeByName, matchesCommitteeName, readThemeFilter, subColor, subOfCommittee, subsOf, themeFilterOn, themeFilterParams, themeKey } from '../../core/themes';
 import { leaveTheme, themeQuery } from '../../core/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
-/** Leis: the laws in force. Em discussão: the ones still on their way (and, one click away, the ones that stopped). */
+/** Leis: the laws published. Em discussão: the ones still on their way (and, one click away, the ones that stopped). */
 type Mode = 'vigor' | 'discussao';
 type Scope = '' | 'consulta' | 'pareceres' | 'audicoes' | 'mudancas' | 'paradas';
 interface ScopeDef { key: Scope; label: string; test: (l: Law) => boolean }
 
 const heardOn = (l: Law) => l.hearings + l.audiences > 0;
 const onItsWay = (l: Law) => !l.stage?.end;
-/** Its text was changed in committee: amendments or a substitute text (CHANGE_RULE). */
+/** Amendments or a substitute text were filed in committee (CHANGE_RULE): proposals, not proof that the text changed. */
 const changed = (l: Law) => l.amendments > 0;
 
 const MODES: Record<Mode, {
@@ -43,11 +44,11 @@ const MODES: Record<Mode, {
       { key: '', label: 'Todas', test: () => true },
       { key: 'pareceres', label: 'Com pareceres', test: l => l.got > 0 },
       { key: 'audicoes', label: 'Com audições', test: heardOn },
-      { key: 'mudancas', label: 'Mudaram na comissão', test: changed }
+      { key: 'mudancas', label: 'Com propostas de alteração', test: changed }
     ],
-    lede: 'As leis já publicadas e quem foi ouvido antes de serem aprovadas.',
-    chart: 'Quem foi ouvido, lei a lei', one: 'lei em vigor', many: 'leis em vigor',
-    title: 'Leis em vigor: quem foi ouvido',
+    lede: 'As leis publicadas com registo de quem foi ouvido antes de serem aprovadas.',
+    chart: 'Quem foi ouvido, por tema', one: 'iniciativa publicada', many: 'iniciativas publicadas',
+    title: 'Leis publicadas: quem foi ouvido',
     description: 'As leis aprovadas e publicadas nesta legislatura, com quem foi ouvido antes da votação: pareceres, audições, audiências e consulta pública, por data e com a fonte.'
   },
   discussao: {
@@ -57,18 +58,15 @@ const MODES: Record<Mode, {
       { key: 'consulta', label: 'Consulta aberta', test: l => onItsWay(l) && (l.consultation?.state === 'Aberta' || l.consultation?.state === 'A abrir') },
       { key: 'pareceres', label: 'Com pareceres', test: l => onItsWay(l) && l.got > 0 },
       { key: 'audicoes', label: 'Com audições', test: l => onItsWay(l) && heardOn(l) },
-      { key: 'mudancas', label: 'Mudaram na comissão', test: l => onItsWay(l) && changed(l) },
+      { key: 'mudancas', label: 'Com propostas de alteração', test: l => onItsWay(l) && changed(l) },
       { key: 'paradas', label: 'Já não avançam', test: l => !onItsWay(l) }
     ],
     lede: 'As leis que o Parlamento ainda discute e quem está a ser ouvido sobre elas.',
-    chart: 'Quem está a ser ouvido, lei a lei', one: 'lei', many: 'leis',
+    chart: 'Quem está a ser ouvido, por tema', one: 'lei', many: 'leis',
     title: 'Leis em discussão: quem está a ser ouvido',
     description: 'As leis em discussão no Parlamento com quem está a ser ouvido: pareceres pedidos e recebidos, audições, audiências e as consultas públicas abertas, por data e com a fonte.'
   }
 };
-const ORDERS = [{ key: '', label: 'Mais recentes' }, { key: 'ouvidas', label: 'Mais ouvidas' }];
-/** Laws drawn in the chart, the most heard first. */
-const BARS = 40;
 const FIRST = LIST_PAGE, PAGE = LIST_PAGE;
 /** The theme pick's own last option (?tema=outras): the laws heard by a committee with no theme (inquiries, CTED, working groups). */
 const OTHER = 'outras';
@@ -81,12 +79,15 @@ const OTHER = 'outras';
  * Every choice is in the address (?ver= ?q= ?tema= ?sub= ?fase= ?ordem= ?abrir=); a law asked for on the wrong card is sent to its own.
  * The theme (docs/design.md §6.6) keeps a law when any of its committees is in it, and narrows the whole card: counts, chart,
  * calendar and list. At /tema/:key/leis it is fixed by the path; an old ?comissao=<name or code> is read as its sub-theme.
- * Laws are ordered by date or by how many were heard; nobody heard is ever ranked (produto.md §2 rule 9).
+ * Laws are ordered by date only: neither the laws nor anybody heard is ranked by how often (produto.md §2 rule 9). The chart is the
+ * card's laws by theme (each law in every theme of its committees, as the theme pick counts them); a bar filters the list.
+ * Published initiatives are counted as the diplomas they became (laws.ts diplomasOf): several initiatives can make one law.
  */
+import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-leis',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, BarsComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent],
+  imports: [RouterLink, ThemeChipComponent, SourceChipComponent, InfoComponent, RevealDirective, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" [screen]="m().screen" [files]="[file()]">
@@ -100,23 +101,27 @@ const OTHER = 'outras';
             <h2 id="h-leis">{{ m().chart }} <small>legislatura {{ f.legislature }}</small></h2>
             <vp-src [items]="receipts()" [title]="m().title" />
           </div>
-          <div class="choice" role="group" aria-label="Que leis">
-            @for (s of scopes(); track s.key) {
-              <button type="button" [class.on]="scope() === s.key" [attr.aria-pressed]="scope() === s.key" (click)="go({ ver: s.key || null, fase: null, abrir: null })">{{ s.label }} <b>{{ nf(s.n) }}</b></button>
-            }
-          </div>
+          <vp-switch label="Que leis" wide="chips" [options]="scopeOptions()" [value]="scope()" (pick)="go({ ver: $event || null, fase: null, abrir: null })" />
           @if (scope() === 'consulta') {
             <div class="wk-sum"><p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? 'lei aberta' : 'leis abertas' }} à opinião de qualquer pessoa · cada uma até ao fim da sua barra</p></div>
             <vp-consult-calendar [laws]="laws()" [committees]="consultCommittees()" (pick)="peekLaw($event)" />
             <p class="hint how">Como ler <vp-info label="Como ler este calendário">Cada barra é uma consulta pública (apreciação pública), do primeiro ao último dia; a linha vertical é hoje. A verde as abertas, a cinzento as que terminaram nos últimos 45 dias. Durante esse período qualquer pessoa ou organização pode enviar ao Parlamento a sua opinião: a forma de participar está na página oficial da lei. Clica numa barra para abrir essa lei.</vp-info></p>
           } @else {
             <div class="wk-sum">
-              <p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? m().one : m().many }} · <b>{{ nf(heardIn()) }}</b> pareceres, contributos, audições e audiências</p>
+              <p class="wk-when"><b>{{ nf(scoped().length) }}</b> {{ scoped().length === 1 ? m().one : m().many }}@if (became(); as b) {, que deram {{ b }}} · <b>{{ nf(heardIn()) }}</b> pareceres, contributos, audições e audiências</p>
             </div>
-            @if (barItems().length) {
-              <vp-bars [items]="barItems()" [key]="mode() + scope()" [selected]="barSelected()" label="As leis com mais entidades ouvidas" hi="mais ouvidas" lo="menos" (pick)="peekLaw($event)" />
+            @if (themeBars().length) {
+              <ol class="hbars th-bars" vpReveal role="group" [attr.aria-label]="m().chart">
+                @for (r of themeBars(); track r.key) {
+                  <li><button type="button" class="hbar" [class.on]="r.on" [attr.aria-pressed]="r.on" [style.--bar]="r.color" (click)="pickBar(r.key)">
+                    <span class="hbar-label">{{ r.label }}</span>
+                    <span class="hbar-track"><i [style.width.%]="r.w"></i></span>
+                    <span class="hbar-n">{{ nf(r.n) }}</span>
+                  </button></li>
+                }
+              </ol>
             } @else { <p class="hint">Nenhuma lei com esta escolha.</p> }
-            <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma lei: as {{ nf(barItems().length) }} com mais registos de quem foi ouvido (pareceres recebidos, contributos escritos, audições e audiências que citam a lei). Clica numa barra para ver essa lei aqui mesmo.</vp-info></p>
+            <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é um tema (ou, dentro de um tema, cada subtema): quantas destas leis passaram por uma comissão desse tema. Uma lei tratada por comissões de temas diferentes conta em cada um, por isso a soma pode passar o total. Clica numa barra para filtrar a lista; outra vez, para largar. {{ themeRule }}</vp-info></p>
           }
           @if (peeked(); as p) {
             <div class="panel open peek" role="region" [attr.aria-label]="p.title">
@@ -154,16 +159,11 @@ const OTHER = 'outras';
                              (themeChange)="setTheme($event)" (extra)="setOther()" />
             </div>
           }
-          <label><span class="sr-only">Ordenar</span>
-            <select (change)="go({ ordem: $any($event.target).value || null })">
-              @for (o of orders; track o.key) { <option [value]="o.key" [selected]="order() === o.key">{{ o.key ? o.label : orderLabel() }}</option> }
-            </select>
-          </label>
           @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
         </vp-filter-sheet></div>
 
         <section class="sec" aria-label="Lista das leis">
-          <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? m().one : m().many }}@if (filtered()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" /> · {{ order() === 'ouvidas' ? 'mais ouvidas primeiro' : orderLabel().toLowerCase() }}@if (other(); as o) { · <a [routerLink]="o.link" [queryParams]="otherQuery()">+{{ nf(o.n) }} em {{ o.label }} ›</a> }</p>
+          <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? m().one : m().many }}@if (filtered()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" /> · {{ orderLabel().toLowerCase() }}@if (other(); as o) { · <a [routerLink]="o.link" [queryParams]="otherQuery()">+{{ nf(o.n) }} em {{ o.label }} ›</a> }</p>
           @if (listKey().length) {
             <p class="th-key">@for (k of listKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<vp-info label="Sobre as cores">O ponto de cada lei é o tema da primeira comissão que a tratou. {{ themeRule }}</vp-info></p>
           }
@@ -179,6 +179,8 @@ const OTHER = 'outras';
                         @if (l.stage; as s) { <span class="state" [class.stop]="s.end">{{ s.label }}</span> }
                         <span>último registo {{ ptDate(l.last) }}</span>
                       }
+                      <!-- The row is itself a button: the label is not a link here. -->
+                      <vp-theme-chip [committee]="l.committees[0]" [link]="false" [ended]="!!l.stage?.end" />
                     </span>
                     <!-- A phone: one quiet line (the law and its date, or where it is); the initiative's id only in the opened part. -->
                     <span class="rank-meta ph">
@@ -187,8 +189,9 @@ const OTHER = 'outras';
                         @if (l.consultation; as c) { @if (c.state !== 'Terminada' && !l.stage?.end) { <span class="cons">{{ c.state === 'Aberta' ? 'Consulta até ' + dayMonth(c.to) : 'Consulta a abrir' }}</span> } }
                         @if (l.stage; as s) { <span>{{ s.label }}</span> }
                       }
+                      <span><vp-theme-chip [committee]="l.committees[0]" [link]="false" [showCommittee]="false" [ended]="!!l.stage?.end" /></span>
                     </span>
-                    <span class="rank-name"><i class="th-dot" [style.background]="lawColor(l)" [title]="lawTheme(l)"></i><span class="t pc">{{ l.title }}</span><span class="t ph">{{ cutWords(l.title, 96) }}</span><span class="caret" aria-hidden="true"></span></span>
+                    <span class="rank-name"><span class="t pc">{{ l.title }}</span><span class="t ph">{{ cutWords(l.title, 96) }}</span><span class="caret" aria-hidden="true"></span></span>
                     <span class="rank-meta pc">{{ parts(l) }}</span>
                   </span>
                   <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="100 * l.heard / maxHeard()"></i></span>
@@ -240,10 +243,11 @@ const OTHER = 'outras';
     .state.open { background: var(--green); color: #fff; }
     .state.stop { color: var(--muted); }
     .filter-bar .theme-field { flex: 0 1 300px; }
+    .th-bars { margin-top: 12px; }
+    .th-bars .hbar.on .hbar-label { color: var(--green); font-weight: 600; }
     .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     .laws .rank-meta.ph, .laws .rank-name .t.ph, .laws .ph-id { display: none; }
     /* The theme of each law's first committee (core/themes.ts): a dot before its title, named in the key over the list. */
-    .laws .th-dot { width: 9px; height: 9px; border-radius: 2px; flex: none; margin: 0.45em 8px 0 0; }
     .th-key { margin: 4px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
     .th-key span { display: inline-flex; align-items: center; gap: 5px; }
     .th-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
@@ -283,7 +287,6 @@ export class LeisComponent {
   readonly nf = nf;
   readonly ptDate = ptDate;
   readonly min = Math.min;
-  readonly orders = ORDERS;
   readonly PAGE = PAGE;
   readonly limit = signal(FIRST);
   readonly phone = phoneSignal();
@@ -316,7 +319,6 @@ export class LeisComponent {
     return !themeFilterOn(f) || l.committees.some(c => matchesCommitteeName(c, f));
   }
   readonly phase = computed(() => this.params().fase);
-  readonly order = computed(() => this.params().ordem === 'ouvidas' ? 'ouvidas' : '');
   readonly opened = computed(() => this.params().abrir);
 
   /** Every law of the file; this card's laws; the chosen button's laws. */
@@ -324,6 +326,7 @@ export class LeisComponent {
   private readonly cardLaws = computed(() => this.all().filter(this.m().base));
   readonly laws = computed(() => this.cardLaws().filter(l => this.inTheme(l)));
   readonly scopes = computed(() => this.m().scopes.map(s => ({ ...s, n: this.laws().filter(s.test).length })));
+  readonly scopeOptions = computed(() => this.scopes().map(s => ({ key: s.key, label: s.label, count: nf(s.n) })));
   readonly scoped = computed(() => { const t = this.m().scopes.find(s => s.key === this.scope())!.test; return this.laws().filter(t); });
   readonly heardIn = computed(() => this.scoped().reduce((s, l) => s + l.heard, 0));
   readonly maxHeard = computed(() => Math.max(1, ...this.laws().map(l => l.heard)));
@@ -343,13 +346,12 @@ export class LeisComponent {
   readonly themeExtras = computed(() => [{ key: OTHER, label: 'Outras comissões', count: this.themeCounts().get(OTHER) ?? 0 }]);
   /** Out of how many: the card's laws, or the theme's when the path fixes it (then the theme is not a filter to clear). */
   readonly total = computed(() => this.themeFixed() ? this.laws().length : this.cardLaws().length);
-  readonly filtered = computed(() => !!(this.q() || this.phase() || this.order() || this.scope()
+  readonly filtered = computed(() => !!(this.q() || this.phase() || this.scope()
     || (!this.themeFixed() && (themeFilterOn(this.themeF()) || this.otherOnly()))));
   readonly orderLabel = computed(() => this.mode() === 'vigor' ? 'Publicadas mais recentes' : this.scope() === 'consulta' ? 'A fechar primeiro' : 'Registo mais recente');
   readonly listed = computed(() => {
     const q = fold(this.q()), p = this.phase();
     const rows = this.scoped().filter(l => (!q || l.hay.includes(q)) && (!p || l.stage?.label === p));
-    if (this.order() === 'ouvidas') return [...rows].sort((a, b) => b.heard - a.heard || b.last.localeCompare(a.last));
     if (this.mode() === 'vigor') return [...rows].sort((a, b) => (b.stage?.date ?? '').localeCompare(a.stage?.date ?? '') || a.id.localeCompare(b.id));
     // Open to everyone: the one closing first leads.
     if (this.scope() === 'consulta') return [...rows].sort((a, b) => (a.consultation?.to ?? '').localeCompare(b.consultation?.to ?? ''));
@@ -361,31 +363,55 @@ export class LeisComponent {
     const q = fold(this.q());
     if (!q) return null;
     const n = this.all().filter(l => !this.m().base(l) && l.hay.includes(q)).length;
-    return n ? (this.mode() === 'vigor' ? { n, label: 'Em discussão', link: '/em-discussao' } : { n, label: 'Leis em vigor', link: '/leis' }) : null;
+    return n ? (this.mode() === 'vigor' ? { n, label: 'Em discussão', link: '/em-discussao' } : { n, label: 'Leis publicadas', link: '/leis' }) : null;
   });
   /** The other card keeps the search and the theme. */
   readonly otherQuery = computed(() => ({ q: this.q(), ...(this.otherOnly() ? { tema: OTHER, sub: null } : themeFilterParams(this.themeF())) }));
 
-  readonly barItems = computed((): BarItem[] => [...this.scoped()].filter(l => l.heard > 0).sort((a, b) => b.heard - a.heard).slice(0, BARS)
-    .map(l => ({ key: l.id, label: l.kind, value: l.heard, text: `${nf(l.heard)} ${l.heard === 1 ? 'ouvido' : 'ouvidos'}`, sub: l.title.length > 70 ? l.title.slice(0, 68) + '…' : l.title })));
+  /** Published initiatives, as what they became: "68 leis e 1 resolução" (each diploma once); nothing on Em discussão. */
+  readonly became = computed(() => this.mode() === 'vigor' && this.scoped().length ? diplomaWords(diplomasOf(this.scoped()), nf) : null);
 
-  /** The opened law, lit in the chart only when it is one of its bars (otherwise every bar would fade). */
-  /** A law picked on the chart is shown right under it (no scrolling away); the list's own opening is separate. */
+  /**
+   * The chart: the chosen button's laws per theme (themeCounts, the theme pick's own numbers, so a bar and the list it filters
+   * agree), or per sub-theme once a theme is chosen; "Outras comissões" last. The longest bar is the most laws, nothing more.
+   */
+  readonly themeBars = computed(() => {
+    const n = this.themeCounts(), f = this.themeF(), other = this.otherOnly();
+    const rows = f.theme && !other
+      ? subsOf(f.theme).map(s => ({ key: `${s.theme}:${s.key}`, label: s.label, color: subColor(s), on: f.sub === s.key, n: n.get(`${s.theme}:${s.key}`) ?? 0 }))
+      : [...THEMES.map(t => ({ key: t.key as string, label: t.label, color: t.color, on: false, n: n.get(t.key) ?? 0 })),
+         { key: OTHER, label: 'Outras comissões', color: THEME_GREY, on: other, n: n.get(OTHER) ?? 0 }];
+    const last = (k: string) => k === OTHER ? 1 : 0;
+    const shown = rows.filter(r => r.n).sort((a, b) => last(a.key) - last(b.key) || b.n - a.n), max = Math.max(1, ...shown.map(r => r.n));
+    return shown.map(r => ({ ...r, w: 100 * r.n / max }));
+  });
+  /** A bar filters the list by its theme or sub-theme; the chosen sub-theme, again, goes back to its theme. */
+  pickBar(key: string): void {
+    if (key === OTHER) { if (this.otherOnly()) this.clearTheme(); else this.setOther(); return; }
+    const [theme, sub] = key.split(':') as [ThemeKey, string | undefined];
+    this.setTheme(sub && this.themeF().sub === sub ? { theme, sub: null } : { theme, sub: sub ?? null });
+  }
+
+  /** A law picked on the consultations' calendar is shown right under it (no scrolling away); the list's own opening is separate. */
   readonly peek = signal<string | null>(null);
   readonly peeked = computed(() => { const id = this.peek(); return id ? this.all().find(l => l.id === id) ?? null : null; });
-  readonly barSelected = computed(() => { const o = this.peek() ?? this.opened(); return o && this.barItems().some(b => b.key === o) ? o : null; });
 
   readonly counts = computed((): FinCount[] | null => {
     if (!this.file()) return null;
     const l = this.laws(), going = l.filter(onItsWay);
     const asked = l.reduce((s, x) => s + x.asked, 0), got = l.reduce((s, x) => s + x.got, 0);
+    const d = diplomasOf(l), dc = diplomasOf(l.filter(changed));
+    const c = this.file()!.counts;
     return this.mode() === 'vigor' ? [
-      { n: nf(l.length), label: 'leis publicadas nesta legislatura', info: 'Leis e resoluções que chegaram à publicação no Diário da República (ou da Assembleia, para as resoluções) e em que alguém foi ouvido, pela regra do percurso de cada iniciativa.' },
+      { n: c ? `${nf(d.laws)} de ${nf(c.laws)}` : nf(d.laws),
+        label: c ? 'leis publicadas com alguém ouvido' : d.resolutions ? `leis publicadas · ${nf(d.resolutions)} ${d.resolutions === 1 ? 'resolução' : 'resoluções'}` : 'leis publicadas',
+        info: `Das ${c ? nf(c.laws) : 'leis'} leis publicadas nesta legislatura, estas ${nf(d.laws)} têm registo de quem foi ouvido (pareceres, contributos, audições, audiências ou consulta pública), cada lei uma vez: ${nf(l.length)} iniciativas deram ${diplomaWords(d, nf)}, porque várias iniciativas podem dar a mesma lei. ${c ? 'As outras ficam fora desta lista: não têm nenhum desses registos nos ficheiros do Parlamento, o que não quer dizer que ninguém tenha sido ouvido, só que não ficou registado. ' : ''}As resoluções da Assembleia são recomendações e contam à parte${c ? ` (${nf(c.resolutions)} publicadas)` : ''}. Publicada não quer dizer já em vigor: cada lei diz quando começa.` },
       { n: nf(got), label: 'pareceres recebidos', info: `De ${nf(asked)} pedidos, antes de cada lei ser aprovada. Um pedido sem parecer na lista quer dizer só que o ficheiro de Iniciativas não regista um parecer recebido.` },
-      { n: nf(l.filter(changed).length), label: 'mudaram na comissão', info: 'Leis com propostas de alteração ou um texto de substituição registados pela comissão antes da votação, cada um com o documento oficial e o partido que o assina. Abra a lei para ver o quadro comparativo e como votou cada grupo.' }
+      { n: nf(dc.laws + dc.resolutions), label: 'com propostas de alteração', info: 'Leis com propostas de alteração ou um texto de substituição registados pela comissão antes da votação, cada um com o documento oficial e o partido que o assina. Uma proposta não quer dizer que o texto mudou: abre a lei para ver o quadro comparativo e como votou cada grupo.' }
     ] : [
-      { n: nf(going.length), label: 'leis a caminho', info: 'Ainda sem fim no percurso: na comissão, na generalidade, na especialidade, na votação final ou no Presidente da República.' },
-      { n: nf(going.filter(x => x.consultation?.state === 'Aberta').length), label: 'abertas à opinião hoje', info: 'Em apreciação pública na data de hoje do seu dispositivo: qualquer pessoa ou organização pode enviar a sua opinião ao Parlamento.' },
+      { n: c ? `${nf(going.length)} de ${nf(c.onItsWay)}` : nf(going.length), label: c ? 'a caminho com alguém ouvido' : 'leis a caminho',
+        info: `Iniciativas ainda sem fim no percurso: na comissão, na generalidade, na especialidade, na votação final ou no Presidente da República.${c ? ` Das ${nf(c.onItsWay)} que o Parlamento tem a caminho, só estas têm registo de quem foi ouvido; nas outras ainda não há parecer, audição, audiência nem consulta pública.` : ''}` },
+      { n: nf(going.filter(x => x.consultation?.state === 'Aberta').length), label: 'abertas à opinião hoje', info: 'Em apreciação pública na data de hoje do teu dispositivo: qualquer pessoa ou organização pode enviar a sua opinião ao Parlamento.' },
       { n: nf(going.reduce((s, x) => s + x.heard, 0)), label: 'pareceres e audições', info: 'Pareceres, contributos, audições e audiências registados até agora, somados em todas as leis a caminho.' }
     ];
   });
@@ -423,7 +449,7 @@ export class LeisComponent {
 
   parts(l: Law): string {
     const p: string[] = [];
-    if (l.asked) p.push(`${nf(l.got)} de ${nf(l.asked)} pareceres`);
+    if (l.asked) p.push(l.got ? `${nf(l.got)} de ${nf(l.asked)} pareceres` : `${nf(l.asked)} ${l.asked === 1 ? 'pedido' : 'pedidos'}, nenhum parecer registado`);
     if (l.hearings) p.push(`${nf(l.hearings)} ${l.hearings === 1 ? 'audição' : 'audições'}`);
     if (l.audiences) p.push(`${nf(l.audiences)} ${l.audiences === 1 ? 'audiência' : 'audiências'}`);
     if (l.contributions) p.push(`${nf(l.contributions)} ${l.contributions === 1 ? 'contributo' : 'contributos'}`);
@@ -461,6 +487,23 @@ export class LeisComponent {
       setTimeout(() => document.querySelector('.laws .panel.open')?.closest('li')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
     }, 60);
   }
+
+  /**
+   * ?abrir= on arrival (a link from Audições, Procurar, a footprint): once the list is there, show the opened row and scroll to it.
+   * Only the first time: opening a row on the page scrolls by itself (open()). The signal write waits for a task (no write in an effect).
+   */
+  private arrived = false;
+  private readonly arrive = effect(() => {
+    const id = this.opened(), rows = this.listed();
+    if (this.arrived || !this.file()) return;
+    this.arrived = true;
+    const at = id ? rows.findIndex(l => l.id === id) : -1;
+    if (at < 0) return;
+    setTimeout(() => {
+      if (at >= this.limit()) this.limit.set(at + 1);
+      setTimeout(() => document.querySelector('.laws .panel.open')?.closest('li')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    });
+  });
 
   go(q: Record<string, string | null>): void {
     if ('q' in q || 'tema' in q || 'sub' in q || 'ver' in q || 'fase' in q) this.limit.set(FIRST);

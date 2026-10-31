@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -37,10 +37,11 @@ const FOLD = LIST_PAGE;
  * categories. A row opens in place into its answers, who sells and who buys, and its biggest contracts; /categoria/:cpv has all
  * of it. The lens and the opened row are in the address (?ver=, ?abrir=), so a view can be shared.
  */
+import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-categorias',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent],
+  imports: [NgTemplateOutlet, RouterLink, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="categorias" [files]="[file()]">
@@ -53,14 +54,10 @@ const FOLD = LIST_PAGE;
         <!-- As "Os mais ativos" on /deputados: a tab per group, a button per number, the count and the tiles that open a set in the list, one bar per category. -->
         <section class="sec" aria-labelledby="h-ends">
           <div class="section-head">
-            <h2 id="h-ends">Cada categoria <small>{{ d.nation.year }}</small></h2>
+            <h2 id="h-ends">Cada categoria <small>{{ d.nation.year }}, todos os compradores</small><vp-info label="Como ler este gráfico">Cada barra é uma categoria, com os contratos de {{ d.nation.year }} de todos os compradores públicos (ministérios, câmaras, empresas públicas e outros); só as que têm casos para medir. Clica numa barra para ver a categoria aqui mesmo, ou num número acima para ver essas categorias.</vp-info></h2>
             @if (file(); as f) { <vp-src [items]="receiptsFor(f)" title="Categorias de contratos públicos" /> }
           </div>
-          <div class="choice ph-chips" role="group" aria-label="Medir por">
-            @for (l of lenses; track l.key) {
-              <button type="button" [class.on]="lens().key === l.key" [attr.aria-pressed]="lens().key === l.key" (click)="setLens(l.key)">{{ l.label }}</button>
-            }
-          </div>
+          <vp-switch label="Medir por" wide="chips" [options]="lensOptions" [value]="lens().key" (pick)="setLens($any($event))" />
           <div class="wk-sum">
             <p class="wk-when"><b>{{ bars().length }}</b> {{ bars().length === 1 ? 'categoria medida' : 'categorias medidas' }} · {{ lens().note(d.nation) }}</p>
             @if (tiles().length) {
@@ -86,7 +83,6 @@ const FOLD = LIST_PAGE;
             <vp-category-detail [market]="r.m" [nation]="d.nation" [file]="f" [page]="true" />
             <p class="go-on"><a routerLink="/mercado" [queryParams]="{ c: r.m.code }" fragment="contratos">Contratos desta categoria a terminar ›</a> <a routerLink="/concorrencia">Concorrência em todas as categorias ›</a></p>
           </ng-template>
-          <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma categoria, com os contratos de {{ d.nation.year }}; só as que têm casos para medir. Clica numa barra para encontrar a categoria na lista abaixo, ou num número acima para ver essas categorias.</vp-info></p>
         </section>
 
         <section class="sec" aria-label="Lista das categorias">
@@ -94,7 +90,7 @@ const FOLD = LIST_PAGE;
           <!-- The same bar on every Finanças list: search, narrowing, order, Limpar; pinned while the list scrolls. -->
           <div class="filter-bar"><vp-filter-sheet>
             <label class="search"><span class="sr-only">Procurar uma categoria ou código CPV</span>
-              <input type="search" [value]="q()" (input)="q.set($any($event.target).value)" [placeholder]="phone ? 'Categoria ou código CPV' : 'Procurar uma categoria ou código CPV'" autocomplete="off">
+              <input type="search" [value]="q()" (input)="setQ($any($event.target).value)" [placeholder]="phone ? 'Categoria ou código CPV' : 'Procurar uma categoria ou código CPV'" autocomplete="off">
             </label>
             <label><span class="sr-only">Tamanho</span>
               <select [value]="size()" (change)="size.set($any($event.target).value)">
@@ -118,7 +114,7 @@ const FOLD = LIST_PAGE;
           <ol class="rank-list cats ph-list">
             @for (r of shown(); track r.m.code) {
               <li>
-                <button type="button" class="rank-row" [attr.aria-expanded]="opened() === r.m.code" [attr.aria-controls]="'cat-' + r.m.code" (click)="toggle(r.m.code)">
+                <button type="button" class="rank-row" [id]="'row-' + r.m.code" [attr.aria-expanded]="opened() === r.m.code" [attr.aria-controls]="'cat-' + r.m.code" (click)="toggle(r.m.code)">
                   <span class="rank-who">
                     <span class="rank-name">{{ r.m.name }}<span class="caret" aria-hidden="true"></span></span>
                     <span class="rank-meta">{{ lens().meta(r.m) }}</span>
@@ -164,6 +160,8 @@ const FOLD = LIST_PAGE;
     .go-on { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 14px; font-weight: 600; }
     .cats .rank-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 6.5em; grid-template-areas: "who bar value"; padding: 11px 6px; }
     .cats .rank-name { line-height: 1.35; }
+    /* An opened row arriving from a link lands under the sticky filter bar, not behind it. */
+    .cats .rank-row { scroll-margin-top: calc(var(--header-h, 0px) + 84px); }
     .cats .rank-row > .vs-bar { grid-area: bar; }
     /* No tabular digits on money and shares: in this font they widen the comma ("8 , 7"). */
     .cats .rank-value { font-variant-numeric: normal; }
@@ -171,7 +169,7 @@ const FOLD = LIST_PAGE;
     @media (max-width: 560px) {
       .cats .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
       /* Phone: 45 bars of a long tail are a smear; the tiles above and the ranked list below say the same. */
-      vp-bars, .how { display: none; }
+      vp-bars { display: none; }
       .cats .few { grid-column: 1 / -1; }
       .go-on { display: grid; gap: 0; }
       .go-on a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid var(--line); }
@@ -214,7 +212,9 @@ export class CategoriasComponent {
     this.subset.set({ label: t.codes.length + ' ' + t.label, codes: t.codes });
     this.jump();
   }
-  readonly q = signal('');
+  /** The search, in the address (?q=, as Entidades), so a filtered list can be shared and Back keeps it. */
+  readonly q = computed(() => this.params().q);
+  setQ(v: string): void { void this.router.navigate([], { queryParams: { q: v.trim() ? v : null }, queryParamsHandling: 'merge', replaceUrl: true }); }
   readonly lensOptions = LENSES.map(l => ({ key: l.key, label: l.label }));
   readonly nf = nf;
   readonly eur = eurS;
@@ -225,7 +225,7 @@ export class CategoriasComponent {
     const d = this.data();
     if (!d) return [];
     return [
-      { n: eurS(d.nation.euros), label: `Em contratos, ${d.nation.year}`, info: 'Todos os contratos públicos do ano no Portal BASE.' },
+      { n: eurS(d.nation.euros), label: `Contratos de todos os compradores, ${d.nation.year}`, info: `Todos os contratos públicos de ${d.nation.year} no Portal BASE, de todos os compradores: ministérios, câmaras, regiões, empresas públicas e outros (por isso é mais do que a soma dos ministérios). É o preço ao assinar, não o que já foi pago.` },
       { n: nf(d.markets.length), label: 'Categorias', info: 'As divisões do vocabulário comum dos contratos públicos (CPV, 2 dígitos): o que o Estado compra.' }
     ];
   });
@@ -235,12 +235,20 @@ export class CategoriasComponent {
 
   private readonly title = pageTitle(
     () => 'Contratos: em quê, por categoria',
-    () => 'As 45 categorias de contratos públicos: quanto se gastou em cada uma, quanto cresceu, quanto foi sem concurso e com um só concorrente, quem vende e quem compra. Do Portal BASE, com a fonte de cada número.'
+    () => 'As 45 categorias de contratos públicos: quanto se contratou em cada uma, quanto cresceu, quanto foi sem concurso e com um só concorrente, quem vende e quem compra. Do Portal BASE, com a fonte de cada número.'
   );
 
   readonly file = toSignal(this.derived.categorias$);
   private readonly barometro = toSignal(this.derived.barometro$);
-  private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => ({ ver: p.get('ver'), abrir: p.get('abrir') }))), { initialValue: { ver: null, abrir: null } });
+  private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => ({ ver: p.get('ver'), abrir: p.get('abrir'), q: p.get('q') ?? '' }))), { initialValue: { ver: null, abrir: null, q: '' } });
+  /** Arriving with a category open (?abrir=, a shared link or /categoria/:cpv): once the list is drawn, its row is put on screen. */
+  private arrived = false;
+  private readonly arrive = effect(() => {
+    if (!this.data() || this.arrived) return;
+    this.arrived = true;
+    const code = untracked(this.opened);
+    if (code) setTimeout(() => document.getElementById('row-' + code)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  });
 
   readonly data = computed(() => { const f = this.file(); return f ? marketsOf(f, this.barometro()) : null; });
   readonly keyFindings = computed(() => { const d = this.data(); return d ? findings(d.markets, d.nation) : []; });
@@ -282,7 +290,7 @@ export class CategoriasComponent {
     this.toggle(code);
     if (this.opened() !== code) setTimeout(() => document.getElementById('cat-' + code)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
   }
-  clear(): void { this.q.set(''); this.size.set(''); this.dir.set('desc'); this.subset.set(null); }
+  clear(): void { if (this.q()) this.setQ(''); this.size.set(''); this.dir.set('desc'); this.subset.set(null); }
   /** A name opens its page; the grey «Todos os outros» takes the reader to the lists under the flows (the ten biggest of each side). */
   openParty(nif: string): void {
     if (nif === 'outros') { const code = this.opened(); setTimeout(() => document.querySelector(`#cat-${code} vp-category-detail`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); return; }

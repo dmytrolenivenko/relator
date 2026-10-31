@@ -6,17 +6,19 @@ import { ActivityService } from '../../core/activity.service';
 import { noIndex, pageTitle } from '../../core/page-title';
 import { partyDescription } from '../../core/seo-text';
 import { TermComponent } from '../../core/glossary/term.component';
-import { ActivityFile, Initiative, PartyActivity } from '../../core/models/activity.models';
+import { InfoComponent } from '../../core/info.component';
+import { Initiative, PartyActivity } from '../../core/models/activity.models';
 import { Position, Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
-import { POSITION_LABEL, ptDate, voteItems } from '../votes/vote-receipts';
+import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { PartiesService } from '../../core/parties.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { BIO_URL, GROUPS_URL, REGISTER_URL, partyCardItems, registerDate } from '../../core/provenance/party-receipts';
-import { NO_THEME_LABEL, allyItems, closestItems, contestedItems, lawItems, profileItems, proposalItems, themeItems } from './activity-receipts';
+import { closestItems, contestedItems, lawItems, profileItems, proposalItems } from './activity-receipts';
 import { InitiativeListComponent } from './initiative-list.component';
+import { PartyThemesComponent } from './party-themes.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { VoteListComponent } from './vote-list.component';
 import { LIST_PAGE } from '../../core/list-page';
@@ -29,7 +31,7 @@ const isSingle = (x: Position | null | undefined): boolean => x === 'F' || x ===
 @Component({
   selector: 'vp-party',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, TermComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet],
+  imports: [RouterLink, SourceChipComponent, TermComponent, InfoComponent, DatePipe, InitiativeListComponent, VoteListComponent, CheckedTagComponent, NgTemplateOutlet, PartyThemesComponent],
   // The party's colour (--pc): the stripe by its name and its own bars (party-colors.ts, "cores indicativas").
   host: { '[style.--pc]': 'pc()' },
   templateUrl: './party.component.html',
@@ -87,16 +89,12 @@ export class PartyComponent {
     ].filter(g => g.n);
   }
 
+  /** The bar in words: "Projeto de Lei 120, Projeto de Resolução 90, …". */
+  readonly typesText = computed(() => this.typeParts().map(t => `${t.label} ${t.count}`).join(', '));
+
   typeColor(type: string): string | null {
     return this.typeParts().find(t => t.label === type)?.color ?? null;
   }
-
-  /** Named committees first, most initiatives first; "no committee named" last. */
-  readonly themes = computed(() => {
-    const all = this.activity()?.themes ?? [];
-    return [...all.filter(t => t.id), ...all.filter(t => !t.id)];
-  });
-  readonly themeMax = computed(() => Math.max(1, ...this.themes().map(t => t.count)));
 
   /** Parties sharing the highest and the lowest agreement percentage. */
   readonly closest = computed(() => {
@@ -147,10 +145,8 @@ export class PartyComponent {
     { key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenção' }, { key: 'C', label: 'Contra' }, { key: 'other', label: 'Sem posição única' }
   ];
 
-  /** Which count is expanded into its list: "type:…", "theme:…", "approved" or "pos:{scope}:{position}". */
+  /** Which count is expanded into its list: "gen:…", "approved", "published", "pos:{scope}:{position}" or "ally:…". */
   readonly open = signal<string | null>(null);
-  /** Phones: "Temas das iniciativas" shows five until "Ver todos". */
-  readonly allThemes = signal(false);
 
   /** #o-que-propoe, #como-vota, #com-quem-vota: the section, once the activity is in. */
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
@@ -216,16 +212,7 @@ export class PartyComponent {
     return x ? (this.allyTab() === 'diff' ? x.diff : x.same).slice(0, this.allyLimit()) : [];
   });
 
-  allyVoteItems(f: ActivityFile, code: string, x: { other: string; diff: Vote[]; same: Vote[] }): ReceiptItem[] {
-    return [{
-      label: `${code} e ${x.other}: votações que contam`,
-      value: `${x.diff.length} em sentido diferente + ${x.same.length} no mesmo sentido = ${x.diff.length + x.same.length}`,
-      src: f.src.allies
-    }];
-  }
-
   readonly positionLabel = POSITION_LABEL;
-  readonly voteItems = voteItems;
 
   /** The rows behind the old "Maior / Menor" sentence: a small tag on the highest and lowest percentage (ties tagged too). */
   rankTag(party: string): { label: string; title: string } | null {
@@ -252,10 +239,6 @@ export class PartyComponent {
     ] : [];
   });
 
-  themeKey(id: string | null): string {
-    return 'theme:' + (id || 'none');
-  }
-
   toggle(key: string): void {
     this.open.set(this.open() === key ? null : key);
   }
@@ -266,26 +249,33 @@ export class PartyComponent {
     if (key === 'approved') return a.approved.map(id => f.initiatives[id]);
     if (key === 'published') return a.publishedNoFinal.map(id => f.initiatives[id]);
     const [kind, value] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
-    if (kind === 'type') return this.allInitiatives().filter(i => i.type === value);
     if (kind === 'gen') {
       const result = ({ aprovado: 'Aprovado', rejeitado: 'Rejeitado', sem: null } as Record<string, string | null>)[value];
       return this.allInitiatives().filter(i => i.type === 'Projeto de Lei' && (i.genResult ?? null) === result);
     }
-    return this.allInitiatives().filter(i => (i.themeId ?? 'none') === value);
+    return [];
   }
 
-  readonly noThemeLabel = NO_THEME_LABEL;
   /** Same words on the page and in the receipt. */
   readonly noLeader = 'Nenhum registado';
   readonly profileItems = profileItems;
   readonly closestItems = closestItems;
   readonly proposalItems = proposalItems;
   readonly lawItems = lawItems;
-  readonly themeItems = themeItems;
-  readonly allyItems = allyItems;
   readonly contestedItems = contestedItems;
 
-  readonly identityItems = computed(() => { const p = this.party(); return p ? partyCardItems(p) : []; });
+  /** The page header and its figures strip are one card: one receipt for all of it (docs/design.md §7.8). */
+  readonly headItems = computed((): ReceiptItem[] => {
+    const p = this.party();
+    if (!p) return [];
+    const items = partyCardItems(p);
+    if (p.leader) items.push({ label: 'Líder parlamentar', value: p.leader.value ?? this.noLeader, src: p.leader.src, verifyUrl: this.bio(p.leaderId) });
+    const f = this.activityFile(), a = this.activity();
+    if (p.inParliament && f && a && a.laws.genPercentage !== null) items.push(...lawItems(f, p.code, a).slice(0, 2));
+    const gap = this.gap(), gapSrc = this.gapSrc();
+    if (gap.length && gapSrc) items.push({ label: 'Lugares não contados', value: String(gap.length), src: gapSrc, verifyUrl: this.bio(gap[0].id) });
+    return items;
+  });
 
   readonly groupsUrl = GROUPS_URL;
   readonly registerDate = registerDate;

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relator · O que o partido quer: 5 gráficos</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light;
+  --bg:#FFFFFF; --band:#F5F7F5; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --line-strong:#C9D1CC;
+  --green:#046A38; --green-2:#669467; --green-soft:#EEF5F0; --none:#C2C8C4; --rest:#8B958E; --pos-f:#4E783D; --pos-c:#C0392B;
+  --sans:'Schibsted Grotesk', system-ui, sans-serif; --radius:10px; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #ECEFEC; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+.page { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+.page > h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; }
+.page > p { margin: 0 0 14px; color: var(--muted); max-width: 920px; }
+.rule { background: #fff; border-left: 4px solid var(--green); padding: 10px 16px; border-radius: 6px; font-size: 14px; max-width: 920px; margin-bottom: 18px; }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 18px; padding: 0; list-style: none; font-size: 14px; }
+.toc a { color: var(--green); }
+.picker { position: sticky; top: 0; z-index: 5; background: #ECEFEC; padding: 10px 0 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.picker span { font-size: 13px; color: var(--muted); margin-right: 4px; }
+.picker button { font: 600 13px var(--sans); border: 1px solid var(--line-strong); background: #fff; color: var(--ink); border-radius: 999px; padding: 4px 11px 4px 9px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.picker button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.picker button[aria-pressed=true] { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+
+.block { background: #fff; border-radius: 12px; padding: 20px 26px 24px; margin-bottom: 22px; }
+.block > h2 { margin: 0 0 12px; font-size: 21px; display: flex; gap: 10px; align-items: baseline; }
+.no { font-size: 14px; font-weight: 700; color: #fff; background: var(--green); border-radius: 50%; width: 26px; height: 26px; display: inline-grid; place-items: center; flex: none; transform: translateY(-2px); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 26px; align-items: start; }
+.mock { border: 1px solid var(--line-strong); border-radius: 10px; padding: 20px 22px; min-width: 0; }
+.notes { font-size: 13.5px; color: var(--muted); display: grid; gap: 10px; }
+.notes h4 { margin: 0 0 2px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.notes ul { margin: 0; padding-left: 16px; } .notes li { margin: 2px 0; }
+@media (max-width: 640px) { .picker { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 8px 16px; } .picker button, .picker span { flex: none; } .hook { font-size: 17px; } .sec-h { font-size: 22px; } }
+@media (max-width: 860px) { .row { grid-template-columns: 1fr; } .block { padding: 16px; } .mock { padding: 14px; } .page { padding: 20px 16px 60px; } }
+
+/* page-level pieces, as on the party page */
+.sec-h { margin: 0 0 2px; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.hook { margin: 0 0 4px; font-size: 19px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+.src { font: 600 13px var(--sans); color: var(--green); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.num { font-variant-numeric: tabular-nums; }
+.sq { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); flex: none; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+.key span { display: inline-flex; gap: 6px; align-items: center; }
+.fine { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+.tag { font: 600 11px var(--sans); padding: 1px 6px; border-radius: 4px; background: var(--band); color: var(--muted); white-space: nowrap; }
+.tag.ok { background: #E9F0E6; color: var(--pos-f); } .tag.no { background: #F8E9E7; color: var(--pos-c); }
+
+/* rise in (design.md: bars rise everywhere) */
+.grow { transform-origin: left center; animation: growX .7s cubic-bezier(.2,.7,.2,1) both; }
+.growY { transform-origin: center bottom; animation: growY .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes growX { from { transform: scaleX(0); } } @keyframes growY { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .grow, .growY { animation: none; } }
+
+/* examples opened in place */
+.ex { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: 6px; }
+.ex li { font-size: 13.5px; line-height: 1.4; padding: 8px 10px; background: var(--band); border-radius: 8px; }
+.ex li .meta { display: flex; gap: 6px; align-items: center; font-size: 11.5px; color: var(--muted); margin-bottom: 2px; flex-wrap: wrap; }
+.ex a { color: var(--ink); text-decoration: none; } .ex a:hover { text-decoration: underline; color: var(--green); }
+
+/* ---------- 1. Ranked theme bars, open to sub-themes ---------- */
+.o1 { display: grid; gap: 2px; }
+.o1 .r { display: grid; grid-template-columns: 210px minmax(0,1fr) 92px 18px; gap: 12px; align-items: center; padding: 8px 6px; border-radius: 8px; cursor: pointer; border: 0; background: none; font: inherit; color: inherit; text-align: left; width: 100%; }
+.o1 .r:hover { background: var(--green-soft); }
+.o1 .nm { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 14.5px; }
+.o1 .tr { height: 14px; background: var(--band); border-radius: 3px; overflow: hidden; }
+.o1 .fl { height: 100%; background: var(--c); border-radius: 3px; }
+.o1 .v { font-size: 14px; text-align: right; } .o1 .v b { font-weight: 700; } .o1 .v small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.o1 .chev { color: var(--green); transition: transform .2s; font-weight: 700; }
+.o1 .r[aria-expanded=true] .chev { transform: rotate(90deg); }
+.o1 .open { padding: 2px 6px 12px 28px; display: grid; gap: 10px; }
+.o1 .sr { display: grid; grid-template-columns: 182px minmax(0,1fr) 92px; gap: 12px; align-items: center; font-size: 13px; }
+.o1 .sr .tr { height: 8px; }
+.o1 .sr-h { font-size: 12.5px; color: var(--muted); }
+@media (max-width: 640px) { .o1 .r { grid-template-columns: minmax(0,1fr) 70px 14px; } .o1 .r .tr { grid-column: 1 / -1; grid-row: 2; } .o1 .sr { grid-template-columns: minmax(0,1fr) 60px; } .o1 .sr .tr { grid-column: 1/-1; grid-row: 2; } .o1 .open { padding-left: 6px; } }
+
+/* ---------- 2. Diverging: ask the Government / change the law ---------- */
+.o2 .hd, .o2 .r { display: grid; grid-template-columns: 200px minmax(0,1fr) minmax(0,1fr) 110px; gap: 0 10px; align-items: center; }
+.o2 .hd { font-size: 12.5px; font-weight: 700; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.o2 .hd .l { text-align: right; padding-right: 6px; } .o2 .hd .rr { padding-left: 6px; }
+.o2 .r { padding: 7px 0; border-bottom: 1px solid var(--band); cursor: pointer; }
+.o2 .r:hover { background: var(--green-soft); }
+.o2 .nm { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 14px; }
+.o2 .left, .o2 .right { height: 18px; position: relative; }
+.o2 .left { border-right: 2px solid var(--ink); } .o2 .right { }
+.o2 .bL, .o2 .bR { position: absolute; top: 2px; bottom: 2px; display: flex; align-items: center; font-size: 12px; font-weight: 700; color: #fff; }
+.o2 .bL { right: 0; background: #A9C2A9; color: var(--ink); justify-content: flex-start; padding-left: 6px; border-radius: 3px 0 0 3px; transform-origin: right center; }
+.o2 .bR { left: 0; background: var(--green-2); justify-content: flex-end; padding-right: 6px; border-radius: 0 3px 3px 0; }
+.o2 .bL.sm, .o2 .bR.sm { color: transparent; }
+.o2 .ok { font-size: 12.5px; color: var(--muted); text-align: right; }
+.o2 .ok b { color: var(--pos-f); }
+.o2 .big { display: flex; gap: 22px; flex-wrap: wrap; margin: 0 0 16px; }
+.o2 .big div { font-size: 13px; color: var(--muted); } .o2 .big b { display: block; font-size: 26px; color: var(--ink); line-height: 1.1; }
+.o2 .open { grid-column: 1/-1; padding: 6px 0 10px; }
+@media (max-width: 640px) { .o2 .hd, .o2 .r { grid-template-columns: 1fr 1fr; } .o2 .nm { grid-column: 1/-1; } .o2 .ok { grid-column: 1/-1; text-align: left; } .o2 .hd > :first-child, .o2 .hd > :last-child { display: none; } }
+
+/* ---------- 3. Dumbbell vs the rest of Parliament ---------- */
+.o3 .r { display: grid; grid-template-columns: 230px minmax(0,1fr) 84px; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--band); cursor: pointer; }
+.o3 .r:hover { background: var(--green-soft); }
+.o3 .nm { display: flex; gap: 8px; align-items: center; font-size: 13.5px; font-weight: 600; }
+.o3 .ax { position: relative; height: 22px; }
+.o3 .ax::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--band); }
+.o3 .ln { position: absolute; top: 9px; height: 4px; border-radius: 2px; }
+.o3 .pt { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; }
+.o3 .pt.me { background: var(--pc); box-shadow: 0 0 0 2px #fff; }
+.o3 .pt.them { background: #fff; border: 2px solid var(--rest); }
+.o3 .d { font-size: 13px; font-weight: 700; text-align: right; white-space: nowrap; font-family: var(--sans); letter-spacing: 0; }
+.o3 .d.up { color: var(--ink); } .o3 .d.down { color: var(--muted); font-weight: 500; }
+.o3 .scale { display: grid; grid-template-columns: 230px minmax(0,1fr) 84px; gap: 12px; font-size: 11.5px; color: var(--muted); }
+.o3 .scale .t { position: relative; height: 16px; } .o3 .scale .t span { position: absolute; transform: translateX(-50%); }
+.o3 .grp { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 14px 0 4px; }
+.o3 .open { grid-column: 1/-1; }
+@media (max-width: 640px) { .o3 .r, .o3 .scale { grid-template-columns: minmax(0,1fr) auto; gap: 4px 10px; } .o3 .ax, .o3 .scale .t { grid-column: 1/-1; grid-row: 2; } .o3 .scale > :first-child, .o3 .scale > :last-child { display: none; } }
+
+/* ---------- 4. Vertical columns per sub-theme ---------- */
+.o4 { overflow-x: auto; }
+.o4 .cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(44px, 1fr); gap: 8px; align-items: end; height: 240px; padding-top: 22px; min-width: 640px; border-bottom: 1px solid var(--line-strong); }
+.o4 .col { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: pointer; border: 0; background: none; padding: 0; font: inherit; }
+.o4 .bar { width: 100%; max-width: 46px; background: var(--c); border-radius: 4px 4px 0 0; position: relative; transition: transform .1s, filter .3s; }
+.o4 .bar b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 13px; padding-bottom: 3px; color: var(--ink); }
+.o4 .col:hover .bar, .o4 .col.on .bar { filter: brightness(.88); }
+.o4 .col.on::after { content: ''; position: absolute; bottom: -9px; left: 50%; margin-left: -6px; border: 6px solid transparent; border-bottom-color: var(--ink); }
+.o4 .labs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(44px, 1fr); gap: 8px; min-width: 640px; margin-top: 6px; }
+.o4 .labs span { font-size: 11px; line-height: 1.2; color: var(--muted); text-align: center; hyphens: auto; }
+.o4 .labs span.on { color: var(--ink); font-weight: 700; }
+.o4 .fam { display: grid; grid-auto-flow: column; gap: 8px; min-width: 640px; margin-top: 8px; }
+.o4 .fam span { border-top: 3px solid var(--c); font-size: 11.5px; font-weight: 700; padding-top: 3px; color: var(--ink); text-align: center; }
+.o4-pane { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.o4-pane h3 { margin: 0 0 4px; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+
+/* 4 on a phone: the same data as rows, 14 columns do not fit 330px */
+.o4m { display: grid; gap: 2px; }
+.o4m .r { display: grid; grid-template-columns: minmax(0,1fr) 34px; gap: 4px 10px; align-items: center; padding: 8px 6px; border: 0; background: none; font: inherit; color: inherit; text-align: left; border-radius: 8px; cursor: pointer; width: 100%; }
+.o4m .r.on { background: var(--green-soft); box-shadow: inset 3px 0 0 var(--green); }
+.o4m .nm { display: flex; gap: 8px; align-items: center; font-size: 13.5px; font-weight: 600; line-height: 1.25; }
+.o4m .tr { grid-column: 1/-1; height: 8px; background: var(--band); border-radius: 3px; overflow: hidden; } .o4m .fl { display: block; height: 100%; background: var(--c); }
+.o4m .v { text-align: right; font-size: 13.5px; font-weight: 700; }
+.o4m .fam-h { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin: 12px 6px 2px; }
+
+/* ---------- 5. Months stacked by theme ---------- */
+.o5 { overflow-x: auto; }
+.o5 .wk { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(30px, 1fr); gap: 6px; align-items: end; height: 230px; padding-top: 22px; min-width: 560px; }
+.o5 .c { display: flex; flex-direction: column-reverse; justify-content: flex-start; height: 100%; position: relative; cursor: pointer; opacity: .55; transition: opacity .2s; }
+.o5 .c.new, .o5 .c:hover, .o5 .c.on { opacity: 1; }
+.o5 .c .tot { position: absolute; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 700; }
+.o5 .seg { background: var(--c); border-top: 3px solid #fff; transition: transform .1s; }
+.o5 .seg:last-child { border-radius: 4px 4px 0 0; }
+.o5 .dates { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(30px, 1fr); gap: 6px; min-width: 560px; border-top: 1px solid var(--line-strong); padding-top: 4px; }
+.o5 .dates span { font-size: 11px; color: var(--muted); text-align: center; }
+.o5 .dates span.new, .o5 .dates span.on { color: var(--ink); font-weight: 700; }
+.o5-pane { margin-top: 14px; display: grid; gap: 6px; }
+.o5-pane .sr { display: grid; grid-template-columns: 200px minmax(0,1fr) 40px; gap: 10px; align-items: center; font-size: 13px; }
+.o5-pane .tr { height: 8px; background: var(--band); border-radius: 3px; overflow: hidden; } .o5-pane .fl { height: 100%; background: var(--c); }
+.o5 .seg-h { position: absolute; }
+@media (max-width: 640px) { .o5 .wk, .o5 .dates { min-width: 0; grid-auto-columns: minmax(0,1fr); gap: 3px; } .o5 .wk { height: 200px; } .o5 .c .tot { font-size: 9.5px; } .o5 .dates span { font-size: 9.5px; white-space: nowrap; } .o5 .seg { border-top-width: 2px; } .o5-pane .sr { grid-template-columns: 1fr 34px; } .o5-pane .tr { grid-column: 1/-1; grid-row: 2; } }
+
+/* tooltip */
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--ink); color: #fff; font-size: 12.5px; padding: 6px 9px; border-radius: 6px; max-width: 260px; line-height: 1.35; display: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>O que o partido quer: 5 gráficos para a página do partido</h1>
+  <p>Pedido: na página de um partido (ex.: <b>/partido/CH</b>), por baixo do bloco "O que propõe", um gráfico que diga <b>de que temas o partido fala</b> e <b>como tenta mudar o país</b>. Cinco formas estruturalmente diferentes, todas com dados reais.</p>
+  <div class="rule"><b>Dados:</b> <code>activity.json</code> (28-10-2026), só as iniciativas apresentadas <b>por um único partido</b> (as conjuntas ficam de fora, para não contar a mesma proposta duas vezes). O tema é o da <b>comissão competente</b>, pelas regras de <code>themes.ts</code> (design.md §4.4). "Sem tema": sem comissão (votadas diretamente em plenário) ou comissões sem tema. Muda de partido aqui em cima; os 5 gráficos acompanham.</div>
+  <ul class="toc">
+    <li><a href="#o1">1 · Temas em barras, abrem em subtemas</a></li>
+    <li><a href="#o2">2 · Muda a lei ou pede ao Governo</a></li>
+    <li><a href="#o3">3 · Onde insiste mais que os outros</a></li>
+    <li><a href="#o4">4 · Colunas por subtema</a></li>
+    <li><a href="#o5">5 · Mês a mês</a></li>
+  </ul>
+  <div class="picker" id="picker"><span>Partido:</span></div>
+
+  <section class="block" id="o1">
+    <h2><span class="no">1</span> Temas em barras, abrem em subtemas</h2>
+    <div class="row">
+      <div class="mock"><div id="m1"></div></div>
+      <div class="notes">
+        <div><h4>Responde</h4>"De que fala este partido?" Seis barras, uma por tema, da mais longa para a mais curta.</div>
+        <div><h4>Clicar</h4>Uma linha abre no sítio: os subtemas (com a sua tonalidade) e as 2–3 propostas mais recentes de cada, com o resultado na generalidade.</div>
+        <div><h4>Porquê</h4>É o mais simples e o mais parecido com o resto do site (<code>.hbars</code>, rows open in place). Bom ponto de partida.</div>
+        <div><h4>Fraco em</h4>Não diz <i>como</i> tenta mudar, nem se o partido é diferente dos outros.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o2">
+    <h2><span class="no">2</span> Muda a lei ou pede ao Governo</h2>
+    <div class="row">
+      <div class="mock"><div id="m2"></div></div>
+      <div class="notes">
+        <div><h4>Responde</h4>"Como tenta mudar o país?" À direita, <b>Projetos de Lei</b> (muda a lei diretamente); à esquerda, <b>Projetos de Resolução</b> (recomenda ao Governo, não obriga).</div>
+        <div><h4>Duplo sistema</h4>O tema é o quadrado no nome (quem); as barras são verdes neutras (como). Nunca os dois na mesma marca (§4.3).</div>
+        <div><h4>Plus</h4>À direita, quantas foram aprovadas na generalidade: "pede muito, consegue pouco" fica à vista.</div>
+        <div><h4>Fraco em</h4>Exige explicar a diferença lei/resolução (uma linha + glossário).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o3">
+    <h2><span class="no">3</span> Onde insiste mais do que os outros</h2>
+    <div class="row">
+      <div class="mock"><div id="m3"></div></div>
+      <div class="notes">
+        <div><h4>Responde</h4>"O que é <i>especial</i> neste partido?" Todos falam de saúde; o que distingue um partido é onde insiste <b>mais do que o resto</b> do Parlamento.</div>
+        <div><h4>Leitura</h4>Ponto cheio (cor do partido) = % das suas propostas nesse subtema. Ponto vazio = % no resto do Parlamento. Ordenado pela diferença.</div>
+        <div><h4>Plus</h4>Corrige o tamanho: o Chega tem 471 propostas, o PSD 57. Em %, comparam-se.</div>
+        <div><h4>Fraco em</h4>Mais abstrato; precisa da frase de cima para se ler num segundo.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o4">
+    <h2><span class="no">4</span> Colunas por subtema</h2>
+    <div class="row">
+      <div class="mock"><div id="m4"></div></div>
+      <div class="notes">
+        <div><h4>Responde</h4>"Em que assuntos concretos?" 13 subtemas + sem tema em colunas verticais, agrupados por família de cor.</div>
+        <div><h4>Clicar</h4>Uma coluna mostra por baixo as propostas mais recentes desse subtema. A primeira escolhida é a maior.</div>
+        <div><h4>Porquê</h4>Mais fino que o 1 (Agricultura separada de Economia, Justiça de Defesa) e cabe tudo num olhar.</div>
+        <div><h4>Fraco em</h4>No telemóvel desliza para o lado; nomes pequenos.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="o5">
+    <h2><span class="no">5</span> Mês a mês</h2>
+    <div class="row">
+      <div class="mock"><div id="m5"></div></div>
+      <div class="notes">
+        <div><h4>Responde</h4>"De que fala <i>agora</i>?" e "mudou de prioridades?" Colunas mensais empilhadas por tema, no estilo da semana (<code>.wk-chart</code>).</div>
+        <div><h4>Clicar</h4>Um mês mostra a divisão por tema por baixo; o mês mais recente vem escolhido e em cores fortes.</div>
+        <div><h4>Porquê</h4>Mostra campanhas: picos (ex.: Orçamento em outubro/novembro) e temas que aparecem e desaparecem.</div>
+        <div><h4>Fraco em</h4>Seis cores empilhadas leem-se pior que barras soltas; serve melhor como segundo gráfico.</div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="tip" id="tip"></div>
+
+<script src="design-partido-temas-data.js"></script>
+<script>
+const PARTY_COLOR = { PSD:'#E57001', CH:'#1F2A6B', PS:'#C03D96', IL:'#169BCD', L:'#7C9C00', PCP:'#C4121A', 'CDS-PP':'#0A6FC2', BE:'#8E1537', PAN:'#405112', JPP:'#1A9479' };
+const PARTY_NAME = { PSD:'PSD', CH:'Chega', PS:'PS', IL:'Iniciativa Liberal', L:'Livre', PCP:'PCP', 'CDS-PP':'CDS-PP', BE:'Bloco de Esquerda', PAN:'PAN', JPP:'JPP' };
+const THEMES = [
+  { key:'social', label:'Saúde e social', color:'#9E4C5C' },
+  { key:'educacao', label:'Educação e cultura', color:'#2F6E8F' },
+  { key:'economia', label:'Economia e infraestruturas', color:'#9C7629' },
+  { key:'seguranca', label:'Segurança e justiça', color:'#3D4A61' },
+  { key:'ambiente', label:'Ambiente', color:'#616200' },
+  { key:'estado', label:'Estado e finanças', color:'#AB836E' },
+];
+const NONE = { key:'none', label:'Sem tema', color:'#C2C8C4' };
+const SUBS = [
+  { key:'saude', label:'Saúde', theme:'social', color:'#9E4C5C', cs:['CS'] },
+  { key:'trabalho', label:'Trabalho e proteção social', theme:'social', color:'#BF8590', cs:['CTSSI'] },
+  { key:'educacao', label:'Educação e ciência', theme:'educacao', color:'#2F6E8F', cs:['CEC'] },
+  { key:'cultura', label:'Cultura, comunicação e desporto', theme:'educacao', color:'#739AAF', cs:['CCCJD'] },
+  { key:'economia', label:'Economia', theme:'economia', color:'#9C7629', cs:['CECT'] },
+  { key:'habitacao', label:'Infraestruturas e habitação', theme:'economia', color:'#AA915A', cs:['CIMH'] },
+  { key:'agricultura', label:'Agricultura e pescas', theme:'economia', color:'#9C7629', cs:['CAPes'] },
+  { key:'defesa', label:'Defesa', theme:'seguranca', color:'#3D4A61', cs:['CDN'] },
+  { key:'justica', label:'Justiça, direitos e segurança', theme:'seguranca', color:'#6A7AAE', cs:['CACDLG'] },
+  { key:'ambiente', label:'Ambiente e energia', theme:'ambiente', color:'#616200', cs:['CAEne'] },
+  { key:'financas', label:'Finanças e administração pública', theme:'estado', color:'#AB836E', cs:['COFAP'] },
+  { key:'externos', label:'Assuntos externos e europeus', theme:'estado', color:'#AB836E', cs:['CNECP','CAE'] },
+  { key:'reforma', label:'Reforma do Estado e poder local', theme:'estado', color:'#AB836E', cs:['CREPL'] },
+  { key:'none', label:'Sem tema', theme:'none', color:'#C2C8C4', cs:['NONE','CTED'] },
+];
+const MONTHS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+const fmtPct = x => (Math.round(x * 10) / 10).toString().replace('.', ',') + '%';
+const sum = (o, cs) => cs.reduce((s, c) => s + (o[c] || 0), 0);
+const esc = s => s.replace(/[&<>"]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[ch]));
+const themeOf = k => THEMES.find(t => t.key === k) || NONE;
+const subsOf = k => SUBS.filter(s => s.theme === k);
+const allCs = k => subsOf(k).flatMap(s => s.cs);
+const date = d => `${+d.slice(8)}-${d.slice(5,7)}-${d.slice(0,4)}`;
+
+let party = 'CH';
+const tip = document.getElementById('tip');
+function bindTip(el, html) {
+  el.addEventListener('mousemove', e => { tip.innerHTML = html; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 270) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+  el.addEventListener('mouseleave', () => tip.style.display = 'none');
+}
+function examples(P, cs, n = 3) {
+  const list = cs.flatMap(c => P.ex[c] || []).sort((a, b) => b.d.localeCompare(a.d)).slice(0, n);
+  if (!list.length) return '<p class="fine">Sem propostas.</p>';
+  return '<ul class="ex">' + list.map(e => `<li><div class="meta"><span>${e.l ? 'Projeto de Lei' : 'Projeto de Resolução'} ${e.n}</span><span>· ${date(e.d)}</span>${e.r === 'Aprovado' ? '<span class="tag ok">Aprovado</span>' : e.r === 'Rejeitado' ? '<span class="tag no">Rejeitado</span>' : '<span class="tag">Por votar</span>'}</div><a href="${e.u}" target="_blank" rel="noopener">${esc(e.t)}</a></li>`).join('') + '</ul>';
+}
+function head(P, hook) {
+  return `<h3 class="sec-h">O que quer</h3><p class="hook">${hook}</p><p class="sub"><span class="num">${P.n}</span> propostas só do ${PARTY_NAME[party]} nesta legislatura · <a class="src" href="#">Fonte</a></p>`;
+}
+const themeRows = P => THEMES.map(t => ({ t, n: sum(P.c, allCs(t.key)) })).sort((a, b) => b.n - a.n).concat([{ t: NONE, n: sum(P.c, ['NONE','CTED']) }]);
+
+/* ---------- 1 ---------- */
+function r1() {
+  const P = PT[party], rows = themeRows(P), max = Math.max(...rows.map(r => r.n)), top = rows[0];
+  const share = pct(top.n, P.n), oneIn = Math.max(1, Math.round(P.n / Math.max(top.n, 1)));
+  let h = head(P, `Fala sobretudo de <b>${top.t.label}</b>: ${share}% das suas propostas, cerca de 1 em cada ${oneIn}.`) + '<div class="o1">';
+  rows.forEach((r, i) => {
+    const subs = r.t.key === 'none' ? [] : subsOf(r.t.key);
+    h += `<button class="r" aria-expanded="false" data-k="${r.t.key}"><span class="nm"><span class="sq" style="--c:${r.t.color}"></span>${r.t.label}</span><span class="tr"><span class="fl grow" style="display:block;width:${r.n * 100 / max}%;--c:${r.t.color};animation-delay:${i * 50}ms"></span></span><span class="v num"><b>${r.n}</b><small>${pct(r.n, P.n)}%</small></span><span class="chev">›</span></button>`;
+    h += `<div class="open" hidden data-o="${r.t.key}">` + (subs.length > 1 ? subs.map(s => { const n = sum(P.c, s.cs); return `<div class="sr"><span>${s.label}</span><span class="tr"><span class="fl" style="display:block;width:${n * 100 / max}%;--c:${s.color}"></span></span><span class="v num">${n}</span></div>`; }).join('') : '') +
+      `<div class="sr-h">Últimas propostas</div>${examples(P, r.t.key === 'none' ? ['NONE','CTED'] : allCs(r.t.key))}</div>`;
+  });
+  h += '</div><p class="fine">Tema da comissão que analisa a proposta. Cores por tema, escolhidas pelo Relator.pt.</p>';
+  const m = document.getElementById('m1'); m.innerHTML = h;
+  m.querySelectorAll('.r').forEach(b => b.onclick = () => { const o = m.querySelector(`[data-o="${b.dataset.k}"]`), on = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', !on); o.hidden = on; });
+}
+
+/* ---------- 2 ---------- */
+function r2() {
+  const P = PT[party], rows = themeRows(P).map(r => { const cs = r.t.key === 'none' ? ['NONE','CTED'] : allCs(r.t.key); return { ...r, cs, lei: sum(P.lei, cs), ok: sum(P.ok, cs) }; });
+  const lei = rows.reduce((s, r) => s + r.lei, 0), res = P.n - lei, ok = rows.reduce((s, r) => s + r.ok, 0);
+  const max = Math.max(...rows.map(r => Math.max(r.lei, r.n - r.lei)), 1);
+  const lead = rows.filter(r => r.t.key !== 'none').sort((a, b) => b.lei - a.lei)[0];
+  const hook = lei >= res ? `Prefere <b>mudar a lei</b>: ${pct(lei, P.n)}% das propostas são Projetos de Lei, sobretudo em ${lead.t.label}.`
+    : `Sobretudo <b>pede ao Governo</b>: ${pct(res, P.n)}% são recomendações; quando quer mudar a lei, é sobretudo em ${lead.t.label}.`;
+  let h = head(P, hook) + `<div class="o2"><div class="big"><div><b class="num">${res}</b>pede ao Governo<br>(Projetos de Resolução)</div><div><b class="num">${lei}</b>muda a lei<br>(Projetos de Lei)</div><div><b class="num" style="color:var(--pos-f)">${ok}</b>aprovadas na generalidade</div></div>`;
+  h += `<div class="hd"><span>Tema</span><span class="l">← Pede ao Governo</span><span class="rr">Muda a lei →</span><span style="text-align:right">Aprovadas</span></div>`;
+  rows.forEach((r, i) => {
+    const L = r.n - r.lei, wl = L * 100 / max, wr = r.lei * 100 / max;
+    h += `<div class="r" data-k="${r.t.key}"><span class="nm"><span class="sq" style="--c:${r.t.color}"></span>${r.t.label}</span><span class="left"><span class="bL growL ${wl < 9 ? 'sm' : ''}" style="width:${wl}%">${L}</span></span><span class="right"><span class="bR grow ${wr < 9 ? 'sm' : ''}" style="width:${wr}%;animation-delay:${i * 50}ms">${r.lei}</span></span><span class="ok num"><b>${r.ok}</b> de ${r.n}</span><div class="open" hidden>${examples(P, r.cs)}</div></div>`;
+  });
+  h += `</div><div class="key"><span><span class="sq" style="--c:#A9C2A9"></span>Projeto de Resolução: recomenda, não obriga</span><span><span class="sq" style="--c:var(--green-2)"></span>Projeto de Lei: altera a lei se for aprovado</span></div>`;
+  const m = document.getElementById('m2'); m.innerHTML = h;
+  m.querySelectorAll('.bL').forEach(b => { b.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
+  m.querySelectorAll('.r').forEach(r => r.onclick = () => { const o = r.querySelector('.open'); o.hidden = !o.hidden; });
+}
+
+/* ---------- 3 ---------- */
+function r3() {
+  const P = PT[party], others = Object.keys(PT).filter(p => p !== party);
+  const rest = {}; let restN = 0;
+  others.forEach(p => { restN += PT[p].n; for (const c in PT[p].c) rest[c] = (rest[c] || 0) + PT[p].c[c]; });
+  const rows = SUBS.filter(s => s.key !== 'none').map(s => { const me = sum(P.c, s.cs) * 100 / P.n, them = sum(rest, s.cs) * 100 / restN; return { s, me, them, d: me - them, n: sum(P.c, s.cs) }; }).sort((a, b) => b.d - a.d);
+  const maxV = Math.ceil(Math.max(...rows.flatMap(r => [r.me, r.them])) / 5) * 5;
+  const t0 = rows[0], ratio = t0.them ? (t0.me / t0.them) : 0;
+  const pc = PARTY_COLOR[party];
+  let h = head(P, `Insiste em <b>${t0.s.label}</b> ${ratio >= 1.15 ? (ratio.toFixed(1).replace('.', ',') + '× mais') : 'mais'} do que o resto do Parlamento: ${fmtPct(t0.me)} das suas propostas, contra ${fmtPct(t0.them)}.`) + '<div class="o3">';
+  h += `<div class="scale"><span></span><span class="t">${[0, maxV / 2, maxV].map(v => `<span style="left:${v * 100 / maxV}%">${v}%</span>`).join('')}</span><span style="text-align:right">diferença</span></div>`;
+  const grp = (title, list) => { if (!list.length) return; h += `<div class="grp">${title}</div>`; list.forEach(r => {
+    const a = Math.min(r.me, r.them) * 100 / maxV, b = Math.max(r.me, r.them) * 100 / maxV, up = r.d > 0;
+    h += `<div class="r" title=""><span class="nm"><span class="sq" style="--c:${r.s.color}"></span>${r.s.label}</span><span class="ax"><span class="ln" style="left:${a}%;width:${b - a}%;background:${up ? pc : 'var(--line-strong)'};opacity:${up ? .35 : 1}"></span><span class="pt them" style="left:${r.them * 100 / maxV}%"></span><span class="pt me" style="left:${r.me * 100 / maxV}%;--pc:${pc}"></span></span><span class="d num ${up ? 'up' : 'down'}">${up ? '+' : '−'}${Math.abs(r.d).toFixed(1).replace('.', ',')} p.p.</span><div class="open" hidden>${examples(P, r.s.cs)}</div></div>`;
+  }); };
+  grp(`Mais do que os outros`, rows.filter(r => r.d >= 0.5));
+  grp(`Como os outros`, rows.filter(r => r.d < 0.5 && r.d > -0.5));
+  grp(`Menos do que os outros`, rows.filter(r => r.d <= -0.5));
+  h += `</div><div class="key"><span><span class="dot" style="--c:${pc}"></span>${PARTY_NAME[party]}: % das suas propostas</span><span><span class="dot" style="--c:#fff;border:2px solid var(--rest)"></span>Resto do Parlamento (${restN} propostas)</span></div><p class="fine">Cores indicativas, escolhidas pelo Relator.pt para distinguir os partidos; não vêm dos ficheiros oficiais. Sem tema fica de fora da comparação.</p>`;
+  const m = document.getElementById('m3'); m.innerHTML = h;
+  m.querySelectorAll('.r').forEach(r => { const pts = r.querySelectorAll('.pt'); pts.forEach((p, i) => p.animate([{ left: '0%', opacity: 0 }, { opacity: 1 }], { duration: 700, delay: i * 80, easing: 'cubic-bezier(.2,.7,.2,1)' })); r.onclick = () => { const o = r.querySelector('.open'); o.hidden = !o.hidden; }; });
+}
+
+/* ---------- 4 ---------- */
+let pick4 = null;
+const mob = () => matchMedia('(max-width: 640px)').matches;
+function r4() {
+  const P = PT[party], rows = SUBS.map(s => ({ s, n: sum(P.c, s.cs) })), max = Math.max(...rows.map(r => r.n), 1);
+  const best = rows.filter(r => r.s.key !== 'none').sort((a, b) => b.n - a.n);
+  if (!pick4 || !rows.find(r => r.s.key === pick4)) pick4 = best[0].s.key;
+  let h = head(P, `Os três assuntos onde mais propõe: <b>${best[0].s.label}</b> (${best[0].n}), <b>${best[1].s.label}</b> (${best[1].n}) e <b>${best[2].s.label}</b> (${best[2].n}).`);
+  if (mob()) {
+    h += '<div class="o4m">';
+    [...THEMES, NONE].forEach(t => { h += `<div class="fam-h" style="color:${t.key === 'none' ? 'var(--muted)' : t.color}">${t.label}</div>`; (t.key === 'none' ? SUBS.filter(s => s.key === 'none') : subsOf(t.key)).forEach(s => { const n = sum(P.c, s.cs); h += `<button class="r ${s.key === pick4 ? 'on' : ''}" data-k="${s.key}"><span class="nm"><span class="sq" style="--c:${s.color}"></span>${s.label}</span><span class="v num">${n}</span><span class="tr"><span class="fl grow" style="width:${n * 100 / max}%;--c:${s.color}"></span></span></button>`; }); });
+    h += '</div>';
+  } else {
+  h += '<div class="o4"><div class="cols">';
+  rows.forEach((r, i) => h += `<button class="col ${r.s.key === pick4 ? 'on' : ''}" data-k="${r.s.key}" aria-label="${r.s.label}: ${r.n} propostas"><span class="bar growY" style="height:${Math.max(r.n * 100 / max, r.n ? 1.5 : 0)}%;--c:${r.s.color};animation-delay:${i * 40}ms"><b class="num">${r.n}</b></span></button>`);
+  h += '</div><div class="labs">' + rows.map(r => `<span class="${r.s.key === pick4 ? 'on' : ''}">${r.s.label}</span>`).join('') + '</div><div class="fam">';
+  [...THEMES, NONE].forEach(t => { const k = t.key === 'none' ? 1 : subsOf(t.key).length; h += `<span style="--c:${t.color};grid-column:span ${k}">${t.label}</span>`; });
+  h += '</div></div>';
+  }
+  const s = SUBS.find(x => x.key === pick4), n = sum(P.c, s.cs);
+  h += `<div class="o4-pane"><h3><span class="sq" style="--c:${s.color}"></span>${s.label}</h3><p class="sub" style="margin:0 0 6px"><span class="num">${n}</span> propostas · <span class="num">${sum(P.lei, s.cs)}</span> mudam a lei · <span class="num">${sum(P.ok, s.cs)}</span> aprovadas na generalidade</p>${examples(P, s.cs)}</div>`;
+  const m = document.getElementById('m4'); m.innerHTML = h;
+  m.querySelectorAll('.col, .o4m .r').forEach(c => { if (c.classList.contains('col')) bindTip(c, c.getAttribute('aria-label')); c.onclick = () => { pick4 = c.dataset.k; tip.style.display = 'none'; r4(); m.querySelectorAll('.growY').forEach(b => b.style.animation = 'none'); }; });
+}
+
+/* ---------- 5 ---------- */
+let pick5 = null;
+function r5() {
+  const P = PT[party], months = Object.keys(P.m).sort();
+  const all = Object.keys(PT).flatMap(p => Object.keys(PT[p].m)); const first = all.sort()[0], last = all.sort().at(-1);
+  const list = []; for (let y = +first.slice(0, 4), mo = +first.slice(5); `${y}-${String(mo).padStart(2, '0')}` <= last; mo++, (mo > 12 && (mo = 1, y++))) list.push(`${y}-${String(mo).padStart(2, '0')}`);
+  const stacks = list.map(k => { const o = P.m[k] || {}; const parts = [...THEMES.map(t => ({ t, n: sum(o, allCs(t.key)) })), { t: NONE, n: sum(o, ['NONE','CTED']) }]; return { k, parts, n: parts.reduce((s, p) => s + p.n, 0) }; });
+  const max = Math.max(...stacks.map(s => s.n), 1);
+  if (!pick5 || !list.includes(pick5)) pick5 = list.at(-1);
+  const recent = stacks.slice(-3), prev = stacks.slice(0, -3);
+  const share = (arr, key) => { const tot = arr.reduce((s, x) => s + x.n, 0); return tot ? arr.reduce((s, x) => s + x.parts.find(p => p.t.key === key).n, 0) * 100 / tot : 0; };
+  const moves = THEMES.map(t => ({ t, d: share(recent, t.key) - share(prev, t.key) })).sort((a, b) => b.d - a.d);
+  const up = moves[0];
+  let h = head(P, up.d > 2 ? `Nos últimos 3 meses fala mais de <b>${up.t.label}</b>: ${fmtPct(share(recent, up.t.key))} das propostas, contra ${fmtPct(share(prev, up.t.key))} antes.` : `As prioridades mantêm-se estáveis mês a mês.`) + '<div class="o5"><div class="wk">';
+  stacks.forEach((s, i) => {
+    const isNew = i === stacks.length - 1, on = s.k === pick5;
+    h += `<div class="c ${isNew ? 'new' : ''} ${on ? 'on' : ''}" data-k="${s.k}" style="padding-bottom:0"><span class="tot num" style="bottom:${s.n * 100 / max}%">${s.n || ''}</span>`;
+    s.parts.filter(p => p.n).forEach(p => h += `<span class="seg growY" style="height:${p.n * 100 / max}%;--c:${p.t.color};animation-delay:${i * 30}ms" data-t="${p.t.label}: ${p.n}"></span>`);
+    h += '</div>';
+  });
+  h += '</div><div class="dates">' + stacks.map((s, i) => { const show = (stacks.length - 1 - i) % (mob() ? 3 : 2) === 0; return `<span class="${i === stacks.length - 1 ? 'new' : ''} ${s.k === pick5 ? 'on' : ''}">${show ? MONTHS[+s.k.slice(5) - 1] + (s.k.slice(5) === '01' || i === 0 ? ' ' + s.k.slice(2, 4) : '') : ''}</span>`; }).join('') + '</div></div>';
+  h += '<div class="key">' + [...THEMES, NONE].map(t => `<span><span class="sq" style="--c:${t.color}"></span>${t.label}</span>`).join('') + '</div>';
+  const S = stacks.find(s => s.k === pick5);
+  h += `<div class="o5-pane"><p class="sub" style="margin:8px 0 2px"><b style="color:var(--ink)">${MONTHS[+S.k.slice(5) - 1]} ${S.k.slice(0, 4)}</b> · <span class="num">${S.n}</span> propostas</p>` + S.parts.filter(p => p.n).sort((a, b) => b.n - a.n).map(p => `<div class="sr"><span style="display:flex;gap:8px;align-items:center"><span class="sq" style="--c:${p.t.color}"></span>${p.t.label}</span><span class="tr"><span class="fl" style="display:block;width:${p.n * 100 / S.n}%;--c:${p.t.color}"></span></span><span class="num" style="text-align:right">${p.n}</span></div>`).join('') + '</div>';
+  const m = document.getElementById('m5'); m.innerHTML = h;
+  m.querySelectorAll('.seg').forEach(s => bindTip(s, s.dataset.t));
+  m.querySelectorAll('.c').forEach(c => c.onclick = () => { pick5 = c.dataset.k; tip.style.display = 'none'; r5(); m.querySelectorAll('.growY').forEach(b => b.style.animation = 'none'); });
+}
+
+function renderAll() { r1(); r2(); r3(); r4(); r5(); }
+const picker = document.getElementById('picker');
+Object.keys(PT).sort((a, b) => PT[b].n - PT[a].n).forEach(p => {
+  const b = document.createElement('button'); b.textContent = `${p} · ${PT[p].n}`; b.style.setProperty('--c', PARTY_COLOR[p]); b.setAttribute('aria-pressed', p === party);
+  b.onclick = () => { party = p; pick4 = pick5 = null; picker.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); renderAll(); };
+  picker.appendChild(b);
+});
+matchMedia('(max-width: 640px)').addEventListener('change', renderAll);
+renderAll();
+</script>
+</body>
+</html>

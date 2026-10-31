@@ -9,7 +9,7 @@
   </header>
 
   @if (sides().length > 1) {
-    <div class="side-seg"><vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" [tabsOnPhone]="true" (pick)="setSide($event)" /></div>
+    <div class="side-seg"><vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" (pick)="setSide($event)" /></div>
   }
 
   @if (fundsOnly() && e.funds; as fu) {
@@ -178,7 +178,7 @@
                   <span class="er-what">
                     @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="b.object || ''">{{ b.object || 'Sem objeto publicado' }}</b> }
                     <small>@if (linkOf(b.counterpart); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(b.counterpart) }}</a> } @else { <span [class.quiet]="b.counterpart.removed">{{ nameOf(b.counterpart) }}</span> }@if (coSuppliers(b); as co) { {{ co }} }</small>
-                    @if (b.modifications; as m) { <span class="mod">{{ modText(b) }} <vp-src [src]="rule(m.src)" label="Modificações deste contrato" [value]="modText(b)" /></span> }
+                    @if (b.modifications; as m) { <span class="mod">{{ modText(b) }}</span> }
                   </span>
                   <span class="er-when">@if (b.date) { {{ date(b.date) }} } <small>{{ b.procedure }}</small></span>
                   <span class="er-eur">{{ eur(b.euros) }}</span>

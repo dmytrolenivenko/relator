@@ -60,8 +60,10 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
           <vp-src [src]="src()" label="Votações do período" [value]="w.votes.length" />
         </div>
         <!-- The period first (it frames every view), then what to see. -->
-        <vp-switch label="Período" [options]="periods" [value]="period()" (pick)="period.set($any($event))" [tabsOnPhone]="true" />
-        <vp-switch label="Ver" [options]="views" [value]="view()" (pick)="view.set($any($event))" />
+        <div class="sw-row">
+          <vp-switch label="Período" phone="sheet" [options]="periods" [value]="period()" (pick)="period.set($any($event))" />
+          <vp-switch label="Ver" phone="sheet" [options]="views" [value]="view()" (pick)="view.set($any($event))" />
+        </div>
         @if (view() === 'how' || view() === 'with') {
         <div class="pw-controls">
           @if (view() === 'with') {
@@ -154,7 +156,7 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
       .pw-code i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
       .pw-track { display: block; min-width: 0; }
       .pw-bar { display: flex; gap: 2px; height: 12px; min-width: 2px; border-radius: 3px; overflow: hidden; }
-      .pw-bar i { min-width: 2px; background: var(--green-2); }
+      .pw-bar i { min-width: 2px; background: var(--amount); }
       .pw-bar .approved, .pw-bar .F { background: var(--pos-f); }
       .pw-bar .rejected, .pw-bar .C { background: var(--pos-c); }
       .pw-bar .A { background: var(--pos-a); }

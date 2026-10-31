@@ -5,8 +5,10 @@ import { PickOption } from '../../shared/pick.component';
 import { BarGroup, BarSeries, ChartBarsComponent } from './chart-bars.component';
 import { FigureComponent } from './figure.component';
 import { eurN, nf, receiptItems, yearLabel } from './barometro.util';
+import { WALL_LAW } from './barometro.figures';
 
-const FAMILY_BY: Record<string, string> = { direct: 'sem concurso', consulta: 'consulta prévia', concurso: 'concurso' };
+/** "contratos por …": B1's direct family is every ajuste direto, frameworks included, so not the site's «sem concurso» (R9). */
+const FAMILY_BY: Record<string, string> = { direct: 'ajuste direto', consulta: 'consulta prévia', concurso: 'concurso' };
 
 /**
  * B1, A parede dos 20 mil: contracts just under and just over each round value, per procedure family and year.
@@ -21,13 +23,16 @@ const FAMILY_BY: Record<string, string> = { direct: 'sem concurso', consulta: 'c
     @let it = item();
     <vp-figure fid="b1" heading="A parede dos 20 mil" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()"
                [showsCurrent]="true" [embeddable]="true" [embed]="embed()" [page]="page()" embedTitle="Barómetro: contratos logo abaixo e logo acima de cada valor">
-      <vp-switch [options]="familyOptions()" [value]="family()" label="Procedimento" [tabsOnPhone]="true" (pick)="pickedFamily.set($event)" />
-      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" [tabsOnPhone]="true" (pick)="pickedYear.set(+$event)" />
+      <div class="sw-row">
+        <vp-switch [options]="familyOptions()" [value]="family()" label="Procedimento" phone="sheet" (pick)="pickedFamily.set($event)" />
+        <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" phone="sheet" (pick)="pickedYear.set(+$event)" />
+      </div>
       @if (sentence(); as s) {
         <p class="sentence">{{ s }}@if (stable()) { O mesmo padrão aparece em cada ano de 2022 a 2026. }</p>
       }
       <vp-chart-bars [groups]="groups()" [series]="series" [title]="chartTitle()" [height]="190" valueLabels="marked" />
-      <p class="hint">Valor do contrato (preço contratual) em relação a cada valor L, de 5 mil a 150 mil euros. Estes números incluem os contratos ao abrigo de acordo-quadro e todos os tipos de contrato.</p>
+      <p class="hint">{{ law }} O gráfico mostra onde os contratos se juntam, não diz porquê.</p>
+      <p class="hint">Valor do contrato (preço contratual) em relação a cada valor L, de 5 mil a 150 mil euros. Contam todos os tipos de contrato e também os ajustes diretos ao abrigo de um acordo-quadro; por isso estes números não são o «sem concurso» do topo da página, que deixa os acordos-quadro de fora.</p>
     </vp-figure>
   `
 })
@@ -40,6 +45,8 @@ export class FigureB1Component {
   readonly familia = input<string | null>(null);
 
   readonly item = computed((): B1Item => this.file().items.B1);
+  /** The legal values the wall sits at, said plainly. */
+  readonly law = WALL_LAW;
   readonly series: BarSeries[] = [
     { name: '95%–100% de L (abaixo)', tone: 'warn' },
     { name: '100%–105% de L (acima)', tone: 'dark' }

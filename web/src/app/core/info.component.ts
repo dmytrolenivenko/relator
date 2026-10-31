@@ -15,15 +15,16 @@ import { Component, ElementRef, HostListener, OnDestroy, inject, input, signal }
     <button type="button" class="i" [attr.aria-label]="label()" [attr.aria-expanded]="open()" (click)="toggle($event)" (focus)="peek()">
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M8 7.2v4.3" /><circle class="dot" cx="8" cy="4.8" r=".9" /></svg>
     </button>
-    <span class="pop" role="note" [hidden]="!open()"><ng-content /></span>
+    <!-- Phones: a sheet with its own name and a close button (on a PC it is a pop-up beside the (i), which needs neither). -->
+    <span class="pop" role="note" [attr.aria-label]="label()" [hidden]="!open()"><span class="pop-head" aria-hidden="true"><b>{{ label() }}</b><button type="button" class="pop-x" tabindex="-1" (click)="close(); $event.stopPropagation()">Fechar</button></span><ng-content /></span>
   `,
   styles: `
     :host { position: relative; display: inline-block; vertical-align: -2px; margin-left: 4px; }
     .i {
-      display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -3px 0; padding: 0;
-      background: none; border: 0; border-radius: 50%; cursor: help; color: var(--green);
+      display: inline-grid; place-items: center; width: var(--i-box, 22px); height: var(--i-box, 22px); margin: -3px 0; padding: 0;
+      background: none; border: 0; border-radius: 50%; cursor: help; color: var(--i-color, var(--green));
     }
-    .i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+    .i svg { width: var(--i-size, 16px); height: var(--i-size, 16px); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
     .i svg .dot { fill: currentColor; stroke: none; }
     .i:hover, .i[aria-expanded="true"] { background: var(--green-soft); }
     .i:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
@@ -36,11 +37,15 @@ import { Component, ElementRef, HostListener, OnDestroy, inject, input, signal }
       font: 400 13.5px/1.5 var(--sans); letter-spacing: 0; text-transform: none; white-space: normal;
     }
     .pop[hidden] { display: none; }
+    .pop-head { display: none; }
     @media (max-width: 600px) {
       /* Phones: a sheet docked to the bottom over a dimmed page (the 100vmax shadow is the dimming), like every other sheet here. */
       .pop { position: fixed; left: 0; right: 0; top: auto; bottom: 0; z-index: 1002; width: auto; max-height: 70vh; overflow-y: auto;
         padding: 26px 20px calc(22px + env(safe-area-inset-bottom)); border: 0; border-radius: 18px 18px 0 0; font-size: 15px;
         box-shadow: 0 -8px 30px rgb(0 0 0 / .16), 0 0 0 100vmax rgb(16 24 20 / .38); animation: pop-up .26s var(--ease-move) both; }
+      .pop-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -6px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+      .pop-head b { font-size: 17px; font-weight: 600; color: var(--ink); }
+      .pop-x { min-height: 40px; padding: 0 14px; font: 600 15px var(--sans); color: var(--green); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
       .pop::before { content: ''; position: absolute; top: 9px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--line-strong); }
       @keyframes pop-up { from { transform: translateY(100%); } }
     }

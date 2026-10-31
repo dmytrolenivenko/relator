@@ -43,7 +43,7 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
         </div>
         <!-- How the bars group (tabs). The theme is the page's filter, under the list's Tema. -->
         <div class="controls">
-          <vp-switch class="views" label="Agrupar" [options]="modes" [value]="mode()" [tabsOnPhone]="true" (pick)="mode.set($any($event))" />
+          <vp-switch class="views" label="Agrupar" [options]="modes" [value]="mode()" (pick)="mode.set($any($event))" />
         </div>
         <!-- The total leads the date line; the three results open the list (.wk-tile, styles.css). -->
         <div class="wk-sum">
@@ -64,7 +64,7 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
                 @for (s of c.segs; track s.gen) {
                   @if (s.n) {
                     <button type="button" [class]="'wk-seg ' + segClass[s.gen]" [style.flex-grow]="s.n"
-                      [title]="c.long + ': ' + s.n + ' ' + s.label + '. Clica para ver a lista.'"
+                      [title]="c.long + ': ' + s.n + ' ' + s.label + '. Ver na lista.'"
                       [attr.aria-label]="c.long + ': ' + s.n + ' ' + s.label"
                       (click)="go(c.pick, s.gen)"></button>
                   }
@@ -80,8 +80,8 @@ interface Col { key: string; short: string; long: string; total: number; segs: {
           <li><i class="wait"></i>Sem votação</li>
         </ul>
         <p class="hint">{{ mode() === 'week'
-          ? 'Cada barra mostra as leis que entraram nessa semana, e o resultado da primeira votação até hoje. Clica numa barra para ver essas leis na lista abaixo.'
-          : 'Cada barra mostra as leis que entraram nesse mês, e o resultado da primeira votação até hoje. Clica numa barra para ver essas leis na lista abaixo.' }}</p>
+          ? 'Cada barra mostra as leis que entraram nessa semana, e o resultado da primeira votação até hoje. Toca ou clica numa barra para ver essas leis na lista abaixo.'
+          : 'Cada barra mostra as leis que entraram nesse mês, e o resultado da primeira votação até hoje. Toca ou clica numa barra para ver essas leis na lista abaixo.' }}</p>
       </section>
     }
   `,

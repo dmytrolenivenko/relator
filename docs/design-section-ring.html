@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section menu - drum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#e9e6e0; --surface:#fff; --band:#f6f4f0; --ink:#1d1a17; --muted:#8a837c; --hair:rgba(60,45,30,.14);
+    --sec:#5b4636; --card:#fff; --skeleton:#efebe5; --tab-line:rgba(60,45,30,.10);
+    --lens-shadow:0 .5px 0 rgba(255,255,255,.9) inset, 0 0 0 .5px rgba(60,45,30,.10), 0 3px 8px rgba(60,45,30,.10), 0 10px 24px -8px rgba(60,45,30,.22);
+    --shade:rgba(60,40,20,.13);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0e0d0c; --surface:#1a1816; --band:#141311; --ink:#f3efe9; --muted:#8f877e; --hair:rgba(255,240,220,.10);
+      --sec:#d8b99a; --card:#24211e; --skeleton:#24211e; --tab-line:rgba(255,240,220,.08);
+      --lens-shadow:0 .5px 0 rgba(255,255,255,.08) inset, 0 0 0 .5px rgba(255,240,220,.12), 0 6px 18px rgba(0,0,0,.5);
+      --shade:rgba(0,0,0,.35);
+    }
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; padding:32px 16px 72px; background:var(--bg); color:var(--ink); display:grid; justify-items:center;
+         font:15px/1.45 -apple-system, "SF Pro Text", Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased; letter-spacing:-.01em; }
+  h1 { font-size:21px; font-weight:700; margin:0 0 6px; letter-spacing:-.025em; }
+  .lead { color:var(--muted); margin:0 0 18px; max-width:400px; font-size:14px; text-align:center; }
+  .ctl { display:inline-flex; gap:2px; padding:2px; margin-bottom:24px; border-radius:9px; background:rgba(118,118,128,.14); font-size:13px; font-weight:500; }
+  .ctl button { border:0; background:none; border-radius:7px; padding:5px 14px; font:inherit; color:var(--ink); cursor:pointer; }
+  .ctl button.on { background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); }
+
+  .phone { width:375px; max-width:100%; border-radius:38px; background:var(--surface); overflow:hidden; position:relative;
+           box-shadow:0 0 0 1px var(--hair), 0 30px 60px -20px rgba(40,25,10,.35), 0 12px 24px -12px rgba(40,25,10,.18); }
+  .status { display:flex; justify-content:space-between; padding:14px 26px 0; font-size:14px; font-weight:600; }
+  .nav { display:flex; justify-content:space-between; align-items:center; padding:12px 18px 10px; font-size:16px; }
+  .nav .back { color:var(--sec); font-weight:500; display:flex; align-items:center; gap:2px; }
+  .nav .back svg { width:12px; height:20px; stroke:currentColor; fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+  .nav .fav { color:var(--muted); font-size:14px; }
+
+  /* ---------- the drum ----------
+     Two layers. Underneath, an ordinary native scroller with snap points: the finger, the momentum, the bounce at the ends
+     and the snapping are the phone's own, exactly as in any iOS / Android list. On top, a picture of the drum
+     (pointer-events: none) redrawn from the scroll position, moved only with transform and opacity, so the GPU does it. */
+  .band { position:relative; height:72px; background:var(--band); box-shadow:inset 0 .5px 0 var(--hair), inset 0 -.5px 0 var(--hair); }
+  .scroller { position:absolute; inset:0; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none;
+              overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch; outline:none; cursor:grab; }
+  .scroller::-webkit-scrollbar { display:none; }
+  .scroller.drag { cursor:grabbing; scroll-snap-type:none; }
+  .track { display:flex; height:100%; }
+  .track i { flex:none; height:100%; scroll-snap-align:center; }
+  .track i.pad { scroll-snap-align:none; }
+
+  .view { position:absolute; inset:0; pointer-events:none; overflow:hidden; contain:strict; }
+  .lens { position:absolute; left:50%; top:13px; height:46px; width:150px; margin-left:-75px; border-radius:14px; background:var(--card); box-shadow:var(--lens-shadow); contain:strict; }
+  .scroller:focus-visible ~ .view .lens { outline:2px solid color-mix(in srgb, var(--sec) 55%, transparent); outline-offset:3px; }
+  .card { position:absolute; left:50%; top:13px; width:46px; height:46px; margin-left:-23px; will-change:transform, opacity; backface-visibility:hidden; color:var(--muted); }
+  .chip, .shade { position:absolute; inset:0; border-radius:13px; will-change:opacity; }
+  .chip { background:var(--card); box-shadow:inset 0 0 0 .5px var(--hair), 0 1px 2px rgba(60,45,30,.06); }
+  .shade { background:linear-gradient(90deg, transparent 25%, var(--shade)); opacity:0; }
+  .glyph { position:absolute; left:12.5px; top:12.5px; width:21px; height:21px; will-change:transform; }
+  .glyph svg { display:block; width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .lbl { position:absolute; left:29px; top:50%; transform:translateY(-50%); white-space:nowrap; font-size:15px; font-weight:600; letter-spacing:-.02em; color:var(--sec); opacity:0; will-change:opacity, transform; }
+  .card.front .glyph { color:var(--sec); }
+  .fade { position:absolute; top:0; bottom:0; width:26px; pointer-events:none; z-index:200; }
+  .fade.l { left:0; background:linear-gradient(90deg, var(--band), transparent); }
+  .fade.r { right:0; background:linear-gradient(270deg, var(--band), transparent); }
+
+  .page { padding:22px 20px 34px; min-height:168px; }
+  .page h2 { margin:0 0 4px; font-size:30px; font-weight:700; letter-spacing:-.035em; line-height:1.1; }
+  .page p { margin:0; color:var(--muted); font-size:15px; }
+  .page h2, .page p { transition:opacity .35s cubic-bezier(.2,.8,.2,1), transform .5s cubic-bezier(.2,.8,.2,1); }
+  .page p { transition-delay:.04s; }
+  .page.out h2, .page.out p { opacity:0; transform:translateY(8px); transition-duration:.12s; transition-delay:0s; }
+  .page .sk { margin-top:20px; display:grid; gap:10px; } .page .sk i { display:block; height:11px; border-radius:6px; background:var(--skeleton); }
+  .tabbar { display:flex; padding:8px 0 22px; box-shadow:inset 0 .5px 0 var(--tab-line); }
+  .tabbar div { flex:1; display:grid; justify-items:center; gap:3px; font-size:10.5px; font-weight:500; color:var(--muted); }
+  .tabbar div::before { content:''; width:22px; height:22px; border-radius:7px; background:currentColor; opacity:.18; }
+  .tabbar div.on { color:var(--sec); } .tabbar div.on::before { opacity:.9; }
+  .hint { color:var(--muted); font-size:13px; margin-top:18px; max-width:375px; text-align:center; }
+</style>
+</head>
+<body>
+<h1>Section menu — drum</h1>
+<p class="lead">The drum turns under a fixed lens; whatever is in the lens is the screen you are on. The scrolling itself is the phone's own.</p>
+<div class="ctl" id="ctl"></div>
+
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="nav"><span class="back"><svg viewBox="0 0 12 20"><path d="M10 2 2 10l8 8"/></svg>Finanças</span><span class="fav">♡ Seguidos</span></div>
+  <div class="band">
+    <div class="scroller" id="scroller" tabindex="0" role="tablist" aria-label="Finanças"><div class="track" id="track"></div></div>
+    <div class="view" id="view"><div class="lens" id="lens"></div></div>
+    <div class="fade l"></div><div class="fade r"></div>
+  </div>
+  <div class="page" id="page"><h2></h2><p></p><div class="sk"><i style="width:94%"></i><i style="width:80%"></i><i style="width:88%"></i><i style="width:56%"></i></div></div>
+  <div class="tabbar"><div>Início</div><div>Parlamento</div><div class="on">Finanças</div><div>Mais</div></div>
+</div>
+<p class="hint">Swipe or flick it on a phone: that is native scrolling, so it feels like every other list on the phone. On a PC: drag with the mouse, scroll sideways on a trackpad, or ← →.</p>
+
+<script>
+const ICON = {
+  pie:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 4.8"/>',
+  doc:'<path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18M10 12.5h5M10 16h3.5"/>',
+  bld:'<path d="M4 20.5h16M6.5 20.5V4.5h8v16M14.5 9h3v11.5M9.5 8.5h2M9.5 12h2M9.5 15.5h2"/>',
+  bars:'<path d="M6 19.5v-7M12 19.5v-14M18 19.5v-9"/>',
+  cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/>',
+  euro:'<path d="M17 7a6.5 6.5 0 100 10M5 10.5h8M5 13.5h8"/>',
+  pin:'<path d="M12 20.5s6.5-5.6 6.5-10.5a6.5 6.5 0 10-13 0c0 4.9 6.5 10.5 6.5 10.5z"/><circle cx="12" cy="10" r="2.3"/>',
+  scale:'<path d="M12 4v16M8 20h8M5 7.5h14M5 7.5l-2.5 6a2.5 2.5 0 005 0zM19 7.5l-2.5 6a2.5 2.5 0 005 0z"/>'
+};
+const ALL = [
+  ['Orçamento','pie','12 áreas do Orçamento do Estado'],['Contratos','doc','48 contratos novos esta semana'],['Entidades','bld','31 entidades com mais despesa'],
+  ['Concorrência','bars','9 mercados com pouca concorrência'],['Oportunidades','cal','17 concursos a fechar'],['Fundos UE','euro','22 programas europeus'],
+  ['Regiões','pin','18 distritos'],['Despesa','scale','64 rubricas de despesa']
+];
+
+const scroller = document.getElementById('scroller'), track = document.getElementById('track'), view = document.getElementById('view');
+const lens = document.getElementById('lens'), page = document.getElementById('page');
+const SW = 46, GAP = 8, SLOT = SW + GAP, P = 560;     /* card, gap, one card of scroll, camera distance */
+let n = 5, start = 3, cards = [], groupW = [], R = 400, shown = -1, W = 0, frame = 0;
+
+const clamp = v => Math.max(0, Math.min(n - 1, v));
+const smooth = t => t*t*(3 - 2*t);
+const lensW = i => groupW[i] + 30;
+
+/* a point s px along the drum's surface, seen from the camera */
+function project(s){ const th = s/R, k = P/(P + R*(1 - Math.cos(th))); return { th, k, x: R*Math.sin(th)*k }; }
+/* where a card sits on the surface, d cards away from the lens: neighbours step aside to clear the lens */
+function surface(d, push){ const a = Math.abs(d); return d*SLOT + Math.sign(d)*push*smooth(Math.min(1, a)); }
+
+/* ---------- draw (transform + opacity only, plus the one lens width) ---------- */
+function draw(){
+  frame = 0;
+  const pos = scroller.scrollLeft/SLOT, cp = clamp(pos), lo = Math.floor(cp), hi = Math.min(n - 1, lo + 1);
+  const lw = lensW(lo) + (lensW(hi) - lensW(lo))*(cp - lo);
+  lens.style.width = lw + 'px'; lens.style.marginLeft = (-lw/2) + 'px';
+  const push = (lw - SW)/2 + GAP/2;
+  for (let i = 0; i < n; i++) {
+    const d = i - pos, el = cards[i], p = project(surface(d, push));
+    const f = smooth(Math.max(0, 1 - Math.abs(d)));               /* 1 in the lens, 0 a card away */
+    el.style.transform = `translate3d(${p.x.toFixed(2)}px,0,0) perspective(${P}px) rotateY(${(-p.th*57.2958).toFixed(2)}deg) scale(${p.k.toFixed(4)})`;
+    el.style.opacity = (0.55 + 0.45*Math.cos(p.th)).toFixed(3);
+    el.style.zIndex = 100 - Math.round(Math.abs(d)*10);
+    el._chip.style.opacity = (1 - f).toFixed(3);
+    const turn = Math.min(1, Math.abs(p.th)/1.25)*0.9*(1 - f);
+    el._shade.style.opacity = turn.toFixed(3);
+    el._shade.style.transform = p.th < 0 ? 'scaleX(-1)' : 'none';
+    el._glyph.style.transform = `translate3d(${(-(groupW[i] - 21)/2*f).toFixed(2)}px,0,0)`;
+    const t = Math.max(0, (f - 0.35)/0.65);
+    el._lbl.style.opacity = t.toFixed(3);
+    el._lbl.style.transform = `translate3d(${((1 - t)*-6).toFixed(2)}px,-50%,0)`;
+  }
+  const front = Math.round(cp);
+  if (front !== shown) mark(front);
+}
+const queue = () => { if (!frame) frame = requestAnimationFrame(draw); };
+
+function mark(i){
+  const first = shown < 0; shown = i;
+  cards.forEach((el, j) => { el.classList.toggle('front', j === i); });
+  [...track.children].filter(x => !x.classList.contains('pad')).forEach((x, j) => x.setAttribute('aria-selected', j === i));
+  if (!first && navigator.vibrate) navigator.vibrate(3);
+  const [name, , note] = ALL[i], h = page.querySelector('h2'), p = page.querySelector('p');
+  if (first) { h.textContent = name; p.textContent = note; return; }
+  page.classList.add('out'); clearTimeout(mark.t);
+  mark.t = setTimeout(() => { h.textContent = name; p.textContent = note; page.classList.remove('out'); }, 120);
+}
+function goTo(i, smoothly = true){ scroller.scrollTo({ left: clamp(i)*SLOT, behavior: smoothly ? 'smooth' : 'instant' }); }
+
+/* ---------- input: the phone's own scroll does the work; only the mouse and keys need help ---------- */
+scroller.addEventListener('scroll', queue, { passive:true });
+/* a tap: the scroller is on top, so find which drawn card is under the finger */
+let downAt = null;
+scroller.addEventListener('pointerdown', e => {
+  downAt = { x:e.clientX, y:e.clientY, left:scroller.scrollLeft, mouse:e.pointerType === 'mouse', moved:false };
+  if (downAt.mouse) scroller.setPointerCapture(e.pointerId);
+});
+scroller.addEventListener('pointermove', e => {
+  if (!downAt) return;
+  const dx = e.clientX - downAt.x;
+  if (Math.abs(dx) > 4) downAt.moved = true;
+  if (downAt.mouse && downAt.moved) {
+    scroller.classList.add('drag'); scroller.scrollLeft = downAt.left - dx;
+    downAt.v = (downAt.lastX !== undefined) ? (e.clientX - downAt.lastX)/(e.timeStamp - downAt.lastT || 16) : 0;
+    downAt.lastX = e.clientX; downAt.lastT = e.timeStamp;
+  }
+});
+scroller.addEventListener('pointerup', e => {
+  if (!downAt) return;
+  const d = downAt; downAt = null;
+  if (d.mouse && d.moved) { scroller.classList.remove('drag'); goTo(Math.round((scroller.scrollLeft - (d.v || 0)*160)/SLOT)); return; }
+  if (d.moved) return;
+  for (const el of cards) {
+    const r = el.getBoundingClientRect();
+    if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top - 8 && e.clientY <= r.bottom + 8) { goTo(+el.dataset.i); return; }
+  }
+});
+scroller.addEventListener('pointercancel', () => { downAt = null; scroller.classList.remove('drag'); });
+scroller.addEventListener('keydown', e => {
+  const k = { ArrowRight:1, ArrowLeft:-1 }[e.key], cur = Math.round(scroller.scrollLeft/SLOT);
+  if (k) { e.preventDefault(); goTo(cur + k); }
+  if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+  if (e.key === 'End') { e.preventDefault(); goTo(n - 1); }
+});
+addEventListener('resize', () => { fit(); draw(); });
+
+/* ---------- build ---------- */
+/* one radius for the whole drum (a real drum does not change size): the flattest one at which every card still fits with the lens at an end */
+function fit(){
+  W = view.clientWidth;
+  const half = W/2 - 20, push = (Math.max(...groupW.slice(0, n)) + 30 - SW)/2 + GAP/2;
+  const far = surface(n - 1, push) + SW/2;
+  const ok = r => { R = r; const p = project(far - SW/2); return Math.abs(p.x) + SW/2*p.k*Math.cos(p.th) <= half; };
+  let a = far/1.5, b = far/0.8;
+  if (ok(b)) { R = b; return; }
+  for (let k = 0; k < 20; k++) { const m = (a + b)/2; ok(m) ? a = m : b = m; }
+  R = a;
+}
+function build(){
+  view.querySelectorAll('.card').forEach(c => c.remove());
+  view.insertAdjacentHTML('beforeend', ALL.slice(0, n).map((s, i) =>
+    `<div class="card" data-i="${i}"><div class="chip"></div><div class="shade"></div><div class="glyph"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[s[1]]}</svg><span class="lbl">${s[0]}</span></div></div>`).join(''));
+  cards = [...view.querySelectorAll('.card')];
+  cards.forEach(el => { el._chip = el.children[0]; el._shade = el.children[1]; el._glyph = el.children[2]; el._lbl = el._glyph.lastElementChild; });
+  groupW = cards.map(el => 21 + 8 + el._lbl.offsetWidth);
+  W = view.clientWidth;
+  /* the track: one snap point per screen, padded so the first and last can reach the middle */
+  const pad = (W - SLOT)/2;
+  track.innerHTML = `<i class="pad" style="width:${pad}px"></i>` + ALL.slice(0, n).map(s => `<i role="tab" aria-label="${s[0]}" style="width:${SLOT}px"></i>`).join('') + `<i class="pad" style="width:${pad}px"></i>`;
+  fit();
+  shown = -1; start = Math.min(start, n - 1);
+  goTo(start, false); draw();
+}
+function ctl(){ document.getElementById('ctl').innerHTML = [4,5,6,8].map(v => `<button class="${v===n?'on':''}" data-n="${v}">${v} screens</button>`).join(''); }
+document.getElementById('ctl').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { start = shown; n = +b.dataset.n; ctl(); build(); } });
+ctl();
+(document.fonts?.ready ?? Promise.resolve()).then(build);
+</script>
+</body>
+</html>

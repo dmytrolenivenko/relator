@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STATIC_PAGES, deputyPage, entityPage, initiativePage, llmsTxt, partyPage, render, staticPage, votePage } from '../lib/prerender.mjs';
+import { STATIC_PAGES, deputyPage, entityPage, initiativeLastmod, initiativePage, llmsTxt, partyPage, prerenderedEntities, render, staticPage, urlset, voteLastmod, votePage } from '../lib/prerender.mjs';
 import { deputyDescription, entityDescription, initiativeDescription, partyDescription, voteDescription } from '../../web/src/app/core/seo-text.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -38,7 +38,8 @@ test('a page keeps the words the components give the tab: one source for both re
 
 test('a vote page shows the official line as written and only the positions the file gives', () => {
   const t = text(votePage(vote, new Set(['377299'])).body);
-  assert.match(t, /A Favor: CH, PAN Contra:PSD Abstenção:PS/);
+  assert.match(t, /A Favor: CH, PAN Contra: PSD Abstenção: PS/, 'the file words, one space after each label colon');
+  assert.match(votePage(vote, new Set()).body, /A Favor: CH, PAN<br>Contra: PSD<br>Abstenção: PS/, 'one line per position');
   assert.match(t, /PSD: contra/);
   assert.match(t, /CH: a favor/);
   assert.match(t, /PS: abstenção/);
@@ -127,4 +128,22 @@ test('llms.txt says what the site is, where the proof is and how many pages each
   assert.match(t, /\/sobre#fontes/);
   assert.match(t, /\/votacao\/<id> \(1235\)/);
   assert.match(t, /sitemap\.xml/);
+});
+
+test('the sitemap lists the entity pages written as HTML, the biggest first, and nothing the prerender skips', () => {
+  const row = (nif, be, se, fc) => [nif, 'N' + nif, 1, be, 1, se, -1, -1, -1, -1, -1, 0, fc];
+  const rows = [row('500000003', 10, 0, 0), row('500000001', 0, 50, 0), row('500000002', 0, 0, 30), row('500000004', 30, 0, 0)];
+  assert.deepEqual(prerenderedEntities(rows, 3).map(r => r[0]), ['500000001', '500000002', '500000004'], 'by the largest of buyer, supplier, funds; ties by NIF');
+  assert.equal(prerenderedEntities(rows, 3).length, 3);
+  const xml = urlset([['/votacao/1', '2026-10-21'], ['/partidos', null]]);
+  assert.ok(xml.includes('<url><loc>https://relator.pt/votacao/1</loc><lastmod>2026-10-21</lastmod></url>'));
+  assert.ok(xml.includes('<url><loc>https://relator.pt/partidos</loc></url>'), 'no date known: no lastmod');
+});
+
+test('lastmod is the newest day the page carries, never a guess', () => {
+  assert.equal(voteLastmod({ dates: { entrada: '2026-09-25', generalidade: '2026-10-21', finalGlobal: null } }), '2026-10-21');
+  assert.equal(voteLastmod({ dates: { entrada: '2026-09-25', generalidade: '2026-10-21', finalGlobal: '2026-11-02' } }), '2026-11-02');
+  assert.equal(voteLastmod({}), null);
+  assert.equal(initiativeLastmod({ entrada: '2025-06-03', stage: { date: '2025-06-06' } }), '2025-06-06');
+  assert.equal(initiativeLastmod({ entrada: 'n/a' }), null);
 });

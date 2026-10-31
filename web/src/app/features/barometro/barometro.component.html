@@ -12,15 +12,16 @@
       <h2 id="h-top">Há concorrência?</h2>
       @if (ch.ver) { <a class="more-link" routerLink="/contratos" [queryParams]="{ lista: 'categorias', ver: ch.ver }" fragment="lista">Por categoria ›</a> }
     </div>
-    <vp-switch label="Ver" [options]="views" [value]="view()" [tabsOnPhone]="true" (pick)="setChart({ grafico: $event })" />
-    @if (!ch.byYear) {
-      <div class="choice" role="group" aria-label="Ano">
-        @for (y of chartYears(); track y) { <button type="button" [class.on]="y === chartYear()" [attr.aria-pressed]="y === chartYear()" (click)="setChart({ ano: y })">{{ y }}</button> }
-      </div>
-    }
+    <div class="sw-row">
+      <vp-switch label="Ver" [phone]="ch.byYear ? 'auto' : 'sheet'" [options]="views" [value]="view()" (pick)="setChart({ grafico: $event })" />
+      @if (!ch.byYear) {
+        <vp-switch label="Ano" wide="chips" phone="sheet" [options]="yearOptions()" [value]="'' + chartYear()" (pick)="setChart({ ano: +$event })" />
+      }
+    </div>
     <p class="wk-when"><b>{{ ch.big }}</b> {{ ch.text }}@if (ch.info) {<vp-info label="Sobre este gráfico">{{ ch.info }}</vp-info>}</p>
-    <div class="wk-chart solid" [class.named]="ch.named" role="group" [attr.aria-label]="ch.label">
+    <div class="wk-chart solid" [class.named]="ch.named" [style.grid-template-columns]="groupedColumns(ch.cols)" role="group" [attr.aria-label]="ch.label">
       @for (c of ch.cols; track c.key) {
+        @if (c.gs) { <span class="wk-sp" aria-hidden="true"></span> }
         <div class="wk-col" [class.hi]="c.hi" [class.gs]="c.gs">
           <span class="wk-n">{{ c.top }}</span>
           <div class="wk-stack" [style.height.%]="c.h">
@@ -48,7 +49,7 @@
       }
     </div>
     <label class="search"><span class="sr-only">Procurar um gráfico</span>
-      <input type="search" [value]="q()" (input)="q.set($any($event.target).value)" placeholder="Procurar um gráfico" autocomplete="off">
+      <input type="search" [value]="q()" (input)="setQ($any($event.target).value)" placeholder="Procurar um gráfico" autocomplete="off">
     </label>
     <!-- The site's theme filter, switched off: these figures are counted for the whole market, not per theme (docs/design.md §6.6,
          "later"). The subjects (direto, concorrentes…) are this screen's own ?assunto=; ?tema= is left to the site's theme. -->

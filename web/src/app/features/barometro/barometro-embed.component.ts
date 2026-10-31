@@ -8,9 +8,9 @@ import { FigureB2Component } from './figure-b2.component';
 import { FigureB3Component } from './figure-b3.component';
 import { FigureB4Component } from './figure-b4.component';
 import { FigureB10Component } from './figure-b10.component';
+// The figures that can be embedded (the id in /barometro/embed/:id) are one list, shared with the "Incorporar" link.
+import { isEmbeddable } from './barometro.figures';
 
-/** The figures that can be embedded: the id in /barometro/embed/:id. */
-export const EMBEDDABLE = ['b1', 'b2', 'b3', 'b4', 'b10'] as const;
 
 /**
  * /barometro/embed/:id: one figure on its own, for an iframe on someone else's site. The chart, its rule, the data day
@@ -63,7 +63,7 @@ export class BarometroEmbedComponent {
   readonly file = toSignal(inject(DerivedService).barometro$);
 
   readonly key = computed(() => (this.id() ?? '').toLowerCase());
-  readonly known = computed(() => (EMBEDDABLE as readonly string[]).includes(this.key()));
+  readonly known = computed(() => isEmbeddable(this.key()));
   readonly year = computed(() => { const n = Number(this.ano()); return Number.isInteger(n) && n > 0 ? n : null; });
 }
 

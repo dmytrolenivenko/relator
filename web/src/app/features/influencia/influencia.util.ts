@@ -111,3 +111,77 @@ export const monthLong = (m: string): string => `${MONTHS[+m.slice(5, 7) - 1]} d
 
 /** Whole days from today (the viewer's) to an AAAA-MM-DD date. */
 export { daysBetween } from './lobby-law';
+
+/**
+ * The EU Transparency Register's fixed vocabulary in its own Portuguese (the register's PT version and the EU policy areas as
+ * europa.eu names them): categories, what an organisation represents, areas of interest. Only these fixed lists are translated;
+ * what an organisation writes itself (its name, legal form, clients' subjects) stays word for word. An unknown term keeps the
+ * register's English. The address keeps the English (?categoria=, ?interesse=), so links do not change.
+ */
+const EU_PT: Readonly<Record<string, string>> = {
+  // Categories (Annex I of the 2021 Interinstitutional Agreement)
+  'Professional consultancies': 'Consultoras profissionais',
+  'Law firms': 'Escritórios de advogados',
+  'Self-employed individuals': 'Trabalhadores por conta própria',
+  'Companies & groups': 'Empresas e grupos',
+  'Trade and business associations': 'Associações comerciais e empresariais',
+  'Trade unions and professional associations': 'Sindicatos e associações profissionais',
+  'Other in house lobbyists': 'Outros representantes internos',
+  'Non-governmental organisations, platforms and networks and similar': 'Organizações não governamentais, plataformas, redes e similares',
+  'Think tanks and research institutions': 'Grupos de reflexão e instituições de investigação',
+  'Academic institutions': 'Instituições académicas',
+  'Organisations representing churches and religious communities': 'Organizações representativas de igrejas e comunidades religiosas',
+  'Associations and networks of public authorities': 'Associações e redes de autoridades públicas',
+  'Other organisations, public or mixed entities': 'Outras organizações, entidades públicas ou mistas',
+  // What it represents
+  'Does not represent commercial interests': 'Não representa interesses comerciais',
+  'Promotes their own interests or the collective interests of their members': 'Promove os seus interesses ou os interesses coletivos dos seus membros',
+  'Advances interests of their clients': 'Promove os interesses dos seus clientes',
+  // Areas of interest (EU policy areas)
+  'Agriculture and rural development': 'Agricultura e desenvolvimento rural',
+  'Audiovisual and media': 'Audiovisual e meios de comunicação',
+  'Banking and financial services': 'Banca e serviços financeiros',
+  'Borders and security': 'Fronteiras e segurança',
+  'Budget': 'Orçamento',
+  'Business and industry': 'Empresas e indústria',
+  'Climate action': 'Ação climática',
+  'Communication': 'Comunicação',
+  'Competition': 'Concorrência',
+  'Consumers': 'Consumidores',
+  'Culture': 'Cultura',
+  'Culture and media': 'Cultura e meios de comunicação',
+  'Customs': 'Alfândegas',
+  'Development': 'Desenvolvimento',
+  'Digital economy and society': 'Economia e sociedade digitais',
+  'Economy, finance and the euro': 'Economia, finanças e o euro',
+  'Education and training': 'Educação e formação',
+  'Employment and social affairs': 'Emprego e assuntos sociais',
+  'Energy': 'Energia',
+  'Enlargement': 'Alargamento',
+  'Environment': 'Ambiente',
+  'European neighbourhood policy': 'Política europeia de vizinhança',
+  'External relations': 'Relações externas',
+  'Food safety': 'Segurança alimentar',
+  'Foreign affairs and security policy': 'Negócios estrangeiros e política de segurança',
+  'Fraud prevention': 'Luta contra a fraude',
+  'Home affairs': 'Assuntos internos',
+  'Humanitarian aid and civil protection': 'Ajuda humanitária e proteção civil',
+  'Institutional affairs': 'Assuntos institucionais',
+  'International co-operation and development': 'Cooperação internacional e desenvolvimento',
+  'Justice and fundamental rights': 'Justiça e direitos fundamentais',
+  'Maritime affairs and fisheries': 'Assuntos marítimos e pescas',
+  'Migration and asylum': 'Migração e asilo',
+  'Public health': 'Saúde pública',
+  'Regional policy': 'Política regional',
+  'Research and innovation': 'Investigação e inovação',
+  'Single market': 'Mercado único',
+  'Sport': 'Desporto',
+  'Statistics': 'Estatísticas',
+  'Taxation': 'Fiscalidade',
+  'Trade': 'Comércio',
+  'Trans-European Networks': 'Redes transeuropeias',
+  'Transport': 'Transportes',
+  'Youth': 'Juventude'
+};
+/** A fixed term of the EU register in Portuguese; a term not in the list stays as the register writes it. */
+export const euPt = (term: string): string => EU_PT[term] ?? term;

@@ -33,14 +33,12 @@ const area = (name: string) => name.replace(/^Ministr[oa] (de Estado e )?(da |do
               <div>
                 <dt>Perguntas sobretudo a</dt>
                 <dd>@for (t of topics(); track t.name) { <span [title]="t.full">{{ t.name }} <b>{{ t.n }}</b></span> }</dd>
-                <vp-src [src]="counts().src.questions" [label]="'Destinatários das perguntas de ' + d.name.value" />
               </div>
             }
             @if (themes().length) {
               <div>
                 <dt>Iniciativas sobretudo sobre</dt>
                 <dd>@for (t of themes(); track t.name) { <span [title]="t.full">{{ t.short }} <b>{{ t.n }}</b></span> }</dd>
-                <vp-src [src]="themesSrc()" [label]="'Temas das iniciativas de ' + d.name.value" />
               </div>
             }
             <div>
@@ -59,27 +57,23 @@ const area = (name: string) => name.replace(/^Ministr[oa] (de Estado e )?(da |do
                   <span class="muted">Nenhuma vez registada nesta legislatura</span>
                 }
               </dd>
-              <vp-src [src]="counts().src.dissent" [label]="'Votos diferentes do partido de ' + d.name.value" [value]="dissent().length" />
             </div>
             @if (latest().length) {
               <div>
                 <dt>Última atividade</dt>
                 <dd class="sep">@for (l of latest(); track l.what) { <span>{{ l.what }} a {{ l.when }}</span> }</dd>
-                <vp-src [items]="latestItems()" [title]="'Última atividade de ' + d.name.value" />
               </div>
             }
             @if (answered(); as a) {
               <div>
                 <dt>Perguntas com resposta</dt>
                 <dd><span><b>{{ a.yes }}</b> de {{ a.of }}</span></dd>
-                <vp-src [src]="counts().src.questions" [label]="'Perguntas com resposta de ' + d.name.value" [value]="a.yes" />
               </div>
             }
             @if (committees().length) {
               <div>
                 <dt>Comissões</dt>
                 <dd class="stack">@for (c of committees(); track c.name) { <span>{{ c.name }}@if (c.role) { <b class="role">{{ c.role }}</b> }</span> }</dd>
-                <vp-src [src]="d.bio!.committees!.src" [label]="'Comissões de ' + d.name.value" />
               </div>
             }
             @if (lastReport(); as r) {
@@ -87,7 +81,6 @@ const area = (name: string) => name.replace(/^Ministr[oa] (de Estado e )?(da |do
                 <dt>Último relatório</dt>
                 <dd class="stack"><span><a [href]="r.url" target="_blank" rel="noopener">{{ r.title ?? 'A fonte não indica o título' }}</a></span>
                   <span class="sub">{{ r.type }} {{ r.number }}@if (r.date) { · {{ long(r.date) }} }</span></dd>
-                <vp-src [src]="counts().src.rapporteur" [label]="'Último relatório de ' + d.name.value" />
               </div>
             }
             @if (files()![0]; as a) {
@@ -98,7 +91,6 @@ const area = (name: string) => name.replace(/^Ministr[oa] (de Estado e )?(da |do
                     @if (a.hearings.length) { <span><b>{{ a.hearings.length }}</b> {{ a.hearings.length === 1 ? 'audição ou audiência' : 'audições e audiências' }}</span> }
                     @if (a.trips.length) { <span><b>{{ a.trips.length }}</b> {{ a.trips.length === 1 ? 'deslocação' : 'deslocações' }}</span> }
                   </dd>
-                  <vp-src [items]="[{ label: 'Audições e audiências de ' + d.name.value, value: '' + a.hearings.length, src: a.src.hearings }, { label: 'Deslocações de ' + d.name.value, value: '' + a.trips.length, src: a.src.trips }]" [title]="'Audições e deslocações de ' + d.name.value" />
                 </div>
               }
             }
@@ -107,6 +99,7 @@ const area = (name: string) => name.replace(/^Ministr[oa] (de Estado e )?(da |do
           <p class="muted">A carregar…</p>
         }
         <div class="foot">
+          @if (files()) { <vp-src class="src" [items]="cardItems()" [title]="'Resumo de ' + d.name.value" /> }
           <a [routerLink]="['/deputado', d.id]">Ver tudo na página do deputado ›</a>
           <button type="button" class="x" (click)="close.emit()">Fechar</button>
         </div>
@@ -117,7 +110,7 @@ const area = (name: string) => name.replace(/^Ministr[oa] (de Estado e )?(da |do
     /* No frame of its own: it sits inside the open row's frame. */
     .card { display: grid; gap: 12px; padding: 0 8px 8px; }
     dl { margin: 0; display: grid; }
-    dl > div { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    dl > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); }
     dt { font-size: 13px; color: var(--muted); }
     dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; color: var(--ink); min-width: 0; }
     dd b { font-weight: 600; margin-left: 2px; }
@@ -134,11 +127,11 @@ const area = (name: string) => name.replace(/^Ministr[oa] (de Estado e )?(da |do
     .muted { margin: 0; color: var(--muted); }
     .foot { display: flex; justify-content: flex-end; gap: 18px; align-items: baseline; font-size: 14px; }
     .foot a { color: var(--green); font-weight: 600; }
+    .foot .src { margin-right: auto; }
     .x { font: inherit; color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     /* Phones: the label goes above its value. */
     @media (max-width: 720px) {
-      dl > div { grid-template-columns: minmax(0, 1fr) auto; }
-      dt { grid-column: 1 / -1; }
+      dl > div { grid-template-columns: minmax(0, 1fr); }
     }
   `
 })
@@ -219,4 +212,23 @@ export class DeputyCardComponent {
   /** The newest report the deputy wrote on an initiative. */
   readonly lastReport = computed(() => [...(this.files()?.[0].rapporteur.initiatives ?? [])]
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] ?? null);
+
+  /** One receipt for the whole card (docs/design.md §7.8): every line above, in the same order. */
+  readonly cardItems = computed((): ReceiptItem[] => {
+    const d = this.deputy(), f = this.files();
+    if (!d || !f) return [];
+    const c = this.counts(), a = f[0], items: ReceiptItem[] = [];
+    if (this.topics().length) items.push({ label: 'Perguntas sobretudo a', value: this.topics().map(t => `${t.full} ${t.n}`).join('\n'), src: c.src.questions });
+    if (this.themes().length) items.push({ label: 'Iniciativas sobretudo sobre', value: this.themes().map(t => `${t.full} ${t.n}`).join('\n'), src: this.themesSrc() });
+    items.push({ label: `Votou diferente do seu partido (${d.party.value})`, value: String(this.dissent().length), src: c.src.dissent });
+    items.push(...this.latestItems());
+    const ans = this.answered();
+    if (ans) items.push({ label: 'Perguntas com resposta', value: `${ans.yes} de ${ans.of}`, src: c.src.questions });
+    if (this.committees().length) items.push({ label: 'Comissões', value: this.committees().map(x => x.role ? `${x.name} (${x.role})` : x.name).join('\n'), src: d.bio!.committees!.src });
+    const r = this.lastReport();
+    if (r) items.push({ label: 'Último relatório', value: `${r.title ?? 'A fonte não indica o título'}\n${r.type} ${r.number}`, src: c.src.rapporteur });
+    if (a.hearings.length) items.push({ label: 'Audições e audiências', value: String(a.hearings.length), src: a.src.hearings });
+    if (a.trips.length) items.push({ label: 'Deslocações', value: String(a.trips.length), src: a.src.trips });
+    return items;
+  });
 }

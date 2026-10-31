@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PENDING, articleTitles, bucketOf, dayOf, proposerOf, summarise, yearOfFile } from '../lib/amendments.mjs';
+import { PENDING, articleTitles, bucketOf, dayOf, proposerOf, summarise, voterOf, votesOf, yearOfFile } from '../lib/amendments.mjs';
 
 const SEATS = ['PSD', 'CH', 'PS', 'L', 'CDS-PP'];
 const props = (party, n = 2) => ({ Proponente: Array.from({ length: n }, (_, i) => ({ GP_Partido: party, Deputado: `Deputado ${i}` })) });
@@ -80,4 +80,61 @@ test('article titles: distinct, one or many, none', () => {
 test('dayOf', () => {
   assert.equal(dayOf('21/11/2025 00:00:00'), '2025-11-21');
   assert.equal(dayOf(null), null);
+});
+
+const NAMES = { PSD: 'Partido Social Democrata', CH: 'Chega', PS: 'Partido Socialista', L: 'Livre', 'CDS-PP': 'Centro Democrático Social - Partido Popular', BE: 'Bloco De Esquerda' };
+const votacao = (groups, votes, extra = {}) => ({
+  Descricoes: { Descricao: 'Artigo 1.º' }, SubDescricao: null, Data: '21/11/2025 00:00:00', ResultadoCompleto: 'Aprovado(a) em Comissão', Resultado: 'Aprovado(a)',
+  GruposParlamentares: { GrupoParlamentar: groups, Voto: votes }, ...extra
+});
+
+test('waiting for its committee vote is not voted yet, not "other"', () => {
+  assert.equal(bucketOf('Aguarda Voto em Comissão'), PENDING);
+});
+
+test('voter: full name to code (case and accents aside), deputy by name, unknown kept', () => {
+  assert.deepEqual(voterOf('Partido Social Democrata', NAMES), { code: 'PSD' });
+  assert.deepEqual(voterOf('Bloco de Esquerda', NAMES), { code: 'BE' });
+  assert.deepEqual(voterOf('Centro Democratico Social - Partido Popular', NAMES), { code: 'CDS-PP' });
+  assert.deepEqual(voterOf('Ana Inventada(PSD)', NAMES), { code: 'PSD', name: 'Ana Inventada' });
+  assert.deepEqual(voterOf('Partido Inventado', NAMES), { code: null, name: 'Partido Inventado' });
+});
+
+test('votes: one entry per published vote (never merged), seat order, words to letters, unknowns kept and reported', () => {
+  const a = { ID: '7', Votacoes: { Votacao: [
+    votacao(['Livre', 'Chega', 'Partido Social Democrata', 'Ana Inventada(PSD)', 'Partido Socialista'], ['Favor', 'Contra', 'Abstenção', 'Favor', 'Ausente']),
+    votacao(['Partido Socialista', 'Partido Inventado'], ['Contra', 'Talvez'], { Descricoes: { Descricao: ['N.º 1', 'N.º 2'] }, ResultadoCompleto: 'Rejeitado(a) em Comissão' })
+  ] } };
+  const { list, warnings } = votesOf(a, NAMES, SEATS);
+  assert.equal(list.length, 2, 'two votes stay two');
+  assert.deepEqual(list[0].positions, [
+    { code: 'PSD', vote: 'A' }, { code: 'CH', vote: 'C' }, { code: 'PS', vote: 'X' }, { code: 'L', vote: 'F' }, { code: 'PSD', name: 'Ana Inventada', vote: 'F' }
+  ]);
+  assert.equal(list[0].date, '2025-11-21');
+  assert.equal(list[0].what, 'Artigo 1.º');
+  assert.equal(list[1].what, 'N.º 1; N.º 2');
+  assert.equal(list[1].result, 'Rejeitado(a) em Comissão');
+  assert.deepEqual(list[1].positions, [{ code: 'PS', vote: 'C' }, { code: null, name: 'Partido Inventado', vote: '?', text: 'Talvez' }]);
+  assert.deepEqual(warnings, ['votante desconhecido "Partido Inventado"', 'voto desconhecido "Talvez"']);
+});
+
+test('votes: one group alone (not a list), no groups (Prejudicado), none at all, mismatched lists stop', () => {
+  assert.deepEqual(votesOf({ ID: '1', Votacoes: { Votacao: votacao('Chega', 'Favor') } }, NAMES, SEATS).list[0].positions, [{ code: 'CH', vote: 'F' }]);
+  const none = votesOf({ ID: '2', Votacoes: { Votacao: { Data: '20/11/2025 00:00:00', ResultadoCompleto: 'Aprovado(a) Parcialmente em Comissão', GruposParlamentares: null,
+    DiplomasTerceirosouPropostasDeLeiMapas: { Diploma: ['S1VP41243', 'N.º 7, Artigo 12.º do Código do IRS'] } } } }, NAMES, SEATS).list[0];
+  assert.deepEqual(none.positions, []);
+  assert.equal(none.what, 'N.º 7, Artigo 12.º do Código do IRS', 'the internal id is left out');
+  assert.deepEqual(votesOf({ ID: '3', Votacoes: null }, NAMES, SEATS).list, []);
+  assert.throws(() => votesOf({ ID: '4', Votacoes: { Votacao: votacao(['Chega', 'Livre'], ['Favor']) } }, NAMES, SEATS), /2 votantes e 1 votos/);
+});
+
+test('summary: approved rows carry their themes and votes; the rest carry none', () => {
+  const s = summarise([
+    { ...am(20, 'CH', 'Aprovado(a) em Comissão'), Tema: 'Saúde; Educação e Ciência; ', Votacoes: { Votacao: votacao(['Chega', 'Livre'], ['Favor', 'Contra']) } },
+    { ...am(21, 'PS', 'Rejeitado(a) em Comissão'), Votacoes: { Votacao: votacao(['Chega'], ['Contra']) } }
+  ], SEATS, SEATS, NAMES);
+  assert.equal(s.approved.length, 1);
+  assert.deepEqual(s.approved[0].themes, ['Saúde', 'Educação e Ciência']);
+  assert.deepEqual(s.approved[0].votes[0].positions, [{ code: 'CH', vote: 'F' }, { code: 'L', vote: 'C' }]);
+  assert.deepEqual(s.warnings, []);
 });

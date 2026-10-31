@@ -109,11 +109,10 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
       <p class="hits" role="status" [hidden]="!filtered() && sort() === 'name'">
         <b>{{ list().length }}</b> {{ list().length === 1 ? 'deputado' : 'deputados' }}@if (uncountedList().length) {, mais {{ uncountedList().length }} não {{ uncountedList().length === 1 ? 'contado' : 'contados' }}}
         @if (partyGroup(); as g) {
-          <vp-src [src]="g.seatsSrc" [label]="'Deputados de ' + g.code" [value]="g.deputies.length" [verifyUrl]="deputiesListUrl" />
           · <a [routerLink]="['/partido', g.slug]">Página do partido ({{ g.code }}) ›</a>
         }
         @if (subset(); as sub) { · {{ sub.label }} }
-        @if (sortSrc(); as s) { <vp-src [src]="s" [label]="sortLabel()" /> }
+        @if (hitItems().length) { <vp-src [items]="hitItems()" title="Deputados com estes filtros" /> }
       </p>
       @if (subsetMix().length) {
         <!-- The chosen group by party. -->
@@ -410,6 +409,13 @@ export class DeputiesComponent {
   readonly sort = signal<'name' | ListedValue>('name');
   readonly sortLabel = computed(() => this.sorts.find(s => s.key === this.sort())!.label);
   readonly sortSrc = computed(() => { const k = this.sort(); return k === 'name' ? null : (this.isExtra(k) ? this.counts()?.extraSrc?.[k] : this.counts()?.src[k]) ?? null; });
+  /** One receipt for the count line (docs/design.md §7.8): the party's seats and the chosen order. */
+  readonly hitItems = computed((): ReceiptItem[] => {
+    const g = this.partyGroup(), s = this.sortSrc(), items: ReceiptItem[] = [];
+    if (g) items.push({ label: `Deputados de ${g.code}`, value: String(g.deputies.length), src: g.seatsSrc, verifyUrl: this.deputiesListUrl });
+    if (s) items.push({ label: `Ordenado por: ${this.sortLabel()}`, value: '—', src: s });
+    return items;
+  });
 
   /** A deputy's value in one column: a count, or initiatives approved (counts.json extra). */
   value(id: string, k: ListedValue): number | null {

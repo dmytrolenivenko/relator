@@ -1,9 +1,8 @@
 import { Component, input } from '@angular/core';
 import { Vote } from '../../core/models/vote.models';
 import { RouterLink } from '@angular/router';
-import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VoteBarComponent } from '../votes/vote-bar.component';
-import { ptDate, voteItems } from '../votes/vote-receipts';
+import { ptDate } from '../votes/vote-receipts';
 
 /**
  * The first-reading vote of an initiative or an activity row: the result (.result, the same badge as the vote
@@ -12,7 +11,7 @@ import { ptDate, voteItems } from '../votes/vote-receipts';
 @Component({
   selector: 'vp-vote-summary',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, VoteBarComponent],
+  imports: [RouterLink, VoteBarComponent],
   template: `
     @if (vote(); as v) {
       <div class="item-line">
@@ -25,7 +24,6 @@ import { ptDate, voteItems } from '../votes/vote-receipts';
         @if (v.unanimous && !v.conflict) {
           <span>Marcada como unânime no ficheiro oficial</span>
         }
-        <vp-src [items]="items(v)" [title]="v.type.value + ' ' + v.number" />
         <a class="open" [routerLink]="['/votacao', v.id]">Ver a votação ›</a>
       </div>
       @if ((!v.unanimous || v.conflict) && v.vote.positions) {
@@ -35,7 +33,7 @@ import { ptDate, voteItems } from '../votes/vote-receipts';
   `,
   styles: `
     :host { display: grid; gap: 6px; }
-    /* In the line after the receipt, like the other items: pushed right, it wrapped alone to the far edge of a full line. */
+    /* In the line, like the other items: pushed right, it wrapped alone to the far edge of a full line. */
     .open { font-weight: 600; text-decoration: none; white-space: nowrap; }
     .open:hover { text-decoration: underline; }
   `
@@ -47,5 +45,4 @@ export class VoteSummaryComponent {
   readonly highlight = input<string>();
 
   readonly date = ptDate;
-  readonly items = voteItems;
 }

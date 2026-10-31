@@ -15,7 +15,7 @@ export interface Law {
   audiences: number;
   /** Written contributions received by its committees (CONTRIBUTION_RULE). */
   contributions: number;
-  /** Amendments and substitute texts (CHANGE_RULE): the text was changed in committee. */
+  /** Amendments and substitute texts filed in committee (CHANGE_RULE): proposals to change it, not proof that it changed. */
   amendments: number;
   /** The law it became (DIPLOMA_RULE). */
   diploma: LawDiploma | null;
@@ -23,7 +23,7 @@ export interface Law {
   heard: number;
   consultation: { state: ConsultationState; from: string | null; to: string | null } | null;
   committees: string[];
-  /** Where it is: in force (published), still on its way, or stopped (STAGE_RULE). */
+  /** Where it is: published, still on its way, or stopped (STAGE_RULE). */
   stage: InitiativeStage | null;
   /** The newest date among its records: the default order. */
   last: string;
@@ -31,9 +31,32 @@ export interface Law {
   hay: string;
 }
 
-/** In force: published in the Diário da República (or the Assembly's, for a resolution). */
+/**
+ * Published in the Diário da República (or the Assembly's, for a resolution). Published is not the same as in force (a law may
+ * start later), so the screens say "publicada", never "em vigor"; the name is historic.
+ */
 export const inForce = (l: { stage: InitiativeStage | null }): boolean => l.stage?.end === 'publicada';
-/** The card a law belongs to: Leis once it is in force, Em discussão otherwise. */
+
+/** The diploma a published initiative became, as one key: several initiatives can become the same law ("Lei 62/2026"). */
+export const diplomaKey = (l: Pick<Law, 'id' | 'diploma'>): string => l.diploma ? `${l.diploma.type} ${l.diploma.number}` : `ini:${l.id}`;
+/** A resolution of the Assembly (a recommendation, not a law): by its diploma, else by the kind of initiative. */
+export const isResolution = (l: Pick<Law, 'kind' | 'diploma'>): boolean => l.diploma ? /^Resolu/.test(l.diploma.type) : /Resolu/.test(l.kind);
+/**
+ * Published initiatives counted as the diplomas they became, each once: laws (Lei, Lei Orgânica) apart from the Assembly's
+ * resolutions. `first` holds each diploma's first initiative in the order given, so a theme count takes its committee once.
+ */
+export function diplomasOf(laws: Law[]): { laws: number; resolutions: number; first: Law[] } {
+  const seen = new Map<string, Law>();
+  for (const l of laws) if (inForce(l) && !seen.has(diplomaKey(l))) seen.set(diplomaKey(l), l);
+  const first = [...seen.values()], resolutions = first.filter(isResolution).length;
+  return { laws: first.length - resolutions, resolutions, first };
+}
+/** "68 leis e 1 resolução": what a set of published initiatives became, in words (no resolution, no second part). */
+export function diplomaWords(d: { laws: number; resolutions: number }, nf: (n: number) => string): string {
+  const laws = `${nf(d.laws)} ${d.laws === 1 ? 'lei' : 'leis'}`;
+  return d.resolutions ? `${laws} e ${nf(d.resolutions)} ${d.resolutions === 1 ? 'resolução' : 'resoluções'}` : laws;
+}
+/** The card a law belongs to: Leis once it is published, Em discussão otherwise. */
 export const lawPath = (stage: InitiativeStage | null | undefined): string => stage?.end === 'publicada' ? '/leis' : '/em-discussao';
 
 /** Open, about to open or closed, by the viewer's own date (CONSULTATION_RULE). */
