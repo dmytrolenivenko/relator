@@ -86,7 +86,6 @@ export class PartiesComponent {
   });
 
   readonly color = partyColor;
-  readonly cardItems = partyCardItems;
 
   /** "Ordenar por": the parties in Parliament ranked by one number at a time. */
   readonly metrics: { key: PartyMetric; label: string }[] = [
@@ -219,38 +218,31 @@ export class PartiesComponent {
     }
   });
 
-  /** The key's source: the same as the chosen number's, except "Deputados" (seats come from another file than sex). */
-  readonly splitSrc = computed(() => this.metric() === 'seats' ? this.sexSrc() : this.metricSrc());
-
   readonly sexSrc = computed<SourceRef>(() => ({
     source: sourceKey(this.deputies()?.sources, 'ar-bio'), field: 'CadSexo',
     rule: 'Deputados de cada partido com CadSexo "F" e "M" no Registo Biográfico, como o ficheiro escreve.'
   }));
 
-  /** The card's receipts: identity and seats, then the leader and the activity numbers it shows. */
-  parliamentCardItems(p: Party): ReceiptItem[] {
-    const items = partyCardItems(p);
-    if (p.leader?.value) items.push({ label: 'Líder parlamentar', value: p.leader.value, src: p.leader.src, verifyUrl: GROUPS_URL });
-    const s = this.sexBy().get(p.code);
-    if (s) items.push({ label: 'Deputados por sexo', value: `${s.f} F · ${s.m} M`, src: this.sexSrc() });
-    const act = this.activity(), a = act?.byParty[p.code];
-    if (act && a) {
-      items.push({ label: 'Iniciativas', value: String(this.total(a)), src: act.src.proposals });
-      if (a.laws.genVoted) items.push({ label: 'Projetos de lei aprovados na votação na generalidade', value: `${a.laws.genApproved} de ${a.laws.genVoted}`, src: act.src.laws });
-      const prof = a.profile.all;
-      if (prof.total) {
-        items.push({ label: 'Votos a favor', value: `${prof.pct.F}% (${prof.F} de ${prof.total})`, src: act.src.profile });
-        items.push({ label: 'Votos contra', value: `${prof.pct.C}% (${prof.C} de ${prof.total})`, src: act.src.profile });
-      }
+  /** One receipt for the "No Parlamento" section (docs/design.md §7.8): each row's number as sorted, its split, its leader, and the seats not counted. */
+  readonly rankItems = computed((): ReceiptItem[] => {
+    const src = this.metricSrc(), seats = this.metric() === 'seats', items: ReceiptItem[] = [];
+    for (const { item: p } of this.ranked()) {
+      const v = this.shown(p);
+      if (src) items.push({ label: `${p.code}: ${this.metricLabel()}`, value: v.n + v.small, src });
+      const s = this.sexBy().get(p.code);
+      if (seats && s) items.push({ label: `${p.code}: deputados por sexo`, value: `${s.f} F · ${s.m} M`, src: this.sexSrc() });
+      if (p.leader?.value) items.push({ label: `${p.code}: líder parlamentar`, value: p.leader.value, src: p.leader.src, verifyUrl: GROUPS_URL });
     }
-    return items;
-  }
+    return [...items, ...this.uncountedItems(this.file()?.noCurrentStatus?.deputies ?? [])];
+  });
+
+  /** One receipt for the registered list: every row's name, sigla and date. */
+  readonly registeredItems = computed(() => this.outside().flatMap(p => partyCardItems(p).map(i => ({ ...i, label: `${p.code}: ${i.label}` }))));
 
   /** All initiatives of a party, every type. */
   total(a: PartyActivity): number {
     return a.proposals.reduce((n, x) => n + x.count, 0);
   }
-  readonly groupsUrl = GROUPS_URL;
   readonly registerUrl = REGISTER_URL;
 
   /** /partidos#registados (the "Ver todos" link under the seats on the home page): scroll there once the lists are in. */

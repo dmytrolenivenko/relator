@@ -28,10 +28,14 @@ export interface Section {
   label: string;
   hub: string;
   /**
-   * The section's own colour, on its navigation only (the strip of symbols, the tab bar's chosen tab, a faint band behind the
-   * strip), never on data: greyed on purpose so it recalls no theme and no party. Parlamento keeps the site's green.
+   * The section's own colour, on its navigation (the strip of symbols, a faint band behind the strip, the landing cards) and, as
+   * `amount`, on its bars that only say how much (docs/design.md §4.5). Greyed on purpose so it recalls no theme and no party.
+   * Never the site's green, which means "you can click this".
    */
   tint: string;
+  /** The colour of an amount bar on this section's pages (--amount on <main>): the tint, or a lighter shade of it where the tint
+   *  would sit too close to a grey the section's charts already use. */
+  amount: string;
   band: string;
   screens: Screen[];
   /** A page of the section that is not a screen (Seguidos): a small link beside the strip; it lights the menu, not a card. */
@@ -40,7 +44,7 @@ export interface Section {
 
 export const SECTIONS: Record<SectionKey, Section> = {
   parlamento: {
-    key: 'parlamento', label: 'Parlamento', hub: '/parlamento', tint: '#046A38', band: '#F3F8F4',
+    key: 'parlamento', label: 'Parlamento', hub: '/parlamento', tint: '#87673C', band: '#F8F5EF', amount: '#87673C',
     screens: [
       { key: 'partidos', label: 'Partidos', link: '/partidos', details: ['partido'], note: 'Grupos parlamentares',
         about: 'Como vota cada grupo, e com quem.' },
@@ -55,7 +59,7 @@ export const SECTIONS: Record<SectionKey, Section> = {
   // Finanças (was Dinheiro): five screens (Entidades: every company and body, each with its page), one question each, one row of cards. Every old address still works: /dinheiro and
   // /barometro redirect, and the screens folded into Contratos and Oportunidades light up the card they now belong to.
   financas: {
-    key: 'financas', label: 'Finanças', hub: '/financas', tint: '#6B5D49', band: '#F7F5F0', extra: { label: 'Seguidos', link: '/seguir', key: 'seguir' },
+    key: 'financas', label: 'Finanças', hub: '/financas', tint: '#2B568B', band: '#F1F4F9', amount: '#2B568B', extra: { label: 'Seguidos', link: '/seguir', key: 'seguir' },
     screens: [
       { key: 'orcamento', label: 'Orçamento', link: '/orcamento', note: 'Quanto há e para onde vai',
         about: 'Para onde vai cada euro, e quem o aprovou.',
@@ -86,7 +90,7 @@ export const SECTIONS: Record<SectionKey, Section> = {
   // (the EU register now; the RTRI joins it as a tab from 2027). Last, the lobbying law itself: what is coming (the user, 26 Oct
   // 2026: the card tells readers something new is on its way).
   influencia: {
-    key: 'influencia', label: 'Influência', hub: '/influencia', tint: '#5F5168', band: '#F6F4F7',
+    key: 'influencia', label: 'Influência', hub: '/influencia', tint: '#5F5168', band: '#F6F4F7', amount: '#7E6491',
     screens: [
       { key: 'leis', label: 'Leis', link: '/leis', note: 'Leis publicadas, e quem foi ouvido',
         about: 'Quem foi ouvido antes de cada lei.',
@@ -130,10 +134,10 @@ export const THEME_STRIP: readonly ThemeScreen[] = [
   { key: 'entidades', label: 'Quem recebe', section: 'financas', note: 'Fornecedores', themed: true, link: 'entidades' }
 ];
 
-/** /tema/:key/<screen>: the theme key and the screen (the strip of the theme shows there); null anywhere else. */
-export function themeScreenOf(segments: string[]): { key: string; screen: string } | null {
+/** /tema/:key and /tema/:key/<screen>: the theme key and the screen, null on the theme's own page (the theme strip shows on both); null anywhere else. */
+export function themePathOf(segments: string[]): { key: string; screen: string | null } | null {
   const [first, key, screen, more] = segments;
-  return first === 'tema' && key && screen && !more ? { key, screen } : null;
+  return first === 'tema' && key && !more ? { key, screen: screen ?? null } : null;
 }
 
 /** Every first address segment that belongs to a screen and to its detail pages. */

@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { IconComponent } from '../../core/icon.component';
+import { ThemeChipComponent } from '../../core/theme-chip.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { pageTitle } from '../../core/page-title';
@@ -7,7 +8,7 @@ import { PartiesService } from '../../core/parties.service';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { SECTIONS } from '../../core/sections';
 import { SummaryService } from '../../core/summary.service';
-import { THEMES, THEME_GREY, committeeThemeByName, themeChip, themeKey } from '../../core/themes';
+import { THEMES, THEME_GREY, committeeThemeByName, themeKey } from '../../core/themes';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { ptDate } from '../votes/vote-receipts';
 
@@ -22,7 +23,7 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
   selector: 'vp-parliament-hub',
   standalone: true,
   host: { '[style.--sec]': 'tint' },
-  imports: [RouterLink, IconComponent, RevealDirective],
+  imports: [RouterLink, IconComponent, ThemeChipComponent, RevealDirective],
   template: `
     <div class="hub">
       <header class="hub-head">
@@ -77,7 +78,7 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
             <ol class="latest">
               @for (a of approved(); track a.iniId; let i = $index) {
                 <li class="fade" [style.--i]="i"><span class="d">{{ date(a.finalDate.value) }}</span><span class="t">{{ a.title.value }}</span>
-                  @if (a.theme; as th) { @let c = chip(th.name); <span class="theme-chip" [class.none]="c.none" [style.--tc]="c.color"><i aria-hidden="true">@if (c.icon; as ic) { <vp-icon [name]="ic" /> }</i><span class="sr-only">Tema: </span>{{ c.label }}</span> }
+                  @if (a.theme; as th) { <vp-theme-chip [committee]="th.name" [link]="false" [showCommittee]="false" /> }
                 </li>
               }
             </ol>
@@ -102,17 +103,16 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
     .latest .d { font-size: 12px; color: var(--muted); }
     .latest .t { color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     /* Each law's theme (themes.ts themeChip), as on the Iniciativas list: the label in the third column. */
-    .latest li:has(.theme-chip) { grid-template-columns: auto minmax(0, 1fr) auto; }
-    .latest .theme-chip { font-size: 11px; padding: 1px 7px; }
-    .note { margin: 0; font-size: 12.5px; color: var(--muted); }
+    .latest li:has(vp-theme-chip) { grid-template-columns: auto minmax(0, 1fr) auto; }
+        .note { margin: 0; font-size: 12.5px; color: var(--muted); }
     /* Phones: compact cards. The seat bar without its legend of tags (Partidos below has them), the two newest laws
        in full instead of four cut mid-word. */
     @media (max-width: 560px) {
       .hub-head h1 { font-size: 28px; }
       .tags { display: none; }
       .latest li:nth-child(n + 3) { display: none; }
-      .latest li, .latest li:has(.theme-chip) { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 14px; }
-      .latest .theme-chip { justify-self: start; margin-top: 4px; }
+      .latest li, .latest li:has(vp-theme-chip) { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 14px; }
+      .latest vp-theme-chip { justify-self: start; margin-top: 4px; }
       .latest .t { white-space: normal; }
       .note { font-size: 13px; }
     }
@@ -151,8 +151,6 @@ export class ParliamentHubComponent {
       return { key: t.id ?? 'none-' + i, name: (t.name ?? 'Sem comissão').trim(), n: t.count.value, h: 100 * t.count.value / max, theme: th, color: th?.color ?? THEME_GREY };
     });
   });
-  /** A law's theme label: the laws here are approved, so one without a committee has ended without one. */
-  chip(name: string | null) { return themeChip(name, true); }
   readonly themesKey = computed(() => themeKey(this.themes().map(t => t.theme)));
   readonly topTheme = computed(() => { const t = [...this.themes()].sort((a, b) => b.n - a.n)[0]; return t ? nf(t.n) : ''; });
   readonly themesText = computed(() => 'Votações por comissão: ' + this.themes().map(t => `${t.name} ${t.n}`).join('; '));

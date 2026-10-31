@@ -28,8 +28,8 @@
       <h2 id="mes-a-mes">Mês a mês <small>{{ y.year }}</small></h2>
       <vp-src [items]="monthItems(y)" [title]="'Execução do Orçamento de ' + y.year" />
     </div>
-    <vp-month-stack [months]="p.months" [scale]="p.scale" [format]="eur" [colors]="['var(--green-2)']" [names]="['Gasto até ao fim do mês']"
-                    [selected]="p.sel.key" [label]="'Gasto acumulado de ' + y.year + ', mês a mês, sobre ' + p.of" (pick)="setMonth($event)" />
+    <vp-month-stack [months]="p.months" [scale]="p.scale" [format]="eur" [colors]="['var(--amount)']" [names]="['Gasto até ao fim do mês']"
+                    [selected]="p.picked" [label]="'Gasto acumulado de ' + y.year + ', mês a mês, sobre ' + p.of" (pick)="setMonth($event)" />
     <p class="pace">{{ p.sentence }}<vp-info label="Sobre a execução mês a mês">Cada coluna é o que a Administração Central já tinha gasto do início do ano até ao fim desse mês (Entidade Orçamental, execução orçamental), sobre {{ p.of }}: a coluna inteira seria o aprovado todo. Um mês sem coluna é um mês cujo ficheiro não foi publicado. Clica num mês para o comparar com o mesmo mês do ano anterior e ver, em «Para onde vai o dinheiro», quanto cada área tinha gasto até ao fim dele.</vp-info></p>
   </section>
   }

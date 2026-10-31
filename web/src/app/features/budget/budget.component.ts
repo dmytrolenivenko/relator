@@ -210,7 +210,8 @@ export class BudgetComponent {
       + (before && this.prev() ? ` Em ${this.prev()!.year}, no fim de ${name}: ${this.pctOf(sum(before.byArea, before.total), plan(this.prev()!))}%.` : '');
     // The scale is what the bar labels are shares of: the whole budget, or under a theme its areas' approved total (a bar
     // labelled 67% is drawn at 67%).
-    return { months, sel: { key: String(sel.month), month: sel.month }, sentence, scale: plan(y), of: on ? `o aprovado de ${this.themeLabel()?.label ?? 'este tema'}` : 'o Orçamento aprovado' };
+    // `picked` is only an explicit ?mes=: the latest month is what the page reads by default, not a choice, so it is not drawn as one.
+    return { months, sel: { key: String(sel.month), month: sel.month }, picked: ms.some(m => String(m.month) === this.mes()) ? String(sel.month) : null, sentence, scale: plan(y), of: on ? `o aprovado de ${this.themeLabel()?.label ?? 'este tema'}` : 'o Orçamento aprovado' };
   });
   /** A month picked redraws «Para onde vai o dinheiro» as spent by the end of it, and goes there; the second click lets it go. */
   setMonth(key: string): void {

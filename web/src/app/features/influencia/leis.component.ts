@@ -17,6 +17,7 @@ import { ConsultCalendarComponent } from './consult-calendar.component';
 import { LawFootprintComponent } from './law-footprint.component';
 import { ResumoComponent } from '../initiatives/resumo.component';
 import { Law, diplomaWords, diplomasOf, inForce, lawPath, lawsOf } from './laws';
+import { ThemeChipComponent } from '../../core/theme-chip.component';
 import { counted, cutWords, dayMonth, nf, phoneSignal, ptDate, todayIso } from './influencia.util';
 import { LIST_PAGE } from '../../core/list-page';
 import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, ThemeKey, committeeCode, committeeColorByName, committeeThemeByName, matchesCommitteeName, readThemeFilter, subColor, subOfCommittee, subsOf, themeFilterOn, themeFilterParams, themeKey } from '../../core/themes';
@@ -45,7 +46,7 @@ const MODES: Record<Mode, {
       { key: 'audicoes', label: 'Com audições', test: heardOn },
       { key: 'mudancas', label: 'Com propostas de alteração', test: changed }
     ],
-    lede: 'As leis já publicadas e quem foi ouvido antes de serem aprovadas.',
+    lede: 'As leis publicadas com registo de quem foi ouvido antes de serem aprovadas.',
     chart: 'Quem foi ouvido, por tema', one: 'iniciativa publicada', many: 'iniciativas publicadas',
     title: 'Leis publicadas: quem foi ouvido',
     description: 'As leis aprovadas e publicadas nesta legislatura, com quem foi ouvido antes da votação: pareceres, audições, audiências e consulta pública, por data e com a fonte.'
@@ -86,7 +87,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-leis',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, RevealDirective, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
+  imports: [RouterLink, ThemeChipComponent, SourceChipComponent, InfoComponent, RevealDirective, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" [screen]="m().screen" [files]="[file()]">
@@ -178,6 +179,8 @@ import { SwitchComponent } from '../../shared/switch.component';
                         @if (l.stage; as s) { <span class="state" [class.stop]="s.end">{{ s.label }}</span> }
                         <span>último registo {{ ptDate(l.last) }}</span>
                       }
+                      <!-- The row is itself a button: the label is not a link here. -->
+                      <vp-theme-chip [committee]="l.committees[0]" [link]="false" [ended]="!!l.stage?.end" />
                     </span>
                     <!-- A phone: one quiet line (the law and its date, or where it is); the initiative's id only in the opened part. -->
                     <span class="rank-meta ph">
@@ -186,8 +189,9 @@ import { SwitchComponent } from '../../shared/switch.component';
                         @if (l.consultation; as c) { @if (c.state !== 'Terminada' && !l.stage?.end) { <span class="cons">{{ c.state === 'Aberta' ? 'Consulta até ' + dayMonth(c.to) : 'Consulta a abrir' }}</span> } }
                         @if (l.stage; as s) { <span>{{ s.label }}</span> }
                       }
+                      <span><vp-theme-chip [committee]="l.committees[0]" [link]="false" [showCommittee]="false" [ended]="!!l.stage?.end" /></span>
                     </span>
-                    <span class="rank-name"><i class="th-dot" [style.background]="lawColor(l)" [title]="lawTheme(l)"></i><span class="t pc">{{ l.title }}</span><span class="t ph">{{ cutWords(l.title, 96) }}</span><span class="caret" aria-hidden="true"></span></span>
+                    <span class="rank-name"><span class="t pc">{{ l.title }}</span><span class="t ph">{{ cutWords(l.title, 96) }}</span><span class="caret" aria-hidden="true"></span></span>
                     <span class="rank-meta pc">{{ parts(l) }}</span>
                   </span>
                   <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="100 * l.heard / maxHeard()"></i></span>
@@ -244,7 +248,6 @@ import { SwitchComponent } from '../../shared/switch.component';
     .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     .laws .rank-meta.ph, .laws .rank-name .t.ph, .laws .ph-id { display: none; }
     /* The theme of each law's first committee (core/themes.ts): a dot before its title, named in the key over the list. */
-    .laws .th-dot { width: 9px; height: 9px; border-radius: 2px; flex: none; margin: 0.45em 8px 0 0; }
     .th-key { margin: 4px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
     .th-key span { display: inline-flex; align-items: center; gap: 5px; }
     .th-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
@@ -398,13 +401,16 @@ export class LeisComponent {
     const l = this.laws(), going = l.filter(onItsWay);
     const asked = l.reduce((s, x) => s + x.asked, 0), got = l.reduce((s, x) => s + x.got, 0);
     const d = diplomasOf(l), dc = diplomasOf(l.filter(changed));
+    const c = this.file()!.counts;
     return this.mode() === 'vigor' ? [
-      { n: nf(d.laws), label: d.resolutions ? `leis publicadas · ${nf(d.resolutions)} ${d.resolutions === 1 ? 'resolução' : 'resoluções'}` : 'leis publicadas',
-        info: `Leis publicadas no Diário da República nesta legislatura com registo de quem foi ouvido (pareceres, contributos, audições, audiências ou consulta pública), cada lei uma vez: ${nf(l.length)} iniciativas deram ${diplomaWords(d, nf)}, porque várias iniciativas podem dar a mesma lei. As resoluções da Assembleia são recomendações e contam à parte. Publicada não quer dizer já em vigor: cada lei diz quando começa.` },
+      { n: c ? `${nf(d.laws)} de ${nf(c.laws)}` : nf(d.laws),
+        label: c ? 'leis publicadas com alguém ouvido' : d.resolutions ? `leis publicadas · ${nf(d.resolutions)} ${d.resolutions === 1 ? 'resolução' : 'resoluções'}` : 'leis publicadas',
+        info: `Das ${c ? nf(c.laws) : 'leis'} leis publicadas nesta legislatura, estas ${nf(d.laws)} têm registo de quem foi ouvido (pareceres, contributos, audições, audiências ou consulta pública), cada lei uma vez: ${nf(l.length)} iniciativas deram ${diplomaWords(d, nf)}, porque várias iniciativas podem dar a mesma lei. ${c ? 'As outras ficam fora desta lista: não têm nenhum desses registos nos ficheiros do Parlamento, o que não quer dizer que ninguém tenha sido ouvido, só que não ficou registado. ' : ''}As resoluções da Assembleia são recomendações e contam à parte${c ? ` (${nf(c.resolutions)} publicadas)` : ''}. Publicada não quer dizer já em vigor: cada lei diz quando começa.` },
       { n: nf(got), label: 'pareceres recebidos', info: `De ${nf(asked)} pedidos, antes de cada lei ser aprovada. Um pedido sem parecer na lista quer dizer só que o ficheiro de Iniciativas não regista um parecer recebido.` },
       { n: nf(dc.laws + dc.resolutions), label: 'com propostas de alteração', info: 'Leis com propostas de alteração ou um texto de substituição registados pela comissão antes da votação, cada um com o documento oficial e o partido que o assina. Uma proposta não quer dizer que o texto mudou: abre a lei para ver o quadro comparativo e como votou cada grupo.' }
     ] : [
-      { n: nf(going.length), label: 'leis a caminho', info: 'Ainda sem fim no percurso: na comissão, na generalidade, na especialidade, na votação final ou no Presidente da República.' },
+      { n: c ? `${nf(going.length)} de ${nf(c.onItsWay)}` : nf(going.length), label: c ? 'a caminho com alguém ouvido' : 'leis a caminho',
+        info: `Iniciativas ainda sem fim no percurso: na comissão, na generalidade, na especialidade, na votação final ou no Presidente da República.${c ? ` Das ${nf(c.onItsWay)} que o Parlamento tem a caminho, só estas têm registo de quem foi ouvido; nas outras ainda não há parecer, audição, audiência nem consulta pública.` : ''}` },
       { n: nf(going.filter(x => x.consultation?.state === 'Aberta').length), label: 'abertas à opinião hoje', info: 'Em apreciação pública na data de hoje do teu dispositivo: qualquer pessoa ou organização pode enviar a sua opinião ao Parlamento.' },
       { n: nf(going.reduce((s, x) => s + x.heard, 0)), label: 'pareceres e audições', info: 'Pareceres, contributos, audições e audiências registados até agora, somados em todas as leis a caminho.' }
     ];

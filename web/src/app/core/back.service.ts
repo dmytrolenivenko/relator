@@ -16,7 +16,7 @@ const SECTION_LABEL: Record<string, string> = {
   '': 'Início', partidos: 'Partidos', deputados: 'Deputados', iniciativas: 'Iniciativas', votacoes: 'Votações',
   'vota-tu': 'Vota tu', procurar: 'Procurar', sobre: 'Sobre', parlamento: 'Parlamento', financas: 'Finanças', influencia: 'Influência',
   concorrencia: 'Concorrência', barometro: 'Concorrência', agenda: 'Agenda', orcamento: 'Orçamento', municipios: 'Municípios', mercado: 'Oportunidades',
-  contratos: 'Contratos', ministerios: 'Contratos', categorias: 'Contratos', empresas: 'Para empresas', entidades: 'Entidades', seguir: 'Seguidos', temas: 'Temas'
+  contratos: 'Contratos', ministerios: 'Contratos', categorias: 'Contratos', empresas: 'Para empresas', entidades: 'Entidades', seguir: 'Seguidos', temas: 'Temas', acompanhar: 'Acompanhar'
 };
 
 /** Detail pages and their fixed parent, used when the address does not say where the reader came from. */
@@ -85,7 +85,9 @@ export class BackService {
     document.addEventListener('click', e => {
       const t = e.target as Element | null;
       // The phone's tab bar too: a tab is a new start, never a step to come back from (it used to nest ?voltar= six deep).
-      this.clickedChrome = !!t?.closest?.('.masthead, footer, .page-back, vp-section-nav, .tabbar');
+      // The page-top "Verificado" link too: it goes to the sources page like a menu item does, and used to leave "Início › Fontes" there
+      // while the same page opened from the tabs showed no trail.
+      this.clickedChrome = !!t?.closest?.('.masthead, footer, .page-back, vp-section-nav, .tabbar, .page-top');
       this.clickedCard = !!t?.closest?.('vp-section-nav .sn-card');
     }, true);
     this.router.events.subscribe(e => {

@@ -130,6 +130,31 @@ export function diplomasByInitiative(list) {
   return out;
 }
 
+/**
+ * Where every initiative of the legislature stands, hearing record or not: the denominator of the Leis and Em discussão tiles
+ * (those screens list only initiatives with a record of who was heard, so on their own they read as "all of them").
+ * Published ones are counted as the diplomas they became, each once, laws apart from the Assembly's resolutions (as diplomasOf
+ * does on the screen); an initiative with no diploma yet counts as itself. `onItsWay` = no end yet.
+ * @param stage stageOf from stages.mjs
+ * @param diplomas the map diplomasByInitiative returned
+ */
+export function standingCounts(initiatives, legislature, stage, diplomas) {
+  const diploma = new Set(), resolution = new Set();
+  let onItsWay = 0, total = 0;
+  for (const i of initiatives) {
+    if (legislature && text(i.IniLeg) !== legislature) continue;
+    total++;
+    const end = stage(i).end;
+    if (!end) onItsWay++;
+    if (end !== 'publicada') continue;
+    const id = String(i.IniId), d = diplomas.get(id);
+    const key = d ? `${d.type} ${d.number}` : `ini:${id}`;
+    diploma.add(key);
+    if (d ? /^Resolu/.test(d.type) : /Resolu/.test(text(i.IniDescTipo))) resolution.add(key);
+  }
+  return { initiatives: total, laws: diploma.size - resolution.size, resolutions: resolution.size, onItsWay };
+}
+
 /** The open-data pages of Parliament's catalogue on 27 Oct 2026. Anything else is new. */
 export const KNOWN_AR_DATASETS = [
   'DABoletimInformativo', 'DAatividades', 'DAatividadeDeputado', 'DAComposicaoOrgaos', 'DACooperacaoParlamentar', 'DADelegacoesEventuais',

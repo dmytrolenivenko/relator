@@ -12,20 +12,23 @@ import { Ministry } from '../../core/models/derived.models';
 
 /** A phone fact: a big number, the sentence it belongs to, a muted line of proof, and the page it opens (none when the body has no page). */
 interface Fact { key: string; big: string; text: string; sub: string; link: unknown[] | null }
+/** A share as a whole percent, "<1%" rather than a "0%" that reads as none. */
+const pct = (a: number, b: number): string => { const p = 100 * a / b; return p > 0 && p < 1 ? '<1%' : `${Math.round(p)}%`; };
 const page = (p: { nif: string; linked?: boolean }): unknown[] | null => p.linked ? ['/entidade', p.nif] : null;
 
 /**
  * What the diagram shows that the page's lists do not, as at most three facts, all from the file and the buyers the theme lets
  * through: (1) the biggest single ribbon, buyer to seller, with its share of that buyer (picked by amount, never by the share: R16);
  * (2) the seller among the biggest sellers of the most buyers, only when that is two or more (a count, ties by amount); (3) how
- * much of the tile's total (the ministries' contracts, `scope`) these buyers hold. A fact that does not hold is left out, not padded.
+ * the seller that receives the most across all the buyers, as a floor of their money (needs two or more buyers). The coverage of the
+ * tile's total stays as the note under them. A fact that does not hold is left out, not padded.
  */
-function facts(flow: CategoryFlow, buyers: CategoryFlowBuyer[], held: number, total: number, scope: string): Fact[] {
+function facts(flow: CategoryFlow, buyers: CategoryFlowBuyer[], held: number): Fact[] {
   const out: Fact[] = [];
   const top = buyers.flatMap(b => b.sellers.map(s => ({ b, s }))).sort((x, y) => y.s.euros - x.s.euros)[0];
   if (top && top.b.euros > 0)
     out.push({ key: 'ribbon', big: eurS(top.s.euros), text: `de ${shortName(top.b.name)} para ${shortName(top.s.name)}`,
-      sub: `${Math.round(100 * top.s.euros / top.b.euros)}% do que contratou em ${flow.year}`, link: page(top.s) ?? page(top.b) });
+      sub: `${pct(top.s.euros, top.b.euros)} do que contratou em ${flow.year}`, link: page(top.s) ?? page(top.b) });
   const shared = new Map<string, { s: CategoryFlowBuyer['sellers'][number]; from: string[]; euros: number }>();
   for (const b of buyers) for (const s of b.sellers) {
     const x = shared.get(s.nif) ?? { s, from: [], euros: 0 };
@@ -33,12 +36,14 @@ function facts(flow: CategoryFlow, buyers: CategoryFlowBuyer[], held: number, to
   }
   const most = [...shared.values()].sort((x, y) => y.from.length - x.from.length || y.euros - x.euros)[0];
   if (most && most.from.length >= 2)
-    out.push({ key: 'shared', big: String(most.from.length), text: `dos maiores compradores têm ${shortName(most.s.name)} entre os fornecedores com quem mais contratam`,
+    out.push({ key: 'shared', big: String(most.from.length), text: `dos ${buyers.length} maiores compradores têm ${shortName(most.s.name)} entre os fornecedores com quem mais contratam`,
       sub: `${most.from.join(', ')}: ${eurS(most.euros)}`, link: page(most.s) });
-  if (total > 0)
-    out.push({ key: 'share', big: `${Math.round(100 * held / total)}%`,
-      text: `do valor dos contratos ${scope} em ${flow.year} vem destes ${buyers.length} compradores`,
-      sub: `${eurS(held)} de ${eurS(total)}`, link: null });
+  // Each buyer lists only its biggest sellers, so a seller's sum here is a floor ("pelo menos"), never an exact share.
+  const biggest = [...shared.values()].sort((x, y) => y.euros - x.euros)[0];
+  if (biggest && buyers.length >= 2 && held > 0 && biggest.euros > 0)
+    out.push({ key: 'concentration', big: `≥${pct(biggest.euros, held)}`,
+      text: `do que estes ${buyers.length} compradores contrataram em ${flow.year} vai para ${shortName(biggest.s.name)}`,
+      sub: `pelo menos ${eurS(biggest.euros)} de ${eurS(held)}`, link: page(biggest.s) });
   return out;
 }
 
@@ -96,7 +101,7 @@ const flowName = (n: string): string => {
     .fl-facts, .fl-all { display: none; }
     /* Phone: each fact a row between hairlines, the number large above its sentence (as .fig-big, no tabular digits: they widen the comma). */
     @media (max-width: 640px) {
-      .flow-note { display: none; }
+      .flow-note { margin-top: 12px; }
       .fl-facts { display: block; list-style: none; margin: 0; padding: 0; }
       .fl-facts li { border-bottom: 1px solid var(--line); }
       .fl-facts a, .fl-facts .fact { display: grid; gap: 4px; padding: 14px 0; color: var(--ink); text-decoration: none; }
@@ -120,6 +125,8 @@ export class ContractsFlowComponent {
   /** The government the tile counts (Ministérios' ?governo=), its total (the tile's number) and its words ("dos ministérios"). */
   readonly region = input<Ministry['region']>('republica');
   readonly total = input(0);
+  /** The year of that total: the flow comes from another file, and a share of one year's money over another's is no share. 0 = not checked. */
+  readonly year = input(0);
   readonly scope = input('dos ministérios');
   private readonly tutelas = toSignal(this.derived.tutelas$);
   /** A buyer passes when its NIF depends on a ministry of the chosen government (SIOE) and, under a theme, of the theme. */
@@ -132,11 +139,14 @@ export class ContractsFlowComponent {
   readonly d = computed(() => {
     const flow = this.file()?.flow, total = this.total();
     if (!flow?.buyers.length || !(total > 0) || !this.tutelas()) return null;
+    if (this.year() && flow.year !== this.year()) return null;
     const mid: FlowNode[] = [], right = new Map<string, FlowNode>(), links: FlowLink[] = [];
     let held = 0, otherSellers = 0;
     // Under a theme only its buyers, and the sellers they paid.
     const pass = this.passes(), buyers = flow.buyers.filter(b => pass(b.nif));
     if (!buyers.length) return null;
+    // Buyers can never hold more than the tile's total; if they do, the two files disagree and a share would be nonsense.
+    if (buyers.reduce((t, b) => t + b.euros, 0) > total * 1.001) return null;
     for (const b of buyers) {
       const key = 'b' + b.nif, name = flowName(b.name);
       held += b.euros;
@@ -157,7 +167,7 @@ export class ContractsFlowComponent {
     return {
       year: flow.year, n, sellersShown: SELLERS_SHOWN, held: eurS(held), all: eurS(total), share: Math.round(100 * held / total),
       left: [{ key: 'total', label: `Os ${n} maiores`, value: held, text: eurS(held) }] as FlowNode[], middle: mid, right: sellers, links,
-      facts: facts(flow, buyers, held, total, this.scope()),
+      facts: facts(flow, buyers, held),
       height: Math.max(360, 46 * Math.max(n, sellers.length))
     };
   });

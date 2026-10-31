@@ -21,10 +21,10 @@ import { Component, ElementRef, HostListener, OnDestroy, inject, input, signal }
   styles: `
     :host { position: relative; display: inline-block; vertical-align: -2px; margin-left: 4px; }
     .i {
-      display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -3px 0; padding: 0;
-      background: none; border: 0; border-radius: 50%; cursor: help; color: var(--green);
+      display: inline-grid; place-items: center; width: var(--i-box, 22px); height: var(--i-box, 22px); margin: -3px 0; padding: 0;
+      background: none; border: 0; border-radius: 50%; cursor: help; color: var(--i-color, var(--green));
     }
-    .i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+    .i svg { width: var(--i-size, 16px); height: var(--i-size, 16px); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
     .i svg .dot { fill: currentColor; stroke: none; }
     .i:hover, .i[aria-expanded="true"] { background: var(--green-soft); }
     .i:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }

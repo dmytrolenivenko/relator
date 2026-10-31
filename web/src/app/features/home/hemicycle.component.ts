@@ -97,8 +97,9 @@ export class HemicycleComponent {
     return [...this.uncountedBy().entries()].filter(([code]) => !codes.has(code)).flatMap(([, list]) => list);
   });
 
-  /** The legend repeats each party's seats; one receipt lists them all, and the deputies not counted. */
+  /** The card's one receipt (docs/design.md §7.8): the total, each party's seats, and the deputies not counted. */
   readonly legendItems = computed<ReceiptItem[]>(() => [
+    { label: 'Lugares contados', value: String(this.file()?.totalSeats ?? 0), src: this.totalSeatsSrc(), verifyUrl: GROUPS_URL },
     ...this.inParliament().map(p => ({
       label: `Lugares contados de ${p.code}`, value: String(p.seats.value), src: p.seats.src, verifyUrl: GROUPS_URL
     })),
@@ -145,7 +146,6 @@ export class HemicycleComponent {
   readonly seatR = SEAT_R;
   readonly color = partyColor;
   readonly colorRule = PARTY_COLOR_RULE;
-  readonly groupsUrl = GROUPS_URL;
 
   uncounted(p: Party): Uncounted[] {
     return this.uncountedBy().get(p.code) ?? [];

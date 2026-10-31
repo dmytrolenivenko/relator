@@ -3,9 +3,8 @@ import { SourceRef } from '../models/party.models';
 import { ProvenanceService, ReceiptItem } from './provenance.service';
 
 /**
- * The quiet source link next to a value: green text "Fonte" (one value) or "Fontes (N)" (several that sit
- * together, e.g. a whole card). Opens the receipt: which official file, which field, which rule,
- * and where to check it yourself.
+ * The quiet source link of a card (one per card, docs/design.md §7.8): green text "Fonte" (one value) or
+ * "Fontes (N)" (the card's values together). Opens the receipt: which official file, which field, which rule, and where to check it yourself.
  */
 @Component({
   selector: 'vp-src',

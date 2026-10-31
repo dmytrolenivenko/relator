@@ -58,14 +58,14 @@
 
     @if (uncountedElsewhere().length) {
       <p class="uncounted pad">
-        <b>Lugares não contados</b>&ngsp;<vp-src [items]="uncountedItems(uncountedElsewhere())" title="Lugares não contados" /><br>
+        <b>Lugares não contados</b><br>
         O ficheiro oficial não indica a situação atual de {{ uncountedElsewhere().length }} {{ uncountedElsewhere().length === 1 ? 'deputado' : 'deputados' }}: {{ names(uncountedElsewhere()) }}.
       </p>
     }
 
     <div class="hemi-note">
       <!-- The colours' note behind the (i): ours, not the official files'. -->
-      <p><span class="count"><b>{{ d.totalSeats }}</b> lugares contados&ngsp;<vp-src [src]="totalSeatsSrc()" label="Lugares contados" [value]="d.totalSeats" [verifyUrl]="groupsUrl" /> · </span>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados por partido" />&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
+      <p><span class="count"><b>{{ d.totalSeats }}</b> lugares contados · </span>Partidos pela ordem do ficheiro oficial&ngsp;<vp-src [items]="legendItems()" title="Lugares contados" />&ngsp;<vp-info label="Sobre as cores">{{ colorRule }}</vp-info></p>
     </div>
   </section>
 }

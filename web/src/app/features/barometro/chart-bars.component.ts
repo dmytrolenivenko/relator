@@ -72,7 +72,7 @@ export interface BarGroup { label: string; sub?: string; values: number[]; texts
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    [data-tone="green"] { background: var(--green); }
+    [data-tone="green"] { background: var(--amount); }
     [data-tone="dark"] { background: var(--rest); }
     [data-tone="light"] { background: var(--pos-a); }
     /* A share worth a second look (sem concurso, logo abaixo do valor): brick, and its lighter twin for a second measure of the same. */
@@ -89,12 +89,12 @@ export interface BarGroup { label: string; sub?: string; values: number[]; texts
     .col.mark { background: var(--green-soft); }
     .slot { position: relative; display: flex; align-items: flex-end; justify-content: center; flex: 1; max-width: 34px; min-width: 0; height: 100%; }
     .slot .bar { width: 100%; height: calc(var(--h) * 1%); min-height: 2px; }
-    .bar { display: block; border-radius: 4px 4px 0 0; transition: height .55s var(--ease-move), width .55s var(--ease-move), filter .15s; }
+    .bar { display: block; border-radius: 4px 4px 0 0; transition: height var(--move), width var(--move), filter .15s; }
     /* The value rides on top of its own bar, and glides with it when the year changes. */
     .val { position: absolute; left: 50%; bottom: calc(var(--h) * 1% + 3px); transform: translateX(-50%); font-size: 11px; font-weight: 600; line-height: 1; color: var(--ink);
-      white-space: nowrap; opacity: 0; transition: opacity .15s, bottom .55s var(--ease-move); pointer-events: none; }
+      white-space: nowrap; opacity: 0; transition: opacity .15s, bottom var(--move); pointer-events: none; }
     .val.on { opacity: 1; }
-    .ref { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--muted); pointer-events: none; transition: bottom .55s var(--ease-move); }
+    .ref { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--muted); pointer-events: none; transition: bottom var(--move); }
     @media (hover: hover) {
       .col:hover .bar { filter: brightness(.86); }
       .col.peek:hover .val { opacity: 1; }

@@ -39,8 +39,8 @@ export function allyItems(f: ActivityFile, code: string, al: Ally): ReceiptItem[
     : `${c.same} ÷ ${c.compared} = ${c.percentage}%`;
   return [
     { label: `${code} e ${al.party} no mesmo sentido`, value: line(al.all), src: f.src.allies },
-    { label: 'Em iniciativas do Governo', value: line(al.gov), src: f.src.allies },
-    { label: 'Nas restantes iniciativas', value: line(al.other), src: f.src.allies }
+    { label: `${code} e ${al.party}: iniciativas do Governo`, value: line(al.gov), src: f.src.allies },
+    { label: `${code} e ${al.party}: restantes iniciativas`, value: line(al.other), src: f.src.allies }
   ];
 }
 
@@ -51,16 +51,9 @@ export function contestedItems(f: ActivityFile): ReceiptItem[] {
   ];
 }
 
-/** The highest and lowest agreement, and every group's value so the ranking can be checked. */
+/** The whole "Com quem vota" card: every group's three percentages, so each row and the ranking can be checked. */
 export function closestItems(f: ActivityFile, code: string, a: PartyActivity): ReceiptItem[] {
-  return [
-    ...contestedItems(f).slice(0, 1),
-    ...a.allies.map(al => ({
-      label: `${code} e ${al.party}`,
-      value: al.all.percentage === null ? 'Nenhuma votação conta.' : `${al.all.same} ÷ ${al.all.compared} = ${al.all.percentage}%`,
-      src: f.src.allies
-    }))
-  ];
+  return [...contestedItems(f), ...a.allies.flatMap(al => allyItems(f, code, al))];
 }
 
 /** The party's positions across contested votes, all and on Government initiatives. */

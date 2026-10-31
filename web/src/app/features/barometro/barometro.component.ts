@@ -101,6 +101,11 @@ export class BarometroComponent {
   clear(): void { this.q.set(''); void this.router.navigate([], { queryParams: { assunto: null, figura: null, q: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
 
   /** A column: its figure opens in place below (?figura=), scrolled into view. */
+  /** A group starts after a spacer column of its own (a margin would take the width from the group's first bar); null: one even row. */
+  groupedColumns(cols: ChartCol[]): string | null {
+    return cols.some(c => c.gs) ? cols.map(c => (c.gs ? '18px ' : '') + 'minmax(0, 1fr)').join(' ') : null;
+  }
+
   openFigure(slug: string): void {
     this.q.set('');
     void this.router.navigate([], { queryParams: { figura: slug, assunto: null, q: null }, queryParamsHandling: 'merge', replaceUrl: true });

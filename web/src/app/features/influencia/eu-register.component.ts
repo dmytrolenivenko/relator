@@ -180,7 +180,7 @@ import { SwitchComponent } from '../../shared/switch.component';
     .cat-bars .hbar-label small { font-size: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; }
     .cat-bars .hbar.on .hbar-label { color: var(--green); font-weight: 600; }
     .cat-bars .hbar-n { white-space: nowrap; }
-    .cat-bars .hbar { grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) auto; }
+    .cat-bars .hbar { grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 6.5em; } /* a fixed last column: every row's bar starts and ends in the same place */
     .ot-key { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
     .ot-key span { display: inline-flex; align-items: center; gap: 5px; }
     .ot-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
@@ -293,7 +293,7 @@ export class EuRegisterComponent {
     const f = this.file();
     return f ? [
       { n: nf(f.rows.length), label: 'organizações com sede em Portugal', info: `De ${nf(f.total)} no registo inteiro. Ficam de fora ${nf(f.individuals)} pessoas singulares.` },
-      { n: nf(f.rows.filter(r => r.costs).length), label: 'declaram custos de lobby' },
+      { n: nf(f.rows.filter(r => r.costs).length), label: 'declaram custos de lobby', info: 'Organizações que declaram no registo europeu quanto gastaram em representação de interesses no último ano fechado, como valor ou como intervalo. As restantes não declararam um valor, o que não quer dizer que não gastem. Cada organização abre com o que declarou.' },
       { n: nf(f.rows.filter(r => r.clients.length).length), label: 'trabalham para clientes', info: 'Consultoras e escritórios que declaram representar os interesses de outros, com a lista desses clientes.' }
     ] : null;
   });

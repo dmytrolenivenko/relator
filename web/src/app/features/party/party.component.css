@@ -19,7 +19,6 @@
 .code { font-size: 15px; font-weight: 600; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
 .official { margin: 0; color: var(--muted); font-size: var(--fs-body); }
-.official vp-src { margin-left: 4px; }
 @media (max-width: 560px) {
   .logo { width: 72px; height: 72px; padding: 6px; }
   .head { padding-bottom: 16px; }
@@ -95,7 +94,7 @@ section:focus { outline: none; }
 .card > .row-btn { border-top: 1px solid var(--line); border-radius: 0 0 6px 6px; padding-top: 10px; font-weight: 600; }
 
 /* Themes: the site's ranked bars (.hbars), in the party's colour; "no committee" last, grey. */
-.bars { --bar: var(--pc, var(--green-2)); }
+.bars { --bar: var(--pc, var(--amount)); }
 .bars li.muted { border-top: 1px solid var(--line); padding-top: 4px; }
 .bars li.muted .hbar-label { color: var(--muted); }
 .bars li.muted .hbar-track > i { background: var(--pos-a); }
@@ -128,7 +127,7 @@ section:focus { outline: none; }
 /* Who it votes with: one row per party (its tag), "Todas" as the bar in that party's colour, Government initiatives as the ink tick. */
 .ally-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-small); font-weight: 600; }
 .ally-key > span { display: inline-flex; align-items: center; gap: 8px; }
-.key-bar { display: inline-block; width: 22px; height: 10px; border-radius: 2px; background: var(--green-2); }
+.key-bar { display: inline-block; width: 22px; height: 10px; border-radius: 2px; background: var(--amount); }
 .key-tick { display: inline-block; width: 3px; height: 18px; background: var(--ink); }
 
 .allies { display: grid; }
@@ -137,7 +136,6 @@ section:focus { outline: none; }
 .ally::before { content: ""; order: 1; flex-basis: 100%; }
 .ally .who { flex: none; width: 72px; }
 .ally .all-cell { flex: 1 1 0; min-width: 0; }
-.ally .src { flex: none; }
 .ally .split { order: 2; font-size: var(--fs-small); color: var(--muted); }
 .ally .who + .all-cell + .split { margin-left: 88px; }
 .ally small { color: var(--muted); font-size: var(--fs-small); }
@@ -181,7 +179,6 @@ p.ally-votes { margin-top: 8px; }
 /* Deputies the official file gives no current situation for: a calm note, not a warning */
 .note.uncounted { font-size: var(--fs-small); line-height: 1.5; }
 .note.uncounted b { color: var(--ink); font-weight: 600; }
-.note.uncounted vp-src { margin-left: 4px; }
 
 /*
  * Phones: rows, not boxes. A row that opens a list is the whole row, with a plain chevron at its end (no green box); the open row

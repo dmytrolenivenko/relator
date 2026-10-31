@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { catalogueCheck, diplomasByInitiative, lawDocuments, lawVotes, partiesInTitle } from '../lib/law-outcome.mjs';
+import { catalogueCheck, diplomasByInitiative, lawDocuments, lawVotes, partiesInTitle, standingCounts } from '../lib/law-outcome.mjs';
 import { parseLine } from '../lib/vote-line.mjs';
 
 const CODES = ['PSD', 'PS', 'CH', 'IL', 'L', 'PCP', 'BE', 'CDS-PP', 'PAN', 'JPP'];
@@ -74,4 +74,16 @@ test('catalogue: new datasets are listed; a page that is not the catalogue stops
   assert.deepEqual(catalogueCheck(page(known), known).unknown, []);
   assert.deepEqual(catalogueCheck(page([...known, 'DARegistoTransparencia']), known).unknown, ['DARegistoTransparencia']);
   assert.throws(() => catalogueCheck(page(['DA1']), known), /may have changed/);
+});
+
+test('standing counts: one law once however many initiatives gave it, resolutions apart, other legislatures out', () => {
+  const ini = (IniId, IniDescTipo, IniLeg = 'XVII') => ({ IniId, IniDescTipo, IniLeg });
+  const list = [
+    ini(1, 'Projeto de Lei'), ini(2, 'Proposta de Lei'), ini(3, 'Projeto de Resolução'),
+    ini(4, 'Projeto de Lei'), ini(5, 'Projeto de Lei'), ini(6, 'Projeto de Lei', 'XVI')
+  ];
+  const ends = { 1: 'publicada', 2: 'publicada', 3: 'publicada', 4: 'rejeitada', 5: null, 6: null };
+  const diplomas = new Map([['1', { type: 'Lei', number: '62/2026' }], ['2', { type: 'Lei', number: '62/2026' }], ['3', { type: 'Resolução da Assembleia da República', number: '9/2026' }]]);
+  assert.deepEqual(standingCounts(list, 'XVII', i => ({ end: ends[i.IniId] }), diplomas),
+    { initiatives: 5, laws: 1, resolutions: 1, onItsWay: 1 });
 });

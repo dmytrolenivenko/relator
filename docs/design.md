@@ -165,7 +165,8 @@ historic exceptions listed under "Greys" and in §14.
 | `--muted` | `#56625B` | labels, meta, secondary text |
 | `--line` / `--line-strong` | `#DDE2DE` / `#C9D1CC` | rules / clickable borders |
 | `--green` | `#046A38` | "you can click this", the chosen item, the brand |
-| `--green-2` | `#669467` | an amount: a bar's length (a sage, apart from the brand green: ΔE ≥ 17 to every other colour) |
+| `--green-2` | `#669467` | an amount outside a section (home, Temas, Seguidos, Procurar); inside one, `--amount` takes the section tint (§4.5) |
+| `--amount` / `--amount-strong` | the section tint / it mixed 25% toward ink | an amount: a bar's length; set on `<main>` per section, `--green-2` elsewhere |
 | `--green-soft` | `#EEF5F0` | chosen and opened backgrounds, hover tint |
 | `--red` / `--yellow` | `#DA291C` / `#FFD500` | **the flag only**: the flag line, the brand mark. Never data. |
 | `--radius` | 10px | see §2.4 |
@@ -178,14 +179,14 @@ The site has **no dark theme**. Every page declares `color-scheme: light`.
 |---|---|---|---|---|---|
 | Base | `--ink` `--muted` `--line` `--line-strong` `--band` `--surface` | `#1C2621` `#56625B` `#DDE2DE` `#C9D1CC` `#F5F7F5` `#FFFFFF` | text, rules, non-clickable tint | everywhere | — |
 | Clickable | `--green` | `#046A38` | "you can click this"; the chosen item | links, buttons, chosen tab | a result |
-| Size | `--green-2` | `#669467` | an amount (a bar's length) | bars without another system | a rate |
+| Size | `--amount` (`--amount-strong` for the highlighted bar) | the section tint, else `--green-2` | an amount (a bar's length) | bars without another system | a rate; a result (done, approved, ok) |
 | Look twice | `--warn` / `--warn-soft` | `#9A4B2B` / `#F6EEEA` | a rate worth a second look (direct awards, price rises, budget far below pace) | aggregates only: Concorrência (card, main chart, B1/B2/B7 rows and figures), Orçamento's pace | a named company or body (R16) |
 | Way of awarding | `--kind-0..3` | `#1F5C48` `#86B3A0` `#B0623C` `--none` | Concurso · Consulta prévia · Ajuste direto · Outro (open → closed: deep teal-green to brick, so brick keeps meaning "no competition"; the green is a teal on purpose, so it is never read as the brand green or a vote) | `vp-month-stack`, Painel, Seguidos, Oportunidades card | anything else |
 | Vote position | `--pos-f` `--pos-c` `--pos-a` | `#4E783D` `#C0392B` `--none` | A favor · Contra · Abstenção, and results | votes, `.result`, Quem aprovou | anything that is not a vote |
 | Party | `core/party-colors.ts` | 10 colours (all ≥3:1 on white), fallback `--rest` | which party ("cores indicativas", said under every party chart) | Parlamento, vote tags, Quem aprovou | the same chart as themes |
 | **Theme** | `core/themes.ts` | §4.4 | *what it is about*: a budget area, a committee, a ministry, and what passes through a committee (votes, laws, consultations, hearings) | §4.8 | a result; the same chart as parties or types |
 | **Type of organisation** | `core/org-types.ts` | §4.7 | *who it is*: a public body (teal) or private and civil society (violet) | §4.8 | a result; the same chart as themes or parties |
-| **Section tint** | `core/sections.ts` (`tint`, `band`) | §4.5 | which section you are in | navigation only | any data |
+| **Section tint** | `core/sections.ts` (`tint`, `band`) | §4.5 | which section you are in; inside it, the colour of an amount | navigation, and amount bars (as `--amount`) | a result, a party, a theme, a type |
 | Game | `--game` `--game-2` `--game-ink` | `--green` / `#03552D` / `#FFFFFF` | Vota tu's filled buttons | Vota tu only | data |
 | Greys | **three only:** `--none #C2C8C4` (none, other, abstain, rest: `THEME_GREY`, `ORG_GREY`, `FLOW_REST`, `--kind-3`, `--pos-a` all point at it), `--rest #8B958E` (no data; also the party fallback), `--ext #3E4A44` / `--ext-now #2A332E` (Audições' foreign parliaments) | — | "no data", "the rest", "no theme", Audições' foreign parliaments | as named | a category of its own |
 | Waiting | `repeating-linear-gradient(135deg, var(--rest) 0 3px, white 3px 6px)` | hatched | still to be decided ("aguarda"), "sem posição única" | weekly charts, legends | a value |
@@ -272,23 +273,30 @@ A sub-theme with no area has no budget and no ministry, so its Orçamento and Co
 assunto") instead of showing an empty bar. Open question for the user: link Agricultura e Mar to `agricultura` and Negócios
 Estrangeiros to `externos` by name in `AREA_MINISTRIES`' sibling list; until decided, they stay unlinked.
 
-### 4.5 Section tints (navigation only)
+### 4.5 Section tints (navigation and amounts)
 
 | Section | Tint | Band |
 |---|---|---|
-| Parlamento | `#046A38` (the site green) | `#F3F8F4` |
-| Finanças | `#6B5D49` | `#F7F5F0` |
+| Parlamento | `#87673C` | `#F8F5EF` |
+| Finanças | `#2B568B` | `#F1F4F9` |
 | Influência | `#5F5168` | `#F6F4F7` |
-| Início, Sobre, Procurar | `--green` | — |
+| Início, Acompanhar, Seguidos, Sobre, Procurar | `--green` | — |
 
-The tints are greyed on purpose, so they recall no theme and no party. They appear in exactly four places:
-1. **The phone tab bar.** The chosen tab is a filled square in its tint, with the symbol in white (`app.component.ts`, `.tabbar .ti`).
-2. **The header menu.** The chosen section's underline (`.top nav a.on`), and its left border in the folded menu.
+The tints are greyed on purpose, so they recall no theme and no party. **No section takes the site green** (§1 rule 5: green is
+"you can click this"). Parlamento wore it until 31-10-2026, so on its strip the chosen card and a hover looked the same; it now
+has a greyed steel blue like the other two (user's decision). Finanças moved from a greyed brown (`#6B5D49`) to ink blue `#2B568B` on 31-10-2026 (user's decision, docs/design-cor-financas.html): 7.5:1 on white, ΔE ≥ 16.9 from every theme, party, vote, awarding and section colour; Parlamento then moved from that slate (too close to the new blue) to a light bronze, `#87673C` (user's decision, docs/design-cor-parlamento.html): 5.2:1 on white, ΔE ≥ 17 from every other colour, 37+ from the plum and the blue. The three sections now read warm, cool and violet. Checked with the WCAG formula and ΔE76: 5.2:1 on white, and ≥11.7
+from every theme, party, section and awarding colour, the same margin Influência keeps from the slate theme (11.6). Every
+behaviour below reads `--sec` from `core/sections.ts`, so all three sections hover, choose and focus the same way. They appear
+in exactly five places:
+1. **The Acompanhar panel** (§6.3): the symbol before each section and screen. Since 31-10-2026 the sections are no longer in the
+   header menu or the tab bar, so neither carries a tint any more: their chosen item is the site green.
+2. **The section landing pages and `/acompanhar`:** the symbol and the hover ring of each card (`--sec`).
 3. **The screen strip** (`vp-section-nav`): the band behind it, the chosen card's border and name, and the symbols.
 4. **Hub cards:** the symbol before each screen's name.
+5. **Amount bars** (since 31-10-2026, user's decision): inside a section, a bar that only says *how much* is in the tint, set as `--amount` on `<main>` by `app.component.ts`. Green-sage looked like "a favor" next to `--pos-f`, and green and red must keep meaning good/bad, agreed/rejected. The highlighted bar (this week, the chosen one) is `--amount-strong`. Influência's bars use a lighter plum, `#7E6491` (5.1:1 on white): its tint `#5F5168` is only ΔE 22 from `--ext` (`#3E4A44`, "Parlamentos e embaixadas") in the Audições chart, both near-grey; the lighter shade is ΔE 38. Each section's amount colour is `amount` in `core/sections.ts`. A bar that says a result (done, approved, "ok") keeps `--green-2`/`--pos-f`; a party, theme, area or type keeps its own colour.
 
-**Never on data, and never on the home page** (its three doors stay plain: user's decision, 29-10-2026). A chart on a Finanças
-page uses §4.2, §4.4 and §4.7, never `#6B5D49`. Hover stays the site green even inside a tinted strip.
+**Never on a result, a party, a theme or a type, and never on the home page** (its three doors stay plain: user's decision, 29-10-2026).
+On a Finanças page an amount bar is `#2B568B`; anything coloured by §4.4 or §4.7 keeps that colour. Hover stays the site green even inside a tinted strip.
 
 ### 4.6 Scaling: adding or changing a colour
 
@@ -299,7 +307,7 @@ page uses §4.2, §4.4 and §4.7, never `#6B5D49`. Hover stays the site green ev
   `contrast.mjs`). One exception: a residual grey that is always named in words ("Sem tema", "Todos os outros").
 - **Never mix:**
   - themes and parties never share a chart;
-  - a section tint never appears in a chart;
+  - a section tint appears in a chart only as an amount (`--amount`), never beside a result colour it could be read as;
   - vote colours are for votes only.
 - **R16 stays:** a named company or body is never coloured, scored or ranked by a rate.
 - **Code:** a system's colours live in one TS file (`party-colors.ts`, `themes.ts`) or in `:root` tokens, with its rule text
@@ -359,7 +367,7 @@ by it; a card without one stays plain, because colour there would mean nothing.
 |---|---|---|
 | Partidos, Deputados (hub + screens) | party | seat bar, dots, tags |
 | Votações card | theme of each committee | columns grouped by theme, `.mv-key` |
-| Votações and Iniciativas lists | theme of the competent committee | `.theme-chip` leading the meta line (tint + square + theme name, then the committee's short name), on phones too; without a committee "Ainda sem comissão" (still on its way) or "Sem comissão" (ended without one). The party chips below stay the chart. Chosen over an edge or a tinted column (mock `design-cores-5.html`, 29-10-2026) |
+| Every list with a committee (Votações, Iniciativas, Audições, Leis) | theme of the competent committee | **`vp-theme-chip`, the one label** (`core/theme-chip.component.ts`, mock `design-tema-etiqueta.html` A + D, 31-10-2026): the `.theme-chip` (tint + square or sub-theme symbol + theme name) and the committee's short name as a second part in the same outline. A narrow column or a phone keeps the theme and drops the committee (`--tc-com-display: none; --tc-duo: 0`). A row that is itself a button (Leis) shows it without the link. The colour-key dots of charts and calendars are not labels and stay; without a committee "Ainda sem comissão" (still on its way) or "Sem comissão" (ended without one). The party chips below stay the chart. Chosen over an edge or a tinted column (mock `design-cores-5.html`, 29-10-2026) |
 | Iniciativas card | theme of each law's committee | `.theme-chip` beside each title (summary.json `recentlyApproved[].theme`, added by tools/summary.mjs 29-10-2026) |
 | Orçamento (card + screen + flow) | theme, one shade per area | bar fill; the ink tick is what was spent |
 | Contratos card, Contratos › Ministérios | theme of the ministry's area | bar fill, `.mv-key` |
@@ -389,6 +397,8 @@ by it; a card without one stays plain, because colour there would mean nothing.
 - **Shapes:** plain geometry, 2–3 primitives (`sh` closed shape, `ln` open line, `ct` mark inside a shape, `pt` dot).
 - **Keys** are the section and screen keys of `core/sections.ts`:
   - sections: `inicio parlamento financas influencia procurar`;
+  - the two branches and their pages (31-10-2026): `acompanhar` (a square cut in four: everything to follow), `vota-tu` (a tick into a
+    ballot box), `temas` (a tag), `seguir` (a bell: what is new in what you follow);
   - Parlamento: `partidos deputados votacoes iniciativas`;
   - Finanças: `orcamento contratos entidades concorrencia oportunidades`;
   - Influência: `leis em-discussao audicoes registo-ue lei-do-lobby`.
@@ -409,11 +419,19 @@ addresses light which screen).
 
 | Section | Landing | Screens |
 |---|---|---|
+| **Acompanhar** (branch) | `/acompanhar` | the three sections below · Temas · Seguidos |
 | Parlamento | `/parlamento` | Partidos · Deputados · Votações · Iniciativas |
 | Finanças | `/financas` | Orçamento · Contratos · Entidades · Concorrência · Oportunidades (+ Seguidos, a link beside the strip) |
 | Influência | `/influencia` | Leis · Em discussão · Audições · Registo UE · Lei do lobby |
 | Vota tu | `/vota-tu` | the hub and its games (§13.1) |
 | **Temas** | `/temas` | one page per theme (`/tema/:key`), whose nine screens are the existing screens filtered by it (§6.6) |
+
+**Two branches (31-10-2026, `docs/design-nav-dois-ramos.html` option A).** The site does two jobs, and the menu says so:
+**Acompanhar** (`/acompanhar`) holds everything to follow: Parlamento, Finanças, Influência, Temas and Seguidos (alerts and
+subscriptions will grow here). **Vota tu!** is the other branch: it helps a reader decide, it is always free and needs no sign-up,
+and every answer in it links back to the real votes in Acompanhar. Início stays as it is (user's decision). Acompanhar is a
+landing page like `/parlamento`: one card per section, and its menu entry lights up on every page of the three sections and of
+Temas.
 
 Início, Procurar and Sobre sit outside the sections. Temas is not a fourth data section: it holds no data of its own, only the
 other sections seen through one filter. **An address is never removed once it may have been shared.** Old
@@ -423,11 +441,13 @@ addresses redirect to the screen, tab or open row that replaced them.
 
 | Where | Phone (≤560 / ≤720px) | PC |
 |---|---|---|
-| Sections | Bottom tab bar: 6 symbols with names (Início · Parlamento · Finanças · Influência · Vota tu! · Procurar); no header at the top; the chosen one in a filled square of its tint. **Temas lives in Procurar:** the tab opens with the six themes above the search field | Header menu in capitals (Parlamento · Finanças · Influência · **Temas**), the chosen one underlined in its tint (Temas: the site green); the green/red flag line slides under it (brand) |
+| Sections | Bottom tab bar: 5 symbols with names (Início · Acompanhar · **Vota tu!** · Seguidos · Procurar); no header at the top; the chosen one in a filled square (green: the sections live one level down, in the strip and on `/acompanhar`). **Vota tu! is the raised round button in the middle** (§10). Procurar still opens with the six themes above the search field; a theme page lights Acompanhar | Header menu in capitals: Início · **Acompanhar ▾** · Seguidos, then Vota tu! and the magnifier. Acompanhar opens the **panel** (§6.3) with every section and its screens, so no screen is further than one click; it is underlined on every page of the sections and Temas. The green/red flag line slides under the current item (brand). Sobre lives in the footer |
 | Screens of a section | A slim band in the section's tint: "‹ Section", then one row of symbols; **only the chosen screen is named** | The same strip as cards: symbol + name + a few-word note + count; the chosen card in the tint, on the band |
 | Page title | Hidden (screen readers keep it): the strip already names the screen (`fin-head`, `parliament-tabs`) | Visible: name, question, lede |
-| Section landing | `.hub-cards`: symbol in the tint + name + one number + a small chart | Same |
+| Section landing | `.hub-cards.brief`: symbol in the tint + name + the screen's one-line `about`; no number, no chart | `.hub-cards`: symbol in the tint + name + one number + a small chart |
+| Acompanhar landing | `.hub-cards.tight` (home-layers with `hub`, Temas, Seguidos): symbol + name + the live number with its few-word label; the question and the line listing the screens go (31-10-2026) | Same cards in full |
 | Back | One "‹ Step back" link, 44px tall | The whole trail: "Deputados › … › Ana › Rui" |
+| Back, where it sits | On a page with the section's card band, the trail is the band's first line and replaces its "PARLAMENTO ›" line (same link); in a theme's band it replaces "TEMAS ›" the same way (on a phone the "‹ theme" line then gives way to it); with no band it stays loose above the page | Same |
 | Search | The Procurar tab | The magnifier button opens `/procurar` (no field expanding in the header) |
 | Sobre, sources | Footer: pages as one wrapped line, then "Fontes oficiais ›" | Footer: three columns, every official file listed with ↗ |
 
@@ -442,16 +462,24 @@ addresses redirect to the screen, tab or open row that replaced them.
     pseudo-element, not `box-shadow`).
   - `--header-h` (the slim height) is published for sticky bars and anchors (`scroll-padding-top`).
 - **The brand:** "Relator" in ink and ".pt" in green, then a small flag mark (18 × 6, the same 2/5 · 3/5).
-- **The header row (PC):** brand · menu (caps, 13px, tracking .06em) · **Vota tu!** (the one filled button in the header) ·
-  magnifier (40px outlined).
+- **The header row (PC):** brand · menu (caps, 13px, tracking .06em: Início · Acompanhar ▾ · Seguidos) · **Vota tu!** (the one
+  filled button in the header) · magnifier (40px outlined).
+  - **The Acompanhar panel.** Acompanhar is a button, not a link: a click opens a white sheet under the whole header row (the `.drop`
+    shadow, drops in from 4px in .14s) with four columns, Parlamento · Finanças · Influência · Temas. Each column is its landing
+    page (symbol in the section's tint, name in ink) and then its screens (symbol in the tint, name in ink). Hover and the current line take that line's own colour: its section's tint, or for a theme its
+    theme colour, with its square (user's decision, 31-10-2026; hover a faint fill, chosen a stronger one and bold). Its foot links to `/acompanhar` and to Seguidos. It closes on Escape (focus back on the button), on a click
+    outside, when focus leaves it, and on navigation. The chevron turns when it is open.
+  - Folded (≤920): the panel opens inside the menu list, under the Acompanhar row, as two columns of sections.
   - At ≤920 the menu folds behind a menu button drawn in CSS (three bars that become an X). It opens as a list below the row,
     and the chosen item gets a left border in its tint.
   - At ≤560 there is no header at the top (since 30-10-2026): Início stands for the brand and Vota tu! is a tab in the tab bar;
     `--header-h` is the top safe area, so sticky bars sit at the top edge.
 - **The page-top line**, on every page:
-  - a green dot followed by "Verificado na fonte a DD-MM-YYYY, HH:MM" (shortened on a phone), linking to the sources;
-  - "Como verificar" (i);
-  - "Nota sobre os dados" (`vp-flags-notice`), shown only when the last run published values the official files may have wrong.
+  - a dot followed by "Verificado a 27 out." (date only, the same on PC and phone), linking to the sources; the dot is green,
+    grey once the last check is over three days old;
+  - one (i) that holds everything else: the exact "Verificado na fonte a DD-MM-YYYY, HH:MM", how to check a number, and, only when the
+    last run published values the official files may have wrong, the note on the data (`vp-flags-notice`, no toggle of its own).
+    The (i) is small and grey (`--i-box`/`--i-size`/`--i-color` on `vp-info`); with a note it turns dark ink and is named "Sobre os dados". No coloured alarm.
     It is closed by default, quiet, and grey (not yellow).
 - **A failed load** shows one banner in the shell (`.load-error`: white, red left border, and a sentence saying what to do). The
   pages then stop saying "A carregar…".
@@ -471,15 +499,23 @@ addresses redirect to the screen, tab or open row that replaced them.
 - **It shows on detail pages too** (`screenOf` in `sections.ts`): a party lights Partidos, an initiative Iniciativas, a company Entidades,
   so a reader always sees which screen they are in. Only an embed has none.
 - Votações and Iniciativas carry the filters that mean the same on both (`carry`). `tema` and `sub` travel to every screen (§6.6).
-- **Inside a theme** (`/tema/:key/<screen>`) the strip is the theme's: "‹ ■ <theme>" back to `/tema/:key`, then its nine screens
-  (`THEME_STRIP` in `sections.ts`) on the neutral `--band`; each symbol keeps its section's tint, the chosen card is the site green.
+- **Inside a theme** (`/tema/:key` and `/tema/:key/<screen>`, `themePathOf` in `sections.ts`) the strip is the theme's, on the
+  neutral `--band`. First "TEMAS ›" (up to `/temas`) and **the six themes as cards**: the theme's square in place of a symbol, its
+  one-word name, its sub-themes as the note; the chosen card is the site green (a theme colour is for data, never for navigation).
+  A theme card keeps the screen (`/tema/ambiente/votacoes`) and drops the sub-theme. On a screen a second row follows:
+  "‹ ■ <theme>" back to `/tema/:key`, then its nine screens (`THEME_STRIP`); each symbol keeps its section's tint.
+  **≤720:** both rows scroll sideways; every theme chip keeps its name (six squares would be told apart by colour only).
+  Mock: `docs/design-tema-menu.html` (A).
+- The row's "more past the edge" state is the class `sn-more`, never `more`: `main .more` is the site's "Ver mais" button, and it
+  centred an overflowing row, pushing the chosen card off the left edge (fixed 31-10-2026).
 
 ### 6.5 Page skeletons
 
 **A section landing page** (`/parlamento`, `/financas`, `/influencia`) is `.hub`. It has:
 - a `.hub-head` (title + one-line lede);
 - `.hub-cards`: one big card per screen, each with a symbol and name, **one number**, a **small chart from real data**
-  (`vp-mini-viz`, `.mv-*`, never decoration) and a one-line `about`;
+  (`vp-mini-viz`, `.mv-*`, never decoration). On a phone (`.hub-cards.brief`) the number and chart go and the card is only
+  its name and the screen's `about` line from `sections.ts`, saying plainly what the screen is;
 - then `.hub-also`, one quiet line linking to the other sections.
 
 The card grid: four cards sit 2 × 2, never three and one alone. Five cards sit two on top and three under them. Landing pages
@@ -530,7 +566,7 @@ per theme; every vote, law and contract lives once, and a theme is a view of it.
 - **It travels.** Moving between screens keeps `tema` and `sub` (the strip's `carry`, §6.4), so a reader who chose Saúde stays in
   Saúde from Votações to Leis to Orçamento until they clear it.
 - **Inside a theme page** the nine cards open `/tema/:key/:screen`: the existing screen component with the theme fixed. The top
-  stays the theme (trail, sub-theme tabs, a strip of the theme's nine screens in place of the section strip), and the list shows
+  stays the theme (the theme strip of §6.4: the six themes, then the theme's nine screens, in place of the section strip), and the list shows
   "Só Saúde e social ✕" over its hits.
 - **The ways out**, each with one meaning: "‹ Saúde e social" or "Temas" in the trail goes up inside the theme; the ✕ on the
   chip leaves the theme and keeps the screen and its other filters (`/votacoes?…`); the menu or the tab bar leaves altogether.
@@ -651,7 +687,14 @@ with their counts, and "N de M" when filtered.
 |---|---|---|---|
 | `vp-info` | a small (i) after a short line: the longer explanation | a pop-up (360px, radius 10) on hover; a click keeps it open | a **bottom sheet** over a dimmed page, with a grab handle |
 | `vp-term` | a parliamentary term with the **official** glossary definition | the same pop-up | the same sheet. A term the glossary lacks is shown plain, never explained in our own words. `passive` for words inside a link. |
-| `vp-src` | "Fonte" / "Fontes (N)": the quiet source link beside a value | opens the receipt (`vp-receipt-panel`): which official file, which field, which rule, where to check it | |
+| `vp-src` | "Fonte" / "Fontes (N)": the quiet source link of a card | opens the receipt (`vp-receipt-panel`): which official file, which field, which rule, where to check it | the same word; a round "F" was tried and rejected (user, 31 Oct 2026) |
+
+**At most one `vp-src` per card** (user, 31 Oct 2026: one per value read as noise, and almost nobody clicks it). The card's
+values go into one `[items]` list, so the receipt still names every value, field and file. Where it sits: in the card head
+(`.card-head`, right of the title), or after the card's last line when there is no head. A page header (title, figures strip)
+counts as one card. **A row or card repeated in a list gets none** (vote, initiative and deputy cards, activity and vote
+lists, ranking rows): it opens to its own page, and that page carries the receipt. Sobre and the footer's "Fontes oficiais ›"
+list every file for whoever wants to check outside a card.
 | `vp-copy-link` | "Copiar ligação" for a vote or initiative | green, underlined text; with no clipboard, the address shows in a selected field | |
 
 ## 8. Data visualisation
@@ -689,6 +732,16 @@ numbers is a last resort, not the default. The user rejected plain vertical bar 
   it grows a little and/or darkens, the others fade; never a black frame.
   Shared marks (`.wk-seg`, `.mv-col`, `vp-month-stack`, a split `.vbar` / `.vb`) get it from their `aria-label` with no page code; a
   chart drawn its own way calls `TapPeekService.show()` (as `vp-bars`). A mark whose name sits beside it (rows, `.hbar`, tiles) has none.
+- **The card sits on the bar, not in the sky.** Its arrow rests on the bar's top edge (the white line), plus whatever the bar grows
+  while `.peeked` (`LIFT` in the service: weekly part 14px, `vp-bars` 8px, month column 14px). A mark whose own box is taller than
+  its bar (a month button with headroom and label, an `.mv-col` that stands full height) names the bar inside it (`BAR_INSIDE`);
+  a new chart of that kind must be added there, or its card floats above empty space.
+- **A default is not a selection.** A chart that reads from "the latest" until the user picks (Orçamento's month, `?mes=`) passes
+  `selected = null` until there is an explicit pick; only a real pick gets the bold label, ink rule and faded neighbours. Drawing
+  the default as chosen makes every other tap look like a second selection.
+- **Never the same figure twice.** While a card is open, the number printed above columns (`.wk-n`, the `vp-month-stack` total
+  and its peak) is hidden on every column: the card carries the value. Any new chart that prints a value above its bars follows
+  this rule with a `:has(.peeked)` selector.
 - **Every bar starts at the same x,** so bars can be compared. Label columns are capped or shared (subgrid), never sized per row.
 - **A bar has a track** (`--band`; inside a band on a phone, `--line`), so "half as much" is visible. A bar is never thinner than 2px.
 - **Legends** use squares (10px, radius 2) for amounts and results, and dots for parties. A legend square and its tile square
@@ -724,7 +777,10 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
 ≤720), so **the PC look above is untouched**. Last revised 27-10-2026.
 
 1. **The frame:**
-   - a **bottom tab bar** with six tabs, **Vota tu!** among them (frosted white, 56px + safe area; the chosen tab in its section's tint);
+   - a **bottom tab bar** with five tabs (frosted white, 56px + safe area; the chosen tab in a filled green square):
+     Início · Acompanhar · **Vota tu!** · Seguidos · Procurar. Vota tu! sits in the middle as a **raised green disc** (52px, a
+     white ring, a soft green shadow) that rises half above the bar; its name stays under it in green. Chosen, the disc turns
+     `--game-2` (31-10-2026);
    - **no header at the top**: the page starts at the top edge (below the safe area);
    - anything fixed to the bottom sits above `--tabbar-h`.
 2. **Lists run edge to edge,** split by hairlines.
@@ -738,7 +794,8 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
    - A choice applies at once (`vp-filter-sheet`).
 6. **Explanations are sheets too** (`vp-info`, `vp-term`): docked to the bottom, max 70vh, a grab handle, radius 18 on top.
 7. **Dropdowns replace long tab rows** (`vp-switch`, `vp-pick`).
-8. **Landing cards are widgets:** radius 18, a hint of depth, and a press that gives (`scale(.985)`). Card charts shrink (seat
+8. **Landing cards are widgets:** radius 18, a hint of depth, and a press that gives (`scale(.985)`). Section landings (`.brief`)
+   show only name + `about`; other card charts shrink (seat
    dots 7px) and long names take two lines.
 9. **Numbers are small and tight:** strips of up to 3 cells stay in one row; 4 or more go 2 × 2. An (i) beside a number in a
    narrow cell is hidden (it moves to the label).

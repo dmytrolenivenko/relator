@@ -225,7 +225,7 @@ import { SwitchComponent } from '../../shared/switch.component';
     .emp-main { display: grid; gap: 3px; min-width: 0; }
     .emp { position: relative; }
     .emp-bar { display: block; height: 6px; margin-top: 3px; border-radius: 3px; background: var(--band); overflow: hidden; max-width: 520px; }
-    .emp-bar > i { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--green-2); transition: width .45s var(--ease-move), background .15s; }
+    .emp-bar > i { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
     .emp:hover { background: var(--green-soft); }
     .emp:hover .emp-bar > i { background: var(--green); }
     /* The whole row opens the page: the name's link is stretched over it. */

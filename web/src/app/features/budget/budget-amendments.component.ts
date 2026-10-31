@@ -40,7 +40,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Absten\u0
           <h2 id="alteracoes">Propostas de alteração <small>{{ b.year }}</small></h2>
           <vp-src [items]="items(b)" [title]="'Propostas de alteração ao Orçamento de ' + b.year" />
         </div>
-        <p class="section-note">O que cada partido propôs mudar no Orçamento, e o que foi aprovado. Pela ordem dos lugares no Parlamento: não é uma classificação.
+        <p class="section-note">O que cada partido propôs mudar no Orçamento, e o que foi aprovado. Contagens, sem valores em euros: o valor está no PDF de cada proposta. Pela ordem dos lugares no Parlamento: não é uma classificação.
           <vp-info label="Sobre as propostas">Cada proposta conta uma vez, pelo estado que o Parlamento lhe dá. Uma proposta conjunta conta na linha conjunta.
             O ficheiro do Parlamento não indica o valor em euros de cada proposta: está no texto de cada uma, no PDF oficial.
             @if (hasVotes(b)) { Uma proposta aprovada abre-se para mostrar o voto de cada partido, votação a votação, como o Parlamento os publica: uma proposta votada por partes tem uma votação por parte. }

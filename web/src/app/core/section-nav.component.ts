@@ -1,11 +1,12 @@
-import { Component, ElementRef, NgZone, OnDestroy, afterNextRender, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, ElementRef, NgZone, OnDestroy, TemplateRef, afterNextRender, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Params, Router, RouterLink } from '@angular/router';
 import { filter, map, of, switchMap } from 'rxjs';
 import { ActivityService } from './activity.service';
 import { IconComponent } from './icon.component';
-import { SECTIONS, SectionKey, Screen, THEME_STRIP, screenOf, themeScreenOf } from './sections';
-import { readThemeFilter, themeOf } from './themes';
+import { SECTIONS, SectionKey, Screen, THEME_STRIP, screenOf, themePathOf } from './sections';
+import { THEMES, readThemeFilter, subsOf, themeOf } from './themes';
 import { SummaryService } from './summary.service';
 import { InfluenceService } from './influence.service';
 
@@ -18,15 +19,17 @@ import { InfluenceService } from './influence.service';
 @Component({
   selector: 'vp-section-nav',
   standalone: true,
-  imports: [RouterLink, IconComponent],
+  imports: [RouterLink, IconComponent, NgTemplateOutlet],
   template: `
     @if (here(); as h) {
       <nav class="sn" [attr.aria-label]="h.section.label" [style.--sec]="h.section.tint" [style.--sec-band]="h.section.band">
         <div class="sn-top">
-          <a class="sn-hub" [routerLink]="h.section.hub" [style.view-transition-name]="'vt-sec-' + h.section.key">{{ h.section.label }}</a>
+          <!-- The trail ("Parlamento › Votações") says what the section's name line says, so it stands in for it. -->
+          @if (trail(); as t) { <ng-container [ngTemplateOutlet]="t" /> }
+          @else { <a class="sn-hub" [routerLink]="h.section.hub" [style.view-transition-name]="'vt-sec-' + h.section.key">{{ h.section.label }}</a> }
           @if (h.section.extra; as x) { <a class="sn-extra" [routerLink]="x.link">♡ {{ x.label }}</a> }
         </div>
-        <div #row class="sn-row" [class.ready]="ready()" [class.more]="more()" (scroll)="edge()">
+        <div #row class="sn-row" [class.ready]="ready()" [class.sn-more]="more()" (scroll)="edge()">
           @for (s of screens(); track s.key) {
             <a class="sn-card" [routerLink]="s.link" [queryParams]="carry()[s.key] ?? null" [attr.data-key]="s.key"
                [class.on]="s.key === h.screen.key" [attr.aria-current]="s.key === h.screen.key ? 'page' : null">
@@ -37,21 +40,38 @@ import { InfluenceService } from './influence.service';
         </div>
       </nav>
     } @else { @if (themeHere(); as th) {
-      <!-- Inside a theme (/tema/:key/<screen>, docs/design.md §6.6): the theme's nine screens in place of a section's, on the neutral
-           band, the theme's square in place of a section's tint; "‹ theme" goes up to its page. Each card keeps the sub-theme. -->
-      <nav class="sn tn" [attr.aria-label]="th.label">
+      <!-- Inside a theme (/tema/:key and /tema/:key/<screen>, docs/design.md §6.6), on the neutral band: first the six themes as the
+           section strip's cards (the theme's square in place of a symbol; a theme colour is for data, so the chosen card is the site
+           green), switching theme keeps the screen; then, on a screen, the theme's nine screens, under "‹ theme" up to its page. -->
+      <nav class="sn tn" [class.has-trail]="!!trail()" [attr.aria-label]="'Temas: ' + th.label">
+        <!-- The trail, when there is one, is the band's first line in place of "Temas ›", as in a section's band. -->
         <div class="sn-top">
-          <a class="sn-hub" [routerLink]="['/tema', th.key]" [queryParams]="th.sub ? { sub: th.sub } : null"><i class="sq" [style.background]="th.color" aria-hidden="true"></i>{{ th.label }}</a>
+          @if (trail(); as t) { <ng-container [ngTemplateOutlet]="t" /> }
+          @else { <a class="sn-hub th-hub" routerLink="/temas">Temas</a> }
         </div>
-        <div #row class="sn-row" [class.ready]="ready()" [class.more]="more()" (scroll)="edge()">
-          @for (s of themeStrip; track s.key) {
-            <a class="sn-card" [routerLink]="s.themed ? ['/tema', th.key, s.link] : s.link" [queryParams]="s.themed ? themeCarry()[s.key] : null" [attr.data-key]="s.key"
-               [style.--ic]="tint[s.section]" [class.on]="s.key === th.screen" [attr.aria-current]="s.key === th.screen ? 'page' : null">
-              <span class="sn-l"><vp-icon [name]="s.key" /><span class="sn-t">{{ s.label }}</span></span>
-              <span class="sn-n">{{ s.note }}</span>
+        <div #trow class="sn-row th-row" [class.ready]="ready()" (scroll)="edge()">
+          @for (t of themes; track t.key) {
+            <a class="sn-card" [routerLink]="th.screen ? ['/tema', t.key, th.screen] : ['/tema', t.key]" [queryParams]="th.screen ? themeSwitch() : null" [attr.data-key]="t.key"
+               [title]="t.label" [class.on]="t.key === th.key" [attr.aria-current]="t.key === th.key && !th.screen ? 'page' : null">
+              <span class="sn-l"><i class="sq" [style.background]="t.color" aria-hidden="true"></i><span class="sn-t">{{ t.short }}</span></span>
+              <span class="sn-n">{{ t.subs }}</span>
             </a>
           }
         </div>
+        @if (th.screen) {
+          <div class="sn-top sn-up">
+            <a class="sn-hub" [routerLink]="['/tema', th.key]" [queryParams]="th.sub ? { sub: th.sub } : null"><i class="sq" [style.background]="th.color" aria-hidden="true"></i>{{ th.label }}</a>
+          </div>
+          <div #row class="sn-row" [class.ready]="ready()" [class.sn-more]="more()" (scroll)="edge()">
+            @for (s of themeStrip; track s.key) {
+              <a class="sn-card" [routerLink]="s.themed ? ['/tema', th.key, s.link] : s.link" [queryParams]="s.themed ? themeCarry()[s.key] : null" [attr.data-key]="s.key"
+                 [style.--ic]="tint[s.section]" [class.on]="s.key === th.screen" [attr.aria-current]="s.key === th.screen ? 'page' : null">
+                <span class="sn-l"><vp-icon [name]="s.key" /><span class="sn-t">{{ s.label }}</span></span>
+                <span class="sn-n">{{ s.note }}</span>
+              </a>
+            }
+          </div>
+        }
       </nav>
     } }
   `,
@@ -59,20 +79,20 @@ import { InfluenceService } from './influence.service';
     :host { display: block; min-width: 0; }
     /* min-width 0 all the way down: on a phone the row scrolls inside itself and must never widen the page. */
     /* A faint band of the section's colour behind the strip (docs/design.md §5): navigation only, never data. */
-    .sn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; margin-bottom: 22px; padding: 10px 12px 12px; border-radius: 12px; background: var(--sec-band, transparent); }
+    .sn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; margin-bottom: 22px; padding: 10px 12px 12px; --accent: var(--sec, var(--green)); border-radius: 12px; background: var(--sec-band, transparent); }
     .sn-hub { justify-self: start; flex: none; white-space: nowrap; font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 2px 0; }
-    .sn-hub:hover { color: var(--green); }
+    .sn-hub:hover { color: var(--accent); }
     .sn-hub::after { content: ' ›'; }
     .sn-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-width: 0; }
-    .sn-extra { font-size: 13.5px; font-weight: 600; color: var(--green); text-decoration: none; }
+    .sn-extra { font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
     .sn-extra:hover { text-decoration: underline; text-underline-offset: 3px; }
     .sn-row { position: relative; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
     .sn-card { display: grid; gap: 1px; min-width: 0; padding: 10px 14px 11px; border: 1px solid var(--line-strong); border-radius: var(--radius);
       color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s, background-color .15s, color .15s; }
-    .sn-card:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .sn-card:hover { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
     /* The chosen card wears the section's colour (--sec, set from sections.ts); hover stays the site's green, as on every link. */
     .sn-card.on { border-color: var(--sec, var(--green)); background: var(--sec-band, var(--green-soft)); box-shadow: 0 0 0 1px var(--sec, var(--green)); }
-    .sn-l { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; line-height: 1.25; color: var(--green); }
+    .sn-l { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; line-height: 1.25; color: var(--accent); }
     .sn-l vp-icon { font-size: 19px; color: var(--sec, var(--green)); }
     .on .sn-l { color: var(--sec, var(--green)); }
     .sn-n { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -89,24 +109,22 @@ import { InfluenceService } from './influence.service';
       /* ::before is the site's larger tap area for this link (styles.css), so the arrow is ::after, moved in front. */
       .sn-hub::after { content: '‹'; order: -1; }
       .sn-extra { font-size: 12.5px; }
-      .sn-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-      .sn-row::-webkit-scrollbar { display: none; }
-      .sn-row.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
-      .sn-card { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px;
+      .sn-row { display: flex; gap: 4px; }
+      .sn-card { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-width: 40px; height: 38px; padding: 0 9px;
         border-color: var(--line-strong); border-radius: 10px; background: var(--surface); }
-      .sn-card.on { background: var(--surface); box-shadow: inset 0 0 0 1px var(--sec, var(--green)); }
-      .sn-l { gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
-      .sn-l vp-icon { font-size: 19px; color: var(--sec, var(--green)); }
-      .on .sn-l { font-weight: 700; color: var(--sec, var(--green)); }
+      .sn-card.on { flex: 1 1 auto; background: var(--surface); box-shadow: inset 0 0 0 1px var(--sec, var(--green)); }
+      .sn-l { gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+      .sn-l vp-icon { font-size: 20px; color: inherit; }
+      .on .sn-l { color: var(--sec, var(--green)); }
+      .sn-card:not(.on) .sn-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
       .sn-n { display: none; }
     }
     /* Where the page has 16px gutters, the band runs edge to edge. */
     @media (max-width: 640px) { .sn { margin-inline: -16px; padding-inline: 16px; border-radius: 0; } }
-    /* Phones: a detail page already has its one "‹ step back" above (docs/design.md §10.14): the strip drops its "‹ Section" so the
-       page does not open on two back links. The section stays one tap away in the tab bar. */
+    /* Phones: a page reached from another has its one "‹ step back" (docs/design.md §10.14) as the first line of the band; inside a
+       theme the "‹ theme" line gives way to it so the band does not hold two back links. The theme stays one tap away on its card. */
     @media (max-width: 560px) {
-      :host-context(main.has-back) .sn-hub { display: none; }
-      :host-context(main.has-back) .sn-top:not(:has(.sn-extra)) { display: none; }
+      .tn.has-trail .sn-up { display: none; }
     }
     /*
      * The theme's strip: the neutral band, "‹ theme" with its square, nine smaller cards whose symbols keep their section's tint
@@ -116,6 +134,9 @@ import { InfluenceService } from './influence.service';
     .tn .sq { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 2px; vertical-align: -1px; }
     .tn .sn-hub::after { content: none; }
     .tn .sn-hub::before { content: '‹ '; }
+    /* "Temas ›" opens the band as a section's name does ("FINANÇAS ›"): up to the list of themes. */
+    .tn .th-hub::before { content: none; }
+    .tn .th-hub::after { content: ' ›'; }
     /* Nine cards share one row: the symbol over the name, no note (the theme page's cards carry the numbers). */
     .tn .sn-row { gap: 6px; }
     .tn .sn-card { padding: 8px 4px 7px; background: var(--surface); }
@@ -124,11 +145,20 @@ import { InfluenceService } from './influence.service';
     .tn .sn-l vp-icon { font-size: 19px; color: var(--ic, var(--green)); }
     .tn .on .sn-l { color: var(--green); }
     .tn .sn-n { display: none; }
+    /* The six themes: the section strip's own cards (mark + name, the sub-themes as the note), the theme's square as the mark. */
+    .tn .sn-up { margin-top: 6px; }
+    .tn .th-row { gap: 8px; }
+    .tn .th-row .sn-card { padding: 9px 12px 10px; }
+    .tn .th-row .sn-l { flex-direction: row; gap: 8px; font-size: 16px; text-align: left; }
+    .tn .th-row .sq { margin-right: 0; width: 11px; height: 11px; vertical-align: 0; }
+    .tn .th-row .sn-n { display: block; }
     @media (max-width: 720px) {
       .tn { background: var(--band); }
       .tn .sn-hub { color: var(--green); }
       .tn .sn-hub::before { content: none; }
-      .tn .sn-hub::after { content: '‹'; order: -1; }
+      .tn .sn-hub::after, .tn .th-hub::after { content: '‹'; order: -1; }
+      .tn .sn-hub { align-items: center; }
+      .tn .sn-hub .sq { margin-right: 2px; vertical-align: 0; }
       .tn .sn-row { overflow-x: auto; scrollbar-width: none; gap: 4px; }
       .tn .sn-row::-webkit-scrollbar { display: none; }
       .tn .sn-card { padding: 0 10px; }
@@ -137,6 +167,11 @@ import { InfluenceService } from './influence.service';
       .tn .sn-card.on { flex: 0 0 auto; background: var(--surface); box-shadow: inset 0 0 0 1px var(--green); }
       .tn .sn-l vp-icon { font-size: 19px; color: inherit; }
       .tn .sn-card:not(.on) .sn-l vp-icon { color: var(--ic, inherit); }
+      /* Themes: every chip keeps its name (six squares alone would be told apart by colour only); no note. */
+      .tn .th-row .sn-card { padding: 0 11px; }
+      .tn .th-row .sn-card:not(.on) .sn-t { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+      .tn .th-row .sn-l { font-size: 13px; }
+      .tn .th-row .sn-n { display: none; }
     }
   `
 })
@@ -144,6 +179,7 @@ export class SectionNavComponent implements OnDestroy {
   private readonly router = inject(Router);
   private readonly zone = inject(NgZone);
   private readonly row = viewChild<ElementRef<HTMLElement>>('row');
+  private readonly themeRow = viewChild<ElementRef<HTMLElement>>('trow');
   private readonly summaryService = inject(SummaryService);
   private readonly activityService = inject(ActivityService);
   private readonly influenceService = inject(InfluenceService);
@@ -154,20 +190,28 @@ export class SectionNavComponent implements OnDestroy {
   private readonly segments = computed(() => this.url().split(/[?#]/)[0].split('/').filter(Boolean).map(decodeURIComponent));
   private readonly params = computed((): Params => this.router.parseUrl(this.url()).queryParams);
 
+  /** The page's trail back, drawn by the shell (a template, so it keeps the shell's styles); null when the page has none. */
+  readonly trail = input<TemplateRef<unknown> | null>(null);
+  /** The strip is showing (a section's or a theme's), so it is the one that holds the trail. */
+  readonly hosting = computed(() => !!this.here() || !!this.themeHere());
   readonly here = computed(() => screenOf(this.segments()));
   readonly screens = computed((): Screen[] => this.here()?.section.screens ?? []);
 
-  /* ---------- inside a theme: /tema/:key/<screen> shows the theme's nine screens (sections.ts THEME_STRIP) */
+  /* ---------- inside a theme: /tema/:key shows the six themes; /tema/:key/<screen> also the theme's nine screens (sections.ts THEME_STRIP) */
   readonly themeStrip = THEME_STRIP;
+  /** The six themes as cards: the one-word name, and its sub-themes as the note. */
+  readonly themes = THEMES.map(t => ({ ...t, subs: subsOf(t.key).map(s => s.label).join(' · ') }));
   /** Each section's tint, for the symbols of the theme's strip (navigation only). */
   readonly tint = Object.fromEntries(Object.values(SECTIONS).map(s => [s.key, s.tint])) as Record<SectionKey, string>;
   readonly themeHere = computed(() => {
-    const at = themeScreenOf(this.segments());
+    const at = themePathOf(this.segments());
     const f = at ? readThemeFilter(at.key, this.params()['sub'] ?? null) : null;
     if (!at || !f?.theme) return null;
     const t = themeOf(f.theme);
     return { key: t.key, sub: f.sub, screen: at.screen, label: t.label, color: t.color };
   });
+  /** Another theme keeps the screen but not the sub-theme (each theme has its own); Contratos keeps its Ministérios list. */
+  readonly themeSwitch = computed((): Params => ({ sub: null, ...(this.themeHere()?.screen === 'contratos' ? { lista: 'ministerios' } : {}) }));
   /** The sub-theme goes with every card of the theme's strip; Contratos opens its Ministérios list, the one a theme filters. */
   readonly themeCarry = computed((): Record<string, Params> => {
     const sub = this.themeHere()?.sub ?? null;
@@ -248,17 +292,24 @@ export class SectionNavComponent implements OnDestroy {
   }
 
   private place(): void {
-    const row = this.row()?.nativeElement, key = this.here()?.screen.key ?? this.themeHere()?.screen;
-    const card = row?.querySelector<HTMLElement>(`[data-key="${key}"]`);
-    if (!row || !card) { this.ready.set(false); return; }
-    // Bring the chosen card into view on a phone, without moving the page.
+    const th = this.themeHere();
+    const screens = this.reveal(this.row()?.nativeElement, this.here()?.screen.key ?? th?.screen ?? null);
+    const themes = this.reveal(this.themeRow()?.nativeElement, th?.key ?? null);
+    if (!screens && !themes) { this.ready.set(false); return; }
+    this.edge();
+    // The first placement jumps; every one after it slides.
+    if (!this.ready()) requestAnimationFrame(() => this.zone.run(() => this.ready.set(true)));
+  }
+
+  /** Bring a row's chosen card into view on a phone, without moving the page; false when the row or the card is not there. */
+  private reveal(row: HTMLElement | undefined, key: string | null): boolean {
+    const card = key ? row?.querySelector<HTMLElement>(`[data-key="${key}"]`) : null;
+    if (!row || !card) return false;
     if (row.scrollWidth > row.clientWidth) {
       const target = card.offsetLeft - 16;
       if (target < row.scrollLeft || card.offsetLeft + card.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollTo({ left: target, behavior: this.ready() ? 'smooth' : 'auto' });
     }
-    this.edge();
-    // The first placement jumps; every one after it slides.
-    if (!this.ready()) requestAnimationFrame(() => this.zone.run(() => this.ready.set(true)));
+    return true;
   }
 }
 

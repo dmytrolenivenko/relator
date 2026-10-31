@@ -39,7 +39,7 @@ details > :not(summary) { margin-top: 8px; }
 
 /* The colour key over a bar list: a square per kind of bar. */
 .key { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 13px; color: var(--muted); }
-.key i { width: 10px; height: 10px; border-radius: 2px; background: var(--green-2); flex: none; }
+.key i { width: 10px; height: 10px; border-radius: 2px; background: var(--amount); flex: none; }
 .key i.tick { width: 3px; height: 14px; margin-left: 10px; border-radius: 1px; background: var(--ink); }
 /* The answer on top of a list: the site's key numbers (.strip), as on Deputados and the Orçamento. */
 .strip { max-width: 760px; }

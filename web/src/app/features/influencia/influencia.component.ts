@@ -28,7 +28,7 @@ function themeRows(laws: Law[], text: (n: number) => string): MiniViz {
 }
 
 /** The colour of each hearing group, as in the Audições chart (.wk-seg.ok/.no/.wait/.ext). */
-const GROUP_COLOR: Record<string, string> = { ok: 'var(--green-2)', no: 'var(--none)', wait: 'var(--rest)', ext: 'var(--ext)' };
+const GROUP_COLOR: Record<string, string> = { ok: 'var(--amount)', no: 'var(--none)', wait: 'var(--rest)', ext: 'var(--ext)' };
 
 /**
  * Influência: the landing page of "who influences", built as /financas. One line that answers (what is open to everyone today),

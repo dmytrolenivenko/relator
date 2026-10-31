@@ -20,7 +20,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
     @if (entry(); as e) {
       @if (e.sentences?.length) {
         <details class="fold resumo">
-          <summary>Resumo em linguagem simples <small>feito por IA</small></summary>
+          <summary><span class="ai">✦ Resumo por IA</span>Resumo em linguagem simples <small>feito por IA</small></summary>
           <div class="fold-body">
             <p class="txt">
               @for (s of e.sentences; track $index) {
@@ -40,14 +40,14 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
           <a [href]="e.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
       }
     } @else if (noText()) {
-      <p class="long">Sem resumo: o Parlamento ainda não publicou o texto desta iniciativa.</p>
+      <p class="long"><span class="ai">✦ Resumo por IA</span>Sem resumo: o Parlamento ainda não publicou o texto desta iniciativa.</p>
     } @else if (failed()) {
-      <p class="long">{{ failedText() }}
+      <p class="long"><span class="ai">✦ Resumo por IA</span>{{ failedText() }}
         <a [href]="failed()!.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
     } @else if (waiting()) {
-      <p class="long">Resumo ainda não feito: é preparado nas próximas atualizações diárias.</p>
+      <p class="long"><span class="ai">✦ Resumo por IA</span>Ainda não feito: é preparado nas próximas atualizações diárias.</p>
     } @else if (outside()) {
-      <p class="long">Sem resumo: só resumimos as iniciativas da legislatura em curso.</p>
+      <p class="long"><span class="ai">✦ Resumo por IA</span>Sem resumo: só resumimos as iniciativas da legislatura em curso.</p>
     }
   `,
   styles: `
@@ -59,6 +59,12 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
     .label { margin: 0; font-size: 13.5px; color: var(--muted); }
     .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0; font-size: 14px; }
     .long { margin: 0; font-size: 14px; color: var(--muted); }
+    /* Not a button: a tinted card (--green-soft, --green-line) with a ✦ tag, so the one AI feature reads as its own thing. */
+    .ai { display: inline-block; margin-right: 10px; padding: 2px 9px; border-radius: 999px; background: var(--green); color: #fff; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; white-space: nowrap; }
+    details.fold.resumo { margin: 0; border: 1px solid var(--green-line); border-radius: var(--radius); background: var(--green-soft); }
+    details.fold.resumo > summary { align-items: center; }
+    details.fold.resumo[open] > summary { background: none; }
+    p.long { padding: 12px 14px; border: 1px dashed var(--green-line); border-radius: var(--radius); background: var(--green-soft); }
   `
 })
 export class ResumoComponent {
@@ -92,10 +98,17 @@ export class ResumoComponent {
   });
 
   /** A text the next run will try: not made yet, or a failure with tries left. */
-  readonly waiting = computed(() => this.file()?.waiting?.includes(this.iniId()) ?? false);
+  readonly waiting = computed(() => {
+    const f = this.file();
+    if (!f || !this.iniId()) return false;
+    return f.waiting ? f.waiting.includes(this.iniId()) : !f.noText?.includes(this.iniId());
+  });
 
-  /** Everything else once the file is loaded: older laws and other kinds of initiative. Nothing before it loads or without an id. */
-  readonly outside = computed(() => !!this.file() && !!this.iniId());
+  /**
+   * Everything else once the file is loaded: initiatives of an earlier legislature. A file with no `waiting` list is from before the
+   * pipeline covered every initiative, so there "not in the file" means "not made yet", never "out of scope".
+   */
+  readonly outside = computed(() => !!this.file()?.waiting && !!this.iniId());
 
   /** "10 000" never breaks across two lines: a no-break space between digit groups. */
   keepNumbers(text: string): string {

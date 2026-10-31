@@ -13,6 +13,11 @@ export const ICONS: Record<string, Part[]> = {
   financas: [['sh', 'circle', 12, 12, 8.5], ['ct', 'path', 'M14.6 9.3a3.6 3.6 0 1 0 0 5.4M8.6 11h4.4M8.6 13h4.4']],
   influencia: [['sh', 'circle', 12, 12, 2.8], ['ln', 'path', 'M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4']],
   procurar: [['sh', 'circle', 10.5, 10.5, 6], ['ln', 'path', 'M15 15l5 5']],
+  /** The two branches' pages (31-10-2026, docs/design.md §6.1): Acompanhar's four sections as four squares, Temas as a tag,
+   *  Seguidos as a bell (what is new in what you follow). */
+  acompanhar: [['sh', 'rect', 4, 4, 16, 16, 2.5], ['ct', 'path', 'M12 4v16M4 12h16']],
+  temas: [['sh', 'path', 'M3.5 4.5v7l9 9 8-8-9-9h-7a1 1 0 0 0-1 1z'], ['ct', 'circle', 8, 8, 1.6]],
+  seguir: [['sh', 'path', 'M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z'], ['ln', 'path', 'M10 21h4']],
   /** Vota tu (the phone tab bar): a tick going into a ballot box. */
   'vota-tu': [['sh', 'rect', 4, 11, 16, 9.5, 2], ['ln', 'path', 'M8.5 6.5l2.5 2.5 5-5.5']],
   partidos: [['ln', 'path', 'M6.5 21V3.5'], ['sh', 'path', 'M6.5 4.5h11l-2.5 3.75 2.5 3.75h-11z']],

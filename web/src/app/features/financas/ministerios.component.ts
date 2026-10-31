@@ -121,7 +121,7 @@ import { SwitchComponent } from '../../shared/switch.component';
           </ng-template>
 
           <!-- The whole picture first: the biggest buyers and whom they paid. -->
-          <vp-contracts-flow [theme]="themeF()" [region]="region()" [total]="scopeEuros()" [scope]="scopeLabel()" />
+          <vp-contracts-flow [theme]="themeF()" [region]="region()" [total]="scopeEuros()" [year]="f.year" [scope]="scopeLabel()" />
 
           <!-- One row per ministry, as the site's other bars (.hbars): the theme is the square before the name (who); the bar is its
                money, split into what was signed with a tender or another procedure and what was signed without one (what happened):
@@ -234,10 +234,10 @@ import { SwitchComponent } from '../../shared/switch.component';
     .mbars .hbar-track { height: 12px; }
     .mbars .hbar-track > i.split { display: flex; overflow: hidden; background: var(--none); }
     .mbars .split > b { display: block; height: 100%; flex: none; }
-    .mbars .split > b.ok { background: var(--green-2); }
+    .mbars .split > b.ok { background: var(--amount); }
     .mbars .split > b.no { min-width: 2px; background: var(--kind-2); box-shadow: -2px 0 0 var(--surface), 2px 0 0 var(--surface); }
     .mbars .hbar-n { font-variant-numeric: normal; }
-    .wk-legend i.sz { background: var(--green-2); } .wk-legend i.dir { background: var(--kind-2); } .wk-legend i.fw { background: var(--none); }
+    .wk-legend i.sz { background: var(--amount); } .wk-legend i.dir { background: var(--kind-2); } .wk-legend i.fw { background: var(--none); }
     /* Themed bars darken on hover and when open, as everywhere else: they never turn the site green. */
     .mins .rank-row:is(:hover, [aria-expanded="true"]) .vs-bar > .fill { filter: brightness(.88); }
     @media (max-width: 560px) { .mbars .hbar { grid-template-columns: minmax(0, 1fr) auto; margin: 0; padding: 8px 0; } }
@@ -253,7 +253,7 @@ import { SwitchComponent } from '../../shared/switch.component';
     .mini .rank-name { grid-area: who; font-size: 13.5px; font-weight: 600; color: var(--green); text-decoration: none; text-align: left; overflow-wrap: anywhere; }
     .mini a.rank-name:hover, .mini .rank-name.link:hover { text-decoration: underline; text-underline-offset: 3px; }
     .mini .rank-row.on { background: var(--green-soft); }
-    .mini .rank-bar i { background: var(--green-2); }
+    .mini .rank-bar i { background: var(--amount); }
     .mini .rank-value.sm { font-size: 14px; font-variant-numeric: normal; }
     .find { color: var(--green); font-weight: 500; text-decoration: none; }
     .find:hover { text-decoration: underline; text-underline-offset: 3px; }

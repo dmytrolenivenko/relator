@@ -20,7 +20,7 @@ export interface BarItem { key: string; label: string; value: number; text: stri
         <div #sky class="sky" vpReveal [style.max-width.px]="items().length * 28" [class.spot]="hover() !== null || !!selected()" role="group" [attr.aria-label]="label()"
           (pointermove)="track($event)" (pointerleave)="hover.set(null)" (click)="clickAt($event)">
           @for (b of items(); track b.key; let i = $index) {
-            <button type="button" class="bar" [class.hl]="hover() === i" [class.on]="b.key === selected()" [style.height.%]="h(b.value)" [style.background]="b.color ?? 'var(--green-2)'"
+            <button type="button" class="bar" [class.hl]="hover() === i" [class.on]="b.key === selected()" [style.height.%]="h(b.value)" [style.background]="b.color ?? 'var(--amount)'"
               [style.--gw]="hover() === i || b.key === selected() ? grow(b.value).w + 'px' : null" [style.--gh]="hover() === i || b.key === selected() ? grow(b.value).h + 'px' : null"
               [attr.aria-label]="b.label + ', ' + b.text" (focus)="hover.set(i)" (blur)="hover.set(null)"></button>
           }

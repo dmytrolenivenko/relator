@@ -31,6 +31,7 @@ const committeeShort = (name: string): string => {
   const s = name.replace(/^Comissão (Parlamentar |Eventual )?(de |da |do |dos |das |para a |para o )?/, '');
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
+import { ThemeChipComponent } from '../../core/theme-chip.component';
 import { GROUPS, PAGE, counted, cutWords, hearingUrl, joined, monthLong, monthShort, nf, ownTap, phoneSignal, ptDate } from './influencia.util';
 
 type Kind = 'audiencia' | 'audicao';
@@ -76,7 +77,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-hearings',
   standalone: true,
-  imports: [RouterLink, ClampDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, FinCountsComponent, FinNextComponent, LobbyNoteComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
+  imports: [RouterLink, ThemeChipComponent, ClampDirective, InfoComponent, SourceChipComponent, RevealDirective, FinHeadComponent, FinCountsComponent, FinNextComponent, LobbyNoteComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="audicoes" [tabs]="tabs" [active]="kind()" [files]="[file()]">
@@ -107,7 +108,7 @@ import { SwitchComponent } from '../../shared/switch.component';
                 <div class="wk-stack grow-y" [style.height.%]="c.h" [style.--i]="i">
                   @for (s of c.segs; track s.key) {
                     @if (s.n) {
-                      <button type="button" [class]="'wk-seg ' + s.cls" [style.flex-grow]="s.n" (click)="go({ mes: c.key, quem: groupParam(s.key) }, true)"
+                      <button type="button" [class]="'wk-seg ' + s.cls" [class.dim]="!!group() && group() !== s.key" [style.flex-grow]="s.n" (click)="go({ mes: c.key, quem: groupParam(s.key) }, true)"
                         [title]="monthLong(c.key) + ' · ' + s.label + ': ' + s.n + '. Clica para ver a lista.'" [attr.aria-label]="monthLong(c.key) + ', ' + s.label + ': ' + s.n"></button>
                     }
                   }
@@ -211,7 +212,7 @@ import { SwitchComponent } from '../../shared/switch.component';
                 (click)="phone() && ownTap($event) && toggle(h.id)" (keydown.enter)="phone() && ownTap($event) && toggle(h.id)">
                 <p class="item-meta">
                   <b>{{ ptDate(h.date) }}</b>
-                  @if (h.c) { <span class="com"><i class="th-dot" [style.background]="committeeColor(h.c)" [title]="themeLabel(h.c)"></i>{{ f.committees[h.c] }}</span> }
+                  @if (h.c) { <vp-theme-chip class="com" [committee]="f.committees[h.c]" [code]="h.c" /> }
                   <span class="grp"><i [class]="groupCls(h.g)"></i>{{ groupLabel(h.g) }}</span>
                   @if (h.status && h.status !== 'Concedida') { <span class="status">{{ h.status }}</span> }
                 </p>
@@ -223,7 +224,7 @@ import { SwitchComponent } from '../../shared/switch.component';
                     <button type="button" class="clamp-toggle" (click)="toggle(h.id)">{{ open().has(h.id) ? 'Mostrar menos' : 'Mostrar tudo' }}</button>
                   }
                 }
-                @if (h.c) { <p class="ph-com"><i class="th-dot" [style.background]="committeeColor(h.c)" [title]="themeLabel(h.c)"></i>{{ f.committees[h.c] }}</p> }
+                @if (h.c) { <p class="ph-com">{{ f.committees[h.c] }}</p> }
                 <p class="item-links">
                   @for (i of h.ini; track i) {
                     @if (f.initiatives[i]; as ini) { <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}@if (ini.stage) { <span class="fase">· {{ ini.stage.label }}</span> } ›</a> }
@@ -254,12 +255,11 @@ import { SwitchComponent } from '../../shared/switch.component';
     .fase { font-weight: 400; color: var(--muted); }
     .item-links .n { margin-left: auto; font-size: 12.5px; color: var(--muted); }
     .wk-tile.on { border-color: var(--green); background: var(--green-soft); }
+    /* The group tiles filter the list; the chart keeps every group but shows which one the list is on. */
+    .wk-seg.dim { opacity: .25; }
     .wk-day.on { color: var(--green); font-weight: 600; text-decoration: underline; }
     .ph-com { display: none; }
-    /* Each row's committee carries its theme's dot (core/themes.ts), named on hover and in the Por comissão key above. */
-    .com { display: inline-flex; align-items: center; gap: 6px; }
-    .th-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex: none; margin-right: 6px; vertical-align: 1px; }
-    .com .th-dot { margin-right: 0; }
+    /* Each row's theme label is the site's one (vp-theme-chip): the theme, then its committee. */
     /* Por comissão: the dot is the theme; in "Quem falou" the bar is split by the chart's groups, in the chart's colours. */
     .cm { margin-top: 12px; }
     .cm .hbar-label { display: flex; align-items: center; gap: 8px; }
@@ -267,7 +267,7 @@ import { SwitchComponent } from '../../shared/switch.component';
     .cm-dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
     .hbar-track > i.cm-stack { display: flex; background: none; overflow: hidden; }
     .cm-seg { display: block; height: 100%; min-width: 2px; }
-    .cm-seg.ok { background: var(--green-2); }
+    .cm-seg.ok { background: var(--amount); }
     .cm-seg.no { background: var(--pos-a); }
     .cm-seg.wait { background: repeating-linear-gradient(135deg, var(--rest) 0 2px, var(--surface) 2px 4px); }
     .cm-seg.ext { background: var(--ext); }
@@ -275,13 +275,15 @@ import { SwitchComponent } from '../../shared/switch.component';
     .cm-note { color: var(--muted); }
     .filter-bar .theme-field { flex: 0 1 300px; }
     @media (max-width: 560px) {
-      .items > li.tap .item-meta .com, .items > li.tap .clamp-toggle, .item-links .n { display: none; }
+      .items > li.tap .clamp-toggle, .item-links .n { display: none; }
+      /* The theme stays on the closed row; its committee is the line that opens with the row (.ph-com). */
+      .items > li.tap .item-meta .com { --tc-com-display: none; --tc-duo: 0; }
       .items > li.tap .who { font-size: 16px; }
       .items > li.tap .subject.clamp-3 { -webkit-line-clamp: 2; color: var(--muted); }
       .items > li.on .ph-com { display: block; margin: 0; font-size: 13px; color: var(--muted); }
       .items .item-meta { margin: 0; }
       /* Line 1 is the date and who spoke: the group's colour, as in the chart's legend. */
-      .grp i.ok { background: var(--green-2); }
+      .grp i.ok { background: var(--amount); }
       .grp i.no { background: var(--rest); }
       .grp i.wait { background: repeating-linear-gradient(135deg, var(--rest) 0 2px, var(--surface) 2px 4px); outline: 1px solid var(--line-strong); }
       .item-links .fase { margin-inline: 4px; }

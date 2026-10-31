@@ -70,6 +70,8 @@ export interface InfluenceFile {
   /** Per law (IniId): the law it became, how its text changed, who wrote in, how each group voted. */
   outcome: Record<string, LawOutcome>;
   catalogue: CatalogueWatch;
+  /** Every initiative of the legislature, hearing record or not (standingCounts): what Leis and Em discussão are "of". Absent in a file written before it existed. */
+  counts?: { initiatives: number; laws: number; resolutions: number; onItsWay: number };
   /** Committee code → official name. */
   committees: Record<string, string>;
   initiatives: Record<string, InfluenceInitiative>;

@@ -156,7 +156,7 @@ interface Col { code: string; total: number; top: string; h: number; title: stri
       .pw-code i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
       .pw-track { display: block; min-width: 0; }
       .pw-bar { display: flex; gap: 2px; height: 12px; min-width: 2px; border-radius: 3px; overflow: hidden; }
-      .pw-bar i { min-width: 2px; background: var(--green-2); }
+      .pw-bar i { min-width: 2px; background: var(--amount); }
       .pw-bar .approved, .pw-bar .F { background: var(--pos-f); }
       .pw-bar .rejected, .pw-bar .C { background: var(--pos-c); }
       .pw-bar .A { background: var(--pos-a); }

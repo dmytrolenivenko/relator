@@ -60,6 +60,13 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),
     title: 'Relator.pt · Vota tu'
   },
+  // Acompanhar: the landing page of the branch that holds everything to follow (docs/design.md §6.1): one card per section, then
+  // Temas and Seguidos.
+  {
+    path: 'acompanhar',
+    loadComponent: () => import('./features/acompanhar/acompanhar.component').then(m => m.AcompanharComponent),
+    title: 'Relator.pt · Acompanhar'
+  },
   // Parlamento: the section's landing page, one card per screen (Partidos, Deputados, Votações, Iniciativas), as /financas.
   {
     path: 'parlamento',

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temas como menu</title>
+<style>
+  :root { --ink:#1E2A24; --muted:#5E6B64; --line:#E3E7E4; --line-strong:#CDD4D0; --green:#046A38; --green-soft:#EEF5F0; --band:#F3F4F2; --bg:#fff; --radius:10px;
+    --sans: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.45 var(--sans); color:var(--ink); background:var(--bg); }
+  .top { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+  .top b { font-size:14px; }
+  .seg { display:flex; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden; }
+  .seg button { font:600 13px var(--sans); border:0; background:#fff; color:var(--muted); padding:7px 12px; cursor:pointer; border-right:1px solid var(--line); }
+  .seg button:last-child { border-right:0; }
+  .seg button.on { background:var(--green-soft); color:var(--green); }
+  .wrap { max-width:1080px; margin:0 auto; padding:20px 16px 60px; }
+  .why { color:var(--muted); font-size:14px; margin:0 0 18px; max-width:760px; }
+  .why b { color:var(--ink); }
+  .url { font:12px ui-monospace, monospace; color:var(--muted); margin-bottom:10px; }
+  .page { border:1px solid var(--line); border-radius:14px; padding:20px; }
+  h1 { font-size:40px; line-height:1.1; margin:6px 0 6px; display:flex; align-items:center; gap:14px; }
+  h1 .sq { width:20px; height:20px; border-radius:4px; }
+  .lede { color:var(--muted); margin:0 0 14px; }
+  .sq { display:inline-block; width:11px; height:11px; border-radius:2px; flex:none; }
+  .trail { font-size:14px; color:var(--muted); margin-bottom:6px; }
+  .trail a { color:var(--green); font-weight:600; text-decoration:none; }
+
+  /* The existing strip (section-nav .sn) */
+  .sn { display:grid; gap:8px; padding:10px 12px 12px; border-radius:12px; background:var(--band); margin-bottom:20px; }
+  .sn-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .sn-hub { font:700 12px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); text-decoration:none; display:inline-flex; gap:6px; align-items:center; }
+  .sn-row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:8px; overflow-x:auto; }
+  .sn-card { display:grid; gap:1px; min-width:96px; padding:9px 12px 10px; border:1px solid var(--line-strong); border-radius:var(--radius); background:#fff; color:var(--ink); text-decoration:none; cursor:pointer; }
+  .sn-card:hover { border-color:var(--green); }
+  .sn-card.on { border-color:var(--c, var(--green)); box-shadow:0 0 0 1px var(--c, var(--green)); background:color-mix(in srgb, var(--c, var(--green)) 7%, #fff); }
+  .sn-l { display:flex; align-items:center; gap:7px; font-size:15px; font-weight:600; color:var(--c, var(--green)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sn-n { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sn-n b { color:var(--ink); }
+  .scr .sn-l { color:var(--green); }
+  .grp { font:700 10.5px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+
+  /* B: pills */
+  .pills { display:flex; gap:6px; flex-wrap:wrap; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border:1px solid var(--line-strong); border-radius:999px; font-size:13px; font-weight:600; color:var(--ink); background:#fff; cursor:pointer; }
+  .pill.on { border-color:var(--c); box-shadow:0 0 0 1px var(--c); color:var(--c); }
+
+  /* C: switcher */
+  .sw { position:relative; display:inline-block; }
+  .sw > button { display:inline-flex; align-items:center; gap:7px; font:700 12px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--ink); background:#fff; border:1px solid var(--line-strong); border-radius:8px; padding:6px 10px; cursor:pointer; }
+  .sw .menu { position:absolute; top:calc(100% + 6px); left:0; z-index:3; width:300px; background:#fff; border:1px solid var(--line-strong); border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.12); padding:6px; display:none; }
+  .sw.open .menu { display:block; }
+  .menu a { display:grid; grid-template-columns:auto 1fr; column-gap:9px; padding:8px 10px; border-radius:8px; text-decoration:none; color:var(--ink); cursor:pointer; }
+  .menu a:hover, .menu a.on { background:var(--band); }
+  .menu a .sq { margin-top:5px; }
+  .menu small { grid-column:2; color:var(--muted); font-size:12px; }
+  .h1sw { font:inherit; border:0; background:none; padding:0; cursor:pointer; display:flex; align-items:center; gap:14px; color:inherit; }
+  .h1sw .car { font-size:22px; color:var(--muted); }
+  .sn-row.grouped { grid-auto-flow:row; grid-template-columns:repeat(3, minmax(0,1fr)); }
+  .gcol { display:grid; gap:6px; align-content:start; }
+  .gcol .cards { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px; }
+
+  /* Big cards (the Temas list, kept as is) */
+  .hub-cards { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+  .hub-card { display:grid; gap:6px; padding:16px 18px; border:1px solid var(--line-strong); border-radius:12px; text-decoration:none; color:var(--ink); }
+  .hub-card .k { display:flex; gap:9px; align-items:center; font-size:20px; font-weight:600; color:var(--c); }
+  .hub-card .n { margin:0; color:var(--muted); } .hub-card .n b { font-size:28px; color:var(--ink); margin-right:4px; }
+  .bar { height:8px; border-radius:4px; background:#EEF0EE; } .bar i { display:block; height:100%; border-radius:4px; background:var(--c); }
+  .hub-card .a { font-size:13px; color:var(--muted); }
+  .ghost { border:1px dashed var(--line-strong); border-radius:12px; padding:22px; color:var(--muted); text-align:center; font-size:14px; }
+  .tabs { display:flex; gap:22px; border-bottom:1px solid var(--line); margin-bottom:14px; font-weight:600; font-size:14px; }
+  .tabs span { padding:6px 2px 8px; color:var(--muted); } .tabs span.on { color:var(--green); border-bottom:2px solid var(--green); }
+  .note { margin-top:18px; padding:12px 14px; background:var(--band); border-radius:10px; font-size:14px; }
+  .note b { display:block; margin-bottom:4px; }
+  @media (max-width:760px) {
+    h1 { font-size:30px; } .hub-cards { grid-template-columns:1fr; }
+    .sn-row { grid-auto-columns:minmax(118px, 1fr); }
+    .sn-row.grouped { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <b>Opção</b>
+  <div class="seg" id="opt"><button data-v="A" class="on">A · Duas filas</button><button data-v="B">B · Temas em pílulas</button><button data-v="C">C · Trocar tema no título</button></div>
+  <b>Página</b>
+  <div class="seg" id="st"><button data-v="list">/temas</button><button data-v="theme" class="on">/tema/social</button><button data-v="screen">/tema/social/votacoes</button></div>
+</div>
+<div class="wrap">
+  <p class="why" id="why"></p>
+  <div class="url" id="url"></div>
+  <div class="page" id="page"></div>
+  <div class="note" id="note"></div>
+</div>
+<script>
+const T = [
+  { k:'social', l:'Saúde e social', s:'Social', c:'#9E4C5C', laws:13, open:3 },
+  { k:'educacao', l:'Educação e cultura', s:'Educação', c:'#2F6E8F', laws:8, open:0 },
+  { k:'economia', l:'Economia e infraestruturas', s:'Economia', c:'#9C7629', laws:18, open:0 },
+  { k:'seguranca', l:'Segurança e justiça', s:'Segurança', c:'#3D4A61', laws:34, open:1 },
+  { k:'ambiente', l:'Ambiente', s:'Ambiente', c:'#616200', laws:2, open:0 },
+  { k:'estado', l:'Estado e finanças', s:'Estado', c:'#AB836E', laws:45, open:1 },
+];
+const S = [
+  ['Parlamento', [['votacoes','Votações','222'],['iniciativas','Iniciativas','56 a andar'],['partidos','Quem propõe','Partidos']]],
+  ['Influência', [['leis','Leis','13'],['em-discussao','Em discussão','3 abertas'],['audicoes','Audições','161']]],
+  ['Finanças', [['orcamento','Orçamento','32,1 mil M€'],['contratos','Contratos','5,9 mil M€'],['quem-recebe','Quem recebe','253,6 M€']]],
+];
+let opt = 'A', st = 'theme', cur = 'social', scr = 'votacoes';
+const th = () => T.find(t => t.k === cur);
+const note = t => t.open ? `<b>${t.open}</b> em consulta` : `${t.laws} leis`;
+
+const themeCards = () => `<div class="sn-row">${T.map(t => `<a class="sn-card${t.k===cur?' on':''}" data-t="${t.k}" style="--c:${t.c}">
+  <span class="sn-l"><i class="sq" style="background:${t.c}"></i>${t.s}</span><span class="sn-n">${note(t)}</span></a>`).join('')}</div>`;
+const pills = () => `<div class="pills">${T.map(t => `<span class="pill${t.k===cur?' on':''}" data-t="${t.k}" style="--c:${t.c}"><i class="sq" style="background:${t.c}"></i>${t.s}</span>`).join('')}</div>`;
+const screens = () => `<div class="sn-row scr">${S.flatMap(g => g[1]).map(([k,l,n]) => `<a class="sn-card${k===scr?' on':''}" data-s="${k}"><span class="sn-l">${l}</span><span class="sn-n">${n}</span></a>`).join('')}</div>`;
+const screensGrouped = () => `<div class="sn-row grouped scr">${S.map(([g, xs]) => `<div class="gcol"><span class="grp">${g}</span><div class="cards">${xs.map(([k,l,n]) => `<a class="sn-card${k===scr?' on':''}" data-s="${k}"><span class="sn-l">${l}</span><span class="sn-n">${n}</span></a>`).join('')}</div></div>`).join('')}</div>`;
+const switcher = (big) => `<div class="sw" id="sw">${big
+  ? `<button class="h1sw" id="swb"><h1 style="margin:0"><i class="sq" style="background:${th().c}"></i>${th().l}<span class="car">▾</span></h1></button>`
+  : `<button id="swb"><i class="sq" style="background:${th().c}"></i>${th().l} ▾</button>`}
+  <div class="menu">${T.map(t => `<a data-t="${t.k}" class="${t.k===cur?'on':''}"><i class="sq" style="background:${t.c}"></i><span>${t.l}</span><small>${t.laws} leis · ${t.open ? t.open + ' em consulta' : 'nada em consulta'}</small></a>`).join('')}</div></div>`;
+
+const bigCards = () => `<ul class="hub-cards">${T.map(t => `<li><a class="hub-card" data-t="${t.k}" data-go="theme" style="--c:${t.c}"><span class="k"><i class="sq" style="background:${t.c}"></i>${t.l}</span>
+  <p class="n"><b>${t.laws}</b>leis aprovadas</p><div class="bar"><i style="width:${30 + t.laws}%"></i></div><span class="a">${t.open ? t.open + ' em consulta pública agora' : 'Nenhuma consulta pública aberta hoje.'}</span></a></li>`).join('')}</ul>`;
+const themeBody = () => `<div class="tabs"><span class="on">Tudo</span><span>Subtema 1</span><span>Subtema 2</span></div>
+  <div class="ghost">Agora · e os 9 cartões do tema (Parlamento · Influência · Finanças) — como hoje</div>`;
+const screenBody = () => `<h1 style="font-size:34px">${S.flatMap(g=>g[1]).find(x=>x[0]===scr)[1]}</h1><div class="ghost">O ecrã, só com ${th().l}</div>`;
+
+function render() {
+  const t = th(); let h = '', why = '', url = '', nt = '';
+  if (st === 'list') {
+    url = '/temas';
+    h = `<h1>Temas</h1><p class="lede">Cada tema é um filtro sobre as outras páginas.</p>${bigCards()}`;
+    why = 'Igual nas três opções: a lista de temas fica com os seis cartões grandes, como hoje. É a porta de entrada.';
+  } else if (opt === 'A') {
+    if (st === 'theme') {
+      url = '/tema/' + cur;
+      h = `<nav class="sn"><div class="sn-top"><a class="sn-hub">Temas ›</a></div>${themeCards()}</nav>
+        <h1><i class="sq" style="background:${t.c}"></i>${t.l}</h1><p class="lede">O que se decide, quem é ouvido e quanto se gasta.</p>${themeBody()}`;
+    } else {
+      url = `/tema/${cur}/${scr}`;
+      h = `<nav class="sn"><div class="sn-top"><a class="sn-hub">Temas ›</a></div>${themeCards()}
+        <div class="sn-top" style="margin-top:4px"><a class="sn-hub"><i class="sq" style="background:${t.c}"></i>${t.l} ›</a></div>${screens()}</nav>${screenBody()}`;
+    }
+    why = '<b>A · Duas filas.</b> Os seis temas são uma fila de cartões, como a fila de Finanças (Orçamento · Contratos · …). Na página do tema é a única fila; dentro de um ecrã aparece por cima da fila dos nove ecrãs. Trocar de tema mantém o ecrã em que estás.';
+    nt = '<b>Prós / contras</b>Mais claro e igual a Finanças. Dentro de um ecrã o bloco fica alto (duas filas) — no telemóvel as duas filas deslizam de lado.';
+  } else if (opt === 'B') {
+    if (st === 'theme') {
+      url = '/tema/' + cur;
+      h = `<nav class="sn"><div class="sn-top"><a class="sn-hub">Temas ›</a></div>${pills()}</nav>
+        <h1><i class="sq" style="background:${t.c}"></i>${t.l}</h1><p class="lede">O que se decide, quem é ouvido e quanto se gasta.</p>${themeBody()}`;
+    } else {
+      url = `/tema/${cur}/${scr}`;
+      h = `<nav class="sn"><div class="sn-top" style="justify-content:flex-start;gap:12px;flex-wrap:wrap"><a class="sn-hub">Temas ›</a>${pills()}</div>${screens()}</nav>${screenBody()}`;
+    }
+    why = '<b>B · Temas em pílulas.</b> Os temas são uma linha fina de pílulas (quadrado + nome curto) no topo da faixa; os cartões ficam só para os ecrãs. Dentro de um ecrã: uma linha de temas + uma fila de cartões.';
+    nt = '<b>Prós / contras</b>Leve — quase não ocupa altura a mais do que hoje. Os temas perdem o número (leis, consultas); são só um interruptor.';
+  } else {
+    if (st === 'theme') {
+      url = '/tema/' + cur;
+      h = `<div class="trail"><a>Temas</a> ›</div>${switcher(true)}<p class="lede">O que se decide, quem é ouvido e quanto se gasta.</p>${themeBody()}`;
+    } else {
+      url = `/tema/${cur}/${scr}`;
+      h = `<nav class="sn"><div class="sn-top" style="justify-content:flex-start;gap:10px"><a class="sn-hub">Temas ›</a>${switcher(false)}</div>${screensGrouped()}</nav>${screenBody()}`;
+    }
+    why = '<b>C · Trocar tema no título.</b> O nome do tema é um botão ▾ que abre os seis temas (com os números). Dentro de um ecrã os nove cartões ficam agrupados por secção (Parlamento · Influência · Finanças), como na página do tema.';
+    nt = '<b>Prós / contras</b>Mais arrumado; os nove cartões ganham os títulos das secções. Mas os outros temas ficam escondidos atrás de um clique — não estão "sempre à vista".';
+  }
+  document.getElementById('page').innerHTML = h;
+  document.getElementById('why').innerHTML = why;
+  document.getElementById('url').textContent = url;
+  document.getElementById('note').innerHTML = nt; document.getElementById('note').style.display = nt ? '' : 'none';
+  document.querySelectorAll('#st button').forEach(b => b.classList.toggle('on', b.dataset.v === st));
+}
+document.getElementById('opt').onclick = e => { const v = e.target.dataset.v; if (!v) return; opt = v; document.querySelectorAll('#opt button').forEach(b => b.classList.toggle('on', b === e.target)); render(); };
+document.getElementById('st').onclick = e => { const v = e.target.dataset.v; if (!v) return; st = v; render(); };
+document.getElementById('page').onclick = e => {
+  if (e.target.closest('#swb')) { document.getElementById('sw').classList.toggle('open'); return; }
+  const a = e.target.closest('[data-t],[data-s]'); if (!a) return;
+  if (a.dataset.t) { cur = a.dataset.t; if (a.dataset.go) st = a.dataset.go; }
+  if (a.dataset.s) scr = a.dataset.s;
+  render();
+};
+render();
+</script>
+</body>
+</html>

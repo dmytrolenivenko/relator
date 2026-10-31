@@ -47,7 +47,6 @@
 /* Deputies the official file gives no current situation for: a calm note, not a warning */
 .uncounted { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .uncounted b { color: var(--ink); font-weight: 600; }
-.uncounted vp-src { margin-left: 4px; }
 
 @media (max-width: 480px) {
   .hemi-note { padding-inline: 14px; }

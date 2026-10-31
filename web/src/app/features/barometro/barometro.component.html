@@ -19,8 +19,9 @@
       }
     </div>
     <p class="wk-when"><b>{{ ch.big }}</b> {{ ch.text }}@if (ch.info) {<vp-info label="Sobre este gráfico">{{ ch.info }}</vp-info>}</p>
-    <div class="wk-chart solid" [class.named]="ch.named" role="group" [attr.aria-label]="ch.label">
+    <div class="wk-chart solid" [class.named]="ch.named" [style.grid-template-columns]="groupedColumns(ch.cols)" role="group" [attr.aria-label]="ch.label">
       @for (c of ch.cols; track c.key) {
+        @if (c.gs) { <span class="wk-sp" aria-hidden="true"></span> }
         <div class="wk-col" [class.hi]="c.hi" [class.gs]="c.gs">
           <span class="wk-n">{{ c.top }}</span>
           <div class="wk-stack" [style.height.%]="c.h">

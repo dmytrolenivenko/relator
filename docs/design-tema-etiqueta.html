@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theme label on lists: 5 options</title>
+<style>
+  :root { --ink:#1b2420; --muted:#5d6661; --line:#dcdfdc; --band:#f4f4f1; --surface:#fff; --green:#046a38; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--ink); background: #ebebe7; }
+  header { padding: 18px 24px 0; max-width: 1100px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 20px; }
+  p.lead { margin: 0 0 14px; color: var(--muted); max-width: 70ch; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 24px 14px; max-width: 1100px; margin: 0 auto; }
+  .bar button { font: 600 14px system-ui; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
+  .bar button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .bar .sp { flex: 1; }
+  .stage { display: flex; justify-content: center; padding: 0 24px 40px; }
+  .frame { width: 100%; max-width: 760px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 20px 16px; transition: max-width .2s; }
+  .frame.phone { max-width: 390px; padding: 8px 14px 14px; }
+  .what { margin: 10px 0 2px; font-size: 13px; color: var(--muted); }
+  .what b { color: var(--ink); }
+
+  /* ---- a row, the same in every option; only the label's markup/class changes ---- */
+  .row { padding: 14px 0 12px; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
+  .meta .d { font-weight: 700; color: var(--ink); }
+  .t { margin: 8px 0 3px; font-weight: 700; font-size: 15.5px; }
+  .s { margin: 0 0 6px; color: #3c4640; font-size: 14px; max-width: 62ch; }
+  .l { display: flex; justify-content: space-between; font-size: 12.5px; }
+  .l a { color: var(--green); font-weight: 600; text-decoration: none; }
+  .l span { color: var(--muted); font-weight: 700; }
+  .sq { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 3px; background: var(--c); flex: none; }
+  .sq svg { width: 11px; height: 11px; stroke: #fff; fill: none; stroke-width: 2.2; }
+  .sq.s8 { width: 8px; height: 8px; border-radius: 2px; }
+  .none { --c: #8a8f8c; }
+  .com { color: var(--muted); }
+
+  /* A: today's site chip (.theme-chip), committee grey after it */
+  .A .chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 700; background: color-mix(in srgb, var(--c) 13%, #fff); color: color-mix(in srgb, var(--c) 78%, #000); }
+  .A .chip.none { background: var(--band); color: var(--muted); font-weight: 600; }
+
+  /* B: flat, no tint: square + theme name in ink */
+  .B .flat { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); font-size: 12.5px; }
+
+  /* C: coloured rule down the left of the row, theme name as a small caps line above the title */
+  .C .row { position: relative; padding-left: 14px; }
+  .C .row::before { content: ''; position: absolute; left: 0; top: 14px; bottom: 12px; width: 4px; border-radius: 2px; background: var(--c); }
+  .C .cap { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 80%, #000); }
+
+  /* D: one pill that holds both, theme | committee */
+  .D .pill { display: inline-flex; align-items: stretch; border-radius: 6px; overflow: hidden; font-size: 11.5px; font-weight: 700; border: 1px solid color-mix(in srgb, var(--c) 35%, #fff); }
+  .D .pill .a { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; background: color-mix(in srgb, var(--c) 16%, #fff); color: color-mix(in srgb, var(--c) 78%, #000); }
+  .D .pill .b { padding: 2px 8px; background: #fff; color: var(--muted); font-weight: 600; }
+  .D .pill.none .a { background: var(--band); color: var(--muted); }
+
+  /* E: the theme as the first line of the row, text only, committee after the dash */
+  .E .first { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; font-size: 12.5px; font-weight: 700; color: color-mix(in srgb, var(--c) 78%, #000); }
+  .E .first .com { font-weight: 500; }
+  .E .first .com::before { content: '· '; }
+  .E .row .meta { margin-top: 0; }
+
+  .note { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--band); color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Theme label on every list</h1>
+  <p class="lead">Same four rows in each option (Audições, a vote, a law, a row with no theme). Pick one and it replaces the three different labels in use today. The colours are the real theme colours; the page around them is neutral.</p>
+</header>
+<div class="bar">
+  <button data-o="A" class="on">A · Tinted chip</button>
+  <button data-o="B">B · Flat square + name</button>
+  <button data-o="C">C · Left rule + caps line</button>
+  <button data-o="D">D · Two-part pill</button>
+  <button data-o="E">E · Own line, text only</button>
+  <span class="sp"></span>
+  <button data-w="pc" class="on">PC</button>
+  <button data-w="phone">Phone</button>
+</div>
+<div class="stage"><div class="frame" id="f"></div></div>
+
+<script>
+const ICON = '<svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>';
+const ROWS = [
+  { d:'29-04-2026', th:'Estado e finanças', c:'#AB836E', com:'Orçamento, Finanças e Adm. Pública', tag:'Organizações e pessoas', t:'Conselho das Finanças Públicas', s:'Audição no âmbito do requerimento apresentado pelo GP PS sobre a evolução da despesa líquida primária.', code:'81-COFAP-XVII' },
+  { d:'29-04-2026', th:'Economia e infraestruturas', c:'#9C7629', com:'Economia e Coesão Territorial', tag:'Organizações e pessoas', t:'AdC - Autoridade da Concorrência', s:'Audição nos termos dos n.os 1 e 3 do artigo 49.º da Lei-Quadro das Entidades Administrativas Independentes.', code:'51-CECT-XVII' },
+  { d:'29-04-2026', th:'Saúde e social', c:'#9E4C5C', com:'Saúde', tag:'Organizações e pessoas', t:'Diretor Executivo do Serviço Nacional de Saúde', s:'Sobre o aumento do número de cesarianas no Serviço Nacional de Saúde.', code:'55-CS-XVII' },
+  { d:'28-04-2026', th:'Sem tema', c:null, com:'Inquérito parlamentar', tag:'Organizações e pessoas', t:'Audição sem comissão temática', s:'Um grupo de trabalho ou inquérito não tem tema: a etiqueta nunca finge um.', code:'12-GT-XVII' },
+];
+const html = {
+  A: r => `<div class="row" style="--c:${r.c||''}"><div class="meta"><span class="d">${r.d}</span><span class="chip ${r.c?'':'none'}">${r.c?`<span class="sq" style="--c:${r.c}">${ICON}</span>`:''}${r.th}</span><span class="com">${r.com}</span><span>${r.tag}</span></div>${body(r)}</div>`,
+  B: r => `<div class="row"><div class="meta"><span class="d">${r.d}</span><span class="flat ${r.c?'':'none'}"><span class="sq s8 ${r.c?'':'none'}" style="--c:${r.c||'#8a8f8c'}"></span>${r.th}</span><span class="com">${r.com}</span><span>${r.tag}</span></div>${body(r)}</div>`,
+  C: r => `<div class="row" style="--c:${r.c||'#c4c8c5'}"><span class="cap" style="${r.c?'':'color:#6b716e'}">${r.th}</span><div class="meta"><span class="d">${r.d}</span><span class="com">${r.com}</span><span>${r.tag}</span></div>${body(r)}</div>`,
+  D: r => `<div class="row"><div class="meta"><span class="d">${r.d}</span><span class="pill ${r.c?'':'none'}" style="--c:${r.c||'#8a8f8c'}"><span class="a">${r.c?`<span class="sq" style="--c:${r.c}">${ICON}</span>`:''}${r.th}</span><span class="b">${r.com}</span></span><span>${r.tag}</span></div>${body(r)}</div>`,
+  E: r => `<div class="row" style="--c:${r.c||'#6b716e'}"><div class="first"><span class="sq ${r.c?'':'none'}" style="--c:${r.c||'#8a8f8c'}">${r.c?ICON:''}</span>${r.th}<span class="com">${r.com}</span></div><div class="meta"><span class="d">${r.d}</span><span>${r.tag}</span></div>${body(r)}</div>`,
+};
+const body = r => `<p class="t">${r.t}</p><p class="s">${r.s}</p><div class="l"><a href="#">Página oficial ↗</a><span>${r.code}</span></div>`;
+const what = {
+  A: 'The chip the site already uses on votes, initiatives and the home page, so Audições, Leis and the consultations would match them. Committee stays as grey text.',
+  B: 'No tint, no box: a small square and the theme name in ink. The quietest of the five; nothing shouts on a long list.',
+  C: 'The theme becomes the row’s edge: a coloured rule on the left and the name in small caps above. Easy to scan down a long list by colour.',
+  D: 'Theme and committee in one object, so a reader never wonders which belongs to which. Widest on a phone: it wraps to its own line there.',
+  E: 'The theme leads as its own line above the title, text only, committee after it. Cleanest on a phone; adds one line per row.',
+};
+let o = 'A', w = 'pc';
+function draw() {
+  const f = document.getElementById('f');
+  f.className = 'frame ' + (w === 'phone' ? 'phone ' : '') + o;
+  f.innerHTML = `<p class="what"><b>${document.querySelector('[data-o="'+o+'"]').textContent}</b>. ${what[o]}</p>` + ROWS.map(html[o]).join('') +
+    `<p class="note">Same in every option: the label is a link to the theme page on lists where the row has a theme; a row with none says “Sem tema” in grey and is never coloured.</p>`;
+  document.querySelectorAll('[data-o]').forEach(b => b.classList.toggle('on', b.dataset.o === o));
+  document.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', b.dataset.w === w));
+}
+document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { o = b.dataset.o; draw(); });
+document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { w = b.dataset.w; draw(); });
+draw();
+</script>
+</body>
+</html>

@@ -1,7 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, RouterLink } from '@angular/router';
-import { BackService } from '../../core/back.service';
 import { BudgetService } from '../../core/budget.service';
 import { DerivedService } from '../../core/derived.service';
 import { IconComponent } from '../../core/icon.component';
@@ -42,7 +41,7 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
 
 /**
  * A theme page (/tema/:key, docs/design.md §6.5 "A theme page", §6.6; approved mock docs/design-tema-subtemas-page.html, option A):
- * a landing page, cards only. The trail, the identity (theme square, name, Seguir), the sub-theme tabs (?sub=), the "Agora" band
+ * a landing page, cards only. The theme strip on top (the six themes, in the shell: SectionNavComponent), the identity (theme square, name, Seguir), the sub-theme tabs (?sub=), the "Agora" band
  * (at most three rows by a fixed rule: open consultations by end date, then laws approved in the final vote, then what is in
  * committee detail), then three groups of three cards, one per section: Parlamento · Influência · Finanças. Each card opens its
  * screen with the theme fixed (/tema/:key/<screen>?sub=), except Quem propõe, whose screen cannot be filtered yet (Partidos).
@@ -55,10 +54,6 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
   template: `
     @let t = theme();
     <div class="hub tema" [style.--th]="t.color">
-      <!-- The trail inside the themes. When the shell already shows one (the reader came from a page of the site), it is that one. -->
-      @if (!back.crumbs()) {
-        <nav class="tr" aria-label="Caminho"><a routerLink="/temas">Temas</a><span aria-hidden="true">›</span><span aria-current="page">{{ t.label }}</span></nav>
-      }
       <header class="hub-head">
         <div class="idn">
           <h1><i class="sq" aria-hidden="true"></i>{{ t.label }}</h1>
@@ -138,11 +133,7 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
   styles: `
     :host { display: block; }
     .sq { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; }
-    .tr { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 15px; color: var(--muted); }
-    .tr a { font-weight: 600; text-decoration: none; }
-    .tr a:hover { text-decoration: underline; }
     .tema { gap: 22px; }
-    .tema > .tr + .hub-head { margin-top: -14px; }
     .idn { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; }
     .idn h1 { display: flex; align-items: center; gap: 14px; }
     .idn h1 .sq { width: 20px; height: 20px; border-radius: 4px; background: var(--th); }
@@ -202,7 +193,6 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
     /* Phone (docs/design.md §10): pills that slide, the band edge to edge, cards two to a row and smaller. */
     @media (max-width: 560px) {
       .tema { gap: 18px; }
-      .tr { font-size: 14px; }
       .subtabs { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: -4px -16px 0; padding: 0 16px 2px; border: 0; scrollbar-width: none; }
       .subtabs::-webkit-scrollbar { display: none; }
       .subtabs > a { flex: none; min-height: 38px; margin: 0; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-size: 14px; }
@@ -230,7 +220,6 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
 })
 export class TemaComponent {
   private readonly route = inject(ActivatedRoute);
-  readonly back = inject(BackService);
   private readonly today = todayIso();
 
   private readonly params = toSignal(this.route.paramMap, { initialValue: this.route.snapshot.paramMap });

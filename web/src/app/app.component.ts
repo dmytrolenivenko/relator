@@ -1,9 +1,10 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, ElementRef, HostListener, NgZone, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { FlagsNoticeComponent } from './core/flags-notice.component';
+import { FlagsService } from './core/flags.service';
 import { InfoComponent } from './core/info.component';
 import { LoadErrorService } from './core/load-error.service';
 import { PartiesService } from './core/parties.service';
@@ -17,40 +18,54 @@ import { IconComponent } from './core/icon.component';
 import { AutoRevealService } from './core/auto-reveal.service';
 import { TapPeekService } from './core/tap-peek.service';
 import { PageScroll } from './core/list-page';
-import { SECTIONS, SectionKey, segmentsOf } from './core/sections';
+import { SECTIONS, SectionKey, sectionOf, segmentsOf } from './core/sections';
+import { THEMES } from './core/themes';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
-
-/** Menu entry and the first URL segments that belong to it (a party page is under Partidos, a deputy under Deputados). */
-const MENU = [
-  { label: 'Início', link: '/', segments: [''], tint: 'var(--green)' },
-  // The two data sections open on their landing page (cards over their screens); every screen and detail page lights them up (core/sections.ts).
-  ...Object.values(SECTIONS).map(s => ({ label: s.label, link: s.hub, segments: allSegments(s.key), tint: s.tint })),
-  // Temas: not a fourth data section but the other three seen through one filter (docs/design.md §6.1); the site's green. A theme
-  // page and its screens (/tema/:key/<screen>) light it, not the section the screen comes from. Phones reach it through Procurar.
-  { label: 'Temas', link: '/temas', segments: ['temas', 'tema'], tint: 'var(--green)' },
-  { label: 'Sobre', link: '/sobre', segments: ['sobre'], tint: 'var(--green)' }
-];
-
-/** Phones: the app's tab bar at the bottom of the screen (the sections, home, Vota tu and search; Sobre and the rest sit in the
- *  footer). On a phone there is no header at the top: the brand is Início, and Vota tu is a tab here. */
-/* Symbols from core/icon.component.ts; the chosen tab sits in a filled square of its section's colour (sections.ts), green for the rest. */
-const TABS = [
-  { label: 'Início', link: '/', segments: [''], icon: 'inicio', tint: 'var(--green)' },
-  { label: 'Parlamento', link: SECTIONS.parlamento.hub, segments: allSegments('parlamento'), icon: 'parlamento', tint: SECTIONS.parlamento.tint },
-  // Para empresas is about Finanças' data (contracts, tenders): it lights Finanças, not nothing.
-  { label: 'Finanças', link: SECTIONS.financas.hub, segments: [...allSegments('financas'), 'empresas'], icon: 'financas', tint: SECTIONS.financas.tint },
-  { label: 'Influência', link: SECTIONS.influencia.hub, segments: allSegments('influencia'), icon: 'influencia', tint: SECTIONS.influencia.tint },
-  { label: 'Vota tu!', link: '/vota-tu', segments: ['vota-tu'], icon: 'vota-tu', tint: 'var(--green)' },
-  // Temas lives in Procurar on a phone (the tab opens with the six themes, docs/design.md §6.2): a theme and its screens light it.
-  { label: 'Procurar', link: '/procurar', segments: ['procurar', 'temas', 'tema'], icon: 'procurar', tint: 'var(--green)' }
-];
 
 /** Every first address segment that belongs to a section. */
 function allSegments(key: SectionKey): string[] {
   const s = SECTIONS[key];
   return [s.key, ...(s.extra ? [s.extra.key] : []), ...s.screens.flatMap(segmentsOf)];
 }
+
+/**
+ * Acompanhar, the branch that holds everything to follow (docs/design.md §6.1): its own landing page, every page of the three
+ * sections, Para empresas (Finanças' data) and Temas (the sections seen through one filter). Seguidos has its own menu entry, so
+ * Finanças' extra page lights that one, not this one.
+ */
+const FOLLOW = ['seguir'];
+const ACOMPANHAR = ['acompanhar', ...(Object.keys(SECTIONS) as SectionKey[]).flatMap(allSegments), 'empresas', 'temas', 'tema']
+  .filter(s => !FOLLOW.includes(s));
+
+/** The Acompanhar panel (PC): one column per section, its landing page then its screens; Temas last, then its six themes. */
+const PANEL = [
+  ...Object.values(SECTIONS).map(s => ({ label: s.label, link: s.hub, icon: s.key as string, tint: s.tint,
+    items: s.screens.map(x => ({ label: x.label, link: x.link, icon: x.key, segments: segmentsOf(x), tint: s.tint })) })),
+  { label: 'Temas', link: '/temas', icon: 'temas', tint: 'var(--green)',
+    // Each theme in its own colour (its square, its hover, its chosen fill), as the Temas page shows it.
+    items: THEMES.map(t => ({ label: t.label, link: '/tema/' + t.key, icon: '', segments: [] as string[], tint: t.color })) }
+];
+
+/** Phones: the app's tab bar at the bottom of the screen (home, the Acompanhar branch, Vota tu, Seguidos and search; Sobre and the
+ *  rest sit in the footer). On a phone there is no header at the top: the brand is Início, and Vota tu is the raised disc in the
+ *  middle (docs/design.md §10). Symbols from core/icon.component.ts; the chosen tab sits in a filled green square. */
+const TABS = [
+  { label: 'Início', link: '/', segments: [''], icon: 'inicio' },
+  { label: 'Acompanhar', link: '/acompanhar', segments: ACOMPANHAR, icon: 'acompanhar' },
+  { label: 'Vota tu!', link: '/vota-tu', segments: ['vota-tu'], icon: 'vota-tu', disc: true },
+  { label: 'Seguidos', link: '/seguir', segments: FOLLOW, icon: 'seguir' },
+  // Procurar still opens with the six themes above the search field; a theme page itself lights Acompanhar.
+  { label: 'Procurar', link: '/procurar', segments: ['procurar'], icon: 'procurar' }
+];
+
+/** The footer's pages: every way in, Sobre included (it left the header on 31-10-2026). */
+const FOOTER = [
+  { label: 'Início', link: '/' }, { label: 'Acompanhar', link: '/acompanhar' },
+  ...Object.values(SECTIONS).map(s => ({ label: s.label, link: s.hub })),
+  { label: 'Temas', link: '/temas' }, { label: 'Seguidos', link: '/seguir' }, { label: 'Vota tu', link: '/vota-tu' },
+  { label: 'Procurar', link: '/procurar' }, { label: 'Para empresas', link: '/empresas' }, { label: 'Sobre', link: '/sobre' }
+];
 
 /** The official files the site is built from, as their publishers name them. */
 const SOURCES = [
@@ -67,7 +82,7 @@ const SOURCES = [
 @Component({
   selector: 'vp-root',
   standalone: true,
-  imports: [DatePipe, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent, InfoComponent, SectionNavComponent, IconComponent],
+  imports: [DatePipe, NgTemplateOutlet, RouterOutlet, RouterLink, ReceiptPanelComponent, FlagsNoticeComponent, InfoComponent, SectionNavComponent, IconComponent],
   template: `
     <!-- Sticky: flag line, brand, menu and search stay on top; after a short scroll it shrinks to one slim row ("R" + mini flag). -->
     <a class="skip" href="#conteudo" (click)="$event.preventDefault(); main.focus()">Saltar para o conteúdo</a>
@@ -77,9 +92,35 @@ const SOURCES = [
     <header><div class="top">
       <a class="brand" routerLink="/" aria-label="Relator.pt, página inicial"><span class="initial">R</span><span class="rest">elator<span class="tld">.pt</span></span><span class="mark" aria-hidden="true"></span></a>
       <nav #nav id="site-menu" aria-label="Menu" [class.more]="navMore()" [class.open]="menuOpen()" (scroll)="onNavScroll()" (mouseleave)="placeFlag()">
-        @for (m of menu; track m.link) {
-          <a [routerLink]="m.link" [style.--sec]="m.tint" (mouseenter)="placeFlag($any($event.target))" [class.on]="m.segments.includes(section())" [attr.aria-current]="m.segments.includes(section()) ? 'page' : null">{{ m.label }}</a>
-        }
+        <a routerLink="/" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === ''" [attr.aria-current]="section() === '' ? 'page' : null">Início</a>
+        <!-- Acompanhar: a button that opens the panel with every section and its screens (docs/design.md §6.3), so no screen is
+             further than one click. Underlined on every page of the sections and of Temas. -->
+        <button #accBtn type="button" class="acc" aria-controls="acompanhar-panel" [attr.aria-expanded]="panelOpen()"
+                [class.on]="inAcompanhar()" [class.open]="panelOpen()" (click)="togglePanel()" (mouseenter)="placeFlag(accBtn)">
+          Acompanhar<span class="chev" aria-hidden="true"></span>
+        </button>
+        <div id="acompanhar-panel" class="acc-panel" [class.open]="panelOpen()" (focusout)="onPanelFocusOut($event)">
+          <div class="panel-in">
+            <div class="cols-4">
+              @for (c of panel; track c.link) {
+                <div class="pcol" [style.--sec]="c.tint">
+                  <a class="ph" [routerLink]="c.link" [class.here]="c.link === here()"><vp-icon [name]="c.icon" />{{ c.label }}</a>
+                  <ul>
+                    @for (x of c.items; track x.link) {
+                      <li><a [routerLink]="x.link" [style.--sec]="x.tint" [class.here]="x.segments.includes(section()) || isHere(x.link)" [attr.aria-current]="x.segments.includes(section()) ? 'page' : null">
+                        @if (x.icon) { <vp-icon [name]="x.icon" /> } @else { <span class="dot" aria-hidden="true"></span> }{{ x.label }}</a></li>
+                    }
+                  </ul>
+                </div>
+              }
+            </div>
+            <div class="pfoot">
+              <a routerLink="/acompanhar">Tudo em Acompanhar <span aria-hidden="true">›</span></a>
+              <a routerLink="/seguir"><vp-icon name="seguir" />O que segues <span aria-hidden="true">›</span></a>
+            </div>
+          </div>
+        </div>
+        <a routerLink="/seguir" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === 'seguir'" [attr.aria-current]="section() === 'seguir' ? 'page' : null">Seguidos</a>
       </nav>
       <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item. -->
       <a #play class="play" routerLink="/vota-tu" (click)="votaTuLobby.open()" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
@@ -95,7 +136,7 @@ const SOURCES = [
       </button>
     </div></header>
     </div></div>
-    <main #main id="conteudo" tabindex="-1" [class.load-failed]="loadError.failed()" [class.has-back]="!!back.crumbs() && !missing()">
+    <main #main id="conteudo" tabindex="-1" [style.--amount]="amount()" [style.--amount-strong]="amount() ? 'color-mix(in srgb, ' + amount() + ' 75%, var(--ink))' : null" [class.load-failed]="loadError.failed()" [class.has-back]="!!back.crumbs() && !missing()">
       @if (loadError.failed()) {
         <p class="load-error" role="alert">Não foi possível carregar os dados. Verifica a ligação e recarrega a página.</p>
       }
@@ -103,32 +144,42 @@ const SOURCES = [
            no files of its own (a landing page, Temas, Procurar, 404) shows when the last run read the official files. -->
       <div class="page-top">
         @if (verified(); as t) {
-          <span class="checked-row">
-            <a class="checked" routerLink="/sobre" fragment="fontes" [title]="checked.at() ? 'Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.' : 'Última recolha dos ficheiros oficiais. Ver todas as fontes.'"><span class="long">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</span><span class="short">Verificado a {{ t | date:'d MMM, HH:mm':'':'pt' }}</span></a>
-            <!-- How to check anything yourself: on every page, for whoever doubts a number (the landing text stays short). -->
-            <vp-info label="Como verificar">Todos os números vêm dos ficheiros públicos da Assembleia da República e do Tribunal Constitucional,
-              lidos diretamente. Cada «Fonte» abre o ficheiro, o campo e a regra de onde o número veio.</vp-info>
+          <span class="checked-row" [class.warn]="flags.items().length > 0">
+            <a class="checked" [class.stale]="isStale(t)" routerLink="/sobre" fragment="fontes" [title]="checked.at() ? 'Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.' : 'Última recolha dos ficheiros oficiais. Ver todas as fontes.'">Verificado a {{ t | date:'d MMM':'':'pt' }}</a>
+            <!-- How to check anything yourself: on every page, for whoever doubts a number (the landing text stays short).
+                 The exact time lives here, not on the line: the date is what is read at a glance. -->
+            <!-- The note on the data lives in the same pop-up (one thing to open, not three), with a small mark on the (i) when there is one. -->
+            <vp-info [label]="flags.items().length ? 'Sobre os dados' : 'Como verificar'">
+              <span class="v-line">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}. Todos os números vêm dos ficheiros públicos da Assembleia da República e do Tribunal Constitucional,
+              lidos diretamente. Cada «Fonte» abre o ficheiro, o campo e a regra de onde o número veio.</span>
+              <vp-flags-notice />
+            </vp-info>
           </span>
         }
-        <vp-flags-notice />
       </div>
-      <!-- The trail back: where it started, "…", one step back, this page ("Deputados › … › Ana › Rui"). It comes from the address (BackService). -->
-      @if (missing() ? null : back.crumbs(); as c) {
-        <nav class="page-back" aria-label="Caminho">
-          <!-- PC: the whole trail. Phones: only the step back ("‹ Partidos"); the page's own title sits right below. -->
-          <span class="trail">
-            <a [href]="c.root.url" (click)="goBack($event, c.root.url)">{{ c.root.label }}</a><span class="sep" aria-hidden="true">›</span>
-            @if (c.cut) { <span class="sep">…</span><span class="sep" aria-hidden="true">›</span> }
-            @if (c.prev; as p) { <a [href]="p.url" (click)="goBack($event, p.url)">{{ p.label }}</a><span class="sep" aria-hidden="true">›</span> }
-            <span aria-current="page">{{ back.current() }}</span>
-          </span>
-          @let step = c.prev ?? c.root;
-          <a class="step-back" [href]="step.url" (click)="goBack($event, step.url)"><span aria-hidden="true">‹</span> {{ step.label }}</a>
-        </nav>
+      <!-- The trail back: where it started, "…", one step back, this page ("Deputados › … › Ana › Rui"). It comes from the address (BackService).
+           One template, two homes: inside the section's card band when there is one (the strip takes it as [trail]), loose above the page otherwise. -->
+      <ng-template #trail>
+        @if (back.crumbs(); as c) {
+          <nav class="page-back" [class.in-strip]="!!strip()?.hosting()" aria-label="Caminho">
+            <!-- PC: the whole trail. Phones: only the step back ("‹ Partidos"); the page's own title sits right below. -->
+            <span class="trail">
+              <a [href]="c.root.url" (click)="goBack($event, c.root.url)">{{ c.root.label }}</a><span class="sep" aria-hidden="true">›</span>
+              @if (c.cut) { <span class="sep">…</span><span class="sep" aria-hidden="true">›</span> }
+              @if (c.prev; as p) { <a [href]="p.url" (click)="goBack($event, p.url)">{{ p.label }}</a><span class="sep" aria-hidden="true">›</span> }
+              <span aria-current="page">{{ back.current() }}</span>
+            </span>
+            @let step = c.prev ?? c.root;
+            <a class="step-back" [href]="step.url" (click)="goBack($event, step.url)"><span aria-hidden="true">‹</span> {{ step.label }}</a>
+          </nav>
+        }
+      </ng-template>
+      @if (!missing() && back.crumbs() && !strip()?.hosting()) {
+        <ng-container [ngTemplateOutlet]="trail" />
       }
       <!-- The section's screens as cards (Parlamento, Finanças, Influência): here and not in the pages, so the chosen card slides from one to the next. -->
       <!-- Not over a "não encontrado" (vp-not-found): there is no screen to be in. -->
-      <vp-section-nav [class.gone]="missing()" />
+      <vp-section-nav [class.gone]="missing()" [trail]="!missing() && back.crumbs() ? trail : null" />
       <router-outlet />
     </main>
     <footer><div class="foot">
@@ -145,10 +196,9 @@ const SOURCES = [
         <nav aria-label="Páginas">
           <h2>Páginas</h2>
           <ul>
-            @for (m of menu; track m.link) { <li><a [routerLink]="m.link">{{ m.label }}</a></li> }
-            <li><a routerLink="/vota-tu" (click)="votaTuLobby.open()">Vota tu</a></li>
-            <li><a routerLink="/procurar">Procurar</a></li>
-            <li><a routerLink="/empresas">Para empresas</a></li>
+            @for (m of footer; track m.link) {
+              <li><a [routerLink]="m.link" (click)="m.link === '/vota-tu' && votaTuLobby.open()">{{ m.label }}</a></li>
+            }
           </ul>
         </nav>
         <a class="phone-src" routerLink="/sobre" fragment="fontes">Fontes oficiais ›</a>
@@ -169,11 +219,12 @@ const SOURCES = [
         </div>
       </div>
     </div></footer>
-    <!-- Phones: the sections, Vota tu and search as an app's tab bar, always at hand (no header at the top on a phone). -->
+    <!-- Phones: the two branches, Seguidos and search as an app's tab bar, always at hand (no header at the top on a phone).
+         Vota tu! is the raised disc in the middle. -->
     <nav class="tabbar" aria-label="Secções">
       @for (t of tabs; track t.link) {
-        <a [routerLink]="t.link" (click)="t.link === '/vota-tu' && votaTuLobby.open()" [class.on]="t.segments.includes(section())" [attr.aria-current]="t.segments.includes(section()) ? 'page' : null">
-          <span class="ti" [style.--sec]="t.tint"><vp-icon [name]="t.icon" /></span><span>{{ t.label }}</span>
+        <a [routerLink]="t.link" [class.disc]="t.disc" (click)="t.disc && votaTuLobby.open()" [class.on]="t.segments.includes(section())" [attr.aria-current]="t.segments.includes(section()) ? 'page' : null">
+          <span class="ti"><vp-icon [name]="t.icon" /></span><span>{{ t.label }}</span>
         </a>
       }
     </nav>
@@ -217,14 +268,47 @@ const SOURCES = [
     .brand .mark { display: inline-block; width: 18px; height: 6px; margin-left: 8px; border-radius: 1px; background: linear-gradient(90deg, var(--green) 0 40%, var(--red) 40% 100%); }
     .compact .brand .mark { margin-left: 5px; }
     .top nav { display: flex; flex-wrap: wrap; gap: 4px; }
-    .top nav a { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--ink); text-decoration: none; padding: 10px 12px; border-bottom: 3px solid transparent; transition: padding .25s ease; }
-    .compact .top nav a { padding-block: 8px; }
-    .top nav a:hover { color: var(--green); }
-    /* The current section underlined in its own colour (sections.ts, docs/design.md §5); Início and Sobre stay green. */
-    .top nav a.on { color: var(--sec, var(--green)); border-bottom-color: var(--sec, var(--green)); font-weight: 600; }
+    /* The menu's own items (Início, the Acompanhar button, Seguidos); the panel's links are styled apart. */
+    .top nav > a, .top nav > .acc { font: 500 13px var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); text-decoration: none; padding: 10px 12px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; transition: padding .25s ease; }
+    .compact .top nav > a, .compact .top nav > .acc { padding-block: 8px; }
+    .top nav > a:hover, .top nav > .acc:hover, .top nav > .acc.open { color: var(--green); }
+    /* The current item underlined in the site green (docs/design.md §4.5: the sections' tints live one level down since 31-10-2026). */
+    .top nav > .on { color: var(--green); border-bottom-color: var(--green); font-weight: 600; }
+    .top nav > a:focus-visible, .top nav > .acc:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; border-radius: 4px; }
     .top nav { margin-left: auto; }
+    /* Acompanhar: a button with the dropdown's green chevron, which turns when the panel is open. */
+    .acc { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .acc .chev { width: 7px; height: 7px; border-right: 1.7px solid var(--green); border-bottom: 1.7px solid var(--green); transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease-move); }
+    .acc.open .chev { transform: translateY(1px) rotate(225deg); }
+    /* The Acompanhar panel: a white sheet under the whole header row, four columns (docs/design.md §6.3). */
+    .acc-panel { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 25; background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 12px 32px rgba(28, 38, 33, .16); }
+    .acc-panel.open { display: block; animation: panel-in .14s ease-out both; }
+    @keyframes panel-in { from { opacity: 0; transform: translateY(-4px); } }
+    @media (prefers-reduced-motion: reduce) { .acc-panel.open { animation: none; } .acc .chev { transition: none; } }
+    .panel-in { max-width: 1120px; margin: 0 auto; padding: 18px 20px 14px; }
+    .cols-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 24px; }
+    .pcol ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 1px; }
+    .pcol a { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 6px 10px; border-radius: 8px; color: var(--ink); font-size: 15px; text-decoration: none; transition: background-color .12s, color .12s; }
+    .pcol a vp-icon { font-size: 18px; color: var(--sec, var(--green)); }
+    .pcol a.ph { font-size: 16px; font-weight: 600; }
+    .pcol a.ph vp-icon { font-size: 21px; }
+    /* A theme has no symbol: a space of the symbol's width keeps its name in line with the screens beside it. */
+    .pcol .dot { flex: none; width: 18px; display: grid; place-items: center; }
+    .pcol .dot::before { content: ""; width: 11px; height: 11px; border-radius: 3px; background: var(--sec); }
+    /* Hover and the chosen line in the line's own colour (its section's tint, or its theme's colour; user's decision, 31-10-2026).
+       The text is that colour darkened a little, so the lighter theme colours still read as text. */
+    .pcol a { --txt: color-mix(in srgb, var(--sec, var(--green)) 78%, #000); }
+    .pcol a:hover { color: var(--txt); background: color-mix(in srgb, var(--sec, var(--green)) 6%, #fff); }
+    .pcol a:focus-visible { color: var(--txt); outline: 2px solid var(--sec, var(--green)); outline-offset: -2px; }
+    .pcol a.here { color: var(--txt); font-weight: 600; }
+    .pcol a.here:not(.ph) { background: color-mix(in srgb, var(--sec, var(--green)) 13%, #fff); }
+    .pfoot { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .pfoot a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border-radius: 8px; color: var(--green); font-size: 14px; font-weight: 600; text-decoration: none; }
+    .pfoot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .pfoot a:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
+    .pfoot vp-icon { font-size: 18px; }
     /* Just above the menu button's width: tighter items so the entries stay on one row. */
-    @media (max-width: 960px) { .top nav a { padding-inline: 7px; letter-spacing: .03em; } }
+    @media (max-width: 960px) { .top nav > a, .top nav > .acc { padding-inline: 7px; letter-spacing: .03em; } }
     /* "Vota tu": the one filled button in the header (the game's green), menu lettering, before the search. */
     .play {
       display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 6px; white-space: nowrap;
@@ -268,8 +352,15 @@ const SOURCES = [
       .burger { display: inline-flex; order: 3; }
       .top nav { display: none; order: 4; flex-basis: 100%; flex-direction: column; gap: 0; margin: 0; border-top: 1px solid var(--line); }
       .top nav.open { display: flex; }
-      .top nav a { padding: 12px 10px; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
-      .top nav a.on { border-bottom-color: var(--line); border-left-color: var(--sec, var(--green)); }
+      .top nav > a, .top nav > .acc { padding: 12px 10px; min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; }
+      .top nav > .acc { width: 100%; justify-content: space-between; text-align: left; }
+      .top nav > .on { border-bottom-color: var(--line); border-left-color: var(--green); }
+      /* Folded: the panel opens inside the list, under its row, as two columns of sections. */
+      .acc-panel { position: static; box-shadow: none; border-top: 0; border-bottom: 1px solid var(--line); }
+      .acc-panel.open { animation: none; }
+      .panel-in { padding: 6px 0 10px; }
+      .cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+      .pfoot { margin-top: 6px; }
     }
     /* Phones: a slimmer row and 16px side gutters. */
     @media (max-width: 640px) {
@@ -293,6 +384,12 @@ const SOURCES = [
     .checked { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); text-decoration: none; }
     .checked::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
     .checked:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    /* The dot is the freshness: green for a recent check, grey once the files have not been read for a few days. */
+    .checked.stale::before { background: var(--muted); }
+    /* A small, grey (i): the line is a whisper, the detail is for whoever asks. With a note on the data it turns dark, no coloured alarm. */
+    .checked-row vp-info { --i-box: 18px; --i-size: 13px; --i-color: var(--muted); margin-left: 0; }
+    .checked-row.warn vp-info { --i-color: var(--ink); }
+    .v-line { display: block; }
     .page-back { margin-bottom: 14px; font-size: 15px; }
     .page-back .trail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
     .page-back a { position: relative; color: var(--green); font-weight: 600; text-decoration: none; }
@@ -302,14 +399,20 @@ const SOURCES = [
     .page-back .sep { color: var(--muted); }
     .page-back [aria-current] { color: var(--muted); }
     .page-back .step-back { display: none; }
+    /* Inside the section's band the trail takes the place of its "PARLAMENTO ›" line: same small caps size, no margin of its own. */
+    .page-back.in-strip a { color: var(--sec, var(--green)); }
+    .page-back.in-strip { margin: 0; font-size: 13.5px; line-height: 1.4; padding-block: 2px; }
     @media (max-width: 560px) {
-      .page-top { margin-bottom: 6px; }
+      .page-top { justify-content: center; margin-top: 8px; margin-bottom: 6px; }
       .page-back { margin-bottom: 4px; }
       .page-back .trail { display: none; }
       /* One back link on phones, 44px tall to tap. */
       .page-back .step-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -2px; padding-right: 12px; }
       .page-back .step-back::before { display: none; }
       .page-back .step-back span { font-size: 20px; line-height: 1; }
+      /* In the band the 44px tap row is the band's top: no extra space above or below it. */
+      .page-back.in-strip { margin: 0; padding-block: 0; font-size: 15px; }
+      .page-back.in-strip .step-back { min-height: 40px; margin-left: -4px; }
     }
     .load-error { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--red); border-left-width: 4px; border-radius: 8px; background: var(--surface); font-size: 14px; }
     footer { background: var(--band); border-top: 1px solid var(--line); }
@@ -325,7 +428,7 @@ const SOURCES = [
     footer a { color: var(--muted); }
     footer a.brand { color: var(--ink); text-decoration: none; }
     .nowrap { white-space: nowrap; }
-    .checked .short, .phone-src, .tabbar { display: none; }
+    .phone-src, .tabbar { display: none; }
     /*
      * Phones: an app's frame. The sections live in a tab bar at the bottom (so the header drops the magnifier and the menu button:
      * brand and Vota tu only); the "verified" note is one short line; the footer keeps its pages and points to the sources page.
@@ -336,7 +439,7 @@ const SOURCES = [
       /* No header at the top: brand and Vota tu live in the tab bar, so the page and its sticky bars start at the top edge. */
       .slot { display: none; }
       main { padding-top: env(safe-area-inset-top); }
-      .tabbar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      .tabbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
         padding-bottom: env(safe-area-inset-bottom); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
         border-top: 1px solid var(--line); }
       .tabbar a { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 56px; padding: 6px 0 5px; color: var(--muted);
@@ -344,15 +447,24 @@ const SOURCES = [
       /* A thin outline is hard to see in the bar's grey: the chosen tab gets a filled square in its section's colour, the symbol in white. */
       .tabbar .ti { display: grid; place-items: center; width: 40px; height: 28px; border-radius: 9px; font-size: 22px; transition: background-color .15s, color .15s; }
       .tabbar a.on { color: var(--ink); }
-      .tabbar a.on .ti { background: var(--sec); color: #fff; --icon-stroke: 1.9; }
+      .tabbar a.on .ti { background: var(--green); color: #fff; --icon-stroke: 1.9; }
       .tabbar a:active { background: var(--band); }
+      /* Vota tu!: the raised green disc in the middle (docs/design.md §10), half above the bar, a white ring around it so it reads
+         over any page; its name stays under it in green. Chosen, the disc darkens. */
+      .tabbar a.disc { color: var(--green); }
+      .tabbar a.disc .ti { width: 52px; height: 52px; margin-top: -24px; border-radius: 50%; font-size: 26px; background: var(--game); color: var(--game-ink); --icon-stroke: 1.9;
+        box-shadow: 0 0 0 4px var(--bg), 0 6px 16px rgba(4, 106, 56, .28); transition: background-color .15s, transform .15s var(--ease-move); }
+      .tabbar a.disc.on { color: var(--green); }
+      .tabbar a.disc.on .ti { background: var(--game-2); }
+      .tabbar a.disc:active { background: none; }
+      .tabbar a.disc:active .ti { transform: scale(.95); }
+      .tabbar a.disc:focus-visible { outline: none; }
+      .tabbar a.disc:focus-visible .ti { box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px var(--green); }
       footer { padding-bottom: var(--tabbar-h); }
     }
-    /* The smallest phones: six names in 320px, a little tighter so "Parlamento" and "Finanças" never touch. */
+    /* The smallest phones: five names in 320px, a little tighter so "Acompanhar" and its neighbours never touch. */
     @media (max-width: 360px) { .tabbar a { padding-inline: 1px; font-size: 10px; letter-spacing: -.015em; } }
     @media (max-width: 560px) {
-      .checked .long { display: none; }
-      .checked .short { display: inline; }
       .foot { padding-block: 24px 28px; }
       .cols { gap: 18px; }
       footer nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -365,12 +477,16 @@ const SOURCES = [
 })
 export class AppComponent {
   readonly loadError = inject(LoadErrorService);
-  readonly menu = MENU;
+  readonly panel = PANEL;
   readonly tabs = TABS;
+  readonly footer = FOOTER;
   readonly back = inject(BackService);
   readonly votaTuLobby = inject(VotaTuLobbyService);
   readonly checked = inject(PageCheckedService);
+  readonly flags = inject(FlagsService);
   readonly missing = inject(PageMissing).on;
+  /** The card strip, to know whether it is the one holding the trail (see the #trail template). */
+  readonly strip = viewChild(SectionNavComponent);
   private readonly canonical = canonicalUrls();
 
   /** Same-site link: let the router handle it (plain clicks only; Ctrl/middle click opens a tab as usual). */
@@ -382,14 +498,25 @@ export class AppComponent {
   readonly sources = SOURCES;
   readonly arOpenData = AR_PAGES + 'dadosabertos.aspx';
 
-  /** First path segment of the current page ('' on the home page). */
-  readonly section = toSignal(
+  /** The current page's path, without filters or tab ("/tema/social/votacoes"). */
+  readonly here = toSignal(
     inject(Router).events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd),
-      map(e => e.urlAfterRedirects.split(/[?#]/)[0].split('/')[1] ?? '')
+      map(e => e.urlAfterRedirects.split(/[?#]/)[0])
     ),
-    { initialValue: '' }
+    { initialValue: '/' }
   );
+  /** First path segment of the current page ('' on the home page). */
+  readonly section = computed(() => this.here().split('/')[1] ?? '');
+  /** Any page of the Acompanhar branch: its menu entry and its tab light up. */
+  /** Inside a section, an amount bar takes the section's colour (docs/design.md §4.5); elsewhere --green-2 from :root. */
+  readonly amount = computed(() => { const k = sectionOf(this.section()); return k ? SECTIONS[k].amount : null; });
+  readonly inAcompanhar = computed(() => ACOMPANHAR.includes(this.section()));
+  /** A panel line marks the page the reader is on, or a page under it (a theme's screens under the theme). */
+  isHere(link: string): boolean {
+    const p = this.here();
+    return p === link || p.startsWith(link + '/');
+  }
 
   private readonly router = inject(Router);
   private readonly zone = inject(NgZone);
@@ -411,16 +538,39 @@ export class AppComponent {
   /** Phones: the menu list under the header is open (burger button). Closes on navigation and Escape. */
   readonly menuOpen = signal(false);
 
+  /** The Acompanhar panel is open (docs/design.md §6.3). Closes on Escape, a click outside, focus leaving it, and navigation. */
+  readonly panelOpen = signal(false);
+  private readonly accBtn = viewChild.required<ElementRef<HTMLElement>>('accBtn');
+
+  togglePanel(): void {
+    this.panelOpen.set(!this.panelOpen());
+  }
+
+  /** Escape closes the panel first (focus back on its button when it was inside), then the folded menu. */
   @HostListener('document:keydown.escape')
   closeMenu(): void {
+    if (this.panelOpen()) {
+      const btn = this.accBtn().nativeElement;
+      const inside = !!document.activeElement?.closest('#acompanhar-panel') || document.activeElement === btn;
+      this.panelOpen.set(false);
+      if (inside) btn.focus();
+      return;
+    }
     this.menuOpen.set(false);
   }
 
-  /** Phones: a tap anywhere outside the open menu (and its button) closes it. */
+  /** A click anywhere outside the open menu (and its button), or outside the open panel (and its button), closes it. */
   @HostListener('document:click', ['$event'])
   closeMenuOutside(e: Event): void {
     const el = e.target as Element | null;
+    if (this.panelOpen() && !el?.closest?.('#acompanhar-panel, .acc')) this.panelOpen.set(false);
     if (this.menuOpen() && !el?.closest?.('#site-menu, .burger')) this.menuOpen.set(false);
+  }
+
+  /** Keyboard: tabbing out of the panel (to anything but its own button) closes it. */
+  onPanelFocusOut(e: FocusEvent): void {
+    const to = e.relatedTarget as Element | null;
+    if (to && !to.closest('#acompanhar-panel') && to !== this.accBtn().nativeElement) this.panelOpen.set(false);
   }
 
   constructor() {
@@ -431,6 +581,7 @@ export class AppComponent {
     // After each navigation the underlined item has changed: bring it into view in the menu, move the split under it.
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => setTimeout(() => {
       this.menuOpen.set(false);
+      this.panelOpen.set(false);
       this.revealActive();
       this.placeFlag();
     }));
@@ -503,7 +654,7 @@ export class AppComponent {
   /** Phones: scroll the menu so the current page's item is visible. */
   private revealActive(): void {
     const n = this.nav().nativeElement;
-    const a = n.querySelector<HTMLElement>('a.on');
+    const a = n.querySelector<HTMLElement>(':scope > .on');
     if (!a || n.scrollWidth <= n.clientWidth) return;
     if (a.offsetLeft < n.scrollLeft || a.offsetLeft + a.offsetWidth > n.scrollLeft + n.clientWidth) {
       n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2;
@@ -514,7 +665,7 @@ export class AppComponent {
   /** Puts the split under the middle of `el`, else of the current page's menu item (the search on /procurar, the Vota tu button on /vota-tu). */
   placeFlag(el?: Element | null): void {
     const target = el
-      ?? this.nav().nativeElement.querySelector('a.on')
+      ?? this.nav().nativeElement.querySelector(':scope > .on')
       ?? (this.section() === 'procurar' ? this.searchLink().nativeElement : null)
       ?? (this.section() === 'vota-tu' ? this.playLink().nativeElement : null);
     if (!target) { this.split.set(null); return; }
@@ -527,4 +678,9 @@ export class AppComponent {
   readonly generatedAt = toSignal(inject(PartiesService).file$.pipe(map(f => f.generatedAt)), { initialValue: null });
   /** The date on the page-top line and in the footer: the page's own check (vp-checked), else when the last run read the files. */
   readonly verified = computed(() => this.checked.at() ?? this.generatedAt());
+
+  /** Not read for three days: the run is overdue, so the dot stops saying "fresh". */
+  isStale(at: string | number | Date): boolean {
+    return Date.now() - new Date(at).getTime() > 3 * 24 * 3600 * 1000;
+  }
 }

@@ -8,7 +8,7 @@ import { RevealDirective } from '../reveal.directive';
  * not a thing to open (the grey "Todos os outros"): never clickable, never lit as a choice.
  */
 export interface FlowNode { key: string; label: string; value: number; text: string; sub?: string; color?: string; passive?: boolean }
-/** One ribbon between nodes of two neighbouring columns; `tone` 0..1 turns it from green to brick (how much of it is a warning, e.g. direct awards). */
+/** One ribbon between nodes of two neighbouring columns; `tone` 0..1 turns it from the amount colour to brick (how much of it is a warning, e.g. direct awards). */
 export interface FlowLink { l: string; r: string; value: number; tone?: number; title?: string; color?: string }
 export interface FlowPick { side: 'l' | 'm' | 'r'; key: string }
 
@@ -19,7 +19,8 @@ const W = 1100, NODE_W = 14, GAP = 8, MIN_H = 30, SIDE = 320, SIDE_PER = 90;
 /** The grey of "Todos os outros", for nodes and their ribbons. */
 export const FLOW_REST = THEME_GREY;
 const cut = (s: string, n: number): string => s.length > n ? s.slice(0, n - 1) + '…' : s;
-const mix = (a: number[], b: number[], t: number): string => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+/** A ribbon's colour: the page's amount colour (--amount, the section tint; docs/design.md §4.5), turned toward --warn by `t`. */
+const tone = (t: number): string => `color-mix(in srgb, var(--amount), var(--warn) ${Math.round(100 * t)}%)`;
 /** A band from [a0, a1] at x1 to [b0, b1] at x2, curving at the middle. */
 const band = (x1: number, a0: number, a1: number, x2: number, b0: number, b1: number): string => {
   const mx = (x1 + x2) / 2;
@@ -44,20 +45,20 @@ const band = (x1: number, a0: number, a1: number, x2: number, b0: number, b1: nu
     <svg [attr.viewBox]="'0 0 ' + W + ' ' + H()" role="img" [attr.aria-label]="label()" [class.dim]="!!lit() || !!hoverRib()">
       <g class="ribs">
         @for (r of ribbons(); track r.key; let i = $index) {
-          <path class="rib" [class.shut]="!r.opens" [class.live]="hoverRib() ? hoverRib() === r.key : r.live" [attr.d]="r.d" [attr.fill]="r.color" [style.--i]="i"
+          <path class="rib" [class.shut]="!r.opens" [class.live]="hoverRib() ? hoverRib() === r.key : r.live" [attr.d]="r.d" [style.fill]="r.color" [style.--i]="i"
                 (pointerenter)="hoverRib.set(r.key)" (pointerleave)="hoverRib.set(null)" (click)="ribbonPick(r)"><title>{{ r.title }}</title></path>
         }
       </g>
       <!-- SVG has no z-index: the lit ribbons are drawn again over the rest (fading in and out), so the pointed one is always on top. -->
       <g>
         @for (r of ribbons(); track r.key) {
-          <path class="rib-top" [class.shut]="!r.opens" [class.live]="hoverRib() ? hoverRib() === r.key : r.live" [attr.d]="r.d" [attr.fill]="r.color"
+          <path class="rib-top" [class.shut]="!r.opens" [class.live]="hoverRib() ? hoverRib() === r.key : r.live" [attr.d]="r.d" [style.fill]="r.color"
                 (pointerenter)="hoverRib.set(r.key)" (pointerleave)="hoverRib.set(null)" (click)="ribbonPick(r)"><title>{{ r.title }}</title></path>
         }
       </g>
       <!-- The pointed ribbon's thread back to the left (trace): only its own width of the band that feeds it. -->
       @if (trace(); as t) {
-        <g class="trace">@for (p of t.paths; track $index) { <path class="rib-trace" [attr.d]="p" [attr.fill]="t.color" /> }</g>
+        <g class="trace">@for (p of t.paths; track $index) { <path class="rib-trace" [attr.d]="p" [style.fill]="t.color" /> }</g>
       }
       <g>
         @for (n of nodes(); track n.side + n.key) { <ng-container *ngTemplateOutlet="nodeTpl; context: { n: n }" /> }
@@ -96,7 +97,7 @@ const band = (x1: number, a0: number, a1: number, x2: number, b0: number, b1: nu
     .nd.passive { cursor: default; }
     /* A ribbon between two passive ends (a company's fan to one with no page) opens nothing: no hand. */
     .rib.shut, .rib-top.shut { cursor: default; }
-    .nd rect { fill: var(--green-2); transition: fill .35s ease .09s; }
+    .nd rect { fill: var(--amount); transition: fill .35s ease .09s; }
     .nd text { font-size: 13px; font-weight: 600; fill: var(--ink); } .nd text.v, .nd tspan.v { font-weight: 400; font-size: 11.5px; fill: var(--muted); }
     .nd tspan.v { font-size: 12.5px; }
     /* A middle label sits over the ribbons that leave its node: a halo of the page colour keeps it readable. */
@@ -208,7 +209,7 @@ export class FlowComponent {
         out.push({
           key: ls + k.l + '>' + rs + k.r, l: k.l, r: k.r, ls, rs, live, opens: !!this.ribbonTarget({ l: k.l, r: k.r, ls, rs }), title: k.title ?? `${a.label} → ${b.label}`,
           d: band(x1, a0, a1, x2, b0, b1), x1, x2, a0, a1, b0, b1,
-          color: k.color ?? mix([102, 148, 103], [154, 75, 43], Math.max(0, Math.min(1, k.tone ?? 0)))
+          color: k.color ?? tone(Math.max(0, Math.min(1, k.tone ?? 0)))
         });
       }
     });

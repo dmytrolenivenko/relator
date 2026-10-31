@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acompanhar · cartões no telemóvel · opções</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#fff; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --green:#046A38; --green-soft:#EEF5F0;
+  --p:#5A6E86; --pb:#F3F5F8; --f:#6B5D49; --fb:#F7F5F0; --i:#5F5168; --ib:#F6F4F7; --t:#4A7F63; --tb:#EEF5F0; --s:#8A6D2F; --sb:#F8F4EA;
+  --sans:'Schibsted Grotesk', system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:var(--sans); color:var(--ink); background:#ECEFED; line-height:1.4; }
+.top { position:sticky; top:0; z-index:5; background:rgba(236,239,237,.95); padding:10px 16px; border-bottom:1px solid var(--line); display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.top b { font-size:13px; margin-right:6px; }
+.top button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:6px 12px; font:600 13px var(--sans); color:var(--muted); cursor:pointer; }
+.top button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+.stage { display:flex; flex-direction:column; align-items:center; padding:18px 12px 60px; gap:12px; }
+.why { max-width:390px; font-size:13px; color:var(--muted); margin:0; }
+.why b { color:var(--ink); }
+.phone { width:390px; max-width:100%; background:#fff; border-radius:22px; padding:18px 16px 24px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.phone h1 { margin:0 0 6px; font-size:34px; letter-spacing:-.02em; }
+.lede { margin:0 0 16px; color:var(--muted); font-size:15px; }
+.opt { display:none; } body[data-o="A"] .A, body[data-o="B"] .B, body[data-o="C"] .C, body[data-o="D"] .D { display:block; }
+a { text-decoration:none; color:inherit; display:block; }
+svg { width:1em; height:1em; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.chev { color:var(--muted); font-size:20px; }
+
+/* A: the number is the card */
+.A .grid { display:grid; gap:10px; }
+.A .c { border:1px solid var(--line); border-radius:18px; padding:14px 16px; background:#fff; transition:transform .1s; }
+.A .c:active { transform:scale(.985); }
+.A .c .h { display:flex; align-items:center; gap:8px; font-size:15px; font-weight:600; color:var(--c); }
+.A .c .h svg { font-size:20px; } .A .c .h .chev { margin-left:auto; }
+.A .c .n { white-space:nowrap; margin-top:4px; font-size:40px; font-weight:700; letter-spacing:-.03em; line-height:1.05; }
+.A .c .l { color:var(--muted); font-size:14px; }
+.A .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.A .two .n { font-size:32px; }
+
+/* B: compact rows, everything in one screen */
+.B .list { border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+.B .r { display:flex; align-items:center; gap:12px; padding:13px 14px; background:#fff; border-top:1px solid var(--line); }
+.B .r:first-child { border-top:0; } .B .r:active { background:#F5F7F5; }
+.B .ic { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--bg2); color:var(--c); font-size:22px; flex:none; }
+.B .t { flex:1; min-width:0; }
+.B .t b { display:block; font-size:17px; font-weight:600; }
+.B .t span { color:var(--muted); font-size:13.5px; }
+.B .v { font-size:22px; font-weight:700; letter-spacing:-.02em; text-align:right; }
+
+/* C: tinted band + a tiny picture of the number */
+.C .grid { display:grid; gap:12px; }
+.C .c { border-radius:18px; overflow:hidden; background:var(--bg2); border:1px solid color-mix(in srgb, var(--c) 18%, transparent); }
+.C .c:active { transform:scale(.985); }
+.C .top2 { display:flex; align-items:center; gap:8px; padding:12px 16px 0; color:var(--c); font-weight:600; font-size:16px; }
+.C .top2 svg { font-size:20px; } .C .top2 .chev { margin-left:auto; color:var(--c); }
+.C .body { display:flex; align-items:flex-end; justify-content:space-between; gap:10px; padding:6px 16px 14px; }
+.C .n { white-space:nowrap; font-size:34px; font-weight:700; letter-spacing:-.03em; line-height:1; }
+.C .l { color:var(--muted); font-size:13.5px; margin-top:4px; }
+.C .viz { width:120px; height:46px; flex:none; color:var(--c); }
+.C .bar { height:10px; border-radius:5px; background:color-mix(in srgb, var(--c) 18%, #fff); overflow:hidden; display:flex; width:120px; }
+.C .bar i { display:block; height:100%; }
+.C .dots { display:grid; grid-template-columns:repeat(10, 1fr); gap:4px; width:120px; }
+.C .dots i { aspect-ratio:1; border-radius:50%; background:color-mix(in srgb, var(--c) 22%, #fff); } .C .dots i.on { background:var(--c); }
+.C .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.C .pair .n { font-size:30px; } .C .pair .body { flex-direction:column; align-items:flex-start; }
+
+/* D: icon tiles, a grid of five */
+.D .g3 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.D .tile { border-radius:20px; padding:16px 14px 14px; background:var(--bg2); min-height:150px; display:flex; flex-direction:column; transition:transform .1s; }
+.D .tile:active { transform:scale(.97); }
+.D .tile.wide { grid-column:1 / -1; min-height:0; flex-direction:row; align-items:center; gap:14px; }
+.D .big { width:46px; height:46px; border-radius:14px; background:#fff; color:var(--c); display:grid; place-items:center; font-size:26px; flex:none; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+.D .nm { margin-top:auto; font-weight:600; font-size:17px; color:var(--c); }
+.D .n { white-space:nowrap; font-size:24px; font-weight:700; letter-spacing:-.02em; line-height:1.1; margin-top:12px; }
+.D .l { font-size:13px; color:var(--muted); }
+.D .tile.wide .n { margin:0; } .D .tile.wide .nm { margin:0; } .D .tile.wide .tx { flex:1; }
+</style>
+</head>
+<body data-o="A">
+<div class="top"><b>Acompanhar · telemóvel</b>
+  <button data-o="A" class="on">A · O número é o cartão</button><button data-o="B">B · Linhas curtas</button><button data-o="C">C · Faixa com mini-gráfico</button><button data-o="D">D · Mosaico de ícones</button>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="parl" viewBox="0 0 24 24"><path d="M3 19h18M5 19v-6a7 7 0 0 1 14 0v6M9 19v-5a3 3 0 0 1 6 0v5"/></symbol>
+<symbol id="eur" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9a4 4 0 1 0 0 6M8 11h5M8 13.5h5"/></symbol>
+<symbol id="inf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.7 5.7 0 0 0 0 8M16 8a5.7 5.7 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="tem" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+<symbol id="seg" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="ch" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+</defs></svg>
+
+<div class="stage">
+<!-- ============ A ============ -->
+<div class="opt A">
+  <p class="why"><b>A.</b> Sem a pergunta e sem a frase de rodapé: nome, o número grande, três palavras. Temas e Seguidos ficam lado a lado, em pequeno.</p>
+  <div class="phone"><h1>Acompanhar</h1><p class="lede">Parlamento, dinheiro público e quem é ouvido.</p>
+    <div class="grid">
+      <a href="#" class="c" style="--c:var(--p)"><div class="h"><svg><use href="#parl"/></svg>Quem decide<svg class="chev"><use href="#ch"/></svg></div><div class="n">1235</div><div class="l">votações nesta legislatura</div></a>
+      <a href="#" class="c" style="--c:var(--f)"><div class="h"><svg><use href="#eur"/></svg>Quem paga<svg class="chev"><use href="#ch"/></svg></div><div class="n">104,2 mil M€</div><div class="l">Orçamento de 2026</div></a>
+      <a href="#" class="c" style="--c:var(--i)"><div class="h"><svg><use href="#inf"/></svg>Quem influencia<svg class="chev"><use href="#ch"/></svg></div><div class="n">5</div><div class="l">leis abertas a contributos</div></a>
+      <div class="two">
+        <a href="#" class="c" style="--c:var(--t)"><div class="h"><svg><use href="#tem"/></svg>Temas</div><div class="n">6</div><div class="l">um assunto de cada vez</div></a>
+        <a href="#" class="c" style="--c:var(--s)"><div class="h"><svg><use href="#seg"/></svg>Seguidos</div><div class="n">0</div><div class="l">ainda ninguém</div></a>
+      </div>
+    </div></div>
+</div>
+
+<!-- ============ B ============ -->
+<div class="opt B">
+  <p class="why"><b>B.</b> Uma lista, uma linha por secção: ícone com cor, nome, número à direita. Cabem as cinco no ecrã sem deslizar. O mais calmo.</p>
+  <div class="phone"><h1>Acompanhar</h1><p class="lede">Parlamento, dinheiro público e quem é ouvido.</p>
+    <div class="list">
+      <a href="#" class="r" style="--c:var(--p);--bg2:var(--pb)"><div class="ic"><svg><use href="#parl"/></svg></div><div class="t"><b>Quem decide</b><span>votações</span></div><div class="v">1235</div><svg class="chev"><use href="#ch"/></svg></a>
+      <a href="#" class="r" style="--c:var(--f);--bg2:var(--fb)"><div class="ic"><svg><use href="#eur"/></svg></div><div class="t"><b>Quem paga</b><span>Orçamento 2026</span></div><div class="v">104,2 mil M€</div><svg class="chev"><use href="#ch"/></svg></a>
+      <a href="#" class="r" style="--c:var(--i);--bg2:var(--ib)"><div class="ic"><svg><use href="#inf"/></svg></div><div class="t"><b>Quem influencia</b><span>leis abertas</span></div><div class="v">5</div><svg class="chev"><use href="#ch"/></svg></a>
+      <a href="#" class="r" style="--c:var(--t);--bg2:var(--tb)"><div class="ic"><svg><use href="#tem"/></svg></div><div class="t"><b>Temas</b><span>um de cada vez</span></div><div class="v">6</div><svg class="chev"><use href="#ch"/></svg></a>
+      <a href="#" class="r" style="--c:var(--s);--bg2:var(--sb)"><div class="ic"><svg><use href="#seg"/></svg></div><div class="t"><b>Seguidos</b><span>o que mudou</span></div><div class="v">0</div><svg class="chev"><use href="#ch"/></svg></a>
+    </div></div>
+</div>
+
+<!-- ============ C ============ -->
+<div class="opt C">
+  <p class="why"><b>C.</b> Cada secção com a sua cor suave e um mini-gráfico do próprio número: pontos para as leis abertas, barra para o Orçamento, pulsação para as votações. Mais “vivo”, ainda poucas palavras.</p>
+  <div class="phone"><h1>Acompanhar</h1><p class="lede">Parlamento, dinheiro público e quem é ouvido.</p>
+    <div class="grid">
+      <a href="#" class="c" style="--c:var(--p);--bg2:var(--pb)"><div class="top2"><svg><use href="#parl"/></svg>Quem decide<svg class="chev"><use href="#ch"/></svg></div>
+        <div class="body"><div><div class="n">1235</div><div class="l">votações</div></div>
+          <svg class="viz" viewBox="0 0 120 46"><g fill="currentColor" stroke="none"><rect x="2" y="26" width="8" height="20" rx="2" opacity=".35"/><rect x="16" y="16" width="8" height="30" rx="2" opacity=".5"/><rect x="30" y="22" width="8" height="24" rx="2" opacity=".4"/><rect x="44" y="8" width="8" height="38" rx="2" opacity=".7"/><rect x="58" y="14" width="8" height="32" rx="2" opacity=".55"/><rect x="72" y="4" width="8" height="42" rx="2"/><rect x="86" y="18" width="8" height="28" rx="2" opacity=".6"/><rect x="100" y="10" width="8" height="36" rx="2" opacity=".8"/></g></svg></div></a>
+      <a href="#" class="c" style="--c:var(--f);--bg2:var(--fb)"><div class="top2"><svg><use href="#eur"/></svg>Quem paga<svg class="chev"><use href="#ch"/></svg></div>
+        <div class="body"><div><div class="n">104,2 mil M€</div><div class="l">Orçamento 2026</div></div>
+          <div class="bar" style="width:90px"><i style="width:46%;background:var(--c)"></i><i style="width:24%;background:var(--c);opacity:.6"></i><i style="width:14%;background:var(--c);opacity:.35"></i></div></div></a>
+      <a href="#" class="c" style="--c:var(--i);--bg2:var(--ib)"><div class="top2"><svg><use href="#inf"/></svg>Quem influencia<svg class="chev"><use href="#ch"/></svg></div>
+        <div class="body"><div><div class="n">5</div><div class="l">leis abertas hoje</div></div>
+          <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div></a>
+      <div class="pair">
+        <a href="#" class="c" style="--c:var(--t);--bg2:var(--tb)"><div class="top2"><svg><use href="#tem"/></svg>Temas</div><div class="body"><div><div class="n">6</div><div class="l">temas</div></div></div></a>
+        <a href="#" class="c" style="--c:var(--s);--bg2:var(--sb)"><div class="top2"><svg><use href="#seg"/></svg>Seguidos</div><div class="body"><div><div class="n">0</div><div class="l">seguidos</div></div></div></a>
+      </div>
+    </div></div>
+</div>
+
+<!-- ============ D ============ -->
+<div class="opt D">
+  <p class="why"><b>D.</b> Mosaico: ícone grande em cima, número, nome em baixo. As três secções em 2+1 e as duas formas de atravessar numa faixa larga. Lê-se como um ecrã de aplicação.</p>
+  <div class="phone"><h1>Acompanhar</h1><p class="lede">Parlamento, dinheiro público e quem é ouvido.</p>
+    <div class="g3">
+      <a href="#" class="tile" style="--c:var(--p);--bg2:var(--pb)"><div class="big"><svg><use href="#parl"/></svg></div><div class="n">1235</div><div class="l">votações</div><div class="nm">Quem decide</div></a>
+      <a href="#" class="tile" style="--c:var(--f);--bg2:var(--fb)"><div class="big"><svg><use href="#eur"/></svg></div><div class="n">104,2 mil M€</div><div class="l">Orçamento 2026</div><div class="nm">Quem paga</div></a>
+      <a href="#" class="tile wide" style="--c:var(--i);--bg2:var(--ib)"><div class="big"><svg><use href="#inf"/></svg></div><div class="tx"><div class="nm">Quem influencia</div><div class="l">leis abertas a contributos hoje</div></div><div class="n">5</div></a>
+      <a href="#" class="tile" style="--c:var(--t);--bg2:var(--tb);min-height:120px"><div class="big"><svg><use href="#tem"/></svg></div><div class="nm">Temas</div><div class="l">6 assuntos</div></a>
+      <a href="#" class="tile" style="--c:var(--s);--bg2:var(--sb);min-height:120px"><div class="big"><svg><use href="#seg"/></svg></div><div class="nm">Seguidos</div><div class="l">ainda ninguém</div></a>
+    </div></div>
+</div>
+</div>
+<script>
+document.querySelectorAll('.top button').forEach(b => b.onclick = () => {
+  document.body.dataset.o = b.dataset.o;
+  document.querySelectorAll('.top button').forEach(x => x.classList.toggle('on', x === b));
+});
+document.querySelectorAll('a[href="#"]').forEach(a => a.onclick = e => e.preventDefault());
+</script>
+</body>
+</html>

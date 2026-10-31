@@ -156,7 +156,8 @@ const LEADS = {
   '/': ['/parlamento', '/financas', '/influencia', '/vota-tu', '/sobre'],
   '/parlamento': ['/partidos', '/deputados', '/votacoes', '/iniciativas', '/vota-tu'],
   '/financas': ['/orcamento', '/contratos', '/concorrencia', '/mercado'],
-  '/influencia': ['/leis', '/em-discussao', '/audicoes', '/audiencias', '/registo-ue', '/lei-do-lobby']
+  '/influencia': ['/leis', '/em-discussao', '/audicoes', '/audiencias', '/registo-ue', '/lei-do-lobby'],
+  '/acompanhar': ['/parlamento', '/financas', '/influencia']
 };
 
 /** @param extras per list page, the links to its records: { '/partidos': [[path, text], …], … } */

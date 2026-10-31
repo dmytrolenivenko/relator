@@ -7,16 +7,16 @@ import { noIndex, pageTitle } from '../../core/page-title';
 import { partyDescription } from '../../core/seo-text';
 import { TermComponent } from '../../core/glossary/term.component';
 import { InfoComponent } from '../../core/info.component';
-import { ActivityFile, Initiative, PartyActivity } from '../../core/models/activity.models';
+import { Initiative, PartyActivity } from '../../core/models/activity.models';
 import { Position, Vote } from '../../core/models/vote.models';
 import { VotesService } from '../../core/votes.service';
-import { POSITION_LABEL, ptDate, voteItems } from '../votes/vote-receipts';
+import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { PartiesService } from '../../core/parties.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { BIO_URL, GROUPS_URL, REGISTER_URL, partyCardItems, registerDate } from '../../core/provenance/party-receipts';
-import { allyItems, closestItems, contestedItems, lawItems, profileItems, proposalItems } from './activity-receipts';
+import { closestItems, contestedItems, lawItems, profileItems, proposalItems } from './activity-receipts';
 import { InitiativeListComponent } from './initiative-list.component';
 import { PartyThemesComponent } from './party-themes.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
@@ -212,16 +212,7 @@ export class PartyComponent {
     return x ? (this.allyTab() === 'diff' ? x.diff : x.same).slice(0, this.allyLimit()) : [];
   });
 
-  allyVoteItems(f: ActivityFile, code: string, x: { other: string; diff: Vote[]; same: Vote[] }): ReceiptItem[] {
-    return [{
-      label: `${code} e ${x.other}: votações que contam`,
-      value: `${x.diff.length} em sentido diferente + ${x.same.length} no mesmo sentido = ${x.diff.length + x.same.length}`,
-      src: f.src.allies
-    }];
-  }
-
   readonly positionLabel = POSITION_LABEL;
-  readonly voteItems = voteItems;
 
   /** The rows behind the old "Maior / Menor" sentence: a small tag on the highest and lowest percentage (ties tagged too). */
   rankTag(party: string): { label: string; title: string } | null {
@@ -271,10 +262,20 @@ export class PartyComponent {
   readonly closestItems = closestItems;
   readonly proposalItems = proposalItems;
   readonly lawItems = lawItems;
-  readonly allyItems = allyItems;
   readonly contestedItems = contestedItems;
 
-  readonly identityItems = computed(() => { const p = this.party(); return p ? partyCardItems(p) : []; });
+  /** The page header and its figures strip are one card: one receipt for all of it (docs/design.md §7.8). */
+  readonly headItems = computed((): ReceiptItem[] => {
+    const p = this.party();
+    if (!p) return [];
+    const items = partyCardItems(p);
+    if (p.leader) items.push({ label: 'Líder parlamentar', value: p.leader.value ?? this.noLeader, src: p.leader.src, verifyUrl: this.bio(p.leaderId) });
+    const f = this.activityFile(), a = this.activity();
+    if (p.inParliament && f && a && a.laws.genPercentage !== null) items.push(...lawItems(f, p.code, a).slice(0, 2));
+    const gap = this.gap(), gapSrc = this.gapSrc();
+    if (gap.length && gapSrc) items.push({ label: 'Lugares não contados', value: String(gap.length), src: gapSrc, verifyUrl: this.bio(gap[0].id) });
+    return items;
+  });
 
   readonly groupsUrl = GROUPS_URL;
   readonly registerDate = registerDate;

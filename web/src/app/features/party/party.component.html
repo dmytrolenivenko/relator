@@ -6,15 +6,14 @@
       @else { <span>{{ p.code }}</span> }
     </div>
     <div class="title">
-      <span class="code">{{ p.code }} <vp-src [items]="identityItems()" [title]="p.name.value" /></span>
+      <!-- One receipt for the header and the figures strip under it (docs/design.md §7.8). -->
+      <span class="code">{{ p.code }} <vp-src [items]="headItems()" [title]="p.name.value" /></span>
       <h1>{{ p.name.value }}</h1>
       @if (p.officialName && p.officialName.value !== p.name.value) {
-        <p class="official">Nome no registo do Tribunal Constitucional: {{ p.officialName.value }}
-          <vp-src [src]="p.officialName.src" label="Nome no registo do Tribunal Constitucional" [value]="p.officialName.value" [verifyUrl]="registerUrl" /></p>
+        <p class="official">Nome no registo do Tribunal Constitucional: {{ p.officialName.value }}</p>
       }
       @if (p.registerNote) {
-        <p class="official">No registo: {{ p.registerNote.value }}
-          <vp-src [src]="p.registerNote.src" label="Nota no registo" [value]="p.registerNote.value" [verifyUrl]="registerUrl" /></p>
+        <p class="official">No registo: {{ p.registerNote.value }}</p>
       }
       <vp-checked [files]="checkedFiles()" />
     </div>
@@ -23,13 +22,12 @@
 
   <section id="resumo" tabindex="-1" aria-labelledby="sum-title">
     <h2 id="sum-title" class="sr-only">Resumo</h2>
-    <!-- The key numbers (.strip, styles.css): the number first, its label under it, the sources next to it. -->
+    <!-- The key numbers (.strip, styles.css): the number first, its label under it. Their sources are in the header's receipt. -->
     <dl class="strip facts">
       @if (p.inParliament) {
         <div>
           <dt class="strip-l">Deputados</dt>
           <dd class="strip-n">{{ p.seats.value }}
-            <vp-src [src]="p.seats.src" [label]="'Deputados de ' + p.code" [value]="p.seats.value" [verifyUrl]="groupsUrl" />
             @if (gap().length) { <small>+ {{ gap().length }} não {{ gap().length === 1 ? 'contado' : 'contados' }}</small> }
           </dd>
           @if (p.seats.value > 0 || gap().length) {
@@ -45,9 +43,6 @@
             } @else {
               <small>{{ noLeader }}</small>
             }
-            @if (p.leader) {
-              <vp-src [src]="p.leader.src" [label]="'Líder parlamentar de ' + p.code" [value]="p.leader.value ?? noLeader" [verifyUrl]="bio(p.leaderId)" />
-            }
           </dd>
         </div>
       }
@@ -55,8 +50,7 @@
       @if (p.registeredOn; as r) {
         <div>
           <dt class="strip-l">Registo no Tribunal Constitucional</dt>
-          <dd class="strip-n text">{{ registerDate(r.value) }}
-            <vp-src [src]="r.src" [label]="'Data de inscrição de ' + p.code + ' no Tribunal Constitucional'" [value]="registerDate(r.value)" [verifyUrl]="registerUrl" /></dd>
+          <dd class="strip-n text">{{ registerDate(r.value) }}</dd>
         </div>
       }
 
@@ -65,8 +59,7 @@
           <div>
             <dt class="strip-l">Projetos aprovados na <vp-term t="Votação na Generalidade">generalidade</vp-term>
               <vp-info label="Sobre esta percentagem">Aprovar depende sobretudo dos lugares do partido e de quem vota com ele (o Governo e os seus aliados aprovam mais). Não mede a qualidade das propostas.</vp-info></dt>
-            <dd class="strip-n">{{ a.laws.genApproved }} <small>de {{ a.laws.genVoted }} ({{ a.laws.genPercentage }}%)</small>
-              <vp-src [items]="lawItems(activityFile()!, p.code, a).slice(0, 2)" [title]="'Projetos de lei de ' + p.code" /></dd>
+            <dd class="strip-n">{{ a.laws.genApproved }} <small>de {{ a.laws.genVoted }} ({{ a.laws.genPercentage }}%)</small></dd>
           </div>
         }
       }
@@ -74,8 +67,7 @@
 
     @if (gap().length) {
       <p class="note uncounted">
-        <b>Lugares não contados</b>&ngsp;
-        <vp-src [src]="gapSrc()!" [label]="'Lugares não contados de ' + p.code" [value]="gap().length" [verifyUrl]="bio(gap()[0].id)" /><br>
+        <b>Lugares não contados</b><br>
         O ficheiro oficial não indica a situação atual de {{ gap().length }} {{ gap().length === 1 ? 'deputado' : 'deputados' }}:
         @for (x of gap(); track x.id; let last = $last) {
           {{ x.name }} ({{ x.district }}; última situação registada: {{ x.lastStatus ?? 'a fonte não indica' }}, até {{ date(x.lastEnd) }}){{ last ? '.' : ';' }}
@@ -85,8 +77,7 @@
 
     @if (!p.inParliament) {
       <p class="note">
-        A sigla {{ p.code }} não consta da lista de grupos parlamentares do Parlamento na legislatura {{ legislature() }}
-        <vp-src [src]="p.seats.src" [label]="p.code + ' na lista do Parlamento'" value="Não consta" [verifyUrl]="groupsUrl" />.
+        A sigla {{ p.code }} não consta da lista de grupos parlamentares do Parlamento na legislatura {{ legislature() }}.
         Partido inscrito no registo de partidos do <a [href]="registerUrl" target="_blank" rel="noopener">Tribunal Constitucional ↗</a>.
       </p>
     }
@@ -249,7 +240,6 @@
           <span role="columnheader">Todas</span>
           <span role="columnheader">Iniciativas do Governo</span>
           <span role="columnheader">Restantes</span>
-          <span role="columnheader">Fonte</span>
         </div>
         @for (al of a.allies; track al.party) {
           <div class="ally" role="row">
@@ -272,9 +262,7 @@
               </span></span>
             }
             <span role="cell" class="split"><span aria-hidden="true">Iniciativas do Governo: </span>{{ al.gov.percentage === null ? '—' : al.gov.percentage + '%' }} <small>de {{ al.gov.compared }}</small></span>
-            <span role="cell" class="split"><span aria-hidden="true">Restantes: </span>{{ al.other.percentage === null ? '—' : al.other.percentage + '%' }} <small>de {{ al.other.compared }}</small></span>
-            <span role="cell" class="src"><vp-src [items]="allyItems(f, p.code, al)" [title]="p.code + ' e ' + al.party" /></span>
-          </div>
+            <span role="cell" class="split"><span aria-hidden="true">Restantes: </span>{{ al.other.percentage === null ? '—' : al.other.percentage + '%' }} <small>de {{ al.other.compared }}</small></span>          </div>
           @if (open() === 'ally:' + al.party) {
             @if (allyVotes(); as x) {
               <!-- The list is rebuilt here with the rule of tools/lib/activity.mjs; if it ever disagrees with the published count, show no list rather than a contradiction. -->
@@ -288,7 +276,6 @@
                       <button type="button" [class.on]="allyTab() === 'diff'" [attr.aria-pressed]="allyTab() === 'diff'" (click)="setAllyTab('diff')">Votaram diferente <b>{{ x.diff.length }}</b></button>
                       <button type="button" [class.on]="allyTab() === 'same'" [attr.aria-pressed]="allyTab() === 'same'" (click)="setAllyTab('same')">Mesmo sentido <b>{{ x.same.length }}</b></button>
                     </div>
-                    <vp-src [items]="allyVoteItems(f, p.code, x)" [title]="p.code + ' e ' + x.other" />
                   </div>
                   @let list = allyTab() === 'diff' ? x.diff : x.same;
                   <p class="hint">{{ list.length }} {{ list.length === 1 ? 'votação' : 'votações' }}
@@ -296,8 +283,7 @@
                   <ol class="items">
                     @for (v of allyShown(); track v.id) {
                       <li>
-                        <div class="item-meta"><b>{{ v.type.value }} {{ v.number }}</b><span>{{ date(v.dates.generalidade) }}</span>
-                          <vp-src [items]="voteItems(v)" [title]="v.type.value + ' ' + v.number" /></div>
+                        <div class="item-meta"><b>{{ v.type.value }} {{ v.number }}</b><span>{{ date(v.dates.generalidade) }}</span></div>
                         <a class="item-title" [routerLink]="['/votacao', v.id]">{{ v.title.value }}</a>
                         <span class="pair-pos">
                           @for (c of [p.code, x.other]; track c) {
