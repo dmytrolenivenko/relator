@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-31T10:40:57.929Z",
+  "generatedAt": "2026-10-31T17:39:39.233Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -32,7 +32,7 @@
       "id": "ar-oe-alteracoes-2026:48c4a115922a",
       "name": "Assembleia da República · Orçamento do Estado 2026: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=iRbFb0Fy%2btr0359v7XNmsgA1gMJf5aRbdQMxKwJiTdw%2b1uANhf8MfuPa8yDI8FYqUGTW8HStHPfFeeO%2bRXn7jAkjNUdxG3biORZDGThvMmM%2fuxbSpwtxFuCQFKZ0kbYLLVCdSMoeH7qEPRUq5QwDXqpm9tCqdSbRHSMp7n1iFH2%2fBbFHghHGIZ1qhlw%2fsSquBHXJFjMIjoyI8LNoAWoYWNqsDZz4rt1e1xmThbtSxv%2bPb7l8CXOtaSPTRPIE36K5147Su2jKReZNWU0r7L98ehNJGpOgDEKcnXO%2bj5cwwqzzgkxKK1ojgHuSp55BE4I3UnFMkQWOZWxxOwchsNf5pVKwM8pT%2bEpNiYqK8bBzfbWHe8Td6C0cFSxrY561852F7586c0IWElpZgdgOvpP6VzQ%2bLp53eb27sg48rhJUE6E%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=Sy0%2b0vD2PLH9V06%2fQD2NvRsOyW9Zx2RBAQaT9ouSlmox%2foSpcLwmDaiWu17Y7H0stBZRc1ST0FQXlVoLD5QoMtaYF9OnqlIQBAeeByDutwg3mdemfWXpsy0J3c4u%2fK7FbXk2PACxEq4Q2Sqa9Plu%2bcsE8p%2b82NyzD%2bhHWnfOPeAmO%2b4AN%2fe01Su%2f9T%2fsWA8p5sQDvcEzPIv0A59Bg3h2ZVC2T%2f6IWqd19PxKLFubk%2bn5eCpTToEO3NJndpvPcs%2bVjb%2bkvoWiFIyC2TflWNgD9ji3WYbO1QW3GNC3wn%2fGplCARGCgnXAwvb8LPiLnvxcJ%2btek7UEs2%2fz1q3xjyopO%2fX82xp20Kan1xqJ9pOXDm8vS4hjCbUGzWMVdEzsZs5Ka%2f7QJ7%2fTl6fNZqKvKD02KF9ZXz7FRZNrzi%2fns9BsaqEE%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -40,13 +40,13 @@
       "copy": "data/raw/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6716719,
       "sha256": "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f",
-      "fetchedAt": "2026-10-31T10:40:57.021Z"
+      "fetchedAt": "2026-10-31T17:39:38.259Z"
     },
     {
       "id": "ar-oe-alteracoes-2027:5c06c24fc5c2",
       "name": "Assembleia da República · Orçamento do Estado 2027: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=0yiLRRL%2fPHaPK6HuFBKW2VgsggFnZ5r68T3nqYTnX9jGyYIHNvLTNoR%2b1T8jun0eZeLaT21uD9N6sbuQ4IXPzCpCzL9EjNxq9b8A3Lkhz8kxkjzv%2beEIkvS0bASS35JJZzvX8KCYs8ngvvama62HVRZE62NGmvksy28LPmTSefI0NvceSGWDwQ%2bw4x6h4E4HnWcGIQ9eDXxkujNxPXbVKfQLZCu9aTnHUZalnMIMOWNHm%2bWp5qkMg0WK16Tah0cUGBmv8qyuQCHE%2blXZPH917h2rLHAV77hkJcgNvytYJcgMBpCe4PdHhqDZR6gSSHg%2bSA9D7trV9Mc4Pg77EdKWHNB%2b0GssGIu1og22an%2fFXuLwqy4OGKYHurUpfNENlEJ33nMg7V2XtGyD6XJkA60sJ42GktaKNacGJPLSu%2faPS6U%3d&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=ZxBd2KMmiZUXOZW%2bP82uMv9SdsfBoTOjr9fANARjs1Rf9SgphODxKl3%2f9IHH%2f5tSBBmqj18V%2fkVg0uhY44vCRua6yj92%2bneKh6PFkkGi1ASC%2bqHmw%2b4xQrGdQ6QOdQ2meZQjjJz0hE0mYt2VpyUef1AZYd5sL40uU7PlExahEKX%2bJwh1QsBxi2rVnjIknUmyAG0nTzV2bvF%2b5PNr6JUhj9c1j41N45GqqGeQNtY0PqjWMkcamAsxzHn8XOw07rh8b1ysyxPXcgFz2st9rSnqpTPZNzhILpjAhgTJAtHH35RrIuyD3wD2yXudGxLzbgRvVtkk%2fXqFWBnNgHfuf8d2nTKyCE%2flT9xoR8nY3BvK9iB%2bjkKQB7GhOrMfDnCuWsZKYj8QYD2IuC%2fXNnrtTjNYjhWzSRa99OWZQRE4NGn3DCk%3d&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -54,7 +54,7 @@
       "copy": "data/raw/5c06c24fc5c2-OEPropostasAlteracao2027Or_json.txt",
       "bytes": 217264,
       "sha256": "5c06c24fc5c2948291ebc13d6d7b3c49c44cbec484b18ee6c88163d353df4f4c",
-      "fetchedAt": "2026-10-31T10:40:57.926Z"
+      "fetchedAt": "2026-10-31T17:39:39.230Z"
     }
   ],
   "budgets": [

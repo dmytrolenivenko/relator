@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-31T10:39:52.181Z",
+  "generatedAt": "2026-10-31T17:38:34.009Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
@@ -27,7 +27,7 @@
       "id": "ar-base:9e2320d189db",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=amLxpQFf9hjFL9wRDAXsQd%2f7M4TuHf6qz89Irntsu4YpWcqyx%2bKL9v%2bRvVlRZ9ar8PcJAjsr7DKGB7MqGrm5fiiO42CRmiYnLLHir%2bAg2240C1JO4Et3M5taC8yOmNQbjhGZb9%2fSPGvfmh3GmdpecQPmTk2ua1nnIlfCEl5A3hXyrvLtidd9cuG1fccG7HW4oRGxk1XQp6%2f9HdhAfBmGVuqV1c34VKCFvK4m77AHGtruQwg%2bQKT4npoPdQa7m1MKcYj9IQFh4RgTEzU7j6aetC461WRGzD%2fpwqZg6vG2sSNQzC2VF7wDIZuiiukmKZ49Wox2wd%2bDJ%2bEF8tkIv00XmbVmP%2bjLyy88FwtKx43K2BT9Kov0fih3PJscNOyuKpfMaYEzy2mRmTzF42cfIHO9XjyMgtLfN00uKfZ2GR%2f0%2fZI%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=TiC6nofluyxrms3P5MDQtDvLjvU8R1UV4jM%2bJAnoZmQn2KO8bl7f00ZArccuxIyDTClltyJnvB8sae3jXu85n3YUxC46SEa5JtH3bROi8%2f901I9s5hQ7NiVScer6PqMjxCaabAKptp%2fFN0SVqTHvIbmo20Qg1EJgXOCNYEL%2bTdmv%2fxl%2bKRPu%2bxc0w9dTb%2bjfVeo5xnI52ATMsrg%2bgkjoK70OX81pwb5BeYLstnDvZyQiaBHsJnnF6k0dBj3ZlsveNy2p%2froEfE9RPdVRUSM6t6wptdMnYfrdMxFB1p5PEzcOchnTcRqWxxLFs%2ffV6dvIjh5zA%2bab8HT8T%2bD5TYRjeTpX1iNgxA3vWlMQ74b%2fzbwPbWQtju164KUGuVgrhHTpo3mEa5%2f1f0IZ6NvcqHCjFA%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -35,13 +35,13 @@
       "copy": "data/raw/9e2320d189db-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "9e2320d189db5dc1b32b3d05358f158f38485c7f692d844619d206c135553281",
-      "fetchedAt": "2026-10-31T10:39:24.229Z"
+      "fetchedAt": "2026-10-31T17:38:29.378Z"
     },
     {
       "id": "ar-orgaos:e727f5950b08",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=VW1m7GbpQi0aa6okLBOPgvEHA1vT5H%2bESZyaeGwld65Zfx25Y1VYOHt79YKDSnvctHzBDtzE%2fDCLEbgNQH8xIji%2bs4nyoRnp1%2ft4O6FdYDqqO9y%2bcjpaM5%2bIrwmtEtPUyJhj8Tu1aavOXkCKS17HeFBS5VRNGcYu2%2fresyixq77aypcqEelYl6umY9QXK4sTFDd3P81ds3h0FhhV7g0Fe3pQwA2808Wa6R%2bbdWQGPxXGuRq89mTKcrFkvlkbJ%2bIBAV61dwdmvbkgciL7BFeQeSaJpECeIMB%2fU7hK%2bsOLxaQ1IgMqAS9zgoKLalk%2f%2fxD8YMjGOL7GxVTFjLRymkDKvdyPnj3cXA5dnWtgxMVUAF43QUcPwLEhHNmo%2fILCGZhtO983Vbg57tiaoxGDDcX1F92yyw8NjYISylBNPZ%2bvgpg%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=vAny1b1%2bpl3ylt4QDpbszNmriyvMpStNRVioRXboc7TmkSOnPIOAgmQTcduNnkymN9NNkR2AKiSiSx9dh09j3QQaYomo5a9rKckNYQ9u3s8%2b4DXsJyELtsApiIRjSEQrDxxiqcY5Ya4VTTlLV8VinQ5OoRR7R0KjgtrJt%2bOCWehzWQZAwrEjyRhvIEfTvDt%2fXt7d4CWnQHFQpOAgUme83Jwr50x6Pw69YUmvoMmX8vjVFqTftBtzKgy2pQH%2bxRAViMuxiqba9XVo2Fj0yd14TLkwlD334CJTeJw12%2bbPLuiNVlwZv04WYCQN6On%2bVW9Kf1CEGWHqBJZXoT6XRSGbbrp9yMrTahNKfzROiMxRSLnA8nHIIU9%2bzpIjAmlxLCEl2mTnB9dkAZStJX1hk38WAXgw%2bTj3LyHg3h4Q448AfJ4%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -49,7 +49,7 @@
       "copy": "data/raw/e727f5950b08-OrgaoComposicaoXVII_json.txt",
       "bytes": 5322452,
       "sha256": "e727f5950b08c9896cc98803c1134672fd25bb55498086e1314560d115c2d5e6",
-      "fetchedAt": "2026-10-31T10:39:29.015Z"
+      "fetchedAt": "2026-10-31T17:38:33.908Z"
     }
   ],
   "parties": [

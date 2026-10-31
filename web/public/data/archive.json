@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-31T11:02:25.412Z",
+  "generatedAt": "2026-10-31T18:01:23.102Z",
   "publicUrl": "https://arquivo.relator.pt",
   "rule": "Cópia permanente de cada ficheiro oficial e símbolo usados, guardada em \"original/<dia em que entrou no arquivo, UTC>/<fonte (ou logos, para os símbolos dos partidos)>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>\" num arquivo com uma regra que impede alterar ou apagar ficheiros. As páginas HTML são guardadas como texto, sem alterar um byte.",
   "files": {
@@ -108,11 +108,14 @@
     "1ad15b40930e1dba720cc3b6dafa5799ebbb60b2f6f866067b3d0fe9960d6937": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315160/1ad15b40930e-texto-315160.pdf",
     "0bc3b67d61d83327f2d39b90a33ac1875097b953f8bdb68c2e7031772af1febf": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315166/0bc3b67d61d8-texto-315166.pdf",
     "6d09fe4418dc21535975e75fa75dccd333d6cb8a8b47d2fece9792c5bb5d9289": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315243/6d09fe4418dc-texto-315243.pdf",
+    "c3223768356aa3fbf9ed5de852bad72ddaf1aea791a52a659f468a249e98b124": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315250/c3223768356a-texto-315250.pdf",
+    "e29ce8481fb2aafee4f35e8d01547a5030be0bfacfb73f286a0237534635eb48": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315255/e29ce8481fb2-texto-315255.pdf",
     "8661555deac734ca64e7d4e0a2c3a251cca50e2aa3fbf045ed3ff88b902bd766": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315278/8661555deac7-texto-315278.pdf",
     "d95da7f5023ac4a895313e35b00fd320a9044e44c4e9ef695a98c758cf0b71f9": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315292/d95da7f5023a-texto-315292.pdf",
     "7ce97d142cb1dc00d8ca044826a7f8d029e370cd101f052fb3d056d26c99477e": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315307/7ce97d142cb1-texto-315307.pdf",
     "ed3aa7700be2d9122c91c1e493f514edcb6aaa7eae3e12ae9b0c2e05b3da8127": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-315309/ed3aa7700be2-texto-315309.pdf",
     "3dda48360ea44986e22439ab9c4dd9b4ac319866cd83a970f6041280591e35e5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315331/3dda48360ea4-texto-315331.pdf",
+    "6e1f87e7bcc4fdb9440fafe616c9e03d12630b3670c187f8754d3ce3e37453fb": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315336/6e1f87e7bcc4-texto-315336.pdf",
     "20180c9339b1f6aee71e0908613a5736d1c5d524086eae4c40dc18dde6414173": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315343/20180c9339b1-texto-315343.pdf",
     "d3a4c33d48b5da56085356d21db48b3e96754c1543b2f6c618d18b8c20af38a3": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315346/d3a4c33d48b5-texto-315346.pdf",
     "e69b4a162e509aa00ce7389035ea5e967172fd8ce73fdac545628b13524263ba": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315347/e69b4a162e50-texto-315347.pdf",
@@ -126,6 +129,8 @@
     "6d0fe364274eaded3b95bf1b55b6a15bf46717a9517029f85025fe0ad1c81b55": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315402/6d0fe364274e-texto-315402.pdf",
     "2c76c7c613ac9f69dc879be7f5e66f73e5cdf8a2cdd926dea95605777e1439ea": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315405/2c76c7c613ac-texto-315405.pdf",
     "1f6266e826a3d88c6925aa114fc06f5366b1ed9b278b97793b3d0004d940dad2": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315409/1f6266e826a3-texto-315409.pdf",
+    "d39182d112313e49dcabcdcdb53c1e7ae1d87c4e036476b19d8a8bb24d700ea0": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315411/d39182d11231-texto-315411.pdf",
+    "e140b3377d0e840c775693a673102f52d945bda3fd22d2af2d3c3976ed4f1d7c": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315415/e140b3377d0e-texto-315415.pdf",
     "133fed9b3f898b7844694b014c58ea2a2553d28e81a41e3871ba5b7420317123": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315420/133fed9b3f89-texto-315420.pdf",
     "9a329d0d555442d1ef10e04775e80019a7a1b4ec57d86a86a7dddfed5044c4cc": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315422/9a329d0d5554-texto-315422.pdf",
     "ad9f6631f1e175ea06a9df05c8831eaec9150deea7bedb1d47d8273ec7d15638": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315423/ad9f6631f1e1-texto-315423.pdf",
@@ -134,12 +139,16 @@
     "8bb6d1acc7ed6893b03331879726c34476b77089f562a0f07055e3a35589097b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315434/8bb6d1acc7ed-texto-315434.pdf",
     "5c61ad8ee1e4cc26855e7e0614ff5b9c65c4d52bf3bc1192eed6d31317525638": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315439/5c61ad8ee1e4-texto-315439.pdf",
     "ca82c2a09d69beaa3e60b758b7d451fa582ca9381356326290c286f68d3f0e51": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315441/ca82c2a09d69-texto-315441.pdf",
+    "50fcbd79631af4d6c567cdd46b879cce4a6af31639014afd9b4858eaf03134a3": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315442/50fcbd79631a-texto-315442.pdf",
+    "05200206fd1f7cef3b6b5e93f8491bd0c42faa4401b22ad9cb893b9c8f18d0b5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315444/05200206fd1f-texto-315444.pdf",
+    "820b850ab2754da8f01c85498e9d630db4c07ac433a2c1d88c2f8375a169c76c": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315445/820b850ab275-texto-315445.pdf",
     "1f69efc7cc788d9d59be0dbf2dd36ec15ad02dc9bdff615b455d614b9517bfeb": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315446/1f69efc7cc78-texto-315446.pdf",
     "1402f39570a58162f9fb7463b828544c262a4bfd5e0e3c97f072db6baa46f6d5": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315457/1402f39570a5-texto-315457.pdf",
     "c267f248e23f2cfed8f999a7664569717036129170419093936b59cd0a921b6c": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315464/c267f248e23f-texto-315464.pdf",
     "9bfc311ff14634de5d33e50a67983f166fc5fc6cd77265ba44d8ca43c07b6e83": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315465/9bfc311ff146-texto-315465.pdf",
     "f13ed266342698a9f974e898fdbf637549128c8177fdc92294e9fa5ffc790e67": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315466/f13ed2663426-texto-315466.pdf",
     "706b18cfa72640bbeff402c7c9d5850d682f942b3ff707a2b7ab38a6ec08f867": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315477/706b18cfa726-texto-315477.pdf",
+    "40aa00db4af77601b3c102509769f6a07ed6396f44a5863fa6611d39ed29fad4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315478/40aa00db4af7-texto-315478.pdf",
     "15dc7f12055cd86ba4765b3d5da63bb19591ed0856af310118aedee85c41594d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315505/15dc7f12055c-texto-315505.pdf",
     "59f3829431b9de55dc02306b63e75b59718a9ff22914999ba85a513616ac125e": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315509/59f3829431b9-texto-315509.pdf",
     "68a8d5505e9423be0464f41dddedf256edcb2ded9eb1c88a2339e1bb34726358": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315514/68a8d5505e94-texto-315514.pdf",
@@ -148,25 +157,45 @@
     "e9f21e5517f3ff6a64a917dc90f37f7b5e7d5c0eb11a63f60bbb9ac9d1adfa19": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315527/e9f21e5517f3-texto-315527.pdf",
     "64ae2c35398586b61ee87302990ceabc85e10fe46ea00754b2c5676481214bcd": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315531/64ae2c353985-texto-315531.pdf",
     "64b8095db1d9c9fdaa3de6a7094f4262163becd511838a9e57624ba98d2f058a": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315537/64b8095db1d9-texto-315537.pdf",
+    "9199c85700af682d91e10f6d082abd4f2072b81c41576db5d854fb73096b480f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315548/9199c85700af-texto-315548.pdf",
     "52f311197ff33537d6c4249d58d6892192b074b1e7965ca9e033786a2230b515": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315578/52f311197ff3-texto-315578.pdf",
     "56eea45ff91e98577adb6a5c3d5f490a475038aac0e16dd1d56d5afc4a1ff0f2": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315579/56eea45ff91e-texto-315579.pdf",
+    "5fe33dbe1fa31498a47d1bcf2b7e93a66b1c4dda7ef52b05dafdad146685cc3f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315598/5fe33dbe1fa3-texto-315598.pdf",
+    "4d0aae1bfe623f086d88e3c48e23825c6888d35bc9b5e5f07568a4d729b1d6fc": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315602/4d0aae1bfe62-texto-315602.pdf",
+    "0e1b986229e4970af95fe823b189baf247a86948746be02725e5724d673fd8f7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315607/0e1b986229e4-texto-315607.pdf",
+    "ba99598c4e1bb210a09d75135704ef9dd5f30bb0d35c20dc5a9a94ae2b5fe96f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315608/ba99598c4e1b-texto-315608.pdf",
+    "179f7994f5d7a3577e58d195e636cb2141939cc3e41ea853f9a52fc8595af4d1": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315609/179f7994f5d7-texto-315609.pdf",
+    "0e5439a7b833327a487aa301468aa4e6ed0a2f4f46c6576b3cc5527af3ea824b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315610/0e5439a7b833-texto-315610.pdf",
     "76321ffe87be62bbc6e868f295d8d49dee2857cd0c5122b8864797b70fcfbaa6": "https://arquivo.relator.pt/original/2026-10-29/ar-texto-315637/76321ffe87be-texto-315637.pdf",
     "c04bc35e0179ff7f892447f8a739855112effdcb43baf8b02f5520aeaebd2b2f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315644/c04bc35e0179-texto-315644.pdf",
     "b06f1bf0783e2862aaeacf53e8801fbdadda930106e1b322c7055282a69898f8": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315645/b06f1bf0783e-texto-315645.pdf",
     "54c36e6efc907cc88f647e4356e8252b198595c5b06a71dfdc8d4fb2f2446c3b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315646/54c36e6efc90-texto-315646.pdf",
+    "217cae3bd2964847b7e9d6256dd37622741c76a5da46fbfd6f0ab44ac6a06e1d": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315650/217cae3bd296-texto-315650.pdf",
     "5ba045a5c13ec22843ff997ff1dd9d0eac6e61ee9f6c68c5913bd34530696be3": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-315651/5ba045a5c13e-texto-315651.pdf",
+    "27c671b398cfd656f1d7b0c87981b57a137a104f78ea247b5ee9ee2781419411": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315653/27c671b398cf-texto-315653.pdf",
+    "b9a73fec5dadcc404c49a6420f6a73436400c7e67d49462731b89ddd90279c17": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315654/b9a73fec5dad-texto-315654.pdf",
+    "6e7732855b0215f96af852fa2b8c833873cd49f5c1a68a82f01b329f6dba6a6f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315655/6e7732855b02-texto-315655.pdf",
     "44165227ddc47caed0c051889f86f0feefee74b33cbc336d04ba0d3006d39d09": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315656/44165227ddc4-texto-315656.pdf",
+    "e1ac85e8ef5d1cd3b2a7640467fc091c48b57094ccc9829d2cc9484b01c69218": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315658/e1ac85e8ef5d-texto-315658.pdf",
     "ef4c253ad575feeb689f32cc54122f42d53861e789c4ff953504a0820fe6c03c": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315666/ef4c253ad575-texto-315666.pdf",
     "be0663919c5fc2a61df57bcef84989265b4b324bba32e10e1fe780dcc7776815": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315669/be0663919c5f-texto-315669.pdf",
     "e1691db811d9f15de1b26c184a5b6ebe0bf31c26795c9565e79e270f622c31a1": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315672/e1691db811d9-texto-315672.pdf",
+    "d8694a3efd9dbae255917b3043e7b9fe2f6601505699c68d7577cb775d958f14": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315679/d8694a3efd9d-texto-315679.pdf",
     "9e6f3729cbdddbeff17265313bedbb29c6d851f6dda51aaa832202de03571063": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-315680/9e6f3729cbdd-texto-315680.pdf",
     "4b3986f3c8cb3bf14d422515fb321afd4f26a97efa8bfcc2109d623895ba3bed": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315682/4b3986f3c8cb-texto-315682.pdf",
     "1de0e094af3e937d1430b32cb1136aa4ad2a6863d7eaeefe62933f0aea6a6f61": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315722/1de0e094af3e-texto-315722.pdf",
+    "8cdeaeb443f7d47965dbf478685e2a0c463b647aeb02dc822ec65072a473027b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315726/8cdeaeb443f7-texto-315726.pdf",
+    "59f21e87eaa1bc06e4b8d15ae72a452d051ed9b3cfed95277aec7357b694fb49": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315727/59f21e87eaa1-texto-315727.pdf",
+    "d04f6bcf30ce793b8ca1c16e6159d09dedec28f0f9bac91a0f30050c2cbb7fa2": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315728/d04f6bcf30ce-texto-315728.pdf",
     "d883cea212ae3165a4e9f38e342096c7d81470f578c5304fc7180d23fbbad364": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315743/d883cea212ae-texto-315743.pdf",
     "be763e47006e9f7fe49788ddbf72976d60d2304d73efa2c2adb6d4faeb6adf7d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315744/be763e47006e-texto-315744.pdf",
+    "c994deb0d81f43d9d54e45fb0e0c103a2ec921a92643f2a24957aa6337b861be": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315758/c994deb0d81f-texto-315758.pdf",
+    "e6e083e738d7385e443c8e10d77d695fed53c39b59a4afe714f9e6c53f914080": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315760/e6e083e738d7-texto-315760.pdf",
+    "34e117625bd0c2e18386e25b6a14325ee31be73e39db40c421a89c429f3e6cbf": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315763/34e117625bd0-texto-315763.pdf",
     "44e20df4d58eee56b3de07544e4b282f38600b61bdba348dcb2705ab109ea231": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315770/44e20df4d58e-texto-315770.pdf",
     "8a703a8d151dcf4b4da431bf38a92bb3e5749802a0c63b01ea88a5df87fa42f6": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315771/8a703a8d151d-texto-315771.pdf",
     "b7c318411ba48be1c1268e4da08a0c13075045408afdb327af2b397833f311ae": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315800/b7c318411ba4-texto-315800.pdf",
+    "0514ee97e59308d920d809f24cf8bb89cb495875cc3d9589731cd0830460f888": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315802/0514ee97e593-texto-315802.pdf",
     "4cd5f781a6ddf55be63e34fc9c09234c3673d8f2f58cda6e615cbb182c07b362": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315822/4cd5f781a6dd-texto-315822.pdf",
     "9527e92277b09f8685e05ac3b449c1538b5f743ef149b864cf0bd4c068cb332e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315844/9527e92277b0-texto-315844.pdf",
     "c316ee35053e816817a0a55fa442b8600faafad5bf4e9eef79e6db8f04a46d9d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315854/c316ee35053e-texto-315854.pdf",
@@ -174,13 +203,17 @@
     "ea46fc47a937ce29a492d1e07a2f8bda35ba9cc76dd65fe957f7ba70ca8f39ca": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315857/ea46fc47a937-texto-315857.pdf",
     "54d011f7fc2f41eb11ca45edd9e97fa241f6f982e2627d91faaf4aa67033fb95": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315877/54d011f7fc2f-texto-315877.pdf",
     "0d7d758b54ad40d829f0003d257573268dbe3af02bbaca3b4fe7a2adc0706a01": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315882/0d7d758b54ad-texto-315882.pdf",
+    "55c86c633d34ec9694ef11c8e8385db01290927df77d510e7630c043fcf5a0ab": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315883/55c86c633d34-texto-315883.pdf",
+    "9ac7d05976794886b89e8920955adc973fb8b002200915718d9507ea9069db25": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315884/9ac7d0597679-texto-315884.pdf",
     "e797c455b3ad4445a55c085f8bcf80396b8e6386aa6650c76396d8144b4a64ef": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315888/e797c455b3ad-texto-315888.pdf",
     "c4c5d662eb1d33393dd1e37879caf1df7736ae35f6a9bf612745c98decdf8877": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315889/c4c5d662eb1d-texto-315889.pdf",
     "cb24567cf4e5e1c8f135bda9c64009ea249500287a665b431c4f7c6658436a59": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315891/cb24567cf4e5-texto-315891.pdf",
     "4ab0c29c562ff54e70d891f36f0925c5e971f6be5712eaca7690d663a857d1d1": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-315907/4ab0c29c562f-texto-315907.pdf",
     "b9323b39bd6026bdd718b1524c61eab9de7a2b6c8256acdcdf968b9f147b100b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315909/b9323b39bd60-texto-315909.pdf",
     "cbcf143a5a7f8c19eb5273538c150416b21c1166408394380e8467d73ec25180": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-335927/cbcf143a5a7f-texto-335927.pdf",
+    "6c007a59b8302d0df47a968a379195f82a48a423d756ed9928431c9a1b25e99b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-335931/6c007a59b830-texto-335931.pdf",
     "6def1d26ce444b7f89824ea57212c9210ef9317b28378260d9f362ef24e8ed26": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-335932/6def1d26ce44-texto-335932.pdf",
+    "30e2e60b5e4c5a3b21eabab61c50696d67745f5e39b25d273df6af4056763c19": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-335940/30e2e60b5e4c-texto-335940.pdf",
     "4dded635ebb385ef8e6257ac594faf2de11bb86a072499265037ee1e002aed7c": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-335944/4dded635ebb3-texto-335944.pdf",
     "6b9b8d6e2fdad9213b520b77552c59fc0e7d8e85916a05e83c90e844dce0bea5": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-335947/6b9b8d6e2fda-texto-335947.pdf",
     "f27de3ae05f5e15928bb001b7671de9224a7e45abab43f0e288cb6cf86328e7a": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-335951/f27de3ae05f5-texto-335951.pdf",
@@ -188,7 +221,11 @@
     "19b4165ca6009382ce1856403671f4898e80ad11493cb661630ffd9e88c5cc42": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-335957/19b4165ca600-texto-335957.pdf",
     "8a0403ae77f6a7a9974ada74423815969d2ae194416d238f360911ffad1c51be": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-335960/8a0403ae77f6-texto-335960.pdf",
     "e71b76256a720cc3938b345d01007c548734d79ed2f2872f88996c0b42130e7f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-335961/e71b76256a72-texto-335961.pdf",
+    "b4eb6148e1cde273184d548be2e000fb9405151da21d0cb4d33f90e896ab26f4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-345969/b4eb6148e1cd-texto-345969.pdf",
+    "7e736592666459a971124a545e95de9140b677266bd3900786a7b122effd5f77": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-345975/7e7365926664-texto-345975.pdf",
+    "333907ccb6bae82d56b8f284c757c98c5dd191e6d05c14bb428dd407737a6295": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-345983/333907ccb6ba-texto-345983.pdf",
     "d2fd4c8332d855e964703da45d4c385e6a5bde1f8f7b9915a692c68cf9d8f7bb": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-345992/d2fd4c8332d8-texto-345992.pdf",
+    "7d090b3d2726768397386803c0dead2fbbc9bb389825d1a7ab71a3d1ce729f6d": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346006/7d090b3d2726-texto-346006.pdf",
     "88f1038d879ed6335de702810c6d2713d34d779d2900cd80a3348de44a003d83": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346007/88f1038d879e-texto-346007.pdf",
     "02b8ff4fe83802b51cd0aee2dbe2b5da3fc41d3839bfe426ce323e4344bee66d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346012/02b8ff4fe838-texto-346012.pdf",
     "291c8d38daed5ef39806492cb93aa37bf3a4693aaaf45f36ea4da144c6abec0d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346013/291c8d38daed-texto-346013.pdf",
@@ -196,25 +233,36 @@
     "6fd8cd99afa081ba649ce00474b44cec434358b4dd979c4f2937663f75b78e5d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346022/6fd8cd99afa0-texto-346022.pdf",
     "2ab5bee2140561b8b70c3a17db151349cdcb201077a5ba8220cbd4c037a91c40": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346030/2ab5bee21405-texto-346030.pdf",
     "70e75eca54669652e44fe9a004876c3c977f68a87b31a6e897d600548e2985a2": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346034/70e75eca5466-texto-346034.pdf",
+    "fcca2bbdc403a8c8a75118435ac5e622e4e062e412d51c3f1bd0162cf28a8328": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346036/fcca2bbdc403-texto-346036.pdf",
     "f32883f964a06ef6fac41b7f174abbfb71085c72b02b65349cd57d03212d4f26": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346037/f32883f964a0-texto-346037.pdf",
     "59c002926495559e856c4cf0ee575d374d625d7319f94a92f312d47bb86e3647": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346039/59c002926495-texto-346039.pdf",
     "48ec0ba86c81d39c15e0b1cc6749b3d5d16962e1d9b287162a939f35637e84f3": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346045/48ec0ba86c81-texto-346045.pdf",
+    "9469ed9c572f4e9eb6eb17473b6485acf73e0989af312588e05335ae98582596": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346047/9469ed9c572f-texto-346047.pdf",
     "7bea1554c4a2e45d197e1477f100d62e1c298f9e42cb5409b0ae23cdd42d8ddf": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346049/7bea1554c4a2-texto-346049.pdf",
+    "7f8610758bc76410ba6a6102a3ae7c55d6fa2760ee987368da9b08d28f4fa943": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346050/7f8610758bc7-texto-346050.pdf",
     "fa9ab575175a84eafab8b39f384f7e37cef37394e2a9680c77a4c441383bacbe": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-346051/fa9ab575175a-texto-346051.pdf",
+    "df77893253a34244667d0697fb636922ff7ffceec14ffc8f880e5db8fe924724": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346055/df77893253a3-texto-346055.pdf",
     "7e1c4358b2e8d29def110e12344a4160b9ade20953ce350fb466de3a21a96e80": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346059/7e1c4358b2e8-texto-346059.pdf",
     "bd8fcdac7b0e87cfa4d676cbd543b26f8904fcb6906e31e5ed0eba7107b4ea1f": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356057/bd8fcdac7b0e-texto-356057.pdf",
     "4aa702579670571e08a0d060b0f873e0dfd7c4d1df6314382f6485851592c892": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356061/4aa702579670-texto-356061.pdf",
+    "48a6b5ca739099315f89ebc0f6ee9bfa7f4ea977d4d2bb3707591a8401e7a42c": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356063/48a6b5ca7390-texto-356063.pdf",
+    "196ccce5837e3268f5d6207b290622d5ca003c1ec5cb21b9d96b90a3c457135b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356065/196ccce5837e-texto-356065.pdf",
     "01e16efa71ab31c4b42e037372bb3c622152828036c1704177981f1334b63c48": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356068/01e16efa71ab-texto-356068.pdf",
     "0471976d6231c311e7ab9e7b825106f9b2304bfc818296fcd7e33e55f8426bbe": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356070/0471976d6231-texto-356070.pdf",
     "f85aa848f4d3648f4d424ca5775b6c1af301a1e4a2fa98803697ec2a34fd10ed": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356079/f85aa848f4d3-texto-356079.pdf",
     "0d0f3836df6053067532715081a7c200d06d4cc003f9664bca2eeae5089b5422": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356081/0d0f3836df60-texto-356081.pdf",
+    "aa67fb62f95146fb7c938d7efac190f28a0be86c943dff4569d5e12f45a4aa29": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356084/aa67fb62f951-texto-356084.pdf",
     "9ea1de7679161365efdcfda7cefb011ce904f25a83c7ef3e1e47e9a4abe61ffc": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356094/9ea1de767916-texto-356094.pdf",
+    "4a559ef5a1ef1a01766fb02c3cd95cf2a781ff6229c000431ff0e8d3c0fa0319": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356095/4a559ef5a1ef-texto-356095.pdf",
     "d51a349646206b2c5ddbb9a0dc4148eea4aa39c23c2764cc5a3a97ab232d1071": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356099/d51a34964620-texto-356099.pdf",
     "98ac71464623953d0224b1a02bdb0864b72424dbbe72af6a6b99d18d11dd9527": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356100/98ac71464623-texto-356100.pdf",
     "7863d48b1cd65a49fb26d7c54b1ea8fbc1af7110ab3ca10d30663d792a74e4ec": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356101/7863d48b1cd6-texto-356101.pdf",
+    "f45365e135545ae19f7ee4f40ae2d87d1b1e40de3c6fd4f905caea62d3ddfe25": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356102/f45365e13554-texto-356102.pdf",
+    "ae4196603f4a3697b5078a1371c362a3be771cf0ddb756ed69fde62086c2caa3": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356103/ae4196603f4a-texto-356103.pdf",
     "c5e1a153a45c2091cd95f9127538fc72e0f562a7eb0e0d4e30a36b0d5a6b0608": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356107/c5e1a153a45c-texto-356107.pdf",
     "7e871383120e13555bee9a599292a9603d08d11bf0ce725625059c3c75df7404": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356109/7e871383120e-texto-356109.pdf",
     "1b87949e31b3a3d0237cbfb7f581a3bf058bde3222a75d4c6db51790fc3f149f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356111/1b87949e31b3-texto-356111.pdf",
+    "68905ad0aa8b39ca40786bc2375205067da074a325a49a3d2ce7c1ff56f0b4c8": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356113/68905ad0aa8b-texto-356113.pdf",
     "673d3a7e47047537a3b6f2a80e638aa674a1d980a96dcd10b9f38b25da084cab": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356114/673d3a7e4704-texto-356114.pdf",
     "2d7b703cc4a5af6331b32d0d7d692af5b1c2e0563cd26f5814440cf2f04e8ce9": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356115/2d7b703cc4a5-texto-356115.pdf",
     "f417d42d6098e63a7b8e04dd70324f541fc163f8c40315bc7adf9c385d3d9705": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356116/f417d42d6098-texto-356116.pdf",
@@ -222,21 +270,41 @@
     "9b6e36f09446200674a4874f51d7dc5083fb5be4287a72e02767ff81af89cd60": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356118/9b6e36f09446-texto-356118.pdf",
     "c78ab6fb2a988585aaafa961091ed24537c7fe3b9cab5e10290dc5b9a9b5e346": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356124/c78ab6fb2a98-texto-356124.pdf",
     "ce095933e42548191584c2815ae9f58a69585227b9b952c747051fb6d5a2c147": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356137/ce095933e425-texto-356137.pdf",
+    "1c399be2f7c5993dd88b5b3a9a61a762a29347f373cc174c8f7090f63c5361e5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356139/1c399be2f7c5-texto-356139.pdf",
+    "b369959eb33dd665e0c02a5a9d6ab888e0a954df5e0b1a66f5c507054801c338": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356153/b369959eb33d-texto-356153.pdf",
+    "a4443b4472331f4538a8272bb562d264e834b7d26f5c6d656e28a236a68d244f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356164/a4443b447233-texto-356164.pdf",
     "514ab3126ff1723d63f2b814517604a9859f03d100308d28a3917f3b3bdb86db": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356167/514ab3126ff1-texto-356167.pdf",
     "a24d60547bf29d447199b9d303834ac6b09b57beb9604b23e8326999945f947e": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356168/a24d60547bf2-texto-356168.pdf",
+    "4616d2117cfa4cd2a19944e743641a3d8edefc1fe3dbd87df29fac7f7db03a78": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356173/4616d2117cfa-texto-356173.pdf",
+    "d5b785c90a2b497b085fec9d37adf6f012540a0fcaf98ed03490ddd8c4060e29": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356174/d5b785c90a2b-texto-356174.pdf",
     "c5c0098860562c5ee3566994ddcc9adeba28aaf6f4b1c1777d3daa25bc0ede06": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356175/c5c009886056-texto-356175.pdf",
     "9a67ecad7c6e161cf4014f40e222ecfe504ce1e56472f23f359aa92819a421ca": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356176/9a67ecad7c6e-texto-356176.pdf",
     "49590e5fb364e061a8cc5d410fe7c6edfe6ce7690688cd304392cfbd31860304": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356177/49590e5fb364-texto-356177.pdf",
+    "77ed8ea99e7a8be7ee74ee6da0eb5ef07bee6990fb58ca16ab117c5a6c58316f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356180/77ed8ea99e7a-texto-356180.pdf",
+    "98d3401628da479cb97def2457a6dbe7098dccea12cddf2b5f6c0040fb9e9e8c": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356182/98d3401628da-texto-356182.pdf",
+    "c1bcbfbc8f2dad5ada388b6e3557866b0f84bf8ec60b4011644e2d6c7ffaabe0": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356184/c1bcbfbc8f2d-texto-356184.pdf",
+    "c101549798974246c671fb34a6cf4e2fd20ab5060d42f8de76ccff9ebf5145fd": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356186/c10154979897-texto-356186.pdf",
     "aae491c9bd1db00a2cda6a722730fa69034aa63c04a3d885b5cd1247aac9f7c4": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356189/aae491c9bd1d-texto-356189.pdf",
+    "5ba996135db45d2e8575278ced5cbd56d2151b14f962310abb503f2e8a1ff980": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356191/5ba996135db4-texto-356191.pdf",
+    "2d1145682435ff1431d2717d21df4b78d46744551cc4d3769123718ee583bdea": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356199/2d1145682435-texto-356199.pdf",
     "34ca959aff698fb9c9aff52a2e2d1eddc69dbd72a5b624e0f3649f4ab4c76d85": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356200/34ca959aff69-texto-356200.pdf",
     "249769a61bca51b584887c1a0f63dbddef8beb5e8f43e6997f27854e33443ce5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356203/249769a61bca-texto-356203.pdf",
     "1fa6dab7209444cde38a5da52b6b2d20bcb18540df2e6b6f0a87984579b65b86": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356212/1fa6dab72094-texto-356212.pdf",
     "12ef0dc9f9d67d0795ae79b6c2925bef9492b9c26fa7f43beb9bd15039dabe10": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356217/12ef0dc9f9d6-texto-356217.pdf",
+    "28494ed481771cfd15db64ee5c2ba30823593f64b147c3f27db1cd6f3626e5ad": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356219/28494ed48177-texto-356219.pdf",
+    "2d6072a8e0a56dced8abd60607b5aa510ecd87afde13b6179a3809f6a2290123": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356220/2d6072a8e0a5-texto-356220.pdf",
+    "15413fbcf1bb1b1c8b6a0865776b8de0796d1e4c5d5d673fd257fc98e861bf11": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356222/15413fbcf1bb-texto-356222.pdf",
+    "105a45b6a86161b52d41feb9ac03d23b8c3f26c54b3cdf6be209a412e3c7f909": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356225/105a45b6a861-texto-356225.pdf",
+    "a0935bc4913a182ab6fe92c0e796711ba8d322a41762cda7be0b4b6321e91fb6": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356228/a0935bc4913a-texto-356228.pdf",
+    "aa4e822f12cc44c4c6e3a6b02a83e07e5169cfdbb94dfc7c71bb152ed30e0bf9": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356230/aa4e822f12cc-texto-356230.pdf",
+    "31a2ce99a3d53e2df0c59d60cd5db734667b53b6155ea0a86ff77d51caa2ef63": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356236/31a2ce99a3d5-texto-356236.pdf",
     "0a092e1479426a405cacc3ebc4a98b546e613181858322ce4f617af54363b703": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356239/0a092e147942-texto-356239.pdf",
     "3dcf0d0e4f65b79a1e17f69964951d4aaf70fa31d4b31b0f3d0a717f251fe84b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356242/3dcf0d0e4f65-texto-356242.pdf",
+    "aed0af5495b843cdd7fb2719c204ff36b30517d06d1ae667fcccd472872dead6": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356243/aed0af5495b8-texto-356243.pdf",
     "97a2d9a74cfc92669a39264f102a9570b1d9e80ec9f8cbcd24f719207108f5a6": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356250/97a2d9a74cfc-texto-356250.pdf",
     "70ed37f4ebe1213e543e4f8a6026e1b45de8f394b904d6ff4bd7f745f4108687": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356274/70ed37f4ebe1-texto-356274.pdf",
     "3764ddd23a42968a70c8475226e0e0e2579edcfb0069057c3aafa0d089dc8617": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356275/3764ddd23a42-texto-356275.pdf",
+    "dad3d5dafaf87bc0355d96d147882ab5d39c56372796069b144e62fb77c7ab5d": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356276/dad3d5dafaf8-texto-356276.pdf",
     "a8d93b80d02a69f8b6cfec4a711c3325f445311c0ed37a78ff508a7e9fb37de0": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-356278/a8d93b80d02a-texto-356278.pdf",
     "b9e694667e2dbf688d7550d3a6fc5b77aa4ed6cf23c9c41f427f9011a9a79db8": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356282/b9e694667e2d-texto-356282.pdf",
     "c09faf6c489cff85de3be9801d0ec7a3e02ae76358855d4a4b718c56f0882d69": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356285/c09faf6c489c-texto-356285.pdf",
@@ -245,89 +313,179 @@
     "ccbd4ed194d1e7540f23940841a5757e121da0a32bd002764f9066f32ab970f0": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356289/ccbd4ed194d1-texto-356289.pdf",
     "cc88fce4e4174edc10fd24d2d11d4c883918e903495f100d1a8102d900240226": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356292/cc88fce4e417-texto-356292.pdf",
     "37629dec00ac921fe2226976b6f58bef46fd1376d199ae526cfc6ece2736da08": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356296/37629dec00ac-texto-356296.pdf",
+    "c074f47744c288bc64a0eb2872245637ffb3034b14bda50c1761aca675911f56": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356300/c074f47744c2-texto-356300.pdf",
     "df5616e0dbacc2c39143c7f4dd5c0e7e14157df342ff1949eb993be5c673b419": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356302/df5616e0dbac-texto-356302.pdf",
+    "96c5406ba7368a2aaad41e9a2b25958d23735b501a613cf0ae5fe99d6d17e6d4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356306/96c5406ba736-texto-356306.pdf",
+    "1d3092f5556323e5349ef0c0ec78bb8526ec7626f3030d0e37a8f4b1528cb9fd": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356308/1d3092f55563-texto-356308.pdf",
+    "91aa464e311c7ea74e1654470ab16f396a4b5d6f36098b798759ab56a78219ac": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356310/91aa464e311c-texto-356310.pdf",
     "2af1e6e8622f6c1fae6d041d1a700b464e978298c5bc19205c41eb876108f853": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356311/2af1e6e8622f-texto-356311.pdf",
     "a6a3bc697e50a683c068b65d374a7fb25ee89ebf0320cc0984a39be37b19d369": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356323/a6a3bc697e50-texto-356323.pdf",
+    "dfb4b7e9532c3d9057e7fce1a59b6403db23628893109d026bffe2b293e3dee5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356324/dfb4b7e9532c-texto-356324.pdf",
     "896a5fde7ab0cdc575f83b4d04c5731ea28c845de6a70d36d7e75b9ee2938a50": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356329/896a5fde7ab0-texto-356329.pdf",
+    "629e72b0e7dfea681b79ebdeaa3adfae70481c507fb016760528fbd0bb5fce43": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356330/629e72b0e7df-texto-356330.pdf",
+    "ff0d89628751560c9126ba2085f66d64aff1de1a4066df3599ccfbcb011602ea": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356331/ff0d89628751-texto-356331.pdf",
     "34005ba1224817d7093cc4f245b194bda40a987764c072acef88ac3032ff0ff2": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356332/34005ba12248-texto-356332.pdf",
+    "3e058f3921a90d2fac9da3e7f4ee30d67d9e6e4400ac2b6f94f80b62ac1268c7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356334/3e058f3921a9-texto-356334.pdf",
     "f850112ff95ab1b14668c2a7a9817fcae32fb940b852256cb2a2a0cfc2e02dc7": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356336/f850112ff95a-texto-356336.pdf",
+    "47b156c278e6e14cd514ae26ee10cdd6c851ba9f64c2a1bf928071c32a9346db": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356337/47b156c278e6-texto-356337.pdf",
     "31c0ac3a0e24d102677716f884eed9961e78b54abb97d30d3674992fbc97bb9c": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356344/31c0ac3a0e24-texto-356344.pdf",
     "c9e1b3738e74fd19c5e60e3ca3eeb577822c5719dc117bfff7852b3b541ebb74": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356345/c9e1b3738e74-texto-356345.pdf",
+    "6149a036c7a275da3aee623a81624ee99e223f96737eb81eb6e18c6d3bb5e681": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356349/6149a036c7a2-texto-356349.pdf",
+    "cb4d9a4b3129c64b223dbf6408c24972e513930cef952d575eb2798adc3d9a10": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356350/cb4d9a4b3129-texto-356350.pdf",
     "ddc1aa5b93d0b9346967c55ec88496768d7511e9fbcaeb2a462d7ab0a930bc85": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356351/ddc1aa5b93d0-texto-356351.pdf",
     "06d6d9662a8702fc0fc6cefac89b8e74d9c31833c7f7140497fc6b64599bd254": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356353/06d6d9662a87-texto-356353.pdf",
     "baca7210b991e00ca1d5a76df292c0297cf94906ba69a0c28294e2df8e38766d": "https://arquivo.relator.pt/original/2026-10-29/ar-texto-356354/baca7210b991-texto-356354.pdf",
     "f60d5d5ea29f637cf125c0fd639dccd828d6c37e4783b592b88a1dd6bb0d2d6c": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356356/f60d5d5ea29f-texto-356356.pdf",
     "05cfb7e8026772b6f2db7c6e5bb9fcbd4cbe591616c8c8d1b931df2f63132087": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356357/05cfb7e80267-texto-356357.pdf",
     "b8642bff293f1a7711ed579f431d28e42194099c4207d7c4c9937939f68b84b0": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356359/b8642bff293f-texto-356359.pdf",
+    "4b35423548610bcc6f9a10e239b214c955025cbaad13059f7997971cc76a15c0": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356360/4b3542354861-texto-356360.pdf",
+    "b32619b4c886c04162739981be9bc3c2c7ffa5ef56920ecfde46c068983d1ebf": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356361/b32619b4c886-texto-356361.pdf",
+    "901699b3bf5a525a2ba5b3ef653503de4b06e5e5e144b58b82ec03ced9d79632": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356362/901699b3bf5a-texto-356362.pdf",
     "4278e333c6a67d7a316bf7a9735de73a8188d979fb8360499a82d6849f1be815": "https://arquivo.relator.pt/original/2026-10-29/ar-texto-356365/4278e333c6a6-texto-356365.pdf",
     "e0ff92832fd1411fc7efeabef5cf54e08df96d9927955051a1000f617eb1aac5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356369/e0ff92832fd1-texto-356369.pdf",
     "9f8c53e5fa9207c3a4122c76c9655d59a3f8dadbd576b245900d48cd5b7e501b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356370/9f8c53e5fa92-texto-356370.pdf",
     "30c39b2fb35bd8fc5c887a49cf624b3c370d5418977b8ed8b32b08b1b962a197": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356372/30c39b2fb35b-texto-356372.pdf",
     "e3679f5e8ec48228e36563f22ece13d044296c7d9d4d659b5248caa74cd63b67": "https://arquivo.relator.pt/original/2026-10-29/ar-texto-356373/e3679f5e8ec4-texto-356373.pdf",
+    "b130d86999b3a1767ce50428ba209a9405e396958a9e928ea01fe054750a5ec4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356375/b130d86999b3-texto-356375.pdf",
     "3ccc18e491696ee42792d6427bb29b1323341ca8d28f90be360ea6d6e5603256": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356376/3ccc18e49169-texto-356376.pdf",
     "47a76665cda6492eddbc27968810a55812b7cd3829865eb3b26c2f3b8fa8531b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356377/47a76665cda6-texto-356377.pdf",
     "1429b6b577d5a36e92727fbeb22e6fcb9bc1058c3f5b4f985942c4054e767f94": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356378/1429b6b577d5-texto-356378.pdf",
     "32064ffe836098bdd2690d5ee336799b7c07dfd3a68db834296777554a540f31": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356379/32064ffe8360-texto-356379.pdf",
+    "88e14e5a58519e262838b66ba5617fbf7833a874c990c9f0ec7db404c5c4b01b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356380/88e14e5a5851-texto-356380.pdf",
     "9ea03766a6f7df0cb4fa8d852f11c2d01e72fc9cbc76e2b32716d16bcf6e5257": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356381/9ea03766a6f7-texto-356381.pdf",
+    "3e19bb70d2caea7ba14760cd7c30ed7e4dd95241eafd475ae19fbca179b31fd2": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356382/3e19bb70d2ca-texto-356382.pdf",
     "842392d15b8511eb36060350d57eb3c5efe792647caffe3caeb24a7208379a77": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356383/842392d15b85-texto-356383.pdf",
     "7370e4423a273f733f5f40262ad2a48b70e3c488fd0816e4d0c6294d4ce06158": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356384/7370e4423a27-texto-356384.pdf",
     "26ade1253975de2e0b9fa8e1253d776e04c87ecdb15245cab4447158ea2e0228": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356385/26ade1253975-texto-356385.pdf",
+    "fd6a6e22a522e2423f9c1e290ee3fe2b1d5bc743611b212c9d00bba024552cc7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356386/fd6a6e22a522-texto-356386.pdf",
+    "475a38a43f39debbb0c1c9b46d1d7ac7dbaeb5d375591c999f8814793e3ee6ea": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356388/475a38a43f39-texto-356388.pdf",
     "08cd887b4b9b518de9a562f725644f9322f5410d2b9cccb07f78fbced7094286": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356389/08cd887b4b9b-texto-356389.pdf",
+    "d46d46ef0d4312534dbd511ef4af64c2f3648773abaec87e321594c88f700012": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356390/d46d46ef0d43-texto-356390.pdf",
     "f96e993cba61006115348bddf9718ef84d73a00ae0f7033b0ff751f410e2cb6a": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356392/f96e993cba61-texto-356392.pdf",
+    "42a6f855392d57aeeeb19658e5d8f2c1eaefa3ad25ca8fc5bb7ef942bdac7da7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356393/42a6f855392d-texto-356393.pdf",
+    "e7dd853936d252c7f3b20ba9178d57ac645a8e2b679b07341dbfedaa6eb85695": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356394/e7dd853936d2-texto-356394.pdf",
     "c98cfb6d4b598c07c2e33acb52422edb3d8fb3ccd77765245ee352403e6a1413": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356395/c98cfb6d4b59-texto-356395.pdf",
+    "4c424fdec695286a4fc25f7dff40b28566cbf6b81ad1ecfd309c86215547b666": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356396/4c424fdec695-texto-356396.pdf",
+    "30a25a5ae09e8b5f6b0156e5ce49c5a179a8c971c34409eda3d15249eb6c73b8": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356397/30a25a5ae09e-texto-356397.pdf",
+    "a8a61e79cbfa067cc17ad8b709db50d7e73747bdf2388cd65b0a44ce91bfd7f0": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356400/a8a61e79cbfa-texto-356400.pdf",
+    "d5cf413967b2225faeee3636f8b2863c168c2c7b63633c363661aa78d33227c7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356402/d5cf413967b2-texto-356402.pdf",
     "758a4d33b8333a536462b85d8414d1ab0c029eceead7229ed539d7f4db9e9bf4": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356404/758a4d33b833-texto-356404.pdf",
+    "552af776ea956d7b6047f3011ff36ae6671d7cee7c5ef76c3f08b2da39672904": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356406/552af776ea95-texto-356406.pdf",
     "5f460489e164f65c6e049822bdc48600603666e7ea3a78c8a1fbf3131ebfc69b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356407/5f460489e164-texto-356407.pdf",
+    "f5064e693e00c5a15e08c58c196a07f4bae009c47ca8f82ee0579c8d88b645d2": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356408/f5064e693e00-texto-356408.pdf",
     "9de7226f3ed4589091632d81991f01145fbfbd16771b885533a1b8a0db4ab447": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356410/9de7226f3ed4-texto-356410.pdf",
     "cd3f856127d6153e99c2144a71cdc488c38cbe8a63b69ccb13b66f9697defae3": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-356411/cd3f856127d6-texto-356411.pdf",
     "f9b4e4c0f30cfe6830b09037367bc5480416734a2e0285bd5b7c5aa5cf25fd50": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356418/f9b4e4c0f30c-texto-356418.pdf",
+    "f4a43eada8927d7ad27eb6dd3a93e1db8b41e47e7572ddef61fb4e8e45cfea55": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356419/f4a43eada892-texto-356419.pdf",
     "778cbd710c5551fd46be83bc2ad197fbe6dcafefae420743dd381d910f98a256": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356420/778cbd710c55-texto-356420.pdf",
     "8eccea7dc10679287473c1ee277c049200e1d63244150be24f6f0e752be8b114": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356421/8eccea7dc106-texto-356421.pdf",
     "23a9dafaaa4e30cc838df65c33506c10ec980f3337a2f59a7176eebf76290054": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356425/23a9dafaaa4e-texto-356425.pdf",
     "0d729aaa54185e9bff9fb65bd99104ae0888c79eae60346913ff5052bf756783": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356427/0d729aaa5418-texto-356427.pdf",
+    "5547f19560178a18c277e33b3104c41583f48d20c3ddd2d8408535fa1eaf0d57": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356428/5547f1956017-texto-356428.pdf",
+    "d5d7a2a2deb7dc2e1b981d919eabc338bf9fb0b6406dc5745fc7a780cfca969c": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356429/d5d7a2a2deb7-texto-356429.pdf",
+    "de3d1336d1d188c4f15ebd0420592e643396b89ce267cdea1a9c26f4fda92aa1": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356430/de3d1336d1d1-texto-356430.pdf",
+    "a0d7c957dbaee647322e9df8a5715d62645a984ed185de4270e4d8aafe61dbd4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356431/a0d7c957dbae-texto-356431.pdf",
     "6c482f702f1d2c4eca20da60df4445ea599a94ed5b848c65c5f19e387aaa7de1": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356432/6c482f702f1d-texto-356432.pdf",
+    "709ca164f990815a021d770f60d277587eff3adb45964a6ea68992da4b11676d": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356433/709ca164f990-texto-356433.pdf",
+    "e08e5eac3ea526fa7ea835e307e7236413948f87dc0ca7c4b8dac00403690e94": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356434/e08e5eac3ea5-texto-356434.pdf",
     "46d7e86fe887c731597d8a48c4ed322f16cfe9f8fc8ff7178286d8d3588fa639": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356435/46d7e86fe887-texto-356435.pdf",
+    "3201662255785b7aa7ed2f3675a7f61c00757dd188d2378d6c66353790a61410": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356437/320166225578-texto-356437.pdf",
     "62633bbe2a33fe81a77155fe2c30c398b01fb16bca691781da0413945813f907": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356438/62633bbe2a33-texto-356438.pdf",
     "2895fd2a40c586cfffab43cbe977d0b6114661017e63fa516da268a32f39c864": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356440/2895fd2a40c5-texto-356440.pdf",
+    "5c70fc30ad79b02df41521c2885c4fd2e18bc4fd815308b892d4119b56905290": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356441/5c70fc30ad79-texto-356441.pdf",
     "b90ec282ae121ba9d55eb6cd0b8f5dabeea2c0f6d6992804b78d301861013171": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356442/b90ec282ae12-texto-356442.pdf",
+    "b2de21646ee747eee21478f1aa4ba8ead829b0f889a6ccd6d0ef33e55ff2992f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356443/b2de21646ee7-texto-356443.pdf",
     "e17c6dbbd409e9ee3e9d17c51edd450dec7433c1c2bd55cffeacb74b97b199d3": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356444/e17c6dbbd409-texto-356444.pdf",
+    "27783a6d43cecaf908463e64c9abc653bb61501fd8bec3faa7fde5bba3171e23": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356446/27783a6d43ce-texto-356446.pdf",
     "bda77a3b1749bd1b4c8229729725e3c252037b3363ade6bc16ad7a5ceb3cb66d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356447/bda77a3b1749-texto-356447.pdf",
     "673d2fd66d0b016bcbb31d81ee279139c2a7bf444f179ea06401d0ed9b08a42a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356448/673d2fd66d0b-texto-356448.pdf",
     "519e6345aed63c35145198f06c234c98ba9e68846cc5179eacc9954c4efebd34": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356449/519e6345aed6-texto-356449.pdf",
     "0b17dc03bef7fc42bf0545ac9f5d6d941ae71cc2914f595e53353c10029c4100": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356450/0b17dc03bef7-texto-356450.pdf",
+    "fcd838151d3c29fe0dfcf552c900cb901d18d7111a973b3fc7188ab4acbe8d99": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356451/fcd838151d3c-texto-356451.pdf",
+    "e2676d5ca34953d681a2d003738d1e7c317f7892c498174bd82b71237b7771fa": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356452/e2676d5ca349-texto-356452.pdf",
+    "7fb76f942685fd55abe2a820376e88ef9c9efc5e97397ee691eae179bc19755e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356453/7fb76f942685-texto-356453.pdf",
+    "a2cca4761c3bf4ec2f94eebfbac41b1605bb49b19bf8b6654581b91450ab824b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356455/a2cca4761c3b-texto-356455.pdf",
     "181221c72a71fb621c5eeb320fa2497b8d873a37f96a13d77e00c9edf411f0b9": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356456/181221c72a71-texto-356456.pdf",
+    "735497c44edc6826a34d70b690ccb6f057ebba233329c2e4a0f8026e5810e0d9": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356457/735497c44edc-texto-356457.pdf",
     "932dba7af68b83a6803317164f8ac1e078145db28e03d492bd201e46e83c4807": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356458/932dba7af68b-texto-356458.pdf",
     "5b9bb8e3f6e62ac719fab51f6a5b2c33e1e70a0da78b4f5cf683df02919d682c": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356459/5b9bb8e3f6e6-texto-356459.pdf",
+    "e7598943b2e1e3b9d8bdefc6b164d8cdef8816cbb001c1bd37f4a2f8d7f5402a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356460/e7598943b2e1-texto-356460.pdf",
+    "a281bf01a986b490089ab6bcfbcada7f323f5ecc6f02c2a322e8d4bd3ec4a00e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356461/a281bf01a986-texto-356461.pdf",
     "ea11199e62fc96380e5dfbf811bd984d6642bf6475c26f5d507f0a1157d77643": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356462/ea11199e62fc-texto-356462.pdf",
+    "943f96e6f7466bf46db223ae8336816d3e7146981d22ef4164d78ef8ff9a4464": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356464/943f96e6f746-texto-356464.pdf",
     "470fac7858c264f1014c1cb6d6af1cded99cbe9611544d8d89573bd0bd18ebfd": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356465/470fac7858c2-texto-356465.pdf",
     "03ddf6c067e807dce28035f2535cfb9e34518b05522450ac386faf469b02f64f": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356467/03ddf6c067e8-texto-356467.pdf",
     "fa2c999dbbbe7418d547ba96b6cb79b77437324f40c02332b889080b89784582": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-356468/fa2c999dbbbe-texto-356468.pdf",
+    "53412a514f5277dd0c22960c47083741d86c272afd4da530763cffd63eb1c934": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356469/53412a514f52-texto-356469.pdf",
+    "ec0d4735d82644b2e0ab2494caeb8323e3238f526c6ff93be2ba23915dfc1c49": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356470/ec0d4735d826-texto-356470.pdf",
+    "735195d9110d263272c61470c03f70c0617f635160fe52df3c0629959008901a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356471/735195d9110d-texto-356471.pdf",
+    "1361d570106661b6f967d5c06f5d54e0e038827b296179772cf5a6d35b92a117": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356472/1361d5701066-texto-356472.pdf",
     "3f1c17860f72777832f952605578cf22e3af05c83029e32aed23cb9fbae4cf48": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356473/3f1c17860f72-texto-356473.pdf",
     "6576d1ae5203291b0986fb72970fcb01d44ddf9637774f951cbcfff3524bb742": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356474/6576d1ae5203-texto-356474.pdf",
+    "01a3b82956c4613046279f818f5053a0e6cf0f8c5579fbbe33604dc80e7d90c4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356476/01a3b82956c4-texto-356476.pdf",
     "1731ed527661cbc1b9509d5e1b6fb179f7ba3dd0bd0739073f77fb07536f1989": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356477/1731ed527661-texto-356477.pdf",
+    "53e3a9fe392afc418cf6d5052982b2d9e0dca50c4a03911bbccf773d4d93d7fa": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356478/53e3a9fe392a-texto-356478.pdf",
+    "1fc7291da065413918e8d159e016f21606924399b6f2ebf67bd8c1e5bae2aeb1": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356480/1fc7291da065-texto-356480.pdf",
+    "4d4c5eee092e0e8ef9408f67bbebd0cf823d340ebef635372151daa5bf1ead46": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356481/4d4c5eee092e-texto-356481.pdf",
+    "74aa68c976a43cb2d44b877b3d245edaf9f551c97a99f519be563bf803773e08": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356482/74aa68c976a4-texto-356482.pdf",
+    "85b2b716781c8ebeea3c20d6eebec56c6d28f33a5c48f97d468c4096fdf007a9": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356483/85b2b716781c-texto-356483.pdf",
+    "e89941de3d4fed5f8b3224dfa09c7bb8a21742193bef6bf36b751c5011f712ac": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356484/e89941de3d4f-texto-356484.pdf",
+    "66b84a2c925a3b9794a46626997c30281b1483f257ed39a023d0d93c18d239f3": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356485/66b84a2c925a-texto-356485.pdf",
+    "feadcbcab0401e2ef60c269e49ea481f6571d6b4ff6652232db56c1b57e60bcb": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356487/feadcbcab040-texto-356487.pdf",
+    "9f7e47ba971240f0ebb2553d0303e8bdc1e5fb3f4d2332620efcac6beb5606bb": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356488/9f7e47ba9712-texto-356488.pdf",
+    "d0a8e0d20d9a203d6d7e1fdf5869dc96815f4243675499c2f1b6b07819e0b0aa": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356489/d0a8e0d20d9a-texto-356489.pdf",
+    "c7e067721ac8e83b1c463e1611da57fd199154dfa208187f9cbe7cca51a03a52": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356490/c7e067721ac8-texto-356490.pdf",
     "eb8c7a3644b19e379d1c48516aa97261df433c30642fd8bad78f7937efae3574": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356491/eb8c7a3644b1-texto-356491.pdf",
+    "0b54f7286da28ea2ef05617226dd8cfc1a76b96118a6793f7f8e2eb93717f87c": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356492/0b54f7286da2-texto-356492.pdf",
     "d4368a43a48b9acc6db3f14a5ad4c409ba3907b4d8d8e3efa1deb8bb430e4f2e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356493/d4368a43a48b-texto-356493.pdf",
+    "6df0b1b7e210728ff97ea9e3cce62b746c3ff0a713d247a43781d332c9a0276b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356494/6df0b1b7e210-texto-356494.pdf",
+    "0a1fbdcd784587caee7db5d6fa19ab6e12de712372660e932007071dd7d42d8b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356495/0a1fbdcd7845-texto-356495.pdf",
+    "535ae9cc8d145e9364267449df8d84008793d0bfe65555a56050d2a95fae6288": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356496/535ae9cc8d14-texto-356496.pdf",
+    "bdfa1f9493bb7e9809e3eab11881395e1a235d6401077322897ab60ada1152f8": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356497/bdfa1f9493bb-texto-356497.pdf",
+    "b9bec75015a5c5089d487fcd3129f5b079d6e6adb75d47fab254543d703deb51": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356498/b9bec75015a5-texto-356498.pdf",
+    "a25918660ea2909462e471e45617bb85eabb2ca8b1538790dedaf36bb501fcbf": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356499/a25918660ea2-texto-356499.pdf",
+    "7f3403d4755b2f4455746500787404e304e743c7f473596777503e9d718f62ec": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356500/7f3403d4755b-texto-356500.pdf",
+    "77b2c495044c8edb86d7eb4b661ba903091fff60d981589e3e08d659928209c0": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356501/77b2c495044c-texto-356501.pdf",
     "283f0f2660be06e52346c12819732b044072baef70806437d00c2789b1df6ecc": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356503/283f0f2660be-texto-356503.pdf",
+    "eb952da9483847766304b3d3d758309ef4207b82ebfda633f6e0783dfd91ad45": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356504/eb952da94838-texto-356504.pdf",
     "3b7833b76e52b46306aad1834de9ab21c59be3d6d5728f1583338707ccea9f8c": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356506/3b7833b76e52-texto-356506.pdf",
     "29e00e0372f995825bab01f6a72953285b9c355351bdf3ec80ac618a0a90366a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356507/29e00e0372f9-texto-356507.pdf",
     "113e197d42e4c0361bd16316cf904daa784f2d2eed48cb2f12eaa6d8683d888f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356508/113e197d42e4-texto-356508.pdf",
+    "27d0888da2277f4cb30766c2107359f8377767fedcdcfa010a6e210f5bd83199": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356510/27d0888da227-texto-356510.pdf",
+    "f036de8f10448493c0c9740663cb18a7053a367864dd51bf2630610845f220e8": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356511/f036de8f1044-texto-356511.pdf",
+    "c6dc6911d1969ef86af590e0d87b069a7b17ecaa42ece3527dcadbc85d8eff7a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356512/c6dc6911d196-texto-356512.pdf",
+    "7dcc972fe27c4d90674570a765196d13b1544ba5a311cab0b7a834ddbc6fc0a6": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356513/7dcc972fe27c-texto-356513.pdf",
+    "3d24431a7afc5dad31d9d5f2bd8b4f7e1a1ee63a9bb299fbdbee22a7bb764124": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356514/3d24431a7afc-texto-356514.pdf",
     "9dabbf56a1c933ae272b9d75f3d3a8c916ad0020589295a050f24af09563b4f2": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356515/9dabbf56a1c9-texto-356515.pdf",
     "676cd6ea61c8232a28b28006d8d332da5c7380e9b3e8b7d1c7886067d252462f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356516/676cd6ea61c8-texto-356516.pdf",
     "20b2401cf762076b65e3aae1fc965ad7fdec71853427cfa2f0983915a4cba666": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356517/20b2401cf762-texto-356517.pdf",
     "8bbbbfa6f872981387b96abab20c16e38b28298940fde5a767ef47c5506372fb": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356518/8bbbbfa6f872-texto-356518.pdf",
     "a5a65863bb5d9303ef3d52d573176aa4ae93ec868ceeb88649d97d49e163e400": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356519/a5a65863bb5d-texto-356519.pdf",
+    "d282136513993883973c31775f5d425d962f94870df65c703ca653b0f4111d4f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356520/d28213651399-texto-356520.pdf",
     "c210c9701aa5ba4a1c1bb45fd48d6f562cddd9394eb7a44721d37bca424ab23f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356521/c210c9701aa5-texto-356521.pdf",
     "2dbce3ad7f0dea3c8f121a60dba9ceb067191baeb5b13ff95cc9271eebb7ccc7": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-356522/2dbce3ad7f0d-texto-356522.pdf",
+    "6bcd6cfe7a92030998ada8e5f7e6de740803f3d1fe344bd0c8d8f7541ad93eea": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356523/6bcd6cfe7a92-texto-356523.pdf",
     "08c75cdf10fcdee0cbeca824fe14af17b5268bf6fb5d0044dce89d483e585b89": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356524/08c75cdf10fc-texto-356524.pdf",
     "83a753f20b9c233286223acbc06eac452674b90a62493433c5a9b0ff19c79766": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356525/83a753f20b9c-texto-356525.pdf",
+    "215b1c0737db59961f2879746d9cb71eab2726ae0335cc97ccbd631de744bfee": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356527/215b1c0737db-texto-356527.pdf",
     "b61dbc385203082b04de27c4e5c00be30fc9fcb419ed0c893bd9a90ddc0b7d32": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356528/b61dbc385203-texto-356528.pdf",
     "23e94995f1311703e23cf66e798838e53ccf9fee2aa62d3f7523860947523d4a": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356529/23e94995f131-texto-356529.pdf",
     "578954db6eefecf5158201b1435730d90b3753023d3ff412cb55461d07d30f7d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356530/578954db6eef-texto-356530.pdf",
+    "013485686abed33557d1b2a61262ee58fc95ebb6d399043aa42f4cd7018d23a2": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356531/013485686abe-texto-356531.pdf",
     "ea78a82bf34f713e22a697fe71b2a734160d523987c8133e1192d5dfe075cfd8": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356532/ea78a82bf34f-texto-356532.pdf",
     "a671307bc827a0d10bc0b5d592313b45fc55c79fc65c7207e2c1e438ac4b08e2": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356533/a671307bc827-texto-356533.pdf",
+    "59f83abac2da7da66fd0d2195c8549a6fa0e58c54e5bc355daf105563cdaf752": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356534/59f83abac2da-texto-356534.pdf",
     "108949495897f7521097a15e34b6c9c73a68de1b40634c5544e29cdc9eee9eea": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356535/108949495897-texto-356535.pdf",
+    "920c84199ef57958d315822b1b1708f0b53dd699502c495183e081e2b51c20f9": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356537/920c84199ef5-texto-356537.pdf",
+    "6f40f9bf7535817158743c3520e05f95d3f122afbd816423cfeaae2525eb58a5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356538/6f40f9bf7535-texto-356538.pdf",
     "547860f3399c750c8dd74a374ea3a51f4f7bb12125c4ae3df27d437707f81997": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356539/547860f3399c-texto-356539.pdf",
+    "6d2645b9732aab74547f8421260d356c29423ac4b7b3f34fde8fd94b8aa87eb4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356540/6d2645b9732a-texto-356540.pdf",
+    "eedbb668cc3707b0f87130d8e1f8853c05068432d0d555d4ceefda7b671d56c5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356541/eedbb668cc37-texto-356541.pdf",
+    "cc5062c4ca5be16d5191952cd298bea29c5336007c491286215436f19e99d76c": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356543/cc5062c4ca5b-texto-356543.pdf",
     "d420f8056d06bcc227ee661c54212ad2d837aff7e4a92d8ca96fc1e56f21d068": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356544/d420f8056d06-texto-356544.pdf",
     "810e26716471c3e934fc62ad9c646e2c2a289033326c64042b0f541318aa61c1": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356546/810e26716471-texto-356546.pdf",
+    "1b0227c3d9392077ebba3bef44461d6513af5d8a56a952edb980675d87dbc90d": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356547/1b0227c3d939-texto-356547.pdf",
+    "0aa60414cc6b63731a7dea83dbca983dabe03f43fedebed73862d8ed13c3feaa": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356548/0aa60414cc6b-texto-356548.pdf",
     "7a03513e4dfff9d25a27d6fa1608bfd9a2409c3d6f1bda3d78b94b611896b030": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356549/7a03513e4dff-texto-356549.pdf",
     "761fc31bb47c2b946649022f02bcb5534e69460160a96d86bbce48617f32b750": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356551/761fc31bb47c-texto-356551.pdf",
     "6b60c0dfa451f36552833060b818e4f877cb5323d31443daac63172ad61eb706": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356552/6b60c0dfa451-texto-356552.pdf",
@@ -335,34 +493,63 @@
     "97fe6bbe589fb227df815f4cda59ac419eb4723456c61e42456683e5f8f5a96a": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356554/97fe6bbe589f-texto-356554.pdf",
     "83a32002902ce2ca8c870a0fe7805b49a5208dd719d493a6bf1dd0a9d73edf74": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356555/83a32002902c-texto-356555.pdf",
     "387975d3f3142308980fb4217f149faa13cfef5cae795bee6911e8ba4ef29e53": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356556/387975d3f314-texto-356556.pdf",
+    "038de56a68a009cd47cbece6d1b972162d5ececeb43666cc69a9fbe045b97f25": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356557/038de56a68a0-texto-356557.pdf",
     "0c85a8b61bd701cd3901d2d82a2dce00b06d2348c5deb9e728588419cfd11f31": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356558/0c85a8b61bd7-texto-356558.pdf",
+    "dd38e17e4f4158ce7453ef3c7f1acc4c358bc7db1c0b99e504da4215773d5269": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356559/dd38e17e4f41-texto-356559.pdf",
     "522459ffb54f10634db27be3f9597109d558ac10f783e794b915df9cb7636415": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356560/522459ffb54f-texto-356560.pdf",
+    "aa29e851beb13382f38dddaa5e62541eb04c32b4c98b77e20d450fb9bb12917b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356561/aa29e851beb1-texto-356561.pdf",
     "ec7ed02fdf1c3c032901173b4a9f20ea9b9b12c4d3db4ab610f8e61769cd30f4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356562/ec7ed02fdf1c-texto-356562.pdf",
     "8d36bfa5b7a1e54c1ab4ba3475cc7d57f96a8ba454a7e2147a6d346580a7d6a9": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356563/8d36bfa5b7a1-texto-356563.pdf",
     "8978babf36f1029de87a8f36703d83f49bd7f3103b73d7b31dc366a76dac568a": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356564/8978babf36f1-texto-356564.pdf",
+    "b7fc5658c31799b66ef552ed0f8055b89f4f8b5bf796619dece7eafecfde4d05": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356565/b7fc5658c317-texto-356565.pdf",
     "6bd1eafabcdb05d0ff874a80f9ea675a3c04918e10b0c5059d0d18930ba03eb5": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356566/6bd1eafabcdb-texto-356566.pdf",
+    "de8a18c5160a185ff27389f448db33350fab2420484dcb0da3e063a67268b99b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356567/de8a18c5160a-texto-356567.pdf",
     "d7d83fb0b3e57d257a7f3cb351f82b28025e74fa37649b77112c6f516125e53e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356568/d7d83fb0b3e5-texto-356568.pdf",
     "904d588b556f0d7e3d74e9665069963ffdabcb82346c7776ecd5bc9192db251d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356569/904d588b556f-texto-356569.pdf",
     "b8a3c925fc7a5010b0d59e4377adc6a4aac4fee8709c5b8755d52dd80bde72fc": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356570/b8a3c925fc7a-texto-356570.pdf",
     "d0b624c4f749a6a16cc47396d6c8bd9a7096d126be1e25cfb1f0c4aebf0d8808": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356571/d0b624c4f749-texto-356571.pdf",
     "751c4708d09b081b428622bcd1d88e12f3091145142e78cddeefd1268aec3512": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356572/751c4708d09b-texto-356572.pdf",
+    "3d91d5079e18eefef636805dde1672df6f85064bd0481871261da7f4e4163dd7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356573/3d91d5079e18-texto-356573.pdf",
     "994f12780f759260490901ae38e067485bc38fab3ae406fb144a5c21518660c2": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356574/994f12780f75-texto-356574.pdf",
     "f00df9f9a401c0a14205b4c0052390823dda674a59d9509fd00d5b4099d763b2": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356575/f00df9f9a401-texto-356575.pdf",
+    "033a5698b31dd31e413d0a3bca72276d1727370570170d3c9ef0a0282c9c31de": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356576/033a5698b31d-texto-356576.pdf",
+    "736564ce2b64f30c599d27fe57df7baec5fd54d5409b79c04d2b80ff0a8b8e39": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356577/736564ce2b64-texto-356577.pdf",
     "f74ba5e64422753b17b8050354f582d9025a454e80e5933890436243a5c6b980": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356578/f74ba5e64422-texto-356578.pdf",
+    "c1c4e8e822d3b976024320f3d7e6f5ca7de8f0dde26faf3a0823f50f0eb83355": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356580/c1c4e8e822d3-texto-356580.pdf",
     "069b479e79d207bafb51763f474197cf630bf4821a9442f1909e4ef90117c2a3": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356581/069b479e79d2-texto-356581.pdf",
     "ee05c8f539526f4d0d8dbd588060ad37e338fb82fcfe7b47dcb497996327c44b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356582/ee05c8f53952-texto-356582.pdf",
+    "88f08c1017ee772e66f5da74f640c3457fd76cfd093a8a63daafad7d2aa9b980": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356583/88f08c1017ee-texto-356583.pdf",
     "d0114e53fdc7c26bb7faf71ccc522f16a2190e54328dcc6ee8bb5006f31ba253": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356584/d0114e53fdc7-texto-356584.pdf",
+    "5c9d7416542a705696061cab52a0c64916f1138f7a5d1220f6bc166d900d84d2": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356585/5c9d7416542a-texto-356585.pdf",
+    "43db7664d9da4259dacc8942e04188aa2b4495da217d7b8256210558949b53c7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356587/43db7664d9da-texto-356587.pdf",
+    "d53a0b38faa2095a6c9974cc471beda89eeb79bc50d60691f95772f726d08a45": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356588/d53a0b38faa2-texto-356588.pdf",
+    "7c64a483d91bc55f6fc27b2e7b9717068f823f5963c5d51dd955b69958d95cc8": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356589/7c64a483d91b-texto-356589.pdf",
+    "1016b618b7e0d9db4c0f06e9d374c94ca3d10275a3498d185b6629e299026b46": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356590/1016b618b7e0-texto-356590.pdf",
+    "198bca59c9a73c01d32022c17b5284532ee53b11f94d890729b0fc6183956e7e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356591/198bca59c9a7-texto-356591.pdf",
+    "65e3f5ef779cadafc7a32dc8f4dce2adef69de6de91a1671b997c51e4edb5896": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356592/65e3f5ef779c-texto-356592.pdf",
     "59c9f36b6a0890dc3615bf9d524ba43d99ba5212a8eb2a5e0a45c64975639519": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356594/59c9f36b6a08-texto-356594.pdf",
+    "90d957cabfcf266f17c9a699b37b29ad50f24eb0992df89121e1f633474a5772": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356595/90d957cabfcf-texto-356595.pdf",
     "efcac2e7cdce9ec6a5f4d4cc84f318b0341c60f35e2c4fb033d9bbd186573edd": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356597/efcac2e7cdce-texto-356597.pdf",
     "11129b91cb9aef3c68273c0da46c1e1115a67cf1dfc3260388c90775abcfe62f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356598/11129b91cb9a-texto-356598.pdf",
+    "5251865a11e3c9d8a1fbd533022dcdfae7b2bf6679f99278bcc83e0f94c90223": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356600/5251865a11e3-texto-356600.pdf",
+    "cd975e8b4c55616bc42c7dccc73924b869fc6a14c7a780a7c2016c55fc3be2e4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356601/cd975e8b4c55-texto-356601.pdf",
     "1eefec5d1435475d9758c1225432ffaec6317dde2b9a5b2b86377eaff5fc5759": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356602/1eefec5d1435-texto-356602.pdf",
+    "ed2d8554a41efc30cecaef19464386b54ffe000feac138e6fcb40e698bb6648b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356603/ed2d8554a41e-texto-356603.pdf",
     "a7aacc560442d9a5526235c94e706efa94baf31950009847c4629a9c4ff3d18d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356605/a7aacc560442-texto-356605.pdf",
+    "47f91cacbe60adf2ddcbc6bc1db9c6a14f020016d631eb5b5637c37cd47dfe4b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356606/47f91cacbe60-texto-356606.pdf",
+    "560907e4fb6eda267c89dc2b628ccdb36fcff09df856c4637888f2c703e0f6b8": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356607/560907e4fb6e-texto-356607.pdf",
+    "f116421a4b449e984d8b91ae0f9ef483d3c65835a0817e67ed7780ad90ad5341": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356609/f116421a4b44-texto-356609.pdf",
     "6a2360845696152d158496b9881958c7dd0b0da4ac78d24c6c9513e9dd6c3041": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356610/6a2360845696-texto-356610.pdf",
     "b9932584d710e5cb1cf09ab34f00e8d91eaf981d0726f624f3114cfa431590b9": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-356611/b9932584d710-texto-356611.pdf",
     "b65836c2b8673c6604c1dbad6322884123e1f77dd598cf8e4c55c7fdba3654ca": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356612/b65836c2b867-texto-356612.pdf",
     "c9077114689abd982cbd4cae9fa190814a6d4994c7e188ec995c6355d2eb646e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356613/c9077114689a-texto-356613.pdf",
+    "1b345db93c7d85f706d43a4a0ca1fca985d6e7ceaabae0e97931d7d2d0cb213a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356614/1b345db93c7d-texto-356614.pdf",
+    "c815b4fb00ecf8d648b50679db9cdbaa216e84932b29281972c13980a4e3b33b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356615/c815b4fb00ec-texto-356615.pdf",
     "3e5360d8ecdcb0c6d77ef13c5ff5a924cbc07bc20583d6ba2ee6d52bf66668b7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356617/3e5360d8ecdc-texto-356617.pdf",
     "a5c905d37f72a4c6bf3ece27a99abaa0e63427804ff41a910f8820b216c29c98": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356618/a5c905d37f72-texto-356618.pdf",
+    "3e3e0fc7fc146dedebac7c1f6b7e5485bc2443b03532b7e6da7184efba842545": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356619/3e3e0fc7fc14-texto-356619.pdf",
+    "90b42ac160e1b8ae47f3398f565eafae249b61214de89d0361fc05de46426577": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356620/90b42ac160e1-texto-356620.pdf",
+    "da6e1de29cdbead4ed67218f47fae9769fea1481e94afe0c6ebc247ad329375d": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356621/da6e1de29cdb-texto-356621.pdf",
     "9b21f1236f4056c44bfa53995449ed5e46188d074b87349cf8f5144b59e39a06": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356622/9b21f1236f40-texto-356622.pdf",
     "642604cc3feb65ab26ff98a5b9016fb72852f16505d74642808d07f7ddeae596": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356623/642604cc3feb-texto-356623.pdf",
     "f3d84626e88d7cfbea5dd3b7192ce98775ec9e278bf859c42b37c23495c40701": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356624/f3d84626e88d-texto-356624.pdf",
@@ -370,19 +557,29 @@
     "0603d0131d720033532fb3822bb2957b31c6fb28c95449fca72de8e4765d076e": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356627/0603d0131d72-texto-356627.pdf",
     "bb5738ef73b1ad6e0330e36f7e18a79078528d346bdc377d262504546159076d": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356628/bb5738ef73b1-texto-356628.pdf",
     "849d265ab44d42840054ba8c2ff19fecbb5347ff9314591f9c9def55b6dad19b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356629/849d265ab44d-texto-356629.pdf",
+    "e495820ca3b16971fb33a49983c3b5682c791da08c667a9d57053a174717fc64": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356630/e495820ca3b1-texto-356630.pdf",
+    "4261c4fdb7824674ebcc63efb2d9da4c430511b374b55493f2c467ba014b8789": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356631/4261c4fdb782-texto-356631.pdf",
     "874aedc778ec8e45943d4a728533f99dcf4d75d60b21f8bf2c0da57aea6261fe": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356632/874aedc778ec-texto-356632.pdf",
     "7bd1ccb5ae7464c9ff19fd28f6416f1e5ebecd7936c246a1b8be8215bc74093d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356633/7bd1ccb5ae74-texto-356633.pdf",
+    "268e5dc5c51eac2016b3903b2370bd300685e451ceaafdff9f324355319feb8a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356634/268e5dc5c51e-texto-356634.pdf",
+    "6d5a345b798c712ddd2e616997b44ca23c10b92828f4012d4dd0e1cc303f9fc4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356636/6d5a345b798c-texto-356636.pdf",
     "12d393f3a7ad8877e4dc46c22386cc3cc3b16ea89a4ecde25d310dc32689ee3e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356637/12d393f3a7ad-texto-356637.pdf",
     "2dbba7d2e194cc284d659467e799f5226fb502ad013d57f5b51231c6542e2190": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356638/2dbba7d2e194-texto-356638.pdf",
     "7aa4fb92d2ec270b37db9e33456d7420369d45fb2eba0fd5397eb5f8ab2dee39": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-356639/7aa4fb92d2ec-texto-356639.pdf",
+    "c1c4fa2bb498acf82e82abc357b945998f44af00d9213b1f73e34cb7f9ce6fac": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356640/c1c4fa2bb498-texto-356640.pdf",
     "aa0442c60ebfb83cace889225a66ca63e3d47ca2d8f932d6e7435d462775dce0": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356641/aa0442c60ebf-texto-356641.pdf",
     "00941e4bab3406c7a7284dc63e851624cbbab1158ddf803d2d1dacdd38ff9fd6": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356642/00941e4bab34-texto-356642.pdf",
     "baf737f4165c874c86736f4f1eb7b613b1ed1755def08b4496c41614da2c8961": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356643/baf737f4165c-texto-356643.pdf",
     "1bcef4da014386b723dc42efd16c5e718d16500d451ba36c96cc22a7cc59dba6": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356645/1bcef4da0143-texto-356645.pdf",
+    "cd482c8cf104a6b313ed1502580b50d5b3c982383bd71613f4f45c2643eea67b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356646/cd482c8cf104-texto-356646.pdf",
     "a00a23881f6f8d63976bb496dfd25e4634013748eda0dfdd21163e3d00d35905": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356648/a00a23881f6f-texto-356648.pdf",
+    "5f53326990c3f0bc58fc7aed688c98f3ce4ca24550220307151e878905917462": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356649/5f53326990c3-texto-356649.pdf",
+    "d4edf5ebe8b2e1b44e1114c24c541edab731d58e0a099c0a5ea5cce1a3a31f62": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356650/d4edf5ebe8b2-texto-356650.pdf",
     "7a3e17fe84371c2535c461390edc444428bfb7be46bd9083ffaaec1b3197decd": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356651/7a3e17fe8437-texto-356651.pdf",
     "5eac43fcb6b2e689bc8ce973ac5f3139371314a12eb62456b2530bc6548d9a75": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356652/5eac43fcb6b2-texto-356652.pdf",
     "30801b34dd55e2aef6ba5cd94215234e67b48142fef5bc6fc5e97febbd264606": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356653/30801b34dd55-texto-356653.pdf",
+    "f01262acac2a54ba119bc140ae4e9c7dd5abd34625df026e63e0ac1b384af748": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356654/f01262acac2a-texto-356654.pdf",
+    "ebac024a2e0cfa3abdd77f96313a841edf3a956270ea3d8b00c1af215b9da391": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356657/ebac024a2e0c-texto-356657.pdf",
     "ee98d4186b95e0306323f7c8bbc1e14ac45bfc792dc78e340fc9a04b71003a92": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356658/ee98d4186b95-texto-356658.pdf",
     "504c789bf3cf97f0e2f17cf874a8f02294ac22d4a09b398aacad3e2e3a845039": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356659/504c789bf3cf-texto-356659.pdf",
     "4ef9a668d35b3b63492ee7114b74e61edc2f547bd4c5458a4fb5cffad3573f55": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356660/4ef9a668d35b-texto-356660.pdf",
@@ -399,6 +596,7 @@
     "6cb869af117a80e28314356a5e8f243b3ce12272ebdf3ba7646bf8d9dbd15ee6": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356672/6cb869af117a-texto-356672.pdf",
     "2ade324e53067d589f57c51dc436a6af0956d5ef8dfd7428513954f33e1300ee": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356673/2ade324e5306-texto-356673.pdf",
     "d72816edf44924f4add24ac38619fb179c0d6ff948099e17b7c718065af8ae4f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356674/d72816edf449-texto-356674.pdf",
+    "27ce9cc94160251244de1e6118910dd093309035060db1420992ac40e25cad46": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356676/27ce9cc94160-texto-356676.pdf",
     "ab5f2150762b82faf4790df0e99e2e0ba91236441e37d1684dee228d1ff2da81": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356677/ab5f2150762b-texto-356677.pdf",
     "75f2864dac8b59de2688512403cc1fa1da826452d72307b4b33a707138052167": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356678/75f2864dac8b-texto-356678.pdf",
     "88c9def02ead3085f48ccce125e9bcf2653c3dc12572299f2f9cbd549bf32544": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356679/88c9def02ead-texto-356679.pdf",
@@ -418,6 +616,7 @@
     "98486c7f14a8a5be27e71a02003d4edc1bc8b74a60f7535de8f9fce9388cd4c4": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356696/98486c7f14a8-texto-356696.pdf",
     "af375be4600c7c8e7220d1ee18e715748d91acada97cc4677ca9c9b013d6b077": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356697/af375be4600c-texto-356697.pdf",
     "43e7e5dc83c61063b47e358a15d3e88240448799481a226e2acd179a9aa62b19": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356698/43e7e5dc83c6-texto-356698.pdf",
+    "f0b34021109d3df44a80a0b0c5d976afd3fd5ad542a4ee5ace658adbf1e23766": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356699/f0b34021109d-texto-356699.pdf",
     "615c80aac3b599476efe0cedf7959471dd78148391151d5a89852986909b87d7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356700/615c80aac3b5-texto-356700.pdf",
     "2f91f1686d75c35e90a61e2250e45642c6560f1f015c7a6da5f655351ae73493": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356701/2f91f1686d75-texto-356701.pdf",
     "998fc1231443b901312e0a9be1a0985f690508dc7b8e21cd10671956fa9365d8": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356702/998fc1231443-texto-356702.pdf",
@@ -429,20 +628,28 @@
     "658d52d85a5a5a69921e9749f3b6d5cbffe7f23c7cc817cbbfe5bc2a393b7c34": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356708/658d52d85a5a-texto-356708.pdf",
     "44522a3a33b685d1c507e46613ada6e7126fbddd6b07ba4b62fee8343e424a07": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356709/44522a3a33b6-texto-356709.pdf",
     "3875330bf45e9d8cbc335596434d583d83c9bebd0b87863bb3286af843bb97cb": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356710/3875330bf45e-texto-356710.pdf",
+    "62ff02f1e0ffa9c8db8c167a72f189a02b6807ff783577cba492432cc4c172c6": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356711/62ff02f1e0ff-texto-356711.pdf",
     "262f4498ce83eebba56a8d332fa1ac581a56441afbcf9b4169f356f6a4bbc19d": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356712/262f4498ce83-texto-356712.pdf",
+    "4f13f083f2cbed2a52706c6a253e858c5d25e569e3729d53c8bcc858309a8eeb": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356714/4f13f083f2cb-texto-356714.pdf",
     "4ba2f5eebf681b3d2d987d50508fff73003b41a0f455ed2220132d8dcc996251": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356715/4ba2f5eebf68-texto-356715.pdf",
     "41c7c6d583f58967bc5853b421e3864a941f4700f77c53675997657f14a68876": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356716/41c7c6d583f5-texto-356716.pdf",
     "5b06deaac8bc2fee49588d60010d926cb72783923c13a5bb8e305e470b3e938f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356717/5b06deaac8bc-texto-356717.pdf",
+    "25bcf44d78243c61f0165ddda088c8787e513f8cec860c074754a288ceefeba0": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356718/25bcf44d7824-texto-356718.pdf",
     "ef908b80e320657a90b7bfa9dcc947eabd763a42c65a6072c3aecf7c24c2ddc7": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356719/ef908b80e320-texto-356719.pdf",
     "ad2b4efa7eea9faa8c8421b1547b596e5fd7e0508255c367168b334876c1414a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356720/ad2b4efa7eea-texto-356720.pdf",
+    "4f1d8d7db98aaa69bf1b8e6d63764941e48b19f88c16bc8413ed65add164be81": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356721/4f1d8d7db98a-texto-356721.pdf",
     "6c37f8d953d858fe53ff4d9d0a8ddbb30f80eb26b0eab5346a6d0dc75801c243": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356722/6c37f8d953d8-texto-356722.pdf",
     "353fc938ae1bdcf22a8fb39453f4a5d1c41f46e1f1f50885f161c229b1c7820e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356723/353fc938ae1b-texto-356723.pdf",
     "b048217af681b56dd03d7529dfd8bfcb360c8e723b54f6b0def29baa0b53fdd5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356724/b048217af681-texto-356724.pdf",
+    "edc7c6f0d8af263cfce74da2d13811ba3ed62d27e2a4b0ef1ae71b965ebf2725": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356725/edc7c6f0d8af-texto-356725.pdf",
     "96ae1dbcb1566559229f19ab1999eaa6a836ddd3ed38f97ed2e42936f81541a7": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356726/96ae1dbcb156-texto-356726.pdf",
     "80ed6a59e5d3534a633d14872a2ba0f63c480e7037910fc94d54055b1ebb8be3": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356727/80ed6a59e5d3-texto-356727.pdf",
+    "d16ae81383c3f3414a5bf75645966026501e3dd320d37b5a609aa50f3fecae75": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356728/d16ae81383c3-texto-356728.pdf",
     "a67296bc37edb96fdb50a4cda848091041b27fde6690c28f2272dbb87dad54c7": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356729/a67296bc37ed-texto-356729.pdf",
+    "0e3e6c6cf22688e9b988d0d79e35d6eada6516a11ca1b69be576538d6600fc8b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356730/0e3e6c6cf226-texto-356730.pdf",
     "29b1d31ee0275b6a75b25110569056415290438400fe870ed031b7c0bedafe3c": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356731/29b1d31ee027-texto-356731.pdf",
     "9dfb79fa4e326ad1e36efb155efeef7e430d8ee3c5169da11904d79d15a1911d": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356732/9dfb79fa4e32-texto-356732.pdf",
+    "b0cf61defa9a661682fd339330ef36c0cb0739a86d71cefa93bbb2a1e02bdfeb": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356733/b0cf61defa9a-texto-356733.pdf",
     "bfa761a1a3919d3077a4ed0d1b26b0f0f28b1f94b0dc5251fcffb9af2117e482": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356734/bfa761a1a391-texto-356734.pdf",
     "dcf09d54f4a6f8543114c5cbc80038ae9a17cec58d9cde0e4ce710d77637630b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356735/dcf09d54f4a6-texto-356735.pdf",
     "6e0362d6d6450dbfe7497a628a756b5b00878cc4555cbc2f863810cb427e95ad": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356736/6e0362d6d645-texto-356736.pdf",
@@ -456,11 +663,13 @@
     "e63514d7daba4a015f8c1ea446aebb4d954b12b58429d78c0c885cf9252bd32b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356744/e63514d7daba-texto-356744.pdf",
     "b4cc53d851ea0480348c3e1b484b1f5b951e5a54df491ff018889b6b2bdbe4ed": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356745/b4cc53d851ea-texto-356745.pdf",
     "0995b9777a6c95b0b6da4161ec59672700d287ffd54c276c23f3d039f5d0211f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356746/0995b9777a6c-texto-356746.pdf",
+    "dd9d084bc4d0c895cdd90e1a2c04f68212f753c71562315572337aa9a82d4f34": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356747/dd9d084bc4d0-texto-356747.pdf",
     "2911f801f82b2631aaf7c337758a1ae7c0f0d93e3b87373adddd49eb857c8e9f": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356748/2911f801f82b-texto-356748.pdf",
     "fbabab1607236fc6fb9caa2a902e49d4996c57694828c9daf55da77ca3c1c285": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356749/fbabab160723-texto-356749.pdf",
     "d0e17e71fcbda250aaaa3c04d3893356751d76c7a2549f09b364312d14e178f8": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356752/d0e17e71fcbd-texto-356752.pdf",
     "912c9cc5c211147941ef81404d5e45f9044e5758d1267dea183f1fd5955dee66": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356753/912c9cc5c211-texto-356753.pdf",
     "c66b635b92535c55ed9108be004c1cdac52f2c9e9acd556947114b2b018c5c43": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356754/c66b635b9253-texto-356754.pdf",
+    "3a1b29bb23bf5c1eecb0a9d679ca3ea5e418c3bc8e8fac1a6ea1e1bd3a5fa180": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356755/3a1b29bb23bf-texto-356755.pdf",
     "e65f6598b10b93ed1634c7480e29a456526beeed0ddf1bacf0e44e90e5546e3b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356756/e65f6598b10b-texto-356756.pdf",
     "fc3cdde48ed4ae8c4fbd834b1b3b0cd8c7a820d7067ca78f6b7fafd2408990ae": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356757/fc3cdde48ed4-texto-356757.pdf",
     "ab98c7e0d5ebc0b73de74b102ecf179c77294e29ec267dc9362c8e09b08f6ce9": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356758/ab98c7e0d5eb-texto-356758.pdf",
@@ -480,6 +689,7 @@
     "09f6afbc3771de38c27f3d663021adb4458e9a7ed9ee35828f40c81b59332f47": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356773/09f6afbc3771-texto-356773.pdf",
     "b71d6cb01b5eb6ba3ef03fa98c76c9e8b799a68e6fb0cd79ca03a13f4acde754": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356774/b71d6cb01b5e-texto-356774.pdf",
     "20b9ebdb97a176d4bc0b284eb7cffb798d4e595ed2e6cc2ba68a30eefc50f808": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356775/20b9ebdb97a1-texto-356775.pdf",
+    "55e4e1223b23d6240df1c3297b82cb5253a01a8a43d224d8ad7ac583d1883144": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356776/55e4e1223b23-texto-356776.pdf",
     "478ec9d1b5d95fecf8a0f6d1be6bcfb351fd2211ecfeb52038890fb1fd7fc642": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356777/478ec9d1b5d9-texto-356777.pdf",
     "2ea0170ae5d7320c20532551424f0e7a299112df30139d7eccd018ce30f8ed5b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356778/2ea0170ae5d7-texto-356778.pdf",
     "a8fbbaef7ff03e6d01a9acdf32c4fc1d0c4837c10a81223e1c9c0407dce2d020": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356779/a8fbbaef7ff0-texto-356779.pdf",
@@ -488,6 +698,7 @@
     "621be5f914f29607a7ab15085d3d6f0d8b1a2e7e0a1cf412eb425c5dc8b25701": "https://arquivo.relator.pt/original/2026-10-29/ar-texto-356782/621be5f914f2-texto-356782.pdf",
     "ea9d08622790677d5e571976df740a95ab4ac38e9bcb95f3d9d223aca3ba92a8": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356783/ea9d08622790-texto-356783.pdf",
     "7de165e4ba0b9350559024b8f0c3742abb31283d83e5ab3a2f7f53fd6e6d3551": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356784/7de165e4ba0b-texto-356784.pdf",
+    "aa419823f0aca08f913bcec6e533ab02b48fa73feaa62bd560ddc4dd1a934386": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356785/aa419823f0ac-texto-356785.pdf",
     "9f446ee5b440b5e95a40c3a92db66137eba343e208bfd451aa5d0461c0922151": "https://arquivo.relator.pt/original/2026-10-28/ar-texto-356786/9f446ee5b440-texto-356786.pdf",
     "09c7a85280c77ebaa4b499d7cad61f92593df2edb9822ad355d1d1a05d65632c": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356788/09c7a85280c7-texto-356788.pdf",
     "ef845e386f8b1c4dea5bc3cd1eaa7344d871b7a5bb0eed6c4375fe985766948e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356789/ef845e386f8b-texto-356789.pdf",
@@ -496,13 +707,16 @@
     "2b8df755793fdb5d58c00b7df1eb39025214f1841e7fe8ff924e9124198de5a8": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356792/2b8df755793f-texto-356792.pdf",
     "e0736bf78a31fb61e122db3613ee25c4a2750060c5d2ccbe79d5b87d041738bc": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356793/e0736bf78a31-texto-356793.pdf",
     "6a00bdc252db6b30fb4feee2dafe144a3df342d5b904484346cca1b5ab7c281e": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356794/6a00bdc252db-texto-356794.pdf",
+    "6efda0ae43706969699c7d60810f41316a772ab8b999d392d6fa71789f5a55e2": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356795/6efda0ae4370-texto-356795.pdf",
     "b1f6b408c217604a5ec8a272e7dd1e5971c392b18c957cabcb26750e237c11d6": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356796/b1f6b408c217-texto-356796.pdf",
     "14035653ec131c31431fa575a49a1c8841134f6c009951741982f6d6fcd1a3b5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356797/14035653ec13-texto-356797.pdf",
     "6c97f9daeee4e6ef3a100db15e5fec4cf862770f75b7c403f3e33f5d8465d54f": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356798/6c97f9daeee4-texto-356798.pdf",
     "70c94f6c7c94b119fe4614b88f6dc16906634ade05efdc586716a4f9aaa872d7": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356800/70c94f6c7c94-texto-356800.pdf",
+    "c278bef6a4e26213abbfe2ece97e07f11747885c581789cba0f40c73fe6b8c66": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356801/c278bef6a4e2-texto-356801.pdf",
     "71a64e535f7b3b00579994ac08b4794d2bda037bba3d96cdd9c06038132091aa": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356802/71a64e535f7b-texto-356802.pdf",
     "be429db6fcd5724502e95f60e9fd6733a2e9abd3cd886e6b19804f705d4f9942": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356803/be429db6fcd5-texto-356803.pdf",
     "15b8a0ee82183cf4283b038213e91317e9ba88edf0c7317507775b0f15195157": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356804/15b8a0ee8218-texto-356804.pdf",
+    "2963beadb4d6b075ff2aeb4869ce0f5526afeaf285a27267819cd490f336740a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356805/2963beadb4d6-texto-356805.pdf",
     "be63ad6b66ec99675fbdda6da55bbfdda7c4fd95585cda0e28a8afb1e58112fa": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356807/be63ad6b66ec-texto-356807.pdf",
     "0947f7320c85f5fd349f52a2bda4ccc93de4e16ff0a2266f14ec88886a13d8b0": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356808/0947f7320c85-texto-356808.pdf",
     "825f686c0febdbb188893720f86784104154073261b991b202f530ae9d1b1269": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356809/825f686c0feb-texto-356809.pdf",
@@ -529,6 +743,7 @@
     "3e2628706cf0ee6845119dc8f081d4af1cec12ea240a26e32c57610fd96108c6": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356830/3e2628706cf0-texto-356830.pdf",
     "e8b2c4a7f2cae523122b6c4217895da4dcf8ca950eeab8fc6d164f4067d4c474": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356831/e8b2c4a7f2ca-texto-356831.pdf",
     "37bf568bf5d56f6070c1d53a283ae3d940b209b818ca2b96cd2b919d7d69d71a": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356832/37bf568bf5d5-texto-356832.pdf",
+    "4dd8bbef78f58cf6147b250a61a01ea627674bf471652e0e9e17856ec5f9c6ef": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356833/4dd8bbef78f5-texto-356833.pdf",
     "fd267f3e3474f6f0e70c097a81c80b4859c4d8b7f12fa3571f96105cd0136006": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356834/fd267f3e3474-texto-356834.pdf",
     "140e42fb6613c27c2fe9ee6d1ac678a3aa6227757dea16a4db6aad5586ef5531": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356835/140e42fb6613-texto-356835.pdf",
     "e535877cd6fa74b923937d9d7c33fd1765fb9c06ecdfa11d34451df9776b5253": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356836/e535877cd6fa-texto-356836.pdf",
@@ -564,6 +779,7 @@
     "5c9895b0101cd84ffe61df12fa2c736277af3c1369dd185744d636346630781b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356870/5c9895b0101c-texto-356870.pdf",
     "2dfd406b573b01743bbb38f5236453892195e4c7524227a1cb2acd98a0e3c362": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356871/2dfd406b573b-texto-356871.pdf",
     "b6abdba76772fcacfbd41bcc291206178e26271e3c5e4d14047c40879db0663b": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356872/b6abdba76772-texto-356872.pdf",
+    "87ea5d9c75fe7d44e778b866565b51159244c9993a402ea3c763cb7cbfb2b7c6": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356873/87ea5d9c75fe-texto-356873.pdf",
     "503fea103d0c18181966591f259ba44f64a91b2f0a8899a8ce2168ca614ac258": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356874/503fea103d0c-texto-356874.pdf",
     "8c2167b8ce644ad15dcdba219c20d8c05c4e5e32d91fb769f2ba7b8c8f48f08f": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356875/8c2167b8ce64-texto-356875.pdf",
     "7b051849ec3dc95ece1e84ef9a61760be6bfd8aa0b2525b521404929c4815439": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356876/7b051849ec3d-texto-356876.pdf",
@@ -578,8 +794,11 @@
     "f7e9accb196042ee29a799bca83810fad3102b503cfb0aeb3ce4827603ab2ad5": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356886/f7e9accb1960-texto-356886.pdf",
     "61e11abc7e71d84d57e0ed6581d4f315f725f106b52d219f0cd510f1ec79de58": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356888/61e11abc7e71-texto-356888.pdf",
     "fce39a152791920f813a0b0e0870d282ea8e4e48e31c64761a9df7ce67fb5bc2": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356889/fce39a152791-texto-356889.pdf",
+    "1871b34033d0a6a3e9043ed72ca3880de539856f94ba7375b494af6f4232d902": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356890/1871b34033d0-texto-356890.pdf",
     "101da4fa8101205053654335d8003b8f1dcec24a7614b98dae893ce0697d940c": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356891/101da4fa8101-texto-356891.pdf",
+    "632cc525d6e49a5dcba6adcaabf8afbc9eeeb988ddbf9aa37a807e5efc5bd30b": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356894/632cc525d6e4-texto-356894.pdf",
     "5bfd756d245f3210bd017e418c60879964842e0854949976b2383b42d05658cc": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356895/5bfd756d245f-texto-356895.pdf",
+    "ad1c15685a4123061704887333aee24dfbb7052f985f084040d3b154a59ed267": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356896/ad1c15685a41-texto-356896.pdf",
     "508c4ca990eef4c39f35bfbc491a92c0117a864bc4a25fed4c44f47533ad2a1a": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356898/508c4ca990ee-texto-356898.pdf",
     "c0aa680bc5c8beaf19b9d2823d4202ac853f0a8dcacee895d1a31d8fda5dad02": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356899/c0aa680bc5c8-texto-356899.pdf",
     "4fba64d0acbb4d3b56bcc9e6a096cf4c453346ddb9a22a0ff2ca2eb29b566b31": "https://arquivo.relator.pt/original/2026-10-30/ar-texto-356900/4fba64d0acbb-texto-356900.pdf",
@@ -5290,6 +5509,16 @@
       "bytes": 110065
     },
     {
+      "key": "2026-10-31/ar-texto-315250/c3223768356a-texto-315250.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315250/c3223768356a-texto-315250.pdf",
+      "bytes": 112573
+    },
+    {
+      "key": "2026-10-31/ar-texto-315255/e29ce8481fb2-texto-315255.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315255/e29ce8481fb2-texto-315255.pdf",
+      "bytes": 168980
+    },
+    {
       "key": "2026-10-31/ar-texto-315278/8661555deac7-texto-315278.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315278/8661555deac7-texto-315278.pdf",
       "bytes": 133932
@@ -5298,6 +5527,11 @@
       "key": "2026-10-31/ar-texto-315331/3dda48360ea4-texto-315331.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315331/3dda48360ea4-texto-315331.pdf",
       "bytes": 111106
+    },
+    {
+      "key": "2026-10-31/ar-texto-315336/6e1f87e7bcc4-texto-315336.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315336/6e1f87e7bcc4-texto-315336.pdf",
+      "bytes": 120502
     },
     {
       "key": "2026-10-31/ar-texto-315343/20180c9339b1-texto-315343.pdf",
@@ -5315,9 +5549,39 @@
       "bytes": 167521
     },
     {
+      "key": "2026-10-31/ar-texto-315411/d39182d11231-texto-315411.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315411/d39182d11231-texto-315411.pdf",
+      "bytes": 182351
+    },
+    {
+      "key": "2026-10-31/ar-texto-315415/e140b3377d0e-texto-315415.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315415/e140b3377d0e-texto-315415.pdf",
+      "bytes": 186584
+    },
+    {
+      "key": "2026-10-31/ar-texto-315442/50fcbd79631a-texto-315442.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315442/50fcbd79631a-texto-315442.pdf",
+      "bytes": 176075
+    },
+    {
+      "key": "2026-10-31/ar-texto-315444/05200206fd1f-texto-315444.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315444/05200206fd1f-texto-315444.pdf",
+      "bytes": 131335
+    },
+    {
+      "key": "2026-10-31/ar-texto-315445/820b850ab275-texto-315445.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315445/820b850ab275-texto-315445.pdf",
+      "bytes": 270449
+    },
+    {
       "key": "2026-10-31/ar-texto-315446/1f69efc7cc78-texto-315446.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315446/1f69efc7cc78-texto-315446.pdf",
       "bytes": 78544
+    },
+    {
+      "key": "2026-10-31/ar-texto-315478/40aa00db4af7-texto-315478.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315478/40aa00db4af7-texto-315478.pdf",
+      "bytes": 147508
     },
     {
       "key": "2026-10-31/ar-texto-315527/e9f21e5517f3-texto-315527.pdf",
@@ -5325,9 +5589,64 @@
       "bytes": 121089
     },
     {
+      "key": "2026-10-31/ar-texto-315548/9199c85700af-texto-315548.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315548/9199c85700af-texto-315548.pdf",
+      "bytes": 131583
+    },
+    {
+      "key": "2026-10-31/ar-texto-315598/5fe33dbe1fa3-texto-315598.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315598/5fe33dbe1fa3-texto-315598.pdf",
+      "bytes": 163629
+    },
+    {
+      "key": "2026-10-31/ar-texto-315602/4d0aae1bfe62-texto-315602.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315602/4d0aae1bfe62-texto-315602.pdf",
+      "bytes": 230403
+    },
+    {
+      "key": "2026-10-31/ar-texto-315607/0e1b986229e4-texto-315607.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315607/0e1b986229e4-texto-315607.pdf",
+      "bytes": 138827
+    },
+    {
+      "key": "2026-10-31/ar-texto-315608/ba99598c4e1b-texto-315608.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315608/ba99598c4e1b-texto-315608.pdf",
+      "bytes": 132405
+    },
+    {
+      "key": "2026-10-31/ar-texto-315609/179f7994f5d7-texto-315609.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315609/179f7994f5d7-texto-315609.pdf",
+      "bytes": 135769
+    },
+    {
+      "key": "2026-10-31/ar-texto-315610/0e5439a7b833-texto-315610.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315610/0e5439a7b833-texto-315610.pdf",
+      "bytes": 147340
+    },
+    {
       "key": "2026-10-31/ar-texto-315644/c04bc35e0179-texto-315644.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315644/c04bc35e0179-texto-315644.pdf",
       "bytes": 110928
+    },
+    {
+      "key": "2026-10-31/ar-texto-315650/217cae3bd296-texto-315650.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315650/217cae3bd296-texto-315650.pdf",
+      "bytes": 109161
+    },
+    {
+      "key": "2026-10-31/ar-texto-315653/27c671b398cf-texto-315653.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315653/27c671b398cf-texto-315653.pdf",
+      "bytes": 135873
+    },
+    {
+      "key": "2026-10-31/ar-texto-315654/b9a73fec5dad-texto-315654.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315654/b9a73fec5dad-texto-315654.pdf",
+      "bytes": 145728
+    },
+    {
+      "key": "2026-10-31/ar-texto-315655/6e7732855b02-texto-315655.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315655/6e7732855b02-texto-315655.pdf",
+      "bytes": 134723
     },
     {
       "key": "2026-10-31/ar-texto-315656/44165227ddc4-texto-315656.pdf",
@@ -5335,9 +5654,49 @@
       "bytes": 125145
     },
     {
+      "key": "2026-10-31/ar-texto-315658/e1ac85e8ef5d-texto-315658.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315658/e1ac85e8ef5d-texto-315658.pdf",
+      "bytes": 135769
+    },
+    {
+      "key": "2026-10-31/ar-texto-315679/d8694a3efd9d-texto-315679.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315679/d8694a3efd9d-texto-315679.pdf",
+      "bytes": 110105
+    },
+    {
       "key": "2026-10-31/ar-texto-315682/4b3986f3c8cb-texto-315682.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315682/4b3986f3c8cb-texto-315682.pdf",
       "bytes": 152074
+    },
+    {
+      "key": "2026-10-31/ar-texto-315726/8cdeaeb443f7-texto-315726.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315726/8cdeaeb443f7-texto-315726.pdf",
+      "bytes": 157203
+    },
+    {
+      "key": "2026-10-31/ar-texto-315727/59f21e87eaa1-texto-315727.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315727/59f21e87eaa1-texto-315727.pdf",
+      "bytes": 158525
+    },
+    {
+      "key": "2026-10-31/ar-texto-315728/d04f6bcf30ce-texto-315728.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315728/d04f6bcf30ce-texto-315728.pdf",
+      "bytes": 157421
+    },
+    {
+      "key": "2026-10-31/ar-texto-315758/c994deb0d81f-texto-315758.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315758/c994deb0d81f-texto-315758.pdf",
+      "bytes": 176753
+    },
+    {
+      "key": "2026-10-31/ar-texto-315760/e6e083e738d7-texto-315760.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315760/e6e083e738d7-texto-315760.pdf",
+      "bytes": 135878
+    },
+    {
+      "key": "2026-10-31/ar-texto-315763/34e117625bd0-texto-315763.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315763/34e117625bd0-texto-315763.pdf",
+      "bytes": 163897
     },
     {
       "key": "2026-10-31/ar-texto-315800/b7c318411ba4-texto-315800.pdf",
@@ -5345,14 +5704,39 @@
       "bytes": 108555
     },
     {
+      "key": "2026-10-31/ar-texto-315802/0514ee97e593-texto-315802.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315802/0514ee97e593-texto-315802.pdf",
+      "bytes": 120720
+    },
+    {
       "key": "2026-10-31/ar-texto-315844/9527e92277b0-texto-315844.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315844/9527e92277b0-texto-315844.pdf",
       "bytes": 169304
     },
     {
+      "key": "2026-10-31/ar-texto-315883/55c86c633d34-texto-315883.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315883/55c86c633d34-texto-315883.pdf",
+      "bytes": 155171
+    },
+    {
+      "key": "2026-10-31/ar-texto-315884/9ac7d0597679-texto-315884.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315884/9ac7d0597679-texto-315884.pdf",
+      "bytes": 108197
+    },
+    {
       "key": "2026-10-31/ar-texto-315909/b9323b39bd60-texto-315909.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-315909/b9323b39bd60-texto-315909.pdf",
       "bytes": 131263
+    },
+    {
+      "key": "2026-10-31/ar-texto-335931/6c007a59b830-texto-335931.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-335931/6c007a59b830-texto-335931.pdf",
+      "bytes": 125794
+    },
+    {
+      "key": "2026-10-31/ar-texto-335940/30e2e60b5e4c-texto-335940.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-335940/30e2e60b5e4c-texto-335940.pdf",
+      "bytes": 124560
     },
     {
       "key": "2026-10-31/ar-texto-335956/f800747b7841-texto-335956.pdf",
@@ -5375,9 +5759,49 @@
       "bytes": 144688
     },
     {
+      "key": "2026-10-31/ar-texto-345969/b4eb6148e1cd-texto-345969.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-345969/b4eb6148e1cd-texto-345969.pdf",
+      "bytes": 124071
+    },
+    {
+      "key": "2026-10-31/ar-texto-345975/7e7365926664-texto-345975.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-345975/7e7365926664-texto-345975.pdf",
+      "bytes": 137618
+    },
+    {
+      "key": "2026-10-31/ar-texto-345983/333907ccb6ba-texto-345983.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-345983/333907ccb6ba-texto-345983.pdf",
+      "bytes": 170810
+    },
+    {
+      "key": "2026-10-31/ar-texto-346006/7d090b3d2726-texto-346006.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346006/7d090b3d2726-texto-346006.pdf",
+      "bytes": 113201
+    },
+    {
       "key": "2026-10-31/ar-texto-346034/70e75eca5466-texto-346034.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346034/70e75eca5466-texto-346034.pdf",
       "bytes": 146307
+    },
+    {
+      "key": "2026-10-31/ar-texto-346036/fcca2bbdc403-texto-346036.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346036/fcca2bbdc403-texto-346036.pdf",
+      "bytes": 108074
+    },
+    {
+      "key": "2026-10-31/ar-texto-346047/9469ed9c572f-texto-346047.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346047/9469ed9c572f-texto-346047.pdf",
+      "bytes": 105140
+    },
+    {
+      "key": "2026-10-31/ar-texto-346050/7f8610758bc7-texto-346050.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346050/7f8610758bc7-texto-346050.pdf",
+      "bytes": 82663
+    },
+    {
+      "key": "2026-10-31/ar-texto-346055/df77893253a3-texto-346055.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-346055/df77893253a3-texto-346055.pdf",
+      "bytes": 131399
     },
     {
       "key": "2026-10-31/ar-texto-346059/7e1c4358b2e8-texto-346059.pdf",
@@ -5390,9 +5814,44 @@
       "bytes": 168200
     },
     {
+      "key": "2026-10-31/ar-texto-356063/48a6b5ca7390-texto-356063.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356063/48a6b5ca7390-texto-356063.pdf",
+      "bytes": 98111
+    },
+    {
+      "key": "2026-10-31/ar-texto-356065/196ccce5837e-texto-356065.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356065/196ccce5837e-texto-356065.pdf",
+      "bytes": 124824
+    },
+    {
+      "key": "2026-10-31/ar-texto-356084/aa67fb62f951-texto-356084.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356084/aa67fb62f951-texto-356084.pdf",
+      "bytes": 151393
+    },
+    {
+      "key": "2026-10-31/ar-texto-356095/4a559ef5a1ef-texto-356095.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356095/4a559ef5a1ef-texto-356095.pdf",
+      "bytes": 113503
+    },
+    {
+      "key": "2026-10-31/ar-texto-356102/f45365e13554-texto-356102.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356102/f45365e13554-texto-356102.pdf",
+      "bytes": 107701
+    },
+    {
+      "key": "2026-10-31/ar-texto-356103/ae4196603f4a-texto-356103.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356103/ae4196603f4a-texto-356103.pdf",
+      "bytes": 157689
+    },
+    {
       "key": "2026-10-31/ar-texto-356111/1b87949e31b3-texto-356111.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356111/1b87949e31b3-texto-356111.pdf",
       "bytes": 154885
+    },
+    {
+      "key": "2026-10-31/ar-texto-356113/68905ad0aa8b-texto-356113.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356113/68905ad0aa8b-texto-356113.pdf",
+      "bytes": 120281
     },
     {
       "key": "2026-10-31/ar-texto-356117/e3d94d622a55-texto-356117.pdf",
@@ -5410,6 +5869,31 @@
       "bytes": 161134
     },
     {
+      "key": "2026-10-31/ar-texto-356139/1c399be2f7c5-texto-356139.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356139/1c399be2f7c5-texto-356139.pdf",
+      "bytes": 139265
+    },
+    {
+      "key": "2026-10-31/ar-texto-356153/b369959eb33d-texto-356153.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356153/b369959eb33d-texto-356153.pdf",
+      "bytes": 106972
+    },
+    {
+      "key": "2026-10-31/ar-texto-356164/a4443b447233-texto-356164.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356164/a4443b447233-texto-356164.pdf",
+      "bytes": 81825
+    },
+    {
+      "key": "2026-10-31/ar-texto-356173/4616d2117cfa-texto-356173.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356173/4616d2117cfa-texto-356173.pdf",
+      "bytes": 145395
+    },
+    {
+      "key": "2026-10-31/ar-texto-356174/d5b785c90a2b-texto-356174.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356174/d5b785c90a2b-texto-356174.pdf",
+      "bytes": 151141
+    },
+    {
       "key": "2026-10-31/ar-texto-356175/c5c009886056-texto-356175.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356175/c5c009886056-texto-356175.pdf",
       "bytes": 153902
@@ -5418,6 +5902,36 @@
       "key": "2026-10-31/ar-texto-356176/9a67ecad7c6e-texto-356176.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356176/9a67ecad7c6e-texto-356176.pdf",
       "bytes": 136575
+    },
+    {
+      "key": "2026-10-31/ar-texto-356180/77ed8ea99e7a-texto-356180.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356180/77ed8ea99e7a-texto-356180.pdf",
+      "bytes": 157099
+    },
+    {
+      "key": "2026-10-31/ar-texto-356182/98d3401628da-texto-356182.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356182/98d3401628da-texto-356182.pdf",
+      "bytes": 118557
+    },
+    {
+      "key": "2026-10-31/ar-texto-356184/c1bcbfbc8f2d-texto-356184.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356184/c1bcbfbc8f2d-texto-356184.pdf",
+      "bytes": 97095
+    },
+    {
+      "key": "2026-10-31/ar-texto-356186/c10154979897-texto-356186.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356186/c10154979897-texto-356186.pdf",
+      "bytes": 125384
+    },
+    {
+      "key": "2026-10-31/ar-texto-356191/5ba996135db4-texto-356191.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356191/5ba996135db4-texto-356191.pdf",
+      "bytes": 109304
+    },
+    {
+      "key": "2026-10-31/ar-texto-356199/2d1145682435-texto-356199.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356199/2d1145682435-texto-356199.pdf",
+      "bytes": 179542
     },
     {
       "key": "2026-10-31/ar-texto-356200/34ca959aff69-texto-356200.pdf",
@@ -5435,9 +5949,54 @@
       "bytes": 109413
     },
     {
+      "key": "2026-10-31/ar-texto-356219/28494ed48177-texto-356219.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356219/28494ed48177-texto-356219.pdf",
+      "bytes": 138082
+    },
+    {
+      "key": "2026-10-31/ar-texto-356220/2d6072a8e0a5-texto-356220.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356220/2d6072a8e0a5-texto-356220.pdf",
+      "bytes": 115425
+    },
+    {
+      "key": "2026-10-31/ar-texto-356222/15413fbcf1bb-texto-356222.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356222/15413fbcf1bb-texto-356222.pdf",
+      "bytes": 128128
+    },
+    {
+      "key": "2026-10-31/ar-texto-356225/105a45b6a861-texto-356225.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356225/105a45b6a861-texto-356225.pdf",
+      "bytes": 92177
+    },
+    {
+      "key": "2026-10-31/ar-texto-356228/a0935bc4913a-texto-356228.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356228/a0935bc4913a-texto-356228.pdf",
+      "bytes": 155065
+    },
+    {
+      "key": "2026-10-31/ar-texto-356230/aa4e822f12cc-texto-356230.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356230/aa4e822f12cc-texto-356230.pdf",
+      "bytes": 98689
+    },
+    {
+      "key": "2026-10-31/ar-texto-356236/31a2ce99a3d5-texto-356236.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356236/31a2ce99a3d5-texto-356236.pdf",
+      "bytes": 318262
+    },
+    {
+      "key": "2026-10-31/ar-texto-356243/aed0af5495b8-texto-356243.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356243/aed0af5495b8-texto-356243.pdf",
+      "bytes": 90017
+    },
+    {
       "key": "2026-10-31/ar-texto-356274/70ed37f4ebe1-texto-356274.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356274/70ed37f4ebe1-texto-356274.pdf",
       "bytes": 103399
+    },
+    {
+      "key": "2026-10-31/ar-texto-356276/dad3d5dafaf8-texto-356276.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356276/dad3d5dafaf8-texto-356276.pdf",
+      "bytes": 133469
     },
     {
       "key": "2026-10-31/ar-texto-356292/cc88fce4e417-texto-356292.pdf",
@@ -5445,9 +6004,34 @@
       "bytes": 130991
     },
     {
+      "key": "2026-10-31/ar-texto-356300/c074f47744c2-texto-356300.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356300/c074f47744c2-texto-356300.pdf",
+      "bytes": 154556
+    },
+    {
+      "key": "2026-10-31/ar-texto-356306/96c5406ba736-texto-356306.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356306/96c5406ba736-texto-356306.pdf",
+      "bytes": 148573
+    },
+    {
+      "key": "2026-10-31/ar-texto-356308/1d3092f55563-texto-356308.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356308/1d3092f55563-texto-356308.pdf",
+      "bytes": 135090
+    },
+    {
+      "key": "2026-10-31/ar-texto-356310/91aa464e311c-texto-356310.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356310/91aa464e311c-texto-356310.pdf",
+      "bytes": 151430
+    },
+    {
       "key": "2026-10-31/ar-texto-356323/a6a3bc697e50-texto-356323.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356323/a6a3bc697e50-texto-356323.pdf",
       "bytes": 111703
+    },
+    {
+      "key": "2026-10-31/ar-texto-356324/dfb4b7e9532c-texto-356324.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356324/dfb4b7e9532c-texto-356324.pdf",
+      "bytes": 106158
     },
     {
       "key": "2026-10-31/ar-texto-356329/896a5fde7ab0-texto-356329.pdf",
@@ -5455,9 +6039,54 @@
       "bytes": 155871
     },
     {
+      "key": "2026-10-31/ar-texto-356330/629e72b0e7df-texto-356330.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356330/629e72b0e7df-texto-356330.pdf",
+      "bytes": 125582
+    },
+    {
+      "key": "2026-10-31/ar-texto-356331/ff0d89628751-texto-356331.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356331/ff0d89628751-texto-356331.pdf",
+      "bytes": 123608
+    },
+    {
+      "key": "2026-10-31/ar-texto-356334/3e058f3921a9-texto-356334.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356334/3e058f3921a9-texto-356334.pdf",
+      "bytes": 131352
+    },
+    {
+      "key": "2026-10-31/ar-texto-356337/47b156c278e6-texto-356337.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356337/47b156c278e6-texto-356337.pdf",
+      "bytes": 109767
+    },
+    {
+      "key": "2026-10-31/ar-texto-356349/6149a036c7a2-texto-356349.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356349/6149a036c7a2-texto-356349.pdf",
+      "bytes": 91834
+    },
+    {
+      "key": "2026-10-31/ar-texto-356350/cb4d9a4b3129-texto-356350.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356350/cb4d9a4b3129-texto-356350.pdf",
+      "bytes": 113883
+    },
+    {
       "key": "2026-10-31/ar-texto-356353/06d6d9662a87-texto-356353.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356353/06d6d9662a87-texto-356353.pdf",
       "bytes": 141251
+    },
+    {
+      "key": "2026-10-31/ar-texto-356360/4b3542354861-texto-356360.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356360/4b3542354861-texto-356360.pdf",
+      "bytes": 78363
+    },
+    {
+      "key": "2026-10-31/ar-texto-356361/b32619b4c886-texto-356361.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356361/b32619b4c886-texto-356361.pdf",
+      "bytes": 160719
+    },
+    {
+      "key": "2026-10-31/ar-texto-356362/901699b3bf5a-texto-356362.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356362/901699b3bf5a-texto-356362.pdf",
+      "bytes": 113539
     },
     {
       "key": "2026-10-31/ar-texto-356369/e0ff92832fd1-texto-356369.pdf",
@@ -5470,9 +6099,24 @@
       "bytes": 124990
     },
     {
+      "key": "2026-10-31/ar-texto-356375/b130d86999b3-texto-356375.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356375/b130d86999b3-texto-356375.pdf",
+      "bytes": 88389
+    },
+    {
       "key": "2026-10-31/ar-texto-356376/3ccc18e49169-texto-356376.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356376/3ccc18e49169-texto-356376.pdf",
       "bytes": 131555
+    },
+    {
+      "key": "2026-10-31/ar-texto-356380/88e14e5a5851-texto-356380.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356380/88e14e5a5851-texto-356380.pdf",
+      "bytes": 122196
+    },
+    {
+      "key": "2026-10-31/ar-texto-356382/3e19bb70d2ca-texto-356382.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356382/3e19bb70d2ca-texto-356382.pdf",
+      "bytes": 106312
     },
     {
       "key": "2026-10-31/ar-texto-356383/842392d15b85-texto-356383.pdf",
@@ -5490,9 +6134,69 @@
       "bytes": 91726
     },
     {
+      "key": "2026-10-31/ar-texto-356386/fd6a6e22a522-texto-356386.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356386/fd6a6e22a522-texto-356386.pdf",
+      "bytes": 102659
+    },
+    {
+      "key": "2026-10-31/ar-texto-356388/475a38a43f39-texto-356388.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356388/475a38a43f39-texto-356388.pdf",
+      "bytes": 186885
+    },
+    {
+      "key": "2026-10-31/ar-texto-356390/d46d46ef0d43-texto-356390.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356390/d46d46ef0d43-texto-356390.pdf",
+      "bytes": 80572
+    },
+    {
+      "key": "2026-10-31/ar-texto-356393/42a6f855392d-texto-356393.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356393/42a6f855392d-texto-356393.pdf",
+      "bytes": 113744
+    },
+    {
+      "key": "2026-10-31/ar-texto-356394/e7dd853936d2-texto-356394.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356394/e7dd853936d2-texto-356394.pdf",
+      "bytes": 161278
+    },
+    {
+      "key": "2026-10-31/ar-texto-356396/4c424fdec695-texto-356396.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356396/4c424fdec695-texto-356396.pdf",
+      "bytes": 155612
+    },
+    {
+      "key": "2026-10-31/ar-texto-356397/30a25a5ae09e-texto-356397.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356397/30a25a5ae09e-texto-356397.pdf",
+      "bytes": 159035
+    },
+    {
+      "key": "2026-10-31/ar-texto-356400/a8a61e79cbfa-texto-356400.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356400/a8a61e79cbfa-texto-356400.pdf",
+      "bytes": 73758
+    },
+    {
+      "key": "2026-10-31/ar-texto-356402/d5cf413967b2-texto-356402.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356402/d5cf413967b2-texto-356402.pdf",
+      "bytes": 150440
+    },
+    {
+      "key": "2026-10-31/ar-texto-356406/552af776ea95-texto-356406.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356406/552af776ea95-texto-356406.pdf",
+      "bytes": 185893
+    },
+    {
+      "key": "2026-10-31/ar-texto-356408/f5064e693e00-texto-356408.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356408/f5064e693e00-texto-356408.pdf",
+      "bytes": 149893
+    },
+    {
       "key": "2026-10-31/ar-texto-356410/9de7226f3ed4-texto-356410.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356410/9de7226f3ed4-texto-356410.pdf",
       "bytes": 116870
+    },
+    {
+      "key": "2026-10-31/ar-texto-356419/f4a43eada892-texto-356419.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356419/f4a43eada892-texto-356419.pdf",
+      "bytes": 174898
     },
     {
       "key": "2026-10-31/ar-texto-356420/778cbd710c55-texto-356420.pdf",
@@ -5505,14 +6209,64 @@
       "bytes": 183440
     },
     {
+      "key": "2026-10-31/ar-texto-356428/5547f1956017-texto-356428.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356428/5547f1956017-texto-356428.pdf",
+      "bytes": 102099
+    },
+    {
+      "key": "2026-10-31/ar-texto-356429/d5d7a2a2deb7-texto-356429.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356429/d5d7a2a2deb7-texto-356429.pdf",
+      "bytes": 112096
+    },
+    {
+      "key": "2026-10-31/ar-texto-356430/de3d1336d1d1-texto-356430.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356430/de3d1336d1d1-texto-356430.pdf",
+      "bytes": 179925
+    },
+    {
+      "key": "2026-10-31/ar-texto-356431/a0d7c957dbae-texto-356431.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356431/a0d7c957dbae-texto-356431.pdf",
+      "bytes": 177083
+    },
+    {
+      "key": "2026-10-31/ar-texto-356433/709ca164f990-texto-356433.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356433/709ca164f990-texto-356433.pdf",
+      "bytes": 117739
+    },
+    {
+      "key": "2026-10-31/ar-texto-356434/e08e5eac3ea5-texto-356434.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356434/e08e5eac3ea5-texto-356434.pdf",
+      "bytes": 114675
+    },
+    {
+      "key": "2026-10-31/ar-texto-356437/320166225578-texto-356437.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356437/320166225578-texto-356437.pdf",
+      "bytes": 179154
+    },
+    {
+      "key": "2026-10-31/ar-texto-356441/5c70fc30ad79-texto-356441.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356441/5c70fc30ad79-texto-356441.pdf",
+      "bytes": 124539
+    },
+    {
       "key": "2026-10-31/ar-texto-356442/b90ec282ae12-texto-356442.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356442/b90ec282ae12-texto-356442.pdf",
       "bytes": 153481
     },
     {
+      "key": "2026-10-31/ar-texto-356443/b2de21646ee7-texto-356443.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356443/b2de21646ee7-texto-356443.pdf",
+      "bytes": 101971
+    },
+    {
       "key": "2026-10-31/ar-texto-356444/e17c6dbbd409-texto-356444.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356444/e17c6dbbd409-texto-356444.pdf",
       "bytes": 173289
+    },
+    {
+      "key": "2026-10-31/ar-texto-356446/27783a6d43ce-texto-356446.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356446/27783a6d43ce-texto-356446.pdf",
+      "bytes": 105503
     },
     {
       "key": "2026-10-31/ar-texto-356448/673d2fd66d0b-texto-356448.pdf",
@@ -5530,9 +6284,34 @@
       "bytes": 83913
     },
     {
+      "key": "2026-10-31/ar-texto-356451/fcd838151d3c-texto-356451.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356451/fcd838151d3c-texto-356451.pdf",
+      "bytes": 148708
+    },
+    {
+      "key": "2026-10-31/ar-texto-356452/e2676d5ca349-texto-356452.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356452/e2676d5ca349-texto-356452.pdf",
+      "bytes": 158214
+    },
+    {
+      "key": "2026-10-31/ar-texto-356453/7fb76f942685-texto-356453.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356453/7fb76f942685-texto-356453.pdf",
+      "bytes": 110622
+    },
+    {
+      "key": "2026-10-31/ar-texto-356455/a2cca4761c3b-texto-356455.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356455/a2cca4761c3b-texto-356455.pdf",
+      "bytes": 199916
+    },
+    {
       "key": "2026-10-31/ar-texto-356456/181221c72a71-texto-356456.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356456/181221c72a71-texto-356456.pdf",
       "bytes": 89755
+    },
+    {
+      "key": "2026-10-31/ar-texto-356457/735497c44edc-texto-356457.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356457/735497c44edc-texto-356457.pdf",
+      "bytes": 115204
     },
     {
       "key": "2026-10-31/ar-texto-356458/932dba7af68b-texto-356458.pdf",
@@ -5540,9 +6319,109 @@
       "bytes": 147275
     },
     {
+      "key": "2026-10-31/ar-texto-356460/e7598943b2e1-texto-356460.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356460/e7598943b2e1-texto-356460.pdf",
+      "bytes": 104483
+    },
+    {
+      "key": "2026-10-31/ar-texto-356461/a281bf01a986-texto-356461.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356461/a281bf01a986-texto-356461.pdf",
+      "bytes": 116196
+    },
+    {
       "key": "2026-10-31/ar-texto-356462/ea11199e62fc-texto-356462.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356462/ea11199e62fc-texto-356462.pdf",
       "bytes": 110105
+    },
+    {
+      "key": "2026-10-31/ar-texto-356464/943f96e6f746-texto-356464.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356464/943f96e6f746-texto-356464.pdf",
+      "bytes": 121037
+    },
+    {
+      "key": "2026-10-31/ar-texto-356469/53412a514f52-texto-356469.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356469/53412a514f52-texto-356469.pdf",
+      "bytes": 169567
+    },
+    {
+      "key": "2026-10-31/ar-texto-356470/ec0d4735d826-texto-356470.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356470/ec0d4735d826-texto-356470.pdf",
+      "bytes": 89304
+    },
+    {
+      "key": "2026-10-31/ar-texto-356471/735195d9110d-texto-356471.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356471/735195d9110d-texto-356471.pdf",
+      "bytes": 118410
+    },
+    {
+      "key": "2026-10-31/ar-texto-356472/1361d5701066-texto-356472.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356472/1361d5701066-texto-356472.pdf",
+      "bytes": 135718
+    },
+    {
+      "key": "2026-10-31/ar-texto-356476/01a3b82956c4-texto-356476.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356476/01a3b82956c4-texto-356476.pdf",
+      "bytes": 151697
+    },
+    {
+      "key": "2026-10-31/ar-texto-356478/53e3a9fe392a-texto-356478.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356478/53e3a9fe392a-texto-356478.pdf",
+      "bytes": 118340
+    },
+    {
+      "key": "2026-10-31/ar-texto-356480/1fc7291da065-texto-356480.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356480/1fc7291da065-texto-356480.pdf",
+      "bytes": 118499
+    },
+    {
+      "key": "2026-10-31/ar-texto-356481/4d4c5eee092e-texto-356481.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356481/4d4c5eee092e-texto-356481.pdf",
+      "bytes": 110663
+    },
+    {
+      "key": "2026-10-31/ar-texto-356482/74aa68c976a4-texto-356482.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356482/74aa68c976a4-texto-356482.pdf",
+      "bytes": 120820
+    },
+    {
+      "key": "2026-10-31/ar-texto-356483/85b2b716781c-texto-356483.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356483/85b2b716781c-texto-356483.pdf",
+      "bytes": 152812
+    },
+    {
+      "key": "2026-10-31/ar-texto-356484/e89941de3d4f-texto-356484.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356484/e89941de3d4f-texto-356484.pdf",
+      "bytes": 111442
+    },
+    {
+      "key": "2026-10-31/ar-texto-356485/66b84a2c925a-texto-356485.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356485/66b84a2c925a-texto-356485.pdf",
+      "bytes": 148318
+    },
+    {
+      "key": "2026-10-31/ar-texto-356487/feadcbcab040-texto-356487.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356487/feadcbcab040-texto-356487.pdf",
+      "bytes": 105209
+    },
+    {
+      "key": "2026-10-31/ar-texto-356488/9f7e47ba9712-texto-356488.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356488/9f7e47ba9712-texto-356488.pdf",
+      "bytes": 155293
+    },
+    {
+      "key": "2026-10-31/ar-texto-356489/d0a8e0d20d9a-texto-356489.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356489/d0a8e0d20d9a-texto-356489.pdf",
+      "bytes": 111451
+    },
+    {
+      "key": "2026-10-31/ar-texto-356490/c7e067721ac8-texto-356490.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356490/c7e067721ac8-texto-356490.pdf",
+      "bytes": 110194
+    },
+    {
+      "key": "2026-10-31/ar-texto-356492/0b54f7286da2-texto-356492.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356492/0b54f7286da2-texto-356492.pdf",
+      "bytes": 117202
     },
     {
       "key": "2026-10-31/ar-texto-356493/d4368a43a48b-texto-356493.pdf",
@@ -5550,9 +6429,54 @@
       "bytes": 89874
     },
     {
+      "key": "2026-10-31/ar-texto-356494/6df0b1b7e210-texto-356494.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356494/6df0b1b7e210-texto-356494.pdf",
+      "bytes": 200453
+    },
+    {
+      "key": "2026-10-31/ar-texto-356495/0a1fbdcd7845-texto-356495.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356495/0a1fbdcd7845-texto-356495.pdf",
+      "bytes": 150264
+    },
+    {
+      "key": "2026-10-31/ar-texto-356496/535ae9cc8d14-texto-356496.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356496/535ae9cc8d14-texto-356496.pdf",
+      "bytes": 114142
+    },
+    {
+      "key": "2026-10-31/ar-texto-356497/bdfa1f9493bb-texto-356497.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356497/bdfa1f9493bb-texto-356497.pdf",
+      "bytes": 241769
+    },
+    {
+      "key": "2026-10-31/ar-texto-356498/b9bec75015a5-texto-356498.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356498/b9bec75015a5-texto-356498.pdf",
+      "bytes": 110873
+    },
+    {
+      "key": "2026-10-31/ar-texto-356499/a25918660ea2-texto-356499.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356499/a25918660ea2-texto-356499.pdf",
+      "bytes": 98208
+    },
+    {
+      "key": "2026-10-31/ar-texto-356500/7f3403d4755b-texto-356500.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356500/7f3403d4755b-texto-356500.pdf",
+      "bytes": 129445
+    },
+    {
+      "key": "2026-10-31/ar-texto-356501/77b2c495044c-texto-356501.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356501/77b2c495044c-texto-356501.pdf",
+      "bytes": 147861
+    },
+    {
       "key": "2026-10-31/ar-texto-356503/283f0f2660be-texto-356503.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356503/283f0f2660be-texto-356503.pdf",
       "bytes": 85399
+    },
+    {
+      "key": "2026-10-31/ar-texto-356504/eb952da94838-texto-356504.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356504/eb952da94838-texto-356504.pdf",
+      "bytes": 127798
     },
     {
       "key": "2026-10-31/ar-texto-356506/3b7833b76e52-texto-356506.pdf",
@@ -5568,6 +6492,31 @@
       "key": "2026-10-31/ar-texto-356508/113e197d42e4-texto-356508.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356508/113e197d42e4-texto-356508.pdf",
       "bytes": 95091
+    },
+    {
+      "key": "2026-10-31/ar-texto-356510/27d0888da227-texto-356510.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356510/27d0888da227-texto-356510.pdf",
+      "bytes": 130734
+    },
+    {
+      "key": "2026-10-31/ar-texto-356511/f036de8f1044-texto-356511.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356511/f036de8f1044-texto-356511.pdf",
+      "bytes": 99683
+    },
+    {
+      "key": "2026-10-31/ar-texto-356512/c6dc6911d196-texto-356512.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356512/c6dc6911d196-texto-356512.pdf",
+      "bytes": 170489
+    },
+    {
+      "key": "2026-10-31/ar-texto-356513/7dcc972fe27c-texto-356513.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356513/7dcc972fe27c-texto-356513.pdf",
+      "bytes": 140669
+    },
+    {
+      "key": "2026-10-31/ar-texto-356514/3d24431a7afc-texto-356514.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356514/3d24431a7afc-texto-356514.pdf",
+      "bytes": 156052
     },
     {
       "key": "2026-10-31/ar-texto-356516/676cd6ea61c8-texto-356516.pdf",
@@ -5590,9 +6539,29 @@
       "bytes": 70574
     },
     {
+      "key": "2026-10-31/ar-texto-356520/d28213651399-texto-356520.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356520/d28213651399-texto-356520.pdf",
+      "bytes": 76794
+    },
+    {
       "key": "2026-10-31/ar-texto-356521/c210c9701aa5-texto-356521.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356521/c210c9701aa5-texto-356521.pdf",
       "bytes": 159176
+    },
+    {
+      "key": "2026-10-31/ar-texto-356523/6bcd6cfe7a92-texto-356523.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356523/6bcd6cfe7a92-texto-356523.pdf",
+      "bytes": 101953
+    },
+    {
+      "key": "2026-10-31/ar-texto-356527/215b1c0737db-texto-356527.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356527/215b1c0737db-texto-356527.pdf",
+      "bytes": 110541
+    },
+    {
+      "key": "2026-10-31/ar-texto-356531/013485686abe-texto-356531.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356531/013485686abe-texto-356531.pdf",
+      "bytes": 113423
     },
     {
       "key": "2026-10-31/ar-texto-356533/a671307bc827-texto-356533.pdf",
@@ -5600,9 +6569,49 @@
       "bytes": 121813
     },
     {
+      "key": "2026-10-31/ar-texto-356534/59f83abac2da-texto-356534.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356534/59f83abac2da-texto-356534.pdf",
+      "bytes": 152179
+    },
+    {
+      "key": "2026-10-31/ar-texto-356537/920c84199ef5-texto-356537.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356537/920c84199ef5-texto-356537.pdf",
+      "bytes": 149049
+    },
+    {
+      "key": "2026-10-31/ar-texto-356538/6f40f9bf7535-texto-356538.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356538/6f40f9bf7535-texto-356538.pdf",
+      "bytes": 167027
+    },
+    {
+      "key": "2026-10-31/ar-texto-356540/6d2645b9732a-texto-356540.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356540/6d2645b9732a-texto-356540.pdf",
+      "bytes": 228027
+    },
+    {
+      "key": "2026-10-31/ar-texto-356541/eedbb668cc37-texto-356541.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356541/eedbb668cc37-texto-356541.pdf",
+      "bytes": 179146
+    },
+    {
+      "key": "2026-10-31/ar-texto-356543/cc5062c4ca5b-texto-356543.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356543/cc5062c4ca5b-texto-356543.pdf",
+      "bytes": 178047
+    },
+    {
       "key": "2026-10-31/ar-texto-356546/810e26716471-texto-356546.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356546/810e26716471-texto-356546.pdf",
       "bytes": 168966
+    },
+    {
+      "key": "2026-10-31/ar-texto-356547/1b0227c3d939-texto-356547.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356547/1b0227c3d939-texto-356547.pdf",
+      "bytes": 108831
+    },
+    {
+      "key": "2026-10-31/ar-texto-356548/0aa60414cc6b-texto-356548.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356548/0aa60414cc6b-texto-356548.pdf",
+      "bytes": 167983
     },
     {
       "key": "2026-10-31/ar-texto-356553/892cf2068acd-texto-356553.pdf",
@@ -5615,9 +6624,34 @@
       "bytes": 148168
     },
     {
+      "key": "2026-10-31/ar-texto-356557/038de56a68a0-texto-356557.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356557/038de56a68a0-texto-356557.pdf",
+      "bytes": 90207
+    },
+    {
+      "key": "2026-10-31/ar-texto-356559/dd38e17e4f41-texto-356559.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356559/dd38e17e4f41-texto-356559.pdf",
+      "bytes": 161056
+    },
+    {
+      "key": "2026-10-31/ar-texto-356561/aa29e851beb1-texto-356561.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356561/aa29e851beb1-texto-356561.pdf",
+      "bytes": 125034
+    },
+    {
       "key": "2026-10-31/ar-texto-356562/ec7ed02fdf1c-texto-356562.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356562/ec7ed02fdf1c-texto-356562.pdf",
       "bytes": 118362
+    },
+    {
+      "key": "2026-10-31/ar-texto-356565/b7fc5658c317-texto-356565.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356565/b7fc5658c317-texto-356565.pdf",
+      "bytes": 188842
+    },
+    {
+      "key": "2026-10-31/ar-texto-356567/de8a18c5160a-texto-356567.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356567/de8a18c5160a-texto-356567.pdf",
+      "bytes": 144352
     },
     {
       "key": "2026-10-31/ar-texto-356568/d7d83fb0b3e5-texto-356568.pdf",
@@ -5625,14 +6659,79 @@
       "bytes": 146759
     },
     {
+      "key": "2026-10-31/ar-texto-356573/3d91d5079e18-texto-356573.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356573/3d91d5079e18-texto-356573.pdf",
+      "bytes": 87269
+    },
+    {
+      "key": "2026-10-31/ar-texto-356576/033a5698b31d-texto-356576.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356576/033a5698b31d-texto-356576.pdf",
+      "bytes": 92369
+    },
+    {
+      "key": "2026-10-31/ar-texto-356577/736564ce2b64-texto-356577.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356577/736564ce2b64-texto-356577.pdf",
+      "bytes": 100550
+    },
+    {
+      "key": "2026-10-31/ar-texto-356580/c1c4e8e822d3-texto-356580.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356580/c1c4e8e822d3-texto-356580.pdf",
+      "bytes": 107214
+    },
+    {
+      "key": "2026-10-31/ar-texto-356583/88f08c1017ee-texto-356583.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356583/88f08c1017ee-texto-356583.pdf",
+      "bytes": 132371
+    },
+    {
       "key": "2026-10-31/ar-texto-356584/d0114e53fdc7-texto-356584.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356584/d0114e53fdc7-texto-356584.pdf",
       "bytes": 120545
     },
     {
+      "key": "2026-10-31/ar-texto-356585/5c9d7416542a-texto-356585.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356585/5c9d7416542a-texto-356585.pdf",
+      "bytes": 142278
+    },
+    {
+      "key": "2026-10-31/ar-texto-356587/43db7664d9da-texto-356587.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356587/43db7664d9da-texto-356587.pdf",
+      "bytes": 142322
+    },
+    {
+      "key": "2026-10-31/ar-texto-356588/d53a0b38faa2-texto-356588.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356588/d53a0b38faa2-texto-356588.pdf",
+      "bytes": 131476
+    },
+    {
+      "key": "2026-10-31/ar-texto-356589/7c64a483d91b-texto-356589.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356589/7c64a483d91b-texto-356589.pdf",
+      "bytes": 162614
+    },
+    {
+      "key": "2026-10-31/ar-texto-356590/1016b618b7e0-texto-356590.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356590/1016b618b7e0-texto-356590.pdf",
+      "bytes": 138868
+    },
+    {
+      "key": "2026-10-31/ar-texto-356591/198bca59c9a7-texto-356591.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356591/198bca59c9a7-texto-356591.pdf",
+      "bytes": 176279
+    },
+    {
+      "key": "2026-10-31/ar-texto-356592/65e3f5ef779c-texto-356592.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356592/65e3f5ef779c-texto-356592.pdf",
+      "bytes": 135826
+    },
+    {
       "key": "2026-10-31/ar-texto-356594/59c9f36b6a08-texto-356594.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356594/59c9f36b6a08-texto-356594.pdf",
       "bytes": 98431
+    },
+    {
+      "key": "2026-10-31/ar-texto-356595/90d957cabfcf-texto-356595.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356595/90d957cabfcf-texto-356595.pdf",
+      "bytes": 167796
     },
     {
       "key": "2026-10-31/ar-texto-356597/efcac2e7cdce-texto-356597.pdf",
@@ -5645,9 +6744,39 @@
       "bytes": 167836
     },
     {
+      "key": "2026-10-31/ar-texto-356600/5251865a11e3-texto-356600.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356600/5251865a11e3-texto-356600.pdf",
+      "bytes": 166119
+    },
+    {
+      "key": "2026-10-31/ar-texto-356601/cd975e8b4c55-texto-356601.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356601/cd975e8b4c55-texto-356601.pdf",
+      "bytes": 158825
+    },
+    {
       "key": "2026-10-31/ar-texto-356602/1eefec5d1435-texto-356602.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356602/1eefec5d1435-texto-356602.pdf",
       "bytes": 159865
+    },
+    {
+      "key": "2026-10-31/ar-texto-356603/ed2d8554a41e-texto-356603.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356603/ed2d8554a41e-texto-356603.pdf",
+      "bytes": 193712
+    },
+    {
+      "key": "2026-10-31/ar-texto-356606/47f91cacbe60-texto-356606.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356606/47f91cacbe60-texto-356606.pdf",
+      "bytes": 104245
+    },
+    {
+      "key": "2026-10-31/ar-texto-356607/560907e4fb6e-texto-356607.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356607/560907e4fb6e-texto-356607.pdf",
+      "bytes": 103032
+    },
+    {
+      "key": "2026-10-31/ar-texto-356609/f116421a4b44-texto-356609.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356609/f116421a4b44-texto-356609.pdf",
+      "bytes": 149983
     },
     {
       "key": "2026-10-31/ar-texto-356610/6a2360845696-texto-356610.pdf",
@@ -5660,9 +6789,34 @@
       "bytes": 155028
     },
     {
+      "key": "2026-10-31/ar-texto-356614/1b345db93c7d-texto-356614.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356614/1b345db93c7d-texto-356614.pdf",
+      "bytes": 240634
+    },
+    {
+      "key": "2026-10-31/ar-texto-356615/c815b4fb00ec-texto-356615.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356615/c815b4fb00ec-texto-356615.pdf",
+      "bytes": 205785
+    },
+    {
       "key": "2026-10-31/ar-texto-356617/3e5360d8ecdc-texto-356617.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356617/3e5360d8ecdc-texto-356617.pdf",
       "bytes": 137303
+    },
+    {
+      "key": "2026-10-31/ar-texto-356619/3e3e0fc7fc14-texto-356619.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356619/3e3e0fc7fc14-texto-356619.pdf",
+      "bytes": 162828
+    },
+    {
+      "key": "2026-10-31/ar-texto-356620/90b42ac160e1-texto-356620.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356620/90b42ac160e1-texto-356620.pdf",
+      "bytes": 138863
+    },
+    {
+      "key": "2026-10-31/ar-texto-356621/da6e1de29cdb-texto-356621.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356621/da6e1de29cdb-texto-356621.pdf",
+      "bytes": 123539
     },
     {
       "key": "2026-10-31/ar-texto-356622/9b21f1236f40-texto-356622.pdf",
@@ -5680,9 +6834,29 @@
       "bytes": 133047
     },
     {
+      "key": "2026-10-31/ar-texto-356630/e495820ca3b1-texto-356630.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356630/e495820ca3b1-texto-356630.pdf",
+      "bytes": 166837
+    },
+    {
+      "key": "2026-10-31/ar-texto-356631/4261c4fdb782-texto-356631.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356631/4261c4fdb782-texto-356631.pdf",
+      "bytes": 101623
+    },
+    {
       "key": "2026-10-31/ar-texto-356632/874aedc778ec-texto-356632.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356632/874aedc778ec-texto-356632.pdf",
       "bytes": 102465
+    },
+    {
+      "key": "2026-10-31/ar-texto-356634/268e5dc5c51e-texto-356634.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356634/268e5dc5c51e-texto-356634.pdf",
+      "bytes": 130666
+    },
+    {
+      "key": "2026-10-31/ar-texto-356636/6d5a345b798c-texto-356636.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356636/6d5a345b798c-texto-356636.pdf",
+      "bytes": 143066
     },
     {
       "key": "2026-10-31/ar-texto-356637/12d393f3a7ad-texto-356637.pdf",
@@ -5695,6 +6869,11 @@
       "bytes": 154246
     },
     {
+      "key": "2026-10-31/ar-texto-356640/c1c4fa2bb498-texto-356640.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356640/c1c4fa2bb498-texto-356640.pdf",
+      "bytes": 103066
+    },
+    {
       "key": "2026-10-31/ar-texto-356643/baf737f4165c-texto-356643.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356643/baf737f4165c-texto-356643.pdf",
       "bytes": 125853
@@ -5705,9 +6884,24 @@
       "bytes": 221430
     },
     {
+      "key": "2026-10-31/ar-texto-356646/cd482c8cf104-texto-356646.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356646/cd482c8cf104-texto-356646.pdf",
+      "bytes": 102363
+    },
+    {
       "key": "2026-10-31/ar-texto-356648/a00a23881f6f-texto-356648.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356648/a00a23881f6f-texto-356648.pdf",
       "bytes": 143445
+    },
+    {
+      "key": "2026-10-31/ar-texto-356649/5f53326990c3-texto-356649.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356649/5f53326990c3-texto-356649.pdf",
+      "bytes": 103165
+    },
+    {
+      "key": "2026-10-31/ar-texto-356650/d4edf5ebe8b2-texto-356650.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356650/d4edf5ebe8b2-texto-356650.pdf",
+      "bytes": 115778
     },
     {
       "key": "2026-10-31/ar-texto-356651/7a3e17fe8437-texto-356651.pdf",
@@ -5718,6 +6912,16 @@
       "key": "2026-10-31/ar-texto-356653/30801b34dd55-texto-356653.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356653/30801b34dd55-texto-356653.pdf",
       "bytes": 145136
+    },
+    {
+      "key": "2026-10-31/ar-texto-356654/f01262acac2a-texto-356654.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356654/f01262acac2a-texto-356654.pdf",
+      "bytes": 387269
+    },
+    {
+      "key": "2026-10-31/ar-texto-356657/ebac024a2e0c-texto-356657.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356657/ebac024a2e0c-texto-356657.pdf",
+      "bytes": 125161
     },
     {
       "key": "2026-10-31/ar-texto-356659/504c789bf3cf-texto-356659.pdf",
@@ -5758,6 +6962,11 @@
       "key": "2026-10-31/ar-texto-356674/d72816edf449-texto-356674.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356674/d72816edf449-texto-356674.pdf",
       "bytes": 163112
+    },
+    {
+      "key": "2026-10-31/ar-texto-356676/27ce9cc94160-texto-356676.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356676/27ce9cc94160-texto-356676.pdf",
+      "bytes": 137137
     },
     {
       "key": "2026-10-31/ar-texto-356677/ab5f2150762b-texto-356677.pdf",
@@ -5835,6 +7044,11 @@
       "bytes": 127053
     },
     {
+      "key": "2026-10-31/ar-texto-356699/f0b34021109d-texto-356699.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356699/f0b34021109d-texto-356699.pdf",
+      "bytes": 132295
+    },
+    {
       "key": "2026-10-31/ar-texto-356700/615c80aac3b5-texto-356700.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356700/615c80aac3b5-texto-356700.pdf",
       "bytes": 197797
@@ -5885,9 +7099,19 @@
       "bytes": 166021
     },
     {
+      "key": "2026-10-31/ar-texto-356711/62ff02f1e0ff-texto-356711.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356711/62ff02f1e0ff-texto-356711.pdf",
+      "bytes": 212750
+    },
+    {
       "key": "2026-10-31/ar-texto-356712/262f4498ce83-texto-356712.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356712/262f4498ce83-texto-356712.pdf",
       "bytes": 179064
+    },
+    {
+      "key": "2026-10-31/ar-texto-356714/4f13f083f2cb-texto-356714.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356714/4f13f083f2cb-texto-356714.pdf",
+      "bytes": 158467
     },
     {
       "key": "2026-10-31/ar-texto-356715/4ba2f5eebf68-texto-356715.pdf",
@@ -5905,9 +7129,19 @@
       "bytes": 226729
     },
     {
+      "key": "2026-10-31/ar-texto-356718/25bcf44d7824-texto-356718.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356718/25bcf44d7824-texto-356718.pdf",
+      "bytes": 122841
+    },
+    {
       "key": "2026-10-31/ar-texto-356720/ad2b4efa7eea-texto-356720.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356720/ad2b4efa7eea-texto-356720.pdf",
       "bytes": 225252
+    },
+    {
+      "key": "2026-10-31/ar-texto-356721/4f1d8d7db98a-texto-356721.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356721/4f1d8d7db98a-texto-356721.pdf",
+      "bytes": 178756
     },
     {
       "key": "2026-10-31/ar-texto-356722/6c37f8d953d8-texto-356722.pdf",
@@ -5923,6 +7157,26 @@
       "key": "2026-10-31/ar-texto-356724/b048217af681-texto-356724.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356724/b048217af681-texto-356724.pdf",
       "bytes": 174434
+    },
+    {
+      "key": "2026-10-31/ar-texto-356725/edc7c6f0d8af-texto-356725.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356725/edc7c6f0d8af-texto-356725.pdf",
+      "bytes": 86526
+    },
+    {
+      "key": "2026-10-31/ar-texto-356728/d16ae81383c3-texto-356728.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356728/d16ae81383c3-texto-356728.pdf",
+      "bytes": 117884
+    },
+    {
+      "key": "2026-10-31/ar-texto-356730/0e3e6c6cf226-texto-356730.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356730/0e3e6c6cf226-texto-356730.pdf",
+      "bytes": 101725
+    },
+    {
+      "key": "2026-10-31/ar-texto-356733/b0cf61defa9a-texto-356733.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356733/b0cf61defa9a-texto-356733.pdf",
+      "bytes": 145782
     },
     {
       "key": "2026-10-31/ar-texto-356734/bfa761a1a391-texto-356734.pdf",
@@ -5975,6 +7229,16 @@
       "bytes": 146932
     },
     {
+      "key": "2026-10-31/ar-texto-356747/dd9d084bc4d0-texto-356747.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356747/dd9d084bc4d0-texto-356747.pdf",
+      "bytes": 124666
+    },
+    {
+      "key": "2026-10-31/ar-texto-356755/3a1b29bb23bf-texto-356755.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356755/3a1b29bb23bf-texto-356755.pdf",
+      "bytes": 119935
+    },
+    {
       "key": "2026-10-31/ar-texto-356757/fc3cdde48ed4-texto-356757.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356757/fc3cdde48ed4-texto-356757.pdf",
       "bytes": 173879
@@ -6025,6 +7289,11 @@
       "bytes": 165246
     },
     {
+      "key": "2026-10-31/ar-texto-356776/55e4e1223b23-texto-356776.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356776/55e4e1223b23-texto-356776.pdf",
+      "bytes": 88393
+    },
+    {
       "key": "2026-10-31/ar-texto-356778/2ea0170ae5d7-texto-356778.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356778/2ea0170ae5d7-texto-356778.pdf",
       "bytes": 102339
@@ -6043,6 +7312,11 @@
       "key": "2026-10-31/ar-texto-356784/7de165e4ba0b-texto-356784.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356784/7de165e4ba0b-texto-356784.pdf",
       "bytes": 154243
+    },
+    {
+      "key": "2026-10-31/ar-texto-356785/aa419823f0ac-texto-356785.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356785/aa419823f0ac-texto-356785.pdf",
+      "bytes": 87583
     },
     {
       "key": "2026-10-31/ar-texto-356788/09c7a85280c7-texto-356788.pdf",
@@ -6070,6 +7344,11 @@
       "bytes": 138403
     },
     {
+      "key": "2026-10-31/ar-texto-356795/6efda0ae4370-texto-356795.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356795/6efda0ae4370-texto-356795.pdf",
+      "bytes": 127938
+    },
+    {
       "key": "2026-10-31/ar-texto-356796/b1f6b408c217-texto-356796.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356796/b1f6b408c217-texto-356796.pdf",
       "bytes": 138395
@@ -6090,6 +7369,11 @@
       "bytes": 158893
     },
     {
+      "key": "2026-10-31/ar-texto-356801/c278bef6a4e2-texto-356801.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356801/c278bef6a4e2-texto-356801.pdf",
+      "bytes": 115761
+    },
+    {
       "key": "2026-10-31/ar-texto-356802/71a64e535f7b-texto-356802.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356802/71a64e535f7b-texto-356802.pdf",
       "bytes": 182999
@@ -6098,6 +7382,11 @@
       "key": "2026-10-31/ar-texto-356804/15b8a0ee8218-texto-356804.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356804/15b8a0ee8218-texto-356804.pdf",
       "bytes": 108104
+    },
+    {
+      "key": "2026-10-31/ar-texto-356805/2963beadb4d6-texto-356805.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356805/2963beadb4d6-texto-356805.pdf",
+      "bytes": 124888
     },
     {
       "key": "2026-10-31/ar-texto-356807/be63ad6b66ec-texto-356807.pdf",
@@ -6180,6 +7469,11 @@
       "bytes": 127850
     },
     {
+      "key": "2026-10-31/ar-texto-356833/4dd8bbef78f5-texto-356833.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356833/4dd8bbef78f5-texto-356833.pdf",
+      "bytes": 102134
+    },
+    {
       "key": "2026-10-31/ar-texto-356834/fd267f3e3474-texto-356834.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356834/fd267f3e3474-texto-356834.pdf",
       "bytes": 177483
@@ -6255,6 +7549,11 @@
       "bytes": 118397
     },
     {
+      "key": "2026-10-31/ar-texto-356873/87ea5d9c75fe-texto-356873.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356873/87ea5d9c75fe-texto-356873.pdf",
+      "bytes": 86343
+    },
+    {
       "key": "2026-10-31/ar-texto-356874/503fea103d0c-texto-356874.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356874/503fea103d0c-texto-356874.pdf",
       "bytes": 143647
@@ -6280,9 +7579,24 @@
       "bytes": 144176
     },
     {
+      "key": "2026-10-31/ar-texto-356890/1871b34033d0-texto-356890.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356890/1871b34033d0-texto-356890.pdf",
+      "bytes": 226801
+    },
+    {
+      "key": "2026-10-31/ar-texto-356894/632cc525d6e4-texto-356894.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356894/632cc525d6e4-texto-356894.pdf",
+      "bytes": 152365
+    },
+    {
       "key": "2026-10-31/ar-texto-356895/5bfd756d245f-texto-356895.pdf",
       "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356895/5bfd756d245f-texto-356895.pdf",
       "bytes": 235684
+    },
+    {
+      "key": "2026-10-31/ar-texto-356896/ad1c15685a41-texto-356896.pdf",
+      "url": "https://arquivo.relator.pt/original/2026-10-31/ar-texto-356896/ad1c15685a41-texto-356896.pdf",
+      "bytes": 117495
     },
     {
       "key": "2026-10-31/ar-texto-356902/e37a84ec029b-texto-356902.pdf",
