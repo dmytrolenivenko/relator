@@ -30,7 +30,7 @@ import { eurM, nf, receiptItems, share } from './barometro.util';
         <p class="hint">À parte: {{ nf(a.ended.n) }} contratos ({{ eurM(a.ended.euros) }}) com fim previsto já passado; {{ nf(a.noTerm.n) }} ({{ eurM(a.noTerm.euros) }}) sem prazo de execução ou sem data de celebração; {{ nf(a.implausible.n) }} ({{ eurM(a.implausible.euros) }}) com prazo superior a {{ nf(it.termMaxDays) }} dias. Nada disto entra nas barras de cima.</p>
         @if (divisionRows().length) {
           <div class="sub-head"><h3>Por categoria</h3><small>barra: preço total dos contratos com fim previsto no ano escolhido; só categorias com pelo menos {{ it.minN }} contratos</small></div>
-          <vp-switch [options]="yearOptions()" [value]="'' + endYear()" label="Fim previsto em" [tabsOnPhone]="true" (pick)="picked.set(+$event)" />
+          <vp-switch [options]="yearOptions()" [value]="'' + endYear()" label="Fim previsto em" (pick)="picked.set(+$event)" />
           <vp-bar-list [rows]="divisionRows()" valueLabel="Preço total" [label]="'Preço total dos contratos com fim previsto em ' + endYear() + ', por divisão CPV'" />
         }
       }

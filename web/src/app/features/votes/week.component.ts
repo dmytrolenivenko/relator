@@ -17,6 +17,8 @@ const long = (iso: string) => `${+iso.slice(8, 10)} de ${LONG[+iso.slice(5, 7) -
 /** A short date range: "30 set", "24–30 set", "28 ago – 3 set". */
 const span = (a: string, b: string) => a === b ? short(a) : a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8, 10)}–${short(b)}` : `${short(a)} – ${short(b)}`;
 const shift = (iso: string, days: number) => new Date(Date.parse(iso) + days * DAY).toISOString().slice(0, 10);
+/** The Monday of a date's calendar week (weeks run Monday to Sunday, so two days of one week never land in two bars). */
+const monday = (iso: string) => shift(iso, -((new Date(iso + 'T00:00:00Z').getUTCDay() + 6) % 7));
 
 /** What a click asks the list below to show (every value is one of the list's own filters; the theme is the page's, kept as it is). */
 export interface WeekPick { from: string; to: string; result: 'all' | 'Aprovado' | 'Rejeitado'; kind?: 'lei' | 'recomendacao' }
@@ -38,8 +40,8 @@ const PARTS: Record<View, Part[]> = {
 };
 
 /**
- * /votacoes, under the title: the last 12 weeks with votes as vertical bars, the newest highlighted. A week = 7 days
- * ending on the newest vote in the file, then the 7 before, and so on; weeks with no vote (recesses) are skipped.
+ * /votacoes, under the title: the last 12 weeks with votes as vertical bars, the newest highlighted. A week = a calendar
+ * week, Monday to Sunday; weeks with no vote (recesses) are skipped. Each bar is labelled with its days of votes ("24–25 jun").
  * Two views (Resultado: aprovadas / rejeitadas; Tipo: laws / resolutions). The theme is the page's own filter (docs/design.md
  * §6.6), not a control of its own: the bars count what the list's Tema keeps. Clicking a part (or a week's date) sets the list's
  * other filters to exactly those votes and scrolls to it: the list shows the bar's number.
@@ -53,16 +55,16 @@ const PARTS: Record<View, Part[]> = {
       @let last = ws[ws.length - 1];
       <section class="week" aria-labelledby="week-title">
         <div class="section-head">
-          <h2 id="week-title">{{ recent() ? 'Esta semana no Parlamento' : 'A última semana de votações' }}</h2>
+          <h2 id="week-title">Votações por semana <small>últimas {{ ws.length }} semanas com votações</small></h2>
           <vp-src [src]="src()" label="Votações por semana" [value]="last.total" />
         </div>
         <!-- What the bars show (tabs; a dropdown on phones). The theme is the page's filter, under the list's Tema. -->
         <div class="controls">
-          <vp-switch class="views" label="Ver" [options]="views" [value]="view()" [tabsOnPhone]="true" (pick)="view.set($any($event))" />
+          <vp-switch class="views" label="Ver" [options]="views" [value]="view()" (pick)="view.set($any($event))" />
         </div>
         <!-- The total leads the date line (the newest date under the chart opens them all); each part opens the list (.wk-tile, styles.css). -->
         <div class="wk-sum">
-          <p class="wk-when"><b>{{ last.total }}</b> {{ last.total === 1 ? 'votação' : 'votações' }} · {{ last.when }}@if (ago()) { · última {{ ago() }} }</p>
+          <p class="wk-when">{{ recent() ? 'Esta semana' : 'Última semana com votações' }}: <b>{{ last.total }}</b> {{ last.total === 1 ? 'votação' : 'votações' }} · {{ last.when }}@if (ago()) { · última {{ ago() }} }</p>
           <div class="wk-tiles">
             @for (p of parts(); track p.key; let i = $index) {
               <button type="button" class="wk-tile" (click)="go(last, p.pick)"><b [class.zero]="!last.n[i]">{{ last.n[i] }}</b><span><i [class]="p.cls"></i>{{ last.n[i] === 1 ? p.one : p.many }}</span></button>
@@ -79,7 +81,7 @@ const PARTS: Record<View, Part[]> = {
                 @for (p of parts(); track p.key; let i = $index) {
                   @if (w.n[i]) {
                     <button type="button" [class]="'wk-seg ' + p.cls" [style.flex-grow]="w.n[i]"
-                      [title]="w.label + ': ' + w.n[i] + ' ' + (w.n[i] === 1 ? p.one : p.many) + '. Clica para ver a lista.'"
+                      [title]="w.label + ': ' + w.n[i] + ' ' + (w.n[i] === 1 ? p.one : p.many) + '. Ver na lista.'"
                       [attr.aria-label]="w.label + ': ' + w.n[i] + ' ' + (w.n[i] === 1 ? p.one : p.many)"
                       (click)="go(w, p.pick)"></button>
                   }
@@ -93,7 +95,7 @@ const PARTS: Record<View, Part[]> = {
           @if (view() === 'result') { <li><i class="approved"></i>Aprovadas</li><li><i class="rejected"></i>Rejeitadas</li> }
           @else { <li><i class="ok"></i>Projetos e propostas de lei</li><li><i class="no"></i>Projetos de resolução</li> }
         </ul>
-        <p class="hint">Cada barra é uma semana de votações@if (themeName()) { sobre o tema «{{ themeName() }}»}. Clica numa barra para ver essas votações na lista abaixo.</p>
+        <p class="hint">Cada barra é uma semana de votações, de segunda a domingo@if (themeName()) {, sobre o tema «{{ themeName() }}»}. Toca ou clica numa barra para ver essas votações na lista abaixo.</p>
       </section>
     }
   `,
@@ -102,6 +104,9 @@ const PARTS: Record<View, Part[]> = {
     .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; }
     .views { flex: 1 1 auto; }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
+    h2 small { font-size: 14px; font-weight: 400; color: var(--muted); }
+    /* A bar's label is its days ("24–25 jun"): it may take two lines under a narrow bar, never runs into its neighbour. */
+    .wk-day { white-space: normal; text-wrap: balance; line-height: 1.2; }
     /* Phones: one number (the newest bar's) and three dates (first, middle, newest); the bars say the rest, a tap opens the list. */
     @media (max-width: 560px) {
       .hint { display: none; }
@@ -128,10 +133,10 @@ export class WeekComponent {
     if (!dated.length) return null;
     // The weeks come from every vote (the axis stays the same whatever the theme); the counts from the chosen theme.
     const dates = dated.map(v => v.dates.generalidade!).sort();
-    const newest = dates.at(-1)!, oldest = dates[0];
+    const newest = dates.at(-1)!, oldest = monday(dates[0]);
     const found: { from: string; to: string }[] = [];
-    for (let to = newest; found.length < WEEKS && to >= oldest; to = shift(to, -7)) {
-      const from = shift(to, -6);
+    for (let from = monday(newest); found.length < WEEKS && from >= oldest; from = shift(from, -7)) {
+      const to = shift(from, 6);
       if (dates.some(d => d >= from && d <= to)) found.unshift({ from, to });
     }
     const parts = this.parts(), tf = this.filter(), none = this.noCommittee();
@@ -141,7 +146,8 @@ export class WeekComponent {
       const days = [...new Set(all.map(v => v.dates.generalidade!))].sort();
       const on = days.length ? 'de ' + (days.length === 1 ? long(days[0]) : days.slice(0, -1).map(long).join(', ') + ' e ' + long(days.at(-1)!)) : '';
       return {
-        from, to, short: short(days.at(-1) ?? to),
+        // The bar's label: its days of votes, so two bars never carry what reads as one week ("24–25 jun").
+        from, to, short: days.length ? span(days[0], days.at(-1)!) : span(from, to), lastDay: days.at(-1) ?? to,
         label: on ? 'Votações ' + on : `Semana de ${long(from)} a ${long(to)}`,
         /** The summary line's dates, after the count ("67 votações · 24–30 set"). */
         when: days.length ? span(days[0], days.at(-1)!) : span(from, to),
@@ -162,15 +168,17 @@ export class WeekComponent {
   readonly max = computed(() => Math.max(1, ...(this.weeks() ?? []).map(w => w.total)));
   private readonly age = computed(() => {
     const w = this.weeks();
-    return w ? Math.floor((Date.now() - Date.parse(w[w.length - 1].to)) / DAY) : 0;
+    // From the newest vote, not the week's Sunday (which may still be ahead).
+    return w ? Math.floor((Date.now() - Date.parse(w[w.length - 1].lastDay)) / DAY) : 0;
   });
-  readonly recent = computed(() => this.age() < 7);
+  /** The newest bar is this calendar week. */
+  readonly recent = computed(() => { const w = this.weeks()?.at(-1), today = new Date().toISOString().slice(0, 10); return !!w && w.from <= today && today <= w.to; });
   readonly ago = computed(() => this.age() <= 0 ? '' : this.age() === 1 ? 'há 1 dia' : `há ${this.age()} dias`);
 
   readonly src = computed<SourceRef>(() => ({
     source: sourceKey(this.file().sources, 'ar-iniciativas'),
     field: 'IniEventos[] (Fase "Votação na generalidade").Votacao[] (data, resultado), IniDescTipo, comissão competente',
-    rule: `Votações na generalidade por semana: 7 dias até à votação mais recente do ficheiro, e as semanas anteriores, até ${WEEKS} semanas com votações (semanas sem votações não aparecem). ` +
+    rule: `Votações na generalidade por semana de calendário (de segunda a domingo), as últimas ${WEEKS} semanas com votações (semanas sem votações não aparecem); cada barra tem as datas das suas votações. ` +
       'Uma linha por votação registada (as mesmas linhas da lista de Votações). Resultado: aprovadas e rejeitadas pelo campo resultado. ' +
       'Tipo: projetos e propostas de lei, e projetos de resolução (IniDescTipo). Tema: a comissão competente, a mesma do filtro Tema da lista.'
   }));

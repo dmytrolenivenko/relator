@@ -35,7 +35,7 @@ const KIND_LABEL = ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro'];
     <div class="hub">
       <header class="hub-head">
         <h1 style="view-transition-name: vt-sec-financas">Finanças</h1>
-        <p class="lede">@if (answer(); as a) { O Estado assinou <b>{{ a.big }}</b> em contratos públicos em {{ a.year }}.<vp-info label="Sobre este valor">Todos os contratos publicados no Portal BASE: ministérios, municípios, regiões, empresas públicas e outros organismos. M€ são milhões de euros; mil M€ são mil milhões de euros.</vp-info> } @else { Quanto dinheiro tem o Estado, em que o gasta e a quem paga. }</p>
+        <p class="lede">@if (answer(); as a) { O Estado assinou <b>{{ a.big }}</b> em contratos públicos em {{ a.year }}.<vp-info label="Sobre este valor">Todos os contratos publicados no Portal BASE: ministérios, municípios, regiões, empresas públicas e outros organismos. É o preço ao assinar, não o que já foi pago: um contrato de vários anos conta todo no ano em que foi assinado. M€ são milhões de euros; mil M€ são mil milhões de euros.</vp-info> } @else { Quanto dinheiro tem o Estado, em que o gasta e com quem contrata. }</p>
       </header>
 
       <!-- One card per screen, the whole card one link to it: its name, one number with one line of words, one small chart. -->
@@ -50,8 +50,8 @@ const KIND_LABEL = ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro'];
         <li><a class="hub-card" routerLink="/contratos">
           <span class="hub-k"><vp-icon name="contratos" />{{ screen('contratos').label }}</span>
           @if (contratos(); as c) {
-            <p class="hub-n"><b>{{ c.big }}</b> dos ministérios em {{ c.year }}@if (c.share !== null) { · {{ c.share }}% do total }</p>
-            <div class="hub-viz"><vp-mini-viz [viz]="c.viz" label="Os ministérios que mais gastaram" /></div>
+            <p class="hub-n"><b>{{ c.big }}</b> contratados pelos ministérios em {{ c.year }}@if (c.share !== null) { · {{ c.share }}% de todos os compradores }</p>
+            <div class="hub-viz"><vp-mini-viz [viz]="c.viz" label="Os ministérios que mais contrataram" /></div>
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/entidades">
@@ -64,8 +64,8 @@ const KIND_LABEL = ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro'];
         <li><a class="hub-card" routerLink="/concorrencia">
           <span class="hub-k"><vp-icon name="concorrencia" />{{ screen('concorrencia').label }}</span>
           @if (concorrencia(); as h) {
-            <p class="hub-n"><b>{{ h.big }}</b> sem concurso em {{ h.year }}</p>
-            @if (h.viz; as v) { <div class="hub-viz"><vp-mini-viz [viz]="v" label="Sem concurso, por tipo de contrato" /></div> }
+            <p class="hub-n"><b>{{ h.big }}</b> dos contratos sem concurso em {{ h.year }}@if (h.money) { · só {{ h.money }} do dinheiro }</p>
+            @if (h.viz; as v) { <div class="hub-viz"><vp-mini-viz [viz]="v" label="Parte dos contratos sem concurso, por tipo de contrato" /></div> }
           } @else { <p class="hub-n"><b>—</b></p> }
         </a></li>
         <li><a class="hub-card" routerLink="/mercado">
@@ -97,7 +97,7 @@ export class FinancasComponent {
 
   private readonly title = pageTitle(
     () => 'Finanças',
-    () => 'Quanto dinheiro tem o Estado e para onde vai, quem gasta em contratos públicos, em quê e a quem paga, se compra com concorrência, e os contratos a terminar, com a fonte de cada número.'
+    () => 'Quanto dinheiro tem o Estado e para onde vai, quem contrata, em quê e com quem, se compra com concorrência, e os contratos a terminar, com a fonte de cada número.'
   );
 
   private readonly budget = toSignal(inject(BudgetService).file$);
@@ -165,7 +165,7 @@ export class FinancasComponent {
     return { n: d.total, viz };
   });
 
-  /** Concorrência: the site's «sem concurso» count share, and the same share per kind of contract as bars. */
+  /** Concorrência: the site's «sem concurso» count share beside its money share (never the count alone, R9), and the count share per kind of contract as bars. */
   readonly concorrencia = computed(() => {
     // The number is the site's one «sem concurso» (every contract of the year, R9), as on Concorrência and Contratos; the bars are
     // the same count share per kind of contract (Barómetro B2). Its row on Concorrência speaks of the money instead.
@@ -176,7 +176,7 @@ export class FinancasComponent {
     const viz: MiniViz | null = rows.length ? { kind: 'rows', rows: rows.map(v => ({ label: TYPE_SHORT[v.category] ?? v.label, pct: 100 * v.direct / v.n,
       text: `${dec(100 * v.direct / v.n)}%`, color: 'var(--warn)' })) } : null;
     const t = c!.total.find(x => x.year === n.year);
-    return { big: `${dec(n.direct)}%`, viz, year: n.year, of: t?.ofContracts ? `${nf(t.direct)} de ${nf(t.ofContracts)} contratos` : null };
+    return { big: `${dec(n.direct)}%`, money: n.directEuros == null ? null : `${dec(n.directEuros)}%`, viz, year: n.year, of: t?.ofContracts ? `${nf(t.direct)} de ${nf(t.ofContracts)} contratos` : null };
   });
 
   /** Oportunidades: the contracts ending in the next 12 months, one column per month, stacked by way of awarding (--kind-0..3, as Painel). */

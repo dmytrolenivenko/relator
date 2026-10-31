@@ -24,10 +24,20 @@ export const FIGURES: { id: FigureId; slug: string; name: string; about: string 
 
 /**
  * The six figures Concorrência shows first, in this order: the four that answer "is there competition?" (and that the chart's
- * columns open), then the two a citizen reads as worth a second look (price rises after signing, buying before an election).
- * The other figures fold under "Mais gráficos".
+ * columns open), then price rises after signing and the size of contracts (QA audit 30 Oct 2026: the others answer other
+ * questions). The other eight fold under one "Mais gráficos" at the end; ?figura= still opens them there.
  */
-export const STRONG: FigureId[] = ['B2', 'B7', 'B1', 'B13', 'B10', 'B15'];
+export const STRONG: FigureId[] = ['B2', 'B7', 'B1', 'B13', 'B10', 'B3'];
+
+/** The figures that can be embedded (/barometro/embed/:id): the one list the embed page and the "Incorporar" link both read. */
+export const EMBEDDABLE = ['b1', 'b2', 'b3', 'b4', 'b10'] as const;
+export const isEmbeddable = (slug: string): boolean => (EMBEDDABLE as readonly string[]).includes(slug);
+
+/**
+ * The legal values B1's wall sits at, said plainly (no quote: the article's text is not in the repo). B1 is an observation: it
+ * shows where contracts bunch, never why.
+ */
+export const WALL_LAW = 'Pelo Código dos Contratos Públicos, 20 000 € é o valor até ao qual se pode comprar bens e serviços por ajuste direto (30 000 € em obras); acima disso, até 75 000 €, a consulta prévia (150 000 € em obras).';
 
 /**
  * A figure's headline: the number (`big`), a label of a few words that names its period (`short`), the sentence behind its (i)
@@ -47,6 +57,18 @@ export function hasFigure(file: BarometroFile, id: FigureId): boolean {
   return !!i && !!(i.values?.length || i.rows?.length || i.divisions?.length || i.cells?.length || i.elections?.length);
 }
 
+/** "+15,5%" / "−3,0%": a change between two counts, signed; "—" when there is nothing to compare. */
+export const growth = (now: number, before: number): string => before > 0 ? `${now >= before ? '+' : '−'}${dec(Math.abs(100 * (now / before - 1)))}%` : '—';
+/**
+ * B15's baseline: the election window against the same days a year earlier (`now`), and that year against the year before it
+ * (`before`, a year with no local election). Null without the three windows (back 0, 1 and 2).
+ */
+export function electionGrowth(w: { back: number; contracts: number }[]): { now: string; before: string } | null {
+  const at = (k: number) => w.find(x => x.back === k)?.contracts;
+  const [a, b, c] = [at(0), at(1), at(2)];
+  return a != null && b != null && c != null ? { now: growth(a, b), before: growth(b, c) } : null;
+}
+
 /** The number and the words on a figure's row: the same counts as the figure itself, never a new one. */
 /** Contract types in a few words (the file names them as the law does). */
 export const TYPE_SHORT: Record<string, string> = { goods: 'Bens', services: 'Serviços', works: 'Obras' };
@@ -63,8 +85,8 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
       return {
         big: nf(c.below),
         short: `logo abaixo de ${nf(l / 1000)} mil €, ${y}`,
-        info: `Contratos sem concurso de ${y} entre 95% e 100% de ${eurN(l)}: ${nf(c.below)}. Logo acima (100% a 105%): ${nf(c.above)}. Dos ${nf(c.below + c.above)} contratos dessa faixa, ${pct(c.below, c.below + c.above)} ficam abaixo.`,
-        text: `contratos sem concurso em ${y} logo abaixo de ${eurN(l)}; ${nf(c.above)} logo acima.`,
+        info: `Contratos por ajuste direto de ${y} (também os ao abrigo de acordos-quadro) entre 95% e 100% de ${eurN(l)}: ${nf(c.below)}. Logo acima (100% a 105%): ${nf(c.above)}. Dos ${nf(c.below + c.above)} contratos dessa faixa, ${pct(c.below, c.below + c.above)} ficam abaixo. ${WALL_LAW}`,
+        text: `contratos por ajuste direto em ${y} logo abaixo de ${eurN(l)}; ${nf(c.above)} logo acima.`,
         viz: {
           kind: 'cols', axis: [`${nf(b.levels[0])} €`, `${nf(b.levels.at(-1)!)} €`],
           cols: b.levels.flatMap(lvl => {
@@ -86,7 +108,8 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
       const d = rows.reduce((t, v) => t + v.direct, 0), n = rows.reduce((t, v) => t + v.n, 0);
       return {
         big: pct(de, e),
-        short: `do dinheiro sem concurso, ${y}`,
+        // Summed over bens, serviços and obras (a contract with two parts counts in both), so not the head's money share: said so.
+        short: `do dinheiro sem concurso, somando bens, serviços e obras, ${y}`,
         info: `Em ${y}, ${eurM(de)} de ${eurM(e)} em contratos de bens, serviços e obras foram sem concurso (sem contar acordos-quadro). Em número são ${nf(d)} de ${nf(n)} contratos (${pct(d, n)}): muitos contratos pequenos, pouco dinheiro. As barras: a mesma parte do dinheiro em bens, serviços e obras.`,
         text: `do dinheiro em contratos de ${y} foi sem concurso, em ${pct(d, n)} dos contratos.`,
         viz: { kind: 'rows', rows: rows.map(v => ({ label: TYPE_SHORT[v.category] ?? v.label, pct: share(v.directEuros, v.euros), text: pct(v.directEuros, v.euros), color: 'var(--warn)' })) }
@@ -231,7 +254,7 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
       return {
         big: pc(many.median),
         short: `de desconto com 5+ concorrentes, ${y}`,
-        info: `Desconto mediano sobre o preço base nos ${nf(many.n)} procedimentos de ${y} com 5 ou mais concorrentes indicados. Nos ${nf(one.n)} com um só concorrente: ${pc(one.median)}; ${nf(one.atBase)} deles (${pct(one.atBase, one.n)}) assinaram pelo próprio preço base.`,
+        info: `Desconto mediano sobre o preço base nos ${nf(many.n)} procedimentos de ${y} com 5 ou mais concorrentes indicados. Nos ${nf(one.n)} com um só concorrente: ${pc(one.median)}; ${nf(one.atBase)} deles (${pct(one.atBase, one.n)}) assinaram pelo próprio preço base${2 * one.atBase > one.n ? ': mais de metade, por isso a mediana é zero' : ''}.`,
         text: `é o desconto mediano sobre o preço base em ${y} nos procedimentos com 5 ou mais concorrentes indicados; com 1 concorrente, ${pc(one.median)}.`,
         viz: { kind: 'rows', rows: b.buckets.map(k => { const c = cell(k.key); return { label: k.label, pct: 100 * (c?.median ?? 0) / max, text: c?.median == null ? '—' : pc(c.median) }; }) }
       };
@@ -253,11 +276,15 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
       if (!b || !e || !w || w.length < 2) return null;
       const max = Math.max(1, ...w.map(x => x.contracts));
       const others = w.slice(1).map(x => `${nf(x.contracts)} nos mesmos dias de ${e.year - x.back}`).join(' e ');
+      // The baseline (QA audit 30 Oct 2026): the rise into the election year beside the rise of the year before, which had none,
+      // so a normal yearly rise is not read as a pre-election one.
+      const g = electionGrowth(w);
+      const base = g ? ` Face a ${e.year - 1}: ${g.now}; de ${e.year - 2} para ${e.year - 1}, sem eleições autárquicas: ${g.before}.` : '';
       return {
         big: nf(w[0].contracts),
-        short: `contratos antes das eleições, ${e.year}`,
-        info: `Contratos dos ${nf(b.municipalities)} municípios nos ${b.windowDays} dias antes das eleições autárquicas de ${e.year}; ${others}. Só observações: não diz porquê.`,
-        text: `contratos dos municípios nos ${b.windowDays} dias antes das eleições autárquicas de ${e.year}; ${others}.`,
+        short: g ? `contratos antes das eleições, ${e.year} (${g.now}; um ano antes, sem eleições: ${g.before})` : `contratos antes das eleições, ${e.year}`,
+        info: `Contratos dos ${nf(b.municipalities)} municípios nos ${b.windowDays} dias antes das eleições autárquicas de ${e.year}; ${others}.${base} Só observações: não diz porquê.`,
+        text: `contratos dos municípios nos ${b.windowDays} dias antes das eleições autárquicas de ${e.year}; ${others}.${base}`,
         viz: { kind: 'rows', rows: w.map(x => ({ label: String(e.year - x.back), pct: 100 * x.contracts / max, text: nf(x.contracts) })) }
       };
     }

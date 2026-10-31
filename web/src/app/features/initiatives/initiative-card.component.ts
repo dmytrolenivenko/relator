@@ -21,22 +21,11 @@ import { authorLine, authorText } from '../party/initiative-authors';
   selector: 'vp-initiative-card',
   standalone: true,
   imports: [RouterLink, SourceChipComponent, CopyLinkComponent, VoteSummaryComponent, StageLineComponent, IconComponent],
-  // In a list: the last phase in its own column (a strip on top when the card is narrow), as /votacoes.
-  host: { '[class.boxed]': 'linkTitle()' },
+  // In a list: a row of .items (styles.css), split from the next by a rule, never boxed (docs/design.md §7.3).
+  host: { '[class.listed]': 'linkTitle()' },
   template: `
     @let i = item();
-    <div class="card" [class.boxed]="linkTitle()" [class.staged]="!!i.stage">
-    @if (linkTitle()) {
-      <div class="st">
-        <span class="k">Última fase</span>
-        @if (phase(); as ph) {
-          <span class="v" [class.long]="ph.name.length > 22">{{ ph.name }}</span>
-          @if (ph.date) { <span class="s">{{ ph.date }}</span> }
-        } @else { <span class="v">A fonte não indica</span> }
-        @if (i.finalApproved) { <span class="fin ok">Aprovado na votação final global a {{ date(i.finalApproved) }}</span> }
-      </div>
-    }
-    <div class="body">
+    <div class="card" [class.listed]="linkTitle()" [class.staged]="!!i.stage">
     <div class="item-meta">
       <b>{{ i.type }} {{ i.number }}</b>
       <span class="in">entrada {{ date(i.entrada) }}</span>
@@ -60,14 +49,13 @@ import { authorLine, authorText } from '../party/initiative-authors';
       <h1>{{ i.title }}</h1>
     }
 
-    <!-- On the page without a route (older data): the final vote and the last phase here. With one, the route below says it. -->
-    @if (showAuthors() || (!linkTitle() && !i.stage && (i.status || i.finalApproved))) {
+    <!-- Where it is, said once: the route (vp-stage-line) when the file has one, else the last phase here; the final vote here
+         only when there is no vote row under it (the vote row says it). -->
+    @if (showAuthors() || (!i.stage && i.status) || (i.finalApproved && !vote())) {
       <div class="item-line">
-        @if (showAuthors()) { <span>{{ authors(i.authors) }}</span> }
-        @if (!linkTitle() && !i.stage) {
-          @if (i.finalApproved) { <span>Aprovado na votação final global a {{ date(i.finalApproved) }}</span> }
-          @if (i.status) { <span>Última fase: {{ dateIn(i.status) }}</span> }
-        }
+        @if (showAuthors()) { <span class="by-line">{{ authors(i.authors) }}</span> }
+        @if (i.finalApproved && !vote()) { <span class="result ok">Aprovado na votação final global a {{ date(i.finalApproved) }}</span> }
+        @if (!i.stage && i.status) { <span>Última fase: {{ dateIn(i.status) }}</span> }
       </div>
     }
     <!-- In lists only: the initiative's page has the whole route below. -->
@@ -83,68 +71,42 @@ import { authorLine, authorText } from '../party/initiative-authors';
       @if (linkTitle() && !showAuthors()) { <vp-src class="links-src" [items]="receipt()" [title]="i.type + ' ' + i.number" /> }
     </div>
     </div>
-    </div>
   `,
   styles: `
     /* A row of a list (.items, styles.css): no box of its own. On the initiative's page the title is the page heading. */
     :host { display: block; min-width: 0; container-type: inline-size; }
     .card { display: grid; gap: 8px; min-width: 0; }
-    /* The chip as a door to its theme: no underline; pointed at, the ring of its own colour. */
-    .body { display: grid; gap: 8px; min-width: 0; }
     .item-meta b { font-weight: 500; }
-    /* In a list: a light box, the last phase in a tinted column on the left (the same box as a vote row). */
-    .card.boxed { grid-template-columns: 150px minmax(0, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
-    .card.boxed .body { padding: 14px 16px; }
-    .st { background: var(--band); padding: 14px; display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
-    .st .k { font-size: 11.5px; }
-    .st .v { font-size: 17px; font-weight: 600; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
-    .st .v.long { font-size: 14px; }
-    .st .ok { color: var(--pos-f); }
-    .st .fin { margin-top: 8px; font-weight: 600; line-height: 1.35; }
-    @container (max-width: 560px) {
-      .card.boxed { grid-template-columns: minmax(0, 1fr); }
-      .st { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 8px 12px; }
-      .st .v { font-size: 15px; }
-      .st .fin { margin-top: 0; flex-basis: 100%; }
-      .card.boxed .body { padding: 12px; }
-      /* As the phone design: the theme and the copy link stay on the initiative's own page. */
-      .card.boxed .th, .card.boxed .copy { display: none; }
-      .st .v.long { font-size: 14px; }
-    }
     .item-meta .by { display: none; }
     .links-src { display: none; }
-    /* Phones: no box. A row between hairlines: where it is now in one small first line (the route's line when there is one,
-       else the last phase), the title, one muted line, the vote, the link as a button. The whole row opens the initiative. */
+    /* A narrow list column: the theme's committee and the copy link stay on the initiative's own page. */
+    @container (max-width: 560px) {
+      .card.listed .th, .card.listed .copy { display: none; }
+    }
+    /* Phones: the row between hairlines (the list's own rule): where it is now first (the route's line), the title, one muted
+       line, the vote, the link as a button. The whole row opens the initiative. */
     @media (max-width: 560px) {
-      :host(.boxed) { padding: 6px 0 16px; border-bottom: 1px solid var(--line); }
-      .card.boxed { position: relative; gap: 6px; border: 0; border-radius: 0; overflow: visible; background: none; }
-      .card.boxed .body { padding: 0; gap: 8px; }
-      .card.boxed .st { padding: 0; background: none; gap: 2px 6px; font-size: 13px; }
-      .card.boxed .st .k { display: none; }
-      .card.boxed .st .v, .card.boxed .st .v.long { font-size: 13px; }
-      .card.boxed .st .s::before { content: '· '; }
-      .card.boxed .st .fin { font-size: 13px; font-weight: 500; }
-      .card.boxed.staged .st { display: none; }
-      .card.boxed vp-stage-line { order: -2; }
-      .card.boxed h3 { order: -1; }
-      .card.boxed .item-title { font-size: 16px; line-height: 1.35; }
-      .card.boxed .item-title::after { content: ''; position: absolute; inset: 0; }
-      .card.boxed .item-meta { font-size: 13px; }
-      .card.boxed .item-meta > b, .card.boxed .item-meta .in, .card.boxed .item-line { display: none; }
-      .card.boxed .item-meta .by { display: inline; }
-      .card.boxed .item-meta:not(:has(.by)) { display: none; }
-      .card.boxed .links-src { display: inline-flex; align-items: center; margin-left: auto; }
-      .card.boxed :is(vp-src, vp-stage-line, vp-vote-summary, .item-links) { position: relative; z-index: 1; }
-      .card.boxed .item-links { gap: 8px; margin-top: 2px; }
-      .card.boxed .item-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px;
+      .card.listed { position: relative; gap: 6px; }
+      .card.listed vp-stage-line { order: -2; }
+      .card.listed h3 { order: -1; }
+      .card.listed .item-title { font-size: 16px; line-height: 1.35; }
+      .card.listed .item-title::after { content: ''; position: absolute; inset: 0; }
+      .card.listed .item-meta { font-size: 13px; }
+      .card.listed .item-meta > b, .card.listed .item-meta .in, .card.listed .by-line { display: none; }
+      .card.listed .item-meta .by { display: inline; }
+      .card.listed .item-meta:not(:has(.by)) { display: none; }
+      .card.listed .links-src { display: inline-flex; align-items: center; margin-left: auto; }
+      .card.listed :is(vp-src, vp-stage-line, vp-vote-summary, .item-links, .item-meta a) { position: relative; z-index: 1; }
+      .card.listed .item-links { gap: 8px; margin-top: 2px; }
+      .card.listed .item-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px;
         background: var(--surface); font: 600 14px var(--sans); text-decoration: none; }
       /* Its own page: the title at app size, no committee line, the links as two buttons side by side (more wrap under). */
-      .card:not(.boxed) h1 { font-size: 22px; line-height: 1.3; }
-      .card:not(.boxed) .th { display: none; }
-      .card:not(.boxed) .item-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
-      .card:not(.boxed) .item-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong);
+      .card:not(.listed) h1 { font-size: 22px; line-height: 1.3; }
+      .card:not(.listed) .th { display: none; }
+      .card:not(.listed) .item-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+      .card:not(.listed) .item-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong);
         border-radius: 999px; background: var(--surface); font: 600 14px var(--sans); text-align: center; text-decoration: none; }
-      .card:not(.boxed) .item-links vp-copy-link { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 999px; }
+      .card:not(.listed) .item-links vp-copy-link { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 999px; }
     }
     h3 { margin: 0; font: inherit; }
     h1 { margin: 0; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; text-wrap: pretty; }
@@ -170,13 +132,6 @@ export class InitiativeCardComponent {
   readonly date = ptDate;
   readonly dateIn = ptDateIn;
   readonly authors = authorLine;
-  /** The last phase split for the status column: "Anúncio (2026-10-09)" → Anúncio · 09-10-2026 (as the file writes it otherwise). */
-  readonly phase = computed(() => {
-    const s = this.item().status;
-    if (!s) return null;
-    const m = s.match(/^(.*) \((\d{4}-\d{2}-\d{2})\)$/);
-    return m ? { name: m[1], date: ptDate(m[2]) } : { name: s, date: null };
-  });
   readonly themeName = computed(() => this.theme() === undefined ? '' : this.theme() ?? NO_THEME);
   readonly chip = computed(() => themeChip(this.theme(), !!this.item().stage?.end));
   /** The chip's door: the theme page of the committee's sub-theme (none for a committee with no theme). */

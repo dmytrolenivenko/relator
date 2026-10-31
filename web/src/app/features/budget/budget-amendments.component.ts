@@ -2,7 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { AmendmentsService } from '../../core/amendments.service';
-import { AmendmentGroup, BudgetAmendments } from '../../core/models/amendments.models';
+import { AmendmentGroup, ApprovedAmendment, BudgetAmendments } from '../../core/models/amendments.models';
 import { PartiesService } from '../../core/parties.service';
 import { InfoComponent } from '../../core/info.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
@@ -13,6 +13,16 @@ import { LIST_PAGE } from '../../core/list-page';
 
 /** "2 193": the site's grouping (pt-PT leaves four digits ungrouped). */
 const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+
+/**
+ * One vote on an approved amendment as Parliament publishes it (tools/lib/amendments.mjs, votesOf): an amendment voted in parts
+ * has one per part, never merged. `vote`: F, A, C, X (absent) or ? (a word the rules do not know, in `text`). `name`: a deputy
+ * listed on their own. Files built before 30 Oct 2026 have no votes and no themes: the row then shows what it always showed.
+ */
+interface AmendmentVote { date: string | null; what: string | null; result: string | null; positions: { code: string | null; name?: string; vote: string; text?: string }[] }
+type Voted = ApprovedAmendment & { votes?: AmendmentVote[]; themes?: string[] };
+/** The columns of a vote, as on \u00abQuem aprovou\u00bb: for, abstaining, against, then absent and unknown words only when they occur. */
+const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Absten\u00e7\u00e3o' }, { key: 'C', label: 'Contra' }, { key: 'X', label: 'Ausente' }, { key: '?', label: 'Outro' }];
 
 /**
  * D1.1, a section of /orcamento: the State Budget amendments each group proposed and what happened to them (counts only,
@@ -32,7 +42,9 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
         </div>
         <p class="section-note">O que cada partido propôs mudar no Orçamento, e o que foi aprovado. Pela ordem dos lugares no Parlamento: não é uma classificação.
           <vp-info label="Sobre as propostas">Cada proposta conta uma vez, pelo estado que o Parlamento lhe dá. Uma proposta conjunta conta na linha conjunta.
-            O ficheiro do Parlamento não indica o valor em euros de cada proposta: está no texto de cada uma, no PDF oficial. {{ colorRule }}</vp-info></p>
+            O ficheiro do Parlamento não indica o valor em euros de cada proposta: está no texto de cada uma, no PDF oficial.
+            @if (hasVotes(b)) { Uma proposta aprovada abre-se para mostrar o voto de cada partido, votação a votação, como o Parlamento os publica: uma proposta votada por partes tem uma votação por parte. }
+            {{ colorRule }}</vp-info></p>
 
         <dl class="strip">
           <div><dt class="strip-l">Propostas</dt><dd class="strip-n">{{ nf(b.total.value.proposed) }}</dd></div>
@@ -102,11 +114,43 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
               </label>
               <ul class="items">
                 @for (a of shown().slice(0, limit()); track a.id) {
-                  <li>
+                  <li [class.on]="voteOpen() === a.id">
                     <span class="item-meta"><b>Proposta {{ a.number }}</b><span>{{ labelOf(a.proposer) }}</span>@if (a.date) { <span>{{ date(a.date) }}</span> }</span>
-                    <span class="am-title">@if (a.about) { {{ a.about }}: } {{ a.title }}</span>
+                    <!-- A row with its votes opens in place (name + caret); a file without votes keeps the plain title. -->
+                    @if (a.votes?.length) {
+                      <button type="button" class="am-title am-hit" [attr.aria-expanded]="voteOpen() === a.id" [attr.aria-controls]="'votos-' + a.id" (click)="voteOpen.set(voteOpen() === a.id ? null : a.id)">@if (a.about) { {{ a.about }}: } {{ a.title }}<span class="caret" aria-hidden="true"></span></button>
+                    } @else {
+                      <span class="am-title">@if (a.about) { {{ a.about }}: } {{ a.title }}</span>
+                    }
                     <span class="item-line"><span class="result ok">{{ a.state }}</span>
                       @if (a.pdf) { <a [href]="a.pdf" target="_blank" rel="noopener"><span class="pdf-l">Texto oficial (PDF) ↗</span><span class="pdf-s">PDF ↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a> }</span>
+                    @if (voteOpen() === a.id && a.votes?.length) {
+                      <div class="am-votes" [id]="'votos-' + a.id">
+                        @for (v of a.votes!; track $index) {
+                          <div class="am-vote">
+                            <p class="am-v-head">@if (a.votes!.length > 1) { <b>Votação {{ $index + 1 }} de {{ a.votes!.length }}</b> }@if (v.what) { <span>{{ v.what }}</span> }@if (v.date) { <span>{{ date(v.date) }}</span> }@if (v.result) { <span>{{ v.result }}</span> }</p>
+                            @if (v.positions.length) {
+                              <div class="am-cols">
+                                @for (c of cols(v); track c.key) {
+                                  <div class="am-col">
+                                    <span class="am-k"><i [class]="'sw ' + c.key"></i>{{ c.label }}</span>
+                                    <span class="who">
+                                      @for (p of c.who; track $index) {
+                                        @if (p.code) {
+                                          <a class="ptag" [routerLink]="slug(p.code) ? ['/partido', slug(p.code)] : null" [title]="p.name ? p.name + ' (' + p.code + ')' : name(p.code)"><i [style.background]="color(p.code)"></i>{{ p.name ? p.name + ' (' + p.code + ')' : p.code }}</a>
+                                        } @else { <span class="ptag">{{ p.name }}</span> }
+                                        @if (p.text) { <small class="muted">«{{ p.text }}»</small> }
+                                      }
+                                    </span>
+                                  </div>
+                                }
+                              </div>
+                            } @else { <p class="section-note">Sem votos por partido nesta votação.</p> }
+                          </div>
+                        }
+                        @if (a.themes?.length) { <p class="section-note">Tema (Parlamento): {{ a.themes!.join(' · ') }}</p> }
+                      </div>
+                    }
                   </li>
                 }
               </ul>
@@ -148,6 +192,29 @@ const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))
       .filter { max-width: none; }
     }
     .filter { display: grid; gap: 4px; max-width: 280px; font-size: 13px; color: var(--muted); }
+    /* An approved amendment with its votes: the title opens them in place; each vote as «Quem aprovou» shows the Budget's, by column. */
+    .am-hit { display: block; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; color: var(--green); font-weight: 600; text-align: left; cursor: pointer; }
+    .am-hit:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .am-hit .caret { margin-left: 6px; vertical-align: middle; }
+    .am-votes { display: grid; gap: 14px; margin-top: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--band); }
+    .am-vote { display: grid; gap: 8px; }
+    .am-vote + .am-vote { padding-top: 12px; border-top: 1px solid var(--line); }
+    .am-v-head { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; font-size: 13px; color: var(--muted); }
+    .am-v-head b { color: var(--ink); font-weight: 600; }
+    .am-v-head > * + *::before { content: '·'; margin-right: 10px; }
+    .am-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 14px; }
+    .am-col { display: grid; gap: 6px; align-content: start; min-width: 0; }
+    .am-k { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+    .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
+    .sw.F { background: var(--pos-f); } .sw.A { background: var(--pos-a); } .sw.C { background: var(--pos-c); } .sw.X, .sw\\? { background: var(--line-strong); }
+    .who a.ptag { color: var(--ink); text-decoration: none; }
+    .muted { color: var(--muted); }
+    @media (max-width: 560px) {
+      .am-votes { margin: 4px -16px 0; padding: 14px 16px; border-radius: 0; }
+      .am-cols { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 10px; }
+      .am-col { display: contents; }
+      .am-k { min-height: 24px; }
+    }
     .pdf-s { display: none; }
     @media (max-width: 560px) {
       /* The four totals as one line of words: "2 193 propostas  150 aprovadas  20 aprovadas em parte  1 978 rejeitadas". */
@@ -188,10 +255,17 @@ export class BudgetAmendmentsComponent {
   readonly PAGE = LIST_PAGE;
   readonly limit = signal(LIST_PAGE);
   readonly Math = Math;
-  readonly shown = computed(() => {
-    const list = this.b()?.approved.value ?? [], w = this.who();
+  readonly shown = computed((): Voted[] => {
+    const list: Voted[] = this.b()?.approved.value ?? [], w = this.who();
     return w ? list.filter(a => a.proposer === w) : list;
   });
+  /** The approved amendment whose votes are open (one at a time). */
+  readonly voteOpen = signal<string | null>(null);
+  hasVotes(b: BudgetAmendments): boolean { return (b.approved.value as Voted[]).some(a => a.votes?.length); }
+  /** A vote's columns, each with its voters in the file's (seat) order; an empty column is left out. */
+  cols(v: AmendmentVote) {
+    return VOTE_COLS.map(c => ({ ...c, who: v.positions.filter(p => p.vote === c.key) })).filter(c => c.who.length);
+  }
 
   readonly nf = nf;
   readonly date = (iso: string) => ptDate(iso);

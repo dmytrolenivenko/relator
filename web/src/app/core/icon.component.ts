@@ -13,6 +13,8 @@ export const ICONS: Record<string, Part[]> = {
   financas: [['sh', 'circle', 12, 12, 8.5], ['ct', 'path', 'M14.6 9.3a3.6 3.6 0 1 0 0 5.4M8.6 11h4.4M8.6 13h4.4']],
   influencia: [['sh', 'circle', 12, 12, 2.8], ['ln', 'path', 'M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4']],
   procurar: [['sh', 'circle', 10.5, 10.5, 6], ['ln', 'path', 'M15 15l5 5']],
+  /** Vota tu (the phone tab bar): a tick going into a ballot box. */
+  'vota-tu': [['sh', 'rect', 4, 11, 16, 9.5, 2], ['ln', 'path', 'M8.5 6.5l2.5 2.5 5-5.5']],
   partidos: [['ln', 'path', 'M6.5 21V3.5'], ['sh', 'path', 'M6.5 4.5h11l-2.5 3.75 2.5 3.75h-11z']],
   deputados: [['sh', 'circle', 12, 8, 3.6], ['sh', 'path', 'M5 20.5a7 7 0 0 1 14 0z']],
   votacoes: [['sh', 'rect', 8, 3.5, 8, 8, 1], ['sh', 'rect', 4, 11, 16, 9.5, 2], ['ct', 'path', 'M9.5 14.5h5']],

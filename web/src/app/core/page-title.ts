@@ -1,11 +1,15 @@
 import { DOCUMENT } from '@angular/common';
-import { DestroyRef, effect, inject } from '@angular/core';
+import { DestroyRef, Injectable, effect, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { BackService } from './back.service';
 
 const SITE = 'https://relator.pt';
+/** The site's own description, as in index.html. A constant, not read from the page: a prerendered page's HTML carries its own
+ *  description there, and every page opened after it kept it. */
+const SITE_DESCRIPTION = 'Partidos, deputados e votações da Assembleia da República e partidos registados no Tribunal Constitucional, '
+  + 'a partir dos ficheiros oficiais. Cada valor mostra o ficheiro oficial de onde veio.';
 
 /**
  * Search engines: one address per page. After each navigation the canonical link (and og:url) is the
@@ -15,14 +19,17 @@ const SITE = 'https://relator.pt';
 export function canonicalUrls(): void {
   const doc = inject(DOCUMENT);
   const meta = inject(Meta);
-  const siteDescription = meta.getTag('name="description"')?.content ?? '';
   let path: string | null = null;
   const router = inject(Router);
   router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd)).subscribe(e => {
     const next = e.urlAfterRedirects.split(/[?#]/)[0];
+    // The first page keeps the description it was served with (a prerendered page has its own); every page after it starts
+    // from the site's, never from the previous page's.
+    if (path !== null && next !== path) {
+      meta.updateTag({ name: 'description', content: SITE_DESCRIPTION });
+      meta.updateTag({ property: 'og:description', content: SITE_DESCRIPTION });
+    }
     if (next !== path) {
-      meta.updateTag({ name: 'description', content: siteDescription });
-      meta.updateTag({ property: 'og:description', content: siteDescription });
       // The route's own title: the tab title is only set after NavigationEnd.
       let r = router.routerState.snapshot.root;
       while (r.firstChild) r = r.firstChild;
@@ -39,6 +46,21 @@ export function canonicalUrls(): void {
     link.href = url;
     meta.updateTag({ property: 'og:url', content: url });
   });
+}
+
+/** The page on screen says "não encontrado" (vp-not-found): the shell hides the section strip and the trail above it. */
+@Injectable({ providedIn: 'root' })
+export class PageMissing {
+  readonly on = signal(false);
+}
+
+/** Marks the page as not found while the caller is on screen (vp-not-found calls it), and keeps it out of search engines. */
+export function notFoundPage(): void {
+  const missing = inject(PageMissing);
+  noIndex();
+  // After this round of change detection: the shell's strip above was already drawn in it.
+  queueMicrotask(() => missing.on.set(true));
+  inject(DestroyRef).onDestroy(() => queueMicrotask(() => missing.on.set(false)));
 }
 
 /** Asks search engines not to index the page while `when()` is true (an address that shows "não encontrado"). */

@@ -17,7 +17,7 @@ import { nf, pct, receiptItems, yearLabel } from './barometro.util';
   template: `
     @let it = file().items.B12!;
     <vp-figure fid="b12" heading="Quando os contratos são modificados" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="true" [page]="page()">
-      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano do contrato" [tabsOnPhone]="true" (pick)="picked.set(+$event)" />
+      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano do contrato" (pick)="picked.set(+$event)" />
       @if (all(); as a) {
         <div class="strip">
           <div><span class="strip-n">{{ a.median ?? '—' }} dias</span><span class="strip-l">mediana até à 1.ª modificação</span></div>

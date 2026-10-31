@@ -8,7 +8,7 @@ import { MiniVizComponent } from '../../shared/mini-viz.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { InfoComponent } from '../../core/info.component';
 import { fold } from '../../core/text';
-import { FIGURES, FigureId, Headline, STRONG, TOPICS, hasFigure, headline } from './barometro.figures';
+import { FIGURES, FigureId, Headline, STRONG, TOPICS, hasFigure, headline, isEmbeddable } from './barometro.figures';
 import { FigureB1Component } from './figure-b1.component';
 import { FigureB2Component } from './figure-b2.component';
 import { FigureB3Component } from './figure-b3.component';
@@ -26,8 +26,7 @@ import { FigureB15Component } from './figure-b15.component';
 
 /**
  * Concorrência's figures as compact rows (.fig-row: name, one number with its period and its (i), a small chart): the six
- * strongest first (STRONG), the others under one "Mais gráficos (n)" button, grouped by subject (the subject's line behind its
- * (i)). A row opens the whole figure in place, as an accordion, one at a time, in the address (?figura=b2); a folded figure in
+ * strongest first (STRONG), the others as one list under one "Mais gráficos (n)" button at the end. A row opens the whole figure in place, as an accordion, one at a time, in the address (?figura=b2); a folded figure in
  * the address opens the fold. A chip or a search (from the page) narrows both parts, and then the fold opens by itself.
  */
 @Component({
@@ -68,7 +67,7 @@ import { FigureB15Component } from './figure-b15.component';
               @case ('B14') { <vp-figure-b14 [file]="file()" /> }
               @case ('B15') { <vp-figure-b15 [file]="file()" /> }
             }
-            <p class="fig-links"><vp-copy-link [path]="'/concorrencia?figura=' + f.slug" /><a [routerLink]="['/barometro/embed', f.slug]" target="_blank" rel="noopener">Incorporar noutro site ↗</a></p>
+            <p class="fig-links"><vp-copy-link [path]="'/concorrencia?figura=' + f.slug" />@if (embeddable(f.slug)) { <a [routerLink]="['/barometro/embed', f.slug]" target="_blank" rel="noopener">Incorporar noutro site ↗</a> }</p>
           </div>
         }
       </li>
@@ -82,12 +81,7 @@ import { FigureB15Component } from './figure-b15.component';
       <button type="button" class="more" [attr.aria-expanded]="restOpen()" aria-controls="mais-graficos" (click)="toggleRest()">Mais gráficos ({{ s.restCount }})</button>
       @if (restOpen()) {
         <div class="rest" id="mais-graficos">
-          @for (g of s.rest; track g.key) {
-            <div class="topic">
-              <h3 class="topic-name">{{ g.label }}<vp-info [label]="'Sobre: ' + g.label">{{ g.about }}</vp-info></h3>
-              <ul class="fig-rows">@for (f of g.figs; track f.id) { <ng-container *ngTemplateOutlet="row; context: { $implicit: f }" /> }</ul>
-            </div>
-          }
+          <ul class="fig-rows">@for (f of s.rest; track f.id) { <ng-container *ngTemplateOutlet="row; context: { $implicit: f }" /> }</ul>
         </div>
       }
     }
@@ -111,15 +105,14 @@ import { FigureB15Component } from './figure-b15.component';
     .fig-num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
     .fig-num .fig-big { margin: 0; font-size: 26px; }
     .fig-short { font-size: 14px; color: var(--muted); }
-    .fig-short vp-info, .topic-name vp-info { position: relative; z-index: 1; }
+    .fig-short vp-info { position: relative; z-index: 1; }
     vp-mini-viz { max-width: 420px; }
-    .fig-open { display: grid; gap: 14px; margin: 6px 0 14px; padding: 16px 18px; animation: rv-fade .3s var(--ease-move) both; }
+    /* Scrolled to on arrival (?figura=): the margin keeps its row and its start clear of the pinned filter bar. */
+    .fig-open { display: grid; gap: 14px; margin: 6px 0 14px; padding: 16px 18px; scroll-margin-top: 240px; animation: rv-fade .3s var(--ease-move) both; }
     /* The row above already names the figure: its own heading would say it twice. */
     .fig-open ::ng-deep .fig > .section-head h2 { display: none; }
     .fig-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 13px; font-weight: 600; }
     .rest { display: grid; gap: 20px; animation: rv-fade .3s var(--ease-move) both; }
-    .topic { display: grid; gap: 6px; }
-    .topic-name { margin: 0; font-size: 17px; font-weight: 600; }
     @media (max-width: 640px) {
       .fig-row { gap: 8px; }
       vp-mini-viz { max-width: none; }
@@ -132,7 +125,7 @@ import { FigureB15Component } from './figure-b15.component';
       .fig-row:has(.fig-hit[aria-expanded="true"])::after { transform: rotate(-135deg); border-color: var(--green); }
       .fig-name { font-size: 16px; }
       .fig-name .caret { display: none; }
-      .fig-open { margin: 0; padding: 18px 16px 20px; border: 0; border-radius: 0; background: var(--band); box-shadow: inset 0 1px 0 var(--line); }
+      .fig-open { margin: 0; padding: 18px 16px 20px; border: 0; border-radius: 0; background: var(--band); box-shadow: inset 0 1px 0 var(--line); scroll-margin-top: 150px; }
     }
     @media (prefers-reduced-motion: reduce) { .fig-open, .rest { animation: none; } }
   `
@@ -152,15 +145,18 @@ export class BarometroQuestionsComponent {
   private readonly picked = signal(false);
   readonly restOpen = computed(() => {
     const s = this.split(), fig = this.figure();
-    return this.picked() || !!this.topic() || !!this.query().trim() || s.rest.some(g => g.figs.some(f => f.slug === fig));
+    return this.picked() || !!this.topic() || !!this.query().trim() || s.rest.some(f => f.slug === fig);
   });
   toggleRest(): void {
     if (!this.restOpen()) { this.picked.set(true); return; }
     this.picked.set(false);
     // Closing the fold also closes a figure open inside it (else the address would open it again).
     const fig = this.figure();
-    if (this.split().rest.some(g => g.figs.some(f => f.slug === fig))) this.openFigure(fig!);
+    if (this.split().rest.some(f => f.slug === fig)) this.openFigure(fig!);
   }
+
+  /** Only a figure with an embed page gets the "Incorporar" link (the others would open a 404). */
+  readonly embeddable = isEmbeddable;
 
   openFigure(slug: string): void {
     void this.router.navigate([], { queryParams: { figura: this.figure() === slug ? null : slug }, queryParamsHandling: 'merge', replaceUrl: true });
@@ -171,8 +167,8 @@ export class BarometroQuestionsComponent {
 export type FigureRow = (typeof FIGURES)[number] & { h: Headline | null };
 
 /**
- * The figures the filters leave: the strong ones in STRONG's order, the rest under their subjects (a subject with none left is
- * dropped), and how many in all (the page's count line).
+ * The figures the filters leave: the strong ones in STRONG's order, the rest as one list in page order (FIGURES), and how many in
+ * all (the page's count line).
  */
 export function figureRows(f: BarometroFile, x: { topic?: string; query?: string }) {
   const words = fold(x.query ?? '').split(' ').filter(Boolean), topic = TOPICS.find(t => t.key === x.topic);
@@ -183,8 +179,6 @@ export function figureRows(f: BarometroFile, x: { topic?: string; query?: string
     return words.every(w => hay.includes(w)) ? { ...y, h } : null;
   };
   const strong = STRONG.map(row).filter((r): r is FigureRow => !!r);
-  const rest = TOPICS.map(t => ({ key: t.key, label: t.label, about: t.about,
-    figs: t.ids.filter(id => !STRONG.includes(id)).map(row).filter((r): r is FigureRow => !!r) })).filter(g => g.figs.length);
-  const restCount = rest.reduce((n, g) => n + g.figs.length, 0);
-  return { strong, rest, restCount, total: strong.length + restCount };
+  const rest = FIGURES.map(y => y.id).filter(id => !STRONG.includes(id)).map(row).filter((r): r is FigureRow => !!r);
+  return { strong, rest, restCount: rest.length, total: strong.length + rest.length };
 }

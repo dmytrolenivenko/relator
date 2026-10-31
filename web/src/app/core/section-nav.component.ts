@@ -26,7 +26,7 @@ import { InfluenceService } from './influence.service';
           <a class="sn-hub" [routerLink]="h.section.hub" [style.view-transition-name]="'vt-sec-' + h.section.key">{{ h.section.label }}</a>
           @if (h.section.extra; as x) { <a class="sn-extra" [routerLink]="x.link">♡ {{ x.label }}</a> }
         </div>
-        <div #row class="sn-row" [class.ready]="ready()">
+        <div #row class="sn-row" [class.ready]="ready()" [class.more]="more()" (scroll)="edge()">
           @for (s of screens(); track s.key) {
             <a class="sn-card" [routerLink]="s.link" [queryParams]="carry()[s.key] ?? null" [attr.data-key]="s.key"
                [class.on]="s.key === h.screen.key" [attr.aria-current]="s.key === h.screen.key ? 'page' : null">
@@ -43,7 +43,7 @@ import { InfluenceService } from './influence.service';
         <div class="sn-top">
           <a class="sn-hub" [routerLink]="['/tema', th.key]" [queryParams]="th.sub ? { sub: th.sub } : null"><i class="sq" [style.background]="th.color" aria-hidden="true"></i>{{ th.label }}</a>
         </div>
-        <div #row class="sn-row" [class.ready]="ready()">
+        <div #row class="sn-row" [class.ready]="ready()" [class.more]="more()" (scroll)="edge()">
           @for (s of themeStrip; track s.key) {
             <a class="sn-card" [routerLink]="s.themed ? ['/tema', th.key, s.link] : s.link" [queryParams]="s.themed ? themeCarry()[s.key] : null" [attr.data-key]="s.key"
                [style.--ic]="tint[s.section]" [class.on]="s.key === th.screen" [attr.aria-current]="s.key === th.screen ? 'page' : null">
@@ -79,8 +79,9 @@ import { InfluenceService } from './influence.service';
     .sn-n b { margin-right: 5px; font-weight: 600; color: var(--ink); }
     .on .sn-n b { color: var(--sec, var(--green)); }
     /*
-     * Phones: one slim row of symbols on a faint band of the section's colour; only the chosen screen is named (the others keep
-     * their name for screen readers), so the row always fits and the page title under it is not needed (see fin-head).
+     * Phones: one slim row of chips on a faint band of the section's colour, each a symbol and its name (a symbol alone said nothing
+     * to a new reader), 44px to tap. Four or five names do not fit a phone: the row scrolls sideways inside itself (place() keeps the
+     * chosen one in view) and fades at the edge that has more. The page title under it is not needed (see fin-head).
      */
     @media (max-width: 720px) {
       .sn { gap: 4px; margin-bottom: 14px; padding: 6px 10px 8px; border-radius: 12px; background: var(--sec-band, var(--band)); }
@@ -88,18 +89,25 @@ import { InfluenceService } from './influence.service';
       /* ::before is the site's larger tap area for this link (styles.css), so the arrow is ::after, moved in front. */
       .sn-hub::after { content: '‹'; order: -1; }
       .sn-extra { font-size: 12.5px; }
-      .sn-row { display: flex; gap: 4px; }
-      .sn-card { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-width: 40px; height: 38px; padding: 0 9px;
+      .sn-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+      .sn-row::-webkit-scrollbar { display: none; }
+      .sn-row.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+      .sn-card { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px;
         border-color: var(--line-strong); border-radius: 10px; background: var(--surface); }
-      .sn-card.on { flex: 1 1 auto; background: var(--surface); box-shadow: inset 0 0 0 1px var(--sec, var(--green)); }
-      .sn-l { gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-      .sn-l vp-icon { font-size: 20px; color: inherit; }
-      .on .sn-l { color: var(--sec, var(--green)); }
-      .sn-card:not(.on) .sn-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .sn-card.on { background: var(--surface); box-shadow: inset 0 0 0 1px var(--sec, var(--green)); }
+      .sn-l { gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+      .sn-l vp-icon { font-size: 19px; color: var(--sec, var(--green)); }
+      .on .sn-l { font-weight: 700; color: var(--sec, var(--green)); }
       .sn-n { display: none; }
     }
     /* Where the page has 16px gutters, the band runs edge to edge. */
     @media (max-width: 640px) { .sn { margin-inline: -16px; padding-inline: 16px; border-radius: 0; } }
+    /* Phones: a detail page already has its one "‹ step back" above (docs/design.md §10.14): the strip drops its "‹ Section" so the
+       page does not open on two back links. The section stays one tap away in the tab bar. */
+    @media (max-width: 560px) {
+      :host-context(main.has-back) .sn-hub { display: none; }
+      :host-context(main.has-back) .sn-top:not(:has(.sn-extra)) { display: none; }
+    }
     /*
      * The theme's strip: the neutral band, "‹ theme" with its square, nine smaller cards whose symbols keep their section's tint
      * (--ic); the chosen card stays the site's green (a theme colour is for data, never for navigation).
@@ -123,7 +131,7 @@ import { InfluenceService } from './influence.service';
       .tn .sn-hub::after { content: '‹'; order: -1; }
       .tn .sn-row { overflow-x: auto; scrollbar-width: none; gap: 4px; }
       .tn .sn-row::-webkit-scrollbar { display: none; }
-      .tn .sn-card { padding: 0 8px; }
+      .tn .sn-card { padding: 0 10px; }
       .tn .sn-l { flex-direction: row; gap: 6px; font-size: 13px; }
       /* Nine symbols do not fit a phone: the row scrolls (place() keeps the chosen one in view), so the chosen card never shrinks. */
       .tn .sn-card.on { flex: 0 0 auto; background: var(--surface); box-shadow: inset 0 0 0 1px var(--green); }
@@ -218,6 +226,8 @@ export class SectionNavComponent implements OnDestroy {
 
   /* ---------- keep the chosen card in view */
   readonly ready = signal(false);
+  /** Phones: the row has more chips past its right edge (it fades there). */
+  readonly more = signal(false);
   private readonly onResize = () => this.place();
 
   constructor() {
@@ -231,6 +241,12 @@ export class SectionNavComponent implements OnDestroy {
 
   ngOnDestroy(): void { removeEventListener('resize', this.onResize); }
 
+  edge(): void {
+    const row = this.row()?.nativeElement;
+    const more = !!row && row.scrollLeft + row.clientWidth < row.scrollWidth - 4;
+    if (more !== this.more()) this.more.set(more);
+  }
+
   private place(): void {
     const row = this.row()?.nativeElement, key = this.here()?.screen.key ?? this.themeHere()?.screen;
     const card = row?.querySelector<HTMLElement>(`[data-key="${key}"]`);
@@ -240,6 +256,7 @@ export class SectionNavComponent implements OnDestroy {
       const target = card.offsetLeft - 16;
       if (target < row.scrollLeft || card.offsetLeft + card.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollTo({ left: target, behavior: this.ready() ? 'smooth' : 'auto' });
     }
+    this.edge();
     // The first placement jumps; every one after it slides.
     if (!this.ready()) requestAnimationFrame(() => this.zone.run(() => this.ready.set(true)));
   }

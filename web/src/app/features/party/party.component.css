@@ -60,7 +60,7 @@ section:focus { outline: none; }
 
 /* Thin bar under a block's big number; each row/count carries a matching swatch, counts always written. */
 .vbar { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; }
-.vbar .seg { min-width: 3px; transition: filter .15s; }
+.vbar .seg { min-width: 3px; }
 .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 8px; vertical-align: -1px; }
 /* First-reading results: the vote colours (as the .result badges and the charts). */
 .ok { background: var(--pos-f); }
@@ -74,9 +74,13 @@ section:focus { outline: none; }
 .card h3 { margin: 0; font-size: 16px; font-weight: 600; }
 .big { margin: 0; font-size: var(--fs-num); font-weight: 600; letter-spacing: -.02em; line-height: 1; }
 
-/* Clickable rows (types, phases, approved) */
+/* Clickable rows (phases, approved) */
 .types { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--fs-body); }
 .types li { border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+/* Counts only (initiatives by type): the row's look without a button. */
+.types.counts li { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 0; }
+.types.counts .label { flex: 1; }
+.types.counts .n { font-weight: 600; }
 /* Rows that open a list: green text, a ring on hover. */
 .row-btn {
   width: calc(100% + 16px); min-height: 40px; display: flex; align-items: center; gap: 10px; font: inherit; font-size: var(--fs-body); color: var(--green);
@@ -87,8 +91,7 @@ section:focus { outline: none; }
 .row-btn .pc { color: var(--muted); font-size: var(--fs-small); }
 .row-btn:hover { background: var(--surface); box-shadow: var(--hover-ring); }
 .row-btn.on { background: var(--green-soft); }
-.caret { color: var(--green); transition: transform .15s; }
-.row-btn.on .caret { transform: rotate(90deg); }
+/* The chevron is the global .caret (styles.css): it turns up when the row is open (aria-expanded); the box never turns. */
 .card > .row-btn { border-top: 1px solid var(--line); border-radius: 0 0 6px 6px; padding-top: 10px; font-weight: 600; }
 
 /* Themes: the site's ranked bars (.hbars), in the party's colour; "no committee" last, grey. */
@@ -151,8 +154,6 @@ button.all { font: inherit; color: var(--ink); background: none; border: 0; text
 button.all:hover { background: var(--band); }
 button.all.on { background: var(--green-soft); }
 button.all:hover b { color: var(--green); text-decoration: underline; }
-button.all .caret { font-weight: 600; }
-button.all.on .caret { transform: rotate(90deg); }
 
 /* The votes behind one pair's percentage, open under its row: a panel (styles.css) with two tabs and the rows. */
 .ally-votes { margin: 4px 0 12px 88px; }
@@ -192,8 +193,8 @@ p.ally-votes { margin-top: 8px; }
   .row-btn:hover { box-shadow: none; background: none; }
   .row-btn.on { background: none; }
   .types li:has(> .row-btn.on) { margin: 0 -16px; padding: 0 16px 8px; background: var(--band); }
-  .caret { width: auto; height: auto; margin-left: 4px; background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1; }
-  .caret::after { display: none; }
+  /* A plain chevron at the row's end (no box): the global .caret's ::after, which turns up when the row is open. */
+  .caret { width: 20px; height: 20px; margin-left: 4px; background: none; border: 0; color: var(--muted); }
   .card > .row-btn { border-radius: 0; }
   .bars:not(.all-themes) > li:nth-child(n + 6) { display: none; }
   .themes-all { display: inline-flex; }

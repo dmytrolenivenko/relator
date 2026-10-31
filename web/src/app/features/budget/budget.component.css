@@ -62,8 +62,9 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 .key-tick { display: inline-block; width: 3px; height: 16px; border-radius: 1px; background: var(--ink); }
 
 /* The year and the theme on one row; the theme's dropdown at the width of a filter, not the page's. */
-.head-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; }
+.head-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 28px; }
 .head-row .theme-field { flex: 0 1 320px; }
+.head-row .year-field { flex: none; }
 /* Under a theme (docs/design.md §6.6): the chip over the areas, and only the theme's areas below it. */
 .theme-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; font-size: var(--fs-small); color: var(--muted); }
 
@@ -133,5 +134,13 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 /* The amendments, folded (details.fold, styles.css): inside, the section's own heading would say the summary twice. */
 .fold ::ng-deep .section-head h2 { display: none; }
 
-/* The flow card is a diagram: on a phone vp-flow hides itself and the list below says the same, so the heading goes too. */
-@media (max-width: 640px) { .flow-card { display: none; } }
+
+
+
+/* What an area's short name hides (Serviços gerais: the debt's interest), under the name. */
+.a-sub { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+/* «Quem aprovou», folded: the box would be a box inside the fold. */
+.fold .vc { padding: 0; border: 0; background: none; }
+.vc-verdict vp-src { margin-left: 6px; }
+/* The year's field: on a phone the switch is a sheet row that names itself, so its label above would say «Ano» twice. */
+@media (max-width: 560px) { .year-field > .theme-label { display: none; } }

@@ -34,3 +34,6 @@
 
 /* The site's theme control, switched off, beside the search (docs/design.md §6.6). */
 .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
+
+/* The subject chips inside the phone's Filtros sheet: 48px, as every control in a sheet (docs/design.md §10.5). */
+@media (max-width: 560px) { vp-filter-sheet.fs-open .choice button { min-height: 48px; } }

@@ -17,7 +17,7 @@ export interface Peek { head: string; lines?: string[]; color?: string }
  *
  * Marks with the shared classes above are handled for their page, from their aria-label (or title). A chart that draws its bars its
  * own way (vp-bars) calls show() with its own words and action. The card is fixed to the screen, over the header, so no chart
- * that scrolls sideways can clip it. A scroll, a tap elsewhere, Escape or a new page closes it.
+ * that scrolls sideways can clip it. A second tap on the same bar, a scroll, a tap elsewhere, Escape or a new page closes it.
  */
 @Injectable({ providedIn: 'root' })
 export class TapPeekService {
@@ -52,6 +52,8 @@ export class TapPeekService {
 
   /** Opens the card over this mark; a tap on it runs act (in Angular's zone). */
   show(mark: Element, peek: Peek, act: () => void): void {
+    // A second tap on the bar whose card is open closes it (until then the card covers what is above the chart).
+    if (mark === this.mark) { this.hide(); return; }
     this.hide();
     const card = document.createElement('button');
     card.type = 'button';
@@ -97,7 +99,7 @@ export class TapPeekService {
     if (!mark || (mark as HTMLButtonElement).disabled) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (mark === this.mark) return; // a second tap on the same bar: the card stays, the card is what opens
+    if (mark === this.mark) { this.hide(); return; } // a second tap on the same bar closes its card
     const words = (mark.getAttribute('aria-label') || mark.getAttribute('title') || '').replace(/[.,]\s*(clica|ver)\b.*$/i, '').trim();
     if (!words) return;
     const cut = words.indexOf(': ');

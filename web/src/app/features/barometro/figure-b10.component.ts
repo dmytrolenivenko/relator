@@ -23,7 +23,7 @@ const SHOWN = 8;
     @let it = file().items.B10;
     <vp-figure fid="b10" heading="Modificações de contratos" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()"
                [showsCurrent]="true" [embeddable]="true" [embed]="embed()" [page]="page()" embedTitle="Barómetro: contratos com modificações publicadas">
-      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano do contrato" [tabsOnPhone]="true" (pick)="picked.set(+$event)" />
+      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano do contrato" (pick)="picked.set(+$event)" />
       @if (v(); as x) {
         <ul class="sentences">
           <li><b>{{ nf(x.withMod) }}</b> contratos com pelo menos uma modificação publicada.</li>

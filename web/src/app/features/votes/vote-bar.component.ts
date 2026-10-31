@@ -1,4 +1,8 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { PartiesService } from '../../core/parties.service';
 import { partyColor } from '../../core/party-colors';
 import { Position, Vote } from '../../core/models/vote.models';
 import { POSITION_LABEL } from './vote-receipts';
@@ -10,29 +14,37 @@ const ORDER: Column[] = ['F', 'A', 'C', 'X', 'M', 'none'];
 const LABEL: Record<Column, string> = { ...POSITION_LABEL, none: 'Não consta da linha oficial' };
 /** The three always shown, with 0 when empty; the others only when the line has them. */
 const MAIN: Column[] = ['F', 'A', 'C'];
+/** A column's count in words, after the number: "91 a favor", "1 abstenção", "58 abstenções". */
+const WORD: Record<Column, [string, string]> = {
+  F: ['a favor', 'a favor'], A: ['abstenção', 'abstenções'], C: ['contra', 'contra'], X: ['ausente', 'ausentes'],
+  M: ['em mais de uma coluna', 'em mais de uma coluna'], none: ['fora da linha oficial', 'fora da linha oficial']
+};
 
 /**
- * Each group's position in one vote: a thin bar (one part per group, so it counts groups, not deputies), then the groups
- * by column. Wide: the columns side by side. Narrow (its own width, not the screen's): the counts in one line and the
- * groups behind "Partidos".
+ * Each group's position in one vote, counted in deputies, as /orcamento's "Quem aprovou": a thin bar (one part per column,
+ * its length the seats of the groups in it), then the columns, each with its deputies and its groups (a tag that opens the
+ * party's page). The seats are each group's seats today (parties.json), by the group's official position; dissenters and
+ * absences are not taken off (the vote's page lists them). Wide: the columns side by side. Narrow (its own width, not the
+ * screen's): the counts in one line and the groups behind "Partidos".
  */
 @Component({
   selector: 'vp-vote-bar',
   standalone: true,
+  imports: [RouterLink, NgTemplateOutlet],
   template: `
-    <div class="vb" role="img" [attr.aria-label]="summary()">
+    <div class="vb" role="img" [attr.aria-label]="summary()" [title]="summary()">
       @for (c of columns(); track c.key) {
-        @if (c.parties.length) { <span [class]="'seg ' + c.key" [style.flex-grow]="c.parties.length"></span> }
+        @if (c.parties.length) { <span [class]="'seg ' + c.key" [style.flex-grow]="c.n ?? c.parties.length"></span> }
       }
     </div>
-    <!-- Wide -->
+    <!-- Wide: the deputies of each column first, its groups under them. -->
     <dl class="cols">
       @for (c of columns(); track c.key) {
         <div class="col">
-          <dt><i [class]="'pos ' + c.key" aria-hidden="true"></i>{{ c.label }} <b>{{ c.parties.length }}</b></dt>
+          <dt><i [class]="'pos ' + c.key" aria-hidden="true"></i><b>{{ c.n ?? '…' }}</b> {{ c.word }}</dt>
           <dd>
             @for (p of c.parties; track p) {
-              <span class="ptag" [class.me]="p === highlight()"><i [style.background]="color(p)"></i>{{ p }}</span>
+              <ng-container *ngTemplateOutlet="tag; context: { $implicit: p }" />
             } @empty { <span class="none">—</span> }
           </dd>
         </div>
@@ -45,13 +57,21 @@ const MAIN: Column[] = ['F', 'A', 'C'];
         @for (c of columns(); track c.key) {
           @if (c.parties.length) {
             <div class="row">
-              <dt><i [class]="'pos ' + c.key" aria-hidden="true"></i>{{ c.label }}</dt>
-              <dd>@for (p of c.parties; track p) { <span class="ptag" [class.me]="p === highlight()"><i [style.background]="color(p)"></i>{{ p }}</span> }</dd>
+              <dt><i [class]="'pos ' + c.key" aria-hidden="true"></i><b>{{ c.n ?? '…' }}</b> {{ c.word }}</dt>
+              <dd>@for (p of c.parties; track p) { <ng-container *ngTemplateOutlet="tag; context: { $implicit: p }" /> }</dd>
             </div>
           }
         }
       </dl>
     </details>
+    <!-- A group: a tag that opens its page (a plain tag for a group with no page). -->
+    <ng-template #tag let-p>
+      @if (slug(p); as s) {
+        <a class="ptag" [class.me]="p === highlight()" [routerLink]="['/partido', s]" [title]="p + ': ' + seatsText(p)"><i [style.background]="color(p)"></i>{{ p }}</a>
+      } @else {
+        <span class="ptag" [class.me]="p === highlight()"><i [style.background]="color(p)"></i>{{ p }}</span>
+      }
+    </ng-template>
   `,
   styles: `
     :host { display: grid; gap: 8px; container-type: inline-size; }
@@ -67,6 +87,7 @@ const MAIN: Column[] = ['F', 'A', 'C'];
     .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 16px; font-size: 13px; }
     .col { display: grid; gap: 4px; align-content: start; min-width: 0; }
     .none { color: var(--muted); }
+    a.ptag { text-decoration: none; color: var(--ink); }
     .pos { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
     .pos.F { background: var(--pos-f); }
     .pos.C { background: var(--pos-c); }
@@ -75,14 +96,15 @@ const MAIN: Column[] = ['F', 'A', 'C'];
     .pos.X { background: var(--surface); border: 1.5px solid var(--muted); }
     .pos.none { background: var(--surface); border: 1.5px dashed var(--line-strong); }
     .pfold { display: none; font-size: 13px; }
-    .pfold summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); min-height: 32px; }
+    /* The fold row is a tap target on a phone: 44px tall. */
+    .pfold summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); min-height: 44px; }
     .pfold summary::-webkit-details-marker { display: none; }
     .pfold .open { font-weight: 600; color: var(--green); white-space: nowrap; }
     .pfold .open::after { content: ' ▾'; }
     .pfold[open] .open::after { content: ' ▴'; }
     .rows { display: grid; gap: 6px; margin-top: 6px; }
     .row { display: flex; gap: 8px; align-items: baseline; }
-    .row dt { width: 96px; flex: none; }
+    .row dt { width: 150px; flex: none; }
     /* Narrow card: counts in one line, the groups one tap away. */
     @container (max-width: 480px) {
       .cols { display: none; }
@@ -101,15 +123,32 @@ export class VoteBarComponent {
 
   readonly color = partyColor;
 
+  /** Seats and page of each group today (parties.json): the deputies behind a position, and the tag's link. */
+  private readonly partiesFile = toSignal(inject(PartiesService).file$);
+  private readonly byCode = computed(() => new Map((this.partiesFile()?.parties ?? []).map(p => [p.code, p])));
+  slug(code: string): string | null { return this.byCode().get(code)?.slug ?? null; }
+  seatsText(code: string): string {
+    const n = this.byCode().get(code)?.seats.value;
+    return n == null ? 'lugares que a fonte não indica' : `${n} ${n === 1 ? 'deputado' : 'deputados'} hoje`;
+  }
+
   readonly columns = computed(() => {
     const positions = this.positions() ?? this.vote()?.vote.positions ?? {};
+    const loaded = !!this.partiesFile(), by = this.byCode();
     return ORDER
-      .map(key => ({ key, label: LABEL[key], parties: this.parties().filter(p => (positions[p] ?? 'none') === key) }))
+      .map(key => {
+        const parties = this.parties().filter(p => (positions[p] ?? 'none') === key);
+        // Null until parties.json is in: the bar then has one part per group, the numbers "…".
+        const n = loaded ? parties.reduce((t, p) => t + (by.get(p)?.seats.value ?? 0), 0) : null;
+        return { key, label: LABEL[key], parties, n, word: WORD[key][n === 1 ? 0 : 1] };
+      })
       .filter(c => c.parties.length || MAIN.includes(c.key));
   });
 
-  /** "9 a favor · 1 abstenção · 0 contra" (+ the other columns when there are any). */
-  readonly summary = computed(() => this.columns()
-    .filter(c => c.parties.length || MAIN.includes(c.key))
-    .map(c => `${c.parties.length} ${c.label.toLowerCase()}`).join(' · '));
+  /** "91 deputados a favor · 58 abstenções · 81 contra" (+ the other columns when there are any); empty until the seats are in. */
+  readonly summary = computed(() => {
+    const cs = this.columns();
+    if (cs.some(c => c.n === null)) return '';
+    return cs.map((c, i) => `${c.n} ${i === 0 ? (c.n === 1 ? 'deputado ' : 'deputados ') : ''}${c.word}`).join(' · ');
+  });
 }

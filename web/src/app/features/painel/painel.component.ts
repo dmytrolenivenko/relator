@@ -102,11 +102,7 @@ interface ListRow {
             <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada coluna é um mês: o valor dos contratos que terminam nele, por forma de atribuição; {{ whenSay() }}. Clica num mês para ver só esses contratos.</vp-info></p>
           }
           @case ('onde') {
-            <div class="choice" role="group" aria-label="Cor">
-              <span class="choice-label">Cor</span>
-              <button type="button" [class.on]="lens() === 'e'" [attr.aria-pressed]="lens() === 'e'" (click)="set({ lens: null })">Valor</button>
-              <button type="button" [class.on]="lens() === 'direto'" [attr.aria-pressed]="lens() === 'direto'" (click)="set({ lens: 'direto' })">Sem concurso</button>
-            </div>
+            <vp-switch label="Cor" caption="Cor" wide="chips" [options]="lensOptions" [value]="lens()" (pick)="set({ lens: $event === 'e' ? null : $event })" />
             <vp-tile-map [items]="tiles()" [palette]="lens() === 'direto' ? 'warn' : 'green'" [selected]="d() || null" label="Distritos" (pick)="pickTo({ d: d() === $event ? null : $event })" />
             <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada quadrado é um distrito, no seu lugar no mapa; {{ whereSay() }}. {{ islands() }} Clica num distrito para ver só os seus contratos.</vp-info></p>
           }
@@ -394,6 +390,7 @@ export class PainelComponent {
   })();
 
   /** The chart shown (Partidos' "Ver"): one at a time. */
+  readonly lensOptions = [{ key: 'e', label: 'Valor' }, { key: 'direto', label: 'Sem concurso' }];
   readonly views = [{ key: 'quando', label: 'Quando' }, { key: 'onde', label: 'Onde' }, { key: 'o-que', label: 'O que' }, { key: 'quem', label: 'Quem compra a quem' }];
   readonly view = computed(() => this.views.some(v => v.key === this.q().ver) ? this.q().ver : 'quando');
   /** The picture, in the address. */

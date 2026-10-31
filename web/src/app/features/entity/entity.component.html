@@ -9,7 +9,7 @@
   </header>
 
   @if (sides().length > 1) {
-    <div class="side-seg"><vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" [tabsOnPhone]="true" (pick)="setSide($event)" /></div>
+    <div class="side-seg"><vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" (pick)="setSide($event)" /></div>
   }
 
   @if (fundsOnly() && e.funds; as fu) {

@@ -63,7 +63,8 @@
       @if (p.inParliament && activityFile() && activity()?.laws?.genPercentage !== null) {
         @if (activity(); as a) {
           <div>
-            <dt class="strip-l">Projetos aprovados na <vp-term t="Votação na Generalidade">generalidade</vp-term></dt>
+            <dt class="strip-l">Projetos aprovados na <vp-term t="Votação na Generalidade">generalidade</vp-term>
+              <vp-info label="Sobre esta percentagem">Aprovar depende sobretudo dos lugares do partido e de quem vota com ele (o Governo e os seus aliados aprovam mais). Não mede a qualidade das propostas.</vp-info></dt>
             <dd class="strip-n">{{ a.laws.genApproved }} <small>de {{ a.laws.genVoted }} ({{ a.laws.genPercentage }}%)</small>
               <vp-src [items]="lawItems(activityFile()!, p.code, a).slice(0, 2)" [title]="'Projetos de lei de ' + p.code" /></dd>
           </div>
@@ -98,12 +99,8 @@
       <div class="section-head">
         <h2 id="prop-title">O que propõe</h2>
       </div>
-      <div class="card">
-        <div class="card-head">
-          <h3>Últimas iniciativas</h3>
-        </div>
-        <vp-initiative-list [items]="allInitiatives()" [initial]="allyPage" [moreLink]="{ partido: p.code }" title="Últimas iniciativas" [src]="f.src.latest" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
-      </div>
+      <!-- What it wants to change: themes against the other groups, then the list those filters leave. -->
+      <vp-party-themes [code]="p.code" [file]="f" [items]="allInitiatives()" [votesByIni]="votesByIni()" [parties]="voteParties()" />
 
       <div class="cards">
         <div class="card">
@@ -112,25 +109,18 @@
             <vp-src [items]="proposalItems(f, p.code, a)" [title]="'Iniciativas de ' + p.code" />
           </div>
           <p class="big">{{ proposalsTotal() }}</p>
-          <div class="vbar">
+          <div class="vbar" role="img" [attr.aria-label]="typesText()">
             @for (t of typeParts(); track t.label) {
-              <button type="button" class="seg" [style.flex-grow]="t.count" [style.background]="t.color" [attr.aria-expanded]="open() === 'type:' + t.label" (click)="toggle('type:' + t.label)"
-                 [title]="t.label + ': ' + t.count + '. Clica para ver a lista.'" [attr.aria-label]="t.label + ': ' + t.count + ', ver a lista'"></button>
+              <span class="seg" [style.flex-grow]="t.count" [style.background]="t.color" [title]="t.label + ': ' + t.count"></span>
             }
           </div>
-          <ul class="types">
+          <!-- Counts only: the list of these initiatives is the one above ("O que quer mudar", with its Tipo switch). -->
+          <ul class="types counts">
             @for (x of a.proposals; track x.type) {
-              <li>
-                <button type="button" class="row-btn" [class.on]="open() === 'type:' + x.type" [attr.aria-expanded]="open() === 'type:' + x.type" (click)="toggle('type:' + x.type)">
-                  <span class="label"><i class="sw" [style.background]="typeColor(x.type)" aria-hidden="true"></i>{{ x.type }}</span><span class="n">{{ x.count }}</span><span class="caret" aria-hidden="true">›</span>
-                </button>
-                @if (open() === 'type:' + x.type) {
-                  <vp-initiative-list [items]="listOf('type:' + x.type)" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: x.type }" [title]="x.type + ' de ' + p.code" [term]="x.type" [src]="f.src.proposals" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
-                }
-              </li>
+              <li><span class="label"><i class="sw" [style.background]="typeColor(x.type)" aria-hidden="true"></i>{{ x.type }}</span><span class="n">{{ x.count }}</span></li>
             }
           </ul>
-          <p class="hint">Clica num tipo ou numa cor da barra para ver as iniciativas. Inclui iniciativas apresentadas com outros partidos.</p>
+          <p class="hint">Inclui iniciativas apresentadas com outros partidos: contam para cada autor.</p>
         </div>
 
         <div class="card">
@@ -143,7 +133,7 @@
             <div class="vbar">
               @for (g of genParts(a); track g.key) {
                 <button type="button" [class]="'seg ' + g.cls" [style.flex-grow]="g.n" (click)="toggle('gen:' + g.key)"
-                   [title]="g.label + ' na votação na generalidade: ' + g.n + '. Clica para ver a lista.'" [attr.aria-label]="g.label + ' na votação na generalidade: ' + g.n + ', ver a lista'"></button>
+                   [title]="g.label + ' na votação na generalidade: ' + g.n + '. Ver a lista.'" [attr.aria-label]="g.label + ' na votação na generalidade: ' + g.n + ', ver a lista'"></button>
               }
             </div>
           }
@@ -154,7 +144,7 @@
                 @for (g of genParts(a); track g.key) {
                   <li>
                     <button type="button" class="row-btn" [class.on]="open() === 'gen:' + g.key" [attr.aria-expanded]="open() === 'gen:' + g.key" (click)="toggle('gen:' + g.key)">
-                      <span class="label"><i [class]="'sw ' + g.cls" aria-hidden="true"></i>{{ g.label }}</span><span class="n">{{ g.n }}</span><span class="caret" aria-hidden="true">›</span>
+                      <span class="label"><i [class]="'sw ' + g.cls" aria-hidden="true"></i>{{ g.label }}</span><span class="n">{{ g.n }}</span><span class="caret" aria-hidden="true"></span>
                     </button>
                     @if (open() === 'gen:' + g.key) {
                       <vp-initiative-list [items]="listOf('gen:' + g.key)" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', generalidade: g.key }" [title]="'Projetos de lei de ' + p.code + ' · ' + g.label" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
@@ -175,7 +165,7 @@
           </dl>
           @if (a.approved.length) {
             <button type="button" class="row-btn" [class.on]="open() === 'approved'" [attr.aria-expanded]="open() === 'approved'" (click)="toggle('approved')">
-              <span class="label">Ver os aprovados na votação final global</span><span class="n">{{ a.approved.length }}</span><span class="caret" aria-hidden="true">›</span>
+              <span class="label">Ver os aprovados na votação final global</span><span class="n">{{ a.approved.length }}</span><span class="caret" aria-hidden="true"></span>
             </button>
             @if (open() === 'approved') {
               <vp-initiative-list [items]="listOf('approved')" [initial]="allyPage" [moreLink]="{ partido: p.code, tipo: 'Projeto de Lei', resultado: 'final-aprovado' }" [title]="'Aprovados na votação final global: ' + p.code" term="Votação Final Global" [src]="f.src.approved" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
@@ -183,37 +173,13 @@
           }
           @if (a.publishedNoFinal.length) {
             <button type="button" class="row-btn" [class.on]="open() === 'published'" [attr.aria-expanded]="open() === 'published'" (click)="toggle('published')">
-              <span class="label">Ver os publicados sem votação final global no ficheiro</span><span class="n">{{ a.publishedNoFinal.length }}</span><span class="caret" aria-hidden="true">›</span>
+              <span class="label">Ver os publicados sem votação final global no ficheiro</span><span class="n">{{ a.publishedNoFinal.length }}</span><span class="caret" aria-hidden="true"></span>
             </button>
             @if (open() === 'published') {
               <vp-initiative-list [items]="listOf('published')" [title]="'Publicados sem votação final global no ficheiro: ' + p.code" [src]="f.src.laws" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
             }
           }
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <h3>Temas das iniciativas</h3>
-          <vp-src [items]="themeItems(f, p.code, a)" [title]="'Temas das iniciativas de ' + p.code" />
-        </div>
-        <p class="hint">Tema = <vp-term t="Comissões Parlamentares Permanentes">comissão parlamentar</vp-term> competente indicada pelo Parlamento. Clica num tema para ver as iniciativas.</p>
-        <ul class="hbars bars" [class.all-themes]="allThemes()">
-          @for (t of themes(); track $index) {
-            <li [class.muted]="!t.id">
-              <button type="button" class="hbar" [class.on]="open() === themeKey(t.id)" [attr.aria-expanded]="open() === themeKey(t.id)" (click)="toggle(themeKey(t.id))">
-                <span class="hbar-label">{{ t.name || noThemeLabel }}</span>
-                <span class="hbar-track"><i [style.width.%]="100 * t.count / themeMax()"></i></span>
-                <span class="hbar-n">{{ t.count }}</span>
-              </button>
-              @if (open() === themeKey(t.id)) {
-                <vp-initiative-list [items]="listOf(themeKey(t.id))" [initial]="allyPage" [moreLink]="{ partido: p.code, tema: t.id || 'none' }" [title]="(t.name || noThemeLabel) + ': ' + p.code" [src]="f.src.themes" [votesByIni]="votesByIni()" [parties]="voteParties()" [highlight]="p.code" />
-              }
-            </li>
-          }
-        </ul>
-        <!-- Phones: the five biggest themes, then this. -->
-        @if (themes().length > 5 && !allThemes()) { <button type="button" class="more themes-all" (click)="allThemes.set(true)">Ver todos os temas ({{ themes().length }})</button> }
       </div>
     </section>
 
@@ -237,7 +203,7 @@
               @for (x of positions; track x.key) {
                 @if (row.c[x.key]) {
                   <button type="button" [class]="'seg ' + x.key" [style.flex-grow]="row.c[x.key]"
-                          [title]="x.label + ': ' + row.c[x.key] + ' (' + row.c.pct[x.key] + '%). Clica para ver a lista.'"
+                          [title]="x.label + ': ' + row.c[x.key] + ' (' + row.c.pct[x.key] + '%). Ver a lista.'"
                           [attr.aria-label]="row.label + ', ' + x.label + ': ' + row.c[x.key] + ' votações, ver a lista'"
                           [attr.aria-expanded]="open() === 'pos:' + row.scope + ':' + x.key" (click)="toggle('pos:' + row.scope + ':' + x.key)"></button>
                 }
@@ -248,7 +214,7 @@
                 @if (row.c[x.key]) {
                   <li>
                     <button type="button" class="row-btn" [class.on]="open() === 'pos:' + row.scope + ':' + x.key" [attr.aria-expanded]="open() === 'pos:' + row.scope + ':' + x.key" (click)="toggle('pos:' + row.scope + ':' + x.key)">
-                      <span class="label"><i [class]="'sw ' + x.key" aria-hidden="true"></i>{{ x.label }}</span><span class="pc">{{ row.c.pct[x.key] }}%</span><span class="n">{{ row.c[x.key] }}</span><span class="caret" aria-hidden="true">›</span>
+                      <span class="label"><i [class]="'sw ' + x.key" aria-hidden="true"></i>{{ x.label }}</span><span class="pc">{{ row.c.pct[x.key] }}%</span><span class="n">{{ row.c[x.key] }}</span><span class="caret" aria-hidden="true"></span>
                     </button>
                     @if (open() === 'pos:' + row.scope + ':' + x.key) {
                       <vp-vote-list [votes]="votesAt(row.scope, x.key)" [initial]="allyPage" [moreLink]="voteLink(p.code, row.scope, x.key)" [title]="p.code + ' · ' + x.label + ' · ' + row.label" [src]="f.src.profile" [parties]="voteParties()" [highlight]="p.code" />
@@ -257,7 +223,7 @@
                 }
               }
             </ul>
-            <p class="hint">Clica numa posição ou numa cor da barra para ver as votações.</p>
+            <p class="hint">Toca ou clica numa posição ou numa cor da barra para ver as votações.</p>
           </div>
         }
       </div>
@@ -298,7 +264,7 @@
                       [attr.aria-expanded]="open() === 'ally:' + al.party" [attr.aria-controls]="'ally-' + al.party" (click)="toggleAlly(al.party)">
                 <span class="sr-only">{{ p.code }} e {{ al.party }}: </span>
                 <ng-container *ngTemplateOutlet="bar; context: { $implicit: al }" />
-                <span class="caret" aria-hidden="true">›</span>
+                <span class="caret" aria-hidden="true"></span>
               </button></span>
             } @else {
               <span role="cell" class="all-cell"><span class="all">

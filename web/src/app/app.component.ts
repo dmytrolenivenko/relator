@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, ElementRef, HostListener, NgZone, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, NgZone, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -9,13 +9,14 @@ import { LoadErrorService } from './core/load-error.service';
 import { PartiesService } from './core/parties.service';
 import { BackService } from './core/back.service';
 import { PageCheckedService } from './core/provenance/page-checked.service';
-import { canonicalUrls } from './core/page-title';
+import { PageMissing, canonicalUrls } from './core/page-title';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
 import { VotaTuLobbyService } from './features/vota-tu/vota-tu-lobby.service';
 import { SectionNavComponent } from './core/section-nav.component';
 import { IconComponent } from './core/icon.component';
 import { AutoRevealService } from './core/auto-reveal.service';
 import { TapPeekService } from './core/tap-peek.service';
+import { PageScroll } from './core/list-page';
 import { SECTIONS, SectionKey, segmentsOf } from './core/sections';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
@@ -31,14 +32,18 @@ const MENU = [
   { label: 'Sobre', link: '/sobre', segments: ['sobre'], tint: 'var(--green)' }
 ];
 
-/** Phones: the app's tab bar at the bottom of the screen (the sections, home and search; Sobre and the rest sit in the footer). */
+/** Phones: the app's tab bar at the bottom of the screen (the sections, home, Vota tu and search; Sobre and the rest sit in the
+ *  footer). On a phone there is no header at the top: the brand is Início, and Vota tu is a tab here. */
 /* Symbols from core/icon.component.ts; the chosen tab sits in a filled square of its section's colour (sections.ts), green for the rest. */
 const TABS = [
   { label: 'Início', link: '/', segments: [''], icon: 'inicio', tint: 'var(--green)' },
   { label: 'Parlamento', link: SECTIONS.parlamento.hub, segments: allSegments('parlamento'), icon: 'parlamento', tint: SECTIONS.parlamento.tint },
-  { label: 'Finanças', link: SECTIONS.financas.hub, segments: allSegments('financas'), icon: 'financas', tint: SECTIONS.financas.tint },
+  // Para empresas is about Finanças' data (contracts, tenders): it lights Finanças, not nothing.
+  { label: 'Finanças', link: SECTIONS.financas.hub, segments: [...allSegments('financas'), 'empresas'], icon: 'financas', tint: SECTIONS.financas.tint },
   { label: 'Influência', link: SECTIONS.influencia.hub, segments: allSegments('influencia'), icon: 'influencia', tint: SECTIONS.influencia.tint },
-  { label: 'Procurar', link: '/procurar', segments: ['procurar'], icon: 'procurar', tint: 'var(--green)' }
+  { label: 'Vota tu!', link: '/vota-tu', segments: ['vota-tu'], icon: 'vota-tu', tint: 'var(--green)' },
+  // Temas lives in Procurar on a phone (the tab opens with the six themes, docs/design.md §6.2): a theme and its screens light it.
+  { label: 'Procurar', link: '/procurar', segments: ['procurar', 'temas', 'tema'], icon: 'procurar', tint: 'var(--green)' }
 ];
 
 /** Every first address segment that belongs to a section. */
@@ -90,15 +95,16 @@ const SOURCES = [
       </button>
     </div></header>
     </div></div>
-    <main #main id="conteudo" tabindex="-1" [class.load-failed]="loadError.failed()">
+    <main #main id="conteudo" tabindex="-1" [class.load-failed]="loadError.failed()" [class.has-back]="!!back.crumbs() && !missing()">
       @if (loadError.failed()) {
         <p class="load-error" role="alert">Não foi possível carregar os dados. Verifica a ligação e recarrega a página.</p>
       }
-      <!-- One quiet line on every page: when its files were checked, and the note on the data when there is one. -->
+      <!-- One quiet line on every page: when its files were checked, and the note on the data when there is one. A page that names
+           no files of its own (a landing page, Temas, Procurar, 404) shows when the last run read the official files. -->
       <div class="page-top">
-        @if (checked.at(); as t) {
+        @if (verified(); as t) {
           <span class="checked-row">
-            <a class="checked" routerLink="/sobre" fragment="fontes" title="Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes."><span class="long">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</span><span class="short">Verificado a {{ t | date:'d MMM, HH:mm':'':'pt' }}</span></a>
+            <a class="checked" routerLink="/sobre" fragment="fontes" [title]="checked.at() ? 'Última verificação dos ficheiros oficiais desta página (a mais antiga, se forem vários). Ver todas as fontes.' : 'Última recolha dos ficheiros oficiais. Ver todas as fontes.'"><span class="long">Verificado na fonte a {{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</span><span class="short">Verificado a {{ t | date:'d MMM, HH:mm':'':'pt' }}</span></a>
             <!-- How to check anything yourself: on every page, for whoever doubts a number (the landing text stays short). -->
             <vp-info label="Como verificar">Todos os números vêm dos ficheiros públicos da Assembleia da República e do Tribunal Constitucional,
               lidos diretamente. Cada «Fonte» abre o ficheiro, o campo e a regra de onde o número veio.</vp-info>
@@ -107,7 +113,7 @@ const SOURCES = [
         <vp-flags-notice />
       </div>
       <!-- The trail back: where it started, "…", one step back, this page ("Deputados › … › Ana › Rui"). It comes from the address (BackService). -->
-      @if (back.crumbs(); as c) {
+      @if (missing() ? null : back.crumbs(); as c) {
         <nav class="page-back" aria-label="Caminho">
           <!-- PC: the whole trail. Phones: only the step back ("‹ Partidos"); the page's own title sits right below. -->
           <span class="trail">
@@ -121,7 +127,8 @@ const SOURCES = [
         </nav>
       }
       <!-- The section's screens as cards (Parlamento, Finanças, Influência): here and not in the pages, so the chosen card slides from one to the next. -->
-      <vp-section-nav />
+      <!-- Not over a "não encontrado" (vp-not-found): there is no screen to be in. -->
+      <vp-section-nav [class.gone]="missing()" />
       <router-outlet />
     </main>
     <footer><div class="foot">
@@ -130,7 +137,8 @@ const SOURCES = [
           <a class="brand" routerLink="/">Relator<span>.pt</span></a>
           <p>Dados oficiais da Assembleia da República e do Tribunal Constitucional, com a fonte de cada número.</p>
           <p><strong>Não é uma recomendação de voto.</strong></p>
-          @if (generatedAt(); as t) {
+          <!-- The same date as the line at the top of the page: one source, so the two never disagree. -->
+          @if (verified(); as t) {
             <p><a routerLink="/sobre" fragment="fontes">Dados recolhidos das fontes oficiais a <span class="nowrap">{{ t | date:'dd-MM-y, HH:mm':'':'pt' }}</span></a></p>
           }
         </div>
@@ -161,10 +169,10 @@ const SOURCES = [
         </div>
       </div>
     </div></footer>
-    <!-- Phones: the sections as an app's tab bar, always at hand (the header keeps the brand and Vota tu). -->
+    <!-- Phones: the sections, Vota tu and search as an app's tab bar, always at hand (no header at the top on a phone). -->
     <nav class="tabbar" aria-label="Secções">
       @for (t of tabs; track t.link) {
-        <a [routerLink]="t.link" [class.on]="t.segments.includes(section())" [attr.aria-current]="t.segments.includes(section()) ? 'page' : null">
+        <a [routerLink]="t.link" (click)="t.link === '/vota-tu' && votaTuLobby.open()" [class.on]="t.segments.includes(section())" [attr.aria-current]="t.segments.includes(section()) ? 'page' : null">
           <span class="ti" [style.--sec]="t.tint"><vp-icon [name]="t.icon" /></span><span>{{ t.label }}</span>
         </a>
       }
@@ -172,7 +180,11 @@ const SOURCES = [
     <vp-receipt-panel />
   `,
   styles: `
-    :host { display: block; }
+    /* The footer sits at the bottom of the screen on a short page (404, Seguidos, Procurar), never over a white band under it. */
+    :host { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+    main { flex: 1 0 auto; width: 100%; }
+    /* Over a "não encontrado": no screen to be in. */
+    vp-section-nav.gone { display: none; }
     /* The flag in its real proportions: 2/5 green, 3/5 red. */
     /* The header is fixed, not sticky, and .slot holds its expanded height in the page: the shrink animation then
        re-lays out the header alone, not the whole page under it on every frame. --slot-h / --header-h are set from the
@@ -317,12 +329,14 @@ const SOURCES = [
     /*
      * Phones: an app's frame. The sections live in a tab bar at the bottom (so the header drops the magnifier and the menu button:
      * brand and Vota tu only); the "verified" note is one short line; the footer keeps its pages and points to the sources page.
+     * Touch tablets up to 1024px (768 portrait) get the same frame: a header menu of 13px links is a mouse's, not a finger's.
      */
-    @media (max-width: 560px) {
+    @media (max-width: 560px), (pointer: coarse) and (max-width: 1024px) {
       .search, .burger, .top nav { display: none !important; }
-      .checked .long { display: none; }
-      .checked .short { display: inline; }
-      .tabbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      /* No header at the top: brand and Vota tu live in the tab bar, so the page and its sticky bars start at the top edge. */
+      .slot { display: none; }
+      main { padding-top: env(safe-area-inset-top); }
+      .tabbar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
         padding-bottom: env(safe-area-inset-bottom); background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
         border-top: 1px solid var(--line); }
       .tabbar a { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 56px; padding: 6px 0 5px; color: var(--muted);
@@ -333,6 +347,12 @@ const SOURCES = [
       .tabbar a.on .ti { background: var(--sec); color: #fff; --icon-stroke: 1.9; }
       .tabbar a:active { background: var(--band); }
       footer { padding-bottom: var(--tabbar-h); }
+    }
+    /* The smallest phones: six names in 320px, a little tighter so "Parlamento" and "Finanças" never touch. */
+    @media (max-width: 360px) { .tabbar a { padding-inline: 1px; font-size: 10px; letter-spacing: -.015em; } }
+    @media (max-width: 560px) {
+      .checked .long { display: none; }
+      .checked .short { display: inline; }
       .foot { padding-block: 24px 28px; }
       .cols { gap: 18px; }
       footer nav ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -350,6 +370,7 @@ export class AppComponent {
   readonly back = inject(BackService);
   readonly votaTuLobby = inject(VotaTuLobbyService);
   readonly checked = inject(PageCheckedService);
+  readonly missing = inject(PageMissing).on;
   private readonly canonical = canonicalUrls();
 
   /** Same-site link: let the router handle it (plain clicks only; Ctrl/middle click opens a tab as usual). */
@@ -403,13 +424,9 @@ export class AppComponent {
   }
 
   constructor() {
-    // A new page starts at the top; the same page with other filters (?…) or tab (#…) keeps its place.
-    let path: string | null = null;
-    this.router.events.pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd)).subscribe(e => {
-      const next = e.urlAfterRedirects.split(/[?#]/)[0];
-      if (next !== path) scrollTo(0, 0);
-      path = next;
-    });
+    // A new page starts at the top, Back lands where the reader was, #lista on its element; other filters (?…) or a tab (#…) of the
+    // same page keep their place (PageScroll).
+    inject(PageScroll).start();
 
     // After each navigation the underlined item has changed: bring it into view in the menu, move the split under it.
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => setTimeout(() => {
@@ -465,12 +482,14 @@ export class AppComponent {
   private measure(): void {
     const el = this.masthead().nativeElement;
     const h = el.offsetHeight;
+    const root = document.documentElement.style;
+    // A phone has no header at the top (hidden): sticky bars and the tap card start at the top edge, below a notch if any.
+    if (!h) { root.setProperty('--header-h', 'env(safe-area-inset-top, 0px)'); return; }
     // Which state the header is physically in, read from the DOM: the signal can already say "expanded" while the class
     // has not been applied yet, and the slim height would then be stored as the expanded one (the slot too short, the
     // page's first lines hidden under the header).
     if (el.classList.contains('compact')) this.compactH = h;
     else if (!this.menuOpen()) this.expandedH = h;
-    const root = document.documentElement.style;
     if (this.expandedH) root.setProperty('--slot-h', this.expandedH + 'px');
     root.setProperty('--header-h', (this.compactH || this.expandedH) + 'px');
   }
@@ -506,4 +525,6 @@ export class AppComponent {
 
   /** When the published data was built from the official files (one run builds every file). */
   readonly generatedAt = toSignal(inject(PartiesService).file$.pipe(map(f => f.generatedAt)), { initialValue: null });
+  /** The date on the page-top line and in the footer: the page's own check (vp-checked), else when the last run read the files. */
+  readonly verified = computed(() => this.checked.at() ?? this.generatedAt());
 }

@@ -12,7 +12,9 @@ registerLocaleData(localePtPT, 'pt');
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
-    // Not 'top': that also jumps up on every filter written to the URL. AppComponent scrolls up when the page changes.
+    // Not 'top': that also jumps up on every filter written to the URL; nor the router's anchorScrolling: it tries once, before the
+    // page's data has drawn the anchor. PageScroll (core/list-page.ts) does both: a new page starts at the top, Back lands where the
+    // reader was, #lista lands on its element once it is there.
     // No page-change animation (View Transitions): a cross-fade made headings fade and blocked clicks until it ended. Pages just change.
     provideRouter(routes, withComponentInputBinding(), withInMemoryScrolling({ scrollPositionRestoration: 'disabled' })),
     provideHttpClient(),

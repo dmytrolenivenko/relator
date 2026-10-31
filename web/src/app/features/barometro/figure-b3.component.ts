@@ -16,7 +16,7 @@ import { eurN, nf, pct, receiptItems, share, yearLabel } from './barometro.util'
     @let it = file().items.B3;
     <vp-figure fid="b3" heading="Muitos contratos pequenos, poucos gigantes" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()"
                [showsCurrent]="true" [embeddable]="true" [embed]="embed()" [page]="page()" embedTitle="Barómetro: contratos pequenos e contratos de 1 000 000 € ou mais">
-      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" [tabsOnPhone]="true" (pick)="picked.set(+$event)" />
+      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" (pick)="picked.set(+$event)" />
       @if (v(); as x) {
         <vp-chart-bars orientation="horizontal" [groups]="groups()" [series]="series" [max]="100" [title]="chartTitle()" />
         <p class="sentence">Em {{ year() }}, <b>{{ pct(x.small, x.contracts) }}</b> dos contratos ({{ nf(x.small) }} de {{ nf(x.contracts) }}) tiveram valor abaixo de {{ eur(it.small) }} e somam <b>{{ pct(x.smallEuros, x.euros) }}</b> do valor de todos os contratos.</p>

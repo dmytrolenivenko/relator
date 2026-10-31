@@ -18,7 +18,7 @@ import { byCode, isAll, nf, pct, receiptItems, share, yearLabel } from './barome
   template: `
     @let it = file().items.B7;
     <vp-figure fid="b7" heading="Procedimentos com um só concorrente" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="true" [page]="page()">
-      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" [tabsOnPhone]="true" (pick)="picked.set(+$event)" />
+      <vp-switch [options]="yearOptions()" [value]="'' + year()" label="Ano" (pick)="picked.set(+$event)" />
       <p class="hint">Um procedimento conta aqui se o Portal BASE indica pelo menos um concorrente com NIF; os contratos sem concurso não entram. Percentagem só com pelo menos {{ it.minProcedures }} procedimentos.</p>
       @if (all(); as a) {
         <div class="strip">

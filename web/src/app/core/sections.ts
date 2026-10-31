@@ -80,7 +80,7 @@ export const SECTIONS: Record<SectionKey, Section> = {
         use: 'Os concursos com prazo a correr e os contratos que terminam nos próximos 12 meses, quem os compra e quem os tem agora, com lista para Excel.' }
     ]
   },
-  // Who influences, on the Finanças skeleton (2026-10-26), each card its own question: the laws in force and who shaped them (the
+  // Who influences, on the Finanças skeleton (2026-10-26), each card its own question: the laws published and who was heard (the
   // legislative footprint as Parliament's files carry it), the laws still in discussion (consultations included), who spoke to the
   // committees (cross-linked with Em discussão, as Votações with Iniciativas), and who represents whom
   // (the EU register now; the RTRI joins it as a tab from 2027). Last, the lobbying law itself: what is coming (the user, 26 Oct
@@ -88,15 +88,15 @@ export const SECTIONS: Record<SectionKey, Section> = {
   influencia: {
     key: 'influencia', label: 'Influência', hub: '/influencia', tint: '#5F5168', band: '#F6F4F7',
     screens: [
-      { key: 'leis', label: 'Leis', link: '/leis', note: 'Em vigor, e quem as moldou',
+      { key: 'leis', label: 'Leis', link: '/leis', note: 'Leis publicadas, e quem foi ouvido',
         about: 'Quem foi ouvido antes de cada lei.',
         ask: 'Quem foi ouvido antes de cada lei ser aprovada?',
-        use: 'A pegada de cada lei em vigor, como o Parlamento a regista: quem opinou, quando e onde ler o parecer.' },
+        use: 'A pegada de cada lei publicada, como o Parlamento a regista: quem opinou, quando e onde ler o parecer.' },
       { key: 'em-discussao', label: 'Em discussão', link: '/em-discussao', segments: ['pareceres', 'consultas'], note: 'Ainda no Parlamento',
-        about: 'O que se discute, e onde pode opinar.',
+        about: 'O que se discute, e onde podes opinar.',
         ask: 'Quem está a ser ouvido sobre as leis em discussão?',
         use: 'Cada lei a caminho, a sua fase e quem foi ouvido até agora; as que estão abertas hoje à opinião de qualquer pessoa.' },
-      { key: 'audicoes', label: 'Audições', link: '/audicoes', segments: ['audiencias'], note: 'Quem falou às comissões',
+      { key: 'audicoes', label: 'Audições', link: '/audicoes', segments: ['audiencias'], note: 'Chamadas pelas comissões',
         about: 'Quem as comissões ouviram, e sobre quê.',
         ask: 'Quem falou com os deputados?',
         use: 'Cada audição e cada audiência das comissões, com a data, o assunto e a lei a que se liga, filtradas por quem falou.' },

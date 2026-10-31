@@ -43,6 +43,12 @@ export interface MonthItem { key: string; label: string; values: number[]; text:
     .lab { padding-top: 6px; margin-top: 4px; border-top: 1px solid var(--line-strong); text-align: center; font-size: 12.5px; color: var(--muted); }
     .mo.on .lab { color: var(--ink); font-weight: 700; border-top: 3px solid var(--ink); margin-top: 2px; }
     .mo.dim .stack { opacity: .35; }
+    /* Touch: the tapped month while its card is open (TapPeekService): a little bigger, the others faded, as when chosen.
+       In quickly (.1s), back gently (.3s): the pace of the weekly charts. */
+    .stack { transition: height .6s var(--ease-move), opacity .3s ease, scale .3s ease; }
+    .mo.peeked .stack { scale: 1.12 1.04; transition: height .6s var(--ease-move), opacity .1s ease-out, scale .1s ease-out; }
+    .cal:has(.mo.peeked) .mo:not(.peeked) .stack { opacity: .35; transition: height .6s var(--ease-move), opacity .1s ease-out, scale .1s ease-out; }
+    .mo.peeked .lab { color: var(--ink); font-weight: 700; }
     .mo:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
     @keyframes ms-rise { from { transform: scaleY(0); } }
     .lab > span, .lab > small { display: inline; }

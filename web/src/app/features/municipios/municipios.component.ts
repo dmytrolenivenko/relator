@@ -44,8 +44,8 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
       @if (file(); as f) {
         <!-- As "Os mais ativos" on /deputados: a tab per number, the count and the tiles that open a set in the list, one bar per município. -->
         <section class="sec" aria-labelledby="h-ends">
-          <div class="section-head"><h2 id="h-ends">Cada município <small>2025 e 2026</small></h2></div>
-          <vp-switch label="Medir por" [options]="metrics" [value]="metric()" (pick)="setMetric($any($event))" [tabsOnPhone]="true" />
+          <div class="section-head"><h2 id="h-ends">Cada município <small>2025 e 2026, só a câmara</small><vp-info label="Como ler este gráfico">Cada barra é uma câmara municipal: os contratos que assinou em 2025 e no que já vai de 2026 (o ficheiro dos municípios junta os dois anos, por isso este separador não é só 2025 como os outros). Por valor e por número de contratos: não é uma classificação de qualidade, e sem a população um concelho grande contrata sempre mais. Clica numa barra para ver o município aqui mesmo, ou num número acima para ver esses municípios.</vp-info></h2></div>
+          <vp-switch label="Medir por" [options]="metrics" [value]="metric()" (pick)="setMetric($any($event))" />
           <div class="wk-sum">
             <p class="wk-when"><b>{{ nf(bars().length) }}</b> municípios · {{ metricNote() }}</p>
             <div class="wk-tiles">
@@ -61,15 +61,14 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
               <vp-municipio-inline [nif]="p.nif" />
             </div>
           }
-          <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é um município. Por valor e por número de contratos: não é uma classificação de qualidade. Clica numa barra para ver o município aqui mesmo, ou num número acima para ver esses municípios.</vp-info></p>
         </section>
 
         <section class="sec" aria-label="Lista dos municípios">
           <span id="lista" class="anchor"></span>
           <!-- The same bar on every Finanças list: search, order, Limpar; pinned while the list scrolls. -->
           <div class="filter-bar"><vp-filter-sheet>
-            <label class="search"><span class="sr-only">Procurar o seu município</span>
-              <input type="search" placeholder="Procurar o seu município" autocomplete="off" [value]="query()" (input)="query.set($any($event.target).value)">
+            <label class="search"><span class="sr-only">Procurar um município</span>
+              <input type="search" placeholder="Procurar um município" autocomplete="off" [value]="query()" (input)="setQuery($any($event.target).value)">
             </label>
             <label><span class="sr-only">Ordenar por</span>
               <select (change)="order.set($any($event.target).value)">
@@ -87,7 +86,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
               <li>
                 <button type="button" class="rank-row" [id]="'mun-' + r.m.nif" [attr.aria-expanded]="opened() === r.m.nif" (click)="toggle(r.m.nif)">
                   <span class="rank-pos">{{ order() === 'nome' ? '' : r.pos }}</span>
-                  <span class="rank-who"><span class="rank-name">{{ r.m.name }}<span class="caret" aria-hidden="true"></span></span><span class="rank-meta">{{ nf(r.m.contracts) }} contratos@if (r.m.directShare.value != null && !r.m.few) { · {{ round(r.m.directShare.value!) }}% sem concurso }</span></span>
+                  <span class="rank-who"><span class="rank-name">{{ r.m.name }}<span class="caret" aria-hidden="true"></span></span><span class="rank-meta">{{ nf(r.m.contracts) }} contratos@if (r.m.directShare.value != null && !r.m.few) { · {{ round(r.m.directShare.value!) }}% dos contratos sem concurso }</span></span>
                   <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="r.pct"></i></span>
                   <span class="rank-value">{{ order() === 'contratos' ? nf(r.m.contracts) : eur(r.m.euros) }}</span>
                 </button>
@@ -97,7 +96,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
             @empty { <li><p class="hint">Nenhum município com estes filtros.</p></li> }
           </ol>
           @if (shown().length > visible().length) {
-            <button type="button" class="more" (click)="count.set(count() + PAGE)">Ver mais {{ nf(min(PAGE, shown().length - count())) }}<span>faltam {{ nf(shown().length - count()) }}</span></button>
+            <button type="button" class="more" (click)="count.set(count() + PAGE)">Ver mais {{ nf(min(PAGE, shown().length - count())) }}<span>{{ shown().length - count() === 1 ? 'falta' : 'faltam' }} {{ nf(shown().length - count()) }}</span></button>
           }
         </section>
 
@@ -121,10 +120,12 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
     .muns .rank-row { grid-template-columns: 2.2em minmax(0, 1.4fr) minmax(0, 1.4fr) 6.5em; grid-template-areas: "pos who bar value"; padding: 11px 6px; }
     .muns .rank-row > .vs-bar { grid-area: bar; }
     .muns .rank-value { font-size: 17px; font-variant-numeric: normal; }
+    /* An opened row arriving from a link lands under the sticky filter bar, not behind it. */
+    .muns .rank-row { scroll-margin-top: calc(var(--header-h, 0px) + 84px); }
     @media (max-width: 560px) {
       .muns .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
       /* 308 bars are a smear on a phone; the tiles above and the list below say the same. */
-      vp-bars, .how { display: none; }
+      vp-bars { display: none; }
       .wk-tiles { flex-direction: row; }
       .wk-tiles > .wk-tile { flex: 1 1 0; }
     }
@@ -147,7 +148,17 @@ export class MunicipiosComponent {
   readonly opened = toSignal(this.route.queryParamMap.pipe(map(p => p.get('abrir'))), { initialValue: null });
   readonly orders: { key: 'nome' | 'valor' | 'contratos'; label: string }[] = [{ key: 'nome', label: 'Nome' }, { key: 'valor', label: 'Valor' }, { key: 'contratos', label: 'Contratos' }];
   readonly order = signal<'nome' | 'valor' | 'contratos'>('valor');
-  readonly query = signal(this.route.snapshot.queryParamMap.get('q') ?? '');
+  /** The search, in the address (?q=, as Entidades): read on every change (Back, a pasted link), not once. */
+  readonly query = toSignal(this.route.queryParamMap.pipe(map(p => p.get('q') ?? '')), { initialValue: this.route.snapshot.queryParamMap.get('q') ?? '' });
+  setQuery(v: string): void { void this.router.navigate([], { queryParams: { q: v.trim() ? v : null }, queryParamsHandling: 'merge', replaceUrl: true }); }
+  /** Arriving with a município open (?abrir=, a shared link or /municipio/:nif): once the list is drawn, its row is put on screen. */
+  private arrived = false;
+  private readonly arrive = effect(() => {
+    if (!this.file() || this.arrived) return;
+    this.arrived = true;
+    const nif = untracked(this.opened);
+    if (nif) setTimeout(() => document.getElementById('mun-' + nif)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  });
 
   readonly rows = computed(() => [...(this.file()?.municipios ?? [])].sort((a, b) => fold(place(a.name)).localeCompare(fold(place(b.name)), 'pt')));
 
@@ -163,7 +174,7 @@ export class MunicipiosComponent {
     if (!f?.municipios.length) return [];
     return [
       { n: nf(f.municipios.length), label: 'Municípios', info: 'Só os contratos da própria câmara, pelo NIF: sem empresas municipais nem freguesias.' },
-      { n: eurS(this.total()), label: 'Em contratos, 2025 e 2026', info: 'Os contratos da própria câmara em 2025 e no que já vai de 2026, pelo preço contratual.' }
+      { n: eurS(this.total()), label: 'Contratos das câmaras, 2025 e 2026', info: 'Os contratos da própria câmara em 2025 e no que já vai de 2026, pelo preço ao assinar (não o que já foi pago). Os outros separadores contam só 2025: este ficheiro junta os dois anos.' }
     ];
   });
   /** The chart's tabs: one number each, never a score. */
@@ -175,7 +186,7 @@ export class MunicipiosComponent {
     const k = this.metric();
     return k === 'valor' ? m.euros : k === 'contratos' ? m.contracts : m.few || m.directShare?.value == null ? null : m.directShare.value;
   }
-  private text(v: number): string { const k = this.metric(); return k === 'valor' ? eurS(v) : k === 'contratos' ? nf(v) + ' contratos' : Math.round(v) + '% sem concurso'; }
+  private text(v: number): string { const k = this.metric(); return k === 'valor' ? eurS(v) : k === 'contratos' ? nf(v) + ' contratos' : Math.round(v) + '% dos contratos sem concurso'; }
   /** Every município the number can be read for, the highest first. */
   private readonly ranked = computed(() => (this.file()?.municipios ?? []).map(m => ({ m, v: this.val(m) })).filter((r): r is { m: Municipio; v: number } => r.v !== null).sort((a, b) => b.v - a.v || (a.m.nif < b.m.nif ? -1 : 1)));
   readonly bars = computed((): BarItem[] => this.ranked().map(r => ({ key: r.m.nif, label: place(r.m.name), value: r.v, text: this.text(r.v), sub: this.metric() === 'contratos' ? eurS(r.m.euros) : nf(r.m.contracts) + ' contratos' })));
@@ -196,11 +207,11 @@ export class MunicipiosComponent {
   readonly subset = signal<{ label: string; nifs: string[] } | null>(null);
   readonly filtered = computed(() => !!(this.query().trim() || this.subset() || this.order() !== 'valor'));
   pickSubset(t: { label: string; nifs: string[] }): void {
-    this.query.set('');
+    this.setQuery('');
     this.subset.set({ label: 'os ' + t.nifs.length + ' ' + t.label, nifs: t.nifs });
     setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
-  clear(): void { this.query.set(''); this.subset.set(null); this.order.set('valor'); }
+  clear(): void { if (this.query()) this.setQuery(''); this.subset.set(null); this.order.set('valor'); }
   toggle(nif: string): void {
     void this.router.navigate([], { queryParams: { abrir: this.opened() === nif ? null : nif }, queryParamsHandling: 'merge', replaceUrl: true });
   }

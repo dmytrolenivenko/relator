@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { DerivedService } from '../../core/derived.service';
 import { Municipio, MunicipioMetric } from '../../core/models/derived.models';
@@ -45,9 +46,9 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
       }
 
       @if (m.topCategories.length) {
-        <section class="cats-sec" [attr.aria-label]="'Em que gastou ' + m.name">
+        <section class="cats-sec" [attr.aria-label]="'Em que contratou ' + m.name">
           <div class="section-head sm">
-            <h3>Em que gastou <vp-info label="Só a câmara">{{ mun }}</vp-info></h3>
+            <h3>Em que contratou <vp-info label="Só a câmara">{{ mun }}</vp-info></h3>
             <vp-src [items]="items(m, 'categories', 'Valor por divisão CPV', nf(m.topCategories.length) + ' divisões')" title="Categorias do município" />
           </div>
           <ol class="rank-list">
@@ -64,7 +65,22 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
           </ol>
         </section>
       }
-      <a class="strip-go" [routerLink]="['/entidade', m.nif]">Contratos e fornecedores da câmara ›</a>
+      <!-- Who the câmara contracted with, in place (its entity page's own list, the same file): the five biggest, each opening its page. -->
+      @if (sup(); as s) {
+        <section class="cats-sec" [attr.aria-label]="'Com quem contratou ' + m.name">
+          <div class="section-head sm"><h3>Com quem contratou <small>{{ s.count }} fornecedores · {{ s.period }}</small></h3></div>
+          <ol class="hbars money">
+            @for (c of s.rows; track $index) {
+              <li class="hbar">
+                <span class="hbar-label">@if (c.linked && c.nif && !c.removed) { <a [routerLink]="['/entidade', c.nif]">{{ c.name }}</a> } @else { <span>{{ c.removed ? 'entidade removida a pedido' : c.name }}</span> }<small>{{ nf(c.contracts) }} {{ c.contracts === 1 ? 'contrato' : 'contratos' }}</small></span>
+                <span class="hbar-track"><i [style.width.%]="100 * c.euros / s.max"></i></span>
+                <span class="hbar-n">{{ eur(c.euros) }}</span>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+      <a class="strip-go" [routerLink]="['/entidade', m.nif]">Todos os contratos e fornecedores da câmara ›</a>
     }
   `,
   styleUrl: '../financas/answers.phone.css',
@@ -74,6 +90,13 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
     .cats-sec { display: grid; gap: 8px; }
     .section-head.sm h3 { margin: 0; font-size: 17px; font-weight: 600; }
     .rank-list > li { display: grid; }
+    .section-head.sm h3 small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
+    .hbars.money .hbar { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; }
+    .hbars.money .hbar-label { display: grid; gap: 1px; font-size: 14.5px; font-weight: 600; }
+    .hbars.money .hbar-label a { color: var(--green); text-decoration: none; } .hbars.money .hbar-label a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .hbars.money .hbar-label small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .hbars.money .hbar-n { font-variant-numeric: normal; }
+    .strip-go { justify-self: start; font-weight: 600; }
     .rank-list .rank-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; grid-template-areas: "who bar value"; padding: 9px 6px; }
     .rank-list .rank-row > .vs-bar { grid-area: bar; }
     .rank-list .rank-name { font-size: 14.5px; color: var(--green); }
@@ -81,6 +104,7 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
     .inner { display: grid; gap: 14px; margin: 6px 0 12px; }
     .country { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
     @media (max-width: 560px) {
+      .hbars.money .hbar { grid-template-columns: minmax(0, 1fr) auto; }
       .rank-list .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
       /* In the opened band: each category a row (name and amount, a thin bar), the row is the button, no pill after the name. */
       .rank-list .rank-row { gap: 6px 12px; padding: 12px 0; }
@@ -97,8 +121,19 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
 export class MunicipioInlineComponent {
   /** The município's NIF. */
   readonly nif = input.required<string>();
-  readonly file = toSignal(inject(DerivedService).municipios$);
+  private readonly derived = inject(DerivedService);
+  readonly file = toSignal(this.derived.municipios$);
   readonly m = computed((): Municipio | null => this.file()?.municipios.find(x => x.nif === this.nif()) ?? null);
+  /** The câmara's own entity record (its shard, loaded when the row opens): its suppliers and the money share without a tender. */
+  private readonly entity = toSignal(toObservable(this.nif).pipe(switchMap(n => this.derived.entity$(n))));
+  /** The five suppliers it contracted most with, by value (never ranked by a rate); the rest is on its page. */
+  readonly sup = computed(() => {
+    const v = this.entity()?.buyer;
+    const rows = (v?.counterparts ?? []).filter(c => c.euros > 0).slice(0, 5);
+    if (!v || !rows.length) return null;
+    const ys = v.perYear.map(p => p.year).sort((a, b) => a - b);
+    return { rows, count: nf(v.counterpartsCount), max: Math.max(1, rows[0].euros), period: ys.length > 1 ? `${ys[0]}–${String(ys.at(-1)).slice(2)}` : String(ys[0] ?? '') };
+  });
   readonly open = signal<string | null>(null);
   readonly mun = MUN;
   readonly nf = nf;
@@ -107,6 +142,11 @@ export class MunicipioInlineComponent {
   private pct = (v: number | null): string => v === null ? '—' : `${dec(v)}%`;
   private days = (v: number | null): string => v === null ? '—' : `${dec(v, Number.isInteger(v) ? 0 : 1)} ${v === 1 ? 'dia' : 'dias'}`;
 
+  /** «Sem concurso» is the count share; the money share comes from the câmara's entity record, said beside it (R9: never the count alone). */
+  private directNote(): string {
+    const d = this.entity()?.buyer?.directAward;
+    return d && d.ofEuros > 0 ? `dos contratos; ${dec(100 * d.euros / d.ofEuros, 0)}% do dinheiro` : 'dos contratos; depende do que compra';
+  }
   /** Each rate beside the median município (the tick), with p10–p90 in the line under it. Never a rank. */
   lines(m: Municipio) {
     const line = (q: string, x: MunicipioMetric, fmt: (v: number | null) => string, note: string) => {
@@ -115,7 +155,7 @@ export class MunicipioInlineComponent {
       return { q, note, value: fmt(x.value), pct: 100 * v / max, tick: 100 * r / max, vs, ref: `Mediana: ${fmt(x.p50)} · 8 em 10 entre ${fmt(x.p10)} e ${fmt(x.p90)}` };
     };
     return [
-      line('Sem concurso', m.directShare, this.pct, 'Depende do que compra'),
+      line('Sem concurso', m.directShare, this.pct, this.directNote()),
       line('Abaixo de 5 000 €', m.smallShare, this.pct, 'Contratos pequenos'),
       line('Dias até publicar', m.publishDays, this.days, 'Mediana')
     ];

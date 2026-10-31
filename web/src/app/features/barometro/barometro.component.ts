@@ -12,7 +12,7 @@ import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { BarometroQuestionsComponent, figureRows } from './barometro-questions.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { ThemePickComponent } from '../../shared/theme-pick.component';
-import { FIGURES, TOPICS, hasFigure, yearOf } from './barometro.figures';
+import { FIGURES, TOPICS, WALL_LAW, hasFigure, yearOf } from './barometro.figures';
 import { dataDay, dec, eurN, isAll, nf, pct, ptDate } from './barometro.util';
 import { marketsOf } from '../financas/categoria.util';
 import { base, catShort } from '../financas/fin-format';
@@ -59,7 +59,12 @@ export class BarometroComponent {
     return true;
   })();
   readonly topicNow = computed(() => TOPICS.find(t => t.key === this.topic()) ?? null);
-  readonly q = signal('');
+  /** The search, in the address (?q=), so a narrowed list can be shared. */
+  readonly q = signal(this.route.snapshot.queryParamMap.get('q') ?? '');
+  setQ(v: string): void {
+    this.q.set(v);
+    void this.router.navigate([], { queryParams: { q: v.trim() ? v : null }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
   readonly date = ptDate;
   /** The national «sem concurso» of Contratos (categorias.json, R9), so both screens say the same number. */
   private readonly categorias = toSignal(inject(DerivedService).categorias$);
@@ -74,7 +79,12 @@ export class BarometroComponent {
     if (!f) return [];
     const it = f.items, out: FinCount[] = [], n = this.nation();
     // The site's one «sem concurso» (R9): every contract of the year, framework agreements left out; the same number as Contratos.
-    if (n?.direct != null) out.push({ n: pct(n.direct, 100), label: `Sem concurso, ${n.year}`, info: `${this.ofNation() || 'Contratos de ' + n.year} foram sem concurso (ajuste direto), sem contar os feitos ao abrigo de acordos-quadro. Conta contratos, não dinheiro.` });
+    // A count share never stands alone near euros (QA audit 30 Oct 2026): the money share of the same contracts beside it.
+    if (n?.direct != null) {
+      const money = n.directEuros != null ? pct(n.directEuros, 100) : null;
+      out.push({ n: pct(n.direct, 100), label: `dos contratos sem concurso, ${n.year}${money ? ` · ${money} do dinheiro` : ''}`,
+        info: `${this.ofNation() || 'Contratos de ' + n.year} foram sem concurso (ajuste direto), sem contar os feitos ao abrigo de acordos-quadro.${money ? ` Em dinheiro são ${money} do valor desses contratos: muitos contratos pequenos, pouco dinheiro.` : ''}` });
+    }
     if (hasFigure(f, 'B7')) {
       const y = yearOf(it.B7.years), a = it.B7.values.find(v => v.year === y && isAll(v.division));
       if (a) out.push({ n: pct(a.single, a.procedures), label: `Um só concorrente, ${y}`, info: `${nf(a.single)} de ${nf(a.procedures)} procedimentos com concorrência de ${y} (concursos, consultas prévias e outros; os contratos sem concurso não entram) em que o Portal BASE indica um só concorrente.` });
@@ -88,12 +98,12 @@ export class BarometroComponent {
   /** How many figures the chip and the search leave (the count line over the list). */
   readonly shown = computed(() => { const f = this.file(); return f ? figureRows(f, { topic: this.topic() ?? '', query: this.q() }).total : 0; });
   setTopic(key: string | null): void { void this.router.navigate([], { queryParams: { assunto: key, figura: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
-  clear(): void { this.q.set(''); this.setTopic(null); }
+  clear(): void { this.q.set(''); void this.router.navigate([], { queryParams: { assunto: null, figura: null, q: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
 
   /** A column: its figure opens in place below (?figura=), scrolled into view. */
   openFigure(slug: string): void {
     this.q.set('');
-    void this.router.navigate([], { queryParams: { figura: slug, assunto: null }, queryParamsHandling: 'merge', replaceUrl: true });
+    void this.router.navigate([], { queryParams: { figura: slug, assunto: null, q: null }, queryParamsHandling: 'merge', replaceUrl: true });
     setTimeout(() => document.getElementById('fig-' + slug)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
   }
 
@@ -106,6 +116,7 @@ export class BarometroComponent {
   readonly view = computed((): View => { const v = this.qp()?.get('grafico'); return VIEWS.some(x => x.key === v) ? v as View : 'sem-concurso'; });
   readonly chartYears = computed(() => this.file()?.years.display ?? []);
   readonly chartYear = computed(() => { const ys = this.chartYears(), y = Number(this.qp()?.get('ano')); return ys.includes(y) ? y : yearOf(ys); });
+  readonly yearOptions = computed(() => this.chartYears().map(y => ({ key: '' + y, label: '' + y })));
   setChart(q: { grafico?: string | null; ano?: number | null }): void {
     // Only the keys passed are touched: a year change must not send an undefined grafico, which merge would turn into "drop the tab".
     const qp: Record<string, string | number | null> = {};
@@ -117,9 +128,12 @@ export class BarometroComponent {
     const f = this.file();
     if (!f) return null;
     const it = f.items, y = this.chartYear(), v = this.view();
+    // A split column (two parts) is always full height: its parts are shares, so the brick part is drawn at the rate printed above
+    // it (QA audit 30 Oct 2026: columns as tall as their counts drew 23,7% as a stub and 52,1% shorter than 53,0%). A one-part
+    // column (the discount) is as tall as its value against the largest.
     const done = (c: Omit<Chart, 'cols'> & { cols: Omit<ChartCol, 'h'>[] }): Chart => {
-      const max = Math.max(1, ...c.cols.map(x => x.segs.reduce((t, g) => t + g.n, 0)));
-      return { ...c, cols: c.cols.map(x => ({ ...x, h: 100 * x.segs.reduce((t, g) => t + g.n, 0) / max })) };
+      const sum = (x: Omit<ChartCol, 'h'>) => x.segs.reduce((t, g) => t + g.n, 0), max = Math.max(1, ...c.cols.map(sum));
+      return { ...c, cols: c.cols.map(x => ({ ...x, h: x.segs.length > 1 ? (sum(x) ? 100 : 0) : 100 * sum(x) / max })) };
     };
     if (v === 'um-concorrente') {
       // As "Sem concurso": one column per category (the 8 with the most procedures), as tall as its procedures, the part with a
@@ -128,7 +142,7 @@ export class BarometroComponent {
       const cats = b7.values.filter(x => !isAll(x.division) && x.year === y && x.procedures >= b7.minProcedures)
         .sort((a, b) => b.procedures - a.procedures || a.division.localeCompare(b.division)).slice(0, 8);
       return done({ fig: 'b7', byYear: false, named: true, big: all ? pct(all.single, all.procedures) : '—', text: `dos concursos de ${y} tiveram um só concorrente; por categoria:`,
-        info: all ? `${nf(all.single)} de ${nf(all.procedures)} procedimentos com concorrência de ${y}. Cada coluna: uma das 8 categorias com mais procedimentos, tão alta como o seu número de procedimentos; em cima, os que tiveram um só concorrente.` : '',
+        info: all ? `${nf(all.single)} de ${nf(all.procedures)} procedimentos com concorrência de ${y}. Cada coluna: os procedimentos de uma das 8 categorias com mais procedimentos, de 0 a 100%; em cima, a parte com um só concorrente, a percentagem escrita por cima.` : '',
         label: 'Concursos com um só concorrente, nas 8 categorias com mais concursos', ver: 'um-concorrente',
         cols: cats.map(x => {
           const name = catShort(x.division, x.name);
@@ -141,11 +155,12 @@ export class BarometroComponent {
     if (v === 'limite') {
       const b = it.B1, cell = (lvl: number) => b.values.find(x => x.family === 'direct' && x.year === y && x.level === lvl);
       const h = cell(b.headline.level);
-      return done({ fig: 'b1', byYear: false, big: h ? nf(h.below) : '—', text: `contratos sem concurso logo abaixo de ${eurN(b.headline.level)} em ${y}; ${h ? nf(h.above) : '—'} logo acima`,
-        info: h ? `Dos ${nf(h.below + h.above)} contratos sem concurso de ${y} entre 95% e 105% de ${eurN(b.headline.level)}, ${nf(h.below)} (${pct(h.below, h.below + h.above)}) ficam abaixo${h.above ? `: ${dec(h.below / h.above)} vezes mais do que acima` : ''}. Em cima de cada coluna: quantas vezes mais abaixo do que acima desse valor.` : '',
-        label: 'Contratos sem concurso logo abaixo e logo acima de cada valor redondo', ver: null,
+      // B1 counts every ajuste direto, frameworks included (lib/barometro.mjs): not the page's «sem concurso», so not that word.
+      return done({ fig: 'b1', byYear: false, big: h ? nf(h.below) : '—', text: `contratos por ajuste direto logo abaixo de ${eurN(b.headline.level)} em ${y}; ${h ? nf(h.above) : '—'} logo acima`,
+        info: h ? `Dos ${nf(h.below + h.above)} contratos por ajuste direto de ${y} entre 95% e 105% de ${eurN(b.headline.level)}, ${nf(h.below)} (${pct(h.below, h.below + h.above)}) ficam abaixo${h.above ? `: ${dec(h.below / h.above)} vezes mais do que acima` : ''}. ${WALL_LAW} Cada coluna: os contratos de 95% a 105% de um valor, de 0 a 100%; em cima, a parte logo abaixo do valor, a percentagem escrita por cima. Contam também os ajustes diretos ao abrigo de acordos-quadro.` : '',
+        label: 'Contratos por ajuste direto logo abaixo e logo acima de cada valor redondo', ver: null,
         cols: b.levels.map(lvl => { const c = cell(lvl); return { key: '' + lvl, label: lvl >= 1000 ? nf(lvl / 1000) + ' mil' : nf(lvl), hi: lvl === b.headline.level,
-          top: c && c.above ? dec(c.below / c.above) + '×' : '—', segs: [
+          top: c && c.below + c.above ? pct(c.below, c.below + c.above) : '—', segs: [
           { cls: 'ok', n: c?.above ?? 0, title: nf(c?.above ?? 0) + ' logo acima de ' + eurN(lvl) },
           { cls: 'no', n: c?.below ?? 0, title: nf(c?.below ?? 0) + ' logo abaixo de ' + eurN(lvl) }] }; }),
         legend: [{ cls: 'ok', label: 'Logo acima do valor' }, { cls: 'no', label: 'Logo abaixo do valor' }] });
@@ -166,8 +181,9 @@ export class BarometroComponent {
     // The big number is the site's one «sem concurso» (every contract, R9), not a sum of the columns: a contract with two parts
     // counts in both of their kinds there.
     const n = this.nation();
-    return done({ fig: 'b2', byYear: true, big: n?.direct != null ? pct(n.direct, 100) : '—', text: `dos contratos de ${n?.year ?? y} foram sem concurso; por tipo de contrato:`,
-      info: `${this.ofNation() || 'Contratos'} foram sem concurso, sem contar acordos-quadro. Cada coluna: um tipo de contrato num ano (bens, serviços, obras); em cima, a parte sem concurso. Um contrato com duas partes conta nos dois tipos.`, label: 'Sem concurso por tipo de contrato', ver: 'sem-concurso',
+    const money = n?.directEuros != null ? pct(n.directEuros, 100) : null;
+    return done({ fig: 'b2', byYear: true, big: n?.direct != null ? pct(n.direct, 100) : '—', text: `dos contratos de ${n?.year ?? y} foram sem concurso${money ? ` (${money} do dinheiro)` : ''}; por tipo de contrato, em número:`,
+      info: `${this.ofNation() || 'Contratos'} foram sem concurso, sem contar acordos-quadro${money ? `: ${money} do dinheiro` : ''}. Cada coluna: os contratos de um tipo num ano (bens, serviços, obras), de 0 a 100%; em cima, a parte sem concurso, a percentagem escrita por cima. Conta contratos, não dinheiro. Um contrato com duas partes conta nos dois tipos.`, label: 'Sem concurso por tipo de contrato', ver: 'sem-concurso',
       cols: vals.map((x, i) => ({ key: x.category + x.year, label: String(x.year), aria: (short[x.category] ?? x.label) + ' ' + x.year, group: i === 0 || vals[i - 1].category !== x.category ? short[x.category] ?? x.label : undefined, gs: i > 0 && vals[i - 1].category !== x.category, top: pct(x.direct, x.n), segs: [
         { cls: 'ok', n: x.n - x.direct, title: nf(x.n - x.direct) + ' com concurso ou outro procedimento' },
         { cls: 'no', n: x.direct, title: nf(x.direct) + ' sem concurso' }] })),

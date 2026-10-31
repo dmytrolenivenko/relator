@@ -127,8 +127,8 @@ export const LENSES: Lens[] = [
     note: n => `De ${n.year - 1} para ${n.year}. Todas: ${n.growth === null ? '—' : signed(n.growth)}.`,
     meta: m => m.prev ? `${eurS(m.prev.euros)} → ${eurS(m.euros)}` : '' },
   { key: 'sem-concurso', label: 'Sem concurso', value: m => m.direct, text: pc, ref: n => n.direct, refLabel: 'todas as categorias',
-    note: n => `Contratos sem concurso (ajuste direto), sem contar acordos-quadro. Todas: ${n.direct === null ? '—' : pc(n.direct)}.`,
-    meta: m => m.directEuros === null ? '' : `${pc(m.directEuros)} do valor` },
+    note: n => `Parte dos contratos sem concurso (ajuste direto), sem contar acordos-quadro. Todas: ${n.direct === null ? '—' : pc(n.direct)} dos contratos, ${n.directEuros === null ? '—' : pc(n.directEuros)} do dinheiro.`,
+    meta: m => m.direct === null ? '' : `${pc(m.direct)} dos contratos${m.directEuros === null ? '' : ` · ${pc(m.directEuros)} do dinheiro`}` },
   { key: 'um-concorrente', label: 'Um só concorrente', value: m => m.single?.pct ?? null, text: pc, ref: n => n.single, refLabel: 'todas as categorias',
     note: n => `Concursos com uma só empresa. Todas: ${n.single === null ? '—' : pc(n.single)}.`,
     meta: m => m.single ? `${nf(m.single.single)} de ${nf(m.single.procedures)} concursos` : '' },
@@ -158,7 +158,7 @@ export function findings(markets: Market[], n: Nation): Finding[] {
   if (n.direct !== null && n.directEuros !== null) out.push({ big: pc(n.direct), lens: 'sem-concurso', code: null, text: `dos contratos sem concurso: só ${pc(n.directEuros)} do dinheiro` });
   const wall = markets.filter(m => m.wallRatio !== null && m.c.wall.below >= N_CELL).sort((x, y) => y.wallRatio! - x.wallRatio!)[0];
   if (wall) out.push({ big: times(wall.wallRatio!), lens: 'parede', code: wall.code, text: `mais contratos logo abaixo de 20 000 €: ${catShort(wall.code, wall.name)}` });
-  if (n.risesEuros) out.push({ big: `+${eurS(n.risesEuros)}`, lens: 'mais-caro', code: null, text: 'pagos a mais depois de assinar' });
+  if (n.risesEuros) out.push({ big: `+${eurS(n.risesEuros)}`, lens: 'mais-caro', code: null, text: 'acrescentados depois de assinar' });
   return out;
 }
 
@@ -183,12 +183,12 @@ const scaled = (v: number, r: number | null, text: (x: number) => string, refNam
 export function answers(m: Market, n: Nation): Answer[] {
   const out: Answer[] = [];
   const c = m.c;
-  out.push({ key: 'valor', q: 'Quanto se gastou', text: `${eurS(m.euros)} · ${nf(m.y.contracts)} contratos`,
+  out.push({ key: 'valor', q: 'Quanto se contratou', text: `${eurS(m.euros)} · ${nf(m.y.contracts)} contratos`,
     bar: m.growth === null ? null : { ...scaled(Math.max(0, m.growth), n.growth === null ? null : Math.max(0, n.growth), signed, 'Todas'), value: signed(m.growth) },
     vs: m.growth === null ? null : compare(m.growth, n.growth) });
   if (c.topShare !== null) out.push({ key: 'concentracao', q: 'Nas 3 maiores empresas', text: `de ${nf(c.suppliers)} que venderam`,
     bar: scaled(c.topShare, n.topShare, pc, 'Mediana'), vs: compare(c.topShare, n.topShare) });
-  if (m.direct !== null) out.push({ key: 'sem-concurso', q: 'Sem concurso', text: `${nf(m.y.direct)} de ${nf(base(m.y))} contratos sem acordo-quadro`,
+  if (m.direct !== null) out.push({ key: 'sem-concurso', q: 'Sem concurso', text: `${nf(m.y.direct)} de ${nf(base(m.y))} contratos sem acordo-quadro${m.directEuros === null ? '' : `; ${pc(m.directEuros)} do dinheiro`}`,
     bar: scaled(m.direct, n.direct, pc, 'Todas'), vs: compare(m.direct, n.direct) });
   if (m.single) out.push({ key: 'um-concorrente', q: 'Um só concorrente', text: `${nf(m.single.single)} de ${nf(m.single.procedures)} concursos`,
     bar: scaled(m.single.pct, n.single, pc, 'Todas'), vs: compare(m.single.pct, n.single) });
