@@ -65,6 +65,21 @@ test('hearing groups: a fixed rule on titles and words, first match wins', () =>
   assert.equal(hearingGroup(['Sindicato A'], 'Audiência ao Sindicato A'), 'outros');
 });
 
+test('hearing groups: a Government member named after an honorific, or only in the subject, is still the Government', () => {
+  assert.equal(hearingGroup(['Senhor Ministro da Defesa Nacional'], 's'), 'governo');
+  assert.equal(hearingGroup(['Sr.ª Ministra da Cultura'], 's'), 'governo');
+  // A Minister heard on a petition: the Government wins over "Peticionários" (first match).
+  assert.equal(hearingGroup(['Peticionário'], 'Audição da Ministra da Economia sobre a Petição n.º 92/XVII'), 'governo');
+  assert.equal(hearingGroup([], 'Audição regimental do Ministro da Defesa Nacional'), 'governo');
+  assert.equal(hearingGroup(['Gabinete'], 'Audição do Senhor Secretário de Estado da Economia'), 'governo');
+  // Others in the same sentence, a former minister, a ministry or a foreign minister's audience are not.
+  assert.equal(hearingGroup(['Startup Portugal'], 'Audições, a requerimento do GP do CH para audição do Secretário de Estado da Economia'), 'outros');
+  assert.equal(hearingGroup(['Pedro Siza Vieira'], 'Audição do ex-Ministro da Economia'), 'outros');
+  assert.equal(hearingGroup(['Serviços Partilhados do Ministério da Saúde'], 'Audição dos Serviços Partilhados do Ministério da Saúde'), 'outros');
+  assert.equal(hearingGroup(['Thomas Byrne, Ministro de Estado da Irlanda'], 'Audiência com o Ministro de Estado da Irlanda'), 'outros');
+  assert.equal(hearingGroup(['Peticionário'], 'Audição do primeiro peticionário da Petição n.º 92/XVII'), 'peticao');
+});
+
 test('opinion entries: "<entidade> em <AAAA-MM-DD>" only', () => {
   assert.deepEqual(opinionEntry('Conselho Superior da Magistratura em 2025-07-09'), { who: 'Conselho Superior da Magistratura', date: '2025-07-09' });
   assert.deepEqual(opinionEntry('Ordem em Lisboa em 2026-01-02 '), { who: 'Ordem em Lisboa', date: '2026-01-02' });

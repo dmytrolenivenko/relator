@@ -423,7 +423,7 @@ addresses redirect to the screen, tab or open row that replaced them.
 
 | Where | Phone (≤560 / ≤720px) | PC |
 |---|---|---|
-| Sections | Bottom tab bar: 5 symbols with names (Início · Parlamento · Finanças · Influência · Procurar); the chosen one in a filled square of its tint. **Temas lives in Procurar:** the tab opens with the six themes above the search field | Header menu in capitals (Parlamento · Finanças · Influência · **Temas**), the chosen one underlined in its tint (Temas: the site green); the green/red flag line slides under it (brand) |
+| Sections | Bottom tab bar: 6 symbols with names (Início · Parlamento · Finanças · Influência · Vota tu! · Procurar); no header at the top; the chosen one in a filled square of its tint. **Temas lives in Procurar:** the tab opens with the six themes above the search field | Header menu in capitals (Parlamento · Finanças · Influência · **Temas**), the chosen one underlined in its tint (Temas: the site green); the green/red flag line slides under it (brand) |
 | Screens of a section | A slim band in the section's tint: "‹ Section", then one row of symbols; **only the chosen screen is named** | The same strip as cards: symbol + name + a few-word note + count; the chosen card in the tint, on the band |
 | Page title | Hidden (screen readers keep it): the strip already names the screen (`fin-head`, `parliament-tabs`) | Visible: name, question, lede |
 | Section landing | `.hub-cards`: symbol in the tint + name + one number + a small chart | Same |
@@ -446,7 +446,8 @@ addresses redirect to the screen, tab or open row that replaced them.
   magnifier (40px outlined).
   - At ≤920 the menu folds behind a menu button drawn in CSS (three bars that become an X). It opens as a list below the row,
     and the chosen item gets a left border in its tint.
-  - At ≤560 the header keeps only the brand and Vota tu; the tab bar takes the rest.
+  - At ≤560 there is no header at the top (since 30-10-2026): Início stands for the brand and Vota tu! is a tab in the tab bar;
+    `--header-h` is the top safe area, so sticky bars sit at the top edge.
 - **The page-top line**, on every page:
   - a green dot followed by "Verificado na fonte a DD-MM-YYYY, HH:MM" (shortened on a phone), linking to the sources;
   - "Como verificar" (i);
@@ -581,14 +582,14 @@ and a row here.
 | Class / component | Use for | PC | Phone |
 |---|---|---|---|
 | `.choice` | picking one of a few options (a party, "Ordenar por") | 34px outlined buttons, radius 6; the chosen one `.on` | rounded pills (999), 38px |
-| `.view-tabs` / `vp-switch` | switching **what a section shows** | underline tabs, the chosen one green with a 3px bar | `vp-switch` turns long labels into the dropdown (`tabsOnPhone` keeps short ones as tabs) |
+| `vp-switch` | switching **what a section shows** (a view, a measure, a year, a subset with counts) | underline tabs (`.view-tabs`), or the section's `.choice` chips (`wide="chips"`, `caption`) | **one rule (30-10-2026):** up to 3 short choices without counts → a segmented control (`.segctl`) the full width; otherwise one picker row (`.seg-pick`: what it switches, small, over the current choice) that opens a bottom sheet (`.seg-sheet`). Two switches in one section → `.sw-row`, two half-width pickers (`phone="sheet"`) on one row. Never tabs, pills that wrap, or a row cut at the edge |
 | `vp-pick` (`.drop-btn` + `.drop`) | the site's dropdown | — | a full-width button with the current choice and a green chevron; the menu drops under it, 5½ rows then scrolls, and opening centres the chosen option |
 | `select`, `input[type=search\|text]` | form fields, styled **once** | 44px, radius 6, green chevron, the clickable rule on hover and focus; `appearance: base-select` gives the site's own list where supported | the same, 48px / 16px font inside a sheet |
 | `input[type=checkbox]` | ticks | 20 × 20, `accent-color: --green` | |
 | `vp-theme-pick` | the theme filter, on every screen (§6.6) | a `vp-pick` whose options lead with the theme's square: "Todos os temas", the six themes, then the chosen theme's sub-themes indented; writes `tema` and `sub` to the address. Switched off on a screen with no theme, with its one line | the same, full width in the filter sheet |
 | `.theme-active` | the "Só Saúde e social ✕" chip over a filtered list | square + name on `--green-soft`, the ✕ removes `tema` and `sub` and keeps every other filter | the same, first in the hits line |
 
-Moving between **screens** is never a tab: it is the strip (§6.4).
+Moving between **screens** is never a tab: it is the strip (§6.4). A section's own chooser is always `vp-switch`; a hand-built `.choice` row over a chart is drift. `.choice` stays for sorting and for filters inside a filter bar (its sheet on a phone).
 
 ### 7.3 Lists
 
@@ -683,7 +684,9 @@ numbers is a last resort, not the default. The user rejected plain vertical bar 
   of clear space. It rises in .1s and falls in .3s, so it never feels sticky. This happens only on `(hover: hover)`.
 - **A tap is not a click.** On PC a click on a bar does its action at once (the hover card or `title` already named it). On touch
   the first tap opens a card over the bar (name ›, value, place), fixed to the screen so no sideways scroll clips it, and a tap on
-  the card does the action; a scroll, a tap elsewhere or a new page closes it (`core/tap-peek.service.ts`, the /deputados rule).
+  the card does the action; a second tap on the same bar, a scroll, a tap elsewhere or a new page closes it
+  (`core/tap-peek.service.ts`, the /deputados rule). While its card is open the tapped bar looks as under a PC mouse (`.peeked`):
+  it grows a little and/or darkens, the others fade; never a black frame.
   Shared marks (`.wk-seg`, `.mv-col`, `vp-month-stack`, a split `.vbar` / `.vb`) get it from their `aria-label` with no page code; a
   chart drawn its own way calls `TapPeekService.show()` (as `vp-bars`). A mark whose name sits beside it (rows, `.hbar`, tiles) has none.
 - **Every bar starts at the same x,** so bars can be compared. Label columns are capped or shared (subgrid), never sized per row.
@@ -721,8 +724,8 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
 ≤720), so **the PC look above is untouched**. Last revised 27-10-2026.
 
 1. **The frame:**
-   - a **bottom tab bar** with five tabs (frosted white, 56px + safe area; the chosen tab in its section's tint);
-   - the header keeps only the brand and **Vota tu!**;
+   - a **bottom tab bar** with six tabs, **Vota tu!** among them (frosted white, 56px + safe area; the chosen tab in its section's tint);
+   - **no header at the top**: the page starts at the top edge (below the safe area);
    - anything fixed to the bottom sits above `--tabbar-h`.
 2. **Lists run edge to edge,** split by hairlines.
 3. **What a row opens is a tinted band under it** (`--band`, full screen width, no border). It is never a box inside a box, and

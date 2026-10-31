@@ -12,14 +12,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STATIC_PAGES, deputyPage, entityPage, initiativePage, llmsTxt, partyPage, render, staticPage, votePage } from './lib/prerender.mjs';
+import { STATIC_PAGES, deputyPage, entityPage, initiativePage, llmsTxt, partyPage, prerenderedEntities, render, staticPage, votePage } from './lib/prerender.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'web', 'dist', 'relator-web', 'browser');
+// VP_BUILD_DIR: a build elsewhere (a check on a copy, never web/dist).
+const OUT = process.env.VP_BUILD_DIR ? path.resolve(process.env.VP_BUILD_DIR) : path.join(ROOT, 'web', 'dist', 'relator-web', 'browser');
 
-/** Companies and bodies given their own HTML, biggest first (by the largest of their euros as buyer, as supplier, or in EU funds). The rest
- *  keep working as before. Cloudflare serves at most 20,000 files per version on the Free plan (100,000 on Paid): the whole site must stay under. */
-const ENTITY_PAGES = 10_000;
+/** Companies and bodies given their own HTML: prerenderedEntities in lib/prerender.mjs (ENTITY_PAGES, biggest first; sitemap.mjs lists the
+ *  same ones). Cloudflare serves at most 20,000 files per version on the Free plan (100,000 on Paid): the whole site must stay under. */
 const FILE_LIMIT = 19_500;
 const LIST_LINKS = 100;
 
@@ -45,8 +45,7 @@ function main() {
     const lista = read('derived', 'entidades-lista.json');
     if (!Array.isArray(lista.rows) || !Array.isArray(lista.years)) throw new Error('prerender.mjs: derived/entidades-lista.json changed shape.');
     years = lista.years;
-    const size = r => Math.max(r[3] || 0, r[5] || 0, r[12] || 0);
-    entities = [...lista.rows].sort((a, b) => size(b) - size(a) || String(a[0]).localeCompare(String(b[0]))).slice(0, ENTITY_PAGES);
+    entities = prerenderedEntities(lista.rows);
   }
 
   const latest = (rows, date) => [...rows].sort((a, b) => String(date(b) ?? '').localeCompare(String(date(a) ?? ''))).slice(0, LIST_LINKS);

@@ -24,7 +24,8 @@ export const CONSULTATION_RULE =
   '"Aberta" = a data de hoje no seu dispositivo está entre as duas datas.';
 export const GROUP_RULE =
   'Cada registo tem um grupo, por uma regra fixa sobre o texto do ficheiro (não liga nomes a nada): ' +
-  '"Governo" se uma das entidades começa por Ministro/Ministra, Secretário/Secretária de Estado, Primeiro-Ministro ou Vice-Primeiro-Ministro; ' +
+  '"Governo" se uma das entidades começa por Ministro/Ministra, Secretário/Secretária de Estado, Primeiro-Ministro ou Vice-Primeiro-Ministro ' +
+  '(também depois de "Senhor(a)", "Sr.(ª)" ou "Sua Excelência"), ou se o assunto começa por "Audição do/da/com o" (ou "Audição regimental/conjunta/urgente do/da") seguido de um desses cargos; ' +
   'senão "Peticionários" se o assunto começa por "Petição" ou uma entidade começa por "Peticionári"; ' +
   'senão "Parlamentos e embaixadas" se uma entidade que não começa por "Associação" fala de Embaixada/Embaixador(a), Parlamento, Verkhovna Rada, ' +
   'Congresso Nacional/dos EUA/do Povo, Câmara dos Deputados, Senador(a), Assembleia Nacional, Grande Assembleia, Assembleia da República de outro país, NATO ou OSCE; ' +
@@ -54,7 +55,12 @@ export function committeeNames(records) {
   return new Map([...names].map(([code, set]) => [code, set.size === 1 ? [...set][0] : null]));
 }
 
-const GOVERNMENT = /^(Ministr[oa]|Secret[áa]ri[oa] de Estado|Primeiro-Ministr[oa]|Vice-Primeiro-Ministr[oa])\b/i;
+/** A member of the Government, at the start of a name, after an honorific ("Senhor Ministro", "Sr.ª Ministra", "Sua Excelência o"). */
+const GOV_TITLE = '(Ministr[oa]|Secret[áa]ri[oa]s? de Estado|Primeir[oa]-Ministr[oa]|Vice-Primeir[oa]-Ministr[oa])';
+const HONORIFIC = '((Senhor[a]?|Sr\\.?ª?|Sra\\.?|S\\.? ?Ex\\.?ª?|Sua Excel[êe]ncia)( [oa])? )?';
+const GOVERNMENT = new RegExp(`^${HONORIFIC}${GOV_TITLE}(?![\\p{L}-])`, 'iu');
+/** "Audição (regimental|conjunta|urgente) do/da/com o Ministro…": the subject names a Government member as the one heard. */
+const GOVERNMENT_SUBJECT = new RegExp(`^Audi[çc][ãa]o( (regimental|conjunta|urgente))? (d[oa]s?|com [oa]s?) ${HONORIFIC}${GOV_TITLE}(?![\\p{L}-])`, 'iu');
 const PETITION_SUBJECT = /^Peti[çc][ãa]o(\s|$)/i;
 const PETITIONER = /^Peticion[áa]ri/i;
 const ASSOCIATION = /^Associa[çc][ãa]o(\s|$)/i;
@@ -62,7 +68,7 @@ const FOREIGN = /Embaixad(a|or|ora)(\s|$|,)|(^|\s)Parlamento(\s|$)|Verkhovna Rad
 
 /** The group of a hearing or audience (GROUP_RULE): governo | peticao | externo | outros. A filter only, never a judgement. */
 export function hearingGroup(who, subject) {
-  if (who.some(w => GOVERNMENT.test(w))) return 'governo';
+  if (who.some(w => GOVERNMENT.test(w)) || GOVERNMENT_SUBJECT.test(subject)) return 'governo';
   if (PETITION_SUBJECT.test(subject) || who.some(w => PETITIONER.test(w))) return 'peticao';
   if (who.some(w => !ASSOCIATION.test(w) && FOREIGN.test(w))) return 'externo';
   return 'outros';

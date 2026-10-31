@@ -71,15 +71,23 @@ export function resumoBlock(entry) {
   return '';
 }
 
+/**
+ * The official vote line, one line per position as the file breaks it, with a space after each label's colon: the file writes
+ * "Contra:PSD" on some lines and "A Favor: CH" on others. Words and order untouched.
+ */
+export function voteLineHtml(line) {
+  return String(line ?? '').split(/\r?\n/).map(clean).filter(Boolean).map(l => esc(l.replace(/^([^:]+?)\s*:\s*/, '$1: '))).join('<br>');
+}
+
 export function votePage(v, initiativeIds, resumos = {}) {
   const positions = Object.entries(v.vote?.positions ?? {}).filter(([, c]) => WORD[c]).map(([party, c]) => `${esc(party)}: ${WORD[c]}`);
-  const line = clean(v.vote?.line);
+  const line = voteLineHtml(v.vote?.line);
   return page(`/votacao/${v.id}`, voteName(v.type.value, v.number), voteDescription(v.result?.value ?? null, v.dates?.generalidade ?? null, clean(v.title.value)),
     facts([['Autores', esc(authorLine(v.authors))], ['Resultado', esc(v.result?.value)], ['Data da votação na generalidade', v.dates?.generalidade ? esc(dmy(v.dates.generalidade)) : null],
       ['Etapa', esc(v.stage?.label)], ['Tema', esc(v.theme?.name)],
       ['Descrição oficial da votação', v.description?.value ? esc(clean(v.description.value)) : null]])
     + resumoBlock(resumos[String(v.iniId)])
-    + (line ? `<h2>Linha oficial de votação</h2><p>${esc(line)}</p>` : '')
+    + (line ? `<h2>Linha oficial de votação</h2><p>${line}</p>` : '')
     + (positions.length ? `<h2>Posição de cada partido</h2>${list(positions)}` : '')
     + (initiativeIds.has(String(v.iniId)) ? `<p>${link(`/iniciativa/${v.iniId}`, 'Ver a iniciativa e o seu percurso')}</p>` : '')
     + (v.links?.official ? `<p>${ext(v.links.official, 'Página oficial da iniciativa')}</p>` : ''));
@@ -112,6 +120,33 @@ export function entityPage(row, years) {
       [`Como fornecedor (${span})`, sc ? `${esc(sc)} contratos, ${esc(euros(se))}` : null],
       ['Fundos europeus (PRR e Portugal 2030)', fundsCommitted ? `${esc(euros(fundsCommitted))} contratados, ${esc(euros(fundsPaid))} pagos` : null]])
     + `<p>Fonte: ${[fundsOnly ? null : 'IMPIC · Portal BASE', fundsCommitted ? 'Recuperar Portugal (PRR) e AD&amp;C (Portugal 2030)' : null].filter(Boolean).join(' e ')}. Os valores, com o ficheiro oficial de cada um, estão na página.</p>`);
+}
+
+/**
+ * Companies and bodies given their own HTML, biggest first (by the largest of their euros as buyer, as supplier, or in EU funds); ties
+ * by NIF. The rest keep working in the app but get the shell's HTML, so the sitemap lists only these (sitemap.mjs uses this same
+ * function). Cloudflare serves at most 20,000 files per version on the Free plan: prerender.mjs stops above FILE_LIMIT.
+ */
+export const ENTITY_PAGES = 10_000;
+export function prerenderedEntities(rows, limit = ENTITY_PAGES) {
+  const size = r => Math.max(r[3] || 0, r[5] || 0, r[12] || 0);
+  return [...rows].sort((a, b) => size(b) - size(a) || String(a[0]).localeCompare(String(b[0]))).slice(0, limit);
+}
+
+/* ---------------- sitemap ---------------- */
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const latestDay = days => days.map(d => String(d ?? '').slice(0, 10)).filter(d => DAY.test(d)).sort().pop() ?? null;
+/** The newest day a vote page's facts carry (entry, first reading, final vote); null when the file gives none. */
+export const voteLastmod = v => latestDay([v.dates?.entrada, v.dates?.generalidade, v.dates?.finalGlobal]);
+/** The newest day an initiative page carries: its entry or the date of its latest stage. */
+export const initiativeLastmod = i => latestDay([i.entrada, i.stage?.date]);
+
+/** sitemap.xml from [path, lastmod | null] pairs; <lastmod> only where a date is known (no build date passed off as one). */
+export function urlset(entries) {
+  return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + entries.map(([p, day]) => `  <url><loc>${esc(SITE + encodeURI(p))}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}</url>`).join('\n')
+    + '\n</urlset>\n';
 }
 
 /* ---------------- pages that are not one record ---------------- */

@@ -358,5 +358,5 @@ digest jobs (daily 07:00, weekly Monday 07:00)
     `tools/lib/categorias.mjs`, and each one's two biggest sellers). The contracts flow draws only the named buyers and says
     what share of all contracts they are: thousands of small buyers as one grey node would be three quarters of the chart.
     `vp-flow` takes an optional `middle` column (total → buyers → sellers), draws its ribbons in from left to right on reveal;
-    on a phone the diagram is hidden and the page's own list says the same. On a phone every control has a 40 px tap area
+    on a phone the diagram is hidden and up to three facts computed from the same `flow` say what it shows (the biggest ribbon by amount, the seller most buyers share, the named buyers' share of all contracts), then a link to Entidades. On a phone every control has a 40 px tap area
     (`styles.css`, "Tap targets on a phone").
