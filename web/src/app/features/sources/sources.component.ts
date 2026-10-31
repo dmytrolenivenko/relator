@@ -78,7 +78,7 @@ const SOURCE_GROUPS = [
       @if (archive.rule(); as rule) {
         <section class="how">
           <h2>Arquivo</h2>
-          <p>{{ rule }} Assim continua a ser possível descarregar a versão de cada ficheiro oficial que produziu os dados do site, mesmo depois de a fonte a mudar.</p>
+          <p>{{ rule }} Assim continua a ser possível descarregar a versão de cada ficheiro oficial de onde vêm os dados do site, mesmo depois de a fonte a mudar.</p>
         </section>
       }
 
