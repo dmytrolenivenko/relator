@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-01T11:10:57.157Z",
+  "generatedAt": "2026-11-01T12:01:30.546Z",
   "publicUrl": "https://arquivo.relator.pt",
   "rule": "Cópia permanente de cada ficheiro oficial de onde vêm os dados e de cada símbolo usado (os textos das iniciativas ficam só no site do Parlamento), guardada em \"original/<dia em que entrou no arquivo, UTC>/<fonte (ou logos, para os símbolos dos partidos)>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>\" num arquivo com uma regra que impede alterar ou apagar ficheiros. As páginas HTML são guardadas como texto, sem alterar um byte.",
   "files": {

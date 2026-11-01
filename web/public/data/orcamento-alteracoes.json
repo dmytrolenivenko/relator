@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-01T10:18:39.838Z",
+  "generatedAt": "2026-11-01T11:35:42.676Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -40,7 +40,7 @@
       "copy": "data/raw/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6716719,
       "sha256": "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f",
-      "fetchedAt": "2026-11-01T10:18:38.689Z"
+      "fetchedAt": "2026-11-01T11:35:41.178Z"
     },
     {
       "id": "ar-oe-alteracoes-2027:5c06c24fc5c2",
@@ -54,7 +54,7 @@
       "copy": "data/raw/5c06c24fc5c2-OEPropostasAlteracao2027Or_json.txt",
       "bytes": 217264,
       "sha256": "5c06c24fc5c2948291ebc13d6d7b3c49c44cbec484b18ee6c88163d353df4f4c",
-      "fetchedAt": "2026-11-01T10:18:39.836Z"
+      "fetchedAt": "2026-11-01T11:35:42.674Z"
     }
   ],
   "budgets": [
