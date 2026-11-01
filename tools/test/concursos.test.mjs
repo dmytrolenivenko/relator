@@ -75,3 +75,32 @@ test('a bad link is dropped, not published; urgent tenders are marked', () => {
   assert.equal(rows[0].documents, null);
   assert.equal(rows[0].urgent, true);
 });
+
+test('T8: days for proposals = PrazoPropostas when a whole number of days, zero or more; otherwise none, never zero', () => {
+  assert.equal(readNotice(notice({ PrazoPropostas: 18 })).window, 18);
+  assert.equal(readNotice(notice({ PrazoPropostas: '0' })).window, 0);
+  assert.equal(readNotice(notice({ PrazoPropostas: -34 })).window, null);
+  assert.equal(readNotice(notice({ PrazoPropostas: 12.5 })).window, null);
+  assert.equal(readNotice(notice({})).window, null);
+  // The days the procedure notice gave stay on the row, even when a change extends the deadline; a change standing alone has none.
+  const { rows, stats } = openTenders([
+    notice({ PrazoPropostas: 18 }),
+    notice({ nAnuncio: '9/2026', tipoActo: 'Anúncio de Alteração', dataPublicacao: '08/01/2026', DataLimitePropostas: '30/01/2026', PrazoPropostas: 22 }),
+    notice({ nAnuncio: '8/2026', nifEntidade: '600000000', tipoActo: 'Anúncio de Alteração', PrazoPropostas: 5 }),
+    notice({ nAnuncio: '7/2026', PecasProcedimento: 'https://plataforma.example/pecas/7', PrazoPropostas: -1 })
+  ], { today });
+  assert.deepEqual(Object.fromEntries(rows.map(r => [r.id, r.window])), { '1/2026': 18, '8/2026': null, '7/2026': null });
+  assert.equal(stats.noWindow, 1);
+});
+
+test('T8: the medians count every procedure of the files (open or closed), per buyer and for the country; changes and takedowns are out', () => {
+  const ns = [3, 10, 14, 20, 30].map((d, i) => notice({ nAnuncio: `${i + 1}/2026`, PecasProcedimento: `${DOCS}/${i}`, PrazoPropostas: d, DataLimitePropostas: i ? '20/01/2026' : '03/01/2026' }));
+  const other = notice({ nAnuncio: '50/2026', nifEntidade: '600000000', PrazoPropostas: 40 });
+  const gone = notice({ nAnuncio: '51/2026', nifEntidade: '700000000', PrazoPropostas: 99 });
+  const change = notice({ nAnuncio: '52/2026', tipoActo: 'Anúncio de Alteração', PrazoPropostas: 1, PecasProcedimento: `${DOCS}/9` });
+  const { windows } = openTenders([...ns, other, gone, change], { today, takedown: new Set(['700000000']) });
+  assert.deepEqual(windows.buyers.get('500000000'), { median: 14, n: 5 });
+  assert.deepEqual(windows.buyers.get('600000000'), { median: 40, n: 1 });
+  assert.equal(windows.buyers.has('700000000'), false);
+  assert.deepEqual(windows.national, { median: 14, p10: 3, p90: 40, n: 6 });
+});

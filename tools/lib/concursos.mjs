@@ -13,8 +13,12 @@
  *   T5  Base price = PrecoBase when it is a number; otherwise none ("sem preço base no anúncio"), never zero.
  *   T6  Category = the CPV division (first two digits) of the first CPV of the notice.
  *   T7  A buyer whose NIF is in tools/takedown.json is left out.
+ *   T8  Days for proposals = PrazoPropostas of the procedure notice, when it is a whole number of days, zero or more (it equals
+ *       DataLimitePropostas minus dataPublicacao on every notice of 2026). A change may extend the deadline; the days stay those the
+ *       first notice gave. Per buyer and for the country: the median over every procedure of the files read (open or not), nearest
+ *       rank; a buyer's median only with TENDERS_WINDOW_MIN procedures or more. Facts beside a reference, never a ranking.
  */
-import { dayIso, parseDay, text } from './base.mjs';
+import { dayIso, parseDay, percentile, text } from './base.mjs';
 
 export const PROCEDURE_ACTS = ['Anúncio de procedimento', 'Anúncio de concurso urgente'];
 export const CHANGE_ACTS = ['Anúncio de Alteração', 'Declaração de retificação de anúncio'];
@@ -23,11 +27,14 @@ export const TENDER_RULES = {
   open: 'Concurso aberto = o prazo para propostas do anúncio (DataLimitePropostas), ou o mais tardio dos seus anúncios de alteração, ainda não passou no dia em que os dados foram lidos. O anúncio não diz se o procedimento foi depois anulado ou ficou deserto.',
   change: 'Um anúncio de alteração junta-se ao anúncio de procedimento mais recente da mesma entidade (NIF) com o mesmo endereço das peças do procedimento, publicado antes dele.',
   price: 'Preço base = PrecoBase do anúncio, quando é um número.',
-  category: 'Categoria = a divisão CPV (dois primeiros algarismos) do primeiro CPV do anúncio.'
+  category: 'Categoria = a divisão CPV (dois primeiros algarismos) do primeiro CPV do anúncio.',
+  window: 'Dias para propostas = PrazoPropostas do anúncio de procedimento (dias entre a publicação e o fim do prazo), quando é um número inteiro de 0 ou mais; um anúncio de alteração pode alargar o prazo, os dias mostrados são os do primeiro anúncio. Mediana do comprador e do país: sobre todos os anúncios de procedimento dos ficheiros lidos, abertos ou não; a do comprador só com {min} anúncios ou mais.'
 };
 
 const httpUrl = s => { const v = String(s ?? '').trim(); return /^https?:\/\/\S+$/i.test(v) ? v : null; };
 const number = s => { const v = String(s ?? '').trim().replace(',', '.'); return v !== '' && Number.isFinite(Number(v)) ? Number(v) : null; };
+/** T8: a whole number of days, zero or more; anything else is no value (never zero). */
+const days = s => { const v = String(s ?? '').trim(); return /^\d+$/.test(v) ? Number(v) : null; };
 const list = v => (Array.isArray(v) ? v : []).map(x => text(x)).filter(x => x && x !== 'null');
 
 /** One notice → a plain record, or { unreadable: reason } when a field every notice must have is missing or malformed. */
@@ -48,7 +55,8 @@ export function readNotice(n) {
     price: number(n.PrecoBase),
     dr: httpUrl(n.url),
     documents: httpUrl(n.PecasProcedimento),
-    lots: list(n.Lotes).length
+    lots: list(n.Lotes).length,
+    window: days(n.PrazoPropostas)
   };
 }
 
@@ -57,7 +65,7 @@ export function readNotice(n) {
  * Returns the rows and what was counted on the way (for the stop checks and the page's notes).
  */
 export function openTenders(notices, { today, takedown = new Set() }) {
-  const stats = { notices: 0, unreadable: [], unknownActs: new Map(), procedures: 0, changes: 0, attached: 0, noDeadline: 0, takedown: 0 };
+  const stats = { notices: 0, unreadable: [], unknownActs: new Map(), procedures: 0, changes: 0, attached: 0, noDeadline: 0, takedown: 0, noWindow: 0 };
   const procs = [], changes = [];
   for (const raw of notices) {
     stats.notices++;
@@ -91,9 +99,24 @@ export function openTenders(notices, { today, takedown = new Set() }) {
     rows.push({
       id: p.id, published: dayIso(p.published), deadline: dayIso(deadline), nif: p.nif, name: p.name, description: p.description,
       types: p.types, model: p.model, division: p.division, cpvs: p.cpvs, price: p.price, dr: p.dr, documents: p.documents,
-      lots: p.lots, urgent: p.urgent, changed: p.changes.length > 0, alone: !!p.alone
+      lots: p.lots, urgent: p.urgent, changed: p.changes.length > 0, alone: !!p.alone, window: p.alone ? null : p.window
     });
   }
   rows.sort((a, b) => (a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : a.id < b.id ? -1 : 1));
-  return { rows, stats };
+  for (const p of procs) if (p.window === null) stats.noWindow++;
+  return { rows, stats, windows: windowMedians(procs.filter(p => !takedown.has(p.nif))) };
+}
+
+/** T8: the days for proposals of the procedures → the country's median (with p10 and p90) and each buyer's median and count. */
+export function windowMedians(procs) {
+  const all = [], byBuyer = new Map();
+  for (const p of procs) {
+    if (p.window === null) continue;
+    all.push(p.window);
+    (byBuyer.get(p.nif) ?? byBuyer.set(p.nif, []).get(p.nif)).push(p.window);
+  }
+  all.sort((a, b) => a - b);
+  const buyers = new Map();
+  for (const [nif, l] of byBuyer) { l.sort((a, b) => a - b); buyers.set(nif, { median: percentile(l, 0.5), n: l.length }); }
+  return { national: { median: percentile(all, 0.5), p10: percentile(all, 0.1), p90: percentile(all, 0.9), n: all.length }, buyers };
 }
