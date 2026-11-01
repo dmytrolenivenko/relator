@@ -10,6 +10,7 @@
  * A NIF removed on request (R19) has no profile.
  */
 import { cents } from './base.mjs';
+import { isEnded, liveFirst } from './sioe.mjs';
 
 /** The filter's buckets, in the order shown. */
 export const BUYER_TYPES = [
@@ -41,20 +42,21 @@ export const PROFILE_RULES = {
 };
 
 /** SIOE entities → NIPC → { ministry, unit } as SIOE writes them (the first spelling of a repeated NIPC wins; empty fields left out). */
+// A live body's row comes first (liveFirst); an ended body (isEnded, «Situação atual») keeps its kind of unit but no ministry, as in tutelas.mjs.
 export function sioeUnits(entities) {
   const out = new Map();
-  for (const e of entities) {
+  for (const e of liveFirst(entities)) {
     if (!/^\d{9}$/.test(e.nipc ?? '') || out.has(e.nipc)) continue;
-    const ministry = String(e.ministry ?? '').trim(), unit = String(e.type ?? '').trim();
+    const ministry = isEnded(e.situation) ? '' : String(e.ministry ?? '').trim(), unit = String(e.type ?? '').trim();
     if (ministry || unit) out.set(e.nipc, { ministry, unit });
   }
   return out;
 }
 
-/** SIOE entities → NIPC → bucket key. The first spelling of a repeated NIPC wins. */
+/** SIOE entities → NIPC → bucket key. A live body's row first, then the first spelling of a repeated NIPC. */
 export function buyerTypes(entities) {
   const out = new Map();
-  for (const e of entities) {
+  for (const e of liveFirst(entities)) {
     if (!/^\d{9}$/.test(e.nipc ?? '') || out.has(e.nipc)) continue;
     const code = String(e.subsector ?? '').split(' - ')[0].trim();
     const hit = BY_CODE.find(([p]) => code.startsWith(p));
