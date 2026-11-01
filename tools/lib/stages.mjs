@@ -8,6 +8,9 @@
  *
  * A phase name the list does not have keeps its official name in the timeline with no stage, and is returned in
  * `unknown`: the build raises one "unreadable" flag per name, and the stage is read from the other phases.
+ *
+ * Committee votes (IniEventos[].Comissao[].Votacao[]) sit on the phase that records them, apart from the plenary votes
+ * (`committee`, never `votes`): they never decide how the route ended, and nothing that counts plenary votes reads them.
  */
 
 /** The stages, in route order. */
@@ -141,12 +144,13 @@ export function stageOf(ini, { legislatureEnded = false } = {}) {
   for (const e of sorted) {
     const fase = String(e.Fase ?? '').replace(/\s+/g, ' ').trim();
     const votes = (e.Votacao || []).map(v => ({ id: String(v.id), result: v.resultado ?? null, line: v.detalhe ?? null, unanime: v.unanime === 'unanime' }));
-    const key = JSON.stringify([norm(fase), e.DataFase ?? null, votes.map(v => [v.result, v.line, v.unanime])]);
+    const committee = committeeVotes(e);
+    const key = JSON.stringify([norm(fase), e.DataFase ?? null, votes.map(v => [v.result, v.line, v.unanime]), committee.map(v => v.id)]);
     if (seen.has(key)) continue;
     seen.add(key);
     const stage = phaseStage(fase, route);
     if (!stage && fase) unknown.push(fase);
-    events.push({ fase, date: e.DataFase ?? null, stage, index: stage ? steps.indexOf(stage) : -1, votes });
+    events.push({ fase, date: e.DataFase ?? null, stage, index: stage ? steps.indexOf(stage) : -1, votes, committee });
   }
 
   const index = Math.max(0, ...events.map(e => e.index));
@@ -187,10 +191,32 @@ export function stageOf(ini, { legislatureEnded = false } = {}) {
   return { route, steps, index, at, end, label, date, events, unknown };
 }
 
+/**
+ * The committee votes recorded on one phase (IniEventos[].Comissao[].Votacao[]), in file order: each with its committee's
+ * name as the file writes it (Comissao[].Nome) — the vote sits inside that committee's record, nothing is matched.
+ */
+export function committeeVotes(e) {
+  return (e.Comissao || []).flatMap(c => (c.Votacao || []).map(v => ({
+    id: String(v.id), result: v.resultado ?? null, line: v.detalhe ?? null, unanime: v.unanime === 'unanime',
+    committee: String(c.Nome ?? '').replace(/\s+/g, ' ').trim() || null,
+    description: String(v.descricao ?? '').trim() || null,
+    date: v.data ?? e.DataFase ?? null
+  })));
+}
+
+/** The rule for committee votes, word for word in the receipt of the Percurso. */
+export const COMMITTEE_VOTE_RULE =
+  'Votações na comissão = as votações registadas dentro do registo de uma comissão (IniEventos[].Comissao[].Votacao[]), ' +
+  'mostradas na fase onde o ficheiro as regista, com o nome da comissão (Comissao[].Nome), a data (Votacao[].data; sem ela, a da fase), ' +
+  'o resultado (resultado), a descrição oficial (descricao) sem alterações e a posição de cada grupo lida da linha oficial (detalhe), com a mesma regra das votações em plenário. ' +
+  'Não se mostram deputados por posição: os lugares de cada grupo numa comissão não são os do plenário. ' +
+  'Não contam em nada que conte votações em plenário (Votações, Vota tu, «Como vota», «Com quem vota») nem mudam a etapa ou o fim do percurso. ' +
+  'Uma linha com siglas que não conhecemos aparece sem posições, com um aviso.';
+
 /** The rule, word for word in every receipt that shows a stage. */
 export const STAGE_RULE =
   'Percurso = as fases oficiais da iniciativa (IniEventos[].Fase), por data (DataFase); na mesma data, pela ordem do ficheiro. ' +
-  'Um registo repetido (mesma fase, data e votações) conta uma vez. ' +
+  'Um registo repetido (mesma fase, data e votações, em plenário e na comissão) conta uma vez. ' +
   'Cada fase pertence a uma etapa, pelo nome exato: ' +
   Object.entries(PHASES).map(([s, names]) => `${STAGE_LABEL[s]}: ${names.map(n => `"${n}"`).join(', ')}`).join('; ') + '. ' +
   'Etapas de cada tipo: ' +
