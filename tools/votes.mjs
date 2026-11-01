@@ -26,7 +26,8 @@ import { AR, LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, fact, ver
 import { logFlags, failIfTooMany } from './lib/flags.mjs';
 import { RULES, LAST_PHASE_RULE, buildActivity, lastEvent } from './lib/activity.mjs';
 import { parseLine, plainLine } from './lib/vote-line.mjs';
-import { ROUTES, STAGE_LABEL, STAGE_RULE, stageOf } from './lib/stages.mjs';
+import { COMMITTEE_VOTE_RULE, ROUTES, STAGE_LABEL, STAGE_RULE, stageOf } from './lib/stages.mjs';
+import { JOINT_RULE, RAPPORTEUR_RULE, jointOf, rapporteursOf } from './lib/initiative-links.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
 
@@ -165,6 +166,21 @@ const phaseFlags = [...unknownPhases].map(([name, u]) => ({
   reason: `nome de fase que a regra do percurso não conhece (${u.count} ${u.count === 1 ? 'iniciativa' : 'iniciativas'}); aparece com o nome oficial, sem etapa`
 }));
 logFlags(`${phaseFlags.length} official phase name(s) the stage rule does not know, shown without a stage`, phaseFlags);
+
+// A committee vote whose line has a code we cannot read: shown on the Percurso with its result and without positions, flagged.
+// Committee votes never stop the build (they count in nothing): the plenary check in section 3 stays the one that throws.
+const committeeLineFlags = [];
+for (const i of initiatives) for (const e of stageById.get(String(i.IniId)).events) for (const v of e.committee) {
+  if (!v.line) continue;
+  const unknownTokens = parseLine(v.line, parties).unknown;
+  if (!unknownTokens.length) continue;
+  v.line = null;
+  committeeLineFlags.push({
+    kind: 'unreadable', id: `comissao-votacao:${v.id}`, what: `Votação na comissão ${v.id} (${i.IniDescTipo} ${i.IniNr}/${i.IniLeg})`, url: INITIATIVE_URL + i.IniId,
+    reason: `linha oficial com siglas que não conhecemos (${unknownTokens.join(', ')}); aparece no percurso sem as posições`
+  });
+}
+logFlags(`${committeeLineFlags.length} committee vote line(s) we cannot read, shown without positions`, committeeLineFlags);
 
 /** How a party's position is read from the official line: every vote row, and every vote of percurso.json. */
 const VOTE_LINE_RULE =
@@ -375,7 +391,7 @@ if (fs.existsSync(liveVotes)) {
 const activity = buildActivity({ initiatives, parties, themeOf, rows });
 
 // The file disagrees with itself (not a change against the published data): always a flag, also with the override.
-voteFlags.push(...unreadable, ...phaseFlags); // the file's own records, not a change against the published data: also with the override
+voteFlags.push(...unreadable, ...phaseFlags, ...committeeLineFlags); // the file's own records, not a change against the published data: also with the override
 for (const [id, ref] of Object.entries(activity.initiatives)) ref.stage = stageShort(id);
 for (const c of activity.finalConflicts) {
   voteFlags.push({ kind: 'final-results-differ', ...c });
@@ -428,6 +444,10 @@ writeOut('activity.json', {
  * 4b. Percurso: every phase of every initiative, for its page and its vote's page
  *     e = [date, phase (official name), stage (index into its route; -1 = a name the rule does not know), votes]
  *     votes = [[vote id, result, positions (one letter per party, in `parties` order: F C A X M, "-" = not in the line), unanime 0/1]]
+ *     e[4] (only when the phase has some) = committee votes: [[vote id, result, positions, unanime 0/1, committee name, official description, date]]
+ *     rel (only when there are some) = rapporteurs: [[official deputy id, name, group, committee name]]
+ *     j (only when there are some) = initiatives debated together: [id, author] when the id is an initiative published here
+ *       (the page reads its type, number, title and stage from activity.json), else [id, author, type, number, title]
  * ------------------------------------------------------------------ */
 // Final votes often give a number for every group ("86-PSD", "54-PS"): the vote-row rule reads "only with numbers" as
 // "em mais de uma coluna". Here a group in exactly one column, with or without a number, is in that column (PERCURSO_LINE_RULE).
@@ -441,6 +461,7 @@ const positionsCode = line => {
     return positions[p] === 'M' && cols.length === 1 ? cols[0] : positions[p] ?? '-';
   }).join('');
 };
+const publishedIds = new Set(initiatives.map(i => String(i.IniId)));
 writeOut('percurso.json', {
   generatedAt: new Date().toISOString(),
   legislature: ini.legislature,
@@ -449,12 +470,23 @@ writeOut('percurso.json', {
   routes: ROUTES,
   src: STAGE_SRC,
   voteSrc: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[]: id, resultado, detalhe, unanime', rule: PERCURSO_LINE_RULE },
+  committeeVoteSrc: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[]: Nome · Votacao[]: id, data, resultado, descricao, detalhe, unanime', rule: `${COMMITTEE_VOTE_RULE} ${PERCURSO_LINE_RULE}` },
+  rapporteurSrc: { source: 'ar-iniciativas', field: 'IniEventos[].Comissao[]: Nome · Relatores[]: id, nome, gp', rule: RAPPORTEUR_RULE },
+  jointSrc: { source: 'ar-iniciativas', field: 'IniEventos[].IniciativasConjuntas[]: id, autor, descTipo, nr, leg, titulo', rule: JOINT_RULE },
   sources: [ini.receipt],
   initiatives: Object.fromEntries(initiatives.map(i => {
     const s = stageById.get(String(i.IniId));
+    const rel = rapporteursOf(i).map(r => [r.id, r.name, r.party, r.committee]);
+    const j = jointOf(i).map(o => publishedIds.has(o.id) ? [o.id, o.author] : [o.id, o.author, o.type, o.number, o.title]);
     return [String(i.IniId), {
       r: s.route,
-      e: s.events.map(e => [e.date, e.fase, e.index, e.votes.map(v => [v.id, v.result, positionsCode(v.line), v.unanime ? 1 : 0])])
+      e: s.events.map(e => {
+        const row = [e.date, e.fase, e.index, e.votes.map(v => [v.id, v.result, positionsCode(v.line), v.unanime ? 1 : 0])];
+        if (e.committee.length) row.push(e.committee.map(v => [v.id, v.result, positionsCode(v.line), v.unanime ? 1 : 0, v.committee, v.description, v.date]));
+        return row;
+      }),
+      ...(rel.length ? { rel } : {}),
+      ...(j.length ? { j } : {})
     }];
   }))
 }, { compact: true });
@@ -469,4 +501,12 @@ console.log(`legislatura ${ini.legislature} · ${rows.length} votações na gene
 console.log(`leis contestadas: ${contested.length} · com tema: ${contested.filter(r => r.theme.id).length} · com nota técnica: ${contested.filter(r => r.links.notaTecnica).length}`);
 console.log(`temas: ${themes.map(t => t.name).join(' | ')}`);
 console.log(`linhas com tokens desconhecidos: ${problems.length}`);
+{
+  const committee = [...stageById.values()].flatMap(s => s.events.flatMap(e => e.committee));
+  const rels = initiatives.map(i => rapporteursOf(i).length).filter(Boolean);
+  const joint = initiatives.map(i => jointOf(i).length).filter(Boolean);
+  const sum = a => a.reduce((t, n) => t + n, 0);
+  console.log(`percurso: ${committee.length} votações na comissão (${committee.filter(v => v.line).length} com linha oficial) · ` +
+    `${sum(rels)} relatores em ${rels.length} iniciativas · ${sum(joint)} iniciativas conjuntas em ${joint.length} iniciativas`);
+}
 if (problems.length) console.log(problems.slice(0, 5));

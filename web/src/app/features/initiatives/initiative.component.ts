@@ -9,6 +9,7 @@ import { VotesService } from '../../core/votes.service';
 import { authorText } from '../party/initiative-authors';
 import { InitiativeCardComponent } from './initiative-card.component';
 import { LawFootprintComponent } from '../influencia/law-footprint.component';
+import { JointComponent } from './joint.component';
 import { PercursoComponent } from './percurso.component';
 import { ResumoComponent } from './resumo.component';
 
@@ -16,7 +17,7 @@ import { ResumoComponent } from './resumo.component';
 @Component({
   selector: 'vp-initiative',
   standalone: true,
-  imports: [RouterLink, CheckedTagComponent, InitiativeCardComponent, LawFootprintComponent, PercursoComponent, ResumoComponent],
+  imports: [RouterLink, CheckedTagComponent, InitiativeCardComponent, JointComponent, LawFootprintComponent, PercursoComponent, ResumoComponent],
   template: `
     @if (file(); as f) {
       @if (item(); as i) {
@@ -25,6 +26,8 @@ import { ResumoComponent } from './resumo.component';
         <!-- E3: the law's text in plain words, under its official title (AI, labelled; nothing when there is no checked summary). -->
         <vp-resumo [iniId]="i.iniId" />
         @if (i.stage) { <vp-percurso [iniId]="i.iniId" [stage]="i.stage" /> }
+        <!-- The initiatives debated together with it (IniciativasConjuntas); nothing when the file lists none. -->
+        <vp-joint [iniId]="i.iniId" />
         <!-- Influência: opinions, hearings and the public consultation of this initiative; nothing when the file has none. -->
         <vp-law-footprint [iniId]="i.iniId" />
         <vp-checked [files]="[f, votesFile()]" />

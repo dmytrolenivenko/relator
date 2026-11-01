@@ -182,6 +182,23 @@ in the "Votação Deliberação" phase.
 **Limits, said plainly:** a vote is not always a conviction (party discipline, procedural tactics); only parties in
 Parliament's group list can be scored.
 
+**Committee votes, rapporteurs and joint initiatives (Percurso, 1 Nov 2026).** Three parts of the Iniciativas file that
+sit inside each phase are read for the initiative's page only, never counted anywhere:
+
+- **Committee votes** (`IniEventos[].Comissao[].Votacao[]`, ~509 in XVII, ~434 with a party line): shown on the phase that
+  records them, labelled "Votação na comissão" with the committee's name as the file writes it (`Comissao[].Nome`; the vote
+  sits inside that committee's record, nothing is matched), the official description word for word, and each group's
+  position read from the line with the same rule as plenary votes. Their `tipoReuniao` is empty. No deputy counts: a
+  committee's seats are not the plenary's. They never enter /votacoes, Vota tu, «Como vota», «Com quem vota» or how the
+  route ended (COMMITTEE_VOTE_RULE, `lib/stages.mjs`). A line with a code we do not know: shown without positions, with an
+  `unreadable` flag.
+- **Rapporteurs** (`Comissao[].Relatores[]`: id, nome, gp; ~568 on ~503 initiatives): "Relator: name (GP)" in the committee
+  stage. The name opens the deputy's page only when `Relatores[].id` is the official id (DepCadId) of a deputy with a page;
+  never by name (RAPPORTEUR_RULE, `lib/initiative-links.mjs`).
+- **Joint initiatives** (`IniEventos[].IniciativasConjuntas[]`: id, autor, descTipo, nr, leg, titulo; ~9,200 links on ~1,240
+  initiatives): "Discutida em conjunto com", in file order, once per official id, each with its author as the file writes
+  it, its official title and its own stage; linked to `/iniciativa/:id` when the id is one we publish (JOINT_RULE).
+
 ---
 
 ## Sources
