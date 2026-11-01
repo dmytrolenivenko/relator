@@ -80,6 +80,17 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
           </ol>
         </section>
       }
+      <!-- F8: the PRR money of the beneficiaries whose head office is in this concelho (all of them, not only the câmara). -->
+      @if (m.prr; as p) {
+        <section class="cats-sec" [attr.aria-label]="'PRR, beneficiários com sede em ' + p.sede">
+          <div class="section-head sm">
+            <h3>PRR, sede no concelho <small>{{ nf(p.recipients) }} {{ p.recipients === 1 ? 'beneficiário' : 'beneficiários' }}</small></h3>
+            <vp-src [items]="prrItems(p)" [title]="'PRR, sede em ' + p.sede" />
+          </div>
+          <p class="prr-n"><b>{{ eur(p.paid) }}</b> pagos de {{ eur(p.contracted) }} contratados</p>
+          <p class="hint">Sede do beneficiário, não o local do investimento.</p>
+        </section>
+      }
       <a class="strip-go" [routerLink]="['/entidade', m.nif]">Todos os contratos e fornecedores da câmara ›</a>
     }
   `,
@@ -97,6 +108,7 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
     .hbars.money .hbar-label small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
     .hbars.money .hbar-n { font-variant-numeric: normal; }
     .strip-go { justify-self: start; font-weight: 600; }
+    .prr-n { margin: 0; font-size: 15px; } .prr-n b { font-size: 20px; font-weight: 600; }
     .rank-list .rank-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; grid-template-areas: "who bar value"; padding: 9px 6px; }
     .rank-list .rank-row > .vs-bar { grid-area: bar; }
     .rank-list .rank-name { font-size: 14.5px; color: var(--green); }
@@ -158,6 +170,15 @@ export class MunicipioInlineComponent {
       line('Sem concurso', m.directShare, this.pct, this.directNote()),
       line('Abaixo de 5 000 €', m.smallShare, this.pct, 'Contratos pequenos'),
       line('Dias até publicar', m.publishDays, this.days, 'Mediana')
+    ];
+  }
+
+  /** F8: the receipt of the head-office line (PRR entity list, localizacao_sede). */
+  prrItems(p: NonNullable<Municipio['prr']>): ReceiptItem[] {
+    return [
+      { label: 'PRR contratado, sede no concelho', value: eurS(p.contracted), src: p.src },
+      { label: 'PRR pago, sede no concelho', value: eurS(p.paid), src: p.src },
+      { label: 'Beneficiários (NIF) com sede no concelho', value: nf(p.recipients), src: p.src }
     ];
   }
 

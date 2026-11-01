@@ -10,7 +10,7 @@ import { combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { AnalyticsService } from '../../core/analytics.service';
 import { DerivedService } from '../../core/derived.service';
 import { FollowService } from '../../core/follow.service';
-import { ContractRow, Counterpart, Entity, EntityFunds, EntityShard, GroundsView, Rule, SideView } from '../../core/models/derived.models';
+import { ContractRow, Counterpart, Entity, EntityFunds, EntityShard, FundsTiming, GroundsView, PrrProject, Rule, SideView } from '../../core/models/derived.models';
 import { noIndex, pageTitle } from '../../core/page-title';
 import { entityDescription } from '../../core/seo-text';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
@@ -19,7 +19,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
 import { PickOption } from '../../shared/pick.component';
 import { RULE_END } from '../painel/agenda.rules';
-import { CURRENT_YEAR, FRESH, baseId, nf, ptDate } from '../barometro/barometro.util';
+import { CURRENT_YEAR, FRESH, baseId, dec, nf, ptDate } from '../barometro/barometro.util';
 import { NgTemplateOutlet } from '@angular/common';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
@@ -352,16 +352,46 @@ export class EntityComponent {
     const paid = (f.prr?.paid ?? 0) + (f.pt2030?.paid ?? 0), committed = (f.prr?.contracted ?? 0) + (f.pt2030?.approved ?? 0);
     return `${eurShort(paid)} pagos de ${eurShort(committed)}`;
   }
+  /** F5 + F6 under a PRR project: its dates as a fact, and the whole project's money when it is not all this entity's. */
+  projectLine(x: { contracted: number; project?: PrrProject }): string {
+    const pr = x.project;
+    if (!pr) return '';
+    const parts: string[] = [];
+    if (pr.late === 'late' && pr.days) parts.push(`concluído ${plural(pr.days, 'dia', 'dias')} depois do previsto`);
+    if (pr.late === 'overdue' && pr.days) parts.push(`prazo previsto passou há ${plural(pr.days, 'dia', 'dias')}, sem conclusão`);
+    if (Math.abs(pr.approved - x.contracted) >= 1) parts.push(`projeto inteiro: ${eurShort(pr.approved)} aprovados, ${eurShort(pr.paid)} pagos`);
+    return parts.join(' · ');
+  }
+  /** F5 over all the projects: only the parts that happened, with the day of the list ("Prazos (lista de 27-10-2026): 205 de 207 por concluir…"). */
+  timingLine(t: FundsTiming & { asOf: string | null }): string {
+    const parts = [
+      t.late ? `${nf(t.late)} de ${plural(t.finished, 'concluído', 'concluídos')} depois do previsto` : '',
+      t.overdue ? `${nf(t.overdue)} de ${nf(t.open)} por concluir com o prazo previsto passado` : ''
+    ].filter(Boolean);
+    return `Prazos${t.asOf ? ` (lista de ${ptDate(t.asOf)})` : ''}: ${parts.join(' · ')}.`;
+  }
+  /** F7: "31%"; one decimal under 10%. */
+  pct(v: number): string { return (v > 0 && v < 10 ? dec(v) : nf(Math.round(v))) + '%'; }
   fundItems(e: Entity): ReceiptItem[] {
     const f = e.funds, items: ReceiptItem[] = [];
     if (f?.prr) {
       items.push({ label: 'PRR: contratado (beneficiário final ou direto)', value: eurCent(f.prr.contracted), src: f.prr.src });
       items.push({ label: 'PRR: pago', value: eurCent(f.prr.paid), src: f.prr.src });
       items.push({ label: 'PRR: nomes dos projetos', value: plural(f.prr.projects, 'projeto', 'projetos'), src: f.prr.names });
+      const t = f.prr.timing;
+      if (t && f.prr.dates) {
+        items.push({ label: 'PRR: concluídos depois do previsto', value: `${nf(t.late)} de ${nf(t.finished)}`, src: f.prr.dates });
+        items.push({ label: 'PRR: por concluir com o prazo previsto passado', value: `${nf(t.overdue)} de ${nf(t.open)}`, src: f.prr.dates });
+      }
+      if (f.prr.project) items.push({ label: 'PRR: aprovado e pago de cada projeto, empréstimo', value: plural(f.prr.top.length, 'projeto', 'projetos'), src: f.prr.project });
     }
     if (f?.pt2030) {
-      items.push({ label: 'PT2030: fundo aprovado', value: eurCent(f.pt2030.approved), src: f.pt2030.src });
-      items.push({ label: 'PT2030: fundo pago', value: eurCent(f.pt2030.paid), src: f.pt2030.src });
+      const o = f.pt2030;
+      items.push({ label: 'PT2030: fundo aprovado', value: eurCent(o.approved), src: o.src });
+      items.push({ label: 'PT2030: fundo pago', value: eurCent(o.paid), src: o.src });
+      if (o.exec && o.costApproved != null && o.costExecuted != null) {
+        items.push({ label: 'PT2030: custo elegível executado, de aprovado', value: `${eurCent(o.costExecuted)} de ${eurCent(o.costApproved)}${o.execution != null ? ` (${this.pct(o.execution)})` : ''}`, src: o.exec });
+      }
     }
     return items;
   }

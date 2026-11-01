@@ -258,7 +258,7 @@
 <ng-template #fundsTpl let-fu let-e="e">
   <section aria-labelledby="funds-title">
     <div class="section-head">
-      <h2 id="funds-title">Fundos europeus <small>{{ fundsLine(fu) }}</small><vp-info label="Sobre os fundos europeus">O que esta entidade recebeu como beneficiária do PRR (Plano de Recuperação e Resiliência, beneficiário final ou direto) e do Portugal 2030, pelo NIF, nas listas da Estrutura de Missão Recuperar Portugal e da AD&C. No PT2030 conta a parte paga pelo fundo europeu, não o custo total da operação. Contratado ou aprovado não é pago: o pago é o que já chegou.</vp-info></h2>
+      <h2 id="funds-title">Fundos europeus <small>{{ fundsLine(fu) }}</small><vp-info label="Sobre os fundos europeus">O que esta entidade recebeu como beneficiária do PRR (Plano de Recuperação e Resiliência, beneficiário final ou direto) e do Portugal 2030, pelo NIF, nas listas da Estrutura de Missão Recuperar Portugal e da AD&C. No PT2030 conta a parte paga pelo fundo europeu, não o custo total da operação. Contratado ou aprovado não é pago: o pago é o que já chegou. Prazos: as datas previstas e efetivas da lista de projetos do PRR, não a razão de uma diferença. Execução (PT2030): o custo elegível executado sobre o aprovado.</vp-info></h2>
       <vp-src [items]="fundItems(e)" [title]="'Fundos europeus: ' + e.name" />
     </div>
     @if (fu.prr; as p) {
@@ -266,20 +266,24 @@
       <ol class="er-list">
         @for (x of p.top; track x.code) {
           <li class="er">
-            <span class="er-what"><b [title]="x.name || x.code">{{ x.name || x.code }}</b><small>{{ x.code }}@if (x.investment) { · investimento {{ x.investment }} }</small></span>
+            <span class="er-what"><b [title]="x.name || x.code">{{ x.name || x.code }}</b><small>{{ x.code }}@if (x.investment) { · investimento {{ x.investment }} }@if (x.project?.loan) { · empréstimo }</small>@if (projectLine(x); as l) { <small>{{ l }}</small> }</span>
             <span class="er-when">pagos {{ eurS(x.paid) }}</span>
             <span class="er-eur">{{ eurS(x.contracted) }}</span>
           </li>
         }
       </ol>
       @if (p.projects > p.top.length) { <p class="section-note">E mais {{ plural(p.projects - p.top.length, 'projeto', 'projetos') }}.</p> }
+      @if (p.timing; as t) { @if (t.late + t.overdue) {
+        <!-- F5: the dates of all its projects, as facts beside each other (no cause, no colour). -->
+        <p class="section-note">{{ timingLine(t) }}</p>
+      } }
     }
     @if (fu.pt2030; as o) {
-      <h3 class="fund-h">Portugal 2030 <small>{{ eurS(o.paid) }} pagos de {{ eurS(o.approved) }} aprovados · {{ plural(o.operations, 'operação', 'operações') }}</small></h3>
+      <h3 class="fund-h">Portugal 2030 <small>{{ eurS(o.paid) }} pagos de {{ eurS(o.approved) }} aprovados@if (o.execution != null) { · execução {{ pct(o.execution) }} } · {{ plural(o.operations, 'operação', 'operações') }}</small></h3>
       <ol class="er-list">
         @for (x of o.top; track x.code) {
           <li class="er">
-            <span class="er-what"><b [title]="x.name">{{ x.name || x.code }}</b><small>{{ x.programme }}@if (x.funds.length) { · {{ x.funds.join(' + ') }} } · {{ x.state }}</small></span>
+            <span class="er-what"><b [title]="x.name">{{ x.name || x.code }}</b><small>{{ x.programme }}@if (x.funds.length) { · {{ x.funds.join(' + ') }} } · {{ x.state }}@if (x.execution != null) { · execução {{ pct(x.execution) }} }</small></span>
             <span class="er-when">pagos {{ eurS(x.paid) }}</span>
             <span class="er-eur">{{ eurS(x.approved) }}</span>
           </li>

@@ -23,12 +23,23 @@ export function timeLeft(t: Tender, today: string): string {
 
 export const TENDER_NOTE = 'Aberto = o prazo para propostas do anúncio, ou do seu último anúncio de alteração, ainda não passou. Os anúncios não dizem se um concurso foi depois anulado ou ficou sem propostas: confirme sempre nas peças do procedimento.';
 
-export type TenderOrder = 'prazo' | 'valor';
-export const TENDER_ORDERS: { key: TenderOrder; label: string }[] = [{ key: 'prazo', label: 'Prazo mais próximo' }, { key: 'valor', label: 'Maior preço base' }];
+export type TenderOrder = 'prazo' | 'valor' | 'dias';
+export const TENDER_ORDERS: { key: TenderOrder; label: string }[] = [{ key: 'prazo', label: 'Prazo mais próximo' }, { key: 'valor', label: 'Maior preço base' }, { key: 'dias', label: 'Menos dias para propostas' }];
 
-/** Nearest deadline first (then the biggest), or the biggest base price first (tenders without one last). */
+/** T8: the days a tender gave for proposals; a file or notice without them sorts last (never as zero). */
+const daysOf = (t: Tender): number => t.window ?? Number.MAX_SAFE_INTEGER;
+
+/**
+ * Nearest deadline first (then the biggest), the biggest base price first (tenders without one last), or the fewest days given for
+ * proposals first (then the nearest deadline).
+ */
 export function sortTenders(rows: Tender[], order: TenderOrder): Tender[] {
   return [...rows].sort((a, b) => order === 'valor'
     ? (b.price ?? -1) - (a.price ?? -1) || a.deadline.localeCompare(b.deadline) || a.id.localeCompare(b.id)
-    : a.deadline.localeCompare(b.deadline) || (b.price ?? -1) - (a.price ?? -1) || a.id.localeCompare(b.id));
+    : order === 'dias'
+      ? daysOf(a) - daysOf(b) || a.deadline.localeCompare(b.deadline) || a.id.localeCompare(b.id)
+      : a.deadline.localeCompare(b.deadline) || (b.price ?? -1) - (a.price ?? -1) || a.id.localeCompare(b.id));
 }
+
+/** T8: "14 dias", "1 dia". */
+export const daysWord = (n: number): string => `${n} ${n === 1 ? 'dia' : 'dias'}`;
