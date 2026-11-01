@@ -4,7 +4,7 @@
  * Builds web/public/data/concursos.json (D8, on Oportunidades): the public tenders whose deadline for proposals has not passed,
  * from the Portal BASE tender notices (IMPIC, "Anúncios", one JSON per year on dados.gov.pt, refreshed weekly). Found through the
  * dados.gov.pt API by the pinned dataset id, never a file address: the current year's file, and in the first half of the year the
- * previous one too. Rules T1–T7 in lib/concursos.mjs (tested). The EU's TED is not read: a Portuguese tender above the EU threshold is
+ * previous one too. Rules T1–T8 in lib/concursos.mjs (tested). The EU's TED is not read: a Portuguese tender above the EU threshold is
  * also announced in the Diário da República, so it is already here.
  *
  * Daily, unlike derived/: deadlines are days away. A step of its own in run.mjs (optional): a file it cannot read keeps the published
@@ -49,7 +49,7 @@ for (const y of years) {
   newest[y] = notices.slice(-n).map(x => String(x.dataPublicacao ?? '')).map(s => s.split('/').reverse().join('-')).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s)).sort().at(-1) ?? null;
 }
 
-const { rows, stats } = openTenders(notices, { today, takedown });
+const { rows, stats, windows } = openTenders(notices, { today, takedown });
 // Which buyers have an entity page: derived.mjs runs before this step in run.mjs (or derived/ was restored from the cache). Without
 // the index no row links to a page (never a link to a page that does not exist).
 const derivedDir = process.env[C.FLAGS.outDir] ? path.resolve(process.env[C.FLAGS.outDir]) : path.join(ROOT, 'web', 'public', 'derived');
@@ -60,9 +60,11 @@ const unknown = [...stats.unknownActs.values()].reduce((a, b) => a + b, 0);
 if (stats.unreadable.length > stats.notices * C.TENDERS_MAX_UNREADABLE) stop(`${stats.unreadable.length} of ${stats.notices} notices cannot be read (e.g. ${stats.unreadable.slice(0, 3).join('; ')})`);
 if (unknown > stats.notices * C.TENDERS_MAX_UNREADABLE) stop(`${unknown} notices of an unknown kind: ${[...stats.unknownActs].map(([k, v]) => `${k} ×${v}`).join(', ')}`);
 if (rows.length < C.TENDERS_MIN_OPEN) stop(`only ${rows.length} open tenders (expected ${C.TENDERS_MIN_OPEN}+): the file may have changed`);
+// T8: the days for proposals are an extra; a notice without them shows none (a warning, never a stop).
+if (stats.noWindow > stats.procedures * C.TENDERS_MAX_UNREADABLE) console.log(`::warning::concursos: ${stats.noWindow} of ${stats.procedures} procedure notices give no PrazoPropostas as whole days.`);
 if (unknown) console.log(`::warning::concursos: notices of an unknown kind left out: ${[...stats.unknownActs].map(([k, v]) => `${k} ×${v}`).join(', ')}`);
 
-const field = 'nAnuncio, dataPublicacao, nifEntidade, designacaoEntidade, descricaoAnuncio, tipoActo, tiposContrato, modeloAnuncio, CPVs, PrecoBase, DataLimitePropostas, url, PecasProcedimento, Lotes';
+const field = 'nAnuncio, dataPublicacao, nifEntidade, designacaoEntidade, descricaoAnuncio, tipoActo, tiposContrato, modeloAnuncio, CPVs, PrecoBase, DataLimitePropostas, PrazoPropostas, url, PecasProcedimento, Lotes';
 const src = y => ({ source: `base-anuncios-${y}`, field });
 writeOut('concursos.json', {
   generatedAt: new Date().toISOString(),
@@ -70,8 +72,13 @@ writeOut('concursos.json', {
   asOf: todayIso,
   newestNotice: newest[year] ?? null,
   years,
-  rules: TENDER_RULES,
-  counts: { notices: stats.notices, procedures: stats.procedures, changes: stats.changes, attached: stats.attached, noDeadline: stats.noDeadline, unreadable: stats.unreadable.length },
+  rules: { ...TENDER_RULES, window: TENDER_RULES.window.replace('{min}', String(C.TENDERS_WINDOW_MIN)) },
+  counts: { notices: stats.notices, procedures: stats.procedures, changes: stats.changes, attached: stats.attached, noDeadline: stats.noDeadline, unreadable: stats.unreadable.length, noWindow: stats.noWindow },
+  // T8: days for proposals, the country's median and each listed buyer's ([median, procedures]), only with TENDERS_WINDOW_MIN or more.
+  windows: {
+    min: C.TENDERS_WINDOW_MIN, national: windows.national,
+    buyers: Object.fromEntries([...new Set(rows.map(r => r.nif))].sort().map(nif => [nif, windows.buyers.get(nif)]).filter(([, w]) => w && w.n >= C.TENDERS_WINDOW_MIN).map(([nif, w]) => [nif, [w.median, w.n]]))
+  },
   // One receipt per file read (a notice's year is in its number, "17842/2026").
   srcs: years.map(src),
   rows: rows.map(({ cpvs, alone, ...r }) => ({ ...r, page: pages.has(r.nif) })),
@@ -79,4 +86,4 @@ writeOut('concursos.json', {
 }, { compact: true });
 
 const known = rows.filter(r => r.price !== null);
-console.log(`concursos: ${rows.length} open on ${todayIso} (of ${stats.procedures} procedures, ${stats.attached}/${stats.changes} changes joined), ${known.length} with a base price, ${Math.round(known.reduce((t, r) => t + r.price, 0) / 1e6)} M€; notices up to ${newest[year]}.`);
+console.log(`concursos: ${rows.length} open on ${todayIso} (of ${stats.procedures} procedures, ${stats.attached}/${stats.changes} changes joined), ${known.length} with a base price, ${Math.round(known.reduce((t, r) => t + r.price, 0) / 1e6)} M€; notices up to ${newest[year]}; days for proposals: median ${windows.national.median} (p10 ${windows.national.p10}, p90 ${windows.national.p90}) over ${windows.national.n} procedures.`);
