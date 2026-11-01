@@ -53,7 +53,7 @@ const STEPS = [
   { script: 'parties.mjs', args: [], required: true, outputs: ['parties.json', 'deputies.json', 'logos'], what: 'parties, deputies and seats (parlamento.pt: Informação Base + Composição de Órgãos)' },
   { script: 'votes.mjs', args: BIG, required: true, outputs: ['votes.json', 'activity.json', 'percurso.json'], what: 'initiatives and their votes (parlamento.pt: Iniciativas)' },
   { script: 'budget.mjs', args: BIG, outputs: ['budget.json'], what: 'State Budget figures (Parliament votes + Eurostat/dados.gov.pt)' },
-  { script: 'amendments.mjs', args: [], outputs: ['orcamento-alteracoes.json'], what: 'budget amendments by party (parlamento.pt)' },
+  { script: 'amendments.mjs', args: [], outputs: ['orcamento-alteracoes.json', 'orcamento-alteracoes'], what: 'budget amendments by party (parlamento.pt)' },
   { script: 'contracts.mjs', args: BIG, outputs: ['contratos'], what: 'public contracts (Portal BASE zips, monthly refresh)' },
   // The pages and figures built from the same zips (same VP_CACHE_DIR, same bytes). Writes web/public/derived (outside this folder swap);
   // only the receipts of its zips come here, so their raw copies are kept and archived.

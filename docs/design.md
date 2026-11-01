@@ -645,6 +645,12 @@ Moving between **screens** is never a tab: it is the strip (§6.4). A section's 
 **Long lists get filters, not new pages.** Over 10 rows: a search box plus the list's own filters, options in the file's own words
 with their counts, and "N de M" when filtered.
 
+**A long list inside a fold** (Orçamento's amendments, 1 Nov 2026: 2,193 rows) keeps the same `.filter-bar` + `vp-filter-sheet`
+inside its `.panel`, **not sticky** (the fold is short-lived), then `.hits` and `.items` rows that open in place. Its rows load
+only when the list opens ("A carregar…" while they come; if they fail, the list says so and shows what the page already has).
+A vote inside an opened row, or in a fold of its own (the Conta Geral do Estado, after «Quem aprovou»), uses the «Quem aprovou»
+columns: the column's square and its word (A favor · Abstenção · Contra), each party a `.ptag` in seat order.
+
 ### 7.4 Numbers
 
 | Class | What | PC | Phone |

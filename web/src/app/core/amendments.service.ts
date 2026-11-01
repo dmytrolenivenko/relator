@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, of, shareReplay, tap } from 'rxjs';
-import { AmendmentsFile } from './models/amendments.models';
+import { AmendmentsFile, AmendmentsYearFile } from './models/amendments.models';
 import { ProvenanceService } from './provenance/provenance.service';
 
 /**
@@ -18,4 +18,23 @@ export class AmendmentsService {
     catchError(() => of(null)),
     shareReplay({ bufferSize: 1, refCount: false })
   );
+
+  private readonly years = new Map<string, Observable<AmendmentsYearFile | null>>();
+  /**
+   * One year's amendments not approved (`others.file` of the main file, ~2 MB): fetched only when a reader opens the list, once.
+   * A missing or broken file gives null, and the list shows the approved ones only, as before.
+   */
+  others(file: string): Observable<AmendmentsYearFile | null> {
+    if (!/^orcamento-alteracoes\/\d{4}\.json$/.test(file)) return of(null);
+    let o = this.years.get(file);
+    if (!o) {
+      o = this.http.get<AmendmentsYearFile>(`data/${file}`).pipe(
+        tap(f => this.provenance.register(f.sources)),
+        catchError(() => of(null)),
+        shareReplay({ bufferSize: 1, refCount: false })
+      );
+      this.years.set(file, o);
+    }
+    return o;
+  }
 }
