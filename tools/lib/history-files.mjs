@@ -17,7 +17,7 @@ import path from 'node:path';
 
 export const DATA_FILES = [
   'parties.json', 'votes.json', 'deputies.json', 'activity.json', 'percurso.json',
-  'influencia.json', 'registo-ue.json',
+  'influencia.json', 'registo-ue.json', 'plenario.json',
   'budget.json', 'orcamento-alteracoes.json', 'concursos.json', 'contratos/index.json',
   'flags.json', 'derived-sources.json'
 ];

@@ -1,7 +1,8 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
-import { EMPTY, catchError, of, switchMap } from 'rxjs';
+import { EMPTY, catchError, of, switchMap, take } from 'rxjs';
+import { AnswerDocsFile } from '../../core/models/deputy-activity.models';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { LoadErrorService } from '../../core/load-error.service';
 import { noIndex, pageTitle } from '../../core/page-title';
@@ -181,9 +182,20 @@ export class DeputyComponent {
     if (t) this.open.set(t.key);
   }
   readonly openTile = computed(() => this.tiles().find(t => t.key === this.selected()) ?? null);
+  /**
+   * The answers' documents (PDF links, deputados/respostas-documentos.json): asked for the first time a question list opens,
+   * so the other lists never load them. Absent file → the rows show no links.
+   */
+  readonly answerDocs = signal<AnswerDocsFile | null>(null);
+  private docsAsked = false;
+  private readonly loadDocs = effect(() => {
+    if (this.selected() !== 'questions' || this.docsAsked) return;
+    this.docsAsked = true;
+    this.activityService.answerDocs$.pipe(take(1)).subscribe(f => this.answerDocs.set(f));
+  });
   readonly openRows = computed(() => {
     const key = this.selected(), a = this.activity(), s = this.shared();
-    return key && a && s ? rows(key, a, s, this.votesByIni(), this.iniCommittee()) : [];
+    return key && a && s ? rows(key, a, s, this.votesByIni(), this.iniCommittee(), this.answerDocs()) : [];
   });
 
   /** Age today, from the biography's birth date (whole years). */

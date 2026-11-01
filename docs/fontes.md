@@ -179,6 +179,18 @@ linked and counted once.
 Not included: plenary votes of other phases (final overall vote, especialidade), and projetos de resolução voted only
 in the "Votação Deliberação" phase.
 
+**Atividades, besides the hearings** (`lib/plenario.mjs`, `plenario.json`): `AtividadesGerais.Atividades[]` of type MOC
+(motions), PRG (Government programme), ITG (interpelações) and OEX (elections and designations to bodies), copied as written.
+Date = `DataAgendamentoDebate`, else `DataEntrada`. Motions in the XVII legislature carry no vote line (`detalhe` null), so no
+party position is shown; the elected are named as the file writes them (the party only when it is in the name) and never
+matched to anything. `Relatorios[]` is read elsewhere (budget side).
+
+**Perguntas e Requerimentos, by recipient** (`lib/respostas.mjs`): one count per question × `Destinatarios[]` entry, grouped by
+the exact `nomeEntidade` (spaces trimmed only). Withdrawn and returned (`retirado`/`devolvido` = "S") left out. Deadline =
+`dataEnvio` + 30 days (the Regimento's answer period), + `prazoProrrogacao` when `prorrogado` = "S" (an extension without days
+leaves the deadline unknown). The file lags Parliament by weeks, so "deadline over" is judged on its newest `DtEntrada`, not
+today. Answer PDFs: `respostas[].ficheiroComTipo[]` (type "Resposta" or "Anexo", official link).
+
 **Limits, said plainly:** a vote is not always a conviction (party discipline, procedural tactics); only parties in
 Parliament's group list can be scored.
 

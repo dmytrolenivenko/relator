@@ -5,8 +5,10 @@
  * (Audiências), whose opinion they asked for and received (pareceres), and which initiatives were open to public
  * consultation (apreciação pública), in the current legislature. The Influência section of the site, until the lobbying
  * law's own lists exist (Lei 5-A/2026: the RTRI from 1 Jan 2027).
+ * Also web/public/data/plenario.json, from the same Atividades download: motions, the Government programme, interpelações
+ * and the elections to outside bodies (AtividadesGerais.Atividades[], lib/plenario.mjs), shown on /votacoes.
  *
- *   ar-atividades    Assembleia da República · Dados Abertos · Atividades (Audicoes, Audiencias)
+ *   ar-atividades    Assembleia da República · Dados Abertos · Atividades (Audicoes, Audiencias, AtividadesGerais)
  *   ar-atividade     Atividade dos Deputados (only the committee names: CmsAb → CmsNo)
  *   ar-iniciativas   Iniciativas (PedidosParecer, PareceresRecebidos, apreciação pública, the hearings each one cites)
  *
@@ -29,6 +31,7 @@ import {
   COMMITTEE_RULE, CONSULTATION_RULE, GROUP_RULE, HEARING_RULE, OPINION_RULE,
   committeeNames, fromInitiatives, hearings, initiativeIndex
 } from './lib/influence.mjs';
+import { ELECTIONS_RULE, MOTIONS_RULE, plenaryEvents } from './lib/plenario.mjs';
 
 const MAX_UNREADABLE = 20;
 
@@ -58,7 +61,10 @@ const docs = lawDocuments(ini.data, codes);
 const lawVote = lawVotes(ini.data, codes, parseLine);
 const diplomas = diplomasByInitiative(Array.isArray(dip.data) ? dip.data : Object.values(dip.data)[0]);
 
-const unreadable = [...audicoes.unreadable, ...audiencias.unreadable, ...fromIni.unreadable, ...lawVote.unreadable];
+// Motions, the Government programme, interpelações and elections to outside bodies (lib/plenario.mjs): plenario.json, for /votacoes.
+const plenary = plenaryEvents(atividades.data);
+
+const unreadable = [...audicoes.unreadable, ...audiencias.unreadable, ...fromIni.unreadable, ...lawVote.unreadable, ...plenary.unreadable];
 if (unreadable.length > MAX_UNREADABLE) {
   throw new Error(`Influência: ${unreadable.length} records cannot be read (limit ${MAX_UNREADABLE}): ${unreadable.slice(0, 5).map(u => `${u.kind} ${u.id}: ${u.why}`).join('; ')} — the format may have changed. Nothing published.`);
 }
@@ -134,6 +140,22 @@ writeOut('influencia.json', {
   ...(unreadable.length ? { unreadable } : {})
 }, { compact: true });
 
+// A small file of its own: /votacoes reads it without loading the whole of influencia.json.
+writeOut('plenario.json', {
+  generatedAt: new Date().toISOString(),
+  legislature: atividades.legislature,
+  sources: [atividades.receipt],
+  src: {
+    motions: fact(null, 'ar-atividades', 'AtividadesGerais.Atividades[] (Tipo MOC, PRG, ITG: DescTipo, Numero, AutoresGP, TipoAutor, Assunto, DataAgendamentoDebate, DataEntrada, VotacaoDebate[], Publicacao[], PublicacaoDebate[])', MOTIONS_RULE).src,
+    elections: fact(null, 'ar-atividades', 'AtividadesGerais.Atividades[] (Tipo OEX: OrgaoExterior, Assunto, Eleitos[].nome, Eleitos[].cargo, Observacoes, DataAgendamentoDebate, DataEntrada, Publicacao[])', ELECTIONS_RULE).src
+  },
+  motions: plenary.motions,
+  elections: plenary.elections,
+  ...(plenary.unreadable.length ? { unreadable: plenary.unreadable } : {})
+}, { compact: true });
+
+console.log(`plenário ${atividades.legislature}: ${plenary.motions.length} moções, programa e interpelações, ${plenary.elections.length} eleições e composições de órgãos ` +
+  `(${plenary.elections.filter(e => e.elected.length).length} com eleitos no ficheiro).`);
 console.log(`influência ${atividades.legislature}: ${audicoes.rows.length} audições, ${audiencias.rows.length} audiências, ` +
   `${fromIni.opinions.length} iniciativas × comissão com pareceres, ${fromIni.consultations.length} apreciações públicas, ` +
   `${Object.keys(outcome).length} leis com documentos, votações ou diploma; catálogo: ${catalogue.error ? 'não verificado' : `${catalogue.pages.length} conjuntos, ${catalogue.unknown.length} novo(s)`}` +
