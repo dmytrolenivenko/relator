@@ -1,4 +1,4 @@
-import { DeputyActivity, SharedActivity } from '../../core/models/deputy-activity.models';
+import { AnswerDoc, AnswerDocsFile, DeputyActivity, SharedActivity } from '../../core/models/deputy-activity.models';
 import { SourceRef } from '../../core/models/party.models';
 import { Vote } from '../../core/models/vote.models';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
@@ -71,7 +71,24 @@ export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
  */
 export type IniCommittee = ((iniId: string) => string | null) | null;
 
-export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, votesByIni: Map<string, Vote>, iniCommittee: IniCommittee = null): ActivityRow[] {
+/**
+ * The links under a question: each answer document as the file names it ("Resposta", "Anexo"), with the recipient when the
+ * question went to more than one, numbered when one recipient sent several of the same type. Official links only.
+ */
+export function answerLinks(docs: AnswerDoc[] | undefined, recipients: number): { text: string; url: string }[] {
+  if (!docs?.length) return [];
+  const total = new Map<string, number>(), seen = new Map<string, number>();
+  const kindOf = (d: AnswerDoc) => `${recipients > 1 ? d.to : ''}|${d.type ?? 'Documento'}`;
+  for (const d of docs) total.set(kindOf(d), (total.get(kindOf(d)) ?? 0) + 1);
+  return docs.map(d => {
+    const k = kindOf(d), n = (seen.get(k) ?? 0) + 1;
+    seen.set(k, n);
+    const name = (d.type ?? 'Documento') + ((total.get(k) ?? 0) > 1 ? ` ${n}` : '');
+    return { text: `${name}${recipients > 1 ? ` (${d.to})` : ''}${d.date ? ', ' + ptDate(d.date) : ''}`, url: d.url };
+  });
+}
+
+export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, votesByIni: Map<string, Vote>, iniCommittee: IniCommittee = null, answerDocs: AnswerDocsFile | null = null): ActivityRow[] {
   const ofIni = (iniId: string) => iniCommittee ? { committee: iniCommittee(iniId) } : {};
   const named = (committee: string | null) => ({ committee });
   switch (key) {
@@ -99,6 +116,7 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
         ).join('; ') : ''),
         badge: q.answered === null ? { text: 'Ainda não consta do ficheiro de Perguntas e Requerimentos', tone: 'muted' as const }
           : q.answered ? { text: 'Com resposta', tone: 'ok' as const } : { text: 'Sem resposta registada', tone: 'no' as const },
+        links: answerLinks(answerDocs?.docs[q.id], q.recipients.length),
         date: q.date,
         facets: {
           kind: q.kind,

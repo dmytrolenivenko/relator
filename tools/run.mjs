@@ -63,7 +63,7 @@ const STEPS = [
   { script: 'summary.mjs', args: [], required: true, outputs: ['summary.json'], what: 'site summary (no download: reads the files above)' },
   { script: 'glossary.mjs', args: [], required: true, outputs: ['glossary.json'], what: 'glossary (parlamento.pt glossary page)' },
   { script: 'deputies-activity.mjs', args: BIG, required: true, outputs: ['deputados'], what: 'each deputy\'s activity (parlamento.pt: Atividade)' },
-  { script: 'influence.mjs', args: BIG, outputs: ['influencia.json'], what: 'Influência: hearings, audiences, opinions, consultations' },
+  { script: 'influence.mjs', args: BIG, outputs: ['influencia.json', 'plenario.json'], what: 'Influência: hearings, audiences, opinions, consultations; motions and elections (plenario.json)' },
   { script: 'eu-register.mjs', args: BIG, outputs: ['registo-ue.json'], what: 'EU transparency register' },
   // Plain-language summaries of law texts (E3), made by AI and checked in code. Last: nothing reads them, and a first fill
   // waits for a Message Batch. The only step that gets the API key (`keys`); every other step runs without it.

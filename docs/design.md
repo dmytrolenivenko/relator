@@ -537,7 +537,11 @@ Every block shows under every filter: an empty slice says so and never disappear
 `/entidade/:nif`.
 
 **A Parlamento list screen** has the strip, then the key numbers, then the weekly chart (`.wk-*`), then the filter panel, then
-`.items` rows grouped by month, then "Mostrar mais".
+`.items` rows grouped by month, then "Mostrar mais". Records that belong to the screen but not to its list sit after it as
+`details.fold`, closed, untouched by the list's filters: Votações ends with "Moções e programa do Governo" and "Eleições e
+composições de órgãos" (`vp-plenary`; under a theme they give way to one line, as they have no committee), Deputados with
+"Respostas às perguntas dos deputados" (`vp-answers`: a plain table by recipient, alphabetical, numbers right-aligned, no bars
+and no colour, so it never reads as a ranking; on a phone each row is the name over one line of numbers with their words).
 
 **A detail page** (party, deputy, vote, initiative, entity) has the trail back, the identity, the key facts (`.strip.facts`),
 then sections (`.section-head`) of blocks without boxes: a small heading over a thin rule, two side by side on a wide screen.
