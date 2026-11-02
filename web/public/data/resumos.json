@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-01T18:30:02.703Z",
+  "generatedAt": "2026-11-02T13:03:06.693Z",
   "legislature": "XVII",
   "sources": [
     {
       "id": "ar-iniciativas:451bedc3484e",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=zkr6SPodAwpHukvJTHvybdk%2b%2feVwgK40%2bCcy3euKLNW7keIf6T89oaqdY1oFaSDKgcfkWP9NkFcd7wdRdOETLVAEU8RzIAldVS%2by0RDiapsDq8DSre0HSOD%2biXmfA4tUFojEgTjLjfG9e2b1dOgU%2fHNPtZPZ8v4q2FtHJY50j3rdejEu3u%2bbyu%2fGxJXXNj4SZbi62lF8ftOP2IVnCQ91Sa4frdMtwVeaQbF6Qv6PjjCm%2fcM1fB2aPTISm79Rnej5uyX2sRxz5gixjQpBn4UKOXGUqy7SLKYdF9erjpa3UQhbk%2bRvKm1MuBErR3xkj2QOsBDdayxPjhU5%2fZ%2bKMQ%2bjWIHmdwRWJWyr8Wk0YcY9IOU%3d&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=YYHDuoKQq8OA5VXy0zyL%2b8qpG2EdTLKcfujuTyhWoE7%2beAUzQTTjDAEfqWxYLAhCE4%2bHyiIwtVz2J1cCxhvXCCt33TA30gc5lHVkVk1suDh2v%2fachB4xCfrRhZBYkYAry4r9BWp7x7i7r8Wl8%2bHVuA7dXRQDzxPxa2I8s1e3%2bapwmjt65A9y3d74eJ2z7P5HHYbF1JSlahwpTagD8B9c5s4MCVFvt6y58mynvQHtwsu3sP8iT%2f3VwI5YC54%2fC2FY0C%2bNv3QVRetKsTIAZJ5zg1aE1S5l8tXMolQi%2bWTZsWMMkDzsy9ajLbd3oVhsCT0woYxnjCn2jRypttXSyoQvv%2bLsvk1VAYkvUJoCYoLnX9Y%3d&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -14,7 +14,7 @@
       "copy": "data/raw/451bedc3484e-IniciativasXVII_json.txt",
       "bytes": 103035286,
       "sha256": "451bedc3484e4b01fdc9061b3433c4fc0ba6a9eab41110961019e60f7ddf09af",
-      "fetchedAt": "2026-11-01T18:22:40.018Z"
+      "fetchedAt": "2026-11-02T12:59:39.673Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",
