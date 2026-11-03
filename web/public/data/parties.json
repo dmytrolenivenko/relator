@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-03T12:31:08.166Z",
+  "generatedAt": "2026-11-03T20:04:42.487Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
@@ -27,7 +27,7 @@
       "id": "ar-base:2a77bcb13642",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=4%2f%2bST%2bf0bK72hjqa7%2b8zBGgw4ogul%2fqVpMxHLf3ZW6GXfptia%2bqvuX2UExiZdcIy%2bW5ywzKUheHyMqgrGRc%2fp%2f96R8LkxUR3hA%2f5PX6D1bwjUGmz%2b0xQca8ghRLlJAF6RhfAbffPq5KMmrIM2R467RyarIbXjncDIFmb%2fQgh8pKfdAyhBKi9L3UN69yGTwlUCDaMtND7z2IfjxUNsEoCRvN1Jk8kFQuz9c%2fOEZTdaYtl3TENmWnuq86nw%2fwQZNzFtERI4T2CvSloDejswJj7s2Di2hnOnoRa2S8TyZz8alp%2fEIvZkrAYWA7zz8GXFo6RS%2ffigW40aVWP7cD2YO4GW48HVUb1aRLqVo2GVIK5%2fb75n1vnr750yjh8sPYjXU8qjbP0A4BT5Or3Iiknopztp1959mvZD1WdjGkDbjtMrW4%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=QUQtaCaokFEubvztWm%2fJdJbG1Zyo9xEJERW7ox2XDTwxzE8y5YWWcVWJg8hnPVWCRToXadFKS8TEB7ZUhRMNECihh2fnfzUcGuuS9TcrABRBJygNo9t79jX2%2bJHgXOu%2bWSZh51na9Z2DvOv3cevnGYz39NYmwggFyVDJBfZDgJOnOBGMQOiwf6oiDWeOeaMLiDpfSF0AvUuv9iADASbUQfapyyxbrApSIQY9QQUx%2bGYo77Zi28caXpeFNCHzNExM1Hv96JP3%2fvOuXrJb%2fTFSj47WgBaocZcz1dnScpAs5TKsk882CtptzX1rB5gu2ehd4cKIuSauW7KYzXkhhe6O02gpgqBhcolnVRz3vZJGVEP06LLyGWzwmxohlcKAfwNS4z%2fRJJrQdRrx2HorzfhEPg%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -35,13 +35,13 @@
       "copy": "data/raw/2a77bcb13642-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "2a77bcb13642eb08b245f2d7ed718d56dccd4ae6530beb498e743e8020bde13b",
-      "fetchedAt": "2026-11-03T12:30:58.988Z"
+      "fetchedAt": "2026-11-03T20:04:36.612Z"
     },
     {
       "id": "ar-orgaos:6c15aa3d9907",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=ANPkpv%2faxHUjvhPMGieVEzfu%2fG33Z9pzmrrrbavjYp%2bkPOU7sA3fizosrMa3GiSMGWe8Zkra%2bWs2T3oVsZeXK2RG4xS1uYEwAoVhFhhoh%2fapHhUGSI0mu%2fCA51HmaxRnbf3aqU6LOHifsfCNEB%2bQFnSQBb%2fEOGwyd0T4VoeOl5xIpJcAjWyrdEX2kIIJNiJe3eKDzR6z0q4XGuCekWye57PzoNj4Aq8KpvToe3ZSdXP6gfm%2be4NhCcQzRwKmvuSgWn%2blQbDQA6yz9lRuNQg81vXefwDV9JUnF0UIhpe%2b0MCt9%2bAganwM0NSBCH5tjNEm4cuBPI8Gs6bc8zMPfyqknep%2bQbSaqvEml0195INLpl09F8bjoTjfIkvbH%2fzkV8yH3R4U7A4fAbpC7bXeEuFzBQwfHRd1WBTOBmWfETxBAnw%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=R9ABQDseext5MYwxpcEOeN2Jk2G8ziRPiB9zCXGDBb323mt1tJgnvvWI2uOxKdFQP4qOoYto2A0%2bKzIs0RNLiVs5a02yhmbrWhy9tp4wMdEG8SUGDJEAH6CPJ9JqlNFE%2bIvbIuA8EcHokD76kKcR2hJ7ECh4CMacmD9ROn3%2bGhC2b1ryRNK0YI6brJm9QRmI%2ffPboFVKJB%2fFpDEJq6xI5TQRJZ%2fEZWAx37RfRQECFoNo0mdt38tzLSyL20pU9%2bA2sfz%2fxTZ5mMe%2fI6KCM12QJ0OGZ8X0j%2fZxK%2bioSaQZsNaPZc19CrFTR5c1ZX6aBRNzKBnYAfAoSVs6REkes5KUbtDNDkjmYp%2fUtRffjqZbRo4qdBMK8OWI77r3P6klcc%2bcQNsRUQzpOkECaxiwnXnBH4qGfAqcJSGBCzqDlFrIm5g%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -49,7 +49,7 @@
       "copy": "data/raw/6c15aa3d9907-OrgaoComposicaoXVII_json.txt",
       "bytes": 5323444,
       "sha256": "6c15aa3d9907d38e43f7f76442ff9ccddcc239e2602776e8526f1e844acc2bbf",
-      "fetchedAt": "2026-11-03T12:31:08.062Z"
+      "fetchedAt": "2026-11-03T20:04:42.387Z"
     }
   ],
   "parties": [

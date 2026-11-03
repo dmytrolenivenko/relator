@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-03T12:34:18.842Z",
+  "generatedAt": "2026-11-03T20:08:57.001Z",
   "legislature": "XVII",
   "sources": [
     {
@@ -14,7 +14,7 @@
       "copy": "data/raw/85ada2121e94-IniciativasXVII_json.txt",
       "bytes": 103089026,
       "sha256": "85ada2121e94f7779b26ecab12a7ac537c88fcdda35cb6e2bcd2f040acd4ce68",
-      "fetchedAt": "2026-11-03T12:31:45.930Z"
+      "fetchedAt": "2026-11-03T20:05:10.604Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",
@@ -99442,11 +99442,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r7",
       "instruction": "Tipo de iniciativa: Projeto de Lei. Este texto tem 10 páginas (texto curto). Escreve 2 a 5 frases, no máximo 51 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-03T12:34:18.838Z",
+      "checkedAt": "2026-11-03T20:08:56.996Z",
       "failed": [
         "lista de artigos numa frase: \"Os artigos 7.º a 10.º, 12.º, 18.º, 20.º, 29.º-A e 38.º do De\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "377202": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59305a446b7a5a5441304c544d344d6d4d744e4749354f5330344d5755314c544a6c596d5a6a596d56694e474e6b4e69356b62324e34&fich=64d93e04-382c-4b99-81e5-2ebfcbeb4cd6.docx&Inline=true",
