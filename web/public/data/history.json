@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-04T12:50:23.069Z",
+  "generatedAt": "2026-11-04T20:31:12.021Z",
   "publicUrl": "https://arquivo.relator.pt",
   "rule": "Cada data é um dia em que os dados publicados mudaram. Em <publicUrl>/history/<data>.json está a lista dos ficheiros desse dia, com a impressão digital (SHA-256) de cada um, e os números do dia (\"pulse\"); cada ficheiro está em <publicUrl>/history/files/<sha256>.json (guardado uma só vez, mesmo que se repita em vários dias). Dias guardados antes de 2026-10-28 têm os ficheiros em <publicUrl>/history/<data>/<ficheiro>. Guardados num arquivo com uma regra que impede alterar ou apagar ficheiros.",
   "dates": [

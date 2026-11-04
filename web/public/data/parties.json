@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-04T12:41:18.167Z",
+  "generatedAt": "2026-11-04T20:22:55.997Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
@@ -21,13 +21,13 @@
       "copy": "data/raw/9910e4d72083-tc-partidos.html",
       "bytes": 61810,
       "sha256": "9910e4d72083ebd066dc67bd282188ada213ccdc25e45d67b459b3c70bc4f00c",
-      "fetchedAt": "2026-11-04T12:39:30.641Z"
+      "fetchedAt": "2026-11-04T20:22:17.737Z"
     },
     {
       "id": "ar-base:a2af28e900a6",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=3jRN5sUlyRZyZHfOAEjFkmacMVobdwYv7vGZbIfGvFO0GfFrhYbYCUk41iRJdQazL6JSwKqX3Ce0c%2bUaQGWW9tlz1tzw2eHi6dptalTegOUBVfeGIW7JyY0c08OCLrZgZCcBeMbKx%2bMfRhAsdeeYx2onlq%2f5EceJUYN%2bLxNDX8Jilju715tDMZU3DaSA4VuBfokQvB%2f2uUcgbN2vwzDq88P8XSl9xJJQUSo7zbTEIaftnBwa9eXTH%2fhtBlNSRd83VXZ4qblTt%2bMWOcVEoiZzINivV%2fiBdBpQwQHlhGBy2worm6zS6u89EaSzYk0%2frwMzu5p9EfgL3gqPVYZTg3ybJFHY%2fjH6wA9hGCMgKA4MD5LxlLirsNQoU%2bvPnrk6su3xPNN4H%2fpeXvZcrfN7%2fDCldg%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=XSYihau97bF2AvBCO2GAlLu4%2fpdMemx9F95FRDzeLblox1AEBqbSqLXac7N4q4DwMXyJXhONU1qvzeuoKXwBv6dPBhHdQPdi6ZFSaxPB6jGJPPytjsA%2bAaC%2b6SVam3SBBVXhiJA%2bcaHAxVvpgLpFuO6hM2pANN8DzrcHbtJTLwOgVSucN0Lwk0eJZr4EE3KKygsopq4cPSCZBNlJe0%2bH%2bCGtLQRNXOMZJhVyBcANCMV8DjjxwjngOLwJoC%2fWvEgF6ev3%2fNbV8HANUha%2f5DkFCU45YUSMhCQ3nSxDfKLS5r8ctcMGANQkie0kIoZwjoRAw9aZ8mSTXvsaHm4kX16xFwgTPX6pLrjaF4WmCeEod2sjRduAbhjDJh5xBYQMHELY&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -35,13 +35,13 @@
       "copy": "data/raw/a2af28e900a6-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "a2af28e900a6f29e17679ab7d25bf7625c4571c189e8a368dd71aa5ef8526abb",
-      "fetchedAt": "2026-11-04T12:39:36.707Z"
+      "fetchedAt": "2026-11-04T20:22:24.749Z"
     },
     {
       "id": "ar-orgaos:48bbe0728fba",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=Ij5YTj10MqP2rs5M8Jo51PPBQmqG5164swdT%2fEPgxjszlkD7D%2bQl1SJZKdKpuHcLL9Dif2kK72NYicils2wf8B4qs22KR1HFXBtnuWEojt%2fr5Ch2%2fElARedM81Ggam1gEmVq2Nx2zYM7CxH3EBHqEgAcojX%2bNUoMbliKa5UOwqrC0u9H2pUHdMpmPjeohM8LjoKKbtm8YKi8ThySdFbIyWelpCQLAgxjEEnRSSHcrpHkNAmSJhRFfNsuFjQvIc%2byIshgJztVNC35zZblF3ZF5hDsQgFjdNZDRoBcWRGRIQRO747RQgiew3F7biMBc35rAcJ1G3wssvzrxvWUDujX4E88WanlEAH2Bk4VA%2bDvfdGagnrvD2HMjsGHNUc1aE4Z3wp5dweDNiChs2BPonT6BTanHFwrmTy3U5py6%2bSrz44%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=emUNW%2fW2ExqLlyXqv9Ved3mpTC8sVPCjCUz49OHE8YU2Ks6EB26XMV0XKMEYYdK25iBUGRoQpoeYpwCvAeWPjnIgtIthjz3QZNaKlGWRg%2b5d9K0jH%2fueJBKML9kBxduHPj%2fT2o1026VEw7ECTrrXaC8cFZMuylNUWo0mo2S1%2b5w8du%2fFxNAHOCL5hLESJmsszh44faTy%2b%2fyyisRU9LO0jF9dWdIWbuKVYEtCgH4Rmb3p3PpbiF%2f62tphw8PkEXjm0aoGH%2fJfzR%2bOcb9lIr5st5SS9XZyH6ixaTVd0kufoHfG4C5pRkRAJKsrBA79Bh0KdHyN0l5jlt8%2bQLjsPsfBEpAe5p%2fx%2b6xu%2fNqmrFrPeFY9naE%2bc5k0BG1Msp8tw9Huhlcg3Dq2if7Tj3Y53u8OWah%2fEH0crp24oho%2bWOoyZRw%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -49,7 +49,7 @@
       "copy": "data/raw/48bbe0728fba-OrgaoComposicaoXVII_json.txt",
       "bytes": 5323899,
       "sha256": "48bbe0728fbaa34853a48705838f60894ed2e976235367107fd1b1473d645725",
-      "fetchedAt": "2026-11-04T12:40:54.994Z"
+      "fetchedAt": "2026-11-04T20:22:32.820Z"
     }
   ],
   "parties": [
