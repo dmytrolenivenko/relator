@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-04T20:30:48.186Z",
+  "generatedAt": "2026-11-05T12:53:40.284Z",
   "legislature": "XVII",
   "sources": [
     {
-      "id": "ar-iniciativas:cc27b5d44721",
+      "id": "ar-iniciativas:9d3dc0156641",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=%2fLB4NlJpnQIh3lorHBqFEp4YSd5eO4R16bkfyNZ0i%2fdyuJBY3sc%2f4uLuNo%2f09%2bj0IEt%2fXDayOlHpw5jnRlmwSPtB%2fFkRDBRGg9kRJm9pQHTau%2b1Svth%2fj6IfsoWIW1%2b0JkyrKiJF27TYmF7NwTRbWJRSazAg9%2fqK0R47TDxl1Hq18fZQTkqZmAR0NzY39K3K05EY2JokaJxezB4NhBLddp35IFYHh4ODydZkYo8J%2bki2isjSIiWNqlru%2bY%2fJ5kJ3x4S7IsKLaZLen8%2f3dXXz%2beXpD51RFF7cMZ3im4%2fREZTxGqsjw8bNsO8nkZ%2fXgZ8R6xmj3gceSyAdU17Rxye62uOgAvZOWTb5OrZznAhVKE6y9vnJ8N01Z1bNvMXkkD5Y&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=r632EMGhnpkvkU%2fxv3NQexzEA97CI88hQetI9y3Qe9ZBQW%2fGnlu2eLeO4YqxPYlc7FqT48UbCh9LKF1OvhxpVFMzTAMCaShnqmAtq%2bAhnCMmIB221ybH0PvhDUzuxUzbXaO2VYT1qWVj%2bH5Fid1DoPIpX07jURu6w9OHbkEDXnVGQ%2bSkeD%2bJEcZE8Cl945BJiogpKjSrUu1tOtfIW4FUa8NXmhLRuZeKwKbYpRd9zqQwtrnMUao17ogRehjpfDpYBs4TTUkkiSeHDdp%2bJbfPwskAfUwocYOVUlX2YtfpaiXaOnac1DYHh0JU8tkJvISRut2DrjaJqN25ncNW%2bqpIQdC7QMGvOPjw0MhCH%2f66n2I%3d&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "IniciativasXVII_json.txt",
-      "copy": "data/raw/cc27b5d44721-IniciativasXVII_json.txt",
-      "bytes": 103144587,
-      "sha256": "cc27b5d44721a034df1f5cfaf48696a3b272c69ce65da068b91af1d6c714d6e0",
-      "fetchedAt": "2026-11-04T20:23:30.125Z"
+      "copy": "data/raw/9d3dc0156641-IniciativasXVII_json.txt",
+      "bytes": 103154691,
+      "sha256": "9d3dc0156641c33cf122120d4b81229f3c5b9c67512a2917c2f1357e88ec7a65",
+      "fetchedAt": "2026-11-05T12:51:22.712Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",
@@ -29007,7 +29007,7 @@
   },
   "src": {
     "items": {
-      "source": "ar-iniciativas:cc27b5d44721",
+      "source": "ar-iniciativas:9d3dc0156641",
       "field": "IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase",
       "rule": "Resumo automático do texto oficial da iniciativa (IniLinkTexto, em PDF), feito por inteligência artificial (Claude Haiku 5.5) antes da publicação, nunca enquanto se lê. Todas as iniciativas com texto publicado (leis, resoluções, deliberações, inquéritos, apreciações). Cada frase indica a página do PDF em que se apoia. Verificação automática antes de publicar: cada frase tem de citar o texto, cada número de uma frase tem de estar no excerto citado, e o tamanho cresce com o texto, em linha reta: cerca de 40 palavras num texto de 3 páginas, 67 em 20, 131 em 60 e 195 em 100 (a verificação aceita até ao dobro, e nunca menos de 120); a partir de 20 páginas as alterações vêm pela ordem dos artigos. Se falhar, não há resumo. Textos com mais de 100 páginas não são resumidos. O resumo deixa de aparecer quando o texto oficial é substituído. Pode conter erros: só o texto oficial faz fé."
     }
