@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-06T12:36:56.835Z",
+  "generatedAt": "2026-11-06T19:57:36.456Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
@@ -27,7 +27,7 @@
       "id": "ar-base:146e1e719e22",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=xRVm9GC4FCyLPOVMS2tJfP%2fv5NVfK0Woshua%2fZOVjizBUhZ8rqNqF0btYX0fMe7oSwKIwKTOH%2fEIOEjuDPS2sKDfRN3KPFTkaB9mxMXrTVKwtNLRLLUX74WfN%2bD8o0qsGCT7ajjqFnwcksuw53PKA4OzAg23h1JGYDgDCREBXmnGDuMeUSki9%2fbM687Bq3NNKUYEblA4D3iz4Gab8r7WRjvkkIFnL2NgQHT9DieOaWr%2b7FjW1TJ7W1L%2faEliQSleFhNVZ0CVS1x5XR4YIVvJvcxyJlkR3RJkz3RQYsmhf4zqwsOk3CkEDXD3eBI1%2bSpPVwuxEVz8bKPzl6mQhz7NnoJtwPOD09uckFoMfXFF8H9O2LElhwwCte0Tcz%2fiLnyjEsdQ07M3soG%2fHtSYO5Aopw%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=SzF%2bgckIi7Kmt5u%2fEekHr6kokSnj2HNLeRHpL%2baX7SmS1LtIggP91KzWvFtHPBnp31OqWWHli%2fwDQAsndZUYrCPkCdgu6%2f%2bPfCEguZK%2fTtn0CRqghSWbHGuFzVNe4MvadVqsXvfHUBIQAjvom%2fTEa0VfvzxIWA3iiAeSyARqnrH9sHOsgOVy080OPBjatspp%2bwIUo4h81gJYL3qB62xtamWHYQmkmFkyeRnmZ2%2be2iQCO6WM%2buT%2fU%2fx39%2f0bSPLnpbgej%2buRA2Lz9sbI8ilPBRsWgtzl2xmPr%2f0MpNa3ItgviqHwqkSqM1gqfFnnlgMM5FqMc1MFpypmuvbF1y87FOjg94ZuPVn2zY0GGVtSBhm4tX5crbuh9f45XKE0Zs5Z&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -35,13 +35,13 @@
       "copy": "data/raw/146e1e719e22-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "146e1e719e221810a0551d06c6f9ea778ef0b859973105903f98d3cd14b36b18",
-      "fetchedAt": "2026-11-06T12:36:49.287Z"
+      "fetchedAt": "2026-11-06T19:57:27.593Z"
     },
     {
       "id": "ar-orgaos:f2a03bc555db",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=fvo9XcHwmLxfA88ZSCQdKvrIiYvUA3btoPHRNfWBKkShhjxL9Z7kN0FTzaG1%2fFqr%2bDIMh3y7z6lb%2f7jWXKKfL8YPFGYFOHjLdZNYIh0axLuj1c9BzueMPnwWZ5HMB9fqHb9fhFNnT4jy%2ffVehHsy2Ki9AuN1jYziez%2b0xJ5%2b43yq5CF%2bG41rVx86pAN4SlMikB6g8e4Up6VPZCwr%2f2NA0qwcnNYzVWCC9HXYc4V8fsoJr8EdJhQ7%2fnyNg65ZGbYW7qTYQxfDIv5by5ClpnwMDaVGmr93a%2fAPfxDhRsyWvMEa07bbWnIJbN6dVk6DSdYYCS34kNDXzLyuYM61hshuM%2bnIu4EBsNAQKHyYJXvfEU0SSlfvEqileyfL0%2bayzTCpIJZiXhtlh0exacdjvrAmWxA4fC07l%2fQsJthjm8tSNcQ%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=U9kSFqkz6aD2TmhgovZRN9qL%2fY13KCx8r%2bysHfAX8KR8OqYtovhGnqlHBdEdk6kHomdjPxkSmIfElrGPFvkvvdxwsUu9PluI4Ni%2frqiS8pCfmMmF%2btDbo3%2f6ySmzhgF%2b3yGTnMlORbjjnj7YdcWibcDhEZNZyOtKUtZUrIUvGJGjbTRH4DG0WLiDu82tMih%2bNOnTBfGIn26IDwINvcGSDWWFdm8gsDlKgpfMlS50%2fb8oSc0CeOi%2f0Eq0%2boIQ9nL4E3x99GMt4kVfvMaIUc%2fbBWxLf%2fnaxjOOegGiNUO%2foTnRUVmToy3uB0Kw%2fw3dNNIf4qdhgqN%2b7b4AmHIYfo%2fbOzDG7%2bGAb3te6uJ8FC1vNYTidENwL2pMMZna%2bEo8XGQ7%2fhktExeZ1G99Tb9aBVq2%2bR0E918CNcpiK6PNxkPKzg8%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -49,7 +49,7 @@
       "copy": "data/raw/f2a03bc555db-OrgaoComposicaoXVII_json.txt",
       "bytes": 5324853,
       "sha256": "f2a03bc555dbbe62bea59af10791362278ea954d0185fecf28bc269111c2a28d",
-      "fetchedAt": "2026-11-06T12:36:56.732Z"
+      "fetchedAt": "2026-11-06T19:57:36.393Z"
     }
   ],
   "parties": [
