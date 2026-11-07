@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-06T20:00:41.836Z",
+  "generatedAt": "2026-11-07T11:36:46.469Z",
   "publicUrl": "https://arquivo.relator.pt",
   "rule": "Cópia permanente de cada ficheiro oficial de onde vêm os dados e de cada símbolo usado (os textos das iniciativas ficam só no site do Parlamento), guardada em \"original/<dia em que entrou no arquivo, UTC>/<fonte (ou logos, para os símbolos dos partidos)>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>\" num arquivo com uma regra que impede alterar ou apagar ficheiros. As páginas HTML são guardadas como texto, sem alterar um byte.",
   "files": {
@@ -61,10 +61,10 @@
     "df4efecb2b2d15a120735b0be92f45faf88cf348268c7daaf9110a64d3a72171": "https://arquivo.relator.pt/original/2026-11-01/pt2030-operacoes/df4efecb2b2d-03-datasets-operacoes-pt2030-30092026.xlsx",
     "1794f2860ff697c0262835002d08e370ac8f8a68745a53c3ac34167cdba8512f": "https://arquivo.relator.pt/original/2026-11-01/ar-glossario/1794f2860ff6-ar-glossario.html",
     "9135a36a09b4f4f0059f71b56c045b542415afc09b07e48000785b6d401a75c6": "https://arquivo.relator.pt/original/2026-11-06/ar-atividades/9135a36a09b4-AtividadesXVII_json.txt",
-    "ab51f9c877af3799eeab2838375cdc2b49e47d1c2e3b251c1920026de9f6048f": "https://arquivo.relator.pt/original/2026-11-06/ar-atividade/ab51f9c877af-AtividadeDeputadoXVII_json.txt",
-    "0988bf74a3e61f76eedc74da382d4308cc6f3da50923e8c7ea247fa81729aeaa": "https://arquivo.relator.pt/original/2026-11-06/ar-diplomas/0988bf74a3e6-DiplomasXVII_json.txt",
+    "ca1066f23b1bda7007a51ff8106d549e6e4b93cdea49c93cefbc429ec208b31d": "https://arquivo.relator.pt/original/2026-11-07/ar-atividade/ca1066f23b1b-AtividadeDeputadoXVII_json.txt",
+    "efe20076183fa619691402f3cad00c1809321795621095f1358f8d9c733436e9": "https://arquivo.relator.pt/original/2026-11-07/ar-diplomas/efe20076183f-DiplomasXVII_json.txt",
     "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f": "https://arquivo.relator.pt/original/2026-11-01/ar-oe-alteracoes-2026/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
-    "2b0e56b5b8b2d9c57361329f6be8d2f9cf0b092299d038e94a1e2b3ff9574118": "https://arquivo.relator.pt/original/2026-11-06/ar-oe-alteracoes-2027/2b0e56b5b8b2-OEPropostasAlteracao2027Or_json.txt",
+    "1393501cc1a208bc635d27fca4ccdd6123dbc16dd94fd71775a4337ef8f0b7fa": "https://arquivo.relator.pt/original/2026-11-07/ar-oe-alteracoes-2027/1393501cc1a2-OEPropostasAlteracao2027Or_json.txt",
     "9910e4d72083ebd066dc67bd282188ada213ccdc25e45d67b459b3c70bc4f00c": "https://arquivo.relator.pt/original/2026-11-01/tc-registo/9910e4d72083-tc-partidos.html",
     "7136dba19ab248827b2c353aa1a94868656fb65297355bb0112bcf1ae26de30b": "https://arquivo.relator.pt/original/2026-11-01/logos/7136dba19ab2-psd.gif",
     "227a2b010c5fd893a42062cdfcf9058609a2a435ba2888171f5116486cd262cd": "https://arquivo.relator.pt/original/2026-11-01/logos/227a2b010c5f-ch.png",
@@ -748,6 +748,21 @@
       "key": "2026-11-06/ar-orgaos/f2a03bc555db-OrgaoComposicaoXVII_json.txt",
       "url": "https://arquivo.relator.pt/original/2026-11-06/ar-orgaos/f2a03bc555db-OrgaoComposicaoXVII_json.txt",
       "bytes": 165219
+    },
+    {
+      "key": "2026-11-07/ar-atividade/ca1066f23b1b-AtividadeDeputadoXVII_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-11-07/ar-atividade/ca1066f23b1b-AtividadeDeputadoXVII_json.txt",
+      "bytes": 7146697
+    },
+    {
+      "key": "2026-11-07/ar-diplomas/efe20076183f-DiplomasXVII_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-11-07/ar-diplomas/efe20076183f-DiplomasXVII_json.txt",
+      "bytes": 253489
+    },
+    {
+      "key": "2026-11-07/ar-oe-alteracoes-2027/1393501cc1a2-OEPropostasAlteracao2027Or_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-11-07/ar-oe-alteracoes-2027/1393501cc1a2-OEPropostasAlteracao2027Or_json.txt",
+      "bytes": 450033
     }
   ]
 }
