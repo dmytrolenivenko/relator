@@ -27,7 +27,7 @@ import { STEPS } from './lib/steps.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
 import {
-  eligibleScripts, reportSection, pathViolations, patchChanges, rawChanges, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from './lib/autofix.mjs';
 
 const DIR = path.join(ROOT, '.autofix');
@@ -112,6 +112,9 @@ function gate() {
   if (!pass(changes.length > 0, 'Claude changed something')) finish(false);
   const bad = pathViolations(changes, script);
   if (!pass(!bad.length, `only allowed files changed (${changes.map(c => c.path).join(', ')})`, bad.join('\n'))) finish(false);
+  // A7
+  const risky = addedLineViolations(git('diff', '--cached', '-U0', base, '--'));
+  if (!pass(!risky.length, 'the added lines reach for no process, network, environment or dynamic code, and the fix is small', risky.join('\n'))) finish(false);
   // A4
   const { missing, added } = testChanges(titlesAt(base), titlesAt(null));
   if (!pass(!missing.length, 'every existing test is still there', missing.join('\n'))) finish(false);
@@ -151,6 +154,7 @@ function checkStaged() {
   const changes = rawChanges(git('diff', '--cached', '--raw', '--no-abbrev', '-M', 'HEAD', '--'));
   const bad = pathViolations(changes, process.env.AUTOFIX_SCRIPT);
   if (!changes.length) bad.push('nothing is staged');
+  bad.push(...addedLineViolations(git('diff', '--cached', '-U0', 'HEAD', '--')));
   console.log(changes.map(c => `${c.status} ${c.mode} ${c.path}`).join('\n'));
   if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 }

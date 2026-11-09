@@ -15,6 +15,8 @@
  *       today's official file, its numbers pass lib/health.mjs against the published copy. Any rail fails → nothing is pushed.
  *   A6  A bot fix of a script that fails again within 48 hours is reverted, not fixed again. A fix that gave up waits a day
  *       (an open "Autofix gave up" issue less than 20 hours old).
+ *   A7  The lines a fix adds may not reach for processes, the network, the environment or dynamic code, and a fix adds at most
+ *       MAX_ADDED_LINES lines. Checked by the rails job and again by the push job, on git's own diff.
  */
 
 // A3: tools/lib files Claude may never change, though they sit beside the parsers.
@@ -88,6 +90,27 @@ export function patchChanges(patch) {
     out.push({ status, path: head[2] });
   }
   return out;
+}
+
+// A7: what a parser has no business doing. A heuristic, not a proof (a name can be assembled from pieces): it stops the plain
+// version of the one attack the other rails cannot see, code that passes the tests and then runs in the daily job, which holds
+// the storage and deploy keys. The size cap keeps a fix small enough to be read.
+export const MAX_ADDED_LINES = 400;
+const FORBIDDEN = /\b(child_process|worker_threads|process\.env|process\.binding|node:(?:net|http|https|http2|dgram|dns|tls|vm|cluster|inspector)|require\s*\(|import\s*\(|eval\s*\(|new\s+Function\b|fetch\s*\(|XMLHttpRequest|WebSocket|globalThis)/;
+
+/** A7: the lines a unified diff adds that a parser fix may not contain, as "path: line", plus a note when the fix is too big. */
+export function addedLineViolations(diff) {
+  const bad = [];
+  let file = '', added = 0;
+  for (const line of String(diff ?? '').split(/\r?\n/)) {
+    const f = /^\+\+\+ (?:b\/)?(.+)$/.exec(line);
+    if (f) { file = f[1]; continue; }
+    if (!line.startsWith('+')) continue;
+    added++;
+    if (FORBIDDEN.test(line)) bad.push(`${file}: ${line.slice(1).trim().slice(0, 100)}`);
+  }
+  if (added > MAX_ADDED_LINES) bad.push(`the fix adds ${added} lines (at most ${MAX_ADDED_LINES}): too big to be a parser fix`);
+  return bad;
 }
 
 /** The titles of the tests in one test file's source (`test('…', …)`). */
