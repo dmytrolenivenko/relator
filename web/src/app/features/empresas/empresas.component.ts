@@ -5,9 +5,9 @@ import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
 
 /**
  * Para empresas (docs/produto.md §4): what a company that sells to the State can use today, as the questions each screen
- * answers, plus what is planned. Footer link only. Everything is free until tested (docs/plano-dinheiro.md §9, decision 2):
+ * answers, plus what is planned. Footer link only. Everything is free until tested (docs/dinheiro/plano.md §9, decision 2):
  * no prices, no sign-up, no promise of a product that does not exist. Every card points at a live screen; the "Em
- * preparação" list names releases of docs/plano-dinheiro.md §8b, without dates. The feedback box is the entity page's
+ * preparação" list names releases of docs/dinheiro/plano.md §8b, without dates. The feedback box is the entity page's
  * (same endpoint, redacted by the Worker, nothing about the visitor).
  */
 @Component({

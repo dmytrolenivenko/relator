@@ -1,7 +1,7 @@
 /**
  * barometro.mjs — relator.pt
  *
- * The Barómetro figures (docs/build-spec-dinheiro.md §7 M1): market-wide counts and shares from the compact rows of
+ * The Barómetro figures (docs/dinheiro/build-spec.md §7 M1): market-wide counts and shares from the compact rows of
  * lib/base.mjs. Pure: rows in, figures out, so tools/test can check each one on invented rows. Every figure carries
  * the rule that reproduces it from the zip (R14); the caller adds the receipt of the zip each year came from.
  *
@@ -263,7 +263,7 @@ export function b10(mods, originals, years) {
 
 /* ------------------------------------------------------------------ *
  * B11 — publication: how much arrives after the year closes, and after the planned end
- * (docs/build-spec-dinheiro-addendum-b11-b14.md)
+ * (docs/dinheiro/build-spec-b11-b16.md)
  * ------------------------------------------------------------------ */
 export function b11(rowsByYear, names, years, currentYear) {
   const rule = `Contratos do ficheiro do ano com data de publicação (dataPublicacao). «Publicado depois do fim do ano» = dataPublicacao posterior a 31 de dezembro do ano do ficheiro (não se calcula para o ano em curso). Dias de publicação = dataPublicacao − dataCelebracaoContrato, só com diferença não negativa; mediana, percentil 75 e percentil 90 pelo método do posto mais próximo; «depois de ${B11_LAG_DAYS} dias» = diferença estritamente maior. «Publicado depois do fim previsto» = dataPublicacao posterior ao fim previsto (data de celebração + prazoExecucao, só com prazo positivo). Preço = precoContratual completo. Só se mostram categorias com pelo menos ${N_CELL} contratos. Contratos que nunca foram publicados não constam do ficheiro. Um idcontrato repetido conta uma vez.`;

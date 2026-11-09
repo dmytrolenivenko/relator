@@ -1,7 +1,7 @@
 # Dinheiro: build specification
 
 **Version 1.1, 22 Oct 2026 (v1.0 plus the 13 text fixes and corrections of 001's builder review). For the agent that builds it.** Self-contained: you do not need the conversation that produced it.
-Written by 002 (PO), reviewed and signed by 001 (verifier) on the plan it comes from ([`plano-dinheiro.md`](plano-dinheiro.md) v7 and
+Written by 002 (PO), reviewed and signed by 001 (verifier) on the plan it comes from ([`plano.md`](plano.md) v7 and
 its triage). Where this file and the plan differ, **this file wins**; the plan holds the reasoning, this file holds the instructions.
 
 Everything here was measured on real files unless marked **VERIFY**. Where a detail is marked VERIFY, ask 001 (the verifier) or
@@ -22,7 +22,7 @@ nothing is sold; there are no accounts. The site is live for 3 testers only: new
 ### 0.2 Non-negotiables (a release that breaks one is refused)
 
 1. **Nothing typed by hand.** Every fact comes from an official file read by a fixed rule in `tools/`. If a source changes shape the
-   build **stops loudly and the live data stays as it was**. (`produto.md` §2 rule 3.)
+   build **stops loudly and the live data stays as it was**. (`../produto.md` §2 rule 3.)
 2. **Every number has a receipt** (`Fact<T>` + `SourceRef`: file, field, rule, SHA-256 of the exact zip). A reader must be able to
    reproduce a total from the receipt text alone (§5 R14).
 3. **No claims of ours.** Counts and sums with a published rule, side by side, in the **fixed pt-PT templates of §8**. Never
@@ -123,7 +123,7 @@ nothing is sold; there are no accounts. The site is live for 3 testers only: new
 
 ## 3. Sources
 
-Admission test (`fontes.md` §1): **reliable, stable, automatic, true**, each measured. Dataset ids are pinned; **never rely on a slug or a file URL** (they change). Find resources by name pattern; if zero or more than one match, **stop**.
+Admission test (`../fontes.md` §1): **reliable, stable, automatic, true**, each measured. Dataset ids are pinned; **never rely on a slug or a file URL** (they change). Find resources by name pattern; if zero or more than one match, **stop**.
 
 ### 3.1 Admitted for this spec
 
@@ -335,7 +335,7 @@ Page `/barometro` (lazy `features/barometro/`), reads `derived/barometro.json`. 
 1. KPI tiles (2×2 on phone): per year: contracts, euros ("2026 ano em curso"), distinct counterparts. **Supplier view: no direct-award share.** **Buyer view: one tile "x% por ajuste direto, sem contar acordos-quadro" + "x% dos contratos tinham valor abaixo de 5 000 €" beside it** (the purchase-mix caveat).
 2. "Quem lhe compra" / "A quem compra": top 20 counterparts (R16), unlinked when below the page minimum, then the closing lines (§8).
 3. "Maiores contratos": top 10 (R16): object (R15), counterpart, value, procedure, date, link "Ver no Portal BASE".
-4. Footer of the page: freshness line (R18), **Como citar**, **Descarregar JSON**, link "Privacidade", the **removal-request line** (R15/R19), the feedback question (§12), and the **"É a sua empresa?" test button** (H1 in `problemas-a-resolver.md` §7): it only records the analytics event `claim` (no email, no profile) and shows: *Estamos a testar. Ainda não é possível editar o perfil. Diga-nos o que gostaria de mostrar.* with a link to the feedback box. Nothing else is built for H1 in this spec.
+4. Footer of the page: freshness line (R18), **Como citar**, **Descarregar JSON**, link "Privacidade", the **removal-request line** (R15/R19), the feedback question (§12), and the **"É a sua empresa?" test button** (H1 in `negocio.md` §4): it only records the analytics event `claim` (no email, no profile) and shows: *Estamos a testar. Ainda não é possível editar o perfil. Diga-nos o que gostaria de mostrar.* with a link to the feedback box. Nothing else is built for H1 in this spec.
 
 **Como citar (string §8 `CITE`)** and **Descarregar JSON:** the entity's own record cut from its shard **in the browser** (`Blob` + download), the same figures, counterparts and contracts the page shows, each with its receipt (zip SHA-256, field, rule), the data date and the licence line (§8 `LICENCE`). Nothing the page does not show. **Sections from sources with an unstated licence (SIOE, PRR, PT2030) are excluded from the download until the written answer is in**, even if shown on the page.
 **Not-found:** an unknown NIF (or missing shard) renders a "Página não encontrada" component **and sets `<meta name="robots" content="noindex">`** (the host answers 200 for any path). Permanent URLs: a NIF's address never changes; a removed page says not found, never another entity.

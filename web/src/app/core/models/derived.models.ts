@@ -1,7 +1,7 @@
 import { Source, SourceRef } from './party.models';
 
 /**
- * Shapes of web/public/derived/*.json, built by tools/derived.mjs (docs/build-spec-dinheiro.md §6).
+ * Shapes of web/public/derived/*.json, built by tools/derived.mjs (docs/dinheiro/build-spec.md §6).
  * Euros are unrounded in the files and rounded to the cent when shown. Dates are ISO yyyy-mm-dd.
  */
 export type Eur = number;
@@ -304,7 +304,7 @@ export interface B10Item extends ItemBase {
   grounds: { year: number; rows: number; grounds: { text: string; rows: number }[] }[];
 }
 
-/** B11–B15: docs/build-spec-dinheiro-addendum-b11-b14.md. Older files, built before them, simply do not carry these items. */
+/** B11–B15: docs/dinheiro/build-spec-b11-b16.md. Older files, built before them, simply do not carry these items. */
 export interface B11Item extends ItemBase {
   id: 'B11';
   lagDays: number;
@@ -468,7 +468,7 @@ export interface AgendaShard {
   rows: AgendaRow[];
 }
 
-/* ---------------- Categorias (plano-dinheiro M1): one market per CPV division ---------------- */
+/* ---------------- Categorias (docs/dinheiro/plano.md M1): one market per CPV division ---------------- */
 
 /** `ofContracts`/`ofEuros`: the contracts without a framework agreement, the base of every direct-award share (R9). */
 export interface CategoryYear { year: number; contracts: number; euros: number; direct: number; directEuros: number; ofContracts?: number; ofEuros?: number; small: number }

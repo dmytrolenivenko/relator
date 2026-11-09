@@ -1,4 +1,4 @@
-// B11–B15 (docs/build-spec-dinheiro-addendum-b11-b14.md), on invented rows and invented CNE pages.
+// B11–B15 (docs/dinheiro/build-spec-b11-b16.md), on invented rows and invented CNE pages.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BODY_6, COMPANY_A, COMPANY_B, nifFrom, contract } from './fixtures.mjs';

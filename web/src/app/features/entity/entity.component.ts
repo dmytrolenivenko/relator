@@ -33,7 +33,7 @@ const TAB_LABELS: Record<Tab, string> = { terminar: 'A terminar', mercados: 'Mer
 /** The side in the address (?lado=), in the reader's words. */
 const SIDE_PARAM: Record<Side, string> = { supplier: 'fornecedor', buyer: 'comprador' };
 
-/** docs/build-spec-dinheiro.md §8, LICENCE: the publisher's label, not our legal claim. */
+/** docs/dinheiro/build-spec.md §8, LICENCE: the publisher's label, not our legal claim. */
 const LICENCE = 'Licença: Outra (Domínio Público), segundo dados.gov.pt (IMPIC). Contratos publicados no Portal BASE pelas entidades adjudicantes.';
 /** D4: the funds' lists carry no licence on dados.gov.pt; said as it is. */
 const FUNDS_LICENCE = 'Listas do PRR (Estrutura de Missão Recuperar Portugal) e do Portugal 2030 (AD&C) em dados.gov.pt: licença não indicada pelo publicador.';
@@ -322,7 +322,7 @@ export class EntityComponent {
     return [b.procedure, b.framework ? `ao abrigo do acordo-quadro ${b.framework}` : null, b.date ? ptDate(b.date) : null, b.cpvName].filter((x): x is string => !!x);
   }
 
-  /** The lists' receipts: the same files and rules as the year totals (docs/build-spec-dinheiro.md R14). */
+  /** The lists' receipts: the same files and rules as the year totals (docs/dinheiro/build-spec.md R14). */
   listItems(v: SideView): ReceiptItem[] {
     return v.perYear.map(p => ({ label: `Contratos de ${p.year}`, value: `${nf(p.contracts)} contratos, ${eurCent(p.euros)}`, src: this.rule(p.src) }));
   }
@@ -419,7 +419,7 @@ export class EntityComponent {
     return t.terms.map(x => ({ label: `«${x.term}»`, value: `${plural(x.contracts, 'contrato', 'contratos')}, ${eurCent(x.euros)}`, src: this.rule(t.src) }));
   }
 
-  /* ---------- v1.2 Modificações (docs/build-spec-dinheiro.md §8, "Modifications": the exact template) */
+  /* ---------- v1.2 Modificações (docs/dinheiro/build-spec.md §8, "Modifications": the exact template) */
   modText(b: ContractRow): string {
     const m = b.modifications;
     if (!m) return '';

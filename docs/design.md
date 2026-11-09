@@ -18,11 +18,10 @@ explainer). **This file dictates.** Code follows it, and a page that disagrees w
 **Order of authority.** This file → `web/src/styles.css` (tokens and shared classes) → `core/sections.ts`, `core/themes.ts`, `core/org-types.ts`,
 `core/party-colors.ts`, `core/icon.component.ts` (the one place each system's values live) → components. [`arquitetura.md`](arquitetura.md)
 keeps the numbered **Design rules** as a short summary and points here for detail. The explainer has its own art bible,
-[`parlamento/STYLE.md`](parlamento/STYLE.md), summarised in §13.
+[`design-explicador.md`](design-explicador.md), summarised in §13.
 
 **Before adding a colour, a symbol, a component or a navigation pattern:** write it **here first** (what it is, where it is used,
-where it is never used), then in code. Visual decisions are made on mock pages in `docs/design-*.html`. The latest is
-`design-cores-simbolos-3.html`, from 29-10-2026.
+where it is never used), then in code. Try a visual choice on a throwaway mock page if it helps, then record the decision here; mocks are not kept in `docs/`.
 
 ---
 
@@ -901,7 +900,7 @@ also appears as three "ways in" cards. Its CSS is scoped under `.vt` (`ViewEncap
 ### 13.2 The explainer: "Como funciona o Parlamento" (`web/public/explicador/`)
 
 A step-driven animated story in three parts (1 partidos · 2 Primeiro-Ministro · 3 lei), built with GSAP outside Angular. **Its
-art bible is [`parlamento/STYLE.md`](parlamento/STYLE.md) ("Pontos")**, which rules for everything inside the stage. In short:
+art bible is [`design-explicador.md`](design-explicador.md) ("Pontos")**, which rules for everything inside the stage. In short:
 
 - **Every person is a dot with a face,** and a dot is a seat. One function (`person()`) draws them all, so nothing drifts.
 - **The palette:** the Relator tokens, vote colours for votes only, **fictional party colours** (they differ on purpose from

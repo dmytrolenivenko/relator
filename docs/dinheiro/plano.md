@@ -1,8 +1,8 @@
 # Dinheiro: implementation plan
 
 Working plan for the Dinheiro tab, written by agent 002 (build) for review by agent 001 (verify) and the user.
-**Status: v7, 22 Oct 2026, wrapped up with the user and signed by 001. Nothing here is built. Nothing here is built.** Once approved, the decisions move into
-[`produto.md`](produto.md) and [`funcionalidades.md`](funcionalidades.md), and this file is deleted.
+**Status: v7, 22 Oct 2026, signed by 001; since built.** The instructions it led to are in [`build-spec.md`](build-spec.md), which wins
+where the two differ; what is live is in [`../funcionalidades.md`](../funcionalidades.md). This file keeps the reasoning.
 
 Every number below was measured on the official files in `web/public/data/raw` (BASE 2022–2026, PRR, PT2030,
 PT2020, IGF), with repeated `idcontrato` deduplicated first. Measured by 001 unless marked **(002)**.
@@ -61,7 +61,7 @@ or to a buyer. What can last:
 
 **What this changes, and the user's decision of 22 Oct 2026: we drift away from the history route.** oparlamento.pt already holds a very large history (older legislatures, 16k votes, years of debates), and we do not compete there. So Dinheiro is built as the **current picture** (the last 1–2 years, 2025 and 2026), not as a time series or an archive product. The weekly change tracking (T1) and certified copies (T5) are **parked, not built**: their content was thin in the measurements and they are history features. The data work serves a clear present-day view; who might later pay for it is decided after the free product has been tested.
 
-**Decision (user, 22 Oct 2026): we stop optimising for "hard to copy" in code.** "Technical things can be replicated in days; AI will simply do the job." So the measure for every Dinheiro feature is **trust and citation** (neutral, receipts, correct), not defensibility. What can last is non-technical: being the trusted reference, search presence started early, citations by newsrooms and associations, breadth on one identity, and speed at near-zero running cost (see `produto.md` §3.4). Consequences: ship the first version early so the search clock starts; the checks and rules in §6 stay because they make us **correct**, not because they make us hard to copy; no feature is added only to look defensible.
+**Decision (user, 22 Oct 2026): we stop optimising for "hard to copy" in code.** "Technical things can be replicated in days; AI will simply do the job." So the measure for every Dinheiro feature is **trust and citation** (neutral, receipts, correct), not defensibility. What can last is non-technical: being the trusted reference, search presence started early, citations by newsrooms and associations, breadth on one identity, and speed at near-zero running cost (see `../produto.md` §3.4). Consequences: ship the first version early so the search clock starts; the checks and rules in §6 stay because they make us **correct**, not because they make us hard to copy; no feature is added only to look defensible.
 
 ### Checked by 001 in round 4 (22 Oct 2026): the "current picture" joins
 
@@ -71,7 +71,7 @@ or to a buyer. What can last:
   It does **not** link a município to its empresas municipais (no parent field; 3 records tested), so "everything a
   município and its companies buy" is **not promised**.
 - **Diário da República Série II**: the act carries only the issuer's name, **no NIF and no DGAL/INE code**. Exact
-  name equality matched 95 of 95 municipal acts (0 ambiguous), but that is name matching and breaks `produto.md` §2
+  name equality matched 95 of 95 municipal acts (0 ambiguous), but that is name matching and breaks `../produto.md` §2
   rule 3. **Out of the current picture.** (It would also be a history source.) An exception, limited to exact equality
   with the official designation in SIOE and with a stop check, is possible only if the user changes rule 3.
 - **Lobbying meetings**: SIOE gives an official homepage for 308 of 308 municípios, but not the audience page; the law
@@ -124,7 +124,7 @@ are a real head start, not a moat.
 
 ## 3. Features
 
-Status keys follow `funcionalidades.md`. **F** = free, **€** = paid.
+Status keys follow `../funcionalidades.md`. **F** = free, **€** = paid.
 
 ### The headline features: the "bangers" (user, 22 Oct 2026: "the Barómetro alone is not enough; at least 3")
 
@@ -178,7 +178,7 @@ A page that answers **questions** instead of looking things up, generated automa
 deduplicated rows. Market-wide only: **never per buyer or per company** (a pattern beside a named body reads as an
 accusation, rule 8). Each figure has its receipt and its rule; a figure appears only if it was measured and 001 has
 re-computed it independently. Who reads it: journalists and associations (they cite it: "become a source"), and small
-companies asking where to focus. Whether it is the shop window or the product is decided by the signals (§8b, `produto-radar.md` §0).
+companies asking where to focus. Whether it is the shop window or the product is decided by the signals (§8b, `negocio.md` §1).
 
 | # | Insight | Status | Safe wording |
 |---|---|---|---|
@@ -234,7 +234,7 @@ announcements before relying on it.
 
 ### Sources: the admission test applied (22 Oct 2026)
 
-Test: reliable, stable, automatic, true (`fontes.md` §1). Verdicts are 002's reading of `fontes.md` and 001's
+Test: reliable, stable, automatic, true (`../fontes.md` §1). Verdicts are 002's reading of `../fontes.md` and 001's
 measurements; **a source is admitted only after 001 has measured it against all four.**
 
 | Source | Reliable | Stable | Automatic | True | Verdict |
@@ -267,7 +267,7 @@ same NIF.
 ### Triage of every feature: build now, build later, cut (001 with 002, 22 Oct 2026)
 
 CAN = data exists, clean, automatic under rules 1–16, licence ok. SHOULD = answers a question or solves a problem, attractive,
-risk acceptable. **CUT 100%** only when a feature fails the admission test, a rule of `produto.md` §2, the law or the data.
+risk acceptable. **CUT 100%** only when a feature fails the admission test, a rule of `../produto.md` §2, the law or the data.
 
 **Build now (CAN and SHOULD), in this order**
 
@@ -280,7 +280,7 @@ risk acceptable. **CUT 100%** only when a feature fails the admission test, a ru
 | 5 | **D1 follow a company or buyer in your browser** (absorbs **E2 competitor feed** and **E5 "seguir comprador"**) | S–M | "What's new since your last visit": no account, no backend, nothing on our side; the cleanest demand signal. Adjust gate 8 (i): storage empty until the visitor clicks Follow; never log follows |
 | 6 | **D2 embeddable Barómetro charts** | S | Serves "become a source" (newsrooms, associations) |
 | 7 | **A3 Raio-X do município** | M | **Conditional on the DGAEP answer** for the 308 list. No supplier concentration or single-bidder on the page; scope notice; N always |
-| 8 | **H1 supplier discovery: the test only** (an "É a sua empresa?" button on every company page that counts clicks) | S | The bet that could make this a real product: companies claim their page, public buyers search for suppliers, and we connect them ("like Omnibees"). **Hypothesis only; no accounts, no profile editing, no buyer search is built until the click count says yes.** Rules: facts only, listed alphabetically or randomly, never ranked; a legal read before any buyer is connected to any supplier. Full text: `problemas-a-resolver.md` §7 |
+| 8 | **H1 supplier discovery: the test only** (an "É a sua empresa?" button on every company page that counts clicks) | S | The bet that could make this a real product: companies claim their page, public buyers search for suppliers, and we connect them ("like Omnibees"). **Hypothesis only; no accounts, no profile editing, no buyer search is built until the click count says yes.** Rules: facts only, listed alphabetically or randomly, never ranked; a legal read before any buyer is connected to any supplier. Full text: `negocio.md` §4 |
 
 **Build later (CAN, SHOULD later)**
 
@@ -312,7 +312,7 @@ specified by the data**; the Agenda replaces it).
 | E11 anything that ranks named bodies or companies by a pattern metric; a watchlist of bodies by direct-award share | Rules 8–9 |
 | E7 lobbying meetings (**until a standard format exists**) | Fails "automatic"; the monthly watcher stays |
 
-**Decided by the user (22 Oct 2026):** (1) **Wording review of A5 and A6: deferred until the site opens to the public.** It is live only for 3 testers, so they can be built and shown to them now; the review is a gate before any public launch. (2) **C1 budget amendments by party: build it**, then decide where it lives (an exception to rule 5, recorded in `produto.md` §2). (3) **School pack (D4): the user likes it, so it is back on the list** (after the core features): a page for teachers with a 45-minute lesson plan for "Cidadania e Desenvolvimento", using the Vota tu games and the explainer, and a local-money activity from the Raio-X do município ("quanto contratou o teu município, e em quê?"). The facts in it are generated from the same data with the same receipts; the lesson text is our own, labelled as ours (rule 3 is about facts, not about teaching text). A teacher reviews it before it is published. (4) Still open: the DGAEP answer for A3 and B5.
+**Decided by the user (22 Oct 2026):** (1) **Wording review of A5 and A6: deferred until the site opens to the public.** It is live only for 3 testers, so they can be built and shown to them now; the review is a gate before any public launch. (2) **C1 budget amendments by party: build it**, then decide where it lives (an exception to rule 5, recorded in `../produto.md` §2). (3) **School pack (D4): the user likes it, so it is back on the list** (after the core features): a page for teachers with a 45-minute lesson plan for "Cidadania e Desenvolvimento", using the Vota tu games and the explainer, and a local-money activity from the Raio-X do município ("quanto contratou o teu município, e em quê?"). The facts in it are generated from the same data with the same receipts; the lesson text is our own, labelled as ours (rule 3 is about facts, not about teaching text). A teacher reviews it before it is published. (4) Still open: the DGAEP answer for A3 and B5.
 
 ---
 
@@ -322,7 +322,7 @@ Mockup: `design-separadores.html#dinheiro` (removed 2026-11-09, see git history)
 (decision 2); it is to be extended with D3.3–D3.5 once the plan is approved. Each block below appears only if it has data.
 
 ```
-Dinheiro   [Organizações] [Mercados] [Contratos] [Orçamento]          sub-tabs (site design rule 16, arquitetura.md)
+Dinheiro   [Organizações] [Mercados] [Contratos] [Orçamento]          sub-tabs (site design rule 16, ../arquitetura.md)
 
 Construções Exemplo, Lda · NIF 5xx xxx xxx            [Como fornecedor] [Como comprador]
 ┌ 18,4 M€ em 2026 (ano em curso) ┐┌ 63 contratos ┐┌ 22 entidades públicas ┐┌ 14,1 M€ em 2025 ┐   each with fonte
@@ -362,7 +362,7 @@ v1.1 Porque sem concurso (buyer pages) · v1.2 Modificações · v1.3 Concursos 
    item here that code cannot buy.
 
 What is **not** a moat, and must not be sold as one: the cleaning rules (they are written in this file and
-`fontes.md`, so anyone can read them), the pages, the counting, the weekly diff. They are a head start of weeks,
+`../fontes.md`, so anyone can read them), the pages, the counting, the weekly diff. They are a head start of weeks,
 and the cost of being wrong in public (we double counted our own totals for months, see §8 step 0a).
 
 ---
@@ -479,7 +479,7 @@ and the cost of being wrong in public (we double counted our own totals for mont
   count every euro twice. (Not "equal to `contratos/<year>.json`": that file does not dedupe yet, covers only two
   years, and equal splits round. Compare with it only after `contracts.mjs` is fixed, §8 step 0.)
 
-### Wording (defamation risk, `produto.md` §8)
+### Wording (defamation risk, `../produto.md` §8)
 
 Fixed templates only: "Celebrou N contratos com X, no valor de €Y", "Z dos N contratos foram por ajuste direto, ao
 abrigo de: «…»", "Ganhou X de Y procedimentos com lista de concorrentes publicada no Portal BASE" (never a bare "win
@@ -545,7 +545,7 @@ Every feature that adds a server or a person has to pay for itself against this.
 **What we ask in the first 15 interviews:** Would you pay for the renewal list? For competitor wins? For both? At
 what price? Who in the company reads it? Is "fim previsto" useful when a third run late?
 
-**Kill switch (from `produto.md` §5.3):** fewer than 3 of 10 pilots convert → stop and rethink before phase 3.
+**Kill switch (from `../produto.md` §5.3):** fewer than 3 of 10 pilots convert → stop and rethink before phase 3.
 
 ---
 
@@ -553,7 +553,7 @@ what price? Who in the company reads it? Is "fim previsto" useful when a third r
 
 | Step | What | Who | Done when |
 |---|---|---|---|
-| 00 | **Later, not a blocker (user decision 22 Oct: everything free until all features are tested):** association meetings (AICCOPN, ALEP) for feedback, and the interviews of `produto.md` §7, once the free pages exist. The paid side waits | user | Feedback collected; a decision on paid versions taken after the testing period |
+| 00 | **Later, not a blocker (user decision 22 Oct: everything free until all features are tested):** association meetings (AICCOPN, ALEP) for feedback, and the interviews of `../produto.md` §7, once the free pages exist. The paid side waits | user | Feedback collected; a decision on paid versions taken after the testing period |
 | 0a | **Fix a live bug first:** `tools/contracts.mjs` sums repeated `idcontrato` rows, so the published `/contratos` totals are overstated. Every repeated id is exactly 2 rows with the same price (verified 2022–2026), so these are pure double counts (001): 2022 €39.0M, 2023 €1,002.7M of €16.50bn, 2024 €291.7M, 2025 €38.9M, 2026 €341.5M. Dedupe by `idcontrato`, same rule as the builder. **It changes published numbers: user decides** | 002, after user OK | Totals re-run; the budget page's contract figures and the archive receipts updated together; **the receipt rule text rewritten as in §6 rule 14** (today it says only "Soma do preço contratual de todos os contratos do ficheiro do ano", which cannot be reproduced) |
 | 0b | **Where the shards live: decided, option B (user, 22 Oct 2026).** Built automatically at deploy and **not committed to git** (`web/public/data` is committed today, 269 files; ~100 MB of shards rewritten monthly would bloat it). The deploy workflow runs the builder and ships the output as static assets | 002 | Workflow builds the shards; git stays small |
 | 1 | `tools/entities.mjs`: reads the same zips as `contracts.mjs`, rules 1–13, stop checks, writes `data/entidades/<slice>.json` + name index. **Stream-parses** (one contract at a time or a year at a time into compact rows): must run in under ~4 GB on a 7 GB GitHub runner. **Cached by zip fingerprint and rebuilt monthly** like `contracts.mjs`; the daily 05:00 deploy must never rebuild 1,000 shards. The sitemap (~20–26k URLs) is split if it ever passes 50k | 002 | Runs on 2025+2026, all stop checks pass, internal sum check within €1 per year, peak memory under 4 GB |
@@ -562,8 +562,8 @@ what price? Who in the company reads it? Is "fim previsto" useful when a third r
 | 3 | Verify step 1–2: dedupe, split, people, shard key, receipts per zip fingerprint | 001 | 001 signs off in writing |
 | 4 | `/entidade/:nif` page, **v1 scope only** (§8b): D3.1, D3.2, the buyer-page share, D3.6, freshness line, not-found + noindex; later releases add one block at a time. Service + models, links from `/orcamento` and `/contratos`, `/procurar` | 002 | Phone + PC, every value with a receipt, the 6 gates of §8b |
 | 5 | Verify step 4: legibility at 360 px and desktop, §2 rules, wording templates, no person shown | 001 | Sign-off |
-| 6 | Docs: `funcionalidades.md` D3 status, `fontes.md` BASE rules, README / arquitetura "four tabs" wording | 002 | – |
-| 7 | Phase 2 (M1–M6) needs the backend (`arquitetura.md` Phase 1) and **paying interest from interviews first** | both | User decision |
+| 6 | Docs: `../funcionalidades.md` D3 status, `../fontes.md` BASE rules, README / arquitetura "four tabs" wording | 002 | – |
+| 7 | Phase 2 (M1–M6) needs the backend (`../arquitetura.md` Phase 1) and **paying interest from interviews first** | both | User decision |
 
 ---
 
@@ -595,9 +595,9 @@ of the deduplicated BASE rows plus names, so a reader can verify it against base
   only stops adding to it.
 - **The freshness date is the OFFICIAL file's publication date**, not our download date: `publishedAt` read from the dados.gov.pt API (`last_modified` of that resource), never parsed out of the URL. Our `fetchedAt` stays in the receipt only (it can overstate freshness: `contracts.mjs` keeps an older copy when totals did not move; 4 days apart today).
 - **Learning what people need (user, 22 Oct 2026: "first we build the product people need, then we sell"):** cookie-free
-  analytics (`funcionalidades.md` X9: page, search term and download counts, no profile, no IP stored) and one feedback
+  analytics (`../funcionalidades.md` X9: page, search term and download counts, no profile, no IP stored) and one feedback
   question on every page ("Que informação lhe falta?", free text, no email asked). Aggregates only; nothing about a
-  person. This is how we find out whether the Radar of [`produto-radar.md`](produto-radar.md) is what they want.
+  person. This is how we find out whether the Radar of [`negocio.md`](negocio.md) §3 is what they want.
 - **Citable (user, 22 Oct 2026: "become a source"):** a **"Como citar"** line on every page (official name, "Relator.pt",
   the permanent URL, "dados do Portal BASE publicados em DD-MM-AAAA", access date) and a **"Descarregar JSON"** button. The JSON is
   the entity's own record cut out of its shard in the browser: exactly the figures, counterparts and contracts the page
@@ -710,7 +710,7 @@ rate of the object filter (gate 9, by a person), and matching the Agenda's conce
 ## 9. Decisions and open questions
 
 Answered by 001 (22 Oct, incorporated above): NIF ranges (page only for 5, 6, 71, 72, 98, 99); do not use
-`PrecoTotalEfetivo`; bidder-list traps (lots, coverage, consortia, spelling). **001 signed plano-dinheiro.md v7 (22 Oct, final message)**: §1b, §2, §3, §4, §6 rules 1–16, §8 steps 0a–5, §8b gates 1–9 and the takedown paragraph; its six text edits are applied. Not signed as content: B5 (dropped), any cause for B1, supplier concentration or single-bidder share on a named município.
+`PrecoTotalEfetivo`; bidder-list traps (lots, coverage, consortia, spelling). **001 signed plano.md v7 (22 Oct, final message)**: §1b, §2, §3, §4, §6 rules 1–16, §8 steps 0a–5, §8b gates 1–9 and the takedown paragraph; its six text edits are applied. Not signed as content: B5 (dropped), any cause for B1, supplier concentration or single-bidder share on a named município.
 
 **Decided by the user, 22 Oct 2026:**
 

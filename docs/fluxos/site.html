@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- @@TITLE -->
-<title>Influência Data Flow</title>
+<title>Relator.pt Data Flow</title>
 <!-- /@@TITLE -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -223,9 +223,9 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">relator · scope: system — Influência (hearings, law outcomes, EU register, lobbying-law watch) · commit 0e47e1b · generated 2026-10-27</div>
-  <h1>How Parliament's committee records become the Influência pages</h1>
-  <p class="lede">It starts at four Parliament open-data files (Atividades, Atividade dos Deputados, Iniciativas, Diplomas Aprovados), the open-data catalogue page and the EU Transparency Register, and ends at <code>/influencia</code>, <code>/audiencias</code>, <code>/audicoes</code>, <code>/leis</code>, <code>/em-discussao</code>, <code>/registo-ue</code>, <code>/lei-do-lobby</code> and the "who was heard" block on every initiative page. Two <code>run.mjs</code> steps do the work (11 and 12 of 12); both are optional. Click a box to trace it, and the <b><i>i</i></b> to read what it does.</p>
+  <div class="meta">relator · scope: project — Relator.pt (overview) · commit 0e47e1b · generated 2026-10-27</div>
+  <h1>Every official source Relator.pt reads, and where each one ends up on screen</h1>
+  <p class="lede">Relator.pt reads about twenty public files and pages, parses them with fixed rules in Node scripts, and publishes static JSON that an Angular site shows with a receipt on every number. This page is the map of the whole: sources on the left, the twelve <code>run.mjs</code> steps, the files they write, and the screens on the right. Every box links to the page that opens it up (Parlamento, Dinheiro, Influência, Run and deploy). Click a box to trace it; click the <b><i>i</i></b> to read what it is and which detail page to open.</p>
 <!-- /@@HEADER -->
 
   <div id="errors"></div>
@@ -241,49 +241,56 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Left of the dashed line runs at build time in the daily PROD job. <code>influence.mjs</code> reads <code>parties.json</code> (party codes) from the same run, so it must run after <code>parties.mjs</code>. Both outputs are <b>optional</b>: if a step fails, the published copy stays, the job turns red after deploy, and Parliament's own data is never held back. Counts are from the data of 27 October 2026.</figcaption>
+    <figcaption>Left of the dashed line is build time (the daily PROD job, <code>.github/workflows/deploy-prod.yml</code>). Right of it is the static site in the browser: it only fetches the JSON files and never calls an official source. <code>derived/</code> (235 MB, 60 225 pages) is built monthly, never committed and never archived. Boxes are grouped on purpose: open the linked page for the individual files, receipts and stop rules.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
   <div class="sections">
 <!-- @@CARDS -->
     <section class="card wide">
-      <div class="kicker">The whole flow in one pass</div>
-      <h2>Two steps of the daily run</h2>
-      <div class="two">
-        <ol class="steps">
-          <li><b><code>influence.mjs</code></b> (step 11) reads Atividades, Atividade dos Deputados, Iniciativas and the new Diplomas Aprovados, and takes the party codes from <code>parties.json</code> of the same run.</li>
-          <li><b>The libs</b> turn records into rows: <code>lib/influence.mjs</code> (hearings, opinions, consultations), <code>lib/law-outcome.mjs</code> (documents, votes, diplomas) and <code>lib/stages.mjs</code> (where each law is on its route).</li>
-          <li><b>The catalogue watch</b> downloads Parliament's open-data catalogue and lists dataset pages it does not know.</li>
-          <li><b><code>influencia.json</code></b> (1.6 MB) is written only if every guard passed; otherwise yesterday's file stays.</li>
-          <li><b><code>eu-register.mjs</code></b> (step 12) reads the 118 MB EU register and keeps 268 Portuguese rows in <code>registo-ue.json</code>.</li>
-          <li><b>In the browser</b> <code>influence.service.ts</code> fetches both files once, and nine screens or blocks read them.</li>
-        </ol>
-        <div>
-          <p><b>One rule for every join.</b> A hearing belongs to an initiative by its id (<code>IniEventos[].Comissao[].Audicoes[].id</code> = <code>IDAudicao</code>) and to a committee by its code. A diploma belongs to a law by <code>Iniciativas[].IniId</code>. A party appears on an amendment only if its code is written in the document title. Names of entities are never matched to companies, not even automatically.</p>
-          <p><b>Worked example</b> (invented). Initiative <code>Law X</code> has a committee document "Proposta de alteração do PS": it goes to <code>changes</code> with party <code>PS</code>. A second document titled "Contributo de Entity Y" goes to <code>contributions</code> as "Entity Y", with no link to any other page. The Diplomas file has "Lei 99/2026" citing <code>IniId</code> of Law X: <code>diploma</code> is set and <code>initiatives[Law X].stage</code> says it was published.</p>
-        </div>
-      </div>
+      <div class="kicker">The whole system in one pass</div>
+      <h2>One day, step by step</h2>
+      <ol class="steps">
+        <li><b>05:00 UTC.</b> GitHub Actions starts <code>deploy-prod.yml</code> on <code>release</code> (also on every push to it, or by hand). Tests run first.</li>
+        <li><b><code>run.mjs</code></b> runs twelve scripts into <code>.data-next/</code>: Parliament (parties, votes), then budget, amendments, contracts, derived and tenders, then summary, glossary and deputies, then influence and the EU register. Each source is downloaded once and kept untouched under a hash.</li>
+        <li><b>Optional or required.</b> The seven money and influence steps are optional: if one fails, yesterday's file stays and the job turns red after deploy. A failure of a Parliament step stops everything and the site keeps its last good data.</li>
+        <li><b>Swap.</b> <code>web/public/data</code> is replaced in one move; unchanged data keeps its old receipts. <code>web/public/derived</code> (built monthly) comes from the Actions cache.</li>
+        <li><b><code>archive.mjs</code></b> and <b><code>history.mjs</code></b> put new official files and, on days the data changed, the files worth looking back at (each once) and the day's numbers (pulse) into the locked R2 bucket.</li>
+        <li><b>Commit, build, deploy.</b> The data is committed only if it changed; <code>ng build</code> and <code>sitemap.mjs</code> run; <code>wrangler deploy</code> publishes <code>relator.pt</code>.</li>
+        <li><b>A reader</b> opens a screen: it fetches static JSON, never an official source. A number's "fonte" chip opens the receipt and our archived copy.</li>
+        <li><b>Reports.</b> One GitHub issue lists flagged data; Healthchecks gets a ping.</li>
+      </ol>
     </section>
 
-    <section class="card">
-      <div class="kicker">Personal data</div>
-      <h2>What is dropped, and what is not</h2>
-      <ul class="plain">
-        <li><b>EU register:</b> the "Self-employed individuals" category, addresses, phone numbers and the names in <code>infoMembers</code> are dropped by rule before anything is written.</li>
-        <li><b>Not dropped, still open:</b> the entities of hearings and audiences are free text typed by the committee and sometimes name a private person who asked for an audience. No fixed rule tells them apart, so they are shown as Parliament publishes them (as on the deputy pages). The same holds for the titles of written contributions.</li>
-        <li>Nothing about a reader is stored: the screens only read static files.</li>
-      </ul>
+    <section class="card wide">
+      <div class="kicker">What is new</div>
+      <h2>Sources added since the 12 October version of this page</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Source</th><th>Read by</th><th>Writes</th><th>Page</th></tr></thead>
+        <tbody>
+          <tr><td>Entidade Orçamental OE / CGE / execution, Eurostat COFOG, frozen past budgets</td><td><code>budget.mjs</code></td><td><code>budget.json</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
+          <tr><td>Parliament <code>DAOE</code> (budget amendments)</td><td><code>amendments.mjs</code></td><td><code>orcamento-alteracoes.json</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
+          <tr><td>Portal BASE contracts</td><td><code>contracts.mjs</code>, <code>derived.mjs</code></td><td><code>contratos/</code>, <code>derived/</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
+          <tr><td>Portal BASE modifications</td><td><code>derived.mjs</code></td><td><code>derived/</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
+          <tr><td>Portal BASE tender notices</td><td><code>concursos.mjs</code></td><td><code>concursos.json</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
+          <tr><td>PRR, PT2030 (EU funds)</td><td><code>derived.mjs</code></td><td><code>derived/fundos.json</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
+          <tr><td>SIOE (DGAEP), CNE election pages</td><td><code>derived.mjs</code></td><td><code>derived/tutelas.json</code>, <code>municipios.json</code>, B15</td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
+          <tr><td>Parliament Atividades, Diplomas Aprovados, open-data catalogue</td><td><code>influence.mjs</code></td><td><code>influencia.json</code></td><td><a href="influencia.html">Influência</a></td></tr>
+          <tr><td>EU Transparency Register</td><td><code>eu-register.mjs</code></td><td><code>registo-ue.json</code></td><td><a href="influencia.html">Influência</a></td></tr>
+          <tr><td>Iniciativas phases (no new download)</td><td><code>votes.mjs</code> + <code>lib/stages.mjs</code></td><td><code>percurso.json</code></td><td><a href="parlamento.html">Parlamento</a></td></tr>
+        </tbody></table></div>
+      <p class="hint" style="margin-top:10px">Also new: the Worker with two <code>/api</code> endpoints, the derived cache, the CSP header, <code>npm test</code> in both workflows, and the optional-step rule. All five detail pages are English and Russian.</p>
     </section>
 
     <section class="card">
       <div class="kicker">Not wired yet</div>
-      <h2>What is still open</h2>
+      <h2>What is still open, across the pages</h2>
       <ul class="plain">
-        <li><b>RTRI and the meetings lists</b> (Lei 5-A/2026) are not published; the catalogue watch only <i>notices</i> a new dataset. Every list on <code>/lei-do-lobby</code> keeps <code>published: false</code> until a rule reads it. From 2027 the RTRI number should join lobbyists to meetings, if the lists carry it.</li>
-        <li><b>Influence does not join money.</b> Entities of hearings and of the EU register are not linked to <code>/entidade/:nif</code>: no official key is shared, and name matching is excluded.</li>
-        <li><b>15 hearings</b> cited by initiatives are not yet in the Atividades file (<code>unmatched</code>); they show with a date only.</li>
-        <li><b><code>/pareceres</code> and <code>/consultas</code></b> no longer have a screen: both redirect to <code>/em-discussao</code>.</li>
+        <li><code>core/contracts.service.ts</code> is injected nowhere: <code>contratos/*.json</code> serves the build only. <code>DerivedService.agendaProfiles$</code> (<code>perfis.json</code>) has no component either.</li>
+        <li>Each changed day's numbers (pulse) are kept in its history manifest, but no screen uses them yet (statistics screens cut on 21 Oct 2026).</li>
+        <li>RTRI and the meetings lists of Lei 5-A/2026 are not published; the catalogue watch only notices a new dataset.</li>
+        <li>Influence is not joined to money: no official key is shared, and names are never matched.</li>
+        <li>Licences of PRR, PT2030 and SIOE are not cleared; to settle before selling, not before the free site.</li>
       </ul>
     </section>
 
@@ -291,11 +298,11 @@ html.mapfull .tools { display: none; }
       <div class="kicker">Pages</div>
       <h2>The five data-flow pages</h2>
       <ul class="plain">
-          <li><a href="data-flow.html">Overview: every source, every step</a></li>
-          <li><a href="data-flow-parlamento.html">Parlamento: votes, parties, deputies</a></li>
-          <li><a href="data-flow-dinheiro.html">Dinheiro: budget, contracts, funds, tenders</a></li>
-          <li><b>Influência: hearings, opinions, EU register</b> (this page)</li>
-          <li><a href="data-flow-run.html">Run and deploy: receipts, archive, Worker</a></li>
+          <li><b>Overview: every source, every step</b> (this page)</li>
+          <li><a href="parlamento.html">Parlamento: votes, parties, deputies</a></li>
+          <li><a href="dinheiro.html">Dinheiro: budget, contracts, funds, tenders</a></li>
+          <li><a href="influencia.html">Influência: hearings, opinions, EU register</a></li>
+          <li><a href="job-diario.html">Run and deploy: receipts, archive, Worker</a></li>
       </ul>
     </section>
 <!-- /@@CARDS -->
@@ -314,102 +321,252 @@ const FLOW = {
  "zones": [
   {
    "atLane": 3,
-   "left": "BUILD · tools/",
+   "left": "BUILD · daily job",
    "right": "BROWSER · static site"
   }
  ],
  "lanes": [
   {
    "id": "src",
-   "name": "Official sources · Influência"
+   "name": "Official sources"
   },
   {
    "id": "scr",
-   "name": "tools/ · influence scripts + lib/"
+   "name": "tools/ · run.mjs steps 1–12"
   },
   {
    "id": "out",
-   "name": "web/public/data/"
+   "name": "web/public/ · files, R2"
   },
   {
-   "id": "svc",
-   "name": "web/src/app/core/ · service"
-  },
-  {
-   "id": "ui",
-   "name": "web/src/app/features/ · screens"
+   "id": "site",
+   "name": "web/src/app/ · screens"
   }
  ],
  "nodes": [
   {
-   "id": "atv",
+   "id": "ar",
    "type": "ext",
    "lane": "src",
    "row": 0,
-   "t": "DAatividades · Atividades",
-   "s": "Audicoes[] 959 · Audiencias[] 247 · ar-atividades",
-   "tip": "<p>Found through <code>fetchArDataset('DAatividades', …)<\/code>: the newest legislature folder on parlamento.pt and its signed <code>*_json.txt<\/code> link. Two lists: committee <b>hearings<\/b> (<code>Audicoes<\/code>: a committee invites entities) and <b>audiences<\/b> (<code>Audiencias<\/code>: an entity asks to be received, with a <code>Concedida<\/code> flag).<\/p><p>Each record has an id (<code>IDAudicao<\/code> / <code>IDAudiencia<\/code>), a number whose last part names the committee (\"12-COFAP-XVII\" → COFAP), a date, free-text entities and a subject. The entities are text the committee typed: shown as published, never matched to a company.<\/p>",
-   "start": true
+   "t": "parlamento.pt · 6 open-data files + glossary",
+   "s": "Base, Órgãos, Iniciativas, Bio, Atividade, Requerimentos",
+   "tip": "<p>Six JSON datasets found through the open-data folder pages (the newest legislature, never typed by hand), plus the Assembleia's glossary page. The 96 MB Iniciativas file is also read by the budget and influence steps. Details and parsing rules: <a href=\"parlamento.html\">Parlamento<\/a>.<\/p>",
+   "start": true,
+   "links": [
+    [
+     "Parlamento page",
+     "parlamento.html"
+    ]
+   ]
   },
   {
-   "id": "atvd",
+   "id": "tc",
    "type": "ext",
    "lane": "src",
    "row": 1,
-   "t": "DAAtividadeDeputado",
-   "s": "committee code → name only · ar-atividade",
-   "tip": "<p>The same file the Parlamento deputies page reads, but here only one thing is taken: the map of committee codes to names (<code>CmsAb<\/code> → <code>CmsNo<\/code>) inside each deputy's <code>Audicoes<\/code> and <code>Audiencias<\/code>. <code>committeeNames()<\/code> builds it; 37 committees today.<\/p><p>Throws if no code is found: that means the format changed.<\/p>"
+   "t": "Tribunal Constitucional · partidos.html",
+   "s": "party register + logos",
+   "tip": "<p>The legal register of parties (24 today) and their logos, scraped from HTML. Joined with Parliament's groups to say which registered parties have seats. See <a href=\"parlamento.html\">Parlamento<\/a>.<\/p>",
+   "links": [
+    [
+     "Parlamento page",
+     "parlamento.html"
+    ]
+   ]
   },
   {
-   "id": "ini2",
+   "id": "dgo",
    "type": "ext",
    "lane": "src",
    "row": 2,
-   "t": "DAIniciativas · IniciativasXVII_json.txt",
-   "s": "96 MB · ar-iniciativas · third reader",
-   "tip": "<p>Read here for four things inside <code>IniEventos[].Comissao[]<\/code>: <b>opinions<\/b> asked and received (<code>PedidosParecer<\/code>, <code>PareceresRecebidos<\/code>), <b>public consultation<\/b> dates, the ids of hearings an initiative cites, and the committee <b>documents<\/b> (<code>Documentos[]<\/code>: amendment proposals, replacement texts, final texts, written contributions). Also each plenary <code>Votacao[]<\/code> of every phase.<\/p><p>It is the same raw copy that <code>votes.mjs<\/code> and <code>budget.mjs<\/code> use: a URL is downloaded once per run.<\/p>"
+   "t": "dados.gov.pt · Entidade Orçamental + Eurostat",
+   "s": "OE, CGE, monthly execution (.xls) · COFOG",
+   "tip": "<p>The State Budget by functional classification: approved, spent, monthly execution; plus Eurostat's COFOG groups and a few frozen copies of past budgets kept in <code>tools/frozen/<\/code>. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
   },
   {
-   "id": "dip",
+   "id": "daoe",
    "type": "ext",
    "lane": "src",
    "row": 3,
-   "t": "DADiplomasAprovados",
-   "s": "approved diplomas · ar-diplomas",
-   "tip": "<p>New source: the approved diplomas (laws and resolutions), through <code>fetchArDataset('DADiplomasAprovados', 'ar-diplomas', …)<\/code>. Each carries a type, a number (<code>Numero<\/code>, <code>Numero2<\/code>, <code>AnoCivil<\/code>) and its first publication in the Diário da República, I série, with date and link.<\/p><p>Joined to an initiative <b>only by its id<\/b>: <code>Iniciativas[].IniId<\/code> in the diploma. When several diplomas cite one initiative (the decree sent to the President and the published law) the one published in I série wins, in the order Lei Orgânica, Lei, Resolução da AR, Resolução, Deliberação.<\/p>",
-   "change": "new"
+   "t": "parlamento.pt · DAOE",
+   "s": "State Budget amendments per party",
+   "tip": "<p>Parliament's \"Orçamento do Estado\" dataset: every amendment, who proposed it, its state and each group's vote. No euro amounts. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
   },
   {
-   "id": "cat",
+   "id": "base",
    "type": "ext",
    "lane": "src",
    "row": 4,
-   "t": "DadosAbertos.aspx",
-   "s": "Parliament's open-data catalogue page",
-   "tip": "<p><code>influence.mjs<\/code> downloads the catalogue page on every run and lists its <code>DA…<\/code> dataset pages. <code>catalogueCheck()<\/code> compares them with <code>KNOWN_AR_DATASETS<\/code> (18 names). Any name not in the list is reported as \"unknown\": that is how a new RTRI or meetings dataset will show up.<\/p><p>It is only a watch: nothing is read from a new dataset until someone writes a rule. A page with fewer than 10 datasets is not the catalogue any more: the result carries an <code>error<\/code>, a warning is printed, and the rest of the file is still published.<\/p>",
-   "change": "new"
+   "t": "dados.gov.pt · Portal BASE (IMPIC)",
+   "s": "contracts · modifications · tender notices",
+   "tip": "<p>Three pinned datasets: every public contract (zip per year, 35–55 MB), contract modifications, and tender notices. The same zips feed the yearly totals and the 60 225 derived pages. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "funds",
+   "type": "ext",
+   "lane": "src",
+   "row": 5,
+   "t": "PRR + PT2030 workbooks",
+   "s": "EU funds · .xlsx · Recuperar Portugal, AD&C",
+   "tip": "<p>The Recovery Plan (782k entity rows, 387k projects) and the PT2030 operations (24.5k). Streamed because the entity sheet is over 300 MB of XML. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "sioe",
+   "type": "ext",
+   "lane": "src",
+   "row": 6,
+   "t": "SIOE (DGAEP) + CNE",
+   "s": "public bodies register · election dates",
+   "tip": "<p>SIOE gives each public body its ministry and subsector (no raw copy kept: personal data). CNE gives local-election dates for one Barómetro figure. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "arinf",
+   "type": "ext",
+   "lane": "src",
+   "row": 7,
+   "t": "parlamento.pt · Atividades + Diplomas + catalogue",
+   "s": "hearings · diplomas · DadosAbertos.aspx",
+   "tip": "<p>Committee hearings and audiences, the approved diplomas (laws as published) and Parliament's open-data catalogue page, watched for new datasets. See <a href=\"influencia.html\">Influência<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Influência page",
+     "influencia.html"
+    ]
+   ]
   },
   {
    "id": "euxml",
    "type": "ext",
    "lane": "src",
-   "row": 6,
-   "t": "EU Transparency Register · ODP latest XML",
-   "s": "118 MB · daily · receipt eu-registo",
-   "tip": "<p><code>https://ec.europa.eu/transparencyregister/public/files/ODP/download/XML/latest<\/code>: all 18 028 registrants. Only the 268 with a head office in Portugal are kept. The raw file is kept under receipt <code>eu-registo<\/code> (licence: Decision 2011/833/EU).<\/p><p>The export date is deliberately left out of the output, so <code>registo-ue.json<\/code> changes only when a Portuguese entry does.<\/p>"
+   "row": 8,
+   "t": "EU Transparency Register",
+   "s": "118 MB XML · Portuguese entries only",
+   "tip": "<p>The Brussels lobbying register; only the 268 entries with a head office in Portugal are kept, and personal fields are dropped by rule. See <a href=\"influencia.html\">Influência<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Influência page",
+     "influencia.html"
+    ]
+   ]
   },
   {
-   "id": "parlin",
-   "type": "file",
-   "lane": "src",
-   "row": 7,
-   "t": "parties.json",
-   "s": "party codes · same run",
-   "tip": "<p>Not downloaded: written by <code>parties.mjs<\/code> (step 1) of the same run. <code>influence.mjs<\/code> takes every party code from it: an amendment title or a vote line is read against that list only, and the groups with seats become the columns of each vote bar. Throws if the file is missing.<\/p>",
+   "id": "parties",
+   "type": "script",
+   "lane": "scr",
+   "row": 0,
+   "t": "parties.mjs · votes.mjs",
+   "s": "steps 1–2 · required",
+   "tip": "<p>Step 1 builds <code>parties.json<\/code>, <code>logos/<\/code> and <code>deputies.json<\/code>; step 2 reads every first-reading vote and places each initiative on its route (<code>lib/stages.mjs<\/code>): <code>votes.json<\/code>, <code>activity.json<\/code>, <code>percurso.json<\/code>. Every later step that needs party codes reads these two outputs of the same run.<\/p>",
+   "src": "tools/run.mjs:49",
    "links": [
     [
      "Parlamento page",
-     "data-flow-parlamento.html"
+     "parlamento.html"
+    ]
+   ]
+  },
+  {
+   "id": "budget",
+   "type": "script",
+   "lane": "scr",
+   "row": 1,
+   "t": "budget.mjs · amendments.mjs",
+   "s": "steps 3–4 · optional · daily",
+   "tip": "<p>Budget by area with each party's vote (reads <code>parties.json<\/code> and <code>votes.json<\/code>), then the amendments by party. Optional: a failure keeps yesterday's file.<\/p>",
+   "change": "new",
+   "src": "tools/run.mjs:51",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "contracts",
+   "type": "script",
+   "lane": "scr",
+   "row": 2,
+   "t": "contracts.mjs · derived.mjs",
+   "s": "steps 5–6 · optional · monthly",
+   "tip": "<p>Yearly totals of BASE contracts, then the big monthly build of the Barómetro, entity pages, Agenda, markets, ministries, municípios and EU funds into <code>web/public/derived/<\/code>. Both exit with code 3 (\"nothing new\") until the month changes or the cache key misses.<\/p>",
+   "change": "new",
+   "src": "tools/run.mjs:58",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "concursos",
+   "type": "script",
+   "lane": "scr",
+   "row": 3,
+   "t": "concursos.mjs",
+   "s": "step 7 · optional · daily",
+   "tip": "<p>Open tenders for the Mercado screen, rebuilt daily because deadlines are days away. Runs after <code>derived.mjs<\/code> to link buyers to their entity pages.<\/p>",
+   "change": "new",
+   "src": "tools/run.mjs:60",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "small",
+   "type": "script",
+   "lane": "scr",
+   "row": 4,
+   "t": "summary · glossary · deputies-activity",
+   "s": "steps 8–10 · required",
+   "tip": "<p>The home numbers (no download), the 129 official glossary terms, and one file per deputy with the shared initiatives, questions and counts.<\/p>",
+   "src": "tools/run.mjs:61",
+   "links": [
+    [
+     "Parlamento page",
+     "parlamento.html"
     ]
    ]
   },
@@ -417,419 +574,666 @@ const FLOW = {
    "id": "influence",
    "type": "script",
    "lane": "scr",
-   "row": 0,
-   "t": "influence.mjs",
-   "s": "step 11 · optional · → influencia.json",
-   "tip": "<p>Builds Influência: hearings, audiences, opinions, consultations — and, new, the <b>outcome<\/b> of each law: what changed in committee, who wrote in, how each group voted, and the diploma it became.<\/p><p>The <code>outcome<\/code> map holds one entry per law that has something to show (232 today: 82 with a diploma, 94 with amendments or texts, 100 with written contributions, 198 with votes). It also writes a <code>catalogue<\/code> block (the watch).<\/p><p>Stops (nothing published, the old file stays): no committee code, no hearings or no audiences, more than 20 unreadable records. Every join is an official id; names in titles are never matched.<\/p>",
+   "row": 5,
+   "t": "influence.mjs · eu-register.mjs",
+   "s": "steps 11–12 · optional · daily",
+   "tip": "<p>Hearings, audiences, opinions, consultations, the outcome of each law (documents, votes, diploma), the catalogue watch, and the EU register. Reads <code>parties.json<\/code> of the same run.<\/p>",
    "change": "changed",
-   "src": "tools/influence.mjs:35"
+   "src": "tools/run.mjs:66",
+   "links": [
+    [
+     "Influência page",
+     "influencia.html"
+    ]
+   ]
   },
   {
-   "id": "libinf",
+   "id": "run",
    "type": "script",
    "lane": "scr",
-   "row": 1,
-   "t": "lib/influence.mjs",
-   "s": "hearings() · fromInitiatives() · parseEuRegister()",
-   "tip": "<p>Pure functions, tested in <code>tools/test/influence.test.mjs<\/code>: <code>committeeNames()<\/code>, <code>splitEntities()<\/code> (entities split on \";\"), <code>hearings()<\/code>, <code>fromInitiatives()<\/code> (opinions, consultations, cited hearing ids), <code>initiativeIndex()<\/code> (official title, type, number, link and, now, <code>stage<\/code> for each initiative) and <code>parseEuRegister()<\/code>.<\/p><p>Rule texts (<code>HEARING_RULE<\/code>, <code>OPINION_RULE<\/code>, <code>CONSULTATION_RULE<\/code>, <code>COMMITTEE_RULE<\/code>, <code>EU_RULE<\/code>) are published word for word in the receipts.<\/p>",
+   "row": 7,
+   "t": "run.mjs",
+   "s": "all required steps pass, or nothing is published",
+   "tip": "<p>The frame around the twelve scripts: staging in <code>.data-next/<\/code>, optional steps keep the old copy on failure, flags are gathered, every receipt is checked, and <code>web/public/data<\/code> is replaced in one move. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
    "rel": [
-    "influence",
-    "eureg"
-   ],
-   "src": "tools/lib/influence.mjs:78"
-  },
-  {
-   "id": "libout",
-   "type": "script",
-   "lane": "scr",
-   "row": 2,
-   "t": "lib/law-outcome.mjs",
-   "s": "lawDocuments · lawVotes · diplomasByInitiative · catalogueCheck",
-   "tip": "<p>The rules behind the outcome corner, tested in <code>tools/test/law-outcome.test.mjs<\/code>.<\/p><ul><li><code>lawDocuments()<\/code>: committee documents by their official <code>TipoDocumento<\/code> (\"Proposta de alteração\", \"Texto de Substituição\", \"Quadro comparativo\", \"Texto final\", \"Redação final\"); a party is named only if a code from the official list is written in the title, else \"autor não indicado no título\". A document repeated across phases counts once. Titles starting \"Contributo\" are written contributions.<\/li><li><code>lawVotes()<\/code>: plenary votes of the phases generalidade, especialidade, final global, with each group's position read from the official line by the same <code>parseLine()<\/code>.<\/li><li><code>diplomasByInitiative()<\/code> and <code>catalogueCheck()<\/code>.<\/li><\/ul>",
-   "rel": [
+    "parties",
+    "budget",
+    "contracts",
+    "concursos",
+    "small",
     "influence"
    ],
-   "change": "new",
-   "src": "tools/lib/law-outcome.mjs:58"
+   "change": "changed",
+   "src": "tools/run.mjs:48",
+   "links": [
+    [
+     "Run and deploy page",
+     "job-diario.html"
+    ]
+   ]
   },
   {
-   "id": "libstages",
+   "id": "job",
+   "type": "config",
+   "lane": "scr",
+   "row": 8,
+   "t": "deploy-prod.yml",
+   "s": "daily 05:00 UTC · release · by hand",
+   "tip": "<p>Tests, the derived cache key, <code>npm run data<\/code>, history, commit, build, <code>wrangler deploy<\/code>, reports and a Healthchecks ping. <code>deploy-master.yml<\/code> builds the TEST site from <code>master<\/code> without refreshing data. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
+   "src": ".github/workflows/deploy-prod.yml:16",
+   "links": [
+    [
+     "Run and deploy page",
+     "job-diario.html"
+    ]
+   ]
+  },
+  {
+   "id": "archive",
    "type": "script",
    "lane": "scr",
-   "row": 3,
-   "t": "lib/stages.mjs",
-   "s": "stageOf() · where a law is on its route",
-   "tip": "<p>The Percurso rule: ~70 official phase names each belong to one of 8 stages (entrada, comissão, generalidade, especialidade, votação final global, votação, Presidente, publicação) by exact name, and each initiative type has its own route (<code>ROUTES<\/code>: lei, resolução, tratado, deliberação, apreciação). How it ended comes from phases and vote results, never from a guess.<\/p><p>Shared with <code>votes.mjs<\/code>, which writes the stage on every vote row and the whole route into <code>percurso.json<\/code> (see <a href=\"data-flow-parlamento.html\">Parlamento<\/a>). Here it puts the stage on each initiative of <code>influencia.json<\/code>.<\/p>",
-   "rel": [
-    "influence"
-   ],
-   "change": "new",
-   "src": "tools/lib/stages.mjs:14"
+   "row": 9,
+   "t": "archive.mjs · history.mjs",
+   "s": "official files + ready JSON → R2",
+   "tip": "<p>Every new official file goes to the locked R2 bucket by its SHA-256, create-only, and is read back; on a day the data changed, the files worth looking back at are kept once each under <code>history/files/</code>, and the day's manifest with its numbers (pulse) at <code>history/&lt;date&gt;.json</code>. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
+   "src": "tools/archive.mjs:29",
+   "links": [
+    [
+     "Run and deploy page",
+     "job-diario.html"
+    ]
+   ]
   },
   {
-   "id": "vline",
-   "type": "script",
-   "lane": "scr",
-   "row": 4,
-   "t": "lib/vote-line.mjs",
-   "s": "parseLine()",
-   "tip": "<p>The vote-line parser, the same one <code>votes.mjs<\/code> and <code>budget.mjs<\/code> use: an outcome vote is read with exactly the rule of /votacoes. Passed into <code>lawVotes()<\/code> as an argument.<\/p>",
-   "rel": [
-    "libout"
-   ],
-   "src": "tools/lib/vote-line.mjs:26"
-  },
-  {
-   "id": "eureg",
-   "type": "script",
-   "lane": "scr",
-   "row": 6,
-   "t": "eu-register.mjs",
-   "s": "step 12 · optional · → registo-ue.json",
-   "tip": "<p>Downloads the 118 MB XML, keeps the raw copy (<code>keepRaw('ODP_latest.xml')<\/code>) and parses it with <code>parseEuRegister()<\/code>. <b>Personal data dropped by rule<\/b>: the \"Self-employed individuals\" category (1 entry), addresses, phones and the names in <code>infoMembers<\/code>.<\/p><p>Stops if <code>numberOfIR<\/code> differs from the number of entries, a Portuguese entry has no id, name or category, a currency other than € appears, or fewer than 150 rows are found.<\/p>",
-   "src": "tools/eu-register.mjs:20"
-  },
-  {
-   "id": "injson",
+   "id": "pdata",
    "type": "file",
    "lane": "out",
    "row": 0,
-   "t": "influencia.json",
-   "s": "1.6 MB · 959 hearings · 232 outcomes",
-   "tip": "<p><code>{ legislature, sources[4], src, parties, committees, initiatives, audicoes, audiencias, opinions, consultations, unmatched, outcome, catalogue, unreadable? }<\/code>.<\/p><ul><li><code>audicoes<\/code> 959 · <code>audiencias<\/code> 247 · <code>opinions<\/code> 234 · <code>consultations<\/code> 83 · <code>initiatives<\/code> 356.<\/li><li><code>unmatched<\/code> (15): hearings that an initiative cites but the Atividades file does not carry yet; shown with the date only.<\/li><li><code>outcome<\/code> by initiative id: <code>diploma<\/code>, <code>changes<\/code>, <code>contributions<\/code>, <code>votes<\/code>.<\/li><li><code>catalogue<\/code>: <code>checkedAt<\/code>, <code>pages<\/code>, <code>unknown<\/code>, or <code>error<\/code>.<\/li><\/ul><p>13 rule texts in <code>src<\/code>, one per block.<\/p>",
-   "change": "changed"
+   "t": "parties · votes · activity · percurso · summary · deputados/ · glossary",
+   "s": "~30 MB of JSON · committed",
+   "tip": "<p>Parliament's outputs: <code>parties.json<\/code>, <code>deputies.json<\/code>, <code>votes.json<\/code> (4.7 MB, 1 235 votes), <code>activity.json<\/code>, <code>percurso.json<\/code> (new: every phase and vote of 2 354 initiatives), <code>summary.json<\/code>, <code>deputados/<\/code> (19 MB) and <code>glossary.json<\/code>.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Parlamento page",
+     "parlamento.html"
+    ]
+   ]
   },
   {
-   "id": "eujson",
+   "id": "bud",
    "type": "file",
    "lane": "out",
-   "row": 6,
-   "t": "registo-ue.json",
-   "s": "238 KB · 268 organisations",
-   "tip": "<p><code>{ sources, src, total, individuals, rows }<\/code>: <code>total<\/code> 18 028 registrants, 268 rows with a head office in Portugal, <code>individuals<\/code> 1 (dropped). Each row: category, declared costs and clients as the register states them.<\/p>"
+   "row": 1,
+   "t": "budget.json · orcamento-alteracoes.json",
+   "s": "75 KB · 137 KB · committed",
+   "tip": "<p>The State Budget by area, years and party votes, and the amendments by party and official state.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "contr",
+   "type": "file",
+   "lane": "out",
+   "row": 2,
+   "t": "contratos/ · concursos.json",
+   "s": "yearly totals · 1 074 open tenders",
+   "tip": "<p><code>contratos/&lt;year&gt;.json<\/code> and <code>index.json<\/code> (used by the build; no screen fetches them today) and <code>concursos.json<\/code> for the Mercado screen.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "derived",
+   "type": "file",
+   "lane": "out",
+   "row": 3,
+   "t": "web/public/derived/",
+   "s": "235 MB · 60 225 pages · NOT committed",
+   "tip": "<p>Barómetro, 1 000 entity shards, the list and index of entities, the Agenda by district and its panel, markets, ministries, municípios and EU funds. Lives in the Actions cache and ships inside the built site; only <code>derived-sources.json<\/code> (the zips' receipts) goes into the data folder so the zips get archived.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "infl",
+   "type": "file",
+   "lane": "out",
+   "row": 5,
+   "t": "influencia.json · registo-ue.json",
+   "s": "1.6 MB · 238 KB · committed",
+   "tip": "<p>959 hearings, 247 audiences, 234 opinion rows, 83 consultations, 232 law outcomes and the catalogue watch; and 268 Portuguese EU-register rows.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Influência page",
+     "influencia.html"
+    ]
+   ]
+  },
+  {
+   "id": "raw",
+   "type": "file",
+   "lane": "out",
+   "row": 7,
+   "t": "raw/ · archive.json · history.json",
+   "s": "hash-named copies · SHA-256 → address",
+   "tip": "<p>Byte-for-byte copies of every official file used (local, not committed), the index <code>archive.json<\/code> from SHA-256 to its permanent address, and <code>history.json<\/code> listing the saved days.<\/p>",
+   "links": [
+    [
+     "Run and deploy page",
+     "job-diario.html"
+    ]
+   ]
+  },
+  {
+   "id": "r2",
+   "type": "ext",
+   "lane": "out",
+   "row": 9,
+   "t": "R2 · relator-arquivo",
+   "s": "arquivo.relator.pt · locked, create-only",
+   "tip": "<p>The permanent copy: <code>original/&lt;date&gt;/…<\/code> for the official files and <code>history/</code> for the kept files and each day's manifest and numbers. A lock means nothing can be replaced or deleted. \"A nossa cópia\" links in the receipt panel point here.<\/p>",
+   "links": [
+    [
+     "Run and deploy page",
+     "job-diario.html"
+    ]
+   ]
+  },
+  {
+   "id": "cf",
+   "type": "ext",
+   "lane": "out",
+   "row": 11,
+   "t": "Cloudflare Workers · relator.pt",
+   "s": "static assets + /api/* Worker",
+   "tip": "<p>Serves the built Angular app and the JSON as static files, and runs code only for <code>/api/*<\/code>. No database. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
+   "links": [
+    [
+     "Run and deploy page",
+     "job-diario.html"
+    ]
+   ]
+  },
+  {
+   "id": "sparl",
+   "type": "ui",
+   "lane": "site",
+   "row": 0,
+   "t": "Parlamento · /parlamento",
+   "s": "partidos · deputados · votações · iniciativas",
+   "tip": "<p>The hub and its four screens with their detail pages, each initiative and vote now showing its route (Percurso). See <a href=\"parlamento.html\">Parlamento<\/a>.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Parlamento page",
+     "parlamento.html"
+    ]
+   ]
+  },
+  {
+   "id": "sgame",
+   "type": "ui",
+   "lane": "site",
+   "row": 1,
+   "t": "Vota tu · /vota-tu",
+   "s": "three games · answers stay in the browser",
+   "tip": "<p>Funil, Cartas and Cegas over the first-reading votes of <code>votes.json<\/code>. No answer leaves the browser.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Parlamento page",
+     "parlamento.html"
+    ]
+   ]
+  },
+  {
+   "id": "sorc",
+   "type": "ui",
+   "lane": "site",
+   "row": 2,
+   "t": "Orçamento · /orcamento",
+   "s": "areas, execution, party votes, amendments",
+   "tip": "<p>Where each euro of the State Budget goes and who approved it. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "sfin",
+   "type": "ui",
+   "lane": "site",
+   "row": 3,
+   "t": "Finanças · /financas · /contratos · /entidades · /entidade/:nif",
+   "s": "hub · 4 lists · every company and body",
+   "tip": "<p>The Finanças hub; Contratos (ministries, markets, municípios); the Entidades list; and one page for each of 20 003 companies and public bodies. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
+  },
+  {
+   "id": "smerc",
+   "type": "ui",
+   "lane": "site",
+   "row": 4,
+   "t": "Mercado · Concorrência · /mercado · /concorrencia",
+   "s": "contracts ending soon + open tenders · Barómetro",
+   "tip": "<p>The panel of contracts ending within a year with open tenders, and the competition Barómetro (also embeddable per figure). See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Dinheiro page",
+     "dinheiro.html"
+    ]
+   ]
   },
   {
    "id": "sinf",
-   "type": "cs",
-   "lane": "svc",
-   "row": 0,
-   "t": "influence.service.ts",
-   "s": "file$ · optional$ · eu$",
-   "tip": "<p>Fetches <code>data/influencia.json<\/code> once and shares it through two views: <code>file$<\/code> (a failure sets the site-wide load error) and <code>optional$<\/code> (a failure gives <code>null<\/code>: used where Influência is one block among others, so a missing file hides the block instead of breaking the page). <code>eu$<\/code> fetches <code>data/registo-ue.json<\/code>. Each registers its receipts.<\/p>",
-   "chip": ".ts",
-   "src": "web/src/app/core/influence.service.ts:10"
-  },
-  {
-   "id": "uinfl",
    "type": "ui",
-   "lane": "ui",
-   "row": 0,
-   "t": "influencia.component.ts",
-   "s": "/influencia · the landing page",
-   "tip": "<p>The section's landing page: \"Quem o Parlamento ouve sobre cada lei, e quem faz lobby\". It leads with how many laws the reader can still give an opinion on today, then one card per screen (names and questions from <code>core/sections.ts<\/code>) and the lobbying-law calendar (<code>lobby-law.ts<\/code>).<\/p>",
-   "end": true,
-   "change": "changed",
-   "src": "web/src/app/features/influencia/influencia.component.ts:124"
-  },
-  {
-   "id": "uhear",
-   "type": "ui",
-   "lane": "ui",
-   "row": 1,
-   "t": "hearings.component.ts",
-   "s": "/audiencias · /audicoes (two tabs)",
-   "tip": "<p>One screen with two tabs (the route sets <code>data.kind<\/code> to <code>audiencia<\/code> or <code>audicao<\/code>): who spoke, month by month, who asked most often, and the list of records with the committee and subject. A <code>&lt;vp-lobby-note&gt;<\/code> says what the list does not cover: only what passes through Parliament's committees.<\/p>",
-   "change": "changed",
-   "src": "web/src/app/features/influencia/hearings.component.ts:215"
-  },
-  {
-   "id": "uleis",
-   "type": "ui",
-   "lane": "ui",
-   "row": 2,
-   "t": "leis.component.ts",
-   "s": "/leis · /em-discussao",
-   "tip": "<p>The laws of this legislature with who was heard and what changed. <code>laws.ts<\/code> builds the rows from <code>initiatives<\/code>, <code>opinions<\/code>, <code>consultations<\/code> and <code>outcome<\/code>; <code>inForce()<\/code> picks the ones with a published diploma. <code>/em-discussao<\/code> is the same screen on the laws still open to public consultation. The old <code>/pareceres<\/code> and <code>/consultas<\/code> are redirects to it.<\/p><p>Each row opens a <code>&lt;vp-law-footprint&gt;<\/code>; the consultation calendar sits on top.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/influencia/leis.component.ts:256"
-  },
-  {
-   "id": "ucal",
-   "type": "ui",
-   "lane": "ui",
-   "row": 3,
-   "t": "consult-calendar.component.ts",
-   "s": "<vp-consult-calendar> · inside /leis",
-   "tip": "<p>A strip of consultations open, opening or closed in the last days, from the <code>consultations<\/code> dates. Picking one opens that law in <code>leis.component.ts<\/code>.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/influencia/consult-calendar.component.ts:56"
-  },
-  {
-   "id": "ufoot",
-   "type": "ui",
-   "lane": "ui",
-   "row": 4,
-   "t": "law-footprint.component.ts",
-   "s": "<vp-law-footprint> · who was heard, what changed",
-   "tip": "<p>The block under each law: opinions asked and received, hearings, audiences, written contributions, amendment proposals by party, the plenary votes, and the diploma it became. Used on <code>/leis<\/code> (per row) and on every initiative page (<code>initiative.component.ts<\/code>). Reads <code>optional$<\/code>: with no file, the block simply does not appear.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/influencia/law-footprint.component.ts:205"
-  },
-  {
-   "id": "ulobby",
-   "type": "ui",
-   "lane": "ui",
+   "lane": "site",
    "row": 5,
-   "t": "lobby-law-page.component.ts",
-   "s": "/lei-do-lobby · the law's calendar + watch",
-   "tip": "<p>Lei n.º 5-A/2026 in dates (<code>lobby-law.ts<\/code>: 27 Jul 2026, 30 Nov 2026, 1 Jan 2027…) and the lists it will create. A list shows as \"ainda não publicado\" until its flag <code>published<\/code> is set by hand <b>and<\/b> its pipeline reads it.<\/p><p>It also shows the catalogue watch from <code>influencia.json → catalogue<\/code>: when it was checked, how many datasets, and the new ones still unread.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/influencia/lobby-law-page.component.ts:176"
+   "t": "Influência · /influencia",
+   "s": "audiências · audições · leis · lei do lobby · registo UE",
+   "tip": "<p>Who Parliament hears about each law, what changed in committee, the law's outcome, the lobbying law's calendar and the EU register. See <a href=\"influencia.html\">Influência<\/a>.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Influência page",
+     "influencia.html"
+    ]
+   ]
   },
   {
-   "id": "ueu",
+   "id": "shome",
    "type": "ui",
-   "lane": "ui",
+   "lane": "site",
    "row": 6,
-   "t": "eu-register.component.ts",
-   "s": "/registo-ue · who declares most",
-   "tip": "<p>What organisations with a head office in Portugal declare in Brussels: interests, people, costs and clients; leaders by declared cost in the last closed year. A note says this is the Brussels register, not the Portuguese RTRI.<\/p>",
-   "src": "web/src/app/features/influencia/eu-register.component.ts:176"
+   "t": "Home · /procurar · /seguir",
+   "s": "the three layers · search · followed entities",
+   "tip": "<p>The home page reads Parliament, budget and influence in one place; search covers parties, deputies, votes and entities; \"Seguir\" keeps followed NIFs in the browser only.<\/p>",
+   "change": "changed",
+   "links": [
+    [
+     "Parlamento page",
+     "parlamento.html"
+    ]
+   ]
   },
   {
-   "id": "uini",
+   "id": "sabout",
    "type": "ui",
-   "lane": "ui",
-   "row": 7,
-   "t": "initiative.component.ts",
-   "s": "/iniciativa/:id · Parlamento page",
-   "tip": "<p>An initiative page of the Parlamento section. It embeds <code>&lt;vp-law-footprint [iniId]&gt;<\/code>, so Influência data appears where a reader already is.<\/p>",
-   "src": "web/src/app/features/initiatives/initiative.component.ts:42"
-  },
-  {
-   "id": "uhome",
-   "type": "ui",
-   "lane": "ui",
+   "lane": "site",
    "row": 8,
-   "t": "home-layers.component.ts",
-   "s": "home · the Influência line",
-   "tip": "<p>One line of the home page per area. The Influência line reads <code>optional$<\/code> and hides itself if the file is missing.<\/p>",
-   "src": "web/src/app/features/home/home-layers.component.ts:58"
+   "t": "Receipts · Sobre · \"fonte\" chips",
+   "s": "every number opens its source and our copy",
+   "tip": "<p>Every value carries a receipt: the field, the rule, the SHA-256, the official link and, when <code>archive.json<\/code> lists the hash, our permanent copy on R2. <code>/sobre<\/code> lists every source, the archive and the history. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
+   "end": true,
+   "links": [
+    [
+     "Run and deploy page",
+     "job-diario.html"
+    ]
+   ]
+  },
+  {
+   "id": "sworker",
+   "type": "api",
+   "lane": "site",
+   "row": 10,
+   "t": "Worker · POST /api/event · /api/feedback",
+   "s": "counts only · redacted · always 204",
+   "tip": "<p>The only server code. Companies, entity pages and search report a view, a search (only the NIF found) or a feedback line, redacted, into Analytics Engine. No IP, no cookie, no account. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
+   "change": "new",
+   "links": [
+    [
+     "Run and deploy page",
+     "job-diario.html"
+    ]
+   ]
   }
  ],
  "edges": [
   [
-   "atv",
-   "influence",
-   "Audicoes[] + Audiencias[]",
+   "job",
+   "run",
+   "npm run data",
    {
     "step": 1,
-    "note": "Step 11 of run.mjs. influence.mjs finds each file through the newest legislature folder and reads its raw copy; nothing is typed by hand."
+    "note": "05:00 UTC, or a push to release, or by hand: the job starts run.mjs."
    }
   ],
   [
-   "atvd",
-   "influence",
-   "committee code → name",
-   {
-    "step": 1
-   }
-  ],
-  [
-   "ini2",
-   "influence",
-   "IniEventos[]: opinions, documents, votes",
-   {
-    "step": 1
-   }
-  ],
-  [
-   "dip",
-   "influence",
-   "diplomas by IniId",
-   {
-    "step": 1
-   }
-  ],
-  [
-   "parlin",
-   "influence",
-   "party codes",
-   {
-    "step": 1
-   }
-  ],
-  [
-   "libinf",
-   "influence",
-   "hearings, opinions, consultations",
+   "ar",
+   "parties",
+   "6 datasets + glossary",
    {
     "step": 2,
-    "note": "The pure rule functions turn the raw records into rows and flag what they cannot read."
+    "note": "The twelve scripts read their sources in this order: parties, votes, budget, amendments, contracts, derived, concursos, summary, glossary, deputies-activity, influence, eu-register."
    }
   ],
   [
-   "libout",
-   "influence",
-   "documents, votes, diplomas",
+   "tc",
+   "parties",
+   "register + logos",
    {
     "step": 2
    }
   ],
   [
-   "libstages",
-   "influence",
-   "stage per initiative",
+   "dgo",
+   "budget",
+   ".xls + COFOG",
    {
     "step": 2
    }
   ],
   [
-   "vline",
-   "libout",
-   "parseLine()",
+   "daoe",
+   "budget",
+   "amendments",
    {
     "step": 2
    }
   ],
   [
-   "cat",
+   "base",
+   "contracts",
+   "contract zips, modifications",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "funds",
+   "contracts",
+   "PRR + PT2030",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "sioe",
+   "contracts",
+   "ministry, election dates",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "base",
+   "concursos",
+   "tender notices",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "ar",
+   "small",
+   "Atividade, Requerimentos, glossary",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "arinf",
    "influence",
-   "dataset page list",
+   "hearings, diplomas, catalogue",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "euxml",
+   "influence",
+   "Portuguese entries",
+   {
+    "step": 2
+   }
+  ],
+  [
+   "parties",
+   "pdata",
+   "writeOut",
    {
     "step": 3,
-    "note": "The catalogue watch: new dataset pages are reported, never read."
+    "note": "Each script writes into .data-next/ and the folder is swapped only if every required step passed."
+   }
+  ],
+  [
+   "small",
+   "pdata",
+   "summary, deputados/, glossary",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "budget",
+   "bud",
+   "budget + amendments",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "contracts",
+   "contr",
+   "totals",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "contracts",
+   "derived",
+   "derived pages",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "concursos",
+   "contr",
+   "open tenders",
+   {
+    "step": 3
    }
   ],
   [
    "influence",
-   "injson",
-   "writeOut (compact)",
+   "infl",
+   "writeOut",
+   {
+    "step": 3
+   }
+  ],
+  [
+   "run",
+   "raw",
+   "hash-named copies",
    {
     "step": 4
    }
   ],
   [
-   "euxml",
-   "eureg",
-   "XML 118 MB",
+   "raw",
+   "archive",
+   "new copies, SHA-256 checked",
    {
-    "step": 5,
-    "note": "Step 12 of run.mjs: the EU register, a separate script because its source and its stop rules are different."
+    "step": 4
    }
   ],
   [
-   "libinf",
-   "eureg",
-   "parseEuRegister()",
+   "pdata",
+   "archive",
+   "ready JSON, on days it changed",
    {
-    "step": 6
+    "step": 4
    }
   ],
   [
-   "eureg",
-   "eujson",
-   "268 Portuguese rows",
+   "archive",
+   "r2",
+   "original/ and history/",
+   {
+    "step": 5
+   }
+  ],
+  [
+   "job",
+   "cf",
+   "build + wrangler deploy",
+   {
+    "step": 6,
+    "note": "The site is built and deployed; the data, derived/ and the Worker go live together."
+   }
+  ],
+  [
+   "pdata",
+   "sparl",
+   "GET once",
+   {
+    "step": 7,
+    "note": "In the browser each screen fetches only the files it needs, once per visit."
+   }
+  ],
+  [
+   "pdata",
+   "sgame",
+   "votes.json",
    {
     "step": 7
    }
   ],
   [
-   "injson",
-   "sinf",
-   "GET once",
+   "pdata",
+   "shome",
+   "summary + parties",
    {
-    "step": 8,
-    "note": "In the browser one service fetches both files, once each."
+    "step": 7
    }
   ],
   [
-   "eujson",
+   "bud",
+   "sorc",
+   "GET once",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "derived",
+   "sfin",
+   "entity shards, lists, markets",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "derived",
+   "smerc",
+   "painel, agenda, barometro",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "contr",
+   "smerc",
+   "concursos.json",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "infl",
    "sinf",
    "GET once",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "infl",
+   "sparl",
+   "law footprint on initiatives",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "derived",
+   "shome",
+   "entity index (search, follow)",
+   {
+    "step": 7
+   }
+  ],
+  [
+   "r2",
+   "sabout",
+   "\"A nossa cópia\"",
+   {
+    "step": 8,
+    "note": "A \"fonte\" chip opens the receipt; with archive.json it links to our own permanent copy."
+   }
+  ],
+  [
+   "raw",
+   "sabout",
+   "archive.json, history.json",
    {
     "step": 8
    }
   ],
   [
-   "sinf",
-   "uinfl",
-   "file$: counts, open laws",
+   "cf",
+   "sworker",
+   "/api/* only",
    {
     "step": 9,
-    "note": "Each screen reads the part it needs; optional$ hides a block when the file is missing."
+    "async": true
    }
   ],
   [
-   "sinf",
-   "uhear",
-   "file$: audicoes, audiencias",
+   "sfin",
+   "sworker",
+   "view, download, feedback, claim",
    {
-    "step": 9
+    "step": 9,
+    "async": true
    }
   ],
   [
-   "sinf",
-   "uleis",
-   "file$: initiatives, opinions, outcome",
+   "shome",
+   "sworker",
+   "search (NIF only)",
    {
-    "step": 9
-   }
-  ],
-  [
-   "sinf",
-   "ufoot",
-   "optional$: outcome of one law",
-   {
-    "step": 9
-   }
-  ],
-  [
-   "ufoot",
-   "uleis",
-   "one block per law",
-   {
-    "step": 10
-   }
-  ],
-  [
-   "ucal",
-   "uleis",
-   "consultation strip",
-   {
-    "step": 10
-   }
-  ],
-  [
-   "ufoot",
-   "uini",
-   "footprint of this law",
-   {
-    "step": 10
-   }
-  ],
-  [
-   "sinf",
-   "ulobby",
-   "optional$: catalogue watch",
-   {
-    "step": 9
-   }
-  ],
-  [
-   "sinf",
-   "ueu",
-   "eu$: rows",
-   {
-    "step": 9
-   }
-  ],
-  [
-   "sinf",
-   "uhome",
-   "optional$: the Influência line",
-   {
-    "step": 9
+    "step": 9,
+    "async": true
    }
   ]
  ],

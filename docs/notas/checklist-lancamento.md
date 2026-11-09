@@ -1,4 +1,4 @@
-# Relator.pt — Pre-Prod Checkup
+# Relator.pt: launch checklist
 
 Checklist to tick before going public. Sections 1–3 are must-haves; 4–6 can be partly done on launch day.
 
@@ -37,6 +37,16 @@ Checklist to tick before going public. Sections 1–3 are must-haves; 4–6 can 
 - [ ] Backups exist, if there's a database
 - [ ] `robots.txt`, page titles, meta descriptions and an Open Graph image, so link previews look good on WhatsApp / X / Facebook
 - [ ] Favicon and app name set
+
+### Search engines (open since the SEO report of 2026-10-10)
+- [ ] Google Search Console: add the *Domain* property `relator.pt` (verify by DNS TXT in Cloudflare), submit `https://relator.pt/sitemap.xml`, then *URL Inspection* on one deputy page
+- [ ] Bing Webmaster Tools: *Import from Google Search Console* (DuckDuckGo, Ecosia and ChatGPT search use Bing's index)
+- [ ] Cloudflare → Caching → Configuration → **Crawler Hints: On** (free; tells Bing and Yandex when pages change)
+- [ ] Cloudflare → Workers → relator → Settings → Domains: **turn off the production `workers.dev` URL** (keep Preview URLs: TEST needs them)
+- [ ] **Decide:** allow or block AI crawlers (Cloudflare → Security → Bots, "Block AI bots" / "Manage robots.txt"). Blocked, the prerender helps search engines but not AI assistants; `robots.txt` allows everyone
+- [ ] **Decide:** page title order. Today `Relator.pt · André Ventura`; `André Ventura · Relator.pt` puts the searched word first (one line in `core/page-title.ts` plus the `title:` lines in `app.routes.ts`). Recommended
+- [ ] **Decide:** one description per list page (/partidos, /deputados, /votacoes, /iniciativas); today they share the site description
+- [ ] Later, only if Search Console shows poor mobile LCP: split `deputados/shared.json` (3.5 MB) per deputy (also audit item M16/B16 in `auditoria.md`)
 
 ## 5. Learning from launch
 - [ ] Privacy-friendly, cookie-free analytics installed (e.g. Plausible or Umami)

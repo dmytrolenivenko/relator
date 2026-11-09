@@ -1,7 +1,7 @@
 /**
  * derived-key.mjs — relator.pt
  *
- * The cache key of web/public/derived/ in the CI jobs (docs/build-spec-dinheiro.md §11): the rules version of derived.mjs and the month.
+ * The cache key of web/public/derived/ in the CI jobs (docs/dinheiro/build-spec.md §11): the rules version of derived.mjs and the month.
  * Monthly on purpose: IMPIC republishes every zip weekly, and a key on each file's date would force a full refresh (and a new archived
  * copy of every zip) every week. Within a month a hit restores derived/ and nothing is downloaded; the first run of a new month, a branch's
  * first run, or new rules (DERIVED_RULES_VERSION) miss and rebuild it.

@@ -1,7 +1,7 @@
 /**
  * entities.mjs — relator.pt
  *
- * The page of each company and public body (docs/build-spec-dinheiro.md §7 M2): from the contracts of 2025 and 2026,
+ * The page of each company and public body (docs/dinheiro/build-spec.md §7 M2): from the contracts of 2025 and 2026,
  * what a NIF sold or bought, to whom, the ten biggest contracts, the share bought by direct award. Pure: rows in,
  * entities out. Rules R1–R5, R8b, R14–R16, R19 live here and in base.mjs; thresholds in constants.mjs.
  *

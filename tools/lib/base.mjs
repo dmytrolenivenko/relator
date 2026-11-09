@@ -1,7 +1,7 @@
 /**
  * base.mjs — relator.pt
  *
- * The shared core of the Dinheiro build (docs/build-spec-dinheiro.md, rules R1–R20): reads a Portal BASE year
+ * The shared core of the Dinheiro build (docs/dinheiro/build-spec.md, rules R1–R20): reads a Portal BASE year
  * as a stream, and holds the fixed rules every figure is computed with — parties, NIFs, dates, planned end,
  * contract types, direct awards, the personal-data filter on contract objects, successors. Pure functions
  * with no I/O except `readContracts`, so tools/test can cover each rule with invented rows.

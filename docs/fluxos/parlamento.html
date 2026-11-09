@@ -225,7 +225,7 @@ html.mapfull .tools { display: none; }
 <!-- @@HEADER -->
   <div class="meta">relator · scope: system — Parlamento (votes, parties, deputies, glossary) · commit 0e47e1b · generated 2026-10-27</div>
   <h1>How Parliament's official files become the Parlamento pages</h1>
-  <p class="lede">It starts at the open-data folder pages on parlamento.pt and the Tribunal Constitucional party register, and ends at the screens under <code>/parlamento</code>, <code>/vota-tu</code> and the home page. Every box is a real file. The steps on the left follow one day's build; click a box to trace what feeds it and what it feeds, and click the small <b><i>i</i></b> to read what it does. The run around these scripts (receipts, archive, deploy) has <a href="data-flow-run.html">its own page</a>.</p>
+  <p class="lede">It starts at the open-data folder pages on parlamento.pt and the Tribunal Constitucional party register, and ends at the screens under <code>/parlamento</code>, <code>/vota-tu</code> and the home page. Every box is a real file. The steps on the left follow one day's build; click a box to trace what feeds it and what it feeds, and click the small <b><i>i</i></b> to read what it does. The run around these scripts (receipts, archive, deploy) has <a href="job-diario.html">its own page</a>.</p>
 <!-- /@@HEADER -->
 
   <div id="errors"></div>
@@ -254,10 +254,10 @@ html.mapfull .tools { display: none; }
         <li><b>05:00 UTC.</b> <code>deploy-prod.yml</code> runs <code>run.mjs</code>. Every script writes into <code>.data-next/</code>, never straight into the live folder.</li>
         <li><b><code>parties.mjs</code></b> scrapes the Tribunal Constitucional register and joins it with Informação Base, Órgãos and the biographies: <code>parties.json</code>, <code>logos/</code>, <code>deputies.json</code>.</li>
         <li><b><code>votes.mjs</code></b> reads every first-reading vote of the 96 MB Iniciativas file through <code>lib/vote-line.mjs</code>, then <code>lib/activity.mjs</code> counts per group: <code>votes.json</code>, <code>activity.json</code>. With <code>lib/stages.mjs</code> it also places every initiative on its route (a stage on every row) and writes <code>percurso.json</code>.</li>
-        <li><b>The money steps</b> (budget, amendments, contracts, derived, concursos) run next and read <code>parties.json</code> and <code>votes.json</code>: see <a href="data-flow-dinheiro.html">Dinheiro</a>.</li>
+        <li><b>The money steps</b> (budget, amendments, contracts, derived, concursos) run next and read <code>parties.json</code> and <code>votes.json</code>: see <a href="dinheiro.html">Dinheiro</a>.</li>
         <li><b><code>summary.mjs</code></b> and <b><code>glossary.mjs</code></b> write the home numbers and the 129 official terms.</li>
         <li><b><code>deputies-activity.mjs</code></b> writes one file per deputy, the shared initiatives and questions, and every deputy's counts.</li>
-        <li><b><code>run.mjs</code></b> swaps the folder in one move only if every required step passed; then the site is built and deployed (<a href="data-flow-run.html">Run and deploy</a>).</li>
+        <li><b><code>run.mjs</code></b> swaps the folder in one move only if every required step passed; then the site is built and deployed (<a href="job-diario.html">Run and deploy</a>).</li>
         <li><b>In the browser</b>, eight services fetch these files once each, and twelve screens read them.</li>
       </ol>
     </section>
@@ -350,7 +350,7 @@ Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
       <h2>What is still open</h2>
       <ul class="plain">
         <li><code>history.json</code> is written, but no screen reads it for statistics yet (Sobre → Histórico lists the archive). The statistics roadmap was cut on 21 Oct 2026.</li>
-        <li>Left on purpose (<code>docs/auditoria.md</code>): <code>shared.json</code> (3 MB) is loaded on every deputy page; official <code>http://</code> links are kept as the source gives them.</li>
+        <li>Left on purpose (<code>docs/notas/auditoria.md</code>): <code>shared.json</code> (3 MB) is loaded on every deputy page; official <code>http://</code> links are kept as the source gives them.</li>
         <li><code>deputados/&lt;id&gt;.json</code> is fetched on each visit to a deputy page and not cached between deputies.</li>
       </ul>
     </section>
@@ -359,11 +359,11 @@ Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
       <div class="kicker">Pages</div>
       <h2>The five data-flow pages</h2>
       <ul class="plain">
-          <li><a href="data-flow.html">Overview: every source, every step</a></li>
+          <li><a href="site.html">Overview: every source, every step</a></li>
           <li><b>Parlamento: votes, parties, deputies</b> (this page)</li>
-          <li><a href="data-flow-dinheiro.html">Dinheiro: budget, contracts, funds, tenders</a></li>
-          <li><a href="data-flow-influencia.html">Influência: hearings, opinions, EU register</a></li>
-          <li><a href="data-flow-run.html">Run and deploy: receipts, archive, Worker</a></li>
+          <li><a href="dinheiro.html">Dinheiro: budget, contracts, funds, tenders</a></li>
+          <li><a href="influencia.html">Influência: hearings, opinions, EU register</a></li>
+          <li><a href="job-diario.html">Run and deploy: receipts, archive, Worker</a></li>
       </ul>
     </section>
 <!-- /@@CARDS -->
@@ -596,7 +596,7 @@ const FLOW = {
    "row": 0,
    "t": "parties.json",
    "s": "107 KB · 24 parties",
-   "tip": "<p><code>{ generatedAt, legislature: \"XVII\", totalSeats, noCurrentStatus, sources[3], parties[24] }<\/code>.<\/p><p>Per party: <code>code, slug, inParliament<\/code>, with <code>name / officialName / registerCode / registeredOn / registerNote / seats / leader<\/code> as Facts, plus <code>logo<\/code>, <code>deputies[]<\/code> and <code>deputiesSrc<\/code>.<\/p><p>Also read at build time by <code>budget.mjs<\/code> and <code>amendments.mjs<\/code> (party codes, seat order): see <a href=\"data-flow-dinheiro.html\">Dinheiro<\/a>.<\/p>"
+   "tip": "<p><code>{ generatedAt, legislature: \"XVII\", totalSeats, noCurrentStatus, sources[3], parties[24] }<\/code>.<\/p><p>Per party: <code>code, slug, inParliament<\/code>, with <code>name / officialName / registerCode / registeredOn / registerNote / seats / leader<\/code> as Facts, plus <code>logo<\/code>, <code>deputies[]<\/code> and <code>deputiesSrc<\/code>.<\/p><p>Also read at build time by <code>budget.mjs<\/code> and <code>amendments.mjs<\/code> (party codes, seat order): see <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>"
   },
   {
    "id": "logos",
@@ -892,7 +892,7 @@ const FLOW = {
    "row": 9,
    "t": "initiative.component.ts",
    "s": "/iniciativa/:id",
-   "tip": "<p>One initiative on its own address, so it can be linked, shared and found by search engines: the same row as on /iniciativas (<code>initiative-card.component.ts<\/code>) in full, with its first-reading votes from <code>votes.json<\/code>. As /votacao/:id for votes. Every initiative id is in the sitemap.<\/p><p>Embeds <code>&lt;vp-percurso&gt;<\/code> (the route of the initiative, from <code>percurso.json<\/code>) and <code>&lt;vp-law-footprint&gt;<\/code>: who was heard and what changed, from <code>influencia.json<\/code> (see <a href=\"data-flow-influencia.html\">Influência<\/a>).<\/p>",
+   "tip": "<p>One initiative on its own address, so it can be linked, shared and found by search engines: the same row as on /iniciativas (<code>initiative-card.component.ts<\/code>) in full, with its first-reading votes from <code>votes.json<\/code>. As /votacao/:id for votes. Every initiative id is in the sitemap.<\/p><p>Embeds <code>&lt;vp-percurso&gt;<\/code> (the route of the initiative, from <code>percurso.json<\/code>) and <code>&lt;vp-law-footprint&gt;<\/code>: who was heard and what changed, from <code>influencia.json<\/code> (see <a href=\"influencia.html\">Influência<\/a>).<\/p>",
    "src": "web/src/app/features/initiatives/initiative.component.ts:42"
   },
   {

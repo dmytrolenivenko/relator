@@ -1,12 +1,12 @@
 /**
  * derived.mjs — relator.pt
  *
- * The Dinheiro build (docs/build-spec-dinheiro.md): from the Portal BASE zips (contracts and their modifications) it writes
+ * The Dinheiro build (docs/dinheiro/build-spec.md): from the Portal BASE zips (contracts and their modifications) it writes
  *   web/public/derived/barometro.json         the Barómetro figures (M1)
  *   web/public/derived/index.json             build meta: sources, years, counts, the constants used
  *   web/public/derived/entidades/<NNN>.json   the entity pages, 1 000 shards by the 6th–8th digits of the NIF (M2), and entidades-index.json
  *   web/public/derived/agenda/                the Agenda de contratos, one shard per district (M3)
- *   web/public/derived/categorias.json        one market per CPV division: totals, rates beside the median, who sells and buys (plano-dinheiro M1, free part)
+ *   web/public/derived/categorias.json        one market per CPV division: totals, rates beside the median, who sells and buys (docs/dinheiro/plano.md M1, free part)
  *   web/public/derived/tutelas.json           who answers for the money: every buyer's ministry (SIOE), per ministry what, how and with whom
  *   web/public/derived/municipios.json        the Raio-X do município (M5; on by default, VP_SIOE=0 switches it off)
  * `derived-sources.json` goes to the data folder instead, so tools/run.mjs keeps the raw copies of the zips it cites
