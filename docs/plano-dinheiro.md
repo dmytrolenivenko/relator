@@ -318,7 +318,7 @@ specified by the data**; the Agenda replaces it).
 
 ## 4. How it looks
 
-Mockup: [`design-separadores.html#dinheiro`](design-separadores.html#dinheiro): **v1 shows no paid hook and no blurred list**
+Mockup: `design-separadores.html#dinheiro` (removed 2026-11-09, see git history): **v1 shows no paid hook and no blurred list**
 (decision 2); it is to be extended with D3.3–D3.5 once the plan is approved. Each block below appears only if it has data.
 
 ```
