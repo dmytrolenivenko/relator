@@ -8,7 +8,9 @@
  * thing it checks.
  *
  *   pick          which script to fix, or a bot fix to revert, or nothing (A1, A2, A6). Writes .autofix/prompt.md for Claude, and
- *                 action / script / base / revert to GITHUB_OUTPUT. Runs before Claude.
+ *                 action / script / base / revert / revert_master / issue to GITHUB_OUTPUT. Runs before Claude.
+ *   settle        in the daily job: a fix under test whose script passed → "Autofix fixed"; on a run started by hand on release
+ *                 (AUTOFIX_REARM=1), a stopped script that passed → "Autofix re-armed" (A6).
  *   rails <patch> on a clean checkout of `base`: the patch's files against A3, from the patch text, before anything is applied;
  *                 then applies it and runs the gate (A3–A5). Writes .autofix/gate.md; exit 0 only when all pass. No secret here.
  *   check-patch <patch>   the quick text look of rails alone (files named in the patch headers).
@@ -27,7 +29,7 @@ import { STEPS } from './lib/steps.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
 import {
-  eligibleScripts, failingScripts, blockingIssue, passedIssues, rearmedTitle, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, failingScripts, blockingIssue, testingIssue, verifiedIssues, fixCommits, fixedTitle, passedIssues, rearmedTitle, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, buildPrompt, retryPrompt
 } from './lib/autofix.mjs';
 
 const DIR = path.join(ROOT, '.autofix');
@@ -55,30 +57,43 @@ const gh = args => (process.env.AUTOFIX_GH_SCRIPT
   ? spawnSync(process.execPath, [process.env.AUTOFIX_GH_SCRIPT, ...args], { encoding: 'utf8' })
   : spawnSync('gh', args, { encoding: 'utf8' }));
 
-/** Every "Autofix …" issue, open or closed ({ number, title, state }), or null when GitHub cannot be asked (no gh, no token, no network). */
+/**
+ * Every "Autofix …" issue, open or closed ({ number, title, state, body }), or null when GitHub cannot be asked (no gh, no token,
+ * no network). A plain list, not a search: GitHub's search index lags by minutes, and the bot's own re-run starts seconds after
+ * the "Autofix testing" issue is opened. A search that missed it would let the bot try a second time.
+ */
 function autofixIssues() {
-  const r = gh(['issue', 'list', '--state', 'all', '--search', 'Autofix in:title', '--limit', '1000', '--json', 'number,title,state']);
+  const r = gh(['issue', 'list', '--state', 'all', '--limit', '1000', '--json', 'number,title,state,body']);
   if (r.status !== 0) return null;
-  try { return JSON.parse(r.stdout || '[]'); } catch { return null; }
+  try { return JSON.parse(r.stdout || '[]').filter(i => /^Autofix /.test(i.title)); } catch { return null; }
 }
 
 /**
- * In the daily job, after its data step, on a run started by hand on release only (the workflow decides): a script that passed re-arms the bot (rule A6). The stop-sign issue of every script
- * not named in .data-skipped.md is retitled "Autofix re-armed: <script>", which is what lifts the stop, then commented and closed
- * if it is still open. No report (the run stopped before writing it) re-arms nothing.
+ * In the daily job, after its data step (rule A6). Every script not named in .data-skipped.md passed today, so:
+ *   - its "Autofix testing" issue (any run): the fix worked → "Autofix fixed", closed (left open if the fix is not on master);
+ *   - its stop-sign issue, only on a run started by hand on release (AUTOFIX_REARM=1, set by the workflow) → "Autofix re-armed".
+ * No report (the run stopped before writing it) settles nothing.
  */
-function closePassed() {
+function settle() {
   const file = path.join(ROOT, '.data-skipped.md');
-  if (!fs.existsSync(file)) { console.log('No .data-skipped.md: nothing is re-armed.'); return; }
+  if (!fs.existsSync(file)) { console.log('No .data-skipped.md: nothing is settled.'); return; }
   const issues = autofixIssues();
-  if (!issues) { console.log('Could not read the issues: nothing is re-armed.'); return; }
-  for (const i of passedIssues(issues, failingScripts(read(file)))) {
+  if (!issues) { console.log('Could not read the issues: nothing is settled.'); return; }
+  const failing = failingScripts(read(file));
+  const day = new Date().toISOString().slice(0, 10);
+  const retitle = (i, title, comment, close) => {
     const n = String(i.number);
-    const r = gh(['issue', 'edit', n, '--title', rearmedTitle(i.title)]);
-    if (r.status !== 0) { console.log(`Could not re-arm #${n}: ${i.title}`); continue; }
-    const comment = `The script passed in the run started by hand on release on ${new Date().toISOString().slice(0, 10)}: the bot is armed again, and tries once if it fails. Closed automatically.`;
-    if (i.state === 'OPEN') gh(['issue', 'close', n, '--comment', comment]); else gh(['issue', 'comment', n, '--body', comment]);
-    console.log(`Re-armed #${n}: ${i.title}`);
+    if (gh(['issue', 'edit', n, '--title', title]).status !== 0) { console.log(`Could not retitle #${n}: ${i.title}`); return; }
+    if (close && i.state === 'OPEN') gh(['issue', 'close', n, '--comment', comment]); else gh(['issue', 'comment', n, '--body', comment]);
+    console.log(`#${n}: ${i.title} → ${title}`);
+  };
+  for (const i of verifiedIssues(issues, failing)) {
+    const onMaster = Boolean(fixCommits(i.body).master);
+    retitle(i, fixedTitle(i.title), `The script passed with the fix on ${day}: it worked.${onMaster ? ' Closed automatically.' : ' Left open: the fix is NOT on master, apply it there by hand.'}`, onMaster);
+  }
+  if (process.env.AUTOFIX_REARM !== '1') return;
+  for (const i of passedIssues(issues, failing)) {
+    retitle(i, rearmedTitle(i.title), `The script passed in the run started by hand on release on ${day}: the bot is armed again, and tries once if it fails. Closed automatically.`, true);
   }
 }
 
@@ -87,16 +102,19 @@ function pick() {
   fs.mkdirSync(DIR, { recursive: true });
   const candidates = eligibleScripts(read(path.join(IN, '.data-skipped.md')), STEPS);
   if (!candidates.length) { out('action', 'none'); console.log('Nothing the bot may fix (outage, a secret-holding step, derived.mjs, or no data step failed).'); return; }
-  // A6: a bot fix of a failing script, from the last 6 hours (the re-run starts at once; the window only has to outlast its queue), that is failing again → revert it (needs no issue list).
-  const log = git('log', 'HEAD', '--since=6 hours ago', '--format=%H%x09%s');
-  for (const { script } of candidates) {
-    const fix = recentFix(log, script);
-    if (fix) { out('script', script); out('action', 'revert'); out('revert', fix.sha); console.log(`${script} fails again after the bot fix ${fix.sha.slice(0, 7)} (${fix.subject}): revert it.`); return; }
-  }
-  // A6: one attempt. A script the bot stopped on before (an issue, open or closed) gets no new try, until a run started by hand on release passes
-  // (close-passed re-arms it); closing the issue by hand does not. Another failing script is its own attempt. Unreadable issues = no try.
   const issues = autofixIssues();
   if (!issues) { out('action', 'none'); console.log('Could not read the issues, so not trying: not trying is the safe answer.'); return; }
+  // A6: a script failing while its fix is under test ("Autofix testing") → the fix failed: revert exactly the commits that issue names.
+  for (const { script } of candidates) {
+    const t = testingIssue(issues, script);
+    if (!t) continue;
+    const { release, master } = fixCommits(t.body);
+    out('script', script); out('action', 'revert'); out('revert', release); out('revert_master', master); out('issue', String(t.number));
+    console.log(`${script} fails with the bot fix under test (issue #${t.number}): revert ${release.slice(0, 7) || '(no commit named!)'}${master ? ` and ${master.slice(0, 7)} on master` : ''}.`);
+    return;
+  }
+  // A6: one attempt. A script the bot stopped on before (an issue, open or closed) gets no new try, until a run started by hand on
+  // release passes (settle re-arms it); closing the issue by hand does not. Another failing script is its own attempt.
   for (const { script, why } of candidates) {
     const stop = blockingIssue(issues, script);
     if (stop) { console.log(`${script}: the bot already tried and stopped (issue #${stop.number}, ${stop.state ?? 'open'}: ${stop.title}). No new try until you have fixed it and run the daily job by hand on release and it passed.`); continue; }
@@ -219,7 +237,7 @@ if (cmd === 'pick') pick();
 else if (cmd === 'rails') rails();
 else if (cmd === 'check-patch') { if (!checkPatch(process.argv[3]).ok) process.exit(1); }
 else if (cmd === 'check-staged') checkStaged();
-else if (cmd === 'close-passed') closePassed();
+else if (cmd === 'settle') settle();
 else if (cmd === 'retry-prompt') fs.writeFileSync(path.join(DIR, 'prompt-2.md'), retryPrompt(read(path.join(DIR, 'prompt.md')), read(path.join(DIR, 'gate.md'))));
 else if (cmd === 'subject') process.stdout.write(commitSubject(process.env.AUTOFIX_SCRIPT, read(path.join(DIR, 'summary.md'))));
-else { console.error('Usage: node tools/autofix.mjs pick | rails <patch> | check-patch <patch> | retry-prompt | subject'); process.exit(2); }
+else { console.error('Usage: node tools/autofix.mjs pick | settle | rails <patch> | check-patch <patch> | check-staged | retry-prompt | subject'); process.exit(2); }

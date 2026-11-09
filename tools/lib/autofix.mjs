@@ -13,14 +13,16 @@
  *   A4  Tests only grow: every test that existed is still there (same title), and at least one is new.
  *   A5  Then, on a machine that holds no secret and from a checkout Claude never touched: npm test passes, the script works on
  *       today's official file, its numbers pass lib/health.mjs against the published copy. Any rail fails → nothing is pushed.
- *   A6  One attempt per failure. The bot fixes, the daily job runs again; the script fails again within 6 hours → the fix is
- *       reverted and the bot STOPS for that script. Same when the bot gave up (the rails failed twice) or could not push: it
- *       stops. An issue "Autofix gave up | reverted | could not push | could not revert: <script>", open or closed, is the stop
- *       sign, and nothing re-arms it but a run of the daily job STARTED BY HAND on release (workflow_dispatch, not the bot's own
- *       re-run) in which the script passes: tools/autofix.mjs close-passed then retitles the issue "Autofix re-armed: <script>"
- *       and closes it. Closing it by hand does not, and neither does a scheduled run passing. After a stop a person fixes the
- *       script locally, commits to release, and runs the job by hand; if it succeeds, the bot is automatic again. No timer. If
- *       the issues cannot be read the bot does not try: not trying is the safe answer.
+ *   A6  One attempt per failure, and the issue title is the bot's whole state (no timer, no commit-message search):
+ *         "Autofix testing: <script>"   a fix is pushed and not judged yet; its body starts with the two commits (release, master).
+ *                                       The next run that runs the script judges it: passed → "Autofix fixed" (closed);
+ *                                       failed → those exact commits are reverted and the same issue becomes "Autofix reverted".
+ *         "Autofix gave up | reverted | could not push | could not revert: <script>"   the bot STOPPED for that script.
+ *       Both block a new try, open or closed. A stop is lifted only by a run of the daily job STARTED BY HAND on release
+ *       (workflow_dispatch, not the bot's own re-run) in which the script passes: tools/autofix.mjs settle then retitles it
+ *       "Autofix re-armed: <script>". Closing it by hand does not, and neither does a scheduled run passing. After a stop a
+ *       person fixes the script locally, commits to release, and runs the job by hand; if it succeeds, the bot is automatic
+ *       again. If the issues cannot be read the bot does not try: not trying is the safe answer.
  *   A7  The lines a fix adds may not reach for processes, the network, the environment or dynamic code, and a fix adds at most
  *       MAX_ADDED_LINES lines. Checked by the rails job and again by the push job, on git's own diff.
  */
@@ -53,11 +55,35 @@ export function failingScripts(skipped) {
 // lifts it is the title (rearmedTitle), changed only by a run started by hand on release in which the script passed. The titles are written by the
 // autofix-push job.
 const STOP_TITLE = /^Autofix (?:gave up|reverted|could not push|could not revert): ([\w-]+\.mjs)$/;
+// A6: a pushed fix waiting for its verdict (the next run that runs the script).
+const TESTING_TITLE = /^Autofix testing: ([\w-]+\.mjs)$/;
 
-/** A6: the issue ({ number, title, state }), open or closed, that stops the bot for `script`, or null. */
+/** A6: the issue ({ number, title, state }), open or closed, that blocks a new try for `script` (stopped, or a fix under test), or null. */
 export function blockingIssue(issues, script) {
-  return (issues ?? []).find(i => STOP_TITLE.exec(i.title)?.[1] === script) ?? null;
+  return (issues ?? []).find(i => (STOP_TITLE.exec(i.title) ?? TESTING_TITLE.exec(i.title))?.[1] === script) ?? null;
 }
+
+/** A6: the "Autofix testing" issue of `script`, or null. Failing while it exists = the fix failed: revert its commits. */
+export function testingIssue(issues, script) {
+  return (issues ?? []).find(i => TESTING_TITLE.exec(i.title)?.[1] === script) ?? null;
+}
+
+/** A6: the "Autofix testing" issues of scripts that passed today (not in `failing`): their fix worked. */
+export function verifiedIssues(issues, failing) {
+  return (issues ?? []).filter(i => { const s = TESTING_TITLE.exec(i.title)?.[1]; return s && !failing.includes(s); });
+}
+
+/**
+ * A6: the fix commits a testing issue names, from the FIRST "release: <sha>" and "master: <sha>" lines of its body only (the
+ * autofix-push job writes them at the top; Claude's summary further down can name no commit to revert). Missing → ''.
+ */
+export function fixCommits(body) {
+  const sha = key => new RegExp(`^${key}: ([0-9a-f]{40})\\s*$`, 'm').exec(String(body ?? '').split(/\r?\n\r?\n/)[0] ?? '')?.[1] ?? '';
+  return { release: sha('release'), master: sha('master') };
+}
+
+/** A6: a testing issue's title once its fix passed. */
+export const fixedTitle = title => title.replace(/^Autofix testing: /, 'Autofix fixed: ');
 
 /** A6: the stop-sign issues of scripts that passed today (not in `failing`): the daily job re-arms them (title changed, closed). */
 export function passedIssues(issues, failing) {
@@ -125,7 +151,7 @@ export function patchChanges(patch) {
 // version of the one attack the other rails cannot see, code that passes the tests and then runs in the daily job, which holds
 // the storage and deploy keys. The size cap keeps a fix small enough to be read.
 export const MAX_ADDED_LINES = 400;
-const FORBIDDEN = /\b(child_process|worker_threads|process\.env|process\.binding|node:(?:net|http|https|http2|dgram|dns|tls|vm|cluster|inspector)|require\s*\(|import\s*\(|eval\s*\(|new\s+Function\b|fetch\s*\(|XMLHttpRequest|WebSocket|globalThis|process\s*\[|getBuiltinModule|Reflect\.|\.constructor\s*\(|\b(?:write|append)File\w*\s*\(|\b(?:rm|unlink|rename|chmod)(?:Sync)?\s*\()/;
+const FORBIDDEN = /\b(child_process|worker_threads|process\.env|process\.binding|node:(?:net|http|https|http2|dgram|dns|tls|vm|cluster|inspector)|require\s*\(|import\s*\(|eval\s*\(|new\s+Function\b|fetch\s*\(|XMLHttpRequest|WebSocket|globalThis|process\s*\[|getBuiltinModule|Reflect\.|\.constructor\s*\(|\b(?:write|append)File\w*\s*\(|\b(?:rm|unlink|rename|chmod)(?:Sync)?\s*\()|\/proc\//; // /proc/<pid>/environ: the parent's keys
 
 /** A7: the lines a unified diff adds that a parser fix may not contain, as "path: line", plus a note when the fix is too big. */
 export function addedLineViolations(diff) {
@@ -169,15 +195,6 @@ export function testChanges(before, after) {
 export function commitSubject(script, summary) {
   const line = String(summary ?? '').split(/\r?\n/).map(l => l.replace(/^#+\s*/, '').trim()).find(Boolean) ?? 'parser fix';
   return `autofix: ${script}: ${line.replace(/[^\p{L}\p{N} .,:;()'/+-]/gu, '').slice(0, 100 - script.length - 11).trim()}`;
-}
-
-/** A6: the latest bot fix of `script` among `git log --format=%H%x09%s` lines, unless already reverted. */
-export function recentFix(logLines, script) {
-  const lines = String(logLines ?? '').split(/\r?\n/).map(l => l.split('\t')).filter(x => x.length >= 2);
-  const fix = lines.find(([, s]) => s.startsWith(`autofix: ${script}: `));
-  if (!fix) return null;
-  const reverted = lines.some(([, s]) => s === `Revert "${fix[1]}"`);
-  return reverted ? null : { sha: fix[0], subject: fix[1] };
 }
 
 const RAILS = [

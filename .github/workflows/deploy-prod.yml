@@ -245,17 +245,19 @@ jobs:
           if [ -s .data-changes.md ]; then echo; echo "What changed in the official files:"; cat .data-changes.md; fi
           exit 1
 
-      # Arms the autofix bot again (tools/lib/autofix.mjs rule A6), and only here: a run STARTED BY HAND on release (Run workflow, branch
-      # release), in which a script passed. Its "Autofix gave up | reverted | …" issue, open or closed, is retitled and closed. A
-      # scheduled run, a push, a run on another branch, or the bot's own re-run (autofix_rerun) never re-arms it: after a stop, a person
-      # fixes the script locally, commits to release, and runs the job by hand. Runs whether or not step 10 failed (another script
-      # may have), and never changes the job's result.
-      - name: 'Re-arm the autofix bot for the scripts that passed (manual run on release only)'
-        if: ${{ always() && !inputs.skip_data && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release' && !inputs.autofix_rerun }}
+      # The autofix bot's verdicts (tools/lib/autofix.mjs rule A6), for every script that passed in this run:
+      #   - a bot fix under test ("Autofix testing") worked → "Autofix fixed". Any run counts: the bot's own re-run, or a scheduled run
+      #     that took its place in the queue.
+      #   - a stopped script ("Autofix gave up | reverted | …") is re-armed ONLY on a run STARTED BY HAND on release (Run workflow, branch
+      #     release). A scheduled run, a push, a run on another branch, or the bot's own re-run (autofix_rerun) never re-arms it.
+      # A script that failed is judged by the autofix jobs below instead. Never changes the job's result.
+      - name: 'Autofix: settle fixes under test; re-arm stopped scripts (manual run on release only)'
+        if: ${{ always() && !inputs.skip_data }}
         continue-on-error: true
-        run: node tools/autofix.mjs close-passed
+        run: node tools/autofix.mjs settle
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTOFIX_REARM: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release' && !inputs.autofix_rerun && '1' || '' }}
 
       - name: Ping Healthchecks (job OK)
         run: curl -fsS -m 10 --retry 3 "$HC_PING_URL"
@@ -301,7 +303,8 @@ jobs:
   #   autofix-rails-N   a clean checkout, no secret: checks the patch's files with code Claude never touched, then applies it and
   #                     runs the rails (tests, the script on today's official file, its numbers).
   #   autofix-push      holds the push token, never runs Claude or Claude's code: checks the patch again, applies it, pushes to
-  #                     release and master, starts the daily job again; or reverts a bot fix that failed again. Opens an issue.
+  #                     release and master, starts the daily job again, opens "Autofix testing"; or reverts exactly the commits a
+  #                     failed fix's testing issue names. The issue title is the bot's whole state (rule A6).
   # Claude runs with file tools only: no shell, no web, no settings, hooks or tool servers from the repository.
   # ---------------------------------------------------------------------------------------------------------------------------
   autofix-claude-1:
@@ -311,17 +314,18 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
-      issues: read # pick: is there an open "Autofix gave up" issue for this script
+      issues: read # pick: the script's "Autofix …" issue (under test → revert; stopped → no try)
     outputs:
       action: ${{ steps.pick.outputs.action }}
       script: ${{ steps.pick.outputs.script }}
       base: ${{ steps.pick.outputs.base }}
       revert: ${{ steps.pick.outputs.revert }}
+      revert_master: ${{ steps.pick.outputs.revert_master }}
+      issue: ${{ steps.pick.outputs.issue }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: release
-          fetch-depth: 0 # pick reads the last 6 hours of commits (A6)
           persist-credentials: false
 
       - uses: actions/setup-node@v4
@@ -519,6 +523,8 @@ jobs:
     env:
       AUTOFIX_SCRIPT: ${{ needs.autofix-claude-1.outputs.script }}
       REVERT: ${{ needs.autofix-claude-1.outputs.revert }}
+      REVERT_MASTER: ${{ needs.autofix-claude-1.outputs.revert_master }}
+      ISSUE: ${{ needs.autofix-claude-1.outputs.issue }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
@@ -578,30 +584,38 @@ jobs:
           # master: the same change on top of it. The checkout holds no credentials (the repository is private), so master is fetched
           # through the token URL. A conflict, a refused push or a failed fetch leaves master as it was, and the issue says so.
           if git fetch -q "$REPO_URL" master && git checkout -q -B to-master FETCH_HEAD && git cherry-pick -x "$FIX" && git push "$REPO_URL" HEAD:master; then
-            MASTER="also on master"
+            MASTER="also on master"; FIX_MASTER=$(git rev-parse HEAD)
           else
             git cherry-pick --abort 2>/dev/null || true
-            MASTER="NOT on master (conflict, failed fetch or refused push): apply it by hand"
+            MASTER="NOT on master (conflict, failed fetch or refused push): apply it by hand"; FIX_MASTER=""
           fi
           echo "MASTER=$MASTER" >> "$GITHUB_ENV"
-          gh workflow run deploy-prod.yml --ref release -f autofix_rerun=true
+          echo "FIX_MASTER=$FIX_MASTER" >> "$GITHUB_ENV"
+          # The re-run queues behind this run (concurrency group `data`), so the "Autofix testing" issue below exists before it starts.
+          # Not fatal: the fix is pushed, and if the re-run does not start the next scheduled run judges it (the "Autofix testing" issue).
+          gh workflow run deploy-prod.yml --ref release -f autofix_rerun=true || echo "::warning::Could not start the re-run: the next scheduled run judges the fix."
 
-      - name: 'F · Revert the bot fix that failed again'
+      # Exactly the commits the "Autofix testing" issue names (pick read them from the top of its body), and only bot commits that
+      # are really on the branch: no search by date or by message.
+      - name: 'F · Revert the bot fix that failed'
         id: revert
         if: steps.which.outputs.result == 'revert'
         run: |
           REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          SUBJECT=$(git log -1 --format=%s "$REVERT")
+          is_bot_fix() { git merge-base --is-ancestor "$1" HEAD && git log -1 --format=%s "$1" | grep -q "^autofix: $AUTOFIX_SCRIPT: "; }
+          [ -n "$REVERT" ] && is_bot_fix "$REVERT" || { echo "::error::The testing issue names no bot fix of $AUTOFIX_SCRIPT on release: '$REVERT'"; exit 1; }
           git revert --no-edit "$REVERT"
           git push "$REPO_URL" HEAD:release
           # The checkout holds no credentials (the repository is private): master is fetched through the token URL.
-          if git fetch -q "$REPO_URL" master && git checkout -q -B to-master FETCH_HEAD; then
-            ON_MASTER=$(git log --since='72 hours ago' --format='%H%x09%s' | awk -F'\t' -v s="$SUBJECT" '$2==s {print $1; exit}')
-            if [ -n "$ON_MASTER" ] && git revert --no-edit "$ON_MASTER" && git push "$REPO_URL" HEAD:master; then MASTER="reverted on master too"; else git revert --abort 2>/dev/null || true; MASTER="master not changed: check it by hand"; fi
+          if [ -z "$REVERT_MASTER" ]; then
+            MASTER="the fix was never on master"
+          elif git fetch -q "$REPO_URL" master && git checkout -q -B to-master FETCH_HEAD && is_bot_fix "$REVERT_MASTER" && git revert --no-edit "$REVERT_MASTER" && git push "$REPO_URL" HEAD:master; then
+            MASTER="reverted on master too"
           else
-            MASTER="master not changed (fetch failed): check it by hand"
+            git revert --abort 2>/dev/null || true
+            MASTER="master NOT changed (failed fetch, conflict or refused push): revert ${REVERT_MASTER:0:7} there by hand"
           fi
           echo "MASTER=$MASTER" >> "$GITHUB_ENV"
 
@@ -614,7 +628,7 @@ jobs:
           case "${{ steps.which.outputs.result }}" in
             fixed)
               if [ "${{ steps.push.outcome }}" = success ]; then
-                TITLE="Autofix fixed: $AUTOFIX_SCRIPT"; LINE="The bot fixed $S in round ${{ steps.which.outputs.round }} and pushed it to release (${FIX:0:7}), $MASTER. The daily job was started again."
+                TITLE="Autofix testing: $AUTOFIX_SCRIPT"; LINE="The bot fixed $S in round ${{ steps.which.outputs.round }} and pushed it to release (${FIX:0:7}), $MASTER. The daily job was started again: if the script passes, this issue becomes \"Autofix fixed\" and closes; if it fails, the commits above are reverted and the bot stops for this script."
               else
                 TITLE="Autofix could not push: $AUTOFIX_SCRIPT"; LINE="A fix for $S passed every rail but was not pushed (see the run). The page keeps yesterday's data. The bot makes one attempt only: it will not try again until you have fixed the script yourself (locally, commit to release) and run the daily job BY HAND on release (Actions, Deploy PROD, Run workflow, branch release) and the script passed. That run arms the bot again and retitles and closes this issue; closing it by hand does not."
               fi ;;
@@ -627,6 +641,9 @@ jobs:
               fi ;;
           esac
           {
+            # A testing issue starts with its commits, then a blank line: pick reads them from this first block ONLY (the revert),
+            # so nothing further down (Claude's summary) can name a commit.
+            if [ "$TITLE" = "Autofix testing: $AUTOFIX_SCRIPT" ]; then echo "release: $FIX"; echo "master: ${FIX_MASTER:-none}"; echo; fi
             echo "$LINE"; echo; echo "Run: $RUN"; echo
             for r in 2 1; do
               if [ -s "$A/autofix-round-$r/summary.md" ]; then echo "## What Claude says it changed (round $r)"; echo; cat "$A/autofix-round-$r/summary.md"; echo; break; fi
@@ -635,10 +652,17 @@ jobs:
               if [ -s "$A/autofix-rails-$r/gate.md" ]; then echo "## Rails, round $r"; echo; cat "$A/autofix-rails-$r/gate.md"; echo; fi
             done
           } > "$RUNNER_TEMP/issue.md"
-          # The issue is the stop sign (rule A6): without it the bot could try again. Retried, and a failure here is loud.
-          URL=""
-          for try in 1 2 3; do URL=$(gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md") && break; URL=""; sleep 10; done
-          [ -n "$URL" ] || { echo "::error::Could not open the issue '$TITLE': the bot may try $AUTOFIX_SCRIPT again. Open it by hand."; exit 1; }
-          # A fix that reached both branches needs nothing from you: GitHub has emailed it, so it is closed. Anything else stays open,
-          # including a fix that is on release but NOT on master (the body says so): that one needs you to apply it to master.
-          if [ "$TITLE" = "Autofix fixed: $AUTOFIX_SCRIPT" ] && [ "$MASTER" = "also on master" ]; then gh issue close "$URL"; fi
+          # The issue title is the bot's state (rule A6): without it the bot could try again. Retried, and a failure here is loud.
+          # A revert retitles the fix's own "Autofix testing" issue (one issue per attempt); everything else opens one. All stay open.
+          ok=""
+          for try in 1 2 3; do
+            if [ "${{ steps.which.outputs.result }}" = revert ]; then
+              gh issue edit "$ISSUE" --title "$TITLE" || true
+              gh issue reopen "$ISSUE" >/dev/null 2>&1 || true
+              gh issue view "$ISSUE" --json title --jq .title | grep -qxF "$TITLE" && gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/issue.md" && ok=1
+            else
+              gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md" && ok=1
+            fi
+            [ -n "$ok" ] && break; sleep 10
+          done
+          [ -n "$ok" ] || { echo "::error::Could not write the issue '$TITLE': the bot may try $AUTOFIX_SCRIPT again. Set it by hand."; exit 1; }

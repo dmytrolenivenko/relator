@@ -91,19 +91,25 @@ pipeline daily at 05:00 and deploys `release` to relator.pt (Cloudflare Workers,
    "Autofix gave up", nothing pushed, and the bot stops for that script (see the stop rule below).
 4. Rails passed: `autofix-push` (the only machine with the push token) applies the patch and checks what git says is staged,
    again, then commits it to `release` and `master` (a conflict on master, or a failed fetch, is said in the issue), starts
-   the daily job again, and opens a closed issue "Autofix fixed" (GitHub emails it). Every node command there runs from a
-   second checkout of `release` made before the patch is applied, because a patch may change a parsing helper that
-   `tools/autofix.mjs` imports; the repository is private, so master is fetched through the token URL.
-5. The same script fails within 6 hours of a bot fix (the re-run starts at once; a later failure is a new one, not the fix's): the fix is reverted on both branches and an issue stays open.
+   the daily job again, and opens the issue "Autofix testing: `<script>`", whose body starts with the two fix commits
+   (release, master). Every node command there runs from a second checkout of `release` made before the patch is applied,
+   because a patch may change a parsing helper that `tools/autofix.mjs` imports; the repository is private, so master is
+   fetched through the token URL.
+5. The next run that runs the script gives the verdict (the bot's re-run, or a scheduled run that took its place in the queue):
+   passed → the issue becomes "Autofix fixed" and closes (stays open if the fix never reached master); failed → exactly the
+   commits the issue names are reverted (each checked to be a bot fix of that script on that branch), and the same issue
+   becomes "Autofix reverted", open.
 
-**One attempt, then stop** (rule A6). The bot tries a failing script once. If the fix is no good (the re-run fails again, so it
-is reverted), or the bot gave up, or could not push, it stops for that script: the issue "Autofix gave up | reverted | could not
-push | could not revert: `<script>`" is the stop sign, open or closed, and there is no timer. Closing it by hand does not re-arm
-the bot, and neither does a scheduled run passing. Only a run of the job started by hand on `release` (Actions, Deploy PROD, Run
-workflow, branch `release`) in which the script passes does: a step of `deploy-prod.yml`, limited to that case (the bot's own
-re-run carries `autofix_rerun=true` and never counts), retitles the issue "Autofix re-armed: `<script>`" and closes it. So after
-a stop a person fixes the script locally, commits to `release`, and runs the job by hand; when it succeeds, the bot is automatic again. An issue list that cannot be read means no try, and the issue is opened with
-retries and fails the step loudly if it cannot be. Another script failing is its own, separate attempt.
+**The issue title is the bot's whole state** (rule A6): no timer, no search through commit messages. "Autofix testing" means a
+fix waits for its verdict; "Autofix gave up | reverted | could not push | could not revert: `<script>`" means the bot stopped for
+that script. Both block a new try, open or closed. Closing a stop issue by hand does not re-arm the bot, and neither does a
+scheduled run passing. Only a run of the job started by hand on `release` (Actions, Deploy PROD, Run workflow, branch `release`)
+in which the script passes does: the step "Autofix: settle" of `deploy-prod.yml`, which re-arms only on that case (the bot's own
+re-run carries `autofix_rerun=true` and never counts), retitles it "Autofix re-armed: `<script>`" and closes it. So after a stop a
+person fixes the script locally, commits to `release`, and runs the job by hand; when it succeeds, the bot is automatic again.
+The issues are read as a plain list, not through GitHub search (its index lags by minutes; the re-run starts in seconds). An
+issue list that cannot be read means no try; an issue that cannot be written fails the step loudly. Another script failing is
+its own, separate attempt.
 
 The autofix machines install `@anthropic-ai/claude-code`, pinned, with its install script (it fetches its own binary): the
 one install script the data job ever runs, and only on the machine that holds the API key and cannot push.
