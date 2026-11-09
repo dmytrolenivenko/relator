@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-09T13:34:01.933Z",
+  "generatedAt": "2026-11-09T15:22:45.812Z",
   "publicUrl": "https://arquivo.relator.pt",
   "rule": "Cópia permanente de cada ficheiro oficial de onde vêm os dados e de cada símbolo usado (os textos das iniciativas ficam só no site do Parlamento), guardada em \"original/<dia em que entrou no arquivo, UTC>/<fonte (ou logos, para os símbolos dos partidos)>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>\" num arquivo com uma regra que impede alterar ou apagar ficheiros. As páginas HTML são guardadas como texto, sem alterar um byte.",
   "files": {
     "b6d9bfb772485e855ddb937cd3071d17fcdabc839c0b60775754ca358da3c49b": "https://arquivo.relator.pt/original/2026-11-06/ar-iniciativas/b6d9bfb77248-IniciativasXVII_json.txt",
-    "146e1e719e221810a0551d06c6f9ea778ef0b859973105903f98d3cd14b36b18": "https://arquivo.relator.pt/original/2026-11-06/ar-base/146e1e719e22-InformacaoBaseXVII_json.txt",
+    "6cbf75afbe576e3c27f9829b8a2e2a357332f59fe5a5739cfb62afaeb2e60596": "https://arquivo.relator.pt/original/2026-11-09/ar-base/6cbf75afbe57-InformacaoBaseXVII_json.txt",
     "f2a03bc555dbbe62bea59af10791362278ea954d0185fecf28bc269111c2a28d": "https://arquivo.relator.pt/original/2026-11-06/ar-orgaos/f2a03bc555db-OrgaoComposicaoXVII_json.txt",
     "b1b19b5d7adcdebfec47e1d365537ce48ceedade7e706fb7be841ce9c5e4777c": "https://arquivo.relator.pt/original/2026-11-01/eo-oe-2026/b1b19b5d7adc-dados-conhecer-orcamento-2026-funcional.xls",
     "2ccb81534458d7a47d3ff3c25dbeabf7238b2e7466d5e7298d7a11cc94fca9d9": "https://arquivo.relator.pt/original/2026-11-01/eo-oe-2025/2ccb81534458-dados-conhecer-orcamento-2025-funcional.xls",
@@ -41,30 +41,32 @@
     "f4ac9cc6cb564f55dd1ef0e2f87d51a8071a5ff1872e6c167d5f68bf9c466af0": "https://arquivo.relator.pt/original/2026-11-01/ar-oe-2025/f4ac9cc6cb56-DetalheIniciativa-BID304233.html",
     "6a5d10edcd1acd935592260f0924f6bec2b3e6df5c0d2fae6b589d648ccb5cde": "https://arquivo.relator.pt/original/2026-11-01/ar-base-xv/6a5d10edcd1a-InformacaoBaseXV_json.txt",
     "becc7b4c5af04bfa7a01f3c633a0518bcec8bedf700fce0e8a264e130e620dba": "https://arquivo.relator.pt/original/2026-11-01/ar-base-xvi/becc7b4c5af0-InformacaoBaseXVI_json.txt",
+    "9135a36a09b4f4f0059f71b56c045b542415afc09b07e48000785b6d401a75c6": "https://arquivo.relator.pt/original/2026-11-06/ar-atividades/9135a36a09b4-AtividadesXVII_json.txt",
     "334f4ad4ef25e73ea220c02ad1c20b5a2daf0d4a5e4e61e041d4296e0c5cbd63": "https://arquivo.relator.pt/original/2026-11-01/eu-sec2010/334f4ad4ef25-CELEX-32013R0549-PT.xhtml",
     "2c148bf183d50172c4a4739b65c4f6055ca0565f19c3f34aae156dbfd3962a6f": "https://arquivo.relator.pt/original/2026-11-01/eurostat-cofog/2c148bf183d5-eurostat-gov_10a_exp-PT-S1311.json",
-    "1e9aff822233f7023e422959481994857a20314b8c75ae7ebe203a15d191eb87": "https://arquivo.relator.pt/original/2026-11-01/base-anuncios-2026/1e9aff822233-anuncios2026.json",
+    "5aee66ae865fc7aa30dfcc18a19d0be92c0d1350e84d7dc8baec1c5d3f699ede": "https://arquivo.relator.pt/original/2026-11-09/base-anuncios-2026/5aee66ae865f-anuncios2026.json",
     "a295ac58a61edcd2b67c0068e1b667df38cb40fb98a4931160d5f08f969b993c": "https://arquivo.relator.pt/original/2026-11-03/ar-bio/a295ac58a61e-RegistoBiograficoXVII_json.txt",
     "52b95afd3a031875af6812ab3319ae0885fdb9482af766fbe05c3349bdf5bc55": "https://arquivo.relator.pt/original/2026-11-01/cpv/52b95afd3a03-cpv-2024.json",
-    "a8ffa8a59c7e1602d5cfcb60e1301c4a8256c0af213b23ffb63a90fa920f9fe0": "https://arquivo.relator.pt/original/2026-11-01/base-2022/a8ffa8a59c7e-contratos2022.zip",
-    "73f3f081969a1350d48740864cf0163727a75d0655688a5697cd07ae1176b593": "https://arquivo.relator.pt/original/2026-11-01/base-2023/73f3f081969a-contratos2023.zip",
-    "4d84112679fda3763b9e6ca353912dfd475665369a6838b48ebc0beaff54254c": "https://arquivo.relator.pt/original/2026-11-01/base-2024/4d84112679fd-contratos2024.zip",
-    "472e40f6978d5cc4d75ec37964434fb97439510a83e762ea165de39c3b640c45": "https://arquivo.relator.pt/original/2026-11-01/base-2025/472e40f6978d-contratos2025.zip",
-    "35c0bc533056e4954e2e95b8e45f0a783c8352d370b9d8426aede86458ad37de": "https://arquivo.relator.pt/original/2026-11-01/base-2026/35c0bc533056-contratos2026.zip",
-    "9f04cc7b5837a0be91402a9d1d6866ef0928d0ead4482546c6294836e7900e85": "https://arquivo.relator.pt/original/2026-11-01/base-mod-2024/9f04cc7b5837-modcontrats2024.json",
-    "9d662fc28e6fc9565fe8870e4e20a95ec0abcc1f03472161314d0625c8a79cb7": "https://arquivo.relator.pt/original/2026-11-01/base-mod-2025/9d662fc28e6f-modcontrats2025.json",
-    "68708d259260014d1f507a3c85f6f8b255c22db6ac76438695fa1064acaa5d5a": "https://arquivo.relator.pt/original/2026-11-01/base-mod-2026/68708d259260-modcontrats2026.json",
-    "f7640be19cd22a85378dc48f9f58f098a7c7c860841e900757f5b11a67e0f13f": "https://arquivo.relator.pt/original/2026-11-01/cne-index/f7640be19cd2-cne-eleicoes-referendos.html",
-    "5d75c5b622d63213f870e8ec5467e6d34836c40ba2718ab649e7d4ed05014157": "https://arquivo.relator.pt/original/2026-11-01/cne-2025/5d75c5b622d6-cne-autarquicas-2025.html",
-    "c144193ad22d119b36e4fcbfd64b50b8640edea4ee0a0eb697addd1f763f637c": "https://arquivo.relator.pt/original/2026-11-01/prr-entidades/c144193ad22d-listagem-de-entidades-prr-20261030.xlsx",
-    "7dc4e36b10e6ccb969338bc51ce763283321ecc4f0ce515885f614991a7b5f4f": "https://arquivo.relator.pt/original/2026-11-01/prr-projetos/7dc4e36b10e6-listagem-de-projetos-prr-20261030.xlsx",
+    "6a298fce9a2ce6b4273641ff8ea40ea2e3ea5ad7ba02daf67fdb12a6a903330c": "https://arquivo.relator.pt/original/2026-11-09/base-2022/6a298fce9a2c-contratos2022.zip",
+    "9037acf9164d30e2e1901eb444c5da4f874aa132a86bca2f259b646802b5077b": "https://arquivo.relator.pt/original/2026-11-09/base-2023/9037acf9164d-contratos2023.zip",
+    "dfa0f3bb038fd052cca7a46a03fa6d84c8d78ba17a07506246858bbf005912ab": "https://arquivo.relator.pt/original/2026-11-09/base-2024/dfa0f3bb038f-contratos2024.zip",
+    "9deec9d6282e0c1ad38ca2731fa5c6612f826076a6c81ea108d68b4eb6eb19e5": "https://arquivo.relator.pt/original/2026-11-09/base-2025/9deec9d6282e-contratos2025.zip",
+    "8a1fe8a4be6b6cb5b0c4d4862ade13752d12e593186108208c09c61d05f8edca": "https://arquivo.relator.pt/original/2026-11-09/base-2026/8a1fe8a4be6b-contratos2026.zip",
+    "7db935f8cdf042e7c201e75462938e79fc38f94c26b981127f566d44dddb4302": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2022/7db935f8cdf0-modcontrats2022.json",
+    "686c62e556c16188bb3405143940782a0f6f7b7bee89922c29d0fff92fcb70c4": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2023/686c62e556c1-modcontrats2023.json",
+    "6ff6fe5ebbd12faf29215720757e38cd36fedfde67dab4b8bdf624cbb76e4aa5": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2024/6ff6fe5ebbd1-modcontrats2024.json",
+    "2056947f6148904592a6a2a14ee2154557e95812795a49e68d68e66cb8018d29": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2025/2056947f6148-modcontrats2025.json",
+    "9df3a4f2673292936a7d015e56c778a26c47cf944418ecc5e2a71a051c44e002": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2026/9df3a4f26732-modcontrats2026.json",
+    "e92832b32b06e7ccf0f0e32604370bd8af4ac4ba9a7f96a8946369ab42db1c75": "https://arquivo.relator.pt/original/2026-11-09/cne-index/e92832b32b06-cne-eleicoes-referendos.html",
+    "53ad698a59459b679d3f13ba2b72569ed1bdee31f7493f46411666c8ce82541f": "https://arquivo.relator.pt/original/2026-11-09/cne-2025/53ad698a5945-cne-autarquicas-2025.html",
+    "97f600ae5187bb0c00099a47d398d80cb0d63d22af53d8ec14ce2b474d41026d": "https://arquivo.relator.pt/original/2026-11-09/prr-entidades/97f600ae5187-listagem-de-entidades-prr-20261106.xlsx",
+    "8b0b068d4737fd561a9d82657bd91b314171626f9b035ce28977e3e9aa168215": "https://arquivo.relator.pt/original/2026-11-09/prr-projetos/8b0b068d4737-listagem-de-projetos-prr-20261106.xlsx",
     "df4efecb2b2d15a120735b0be92f45faf88cf348268c7daaf9110a64d3a72171": "https://arquivo.relator.pt/original/2026-11-01/pt2030-operacoes/df4efecb2b2d-03-datasets-operacoes-pt2030-30092026.xlsx",
     "1794f2860ff697c0262835002d08e370ac8f8a68745a53c3ac34167cdba8512f": "https://arquivo.relator.pt/original/2026-11-01/ar-glossario/1794f2860ff6-ar-glossario.html",
-    "9135a36a09b4f4f0059f71b56c045b542415afc09b07e48000785b6d401a75c6": "https://arquivo.relator.pt/original/2026-11-06/ar-atividades/9135a36a09b4-AtividadesXVII_json.txt",
     "ca1066f23b1bda7007a51ff8106d549e6e4b93cdea49c93cefbc429ec208b31d": "https://arquivo.relator.pt/original/2026-11-07/ar-atividade/ca1066f23b1b-AtividadeDeputadoXVII_json.txt",
     "efe20076183fa619691402f3cad00c1809321795621095f1358f8d9c733436e9": "https://arquivo.relator.pt/original/2026-11-07/ar-diplomas/efe20076183f-DiplomasXVII_json.txt",
     "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f": "https://arquivo.relator.pt/original/2026-11-01/ar-oe-alteracoes-2026/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
-    "aee60ed78f6782592f1780d79b89ebd2fcb4038e9a85adfa085da93d20849158": "https://arquivo.relator.pt/original/2026-11-09/ar-oe-alteracoes-2027/aee60ed78f67-OEPropostasAlteracao2027Or_json.txt",
+    "c7c798264ad82dec64ca71a8db5aac30942f0364ad9e14d35000935851162ed1": "https://arquivo.relator.pt/original/2026-11-09/ar-oe-alteracoes-2027/c7c798264ad8-OEPropostasAlteracao2027Or_json.txt",
     "9910e4d72083ebd066dc67bd282188ada213ccdc25e45d67b459b3c70bc4f00c": "https://arquivo.relator.pt/original/2026-11-01/tc-registo/9910e4d72083-tc-partidos.html",
     "7136dba19ab248827b2c353aa1a94868656fb65297355bb0112bcf1ae26de30b": "https://arquivo.relator.pt/original/2026-11-01/logos/7136dba19ab2-psd.gif",
     "227a2b010c5fd893a42062cdfcf9058609a2a435ba2888171f5116486cd262cd": "https://arquivo.relator.pt/original/2026-11-01/logos/227a2b010c5f-ch.png",
@@ -90,7 +92,7 @@
     "a666ebbf97eb47a170527e70bbdf7885e4fe32da2f6a235d117f1b1c70748eed": "https://arquivo.relator.pt/original/2026-11-01/logos/a666ebbf97eb-nd.png",
     "42d49f7247a0446ab9d3982ebe5fce8b5ffc5c246254b713a150a57e79d6fd5b": "https://arquivo.relator.pt/original/2026-11-01/logos/42d49f7247a0-pls.png",
     "c8002a9680631f40548a7a89ee143315305f12bf7370b5d85e35d92ff3c59ef7": "https://arquivo.relator.pt/original/2026-11-01/logos/c8002a968063-tu.png",
-    "0c1f9a7dd214000781dc6f523f3e8e6da68967b9a3372d6e07a582178c1e03a0": "https://arquivo.relator.pt/original/2026-11-04/eu-registo/0c1f9a7dd214-ODP_latest.xml",
+    "19db66e154c24071a0edb8ead6b920152cc1318493abee32c172998334c0a3f8": "https://arquivo.relator.pt/original/2026-11-09/eu-registo/19db66e154c2-ODP_latest.xml",
     "2cb7b810b38c77d5637a05b68e8e4ffa8d9467b0d690f3f6a1022d6d357147ce": "https://arquivo.relator.pt/original/2026-11-05/ar-requerimentos/2cb7b810b38c-RequerimentosXVII_json.txt"
   },
   "all": [
@@ -780,9 +782,99 @@
       "bytes": 476142
     },
     {
+      "key": "2026-11-09/ar-base/6cbf75afbe57-InformacaoBaseXVII_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/ar-base/6cbf75afbe57-InformacaoBaseXVII_json.txt",
+      "bytes": 565872
+    },
+    {
       "key": "2026-11-09/ar-oe-alteracoes-2027/aee60ed78f67-OEPropostasAlteracao2027Or_json.txt",
       "url": "https://arquivo.relator.pt/original/2026-11-09/ar-oe-alteracoes-2027/aee60ed78f67-OEPropostasAlteracao2027Or_json.txt",
       "bytes": 481821
+    },
+    {
+      "key": "2026-11-09/ar-oe-alteracoes-2027/c7c798264ad8-OEPropostasAlteracao2027Or_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/ar-oe-alteracoes-2027/c7c798264ad8-OEPropostasAlteracao2027Or_json.txt",
+      "bytes": 484003
+    },
+    {
+      "key": "2026-11-09/base-2022/6a298fce9a2c-contratos2022.zip",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-2022/6a298fce9a2c-contratos2022.zip",
+      "bytes": 49445747
+    },
+    {
+      "key": "2026-11-09/base-2023/9037acf9164d-contratos2023.zip",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-2023/9037acf9164d-contratos2023.zip",
+      "bytes": 55059870
+    },
+    {
+      "key": "2026-11-09/base-2024/dfa0f3bb038f-contratos2024.zip",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-2024/dfa0f3bb038f-contratos2024.zip",
+      "bytes": 62987934
+    },
+    {
+      "key": "2026-11-09/base-2025/9deec9d6282e-contratos2025.zip",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-2025/9deec9d6282e-contratos2025.zip",
+      "bytes": 77724612
+    },
+    {
+      "key": "2026-11-09/base-2026/8a1fe8a4be6b-contratos2026.zip",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-2026/8a1fe8a4be6b-contratos2026.zip",
+      "bytes": 68570156
+    },
+    {
+      "key": "2026-11-09/base-anuncios-2026/5aee66ae865f-anuncios2026.json",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-anuncios-2026/5aee66ae865f-anuncios2026.json",
+      "bytes": 6284633
+    },
+    {
+      "key": "2026-11-09/base-mod-2022/7db935f8cdf0-modcontrats2022.json",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2022/7db935f8cdf0-modcontrats2022.json",
+      "bytes": 227693
+    },
+    {
+      "key": "2026-11-09/base-mod-2023/686c62e556c1-modcontrats2023.json",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2023/686c62e556c1-modcontrats2023.json",
+      "bytes": 314619
+    },
+    {
+      "key": "2026-11-09/base-mod-2024/6ff6fe5ebbd1-modcontrats2024.json",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2024/6ff6fe5ebbd1-modcontrats2024.json",
+      "bytes": 342048
+    },
+    {
+      "key": "2026-11-09/base-mod-2025/2056947f6148-modcontrats2025.json",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2025/2056947f6148-modcontrats2025.json",
+      "bytes": 319973
+    },
+    {
+      "key": "2026-11-09/base-mod-2026/9df3a4f26732-modcontrats2026.json",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/base-mod-2026/9df3a4f26732-modcontrats2026.json",
+      "bytes": 102116
+    },
+    {
+      "key": "2026-11-09/cne-2025/53ad698a5945-cne-autarquicas-2025.html",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/cne-2025/53ad698a5945-cne-autarquicas-2025.html",
+      "bytes": 61760
+    },
+    {
+      "key": "2026-11-09/cne-index/e92832b32b06-cne-eleicoes-referendos.html",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/cne-index/e92832b32b06-cne-eleicoes-referendos.html",
+      "bytes": 667406
+    },
+    {
+      "key": "2026-11-09/eu-registo/19db66e154c2-ODP_latest.xml",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/eu-registo/19db66e154c2-ODP_latest.xml",
+      "bytes": 23145740
+    },
+    {
+      "key": "2026-11-09/prr-entidades/97f600ae5187-listagem-de-entidades-prr-20261106.xlsx",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/prr-entidades/97f600ae5187-listagem-de-entidades-prr-20261106.xlsx",
+      "bytes": 44110647
+    },
+    {
+      "key": "2026-11-09/prr-projetos/8b0b068d4737-listagem-de-projetos-prr-20261106.xlsx",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/prr-projetos/8b0b068d4737-listagem-de-projetos-prr-20261106.xlsx",
+      "bytes": 40517597
     }
   ]
 }
