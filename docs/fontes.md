@@ -2,8 +2,7 @@
 
 Every official source Relator uses or plans to use, how stable it is, and how it is read. **What Relator is:**
 [`produto.md`](produto.md). **What it does with the data:** [`funcionalidades.md`](funcionalidades.md). **How each
-value is proved:** [`verificabilidade.md`](verificabilidade.md). Parliament's datasets in detail:
-[`fluxos/dados-ar.html`](fluxos/dados-ar.html).
+value is proved:** [`verificabilidade.md`](verificabilidade.md). Where each source goes on its way to the screen: [`fluxos/data-flow.html`](fluxos/data-flow.html).
 
 All sources were fetched on **21 Oct 2026** with curl / node. Re-check a source before building on it.
 
