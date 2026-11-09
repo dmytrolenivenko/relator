@@ -1,5 +1,5 @@
 /**
- * Gate 8 (i), (ii) and (vi) in a real browser (docs/build-spec-dinheiro.md §10, §12): serves the production build with the site's
+ * Gate 8 (i), (ii) and (vi) in a real browser (docs/dinheiro/build-spec.md §10, §12): serves the production build with the site's
  * Content-Security-Policy (web/public/_headers), loads an entity page, the search and the feedback form in a clean headless Chrome/Edge,
  * and checks that there are no cookies, no localStorage/sessionStorage/IndexedDB entries, requests only to our own origin, no CSP
  * violation, and that what the page sent to /api/* holds nothing but the path, the event name and a NIF.

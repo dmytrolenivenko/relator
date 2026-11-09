@@ -2,7 +2,7 @@
  * sioe.mjs — relator.pt
  *
  * SIOE, the register of public-sector entities (DGAEP): the one official list of which NIFs are municípios. Used only by the
- * Raio-X do município (docs/build-spec-dinheiro.md §3.4), and only with VP_SIOE=1: the licence is unstated until the DGAEP
+ * Raio-X do município (docs/dinheiro/build-spec.md §3.4), and only with VP_SIOE=1: the licence is unstated until the DGAEP
  * answers (decision D-1), so this is built and tested but never run by default.
  *
  * One anonymous login and ONE export request per build (the site's WAF blocked 6 consecutive pages of 500: never page, never

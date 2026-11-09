@@ -54,7 +54,7 @@ Three rules hold across all of it:
 | `eu-register.mjs` (+ `lib/influence.mjs`) | `registo-ue.json` | The EU Transparency Register's Portuguese organisations; individuals and personal fields dropped by rule; optional step, stops under 150 rows or on a count mismatch |
 | `budget.mjs` | `budget.json` | State Budget: Entidade Orçamental files and Parliament's amendments |
 | `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the Portal BASE zips (contracts 2022–26 and their modifications) with a receipt on every number; refreshed monthly. (`contracts.mjs` and its `contratos/<ano>.json` year totals were retired on 1 Nov 2026: nothing on the site read them; the history's year totals come from `derived/categorias.json`); the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
-| `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence cites its page and is checked in code (citation, numbers in the cited excerpt, length by page count) before it is kept. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. First fill: `resumos_batch` on a manual run (Message Batches, half price). Choice of model and prompt: [`ai-bakeoff.md`](ai-bakeoff.md) |
+| `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence cites its page and is checked in code (citation, numbers in the cited excerpt, length by page count) before it is kept. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. First fill: `resumos_batch` on a manual run (Message Batches, half price). Choice of model and prompt: [`notas/ai-bakeoff.md`](notas/ai-bakeoff.md) |
 | `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
 | `summary.mjs`, `history.mjs`, `archive.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `archive.json`, `sitemap.xml` | Home numbers, the permanent archive (R2, locked) and its page, the sitemap, data flags |
 
@@ -86,6 +86,16 @@ web/src/app/
 
 Every value on screen is a `Fact<T>` with its `SourceRef`; the `fonte` chip opens one side panel, the same on phone
 and desktop. Computed values show their arithmetic.
+
+**Prerender (28 Oct 2026).** No SSR and no server. `tools/prerender.mjs` runs after `ng build` and `sitemap.mjs`
+(`web/package.json` "build", so both deploy workflows run it) and writes each public page as `<path>.html` next to the app:
+every party, deputy, vote and initiative, the sections, and the 10,000 biggest companies and bodies. Each file carries the
+page's title, description, canonical address, share tags and its main facts inside `<vp-root>`, which Angular clears when it
+starts. The words come from `core/seo-text.ts`, shared with the page components, so a crawler and a browser read the same
+text. Cloudflare serves `partido/psd.html` at `/partido/psd`; an address with no file still gets `index.html`, which carries
+the generic site text and no canonical tag. Cloudflare's Free plan takes 20,000 files per version, so the build **fails above
+19,500** (`FILE_LIMIT`); on Paid, raise `ENTITY_PAGES` toward every entity. It also writes `/llms.txt` (what Relator is, how
+to cite it). Tests: `tools/test/prerender.test.mjs`.
 
 ### Design rules
 
@@ -138,8 +148,8 @@ are its short summary. Where they differ, design.md wins.
     last resort, not the default.
 20. **SEO in every change.** Anything people may search for gets its own page with a shareable address, a title that
     names it and a description (`pageTitle`); lists link to those pages. **A page is never removed once its address
-    may have been shared** (moving it under a tab keeps the address). No server rendering: pages must work for a
-    crawler that runs JavaScript ([`seo.md`](seo.md)).
+    may have been shared** (moving it under a tab keeps the address). No server rendering. Since 28 Oct 2026 the build also writes each public page as its own HTML file (prerender, below) so a
+    crawler that does not run JavaScript reads it too.
 21. **Motion is the same everywhere: every bar rises.** On every page, old and new, each bar grows in from its base the
     first time it scrolls into view, neighbours one after another (the whole chart within ~0.7 s). This is automatic:
     `core/auto-reveal.service.ts` (started by the app shell) finds every bar with a shared bar class (`.rank-bar`,

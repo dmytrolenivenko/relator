@@ -1,7 +1,7 @@
 /**
  * constants.mjs — relator.pt
  *
- * Every threshold, list and flag of the Dinheiro build (docs/build-spec-dinheiro.md, rule R13), each with where
+ * Every threshold, list and flag of the Dinheiro build (docs/dinheiro/build-spec.md, rule R13), each with where
  * the number comes from. Nothing here is read from a file at run time: a value changes only by editing this file,
  * and the build prints the ones it used into derived/index.json (`constants`), so a figure can be tied to them.
  * "Measured" = counted on the real Portal BASE zips of 18 Oct 2026 by the verifier (001), unless a date says otherwise.
@@ -122,7 +122,7 @@ export const N_BUYER_BASE_RATE = 10;         // a buyer-specific base rate (late
 export const MIN_PROCEDURES_PERCENT = 10;    // B7: a single-bidder percentage needs at least 10 procedures
 export const MIN_CONTRACTS_FEW = 100;        // Raio-X: "poucos contratos (N)" under 100 (23 municípios)
 
-/* ---------- Categorias (plano-dinheiro M1, free part): one page per CPV division ---------- */
+/* ---------- Categorias (docs/dinheiro/plano.md M1, free part): one page per CPV division ---------- */
 export const CATEGORY_YEAR = 2025;            // the year a category's lists, concentration and pairs speak of: the last full year
 export const CATEGORY_TOP = 10;               // companies and bodies listed per side, by amount (R16)
 export const CATEGORY_BIGGEST = 5;            // biggest contracts listed per category
@@ -159,7 +159,7 @@ export const B6_SUCCESSOR_WINDOW_DAYS = 365; // a successor is signed in (planne
 // B10: modifications.
 export const B10_MODIFICATION_EXCEEDS_FACTOR = { num: 3, den: 2 }; // "above +50%": strict > 1.5 × the original price
 
-// B11–B15 (docs/build-spec-dinheiro-addendum-b11-b14.md). Measured on the zips of 23 Oct 2026 unless said otherwise.
+// B11–B15 (docs/dinheiro/build-spec-b11-b16.md). Measured on the zips of 23 Oct 2026 unless said otherwise.
 export const B11_LAG_DAYS = 20;              // "published more than 20 days after signing": the same cut the freshness line prints (36% in 2025)
 export const B12_FIRST_WITHIN_DAYS = 90;     // first modification within 90 days of signing
 export const B12_TERM_DOUBLE = { num: 2, den: 1 }; // "more than doubled": strict > 2 × the original term

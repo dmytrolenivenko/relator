@@ -1,6 +1,6 @@
 # Dinheiro: addendum B11–B14
 
-**Version 0.2, 23 Oct 2026 (built; 001 has not yet verified it). Adds four Barómetro items to [`build-spec-dinheiro.md`](build-spec-dinheiro.md) v1.1. For the builder and for 001 (verifier).**
+**Version 0.2, 23 Oct 2026 (built; 001 has not yet verified it). Adds four Barómetro items to [`build-spec.md`](build-spec.md) v1.1. For the builder and for 001 (verifier).**
 Read the main spec first. Everything there applies here: §0.2 non-negotiables, rules R1–R20, §8 wording style, §9 stop checks, §10 gates.
 This file only **adds**; where it differs from the main spec on these four items, this file wins. Nothing here touches B1–B10, except **v0.3 (1 Nov 2026)**:
 B10 and B12 read the modification files of **every contract year read (2022–2026)**, not only the display years, so older, mostly finished contracts count (see *B10/B12 years* below);
@@ -165,7 +165,7 @@ under **Autárquica → Gerais** each general election is a link whose text is t
 2. parse each link text as a date; its year must equal the address's year;
 3. `download` the year page and parse the long-form date (Portuguese month names); **both dates must agree**, else **stop**;
 4. a new election appearing is picked up on the next run; nothing is kept in a hand-made list (non-negotiable 1). The page is HTML only (no API, no dados.gov.pt dataset): so it is a
-   **Tier 2 source, with a loud stop** when the shape changes (`fontes.md` §1). **VERIFY** the "Gerais" grouping and the fixed text on the real HTML, not on the text conversion used to find them.
+   **Tier 2 source, with a loud stop** when the shape changes (`../fontes.md` §1). **VERIFY** the "Gerais" grouping and the fixed text on the real HTML, not on the text conversion used to find them.
 5. The same index lists the other national ballots (legislativas, europeias, presidenciais). Read them by the same rule and print them as a **context line** under the figure,
    so a reader sees every election that fell in the compared years.
 
