@@ -54,10 +54,9 @@ const STEPS = [
   { script: 'votes.mjs', args: BIG, required: true, outputs: ['votes.json', 'activity.json', 'percurso.json'], what: 'initiatives and their votes (parlamento.pt: Iniciativas)' },
   { script: 'budget.mjs', args: BIG, outputs: ['budget.json'], what: 'State Budget figures (Parliament votes + Eurostat/dados.gov.pt)' },
   { script: 'amendments.mjs', args: [], outputs: ['orcamento-alteracoes.json'], what: 'budget amendments by party (parlamento.pt)' },
-  { script: 'contracts.mjs', args: BIG, outputs: ['contratos'], what: 'public contracts (Portal BASE zips, monthly refresh)' },
-  // The pages and figures built from the same zips (same VP_CACHE_DIR, same bytes). Writes web/public/derived (outside this folder swap);
+  // The pages and figures built from the Portal BASE zips (monthly refresh). Writes web/public/derived (outside this folder swap);
   // only the receipts of its zips come here, so their raw copies are kept and archived.
-  { script: 'derived.mjs', args: BIG, outputs: ['derived-sources.json'], what: 'company pages, Agenda, Barómetro (built from the contracts zips)' },
+  { script: 'derived.mjs', args: BIG, outputs: ['derived-sources.json'], what: 'company pages, Agenda, Barómetro (Portal BASE zips, monthly refresh)' },
   // Open tenders (D8, Oportunidades): daily, since deadlines are days away.
   { script: 'concursos.mjs', args: BIG, outputs: ['concursos.json'], what: 'open tenders (IMPIC notices)' },
   { script: 'summary.mjs', args: [], required: true, outputs: ['summary.json'], what: 'site summary (no download: reads the files above)' },
@@ -72,7 +71,7 @@ const STEPS = [
 // Secrets only some steps need: removed from every other step's environment.
 const STEP_SECRETS = new Set(STEPS.flatMap(s => s.keys ?? []));
 const fmtSecs = ms => `${Math.round(ms / 1000)}s`;
-// A step that exits with this code has nothing new to build (contracts.mjs between monthly refreshes):
+// A step that exits with this code has nothing new to build (derived.mjs between monthly refreshes):
 // its published outputs are kept, without a warning.
 const KEEP_PUBLISHED = 3;
 const SKIPPED_REPORT = '.data-skipped.md'; // read by .github/workflows/deploy-prod.yml ("Report kept data"); not published

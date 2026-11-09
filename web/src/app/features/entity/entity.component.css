@@ -76,6 +76,9 @@ textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var
 .er-what small { font-size: 13px; color: var(--muted); }
 .er-what small a { font-weight: 600; }
 .er-what .mod { padding: 4px 8px; margin-top: 2px; }
+/* The row's second line (docs/design.md §7.3): the framework's own name (one line, the whole of it on hover) and the tender documents ↗. */
+.er-what .er-more { display: flex; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
+.er-more span { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .er-when { font-size: 13px; color: var(--muted); }
 .er-eur { text-align: right; font-size: 16px; font-weight: 600; white-space: nowrap; }
 .er-base { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--green); text-decoration: none; font-weight: 600; }

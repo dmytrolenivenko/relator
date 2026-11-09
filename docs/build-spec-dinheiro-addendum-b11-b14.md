@@ -2,7 +2,9 @@
 
 **Version 0.2, 23 Oct 2026 (built; 001 has not yet verified it). Adds four Barómetro items to [`build-spec-dinheiro.md`](build-spec-dinheiro.md) v1.1. For the builder and for 001 (verifier).**
 Read the main spec first. Everything there applies here: §0.2 non-negotiables, rules R1–R20, §8 wording style, §9 stop checks, §10 gates.
-This file only **adds**; where it differs from the main spec on these four items, this file wins. Nothing here touches B1–B10.
+This file only **adds**; where it differs from the main spec on these four items, this file wins. Nothing here touches B1–B10, except **v0.3 (1 Nov 2026)**:
+B10 and B12 read the modification files of **every contract year read (2022–2026)**, not only the display years, so older, mostly finished contracts count (see *B10/B12 years* below);
+B14 gains the **reported close** (*B14 closes*); and **B16** (award criterion) is added.
 
 Items are market-wide counts and sums with a published rule, shown side by side. **No cause, no ranking of named bodies or companies,
 no percentage beside a name.** Every figure prints its rule text and cites the zip by SHA-256 (R14). Same years as the Barómetro (D-5):
@@ -106,120 +108,45 @@ The string says so in the same sentence.
 
 **Status.** Built **last**; no demand evidence (see top).
 
-## B15 Municipal contracts in the weeks around a local election
+### B14 closes: the reported close against the planned end (v0.3, 1 Nov 2026)
 
-**Question.** In the 90 days before a general local election, did the municípios sign more, or differently, than in the same calendar days of the years without one?
+**Question.** B14 stands on the planned end. For the contracts that say when they closed, how does the close compare with it?
 
-**Election date: read from the CNE, never typed.** Source: Comissão Nacional de Eleições, index `https://www.cne.pt/content/eleicoes-referendos`. Observed 23 Oct 2026:
-under **Autárquica → Gerais** each general election is a link whose text is the date (`dd/mm/yyyy`) and whose address is `/content/eleicoes-autarquicas-<ano>`
-(2013, 2017, 2021, 2025 seen); the year page repeats it as `Eleição Autárquica Geral` followed by `Domingo, 12 Outubro, 2025`. Fixed rule:
-1. `download` the index (`keepRaw` receipt, SHA-256, URL), collect the links under the "Gerais" group of "Autárquica" whose address matches `/content/eleicoes-autarquicas-(d{4})# Dinheiro: addendum B11–B14
+**Fields.** `dataFechoContrato` (the close the contract reports; parsed as `dd/mm/yyyy`), `dataCelebracaoContrato`, `prazoExecucao` (R7). **Not** `PrecoTotalEfetivo` (0 on open contracts, typo outliers).
 
-**Version 0.2, 23 Oct 2026 (built; 001 has not yet verified it). Adds four Barómetro items to [`build-spec-dinheiro.md`](build-spec-dinheiro.md) v1.1. For the builder and for 001 (verifier).**
-Read the main spec first. Everything there applies here: §0.2 non-negotiables, rules R1–R20, §8 wording style, §9 stop checks, §10 gates.
-This file only **adds**; where it differs from the main spec on these four items, this file wins. Nothing here touches B1–B10.
+**Definitions** (per file year, 2022–2026, `b14Closes` in `lib/barometro.mjs`):
+- *Population* = contracts with a planned end (signing date and a positive term up to `B14_TERM_MAX_DAYS`). *Reported* = those with a parsed `dataFechoContrato`. The share reported/population is **printed beside every figure**: the field is filled on 38.9% of 2022's contracts with a planned end, 25.2% of 2024's, 19.9% of 2025's, 7.1% of 2026's (measured 1 Nov 2026).
+- *Difference* = close − planned end, in days. **Before** (< 0), **within 30 days after** (0–30, `B14_CLOSE_LATE_DAYS`), **more than 30 days after** (> 30); median by nearest rank.
+- A close before signing or after the data's date: **counted apart**, never dropped (2022: 52, 2025: 29).
 
-Items are market-wide counts and sums with a published rule, shown side by side. **No cause, no ranking of named bodies or companies,
-no percentage beside a name.** Every figure prints its rule text and cites the zip by SHA-256 (R14). Same years as the Barómetro (D-5):
-2024, 2025, 2026 (2026 labelled "ano em curso").
+**Measured (1 Nov 2026).** 2025: 48,813 of 245,039 report a close; of the 48,784 compared, 34.7% before, 27.6% within 30 days, **37.7% more than 30 days after**; median +13 days. 2022: 67,617 report one; 37.1% more than 30 days after; median +8.
 
-Marked **VERIFY** = ask 001 or measure on the real file before relying on it; never guess. **Status 23 Oct 2026:** B11–B15 are built in `tools/lib/barometro.mjs`, `tools/lib/elections.mjs` and `web/src/app/features/barometro/figure-b11…b15`; the VERIFY items below were measured by the builder on the cached zips (results in each section and in §14) and **001 still has to recompute every figure and confirm them before any release** (gate §10.2).
+**Shown.** A table under B14, one row per contract year: share reporting a close (and of how many), the three shares, the median. Hint: only the contracts that report a close; no cause. **No sentence says a contract was late**: "fecho", "fim previsto", never "atraso" or "derrapagem".
 
-**Why these four** (web research, 23 Oct 2026; indirect evidence, no survey exists): publication gaps and late publication are a standing
-complaint of the Commission's anti-fraud centre, Transparência Internacional Portugal and press investigations; the Tribunal de Contas reports
-contract changes only for public works, every few years; competition and single-bid tenders are the EU's own diagnosis of its 2014 directives.
-B14 has **no demand evidence**: it is a bet, built last.
+**Stop check 15b.** Before + within + after + apart = reported, and reported ≤ population, per year.
 
-**B15 (contracts around the local elections)** was parked while an election-date source was found; the source exists (CNE), see **B15** below. Its wording is the most
-sensitive of the set and is **gated by D-8 and D-11 before any public launch**. B11–B14 do not depend on it.
+## B16 How the winner was chosen: price alone or several factors (v0.3, 1 Nov 2026)
 
----
+**Question.** In the contracts with competition, how much is awarded on price alone, and how much on several factors (quality and price)?
 
-## B11 Publication: how much arrives after the year closes, and after the end
-
-**Question.** The total quoted for a year in January: how much of that year's contracts were not yet published? And how many contracts are
-published only after they were due to end?
-
-**Fields.** `dataCelebracaoContrato`, `dataPublicacao`, `prazoExecucao`, `precoContratual` (R1 first). Both dates parsed as `dd/mm/yyyy` dates (§4).
-
-**Definitions** (all per contract year = zip year, R6):
-- *Published late in the year sense* = `dataPublicacao` is **after 31 December of the contract's year**. Count, euros (full price, not split: R5 is for
-  supplier totals only) and share of the year's contracts and euros.
-- *Publication lag* = `dataPublicacao` − signing date, in days. Shown as median, p75, p90, and the share above 20 days (the main spec already prints
-  median 9 d / 36% after 20 in the freshness line; **B11 must reuse the same function**, so the two never disagree).
-- *Published after planned end* = R7 end exists and `dataPublicacao` > end. Count and euros. Same "fim previsto" caveat (`END`).
-- Contracts with a missing or unparseable date on either side go to a counted-apart line; they are never dropped silently.
-- **Contracts never published are not in the file and cannot be counted.** Every B11 figure says so (`B11c`).
-
-**Shown.** Per year 2024, 2025, 2026; and per CPV division where N ≥ 30. 2026 is part-year: the "after 31 December" figure is not defined for it and is **not drawn**.
-
-**Not built.** Anything per named body (a late-publisher list is a ranking by a pattern metric, rule 4).
-
-**Measured (builder, 23 Oct 2026):** 2025 median lag 9 d, p75 39, p90 111 (equals the spec's own figures); 22,819 of 247,621 contracts (€1.61bn) published after 31 Dec 2025; 133 contracts published before signing (0.05%).
-**VERIFY.** (a) negative lags (published before signed): count them, report, do not hide; (b) that 2025's figure is stable between two runs a week
-apart (the file keeps growing, so a past year may only *grow*, see §9 check 1).
-
-## B12 Modifications: when contracts change and what changes
-
-**Question.** B10 says why a contract is modified. B12 says when, and whether the term changed, not only the price.
-
-**Fields.** Modifications file (§3, `base-mod-<year>`): `idcontrato`, `modifContratoData`, `modifContratoPrecoAlterado`, `modifPrazoExecucao`,
-`modifContratoFundamento`; the contract's `dataCelebracaoContrato`, `prazoExecucao`, `precoContratual`, `tipoprocedimento`, `tipoContrato`.
-Join on `idcontrato` only. Contract year, as B10.
+**Fields.** `TipoCriterioAdjudicacao` (99.1% filled in 2025), `tipoprocedimento`, `numAcordoQuadro`, `precoContratual`, CPV.
 
 **Definitions.**
-- *First modification* = the earliest **parsed** `modifContratoData` of the contract. *Days to first modification* = that date − signing date.
-  Median, p75, and the share with a first modification within 90 days. A modification dated **before** signing: counted apart.
-- *Term changed* = the contract's last modification (B10 ordering) carries a `modifPrazoExecucao` strictly **greater** than the original `prazoExecucao`.
-  **`modifPrazoExecucao` is the new total term, in days (measured on 14,568 modification rows of 2025: it equals the contract's original `prazoExecucao` on 41%, is larger on 57%, smaller on 2%; several rows of one contract repeat the same value, which a delta would not). 001 to confirm (D-12).** The term half is built on that reading and is dropped if 001 disagrees.
-- *Term more than doubled* = new total > 2 × original, strict. Counted as an observation, with no cause.
-- Cut by **procedure family** (direct award R9 / consulta prévia / concurso / other) and by **contract type** (R8 parts: goods, services, works), side by side,
-  N ≥ 30 per cell. **Two rows side by side, never a sentence linking family to outcome.**
+- *Population* = contracts with competition (R9: not a direct award) and **no framework number** (a call-off's criterion is the framework's, as B2 and B13 leave them out).
+- *Price alone* = `Monofator` or `Preço ou custo`; *several factors* = `Multifator` or `Melhor relação qualidade – preço` (the two CCP modalities, art. 74.º, each under its current and its older spelling; `AWARD_CRITERIA` in `constants.mjs`). Empty: counted apart (*sem critério indicado*). **Any other value stops the build.**
+- Count and sum of the full `precoContratual` per file year (2024–2026) and per CPV division (N ≥ 30); shares over the contracts that give a criterion.
 
-**Not built.** Per named body or company; "derrapagem", "sobrecusto", "atraso" in any sentence about a contract.
+**Measured (1 Nov 2026).** 2025: 98,217 contracts; 82,919 price alone, 14,377 several factors (**14.8% of the contracts, 47.8% of the euros**), 921 without a criterion. 2024: 18.3% / 43.5%; 2026: 15.5% / 37.6%. (With framework call-offs in, as the audit counted: 11.4% of the contracts, 40.9% of the euros in 2025.)
 
-**Wording gate.** B12 is the "Modificações" wording of D-8: it is a **gate before any public launch**, as the main spec already says.
+**Shown.** Under *Concorrentes*: a year switch, a strip (share of euros and of contracts by several factors, contracts counted), two lines with the counts and euros, and per CPV division the share of euros by several factors (rows by code). **No sentence links the criterion to the price, the bidders or the quality**; the two are put side by side.
 
-## B13 Price against the base price, by number of bidders
+**Pages.** A buyer page shows the same split for its own competitive contracts as one tile, «Só pelo preço» (share of euros on price alone, from 30 contracts), with its rule. It is the buyer's own choice (as the direct-award share), never ranked.
 
-**Question.** In a tender with one contract, how far below its base price does the contract come out, by the number of bidders BASE lists?
+**Stop check 15c.** Price + several + none = contracts, per year; no criterion on more than 5% of a shown year (`STOP.noCriterionShare`; 2024–26: 0.6–1.8%).
 
-**Fields.** `precoBaseProcedimento` (the main spec §4 leaves it out because it prices the **whole procedure**; this item restricts to where that equals one
-contract), `precoContratual`, `concorrentes`, `idprocedimento`, `tipoprocedimento`, `numAcordoQuadro`.
+### B10/B12 years (v0.3, 1 Nov 2026)
 
-**Population.** A procedure (R10) that, after R1, has **exactly one contract**; non-direct (R9 says the procedure is not a direct award); no `numAcordoQuadro`
-(a call-off's base price is the framework's); `precoBaseProcedimento` numeric and > 0; a `concorrentes` list with at least one 9-digit NIF.
-
-**Definitions.**
-- *Bidders* = distinct 9-digit NIFs in `concorrentes` (R10); buckets **1, 2, 3–4, 5 or more**. "Entidades indicadas como concorrentes", never "propostas".
-- *Discount* = (`precoBase` − `precoContratual`) / `precoBase`. Median and p25/p75 per bucket, per year.
-- *At the base price* = |difference| < €0.005. Count and share per bucket. *Above the base price* (price > base): counted apart, never mixed into the discount.
-- Per CPV division only where a bucket has N ≥ 30 procedures; else "poucos procedimentos (N)".
-
-**Measured (builder, 23 Oct 2026, 2025 file):** (a) on 9,987 of 9,987 procedures with several contracts the base price is **identical on every contract**: it is the whole procedure's, so the single-contract restriction is needed; (b) of 66,418 single-contract, non-direct, non-framework procedures 62,899 have an empty `Lotes` field: **a contract that names lots (`Lotes` not empty) is excluded**, because it may be one awarded lot of a larger procedure; (c) 45% of single-contract tenders are priced exactly at the base price (so both prices are on the same VAT basis), and 173 are above it (counted apart). Medians: 1 bidder 0.0%, 2 bidders 3.1%, 3–4 bidders 5.6%, 5+ bidders 15.8% (2025). **001 to confirm (D-13); B13 is dropped if (a)–(c) do not hold on its recomputation.**
-
-**Limits, said on the page.** `concorrentes` is filled on about 43% of contracts and lists entities that competed, not those invited; the figures describe the
-procedures where BASE publishes a list. **No sentence says that more bidders lower the price**; the table puts the buckets side by side and stops.
-
-## B14 Already contracted: planned ends by year
-
-**Question.** Of the contracts already signed, how much money runs to each future year?
-
-**Fields.** `precoContratual`, `dataCelebracaoContrato`, `prazoExecucao` (R7), CPV, `tipoContrato`. All five yearly files (2022–2026), as the Agenda reads them.
-Contracts signed **before 2022 are not read**; the page says "contratos celebrados desde 2022".
-
-**Definitions.**
-- *Planned end year* = year of R7's end date. For each end year from the current year on, and by category (CPV division N ≥ 30; contract type R8): count and
-  **sum of the full `precoContratual`** (R1; not split by supplier, since no supplier is named).
-- Contracts with no planned end (`prazoExecucao` ≤ 0 or missing, or no signing date): a counted-apart line "sem prazo de execução indicado", so the table adds up.
-- A planned end implausibly far away (a term in the tens of years) goes to its own line `TERM_MAX` instead of one year bucket. **Measured (builder, 23 Oct 2026, 656,871 contracts of 2024–2026 with a positive term): median 123 days, p90 547, p99.9 3,287; 544 above 10 years, 133 above 30 years, 39 above 100 years, one of 365,744,304 days. Cut: `B14_TERM_MAX_DAYS` = 10,950 days (30 years).**
-
-**What it is not.** It is the **total contract price** whose planned end falls in a year, **not** what will be spent in that year, and contracts get modified (B10, B12).
-The string says so in the same sentence.
-
-**Pairs with.** Agenda (M3) and B6: the page may place beside each category's next-12-months figure the B6 re-contract rate **for that category**, as two numbers, no sentence between them.
-
-**Status.** Built **last**; no demand evidence (see top).
+`MODIFICATION_YEARS` = the contract years read (2022–2026): `derived.mjs` downloads `modcontrats2022.json` … `modcontrats2026.json` (2022: 10,646 rows on 7,071 contracts; 2023: 13,775 on 8,959; every one joined to its year's contracts, so stop check 13 holds). B10 and B12 show a year switch 2022–2026, and their rule texts name the years ("os contratos mais antigos estão em regra terminados, os recentes ainda podem vir a ser modificados"). Measured: 2022, 7,046 contracts with a modification, 58.1% priced above the original after the last one; 2023, 8,930 and 59.8%. Entity pages still read only the page years' files (2025–26).
 
 ## B15 Municipal contracts in the weeks around a local election
 
@@ -228,7 +155,7 @@ The string says so in the same sentence.
 **Election date: read from the CNE, never typed.** Source: Comissão Nacional de Eleições, index `https://www.cne.pt/content/eleicoes-referendos`. Observed 23 Oct 2026:
 under **Autárquica → Gerais** each general election is a link whose text is the date (`dd/mm/yyyy`) and whose address is `/content/eleicoes-autarquicas-<ano>`
 (2013, 2017, 2021, 2025 seen); the year page repeats it as `Eleição Autárquica Geral` followed by `Domingo, 12 Outubro, 2025`. Fixed rule:
-; the date is read from the `content="YYYY-MM-DDT…"` attribute of the link's `<span>` (observed 23 Oct 2026 on the real HTML: 14 elections, 1976–2025; the CNE's own page repeats it in `field-eleicao-data`);
+1. `download` the index (`keepRaw` receipt, SHA-256, URL), collect the links under the "Gerais" group of "Autárquica" whose address matches `/content/eleicoes-autarquicas-(\d{4})$`; the date is read from the `content="YYYY-MM-DDT…"` attribute of the link's `<span>` (observed 23 Oct 2026 on the real HTML: 14 elections, 1976–2025; the CNE's own page repeats it in `field-eleicao-data`);
 2. parse each link text as a date; its year must equal the address's year;
 3. `download` the year page and parse the long-form date (Portuguese month names); **both dates must agree**, else **stop**;
 4. a new election appearing is picked up on the next run; nothing is kept in a hand-made list (non-negotiable 1). The page is HTML only (no API, no dados.gov.pt dataset): so it is a
@@ -268,6 +195,8 @@ window (a figure that changes sign with the window length is not shown; 001 repo
 | `B13b` | {n} contratos foram celebrados exatamente pelo preço base. · {n} acima do preço base (não entram na mediana). |
 | `B14` | Contratos já celebrados com fim previsto em {ano}: {N}, no valor total de {€}. É o preço contratual total, não o que será gasto nesse ano. |
 | `B14b` | Sem prazo de execução indicado: {N} contratos, {€}. |
+| `B14c` | A data de fecho só vem em parte dos contratos, e menos nos mais recentes: as percentagens são dos que a indicam. Não diz porquê. |
+| `B16` | Nos contratos com concorrência de {ano} que indicam o critério, {€} de {€} foram adjudicados por vários fatores (multifator), em {M} de {N} contratos. Os outros, só pelo preço ou custo (monofator). |
 | `B15` | Nos 90 dias anteriores a {DD-MM-AAAA} (eleições autárquicas), os municípios celebraram {N} contratos, no valor de {€}; {P}% por ajuste direto, sem contar contratos ao abrigo de acordo-quadro. Nos mesmos dias de {ano-1}: {N}, {€}, {P}%. Nos mesmos dias de {ano-2}: {N}, {€}, {P}%. |
 | `B15b` | Neste período realizaram-se também: {lista de eleições e datas, do índice da CNE}. |
 | `B15c` | Só está coberta uma eleição autárquica (2025): os ficheiros do Portal BASE usados começam em 2022. Contratos publicados com atraso não entram ainda nestas contas. |
@@ -311,6 +240,7 @@ a named body or company is ranked or ordered by any of these figures; B13's VERI
 ## What was built, and what was left out
 
 - Built: B11, B12 (timing and term), B13, B14, B15, each as a `derived/barometro.json` item (`DERIVED_RULES_VERSION` 7), a figure component, a card and a place under the three questions of `/barometro` (B13 under *Há concorrência?*, B14 and B15 under *Quanto e quando?*, B11 and B12 under *E depois de assinar?*), a page `/barometro/b11 … b15`, and in the sitemap.
+- Built 1 Nov 2026 (`DERIVED_RULES_VERSION` 13): B10/B12 over 2022–2026; *B14 closes* as a table inside B14's figure; **B16** as `figure-b16.component.ts`, a row under *Concorrentes* on `/concorrencia` (`?figura=b16`). Fixtures in `tools/test/dinheiro-b11-b15.test.mjs` (a close before the planned end, 30 and 31 days after, before signing, after the data's date, none; each criterion spelling, none, a direct award and a call-off). Not embeddable.
 - Left out on purpose: **embed (`Incorporar`)** for these five (B6–B9 have none either; the main spec's D2 embed list is unchanged); the **per-município view of B15** (aggregate only); **B12's family × outcome sentence** (two rows side by side only).
 - B15 needs SIOE (`VP_SIOE` on, the default) and the CNE pages; with `VP_SIOE=0` it is simply not written.
 
