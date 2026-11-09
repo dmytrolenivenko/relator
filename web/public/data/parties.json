@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-08T18:20:34.883Z",
+  "generatedAt": "2026-11-09T13:30:39.140Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
@@ -35,14 +35,14 @@
       "copy": "data/raw/146e1e719e22-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "146e1e719e221810a0551d06c6f9ea778ef0b859973105903f98d3cd14b36b18",
-      "fetchedAt": "2026-11-08T18:20:28.985Z",
+      "fetchedAt": "2026-11-09T13:30:28.056Z",
       "copiedAt": "2026-11-06T19:57:27.593Z"
     },
     {
       "id": "ar-orgaos:f2a03bc555db",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=gCGgycEPslSNg05Zyawh3XgDMf4AzTlpDZ9fBHc678GelSU%2f%2b1HgnD5aQn91rPbL1iZl47dBhiKRbzUkEIUukcOloUZRoPeBgujC1gw3rokyBIupaNIiuEETNU2KpP0w8siGOGIDZK6vbdl7Po7tYD6jkxH%2fcUe8mUxWNyCO25UUsLVUVVgWz1g605iv0sBKWjbq1u7IyYhwycIO3Qovw%2bBHAtsGm%2ftxWlBcxMegzKRM4mJxKyopj%2bnHagob8zt4Ou%2bv6ay7a3t2DIDwvFlVDD2lopPZX4hiFDWwKmVLyNX27UpRDjmsKOq3XFSkGShH06kMJASxZIS4TH0tBp5yxG1eSrZkfYBX4zA67gbe3F7OnnF7Dfv44wlwK%2flGsPLRbNDrWWx%2f%2bAxWK1Abo74rHMd3Q74eo96x%2fDP%2baBXVmlo%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=%2bx5irLjAtr%2bkf2MMtg3%2br%2bXyoT4D1BpViw7a5imLnIZaaS%2bRnasmjx6PRvXN74cAr5%2bkU4Gi26Plp1uKoFg2eDWtDzbjYWcAEYPDiQaDoBXYOo1QJNGascmh8vgUz1iNvaZrKV2shDu6ylf8xyllsukDLCNYLuqYG1Awdncz4v5Etv5H8pWuPlmZaDo2q9i0MQLpHCZlE1s%2bH0GlYvX3s6NjJDRbSU3bPqEqR0x36cm6fxZs%2f0ew2Yrx0EPpQB2%2ftB4p7CVSbbNsMQqkRgC1CZ4pe9XSlHqZMy1hg0E1cdnSqVep3hW9uYXtSvOqyui3rdSmNVddu0to3hrTBDjZqVPzeN7kkWKq1gAxcAJEMDxmEotBomI2MElQR5a0uRbPDsBswnCQsDXSlpsbb8PDN887eXqza53tcXuoSE6FojMOPUQGePXcKN1v9g8Xo9i1&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -50,7 +50,7 @@
       "copy": "data/raw/f2a03bc555db-OrgaoComposicaoXVII_json.txt",
       "bytes": 5324853,
       "sha256": "f2a03bc555dbbe62bea59af10791362278ea954d0185fecf28bc269111c2a28d",
-      "fetchedAt": "2026-11-08T18:20:34.798Z"
+      "fetchedAt": "2026-11-09T13:30:39.071Z"
     }
   ],
   "parties": [

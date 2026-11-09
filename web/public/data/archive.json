@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-08T18:23:13.272Z",
+  "generatedAt": "2026-11-09T13:34:01.933Z",
   "publicUrl": "https://arquivo.relator.pt",
   "rule": "Cópia permanente de cada ficheiro oficial de onde vêm os dados e de cada símbolo usado (os textos das iniciativas ficam só no site do Parlamento), guardada em \"original/<dia em que entrou no arquivo, UTC>/<fonte (ou logos, para os símbolos dos partidos)>/<12 primeiros caracteres do SHA-256>-<nome do ficheiro>\" num arquivo com uma regra que impede alterar ou apagar ficheiros. As páginas HTML são guardadas como texto, sem alterar um byte.",
   "files": {
@@ -64,7 +64,7 @@
     "ca1066f23b1bda7007a51ff8106d549e6e4b93cdea49c93cefbc429ec208b31d": "https://arquivo.relator.pt/original/2026-11-07/ar-atividade/ca1066f23b1b-AtividadeDeputadoXVII_json.txt",
     "efe20076183fa619691402f3cad00c1809321795621095f1358f8d9c733436e9": "https://arquivo.relator.pt/original/2026-11-07/ar-diplomas/efe20076183f-DiplomasXVII_json.txt",
     "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f": "https://arquivo.relator.pt/original/2026-11-01/ar-oe-alteracoes-2026/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
-    "6a43335307efb0044478e77e909fb4484df90448a45d772f03797fddd131f276": "https://arquivo.relator.pt/original/2026-11-08/ar-oe-alteracoes-2027/6a43335307ef-OEPropostasAlteracao2027Or_json.txt",
+    "aee60ed78f6782592f1780d79b89ebd2fcb4038e9a85adfa085da93d20849158": "https://arquivo.relator.pt/original/2026-11-09/ar-oe-alteracoes-2027/aee60ed78f67-OEPropostasAlteracao2027Or_json.txt",
     "9910e4d72083ebd066dc67bd282188ada213ccdc25e45d67b459b3c70bc4f00c": "https://arquivo.relator.pt/original/2026-11-01/tc-registo/9910e4d72083-tc-partidos.html",
     "7136dba19ab248827b2c353aa1a94868656fb65297355bb0112bcf1ae26de30b": "https://arquivo.relator.pt/original/2026-11-01/logos/7136dba19ab2-psd.gif",
     "227a2b010c5fd893a42062cdfcf9058609a2a435ba2888171f5116486cd262cd": "https://arquivo.relator.pt/original/2026-11-01/logos/227a2b010c5f-ch.png",
@@ -778,6 +778,11 @@
       "key": "2026-11-08/ar-oe-alteracoes-2027/de8538238cdd-OEPropostasAlteracao2027Or_json.txt",
       "url": "https://arquivo.relator.pt/original/2026-11-08/ar-oe-alteracoes-2027/de8538238cdd-OEPropostasAlteracao2027Or_json.txt",
       "bytes": 476142
+    },
+    {
+      "key": "2026-11-09/ar-oe-alteracoes-2027/aee60ed78f67-OEPropostasAlteracao2027Or_json.txt",
+      "url": "https://arquivo.relator.pt/original/2026-11-09/ar-oe-alteracoes-2027/aee60ed78f67-OEPropostasAlteracao2027Or_json.txt",
+      "bytes": 481821
     }
   ]
 }
