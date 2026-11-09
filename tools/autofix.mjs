@@ -29,7 +29,7 @@ import { STEPS } from './lib/steps.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
 import {
-  eligibleScripts, failingScripts, blockingIssue, testingIssue, verifiedIssues, fixCommits, fixedTitle, passedIssues, rearmedTitle, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, buildPrompt, retryPrompt
+  eligibleScripts, failingScripts, blockingIssue, testingIssue, verifiedIssues, notRunIssues, fixCommits, fixedTitle, passedIssues, rearmedTitle, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, buildPrompt, retryPrompt
 } from './lib/autofix.mjs';
 
 const DIR = path.join(ROOT, '.autofix');
@@ -90,6 +90,10 @@ function settle() {
   for (const i of verifiedIssues(issues, failing)) {
     const onMaster = Boolean(fixCommits(i.body).master);
     retitle(i, fixedTitle(i.title), `The script passed with the fix on ${day}: it worked.${onMaster ? ' Closed automatically.' : ' Left open: the fix is NOT on master, apply it there by hand.'}`, onMaster);
+  }
+  for (const i of notRunIssues(issues, failing)) {
+    gh(['issue', 'close', String(i.number), '--comment', `The script passed on ${day}. Closed automatically.`]);
+    console.log(`#${i.number}: ${i.title} → closed (the script passed)`);
   }
   if (process.env.AUTOFIX_REARM !== '1') return;
   for (const i of passedIssues(issues, failing)) {

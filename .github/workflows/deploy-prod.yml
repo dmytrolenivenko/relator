@@ -322,6 +322,7 @@ jobs:
       revert: ${{ steps.pick.outputs.revert }}
       revert_master: ${{ steps.pick.outputs.revert_master }}
       issue: ${{ steps.pick.outputs.issue }}
+      ran: ${{ steps.ran.outputs.ran }} # 'true' only when Claude really ran (billed); '' when the job failed before Claude
     steps:
       - uses: actions/checkout@v4
         with:
@@ -362,11 +363,28 @@ jobs:
           claude -p "$(cat .autofix/prompt.md)" --model claude-opus-5-5 --max-turns 60
           --allowedTools "Read,Edit,Write,Glob,Grep" --disallowedTools "Bash,WebFetch,WebSearch,Task,NotebookEdit"
           --permission-mode acceptEdits --setting-sources user --strict-mcp-config --settings '{"disableAllHooks":true}'
+          --output-format json > "$RUNNER_TEMP/claude.json"
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
 
-      - name: Claude's changes as a patch
+      # Did Claude actually run? Judged by what the API billed, not by the exit code: hitting the turn limit also exits non-zero, and
+      # that WAS an attempt. Nothing billed (no credit, a bad key, the API or network down) = it never ran: not the bot's one attempt,
+      # so the push job opens a non-blocking "Autofix could not run" issue and the next failing run tries again.
+      - name: Did Claude run (round 1)
+        id: ran
         if: steps.pick.outputs.action == 'fix'
+        run: |
+          node -e '
+            const fs = require("fs");
+            let raw = ""; try { raw = fs.readFileSync(process.env.RUNNER_TEMP + "/claude.json", "utf8"); } catch {}
+            let r = null; try { r = JSON.parse(raw); } catch {}
+            const ran = Number(r?.total_cost_usd) > 0;
+            console.log(r ? JSON.stringify({ subtype: r.subtype, is_error: r.is_error, num_turns: r.num_turns, total_cost_usd: r.total_cost_usd }) : "No result from Claude Code: " + raw.slice(0, 2000));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "ran=" + ran + "\n");
+          '
+
+      - name: Claude's changes as a patch
+        if: steps.ran.outputs.ran == 'true'
         run: |
           mkdir -p "$RUNNER_TEMP/round"
           git add -A .
@@ -375,7 +393,7 @@ jobs:
           cp .autofix/summary.md "$RUNNER_TEMP/round/" 2>/dev/null || true
           git diff --cached --stat "${{ steps.pick.outputs.base }}"
 
-      - if: steps.pick.outputs.action == 'fix'
+      - if: steps.ran.outputs.ran == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: autofix-round-1
@@ -384,7 +402,7 @@ jobs:
 
   autofix-rails-1:
     needs: autofix-claude-1
-    if: ${{ needs.autofix-claude-1.outputs.action == 'fix' }}
+    if: ${{ needs.autofix-claude-1.outputs.action == 'fix' && needs.autofix-claude-1.outputs.ran == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -423,7 +441,7 @@ jobs:
 
   autofix-claude-2:
     needs: [autofix-claude-1, autofix-rails-1]
-    if: ${{ !cancelled() && needs.autofix-claude-1.outputs.action == 'fix' && needs.autofix-rails-1.outputs.ok != 'true' }}
+    if: ${{ !cancelled() && needs.autofix-claude-1.outputs.action == 'fix' && needs.autofix-claude-1.outputs.ran == 'true' && needs.autofix-rails-1.outputs.ok != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -543,10 +561,12 @@ jobs:
           if [ "${{ needs.autofix-claude-1.outputs.action }}" = revert ]; then echo "result=revert" >> "$GITHUB_OUTPUT"
           elif [ "${{ needs.autofix-rails-1.outputs.ok }}" = true ]; then echo "result=fixed" >> "$GITHUB_OUTPUT"; echo "round=1" >> "$GITHUB_OUTPUT"
           elif [ "${{ needs.autofix-rails-2.outputs.ok }}" = true ]; then echo "result=fixed" >> "$GITHUB_OUTPUT"; echo "round=2" >> "$GITHUB_OUTPUT"
+          # Claude never ran in round 1 (nothing billed, or the job failed before it): not an attempt, the bot does not stop.
+          elif [ "${{ needs.autofix-claude-1.outputs.ran }}" != true ]; then echo "result=not-run" >> "$GITHUB_OUTPUT"
           else echo "result=gave-up" >> "$GITHUB_OUTPUT"; fi
 
       - name: Get the rounds' patches and rails
-        if: steps.which.outputs.result != 'revert'
+        if: steps.which.outputs.result != 'revert' && steps.which.outputs.result != 'not-run'
         uses: actions/download-artifact@v4
         with:
           pattern: autofix-*
@@ -639,6 +659,7 @@ jobs:
               else
                 TITLE="Autofix could not revert: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix (${REVERT:0:7}) and the revert did not go through (see the run). Revert it by hand. The bot has stopped for this script until you have fixed it yourself and run the daily job by hand on release (Actions, Deploy PROD, Run workflow, branch release) and it passed; closing this issue does not re-arm it."
               fi ;;
+            not-run) TITLE="Autofix could not run: $AUTOFIX_SCRIPT"; LINE="$S failed, but Claude never ran (nothing was billed: no API credit, a bad ANTHROPIC_RELATOR_API_KEY, the API or the network down, or the job failed before Claude; see step 'Did Claude run' in the run). Nothing was changed. This was NOT the bot's one attempt: it tries again on the next failing run. The page keeps yesterday's data until then." ;;
           esac
           {
             # A testing issue starts with its commits, then a blank line: pick reads them from this first block ONLY (the revert),
@@ -660,6 +681,10 @@ jobs:
               gh issue edit "$ISSUE" --title "$TITLE" || true
               gh issue reopen "$ISSUE" >/dev/null 2>&1 || true
               gh issue view "$ISSUE" --json title --jq .title | grep -qxF "$TITLE" && gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/issue.md" && ok=1
+            elif [ "${{ steps.which.outputs.result }}" = not-run ]; then
+              # One open issue while it keeps happening (twice a day), a comment per run; not a stop sign, so failing here stops nothing.
+              N=$(gh issue list --state open --limit 1000 --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1) || N=""
+              if [ -n "$N" ]; then gh issue comment "$N" --body-file "$RUNNER_TEMP/issue.md" && ok=1; else gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md" && ok=1; fi
             else
               gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md" && ok=1
             fi

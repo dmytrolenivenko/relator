@@ -82,6 +82,14 @@ export function fixCommits(body) {
   return { release: sha('release'), master: sha('master') };
 }
 
+// Not an attempt: Claude never ran (nothing billed). Blocks nothing; closed by the first run in which the script passes.
+const NOT_RUN_TITLE = /^Autofix could not run: ([\w-]+\.mjs)$/;
+
+/** The open "Autofix could not run" issues of scripts that passed today: nothing left to do. */
+export function notRunIssues(issues, failing) {
+  return (issues ?? []).filter(i => { const s = NOT_RUN_TITLE.exec(i.title)?.[1]; return s && i.state === 'OPEN' && !failing.includes(s); });
+}
+
 /** A6: a testing issue's title once its fix passed. */
 export const fixedTitle = title => title.replace(/^Autofix testing: /, 'Autofix fixed: ');
 

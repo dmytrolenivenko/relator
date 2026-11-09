@@ -111,6 +111,15 @@ The issues are read as a plain list, not through GitHub search (its index lags b
 issue list that cannot be read means no try; an issue that cannot be written fails the step loudly. Another script failing is
 its own, separate attempt.
 
+**Claude never ran is not an attempt.** The Claude job counts as having run only when the API billed something (`total_cost_usd` > 0 in
+the `--output-format json` result): hitting the turn limit still counts, no credit, a bad key or an API outage does not. Then the
+bot opens one open issue "Autofix could not run: `<script>`" (a comment on it for each later run), blocks nothing and tries again on
+the next failing run; the first run in which the script passes closes it.
+
+**January.** `concursos.mjs` reads the previous year's file too until day 182. The new year's file appears some days into January:
+while it is missing or empty during the first `TENDERS_NEW_YEAR_GRACE_DAYS` (31) days, that is a warning and the previous year's file is
+read alone, not a failed step (and not the bot's attempt). A missing previous-year file still stops the step.
+
 The autofix machines install `@anthropic-ai/claude-code`, pinned, with its install script (it fetches its own binary): the
 one install script the data job ever runs, and only on the machine that holds the API key and cannot push.
 

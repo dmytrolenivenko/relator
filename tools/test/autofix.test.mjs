@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STEPS } from '../lib/steps.mjs';
 import {
-  eligibleScripts, failingScripts, blockingIssue, passedIssues, rearmedTitle, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, buildPrompt, retryPrompt, testingIssue, verifiedIssues, fixCommits, fixedTitle
+  eligibleScripts, failingScripts, blockingIssue, passedIssues, rearmedTitle, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, buildPrompt, retryPrompt, testingIssue, verifiedIssues, notRunIssues, fixCommits, fixedTitle
 } from '../lib/autofix.mjs';
 
 test('A1/A2: only parse failures of steps without a secret, in order; outages, resumos and derived are left alone', () => {
@@ -200,4 +200,17 @@ test('A6: closing a stop-sign issue by hand does not lift the stop; only the re-
   assert.equal(rearmedTitle('Autofix reverted: concursos.mjs'), 'Autofix re-armed: concursos.mjs');
   assert.equal(rearmedTitle('Autofix could not revert: concursos.mjs'), 'Autofix re-armed: concursos.mjs');
   assert.equal(blockingIssue([{ number: 1, title: rearmedTitle('Autofix gave up: budget.mjs') }], 'budget.mjs'), null);
+});
+
+test('Claude never ran: "Autofix could not run" blocks nothing, and a pass closes it', () => {
+  const issues = [
+    { number: 30, title: 'Autofix could not run: concursos.mjs', state: 'OPEN' },
+    { number: 31, title: 'Autofix could not run: budget.mjs', state: 'CLOSED' }
+  ];
+  assert.equal(blockingIssue(issues, 'concursos.mjs'), null, 'not an attempt: the next failing run tries');
+  assert.equal(testingIssue(issues, 'concursos.mjs'), null);
+  assert.deepEqual(notRunIssues(issues, []).map(i => i.number), [30], 'open only');
+  assert.deepEqual(notRunIssues(issues, ['concursos.mjs']), [], 'still failing: stays open');
+  assert.deepEqual(passedIssues(issues, []), [], 'never "re-armed": it never stopped');
+  assert.deepEqual(verifiedIssues(issues, []), []);
 });

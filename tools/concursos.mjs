@@ -37,6 +37,10 @@ const sources = [], notices = [], newest = {};
 for (const y of years) {
   // The JSON of the year (the dataset also has an .xlsx of each year: same notices, not read).
   const r = set.resources.filter(x => new RegExp(`anuncios${y}\\.json$`, 'i').test(x.url)).sort((a, b) => String(b.last_modified).localeCompare(String(a.last_modified)))[0];
+  // Early January: the new year's file is not published yet (C.TENDERS_NEW_YEAR_GRACE_DAYS). Not a parse failure, so not a red
+  // job (and not the autofix bot's one attempt): read last year's file alone. A missing previous-year file still stops.
+  const notYet = y === year && years.length > 1 && dayOfYear < C.TENDERS_NEW_YEAR_GRACE_DAYS;
+  if (!r && notYet) { console.log(`::warning::concursos: no anuncios${y}.json in the dataset yet (day ${dayOfYear + 1} of the year): ${year - 1} read alone.`); continue; }
   if (!r) stop(`no anuncios${y}.json in the dataset`);
   const buf = await download(r.url);
   sources.push(keepRaw(decodeURIComponent(r.url.split('/').pop()), buf, {
@@ -45,6 +49,7 @@ for (const y of years) {
   }));
   let n = 0;
   for (const x of jsonArrayItems(buf)) { notices.push(x); n++; }
+  if (!n && notYet) { console.log(`::warning::concursos: anuncios${y}.json has no notices yet (day ${dayOfYear + 1} of the year): ${year - 1} read alone.`); continue; }
   if (!n) stop(`anuncios${y}.json has no notices`);
   newest[y] = notices.slice(-n).map(x => String(x.dataPublicacao ?? '')).map(s => s.split('/').reverse().join('-')).filter(s => /^\d{4}-\d{2}-\d{2}$/.test(s)).sort().at(-1) ?? null;
 }
@@ -70,7 +75,7 @@ writeOut('concursos.json', {
   generatedAt: new Date().toISOString(),
   // The day "open" was judged on, and the newest notice in the file: the site re-checks each deadline against the reader's own day.
   asOf: todayIso,
-  newestNotice: newest[year] ?? null,
+  newestNotice: newest[year] ?? newest[year - 1] ?? null,
   years,
   rules: { ...TENDER_RULES, window: TENDER_RULES.window.replace('{min}', String(C.TENDERS_WINDOW_MIN)) },
   counts: { notices: stats.notices, procedures: stats.procedures, changes: stats.changes, attached: stats.attached, noDeadline: stats.noDeadline, unreadable: stats.unreadable.length, noWindow: stats.noWindow },
@@ -86,4 +91,4 @@ writeOut('concursos.json', {
 }, { compact: true });
 
 const known = rows.filter(r => r.price !== null);
-console.log(`concursos: ${rows.length} open on ${todayIso} (of ${stats.procedures} procedures, ${stats.attached}/${stats.changes} changes joined), ${known.length} with a base price, ${Math.round(known.reduce((t, r) => t + r.price, 0) / 1e6)} M€; notices up to ${newest[year]}; days for proposals: median ${windows.national.median} (p10 ${windows.national.p10}, p90 ${windows.national.p90}) over ${windows.national.n} procedures.`);
+console.log(`concursos: ${rows.length} open on ${todayIso} (of ${stats.procedures} procedures, ${stats.attached}/${stats.changes} changes joined), ${known.length} with a base price, ${Math.round(known.reduce((t, r) => t + r.price, 0) / 1e6)} M€; notices up to ${newest[year] ?? newest[year - 1]}; days for proposals: median ${windows.national.median} (p10 ${windows.national.p10}, p90 ${windows.national.p90}) over ${windows.national.n} procedures.`);
