@@ -42,7 +42,7 @@ whether the claim was **measured** (001 attacked every row; numbers re-computed 
 | Tender outcomes (annulled, deserted): the old T4 | – | – | **Does not exist in the data.** The announcements dataset has only "procedimento / alteração / urgente / retificação", no outcome. ~31% of announcements match no contract and nothing says why. **Deleted** |
 | One identity across all public money | 3–5 weeks for a first version (001 joined five sources on NIF in hours: 149,709 NIFs, 40,600 in 2+). Not months | Slightly (each source adds rules and stop checks) | **Real but modest.** The lasting part is the licences, the per-source rules and the checks that stop a bad run |
 | TED (EU notices) | Automatable without a key; joins on NIF | – | **Redundant with BASE** for winners (96.5% of TED winner NIFs are already BASE suppliers; no shared procedure id). Useful only as an above-threshold notice source for M5. Not a moat |
-| Proof archive, certified copies | Cannot be made retroactively | Yes | Truly not backfillable, **commercially untested** (nobody has paid for one yet) |
+| Proof archive, certified copies | Cannot be made retroactively | Yes | Truly not backfillable, **commercially untested** (nobody has paid for one yet). The archive of originals was removed in Nov 2026 |
 | Keeping it alive unattended | A hobbyist stops after a few months | Yes | Discipline. Weak alone |
 | **Distribution**: an association licence (AICCOPN, ALEP) sold to all members | Needs a relationship, not code | Yes | **The only strong one** |
 
@@ -55,7 +55,7 @@ or to a buyer. What can last:
 2. **Joins that keep working**: five-plus sources on one key, each with its own rules, licence answer and stop
    check, kept alive every month without a person. A copier can build it once; keeping it correct is the work.
 3. **Sources that are scattered** and joined into one present-day view (see "Checked by 001 in round 4").
-4. **Proof**: the archive and `fonte` receipts that already exist on the site. No new history or certified-copy product (see the decision below).
+4. **Proof**: the `fonte` receipts (official URL + SHA-256) that already exist on the site. No new history or certified-copy product (see the decision below).
 5. **Speed and honesty**: we published a rule list that found a double count in our own totals (§8 step 0a). A
    copier starting from the zip makes the same mistake and has no verifier.
 
