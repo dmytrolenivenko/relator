@@ -364,7 +364,7 @@ export interface B16Item extends ItemBase {
   id: 'B16';
   minN: number;
   criteria: { key: 'price' | 'multi'; label: string }[];
-  values: { year: number; division: string; name: string; contracts: number; euros: Eur; price: B16Line; multi: B16Line; none: B16Line }[];
+  values: { year: number; division: string; name: string; contracts: number; euros: Eur; price: B16Line; multi: B16Line; none: B16Line; mixed?: B16Line }[];
 }
 
 export interface B15Window { back: number; election: boolean; from: string; to: string; contracts: number; euros: Eur; nonFramework: number; direct: number; small: number }

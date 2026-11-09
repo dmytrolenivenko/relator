@@ -201,6 +201,7 @@
               <h2 id="ended-title">Resolvidos ou anulados <small>{{ plural(te.contracts, 'contrato', 'contratos') }} · {{ period() }}</small><vp-info label="Sobre esta lista">Contratos cujo fim, segundo o Portal BASE, foi a resolução, a revogação, a anulação ou a recusa de visto do Tribunal de Contas, com o termo oficial. Não diz porquê nem por iniciativa de quem.</vp-info></h2>
               <vp-src [items]="terminatedItems(te)" [title]="'Resolvidos ou anulados: ' + e.name" />
             </div>
+            <p class="section-note">Segundo o Portal BASE. Não diz porquê nem por iniciativa de quem.</p>
             <ul class="closing">
               @for (x of te.terms; track x.term) { <li>«{{ x.term }}»: {{ plural(x.contracts, 'contrato', 'contratos') }}, {{ eurS(x.euros) }}.</li> }
             </ul>
@@ -297,7 +298,7 @@
 <ng-template #fundsTpl let-fu let-e="e">
   <section aria-labelledby="funds-title">
     <div class="section-head">
-      <h2 id="funds-title">Fundos europeus <small>{{ fundsLine(fu) }}</small><vp-info label="Sobre os fundos europeus">O que esta entidade recebeu como beneficiária do PRR (Plano de Recuperação e Resiliência, beneficiário final ou direto) e do Portugal 2030, pelo NIF, nas listas da Estrutura de Missão Recuperar Portugal e da AD&C. No PT2030 conta a parte paga pelo fundo europeu, não o custo total da operação. Contratado ou aprovado não é pago: o pago é o que já chegou. Prazos: as datas previstas e efetivas da lista de projetos do PRR, não a razão de uma diferença. Execução (PT2030): o custo elegível executado sobre o aprovado.</vp-info></h2>
+      <h2 id="funds-title">Fundos europeus <small>{{ fundsLine(fu) }}</small><vp-info label="Sobre os fundos europeus">O que esta entidade recebeu como beneficiária do PRR (Plano de Recuperação e Resiliência, beneficiário final ou direto) e do Portugal 2030, pelo NIF, nas listas da Estrutura de Missão Recuperar Portugal e da AD&C. No PT2030 conta a parte paga pelo fundo europeu, não o custo total da operação. Contratado ou aprovado não é pago: o pago é o que já chegou. Prazos: as datas previstas e efetivas da lista de projetos do PRR, não a razão de uma diferença. Execução (PT2030): o custo elegível executado sobre o aprovado; pode passar de 100%, como a lista o indica. As datas do PRR são só as dos projetos que constam da lista de projetos.</vp-info></h2>
       <vp-src [items]="fundItems(e)" [title]="'Fundos europeus: ' + e.name" />
     </div>
     @if (fu.prr; as p) {

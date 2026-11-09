@@ -46,7 +46,7 @@ import { nf, pct, receiptItems, yearLabel } from './barometro.util';
             </tbody>
           </table>
         </div>
-        <p class="hint">Um contrato com várias modificações conta uma vez: a data é a da primeira, o prazo o da última. O prazo comparado é o prazo total indicado no Portal BASE, só em contratos com prazo inicial positivo. Um contrato de {{ year() }} pode ainda vir a ser modificado.</p>
+        <p class="hint">Um contrato com várias modificações conta uma vez: a data é a da primeira, o prazo o da última. O prazo comparado é o prazo total indicado no Portal BASE, só em contratos com prazo inicial positivo. Um contrato de {{ year() }} pode ainda vir a ser modificado. Contratos recentes tiveram menos tempo para serem modificados: não se comparam anos entre si.</p>
       }
     </vp-figure>
   `
