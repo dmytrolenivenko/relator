@@ -68,7 +68,6 @@ jobs:
       # The AI summaries (E3) are made only by the live site's daily run (deploy-prod.yml, the only place with the API key) and committed
       # to release. The test site copies the live file instead of calling the API: same summaries, no cost, no merge needed. Before the
       # build, so the pages and the prerendered HTML both carry them. No file there yet, or relator.pt down: a warning, pages without them.
-      # Their receipts link the live archive's copies only once master's archive.json has caught up; the summaries themselves are the same.
       - name: '5/8 · Copy the AI summaries from the live site (relator.pt)'
         id: resumos
         run: |
