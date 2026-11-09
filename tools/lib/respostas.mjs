@@ -75,7 +75,7 @@ export function answersByRecipient(questions, asOf = fileDate(questions)) {
     const r = rows.get(name);
     r.sent++;
     const due = deadline(d);
-    if (!due || due > asOf) continue;
+    if (!due || due >= asOf) continue;
     r.due++;
     const first = (d.respostas ?? []).map(x => day(x?.dataResposta)).filter(Boolean).sort()[0];
     if (first) { r.answered++; r.waits.push(daysBetween(day(d.dataEnvio), first)); } else r.open++;
