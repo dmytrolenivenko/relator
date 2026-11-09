@@ -141,10 +141,12 @@ const LONG_QUOTE = new RegExp(`"[^"\\n]{${QUOTE_MAX + 1},}"|'[^'\\n]{${QUOTE_MAX
  * read, and that is text from the official file); short quotes stay ("deadline "2026-02-31" not read" is the clue). No backticks,
  * so it cannot close the report's code block.
  */
+// Node's own notices (a typeless package.json, an experimental feature) print to stderr on every run: not the script's error.
+const NODE_NOTICE = /^\(node:\d+\) |^\(Use `node --|^Reparsing as ES module|^To eliminate this warning/;
 export function errorTail(text) {
   return String(text ?? '')
     .replace(/\u001b\[[0-9;]*[A-Za-z]/g, '')
-    .split(/\r?\n/).filter(l => l.trim()).slice(-ERROR_LINES)
+    .split(/\r?\n/).filter(l => l.trim() && !NODE_NOTICE.test(l)).slice(-ERROR_LINES)
     .map(l => l.replace(/[\p{Cc}]/gu, '').replace(LONG_QUOTE, q => `${q[0]}… ${q.length - 2} characters …${q.at(-1)}`).replace(/`/g, "'"))
     .map(l => (l.length > ERROR_LINE_MAX ? `${l.slice(0, ERROR_LINE_MAX)} …` : l))
     .join('\n');

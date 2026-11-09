@@ -42,11 +42,15 @@ export function reportSection(changes, script) {
   return parts.find(p => p.startsWith(`### ${script} `))?.trim() ?? '';
 }
 
-/** A3: the changed paths ({ status: 'M' | 'A' | 'D' | 'R…', path }) that break the rule, with why. Empty = allowed. */
+/**
+ * A3: the changed paths ({ status: 'M' | 'A' | 'D' | 'R…', path, mode? }) that break the rule, with why. Empty = allowed.
+ * `mode` (from rawChanges) must be a plain file: a symlink or an executable is not a parser.
+ */
 export function pathViolations(changes, script) {
   const bad = [];
-  for (const { status, path: p } of changes) {
+  for (const { status, path: p, mode } of changes) {
     if (status !== 'M' && status !== 'A') { bad.push(`${p}: ${status === 'D' ? 'deleted' : 'renamed or copied'} (only edits and new files)`); continue; }
+    if (mode && mode !== '100644') { bad.push(`${p}: file mode ${mode} (only plain files)`); continue; }
     if (p === `tools/${script}`) continue;
     const lib = /^tools\/lib\/([\w-]+\.mjs)$/.exec(p);
     if (lib && !LOCKED_LIB.includes(lib[1])) continue;
@@ -57,8 +61,23 @@ export function pathViolations(changes, script) {
 }
 
 /**
- * The files a `git diff` patch touches, as { status, path } for pathViolations: the push job checks the patch itself, on a
- * machine Claude never ran on, before it applies anything.
+ * `git diff --raw` lines (":100644 100644 <sha> <sha> M\tpath") → { status, path, mode, oldMode } for pathViolations. This is git's
+ * own account of what changed, after the patch was applied: the push job judges that, not the patch text. A path git quotes
+ * (a space, a tab, a non-ASCII letter) does not match the allowed shapes and is refused.
+ */
+export function rawChanges(raw) {
+  const out = [];
+  for (const line of String(raw ?? '').split(/\r?\n/)) {
+    const m = /^:(\d{6}) (\d{6}) [0-9a-f]+ [0-9a-f]+ ([A-Z])\d*\t(.+?)(?:\t(.+))?$/.exec(line);
+    if (m) out.push({ status: m[3], path: m[5] ?? m[4], mode: m[2], oldMode: m[1] });
+  }
+  return out;
+}
+
+/**
+ * The files a `git diff` patch touches, as { status, path } for pathViolations: a first, quick look at the patch text, before
+ * anything is applied. It reads only plain "diff --git a/x b/x" headers, so a patch written to slip past it (a quoted path, a
+ * section without a header) is not seen here: what judges the files is rawChanges, from git, after applying.
  */
 export function patchChanges(patch) {
   const out = [];

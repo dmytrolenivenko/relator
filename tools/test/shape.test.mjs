@@ -71,3 +71,15 @@ test('errorTail: the last lines of a failed step, long quoted text cut, short cl
   assert.ok(!errorTail(err).includes('`'));
   assert.equal(errorTail(''), '');
 });
+
+test('errorTail: Node\'s own notices are not the script\'s error', () => {
+  const err = [
+    '(node:26524) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///x/flag-catalog.ts is not specified and it doesn\'t parse as CommonJS.',
+    'Reparsing as ES module because module syntax was detected. This incurs a performance overhead.',
+    'To eliminate this warning, add "type": "module" to /x/package.json.',
+    '(Use `node --trace-warnings ...` to show where the warning was created)',
+    'Error: concursos: 26810 of 26810 notices cannot be read. Nothing published.',
+    '    at stop (file:///x/tools/concursos.mjs:23:29)'
+  ].join('\n');
+  assert.equal(errorTail(err), 'Error: concursos: 26810 of 26810 notices cannot be read. Nothing published.\n    at stop (file:///x/tools/concursos.mjs:23:29)');
+});

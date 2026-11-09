@@ -530,32 +530,43 @@ jobs:
           pattern: autofix-*
           path: ${{ runner.temp }}/a
 
-      # Reads the patch as text, then applies it; nothing Claude wrote runs on this machine.
+      # Claude's patch is data here, and this job holds the push token. Every node command below is run from T, a second checkout of
+      # release made BEFORE the patch is applied: the patch can change a parsing helper that tools/autofix.mjs imports, and that code
+      # must never run here. Applying a patch and committing run no code. The files are judged from git's own list of what is staged
+      # (paths and file modes), not from the patch text.
       - name: 'F · Push the fix to release and master, run the daily job again'
         id: push
         if: steps.which.outputs.result == 'fixed'
         run: |
           R="$RUNNER_TEMP/a/autofix-round-${{ steps.which.outputs.round }}"
           REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          node tools/autofix.mjs check-patch "$R/fix.patch"
+          T="$RUNNER_TEMP/trusted"
+          git worktree add -q --detach "$T" HEAD
+          mkdir -p "$T/.autofix" && cp "$R/summary.md" "$T/.autofix/" 2>/dev/null || true
+          SUBJECT=$(node "$T/tools/autofix.mjs" subject)
+          node "$T/tools/autofix.mjs" check-patch "$R/fix.patch"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git apply --index "$R/fix.patch"
-          mkdir -p .autofix && cp "$R/summary.md" .autofix/ 2>/dev/null || true
+          AUTOFIX_WORKTREE="$GITHUB_WORKSPACE" node "$T/tools/autofix.mjs" check-staged
           {
-            node tools/autofix.mjs subject; echo; echo
+            echo "$SUBJECT"; echo
             echo "Written by Claude (claude-opus-5-5, round ${{ steps.which.outputs.round }}) after the daily job kept yesterday's data for tools/$AUTOFIX_SCRIPT."
             echo "Every rail passed: allowed files only, tests only grow, npm test, the script on that day's official file, its numbers."
             echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } > "$RUNNER_TEMP/msg.txt"
           git commit -q -F "$RUNNER_TEMP/msg.txt"
           FIX=$(git rev-parse HEAD)
-          echo "FIX=$FIX" >> "$GITHUB_ENV"
           git push "$REPO_URL" HEAD:release
-          # master: the same change on top of it. A conflict or a refused push leaves master as it was, and the issue says so.
-          git fetch -q origin master
-          git checkout -q -B to-master origin/master
-          if git cherry-pick -x "$FIX" && git push "$REPO_URL" HEAD:master; then MASTER="also on master"; else git cherry-pick --abort 2>/dev/null || true; MASTER="NOT on master (conflict or refused push): apply it by hand"; fi
+          echo "FIX=$FIX" >> "$GITHUB_ENV"
+          # master: the same change on top of it. The checkout holds no credentials (the repository is private), so master is fetched
+          # through the token URL. A conflict, a refused push or a failed fetch leaves master as it was, and the issue says so.
+          if git fetch -q "$REPO_URL" master && git checkout -q -B to-master FETCH_HEAD && git cherry-pick -x "$FIX" && git push "$REPO_URL" HEAD:master; then
+            MASTER="also on master"
+          else
+            git cherry-pick --abort 2>/dev/null || true
+            MASTER="NOT on master (conflict, failed fetch or refused push): apply it by hand"
+          fi
           echo "MASTER=$MASTER" >> "$GITHUB_ENV"
           gh workflow run deploy-prod.yml --ref release
 
@@ -569,10 +580,13 @@ jobs:
           SUBJECT=$(git log -1 --format=%s "$REVERT")
           git revert --no-edit "$REVERT"
           git push "$REPO_URL" HEAD:release
-          git fetch -q origin master
-          git checkout -q -B to-master origin/master
-          ON_MASTER=$(git log --since='72 hours ago' --format='%H%x09%s' | awk -F'\t' -v s="$SUBJECT" '$2==s {print $1; exit}')
-          if [ -n "$ON_MASTER" ] && git revert --no-edit "$ON_MASTER" && git push "$REPO_URL" HEAD:master; then MASTER="reverted on master too"; else git revert --abort 2>/dev/null || true; MASTER="master not changed: check it by hand"; fi
+          # The checkout holds no credentials (the repository is private): master is fetched through the token URL.
+          if git fetch -q "$REPO_URL" master && git checkout -q -B to-master FETCH_HEAD; then
+            ON_MASTER=$(git log --since='72 hours ago' --format='%H%x09%s' | awk -F'\t' -v s="$SUBJECT" '$2==s {print $1; exit}')
+            if [ -n "$ON_MASTER" ] && git revert --no-edit "$ON_MASTER" && git push "$REPO_URL" HEAD:master; then MASTER="reverted on master too"; else git revert --abort 2>/dev/null || true; MASTER="master not changed: check it by hand"; fi
+          else
+            MASTER="master not changed (fetch failed): check it by hand"
+          fi
           echo "MASTER=$MASTER" >> "$GITHUB_ENV"
 
       - name: 'G · Say what happened (GitHub issue)'

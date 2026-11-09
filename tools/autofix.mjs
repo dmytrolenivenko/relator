@@ -11,7 +11,9 @@
  *                 action / script / base / revert to GITHUB_OUTPUT. Runs before Claude.
  *   rails <patch> on a clean checkout of `base`: the patch's files against A3, from the patch text, before anything is applied;
  *                 then applies it and runs the gate (A3–A5). Writes .autofix/gate.md; exit 0 only when all pass. No secret here.
- *   check-patch <patch>   the first half of rails alone: the push job reads the patch again before applying it.
+ *   check-patch <patch>   the quick text look of rails alone (files named in the patch headers).
+ *   check-staged  in the push job, after applying: git's own list of what is staged against HEAD, against A3 (paths and file
+ *                 modes). Run from a pristine second checkout (AUTOFIX_WORKTREE = the one the patch was applied to).
  *   retry-prompt  .autofix/prompt.md + .autofix/gate.md → .autofix/prompt-2.md (the second and last round).
  *   subject       the commit subject from .autofix/summary.md (to stdout).
  *
@@ -25,7 +27,7 @@ import { STEPS } from './lib/steps.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
 import {
-  eligibleScripts, reportSection, pathViolations, patchChanges, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, reportSection, pathViolations, patchChanges, rawChanges, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from './lib/autofix.mjs';
 
 const DIR = path.join(ROOT, '.autofix');
@@ -33,8 +35,11 @@ const IN = path.join(DIR, 'in');
 const GAVE_UP_WAIT_H = 20;
 const read = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
 const out = (k, v) => { if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); console.log(`${k}=${v}`); };
+// AUTOFIX_WORKTREE: the checkout git looks at, when it is not the one this script was loaded from. The push job loads this script
+// from a pristine second checkout (nothing of Claude's can be in it) and points it at the checkout the patch was applied to.
+const WORKTREE = process.env.AUTOFIX_WORKTREE ? path.resolve(process.env.AUTOFIX_WORKTREE) : ROOT;
 const git = (...args) => {
-  const r = spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync('git', args, { cwd: WORKTREE, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr.trim()}`);
   return r.stdout;
 };
@@ -66,13 +71,10 @@ function pick() {
 }
 
 /* ---------------------------------------------------------------- gate */
+/** What changed against `base`, from git itself: everything not ignored is staged first, so a new file counts. */
 function changedPaths(base) {
-  const tracked = git('diff', '--name-status', base, '--').split('\n').filter(Boolean).map(l => {
-    const [status, ...rest] = l.split('\t');
-    return { status: status[0], path: rest.at(-1) };
-  });
-  const untracked = git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean).map(p => ({ status: 'A', path: p }));
-  return [...tracked, ...untracked];
+  git('add', '-A');
+  return rawChanges(git('diff', '--cached', '--raw', '--no-abbrev', '-M', base, '--'));
 }
 
 function titlesAt(rev) {
@@ -144,6 +146,15 @@ function checkPatch(file) {
   return { ok: !bad.length, bad, changes };
 }
 
+/** In the push job, after `git apply --index`: git's own list of what is staged against HEAD, against A3 (paths and file modes). */
+function checkStaged() {
+  const changes = rawChanges(git('diff', '--cached', '--raw', '--no-abbrev', '-M', 'HEAD', '--'));
+  const bad = pathViolations(changes, process.env.AUTOFIX_SCRIPT);
+  if (!changes.length) bad.push('nothing is staged');
+  console.log(changes.map(c => `${c.status} ${c.mode} ${c.path}`).join('\n'));
+  if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
+}
+
 function rails() {
   const file = process.argv[3];
   const { ok, bad, changes } = checkPatch(file);
@@ -162,6 +173,7 @@ const cmd = process.argv[2];
 if (cmd === 'pick') pick();
 else if (cmd === 'rails') rails();
 else if (cmd === 'check-patch') { if (!checkPatch(process.argv[3]).ok) process.exit(1); }
+else if (cmd === 'check-staged') checkStaged();
 else if (cmd === 'retry-prompt') fs.writeFileSync(path.join(DIR, 'prompt-2.md'), retryPrompt(read(path.join(DIR, 'prompt.md')), read(path.join(DIR, 'gate.md'))));
 else if (cmd === 'subject') process.stdout.write(commitSubject(process.env.AUTOFIX_SCRIPT, read(path.join(DIR, 'summary.md'))));
 else { console.error('Usage: node tools/autofix.mjs pick | rails <patch> | check-patch <patch> | retry-prompt | subject'); process.exit(2); }

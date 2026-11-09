@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STEPS } from '../lib/steps.mjs';
 import {
-  eligibleScripts, reportSection, pathViolations, patchChanges, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, reportSection, pathViolations, patchChanges, rawChanges, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from '../lib/autofix.mjs';
 
 test('A1/A2: only parse failures of steps without a secret, in order; outages, resumos and derived are left alone', () => {
@@ -100,4 +100,31 @@ test('the push job reads the files from the patch itself: edits, new files, dele
   ]);
   assert.equal(pathViolations(changes, 'concursos.mjs').length, 3);
   assert.deepEqual(patchChanges(''), []);
+});
+
+test('the push job judges git\'s own list of what is staged: paths, modes, renames, and paths the patch text hides', () => {
+  const sha = 'a'.repeat(40), z = '0'.repeat(40);
+  const raw = [
+    `:100644 100644 ${sha} ${sha} M\ttools/lib/base.mjs`,
+    `:000000 100644 ${z} ${sha} A\ttools/test/iso.test.mjs`,
+    `:100644 100755 ${sha} ${sha} M\ttools/lib/concursos.mjs`,
+    `:000000 120000 ${z} ${sha} A\ttools/lib/link.mjs`,
+    `:100644 100644 ${sha} ${sha} M\t.github/workflows/deploy-prod.yml`,
+    `:100644 000000 ${sha} ${z} D\ttools/test/old.test.mjs`,
+    `:100644 100644 ${sha} ${sha} R100\ttools/lib/x.mjs\ttools/lib/health.mjs`,
+    `:000000 100644 ${z} ${sha} A\t"tools/lib/caf${'\\'}303${'\\'}251.mjs"`
+  ].join('\n');
+  const changes = rawChanges(raw);
+  assert.equal(changes.length, 8);
+  assert.deepEqual(changes[6], { status: 'R', path: 'tools/lib/health.mjs', mode: '100644', oldMode: '100644' });
+  const bad = pathViolations(changes, 'concursos.mjs');
+  assert.deepEqual(bad.map(b => b.split(':')[0]), ['tools/lib/concursos.mjs', 'tools/lib/link.mjs', '.github/workflows/deploy-prod.yml', 'tools/test/old.test.mjs', 'tools/lib/health.mjs', `"tools/lib/caf${'\\'}303${'\\'}251.mjs"`]);
+  assert.match(bad[0], /file mode 100755/);
+  assert.match(bad[1], /file mode 120000/);
+  assert.deepEqual(rawChanges(''), []);
+  // the text look does not see a quoted path or a section without a header: that is why git's list decides
+  const sneaky = ['diff --git a/tools/lib/base.mjs b/tools/lib/base.mjs', '--- a/tools/lib/base.mjs', '+++ b/tools/lib/base.mjs', '@@ -1 +1 @@', '-a', '+b',
+    '--- a/.github/workflows/deploy-prod.yml', '+++ b/.github/workflows/deploy-prod.yml', '@@ -1 +1 @@', '-a', '+b',
+    'diff --git "a/tools/a b.mjs" "b/tools/a b.mjs"', 'new file mode 100644', '--- /dev/null', '+++ "b/tools/a b.mjs"'].join('\n');
+  assert.deepEqual(patchChanges(sneaky), [{ status: 'M', path: 'tools/lib/base.mjs' }]);
 });
