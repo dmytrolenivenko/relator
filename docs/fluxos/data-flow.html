@@ -318,6 +318,7 @@ html.mapfull .tools { display: none; }
 <script id="flow-data">
 const FLOW = {
  "repoRoot": "C:/repos/relator",
+  "layout": { "laneWidth": 250, "gap": 120, "rowHeight": 96 },
  "zones": [
   {
    "atLane": 1,
@@ -1566,10 +1567,25 @@ const FLOW = {
       var dx = Math.max(30, Math.abs(q.x - p.x) * 0.45) * (e.sa === 'r' ? 1 : -1); c1 = { x: p.x + dx, y: p.y }; c2 = { x: q.x - dx, y: q.y };
     }
     d = 'M' + p.x + ',' + p.y + ' C' + c1.x + ',' + c1.y + ' ' + c2.x + ',' + c2.y + ' ' + q.x + ',' + q.y;
-    e.mid = bez(p, c1, c2, q, 0.5);
+    e.mid = bez(p, c1, c2, q, 0.5); e.bz = [p, c1, c2, q];
     e.path = el('path', { d: d, 'class': 'edge' + (e.async ? ' async' : ''), 'marker-end': 'url(#ah)' }, gEdges);
   });
   var gBadges = el('g', {}, svg), gLabels = el('g', {}, svg);
+  // step badges: where many edges cross one gap their midpoints coincide, so slide each badge along its own line until it clears the ones already placed
+  (function () {
+    var placed = [], TS = [0.5, 0.4, 0.6, 0.31, 0.69, 0.23, 0.77, 0.16, 0.84, 0.1, 0.9], MIN = 21;
+    E.forEach(function (e) {
+      if (e.step == null || !e.bz) return;
+      var best = null, bd = -1;
+      for (var k = 0; k < TS.length; k++) {
+        var m = bez(e.bz[0], e.bz[1], e.bz[2], e.bz[3], TS[k]), d = 1e9;
+        placed.forEach(function (o) { d = Math.min(d, Math.hypot(o.x - m.x, o.y - m.y)); });
+        if (d > bd) { bd = d; best = m; }
+        if (d >= MIN) break;
+      }
+      e.mid = best; placed.push(best);
+    });
+  })();
   E.forEach(function (e) {
     e.lab = txt(el('text', { x: e.mid.x, y: e.mid.y - (e.step != null ? 14 : 4), 'text-anchor': 'middle', 'class': 'elabel' + (e.rest ? ' rest' : '') }, gLabels), e.label);
     if (e.step != null) {
@@ -1860,18 +1876,18 @@ const FLOW = {
       '<span class="mh">' + esc(UI.panHint) + '</span><button type="button" data-z="exp" class="exp">' + esc(UI.expand) + '</button>';
     fig.insertBefore(bar, canvas);
     svg.style.minWidth = '0';
-    var scale = 1;
+    var scale = 1; var PX = 160, PY = 160; function setPad() { PX = Math.max(160, Math.round(window.innerWidth * 0.35)); PY = Math.max(160, Math.round(window.innerHeight * 0.3)); canvas.style.padding = PY + 'px ' + PX + 'px'; } setPad(); // room on every side, so the map can always be dragged, expanded or not
     function apply(s, cx, cy) {
       s = Math.max(0.25, Math.min(3, s));
       if (cx == null) { cx = canvas.clientWidth / 2; cy = canvas.clientHeight / 2; }
-      var ux = (canvas.scrollLeft + cx) / scale, uy = (canvas.scrollTop + cy) / scale;
+      var ux = (canvas.scrollLeft + cx - PX) / scale, uy = (canvas.scrollTop + cy - PY) / scale;
       scale = s;
       svg.style.width = Math.round(W * s) + 'px'; svg.style.height = Math.round(H * s) + 'px';
-      canvas.scrollLeft = ux * s - cx; canvas.scrollTop = uy * s - cy;
+      canvas.scrollLeft = ux * s - cx + PX; canvas.scrollTop = uy * s - cy + PY;
       bar.querySelector('.zl').textContent = Math.round(s * 100) + '%';
       if (tipFor) place(tipFor);
     }
-    function fit() { apply(Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25)); canvas.scrollLeft = 0; canvas.scrollTop = 0; }
+    function fit() { setPad(); apply(Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25)); canvas.scrollLeft = PX; canvas.scrollTop = PY; }
     function setFull(on) {
       root.classList.toggle('mapfull', on);
       bar.querySelector('.exp').textContent = on ? UI.collapse : UI.expand;
@@ -1924,10 +1940,10 @@ const FLOW = {
       var x = 0, y = 0;
       cur.forEach(function (e) { x += (e.a.x + e.a.w / 2 + e.b.x + e.b.w / 2) / 2; y += (e.a.y + e.a.h / 2 + e.b.y + e.b.h / 2) / 2; });
       x /= cur.length; y /= cur.length;
-      canvas.scrollTo({ left: x * scale - canvas.clientWidth / 2, top: y * scale - canvas.clientHeight / 2, behavior: 'smooth' });
+      canvas.scrollTo({ left: x * scale - canvas.clientWidth / 2 + PX, top: y * scale - canvas.clientHeight / 2 + PY, behavior: 'smooth' });
     };
     // open readable: fit, but never below 80%; Fit shows the whole map
-    apply(Math.max(0.8, Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25))); canvas.scrollLeft = 0; canvas.scrollTop = 0;
+    apply(Math.max(0.8, Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25))); canvas.scrollLeft = PX; canvas.scrollTop = PY;
     window.addEventListener('resize', function () { if (root.classList.contains('mapfull')) fit(); });
   })();
   // /@@EXTRA
