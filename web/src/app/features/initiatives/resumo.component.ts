@@ -135,7 +135,7 @@ export class ResumoComponent {
       {
         label: 'Modelo e versão do prompt',
         value: `${e.modelLabel} (${e.model}) · prompt ${e.promptVersion} · feito em ${e.checkedAt.slice(0, 10)}`,
-        src: { source, field: 'O PDF lido pelo modelo: a impressão digital (SHA-256) e a cópia arquivada estão abaixo' }
+        src: { source, field: 'O PDF lido pelo modelo: a impressão digital (SHA-256) e a ligação oficial estão abaixo' }
       },
       {
         label: 'Prompt enviado ao modelo',

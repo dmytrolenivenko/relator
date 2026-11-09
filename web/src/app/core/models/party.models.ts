@@ -26,7 +26,7 @@ export interface Source {
   licenceUrl?: string;
   legislature?: string;
   fileName: string;
-  /** Our untouched copy (local path). The site links to its permanent archive copy when there is one. */
+  /** Our untouched copy (local path, only on the machine that ran the pipeline; never published). */
   copy: string;
   bytes: number;
   sha256: string;

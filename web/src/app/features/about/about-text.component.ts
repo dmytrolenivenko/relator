@@ -27,8 +27,8 @@ import { RouterLink } from '@angular/router';
             o site continua com os dados anteriores e mostra a data em que foram verificados.</li>
         <li>Se um valor mudar, face à versão anterior do ficheiro oficial, mais do que os limites que o programa verifica (por exemplo, uma votação que deixa de
             estar no ficheiro, ou uma contagem que desce para menos de metade ou passa a mais do dobro), é publicado tal como o ficheiro o dá, com uma nota que indica o valor anterior.</li>
-        <li>Guardamos uma cópia inalterada de cada ficheiro oficial de onde vêm os dados num arquivo. Quando disponível, o botão
-            <span class="chip">fonte</span> tem a ligação para essa cópia. Os textos das iniciativas não são copiados: ficam no site do Parlamento.</li>
+        <li>O botão <span class="chip">fonte</span> tem a ligação para o ficheiro oficial de onde vem cada valor e a sua impressão digital,
+            para qualquer pessoa confirmar que é o mesmo ficheiro.</li>
         <li>Nenhum valor, título ou voto é gerado por inteligência artificial. A IA é usada num só sítio: o resumo em linguagem simples do texto
             das iniciativas, marcado como automático, com a página do texto oficial em cada frase
             (<a routerLink="/sobre" fragment="metodo">regras</a>).</li>

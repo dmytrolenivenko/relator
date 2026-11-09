@@ -44,8 +44,8 @@ import { RouterLink } from '@angular/router';
           <span class="dot">2</span>
           <div class="body">
             <span class="who">Os nossos scripts</span>
-            <h3>Descarregar e guardar uma cópia intacta</h3>
-            <p>Um pequeno programa descarrega cada ficheiro e guarda uma cópia exata. Calcula também a <b>impressão digital</b> do ficheiro:
+            <h3>Descarregar e tirar a impressão digital</h3>
+            <p>Um pequeno programa descarrega cada ficheiro e calcula a sua <b>impressão digital</b>:
                um código curto calculado a partir de todo o conteúdo. Basta mudar uma letra para a impressão digital mudar por completo.</p>
             <details>
               <summary>Porque é que isto importa</summary>
@@ -114,7 +114,7 @@ import { RouterLink } from '@angular/router';
               <li>o ficheiro oficial e a parte exata de onde veio o valor</li>
               <li>a regra, se o valor foi contado (por exemplo, no total de lugares: «Soma dos deputados com situação atual "Efetivo…" (DepSituacao em vigor na data de geração) de todos os partidos.»)</li>
               <li>uma ligação para ver o mesmo valor no site oficial</li>
-              <li>a impressão digital do ficheiro, a data em que foi verificado e, quando existe, a ligação para a nossa cópia</li>
+              <li>a impressão digital do ficheiro, a data em que foi verificado e a ligação para o ficheiro oficial</li>
             </ul>
             <p class="muted">No separador <a routerLink="/sobre" fragment="fontes">Fontes</a> estão todos os ficheiros e os passos para confirmar a impressão digital.</p>
           </div>

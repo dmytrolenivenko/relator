@@ -15,11 +15,11 @@ emails, SMS, notifications and subscriptions: nothing there is built yet, and se
                        official sources (fontes.md)
                                   │
                     tools/  pipeline, daily at 05:00          ← the only thing that reads sources
-          download → receipt (URL, SHA-256, locked copy in R2) → fixed-rule parse
+          download → receipt (URL, SHA-256, check time) → fixed-rule parse
                                   │
               ┌───────────────────┼─────────────────────────┐
               ▼                   ▼                         ▼
-     web/public/data/*.json   events/*.ndjson (R2)     archive (R2, locked)
+     web/public/data/*.json   events/*.ndjson (R2)     history/<date>.json (R2, locked)
               │                   │
               ▼                   ▼
    relator.pt  (Angular,      engine/  (Worker: cron + queues)      app/  (Next.js)
@@ -45,7 +45,7 @@ Three rules hold across all of it:
 | Script | Output | What it does |
 |---|---|---|
 | `run.mjs` | `.data-next/` → `web/public/data/` | Runs every data script into staging and swaps it in. A step that fails, for any reason, keeps its published outputs (`outputs`) and turns the job red after the deploy; a source read from its last copy is a warning until that copy is over 7 days old. Only a required step with no published copy, or the cross-file checks, stop the run; the job then deploys the code with the committed data |
-| `lib/official.mjs` | – | Finds the current legislature on parlamento.pt (never hard-coded), downloads with retry (a refused or timed-out connection, 403/408/429/5xx, or parlamento.pt's "Caminho não encontrado" outage page after every retry = "unreachable", exit 4; a host that refused everything is not asked again for 3 min). An unreachable source falls back to the copy the published data cites (`fetchOrKept`: raw/ or the archive, checked by SHA-256), the same copy for every script of the run. Keeps an untouched copy named by its fingerprint, records the receipt and keys every `source` reference to it |
+| `lib/official.mjs` | – | Finds the current legislature on parlamento.pt (never hard-coded), downloads with retry (a refused or timed-out connection, 403/408/429/5xx, or parlamento.pt's "Caminho não encontrado" outage page after every retry = "unreachable", exit 4; a host that refused everything is not asked again for 3 min). An unreachable source falls back to the copy the published data cites (`fetchOrKept`: only from local raw/, checked by SHA-256), the same copy for every script of the run; on CI there is no raw/, so the step fails and run.mjs keeps its published data. Keeps an untouched copy named by its fingerprint, records the receipt and keys every `source` reference to it |
 | `parties.mjs` | `parties.json`, `logos/` | Tribunal Constitucional party register joined with Parliament's groups, deputies and leaders |
 | `votes.mjs` (+ `lib/activity.mjs`, `lib/stages.mjs`, `lib/initiative-links.mjs`) | `votes.json`, `activity.json`, `percurso.json` | Every first-reading vote; each group's initiatives, approval and agreement; each initiative's stage (short form on every vote and initiative) and its whole route (`percurso.json`, ~105 KB gzipped, read only by `/iniciativa/:id` and `/votacao/:id`: plenary and committee votes, rapporteurs, joint initiatives). Committee votes live only there: votes.json and activity.json never read them. A committee vote line with a code we do not know: shown without positions, one `unreadable` flag. Initiatives the rules cannot read are left out with `unreadable`; over 1% (min 10) stops the run. A phase name the stage rule does not know: one `unreadable` flag per name, the phase shown without a stage |
 | `deputies-activity.mjs` | `deputados/<id>.json`, `deputados/shared.json` | Each deputy's initiatives, questions, speeches, roles |
@@ -56,7 +56,7 @@ Three rules hold across all of it:
 | `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the Portal BASE zips (contracts 2022–26 and their modifications) with a receipt on every number; refreshed monthly. (`contracts.mjs` and its `contratos/<ano>.json` year totals were retired on 1 Nov 2026: nothing on the site read them; the history's year totals come from `derived/categorias.json`); the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
 | `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence cites its page and is checked in code (citation, numbers in the cited excerpt, length by page count) before it is kept. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. First fill: `resumos_batch` on a manual run (Message Batches, half price). Choice of model and prompt: [`notas/ai-bakeoff.md`](notas/ai-bakeoff.md) |
 | `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
-| `summary.mjs`, `history.mjs`, `archive.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `archive.json`, `sitemap.xml` | Home numbers, the permanent archive (R2, locked) and its page, the sitemap, data flags |
+| `summary.mjs`, `history.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `sitemap.xml` | Home numbers, the day's numbers in R2 (`history/<date>.json`, locked; the full data of each day is in git) and the list of saved days, the sitemap, data flags |
 | `lib/health.mjs` | – | Numbers that only fall when a parser broke (records read, share of changes joined, share with a documents link…). `run.mjs` measures each passed step against the published copy; a fall over 30% keeps the published file like a failed step. Not for steps with their own flags (parties, votes, glossary, deputies); `accept_data_drop` accepts a fall |
 | `change-report.mjs` (+ `lib/shape.mjs`) | `.data-changes.md` (not published) | When a step fails or its numbers fell: the step's last error lines (long quoted text cut) and what changed in the shape of each official file it reads against the last copy (field kinds, masked value patterns, emptier fields, new or gone fields; never the values). In step 10's log and the run summary |
 | `autofix.mjs` (+ `lib/autofix.mjs`, `lib/steps.mjs`) | a commit, or an issue | Self-healing, see below |
@@ -274,10 +274,10 @@ are its short summary. Where they differ, design.md wins.
 
 | Part | Choice | Why |
 |---|---|---|
-| **App** (`app/`) | **Next.js** (App Router, TypeScript) on Cloudflare via the OpenNext adapter, at `app.relator.pt` | Pages that need a server: sign-up, profile editor, billing portal, pack landing pages rendered for SEO, webhooks, the data API. Same vendor as the civic site and the R2 archive |
+| **App** (`app/`) | **Next.js** (App Router, TypeScript) on Cloudflare via the OpenNext adapter, at `app.relator.pt` | Pages that need a server: sign-up, profile editor, billing portal, pack landing pages rendered for SEO, webhooks, the data API. Same vendor as the civic site and the R2 bucket |
 | **Engine** (`engine/`) | A Cloudflare **Worker** with Cron Triggers + Queues | Matching and sending are background work: they must not run inside page requests, retry on their own, and scale with the number of deliveries |
 | **Database** | **Postgres** in an EU region (e.g. Neon), Drizzle ORM, migrations in the repo | Relational data (accounts, profiles, deliveries), unique constraints for idempotency, point-in-time restore |
-| **Event store** | NDJSON files in R2, written by `tools/` | Same place and same receipts as the archive; the engine reads them, never the sources |
+| **Event store** | NDJSON files in R2, written by `tools/` | Same bucket as the history, same receipts as the data; the engine reads them, never the sources |
 | **Auth** | Magic link by email (Auth.js or Better Auth) | No passwords to leak; email is the identity anyway |
 | **Payments** | **Stripe**: Checkout, Customer Portal, webhooks | Plans, trials, annual, cards and SEPA |
 | **Invoices** | A Portuguese AT-certified invoicing API (e.g. InvoiceXpress, Moloni, Vendus), triggered by the Stripe webhook | Invoices in Portugal must come from certified software; Stripe's invoices are not. Confirm the obligation with the accountant |
@@ -392,7 +392,7 @@ digest jobs (daily 07:00, weekly Monday 07:00)
   all its profiles and channels.
 - **Secrets** only in Cloudflare and GitHub environments, never in a bundle or the repo. Webhooks (Stripe, providers)
   verify their signature. Every query is scoped to the caller's account.
-- **Backups:** Postgres point-in-time restore; R2 is already the locked archive.
+- **Backups:** Postgres point-in-time restore; the published data of every day is in git; R2 keeps the day's numbers (locked).
 
 ---
 
