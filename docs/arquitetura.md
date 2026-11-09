@@ -57,6 +57,9 @@ Three rules hold across all of it:
 | `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence cites its page and is checked in code (citation, numbers in the cited excerpt, length by page count) before it is kept. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. First fill: `resumos_batch` on a manual run (Message Batches, half price). Choice of model and prompt: [`notas/ai-bakeoff.md`](notas/ai-bakeoff.md) |
 | `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
 | `summary.mjs`, `history.mjs`, `archive.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `archive.json`, `sitemap.xml` | Home numbers, the permanent archive (R2, locked) and its page, the sitemap, data flags |
+| `lib/health.mjs` | – | Numbers that only fall when a parser broke (records read, share of changes joined, share with a documents link…). `run.mjs` measures each passed step against the published copy; a fall over 30% keeps the published file like a failed step. Not for steps with their own flags (parties, votes, glossary, deputies); `accept_data_drop` accepts a fall |
+| `change-report.mjs` (+ `lib/shape.mjs`) | `.data-changes.md` (not published) | When a step fails or its numbers fell: the step's last error lines (long quoted text cut) and what changed in the shape of each official file it reads against the last copy (field kinds, masked value patterns, emptier fields, new or gone fields; never the values). In step 10's log and the run summary |
+| `autofix.mjs` (+ `lib/autofix.mjs`, `lib/steps.mjs`) | a commit, or an issue | Self-healing, see below |
 
 **Dependencies.** Until 28 Oct 2026 the pipeline had none (Node built-ins only). It now has one: `@anthropic-ai/sdk`,
 pinned to an exact version in the root `package.json`/`package-lock.json`, installed in CI with `npm ci --ignore-scripts`
@@ -68,6 +71,57 @@ fingerprint, so files built at different moments never stand in for each other.
 Deploy: `deploy-master.yml` uploads a preview version from `master` (test, `noindex`); `deploy-prod.yml` runs the
 pipeline daily at 05:00 and deploys `release` to relator.pt (Cloudflare Workers, static assets, SPA fallback,
 `wrangler.jsonc`).
+
+**Self-healing** (built 9 Nov 2026, after concursos kept the 3 Nov data for six days: IMPIC switched its notices to
+`yyyy-mm-dd` dates). When the daily job fails because a step kept yesterday's data, the jobs `autofix-*` of
+`deploy-prod.yml` try to fix the parser without anyone. On a normal day they are skipped and nothing is called.
+
+1. `autofix-claude-1` picks the first failed step that is a parse failure (not an outage, not `resumos.mjs`, not
+   `derived.mjs`) and gives `.data-changes.md` to Claude (Claude Code, `claude-opus-5-5`, the same
+   `ANTHROPIC_RELATOR_API_KEY`), with file tools only: no shell, no web, no settings or hooks from the repository. Its work
+   leaves the machine only as a patch.
+2. `autofix-rails-1`, a clean machine with no secret, checks the patch with code Claude never touched: only the script,
+   parsing helpers in `tools/lib` (not `constants`, `health`, `shape`, `official`, `flags`, `steps`, `autofix`) and tests;
+   nothing deleted or made a symlink or executable; every test title kept and one new; the lines it adds reach for no
+   process, network, environment or dynamic code and number at most 400 (a heuristic: it stops the plain version of code
+   that passes the tests and then runs next to the daily job's keys); then `npm test`, the script on that day's official
+   file, and its numbers against the published copy (`lib/health.mjs`). The files are judged from git's own list of what
+   changed, not from the patch text.
+3. Rails failed: one more round (`autofix-claude-2`, `autofix-rails-2`) with what they said. Failed again: an open issue
+   "Autofix gave up", nothing pushed, and the bot stops for that script (see the stop rule below).
+4. Rails passed: `autofix-push` (the only machine with the push token) applies the patch and checks what git says is staged,
+   again, then commits it to `release` and `master` (a conflict on master, or a failed fetch, is said in the issue), starts
+   the daily job again, and opens the issue "Autofix testing: `<script>`", whose body starts with the two fix commits
+   (release, master). Every node command there runs from a second checkout of `release` made before the patch is applied,
+   because a patch may change a parsing helper that `tools/autofix.mjs` imports; the repository is private, so master is
+   fetched through the token URL.
+5. The next run that runs the script gives the verdict (the bot's re-run, or a scheduled run that took its place in the queue):
+   passed → the issue becomes "Autofix fixed" and closes (stays open if the fix never reached master); failed → exactly the
+   commits the issue names are reverted (each checked to be a bot fix of that script on that branch), and the same issue
+   becomes "Autofix reverted", open.
+
+**The issue title is the bot's whole state** (rule A6): no timer, no search through commit messages. "Autofix testing" means a
+fix waits for its verdict; "Autofix gave up | reverted | could not push | could not revert: `<script>`" means the bot stopped for
+that script. Both block a new try, open or closed. Closing a stop issue by hand does not re-arm the bot, and neither does a
+scheduled run passing. Only a run of the job started by hand on `release` (Actions, Deploy PROD, Run workflow, branch `release`)
+in which the script passes does: the step "Autofix: settle" of `deploy-prod.yml`, which re-arms only on that case (the bot's own
+re-run carries `autofix_rerun=true` and never counts), retitles it "Autofix re-armed: `<script>`" and closes it. So after a stop a
+person fixes the script locally, commits to `release`, and runs the job by hand; when it succeeds, the bot is automatic again.
+The issues are read as a plain list, not through GitHub search (its index lags by minutes; the re-run starts in seconds). An
+issue list that cannot be read means no try; an issue that cannot be written fails the step loudly. Another script failing is
+its own, separate attempt.
+
+**Claude never ran is not an attempt.** The Claude job counts as having run only when the API billed something (`total_cost_usd` > 0 in
+the `--output-format json` result): hitting the turn limit still counts, no credit, a bad key or an API outage does not. Then the
+bot opens one open issue "Autofix could not run: `<script>`" (a comment on it for each later run), blocks nothing and tries again on
+the next failing run; the first run in which the script passes closes it.
+
+**January.** `concursos.mjs` reads the previous year's file too until day 182. The new year's file appears some days into January:
+while it is missing or empty during the first `TENDERS_NEW_YEAR_GRACE_DAYS` (31) days, that is a warning and the previous year's file is
+read alone, not a failed step (and not the bot's attempt). A missing previous-year file still stops the step.
+
+The autofix machines install `@anthropic-ai/claude-code`, pinned, with its install script (it fetches its own binary): the
+one install script the data job ever runs, and only on the machine that holds the API key and cannot push.
 
 ---
 
