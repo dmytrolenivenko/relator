@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { healthProblems, HEALTH } from '../lib/health.mjs';
+
+const tenders = (over = {}) => ({
+  years: [2026],
+  counts: { notices: 26000, procedures: 22000, changes: 3400, attached: 3200, noWindow: 5, ...over.counts },
+  rows: over.rows ?? Array.from({ length: 100 }, (_, i) => ({ documents: 'https://x', division: '45', id: String(i) }))
+});
+
+test('3 Nov 2026: the dates read again but the changes no longer join their procedure → kept', () => {
+  const problems = healthProblems('concursos.json', tenders(), tenders({ counts: { changes: 3554, attached: 11 } }));
+  assert.deepEqual(problems, ['concursos.json: changes joined to their procedure (share) fell from 94.1% to 0.3%']);
+});
+
+test('ordinary days pass: more notices, fewer open tenders, a share a little lower', () => {
+  const fewer = Array.from({ length: 20 }, () => ({ documents: 'https://x', division: null }));
+  fewer.push(...Array.from({ length: 60 }, () => ({ documents: 'https://x', division: '45' })));
+  assert.deepEqual(healthProblems('concursos.json', tenders(), tenders({ counts: { notices: 26500, attached: 3000 }, rows: fewer })), []);
+});
+
+test('a new set of years or a new legislature starts the counts again: not compared', () => {
+  assert.deepEqual(healthProblems('concursos.json', { ...tenders(), years: [2025, 2026] }, tenders({ counts: { notices: 100 } })), []);
+  assert.deepEqual(healthProblems('influencia.json', { legislature: 'XVI', initiatives: { 1: {}, 2: {} } }, { legislature: 'XVII', initiatives: {} }), []);
+  assert.deepEqual(healthProblems('influencia.json', { legislature: 'XVII', initiatives: { 1: {}, 2: {} } }, { legislature: 'XVII', initiatives: {} }),
+    ['influencia.json: initiatives fell from 2 to 0']);
+});
+
+test('a number the old file does not have is skipped; one the new file lost is a problem; other files are not measured', () => {
+  const old = tenders();
+  delete old.counts.noWindow;
+  assert.deepEqual(healthProblems('concursos.json', old, tenders()), []);
+  assert.deepEqual(healthProblems('registo-ue.json', { total: 18000, rows: [1] }, { rows: [1] }), ['registo-ue.json: entries in the register was 18,000, now missing']);
+  assert.deepEqual(healthProblems('concursos.json', tenders(), { years: [2026], counts: {} }).at(-1), 'concursos.json: open tenders with a category (share) could not be measured (the new file has another shape)');
+  assert.deepEqual(healthProblems('votes.json', { votes: [1, 2, 3] }, { votes: [] }), []);
+  assert.ok(!('votes.json' in HEALTH), 'votes.mjs has its own flags');
+});

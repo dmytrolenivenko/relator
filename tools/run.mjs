@@ -11,6 +11,8 @@
  *      so a file used by two scripts is one version, cited by one receipt;
  *   2. a script fails → its published outputs are kept as they were and the run goes on; listed in .data-skipped.md,
  *      so the job turns red after the deploy. Only a required step with no published copy (a first run) stops the run.
+ *      A script that passes but whose numbers fell (lib/health.mjs: records read, share joined) is kept the same way.
+ *      Either way tools/change-report.mjs writes what changed in the official files it reads to .data-changes.md.
  *      A source whose site cannot be reached is read from its last copy inside the scripts (lib/official.mjs
  *      fetchOrKept), so most outages never fail a step; they are listed in the same report.
  *      A file that reads fine but changed much more than usual does not fail: the scripts publish it
@@ -30,8 +32,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, LIVE_DIR, RAW_DIR, UNREACHABLE, localCopy, citedSources as cited, assertReceipts } from './lib/official.mjs';
+import { ROOT, LIVE_DIR, RAW_DIR, UNREACHABLE, ACCEPT_DATA_DROP, localCopy, citedSources as cited, assertReceipts } from './lib/official.mjs';
 import { flagLine } from './lib/flags.mjs';
+import { healthProblems } from './lib/health.mjs';
+import { errorTail } from './lib/shape.mjs';
 
 const RUN_START = Date.now();
 const STAGING = path.join(ROOT, '.data-next');
@@ -75,6 +79,7 @@ const fmtSecs = ms => `${Math.round(ms / 1000)}s`;
 // its published outputs are kept, without a warning.
 const KEEP_PUBLISHED = 3;
 const SKIPPED_REPORT = '.data-skipped.md'; // read by .github/workflows/deploy-prod.yml ("Report kept data"); not published
+const CHANGES_REPORT = '.data-changes.md'; // written by tools/change-report.mjs; shown by deploy-prod.yml; not published
 
 /** Replaces a failed or skipped step's outputs in staging with the published ones (nothing, if none were). */
 function keepPublished(outputs) {
@@ -84,12 +89,51 @@ function keepPublished(outputs) {
   }
 }
 
+/** lib/health.mjs over a step's JSON outputs: the numbers that fell against the published copy. */
+function fellNumbers(outputs) {
+  const read = (dir, rel) => {
+    const f = path.join(dir, rel);
+    try { return rel.endsWith('.json') && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; } catch { return null; }
+  };
+  return outputs.flatMap(rel => healthProblems(rel, read(LIVE_DIR, rel), read(STAGING, rel)));
+}
+
+/**
+ * What changed in the official files a step reads, and the step's own error (tools/change-report.mjs). `error` is what the script
+ * wrote to stderr: only its cleaned last lines reach the report (lib/shape.mjs errorTail). Its own failure never touches the run.
+ */
+function changeReport(step, why, env, error = '') {
+  const cleanEnv = { ...env, VP_STEP_ERROR: errorTail(error) };
+  for (const k of STEP_SECRETS) delete cleanEnv[k];
+  spawnSync(process.execPath, [...BIG, path.join(ROOT, 'tools', 'change-report.mjs'), step.script, why, ...step.outputs], { stdio: 'inherit', env: cleanEnv });
+}
+
+/**
+ * Runs one step with its stderr in a file as well as in the log, so a failure's own message can go into the report. stdout stays
+ * live in the log; stderr (the error, console.warn) shows when the step ends, at the end of its group.
+ */
+function runStep(step, env) {
+  fs.mkdirSync(CACHE, { recursive: true });
+  const errFile = path.join(CACHE, `stderr-${step.script}.txt`);
+  const fd = fs.openSync(errFile, 'w');
+  let res;
+  try {
+    res = spawnSync(process.execPath, [...step.args, path.join(ROOT, 'tools', step.script)], { stdio: ['inherit', 'inherit', fd], env });
+  } finally {
+    fs.closeSync(fd);
+  }
+  const stderr = fs.readFileSync(errFile, 'utf8');
+  if (stderr) process.stderr.write(stderr);
+  return { res, stderr };
+}
+
 /* ------------------------------------------------------------------ *
  * 1–2. Build the whole run in staging
  * ------------------------------------------------------------------ */
 fs.rmSync(STAGING, { recursive: true, force: true });
 fs.mkdirSync(STAGING, { recursive: true });
 fs.rmSync(CACHE, { recursive: true, force: true });
+fs.writeFileSync(path.join(ROOT, CHANGES_REPORT), '');
 
 const timings = []; // for the table printed at the end (and on the failure path)
 const printTimings = () => console.log(`\nSteps of this run:\n${timings.map(t => `  ${t.result.padEnd(24)} ${t.script.padEnd(24)} ${t.took}`).join('\n')}`);
@@ -101,12 +145,22 @@ for (const [i, step] of STEPS.entries()) {
   const t0 = Date.now();
   const env = { ...process.env, VP_OUT_DIR: STAGING, VP_CACHE_DIR: CACHE };
   for (const k of STEP_SECRETS) if (!step.keys?.includes(k)) delete env[k];
-  const res = spawnSync(process.execPath, [...step.args, path.join(ROOT, 'tools', step.script)], { stdio: 'inherit', env });
+  const { res, stderr } = runStep(step, env);
   const took = fmtSecs(Date.now() - t0);
   const code = res.status ?? res.signal;
   // A failed script's own error is inside the group; leave the group open on failure so it is not hidden.
   if (res.status === 0) {
     console.log('::endgroup::');
+    const fell = fellNumbers(step.outputs);
+    if (fell.length && ACCEPT_DATA_DROP) for (const f of fell) console.log(`::warning::VP_ACCEPT_DATA_DROP=1 accepted: ${f}`);
+    else if (fell.length) {
+      keepPublished(step.outputs);
+      failedOptional.push(`${step.script} (numbers fell: ${fell.join('; ')})`);
+      console.log(`::warning title=Numbers fell: ${tag}::${fell.join('; ')}. A parser may have broken on a changed official file: the published ${step.outputs.join(', ')} is kept, and the job turns red after the deploy. If the change is real, run the job with accept_data_drop.`);
+      changeReport(step, `numbers fell: ${fell.join('; ')}`, env);
+      timings.push({ script: step.script, result: 'NUMBERS FELL (kept)', took });
+      continue;
+    }
     console.log(`✔ ${tag} done in ${took}`);
     timings.push({ script: step.script, result: 'ok', took });
     continue;
@@ -124,6 +178,8 @@ for (const [i, step] of STEPS.entries()) {
     keepPublished(step.outputs);
     failedOptional.push(`${step.script} (${why})`);
     console.log(`::warning title=Step failed: ${tag}::${step.what} failed (${why}) after ${took}. The published ${step.outputs.join(', ')} is kept as it was; the rest of the run goes on, and the job turns red after the deploy.`);
+    // An outage changed nothing in the files: no report.
+    if (res.status !== UNREACHABLE) changeReport(step, `failed (${why})`, env, stderr);
     timings.push({ script: step.script, result: 'FAILED (kept published)', took });
     continue;
   }

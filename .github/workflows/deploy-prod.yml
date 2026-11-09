@@ -224,6 +224,8 @@ jobs:
           [ -s .data-skipped.md ] || exit 0
           echo "::error::Kept yesterday's data for:"
           cat .data-skipped.md
+          # What changed in the official files those steps read (tools/change-report.mjs): the cause, without opening step 4.
+          if [ -s .data-changes.md ]; then echo; echo "What changed in the official files:"; cat .data-changes.md; fi
           exit 1
 
       - name: Ping Healthchecks (job OK)
@@ -247,11 +249,12 @@ jobs:
             echo '| 7 Build | ${{ steps.build.outcome }} | Angular build error; the log names the file |'
             echo '| 8 Deploy | ${{ steps.deploy.outcome }} | Cloudflare token/account secrets |'
             echo '| 9 Flag issue | ${{ steps.flags.outcome }} | the gh issue call failed |'
-            echo '| 10 Kept data | ${{ steps.kept.outcome }} | a script failed or a site was unreachable; its published copy was deployed (warnings in step 4) |'
+            echo '| 10 Kept data | ${{ steps.kept.outcome }} | a script failed, its numbers fell, or a site was unreachable; its published copy was deployed (warnings in step 4, the cause below) |'
             echo
             echo 'success = done, failure = this is where it broke, skipped = an earlier step failed (or not needed today), cancelled = timeout/cancel.'
             echo
             echo 'Data changed today: ${{ steps.data.outputs.changed || 'n/a' }}'
+            if [ -s .data-changes.md ]; then echo; echo '## What changed in the official files'; echo; cat .data-changes.md; fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       # Any step failed: alert now, not after the check's period and grace run out.
