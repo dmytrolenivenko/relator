@@ -162,7 +162,7 @@ are its short summary. Where they differ, design.md wins.
 2. **Colours:** white surface, deep-green ink (`--ink`), thin lines (`--line`). Green (`--green`) means "you can
    click this". Information you can't click sits on the tint (`--band`), with no border. Every colour role: [design.md §2](design.md#2-colour-roles).
 3. **Clickable controls** (buttons, filters, toggles): white, with a border and green text.
-4. **List rows** (votes, initiatives, activity): one row everywhere, `.items` — a meta line (`.item-meta`: type ·
+4. **List rows:** the five lists of initiatives and votes (Leis, Em discussão, Publicadas, Iniciativas, Votações) use one table row, `vp-list-row` (`.ltab`/`.lrow`, `shared/list-row/`): spine, Estado block, title, theme chip, one number, chevron; it opens in place (`?abrir=`) and ends in «Ver página completa ›». Elsewhere (detail headings, home, search, party pages) it is one row everywhere, `.items` — a meta line (`.item-meta`: type ·
    number · date · theme, sources on the right), the title (`.item-title`: ink, semibold, 15px; green and underlined
    on hover), the result and who proposed it (`.item-line`), each party's position, the links (`.item-links`). Rows
    are split by a thin rule, never boxed. A vote row is `vp-vote-card` (compact outside /votacoes), an initiative row
