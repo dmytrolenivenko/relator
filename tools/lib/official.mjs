@@ -99,6 +99,9 @@ export async function download(url) {
       if (cached) {
         fs.mkdirSync(CACHE_DIR, { recursive: true });
         fs.writeFileSync(cached, buf);
+        // Which URL it was: tools/change-report.mjs finds this run's copy of a file whose address changed (dados.gov.pt puts the
+        // upload time in it, so a refreshed file has a new URL with the same file name).
+        fs.writeFileSync(`${cached}.url`, url);
       }
       // The server's content type, for callers that check it; unknown (undefined) when read from the cache.
       buf.contentType = res.headers.get('content-type');

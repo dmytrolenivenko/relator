@@ -24,6 +24,9 @@ export const PT2030_DATASET = '672265cd9e435b9467b89ded';
 // The previous year's file is read too in the first half of the year: a notice from December can still be open in February,
 // and its changes published in January must find it. Measured 26 Oct 2026: 94% of the year's changes match a notice of the same year.
 export const TENDERS_PREVIOUS_YEAR_UNTIL_DAY = 182;
+// The new year's file (anuncios<year>.json) appears some days into January. Until this day of the year a missing or empty one is
+// a warning and the previous year's file is read alone; after it, it stops the step like any other missing file.
+export const TENDERS_NEW_YEAR_GRACE_DAYS = 31;
 // A file whose rows cannot be read beyond this share stops the step (the published concursos.json stays).
 export const TENDERS_MAX_UNREADABLE = 0.01;
 // Fewer open tenders than this means the feed broke, not that the State stopped buying (measured 917 open on 26 Oct 2026).
