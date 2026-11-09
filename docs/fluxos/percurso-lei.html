@@ -223,9 +223,9 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">relator · scope: end-to-end process — how a bill becomes law (XVII legislature) · commit 961fc03 · generated 2026-10-15</div>
+  <div class="meta">Relator.pt · scope: end-to-end process — how a bill becomes law (XVII legislature) · commit d9c1446 · generated 2026-11-09</div>
   <h1>How an idea becomes a law in Portugal, and where Relator reads each step</h1>
-  <p class="lede">It starts when a deputy, a parliamentary group, the Government, a regional assembly or 20,000 citizens hand in a bill. It ends when the law is published in the Diário da República. Every box on the left side of the map is a phase that the Assembleia da República records in its official <code>Iniciativas</code> file, named exactly as the file names it, with how many of this legislature's 917 bills reached it. The right-hand lane shows where Relator picks that record up. Click a step to light it up, click a box to trace what feeds it, and click the small <b><i>i</i></b> to read what happens there and which article of the Constitution says so.</p>
+  <p class="lede">It starts when a deputy, a parliamentary group, the Government, a regional assembly or 20,000 citizens hand in a bill. It ends when the law is published in the Diário da República. Every box in the first five lanes is a phase that the Assembleia da República records in its official <code>Iniciativas</code> file, named exactly as the file names it, with how many of this legislature's 929 bills reached it. The three lanes on the right show where Relator picks that record up: <code>votes.mjs</code> reads every phase and writes the whole route into <code>percurso.json</code>, and the initiative and vote pages draw it. Click a step to light it up, click a box to trace what feeds it, and click the small <b><i>i</i></b> to read what happens there and which article of the Constitution says so.</p>
 <!-- /@@HEADER -->
 
   <div id="errors"></div>
@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Left of the dashed line is the official process: institutions, not code, so their boxes link to the Constitution and parlamento.pt instead of VS Code. Right of it is Relator's code. Counts are bills only (projetos + propostas de lei) from <code>IniciativasXVII_json.txt</code> as downloaded on 2026-10-10. Side paths (veto, Constitutional Court, regional hearings) carry no step number. Every legal claim here must still be checked against its cited article before any of it goes on the site (<code>../verificabilidade.md</code>).</figcaption>
+    <figcaption>Left of the dashed line is the official process: institutions, not code, so their boxes link to the Constitution and parlamento.pt instead of VS Code. Right of it is Relator's code. Counts are bills only (projetos + propostas de lei) from <code>IniciativasXVII_json.txt</code> as downloaded on 2026-10-31 (2,358 initiatives, 929 of them bills); the daily run moves them. Side paths (veto, Constitutional Court, regional hearings) carry no step number. Every legal claim here must still be checked against its cited article before any of it goes on the site (<code>../verificabilidade.md</code>).</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -254,36 +254,36 @@ html.mapfull .tools { display: none; }
         <ol class="steps">
           <li><b>Someone proposes.</b> Deputies and parliamentary groups write a <i>projeto de lei</i>. The Government and the two regional assemblies write a <i>proposta de lei</i>. 20,000 citizens can sign a <i>projeto</i> of their own. Same route from here on (CRP art. 167).</li>
           <li><b>The President of the Assembleia admits it</b> and sends it to the committee for its subject. If it concerns the Azores or Madeira, their governments and assemblies are heard (CRP art. 229).</li>
-          <li><b>The committee writes a <i>parecer</i></b>, and the services add a <i>nota técnica</i>. Neither one is a vote.</li>
-          <li><b>First vote, in plenary: <i>generalidade</i>.</b> "Do we want a law on this at all?" This is where most bills die: 377 of 566.</li>
-          <li><b>Article by article: <i>especialidade</i>.</b> Usually back in committee, where parties amend the text. The plenary can pull it back (<i>avocação</i>).</li>
-          <li><b>Final vote, in plenary: <i>votação final global</i>.</b> Almost always a formality once a bill gets here: 129 of 130 passed.</li>
+          <li><b>The committee names a rapporteur and writes a <i>parecer</i></b>, and the services add a <i>nota técnica</i>. Neither one is a vote.</li>
+          <li><b>First vote, in plenary: <i>generalidade</i>.</b> "Do we want a law on this at all?" This is where most bills die: 397 of 606.</li>
+          <li><b>Article by article: <i>especialidade</i>.</b> Usually back in committee, where parties amend the text and the committee votes it (committee votes are recorded in the file). The plenary can pull it back (<i>avocação</i>).</li>
+          <li><b>Final vote, in plenary: <i>votação final global</i>.</b> Almost always a formality once a bill gets here: 140 of 141 passed.</li>
           <li><b>The President of the Republic</b> has 20 days to sign (<i>promulgar</i>) or veto. They can also ask the Constitutional Court first (CRP arts. 136, 278).</li>
           <li><b>The Government countersigns (<i>referenda</i>), and the law is published in the Diário da República.</b> Until it's published, it has no legal effect (CRP arts. 140, 119).</li>
         </ol>
         <div>
-          <p class="note">Where Relator comes in: every phase above is a row in the initiative's <code>IniEventos</code> list in the AR's open data. <code>tools/votes.mjs</code> keeps only step 4, the <i>generalidade</i> vote, for the game and <code>/votacoes</code>. <code>lib/activity.mjs</code> keeps the entry date, the last phase, the first-vote result and whether the final vote passed, for <code>/iniciativas</code>.</p>
-          <p>For the explainer feature, that means a "where is every bill right now" map can already be built from <code>activity.json</code>'s <code>status</code> field, with no new download.</p>
+          <p class="note">Where Relator comes in: every phase above is a row in the initiative's <code>IniEventos</code> list in the AR's open data. <code>tools/votes.mjs</code> reads all of them. <code>lib/stages.mjs</code> sorts each official phase name into one of the stages of the initiative's route, and <code>percurso.json</code> carries the whole route (every phase, every plenary vote, the committee votes, the rapporteurs and the initiatives debated together) for the initiative page <code>/iniciativa/:id</code> and the vote page <code>/votacao/:id</code>. <code>votes.json</code> still keeps the <i>generalidade</i> vote for the game and <code>/votacoes</code>, and <code>activity.json</code> carries each initiative's entry date, first-vote result, final-vote result and its short stage for the lists.</p>
+          <p>How it ended is never guessed: <code>stageOf()</code> reads it from the phases and the vote results (published, rejected, withdrawn, not admitted, or still on its way). In the local copy of 31 Oct 2026: 589 initiatives published, 849 rejected, 29 withdrawn, 5 not admitted, 886 on their way (all initiative types, not only bills).</p>
         </div>
       </div>
     </section>
     <section class="card">
       <div class="kicker">The funnel, XVII legislature</div>
-      <h2>917 bills in, 129 laws out</h2>
+      <h2>929 bills in, 133 laws out</h2>
       <div class="tbl"><table>
         <thead><tr><th>Phase (as the file names it)</th><th class="num">Projetos de lei</th><th class="num">Propostas de lei</th></tr></thead>
         <tbody>
-          <tr><td><code>Entrada</code></td><td class="num">807</td><td class="num">110</td></tr>
-          <tr><td><code>Admissão</code></td><td class="num">795</td><td class="num">110</td></tr>
-          <tr><td><code>Votação na generalidade</code> held</td><td class="num">493</td><td class="num">73</td></tr>
-          <tr><td>· approved</td><td class="num">119</td><td class="num">70</td></tr>
-          <tr><td>· rejected</td><td class="num">374</td><td class="num">3</td></tr>
-          <tr><td><code>Votação final global</code> approved</td><td class="num">70</td><td class="num">59</td></tr>
+          <tr><td><code>Entrada</code></td><td class="num">818</td><td class="num">111</td></tr>
+          <tr><td><code>Admissão</code></td><td class="num">808</td><td class="num">111</td></tr>
+          <tr><td><code>Votação na generalidade</code> held</td><td class="num">526</td><td class="num">80</td></tr>
+          <tr><td>· approved</td><td class="num">132</td><td class="num">77</td></tr>
+          <tr><td>· rejected</td><td class="num">394</td><td class="num">3</td></tr>
+          <tr><td><code>Votação final global</code> approved</td><td class="num">76</td><td class="num">64</td></tr>
           <tr><td><code>Veto</code></td><td class="num">2</td><td class="num">2</td></tr>
-          <tr><td><code>Lei (Publicação DR)</code></td><td class="num">71</td><td class="num">58</td></tr>
+          <tr><td><code>Lei (Publicação DR)</code></td><td class="num">72</td><td class="num">61</td></tr>
         </tbody>
       </table></div>
-      <p class="note">Bills that reached each phase at least once. A Government bill that gets a first vote passes 96% of the time (70 of 73); a bill from deputies, 24% (119 of 493). Median time from <code>Entrada</code> to <code>Lei (Publicação DR)</code>: 145 days (fastest 9, slowest 428).</p>
+      <p class="note">Bills that reached each phase at least once. A Government bill that gets a first vote passes 96% of the time (77 of 80); a bill from deputies, 25% (132 of 526). Median time from <code>Entrada</code> to <code>Lei (Publicação DR)</code>: 145 days (fastest 9, slowest 468).</p>
     </section>
     <section class="card">
       <div class="kicker">Worked example</div>
@@ -302,29 +302,44 @@ html.mapfull .tools { display: none; }
           <tr><td>2026-01-28</td><td><code>Lei (Publicação DR)</code></td></tr>
         </tbody>
       </table></div>
-      <p class="note">7 months door to door, and most of it spent in committee. A real public record (initiative 315168 on parlamento.pt).</p>
+      <p class="note">7 months door to door, and most of it spent in committee. A real public record (initiative 315168 on parlamento.pt). On its Relator page the same rows appear grouped under seven stages, with the votes inside the stage where the file records them.</p>
     </section>
     <section class="card">
       <div class="kicker">Where it stops</div>
       <h2>The ways a bill does not become law</h2>
       <ul class="plain">
         <li><b>Not admitted</b> by the President of the Assembleia (4 bills). Can be appealed to the plenary (<code>Recurso da decisão do PAR</code>).</li>
-        <li><b>Rejected <i>na generalidade</i></b> (377). It can't be brought back in the same legislative session (CRP art. 167 n.º 4).</li>
+        <li><b>Rejected <i>na generalidade</i></b> (397). It can't be brought back in the same legislative session (CRP art. 167 n.º 4).</li>
         <li><b>Withdrawn</b> by its authors (<code>Retirada da iniciativa</code>, 13).</li>
         <li><b>Stuck in committee</b>, and lapses when the legislature ends.</li>
         <li><b>Vetoed</b> (4 this legislature). Parliament can confirm the bill by an absolute majority, or by 2/3 for some subjects (CRP art. 136), or amend it and send a new <i>decreto</i>. Proposta de Lei 1/XVII shows both: <code>Votação novo decreto</code>, then <code>Confirmação do decreto</code>.</li>
         <li><b>Unconstitutional</b> after a preventive review: the President must veto (CRP art. 279). No such phase appears in this legislature's file.</li>
         <li><b>Lei-travão:</b> no bill may raise spending or cut revenue in the current budget year (CRP art. 167 n.º 2).</li>
+        <li><b>On Relator's side:</b> a phase name the stage rule does not know is shown with its official name and no stage, and raises one "unreadable" flag per name (none in the local copy). A committee vote line with a party code the parser does not know is shown with its result but without positions, and flagged. Committee votes never change the stage or how a route ended.</li>
       </ul>
     </section>
     <section class="card wide">
       <div class="kicker">Not wired yet</div>
-      <h2>What the explainer feature would still need</h2>
+      <h2>What is still open</h2>
       <ul class="plain">
-        <li><code>activity.json</code> keeps only the <b>last</b> phase per initiative (<code>status</code>). Showing a bill's full route on its own page needs <code>IniEventos</code> copied through: a new field in <code>lib/activity.mjs</code>, with its own receipt.</li>
+        <li><b>The route is drawn per initiative, not as a map of all bills.</b> A "where is every bill right now" view over <code>activity.json</code> (each initiative has a short stage there) is not built; the lists show one stage line per row.</li>
         <li><b>Plain-language text is our own text.</b> Under <code>../verificabilidade.md</code>, every sentence in the cards above needs its article linked. The glossary (<code>glossary.json</code>, 129 terms) covers the words but not the order of the steps. The steps come from CRP arts. 167, 168, 136, 140, 119, 229, 278–279 and the Regimento, none of which Relator downloads today.</li>
+        <li><b>Committee votes are shown as the file writes them</b>: the committee's name, the official description and each group's position, with no deputy counts and no page of their own, because a group's seats in a committee are not its seats in plenary.</li>
+        <li><b>Rapporteurs</b> link to the deputy's page only when the file's official id is that of a deputy who has a page here; a name is never matched.</li>
         <li>Who sits in Parliament, how the Government is formed, and how elections turn votes into seats come before this map in the explainer and are not drawn here.</li>
         <li>The phases are written <b>in the file's own wording</b>; some only make sense with the glossary (<code>Anúncio</code>, <code>Publicação em Separata</code>, <code>Avocação</code>).</li>
+      </ul>
+    </section>
+    <section class="card">
+      <div class="kicker">Pages</div>
+      <h2>The data-flow pages</h2>
+      <ul class="plain">
+          <li><a href="site.html">Overview: every source, every step</a></li>
+          <li><a href="parlamento.html">Parlamento: votes, parties, deputies</a></li>
+          <li><b>Percurso: how a bill becomes law</b> (this page)</li>
+          <li><a href="influencia.html">Influência: hearings, opinions, summaries</a></li>
+          <li><a href="dinheiro.html">Dinheiro: budget, contracts, funds, tenders</a></li>
+          <li><a href="job-diario.html">Run and deploy: receipts, archive, Worker</a></li>
       </ul>
     </section>
 <!-- /@@CARDS -->
@@ -339,128 +354,856 @@ html.mapfull .tools { display: none; }
 <!-- @@FLOW -->
 <script id="flow-data">
 const FLOW = {
-  // Absolute root used for "Open in VS Code" links on nodes that carry `src`. Forward slashes.
-  repoRoot: 'c:/repos/relator',
-  // Optional dashed boundaries: drawn just before lane index `atLane`.
-  zones: [{ atLane: 6, left: 'THE OFFICIAL PROCESS', right: 'RELATOR.PT' }],
-  lanes: [
-    { id: 'prop', name: 'Who proposes' },
-    { id: 'mesa', name: 'PAR · Mesa' },
-    { id: 'com',  name: 'Committees (comissões)' },
-    { id: 'plen', name: 'Plenary (plenário)' },
-    { id: 'pr',   name: 'Belém · TC' },
-    { id: 'pub',  name: 'Governo · DR' },
-    { id: 'rel',  name: 'Relator · tools/ → web/' }
+ "repoRoot": "c:/repos/relator",
+ "zones": [
+  {
+   "atLane": 5,
+   "left": "THE OFFICIAL PROCESS",
+   "right": "RELATOR.PT"
+  },
+  {
+   "atLane": 7,
+   "left": "BUILD · tools/",
+   "right": "BROWSER · static site"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "prop",
+   "name": "Who proposes"
+  },
+  {
+   "id": "mesa",
+   "name": "PAR · Mesa"
+  },
+  {
+   "id": "com",
+   "name": "Committees (comissões)"
+  },
+  {
+   "id": "plen",
+   "name": "Plenary (plenário)"
+  },
+  {
+   "id": "pr",
+   "name": "Belém · TC · Governo · DR"
+  },
+  {
+   "id": "tl",
+   "name": "Relator · tools/ + lib/"
+  },
+  {
+   "id": "dat",
+   "name": "web/public/data/"
+  },
+  {
+   "id": "ui",
+   "name": "web/src/app/ · services + screens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "dep",
+   "type": "ext",
+   "chip": "author",
+   "lane": "prop",
+   "row": 0,
+   "start": true,
+   "t": "Grupos Parlamentares · Deputados",
+   "s": "Projeto de lei · 815 this legislature",
+   "links": [
+    [
+     "CRP art. 167",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>Deputies and parliamentary groups write a <b>projeto de lei</b>. In the file: author <code>Grupos Parlamentares</code> (811) or <code>Deputados</code> only (4).</p><p>Their odds are the long ones: 132 of the 526 that got a first vote passed it (25%). Opposition parties propose a lot; much of it is a statement of position rather than a law expected to pass.</p>"
+  },
+  {
+   "id": "gov",
+   "type": "ext",
+   "chip": "author",
+   "lane": "prop",
+   "row": 1,
+   "t": "Governo",
+   "s": "Proposta de lei · 87",
+   "links": [
+    [
+     "CRP art. 167",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>The Government's bills are called <b>propostas de lei</b>, not projetos. Same route through Parliament.</p><p>They almost always pass the first vote (77 of the 80 propostas that got one, Government and regional together): a Government needs a majority behind it to survive, so its bills usually have one.</p><p>A proposta lapses if the Government falls (CRP art. 167).</p>"
+  },
+  {
+   "id": "reg",
+   "type": "ext",
+   "chip": "author",
+   "lane": "prop",
+   "row": 2,
+   "t": "Assembleias Legislativas RAA · RAM",
+   "s": "Proposta de lei · 24",
+   "tip": "<p>The regional assemblies of the Azores (6) and Madeira (18) may propose laws on matters that concern their region. In the file they are a <code>Proposta de Lei</code> with the assembly as author (<code>IniAutorOutros</code>).</p>"
+  },
+  {
+   "id": "cid",
+   "type": "ext",
+   "chip": "author",
+   "lane": "prop",
+   "row": 3,
+   "t": "Cidadãos",
+   "s": "Iniciativa legislativa de cidadãos · 3",
+   "tip": "<p>A group of citizens can put a <b>projeto de lei</b> to Parliament with 20,000 signatures (Lei n.º 17/2003, check the current version). Three in this legislature, author <code>Cidadãos</code>.</p><p>From <code>Entrada</code> on, it follows the same route as a deputy's bill.</p>"
+  },
+  {
+   "id": "entrada",
+   "type": "other",
+   "chip": "fase",
+   "lane": "mesa",
+   "row": 1,
+   "t": "Entrada",
+   "s": "929 bills",
+   "tip": "<p>The bill is handed in and gets its number, e.g. <code>Projeto de Lei 48/XVII</code> (number / legislature in Roman numerals). Projetos and propostas are numbered separately, so <i>Projeto</i> 48 and <i>Proposta</i> 48 are different bills.</p><p>Relator's <code>entrada</code> date is this phase's <code>DataFase</code>.</p>"
+  },
+  {
+   "id": "admissao",
+   "type": "other",
+   "chip": "fase",
+   "lane": "mesa",
+   "row": 2,
+   "t": "Admissão",
+   "s": "919 admitted · 4 not",
+   "tip": "<p>The President of the Assembleia (PAR) checks the bill can be accepted, then <code>Anúncio</code> reads it out in plenary and <code>Baixa comissão distribuição inicial generalidade</code> sends it to the committee for its subject.</p><p>Refusal is <code>Não admissão</code>; authors may appeal to the plenary (<code>Recurso da decisão do PAR</code>).</p><p>The committee it goes to is what Relator uses as the bill's <b>theme</b>.</p>"
+  },
+  {
+   "id": "audicoes",
+   "type": "other",
+   "chip": "fase",
+   "lane": "mesa",
+   "row": 3,
+   "t": "Audição promovida pelo PAR",
+   "s": "Governo/ALR of RAA and RAM",
+   "links": [
+    [
+     "CRP art. 229",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>When a bill concerns the autonomous regions, the PAR asks the governments and assemblies of the Azores (RAA) and Madeira (RAM) for their view. Their answers arrive as <code>Parecer da ALRAA</code>, <code>Parecer do Governo da RAM</code>, and so on.</p><p>Advisory only: no veto. But it adds time: 76 bills have at least one regional parecer phase.</p>"
+  },
+  {
+   "id": "parecer",
+   "type": "other",
+   "chip": "fase",
+   "lane": "com",
+   "row": 4,
+   "t": "Parecer + Nota técnica",
+   "s": "committee, before the first vote",
+   "tip": "<p>The committee names a rapporteur (<i>relator</i>), who writes a <b>parecer</b>: is the bill in order, ready to be debated? Parliament's services add a <b>nota técnica</b> (legal background, similar laws, costs).</p><p>Neither one is a vote on the merits. Relator links the nota técnica in the game's \"O que é isto?\" panel, and shows the rapporteurs of the initiative (the file's <code>Comissao[].Relatores[]</code>: name, group, committee) in the committee stage of its Percurso: 568 rapporteur entries on 503 initiatives in the local copy.</p>"
+  },
+  {
+   "id": "espec",
+   "type": "other",
+   "chip": "fase",
+   "lane": "com",
+   "row": 7,
+   "t": "Baixa comissão especialidade",
+   "s": "161 bills · then Votação na especialidade",
+   "links": [
+    [
+     "CRP art. 168",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>Where the real work happens. Parties table amendments (<code>Admissão Proposta de Alteração</code>), hear experts, and vote the text <b>article by article</b>. Several bills on the same subject are often merged into one <code>texto de substituição</code>.</p><p>Usually done in committee, but the plenary can take it back (<code>Requerimento avocação plenário</code>), and some subjects must be voted in plenary by rule (CRP art. 168 n.º 4).</p><p>The committee's own votes are recorded in the file inside the committee's record (<code>Comissao[].Votacao[]</code>): 509 of them in the local copy, 434 with an official vote line. Relator shows them in the stage where the file records them, labelled as committee votes, and never counts them as plenary votes.</p><p>Our worked example spent 5 months here.</p>"
+  },
+  {
+   "id": "redacao",
+   "type": "other",
+   "chip": "fase",
+   "lane": "com",
+   "row": 9,
+   "t": "Redação final",
+   "s": "Envio à Comissão para fixação da Redação final",
+   "tip": "<p>After the final vote the committee fixes the final wording: numbering, cross-references, legal style. No content changes. It can be skipped by request (<code>Requerimento dispensa redação final</code>).</p>"
+  },
+  {
+   "id": "discgen",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 5,
+   "t": "Discussão generalidade",
+   "s": "debate in plenary",
+   "tip": "<p>The 230 deputies debate the bill's <b>principle</b>, not its details. Bills on the same subject are usually scheduled together, which is why a week can bring ten votes on housing at once.</p><p>Instead of a vote, the bill can be sent back to committee for more work (<code>Requerimento Baixa Comissão sem Votação</code>).</p>"
+  },
+  {
+   "id": "votgen",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 6,
+   "t": "Votação na generalidade",
+   "s": "606 held · 209 approved · 397 rejected",
+   "links": [
+    [
+     "CRP art. 168",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p><b>The vote that decides most bills.</b> \"Do we want a law about this, in this direction?\" Each parliamentary group votes as a block: favor, contra, abstenção. The official line records each group's position, plus named deputies who broke from it.</p><p>A rejected bill can't come back in the same legislative session (CRP art. 167 n.º 4).</p><p><b>This is the vote Relator's game uses</b>: the clearest party position, and the one every bill that got a vote has. The Percurso shows every plenary vote of the route, this one included.</p>"
+  },
+  {
+   "id": "vfg",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 8,
+   "t": "Votação final global",
+   "s": "141 held · 140 approved",
+   "tip": "<p>The whole bill, as amended in committee, gets one last vote. By now the deal is done: 140 of 141 passed this legislature.</p><p>Parties sometimes vote differently here than at generalidade, because the text changed in between. <code>activity.json</code> keeps this vote only as \"approved / not\" (<code>finalApproved</code>); the Percurso shows each group's position from the official line (a group in exactly one column counts as in that column, even when the line gives only its number).</p>"
+  },
+  {
+   "id": "decreto",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 10,
+   "t": "Decreto (Publicação)",
+   "s": "Decreto da Assembleia · Envio para promulgação",
+   "tip": "<p>The approved text becomes a <b>Decreto da Assembleia</b>, is published in the Diário da Assembleia (not yet the Diário da República), and is sent to Belém (<code>Envio para promulgação</code>).</p><p>It is <i>not a law yet</i>.</p>"
+  },
+  {
+   "id": "reaprec",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 13,
+   "t": "Reapreciação do decreto",
+   "s": "after a veto · 5 times",
+   "tip": "<p>After a veto the bill comes back to Parliament, which can either:</p><ul><li><b>amend</b> it (<code>Votação novo decreto</code>) and send a <code>Decreto (2ª versão)</code>, which the President may sign or veto again; or</li><li><b>confirm</b> it unchanged (<code>Confirmação do decreto</code>) by an absolute majority of deputies in office, or 2/3 for some subjects. The President must then sign within 8 days (CRP art. 136).</li></ul>"
+  },
+  {
+   "id": "promul",
+   "type": "ext",
+   "chip": "Belém",
+   "lane": "pr",
+   "row": 11,
+   "t": "Promulgação",
+   "s": "129 bills · within 20 days",
+   "links": [
+    [
+     "CRP art. 136",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>The President of the Republic signs the decreto into law. They have <b>20 days</b> from receiving it to sign or veto (CRP art. 136).</p><p>This is the head of state, elected separately from Parliament, not the Prime Minister.</p>"
+  },
+  {
+   "id": "veto",
+   "type": "ext",
+   "chip": "Belém",
+   "lane": "pr",
+   "row": 12,
+   "t": "Veto",
+   "s": "4 bills this legislature",
+   "tip": "<p>The President sends the decreto back with a written message explaining why. In the file: <code>Veto (Receção)</code>, <code>Veto (Leitura)</code> in plenary, <code>Veto (Publicação)</code>.</p><p>A political veto is not final: Parliament can confirm the bill and override it (see <i>Reapreciação</i>). Proposta de Lei 1/XVII went through both an amended decreto and a confirmação.</p>"
+  },
+  {
+   "id": "tc",
+   "type": "ext",
+   "chip": "TC",
+   "lane": "pr",
+   "row": 13,
+   "t": "Tribunal Constitucional",
+   "s": "fiscalização preventiva · none in this file",
+   "links": [
+    [
+     "CRP art. 278",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>Instead of signing or vetoing, the President may ask the Constitutional Court to check the bill first (within 8 days). If the Court finds it unconstitutional, the President <b>must</b> veto (CRP art. 279), and only a 2/3 vote can push it through.</p><p>No such phase appears in this legislature's Iniciativas file, so it is not counted here.</p>"
+  },
+  {
+   "id": "referenda",
+   "type": "ext",
+   "chip": "Governo",
+   "lane": "pr",
+   "row": 14,
+   "t": "Referenda",
+   "s": "128 bills · Government countersigns",
+   "links": [
+    [
+     "CRP art. 140",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>The Prime Minister countersigns the promulgation. Without it the act legally does not exist (CRP art. 140).</p><p>A formality, but it shows the three powers each touch every law: Parliament votes, the President signs, the Government countersigns.</p><p>Then <code>Envio INCM</code>: the text goes to the state printer, which publishes the Diário da República.</p>"
+  },
+  {
+   "id": "dr",
+   "type": "ext",
+   "chip": "DR",
+   "lane": "pr",
+   "row": 15,
+   "end": true,
+   "t": "Lei (Publicação DR)",
+   "s": "133 laws · median 145 days from Entrada",
+   "links": [
+    [
+     "CRP art. 119",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p><b>Now it is a law</b>, with a number like <code>Lei n.º X/2026</code>, a different numbering from the bill's. An unpublished law has no legal effect (CRP art. 119). It comes into force on the date it states, or after a default waiting period if it states none.</p><p>133 of 929 bills got here: fastest 9 days, slowest 468.</p>"
+  },
+  {
+   "id": "dataset",
+   "type": "ext",
+   "lane": "tl",
+   "row": 9,
+   "t": "DAIniciativas · IniEventos",
+   "s": "IniciativasXVII_json.txt · 2,358 initiatives · ar-iniciativas",
+   "tip": "<p>The AR's open-data file of every initiative of the legislature. Each has <code>IniEventos</code>: one row per phase (<code>Fase</code>, <code>DataFase</code>), and on voting phases a <code>Votacao</code> list (<code>resultado</code> + the official vote line). Inside a phase, <code>Comissao[]</code> carries the committee's name, its <code>Relatores[]</code> and its own <code>Votacao[]</code>; <code>IniciativasConjuntas[]</code> lists the initiatives debated together.</p><p>Every box on the left is one <code>Fase</code> value in this file. 2,358 initiatives, of which 929 are bills; the rest are resolutions, deliberations, inquiries and so on.</p>",
+   "chip": "open data"
+  },
+  {
+   "id": "votesmjs",
+   "type": "script",
+   "lane": "tl",
+   "row": 10,
+   "t": "tools/votes.mjs",
+   "s": "step 2 · required · votes, activity, percurso",
+   "tip": "<p>Downloads <code>DAIniciativas</code>, <code>DAInformacaoBase</code> and <code>DAComposicaoOrgaos</code> (one raw copy per URL per run, kept as a receipt) and writes <b>three files</b>: <code>votes.json</code> (one row per <code>Votação na generalidade</code> in plenary, each party's position read from the official line), <code>activity.json</code> and <code>percurso.json</code>.</p><p>Stops the run if the plenary check finds a line it cannot read. Initiatives the rules cannot read are left out of the files with an \"unreadable\" flag; committee vote lines with unknown party codes only get a flag.</p>",
+   "change": "changed",
+   "src": "tools/votes.mjs:37"
+  },
+  {
+   "id": "stages",
+   "type": "script",
+   "lane": "tl",
+   "row": 11,
+   "t": "lib/stages.mjs",
+   "s": "stageOf() · committeeVotes() · STAGE_RULE",
+   "tip": "<p>The Percurso rule: 70 official phase names each belong to one of 8 stages by exact name, and each initiative type has its own route (<code>ROUTES</code>: <code>lei</code> has entrada, comissão, generalidade, especialidade, votação final global, Presidente, publicação). It returns the route, the stage reached, how it ended and every event with its plenary votes and, new, its <b>committee votes</b> (<code>committeeVotes()</code>: read from <code>Comissao[].Votacao[]</code>, kept apart as <code>committee</code>, never in <code>votes</code>).</p><p>Duplicates (same phase, date and votes, in plenary and in committee) count once. A phase name the list does not know comes back in <code>unknown</code> and is shown without a stage. Tested in <code>tools/test/stages.test.mjs</code>.</p>",
+   "change": "new",
+   "src": "tools/lib/stages.mjs:133"
+  },
+  {
+   "id": "vline",
+   "type": "script",
+   "lane": "tl",
+   "row": 12,
+   "t": "lib/vote-line.mjs",
+   "s": "parseLine() · plainLine()",
+   "tip": "<p>Reads each group's position from the official vote line (<code>detalhe</code>): the column where the party code appears, \"5-PSD\" meaning 5 deputies in that column, named deputies in the column where they appear. Returns the codes it does not know (<code>unknown</code>); for a plenary vote that stops the build, for a committee vote it only flags it and drops the positions. Shared with <code>influence.mjs</code> and <code>budget.mjs</code>.</p>",
+   "change": "new",
+   "src": "tools/lib/vote-line.mjs:26"
+  },
+  {
+   "id": "links",
+   "type": "script",
+   "lane": "tl",
+   "row": 13,
+   "t": "lib/initiative-links.mjs",
+   "s": "rapporteursOf() · jointOf()",
+   "tip": "<p>Two lists the file carries on each initiative: its <b>rapporteurs</b> (<code>Comissao[].Relatores[]</code>: official deputy id, name, group, committee name; once per deputy and committee) and the initiatives <b>debated together</b> with it (<code>IniciativasConjuntas[]</code>: id, author, type, number, title; once per id, never itself). Both are joined only by official ids, never by name. In the local copy: 568 rapporteur entries on 503 initiatives, 8,531 joint entries on 1,243 initiatives. Tested in <code>tools/test/initiative-links.test.mjs</code>.</p>",
+   "change": "new",
+   "src": "tools/lib/initiative-links.mjs:17"
+  },
+  {
+   "id": "activity",
+   "type": "cs",
+   "lane": "tl",
+   "row": 14,
+   "t": "lib/activity.mjs · buildActivity",
+   "s": "entrada · status · genResult · finalApproved",
+   "tip": "<p>Per initiative: <code>entrada</code> (date of <code>Entrada</code>), <code>status</code> (the last <code>Fase</code> and its date, by <code>LAST_PHASE_RULE</code>), <code>genResult</code>, <code>finalApproved</code>. The short <b>stage</b> of each initiative (from <code>stageOf</code>) is added in <code>votes.mjs</code>.</p><p>It still keeps only the last phase; the full list of phases lives in <code>percurso.json</code>.</p>",
+   "src": "tools/lib/activity.mjs:135"
+  },
+  {
+   "id": "pjson",
+   "type": "file",
+   "lane": "dat",
+   "row": 11,
+   "t": "percurso.json",
+   "s": "every phase of every initiative · read only by two pages",
+   "tip": "<p><code>{ legislature, parties, stages, routes, src, voteSrc, committeeVoteSrc, rapporteurSrc, jointSrc, sources, initiatives }</code>. Each initiative: <code>r</code> (its route), <code>e</code> (events: <code>[date, phase, stage index, plenary votes, committee votes?]</code>; a vote is <code>[id, result, positions, unanime]</code> with one letter per party, \"-\" = not in the line), <code>rel</code> (rapporteurs, only when there are some) and <code>j</code> (initiatives debated together; <code>[id, author]</code> when the initiative is published here, else with type, number and title).</p><p>Each block has its own source and rule text, word for word, so the page can show the receipt.</p>",
+   "change": "new"
+  },
+  {
+   "id": "votesjson",
+   "type": "file",
+   "lane": "dat",
+   "row": 12,
+   "t": "votes.json",
+   "s": "generalidade votes + party positions",
+   "tip": "<p>Every first-reading vote with party positions, which feeds the game and <code>/votacoes</code>; each row also carries the short stage of its initiative.</p>",
+   "src": "tools/votes.mjs:402"
+  },
+  {
+   "id": "actjson",
+   "type": "file",
+   "lane": "dat",
+   "row": 13,
+   "t": "activity.json",
+   "s": "initiatives by iniId · status · stage",
+   "tip": "<p><code>initiatives</code> keyed by <code>iniId</code> with <code>entrada</code>, <code>status</code>, <code>genResult</code>, <code>finalApproved</code> and <code>stage</code>; it feeds <code>/iniciativas</code>, the initiative page and the party pages.</p>",
+   "src": "tools/votes.mjs:418"
+  },
+  {
+   "id": "glossary",
+   "type": "file",
+   "lane": "dat",
+   "row": 14,
+   "t": "glossary.json",
+   "s": "AR Glossário · 129 terms",
+   "tip": "<p>The AR's official glossary, word for word: generalidade, especialidade, avocação, redação final... Shown as tap explanations (<code>vp-term</code>).</p><p>It explains the <b>words</b> on this map but not the <b>order</b> of the steps, which is the gap the explainer would fill.</p>",
+   "src": "tools/glossary.mjs:19"
+  },
+  {
+   "id": "sperc",
+   "type": "cs",
+   "lane": "ui",
+   "row": 11,
+   "t": "percurso.service.ts",
+   "s": "file$ · percurso.json",
+   "tip": "<p>Fetches <code>data/percurso.json</code> once and registers its receipts. A failure sets the site-wide load error; only the initiative and vote pages ever ask for it.</p>",
+   "chip": ".ts",
+   "change": "new",
+   "src": "web/src/app/core/percurso.service.ts:10"
+  },
+  {
+   "id": "perc",
+   "type": "ui",
+   "lane": "ui",
+   "row": 12,
+   "t": "percurso.component.ts",
+   "s": "<vp-percurso> · the route of one initiative",
+   "tip": "<p>The whole route: one step per stage of its route from top to bottom, with the stage reached, how it ended, and, one tap away, every official phase with its date and votes and how each group voted. A phase's <b>committee votes</b> are labelled and carry the committee's name and the official description; the committee stage lists the rapporteurs (a name links to <code>/deputado/:id</code> only when the official id has a page here). A source chip lists the receipts: phases, positions, committee votes, rapporteurs. A vote that has a page of its own links to it; the vote already shown above the route shows only its result.</p>",
+   "change": "new",
+   "src": "web/src/app/features/initiatives/percurso.component.ts:165"
+  },
+  {
+   "id": "joint",
+   "type": "ui",
+   "lane": "ui",
+   "row": 13,
+   "t": "joint.component.ts",
+   "s": "<vp-joint> · discutida em conjunto com",
+   "tip": "<p>The initiatives the file lists as debated together with this one (<code>percurso.json</code> <code>j</code>), in file order: type and number, author, official title, and where each one is (its own stage, from <code>activity.json</code>). A title opens our page when the id is an initiative published here; otherwise the official page. Five at a time with \"Mostrar mais\".</p>",
+   "change": "new",
+   "src": "web/src/app/features/initiatives/joint.component.ts:64"
+  },
+  {
+   "id": "sline",
+   "type": "ui",
+   "lane": "ui",
+   "row": 14,
+   "t": "stage-line.component.ts",
+   "s": "<vp-stage-line> · one line per row",
+   "tip": "<p>Where an initiative is on its route, in one line: one block per stage, the stage's words and when (\"etapa 4 de 7 · último passo há 472 dias\"; when it ended, the day it ended). Used in the lists of initiatives and votes; the whole route is on the initiative's page.</p>",
+   "change": "new",
+   "src": "web/src/app/shared/stage-line.component.ts:41"
+  },
+  {
+   "id": "uini",
+   "type": "ui",
+   "lane": "ui",
+   "row": 15,
+   "t": "initiative.component.ts",
+   "s": "/iniciativa/:id · the initiative page",
+   "tip": "<p>The initiative card on top, then the AI summary (<code>&lt;vp-resumo&gt;</code>, see <a href=\"influencia.html\">Influência</a>), the Percurso, the initiatives debated together and who was heard (<code>&lt;vp-law-footprint&gt;</code>). It is the one place where a reader sees the whole route of a bill.</p>",
+   "change": "changed",
+   "src": "web/src/app/features/initiatives/initiative.component.ts:48",
+   "links": [
+    [
+     "Influência page",
+     "influencia.html"
+    ]
+   ]
+  },
+  {
+   "id": "uvote",
+   "type": "ui",
+   "lane": "ui",
+   "row": 16,
+   "t": "vote.component.ts",
+   "s": "/votacao/:id · a vote and its route",
+   "tip": "<p>One first-reading vote: the vote card, the summary of the law, then the same <code>&lt;vp-percurso&gt;</code> and <code>&lt;vp-joint&gt;</code> under it, with <code>shownVote</code> telling the route which vote is already above.</p>",
+   "change": "changed",
+   "src": "web/src/app/features/vote/vote.component.ts:64"
+  },
+  {
+   "id": "ulist",
+   "type": "ui",
+   "lane": "ui",
+   "row": 17,
+   "t": "initiatives.component.ts",
+   "s": "/iniciativas · the list (and /votacoes)",
+   "tip": "<p>The initiative list (the vote list, <code>votes.component.ts</code>, builds its rows the same way with <code>vote-card.component.ts</code>): each row is a card with one <code>&lt;vp-stage-line&gt;</code>. A rejected first vote shows no stage line on the vote list (the vote already says it).</p>",
+   "change": "changed",
+   "src": "web/src/app/features/initiatives/initiatives.component.ts:40"
+  }
+ ],
+ "edges": [
+  [
+   "dep",
+   "entrada",
+   "Projeto de lei",
+   {
+    "step": 1,
+    "note": "Anyone with the right to propose hands in a text. Deputies and citizens write projetos; the Government and the regions write propostas."
+   }
   ],
-  // Node: id, lane, t (file/symbol), s (one-line subtitle), tip (HTML, never empty).
-  // type: ui | api | cs | db | proc | queue | ext | file | config | script | other (colour + shape + label).
-  // Optional: row (vertical slot, 0-based), chip (label override, e.g. '.sql'), full (long path for the tip title), k (tip kicker),
-  // src ('relative/path.cs:42'), links ([[label, url]]), start, end, change ('new'|'changed'|'removed'), legacy, rel ([ids lit together]).
-  nodes: [
-    // ── Who proposes ──
-    { id: 'dep', type: 'ext', chip: 'author', lane: 'prop', row: 0, start: true, t: 'Grupos Parlamentares · Deputados', s: 'Projeto de lei · 804 this legislature',
-      links: [['CRP art. 167', 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx']],
-      tip: `<p>Deputies and parliamentary groups write a <b>projeto de lei</b>. In the file: author <code>Grupos Parlamentares</code> (800) or <code>Deputados</code> (4).</p><p>Their odds are the long ones: 119 of the 493 that got a first vote passed it (24%). Opposition parties propose a lot; much of it is a statement of position rather than a law expected to pass.</p>` },
-    { id: 'gov', type: 'ext', chip: 'author', lane: 'prop', row: 1, t: 'Governo', s: 'Proposta de lei · 86',
-      links: [['CRP art. 167', 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx']],
-      tip: `<p>The Government's bills are called <b>propostas de lei</b>, not projetos. Same route through Parliament.</p><p>They almost always pass the first vote (70 of 73 regional + Government propostas): a Government needs a majority behind it to survive, so its bills usually have one.</p><p>A proposta lapses if the Government falls (CRP art. 167).</p>` },
-    { id: 'reg', type: 'ext', chip: 'author', lane: 'prop', row: 2, t: 'Assembleias Legislativas RAA · RAM', s: 'Proposta de lei · 24',
-      tip: `<p>The regional assemblies of the Azores (6) and Madeira (18) may propose laws on matters that concern their region. In the file they are a <code>Proposta de Lei</code> with the assembly as author (<code>IniAutorOutros</code>).</p>` },
-    { id: 'cid', type: 'ext', chip: 'author', lane: 'prop', row: 3, t: 'Cidadãos', s: 'Iniciativa legislativa de cidadãos · 3',
-      tip: `<p>A group of citizens can put a <b>projeto de lei</b> to Parliament with 20,000 signatures (Lei n.º 17/2003, check the current version). Three in this legislature, author <code>Cidadãos</code>.</p><p>From <code>Entrada</code> on, it follows the same route as a deputy's bill.</p>` },
-    // ── PAR / Mesa ──
-    { id: 'entrada', type: 'other', chip: 'fase', lane: 'mesa', row: 1, t: 'Entrada', s: '917 bills',
-      tip: `<p>The bill is handed in and gets its number, e.g. <code>Projeto de Lei 48/XVII</code> (number / legislature in Roman numerals). Projetos and propostas are numbered separately, so <i>Projeto</i> 48 and <i>Proposta</i> 48 are different bills.</p><p>Relator's <code>entrada</code> date is this phase's <code>DataFase</code>.</p>` },
-    { id: 'admissao', type: 'other', chip: 'fase', lane: 'mesa', row: 2, t: 'Admissão', s: '905 admitted · 4 not',
-      tip: `<p>The President of the Assembleia (PAR) checks the bill can be accepted, then <code>Anúncio</code> reads it out in plenary and <code>Baixa comissão distribuição inicial generalidade</code> sends it to the committee for its subject.</p><p>Refusal is <code>Não admissão</code>; authors may appeal to the plenary (<code>Recurso da decisão do PAR</code>).</p><p>The committee it goes to is what Relator uses as the bill's <b>theme</b>.</p>` },
-    { id: 'audicoes', type: 'other', chip: 'fase', lane: 'mesa', row: 3, t: 'Audição promovida pelo PAR', s: 'Governo/ALR of RAA and RAM',
-      links: [['CRP art. 229', 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx']],
-      tip: `<p>When a bill concerns the autonomous regions, the PAR asks the governments and assemblies of the Azores (RAA) and Madeira (RAM) for their view. Their answers arrive as <code>Parecer da ALRAA</code>, <code>Parecer do Governo da RAM</code>, and so on.</p><p>Advisory only: no veto. But it adds time, and at least 39 bills currently have a regional parecer as their last phase.</p>` },
-    // ── Committees ──
-    { id: 'parecer', type: 'other', chip: 'fase', lane: 'com', row: 4, t: 'Parecer + Nota técnica', s: 'committee, before the first vote',
-      tip: `<p>The committee names a rapporteur (<i>relator</i>), who writes a <b>parecer</b>: is the bill in order, ready to be debated? Parliament's services add a <b>nota técnica</b> (legal background, similar laws, costs).</p><p>Neither one is a vote on the merits. Relator links the nota técnica in the game's "O que é isto?" panel.</p>` },
-    { id: 'espec', type: 'other', chip: 'fase', lane: 'com', row: 7, t: 'Baixa comissão especialidade', s: '146 bills · then Votação na especialidade',
-      links: [['CRP art. 168', 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx']],
-      tip: `<p>Where the real work happens. Parties table amendments (<code>Admissão Proposta de Alteração</code>), hear experts, and vote the text <b>article by article</b>. Several bills on the same subject are often merged into one <code>texto de substituição</code>.</p><p>Usually done in committee, but the plenary can take it back (<code>Requerimento avocação plenário</code>), and some subjects must be voted in plenary by rule (CRP art. 168 n.º 4).</p><p>Our worked example spent 5 months here.</p>` },
-    { id: 'redacao', type: 'other', chip: 'fase', lane: 'com', row: 9, t: 'Redação final', s: 'Envio à Comissão para fixação da Redação final',
-      tip: `<p>After the final vote the committee fixes the final wording: numbering, cross-references, legal style. No content changes. It can be skipped by request (<code>Requerimento dispensa redação final</code>).</p>` },
-    // ── Plenary ──
-    { id: 'discgen', type: 'other', chip: 'fase', lane: 'plen', row: 5, t: 'Discussão generalidade', s: 'debate in plenary',
-      tip: `<p>The 230 deputies debate the bill's <b>principle</b>, not its details. Bills on the same subject are usually scheduled together, which is why a week can bring ten votes on housing at once.</p><p>Instead of a vote, the bill can be sent back to committee for more work (<code>Requerimento Baixa Comissão sem Votação</code>).</p>` },
-    { id: 'votgen', type: 'other', chip: 'fase', lane: 'plen', row: 6, t: 'Votação na generalidade', s: '566 held · 189 approved · 377 rejected',
-      links: [['CRP art. 168', 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx']],
-      tip: `<p><b>The vote that decides most bills.</b> "Do we want a law about this, in this direction?" Each parliamentary group votes as a block: favor, contra, abstenção. The official line records each group's position, plus named deputies who broke from it.</p><p>A rejected bill can't come back in the same legislative session (CRP art. 167 n.º 4).</p><p><b>This is the vote Relator's game uses</b>: the clearest party position, and the one every bill that got a vote has.</p>` },
-    { id: 'vfg', type: 'other', chip: 'fase', lane: 'plen', row: 8, t: 'Votação final global', s: '130 held · 129 approved',
-      tip: `<p>The whole bill, as amended in committee, gets one last vote. By now the deal is done: 129 of 130 passed this legislature.</p><p>Parties sometimes vote differently here than at generalidade, because the text changed in between. Relator counts this vote only as "approved / not" (<code>finalApproved</code>), not per party.</p>` },
-    { id: 'decreto', type: 'other', chip: 'fase', lane: 'plen', row: 10, t: 'Decreto (Publicação)', s: 'Decreto da Assembleia · Envio para promulgação',
-      tip: `<p>The approved text becomes a <b>Decreto da Assembleia</b>, is published in the Diário da Assembleia (not yet the Diário da República), and is sent to Belém (<code>Envio para promulgação</code>).</p><p>It is <i>not a law yet</i>.</p>` },
-    { id: 'reaprec', type: 'other', chip: 'fase', lane: 'plen', row: 13, t: 'Reapreciação do decreto', s: 'after a veto · 5 times',
-      tip: `<p>After a veto the bill comes back to Parliament, which can either:</p><ul><li><b>amend</b> it (<code>Votação novo decreto</code>) and send a <code>Decreto (2ª versão)</code>, which the President may sign or veto again; or</li><li><b>confirm</b> it unchanged (<code>Confirmação do decreto</code>) by an absolute majority of deputies in office, or 2/3 for some subjects. The President must then sign within 8 days (CRP art. 136).</li></ul>` },
-    // ── President of the Republic / TC ──
-    { id: 'promul', type: 'ext', chip: 'Belém', lane: 'pr', row: 11, t: 'Promulgação', s: '128 bills · within 20 days',
-      links: [['CRP art. 136', 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx']],
-      tip: `<p>The President of the Republic signs the decreto into law. They have <b>20 days</b> from receiving it to sign or veto (CRP art. 136).</p><p>This is the head of state, elected separately from Parliament, not the Prime Minister.</p>` },
-    { id: 'veto', type: 'ext', chip: 'Belém', lane: 'pr', row: 12, t: 'Veto', s: '4 bills this legislature',
-      tip: `<p>The President sends the decreto back with a written message explaining why. In the file: <code>Veto (Receção)</code>, <code>Veto (Leitura)</code> in plenary, <code>Veto (Publicação)</code>.</p><p>A political veto is not final: Parliament can confirm the bill and override it (see <i>Reapreciação</i>). Proposta de Lei 1/XVII went through both an amended decreto and a confirmação.</p>` },
-    { id: 'tc', type: 'ext', chip: 'TC', lane: 'pr', row: 13, t: 'Tribunal Constitucional', s: 'fiscalização preventiva · none in this file',
-      links: [['CRP art. 278', 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx']],
-      tip: `<p>Instead of signing or vetoing, the President may ask the Constitutional Court to check the bill first (within 8 days). If the Court finds it unconstitutional, the President <b>must</b> veto (CRP art. 279), and only a 2/3 vote can push it through.</p><p>No such phase appears in this legislature's Iniciativas file, so it is not counted here.</p>` },
-    // ── Government / DR ──
-    { id: 'referenda', type: 'ext', chip: 'Governo', lane: 'pub', row: 12, t: 'Referenda', s: '127 bills · Government countersigns',
-      links: [['CRP art. 140', 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx']],
-      tip: `<p>The Prime Minister countersigns the promulgation. Without it the act legally does not exist (CRP art. 140).</p><p>A formality, but it shows the three powers each touch every law: Parliament votes, the President signs, the Government countersigns.</p><p>Then <code>Envio INCM</code>: the text goes to the state printer, which publishes the Diário da República.</p>` },
-    { id: 'dr', type: 'ext', chip: 'DR', lane: 'pub', row: 13, end: true, t: 'Lei (Publicação DR)', s: '129 laws · median 145 days from Entrada',
-      links: [['CRP art. 119', 'https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx']],
-      tip: `<p><b>Now it is a law</b>, with a number like <code>Lei n.º X/2026</code>, a different numbering from the bill's. An unpublished law has no legal effect (CRP art. 119). It comes into force on the date it states, or after a default waiting period if it states none.</p><p>129 of 917 bills got here: fastest 9 days, slowest 428.</p>` },
-    // ── Relator ──
-    { id: 'dataset', type: 'ext', chip: 'open data', lane: 'rel', row: 9, t: 'DAIniciativas · IniEventos', s: 'IniciativasXVII_json.txt · ~97 MB',
-      rel: ['entrada', 'admissao', 'votgen', 'vfg', 'promul', 'dr'],
-      tip: `<p>The AR's open-data file of every initiative of the legislature. Each has <code>IniEventos</code>: one row per phase (<code>Fase</code>, <code>DataFase</code>), and on voting phases a <code>Votacao</code> list (<code>resultado</code> + the official vote line).</p><p>Every box on the left is one <code>Fase</code> value in this file. 2,328 initiatives, of which 917 are bills; the rest are resolutions, deliberations, inquiries and so on.</p>` },
-    { id: 'votesmjs', type: 'script', lane: 'rel', row: 10, t: 'tools/votes.mjs', s: 'keeps the generalidade vote', src: 'tools/votes.mjs:35',
-      tip: `<p>Downloads <code>DAIniciativas</code>, <code>DAInformacaoBase</code> and <code>DAComposicaoOrgaos</code>, keeps a raw copy as a receipt, and writes one row per <code>Votação na generalidade</code> in plenary, with each party's position read from the official line.</p><p>Calls <code>buildActivity</code> (<code>lib/activity.mjs</code>) for the per-initiative summary.</p>` },
-    { id: 'activity', type: 'cs', chip: '.mjs', lane: 'rel', row: 11, t: 'lib/activity.mjs · buildActivity', s: 'status = last phase', src: 'tools/lib/activity.mjs:116',
-      tip: `<p>Per initiative: <code>entrada</code> (date of <code>Entrada</code>), <code>status</code> (the last <code>Fase</code> and its date, by <code>LAST_PHASE_RULE</code>), <code>genResult</code>, <code>finalApproved</code>.</p><p>It does <b>not</b> keep the full list of phases. A "show this bill's whole route" view would need it added here.</p>` },
-    { id: 'votesjson', type: 'file', lane: 'rel', row: 12, t: 'votes.json · activity.json', s: 'web/public/data', src: 'tools/votes.mjs:358',
-      tip: `<p><code>votes.json</code>: every first-reading vote with party positions, which feeds the game and <code>/votacoes</code>. <code>activity.json</code>: <code>initiatives</code> keyed by <code>iniId</code>, which feeds <code>/iniciativas</code>.</p><p>Bills by current <code>status</code> today: 367 at <code>Votação na generalidade</code> (rejected there), 128 at <code>Lei (Publicação DR)</code>, 116 at <code>Anúncio</code>, 93 at <code>Baixa comissão distribuição inicial generalidade</code>.</p>` },
-    { id: 'glossary', type: 'file', lane: 'rel', row: 13, t: 'glossary.json', s: 'AR Glossário · 129 terms', src: 'tools/glossary.mjs:104',
-      tip: `<p>The AR's official glossary, word for word: generalidade, especialidade, avocação, redação final... Shown as tap explanations (<code>vp-term</code>).</p><p>It explains the <b>words</b> on this map but not the <b>order</b> of the steps, which is the gap the explainer would fill.</p>` },
-    { id: 'pages', type: 'ui', lane: 'rel', row: 14, t: '/vota-tu · /votacoes · /iniciativa/:id', s: 'where the reader sees it', src: 'web/src/app/app.routes.ts:48',
-      tip: `<p>The game and the vote list show step 4 (generalidade). The initiative card shows <code>entrada</code> and <code>Última fase</code> (<code>initiative-card.component.ts</code>).</p><p>None of them shows the route yet. That is the proposed feature: this map, in PT-PT, with today's bills sitting at each station.</p>` }
+  [
+   "gov",
+   "entrada",
+   "Proposta de lei",
+   {
+    "step": 1
+   }
   ],
-  // Edge: [from, to, label, { step, async, rest, note }]. label = what moves, not "calls".
-  edges: [
-    ['dep', 'entrada', 'Projeto de lei', { step: 1, note: 'Anyone with the right to propose hands in a text. Deputies and citizens write projetos; the Government and the regions write propostas.' }],
-    ['gov', 'entrada', 'Proposta de lei', { step: 1 }],
-    ['reg', 'entrada', 'Proposta de lei', { step: 1 }],
-    ['cid', 'entrada', 'Projeto de lei (20,000 signatures)', { step: 1 }],
-    ['entrada', 'admissao', 'Projeto de Lei 48/XVII', { step: 2, note: 'The bill gets its number and the President of the Assembleia decides whether it can be accepted.' }],
-    ['admissao', 'parecer', 'Baixa comissão (distribuição inicial)', { step: 3, note: 'Sent to the committee for its subject. That committee is the theme Relator shows.' }],
-    ['admissao', 'audicoes', 'Pedido de parecer', { note: 'Only when the bill concerns the Azores or Madeira.' }],
-    ['audicoes', 'parecer', 'Parecer regional', { async: true }],
-    ['parecer', 'discgen', 'Parecer + nota técnica', { step: 4, note: 'The committee reports; the bill is scheduled for debate in the plenary.' }],
-    ['discgen', 'votgen', 'Bill + debate', { step: 5, note: 'First vote: on the principle. 377 of 566 bills end here, and this is the vote Relator\'s game is built on.' }],
-    ['votgen', 'espec', 'Aprovado na generalidade', { step: 6, note: 'Back to committee to be rewritten article by article. The longest stretch of the route.' }],
-    ['espec', 'vfg', 'Texto final (amended)', { step: 7, note: 'The final overall vote, in plenary. Almost always passes by now: 129 of 130.' }],
-    ['vfg', 'redacao', 'Aprovado', { step: 8 }],
-    ['redacao', 'decreto', 'Final wording', { step: 9, note: 'Now a Decreto da Assembleia, sent to the President of the Republic. Still not a law.' }],
-    ['decreto', 'promul', 'Decreto da AR', { step: 10, note: 'The President has 20 days to sign or veto.' }],
-    ['decreto', 'tc', 'Pedido de fiscalização', { note: 'Optional, within 8 days. None in this legislature.' }],
-    ['decreto', 'veto', 'Decreto da AR', { note: 'Instead of signing.' }],
-    ['tc', 'veto', 'Inconstitucional → veto obrigatório', {}],
-    ['veto', 'reaprec', 'Mensagem de veto', { note: 'Parliament amends or confirms.' }],
-    ['reaprec', 'promul', 'Decreto (2ª versão) / confirmado', {}],
-    ['promul', 'referenda', 'Lei promulgada', { step: 11, note: 'The Government countersigns.' }],
-    ['referenda', 'dr', 'Envio INCM', { step: 12, note: 'Published in the Diário da República: from today it is a law.' }],
-    ['dr', 'dataset', 'Fase + DataFase of every step', { step: 13, async: true, note: 'From here on it is Relator. The AR records every phase above, not only this last one, in the open-data file, which Relator downloads daily.' }],
-    ['dataset', 'votesmjs', 'IniEventos · Votacao', { step: 14 }],
-    ['votesmjs', 'activity', 'initiatives', { step: 15 }],
-    ['activity', 'votesjson', 'entrada · status · genResult · finalApproved', { step: 16 }],
-    ['votesmjs', 'votesjson', 'generalidade votes + party positions', { step: 16 }],
-    ['votesjson', 'pages', 'votes.json · activity.json', { step: 17, note: 'What the reader sees today: the generalidade vote and each bill\'s last phase. The route itself is not shown yet.' }],
-    ['glossary', 'pages', 'term definitions', {}]
+  [
+   "reg",
+   "entrada",
+   "Proposta de lei",
+   {
+    "step": 1
+   }
   ],
-  // UI strings. Override all of them for a non-English page.
-  ui: {}
+  [
+   "cid",
+   "entrada",
+   "Projeto de lei (20,000 signatures)",
+   {
+    "step": 1
+   }
+  ],
+  [
+   "entrada",
+   "admissao",
+   "Projeto de Lei 48/XVII",
+   {
+    "step": 2,
+    "note": "The bill gets its number and the President of the Assembleia decides whether it can be accepted."
+   }
+  ],
+  [
+   "admissao",
+   "parecer",
+   "Baixa comissão (distribuição inicial)",
+   {
+    "step": 3,
+    "note": "Sent to the committee for its subject. That committee is the theme Relator shows."
+   }
+  ],
+  [
+   "admissao",
+   "audicoes",
+   "Pedido de parecer",
+   {
+    "note": "Only when the bill concerns the Azores or Madeira."
+   }
+  ],
+  [
+   "audicoes",
+   "parecer",
+   "Parecer regional",
+   {
+    "async": true
+   }
+  ],
+  [
+   "parecer",
+   "discgen",
+   "Parecer + nota técnica",
+   {
+    "step": 4,
+    "note": "The committee reports; the bill is scheduled for debate in the plenary."
+   }
+  ],
+  [
+   "discgen",
+   "votgen",
+   "Bill + debate",
+   {
+    "step": 5,
+    "note": "First vote: on the principle. 397 of 606 bills end here, and this is the vote Relator's game is built on."
+   }
+  ],
+  [
+   "votgen",
+   "espec",
+   "Aprovado na generalidade",
+   {
+    "step": 6,
+    "note": "Back to committee to be rewritten article by article. The longest stretch of the route."
+   }
+  ],
+  [
+   "espec",
+   "vfg",
+   "Texto final (amended)",
+   {
+    "step": 7,
+    "note": "The final overall vote, in plenary. Almost always passes by now: 140 of 141."
+   }
+  ],
+  [
+   "vfg",
+   "redacao",
+   "Aprovado",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "redacao",
+   "decreto",
+   "Final wording",
+   {
+    "step": 9,
+    "note": "Now a Decreto da Assembleia, sent to the President of the Republic. Still not a law."
+   }
+  ],
+  [
+   "decreto",
+   "promul",
+   "Decreto da AR",
+   {
+    "step": 10,
+    "note": "The President has 20 days to sign or veto."
+   }
+  ],
+  [
+   "decreto",
+   "tc",
+   "Pedido de fiscalização",
+   {
+    "note": "Optional, within 8 days. None in this legislature."
+   }
+  ],
+  [
+   "decreto",
+   "veto",
+   "Decreto da AR",
+   {
+    "note": "Instead of signing."
+   }
+  ],
+  [
+   "tc",
+   "veto",
+   "Inconstitucional → veto obrigatório",
+   {}
+  ],
+  [
+   "veto",
+   "reaprec",
+   "Mensagem de veto",
+   {
+    "note": "Parliament amends or confirms."
+   }
+  ],
+  [
+   "reaprec",
+   "promul",
+   "Decreto (2ª versão) / confirmado",
+   {}
+  ],
+  [
+   "promul",
+   "referenda",
+   "Lei promulgada",
+   {
+    "step": 11,
+    "note": "The Government countersigns."
+   }
+  ],
+  [
+   "referenda",
+   "dr",
+   "Envio INCM",
+   {
+    "step": 12,
+    "note": "Published in the Diário da República: from today it is a law."
+   }
+  ],
+  [
+   "dr",
+   "dataset",
+   "Fase + DataFase of every step",
+   {
+    "step": 13,
+    "async": true,
+    "note": "From here on it is Relator. The AR records every phase above, not only this last one, in the open-data file, which Relator downloads daily."
+   }
+  ],
+  [
+   "dataset",
+   "votesmjs",
+   "IniEventos · Votacao · Comissao · IniciativasConjuntas",
+   {
+    "step": 14,
+    "note": "Daily, one raw copy per run, kept as a receipt."
+   }
+  ],
+  [
+   "stages",
+   "votesmjs",
+   "route, stage, committee votes",
+   {
+    "step": 15,
+    "note": "The pure rule functions turn the phases into a route; how it ended is read from the phases and votes, never guessed."
+   }
+  ],
+  [
+   "vline",
+   "votesmjs",
+   "party positions per vote line",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "links",
+   "votesmjs",
+   "rapporteurs, joint initiatives",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "activity",
+   "votesmjs",
+   "buildActivity()",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "votesmjs",
+   "pjson",
+   "every phase, vote, rapporteur, joint",
+   {
+    "step": 16
+   }
+  ],
+  [
+   "votesmjs",
+   "votesjson",
+   "generalidade votes + party positions",
+   {
+    "step": 16
+   }
+  ],
+  [
+   "votesmjs",
+   "actjson",
+   "entrada · status · genResult · finalApproved · stage",
+   {
+    "step": 16
+   }
+  ],
+  [
+   "pjson",
+   "sperc",
+   "GET once",
+   {
+    "step": 17,
+    "note": "In the browser one service fetches percurso.json, and only the initiative and vote pages ask for it."
+   }
+  ],
+  [
+   "sperc",
+   "perc",
+   "file$: route of one initiative",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "sperc",
+   "joint",
+   "file$: j (joint initiatives)",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "actjson",
+   "sline",
+   "stage: label, end, index, n, date",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "perc",
+   "uini",
+   "Percurso block",
+   {
+    "step": 19,
+    "note": "What the reader sees: the whole route on the initiative page and on the vote page; one stage line on every list row."
+   }
+  ],
+  [
+   "joint",
+   "uini",
+   "Discutida em conjunto com",
+   {
+    "step": 19
+   }
+  ],
+  [
+   "perc",
+   "uvote",
+   "Percurso block (shownVote)",
+   {
+    "step": 19
+   }
+  ],
+  [
+   "joint",
+   "uvote",
+   "Discutida em conjunto com",
+   {
+    "step": 19
+   }
+  ],
+  [
+   "sline",
+   "ulist",
+   "one stage line per row",
+   {
+    "step": 19
+   }
+  ],
+  [
+   "votesjson",
+   "uvote",
+   "the vote",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "actjson",
+   "uini",
+   "initiative + stage",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "glossary",
+   "uini",
+   "term definitions"
+  ]
+ ],
+ "ui": {}
 };
 </script>
 <!-- /@@FLOW -->
