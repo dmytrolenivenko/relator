@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { BODY_6, BODY_98, COMPANY_A, COMPANY_B, PERSON_2, contract } from './fixtures.mjs';
 import { compactRow, isPageableNif } from '../lib/base.mjs';
 import { buildTutelas, ministryByNif, priceRises, regionOf } from '../lib/tutelas.mjs';
+import { isEnded, situations } from '../lib/sioe.mjs';
+import { buyerTypes, sioeUnits } from '../lib/perfis.mjs';
 
 const MS = 'Ministério da Saúde', RAA = 'Secretaria Regional da Saúde e Segurança Social (RAA)';
 const ministryOf = ministryByNif([
@@ -49,4 +51,21 @@ test('tutelas: a person is never named among the suppliers; buyers map to their 
   assert.deepEqual(ms.suppliers.map(s => s.nif), [COMPANY_A]);
   assert.equal(t.ministries[t.buyers[BODY_6]].name, MS);
   assert.equal(t.governments.find(g => g.region === 'republica').euros, 30000);
+});
+
+test('SIOE «Situação atual»: an ended body answers to no ministry; a live row of the same NIPC wins; an unknown value stays live', () => {
+  for (const s of ['Extinta', 'EXTINTO', 'Inativa', 'inactiva ', 'Dissolvida', 'Encerrada', 'Liquidada']) assert.equal(isEnded(s), true, s);
+  for (const s of ['Ativa', 'Em extinção', 'Em reestruturação', 'Em liquidação', '', undefined, 'Suspensa']) assert.equal(isEnded(s), false, String(s));
+  const OLD = 'Ministério Extinto', NEW = 'Ministério Novo';
+  const rows = [
+    { nipc: BODY_6, ministry: OLD, situation: 'Extinta', type: 'Direção-geral', subsector: 'S13111 - Administração Central / Estado' },
+    { nipc: BODY_6, ministry: NEW, situation: 'Ativa', type: 'Instituto Público', subsector: 'S13112 - Administração Central / Serviços e Fundos Autónomos da AC' },
+    { nipc: BODY_98, ministry: OLD, situation: 'Extinta', type: 'Direção-geral', subsector: 'S13111 - Administração Central / Estado' },
+    { nipc: COMPANY_B, ministry: MS, situation: 'Em extinção', type: 'Instituto Público', subsector: 'S13112 - x' }
+  ];
+  assert.deepEqual([...ministryByNif(rows)], [[BODY_6, NEW], [COMPANY_B, MS]]);
+  assert.deepEqual(sioeUnits(rows).get(BODY_6), { ministry: NEW, unit: 'Instituto Público' });
+  assert.deepEqual(sioeUnits(rows).get(BODY_98), { ministry: '', unit: 'Direção-geral' });   // the kind of unit stays, the ministry goes
+  assert.equal(buyerTypes(rows).get(BODY_6), 'est');
+  assert.deepEqual([...situations([...rows, { nipc: 'x' }])], [['Extinta', 2], ['Ativa', 1], ['Em extinção', 1], ['(vazio)', 1]]);
 });

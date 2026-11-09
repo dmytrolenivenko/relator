@@ -1,7 +1,7 @@
 /**
  * agenda.mjs — relator.pt
  *
- * The Agenda de contratos (docs/build-spec-dinheiro.md §7 M3): services and leases of at least 5 000 € whose planned end
+ * The Agenda de contratos (docs/dinheiro/build-spec.md §7 M3): services and leases of at least 5 000 € whose planned end
  * (signing date + prazoExecucao) falls in the coming year, split into "still open" and "already renewed" (R12).
  * Only contracts whose every holder is a company or body with a valid NIF (R4) and whose buyer is one too. Object text goes
  * through R15. Sharded by district; the browser filters by the viewer's own today (the shards hold ends up to the build date + 400 days).

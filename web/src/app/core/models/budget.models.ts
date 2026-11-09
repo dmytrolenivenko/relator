@@ -34,6 +34,37 @@ export interface BudgetYear {
   /** D6: spending accumulated from January to the end of each month published (only the two budgets the screen shows; absent in older files). */
   months?: (BudgetMoney & { month: number })[];
   vote: BudgetVote | null;
+  /** The year's State account (Conta Geral do Estado) as Parliament voted it (tools/lib/accounts.mjs). Absent until the file has it. */
+  account?: Fact<BudgetAccount> | null;
+}
+
+/** One vote on a State account, as published: each group's position read from the official line, in seat order. */
+export interface BudgetAccountVote {
+  id: string | null;
+  date: string | null;
+  result: string | null;
+  /** The official line, one column per line; null for a vote the file gives without one. */
+  line: string | null;
+  positions: { code: string; vote: 'F' | 'A' | 'C' | 'X' | 'M' }[];
+  dissent?: { name: string; party: string; position: string }[];
+  absent?: string[];
+  /** The vote's official description (descricao), word for word. */
+  note?: string;
+  unanimous: boolean;
+}
+
+/** Parliament's Atividades file, AtividadesGerais.Relatorios[] with Tipo "CGE". */
+export interface BudgetAccount {
+  year: number;
+  /** Official title ("Conta Geral do Estado de 2025"). */
+  title: string;
+  entered: string | null;
+  committee: string | null;
+  rapporteurs: { name: string; party: string | null }[];
+  plenary: BudgetAccountVote[];
+  /** The vote on the committee's report (VotacaoRelatorio). */
+  report: { date: string | null; result: string | null; note?: string } | null;
+  docs: { title: string | null; type: string | null; date: string | null; url: string }[];
 }
 
 /** web/public/data/budget.json, built by tools/budget.mjs. */

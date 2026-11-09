@@ -43,7 +43,7 @@ const entries = [
 /* Finanças is four pages (/orcamento, /contratos, /concorrencia, /mercado): a category, a município and a Barómetro figure open in
  * place there (their old addresses redirect), so they are not pages of their own here. Only /entidade/:nif is (entityEntries). */
 
-/** /entidade/<nif> for each company and body page written as HTML (docs/build-spec-dinheiro.md M2). Without the derived data: none, as before. */
+/** /entidade/<nif> for each company and body page written as HTML (docs/dinheiro/build-spec.md M2). Without the derived data: none, as before. */
 function entityEntries() {
   const file = name => path.join(OUT, 'derived', name);
   if (!fs.existsSync(file('index.json')) || !fs.existsSync(file('entidades-lista.json'))) return [];

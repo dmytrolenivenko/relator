@@ -7,7 +7,7 @@ import { AREA_SHORT } from '../financas/fin-format';
 /**
  * "Método" tab of Sobre: when each source is read, the main counting rules, what the data cannot say, the AI rules and the
  * errors we found in our own work. Static text, no data: it must match tools/run.mjs, deploy-prod.yml and the rules in tools/lib
- * (each rule's full text is in the receipt of every value it produced). Errors come from docs/auditoria.md and the M0a fix.
+ * (each rule's full text is in the receipt of every value it produced). Errors come from docs/notas/auditoria.md and the M0a fix.
  */
 @Component({
   selector: 'vp-method',
@@ -55,6 +55,7 @@ import { AREA_SHORT } from '../financas/fin-format';
         <details>
           <summary>A etapa de uma iniciativa (Percurso)</summary>
           <p>Cada um dos cerca de 70 nomes oficiais de fase pertence a uma etapa, pelo nome exato. Um nome novo aparece com o nome oficial e sem etapa, até haver regra.</p>
+          <p>As votações na comissão aparecem na fase onde o ficheiro as regista, com o nome da comissão. Não contam nas votações, no Vota tu nem nas percentagens dos partidos.</p>
         </details>
         <details>
           <summary>Um contrato</summary>

@@ -2,7 +2,7 @@
  * sioe.mjs — relator.pt
  *
  * SIOE, the register of public-sector entities (DGAEP): the one official list of which NIFs are municípios. Used only by the
- * Raio-X do município (docs/build-spec-dinheiro.md §3.4), and only with VP_SIOE=1: the licence is unstated until the DGAEP
+ * Raio-X do município (docs/dinheiro/build-spec.md §3.4), and only with VP_SIOE=1: the licence is unstated until the DGAEP
  * answers (decision D-1), so this is built and tested but never run by default.
  *
  * One anonymous login and ONE export request per build (the site's WAF blocked 6 consecutive pages of 500: never page, never
@@ -20,6 +20,21 @@ export const SIOE_KEEP = {
   type: 'Tipo de Entidade', dependency: 'Tipo de Dependência'
 };
 const EXPECTED_ROWS = 6309, ROWS_TOLERANCE = 0.05;
+
+/**
+ * A body SIOE says has ended («Situação atual»: Extinta, Inativa, Dissolvida, Encerrada, Liquidada): it answers to no ministry today.
+ * Any other value (Ativa, Em extinção, Em reestruturação, empty, one never seen) counts as live: only a state that says the body has
+ * ended cuts a link, so a new spelling can never drop a ministry by itself (the build logs every value it met).
+ */
+export const isEnded = situation => /^(extint|inativ|inactiv|dissolvid|encerrad|liquidad)/.test(String(situation ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase());
+/** Live bodies' rows first (each group in its own order): a NIPC listed for an ended body and for its live successor takes the live one. */
+export const liveFirst = entities => [...entities.filter(e => !isEnded(e.situation)), ...entities.filter(e => isEnded(e.situation))];
+/** «Situação atual» values and how many rows carry each, for the build log. */
+export function situations(entities) {
+  const out = new Map();
+  for (const e of entities) { const s = String(e.situation ?? '').trim() || '(vazio)'; out.set(s, (out.get(s) ?? 0) + 1); }
+  return out;
+}
 
 /** CSV with `;` delimiters, quoted fields with "" escapes, quoted fields may hold newlines. Yields arrays of strings. */
 export function* csvRows(text, delimiter = ';') {

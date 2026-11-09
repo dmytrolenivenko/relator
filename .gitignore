@@ -34,3 +34,6 @@ web/public/derived.next/
 .pulse-backfill.json
 # Answers the AI step already paid for (tools/resumos.mjs), kept by the job between runs
 .resumos-cache/
+
+# agent worktrees (never commit: they become broken submodule entries)
+.claude/worktrees/

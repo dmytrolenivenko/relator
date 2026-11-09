@@ -1,7 +1,7 @@
 /**
  * municipios.mjs — relator.pt
  *
- * The Raio-X do município (docs/build-spec-dinheiro.md §7 M5): for each of the 308 municípios (the SIOE list, joined to BASE
+ * The Raio-X do município (docs/dinheiro/build-spec.md §7 M5): for each of the 308 municípios (the SIOE list, joined to BASE
  * by NIF only), what it bought in 2025 and 2026, placed beside the p10 / p50 / p90 of all municípios. No rank, no ordering by a
  * metric, no colour. Supplier concentration and single-bidder share are left out on purpose (accusation-prone, noisy).
  */

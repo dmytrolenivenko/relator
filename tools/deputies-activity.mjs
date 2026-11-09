@@ -2,6 +2,7 @@
  * deputies-activity.mjs — relator.pt
  *
  * Writes web/public/data/deputados/<id>.json, one small file per current deputy, plus
+ * deputados/respostas.json (how each recipient answered the questions: lib/respostas.mjs), and
  * deputados/shared.json with every initiative and question once (a group's deputies co-sign
  * the same ones, so per-deputy copies would repeat them hundreds of times):
  *   - initiatives signed, plenary speeches, questions to the Government (with answers),
@@ -25,6 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { logFlags, failIfTooMany } from './lib/flags.mjs';
 import { AR, LIVE_DIR, OUT_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, versionDay, writeOut } from './lib/official.mjs';
+import { ANSWERS_RULE, ANSWER_DOCS_RULE, answerFiles, answersByRecipient } from './lib/respostas.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
 const DAR_URL = 'https://debates.parlamento.pt/catalogo/r3/dar/01';
@@ -134,9 +136,10 @@ const SRC = {
       'Registos do ficheiro com todos os campos vazios não são contados.'
   },
   questions: {
-    source: 'ar-requerimentos', field: 'Id, Tipo, Nr, Assunto, DataEnvio (sem ela, DtEntrada), Destinatarios[].respostas[], Ficheiro',
+    source: 'ar-requerimentos', field: 'Id, Tipo, Nr, Assunto, DataEnvio (sem ela, DtEntrada), Destinatarios[].respostas[] (dataResposta, ficheiroComTipo[]), Ficheiro',
     rule: 'Perguntas e requerimentos de que o deputado é autor (AtividadeDeputadoList[].Req[], ligados pelo Id ao ficheiro de Perguntas e Requerimentos). ' +
       'Data = DataEnvio; sem ela, DtEntrada. Assunto com espaços seguidos juntos num só. "Com resposta" = pelo menos um destinatário com resposta registada. O código ReqTipo não é mostrado: o ficheiro não tem legenda. ' +
+      ANSWER_DOCS_RULE + ' ' +
       'Perguntas que ainda não constam do ficheiro de Perguntas e Requerimentos (os dois ficheiros são publicados em momentos diferentes) mostram o assunto e a data do ficheiro Atividade dos Deputados e o tipo pelo código ReqPerTp ' +
       '(PER = Pergunta, REQ = Requerimento: correspondência sem exceções em todas as perguntas presentes nos dois ficheiros).'
   },
@@ -413,6 +416,37 @@ writeOut(path.join('deputados', 'shared.json'), {
   initiatives: sharedInitiatives,
   questions: sharedQuestions,
   ...(unreadable.length ? { flags: unreadable } : {}) // gathered by run.mjs
+}, { compact: true });
+
+// How each recipient answered (lib/respostas.mjs): every question of the file, not only current deputies', by recipient.
+// About the recipients, never the deputies: no name or count of a deputy goes in. On /deputados, folded.
+const recipients = answersByRecipient(requerimentos.data, reqNewest);
+writeOut(path.join('deputados', 'respostas.json'), {
+  generatedAt: new Date().toISOString(),
+  legislature: atividade.legislature,
+  sources: [requerimentos.receipt],
+  src: {
+    source: 'ar-requerimentos',
+    field: 'Destinatarios[] (nomeEntidade, dataEnvio, prorrogado, prazoProrrogacao, retirado, devolvido, respostas[].dataResposta), DtEntrada',
+    rule: ANSWERS_RULE
+  },
+  asOf: reqNewest,
+  rows: recipients
+}, { compact: true });
+
+// The answers' documents (PDF) of the questions on the deputy pages, by question id: a file of its own (~1 MB of long official
+// links), loaded only when a deputy's question list is opened, so shared.json stays as small as it was.
+const answerDocs = {};
+for (const qid of Object.keys(sharedQuestions)) {
+  const docs = (reqById.get(qid)?.Destinatarios ?? []).flatMap(d => answerFiles(d).map(f => ({ to: text(d.nomeEntidade), date: f.date, type: f.type, url: f.url })));
+  if (docs.length) answerDocs[qid] = docs;
+}
+writeOut(path.join('deputados', 'respostas-documentos.json'), {
+  generatedAt: new Date().toISOString(),
+  legislature: atividade.legislature,
+  sources: [requerimentos.receipt],
+  src: { source: 'ar-requerimentos', field: 'Destinatarios[] (nomeEntidade) · respostas[] (dataResposta, ficheiroComTipo[].tipo, ficheiroComTipo[].url)', rule: ANSWER_DOCS_RULE },
+  docs: answerDocs
 }, { compact: true });
 
 // The /deputados list ranks everyone by one count: the counts alone, so it never loads 230 pages.

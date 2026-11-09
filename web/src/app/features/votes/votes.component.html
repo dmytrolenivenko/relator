@@ -158,6 +158,9 @@
   @if (filtered().length > limit()) {
     <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }})</button>
   }
+
+  <!-- Outside the list (no initiative, no filter): motions, the Government programme, interpelações, elections (plenario.json). -->
+  <vp-plenary [themed]="themeOn() || noCommittee()" />
 } @else {
   <p class="empty" data-loading>A carregar…</p>
 }

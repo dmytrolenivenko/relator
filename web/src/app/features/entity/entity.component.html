@@ -178,6 +178,7 @@
                   <span class="er-what">
                     @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="b.object || ''">{{ b.object || 'Sem objeto publicado' }}</b> }
                     <small>@if (linkOf(b.counterpart); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(b.counterpart) }}</a> } @else { <span [class.quiet]="b.counterpart.removed">{{ nameOf(b.counterpart) }}</span> }@if (coSuppliers(b); as co) { {{ co }} }</small>
+                    <ng-container [ngTemplateOutlet]="erMore" [ngTemplateOutletContext]="{ $implicit: b }" />
                     @if (b.modifications; as m) { <span class="mod">{{ modText(b) }}</span> }
                   </span>
                   <span class="er-when">@if (b.date) { {{ date(b.date) }} } <small>{{ b.procedure }}</small></span>
@@ -188,6 +189,38 @@
             </ol>
             @if (modCount(v); as n) {
               <p class="section-note">{{ n }} de {{ v.biggest.length }} contratos desta lista têm modificação publicada.</p>
+            }
+          </section>
+        }
+
+        <!-- Contracts that ended by resolution, revocation, annulment or a refused visa: counted by the official term, the biggest listed -->
+        @if (t === 'terminados' && v.terminated?.contracts) {
+          @let te = v.terminated!;
+          <section aria-labelledby="ended-title">
+            <div class="section-head">
+              <h2 id="ended-title">Resolvidos ou anulados <small>{{ plural(te.contracts, 'contrato', 'contratos') }} · {{ period() }}</small><vp-info label="Sobre esta lista">Contratos cujo fim, segundo o Portal BASE, foi a resolução, a revogação, a anulação ou a recusa de visto do Tribunal de Contas, com o termo oficial. Não diz porquê nem por iniciativa de quem.</vp-info></h2>
+              <vp-src [items]="terminatedItems(te)" [title]="'Resolvidos ou anulados: ' + e.name" />
+            </div>
+            <p class="section-note">Segundo o Portal BASE. Não diz porquê nem por iniciativa de quem.</p>
+            <ul class="closing">
+              @for (x of te.terms; track x.term) { <li>«{{ x.term }}»: {{ plural(x.contracts, 'contrato', 'contratos') }}, {{ eurS(x.euros) }}.</li> }
+            </ul>
+            @if (te.rows.length) {
+              <ol class="er-list">
+                @for (b of te.rows; track b.id) {
+                  <li class="er">
+                    <span class="er-what">
+                      @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="b.object || ''">{{ b.object || 'Sem objeto publicado' }}</b> }
+                      <small>@if (linkOf(b.counterpart); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(b.counterpart) }}</a> } @else { <span [class.quiet]="b.counterpart.removed">{{ nameOf(b.counterpart) }}</span> } · {{ b.ended }}</small>
+                      <ng-container [ngTemplateOutlet]="erMore" [ngTemplateOutletContext]="{ $implicit: b }" />
+                    </span>
+                    <span class="er-when">@if (b.date) { {{ date(b.date) }} } <small>{{ b.procedure }}</small></span>
+                    <span class="er-eur">{{ eur(b.euros) }}</span>
+                    <a class="er-base" [href]="b.url" target="_blank" rel="noopener" title="Ver no Portal BASE">↗<span class="sr-only">Ver no Portal BASE (página oficial, abre noutro separador)</span></a>
+                  </li>
+                }
+              </ol>
+              @if (te.rows.length < te.contracts) { <p class="section-note">Os {{ te.rows.length }} de maior valor em que todas as partes são empresas ou organismos.</p> }
             }
           </section>
         }
@@ -254,11 +287,18 @@
   <p class="loading" data-loading>A carregar…</p>
 }
 
+<!-- A contract row's second line: the framework's own name beside its number, and the tender documents (an official link, ↗). -->
+<ng-template #erMore let-b>
+  @if (b.frameworkName || b.documents) {
+    <small class="er-more">@if (b.frameworkName) { <span [title]="b.frameworkName">Acordo-quadro {{ b.framework }}: {{ b.frameworkName }}</span> }@if (b.frameworkName && b.documents) { · }@if (b.documents) { <a [href]="b.documents" target="_blank" rel="noopener nofollow">Peças do procedimento ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a> }</small>
+  }
+</ng-template>
+
 <!-- D4 Fundos europeus: the biggest projects (PRR) and operations (PT2030) as .er rows; on a funds-only page it is the page. -->
 <ng-template #fundsTpl let-fu let-e="e">
   <section aria-labelledby="funds-title">
     <div class="section-head">
-      <h2 id="funds-title">Fundos europeus <small>{{ fundsLine(fu) }}</small><vp-info label="Sobre os fundos europeus">O que esta entidade recebeu como beneficiária do PRR (Plano de Recuperação e Resiliência, beneficiário final ou direto) e do Portugal 2030, pelo NIF, nas listas da Estrutura de Missão Recuperar Portugal e da AD&C. No PT2030 conta a parte paga pelo fundo europeu, não o custo total da operação. Contratado ou aprovado não é pago: o pago é o que já chegou.</vp-info></h2>
+      <h2 id="funds-title">Fundos europeus <small>{{ fundsLine(fu) }}</small><vp-info label="Sobre os fundos europeus">O que esta entidade recebeu como beneficiária do PRR (Plano de Recuperação e Resiliência, beneficiário final ou direto) e do Portugal 2030, pelo NIF, nas listas da Estrutura de Missão Recuperar Portugal e da AD&C. No PT2030 conta a parte paga pelo fundo europeu, não o custo total da operação. Contratado ou aprovado não é pago: o pago é o que já chegou. Prazos: as datas previstas e efetivas da lista de projetos do PRR, não a razão de uma diferença. Execução (PT2030): o custo elegível executado sobre o aprovado; pode passar de 100%, como a lista o indica. As datas do PRR são só as dos projetos que constam da lista de projetos.</vp-info></h2>
       <vp-src [items]="fundItems(e)" [title]="'Fundos europeus: ' + e.name" />
     </div>
     @if (fu.prr; as p) {
@@ -266,20 +306,24 @@
       <ol class="er-list">
         @for (x of p.top; track x.code) {
           <li class="er">
-            <span class="er-what"><b [title]="x.name || x.code">{{ x.name || x.code }}</b><small>{{ x.code }}@if (x.investment) { · investimento {{ x.investment }} }</small></span>
+            <span class="er-what"><b [title]="x.name || x.code">{{ x.name || x.code }}</b><small>{{ x.code }}@if (x.investment) { · investimento {{ x.investment }} }@if (x.project?.loan) { · empréstimo }</small>@if (projectLine(x); as l) { <small>{{ l }}</small> }</span>
             <span class="er-when">pagos {{ eurS(x.paid) }}</span>
             <span class="er-eur">{{ eurS(x.contracted) }}</span>
           </li>
         }
       </ol>
       @if (p.projects > p.top.length) { <p class="section-note">E mais {{ plural(p.projects - p.top.length, 'projeto', 'projetos') }}.</p> }
+      @if (p.timing; as t) { @if (t.late + t.overdue) {
+        <!-- F5: the dates of all its projects, as facts beside each other (no cause, no colour). -->
+        <p class="section-note">{{ timingLine(t) }}</p>
+      } }
     }
     @if (fu.pt2030; as o) {
-      <h3 class="fund-h">Portugal 2030 <small>{{ eurS(o.paid) }} pagos de {{ eurS(o.approved) }} aprovados · {{ plural(o.operations, 'operação', 'operações') }}</small></h3>
+      <h3 class="fund-h">Portugal 2030 <small>{{ eurS(o.paid) }} pagos de {{ eurS(o.approved) }} aprovados@if (o.execution != null) { · execução {{ pct(o.execution) }} } · {{ plural(o.operations, 'operação', 'operações') }}</small></h3>
       <ol class="er-list">
         @for (x of o.top; track x.code) {
           <li class="er">
-            <span class="er-what"><b [title]="x.name">{{ x.name || x.code }}</b><small>{{ x.programme }}@if (x.funds.length) { · {{ x.funds.join(' + ') }} } · {{ x.state }}</small></span>
+            <span class="er-what"><b [title]="x.name">{{ x.name || x.code }}</b><small>{{ x.programme }}@if (x.funds.length) { · {{ x.funds.join(' + ') }} } · {{ x.state }}@if (x.execution != null) { · execução {{ pct(x.execution) }} }</small></span>
             <span class="er-when">pagos {{ eurS(x.paid) }}</span>
             <span class="er-eur">{{ eurS(x.approved) }}</span>
           </li>

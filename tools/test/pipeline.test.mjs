@@ -196,6 +196,35 @@ test('entities v1.2: a listed contract carries its modifications by the B10 rule
   assert.ok(pages.get(BODY_6).sources.includes('base-mod-2025:ccc'));
 });
 
+test('entities: framework name and tender documents on a row; price-only share of competitive euros; resolved and annulled contracts', () => {
+  const buyer = `${BODY_6} - Município de Exemplo`;
+  const cs = [
+    [contract({ idcontrato: '1', adjudicante: buyer, precoContratual: 4000, TipoCriterioAdjudicacao: 'Monofator', linkPecasProc: 'https://www.acingov.pt/x?id=1', tipoFimContrato: 'Resolução do Contrato' }), 2025],
+    [contract({ idcontrato: '2', adjudicante: buyer, precoContratual: 1000, TipoCriterioAdjudicacao: 'Melhor relação qualidade – preço', linkPecasProc: 'javascript:alert(1)' }), 2025],
+    [contract({ idcontrato: '3', adjudicante: buyer, precoContratual: 500, TipoCriterioAdjudicacao: null, tipoFimContrato: 'Revogação do Contrato' }), 2026],          // no criterion: out of the share
+    [contract({ idcontrato: '4', adjudicante: buyer, precoContratual: 300, tipoprocedimento: 'Ajuste Direto Regime Geral', TipoCriterioAdjudicacao: 'Monofator' }), 2026], // direct award: out
+    [contract({ idcontrato: '5', adjudicante: buyer, precoContratual: 200, TipoCriterioAdjudicacao: 'Monofator', numAcordoQuadro: 'AQ-9', DescrAcordoQuadro: 'AQ de &amp; papel',
+      tipoprocedimento: 'Ao abrigo de acordo-quadro (art.º 258.º)', tipoFimContrato: 'O cumprimento, a impossibilidade definitiva e todas as restantes causas de extinção das obrigações reconhecidas pelo direito civil' }), 2026], // framework: out
+    [contract({ idcontrato: '6', adjudicante: buyer, adjudicatarios: `${PERSON_2} - Pessoa Inventada`, precoContratual: 50, tipoFimContrato: 'Anulado ou Declarado Nulo' }), 2026] // counted, never listed
+  ];
+  const { pages } = collect(cs).finish(keys);
+  const b = pages.get(BODY_6).buyer;
+  assert.deepEqual([b.priceOnly.contracts, b.priceOnly.ofContracts, b.priceOnly.euros, b.priceOnly.ofEuros], [1, 2, 4000, 5000]); // 1 and 2 only
+  const rows = Object.fromEntries(b.biggest.map(r => [r.id, r]));
+  assert.equal(rows['1'].documents, 'https://www.acingov.pt/x?id=1');
+  assert.equal(rows['2'].documents, undefined);                  // not an http(s) address: never linked
+  assert.deepEqual([rows['5'].framework, rows['5'].frameworkName], ['AQ-9', 'AQ de & papel']);
+  assert.equal(rows['1'].ended, 'Resolução do Contrato');
+  assert.equal(rows['5'].ended, undefined);                      // the ordinary end is not a termination
+  const t = b.terminated;
+  assert.deepEqual(t.terms.map(x => [x.term, x.contracts]), [['Resolução do Contrato', 1], ['Revogação do Contrato', 1], ['Anulado ou Declarado Nulo', 1]]); // ties: more euros first
+  assert.equal(t.contracts, 3);
+  assert.deepEqual(t.rows.map(r => r.id), ['1', '3']);           // the contract with a person is counted, not listed
+  assert.ok(t.src.rule.includes('tipoFimContrato'));
+  assert.equal(pages.get(COMPANY_A).supplier.terminated.contracts, 2);
+  assert.equal(pages.get(COMPANY_A).supplier.priceOnly, undefined); // a seller does not choose how it is chosen
+});
+
 test('entities: R19 takedown removes the page, the counterpart rows, the top-10 name and the index entry', () => {
   const buyer = `${BODY_6} - Município de Exemplo`;
   const cs = [1, 2, 3].map(i => [contract({ idcontrato: String(i), adjudicante: buyer, adjudicatarios: `${COMPANY_A} - Alfa, Lda`, precoContratual: 1000 * i }), 2025]);

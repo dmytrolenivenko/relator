@@ -1,7 +1,7 @@
 /**
  * constants.mjs — relator.pt
  *
- * Every threshold, list and flag of the Dinheiro build (docs/build-spec-dinheiro.md, rule R13), each with where
+ * Every threshold, list and flag of the Dinheiro build (docs/dinheiro/build-spec.md, rule R13), each with where
  * the number comes from. Nothing here is read from a file at run time: a value changes only by editing this file,
  * and the build prints the ones it used into derived/index.json (`constants`), so a figure can be tied to them.
  * "Measured" = counted on the real Portal BASE zips of 18 Oct 2026 by the verifier (001), unless a date says otherwise.
@@ -28,6 +28,9 @@ export const TENDERS_PREVIOUS_YEAR_UNTIL_DAY = 182;
 export const TENDERS_MAX_UNREADABLE = 0.01;
 // Fewer open tenders than this means the feed broke, not that the State stopped buying (measured 917 open on 26 Oct 2026).
 export const TENDERS_MIN_OPEN = 100;
+// T8: a buyer's median days for proposals is shown only over at least this many of its procedures (measured 1 Nov 2026: median 14
+// days nationally, p10 6, p90 30, over 21 575 procedure notices of 2026).
+export const TENDERS_WINDOW_MIN = 10;
 
 /* ---------- D4: EU funds (stage of tools/derived.mjs, lib/fundos.mjs) ---------- */
 // PRR roles counted as money received. Each project's money is listed twice, once for its intermediary (who pays it on) and once for
@@ -51,6 +54,10 @@ export const BASE_YEARS = [2022, 2023, 2024, 2025, 2026];
 export const DISPLAY_YEARS = [2024, 2025, 2026];
 // Pages, Agenda and Raio-X totals use these (spec §1).
 export const PAGE_YEARS = [2025, 2026];
+// Modifications (B10, B12): every contract year read, so the older, mostly finished contracts count too (a contract of 2024 can still
+// be modified). One modcontrats<year>.json per year; measured 1 Nov 2026: 2022 10,646 rows on 7,071 contracts, 2023 13,775 on 8,959,
+// every one of them in that year's contracts file.
+export const MODIFICATION_YEARS = BASE_YEARS;
 
 /* ---------- Who gets a page (R4, R8b) ---------- */
 // A NIF starting with one of these (and with a valid check digit) is a company or a public body: it may get a page.
@@ -65,6 +72,16 @@ export const PAGE_TOP_COUNTERPARTS = 100;
 export const PAGE_TOP_CONTRACTS = 10;
 /** Legal grounds of direct awards listed on a buyer page (D3.4, v1.1); the rest go into one closing line. */
 export const PAGE_TOP_GROUNDS = 10;
+// How a contract ended (tipoFimContrato), as the file writes it. These five mark a contract that did not end by being carried out: they
+// are counted and listed on the pages with the official words (measured 1 Nov 2026: 1,589 contracts of 2022, 1,464 of 2023, 1,275 of 2024,
+// 970 of 2025, 270 of 2026). The ordinary end is the other known value; anything else stops the build (a new term would be lost).
+export const TERMINATION_TERMS = [
+  'Resolução do Contrato', 'Revogação do Contrato', 'Anulado ou Declarado Nulo',
+  'Contrato Anulado, Declarado Nulo ou Objecto de Recusa de Visto', 'Objeto de recusa de visto do Tribunal de Contas'
+];
+export const TERMINATION_ORDINARY = 'O cumprimento, a impossibilidade definitiva e todas as restantes causas de extinção das obrigações reconhecidas pelo direito civil';
+// Contracts ended that way, listed per page side (biggest first); the rest are counted by term.
+export const PAGE_TOP_TERMINATED = 10;
 export const RECENT_DAYS = 60;      // "recent" contracts of a page (M4)
 export const RECENT_CAP = 30;
 
@@ -105,7 +122,7 @@ export const N_BUYER_BASE_RATE = 10;         // a buyer-specific base rate (late
 export const MIN_PROCEDURES_PERCENT = 10;    // B7: a single-bidder percentage needs at least 10 procedures
 export const MIN_CONTRACTS_FEW = 100;        // Raio-X: "poucos contratos (N)" under 100 (23 municípios)
 
-/* ---------- Categorias (plano-dinheiro M1, free part): one page per CPV division ---------- */
+/* ---------- Categorias (docs/dinheiro/plano.md M1, free part): one page per CPV division ---------- */
 export const CATEGORY_YEAR = 2025;            // the year a category's lists, concentration and pairs speak of: the last full year
 export const CATEGORY_TOP = 10;               // companies and bodies listed per side, by amount (R16)
 export const CATEGORY_BIGGEST = 5;            // biggest contracts listed per category
@@ -142,7 +159,7 @@ export const B6_SUCCESSOR_WINDOW_DAYS = 365; // a successor is signed in (planne
 // B10: modifications.
 export const B10_MODIFICATION_EXCEEDS_FACTOR = { num: 3, den: 2 }; // "above +50%": strict > 1.5 × the original price
 
-// B11–B15 (docs/build-spec-dinheiro-addendum-b11-b14.md). Measured on the zips of 23 Oct 2026 unless said otherwise.
+// B11–B15 (docs/dinheiro/build-spec-b11-b16.md). Measured on the zips of 23 Oct 2026 unless said otherwise.
 export const B11_LAG_DAYS = 20;              // "published more than 20 days after signing": the same cut the freshness line prints (36% in 2025)
 export const B12_FIRST_WITHIN_DAYS = 90;     // first modification within 90 days of signing
 export const B12_TERM_DOUBLE = { num: 2, den: 1 }; // "more than doubled": strict > 2 × the original term
@@ -155,6 +172,23 @@ export const B13_BUCKETS = [
 // B14: a term beyond 30 years (10,950 days) is its own line: 133 of 656,871 contracts of 2024–2026 are above it, and one reads 365,744,304 days.
 export const B14_TERM_MAX_DAYS = 10_950;
 export const B14_YEARS_SHOWN = 8;            // end years listed one by one from the data's year; later ends in one line
+// B14, the reported close (dataFechoContrato) against the planned end. Filled on 39.7% of the contracts of 2022, 25.3% of 2024,
+// 20.5% of 2025 (1 Nov 2026): only the contracts that report one are compared, and the share that do is printed beside it.
+// "Mais de 30 dias depois" = close − planned end > 30 days: 37.7% of the 48,818 contracts of 2025 with both dates.
+export const B14_CLOSE_LATE_DAYS = 30;
+// B16: how the winner was chosen (TipoCriterioAdjudicacao, filled on 99.1% of the contracts of 2025). The file writes the two CCP modalities
+// (art. 74.º) under two spellings each: the current one and the one of older notices. Any other value stops the build (a new spelling
+// would otherwise fall out of both counts). Measured 1 Nov 2026, 2025, contracts with competition (no direct award): Multifator 15,464
+// (11.4%) holding 40.9% of the euros.
+// Not a contest, whatever the procedure is called: «Contratação excluída» (outside the CCP), «Setores especiais – isenção» (an exemption) and
+// «Ao abrigo de acordo-quadro» (a call-off; some carry no framework number). B16 and the buyer pages leave them out, next to direct awards and
+// framework contracts (QA audit, 8 Nov 2026: in 2025, 15,155 + 1,412 + 34 of 98,217 contracts, 1.26 mil M€; the rest is concurso público,
+// consulta prévia, concurso limitado, negociação…).
+export const NON_COMPETITIVE_PROCEDURE = /contrata[cç][aã]o exclu[ií]da|isen[cç][aã]o|ao abrigo de acordo-quadro/i;
+export const AWARD_CRITERIA = [
+  { key: 'price', label: 'Só preço ou custo (monofator)', values: ['Monofator', 'Preço ou custo'] },
+  { key: 'multi', label: 'Vários fatores (multifator)', values: ['Multifator', 'Melhor relação qualidade – preço'] }
+];
 // B15: the 90 days before a general local election, against the same calendar days of the one and two years before.
 export const ELECTION_WINDOW_DAYS = 90;
 export const ELECTION_COMPARE_YEARS = [1, 2];
@@ -197,6 +231,7 @@ export const STOP = {
   negativeLagShare: 0.01,           // B11: contracts published before they were signed, at most 1% of a year (measured below; reported, never hidden)
   unmatchedModificationShare: 0.01, // B12: modified contracts absent from the contracts file, at most 1%
   b13UsedShare: [0.5, 1],           // B13: comparable procedures (price, base price and a bidder with a NIF) among single-contract tenders; 2025: 46,749 of 66,418 = 70%
+  noCriterionShare: 0.05,           // B16: contracts with competition (no framework) and no award criterion, at most 5% of a shown year (1 Nov 2026: 2024 1.8%, 2025 0.9%, 2026 0.6%; 2022 had ~10%)
   coreFields: ['idcontrato', 'adjudicante', 'precoContratual', 'dataCelebracaoContrato', 'prazoExecucao', 'tipoprocedimento'],
   entityJsonKb: 150, districtShardMbGzip: 0.7
 };
@@ -205,13 +240,12 @@ export const STOP = {
 export const RETENTION_DAYS = 90;
 export const TAKEDOWN_FILE = 'tools/takedown.json';
 // Bump when a rule changes the numbers: a published derived/ built under an older version is rebuilt at once.
-export const DERIVED_RULES_VERSION = 11; // 11: a page also for 1 M€ or more in contracts (PAGE_MIN_EUROS), however few; 10: EU funds (D4) on the entity pages, funds-only pages for recipients without contracts, fundos.json, two fund columns in entidades-lista.json; 9: agenda/painel.json (cross-filter cells + biggest contracts); 8: agenda/index.json outlook gains pairs (who buys from whom), months (when it ends, by award kind) and a kinds count per district; 7: B11–B15 (publication, modifications over time, discount by bidders, committed future, local elections); 6: entidades-lista.json, entity ending/topCategories/buyerType; 5: agenda/perfis.json (buyer type, buyer history, holder volume); 4: agenda/index.json outlook (O meu mercado before a choice); 3: categorias.json (one market per CPV division); 2: grounds of direct awards (v1.1), modifications on rows (v1.2), supplier direct-award share
+export const DERIVED_RULES_VERSION = 14; // 14: reads the 8 Nov 2026 shape of the BASE contracts (parties as objects, CPV list, criterion per lot), B16 and the buyer tile count contests only (not «Contratação excluída», isenções, acordo-quadro), lots with different criteria apart, framework name filtered for personal data; 13: B10/B12 read the modifications of every contract year (2022–26), B14 compares the reported close with the planned end, B16 (award criterion), entity pages gain the framework's name, the tender documents link, the price-only share of a buyer's competitive euros and the contracts resolved, revoked or annulled; contracts.mjs retired; 12: EU funds carry PRR project dates, amounts and loans (F5–F6), PT2030 eligible cost executed (F7), PRR by head office on municipios.json (F8); 11: a page also for 1 M€ or more in contracts (PAGE_MIN_EUROS), however few; 10: EU funds (D4) on the entity pages, funds-only pages for recipients without contracts, fundos.json, two fund columns in entidades-lista.json; 9: agenda/painel.json (cross-filter cells + biggest contracts); 8: agenda/index.json outlook gains pairs (who buys from whom), months (when it ends, by award kind) and a kinds count per district; 7: B11–B15 (publication, modifications over time, discount by bidders, committed future, local elections); 6: entidades-lista.json, entity ending/topCategories/buyerType; 5: agenda/perfis.json (buyer type, buyer history, holder volume); 4: agenda/index.json outlook (O meu mercado before a choice); 3: categorias.json (one market per CPV division); 2: grounds of direct awards (v1.1), modifications on rows (v1.2), supplier direct-award share
 export const FLAGS = {
-  refresh: 'VP_DERIVED_REFRESH',    // =1 rebuilds even when derived/ is as new as contratos/
+  refresh: 'VP_DERIVED_REFRESH',    // =1 rebuilds even when derived/ was already built this month
   sioe: 'VP_SIOE',                  // =0 skips the SIOE export (on by default: the licence answer is not awaited, user 22 Oct 2026)
   outDir: 'VP_DERIVED_DIR',         // where derived/ is written (default web/public/derived)
-  key: 'VP_DERIVED_KEY',            // the cache key of the CI job: derived/ restored under the same key is as new as it can be (exit 3)
-  standalone: 'VP_DERIVED_STANDALONE' // =1 (the test site, which does not run contracts.mjs): zips differing from the committed contratos/ only warn
+  key: 'VP_DERIVED_KEY'             // the cache key of the CI job: derived/ restored under the same key is as new as it can be (exit 3)
 };
 
 /* ---------- Raio-X (M5): subsector code prefixes of SIOE, never the label text ---------- */

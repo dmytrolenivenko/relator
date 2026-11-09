@@ -43,8 +43,7 @@ jobs:
         run: npm test
 
       # The pages built from the Portal BASE zips (web/public/derived, not committed). The test site has its own cache (a branch's caches are
-      # not shared with release): the first run is slow, later ones of the same month hit it. It does not run contracts.mjs, so the zips may be
-      # newer than the committed /contratos: that only warns here (VP_DERIVED_STANDALONE).
+      # not shared with release): the first run is slow, later ones of the same month hit it.
       - name: '3/8 · Work out the monthly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
@@ -55,13 +54,15 @@ jobs:
         with:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
+          # Nothing for this exact key (a new month, new rules): start from the newest older derived/ instead of from nothing. derived.mjs still
+          # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build step finds, not an empty folder.
+          restore-keys: derived-v
 
       - name: '4/8 · Build derived pages (company pages, Agenda, Barómetro; slow on a cache miss)'
         id: derived
         run: node --max-old-space-size=4096 tools/derived.mjs || [ $? -eq 3 ]
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
-          VP_DERIVED_STANDALONE: '1'
           VP_DERIVED_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
 
       # The AI summaries (E3) are made only by the live site's daily run (deploy-prod.yml, the only place with the API key) and committed
@@ -78,6 +79,14 @@ jobs:
           else
             rm -f web/public/data/resumos.json.new
             echo "::warning title=Resumos::relator.pt/data/resumos.json not available; the test site builds with the summaries committed in master (or none)."
+          fi
+
+      - name: '5/8 · Check the derived pages exist'
+        id: dcheck
+        run: |
+          if [ ! -s web/public/derived/index.json ] || [ ! -s web/public/derived/barometro.json ]; then
+            echo "::error title=derived pages missing::web/public/derived has no index.json/barometro.json: tools/derived.mjs produced nothing and no earlier build was in the cache."
+            exit 1
           fi
 
       - name: '5/8 · Build the site (Angular)'

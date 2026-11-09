@@ -24,7 +24,7 @@ type Order = 'value' | 'code';
  * One value per category, as the Parlamento's ranked lists (.rank-list): the name with a line of detail, a bar, the value big
  * on the right. Largest first by default, or by CPV code ("Ordenar por", the site's .choice); ten rows, then "Mostrar todas".
  * The bars rise when first seen and glide when a switch changes what they count (core/auto-reveal.service.ts).
- * The categories are CPV divisions, never named bodies or companies (docs/build-spec-dinheiro.md, rule 4). A division (2-digit code)
+ * The categories are CPV divisions, never named bodies or companies (docs/dinheiro/build-spec.md, rule 4). A division (2-digit code)
  * opens in place, as an accordion (vp-category-inline): its answers, who sells, who buys, its biggest contracts.
  */
 @Component({
@@ -85,7 +85,7 @@ type Order = 'value' | 'code';
     .trk { grid-area: bar; position: relative; display: block; height: 10px; border-radius: 3px; background: var(--band); }
     .trk .fill { position: absolute; inset: 0 auto 0 0; display: block; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
     .trk .tick { position: absolute; top: -5px; width: 3px; height: 20px; border-radius: 1px; background: var(--ink); transition: left var(--move); }
-    .rank-row:hover .fill { background: var(--green); }
+    .rank-row:hover .fill { background: var(--amount-strong); }
     .rank-value { font-size: 18px; }
     .few { grid-column: bar / -1; font-size: 13px; color: var(--muted); }
     @media (max-width: 560px) {

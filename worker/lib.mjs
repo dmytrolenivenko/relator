@@ -2,7 +2,7 @@
  * worker/lib.mjs — relator.pt
  *
  * The only server code of the site: two POST endpoints that count what is read and take a line of feedback
- * (docs/build-spec-dinheiro.md §12). Everything else is served by the static assets, as before (run_worker_first is only /api/*).
+ * (docs/dinheiro/build-spec.md §12). Everything else is served by the static assets, as before (run_worker_first is only /api/*).
  *
  * What is stored per event: the event name, the page path and the DAY. Never: IP, user agent, referrer, cookies, a visitor or session id,
  * anything that links two visits, or the text of a search (only the NIF of the page found, or "(sem resultado)"). This code never reads

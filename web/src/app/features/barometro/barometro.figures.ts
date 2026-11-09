@@ -2,7 +2,7 @@ import { BarometroFile } from '../../core/models/derived.models';
 import { MiniViz } from '../../shared/mini-viz.component';
 import { MONTHS, dec, eurM, eurN, isAll, nf, pct, ptDate, share } from './barometro.util';
 
-export type FigureId = 'B1' | 'B2' | 'B3' | 'B4' | 'B6' | 'B7' | 'B8' | 'B9' | 'B10' | 'B11' | 'B12' | 'B13' | 'B14' | 'B15';
+export type FigureId = 'B1' | 'B2' | 'B3' | 'B4' | 'B6' | 'B7' | 'B8' | 'B9' | 'B10' | 'B11' | 'B12' | 'B13' | 'B14' | 'B15' | 'B16';
 
 /** The figures in page order: the id, its address (?figura=b1), a name of a few words, and one line on what it measures. (B5 was dropped.) */
 export const FIGURES: { id: FigureId; slug: string; name: string; about: string }[] = [
@@ -19,6 +19,7 @@ export const FIGURES: { id: FigureId; slug: string; name: string; about: string 
   { id: 'B12', slug: 'b12', name: 'Quando os contratos mudam', about: 'Dias até à primeira modificação e prazos que mudaram.' },
   { id: 'B13', slug: 'b13', name: 'Desconto sobre o preço base', about: 'O desconto sobre o preço base, por número de concorrentes indicados.' },
   { id: 'B14', slug: 'b14', name: 'Contratos a terminar nos próximos anos', about: 'O preço total dos contratos que ainda estão a decorrer.' },
+  { id: 'B16', slug: 'b16', name: 'Como se escolhe o vencedor', about: 'Contratos escolhidos só pelo preço ou por vários fatores, em número e em valor.' },
   { id: 'B15', slug: 'b15', name: 'Municípios antes das eleições', about: 'Contratos dos municípios antes das eleições autárquicas e nos mesmos dias de outros anos.' }
 ];
 
@@ -271,6 +272,22 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
         viz: { kind: 'cols', axis: [String(a.byYear[0].year), String(a.byYear.at(-1)!.year)], cols: a.byYear.map(v => ({ h: 100 * v.euros / max, tone: v.year === next ? 'hi' as const : 'dim' as const, title: `${v.year}: ${eurM(v.euros)}` })) }
       };
     }
+    case 'B16': {
+      const b = it.B16, y = b ? yearOf(b.years) : 2025, a = b?.values.find(v => v.year === y && isAll(v.division));
+      if (!b || !a) return null;
+      const n = a.price.n + a.multi.n, e = a.price.euros + a.multi.euros;
+      if (!n) return null;
+      return {
+        big: pct(a.multi.euros, e),
+        short: `do valor escolhido por vários fatores, ${y}`,
+        info: `Nos contratos adjudicados em concurso em ${y} (sem ajuste direto, acordo-quadro, contratação excluída nem isenção dos setores especiais) que indicam o critério, ${eurM(a.multi.euros)} de ${eurM(e)} foram adjudicados por vários fatores (multifator), em ${nf(a.multi.n)} de ${nf(n)} contratos (${pct(a.multi.n, n)}). Os outros, só pelo preço ou custo (monofator).`,
+        text: `do valor dos contratos adjudicados em concurso em ${y} foi adjudicado por vários fatores, em ${pct(a.multi.n, n)} dos contratos; o resto só pelo preço.`,
+        viz: { kind: 'rows', rows: [
+          { label: 'Valor', pct: share(a.multi.euros, e), text: pct(a.multi.euros, e) },
+          { label: 'Contratos', pct: share(a.multi.n, n), text: pct(a.multi.n, n) }
+        ] }
+      };
+    }
     case 'B15': {
       const b = it.B15, e = b?.elections.at(-1), w = e?.windows;
       if (!b || !e || !w || w.length < 2) return null;
@@ -300,8 +317,8 @@ export interface Topic { key: string; label: string; about: string; ids: FigureI
 export const TOPICS: Topic[] = [
   { key: 'direto', label: 'Sem concurso', ids: ['B2', 'B1'],
     about: 'Que parte se compra sem concurso, e quantos contratos ficam logo abaixo de 20 000 €.' },
-  { key: 'concorrentes', label: 'Concorrentes', ids: ['B7', 'B13'],
-    about: 'Quantas empresas concorrem, e o desconto sobre o preço base com cada número de concorrentes.' },
+  { key: 'concorrentes', label: 'Concorrentes', ids: ['B7', 'B13', 'B16'],
+    about: 'Quantas empresas concorrem, o desconto sobre o preço base com cada número de concorrentes, e se o vencedor é escolhido só pelo preço.' },
   { key: 'modificacoes', label: 'Depois de assinar', ids: ['B10', 'B12'],
     about: 'Contratos que mudam de preço ou de prazo depois de assinados, e quando.' },
   { key: 'renovacao', label: 'Quando acabam', ids: ['B6', 'B9'],

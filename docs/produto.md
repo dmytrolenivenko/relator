@@ -11,7 +11,7 @@ written here, or in the three documents below, is not decided.
 | How is it built? | [`arquitetura.md`](arquitetura.md): pipeline, site, design rules, the backend |
 | How is every value proved? | [`verificabilidade.md`](verificabilidade.md) |
 
-Competitors last checked: **28 Oct 2026** (re-check monthly and update this date). Full comparison with oparlamento.pt: [`concorrente-oparlamento.md`](concorrente-oparlamento.md).
+Competitors last checked: **28 Oct 2026** (re-check monthly and update this date). The full comparison with oparlamento.pt (`concorrente-oparlamento.md`) was removed on 2026-11-09; see git history.
 
 ---
 
@@ -150,7 +150,7 @@ Footer only:  Para empresas  →  /empresas: a landing page, a real sample repor
   interviews, nothing more.
 - **`/empresas` is live, footer link only (user, 22 Oct 2026).** It lists what a company can use today, each as the
   question it answers (Agenda, company and buyer pages, Seguir, Barómetro, JSON and embeds), the planned free releases
-  without dates (`plano-dinheiro.md` §8b), a search box for "your own page", and the feedback box. No packs, no prices,
+  without dates (`dinheiro/plano.md` §8b), a search box for "your own page", and the feedback box. No packs, no prices,
   no sign-up: everything is free until tested.
 - **Open question:** whether the paid side sells as "Relator" or under its own name. The `/empresas` page is where it
   is tested: same address, the name shown can change.
@@ -222,7 +222,7 @@ publishing. Lobbying is a **2027** feature: nothing sold today depends on it. De
 
 ## 7. What comes next
 
-**Rewritten 22 Oct 2026 after the Dinheiro planning rounds** (details: [`plano-dinheiro.md`](plano-dinheiro.md), [`problemas-a-resolver.md`](problemas-a-resolver.md), [`produto-radar.md`](produto-radar.md)). Principles: everything free until tested; build what
+**Rewritten 22 Oct 2026 after the Dinheiro planning rounds** (details: [`dinheiro/plano.md`](dinheiro/plano.md), [`dinheiro/negocio.md`](dinheiro/negocio.md)). Principles: everything free until tested; build what
 people need, then sell; current picture, not history; no claim we cannot receipt.
 
 **Now, in this order:**
@@ -232,11 +232,11 @@ people need, then sell; current picture, not history; no claim we cannot receipt
 2. **The Barómetro**: monthly, automatic, market-wide insights (flagship: "A parede dos €20 mil"), each re-computed
    independently before it is published.
 3. **Dinheiro v1**: a page per company and public body (20,003), citable (Como citar, JSON), with the privacy-safe analytics and the
-   one-question feedback form that tell us what people need. It also carries the cheapest test of the bet that could turn this into a product: an "É a sua empresa?" button that only counts clicks (supplier discovery, `problemas-a-resolver.md` §7).
+   one-question feedback form that tell us what people need. It also carries the cheapest test of the bet that could turn this into a product: an "É a sua empresa?" button that only counts clicks (supplier discovery, `dinheiro/negocio.md` §4).
 4. **Raio-X do município** and **Agenda de contratos** (as a page you visit), once 001's sizing is in.
 5. **The new menu** (Parlamento · Dinheiro · Sobre, Vota tu hub), with Para empresas only once there is something to sell.
 6. **Learn**: ten conversations (5 small service companies, 3 associations, 2 journalists), showing real samples; review 3
-   months after launch (see `produto-radar.md` §0).
+   months after launch (see `dinheiro/negocio.md` §1).
 
 **Parked or cut:** history features, paid packs, the weekly leads email (killed by the data), head-to-head (kept in mind), lobbying
 meetings and the Diário da República join (no official key or format), plain tender alerts.

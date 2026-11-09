@@ -7,6 +7,7 @@ import { CheckedTagComponent } from '../../core/provenance/checked-tag.component
 import { BudgetService } from '../../core/budget.service';
 import { VotesService } from '../../core/votes.service';
 import { VoteCardComponent } from '../votes/vote-card.component';
+import { JointComponent } from '../initiatives/joint.component';
 import { PercursoComponent } from '../initiatives/percurso.component';
 import { ResumoComponent } from '../initiatives/resumo.component';
 import { FLAGS } from '../../core/flags/flag-catalog';
@@ -17,7 +18,7 @@ import { FlagTextComponent } from '../../core/flags/flag-text.component';
 @Component({
   selector: 'vp-vote',
   standalone: true,
-  imports: [RouterLink, VoteCardComponent, CheckedTagComponent, FlagTextComponent, PercursoComponent, ResumoComponent],
+  imports: [RouterLink, VoteCardComponent, CheckedTagComponent, FlagTextComponent, JointComponent, PercursoComponent, ResumoComponent],
   template: `
     @if (file(); as f) {
       @if (vote(); as v) {
@@ -29,6 +30,8 @@ import { FlagTextComponent } from '../../core/flags/flag-text.component';
         }
         <!-- The initiative's whole route: this vote is one step of it. -->
         @if (v.stage) { <vp-percurso [iniId]="v.iniId" [stage]="v.stage" [shownVote]="v.id" /> }
+        <!-- The initiatives debated together with this one (often voted the same day); nothing when the file lists none. -->
+        <vp-joint [iniId]="v.iniId" />
         @if (isBudget()) {
           <p class="same"><a routerLink="/orcamento">Ver o Orçamento do Estado</a></p>
         }

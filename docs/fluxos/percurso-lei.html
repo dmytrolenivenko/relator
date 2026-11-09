@@ -1,0 +1,1824 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- @@TITLE -->
+<title>Route of a Law</title>
+<!-- /@@TITLE -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+<style>
+/* Data-flow page. Fixed design: do not edit per diagram. Only the @@ regions in the body and the FLOW object change. */
+/* Neutral greys everywhere. The only colour is the node TYPE (stripe + label), kept low-saturation. */
+:root {
+  --bg: #f4f4f3; --surface: #ffffff; --ink: #26282b; --muted: #6a6d71; --line: #dcdddf; --edge: #b0b3b7;
+  --band: #efefee; --hl: #3e4a57; --hl-edge: #3e4a57; --hl-soft: #eceef1;
+  /* node types */
+  --t-ui: #6c7f94; --t-api: #8a7d69; --t-cs: #6b8270; --t-db: #a3885a; --t-proc: #9c7563;
+  --t-queue: #847596; --t-ext: #7c7c7c; --t-file: #8f8a7f; --t-config: #6f8a8a; --t-script: #858c63; --t-other: #8d9096;
+  --p-start: #3e4a57; --p-end: #3e4a57; --p-new: #5b7a5b; --p-changed: #8a7240; --p-removed: #8a5a52;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #18191b; --surface: #1f2023; --ink: #e2e3e5; --muted: #9a9da2; --line: #303236; --edge: #54575c;
+  --band: #1c1d20; --hl: #c3cbd4; --hl-edge: #c3cbd4; --hl-soft: #2a2e34;
+  --t-ui: #9fb0c3; --t-api: #c2b49c; --t-cs: #9fb7a4; --t-db: #d1b582; --t-proc: #c9a08d;
+  --t-queue: #b4a6c6; --t-ext: #a8a8a8; --t-file: #bcb6aa; --t-config: #9cbcbc; --t-script: #b8bf91; --t-other: #a9acb2;
+  --p-start: #c3cbd4; --p-end: #c3cbd4; --p-new: #9fbf9f; --p-changed: #cfb57d; --p-removed: #cf9a92; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #18191b; --surface: #1f2023; --ink: #e2e3e5; --muted: #9a9da2; --line: #303236; --edge: #54575c;
+  --band: #1c1d20; --hl: #c3cbd4; --hl-edge: #c3cbd4; --hl-soft: #2a2e34;
+  --t-ui: #9fb0c3; --t-api: #c2b49c; --t-cs: #9fb7a4; --t-db: #d1b582; --t-proc: #c9a08d;
+  --t-queue: #b4a6c6; --t-ext: #a8a8a8; --t-file: #bcb6aa; --t-config: #9cbcbc; --t-script: #b8bf91; --t-other: #a9acb2;
+  --p-start: #c3cbd4; --p-end: #c3cbd4; --p-new: #9fbf9f; --p-changed: #cfb57d; --p-removed: #cf9a92; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15.5px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1480px; margin: 0 auto; padding: 32px 16px 72px; }
+@media (min-width: 720px) { .wrap { padding-inline: 28px; } }
+.meta { font: 500 12px var(--mono); color: var(--muted); margin-bottom: 10px; padding-right: 260px; }
+h1 { font: 600 clamp(26px, 3.6vw, 34px)/1.15 var(--sans); letter-spacing: -.015em; margin: 0 0 10px; text-wrap: balance; }
+h2 { font: 600 21px/1.25 var(--sans); letter-spacing: -.01em; margin: 0 0 12px; text-wrap: balance; }
+h3 { font: 600 16px/1.3 var(--sans); margin: 16px 0 6px; }
+.lede { max-width: 78ch; color: var(--muted); margin: 0 0 20px; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+.wrap a, .tip a { color: var(--hl); text-underline-offset: 2px; }
+.err { background: var(--surface); border: 1px solid var(--p-removed); border-left-width: 4px; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font: 13px/1.5 var(--mono); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend svg { overflow: visible; }
+
+.walk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; }
+.walk[hidden] { display: none; }
+.walk .wk { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.walk button { font: 500 13px var(--sans); color: var(--ink); background: var(--band); border: 1px solid var(--line); border-radius: 7px; padding: 4px 12px; cursor: pointer; }
+.walk button:hover, .walk button:focus-visible { border-color: var(--hl); outline: none; }
+.walk button:disabled { opacity: .45; cursor: default; }
+.walk .wtext { flex: 1 1 320px; min-width: 0; }
+.walk .wtext .wnote { color: var(--muted); display: block; }
+
+.canvas { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+.canvas svg { display: block; width: 100%; height: auto; color: var(--ink); }
+figure { margin: 0; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 10px; max-width: 95ch; }
+.hint { font-size: 13px; color: var(--muted); }
+
+/* SVG */
+.band { fill: var(--band); }
+.lane-h { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; fill: var(--muted); }
+.lane-n { font: 600 10px var(--mono); fill: var(--muted); opacity: .7; }
+.zone-h { font: 500 11px var(--mono); letter-spacing: .05em; fill: var(--muted); }
+.boundary { stroke: var(--muted); stroke-dasharray: 5 6; stroke-width: 1; opacity: .7; }
+.node { cursor: pointer; transition: opacity .2s; outline: none; }
+.node rect.box { fill: var(--surface); stroke: var(--line); stroke-width: 1.2; }
+.node .t { font: 500 12px var(--mono); fill: var(--ink); }
+.node .s { font: 400 11px var(--sans); fill: var(--muted); }
+.node .ty { font: 500 9.5px var(--mono); letter-spacing: .02em; }
+.node.legacy rect.box, .node.removed rect.box { stroke-dasharray: 4 3; }
+.node.legacy .t, .node.legacy .s, .node.removed .t, .node.removed .s { opacity: .6; }
+.node:hover rect.box, .node:focus-visible rect.box { stroke: var(--hl); stroke-width: 1.8; }
+.pill rect { fill: var(--surface); stroke-width: 1; }
+.pill text { font: 600 9px var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.edge { fill: none; stroke: var(--edge); stroke-width: 1.25; transition: opacity .2s; }
+.edge.async { stroke-dasharray: 5 4; }
+.ah { fill: var(--edge); }
+.ah-hl { fill: var(--hl-edge); }
+.elabel { font: 500 11px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; display: none; }
+.elabel.rest { display: block; }
+.stepb circle { fill: var(--surface); stroke: var(--edge); stroke-width: 1.1; }
+.stepb text { font: 600 10px var(--mono); fill: var(--muted); }
+svg.focus .node:not(.hl) { opacity: .28; }
+svg.focus .edge:not(.hl):not(.done) { opacity: .12; }
+svg.focus .stepb:not(.hl):not(.done) { opacity: .2; }
+svg.focus .elabel.rest:not(.hl) { display: none; }
+svg.focus .edge.hl { stroke: var(--hl-edge); stroke-width: 2; }
+svg.focus .edge.done { stroke: var(--hl-edge); stroke-width: 1.4; opacity: .4; }
+svg.focus .elabel.hl { display: block; fill: var(--ink); }
+svg.focus .stepb.hl circle { fill: var(--hl); stroke: var(--hl); }
+svg.focus .stepb.hl text { fill: var(--surface); }
+svg.focus .node.hl rect.box { stroke: var(--hl); }
+svg.focus .node.cur rect.box { stroke-width: 2.2; fill: var(--hl-soft); }
+
+/* Info icon: the way into every explanation. Always visible, large hit area. */
+.info { cursor: pointer; outline: none; }
+.info .hit { fill: transparent; }
+.info circle.ring { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+.info text { font: italic 600 12px var(--serif); fill: var(--muted); pointer-events: none; }
+.info:hover circle.ring, .info:focus-visible circle.ring, .info.open circle.ring { fill: var(--hl); stroke: var(--hl); }
+.info:hover text, .info:focus-visible text, .info.open text { fill: var(--surface); }
+
+/* Tooltip */
+.tip { position: fixed; z-index: 50; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 24px); overflow: auto;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--hl);
+  border-radius: 10px; box-shadow: 0 12px 36px rgb(0 0 0 / .14); padding: 16px 18px 14px; font-size: 14px; line-height: 1.6; }
+.tip[hidden] { display: none; }
+.tip .k { font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-right: 28px; }
+.tip h3 { font: 600 14px var(--mono); margin: 3px 0 10px; overflow-wrap: anywhere; padding-right: 24px; }
+.tip p { margin: 0 0 9px; }
+.tip ul, .tip ol { margin: 0 0 9px; padding-left: 20px; }
+.tip li { margin: 3px 0; }
+.tip code { background: var(--band); padding: 1px 5px; border-radius: 4px; font-size: 12.5px; overflow-wrap: anywhere; }
+.tip pre { font: 400 12px/1.5 var(--mono); background: var(--band); border-radius: 6px; padding: 8px 10px; overflow-x: auto; margin: 0 0 9px; }
+.tip .io { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; font-size: 13px; }
+.tip .io b { font: 600 10.5px var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.tip .src { border-top: 1px solid var(--line); padding-top: 9px; margin-top: 10px; font-size: 13px; }
+.tip .pin { font-size: 12px; color: var(--muted); margin-top: 10px; }
+.tip #tipx { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font: 400 20px/1 var(--sans); cursor: pointer; }
+.tip #tipx:hover, .tip #tipx:focus-visible { background: var(--band); color: var(--ink); outline: none; }
+@media (max-width: 720px) { .tip { left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 62vh; } }
+/* Side-panel mode (toggle "Explain"): the explanation docks on the right and stays while you click around. */
+@media (min-width: 1100px) {
+  html.dock .wrap { margin-right: 450px; max-width: none; }
+  html.dock .tip { left: auto !important; top: 0 !important; right: 0; bottom: 0; width: 440px; max-height: none; border-radius: 0; border: 0;
+    border-left: 1px solid var(--line); box-shadow: none; padding: 60px 26px 26px; font-size: 14.5px; }
+  html.dock .tip[hidden] { display: block; }
+  html.dock .tip[hidden] #tipx { display: none; }
+  html.dock .tools { right: 462px; }
+}
+
+/* Cards below the diagram */
+.sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 20px; margin-top: 36px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card p { margin: 0 0 11px; max-width: 78ch; }
+.kicker { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+pre { font: 400 12.5px/1.55 var(--mono); background: var(--band); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 0 0 12px; }
+.tbl { overflow-x: auto; margin-bottom: 12px; }
+table { border-collapse: collapse; font-size: 13.5px; width: 100%; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+td.num, th.num { font-variant-numeric: tabular-nums; text-align: right; }
+ol.steps { margin: 0 0 8px; padding-left: 24px; display: grid; gap: 9px; }
+ol.steps li { padding-left: 4px; max-width: 80ch; }
+ul.plain { margin: 0 0 8px; padding-left: 20px; display: grid; gap: 7px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+.two > div { min-width: 0; }
+.note { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; color: var(--muted); margin: 0 0 12px; }
+.tools { position: fixed; top: 12px; right: 12px; z-index: 40; display: flex; gap: 6px; }
+.tools button { font: 500 12px var(--sans); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
+.tools button:hover, .tools button:focus-visible { color: var(--ink); border-color: var(--hl); outline: none; }
+.legend .ty { font: 500 11px var(--mono); }
+.legend .br { flex-basis: 100%; height: 0; }
+@media (prefers-reduced-motion: reduce) { .node, .edge { transition: none; } }
+/* Shapes: each node type has its own outline and a soft tint */
+.canvas .node .box { fill: var(--tint); stroke: var(--tline); stroke-width: 1.2; }
+.canvas .node .box.dashed { stroke-dasharray: 5 4; }
+.canvas .node .deco { fill: none; stroke: var(--tline); stroke-width: 1.1; }
+.canvas .node .dot { fill: var(--tline); }
+.canvas .node:hover .box, .canvas .node:focus-visible .box, .canvas svg.focus .node.hl .box { stroke: var(--hl); stroke-width: 1.8; }
+.canvas svg.focus .node.cur .box { fill: var(--hl-soft); stroke-width: 2.2; }
+.divider { stroke: var(--line); stroke-width: 1; }
+.canvas { background: var(--surface); }
+/* Study: the steps as a story beside the map */
+#walk { display: none !important; }
+.study { display: grid; grid-template-columns: minmax(300px, 430px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.study figure { position: sticky; top: 52px; }
+@media (max-width: 900px) { .study { grid-template-columns: 1fr; } .study figure { position: static; } }
+.story { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.story li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; outline: none; }
+.story li:hover, .story li:focus-visible { border-color: var(--edge); }
+.story li.on { border-color: var(--hl); box-shadow: inset 3px 0 0 var(--hl); }
+.story li.done { opacity: .62; }
+.story .sn { font: 600 12px var(--mono); color: var(--muted); width: 26px; height: 26px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; }
+.story li.on .sn { background: var(--hl); color: var(--surface); border-color: var(--hl); }
+.story .sb { min-width: 0; }
+.story .mv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.story .mv + .what + p + .mv, .story p + .mv { margin-top: 12px; }
+.story .nd { display: inline-flex; align-items: center; gap: 6px; font: 500 12.5px var(--mono); border-left: 3px solid var(--c); padding: 2px 3px 2px 8px; background: var(--band); border-radius: 4px; max-width: 100%; }
+.story .nm { overflow-wrap: anywhere; }
+.story .nt { font: 500 10px var(--mono); }
+.story .si { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--muted); background: var(--surface); color: var(--muted); font: italic 600 12px var(--serif); cursor: pointer; padding: 0; line-height: 1; }
+.story .si:hover, .story .si:focus-visible { background: var(--hl); border-color: var(--hl); color: var(--surface); outline: none; }
+.story .ar { color: var(--muted); }
+.story .what { margin-top: 6px; font: 500 12.5px var(--mono); color: var(--muted); }
+.story p { margin: 6px 0 0; font-size: 14px; }
+
+/* Map: fills the screen height, drag to move, zoom buttons, full-screen expand */
+.mapbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 12.5px; color: var(--muted); }
+.mapbar button { font: 500 12.5px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; min-width: 30px; padding: 4px 10px; cursor: pointer; }
+.mapbar button:hover, .mapbar button:focus-visible { border-color: var(--hl); outline: none; }
+.mapbar .zl { font: 500 12px var(--mono); min-width: 44px; text-align: center; }
+.mapbar .mh { margin-left: 6px; }
+.mapbar .exp { margin-left: auto; }
+.canvas { height: calc(100vh - 130px); min-height: 420px; overflow: auto; cursor: grab; overscroll-behavior: contain; }
+.canvas.panning { cursor: grabbing; user-select: none; }
+.canvas svg { max-width: none; }
+.study .canvas { height: calc(100vh - 150px); }
+.wrap { max-width: 1920px; }
+.study { grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); }
+html.mapfull body { overflow: hidden; }
+html.mapfull figure { position: fixed !important; inset: 0; z-index: 45; background: var(--bg); padding: 14px 16px; margin: 0; }
+html.mapfull .canvas { height: calc(100vh - 92px); }
+html.mapfull .tools { display: none; }
+@media (max-width: 900px) { .canvas, .study .canvas { height: 72vh; } .mapbar .mh { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
+<div class="wrap">
+<!-- @@HEADER -->
+  <div class="meta">Relator.pt · scope: end-to-end process — how a bill becomes law (XVII legislature) · commit d9c1446 · generated 2026-11-09</div>
+  <h1>How an idea becomes a law in Portugal, and where Relator reads each step</h1>
+  <p class="lede">It starts when a deputy, a parliamentary group, the Government, a regional assembly or 20,000 citizens hand in a bill. It ends when the law is published in the Diário da República. Every box in the first five lanes is a phase that the Assembleia da República records in its official <code>Iniciativas</code> file, named exactly as the file names it, with how many of this legislature's 929 bills reached it. The three lanes on the right show where Relator picks that record up: <code>votes.mjs</code> reads every phase and writes the whole route into <code>percurso.json</code>, and the initiative and vote pages draw it. Click a step to light it up, click a box to trace what feeds it, and click the small <b><i>i</i></b> to read what happens there and which article of the Constitution says so.</p>
+<!-- /@@HEADER -->
+
+  <div id="errors"></div>
+  <div class="legend" id="legend" aria-hidden="true"></div>
+  <div class="walk" id="walk" hidden>
+    <span class="wk" id="wk"></span>
+    <button type="button" id="wprev"></button>
+    <button type="button" id="wnext"></button>
+    <span class="wtext" id="wtext"></span>
+    <button type="button" id="wreset"></button>
+  </div>
+
+  <figure>
+    <div class="canvas" id="canvas"></div>
+<!-- @@CAPTION -->
+    <figcaption>Left of the dashed line is the official process: institutions, not code, so their boxes link to the Constitution and parlamento.pt instead of VS Code. Right of it is Relator's code. Counts are bills only (projetos + propostas de lei) from <code>IniciativasXVII_json.txt</code> as downloaded on 2026-10-31 (2,358 initiatives, 929 of them bills); the daily run moves them. Side paths (veto, Constitutional Court, regional hearings) carry no step number. Every legal claim here must still be checked against its cited article before any of it goes on the site (<code>../verificabilidade.md</code>).</figcaption>
+<!-- /@@CAPTION -->
+  </figure>
+
+  <div class="sections">
+<!-- @@CARDS -->
+    <section class="card wide">
+      <div class="kicker">The whole flow in one pass</div>
+      <h2>From an idea to the Diário da República</h2>
+      <div class="two">
+        <ol class="steps">
+          <li><b>Someone proposes.</b> Deputies and parliamentary groups write a <i>projeto de lei</i>. The Government and the two regional assemblies write a <i>proposta de lei</i>. 20,000 citizens can sign a <i>projeto</i> of their own. Same route from here on (CRP art. 167).</li>
+          <li><b>The President of the Assembleia admits it</b> and sends it to the committee for its subject. If it concerns the Azores or Madeira, their governments and assemblies are heard (CRP art. 229).</li>
+          <li><b>The committee names a rapporteur and writes a <i>parecer</i></b>, and the services add a <i>nota técnica</i>. Neither one is a vote.</li>
+          <li><b>First vote, in plenary: <i>generalidade</i>.</b> "Do we want a law on this at all?" This is where most bills die: 397 of 606.</li>
+          <li><b>Article by article: <i>especialidade</i>.</b> Usually back in committee, where parties amend the text and the committee votes it (committee votes are recorded in the file). The plenary can pull it back (<i>avocação</i>).</li>
+          <li><b>Final vote, in plenary: <i>votação final global</i>.</b> Almost always a formality once a bill gets here: 140 of 141 passed.</li>
+          <li><b>The President of the Republic</b> has 20 days to sign (<i>promulgar</i>) or veto. They can also ask the Constitutional Court first (CRP arts. 136, 278).</li>
+          <li><b>The Government countersigns (<i>referenda</i>), and the law is published in the Diário da República.</b> Until it's published, it has no legal effect (CRP arts. 140, 119).</li>
+        </ol>
+        <div>
+          <p class="note">Where Relator comes in: every phase above is a row in the initiative's <code>IniEventos</code> list in the AR's open data. <code>tools/votes.mjs</code> reads all of them. <code>lib/stages.mjs</code> sorts each official phase name into one of the stages of the initiative's route, and <code>percurso.json</code> carries the whole route (every phase, every plenary vote, the committee votes, the rapporteurs and the initiatives debated together) for the initiative page <code>/iniciativa/:id</code> and the vote page <code>/votacao/:id</code>. <code>votes.json</code> still keeps the <i>generalidade</i> vote for the game and <code>/votacoes</code>, and <code>activity.json</code> carries each initiative's entry date, first-vote result, final-vote result and its short stage for the lists.</p>
+          <p>How it ended is never guessed: <code>stageOf()</code> reads it from the phases and the vote results (published, rejected, withdrawn, not admitted, or still on its way). In the local copy of 31 Oct 2026: 589 initiatives published, 849 rejected, 29 withdrawn, 5 not admitted, 886 on their way (all initiative types, not only bills).</p>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="kicker">The funnel, XVII legislature</div>
+      <h2>929 bills in, 133 laws out</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Phase (as the file names it)</th><th class="num">Projetos de lei</th><th class="num">Propostas de lei</th></tr></thead>
+        <tbody>
+          <tr><td><code>Entrada</code></td><td class="num">818</td><td class="num">111</td></tr>
+          <tr><td><code>Admissão</code></td><td class="num">808</td><td class="num">111</td></tr>
+          <tr><td><code>Votação na generalidade</code> held</td><td class="num">526</td><td class="num">80</td></tr>
+          <tr><td>· approved</td><td class="num">132</td><td class="num">77</td></tr>
+          <tr><td>· rejected</td><td class="num">394</td><td class="num">3</td></tr>
+          <tr><td><code>Votação final global</code> approved</td><td class="num">76</td><td class="num">64</td></tr>
+          <tr><td><code>Veto</code></td><td class="num">2</td><td class="num">2</td></tr>
+          <tr><td><code>Lei (Publicação DR)</code></td><td class="num">72</td><td class="num">61</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Bills that reached each phase at least once. A Government bill that gets a first vote passes 96% of the time (77 of 80); a bill from deputies, 25% (132 of 526). Median time from <code>Entrada</code> to <code>Lei (Publicação DR)</code>: 145 days (fastest 9, slowest 468).</p>
+    </section>
+    <section class="card">
+      <div class="kicker">Worked example</div>
+      <h2>Projeto de Lei 48/XVII, the lobbying register</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Date</th><th>Phase in the file</th></tr></thead>
+        <tbody>
+          <tr><td>2025-06-26</td><td><code>Entrada</code></td></tr>
+          <tr><td>2025-07-01</td><td><code>Admissão</code> · <code>Baixa comissão distribuição inicial generalidade</code></td></tr>
+          <tr><td>2025-07-02</td><td>Regional hearings (RAA, RAM)</td></tr>
+          <tr><td>2025-07-11</td><td><code>Votação na generalidade</code>: Aprovado</td></tr>
+          <tr><td>2025-07-11 → 12-12</td><td><code>Baixa comissão especialidade</code> (5 months)</td></tr>
+          <tr><td>2025-12-12</td><td><code>Votação final global</code>: Aprovado</td></tr>
+          <tr><td>2026-01-14</td><td><code>Envio para promulgação</code></td></tr>
+          <tr><td>2026-01-26 / 27</td><td><code>Promulgação</code> / <code>Referenda</code></td></tr>
+          <tr><td>2026-01-28</td><td><code>Lei (Publicação DR)</code></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">7 months door to door, and most of it spent in committee. A real public record (initiative 315168 on parlamento.pt). On its Relator page the same rows appear grouped under seven stages, with the votes inside the stage where the file records them.</p>
+    </section>
+    <section class="card">
+      <div class="kicker">Where it stops</div>
+      <h2>The ways a bill does not become law</h2>
+      <ul class="plain">
+        <li><b>Not admitted</b> by the President of the Assembleia (4 bills). Can be appealed to the plenary (<code>Recurso da decisão do PAR</code>).</li>
+        <li><b>Rejected <i>na generalidade</i></b> (397). It can't be brought back in the same legislative session (CRP art. 167 n.º 4).</li>
+        <li><b>Withdrawn</b> by its authors (<code>Retirada da iniciativa</code>, 13).</li>
+        <li><b>Stuck in committee</b>, and lapses when the legislature ends.</li>
+        <li><b>Vetoed</b> (4 this legislature). Parliament can confirm the bill by an absolute majority, or by 2/3 for some subjects (CRP art. 136), or amend it and send a new <i>decreto</i>. Proposta de Lei 1/XVII shows both: <code>Votação novo decreto</code>, then <code>Confirmação do decreto</code>.</li>
+        <li><b>Unconstitutional</b> after a preventive review: the President must veto (CRP art. 279). No such phase appears in this legislature's file.</li>
+        <li><b>Lei-travão:</b> no bill may raise spending or cut revenue in the current budget year (CRP art. 167 n.º 2).</li>
+        <li><b>On Relator's side:</b> a phase name the stage rule does not know is shown with its official name and no stage, and raises one "unreadable" flag per name (none in the local copy). A committee vote line with a party code the parser does not know is shown with its result but without positions, and flagged. Committee votes never change the stage or how a route ended.</li>
+      </ul>
+    </section>
+    <section class="card wide">
+      <div class="kicker">Not wired yet</div>
+      <h2>What is still open</h2>
+      <ul class="plain">
+        <li><b>The route is drawn per initiative, not as a map of all bills.</b> A "where is every bill right now" view over <code>activity.json</code> (each initiative has a short stage there) is not built; the lists show one stage line per row.</li>
+        <li><b>Plain-language text is our own text.</b> Under <code>../verificabilidade.md</code>, every sentence in the cards above needs its article linked. The glossary (<code>glossary.json</code>, 129 terms) covers the words but not the order of the steps. The steps come from CRP arts. 167, 168, 136, 140, 119, 229, 278–279 and the Regimento, none of which Relator downloads today.</li>
+        <li><b>Committee votes are shown as the file writes them</b>: the committee's name, the official description and each group's position, with no deputy counts and no page of their own, because a group's seats in a committee are not its seats in plenary.</li>
+        <li><b>Rapporteurs</b> link to the deputy's page only when the file's official id is that of a deputy who has a page here; a name is never matched.</li>
+        <li>Who sits in Parliament, how the Government is formed, and how elections turn votes into seats come before this map in the explainer and are not drawn here.</li>
+        <li>The phases are written <b>in the file's own wording</b>; some only make sense with the glossary (<code>Anúncio</code>, <code>Publicação em Separata</code>, <code>Avocação</code>).</li>
+      </ul>
+    </section>
+    <section class="card">
+      <div class="kicker">Pages</div>
+      <h2>The data-flow pages</h2>
+      <ul class="plain">
+          <li><a href="site.html">Overview: every source, every step</a></li>
+          <li><a href="parlamento.html">Parlamento: votes, parties, deputies</a></li>
+          <li><b>Percurso: how a bill becomes law</b> (this page)</li>
+          <li><a href="influencia.html">Influência: hearings, opinions, summaries</a></li>
+          <li><a href="dinheiro.html">Dinheiro: budget, contracts, funds, tenders</a></li>
+          <li><a href="job-diario.html">Run and deploy: receipts, archive, Worker</a></li>
+      </ul>
+    </section>
+<!-- /@@CARDS -->
+  </div>
+</div>
+
+<div class="tip" id="tip" hidden role="dialog" aria-live="polite">
+  <button type="button" id="tipx" aria-label="Close">×</button>
+  <div id="tipbody"></div>
+</div>
+
+<!-- @@FLOW -->
+<script id="flow-data">
+const FLOW = {
+ "repoRoot": "c:/repos/relator",
+  "layout": { "laneWidth": 250, "gap": 120, "rowHeight": 96 },
+ "zones": [
+  {
+   "atLane": 5,
+   "left": "THE OFFICIAL PROCESS",
+   "right": "RELATOR.PT"
+  },
+  {
+   "atLane": 7,
+   "left": "BUILD · tools/",
+   "right": "BROWSER · static site"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "prop",
+   "name": "Who proposes"
+  },
+  {
+   "id": "mesa",
+   "name": "PAR · Mesa"
+  },
+  {
+   "id": "com",
+   "name": "Committees (comissões)"
+  },
+  {
+   "id": "plen",
+   "name": "Plenary (plenário)"
+  },
+  {
+   "id": "pr",
+   "name": "Belém · TC · Governo · DR"
+  },
+  {
+   "id": "tl",
+   "name": "Relator · tools/ + lib/"
+  },
+  {
+   "id": "dat",
+   "name": "web/public/data/"
+  },
+  {
+   "id": "ui",
+   "name": "web/src/app/ · services + screens"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "dep",
+   "type": "ext",
+   "chip": "author",
+   "lane": "prop",
+   "row": 0,
+   "start": true,
+   "t": "Grupos Parlamentares · Deputados",
+   "s": "Projeto de lei · 815 this legislature",
+   "links": [
+    [
+     "CRP art. 167",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>Deputies and parliamentary groups write a <b>projeto de lei</b>. In the file: author <code>Grupos Parlamentares</code> (811) or <code>Deputados</code> only (4).</p><p>Their odds are the long ones: 132 of the 526 that got a first vote passed it (25%). Opposition parties propose a lot; much of it is a statement of position rather than a law expected to pass.</p>"
+  },
+  {
+   "id": "gov",
+   "type": "ext",
+   "chip": "author",
+   "lane": "prop",
+   "row": 1,
+   "t": "Governo",
+   "s": "Proposta de lei · 87",
+   "links": [
+    [
+     "CRP art. 167",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>The Government's bills are called <b>propostas de lei</b>, not projetos. Same route through Parliament.</p><p>They almost always pass the first vote (77 of the 80 propostas that got one, Government and regional together): a Government needs a majority behind it to survive, so its bills usually have one.</p><p>A proposta lapses if the Government falls (CRP art. 167).</p>"
+  },
+  {
+   "id": "reg",
+   "type": "ext",
+   "chip": "author",
+   "lane": "prop",
+   "row": 2,
+   "t": "Assembleias Legislativas RAA · RAM",
+   "s": "Proposta de lei · 24",
+   "tip": "<p>The regional assemblies of the Azores (6) and Madeira (18) may propose laws on matters that concern their region. In the file they are a <code>Proposta de Lei</code> with the assembly as author (<code>IniAutorOutros</code>).</p>"
+  },
+  {
+   "id": "cid",
+   "type": "ext",
+   "chip": "author",
+   "lane": "prop",
+   "row": 3,
+   "t": "Cidadãos",
+   "s": "Iniciativa legislativa de cidadãos · 3",
+   "tip": "<p>A group of citizens can put a <b>projeto de lei</b> to Parliament with 20,000 signatures (Lei n.º 17/2003, check the current version). Three in this legislature, author <code>Cidadãos</code>.</p><p>From <code>Entrada</code> on, it follows the same route as a deputy's bill.</p>"
+  },
+  {
+   "id": "entrada",
+   "type": "other",
+   "chip": "fase",
+   "lane": "mesa",
+   "row": 1,
+   "t": "Entrada",
+   "s": "929 bills",
+   "tip": "<p>The bill is handed in and gets its number, e.g. <code>Projeto de Lei 48/XVII</code> (number / legislature in Roman numerals). Projetos and propostas are numbered separately, so <i>Projeto</i> 48 and <i>Proposta</i> 48 are different bills.</p><p>Relator's <code>entrada</code> date is this phase's <code>DataFase</code>.</p>"
+  },
+  {
+   "id": "admissao",
+   "type": "other",
+   "chip": "fase",
+   "lane": "mesa",
+   "row": 2,
+   "t": "Admissão",
+   "s": "919 admitted · 4 not",
+   "tip": "<p>The President of the Assembleia (PAR) checks the bill can be accepted, then <code>Anúncio</code> reads it out in plenary and <code>Baixa comissão distribuição inicial generalidade</code> sends it to the committee for its subject.</p><p>Refusal is <code>Não admissão</code>; authors may appeal to the plenary (<code>Recurso da decisão do PAR</code>).</p><p>The committee it goes to is what Relator uses as the bill's <b>theme</b>.</p>"
+  },
+  {
+   "id": "audicoes",
+   "type": "other",
+   "chip": "fase",
+   "lane": "mesa",
+   "row": 3,
+   "t": "Audição promovida pelo PAR",
+   "s": "Governo/ALR of RAA and RAM",
+   "links": [
+    [
+     "CRP art. 229",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>When a bill concerns the autonomous regions, the PAR asks the governments and assemblies of the Azores (RAA) and Madeira (RAM) for their view. Their answers arrive as <code>Parecer da ALRAA</code>, <code>Parecer do Governo da RAM</code>, and so on.</p><p>Advisory only: no veto. But it adds time: 76 bills have at least one regional parecer phase.</p>"
+  },
+  {
+   "id": "parecer",
+   "type": "other",
+   "chip": "fase",
+   "lane": "com",
+   "row": 4,
+   "t": "Parecer + Nota técnica",
+   "s": "committee, before the first vote",
+   "tip": "<p>The committee names a rapporteur (<i>relator</i>), who writes a <b>parecer</b>: is the bill in order, ready to be debated? Parliament's services add a <b>nota técnica</b> (legal background, similar laws, costs).</p><p>Neither one is a vote on the merits. Relator links the nota técnica in the game's \"O que é isto?\" panel, and shows the rapporteurs of the initiative (the file's <code>Comissao[].Relatores[]</code>: name, group, committee) in the committee stage of its Percurso: 568 rapporteur entries on 503 initiatives in the local copy.</p>"
+  },
+  {
+   "id": "espec",
+   "type": "other",
+   "chip": "fase",
+   "lane": "com",
+   "row": 7,
+   "t": "Baixa comissão especialidade",
+   "s": "161 bills · then Votação na especialidade",
+   "links": [
+    [
+     "CRP art. 168",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>Where the real work happens. Parties table amendments (<code>Admissão Proposta de Alteração</code>), hear experts, and vote the text <b>article by article</b>. Several bills on the same subject are often merged into one <code>texto de substituição</code>.</p><p>Usually done in committee, but the plenary can take it back (<code>Requerimento avocação plenário</code>), and some subjects must be voted in plenary by rule (CRP art. 168 n.º 4).</p><p>The committee's own votes are recorded in the file inside the committee's record (<code>Comissao[].Votacao[]</code>): 509 of them in the local copy, 434 with an official vote line. Relator shows them in the stage where the file records them, labelled as committee votes, and never counts them as plenary votes.</p><p>Our worked example spent 5 months here.</p>"
+  },
+  {
+   "id": "redacao",
+   "type": "other",
+   "chip": "fase",
+   "lane": "com",
+   "row": 9,
+   "t": "Redação final",
+   "s": "Envio à Comissão para fixação da Redação final",
+   "tip": "<p>After the final vote the committee fixes the final wording: numbering, cross-references, legal style. No content changes. It can be skipped by request (<code>Requerimento dispensa redação final</code>).</p>"
+  },
+  {
+   "id": "discgen",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 5,
+   "t": "Discussão generalidade",
+   "s": "debate in plenary",
+   "tip": "<p>The 230 deputies debate the bill's <b>principle</b>, not its details. Bills on the same subject are usually scheduled together, which is why a week can bring ten votes on housing at once.</p><p>Instead of a vote, the bill can be sent back to committee for more work (<code>Requerimento Baixa Comissão sem Votação</code>).</p>"
+  },
+  {
+   "id": "votgen",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 6,
+   "t": "Votação na generalidade",
+   "s": "606 held · 209 approved · 397 rejected",
+   "links": [
+    [
+     "CRP art. 168",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p><b>The vote that decides most bills.</b> \"Do we want a law about this, in this direction?\" Each parliamentary group votes as a block: favor, contra, abstenção. The official line records each group's position, plus named deputies who broke from it.</p><p>A rejected bill can't come back in the same legislative session (CRP art. 167 n.º 4).</p><p><b>This is the vote Relator's game uses</b>: the clearest party position, and the one every bill that got a vote has. The Percurso shows every plenary vote of the route, this one included.</p>"
+  },
+  {
+   "id": "vfg",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 8,
+   "t": "Votação final global",
+   "s": "141 held · 140 approved",
+   "tip": "<p>The whole bill, as amended in committee, gets one last vote. By now the deal is done: 140 of 141 passed this legislature.</p><p>Parties sometimes vote differently here than at generalidade, because the text changed in between. <code>activity.json</code> keeps this vote only as \"approved / not\" (<code>finalApproved</code>); the Percurso shows each group's position from the official line (a group in exactly one column counts as in that column, even when the line gives only its number).</p>"
+  },
+  {
+   "id": "decreto",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 10,
+   "t": "Decreto (Publicação)",
+   "s": "Decreto da Assembleia · Envio para promulgação",
+   "tip": "<p>The approved text becomes a <b>Decreto da Assembleia</b>, is published in the Diário da Assembleia (not yet the Diário da República), and is sent to Belém (<code>Envio para promulgação</code>).</p><p>It is <i>not a law yet</i>.</p>"
+  },
+  {
+   "id": "reaprec",
+   "type": "other",
+   "chip": "fase",
+   "lane": "plen",
+   "row": 13,
+   "t": "Reapreciação do decreto",
+   "s": "after a veto · 5 times",
+   "tip": "<p>After a veto the bill comes back to Parliament, which can either:</p><ul><li><b>amend</b> it (<code>Votação novo decreto</code>) and send a <code>Decreto (2ª versão)</code>, which the President may sign or veto again; or</li><li><b>confirm</b> it unchanged (<code>Confirmação do decreto</code>) by an absolute majority of deputies in office, or 2/3 for some subjects. The President must then sign within 8 days (CRP art. 136).</li></ul>"
+  },
+  {
+   "id": "promul",
+   "type": "ext",
+   "chip": "Belém",
+   "lane": "pr",
+   "row": 11,
+   "t": "Promulgação",
+   "s": "129 bills · within 20 days",
+   "links": [
+    [
+     "CRP art. 136",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>The President of the Republic signs the decreto into law. They have <b>20 days</b> from receiving it to sign or veto (CRP art. 136).</p><p>This is the head of state, elected separately from Parliament, not the Prime Minister.</p>"
+  },
+  {
+   "id": "veto",
+   "type": "ext",
+   "chip": "Belém",
+   "lane": "pr",
+   "row": 12,
+   "t": "Veto",
+   "s": "4 bills this legislature",
+   "tip": "<p>The President sends the decreto back with a written message explaining why. In the file: <code>Veto (Receção)</code>, <code>Veto (Leitura)</code> in plenary, <code>Veto (Publicação)</code>.</p><p>A political veto is not final: Parliament can confirm the bill and override it (see <i>Reapreciação</i>). Proposta de Lei 1/XVII went through both an amended decreto and a confirmação.</p>"
+  },
+  {
+   "id": "tc",
+   "type": "ext",
+   "chip": "TC",
+   "lane": "pr",
+   "row": 13,
+   "t": "Tribunal Constitucional",
+   "s": "fiscalização preventiva · none in this file",
+   "links": [
+    [
+     "CRP art. 278",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>Instead of signing or vetoing, the President may ask the Constitutional Court to check the bill first (within 8 days). If the Court finds it unconstitutional, the President <b>must</b> veto (CRP art. 279), and only a 2/3 vote can push it through.</p><p>No such phase appears in this legislature's Iniciativas file, so it is not counted here.</p>"
+  },
+  {
+   "id": "referenda",
+   "type": "ext",
+   "chip": "Governo",
+   "lane": "pr",
+   "row": 14,
+   "t": "Referenda",
+   "s": "128 bills · Government countersigns",
+   "links": [
+    [
+     "CRP art. 140",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p>The Prime Minister countersigns the promulgation. Without it the act legally does not exist (CRP art. 140).</p><p>A formality, but it shows the three powers each touch every law: Parliament votes, the President signs, the Government countersigns.</p><p>Then <code>Envio INCM</code>: the text goes to the state printer, which publishes the Diário da República.</p>"
+  },
+  {
+   "id": "dr",
+   "type": "ext",
+   "chip": "DR",
+   "lane": "pr",
+   "row": 15,
+   "end": true,
+   "t": "Lei (Publicação DR)",
+   "s": "133 laws · median 145 days from Entrada",
+   "links": [
+    [
+     "CRP art. 119",
+     "https://www.parlamento.pt/Legislacao/Paginas/ConstituicaoRepublicaPortuguesa.aspx"
+    ]
+   ],
+   "tip": "<p><b>Now it is a law</b>, with a number like <code>Lei n.º X/2026</code>, a different numbering from the bill's. An unpublished law has no legal effect (CRP art. 119). It comes into force on the date it states, or after a default waiting period if it states none.</p><p>133 of 929 bills got here: fastest 9 days, slowest 468.</p>"
+  },
+  {
+   "id": "dataset",
+   "type": "ext",
+   "lane": "tl",
+   "row": 9,
+   "t": "DAIniciativas · IniEventos",
+   "s": "IniciativasXVII_json.txt · 2,358 initiatives · ar-iniciativas",
+   "tip": "<p>The AR's open-data file of every initiative of the legislature. Each has <code>IniEventos</code>: one row per phase (<code>Fase</code>, <code>DataFase</code>), and on voting phases a <code>Votacao</code> list (<code>resultado</code> + the official vote line). Inside a phase, <code>Comissao[]</code> carries the committee's name, its <code>Relatores[]</code> and its own <code>Votacao[]</code>; <code>IniciativasConjuntas[]</code> lists the initiatives debated together.</p><p>Every box on the left is one <code>Fase</code> value in this file. 2,358 initiatives, of which 929 are bills; the rest are resolutions, deliberations, inquiries and so on.</p>",
+   "chip": "open data"
+  },
+  {
+   "id": "votesmjs",
+   "type": "script",
+   "lane": "tl",
+   "row": 10,
+   "t": "tools/votes.mjs",
+   "s": "step 2 · required · votes, activity, percurso",
+   "tip": "<p>Downloads <code>DAIniciativas</code>, <code>DAInformacaoBase</code> and <code>DAComposicaoOrgaos</code> (one raw copy per URL per run, kept as a receipt) and writes <b>three files</b>: <code>votes.json</code> (one row per <code>Votação na generalidade</code> in plenary, each party's position read from the official line), <code>activity.json</code> and <code>percurso.json</code>.</p><p>Stops the run if the plenary check finds a line it cannot read. Initiatives the rules cannot read are left out of the files with an \"unreadable\" flag; committee vote lines with unknown party codes only get a flag.</p>",
+   "change": "changed",
+   "src": "tools/votes.mjs:37"
+  },
+  {
+   "id": "stages",
+   "type": "script",
+   "lane": "tl",
+   "row": 11,
+   "t": "lib/stages.mjs",
+   "s": "stageOf() · committeeVotes() · STAGE_RULE",
+   "tip": "<p>The Percurso rule: 70 official phase names each belong to one of 8 stages by exact name, and each initiative type has its own route (<code>ROUTES</code>: <code>lei</code> has entrada, comissão, generalidade, especialidade, votação final global, Presidente, publicação). It returns the route, the stage reached, how it ended and every event with its plenary votes and, new, its <b>committee votes</b> (<code>committeeVotes()</code>: read from <code>Comissao[].Votacao[]</code>, kept apart as <code>committee</code>, never in <code>votes</code>).</p><p>Duplicates (same phase, date and votes, in plenary and in committee) count once. A phase name the list does not know comes back in <code>unknown</code> and is shown without a stage. Tested in <code>tools/test/stages.test.mjs</code>.</p>",
+   "change": "new",
+   "src": "tools/lib/stages.mjs:133"
+  },
+  {
+   "id": "vline",
+   "type": "script",
+   "lane": "tl",
+   "row": 12,
+   "t": "lib/vote-line.mjs",
+   "s": "parseLine() · plainLine()",
+   "tip": "<p>Reads each group's position from the official vote line (<code>detalhe</code>): the column where the party code appears, \"5-PSD\" meaning 5 deputies in that column, named deputies in the column where they appear. Returns the codes it does not know (<code>unknown</code>); for a plenary vote that stops the build, for a committee vote it only flags it and drops the positions. Shared with <code>influence.mjs</code> and <code>budget.mjs</code>.</p>",
+   "change": "new",
+   "src": "tools/lib/vote-line.mjs:26"
+  },
+  {
+   "id": "links",
+   "type": "script",
+   "lane": "tl",
+   "row": 13,
+   "t": "lib/initiative-links.mjs",
+   "s": "rapporteursOf() · jointOf()",
+   "tip": "<p>Two lists the file carries on each initiative: its <b>rapporteurs</b> (<code>Comissao[].Relatores[]</code>: official deputy id, name, group, committee name; once per deputy and committee) and the initiatives <b>debated together</b> with it (<code>IniciativasConjuntas[]</code>: id, author, type, number, title; once per id, never itself). Both are joined only by official ids, never by name. In the local copy: 568 rapporteur entries on 503 initiatives, 8,531 joint entries on 1,243 initiatives. Tested in <code>tools/test/initiative-links.test.mjs</code>.</p>",
+   "change": "new",
+   "src": "tools/lib/initiative-links.mjs:17"
+  },
+  {
+   "id": "activity",
+   "type": "cs",
+   "lane": "tl",
+   "row": 14,
+   "t": "lib/activity.mjs · buildActivity",
+   "s": "entrada · status · genResult · finalApproved",
+   "tip": "<p>Per initiative: <code>entrada</code> (date of <code>Entrada</code>), <code>status</code> (the last <code>Fase</code> and its date, by <code>LAST_PHASE_RULE</code>), <code>genResult</code>, <code>finalApproved</code>. The short <b>stage</b> of each initiative (from <code>stageOf</code>) is added in <code>votes.mjs</code>.</p><p>It still keeps only the last phase; the full list of phases lives in <code>percurso.json</code>.</p>",
+   "src": "tools/lib/activity.mjs:135"
+  },
+  {
+   "id": "pjson",
+   "type": "file",
+   "lane": "dat",
+   "row": 11,
+   "t": "percurso.json",
+   "s": "every phase of every initiative · read only by two pages",
+   "tip": "<p><code>{ legislature, parties, stages, routes, src, voteSrc, committeeVoteSrc, rapporteurSrc, jointSrc, sources, initiatives }</code>. Each initiative: <code>r</code> (its route), <code>e</code> (events: <code>[date, phase, stage index, plenary votes, committee votes?]</code>; a vote is <code>[id, result, positions, unanime]</code> with one letter per party, \"-\" = not in the line), <code>rel</code> (rapporteurs, only when there are some) and <code>j</code> (initiatives debated together; <code>[id, author]</code> when the initiative is published here, else with type, number and title).</p><p>Each block has its own source and rule text, word for word, so the page can show the receipt.</p>",
+   "change": "new"
+  },
+  {
+   "id": "votesjson",
+   "type": "file",
+   "lane": "dat",
+   "row": 12,
+   "t": "votes.json",
+   "s": "generalidade votes + party positions",
+   "tip": "<p>Every first-reading vote with party positions, which feeds the game and <code>/votacoes</code>; each row also carries the short stage of its initiative.</p>",
+   "src": "tools/votes.mjs:402"
+  },
+  {
+   "id": "actjson",
+   "type": "file",
+   "lane": "dat",
+   "row": 13,
+   "t": "activity.json",
+   "s": "initiatives by iniId · status · stage",
+   "tip": "<p><code>initiatives</code> keyed by <code>iniId</code> with <code>entrada</code>, <code>status</code>, <code>genResult</code>, <code>finalApproved</code> and <code>stage</code>; it feeds <code>/iniciativas</code>, the initiative page and the party pages.</p>",
+   "src": "tools/votes.mjs:418"
+  },
+  {
+   "id": "glossary",
+   "type": "file",
+   "lane": "dat",
+   "row": 14,
+   "t": "glossary.json",
+   "s": "AR Glossário · 129 terms",
+   "tip": "<p>The AR's official glossary, word for word: generalidade, especialidade, avocação, redação final... Shown as tap explanations (<code>vp-term</code>).</p><p>It explains the <b>words</b> on this map but not the <b>order</b> of the steps, which is the gap the explainer would fill.</p>",
+   "src": "tools/glossary.mjs:19"
+  },
+  {
+   "id": "sperc",
+   "type": "cs",
+   "lane": "ui",
+   "row": 11,
+   "t": "percurso.service.ts",
+   "s": "file$ · percurso.json",
+   "tip": "<p>Fetches <code>data/percurso.json</code> once and registers its receipts. A failure sets the site-wide load error; only the initiative and vote pages ever ask for it.</p>",
+   "chip": ".ts",
+   "change": "new",
+   "src": "web/src/app/core/percurso.service.ts:10"
+  },
+  {
+   "id": "perc",
+   "type": "ui",
+   "lane": "ui",
+   "row": 12,
+   "t": "percurso.component.ts",
+   "s": "<vp-percurso> · the route of one initiative",
+   "tip": "<p>The whole route: one step per stage of its route from top to bottom, with the stage reached, how it ended, and, one tap away, every official phase with its date and votes and how each group voted. A phase's <b>committee votes</b> are labelled and carry the committee's name and the official description; the committee stage lists the rapporteurs (a name links to <code>/deputado/:id</code> only when the official id has a page here). A source chip lists the receipts: phases, positions, committee votes, rapporteurs. A vote that has a page of its own links to it; the vote already shown above the route shows only its result.</p>",
+   "change": "new",
+   "src": "web/src/app/features/initiatives/percurso.component.ts:165"
+  },
+  {
+   "id": "joint",
+   "type": "ui",
+   "lane": "ui",
+   "row": 13,
+   "t": "joint.component.ts",
+   "s": "<vp-joint> · discutida em conjunto com",
+   "tip": "<p>The initiatives the file lists as debated together with this one (<code>percurso.json</code> <code>j</code>), in file order: type and number, author, official title, and where each one is (its own stage, from <code>activity.json</code>). A title opens our page when the id is an initiative published here; otherwise the official page. Five at a time with \"Mostrar mais\".</p>",
+   "change": "new",
+   "src": "web/src/app/features/initiatives/joint.component.ts:64"
+  },
+  {
+   "id": "sline",
+   "type": "ui",
+   "lane": "ui",
+   "row": 14,
+   "t": "stage-line.component.ts",
+   "s": "<vp-stage-line> · one line per row",
+   "tip": "<p>Where an initiative is on its route, in one line: one block per stage, the stage's words and when (\"etapa 4 de 7 · último passo há 472 dias\"; when it ended, the day it ended). Used in the lists of initiatives and votes; the whole route is on the initiative's page.</p>",
+   "change": "new",
+   "src": "web/src/app/shared/stage-line.component.ts:41"
+  },
+  {
+   "id": "uini",
+   "type": "ui",
+   "lane": "ui",
+   "row": 15,
+   "t": "initiative.component.ts",
+   "s": "/iniciativa/:id · the initiative page",
+   "tip": "<p>The initiative card on top, then the AI summary (<code>&lt;vp-resumo&gt;</code>, see <a href=\"influencia.html\">Influência</a>), the Percurso, the initiatives debated together and who was heard (<code>&lt;vp-law-footprint&gt;</code>). It is the one place where a reader sees the whole route of a bill.</p>",
+   "change": "changed",
+   "src": "web/src/app/features/initiatives/initiative.component.ts:48",
+   "links": [
+    [
+     "Influência page",
+     "influencia.html"
+    ]
+   ]
+  },
+  {
+   "id": "uvote",
+   "type": "ui",
+   "lane": "ui",
+   "row": 16,
+   "t": "vote.component.ts",
+   "s": "/votacao/:id · a vote and its route",
+   "tip": "<p>One first-reading vote: the vote card, the summary of the law, then the same <code>&lt;vp-percurso&gt;</code> and <code>&lt;vp-joint&gt;</code> under it, with <code>shownVote</code> telling the route which vote is already above.</p>",
+   "change": "changed",
+   "src": "web/src/app/features/vote/vote.component.ts:64"
+  },
+  {
+   "id": "ulist",
+   "type": "ui",
+   "lane": "ui",
+   "row": 17,
+   "t": "initiatives.component.ts",
+   "s": "/iniciativas · the list (and /votacoes)",
+   "tip": "<p>The initiative list (the vote list, <code>votes.component.ts</code>, builds its rows the same way with <code>vote-card.component.ts</code>): each row is a card with one <code>&lt;vp-stage-line&gt;</code>. A rejected first vote shows no stage line on the vote list (the vote already says it).</p>",
+   "change": "changed",
+   "src": "web/src/app/features/initiatives/initiatives.component.ts:40"
+  }
+ ],
+ "edges": [
+  [
+   "dep",
+   "entrada",
+   "Projeto de lei",
+   {
+    "step": 1,
+    "note": "Anyone with the right to propose hands in a text. Deputies and citizens write projetos; the Government and the regions write propostas."
+   }
+  ],
+  [
+   "gov",
+   "entrada",
+   "Proposta de lei",
+   {
+    "step": 1
+   }
+  ],
+  [
+   "reg",
+   "entrada",
+   "Proposta de lei",
+   {
+    "step": 1
+   }
+  ],
+  [
+   "cid",
+   "entrada",
+   "Projeto de lei (20,000 signatures)",
+   {
+    "step": 1
+   }
+  ],
+  [
+   "entrada",
+   "admissao",
+   "Projeto de Lei 48/XVII",
+   {
+    "step": 2,
+    "note": "The bill gets its number and the President of the Assembleia decides whether it can be accepted."
+   }
+  ],
+  [
+   "admissao",
+   "parecer",
+   "Baixa comissão (distribuição inicial)",
+   {
+    "step": 3,
+    "note": "Sent to the committee for its subject. That committee is the theme Relator shows."
+   }
+  ],
+  [
+   "admissao",
+   "audicoes",
+   "Pedido de parecer",
+   {
+    "note": "Only when the bill concerns the Azores or Madeira."
+   }
+  ],
+  [
+   "audicoes",
+   "parecer",
+   "Parecer regional",
+   {
+    "async": true
+   }
+  ],
+  [
+   "parecer",
+   "discgen",
+   "Parecer + nota técnica",
+   {
+    "step": 4,
+    "note": "The committee reports; the bill is scheduled for debate in the plenary."
+   }
+  ],
+  [
+   "discgen",
+   "votgen",
+   "Bill + debate",
+   {
+    "step": 5,
+    "note": "First vote: on the principle. 397 of 606 bills end here, and this is the vote Relator's game is built on."
+   }
+  ],
+  [
+   "votgen",
+   "espec",
+   "Aprovado na generalidade",
+   {
+    "step": 6,
+    "note": "Back to committee to be rewritten article by article. The longest stretch of the route."
+   }
+  ],
+  [
+   "espec",
+   "vfg",
+   "Texto final (amended)",
+   {
+    "step": 7,
+    "note": "The final overall vote, in plenary. Almost always passes by now: 140 of 141."
+   }
+  ],
+  [
+   "vfg",
+   "redacao",
+   "Aprovado",
+   {
+    "step": 8
+   }
+  ],
+  [
+   "redacao",
+   "decreto",
+   "Final wording",
+   {
+    "step": 9,
+    "note": "Now a Decreto da Assembleia, sent to the President of the Republic. Still not a law."
+   }
+  ],
+  [
+   "decreto",
+   "promul",
+   "Decreto da AR",
+   {
+    "step": 10,
+    "note": "The President has 20 days to sign or veto."
+   }
+  ],
+  [
+   "decreto",
+   "tc",
+   "Pedido de fiscalização",
+   {
+    "note": "Optional, within 8 days. None in this legislature."
+   }
+  ],
+  [
+   "decreto",
+   "veto",
+   "Decreto da AR",
+   {
+    "note": "Instead of signing."
+   }
+  ],
+  [
+   "tc",
+   "veto",
+   "Inconstitucional → veto obrigatório",
+   {}
+  ],
+  [
+   "veto",
+   "reaprec",
+   "Mensagem de veto",
+   {
+    "note": "Parliament amends or confirms."
+   }
+  ],
+  [
+   "reaprec",
+   "promul",
+   "Decreto (2ª versão) / confirmado",
+   {}
+  ],
+  [
+   "promul",
+   "referenda",
+   "Lei promulgada",
+   {
+    "step": 11,
+    "note": "The Government countersigns."
+   }
+  ],
+  [
+   "referenda",
+   "dr",
+   "Envio INCM",
+   {
+    "step": 12,
+    "note": "Published in the Diário da República: from today it is a law."
+   }
+  ],
+  [
+   "dr",
+   "dataset",
+   "Fase + DataFase of every step",
+   {
+    "step": 13,
+    "async": true,
+    "note": "From here on it is Relator. The AR records every phase above, not only this last one, in the open-data file, which Relator downloads daily."
+   }
+  ],
+  [
+   "dataset",
+   "votesmjs",
+   "IniEventos · Votacao · Comissao · IniciativasConjuntas",
+   {
+    "step": 14,
+    "note": "Daily, one raw copy per run, kept as a receipt."
+   }
+  ],
+  [
+   "stages",
+   "votesmjs",
+   "route, stage, committee votes",
+   {
+    "step": 15,
+    "note": "The pure rule functions turn the phases into a route; how it ended is read from the phases and votes, never guessed."
+   }
+  ],
+  [
+   "vline",
+   "votesmjs",
+   "party positions per vote line",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "links",
+   "votesmjs",
+   "rapporteurs, joint initiatives",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "activity",
+   "votesmjs",
+   "buildActivity()",
+   {
+    "step": 15
+   }
+  ],
+  [
+   "votesmjs",
+   "pjson",
+   "every phase, vote, rapporteur, joint",
+   {
+    "step": 16
+   }
+  ],
+  [
+   "votesmjs",
+   "votesjson",
+   "generalidade votes + party positions",
+   {
+    "step": 16
+   }
+  ],
+  [
+   "votesmjs",
+   "actjson",
+   "entrada · status · genResult · finalApproved · stage",
+   {
+    "step": 16
+   }
+  ],
+  [
+   "pjson",
+   "sperc",
+   "GET once",
+   {
+    "step": 17,
+    "note": "In the browser one service fetches percurso.json, and only the initiative and vote pages ask for it."
+   }
+  ],
+  [
+   "sperc",
+   "perc",
+   "file$: route of one initiative",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "sperc",
+   "joint",
+   "file$: j (joint initiatives)",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "actjson",
+   "sline",
+   "stage: label, end, index, n, date",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "perc",
+   "uini",
+   "Percurso block",
+   {
+    "step": 19,
+    "note": "What the reader sees: the whole route on the initiative page and on the vote page; one stage line on every list row."
+   }
+  ],
+  [
+   "joint",
+   "uini",
+   "Discutida em conjunto com",
+   {
+    "step": 19
+   }
+  ],
+  [
+   "perc",
+   "uvote",
+   "Percurso block (shownVote)",
+   {
+    "step": 19
+   }
+  ],
+  [
+   "joint",
+   "uvote",
+   "Discutida em conjunto com",
+   {
+    "step": 19
+   }
+  ],
+  [
+   "sline",
+   "ulist",
+   "one stage line per row",
+   {
+    "step": 19
+   }
+  ],
+  [
+   "votesjson",
+   "uvote",
+   "the vote",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "actjson",
+   "uini",
+   "initiative + stage",
+   {
+    "step": 18
+   }
+  ],
+  [
+   "glossary",
+   "uini",
+   "term definitions"
+  ]
+ ],
+ "ui": {}
+};
+</script>
+<!-- /@@FLOW -->
+
+<script>
+(function () {
+  'use strict';
+  var F = FLOW;
+  var UI = Object.assign({
+    getsFrom: 'Gets from', feeds: 'Feeds', related: 'Lit together with',
+    close: 'Click the i again or press Esc to close.', openEditor: 'Open in VS Code',
+    walk: 'Walk the flow', step: 'Step', of: 'of', prev: '◀ Previous', next: 'Next ▶', reset: 'Reset', begin: 'Press Next to start at the entry point.',
+    start: 'start', end: 'end', new: 'new', changed: 'changed', removed: 'removed',
+    lgSync: 'call · data', lgAsync: 'async · event · queue', lgStep: 'step order', lgInfo: 'what it does',
+    lgPills: 'marks', lgLegacy: 'legacy · removed',
+    explain: 'Explain', diagram: 'Data flow diagram', theme: 'Theme',
+    panelEmpty: 'Click the i on any box to read what it does.',
+    explainBeside: 'Explain: beside box', explainPanel: 'Explain: side panel',
+    fit: 'Fit', expand: 'Expand ⤢', collapse: 'Close ✕', zoomIn: 'Zoom in', zoomOut: 'Zoom out', panHint: 'Drag to move · Ctrl + wheel to zoom'
+  }, F.ui || {});
+
+  // Node types: stripe colour + a short label inside the box. Set `type` on every node; guessType() is only a fallback.
+  var TYPES = {
+    ui:     { label: 'UI · component, page', chip: '.ts' },
+    api:    { label: 'API · controller, endpoint', chip: 'api' },
+    cs:     { label: 'Code · class, service, method', chip: '.cs' },
+    db:     { label: 'Table · view', chip: 'table' },
+    proc:   { label: 'Stored procedure · SQL', chip: 'sql' },
+    queue:  { label: 'Queue · topic · event', chip: 'queue' },
+    ext:    { label: 'External system', chip: 'external' },
+    file:   { label: 'File · JSON, XML, CSV', chip: 'file' },
+    config: { label: 'Config · pipeline · job', chip: 'config' },
+    script: { label: 'Script · JS, Python, PS', chip: 'script' },
+    other:  { label: 'Other', chip: '' }
+  };
+  Object.keys(F.types || {}).forEach(function (k) { TYPES[k] = Object.assign({}, TYPES[k] || {}, F.types[k]); });
+  function guessType(n) {
+    var t = String(n.t || '').toLowerCase(), s = String(n.s || '').toLowerCase();
+    if (/^dbo\.|\btable\b|\bview\b/.test(t) || /\btable\b/.test(s)) return 'db';
+    if (/^(usp_|sp_)|\.sql$|\bproc\b/.test(t)) return 'proc';
+    if (/controller|^(get|post|put|patch|delete) \//.test(t)) return 'api';
+    if (/\.(ts|tsx|jsx|html|vue|scss|css)$|component/.test(t)) return 'ui';
+    if (/\.(ya?ml|bicep|config|jsonc|tf)$|appsettings|workflow|pipeline/.test(t)) return 'config';
+    if (/\.(json|xml|csv|txt|xlsx)$/.test(t)) return 'file';
+    if (/\.(mjs|cjs|js|py|ps1|sh)$/.test(t)) return 'script';
+    if (/queue|topic|\bbus\b|kafka|rabbit/.test(t + ' ' + s)) return 'queue';
+    if (/\.cs$|service|repository|handler|calculator|provider|client|helper|manager|validator|mapper|async$|\(\)$/.test(t)) return 'cs';
+    return 'other';
+  }
+  function chipOf(n) {
+    if (n.chip != null) return n.chip;
+    var m = String(n.t || '').toLowerCase().match(/\.(cs|ts|tsx|js|mjs|html|py|ps1|json|xml|csv|yml|yaml|sql|bicep)$/);
+    return m ? '.' + m[1] : TYPES[n.type].chip;
+  }
+  // @@LAYOUT: everything from here to /@@LAYOUT builds N, E, byId, laneById, svg, nodeEls, infoEls, W.
+  var LAY = F.layout || {};
+  var LANE_W = LAY.laneWidth || 232, GAP = LAY.gap || 76, PADX = 22, TOP = 70, ROW_H = LAY.rowHeight || 68, BH = 50;
+  var errors = [];
+
+  // ---- lanes
+  var laneById = {};
+  (F.lanes || []).forEach(function (L, i) {
+    if (laneById[L.id]) errors.push('duplicate lane id: ' + L.id);
+    L.i = i; L.x = PADX + i * (LANE_W + GAP); L.w = LANE_W;
+    laneById[L.id] = L;
+  });
+  var W = PADX * 2 + F.lanes.length * LANE_W + (F.lanes.length - 1) * GAP;
+
+  // ---- nodes: explicit rows first, then auto-stack the rest per lane
+  var byId = {}, N = [];
+  var used = {}, nextRow = {};
+  (F.nodes || []).forEach(function (n) {
+    if (n.row != null && laneById[n.lane]) {
+      used[n.lane] = used[n.lane] || {};
+      if (used[n.lane][n.row]) errors.push('two nodes on lane "' + n.lane + '" row ' + n.row + ' (' + used[n.lane][n.row] + ', ' + n.id + ')');
+      used[n.lane][n.row] = n.id;
+    }
+  });
+  var maxRow = 0;
+  (F.nodes || []).forEach(function (n) {
+    var L = laneById[n.lane];
+    if (!L) { errors.push('node ' + n.id + ': unknown lane "' + n.lane + '"'); return; }
+    if (byId[n.id]) { errors.push('duplicate node id: ' + n.id); return; }
+    if (n.row == null) {
+      var u = used[n.lane] = used[n.lane] || {}, r = nextRow[n.lane] || 0;
+      while (u[r]) r++;
+      n.row = r; u[r] = n.id; nextRow[n.lane] = r + 1;
+    }
+    n.x = L.x; n.w = L.w; n.h = BH; n.y = TOP + n.row * ROW_H;
+    if (!n.type) n.type = guessType(n);
+    if (!TYPES[n.type]) { errors.push('node ' + n.id + ': unknown type "' + n.type + '"'); n.type = 'other'; }
+    n.color = n.color || 'var(--t-' + n.type + ', var(--t-other))'; n.chip = chipOf(n);
+    maxRow = Math.max(maxRow, n.row);
+    byId[n.id] = n; N.push(n);
+  });
+  var H = TOP + (maxRow + 1) * ROW_H + 18;
+
+  // ---- edges, ports spread along each side
+  var sides = {}, E = [];
+  (F.edges || []).forEach(function (raw) {
+    var a = byId[raw[0]], b = byId[raw[1]];
+    if (!a || !b) { errors.push('edge ' + raw[0] + ' → ' + raw[1] + ': unknown node'); return; }
+    var o = raw[3] || {};
+    var la = laneById[a.lane].i, lb = laneById[b.lane].i, sa, sb;
+    if (lb > la) { sa = 'r'; sb = 'l'; } else if (lb < la) { sa = 'l'; sb = 'r'; } else { sa = 'r'; sb = 'r'; }
+    var e = { a: a, b: b, label: raw[2] || '', step: o.step, async: !!o.async, rest: !!o.rest, note: o.note || '', sa: sa, sb: sb };
+    (sides[a.id + sa] = sides[a.id + sa] || []).push({ e: e, end: 'a', other: b });
+    (sides[b.id + sb] = sides[b.id + sb] || []).push({ e: e, end: 'b', other: a });
+    E.push(e);
+  });
+  Object.keys(sides).forEach(function (k) {
+    var list = sides[k];
+    list.sort(function (p, q) { return (p.other.y - q.other.y) || (p.other.x - q.other.x); });
+    list.forEach(function (it, i) {
+      var n = it.end === 'a' ? it.e.a : it.e.b, side = it.end === 'a' ? it.e.sa : it.e.sb;
+      var pad = Math.min(11, n.h * 0.24);
+      var y = list.length === 1 ? n.y + n.h / 2 : n.y + pad + (n.h - 2 * pad) * (i / (list.length - 1));
+      it.e[it.end + 'p'] = { x: side === 'r' ? n.x + n.w : n.x, y: y };
+    });
+  });
+
+  // ---- SVG helpers
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent) {
+    var x = document.createElementNS(NS, tag);
+    for (var k in attrs) x.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(x);
+    return x;
+  }
+  function txt(node, s) { node.textContent = s; return node; }
+  function cut(s, max) { s = String(s || ''); return s.length > max ? s.slice(0, max - 1) + '…' : s; }
+  function bez(p, c1, c2, q, t) {
+    var u = 1 - t;
+    return { x: u * u * u * p.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * q.x,
+             y: u * u * u * p.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * q.y };
+  }
+
+  function computePorts() {
+    var sd = {};
+    E.forEach(function (e) {
+      (sd[e.a.id + e.sa] = sd[e.a.id + e.sa] || []).push({ e: e, end: 'a', other: e.b });
+      (sd[e.b.id + e.sb] = sd[e.b.id + e.sb] || []).push({ e: e, end: 'b', other: e.a });
+    });
+    Object.keys(sd).forEach(function (k) {
+      var list = sd[k];
+      list.sort(function (p, q) { return (p.other.y - q.other.y) || (p.other.x - q.other.x); });
+      list.forEach(function (it, i) {
+        var n = it.end === 'a' ? it.e.a : it.e.b, side = it.end === 'a' ? it.e.sa : it.e.sb;
+        var pad = Math.min(12, n.h * 0.24);
+        var y = list.length === 1 ? n.y + n.h / 2 : n.y + pad + (n.h - 2 * pad) * (i / (list.length - 1));
+        it.e[it.end + 'p'] = { x: side === 'r' ? n.x + n.w : n.x, y: y };
+      });
+    });
+  }
+  function arrowDefs(s) {
+    var defs = el('defs', {}, s);
+    [['ah', 'ah'], ['ahh', 'ah-hl']].forEach(function (m) {
+      var mk = el('marker', { id: m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+      el('path', { d: 'M0,0 L10,5 L0,10 z', 'class': m[1] }, mk);
+    });
+    return defs;
+  }
+  function drawInfo(g, cx, cy, n) {
+    var b = el('g', { 'class': 'info', tabindex: 0, role: 'button', 'aria-label': UI.explain + ' ' + n.t }, g);
+    el('circle', { cx: cx, cy: cy, r: 15, 'class': 'hit' }, b);
+    el('circle', { cx: cx, cy: cy, r: 9, 'class': 'ring' }, b);
+    txt(el('text', { x: cx, y: cy + 4.2, 'text-anchor': 'middle' }, b), 'i');
+    infoEls[n.id] = b;
+  }
+  function drawPills(g, x, y, n, square) {
+    var pills = [];
+    if (n.start) pills.push(['start', UI.start]);
+    if (n.end) pills.push(['end', UI.end]);
+    if (n.change && UI[n.change]) pills.push([n.change, UI[n.change]]);
+    pills.forEach(function (p) {
+      var w = p[1].length * 6.4 + 14, pg = el('g', { 'class': 'pill' }, g);
+      el('rect', { x: x, y: y, width: w, height: 15, rx: square ? 1 : 7.5, style: 'stroke:var(--p-' + p[0] + ')' }, pg);
+      txt(el('text', { x: x + w / 2, y: y + 10.6, 'text-anchor': 'middle', style: 'fill:var(--p-' + p[0] + ')' }, pg), p[1]);
+      x += w + 5;
+    });
+  }
+  function zonesAt(xOf, y1, y2, ly) {
+    (F.zones || []).forEach(function (z) {
+      var bx = xOf(z.atLane); if (bx == null) { errors.push('zone atLane ' + z.atLane + ' out of range'); return; }
+      el('line', { x1: bx, y1: y1, x2: bx, y2: y2, 'class': 'boundary' }, svg);
+      if (z.left) txt(el('text', { x: bx - 10, y: ly, 'text-anchor': 'end', 'class': 'zone-h' }, svg), z.left);
+      if (z.right) txt(el('text', { x: bx + 10, y: ly, 'class': 'zone-h' }, svg), z.right);
+    });
+  }
+  var nodeEls = {}, infoEls = {};
+
+  var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': UI.diagram });
+  svg.style.minWidth = W + 'px';
+  arrowDefs(svg);
+  F.lanes.forEach(function (L, i) {
+    txt(el('text', { x: L.x, y: 52, 'class': 'lane-h' }, svg), cut(L.name, Math.floor(L.w / 7.4)));
+    if (i > 0) el('line', { x1: L.x - GAP / 2, y1: 40, x2: L.x - GAP / 2, y2: H - 8, 'class': 'divider' }, svg);
+  });
+  zonesAt(function (i) { var L = F.lanes[i]; return L ? L.x - GAP / 2 : null; }, 8, H - 6, 24);
+  var gEdges = el('g', {}, svg);
+  E.forEach(function (e) {
+    var p = e.ap, q = e.bp, d, c1, c2;
+    if (e.sa === 'r' && e.sb === 'r') {
+      var cx = Math.max(p.x, q.x) + 36; c1 = { x: cx, y: p.y }; c2 = { x: cx, y: q.y };
+    } else {
+      var dx = Math.max(30, Math.abs(q.x - p.x) * 0.45) * (e.sa === 'r' ? 1 : -1); c1 = { x: p.x + dx, y: p.y }; c2 = { x: q.x - dx, y: q.y };
+    }
+    d = 'M' + p.x + ',' + p.y + ' C' + c1.x + ',' + c1.y + ' ' + c2.x + ',' + c2.y + ' ' + q.x + ',' + q.y;
+    e.mid = bez(p, c1, c2, q, 0.5); e.bz = [p, c1, c2, q];
+    e.path = el('path', { d: d, 'class': 'edge' + (e.async ? ' async' : ''), 'marker-end': 'url(#ah)' }, gEdges);
+  });
+  var gBadges = el('g', {}, svg), gLabels = el('g', {}, svg);
+  // step badges: where many edges cross one gap their midpoints coincide, so slide each badge along its own line until it clears the ones already placed
+  (function () {
+    var placed = [], TS = [0.5, 0.4, 0.6, 0.31, 0.69, 0.23, 0.77, 0.16, 0.84, 0.1, 0.9], MIN = 21;
+    E.forEach(function (e) {
+      if (e.step == null || !e.bz) return;
+      var best = null, bd = -1;
+      for (var k = 0; k < TS.length; k++) {
+        var m = bez(e.bz[0], e.bz[1], e.bz[2], e.bz[3], TS[k]), d = 1e9;
+        placed.forEach(function (o) { d = Math.min(d, Math.hypot(o.x - m.x, o.y - m.y)); });
+        if (d > bd) { bd = d; best = m; }
+        if (d >= MIN) break;
+      }
+      e.mid = best; placed.push(best);
+    });
+  })();
+  E.forEach(function (e) {
+    e.lab = txt(el('text', { x: e.mid.x, y: e.mid.y - (e.step != null ? 14 : 4), 'text-anchor': 'middle', 'class': 'elabel' + (e.rest ? ' rest' : '') }, gLabels), e.label);
+    if (e.step != null) {
+      e.badge = el('g', { 'class': 'stepb' }, gBadges);
+      el('circle', { cx: e.mid.x, cy: e.mid.y, r: 9 }, e.badge);
+      txt(el('text', { x: e.mid.x, y: e.mid.y + 3.5, 'text-anchor': 'middle' }, e.badge), String(e.step));
+    }
+  });
+  function shape(g, n, style) {
+    var x = n.x, y = n.y, w = n.w, h = n.h, t = n.type, o = { dy: 0, dx: 0, ix: 15 };
+    function P(d, cls) { return el('path', { d: d, 'class': cls || 'box', style: style }, g); }
+    if (t === 'db') {
+      P('M' + x + ',' + (y + 6) + ' A' + (w / 2) + ',6 0 0 1 ' + (x + w) + ',' + (y + 6) + ' V' + (y + h - 6) + ' A' + (w / 2) + ',6 0 0 1 ' + x + ',' + (y + h - 6) + ' Z');
+      P('M' + x + ',' + (y + 6) + ' A' + (w / 2) + ',6 0 0 0 ' + (x + w) + ',' + (y + 6), 'deco'); o.dy = 5;
+    } else if (t === 'queue') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: h / 2, 'class': 'box', style: style }, g); o.dx = 8; o.ix = 22;
+      P('M' + (x + w - 18) + ',' + (y + 2) + ' A7,' + (h / 2 - 2) + ' 0 0 0 ' + (x + w - 18) + ',' + (y + h - 2), 'deco');
+      o.ix = 36;
+    } else if (t === 'ext') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 16, 'class': 'box dashed', style: style }, g);
+    } else if (t === 'ui') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 6, 'class': 'box', style: style }, g);
+      P('M' + x + ',' + (y + 10) + ' H' + (x + w), 'deco');
+      [0, 1, 2].forEach(function (k) { el('circle', { cx: x + 9 + k * 7, cy: y + 5, r: 1.8, 'class': 'dot' }, g); });
+      o.dy = 4;
+    } else if (t === 'api') {
+      P('M' + (x + 10) + ',' + y + ' H' + (x + w - 10) + ' L' + (x + w) + ',' + (y + h / 2) + ' L' + (x + w - 10) + ',' + (y + h) + ' H' + (x + 10) + ' L' + x + ',' + (y + h / 2) + ' Z');
+      o.dx = 6; o.ix = 24;
+    } else if (t === 'cs') {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 2, 'class': 'box', style: style }, g);
+      P('M' + (x + 5) + ',' + (y + 4) + ' V' + (y + h - 4), 'deco');
+      o.dx = 4;
+    } else if (t === 'proc') {
+      var c = 8;
+      P('M' + (x + c) + ',' + y + ' H' + (x + w - c) + ' L' + (x + w) + ',' + (y + c) + ' V' + (y + h - c) + ' L' + (x + w - c) + ',' + (y + h) + ' H' + (x + c) + ' L' + x + ',' + (y + h - c) + ' V' + (y + c) + ' Z');
+    } else if (t === 'file' || t === 'config' || t === 'script') {
+      P('M' + x + ',' + y + ' H' + (x + w - 12) + ' L' + (x + w) + ',' + (y + 12) + ' V' + (y + h) + ' H' + x + ' Z');
+      P('M' + (x + w - 12) + ',' + y + ' V' + (y + 12) + ' H' + (x + w), 'deco'); o.ix = 30;
+    } else {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 8, 'class': 'box', style: style }, g);
+    }
+    return o;
+  }
+  var gNodes = el('g', {}, svg);
+  N.forEach(function (n) {
+    var g = el('g', { 'class': 'node' + (n.legacy ? ' legacy' : '') + (n.change === 'removed' ? ' removed' : ''), 'data-id': n.id, tabindex: 0, role: 'button', 'aria-label': n.t + (n.s ? ', ' + n.s : '') }, gNodes);
+    txt(el('title', {}, g), (n.full || n.t) + (n.s ? '\n' + n.s : ''));
+    var o = shape(g, n, '--tint:color-mix(in srgb, ' + n.color + ' 11%, var(--surface));--tline:color-mix(in srgb, ' + n.color + ' 60%, var(--line))');
+    txt(el('text', { x: n.x + 12 + o.dx, y: n.y + 21 + o.dy, 'class': 't' }, g), cut(n.t, Math.floor((n.w - 40 - o.dx - (o.ix - 15)) / 7.25)));
+    var chipW = n.chip ? n.chip.length * 6 + 10 : 0;
+    if (n.s) txt(el('text', { x: n.x + 12 + o.dx, y: n.y + 37 + o.dy, 'class': 's' }, g), cut(n.s, Math.floor((n.w - 22 - chipW - o.dx * 2) / 5.9)));
+    if (n.chip) txt(el('text', { x: n.x + n.w - 12 - o.dx, y: n.y + 37 + o.dy, 'text-anchor': 'end', 'class': 'ty', style: 'fill:' + n.color }, g), n.chip);
+    drawPills(g, n.x + (n.type === 'ui' ? 36 : 12), n.y - 9, n);
+    drawInfo(g, n.x + n.w - o.ix, n.y + 15 + o.dy * 0.6, n);
+    nodeEls[n.id] = g;
+  });
+  svg.appendChild(gLabels);
+  document.getElementById('canvas').appendChild(svg);
+  // /@@LAYOUT
+
+  // ---- legend (only what this diagram uses)
+  var lg = [];
+  function sw(inner) { return '<svg width="30" height="14" viewBox="0 0 30 14">' + inner + '</svg>'; }
+  lg.push('<span>' + sw('<line x1="1" y1="7" x2="26" y2="7" stroke="var(--edge)" stroke-width="1.4"/><path d="M24,3 L29,7 L24,11 z" fill="var(--edge)"/>') + UI.lgSync + '</span>');
+  if (E.some(function (e) { return e.async; })) lg.push('<span>' + sw('<line x1="1" y1="7" x2="26" y2="7" stroke="var(--edge)" stroke-width="1.4" stroke-dasharray="5 4"/><path d="M24,3 L29,7 L24,11 z" fill="var(--edge)"/>') + UI.lgAsync + '</span>');
+  if (E.some(function (e) { return e.step != null; })) lg.push('<span>' + sw('<circle cx="15" cy="7" r="6.5" fill="var(--surface)" stroke="var(--edge)"/><text x="15" y="10" text-anchor="middle" font-size="8.5" font-family="var(--mono)" fill="var(--muted)">1</text>') + UI.lgStep + '</span>');
+  lg.push('<span>' + sw('<circle cx="15" cy="7" r="6.5" fill="var(--surface)" stroke="var(--muted)"/><text x="15" y="10.5" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" font-family="var(--serif)" fill="var(--muted)">i</text>') + UI.lgInfo + '</span>');
+  if (N.some(function (n) { return n.legacy || n.change === 'removed'; })) lg.push('<span>' + sw('<rect x="2" y="2" width="26" height="10" rx="3" fill="none" stroke="var(--muted)" stroke-dasharray="3 2"/>') + UI.lgLegacy + '</span>');
+  var usedTypes = [];
+  N.forEach(function (n) { if (usedTypes.indexOf(n.type) < 0) usedTypes.push(n.type); });
+  lg.push('<i class="br"></i>');
+  Object.keys(TYPES).forEach(function (k) {
+    if (usedTypes.indexOf(k) < 0) return;
+    var c = 'var(--t-' + k + ', var(--t-other))';
+    lg.push('<span><svg width="5" height="14" viewBox="0 0 5 14"><rect x="0.5" y="1" width="3.5" height="12" rx="1.5" fill="' + c + '"/></svg>' +
+      (TYPES[k].chip ? '<span class="ty" style="color:' + c + '">' + TYPES[k].chip + '</span>' : '') + TYPES[k].label + '</span>');
+  });
+  document.getElementById('legend').innerHTML = lg.join('');
+
+  // ---- lineage: everything upstream and downstream
+  function lineage(id) {
+    var on = {}, hl = [];
+    on[id] = true;
+    function walk(dir) {
+      var stack = [id], seen = {}; seen[id] = true;
+      while (stack.length) {
+        var cur = stack.pop();
+        E.forEach(function (e) {
+          var from = dir > 0 ? e.a.id : e.b.id, to = dir > 0 ? e.b.id : e.a.id;
+          if (from === cur) { if (hl.indexOf(e) < 0) hl.push(e); on[to] = true; if (!seen[to]) { seen[to] = true; stack.push(to); } }
+        });
+      }
+    }
+    walk(1); walk(-1);
+    (byId[id].rel || []).forEach(function (r) { on[r] = true; });
+    N.forEach(function (m) { if ((m.rel || []).indexOf(id) >= 0) on[m.id] = true; });
+    return { on: on, edges: hl };
+  }
+  function paint(on, hlEdges, doneEdges, cur) {
+    svg.classList.add('focus');
+    Object.keys(nodeEls).forEach(function (k) {
+      nodeEls[k].classList.toggle('hl', !!on[k]);
+      nodeEls[k].classList.toggle('cur', !!cur[k]);
+    });
+    E.forEach(function (e) {
+      var h = hlEdges.indexOf(e) >= 0, dn = !h && doneEdges.indexOf(e) >= 0;
+      e.path.classList.toggle('hl', h); e.lab.classList.toggle('hl', h);
+      e.path.classList.toggle('done', dn);
+      if (e.badge) { e.badge.classList.toggle('hl', h); e.badge.classList.toggle('done', dn); }
+      e.path.setAttribute('marker-end', h ? 'url(#ahh)' : 'url(#ah)');
+    });
+  }
+  function clearFocus() {
+    svg.classList.remove('focus');
+    Object.keys(nodeEls).forEach(function (k) { nodeEls[k].classList.remove('hl', 'cur'); });
+    E.forEach(function (e) {
+      e.path.classList.remove('hl', 'done'); e.lab.classList.remove('hl');
+      if (e.badge) e.badge.classList.remove('hl', 'done');
+      e.path.setAttribute('marker-end', 'url(#ah)');
+    });
+  }
+  function focusOn(id) { var L = lineage(id), cur = {}; cur[id] = true; paint(L.on, L.edges, [], cur); }
+
+  // ---- tooltip
+  var tip = document.getElementById('tip'), body = document.getElementById('tipbody');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function edgeLine(other, e) { return (e.step != null ? '<span class="mono">' + e.step + '.</span> ' : '') + esc(other.t) + (e.label ? ' <span class="hint">(' + esc(e.label) + ')</span>' : ''); }
+  function editorUrl(src) {
+    var m = String(src).match(/^(.*?)(?::(\d+))?$/), path = m[1].replace(/\\/g, '/');
+    var abs = /^[a-zA-Z]:\//.test(path) || path.charAt(0) === '/' ? path : String(F.repoRoot || '').replace(/\\/g, '/').replace(/\/$/, '') + '/' + path;
+    return 'vscode://file/' + abs.replace(/^\//, '') + (m[2] ? ':' + m[2] : '');
+  }
+  function fill(id) {
+    var n = byId[id], L = laneById[n.lane];
+    var ins = E.filter(function (e) { return e.b.id === id; }).map(function (e) { return edgeLine(e.a, e); });
+    var outs = E.filter(function (e) { return e.a.id === id; }).map(function (e) { return edgeLine(e.b, e); });
+    var rel = (n.rel || []).filter(function (r) { return byId[r]; }).map(function (r) { return esc(byId[r].t); });
+    var io = '';
+    if (ins.length || outs.length || rel.length) {
+      io = '<div class="io">' +
+        (ins.length ? '<div><b>' + UI.getsFrom + '</b><br>' + ins.join('<br>') + '</div>' : '') +
+        (outs.length ? '<div><b>' + UI.feeds + '</b><br>' + outs.join('<br>') + '</div>' : '') +
+        (rel.length ? '<div><b>' + UI.related + '</b><br>' + rel.join('<br>') + '</div>' : '') + '</div>';
+    }
+    var src = '';
+    if (n.src || (n.links && n.links.length)) {
+      var parts = [];
+      if (n.src) parts.push('<a href="' + esc(editorUrl(n.src)) + '">' + UI.openEditor + ' · <code>' + esc(n.src) + '</code></a>');
+      (n.links || []).forEach(function (l) { parts.push('<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + ' ↗</a>'); });
+      src = '<div class="src">' + parts.join('<br>') + '</div>';
+    }
+    body.innerHTML = '<div class="k">' + esc(n.k || L.name) + '</div><h3>' + esc(n.full || n.t) + '</h3>' + (n.tip || '') + io + src + '<div class="pin">' + UI.close + '</div>';
+  }
+  function place(id) {
+    tip.hidden = false;
+    if (window.innerWidth <= 720 || (docked && window.innerWidth >= 1100)) { tip.style.left = ''; tip.style.top = ''; return; }
+    var r = nodeEls[id].getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, gap = 12;
+    var left = r.right + gap;
+    if (left + tw > window.innerWidth - 8) left = r.left - tw - gap;
+    if (left < 8) left = Math.max(8, Math.min(window.innerWidth - tw - 8, r.left));
+    var top = Math.max(8, Math.min(r.top, window.innerHeight - th - 8));
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+
+  // ---- step walker (only when edges carry step numbers)
+  var steps = [];
+  E.forEach(function (e) { if (e.step != null && steps.indexOf(e.step) < 0) steps.push(e.step); });
+  steps.sort(function (a, b) { return a - b; });
+  var wk = -1;
+  var walkEl = document.getElementById('walk'), wtext = document.getElementById('wtext');
+  var bPrev = document.getElementById('wprev'), bNext = document.getElementById('wnext'), bReset = document.getElementById('wreset');
+  document.getElementById('wk').textContent = UI.walk;
+  bPrev.textContent = UI.prev; bNext.textContent = UI.next; bReset.textContent = UI.reset;
+  function renderWalk() {
+    bPrev.disabled = wk <= 0; bNext.disabled = wk >= steps.length - 1; bReset.disabled = wk < 0;
+    if (wk < 0) { wtext.innerHTML = '<span class="wnote">' + UI.begin + '</span>'; return; }
+    var s = steps[wk], cur = E.filter(function (e) { return e.step === s; });
+    var done = E.filter(function (e) { return e.step != null && e.step < s; });
+    var on = {}, curN = {};
+    done.concat(cur).forEach(function (e) { on[e.a.id] = true; on[e.b.id] = true; });
+    cur.forEach(function (e) { curN[e.a.id] = true; curN[e.b.id] = true; });
+    paint(on, cur, done, curN);
+    wtext.innerHTML = '<b>' + UI.step + ' ' + s + ' ' + UI.of + ' ' + steps[steps.length - 1] + '</b> · ' +
+      cur.map(function (e) { return '<code>' + esc(e.a.t) + '</code> → <code>' + esc(e.b.t) + '</code>' + (e.label ? ' · ' + esc(e.label) : '') + (e.note ? '<span class="wnote">' + esc(e.note) + '</span>' : ''); }).join('<br>');
+    // keep the current step in view on narrow screens
+    var canvas = document.getElementById('canvas'), scale = svg.getBoundingClientRect().width / W;
+    if (canvas.scrollWidth > canvas.clientWidth) canvas.scrollTo({ left: Math.max(0, cur[0].mid.x * scale - canvas.clientWidth / 2), behavior: 'smooth' });
+  }
+  function stopWalk() { if (wk >= 0) { wk = -1; renderWalk(); } }
+  if (steps.length) {
+    walkEl.hidden = false; renderWalk();
+    bPrev.addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); selected = null; if (wk > 0) { wk--; renderWalk(); } });
+    bNext.addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); selected = null; if (wk < steps.length - 1) { wk++; renderWalk(); } });
+    bReset.addEventListener('click', function (ev) { ev.stopPropagation(); clearAll(); });
+  }
+
+  // ---- interaction: box = trace, i = explain
+  var selected = null, tipFor = null;
+  function closeTip() {
+    tipFor = null; tip.hidden = true;
+    body.innerHTML = '<p class="hint">' + UI.panelEmpty + '</p>';
+    Object.keys(infoEls).forEach(function (k) { infoEls[k].classList.remove('open'); });
+  }
+  function clearAll() { selected = null; closeTip(); clearFocus(); stopWalk(); }
+  function select(id) {
+    if (selected === id) { clearAll(); return; }
+    stopWalk(); selected = id; focusOn(id);
+    if (tipFor && tipFor !== id) closeTip();
+  }
+  function explain(id) {
+    if (tipFor === id) { closeTip(); return; }
+    closeTip();
+    if (wk < 0) { selected = id; focusOn(id); }
+    tipFor = id; infoEls[id].classList.add('open');
+    fill(id); place(id);
+  }
+  Object.keys(nodeEls).forEach(function (id) {
+    var g = nodeEls[id];
+    g.addEventListener('click', function (ev) { ev.stopPropagation(); select(id); });
+    g.addEventListener('keydown', function (ev) {
+      if (ev.target !== g) return;
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(id); }
+    });
+  });
+  Object.keys(infoEls).forEach(function (id) {
+    var b = infoEls[id];
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); explain(id); });
+    b.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); explain(id); }
+    });
+  });
+  document.getElementById('tipx').addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); });
+  tip.addEventListener('click', function (ev) { ev.stopPropagation(); });
+  walkEl.addEventListener('click', function (ev) { ev.stopPropagation(); });
+  document.addEventListener('click', function () { clearAll(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') { if (tipFor) closeTip(); else clearAll(); return; }
+    if (!steps.length || tipFor || /input|textarea|select/i.test(ev.target.tagName)) return;
+    if (ev.key === 'ArrowRight' && wk < steps.length - 1) { selected = null; wk++; renderWalk(); }
+    if (ev.key === 'ArrowLeft' && wk > 0) { selected = null; wk--; renderWalk(); }
+  });
+  window.addEventListener('scroll', function () { if (tipFor) place(tipFor); }, { passive: true });
+  window.addEventListener('resize', function () { if (tipFor) place(tipFor); });
+  document.getElementById('canvas').addEventListener('scroll', function () { if (tipFor) place(tipFor); }, { passive: true });
+
+  closeTip();
+
+  // @@EXTRA
+  (function () {
+    if (!steps.length) return;
+    var fig = document.querySelector('figure'), grid = document.createElement('div'), story = document.createElement('ol');
+    grid.className = 'study'; story.className = 'story';
+    fig.parentNode.insertBefore(grid, fig); grid.appendChild(story); grid.appendChild(fig);
+    svg.style.minWidth = '0';
+    function chip(n) {
+      return '<span class="nd" style="--c:' + n.color + '"><span class="nm">' + esc(n.t) + '</span><span class="nt" style="color:' + n.color + '">' + esc(n.chip || '') + '</span>' +
+        '<button type="button" class="si" data-id="' + n.id + '" aria-label="' + esc(UI.explain + ' ' + n.t) + '">i</button></span>';
+    }
+    steps.forEach(function (s, idx) {
+      var es = E.filter(function (e) { return e.step === s; });
+      var li = document.createElement('li'); li.tabIndex = 0;
+      li.innerHTML = '<span class="sn">' + s + '</span><div class="sb">' + es.map(function (e) {
+        return '<div class="mv">' + chip(e.a) + '<span class="ar">' + (e.async ? '⇢' : '→') + '</span>' + chip(e.b) + '</div>' +
+          (e.label ? '<div class="what">' + esc(e.label) + '</div>' : '') + (e.note ? '<p>' + esc(e.note) + '</p>' : '');
+      }).join('') + '</div>';
+      li.addEventListener('click', function (ev) { ev.stopPropagation(); closeTip(); selected = null; wk = idx; renderWalk(); });
+      li.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); li.click(); } });
+      story.appendChild(li);
+    });
+    [].forEach.call(story.querySelectorAll('.si'), function (b) {
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); explain(b.getAttribute('data-id')); });
+    });
+    var base = renderWalk;
+    renderWalk = function () {
+      base();
+      [].forEach.call(story.children, function (li, i) { li.classList.toggle('on', i === wk); li.classList.toggle('done', wk >= 0 && i < wk); });
+      var a = story.children[wk]; if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+  })();
+
+  // ---- map: fills the screen, drag to move, zoom, expand to full screen
+  (function () {
+    var canvas = document.getElementById('canvas'), fig = canvas.parentNode, root = document.documentElement;
+    var bar = document.createElement('div'); bar.className = 'mapbar';
+    bar.innerHTML = '<button type="button" data-z="out" aria-label="' + esc(UI.zoomOut) + '">−</button><span class="zl"></span>' +
+      '<button type="button" data-z="in" aria-label="' + esc(UI.zoomIn) + '">+</button>' +
+      '<button type="button" data-z="fit">' + esc(UI.fit) + '</button><button type="button" data-z="one">100%</button>' +
+      '<span class="mh">' + esc(UI.panHint) + '</span><button type="button" data-z="exp" class="exp">' + esc(UI.expand) + '</button>';
+    fig.insertBefore(bar, canvas);
+    svg.style.minWidth = '0';
+    var scale = 1; var PX = 160, PY = 160; function setPad() { PX = Math.max(160, Math.round(window.innerWidth * 0.35)); PY = Math.max(160, Math.round(window.innerHeight * 0.3)); canvas.style.padding = PY + 'px ' + PX + 'px'; } setPad(); // room on every side, so the map can always be dragged, expanded or not
+    function apply(s, cx, cy) {
+      s = Math.max(0.25, Math.min(3, s));
+      if (cx == null) { cx = canvas.clientWidth / 2; cy = canvas.clientHeight / 2; }
+      var ux = (canvas.scrollLeft + cx - PX) / scale, uy = (canvas.scrollTop + cy - PY) / scale;
+      scale = s;
+      svg.style.width = Math.round(W * s) + 'px'; svg.style.height = Math.round(H * s) + 'px';
+      canvas.scrollLeft = ux * s - cx + PX; canvas.scrollTop = uy * s - cy + PY;
+      bar.querySelector('.zl').textContent = Math.round(s * 100) + '%';
+      if (tipFor) place(tipFor);
+    }
+    function fit() { setPad(); apply(Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25)); canvas.scrollLeft = PX; canvas.scrollTop = PY; }
+    function setFull(on) {
+      root.classList.toggle('mapfull', on);
+      bar.querySelector('.exp').textContent = on ? UI.collapse : UI.expand;
+      fit();
+    }
+    bar.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      var b = ev.target.closest('button'); if (!b) return;
+      var z = b.getAttribute('data-z');
+      if (z === 'in') apply(scale * 1.25); else if (z === 'out') apply(scale / 1.25);
+      else if (z === 'fit') fit(); else if (z === 'one') apply(1);
+      else if (z === 'exp') setFull(!root.classList.contains('mapfull'));
+    });
+    canvas.addEventListener('wheel', function (ev) {
+      if (!ev.ctrlKey && !ev.metaKey) return;
+      ev.preventDefault();
+      var r = canvas.getBoundingClientRect();
+      apply(scale * (ev.deltaY < 0 ? 1.12 : 1 / 1.12), ev.clientX - r.left, ev.clientY - r.top);
+    }, { passive: false });
+    // drag to move (mouse); touch keeps its native scrolling
+    var drag = null, moved = false;
+    canvas.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
+      drag = { x: ev.clientX, y: ev.clientY, l: canvas.scrollLeft, t: canvas.scrollTop }; moved = false;
+    });
+    window.addEventListener('pointermove', function (ev) {
+      if (!drag) return;
+      var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (!moved && Math.abs(dx) + Math.abs(dy) > 5) { moved = true; canvas.classList.add('panning'); }
+      if (moved) { canvas.scrollLeft = drag.l - dx; canvas.scrollTop = drag.t - dy; }
+    });
+    window.addEventListener('pointerup', function () {
+      drag = null; canvas.classList.remove('panning');
+      setTimeout(function () { moved = false; }, 0);
+    });
+    canvas.addEventListener('click', function (ev) { if (moved) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+    document.addEventListener('keydown', function (ev) {
+      if (/input|textarea|select/i.test(ev.target.tagName)) return;
+      if (ev.key === 'Escape' && !tipFor && root.classList.contains('mapfull')) { setFull(false); ev.stopPropagation(); }
+      if (ev.key === '+' || ev.key === '=') apply(scale * 1.25);
+      if (ev.key === '-') apply(scale / 1.25);
+    }, true);
+    // keep the step you are on in the middle of the map
+    var rw = renderWalk;
+    renderWalk = function () {
+      rw();
+      if (wk < 0) return;
+      var cur = E.filter(function (e) { return e.step === steps[wk]; });
+      if (!cur.length) return;
+      var x = 0, y = 0;
+      cur.forEach(function (e) { x += (e.a.x + e.a.w / 2 + e.b.x + e.b.w / 2) / 2; y += (e.a.y + e.a.h / 2 + e.b.y + e.b.h / 2) / 2; });
+      x /= cur.length; y /= cur.length;
+      canvas.scrollTo({ left: x * scale - canvas.clientWidth / 2 + PX, top: y * scale - canvas.clientHeight / 2 + PY, behavior: 'smooth' });
+    };
+    // open readable: fit, but never below 80%; Fit shows the whole map
+    apply(Math.max(0.8, Math.min((canvas.clientWidth - 4) / W, (canvas.clientHeight - 4) / H, 1.25))); canvas.scrollLeft = PX; canvas.scrollTop = PY;
+    window.addEventListener('resize', function () { if (root.classList.contains('mapfull')) fit(); });
+  })();
+  // /@@EXTRA
+
+  // ---- explanation placement: beside the box, or docked side panel (remembered per browser)
+  var docked = false, db = document.getElementById('dock');
+  try { docked = localStorage.getItem('dataflow-dock') === '1'; } catch (x) { /* storage blocked */ }
+  function setDock(on) {
+    docked = on; document.documentElement.classList.toggle('dock', on);
+    db.textContent = on ? UI.explainPanel : UI.explainBeside;
+    try { localStorage.setItem('dataflow-dock', on ? '1' : '0'); } catch (x) { /* storage blocked */ }
+    if (tipFor) place(tipFor);
+  }
+  setDock(docked);
+  db.addEventListener('click', function (ev) { ev.stopPropagation(); setDock(!docked); });
+
+  // ---- theme toggle: auto → light → dark (remembered per browser)
+  var themes = ['auto', 'light', 'dark'], tb = document.getElementById('theme'), cur = 'auto';
+  try { cur = localStorage.getItem('dataflow-theme') || 'auto'; } catch (x) { /* storage blocked */ }
+  function setTheme(t) {
+    cur = t; if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    tb.textContent = (UI.theme || 'Theme') + ': ' + t;
+    try { localStorage.setItem('dataflow-theme', t); } catch (x) { /* storage blocked */ }
+  }
+  setTheme(themes.indexOf(cur) >= 0 ? cur : 'auto');
+  tb.addEventListener('click', function (ev) { ev.stopPropagation(); setTheme(themes[(themes.indexOf(cur) + 1) % 3]); });
+
+  if (errors.length) document.getElementById('errors').innerHTML = '<div class="err"><b>FLOW errors</b><br>' + errors.map(esc).join('<br>') + '</div>';
+})();
+</script>
+</body>
+</html>
