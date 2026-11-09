@@ -96,7 +96,7 @@ export function patchChanges(patch) {
 // version of the one attack the other rails cannot see, code that passes the tests and then runs in the daily job, which holds
 // the storage and deploy keys. The size cap keeps a fix small enough to be read.
 export const MAX_ADDED_LINES = 400;
-const FORBIDDEN = /\b(child_process|worker_threads|process\.env|process\.binding|node:(?:net|http|https|http2|dgram|dns|tls|vm|cluster|inspector)|require\s*\(|import\s*\(|eval\s*\(|new\s+Function\b|fetch\s*\(|XMLHttpRequest|WebSocket|globalThis)/;
+const FORBIDDEN = /\b(child_process|worker_threads|process\.env|process\.binding|node:(?:net|http|https|http2|dgram|dns|tls|vm|cluster|inspector)|require\s*\(|import\s*\(|eval\s*\(|new\s+Function\b|fetch\s*\(|XMLHttpRequest|WebSocket|globalThis|process\s*\[|getBuiltinModule|Reflect\.|\.constructor\s*\(|\b(?:write|append)File\w*\s*\(|\b(?:rm|unlink|rename|chmod)(?:Sync)?\s*\()/;
 
 /** A7: the lines a unified diff adds that a parser fix may not contain, as "path: line", plus a note when the fix is too big. */
 export function addedLineViolations(diff) {
