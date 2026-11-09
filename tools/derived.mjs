@@ -1,7 +1,7 @@
 /**
  * derived.mjs — relator.pt
  *
- * The Dinheiro build (docs/build-spec-dinheiro.md): from the same Portal BASE zips as contracts.mjs it writes
+ * The Dinheiro build (docs/build-spec-dinheiro.md): from the Portal BASE zips (contracts and their modifications) it writes
  *   web/public/derived/barometro.json         the Barómetro figures (M1)
  *   web/public/derived/index.json             build meta: sources, years, counts, the constants used
  *   web/public/derived/entidades/<NNN>.json   the entity pages, 1 000 shards by the 6th–8th digits of the NIF (M2), and entidades-index.json
@@ -12,8 +12,9 @@
  * `derived-sources.json` goes to the data folder instead, so tools/run.mjs keeps the raw copies of the zips it cites
  * and tools/archive.mjs archives them like any other receipt.
  *
- * derived/ is not committed (built at deploy) and sits outside the data folder tools/run.mjs swaps. Like contracts.mjs it rebuilds
- * once a month, and only together with contratos/ (one run, one VP_CACHE_DIR, the same bytes): otherwise exit 3, nothing new.
+ * derived/ is not committed (built at deploy) and sits outside the data folder tools/run.mjs swaps. It rebuilds once a month
+ * (IMPIC republishes every zip weekly, and each new copy is archived): otherwise exit 3, nothing new. (It used to follow
+ * contracts.mjs's contratos/, the yearly totals; that step was retired on 1 Nov 2026, nothing on the site read it any more.)
  * Stop checks (spec §9) fail the build; the published derived/ stays as it was. Facts only: rules in lib/base.mjs and lib/barometro.mjs.
  *
  * Usage: node --max-old-space-size=4096 tools/derived.mjs   (VP_DERIVED_REFRESH=1 rebuilds anyway)
@@ -21,13 +22,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  LIVE_DIR, OUT_DIR, ROOT, assertDecoded, download, keepRaw, parseJson, writeOut
+  ROOT, download, keepRaw, parseJson, writeOut
 } from './lib/official.mjs';
 import * as C from './lib/constants.mjs';
 import {
-  UNKNOWN_EMPTY, compactRow, dayIso, interner, isEmpty, isoDay, jsonOfZip, parseDay, readContracts, sortKeys, text
+  UNKNOWN_EMPTY, compactRow, dayIso, interner, isEmpty, isoDay, jsonOfZip, parseDay, readContracts, sortKeys, terminationOf, text
 } from './lib/base.mjs';
-import { b1, b10, b11, b12, b13, b14, b2, b3, b4, b6, b7, b8, b9 } from './lib/barometro.mjs';
+import { b1, b10, b11, b12, b13, b14, b16, b2, b3, b4, b6, b7, b8, b9 } from './lib/barometro.mjs';
 import { b15, fetchElections } from './lib/elections.mjs';
 import { jsonArrayItems, isPageableNif, lastModifications } from './lib/base.mjs';
 import zlib from 'node:zlib';
@@ -36,11 +37,11 @@ import { AgendaCollector } from './lib/agenda.mjs';
 import { BUYER_TYPES, PROFILE_RULES, buildProfiles, buyerTypes, sioeUnits } from './lib/perfis.mjs';
 import { CATEGORY_RULES, CategoryCollector } from './lib/categorias.mjs';
 import { TUTELA_RULES, buildTutelas, ministryByNif, priceRises } from './lib/tutelas.mjs';
-import { fetchSioe, municipiosOf, parseSioe } from './lib/sioe.mjs';
+import { fetchSioe, isEnded, municipiosOf, parseSioe, situations } from './lib/sioe.mjs';
 import { buildMunicipios } from './lib/municipios.mjs';
 import { xlsxRows } from './lib/xlsx.mjs';
 import { entidadesTop } from './lib/entidades-top.mjs';
-import { FUNDS_RULES, biggest, prrProjects, prrRecipients, pt2030Recipients, r2, topItems } from './lib/fundos.mjs';
+import { FUNDS_RULES, biggest, executionPct, prrByMunicipio, prrProjects, prrRecipients, pt2030Recipients, r2, recipientTiming, topItems } from './lib/fundos.mjs';
 
 const KEEP_PUBLISHED = 3; // nothing new to build: tools/run.mjs keeps the published derived/
 const DERIVED_DIR = process.env[C.FLAGS.outDir] ? path.resolve(process.env[C.FLAGS.outDir]) : path.join(ROOT, 'web', 'public', 'derived');
@@ -49,20 +50,16 @@ const stamp = () => new Date().toISOString().slice(0, 7);
 const readJsonIf = f => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
 
 /* ------------------------------------------------------------------ *
- * 0. Is there anything to build? Only when contratos/ was rebuilt (same month, same rules) or derived/ is missing/older.
+ * 0. Is there anything to build? Only in a new month, under new rules, or when derived/ is missing.
  * ------------------------------------------------------------------ */
 const published = readJsonIf(path.join(DERIVED_DIR, 'index.json'));
-const contractsIndex = readJsonIf(path.join(OUT_DIR, 'contratos', 'index.json')) ?? readJsonIf(path.join(LIVE_DIR, 'contratos', 'index.json'));
 if (process.env[C.FLAGS.refresh] !== '1' && published && published.rulesVersion === C.DERIVED_RULES_VERSION) {
   if (process.env[C.FLAGS.key] && published.inputKey === process.env[C.FLAGS.key]) {
     console.log(`derived/ restored from the cache under key ${published.inputKey}: nothing to build.`);
     process.exit(KEEP_PUBLISHED);
   }
-  const sameAsContracts = contractsIndex
-    ? published.contractsRefreshedIn === contractsIndex.refreshedIn && published.contractsRulesVersion === contractsIndex.rulesVersion
-    : published.refreshedIn === stamp();
-  if (sameAsContracts) {
-    console.log(`derived/ built with contratos/ of ${published.contractsRefreshedIn ?? published.refreshedIn}: next refresh with the next one (${C.FLAGS.refresh}=1 to rebuild now).`);
+  if (published.refreshedIn === stamp()) {
+    console.log(`derived/ built in ${published.refreshedIn}: next refresh next month (${C.FLAGS.refresh}=1 to rebuild now).`);
     process.exit(KEEP_PUBLISHED);
   }
 }
@@ -132,10 +129,16 @@ async function readFunds() {
   if (unknownRoles.length) fstop(`PRR roles not known: ${unknownRoles.join(', ')}`);
   const [lo, hi] = C.FUNDS_PRR_CONTRACTED_RANGE;
   if (prr.totals.a < lo || prr.totals.a > hi) fstop(`PRR contracted to final and direct beneficiaries is ${Math.round(prr.totals.a / 1e6)} M€ (expected ${lo / 1e9}–${hi / 1e9} mil M€)`);
-  const codes = new Set();
-  for (const x of prr.byNif.values()) for (const it of topItems(x, C.FUNDS_TOP_ITEMS).top) codes.add(it.code);
-  const projects = prrProjects(xlsxRows(await workbook(C.PRR_PROJECTS_DATASET, 'prr-projetos', 'Estrutura de Missão Recuperar Portugal')), codes);
-  if (projects.size < codes.size * 0.95) fstop(`only ${projects.size} of ${codes.size} PRR projects named in the project list`);
+  // The biggest projects of each named recipient get their names, amounts and dates; every project of theirs gets its timing (F5).
+  const codes = new Set(), all = new Set();
+  for (const x of prr.byNif.values()) {
+    for (const it of topItems(x, C.FUNDS_TOP_ITEMS).top) codes.add(it.code);
+    for (const code of x.items.keys()) all.add(code);
+  }
+  const projects = prrProjects(xlsxRows(await workbook(C.PRR_PROJECTS_DATASET, 'prr-projetos', 'Estrutura de Missão Recuperar Portugal')), codes, all);
+  if (projects.byCode.size < codes.size * 0.95) fstop(`only ${projects.byCode.size} of ${codes.size} PRR projects named in the project list`);
+  if (projects.timing.size < all.size * 0.95) fstop(`only ${projects.timing.size} of ${all.size} PRR projects of named recipients in the project list`);
+  console.log(`EU funds: PRR projects of ${projects.asOf}: ${projects.totals.late} of ${projects.totals.finished} finished after the planned end, ${projects.totals.overdue} of ${projects.totals.open} unfinished past it; ${projects.totals.loans} loans.`);
   const pt = pt2030Recipients(xlsxRows(await workbook(C.PT2030_DATASET, 'pt2030-operacoes', 'Agência para o Desenvolvimento e Coesão')), { takedown });
   const [plo, phi] = C.FUNDS_PT2030_APPROVED_RANGE;
   if (pt.totals.a < plo || pt.totals.a > phi) fstop(`PT2030 fund approved is ${Math.round(pt.totals.a / 1e6)} M€ (expected ${plo / 1e9}–${phi / 1e9} mil M€)`);
@@ -159,7 +162,7 @@ const agenda = new AgendaCollector({ asOfDay, takedown });
 const categories = new CategoryCollector({ years: C.DISPLAY_YEARS, year: C.CATEGORY_YEAR, takedown });
 const rowsByYear = new Map();
 const counts = {};
-const quality = { unknownTypes: new Map(), unknownEmpty: new Map(), noNifSuppliers: 0, suppliers: 0, core: {} };
+const quality = { unknownTypes: new Map(), unknownEmpty: new Map(), unknownTerms: new Map(), noNifSuppliers: 0, suppliers: 0, core: {} };
 const intern = interner();
 
 for (const year of C.BASE_YEARS) {
@@ -177,11 +180,14 @@ for (const year of C.BASE_YEARS) {
   for (const c of readContracts(json, stats, `BASE ${year}`)) {
     if (Number(c.Ano) !== year) stop(`BASE ${year}: contract ${c.idcontrato} is of year ${c.Ano}`);
     for (const f of C.STOP.coreFields) if (isEmpty(c[f]) && !(f === 'prazoExecucao' && Number(c[f]) === 0)) missing[f]++;
-    for (const f of ['numAcordoQuadro', 'concorrentes', 'idprocedimento', 'dataDecisaoAdjudicacao']) {
+    for (const f of ['numAcordoQuadro', 'concorrentes', 'idprocedimento', 'dataDecisaoAdjudicacao', 'dataFechoContrato']) {
       const v = c[f];
       if (typeof v === 'string' && v.trim() !== 'null' && UNKNOWN_EMPTY.test(v.trim())) quality.unknownEmpty.set(`${f}:${v}`, (quality.unknownEmpty.get(`${f}:${v}`) ?? 0) + 1);
     }
     const row = compactRow(c, year, intern);
+    // A criterion (B16) or an end of contract (pages) the constants do not know would fall out of every count: stop on it.
+    if (row.criterion === 'unknown') quality.unknownTerms.set(`TipoCriterioAdjudicacao:${text(c.TipoCriterioAdjudicacao)}`, (quality.unknownTerms.get(`TipoCriterioAdjudicacao:${text(c.TipoCriterioAdjudicacao)}`) ?? 0) + 1);
+    if (terminationOf(c.tipoFimContrato) === 'unknown') quality.unknownTerms.set(`tipoFimContrato:${text(c.tipoFimContrato)}`, (quality.unknownTerms.get(`tipoFimContrato:${text(c.tipoFimContrato)}`) ?? 0) + 1);
     for (const t of row.unknownTypes) quality.unknownTypes.set(t, (quality.unknownTypes.get(t) ?? 0) + 1);
     quality.suppliers += row.supplierNifs.length + row.noNifSuppliers;
     quality.noNifSuppliers += row.noNifSuppliers;
@@ -197,6 +203,7 @@ for (const year of C.BASE_YEARS) {
   console.log(`BASE ${year}: ${rows.length} contracts (${stats.repeated} repeated idcontrato rows counted once), heap ${Math.round(process.memoryUsage().heapUsed / 1e6)} MB`);
 }
 if (quality.unknownEmpty.size) stop(`new spelling(s) of "empty": ${[...quality.unknownEmpty].map(([k, n]) => `${k} ×${n}`).join(', ')}`);
+if (quality.unknownTerms.size) stop(`value(s) not in AWARD_CRITERIA / TERMINATION_TERMS (constants.mjs): ${[...quality.unknownTerms].map(([k, n]) => `${k} ×${n}`).join(', ')}`);
 if (quality.unknownTypes.size) console.log(`::warning::tipoContrato parts outside the known list: ${[...quality.unknownTypes].map(([k, n]) => `${k} ×${n}`).join(', ')}`);
 const noNifShare = quality.noNifSuppliers / quality.suppliers;
 if (noNifShare < C.STOP.noNifSupplierShare[0] || noNifShare > C.STOP.noNifSupplierShare[1]) stop(`suppliers without a NIF are ${(noNifShare * 100).toFixed(1)}% (expected ${C.STOP.noNifSupplierShare.map(x => x * 100).join('–')}%)`);
@@ -214,21 +221,12 @@ if (published?.counts) {
   }
 }
 
-// Same bytes as /contratos (spec §11): the 2025 and 2026 zips must be those contratos/<year>.json cites.
-for (const y of C.PAGE_YEARS) {
-  const staged = readJsonIf(path.join(OUT_DIR, 'contratos', `${y}.json`));
-  const cited = staged?.sources?.find(s => s.id.split(':')[0] === `base-${y}`);
-  const mine = sources.find(s => s.id === `base-${y}`);
-  if (cited && cited.sha256 !== mine.sha256 && process.env[C.FLAGS.standalone] === '1') console.log(`::warning::the ${y} zip differs from the one contratos/${y}.json cites: the test site's /contratos and derived/ come from different weeks.`);
-  else if (cited && cited.sha256 !== mine.sha256) stop(`the ${y} zip differs from the one contratos/${y}.json cites (${cited.sha256.slice(0, 12)} vs ${mine.sha256.slice(0, 12)}): /contratos and derived/ would disagree`);
-}
-
 /* ------------------------------------------------------------------ *
- * 3. Modifications (B10): original prices from the same zips, modification rows by contract year
+ * 3. Modifications (B10, B12, pages): original prices from the same zips, modification rows by contract year (every year read)
  * ------------------------------------------------------------------ */
 const modSet = await dataset(C.MODIFICATIONS_DATASET);
 const mods = new Map(), originals = new Map();
-for (const year of C.DISPLAY_YEARS) {
+for (const year of C.MODIFICATION_YEARS) {
   const r = modSet.resources.find(x => new RegExp(`modcontrats${year}\\.json$`, 'i').test(x.url));
   if (!r) stop(`no modcontrats${year}.json in the modifications dataset`);
   const buf = await download(r.url);
@@ -256,6 +254,8 @@ let sioeAll = null, sioeReceipt = null;
 if (process.env[C.FLAGS.sioe] !== '0') {
   const { text: sioeText, receipt } = await fetchSioe();
   sioeAll = parseSioe(sioeText); sioeReceipt = receipt;
+  // «Situação atual»: an ended body answers to no ministry (isEnded in lib/sioe.mjs); every value met is logged, so a new one is seen.
+  console.log(`SIOE: ${sioeAll.length} entities; Situação atual: ${[...situations(sioeAll)].map(([k, n]) => `${k} ×${n}${isEnded(k) ? ' (extinto)' : ''}`).join(', ')}.`);
 }
 // B15: the date of each general local election, from the CNE (index page + the election's own page, which must agree).
 let elections = null;
@@ -273,11 +273,12 @@ const items = {
   B7: b7(rowsByYear, names, C.DISPLAY_YEARS),
   B8: b8(rowsByYear, names),
   B9: b9(rowsByYear, names),
-  B10: b10(mods, originals, C.DISPLAY_YEARS),
+  B10: b10(mods, originals, C.MODIFICATION_YEARS),
   B11: b11(rowsByYear, names, C.DISPLAY_YEARS, Math.max(...C.BASE_YEARS)),
-  B12: b12(mods, rowsByYear, C.DISPLAY_YEARS),
+  B12: b12(mods, rowsByYear, C.MODIFICATION_YEARS),
   B13: b13(rowsByYear, names, C.DISPLAY_YEARS),
   B14: b14(rowsByYear, names, asOfDay),
+  B16: b16(rowsByYear, names, C.DISPLAY_YEARS),
   ...(sioeAll ? { B15: b15(rowsByYear, municipiosOf(sioeAll), elections, asOfDay) } : {})
 };
 // Stop checks 11–15 (addendum): a figure that cannot be tied back to the file stops the build.
@@ -293,6 +294,15 @@ for (const v of items.B12.values) {
   if (Math.abs(sum - all.euros) > 1 || all.future.n + all.ended.n + all.noTerm.n + all.implausible.n !== all.contracts) stop(`B14: the lines add up to €${sum} and ${all.future.n + all.ended.n + all.noTerm.n + all.implausible.n} contracts, not €${all.euros} and ${all.contracts}`);
   const yearsSum = all.byYear.reduce((s, y) => s + y.euros, 0) + all.later.euros;
   if (Math.abs(yearsSum - all.future.euros) > 1) stop(`B14: the end years add up to €${yearsSum}, not €${all.future.euros}`);
+  // The reported closes: every one in exactly one line, and never more than the contracts with a planned end.
+  for (const v of items.B14.closes.values) {
+    if (v.before + v.within + v.after + v.apart !== v.reported || v.reported > v.withEnd) stop(`B14 ${v.year}: the closes add up to ${v.before + v.within + v.after + v.apart} of ${v.reported} reported (${v.withEnd} with a planned end)`);
+  }
+}
+// B16: price alone + several factors + no criterion = the contracts counted, per year.
+for (const v of items.B16.values.filter(x => x.division === '*')) {
+  if (v.price.n + v.multi.n + v.none.n !== v.contracts) stop(`B16 ${v.year}: the criteria add up to ${v.price.n + v.multi.n + v.none.n} contracts, not ${v.contracts}`);
+  if (v.none.n > v.contracts * C.STOP.noCriterionShare) stop(`B16 ${v.year}: ${v.none.n} of ${v.contracts} contracts with competition give no award criterion (over ${C.STOP.noCriterionShare * 100}%)`);
 }
 for (const p of items.B13.population) {
   if (p.used < p.singleProcedures * C.STOP.b13UsedShare[0] || p.used > p.singleProcedures * C.STOP.b13UsedShare[1]) stop(`B13 ${p.year}: ${p.used} of ${p.singleProcedures} single-contract procedures are comparable (expected ${C.STOP.b13UsedShare.map(x => x * 100).join('–')}%)`);
@@ -330,7 +340,7 @@ const write = (file, obj, opts = {}) => {
   writeOut(file, sortKeys(obj), { compact: true, ...opts, dir: NEXT_DIR });
 };
 const generatedAt = asOf; // the day of the data, not of the build: the same files give the same bytes
-write('barometro.json', { generatedAt, asOf, sourceDates, years: { display: C.DISPLAY_YEARS, read: C.BASE_YEARS }, items, sources: sioeReceipt && items.B15 ? [...sources, sioeReceipt] : sources });
+write('barometro.json', { generatedAt, asOf, sourceDates, years: { display: C.DISPLAY_YEARS, read: C.BASE_YEARS, modifications: C.MODIFICATION_YEARS }, items, sources: sioeReceipt && items.B15 ? [...sources, sioeReceipt] : sources });
 const keyOf = s => `${s.id}:${s.sha256.slice(0, 12)}`;
 const baseSources = Object.fromEntries(C.PAGE_YEARS.map(y => [y, sources.find(s => s.id === `base-${y}`)]));
 // v1.2: each listed contract's modifications, by the same "last modification" rule as B10 (lastModifications in base.mjs).
@@ -349,19 +359,31 @@ function fundsOf(nif) {
   const out = {};
   if (a) {
     const { count, top } = topItems(a, C.FUNDS_TOP_ITEMS);
+    const P = funds.projects;
     out.prr = {
       contracted: r2(a.a), paid: r2(a.p), projects: count,
-      top: top.map(it => ({ code: it.code, name: funds.projects.get(it.code)?.name ?? null, investment: funds.projects.get(it.code)?.investment ?? null, contracted: r2(it.a), paid: r2(it.p) })),
+      // F5 over all its projects, on the day the project list refers to.
+      timing: { asOf: P.asOf, ...recipientTiming(a, P.timing) },
+      top: top.map(it => {
+        const x = P.byCode.get(it.code);
+        // F6 (the whole project) and F5 (its dates): absent when the project list does not have the code.
+        const project = x ? { approved: r2(x.approved), paid: r2(x.paid), loan: x.loan, plan: x.plan, end: x.end, ...(x.timing && (x.timing.state === 'late' || x.timing.state === 'overdue') ? { late: x.timing.state, days: x.timing.days } : {}) } : null;
+        return { code: it.code, name: x?.name ?? null, investment: x?.investment ?? null, contracted: r2(it.a), paid: r2(it.p), ...(project ? { project } : {}) };
+      }),
       src: { source: fundKey('prr-entidades'), field: 'nif_entidade, papel_entidade, valor_contratado, valor_pago, cd_projeto', rule: FUNDS_RULES.prr },
-      names: { source: fundKey('prr-projetos'), field: 'cd_projeto, ds_projeto, cd_investimento' }
+      names: { source: fundKey('prr-projetos'), field: 'cd_projeto, ds_projeto, cd_investimento' },
+      project: { source: fundKey('prr-projetos'), field: 'valor_aprovado, valor_pago, emprestimos', rule: FUNDS_RULES.project },
+      dates: { source: fundKey('prr-projetos'), field: 'dt_referencia, dt_prevista_conclusao, dt_efetiva_conclusao', rule: FUNDS_RULES.timing }
     };
   }
   if (b) {
     const { count, top } = topItems(b, C.FUNDS_TOP_ITEMS);
     out.pt2030 = {
       approved: r2(b.a), paid: r2(b.p), operations: count,
-      top: top.map(it => ({ code: it.code, name: it.name, programme: it.programme, funds: it.funds, state: it.state, approved: r2(it.a), paid: r2(it.p) })),
-      src: { source: fundKey('pt2030-operacoes'), field: 'Nif Beneficiário, Código da Operação, Nome da Operação, Designação do Programa, Sigla do Fundo, Fundo Aprovado, Fundo Pago, Designação do estado da Operação', rule: FUNDS_RULES.pt2030 }
+      costApproved: r2(b.ca), costExecuted: r2(b.ce), execution: executionPct(b.ca, b.ce),
+      top: top.map(it => ({ code: it.code, name: it.name, programme: it.programme, funds: it.funds, state: it.state, approved: r2(it.a), paid: r2(it.p), costApproved: r2(it.ca), costExecuted: r2(it.ce), execution: executionPct(it.ca, it.ce) })),
+      src: { source: fundKey('pt2030-operacoes'), field: 'Nif Beneficiário, Código da Operação, Nome da Operação, Designação do Programa, Sigla do Fundo, Fundo Aprovado, Fundo Pago, Designação do estado da Operação', rule: FUNDS_RULES.pt2030 },
+      exec: { source: fundKey('pt2030-operacoes'), field: 'Custo Total Elegível Aprovado, Custo Total Elegível Executado', rule: FUNDS_RULES.execution }
     };
   }
   return out;
@@ -450,6 +472,7 @@ write('categorias.json', { generatedAt, asOf, ...cat, rules: { ...CATEGORY_RULES
 console.log(`categorias: ${cat.divisions.length} CPV divisions.`);
 
 // M5, on by default (user, 22 Oct 2026: the DGAEP licence answer is not awaited); VP_SIOE=0 switches it off: one export request, twelve columns, no raw copy kept.
+let prrSede = null; // F8, kept for fundos.json
 if (sioeAll) {
   const receipt = sioeReceipt;
   const sioeEntities = sioeAll;
@@ -465,7 +488,24 @@ if (sioeAll) {
   const joined = buildMunicipios(municipalities, rowsByYear, names, nif => entities.nameFor(nif));
   const unjoined = joined.municipios.filter(m => !m.contracts).length;
   if (unjoined > municipalities.length * 0.02) stop(`${unjoined} municípios of SIOE have no contract in BASE: the NIF join is broken`);
-  write('municipios.json', { generatedAt, asOf, ...joined, sources: [...C.PAGE_YEARS.map(y => baseSources[y]), receipt] });
+  // F8: PRR money by the beneficiary's head office, joined by name (SIOE's and BASE's spelling). A join that misses more than 2% of
+  // the names is left off (the município rows stay as they are) and listed in `partial`, like a failed funds stage.
+  if (funds) {
+    let j = null;
+    try {
+      j = prrByMunicipio(funds.prr.bySede, municipalities.map(m => ({ nif: m.nif, names: [m.name, entities.nameFor(m.nif)].filter(Boolean) })));
+    } catch (err) { partial.push(`PRR por concelho (F8): ${err.message}`); }
+    const missed = j?.unattributed.filter(u => u.why === 'sem município') ?? [];
+    if (j) console.log(`PRR by head office: ${j.byNif.size} municípios joined; unattributed: ${j.unattributed.map(u => `${u.sede} (${u.why})`).join(', ') || 'none'}.`);
+    if (j && missed.length > funds.prr.bySede.size * 0.02) partial.push(`PRR por concelho (F8): ${missed.length} nomes de sede sem município (${missed.slice(0, 5).map(u => u.sede).join(', ')})`);
+    else if (j) {
+      prrSede = j;
+      const ref = { source: fundKey('prr-entidades'), field: 'localizacao_sede, papel_entidade, valor_contratado, valor_pago, nif_entidade', rule: FUNDS_RULES.sede };
+      for (const m of joined.municipios) { const x = j.byNif.get(m.nif); if (x) m.prr = { ...x, src: ref }; }
+    }
+  }
+  write('municipios.json', { generatedAt, asOf, ...joined, ...(prrSede ? { prrAsOf: funds.prr.asOf, prrNational: prrSede.national, prrUnattributed: prrSede.unattributed } : {}),
+    sources: [...C.PAGE_YEARS.map(y => baseSources[y]), receipt, ...(prrSede ? fundSources.filter(s => s.id.split(':')[0] === 'prr-entidades') : [])] });
   console.log(`municipios: ${joined.municipios.length} municípios.`);
 } else {
   fs.rmSync(path.join(NEXT_DIR, 'municipios.json'), { force: true });
@@ -526,8 +566,18 @@ if (funds) {
   });
   write('fundos.json', {
     generatedAt, rules: FUNDS_RULES,
-    prr: { ...side(funds.prr, 'contracted', 'paid', { projects: funds.prr.totals.projects.size }), src: { source: 'prr-entidades', field: 'nif_entidade, ds_entidade, papel_entidade, valor_contratado, valor_pago, cd_projeto', rule: FUNDS_RULES.prr } },
-    pt2030: { ...side(funds.pt, 'approved', 'paid', { operations: funds.pt.totals.operations.size }), src: { source: 'pt2030-operacoes', field: 'Nif Beneficiário, Nome do Beneficiário, Código da Operação, Fundo Aprovado, Fundo Pago', rule: FUNDS_RULES.pt2030 } },
+    prr: {
+      ...side(funds.prr, 'contracted', 'paid', { projects: funds.prr.totals.projects.size }), src: { source: 'prr-entidades', field: 'nif_entidade, ds_entidade, papel_entidade, valor_contratado, valor_pago, cd_projeto', rule: FUNDS_RULES.prr },
+      // F5/F6 over the whole project list (every project, whoever its beneficiary), on the day it refers to.
+      timing: { asOf: funds.projects.asOf, ...funds.projects.totals, src: { source: 'prr-projetos', field: 'dt_referencia, dt_prevista_conclusao, dt_efetiva_conclusao, valor_aprovado, valor_pago, emprestimos', rule: FUNDS_RULES.timing } },
+      // F8: by head office, when SIOE gave the municípios and the join held.
+      ...(prrSede ? { sede: { municipios: prrSede.byNif.size, national: prrSede.national, unattributed: prrSede.unattributed } } : {})
+    },
+    pt2030: {
+      ...side(funds.pt, 'approved', 'paid', { operations: funds.pt.totals.operations.size }), src: { source: 'pt2030-operacoes', field: 'Nif Beneficiário, Nome do Beneficiário, Código da Operação, Fundo Aprovado, Fundo Pago', rule: FUNDS_RULES.pt2030 },
+      costApproved: r2(funds.pt.totals.ca), costExecuted: r2(funds.pt.totals.ce), execution: executionPct(funds.pt.totals.ca, funds.pt.totals.ce),
+      exec: { source: 'pt2030-operacoes', field: 'Custo Total Elegível Aprovado, Custo Total Elegível Executado', rule: FUNDS_RULES.execution }
+    },
     named: FUNDS_RULES.named,
     sources: fundSources
   });
@@ -535,7 +585,6 @@ if (funds) {
 }
 write('index.json', {
   generatedAt, asOf, builtAt: new Date().toISOString(), inputKey: process.env[C.FLAGS.key] ?? null, refreshedIn: stamp(), rulesVersion: C.DERIVED_RULES_VERSION,
-  contractsRefreshedIn: contractsIndex?.refreshedIn ?? null, contractsRulesVersion: contractsIndex?.rulesVersion ?? null,
   sourceDates, counts, years: C.BASE_YEARS, pages: pages.size, personShapedBaseline: baseline, personShapedFundsBaseline: baselineFunds, fundsOnlyPages: [...pages.values()].filter(e => e.fundsOnly).length, accounting: closing, agendaRows: agendaOut.rows, constants: Object.fromEntries(Object.entries(C).filter(([, v]) => typeof v !== 'function' && !(v instanceof RegExp))),
   // A stage that failed and was left out (the EU funds): run.mjs reads it and turns the job red after the deploy.
   partial,

@@ -142,5 +142,10 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 /* «Quem aprovou», folded: the box would be a box inside the fold. */
 .fold .vc { padding: 0; border: 0; background: none; }
 .vc-verdict vp-src { margin-left: 6px; }
+/* The State account's vote (Conta Geral do Estado), folded like «Quem aprovou»: a vote's head, its official notes, its documents. */
+.cge-head { margin: 0; font-size: var(--fs-small); color: var(--muted); }
+.cge-head b { color: var(--ink); font-weight: 600; }
+.cge-note { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font-size: var(--fs-small); color: var(--muted); }
+.cge-doc { margin-right: 10px; font-weight: 600; overflow-wrap: anywhere; }
 /* The year's field: on a phone the switch is a sheet row that names itself, so its label above would say «Ano» twice. */
 @media (max-width: 560px) { .year-field > .theme-label { display: none; } }

@@ -59,6 +59,8 @@ export function committeeNames(records) {
 const GOV_TITLE = '(Ministr[oa]|Secret[áa]ri[oa]s? de Estado|Primeir[oa]-Ministr[oa]|Vice-Primeir[oa]-Ministr[oa])';
 const HONORIFIC = '((Senhor[a]?|Sr\\.?ª?|Sra\\.?|S\\.? ?Ex\\.?ª?|Sua Excel[êe]ncia)( [oa])? )?';
 const GOVERNMENT = new RegExp(`^${HONORIFIC}${GOV_TITLE}(?![\\p{L}-])`, 'iu');
+/** The same titles at the very start of a name, no honorific: a recipient of a deputy's question (lib/respostas.mjs). */
+export const GOVERNMENT_TITLE = new RegExp(`^${GOV_TITLE}(?![\\p{L}-])`, 'iu');
 /** "Audição (regimental|conjunta|urgente) do/da/com o Ministro…": the subject names a Government member as the one heard. */
 const GOVERNMENT_SUBJECT = new RegExp(`^Audi[çc][ãa]o( (regimental|conjunta|urgente))? (d[oa]s?|com [oa]s?) ${HONORIFIC}${GOV_TITLE}(?![\\p{L}-])`, 'iu');
 const PETITION_SUBJECT = /^Peti[çc][ãa]o(\s|$)/i;

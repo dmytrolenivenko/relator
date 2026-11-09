@@ -72,6 +72,20 @@ export interface ContractRow {
   url: string;
   /** v1.2: present only when the modifications file has this contract (tools/lib/entities.mjs, the B10 "last modification" rule). */
   modifications?: { count: number; initial: Eur; price: Eur; date: string | null; ground: string | null; year: number; src: Rule };
+  /** The framework agreement's name as the file writes it (DescrAcordoQuadro), beside its number. Absent in files built before 1 Nov 2026. */
+  frameworkName?: string;
+  /** The tender documents (linkPecasProc), only a plain http(s) address. */
+  documents?: string;
+  /** How it ended, when resolved, revoked, annulled or refused a visa: the official term (tipoFimContrato). */
+  ended?: string;
+}
+
+/** Contracts resolved, revoked, annulled or refused a visa (tipoFimContrato), counted by the official term; the biggest listed. */
+export interface TerminatedView {
+  contracts: number;
+  terms: { term: string; contracts: number; euros: Eur }[];
+  rows: ContractRow[];
+  src: Rule;
 }
 
 /** v1.1: a buyer's direct awards (no framework) by the exact text of the legal ground (fundamentacao). */
@@ -94,6 +108,10 @@ export interface SideView {
   small?: { contracts: number; ofContracts: number; limit: number; src: Rule };
   /** Buyer view only (v1.1): «Porque sem concurso». */
   noTenderGrounds?: GroundsView;
+  /** Buyer view only (1 Nov 2026): of the competitive contracts (no direct award, no framework) that give a criterion, those awarded on price alone. */
+  priceOnly?: { contracts: number; ofContracts: number; euros: Eur; ofEuros: Eur; src: Rule };
+  /** Both views (1 Nov 2026): contracts resolved, revoked, annulled or refused a visa. */
+  terminated?: TerminatedView;
   /** The markets (CPV divisions) with most euros on this side: up to 5, and how many there are in all. */
   topCategories?: { count: number; rows: { division: string; name: string; contracts: number; euros: Eur }[] };
   /** Contracts of this side that end in the Agenda's window and are not renewed: all of them counted, the next few listed. */
@@ -125,22 +143,42 @@ export interface Entity {
 export interface EntityFunds {
   prr?: {
     contracted: number; paid: number; projects: number;
-    top: { code: string; name: string | null; investment: string | null; contracted: number; paid: number }[];
-    src: SourceRef; names: SourceRef;
+    /** F5 over all its projects, on the day the project list refers to (absent in builds before 1 Nov 2026). */
+    timing?: FundsTiming & { asOf: string | null };
+    top: { code: string; name: string | null; investment: string | null; contracted: number; paid: number; project?: PrrProject }[];
+    src: SourceRef; names: SourceRef; project?: SourceRef; dates?: SourceRef;
   };
   pt2030?: {
     approved: number; paid: number; operations: number;
-    top: { code: string; name: string; programme: string; funds: string[]; state: string; approved: number; paid: number }[];
-    src: SourceRef;
+    /** F7: eligible cost approved and executed, execution in % (absent in builds before 1 Nov 2026; null when nothing approved). */
+    costApproved?: number; costExecuted?: number; execution?: number | null;
+    top: { code: string; name: string; programme: string; funds: string[]; state: string; approved: number; paid: number; costApproved?: number; costExecuted?: number; execution?: number | null }[];
+    src: SourceRef; exec?: SourceRef;
   };
 }
+
+/** F5: projects finished (of them after the planned end) and not finished (of them past it). */
+export interface FundsTiming { finished: number; late: number; open: number; overdue: number }
+
+/** F6 + F5: the whole PRR project (its approved and paid, a loan or a grant) and its dates; `late` only when it is so, with the days. */
+export interface PrrProject { approved: number; paid: number; loan: boolean; plan: string | null; end: string | null; late?: 'late' | 'overdue'; days?: number }
 
 /** derived/fundos.json: the country's EU funds; `top`: [nif, name, committed, paid, has a page (1/0)], most paid first. */
 export interface FundosFile {
   generatedAt: string;
   rules: Record<string, string>;
-  prr: { contracted: number; paid: number; projects: number; recipients: number; asOf: string | null; others: { count: number; contracted: number; paid: number }; top: [string, string, number, number, number][]; src: SourceRef };
-  pt2030: { approved: number; paid: number; operations: number; recipients: number; asOf: string | null; others: { count: number; approved: number; paid: number }; top: [string, string, number, number, number][]; src: SourceRef };
+  prr: {
+    contracted: number; paid: number; projects: number; recipients: number; asOf: string | null; others: { count: number; contracted: number; paid: number }; top: [string, string, number, number, number][]; src: SourceRef;
+    /** F5/F6 over the whole project list (absent in builds before 1 Nov 2026). */
+    timing?: FundsTiming & { asOf: string | null; projects: number; approved: number; paid: number; loans: number; loanEuros: number; src: SourceRef };
+    /** F8: by head office (absent without SIOE). */
+    sede?: { municipios: number; national: PrrSede | null; unattributed: (PrrSede & { why: string })[] };
+  };
+  pt2030: {
+    approved: number; paid: number; operations: number; recipients: number; asOf: string | null; others: { count: number; approved: number; paid: number }; top: [string, string, number, number, number][]; src: SourceRef;
+    /** F7 (absent in builds before 1 Nov 2026). */
+    costApproved?: number; costExecuted?: number; execution?: number | null; exec?: SourceRef;
+  };
   named: string;
   sources: Source[];
 }
@@ -303,12 +341,30 @@ export interface B14Cell {
   ended: B14Line; noTerm: B14Line; implausible: B14Line; future: B14Line; later: B14Line;
   byYear: { year: number; n: number; euros: Eur }[];
 }
+/** B14: the close a contract reports (dataFechoContrato) against its planned end, per file year; every reported close in one line. */
+export interface B14Closes {
+  rule: string;
+  lateDays: number;
+  values: { year: number; withEnd: number; reported: number; apart: number; before: number; within: number; after: number; median: number | null }[];
+  src: BarometroSrc[];
+}
 export interface B14Item extends ItemBase {
   id: 'B14';
   asOfYear: number;
   termMaxDays: number;
   minN: number;
   cells: B14Cell[];
+  /** Absent in files built before 1 Nov 2026. */
+  closes?: B14Closes;
+}
+
+/** B16: contracts with competition (no direct award, no framework) by award criterion: price alone or several factors. */
+export interface B16Line { n: number; euros: Eur }
+export interface B16Item extends ItemBase {
+  id: 'B16';
+  minN: number;
+  criteria: { key: 'price' | 'multi'; label: string }[];
+  values: { year: number; division: string; name: string; contracts: number; euros: Eur; price: B16Line; multi: B16Line; none: B16Line }[];
 }
 
 export interface B15Window { back: number; election: boolean; from: string; to: string; contracts: number; euros: Eur; nonFramework: number; direct: number; small: number }
@@ -323,8 +379,9 @@ export interface BarometroFile {
   generatedAt: string;
   asOf: string;
   sourceDates: Record<string, string>;
-  years: { display: number[]; read: number[] };
-  items: { B1: B1Item; B2: B2Item; B3: B3Item; B4: B4Item; B6: B6Item; B7: B7Item; B8: B8Item; B9: B9Item; B10: B10Item; B11?: B11Item; B12?: B12Item; B13?: B13Item; B14?: B14Item; B15?: B15Item };
+  /** `modifications`: the contract years B10/B12 read (2022–26 since 1 Nov 2026; absent before, when they were the display years). */
+  years: { display: number[]; read: number[]; modifications?: number[] };
+  items: { B1: B1Item; B2: B2Item; B3: B3Item; B4: B4Item; B6: B6Item; B7: B7Item; B8: B8Item; B9: B9Item; B10: B10Item; B11?: B11Item; B12?: B12Item; B13?: B13Item; B14?: B14Item; B15?: B15Item; B16?: B16Item };
   sources: Source[];
 }
 
@@ -510,13 +567,22 @@ export interface Municipio {
   directShare: MunicipioMetric & { of: number };
   publishDays: MunicipioMetric;
   src: Rule[];
+  /** F8: PRR money of the beneficiaries whose head office is in this concelho (absent without funds or before 1 Nov 2026). */
+  prr?: PrrSede & { src: SourceRef };
 }
+
+/** F8: one head-office concelho's PRR money (final or direct beneficiaries). */
+export interface PrrSede { sede: string; contracted: number; paid: number; recipients: number }
 
 export interface MunicipiosFile {
   generatedAt: string;
   asOf: string;
   municipios: Municipio[];
   distribution: Record<string, { p10: number; p50: number; p90: number }>;
+  /** F8: the day of the PRR entity list, the «Nacional» line and the names left unattributed (absent without funds). */
+  prrAsOf?: string | null;
+  prrNational?: PrrSede | null;
+  prrUnattributed?: (PrrSede & { why: string })[];
   sources: Source[];
 }
 

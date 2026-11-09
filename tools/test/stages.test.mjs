@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PHASES, ROUTES, STAGE_RULE, phaseStage, stageOf } from '../lib/stages.mjs';
+import { COMMITTEE_VOTE_RULE, PHASES, ROUTES, STAGE_RULE, phaseStage, stageOf } from '../lib/stages.mjs';
 
 const ev = (Fase, DataFase, ...votes) => ({ Fase, DataFase, Votacao: votes.map(([id, resultado, detalhe]) => ({ id, resultado, detalhe })) });
 const ini = (IniDescTipo, ...IniEventos) => ({ IniDescTipo, IniEventos });
@@ -78,4 +78,25 @@ test('the published rule names every phase and every route', () => {
   for (const names of Object.values(PHASES)) for (const n of names) assert.ok(STAGE_RULE.includes(`"${n}"`), n);
   const all = Object.values(PHASES).flat();
   assert.equal(new Set(all).size, all.length, 'a phase in two stages');
+});
+
+test('committee votes sit on their phase, apart from plenary votes, and never end the route', () => {
+  const com = (Nome, ...Votacao) => ({ Nome, Votacao });
+  const baixa = { Fase: 'Baixa comissão especialidade', DataFase: '2025-10-29', Comissao: [com('Comissão de Saúde  ', {
+    id: 9, resultado: 'Rejeitado', detalhe: 'A Favor: <I>PS</I><BR>Contra:<I>PSD</I>', unanime: null, data: '2025-11-05', descricao: ' Artigo 2.º ' })] };
+  const s = stageOf(ini('Projeto de Lei', ev('Entrada', '2025-10-01'), ev('Votação na generalidade', '2025-10-28', [1, 'Aprovado', 'A Favor: PSD']), baixa));
+  assert.equal(s.end, null, 'a rejected committee vote does not reject the initiative');
+  assert.equal(s.label, 'Em especialidade');
+  const e = s.events.find(x => x.fase === 'Baixa comissão especialidade');
+  assert.deepEqual(e.votes, []);
+  assert.deepEqual(e.committee, [{ id: '9', result: 'Rejeitado', line: 'A Favor: <I>PS</I><BR>Contra:<I>PSD</I>', unanime: false,
+    committee: 'Comissão de Saúde', description: 'Artigo 2.º', date: '2025-11-05' }]);
+  assert.deepEqual(s.events.find(x => x.fase === 'Votação na generalidade').committee, []);
+  // The file repeats a phase once per committee, each with its own vote: none is dropped as a repeat; a bare repeat still is.
+  const twice = stageOf(ini('Proposta de Lei', ev('Entrada', '2025-10-01'),
+    { Fase: 'Baixa comissão distribuição inicial generalidade', DataFase: '2025-10-09', Comissao: [com('A', { id: 1, resultado: 'Aprovado' })] },
+    { Fase: 'Baixa comissão distribuição inicial generalidade', DataFase: '2025-10-09', Comissao: [com('B', { id: 2, resultado: 'Aprovado', data: null })] },
+    ev('Baixa comissão distribuição inicial generalidade', '2025-10-09'), ev('Baixa comissão distribuição inicial generalidade', '2025-10-09')));
+  assert.deepEqual(twice.events.map(x => x.committee.map(v => `${v.committee}:${v.id}:${v.date}`).join()), ['', 'A:1:2025-10-09', 'B:2:2025-10-09', '']);
+  assert.match(COMMITTEE_VOTE_RULE, /Comissao\[\]\.Votacao\[\]/);
 });

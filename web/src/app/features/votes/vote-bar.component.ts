@@ -31,17 +31,21 @@ const WORD: Record<Column, [string, string]> = {
   selector: 'vp-vote-bar',
   standalone: true,
   imports: [RouterLink, NgTemplateOutlet],
+  host: { '[class.grp]': 'groups()' },
   template: `
-    <div class="vb" role="img" [attr.aria-label]="summary()" [title]="summary()">
-      @for (c of columns(); track c.key) {
-        @if (c.parties.length) { <span [class]="'seg ' + c.key" [style.flex-grow]="c.n ?? c.parties.length"></span> }
-      }
-    </div>
+    <!-- groups: a committee vote. A committee's seats are not the plenary's: no bar and no deputy counts, only the groups. -->
+    @if (!groups()) {
+      <div class="vb" role="img" [attr.aria-label]="summary()" [title]="summary()">
+        @for (c of columns(); track c.key) {
+          @if (c.parties.length) { <span [class]="'seg ' + c.key" [style.flex-grow]="c.n ?? c.parties.length"></span> }
+        }
+      </div>
+    }
     <!-- Wide: the deputies of each column first, its groups under them. -->
     <dl class="cols">
       @for (c of columns(); track c.key) {
         <div class="col">
-          <dt><i [class]="'pos ' + c.key" aria-hidden="true"></i><b>{{ c.n ?? '…' }}</b> {{ c.word }}</dt>
+          <dt><i [class]="'pos ' + c.key" aria-hidden="true"></i>@if (groups()) { <b>{{ c.label }}</b> } @else { <b>{{ c.n ?? '…' }}</b> {{ c.word }} }</dt>
           <dd>
             @for (p of c.parties; track p) {
               <ng-container *ngTemplateOutlet="tag; context: { $implicit: p }" />
@@ -57,7 +61,7 @@ const WORD: Record<Column, [string, string]> = {
         @for (c of columns(); track c.key) {
           @if (c.parties.length) {
             <div class="row">
-              <dt><i [class]="'pos ' + c.key" aria-hidden="true"></i><b>{{ c.n ?? '…' }}</b> {{ c.word }}</dt>
+              <dt><i [class]="'pos ' + c.key" aria-hidden="true"></i>@if (groups()) { <b>{{ c.label }}</b> } @else { <b>{{ c.n ?? '…' }}</b> {{ c.word }} }</dt>
               <dd>@for (p of c.parties; track p) { <ng-container *ngTemplateOutlet="tag; context: { $implicit: p }" /> }</dd>
             </div>
           }
@@ -109,6 +113,9 @@ const WORD: Record<Column, [string, string]> = {
     @container (max-width: 480px) {
       .cols { display: none; }
       .pfold { display: block; }
+      /* A committee vote has no counts to fold behind: its columns of groups stay, one under another. */
+      :host(.grp) .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+      :host(.grp) .pfold { display: none; }
     }
   `
 })
@@ -120,6 +127,11 @@ export class VoteBarComponent {
   readonly parties = input.required<string[]>();
   /** The group whose page this is: its tag is outlined. */
   readonly highlight = input<string>();
+  /**
+   * A committee vote: each column named in words with its groups, no bar and no deputies (the groups' plenary seats would
+   * claim a count the committee vote does not have).
+   */
+  readonly groups = input(false);
 
   readonly color = partyColor;
 
@@ -148,6 +160,8 @@ export class VoteBarComponent {
   /** "91 deputados a favor · 58 abstenções · 81 contra" (+ the other columns when there are any); empty until the seats are in. */
   readonly summary = computed(() => {
     const cs = this.columns();
+    // A committee vote: "A favor: PS · Contra: PSD · Abstenção: CH".
+    if (this.groups()) return cs.filter(c => c.parties.length).map(c => `${c.label}: ${c.parties.join(', ')}`).join(' · ');
     if (cs.some(c => c.n === null)) return '';
     return cs.map((c, i) => `${c.n} ${i === 0 ? (c.n === 1 ? 'deputado ' : 'deputados ') : ''}${c.word}`).join(' · ');
   });

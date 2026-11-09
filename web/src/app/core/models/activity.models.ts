@@ -134,7 +134,18 @@ export interface ActivityFile {
  * a vote = [vote id, result, positions (one letter per party in `parties` order: F C A X M, "-" = not in the line), unanime 0/1].
  */
 export type PercursoVote = [id: string, result: string | null, positions: string | null, unanime: 0 | 1];
-export type PercursoEvent = [date: string | null, fase: string, stage: number, votes: PercursoVote[]];
+/** A committee vote (IniEventos[].Comissao[].Votacao[]): never on /votacoes, in Vota tu or in any party count. */
+export type PercursoCommitteeVote = [id: string, result: string | null, positions: string | null, unanime: 0 | 1,
+  committee: string | null, description: string | null, date: string | null];
+/** e[4]: the phase's committee votes (absent when it has none, and in files built before them). */
+export type PercursoEvent = [date: string | null, fase: string, stage: number, votes: PercursoVote[], committee?: PercursoCommitteeVote[]];
+/** A rapporteur: [official deputy id (null: none in the file), name, group, committee], as the file writes them. */
+export type PercursoRapporteur = [id: string | null, name: string, party: string | null, committee: string | null];
+/**
+ * An initiative debated together with this one: [id, author] when it is published here (type, number, title and stage
+ * come from activity.json), else [id, author, type, number, title], as the file writes them.
+ */
+export type PercursoJoint = [id: string, author: string | null, type?: string | null, number?: string | null, title?: string | null];
 
 export interface PercursoFile {
   generatedAt: string;
@@ -146,6 +157,10 @@ export interface PercursoFile {
   routes: Record<string, string[]>;
   src: SourceRef;
   voteSrc: SourceRef;
+  /** Absent in files built before committee votes, rapporteurs and joint initiatives were read. */
+  committeeVoteSrc?: SourceRef;
+  rapporteurSrc?: SourceRef;
+  jointSrc?: SourceRef;
   sources: Source[];
-  initiatives: Record<string, { r: string; e: PercursoEvent[] }>;
+  initiatives: Record<string, { r: string; e: PercursoEvent[]; rel?: PercursoRapporteur[]; j?: PercursoJoint[] }>;
 }

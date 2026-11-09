@@ -59,7 +59,8 @@ export class FigureB12Component {
   readonly pct = pct;
 
   readonly picked = signal<number | null>(null);
-  readonly years = computed(() => this.file().years.display.filter(y => this.file().items.B12!.years.includes(y)));
+  // Every contract year the item reads (2022–26 since 1 Nov 2026), not only the display years.
+  readonly years = computed(() => [...this.file().items.B12!.years].sort((a, b) => a - b));
   readonly year = computed(() => {
     const ys = this.years(), want = this.picked() ?? this.ano();
     return want !== null && ys.includes(want) ? want : ys.includes(2025) ? 2025 : ys.at(-1) ?? 2025;

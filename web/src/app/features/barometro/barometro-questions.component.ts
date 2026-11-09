@@ -22,6 +22,7 @@ import { FigureB11Component } from './figure-b11.component';
 import { FigureB12Component } from './figure-b12.component';
 import { FigureB13Component } from './figure-b13.component';
 import { FigureB14Component } from './figure-b14.component';
+import { FigureB16Component } from './figure-b16.component';
 import { FigureB15Component } from './figure-b15.component';
 
 /**
@@ -34,7 +35,7 @@ import { FigureB15Component } from './figure-b15.component';
   standalone: true,
   imports: [RouterLink, NgTemplateOutlet, MiniVizComponent, CopyLinkComponent, InfoComponent, FigureB1Component, FigureB2Component, FigureB3Component,
     FigureB4Component, FigureB6Component, FigureB7Component, FigureB8Component, FigureB9Component, FigureB10Component,
-    FigureB11Component, FigureB12Component, FigureB13Component, FigureB14Component, FigureB15Component],
+    FigureB11Component, FigureB12Component, FigureB13Component, FigureB14Component, FigureB15Component, FigureB16Component],
   template: `
     <ng-template #row let-f>
       <li>
@@ -66,6 +67,7 @@ import { FigureB15Component } from './figure-b15.component';
               @case ('B13') { <vp-figure-b13 [file]="file()" /> }
               @case ('B14') { <vp-figure-b14 [file]="file()" /> }
               @case ('B15') { <vp-figure-b15 [file]="file()" /> }
+              @case ('B16') { <vp-figure-b16 [file]="file()" /> }
             }
             <p class="fig-links"><vp-copy-link [path]="'/concorrencia?figura=' + f.slug" />@if (embeddable(f.slug)) { <a [routerLink]="['/barometro/embed', f.slug]" target="_blank" rel="noopener">Incorporar noutro site ↗</a> }</p>
           </div>

@@ -28,6 +28,8 @@ export interface ActivityRow {
   note?: string | null;
   badge?: { text: string; tone: 'ok' | 'no' | 'muted' } | null;
   vote?: Vote | null;
+  /** Official documents under the row (a question's answer PDFs), in `.item-links`. */
+  links?: { text: string; url: string }[];
   /** YYYY-MM-DD, for the year filter. */
   date?: string | null;
   /** Values for the list's filters (deputy-activity.ts, FACETS), as the official file writes them. */
@@ -117,6 +119,9 @@ export interface ActivityFacet { key: string; label: string }
             <button type="button" class="clamp-toggle" [attr.aria-expanded]="!clamped(r)" (click)="toggleTitle(r.key)">{{ clamped(r) ? 'Mostrar tudo' : 'Mostrar menos' }}</button>
           }
           @if (r.note) { <p class="note">{{ r.note }}</p> }
+          @if (r.links?.length) {
+            <p class="item-links">@for (l of r.links; track l.url) { <a [href]="l.url" target="_blank" rel="noopener">{{ l.text }} ↗<span class="sr-only"> (PDF oficial, abre noutro separador)</span></a> }</p>
+          }
           @if (r.vote; as v) { <vp-vote-summary [vote]="v" [parties]="parties()" [highlight]="highlight()" /> }
         </li>
       }
@@ -171,6 +176,7 @@ export interface ActivityFacet { key: string; label: string }
     .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
     .empty { margin: 0; font-size: 14px; color: var(--muted); }
     .note { margin: 0; font-size: 12.5px; color: var(--ink); white-space: pre-line; }
+    .items .item-links { margin: 0; }
     .items > li:last-child { border-bottom: 0; }
     .badge { display: inline-block; font-weight: 600; border-radius: 4px; padding: 0 8px; }
     /* Neutral on purpose: whether a question was answered is the Government's doing, not a mark on the deputy. */

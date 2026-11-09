@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BODY_6, COMPANY_A, COMPANY_B, nifFrom, contract } from './fixtures.mjs';
 import { compactRow, isoDay, parseDay } from '../lib/base.mjs';
-import { b11, b12, b13, b14 } from '../lib/barometro.mjs';
+import { b11, b12, b13, b14, b16 } from '../lib/barometro.mjs';
 import { b15, fetchElections, parseAllBallots, parseElectionPage, parseLocalElections } from '../lib/elections.mjs';
 import { N_CELL } from '../lib/constants.mjs';
 
@@ -107,6 +107,38 @@ test('B14: every contract falls in exactly one line, and the end years add up', 
   assert.equal(a.euros, 123);
   assert.equal(a.byYear.find(y => y.year === 2028).euros, 100);
   assert.equal(a.byYear.reduce((s, y) => s + y.euros, 0) + a.later.euros, a.future.euros);
+});
+
+test('B14 closes: the reported close against the planned end; each contract with a planned end in one line', () => {
+  const asOf = isoDay('2026-10-18');
+  const rows = [
+    row({ idcontrato: '1', dataCelebracaoContrato: '01/03/2025', prazoExecucao: 30, dataFechoContrato: '20/03/2025' }),  // before the planned end (31/03)
+    row({ idcontrato: '2', dataCelebracaoContrato: '01/03/2025', prazoExecucao: 30, dataFechoContrato: '30/04/2025' }),  // 30 days after: within
+    row({ idcontrato: '3', dataCelebracaoContrato: '01/03/2025', prazoExecucao: 30, dataFechoContrato: '01/05/2025' }),  // 31 days after: later
+    row({ idcontrato: '4', dataCelebracaoContrato: '01/03/2025', prazoExecucao: 30, dataFechoContrato: '01/02/2025' }),  // before signing: apart
+    row({ idcontrato: '5', dataCelebracaoContrato: '01/03/2025', prazoExecucao: 30, dataFechoContrato: '01/01/2027' }),  // after the data's date: apart
+    row({ idcontrato: '6', dataCelebracaoContrato: '01/03/2025', prazoExecucao: 30, dataFechoContrato: null }),          // reports none
+    row({ idcontrato: '7', prazoExecucao: 0, dataFechoContrato: '20/03/2025' })                                          // no planned end: not counted
+  ];
+  const v = b14(new Map([[2025, rows]]), names, asOf).closes.values[0];
+  assert.deepEqual([v.withEnd, v.reported, v.before, v.within, v.after, v.apart], [6, 5, 1, 1, 1, 2]);
+  assert.equal(v.median, 30);                                    // of −11, 30, 31 (nearest rank)
+  assert.equal(v.before + v.within + v.after + v.apart, v.reported);
+});
+
+test('B16: price alone, several factors (both spellings each), no criterion apart; direct awards and frameworks out', () => {
+  const rows = [
+    row({ idcontrato: '1', TipoCriterioAdjudicacao: 'Monofator', precoContratual: 100 }),
+    row({ idcontrato: '2', TipoCriterioAdjudicacao: 'Preço ou custo', precoContratual: 50 }),
+    row({ idcontrato: '3', TipoCriterioAdjudicacao: 'Multifator', precoContratual: 1000 }),
+    row({ idcontrato: '4', TipoCriterioAdjudicacao: 'Melhor relação qualidade – preço', precoContratual: 500 }),
+    row({ idcontrato: '5', TipoCriterioAdjudicacao: null, precoContratual: 7 }),
+    row({ idcontrato: '6', TipoCriterioAdjudicacao: 'Monofator', tipoprocedimento: 'Ajuste Direto Regime Geral', precoContratual: 9 }),
+    row({ idcontrato: '7', TipoCriterioAdjudicacao: 'Multifator', numAcordoQuadro: 'AQ-1', precoContratual: 9 })
+  ];
+  const all = b16(new Map([[2025, rows]]), names, [2025]).values.find(v => v.division === '*');
+  assert.deepEqual([all.contracts, all.price.n, all.price.euros, all.multi.n, all.multi.euros, all.none.n], [5, 2, 150, 2, 1500, 1]);
+  assert.equal(compactRow(contract({ TipoCriterioAdjudicacao: 'Leilão eletrónico' }), 2025).criterion, 'unknown'); // the build stops on it
 });
 
 /* ---------- B15 and the CNE reader ---------- */

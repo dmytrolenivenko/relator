@@ -24,7 +24,7 @@ import { Tender } from '../../core/models/concursos.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
-import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dayLong, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
+import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dayLong, daysWord, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
 import { LIST_PAGE } from '../../core/list-page';
 import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn } from '../../core/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
@@ -215,7 +215,7 @@ interface ListRow {
         </div>
         <div class="choice" role="group" aria-label="Ordenar os concursos">
           <span class="choice-label">Ordenar</span>
-          @for (o of tenderOrders; track o.key) {
+          @for (o of tenderOrders(); track o.key) {
             <button type="button" [class.on]="tOrder() === o.key" [attr.aria-pressed]="tOrder() === o.key" (click)="set({ tordem: o.key === 'prazo' ? null : o.key })">{{ o.label }}</button>
           }
         </div>
@@ -228,9 +228,9 @@ interface ListRow {
                 <span class="who"><b>{{ t.name }}<span class="caret" aria-hidden="true"></span></b><small class="t-what">{{ t.description }}</small></span>
                 <span class="cat">{{ tenderCat(t) }}</span>
                 <span class="kind">{{ t.urgent ? 'Urgente' : t.model }}</span>
-                <span class="end">{{ timeLeft(t) }}</span>
+                <span class="end">{{ timeLeft(t) }}@if (t.window != null) { <small>prazo de {{ daysWord(t.window) }}</small> }</span>
                 <span class="eur">{{ t.price === null ? '—' : eur(t.price) }}</span>
-                <span class="ph-meta">{{ tenderCat(t) }} · {{ t.urgent ? 'Urgente' : t.model }} · {{ timeLeft(t) }}</span>
+                <span class="ph-meta">{{ tenderCat(t) }} · {{ t.urgent ? 'Urgente' : t.model }} · {{ timeLeft(t) }}@if (t.window != null) { (prazo de {{ daysWord(t.window) }}) }</span>
               </button>
               @if (openId() === 't:' + t.id) {
                 <div class="od">
@@ -238,6 +238,9 @@ interface ListRow {
                   <dl class="od-facts">
                     <div><dt>Preço base</dt><dd>{{ t.price === null ? 'sem preço base no anúncio' : eur(t.price) }}</dd></div>
                     <div><dt>Propostas até</dt><dd>{{ dayLong(t.deadline) }} · {{ timeLeft(t) }}</dd></div>
+                    <!-- T8: the days the notice gave, beside this buyer's median and the country's (facts beside a reference, no ranking). -->
+                    @if (t.window != null) { <div><dt>Dias para propostas</dt><dd>{{ daysWord(t.window) }}</dd></div> }
+                    @if (windowRef(t); as w) { <div><dt>Mediana do comprador</dt><dd>{{ w }}</dd></div> }
                     <div><dt>Procedimento</dt><dd>{{ t.model ?? '—' }}@if (t.urgent) { (urgente) }</dd></div>
                     @if (t.types.length) { <div><dt>Tipo de contrato</dt><dd>{{ t.types.join(', ') }}</dd></div> }
                     <div><dt>Categoria</dt><dd>{{ tenderCat(t) }}</dd></div>
@@ -321,10 +324,12 @@ interface ListRow {
     .mixbar { display: flex; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden; } .mixbar i { display: block; min-width: 3px; }
     .contracts { list-style: none; margin: 0; padding: 0; }
     .contracts > li { border-bottom: 1px solid var(--line); }
-    .crow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) 130px 70px 90px; gap: 4px 14px; align-items: center; width: 100%; padding: 10px 6px; border: 0; background: none; font: inherit; text-align: left; color: var(--ink); cursor: pointer; }
+    .crow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) 130px 104px 90px; gap: 4px 14px; align-items: center; width: 100%; padding: 10px 6px; border: 0; background: none; font: inherit; text-align: left; color: var(--ink); cursor: pointer; }
     .crow:hover, li.open .crow { background: var(--green-soft); }
     .crow .who { display: grid; min-width: 0; } .crow .who b { font-weight: 600; } .crow small { font-size: 12.5px; color: var(--muted); }
     .crow .cat, .crow .end { font-size: 13.5px; color: var(--muted); }
+    /* T8: under how long is left, the days the notice gave. */
+    .crow .end small { display: block; font-size: 12px; }
     .crow .kind { font-size: 13px; } .crow .kind i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
     .crow .eur { text-align: right; font-weight: 600; font-variant-numeric: normal; }
     /* A tender's row names what is bought under the buyer: two lines at most, the whole text when it opens. */
@@ -507,10 +512,12 @@ export class PainelComponent {
     if (this.fragment() === 'concursos' && this.file() && this.tenders()) setTimeout(() => document.getElementById('concursos')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
   });
   private readonly today = todayIso();
-  readonly tenderOrders = TENDER_ORDERS;
+  /** «Menos dias para propostas» only when the file carries the days (T8). */
+  readonly tenderOrders = computed(() => TENDER_ORDERS.filter(o => o.key !== 'dias' || !!this.tenders()?.windows));
+  readonly daysWord = daysWord;
   readonly tenderNote = TENDER_NOTE;
   readonly dayLong = dayLong;
-  readonly tOrder = computed((): TenderOrder => this.q().tordem === 'valor' ? 'valor' : 'prazo');
+  readonly tOrder = computed((): TenderOrder => this.q().tordem === 'valor' ? 'valor' : this.q().tordem === 'dias' && !!this.tenders()?.windows ? 'dias' : 'prazo');
   readonly tLimit = signal(LIST_PAGE);
   readonly listPage = LIST_PAGE;
   private readonly tenderLimitReset = effect(() => { this.c(); this.tOrder(); untracked(() => this.tLimit.set(10)); }, { allowSignalWrites: true });
@@ -525,10 +532,19 @@ export class PainelComponent {
     const d = t.division ? this.file()?.divisions.find(x => x.code === t.division) : null;
     return t.division ? catShort(t.division, d?.name ?? t.division) : '—';
   }
+  /** T8: this buyer's median days for proposals (over its procedures of the files read), with the country's beside it; none under the minimum. */
+  windowRef(t: Tender): string | null {
+    const w = this.tenders()?.windows, b = w?.buyers[t.nif];
+    if (!w || !b) return null;
+    return `${daysWord(b[0])} em ${nf(b[1])} anúncios${w.national.median !== null ? ` · país: ${daysWord(w.national.median)}` : ''}`;
+  }
   readonly tenderReceipts = computed((): ReceiptItem[] => {
     const f = this.tenders();
     if (!f) return [];
-    return f.srcs.map((src, i) => ({ label: `Anúncios de procedimentos de ${f.years[i]} (Portal BASE)`, value: `${nf(this.openTenders().length)} concursos abertos`, src: { ...src, rule: f.rules['open'] } }));
+    const items: ReceiptItem[] = f.srcs.map((src, i) => ({ label: `Anúncios de procedimentos de ${f.years[i]} (Portal BASE)`, value: `${nf(this.openTenders().length)} concursos abertos`, src: { ...src, rule: f.rules['open'] } }));
+    const w = f.windows;
+    if (w && f.rules['window'] && w.national.median !== null) items.push(...f.srcs.map((src, i) => ({ label: `Dias para propostas, mediana do país (${f.years[i]})`, value: `${daysWord(w.national.median!)} em ${nf(w.national.n)} anúncios`, src: { ...src, field: 'nifEntidade, tipoActo, PrazoPropostas', rule: f.rules['window'] } })));
+    return items;
   });
 
   /* ---------- when */

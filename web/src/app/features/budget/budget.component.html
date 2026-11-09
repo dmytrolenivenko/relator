@@ -134,6 +134,43 @@
   </details>
   }
 
+  <!-- ============ The year's State account (Conta Geral do Estado) as Parliament voted it, folded like «Quem aprovou»: each group by
+       the column of the official line, in seat order, words beside every colour. Shown for each year whose account the file has. -->
+  @if (y.account?.value; as acc) {
+  <details class="fold" id="conta-geral" [open]="fragment() === 'conta-geral'">
+    <summary>Conta Geral do Estado de {{ acc.year }} <small>@if (acc.plenary.at(-1); as v) { {{ v.result }} a {{ date(v.date) }} } @else { ainda sem votação no ficheiro oficial }</small></summary>
+    <div class="fold-body">
+    <div class="vc">
+      @for (v of acc.plenary; track $index) {
+        @if (acc.plenary.length > 1) { <p class="cge-head"><b>Votação {{ $index + 1 }} de {{ acc.plenary.length }}</b> · {{ v.result }} a {{ date(v.date) }}</p> }
+        @if (v.positions.length) {
+          <div class="vc-cols">
+            @for (c of accountCols(v); track c.key) {
+              <div class="vc-col">
+                <span class="vc-k"><i [class]="'sw ' + c.key"></i>{{ c.label }}</span>
+                <span class="tags">
+                  @for (p of c.parties; track p) {
+                    <a class="ptag party" [routerLink]="slugOf(p) ? ['/partido', slugOf(p)] : null" [title]="p"><i [style.background]="color(p)"></i>{{ p }}</a>
+                  }
+                </span>
+              </div>
+            }
+          </div>
+        } @else if (v.unanimous) { <p class="cge-head">Por unanimidade.</p> }
+        @if (v.dissent?.length || v.absent?.length || v.note) {
+          <p class="cge-note">@for (d of v.dissent ?? []; track d.name) { <span>{{ d.name }} ({{ d.party }}): {{ posWord(d.position) }}</span> }@if (v.absent?.length) { <span>Ausência: {{ v.absent!.join(', ') }}</span> }@if (v.note) { <span>«{{ v.note }}»</span> }</p>
+        }
+      } @empty {
+        <p class="cge-head">Ainda sem votação no ficheiro oficial.</p>
+      }
+      <p class="vc-verdict">@if (acc.report; as r) { Relatório da comissão: {{ r.result }}@if (r.date) {<span> a {{ date(r.date) }}</span>}@if (r.note) {<span> («{{ r.note }}»)</span>}. }@if (acc.rapporteurs.length) { {{ acc.rapporteurs.length === 1 ? 'Relator' : 'Relatores' }}: {{ rapporteurs(acc) }}. }
+        @for (d of acc.docs; track d.url) { <a class="cge-doc" [href]="d.url" target="_blank" rel="noopener">{{ d.title ?? d.type ?? 'Documento' }} (PDF) ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a> }
+        <vp-info label="Sobre esta votação">Cada partido está na coluna da linha de votação oficial, pela ordem dos lugares no Parlamento. {{ colorRule }}</vp-info><vp-src [items]="accountItems(acc, y.account!.src)" [title]="acc.title" /></p>
+    </div>
+    </div>
+  </details>
+  }
+
   <!-- ============ Amendments by party (D1.1), folded: what each party proposed, for whoever wants it -->
   @if (amendmentYears().includes(y.year)) {
   <details class="fold">

@@ -22,6 +22,7 @@ import { LIST_PAGE } from '../../core/list-page';
 import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, readThemeFilter, themeFilterOn } from '../../core/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
 import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
+import { PlenaryComponent } from './plenary.component';
 
 type KindFilter = 'lei' | 'recomendacao' | 'todas';
 
@@ -34,7 +35,7 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent, PlenaryComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
@@ -78,6 +79,9 @@ export class VotesComponent {
   readonly activeFilters = computed(() =>
     [this.kind() !== 'todas', themeFilterOn(this.themeF()) || this.noCommittee(), this.month() !== 'all', this.result() !== 'all',
       this.author() !== 'all', this.deputy() !== 'all', this.party() !== 'all', this.hideUnanimous(), !!this.query().trim(), !!(this.from() || this.to())].filter(Boolean).length);
+
+  /** A theme is chosen: the plenary folds (motions, elections) have no committee and step aside. */
+  readonly themeOn = computed(() => themeFilterOn(this.themeF()));
 
   /** The phone's "Filtros (N)": only what is inside the panel (the type tabs sit above it). */
   readonly panelFilters = computed(() => this.activeFilters() - (this.kind() !== 'todas' ? 1 : 0));

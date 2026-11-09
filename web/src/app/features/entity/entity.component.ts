@@ -10,7 +10,7 @@ import { combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { AnalyticsService } from '../../core/analytics.service';
 import { DerivedService } from '../../core/derived.service';
 import { FollowService } from '../../core/follow.service';
-import { ContractRow, Counterpart, Entity, EntityFunds, EntityShard, GroundsView, Rule, SideView } from '../../core/models/derived.models';
+import { ContractRow, Counterpart, Entity, EntityFunds, EntityShard, FundsTiming, GroundsView, PrrProject, Rule, SideView, TerminatedView } from '../../core/models/derived.models';
 import { noIndex, pageTitle } from '../../core/page-title';
 import { entityDescription } from '../../core/seo-text';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
@@ -19,7 +19,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
 import { PickOption } from '../../shared/pick.component';
 import { RULE_END } from '../painel/agenda.rules';
-import { CURRENT_YEAR, FRESH, baseId, nf, ptDate } from '../barometro/barometro.util';
+import { CURRENT_YEAR, FRESH, baseId, dec, nf, ptDate } from '../barometro/barometro.util';
 import { NgTemplateOutlet } from '@angular/common';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
@@ -28,8 +28,8 @@ import { LIST_PAGE } from '../../core/list-page';
 
 type Side = 'supplier' | 'buyer';
 /** The folded lists under the flow, one underline tab each (?ver=). */
-type Tab = 'terminar' | 'mercados' | 'sem-concurso' | 'contratos' | 'fundos';
-const TAB_LABELS: Record<Tab, string> = { terminar: 'A terminar', mercados: 'Mercados', 'sem-concurso': 'Porque sem concurso', contratos: 'Maiores contratos', fundos: 'Fundos europeus' };
+type Tab = 'terminar' | 'mercados' | 'sem-concurso' | 'contratos' | 'terminados' | 'fundos';
+const TAB_LABELS: Record<Tab, string> = { terminar: 'A terminar', mercados: 'Mercados', 'sem-concurso': 'Porque sem concurso', contratos: 'Maiores contratos', terminados: 'Resolvidos ou anulados', fundos: 'Fundos europeus' };
 /** The side in the address (?lado=), in the reader's words. */
 const SIDE_PARAM: Record<Side, string> = { supplier: 'fornecedor', buyer: 'comprador' };
 
@@ -130,6 +130,7 @@ export class EntityComponent {
       mercados: !!v.topCategories?.rows?.length,
       'sem-concurso': !!v.noTenderGrounds?.rows?.length,
       contratos: !!v.biggest.length,
+      terminados: !!v.terminated?.contracts,
       // D4: the company's or body's own, whichever side is shown.
       fundos: !!(this.entity()?.funds?.prr || this.entity()?.funds?.pt2030)
     };
@@ -196,6 +197,16 @@ export class EntityComponent {
         key: 'direct', head: 'Sem concurso', big: share, lines: [of],
         info: 'Contratos por ajuste direto, em proporção dos contratos que não foram feitos ao abrigo de um acordo-quadro.',
         items: [{ label: 'Contratos por ajuste direto, sem contar acordos-quadro', value: `${of} (${share})`, src: this.rule(d.src) }]
+      });
+    }
+    // How its competitive contracts were awarded (TipoCriterioAdjudicacao): the share of their euros on price alone, from 30 contracts.
+    const po = v.priceOnly;
+    if (po && this.side() === 'buyer' && po.ofContracts >= 30 && po.ofEuros > 0) {
+      const share = `${Math.round(100 * po.euros / po.ofEuros)}%`, of = `${nf(po.contracts)} de ${nf(po.ofContracts)} contratos`;
+      tiles.push({
+        key: 'price', head: 'Só pelo preço', big: share, lines: [of],
+        info: 'Parte do valor dos contratos com concorrência (sem ajuste direto nem acordo-quadro) adjudicada só pelo preço ou custo (critério monofator), entre os que indicam o critério. Os outros foram adjudicados por vários fatores.',
+        items: [{ label: 'Valor adjudicado só pelo preço ou custo, nos contratos com concorrência que indicam o critério', value: `${eurCent(po.euros)} de ${eurCent(po.ofEuros)} (${share}); ${of}`, src: this.rule(po.src) }]
       });
     }
     const s = v.small;
@@ -352,16 +363,46 @@ export class EntityComponent {
     const paid = (f.prr?.paid ?? 0) + (f.pt2030?.paid ?? 0), committed = (f.prr?.contracted ?? 0) + (f.pt2030?.approved ?? 0);
     return `${eurShort(paid)} pagos de ${eurShort(committed)}`;
   }
+  /** F5 + F6 under a PRR project: its dates as a fact, and the whole project's money when it is not all this entity's. */
+  projectLine(x: { contracted: number; project?: PrrProject }): string {
+    const pr = x.project;
+    if (!pr) return '';
+    const parts: string[] = [];
+    if (pr.late === 'late' && pr.days) parts.push(`concluído ${plural(pr.days, 'dia', 'dias')} depois do previsto`);
+    if (pr.late === 'overdue' && pr.days) parts.push(`prazo previsto passou há ${plural(pr.days, 'dia', 'dias')}, sem conclusão`);
+    if (Math.abs(pr.approved - x.contracted) >= 1) parts.push(`projeto inteiro: ${eurShort(pr.approved)} aprovados, ${eurShort(pr.paid)} pagos`);
+    return parts.join(' · ');
+  }
+  /** F5 over all the projects: only the parts that happened, with the day of the list ("Prazos (lista de 27-10-2026): 205 de 207 por concluir…"). */
+  timingLine(t: FundsTiming & { asOf: string | null }): string {
+    const parts = [
+      t.late ? `${nf(t.late)} de ${plural(t.finished, 'concluído', 'concluídos')} depois do previsto` : '',
+      t.overdue ? `${nf(t.overdue)} de ${nf(t.open)} por concluir com o prazo previsto passado` : ''
+    ].filter(Boolean);
+    return `Prazos${t.asOf ? ` (lista de ${ptDate(t.asOf)})` : ''}: ${parts.join(' · ')}.`;
+  }
+  /** F7: "31%"; one decimal under 10%. */
+  pct(v: number): string { return (v > 0 && v < 10 ? dec(v) : nf(Math.round(v))) + '%'; }
   fundItems(e: Entity): ReceiptItem[] {
     const f = e.funds, items: ReceiptItem[] = [];
     if (f?.prr) {
       items.push({ label: 'PRR: contratado (beneficiário final ou direto)', value: eurCent(f.prr.contracted), src: f.prr.src });
       items.push({ label: 'PRR: pago', value: eurCent(f.prr.paid), src: f.prr.src });
       items.push({ label: 'PRR: nomes dos projetos', value: plural(f.prr.projects, 'projeto', 'projetos'), src: f.prr.names });
+      const t = f.prr.timing;
+      if (t && f.prr.dates) {
+        items.push({ label: 'PRR: concluídos depois do previsto', value: `${nf(t.late)} de ${nf(t.finished)}`, src: f.prr.dates });
+        items.push({ label: 'PRR: por concluir com o prazo previsto passado', value: `${nf(t.overdue)} de ${nf(t.open)}`, src: f.prr.dates });
+      }
+      if (f.prr.project) items.push({ label: 'PRR: aprovado e pago de cada projeto, empréstimo', value: plural(f.prr.top.length, 'projeto', 'projetos'), src: f.prr.project });
     }
     if (f?.pt2030) {
-      items.push({ label: 'PT2030: fundo aprovado', value: eurCent(f.pt2030.approved), src: f.pt2030.src });
-      items.push({ label: 'PT2030: fundo pago', value: eurCent(f.pt2030.paid), src: f.pt2030.src });
+      const o = f.pt2030;
+      items.push({ label: 'PT2030: fundo aprovado', value: eurCent(o.approved), src: o.src });
+      items.push({ label: 'PT2030: fundo pago', value: eurCent(o.paid), src: o.src });
+      if (o.exec && o.costApproved != null && o.costExecuted != null) {
+        items.push({ label: 'PT2030: custo elegível executado, de aprovado', value: `${eurCent(o.costExecuted)} de ${eurCent(o.costApproved)}${o.execution != null ? ` (${this.pct(o.execution)})` : ''}`, src: o.exec });
+      }
     }
     return items;
   }
@@ -371,6 +412,11 @@ export class EntityComponent {
     const items = g.rows.map(r => ({ label: `«${r.text}»`, value: `${plural(r.contracts, 'contrato', 'contratos')}, ${eurCent(r.euros)}`, src: this.rule(g.src) }));
     if (g.others.contracts) items.push({ label: `Outros ${nf(g.others.kinds)} fundamentos`, value: `${plural(g.others.contracts, 'contrato', 'contratos')}, ${eurCent(g.others.euros)}`, src: this.rule(g.src) });
     return items;
+  }
+
+  /* ---------- Resolvidos ou anulados (tipoFimContrato) */
+  terminatedItems(t: TerminatedView): ReceiptItem[] {
+    return t.terms.map(x => ({ label: `«${x.term}»`, value: `${plural(x.contracts, 'contrato', 'contratos')}, ${eurCent(x.euros)}`, src: this.rule(t.src) }));
   }
 
   /* ---------- v1.2 Modificações (docs/build-spec-dinheiro.md §8, "Modifications": the exact template) */
@@ -417,6 +463,7 @@ export class EntityComponent {
       counterparts: v.counterparts, closing: v.closing, biggest: v.biggest,
       ...(v.directAward ? { directAward: v.directAward } : {}), ...(v.small ? { small: v.small } : {}),
       ...(v.noTenderGrounds ? { noTenderGrounds: v.noTenderGrounds } : {}),
+      ...(v.priceOnly ? { priceOnly: v.priceOnly } : {}), ...(v.terminated ? { terminated: v.terminated } : {}),
       // The lists are built from the same files as the totals: the receipts of the totals apply to them.
       listsReceipt: v.perYear.map(p => p.src)
     };

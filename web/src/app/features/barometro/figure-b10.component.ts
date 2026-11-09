@@ -5,7 +5,7 @@ import { PickOption } from '../../shared/pick.component';
 import { BarGroup, BarSeries, ChartBarsComponent } from './chart-bars.component';
 import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
-import { eurM, nf, receiptItems, yearLabel } from './barometro.util';
+import { CURRENT_YEAR, eurM, nf, receiptItems, yearLabel } from './barometro.util';
 
 /** How many grounds show before «Ver todos»: the file lists them by number of rows, so these are the most frequent. */
 const SHOWN = 8;
@@ -31,7 +31,7 @@ const SHOWN = 8;
           <li>{{ nf(x.above50) }} contratos com preço após a última modificação acima de +50% do preço inicial; {{ nf(x.exactly50) }} exatamente +50,0%.</li>
         </ul>
         <vp-chart-bars orientation="horizontal" [groups]="groups()" [series]="series" [title]="chartTitle()" [legend]="false" />
-        <p class="hint">Contratos de {{ year() }} com preço inicial positivo no ficheiro de contratos. Um contrato com várias modificações conta uma vez; o preço comparado é o da última.</p>
+        <p class="hint">Contratos de {{ year() }} com preço inicial positivo no ficheiro de contratos. Um contrato com várias modificações conta uma vez; o preço comparado é o da última.@if (year() >= recentFrom) { Um contrato de {{ year() }} ainda pode vir a ser modificado. }</p>
       }
       @if (!embed() && grounds(); as g) {
         <div class="sub-head"><h3>Fundamentos indicados</h3><small>{{ nf(g.lines) }} linhas de modificação de contratos de {{ year() }}, pelo texto exato do Portal BASE, da mais frequente para a menos</small></div>
@@ -49,11 +49,14 @@ export class FigureB10Component {
   readonly nf = nf;
   readonly eurM = eurM;
   readonly shownGrounds = SHOWN;
+  /** From this contract year on, the hint says a contract may still be modified (the last full year and the current one). */
+  readonly recentFrom = CURRENT_YEAR - 1;
 
   readonly picked = signal<number | null>(null);
   readonly series: BarSeries[] = [{ name: 'Contratos', tone: 'green' }];
 
-  readonly years = computed(() => this.file().years.display.filter(y => this.file().items.B10.years.includes(y)));
+  // Every contract year the item reads (2022–26 since 1 Nov 2026: older, mostly finished contracts too), not only the display years.
+  readonly years = computed(() => [...this.file().items.B10.years].sort((a, b) => a - b));
   readonly year = computed(() => {
     const ys = this.years(), want = this.picked() ?? this.ano();
     return want !== null && ys.includes(want) ? want : ys.includes(2025) ? 2025 : ys.at(-1) ?? 2025;

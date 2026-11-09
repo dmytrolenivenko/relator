@@ -12,7 +12,10 @@
  * pulse(read, { date, deputyIds }): read(rel) returns the parsed JSON of a published file or null.
  *   rel is relative to web/public/data ("votes.json", "deputados/1132.json") or "derived/<file>" for web/public/derived.
  */
-export const PULSE_VERSION = 1;
+// 2 (1 Nov 2026): financas.contratos from derived/categorias.json, whose direct-award count leaves framework call-offs out (R9);
+// contratos/<year>.json counted them. Equal to the cent on the files of 28 Oct 2026 (no direct award carries a framework number),
+// but the rule text differs, so the series says so. A 2024 row comes too (categorias keeps 2024–26; contratos/ kept the newest two).
+export const PULSE_VERSION = 2;
 
 const count = (list, test) => list.reduce((n, x) => n + (test(x) ? 1 : 0), 0);
 const sum = (list, value) => list.reduce((n, x) => n + (Number(value(x)) || 0), 0);
@@ -107,13 +110,27 @@ function influencia(file, eu, date) {
   return out;
 }
 
-/** Money in millions of euros where the files keep it so (budget), euros elsewhere: the key says which. */
-function financas(read, budget, concursos) {
+/**
+ * The year totals of the contracts: from derived/categorias.json (`total`, one row per file year) since contracts.mjs was retired
+ * (1 Nov 2026); the days before it kept them in contratos/<year>.json, and history-backfill.mjs still reads those from git.
+ * Count and sum of precoContratual, a repeated idcontrato once; direct award = «ajuste direto» in tipoprocedimento (categorias leaves
+ * framework call-offs out, contratos/ did not: see PULSE_VERSION 2).
+ */
+function contractTotals(read) {
+  const cat = read('derived/categorias.json');
+  if (cat?.total?.length) {
+    return Object.fromEntries(cat.total.map(t => [t.year, { count: t.contracts, total: t.euros, noTenderCount: t.direct ?? null, noTenderTotal: t.directEuros ?? null }]));
+  }
   const index = read('contratos/index.json');
-  const contratos = index ? Object.fromEntries(index.years.map(y => {
+  return index ? Object.fromEntries(index.years.map(y => {
     const f = read(`contratos/${y}.json`);
     return [y, f ? { count: f.count, total: f.total, noTenderCount: f.noTender?.count ?? null, noTenderTotal: f.noTender?.amount ?? null } : null];
   })) : null;
+}
+
+/** Money in millions of euros where the files keep it so (budget), euros elsewhere: the key says which. */
+function financas(read, budget, concursos) {
+  const contratos = contractTotals(read);
   const latest = budget?.years.at(-1);
   const fundos = read('derived/fundos.json');
   const out = {
