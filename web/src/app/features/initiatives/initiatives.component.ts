@@ -7,13 +7,15 @@ import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { filter, take } from 'rxjs';
 import { ActivityService } from '../../core/activity.service';
 import { Initiative } from '../../core/models/activity.models';
-import { Vote } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/text';
-import { VotesService } from '../../core/votes.service';
-import { InitiativeListComponent } from '../party/initiative-list.component';
+import { OpenRowDirective } from '../../shared/open-row.directive';
+import { ListHeadComponent } from '../../shared/list-row/list-head.component';
+import { ListRowComponent } from '../../shared/list-row/list-row.component';
+import { ListRow } from '../../shared/list-row/list-row';
+import { initiativeRow } from './initiative-row';
 import { NO_THEME } from '../votes/vote-receipts';
 import { MonthPick, MonthsComponent } from './months.component';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
@@ -33,7 +35,7 @@ const GEN_VALUES: Record<string, string | null> = { aprovado: 'Aprovado', rejeit
 @Component({
   selector: 'vp-initiatives',
   standalone: true,
-  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, InitiativeListComponent, MonthsComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, ListHeadComponent, ListRowComponent, OpenRowDirective, MonthsComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent],
   templateUrl: './initiatives.component.html',
   styleUrls: ['../votes/votes.component.css', './initiatives.component.css']
 })
@@ -42,7 +44,6 @@ export class InitiativesComponent {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   readonly file = toSignal(this.activity.file$);
-  readonly votesFile = toSignal(inject(VotesService).file$);
   readonly checkedFiles = computed(() => [this.file()]);
 
   readonly author = signal('all');   // group code, or the file's other author name
@@ -65,6 +66,8 @@ export class InitiativesComponent {
   readonly query = signal('');
   readonly limit = signal(PAGE);
   readonly filtersOpen = signal(false);
+  /** The initiative's row that is open (?abrir=<IniId>), one at a time. */
+  readonly abrir = signal<string | null>(null);
 
   /** Phones: a short placeholder in the search (the example would be cut mid-word). */
   readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
@@ -155,16 +158,10 @@ export class InitiativesComponent {
     return out;
   });
 
-  /** First-reading vote of each initiative (the most recent one if there were several), as on the party page. */
-  readonly votesByIni = computed(() => {
-    const map = new Map<string, Vote>();
-    for (const v of this.votesFile()?.votes ?? []) {
-      const prev = map.get(v.iniId);
-      if (!prev || (v.dates.generalidade ?? '') > (prev.dates.generalidade ?? '')) map.set(v.iniId, v);
-    }
-    return map;
-  });
-  readonly voteParties = computed(() => this.votesFile()?.parties ?? []);
+  /** The rows of the visible initiatives, by month (the row is a pure value of the initiative). */
+  readonly monthRows = computed(() => this.monthGroups().map(g => ({ month: g.month, total: g.total, rows: g.items.map((i): ListRow => initiativeRow(i, this.committeeOf(i))) })));
+
+  toggle(key: string): void { this.abrir.update(a => (a === key ? null : key)); }
 
   readonly totalItems = computed((): ReceiptItem[] => {
     const f = this.file();
@@ -201,6 +198,13 @@ export class InitiativesComponent {
       this.finalOnly.set(p.get('resultado') === FINAL_APPROVED);
       this.newestFirst.set(p.get('ordem') !== 'antigas');
       this.query.set(p.get('q') ?? '');
+      // A link to an open row: make sure it is within the rows drawn.
+      const open = p.get('abrir');
+      if (open) {
+        this.abrir.set(open);
+        const at = this.filtered().findIndex(i => i.iniId === open);
+        if (at >= 0) this.limit.set(Math.max(PAGE, Math.ceil((at + 1) / PAGE) * PAGE));
+      }
       this.ready.set(true);
     });
   }
@@ -212,7 +216,7 @@ export class InitiativesComponent {
     const queryParams = {
       partido: v(this.author()), deputado: v(this.deputy()), tipo: v(this.type()),
       ...(this.noCommittee() ? { tema: 'none', sub: null } : themeQuery(this.themeF(), this.themeFixed)), fase: v(this.phase()), mes: v(this.month()), desde: this.from() || null, ate: this.to() || null, generalidade: v(this.gen()),
-      resultado: this.finalOnly() ? FINAL_APPROVED : null, ordem: this.newestFirst() ? null : 'antigas', q: this.query().trim() || null
+      resultado: this.finalOnly() ? FINAL_APPROVED : null, ordem: this.newestFirst() ? null : 'antigas', q: this.query().trim() || null, abrir: this.abrir()
     };
     // Outside the effect: navigating closes the receipt panel, a signal write effects may not do.
     queueMicrotask(() => this.router.navigate([], { queryParams, queryParamsHandling: 'merge', replaceUrl: true }));
@@ -220,6 +224,7 @@ export class InitiativesComponent {
 
   set<T>(sig: { set(v: T): void }, value: T): void {
     sig.set(value);
+    this.abrir.set(null);
     this.limit.set(PAGE);
   }
 
@@ -228,6 +233,7 @@ export class InitiativesComponent {
     this.from.set(''); this.to.set('');
     this.finalOnly.set(false); this.newestFirst.set(true); this.query.set('');
     this.limit.set(PAGE);
+    this.abrir.set(null);
   }
 
   /** A click on the monthly bars (or a total): the list below shows those laws (that month, that result), then scrolls to it. */

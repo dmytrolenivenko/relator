@@ -98,3 +98,11 @@ export function dissentSummary(v: Vote): { party: string; position: Position; co
   }
   return [...out.values()];
 }
+
+const DAY = 864e5;
+/** "hoje", "há 7 dias": how long ago a day was, by the reader's own clock (the last step of a row). Empty without a date. */
+export function sinceText(iso: string | null | undefined, now = Date.now()): string {
+  if (!iso) return '';
+  const days = Math.max(0, Math.floor((now - Date.parse(iso)) / DAY));
+  return days === 0 ? 'hoje' : `há ${days} ${days === 1 ? 'dia' : 'dias'}`;
+}

@@ -34,13 +34,18 @@ const WORD: Record<Column, [string, string]> = {
   host: { '[class.grp]': 'groups()' },
   template: `
     <!-- groups: a committee vote. A committee's seats are not the plenary's: no bar and no deputy counts, only the groups. -->
-    @if (!groups()) {
+    @if (!groups() && variant() !== 'line') {
       <div class="vb" role="img" [attr.aria-label]="summary()" [title]="summary()">
         @for (c of columns(); track c.key) {
           @if (c.parties.length) { <span [class]="'seg ' + c.key" [style.flex-grow]="c.n ?? c.parties.length"></span> }
         }
       </div>
     }
+    <!-- A list row's opened part: only the counts, a square and a word each (variant line). -->
+    @if (variant() === 'line') {
+      <p class="line">@for (c of columns(); track c.key) { @if (c.n !== null && (c.parties.length || c.n)) { <span><i [class]="'pos ' + c.key" aria-hidden="true"></i><b>{{ c.n }}</b> {{ c.word }}</span> } }</p>
+    }
+    @if (variant() === 'full') {
     <!-- Wide: the deputies of each column first, its groups under them. -->
     <dl class="cols">
       @for (c of columns(); track c.key) {
@@ -68,6 +73,7 @@ const WORD: Record<Column, [string, string]> = {
         }
       </dl>
     </details>
+    }
     <!-- A group: a tag that opens its page (a plain tag for a group with no page). -->
     <ng-template #tag let-p>
       @if (slug(p); as s) {
@@ -79,7 +85,7 @@ const WORD: Record<Column, [string, string]> = {
   `,
   styles: `
     :host { display: grid; gap: 8px; container-type: inline-size; }
-    .vb { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; }
+    .vb { display: flex; gap: 2px; height: var(--vb-h, 10px); border-radius: 4px; overflow: hidden; }
     .seg.F { background: var(--pos-f); }
     .seg.A { background: var(--pos-a); }
     .seg.C { background: var(--pos-c); }
@@ -99,6 +105,8 @@ const WORD: Record<Column, [string, string]> = {
     .pos.M { background: repeating-linear-gradient(135deg, var(--pos-f) 0 3px, var(--pos-c) 3px 6px); }
     .pos.X { background: var(--surface); border: 1.5px solid var(--muted); }
     .pos.none { background: var(--surface); border: 1.5px dashed var(--line-strong); }
+    .line { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--ink); }
+    .line span { display: inline-flex; align-items: center; gap: 6px; }
     .pfold { display: none; font-size: 13px; }
     /* The fold row is a tap target on a phone: 44px tall. */
     .pfold summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); min-height: 44px; }
@@ -132,6 +140,8 @@ export class VoteBarComponent {
    * claim a count the committee vote does not have).
    */
   readonly groups = input(false);
+  /** full: bar and columns (every vote page and row); bar: only the bar; line: only the counts, a word each (vp-list-row's opened part). */
+  readonly variant = input<'full' | 'bar' | 'line'>('full');
 
   readonly color = partyColor;
 

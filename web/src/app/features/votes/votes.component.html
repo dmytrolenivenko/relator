@@ -142,18 +142,21 @@
     </p>
   </section>
 
-  @for (g of groups(); track g.month) {
-    <section class="month">
-      <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>
-      <ol class="items">
-        @for (v of g.votes; track v.id) {
-          <li><vp-vote-card [vote]="v" [parties]="f.parties" [themeDot]="true" /></li>
-        }
-      </ol>
-    </section>
-  } @empty {
-    <p class="empty">Nenhuma votação com estes filtros. <button type="button" class="reset" (click)="reset()">Limpar filtros</button></p>
-  }
+  <div class="ltab">
+    @if (groups().length) { <vp-list-head num="Resultado" /> }
+    @for (g of groups(); track g.month) {
+      <section class="month">
+        <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>
+        <ol class="lrows">
+          @for (v of g.votes; track v.id) {
+            <li [vpOpenRow]="abrir() === v.id"><vp-list-row [row]="row(v)" [parties]="f.parties" [open]="abrir() === v.id" (toggle)="toggle(v.id)" /></li>
+          }
+        </ol>
+      </section>
+    } @empty {
+      <p class="empty">Nenhuma votação com estes filtros. <button type="button" class="reset" (click)="reset()">Limpar filtros</button></p>
+    }
+  </div>
 
   @if (filtered().length > limit()) {
     <button type="button" class="more" (click)="more()">Mostrar mais ({{ filtered().length - limit() }})</button>
