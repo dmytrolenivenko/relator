@@ -253,7 +253,7 @@ html.mapfull .tools { display: none; }
       <div class="two">
         <ol class="steps">
           <li><b>05:00 UTC</b> (and a catch-up at 13:00). <code>deploy-prod.yml</code> starts on <code>release</code>; it also starts on every push to it, or by hand. <code>npm test</code> runs the data rules first.</li>
-          <li><b>The derived key</b> (<code>derived-v14-YYYY-MM</code>) restores <code>web/public/derived</code> from the Actions cache, and the AI answers already paid for are restored too. On a miss the monthly money build is forced.</li>
+          <li><b>The derived key</b> (<code>derived-v14-YYYY-MM-DD</code>, the date of the week's Monday) restores <code>web/public/derived</code> from the Actions cache, and the AI answers already paid for are restored too. On a miss the weekly money build is forced.</li>
           <li><b><code>run.mjs</code></b> runs 12 scripts into <code>.data-next/</code>: Parliament first, then budget, amendments, derived, tenders, summary, glossary and deputies, then influence, the EU register and last the AI summaries. Every script downloads through <code>lib/official.mjs</code>. A step that fails keeps its published copy.</li>
           <li><b>Checks and swap.</b> Flags are gathered, every receipt is checked, all files must come from one legislature, and <code>web/public/data</code> is replaced in one move. Unchanged data keeps its old receipts.</li>
           <li><b><code>history.mjs</code></b>, on days the data changed, saves the day's numbers, the <i>pulse</i>, as one small file in R2. The full data of the day is in git. It cannot stop the deploy.</li>
@@ -448,9 +448,9 @@ const FLOW = {
    "lane": "ci",
    "row": 2,
    "t": "derived-key.mjs",
-   "s": "derived-v14-YYYY-MM",
-   "tip": "<p>Prints <code>key=derived-v&lt;DERIVED_RULES_VERSION&gt;-&lt;YYYY-MM&gt;<\/code> into <code>$GITHUB_OUTPUT<\/code> (today <code>derived-v14-2026-11<\/code>; the contracts version in the key went with <code>contracts.mjs<\/code>). It is the <code>actions/cache<\/code> key for <code>web/public/derived<\/code>, so the cache refreshes on the first run of a month or when the rules version changes. A new key with no exact hit still restores the newest older <code>derived-v*<\/code> (<code>restore-keys<\/code>), so a failed rebuild leaves the last good pages and not an empty folder.<\/p>",
-   "src": "tools/derived-key.mjs:12"
+   "s": "derived-v14-YYYY-MM-DD",
+   "tip": "<p>Prints <code>key=derived-v&lt;DERIVED_RULES_VERSION&gt;-&lt;Monday YYYY-MM-DD&gt;<\/code> (<code>derivedWeek()<\/code> in <code>lib/constants.mjs<\/code>) into <code>$GITHUB_OUTPUT<\/code> (today <code>derived-v14-2026-11-09<\/code>; the contracts version in the key went with <code>contracts.mjs<\/code>). It is the <code>actions/cache<\/code> key for <code>web/public/derived<\/code>, so the cache refreshes on the first run of each Monday or when the rules version changes. A new key with no exact hit still restores the newest older <code>derived-v*<\/code> (<code>restore-keys<\/code>), so a failed rebuild leaves the last good pages and not an empty folder.<\/p>",
+   "src": "tools/derived-key.mjs:14"
   },
   {
    "id": "wrangler",
@@ -499,7 +499,7 @@ const FLOW = {
    "row": 1,
    "t": "run.mjs",
    "s": "12 steps · a failure keeps the published copy",
-   "tip": "<p>Runs 12 scripts in this order into <code>.data-next/<\/code>, each with <code>VP_OUT_DIR<\/code> and <code>VP_CACHE_DIR<\/code> (a URL two scripts need is downloaded once):<\/p><ol><li>parties* · votes* · budget · amendments · derived · concursos · summary* · glossary* · deputies-activity* · influence · eu-register · resumos<\/li><\/ol><p><b>*Required<\/b>: later steps read their outputs. <b>Any failure<\/b> (a changed file, a check of ours, an unreachable site: exit 4) copies that step's published outputs back, prints a <code>::warning::<\/code> and adds a line to <code>.data-skipped.md<\/code>; only a required step with no published copy (a first run) stops the run. Exit 3 is \"nothing new\" (<code>derived<\/code> between monthly refreshes): kept silently. <code>ANTHROPIC_RELATOR_API_KEY<\/code> is deleted from the environment of every step but <code>resumos.mjs<\/code>.<\/p><p>Then: a source read from its last copy (<code>kept-*.json<\/code> marks) is a warning, and a failure after 7 days; gathers every flag into <code>flags.json<\/code> and <code>.data-flags.md<\/code>; checks every receipt and that all files come from one legislature (stops here, before the swap); reverts a receipt to the old copy when the data it backs did not change; swaps the folders; deletes raw copies no receipt points to; writes <code>changed=<\/code> to <code>$GITHUB_OUTPUT<\/code>. A <code>partial<\/code> stage in <code>derived/index.json<\/code> built by this run turns the job red.<\/p>",
+   "tip": "<p>Runs 12 scripts in this order into <code>.data-next/<\/code>, each with <code>VP_OUT_DIR<\/code> and <code>VP_CACHE_DIR<\/code> (a URL two scripts need is downloaded once):<\/p><ol><li>parties* · votes* · budget · amendments · derived · concursos · summary* · glossary* · deputies-activity* · influence · eu-register · resumos<\/li><\/ol><p><b>*Required<\/b>: later steps read their outputs. <b>Any failure<\/b> (a changed file, a check of ours, an unreachable site: exit 4) copies that step's published outputs back, prints a <code>::warning::<\/code> and adds a line to <code>.data-skipped.md<\/code>; only a required step with no published copy (a first run) stops the run. Exit 3 is \"nothing new\" (<code>derived<\/code> between weekly refreshes): kept silently. <code>ANTHROPIC_RELATOR_API_KEY<\/code> is deleted from the environment of every step but <code>resumos.mjs<\/code>.<\/p><p>Then: a source read from its last copy (<code>kept-*.json<\/code> marks) is a warning, and a failure after 7 days; gathers every flag into <code>flags.json<\/code> and <code>.data-flags.md<\/code>; checks every receipt and that all files come from one legislature (stops here, before the swap); reverts a receipt to the old copy when the data it backs did not change; swaps the folders; deletes raw copies no receipt points to; writes <code>changed=<\/code> to <code>$GITHUB_OUTPUT<\/code>. A <code>partial<\/code> stage in <code>derived/index.json<\/code> built by this run turns the job red.<\/p>",
    "src": "tools/run.mjs:52"
   },
   {
@@ -588,7 +588,7 @@ const FLOW = {
    "row": 8,
    "t": "actions/cache · web/public/derived",
    "s": "~240 MB · ~60 000 pages · monthly",
-   "tip": "<p>The only home of <code>web/public/derived/<\/code> between runs. Restored under the key from <code>derived-key.mjs<\/code>; on a miss the job sets <code>VP_DERIVED_REFRESH=1<\/code> and <code>derived.mjs<\/code> rebuilds it from the BASE zips. It is never committed and <b>never sent to R2<\/b>, and it ships inside the built site.<\/p><p>Two guards: an older <code>derived-v*<\/code> entry is restored when the exact key misses, and the step \"Check the derived pages exist\" stops the job before the build when there is still no <code>index.json<\/code> or <code>barometro.json<\/code>, so a site without company pages is never deployed. The entity pages change only in a monthly build.<\/p>"
+   "tip": "<p>The only home of <code>web/public/derived/<\/code> between runs. Restored under the key from <code>derived-key.mjs<\/code>; on a miss the job sets <code>VP_DERIVED_REFRESH=1<\/code> and <code>derived.mjs<\/code> rebuilds it from the BASE zips. It is never committed and <b>never sent to R2<\/b>, and it ships inside the built site.<\/p><p>Two guards: an older <code>derived-v*<\/code> entry is restored when the exact key misses, and the step \"Check the derived pages exist\" stops the job before the build when there is still no <code>index.json<\/code> or <code>barometro.json<\/code>, so a site without company pages is never deployed. The entity pages change only in the weekly build (each Monday).<\/p>"
   },
   {
    "id": "smxml",
@@ -821,7 +821,7 @@ const FLOW = {
    "cache key",
    {
     "step": 2,
-    "note": "The key decides whether derived.mjs rebuilds the monthly money pages today or exits with code 3 (nothing new)."
+    "note": "The key decides whether derived.mjs rebuilds the weekly money pages today or exits with code 3 (nothing new)."
    }
   ],
   [

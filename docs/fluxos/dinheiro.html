@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Left of the dashed line runs at build time. <code>budget.mjs</code>, <code>amendments.mjs</code> and <code>concursos.mjs</code> rebuild every day; <code>derived.mjs</code> rebuilds once a month (it exits with code 3, "nothing new", until the month changes or the cache key misses). <code>web/public/derived/</code> is never committed and never sent to R2: it lives in the GitHub Actions cache and ships inside the built site. Boxes marked <i>changed</i> or <i>new</i> were touched since the 27 Oct 2026 version of this page.</figcaption>
+    <figcaption>Left of the dashed line runs at build time. <code>budget.mjs</code>, <code>amendments.mjs</code> and <code>concursos.mjs</code> rebuild every day; <code>derived.mjs</code> rebuilds once a week, on the first run of each Monday (it exits with code 3, "nothing new", until a new week starts or the cache key misses). <code>web/public/derived/</code> is never committed and never sent to R2: it lives in the GitHub Actions cache and ships inside the built site. Boxes marked <i>changed</i> or <i>new</i> were touched since the 27 Oct 2026 version of this page.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -254,12 +254,12 @@ html.mapfull .tools { display: none; }
         <ol class="steps">
           <li><b><code>budget.mjs</code></b> (step 3, daily) reads the Entidade Orçamental <code>.xls</code> files, Eurostat's COFOG groups, the party votes on each budget and the vote on each State account: <code>budget.json</code>.</li>
           <li><b><code>amendments.mjs</code></b> (step 4, daily) reads Parliament's <code>DAOE</code> amendment files: <code>orcamento-alteracoes.json</code> (counts, approved ones, votes) and one list of the other amendments per year.</li>
-          <li><b><code>derived.mjs</code></b> (step 5, monthly) reads the five BASE zips, their modifications, PRR, PT2030, SIOE and CNE, and writes about 60 000 pages into <code>web/public/derived/</code>; only <code>derived-sources.json</code> goes into the data folder, so the zips' receipts are kept and shown.</li>
+          <li><b><code>derived.mjs</code></b> (step 5, weekly) reads the five BASE zips, their modifications, PRR, PT2030, SIOE and CNE, and writes about 60 000 pages into <code>web/public/derived/</code>; only <code>derived-sources.json</code> goes into the data folder, so the zips' receipts are kept and shown.</li>
           <li><b><code>concursos.mjs</code></b> (step 6, daily) keeps today's open tenders with their days for proposals, linking buyers through <code>entidades-index.json</code>: <code>concursos.json</code>.</li>
           <li><b>In the browser</b>, four services and eight screens read them.</li>
         </ol>
         <div>
-          <p><b>Daily or monthly.</b> The job computes a cache key with <code>tools/derived-key.mjs</code>: <code>derived-v&lt;rules&gt;-&lt;YYYY-MM&gt;</code> (today <code>derived-v14-2026-11</code>; the old <code>-c&lt;contracts rules&gt;</code> part went with <code>contracts.mjs</code>). <code>actions/cache</code> restores <code>web/public/derived</code> under that key. A miss (first run of a month, or a rules change) sets <code>VP_DERIVED_REFRESH=1</code>; otherwise <code>derived.mjs</code> exits 3, "nothing new". On a miss the newest older <code>derived-v*</code> is restored first, so a failed build still leaves the last good pages.</p>
+          <p><b>Daily or weekly.</b> The job computes a cache key with <code>tools/derived-key.mjs</code>: <code>derived-v&lt;rules&gt;-&lt;Monday&gt;</code>, the date of this week's Monday (today <code>derived-v14-2026-11-09</code>; the old <code>-c&lt;contracts rules&gt;</code> part went with <code>contracts.mjs</code>). <code>actions/cache</code> restores <code>web/public/derived</code> under that key. A miss (first run of a Monday, or a rules change) sets <code>VP_DERIVED_REFRESH=1</code>; otherwise <code>derived.mjs</code> exits 3, "nothing new". On a miss the newest older <code>derived-v*</code> is restored first, so a failed build still leaves the last good pages.</p>
           <p><b>Optional steps.</b> All four are optional in <code>run.mjs</code>: a failure copies the published output back, writes a <code>::warning::</code> and a line in <code>.data-skipped.md</code>. After deploy, "Report kept data" fails the job, so a kept copy is never silent. A guard step before the build stops the prod deploy if <code>derived/index.json</code> or <code>barometro.json</code> is missing.</p>
           <p><b>Test site.</b> <code>deploy-master.yml</code> runs only <code>derived.mjs</code>, standalone (<code>VP_DERIVED_STANDALONE=1</code>), and shows the committed budget and tenders.</p>
         </div>
@@ -506,7 +506,7 @@ const FLOW = {
    "lane": "scr",
    "row": 6,
    "t": "derived.mjs",
-   "s": "step 5 · monthly · → web/public/derived/",
+   "s": "step 5 · weekly · → web/public/derived/",
    "tip": "<p>The Dinheiro build: Barómetro, entity pages, the contracts Agenda, markets (CPV), ministries, municípios and EU funds, from the five BASE zips, their modifications and the EU-funds workbooks, with a receipt on every number. Writes into <code>derived.next<\/code>, then swaps the folder. <code>DERIVED_RULES_VERSION<\/code> is 14.<\/p><p>Skips (exit 3) when <code>VP_DERIVED_KEY<\/code> equals the published <code>inputKey<\/code> or the month is the same. If the EU-funds stage fails it builds the rest and lists it in <code>index.json → partial<\/code>, which turns the job red.<\/p><p>Stops on growth or shrink against the last build beyond limits, a criterion or <code>tipoFimContrato<\/code> text the constants do not know, B14/B16 lines that do not add up, an entity page over 150 KB, person-shaped names above 3× the baseline, and ~20 more. <code>tools/takedown.json<\/code> (NIFs removed on request, rule R19; empty today) goes to every collector.<\/p>",
    "rel": [
     "libbase",
@@ -637,7 +637,7 @@ const FLOW = {
    "row": 6,
    "t": "derived/index.json",
    "s": "inputKey · refreshedIn · partial[] · counts",
-   "tip": "<p>The build's own record: <code>inputKey<\/code> (compared with <code>VP_DERIVED_KEY<\/code> to skip a rebuild), <code>refreshedIn<\/code>, <code>rulesVersion<\/code> (14), <code>partial[]<\/code> (stages that failed), page counts and the accounting of what was left out.<\/p><p>The folder lives in the GitHub Actions cache under <code>derived-v&lt;rules&gt;-&lt;YYYY-MM&gt;<\/code> (<code>tools/derived-key.mjs<\/code>). Since 8 Nov 2026 the prod deploy checks that <code>index.json<\/code> and <code>barometro.json<\/code> exist before it builds: a cold cache and a failed build now stop the deploy instead of shipping a site without company pages. Read by /financas, /seguir, the entity page and <code>sitemap.mjs<\/code>.<\/p>"
+   "tip": "<p>The build's own record: <code>inputKey<\/code> (compared with <code>VP_DERIVED_KEY<\/code> to skip a rebuild), <code>refreshedIn<\/code> (the week's Monday), <code>rulesVersion<\/code> (14), <code>partial[]<\/code> (stages that failed), page counts and the accounting of what was left out.<\/p><p>The folder lives in the GitHub Actions cache under <code>derived-v&lt;rules&gt;-&lt;Monday YYYY-MM-DD&gt;<\/code> (<code>tools/derived-key.mjs<\/code>). Since 8 Nov 2026 the prod deploy checks that <code>index.json<\/code> and <code>barometro.json<\/code> exist before it builds: a cold cache and a failed build now stop the deploy instead of shipping a site without company pages. Read by /financas, /seguir, the entity page and <code>sitemap.mjs<\/code>.<\/p>"
   },
   {
    "id": "jent",
@@ -929,7 +929,7 @@ const FLOW = {
    "zips 2022–2026, same bytes",
    {
     "step": 5,
-    "note": "Step 5, monthly: the big build. The same zips from .data-cache, their modifications, EU funds, SIOE and CNE. On other days of the month it exits with code 3 and the published folder stays."
+    "note": "Step 5, weekly (each Monday): the big build. The same zips from .data-cache, their modifications, EU funds, SIOE and CNE. On the other days of the week it exits with code 3 and the published folder stays."
    }
   ],
   [

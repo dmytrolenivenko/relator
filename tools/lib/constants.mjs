@@ -242,6 +242,17 @@ export const STOP = {
 /* ---------- Release, retention, takedown, flags ---------- */
 export const RETENTION_DAYS = 90;
 export const TAKEDOWN_FILE = 'tools/takedown.json';
+/**
+ * The week derived/ belongs to: the date (UTC, YYYY-MM-DD) of that week's Monday. derived/ is rebuilt once a week, on the first
+ * run of each Monday (IMPIC republishes the BASE zips weekly); the rest of the week reuses it. Used by derived.mjs (refreshedIn)
+ * and derived-key.mjs (the CI cache key), so both turn over at the same moment.
+ */
+export function derivedWeek(date = new Date()) {
+  const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); // back to Monday (getUTCDay: Sunday 0 … Saturday 6)
+  return d.toISOString().slice(0, 10);
+}
+
 // Bump when a rule changes the numbers: a published derived/ built under an older version is rebuilt at once.
 export const DERIVED_RULES_VERSION = 14; // 14: reads the 8 Nov 2026 shape of the BASE contracts (parties as objects, CPV list, criterion per lot), B16 and the buyer tile count contests only (not «Contratação excluída», isenções, acordo-quadro), lots with different criteria apart, framework name filtered for personal data; 13: B10/B12 read the modifications of every contract year (2022–26), B14 compares the reported close with the planned end, B16 (award criterion), entity pages gain the framework's name, the tender documents link, the price-only share of a buyer's competitive euros and the contracts resolved, revoked or annulled; contracts.mjs retired; 12: EU funds carry PRR project dates, amounts and loans (F5–F6), PT2030 eligible cost executed (F7), PRR by head office on municipios.json (F8); 11: a page also for 1 M€ or more in contracts (PAGE_MIN_EUROS), however few; 10: EU funds (D4) on the entity pages, funds-only pages for recipients without contracts, fundos.json, two fund columns in entidades-lista.json; 9: agenda/painel.json (cross-filter cells + biggest contracts); 8: agenda/index.json outlook gains pairs (who buys from whom), months (when it ends, by award kind) and a kinds count per district; 7: B11–B15 (publication, modifications over time, discount by bidders, committed future, local elections); 6: entidades-lista.json, entity ending/topCategories/buyerType; 5: agenda/perfis.json (buyer type, buyer history, holder volume); 4: agenda/index.json outlook (O meu mercado before a choice); 3: categorias.json (one market per CPV division); 2: grounds of direct awards (v1.1), modifications on rows (v1.2), supplier direct-award share
 export const FLAGS = {

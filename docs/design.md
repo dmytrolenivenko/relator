@@ -456,7 +456,8 @@ addresses redirect to the screen, tab or open row that replaced them.
 
 - **The flag line.** A 5px strip on top of every page: 2/5 green and 3/5 red, the flag's real proportions. Its green part slides
   under the current menu item and previews the one under the pointer (`.6s`, `--ease-move`). Invisible strips over the gaps
-  keep it sliding straight between items.
+  keep it sliding straight between items. While the Acompanhar panel is open it stays under Acompanhar, wherever the pointer
+  is in the panel, and goes back when the panel closes.
 - **The masthead** is `position: fixed` inside a `.slot` that holds its height, so the shrink animation re-lays out the header
   only.
   - **On scroll it compacts:** "Relator.pt" folds to "R", the padding shrinks, and a shadow fades in (opacity on a

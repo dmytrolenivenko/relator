@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, twice a day (05:00 and 13:00 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or monthly paths: the derived pages (monthly), the day's numbers in R2, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
+    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, twice a day (05:00 and 13:00 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or weekly paths: the derived pages (weekly, each Monday), the day's numbers in R2, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -302,7 +302,7 @@ html.mapfull .tools { display: none; }
         <li>No copy of any official file is published: the receipt links only to the official file. A file the site has replaced can no longer be downloaded in its old version.</li>
         <li>The Diário da República RSS, Tribunal de Contas, DGAL and the rest of <code>fontes.md</code> §3-4 are not read by any script yet, so they are not drawn.</li>
         <li><code>agenda/perfis.json</code> is built but no screen uses it; daily numbers (pulse) are saved in R2 history but no screen shows them.</li>
-        <li>The monthly derived refresh is tied to the GitHub Actions cache; a cold cache means a full rebuild from the BASE zips.</li>
+        <li>The weekly derived refresh (each Monday) is tied to the GitHub Actions cache; a cold cache means a full rebuild from the BASE zips.</li>
       </ul>
     </section>
 <!-- /@@CARDS -->
@@ -642,7 +642,7 @@ const FLOW = {
    "t": "derived.mjs",
    "s": "company pages, Agenda, Barómetro (monthly)",
    "src": "tools/derived.mjs:68",
-   "tip": "<p>From the BASE zips (contracts 2022-2026, modifications), PRR/PT2030, SIOE and CNE it builds 60 000-odd small JSON files in <code>web/public/derived/</code>: <code>barometro.json</code>, <code>entidades/&lt;NNN&gt;.json</code>, <code>agenda/</code>, <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. Only <code>derived-sources.json</code> (the receipts of the zips) goes to the data folder, so their raw copies are kept and the site shows their receipts.</p><p><b>Monthly:</b> exits 3 when this month is already built (<code>VP_DERIVED_REFRESH=1</code> forces it). The EU funds stage can fail alone: the pages are built without funds and the job turns red.</p>",
+   "tip": "<p>From the BASE zips (contracts 2022-2026, modifications), PRR/PT2030, SIOE and CNE it builds 60 000-odd small JSON files in <code>web/public/derived/</code>: <code>barometro.json</code>, <code>entidades/&lt;NNN&gt;.json</code>, <code>agenda/</code>, <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. Only <code>derived-sources.json</code> (the receipts of the zips) goes to the data folder, so their raw copies are kept and the site shows their receipts.</p><p><b>Weekly:</b> exits 3 when this week (its Monday) is already built (<code>VP_DERIVED_REFRESH=1</code> forces it). The EU funds stage can fail alone: the pages are built without funds and the job turns red.</p>",
    "links": [
     [
      "Dinheiro flow",
@@ -770,9 +770,9 @@ const FLOW = {
    "lane": "out",
    "row": 5,
    "t": "web/public/derived/",
-   "s": "~235 MB · not committed · monthly cache",
-   "src": "tools/derived-key.mjs:15",
-   "tip": "<p>Built from the BASE zips once a month and kept in the GitHub Actions cache, key <code>derived-v&lt;DERIVED_RULES_VERSION&gt;-&lt;YYYY-MM&gt;</code>. A hit downloads nothing; a miss (new month, new rules, evicted entry) rebuilds it; <code>restore-keys: derived-v</code> falls back to the newest older build.</p><p><b>Stop:</b> step 6b of the workflow fails the job before the build if <code>derived/index.json</code> or <code>barometro.json</code> is missing: better no deploy than a site without its company pages. Never sent to R2.</p>"
+   "s": "~235 MB · not committed · weekly cache",
+   "src": "tools/derived-key.mjs:14",
+   "tip": "<p>Built from the BASE zips once a week (the first run of each Monday) and kept in the GitHub Actions cache, key <code>derived-v&lt;DERIVED_RULES_VERSION&gt;-&lt;Monday YYYY-MM-DD&gt;</code>. A hit downloads nothing; a miss (new week, new rules, evicted entry) rebuilds it; <code>restore-keys: derived-v</code> falls back to the newest older build.</p><p><b>Stop:</b> step 6b of the workflow fails the job before the build if <code>derived/index.json</code> or <code>barometro.json</code> is missing: better no deploy than a site without its company pages. Never sent to R2.</p>"
   },
   {
    "id": "o-history",
@@ -1017,7 +1017,7 @@ const FLOW = {
   [
    "o-derived",
    "o-build",
-   "derived/ (monthly cache)",
+   "derived/ (weekly cache)",
    {
     "step": 7
    }

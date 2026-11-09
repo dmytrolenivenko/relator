@@ -1,5 +1,5 @@
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import { Component, ElementRef, HostListener, NgZone, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, NgZone, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -578,6 +578,12 @@ export class AppComponent {
     // same page keep their place (PageScroll).
     inject(PageScroll).start();
 
+    // The panel opening or closing (click, Escape, a click outside, focus leaving it) moves the split under Acompanhar and back.
+    // Only once the view is rendered: placeFlag() reads the menu's elements.
+    const rendered = signal(false);
+    afterNextRender(() => rendered.set(true));
+    effect(() => { this.panelOpen(); if (rendered()) untracked(() => this.placeFlag()); }, { allowSignalWrites: true });
+
     // After each navigation the underlined item has changed: bring it into view in the menu, move the split under it.
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => setTimeout(() => {
       this.menuOpen.set(false);
@@ -664,7 +670,10 @@ export class AppComponent {
 
   /** Puts the split under the middle of `el`, else of the current page's menu item (the search on /procurar, the Vota tu button on /vota-tu). */
   placeFlag(el?: Element | null): void {
+    // While the Acompanhar panel is open the split stays under its button: the pointer leaving the menu row for the panel
+    // must not send it back to the page's own item (or to the flag's 2/5 on a page outside the menu).
     const target = el
+      ?? (this.panelOpen() ? this.accBtn().nativeElement : null)
       ?? this.nav().nativeElement.querySelector(':scope > .on')
       ?? (this.section() === 'procurar' ? this.searchLink().nativeElement : null)
       ?? (this.section() === 'vota-tu' ? this.playLink().nativeElement : null);

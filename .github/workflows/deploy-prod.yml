@@ -79,9 +79,9 @@ jobs:
         run: npm test
 
       # web/public/derived (the company pages, the Agenda, the Barómetro) is not committed: it is built from the Portal BASE zips
-      # and kept in the Actions cache for the month (tools/derived-key.mjs). A hit downloads nothing; a miss (a new month, a branch's first
+      # and kept in the Actions cache for the week, rebuilt on Mondays (tools/derived-key.mjs). A hit downloads nothing; a miss (a new week, a branch's first
       # run, an evicted entry, new rules) rebuilds it.
-      - name: '2/10 · Work out the monthly cache key for the derived pages'
+      - name: '2/10 · Work out the weekly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
 
@@ -91,7 +91,7 @@ jobs:
         with:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
-          # Nothing for this exact key (a new month, new rules): start from the newest older derived/ instead of from nothing. derived.mjs still
+          # Nothing for this exact key (a new week, new rules): start from the newest older derived/ instead of from nothing. derived.mjs still
           # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build step finds, not an empty folder.
           restore-keys: derived-v
 

@@ -12,8 +12,8 @@
  * `derived-sources.json` goes to the data folder instead, so tools/run.mjs keeps the raw copies of the zips it cites
  * and the site shows their receipts like any other.
  *
- * derived/ is not committed (built at deploy) and sits outside the data folder tools/run.mjs swaps. It rebuilds once a month
- * (IMPIC republishes every zip weekly): otherwise exit 3, nothing new. (It used to follow
+ * derived/ is not committed (built at deploy) and sits outside the data folder tools/run.mjs swaps. It rebuilds once a week, on the
+ * first run of each Monday (IMPIC republishes every zip weekly; lib/constants.mjs derivedWeek): otherwise exit 3, nothing new. (It used to follow
  * contracts.mjs's contratos/, the yearly totals; that step was retired on 1 Nov 2026, nothing on the site read it any more.)
  * Stop checks (spec §9) fail the build; the published derived/ stays as it was. Facts only: rules in lib/base.mjs and lib/barometro.mjs.
  *
@@ -46,11 +46,11 @@ import { FUNDS_RULES, biggest, executionPct, prrByMunicipio, prrProjects, prrRec
 const KEEP_PUBLISHED = 3; // nothing new to build: tools/run.mjs keeps the published derived/
 const DERIVED_DIR = process.env[C.FLAGS.outDir] ? path.resolve(process.env[C.FLAGS.outDir]) : path.join(ROOT, 'web', 'public', 'derived');
 const NEXT_DIR = `${DERIVED_DIR}.next`;
-const stamp = () => new Date().toISOString().slice(0, 7);
+const stamp = () => C.derivedWeek(); // the Monday of this week: one build per week
 const readJsonIf = f => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null);
 
 /* ------------------------------------------------------------------ *
- * 0. Is there anything to build? Only in a new month, under new rules, or when derived/ is missing.
+ * 0. Is there anything to build? Only in a new week (from Monday), under new rules, or when derived/ is missing.
  * ------------------------------------------------------------------ */
 const published = readJsonIf(path.join(DERIVED_DIR, 'index.json'));
 if (process.env[C.FLAGS.refresh] !== '1' && published && published.rulesVersion === C.DERIVED_RULES_VERSION) {
@@ -59,7 +59,7 @@ if (process.env[C.FLAGS.refresh] !== '1' && published && published.rulesVersion 
     process.exit(KEEP_PUBLISHED);
   }
   if (published.refreshedIn === stamp()) {
-    console.log(`derived/ built in ${published.refreshedIn}: next refresh next month (${C.FLAGS.refresh}=1 to rebuild now).`);
+    console.log(`derived/ built for the week of ${published.refreshedIn}: next refresh next Monday (${C.FLAGS.refresh}=1 to rebuild now).`);
     process.exit(KEEP_PUBLISHED);
   }
 }
