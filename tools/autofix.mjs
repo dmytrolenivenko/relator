@@ -63,7 +63,7 @@ function autofixIssues() {
 }
 
 /**
- * In the daily job, after its data step: a script that passed today re-arms the bot (rule A6). The stop-sign issue of every script
+ * In the daily job, after its data step, on a run started by hand on release only (the workflow decides): a script that passed re-arms the bot (rule A6). The stop-sign issue of every script
  * not named in .data-skipped.md is retitled "Autofix re-armed: <script>", which is what lifts the stop, then commented and closed
  * if it is still open. No report (the run stopped before writing it) re-arms nothing.
  */
@@ -76,7 +76,7 @@ function closePassed() {
     const n = String(i.number);
     const r = gh(['issue', 'edit', n, '--title', rearmedTitle(i.title)]);
     if (r.status !== 0) { console.log(`Could not re-arm #${n}: ${i.title}`); continue; }
-    const comment = `The script passed in the daily run of ${new Date().toISOString().slice(0, 10)}: the bot is armed again, and tries once if it fails. Closed automatically.`;
+    const comment = `The script passed in the run started by hand on release on ${new Date().toISOString().slice(0, 10)}: the bot is armed again, and tries once if it fails. Closed automatically.`;
     if (i.state === 'OPEN') gh(['issue', 'close', n, '--comment', comment]); else gh(['issue', 'comment', n, '--body', comment]);
     console.log(`Re-armed #${n}: ${i.title}`);
   }
@@ -93,13 +93,13 @@ function pick() {
     const fix = recentFix(log, script);
     if (fix) { out('script', script); out('action', 'revert'); out('revert', fix.sha); console.log(`${script} fails again after the bot fix ${fix.sha.slice(0, 7)} (${fix.subject}): revert it.`); return; }
   }
-  // A6: one attempt. A script the bot stopped on before (an issue, open or closed) gets no new try, until it passes in a daily run
+  // A6: one attempt. A script the bot stopped on before (an issue, open or closed) gets no new try, until a run started by hand on release passes
   // (close-passed re-arms it); closing the issue by hand does not. Another failing script is its own attempt. Unreadable issues = no try.
   const issues = autofixIssues();
   if (!issues) { out('action', 'none'); console.log('Could not read the issues, so not trying: not trying is the safe answer.'); return; }
   for (const { script, why } of candidates) {
     const stop = blockingIssue(issues, script);
-    if (stop) { console.log(`${script}: the bot already tried and stopped (issue #${stop.number}, ${stop.state ?? 'open'}: ${stop.title}). No new try until the script passes in a daily run.`); continue; }
+    if (stop) { console.log(`${script}: the bot already tried and stopped (issue #${stop.number}, ${stop.state ?? 'open'}: ${stop.title}). No new try until you have fixed it and run the daily job by hand on release and it passed.`); continue; }
     out('script', script);
     fs.writeFileSync(path.join(DIR, 'prompt.md'), buildPrompt({ script, why, section: reportSection(read(path.join(IN, '.data-changes.md')), script) }));
     out('base', git('rev-parse', 'HEAD').trim());

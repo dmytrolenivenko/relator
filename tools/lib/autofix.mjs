@@ -16,10 +16,11 @@
  *   A6  One attempt per failure. The bot fixes, the daily job runs again; the script fails again within 48 hours → the fix is
  *       reverted and the bot STOPS for that script. Same when the bot gave up (the rails failed twice) or could not push: it
  *       stops. An issue "Autofix gave up | reverted | could not push | could not revert: <script>", open or closed, is the stop
- *       sign, and nothing re-arms it but the script passing in a daily run (tools/autofix.mjs close-passed retitles it "Autofix
- *       re-armed: <script>" and closes it). Closing it by hand does not. A person fixes the script and runs the daily job by
- *       hand (workflow_dispatch); if the script passes, the bot is armed again. No timer. If the issues cannot be read the bot
- *       does not try: not trying is the safe answer.
+ *       sign, and nothing re-arms it but a run of the daily job STARTED BY HAND on release (workflow_dispatch, not the bot's own
+ *       re-run) in which the script passes: tools/autofix.mjs close-passed then retitles the issue "Autofix re-armed: <script>"
+ *       and closes it. Closing it by hand does not, and neither does a scheduled run passing. After a stop a person fixes the
+ *       script locally, commits to release, and runs the job by hand; if it succeeds, the bot is automatic again. No timer. If
+ *       the issues cannot be read the bot does not try: not trying is the safe answer.
  *   A7  The lines a fix adds may not reach for processes, the network, the environment or dynamic code, and a fix adds at most
  *       MAX_ADDED_LINES lines. Checked by the rails job and again by the push job, on git's own diff.
  */
@@ -49,7 +50,7 @@ export function failingScripts(skipped) {
 }
 
 // A6: the issues that mean "the bot stopped for this script", open OR closed: closing one by hand does not lift the stop. What
-// lifts it is the title (rearmedTitle), changed only by a daily run in which the script passed. The titles are written by the
+// lifts it is the title (rearmedTitle), changed only by a run started by hand on release in which the script passed. The titles are written by the
 // autofix-push job.
 const STOP_TITLE = /^Autofix (?:gave up|reverted|could not push|could not revert): ([\w-]+\.mjs)$/;
 

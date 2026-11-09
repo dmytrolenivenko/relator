@@ -35,6 +35,10 @@ on:
         description: "AI summaries, first fill: every initiative with a text (about 2,300), in one Message Batch (half price; waits up to ~3 h). Daily runs do not need it"
         type: boolean
         default: false
+      autofix_rerun:
+        description: "Set only by the autofix bot, which starts a run after pushing a fix. Never tick it: a run you start by hand on release is what arms the bot again"
+        type: boolean
+        default: false
   # release = the live site: a merge master → release goes live. The job's own data commit does not
   # trigger this (pushes made with GITHUB_TOKEN never start workflows), so there is no loop.
   push:
@@ -241,10 +245,13 @@ jobs:
           if [ -s .data-changes.md ]; then echo; echo "What changed in the official files:"; cat .data-changes.md; fi
           exit 1
 
-      # A script that passed today re-arms the autofix bot: its "Autofix gave up | reverted | …" issue, open or closed, is retitled and closed
-      # (tools/lib/autofix.mjs rule A6). Also on a run started by hand. Runs whether or not step 10 failed (another script may have), and never changes the job's result.
-      - name: 'Re-arm the autofix bot for the scripts that passed'
-        if: ${{ always() && !inputs.skip_data }}
+      # Arms the autofix bot again (tools/lib/autofix.mjs rule A6), and only here: a run STARTED BY HAND on release (Run workflow, branch
+      # release), in which a script passed. Its "Autofix gave up | reverted | …" issue, open or closed, is retitled and closed. A
+      # scheduled run, a push, a run on another branch, or the bot's own re-run (autofix_rerun) never re-arms it: after a stop, a person
+      # fixes the script locally, commits to release, and runs the job by hand. Runs whether or not step 10 failed (another script
+      # may have), and never changes the job's result.
+      - name: 'Re-arm the autofix bot for the scripts that passed (manual run on release only)'
+        if: ${{ always() && !inputs.skip_data && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/release' && !inputs.autofix_rerun }}
         continue-on-error: true
         run: node tools/autofix.mjs close-passed
         env:
@@ -577,7 +584,7 @@ jobs:
             MASTER="NOT on master (conflict, failed fetch or refused push): apply it by hand"
           fi
           echo "MASTER=$MASTER" >> "$GITHUB_ENV"
-          gh workflow run deploy-prod.yml --ref release
+          gh workflow run deploy-prod.yml --ref release -f autofix_rerun=true
 
       - name: 'F · Revert the bot fix that failed again'
         id: revert
@@ -609,14 +616,14 @@ jobs:
               if [ "${{ steps.push.outcome }}" = success ]; then
                 TITLE="Autofix fixed: $AUTOFIX_SCRIPT"; LINE="The bot fixed $S in round ${{ steps.which.outputs.round }} and pushed it to release (${FIX:0:7}), $MASTER. The daily job was started again."
               else
-                TITLE="Autofix could not push: $AUTOFIX_SCRIPT"; LINE="A fix for $S passed every rail but was not pushed (see the run). The page keeps yesterday's data. The bot makes one attempt only: it will not try again until the script has passed in a daily run: after fixing it, run the daily job by hand (Actions, Deploy PROD, Run workflow). Closing this issue does not re-arm the bot; the passing run retitles and closes it."
+                TITLE="Autofix could not push: $AUTOFIX_SCRIPT"; LINE="A fix for $S passed every rail but was not pushed (see the run). The page keeps yesterday's data. The bot makes one attempt only: it will not try again until you have fixed the script yourself (locally, commit to release) and run the daily job BY HAND on release (Actions, Deploy PROD, Run workflow, branch release) and the script passed. That run arms the bot again and retitles and closes this issue; closing it by hand does not."
               fi ;;
-            gave-up) TITLE="Autofix gave up: $AUTOFIX_SCRIPT"; LINE="The bot could not fix $S in two rounds: nothing was pushed, the page keeps yesterday's data. The bot makes one attempt only: it will not try again until the script has passed in a daily run: after fixing it, run the daily job by hand (Actions, Deploy PROD, Run workflow). Closing this issue does not re-arm the bot; the passing run retitles and closes it." ;;
+            gave-up) TITLE="Autofix gave up: $AUTOFIX_SCRIPT"; LINE="The bot could not fix $S in two rounds: nothing was pushed, the page keeps yesterday's data. The bot makes one attempt only: it will not try again until you have fixed the script yourself (locally, commit to release) and run the daily job BY HAND on release (Actions, Deploy PROD, Run workflow, branch release) and the script passed. That run arms the bot again and retitles and closes this issue; closing it by hand does not." ;;
             revert)
               if [ "${{ steps.revert.outcome }}" = success ]; then
-                TITLE="Autofix reverted: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix, so the fix was reverted on release ($MASTER). The page keeps yesterday's data: fix it by hand. The bot has stopped for this script: it will not try again until the script has passed in a daily run: after fixing it, run the daily job by hand (Actions, Deploy PROD, Run workflow). Closing this issue does not re-arm the bot; the passing run retitles and closes it."
+                TITLE="Autofix reverted: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix, so the fix was reverted on release ($MASTER). The page keeps yesterday's data: fix it by hand. The bot has stopped for this script: it will not try again until you have fixed the script yourself (locally, commit to release) and run the daily job BY HAND on release (Actions, Deploy PROD, Run workflow, branch release) and the script passed. That run arms the bot again and retitles and closes this issue; closing it by hand does not."
               else
-                TITLE="Autofix could not revert: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix (${REVERT:0:7}) and the revert did not go through (see the run). Revert it by hand. The bot has stopped for this script until it has passed in a daily run (run the daily job by hand after fixing it); closing this issue does not re-arm it."
+                TITLE="Autofix could not revert: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix (${REVERT:0:7}) and the revert did not go through (see the run). Revert it by hand. The bot has stopped for this script until you have fixed it yourself and run the daily job by hand on release (Actions, Deploy PROD, Run workflow, branch release) and it passed; closing this issue does not re-arm it."
               fi ;;
           esac
           {
