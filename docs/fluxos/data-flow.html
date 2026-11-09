@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, twice a day (05:00 and 13:00 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or monthly paths: the derived pages (monthly), the R2 archive, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
+    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, twice a day (05:00 and 13:00 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or monthly paths: the derived pages (monthly), the day's numbers in R2, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -252,13 +252,13 @@ html.mapfull .tools { display: none; }
       <h2>From a file on parlamento.pt to the Fonte panel</h2>
       <ol class="steps">
         <li><b>Find the file.</b> The daily job (05:00 and 13:00 UTC) runs <code>run.mjs</code>. For Parliament it reads the dataset page and takes the newest legislature folder; for dados.gov.pt it asks the API for a dataset by its pinned id. A file address is never typed.</li>
-        <li><b>Download it once.</b> <code>download()</code> paces requests, retries, and caches the bytes for the run. If the site is down, the file the published data already cites is read again from <code>raw/</code> or from R2, and checked against its SHA-256.</li>
+        <li><b>Download it once.</b> <code>download()</code> paces requests, retries, and caches the bytes for the run. If the site is down and the file the published data cites is still in <code>raw/</code> (a local run), it is read again and checked against its SHA-256; on CI there is no <code>raw/</code>, so the step keeps its published data.</li>
         <li><b>Take a receipt.</b> The bytes are kept untouched under their fingerprint; the receipt holds the URL, size, time and SHA-256.</li>
         <li><b>Parse by fixed rules.</b> One script per source reads named fields and writes JSON where every value is <code>{ value, src }</code>. A shape it does not know stops the step; it never publishes a guess.</li>
         <li><b>Stage, check, swap.</b> Everything goes to <code>.data-next</code>. If the receipts and the legislature agree, the folder replaces <code>web/public/data</code> in one move.</li>
-        <li><b>Archive.</b> New official files go to the locked R2 bucket, each read back and checked; <code>archive.json</code> says where each one lives.</li>
+        <li><b>Save the day's numbers.</b> On a day the data changed, <code>history.mjs</code> puts <code>history/&lt;date&gt;.json</code> (the day's numbers, pulse) in the locked R2 bucket. The full data stays in git.</li>
         <li><b>Build and deploy.</b> Angular builds, the sitemap and per-page HTML are written, and <code>wrangler deploy</code> publishes static files plus a Worker for <code>/api/*</code>.</li>
-        <li><b>Show it.</b> The browser loads our JSON, never an official source. A card has a "Fonte" button: the panel shows the file, field, rule, hash and our archived copy.</li>
+        <li><b>Show it.</b> The browser loads our JSON, never an official source. A card has a "Fonte" button: the panel shows the file, field, rule, hash and the link to the official file.</li>
       </ol>
     </section>
 
@@ -271,9 +271,9 @@ html.mapfull .tools { display: none; }
           <tr><td>Source file (parlamento.pt)</td><td>Initiative <code>Projeto de Lei 000/XVII</code>, title "Example title", phase "Votação na generalidade", result "Aprovado", line <code>detalhe</code>: "A Favor: PARTY-A, PARTY-B; Contra: PARTY-C"</td></tr>
           <tr><td>Receipt (fetch)</td><td><code>id: ar-iniciativas</code>, <code>fileName: Iniciativas…_json.txt</code>, <code>sha256: 9f2c…</code>, <code>copy: data/raw/9f2c1a7e03bd-…</code>, <code>fetchedAt: 2026-11-09T05:07Z</code></td></tr>
           <tr><td><code>votes.json</code> (parse)</td><td><code>result: { value: "Aprovado", src: { source: "ar-iniciativas:9f2c1a7e03bd", field: "IniEventos[].Votacao[].resultado" } }</code>; the vote line: PARTY-A and PARTY-B in favour, PARTY-C against, read by the rule "a party's position is the column where its acronym appears without a number"</td></tr>
-          <tr><td>After the swap</td><td>The same file under <code>web/public/data/</code>, and the raw copy uploaded to <code>arquivo.relator.pt/original/2026-11-09/ar-iniciativas/9f2c1a7e03bd-…</code></td></tr>
+          <tr><td>After the swap</td><td>The same file under <code>web/public/data/</code>, committed to git when the data changed; the raw copy stays only in local <code>raw/</code></td></tr>
           <tr><td>Browser</td><td><code>VotesService</code> loads <code>data/votes.json</code>; <code>ProvenanceService</code> registers <code>sources[]</code>; <code>vote-card</code> shows "Aprovado" and a "Fonte" button</td></tr>
-          <tr><td>Fonte panel</td><td>"Assembleia da República · Iniciativas", the field name, the rule text, "verificado a 09-11-2026", the SHA-256 with a copy button, a link to the official page and "A nossa cópia"</td></tr>
+          <tr><td>Fonte panel</td><td>"Assembleia da República · Iniciativas", the field name, the rule text, "verificado a 09-11-2026", the SHA-256 with a copy button, and a link to the official file</td></tr>
         </tbody></table></div>
     </section>
 
@@ -281,11 +281,11 @@ html.mapfull .tools { display: none; }
       <div class="kicker">Where it stops</div>
       <h2>Guards, fallbacks, what the visitor sees</h2>
       <ul class="plain">
-        <li><b>Site unreachable.</b> The script exits 4. For AR datasets, the TC register and the glossary the last copy is used (checked by SHA-256); otherwise the step keeps its published output. The visitor sees yesterday's data; the job turns red after the deploy.</li>
+        <li><b>Site unreachable.</b> The script exits 4. For AR datasets, the TC register and the glossary a local run uses the last copy in <code>raw/</code> (checked by SHA-256); on CI, and for the rest, the step keeps its published output. The visitor sees yesterday's data; the job turns red after the deploy.</li>
         <li><b>File changed shape.</b> The script exits 1. A required step with no published copy stops the whole run (the site keeps its last data); an optional one is skipped and listed.</li>
         <li><b>Receipt missing or two legislatures.</b> <code>assertReceipts</code> and the legislature check stop before the swap.</li>
         <li><b>Odd but readable data.</b> Published with a flag; <code>flags.json</code> makes the site show a notice and a GitHub issue is opened. <code>accept_data_drop</code> clears it.</li>
-        <li><b>Archive upload fails.</b> <code>archive.mjs</code> stops, nothing links to a missing file; the committed data is put back and the code is still deployed.</li>
+        <li><b>History upload fails.</b> <code>history.mjs</code> is step 5 with <code>continue-on-error</code>: the commit and the deploy go on, with the committed <code>history.json</code>.</li>
         <li><b>Derived pages missing.</b> Step 6b fails before the build: no deploy rather than a site without company pages.</li>
         <li><b>Worker error.</b> The event is dropped, the page is not affected (always 204).</li>
         <li><b>A test fails.</b> <code>npm test</code> is step 1: nothing is downloaded or deployed.</li>
@@ -298,8 +298,8 @@ html.mapfull .tools { display: none; }
       <ul class="plain">
         <li>The proposed backend in <code>docs/arquitetura.md</code> §4-9 is <b>not built</b>. Today there is no API, no database and no server-side read of any dataset: only static files and the two <code>/api</code> POST endpoints.</li>
         <li>Nothing reads the Analytics Engine back in this repo; the counts and feedback lines are read in Cloudflare. The 3-month retention is marked <code>VERIFY</code> in <code>wrangler.jsonc</code>.</li>
-        <li>SIOE leaves no raw copy, so its receipt has no archived file to compare with.</li>
-        <li>Initiative text PDFs (<code>ar-texto-*</code>) are not archived; only parlamento.pt holds them.</li>
+        <li>SIOE leaves no raw copy (<code>copy: ''</code>): its receipt has only the fingerprint.</li>
+        <li>No copy of any official file is published: the receipt links only to the official file. A file the site has replaced can no longer be downloaded in its old version.</li>
         <li>The Diário da República RSS, Tribunal de Contas, DGAL and the rest of <code>fontes.md</code> §3-4 are not read by any script yet, so they are not drawn.</li>
         <li><code>agenda/perfis.json</code> is built but no screen uses it; daily numbers (pulse) are saved in R2 history but no screen shows them.</li>
         <li>The monthly derived refresh is tied to the GitHub Actions cache; a cold cache means a full rebuild from the BASE zips.</li>
@@ -406,7 +406,7 @@ const FLOW = {
    "row": 2,
    "t": "parlamento.pt · initiative text PDFs",
    "s": "law.link of each initiative",
-   "tip": "<p>The official text of a law, as Parliament serves it (always a PDF). The link comes from the Iniciativas file. Only <code>tools/resumos.mjs</code> downloads them, with the same <code>download()</code>, and keeps each one as receipt <code>ar-texto-&lt;id&gt;</code>.</p><p><b>Rule:</b> these receipts are not copied to R2 (<code>NOT_ARCHIVED = /^ar-texto-/</code> in <code>archive.mjs</code>): the text stays only on parlamento.pt.</p>"
+   "tip": "<p>The official text of a law, as Parliament serves it (always a PDF). The link comes from the Iniciativas file. Only <code>tools/resumos.mjs</code> downloads them, with the same <code>download()</code>, and keeps each one as receipt <code>ar-texto-&lt;id&gt;</code>.</p><p><b>Rule:</b> like every official file, the text is not copied anywhere: it stays only on parlamento.pt.</p>"
   },
   {
    "id": "tc",
@@ -560,7 +560,7 @@ const FLOW = {
    "t": "official.mjs · fetchOrKept()",
    "s": "site down → last copy, checked by SHA-256",
    "src": "tools/lib/official.mjs:311",
-   "tip": "<p>Wraps the fetch for the Parliament datasets, the TC register and the glossary. When the site is unreachable it reads the copy the published data already cites: <code>raw/</code> first, else the archive URL from <code>archive.json</code>, and checks the bytes against the receipt's SHA-256 before using them. A mark in <code>.data-cache/kept-&lt;id&gt;.json</code> makes every later script of the run use the same copy.</p><p><b>Visible:</b> run.mjs lists it. A copy up to 7 days old is a warning; older turns the job red after the deploy. The 13:00 run asks the site again. <b>Gotcha:</b> the BASE, budget, funds and tender scripts call <code>download()</code> directly, so for them an outage means exit 4 and the step keeps its published output.</p>"
+   "tip": "<p>Wraps the fetch for the Parliament datasets, the TC register and the glossary. When the site is unreachable it reads the copy the published data already cites, only from local <code>raw/</code>, and checks the bytes against the receipt's SHA-256 before using them. On CI there is no <code>raw/</code>: the step exits UNREACHABLE and <code>run.mjs</code> keeps its published data. A mark in <code>.data-cache/kept-&lt;id&gt;.json</code> makes every later script of the run use the same copy.</p><p><b>Visible:</b> run.mjs lists it. A copy up to 7 days old is a warning; older turns the job red after the deploy. The 13:00 run asks the site again. <b>Gotcha:</b> the BASE, budget, funds and tender scripts call <code>download()</code> directly, so for them an outage means exit 4 and the step keeps its published output.</p>"
   },
   {
    "id": "p-run",
@@ -642,7 +642,7 @@ const FLOW = {
    "t": "derived.mjs",
    "s": "company pages, Agenda, Barómetro (monthly)",
    "src": "tools/derived.mjs:68",
-   "tip": "<p>From the BASE zips (contracts 2022-2026, modifications), PRR/PT2030, SIOE and CNE it builds 60 000-odd small JSON files in <code>web/public/derived/</code>: <code>barometro.json</code>, <code>entidades/&lt;NNN&gt;.json</code>, <code>agenda/</code>, <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. Only <code>derived-sources.json</code> (the receipts of the zips) goes to the data folder, so their raw copies are kept and archived.</p><p><b>Monthly:</b> exits 3 when this month is already built (<code>VP_DERIVED_REFRESH=1</code> forces it). The EU funds stage can fail alone: the pages are built without funds and the job turns red.</p>",
+   "tip": "<p>From the BASE zips (contracts 2022-2026, modifications), PRR/PT2030, SIOE and CNE it builds 60 000-odd small JSON files in <code>web/public/derived/</code>: <code>barometro.json</code>, <code>entidades/&lt;NNN&gt;.json</code>, <code>agenda/</code>, <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. Only <code>derived-sources.json</code> (the receipts of the zips) goes to the data folder, so their raw copies are kept and the site shows their receipts.</p><p><b>Monthly:</b> exits 3 when this month is already built (<code>VP_DERIVED_REFRESH=1</code> forces it). The EU funds stage can fail alone: the pages are built without funds and the job turns red.</p>",
    "links": [
     [
      "Dinheiro flow",
@@ -726,7 +726,7 @@ const FLOW = {
    "t": "deploy-prod.yml · daily job",
    "s": "cron 05:00 + 13:00 UTC · push to release",
    "src": ".github/workflows/deploy-prod.yml:16",
-   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code> then <code>archive.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. The 13:00 run is a catch-up: it asks again any site that was down in the morning. The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
+   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. The 13:00 run is a catch-up: it asks again any site that was down in the morning. The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
    "links": [
     [
      "Run and deploy flow",
@@ -742,7 +742,7 @@ const FLOW = {
    "t": ".data-next/",
    "s": "staging folder for the whole run",
    "src": "tools/run.mjs:88",
-   "tip": "<p>Every script writes here, never into <code>web/public/data</code>. Later scripts read earlier outputs from here, so the run is one consistent set. Before the swap <code>run.mjs</code> checks that every value's receipt is in its own file (<code>assertReceipts</code>), that the whole run is one legislature, and that a file whose data did not change keeps its previous raw copy as receipt (so nothing new is archived).</p><p>Flags from parties, votes, deputies, glossary and deputy files are gathered into <code>flags.json</code>.</p>"
+   "tip": "<p>Every script writes here, never into <code>web/public/data</code>. Later scripts read earlier outputs from here, so the run is one consistent set. Before the swap <code>run.mjs</code> checks that every value's receipt is in its own file (<code>assertReceipts</code>), that the whole run is one legislature, and that a file whose data did not change keeps its previous receipt (so the data does not count as changed).</p><p>Flags from parties, votes, deputies, glossary and deputy files are gathered into <code>flags.json</code>.</p>"
   },
   {
    "id": "o-data",
@@ -752,7 +752,7 @@ const FLOW = {
    "t": "web/public/data/*.json",
    "s": "votes, parties, budget, concursos … + receipts",
    "src": "tools/run.mjs:323",
-   "tip": "<p>The swap: <code>raw/</code> is moved across, the live folder becomes <code>.data-prev</code>, <code>.data-next</code> becomes <code>data/</code>; if the second move fails the first is undone. Raw copies no receipt points to are then deleted. <code>changed</code> is written to <code>$GITHUB_OUTPUT</code>: only a real change is committed to git (a day with only new check times is deployed, not committed).</p><p><b>Files:</b> <code>votes.json</code>, <code>parties.json</code>, <code>deputies.json</code>, <code>activity.json</code>, <code>percurso.json</code>, <code>budget.json</code>, <code>concursos.json</code>, <code>influencia.json</code>, <code>glossary.json</code>, <code>resumos.json</code>, <code>archive.json</code>, <code>history.json</code>, <code>flags.json</code> (only when flagged) and <code>deputados/</code>.</p>"
+   "tip": "<p>The swap: <code>raw/</code> is moved across, the live folder becomes <code>.data-prev</code>, <code>.data-next</code> becomes <code>data/</code>; if the second move fails the first is undone. Raw copies no receipt points to are then deleted. <code>changed</code> is written to <code>$GITHUB_OUTPUT</code>: only a real change is committed to git (a day with only new check times is deployed, not committed).</p><p><b>Files:</b> <code>votes.json</code>, <code>parties.json</code>, <code>deputies.json</code>, <code>activity.json</code>, <code>percurso.json</code>, <code>budget.json</code>, <code>concursos.json</code>, <code>influencia.json</code>, <code>glossary.json</code>, <code>resumos.json</code>, <code>history.json</code>, <code>flags.json</code> (only when flagged) and <code>deputados/</code>.</p>"
   },
   {
    "id": "o-raw",
@@ -762,7 +762,7 @@ const FLOW = {
    "t": "web/public/data/raw/",
    "s": "<sha12>-<file>, locked copies",
    "src": "tools/lib/official.mjs:18",
-   "tip": "<p>The untouched official bytes, named by fingerprint. Not committed and left out of the site build. They are what <code>archive.mjs</code> uploads and what <code>fetchOrKept</code> falls back to. A fresh CI machine has only the copies it downloaded that run; the rest come from R2.</p>"
+   "tip": "<p>The untouched official bytes, named by fingerprint. Not committed and left out of the site build. They are what <code>fetchOrKept</code> falls back to when a site is unreachable. Never uploaded anywhere. A fresh CI machine has only the copies it downloaded that run, so there an unreachable site fails the step.</p>"
   },
   {
    "id": "o-derived",
@@ -772,17 +772,17 @@ const FLOW = {
    "t": "web/public/derived/",
    "s": "~235 MB · not committed · monthly cache",
    "src": "tools/derived-key.mjs:15",
-   "tip": "<p>Built from the BASE zips once a month and kept in the GitHub Actions cache, key <code>derived-v&lt;DERIVED_RULES_VERSION&gt;-&lt;YYYY-MM&gt;</code>. A hit downloads nothing; a miss (new month, new rules, evicted entry) rebuilds it; <code>restore-keys: derived-v</code> falls back to the newest older build.</p><p><b>Stop:</b> step 6b of the workflow fails the job before the build if <code>derived/index.json</code> or <code>barometro.json</code> is missing: better no deploy than a site without its company pages. Never archived to R2 (only the zips' receipts are).</p>"
+   "tip": "<p>Built from the BASE zips once a month and kept in the GitHub Actions cache, key <code>derived-v&lt;DERIVED_RULES_VERSION&gt;-&lt;YYYY-MM&gt;</code>. A hit downloads nothing; a miss (new month, new rules, evicted entry) rebuilds it; <code>restore-keys: derived-v</code> falls back to the newest older build.</p><p><b>Stop:</b> step 6b of the workflow fails the job before the build if <code>derived/index.json</code> or <code>barometro.json</code> is missing: better no deploy than a site without its company pages. Never sent to R2.</p>"
   },
   {
-   "id": "o-archive",
+   "id": "o-history",
    "type": "script",
    "lane": "out",
    "row": 6,
-   "t": "archive.mjs · history.mjs",
-   "s": "R2 upload · archive.json · history/",
-   "src": "tools/archive.mjs:126",
-   "tip": "<p><code>archive.mjs</code> lists every official file and logo cited by <code>data/**.json</code>. A file already in the bucket under any day is skipped. Otherwise the local copy must match the SHA-256 in its receipt, then it is uploaded create-only as <code>original/&lt;day&gt;/&lt;source id&gt;/&lt;sha12&gt;-&lt;file&gt;</code> with a signed request (<code>lib/s3.mjs</code>, SigV4, no dependency), read back from the public address and checked again. Only then it writes <code>archive.json</code>. Any failure stops here, so the site never links to a missing file.</p><p><code>history.mjs</code> saves, on days the data changed, the manifest <code>history/&lt;date&gt;.json</code> plus each file once by fingerprint, and the day's numbers (pulse). Secrets: <code>VP_R2_ACCESS_KEY_ID</code>, <code>VP_R2_SECRET_ACCESS_KEY</code>.</p>"
+   "t": "history.mjs",
+   "s": "history/<date>.json (números do dia, pulse)",
+   "src": "tools/history.mjs:82",
+   "tip": "<p>On a day the data changed, reads the files in <code>lib/history-files.mjs</code>, computes the day's numbers (<code>lib/pulse.mjs</code>) and uploads one small file, create-only, with a signed request (<code>lib/s3.mjs</code>, SigV4, no dependency): <code>history/&lt;date&gt;.json</code> = <code>{ date, savedAt, commit, format: 3, missing, pulse }</code>. The first run of a day wins. The full data of the day is not uploaded: it is in git.</p><p>Every run then rewrites <code>history.json</code>, the list of saved days, read from the bucket. Step 5 of the job, <code>continue-on-error</code>. Secrets: <code>VP_R2_ACCESS_KEY_ID</code>, <code>VP_R2_SECRET_ACCESS_KEY</code>.</p>"
   },
   {
    "id": "o-r2",
@@ -790,9 +790,9 @@ const FLOW = {
    "lane": "out",
    "row": 7,
    "t": "Cloudflare R2 · relator-arquivo",
-   "s": "arquivo.relator.pt · locked, no overwrite or delete",
-   "src": "tools/archive.config.json:3",
-   "tip": "<p>The permanent archive: a bucket with a lock rule (objects cannot be overwritten or deleted) and a public address. <code>original/</code> holds every official file the site ever used; <code>history/</code> holds what the site showed on each changed day. The endpoint, bucket name and public URL are not secret and live in <code>tools/archive.config.json</code>.</p>"
+   "s": "history/ only · locked, no overwrite or delete",
+   "src": "tools/r2.config.json:3",
+   "tip": "<p>A bucket with a lock rule (objects cannot be overwritten or deleted) and a public address. Today it receives only <code>history/&lt;date&gt;.json</code>, the day's numbers. Older days keep their format 2/1 contents; the old <code>original/</code> copies are no longer written or linked. The endpoint, bucket name and public URL are not secret and live in <code>tools/r2.config.json</code>.</p>"
   },
   {
    "id": "o-build",
@@ -859,10 +859,10 @@ const FLOW = {
    "type": "cs",
    "lane": "app",
    "row": 10,
-   "t": "provenance.service.ts · archive.service.ts",
-   "s": "receipts by id:sha12 · archive.json",
+   "t": "provenance.service.ts",
+   "s": "receipts by id:sha12",
    "src": "web/src/app/core/provenance/provenance.service.ts:53",
-   "tip": "<p><code>ProvenanceService</code> keeps every receipt registered by a loader (same id = same bytes; the earliest download wins) and the one the reader opened. <code>ArchiveService</code> loads <code>data/archive.json</code> once and maps a SHA-256 to its permanent URL; with no <code>archive.json</code> no archive link is shown, rather than a link that might be dead.</p>"
+   "tip": "<p><code>ProvenanceService</code> keeps every receipt registered by a loader (same id = same bytes; the earliest download wins) and the one the reader opened.</p>"
   },
   {
    "id": "a-derived",
@@ -901,9 +901,9 @@ const FLOW = {
    "row": 10,
    "end": true,
    "t": "receipt-panel.component.ts",
-   "s": "Fonte panel: file, field, rule, SHA-256, our copy",
+   "s": "Fonte panel: file, field, rule, SHA-256, official link",
    "src": "web/src/app/core/provenance/receipt-panel.component.ts:144",
-   "tip": "<p>One panel for the whole site (mounted in <code>app.component.ts</code>). It lists the official file behind each value: name, \"verificado a\" date, the <code>sha256</code> with a copy button, a link to the official page and, from <code>archive.json</code>, \"A nossa cópia\" on <code>arquivo.relator.pt</code>. The reader can download either file and compare the hash.</p><p>This is where the flow ends: the number on screen is traceable to bytes at the source.</p>"
+   "tip": "<p>One panel for the whole site (mounted in <code>app.component.ts</code>). It lists the official file behind each value: name, \"verificado a\" date, the <code>sha256</code> with a copy button, and a link to the official file. The reader can download it and compare the hash.</p><p>This is where the flow ends: the number on screen is traceable to bytes at the source.</p>"
   },
   {
    "id": "u-vota",
@@ -1049,14 +1049,6 @@ const FLOW = {
    }
   ],
   [
-   "e-assets",
-   "a-prov",
-   "GET data/archive.json",
-   {
-    "step": 10
-   }
-  ],
-  [
    "a-votes",
    "u-card",
    "VotesFile (votes + sources[])",
@@ -1079,13 +1071,13 @@ const FLOW = {
    "items: label, value, src",
    {
     "step": 12,
-    "note": "The visitor taps \"Fonte\": the panel shows the file, field, rule, SHA-256 and our archived copy."
+    "note": "The visitor taps \"Fonte\": the panel shows the file, field, rule, SHA-256 and the official link."
    }
   ],
   [
    "a-prov",
    "u-panel",
-   "receipt + archive URL by sha256",
+   "receipt by id:sha12",
    {
     "step": 12
    }
@@ -1277,39 +1269,26 @@ const FLOW = {
   ],
   [
    "o-data",
-   "o-archive",
-   "receipts (sources[])"
+   "o-history",
+   "the day's files (lib/history-files.mjs)"
   ],
   [
-   "o-raw",
-   "o-archive",
-   "raw copies to upload"
-  ],
-  [
-   "o-archive",
+   "o-history",
    "o-r2",
-   "original/<day>/<id>/<sha12>-<file>; history/",
+   "history/<date>.json (pulse)",
    {
     "async": true
    }
   ],
   [
-   "o-archive",
+   "o-history",
    "o-data",
-   "archive.json, history.json"
+   "history.json"
   ],
   [
    "o-ci",
    "o-build",
    "npm --prefix web run build"
-  ],
-  [
-   "o-r2",
-   "u-panel",
-   "\"A nossa cópia\" link",
-   {
-    "async": true
-   }
   ],
   [
    "e-assets",

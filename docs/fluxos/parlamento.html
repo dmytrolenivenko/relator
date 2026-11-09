@@ -225,7 +225,7 @@ html.mapfull .tools { display: none; }
 <!-- @@HEADER -->
   <div class="meta">Relator.pt · scope: system — Parlamento (votes, parties, deputies, glossary) · commit d9c1446 · generated 2026-11-09</div>
   <h1>How Parliament's official files become the Parlamento pages</h1>
-  <p class="lede">It starts at the open-data folder pages on parlamento.pt and the Tribunal Constitucional party register, and ends at the screens under <code>/parlamento</code>, <code>/tema</code>, <code>/vota-tu</code> and the home page. Every box is a real file. The steps on the left follow one day's build and then one visit to the site; click a box to trace what feeds it and what it feeds, and click the small <b><i>i</i></b> to read what it does. The run around these scripts (receipts, archive, deploy) has <a href="job-diario.html">its own page</a>.</p>
+  <p class="lede">It starts at the open-data folder pages on parlamento.pt and the Tribunal Constitucional party register, and ends at the screens under <code>/parlamento</code>, <code>/tema</code>, <code>/vota-tu</code> and the home page. Every box is a real file. The steps on the left follow one day's build and then one visit to the site; click a box to trace what feeds it and what it feeds, and click the small <b><i>i</i></b> to read what it does. The run around these scripts (receipts, history, deploy) has <a href="job-diario.html">its own page</a>.</p>
 <!-- /@@HEADER -->
 
   <div id="errors"></div>
@@ -355,7 +355,7 @@ Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
       <h2>What is still open</h2>
       <ul class="plain">
         <li><code>percurso.json</code> in the committed data (31 Oct) has no committee votes, rapporteurs or joint initiatives, <code>plenario.json</code> and <code>deputados/respostas*.json</code> do not exist yet, and most initiatives have no AI summary yet (first fill: <code>resumos_batch</code> on a manual run). The code for all of them is in place; the screens show nothing of them until a run writes the files.</li>
-        <li><code>history.json</code> is written, but no screen reads it for statistics yet (Sobre → Histórico lists the archive). The statistics roadmap was cut on 21 Oct 2026.</li>
+        <li><code>history.json</code> is written, but no screen reads it for statistics yet. The statistics roadmap was cut on 21 Oct 2026.</li>
         <li>Left on purpose (<code>docs/notas/auditoria.md</code>): <code>shared.json</code> (3.8 MB) is loaded on every deputy page; official <code>http://</code> links are kept as the source gives them.</li>
         <li><code>deputados/&lt;id&gt;.json</code> is fetched on each visit to a deputy page and not cached between deputies.</li>
         <li>Not traced here: the <code>fonte</code> chip and receipt panel beyond the registration each service does, and the prerendered HTML of each page (<code>tools/prerender.mjs</code>, <code>core/seo-text.ts</code>): see <a href="job-diario.html">Run and deploy</a>.</li>
@@ -370,7 +370,7 @@ Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
           <li><b>Parlamento: votes, parties, deputies</b> (this page)</li>
           <li><a href="dinheiro.html">Dinheiro: budget, contracts, funds, tenders</a></li>
           <li><a href="influencia.html">Influência: hearings, opinions, EU register</a></li>
-          <li><a href="job-diario.html">Run and deploy: receipts, archive, Worker</a></li>
+          <li><a href="job-diario.html">Run and deploy: receipts, history, Worker</a></li>
       </ul>
     </section>
 <!-- /@@CARDS -->
@@ -498,7 +498,7 @@ const FLOW = {
    "row": 8,
    "t": "Initiative texts (PDF)",
    "s": "IniLinkTexto · ar-texto-<id>",
-   "tip": "<p>The official text of an initiative, at the link the Iniciativas file gives (<code>IniLinkTexto<\/code>). It is always a PDF, even when the link ends in \".docx\". Downloaded only by <code>resumos.mjs<\/code>, and only for a text that is new or whose link was replaced: an unchanged link is never downloaded again.<\/p><p>Over 100 pages (<code>MAX_PAGES<\/code>) a text is not summarised. These PDFs are no longer copied to the R2 archive.<\/p>",
+   "tip": "<p>The official text of an initiative, at the link the Iniciativas file gives (<code>IniLinkTexto<\/code>). It is always a PDF, even when the link ends in \".docx\". Downloaded only by <code>resumos.mjs<\/code>, and only for a text that is new or whose link was replaced: an unchanged link is never downloaded again.<\/p><p>Over 100 pages (<code>MAX_PAGES<\/code>) a text is not summarised. Like every official file, these PDFs are not copied anywhere.<\/p>",
    "change": "new"
   },
   {
@@ -646,7 +646,7 @@ const FLOW = {
    "row": 0,
    "t": "parties.json + logos/",
    "s": "107 KB · 24 parties",
-   "tip": "<p><code>{ generatedAt, legislature: \"XVII\", totalSeats, noCurrentStatus, sources[3], parties[24] }<\/code>.<\/p><p>Per party: <code>code, slug, inParliament<\/code>, with <code>name / officialName / registerCode / registeredOn / registerNote / seats / leader<\/code> as Facts, plus <code>logo<\/code>, <code>deputies[]<\/code> and <code>deputiesSrc<\/code>.<\/p><p>The folder <code>logos/<\/code> next to it holds each party symbol named by slug (<code>ps.gif<\/code>, <code>cds-pp.jpg<\/code>…), shown with a plain <code>&lt;img&gt;<\/code> on /partidos and /deputados. <code>archive.mjs<\/code> archives the logos too.<\/p><p>Also read at build time by <code>budget.mjs<\/code> and <code>amendments.mjs<\/code> (party codes, seat order): see <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>"
+   "tip": "<p><code>{ generatedAt, legislature: \"XVII\", totalSeats, noCurrentStatus, sources[3], parties[24] }<\/code>.<\/p><p>Per party: <code>code, slug, inParliament<\/code>, with <code>name / officialName / registerCode / registeredOn / registerNote / seats / leader<\/code> as Facts, plus <code>logo<\/code>, <code>deputies[]<\/code> and <code>deputiesSrc<\/code>.<\/p><p>The folder <code>logos/<\/code> next to it holds each party symbol named by slug (<code>ps.gif<\/code>, <code>cds-pp.jpg<\/code>…), shown with a plain <code>&lt;img&gt;<\/code> on /partidos and /deputados.<\/p><p>Also read at build time by <code>budget.mjs<\/code> and <code>amendments.mjs<\/code> (party codes, seat order): see <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>"
   },
   {
    "id": "djson",

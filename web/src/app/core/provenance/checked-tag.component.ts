@@ -5,7 +5,7 @@ import { PageCheckedService } from './page-checked.service';
 /**
  * "Verificado na fonte a …": when the official files behind a page were last checked.
  * Several files → the oldest check, so the date never claims more than every file supports.
- * Not "atualizado": a check does not mean the source changed (that is "cópia de" in Fontes).
+ * Not "atualizado": a check does not mean the source changed.
  * Draws nothing itself: the date goes to the line at the top of the page (app component), next to "Nota sobre os dados".
  */
 @Component({

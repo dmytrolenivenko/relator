@@ -13,7 +13,7 @@ export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.
 // swaps it in only when every script passed, so the site never shows a half-written run.
 export const LIVE_DIR = path.join(ROOT, 'web', 'public', 'data');
 export const OUT_DIR = process.env.VP_OUT_DIR ? path.resolve(process.env.VP_OUT_DIR) : LIVE_DIR;
-// Raw copies: not committed and left out of the site build; tools/archive.mjs publishes them in R2.
+// Raw copies: not committed, not published, left out of the site build; kept only on this machine (the fallback below reads them).
 // Named by fingerprint, so a new copy never replaces one in use: they go straight to the live folder.
 export const RAW_DIR = path.join(LIVE_DIR, 'raw');
 
@@ -246,9 +246,9 @@ export async function fetchArDataset(page, id, name) {
  * The last copy, when a site cannot be reached
  * ------------------------------------------------------------------ */
 // Official sites refuse GitHub's runners for minutes at a time (parlamento.pt 28 Oct 2026, the Tribunal Constitucional
-// 29–30 Oct: every connection refused for 150 s). Every file the site publishes is backed by a copy we keep (raw/, and
-// the archive, which is ours and public): when the site cannot be reached, the copy the published data cites is read
-// again, checked against its fingerprint and cited as it was, with its own download time. Nothing else changes.
+// 29–30 Oct: every connection refused for 150 s). When the site cannot be reached and the copy the published data cites is still in
+// raw/ (a local run), it is read again, checked against its fingerprint and cited as it was, with its own download time.
+// A fresh machine (the daily job) has no raw/: the step then fails and run.mjs keeps its published data, as for any failed step.
 // One version per run: once a script falls back for a source, a mark in VP_CACHE_DIR makes every later script asking for
 // it use the same copy without trying the site (votes.json and parties.json must cite the same Informação Base, or
 // summary.mjs stops). tools/run.mjs reads the marks to report them; the daily job's 13:00 run asks the site again.
@@ -259,7 +259,7 @@ function publishedReceipt(id) {
     const walk = sub => fs.existsSync(path.join(LIVE_DIR, sub)) ? fs.readdirSync(path.join(LIVE_DIR, sub), { withFileTypes: true }).flatMap(e => {
       const rel = path.join(sub, e.name);
       if (e.isDirectory()) return e.name === 'raw' || e.name === 'logos' ? [] : walk(rel);
-      return e.name.endsWith('.json') && rel !== 'archive.json' && rel !== 'history.json' ? [rel] : [];
+      return e.name.endsWith('.json') && rel !== 'history.json' ? [rel] : [];
     }) : [];
     for (const rel of walk('')) {
       let data;
@@ -277,21 +277,14 @@ function publishedReceipt(id) {
   return (publishedReceipts.get(id) ?? []).sort((a, b) => count.get(b.sha256) - count.get(a.sha256) || b.fetchedAt.localeCompare(a.fetchedAt))[0] ?? null;
 }
 
-/** The bytes behind the published receipt of `id` (raw/, else the archive), checked by fingerprint; null when there are none. */
+/** The bytes behind the published receipt of `id` (raw/), checked by fingerprint; null when there are none. */
 async function lastCopy(id) {
   const old = publishedReceipt(id);
   if (!old?.copy) return null;
   const local = localCopy(old.copy);
-  let buf = fs.existsSync(local) ? fs.readFileSync(local) : null;
-  if (!buf) {
-    const archiveFile = path.join(LIVE_DIR, 'archive.json');
-    const archived = fs.existsSync(archiveFile) ? JSON.parse(fs.readFileSync(archiveFile, 'utf8')).files?.[old.sha256] : null;
-    if (!archived) return null;
-    try { buf = await download(archived); } catch { return null; }
-  }
+  if (!fs.existsSync(local)) return null;
+  const buf = fs.readFileSync(local);
   if (sha256(buf) !== old.sha256) return null;
-  fs.mkdirSync(path.dirname(local), { recursive: true });
-  fs.writeFileSync(local, buf);
   return { buf, receipt: { ...old, id } };
 }
 

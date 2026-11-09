@@ -1,17 +1,15 @@
 /**
  * history-files.mjs — relator.pt
  *
- * What the history keeps of a day: the files worth looking back at, by name. Used by history.mjs (what to save) and
- * history-backfill.mjs (what to read from git). The rule: keep what the site stated as a fact that day; leave out what
- * is a slice of another kept file, fixed text or an index rebuilt from the bucket.
+ * The files a day's numbers (lib/pulse.mjs) are read from, by name. Used by history.mjs (today, from disk) and
+ * history-backfill.mjs (past days, from git). The rule: what the site stated as a fact that day; leave out what
+ * is a slice of another file, fixed text or an index of the bucket. Only the numbers go to R2, never these files.
  *
- * Kept, from web/public/data: the files below, every deputados/<id>.json and every orcamento-alteracoes/<year>.json (the budget
- * amendments not approved, each with its votes); contratos/<year>.json until tools/contracts.mjs was retired, 1 Nov 2026 (the contract
- * totals are in derived/categorias.json since).
- * Kept, from web/public/derived (not in git, built monthly): the Finanças totals and the entity lists, as "derived/<file>".
- * Left out: summary.json (a slice of votes + parties), glossary.json (text, in git), archive.json and history.json
- * (indexes of the bucket), raw/ (the official files: archive.mjs keeps them), logos/ (archived as files too),
- * derived/entidades/ and derived/agenda/ (~230 MB of per-company pages, rebuilt from the archived zips).
+ * From web/public/data: the files below, every deputados/<id>.json and every orcamento-alteracoes/<year>.json (the budget
+ * amendments not approved, each with its votes).
+ * From web/public/derived (not in git, built monthly): the Finanças totals and the entity lists, as "derived/<file>".
+ * Left out: summary.json (a slice of votes + parties), glossary.json (text), history.json (index of the bucket), raw/ and logos/,
+ * derived/entidades/ and derived/agenda/ (per-company pages).
  */
 import fs from 'node:fs';
 import path from 'node:path';

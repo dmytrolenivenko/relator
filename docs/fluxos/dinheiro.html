@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Left of the dashed line runs at build time. <code>budget.mjs</code>, <code>amendments.mjs</code> and <code>concursos.mjs</code> rebuild every day; <code>derived.mjs</code> rebuilds once a month (it exits with code 3, "nothing new", until the month changes or the cache key misses). <code>web/public/derived/</code> is never committed and never archived: it lives in the GitHub Actions cache and ships inside the built site. Boxes marked <i>changed</i> or <i>new</i> were touched since the 27 Oct 2026 version of this page.</figcaption>
+    <figcaption>Left of the dashed line runs at build time. <code>budget.mjs</code>, <code>amendments.mjs</code> and <code>concursos.mjs</code> rebuild every day; <code>derived.mjs</code> rebuilds once a month (it exits with code 3, "nothing new", until the month changes or the cache key misses). <code>web/public/derived/</code> is never committed and never sent to R2: it lives in the GitHub Actions cache and ships inside the built site. Boxes marked <i>changed</i> or <i>new</i> were touched since the 27 Oct 2026 version of this page.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -254,7 +254,7 @@ html.mapfull .tools { display: none; }
         <ol class="steps">
           <li><b><code>budget.mjs</code></b> (step 3, daily) reads the Entidade Orçamental <code>.xls</code> files, Eurostat's COFOG groups, the party votes on each budget and the vote on each State account: <code>budget.json</code>.</li>
           <li><b><code>amendments.mjs</code></b> (step 4, daily) reads Parliament's <code>DAOE</code> amendment files: <code>orcamento-alteracoes.json</code> (counts, approved ones, votes) and one list of the other amendments per year.</li>
-          <li><b><code>derived.mjs</code></b> (step 5, monthly) reads the five BASE zips, their modifications, PRR, PT2030, SIOE and CNE, and writes about 60 000 pages into <code>web/public/derived/</code>; only <code>derived-sources.json</code> goes into the data folder, so the zips get archived.</li>
+          <li><b><code>derived.mjs</code></b> (step 5, monthly) reads the five BASE zips, their modifications, PRR, PT2030, SIOE and CNE, and writes about 60 000 pages into <code>web/public/derived/</code>; only <code>derived-sources.json</code> goes into the data folder, so the zips' receipts are kept and shown.</li>
           <li><b><code>concursos.mjs</code></b> (step 6, daily) keeps today's open tenders with their days for proposals, linking buyers through <code>entidades-index.json</code>: <code>concursos.json</code>.</li>
           <li><b>In the browser</b>, four services and eight screens read them.</li>
         </ol>
@@ -285,7 +285,7 @@ html.mapfull .tools { display: none; }
       <ul class="plain">
         <li><b>Personal-range NIFs</b> never get a page (<code>isPageableNif()</code>); individuals in the totals are summed in one line, never named.</li>
         <li><b>Names that look like a person</b> on a company page are counted by <code>personShaped()</code>; above 3× the baseline the build stops. A framework agreement's name is dropped when it may name a person.</li>
-        <li><b>SIOE</b>: no raw copy is kept and no archive upload happens (<code>copy: ''</code>), because the export lists directors and contacts. Only 12 columns are read.</li>
+        <li><b>SIOE</b>: no raw copy is kept (<code>copy: ''</code>), because the export lists directors and contacts. Only 12 columns are read.</li>
         <li><b><code>takedown.json</code></b>: a NIF removed on request disappears from every page, list and tender (rule R19 / T7).</li>
         <li>PRR and PT2030: only beneficiary organisations are listed; AD&amp;C already anonymises individuals.</li>
       </ul>
@@ -311,7 +311,7 @@ html.mapfull .tools { display: none; }
           <li><a href="parlamento.html">Parlamento: votes, parties, deputies</a></li>
           <li><b>Dinheiro: budget, contracts, funds, tenders</b> (this page)</li>
           <li><a href="influencia.html">Influência: hearings, opinions, EU register</a></li>
-          <li><a href="job-diario.html">Run and deploy: receipts, archive, Worker</a></li>
+          <li><a href="job-diario.html">Run and deploy: receipts, history, Worker</a></li>
       </ul>
     </section>
 <!-- /@@CARDS -->
@@ -628,7 +628,7 @@ const FLOW = {
    "row": 5,
    "t": "derived-sources.json",
    "s": "13 KB · receipts of the zips and workbooks",
-   "tip": "<p>The only thing <code>derived.mjs<\/code> writes into the data folder: <code>{ contents: [{ id, publishedAt, bytes }], sources }<\/code>, the receipts of every zip, CPV file, modification file and funds workbook it read.<\/p><p>Why it exists: <code>run.mjs<\/code> keeps a <code>raw/<\/code> copy only if some data file cites it, and <code>archive.mjs<\/code> uploads only those. This file makes the BASE zips land in the R2 archive like Parliament's files. The browser never reads it.<\/p>"
+   "tip": "<p>The only thing <code>derived.mjs<\/code> writes into the data folder: <code>{ contents: [{ id, publishedAt, bytes }], sources }<\/code>, the receipts of every zip, CPV file, modification file and funds workbook it read.<\/p><p>Why it exists: <code>run.mjs<\/code> keeps a <code>raw/<\/code> copy only if some data file cites it, and the site shows the receipts the data cites. This file gives the BASE zips a receipt like Parliament's files. The browser never reads it.<\/p>"
   },
   {
    "id": "jdindex",

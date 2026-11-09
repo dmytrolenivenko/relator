@@ -8,7 +8,7 @@ This file keeps **how an audit is run** and **what is still open**. The four ful
 
 Several independent checks run in parallel, and **none uses the site's own code as the oracle**:
 
-1. **Data:** the published data and the raw official files it cites (downloaded back from `arquivo.relator.pt`), read by
+1. **Data:** the published data and the raw official files it cites (downloaded again from the official URLs in the receipts; a file the site has since replaced shows as a fingerprint mismatch, not as an error of ours), read by
    an independent parser; receipts resolve, fingerprints match the bytes, counts agree across files.
 2. **Pipeline:** every changed script in `tools/` and the workflows, read and run in a sandbox on real official files:
    first run, day 2, a source that changed shape, a same-day rerun, failures.

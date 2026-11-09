@@ -175,7 +175,7 @@ async function readParliament() {
  * 5. Logos — copied from the register, each with its own hash
  * ------------------------------------------------------------------ */
 // PNG, GIF and JPEG (the formats the register uses), by their first bytes. An error page served with 200
-// must never be kept as a logo: the archive would keep it forever.
+// must never be kept as a logo: the site would show it.
 const IMAGE_MAGIC = [
   Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
   Buffer.from('GIF87a'),

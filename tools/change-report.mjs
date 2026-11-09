@@ -8,19 +8,18 @@
  * differences in shape (lib/shape.mjs: field paths, kinds, masked values, never the values) to .data-changes.md. Shown in the
  * job's log and summary by .github/workflows/deploy-prod.yml.
  *
- * The last copy comes from raw/ when it is there, else from the archive (archive.json → R2), like fetchOrKept's last copy.
+ * The last copy comes from raw/, like fetchOrKept's last copy; a fresh machine has none, and the report then says only that the file changed.
  * Never fails the run: anything that goes wrong here is a line of the report, and the script exits 0.
  *
  * Usage: node tools/change-report.mjs <script> "<why>" <output>...   (tools/run.mjs passes the step's outputs)
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, LIVE_DIR, download, localCopy, sha256 } from './lib/official.mjs';
+import { ROOT, LIVE_DIR, localCopy, sha256 } from './lib/official.mjs';
 import { shapeOf, diffShapes, safePath, MAX_LINES } from './lib/shape.mjs';
 
 export const CHANGES_REPORT = '.data-changes.md';
 const MAX_SOURCES = 20;    // resumos.json cites a thousand PDFs: they are not what breaks a parser
-const MAX_BYTES = 300e6;   // a copy bigger than this is not fetched back from the archive
 const SKIP = /\.pdf$/i;
 
 const [script, why, ...outputs] = process.argv.slice(2);
@@ -46,12 +45,8 @@ function receipts() {
 
 async function lastCopy(s) {
   const local = localCopy(s.copy);
-  if (fs.existsSync(local)) { const buf = fs.readFileSync(local); if (sha256(buf) === s.sha256) return buf; }
-  if (s.bytes > MAX_BYTES) return null;
-  const archiveFile = path.join(LIVE_DIR, 'archive.json');
-  const archived = fs.existsSync(archiveFile) ? JSON.parse(fs.readFileSync(archiveFile, 'utf8')).files?.[s.sha256] : null;
-  if (!archived) return null;
-  const buf = await download(archived);
+  if (!fs.existsSync(local)) return null;
+  const buf = fs.readFileSync(local);
   return sha256(buf) === s.sha256 ? buf : null;
 }
 

@@ -20,13 +20,13 @@
  *   3. all passed → keeps a new copy of an official file only when the data we publish changed.
  *      A file whose fingerprint changed (the glossary page changes ids and a timestamp on every
  *      request) but whose JSON output is the same as the live one keeps the previous copy as
- *      its receipt: nothing new to archive, and the archive (locked forever) stays small;
+ *      its receipt: the data does not "change" (no commit, no history day) just because the bytes did;
  *   4. moves raw/ across, then swaps the folders. Files of the old run that the new one no longer
  *      writes (a former deputy, a deregistered party's logo) go with the old folder;
  *   5. deletes the raw copies no receipt points to any more;
  *   6. says whether the data changed (only check times moved = no); the daily job commits only then.
  *
- * archive.mjs is not part of this: it runs after, on the published folder (`npm run data`).
+ * history.mjs is not part of this: the daily job runs it after, on the published folder.
  * Usage: node tools/run.mjs
  */
 import fs from 'node:fs';
@@ -223,7 +223,7 @@ function jsonFiles(dir, sub = '') {
   return fs.readdirSync(path.join(dir, sub), { withFileTypes: true }).flatMap(e => {
     const rel = path.join(sub, e.name);
     if (e.isDirectory()) return e.name === 'raw' || e.name === 'logos' ? [] : jsonFiles(dir, rel);
-    return e.name.endsWith('.json') && rel !== 'archive.json' && rel !== 'history.json' ? [rel] : [];
+    return e.name.endsWith('.json') && rel !== 'history.json' ? [rel] : [];
   });
 }
 const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -259,11 +259,6 @@ if (legislatures.size > 1) {
   const list = [...legislatures].map(([l, files]) => `${l} (${files.slice(0, 3).join(', ')}${files.length > 3 ? ', …' : ''})`);
   throw new Error(`This run mixes legislatures: ${list.join(' vs ')}. The official pages may still be updating after an election. web/public/data not changed.`);
 }
-// VP_REBUILD_ARCHIVE=1 (the "rebuild_archive" run of deploy-prod.yml): the bucket was emptied, so archive.json no longer says what is
-// stored. Without it a download whose content is unchanged would keep its old receipt "because the archive has it", and archive.mjs
-// would then find neither the old copy nor a bucket holding it. With it, every source of the run keeps its fresh copy and is uploaded again.
-const liveArchive = process.env.VP_REBUILD_ARCHIVE !== '1' && fs.existsSync(path.join(LIVE_DIR, 'archive.json')) ? readJson(path.join(LIVE_DIR, 'archive.json')) : null;
-
 const unchanged = new Set();
 const live = new Map();
 for (const [rel, f] of staged) {
@@ -297,7 +292,6 @@ for (const [key, files] of users) {
     touchedByRemoval.has(baseId(key)) ? 'a file citing it was removed' :
     !files.every(rel => unchanged.has(rel)) ? 'data changed' :
     !old.every(o => o && o.sha256 === old[0].sha256) ? 'the live files cite different versions' :
-    !fs.existsSync(localCopy(old[0].copy)) && !liveArchive?.files?.[old[0].sha256] ? 'previous copy not in raw/ nor in the archive' :
     null;
   if (why) { console.log(`new       ${label} — ${why}`); newCopies++; continue; }
   reverts.set(key, old[0]);

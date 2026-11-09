@@ -90,7 +90,7 @@ nothing is sold; there are no accounts. The site is live for 3 testers only: new
 ## 2. Repository facts (verified 22 Oct 2026)
 
 - Monorepo `c:\repos\relator`: `tools/` (Node 22 scripts, no dependencies), `web/` (Angular 18), `docs/`, `wrangler.jsonc`, `.github/workflows/`.
-- **Data job:** `npm run data` = `node tools/run.mjs && node tools/archive.mjs`. `run.mjs` runs each script into `.data-next/` (`VP_OUT_DIR`),
+- **Data job:** `npm run data` = `node tools/run.mjs`. `run.mjs` runs each script into `.data-next/` (`VP_OUT_DIR`),
   swaps it in for `web/public/data` only if all passed. `STEPS` in `run.mjs` lists the scripts; steps with `optional: [...]` keep the
   published copy on failure and are reported in `.data-skipped.md`; an optional step that **exits with code 3** (`KEEP_PUBLISHED`) means
   "nothing new" (used by `contracts.mjs` between its monthly refreshes). Downloads are shared within a run via `VP_CACHE_DIR` (`.data-cache/`).
@@ -452,7 +452,7 @@ Entity JSON ≤150 KB raw; entity shard median 42 KB / max 75 KB raw; name index
 - **`deploy-master.yml` (test site):** **no sample mode.** It runs the same steps with **its own cache** (branch-scoped caches are not shared with `release`); the first run is slow, later ones hit the cache. The preview keeps `X-Robots-Tag: noindex`.
 - **Add `npm test`** to both workflows (`node --test tools/test`).
 - Keys: R2 keys are not needed for derived data. Cloudflare keys already exist. **No secret in the repo.**
-- Option kept open (D-4): store the built shards content-addressed in the R2 archive bucket instead of the Actions cache. (If D-4 changes, the cache-miss rule above still holds.)
+- Option kept open (D-4): store the built shards content-addressed in the R2 bucket instead of the Actions cache. (If D-4 changes, the cache-miss rule above still holds.)
 
 ---
 

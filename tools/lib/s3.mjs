@@ -1,6 +1,6 @@
 /**
  * Minimal S3 request signing (AWS Signature Version 4), enough for Cloudflare R2's S3 API:
- * HEAD and PUT of one object. No dependency, so nothing between us and the archive.
+ * PUT of one object and a listing (tools/history.mjs). No dependency.
  *
  * The signature covers the SHA-256 of the body (x-amz-content-sha256), so the storage
  * rejects an upload whose bytes changed on the way.

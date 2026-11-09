@@ -21,7 +21,7 @@ datasets. So:
    pattern; stop the run if nothing or more than one matches.
 2. **Pick files by name pattern, read them by a fixed rule** (sheets, header row, columns); a missing sheet or column
    stops the run, as `tools/votes.mjs` already does.
-3. **Keep each file's SHA-256 and a locked copy** (the existing receipt system). Relator's API serves *our*
+3. **Keep each file's SHA-256 in its receipt** (the existing receipt system; no copy of the file is published). Relator's API serves *our*
    normalised, versioned data: a source changing shape stops our build, never a client's integration.
 
 **Admission test (22 Oct 2026).** A source goes in only if it passes all four, each **measured**, never assumed.

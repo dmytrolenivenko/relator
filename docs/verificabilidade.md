@@ -43,7 +43,7 @@ Explanations of terms come from the official glossary, word for word.
    other 14" that is a subtraction, shows the arithmetic ("24 registered − 10 with deputies = 14") and the sources
    of each part. A card with several values has a single `fonte` button that lists them all.
 6. **Every file has a fingerprint.** `tools/` stores the SHA-256, size and download time of
-   each file. `tools/archive.mjs` keeps the exact copy in a permanent archive (Cloudflare R2, `arquivo.relator.pt`) that does not allow changing or deleting files. Anyone can confirm it was not altered.
+   each file. The receipt links to the official file; anyone who downloads it can check its SHA-256. We do not keep copies of the originals: the official site keeps them. If it replaces a file, the fingerprint shows the version changed.
 7. **The rules are public.** The `/dados` page lists all sources. Each value's rule is in the
    receipt itself and in the code.
 8. **Official data with errors stays as it is.** We do not "fix" names, capitalisation or values by hand.
@@ -81,7 +81,7 @@ destroy it. AI is the easiest place for that to happen, so:
 | 1. Never replaces missing data | Only Projetos and Propostas de Lei with an official text (IniLinkTexto). No text, no summary; over 100 pages, "texto demasiado longo para resumir". Never for votes, resolutions, debates, hearings, contributions, budget amendments or Vota tu |
 | 2. Never scores or ranks parties | The prompt forbids opinion, evaluation, prediction and party names not in the text; long texts list their changes in article order, so the model does not pick what matters most |
 | 3. Only makes the official readable | Model `claude-sonnet-5-5` reads the official PDF with citations on: **every sentence carries the PDF page it rests on**. Checked in code before it is kept: every sentence cites, every number is in the excerpt it cites, the length is within limits for its page count. Any failure: no summary. Shown folded under the official title, labelled "Resumo automático, feito por IA. Pode conter erros. Só o texto oficial faz fé." |
-| 4. Published and reproducible | Runs in the daily build, never while a reader waits; stored in `resumos.json`. The receipt shows the model, the prompt version, the exact prompt (every version still in use is kept word for word), the date and the PDF's SHA-256; the PDF itself is archived (R2, locked). A replaced text (new link) or a vanished link removes the old summary at once. Model or prompt changes only by editing `tools/lib/resumos.mjs` |
+| 4. Published and reproducible | Runs in the daily build, never while a reader waits; stored in `resumos.json`. The receipt shows the model, the prompt version, the exact prompt (every version still in use is kept word for word), the date and the PDF's SHA-256; the PDF itself stays on parlamento.pt. A replaced text (new link) or a vanished link removes the old summary at once. Model or prompt changes only by editing `tools/lib/resumos.mjs` |
 
 ## How it is implemented
 
@@ -92,12 +92,12 @@ destroy it. AI is the easiest place for that to happen, so:
 | `fonte` button | `web/src/app/core/provenance/source-chip.component.ts` |
 | Receipt panel | `web/src/app/core/provenance/receipt-panel.component.ts` |
 | Sources page | `web/src/app/features/sources/` → `/dados` |
-| Exact copies of the files | `web/public/data/raw/` locally (not versioned, not in the site build); archived by `tools/archive.mjs` at `arquivo.relator.pt/original/`, except the initiative texts (`ar-texto-*`), which stay on parlamento.pt |
+| Exact copies of the files | `web/public/data/raw/` locally only (not versioned, not in the site build, not published anywhere); the receipt links to the official file |
 
 ## Checklist for any new feature
 
 - [ ] All data comes from a script in `tools/`, from an official file.
-- [ ] The script records the receipt (URL, SHA-256, bytes, date) and keeps the copy in `data/raw/` (archived by `tools/archive.mjs`).
+- [ ] The script records the receipt (URL, SHA-256, bytes, date) and keeps the copy in `data/raw/` (local only, never published).
 - [ ] Every value in the JSON is `{ value, src }`; computed values have a `rule`.
 - [ ] Every number, name, quote and logo on screen has a `<vp-src>` next to it (or is on a card whose `<vp-src>` lists it).
 - [ ] Every receipt has, at minimum, the link to the root of the official source.

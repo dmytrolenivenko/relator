@@ -3,7 +3,6 @@ import { Component, ElementRef, HostListener, effect, inject, signal, untracked,
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationStart, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
-import { ArchiveService } from './archive.service';
 import { ProvenanceService } from './provenance.service';
 
 /** The receipt: each value with its source, then each official file with its fingerprint. */
@@ -44,8 +43,7 @@ import { ProvenanceService } from './provenance.service';
             <div class="file">
               <strong>{{ s.name }}</strong>
               <span><code>{{ s.fileName }}</code> · {{ s.bytes | number:'1.0-0':'pt' }} bytes ·
-                verificado a {{ s.fetchedAt | date:'dd-MM-y, HH:mm':'':'pt' }}
-                @if (archive.rule() && s.copiedAt && s.copiedAt !== s.fetchedAt) { · cópia de {{ s.copiedAt | date:'dd-MM-y, HH:mm':'':'pt' }} }</span>
+                verificado a {{ s.fetchedAt | date:'dd-MM-y, HH:mm':'':'pt' }}</span>
               <span class="hash-label">Impressão digital (SHA-256)</span>
               <span class="hash">
                 <code>{{ s.sha256 }}</code>
@@ -54,7 +52,6 @@ import { ProvenanceService } from './provenance.service';
               @if (s.note) { <span class="note">{{ s.note }}</span> }
               <span class="links">
                 <a [href]="s.url" target="_blank" rel="noopener">Ficheiro oficial ↗</a>
-                @if (archive.urlOf(s.sha256); as copyUrl) { <a [href]="copyUrl" target="_blank" rel="noopener">A nossa cópia ↗</a> }
               </span>
             </div>
           }
@@ -63,14 +60,14 @@ import { ProvenanceService } from './provenance.service';
         <details>
           <summary>Como confirmar que não foi alterado</summary>
           <ol>
-            <li>Descarrega o ficheiro oficial@if (archive.rule()) { ou a nossa cópia}.</li>
+            <li>Descarrega o ficheiro oficial.</li>
             <li>Calcula a impressão digital:<br>
               Windows <code>certutil -hashfile NOME SHA256</code><br>
               Mac / Linux <code>shasum -a 256 NOME</code></li>
             <li>Tem de dar exatamente o valor acima.</li>
           </ol>
           <p>Se o ficheiro oficial de hoje der outro valor, ou é uma versão nova, ou mudaram partes que não usamos
-             (nas páginas HTML, partes técnicas da página). Para saber qual, compara o conteúdo.@if (archive.rule()) { A nossa cópia é a versão que produziu os dados desta página.}</p>
+             (nas páginas HTML, partes técnicas da página). Para saber qual, compara o conteúdo.</p>
         </details>
 
         <a class="all" routerLink="/sobre" fragment="fontes" (click)="provenance.close()">Todas as fontes e regras →</a>
@@ -143,7 +140,6 @@ import { ProvenanceService } from './provenance.service';
 })
 export class ReceiptPanelComponent {
   readonly provenance = inject(ProvenanceService);
-  readonly archive = inject(ArchiveService);
   readonly copied = signal<string | null>(null);
   private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   /** The control that opened the receipt: focus goes back to it on close. */
