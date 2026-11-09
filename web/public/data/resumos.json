@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-09T15:21:17.935Z",
+  "generatedAt": "2026-11-09T16:06:46.228Z",
   "legislature": "XVII",
   "sources": [
     {
@@ -14,7 +14,7 @@
       "copy": "data/raw/b6d9bfb77248-IniciativasXVII_json.txt",
       "bytes": 103174674,
       "sha256": "b6d9bfb772485e855ddb937cd3071d17fcdabc839c0b60775754ca358da3c49b",
-      "fetchedAt": "2026-11-09T15:11:23.879Z"
+      "fetchedAt": "2026-11-09T15:52:09.357Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",

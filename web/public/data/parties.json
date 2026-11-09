@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-09T15:10:40.978Z",
+  "generatedAt": "2026-11-09T15:51:36.880Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
@@ -35,7 +35,7 @@
       "copy": "data/raw/6cbf75afbe57-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "6cbf75afbe576e3c27f9829b8a2e2a357332f59fe5a5739cfb62afaeb2e60596",
-      "fetchedAt": "2026-11-09T15:10:03.557Z"
+      "fetchedAt": "2026-11-09T15:51:25.875Z"
     },
     {
       "id": "ar-orgaos:f2a03bc555db",
@@ -49,7 +49,7 @@
       "copy": "data/raw/f2a03bc555db-OrgaoComposicaoXVII_json.txt",
       "bytes": 5324853,
       "sha256": "f2a03bc555dbbe62bea59af10791362278ea954d0185fecf28bc269111c2a28d",
-      "fetchedAt": "2026-11-09T15:10:17.766Z"
+      "fetchedAt": "2026-11-09T15:51:36.793Z"
     }
   ],
   "parties": [
