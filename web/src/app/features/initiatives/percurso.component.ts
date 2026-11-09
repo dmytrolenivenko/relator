@@ -109,12 +109,12 @@ interface ShownEvent { date: string | null; fase: string; votes: ShownVote[]; co
           <div class="vl">
             <span class="k">Votação na comissão</span>
             @if (v.result) { <span class="result" [class.ok]="v.result === 'Aprovado'" [class.no]="v.result === 'Rejeitado'">{{ v.result }}</span> }
-            @if (v.unanimous) { <span>Marcada como unânime no ficheiro oficial</span> }
+            @if (v.unanimous) { <span>Marcada como unânime no ficheiro oficial; a linha oficial está abaixo</span> }
             @if (v.date && v.date !== e.date) { <span>{{ date(v.date) }}</span> }
           </div>
           @if (v.committee) { <p class="cn">{{ v.committee }}</p> }
           @if (v.description) { <p class="ds">{{ v.description }}</p> }
-          @if (v.positions && !v.unanimous) { <vp-vote-bar [positions]="v.positions" [parties]="parties" [groups]="true" /> }
+          @if (v.positions) { <vp-vote-bar [positions]="v.positions" [parties]="parties" [groups]="true" /> }
         </div>
       }
     </ng-template>

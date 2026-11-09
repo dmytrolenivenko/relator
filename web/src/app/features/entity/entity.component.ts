@@ -192,7 +192,7 @@ export class EntityComponent {
     const d = v.directAward;
     // As on the list: a buyer's share only (a seller does not choose how it is hired), and only from 30 contracts.
     if (d && this.side() === 'buyer' && d.ofContracts >= 30) {
-      const share = `${Math.round(100 * d.share)}%`, of = `${nf(d.contracts)} de ${nf(d.ofContracts)} contratos`;
+      const share = `${Math.floor(100 * d.share)}%`, of = `${nf(d.contracts)} de ${nf(d.ofContracts)} contratos`;
       tiles.push({
         key: 'direct', head: 'Sem concurso', big: share, lines: [of],
         info: 'Contratos por ajuste direto, em proporção dos contratos que não foram feitos ao abrigo de um acordo-quadro.',
@@ -202,16 +202,16 @@ export class EntityComponent {
     // How its competitive contracts were awarded (TipoCriterioAdjudicacao): the share of their euros on price alone, from 30 contracts.
     const po = v.priceOnly;
     if (po && this.side() === 'buyer' && po.ofContracts >= 30 && po.ofEuros > 0) {
-      const share = `${Math.round(100 * po.euros / po.ofEuros)}%`, of = `${nf(po.contracts)} de ${nf(po.ofContracts)} contratos`;
+      const share = `${Math.floor(100 * po.euros / po.ofEuros)}%`, of = `${nf(po.contracts)} de ${nf(po.ofContracts)} contratos`;
       tiles.push({
         key: 'price', head: 'Só pelo preço', big: share, lines: [of],
-        info: 'Parte do valor dos contratos com concorrência (sem ajuste direto nem acordo-quadro) adjudicada só pelo preço ou custo (critério monofator), entre os que indicam o critério. Os outros foram adjudicados por vários fatores.',
+        info: 'Parte do valor dos contratos adjudicados em concurso (sem ajuste direto, acordo-quadro, contratação excluída nem isenção dos setores especiais) adjudicada só pelo preço ou custo (critério monofator), entre os que indicam o critério. Os outros foram adjudicados por vários fatores.',
         items: [{ label: 'Valor adjudicado só pelo preço ou custo, nos contratos com concorrência que indicam o critério', value: `${eurCent(po.euros)} de ${eurCent(po.ofEuros)} (${share}); ${of}`, src: this.rule(po.src) }]
       });
     }
     const s = v.small;
     if (s && s.ofContracts > 0) {
-      const share = `${Math.round(100 * s.contracts / s.ofContracts)}%`, of = `${nf(s.contracts)} de ${nf(s.ofContracts)} contratos`;
+      const share = `${Math.floor(100 * s.contracts / s.ofContracts)}%`, of = `${nf(s.contracts)} de ${nf(s.ofContracts)} contratos`;
       tiles.push({
         key: 'small', head: `Abaixo de ${eurFull(s.limit)}`, big: share, lines: [of],
         items: [{ label: `Contratos com valor abaixo de ${eurFull(s.limit)}`, value: `${of} (${share})`, src: this.rule(s.src) }]
@@ -369,7 +369,7 @@ export class EntityComponent {
     if (!pr) return '';
     const parts: string[] = [];
     if (pr.late === 'late' && pr.days) parts.push(`concluído ${plural(pr.days, 'dia', 'dias')} depois do previsto`);
-    if (pr.late === 'overdue' && pr.days) parts.push(`prazo previsto passou há ${plural(pr.days, 'dia', 'dias')}, sem conclusão`);
+    if (pr.late === 'overdue' && pr.days) parts.push(`prazo previsto passou há ${plural(pr.days, 'dia', 'dias')}, sem data de conclusão na lista`);
     if (Math.abs(pr.approved - x.contracted) >= 1) parts.push(`projeto inteiro: ${eurShort(pr.approved)} aprovados, ${eurShort(pr.paid)} pagos`);
     return parts.join(' · ');
   }
@@ -377,9 +377,9 @@ export class EntityComponent {
   timingLine(t: FundsTiming & { asOf: string | null }): string {
     const parts = [
       t.late ? `${nf(t.late)} de ${plural(t.finished, 'concluído', 'concluídos')} depois do previsto` : '',
-      t.overdue ? `${nf(t.overdue)} de ${nf(t.open)} por concluir com o prazo previsto passado` : ''
+      t.overdue ? `${nf(t.overdue)} de ${nf(t.open)} sem data de conclusão na lista, com o prazo previsto passado` : ''
     ].filter(Boolean);
-    return `Prazos${t.asOf ? ` (lista de ${ptDate(t.asOf)})` : ''}: ${parts.join(' · ')}.`;
+    return `Prazos${t.asOf ? ` (lista de ${ptDate(t.asOf)})` : ''}: ${parts.join(' · ')}. Só dos projetos que constam da lista de projetos.`;
   }
   /** F7: "31%"; one decimal under 10%. */
   pct(v: number): string { return (v > 0 && v < 10 ? dec(v) : nf(Math.round(v))) + '%'; }
@@ -392,7 +392,7 @@ export class EntityComponent {
       const t = f.prr.timing;
       if (t && f.prr.dates) {
         items.push({ label: 'PRR: concluídos depois do previsto', value: `${nf(t.late)} de ${nf(t.finished)}`, src: f.prr.dates });
-        items.push({ label: 'PRR: por concluir com o prazo previsto passado', value: `${nf(t.overdue)} de ${nf(t.open)}`, src: f.prr.dates });
+        items.push({ label: 'PRR: sem data de conclusão na lista, com o prazo previsto passado', value: `${nf(t.overdue)} de ${nf(t.open)}`, src: f.prr.dates });
       }
       if (f.prr.project) items.push({ label: 'PRR: aprovado e pago de cada projeto, empréstimo', value: plural(f.prr.top.length, 'projeto', 'projetos'), src: f.prr.project });
     }

@@ -12,7 +12,7 @@ import {
   AWARD_CRITERIA, B3_SMALL_EUROS, BASE_CONTRACT_URL, DAY_MS, PAGE_MIN_CONTRACTS, PAGE_MIN_EUROS, PAGE_TOP_CONTRACTS, PAGE_TOP_GROUNDS, PAGE_TOP_COUNTERPARTS,
   PAGE_TOP_TERMINATED, RECENT_CAP, RECENT_DAYS, STOP, TERMINATION_TERMS
 } from './constants.mjs';
-import { byAmountThenId, commonName, dayIso, documentsUrl, isPageableNif, nameAfter, objectText, parseParties, terminationOf, text } from './base.mjs';
+import { byAmountThenId, commonName, dayIso, documentsUrl, frameworkNameText, isPageableNif, nameAfter, objectText, parseParties, terminationOf, text } from './base.mjs';
 import { ORG_MARKERS } from './constants.mjs';
 import { normaliseName } from './base.mjs';
 
@@ -27,7 +27,7 @@ const RULE_GROUNDS = (years, top) => `Contratos por ajuste direto dos ficheiros 
 const RULE_MOD = 'Modificações deste contrato no ficheiro de modificações contratuais (modcontrats) do ano do contrato. Preço após a última modificação = modifContratoPrecoAlterado da última (maior modifContratoData; empate: maior modifDataPublicacao, depois maior preço): o novo preço total, não a diferença. Fundamento = modifContratoFundamento da última, sem alterações.';
 export const NO_GROUND = 'Sem fundamento indicado';
 const priceOnly = AWARD_CRITERIA.find(c => c.key === 'price');
-const RULE_CRITERION = years => `Contratos dos ficheiros de ${years.join(' e ')} em que o NIF é o adjudicante, com concorrência (tipoprocedimento sem «ajuste direto») e sem número de acordo-quadro (numAcordoQuadro vazio): soma do preço contratual dos adjudicados só pelo preço ou custo (TipoCriterioAdjudicacao ${priceOnly.values.map(v => `«${v}»`).join(' ou ')}) sobre a dos que indicam um critério; os sem critério indicado ficam de fora. Um idcontrato repetido conta uma vez.`;
+const RULE_CRITERION = years => `Contratos dos ficheiros de ${years.join(' e ')} em que o NIF é o adjudicante, adjudicados em concurso: sem «ajuste direto» no tipoprocedimento, sem número de acordo-quadro (numAcordoQuadro vazio) e sem ser «Contratação excluída», isenção dos setores especiais ou «Ao abrigo de acordo-quadro». Soma do preço contratual dos adjudicados só pelo preço ou custo (critério ${priceOnly.values.map(v => `«${v}»`).join(' ou ')}; em contratos por lotes, todos os lotes que indicam critério têm de o dar) sobre a dos que indicam um critério; os sem critério e os lotes com critérios diferentes ficam de fora. Um idcontrato repetido conta uma vez.`;
 const RULE_TERMINATED = (years, side, top) => `Contratos dos ficheiros de ${years.join(' e ')} em que o NIF ${side === 'buyer' ? 'é o adjudicante' : 'consta em adjudicatarios'} e cujo tipo de fim (tipoFimContrato) é ${TERMINATION_TERMS.map(t => `«${t}»`).join(', ')}: contados por termo, como o ficheiro o escreve${side === 'buyer' ? '' : ' (com vários adjudicatários, o valor é a parte de cada um)'}. Listam-se os ${top} de maior preço contratual em que todas as partes são empresas ou organismos. Um idcontrato repetido conta uma vez.`;
 const RULE_SMALL = (years, limit) => `Contratos dos ficheiros de ${years.join(' e ')} em que o NIF é o adjudicante e cujo preço contratual (precoContratual) é inferior a ${limit.toLocaleString('pt-PT')} €, sobre todos os contratos do adjudicante. Um idcontrato repetido conta uma vez.`;
 
@@ -112,7 +112,7 @@ export class EntityCollector {
       if (!row.framework) {
         side.nonFramework++; side.nonFrameworkEuros += row.euros;
         if (row.direct) { side.direct++; side.directEuros += row.euros; bump(side.grounds, text(c.fundamentacao) || NO_GROUND, 1, row.euros); }
-        else if (row.criterion === 'price' || row.criterion === 'multi') {
+        else if (row.competitive && (row.criterion === 'price' || row.criterion === 'multi')) {
           side.criterion.contracts++; side.criterion.euros += row.euros;
           if (row.criterion === 'price') { side.criterion.price++; side.criterion.priceEuros += row.euros; }
         }
@@ -286,11 +286,14 @@ export class EntityCollector {
       url: BASE_CONTRACT_URL + d.id
     };
     if (d.co > 0) row.coSuppliers = d.co;
-    // The framework's own name (DescrAcordoQuadro, beside its number), the tender documents (linkPecasProc), how it ended (tipoFimContrato).
-    const fw = d.framework ? text(d.c.DescrAcordoQuadro) : '';
-    if (fw && fw !== 'null') row.frameworkName = fw;
-    const docs = documentsUrl(d.c.linkPecasProc);
-    if (docs) row.documents = docs;
+    // The framework's own name (DescrAcordoQuadro, beside its number, dropped when it may name a person) and the tender documents
+    // (linkPecasProc): both belong to the contract, so neither stays when the counterpart was removed on request (R19).
+    if (!removed) {
+      const fw = d.framework ? frameworkNameText(d.c.DescrAcordoQuadro) : null;
+      if (fw) row.frameworkName = fw;
+      const docs = documentsUrl(d.c.linkPecasProc);
+      if (docs) row.documents = docs;
+    }
     if (d.ended && d.ended !== 'unknown') row.ended = d.ended;
     const m = this.modifications.byId.get(d.id);
     if (m) {

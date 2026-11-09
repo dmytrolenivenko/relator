@@ -2,7 +2,7 @@
 
 One visual language for the three parts: **Pontos**. Every person is a dot with a face, and a dot is a seat, so your vote, the deputy and the majority are the same object from the first frame to the last. There is almost nothing to draw, which is the point: nothing can drift.
 
-The art lives in `art.js`, the places in `sets.js` (§9), both in `web/public/explicador/` (the only copy; this folder keeps the docs and tools). `art-preview.html` shows every symbol at real size on every phase background (`#bg=FFF7DD`, `#part=seats|close|scenes|lib`, `#pal=new`). The approved reference is tab A of `style-options.html`.
+The art lives in `art.js`, the places in `sets.js` (§9), both in `web/public/explicador/` (the only copy; this folder keeps the docs). The old `art-preview.html` and `style-options.html` (approved reference: tab A) were removed on 2026-11-09; see git history.
 
 ## 1. Palette
 

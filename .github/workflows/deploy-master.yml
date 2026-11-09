@@ -54,6 +54,9 @@ jobs:
         with:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
+          # Nothing for this exact key (a new month, new rules): start from the newest older derived/ instead of from nothing. derived.mjs still
+          # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build step finds, not an empty folder.
+          restore-keys: derived-v
 
       - name: '4/8 · Build derived pages (company pages, Agenda, Barómetro; slow on a cache miss)'
         id: derived
@@ -76,6 +79,14 @@ jobs:
           else
             rm -f web/public/data/resumos.json.new
             echo "::warning title=Resumos::relator.pt/data/resumos.json not available; the test site builds with the summaries committed in master (or none)."
+          fi
+
+      - name: '5/8 · Check the derived pages exist'
+        id: dcheck
+        run: |
+          if [ ! -s web/public/derived/index.json ] || [ ! -s web/public/derived/barometro.json ]; then
+            echo "::error title=derived pages missing::web/public/derived has no index.json/barometro.json: tools/derived.mjs produced nothing and no earlier build was in the cache."
+            exit 1
           fi
 
       - name: '5/8 · Build the site (Angular)'

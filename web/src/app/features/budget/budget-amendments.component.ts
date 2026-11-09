@@ -180,7 +180,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
                             <p class="am-v-head"><b>Pedidos de <vp-term t="Avocação pelo Plenário">avocação</vp-term>: {{ a.requests!.length }}</b></p>
                             <ul class="am-reqs">
                               @for (r of a.requests!; track $index) {
-                                <li><span>{{ r.title }}</span>@if (r.date) { <span class="muted"> · {{ date(r.date) }}</span> }@if (r.approved !== null) { <span class="muted"> · {{ r.approved ? 'aprovado' : 'não aprovado' }}</span> }
+                                <li><span>{{ r.title }}</span>@if (r.date) { <span class="muted"> · {{ date(r.date) }}</span> }@if (r.approved !== null) { <span class="muted"> · campo Aprovado: {{ r.approved ? 'sim' : 'não' }}</span> }
                                   @if (r.pdf) { · <a [href]="r.pdf" target="_blank" rel="noopener">PDF ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a> }
                                   @if (r.note) { <small class="muted am-note">«{{ r.note }}»</small> }</li>
                               }

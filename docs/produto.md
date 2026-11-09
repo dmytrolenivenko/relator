@@ -11,7 +11,7 @@ written here, or in the three documents below, is not decided.
 | How is it built? | [`arquitetura.md`](arquitetura.md): pipeline, site, design rules, the backend |
 | How is every value proved? | [`verificabilidade.md`](verificabilidade.md) |
 
-Competitors last checked: **28 Oct 2026** (re-check monthly and update this date). Full comparison with oparlamento.pt: [`concorrente-oparlamento.md`](concorrente-oparlamento.md).
+Competitors last checked: **28 Oct 2026** (re-check monthly and update this date). The full comparison with oparlamento.pt (`concorrente-oparlamento.md`) was removed on 2026-11-09; see git history.
 
 ---
 

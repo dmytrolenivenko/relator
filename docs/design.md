@@ -4,6 +4,8 @@ The one reference for **how Relator looks and behaves**, on PC and on a phone: p
 navigation, components, charts, motion, the phone layer, words, accessibility, and the two special surfaces (Vota tu and the
 explainer). **This file dictates.** Code follows it, and a page that disagrees with it is a bug in the page.
 
+> Mockups named below (`design-*.html`) were removed from `docs/` on 2026-11-09; the decisions are in this file. To open one: `git show c4945dd:docs/<name>`.
+
 | If you are about to… | Read |
 |---|---|
 | add a page | §6 (structure), §7 (components), §15 (checklist) |

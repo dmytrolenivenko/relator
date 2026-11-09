@@ -16,7 +16,7 @@ const TITLE = /^Conta Geral do Estado de (\d{4})$/i;
 export const ACCOUNT_RULE =
   'Relatórios do tipo CGE (campo Tipo; DescTipo «Conta Geral do Estado»); o ano é o do título oficial (Assunto «Conta Geral do Estado de <ano>»). ' +
   'Votação em plenário = VotacaoDebate[] (data, resultado, detalhe, ausencias, descricao), cada uma como o Parlamento a publica; a posição de cada partido é a coluna da ' +
-  'linha oficial (detalhe) onde a sigla aparece sem número, a mesma regra das outras votações do site, pela ordem dos lugares. Parecer da comissão = VotacaoRelatorio ' +
+  'linha oficial (detalhe) onde a sigla aparece sem número, a mesma regra das outras votações do site, pela ordem dos lugares. Relatório da comissão = VotacaoRelatorio ' +
   '(data, resultado, descricao). Relatores = Relatores[] (nome e grupo parlamentar). Documentos = Documentos[] (título, data e endereço oficiais). Sem alterações.';
 
 const arr = v => (v == null ? [] : Array.isArray(v) ? v : [v]);

@@ -11,7 +11,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { ptDate } from '../votes/vote-receipts';
 
 type Side = 'governo' | 'outras';
-const nf = (n: number) => n.toLocaleString('pt-PT');
+const nf = (n: number) => n.toLocaleString('pt-PT').replace(/[  ]/g, ' ');
 
 /**
  * "Respostas às perguntas": how each recipient answered the questions deputies sent it (deputados/respostas.json,
@@ -43,7 +43,7 @@ const nf = (n: number) => n.toLocaleString('pt-PT');
                 <span role="columnheader">Enviadas</span>
                 <span role="columnheader">Prazo terminado</span>
                 <span role="columnheader">Respondidas</span>
-                <span role="columnheader">Sem resposta</span>
+                <span role="columnheader">Sem resposta registada</span>
                 <span role="columnheader">Mediana</span>
               </div>
               @for (r of shown().slice(0, limit()); track r.name) {
@@ -53,7 +53,7 @@ const nf = (n: number) => n.toLocaleString('pt-PT');
                   <span role="cell" data-l="prazo terminado">{{ n(r.due) }}</span>
                   <span role="cell" data-l="respondidas">{{ n(r.answered) }}@if (r.due) { <small>{{ pct(r.answered, r.due) }}</small> }</span>
                   <span role="cell" data-l="sem resposta">{{ n(r.open) }}</span>
-                  <span role="cell" data-l="mediana">{{ r.median == null ? '—' : r.median + ' dias' }}</span>
+                  <span role="cell" data-l="mediana">{{ r.median == null ? '—' : r.median + (r.median === 1 ? ' dia' : ' dias') }}</span>
                 </div>
               }
             </div>
@@ -116,7 +116,7 @@ export class AnswersComponent {
   /** A new list or search starts at the first page again. */
   private readonly resetPage = effect(() => { this.shown(); untracked(() => this.limit.set(LIST_PAGE * 4)); }, { allowSignalWrites: true });
 
-  pct(a: number, b: number): string { return `${Math.round(100 * a / b)}%`; }
+  pct(a: number, b: number): string { return `${Math.floor(100 * a / b)}%`; }
 
   readonly items = computed((): ReceiptItem[] => {
     const f = this.file();

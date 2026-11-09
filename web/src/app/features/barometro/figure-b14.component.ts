@@ -54,7 +54,7 @@ import { eurM, nf, pct, receiptItems, share, yearLabel } from './barometro.util'
             </tbody>
           </table>
         </div>
-        <p class="hint">A data de fecho só vem em parte dos contratos, e menos nos mais recentes: as percentagens são dos que a indicam. Fecho = data de fecho no Portal BASE; fim previsto = data de celebração + prazo de execução. Não diz porquê.</p>
+        <p class="hint">A data de fecho só vem em parte dos contratos, e menos nos mais recentes: as percentagens são dos que a indicam. Fecho = data de fecho no Portal BASE; fim previsto = data de celebração + prazo de execução. Contratos recentes tiveram menos tempo para fechar: não se comparam anos entre si. Não diz porquê.</p>
       }
     </vp-figure>
   `

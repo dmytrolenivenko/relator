@@ -9,6 +9,9 @@ import { byCode, eurM, isAll, nf, pct, receiptItems, share, yearLabel } from './
 type Cell = B16Item['values'][number];
 /** Contracts or euros that name a criterion: the base of every share (the ones without one are said apart). */
 const named = (c: Cell, k: 'n' | 'euros') => c.price[k] + c.multi[k];
+/** Contracts counted but not in either line: no criterion given, or lots that disagree (absent in files built before 8 Nov 2026). */
+const apart = (c: Cell) => c.none.n + (c.mixed?.n ?? 0);
+const apartEuros = (c: Cell) => c.none.euros + (c.mixed?.euros ?? 0);
 
 /**
  * B16: how the winner of a contract with competition was chosen, by the award criterion the Portal BASE gives (TipoCriterioAdjudicacao):
@@ -33,7 +36,7 @@ const named = (c: Cell, k: 'n' | 'euros') => c.price[k] + c.multi[k];
           <li>Só pelo preço ou custo (monofator): {{ nf(a.price.n) }} contratos, {{ eurM(a.price.euros) }}.</li>
           <li>Por vários fatores, como qualidade e preço (multifator): {{ nf(a.multi.n) }} contratos, {{ eurM(a.multi.euros) }}.</li>
         </ul>
-        <p class="hint">Contratos com concorrência (sem ajuste direto) e sem acordo-quadro. Sem critério indicado: {{ nf(a.none.n) }} contratos ({{ eurM(a.none.euros) }}), à parte.</p>
+        <p class="hint">Contratos adjudicados em concurso: sem ajuste direto, sem acordo-quadro e sem «contratação excluída» nem isenção dos setores especiais. À parte: {{ nf(apart(a)) }} contratos ({{ eurM(apartEuros(a)) }}) sem critério indicado ou com lotes de critérios diferentes.</p>
       }
       <div class="sub-head"><h3>Por categoria</h3><small>barra: parte do valor por vários fatores; só categorias com pelo menos {{ it.minN }} contratos</small></div>
       <vp-bar-list [rows]="rows()" valueLabel="Percentagem" [label]="'Valor dos contratos de ' + year() + ' escolhidos por vários fatores, por divisão CPV'" />
@@ -48,6 +51,8 @@ export class FigureB16Component {
   readonly pct = pct;
   readonly eurM = eurM;
   readonly named = named;
+  readonly apart = apart;
+  readonly apartEuros = apartEuros;
 
   readonly picked = signal<number | null>(null);
   readonly years = computed(() => this.file().years.display.filter(y => this.file().items.B16!.years.includes(y)));
@@ -69,6 +74,6 @@ export class FigureB16Component {
     s => `${yearLabel(s.year)}: critério de adjudicação`,
     s => {
       const a = this.file().items.B16!.values.find(v => v.year === s.year && isAll(v.division));
-      return a ? `${nf(a.price.n)} contratos só pelo preço (${eurM(a.price.euros)}); ${nf(a.multi.n)} por vários fatores (${eurM(a.multi.euros)}); ${nf(a.none.n)} sem critério indicado` : '—';
+      return a ? `${nf(a.price.n)} contratos só pelo preço (${eurM(a.price.euros)}); ${nf(a.multi.n)} por vários fatores (${eurM(a.multi.euros)}); ${nf(apart(a))} à parte (sem critério indicado ou lotes de critérios diferentes)` : '—';
     }));
 }

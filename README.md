@@ -37,6 +37,9 @@ npm start           # http://localhost:4200
 | What are we building for Dinheiro, in what order? | [`docs/plano-dinheiro.md`](docs/plano-dinheiro.md) |
 | Whose problem do we solve, and what might we sell later? | [`docs/problemas-a-resolver.md`](docs/problemas-a-resolver.md), [`docs/produto-radar.md`](docs/produto-radar.md) |
 | How is every value proved? | [`docs/verificabilidade.md`](docs/verificabilidade.md) |
+| How does it look and behave? | [`docs/design.md`](docs/design.md) (explainer art: [`docs/parlamento/STYLE.md`](docs/parlamento/STYLE.md)) |
+| How does data move, step by step? | Open in a browser: [`data-flow.html`](docs/data-flow.html) (whole site), [`data-flow-run.html`](docs/data-flow-run.html) (the daily job), [`data-flow-parlamento.html`](docs/data-flow-parlamento.html), [`data-flow-dinheiro.html`](docs/data-flow-dinheiro.html), [`data-flow-influencia.html`](docs/data-flow-influencia.html), [`relator-law-route-data-flow.html`](docs/relator-law-route-data-flow.html); Parliament's datasets: [`ar-data-map.html`](docs/ar-data-map.html) |
+| What are the Dinheiro rules (R1–R20, B1–B16)? | [`docs/build-spec-dinheiro.md`](docs/build-spec-dinheiro.md), [`addendum B11–B14`](docs/build-spec-dinheiro-addendum-b11-b14.md) (cited by comments in `tools/` and `web/`) |
 
 Working notes: [`auditoria.md`](docs/auditoria.md) (trust audits), [`seo.md`](docs/seo.md),
 [`Pre-Prod-Checkup.md`](docs/Pre-Prod-Checkup.md) (launch checklist).
