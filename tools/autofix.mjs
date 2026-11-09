@@ -27,7 +27,7 @@ import { STEPS } from './lib/steps.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
 import {
-  eligibleScripts, failingScripts, blockingIssue, passedIssues, recentRevert, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, failingScripts, blockingIssue, passedIssues, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from './lib/autofix.mjs';
 
 const DIR = path.join(ROOT, '.autofix');
@@ -82,11 +82,8 @@ function pick() {
   // A6: a bot fix of this script that fails again → revert it.
   const fix = recentFix(git('log', 'HEAD', '--since=48 hours ago', '--format=%H%x09%s'), script);
   if (fix) { out('action', 'revert'); out('revert', fix.sha); console.log(`${script} fails again after the bot fix ${fix.sha.slice(0, 7)} (${fix.subject}): revert it.`); return; }
-  // A6: one attempt. A fix of this script was reverted lately, or the bot stopped on it before (an open issue): no new try, until
-  // the script passes in a daily run (close-passed closes the issue) or a person closes it. Unreadable issues = no try.
-  if (recentRevert(git('log', 'HEAD', '--since=7 days ago', '--format=%H%x09%s'), script)) {
-    out('action', 'none'); console.log(`A bot fix of ${script} was reverted in the last 7 days: no new try. Fix it by hand; a passing run re-arms the bot.`); return;
-  }
+  // A6: one attempt. The bot stopped on this script before (an open issue): no new try, until the script passes in a daily run
+  // (close-passed closes the issue) or a person closes it. Unreadable issues = no try.
   const issues = openIssues();
   if (!issues) { out('action', 'none'); console.log('Could not read the open issues, so not trying: not trying is the safe answer.'); return; }
   const stop = blockingIssue(issues, script);

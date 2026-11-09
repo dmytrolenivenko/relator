@@ -628,6 +628,9 @@ jobs:
               if [ -s "$A/autofix-rails-$r/gate.md" ]; then echo "## Rails, round $r"; echo; cat "$A/autofix-rails-$r/gate.md"; echo; fi
             done
           } > "$RUNNER_TEMP/issue.md"
-          URL=$(gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md")
+          # The issue is the stop sign (rule A6): without it the bot could try again. Retried, and a failure here is loud.
+          URL=""
+          for try in 1 2 3; do URL=$(gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md") && break; URL=""; sleep 10; done
+          [ -n "$URL" ] || { echo "::error::Could not open the issue '$TITLE': the bot may try $AUTOFIX_SCRIPT again. Open it by hand."; exit 1; }
           # A fix needs nothing from you: GitHub has emailed it, so it is closed. Anything else stays open.
           if [ "$TITLE" = "Autofix fixed: $AUTOFIX_SCRIPT" ]; then gh issue close "$URL"; fi

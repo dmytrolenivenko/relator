@@ -17,8 +17,7 @@
  *       reverted and the bot STOPS for that script. Same when the bot gave up (the rails failed twice) or could not push: it
  *       stops. An open issue "Autofix gave up | reverted | could not push | could not revert: <script>" is the stop sign, and
  *       nothing re-arms it but a person closing it or the script passing in a daily run (tools/autofix.mjs close-passed closes
- *       it then). No timer. If the issue cannot be read, or a bot fix of the script was reverted in the last 7 days, the bot
- *       does not try either: not trying is the safe answer.
+ *       it then). No timer. If the issues cannot be read the bot does not try: not trying is the safe answer.
  *   A7  The lines a fix adds may not reach for processes, the network, the environment or dynamic code, and a fix adds at most
  *       MAX_ADDED_LINES lines. Checked by the rails job and again by the push job, on git's own diff.
  */
@@ -58,12 +57,6 @@ export function blockingIssue(issues, script) {
 /** A6: the stop-sign issues of scripts that passed today (not in `failing`): the daily job closes them, so the bot may try again. */
 export function passedIssues(issues, failing) {
   return (issues ?? []).filter(i => { const s = STOP_TITLE.exec(i.title)?.[1]; return s && !failing.includes(s); });
-}
-
-/** A6: a bot fix of `script` was reverted among `git log --format=%H%x09%s` lines (the brake that needs no GitHub issue). */
-export function recentRevert(logLines, script) {
-  const prefix = `Revert "autofix: ${script}: `;
-  return String(logLines ?? '').split(/\r?\n/).some(l => (l.split('\t')[1] ?? '').startsWith(prefix));
 }
 
 /** The part of .data-changes.md about one script (from its "### script — …" heading to the next heading). */

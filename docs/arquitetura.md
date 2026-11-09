@@ -100,8 +100,8 @@ pipeline daily at 05:00 and deploys `release` to relator.pt (Cloudflare Workers,
 is reverted), or the bot gave up, or could not push, it stops for that script: the open issue "Autofix gave up | reverted |
 could not push | could not revert: `<script>`" is the stop sign, and there is no timer. Only two things re-arm the bot: a person
 closing that issue, or the script passing in a daily run (a step of `deploy-prod.yml` closes the issues of the scripts that
-passed). A bot fix of the script reverted in the last 7 days also stops it, in case the issue was never created, and an
-issue list that cannot be read means no try. Another script failing is its own, separate attempt.
+passed). An issue list that cannot be read means no try, and the issue is opened with retries and fails the step loudly if it
+cannot be. Another script failing is its own, separate attempt.
 
 The autofix machines install `@anthropic-ai/claude-code`, pinned, with its install script (it fetches its own binary): the
 one install script the data job ever runs, and only on the machine that holds the API key and cannot push.

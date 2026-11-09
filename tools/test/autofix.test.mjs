@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STEPS } from '../lib/steps.mjs';
 import {
-  eligibleScripts, failingScripts, blockingIssue, passedIssues, recentRevert, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, failingScripts, blockingIssue, passedIssues, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from '../lib/autofix.mjs';
 
 test('A1/A2: only parse failures of steps without a secret, in order; outages, resumos and derived are left alone', () => {
@@ -167,10 +167,3 @@ test('A6, one attempt: any "stopped" issue of the script blocks the bot; only a 
   assert.deepEqual(passedIssues(issues, ['concursos.mjs', 'budget.mjs', 'votes.mjs', 'glossary.mjs']), []);
 });
 
-test('A6, the brake that needs no issue: a bot fix of the script reverted in the last 7 days', () => {
-  const log = ['aaa\tdata: refresh 2026-11-09', 'bbb\tRevert "autofix: concursos.mjs: Read ISO dates"', 'ccc\tautofix: concursos.mjs: Read ISO dates'].join('\n');
-  assert.equal(recentRevert(log, 'concursos.mjs'), true);
-  assert.equal(recentRevert(log, 'budget.mjs'), false);
-  assert.equal(recentRevert('ccc\tautofix: concursos.mjs: Read ISO dates', 'concursos.mjs'), false, 'a fix that was not reverted is not a stop');
-  assert.equal(recentRevert('', 'concursos.mjs'), false);
-});
