@@ -47,7 +47,7 @@ const FLAGS_REPORT = '.data-flags.md'; // read by .github/workflows/deploy-prod.
 // Secrets only some steps need: removed from every other step's environment.
 const STEP_SECRETS = new Set(STEPS.flatMap(s => s.keys ?? []));
 const fmtSecs = ms => `${Math.round(ms / 1000)}s`;
-// A step that exits with this code has nothing new to build (derived.mjs between monthly refreshes):
+// A step that exits with this code has nothing new to build (derived.mjs between its weekly refreshes):
 // its published outputs are kept, without a warning.
 const KEEP_PUBLISHED = 3;
 const SKIPPED_REPORT = '.data-skipped.md'; // read by .github/workflows/deploy-prod.yml ("Report kept data"); not published

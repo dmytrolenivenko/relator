@@ -25,8 +25,8 @@ import { AREA_SHORT } from '../financas/fin-format';
           <tr><td>Partidos registados</td><td>Tribunal Constitucional</td><td>todos os dias</td></tr>
           <tr><td>Orçamento e a sua execução</td><td>Entidade Orçamental, Eurostat</td><td>todos os dias <span class="muted">(a execução sai uma vez por mês)</span></td></tr>
           <tr><td>Concursos abertos</td><td>IMPIC · Portal BASE (anúncios)</td><td>todos os dias</td></tr>
-          <tr><td>Contratos, empresas e organismos, mercados, concorrência</td><td>IMPIC · Portal BASE, DGAEP · SIOE, CNE</td><td>uma vez por mês</td></tr>
-          <tr><td>Fundos europeus</td><td>Recuperar Portugal (PRR), AD&amp;C (PT2030)</td><td>uma vez por mês</td></tr>
+          <tr><td>Contratos, empresas e organismos, mercados, concorrência</td><td>IMPIC · Portal BASE, DGAEP · SIOE, CNE</td><td>uma vez por semana, à segunda-feira</td></tr>
+          <tr><td>Fundos europeus</td><td>Recuperar Portugal (PRR), AD&amp;C (PT2030)</td><td>uma vez por semana, à segunda-feira</td></tr>
           <tr><td>Registo de transparência da UE</td><td>Comissão Europeia</td><td>todos os dias</td></tr>
         </tbody>
       </table>

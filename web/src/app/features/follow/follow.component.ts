@@ -56,7 +56,7 @@ interface Followed {
       </section>
     } @else if (rows()) {
       @let list = rows()!;
-      <p class="hint">Dados publicados em {{ ptDate(day()) }}; a lista atualiza-se uma vez por mês. Os contratos aparecem no Portal BASE com atraso. A lista fica só neste navegador e nunca é enviada.</p>
+      <p class="hint">Dados publicados em {{ ptDate(day()) }}; a lista atualiza-se uma vez por semana, à segunda-feira. Os contratos aparecem no Portal BASE com atraso. A lista fica só neste navegador e nunca é enviada.</p>
       @if (!seenDay) { <p class="hint">Sem novidades desde que começou a seguir.</p> }
       <div class="theme-field"><span class="theme-label">Tema</span>
         <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" (themeChange)="setTheme($event)" />

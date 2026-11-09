@@ -20,9 +20,9 @@ export const STEPS = [
   { script: 'votes.mjs', args: BIG, required: true, outputs: ['votes.json', 'activity.json', 'percurso.json'], what: 'initiatives and their votes (parlamento.pt: Iniciativas)' },
   { script: 'budget.mjs', args: BIG, outputs: ['budget.json'], what: 'State Budget figures (Parliament votes + Eurostat/dados.gov.pt)' },
   { script: 'amendments.mjs', args: [], outputs: ['orcamento-alteracoes.json', 'orcamento-alteracoes'], what: 'budget amendments by party (parlamento.pt)' },
-  // The pages and figures built from the Portal BASE zips (monthly refresh). Writes web/public/derived (outside this folder swap);
+  // The pages and figures built from the Portal BASE zips (weekly refresh, Mondays). Writes web/public/derived (outside this folder swap);
   // only the receipts of its zips come here, so their raw copies are kept.
-  { script: 'derived.mjs', args: BIG, outputs: ['derived-sources.json'], what: 'company pages, Agenda, Barómetro (Portal BASE zips, monthly refresh)' },
+  { script: 'derived.mjs', args: BIG, outputs: ['derived-sources.json'], what: 'company pages, Agenda, Barómetro (Portal BASE zips, weekly refresh on Mondays)' },
   // Open tenders (D8, Oportunidades): daily, since deadlines are days away.
   { script: 'concursos.mjs', args: BIG, outputs: ['concursos.json'], what: 'open tenders (IMPIC notices)' },
   { script: 'summary.mjs', args: [], required: true, outputs: ['summary.json'], what: 'site summary (no download: reads the files above)' },
