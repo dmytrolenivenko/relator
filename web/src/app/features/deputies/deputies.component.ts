@@ -10,6 +10,7 @@ import { ExtraValue, ListedValue } from '../../core/models/deputy-activity.model
 import { rank } from '../../core/rank';
 import { EndsComponent, EndsPick, lowerLabel } from './ends.component';
 import { DeputyCardComponent } from './deputy-card.component';
+import { AnswersComponent } from './answers.component';
 import { TermComponent } from '../../core/glossary/term.component';
 import { DeputyProfile } from '../../core/models/deputy.models';
 import { PartiesFile } from '../../core/models/party.models';
@@ -34,7 +35,7 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
 @Component({
   selector: 'vp-deputies',
   standalone: true,
-  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent, ThemePickComponent],
+  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent, ThemePickComponent, AnswersComponent],
   template: `
     <section class="intro">
       <vp-parliament-tabs tab="deputados" />
@@ -181,6 +182,9 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     } @else {
       <p class="note" data-loading>A carregar…</p>
     }
+
+    <!-- Folded, after the list: how each recipient (minister, Câmara…) answered the deputies' questions. Not about the deputies. -->
+    <vp-answers />
   `,
   styles: `
     :host { display: grid; gap: 20px; }

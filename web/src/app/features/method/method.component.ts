@@ -55,6 +55,7 @@ import { AREA_SHORT } from '../financas/fin-format';
         <details>
           <summary>A etapa de uma iniciativa (Percurso)</summary>
           <p>Cada um dos cerca de 70 nomes oficiais de fase pertence a uma etapa, pelo nome exato. Um nome novo aparece com o nome oficial e sem etapa, até haver regra.</p>
+          <p>As votações na comissão aparecem na fase onde o ficheiro as regista, com o nome da comissão. Não contam nas votações, no Vota tu nem nas percentagens dos partidos.</p>
         </details>
         <details>
           <summary>Um contrato</summary>

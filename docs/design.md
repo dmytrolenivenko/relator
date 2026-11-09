@@ -537,7 +537,11 @@ Every block shows under every filter: an empty slice says so and never disappear
 `/entidade/:nif`.
 
 **A Parlamento list screen** has the strip, then the key numbers, then the weekly chart (`.wk-*`), then the filter panel, then
-`.items` rows grouped by month, then "Mostrar mais".
+`.items` rows grouped by month, then "Mostrar mais". Records that belong to the screen but not to its list sit after it as
+`details.fold`, closed, untouched by the list's filters: Votações ends with "Moções e programa do Governo" and "Eleições e
+composições de órgãos" (`vp-plenary`; under a theme they give way to one line, as they have no committee), Deputados with
+"Respostas às perguntas dos deputados" (`vp-answers`: a plain table by recipient, alphabetical, numbers right-aligned, no bars
+and no colour, so it never reads as a ranking; on a phone each row is the name over one line of numbers with their words).
 
 **A detail page** (party, deputy, vote, initiative, entity) has the trail back, the identity, the key facts (`.strip.facts`),
 then sections (`.section-head`) of blocks without boxes: a small heading over a thin rule, two side by side on a wide screen.
@@ -641,10 +645,17 @@ Moving between **screens** is never a tab: it is the strip (§6.4). A section's 
 | `.answers` | questions answered by the data, as tiles | the question, the value beside its reference (`.vs-bar`), then the count in small type |
 | `.od` | **an opened row**, the same parts on every Finanças screen in this order and never more | what it is (`.od-what`, one line) → key facts as tiles (`.od-facts`) → who, as cards that open their page (`.od-who > .od-card`) → a small chart → **at most two actions** (`.od-acts > .od-btn`). No sentences between them. |
 | `.hits` | the count under a filter bar | "**N** de M" and what narrowed them, with a "Limpar" link |
+| `.jl` (`vp-joint`) | **a short list of related initiatives** on a detail page ("Discutida em conjunto com") | a `.section-head` and a `.section-note` with the count; each row: type · number · author as the file writes it (muted), the official title (ink, 600, `›` when it opens our page; else plain with "Página oficial ↗"), its stage in words (muted); rows split by a rule. Not `vp-initiative-card`: up to 20 rows would be a wall. First 5, then a `button.more` "Mostrar mais N" in place |
 | `main .more` | "Mostrar mais" / "Ver todas (N) ›" | One button for every list, following the clickable rule. A `<button>` opens more in place (it shows a chevron and turns tinted when open); an `<a>` goes to the full page. On a phone it is full width, 48px, centred. |
 
 **Long lists get filters, not new pages.** Over 10 rows: a search box plus the list's own filters, options in the file's own words
 with their counts, and "N de M" when filtered.
+
+**A long list inside a fold** (Orçamento's amendments, 1 Nov 2026: 2,193 rows) keeps the same `.filter-bar` + `vp-filter-sheet`
+inside its `.panel`, **not sticky** (the fold is short-lived), then `.hits` and `.items` rows that open in place. Its rows load
+only when the list opens ("A carregar…" while they come; if they fail, the list says so and shows what the page already has).
+A vote inside an opened row, or in a fold of its own (the Conta Geral do Estado, after «Quem aprovou»), uses the «Quem aprovou»
+columns: the column's square and its word (A favor · Abstenção · Contra), each party a `.ptag` in seat order.
 
 ### 7.4 Numbers
 
@@ -664,6 +675,8 @@ with their counts, and "N de M" when filtered.
 | `.result` (`.ok` / `.no`) | a vote's result, **always in words** | approved green, rejected red: the vote's colours, never a party's |
 | `.theme-chip` (`.none`) | what a row is about: its theme (`themeChip()` in `themes.ts`) | a light tint of the theme (`--tc`), a square in it, the theme named; first in the meta line, the committee's short name after it. `.none`: band + muted, "Ainda sem comissão" / "Sem comissão" / "Sem tema" |
 | `vp-stage-line` | where an initiative is on its route | one block per stage (done `--green-2`, now `--green`, ended ok/no), then "etapa 4 de 7 · último passo há 472 dias" |
+| `.cv` (`vp-percurso`) | **a committee vote** on the route, under its phase | a 2px `--line` rule on its left so it never reads as a plenary vote; "Votação na comissão" (ink, 600), the `.result` in words, the committee's name (muted), the official description word for word, then `vp-vote-bar [groups]="true"`: each column **named in words** with its groups, **no bar and no deputy counts** (a committee's seats are not the plenary's); on a phone the columns stay, two to a row, no "Partidos" fold. Never a link to `/votacao` |
+| `.rel` (`vp-percurso`) | the rapporteurs, in the committee stage | "Relator: name (GP)" + the committee in small muted type; the name is a link only when the official id has a deputy page |
 | `.tag` | a small label on a hub card name | |
 
 ### 7.6 Containers

@@ -26,6 +26,8 @@ export interface Tender {
   changed: boolean;
   /** The buyer has an entity page. */
   page: boolean;
+  /** T8: days the notice gave for proposals (PrazoPropostas); null when it gives none; absent in files before 1 Nov 2026. */
+  window?: number | null;
 }
 
 /** web/public/data/concursos.json. */
@@ -39,6 +41,8 @@ export interface ConcursosFile {
   rules: Record<string, string>;
   counts: { notices: number; procedures: number; changes: number; attached: number; noDeadline: number; unreadable: number };
   srcs: SourceRef[];
+  /** T8: the country's median days for proposals and each listed buyer's [median, procedures], over every procedure of the files (absent before 1 Nov 2026). */
+  windows?: { min: number; national: { median: number | null; p10: number | null; p90: number | null; n: number }; buyers: Record<string, [median: number, procedures: number]> };
   rows: Tender[];
   sources: Source[];
 }

@@ -2,7 +2,7 @@
  * amendments.mjs — relator.pt
  *
  * The rules of D1.1 (docs/funcionalidades.md, docs/produto.md §2 rule 5's exception): State Budget amendments by party,
- * counts only. Pure functions over the parsed "OEPropostasAlteracao<ano>Or" file of Parliament's "Orçamento do Estado"
+ * counted, and every amendment as one row with its official fields and votes. Pure functions over the parsed "OEPropostasAlteracao<ano>Or" file of Parliament's "Orçamento do Estado"
  * dataset; tools/amendments.mjs downloads, keeps and writes. No euros: the file has no amount field (the money fields
  * ProgramasMedidas / Medidas_Programas are empty in every 2026 amendment, the amounts live only in each PDF), and reading
  * them out of the text would be parsing, not reading a field (rule 3). Each amendment links to its official PDF instead.
@@ -31,10 +31,16 @@ export const PROPOSER_RULE =
   'Proponente = campo GrupoParlamentar_Partido, sem alterações. Uma proposta conjunta (ex.: "PSD, CDS-PP") conta uma vez, na linha conjunta. ' +
   'Quando o campo traz nomes de deputados em vez de um grupo, conta na linha "Deputados do <partido>", com o partido do campo Proponentes[].GP_Partido.';
 export const VOTE_RULE =
-  'Votos de cada proposta aprovada, do campo Votacoes[].GruposParlamentares (GrupoParlamentar e Voto, lado a lado), sem alterações: cada votação como o Parlamento a publica ' +
+  'Votos de cada proposta, do campo Votacoes[].GruposParlamentares (GrupoParlamentar e Voto, lado a lado), sem alterações: cada votação como o Parlamento a publica ' +
   '(uma proposta votada por partes tem uma votação por parte, nunca juntas), com a data, o que foi votado (Descricoes, SubDescricao ou DiplomasTerceirosouPropostasDeLeiMapas) e o resultado (ResultadoCompleto). ' +
   'O nome do grupo passa a sigla pelo nome em parties.json (sem contar maiúsculas nem acentos); um deputado escrito "Nome(SIGLA)" fica com o nome e a sigla. Pela ordem dos lugares. ' +
   'Tema = campo Tema, separado por ";", sem alterações.';
+export const TYPE_RULE = 'Tipo = campo Tipo, sem alterações (Aditamento, Substituição, Eliminação…, como o Parlamento os escreve).';
+export const NO_VOTE_RULE =
+  'Uma proposta sem nenhuma votação no ficheiro (campo Votacoes vazio) aparece sem posições, com o seu estado oficial, que diz porquê (ex.: Retirado(a), Não Admitida, Prejudicado(a)).';
+export const REQUEST_RULE =
+  'Pedidos de avocação = campo Requerimentos[].Requerimento (Data, Titulo, Observacoes, Ficheiro), sem alterações. «Aprovado» / «não aprovado» = o campo Aprovado (True / False), ' +
+  'sem mais leitura: um pedido substituído ou retirado também tem False.';
 /** Official vote words (Voto) → the site's position letters (X = absent). A word not listed is kept as written and reported. */
 export const VOTE_WORDS = { 'Favor': 'F', 'Contra': 'C', 'Abstenção': 'A', 'Ausente': 'X' };
 export const ORDER_RULE = 'Ordem dos lugares no Parlamento (do maior grupo para o menor); linhas conjuntas e de deputados a seguir ao primeiro partido. Não é uma classificação.';
@@ -79,8 +85,9 @@ const emptyCounts = () => Object.fromEntries(['proposed', ...BUCKETS].map(b => [
 
 /**
  * Counts per proposer, in seat order. `seatOrder` = party codes, largest group first; `names` = code → full name (parties.json),
- * to read who voted. Each approved row carries its official themes and its votes as published (votesOf, VOTE_RULE).
- * → { total, counts, groups: [{ key, kind, parties, counts, byState }], approved: [rows], warnings }
+ * to read who voted. Every amendment is one row (rowOf): `approved` holds the approved and partly approved ones, `others` every
+ * other one (rejected, not voted, still to vote), each with its official type, themes, avocation requests and votes as published.
+ * → { total, counts, groups: [{ key, kind, parties, counts, byState }], approved: [rows], others: [rows], warnings }
  */
 export function summarise(amendments, seatOrder, codes = seatOrder, names = {}) {
   if (!Array.isArray(amendments) || !amendments.length) throw new Error('amendments: the file has no PropostaDeAlteracao list.');
@@ -88,6 +95,7 @@ export function summarise(amendments, seatOrder, codes = seatOrder, names = {}) 
   const groups = new Map();
   const total = emptyCounts();
   const approved = [];
+  const others = [];
   const warnings = new Set();
   for (const a of amendments) {
     if (!a?.ID || seen.has(a.ID)) throw new Error(`amendments: missing or repeated ID "${a?.ID}".`);
@@ -101,14 +109,8 @@ export function summarise(amendments, seatOrder, codes = seatOrder, names = {}) 
     for (const c of [g.counts, total]) { c.proposed++; c[bucket]++; }
     const state = (a.Estado ?? '').trim() || '(sem estado)';
     g.byState[state] = (g.byState[state] ?? 0) + 1;
-    if (bucket === 'approved' || bucket === 'partial') {
-      const votes = votesOf(a, names, seatOrder);
-      for (const w of votes.warnings) warnings.add(`${w} (ex.: proposta ${a.ID}): mantido como publicado`);
-      approved.push({
-        id: String(a.ID), number: a.Numero ?? null, title: a.Titulo ?? null, about: articleTitles(a), state: a.Estado, proposer: who.key,
-        date: dayOf(a.Data), pdf: a.Ficheiro ?? null, themes: themesOf(a), votes: votes.list
-      });
-    }
+    const row = rowOf(a, who.key, names, seatOrder, warnings);
+    (bucket === 'approved' || bucket === 'partial' ? approved : others).push(row);
   }
   const rank = g => {
     const i = seatOrder.indexOf(g.parties[0]);
@@ -118,8 +120,45 @@ export function summarise(amendments, seatOrder, codes = seatOrder, names = {}) 
     const a = rank(x), b = rank(y);
     return a[0] - b[0] || a[1] - b[1] || a[2].localeCompare(b[2]);
   });
-  approved.sort((x, y) => list.findIndex(g => g.key === x.proposer) - list.findIndex(g => g.key === y.proposer) || x.id.localeCompare(y.id, 'en', { numeric: true }));
-  return { total, groups: list, approved, warnings: [...warnings] };
+  const at = new Map(list.map((g, i) => [g.key, i]));
+  const order = (x, y) => at.get(x.proposer) - at.get(y.proposer) || x.id.localeCompare(y.id, 'en', { numeric: true });
+  approved.sort(order);
+  others.sort(order);
+  return { total, groups: list, approved, others, warnings: [...warnings] };
+}
+
+/**
+ * One amendment as published: official number, titles, state, type (Tipo), date, PDF, themes (Tema), its votes (votesOf: none for
+ * one never voted, whose state says why) and, only when it has any, the requests to bring it to a plenary vote (requestsOf).
+ */
+export function rowOf(a, proposer, names = {}, seatOrder = [], warnings = new Set()) {
+  const votes = votesOf(a, names, seatOrder);
+  for (const w of votes.warnings) warnings.add(`${w} (ex.: proposta ${a.ID}): mantido como publicado`);
+  const requests = requestsOf(a);
+  for (const w of requests.warnings) warnings.add(`${w} (ex.: proposta ${a.ID}): mantido como publicado`);
+  const type = String(a.Tipo ?? '').trim() || null;
+  return {
+    id: String(a.ID), number: a.Numero ?? null, title: a.Titulo ?? null, about: articleTitles(a), state: a.Estado ?? null, proposer,
+    date: dayOf(a.Data), pdf: a.Ficheiro ?? null, type, themes: themesOf(a), votes: votes.list,
+    ...(requests.list.length ? { requests: requests.list } : {})
+  };
+}
+
+/**
+ * The requests to bring an amendment to a plenary vote ("Requerimento de Avocação"), as the file lists them: day, official title and
+ * note word for word, the PDF, and the Aprovado field read only as True / False (anything else: null, reported).
+ * → { list: [{ date, title, note?, approved: true | false | null, pdf }], warnings }
+ */
+export function requestsOf(a) {
+  const warnings = [];
+  const list = arr(a?.Requerimentos?.Requerimento).map(r => {
+    const word = String(r?.Aprovado ?? '').trim();
+    const approved = word === 'True' ? true : word === 'False' ? false : null;
+    if (approved === null) warnings.push(`requerimento com Aprovado "${word}"`);
+    const note = String(r?.Observacoes ?? '').trim();
+    return { date: dayOf(r?.Data), title: String(r?.Titulo ?? '').trim() || null, ...(note ? { note } : {}), approved, pdf: r?.Ficheiro ?? null };
+  });
+  return { list, warnings };
 }
 
 /** Official titles of the articles an amendment touches (Iniciativas_Artigos[].Titulo), distinct, joined; null if none. */

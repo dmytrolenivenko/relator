@@ -7,11 +7,12 @@ import { DerivedService } from '../../core/derived.service';
 import { EntidadeRow, EntidadesTop } from '../../core/models/derived.models';
 import { pageTitle } from '../../core/page-title';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { InfoComponent } from '../../core/info.component';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { norm } from '../../shared/viz/viz.util';
 import { fold } from '../../core/text';
-import { nf } from '../barometro/barometro.util';
+import { dec, nf, ptDate } from '../barometro/barometro.util';
 import { eurS } from './fin-format';
 import { FinHeadComponent } from './fin-head.component';
 import { FinCount, FinCountsComponent } from './fin-counts.component';
@@ -328,6 +329,8 @@ export class EntidadesComponent {
 
   /** First the head (~30 kB: the biggest names of every role and the counts of all), so the page paints at once; the full list follows behind it. */
   private readonly topFile = toSignal(this.derived.entidadesTop$);
+  /** D4: the country's EU funds (fundos.json), for «Recebem fundos»'s key numbers. */
+  private readonly fundos = toSignal(this.derived.fundos$);
   private readonly fullFile = toSignal(this.derived.entidadesTop$.pipe(switchMap(() => this.derived.entidadesLista$)));
   readonly data = computed(() => this.fullFile() ?? this.topFile() ?? (this.fullFile() === undefined ? undefined : null));
   /** The head, while it is all there is. */
@@ -464,6 +467,18 @@ export class EntidadesComponent {
     if (!d) return [];
     // Under a theme: the public bodies of its ministries (the list's own count), named; buyers and sellers among them.
     const th = this.themeOn() && !this.head() ? themeFilterLabel(this.themeF()) : null;
+    // «Recebem fundos»: the dates of the PRR's projects and the PT2030's execution, the whole country (F5, F7); without them, the usual three.
+    const fu = this.fundos(), t = fu?.prr.timing;
+    if (this.papelSel() === 'fundos' && !th && t) {
+      const when = t.asOf ? ' (lista de ' + ptDate(t.asOf) + ')' : '';
+      const out: FinCount[] = [
+        { n: nf(t.overdue), label: 'PRR: prazo passado, sem conclusão', info: `Projetos do PRR por concluir com a data prevista de conclusão já passada, de ${nf(t.open)} por concluir e ${nf(t.projects)} na lista${when}. São as datas da lista, não a razão.` },
+        { n: nf(t.late), label: 'PRR: concluídos depois do previsto', info: `Projetos do PRR concluídos depois da data prevista, de ${nf(t.finished)} concluídos${when}. ${nf(t.loans)} dos ${nf(t.projects)} projetos são empréstimos (${eurS(t.loanEuros)}); os outros são subvenções.` }
+      ];
+      const pt = fu!.pt2030;
+      if (pt.execution != null && pt.costApproved != null && pt.costExecuted != null) out.push({ n: (pt.execution > 0 && pt.execution < 10 ? dec(pt.execution) : nf(Math.round(pt.execution))) + '%', label: 'PT2030: custo executado', info: `Custo total elegível executado (${eurS(pt.costExecuted)}) sobre o aprovado (${eurS(pt.costApproved)}), em todas as operações do Portugal 2030${pt.asOf ? ' (lista de ' + ptDate(pt.asOf) + ')' : ''}.` });
+      return out;
+    }
     if (th) return [
       { n: nf(this.matching('papel').length), label: 'Organismos, ' + th.label, info: 'Organismos públicos cujo ministério (SIOE) tutela uma área do Orçamento deste tema. Os fornecedores não têm ministério e não entram.' },
       { n: nf(this.facets().papel[1]), label: 'Compram' },
@@ -560,14 +575,22 @@ export class EntidadesComponent {
       'prr-projetos': ['Fundos europeus: PRR, projetos', 'cd_projeto, ds_projeto'],
       'pt2030-operacoes': ['Fundos europeus: PT2030, operações', 'Nif Beneficiário, Fundo Aprovado, Fundo Pago']
     };
-    return d.sources.map(s => {
+    // D4 «Recebem fundos»: the key numbers' receipts (fundos.json), before the files of the list.
+    const fu = this.fundos(), t = fu?.prr.timing, extra: ReceiptItem[] = [];
+    if (this.papelSel() === 'fundos' && t) {
+      extra.push({ label: 'PRR: por concluir com o prazo previsto passado', value: `${nf(t.overdue)} de ${nf(t.open)}`, src: { ...t.src, source: sourceKey(fu!.sources, t.src.source) } });
+      extra.push({ label: 'PRR: concluídos depois do previsto', value: `${nf(t.late)} de ${nf(t.finished)}`, src: { ...t.src, source: sourceKey(fu!.sources, t.src.source) } });
+      const pt = fu!.pt2030;
+      if (pt.exec && pt.costApproved != null && pt.costExecuted != null) extra.push({ label: 'PT2030: custo elegível executado, de aprovado', value: `${eurS(pt.costExecuted)} de ${eurS(pt.costApproved)}`, src: { ...pt.exec, source: sourceKey(fu!.sources, pt.exec.source) } });
+    }
+    return [...extra, ...d.sources.map(s => {
       const id = s.id.split(':')[0], fund = FUNDS[id];
       return {
         label: id === 'sioe' ? 'SIOE (ministério e tipo de unidade)' : fund ? fund[0] : `Contratos de ${id.replace(/^base-/, '').slice(0, 4)}`,
         value: `${nf(this.allCount())} empresas e organismos`,
         src: { source: s.id, field: id === 'sioe' ? 'Ministério/Secretaria Regional, Tipo de Entidade' : fund ? fund[1] : 'adjudicante, adjudicatarios, precoContratual, tipoprocedimento', rule: fund ? FUNDS_RULE : RULE }
       };
-    });
+    })];
   });
 
   set(q: Record<string, string | number | null>): void {

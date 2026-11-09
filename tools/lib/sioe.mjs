@@ -21,6 +21,21 @@ export const SIOE_KEEP = {
 };
 const EXPECTED_ROWS = 6309, ROWS_TOLERANCE = 0.05;
 
+/**
+ * A body SIOE says has ended («Situação atual»: Extinta, Inativa, Dissolvida, Encerrada, Liquidada): it answers to no ministry today.
+ * Any other value (Ativa, Em extinção, Em reestruturação, empty, one never seen) counts as live: only a state that says the body has
+ * ended cuts a link, so a new spelling can never drop a ministry by itself (the build logs every value it met).
+ */
+export const isEnded = situation => /^(extint|inativ|inactiv|dissolvid|encerrad|liquidad)/.test(String(situation ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase());
+/** Live bodies' rows first (each group in its own order): a NIPC listed for an ended body and for its live successor takes the live one. */
+export const liveFirst = entities => [...entities.filter(e => !isEnded(e.situation)), ...entities.filter(e => isEnded(e.situation))];
+/** «Situação atual» values and how many rows carry each, for the build log. */
+export function situations(entities) {
+  const out = new Map();
+  for (const e of entities) { const s = String(e.situation ?? '').trim() || '(vazio)'; out.set(s, (out.get(s) ?? 0) + 1); }
+  return out;
+}
+
 /** CSV with `;` delimiters, quoted fields with "" escapes, quoted fields may hold newlines. Yields arrays of strings. */
 export function* csvRows(text, delimiter = ';') {
   let row = [], field = '', quoted = false;

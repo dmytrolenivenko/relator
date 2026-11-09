@@ -11,11 +11,12 @@
  */
 import { CATEGORY_TOP, N_CELL } from './constants.mjs';
 import { cents, isPageableNif, lastModifications, round2 } from './base.mjs';
+import { isEnded, liveFirst } from './sioe.mjs';
 
 const byKey = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 export const TUTELA_RULES = {
-  join: 'Organismo → ministério: a coluna «Ministério/Secretaria Regional» do SIOE (DGAEP), pelo NIPC do organismo igual ao NIF do adjudicante no Portal BASE. Só organismos com ministério indicado no SIOE; os municípios e as entidades sem ministério ficam de fora. O ministério é escrito como o SIOE o escreve.',
+  join: 'Organismo → ministério: a coluna «Ministério/Secretaria Regional» do SIOE (DGAEP), pelo NIPC do organismo igual ao NIF do adjudicante no Portal BASE. Só organismos com ministério indicado no SIOE; os municípios e as entidades sem ministério ficam de fora, e também os organismos que o SIOE dá como extintos ou inativos («Situação atual»): já não respondem a nenhum ministério. Um NIPC listado para um organismo extinto e para outro ativo fica com o do ativo. O ministério é escrito como o SIOE o escreve.',
   totals: 'Contratos dos organismos de cada ministério por ano do ficheiro: número e soma do preço contratual (precoContratual); ajuste direto = tipoprocedimento contém «ajuste direto», sobre os contratos sem número de acordo-quadro (os contratos ao abrigo de acordo-quadro ficam fora do numerador e do denominador, como no Barómetro B2). Um idcontrato repetido conta uma vez.',
   single: 'Um procedimento é um idprocedimento sem ajuste direto, com pelo menos um NIF na lista concorrentes; conta no ministério do adjudicante. «Um só concorrente» = exatamente 1 NIF na união das listas dos seus contratos (como no Barómetro, B7).',
   rises: 'Contratos do ano com pelo menos uma modificação publicada e preço original positivo; «ficou mais caro» = o preço da última modificação (modifContratoPrecoAlterado) é estritamente maior que o precoContratual; o valor é a soma das diferenças (como no Barómetro, B10).',
@@ -28,12 +29,15 @@ export const TUTELA_RULES = {
  */
 export const regionOf = ministry => /\(RAA\)|Regional dos Açores/i.test(ministry) ? 'acores' : /\(RAM\)|Regional da Madeira/i.test(ministry) ? 'madeira' : 'republica';
 
-/** NIPC → ministry, for every SIOE entity with a ministry and a valid 9-digit NIPC (the first spelling wins on a repeated NIPC). */
+/**
+ * NIPC → ministry, for every live SIOE entity with a ministry and a valid 9-digit NIPC (the first spelling wins on a repeated NIPC).
+ * An ended body (isEnded, «Situação atual») gives no ministry: its NIPC is joined only through a live row, if there is one.
+ */
 export function ministryByNif(entities) {
   const out = new Map();
-  for (const e of entities) {
+  for (const e of liveFirst(entities)) {
     const m = String(e.ministry ?? '').trim();
-    if (!m || !/^\d{9}$/.test(e.nipc ?? '') || out.has(e.nipc)) continue;
+    if (!m || isEnded(e.situation) || !/^\d{9}$/.test(e.nipc ?? '') || out.has(e.nipc)) continue;
     out.set(e.nipc, m);
   }
   return out;

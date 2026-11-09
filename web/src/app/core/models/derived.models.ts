@@ -143,22 +143,42 @@ export interface Entity {
 export interface EntityFunds {
   prr?: {
     contracted: number; paid: number; projects: number;
-    top: { code: string; name: string | null; investment: string | null; contracted: number; paid: number }[];
-    src: SourceRef; names: SourceRef;
+    /** F5 over all its projects, on the day the project list refers to (absent in builds before 1 Nov 2026). */
+    timing?: FundsTiming & { asOf: string | null };
+    top: { code: string; name: string | null; investment: string | null; contracted: number; paid: number; project?: PrrProject }[];
+    src: SourceRef; names: SourceRef; project?: SourceRef; dates?: SourceRef;
   };
   pt2030?: {
     approved: number; paid: number; operations: number;
-    top: { code: string; name: string; programme: string; funds: string[]; state: string; approved: number; paid: number }[];
-    src: SourceRef;
+    /** F7: eligible cost approved and executed, execution in % (absent in builds before 1 Nov 2026; null when nothing approved). */
+    costApproved?: number; costExecuted?: number; execution?: number | null;
+    top: { code: string; name: string; programme: string; funds: string[]; state: string; approved: number; paid: number; costApproved?: number; costExecuted?: number; execution?: number | null }[];
+    src: SourceRef; exec?: SourceRef;
   };
 }
+
+/** F5: projects finished (of them after the planned end) and not finished (of them past it). */
+export interface FundsTiming { finished: number; late: number; open: number; overdue: number }
+
+/** F6 + F5: the whole PRR project (its approved and paid, a loan or a grant) and its dates; `late` only when it is so, with the days. */
+export interface PrrProject { approved: number; paid: number; loan: boolean; plan: string | null; end: string | null; late?: 'late' | 'overdue'; days?: number }
 
 /** derived/fundos.json: the country's EU funds; `top`: [nif, name, committed, paid, has a page (1/0)], most paid first. */
 export interface FundosFile {
   generatedAt: string;
   rules: Record<string, string>;
-  prr: { contracted: number; paid: number; projects: number; recipients: number; asOf: string | null; others: { count: number; contracted: number; paid: number }; top: [string, string, number, number, number][]; src: SourceRef };
-  pt2030: { approved: number; paid: number; operations: number; recipients: number; asOf: string | null; others: { count: number; approved: number; paid: number }; top: [string, string, number, number, number][]; src: SourceRef };
+  prr: {
+    contracted: number; paid: number; projects: number; recipients: number; asOf: string | null; others: { count: number; contracted: number; paid: number }; top: [string, string, number, number, number][]; src: SourceRef;
+    /** F5/F6 over the whole project list (absent in builds before 1 Nov 2026). */
+    timing?: FundsTiming & { asOf: string | null; projects: number; approved: number; paid: number; loans: number; loanEuros: number; src: SourceRef };
+    /** F8: by head office (absent without SIOE). */
+    sede?: { municipios: number; national: PrrSede | null; unattributed: (PrrSede & { why: string })[] };
+  };
+  pt2030: {
+    approved: number; paid: number; operations: number; recipients: number; asOf: string | null; others: { count: number; approved: number; paid: number }; top: [string, string, number, number, number][]; src: SourceRef;
+    /** F7 (absent in builds before 1 Nov 2026). */
+    costApproved?: number; costExecuted?: number; execution?: number | null; exec?: SourceRef;
+  };
   named: string;
   sources: Source[];
 }
@@ -547,13 +567,22 @@ export interface Municipio {
   directShare: MunicipioMetric & { of: number };
   publishDays: MunicipioMetric;
   src: Rule[];
+  /** F8: PRR money of the beneficiaries whose head office is in this concelho (absent without funds or before 1 Nov 2026). */
+  prr?: PrrSede & { src: SourceRef };
 }
+
+/** F8: one head-office concelho's PRR money (final or direct beneficiaries). */
+export interface PrrSede { sede: string; contracted: number; paid: number; recipients: number }
 
 export interface MunicipiosFile {
   generatedAt: string;
   asOf: string;
   municipios: Municipio[];
   distribution: Record<string, { p10: number; p50: number; p90: number }>;
+  /** F8: the day of the PRR entity list, the «Nacional» line and the names left unattributed (absent without funds). */
+  prrAsOf?: string | null;
+  prrNational?: PrrSede | null;
+  prrUnattributed?: (PrrSede & { why: string })[];
   sources: Source[];
 }
 
