@@ -6,7 +6,7 @@ export type AnalyticsEvent = 'view' | 'search' | 'download' | 'feedback' | 'clai
 export const NO_RESULT = '(sem resultado)';
 
 /**
- * Privacy-safe counting (docs/build-spec-dinheiro.md §12): which event, on which page path, and for a search only the NIF of the page
+ * Privacy-safe counting (docs/dinheiro/build-spec.md §12): which event, on which page path, and for a search only the NIF of the page
  * found. Fire-and-forget POSTs to our own origin: no cookie, no storage of any kind, no visitor id, no referrer, never awaited,
  * never throws, and an error (the endpoints do not exist under `ng serve`) is dropped silently.
  */

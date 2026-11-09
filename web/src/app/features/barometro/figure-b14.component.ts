@@ -4,7 +4,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 import { PickOption } from '../../shared/pick.component';
 import { BarListComponent, BarRow } from './bar-list.component';
 import { FigureComponent } from './figure.component';
-import { eurM, nf, receiptItems, share } from './barometro.util';
+import { eurM, nf, pct, receiptItems, share, yearLabel } from './barometro.util';
 
 /**
  * B14: the price of the contracts already signed, by the year their planned end falls in. It is the total price of each contract,
@@ -18,7 +18,7 @@ import { eurM, nf, receiptItems, share } from './barometro.util';
   styleUrl: './figure.css',
   template: `
     @let it = file().items.B14!;
-    <vp-figure fid="b14" heading="Contratos já assinados, por ano do fim previsto" [file]="file()" [rule]="it.rule" [src]="it.src" [items]="receipts()" [page]="page()">
+    <vp-figure fid="b14" heading="Contratos já assinados, por ano do fim previsto" [file]="file()" [rule]="it.closes ? it.rule + ' Fecho: ' + it.closes.rule : it.rule" [src]="it.src" [items]="receipts()" [showsCurrent]="!!closes()" [page]="page()">
       @if (all(); as a) {
         <div class="strip">
           <div><span class="strip-n">{{ eurM(a.future.euros) }}</span><span class="strip-l">{{ nf(a.future.n) }} contratos ainda por terminar</span></div>
@@ -34,6 +34,28 @@ import { eurM, nf, receiptItems, share } from './barometro.util';
           <vp-bar-list [rows]="divisionRows()" valueLabel="Preço total" [label]="'Preço total dos contratos com fim previsto em ' + endYear() + ', por divisão CPV'" />
         }
       }
+      @if (closes(); as cl) {
+        <div class="sub-head"><h3>Fim previsto e fecho indicado</h3><small>só os contratos que indicam a data de fecho</small></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Data de fecho indicada face ao fim previsto, por ano do contrato">
+          <table class="data">
+            <caption>Contratos com fim previsto, por ano do contrato: quantos indicam a data de fecho, e quando fecharam face ao fim previsto</caption>
+            <thead><tr><th class="name" scope="col">Ano</th><th scope="col">Indicam fecho</th><th scope="col">Antes do fim previsto</th><th scope="col">Até {{ cl.lateDays }} dias depois</th><th scope="col">Mais de {{ cl.lateDays }} dias depois</th><th scope="col">Mediana (dias)</th></tr></thead>
+            <tbody>
+              @for (v of cl.values; track v.year) {
+                <tr>
+                  <th scope="row">{{ yearLabel(v.year) }}</th>
+                  <td>{{ pct(v.reported, v.withEnd) }} <small>de {{ nf(v.withEnd) }}</small></td>
+                  <td>{{ pct(v.before, dated(v)) }}</td>
+                  <td>{{ pct(v.within, dated(v)) }}</td>
+                  <td>{{ pct(v.after, dated(v)) }}</td>
+                  <td>{{ v.median === null ? '—' : signed(v.median) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">A data de fecho só vem em parte dos contratos, e menos nos mais recentes: as percentagens são dos que a indicam. Fecho = data de fecho no Portal BASE; fim previsto = data de celebração + prazo de execução. Contratos recentes tiveram menos tempo para fechar: não se comparam anos entre si. Não diz porquê.</p>
+      }
     </vp-figure>
   `
 })
@@ -42,6 +64,8 @@ export class FigureB14Component {
   readonly page = input(false);
   readonly nf = nf;
   readonly eurM = eurM;
+  readonly pct = pct;
+  readonly yearLabel = yearLabel;
 
   readonly picked = signal<number | null>(null);
   readonly all = computed(() => this.file().items.B14!.cells.find(c => c.key === '*') ?? null);
@@ -69,7 +93,22 @@ export class FigureB14Component {
       .sort((a, b) => a.code!.localeCompare(b.code!));
   });
 
-  readonly receipts = computed(() => receiptItems(this.file(), this.file().items.B14!.src,
-    s => `Ficheiro de ${s.year}: preço e prazo`,
-    () => { const a = this.all(); return a ? `${nf(a.future.n)} contratos com fim previsto depois da data dos dados, em todos os ficheiros lidos` : '—'; }));
+  /** The reported closes (absent in files built before 1 Nov 2026: the block is not drawn). */
+  readonly closes = computed(() => { const c = this.file().items.B14!.closes; return c?.values.length ? c : null; });
+  /** Closes compared with the planned end: the reported ones less those counted apart. */
+  dated(v: { reported: number; apart: number }): number { return v.reported - v.apart; }
+  /** −12 / +13 days: the sign says on which side of the planned end. */
+  signed(n: number): string { return n > 0 ? `+${nf(n)}` : n < 0 ? `−${nf(-n)}` : '0'; }
+
+  readonly receipts = computed(() => [
+    ...receiptItems(this.file(), this.file().items.B14!.src,
+      s => `Ficheiro de ${s.year}: preço e prazo`,
+      () => { const a = this.all(); return a ? `${nf(a.future.n)} contratos com fim previsto depois da data dos dados, em todos os ficheiros lidos` : '—'; }),
+    ...(this.closes() ? receiptItems(this.file(), this.closes()!.src,
+      s => `Ficheiro de ${s.year}: data de fecho`,
+      s => {
+        const v = this.closes()!.values.find(x => x.year === s.year);
+        return v ? `${nf(v.reported)} de ${nf(v.withEnd)} contratos com fim previsto indicam fecho; ${nf(v.after)} mais de ${this.closes()!.lateDays} dias depois, ${nf(v.before)} antes, ${nf(v.within)} até ${this.closes()!.lateDays} dias depois, ${nf(v.apart)} à parte` : '—';
+      }) : [])
+  ]);
 }

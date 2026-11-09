@@ -8,7 +8,7 @@
  * link for a while (Projetos de Lei 793 and 801): either way the old summary describes a text that is no longer the
  * official one, so it stops being shown at once.
  *
- * How it is checked (docs/ai-bakeoff.md, B0): the model cites the PDF page of every claim (citations on the document
+ * How it is checked (docs/notas/ai-bakeoff.md, B0): the model cites the PDF page of every claim (citations on the document
  * block). A summary is kept only if every sentence carries a citation, every number in a sentence appears in the
  * excerpt it cites, it is within the limits for its length (the bigger the text, the longer the summary, see limitsFor; over
  * MAX_PAGES, none), and the model ended on its own (stop_reason end_turn). Anything else: no summary, never a partial one.

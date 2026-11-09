@@ -1,7 +1,7 @@
 /**
  * elections.mjs — relator.pt
  *
- * B15, municipal contracts around a general local election (docs/build-spec-dinheiro-addendum-b11-b14.md). The date of each election
+ * B15, municipal contracts around a general local election (docs/dinheiro/build-spec-b11-b16.md). The date of each election
  * is read from the Comissão Nacional de Eleições, never typed: the index page lists every general local election as a link whose
  * address holds the year and whose date is in a machine-readable attribute; the election's own page repeats the date, and the two must
  * agree or the build stops. The CNE publishes HTML only (no API, no dados.gov.pt file), so this is a Tier 2 source with a loud stop.

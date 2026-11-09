@@ -112,3 +112,43 @@ export interface DeputyCounts {
   extra?: Record<string, Record<ExtraValue, number | null>>;
   extraSrc?: Record<ExtraValue, SourceRef>;
 }
+
+/** One recipient of the deputies' questions (tools/lib/respostas.mjs): its name as the file writes it, and how it answered. */
+export interface RecipientAnswers {
+  name: string;
+  /** The name starts with a Government title (Ministro/Ministra, Secretário/Secretária de Estado, Primeiro-Ministro…). */
+  gov: boolean;
+  /** Questions sent to it (withdrawn and returned ones left out). */
+  sent: number;
+  /** Of those, with the answer deadline over on the file's date. */
+  due: number;
+  /** Of `due`, with at least one answer. */
+  answered: number;
+  /** Of `due`, with no answer. */
+  open: number;
+  /** Median days from sending to the first answer, over the answered ones; null with none. */
+  median: number | null;
+}
+
+/** deputados/respostas.json: optional, the block is not shown without it. */
+export interface AnswersFile {
+  generatedAt: string;
+  legislature: string;
+  sources: Source[];
+  src: SourceRef;
+  /** The file's newest entry date: the day the deadlines are judged on. */
+  asOf: string;
+  rows: RecipientAnswers[];
+}
+
+/** One document of an answer (deputados/respostas-documentos.json), as the file links it. */
+export interface AnswerDoc { to: string; date: string | null; type: string | null; url: string }
+
+/** deputados/respostas-documentos.json: each question's answer documents, loaded only when a question list opens. */
+export interface AnswerDocsFile {
+  generatedAt: string;
+  legislature: string;
+  sources: Source[];
+  src: SourceRef;
+  docs: Record<string, AnswerDoc[]>;
+}

@@ -1,14 +1,14 @@
 /**
  * barometro.mjs — relator.pt
  *
- * The Barómetro figures (docs/build-spec-dinheiro.md §7 M1): market-wide counts and shares from the compact rows of
+ * The Barómetro figures (docs/dinheiro/build-spec.md §7 M1): market-wide counts and shares from the compact rows of
  * lib/base.mjs. Pure: rows in, figures out, so tools/test can check each one on invented rows. Every figure carries
  * the rule that reproduces it from the zip (R14); the caller adds the receipt of the zip each year came from.
  *
  * Nothing here ranks or orders a named body or company, and nothing states a cause.
  */
 import {
-  B11_LAG_DAYS, B12_FIRST_WITHIN_DAYS, B12_TERM_DOUBLE, B13_BUCKETS, B14_TERM_MAX_DAYS, B14_YEARS_SHOWN,
+  AWARD_CRITERIA, B11_LAG_DAYS, B12_FIRST_WITHIN_DAYS, B14_CLOSE_LATE_DAYS, B12_TERM_DOUBLE, B13_BUCKETS, B14_TERM_MAX_DAYS, B14_YEARS_SHOWN,
   B1_BAND_PERCENT, B1_LEVELS, B1_HEADLINE_LEVEL, B1_STABLE_RATIO, B2_CATEGORIES, B3_GIANT_EUROS, B3_SMALL_EUROS,
   B4_FACTOR, B4_MIN_CONTRACTS, B4_MIN_YEARS, B4_YEARS, B6_MATURE_FROM, B6_MATURE_LAG_DAYS, B6_MIN_EUROS,
   B6_SUCCESSOR_WINDOW_DAYS, B10_MODIFICATION_EXCEEDS_FACTOR, MIN_PROCEDURES_PERCENT, N_CELL, PAGE_YEARS, PROCEDURE_FAMILIES, TYPE_SERVICES
@@ -19,6 +19,8 @@ const byKey = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const divisionName = (names, d) => names.divisions[d] ?? `Divisão CPV ${d}`;
 /** A reference to one zip's figure: the page turns each into a receipt line. */
 const ref = (year, field, rule) => ({ source: `base-${year}`, field, rule, year });
+/** «de 2022 a 2026» / «de 2025»: the files a rule speaks of. */
+const fromTo = years => (years.length > 1 ? `de ${years[0]} a ${years.at(-1)}` : `de ${years[0]}`);
 
 /* ------------------------------------------------------------------ *
  * B1 — the wall at 20 mil euros
@@ -235,7 +237,7 @@ export function b9(rowsByYear, names) {
  * Map(year → Map(idcontrato → original precoContratual)).
  */
 export function b10(mods, originals, years) {
-  const rule = 'Modificações do ficheiro de modificações contratuais (modcontrats), pelo ano do contrato. Última modificação de um contrato = a de maior modifContratoData (empate: maior modifDataPublicacao, depois maior preço); modifContratoPrecoAlterado é o novo preço total, não a diferença. «Acima do original» = estritamente maior que o precoContratual do contrato; «acima de +50%» = estritamente maior que 1,5 vezes. Fundamento = o texto exato de modifContratoFundamento, contado por linha de modificação. Só contratos com preço original positivo no ficheiro de contratos.';
+  const rule = `Modificações dos ficheiros de modificações contratuais (modcontrats) ${fromTo(years)}, cada contrato pelo seu ano (o do ficheiro de contratos); os contratos mais antigos estão em regra terminados, os recentes ainda podem vir a ser modificados. Última modificação de um contrato = a de maior modifContratoData (empate: maior modifDataPublicacao, depois maior preço); modifContratoPrecoAlterado é o novo preço total, não a diferença. «Acima do original» = estritamente maior que o precoContratual do contrato; «acima de +50%» = estritamente maior que 1,5 vezes. Fundamento = o texto exato de modifContratoFundamento, contado por linha de modificação. Só contratos com preço original positivo no ficheiro de contratos.`;
   const values = [], grounds = [];
   for (const year of years) {
     const orig = originals.get(year) ?? new Map();
@@ -261,7 +263,7 @@ export function b10(mods, originals, years) {
 
 /* ------------------------------------------------------------------ *
  * B11 — publication: how much arrives after the year closes, and after the planned end
- * (docs/build-spec-dinheiro-addendum-b11-b14.md)
+ * (docs/dinheiro/build-spec-b11-b16.md)
  * ------------------------------------------------------------------ */
 export function b11(rowsByYear, names, years, currentYear) {
   const rule = `Contratos do ficheiro do ano com data de publicação (dataPublicacao). «Publicado depois do fim do ano» = dataPublicacao posterior a 31 de dezembro do ano do ficheiro (não se calcula para o ano em curso). Dias de publicação = dataPublicacao − dataCelebracaoContrato, só com diferença não negativa; mediana, percentil 75 e percentil 90 pelo método do posto mais próximo; «depois de ${B11_LAG_DAYS} dias» = diferença estritamente maior. «Publicado depois do fim previsto» = dataPublicacao posterior ao fim previsto (data de celebração + prazoExecucao, só com prazo positivo). Preço = precoContratual completo. Só se mostram categorias com pelo menos ${N_CELL} contratos. Contratos que nunca foram publicados não constam do ficheiro. Um idcontrato repetido conta uma vez.`;
@@ -299,7 +301,7 @@ export function b11(rowsByYear, names, years, currentYear) {
  * ------------------------------------------------------------------ */
 /** `mods`: Map(year → rows { id, date, term, published, price, ground }) by the contract's year. */
 export function b12(mods, rowsByYear, years) {
-  const rule = `Contratos com modificação no ficheiro de modificações contratuais (modcontrats), pelo ano do contrato, ligados ao ficheiro de contratos pelo idcontrato. Primeira modificação = a de menor modifContratoData; dias = essa data − dataCelebracaoContrato (diferença negativa conta à parte). «Até ${B12_FIRST_WITHIN_DAYS} dias» = diferença entre 0 e ${B12_FIRST_WITHIN_DAYS}. Prazo: modifPrazoExecucao é o novo prazo total, em dias; compara-se o da última modificação (maior modifContratoData; empate: maior modifDataPublicacao, depois maior preço) com o prazoExecucao do contrato, só com prazo inicial positivo: «superior» = estritamente maior, «mais do dobro» = estritamente maior que ${B12_TERM_DOUBLE.num} vezes o inicial. Por família de procedimento e por tipo de contrato; só se mostram cortes com pelo menos ${N_CELL} contratos.`;
+  const rule = `Contratos com modificação nos ficheiros de modificações contratuais (modcontrats) ${fromTo(years)}, cada um pelo ano do contrato, ligados ao ficheiro de contratos desse ano pelo idcontrato; os contratos mais antigos estão em regra terminados, os recentes ainda podem vir a ser modificados. Primeira modificação = a de menor modifContratoData; dias = essa data − dataCelebracaoContrato (diferença negativa conta à parte). «Até ${B12_FIRST_WITHIN_DAYS} dias» = diferença entre 0 e ${B12_FIRST_WITHIN_DAYS}. Prazo: modifPrazoExecucao é o novo prazo total, em dias; compara-se o da última modificação (maior modifContratoData; empate: maior modifDataPublicacao, depois maior preço) com o prazoExecucao do contrato, só com prazo inicial positivo: «superior» = estritamente maior, «mais do dobro» = estritamente maior que ${B12_TERM_DOUBLE.num} vezes o inicial. Por família de procedimento e por tipo de contrato; só se mostram cortes com pelo menos ${N_CELL} contratos.`;
   const cells = (r) => ['*', `family:${r.family}`, ...B2_CATEGORIES.filter(c => r.types.includes(c.part)).map(c => `type:${c.key}`)];
   const labelOf = key => key === '*' ? 'Todos os contratos' : key.startsWith('family:') ? (PROCEDURE_FAMILIES.find(f => f.key === key.slice(7))?.label ?? 'Outros procedimentos') : B2_CATEGORIES.find(c => c.key === key.slice(5))?.label ?? key;
   const values = years.map(year => {
@@ -406,8 +408,63 @@ export function b14(rowsByYear, names, asOfDay) {
     byYear: yearsList.map(y => ({ year: y, ...r2(c.byYear.get(y) ?? { n: 0, euros: 0 }) })) });
   const cellList = [...cells].filter(([k, c]) => k === '*' || c.future.n >= N_CELL).sort((a, b) => (a[0] === '*' ? -1 : b[0] === '*' ? 1 : byKey(a[0], b[0])))
     .map(([k, c]) => shape(k, k === '*' ? 'Todos os contratos' : k.startsWith('div:') ? divisionName(names, k.slice(4)) : B2_CATEGORIES.find(x => x.key === k.slice(5))?.label ?? k, c));
-  return { id: 'B14', rule, years: [...rowsByYear.keys()].sort(), asOfYear, termMaxDays: B14_TERM_MAX_DAYS, minN: N_CELL, cells: cellList,
+  const closes = b14Closes(rowsByYear, asOfDay);
+  return { id: 'B14', rule, years: [...rowsByYear.keys()].sort(), asOfYear, termMaxDays: B14_TERM_MAX_DAYS, minN: N_CELL, cells: cellList, closes,
     src: [...rowsByYear.keys()].sort().map(y => ref(y, 'precoContratual, dataCelebracaoContrato, prazoExecucao, cpv, tipoContrato', rule)) };
+}
+
+/**
+ * B14, the other side of a planned end: the close a contract reports (dataFechoContrato) against its planned end (R7), per file year.
+ * Most contracts report none, so the share that do is part of the figure. Every contract with a planned end is in exactly one line:
+ * no close, a close before signing or after the data's date (counted apart), before the planned end, within 30 days after it, later.
+ */
+export function b14Closes(rowsByYear, asOfDay) {
+  const years = [...rowsByYear.keys()].sort();
+  const rule = `Contratos dos ficheiros ${fromTo(years)} com fim previsto (data de celebração + prazoExecucao em dias, prazo positivo até ${B14_TERM_MAX_DAYS.toLocaleString('pt-PT')} dias), por ano do ficheiro. Fecho indicado = data de fecho do contrato (dataFechoContrato), quando o ficheiro a traz. Diferença = data de fecho − fim previsto, em dias: «antes do fim previsto» = negativa; «até ${B14_CLOSE_LATE_DAYS} dias depois» = entre 0 e ${B14_CLOSE_LATE_DAYS}; «mais de ${B14_CLOSE_LATE_DAYS} dias depois» = maior; mediana pelo método do posto mais próximo. Datas de fecho anteriores à celebração ou posteriores à data dos dados contam à parte. A maioria dos contratos não indica data de fecho: as contas descrevem só os que a indicam. Um idcontrato repetido conta uma vez.`;
+  const values = years.map(year => {
+    const v = { year, withEnd: 0, reported: 0, apart: 0, before: 0, within: 0, after: 0 };
+    const diffs = [];
+    for (const r of rowsByYear.get(year)) {
+      if (r.sign === null || r.term === null || r.term > B14_TERM_MAX_DAYS) continue;
+      v.withEnd++;
+      if (r.closed === null) continue;
+      v.reported++;
+      if (r.closed < r.sign || r.closed > asOfDay) { v.apart++; continue; }
+      const d = r.closed - (r.sign + r.term);
+      diffs.push(d);
+      if (d < 0) v.before++; else if (d <= B14_CLOSE_LATE_DAYS) v.within++; else v.after++;
+    }
+    diffs.sort((a, b) => a - b);
+    return { ...v, median: percentile(diffs, 0.5) };
+  });
+  return { rule, lateDays: B14_CLOSE_LATE_DAYS, values, src: years.map(y => ref(y, 'dataFechoContrato, dataCelebracaoContrato, prazoExecucao', rule)) };
+}
+
+/* ------------------------------------------------------------------ *
+ * B16 — how the winner was chosen: price alone or several factors
+ * ------------------------------------------------------------------ */
+export function b16(rowsByYear, names, years) {
+  const label = k => AWARD_CRITERIA.find(c => c.key === k);
+  const rule = `Contratos adjudicados em concurso: sem «ajuste direto» no tipoprocedimento, sem número de acordo-quadro (numAcordoQuadro vazio) e sem ser «Contratação excluída», isenção dos setores especiais ou «Ao abrigo de acordo-quadro» (não são concursos); pelo critério de adjudicação (TipoCriterioAdjudicacao, ou, nos ficheiros de novembro de 2026 em diante, o critério de cada lote), as duas modalidades do art. 74.º do Código dos Contratos Públicos: «${label('price').label}» = ${label('price').values.map(v => `«${v}»`).join(' ou ')}; «${label('multi').label}» = ${label('multi').values.map(v => `«${v}»`).join(' ou ')}. Em número e em soma do preço contratual (precoContratual), por ano do ficheiro e por divisão CPV (2 primeiros dígitos do código CPV); um contrato por lotes conta numa modalidade se todos os lotes que indicam critério a dão; se os lotes divergem, conta à parte («lotes com critérios diferentes»), como os contratos sem critério indicado. Só se mostram categorias com pelo menos ${N_CELL} contratos. Um idcontrato repetido conta uma vez.`;
+  const cells = new Map(); // `${year}|${division}` → counts
+  const mk = () => ({ contracts: 0, euros: 0, price: { n: 0, euros: 0 }, multi: { n: 0, euros: 0 }, none: { n: 0, euros: 0 }, mixed: { n: 0, euros: 0 } });
+  for (const year of years) for (const r of rowsByYear.get(year) ?? []) {
+    if (!r.competitive) continue;
+    for (const d of ['*', ...(r.division ? [r.division] : [])]) {
+      const k = `${year}|${d}`;
+      const c = cells.get(k) ?? cells.set(k, mk()).get(k);
+      c.contracts++; c.euros += r.euros;
+      const line = r.criterion === 'price' || r.criterion === 'multi' ? c[r.criterion] : r.criterion === 'mixed' ? c.mixed : c.none;
+      line.n++; line.euros += r.euros;
+    }
+  }
+  const r2 = o => ({ n: o.n, euros: round2(o.euros) });
+  const values = [...cells].filter(([k, c]) => k.endsWith('|*') || c.contracts >= N_CELL).map(([k, c]) => {
+    const [year, division] = k.split('|');
+    return { year: Number(year), division, name: division === '*' ? 'Todas as divisões' : divisionName(names, division), contracts: c.contracts, euros: round2(c.euros), price: r2(c.price), multi: r2(c.multi), none: r2(c.none), mixed: r2(c.mixed) };
+  }).sort((a, b) => a.year - b.year || byKey(a.division, b.division));
+  return { id: 'B16', rule, years, minN: N_CELL, criteria: AWARD_CRITERIA.map(({ key, label }) => ({ key, label })), values,
+    src: years.map(y => ref(y, 'TipoCriterioAdjudicacao (Lotes[].criterioAdjudicacaoTipo), tipoprocedimento, numAcordoQuadro, precoContratual, cpv', rule)) };
 }
 
 export { parseDay };

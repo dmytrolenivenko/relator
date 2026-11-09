@@ -1,0 +1,771 @@
+[
+ {
+  "idcontrato": "10855918",
+  "nAnuncio": "",
+  "TipoAnuncio": "",
+  "idINCM": "",
+  "tipoContrato": [
+   "Aquisição de serviços"
+  ],
+  "idprocedimento": "7122543",
+  "tipoprocedimento": "Ajuste direto simplificado ao abrigo da Lei n.º 30/2021, de 21.05",
+  "objectoContrato": "RE-C03.i06.02",
+  "descContrato": "RE-C03.i06.02",
+  "adjudicante": [
+   {
+    "nifEntContrato": "502866896",
+    "descEntContrato": "EAPN - Rede Europeia Anti-Pobreza/Portugal, Associação",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT11A",
+    "NUTsDesc": "Área Metropolitana do Porto",
+    "adjudicatarioPME": null,
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "adjudicatarios": [
+   {
+    "nifEntContrato": "510763464",
+    "descEntContrato": "Loop Audiovisual, Lda.",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": null,
+    "NUTsDesc": null,
+    "adjudicatarioPME": null,
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "dataPublicacao": "2024-08-06",
+  "dataCelebracaoContrato": "",
+  "precoContratual": 11500,
+  "CPV": [
+   {
+    "cpvID": "79970000-4",
+    "cpvdescricao": "Serviços de publicação",
+    "cpvValor": 11500,
+    "CPVObjeto": "Principal"
+   }
+  ],
+  "prazoExecucao": 0,
+  "localExecucao": [
+   "Portugal, Lisboa, Lisboa"
+  ],
+  "fundamentacao": "",
+  "ProcedimentoCentralizado": "Não",
+  "numAcordoQuadro": "",
+  "DescrAcordoQuadro": "",
+  "precoBaseProcedimento": 0,
+  "dataDecisaoAdjudicacao": "",
+  "dataFechoContrato": "2025-05-07",
+  "PrecoTotalEfetivo": 11500,
+  "regime": "Medidas Especiais de Contratação Pública (Lei n.º 30/2021, de 21.05)",
+  "justifNReducEscrContrato": null,
+  "tipoFimContrato": "",
+  "CritMateriais": "Não",
+  "concorrentes": null,
+  "linkPecasProc": "",
+  "Observacoes": "",
+  "ContratEcologico": "Não",
+  "Ano": 2025,
+  "fundamentAjusteDireto": "",
+  "NUTs": null,
+  "Lotes": [
+   {
+    "criterioLote": null,
+    "criterioAdjudicacaoPonderacao": 0,
+    "numLot": "0",
+    "designacaoLote": null,
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": null,
+    "criterioAdjudicacaoTipoFator": null,
+    "criterioAdjudicacaoFator": null,
+    "NumPropostas": 0
+   }
+  ],
+  "compraConjunta": "Não",
+  "TipoMEC": "Plano de Recuperação e Resiliência (PRR) – artigo 2º da Lei n.º30/2021, DL n.º 78/2022",
+  "entidadesConvidadas": null,
+  "CausasAlteraPrazo": "",
+  "CausasAlteraPreco": "",
+  "IDAnuncio": "",
+  "estadoContrato": "",
+  "precoEstimadoProc": 0,
+  "ocorrencias": false,
+  "_case": "direct"
+ },
+ {
+  "idcontrato": "11123697",
+  "nAnuncio": "23084/2024",
+  "TipoAnuncio": "Anúncio de procedimento",
+  "idINCM": "418283997",
+  "tipoContrato": [
+   "Aquisição de serviços"
+  ],
+  "idprocedimento": "7291475",
+  "tipoprocedimento": "Concurso público",
+  "objectoContrato": "CPI/08/24/DCP - Aquisição de serviços para disponibilização de plataforma de gestão escolar integrada",
+  "descContrato": "CPI/08/24/DCP - Aquisição de serviços para disponibilização de plataforma de gestão escolar integrada",
+  "adjudicante": [
+   {
+    "nifEntContrato": "506901173",
+    "descEntContrato": "Município de Braga",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT112",
+    "NUTsDesc": "Cávado",
+    "adjudicatarioPME": null,
+    "tipoEntidade": "Autoridade local",
+    "atividadeEntidade": "Serviços públicos das administrações públicas"
+   }
+  ],
+  "adjudicatarios": [
+   {
+    "nifEntContrato": "505231212",
+    "descEntContrato": "PAYSHOP PORTUGAL, S.A.",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT1D1",
+    "NUTsDesc": "Oeste",
+    "adjudicatarioPME": "Sim",
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "dataPublicacao": "2025-01-02",
+  "dataCelebracaoContrato": "2025-01-02",
+  "precoContratual": 100000,
+  "CPV": [
+   {
+    "cpvID": "72500000-0",
+    "cpvdescricao": "Serviços relacionados com a informática",
+    "cpvValor": 100000,
+    "CPVObjeto": "Principal"
+   }
+  ],
+  "prazoExecucao": 1095,
+  "localExecucao": [
+   "Portugal, Braga, Braga"
+  ],
+  "fundamentacao": "Artigo 20.º, n.º 1, alínea b) do Código dos Contratos Públicos",
+  "ProcedimentoCentralizado": "Não",
+  "numAcordoQuadro": "",
+  "DescrAcordoQuadro": "",
+  "precoBaseProcedimento": 730000,
+  "dataDecisaoAdjudicacao": "2024-12-18",
+  "dataFechoContrato": "",
+  "PrecoTotalEfetivo": 0,
+  "regime": "Código dos Contratos Públicos (DL111-B/2017) e Lei n.º 30/2021, de 21.05",
+  "justifNReducEscrContrato": null,
+  "tipoFimContrato": "",
+  "CritMateriais": "Não",
+  "concorrentes": [
+   "505231212-PayShop (Portugal), S.A",
+   "509295967-Edubox, S.A.",
+   "516165887-CTT - SOLUCOES EMPRESARIAIS, S.A.",
+   "508775876-INOVAR"
+  ],
+  "linkPecasProc": "https://community.vortal.biz/Public/contract-notice-view/PT1.NTC.3090769/",
+  "Observacoes": "",
+  "ContratEcologico": "Não",
+  "Ano": 2025,
+  "fundamentAjusteDireto": "",
+  "NUTs": [
+   "PT112 - Cávado"
+  ],
+  "Lotes": [
+   {
+    "criterioLote": null,
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "2",
+    "designacaoLote": "Lote 2",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Multifator",
+    "criterioAdjudicacaoTipoFator": "Preço",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   }
+  ],
+  "compraConjunta": "Não",
+  "TipoMEC": "",
+  "entidadesConvidadas": null,
+  "CausasAlteraPrazo": "",
+  "CausasAlteraPreco": "",
+  "IDAnuncio": "390761",
+  "estadoContrato": "",
+  "precoEstimadoProc": 730000,
+  "ocorrencias": false,
+  "_case": "lots"
+ },
+ {
+  "idcontrato": "11123939",
+  "nAnuncio": "25346/2024",
+  "TipoAnuncio": "Anúncio de procedimento",
+  "idINCM": "418381139",
+  "tipoContrato": [
+   "Aquisição de serviços"
+  ],
+  "idprocedimento": "7353551",
+  "tipoprocedimento": "Concurso público",
+  "objectoContrato": "Aquisição de serviços para contratação de apólices de seguros, diretamente a Seguradoras, nos Ramos Automóvel, Acidentes de trabalho, Responsabilidade Civil e Acidentes Pessoais (Autarcas e Bombeiros)",
+  "descContrato": "Aquisição de serviços para contratação de apólices de seguros, diretamente a Seguradoras, nos Ramos Automóvel, Acidentes de trabalho, Responsabilidade Civil e Acidentes Pessoais (Autarcas e Bombeiros)",
+  "adjudicante": [
+   {
+    "nifEntContrato": "506624200",
+    "descEntContrato": "Município de Miranda do Corvo",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT16E",
+    "NUTsDesc": "Região de Coimbra",
+    "adjudicatarioPME": null,
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "adjudicatarios": [
+   {
+    "nifEntContrato": "500918880",
+    "descEntContrato": "Fidelidade Companhia de Seguros, S.A.",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT1A0",
+    "NUTsDesc": "Grande Lisboa",
+    "adjudicatarioPME": null,
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "dataPublicacao": "2025-01-02",
+  "dataCelebracaoContrato": "2025-01-02",
+  "precoContratual": 12000,
+  "CPV": [
+   {
+    "cpvID": "66510000-8",
+    "cpvdescricao": "Serviços de seguros",
+    "cpvValor": 12000,
+    "CPVObjeto": "Principal"
+   }
+  ],
+  "prazoExecucao": 730,
+  "localExecucao": [
+   "Portugal"
+  ],
+  "fundamentacao": "Artigo 20.º, n.º 1, alínea b) do Código dos Contratos Públicos",
+  "ProcedimentoCentralizado": "Não",
+  "numAcordoQuadro": "",
+  "DescrAcordoQuadro": "",
+  "precoBaseProcedimento": 203000,
+  "dataDecisaoAdjudicacao": "2024-12-17",
+  "dataFechoContrato": "",
+  "PrecoTotalEfetivo": 0,
+  "regime": "Código dos Contratos Públicos (DL111-B/2017) e Lei n.º 30/2021, de 21.05",
+  "justifNReducEscrContrato": null,
+  "tipoFimContrato": "",
+  "CritMateriais": "Não",
+  "concorrentes": [
+   "500940231-GENERALI SEGUROS, SA",
+   "500918880-Fidelidade Companhia de Seguros, S.A."
+  ],
+  "linkPecasProc": "https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/ODI0MTgy",
+  "Observacoes": "",
+  "ContratEcologico": "Não",
+  "Ano": 2025,
+  "fundamentAjusteDireto": "",
+  "NUTs": [
+   "PT16E - Região de Coimbra"
+  ],
+  "Lotes": [
+   {
+    "criterioLote": "Fator Preço",
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "3",
+    "designacaoLote": "Lote 3",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Monofator",
+    "criterioAdjudicacaoTipoFator": "Outros",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 2
+   }
+  ],
+  "compraConjunta": "Não",
+  "TipoMEC": "",
+  "entidadesConvidadas": null,
+  "CausasAlteraPrazo": "",
+  "CausasAlteraPreco": "",
+  "IDAnuncio": "395686",
+  "estadoContrato": "",
+  "precoEstimadoProc": 203000,
+  "ocorrencias": false,
+  "_case": "price"
+ },
+ {
+  "idcontrato": "11124450",
+  "nAnuncio": "23084/2024",
+  "TipoAnuncio": "Anúncio de procedimento",
+  "idINCM": "418283997",
+  "tipoContrato": [
+   "Aquisição de serviços"
+  ],
+  "idprocedimento": "7291475",
+  "tipoprocedimento": "Concurso público",
+  "objectoContrato": "CPI/08/24/DCP - Aquisição de serviços para disponibilização de plataforma de gestão escolar integrada",
+  "descContrato": "CPI/08/24/DCP - Aquisição de serviços para disponibilização de plataforma de gestão escolar integrada",
+  "adjudicante": [
+   {
+    "nifEntContrato": "506901173",
+    "descEntContrato": "Município de Braga",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT112",
+    "NUTsDesc": "Cávado",
+    "adjudicatarioPME": null,
+    "tipoEntidade": "Autoridade local",
+    "atividadeEntidade": "Serviços públicos das administrações públicas"
+   }
+  ],
+  "adjudicatarios": [
+   {
+    "nifEntContrato": "516165887",
+    "descEntContrato": "CTT - SOLUCOES EMPRESARIAIS, S.A.",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT1C4",
+    "NUTsDesc": "Alentejo Central",
+    "adjudicatarioPME": "Sim",
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "dataPublicacao": "2025-01-02",
+  "dataCelebracaoContrato": "2025-01-02",
+  "precoContratual": 626788.05,
+  "CPV": [
+   {
+    "cpvID": "72500000-0",
+    "cpvdescricao": "Serviços relacionados com a informática",
+    "cpvValor": 626788.05,
+    "CPVObjeto": "Principal"
+   }
+  ],
+  "prazoExecucao": 1095,
+  "localExecucao": [
+   "Portugal, Braga, Braga"
+  ],
+  "fundamentacao": "Artigo 20.º, n.º 1, alínea b) do Código dos Contratos Públicos",
+  "ProcedimentoCentralizado": "Não",
+  "numAcordoQuadro": "",
+  "DescrAcordoQuadro": "",
+  "precoBaseProcedimento": 730000,
+  "dataDecisaoAdjudicacao": "2024-12-18",
+  "dataFechoContrato": "",
+  "PrecoTotalEfetivo": 0,
+  "regime": "Código dos Contratos Públicos (DL111-B/2017) e Lei n.º 30/2021, de 21.05",
+  "justifNReducEscrContrato": null,
+  "tipoFimContrato": "",
+  "CritMateriais": "Não",
+  "concorrentes": [
+   "505231212-PayShop (Portugal), S.A",
+   "509295967-Edubox, S.A.",
+   "516165887-CTT - SOLUCOES EMPRESARIAIS, S.A.",
+   "508775876-INOVAR"
+  ],
+  "linkPecasProc": "https://community.vortal.biz/Public/contract-notice-view/PT1.NTC.3090769/",
+  "Observacoes": "",
+  "ContratEcologico": "Não",
+  "Ano": 2025,
+  "fundamentAjusteDireto": "",
+  "NUTs": [
+   "PT112 - Cávado"
+  ],
+  "Lotes": [
+   {
+    "criterioLote": null,
+    "criterioAdjudicacaoPonderacao": 40,
+    "numLot": "1",
+    "designacaoLote": "Lote 1",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Multifator",
+    "criterioAdjudicacaoTipoFator": "Preço",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   },
+   {
+    "criterioLote": null,
+    "criterioAdjudicacaoPonderacao": 60,
+    "numLot": "1",
+    "designacaoLote": "Lote 1",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Multifator",
+    "criterioAdjudicacaoTipoFator": "Qualidade",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   }
+  ],
+  "compraConjunta": "Não",
+  "TipoMEC": "",
+  "entidadesConvidadas": null,
+  "CausasAlteraPrazo": "",
+  "CausasAlteraPreco": "",
+  "IDAnuncio": "390761",
+  "estadoContrato": "",
+  "precoEstimadoProc": 730000,
+  "ocorrencias": false,
+  "_case": "multi"
+ },
+ {
+  "idcontrato": "11126715",
+  "nAnuncio": "",
+  "TipoAnuncio": "",
+  "idINCM": "",
+  "tipoContrato": [
+   "Aquisição de bens móveis"
+  ],
+  "idprocedimento": "7391039",
+  "tipoprocedimento": "Contratação excluída II",
+  "objectoContrato": "FEUP CM 101/2024 - AQUISIÇÃO DE DESTILADOR",
+  "descContrato": "FEUP CM 101/2024 - AQUISIÇÃO DE DESTILADOR",
+  "adjudicante": [
+   {
+    "nifEntContrato": "501413197",
+    "descEntContrato": "Universidade do Porto - Faculdade de Engenharia",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT11A",
+    "NUTsDesc": "Área Metropolitana do Porto",
+    "adjudicatarioPME": null,
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "adjudicatarios": [
+   {
+    "nifEntContrato": "503842770",
+    "descEntContrato": "VWR International - Material de Laboratório, Soc. Unipessoal, Lda",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT1A0",
+    "NUTsDesc": "Grande Lisboa",
+    "adjudicatarioPME": null,
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "dataPublicacao": "2025-01-03",
+  "dataCelebracaoContrato": "2025-01-03",
+  "precoContratual": 10959.66,
+  "CPV": [
+   {
+    "cpvID": "42910000-8",
+    "cpvdescricao": "Aparelhos de destilação, de filtragem ou de rectificação",
+    "cpvValor": 10959.66,
+    "CPVObjeto": "Principal"
+   }
+  ],
+  "prazoExecucao": 21,
+  "localExecucao": [
+   "Portugal, Porto, Porto"
+  ],
+  "fundamentacao": "artigo 3.º n.º 1 do DLn.º 60/2018, de 03.08",
+  "ProcedimentoCentralizado": "Não",
+  "numAcordoQuadro": "",
+  "DescrAcordoQuadro": "",
+  "precoBaseProcedimento": 10959.66,
+  "dataDecisaoAdjudicacao": "2024-12-20",
+  "dataFechoContrato": "2025-04-08",
+  "PrecoTotalEfetivo": 10959.66,
+  "regime": "Decreto-Lei n.º 60/2018, de 03.08",
+  "justifNReducEscrContrato": null,
+  "tipoFimContrato": "O cumprimento, a impossibilidade definitiva e todas as restantes causas de extinção das obrigações reconhecidas pelo direito civil",
+  "CritMateriais": "Não",
+  "concorrentes": [
+   "503842770-VWR International - Material de Laboratório, Soc. Unipessoal, Lda"
+  ],
+  "linkPecasProc": "",
+  "Observacoes": "",
+  "ContratEcologico": "Não",
+  "Ano": 2025,
+  "fundamentAjusteDireto": "",
+  "NUTs": [
+   "PT11A - Área Metropolitana do Porto"
+  ],
+  "Lotes": [
+   {
+    "criterioLote": null,
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "0",
+    "designacaoLote": null,
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Monofator",
+    "criterioAdjudicacaoTipoFator": "Preço",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   }
+  ],
+  "compraConjunta": "Não",
+  "TipoMEC": "",
+  "entidadesConvidadas": null,
+  "CausasAlteraPrazo": "",
+  "CausasAlteraPreco": "",
+  "IDAnuncio": "",
+  "estadoContrato": "",
+  "precoEstimadoProc": 0,
+  "ocorrencias": false,
+  "_case": "excluded"
+ },
+ {
+  "idcontrato": "11124727",
+  "nAnuncio": "",
+  "TipoAnuncio": "",
+  "idINCM": "",
+  "tipoContrato": [
+   "Empreitadas de obras públicas"
+  ],
+  "idprocedimento": "7305236",
+  "tipoprocedimento": "Ao abrigo de acordo-quadro (art.º 258.º)",
+  "objectoContrato": "PRC_0397/2024_EXP-RM-1.º OPT-L1-PRC_0115/2024_EXP-RM - Acordo-quadro para empreitadas de reparação e manutenção de redes de abastecimento de água e de saneamento em baixa - Lote 1  Amarante, Baião e\nCelorico de Basto\n",
+  "descContrato": "PRC_0397/2024_EXP-RM-1.º OPT-L1-PRC_0115/2024_EXP-RM - Acordo-quadro para empreitadas de reparação e manutenção de redes de abastecimento de água e de saneamento em baixa - Lote 1  Amarante, Baião e\nCelorico de Basto\n",
+  "adjudicante": [
+   {
+    "nifEntContrato": "513606084",
+    "descEntContrato": "Águas do Norte, SA",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT118",
+    "NUTsDesc": "Alto Trás-os-Montes",
+    "adjudicatarioPME": null,
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "adjudicatarios": [
+   {
+    "nifEntContrato": "514129000",
+    "descEntContrato": "DIZconstrução Lda",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT11C",
+    "NUTsDesc": "Tâmega e Sousa",
+    "adjudicatarioPME": "Sim",
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "dataPublicacao": "2025-01-02",
+  "dataCelebracaoContrato": "2025-01-02",
+  "precoContratual": 200750,
+  "CPV": [
+   {
+    "cpvID": "45231300-8",
+    "cpvdescricao": "Construção de condutas para água e águas residuais",
+    "cpvValor": 200750,
+    "CPVObjeto": "Principal"
+   }
+  ],
+  "prazoExecucao": 365,
+  "localExecucao": [
+   "Portugal",
+   "Portugal",
+   "Portugal"
+  ],
+  "fundamentacao": "Artigo 258.º do Código dos Contratos Públicos",
+  "ProcedimentoCentralizado": "Não",
+  "numAcordoQuadro": "7076543",
+  "DescrAcordoQuadro": "PRC_0115/2024_EXP-RM - Acordos-quadro para Empreitadas de Reparação e Manutenção de Redes de Abastecimento de Água e de Saneamento em Baixa\n",
+  "precoBaseProcedimento": 200750,
+  "dataDecisaoAdjudicacao": "2024-12-11",
+  "dataFechoContrato": "2025-09-08",
+  "PrecoTotalEfetivo": 187031.5,
+  "regime": "Código dos Contratos Públicos (DL111-B/2017) e Lei n.º 30/2021, de 21.05",
+  "justifNReducEscrContrato": null,
+  "tipoFimContrato": "O cumprimento, a impossibilidade definitiva e todas as restantes causas de extinção das obrigações reconhecidas pelo direito civil",
+  "CritMateriais": "Não",
+  "concorrentes": null,
+  "linkPecasProc": "http://10.13.46.115/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/ODIyNDA5",
+  "Observacoes": "",
+  "ContratEcologico": "Não",
+  "Ano": 2025,
+  "fundamentAjusteDireto": "",
+  "NUTs": [
+   "PT11C - Tâmega e Sousa",
+   "PT11C - Tâmega e Sousa",
+   "PT11C - Tâmega e Sousa"
+  ],
+  "Lotes": [
+   {
+    "criterioLote": "Melhor relação qualidade - preço",
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "0",
+    "designacaoLote": null,
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Multifator",
+    "criterioAdjudicacaoTipoFator": "Outros",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 0
+   }
+  ],
+  "compraConjunta": "Não",
+  "TipoMEC": "",
+  "entidadesConvidadas": null,
+  "CausasAlteraPrazo": "N.A.",
+  "CausasAlteraPreco": "Trabalhos a menos.",
+  "IDAnuncio": "",
+  "estadoContrato": "",
+  "precoEstimadoProc": 0,
+  "ocorrencias": false,
+  "_case": "framework"
+ },
+ {
+  "idcontrato": "11142456",
+  "nAnuncio": "",
+  "TipoAnuncio": "",
+  "idINCM": "",
+  "tipoContrato": [
+   "Aquisição de bens móveis"
+  ],
+  "idprocedimento": "7322835",
+  "tipoprocedimento": "Consulta Prévia",
+  "objectoContrato": "CPR 012/2024 - Aquisição de vinhos, cervejas e bebidas brancas",
+  "descContrato": "CPR 012/2024 - Aquisição de vinhos, cervejas e bebidas brancas",
+  "adjudicante": [
+   {
+    "nifEntContrato": "680047360",
+    "descEntContrato": "Serviços de Acção Social da Universidade do Minho",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT",
+    "NUTsDesc": "PORTUGAL",
+    "adjudicatarioPME": null,
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "adjudicatarios": [
+   {
+    "nifEntContrato": "501792473",
+    "descEntContrato": "CASIMIRA DE LIMA & ARAUJO SA",
+    "codPaisEntContrato": "PRT",
+    "NUTsCod": "PT119",
+    "NUTsDesc": "Ave",
+    "adjudicatarioPME": null,
+    "tipoEntidade": null,
+    "atividadeEntidade": null
+   }
+  ],
+  "dataPublicacao": "2025-01-09",
+  "dataCelebracaoContrato": "2025-01-02",
+  "precoContratual": 11186.94,
+  "CPV": [
+   {
+    "cpvID": "15931000-3",
+    "cpvdescricao": "Vinhos não aromatizados",
+    "cpvValor": 11186.94,
+    "CPVObjeto": "Principal"
+   }
+  ],
+  "prazoExecucao": 364,
+  "localExecucao": [
+   "Portugal"
+  ],
+  "fundamentacao": "Artigo 20.º, n.º 1, alínea c) do Código dos Contratos Públicos",
+  "ProcedimentoCentralizado": "Não",
+  "numAcordoQuadro": "",
+  "DescrAcordoQuadro": "",
+  "precoBaseProcedimento": 17966.14,
+  "dataDecisaoAdjudicacao": "2024-12-19",
+  "dataFechoContrato": "2026-05-15",
+  "PrecoTotalEfetivo": 7909.68,
+  "regime": "Código dos Contratos Públicos (DL111-B/2017) e Lei n.º 30/2021, de 21.05",
+  "justifNReducEscrContrato": null,
+  "tipoFimContrato": "O cumprimento, a impossibilidade definitiva e todas as restantes causas de extinção das obrigações reconhecidas pelo direito civil",
+  "CritMateriais": "Não",
+  "concorrentes": [
+   "501792473-CASIMIRA DE LIMA &amp; ARAUJO SA",
+   "502388803-Vanibru - Comércio de Produtos Alimentares, Lda."
+  ],
+  "linkPecasProc": "http://10.13.46.115/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/ODI2NTc5",
+  "Observacoes": "",
+  "ContratEcologico": "Não",
+  "Ano": 2025,
+  "fundamentAjusteDireto": "",
+  "NUTs": [
+   "PT111 - Alto Minho"
+  ],
+  "Lotes": [
+   {
+    "criterioLote": "Fator Preço",
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "1",
+    "designacaoLote": "Espumante",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Monofator",
+    "criterioAdjudicacaoTipoFator": "Outros",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   },
+   {
+    "criterioLote": "Fator Preço",
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "2",
+    "designacaoLote": "Porto 0,75",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Monofator",
+    "criterioAdjudicacaoTipoFator": "Outros",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   },
+   {
+    "criterioLote": "Fator Preço",
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "3",
+    "designacaoLote": "Maduro 0,37",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Monofator",
+    "criterioAdjudicacaoTipoFator": "Outros",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   },
+   {
+    "criterioLote": "Fator Preço",
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "4",
+    "designacaoLote": "Maduro 0,75",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Monofator",
+    "criterioAdjudicacaoTipoFator": "Outros",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   },
+   {
+    "criterioLote": "Multifator",
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "5",
+    "designacaoLote": "Verde 0,75",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Multifator",
+    "criterioAdjudicacaoTipoFator": "Outros",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   },
+   {
+    "criterioLote": "Fator Preço",
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "7",
+    "designacaoLote": "Bebidas Brancas",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Monofator",
+    "criterioAdjudicacaoTipoFator": "Outros",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   },
+   {
+    "criterioLote": "Fator Preço",
+    "criterioAdjudicacaoPonderacao": 100,
+    "numLot": "8",
+    "designacaoLote": "Cerveja",
+    "descricaoLote": null,
+    "criterioAdjudicacaoTipo": "Monofator",
+    "criterioAdjudicacaoTipoFator": "Outros",
+    "criterioAdjudicacaoFator": "Ponderação (percentagem, valor exato)",
+    "NumPropostas": 1
+   }
+  ],
+  "compraConjunta": "Não",
+  "TipoMEC": "",
+  "entidadesConvidadas": null,
+  "CausasAlteraPrazo": "",
+  "CausasAlteraPreco": "verificou-se um menor consumo relativamente ao período homologo.",
+  "IDAnuncio": "",
+  "estadoContrato": "",
+  "precoEstimadoProc": 0,
+  "ocorrencias": false,
+  "_case": "mixed"
+ }
+]

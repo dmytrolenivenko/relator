@@ -2,7 +2,7 @@
  * resumos.mjs — relator.pt
  *
  * Builds web/public/data/resumos.json: a plain-language summary of the official text of each initiative (law, resolution, deliberation, inquiry, review) (E3), made by AI before publication and checked in code. The rules (which texts, the
- * checks, the prompt) live in lib/resumos.mjs (tested); docs/ai-bakeoff.md has the test that chose the model and prompt.
+ * checks, the prompt) live in lib/resumos.mjs (tested); docs/notas/ai-bakeoff.md has the test that chose the model and prompt.
  *
  *   ar-iniciativas   Iniciativas (IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase)
  *   ar-texto-<id>    the initiative's official text, as Parliament serves it (always a PDF, even for a ".docx" link)

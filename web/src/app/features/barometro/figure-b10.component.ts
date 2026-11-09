@@ -31,7 +31,7 @@ const SHOWN = 8;
           <li>{{ nf(x.above50) }} contratos com preço após a última modificação acima de +50% do preço inicial; {{ nf(x.exactly50) }} exatamente +50,0%.</li>
         </ul>
         <vp-chart-bars orientation="horizontal" [groups]="groups()" [series]="series" [title]="chartTitle()" [legend]="false" />
-        <p class="hint">Contratos de {{ year() }} com preço inicial positivo no ficheiro de contratos. Um contrato com várias modificações conta uma vez; o preço comparado é o da última.</p>
+        <p class="hint">Contratos de {{ year() }} com preço inicial positivo no ficheiro de contratos. Um contrato com várias modificações conta uma vez; o preço comparado é o da última.Contratos recentes tiveram menos tempo para serem modificados: não se comparam anos entre si.</p>
       }
       @if (!embed() && grounds(); as g) {
         <div class="sub-head"><h3>Fundamentos indicados</h3><small>{{ nf(g.lines) }} linhas de modificação de contratos de {{ year() }}, pelo texto exato do Portal BASE, da mais frequente para a menos</small></div>
@@ -53,7 +53,8 @@ export class FigureB10Component {
   readonly picked = signal<number | null>(null);
   readonly series: BarSeries[] = [{ name: 'Contratos', tone: 'green' }];
 
-  readonly years = computed(() => this.file().years.display.filter(y => this.file().items.B10.years.includes(y)));
+  // Every contract year the item reads (2022–26 since 1 Nov 2026: older, mostly finished contracts too), not only the display years.
+  readonly years = computed(() => [...this.file().items.B10.years].sort((a, b) => a - b));
   readonly year = computed(() => {
     const ys = this.years(), want = this.picked() ?? this.ano();
     return want !== null && ys.includes(want) ? want : ys.includes(2025) ? 2025 : ys.at(-1) ?? 2025;

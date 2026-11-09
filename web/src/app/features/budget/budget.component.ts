@@ -5,7 +5,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BudgetService } from '../../core/budget.service';
 import { AmendmentsService } from '../../core/amendments.service';
 import { DerivedService } from '../../core/derived.service';
-import { BudgetYear } from '../../core/models/budget.models';
+import { BudgetAccount, BudgetAccountVote, BudgetYear } from '../../core/models/budget.models';
+import { SourceRef } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
 import { InfoComponent } from '../../core/info.component';
 import { pageTitle } from '../../core/page-title';
@@ -323,6 +324,26 @@ export class BudgetComponent {
       : `${res} com ${t.for} a favor e ${t.against} contra.`;
   }
   private list2(xs: string[]): string { return xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs.at(-1)}`; }
+
+  /* ---------- the year's State account (Conta Geral do Estado) */
+  /** The account vote's columns, in the official line's words; each lists its parties in seat order (as the file gives them). */
+  accountCols(v: BudgetAccountVote) {
+    return (['F', 'A', 'C', 'X', 'M'] as const)
+      .map(key => ({ key, label: POSITION_LABEL[key], parties: v.positions.filter(p => p.vote === key).map(p => p.code) }))
+      .filter(c => c.parties.length);
+  }
+  posWord(p: string): string { return (POSITION_LABEL as Record<string, string>)[p] ?? p; }
+  rapporteurs(a: BudgetAccount): string { return a.rapporteurs.map(r => r.party ? `${r.name} (${r.party})` : r.name).join(', '); }
+  accountItems(a: BudgetAccount, src: SourceRef): ReceiptItem[] {
+    return [
+      ...a.plenary.map((v, i) => ({
+        label: `${a.title}: votação${a.plenary.length > 1 ? ` ${i + 1}` : ''}`,
+        value: `${ptDate(v.date)} · ${v.result ?? '—'}${v.line ? ` · ${v.line.replace(/\n/g, ' · ')}` : v.unanimous ? ' · por unanimidade' : ''}`, src
+      })),
+      ...(a.report ? [{ label: `${a.title}: relatório da comissão`, value: `${ptDate(a.report.date)} · ${a.report.result ?? '—'}${a.report.note ? ` · ${a.report.note}` : ''}`, src }] : []),
+      ...(a.rapporteurs.length ? [{ label: `${a.title}: relator`, value: `${this.rapporteurs(a)}${a.committee ? ` · ${a.committee}` : ''}`, src }] : [])
+    ];
+  }
 
   voteItems(y: BudgetYear): ReceiptItem[] {
     const v = y.vote;

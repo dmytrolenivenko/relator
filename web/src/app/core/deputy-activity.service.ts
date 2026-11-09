@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable, map, shareReplay, tap } from 'rxjs';
-import { DeputyActivity, DeputyCounts, SharedActivity } from './models/deputy-activity.models';
+import { Observable, catchError, map, of, shareReplay, tap } from 'rxjs';
+import { AnswerDocsFile, AnswersFile, DeputyActivity, DeputyCounts, SharedActivity } from './models/deputy-activity.models';
 import { LoadErrorService } from './load-error.service';
 import { ProvenanceService } from './provenance/provenance.service';
 
@@ -26,6 +26,20 @@ export class DeputyActivityService {
   readonly counts$: Observable<DeputyCounts> = this.http.get<DeputyCounts>('data/deputados/counts.json').pipe(
     tap(file => this.provenance.register(file.sources)),
     this.loadError.catch(),
+    shareReplay({ bufferSize: 1, refCount: false })
+  );
+
+  /** How each recipient answered (deputados/respostas.json). Optional: absent → null, no load error. */
+  readonly answers$: Observable<AnswersFile | null> = this.http.get<AnswersFile>('data/deputados/respostas.json').pipe(
+    tap(file => this.provenance.register(file.sources)),
+    catchError(() => of(null)),
+    shareReplay({ bufferSize: 1, refCount: false })
+  );
+
+  /** The answers' documents (deputados/respostas-documentos.json), asked for only when a question list opens. Absent → null. */
+  readonly answerDocs$: Observable<AnswerDocsFile | null> = this.http.get<AnswerDocsFile>('data/deputados/respostas-documentos.json').pipe(
+    tap(file => this.provenance.register(file.sources)),
+    catchError(() => of(null)),
     shareReplay({ bufferSize: 1, refCount: false })
   );
 

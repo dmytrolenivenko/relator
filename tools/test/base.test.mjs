@@ -6,7 +6,8 @@ import {
 import {
   bidderNifs, checkDigit, commonName, compactRow, contractTypes, cpv8Of, divisionOf, isBareDivision, isDirect, isLease, isPageableNif,
   isServices, isUnknownEmpty, jsonArrayItems, mayHavePersonalData, normaliseName, objectText, parseDay, parseParties, percentile,
-  plannedEnd, procedureFamily, readContracts, sortKeys, successorOf, unknownTypeParts, dayIso, placesOf, nameAfter, nifOf
+  plannedEnd, procedureFamily, readContracts, sortKeys, successorOf, unknownTypeParts, dayIso, placesOf, nameAfter, nifOf,
+  awardCriterion, documentsUrl, terminationOf
 } from '../lib/base.mjs';
 
 test('R4 check digit and page ranges', () => {
@@ -63,7 +64,10 @@ test('dates: parsed as dates, with or without a time; impossible dates are null'
   assert.equal(parseDay('01/03/2025 10:11:12'), parseDay('01/03/2025'));
   assert.equal(parseDay('31/02/2025'), null);
   assert.equal(parseDay(null), null);
-  assert.equal(parseDay('2025-03-01'), null);
+  assert.equal(parseDay('2025-03-01'), parseDay('01/03/2025')); // Portal BASE's November 2026 format
+  assert.equal(parseDay('2025-03-01T10:11:12'), parseDay('01/03/2025'));
+  assert.equal(parseDay('2025-02-31'), null);
+  assert.equal(parseDay('2025-3-1'), null);
   assert.ok(parseDay('02/01/2025') < parseDay('01/02/2025')); // 2 Jan before 1 Feb, which text order would get wrong
 });
 
@@ -145,6 +149,25 @@ test('compactRow reads one contract once', () => {
   assert.deepEqual(lots.bidders, [COMPANY_C]);
   assert.ok(!lots.framework);
   assert.deepEqual(placesOf('Portugal, Coimbra, Coimbra,Portugal, Lisboa, Lisboa'), ['Coimbra|Coimbra', 'Lisboa|Lisboa']);
+});
+
+test('award criterion, how a contract ended, the documents link: known terms only', () => {
+  assert.equal(awardCriterion('Monofator'), 'price');
+  assert.equal(awardCriterion(' preço ou custo '), 'price');
+  assert.equal(awardCriterion('Melhor relação qualidade - preço'), 'multi'); // a hyphen where the file writes an en dash
+  assert.equal(awardCriterion('null'), null);
+  assert.equal(awardCriterion('Sorteio'), 'unknown');
+  assert.equal(terminationOf('Resolução do Contrato'), 'Resolução do Contrato');
+  assert.equal(terminationOf('Contrato Anulado, Declarado Nulo ou Objecto de Recusa de Visto'), 'Contrato Anulado, Declarado Nulo ou Objecto de Recusa de Visto');
+  assert.equal(terminationOf('O cumprimento, a impossibilidade definitiva e todas as restantes causas de extinção das obrigações reconhecidas pelo direito civil'), null);
+  assert.equal(terminationOf(null), null);
+  assert.equal(terminationOf('Caducidade'), 'unknown');
+  assert.equal(documentsUrl('https://www.base.gov.pt/x?a=1'), 'https://www.base.gov.pt/x?a=1');
+  assert.equal(documentsUrl('www.acingov.pt'), null);
+  assert.equal(documentsUrl('javascript:alert(1)'), null);
+  assert.equal(documentsUrl(''), null);
+  const r = compactRow(contract({ dataFechoContrato: '18/02/2025', TipoCriterioAdjudicacao: 'Multifator' }), 2025);
+  assert.deepEqual([dayIso(r.closed), r.criterion], ['2025-02-18', 'multi']);
 });
 
 test('R16 determinism: sorted keys, nearest-rank percentiles', () => {

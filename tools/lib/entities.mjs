@@ -1,7 +1,7 @@
 /**
  * entities.mjs — relator.pt
  *
- * The page of each company and public body (docs/build-spec-dinheiro.md §7 M2): from the contracts of 2025 and 2026,
+ * The page of each company and public body (docs/dinheiro/build-spec.md §7 M2): from the contracts of 2025 and 2026,
  * what a NIF sold or bought, to whom, the ten biggest contracts, the share bought by direct award. Pure: rows in,
  * entities out. Rules R1–R5, R8b, R14–R16, R19 live here and in base.mjs; thresholds in constants.mjs.
  *
@@ -9,9 +9,10 @@
  * and a supplier with no NIF, appear only in counted closing lines, so every list still adds up to the total.
  */
 import {
-  B3_SMALL_EUROS, BASE_CONTRACT_URL, DAY_MS, PAGE_MIN_CONTRACTS, PAGE_MIN_EUROS, PAGE_TOP_CONTRACTS, PAGE_TOP_GROUNDS, PAGE_TOP_COUNTERPARTS, RECENT_CAP, RECENT_DAYS, STOP
+  AWARD_CRITERIA, B3_SMALL_EUROS, BASE_CONTRACT_URL, DAY_MS, PAGE_MIN_CONTRACTS, PAGE_MIN_EUROS, PAGE_TOP_CONTRACTS, PAGE_TOP_GROUNDS, PAGE_TOP_COUNTERPARTS,
+  PAGE_TOP_TERMINATED, RECENT_CAP, RECENT_DAYS, STOP, TERMINATION_TERMS
 } from './constants.mjs';
-import { byAmountThenId, commonName, dayIso, isPageableNif, nameAfter, objectText, parseParties, text } from './base.mjs';
+import { byAmountThenId, commonName, dayIso, documentsUrl, frameworkNameText, isPageableNif, nameAfter, objectText, parseParties, terminationOf, text } from './base.mjs';
 import { ORG_MARKERS } from './constants.mjs';
 import { normaliseName } from './base.mjs';
 
@@ -25,11 +26,22 @@ const RULE_DIRECT_SUP = years => `Contratos dos ficheiros de ${years.join(' e ')
 const RULE_GROUNDS = (years, top) => `Contratos por ajuste direto dos ficheiros de ${years.join(' e ')} em que o NIF é o adjudicante, sem número de acordo-quadro, agrupados pelo texto exato do campo fundamentacao (sem alterações; vazio = «Sem fundamento indicado»). Os ${top} textos com mais contratos (empate: mais euros, depois ordem alfabética); os restantes numa linha. A soma dá o total de contratos por ajuste direto.`;
 const RULE_MOD = 'Modificações deste contrato no ficheiro de modificações contratuais (modcontrats) do ano do contrato. Preço após a última modificação = modifContratoPrecoAlterado da última (maior modifContratoData; empate: maior modifDataPublicacao, depois maior preço): o novo preço total, não a diferença. Fundamento = modifContratoFundamento da última, sem alterações.';
 export const NO_GROUND = 'Sem fundamento indicado';
+const priceOnly = AWARD_CRITERIA.find(c => c.key === 'price');
+const RULE_CRITERION = years => `Contratos dos ficheiros de ${years.join(' e ')} em que o NIF é o adjudicante, adjudicados em concurso: sem «ajuste direto» no tipoprocedimento, sem número de acordo-quadro (numAcordoQuadro vazio) e sem ser «Contratação excluída», isenção dos setores especiais ou «Ao abrigo de acordo-quadro». Soma do preço contratual dos adjudicados só pelo preço ou custo (critério ${priceOnly.values.map(v => `«${v}»`).join(' ou ')}; em contratos por lotes, todos os lotes que indicam critério têm de o dar) sobre a dos que indicam um critério; os sem critério e os lotes com critérios diferentes ficam de fora. Um idcontrato repetido conta uma vez.`;
+const RULE_TERMINATED = (years, side, top) => `Contratos dos ficheiros de ${years.join(' e ')} em que o NIF ${side === 'buyer' ? 'é o adjudicante' : 'consta em adjudicatarios'} e cujo tipo de fim (tipoFimContrato) é ${TERMINATION_TERMS.map(t => `«${t}»`).join(', ')}: contados por termo, como o ficheiro o escreve${side === 'buyer' ? '' : ' (com vários adjudicatários, o valor é a parte de cada um)'}. Listam-se os ${top} de maior preço contratual em que todas as partes são empresas ou organismos. Um idcontrato repetido conta uma vez.`;
 const RULE_SMALL = (years, limit) => `Contratos dos ficheiros de ${years.join(' e ')} em que o NIF é o adjudicante e cujo preço contratual (precoContratual) é inferior a ${limit.toLocaleString('pt-PT')} €, sobre todos os contratos do adjudicante. Um idcontrato repetido conta uma vez.`;
+
+/** Keeps the n biggest contracts in `list` (R16: amount, then id). */
+function keepBiggest(list, d, n) {
+  if (list.length >= n && byAmountThenId(d, list.at(-1)) >= 0) return;
+  list.push(d); list.sort(byAmountThenId);
+  if (list.length > n) list.pop();
+}
 
 /** A counterpart seen in a year (for the per-year count of distinct counterparts). */
 const seen = (side, year, nif) => (side.cpYear.get(year) ?? side.cpYear.set(year, new Set()).get(year)).add(nif);
-const newSide = () => ({ perYear: new Map(), cp: new Map(), cpYear: new Map(), tops: [], recent: [], nonFramework: 0, direct: 0, nonFrameworkEuros: 0, directEuros: 0, all: 0, small: 0, grounds: new Map(), cats: new Map() });
+const newSide = () => ({ perYear: new Map(), cp: new Map(), cpYear: new Map(), tops: [], recent: [], nonFramework: 0, direct: 0, nonFrameworkEuros: 0, directEuros: 0, all: 0, small: 0, grounds: new Map(), cats: new Map(),
+  criterion: { contracts: 0, euros: 0, price: 0, priceEuros: 0 }, terminated: new Map(), terminatedTop: [] });
 const bump = (map, key, contracts, euros) => { const e = map.get(key) ?? { contracts: 0, euros: 0 }; e.contracts += contracts; e.euros += euros; map.set(key, e); };
 
 export class EntityCollector {
@@ -78,10 +90,17 @@ export class EntityCollector {
     // Eligible for a list of contracts (R4a): every supplier has a NIF, the NIFs are in company/body ranges, the buyer too.
     const listable = buyerNif && this.ok(buyerNif) && k > 0 && parties.every(p => p.nif && this.ok(p.nif));
     const obj = () => objectText(c);
+    const ended = terminationOf(c.tipoFimContrato);
     const detail = (counterpartNif, co) => ({
       id: row.id, year, euros: row.euros, sign: row.sign, published: row.published, proc: row.proc, framework: row.framework ? text(c.numAcordoQuadro) : null,
-      cpv8: row.cpv8, c, counterpartNif, co
+      cpv8: row.cpv8, c, counterpartNif, co, ended
     });
+    // Resolved, revoked, annulled or refused a visa: counted by its official term on every side, listed when the whole contract is listable.
+    const terminate = (side, euros, d) => {
+      if (!ended || ended === 'unknown') return;
+      bump(side.terminated, ended, 1, euros);
+      if (d) keepBiggest(side.terminatedTop, d, PAGE_TOP_TERMINATED);
+    };
 
     if (buyerNif && this.ok(buyerNif)) {
       const rec = this.rec(buyerNif); this.nameOf(rec, buyerName);
@@ -93,12 +112,15 @@ export class EntityCollector {
       if (!row.framework) {
         side.nonFramework++; side.nonFrameworkEuros += row.euros;
         if (row.direct) { side.direct++; side.directEuros += row.euros; bump(side.grounds, text(c.fundamentacao) || NO_GROUND, 1, row.euros); }
+        else if (row.competitive && (row.criterion === 'price' || row.criterion === 'multi')) {
+          side.criterion.contracts++; side.criterion.euros += row.euros;
+          if (row.criterion === 'price') { side.criterion.price++; side.criterion.priceEuros += row.euros; }
+        }
       }
       for (const p of k ? parties : [{ nif: null }]) { bump(side.cp, p.nif ?? '', 1, k ? share : row.euros); if (p.nif) seen(side, year, p.nif); }
-      if (listable) {
-        const first = [...nifs].sort()[0];
-        this.keepTop(side, detail(first, k - 1), year);
-      }
+      const first = listable ? detail([...nifs].sort()[0], k - 1) : null;
+      if (first) this.keepTop(side, first, year);
+      terminate(side, row.euros, first);
       if (nifs.includes(buyerNif)) rec.self++;
     }
     for (const p of parties) {
@@ -110,7 +132,9 @@ export class EntityCollector {
       if (buyerNif) seen(side, year, buyerNif);
       bump(side.cats, row.division ?? '', 1, share);
       if (!row.framework) { side.nonFramework++; side.nonFrameworkEuros += share; if (row.direct) { side.direct++; side.directEuros += share; } }
-      if (listable) this.keepTop(side, detail(buyerNif, k - 1), year);
+      const d = listable ? detail(buyerNif, k - 1) : null;
+      if (d) this.keepTop(side, d, year);
+      terminate(side, share, d);
     }
   }
 
@@ -191,10 +215,20 @@ export class EntityCollector {
         recent: side.recent.sort((a, b) => b.published - a.published || (a.id < b.id ? -1 : 1)).slice(0, RECENT_CAP)
           .map(d => ({ id: d.id, euros: d.euros, published: dayIso(d.published), counterpartNif: d.counterpartNif }))
       };
+      const lastYears = perYear.map(p => p.year);
       if (kind === 'buyer') {
-        const lastYears = perYear.map(p => p.year);
         out.noTenderGrounds = groundsOf(side, lastYears);
         out.small = { contracts: side.small, ofContracts: side.all, limit: B3_SMALL_EUROS, src: { source: `base-${lastYears[0]}`, field: 'adjudicante, precoContratual', rule: RULE_SMALL(lastYears, B3_SMALL_EUROS) } };
+        const cr = side.criterion;
+        if (cr.contracts) out.priceOnly = { contracts: cr.price, ofContracts: cr.contracts, euros: r4(cr.priceEuros), ofEuros: r4(cr.euros), src: { source: `base-${lastYears[0]}`, field: 'adjudicante, tipoprocedimento, numAcordoQuadro, TipoCriterioAdjudicacao, precoContratual', rule: RULE_CRITERION(lastYears) } };
+      }
+      if (side.terminated.size) {
+        const terms = [...side.terminated].map(([term, e]) => ({ term, contracts: e.contracts, euros: r4(e.euros) }))
+          .sort((a, b) => b.contracts - a.contracts || b.euros - a.euros || (a.term < b.term ? -1 : 1));
+        out.terminated = {
+          contracts: terms.reduce((s, t) => s + t.contracts, 0), terms, rows: side.terminatedTop.map(d => this.contractRow(d, pages)),
+          src: { source: `base-${lastYears[0]}`, field: `${kind === 'buyer' ? 'adjudicante' : 'adjudicatarios'}, tipoFimContrato, precoContratual`, rule: RULE_TERMINATED(lastYears, kind, PAGE_TOP_TERMINATED) }
+        };
       }
       return out;
     };
@@ -207,7 +241,7 @@ export class EntityCollector {
       if (rec.sup) e.supplier = view(rec, rec.sup, 'supplier');
       if (rec.buy) e.buyer = view(rec, rec.buy, 'buyer');
       // The modifications files a page cites, for its JSON download.
-      const modYears = new Set([e.supplier, e.buyer].flatMap(v => v?.biggest ?? []).filter(r => r.modifications).map(r => r.modifications.year));
+      const modYears = new Set([e.supplier, e.buyer].flatMap(v => [...(v?.biggest ?? []), ...(v?.terminated?.rows ?? [])]).filter(r => r.modifications).map(r => r.modifications.year));
       for (const y of [...modYears].sort()) e.sources.push(modifications.keys[y]);
       entities.set(nif, e);
     }
@@ -252,6 +286,15 @@ export class EntityCollector {
       url: BASE_CONTRACT_URL + d.id
     };
     if (d.co > 0) row.coSuppliers = d.co;
+    // The framework's own name (DescrAcordoQuadro, beside its number, dropped when it may name a person) and the tender documents
+    // (linkPecasProc): both belong to the contract, so neither stays when the counterpart was removed on request (R19).
+    if (!removed) {
+      const fw = d.framework ? frameworkNameText(d.c.DescrAcordoQuadro) : null;
+      if (fw) row.frameworkName = fw;
+      const docs = documentsUrl(d.c.linkPecasProc);
+      if (docs) row.documents = docs;
+    }
+    if (d.ended && d.ended !== 'unknown') row.ended = d.ended;
     const m = this.modifications.byId.get(d.id);
     if (m) {
       row.modifications = {

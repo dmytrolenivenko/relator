@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PENDING, articleTitles, bucketOf, dayOf, proposerOf, summarise, voterOf, votesOf, yearOfFile } from '../lib/amendments.mjs';
+import { PENDING, articleTitles, bucketOf, dayOf, proposerOf, requestsOf, rowOf, summarise, voterOf, votesOf, yearOfFile } from '../lib/amendments.mjs';
 
 const SEATS = ['PSD', 'CH', 'PS', 'L', 'CDS-PP'];
 const props = (party, n = 2) => ({ Proponente: Array.from({ length: n }, (_, i) => ({ GP_Partido: party, Deputado: `Deputado ${i}` })) });
@@ -128,7 +128,7 @@ test('votes: one group alone (not a list), no groups (Prejudicado), none at all,
   assert.throws(() => votesOf({ ID: '4', Votacoes: { Votacao: votacao(['Chega', 'Livre'], ['Favor']) } }, NAMES, SEATS), /2 votantes e 1 votos/);
 });
 
-test('summary: approved rows carry their themes and votes; the rest carry none', () => {
+test('summary: approved rows carry their themes and votes; the others are a list of their own', () => {
   const s = summarise([
     { ...am(20, 'CH', 'Aprovado(a) em Comissão'), Tema: 'Saúde; Educação e Ciência; ', Votacoes: { Votacao: votacao(['Chega', 'Livre'], ['Favor', 'Contra']) } },
     { ...am(21, 'PS', 'Rejeitado(a) em Comissão'), Votacoes: { Votacao: votacao(['Chega'], ['Contra']) } }
@@ -136,5 +136,49 @@ test('summary: approved rows carry their themes and votes; the rest carry none',
   assert.equal(s.approved.length, 1);
   assert.deepEqual(s.approved[0].themes, ['Saúde', 'Educação e Ciência']);
   assert.deepEqual(s.approved[0].votes[0].positions, [{ code: 'CH', vote: 'F' }, { code: 'L', vote: 'C' }]);
+  assert.deepEqual(s.others.map(a => a.id), ['21']);
   assert.deepEqual(s.warnings, []);
+});
+
+test('summary: every amendment is a row; rejected rows carry their votes and type, rows with no vote carry none and keep their state', () => {
+  const s = summarise([
+    { ...am(30, 'CH', 'Aprovado(a) em Comissão'), Tipo: 'Substituição', Votacoes: { Votacao: votacao(['Chega'], ['Favor']) } },
+    { ...am(31, 'PS', 'Rejeitado(a) em Comissão'), Tipo: 'Aditamento (Artigo PPL)', Tema: 'Saúde; ',
+      Votacoes: { Votacao: votacao(['Partido Social Democrata', 'Chega', 'Partido Socialista'], ['Contra', 'Favor', 'Abstenção'], { ResultadoCompleto: 'Rejeitado(a) em Comissão' }) } },
+    { ...am(32, 'L', 'Retirado(a)'), Tipo: 'Eliminação', Votacoes: null },
+    { ...am(33, 'L', null) }
+  ], SEATS, SEATS, NAMES);
+  assert.deepEqual(s.approved.map(a => a.id), ['30']);
+  assert.equal(s.approved[0].type, 'Substituição');
+  assert.deepEqual(s.others.map(a => a.id), ['31', '32', '33'], 'seat order of the proposer, then number');
+  const [rej, wd, pend] = s.others;
+  assert.equal(rej.state, 'Rejeitado(a) em Comissão');
+  assert.equal(rej.type, 'Aditamento (Artigo PPL)');
+  assert.deepEqual(rej.themes, ['Saúde']);
+  assert.deepEqual(rej.votes[0].positions, [{ code: 'PSD', vote: 'C' }, { code: 'CH', vote: 'F' }, { code: 'PS', vote: 'A' }]);
+  assert.equal(rej.votes[0].result, 'Rejeitado(a) em Comissão');
+  assert.deepEqual(wd.votes, [], 'never voted: no positions');
+  assert.equal(wd.state, 'Retirado(a)', 'the state says why');
+  assert.equal(pend.state, null);
+  assert.equal(pend.type, null);
+  assert.equal('requests' in rej, false, 'no requests: no key');
+  assert.equal(s.total.proposed, s.approved.length + s.others.length, 'every amendment once');
+});
+
+test('avocation requests: title, day, note and PDF word for word; Aprovado read only as True / False', () => {
+  const r = requestsOf({ Requerimentos: { Requerimento: [
+    { Data: '24/11/2025 21:32:00', Titulo: 'Requerimento de Avocação (L) - Artigo 1.º', Observacoes: null, Aprovado: 'True', Ficheiro: 'http://example.test/r1.pdf' },
+    { Data: '21/11/2025 19:03:00', Titulo: 'SUBSTITUÍDO Requerimento de Avocação (PSD)', Observacoes: 'Substitui o anterior', Aprovado: 'False', Ficheiro: 'http://example.test/r2.pdf' },
+    { Data: null, Titulo: 'Requerimento de Avocação (CH)', Aprovado: 'Talvez', Ficheiro: null }
+  ] } });
+  assert.deepEqual(r.list, [
+    { date: '2025-11-24', title: 'Requerimento de Avocação (L) - Artigo 1.º', approved: true, pdf: 'http://example.test/r1.pdf' },
+    { date: '2025-11-21', title: 'SUBSTITUÍDO Requerimento de Avocação (PSD)', note: 'Substitui o anterior', approved: false, pdf: 'http://example.test/r2.pdf' },
+    { date: null, title: 'Requerimento de Avocação (CH)', approved: null, pdf: null }
+  ]);
+  assert.deepEqual(r.warnings, ['requerimento com Aprovado "Talvez"']);
+  assert.equal(requestsOf({ Requerimentos: { Requerimento: { Titulo: 'X', Aprovado: 'True' } } }).list.length, 1, 'one request alone, not a list');
+  assert.deepEqual(requestsOf({ Requerimentos: null }).list, []);
+  const row = rowOf({ ...am(40, 'L', 'Rejeitado(a) em Plenário'), Requerimentos: { Requerimento: { Titulo: 'Requerimento de Avocação (L)', Aprovado: 'True' } } }, 'L');
+  assert.equal(row.requests.length, 1);
 });

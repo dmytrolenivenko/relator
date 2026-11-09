@@ -28,7 +28,7 @@ on:
         type: boolean
         default: false
       rebuild_archive:
-        description: "Rebuild the archive after the R2 bucket was emptied: every source is downloaded fresh (contracts and company pages too, slow) and every cited file is uploaded again. Tick it only for that; the old versions of files that changed upstream since are gone"
+        description: "Rebuild the archive after the R2 bucket was emptied: every source is downloaded fresh (the company pages too, slow) and every cited file is uploaded again. Tick it only for that; the old versions of files that changed upstream since are gone"
         type: boolean
         default: false
       resumos_batch:
@@ -79,9 +79,9 @@ jobs:
         id: tests
         run: npm test
 
-      # web/public/derived (the company pages, the Agenda, the Barómetro) is not committed: it is built from the same zips as /contratos
+      # web/public/derived (the company pages, the Agenda, the Barómetro) is not committed: it is built from the Portal BASE zips
       # and kept in the Actions cache for the month (tools/derived-key.mjs). A hit downloads nothing; a miss (a new month, a branch's first
-      # run, an evicted entry) refreshes contracts and derived together so /contratos and /entidade always cite the same files.
+      # run, an evicted entry, new rules) rebuilds it.
       - name: '2/10 · Work out the monthly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
@@ -92,6 +92,9 @@ jobs:
         with:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
+          # Nothing for this exact key (a new month, new rules): start from the newest older derived/ instead of from nothing. derived.mjs still
+          # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build step finds, not an empty folder.
+          restore-keys: derived-v
 
       # The AI summaries' paid answers (tools/resumos.mjs saves each one the moment it arrives). Restored here and saved again after the
       # data step even when that step fails later (the archive runs after the AI step): a failed run no longer throws paid work away.
@@ -103,14 +106,13 @@ jobs:
           key: resumos-answers-${{ github.run_id }}
           restore-keys: resumos-answers-
 
-      # Opens as 13 collapsible blocks "── [n/13] script.mjs — what it does": the failing one stays open, with the script's own error.
-      - name: '4/10 · Download official data, rebuild it, archive raw copies (13 scripts)'
+      # Opens as 12 collapsible blocks "── [n/12] script.mjs — what it does": the failing one stays open, with the script's own error.
+      - name: '4/10 · Download official data, rebuild it, archive raw copies (12 scripts)'
         id: data
         if: ${{ !inputs.skip_data }}
         run: npm run data
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
-          VP_CONTRACTS_REFRESH: ${{ (steps.dcache.outputs.cache-hit != 'true' || inputs.rebuild_archive) && '1' || '' }}
           VP_DERIVED_REFRESH: ${{ (steps.dcache.outputs.cache-hit != 'true' || inputs.rebuild_archive) && '1' || '' }}
           VP_REBUILD_ARCHIVE: ${{ inputs.rebuild_archive && '1' || '' }}
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
@@ -175,10 +177,22 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
-      # Also after a failed data step (with the committed data put back): only a failed test (step 1) stops the deploy.
+      # A site built without web/public/derived has no company pages, Agenda or Barómetro, and would replace the good one (QA, 8 Nov 2026:
+      # Portal BASE changed its file shape, derived.mjs stopped, and a cold cache left the folder empty). Better no deploy than that one.
+      - name: '6b/10 · Check the derived pages exist (stop before the build, not after)'
+        id: dcheck
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        run: |
+          if [ ! -s web/public/derived/index.json ] || [ ! -s web/public/derived/barometro.json ]; then
+            echo "::error title=derived pages missing::web/public/derived has no index.json/barometro.json: tools/derived.mjs failed and no earlier build was in the cache. The site is not built or deployed; the live one stays as it is. Read the data step's log for the reason."
+            exit 1
+          fi
+          echo "derived pages: $(node -p "const i=require('./web/public/derived/index.json'); 'rules ' + i.rulesVersion + ', built ' + i.builtAt")"
+
+      # Also after a failed data step (with the committed data put back): only a failed test (step 1) or the derived pages missing stops the deploy.
       - name: '7/10 · Build the site (Angular)'
         id: build
-        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' && steps.dcheck.outcome == 'success' }}
         run: |
           npm --prefix web ci
           npm --prefix web run build
@@ -245,6 +259,7 @@ jobs:
             echo '| 4 Official data | ${{ steps.data.outcome }} | a cross-file check, the archive (R2), or a first run: open the step. The code was still deployed, with the committed data |'
             echo '| 5 History (R2) | ${{ steps.history.outcome }} | R2 bucket or VP_R2_* secrets; does not stop the deploy (the committed history.json is kept) |'
             echo '| 6 Commit data | ${{ steps.commit.outcome }} | push to release refused (release moved during the run?); deployed anyway, the next run commits |'
+            echo '| 6b Derived pages | ${{ steps.dcheck.outcome }} | tools/derived.mjs left no web/public/derived and the cache had none: read the data step log |'
             echo '| 7 Build | ${{ steps.build.outcome }} | Angular build error; the log names the file |'
             echo '| 8 Deploy | ${{ steps.deploy.outcome }} | Cloudflare token/account secrets |'
             echo '| 9 Flag issue | ${{ steps.flags.outcome }} | the gh issue call failed |'

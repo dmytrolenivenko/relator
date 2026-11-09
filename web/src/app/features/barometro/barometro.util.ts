@@ -28,7 +28,7 @@ export const yearLabel = (y: number, current = 2026): string => y === current ? 
 
 export const CURRENT_YEAR = 2026;
 
-/** Shown wherever 2026 appears (docs/build-spec-dinheiro.md §8, Freshness). */
+/** Shown wherever 2026 appears (docs/dinheiro/build-spec.md §8, Freshness). */
 export const FRESH = '2026 é um ano em curso e os contratos são publicados com atraso (mediana 9 dias, 36% após 20).';
 
 export const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];

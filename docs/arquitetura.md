@@ -47,15 +47,14 @@ Three rules hold across all of it:
 | `run.mjs` | `.data-next/` → `web/public/data/` | Runs every data script into staging and swaps it in. A step that fails, for any reason, keeps its published outputs (`outputs`) and turns the job red after the deploy; a source read from its last copy is a warning until that copy is over 7 days old. Only a required step with no published copy, or the cross-file checks, stop the run; the job then deploys the code with the committed data |
 | `lib/official.mjs` | – | Finds the current legislature on parlamento.pt (never hard-coded), downloads with retry (a refused or timed-out connection, 403/408/429/5xx, or parlamento.pt's "Caminho não encontrado" outage page after every retry = "unreachable", exit 4; a host that refused everything is not asked again for 3 min). An unreachable source falls back to the copy the published data cites (`fetchOrKept`: raw/ or the archive, checked by SHA-256), the same copy for every script of the run. Keeps an untouched copy named by its fingerprint, records the receipt and keys every `source` reference to it |
 | `parties.mjs` | `parties.json`, `logos/` | Tribunal Constitucional party register joined with Parliament's groups, deputies and leaders |
-| `votes.mjs` (+ `lib/activity.mjs`, `lib/stages.mjs`) | `votes.json`, `activity.json`, `percurso.json` | Every first-reading vote; each group's initiatives, approval and agreement; each initiative's stage (short form on every vote and initiative) and its whole route (`percurso.json`, ~60 KB gzipped, read only by `/iniciativa/:id` and `/votacao/:id`). Initiatives the rules cannot read are left out with `unreadable`; over 1% (min 10) stops the run. A phase name the stage rule does not know: one `unreadable` flag per name, the phase shown without a stage |
+| `votes.mjs` (+ `lib/activity.mjs`, `lib/stages.mjs`, `lib/initiative-links.mjs`) | `votes.json`, `activity.json`, `percurso.json` | Every first-reading vote; each group's initiatives, approval and agreement; each initiative's stage (short form on every vote and initiative) and its whole route (`percurso.json`, ~105 KB gzipped, read only by `/iniciativa/:id` and `/votacao/:id`: plenary and committee votes, rapporteurs, joint initiatives). Committee votes live only there: votes.json and activity.json never read them. A committee vote line with a code we do not know: shown without positions, one `unreadable` flag. Initiatives the rules cannot read are left out with `unreadable`; over 1% (min 10) stops the run. A phase name the stage rule does not know: one `unreadable` flag per name, the phase shown without a stage |
 | `deputies-activity.mjs` | `deputados/<id>.json`, `deputados/shared.json` | Each deputy's initiatives, questions, speeches, roles |
 | `glossary.mjs` | `glossary.json` | The official AR glossary, word for word; stops under 100 definitions |
 | `influence.mjs` (+ `lib/influence.mjs`) | `influencia.json` | Influência: committee hearings and audiences (AR Atividades), opinions requested and received and public consultations (Iniciativas); joined only on official ids; optional step, over 20 unreadable records stops it |
 | `eu-register.mjs` (+ `lib/influence.mjs`) | `registo-ue.json` | The EU Transparency Register's Portuguese organisations; individuals and personal fields dropped by rule; optional step, stops under 150 rows or on a count mismatch |
 | `budget.mjs` | `budget.json` | State Budget: Entidade Orçamental files and Parliament's amendments |
-| `contracts.mjs` | `contratos/<ano>.json`, `contratos/index.json` | Portal BASE totals by year; individuals summed in one line, never named; refreshed monthly |
-| `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the same BASE zips as `contracts.mjs` with a receipt on every number; the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
-| `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence cites its page and is checked in code (citation, numbers in the cited excerpt, length by page count) before it is kept. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. First fill: `resumos_batch` on a manual run (Message Batches, half price). Choice of model and prompt: [`ai-bakeoff.md`](ai-bakeoff.md) |
+| `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the Portal BASE zips (contracts 2022–26 and their modifications) with a receipt on every number; refreshed monthly. (`contracts.mjs` and its `contratos/<ano>.json` year totals were retired on 1 Nov 2026: nothing on the site read them; the history's year totals come from `derived/categorias.json`); the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
+| `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence cites its page and is checked in code (citation, numbers in the cited excerpt, length by page count) before it is kept. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. First fill: `resumos_batch` on a manual run (Message Batches, half price). Choice of model and prompt: [`notas/ai-bakeoff.md`](notas/ai-bakeoff.md) |
 | `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
 | `summary.mjs`, `history.mjs`, `archive.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `archive.json`, `sitemap.xml` | Home numbers, the permanent archive (R2, locked) and its page, the sitemap, data flags |
 
@@ -87,6 +86,16 @@ web/src/app/
 
 Every value on screen is a `Fact<T>` with its `SourceRef`; the `fonte` chip opens one side panel, the same on phone
 and desktop. Computed values show their arithmetic.
+
+**Prerender (28 Oct 2026).** No SSR and no server. `tools/prerender.mjs` runs after `ng build` and `sitemap.mjs`
+(`web/package.json` "build", so both deploy workflows run it) and writes each public page as `<path>.html` next to the app:
+every party, deputy, vote and initiative, the sections, and the 10,000 biggest companies and bodies. Each file carries the
+page's title, description, canonical address, share tags and its main facts inside `<vp-root>`, which Angular clears when it
+starts. The words come from `core/seo-text.ts`, shared with the page components, so a crawler and a browser read the same
+text. Cloudflare serves `partido/psd.html` at `/partido/psd`; an address with no file still gets `index.html`, which carries
+the generic site text and no canonical tag. Cloudflare's Free plan takes 20,000 files per version, so the build **fails above
+19,500** (`FILE_LIMIT`); on Paid, raise `ENTITY_PAGES` toward every entity. It also writes `/llms.txt` (what Relator is, how
+to cite it). Tests: `tools/test/prerender.test.mjs`.
 
 ### Design rules
 
@@ -139,8 +148,8 @@ are its short summary. Where they differ, design.md wins.
     last resort, not the default.
 20. **SEO in every change.** Anything people may search for gets its own page with a shareable address, a title that
     names it and a description (`pageTitle`); lists link to those pages. **A page is never removed once its address
-    may have been shared** (moving it under a tab keeps the address). No server rendering: pages must work for a
-    crawler that runs JavaScript ([`seo.md`](seo.md)).
+    may have been shared** (moving it under a tab keeps the address). No server rendering. Since 28 Oct 2026 the build also writes each public page as its own HTML file (prerender, below) so a
+    crawler that does not run JavaScript reads it too.
 21. **Motion is the same everywhere: every bar rises.** On every page, old and new, each bar grows in from its base the
     first time it scrolls into view, neighbours one after another (the whole chart within ~0.7 s). This is automatic:
     `core/auto-reveal.service.ts` (started by the app shell) finds every bar with a shared bar class (`.rank-bar`,

@@ -16,7 +16,9 @@
  *   - votes: the official vote line of each budget law, read with the same rule as votes.mjs
  *     (lib/vote-line.mjs). The current legislature's from the Iniciativas file; earlier ones from
  *     copies of the official initiative pages kept in tools/frozen/parlamento/ (a final vote never
- *     changes, and parlamento.pt often fails on those pages and on past legislatures' files).
+ *     changes, and parlamento.pt often fails on those pages and on past legislatures' files);
+ *   - the State's account (Conta Geral do Estado) of each year, as Parliament voted it: Parliament's Atividades file
+ *     (AtividadesGerais.Relatorios[], Tipo "CGE"; rules in lib/accounts.mjs), the vote line read with the same rule.
  *
  * Reads parties.json (the party codes a vote line may contain) and votes.json (its Iniciativas receipt) from the same run.
  * Usage: node --max-old-space-size=4096 tools/budget.mjs
@@ -24,9 +26,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { AR, AR_LICENCE, AR_LICENCE_URL, OUT_DIR, ROOT, download, keepRaw, localCopy, parseJson, writeOut } from './lib/official.mjs';
+import { AR, AR_LICENCE, AR_LICENCE_URL, OUT_DIR, ROOT, download, fetchArDataset, keepRaw, localCopy, parseJson, writeOut } from './lib/official.mjs';
 import { readSheet } from './lib/xls.mjs';
 import { parseLine, plainLine } from './lib/vote-line.mjs';
+import { ACCOUNT_RULE, accountsOf } from './lib/accounts.mjs';
 
 /** Oldest budget shown: the first year with approved money, actual spending and a final vote kept here. */
 const FIRST_YEAR = 2022;
@@ -293,6 +296,20 @@ for (const [year, v] of votes) {
 }
 
 /* ------------------------------------------------------------------ *
+ * 2c. The State's account of each year (Conta Geral do Estado), as Parliament voted it
+ *     The Atividades file of the current legislature (AtividadesGerais.Relatorios[], Tipo "CGE"): the plenary vote with its official
+ *     line, the committee's opinion, the rapporteurs and the documents (rules in lib/accounts.mjs). Downloaded with the shared helper,
+ *     so the run reads one copy of it with influence.mjs. Each account sits on its year's row; a new year's appears by itself.
+ * ------------------------------------------------------------------ */
+const atividades = await fetchArDataset('DAatividades', 'ar-atividades', 'Assembleia da República · Atividades');
+const relatorios = atividades.data?.AtividadesGerais?.Relatorios;
+if (!Array.isArray(relatorios)) throw new Error('Atividades: no AtividadesGerais.Relatorios list — the format may have changed.');
+const seatsOf = p => Number(p.seats?.value ?? p.seats ?? 0);
+const seatOrder = partiesData.parties.filter(p => p.inParliament).sort((a, b) => seatsOf(b) - seatsOf(a)).map(p => p.code);
+const accounts = new Map(accountsOf(relatorios, knownCodes, seatOrder).map(a => [a.year, a]));
+const ACCOUNT_FIELD = 'AtividadesGerais.Relatorios[] (Tipo "CGE"): Assunto, DataEntrada, Comissao, VotacaoDebate[], VotacaoRelatorio, Relatores[], Documentos[]';
+
+/* ------------------------------------------------------------------ *
  * 3. One row per year (areas after section 4)
  * ------------------------------------------------------------------ */
 const money = (t, field) => ({ byArea: t.byArea, total: t.total, src: { source: t.source, field, rule: TOTAL_RULE } });
@@ -306,10 +323,17 @@ const years = [...tables.plan.keys()].sort((a, b) => a - b).map(year => {
       : soFar?.year === year ? { ...money(soFar, EXEC_FIELD), untilMonth: soFar.month } : null,
     // D6: one entry per monthly file published (accumulated from January), only for the two budgets the screen shows.
     months: (execByYear.get(year) ?? []).map(t => ({ month: t.month, ...money(t, EXEC_FIELD) })),
-    vote: votes.get(year) ?? null
+    vote: votes.get(year) ?? null,
+    // The year's account as Parliament voted it (absent until the Atividades file has it; absent in files built before 1 Nov 2026).
+    account: accounts.has(year) ? { value: accounts.get(year), src: { source: 'ar-atividades', field: ACCOUNT_FIELD, rule: ACCOUNT_RULE } } : null
   };
 });
 for (const y of years) if (!y.vote) console.warn(`  budget ${y.year}: no final overall vote found (shown as "por votar").`);
+for (const [year, a] of accounts) {
+  if (!years.some(y => y.year === year)) { console.warn(`  Conta Geral do Estado de ${year}: no budget row for that year, not shown.`); continue; }
+  console.log(`  Conta Geral do Estado de ${year}: ${a.plenary.length ? a.plenary.map(v => `${v.result} a ${v.date}`).join('; ') : 'sem votação em plenário ainda'}.`);
+}
+if (years.some(y => y.account)) sources.push({ ...atividades.receipt, id: 'ar-atividades' });
 
 /* ------------------------------------------------------------------ *
  * 4. What each area includes: the COFOG groups, word for word from the EU regulation
