@@ -149,6 +149,21 @@ test('F7: execution = eligible cost executed ÷ approved, per operation (fund ro
   assert.equal(executionPct(0, 0), null);
 });
 
+test('F7 (QA M1): an operation whose rows repeat the same cost counts it once; different costs are summed and reported', () => {
+  // OP1 on two fund rows with the SAME cost columns (200 approved, 50 executed): counted once. OP2 with two different costs: summed.
+  const r = pt2030Recipients([PT_HEAD, pt('OP1', CO, 'FEDER', 100, 40, 200, 50), pt('OP1', CO, 'FSE+', 50, 10, 200, 50), pt('OP2', CO, 'FEDER', 10, 0, 100, 20), pt('OP2', CO, 'FSE+', 10, 0, 40, 5)]);
+  const x = r.byNif.get(CO);
+  assert.deepEqual([x.ca, x.ce, r.totals.ca, r.totals.ce], [340, 75, 340, 75]);   // 200 + (100 + 40); 50 + (20 + 5)
+  assert.deepEqual([x.a, x.p], [170, 50]);                                         // the fund's own amounts are per row: summed
+  assert.deepEqual(r.cost, { repeated: 1, differ: 1 });
+  assert.equal(executionPct(x.ca, x.ce), 22.1);
+});
+
+test('F7 (QA M2): execution above 100% is real data and is kept as it is', () => {
+  const r = pt2030Recipients([PT_HEAD, pt('OP1', CO, 'FEDER', 10, 5, 100, 134.5)]);
+  assert.equal(executionPct(r.byNif.get(CO).ca, r.byNif.get(CO).ce), 134.5);
+});
+
 test('F4: a PT2030 column missing stops', () => {
   assert.throws(() => pt2030Recipients([PT_HEAD.filter(h => h !== 'Fundo Pago')]), /Fundo Pago/);
   assert.throws(() => pt2030Recipients([PT_HEAD.filter(h => h !== 'Custo Total Elegível Executado')]), /Custo Total Elegível Executado/);

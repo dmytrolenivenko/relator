@@ -445,26 +445,26 @@ export function b14Closes(rowsByYear, asOfDay) {
  * ------------------------------------------------------------------ */
 export function b16(rowsByYear, names, years) {
   const label = k => AWARD_CRITERIA.find(c => c.key === k);
-  const rule = `Contratos com concorrência (tipoprocedimento sem «ajuste direto») e sem número de acordo-quadro (numAcordoQuadro vazio), pelo critério de adjudicação (TipoCriterioAdjudicacao), as duas modalidades do art. 74.º do Código dos Contratos Públicos: «${label('price').label}» = ${label('price').values.map(v => `«${v}»`).join(' ou ')}; «${label('multi').label}» = ${label('multi').values.map(v => `«${v}»`).join(' ou ')}. Em número e em soma do preço contratual (precoContratual), por ano do ficheiro e por divisão CPV (2 primeiros dígitos do código CPV); contratos sem critério indicado contam à parte. Só se mostram categorias com pelo menos ${N_CELL} contratos. Um idcontrato repetido conta uma vez.`;
+  const rule = `Contratos adjudicados em concurso: sem «ajuste direto» no tipoprocedimento, sem número de acordo-quadro (numAcordoQuadro vazio) e sem ser «Contratação excluída», isenção dos setores especiais ou «Ao abrigo de acordo-quadro» (não são concursos); pelo critério de adjudicação (TipoCriterioAdjudicacao, ou, nos ficheiros de novembro de 2026 em diante, o critério de cada lote), as duas modalidades do art. 74.º do Código dos Contratos Públicos: «${label('price').label}» = ${label('price').values.map(v => `«${v}»`).join(' ou ')}; «${label('multi').label}» = ${label('multi').values.map(v => `«${v}»`).join(' ou ')}. Em número e em soma do preço contratual (precoContratual), por ano do ficheiro e por divisão CPV (2 primeiros dígitos do código CPV); um contrato por lotes conta numa modalidade se todos os lotes que indicam critério a dão; se os lotes divergem, conta à parte («lotes com critérios diferentes»), como os contratos sem critério indicado. Só se mostram categorias com pelo menos ${N_CELL} contratos. Um idcontrato repetido conta uma vez.`;
   const cells = new Map(); // `${year}|${division}` → counts
-  const mk = () => ({ contracts: 0, euros: 0, price: { n: 0, euros: 0 }, multi: { n: 0, euros: 0 }, none: { n: 0, euros: 0 } });
+  const mk = () => ({ contracts: 0, euros: 0, price: { n: 0, euros: 0 }, multi: { n: 0, euros: 0 }, none: { n: 0, euros: 0 }, mixed: { n: 0, euros: 0 } });
   for (const year of years) for (const r of rowsByYear.get(year) ?? []) {
-    if (r.direct || r.framework) continue;
+    if (!r.competitive) continue;
     for (const d of ['*', ...(r.division ? [r.division] : [])]) {
       const k = `${year}|${d}`;
       const c = cells.get(k) ?? cells.set(k, mk()).get(k);
       c.contracts++; c.euros += r.euros;
-      const line = r.criterion === 'price' || r.criterion === 'multi' ? c[r.criterion] : c.none;
+      const line = r.criterion === 'price' || r.criterion === 'multi' ? c[r.criterion] : r.criterion === 'mixed' ? c.mixed : c.none;
       line.n++; line.euros += r.euros;
     }
   }
   const r2 = o => ({ n: o.n, euros: round2(o.euros) });
   const values = [...cells].filter(([k, c]) => k.endsWith('|*') || c.contracts >= N_CELL).map(([k, c]) => {
     const [year, division] = k.split('|');
-    return { year: Number(year), division, name: division === '*' ? 'Todas as divisões' : divisionName(names, division), contracts: c.contracts, euros: round2(c.euros), price: r2(c.price), multi: r2(c.multi), none: r2(c.none) };
+    return { year: Number(year), division, name: division === '*' ? 'Todas as divisões' : divisionName(names, division), contracts: c.contracts, euros: round2(c.euros), price: r2(c.price), multi: r2(c.multi), none: r2(c.none), mixed: r2(c.mixed) };
   }).sort((a, b) => a.year - b.year || byKey(a.division, b.division));
   return { id: 'B16', rule, years, minN: N_CELL, criteria: AWARD_CRITERIA.map(({ key, label }) => ({ key, label })), values,
-    src: years.map(y => ref(y, 'TipoCriterioAdjudicacao, tipoprocedimento, numAcordoQuadro, precoContratual, cpv', rule)) };
+    src: years.map(y => ref(y, 'TipoCriterioAdjudicacao (Lotes[].criterioAdjudicacaoTipo), tipoprocedimento, numAcordoQuadro, precoContratual, cpv', rule)) };
 }
 
 export { parseDay };

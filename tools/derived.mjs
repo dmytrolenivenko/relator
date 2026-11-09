@@ -26,7 +26,7 @@ import {
 } from './lib/official.mjs';
 import * as C from './lib/constants.mjs';
 import {
-  UNKNOWN_EMPTY, compactRow, dayIso, interner, isEmpty, isoDay, jsonOfZip, parseDay, readContracts, sortKeys, terminationOf, text
+  UNKNOWN_EMPTY, compactRow, dayIso, interner, isEmpty, isoDay, jsonOfZip, parseDay, readContracts, sortKeys, terminationOf, text, criterionTexts, awardCriterion
 } from './lib/base.mjs';
 import { b1, b10, b11, b12, b13, b14, b16, b2, b3, b4, b6, b7, b8, b9 } from './lib/barometro.mjs';
 import { b15, fetchElections } from './lib/elections.mjs';
@@ -186,7 +186,7 @@ for (const year of C.BASE_YEARS) {
     }
     const row = compactRow(c, year, intern);
     // A criterion (B16) or an end of contract (pages) the constants do not know would fall out of every count: stop on it.
-    if (row.criterion === 'unknown') quality.unknownTerms.set(`TipoCriterioAdjudicacao:${text(c.TipoCriterioAdjudicacao)}`, (quality.unknownTerms.get(`TipoCriterioAdjudicacao:${text(c.TipoCriterioAdjudicacao)}`) ?? 0) + 1);
+    if (row.criterion === 'unknown') for (const t of criterionTexts(c).filter(t => awardCriterion(t) === 'unknown')) quality.unknownTerms.set(`criterio:${t}`, (quality.unknownTerms.get(`criterio:${t}`) ?? 0) + 1);
     if (terminationOf(c.tipoFimContrato) === 'unknown') quality.unknownTerms.set(`tipoFimContrato:${text(c.tipoFimContrato)}`, (quality.unknownTerms.get(`tipoFimContrato:${text(c.tipoFimContrato)}`) ?? 0) + 1);
     for (const t of row.unknownTypes) quality.unknownTypes.set(t, (quality.unknownTypes.get(t) ?? 0) + 1);
     quality.suppliers += row.supplierNifs.length + row.noNifSuppliers;
@@ -301,7 +301,7 @@ for (const v of items.B12.values) {
 }
 // B16: price alone + several factors + no criterion = the contracts counted, per year.
 for (const v of items.B16.values.filter(x => x.division === '*')) {
-  if (v.price.n + v.multi.n + v.none.n !== v.contracts) stop(`B16 ${v.year}: the criteria add up to ${v.price.n + v.multi.n + v.none.n} contracts, not ${v.contracts}`);
+  if (v.price.n + v.multi.n + v.none.n + v.mixed.n !== v.contracts) stop(`B16 ${v.year}: the criteria add up to ${v.price.n + v.multi.n + v.none.n + v.mixed.n} contracts, not ${v.contracts}`);
   if (v.none.n > v.contracts * C.STOP.noCriterionShare) stop(`B16 ${v.year}: ${v.none.n} of ${v.contracts} contracts with competition give no award criterion (over ${C.STOP.noCriterionShare * 100}%)`);
 }
 for (const p of items.B13.population) {

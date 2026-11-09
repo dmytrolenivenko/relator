@@ -176,6 +176,10 @@ export function pt2030Recipients(rows, { takedown = new Set() } = {}) {
   const byNif = new Map(), others = { ids: new Set(), a: 0, p: 0 }, dates = new Set();
   let col = null, n = 0;
   const totals = { a: 0, p: 0, ca: 0, ce: 0, operations: new Set() };
+  // F7, QA audit M1 (8 Nov 2026): the cost columns describe the operation, not the fund row. An operation of one beneficiary on several rows
+  // that repeat the same cost is counted once; rows with different costs (a cost split by fund) are summed and counted in `cost.differ`.
+  // The 30 Sep 2026 file has none of either (24,544 operations on 24,544 rows), so today this changes no number.
+  const costSeen = new Map(), cost = { repeated: 0, differ: 0 };
   for (const r of rows) {
     if (!col) {
       const head = (r ?? []).map(clean);
@@ -189,7 +193,11 @@ export function pt2030Recipients(rows, { takedown = new Set() } = {}) {
     const nif = clean(r[col.nif]), code = clean(r[col.code]);
     if (!nif || !code) throw new Error(`fundos: PT2030 row ${n + 1} has no NIF or operation code`);
     const a = money(r[col.approved], `PT2030 ${code}`), p = money(r[col.paid], `PT2030 ${code}`);
-    const ca = money(r[col.costApproved], `PT2030 ${code}`), ce = money(r[col.costExecuted], `PT2030 ${code}`);
+    let ca = money(r[col.costApproved], `PT2030 ${code}`), ce = money(r[col.costExecuted], `PT2030 ${code}`);
+    const seenCost = costSeen.get(`${code}|${nif}`);
+    if (!seenCost) costSeen.set(`${code}|${nif}`, { ca, ce });
+    else if (seenCost.ca === ca && seenCost.ce === ce) { ca = 0; ce = 0; cost.repeated++; }
+    else cost.differ++;
     const d = r[col.date];
     dates.add(typeof d === 'number' ? excelDate(d) : clean(d));
     totals.a += a; totals.p += p; totals.ca += ca; totals.ce += ce; totals.operations.add(code);
@@ -204,7 +212,7 @@ export function pt2030Recipients(rows, { takedown = new Set() } = {}) {
   }
   if (!col) throw new Error('fundos: the PT2030 list is empty');
   if (dates.size > 1) throw new Error(`fundos: PT2030 rows of ${dates.size} different reference days`);
-  return { byNif, others, rows: n, asOf: [...dates][0] ?? null, totals };
+  return { byNif, others, rows: n, asOf: [...dates][0] ?? null, totals, cost };
 }
 
 /** F7: executed ÷ approved eligible cost, in % to one decimal; null when nothing was approved. */

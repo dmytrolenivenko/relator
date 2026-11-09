@@ -280,8 +280,8 @@ export function headline(file: BarometroFile, id: FigureId): Headline | null {
       return {
         big: pct(a.multi.euros, e),
         short: `do valor escolhido por vários fatores, ${y}`,
-        info: `Nos contratos com concorrência de ${y} (sem ajuste direto nem acordo-quadro) que indicam o critério, ${eurM(a.multi.euros)} de ${eurM(e)} foram adjudicados por vários fatores (multifator), em ${nf(a.multi.n)} de ${nf(n)} contratos (${pct(a.multi.n, n)}). Os outros, só pelo preço ou custo (monofator).`,
-        text: `do valor dos contratos com concorrência de ${y} foi adjudicado por vários fatores, em ${pct(a.multi.n, n)} dos contratos; o resto só pelo preço.`,
+        info: `Nos contratos adjudicados em concurso em ${y} (sem ajuste direto, acordo-quadro, contratação excluída nem isenção dos setores especiais) que indicam o critério, ${eurM(a.multi.euros)} de ${eurM(e)} foram adjudicados por vários fatores (multifator), em ${nf(a.multi.n)} de ${nf(n)} contratos (${pct(a.multi.n, n)}). Os outros, só pelo preço ou custo (monofator).`,
+        text: `do valor dos contratos adjudicados em concurso em ${y} foi adjudicado por vários fatores, em ${pct(a.multi.n, n)} dos contratos; o resto só pelo preço.`,
         viz: { kind: 'rows', rows: [
           { label: 'Valor', pct: share(a.multi.euros, e), text: pct(a.multi.euros, e) },
           { label: 'Contratos', pct: share(a.multi.n, n), text: pct(a.multi.n, n) }

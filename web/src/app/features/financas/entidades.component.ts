@@ -472,11 +472,11 @@ export class EntidadesComponent {
     if (this.papelSel() === 'fundos' && !th && t) {
       const when = t.asOf ? ' (lista de ' + ptDate(t.asOf) + ')' : '';
       const out: FinCount[] = [
-        { n: nf(t.overdue), label: 'PRR: prazo passado, sem conclusão', info: `Projetos do PRR por concluir com a data prevista de conclusão já passada, de ${nf(t.open)} por concluir e ${nf(t.projects)} na lista${when}. São as datas da lista, não a razão.` },
+        { n: nf(t.overdue), label: 'PRR: prazo passado, sem data de conclusão na lista', info: `Projetos do PRR sem data de conclusão na lista de projetos e com a data prevista de conclusão já passada, de ${nf(t.open)} sem data de conclusão e ${nf(t.projects)} na lista${when}. São as datas da lista, não a razão.` },
         { n: nf(t.late), label: 'PRR: concluídos depois do previsto', info: `Projetos do PRR concluídos depois da data prevista, de ${nf(t.finished)} concluídos${when}. ${nf(t.loans)} dos ${nf(t.projects)} projetos são empréstimos (${eurS(t.loanEuros)}); os outros são subvenções.` }
       ];
       const pt = fu!.pt2030;
-      if (pt.execution != null && pt.costApproved != null && pt.costExecuted != null) out.push({ n: (pt.execution > 0 && pt.execution < 10 ? dec(pt.execution) : nf(Math.round(pt.execution))) + '%', label: 'PT2030: custo executado', info: `Custo total elegível executado (${eurS(pt.costExecuted)}) sobre o aprovado (${eurS(pt.costApproved)}), em todas as operações do Portugal 2030${pt.asOf ? ' (lista de ' + ptDate(pt.asOf) + ')' : ''}.` });
+      if (pt.execution != null && pt.costApproved != null && pt.costExecuted != null) out.push({ n: (pt.execution > 0 && pt.execution < 10 ? dec(pt.execution) : nf(Math.round(pt.execution))) + '%', label: 'PT2030: custo executado', info: `Custo total elegível executado (${eurS(pt.costExecuted)}) sobre o aprovado (${eurS(pt.costApproved)}), em todas as operações do Portugal 2030${pt.asOf ? ' (lista de ' + ptDate(pt.asOf) + ')' : ''}. Por operação pode passar de 100%, como a lista o indica.` });
       return out;
     }
     if (th) return [
@@ -578,7 +578,7 @@ export class EntidadesComponent {
     // D4 «Recebem fundos»: the key numbers' receipts (fundos.json), before the files of the list.
     const fu = this.fundos(), t = fu?.prr.timing, extra: ReceiptItem[] = [];
     if (this.papelSel() === 'fundos' && t) {
-      extra.push({ label: 'PRR: por concluir com o prazo previsto passado', value: `${nf(t.overdue)} de ${nf(t.open)}`, src: { ...t.src, source: sourceKey(fu!.sources, t.src.source) } });
+      extra.push({ label: 'PRR: sem data de conclusão na lista, com o prazo previsto passado', value: `${nf(t.overdue)} de ${nf(t.open)}`, src: { ...t.src, source: sourceKey(fu!.sources, t.src.source) } });
       extra.push({ label: 'PRR: concluídos depois do previsto', value: `${nf(t.late)} de ${nf(t.finished)}`, src: { ...t.src, source: sourceKey(fu!.sources, t.src.source) } });
       const pt = fu!.pt2030;
       if (pt.exec && pt.costApproved != null && pt.costExecuted != null) extra.push({ label: 'PT2030: custo elegível executado, de aprovado', value: `${eurS(pt.costExecuted)} de ${eurS(pt.costApproved)}`, src: { ...pt.exec, source: sourceKey(fu!.sources, pt.exec.source) } });

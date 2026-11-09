@@ -127,22 +127,28 @@ The string says so in the same sentence.
 
 ## B16 How the winner was chosen: price alone or several factors (v0.3, 1 Nov 2026)
 
-**Question.** In the contracts with competition, how much is awarded on price alone, and how much on several factors (quality and price)?
+**Question.** In the contracts awarded in a contest, how much is awarded on price alone, and how much on several factors (quality and price)?
 
 **Fields.** `TipoCriterioAdjudicacao` (99.1% filled in 2025), `tipoprocedimento`, `numAcordoQuadro`, `precoContratual`, CPV.
 
 **Definitions.**
-- *Population* = contracts with competition (R9: not a direct award) and **no framework number** (a call-off's criterion is the framework's, as B2 and B13 leave them out).
+- *Population* = **contracts awarded in a contest** (`isCompetitive` in `lib/base.mjs`): not a direct award (R9), **no framework number** (a call-off's criterion is the framework's, as B2 and B13 leave them out), and — QA audit A, 8 Nov 2026 — not «Contratação excluída» (outside the CCP), not «Setores especiais – isenção» (an exemption) and not a «Ao abrigo de acordo-quadro» procedure that carries no framework number (`NON_COMPETITIVE_PROCEDURE` in `constants.mjs`). Evidence (2025, 98,217 contracts that are neither direct awards nor framework-numbered): 15,155 «Contratação excluída II» (€1.18bn, 2% several factors), 1,412 «Setores especiais – isenção parte II», 34 «Ao abrigo de acordo-quadro»; the rest is Consulta prévia (41,831), Concurso público (38,816), Concurso limitado, negociação… **The word is the same everywhere (B16, the buyer tile, the page hints): «adjudicados em concurso». B2 and B13 keep their own sets, named by what they exclude («sem ajuste direto», «sem acordo-quadro»); B13 also needs a bidder list, which no excluded procedure reliably has.**
+- *Criterion* = `TipoCriterioAdjudicacao`, or — in the files of 8 Nov 2026 on — the `criterioAdjudicacaoTipo` of each entry of `Lotes[]`. **Lots that name a criterion must agree** (all price alone → price alone; all several factors → several factors); lots that disagree (43 contracts of 2025) are counted apart as «lotes com critérios diferentes» (`mixed`), never in either line; entries with no criterion are ignored, no entry names one → «sem critério indicado».
 - *Price alone* = `Monofator` or `Preço ou custo`; *several factors* = `Multifator` or `Melhor relação qualidade – preço` (the two CCP modalities, art. 74.º, each under its current and its older spelling; `AWARD_CRITERIA` in `constants.mjs`). Empty: counted apart (*sem critério indicado*). **Any other value stops the build.**
 - Count and sum of the full `precoContratual` per file year (2024–2026) and per CPV division (N ≥ 30); shares over the contracts that give a criterion.
 
-**Measured (1 Nov 2026).** 2025: 98,217 contracts; 82,919 price alone, 14,377 several factors (**14.8% of the contracts, 47.8% of the euros**), 921 without a criterion. 2024: 18.3% / 43.5%; 2026: 15.5% / 37.6%. (With framework call-offs in, as the audit counted: 11.4% of the contracts, 40.9% of the euros in 2025.)
+**Measured (live files of 8 Nov 2026, contests only).** 2025: 82,008 contracts, **17.1% by several factors in contracts, 51.3% in euros**, 426 without a criterion, 40 with lots that disagree. 2024: 19.8% / 45.1% (76,436 contracts); 2026 so far: 18.7% / 41.0% (66,805). (Before the exclusion, on the files of 28 Oct: 2025 14.8% / 47.8% of 98,217 contracts; with framework call-offs in, as the first audit counted: 11.4% / 40.9%. Same data otherwise: the set is the only difference.)
 
 **Shown.** Under *Concorrentes*: a year switch, a strip (share of euros and of contracts by several factors, contracts counted), two lines with the counts and euros, and per CPV division the share of euros by several factors (rows by code). **No sentence links the criterion to the price, the bidders or the quality**; the two are put side by side.
 
-**Pages.** A buyer page shows the same split for its own competitive contracts as one tile, «Só pelo preço» (share of euros on price alone, from 30 contracts), with its rule. It is the buyer's own choice (as the direct-award share), never ranked.
+**Pages.** A buyer page shows the same split for its own contests as one tile, «Só pelo preço» (share of euros on price alone, from 30 contracts; shown with the share **rounded down**, so 99.6% never reads 100%), with its rule. It is the buyer's own choice (as the direct-award share), never ranked.
 
-**Stop check 15c.** Price + several + none = contracts, per year; no criterion on more than 5% of a shown year (`STOP.noCriterionShare`; 2024–26: 0.6–1.8%).
+**Stop check 15c.** Price + several + none + lots that disagree = contracts, per year; no criterion on more than 5% of a shown year (`STOP.noCriterionShare`; 2024–26: 0.6–1.8%).
+
+### The file shape of 8 Nov 2026 (v0.4)
+
+Portal BASE republished `contratos2022…2026.zip` in a new shape; the build read it as «100% of suppliers have no NIF» and stopped. `lib/base.mjs` now reads **both shapes** into one (`normaliseContract`), so every figure, page and shard keeps its code: parties `{nifEntContrato, descEntContrato}` → "NIF - name" (a NIF that is not 9 digits is left out, like a person's); `CPV[]` → the entry marked «Principal» (else the first; none → no code); the criterion per lot (above); `Lotes` → «names lots» when an entry has a lot name or a number other than "0" (the entries numbered "0" are the factors of the criterion); dates `yyyy-mm-dd` (`parseDay` accepts both). **Stop check 18:** the first row of each file must have the expected keys and parties of one of the two shapes, else «the file's shape changed (…)»; a party or CPV item of a third shape stops with its contract id.
+Measured on the live files against the Oct-28 run (same code, same rules): contracts 2022 +0.00%, 2023 +0.01%, 2024 +0.05%, 2025 +0.19% (247,730 → 248,192), 2026 +4.87% (a year in progress, 11 days); direct awards 2025 111,987 → 112,040; CPV division totals 2025 within 0.35% (sum of differences 871 of 247,729). The only systematic change is the **CPV division of 1,229 contracts of 2025 (0.5%)**: the old reading took the first CPV listed, the new one the «Principal» (the first listed is the principal for 246,471 of 248,193). Entity pages 60,367 → 60,588.
 
 ### B10/B12 years (v0.3, 1 Nov 2026)
 
