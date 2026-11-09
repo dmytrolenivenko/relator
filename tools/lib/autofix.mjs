@@ -15,9 +15,11 @@
  *       today's official file, its numbers pass lib/health.mjs against the published copy. Any rail fails → nothing is pushed.
  *   A6  One attempt per failure. The bot fixes, the daily job runs again; the script fails again within 48 hours → the fix is
  *       reverted and the bot STOPS for that script. Same when the bot gave up (the rails failed twice) or could not push: it
- *       stops. An open issue "Autofix gave up | reverted | could not push | could not revert: <script>" is the stop sign, and
- *       nothing re-arms it but a person closing it or the script passing in a daily run (tools/autofix.mjs close-passed closes
- *       it then). No timer. If the issues cannot be read the bot does not try: not trying is the safe answer.
+ *       stops. An issue "Autofix gave up | reverted | could not push | could not revert: <script>", open or closed, is the stop
+ *       sign, and nothing re-arms it but the script passing in a daily run (tools/autofix.mjs close-passed retitles it "Autofix
+ *       re-armed: <script>" and closes it). Closing it by hand does not. A person fixes the script and runs the daily job by
+ *       hand (workflow_dispatch); if the script passes, the bot is armed again. No timer. If the issues cannot be read the bot
+ *       does not try: not trying is the safe answer.
  *   A7  The lines a fix adds may not reach for processes, the network, the environment or dynamic code, and a fix adds at most
  *       MAX_ADDED_LINES lines. Checked by the rails job and again by the push job, on git's own diff.
  */
@@ -46,18 +48,23 @@ export function failingScripts(skipped) {
   return [...String(skipped ?? '').matchAll(/^- ([\w-]+\.mjs)\b/gm)].map(m => m[1]);
 }
 
-// A6: the open issues that mean "the bot stopped for this script". The titles are written by the autofix-push job.
+// A6: the issues that mean "the bot stopped for this script", open OR closed: closing one by hand does not lift the stop. What
+// lifts it is the title (rearmedTitle), changed only by a daily run in which the script passed. The titles are written by the
+// autofix-push job.
 const STOP_TITLE = /^Autofix (?:gave up|reverted|could not push|could not revert): ([\w-]+\.mjs)$/;
 
-/** A6: the open issue ({ number, title }) that stops the bot for `script`, or null. */
+/** A6: the issue ({ number, title, state }), open or closed, that stops the bot for `script`, or null. */
 export function blockingIssue(issues, script) {
   return (issues ?? []).find(i => STOP_TITLE.exec(i.title)?.[1] === script) ?? null;
 }
 
-/** A6: the stop-sign issues of scripts that passed today (not in `failing`): the daily job closes them, so the bot may try again. */
+/** A6: the stop-sign issues of scripts that passed today (not in `failing`): the daily job re-arms them (title changed, closed). */
 export function passedIssues(issues, failing) {
   return (issues ?? []).filter(i => { const s = STOP_TITLE.exec(i.title)?.[1]; return s && !failing.includes(s); });
 }
+
+/** A6: the title a stop-sign issue gets when its script passed: it no longer matches, so it no longer blocks. */
+export const rearmedTitle = title => title.replace(/^Autofix (?:gave up|reverted|could not push|could not revert): /, 'Autofix re-armed: ');
 
 /** The part of .data-changes.md about one script (from its "### script — …" heading to the next heading). */
 export function reportSection(changes, script) {

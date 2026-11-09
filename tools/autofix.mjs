@@ -27,7 +27,7 @@ import { STEPS } from './lib/steps.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
 import {
-  eligibleScripts, failingScripts, blockingIssue, passedIssues, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, failingScripts, blockingIssue, passedIssues, rearmedTitle, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from './lib/autofix.mjs';
 
 const DIR = path.join(ROOT, '.autofix');
@@ -55,26 +55,30 @@ const gh = args => (process.env.AUTOFIX_GH_SCRIPT
   ? spawnSync(process.execPath, [process.env.AUTOFIX_GH_SCRIPT, ...args], { encoding: 'utf8' })
   : spawnSync('gh', args, { encoding: 'utf8' }));
 
-/** The open "Autofix …" issues ({ number, title }), or null when GitHub cannot be asked (no gh, no token, no network). */
-function openIssues() {
-  const r = gh(['issue', 'list', '--state', 'open', '--search', 'Autofix in:title', '--limit', '100', '--json', 'number,title']);
+/** Every "Autofix …" issue, open or closed ({ number, title, state }), or null when GitHub cannot be asked (no gh, no token, no network). */
+function autofixIssues() {
+  const r = gh(['issue', 'list', '--state', 'all', '--search', 'Autofix in:title', '--limit', '1000', '--json', 'number,title,state']);
   if (r.status !== 0) return null;
   try { return JSON.parse(r.stdout || '[]'); } catch { return null; }
 }
 
 /**
- * In the daily job, after its data step: a script that passed today re-arms the bot. Closes the stop-sign issues of every script
- * not named in .data-skipped.md. No report (the run stopped before writing it) closes nothing.
+ * In the daily job, after its data step: a script that passed today re-arms the bot (rule A6). The stop-sign issue of every script
+ * not named in .data-skipped.md is retitled "Autofix re-armed: <script>", which is what lifts the stop, then commented and closed
+ * if it is still open. No report (the run stopped before writing it) re-arms nothing.
  */
 function closePassed() {
   const file = path.join(ROOT, '.data-skipped.md');
-  if (!fs.existsSync(file)) { console.log('No .data-skipped.md: nothing is closed.'); return; }
-  const issues = openIssues();
-  if (!issues) { console.log('Could not read the open issues: nothing is closed.'); return; }
+  if (!fs.existsSync(file)) { console.log('No .data-skipped.md: nothing is re-armed.'); return; }
+  const issues = autofixIssues();
+  if (!issues) { console.log('Could not read the issues: nothing is re-armed.'); return; }
   for (const i of passedIssues(issues, failingScripts(read(file)))) {
-    const comment = `The script passed in the daily run of ${new Date().toISOString().slice(0, 10)}. The bot may try again if it fails. Closed automatically.`;
-    const r = gh(['issue', 'close', String(i.number), '--comment', comment]);
-    console.log(`${r.status === 0 ? 'Closed' : 'Could not close'} #${i.number}: ${i.title}`);
+    const n = String(i.number);
+    const r = gh(['issue', 'edit', n, '--title', rearmedTitle(i.title)]);
+    if (r.status !== 0) { console.log(`Could not re-arm #${n}: ${i.title}`); continue; }
+    const comment = `The script passed in the daily run of ${new Date().toISOString().slice(0, 10)}: the bot is armed again, and tries once if it fails. Closed automatically.`;
+    if (i.state === 'OPEN') gh(['issue', 'close', n, '--comment', comment]); else gh(['issue', 'comment', n, '--body', comment]);
+    console.log(`Re-armed #${n}: ${i.title}`);
   }
 }
 
@@ -89,13 +93,13 @@ function pick() {
     const fix = recentFix(log, script);
     if (fix) { out('script', script); out('action', 'revert'); out('revert', fix.sha); console.log(`${script} fails again after the bot fix ${fix.sha.slice(0, 7)} (${fix.subject}): revert it.`); return; }
   }
-  // A6: one attempt. A script the bot stopped on before (an open issue) gets no new try, until it passes in a daily run
-  // (close-passed closes the issue) or a person closes it. Another failing script is its own attempt. Unreadable issues = no try.
-  const issues = openIssues();
-  if (!issues) { out('action', 'none'); console.log('Could not read the open issues, so not trying: not trying is the safe answer.'); return; }
+  // A6: one attempt. A script the bot stopped on before (an issue, open or closed) gets no new try, until it passes in a daily run
+  // (close-passed re-arms it); closing the issue by hand does not. Another failing script is its own attempt. Unreadable issues = no try.
+  const issues = autofixIssues();
+  if (!issues) { out('action', 'none'); console.log('Could not read the issues, so not trying: not trying is the safe answer.'); return; }
   for (const { script, why } of candidates) {
     const stop = blockingIssue(issues, script);
-    if (stop) { console.log(`${script}: the bot already tried and stopped (open issue #${stop.number}: ${stop.title}). No new try until it passes, or the issue is closed.`); continue; }
+    if (stop) { console.log(`${script}: the bot already tried and stopped (issue #${stop.number}, ${stop.state ?? 'open'}: ${stop.title}). No new try until the script passes in a daily run.`); continue; }
     out('script', script);
     fs.writeFileSync(path.join(DIR, 'prompt.md'), buildPrompt({ script, why, section: reportSection(read(path.join(IN, '.data-changes.md')), script) }));
     out('base', git('rev-parse', 'HEAD').trim());

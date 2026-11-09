@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STEPS } from '../lib/steps.mjs';
 import {
-  eligibleScripts, failingScripts, blockingIssue, passedIssues, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, failingScripts, blockingIssue, passedIssues, rearmedTitle, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from '../lib/autofix.mjs';
 
 test('A1/A2: only parse failures of steps without a secret, in order; outages, resumos and derived are left alone', () => {
@@ -167,3 +167,21 @@ test('A6, one attempt: any "stopped" issue of the script blocks the bot; only a 
   assert.deepEqual(passedIssues(issues, ['concursos.mjs', 'budget.mjs', 'votes.mjs', 'glossary.mjs']), []);
 });
 
+
+test('A6: closing a stop-sign issue by hand does not lift the stop; only the re-armed title does', () => {
+  const issues = [
+    { number: 7, title: 'Autofix reverted: concursos.mjs', state: 'CLOSED' }, // a person closed it
+    { number: 8, title: 'Autofix gave up: budget.mjs', state: 'OPEN' },
+    { number: 9, title: 'Autofix re-armed: votes.mjs', state: 'CLOSED' }, // a passing run re-armed it
+    { number: 10, title: 'Autofix fixed: parties.mjs', state: 'CLOSED' }
+  ];
+  assert.equal(blockingIssue(issues, 'concursos.mjs').number, 7, 'closed, still a stop sign');
+  assert.equal(blockingIssue(issues, 'budget.mjs').number, 8);
+  assert.equal(blockingIssue(issues, 'votes.mjs'), null, 're-armed');
+  assert.equal(blockingIssue(issues, 'parties.mjs'), null);
+  // a run in which concursos passed re-arms its issue even though a person had already closed it
+  assert.deepEqual(passedIssues(issues, ['budget.mjs']).map(i => i.number), [7]);
+  assert.equal(rearmedTitle('Autofix reverted: concursos.mjs'), 'Autofix re-armed: concursos.mjs');
+  assert.equal(rearmedTitle('Autofix could not revert: concursos.mjs'), 'Autofix re-armed: concursos.mjs');
+  assert.equal(blockingIssue([{ number: 1, title: rearmedTitle('Autofix gave up: budget.mjs') }], 'budget.mjs'), null);
+});
