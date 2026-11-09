@@ -27,12 +27,11 @@ import { STEPS } from './lib/steps.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
 import {
-  eligibleScripts, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, failingScripts, blockingIssue, passedIssues, recentRevert, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from './lib/autofix.mjs';
 
 const DIR = path.join(ROOT, '.autofix');
 const IN = path.join(DIR, 'in');
-const GAVE_UP_WAIT_H = 20;
 const read = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
 const out = (k, v) => { if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); console.log(`${k}=${v}`); };
 // AUTOFIX_WORKTREE: the checkout git looks at, when it is not the one this script was loaded from. The push job loads this script
@@ -50,6 +49,29 @@ const noSecrets = () => {
   return env;
 };
 
+/** The open "Autofix …" issues ({ number, title }), or null when GitHub cannot be asked (no gh, no token, no network). */
+function openIssues() {
+  const r = spawnSync('gh', ['issue', 'list', '--state', 'open', '--search', 'Autofix in:title', '--limit', '100', '--json', 'number,title'], { encoding: 'utf8' });
+  if (r.status !== 0) return null;
+  try { return JSON.parse(r.stdout || '[]'); } catch { return null; }
+}
+
+/**
+ * In the daily job, after its data step: a script that passed today re-arms the bot. Closes the stop-sign issues of every script
+ * not named in .data-skipped.md. No report (the run stopped before writing it) closes nothing.
+ */
+function closePassed() {
+  const file = path.join(ROOT, '.data-skipped.md');
+  if (!fs.existsSync(file)) { console.log('No .data-skipped.md: nothing is closed.'); return; }
+  const issues = openIssues();
+  if (!issues) { console.log('Could not read the open issues: nothing is closed.'); return; }
+  for (const i of passedIssues(issues, failingScripts(read(file)))) {
+    const comment = `The script passed in the daily run of ${new Date().toISOString().slice(0, 10)}. The bot may try again if it fails. Closed automatically.`;
+    const r = spawnSync('gh', ['issue', 'close', String(i.number), '--comment', comment], { encoding: 'utf8' });
+    console.log(`${r.status === 0 ? 'Closed' : 'Could not close'} #${i.number}: ${i.title}`);
+  }
+}
+
 /* ---------------------------------------------------------------- pick */
 function pick() {
   fs.mkdirSync(DIR, { recursive: true });
@@ -60,10 +82,15 @@ function pick() {
   // A6: a bot fix of this script that fails again → revert it.
   const fix = recentFix(git('log', 'HEAD', '--since=48 hours ago', '--format=%H%x09%s'), script);
   if (fix) { out('action', 'revert'); out('revert', fix.sha); console.log(`${script} fails again after the bot fix ${fix.sha.slice(0, 7)} (${fix.subject}): revert it.`); return; }
-  // A6: gave up less than GAVE_UP_WAIT_H ago → wait.
-  const gh = spawnSync('gh', ['issue', 'list', '--state', 'open', '--search', `"Autofix gave up: ${script}" in:title`, '--json', 'title,createdAt'], { encoding: 'utf8' });
-  const recent = gh.status === 0 ? JSON.parse(gh.stdout || '[]').filter(i => i.title === `Autofix gave up: ${script}` && Date.now() - Date.parse(i.createdAt) < GAVE_UP_WAIT_H * 3600e3) : [];
-  if (recent.length) { out('action', 'none'); console.log(`The bot gave up on ${script} less than ${GAVE_UP_WAIT_H} h ago (open issue): not tried again yet. Close the issue to allow a new try.`); return; }
+  // A6: one attempt. A fix of this script was reverted lately, or the bot stopped on it before (an open issue): no new try, until
+  // the script passes in a daily run (close-passed closes the issue) or a person closes it. Unreadable issues = no try.
+  if (recentRevert(git('log', 'HEAD', '--since=7 days ago', '--format=%H%x09%s'), script)) {
+    out('action', 'none'); console.log(`A bot fix of ${script} was reverted in the last 7 days: no new try. Fix it by hand; a passing run re-arms the bot.`); return;
+  }
+  const issues = openIssues();
+  if (!issues) { out('action', 'none'); console.log('Could not read the open issues, so not trying: not trying is the safe answer.'); return; }
+  const stop = blockingIssue(issues, script);
+  if (stop) { out('action', 'none'); console.log(`The bot already tried ${script} and stopped (open issue #${stop.number}: ${stop.title}). No new try until the script passes, or the issue is closed.`); return; }
   fs.writeFileSync(path.join(DIR, 'prompt.md'), buildPrompt({ script, why, section: reportSection(read(path.join(IN, '.data-changes.md')), script) }));
   out('base', git('rev-parse', 'HEAD').trim());
   out('action', 'fix');
@@ -178,6 +205,7 @@ if (cmd === 'pick') pick();
 else if (cmd === 'rails') rails();
 else if (cmd === 'check-patch') { if (!checkPatch(process.argv[3]).ok) process.exit(1); }
 else if (cmd === 'check-staged') checkStaged();
+else if (cmd === 'close-passed') closePassed();
 else if (cmd === 'retry-prompt') fs.writeFileSync(path.join(DIR, 'prompt-2.md'), retryPrompt(read(path.join(DIR, 'prompt.md')), read(path.join(DIR, 'gate.md'))));
 else if (cmd === 'subject') process.stdout.write(commitSubject(process.env.AUTOFIX_SCRIPT, read(path.join(DIR, 'summary.md'))));
 else { console.error('Usage: node tools/autofix.mjs pick | rails <patch> | check-patch <patch> | retry-prompt | subject'); process.exit(2); }

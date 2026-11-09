@@ -88,13 +88,20 @@ pipeline daily at 05:00 and deploys `release` to relator.pt (Cloudflare Workers,
    file, and its numbers against the published copy (`lib/health.mjs`). The files are judged from git's own list of what
    changed, not from the patch text.
 3. Rails failed: one more round (`autofix-claude-2`, `autofix-rails-2`) with what they said. Failed again: an open issue
-   "Autofix gave up", nothing pushed, no new try for 20 hours or until the issue is closed.
+   "Autofix gave up", nothing pushed, and the bot stops for that script (see the stop rule below).
 4. Rails passed: `autofix-push` (the only machine with the push token) applies the patch and checks what git says is staged,
    again, then commits it to `release` and `master` (a conflict on master, or a failed fetch, is said in the issue), starts
    the daily job again, and opens a closed issue "Autofix fixed" (GitHub emails it). Every node command there runs from a
    second checkout of `release` made before the patch is applied, because a patch may change a parsing helper that
    `tools/autofix.mjs` imports; the repository is private, so master is fetched through the token URL.
 5. The same script fails within 48 hours of a bot fix: the fix is reverted on both branches and an issue stays open.
+
+**One attempt, then stop** (rule A6). The bot tries a failing script once. If the fix is no good (the re-run fails again, so it
+is reverted), or the bot gave up, or could not push, it stops for that script: the open issue "Autofix gave up | reverted |
+could not push | could not revert: `<script>`" is the stop sign, and there is no timer. Only two things re-arm the bot: a person
+closing that issue, or the script passing in a daily run (a step of `deploy-prod.yml` closes the issues of the scripts that
+passed). A bot fix of the script reverted in the last 7 days also stops it, in case the issue was never created, and an
+issue list that cannot be read means no try. Another script failing is its own, separate attempt.
 
 The autofix machines install `@anthropic-ai/claude-code`, pinned, with its install script (it fetches its own binary): the
 one install script the data job ever runs, and only on the machine that holds the API key and cannot push.

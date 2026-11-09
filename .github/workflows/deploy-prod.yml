@@ -241,6 +241,15 @@ jobs:
           if [ -s .data-changes.md ]; then echo; echo "What changed in the official files:"; cat .data-changes.md; fi
           exit 1
 
+      # A script that passed today re-arms the autofix bot: its open "Autofix gave up | reverted | …" issue is closed (tools/lib/autofix.mjs
+      # rule A6). Runs whether or not step 10 failed (another script may have), and never changes the job's result.
+      - name: 'Re-arm the autofix bot for the scripts that passed'
+        if: ${{ always() && !inputs.skip_data }}
+        continue-on-error: true
+        run: node tools/autofix.mjs close-passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Ping Healthchecks (job OK)
         run: curl -fsS -m 10 --retry 3 "$HC_PING_URL"
         env:
@@ -600,14 +609,14 @@ jobs:
               if [ "${{ steps.push.outcome }}" = success ]; then
                 TITLE="Autofix fixed: $AUTOFIX_SCRIPT"; LINE="The bot fixed $S in round ${{ steps.which.outputs.round }} and pushed it to release (${FIX:0:7}), $MASTER. The daily job was started again."
               else
-                TITLE="Autofix could not push: $AUTOFIX_SCRIPT"; LINE="A fix for $S passed every rail but was not pushed (see the run). The page keeps yesterday's data."
+                TITLE="Autofix could not push: $AUTOFIX_SCRIPT"; LINE="A fix for $S passed every rail but was not pushed (see the run). The page keeps yesterday's data. The bot makes one attempt only: it will not try again until this issue is closed (it closes by itself once the script passes)."
               fi ;;
-            gave-up) TITLE="Autofix gave up: $AUTOFIX_SCRIPT"; LINE="The bot could not fix $S in two rounds: nothing was pushed, the page keeps yesterday's data. It tries again in about a day, or on the next run once this issue is closed." ;;
+            gave-up) TITLE="Autofix gave up: $AUTOFIX_SCRIPT"; LINE="The bot could not fix $S in two rounds: nothing was pushed, the page keeps yesterday's data. The bot makes one attempt only: it will not try again until this issue is closed (it closes by itself once the script passes)." ;;
             revert)
               if [ "${{ steps.revert.outcome }}" = success ]; then
-                TITLE="Autofix reverted: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix, so the fix was reverted on release ($MASTER). The page keeps yesterday's data: fix it by hand."
+                TITLE="Autofix reverted: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix, so the fix was reverted on release ($MASTER). The page keeps yesterday's data: fix it by hand. The bot has stopped for this script: it will not try again until this issue is closed (it closes by itself once the script passes)."
               else
-                TITLE="Autofix could not revert: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix (${REVERT:0:7}) and the revert did not go through (see the run). Revert it by hand."
+                TITLE="Autofix could not revert: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix (${REVERT:0:7}) and the revert did not go through (see the run). Revert it by hand. The bot has stopped for this script until this issue is closed."
               fi ;;
           esac
           {

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STEPS } from '../lib/steps.mjs';
 import {
-  eligibleScripts, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+  eligibleScripts, failingScripts, blockingIssue, passedIssues, recentRevert, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
 } from '../lib/autofix.mjs';
 
 test('A1/A2: only parse failures of steps without a secret, in order; outages, resumos and derived are left alone', () => {
@@ -146,4 +146,31 @@ test('A7: a fix may not reach for processes, the network, the environment or dyn
   assert.deepEqual(addedLineViolations(''), []);
   const big = addedLineViolations(diff(Array.from({ length: MAX_ADDED_LINES + 1 }, (_, i) => `const x${i} = ${i};`)));
   assert.match(big[0], /adds 401 lines \(at most 400\)/);
+});
+
+test('A6, one attempt: any "stopped" issue of the script blocks the bot; only a script that passed re-arms it', () => {
+  const issues = [
+    { number: 7, title: 'Autofix reverted: concursos.mjs' }, { number: 8, title: 'Autofix gave up: budget.mjs' },
+    { number: 9, title: 'Autofix could not push: votes.mjs' }, { number: 10, title: 'Autofix could not revert: glossary.mjs' },
+    { number: 11, title: 'Autofix fixed: parties.mjs' }, { number: 12, title: 'Flagged data: votes' }, { number: 13, title: 'Autofix reverted: concursos.mjs.evil extra' }
+  ];
+  for (const s of ['concursos.mjs', 'budget.mjs', 'votes.mjs', 'glossary.mjs']) assert.ok(blockingIssue(issues, s), s);
+  assert.equal(blockingIssue(issues, 'concursos.mjs').number, 7);
+  assert.equal(blockingIssue(issues, 'parties.mjs'), null, 'a fix that worked is not a stop sign');
+  assert.equal(blockingIssue(issues, 'influence.mjs'), null);
+  assert.equal(blockingIssue([], 'concursos.mjs'), null);
+  assert.equal(blockingIssue(null, 'concursos.mjs'), null);
+  // today concursos still fails, budget and glossary passed: only theirs are closed (votes: could not push, passed too)
+  const skipped = '- concursos.mjs (exit 1)\n- tc-register: site unreachable, read from its copy of 2026-11-01, 8 day(s) old (parties.mjs)\n- derived.mjs: EU funds stage failed\n';
+  assert.deepEqual(failingScripts(skipped), ['concursos.mjs', 'derived.mjs']);
+  assert.deepEqual(passedIssues(issues, failingScripts(skipped)).map(i => i.number), [8, 9, 10]);
+  assert.deepEqual(passedIssues(issues, ['concursos.mjs', 'budget.mjs', 'votes.mjs', 'glossary.mjs']), []);
+});
+
+test('A6, the brake that needs no issue: a bot fix of the script reverted in the last 7 days', () => {
+  const log = ['aaa\tdata: refresh 2026-11-09', 'bbb\tRevert "autofix: concursos.mjs: Read ISO dates"', 'ccc\tautofix: concursos.mjs: Read ISO dates'].join('\n');
+  assert.equal(recentRevert(log, 'concursos.mjs'), true);
+  assert.equal(recentRevert(log, 'budget.mjs'), false);
+  assert.equal(recentRevert('ccc\tautofix: concursos.mjs: Read ISO dates', 'concursos.mjs'), false, 'a fix that was not reverted is not a stop');
+  assert.equal(recentRevert('', 'concursos.mjs'), false);
 });
