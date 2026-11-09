@@ -313,7 +313,7 @@ button.hbar.on { background: var(--green-soft); }
   border: 1px solid transparent; border-radius: 6px; background: var(--band); font: 13px/1.35 var(--sans); color: var(--muted); text-align: left; text-decoration: none; }
 .wk-tile b { font-size: 18px; font-weight: 600; line-height: 1.2; color: var(--ink); }
 .wk-tile > span { display: flex; align-items: flex-start; gap: 6px; }
-.wk-tile > span i { width: 9px; height: 9px; margin-top: 4px; border-radius: 2px; flex: none; background: var(--green); }
+.wk-tile > span i { width: 9px; height: 9px; margin-top: 4px; border-radius: 2px; flex: none; background: var(--amount); }
 button.wk-tile, a.wk-tile { background: var(--surface); border-color: var(--line-strong); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
 button.wk-tile:hover, a.wk-tile:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
 button.wk-tile b, a.wk-tile b { color: var(--green); }
@@ -399,7 +399,7 @@ button.wk-tile b, a.wk-tile b { color: var(--green); }
 .wk-col.now .wk-day { color: var(--ink); font-weight: 600; }
 .wk-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--muted); }
 .wk-legend li { display: inline-flex; align-items: center; gap: 6px; }
-.wk-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--green); }
+.wk-legend i { width: 10px; height: 10px; border-radius: 2px; background: var(--amount); }
 /* Legend squares, also the squares in the summary tiles (same class = same colour). */
 :is(.wk-legend, .wk-tile) .no { background: var(--rest); }
 :is(.wk-legend, .wk-tile) .wait { background: repeating-linear-gradient(135deg, var(--rest) 0 2px, var(--surface) 2px 4px); outline: 1px solid var(--line-strong); }
@@ -615,13 +615,13 @@ div.hub-card :is(a.mv-row, a.mv-col, vp-info) { position: relative; z-index: 1; 
 .mv-cols { display: flex; align-items: flex-end; gap: 3px; height: 72px; }
 .mv-cols > i, .mv-col > i { flex: 1; min-width: 2px; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--amount); transition: background .2s, height var(--move); }
 .mv-cols > i.dim, .mv-col > i.dim { background: var(--rest); }
-.mv-cols > i.hi, .mv-col > i.hi { background: var(--green); }
-.hub-card:hover .mv-cols > i:not(.dim), .hub-card:hover .mv-col > i:not(.dim) { background: var(--green); }
+.mv-cols > i.hi, .mv-col > i.hi { background: var(--amount-strong); }
+.hub-card:hover .mv-cols > i:not(.dim), .hub-card:hover .mv-col > i:not(.dim) { background: var(--amount-strong); }
 /* A bar or column of a card that opens something: the row takes the tint, the bar darkens, the label turns green. */
 a.mv-row { padding: 3px 4px; margin: 0 -4px; border-radius: 6px; text-decoration: none; transition: background .15s; }
 a.mv-row:hover, a.mv-row:focus-visible { background: var(--green-soft); }
 a.mv-row:hover > span:first-child, a.mv-row:focus-visible > span:first-child { color: var(--sec, var(--green)); text-decoration: underline; text-underline-offset: 3px; }
-a.mv-row:hover .mv-track > i { background: var(--green); }
+a.mv-row:hover .mv-track > i { background: var(--amount-strong); }
 .mv-col { flex: 1; min-width: 2px; align-self: stretch; display: flex; align-items: flex-end; }
 .mv-col > i { flex: 1; }
 .mv-col:hover > i, .mv-col:focus-visible > i { background: var(--ink); }
@@ -642,7 +642,7 @@ a.mv-row:hover .mv-track > i { background: var(--green); }
 .mv-row > b { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .mv-track { display: block; height: 8px; border-radius: 4px; background: var(--band); overflow: hidden; }
 .mv-track > i { display: block; height: 100%; border-radius: 4px; background: var(--mv-c, var(--amount)); transition: width var(--move); }
-.hub-card:hover .mv-track > i { background: var(--green); }
+.hub-card:hover .mv-track > i { background: var(--amount-strong); }
 /* A row in a theme colour (the Orçamento card) keeps it on hover, a little darker. */
 .mv-track > i.c, .hub-card:hover .mv-track > i.c, a.mv-row:hover .mv-track > i.c { background: var(--mv-c); }
 .hub-card:hover .mv-track > i.c, a.mv-row:hover .mv-track > i.c { filter: brightness(.88); }
@@ -707,7 +707,7 @@ a.mv-row:hover .mv-track > i { background: var(--green); }
 button.rank-row { width: 100%; font: inherit; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .15s; }
 button.rank-row:hover { background: var(--green-soft); }
 button.rank-row:hover .rank-name { color: var(--green); }
-button.rank-row:hover .vs-bar > .fill, button.rank-row[aria-expanded="true"] .vs-bar > .fill { background: var(--green); }
+button.rank-row:hover .vs-bar > .fill, button.rank-row[aria-expanded="true"] .vs-bar > .fill { background: var(--amount-strong); }
 button.rank-row[aria-expanded="true"] { background: var(--green-soft); }
 button.rank-row:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
 .rank-open { grid-area: value; }
@@ -742,7 +742,7 @@ button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset
   border-radius: 8px; color: var(--ink); text-decoration: none; transition: background .15s, box-shadow .15s; }
 .fig-row + .fig-row { border-top: 1px solid var(--line); }
 .fig-row:hover { background: var(--surface); box-shadow: var(--hover-ring); }
-.fig-row:hover .mv-track > i, .fig-row:hover .mv-cols > i:not(.dim) { background: var(--green); }
+.fig-row:hover .mv-track > i, .fig-row:hover .mv-cols > i:not(.dim) { background: var(--amount-strong); }
 .fig-name { font-size: 15px; font-weight: 600; color: var(--green); }
 .fig-big { margin: 2px 0 0; font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
 .fig-text { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 60ch; }

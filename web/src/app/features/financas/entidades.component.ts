@@ -228,7 +228,7 @@ import { SwitchComponent } from '../../shared/switch.component';
     .emp-bar { display: block; height: 6px; margin-top: 3px; border-radius: 3px; background: var(--band); overflow: hidden; max-width: 520px; }
     .emp-bar > i { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
     .emp:hover { background: var(--green-soft); }
-    .emp:hover .emp-bar > i { background: var(--green); }
+    .emp:hover .emp-bar > i { background: var(--amount-strong); }
     /* The whole row opens the page: the name's link is stretched over it. */
     .emp-name::after { content: ''; position: absolute; inset: 0; }
     .grp-head { position: relative; }
