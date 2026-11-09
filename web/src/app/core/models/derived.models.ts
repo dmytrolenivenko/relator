@@ -72,6 +72,20 @@ export interface ContractRow {
   url: string;
   /** v1.2: present only when the modifications file has this contract (tools/lib/entities.mjs, the B10 "last modification" rule). */
   modifications?: { count: number; initial: Eur; price: Eur; date: string | null; ground: string | null; year: number; src: Rule };
+  /** The framework agreement's name as the file writes it (DescrAcordoQuadro), beside its number. Absent in files built before 1 Nov 2026. */
+  frameworkName?: string;
+  /** The tender documents (linkPecasProc), only a plain http(s) address. */
+  documents?: string;
+  /** How it ended, when resolved, revoked, annulled or refused a visa: the official term (tipoFimContrato). */
+  ended?: string;
+}
+
+/** Contracts resolved, revoked, annulled or refused a visa (tipoFimContrato), counted by the official term; the biggest listed. */
+export interface TerminatedView {
+  contracts: number;
+  terms: { term: string; contracts: number; euros: Eur }[];
+  rows: ContractRow[];
+  src: Rule;
 }
 
 /** v1.1: a buyer's direct awards (no framework) by the exact text of the legal ground (fundamentacao). */
@@ -94,6 +108,10 @@ export interface SideView {
   small?: { contracts: number; ofContracts: number; limit: number; src: Rule };
   /** Buyer view only (v1.1): «Porque sem concurso». */
   noTenderGrounds?: GroundsView;
+  /** Buyer view only (1 Nov 2026): of the competitive contracts (no direct award, no framework) that give a criterion, those awarded on price alone. */
+  priceOnly?: { contracts: number; ofContracts: number; euros: Eur; ofEuros: Eur; src: Rule };
+  /** Both views (1 Nov 2026): contracts resolved, revoked, annulled or refused a visa. */
+  terminated?: TerminatedView;
   /** The markets (CPV divisions) with most euros on this side: up to 5, and how many there are in all. */
   topCategories?: { count: number; rows: { division: string; name: string; contracts: number; euros: Eur }[] };
   /** Contracts of this side that end in the Agenda's window and are not renewed: all of them counted, the next few listed. */
@@ -323,12 +341,30 @@ export interface B14Cell {
   ended: B14Line; noTerm: B14Line; implausible: B14Line; future: B14Line; later: B14Line;
   byYear: { year: number; n: number; euros: Eur }[];
 }
+/** B14: the close a contract reports (dataFechoContrato) against its planned end, per file year; every reported close in one line. */
+export interface B14Closes {
+  rule: string;
+  lateDays: number;
+  values: { year: number; withEnd: number; reported: number; apart: number; before: number; within: number; after: number; median: number | null }[];
+  src: BarometroSrc[];
+}
 export interface B14Item extends ItemBase {
   id: 'B14';
   asOfYear: number;
   termMaxDays: number;
   minN: number;
   cells: B14Cell[];
+  /** Absent in files built before 1 Nov 2026. */
+  closes?: B14Closes;
+}
+
+/** B16: contracts with competition (no direct award, no framework) by award criterion: price alone or several factors. */
+export interface B16Line { n: number; euros: Eur }
+export interface B16Item extends ItemBase {
+  id: 'B16';
+  minN: number;
+  criteria: { key: 'price' | 'multi'; label: string }[];
+  values: { year: number; division: string; name: string; contracts: number; euros: Eur; price: B16Line; multi: B16Line; none: B16Line }[];
 }
 
 export interface B15Window { back: number; election: boolean; from: string; to: string; contracts: number; euros: Eur; nonFramework: number; direct: number; small: number }
@@ -343,8 +379,9 @@ export interface BarometroFile {
   generatedAt: string;
   asOf: string;
   sourceDates: Record<string, string>;
-  years: { display: number[]; read: number[] };
-  items: { B1: B1Item; B2: B2Item; B3: B3Item; B4: B4Item; B6: B6Item; B7: B7Item; B8: B8Item; B9: B9Item; B10: B10Item; B11?: B11Item; B12?: B12Item; B13?: B13Item; B14?: B14Item; B15?: B15Item };
+  /** `modifications`: the contract years B10/B12 read (2022–26 since 1 Nov 2026; absent before, when they were the display years). */
+  years: { display: number[]; read: number[]; modifications?: number[] };
+  items: { B1: B1Item; B2: B2Item; B3: B3Item; B4: B4Item; B6: B6Item; B7: B7Item; B8: B8Item; B9: B9Item; B10: B10Item; B11?: B11Item; B12?: B12Item; B13?: B13Item; B14?: B14Item; B15?: B15Item; B16?: B16Item };
   sources: Source[];
 }
 

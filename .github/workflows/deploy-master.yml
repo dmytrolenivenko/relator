@@ -43,8 +43,7 @@ jobs:
         run: npm test
 
       # The pages built from the Portal BASE zips (web/public/derived, not committed). The test site has its own cache (a branch's caches are
-      # not shared with release): the first run is slow, later ones of the same month hit it. It does not run contracts.mjs, so the zips may be
-      # newer than the committed /contratos: that only warns here (VP_DERIVED_STANDALONE).
+      # not shared with release): the first run is slow, later ones of the same month hit it.
       - name: '3/8 · Work out the monthly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
@@ -61,7 +60,6 @@ jobs:
         run: node --max-old-space-size=4096 tools/derived.mjs || [ $? -eq 3 ]
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
-          VP_DERIVED_STANDALONE: '1'
           VP_DERIVED_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
 
       # The AI summaries (E3) are made only by the live site's daily run (deploy-prod.yml, the only place with the API key) and committed

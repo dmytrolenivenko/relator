@@ -28,7 +28,7 @@ on:
         type: boolean
         default: false
       rebuild_archive:
-        description: "Rebuild the archive after the R2 bucket was emptied: every source is downloaded fresh (contracts and company pages too, slow) and every cited file is uploaded again. Tick it only for that; the old versions of files that changed upstream since are gone"
+        description: "Rebuild the archive after the R2 bucket was emptied: every source is downloaded fresh (the company pages too, slow) and every cited file is uploaded again. Tick it only for that; the old versions of files that changed upstream since are gone"
         type: boolean
         default: false
       resumos_batch:
@@ -79,9 +79,9 @@ jobs:
         id: tests
         run: npm test
 
-      # web/public/derived (the company pages, the Agenda, the Barómetro) is not committed: it is built from the same zips as /contratos
+      # web/public/derived (the company pages, the Agenda, the Barómetro) is not committed: it is built from the Portal BASE zips
       # and kept in the Actions cache for the month (tools/derived-key.mjs). A hit downloads nothing; a miss (a new month, a branch's first
-      # run, an evicted entry) refreshes contracts and derived together so /contratos and /entidade always cite the same files.
+      # run, an evicted entry, new rules) rebuilds it.
       - name: '2/10 · Work out the monthly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
@@ -103,14 +103,13 @@ jobs:
           key: resumos-answers-${{ github.run_id }}
           restore-keys: resumos-answers-
 
-      # Opens as 13 collapsible blocks "── [n/13] script.mjs — what it does": the failing one stays open, with the script's own error.
-      - name: '4/10 · Download official data, rebuild it, archive raw copies (13 scripts)'
+      # Opens as 12 collapsible blocks "── [n/12] script.mjs — what it does": the failing one stays open, with the script's own error.
+      - name: '4/10 · Download official data, rebuild it, archive raw copies (12 scripts)'
         id: data
         if: ${{ !inputs.skip_data }}
         run: npm run data
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
-          VP_CONTRACTS_REFRESH: ${{ (steps.dcache.outputs.cache-hit != 'true' || inputs.rebuild_archive) && '1' || '' }}
           VP_DERIVED_REFRESH: ${{ (steps.dcache.outputs.cache-hit != 'true' || inputs.rebuild_archive) && '1' || '' }}
           VP_REBUILD_ARCHIVE: ${{ inputs.rebuild_archive && '1' || '' }}
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}

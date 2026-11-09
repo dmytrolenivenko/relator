@@ -5,8 +5,9 @@
  * history-backfill.mjs (what to read from git). The rule: keep what the site stated as a fact that day; leave out what
  * is a slice of another kept file, fixed text or an index rebuilt from the bucket.
  *
- * Kept, from web/public/data: the files below, every contratos/<year>.json, every deputados/<id>.json and every
- * orcamento-alteracoes/<year>.json (the budget amendments not approved, each with its votes).
+ * Kept, from web/public/data: the files below, every deputados/<id>.json and every orcamento-alteracoes/<year>.json (the budget
+ * amendments not approved, each with its votes); contratos/<year>.json until tools/contracts.mjs was retired, 1 Nov 2026 (the contract
+ * totals are in derived/categorias.json since).
  * Kept, from web/public/derived (not in git, built monthly): the Finanças totals and the entity lists, as "derived/<file>".
  * Left out: summary.json (a slice of votes + parties), glossary.json (text, in git), archive.json and history.json
  * (indexes of the bucket), raw/ (the official files: archive.mjs keeps them), logos/ (archived as files too),
@@ -18,10 +19,10 @@ import path from 'node:path';
 export const DATA_FILES = [
   'parties.json', 'votes.json', 'deputies.json', 'activity.json', 'percurso.json',
   'influencia.json', 'registo-ue.json', 'plenario.json',
-  'budget.json', 'orcamento-alteracoes.json', 'concursos.json', 'contratos/index.json',
+  'budget.json', 'orcamento-alteracoes.json', 'concursos.json',
   'flags.json', 'derived-sources.json'
 ];
-export const DATA_FOLDERS = ['deputados', 'contratos', 'orcamento-alteracoes'];
+export const DATA_FOLDERS = ['deputados', 'orcamento-alteracoes'];
 export const DERIVED_FILES = [
   'barometro.json', 'categorias.json', 'municipios.json', 'tutelas.json', 'fundos.json', 'index.json',
   'entidades-index.json', 'entidades-lista.json'

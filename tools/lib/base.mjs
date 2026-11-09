@@ -12,8 +12,8 @@
 import { decode } from './official.mjs';
 import { unzip } from './zip.mjs';
 import {
-  DAY_MS, DIRECT_AWARD_MARK, EMAIL, ID_WORDS, KNOWN_TYPES, NAME_LEGAL_FORMS, NINE_DIGITS, OBJECT_MAX_CHARS,
-  PAGEABLE_PREFIXES, PERSON_TITLE_NAME, PHONE_LIKE, PROCEDURE_FAMILIES, SUCCESSOR_MIN_GAP_DAYS,
+  AWARD_CRITERIA, DAY_MS, DIRECT_AWARD_MARK, EMAIL, ID_WORDS, KNOWN_TYPES, NAME_LEGAL_FORMS, NINE_DIGITS, OBJECT_MAX_CHARS,
+  PAGEABLE_PREFIXES, PERSON_TITLE_NAME, PHONE_LIKE, PROCEDURE_FAMILIES, SUCCESSOR_MIN_GAP_DAYS, TERMINATION_ORDINARY, TERMINATION_TERMS,
   TYPE_LEASE, TYPE_SERVICES
 } from './constants.mjs';
 
@@ -152,6 +152,37 @@ export const isBareDivision = cpv => /^\d{2}0{6}-\d/.test(String(cpv ?? '').trim
 /** First CPV code of the field, 8 digits ("79970000-4 - Serviços de publicação" → "79970000"). */
 export const cpv8Of = cpv => String(cpv ?? '').match(/^\s*(\d{8})-\d/)?.[1] ?? null;
 export const divisionOf = cpv => cpv8Of(cpv)?.slice(0, 2) ?? null;
+
+/* ------------------------------------------------------------------ *
+ * Award criterion (B16), how a contract ended and its documents (entity pages)
+ * ------------------------------------------------------------------ */
+/** Compared folded, any dash as "-": the file writes "qualidade – preço" with an en dash, and older notices vary. */
+const sameTerm = s => fold(s).replace(/[‐-―]/g, '-').replace(/\s*-\s*/g, '-');
+const CRITERION_OF = new Map(AWARD_CRITERIA.flatMap(c => c.values.map(v => [sameTerm(v), c.key])));
+/** TipoCriterioAdjudicacao → 'price' | 'multi' (AWARD_CRITERIA); null when empty; 'unknown' for any other value (the build stops on it). */
+export function awardCriterion(v) {
+  if (isEmpty(v)) return null;
+  return CRITERION_OF.get(sameTerm(text(v))) ?? 'unknown';
+}
+const TERMINATION_OF = new Map(TERMINATION_TERMS.map(t => [sameTerm(t), t]));
+/**
+ * tipoFimContrato → the official term (as TERMINATION_TERMS writes it) when the contract was resolved, revoked, annulled or refused a
+ * visa; null when empty or the ordinary end; 'unknown' for any other value (the build stops on it).
+ */
+export function terminationOf(v) {
+  if (isEmpty(v)) return null;
+  const k = sameTerm(text(v));
+  if (k === sameTerm(TERMINATION_ORDINARY)) return null;
+  return TERMINATION_OF.get(k) ?? 'unknown';
+}
+
+/** linkPecasProc: the tender documents' address when it is a plain http(s) URL; anything else is never linked (null). */
+export function documentsUrl(v) {
+  if (isEmpty(v)) return null;
+  const s = String(v).trim();
+  if (/\s/.test(s)) return null;
+  try { return /^https?:$/.test(new URL(s).protocol) ? s : null; } catch { return null; }
+}
 
 /* ------------------------------------------------------------------ *
  * Contract object text and personal data (R15)
@@ -323,6 +354,9 @@ export function compactRow(c, year, intern = s => s) {
     procId: isEmpty(c.idprocedimento) ? null : intern(String(c.idprocedimento)),
     bidders: direct ? [] : bidderNifs(c.concorrentes).map(intern),
     centralised: String(c.ProcedimentoCentralizado ?? '').trim().toLowerCase() === 'sim',
-    eco: String(c.ContratEcologico ?? '').trim().toLowerCase() === 'sim'
+    eco: String(c.ContratEcologico ?? '').trim().toLowerCase() === 'sim',
+    // B14: the close the contract reports (dataFechoContrato, a day number or null); B16: how the winner was chosen
+    closed: parseDay(c.dataFechoContrato),
+    criterion: awardCriterion(c.TipoCriterioAdjudicacao)
   };
 }
