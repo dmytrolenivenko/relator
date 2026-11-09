@@ -1,6 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ResumosService } from '../../core/resumos.service';
+import { ResumosFile } from '../../core/models/resumos.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 
@@ -112,7 +113,7 @@ export class ResumoComponent {
 
   /** "10 000" never breaks across two lines: a no-break space between digit groups. */
   keepNumbers(text: string): string {
-    return text.replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ');
+    return keepNumbers(text);
   }
 
   /** A PDF viewer opens at #page=N. */
@@ -144,4 +145,15 @@ export class ResumoComponent {
       }
     ];
   });
+}
+
+/** "10 000" never breaks across two lines: a no-break space between digit groups (a summary's sentence, anywhere it is shown). */
+export function keepNumbers(text: string): string {
+  return text.replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ');
+}
+
+/** The first sentences of a law's checked summary (E3), for a list row's opened part; null when there is none to show. */
+export function resumoSentences(file: ResumosFile | null | undefined, iniId: string, max = 2): string | null {
+  const s = file?.items[iniId]?.sentences;
+  return s?.length ? s.slice(0, max).map(x => keepNumbers(x.text)).join(' ') : null;
 }

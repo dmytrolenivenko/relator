@@ -94,7 +94,9 @@ export class PageScroll {
   private topOf(el: Element | null): number | null {
     if (!el || !el.isConnected) return null;
     const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    return el.getBoundingClientRect().top + scrollY - pad;
+    // The element's own scroll-margin-top too (a list row clears the sticky table head under the site header).
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    return el.getBoundingClientRect().top + scrollY - pad - margin;
   }
 
   /**

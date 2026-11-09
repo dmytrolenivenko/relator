@@ -13,7 +13,11 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { fold } from '../../core/text';
 import { VotesService } from '../../core/votes.service';
 import { ActivityService } from '../../core/activity.service';
-import { VoteCardComponent } from './vote-card.component';
+import { ListHeadComponent } from '../../shared/list-row/list-head.component';
+import { ListRowComponent } from '../../shared/list-row/list-row.component';
+import { OpenRowDirective } from '../../shared/open-row.directive';
+import { ListRow } from '../../shared/list-row/list-row';
+import { voteRow } from './vote-row';
 import { WeekComponent, WeekPick } from './week.component';
 import { NO_THEME } from './vote-receipts';
 import { SwitchComponent } from '../../shared/switch.component';
@@ -35,7 +39,7 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, VoteCardComponent, WeekComponent, SwitchComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent, PlenaryComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, ListHeadComponent, ListRowComponent, OpenRowDirective, WeekComponent, SwitchComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent, PlenaryComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })
@@ -72,6 +76,12 @@ export class VotesComponent {
   readonly from = signal('');
   readonly to = signal('');
   readonly limit = signal(PAGE);
+  /** The opened row (?abrir=<vote id>): one at a time, in the address; a change of filters closes it. */
+  readonly abrir = signal<string | null>(null);
+  private readonly rows = new Map<string, ListRow>();
+  /** A vote's row, made once (the same object on every pass, so the row does not redraw). */
+  row(v: Vote): ListRow { let r = this.rows.get(v.id); if (!r) this.rows.set(v.id, r = voteRow(v)); return r; }
+  toggle(id: string): void { this.abrir.set(this.abrir() === id ? null : id); }
   /** Phones: the filter panel starts folded. */
   readonly filtersOpen = signal(false);
 
@@ -291,6 +301,13 @@ export class VotesComponent {
       if (get('ordem') === 'antigas') this.newestFirst.set(false);
       const tipo = get('tipo');
       this.kind.set(tipo === 'lei' || tipo === 'recomendacao' ? tipo : 'todas');
+      // An opened row from the address: its page of the list is shown.
+      const abrir = get('abrir');
+      if (abrir) {
+        this.abrir.set(abrir);
+        const at = this.filtered().findIndex(v => v.id === abrir);
+        if (at >= this.limit()) this.limit.set(at + 1);
+      }
       this.ready.set(true);
     });
   }
@@ -304,7 +321,7 @@ export class VotesComponent {
       ...(this.noCommittee() ? { tema: 'none', sub: null } : themeQuery(this.themeF(), this.themeFixed)), mes: v(this.month()), resultado: v(this.result()), autor: v(this.author()), deputado: v(this.deputy()),
       partido: v(this.party()), posicao: v(this.position()), com: v(this.other()), sentido: v(this.sense()),
       unanimes: this.hideUnanimous() ? 'nao' : null, ordem: this.newestFirst() ? null : 'antigas',
-      q: this.query().trim() || null, desde: this.from() || null, ate: this.to() || null
+      q: this.query().trim() || null, desde: this.from() || null, ate: this.to() || null, abrir: this.abrir()
     };
     const queryParams = { tipo: this.kind() === 'todas' ? null : this.kind(), ...rest };
     // Outside the effect: navigating closes the receipt panel, a signal write effects may not do.
@@ -339,6 +356,7 @@ export class VotesComponent {
   set<T>(sig: { set(v: T): void }, value: T): void {
     sig.set(value);
     this.limit.set(PAGE);
+    this.abrir.set(null);
   }
 
   reset(): void {
@@ -346,6 +364,7 @@ export class VotesComponent {
     this.author.set('all'); this.deputy.set('all'); this.party.set('all'); this.position.set('all'); this.other.set('all'); this.sense.set('all'); this.hideUnanimous.set(false); this.newestFirst.set(true); this.query.set('');
     this.from.set(''); this.to.set('');
     this.limit.set(PAGE);
+    this.abrir.set(null);
   }
 
   more(): void {

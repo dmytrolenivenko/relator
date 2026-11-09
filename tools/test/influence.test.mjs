@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { INDIVIDUALS, committeeNames, fromInitiatives, hearingGroup, hearings, money, opinionEntry, parseEuRegister, splitEntities } from '../lib/influence.mjs';
+import { INDIVIDUALS, initiativeIndex, committeeNames, fromInitiatives, hearingGroup, hearings, money, opinionEntry, parseEuRegister, splitEntities } from '../lib/influence.mjs';
 
 const deputyRecords = [
   { AtividadeDeputadoList: [{ Audicoes: [{ CmsAb: 'COFAP', CmsNo: 'Comissão de Orçamento, Finanças e Administração Pública ' }], Audiencias: [{ CmsAb: 'GT-ILRI', CmsNo: 'Grupo de Trabalho X' }] }] },
@@ -156,4 +156,15 @@ test('EU register: Portuguese head office only, individuals and personal fields 
 test('EU register: a count that does not match the entries stops', () => {
   const xml = doc([ir('1-1', 'PORTUGAL', 'Companies')]).replace('<numberOfIR>1</numberOfIR>', '<numberOfIR>2</numberOfIR>');
   assert.throws(() => parseEuRegister(xml), /numberOfIR/);
+});
+
+test('initiative index: the step reached and the authors, as the file names them', () => {
+  const ini = [{ IniId: 7, IniDescTipo: 'Projeto de Lei', IniNr: 1, IniLeg: 'XVII', IniTitulo: 'T', IniAutorGruposParlamentares: [{ GP: 'PS' }, { GP: 'PS' }, { GP: 'BE' }] },
+    { IniId: 8, IniDescTipo: 'Proposta de Lei', IniNr: 2, IniLeg: 'XVII', IniTitulo: 'U', IniAutorOutros: { nome: 'Governo' } },
+    { IniId: 9, IniDescTipo: 'Projeto de Lei', IniNr: 3, IniLeg: 'XVII', IniTitulo: 'V' }];
+  const out = initiativeIndex(ini, ['7', '8', '9'], () => ({ label: 'Na comissão', end: null, date: '2026-01-01', index: 1, steps: ['a', 'b', 'c'] }));
+  assert.deepEqual(out['7'].authors, ['PS', 'BE']);
+  assert.deepEqual(out['8'].authors, ['Governo']);
+  assert.deepEqual(out['9'].authors, []);
+  assert.deepEqual(out['7'].stage, { label: 'Na comissão', end: null, date: '2026-01-01', i: 1, n: 3 });
 });

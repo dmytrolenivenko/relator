@@ -9,6 +9,10 @@ export interface Law {
   /** "Projeto de Lei 709/XVII". */
   kind: string;
   title: string;
+  /** The official page of the initiative. */
+  url: string;
+  /** Who proposed it (the file's groups, else the other author); empty in files made before it was kept. */
+  authors: string[];
   asked: number;
   got: number;
   hearings: number;
@@ -74,7 +78,7 @@ export function lawsOf(f: InfluenceFile, today: string): Law[] {
     const ini = f.initiatives[id];
     if (!ini) return null;
     let l = by.get(id);
-    if (!l) by.set(id, l = { id, kind: `${ini.type} ${ini.number}`, title: ini.title, asked: 0, got: 0, hearings: 0, audiences: 0, heard: 0,
+    if (!l) by.set(id, l = { id, kind: `${ini.type} ${ini.number}`, title: ini.title, url: ini.url, authors: ini.authors ?? [], asked: 0, got: 0, hearings: 0, audiences: 0, heard: 0,
       consultation: null, committees: [], last: '', hay: '', names: [], stage: ini.stage ?? null,
       contributions: 0, amendments: 0, diploma: f.outcome?.[id]?.diploma ?? null });
     return l;

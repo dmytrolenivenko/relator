@@ -166,7 +166,15 @@ export function fromInitiatives(initiatives) {
 
 /** The initiatives a list of rows refers to, with what a row prints: type, number, official title, official page. */
 /** The stage of an initiative as Leis shows it: the words, how it ended (null = on its way) and the date (STAGE_RULE). */
-const stageLine = s => ({ label: s.label, end: s.end, date: s.date });
+const stageLine = s => ({ label: s.label, end: s.end, date: s.date, i: s.index, n: s.steps.length });
+
+/** Who proposed an initiative, as the file names them: the parliamentary groups, else the other author (Governo, Cidadãos...). Nothing else is guessed. */
+export function authorNames(i) {
+  const groups = [...new Set((i.IniAutorGruposParlamentares || []).map(g => text(g.GP)).filter(Boolean))];
+  if (groups.length) return groups;
+  const other = text(i.IniAutorOutros?.nome);
+  return other ? [other] : [];
+}
 
 /** `stage` (optional): stageOf from lib/stages.mjs, so each law says where it is (in force, on its way, rejected...). */
 export function initiativeIndex(initiatives, ids, stage = null) {
@@ -178,6 +186,7 @@ export function initiativeIndex(initiatives, ids, stage = null) {
     out[id] = {
       type: text(i.IniDescTipo), number: `${i.IniNr}/${i.IniLeg}`, title: text(i.IniTitulo),
       url: `https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=${id}`,
+      authors: authorNames(i),
       ...(stage ? { stage: stageLine(stage(i)) } : {})
     };
   }

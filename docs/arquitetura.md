@@ -162,7 +162,7 @@ are its short summary. Where they differ, design.md wins.
 2. **Colours:** white surface, deep-green ink (`--ink`), thin lines (`--line`). Green (`--green`) means "you can
    click this". Information you can't click sits on the tint (`--band`), with no border. Every colour role: [design.md §2](design.md#2-colour-roles).
 3. **Clickable controls** (buttons, filters, toggles): white, with a border and green text.
-4. **List rows** (votes, initiatives, activity): one row everywhere, `.items` — a meta line (`.item-meta`: type ·
+4. **List rows:** the five lists of initiatives and votes (Leis, Em discussão, Publicadas, Iniciativas, Votações) use one table row, `vp-list-row` (`.ltab`/`.lrow`, `shared/list-row/`): spine, Estado block, title, theme chip, one number, chevron; it opens in place (`?abrir=`) and ends in «Ver página completa ›». Elsewhere (detail headings, home, search, party pages) it is one row everywhere, `.items` — a meta line (`.item-meta`: type ·
    number · date · theme, sources on the right), the title (`.item-title`: ink, semibold, 15px; green and underlined
    on hover), the result and who proposed it (`.item-line`), each party's position, the links (`.item-links`). Rows
    are split by a thin rule, never boxed. A vote row is `vp-vote-card` (compact outside /votacoes), an initiative row
@@ -226,6 +226,9 @@ are its short summary. Where they differ, design.md wins.
     its own page. The Barómetro is three questions, not a wall of cards. A section landing page (`/parlamento`, `/dinheiro`) stays cards only.
 25. **A list row that opens in place:** `button.rank-row` with `aria-expanded`; the opened part is a `.panel`, and the
     opened row and the list's lens are in the address (`?abrir=`, `?ver=`). Everything opened in place also has its own page.
+    The one exception is `vp-list-row` (the initiative and vote lists, design.md §7.3): a table row whose head is a `div` (it holds a
+    link to our page, so it cannot be a button) with a chevron `button[aria-expanded]` as the keyboard's way in; a click elsewhere on the head
+    toggles it too. The rows sit in an `ol.lrows`.
 26. **Few words.** A number carries a label of a few words; the sentence that explains it sits behind a click (a fold,
     a row that opens, a `<details>`), never above the number. An intro is one line.
 27. **The picture first, the list on demand (Dinheiro).** Every Dinheiro screen opens with an **answer** (a sentence computed from the

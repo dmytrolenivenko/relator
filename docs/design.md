@@ -636,7 +636,8 @@ Moving between **screens** is never a tab: it is the strip (§6.4). A section's 
 
 | Class | What | Rule |
 |---|---|---|
-| `.items` | **one row per vote, initiative or activity, everywhere** | Each row has: a meta line (`.item-meta`: type · number · date · theme, with sources on the right); the title (`.item-title`, ink, 600, 15px; green and underlined on hover); the result and proposer (`.item-line`); each party's position; and the links (`.item-links`, including "Página oficial ↗" and "Copiar ligação"). Rows are split by a rule, never boxed. A vote row is `vp-vote-card`, an initiative row `vp-initiative-card`. |
+| `.items` | **one row per vote, initiative or activity** outside the five lists above (detail headings, home, search, party pages) | Each row has: a meta line (`.item-meta`: type · number · date · theme, with sources on the right); the title (`.item-title`, ink, 600, 15px; green and underlined on hover); the result and proposer (`.item-line`); each party's position; and the links (`.item-links`, including "Página oficial ↗" and "Copiar ligação"). Rows are split by a rule, never boxed. A vote row is `vp-vote-card`, an initiative row `vp-initiative-card`. |
+| `.ltab` / `.lrow` (`vp-list-row`, `vp-list-head`) | **one row per initiative or vote in the lists** (Leis, Em discussão, Publicadas, Iniciativas, Votações), 3 levels: the row (key clues) → opened in place (`vp-list-row-open`) → the detail page | A table: sticky header (Estado · Iniciativa · Tema · one number · chevron). The row has a full-height 4px spine in the theme's colour as its left border (it bleeds into the page gutter on PC); the Estado block (state word, a rail, the date or the green deadline flag) stacked — **the date is the date of the state shown** (Em discussão and Iniciativas: the day of the stage; Leis: the publication; Votações: the vote; the entry or last-activity date only when the stage has none); the id line and the title (2-line clamp, a link to our page); the theme chip (level 1) **written on every row**; one number (Ouvidos · Etapa · Resultado); the chevron in the last column. Opened = a flat `--band` band: left the «Percurso» mini timeline (3 steps with the real dates; a row whose data has no step number takes it from percurso.json, and with no entry there the left column is dropped and the content spans the band), right the summary line (the AI summary labelled `.ai-tag` with a visible «Pode conter erros. Só o texto oficial faz fé.» line under it, else the official fact line), 3 facts (Comissão · Proposto por · Último passo), on Votações the vote bar and its counts, then «Ver página completa ›» (filled) and «Página oficial ↗». No `vp-src` in the row. The opened row is in the address (`?abrir=<key>`), one at a time. Phone: no Estado block; the spine is a grid column, a meta line (id · stage · date · flag), the theme chip, the number on the right, a 44px chevron, a full-bleed band, the opened part stacked |
 | `.rank-list` / `.rank-row` | a list ranked by one number | position · lead · who · bar · value. Ties share a position. A missing value goes last as "—", never 0. On a phone the position number goes (the order says it) and the bar drops under the name. |
 | `button.rank-row` | a ranked row that opens in place | The `.rank-row` look, as a button with `aria-expanded`. The opened part is a `.panel` (an edge-to-edge band on a phone). |
 | `.hbars` / `.hbar` | bars without a position | name · bar · value; as a link or button the label is green and hover shows the ring |
@@ -658,6 +659,8 @@ only when the list opens ("A carregar…" while they come; if they fail, the lis
 A vote inside an opened row, or in a fold of its own (the Conta Geral do Estado, after «Quem aprovou»), uses the «Quem aprovou»
 columns: the column's square and its word (A favor · Abstenção · Contra), each party a `.ptag` in seat order.
 
+**Chevron rule:** a row with columns puts the chevron in the last column; a one-line row puts it after the text.
+
 ### 7.4 Numbers
 
 | Class | What | PC | Phone |
@@ -675,9 +678,10 @@ columns: the column's square and its word (A favor · Abstenção · Contra), ea
 | `.ptag` | a party named next to data | colour dot + code on `--band`; as a link it hovers green |
 | `.result` (`.ok` / `.no`) | a vote's result, **always in words** | approved green, rejected red: the vote's colours, never a party's |
 | `.theme-chip` (`.none`) | what a row is about: its theme (`themeChip()` in `themes.ts`) | a light tint of the theme (`--tc`), a square in it, the theme named; first in the meta line, the committee's short name after it. `.none`: band + muted, "Ainda sem comissão" / "Sem comissão" / "Sem tema" |
-| `vp-stage-line` | where an initiative is on its route | one block per stage (done `--green-2`, now `--green`, ended ok/no), then "etapa 4 de 7 · último passo há 472 dias" |
+| `vp-stage-line` | where an initiative is on its route (`variant="rail"`: only the small rail, in `vp-list-row`) | one block per stage (done `--green-2`, now `--green`, ended ok/no), then "etapa 4 de 7 · último passo há 472 dias" |
 | `.cv` (`vp-percurso`) | **a committee vote** on the route, under its phase | a 2px `--line` rule on its left so it never reads as a plenary vote; "Votação na comissão" (ink, 600), the `.result` in words, the committee's name (muted), the official description word for word, then `vp-vote-bar [groups]="true"`: each column **named in words** with its groups, **no bar and no deputy counts** (a committee's seats are not the plenary's); on a phone the columns stay, two to a row, no "Partidos" fold. Never a link to `/votacao` |
 | `.rel` (`vp-percurso`) | the rapporteurs, in the committee stage | "Relator: name (GP)" + the committee in small muted type; the name is a link only when the official id has a deputy page |
+| `.ai-tag` | the label on any text written by the AI summary ("Resumo automático") | small green-on-white chip, always shown before the text |
 | `.tag` | a small label on a hub card name | |
 
 ### 7.6 Containers
@@ -799,7 +803,7 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
    - **no header at the top**: the page starts at the top edge (below the safe area);
    - anything fixed to the bottom sits above `--tabbar-h`.
 2. **Lists run edge to edge,** split by hairlines.
-3. **What a row opens is a tinted band under it** (`--band`, full screen width, no border). It is never a box inside a box, and
+3. **What a row opens is a tinted band under it** (in `.ltab` it is full-bleed with the spine kept, the parts stacked) (`--band`, full screen width, no border). It is never a box inside a box, and
    cards inside the band lose their card look.
 4. **Folds are disclosure rows:** full width between two hairlines. An open one is tinted.
 5. **Filters are a sheet.** The `.filter-bar` shows only the search field and a "Filtros" button, with a green count of how many
@@ -938,6 +942,7 @@ Found in the code on 29-10-2026. Each item breaks a rule above. Fix the code, no
    for a list row, `›` for a fold or a link.
 5. **A duplicated comment** at the top of `styles.css` about tabular digits (two versions of the same rule).
 6. **The booth** in the explainer is drawn two ways (Parts 1 and 2). It is a design decision still open (STYLE.md §9).
+7. **Three looks for one list row** (`.rank-row` + `.panel` in Leis, `vp-initiative-card` in Iniciativas, `vp-vote-card` in Votações): now `vp-list-row`. The cards stay for detail headings, home, search and party pages, which may move later.
 
 ## 15. Checklist: a new page or component
 
@@ -947,7 +952,7 @@ Found in the code on 29-10-2026. Each item breaks a rule above. Fix the code, no
 - [ ] Every colour is from §4, with its name in words beside it. No hex in the component.
 - [ ] Its charts use the shared bar classes, so they rise (§9), and they respect the double system.
 - [ ] Every number has a `vp-src`, and every long explanation is behind an (i).
-- [ ] Its filters and opened row are in the address. It links on to the next question.
+- [ ] Its filters and opened row are in the address (`?abrir=` on a list of `vp-list-row`). It links on to the next question.
 - [ ] It reads `tema`/`sub` and has `vp-theme-pick` (or the switched-off control and its line), and its theme squares link to the theme (§6.6).
 - [ ] Phone (≤560):
   - [ ] no sideways scroll at 390px;

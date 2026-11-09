@@ -42,9 +42,9 @@ export interface Consultation {
 }
 
 /** Where an initiative is (tools/lib/stages.mjs STAGE_RULE): its words, how it ended (null = still on its way) and the date. */
-export interface InitiativeStage { label: string; end: 'publicada' | 'rejeitada' | 'retirada' | 'nao-admitida' | 'caducada' | null; date: string | null }
+export interface InitiativeStage { label: string; end: 'publicada' | 'rejeitada' | 'retirada' | 'nao-admitida' | 'caducada' | null; date: string | null; /** The step reached (0-based) of the route's n steps; absent in files made before it was kept. */ i?: number; n?: number }
 
-export interface InfluenceInitiative { type: string; number: string; title: string; url: string; stage?: InitiativeStage }
+export interface InfluenceInitiative { type: string; number: string; title: string; url: string; stage?: InitiativeStage; /** Who proposed it (groups, else the other author); absent in older files. */ authors?: string[] }
 
 /** A committee document that shows how a law's text changed (tools/lib/law-outcome.mjs CHANGE_RULE). */
 export interface LawChange { kind: 'alteracao' | 'substituicao' | 'comparativo' | 'final' | 'redacao'; title: string; date: string | null; url: string; parties?: string[] }

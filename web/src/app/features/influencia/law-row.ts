@@ -1,0 +1,35 @@
+import { ListRow, listStage, stageTone } from '../../shared/list-row/list-row';
+import { Law } from './laws';
+import { dayMonth, nf } from './influencia.util';
+import { shortNames } from '../party/initiative-authors';
+
+/** What was heard on a law, counted, in one line (the fact line of its row when there is no AI summary). */
+export function lawParts(l: Law): string {
+  const p: string[] = [];
+  if (l.asked) p.push(l.got ? `${nf(l.got)} de ${nf(l.asked)} pareceres` : `${nf(l.asked)} ${l.asked === 1 ? 'pedido' : 'pedidos'}, nenhum parecer registado`);
+  if (l.hearings) p.push(`${nf(l.hearings)} ${l.hearings === 1 ? 'audição' : 'audições'}`);
+  if (l.audiences) p.push(`${nf(l.audiences)} ${l.audiences === 1 ? 'audiência' : 'audiências'}`);
+  if (l.contributions) p.push(`${nf(l.contributions)} ${l.contributions === 1 ? 'contributo' : 'contributos'}`);
+  if (l.amendments) p.push(`${nf(l.amendments)} ${l.amendments === 1 ? 'proposta de alteração' : 'propostas de alteração'}`);
+  if (l.consultation && !p.length) p.push('consulta pública');
+  return p.join(' · ');
+}
+
+/** One law as a row of Leis / Em discussão (vp-list-row): published ones say when, the others say where they are and the deadline of an open consultation. */
+export function lawRow(l: Law, published: boolean): ListRow {
+  const kind = /^(.*) (\S+)$/.exec(l.kind);
+  const c = l.consultation, open = !published && !!c && c.state !== 'Terminada' && !l.stage?.end;
+  const d = l.diploma;
+  return {
+    key: l.id, link: ['/iniciativa', l.id], official: l.url,
+    type: kind?.[1] ?? l.kind, number: kind?.[2] ?? '', title: l.title,
+    idExtra: d ? `${d.type.replace(' da Assembleia da República', ' da AR')} ${d.number}` : null,
+    committee: l.committees[0] ?? null, ended: !!l.stage?.end,
+    end: l.stage?.end ?? null, stage: listStage(l.stage), state: { label: l.stage?.label ?? '—', tone: stageTone(l.stage?.end) }, stageNote: null,
+    date: published ? d?.date ?? l.stage?.date ?? null : l.stage?.date ?? l.last,
+    flag: open ? (c!.state === 'Aberta' && c!.to ? `Consulta até ${dayMonth(c!.to)}` : c!.state === 'Aberta' ? 'Consulta aberta' : 'Consulta a abrir') : null,
+    num: { kind: 'count', n: l.heard, one: 'ouvido', many: 'ouvidos' }, iniId: l.id,
+    fact: lawParts(l) || null, authors: l.authors.length ? shortNames(l.authors) : null,
+    lastDate: l.stage?.date ?? l.last ?? null, vote: null
+  };
+}
