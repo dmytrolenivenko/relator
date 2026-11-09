@@ -1,0 +1,167 @@
+/**
+ * autofix.mjs — relator.pt
+ *
+ * The autofix jobs' own steps (.github/workflows/deploy-prod.yml, jobs autofix-claude-*, autofix-rails-*, autofix-push), rules
+ * A1–A6 in lib/autofix.mjs. They start when the daily job failed; it hands over its reports (.data-skipped.md, .data-changes.md)
+ * as an artifact, in .autofix/in/. Claude's work leaves its machine only as a patch (a plain `git diff`), and every command below
+ * that judges it runs on another machine, from a checkout Claude never touched: the checker cannot have been edited by the
+ * thing it checks.
+ *
+ *   pick          which script to fix, or a bot fix to revert, or nothing (A1, A2, A6). Writes .autofix/prompt.md for Claude, and
+ *                 action / script / base / revert to GITHUB_OUTPUT. Runs before Claude.
+ *   rails <patch> on a clean checkout of `base`: the patch's files against A3, from the patch text, before anything is applied;
+ *                 then applies it and runs the gate (A3–A5). Writes .autofix/gate.md; exit 0 only when all pass. No secret here.
+ *   check-patch <patch>   the first half of rails alone: the push job reads the patch again before applying it.
+ *   retry-prompt  .autofix/prompt.md + .autofix/gate.md → .autofix/prompt-2.md (the second and last round).
+ *   subject       the commit subject from .autofix/summary.md (to stdout).
+ *
+ * Usage: node tools/autofix.mjs <command> [patch file]   (env AUTOFIX_SCRIPT, AUTOFIX_BASE)
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { ROOT, LIVE_DIR } from './lib/official.mjs';
+import { STEPS } from './lib/steps.mjs';
+import { healthProblems } from './lib/health.mjs';
+import { errorTail } from './lib/shape.mjs';
+import {
+  eligibleScripts, reportSection, pathViolations, patchChanges, testTitles, testChanges, commitSubject, recentFix, buildPrompt, retryPrompt
+} from './lib/autofix.mjs';
+
+const DIR = path.join(ROOT, '.autofix');
+const IN = path.join(DIR, 'in');
+const GAVE_UP_WAIT_H = 20;
+const read = f => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '');
+const out = (k, v) => { if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `${k}=${v}\n`); console.log(`${k}=${v}`); };
+const git = (...args) => {
+  const r = spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr.trim()}`);
+  return r.stdout;
+};
+/** Environment without any secret: the gate runs code Claude wrote. */
+const noSecrets = () => {
+  const env = { ...process.env };
+  for (const k of Object.keys(env)) if (/KEY|TOKEN|SECRET|PASSWORD|HC_PING/i.test(k)) delete env[k];
+  return env;
+};
+
+/* ---------------------------------------------------------------- pick */
+function pick() {
+  fs.mkdirSync(DIR, { recursive: true });
+  const candidates = eligibleScripts(read(path.join(IN, '.data-skipped.md')), STEPS);
+  if (!candidates.length) { out('action', 'none'); console.log('Nothing the bot may fix (outage, a secret-holding step, derived.mjs, or no data step failed).'); return; }
+  const { script, why } = candidates[0];
+  out('script', script);
+  // A6: a bot fix of this script that fails again → revert it.
+  const fix = recentFix(git('log', 'HEAD', '--since=48 hours ago', '--format=%H%x09%s'), script);
+  if (fix) { out('action', 'revert'); out('revert', fix.sha); console.log(`${script} fails again after the bot fix ${fix.sha.slice(0, 7)} (${fix.subject}): revert it.`); return; }
+  // A6: gave up less than GAVE_UP_WAIT_H ago → wait.
+  const gh = spawnSync('gh', ['issue', 'list', '--state', 'open', '--search', `"Autofix gave up: ${script}" in:title`, '--json', 'title,createdAt'], { encoding: 'utf8' });
+  const recent = gh.status === 0 ? JSON.parse(gh.stdout || '[]').filter(i => i.title === `Autofix gave up: ${script}` && Date.now() - Date.parse(i.createdAt) < GAVE_UP_WAIT_H * 3600e3) : [];
+  if (recent.length) { out('action', 'none'); console.log(`The bot gave up on ${script} less than ${GAVE_UP_WAIT_H} h ago (open issue): not tried again yet. Close the issue to allow a new try.`); return; }
+  fs.writeFileSync(path.join(DIR, 'prompt.md'), buildPrompt({ script, why, section: reportSection(read(path.join(IN, '.data-changes.md')), script) }));
+  out('base', git('rev-parse', 'HEAD').trim());
+  out('action', 'fix');
+  console.log(`Fix ${script} (${why}).`);
+}
+
+/* ---------------------------------------------------------------- gate */
+function changedPaths(base) {
+  const tracked = git('diff', '--name-status', base, '--').split('\n').filter(Boolean).map(l => {
+    const [status, ...rest] = l.split('\t');
+    return { status: status[0], path: rest.at(-1) };
+  });
+  const untracked = git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean).map(p => ({ status: 'A', path: p }));
+  return [...tracked, ...untracked];
+}
+
+function titlesAt(rev) {
+  const files = rev
+    ? git('ls-tree', '--name-only', rev, 'tools/test/').split('\n').filter(f => f.endsWith('.test.mjs'))
+    : fs.readdirSync(path.join(ROOT, 'tools', 'test')).filter(f => f.endsWith('.test.mjs')).map(f => `tools/test/${f}`);
+  return new Map(files.map(f => [f, testTitles(rev ? git('show', `${rev}:${f}`) : read(path.join(ROOT, f)))]));
+}
+
+/** The blocks of node --test's output that belong to a failing test ("not ok …" and its error, expected and actual). */
+function failedTests(tap) {
+  const lines = tap.split('\n'), keep = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (!/^\s*not ok \d+/.test(lines[i])) continue;
+    for (let j = i; j < Math.min(lines.length, i + 25) && (j === i || !/^\s*(# Subtest|ok \d+|not ok \d+)/.test(lines[j])); j++) keep.push(lines[j]);
+  }
+  return keep.join('\n');
+}
+
+function gate() {
+  const script = process.env.AUTOFIX_SCRIPT, base = process.env.AUTOFIX_BASE;
+  if (!script || !base) throw new Error('gate needs AUTOFIX_SCRIPT and AUTOFIX_BASE');
+  const step = STEPS.find(s => s.script === script);
+  const lines = [];
+  const pass = (ok, what, detail = '') => { lines.push(`- ${ok ? '✔' : '✘'} ${what}${detail ? `\n${detail.split('\n').map(l => `    ${l}`).join('\n')}` : ''}`); return ok; };
+  const finish = ok => {
+    fs.mkdirSync(DIR, { recursive: true });
+    fs.writeFileSync(path.join(DIR, 'gate.md'), `${ok ? 'All rails passed.' : 'A rail failed: nothing is pushed.'}\n\n${lines.join('\n')}\n`);
+    console.log(read(path.join(DIR, 'gate.md')));
+    process.exit(ok ? 0 : 1);
+  };
+
+  // A3
+  const changes = changedPaths(base);
+  if (!pass(changes.length > 0, 'Claude changed something')) finish(false);
+  const bad = pathViolations(changes, script);
+  if (!pass(!bad.length, `only allowed files changed (${changes.map(c => c.path).join(', ')})`, bad.join('\n'))) finish(false);
+  // A4
+  const { missing, added } = testChanges(titlesAt(base), titlesAt(null));
+  if (!pass(!missing.length, 'every existing test is still there', missing.join('\n'))) finish(false);
+  if (!pass(added > 0, `at least one new test (${added} new)`)) finish(false);
+  // A5: npm test, without secrets
+  const t = spawnSync('npm', ['test'], { cwd: ROOT, env: noSecrets(), encoding: 'utf8', shell: process.platform === 'win32', timeout: 10 * 60e3, maxBuffer: 64 * 1024 * 1024 });
+  const summary = (t.stdout ?? '').split('\n').filter(l => /^# (tests|pass|fail)\b/.test(l)).join('\n');
+  if (!pass(t.status === 0, 'npm test passes', t.status === 0 ? summary : errorTail(`${failedTests(t.stdout ?? '')}\n${t.stderr ?? ''}\n${summary}`))) finish(false);
+  // A5: the script on today's file, into a copy of the published data
+  const stage = path.join(DIR, 'out'), cache = path.join(DIR, 'cache');
+  fs.rmSync(stage, { recursive: true, force: true });
+  fs.rmSync(cache, { recursive: true, force: true });
+  fs.cpSync(LIVE_DIR, stage, { recursive: true, filter: src => path.basename(src) !== 'raw' });
+  const r = spawnSync(process.execPath, [...step.args, path.join(ROOT, 'tools', script)], {
+    cwd: ROOT, env: { ...noSecrets(), VP_OUT_DIR: stage, VP_CACHE_DIR: cache }, encoding: 'utf8', timeout: 20 * 60e3, maxBuffer: 256 * 1024 * 1024
+  });
+  if (!pass(r.status === 0, `${script} runs on today's official file (exit ${r.status ?? r.signal})`, errorTail(r.status === 0 ? (r.stdout ?? '').split('\n').slice(-3).join('\n') : `${r.stdout ?? ''}\n${r.stderr ?? ''}`))) finish(false);
+  // A5: its numbers against the published copy
+  const json = (dir, rel) => { try { return rel.endsWith('.json') && fs.existsSync(path.join(dir, rel)) ? JSON.parse(read(path.join(dir, rel))) : null; } catch { return null; } };
+  const fell = step.outputs.flatMap(rel => healthProblems(rel, json(LIVE_DIR, rel), json(stage, rel)));
+  finish(pass(!fell.length, 'its numbers are close to the published ones', fell.join('\n')));
+}
+
+/* ---------------------------------------------------------------- rails, check-patch */
+/** A3 from the patch text alone, before a byte of it is applied. */
+function checkPatch(file) {
+  const changes = patchChanges(read(file));
+  const bad = pathViolations(changes, process.env.AUTOFIX_SCRIPT);
+  if (!changes.length) bad.push('the patch changes nothing');
+  console.log(changes.map(c => `${c.status} ${c.path}`).join('\n'));
+  if (bad.length) console.error(bad.join('\n'));
+  return { ok: !bad.length, bad, changes };
+}
+
+function rails() {
+  const file = process.argv[3];
+  const { ok, bad, changes } = checkPatch(file);
+  if (!ok) {
+    fs.mkdirSync(DIR, { recursive: true });
+    fs.writeFileSync(path.join(DIR, 'gate.md'), `A rail failed: nothing is pushed.\n\n- ✘ only allowed files changed (${changes.map(c => c.path).join(', ')})\n${bad.map(b => `    ${b}`).join('\n')}\n`);
+    console.log(read(path.join(DIR, 'gate.md')));
+    process.exit(1);
+  }
+  git('apply', '--index', path.resolve(file));
+  gate();
+}
+
+/* ---------------------------------------------------------------- the rest */
+const cmd = process.argv[2];
+if (cmd === 'pick') pick();
+else if (cmd === 'rails') rails();
+else if (cmd === 'check-patch') { if (!checkPatch(process.argv[3]).ok) process.exit(1); }
+else if (cmd === 'retry-prompt') fs.writeFileSync(path.join(DIR, 'prompt-2.md'), retryPrompt(read(path.join(DIR, 'prompt.md')), read(path.join(DIR, 'gate.md'))));
+else if (cmd === 'subject') process.stdout.write(commitSubject(process.env.AUTOFIX_SCRIPT, read(path.join(DIR, 'summary.md'))));
+else { console.error('Usage: node tools/autofix.mjs pick | rails <patch> | check-patch <patch> | retry-prompt | subject'); process.exit(2); }

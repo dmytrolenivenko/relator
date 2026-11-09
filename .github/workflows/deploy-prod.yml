@@ -215,6 +215,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
 
+      # The two reports of the data step, for the autofix job below (it runs on another machine). Hidden files: named explicitly.
+      - name: 'Hand the data reports to the autofix job'
+        if: ${{ always() && !inputs.skip_data }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-reports
+          path: |
+            .data-skipped.md
+            .data-changes.md
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
       # A data step failed, or a source was read from its last copy (site unreachable): the site was deployed with the rest
       # of today's data and yesterday's copy of those. Fail the job here, after the deploy, so GitHub and Healthchecks still alert.
       - name: '10/10 · Fail if a data step kept yesterday''s data (runs after the deploy)'
@@ -263,3 +276,335 @@ jobs:
         run: curl -fsS -m 10 --retry 3 "$HC_PING_URL/fail"
         env:
           HC_PING_URL: ${{ secrets.HC_PING_URL }}
+
+  # ---------------------------------------------------------------------------------------------------------------------------
+  # Self-healing (tools/autofix.mjs; rules A1–A6 in tools/lib/autofix.mjs). Runs only when the job above failed: on a normal day
+  # every job below is skipped and Claude is never called. Each job is a fresh machine, and that is the point:
+  #   autofix-claude-N  Claude writes the fix (round 1; round 2 only if round 1 failed the rails). Holds the API key, cannot push.
+  #                     Its work leaves the machine only as a patch file, which is data from here on.
+  #   autofix-rails-N   a clean checkout, no secret: checks the patch's files with code Claude never touched, then applies it and
+  #                     runs the rails (tests, the script on today's official file, its numbers).
+  #   autofix-push      holds the push token, never runs Claude or Claude's code: checks the patch again, applies it, pushes to
+  #                     release and master, starts the daily job again; or reverts a bot fix that failed again. Opens an issue.
+  # Claude runs with file tools only: no shell, no web, no settings, hooks or tool servers from the repository.
+  # ---------------------------------------------------------------------------------------------------------------------------
+  autofix-claude-1:
+    needs: refresh
+    if: ${{ failure() && !inputs.skip_data }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: read # pick: is there an open "Autofix gave up" issue for this script
+    outputs:
+      action: ${{ steps.pick.outputs.action }}
+      script: ${{ steps.pick.outputs.script }}
+      base: ${{ steps.pick.outputs.base }}
+      revert: ${{ steps.pick.outputs.revert }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release
+          fetch-depth: 0 # pick reads the last 48 hours of commits (A6)
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install the pipeline dependency
+        run: npm ci --ignore-scripts
+
+      - name: Get the data reports
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: data-reports
+          path: .autofix/in
+
+      - name: 'A · Pick what to fix (or a bot fix to revert)'
+        id: pick
+        run: node tools/autofix.mjs pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # Pinned, like wrangler: the API key below must not run whatever npm has today.
+      - name: 'B · Install Claude Code'
+        if: steps.pick.outputs.action == 'fix'
+        run: npm install -g @anthropic-ai/claude-code@2.1.303
+
+      - name: 'C · Claude writes the fix (round 1)'
+        if: steps.pick.outputs.action == 'fix'
+        continue-on-error: true
+        run: >-
+          claude -p "$(cat .autofix/prompt.md)" --model claude-opus-5-5 --max-turns 60
+          --allowedTools "Read,Edit,Write,Glob,Grep" --disallowedTools "Bash,WebFetch,WebSearch,Task,NotebookEdit"
+          --permission-mode acceptEdits --setting-sources user --strict-mcp-config --settings '{"disableAllHooks":true}'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
+
+      - name: Claude's changes as a patch
+        if: steps.pick.outputs.action == 'fix'
+        run: |
+          mkdir -p "$RUNNER_TEMP/round"
+          git add -A .
+          git diff --cached --binary "${{ steps.pick.outputs.base }}" > "$RUNNER_TEMP/round/fix.patch"
+          cp .autofix/prompt.md "$RUNNER_TEMP/round/"
+          cp .autofix/summary.md "$RUNNER_TEMP/round/" 2>/dev/null || true
+          git diff --cached --stat "${{ steps.pick.outputs.base }}"
+
+      - if: steps.pick.outputs.action == 'fix'
+        uses: actions/upload-artifact@v4
+        with:
+          name: autofix-round-1
+          path: ${{ runner.temp }}/round/
+          retention-days: 30
+
+  autofix-rails-1:
+    needs: autofix-claude-1
+    if: ${{ needs.autofix-claude-1.outputs.action == 'fix' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      ok: ${{ steps.rails.outcome == 'success' }}
+    env:
+      AUTOFIX_SCRIPT: ${{ needs.autofix-claude-1.outputs.script }}
+      AUTOFIX_BASE: ${{ needs.autofix-claude-1.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.autofix-claude-1.outputs.base }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: autofix-round-1
+          path: ${{ runner.temp }}/round
+      - name: 'D · Rails (round 1): allowed files, tests only grow, npm test, the script on today''s file, its numbers'
+        id: rails
+        continue-on-error: true
+        run: node tools/autofix.mjs rails "$RUNNER_TEMP/round/fix.patch"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autofix-rails-1
+          path: .autofix/gate.md
+          include-hidden-files: true
+          retention-days: 30
+
+  autofix-claude-2:
+    needs: [autofix-claude-1, autofix-rails-1]
+    if: ${{ !cancelled() && needs.autofix-claude-1.outputs.action == 'fix' && needs.autofix-rails-1.outputs.ok != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.autofix-claude-1.outputs.base }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: autofix-*-1
+          path: ${{ runner.temp }}/in
+      # The prompt is built before round 1's patch is applied: no code from the patch runs here.
+      - name: Round 1's prompt, its rails, then its changes
+        run: |
+          mkdir -p .autofix
+          cp "$RUNNER_TEMP/in/autofix-round-1/prompt.md" .autofix/
+          cp "$RUNNER_TEMP/in/autofix-rails-1/gate.md" .autofix/ 2>/dev/null || echo 'The rails left no report.' > .autofix/gate.md
+          node tools/autofix.mjs retry-prompt
+          git apply --index "$RUNNER_TEMP/in/autofix-round-1/fix.patch" || echo 'Round 1 patch did not apply: round 2 starts from the base.'
+          cp "$RUNNER_TEMP/in/autofix-round-1/summary.md" .autofix/ 2>/dev/null || true
+      - name: 'B · Install Claude Code'
+        run: npm install -g @anthropic-ai/claude-code@2.1.303
+      - name: 'C · Claude fixes what the rails said (round 2, the last)'
+        continue-on-error: true
+        run: >-
+          claude -p "$(cat .autofix/prompt-2.md)" --model claude-opus-5-5 --max-turns 40
+          --allowedTools "Read,Edit,Write,Glob,Grep" --disallowedTools "Bash,WebFetch,WebSearch,Task,NotebookEdit"
+          --permission-mode acceptEdits --setting-sources user --strict-mcp-config --settings '{"disableAllHooks":true}'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
+      - name: Claude's changes as a patch
+        run: |
+          mkdir -p "$RUNNER_TEMP/round"
+          git add -A .
+          git diff --cached --binary "${{ needs.autofix-claude-1.outputs.base }}" > "$RUNNER_TEMP/round/fix.patch"
+          cp .autofix/summary.md "$RUNNER_TEMP/round/" 2>/dev/null || true
+          git diff --cached --stat "${{ needs.autofix-claude-1.outputs.base }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autofix-round-2
+          path: ${{ runner.temp }}/round/
+          retention-days: 30
+
+  autofix-rails-2:
+    needs: [autofix-claude-1, autofix-claude-2]
+    if: ${{ !cancelled() && needs.autofix-claude-2.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      ok: ${{ steps.rails.outcome == 'success' }}
+    env:
+      AUTOFIX_SCRIPT: ${{ needs.autofix-claude-1.outputs.script }}
+      AUTOFIX_BASE: ${{ needs.autofix-claude-1.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.autofix-claude-1.outputs.base }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: autofix-round-2
+          path: ${{ runner.temp }}/round
+      - name: 'D · Rails (round 2)'
+        id: rails
+        continue-on-error: true
+        run: node tools/autofix.mjs rails "$RUNNER_TEMP/round/fix.patch"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: autofix-rails-2
+          path: .autofix/gate.md
+          include-hidden-files: true
+          retention-days: 30
+
+  autofix-push:
+    needs: [autofix-claude-1, autofix-rails-1, autofix-claude-2, autofix-rails-2]
+    if: ${{ !cancelled() && (needs.autofix-claude-1.outputs.action == 'fix' || needs.autofix-claude-1.outputs.action == 'revert') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # push the fix or the revert to release and master
+      issues: write   # say what happened
+      actions: write  # start the daily job again (a push made with GITHUB_TOKEN starts nothing by itself)
+    env:
+      AUTOFIX_SCRIPT: ${{ needs.autofix-claude-1.outputs.script }}
+      REVERT: ${{ needs.autofix-claude-1.outputs.revert }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: release
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Which round passed
+        id: which
+        run: |
+          if [ "${{ needs.autofix-claude-1.outputs.action }}" = revert ]; then echo "result=revert" >> "$GITHUB_OUTPUT"
+          elif [ "${{ needs.autofix-rails-1.outputs.ok }}" = true ]; then echo "result=fixed" >> "$GITHUB_OUTPUT"; echo "round=1" >> "$GITHUB_OUTPUT"
+          elif [ "${{ needs.autofix-rails-2.outputs.ok }}" = true ]; then echo "result=fixed" >> "$GITHUB_OUTPUT"; echo "round=2" >> "$GITHUB_OUTPUT"
+          else echo "result=gave-up" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Get the rounds' patches and rails
+        if: steps.which.outputs.result != 'revert'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: autofix-*
+          path: ${{ runner.temp }}/a
+
+      # Reads the patch as text, then applies it; nothing Claude wrote runs on this machine.
+      - name: 'F · Push the fix to release and master, run the daily job again'
+        id: push
+        if: steps.which.outputs.result == 'fixed'
+        run: |
+          R="$RUNNER_TEMP/a/autofix-round-${{ steps.which.outputs.round }}"
+          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          node tools/autofix.mjs check-patch "$R/fix.patch"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git apply --index "$R/fix.patch"
+          mkdir -p .autofix && cp "$R/summary.md" .autofix/ 2>/dev/null || true
+          {
+            node tools/autofix.mjs subject; echo; echo
+            echo "Written by Claude (claude-opus-5-5, round ${{ steps.which.outputs.round }}) after the daily job kept yesterday's data for tools/$AUTOFIX_SCRIPT."
+            echo "Every rail passed: allowed files only, tests only grow, npm test, the script on that day's official file, its numbers."
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > "$RUNNER_TEMP/msg.txt"
+          git commit -q -F "$RUNNER_TEMP/msg.txt"
+          FIX=$(git rev-parse HEAD)
+          echo "FIX=$FIX" >> "$GITHUB_ENV"
+          git push "$REPO_URL" HEAD:release
+          # master: the same change on top of it. A conflict or a refused push leaves master as it was, and the issue says so.
+          git fetch -q origin master
+          git checkout -q -B to-master origin/master
+          if git cherry-pick -x "$FIX" && git push "$REPO_URL" HEAD:master; then MASTER="also on master"; else git cherry-pick --abort 2>/dev/null || true; MASTER="NOT on master (conflict or refused push): apply it by hand"; fi
+          echo "MASTER=$MASTER" >> "$GITHUB_ENV"
+          gh workflow run deploy-prod.yml --ref release
+
+      - name: 'F · Revert the bot fix that failed again'
+        id: revert
+        if: steps.which.outputs.result == 'revert'
+        run: |
+          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          SUBJECT=$(git log -1 --format=%s "$REVERT")
+          git revert --no-edit "$REVERT"
+          git push "$REPO_URL" HEAD:release
+          git fetch -q origin master
+          git checkout -q -B to-master origin/master
+          ON_MASTER=$(git log --since='72 hours ago' --format='%H%x09%s' | awk -F'\t' -v s="$SUBJECT" '$2==s {print $1; exit}')
+          if [ -n "$ON_MASTER" ] && git revert --no-edit "$ON_MASTER" && git push "$REPO_URL" HEAD:master; then MASTER="reverted on master too"; else git revert --abort 2>/dev/null || true; MASTER="master not changed: check it by hand"; fi
+          echo "MASTER=$MASTER" >> "$GITHUB_ENV"
+
+      - name: 'G · Say what happened (GitHub issue)'
+        if: always()
+        run: |
+          A="$RUNNER_TEMP/a"
+          RUN="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          S="tools/$AUTOFIX_SCRIPT"
+          case "${{ steps.which.outputs.result }}" in
+            fixed)
+              if [ "${{ steps.push.outcome }}" = success ]; then
+                TITLE="Autofix fixed: $AUTOFIX_SCRIPT"; LINE="The bot fixed $S in round ${{ steps.which.outputs.round }} and pushed it to release (${FIX:0:7}), $MASTER. The daily job was started again."
+              else
+                TITLE="Autofix could not push: $AUTOFIX_SCRIPT"; LINE="A fix for $S passed every rail but was not pushed (see the run). The page keeps yesterday's data."
+              fi ;;
+            gave-up) TITLE="Autofix gave up: $AUTOFIX_SCRIPT"; LINE="The bot could not fix $S in two rounds: nothing was pushed, the page keeps yesterday's data. It tries again in about a day, or on the next run once this issue is closed." ;;
+            revert)
+              if [ "${{ steps.revert.outcome }}" = success ]; then
+                TITLE="Autofix reverted: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix, so the fix was reverted on release ($MASTER). The page keeps yesterday's data: fix it by hand."
+              else
+                TITLE="Autofix could not revert: $AUTOFIX_SCRIPT"; LINE="$S failed again after a bot fix (${REVERT:0:7}) and the revert did not go through (see the run). Revert it by hand."
+              fi ;;
+          esac
+          {
+            echo "$LINE"; echo; echo "Run: $RUN"; echo
+            for r in 2 1; do
+              if [ -s "$A/autofix-round-$r/summary.md" ]; then echo "## What Claude says it changed (round $r)"; echo; cat "$A/autofix-round-$r/summary.md"; echo; break; fi
+            done
+            for r in 1 2; do
+              if [ -s "$A/autofix-rails-$r/gate.md" ]; then echo "## Rails, round $r"; echo; cat "$A/autofix-rails-$r/gate.md"; echo; fi
+            done
+          } > "$RUNNER_TEMP/issue.md"
+          URL=$(gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md")
+          # A fix needs nothing from you: GitHub has emailed it, so it is closed. Anything else stays open.
+          if [ "$TITLE" = "Autofix fixed: $AUTOFIX_SCRIPT" ]; then gh issue close "$URL"; fi

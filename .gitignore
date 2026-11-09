@@ -26,6 +26,8 @@ web/public/derived.next/
 .data-flags.md
 .data-skipped.md
 .data-changes.md
+# The autofix job's work folder (tools/autofix.mjs): prompt, gate report, a copy of the data
+.autofix/
 # Secrets (R2 keys etc.) live only in environment variables, never in the repo
 .env
 .env.*
