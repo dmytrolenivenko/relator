@@ -639,5 +639,6 @@ jobs:
           URL=""
           for try in 1 2 3; do URL=$(gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/issue.md") && break; URL=""; sleep 10; done
           [ -n "$URL" ] || { echo "::error::Could not open the issue '$TITLE': the bot may try $AUTOFIX_SCRIPT again. Open it by hand."; exit 1; }
-          # A fix needs nothing from you: GitHub has emailed it, so it is closed. Anything else stays open.
-          if [ "$TITLE" = "Autofix fixed: $AUTOFIX_SCRIPT" ]; then gh issue close "$URL"; fi
+          # A fix that reached both branches needs nothing from you: GitHub has emailed it, so it is closed. Anything else stays open,
+          # including a fix that is on release but NOT on master (the body says so): that one needs you to apply it to master.
+          if [ "$TITLE" = "Autofix fixed: $AUTOFIX_SCRIPT" ] && [ "$MASTER" = "also on master" ]; then gh issue close "$URL"; fi
