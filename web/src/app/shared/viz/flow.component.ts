@@ -102,7 +102,8 @@ const band = (x1: number, a0: number, a1: number, x2: number, b0: number, b1: nu
     .nd tspan.v { font-size: 12.5px; }
     /* A middle label sits over the ribbons that leave its node: a halo of the page colour keeps it readable. */
     .nd text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
-    .nd:not(.passive):hover rect, .nd:not(.passive):focus-visible rect { fill: var(--green); }
+    /* A bar is an amount, so lit it takes the highlighted-bar tone (--amount-strong), not the clickable green. */
+    .nd:not(.passive):hover rect, .nd:not(.passive):focus-visible rect { fill: var(--amount-strong); }
     .nd:focus-visible text { text-decoration: underline; }
     .nd.on rect { fill: var(--ink); }
     /* A node or a ribbon pointed at: it and what it joins stay, everything else fades. */
