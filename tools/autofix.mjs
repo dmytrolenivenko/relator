@@ -87,8 +87,8 @@ function pick() {
   fs.mkdirSync(DIR, { recursive: true });
   const candidates = eligibleScripts(read(path.join(IN, '.data-skipped.md')), STEPS);
   if (!candidates.length) { out('action', 'none'); console.log('Nothing the bot may fix (outage, a secret-holding step, derived.mjs, or no data step failed).'); return; }
-  // A6: a bot fix of a failing script, from the last 48 hours, that is failing again → revert it (needs no issue list).
-  const log = git('log', 'HEAD', '--since=48 hours ago', '--format=%H%x09%s');
+  // A6: a bot fix of a failing script, from the last 6 hours (the re-run starts at once; the window only has to outlast its queue), that is failing again → revert it (needs no issue list).
+  const log = git('log', 'HEAD', '--since=6 hours ago', '--format=%H%x09%s');
   for (const { script } of candidates) {
     const fix = recentFix(log, script);
     if (fix) { out('script', script); out('action', 'revert'); out('revert', fix.sha); console.log(`${script} fails again after the bot fix ${fix.sha.slice(0, 7)} (${fix.subject}): revert it.`); return; }

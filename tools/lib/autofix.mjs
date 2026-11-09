@@ -13,7 +13,7 @@
  *   A4  Tests only grow: every test that existed is still there (same title), and at least one is new.
  *   A5  Then, on a machine that holds no secret and from a checkout Claude never touched: npm test passes, the script works on
  *       today's official file, its numbers pass lib/health.mjs against the published copy. Any rail fails → nothing is pushed.
- *   A6  One attempt per failure. The bot fixes, the daily job runs again; the script fails again within 48 hours → the fix is
+ *   A6  One attempt per failure. The bot fixes, the daily job runs again; the script fails again within 6 hours → the fix is
  *       reverted and the bot STOPS for that script. Same when the bot gave up (the rails failed twice) or could not push: it
  *       stops. An issue "Autofix gave up | reverted | could not push | could not revert: <script>", open or closed, is the stop
  *       sign, and nothing re-arms it but a run of the daily job STARTED BY HAND on release (workflow_dispatch, not the bot's own

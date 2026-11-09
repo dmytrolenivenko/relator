@@ -94,7 +94,7 @@ pipeline daily at 05:00 and deploys `release` to relator.pt (Cloudflare Workers,
    the daily job again, and opens a closed issue "Autofix fixed" (GitHub emails it). Every node command there runs from a
    second checkout of `release` made before the patch is applied, because a patch may change a parsing helper that
    `tools/autofix.mjs` imports; the repository is private, so master is fetched through the token URL.
-5. The same script fails within 48 hours of a bot fix: the fix is reverted on both branches and an issue stays open.
+5. The same script fails within 6 hours of a bot fix (the re-run starts at once; a later failure is a new one, not the fix's): the fix is reverted on both branches and an issue stays open.
 
 **One attempt, then stop** (rule A6). The bot tries a failing script once. If the fix is no good (the re-run fails again, so it
 is reverted), or the bot gave up, or could not push, it stops for that script: the issue "Autofix gave up | reverted | could not
