@@ -51,7 +51,7 @@ const BACK = 45;
     .cal-track { position: relative; height: 12px; border-radius: 3px; background: var(--band); }
     .cal-track::after { content: ''; position: absolute; top: -5px; bottom: -5px; left: var(--today); width: 2px; background: var(--ink); }
     .cal-track > i { position: absolute; top: 0; bottom: 0; min-width: 3px; border-radius: 3px; background: var(--rest); }
-    .cal-row.open .cal-track > i { background: var(--green); }
+    .cal-row.open .cal-track > i { background: var(--amount-strong); }
     .cal-scale { position: relative; display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
     .cal-hoje { position: absolute; left: var(--today); transform: translateX(-50%); font-weight: 600; color: var(--ink); }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }

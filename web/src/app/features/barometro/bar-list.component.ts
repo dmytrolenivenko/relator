@@ -85,7 +85,7 @@ type Order = 'value' | 'code';
     .trk { grid-area: bar; position: relative; display: block; height: 10px; border-radius: 3px; background: var(--band); }
     .trk .fill { position: absolute; inset: 0 auto 0 0; display: block; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
     .trk .tick { position: absolute; top: -5px; width: 3px; height: 20px; border-radius: 1px; background: var(--ink); transition: left var(--move); }
-    .rank-row:hover .fill { background: var(--green); }
+    .rank-row:hover .fill { background: var(--amount-strong); }
     .rank-value { font-size: 18px; }
     .few { grid-column: bar / -1; font-size: 13px; color: var(--muted); }
     @media (max-width: 560px) {
