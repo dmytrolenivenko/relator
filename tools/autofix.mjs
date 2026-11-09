@@ -49,9 +49,15 @@ const noSecrets = () => {
   return env;
 };
 
+// AUTOFIX_GH_SCRIPT: a node script standing in for `gh`, for the local simulation of the workflow (a Windows machine cannot run a
+// script as `gh`). The workflow never sets it: there, the real gh is on the PATH.
+const gh = args => (process.env.AUTOFIX_GH_SCRIPT
+  ? spawnSync(process.execPath, [process.env.AUTOFIX_GH_SCRIPT, ...args], { encoding: 'utf8' })
+  : spawnSync('gh', args, { encoding: 'utf8' }));
+
 /** The open "Autofix …" issues ({ number, title }), or null when GitHub cannot be asked (no gh, no token, no network). */
 function openIssues() {
-  const r = spawnSync('gh', ['issue', 'list', '--state', 'open', '--search', 'Autofix in:title', '--limit', '100', '--json', 'number,title'], { encoding: 'utf8' });
+  const r = gh(['issue', 'list', '--state', 'open', '--search', 'Autofix in:title', '--limit', '100', '--json', 'number,title']);
   if (r.status !== 0) return null;
   try { return JSON.parse(r.stdout || '[]'); } catch { return null; }
 }
@@ -67,7 +73,7 @@ function closePassed() {
   if (!issues) { console.log('Could not read the open issues: nothing is closed.'); return; }
   for (const i of passedIssues(issues, failingScripts(read(file)))) {
     const comment = `The script passed in the daily run of ${new Date().toISOString().slice(0, 10)}. The bot may try again if it fails. Closed automatically.`;
-    const r = spawnSync('gh', ['issue', 'close', String(i.number), '--comment', comment], { encoding: 'utf8' });
+    const r = gh(['issue', 'close', String(i.number), '--comment', comment]);
     console.log(`${r.status === 0 ? 'Closed' : 'Could not close'} #${i.number}: ${i.title}`);
   }
 }
@@ -77,21 +83,28 @@ function pick() {
   fs.mkdirSync(DIR, { recursive: true });
   const candidates = eligibleScripts(read(path.join(IN, '.data-skipped.md')), STEPS);
   if (!candidates.length) { out('action', 'none'); console.log('Nothing the bot may fix (outage, a secret-holding step, derived.mjs, or no data step failed).'); return; }
-  const { script, why } = candidates[0];
-  out('script', script);
-  // A6: a bot fix of this script that fails again → revert it.
-  const fix = recentFix(git('log', 'HEAD', '--since=48 hours ago', '--format=%H%x09%s'), script);
-  if (fix) { out('action', 'revert'); out('revert', fix.sha); console.log(`${script} fails again after the bot fix ${fix.sha.slice(0, 7)} (${fix.subject}): revert it.`); return; }
-  // A6: one attempt. The bot stopped on this script before (an open issue): no new try, until the script passes in a daily run
-  // (close-passed closes the issue) or a person closes it. Unreadable issues = no try.
+  // A6: a bot fix of a failing script, from the last 48 hours, that is failing again → revert it (needs no issue list).
+  const log = git('log', 'HEAD', '--since=48 hours ago', '--format=%H%x09%s');
+  for (const { script } of candidates) {
+    const fix = recentFix(log, script);
+    if (fix) { out('script', script); out('action', 'revert'); out('revert', fix.sha); console.log(`${script} fails again after the bot fix ${fix.sha.slice(0, 7)} (${fix.subject}): revert it.`); return; }
+  }
+  // A6: one attempt. A script the bot stopped on before (an open issue) gets no new try, until it passes in a daily run
+  // (close-passed closes the issue) or a person closes it. Another failing script is its own attempt. Unreadable issues = no try.
   const issues = openIssues();
   if (!issues) { out('action', 'none'); console.log('Could not read the open issues, so not trying: not trying is the safe answer.'); return; }
-  const stop = blockingIssue(issues, script);
-  if (stop) { out('action', 'none'); console.log(`The bot already tried ${script} and stopped (open issue #${stop.number}: ${stop.title}). No new try until the script passes, or the issue is closed.`); return; }
-  fs.writeFileSync(path.join(DIR, 'prompt.md'), buildPrompt({ script, why, section: reportSection(read(path.join(IN, '.data-changes.md')), script) }));
-  out('base', git('rev-parse', 'HEAD').trim());
-  out('action', 'fix');
-  console.log(`Fix ${script} (${why}).`);
+  for (const { script, why } of candidates) {
+    const stop = blockingIssue(issues, script);
+    if (stop) { console.log(`${script}: the bot already tried and stopped (open issue #${stop.number}: ${stop.title}). No new try until it passes, or the issue is closed.`); continue; }
+    out('script', script);
+    fs.writeFileSync(path.join(DIR, 'prompt.md'), buildPrompt({ script, why, section: reportSection(read(path.join(IN, '.data-changes.md')), script) }));
+    out('base', git('rev-parse', 'HEAD').trim());
+    out('action', 'fix');
+    console.log(`Fix ${script} (${why}).`);
+    return;
+  }
+  out('action', 'none');
+  console.log('Every failing script the bot may fix already had its one attempt.');
 }
 
 /* ---------------------------------------------------------------- gate */
