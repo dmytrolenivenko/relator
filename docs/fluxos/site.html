@@ -223,9 +223,9 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">relator · scope: project — Relator.pt (overview) · commit 0e47e1b · generated 2026-10-27</div>
+  <div class="meta">Relator.pt · scope: project — Relator.pt (overview) · commit d9c1446 · generated 2026-11-09</div>
   <h1>Every official source Relator.pt reads, and where each one ends up on screen</h1>
-  <p class="lede">Relator.pt reads about twenty public files and pages, parses them with fixed rules in Node scripts, and publishes static JSON that an Angular site shows with a receipt on every number. This page is the map of the whole: sources on the left, the twelve <code>run.mjs</code> steps, the files they write, and the screens on the right. Every box links to the page that opens it up (Parlamento, Dinheiro, Influência, Run and deploy). Click a box to trace it; click the <b><i>i</i></b> to read what it is and which detail page to open.</p>
+  <p class="lede">Relator.pt reads more than twenty public files and pages, parses them with fixed rules in Node scripts, and publishes static JSON that an Angular site shows with a receipt on every number. This page is the map of the whole: sources on the left, the twelve <code>run.mjs</code> steps (one of them calls an AI to summarise law texts), the files they write, the build that prerenders the pages, and the screens on the right. Every box links to the page that opens it up (Parlamento, Dinheiro, Influência, Run and deploy). Click a box to trace it; click the <b><i>i</i></b> to read what it is and which detail page to open.</p>
 <!-- /@@HEADER -->
 
   <div id="errors"></div>
@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Left of the dashed line is build time (the daily PROD job, <code>.github/workflows/deploy-prod.yml</code>). Right of it is the static site in the browser: it only fetches the JSON files and never calls an official source. <code>derived/</code> (235 MB, 60 225 pages) is built monthly, never committed and never archived. Boxes are grouped on purpose: open the linked page for the individual files, receipts and stop rules.</figcaption>
+    <figcaption>Left of the dashed line is build time (the daily PROD job, <code>.github/workflows/deploy-prod.yml</code>). Right of it is the static site in the browser: it only fetches the JSON files and never calls an official source or the AI. <code>derived/</code> (about 240 MB) is built monthly, never committed and never archived. Boxes are grouped on purpose: open the linked page for the individual files, receipts and stop rules.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -251,43 +251,41 @@ html.mapfull .tools { display: none; }
       <div class="kicker">The whole system in one pass</div>
       <h2>One day, step by step</h2>
       <ol class="steps">
-        <li><b>05:00 UTC.</b> GitHub Actions starts <code>deploy-prod.yml</code> on <code>release</code> (also on every push to it, or by hand). Tests run first.</li>
-        <li><b><code>run.mjs</code></b> runs twelve scripts into <code>.data-next/</code>: Parliament (parties, votes), then budget, amendments, contracts, derived and tenders, then summary, glossary and deputies, then influence and the EU register. Each source is downloaded once and kept untouched under a hash.</li>
-        <li><b>Optional or required.</b> The seven money and influence steps are optional: if one fails, yesterday's file stays and the job turns red after deploy. A failure of a Parliament step stops everything and the site keeps its last good data.</li>
-        <li><b>Swap.</b> <code>web/public/data</code> is replaced in one move; unchanged data keeps its old receipts. <code>web/public/derived</code> (built monthly) comes from the Actions cache.</li>
+        <li><b>05:00 UTC</b> (and a 13:00 catch-up). GitHub Actions starts <code>deploy-prod.yml</code> on <code>release</code> (also on every push to it, or by hand). Tests run first; then the monthly cache key of <code>derived/</code> and the AI answers already paid for are restored.</li>
+        <li><b><code>run.mjs</code></b> runs twelve scripts into <code>.data-next/</code>: Parliament (parties, votes), then budget, amendments, derived and tenders, then summary, glossary and deputies, then influence, the EU register and last the AI summaries. Each source is downloaded once and kept untouched under a hash; a site that cannot be reached is read from its last copy.</li>
+        <li><b>Optional or required.</b> The seven money, influence and AI steps are optional: if one fails, yesterday's file stays and the job turns red after deploy. A failure of a Parliament step with no published copy stops the data step; the site keeps its last good data and the code is still deployed.</li>
+        <li><b>Swap.</b> <code>web/public/data</code> is replaced in one move; unchanged data keeps its old receipts. <code>web/public/derived</code> (built monthly) comes from the Actions cache, and the job stops before the build if it is missing.</li>
         <li><b><code>archive.mjs</code></b> and <b><code>history.mjs</code></b> put new official files and, on days the data changed, the files worth looking back at (each once) and the day's numbers (pulse) into the locked R2 bucket.</li>
-        <li><b>Commit, build, deploy.</b> The data is committed only if it changed; <code>ng build</code> and <code>sitemap.mjs</code> run; <code>wrangler deploy</code> publishes <code>relator.pt</code>.</li>
+        <li><b>Commit, build, deploy.</b> The data is committed only if it changed; <code>ng build</code>, <code>sitemap.mjs</code> and <code>prerender.mjs</code> run; <code>wrangler deploy</code> publishes <code>relator.pt</code>.</li>
         <li><b>A reader</b> opens a screen: it fetches static JSON, never an official source. A number's "fonte" chip opens the receipt and our archived copy.</li>
-        <li><b>Reports.</b> One GitHub issue lists flagged data; Healthchecks gets a ping.</li>
+        <li><b>Reports.</b> One GitHub issue lists flagged data; the job fails after the deploy if a step kept yesterday's data; Healthchecks gets a ping.</li>
       </ol>
     </section>
 
     <section class="card wide">
-      <div class="kicker">What is new</div>
-      <h2>Sources added since the 12 October version of this page</h2>
+      <div class="kicker">What changed</div>
+      <h2>Since the 27 October version of this page</h2>
       <div class="tbl"><table>
-        <thead><tr><th>Source</th><th>Read by</th><th>Writes</th><th>Page</th></tr></thead>
+        <thead><tr><th>Change</th><th>Where</th><th>Page</th></tr></thead>
         <tbody>
-          <tr><td>Entidade Orçamental OE / CGE / execution, Eurostat COFOG, frozen past budgets</td><td><code>budget.mjs</code></td><td><code>budget.json</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
-          <tr><td>Parliament <code>DAOE</code> (budget amendments)</td><td><code>amendments.mjs</code></td><td><code>orcamento-alteracoes.json</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
-          <tr><td>Portal BASE contracts</td><td><code>contracts.mjs</code>, <code>derived.mjs</code></td><td><code>contratos/</code>, <code>derived/</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
-          <tr><td>Portal BASE modifications</td><td><code>derived.mjs</code></td><td><code>derived/</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
-          <tr><td>Portal BASE tender notices</td><td><code>concursos.mjs</code></td><td><code>concursos.json</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
-          <tr><td>PRR, PT2030 (EU funds)</td><td><code>derived.mjs</code></td><td><code>derived/fundos.json</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
-          <tr><td>SIOE (DGAEP), CNE election pages</td><td><code>derived.mjs</code></td><td><code>derived/tutelas.json</code>, <code>municipios.json</code>, B15</td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
-          <tr><td>Parliament Atividades, Diplomas Aprovados, open-data catalogue</td><td><code>influence.mjs</code></td><td><code>influencia.json</code></td><td><a href="influencia.html">Influência</a></td></tr>
-          <tr><td>EU Transparency Register</td><td><code>eu-register.mjs</code></td><td><code>registo-ue.json</code></td><td><a href="influencia.html">Influência</a></td></tr>
-          <tr><td>Iniciativas phases (no new download)</td><td><code>votes.mjs</code> + <code>lib/stages.mjs</code></td><td><code>percurso.json</code></td><td><a href="parlamento.html">Parlamento</a></td></tr>
+          <tr><td><code>contracts.mjs</code> and <code>contratos/&lt;year&gt;.json</code> retired (1 Nov); <code>derived.mjs</code> reads both shapes of the 8 Nov BASE contracts, rules version 14, B16 award criterion, EU-fund dates and amounts</td><td><code>derived.mjs</code>, <code>lib/base.mjs</code>, <code>lib/fundos.mjs</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
+          <tr><td>AI summaries of law texts, step 12, the only step with an API key</td><td><code>resumos.mjs</code>, <code>resumos.json</code></td><td><a href="parlamento.html">Parlamento</a></td></tr>
+          <tr><td>Every budget amendment with its votes, the State-account vote, days for proposals on tenders</td><td><code>budget.mjs</code>, <code>amendments.mjs</code>, <code>concursos.mjs</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
+          <tr><td>Motions and elections (<code>plenario.json</code>), answers by recipient, committee votes, rapporteurs and joint initiatives</td><td><code>influence.mjs</code>, <code>deputies-activity.mjs</code>, <code>votes.mjs</code></td><td><a href="parlamento.html">Parlamento</a>, <a href="influencia.html">Influência</a></td></tr>
+          <tr><td>Last-copy fallback, 13:00 catch-up run, derived-cache guard, history stored by fingerprint with the day's numbers</td><td><code>lib/official.mjs</code>, <code>deploy-prod.yml</code>, <code>history.mjs</code></td><td><a href="job-diario.html">Run and deploy</a></td></tr>
+          <tr><td>Prerendered HTML per page, sitemap, <code>llms.txt</code></td><td><code>prerender.mjs</code>, <code>sitemap.mjs</code></td><td><a href="job-diario.html">Run and deploy</a></td></tr>
+          <tr><td>New screens: Temas, Acompanhar, Oportunidades (<code>/mercado</code>), Concorrência; Contratos folded into one screen; method moved into Sobre</td><td><code>app.routes.ts</code></td><td><a href="dinheiro.html">Dinheiro</a></td></tr>
         </tbody></table></div>
-      <p class="hint" style="margin-top:10px">Also new: the Worker with two <code>/api</code> endpoints, the derived cache, the CSP header, <code>npm test</code> in both workflows, and the optional-step rule. All five detail pages are English and Russian.</p>
+      <p class="hint" style="margin-top:10px">Also: the Worker redacts feedback before it is stored, and the TEST site (<code>master</code>) copies the AI summaries from the live site instead of calling the API.</p>
     </section>
 
     <section class="card">
       <div class="kicker">Not wired yet</div>
       <h2>What is still open, across the pages</h2>
       <ul class="plain">
-        <li><code>core/contracts.service.ts</code> is injected nowhere: <code>contratos/*.json</code> serves the build only. <code>DerivedService.agendaProfiles$</code> (<code>perfis.json</code>) has no component either.</li>
-        <li>Each changed day's numbers (pulse) are kept in its history manifest, but no screen uses them yet (statistics screens cut on 21 Oct 2026).</li>
+        <li><code>DerivedService.agendaProfiles$</code> (<code>agenda/perfis.json</code>) has no component.</li>
+        <li>No screen reads <code>history.json</code> or the day's numbers (pulse) kept in each history manifest; the Histórico tab lists <code>archive.json</code> only.</li>
+        <li>The committed <code>contratos/*.json</code> files are no longer written and nothing reads them; they leave git with the next data commit.</li>
         <li>RTRI and the meetings lists of Lei 5-A/2026 are not published; the catalogue watch only notices a new dataset.</li>
         <li>Influence is not joined to money: no official key is shared, and names are never matched.</li>
         <li>Licences of PRR, PT2030 and SIOE are not cleared; to settle before selling, not before the free site.</li>
@@ -296,13 +294,14 @@ html.mapfull .tools { display: none; }
 
     <section class="card">
       <div class="kicker">Pages</div>
-      <h2>The five data-flow pages</h2>
+      <h2>The data-flow pages</h2>
       <ul class="plain">
           <li><b>Overview: every source, every step</b> (this page)</li>
           <li><a href="parlamento.html">Parlamento: votes, parties, deputies</a></li>
           <li><a href="dinheiro.html">Dinheiro: budget, contracts, funds, tenders</a></li>
           <li><a href="influencia.html">Influência: hearings, opinions, EU register</a></li>
           <li><a href="job-diario.html">Run and deploy: receipts, archive, Worker</a></li>
+          <li><a href="percurso-lei.html">Route of a Law</a> · <a href="data-flow.html">Sources to screen</a></li>
       </ul>
     </section>
 <!-- /@@CARDS -->
@@ -314,931 +313,1151 @@ html.mapfull .tools { display: none; }
   <div id="tipbody"></div>
 </div>
 
-<!-- @@FLOW -->
-<script id="flow-data">
-const FLOW = {
- "repoRoot": "c:/repos/relator",
- "zones": [
-  {
-   "atLane": 3,
-   "left": "BUILD · daily job",
-   "right": "BROWSER · static site"
-  }
- ],
- "lanes": [
-  {
-   "id": "src",
-   "name": "Official sources"
-  },
-  {
-   "id": "scr",
-   "name": "tools/ · run.mjs steps 1–12"
-  },
-  {
-   "id": "out",
-   "name": "web/public/ · files, R2"
-  },
-  {
-   "id": "site",
-   "name": "web/src/app/ · screens"
-  }
- ],
- "nodes": [
-  {
-   "id": "ar",
-   "type": "ext",
-   "lane": "src",
-   "row": 0,
-   "t": "parlamento.pt · 6 open-data files + glossary",
-   "s": "Base, Órgãos, Iniciativas, Bio, Atividade, Requerimentos",
-   "tip": "<p>Six JSON datasets found through the open-data folder pages (the newest legislature, never typed by hand), plus the Assembleia's glossary page. The 96 MB Iniciativas file is also read by the budget and influence steps. Details and parsing rules: <a href=\"parlamento.html\">Parlamento<\/a>.<\/p>",
-   "start": true,
-   "links": [
-    [
-     "Parlamento page",
-     "parlamento.html"
+<!-- @@FLOW --><script id="flow-data">
+const FLOW =  {
+  "repoRoot": "c:/repos/relator",
+  "zones": [
+   {
+    "atLane": 3,
+    "left": "BUILD · daily job",
+    "right": "BROWSER · static site"
+   }
+  ],
+  "lanes": [
+   {
+    "id": "src",
+    "name": "Official sources"
+   },
+   {
+    "id": "scr",
+    "name": "tools/ · run.mjs steps 1–12 · job"
+   },
+   {
+    "id": "out",
+    "name": "web/public/ · files, R2, deploy"
+   },
+   {
+    "id": "site",
+    "name": "web/src/app/ · screens"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "ar",
+    "type": "ext",
+    "lane": "src",
+    "row": 0,
+    "t": "parlamento.pt · 6 open-data files + glossary",
+    "s": "Base, Órgãos, Iniciativas, Bio, Atividade, Requerimentos",
+    "tip": "<p>Six JSON datasets found through the open-data folder pages (the newest legislature, never typed by hand), plus the Assembleia's glossary page. The Iniciativas file (about 100 MB) is also read by the votes, budget, influence and AI-summary steps; Atividade by the deputies step. Details and parsing rules: <a href=\"parlamento.html\">Parlamento</a>.</p>",
+    "start": true,
+    "links": [
+     [
+      "Parlamento page",
+      "parlamento.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "tc",
-   "type": "ext",
-   "lane": "src",
-   "row": 1,
-   "t": "Tribunal Constitucional · partidos.html",
-   "s": "party register + logos",
-   "tip": "<p>The legal register of parties (24 today) and their logos, scraped from HTML. Joined with Parliament's groups to say which registered parties have seats. See <a href=\"parlamento.html\">Parlamento<\/a>.<\/p>",
-   "links": [
-    [
-     "Parlamento page",
-     "parlamento.html"
+   },
+   {
+    "id": "tc",
+    "type": "ext",
+    "lane": "src",
+    "row": 1,
+    "t": "Tribunal Constitucional · partidos.html",
+    "s": "party register + logos",
+    "tip": "<p>The legal register of parties (24 in the data today) and their logos, scraped from HTML. Joined with Parliament's groups to say which registered parties have seats. The TC refuses GitHub's runners most mornings: the step then reads its last copy (<code>fetchOrKept</code>) and the job only warns until that copy is 7 days old. See <a href=\"parlamento.html\">Parlamento</a>.</p>",
+    "links": [
+     [
+      "Parlamento page",
+      "parlamento.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "dgo",
-   "type": "ext",
-   "lane": "src",
-   "row": 2,
-   "t": "dados.gov.pt · Entidade Orçamental + Eurostat",
-   "s": "OE, CGE, monthly execution (.xls) · COFOG",
-   "tip": "<p>The State Budget by functional classification: approved, spent, monthly execution; plus Eurostat's COFOG groups and a few frozen copies of past budgets kept in <code>tools/frozen/<\/code>. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
+   },
+   {
+    "id": "dgo",
+    "type": "ext",
+    "lane": "src",
+    "row": 2,
+    "t": "dados.gov.pt · Entidade Orçamental + Eurostat",
+    "s": "OE, CGE, monthly execution (.xls) · COFOG",
+    "tip": "<p>The State Budget by functional classification: approved, spent, monthly execution; plus Eurostat's COFOG groups and a few frozen copies of past budgets kept in <code>tools/frozen/</code>. See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "daoe",
-   "type": "ext",
-   "lane": "src",
-   "row": 3,
-   "t": "parlamento.pt · DAOE",
-   "s": "State Budget amendments per party",
-   "tip": "<p>Parliament's \"Orçamento do Estado\" dataset: every amendment, who proposed it, its state and each group's vote. No euro amounts. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
+   },
+   {
+    "id": "daoe",
+    "type": "ext",
+    "lane": "src",
+    "row": 3,
+    "t": "parlamento.pt · DAOE",
+    "s": "every State Budget amendment, with its votes",
+    "tip": "<p>Parliament's \"Orçamento do Estado\" dataset: every amendment (approved, rejected, withdrawn, never voted), who proposed it, its type and state, each group's vote and the avocation requests. No euro amounts: those are only in each PDF. See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "change": "changed",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "base",
-   "type": "ext",
-   "lane": "src",
-   "row": 4,
-   "t": "dados.gov.pt · Portal BASE (IMPIC)",
-   "s": "contracts · modifications · tender notices",
-   "tip": "<p>Three pinned datasets: every public contract (zip per year, 35–55 MB), contract modifications, and tender notices. The same zips feed the yearly totals and the 60 225 derived pages. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
+   },
+   {
+    "id": "base",
+    "type": "ext",
+    "lane": "src",
+    "row": 4,
+    "t": "dados.gov.pt · Portal BASE (IMPIC)",
+    "s": "contracts · modifications · tender notices",
+    "tip": "<p>Three pinned datasets: every public contract (zip per year, 2022 to 2026), contract modifications (every contract year since 1 Nov), and tender notices. The contract zips were republished in a new shape on 8 Nov 2026 (parties as objects, <code>CPV</code> as a list, the award criterion per lot); <code>lib/base.mjs</code> reads both shapes and stops on a third. See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "change": "changed",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "funds",
-   "type": "ext",
-   "lane": "src",
-   "row": 5,
-   "t": "PRR + PT2030 workbooks",
-   "s": "EU funds · .xlsx · Recuperar Portugal, AD&C",
-   "tip": "<p>The Recovery Plan (782k entity rows, 387k projects) and the PT2030 operations (24.5k). Streamed because the entity sheet is over 300 MB of XML. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
+   },
+   {
+    "id": "funds",
+    "type": "ext",
+    "lane": "src",
+    "row": 5,
+    "t": "PRR + PT2030 workbooks",
+    "s": "EU funds · .xlsx · Recuperar Portugal, AD&C",
+    "tip": "<p>The Recovery Plan (entity rows and projects, now with project dates, amounts, loans and the head-office concelho) and the PT2030 operations (now with eligible cost executed). Streamed row by row because the entity sheet is over 300 MB of XML. See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "change": "changed",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "sioe",
-   "type": "ext",
-   "lane": "src",
-   "row": 6,
-   "t": "SIOE (DGAEP) + CNE",
-   "s": "public bodies register · election dates",
-   "tip": "<p>SIOE gives each public body its ministry and subsector (no raw copy kept: personal data). CNE gives local-election dates for one Barómetro figure. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
+   },
+   {
+    "id": "sioe",
+    "type": "ext",
+    "lane": "src",
+    "row": 6,
+    "t": "SIOE (DGAEP) + CNE",
+    "s": "public bodies register · election dates",
+    "tip": "<p>SIOE gives each public body its ministry and subsector (no raw copy kept: personal data; a body given as extinct or inactive is linked to no ministry). CNE gives local-election dates for one Barómetro figure (B15). See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "arinf",
-   "type": "ext",
-   "lane": "src",
-   "row": 7,
-   "t": "parlamento.pt · Atividades + Diplomas + catalogue",
-   "s": "hearings · diplomas · DadosAbertos.aspx",
-   "tip": "<p>Committee hearings and audiences, the approved diplomas (laws as published) and Parliament's open-data catalogue page, watched for new datasets. See <a href=\"influencia.html\">Influência<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Influência page",
-     "influencia.html"
+   },
+   {
+    "id": "arinf",
+    "type": "ext",
+    "lane": "src",
+    "row": 7,
+    "t": "parlamento.pt · Atividades + Diplomas + catalogue",
+    "s": "hearings · reports · diplomas · DadosAbertos.aspx",
+    "tip": "<p>Committee hearings and audiences, the plenary activity (motions, elections to bodies, the Government programme), the yearly State-account reports (Conta Geral do Estado, with the vote), the approved diplomas (laws as published) and Parliament's open-data catalogue page, watched for new datasets. See <a href=\"influencia.html\">Influência</a>.</p>",
+    "change": "changed",
+    "links": [
+     [
+      "Influência page",
+      "influencia.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "euxml",
-   "type": "ext",
-   "lane": "src",
-   "row": 8,
-   "t": "EU Transparency Register",
-   "s": "118 MB XML · Portuguese entries only",
-   "tip": "<p>The Brussels lobbying register; only the 268 entries with a head office in Portugal are kept, and personal fields are dropped by rule. See <a href=\"influencia.html\">Influência<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Influência page",
-     "influencia.html"
+   },
+   {
+    "id": "euxml",
+    "type": "ext",
+    "lane": "src",
+    "row": 8,
+    "t": "EU Transparency Register",
+    "s": "118 MB XML · Portuguese entries only",
+    "tip": "<p>The Brussels lobbying register; only the entries with a head office in Portugal are kept (about 270), and personal fields are dropped by rule. See <a href=\"influencia.html\">Influência</a>.</p>",
+    "links": [
+     [
+      "Influência page",
+      "influencia.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "parties",
-   "type": "script",
-   "lane": "scr",
-   "row": 0,
-   "t": "parties.mjs · votes.mjs",
-   "s": "steps 1–2 · required",
-   "tip": "<p>Step 1 builds <code>parties.json<\/code>, <code>logos/<\/code> and <code>deputies.json<\/code>; step 2 reads every first-reading vote and places each initiative on its route (<code>lib/stages.mjs<\/code>): <code>votes.json<\/code>, <code>activity.json<\/code>, <code>percurso.json<\/code>. Every later step that needs party codes reads these two outputs of the same run.<\/p>",
-   "src": "tools/run.mjs:49",
-   "links": [
-    [
-     "Parlamento page",
-     "parlamento.html"
+   },
+   {
+    "id": "artext",
+    "type": "ext",
+    "lane": "src",
+    "row": 9,
+    "t": "parlamento.pt · law text PDFs",
+    "s": "IniLinkTexto of each initiative · a PDF even when the link says .docx",
+    "tip": "<p>The official text of each initiative (law, resolution, deliberation, inquiry, review), at the link the Iniciativas file gives. Downloaded only when the link is new or changed; the receipt is <code>ar-texto-&lt;id&gt;</code>. Texts over 100 pages are not summarised; these copies are not sent to R2.</p>",
+    "change": "new"
+   },
+   {
+    "id": "anth",
+    "type": "ext",
+    "lane": "src",
+    "row": 10,
+    "t": "Anthropic API · Messages / Message Batches",
+    "s": "model claude-haiku-5-5 · key ANTHROPIC_RELATOR_API_KEY",
+    "tip": "<p>Writes the plain-language summary of each law text. The PDF travels as base64 with a fixed prompt (<code>PROMPT_VERSION</code> in <code>lib/resumos.mjs</code>). Daily runs call it live for at most 300 new texts and about 3 USD; the first fill uses one Message Batch at half price. A missing key, no credit, a rate limit or an outage is a warning, never a failed step. The key is a GitHub secret handed to this one step only.</p>",
+    "change": "new"
+   },
+   {
+    "id": "parties",
+    "type": "script",
+    "lane": "scr",
+    "row": 0,
+    "t": "parties.mjs · votes.mjs",
+    "s": "steps 1–2 · required",
+    "tip": "<p>Step 1 builds <code>parties.json</code>, <code>logos/</code> and <code>deputies.json</code>; step 2 reads every first-reading vote and places each initiative on its route (<code>lib/stages.mjs</code>): <code>votes.json</code>, <code>activity.json</code>, <code>percurso.json</code>. Percurso now also carries each phase's committee votes, the rapporteurs and the initiatives debated together (<code>lib/initiative-links.mjs</code>). Later steps read these outputs of the same run.</p>",
+    "src": "tools/run.mjs:53",
+    "change": "changed",
+    "links": [
+     [
+      "Parlamento page",
+      "parlamento.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "budget",
-   "type": "script",
-   "lane": "scr",
-   "row": 1,
-   "t": "budget.mjs · amendments.mjs",
-   "s": "steps 3–4 · optional · daily",
-   "tip": "<p>Budget by area with each party's vote (reads <code>parties.json<\/code> and <code>votes.json<\/code>), then the amendments by party. Optional: a failure keeps yesterday's file.<\/p>",
-   "change": "new",
-   "src": "tools/run.mjs:51",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
+   },
+   {
+    "id": "budget",
+    "type": "script",
+    "lane": "scr",
+    "row": 1,
+    "t": "budget.mjs · amendments.mjs",
+    "s": "steps 3–4 · optional · daily",
+    "tip": "<p>Budget by area with each party's vote (reads <code>parties.json</code> and <code>votes.json</code>) and each year's State account as Parliament voted it (<code>lib/accounts.mjs</code>, <code>lib/vote-line.mjs</code>); then every amendment by party, state and vote. Optional: a failure keeps yesterday's files.</p>",
+    "change": "changed",
+    "src": "tools/run.mjs:55",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "contracts",
-   "type": "script",
-   "lane": "scr",
-   "row": 2,
-   "t": "contracts.mjs · derived.mjs",
-   "s": "steps 5–6 · optional · monthly",
-   "tip": "<p>Yearly totals of BASE contracts, then the big monthly build of the Barómetro, entity pages, Agenda, markets, ministries, municípios and EU funds into <code>web/public/derived/<\/code>. Both exit with code 3 (\"nothing new\") until the month changes or the cache key misses.<\/p>",
-   "change": "new",
-   "src": "tools/run.mjs:58",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
+   },
+   {
+    "id": "contracts",
+    "type": "script",
+    "lane": "scr",
+    "row": 2,
+    "t": "derived.mjs",
+    "s": "step 5 · optional · monthly",
+    "tip": "<p>The big monthly build from the Portal BASE zips, the EU-fund workbooks and SIOE: Barómetro (B1–B16), entity pages, Agenda and its panel, markets, ministries, municípios and EU funds, into <code>web/public/derived/</code>. It replaced <code>contracts.mjs</code>, retired on 1 Nov 2026 (nothing read the yearly totals). Exits with code 3 (\"nothing new\") while the cache key still matches; <code>DERIVED_RULES_VERSION</code> (14) is part of that key. Only <code>derived-sources.json</code> (the zips' receipts) goes to the data folder.</p>",
+    "change": "changed",
+    "src": "tools/run.mjs:59",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "concursos",
-   "type": "script",
-   "lane": "scr",
-   "row": 3,
-   "t": "concursos.mjs",
-   "s": "step 7 · optional · daily",
-   "tip": "<p>Open tenders for the Mercado screen, rebuilt daily because deadlines are days away. Runs after <code>derived.mjs<\/code> to link buyers to their entity pages.<\/p>",
-   "change": "new",
-   "src": "tools/run.mjs:60",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
+   },
+   {
+    "id": "concursos",
+    "type": "script",
+    "lane": "scr",
+    "row": 3,
+    "t": "concursos.mjs",
+    "s": "step 6 · optional · daily",
+    "tip": "<p>Open tenders for the Mercado screen, rebuilt daily because deadlines are days away, with the days allowed for proposals and the median per buyer (rule T8). Runs after <code>derived.mjs</code> to link buyers to their entity pages. Reads the notice export of November 2026 (<code>yyyy-mm-dd</code> dates, lots as objects).</p>",
+    "change": "changed",
+    "src": "tools/run.mjs:61",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "small",
-   "type": "script",
-   "lane": "scr",
-   "row": 4,
-   "t": "summary · glossary · deputies-activity",
-   "s": "steps 8–10 · required",
-   "tip": "<p>The home numbers (no download), the 129 official glossary terms, and one file per deputy with the shared initiatives, questions and counts.<\/p>",
-   "src": "tools/run.mjs:61",
-   "links": [
-    [
-     "Parlamento page",
-     "parlamento.html"
+   },
+   {
+    "id": "small",
+    "type": "script",
+    "lane": "scr",
+    "row": 4,
+    "t": "summary · glossary · deputies-activity",
+    "s": "steps 7–9 · required",
+    "tip": "<p>The home numbers (no download), the official glossary terms, and one file per deputy with the shared initiatives, questions and counts. The deputies step also writes <code>respostas.json</code> (how each recipient answered the questions) and <code>respostas-documentos.json</code> (the answer PDFs).</p>",
+    "change": "changed",
+    "src": "tools/run.mjs:62",
+    "links": [
+     [
+      "Parlamento page",
+      "parlamento.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "influence",
-   "type": "script",
-   "lane": "scr",
-   "row": 5,
-   "t": "influence.mjs · eu-register.mjs",
-   "s": "steps 11–12 · optional · daily",
-   "tip": "<p>Hearings, audiences, opinions, consultations, the outcome of each law (documents, votes, diploma), the catalogue watch, and the EU register. Reads <code>parties.json<\/code> of the same run.<\/p>",
-   "change": "changed",
-   "src": "tools/run.mjs:66",
-   "links": [
-    [
-     "Influência page",
-     "influencia.html"
+   },
+   {
+    "id": "influence",
+    "type": "script",
+    "lane": "scr",
+    "row": 5,
+    "t": "influence.mjs · eu-register.mjs",
+    "s": "steps 10–11 · optional · daily",
+    "tip": "<p>Hearings, audiences, opinions, consultations, the outcome of each law (documents, votes, diploma), the catalogue watch, and from the same Atividades download <code>plenario.json</code> (motions, elections to bodies); then the EU register. Reads <code>parties.json</code> of the same run.</p>",
+    "change": "changed",
+    "src": "tools/run.mjs:65",
+    "links": [
+     [
+      "Influência page",
+      "influencia.html"
+     ]
     ]
-   ]
-  },
-  {
-   "id": "run",
-   "type": "script",
-   "lane": "scr",
-   "row": 7,
-   "t": "run.mjs",
-   "s": "all required steps pass, or nothing is published",
-   "tip": "<p>The frame around the twelve scripts: staging in <code>.data-next/<\/code>, optional steps keep the old copy on failure, flags are gathered, every receipt is checked, and <code>web/public/data<\/code> is replaced in one move. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
-   "rel": [
-    "parties",
-    "budget",
-    "contracts",
-    "concursos",
-    "small",
-    "influence"
+   },
+   {
+    "id": "resumos",
+    "type": "script",
+    "lane": "scr",
+    "row": 6,
+    "t": "resumos.mjs",
+    "s": "step 12 · optional · last · AI",
+    "tip": "<p>Plain-language summaries of the official law texts, made by AI and checked in code (<code>lib/resumos.mjs</code>: sentence count and length, a page citation on every sentence, every number found in the cited excerpt, no notes to self). Incremental: a summary whose text link is unchanged is kept; only new or replaced texts are downloaded and sent. Each paid answer is saved at once in <code>.resumos-cache</code>, which the job keeps across runs. Last on purpose: nothing reads it. The only step that gets <code>ANTHROPIC_RELATOR_API_KEY</code>; <code>run.mjs</code> removes it from every other step.</p>",
+    "change": "new",
+    "src": "tools/run.mjs:69"
+   },
+   {
+    "id": "official",
+    "type": "cs",
+    "lane": "scr",
+    "row": 7,
+    "t": "lib/official.mjs",
+    "s": "download · receipts · fetchOrKept · UNREACHABLE",
+    "tip": "<p>Shared by every step. Finds the current legislature, downloads (retries; a site that refused every try is not asked again for 3 minutes), keeps the raw copy named by its hash and builds the receipt behind every value (<code>fact()</code>). <code>fetchOrKept</code>: when a site cannot be reached, the step reads the last copy the published data cites (raw/, else the R2 archive), checks its SHA-256 and cites its own download date; later steps of the run use the same copy. Exit code 4 (<code>UNREACHABLE</code>) when there is no copy.</p>",
+    "rel": [
+     "parties",
+     "budget",
+     "contracts",
+     "concursos",
+     "small",
+     "influence",
+     "resumos"
+    ],
+    "change": "changed",
+    "src": "tools/lib/official.mjs:311"
+   },
+   {
+    "id": "run",
+    "type": "script",
+    "lane": "scr",
+    "row": 8,
+    "t": "run.mjs",
+    "s": "required steps pass, or nothing is published",
+    "tip": "<p>The frame around the twelve scripts: staging in <code>.data-next/</code>, each URL downloaded once per run, a failed optional step keeps its published outputs (<code>outputs</code> in <code>STEPS</code>) and is listed in <code>.data-skipped.md</code>, flags gathered into <code>flags.json</code> and <code>.data-flags.md</code>, every receipt and one legislature checked, and <code>web/public/data</code> replaced in one move. A source read from a copy older than 7 days turns the job red. See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
+    "rel": [
+     "parties",
+     "budget",
+     "contracts",
+     "concursos",
+     "small",
+     "influence",
+     "resumos"
+    ],
+    "change": "changed",
+    "src": "tools/run.mjs:52",
+    "links": [
+     [
+      "Run and deploy page",
+      "job-diario.html"
+     ]
+    ]
+   },
+   {
+    "id": "job",
+    "type": "config",
+    "lane": "scr",
+    "row": 9,
+    "t": "deploy-prod.yml",
+    "s": "daily 05:00 + 13:00 UTC · release · by hand",
+    "tip": "<p>Tests (<code>npm test</code>), the derived cache key, <code>npm run data</code> (run.mjs, then archive.mjs), history, commit only if the data changed, a check that <code>derived/</code> exists, build, <code>wrangler deploy</code>, reports and a Healthchecks ping. The 13:00 run picks up whatever stayed on yesterday's copy. By-hand inputs: accept a data drop, skip data, rebuild the archive, first AI fill. <code>deploy-master.yml</code> builds the TEST site from <code>master</code>, copies <code>resumos.json</code> from relator.pt instead of calling the API, and never refreshes data. See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
+    "change": "changed",
+    "src": ".github/workflows/deploy-prod.yml:12",
+    "links": [
+     [
+      "Run and deploy page",
+      "job-diario.html"
+     ]
+    ]
+   },
+   {
+    "id": "dkey",
+    "type": "script",
+    "lane": "scr",
+    "row": 10,
+    "t": "derived-key.mjs · Actions cache",
+    "s": "key derived-v14-<month> · restore-keys",
+    "tip": "<p>The key of the monthly cache of <code>web/public/derived</code> (about 240 MB, never committed): rules version plus the month. A hit downloads nothing; a miss rebuilds. <code>restore-keys: derived-v</code> starts from the newest older entry, so if the rebuild fails the last good pages are still there. The job then checks <code>derived/index.json</code> and <code>barometro.json</code> exist and stops before the build if not: no deploy is better than a site without company pages (QA, 8 Nov 2026).</p>",
+    "change": "new",
+    "src": "tools/derived-key.mjs:14"
+   },
+   {
+    "id": "archive",
+    "type": "script",
+    "lane": "scr",
+    "row": 11,
+    "t": "archive.mjs · history.mjs",
+    "s": "official files + ready JSON → R2",
+    "tip": "<p><code>archive.mjs</code>: every new official file goes to the locked R2 bucket by its SHA-256, create-only, and is read back. <code>history.mjs</code>: on a day the data changed, the files worth looking back at (<code>lib/history-files.mjs</code>) are stored once each by fingerprint under <code>history/files/</code>, and the day's manifest with its numbers (<code>lib/pulse.mjs</code>) at <code>history/&lt;date&gt;.json</code>. A failed history step does not stop the deploy. See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
+    "change": "changed",
+    "src": "tools/archive.mjs:41",
+    "links": [
+     [
+      "Run and deploy page",
+      "job-diario.html"
+     ]
+    ]
+   },
+   {
+    "id": "build",
+    "type": "script",
+    "lane": "scr",
+    "row": 12,
+    "t": "ng build · sitemap.mjs · prerender.mjs",
+    "s": "web/package.json \"build\" · no download",
+    "tip": "<p>After the Angular build, <code>sitemap.mjs</code> lists the public pages and <code>prerender.mjs</code> writes each one as its own HTML file with its real title, description and main facts (every party, deputy, vote and initiative, the sections and the 10 000 biggest companies and bodies, with the AI summary when there is one), so crawlers that do not run JavaScript read it. Also <code>llms.txt</code>. Fails loudly on a data file with a new shape, a page with no text or too many files (Cloudflare's 20 000-file limit).</p>",
+    "change": "new",
+    "src": "tools/prerender.mjs:29"
+   },
+   {
+    "id": "pdata",
+    "type": "file",
+    "lane": "out",
+    "row": 0,
+    "t": "parties · votes · activity · percurso · summary · deputados/ · glossary",
+    "s": "JSON · committed",
+    "tip": "<p>Parliament's outputs: <code>parties.json</code>, <code>deputies.json</code> (230 deputies), <code>votes.json</code> (about 1 240 first-reading votes), <code>activity.json</code>, <code>percurso.json</code> (every phase, committee vote and rapporteur of about 2 360 initiatives), <code>summary.json</code>, <code>glossary.json</code> and <code>deputados/</code> (one file per deputy plus <code>counts.json</code>, <code>shared.json</code>, <code>respostas.json</code>, <code>respostas-documentos.json</code>). <code>flags.json</code> holds the values published with a notice.</p>",
+    "change": "changed",
+    "links": [
+     [
+      "Parlamento page",
+      "parlamento.html"
+     ]
+    ]
+   },
+   {
+    "id": "bud",
+    "type": "file",
+    "lane": "out",
+    "row": 1,
+    "t": "budget.json · orcamento-alteracoes.json",
+    "s": "committed · plus orcamento-alteracoes/<year>.json",
+    "tip": "<p>The State Budget by area, years and party votes (with each State account's vote), and the amendments by party and official state. The amendments that were not approved sit in compact <code>orcamento-alteracoes/&lt;year&gt;.json</code> files that the site loads only when a list opens.</p>",
+    "change": "changed",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
+    ]
+   },
+   {
+    "id": "contr",
+    "type": "file",
+    "lane": "out",
+    "row": 2,
+    "t": "concursos.json",
+    "s": "open tenders · committed",
+    "tip": "<p>The open tenders for the Mercado screen, with the days for proposals and the medians per buyer. The old <code>contratos/&lt;year&gt;.json</code> yearly totals are no longer written (retired 1 Nov 2026); the committed copies disappear with the next data commit.</p>",
+    "change": "changed",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
+    ]
+   },
+   {
+    "id": "derived",
+    "type": "file",
+    "lane": "out",
+    "row": 3,
+    "t": "web/public/derived/",
+    "s": "about 240 MB · NOT committed",
+    "tip": "<p><code>barometro.json</code>, <code>categorias.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>, <code>fundos.json</code>, <code>index.json</code>, the entity lists (<code>entidades-lista.json</code>, <code>entidades-top.json</code>, <code>entidades-index.json</code>), about 1 000 entity shards in <code>entidades/</code> (20 003 companies and bodies) and <code>agenda/</code> (<code>index.json</code>, <code>painel.json</code>, <code>perfis.json</code>, a file per district). Lives in the Actions cache and ships inside the built site; only <code>derived-sources.json</code> goes into the data folder so the zips get archived.</p>",
+    "change": "changed",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
+    ]
+   },
+   {
+    "id": "infl",
+    "type": "file",
+    "lane": "out",
+    "row": 5,
+    "t": "influencia.json · plenario.json · registo-ue.json",
+    "s": "committed",
+    "tip": "<p><code>influencia.json</code>: about 990 hearings, 250 audiences, 230 opinion rows, 85 consultations, the outcome of each law and the catalogue watch. <code>plenario.json</code> (new): motions and elections to bodies, for the Votações screen. <code>registo-ue.json</code>: about 270 Portuguese EU-register rows.</p>",
+    "change": "changed",
+    "links": [
+     [
+      "Influência page",
+      "influencia.html"
+     ]
+    ]
+   },
+   {
+    "id": "res",
+    "type": "file",
+    "lane": "out",
+    "row": 6,
+    "t": "resumos.json",
+    "s": "AI summaries · committed · 3.4 MB",
+    "tip": "<p>One entry per initiative with an official text: the summary sentences, the model and prompt version that wrote them, and a receipt for the text. A failed check is stored as failed, without text, so the same bytes are not paid for twice. A summary is shown on the site with a notice that an AI wrote it from the official PDF. Only the live job writes it; the test site copies it.</p>",
+    "change": "new"
+   },
+   {
+    "id": "raw",
+    "type": "file",
+    "lane": "out",
+    "row": 7,
+    "t": "raw/ · archive.json · history.json",
+    "s": "hash-named copies · SHA-256 → address",
+    "tip": "<p>Byte-for-byte copies of every official file used (local, not committed), the index <code>archive.json</code> from SHA-256 to its permanent address, and <code>history.json</code> listing the saved days. The site reads <code>archive.json</code> only; no screen reads <code>history.json</code> yet.</p>",
+    "links": [
+     [
+      "Run and deploy page",
+      "job-diario.html"
+     ]
+    ]
+   },
+   {
+    "id": "r2",
+    "type": "ext",
+    "lane": "out",
+    "row": 9,
+    "t": "R2 · relator-arquivo",
+    "s": "arquivo.relator.pt · locked, create-only",
+    "tip": "<p>The permanent copy: <code>original/&lt;date&gt;/…</code> for the official files and <code>history/</code> for the kept files (<code>history/files/&lt;sha256&gt;.json</code>) and each day's manifest and numbers. A lock means nothing can be replaced or deleted. \"A nossa cópia\" links in the receipt panel point here.</p>",
+    "links": [
+     [
+      "Run and deploy page",
+      "job-diario.html"
+     ]
+    ]
+   },
+   {
+    "id": "seo",
+    "type": "file",
+    "lane": "out",
+    "row": 10,
+    "t": "web/dist · prerendered .html · sitemap.xml · llms.txt",
+    "s": "the built site · not committed",
+    "tip": "<p>The static site that gets deployed: the Angular bundle, <code>data/</code> and <code>derived/</code>, plus one HTML file per public page (<code>partido/psd.html</code> is served at <code>/partido/psd</code>), <code>sitemap.xml</code> and <code>llms.txt</code>. Any other address still gets the app's own <code>index.html</code>.</p>",
+    "change": "new"
+   },
+   {
+    "id": "cf",
+    "type": "ext",
+    "lane": "out",
+    "row": 11,
+    "t": "Cloudflare Workers · relator.pt",
+    "s": "static assets + /api/* Worker",
+    "tip": "<p>Serves the built site (<code>wrangler.jsonc</code> assets) and runs code only for <code>/api/*</code> (<code>run_worker_first</code>). No database. See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
+    "src": "wrangler.jsonc:6",
+    "links": [
+     [
+      "Run and deploy page",
+      "job-diario.html"
+     ]
+    ]
+   },
+   {
+    "id": "sparl",
+    "type": "ui",
+    "lane": "site",
+    "row": 0,
+    "t": "Parlamento · /parlamento",
+    "s": "partidos · deputados · votações · iniciativas",
+    "tip": "<p>The hub and its screens with their detail pages. Each initiative shows its route (Percurso, with committee votes, rapporteurs and joint initiatives), the law's outcome and, when there is one, the AI summary; Votações also lists motions and elections from <code>plenario.json</code>; a deputy page shows how each recipient answered the questions. See <a href=\"parlamento.html\">Parlamento</a>.</p>",
+    "change": "changed",
+    "src": "web/src/app/app.routes.ts:72",
+    "links": [
+     [
+      "Parlamento page",
+      "parlamento.html"
+     ]
+    ]
+   },
+   {
+    "id": "sgame",
+    "type": "ui",
+    "lane": "site",
+    "row": 1,
+    "t": "Vota tu · /vota-tu",
+    "s": "three games · answers stay in the browser",
+    "tip": "<p>Funil, Cartas and Cegas over the first-reading votes of <code>votes.json</code>. No answer leaves the browser.</p>",
+    "src": "web/src/app/app.routes.ts:59",
+    "links": [
+     [
+      "Parlamento page",
+      "parlamento.html"
+     ]
+    ]
+   },
+   {
+    "id": "sorc",
+    "type": "ui",
+    "lane": "site",
+    "row": 2,
+    "t": "Orçamento · /orcamento",
+    "s": "areas, execution, party votes, amendments",
+    "tip": "<p>Where each euro of the State Budget goes and who approved it, with every amendment and its votes. See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "change": "changed",
+    "src": "web/src/app/app.routes.ts:97",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
+    ]
+   },
+   {
+    "id": "sfin",
+    "type": "ui",
+    "lane": "site",
+    "row": 3,
+    "t": "Finanças · /financas · /contratos · /entidades · /entidade/:nif",
+    "s": "hub · one Contratos screen with 4 lists · every company and body",
+    "tip": "<p>The Finanças hub; Contratos as one screen with four lists (ministries, markets, municípios, categories; the old addresses redirect); the Entidades list; and one page for each of 20 003 companies and public bodies. See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "change": "changed",
+    "src": "web/src/app/app.routes.ts:103",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
+    ]
+   },
+   {
+    "id": "smerc",
+    "type": "ui",
+    "lane": "site",
+    "row": 4,
+    "t": "Oportunidades · Concorrência · /mercado · /concorrencia",
+    "s": "contracts ending soon + open tenders · Barómetro",
+    "tip": "<p><code>/mercado</code> (the Painel): contracts ending within a year, filtered by district, category and kind, next to the open tenders. <code>/concorrencia</code>: the competition Barómetro (also embeddable per figure at <code>/barometro/embed/:id</code>). See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "change": "changed",
+    "src": "web/src/app/app.routes.ts:128",
+    "links": [
+     [
+      "Dinheiro page",
+      "dinheiro.html"
+     ]
+    ]
+   },
+   {
+    "id": "sinf",
+    "type": "ui",
+    "lane": "site",
+    "row": 5,
+    "t": "Influência · /influencia",
+    "s": "audiências · audições · leis · em discussão · lei do lobby · registo UE",
+    "tip": "<p>Who Parliament hears about each law, what changed in committee, the law's outcome, what is still under discussion (opinions and consultations), the lobbying law's calendar and the EU register. See <a href=\"influencia.html\">Influência</a>.</p>",
+    "change": "changed",
+    "src": "web/src/app/app.routes.ts:165",
+    "links": [
+     [
+      "Influência page",
+      "influencia.html"
+     ]
+    ]
+   },
+   {
+    "id": "shome",
+    "type": "ui",
+    "lane": "site",
+    "row": 6,
+    "t": "Home · /procurar",
+    "s": "the three layers · search",
+    "tip": "<p>The home page reads Parliament, budget and influence in one place (<code>summary.json</code>, parties, the influence feed); search covers parties, deputies, votes and entities.</p>",
+    "change": "changed",
+    "src": "web/src/app/app.routes.ts:223",
+    "links": [
+     [
+      "Parlamento page",
+      "parlamento.html"
+     ]
+    ]
+   },
+   {
+    "id": "sfollow",
+    "type": "ui",
+    "lane": "site",
+    "row": 7,
+    "t": "Acompanhar · Temas · Seguir",
+    "s": "/acompanhar · /temas · /tema/:key · /seguir",
+    "tip": "<p>Acompanhar is the landing page of everything to follow. Temas: six themes, each a saved filter over votes, influence, budget and ministries (<code>core/themes.ts</code>); a theme opens at <code>/tema/:key</code> and fixes the theme on nine screens (<code>/tema/:key/votacoes</code> …). Seguir keeps followed company NIFs in this browser's <code>localStorage</code> only.</p>",
+    "change": "new",
+    "src": "web/src/app/app.routes.ts:66"
+   },
+   {
+    "id": "sabout",
+    "type": "ui",
+    "lane": "site",
+    "row": 8,
+    "t": "Receipts · Sobre · \"fonte\" chips",
+    "s": "every number opens its source and our copy",
+    "tip": "<p>Every value carries a receipt: the field, the rule, the SHA-256, the official link and, when <code>archive.json</code> lists the hash, our permanent copy on R2. <code>/sobre</code> has four tabs: how it works, the method (<code>/metodologia</code> redirects here), the sources and the Histórico tab (every archived file by day). See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
+    "end": true,
+    "change": "changed",
+    "src": "web/src/app/app.routes.ts:233",
+    "links": [
+     [
+      "Run and deploy page",
+      "job-diario.html"
+     ]
+    ]
+   },
+   {
+    "id": "sworker",
+    "type": "api",
+    "lane": "site",
+    "row": 10,
+    "t": "Worker · POST /api/event · /api/feedback",
+    "s": "counts only · redacted · always 204",
+    "tip": "<p>The only server code. Company pages, search and feedback report a view, a search (only the NIF found), a download, a claim or a feedback line, redacted (e-mails, phones, 9-digit numbers, \"Dr. Name\"), into Analytics Engine. No IP, no cookie, no account. See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
+    "src": "worker/lib.mjs:52",
+    "links": [
+     [
+      "Run and deploy page",
+      "job-diario.html"
+     ]
+    ]
+   }
+  ],
+  "edges": [
+   [
+    "job",
+    "run",
+    "npm run data",
+    {
+     "step": 1,
+     "note": "05:00 or 13:00 UTC, a push to release, or by hand: after the tests the job starts run.mjs."
+    }
    ],
-   "change": "changed",
-   "src": "tools/run.mjs:48",
-   "links": [
-    [
-     "Run and deploy page",
-     "job-diario.html"
-    ]
+   [
+    "job",
+    "dkey",
+    "cache key derived-v14-<month>",
+    {
+     "step": 1
+    }
+   ],
+   [
+    "dkey",
+    "derived",
+    "restored derived/ (or rebuilt on a miss)",
+    {
+     "step": 1
+    }
+   ],
+   [
+    "ar",
+    "parties",
+    "6 datasets + glossary",
+    {
+     "step": 2,
+     "note": "The twelve scripts read their sources in this order: parties, votes, budget, amendments, derived, concursos, summary, glossary, deputies-activity, influence, eu-register, resumos."
+    }
+   ],
+   [
+    "tc",
+    "parties",
+    "register + logos",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "dgo",
+    "budget",
+    ".xls + COFOG",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "daoe",
+    "budget",
+    "amendments + votes",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "arinf",
+    "budget",
+    "Conta Geral do Estado reports",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "base",
+    "contracts",
+    "contract zips, modifications",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "funds",
+    "contracts",
+    "PRR + PT2030",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "sioe",
+    "contracts",
+    "ministry, election dates",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "base",
+    "concursos",
+    "tender notices",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "ar",
+    "small",
+    "Atividade, Requerimentos, glossary",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "arinf",
+    "influence",
+    "hearings, plenary, diplomas, catalogue",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "ar",
+    "influence",
+    "Iniciativas: opinions, consultations",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "euxml",
+    "influence",
+    "Portuguese entries",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "ar",
+    "resumos",
+    "Iniciativas: IniLinkTexto links",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "artext",
+    "resumos",
+    "law text PDFs (new or changed links)",
+    {
+     "step": 2
+    }
+   ],
+   [
+    "anth",
+    "resumos",
+    "summary sentences",
+    {
+     "step": 2,
+     "note": "The PDF goes out as base64 with the prompt; the reply is checked in code before it is kept."
+    }
+   ],
+   [
+    "parties",
+    "pdata",
+    "writeOut",
+    {
+     "step": 3,
+     "note": "Each script writes into .data-next/ and the folder is swapped only if every required step passed."
+    }
+   ],
+   [
+    "small",
+    "pdata",
+    "summary, deputados/, glossary",
+    {
+     "step": 3
+    }
+   ],
+   [
+    "budget",
+    "bud",
+    "budget + amendments",
+    {
+     "step": 3
+    }
+   ],
+   [
+    "contracts",
+    "derived",
+    "derived pages",
+    {
+     "step": 3
+    }
+   ],
+   [
+    "concursos",
+    "contr",
+    "open tenders",
+    {
+     "step": 3
+    }
+   ],
+   [
+    "influence",
+    "infl",
+    "influencia, plenario, registo-ue",
+    {
+     "step": 3
+    }
+   ],
+   [
+    "resumos",
+    "res",
+    "summaries + receipts",
+    {
+     "step": 3
+    }
+   ],
+   [
+    "run",
+    "raw",
+    "hash-named copies",
+    {
+     "step": 4
+    }
+   ],
+   [
+    "raw",
+    "archive",
+    "new copies, SHA-256 checked",
+    {
+     "step": 4
+    }
+   ],
+   [
+    "pdata",
+    "archive",
+    "ready JSON, on days it changed",
+    {
+     "step": 4
+    }
+   ],
+   [
+    "archive",
+    "r2",
+    "original/ and history/",
+    {
+     "step": 5
+    }
+   ],
+   [
+    "job",
+    "build",
+    "ng build, sitemap, prerender",
+    {
+     "step": 6,
+     "note": "Only after the derived pages are confirmed to exist; a failed data step does not stop it (the committed data is put back)."
+    }
+   ],
+   [
+    "build",
+    "seo",
+    "HTML per page, sitemap.xml, llms.txt",
+    {
+     "step": 7
+    }
+   ],
+   [
+    "seo",
+    "cf",
+    "wrangler deploy",
+    {
+     "step": 7,
+     "note": "The site is deployed; the data, derived/ and the Worker go live together."
+    }
+   ],
+   [
+    "pdata",
+    "sparl",
+    "GET once",
+    {
+     "step": 8,
+     "note": "In the browser each screen fetches only the files it needs, once per visit."
+    }
+   ],
+   [
+    "pdata",
+    "sgame",
+    "votes.json",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "pdata",
+    "shome",
+    "summary + parties",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "bud",
+    "sorc",
+    "GET once",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "derived",
+    "sfin",
+    "entity shards, lists, markets",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "derived",
+    "smerc",
+    "painel, agenda, barometro",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "contr",
+    "smerc",
+    "concursos.json",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "infl",
+    "sinf",
+    "GET once",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "infl",
+    "sparl",
+    "law footprint, plenario",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "res",
+    "sparl",
+    "summary on each initiative",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "res",
+    "seo",
+    "summary in the prerendered page",
+    {
+     "step": 7
+    }
+   ],
+   [
+    "derived",
+    "shome",
+    "entity index (search)",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "derived",
+    "sfollow",
+    "tutelas.json, entity index",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "infl",
+    "sfollow",
+    "influencia.json (theme slices)",
+    {
+     "step": 8
+    }
+   ],
+   [
+    "r2",
+    "sabout",
+    "\"A nossa cópia\"",
+    {
+     "step": 9,
+     "note": "A \"fonte\" chip opens the receipt; with archive.json it links to our own permanent copy."
+    }
+   ],
+   [
+    "raw",
+    "sabout",
+    "archive.json",
+    {
+     "step": 9
+    }
+   ],
+   [
+    "cf",
+    "sworker",
+    "/api/* only",
+    {
+     "step": 10,
+     "async": true
+    }
+   ],
+   [
+    "sfin",
+    "sworker",
+    "view, download, feedback, claim",
+    {
+     "step": 10,
+     "async": true
+    }
+   ],
+   [
+    "shome",
+    "sworker",
+    "search (NIF only)",
+    {
+     "step": 10,
+     "async": true
+    }
    ]
-  },
-  {
-   "id": "job",
-   "type": "config",
-   "lane": "scr",
-   "row": 8,
-   "t": "deploy-prod.yml",
-   "s": "daily 05:00 UTC · release · by hand",
-   "tip": "<p>Tests, the derived cache key, <code>npm run data<\/code>, history, commit, build, <code>wrangler deploy<\/code>, reports and a Healthchecks ping. <code>deploy-master.yml<\/code> builds the TEST site from <code>master<\/code> without refreshing data. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
-   "src": ".github/workflows/deploy-prod.yml:16",
-   "links": [
-    [
-     "Run and deploy page",
-     "job-diario.html"
-    ]
-   ]
-  },
-  {
-   "id": "archive",
-   "type": "script",
-   "lane": "scr",
-   "row": 9,
-   "t": "archive.mjs · history.mjs",
-   "s": "official files + ready JSON → R2",
-   "tip": "<p>Every new official file goes to the locked R2 bucket by its SHA-256, create-only, and is read back; on a day the data changed, the files worth looking back at are kept once each under <code>history/files/</code>, and the day's manifest with its numbers (pulse) at <code>history/&lt;date&gt;.json</code>. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
-   "src": "tools/archive.mjs:29",
-   "links": [
-    [
-     "Run and deploy page",
-     "job-diario.html"
-    ]
-   ]
-  },
-  {
-   "id": "pdata",
-   "type": "file",
-   "lane": "out",
-   "row": 0,
-   "t": "parties · votes · activity · percurso · summary · deputados/ · glossary",
-   "s": "~30 MB of JSON · committed",
-   "tip": "<p>Parliament's outputs: <code>parties.json<\/code>, <code>deputies.json<\/code>, <code>votes.json<\/code> (4.7 MB, 1 235 votes), <code>activity.json<\/code>, <code>percurso.json<\/code> (new: every phase and vote of 2 354 initiatives), <code>summary.json<\/code>, <code>deputados/<\/code> (19 MB) and <code>glossary.json<\/code>.<\/p>",
-   "change": "changed",
-   "links": [
-    [
-     "Parlamento page",
-     "parlamento.html"
-    ]
-   ]
-  },
-  {
-   "id": "bud",
-   "type": "file",
-   "lane": "out",
-   "row": 1,
-   "t": "budget.json · orcamento-alteracoes.json",
-   "s": "75 KB · 137 KB · committed",
-   "tip": "<p>The State Budget by area, years and party votes, and the amendments by party and official state.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
-    ]
-   ]
-  },
-  {
-   "id": "contr",
-   "type": "file",
-   "lane": "out",
-   "row": 2,
-   "t": "contratos/ · concursos.json",
-   "s": "yearly totals · 1 074 open tenders",
-   "tip": "<p><code>contratos/&lt;year&gt;.json<\/code> and <code>index.json<\/code> (used by the build; no screen fetches them today) and <code>concursos.json<\/code> for the Mercado screen.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
-    ]
-   ]
-  },
-  {
-   "id": "derived",
-   "type": "file",
-   "lane": "out",
-   "row": 3,
-   "t": "web/public/derived/",
-   "s": "235 MB · 60 225 pages · NOT committed",
-   "tip": "<p>Barómetro, 1 000 entity shards, the list and index of entities, the Agenda by district and its panel, markets, ministries, municípios and EU funds. Lives in the Actions cache and ships inside the built site; only <code>derived-sources.json<\/code> (the zips' receipts) goes into the data folder so the zips get archived.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
-    ]
-   ]
-  },
-  {
-   "id": "infl",
-   "type": "file",
-   "lane": "out",
-   "row": 5,
-   "t": "influencia.json · registo-ue.json",
-   "s": "1.6 MB · 238 KB · committed",
-   "tip": "<p>959 hearings, 247 audiences, 234 opinion rows, 83 consultations, 232 law outcomes and the catalogue watch; and 268 Portuguese EU-register rows.<\/p>",
-   "change": "changed",
-   "links": [
-    [
-     "Influência page",
-     "influencia.html"
-    ]
-   ]
-  },
-  {
-   "id": "raw",
-   "type": "file",
-   "lane": "out",
-   "row": 7,
-   "t": "raw/ · archive.json · history.json",
-   "s": "hash-named copies · SHA-256 → address",
-   "tip": "<p>Byte-for-byte copies of every official file used (local, not committed), the index <code>archive.json<\/code> from SHA-256 to its permanent address, and <code>history.json<\/code> listing the saved days.<\/p>",
-   "links": [
-    [
-     "Run and deploy page",
-     "job-diario.html"
-    ]
-   ]
-  },
-  {
-   "id": "r2",
-   "type": "ext",
-   "lane": "out",
-   "row": 9,
-   "t": "R2 · relator-arquivo",
-   "s": "arquivo.relator.pt · locked, create-only",
-   "tip": "<p>The permanent copy: <code>original/&lt;date&gt;/…<\/code> for the official files and <code>history/</code> for the kept files and each day's manifest and numbers. A lock means nothing can be replaced or deleted. \"A nossa cópia\" links in the receipt panel point here.<\/p>",
-   "links": [
-    [
-     "Run and deploy page",
-     "job-diario.html"
-    ]
-   ]
-  },
-  {
-   "id": "cf",
-   "type": "ext",
-   "lane": "out",
-   "row": 11,
-   "t": "Cloudflare Workers · relator.pt",
-   "s": "static assets + /api/* Worker",
-   "tip": "<p>Serves the built Angular app and the JSON as static files, and runs code only for <code>/api/*<\/code>. No database. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
-   "links": [
-    [
-     "Run and deploy page",
-     "job-diario.html"
-    ]
-   ]
-  },
-  {
-   "id": "sparl",
-   "type": "ui",
-   "lane": "site",
-   "row": 0,
-   "t": "Parlamento · /parlamento",
-   "s": "partidos · deputados · votações · iniciativas",
-   "tip": "<p>The hub and its four screens with their detail pages, each initiative and vote now showing its route (Percurso). See <a href=\"parlamento.html\">Parlamento<\/a>.<\/p>",
-   "change": "changed",
-   "links": [
-    [
-     "Parlamento page",
-     "parlamento.html"
-    ]
-   ]
-  },
-  {
-   "id": "sgame",
-   "type": "ui",
-   "lane": "site",
-   "row": 1,
-   "t": "Vota tu · /vota-tu",
-   "s": "three games · answers stay in the browser",
-   "tip": "<p>Funil, Cartas and Cegas over the first-reading votes of <code>votes.json<\/code>. No answer leaves the browser.<\/p>",
-   "change": "changed",
-   "links": [
-    [
-     "Parlamento page",
-     "parlamento.html"
-    ]
-   ]
-  },
-  {
-   "id": "sorc",
-   "type": "ui",
-   "lane": "site",
-   "row": 2,
-   "t": "Orçamento · /orcamento",
-   "s": "areas, execution, party votes, amendments",
-   "tip": "<p>Where each euro of the State Budget goes and who approved it. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
-    ]
-   ]
-  },
-  {
-   "id": "sfin",
-   "type": "ui",
-   "lane": "site",
-   "row": 3,
-   "t": "Finanças · /financas · /contratos · /entidades · /entidade/:nif",
-   "s": "hub · 4 lists · every company and body",
-   "tip": "<p>The Finanças hub; Contratos (ministries, markets, municípios); the Entidades list; and one page for each of 20 003 companies and public bodies. See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
-    ]
-   ]
-  },
-  {
-   "id": "smerc",
-   "type": "ui",
-   "lane": "site",
-   "row": 4,
-   "t": "Mercado · Concorrência · /mercado · /concorrencia",
-   "s": "contracts ending soon + open tenders · Barómetro",
-   "tip": "<p>The panel of contracts ending within a year with open tenders, and the competition Barómetro (also embeddable per figure). See <a href=\"dinheiro.html\">Dinheiro<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Dinheiro page",
-     "dinheiro.html"
-    ]
-   ]
-  },
-  {
-   "id": "sinf",
-   "type": "ui",
-   "lane": "site",
-   "row": 5,
-   "t": "Influência · /influencia",
-   "s": "audiências · audições · leis · lei do lobby · registo UE",
-   "tip": "<p>Who Parliament hears about each law, what changed in committee, the law's outcome, the lobbying law's calendar and the EU register. See <a href=\"influencia.html\">Influência<\/a>.<\/p>",
-   "change": "changed",
-   "links": [
-    [
-     "Influência page",
-     "influencia.html"
-    ]
-   ]
-  },
-  {
-   "id": "shome",
-   "type": "ui",
-   "lane": "site",
-   "row": 6,
-   "t": "Home · /procurar · /seguir",
-   "s": "the three layers · search · followed entities",
-   "tip": "<p>The home page reads Parliament, budget and influence in one place; search covers parties, deputies, votes and entities; \"Seguir\" keeps followed NIFs in the browser only.<\/p>",
-   "change": "changed",
-   "links": [
-    [
-     "Parlamento page",
-     "parlamento.html"
-    ]
-   ]
-  },
-  {
-   "id": "sabout",
-   "type": "ui",
-   "lane": "site",
-   "row": 8,
-   "t": "Receipts · Sobre · \"fonte\" chips",
-   "s": "every number opens its source and our copy",
-   "tip": "<p>Every value carries a receipt: the field, the rule, the SHA-256, the official link and, when <code>archive.json<\/code> lists the hash, our permanent copy on R2. <code>/sobre<\/code> lists every source, the archive and the history. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
-   "end": true,
-   "links": [
-    [
-     "Run and deploy page",
-     "job-diario.html"
-    ]
-   ]
-  },
-  {
-   "id": "sworker",
-   "type": "api",
-   "lane": "site",
-   "row": 10,
-   "t": "Worker · POST /api/event · /api/feedback",
-   "s": "counts only · redacted · always 204",
-   "tip": "<p>The only server code. Companies, entity pages and search report a view, a search (only the NIF found) or a feedback line, redacted, into Analytics Engine. No IP, no cookie, no account. See <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
-   "change": "new",
-   "links": [
-    [
-     "Run and deploy page",
-     "job-diario.html"
-    ]
-   ]
-  }
- ],
- "edges": [
-  [
-   "job",
-   "run",
-   "npm run data",
-   {
-    "step": 1,
-    "note": "05:00 UTC, or a push to release, or by hand: the job starts run.mjs."
-   }
   ],
-  [
-   "ar",
-   "parties",
-   "6 datasets + glossary",
-   {
-    "step": 2,
-    "note": "The twelve scripts read their sources in this order: parties, votes, budget, amendments, contracts, derived, concursos, summary, glossary, deputies-activity, influence, eu-register."
-   }
-  ],
-  [
-   "tc",
-   "parties",
-   "register + logos",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "dgo",
-   "budget",
-   ".xls + COFOG",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "daoe",
-   "budget",
-   "amendments",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "base",
-   "contracts",
-   "contract zips, modifications",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "funds",
-   "contracts",
-   "PRR + PT2030",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "sioe",
-   "contracts",
-   "ministry, election dates",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "base",
-   "concursos",
-   "tender notices",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "ar",
-   "small",
-   "Atividade, Requerimentos, glossary",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "arinf",
-   "influence",
-   "hearings, diplomas, catalogue",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "euxml",
-   "influence",
-   "Portuguese entries",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "parties",
-   "pdata",
-   "writeOut",
-   {
-    "step": 3,
-    "note": "Each script writes into .data-next/ and the folder is swapped only if every required step passed."
-   }
-  ],
-  [
-   "small",
-   "pdata",
-   "summary, deputados/, glossary",
-   {
-    "step": 3
-   }
-  ],
-  [
-   "budget",
-   "bud",
-   "budget + amendments",
-   {
-    "step": 3
-   }
-  ],
-  [
-   "contracts",
-   "contr",
-   "totals",
-   {
-    "step": 3
-   }
-  ],
-  [
-   "contracts",
-   "derived",
-   "derived pages",
-   {
-    "step": 3
-   }
-  ],
-  [
-   "concursos",
-   "contr",
-   "open tenders",
-   {
-    "step": 3
-   }
-  ],
-  [
-   "influence",
-   "infl",
-   "writeOut",
-   {
-    "step": 3
-   }
-  ],
-  [
-   "run",
-   "raw",
-   "hash-named copies",
-   {
-    "step": 4
-   }
-  ],
-  [
-   "raw",
-   "archive",
-   "new copies, SHA-256 checked",
-   {
-    "step": 4
-   }
-  ],
-  [
-   "pdata",
-   "archive",
-   "ready JSON, on days it changed",
-   {
-    "step": 4
-   }
-  ],
-  [
-   "archive",
-   "r2",
-   "original/ and history/",
-   {
-    "step": 5
-   }
-  ],
-  [
-   "job",
-   "cf",
-   "build + wrangler deploy",
-   {
-    "step": 6,
-    "note": "The site is built and deployed; the data, derived/ and the Worker go live together."
-   }
-  ],
-  [
-   "pdata",
-   "sparl",
-   "GET once",
-   {
-    "step": 7,
-    "note": "In the browser each screen fetches only the files it needs, once per visit."
-   }
-  ],
-  [
-   "pdata",
-   "sgame",
-   "votes.json",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "pdata",
-   "shome",
-   "summary + parties",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "bud",
-   "sorc",
-   "GET once",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "derived",
-   "sfin",
-   "entity shards, lists, markets",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "derived",
-   "smerc",
-   "painel, agenda, barometro",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "contr",
-   "smerc",
-   "concursos.json",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "infl",
-   "sinf",
-   "GET once",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "infl",
-   "sparl",
-   "law footprint on initiatives",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "derived",
-   "shome",
-   "entity index (search, follow)",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "r2",
-   "sabout",
-   "\"A nossa cópia\"",
-   {
-    "step": 8,
-    "note": "A \"fonte\" chip opens the receipt; with archive.json it links to our own permanent copy."
-   }
-  ],
-  [
-   "raw",
-   "sabout",
-   "archive.json, history.json",
-   {
-    "step": 8
-   }
-  ],
-  [
-   "cf",
-   "sworker",
-   "/api/* only",
-   {
-    "step": 9,
-    "async": true
-   }
-  ],
-  [
-   "sfin",
-   "sworker",
-   "view, download, feedback, claim",
-   {
-    "step": 9,
-    "async": true
-   }
-  ],
-  [
-   "shome",
-   "sworker",
-   "search (NIF only)",
-   {
-    "step": 9,
-    "async": true
-   }
-  ]
- ],
- "ui": {}
-};
+  "ui": {}
+ };
 </script>
 <!-- /@@FLOW -->
 

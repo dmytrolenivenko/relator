@@ -223,9 +223,9 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">relator · scope: system — Dinheiro (budget, contracts, EU funds, tenders) · commit 0e47e1b · generated 2026-10-27</div>
+  <div class="meta">Relator.pt · scope: system — Dinheiro (budget, contracts, EU funds, tenders) · commit d9c1446 · generated 2026-11-09</div>
   <h1>How public-money files become the Finanças, Mercado and Concorrência pages</h1>
-  <p class="lede">It starts at twelve inputs: the Entidade Orçamental and IMPIC datasets on dados.gov.pt, Eurostat, Parliament's budget files, the EU-funds workbooks (PRR, PT2030), the SIOE register of public bodies and the CNE election pages. It ends at <code>/orcamento</code>, <code>/financas</code>, <code>/contratos</code>, <code>/entidade/:nif</code>, <code>/mercado</code> and <code>/concorrencia</code>. Five <code>run.mjs</code> steps do the work (3 to 7 of 12); all five are optional: a failure keeps yesterday's copy and turns the job red, it never stops the Parliament data.</p>
+  <p class="lede">It starts at eleven inputs: the Entidade Orçamental and IMPIC datasets on dados.gov.pt, Eurostat, Parliament's budget, amendment and State-account files, the EU-funds workbooks (PRR, PT2030), the SIOE register of public bodies and the CNE election pages. It ends at <code>/orcamento</code>, <code>/financas</code>, <code>/contratos</code>, <code>/entidades</code>, <code>/entidade/:nif</code>, <code>/mercado</code> and <code>/concorrencia</code>. Four <code>run.mjs</code> steps do the work (3 to 6 of 12); all four are optional: a failure keeps yesterday's copy and turns the job red, it never stops the Parliament data.</p>
 <!-- /@@HEADER -->
 
   <div id="errors"></div>
@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Left of the dashed line runs at build time. <code>budget.mjs</code>, <code>amendments.mjs</code> and <code>concursos.mjs</code> rebuild every day; <code>contracts.mjs</code> and <code>derived.mjs</code> rebuild once a month (they exit with code 3, "nothing new", until the month changes or the cache key misses). <code>web/public/derived/</code> (235 MB, 60 225 pages) is never committed and never archived: it lives in the GitHub Actions cache and ships inside the built site. Backward arrows are build-time checks: a later step reading an earlier step's output.</figcaption>
+    <figcaption>Left of the dashed line runs at build time. <code>budget.mjs</code>, <code>amendments.mjs</code> and <code>concursos.mjs</code> rebuild every day; <code>derived.mjs</code> rebuilds once a month (it exits with code 3, "nothing new", until the month changes or the cache key misses). <code>web/public/derived/</code> is never committed and never archived: it lives in the GitHub Actions cache and ships inside the built site. Boxes marked <i>changed</i> or <i>new</i> were touched since the 27 Oct 2026 version of this page.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -249,30 +249,42 @@ html.mapfull .tools { display: none; }
 <!-- @@CARDS -->
     <section class="card wide">
       <div class="kicker">The whole flow in one pass</div>
-      <h2>Five steps of the daily run</h2>
+      <h2>Four steps of the daily run</h2>
       <div class="two">
         <ol class="steps">
-          <li><b><code>budget.mjs</code></b> (step 3, daily) reads the Entidade Orçamental <code>.xls</code> files, Eurostat's COFOG groups and the party votes on each budget: <code>budget.json</code>.</li>
-          <li><b><code>amendments.mjs</code></b> (step 4, daily) reads Parliament's <code>DAOE</code> amendment files: <code>orcamento-alteracoes.json</code>.</li>
-          <li><b><code>contracts.mjs</code></b> (step 5, monthly) sums the BASE zips of 2025 and 2026: <code>contratos/</code>.</li>
-          <li><b><code>derived.mjs</code></b> (step 6, monthly) reads the same zips plus modifications, PRR, PT2030, SIOE and CNE, and writes 60 225 pages into <code>web/public/derived/</code>; only <code>derived-sources.json</code> goes into the data folder, so the zips get archived.</li>
-          <li><b><code>concursos.mjs</code></b> (step 7, daily) keeps today's open tenders, linking buyers through <code>entidades-index.json</code>: <code>concursos.json</code>.</li>
+          <li><b><code>budget.mjs</code></b> (step 3, daily) reads the Entidade Orçamental <code>.xls</code> files, Eurostat's COFOG groups, the party votes on each budget and the vote on each State account: <code>budget.json</code>.</li>
+          <li><b><code>amendments.mjs</code></b> (step 4, daily) reads Parliament's <code>DAOE</code> amendment files: <code>orcamento-alteracoes.json</code> (counts, approved ones, votes) and one list of the other amendments per year.</li>
+          <li><b><code>derived.mjs</code></b> (step 5, monthly) reads the five BASE zips, their modifications, PRR, PT2030, SIOE and CNE, and writes about 60 000 pages into <code>web/public/derived/</code>; only <code>derived-sources.json</code> goes into the data folder, so the zips get archived.</li>
+          <li><b><code>concursos.mjs</code></b> (step 6, daily) keeps today's open tenders with their days for proposals, linking buyers through <code>entidades-index.json</code>: <code>concursos.json</code>.</li>
           <li><b>In the browser</b>, four services and eight screens read them.</li>
         </ol>
         <div>
-          <p><b>Daily or monthly.</b> The job computes a cache key with <code>tools/derived-key.mjs</code>: <code>derived-v&lt;rules&gt;-c&lt;contracts rules&gt;-&lt;YYYY-MM&gt;</code> (today <code>derived-v10-c2-2026-10</code>). <code>actions/cache</code> restores <code>web/public/derived</code> under that key. A miss (first run of a month, or a rules change) sets <code>VP_CONTRACTS_REFRESH=1</code> and <code>VP_DERIVED_REFRESH=1</code>; otherwise both scripts exit 3, "nothing new".</p>
-          <p><b>Optional steps.</b> All five are optional in <code>run.mjs</code>: a failure copies the published output back, writes a <code>::warning::</code> and a line in <code>.data-skipped.md</code>. After deploy, "Report kept data" fails the job, so a kept copy is never silent. Parliament data is never held back by a money step.</p>
-          <p><b>Test site.</b> <code>deploy-master.yml</code> runs only <code>derived.mjs</code>, standalone (<code>VP_DERIVED_STANDALONE=1</code>, a zip mismatch is a warning), and shows the committed budget, contracts and tenders.</p>
+          <p><b>Daily or monthly.</b> The job computes a cache key with <code>tools/derived-key.mjs</code>: <code>derived-v&lt;rules&gt;-&lt;YYYY-MM&gt;</code> (today <code>derived-v14-2026-11</code>; the old <code>-c&lt;contracts rules&gt;</code> part went with <code>contracts.mjs</code>). <code>actions/cache</code> restores <code>web/public/derived</code> under that key. A miss (first run of a month, or a rules change) sets <code>VP_DERIVED_REFRESH=1</code>; otherwise <code>derived.mjs</code> exits 3, "nothing new". On a miss the newest older <code>derived-v*</code> is restored first, so a failed build still leaves the last good pages.</p>
+          <p><b>Optional steps.</b> All four are optional in <code>run.mjs</code>: a failure copies the published output back, writes a <code>::warning::</code> and a line in <code>.data-skipped.md</code>. After deploy, "Report kept data" fails the job, so a kept copy is never silent. A guard step before the build stops the prod deploy if <code>derived/index.json</code> or <code>barometro.json</code> is missing.</p>
+          <p><b>Test site.</b> <code>deploy-master.yml</code> runs only <code>derived.mjs</code>, standalone (<code>VP_DERIVED_STANDALONE=1</code>), and shows the committed budget and tenders.</p>
         </div>
       </div>
+    </section>
+
+    <section class="card">
+      <div class="kicker">What changed since 27 Oct</div>
+      <h2>The money flow in November</h2>
+      <ul class="plain">
+        <li><b>Contracts step retired (1 Nov):</b> <code>contracts.mjs</code> and its <code>contratos/&lt;year&gt;.json</code> are gone from the run; nothing on the site read them.</li>
+        <li><b>New BASE shape (8 Nov):</b> objects for buyers and winners, a CPV list, a criterion per lot, new date formats. Both shapes are read; a third stops the build.</li>
+        <li><b>New reads:</b> award criterion (B16), reported close (B14), end-of-contract term, framework name, tender-document links, modifications of 2022–23, and the buyer tile counts contests only.</li>
+        <li><b>EU funds F5–F8:</b> PRR project dates, amounts and loans; PT2030 execution; PRR by head office on the município rows.</li>
+        <li><b>Tenders T8:</b> days given for proposals, with the buyer's and the country's median.</li>
+        <li><b>Orçamento:</b> every amendment with its votes, and the vote on the Conta Geral do Estado.</li>
+      </ul>
     </section>
 
     <section class="card">
       <div class="kicker">Personal data</div>
       <h2>What is dropped before anything is stored</h2>
       <ul class="plain">
-        <li><b>Personal-range NIFs</b> never get a page (<code>isPageableNif()</code>); individuals in the contract totals are summed in one line, never named.</li>
-        <li><b>Names that look like a person</b> on a company page are counted by <code>personShaped()</code>; above 3× the baseline the build stops.</li>
+        <li><b>Personal-range NIFs</b> never get a page (<code>isPageableNif()</code>); individuals in the totals are summed in one line, never named.</li>
+        <li><b>Names that look like a person</b> on a company page are counted by <code>personShaped()</code>; above 3× the baseline the build stops. A framework agreement's name is dropped when it may name a person.</li>
         <li><b>SIOE</b>: no raw copy is kept and no archive upload happens (<code>copy: ''</code>), because the export lists directors and contacts. Only 12 columns are read.</li>
         <li><b><code>takedown.json</code></b>: a NIF removed on request disappears from every page, list and tender (rule R19 / T7).</li>
         <li>PRR and PT2030: only beneficiary organisations are listed; AD&amp;C already anonymises individuals.</li>
@@ -283,17 +295,17 @@ html.mapfull .tools { display: none; }
       <div class="kicker">Not wired yet</div>
       <h2>What is still open</h2>
       <ul class="plain">
-        <li><b><code>contracts.service.ts</code> is dead code:</b> nothing injects it, so <code>contratos/*.json</code> reaches no screen. It still matters at build time (the monthly guard and the SHA-256 check in <code>derived.mjs</code>).</li>
+        <li><b><code>web/public/data/contratos/</code> is a leftover:</b> the three files are still committed but no script writes them and no screen reads them.</li>
         <li><b><code>derived/agenda/perfis.json</code></b> is built and exposed (<code>agendaProfiles$</code>) but no component reads it.</li>
-        <li><b>Licences</b> of PRR and PT2030 are "notspecified"; SIOE states none (the DGAEP answer is not awaited). To clear before selling, not before the free site.</li>
+        <li><b>Licences</b> of PRR and PT2030 are "notspecified"; SIOE states none. To clear before selling, not before the free site.</li>
         <li><code>lib/sioe.mjs</code>'s header comment still says "only with VP_SIOE=1"; the code turns it on by default.</li>
-        <li>The local <code>derived-sources.json</code> predates the EU-funds stage, so it cites no <code>prr-*</code> / <code>pt2030-*</code> yet; the code adds them (<code>allSources = [...sources, ...fundSources]</code>), so the next monthly build archives them.</li>
+        <li>The local <code>web/public/derived/</code> in a checkout may be older than the code (it is built in CI), so counts on this page are rounded.</li>
       </ul>
     </section>
 
     <section class="card">
       <div class="kicker">Pages</div>
-      <h2>The five data-flow pages</h2>
+      <h2>The data-flow pages</h2>
       <ul class="plain">
           <li><a href="site.html">Overview: every source, every step</a></li>
           <li><a href="parlamento.html">Parlamento: votes, parties, deputies</a></li>
@@ -352,7 +364,7 @@ const FLOW = {
    "row": 0,
    "t": "dados.gov.pt · Entidade Orçamental",
    "s": "OE, CGE, monthly execution · .xls",
-   "tip": "<p>Three datasets by slug on the dados.gov.pt API, all \"despesa por classificação funcional\": the approved budget (<code>eo-oe-&lt;year&gt;<\/code>), the Conta Geral do Estado (<code>eo-cge-&lt;year&gt;<\/code>) and monthly execution (<code>eo-exec-&lt;year&gt;-&lt;MM&gt;<\/code>, last two years only).<\/p><p>Old binary <code>.xls<\/code> (BIFF8), read by <code>lib/xls.mjs<\/code> with no npm package. The sheet must be named <code>FUNCIONAL<\/code>; areas 01–10 and 99, each once. Licence CC-BY.<\/p>",
+   "tip": "<p>Three datasets by slug on the dados.gov.pt API, all \"despesa por classificação funcional\": the approved budget (<code>eo-oe-&lt;year&gt;<\/code>), the Conta Geral do Estado (<code>eo-cge-&lt;year&gt;<\/code>) and monthly execution (<code>eo-exec-&lt;year&gt;-&lt;MM&gt;<\/code>, last two budgets only).<\/p><p>Old binary <code>.xls<\/code> (BIFF8), read by <code>lib/xls.mjs<\/code> with no npm package. The sheet must be named <code>FUNCIONAL<\/code>; areas 01–10 and 99, each once. Licence CC-BY.<\/p>",
    "start": true
   },
   {
@@ -362,25 +374,16 @@ const FLOW = {
    "row": 1,
    "t": "Eurostat gov_10a_exp",
    "s": "COFOG groups, PT central gov · JSON",
-   "tip": "<p>The dissemination API (<code>geo=PT&amp;sector=S1311&amp;na_item=TE&amp;unit=MIO_EUR<\/code>), receipt <code>eurostat-cofog<\/code>. It splits each budget area into its COFOG groups.<\/p><p>Checked against the regulation's own list of groups (the frozen CELEX copy); up to 5 empty groups are allowed.<\/p>"
-  },
-  {
-   "id": "frozen",
-   "type": "file",
-   "lane": "src",
-   "row": 2,
-   "t": "tools/frozen/",
-   "s": "committed copies, no download",
-   "tip": "<p>Files that will not change, kept in the repo, each with a receipt: four <code>DetalheIniciativa<\/code> pages of past budgets (<code>ar-oe-&lt;year&gt;<\/code>), the Informação Base of legislatures XV and XVI (<code>ar-base-xv<\/code>, <code>ar-base-xvi<\/code>, gzipped) and the ESA 2010 regulation (<code>eu-sec2010<\/code>, the COFOG group list).<\/p><p>They let <code>budget.mjs<\/code> show how parties voted on budgets of earlier legislatures, which today's folder pages no longer carry.<\/p>"
+   "tip": "<p>The dissemination API (<code>geo=PT&amp;sector=S1311&amp;na_item=TE&amp;unit=MIO_EUR<\/code>), receipt <code>eurostat-cofog<\/code>. It splits each budget area into its COFOG groups.<\/p><p>Checked against the regulation's own list of groups (the frozen CELEX copy in <code>tools/frozen/eu/<\/code>); up to 5 empty groups are allowed.<\/p>"
   },
   {
    "id": "parlin",
    "type": "file",
    "lane": "src",
-   "row": 3,
+   "row": 2,
    "t": "parties.json + votes.json",
    "s": "same run, from Parlamento",
-   "tip": "<p>Not downloaded: written minutes earlier in the same run by <code>parties.mjs<\/code> and <code>votes.mjs<\/code> (steps 1 and 2). <code>budget.mjs<\/code> takes the party codes and the Iniciativas + Base receipts, so the budget votes are read from the same bytes as /votacoes. <code>amendments.mjs<\/code> takes the party codes and seat order.<\/p><p>Both scripts throw if the file is missing: they must run after Parliament.<\/p>",
+   "tip": "<p>Not downloaded: written minutes earlier in the same run by <code>parties.mjs<\/code> and <code>votes.mjs<\/code> (steps 1 and 2). <code>budget.mjs<\/code> takes the party codes and the Iniciativas receipt, so the budget votes are read from the same bytes as /votacoes. <code>amendments.mjs<\/code> takes the party codes and the seat order.<\/p><p>Both scripts throw if the file is missing: they must run after Parliament. Past budgets that today's Iniciativas file no longer carries come from committed copies in <code>tools/frozen/parlamento/<\/code> (four <code>DetalheIniciativa<\/code> pages and the gzipped Informação Base of legislatures XV and XVI).<\/p>",
    "links": [
     [
      "Parlamento page",
@@ -389,13 +392,23 @@ const FLOW = {
    ]
   },
   {
+   "id": "atividades",
+   "type": "ext",
+   "lane": "src",
+   "row": 3,
+   "t": "Parliament · Atividades (DAatividades)",
+   "s": "CGE reports and their votes · JSON",
+   "tip": "<p>Parliament's Atividades dataset, fetched by <code>budget.mjs<\/code> with <code>fetchArDataset('DAatividades')<\/code>, receipt <code>ar-atividades<\/code>. Its <code>AtividadesGerais.Relatorios[]<\/code> holds each State account report (<code>Tipo<\/code> \"CGE\") with the plenary vote and the committee report vote.<\/p><p><code>lib/accounts.mjs<\/code> (<code>accountsOf()<\/code>) turns each into the vote line per party. A CGE report whose title carries no year stops the run: the title is the only place the year is written.<\/p>",
+   "change": "new"
+  },
+  {
    "id": "daoe",
    "type": "ext",
    "lane": "src",
    "row": 4,
    "t": "DAOE.aspx · OEPropostasAlteracao<ano>Or_json.txt",
    "s": "State Budget amendments · AR",
-   "tip": "<p>Parliament's \"Orçamento do Estado\" dataset. <code>arFolder('DAOE')<\/code> lists the newest legislature folder and takes every <code>OEPropostasAlteracao&lt;ano&gt;Or_json.txt<\/code>; receipt <code>ar-oe-alteracoes-&lt;ano&gt;<\/code>.<\/p><p>Each amendment: who proposed it, its official state (approved, in part, rejected, withdrawn…) and each group's vote. There is <b>no amount field<\/b> (empty on all 2 193 of OE 2026): euros are only in each PDF, so they are not read.<\/p>"
+   "tip": "<p>Parliament's \"Orçamento do Estado\" dataset. <code>arFolder('DAOE')<\/code> lists the newest legislature folder and takes every <code>OEPropostasAlteracao&lt;ano&gt;Or_json.txt<\/code>; receipt <code>ar-oe-alteracoes-&lt;ano&gt;<\/code>.<\/p><p>Each amendment: who proposed it, its type, themes, its official state, avocation requests, and each group's vote on each of its votings. There is <b>no amount field<\/b>: euros live only in each PDF, so they are not read. A file that is just <code>null<\/code> (a budget year Parliament has opened but not filled) is skipped, not an error.<\/p>"
   },
   {
    "id": "base",
@@ -403,8 +416,9 @@ const FLOW = {
    "lane": "src",
    "row": 5,
    "t": "Portal BASE · contratos<year>.zip",
-   "s": "IMPIC · 35–55 MB a year · dataset 66d72d48…",
-   "tip": "<p>Every public contract, one zip per year with one JSON inside (~340 MB unzipped a year). Pinned by dataset id <code>66d72d488ca4b7cb2de28712<\/code>, never by slug or file URL; receipt <code>base-&lt;year&gt;<\/code>. Licence other-pd.<\/p><p>Read twice in one run with the <b>same bytes<\/b> (<code>.data-cache/<\/code>): <code>contracts.mjs<\/code> for the yearly totals (2025, 2026), <code>derived.mjs<\/code> for everything else (2022–2026). Also the CPV list (<code>cpv<\/code>, a dados.gov.pt JSON) names each market.<\/p>"
+   "s": "IMPIC · five years, 2022–2026 · dataset 66d72d48…",
+   "tip": "<p>Every public contract, one zip per year with one JSON inside. Pinned by dataset id <code>66d72d488ca4b7cb2de28712<\/code>, never by slug or file URL; receipt <code>base-&lt;year&gt;<\/code>. Licence other-pd. A CPV list (<code>cpv<\/code>, a dados.gov.pt JSON) names each market.<\/p><p><b>Shape changed on 8 Nov 2026:<\/b> buyers and winners are objects instead of \"NIF - name\" text, the CPV is a list, the award criterion comes per lot and dates have a new format. <code>normaliseContract()<\/code> in <code>lib/base.mjs<\/code> reads both shapes, and <code>schemaProblem()<\/code> stops the build on a third one (tested in <code>tools/test/schema-nov2026.test.mjs<\/code>).<\/p><p>Only <code>derived.mjs<\/code> reads it now: the yearly-totals step <code>contracts.mjs<\/code> was retired on 1 Nov 2026.<\/p>",
+   "change": "changed"
   },
   {
    "id": "basemod",
@@ -412,8 +426,9 @@ const FLOW = {
    "lane": "src",
    "row": 6,
    "t": "Portal BASE · modcontrats<year>.json",
-   "s": "contract modifications · 2024–2026",
-   "tip": "<p>Dataset <code>668d65dbcb1b953e80198435<\/code>, receipt <code>base-mod-&lt;year&gt;<\/code>, keyed by the <b>contract's<\/b> year. Each modification: new cumulative price, term, legal ground, date; joins the contracts 100% on <code>idcontrato<\/code>.<\/p><p>Used for Barómetro B10 and B12, the \"last modification\" of each listed contract on the entity pages, and the price rises per market and per ministry.<\/p>"
+   "s": "contract modifications · 2022–2026",
+   "tip": "<p>Dataset <code>668d65dbcb1b953e80198435<\/code>, receipt <code>base-mod-&lt;year&gt;<\/code>, keyed by the <b>contract's<\/b> year; now every contract year is read (2022 and 2023 added on 1 Nov 2026), so older contracts that were modified later count too. Each modification: new cumulative price, term, legal ground, date; it joins the contracts on <code>idcontrato<\/code>.<\/p><p>Used for Barómetro B10 and B12, the \"last modification\" of each listed contract on the entity pages, and the price rises per market and per ministry.<\/p>",
+   "change": "changed"
   },
   {
    "id": "cne",
@@ -422,7 +437,7 @@ const FLOW = {
    "row": 7,
    "t": "cne.pt · eleições",
    "s": "local-election dates · HTML",
-   "tip": "<p>The CNE index page (<code>cne-index<\/code>) and one page per local election from 2023 (<code>cne-&lt;year&gt;<\/code>), through <code>lib/elections.mjs<\/code>.<\/p><p>Only the dates are read, not results: they feed Barómetro B15 (contracts signed by municípios around an election). Stops if fewer than 14 local elections are found or an index date disagrees with its page.<\/p>"
+   "tip": "<p>The CNE index page (<code>cne-index<\/code>) and one page per local election from 2023 (<code>cne-&lt;year&gt;<\/code>), through <code>lib/elections.mjs<\/code> (<code>fetchElections()<\/code>).<\/p><p>Only the dates are read, not results: they feed Barómetro B15 (contracts signed by municípios around an election). Stops if fewer than 14 local elections are found or an index date disagrees with its page. Only fetched when SIOE ran.<\/p>"
   },
   {
    "id": "sioe",
@@ -431,7 +446,8 @@ const FLOW = {
    "row": 8,
    "t": "SIOE · sioe.dgaep.gov.pt",
    "s": "public bodies register · CSV export",
-   "tip": "<p><code>lib/sioe.mjs<\/code>: reads <code>/config/production.json<\/code>, logs in anonymously, and makes one <code>exportsearch<\/code> POST. The answer is a base64 CSV (~35 MB, ~1 450 columns, 12 read). Receipt <code>sioe<\/code>.<\/p><p><b>No raw copy is kept<\/b> (<code>copy: ''<\/code>): the export carries personal data (directors, CVs, contacts). On by default; <code>VP_SIOE=0<\/code> switches it off. Stops if the row count is outside 6 309 ±5% or a column is missing.<\/p><p>Gives each body's ministry and subsector: needed for <code>tutelas.json<\/code>, <code>municipios.json<\/code>, B15 and buyer types.<\/p>"
+   "tip": "<p><code>fetchSioe()<\/code> in <code>lib/sioe.mjs<\/code> reads <code>/config/production.json<\/code>, logs in anonymously and makes one <code>exportsearch<\/code> POST. The answer is a base64 CSV (~35 MB, ~1 450 columns, 12 read). Receipt <code>sioe<\/code>.<\/p><p><b>No raw copy is kept<\/b> (<code>copy: ''<\/code>): the export carries personal data (directors, CVs, contacts). On by default; <code>VP_SIOE=0<\/code> switches it off. Stops if the row count is outside 6 309 ±5% or a column is missing.<\/p><p>Gives each body's ministry, subsector and type. A body whose \"Situação atual\" says it has ended (<code>isEnded()<\/code>) answers to no ministry.<\/p>",
+   "change": "changed"
   },
   {
    "id": "prr",
@@ -440,7 +456,7 @@ const FLOW = {
    "row": 9,
    "t": "PRR entities + projects · .xlsx",
    "s": "Recuperar Portugal · 6717dca1… / 6717dcff…",
-   "tip": "<p>The Recovery and Resilience Plan: 782k entity rows (beneficiary, intermediary, supplier; contracted, paid) and 387k projects. Receipts <code>prr-entidades<\/code>, <code>prr-projetos<\/code>; the newest file by <code>last_modified<\/code>.<\/p><p>The entity sheet is over 300 MB of XML, streamed by <code>lib/xlsx.mjs<\/code>. Only final + direct beneficiaries are counted (25.0 thousand M€ contracted): the intermediary rows carry the same money again. Licence \"notspecified\".<\/p>"
+   "tip": "<p>The Recovery and Resilience Plan: the entity list (beneficiary, intermediary, supplier; contracted, paid; head-office place) and the project list (approved, paid, loans, planned and actual end dates). Receipts <code>prr-entidades<\/code>, <code>prr-projetos<\/code>; the newest file by <code>last_modified<\/code>.<\/p><p>The entity sheet is over 300 MB of XML, streamed by <code>lib/xlsx.mjs<\/code>. Only final + direct beneficiaries count as money received: intermediary rows carry the same money again. Licence \"notspecified\".<\/p>"
   },
   {
    "id": "pt2030",
@@ -449,7 +465,7 @@ const FLOW = {
    "row": 10,
    "t": "PT2030 operations · .xlsx",
    "s": "AD&C · dataset 672265cd…",
-   "tip": "<p>24.5k operations of the 2021–2027 EU cohesion programme: amount, EU fund approved and paid, place. Individuals are already anonymised by AD&amp;C. Receipt <code>pt2030-operacoes<\/code>.<\/p><p>14.5 thousand M€ approved, 5.5 paid. Stops outside 5–40 thousand M€, or on a shrink of more than 10% since the last build.<\/p>"
+   "tip": "<p>Operations of the 2021–2027 EU cohesion programme: fund approved and paid, and since F7 the eligible cost approved and executed, programme, state, place. Individuals are already anonymised by AD&amp;C. Receipt <code>pt2030-operacoes<\/code>.<\/p><p>Stops outside 5–40 thousand M€ approved, or on a shrink of more than 10% since the last build.<\/p>"
   },
   {
    "id": "anuncios",
@@ -458,7 +474,8 @@ const FLOW = {
    "row": 14,
    "t": "Portal BASE · anuncios<year>.json",
    "s": "tender notices · dataset 66d72fbc…",
-   "tip": "<p>IMPIC's announcements: tender notices with deadline, CPV and base price, but <b>no outcome<\/b> (nothing says annulled or deserted). Receipt <code>base-anuncios-&lt;year&gt;<\/code>. The current year is read, plus the previous one during the first half of the year.<\/p><p>25 609 notices in 2026; 94% of change notices join their procedure.<\/p>"
+   "tip": "<p>IMPIC's announcements: tender notices with deadline, CPV, base price, days given for proposals and the link to the tender documents, but <b>no outcome<\/b> (nothing says annulled or deserted). Receipt <code>base-anuncios-&lt;year&gt;<\/code>. The current year is read, plus the previous one during the first half of the year.<\/p><p>Since the November 2026 export dates are <code>yyyy-mm-dd<\/code>, lots are objects and a change notice names its previous notice (<code>anuncioAnterior<\/code>); <code>readNotice()<\/code> reads both shapes.<\/p>",
+   "change": "changed"
   },
   {
    "id": "budget",
@@ -467,8 +484,9 @@ const FLOW = {
    "row": 0,
    "t": "budget.mjs",
    "s": "step 3 · daily · → budget.json",
-   "tip": "<p>The State Budget by COFOG area from 2022: approved, spent (CGE), and monthly execution; the COFOG groups from Eurostat; and each party's vote on every final overall budget vote, read with <code>lib/vote-line.mjs<\/code> as on /votacoes.<\/p><p>Stops on: a total outside 30 000–400 000 M€, monthly execution ≤0 or above 1.5× the plan, accumulated spending falling more than 2% month to month, seats outside 220–230.<\/p>",
-   "src": "tools/budget.mjs:32"
+   "tip": "<p>The State Budget by COFOG area from 2022: approved, spent (CGE), monthly execution; the COFOG groups from Eurostat; each party's vote on every final overall budget vote, read with <code>lib/vote-line.mjs<\/code> as on /votacoes; and since 1 Nov 2026 the vote on each year's Conta Geral do Estado, from the Atividades file.<\/p><p>Stops on: a total outside 30 000–400 000 M€, monthly execution ≤0 or above 1.5× the plan, accumulated spending falling more than 2% month to month, seats outside 220–230.<\/p>",
+   "src": "tools/budget.mjs:35",
+   "change": "changed"
   },
   {
    "id": "amend",
@@ -477,19 +495,9 @@ const FLOW = {
    "row": 3,
    "t": "amendments.mjs",
    "s": "step 4 · daily · + lib/amendments.mjs",
-   "tip": "<p>Counts each party's budget amendments by state and lists the approved ones, per budget. No euro amounts (the file has none). The rules are pure functions in <code>lib/amendments.mjs<\/code> (<code>summarise()<\/code>), tested in <code>tools/test/<\/code>.<\/p><p>Stops on an unknown <code>Estado<\/code>, an unknown proposer, or a missing or repeated ID: a new state is never guessed.<\/p>",
-   "change": "new",
-   "src": "tools/amendments.mjs:27"
-  },
-  {
-   "id": "contracts",
-   "type": "script",
-   "lane": "scr",
-   "row": 4,
-   "t": "contracts.mjs",
-   "s": "step 5 · monthly · → contratos/",
-   "tip": "<p>Yearly totals of BASE contracts for the newest 2 years (top 12 per list), never the contract list. Individuals are summed in one line, never named.<\/p><p>Monthly guard: if <code>contratos/index.json<\/code> was refreshed this month with the same <code>rulesVersion<\/code>, it exits with code 3 and <code>run.mjs<\/code> keeps the published copy silently. <code>VP_CONTRACTS_REFRESH=1<\/code> forces it (set by the job on a cache miss).<\/p><p>Stops on: under 40 CPV divisions, not exactly one JSON in a zip, a non-numeric price, more than 1% of contracts from another year.<\/p>",
-   "src": "tools/contracts.mjs:33"
+   "tip": "<p>Per budget year, counts each party's amendments by official state and lists the approved ones with their type, themes, avocation requests and <b>each group's vote on each voting<\/b>. Every other amendment (rejected, not voted, still pending, about 2 000 a year) goes into one file per year, so /orcamento does not download them all. No euro amounts (the file has none).<\/p><p>The rules are pure functions in <code>lib/amendments.mjs<\/code> (<code>summarise()<\/code>), tested in <code>tools/test/<\/code>. Stops on an unknown <code>Estado<\/code> or proposer: a new state is never guessed.<\/p>",
+   "src": "tools/amendments.mjs:33",
+   "change": "changed"
   },
   {
    "id": "derived",
@@ -497,16 +505,17 @@ const FLOW = {
    "lane": "scr",
    "row": 6,
    "t": "derived.mjs",
-   "s": "step 6 · monthly · → web/public/derived/",
-   "tip": "<p>The Dinheiro build: Barómetro, 20 003 entity pages, the contracts Agenda, markets (CPV), ministries, municípios and EU funds, from the same BASE zips as <code>contracts.mjs<\/code>, with a receipt on every number. Writes into <code>derived.next<\/code>, then swaps the folder.<\/p><p>Skips (exit 3) when <code>VP_DERIVED_KEY<\/code> equals the published <code>inputKey<\/code>. If the EU-funds stage fails it builds the rest and lists it in <code>index.json → partial<\/code>, which turns the job red.<\/p><p>Also uses <code>lib/categorias.mjs<\/code>, <code>tutelas.mjs<\/code>, <code>municipios.mjs<\/code>, <code>perfis.mjs<\/code>, <code>fundos.mjs<\/code>, <code>sioe.mjs<\/code>, <code>elections.mjs<\/code>. Stops on growth or shrink against the last build beyond limits, the 2025/2026 zip SHA-256 differing from the one <code>contratos/<\/code> cites, an entity page over 150 KB, person-shaped names above 3× the baseline, and ~20 more.<\/p>",
+   "s": "step 5 · monthly · → web/public/derived/",
+   "tip": "<p>The Dinheiro build: Barómetro, entity pages, the contracts Agenda, markets (CPV), ministries, municípios and EU funds, from the five BASE zips, their modifications and the EU-funds workbooks, with a receipt on every number. Writes into <code>derived.next<\/code>, then swaps the folder. <code>DERIVED_RULES_VERSION<\/code> is 14.<\/p><p>Skips (exit 3) when <code>VP_DERIVED_KEY<\/code> equals the published <code>inputKey<\/code> or the month is the same. If the EU-funds stage fails it builds the rest and lists it in <code>index.json → partial<\/code>, which turns the job red.<\/p><p>Stops on growth or shrink against the last build beyond limits, a criterion or <code>tipoFimContrato<\/code> text the constants do not know, B14/B16 lines that do not add up, an entity page over 150 KB, person-shaped names above 3× the baseline, and ~20 more. <code>tools/takedown.json<\/code> (NIFs removed on request, rule R19; empty today) goes to every collector.<\/p>",
    "rel": [
     "libbase",
     "libent",
     "libagenda",
-    "libbaro"
+    "libbaro",
+    "libfund"
    ],
-   "change": "new",
-   "src": "tools/derived.mjs:45"
+   "src": "tools/derived.mjs:55",
+   "change": "changed"
   },
   {
    "id": "libbase",
@@ -515,7 +524,7 @@ const FLOW = {
    "row": 7,
    "t": "lib/base.mjs",
    "s": "rules R1–R20 · readContracts()",
-   "tip": "<p>The shared core rules every money output follows: which rows count, NIF check digits (<code>checkDigit()<\/code>), which NIFs may get a page (<code>isPageableNif()<\/code>: never a personal-range NIF), repeated <code>idcontrato<\/code> rows dropped, the \"last modification\" rule (<code>lastModifications()<\/code>).<\/p><p>No network. One rule, one place: the entity pages, the Agenda and the Barómetro cannot count the same contract differently.<\/p>",
+   "tip": "<p>The shared core rules every money output follows: which rows count (<code>readContracts()<\/code>, repeated <code>idcontrato<\/code> dropped), the two file shapes (<code>normaliseContract()<\/code>), NIF check digits (<code>checkDigit()<\/code>), which NIFs may get a page (<code>isPageableNif()<\/code>: never a personal-range NIF), the award criterion (<code>criterionOf()<\/code>) and the end-of-contract term (<code>terminationOf()<\/code>), and the \"last modification\" rule (<code>lastModifications()<\/code>).<\/p><p>No network. One rule, one place: the entity pages, the Agenda and the Barómetro cannot count the same contract differently. The buyer tile counts contests only: «Contratação excluída», exemptions and framework call-offs are left out (<code>constants.mjs<\/code>).<\/p>",
    "rel": [
     "derived",
     "libent",
@@ -523,7 +532,8 @@ const FLOW = {
     "libbaro",
     "concursos"
    ],
-   "src": "tools/lib/base.mjs:258"
+   "src": "tools/lib/base.mjs:388",
+   "change": "changed"
   },
   {
    "id": "libent",
@@ -532,11 +542,12 @@ const FLOW = {
    "row": 8,
    "t": "lib/entities.mjs",
    "s": "EntityCollector",
-   "tip": "<p>Builds one page per public body and supplier from the 2025–26 contracts: totals, top partners, markets, each listed contract with its last modification.<\/p><p><code>personShaped()<\/code> catches names that look like a person; above 3× the baseline the build stops. NIFs in <code>takedown.json<\/code> get no page.<\/p>",
+   "tip": "<p>Builds one page per public body and supplier from the 2025–26 contracts: totals, top partners, markets, price-only share of the competitive euros, contracts resolved, revoked or annulled, and each listed contract with its last modification, the framework's own name and the tender-documents link.<\/p><p><code>personShaped()<\/code> catches names that look like a person; above 3× the baseline the build stops. A page needs 3 contracts or 1 M€; recipients of EU funds without that get a funds-only page (<code>fundsOnly<\/code>).<\/p>",
    "rel": [
     "derived"
    ],
-   "src": "tools/lib/entities.mjs:35"
+   "src": "tools/lib/entities.mjs:47",
+   "change": "changed"
   },
   {
    "id": "libagenda",
@@ -545,7 +556,7 @@ const FLOW = {
    "row": 9,
    "t": "lib/agenda.mjs",
    "s": "AgendaCollector · + perfis.mjs",
-   "tip": "<p>Not a parliamentary agenda: the contracts that <b>end within the next year<\/b>, one shard per district, plus <code>painel.json<\/code> (the four cross-filtering charts of /mercado). <code>lib/perfis.mjs<\/code> adds buyer type and history (<code>perfis.json<\/code>). Each shard must stay under 0.7 MB gzipped.<\/p>",
+   "tip": "<p>Not a parliamentary agenda: the contracts that <b>end within the next year<\/b>, one shard per district, plus <code>index.json<\/code>, <code>painel.json<\/code> (the four cross-filtering charts of /mercado) and, through <code>lib/perfis.mjs<\/code>, <code>perfis.json<\/code> (buyer type and history). Each shard must stay under 0.7 MB gzipped.<\/p>",
    "rel": [
     "derived"
    ],
@@ -557,21 +568,27 @@ const FLOW = {
    "lane": "scr",
    "row": 10,
    "t": "lib/barometro.mjs",
-   "s": "figures B1–B4, B6–B14 (+ B15)",
-   "tip": "<p>One pure function per Barómetro figure (<code>b1()<\/code> … <code>b14()<\/code>), each answering one question about competition: share of direct awards, single bidders, price rises after signing (B10, from the modifications), and more. B15 (contracts around local elections) lives in <code>lib/elections.mjs<\/code> and needs SIOE and CNE.<\/p><p>Stops if B11 or B12 shares exceed 1%, or fewer than 97% of competitive winners are on their own bidder list.<\/p>",
+   "s": "figures B1–B4, B6–B14, B16 (+ B15)",
+   "tip": "<p>One pure function per Barómetro figure (<code>b1()<\/code> … <code>b14()<\/code>, <code>b16()<\/code>), each answering one question about competition: direct awards, single bidders, price rises after signing (B10, from modifications of every year), the reported close against the planned end (B14, <code>b14Closes()<\/code>), how the winner was chosen, price alone or several factors (B16). B15 (contracts around local elections) lives in <code>lib/elections.mjs<\/code> and needs SIOE and CNE. There is no B5.<\/p><p>Stops if B11 or B12 shares exceed 1%, if B14 or B16 lines do not add up to the contracts, or fewer than 97% of competitive winners are on their own bidder list.<\/p>",
    "rel": [
     "derived"
    ],
-   "src": "tools/lib/barometro.mjs:26"
+   "src": "tools/lib/barometro.mjs:28",
+   "change": "changed"
   },
   {
-   "id": "takedown",
-   "type": "config",
+   "id": "libfund",
+   "type": "script",
    "lane": "scr",
-   "row": 12,
-   "t": "tools/takedown.json",
-   "s": "NIFs removed on request · rule R19",
-   "tip": "<p>A list of 9-digit NIFs removed on request (empty today). <code>derived.mjs<\/code> passes it to every collector (entities, Agenda, categories, EU funds, profiles) and <code>concursos.mjs<\/code> applies it as rule T7. An entry that is not 9 digits stops the build.<\/p><p>It never touches Parliament data.<\/p>"
+   "row": 11,
+   "t": "lib/fundos.mjs",
+   "s": "EU funds rules F1–F8",
+   "tip": "<p>The EU-funds rules, read by a stage of <code>derived.mjs<\/code> that runs before the contracts (one big workbook in memory at a time). <code>prrRecipients()<\/code> (F1–F3: final + direct beneficiaries, named bodies only), <code>prrProjects()<\/code> and <code>recipientTiming()<\/code> (F5/F6: planned against actual end, finished late or past the planned end, approved and paid for the whole project, loans), <code>pt2030Recipients()<\/code> (F4, F7: fund approved and paid, eligible cost executed) and <code>prrByMunicipio()<\/code> (F8: PRR by the beneficiary's head office, joined by name).<\/p><p>Any stage failure or a F8 join that misses over 2% of names leaves that part out and is listed in <code>index.json → partial<\/code>.<\/p>",
+   "rel": [
+    "derived"
+   ],
+   "src": "tools/lib/fundos.mjs:83",
+   "change": "changed"
   },
   {
    "id": "concursos",
@@ -579,10 +596,10 @@ const FLOW = {
    "lane": "scr",
    "row": 14,
    "t": "concursos.mjs",
-   "s": "step 7 · daily · + lib/concursos.mjs",
-   "tip": "<p>Open public tenders for /mercado: daily, because deadlines are days away. <code>lib/concursos.mjs<\/code> (<code>openTenders()<\/code>, rules T1–T7) keeps notices still open on the build day and joins change notices to their procedure.<\/p><p>Runs after <code>derived.mjs<\/code> on purpose: it reads <code>derived/entidades-index.json<\/code> to link a buyer to its page (only a warning if missing). Stops if more than 1% of notices are unreadable or under 100 tenders are open.<\/p>",
-   "change": "new",
-   "src": "tools/concursos.mjs:52"
+   "s": "step 6 · daily · + lib/concursos.mjs",
+   "tip": "<p>Open public tenders for /mercado: daily, because deadlines are days away. <code>openTenders()<\/code> in <code>lib/concursos.mjs<\/code> (rules T1–T8) keeps notices still open on the build day, joins change notices to their procedure and adds, per tender, the days given for proposals (T8) and the median of the buyer (shown from 10 procedures) and of the country.<\/p><p>Runs after <code>derived.mjs<\/code> on purpose: it reads <code>derived/entidades-index.json<\/code> to link a buyer to its page (only a warning if missing). Applies <code>takedown.json<\/code> as rule T7. Stops if more than 1% of notices are unreadable or of an unknown kind, or under 100 tenders are open.<\/p>",
+   "src": "tools/concursos.mjs:25",
+   "change": "changed"
   },
   {
    "id": "jbudget",
@@ -590,8 +607,8 @@ const FLOW = {
    "lane": "out",
    "row": 0,
    "t": "budget.json",
-   "s": "75 KB · areas, years, party votes",
-   "tip": "<p><code>{ firstYear, parties, areas, groupMoney, years, sources }<\/code>: per year the approved and spent amount by area, monthly execution, the COFOG groups, and the parties' votes on the budget. Committed with the data.<\/p><p>Read by /orcamento, /financas, the home page's layers and every budget vote on /votacao/:id.<\/p>"
+   "s": "78 KB · areas, years, party votes, accounts",
+   "tip": "<p><code>{ firstYear, parties, areas, groupMoney, years, sources }<\/code>: per year the approved and spent amount by area, monthly execution, the COFOG groups, the parties' votes on the budget and the vote on that year's Conta Geral do Estado. Committed with the data.<\/p><p>Read by /orcamento, /financas and every budget vote on /votacao/:id.<\/p>"
   },
   {
    "id": "jalter",
@@ -599,18 +616,9 @@ const FLOW = {
    "lane": "out",
    "row": 3,
    "t": "orcamento-alteracoes.json",
-   "s": "137 KB · amendments per party",
-   "tip": "<p><code>{ legislature, names, budgets, sources }<\/code>: per budget, each party's amendments counted by official state, and the approved ones listed with a link to the official PDF.<\/p>",
-   "change": "new"
-  },
-  {
-   "id": "jcontr",
-   "type": "file",
-   "lane": "out",
-   "row": 4,
-   "t": "contratos/<year>.json + index.json",
-   "s": "~32 KB a year · refreshedIn, rulesVersion",
-   "tip": "<p>Yearly totals of 2025 and 2026, and <code>index.json<\/code> with <code>{ refreshedIn: 'YYYY-MM', rulesVersion: 2, years }<\/code>, the monthly guard.<\/p><p>At build time <code>derived.mjs<\/code> reads the SHA-256 each year file cites and stops if its own zip differs, so /contratos and <code>derived/<\/code> always describe one week of BASE. <b>No screen fetches these files<\/b>: <code>contracts.service.ts<\/code> exists but nothing injects it.<\/p>"
+   "s": "150 KB · + orcamento-alteracoes/<year>.json",
+   "tip": "<p><code>{ legislature, names, budgets, sources }<\/code>: per budget, each party's amendments counted by official state, and the approved ones listed with their PDF link, type and votes. Each budget carries <code>others: { file, count }<\/code>, the path of <code>orcamento-alteracoes/&lt;year&gt;.json<\/code> (about 2 000 rows a year, compact), which holds every other amendment and is fetched only when a reader opens that list.<\/p>",
+   "change": "changed"
   },
   {
    "id": "jdsrc",
@@ -618,9 +626,8 @@ const FLOW = {
    "lane": "out",
    "row": 5,
    "t": "derived-sources.json",
-   "s": "9 KB · receipts of the zips",
-   "tip": "<p>The only thing <code>derived.mjs<\/code> writes into the data folder: <code>{ contents: [{ id, publishedAt, bytes }], sources }<\/code>, the receipts of every zip and page it read (~275 MB of BASE zips, CNE pages).<\/p><p>Why it exists: <code>run.mjs<\/code> keeps a <code>raw/<\/code> copy only if some data file cites it, and <code>archive.mjs<\/code> uploads only those. This file makes the BASE zips land in the R2 archive like Parliament's files. The browser never reads it.<\/p>",
-   "change": "new"
+   "s": "13 KB · receipts of the zips and workbooks",
+   "tip": "<p>The only thing <code>derived.mjs<\/code> writes into the data folder: <code>{ contents: [{ id, publishedAt, bytes }], sources }<\/code>, the receipts of every zip, CPV file, modification file and funds workbook it read.<\/p><p>Why it exists: <code>run.mjs<\/code> keeps a <code>raw/<\/code> copy only if some data file cites it, and <code>archive.mjs<\/code> uploads only those. This file makes the BASE zips land in the R2 archive like Parliament's files. The browser never reads it.<\/p>"
   },
   {
    "id": "jdindex",
@@ -629,7 +636,7 @@ const FLOW = {
    "row": 6,
    "t": "derived/index.json",
    "s": "inputKey · refreshedIn · partial[] · counts",
-   "tip": "<p>The build's own record: <code>inputKey<\/code> (compared with <code>VP_DERIVED_KEY<\/code> to skip a rebuild), <code>refreshedIn<\/code>, <code>rulesVersion<\/code> (10 today), <code>partial[]<\/code> (stages that failed), page counts and the accounting of what was left out (below minimum, no NIF, personal range, removed).<\/p><p>Read by /financas, /seguir and <code>sitemap.mjs<\/code>.<\/p>"
+   "tip": "<p>The build's own record: <code>inputKey<\/code> (compared with <code>VP_DERIVED_KEY<\/code> to skip a rebuild), <code>refreshedIn<\/code>, <code>rulesVersion<\/code> (14), <code>partial[]<\/code> (stages that failed), page counts and the accounting of what was left out.<\/p><p>The folder lives in the GitHub Actions cache under <code>derived-v&lt;rules&gt;-&lt;YYYY-MM&gt;<\/code> (<code>tools/derived-key.mjs<\/code>). Since 8 Nov 2026 the prod deploy checks that <code>index.json<\/code> and <code>barometro.json<\/code> exist before it builds: a cold cache and a failed build now stop the deploy instead of shipping a site without company pages. Read by /financas, /seguir, the entity page and <code>sitemap.mjs<\/code>.<\/p>"
   },
   {
    "id": "jent",
@@ -638,25 +645,17 @@ const FLOW = {
    "row": 7,
    "t": "derived/entidades/<NNN>.json",
    "s": "1 000 shards · keyed on NIF digits 6–8",
-   "tip": "<p>Every entity page, grouped in 1 000 shards by <code>nif.slice(5, 8)<\/code>, so a page fetches one small shard instead of 20 003 files or one huge one. Each page must stay under 150 KB.<\/p>"
-  },
-  {
-   "id": "jeidx",
-   "type": "file",
-   "lane": "out",
-   "row": 8,
-   "t": "derived/entidades-index.json",
-   "s": "~1 MB · NIF → name",
-   "tip": "<p>NIF → name of every entity with a page. Read by /procurar (search), /seguir (names of followed entities), <code>concursos.mjs<\/code> at build time (buyer links) and <code>sitemap.mjs<\/code> (one URL per entity, split into <code>sitemap-N.xml<\/code> above 49 000).<\/p>"
+   "tip": "<p>Every entity page, grouped in 1 000 shards by <code>nif.slice(5, 8)<\/code>, so a page fetches one small shard. Each page must stay under 150 KB. About 60 000 pages, of which most are funds-only recipients.<\/p>"
   },
   {
    "id": "jelist",
    "type": "file",
    "lane": "out",
    "row": 9,
-   "t": "derived/entidades-lista.json",
-   "s": "the /entidades list · ≤2 MB gzipped",
-   "tip": "<p>The sortable list behind /entidades and the entity counts on /financas: one row per entity with its totals and type. Stops the build above 2 MB gzipped.<\/p>"
+   "t": "derived/entidades-lista · -top · -index",
+   "s": "the /entidades list · NIF → name",
+   "tip": "<p>Three files of the same pages. <code>entidades-lista.json<\/code>: one row per entity with totals, type, ministry and unit, and two fund columns (≤2 MB gzipped). <code>entidades-top.json<\/code> (<code>lib/entidades-top.mjs<\/code>): its 300 biggest rows per role plus all the counts, so /entidades and /financas paint at once and the full list loads behind. <code>entidades-index.json<\/code>: NIF → name of every page.<\/p><p>The index is also read by /procurar, /seguir, <code>concursos.mjs<\/code> (buyer links) and <code>sitemap.mjs<\/code> (one URL per entity).<\/p>",
+   "change": "changed"
   },
   {
    "id": "jagenda",
@@ -665,7 +664,7 @@ const FLOW = {
    "row": 10,
    "t": "derived/agenda/",
    "s": "<district>.json · index · painel · perfis",
-   "tip": "<p>One shard per district of contracts ending within a year, <code>index.json<\/code>, <code>painel.json<\/code> (the /mercado charts) and <code>perfis.json<\/code> (buyer profiles, ≤1.5 MB gzipped).<\/p><p><code>perfis.json<\/code> is exposed by <code>DerivedService.agendaProfiles$<\/code> but no screen uses it yet.<\/p>"
+   "tip": "<p>One shard per district of contracts ending within a year, <code>index.json<\/code>, <code>painel.json<\/code> (the /mercado charts) and <code>perfis.json<\/code> (buyer profiles, ≤1.5 MB gzipped).<\/p><p><code>perfis.json<\/code> is exposed by <code>DerivedService.agendaProfiles$<\/code> but no component reads it yet.<\/p>"
   },
   {
    "id": "jbaro",
@@ -673,8 +672,9 @@ const FLOW = {
    "lane": "out",
    "row": 11,
    "t": "derived/barometro.json",
-   "s": "figures B1–B4, B6–B15",
-   "tip": "<p>Every Barómetro figure with its rule, its years and its receipts. B15 is present only when SIOE ran. Read by /concorrencia, its embeddable figures (<code>/barometro/embed/:id<\/code>), /financas and the market pages.<\/p>"
+   "s": "figures B1–B4, B6–B16",
+   "tip": "<p>Every Barómetro figure with its rule, its years and its receipts. B15 is present only when SIOE ran. Read by /concorrencia, its embeddable figures (<code>/barometro/embed/:id<\/code>), /financas and the market pages.<\/p>",
+   "change": "changed"
   },
   {
    "id": "jcat",
@@ -692,7 +692,7 @@ const FLOW = {
    "row": 13,
    "t": "derived/tutelas.json",
    "s": "spending per ministry · needs SIOE",
-   "tip": "<p>Contracts grouped by the ministry each buyer answers to, from SIOE (<code>ministryByNif()<\/code>). Written only when SIOE ran; stops under 15 ministries. Read by the Ministérios tab of /contratos, /financas and /orcamento.<\/p>"
+   "tip": "<p>Contracts grouped by the ministry each buyer answers to, from SIOE (<code>ministryByNif()<\/code>; ended bodies answer to none). Written only when SIOE ran; stops under 15 ministries. Read by the Ministérios tab of /contratos, /financas, /orcamento, the entity pages and /painel.<\/p>"
   },
   {
    "id": "jmun",
@@ -701,7 +701,7 @@ const FLOW = {
    "row": 14,
    "t": "derived/municipios.json",
    "s": "Raio-X do município · needs SIOE",
-   "tip": "<p>Each município's contracts against the others (p10 / p50 / p90). SIOE municípios must be 300–316, and no more than 2% may fail to join a contract. Read by the Municípios tab of /contratos (<code>/municipio/:nif<\/code> redirects there).<\/p>"
+   "tip": "<p>Each município's contracts against the others (p10 / p50 / p90), and since F8 its PRR money by head office. SIOE municípios must be 300–316, and no more than 2% may fail to join a contract. Read by the Municípios tab of /contratos (<code>/municipio/:nif<\/code> redirects there).<\/p>"
   },
   {
    "id": "jfund",
@@ -710,8 +710,8 @@ const FLOW = {
    "row": 15,
    "t": "derived/fundos.json",
    "s": "PRR + PT2030 · only if the stage worked",
-   "tip": "<p>EU funds by recipient and project (rules F1–F4 in <code>lib/fundos.mjs<\/code>): PRR final + direct beneficiaries, PT2030 operations. If the stage fails, the previous <code>fundos.json<\/code> stays and <code>index.json → partial<\/code> says so. Read by /financas.<\/p>",
-   "change": "new"
+   "tip": "<p>The country's EU funds: totals, everyone not named as one line, the 20 biggest named recipients, PRR project timing (finished late, overdue, loans), PT2030 execution and PRR by head office. If the stage fails, the previous <code>fundos.json<\/code> stays and <code>index.json → partial<\/code> says so. Read by /entidades (Recebem fundos); the per-body funds sit on the entity pages.<\/p>",
+   "change": "changed"
   },
   {
    "id": "jconc",
@@ -719,9 +719,9 @@ const FLOW = {
    "lane": "out",
    "row": 16,
    "t": "concursos.json",
-   "s": "669 KB · 1 074 open tenders",
-   "tip": "<p><code>{ asOf, newestNotice, years, rules, counts, rows, sources }<\/code>: every tender open on the build day, with buyer, CPV, base price, deadline and a <code>page: true<\/code> link when the buyer has an entity page.<\/p>",
-   "change": "new"
+   "s": "~450 KB · open tenders + medians",
+   "tip": "<p><code>{ asOf, newestNotice, years, rules, counts, srcs, rows, sources }<\/code>: every tender open on the build day, with buyer, CPV, base price, deadline, days given for proposals, the tender-documents link and a <code>page: true<\/code> flag when the buyer has an entity page. <code>counts<\/code> carries the national median days (T8).<\/p>",
+   "change": "changed"
   },
   {
    "id": "sbudget",
@@ -740,11 +740,11 @@ const FLOW = {
    "lane": "svc",
    "row": 3,
    "t": "amendments.service.ts",
-   "s": "file$ · null-safe",
-   "tip": "<p>Fetches <code>data/orcamento-alteracoes.json<\/code> once. On failure it returns <code>null<\/code> and the amendments section simply hides: the budget page still works.<\/p>",
+   "s": "file$ · others(file) · null-safe",
+   "tip": "<p>Fetches <code>data/orcamento-alteracoes.json<\/code> once; <code>others(file)<\/code> fetches one year's list of other amendments on demand (the path must match <code>orcamento-alteracoes/&lt;year&gt;.json<\/code>). On failure it returns <code>null<\/code> and the section or list simply hides: the budget page still works.<\/p>",
    "chip": ".ts",
-   "change": "new",
-   "src": "web/src/app/core/amendments.service.ts:12"
+   "src": "web/src/app/core/amendments.service.ts:12",
+   "change": "changed"
   },
   {
    "id": "sderived",
@@ -752,10 +752,9 @@ const FLOW = {
    "lane": "svc",
    "row": 9,
    "t": "derived.service.ts",
-   "s": "13 files · shard Maps · null-safe",
-   "tip": "<p>One service for every <code>derived/<\/code> file: <code>index$<\/code>, <code>barometro$<\/code>, <code>entityIndex$<\/code>, <code>entity$(nif)<\/code> (fetches the shard, cached in a <code>Map<\/code>), <code>agendaIndex$<\/code>, <code>agendaShard$(slug)<\/code>, <code>painel$<\/code>, <code>entidadesLista$<\/code>, <code>categorias$<\/code>, <code>tutelas$<\/code>, <code>municipios$<\/code>, <code>fundos$<\/code>, <code>agendaProfiles$<\/code> (unused).<\/p><p>Receipts are registered from each file's own <code>sources<\/code>, except the entity index and the Agenda shards. Errors return <code>null<\/code>: a missing file hides one section.<\/p>",
+   "s": "14 getters · shard Maps · null-safe",
+   "tip": "<p>One service for every <code>derived/<\/code> file: <code>index$<\/code>, <code>barometro$<\/code>, <code>entityIndex$<\/code>, <code>entity$(nif)<\/code> / <code>shard$(nif)<\/code> (fetch one shard, cached in a <code>Map<\/code>), <code>agendaIndex$<\/code>, <code>agendaShard$(slug)<\/code>, <code>painel$<\/code>, <code>entidadesLista$<\/code>, <code>entidadesTop$<\/code>, <code>categorias$<\/code>, <code>tutelas$<\/code>, <code>municipios$<\/code>, <code>fundos$<\/code>, <code>agendaProfiles$<\/code> (no component uses it).<\/p><p>Receipts are registered from each file's own <code>sources<\/code>. Errors return <code>null<\/code>: a missing file hides one section.<\/p>",
    "chip": ".ts",
-   "change": "new",
    "src": "web/src/app/core/derived.service.ts:14"
   },
   {
@@ -765,9 +764,8 @@ const FLOW = {
    "row": 16,
    "t": "concursos.service.ts",
    "s": "file$ · null-safe",
-   "tip": "<p>Fetches <code>data/concursos.json<\/code> once and registers its receipts; <code>null<\/code> on failure.<\/p>",
+   "tip": "<p>Fetches <code>data/concursos.json<\/code> once and registers its receipts; <code>null<\/code> on failure. Only /mercado reads it.<\/p>",
    "chip": ".ts",
-   "change": "new",
    "src": "web/src/app/core/concursos.service.ts:12"
   },
   {
@@ -777,9 +775,10 @@ const FLOW = {
    "row": 0,
    "t": "budget.component.ts",
    "s": "/orcamento · areas, execution, votes, amendments",
-   "tip": "<p>The State Budget page: each area's approved and spent money, monthly execution, how each party voted, and <code>budget-amendments.component.ts<\/code> with each party's amendments. Ministry totals come from <code>tutelas.json<\/code>.<\/p>",
+   "tip": "<p>The State Budget page: each area's approved and spent money, monthly execution, how each party voted the budget and its Conta Geral, and <code>budget-amendments.component.ts<\/code> with each party's amendments, their votes and (on request) the amendments not approved. Ministry totals come from <code>tutelas.json<\/code>.<\/p>",
    "end": true,
-   "src": "web/src/app/features/budget/budget.component.ts:60"
+   "src": "web/src/app/features/budget/budget.component.ts:63",
+   "change": "changed"
   },
   {
    "id": "ufin",
@@ -788,9 +787,8 @@ const FLOW = {
    "row": 2,
    "t": "financas.component.ts",
    "s": "/financas · the hub (/dinheiro redirects)",
-   "tip": "<p>The Finanças landing page: one tile per screen (Orçamento, Contratos, Entidades, Mercado, Concorrência) with its headline numbers, read from <code>budget.json<\/code>, <code>concursos.json<\/code> and seven <code>derived/<\/code> files (index, barometro, categorias, tutelas, agenda index, entidades-lista, fundos).<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/financas/financas.component.ts:84"
+   "tip": "<p>The Finanças landing page: one tile per screen (Orçamento, Contratos, Entidades, Mercado, Concorrência) with its headline numbers, read from <code>budget.json<\/code> and six <code>derived/<\/code> files (index, barometro, categorias, tutelas, agenda index, entidades-top). The tenders do not feed a tile.<\/p>",
+   "src": "web/src/app/features/financas/financas.component.ts:91"
   },
   {
    "id": "ucontr",
@@ -798,10 +796,10 @@ const FLOW = {
    "lane": "ui",
    "row": 4,
    "t": "contratos.component.ts",
-   "s": "/contratos · 4 tabs (?lista=)",
-   "tip": "<p>Four tabs on one page: the contracts flow, Ministérios (<code>ministerios.component.ts<\/code>, <code>tutelas.json<\/code>), Categorias (<code>categorias.component.ts<\/code>, <code>categorias.json<\/code> + <code>barometro.json<\/code>) and Municípios (<code>municipios.component.ts<\/code>, <code>municipios.json<\/code>). The old addresses <code>/ministerios<\/code>, <code>/categorias<\/code>, <code>/categoria/:cpv<\/code>, <code>/municipios<\/code> and <code>/municipio/:nif<\/code> redirect here.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/financas/contratos.component.ts:28"
+   "s": "/contratos · 3 tabs (?lista=)",
+   "tip": "<p>Three tabs on one page: Ministérios (<code>ministerios.component.ts<\/code>, <code>tutelas.json<\/code>), Categorias (<code>categorias.component.ts<\/code>, <code>categorias.json<\/code> + <code>barometro.json<\/code>) and Municípios (<code>municipios.component.ts<\/code>, <code>municipios.json<\/code>). The old tab ?lista=empresas is now /entidades; <code>/ministerios<\/code>, <code>/categorias<\/code>, <code>/categoria/:cpv<\/code>, <code>/municipios<\/code> and <code>/municipio/:nif<\/code> redirect here.<\/p>",
+   "src": "web/src/app/features/financas/contratos.component.ts:28",
+   "change": "changed"
   },
   {
    "id": "uents",
@@ -809,10 +807,10 @@ const FLOW = {
    "lane": "ui",
    "row": 6,
    "t": "entidades.component.ts",
-   "s": "/entidades · the sortable list",
-   "tip": "<p>Every entity with a page, sortable and filterable, from <code>entidades-lista.json<\/code>. A row opens <code>/entidade/:nif<\/code>.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/financas/entidades.component.ts:252"
+   "s": "/entidades · sortable list · Recebem fundos",
+   "tip": "<p>Every entity with a page, sortable and filterable by role (compram, vendem, recebem fundos), type, ministry and unit. It paints from <code>entidades-top.json<\/code> and swaps to the full <code>entidades-lista.json<\/code> when that arrives; the EU-funds role takes its key numbers from <code>fundos.json<\/code>. A row opens <code>/entidade/:nif<\/code>.<\/p>",
+   "src": "web/src/app/features/financas/entidades.component.ts:284",
+   "change": "changed"
   },
   {
    "id": "uent",
@@ -821,9 +819,8 @@ const FLOW = {
    "row": 8,
    "t": "entity.component.ts",
    "s": "/entidade/:nif · one body or company",
-   "tip": "<p>Loads one shard (<code>entidades/&lt;NNN&gt;.json<\/code>) and shows that entity: totals, partners, markets, contracts with their last modification. \"Seguir\" stores the NIF in <code>localStorage<\/code> (<code>follow.service.ts<\/code>), never on a server.<\/p><p>Reports <code>view<\/code>, <code>download<\/code>, <code>feedback<\/code> and <code>claim<\/code> events to the Worker (<code>/api/event<\/code>): see <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/entity/entity.component.ts:59"
+   "tip": "<p>Loads one shard (<code>entidades/&lt;NNN&gt;.json<\/code>) and shows that entity: totals, partners, markets, contracts with their last modification and framework name, the tender documents, the EU funds with project dates. \"Seguir\" stores the NIF in <code>localStorage<\/code> (<code>follow.service.ts<\/code>), never on a server.<\/p><p>Reports <code>view<\/code>, <code>download<\/code>, <code>feedback<\/code> and <code>claim<\/code> events to the Worker (<code>/api/event<\/code>): see <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
+   "src": "web/src/app/features/entity/entity.component.ts:63"
   },
   {
    "id": "ubaro",
@@ -832,20 +829,9 @@ const FLOW = {
    "row": 11,
    "t": "barometro.component.ts",
    "s": "/concorrencia · the Barómetro",
-   "tip": "<p>One question per figure (<code>figure-b1<\/code> … <code>figure-b15<\/code>), from <code>barometro.json<\/code> and <code>categorias.json<\/code>. <code>barometro-embed.component.ts<\/code> serves one figure alone at <code>/barometro/embed/:id<\/code> for other sites. <code>/barometro<\/code> redirects here.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/barometro/barometro.component.ts:44"
-  },
-  {
-   "id": "upainel",
-   "type": "ui",
-   "lane": "ui",
-   "row": 15,
-   "t": "painel.component.ts",
-   "s": "/mercado · Agenda + open tenders",
-   "tip": "<p>One panel whose four charts cross-filter each other (<code>painel.json<\/code>), the contracts ending soon per district (<code>agenda/&lt;slug&gt;.json<\/code>, loaded on demand) and the open tenders (<code>concursos.json<\/code>). Rules shown on screen live in <code>agenda.rules.ts<\/code> and <code>concursos.rules.ts<\/code>. <code>/agenda<\/code> redirects to <code>/mercado#contratos<\/code>.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/painel/painel.component.ts:361"
+   "tip": "<p>One question per figure (<code>figure-b1<\/code> … <code>figure-b16<\/code>), from <code>barometro.json<\/code> and <code>categorias.json<\/code>. <code>barometro-embed.component.ts<\/code> serves one figure alone at <code>/barometro/embed/:id<\/code> for other sites. <code>/barometro<\/code> redirects here.<\/p>",
+   "src": "web/src/app/features/barometro/barometro.component.ts:45",
+   "change": "changed"
   },
   {
    "id": "ufollow",
@@ -855,8 +841,18 @@ const FLOW = {
    "t": "follow.component.ts",
    "s": "/seguir · followed entities",
    "tip": "<p>Lists the NIFs kept in <code>localStorage<\/code> (<code>relator.follow.v1<\/code>), loads each one's shard and shows what changed since the last visit (<code>markSeen()<\/code>). Nothing leaves the browser.<\/p>",
-   "change": "new",
-   "src": "web/src/app/features/follow/follow.component.ts:137"
+   "src": "web/src/app/features/follow/follow.component.ts:151"
+  },
+  {
+   "id": "upainel",
+   "type": "ui",
+   "lane": "ui",
+   "row": 15,
+   "t": "painel.component.ts",
+   "s": "/mercado · Agenda + open tenders",
+   "tip": "<p>One panel whose four charts cross-filter each other (<code>painel.json<\/code>), the contracts ending soon per district (<code>agenda/&lt;slug&gt;.json<\/code>, loaded on demand) and the open tenders with days for proposals against the buyer's and the country's median (<code>concursos.json<\/code>). Rules shown on screen live in <code>agenda.rules.ts<\/code> and <code>concursos.rules.ts<\/code>. <code>/agenda<\/code> redirects to <code>/mercado#contratos<\/code>.<\/p>",
+   "src": "web/src/app/features/painel/painel.component.ts:377",
+   "change": "changed"
   }
  ],
  "edges": [
@@ -866,7 +862,7 @@ const FLOW = {
    "OE, CGE, execution .xls",
    {
     "step": 1,
-    "note": "Step 3 of run.mjs, daily. budget.mjs reads the Entidade Orçamental files, the COFOG groups and the party votes."
+    "note": "Step 3 of run.mjs, daily. budget.mjs reads the Entidade Orçamental files, the COFOG groups, the party votes and the State-account votes."
    }
   ],
   [
@@ -878,17 +874,17 @@ const FLOW = {
    }
   ],
   [
-   "frozen",
+   "parlin",
    "budget",
-   "past budgets, XV/XVI",
+   "party codes + Iniciativas receipt",
    {
     "step": 1
    }
   ],
   [
-   "parlin",
+   "atividades",
    "budget",
-   "party codes + Iniciativas receipt",
+   "CGE reports + votes",
    {
     "step": 1
    }
@@ -904,16 +900,16 @@ const FLOW = {
   [
    "daoe",
    "amend",
-   "amendments per budget",
+   "amendments + votes per budget",
    {
     "step": 3,
-    "note": "Step 4: Parliament's amendment files, counted by official state."
+    "note": "Step 4, daily: Parliament's amendment files, counted by official state, with each group's vote."
    }
   ],
   [
    "parlin",
    "amend",
-   "party codes",
+   "party codes, seat order",
    {
     "step": 3
    }
@@ -921,26 +917,9 @@ const FLOW = {
   [
    "amend",
    "jalter",
-   "writeOut",
+   "counts + approved rows + per-year lists",
    {
     "step": 4
-   }
-  ],
-  [
-   "base",
-   "contracts",
-   "contratos2025/2026.zip",
-   {
-    "step": 5,
-    "note": "Step 5, monthly: yearly totals. On other days of the month it exits with code 3 and the published copy stays."
-   }
-  ],
-  [
-   "contracts",
-   "jcontr",
-   "totals per year",
-   {
-    "step": 6
    }
   ],
   [
@@ -948,16 +927,16 @@ const FLOW = {
    "derived",
    "zips 2022–2026, same bytes",
    {
-    "step": 7,
-    "note": "Step 6, monthly: the big build. Same zips from .data-cache, plus modifications, EU funds, SIOE and CNE."
+    "step": 5,
+    "note": "Step 5, monthly: the big build. The same zips from .data-cache, their modifications, EU funds, SIOE and CNE. On other days of the month it exits with code 3 and the published folder stays."
    }
   ],
   [
    "basemod",
    "derived",
-   "modifications",
+   "modifications 2022–2026",
    {
-    "step": 7
+    "step": 5
    }
   ],
   [
@@ -965,15 +944,15 @@ const FLOW = {
    "derived",
    "election dates (B15)",
    {
-    "step": 7
+    "step": 5
    }
   ],
   [
    "sioe",
    "derived",
-   "ministry, subsector",
+   "ministry, subsector, type",
    {
-    "step": 7
+    "step": 5
    }
   ],
   [
@@ -981,7 +960,7 @@ const FLOW = {
    "derived",
    "entities + projects",
    {
-    "step": 7
+    "step": 5
    }
   ],
   [
@@ -989,23 +968,7 @@ const FLOW = {
    "derived",
    "operations",
    {
-    "step": 7
-   }
-  ],
-  [
-   "takedown",
-   "derived",
-   "NIFs to leave out",
-   {
-    "step": 7
-   }
-  ],
-  [
-   "jcontr",
-   "derived",
-   "zip SHA-256 must match",
-   {
-    "step": 7
+    "step": 5
    }
   ],
   [
@@ -1013,7 +976,7 @@ const FLOW = {
    "jdsrc",
    "receipts of the zips",
    {
-    "step": 8,
+    "step": 6,
     "note": "Everything is built in memory, checked, written to derived.next and swapped. The collectors in tools/lib/ produce the pages."
    }
   ],
@@ -1022,7 +985,7 @@ const FLOW = {
    "jdindex",
    "inputKey, partial, counts",
    {
-    "step": 8
+    "step": 6
    }
   ],
   [
@@ -1030,23 +993,15 @@ const FLOW = {
    "jent",
    "entity pages",
    {
-    "step": 8
-   }
-  ],
-  [
-   "libent",
-   "jeidx",
-   "NIF → name",
-   {
-    "step": 8
+    "step": 6
    }
   ],
   [
    "libent",
    "jelist",
-   "list rows",
+   "list rows, NIF → name",
    {
-    "step": 8
+    "step": 6
    }
   ],
   [
@@ -1054,7 +1009,7 @@ const FLOW = {
    "jagenda",
    "district shards, painel, perfis",
    {
-    "step": 8
+    "step": 6
    }
   ],
   [
@@ -1062,7 +1017,7 @@ const FLOW = {
    "jbaro",
    "figures",
    {
-    "step": 8
+    "step": 6
    }
   ],
   [
@@ -1070,7 +1025,7 @@ const FLOW = {
    "jcat",
    "CategoryCollector",
    {
-    "step": 8
+    "step": 6
    }
   ],
   [
@@ -1078,7 +1033,7 @@ const FLOW = {
    "jtut",
    "buildTutelas()",
    {
-    "step": 8
+    "step": 6
    }
   ],
   [
@@ -1086,15 +1041,23 @@ const FLOW = {
    "jmun",
    "buildMunicipios()",
    {
-    "step": 8
+    "step": 6
    }
   ],
   [
-   "derived",
-   "jfund",
-   "prrRecipients(), pt2030Recipients()",
+   "libfund",
+   "jmun",
+   "PRR by head office (F8)",
    {
-    "step": 8
+    "step": 6
+   }
+  ],
+  [
+   "libfund",
+   "jfund",
+   "PRR + PT2030 recipients",
+   {
+    "step": 6
    }
   ],
   [
@@ -1102,32 +1065,24 @@ const FLOW = {
    "concursos",
    "notices",
    {
-    "step": 9,
-    "note": "Step 7, daily: tenders still open today. It runs after derived.mjs to link buyers to their pages."
+    "step": 7,
+    "note": "Step 6, daily: tenders still open today. It runs after derived.mjs to link buyers to their pages."
    }
   ],
   [
-   "jeidx",
+   "jelist",
    "concursos",
    "buyer page links",
    {
-    "step": 9
-   }
-  ],
-  [
-   "takedown",
-   "concursos",
-   "rule T7",
-   {
-    "step": 9
+    "step": 7
    }
   ],
   [
    "concursos",
    "jconc",
-   "open tenders",
+   "open tenders + medians",
    {
-    "step": 10
+    "step": 8
    }
   ],
   [
@@ -1135,16 +1090,16 @@ const FLOW = {
    "sbudget",
    "GET once",
    {
-    "step": 11,
-    "note": "In the browser, four services fetch these files once each."
+    "step": 9,
+    "note": "In the browser, services fetch these files once each (derived ones through one service)."
    }
   ],
   [
    "jalter",
    "samend",
-   "GET once",
+   "GET once, list on demand",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1152,7 +1107,7 @@ const FLOW = {
    "sconc",
    "GET once",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1160,7 +1115,7 @@ const FLOW = {
    "sderived",
    "index$",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1168,23 +1123,15 @@ const FLOW = {
    "sderived",
    "entity$(nif): one shard",
    {
-    "step": 11
-   }
-  ],
-  [
-   "jeidx",
-   "sderived",
-   "entityIndex$",
-   {
-    "step": 11
+    "step": 9
    }
   ],
   [
    "jelist",
    "sderived",
-   "entidadesLista$",
+   "entityIndex$, entidadesTop$, entidadesLista$",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1192,7 +1139,7 @@ const FLOW = {
    "sderived",
    "painel$, agendaShard$",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1200,7 +1147,7 @@ const FLOW = {
    "sderived",
    "barometro$",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1208,7 +1155,7 @@ const FLOW = {
    "sderived",
    "categorias$",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1216,7 +1163,7 @@ const FLOW = {
    "sderived",
    "tutelas$",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1224,7 +1171,7 @@ const FLOW = {
    "sderived",
    "municipios$",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1232,7 +1179,7 @@ const FLOW = {
    "sderived",
    "fundos$",
    {
-    "step": 11
+    "step": 9
    }
   ],
   [
@@ -1240,7 +1187,7 @@ const FLOW = {
    "uorc",
    "areas, years, votes",
    {
-    "step": 12,
+    "step": 10,
     "note": "Each screen reads only what it needs; a missing derived file hides one section."
    }
   ],
@@ -1249,7 +1196,7 @@ const FLOW = {
    "uorc",
    "amendments",
    {
-    "step": 12
+    "step": 10
    }
   ],
   [
@@ -1257,7 +1204,7 @@ const FLOW = {
    "uorc",
    "tutelas$",
    {
-    "step": 12
+    "step": 10
    }
   ],
   [
@@ -1265,47 +1212,39 @@ const FLOW = {
    "ufin",
    "budget tile",
    {
-    "step": 12
+    "step": 10
    }
   ],
   [
    "sderived",
    "ufin",
-   "7 files",
+   "index, barometro, categorias, tutelas, agenda, top",
    {
-    "step": 12
-   }
-  ],
-  [
-   "sconc",
-   "ufin",
-   "tenders tile",
-   {
-    "step": 12
+    "step": 10
    }
   ],
   [
    "sderived",
    "ucontr",
-   "tutelas, categorias, municipios",
+   "tutelas, categorias, barometro, municipios",
    {
-    "step": 12
+    "step": 10
    }
   ],
   [
    "sderived",
    "uents",
-   "entidadesLista$",
+   "entidadesTop$, entidadesLista$, fundos$",
    {
-    "step": 12
+    "step": 10
    }
   ],
   [
    "sderived",
    "uent",
-   "entity$, index$",
+   "entity$, index$, tutelas$",
    {
-    "step": 12
+    "step": 10
    }
   ],
   [
@@ -1313,7 +1252,7 @@ const FLOW = {
    "ubaro",
    "barometro$, categorias$",
    {
-    "step": 12
+    "step": 10
    }
   ],
   [
@@ -1321,15 +1260,15 @@ const FLOW = {
    "ufollow",
    "entityIndex$, entity$",
    {
-    "step": 12
+    "step": 10
    }
   ],
   [
    "sderived",
    "upainel",
-   "painel$, agendaShard$",
+   "painel$, agendaShard$, tutelas$",
    {
-    "step": 12
+    "step": 10
    }
   ],
   [
@@ -1337,7 +1276,7 @@ const FLOW = {
    "upainel",
    "open tenders",
    {
-    "step": 12
+    "step": 10
    }
   ]
  ],
