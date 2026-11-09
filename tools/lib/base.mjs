@@ -108,11 +108,15 @@ export function placesOf(field) {
 /* ------------------------------------------------------------------ *
  * Dates (day numbers: whole days since 1970-01-01, UTC)
  * ------------------------------------------------------------------ */
-/** "dd/mm/yyyy" (sometimes followed by a time) → day number; null if missing or not a real date. Never sort dates as text. */
+/**
+ * "dd/mm/yyyy" or "yyyy-mm-dd" (either sometimes followed by a time) → day number; null if missing or not a real date. Never sort
+ * dates as text. Portal BASE wrote dd/mm/yyyy until its November 2026 export, which switched the notices to yyyy-mm-dd.
+ */
 export function parseDay(s) {
-  const m = /^(\d{2})\/(\d{2})\/(\d{4})(?:[ T].*)?$/.exec(String(s ?? '').trim());
-  if (!m) return null;
-  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const v = String(s ?? '').trim();
+  const pt = /^(\d{2})\/(\d{2})\/(\d{4})(?:[ T].*)?$/.exec(v), iso = /^(\d{4})-(\d{2})-(\d{2})(?:[ T].*)?$/.exec(v);
+  if (!pt && !iso) return null;
+  const [d, mo, y] = pt ? [Number(pt[1]), Number(pt[2]), Number(pt[3])] : [Number(iso[3]), Number(iso[2]), Number(iso[1])];
   const t = Date.UTC(y, mo - 1, d);
   const dt = new Date(t);
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d ? t / DAY_MS : null;

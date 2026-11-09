@@ -6,8 +6,11 @@
  * ended (annulled, deserted, awarded): "open" here is only "the deadline in its notices has not passed", and the site says so.
  *
  *   T1  A procedure = one notice "Anúncio de procedimento" or "Anúncio de concurso urgente".
- *   T2  A change ("Anúncio de Alteração", "Declaração de retificação de anúncio") belongs to the latest procedure of the same buyer
- *       (NIF) with the same procedure documents address (PecasProcedimento) published on or before it. None → it stands alone.
+ *   T2  A change ("Anúncio de Alteração", "Declaração de retificação de anúncio") belongs to the procedure it names (anuncioAnterior,
+ *       followed through earlier changes). When that procedure is not in the files read (or the notice names none, as before the
+ *       November 2026 export): the latest procedure of the same buyer (NIF) with the same procedure documents address
+ *       (PecasProcedimento) published on or before it. None → it stands alone. A procedure without a documents address takes its
+ *       changes' one.
  *   T3  The deadline = the latest DataLimitePropostas of the procedure and its changes (a change usually extends it).
  *   T4  Open = deadline on or after the day of the build. A notice without a deadline is not listed (counted).
  *   T5  Base price = PrecoBase when it is a number; otherwise none ("sem preço base no anúncio"), never zero.
@@ -25,7 +28,7 @@ export const CHANGE_ACTS = ['Anúncio de Alteração', 'Declaração de retifica
 
 export const TENDER_RULES = {
   open: 'Concurso aberto = o prazo para propostas do anúncio (DataLimitePropostas), ou o mais tardio dos seus anúncios de alteração, ainda não passou no dia em que os dados foram lidos. O anúncio não diz se o procedimento foi depois anulado ou ficou deserto.',
-  change: 'Um anúncio de alteração junta-se ao anúncio de procedimento mais recente da mesma entidade (NIF) com o mesmo endereço das peças do procedimento, publicado antes dele.',
+  change: 'Um anúncio de alteração junta-se ao anúncio de procedimento que ele indica como anterior (anuncioAnterior). Se esse anúncio não está nos ficheiros lidos, junta-se ao anúncio de procedimento mais recente da mesma entidade (NIF) com o mesmo endereço das peças do procedimento, publicado antes dele.',
   price: 'Preço base = PrecoBase do anúncio, quando é um número.',
   category: 'Categoria = a divisão CPV (dois primeiros algarismos) do primeiro CPV do anúncio.',
   window: 'Dias para propostas = PrazoPropostas do anúncio de procedimento (dias entre a publicação e o fim do prazo), quando é um número inteiro de 0 ou mais; um anúncio de alteração pode alargar o prazo, os dias mostrados são os do primeiro anúncio. Mediana do comprador e do país: sobre todos os anúncios de procedimento dos ficheiros lidos, abertos ou não; a do comprador só com {min} anúncios ou mais.'
@@ -36,6 +39,14 @@ const number = s => { const v = String(s ?? '').trim().replace(',', '.'); return
 /** T8: a whole number of days, zero or more; anything else is no value (never zero). */
 const days = s => { const v = String(s ?? '').trim(); return /^\d+$/.test(v) ? Number(v) : null; };
 const list = v => (Array.isArray(v) ? v : []).map(x => text(x)).filter(x => x && x !== 'null');
+/**
+ * Lots: names until the November 2026 export, objects since ({ numLot, designacaoLote, cpvAliasId, ... }, one per lot AND CPV, and an
+ * undivided tender comes as a single "Lote 1"). So: distinct lot numbers, and one lot is no division (0, as the old files said).
+ */
+const lotCount = v => {
+  const n = new Set(list((Array.isArray(v) ? v : []).map(x => (x && typeof x === 'object' ? x.numLot ?? x.designacaoLote : x)))).size;
+  return n > 1 ? n : 0;
+};
 
 /** One notice → a plain record, or { unreadable: reason } when a field every notice must have is missing or malformed. */
 export function readNotice(n) {
@@ -55,8 +66,10 @@ export function readNotice(n) {
     price: number(n.PrecoBase),
     dr: httpUrl(n.url),
     documents: httpUrl(n.PecasProcedimento),
-    lots: list(n.Lotes).length,
-    window: days(n.PrazoPropostas)
+    lots: lotCount(n.Lotes),
+    window: days(n.PrazoPropostas),
+    // T2: the notice a change amends (since the November 2026 export: [{ antNAnuncio, antTipoActo, ... }]).
+    previous: text((Array.isArray(n.anuncioAnterior) ? n.anuncioAnterior[0] : null)?.antNAnuncio) || null
   };
 }
 
@@ -78,16 +91,28 @@ export function openTenders(notices, { today, takedown = new Set() }) {
   stats.procedures = procs.length;
   stats.changes = changes.length;
 
-  // T2: by buyer and documents address, latest procedure published on or before the change.
+  // T2: the notice the change names (through earlier changes, to their procedure); without one in the files read, by buyer and
+  // documents address, latest procedure published on or before the change.
+  const procById = new Map(procs.map(p => [p.id, p])), changeById = new Map(changes.map(c => [c.id, c]));
+  const named = c => {
+    const seen = new Set();
+    for (let id = c.previous; id && !seen.has(id); id = changeById.get(id)?.previous) {
+      seen.add(id);
+      if (procById.has(id)) return procById.get(id);
+    }
+    return null;
+  };
   const byKey = new Map();
   for (const p of procs) if (p.documents) (byKey.get(p.nif + ' ' + p.documents) ?? byKey.set(p.nif + ' ' + p.documents, []).get(p.nif + ' ' + p.documents)).push(p);
   for (const l of byKey.values()) l.sort((a, b) => a.published - b.published || (a.id < b.id ? -1 : 1));
   const alone = [];
   for (const c of changes) {
     const l = c.documents ? byKey.get(c.nif + ' ' + c.documents) : null;
-    const p = l?.filter(x => x.published <= c.published).at(-1);
+    const p = named(c) ?? l?.filter(x => x.published <= c.published).at(-1);
     if (p) { p.changes.push(c); stats.attached++; } else alone.push({ ...c, urgent: false, changes: [], alone: true });
   }
+  // The November 2026 export left ~3,000 procedures without PecasProcedimento that their changes still carry: the same procedure's.
+  for (const p of procs) p.documents ??= p.changes.map(c => c.documents).find(Boolean) ?? null;
 
   const rows = [];
   for (const p of [...procs, ...alone]) {

@@ -63,7 +63,10 @@ test('dates: parsed as dates, with or without a time; impossible dates are null'
   assert.equal(parseDay('01/03/2025 10:11:12'), parseDay('01/03/2025'));
   assert.equal(parseDay('31/02/2025'), null);
   assert.equal(parseDay(null), null);
-  assert.equal(parseDay('2025-03-01'), null);
+  assert.equal(parseDay('2025-03-01'), parseDay('01/03/2025')); // Portal BASE's November 2026 format
+  assert.equal(parseDay('2025-03-01T10:11:12'), parseDay('01/03/2025'));
+  assert.equal(parseDay('2025-02-31'), null);
+  assert.equal(parseDay('2025-3-1'), null);
   assert.ok(parseDay('02/01/2025') < parseDay('01/02/2025')); // 2 Jan before 1 Feb, which text order would get wrong
 });
 

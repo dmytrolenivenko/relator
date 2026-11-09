@@ -63,7 +63,7 @@ test('T6: the category is the CPV division of the first CPV; T7: a takedown buye
 
 test('a notice without its buyer or with an unreadable deadline is unreadable; an unknown kind is counted apart', () => {
   assert.ok(readNotice(notice({ nifEntidade: '' })).unreadable);
-  assert.ok(readNotice(notice({ DataLimitePropostas: '2026-01-20' })).unreadable);
+  assert.ok(readNotice(notice({ DataLimitePropostas: '2026-02-31' })).unreadable);
   const { rows, stats } = openTenders([notice({ tipoActo: 'Anúncio novo' })], { today });
   assert.equal(rows.length, 0);
   assert.equal(stats.unknownActs.get('Anúncio novo'), 1);
@@ -103,4 +103,35 @@ test('T8: the medians count every procedure of the files (open or closed), per b
   assert.deepEqual(windows.buyers.get('600000000'), { median: 40, n: 1 });
   assert.equal(windows.buyers.has('700000000'), false);
   assert.deepEqual(windows.national, { median: 14, p10: 3, p90: 40, n: 6 });
+});
+
+test('November 2026 export: ISO dates and lots as objects (one per lot and CPV; a single lot is no division)', () => {
+  const lot = (numLot, cpv) => ({ numLot, designacaoLote: `Lote ${numLot}`, cpvAliasId: cpv, valorBaseLote: 0 });
+  const iso = { dataPublicacao: '2026-01-02', DataLimitePropostas: '2026-01-20' };
+  const { rows, stats } = openTenders([
+    notice({ ...iso, Lotes: [lot('1', '90910000-9'), lot('1', '90911000-6'), lot('2', '90910000-9')] }),
+    notice({ ...iso, nAnuncio: '2/2026', nifEntidade: '600000000', Lotes: [lot('1', '90910000-9')] }),
+    notice({ ...iso, nAnuncio: '3/2026', nifEntidade: '700000000', Lotes: null, CPVs: null, tiposContrato: null })
+  ], { today });
+  assert.equal(stats.unreadable.length, 0);
+  assert.equal(rows.find(r => r.id === '1/2026').deadline, '2026-01-20');
+  assert.deepEqual(Object.fromEntries(rows.map(r => [r.id, r.lots])), { '1/2026': 2, '2/2026': 0, '3/2026': 0 });
+  assert.equal(readNotice(notice({ Lotes: ['Lote 1 - Informática', 'Lote 2 - Mobiliário'] })).lots, 2);
+});
+
+test('T2 since November 2026: a change joins the procedure it names, through earlier changes, and lends it its documents', () => {
+  const prev = (nAnuncio, act) => [{ antNAnuncio: nAnuncio, antTipoActo: act }];
+  const { rows, stats } = openTenders([
+    notice({ DataLimitePropostas: '10/01/2026', PecasProcedimento: '' }),
+    notice({ nAnuncio: '9/2026', tipoActo: 'Anúncio de Alteração', dataPublicacao: '08/01/2026', DataLimitePropostas: '20/01/2026', anuncioAnterior: prev('1/2026', 'Anúncio de procedimento') }),
+    notice({ nAnuncio: '12/2026', tipoActo: 'Anúncio de Alteração', dataPublicacao: '09/01/2026', DataLimitePropostas: '30/01/2026', anuncioAnterior: prev('9/2026', 'Anúncio de Alteração') }),
+    // names a procedure of a year not read: the buyer-and-documents rule still applies
+    notice({ nAnuncio: '13/2026', nifEntidade: '600000000', tipoActo: 'Anúncio de Alteração', DataLimitePropostas: '30/01/2026', anuncioAnterior: prev('5/2025', 'Anúncio de procedimento') })
+  ], { today });
+  assert.equal(stats.attached, 2);
+  const r = rows.find(x => x.id === '1/2026');
+  assert.equal(r.deadline, '2026-01-30');
+  assert.equal(r.changed, true);
+  assert.equal(r.documents, DOCS);
+  assert.equal(rows.find(x => x.id === '13/2026').alone, true);
 });
