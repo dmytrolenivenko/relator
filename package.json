@@ -1,10 +1,9 @@
 {
   "name": "relator",
   "private": true,
-  "description": "Data pipeline: official files -> staging -> web/public/data (only if every script passed), then the permanent archive. Each step stops on any doubt.",
+  "description": "Data pipeline: official files -> staging -> web/public/data (only if every script passed), then the day's numbers in R2 (history). Each step stops on any doubt.",
   "scripts": {
-    "data": "node tools/run.mjs && node tools/archive.mjs",
-    "archive": "node tools/archive.mjs",
+    "data": "node tools/run.mjs",
     "history": "node tools/history.mjs",
     "test": "node --test \"tools/test/*.test.mjs\"",
     "build": "npm run data && npm --prefix web run build"

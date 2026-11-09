@@ -29,7 +29,7 @@ const reg = parseEuRegister(buf.toString('utf8'));
 if (reg.rows.length < MIN_ROWS) throw new Error(`EU register: only ${reg.rows.length} organisations with a Portuguese head office (expected ${MIN_ROWS}+) — the export may have changed. Nothing published.`);
 
 writeOut('registo-ue.json', {
-  // No exportDate: it moves every day, and run.mjs would then keep (and archive) a new 118 MB copy each day.
+  // No exportDate: it moves every day, and run.mjs would then see a new 118 MB file (and a data change) each day.
   // A new copy is kept only when an organisation's published data changed; the receipt's fetchedAt says when it was read.
   generatedAt: new Date().toISOString(),
   sources: [receipt],

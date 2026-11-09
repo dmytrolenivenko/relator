@@ -12,8 +12,8 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { VotesService } from '../../core/votes.service';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { ptDate } from '../votes/vote-receipts';
+import { stepState } from '../../core/percurso-steps';
 
-type StepState = 'done' | 'now' | 'ok' | 'no' | 'stop' | 'todo' | 'never';
 
 interface ShownVote { id: string; result: string | null; unanimous: boolean; positions: Record<string, Position | null> | null; page: boolean; above: boolean }
 interface ShownCommitteeVote {
@@ -205,10 +205,9 @@ export class PercursoComponent {
     const relAt = Math.max(0, keys.indexOf('comissao'));
     const pages = this.deputyPages();
     const rel = this.rapporteurs().map(([id, name, party, committee]) => ({ id, name, party, committee, page: !!id && pages.has(id) }));
-    const endState: StepState = s.end === 'publicada' ? 'ok' : s.end === 'rejeitada' || s.end === 'nao-admitida' ? 'no' : s.end ? 'stop' : 'now';
     const groups = keys.map((key, k) => {
       const events = ini.e.filter(e => e[2] === k).map(shown);
-      const state: StepState = k < s.i ? 'done' : k === s.i ? endState : s.end ? 'never' : 'todo';
+      const state = stepState(k, s);
       const from = events[0]?.date ?? null, to = events.at(-1)?.date ?? null;
       const note = state === 'never' ? 'não chegou a esta etapa'
         : state === 'todo' ? 'ainda não'

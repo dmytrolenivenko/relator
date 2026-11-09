@@ -10,10 +10,10 @@
  *   web/public/derived/tutelas.json           who answers for the money: every buyer's ministry (SIOE), per ministry what, how and with whom
  *   web/public/derived/municipios.json        the Raio-X do município (M5; on by default, VP_SIOE=0 switches it off)
  * `derived-sources.json` goes to the data folder instead, so tools/run.mjs keeps the raw copies of the zips it cites
- * and tools/archive.mjs archives them like any other receipt.
+ * and the site shows their receipts like any other.
  *
  * derived/ is not committed (built at deploy) and sits outside the data folder tools/run.mjs swaps. It rebuilds once a month
- * (IMPIC republishes every zip weekly, and each new copy is archived): otherwise exit 3, nothing new. (It used to follow
+ * (IMPIC republishes every zip weekly): otherwise exit 3, nothing new. (It used to follow
  * contracts.mjs's contratos/, the yearly totals; that step was retired on 1 Nov 2026, nothing on the site read it any more.)
  * Stop checks (spec §9) fail the build; the published derived/ stays as it was. Facts only: rules in lib/base.mjs and lib/barometro.mjs.
  *
@@ -590,7 +590,7 @@ write('index.json', {
   partial,
   sources: [...sources, ...fundSources]
 });
-// The receipts of the zips (and of the funds' workbooks) go to the data folder too, so run.mjs keeps their raw copies and archive.mjs archives them.
+// The receipts of the zips (and of the funds' workbooks) go to the data folder too, so run.mjs keeps their raw copies and the site shows their receipts.
 const allSources = [...sources, ...fundSources];
 writeOut('derived-sources.json', sortKeys({ generatedAt, contents: allSources.map(s => ({ id: s.id.split(':')[0], publishedAt: s.publishedAt, bytes: s.bytes })), sources: allSources }));
 

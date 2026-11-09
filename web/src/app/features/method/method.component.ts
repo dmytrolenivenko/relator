@@ -125,7 +125,7 @@ import { AREA_SHORT } from '../financas/fin-format';
         <li>Verificação em código antes de publicar: cada frase tem de citar o texto, cada número tem de estar no excerto citado e o tamanho tem limites.
             Se alguma coisa falhar, não há resumo.</li>
         <li>Corre antes da publicação, não enquanto lês. O modelo, o pedido exato, a data e a impressão digital do PDF ficam no botão
-            <span class="chip">fonte</span>, e o PDF lido fica guardado no arquivo.</li>
+            <span class="chip">fonte</span>, com a ligação para o PDF no site do Parlamento.</li>
         <li>O resumo aparece fechado, por baixo do título oficial, com a etiqueta «Resumo automático, feito por IA. Pode conter erros. Só o texto oficial faz fé.»
             Se o texto oficial for substituído, o resumo antigo deixa de aparecer.</li>
         <li>Nunca preenche um dado que a fonte não dá, nem avalia ou ordena partidos.</li>

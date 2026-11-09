@@ -70,7 +70,7 @@ test('pulse: contract totals from derived/categorias.json; an old day falls back
 test('history files: named files, the deputies folder and derived/; left-out files stay out; missing ones listed', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vp-history-'));
   const data = path.join(root, 'data'), derived = path.join(root, 'derived');
-  for (const rel of ['parties.json', 'votes.json', 'summary.json', 'glossary.json', 'archive.json', 'history.json', 'deputados/7.json', 'contratos/2026.json', 'raw/x.json'])
+  for (const rel of ['parties.json', 'votes.json', 'summary.json', 'glossary.json', 'history.json', 'deputados/7.json', 'contratos/2026.json', 'raw/x.json'])
     fs.mkdirSync(path.dirname(path.join(data, rel)), { recursive: true }), fs.writeFileSync(path.join(data, rel), '{}');
   fs.mkdirSync(path.join(derived, 'entidades'), { recursive: true });
   fs.writeFileSync(path.join(derived, 'fundos.json'), '{}');

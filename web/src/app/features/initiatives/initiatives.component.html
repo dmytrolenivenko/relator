@@ -111,13 +111,21 @@
     </p>
   </section>
 
-  @for (g of monthGroups(); track g.month) {
-    <section class="month">
-      <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }}</h2></div>
-      <vp-initiative-list [items]="g.items" [initial]="g.items.length" [showAuthors]="true" [themeDot]="true"
-        [title]="listTitle(g.month)" [src]="f.src.all" [votesByIni]="votesByIni()" [parties]="voteParties()" />
-    </section>
-  } @empty {
+  @if (monthRows().length) {
+    <div class="ltab">
+      <vp-list-head num="Etapa" />
+      @for (g of monthRows(); track g.month) {
+        <section class="month">
+          <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>
+          <ol class="lrows" [attr.aria-label]="listTitle(g.month)">
+            @for (r of g.rows; track r.key) {
+              <li [vpOpenRow]="abrir() === r.key"><vp-list-row [row]="r" [open]="abrir() === r.key" (toggle)="toggle(r.key)" /></li>
+            }
+          </ol>
+        </section>
+      }
+    </div>
+  } @else {
     <p class="empty">Nenhuma iniciativa com estes filtros. <button type="button" class="reset" (click)="reset()">Limpar filtros</button></p>
   }
 

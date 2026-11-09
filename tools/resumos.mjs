@@ -56,7 +56,7 @@ const callApi = async job => {
   }
 };
 // Every paid answer is saved here the moment it arrives. The daily job keeps this folder in the GitHub Actions cache even when it
-// fails later (the archive step runs after this one): a failed run used to throw its summaries away, and the next run paid again.
+// fails later (a cross-file check runs after this one): a failed run used to throw its summaries away, and the next run paid again.
 const ANSWERS = path.join(ROOT, '.resumos-cache');
 const savedAnswer = job => {
   try { return JSON.parse(fs.readFileSync(path.join(ANSWERS, cacheName(job.sha)), 'utf8')); } catch { return null; }

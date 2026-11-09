@@ -11,7 +11,6 @@ import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { GlossaryService } from '../../core/glossary/glossary.service';
 import { DeputiesService } from '../../core/deputies.service';
 import { PartiesService } from '../../core/parties.service';
-import { ArchiveService } from '../../core/provenance/archive.service';
 import { ProvenanceService } from '../../core/provenance/provenance.service';
 import { VotesService } from '../../core/votes.service';
 
@@ -31,8 +30,8 @@ const SOURCE_GROUPS = [
   imports: [DatePipe, DecimalPipe],
   template: `
     <section class="intro">
-      <p>Estes são os ficheiros oficiais usados no site. Para cada ficheiro guardamos a impressão digital (SHA-256) no momento em que foi descarregado@if (archive.rule()) {,
-         e publicamos a cópia exata. Qualquer pessoa pode confirmar que não foi alterada.} @else {.}</p>
+      <p>Estes são os ficheiros oficiais usados no site. Para cada ficheiro guardamos a impressão digital (SHA-256) no momento em que foi descarregado:
+         qualquer pessoa pode descarregar o ficheiro oficial e confirmar que é o mesmo.</p>
     </section>
 
     @if (loaded()) {
@@ -46,7 +45,6 @@ const SOURCE_GROUPS = [
             <dl>
               <dt>Ficheiro</dt><dd><code>{{ s.fileName }}</code> · {{ s.bytes | number:'1.0-0':'pt' }} bytes</dd>
               <dt>Verificado</dt><dd>{{ s.fetchedAt | date:'dd-MM-y, HH:mm':'':'pt' }}</dd>
-              @if (archive.rule() && s.copiedAt && s.copiedAt !== s.fetchedAt) { <dt>Cópia de</dt><dd>{{ s.copiedAt | date:'dd-MM-y, HH:mm':'':'pt' }} (os dados publicados não mudaram desde então)</dd> }
               @if (s.legislature) { <dt>Legislatura</dt><dd>{{ s.legislature }}</dd> }
               <dt>Licença</dt><dd>{{ s.licence }} · <a [href]="s.licenceUrl ?? s.page" target="_blank" rel="noopener">ver na página oficial ↗</a></dd>
               <dt>SHA-256</dt><dd><code class="hash">{{ s.sha256 }}</code></dd>
@@ -54,7 +52,6 @@ const SOURCE_GROUPS = [
             @if (s.note) { <p class="note">{{ s.note }}</p> }
             <div class="actions">
               <a [href]="s.url" target="_blank" rel="noopener">Ficheiro oficial ↗</a>
-              @if (archive.urlOf(s.sha256); as copyUrl) { <a [href]="copyUrl" target="_blank" rel="noopener">A nossa cópia ↗</a> }
             </div>
           </li>
         }
@@ -69,30 +66,22 @@ const SOURCE_GROUPS = [
           <ul>
             @for (l of logos(); track l.code) {
               <li><b>{{ l.code }}</b> · <a [href]="l.logo.sourceUrl" target="_blank" rel="noopener">original ↗</a> ·
-                <a [href]="archive.urlOf(l.logo.sha256) ?? l.logo.path" target="_blank" rel="noopener">a nossa cópia ↗</a><br><code class="hash">{{ l.logo.sha256 }}</code></li>
+                <a [href]="l.logo.path" target="_blank" rel="noopener">a nossa cópia ↗</a><br><code class="hash">{{ l.logo.sha256 }}</code></li>
             }
           </ul>
-        </section>
-      }
-
-      @if (archive.rule(); as rule) {
-        <section class="how">
-          <h2>Arquivo</h2>
-          <p>{{ rule }} Assim continua a ser possível descarregar a versão de cada ficheiro oficial de onde vêm os dados do site, mesmo depois de a fonte a mudar.</p>
         </section>
       }
 
       <section class="how">
         <h2>Como confirmar</h2>
         <ol>
-          <li>@if (archive.rule()) {Descarrega a nossa cópia (ou o ficheiro oficial).} @else {Descarrega o ficheiro oficial.}</li>
+          <li>Descarrega o ficheiro oficial.</li>
           <li>Calcula a impressão digital: no Windows <code>certutil -hashfile NOME SHA256</code>,
               no Mac ou Linux <code>shasum -a 256 NOME</code>.</li>
           <li>Compara com o valor acima. Se for igual, o ficheiro é exatamente o que usámos.</li>
         </ol>
         <p>Se o ficheiro oficial de hoje der outro valor, ou é uma versão nova, ou mudaram partes que não usamos
-           (algumas páginas HTML mudam partes técnicas a cada pedido; essas estão assinaladas na nota de cada ficheiro). Para saber qual, compara o conteúdo.
-           @if (archive.rule()) {Só guardamos uma cópia nova quando os dados que publicamos mudam: a nossa cópia é a versão que produziu os dados mostrados.}</p>
+           (algumas páginas HTML mudam partes técnicas a cada pedido; essas estão assinaladas na nota de cada ficheiro). Para saber qual, compara o conteúdo.</p>
         <p>As regras (o que conta como lugar, quem é líder, como se lê uma votação, etc.) estão escritas no botão
            <span class="chip">fonte</span> de cada valor.</p>
       </section>
@@ -140,7 +129,6 @@ const SOURCE_GROUPS = [
 })
 export class SourcesComponent {
   readonly provenance = inject(ProvenanceService);
-  readonly archive = inject(ArchiveService);
 
   // Loading the files registers their receipts; the list shows every one of them.
   private readonly parties = toSignal(inject(PartiesService).file$);
