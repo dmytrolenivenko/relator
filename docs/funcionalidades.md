@@ -119,7 +119,7 @@ it went:
 | Entidades `/entidades` (was `/empresas`) | Quem recebe o dinheiro? | every company and body with a page; «Recebem fundos» (D4) beside Compram and Vendem. Since 9 Nov 2026 three levels: the row → opened in place (`?abrir=<nif>`: what it buys and sells, the direct-award share, EU funds, the 3 it deals with most, its 3 biggest contracts) → `/entidade/:nif` (the name's link) | the row as a link straight to the page |
 | Oportunidades `/mercado` | Que contratos públicos posso disputar no meu setor? | O meu mercado, renamed; since 26 Oct 2026 one panel whatever the filters, the Agenda folded in as its list (a district: every contract, CSV, .ics), and the open tenders (D8) under it. Since 9 Nov 2026 a contract has three levels: the row → opened in place → the contract's page `/contrato/:id?d=<district>` (the contract, who buys and holds it, this buyer's other contracts ending, this buyer with this holder, similar contracts of other buyers; Seguir o comprador moved there) | the Agenda as a separate tab |
 
-Seguidos (`/seguir`) is no longer a card: a "♡ Seguidos" link beside the strip.
+Seguidos (`/seguir`) is no longer a card: a "♡ Seguidos" link beside the strip. Since 10 Nov 2026 the page is a digest: one hairline-separated row per followed body (name `›` and «Deixar de seguir»), its new contracts as `.er` rows, no boxes.
 
 | # | Feature | Status | Data ([`fontes.md`](fontes.md)) |
 |---|---|---|---|

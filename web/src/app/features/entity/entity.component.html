@@ -1,9 +1,11 @@
 @if (entity(); as e) {
   <header class="head">
     <div class="who">
+      <p class="kick"><a routerLink="/entidades">Entidades</a> › <b>NIF {{ e.nif }}</b>@if (e.buyerType; as t) { · {{ t.label }} }</p>
       <h1>{{ e.name }}</h1>
       @if (answer(); as a) { <p class="answer"><b>{{ a.big }}</b> {{ a.text }}</p> }
       <p class="nif">NIF {{ e.nif }}@if (e.buyerType; as t) { · <i class="type-sq" aria-hidden="true" [style.background]="typeColor(t.key)"></i>{{ t.label }} <vp-src [items]="typeItems(e)" [title]="'Tipo do comprador: ' + e.name" /> }@if (theme(); as t) { · <a class="theme-chip th-link" [routerLink]="['/tema', t.key]" [style.--tc]="t.color"><i></i>Tema: {{ t.label }} ›</a> }</p>
+      <p class="acts"><vp-copy-link [path]="'/entidade/' + e.nif" /></p>
     </div>
     <button type="button" class="follow" [class.on]="following()" [attr.aria-pressed]="following()" (click)="toggleFollow()">{{ following() ? 'A seguir' : 'Seguir' }}</button>
   </header>
@@ -110,12 +112,11 @@
               @for (r of en.rows; track r.id) {
                 <li class="er">
                   <span class="er-what">
-                    @if (r.object === 0) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="r.object || ''">{{ r.object || 'Sem objeto publicado' }}</b> }
+                    @if (r.object === 0) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out" [title]="r.object || ''"><a class="er-go" [href]="baseUrl(r.id)" target="_blank" rel="noopener">{{ r.object || 'Sem objeto publicado' }}<span class="sr-only"> (página oficial, abre noutro separador)</span></a></b> }
                     <small>@if (r.other[2]) { <a [routerLink]="['/entidade', r.other[0]]">{{ r.other[1] }}</a> } @else { {{ r.other[1] }} }<span class="er-kind"> · <i class="kind-sq" aria-hidden="true" [style.background]="'var(--kind-' + r.kind + ')'"></i>{{ kindLabel(r.kind) }}</span><span class="er-end"> · termina {{ endShort(r.end) }}</span></small>
                   </span>
                   <span class="er-when">termina {{ endIn(r.end) }}</span>
                   <span class="er-eur">{{ eurS(r.euros) }}</span>
-                  <a class="er-base" [href]="baseUrl(r.id)" target="_blank" rel="noopener" title="Ver no Portal BASE">↗<span class="sr-only">Ver no Portal BASE (página oficial, abre noutro separador)</span></a>
                 </li>
               }
             </ol>
@@ -179,14 +180,13 @@
               @for (b of v.biggest; track b.id) {
                 <li class="er">
                   <span class="er-what">
-                    @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="b.object || ''">{{ b.object || 'Sem objeto publicado' }}</b> }
+                    @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out" [title]="b.object || ''"><a class="er-go" [href]="b.url" target="_blank" rel="noopener">{{ b.object || 'Sem objeto publicado' }}<span class="sr-only"> (página oficial, abre noutro separador)</span></a></b> }
                     <small>@if (linkOf(b.counterpart); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(b.counterpart) }}</a> } @else { <span [class.quiet]="b.counterpart.removed">{{ nameOf(b.counterpart) }}</span> }@if (coSuppliers(b); as co) { {{ co }} }</small>
                     <ng-container [ngTemplateOutlet]="erMore" [ngTemplateOutletContext]="{ $implicit: b }" />
                     @if (b.modifications; as m) { <span class="mod">{{ modText(b) }}</span> }
                   </span>
                   <span class="er-when">@if (b.date) { {{ date(b.date) }} } <small>{{ b.procedure }}</small></span>
                   <span class="er-eur">{{ eur(b.euros) }}</span>
-                  <a class="er-base" [href]="b.url" target="_blank" rel="noopener" title="Ver no Portal BASE">↗<span class="sr-only">Ver no Portal BASE (página oficial, abre noutro separador)</span></a>
                 </li>
               }
             </ol>
@@ -213,13 +213,12 @@
                 @for (b of te.rows; track b.id) {
                   <li class="er">
                     <span class="er-what">
-                      @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="b.object || ''">{{ b.object || 'Sem objeto publicado' }}</b> }
+                      @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out" [title]="b.object || ''"><a class="er-go" [href]="b.url" target="_blank" rel="noopener">{{ b.object || 'Sem objeto publicado' }}<span class="sr-only"> (página oficial, abre noutro separador)</span></a></b> }
                       <small>@if (linkOf(b.counterpart); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(b.counterpart) }}</a> } @else { <span [class.quiet]="b.counterpart.removed">{{ nameOf(b.counterpart) }}</span> } · {{ b.ended }}</small>
                       <ng-container [ngTemplateOutlet]="erMore" [ngTemplateOutletContext]="{ $implicit: b }" />
                     </span>
                     <span class="er-when">@if (b.date) { {{ date(b.date) }} } <small>{{ b.procedure }}</small></span>
                     <span class="er-eur">{{ eur(b.euros) }}</span>
-                    <a class="er-base" [href]="b.url" target="_blank" rel="noopener" title="Ver no Portal BASE">↗<span class="sr-only">Ver no Portal BASE (página oficial, abre noutro separador)</span></a>
                   </li>
                 }
               </ol>
@@ -233,6 +232,8 @@
       </div>
     }
   }
+
+  <vp-l3-related [links]="related()" />
 
   <footer class="foot">
     @if (dataDay(); as day) {

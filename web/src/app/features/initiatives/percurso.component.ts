@@ -52,9 +52,13 @@ interface CommitteeRow {
             <li [class]="g.state">
               <span class="dot" aria-hidden="true"></span>
               @if (g.phases.length || g.rows.length) {
-                <details [open]="g.open">
-                  <summary><b>{{ g.name }}</b><span class="nt">{{ g.note }}</span></summary>
-                  <div class="in">
+                <!-- A stage that opens: the line is the click (as every row that opens), the chevron right after its label. -->
+                <div class="ph-h" (click)="flip(g.key)">
+                  <b>{{ g.name }}</b><span class="nt">{{ g.note }}</span>
+                  <button type="button" class="caret lrow-chev" [attr.aria-expanded]="isOpen(g)" [attr.aria-controls]="'pc-' + g.key" [attr.aria-label]="(isOpen(g) ? 'Fechar: ' : 'Abrir: ') + g.name"></button>
+                </div>
+                @if (isOpen(g)) {
+                  <div class="in" [id]="'pc-' + g.key">
                     @if (g.rows.length) {
                       <div class="cm">
                         <p class="sub">Nas comissões · {{ g.voted }} {{ g.voted === 1 ? 'votação' : 'votações' }}@if (g.committees > 1) { em {{ g.committees }} comissões }</p>
@@ -135,7 +139,7 @@ interface CommitteeRow {
                       </ul>
                     }
                   </div>
-                </details>
+                }
               } @else {
                 <p class="h"><b>{{ g.name }}</b><span class="nt">{{ g.note }}</span></p>
               }
@@ -169,15 +173,14 @@ interface CommitteeRow {
     li.never, li.todo { color: var(--muted); }
     li.never .dot { border-style: dashed; }
     /* A stage: its name and dates on one line; the line opens what happened in it (a chevron that turns, at the right). */
-    .h, summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; }
-    .h b, summary b { font-size: 15.5px; }
+    .h, .ph-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; }
+    .h b, .ph-h b { font-size: 15.5px; }
     li.never b, li.todo b { font-weight: 500; }
     .nt { font-size: 13px; color: var(--muted); }
-    summary { cursor: pointer; list-style: none; padding-right: 24px; position: relative; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: ''; position: absolute; right: 4px; top: 6px; width: 7px; height: 7px; border: solid var(--green); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .15s; }
-    details[open] > summary::after { transform: rotate(-135deg); top: 9px; }
-    summary:hover b { color: var(--green); }
+    .ph-h { cursor: pointer; align-items: center; }
+    .ph-h:hover b { color: var(--green); }
+    .ph-h .caret { margin-left: 0; }
+    @media (max-width: 560px) { .ph-h .caret.lrow-chev { min-width: 44px; min-height: 44px; margin: -9px 0 -9px -4px; background: none; color: var(--muted); } }
     .in { display: grid; gap: 8px; margin-top: 10px; }
     .sub { margin: 6px 0 0; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
     .cm { display: grid; gap: 6px; min-width: 0; }
@@ -234,6 +237,14 @@ export class PercursoComponent {
   readonly shownVote = input<string | null>(null);
 
   readonly ROWS = ROWS;
+  /** The stages whose open state was flipped from its default (open where it is, or where there is a vote). */
+  private readonly flipped = signal<ReadonlySet<string>>(new Set());
+  isOpen(g: { key: string; open: boolean }): boolean { return g.open !== this.flipped().has(g.key); }
+  flip(key: string): void {
+    const next = new Set(this.flipped());
+    if (!next.delete(key)) next.add(key);
+    this.flipped.set(next);
+  }
   private readonly file = toSignal(inject(PercursoService).file$);
   private readonly votes = toSignal(inject(VotesService).file$);
   /** The votes that have a page of their own (first-reading votes, votes.json). */

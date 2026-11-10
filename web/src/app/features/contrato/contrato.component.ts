@@ -7,7 +7,10 @@ import { FollowService } from '../../core/follow.service';
 import { AgendaRow, AgendaShard } from '../../core/models/derived.models';
 import { pageTitle } from '../../core/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
-import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { L3HeadComponent } from '../../shared/l3/l3-head.component';
+import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { L3PageComponent } from '../../shared/l3/l3-page.component';
+import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { nf, ptDate } from '../barometro/barometro.util';
 import { BASE_URL, eurS } from '../financas/fin-format';
@@ -34,70 +37,58 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
 @Component({
   selector: 'vp-contrato',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, NotFoundComponent],
+  imports: [RouterLink, NotFoundComponent, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @if (found(); as f) {
       @let r = f.row;
-      <header class="head">
-        <div class="who">
-          <p class="kicker">Contrato {{ r[0] }} · {{ districtLabel() }}</p>
-          <h1>@if (r[11] === 0) { Objeto omitido (pode conter dados pessoais) } @else { {{ r[11] || 'Sem objeto publicado' }} }</h1>
-        </div>
-        <button type="button" class="follow" [class.on]="follow.isFollowing(r[1])" [attr.aria-pressed]="follow.isFollowing(r[1])" (click)="follow.toggle(r[1], name(r[1])[0])">{{ follow.isFollowing(r[1]) ? '♥ A seguir o comprador' : '♡ Seguir o comprador' }}</button>
-      </header>
+      <vp-l3-page>
+        <ng-container top>
+          <vp-l3-head [trail]="{ label: 'Mercado', link: '/mercado', query: realDistrict() ? { d: realDistrict()! } : undefined }" [kind]="'Contrato ' + r[0]" [meta]="[districtLabel()]"
+            [title]="r[11] === 0 ? 'Objeto omitido (pode conter dados pessoais)' : (r[11] || 'Sem objeto publicado')" [out]="[{ label: 'Ver no Portal BASE', href: base(r[0]) }]"
+            [path]="'/contrato/' + r[0] + (f.slug ? '?d=' + f.slug : '')" [src]="receipts()" [srcTitle]="'Contrato ' + r[0]">
+            <ng-container chips>
+              <button type="button" class="follow" [class.on]="follow.isFollowing(r[1])" [attr.aria-pressed]="follow.isFollowing(r[1])" (click)="follow.toggle(r[1], name(r[1])[0])">{{ follow.isFollowing(r[1]) ? '♥ A seguir o comprador' : '♡ Seguir o comprador' }}</button>
+            </ng-container>
+          </vp-l3-head>
+          <vp-l3-facts [facts]="facts()" />
+          @if (r[10]; as next) { <p class="note">O comprador já assinou um contrato seguinte (o mesmo código CPV) em {{ date(next) }}.</p> }
+          @else { <p class="note">Sem contrato seguinte registado no Portal BASE até {{ date(asOf()) }}: nenhum contrato posterior deste comprador com o mesmo código CPV. É o fim previsto, não um concurso aberto. {{ endNote }}</p> }
+        </ng-container>
 
-      <section aria-labelledby="c-facts">
-        <div class="section-head">
-          <h2 id="c-facts">O contrato</h2>
-          <vp-src [items]="receipts()" [title]="'Contrato ' + r[0]" />
-        </div>
-        <dl class="strip facts">
-          <div><dt class="strip-l">Valor</dt><dd class="strip-n">{{ eur(r[3]) }}</dd></div>
-          <div><dt class="strip-l">Termina</dt><dd class="strip-n">{{ date(r[4]) }}</dd></div>
-          <div><dt class="strip-l">Como foi atribuído</dt><dd class="strip-n"><i class="kind-sq" aria-hidden="true" [style.background]="'var(--kind-' + r[5] + ')'"></i>{{ kindName(r[5]) }}</dd><dd class="strip-l">{{ procedure() }}</dd></div>
-          <div><dt class="strip-l">Categoria</dt><dd class="strip-n sm">{{ category() }}</dd></div>
-          @if (places()) { <div><dt class="strip-l">Local</dt><dd class="strip-n sm">{{ places() }}</dd></div> }
-        </dl>
-        @if (r[10]; as next) { <p class="note">O comprador já assinou um contrato seguinte (o mesmo código CPV) em {{ date(next) }}.</p> }
-        @else { <p class="note">Sem contrato seguinte registado no Portal BASE até {{ date(asOf()) }}: nenhum contrato posterior deste comprador com o mesmo código CPV. É o fim previsto, não um concurso aberto. {{ endNote }}</p> }
-      </section>
+        <section aria-labelledby="c-who">
+          <div class="section-head"><h2 id="c-who">Quem</h2></div>
+          <div class="od-who">
+            @if (name(r[1])[1]) { <a class="od-card" [routerLink]="['/entidade', r[1]]"><small>Quem compra</small><b>{{ name(r[1])[0] }} ›</b>@if (buyerLine(); as l) { <span>{{ l }}</span> }</a> }
+            @else { <span class="od-card"><small>Quem compra</small><b>{{ name(r[1])[0] }}</b>@if (buyerLine(); as l) { <span>{{ l }}</span> }</span> }
+            @for (h of r[2]; track h) {
+              @if (name(h)[1]) { <a class="od-card" [routerLink]="['/entidade', h]"><small>Quem tem o contrato</small><b>{{ name(h)[0] }} ›</b>@if (holderLine(h); as l) { <span>{{ l }}</span> }</a> }
+              @else { <span class="od-card"><small>Quem tem o contrato</small><b>{{ name(h)[0] }}</b>@if (holderLine(h); as l) { <span>{{ l }}</span> }</span> }
+            }
+          </div>
+        </section>
 
-      <section aria-labelledby="c-who">
-        <h2 id="c-who" class="sub">Quem</h2>
-        <div class="od-who">
-          @if (name(r[1])[1]) { <a class="od-card" [routerLink]="['/entidade', r[1]]"><small>Quem compra</small><b>{{ name(r[1])[0] }} ›</b>@if (buyerLine(); as l) { <span>{{ l }}</span> }</a> }
-          @else { <span class="od-card"><small>Quem compra</small><b>{{ name(r[1])[0] }}</b>@if (buyerLine(); as l) { <span>{{ l }}</span> }</span> }
-          @for (h of r[2]; track h) {
-            @if (name(h)[1]) { <a class="od-card" [routerLink]="['/entidade', h]"><small>Quem tem o contrato</small><b>{{ name(h)[0] }} ›</b>@if (holderLine(h); as l) { <span>{{ l }}</span> }</a> }
-            @else { <span class="od-card"><small>Quem tem o contrato</small><b>{{ name(h)[0] }}</b>@if (holderLine(h); as l) { <span>{{ l }}</span> }</span> }
+        @for (l of lists(); track l.key) {
+          @if (l.rows.length) {
+            <section [attr.aria-labelledby]="'c-' + l.key">
+              <div class="section-head"><h2 [id]="'c-' + l.key">{{ l.title }} <small>{{ l.note }}</small></h2></div>
+              <ol class="er-list">
+                @for (x of l.rows; track x.id) {
+                  <li class="er er-2">
+                    <span class="er-what">
+                      <b class="out ours"><a class="er-go" [routerLink]="['/contrato', x.id]" [queryParams]="{ d: f.slug }">{{ x.what }}</a></b>
+                      <small>@if (x.whoPage) { <a [routerLink]="['/entidade', x.whoNif]">{{ x.who }}</a> } @else { {{ x.who }} } · <i class="kind-sq" aria-hidden="true" [style.background]="'var(--kind-' + x.kind + ')'"></i>{{ kindName(x.kind) }} · {{ x.renewed ? 'seguinte assinado em ' + date(x.renewed) : 'termina ' + date(x.end) }}</small>
+                    </span>
+                    <span class="er-eur">{{ eur(x.euros) }}</span>
+                  </li>
+                }
+              </ol>
+            </section>
           }
-        </div>
-      </section>
-
-      @for (l of lists(); track l.key) {
-        @if (l.rows.length) {
-          <section [attr.aria-labelledby]="'c-' + l.key">
-            <h2 [id]="'c-' + l.key" class="sub">{{ l.title }} <small>{{ l.note }}</small></h2>
-            <ol class="cl">
-              @for (x of l.rows; track x.id) {
-                <li>
-                  <span class="cl-what">
-                    <a [routerLink]="['/contrato', x.id]" [queryParams]="{ d: f.slug }">{{ x.what }}</a>
-                    <small>@if (x.whoPage) { <a [routerLink]="['/entidade', x.whoNif]">{{ x.who }}</a> } @else { {{ x.who }} } · <i class="kind-sq" aria-hidden="true" [style.background]="'var(--kind-' + x.kind + ')'"></i>{{ kindName(x.kind) }} · {{ x.renewed ? 'seguinte assinado em ' + date(x.renewed) : 'termina ' + date(x.end) }}</small>
-                  </span>
-                  <span class="cl-eur">{{ eur(x.euros) }}</span>
-                </li>
-              }
-            </ol>
-          </section>
         }
-      }
 
-      <p class="acts">
-        <a class="lrow-go" [href]="base(r[0])" target="_blank" rel="noopener">Ver no Portal BASE ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a>
-        <a class="lrow-alt" routerLink="/mercado" [queryParams]="{ d: realDistrict() }" fragment="contratos">Mais contratos a terminar{{ realDistrict() ? ' em ' + districtLabel() : '' }} ›</a>
-      </p>
-      <p class="note">Dados do Portal BASE (ficheiro de {{ date(asOf()) }}). Só observações: o que os ficheiros dizem, sem dizer porquê.</p>
+        <vp-l3-related [links]="related()" />
+        <p class="note">Dados do Portal BASE (ficheiro de {{ date(asOf()) }}). Só observações: o que os ficheiros dizem, sem dizer porquê.</p>
+      </vp-l3-page>
     } @else if (found() === null) {
       <vp-not-found />
       <p class="note center">Este contrato não está entre os que terminam sem contrato seguinte. <a [href]="base(id() ?? '')" target="_blank" rel="noopener">Procurá-lo no Portal BASE ↗</a></p>
@@ -107,37 +98,15 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
   `,
   styles: `
     :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    section { display: grid; gap: 10px; min-width: 0; }
-    .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; padding-top: 8px; }
-    .who { display: grid; gap: 6px; min-width: 0; flex: 1 1 280px; }
-    .kicker { margin: 0; font-size: 14px; color: var(--muted); }
-    h1 { margin: 0; font-size: clamp(24px, 3.6vw, 36px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
     .follow { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font: 600 14px var(--sans); color: var(--green); background: var(--surface);
       border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .follow:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
     .follow.on { background: var(--green-soft); border-color: var(--green); }
-    .strip-n.sm { font-size: 16px; line-height: 1.3; }
     .kind-sq { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; vertical-align: 1px; }
     .note { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); max-width: 72ch; }
     .note.center { text-align: center; max-width: none; }
-    h2.sub { margin: 0; font-size: 19px; font-weight: 600; }
-    h2.sub small { font-size: 13.5px; font-weight: 400; color: var(--muted); }
     .od-card span { font-size: 13px; color: var(--muted); }
-    .cl { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-    .cl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--line); }
-    .cl-what { display: grid; gap: 2px; min-width: 0; }
-    .cl-what > a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--ink); text-decoration: none; }
-    .cl-what > a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-    .cl-what small { font-size: 13px; color: var(--muted); }
-    .cl-what small a { font-weight: 600; }
-    .cl-eur { font-weight: 600; white-space: nowrap; }
-    .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 0; }
-    @media (max-width: 560px) {
-      .cl { margin: 0 -16px; }
-      .cl li { padding: 12px 16px; }
-      .acts .lrow-go { flex: 1 1 100%; justify-content: center; }
-      .follow { flex: 1 1 100%; justify-content: center; }
-    }
+    @media (max-width: 560px) { .follow { flex: 1 1 100%; justify-content: center; } }
   `
 })
 export class ContratoComponent {
@@ -162,6 +131,29 @@ export class ContratoComponent {
       })))).pipe(filter((x): x is Found => !!x), take(1), defaultIfEmpty(null));
     })
   ));
+
+  /** Four facts: the value, when it ends, how it was awarded, the category (the place is in the head's trail). */
+  readonly facts = computed((): L3Fact[] => {
+    const r = this.found()?.row;
+    if (!r) return [];
+    return [
+      { label: 'Valor', value: this.eur(r[3]) },
+      { label: 'Termina', value: this.date(r[4]) },
+      { label: 'Como foi atribuído', value: this.kindName(r[5]), sub: this.procedure(), text: true },
+      { label: 'Categoria', value: this.category(), sub: this.places() || null, text: true }
+    ];
+  });
+  /** «Ligado a»: the buyer, the holder, the list this contract came from. */
+  readonly related = computed((): L3Link[] => {
+    const r = this.found()?.row;
+    if (!r) return [];
+    const out: L3Link[] = [];
+    if (this.name(r[1])[1]) out.push({ kicker: 'Quem compra', title: this.name(r[1])[0], sub: this.buyerLine() || null, link: ['/entidade', r[1]] });
+    const h = r[2][0];
+    if (h && this.name(h)[1]) out.push({ kicker: 'Quem tem o contrato', title: this.name(h)[0], sub: this.holderLine(h) || null, link: ['/entidade', h] });
+    out.push({ kicker: 'Mercado', title: 'Mais contratos a terminar' + (this.realDistrict() ? ' em ' + this.districtLabel() : ''), sub: 'Sem contrato seguinte registado', link: '/mercado', query: this.realDistrict() ? { d: this.realDistrict()! } : undefined });
+    return out;
+  });
 
   readonly eur = eurS;
   readonly date = ptDate;

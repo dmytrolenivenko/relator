@@ -11,7 +11,8 @@ export type ListRowNum =
   | { kind: 'count'; n: number; one: string; many: string }
   | { kind: 'days'; n: number }
   | { kind: 'money'; text: string; label: string }
-  | { kind: 'people'; n: number; fte: number | null };
+  | { kind: 'people'; n: number; fte: number | null }
+  | { kind: 'result'; text: string; tone: '' | 'ok' | 'no' };
 
 /** The label chip of a row: the theme of its committee (the Parliament lists) or the type of an organisation (Registo UE). */
 export type ListRowLabel =
@@ -37,6 +38,13 @@ export type ListRowOpen =
       vote: Vote | null;
     }
   | { kind: 'hearing'; subject: string; who: string[]; facts: ListRowFact[] }
+  | {
+      kind: 'plenary';
+      votes: { head: string; result: string | null; tone: '' | 'ok' | 'no'; line: string | null }[];
+      who: string[]; note: string | null; facts: ListRowFact[];
+      /** The proposing parties (codes), drawn as party tags with their colour. */
+      authors?: string[];
+    }
   | { kind: 'org'; text: string | null; tags: string[]; facts: ListRowFact[] };
 
 /**
@@ -47,8 +55,8 @@ export type ListRowOpen =
 export interface ListRow {
   /** The address of the opened row (?abrir=): the initiative's id, the vote's id, the hearing's id. */
   key: string;
-  /** Our own page of it (/votacao/:id, /iniciativa/:id, /audicao/:id…). */
-  link: string[];
+  /** Our own page of it (/votacao/:id, /iniciativa/:id, /audicao/:id…); null: the row has no page of its own (Plenário). */
+  link: string[] | null;
   /** The official pages, one or two ("Página oficial", "Sítio da organização"). */
   official: { href: string; label: string }[];
   /** The date of the state the row shows, ISO (the first column). */
@@ -66,7 +74,8 @@ export interface ListRow {
   more: number;
   /** One muted line under the title (what a hearing is about); null = none. */
   sub: string | null;
-  label: ListRowLabel;
+  /** The chip; null = none (the Plenário rows have no committee). */
+  label: ListRowLabel | null;
   num: ListRowNum;
   open: ListRowOpen;
 }
@@ -98,3 +107,6 @@ export function cutTitle(s: string, max = TITLE_CUT): string {
   const at = s.lastIndexOf(' ', max - 4);
   return s.slice(0, at > 40 ? at : max - 4).replace(/[\s,;:.\-–(]+$/, '') + '…';
 }
+
+/** A click on the head of a row opens it, unless it landed on a link or a control (those do their own thing). Used by every row that opens (docs/design.md §3, §7.3). */
+export const rowToggles = (e: MouseEvent): boolean => !(e.target as HTMLElement).closest('a, button, select, input');

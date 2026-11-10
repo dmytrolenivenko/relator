@@ -76,9 +76,9 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
       @if (now().length) {
         <section class="now" aria-labelledby="agora">
           <h2 id="agora">Agora</h2>
-          <ul>
+          <ul class="go-rows">
             @for (r of now(); track $index) {
-              <li><a [routerLink]="r.link"><span class="why">{{ r.why }}</span><span class="t">{{ r.title }}</span><span class="go" aria-hidden="true">›</span></a></li>
+              <li><a class="go-row" [routerLink]="r.link"><span class="go-t">{{ r.title }}<span class="go" aria-hidden="true">›</span></span><small>{{ r.why }}</small></a></li>
             }
           </ul>
         </section>
@@ -142,17 +142,9 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
     .subtabs { margin-top: -6px; }
     .subtabs > a { gap: 7px; font-size: 15px; }
 
-    /* "Agora": a quiet band of at most three rows, each opening its item. */
+    /* "Agora": a quiet band of at most three rows (global .go-rows), each opening its item. */
     .now { padding: 12px 16px 4px; border-radius: var(--radius); background: var(--band); }
     .now h2 { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .now ul { list-style: none; margin: 0; padding: 0; }
-    .now li + li { border-top: 1px solid var(--line); }
-    .now a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; padding: 9px 0; color: var(--ink); text-decoration: none; }
-    .now .why { padding: 1px 8px; border-radius: 4px; background: var(--surface); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .now .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
-    .now .go { color: var(--green); font-weight: 700; transition: transform .2s var(--ease-move); }
-    .now a:hover .t { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-    .now a:hover .go { transform: translateX(3px); }
 
     /* A group per section: its symbol in the section's tint (navigation only), the name, and a way to the whole section. */
     .group { display: grid; gap: 10px; min-width: 0; }
@@ -198,9 +190,6 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
       .subtabs > a { flex: none; min-height: 38px; margin: 0; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-size: 14px; }
       .subtabs > a.on { border-color: var(--green); background: var(--green-soft); }
       .now { margin: 0 -16px; padding: 10px 16px 2px; border-radius: 0; }
-      .now a { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; }
-      .now .why { grid-column: 1 / -1; justify-self: start; }
-      .now .t { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
       .glabel a { font-size: 12.5px; }
       .tg { gap: 8px; }
       .tg .hub-card { padding: 12px 12px 10px; gap: 6px; }

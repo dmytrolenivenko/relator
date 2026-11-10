@@ -195,7 +195,7 @@ are its short summary. Where they differ, design.md wins.
     sliding to the next. Each section opens on its landing page (`/parlamento`, `/dinheiro`: `.hub-cards`), one
     big card per screen with its number and a small chart from real data (`vp-mini-viz`), never decoration.
 17. **Key numbers:** `.strip` — big number, short label, sources; 2 × 2 on a phone.
-18. **Boxes only where they mean something:** the filter panel, an opened list, a pop-up (`.panel`).
+18. **Boxes only where they mean something:** the filter panel, a pop-up (an opened row is an `.od` on the row's band, never a box) (`.panel`).
 19. **Weekly charts:** `.wk-*` — vertical bars, rounded tops, the newest column darker; on a phone every other date.
     Every other bar chart is built the same way (HTML bars, the site's green and grey): `vp-chart-bars` for grouped
     columns, `vp-bar-list` for one value per category, `.hbars` / `.rank-list` for lists. A table of numbers is a
@@ -224,11 +224,8 @@ are its short summary. Where they differ, design.md wins.
     `.ask` (the question in green, its answer in one line); a figure inside it is a `.fig-row` (name, number, sentence, small
     chart, chevron); three levels since 9 Nov 2026: the row opens in place, one at a time, in the address (`?figura=`), to the
     reading, the number and the data day (`.od`), and leads to the figure's own page (`/concorrencia/:id`) with the whole chart. The Barómetro is three questions, not a wall of cards. A section landing page (`/parlamento`, `/dinheiro`) stays cards only.
-25. **A list row that opens in place:** `button.rank-row` with `aria-expanded`; the opened part is a `.panel`, and the
-    opened row and the list's lens are in the address (`?abrir=`, `?ver=`). Everything opened in place also has its own page.
-    The one exception is `vp-list-row` (the seven lists of design.md §7.3: Votações, Iniciativas, Leis, Em discussão, Audições, Audiências, Registo UE): a table row whose head is a `div` (it holds a
-    link to our page, so it cannot be a button) with a chevron `button[aria-expanded]` as the keyboard's way in; a click elsewhere on the head
-    toggles it too. The rows sit in an `ol.lrows`. One `ListRow` model (`shared/list-row/list-row.ts`) and **one pure adapter per list** (`*-row.ts`) feed it; the row and its opened part read nothing else. Only one row is open (`?abrir=`), and each has its own page.
+25. **A list row that opens in place:** the shell `li[vp-orow]` (shared/orow, with `vp-orow-name` for the name and the chevron right after it) or, for the seven Parliament lists, `vp-list-row`; the head is a `div` (it may hold a link to our page, so it cannot be a button) with a chevron `button[aria-expanded]` as the keyboard's way in. The opened part is an `.od` on the row's own band, never a boxed `.panel`. The opened row and the list's lens are in the address (`?abrir=`, `?ver=`; named exceptions `?area=`, `?parte=`, `?figura=`; the amendments and `vp-bar-list` keep theirs local). Everything opened in place also has its own page, except Plenário, Orçamento parts and the amendments.
+    For `vp-list-row` a click elsewhere on the head toggles it too. The rows sit in an `ol.lrows`. One `ListRow` model (`shared/list-row/list-row.ts`) and **one pure adapter per list** (`*-row.ts`) feed it; the row and its opened part read nothing else. Only one row is open (`?abrir=`), and each has its own page.
 26. **Few words.** A number carries a label of a few words; the sentence that explains it sits behind a click (a fold,
     a row that opens, a `<details>`), never above the number. An intro is one line.
 27. **The picture first, the list on demand (Dinheiro).** Every Dinheiro screen opens with an **answer** (a sentence computed from the

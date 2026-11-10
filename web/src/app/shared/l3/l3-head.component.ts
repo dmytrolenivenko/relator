@@ -35,7 +35,7 @@ export interface L3Out { label: string; href: string; nofollow?: boolean }
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .l3h { display: grid; gap: 10px; }
+    .l3h { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .kick { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
     .kick b { color: var(--ink); font-weight: 600; }
     h1 { margin: 0; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }

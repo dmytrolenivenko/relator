@@ -82,25 +82,24 @@ interface Followed {
       }
       <ul class="follows">
         @for (f of shown(); track f.nif) {
-          <li class="card">
-            <div class="top">
-              @if (f.page) { <a class="name" [routerLink]="['/entidade', f.nif]">{{ f.name }}</a> } @else { <span class="name">{{ f.name }}</span> }
-              <button type="button" class="stop" (click)="follow.toggle(f.nif, f.name)">Deixar de seguir</button>
+          <li class="fl">
+            <div class="fl-h">
+              @if (f.page) { <a class="go-t fl-n" [routerLink]="['/entidade', f.nif]">{{ f.name }}<span class="go" aria-hidden="true">›</span></a> } @else { <span class="go-t fl-n">{{ f.name }}</span> }
+              <button type="button" class="od-btn" (click)="follow.toggle(f.nif, f.name)">Deixar de seguir</button>
             </div>
             @if (f.news.length) {
               <h2>Novos desde a última visita <span class="n">({{ f.news.length }})</span></h2>
-              <ul class="news">
+              <ol class="er-list">
                 @for (c of f.news; track c.id) {
-                  <li>
-                    <span class="num">{{ eur(c.euros) }}</span>
-                    <span>publicado em {{ ptDate(c.published) }}, {{ c.side }}</span>
-                    <span>
-                      @if (c.counterpart) { com <a [routerLink]="['/entidade', c.counterpart.nif]">{{ c.counterpart.name }}</a> } @else { com entidade sem página }
+                  <li class="er er-2">
+                    <span class="er-what">
+                      <b>publicado em {{ ptDate(c.published) }}, {{ c.side }}</b>
+                      <small>@if (c.counterpart) { com <a [routerLink]="['/entidade', c.counterpart.nif]">{{ c.counterpart.name }} ›</a> } @else { com entidade sem página } · <a [href]="c.url" target="_blank" rel="noopener">Portal BASE ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a></small>
                     </span>
-                    <a [href]="c.url" target="_blank" rel="noopener">Ver no Portal BASE</a>
+                    <span class="er-eur">{{ eur(c.euros) }}</span>
                   </li>
                 }
-              </ul>
+              </ol>
             } @else {
               <p class="hint">Sem novidades desde a última visita.</p>
             }
@@ -128,24 +127,19 @@ interface Followed {
       .head h1 { font-size: 28px; }
       .empty { gap: 14px; padding: 20px 16px; border-radius: var(--radius); background: var(--band); }
       .empty .cta { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 16px; border-radius: var(--radius);
-        background: var(--green); color: #fff; font-weight: 600; text-decoration: none; }
+        background: var(--green); color: var(--game-ink); font-weight: 600; text-decoration: none; }
     }
-    .follows, .news { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .card { display: grid; gap: 10px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
-    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
-    .name { font-size: 18px; font-weight: 600; overflow-wrap: anywhere; }
-    a.name { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
-    a.name:hover { color: var(--green); text-decoration-color: var(--green); }
-    .stop { min-height: 36px; padding: 0 12px; font: 600 13px var(--sans); color: var(--green); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; }
-    .stop:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+    .follows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+    .fl { display: grid; gap: 10px; padding: 14px 0 16px; border-bottom: 1px solid var(--line); min-width: 0; }
+    .fl-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+    .fl-n { color: var(--ink); text-decoration: none; }
+    a.fl-n:hover { color: var(--green); }
+    .fl-n .go { margin-left: 6px; color: var(--green); }
     h2 { margin: 0; font-size: 15px; font-weight: 600; }
     h2 .n { font-weight: 400; color: var(--muted); }
     .vis { display: grid; gap: 10px; min-width: 0; }
     .vis h2 { font-size: 20px; }
-    .news { gap: 0; border-top: 1px solid var(--line); }
-    .news li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
-    .num { font-weight: 600; }
-    a:focus-visible, .stop:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 3px; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 3px; }
   `
 })
 export class FollowComponent {

@@ -55,21 +55,19 @@
       <p class="theme-line"><vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
         @if (noArea()) { <span>O Orçamento não separa este assunto.</span> }</p>
     }
-    <ul class="areas" vpReveal>
+    <ol class="orows areas" vpReveal>
       @for (r of rows(); track r.code; let i = $index) {
-        <li [id]="'area-' + r.code">
-          <button type="button" class="area" [class.on]="open() === r.code" [attr.aria-expanded]="open() === r.code" (click)="toggle(r.code)">
-            <span class="a-name">{{ r.name }}@if (r.note) { <small class="a-sub">{{ r.note }}</small> }</span>
+        <li vp-orow [id]="'area-' + r.code" [open]="open() === r.code" [key]="r.code" [label]="r.name" (toggle)="toggle(r.code)">
+          <div class="area">
+            <span class="a-name"><vp-orow-name [link]="['/orcamento/area', r.code]" [query]="{ ano: '' + y.year }">{{ r.name }}</vp-orow-name>@if (r.note) { <small class="a-sub">{{ r.note }}</small> }</span>
             <span class="a-track"><i class="fill grow-x" [style.width.%]="r.bar" [style.--pc]="areaColor(r.code)" [style.--i]="i"></i>@if (r.tick !== null) { <i class="tick fade" [style.left]="'calc(' + r.tick + '% - 1.5px)'" [style.--i]="i + 4"></i> }</span>
             <span class="a-n">{{ eur(r.plan) }}@if (r.pct !== null) { <small [class]="r.flag ?? ''">{{ r.pct }}% gasto</small> }</span>
-            <!-- The chevron in the last column (docs/design.md §7.3 chevron rule); the phone draws its own (::after). -->
-            <span class="caret lrow-chev a-chev" aria-hidden="true"></span>
-          </button>
+          </div>
           @if (open() === r.code) {
             <!-- Opened (level 2), the .od parts: what it is mostly → its numbers → the ministries that run it → what it includes
-                 (a small chart, the five biggest parts) → «Ver área completa ›» (level 3, /orcamento/area/:code) and its theme. -->
-            @let parts = partsOf(r.code, r.includes.value);
-            <div class="od a-open" [id]="'ao-' + r.code">
+                 (a small chart, the five biggest parts) → «Ver página completa ›» (level 3, /orcamento/area/:code) and its theme. -->
+            <div orow-open class="od">
+              @let parts = partsOf(r.code, r.includes.value);
               @if (partsLine(parts); as w) { <p class="od-what">{{ w }}</p> }
               <dl class="od-facts">
                 <div><dt>Aprovado para {{ y.year }}</dt><dd>{{ eur(r.plan) }}<small>{{ pctOf(r.plan, y.plan.total) }}% do Orçamento</small></dd></div>
@@ -108,33 +106,31 @@
                 @if (parts.length > 5) { <p class="a-more">e mais {{ parts.length - 5 }} {{ parts.length - 5 === 1 ? 'parte' : 'partes' }} na página da área</p> }
               </div>
               <p class="od-acts">
-                <a class="lrow-go" [routerLink]="['/orcamento/area', r.code]" [queryParams]="{ ano: y.year }">Ver área completa ›</a>
+                <a class="lrow-go" [routerLink]="['/orcamento/area', r.code]" [queryParams]="{ ano: y.year }">Ver página completa ›</a>
                 @if (areaTheme(r.code); as t) { <a class="od-btn" [routerLink]="['/tema', t.key]">Ver o tema {{ t.label }} ›</a> }
               </p>
             </div>
           }
         </li>
       }
-    </ul>
+    </ol>
   </section>
 
-  <!-- ============ Who approved the chosen year, folded (docs/design.md §6.5: one chart, then the list): the deputies as one bar,
-       the count of each column and its parties. #quem-aprovou (from the landing pages) opens it. -->
+  <!-- ============ Who approved the chosen year (docs/design.md §6.5): a section of its own, the answer in the open: the result, one
+       sentence on how it came out, the deputies as one bar, the count of each column and its parties. #quem-aprovou (from the
+       landing pages) scrolls here. The year's amendments follow as the next section (vp-budget-amendments). -->
   @if (voteCard(); as vc) {
-  <!-- Who approved the chosen year and what Parliament changed in it, one fold (docs/design.md §6.5 item 7): the final vote as
-       on Votações (vp-vote-bar, with the seats of the day), then each party's amendments, a row per party with its vote. -->
-  @let am = amendmentYears().includes(y.year);
-  <details class="fold" id="quem-aprovou" [open]="fragment() === 'quem-aprovou'">
-    <summary>{{ am ? 'Quem aprovou e o que mudou' : 'Quem aprovou' }} <small>{{ vc.v.result.value }} com {{ vc.v.tally.for }} a favor, {{ vc.v.tally.against }} contra e {{ vc.v.tally.abstain }} {{ vc.v.tally.abstain === 1 ? 'abstenção' : 'abstenções' }}@if (am && amendmentTotal(y.year); as t) { · {{ t }} }</small></summary>
-    <div class="fold-body">
-    <div class="vc">
-      <vp-vote-bar [positions]="vc.v.positions" [parties]="file()!.parties" [seats]="vc.v.seats.value" style="--vb-h: 10px" />
-      <p class="vc-verdict">{{ vc.verdict }}
-        <vp-info label="Sobre esta votação">Votação final global da {{ vc.v.law.value }}, a {{ date(vc.v.date.value) }}. Os números são os lugares de cada partido nesse dia, pela posição oficial do partido; não descontam ausências. Votar o Orçamento é votar o documento inteiro: um voto a favor não quer dizer acordo com cada área. {{ colorRule }}</vp-info><vp-src [items]="voteItems(y)" [title]="vc.v.law.value" /></p>
+  <section id="quem-aprovou" aria-labelledby="quem-aprovou-h" class="who-voted">
+    <div class="section-head">
+      <h2 id="quem-aprovou-h">Quem aprovou <small>{{ y.year }}</small></h2>
+      <vp-src [items]="voteItems(y)" [title]="vc.v.law.value" />
     </div>
-    @if (am) { <vp-budget-amendments [year]="y.year" [positions]="vc.v.positions" /> }
-    </div>
-  </details>
+    <p><span class="result" [class.ok]="vc.v.result.value === 'Aprovado'" [class.no]="vc.v.result.value === 'Rejeitado'">{{ vc.v.result.value }}</span></p>
+    <p class="answer">{{ vc.verdict }}
+      <vp-info label="Sobre esta votação">Votação final global da {{ vc.v.law.value }}, a {{ date(vc.v.date.value) }}. Os números são os lugares de cada partido nesse dia, pela posição oficial do partido; não descontam ausências. Votar o Orçamento é votar o documento inteiro: um voto a favor não quer dizer acordo com cada área. {{ colorRule }}</vp-info></p>
+    <vp-vote-bar [positions]="vc.v.positions" [parties]="file()!.parties" [seats]="vc.v.seats.value" style="--vb-h: 14px" />
+  </section>
+  @if (amendmentYears().includes(y.year)) { <vp-budget-amendments [year]="y.year" [positions]="vc.v.positions" /> }
   }
 
   <!-- ============ The year's State account (Conta Geral do Estado) as Parliament voted it, folded like «Quem aprovou»: each group by

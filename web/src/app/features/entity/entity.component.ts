@@ -15,6 +15,8 @@ import { noIndex, pageTitle } from '../../core/page-title';
 import { entityDescription } from '../../core/seo-text';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { CopyLinkComponent } from '../../shared/copy-link.component';
+import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
 import { PickOption } from '../../shared/pick.component';
@@ -56,7 +58,7 @@ interface Tile {
 @Component({
   selector: 'vp-entity',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
+  imports: [RouterLink, NgTemplateOutlet, CopyLinkComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
   templateUrl: './entity.component.html',
   styleUrl: './entity.component.css'
 })
@@ -95,6 +97,17 @@ export class EntityComponent {
     () => this.entity()?.name,
     () => this.entity() && entityDescription(this.entity()!.name, this.entity()!.nif, !!this.entity()!.fundsOnly)
   );
+
+  /** «Ligado a» (docs/design.md §7.9): the theme of a public buyer, the market its contracts end in, the list. */
+  readonly related = computed((): L3Link[] => {
+    const e = this.entity(), th = this.theme();
+    if (!e) return [];
+    return [
+      ...(th ? [{ kicker: 'Tema', title: th.label, sub: 'O que se decide, quem é ouvido e quanto se gasta', link: ['/tema', th.key] as (string | number)[] }] : []),
+      { kicker: 'Finanças', title: 'Contratos', sub: 'Quem gasta e em quê', link: '/contratos' },
+      { kicker: 'Entidades', title: 'Todas as entidades', sub: 'Empresas e organismos', link: '/entidades' }
+    ];
+  });
 
   /* ---------- the two views */
   readonly sides = computed((): Side[] => {

@@ -45,7 +45,7 @@ const EMBED_HEIGHT: Record<string, number> = { b1: 460, b2: 460, b3: 440, b4: 72
     :host { display: block; min-width: 0; }
     .fig { display: grid; gap: 12px; align-content: start; min-width: 0; }
     .fig-body { display: grid; gap: 12px; min-width: 0; }
-    .section-head h1 { margin: 0; font-size: clamp(28px, 4.6vw, 44px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+    .section-head h1 { margin: 0; font-size: clamp(28px, 4.4vw, 42px); font-weight: 600; line-height: 1.1; text-wrap: balance; }
     .page .section-head { border-bottom: 0; padding-bottom: 0; }
     .page { gap: 16px; }
     .tools { margin-left: auto; display: inline-flex; align-items: baseline; gap: 14px; }

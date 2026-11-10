@@ -29,6 +29,7 @@ import { LIST_PAGE } from '../../core/list-page';
 import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn } from '../../core/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
+import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 
 const MON = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 const monthLabel = (k: string): string => `${MON[Number(k.slice(5, 7)) - 1]} ${k.slice(2, 4)}`;
@@ -38,7 +39,7 @@ const KIND_SHORT = ['concurso', 'consulta prévia', 'sem concurso', 'outro tipo'
 const OTHER = '_outros';
 const dayLabel = (iso: string): string => `${Number(iso.slice(8, 10))} ${MON[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
 /** One contract of the list, from the panel's biggest contracts or from a district's whole file. `endIso`: a month or a day. */
-interface ListRow {
+interface ContractRow {
   id: string; h: string; e: number; k: number; mo: number; endIso: string; end: string;
   buyer: string; buyerNif: string; buyerPage: boolean; holder: string; holderNif: string; holderPage: boolean; more: number;
   cat: string; code: string; cpv: string; slug: string; obj: string; where: string; place: string;
@@ -55,7 +56,7 @@ interface ListRow {
 @Component({
   selector: 'vp-painel',
   standalone: true,
-  imports: [RouterLink, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, SourceChipComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, InfoComponent, SwitchComponent, FlowComponent, MonthStackComponent, RankCardComponent, TileMapComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, SourceChipComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent],
   template: `
     <div class="fin-page">
     <vp-fin-head screen="oportunidades" [files]="[file(), tenders()]">
@@ -165,22 +166,21 @@ interface ListRow {
           <vp-info label="Sobre esta lista">@if (full()) { Todos os contratos de {{ dLabel() }} com fim previsto até {{ monthLabel(f.months[f.months.length - 1]) }} e sem contrato seguinte registado. } @else { Os {{ nf(bigCount()) }} maiores contratos do país. Escolha um distrito para ver todos os seus contratos, com o objeto de cada um e o calendário. } {{ endNote }}</vp-info></p>
         @if (shardLoading()) { <p class="hint" data-loading>A carregar os contratos de {{ dLabel() }}…</p> }
         @if (themeOn()) { <p class="hint th-note">Só os compradores dos ministérios deste tema, pelo NIF (SIOE). Os gráficos e os totais do mercado não dizem quem comprou, por isso não aparecem com um tema.</p> }
-        <ol class="contracts">
+        <ol class="orows">
           @for (r of listRows().slice(0, limit()); track r.id + r.h) {
-            <li [class.open]="openId() === r.id + r.h">
-              <button type="button" class="crow" [attr.aria-expanded]="openId() === r.id + r.h" (click)="toggleOpen(r.id + r.h)">
-                <span class="who"><b>{{ r.buyer }}</b><small>tem hoje: {{ r.holder }}@if (r.more) { e mais {{ r.more }} }</small></span>
+            <li vp-orow [open]="openId() === r.id + r.h" [key]="r.id + r.h" [label]="r.buyer" (toggle)="toggleOpen(r.id + r.h)">
+              <div class="crow">
+                <span class="who"><vp-orow-name>{{ r.buyer }}</vp-orow-name><small>tem hoje: {{ r.holder }}@if (r.more) { e mais {{ r.more }} }</small></span>
                 <span class="cat">{{ r.cat }}</span>
                 <span class="kind"><i [style.background]="'var(--kind-' + r.k + ')'"></i>{{ kindName(r.k) }}</span>
                 <span class="end">{{ r.end }}</span>
                 <span class="eur">{{ eur(r.e) }}</span>
-                <span class="caret crow-chev" aria-hidden="true"></span>
                 <span class="ph-meta"><i [style.background]="'var(--kind-' + r.k + ')'"></i>{{ r.cat }} · {{ kindName(r.k) }} · {{ r.end }}</span>
-              </button>
+              </div>
               @if (openId() === r.id + r.h) {
                 <!-- An opened contract (level 2), the same parts as every opened row (.od, styles.css): what it is, its facts, who, two
                      actions; the first leads to the contract's page (level 3, /contrato/:id, where Seguir o comprador now lives). -->
-                <div class="od">
+                <div orow-open class="od">
                   @if (r.obj) { <p class="od-what">{{ r.obj }}</p> }
                   <dl class="od-facts">
                     <div><dt>Valor</dt><dd>{{ eur(r.e) }}</dd></div>
@@ -194,8 +194,8 @@ interface ListRow {
                     @if (r.holderPage) { <a class="od-card" [routerLink]="['/entidade', r.holderNif]"><small>Quem tem o contrato hoje</small><b>{{ r.holder }}@if (r.more) { e mais {{ r.more }} } ›</b></a> } @else { <span class="od-card"><small>Quem tem o contrato hoje</small><b>{{ r.holder }}@if (r.more) { e mais {{ r.more }} }</b></span> }
                   </div>
                   <p class="od-acts">
-                    <a class="lrow-go" [routerLink]="['/contrato', r.id]" [queryParams]="{ d: r.place ? r.slug : null }">Ver contrato completo ›</a>
-                    <a class="od-btn" [href]="base(r.id)" target="_blank" rel="noopener">Ver no Portal BASE ↗</a>
+                    <a class="lrow-go" [routerLink]="['/contrato', r.id]" [queryParams]="{ d: r.place ? r.slug : null }">Ver página completa ›</a>
+                    <a class="lrow-alt" [href]="base(r.id)" target="_blank" rel="noopener">Portal BASE ↗</a>
                   </p>
                 </div>
               }
@@ -223,20 +223,19 @@ interface ListRow {
         </div>
         <p class="hits" role="status"><b>{{ nf(openTenders().length) }}</b> {{ openTenders().length === 1 ? 'concurso aberto' : 'concursos abertos' }}@if (tenderEuros()) { · {{ eur(tenderEuros()) }} de preço base }@if (d()) { · de todo o país: os anúncios não dizem o distrito } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
           <vp-info label="Sobre estes concursos">Concursos públicos anunciados no Diário da República (Portal BASE) com o prazo para propostas ainda a correr, de todos os compradores públicos. {{ tenderNote }} Anúncios publicados até {{ tf.newestNotice ? dayLong(tf.newestNotice) : '—' }}.</vp-info></p>
-        <ol class="contracts">
+        <ol class="orows">
           @for (t of openTenders().slice(0, tLimit()); track t.id) {
-            <li [class.open]="openId() === 't:' + t.id">
-              <button type="button" class="crow" [attr.aria-expanded]="openId() === 't:' + t.id" (click)="toggleOpen('t:' + t.id)">
-                <span class="who"><b>{{ t.name }}</b><small class="t-what">{{ t.description }}</small></span>
+            <li vp-orow [open]="openId() === 't:' + t.id" [key]="'t:' + t.id" [label]="t.name" (toggle)="toggleOpen('t:' + t.id)">
+              <div class="crow">
+                <span class="who"><vp-orow-name>{{ t.name }}</vp-orow-name><small class="t-what">{{ t.description }}</small></span>
                 <span class="cat">{{ tenderCat(t) }}</span>
                 <span class="kind">{{ t.urgent ? 'Urgente' : t.model }}</span>
                 <span class="end">{{ timeLeft(t) }}@if (t.window != null) { <small>prazo de {{ daysWord(t.window) }}</small> }</span>
                 <span class="eur">{{ t.price === null ? '—' : eur(t.price) }}</span>
-                <span class="caret crow-chev" aria-hidden="true"></span>
                 <span class="ph-meta">{{ tenderCat(t) }} · {{ t.urgent ? 'Urgente' : t.model }} · {{ timeLeft(t) }}@if (t.window != null) { (prazo de {{ daysWord(t.window) }}) }</span>
-              </button>
+              </div>
               @if (openId() === 't:' + t.id) {
-                <div class="od">
+                <div orow-open class="od">
                   @if (t.description) { <p class="od-what">{{ t.description }}</p> }
                   <dl class="od-facts">
                     <div><dt>Preço base</dt><dd>{{ t.price === null ? 'sem preço base no anúncio' : eur(t.price) }}</dd></div>
@@ -249,14 +248,15 @@ interface ListRow {
                     <div><dt>Categoria</dt><dd>{{ tenderCat(t) }}</dd></div>
                     <div><dt>Anunciado</dt><dd>{{ dayLong(t.published) }}@if (t.changed) { · com alteração }</dd></div>
                     @if (t.lots) { <div><dt>Lotes</dt><dd>{{ t.lots }}</dd></div> }
+                    @if (t.documents && t.dr) { <div><dt>Anúncio</dt><dd><a [href]="t.dr" target="_blank" rel="noopener">Diário da República ↗</a></dd></div> }
                   </dl>
                   <div class="od-who">
                     @if (t.page) { <a class="od-card" [routerLink]="['/entidade', t.nif]"><small>Quem compra</small><b>{{ t.name }} ›</b></a> } @else { <span class="od-card"><small>Quem compra</small><b>{{ t.name }}</b></span> }
                   </div>
                   <p class="od-acts">
                     <button type="button" class="od-btn" [attr.aria-pressed]="follow.isFollowing(t.nif)" (click)="follow.toggle(t.nif, t.name)">{{ follow.isFollowing(t.nif) ? '♥ A seguir o comprador' : '♡ Seguir o comprador' }}</button>
-                    @if (t.documents) { <a class="od-btn" [href]="t.documents" target="_blank" rel="noopener">Peças do procedimento ↗</a> }
-                    @if (t.dr) { <a class="od-btn" [href]="t.dr" target="_blank" rel="noopener">Anúncio no Diário da República ↗</a> }
+                    @if (t.documents) { <a class="lrow-alt" [href]="t.documents" target="_blank" rel="noopener">Peças do procedimento ↗</a> }
+                    @else if (t.dr) { <a class="lrow-alt" [href]="t.dr" target="_blank" rel="noopener">Anúncio no Diário da República ↗</a> }
                   </p>
                 </div>
               }
@@ -279,9 +279,6 @@ interface ListRow {
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    /* The chevron in the last column (docs/design.md §7.3 chevron rule), turned while open; the phone draws its own (::after). */
-    .crow-chev { margin: 0; justify-self: end; }
-    .crow[aria-expanded="true"] .crow-chev::after { transform: translateY(1px) rotate(-135deg); }
     .answer { margin: 0; font-size: 18px; line-height: 1.45; color: var(--muted); max-width: 70ch; }
     .answer b { color: var(--ink); font-size: 26px; font-weight: 600; margin-right: 2px; }
     .wk-tile.on { border-color: var(--green); background: var(--green-soft); }
@@ -312,7 +309,7 @@ interface ListRow {
     .active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; }
     .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 0 8px 0 14px; border: 1px solid var(--green); border-radius: 99px; background: var(--green-soft); color: var(--green); font: 600 14px var(--sans); cursor: pointer; text-align: left; }
     .chip span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 18px; line-height: 1; }
-    .chip:hover span, .chip:focus-visible span { background: var(--green); color: #fff; }
+    .chip:hover span, .chip:focus-visible span { background: var(--green); color: var(--game-ink); }
     .active .link { min-height: 40px; }
     .go { font-weight: 600; font-size: 14px; margin-left: 6px; }
     .section-head h2 small { margin-left: 8px; font-size: 14px; font-weight: 400; color: var(--muted); }
@@ -327,11 +324,8 @@ interface ListRow {
     .follow { color: var(--green); background: var(--surface); border: 1px solid var(--line-strong); } .follow[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); }
     .x { border: 0; background: var(--band); } .x:hover { background: var(--green-soft); color: var(--green); }
     .mixbar { display: flex; height: 12px; gap: 2px; border-radius: 6px; overflow: hidden; } .mixbar i { display: block; min-width: 3px; }
-    .contracts { list-style: none; margin: 0; padding: 0; }
-    .contracts > li { border-bottom: 1px solid var(--line); }
-    .crow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) 130px 104px 90px 30px; gap: 4px 14px; align-items: center; width: 100%; padding: 10px 6px; border: 0; background: none; font: inherit; text-align: left; color: var(--ink); cursor: pointer; }
-    .crow:hover, li.open .crow { background: var(--green-soft); }
-    .crow .who { display: grid; min-width: 0; } .crow .who b { font-weight: 600; } .crow small { font-size: 12.5px; color: var(--muted); }
+    .crow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr) 130px 104px 90px; gap: 4px 14px; align-items: center; padding: 10px 6px; }
+    .crow .who { display: grid; min-width: 0; } .crow small { font-size: 12.5px; color: var(--muted); }
     .crow .cat, .crow .end { font-size: 13.5px; color: var(--muted); }
     /* T8: under how long is left, the days the notice gave. */
     .crow .end small { display: block; font-size: 12px; }
@@ -339,7 +333,7 @@ interface ListRow {
     .crow .eur { text-align: right; font-weight: 600; font-variant-numeric: normal; }
     /* A tender's row names what is bought under the buyer: two lines at most, the whole text when it opens. */
     .crow .t-what { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    @media (max-width: 760px) { .crow { grid-template-columns: minmax(0, 1fr) auto 30px; } .crow .cat, .crow .kind, .crow .end { grid-column: 1; } .crow .eur { grid-row: 1; grid-column: 2; } .crow-chev { grid-area: 1 / 3; } }
+    @media (max-width: 720px) { .crow { grid-template-columns: minmax(0, 1fr) auto; } .crow .cat, .crow .kind, .crow .end { grid-column: 1; } .crow .eur { grid-row: 1; grid-column: 2; } }
     .phone-list { display: none; list-style: none; margin: 0; padding: 0; }
     .phone-list button { width: 100%; display: grid; gap: 2px; padding: 10px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; text-align: left; cursor: pointer; }
     .phone-list b { color: var(--green); } .phone-list span { font-size: 13px; color: var(--muted); }
@@ -353,20 +347,15 @@ interface ListRow {
      */
     @media (max-width: 560px) {
       .hits { display: block; }
-      .contracts { margin: 0 -16px; }
-      .crow { grid-template-columns: minmax(0, 1fr) auto 14px; gap: 2px 12px; padding: 14px 16px; }
-      .crow::after { content: ''; grid-area: 1 / 3; align-self: center; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
-      .crow[aria-expanded="true"]::after { transform: rotate(-135deg); border-color: var(--green); }
+      .crow { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0; }
       .crow .who { grid-area: 1 / 1; gap: 2px; }
-      .crow .who b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16px; line-height: 1.3; }
-      .crow-chev { display: none; }
+      .crow .who vp-orow-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16px; line-height: 1.3; }
       .crow .who small, .crow .t-what { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--ink); }
       .crow .eur { grid-area: 1 / 2; align-self: start; font-size: 16px; }
       .crow .cat, .crow .kind, .crow .end { display: none; }
       .crow .ph-meta { grid-area: 2 / 1 / 3 / 3; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; color: var(--muted); }
       .crow .ph-meta i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
-      li.open > .crow .who b { -webkit-line-clamp: unset; }
-      li.open > .od { gap: 14px; padding: 16px; background: var(--band); box-shadow: inset 0 1px 0 var(--line); }
+      :host ::ng-deep .orow.open .crow .who vp-orow-name { -webkit-line-clamp: unset; }
       /* What it opens, flat on the band: facts as label / value rows, who as link rows, the actions as two pills. */
       .od-facts { grid-template-columns: minmax(0, 1fr); border: 0; border-radius: 0; background: none; }
       .od-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 9px 0; background: none; box-shadow: none; border-bottom: 1px solid var(--line); }
@@ -702,7 +691,7 @@ export class PainelComponent {
   readonly orders = [{ key: 'valor', label: 'Maior valor' }, { key: 'valor-asc', label: 'Menor valor' }, { key: 'fim', label: 'Termina primeiro' }];
   readonly listFiltered = computed(() => !!(this.lq().trim() || this.band() || this.order() !== 'valor'));
   base = BASE_URL;
-  readonly listRows = computed((): ListRow[] => {
+  readonly listRows = computed((): ContractRow[] => {
     const f = this.file();
     if (!f) return [];
     if (this.full()) return this.shardRows();
@@ -710,7 +699,7 @@ export class PainelComponent {
     const di = this.di(), ci = this.ci(), ki = this.k(), mi = this.mi(), words = fold(this.lq()).split(' ').filter(Boolean), band = this.bands.find(b => b.key === this.band());
     // The file holds one row per holder at an equal share of the price: put each contract back together (its full price, the
     // first holder named and "e mais N"), so the list counts contracts and shows what each one is worth.
-    const byId = new Map<string, ListRow>();
+    const byId = new Map<string, ContractRow>();
     for (const [id, b, h, e, d, c, k, mo] of f.contracts) {
       if ((di >= 0 && d !== di) || (ci >= 0 && c !== ci) || (ki >= 0 && k !== ki) || (mi >= 0 && mo !== mi)) continue;
       const seen = byId.get(id);
@@ -728,18 +717,18 @@ export class PainelComponent {
     const out = [...byId.values()].filter(r => (!band || (r.e >= band.min && r.e < band.max)) && words.every(w => r.names!.includes(w)) && pass(r.buyerNif));
     return this.sorted(out);
   });
-  private sorted(rows: ListRow[]): ListRow[] {
+  private sorted(rows: ContractRow[]): ContractRow[] {
     const o = this.order();
     return rows.sort((x, y) => (o === 'fim' ? x.endIso.localeCompare(y.endIso) || y.e - x.e : o === 'valor-asc' ? x.e - y.e : y.e - x.e) || x.id.localeCompare(y.id));
   }
   /** The district's file under the same filters: not renewed, ending in the panel's months, every holder named. */
-  private readonly shardRows = computed((): ListRow[] => {
+  private readonly shardRows = computed((): ContractRow[] => {
     const f = this.file(), sh = this.shard()?.file;
     if (!f || !sh) return [];
     const ci = this.ci(), code = ci >= 0 ? f.divisions[ci].code : '', ki = this.k(), m = this.m(), first = f.months[0], last = f.months[f.months.length - 1];
     const words = fold(this.lq()).split(' ').filter(Boolean), band = this.bands.find(b => b.key === this.band());
     const name = (nif: string) => sh.names[nif] ?? [nif, 0], pass = this.buyerPass();
-    const out: ListRow[] = [];
+    const out: ContractRow[] = [];
     for (const r of sh.rows) {
       const [id, buyer, holders, e, end, k, , cpv8, , , renewed, obj] = r;
       const mon = end.slice(0, 7);

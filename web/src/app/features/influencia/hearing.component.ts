@@ -62,12 +62,9 @@ const SAME_DAY = 8;
           @if (about().length) {
             <section aria-labelledby="h-about">
               <div class="section-head"><h2 id="h-about">Sobre {{ about().length === 1 ? 'esta iniciativa' : 'estas iniciativas' }} <small>{{ about().length }}</small></h2></div>
-              <ul class="about">
+              <ul class="go-rows about">
                 @for (a of about(); track a.id) {
-                  <li>
-                    <p class="k">{{ a.type }} {{ a.number }}@if (a.stage) { · {{ a.stage.label }} }</p>
-                    <a class="t" [routerLink]="['/iniciativa', a.id]">{{ a.title }} ›</a>
-                  </li>
+                  <li><a class="go-row" [routerLink]="['/iniciativa', a.id]"><small>{{ a.type }} {{ a.number }}@if (a.stage) { · {{ a.stage.label }} }</small><span class="go-t">{{ a.title }}<span class="go" aria-hidden="true"> ›</span></span></a></li>
                 }
               </ul>
             </section>
@@ -98,11 +95,10 @@ const SAME_DAY = 8;
     h1 { margin: 0; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; overflow-wrap: anywhere; }
     .subject { margin: 14px 0 0; font-size: 16px; line-height: 1.55; max-width: 75ch; overflow-wrap: anywhere; }
     ul { list-style: none; margin: 10px 0 0; padding: 0; }
+    .who { border-top: 1px solid var(--line); }
     .who li { padding: 9px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-    .about li { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-    .about .k { margin: 0; font-size: 12.5px; color: var(--muted); }
-    .about .t { font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-    .about .t:hover { text-decoration: underline; }
+    /* Kicker above the title, as the Iniciativas list. */
+    .about .go-row > small { margin: 0 0 2px; }
     .ltab { margin-top: 10px; }
     .note { margin: 0; font-size: 14px; color: var(--muted); }
   `

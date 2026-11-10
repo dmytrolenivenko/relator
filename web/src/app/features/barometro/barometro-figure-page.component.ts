@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { DerivedService } from '../../core/derived.service';
 import { pageTitle } from '../../core/page-title';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
+import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { FIGURES, hasFigure, headline, isEmbeddable } from './barometro.figures';
 import { FigureB1Component } from './figure-b1.component';
@@ -31,7 +32,7 @@ import { FigureB16Component } from './figure-b16.component';
 @Component({
   selector: 'vp-barometro-figure-page',
   standalone: true,
-  imports: [RouterLink, CopyLinkComponent, NotFoundComponent, FigureB1Component, FigureB2Component, FigureB3Component, FigureB4Component,
+  imports: [RouterLink, CopyLinkComponent, L3RelatedComponent, NotFoundComponent, FigureB1Component, FigureB2Component, FigureB3Component, FigureB4Component,
     FigureB6Component, FigureB7Component, FigureB8Component, FigureB9Component, FigureB10Component, FigureB11Component,
     FigureB12Component, FigureB13Component, FigureB14Component, FigureB15Component, FigureB16Component],
   template: `
@@ -41,6 +42,7 @@ import { FigureB16Component } from './figure-b16.component';
       @let f = file()!;
       @if (has()) {
         <div class="fig-page">
+          <p class="kick"><a routerLink="/concorrencia" fragment="lista">Concorrência</a> › <b>{{ fig()!.id }}</b></p>
           @switch (fig()!.id) {
             @case ('B1') { <vp-figure-b1 [file]="f" [page]="true" /> }
             @case ('B2') { <vp-figure-b2 [file]="f" [page]="true" /> }
@@ -61,8 +63,8 @@ import { FigureB16Component } from './figure-b16.component';
           <p class="fig-links">
             <vp-copy-link [path]="'/concorrencia/' + fig()!.slug" />
             @if (embeddable()) { <a [routerLink]="['/barometro/embed', fig()!.slug]" target="_blank" rel="noopener">Incorporar noutro site ↗</a> }
-            <a routerLink="/concorrencia" fragment="lista">Todos os gráficos da concorrência ›</a>
           </p>
+          <vp-l3-related [links]="related()" />
         </div>
       } @else {
         <vp-not-found />
@@ -75,8 +77,10 @@ import { FigureB16Component } from './figure-b16.component';
   `,
   styles: `
     :host { display: block; }
-    .fig-page { display: grid; gap: 18px; }
-    .fig-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+    .fig-page { display: grid; gap: 16px; min-width: 0; }
+    .kick { margin: 0; font-size: 13px; color: var(--muted); }
+    .kick b { color: var(--ink); font-weight: 600; }
+    .fig-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 0; font-size: 14px; font-weight: 600; }
   `
 })
 export class BarometroFigurePageComponent {
@@ -86,6 +90,17 @@ export class BarometroFigurePageComponent {
 
   readonly fig = computed(() => FIGURES.find(f => f.slug === (this.id() ?? '').toLowerCase()) ?? null);
   readonly has = computed(() => { const f = this.file(), g = this.fig(); return !!f && !!g && hasFigure(f, g.id); });
+  /** «Ligado a»: the list, the next figure, the market the contracts end in. */
+  readonly related = computed((): L3Link[] => {
+    const g = this.fig(), f = this.file();
+    if (!g || !f) return [];
+    const next = FIGURES.slice(FIGURES.indexOf(g) + 1).find(x => hasFigure(f, x.id));
+    return [
+      { kicker: 'Concorrência', title: 'Todos os gráficos', sub: 'Como o Estado compra, um gráfico de cada vez', link: '/concorrencia', query: undefined },
+      ...(next ? [{ kicker: 'Concorrência · ' + next.id, title: next.name, sub: next.about ?? null, link: ['/concorrencia', next.slug] as (string | number)[] }] : []),
+      { kicker: 'Finanças', title: 'Contratos', sub: 'Quem compra e a quem', link: '/contratos' }
+    ];
+  });
   readonly embeddable = computed(() => isEmbeddable(this.fig()?.slug ?? ''));
 
   private readonly title = pageTitle(

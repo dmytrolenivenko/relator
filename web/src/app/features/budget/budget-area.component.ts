@@ -8,8 +8,13 @@ import { BudgetYear } from '../../core/models/budget.models';
 import { pageTitle } from '../../core/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { L3HeadComponent } from '../../shared/l3/l3-head.component';
+import { L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { L3PageComponent } from '../../shared/l3/l3-page.component';
+import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { areaColor, areaTheme } from '../../core/themes';
 import { AREA_SHORT, eurS } from '../financas/fin-format';
+import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { nf } from '../barometro/barometro.util';
 import { MONTHS, areaMinistries, areaPace, areaParts, eurM, partsLine, pctOf, shareText } from './budget-area.util';
@@ -28,123 +33,117 @@ const BODIES = 5;
 @Component({
   selector: 'vp-budget-area',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, NotFoundComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, NotFoundComponent, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @if (a(); as a) {
       @let yr = y()!;
-      <header class="head">
-        <p class="kicker"><a routerLink="/orcamento" [queryParams]="{ ano: yr.year, area: a.code }">Orçamento do Estado</a> · área {{ a.code }}</p>
-        <h1><i class="sq" aria-hidden="true" [style.background]="color(a.code)"></i>{{ a.short }}</h1>
-        <!-- The official name only when the short one differs from it (Proteção social is both). -->
-        @if (a.official !== a.short || a.code === '01') {
-          <p class="official">@if (a.official !== a.short) { Nome oficial: {{ a.official }} }@if (a.official !== a.short && a.code === '01') { · }@if (a.code === '01') { inclui os juros da dívida pública }</p>
-        }
-        @if (partsLine(parts()); as w) { <p class="lead">{{ w }}</p> }
-      </header>
+      <vp-l3-page>
+        <ng-container top>
+          <vp-l3-head [trail]="{ label: 'Orçamento do Estado', link: '/orcamento', query: { ano: '' + yr.year, area: a.code } }" [kind]="'Área ' + a.code" [meta]="[yr.year + '']"
+            [title]="a.short" [path]="'/orcamento/area/' + a.code + '?ano=' + yr.year" [src]="yearItems()" [srcTitle]="a.short + ' em ' + yr.year">
+            <ng-container chips>
 
-      <section aria-labelledby="ar-y">
-        <div class="section-head">
-          <h2 id="ar-y">{{ yr.year }}</h2>
-          <vp-src [items]="yearItems()" [title]="a.short + ' em ' + yr.year" />
-        </div>
-        <!-- Every budget year, its own line (five chips beside the heading pushed a phone's page wider than the screen). -->
-        <nav class="years" aria-label="Ano">@for (o of years(); track o.year) { <a [routerLink]="[]" [queryParams]="{ ano: o.year }" queryParamsHandling="merge" [class.on]="o.year === yr.year" [attr.aria-current]="o.year === yr.year ? 'true' : null">{{ o.year }}</a> }</nav>
-        <dl class="strip facts">
-          @for (k of facts(); track k.label) { <div><dt class="strip-l">{{ k.label }}</dt><dd class="strip-n" [class.under]="k.under">{{ k.value }}</dd>@if (k.sub) { <dd class="strip-l">{{ k.sub }}</dd> }</div> }
-        </dl>
-      </section>
+              <!-- The official name only when the short one differs from it (Proteção social is both). -->
+              @if (a.official !== a.short || a.code === '01') {
+                <i class="sq" aria-hidden="true" [style.background]="color(a.code)"></i>
+                <span>@if (a.official !== a.short) { Nome oficial: {{ a.official }} }@if (a.official !== a.short && a.code === '01') { · }@if (a.code === '01') { inclui os juros da dívida pública }</span>
+              }
+            </ng-container>
+          </vp-l3-head>
+          @if (partsLine(parts()); as w) { <p class="lead">{{ w }}</p> }
+          <!-- Every budget year, its own line (five chips beside the heading pushed a phone's page wider than the screen). -->
+          <nav class="years" aria-label="Ano">@for (o of years(); track o.year) { <a [routerLink]="[]" [queryParams]="{ ano: o.year }" queryParamsHandling="merge" [class.on]="o.year === yr.year" [attr.aria-current]="o.year === yr.year ? 'true' : null">{{ o.year }}</a> }</nav>
+          <vp-l3-facts [facts]="facts()" />
+        </ng-container>
 
-      <!-- Every budget year: the bar is what was approved (the area's theme colour), the ink tick what was spent. -->
-      <section aria-labelledby="ar-years">
-        <div class="section-head">
-          <h2 id="ar-years">Ano a ano <small>aprovado e gasto, {{ years()[0].year }}–{{ years().at(-1)!.year }}</small></h2>
-          <vp-info label="Sobre estes anos">Barra: o Orçamento aprovado para esta área nesse ano. Traço escuro: o gasto, na Conta Geral do Estado quando já existe, senão a execução até ao último mês publicado. Administração Central, contabilidade pública (Entidade Orçamental), sem a Segurança Social.</vp-info>
-        </div>
-        <ol class="yr">
-          @for (r of yearRows(); track r.year) {
-            <li [class.on]="r.year === yr.year">
-              <span class="yr-y">{{ r.year }}</span>
-              <span class="a-track"><i class="fill" [style.width.%]="r.bar" [style.--pc]="color(a.code)"></i>@if (r.tick !== null) { <i class="tick" [style.left]="'calc(' + r.tick + '% - 1.5px)'"></i> }</span>
-              <span class="yr-n">{{ eur(r.plan) }}<small [class.under]="r.under">@if (r.pct !== null) { {{ r.pct }}% gasto{{ r.until ? ' até ' + r.until : '' }} } @else { sem gasto publicado }</small></span>
-            </li>
-          }
-        </ol>
-      </section>
-
-      <!-- Month by month: this year's spent share (the bar) beside the same month of the year before (the tick), as .vs-bar. -->
-      @if (monthRows(); as ms) { @if (ms.length) {
-        <section aria-labelledby="ar-months">
+        <!-- Every budget year: the bar is what was approved (the area's theme colour), the ink tick what was spent. -->
+        <section aria-labelledby="ar-years">
           <div class="section-head">
-            <h2 id="ar-months">Mês a mês <small>gasto acumulado em {{ yr.year }}, sobre o aprovado@if (prev()) { · traço: {{ prev()!.year }} }</small></h2>
-            <vp-info label="Sobre os meses">Cada linha é o que esta área já tinha gasto do início do ano até ao fim desse mês, sobre o aprovado desse ano (Entidade Orçamental, execução orçamental). O traço escuro é o mesmo mês do ano anterior, sobre o aprovado desse ano. Um mês sem ficheiro publicado fica de fora.</vp-info>
+            <h2 id="ar-years">Ano a ano <small>aprovado e gasto, {{ years()[0].year }}–{{ years().at(-1)!.year }}</small></h2>
+            <vp-info label="Sobre estes anos">Barra: o Orçamento aprovado para esta área nesse ano. Traço escuro: o gasto, na Conta Geral do Estado quando já existe, senão a execução até ao último mês publicado. Administração Central, contabilidade pública (Entidade Orçamental), sem a Segurança Social.</vp-info>
           </div>
-          <ol class="mo">
-            @for (m of ms; track m.month) {
-              <li>
-                <span class="mo-m">{{ m.label }}</span>
-                <span class="vs-bar"><i class="fill" [style.width.%]="m.pct"></i>@if (m.before !== null) { <i class="tick" [style.left]="'calc(' + m.before + '% - 1.5px)'"></i> }</span>
-                <span class="mo-n">{{ m.pct }}%@if (m.before !== null) { <small>{{ prev()!.year }}: {{ m.before }}%</small> }</span>
+          <ol class="yr">
+            @for (r of yearRows(); track r.year) {
+              <li [class.on]="r.year === yr.year">
+                <span class="yr-y">{{ r.year }}</span>
+                <span class="a-track"><i class="fill" [style.width.%]="r.bar" [style.--pc]="color(a.code)"></i>@if (r.tick !== null) { <i class="tick" [style.left]="'calc(' + r.tick + '% - 1.5px)'"></i> }</span>
+                <span class="yr-n">{{ eur(r.plan) }}<small [class.under]="r.under">@if (r.pct !== null) { {{ r.pct }}% gasto{{ r.until ? ' até ' + r.until : '' }} } @else { sem gasto publicado }</small></span>
               </li>
             }
           </ol>
         </section>
-      } }
 
-      <!-- Every part it includes: a row (level 1) opens in place (?parte=) to its euros year by year. -->
-      <section aria-labelledby="ar-parts">
-        <div class="section-head">
-          <h2 id="ar-parts">O que inclui <small>{{ parts().length }} partes · peso em {{ gm().year }}</small></h2>
-          <vp-info label="Sobre estas partes">As partes de cada área (grupos da classificação COFOG, nos nomes do regulamento europeu SEC 2010) e quanto custou cada uma nas contas nacionais da administração central (Eurostat). É outra contabilidade que a do Orçamento acima: serve para ver de que é feita a área e como cada parte mudou, não para somar euros. «n.e.» = não especificado noutro grupo; «sem valor» = o Eurostat não publica esse número.</vp-info>
-          <vp-src [items]="partItems()" [title]="a.short + ': o que inclui'" />
-        </div>
-        <ol class="parts">
-          @for (p of parts(); track p.i) {
-            <li [class.open]="parte() === p.i">
-              <button type="button" class="part" [attr.aria-expanded]="parte() === p.i" [attr.aria-controls]="'pt-' + p.i" (click)="togglePart(p.i)" [disabled]="!p.years.length">
-                <span class="pt-name">{{ p.name }}</span>
-                <span class="hbar-track"><i [style.width.%]="p.bar"></i></span>
-                <span class="pt-n">@if (p.v !== null) { {{ shareText(p.share) }}<small>{{ eur(p.v) }}</small> } @else { <small>sem valor</small> }</span>
-                <span class="caret lrow-chev" aria-hidden="true"></span>
-              </button>
-              @if (parte() === p.i) {
-                <div class="od pt-open" [id]="'pt-' + p.i">
-                  @if (trend(p); as t) { <p class="od-what">{{ t }}</p> }
-                  <dl class="od-facts">
-                    @for (x of p.years; track x.year) { <div><dt>{{ x.year }}</dt><dd>@if (x.v !== null) { {{ eur(x.v) }} } @else { <span class="none">sem valor</span> }</dd></div> }
-                  </dl>
+        <!-- Month by month: this year's spent share (the bar) beside the same month of the year before (the tick), as .vs-bar. -->
+        @if (monthRows(); as ms) { @if (ms.length) {
+          <section aria-labelledby="ar-months">
+            <div class="section-head">
+              <h2 id="ar-months">Mês a mês <small>gasto acumulado em {{ yr.year }}, sobre o aprovado@if (prev()) { · traço: {{ prev()!.year }} }</small></h2>
+              <vp-info label="Sobre os meses">Cada linha é o que esta área já tinha gasto do início do ano até ao fim desse mês, sobre o aprovado desse ano (Entidade Orçamental, execução orçamental). O traço escuro é o mesmo mês do ano anterior, sobre o aprovado desse ano. Um mês sem ficheiro publicado fica de fora.</vp-info>
+            </div>
+            <ol class="mo">
+              @for (m of ms; track m.month) {
+                <li>
+                  <span class="mo-m">{{ m.label }}</span>
+                  <span class="vs-bar"><i class="fill" [style.width.%]="m.pct"></i>@if (m.before !== null) { <i class="tick" [style.left]="'calc(' + m.before + '% - 1.5px)'"></i> }</span>
+                  <span class="mo-n">{{ m.pct }}%@if (m.before !== null) { <small>{{ prev()!.year }}: {{ m.before }}%</small> }</span>
+                </li>
+              }
+            </ol>
+          </section>
+        } }
+
+        <!-- Every part it includes: a row (level 1) opens in place (?parte=) to its euros year by year. -->
+        <section aria-labelledby="ar-parts">
+          <div class="section-head">
+            <h2 id="ar-parts">O que inclui <small>{{ parts().length }} partes · peso em {{ gm().year }}</small></h2>
+            <vp-info label="Sobre estas partes">As partes de cada área (grupos da classificação COFOG, nos nomes do regulamento europeu SEC 2010) e quanto custou cada uma nas contas nacionais da administração central (Eurostat). É outra contabilidade que a do Orçamento acima: serve para ver de que é feita a área e como cada parte mudou, não para somar euros. «n.e.» = não especificado noutro grupo; «sem valor» = o Eurostat não publica esse número.</vp-info>
+            <vp-src [items]="partItems()" [title]="a.short + ': o que inclui'" />
+          </div>
+          <ol class="orows parts">
+            @for (p of parts(); track p.i) {
+              <li vp-orow [open]="parte() === p.i" [key]="'pt-' + p.i" [label]="p.name" [opens]="p.years.length > 0" (toggle)="togglePart(p.i)">
+                <div class="part">
+                  <span class="pt-name"><vp-orow-name>{{ p.name }}</vp-orow-name></span>
+                  <span class="hbar-track"><i [style.width.%]="p.bar"></i></span>
+                  <span class="pt-n">@if (p.v !== null) { {{ shareText(p.share) }}<small>{{ eur(p.v) }}</small> } @else { <small>sem valor</small> }</span>
+                </div>
+                @if (parte() === p.i) {
+                  <div orow-open class="od">
+                    @if (trend(p); as t) { <p class="od-what">{{ t }}</p> }
+                    <dl class="od-facts">
+                      @for (x of p.years; track x.year) { <div><dt>{{ x.year }}</dt><dd>@if (x.v !== null) { {{ eur(x.v) }} } @else { <span class="none">sem valor</span> }</dd></div> }
+                    </dl>
+                  </div>
+                }
+              </li>
+            }
+          </ol>
+        </section>
+
+        <!-- Who spends it: the ministries that run the area (themes.ts), each with its biggest bodies by contracts. -->
+        @if (ministries().length) {
+          <section aria-labelledby="ar-who">
+            <div class="section-head">
+              <h2 id="ar-who">Quem gasta <small>ministérios e os seus maiores organismos, contratos de {{ ministries()[0].year }}</small></h2>
+              <vp-info label="Sobre estes ministérios">Os ministérios que gerem esta área e, de cada um, os organismos que mais contrataram (Portal BASE, organismos ligados ao ministério pelo SIOE). São contratos públicos, não toda a despesa: salários e pensões, por exemplo, não passam por contratos.</vp-info>
+            </div>
+            <div class="who">
+              @for (m of ministries(); track m.name) {
+                <div class="min">
+                  <a class="od-card" routerLink="/contratos" [queryParams]="{ abrir: m.name }" fragment="lista"><small>{{ nf(m.contracts) }} contratos · {{ eurE(m.euros) }}</small><b>{{ m.name }} ›</b></a>
+                  <ol class="bodies">
+                    @for (b of m.bodies.slice(0, bodiesN); track b.nif) {
+                      <li>@if (b.linked) { <a [routerLink]="['/entidade', b.nif]">{{ b.name }}</a> } @else { <span>{{ b.name }}</span> }<span class="b-n">{{ eurE(b.euros ?? 0) }}</span></li>
+                    }
+                  </ol>
                 </div>
               }
-            </li>
-          }
-        </ol>
-      </section>
+            </div>
+          </section>
+        }
 
-      <!-- Who spends it: the ministries that run the area (themes.ts), each with its biggest bodies by contracts. -->
-      @if (ministries().length) {
-        <section aria-labelledby="ar-who">
-          <div class="section-head">
-            <h2 id="ar-who">Quem gasta <small>ministérios e os seus maiores organismos, contratos de {{ ministries()[0].year }}</small></h2>
-            <vp-info label="Sobre estes ministérios">Os ministérios que gerem esta área e, de cada um, os organismos que mais contrataram (Portal BASE, organismos ligados ao ministério pelo SIOE). São contratos públicos, não toda a despesa: salários e pensões, por exemplo, não passam por contratos.</vp-info>
-          </div>
-          <div class="who">
-            @for (m of ministries(); track m.name) {
-              <div class="min">
-                <a class="od-card" routerLink="/contratos" [queryParams]="{ abrir: m.name }" fragment="lista"><small>{{ nf(m.contracts) }} contratos · {{ eurE(m.euros) }}</small><b>{{ m.name }} ›</b></a>
-                <ol class="bodies">
-                  @for (b of m.bodies.slice(0, bodiesN); track b.nif) {
-                    <li>@if (b.linked) { <a [routerLink]="['/entidade', b.nif]">{{ b.name }}</a> } @else { <span>{{ b.name }}</span> }<span class="b-n">{{ eurE(b.euros ?? 0) }}</span></li>
-                  }
-                </ol>
-              </div>
-            }
-          </div>
-        </section>
-      }
-
-      <p class="acts">
-        <a class="lrow-go" routerLink="/orcamento" [queryParams]="{ ano: yr.year, area: a.code }">Todas as áreas ›</a>
-        @if (theme(); as t) { <a class="od-btn" [routerLink]="['/tema', t.key]">Ver o tema {{ t.label }} ›</a> }
-      </p>
+        <vp-l3-related [links]="related()" />
+      </vp-l3-page>
     } @else if (file() === undefined) {
       <p class="hint" data-loading>A carregar…</p>
     } @else {
@@ -152,22 +151,17 @@ const BODIES = 5;
     }
   `,
   styles: `
-    :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; min-width: 0; }
+    :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
     section { display: grid; gap: 12px; min-width: 0; }
-    .head { display: grid; gap: 6px; padding-top: 8px; }
-    .kicker { margin: 0; font-size: 14px; color: var(--muted); } .kicker a { font-weight: 600; }
-    h1 { display: flex; align-items: baseline; gap: 10px; margin: 0; font-size: clamp(26px, 3.8vw, 38px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; }
-    h1 .sq { flex: none; width: 14px; height: 14px; border-radius: 3px; transform: translateY(-2px); }
-    .official { margin: 0; font-size: 14px; color: var(--muted); }
-    .lead { margin: 4px 0 0; font-size: 17px; line-height: 1.45; max-width: 70ch; }
-    .section-head h2 small { font-size: 13.5px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+    .sq { flex: none; width: 14px; height: 14px; border-radius: 3px; }
+    .lead { margin: 0; font-size: 17px; line-height: 1.45; max-width: 70ch; }
     .years { display: flex; flex-wrap: wrap; gap: 6px; }
     .years a { padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--ink); }
     .years a:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
     .years a.on { background: var(--green-soft); border-color: var(--green); color: var(--green); }
     .strip-n.under { color: var(--warn); }
     /* Ano a ano: the area row's own bar and tick (budget.component.css), one row per year on one scale. */
-    .yr, .mo, .parts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .yr, .mo { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
     .yr li { display: grid; grid-template-columns: 4em minmax(0, 1fr) 11em; gap: 14px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--line); }
     .yr li.on { background: var(--green-soft); }
     .yr-y { font-weight: 600; }
@@ -179,31 +173,21 @@ const BODIES = 5;
     .yr-n small.under { color: var(--warn); font-weight: 600; }
     .mo li { display: grid; grid-template-columns: 6em minmax(0, 1fr) 8em; gap: 14px; align-items: center; padding: 8px 4px; border-bottom: 1px solid var(--line); }
     .mo-m { font-size: 14px; }
-    /* O que inclui: each part a row that opens in place (the chevron in the last column). */
-    .parts > li { border-bottom: 1px solid var(--line); }
-    .part { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(60px, 1fr) 7em 36px; gap: 14px; align-items: center; width: 100%; padding: 8px 4px;
-      border: 0; background: none; font: inherit; font-size: 14.5px; text-align: left; color: var(--ink); cursor: pointer; }
-    .part:hover:not(:disabled), .parts > li.open > .part { background: var(--green-soft); }
-    .part:disabled { cursor: default; } .part:disabled .lrow-chev { visibility: hidden; }
-    .part .lrow-chev { pointer-events: none; }
-    .part[aria-expanded="true"] .lrow-chev::after { transform: translateY(1px) rotate(-135deg); }
+    /* O que inclui: each part a row that opens in place (vp-orow, the chevron right after the name; only parts with years open). */
+    .part { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(60px, 1fr) 7em; gap: 14px; align-items: center; padding: 8px 4px; font-size: 14.5px; color: var(--ink); }
     .part .hbar-track { display: block; height: 8px; border-radius: 3px; background: var(--band); overflow: hidden; }
     .part .hbar-track i { display: block; height: 100%; min-width: 2px; background: var(--amount); }
-    .pt-open { padding: 12px 16px 16px; background: var(--band); box-shadow: inset 0 1px 0 var(--line); }
-    .pt-open .none { font-size: 13px; font-weight: 400; color: var(--muted); }
+    .od .none { font-size: 13px; font-weight: 400; color: var(--muted); }
     /* Quem gasta: each ministry a card, its biggest bodies under it. */
     .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
     .min { display: grid; gap: 6px; align-content: start; }
     .bodies { list-style: none; margin: 0; padding: 0; }
     .bodies li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 2px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
     .bodies a { font-weight: 600; } .b-n { white-space: nowrap; color: var(--muted); }
-    .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0; }
     @media (max-width: 560px) {
       .yr li { grid-template-columns: 3.4em minmax(0, 1fr); } .yr-n { grid-column: 1 / -1; justify-items: start; text-align: left; }
       .mo li { grid-template-columns: 4.6em minmax(0, 1fr) auto; gap: 10px; }
-      .part { grid-template-columns: minmax(0, 1fr) auto 44px; } .part .hbar-track { grid-column: 1 / 3; grid-row: 2; }
-      .part .lrow-chev { grid-row: 1 / 3; grid-column: 3; width: 44px; height: 44px; }
-      .acts .lrow-go { flex: 1 1 100%; justify-content: center; }
+      .part { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 0; } .part .hbar-track { grid-column: 1 / 3; grid-row: 2; }
     }
   `
 })
@@ -307,6 +291,17 @@ export class BudgetAreaComponent {
     return [{ label: `${a.short}: quanto custou cada parte, ${(gm.years ?? [gm.year]).join(', ')} (Eurostat)`,
       value: this.parts().map(p => `${p.name}: ${p.years.length ? p.years.map(x => `${x.year} ${x.v === null ? 'sem valor' : eurM(x.v)}`).join(', ') : p.v === null ? 'sem valor' : eurM(p.v)}`).join('; '),
       src: gm.historySrc ?? gm.src }];
+  });
+
+  /** «Ligado a»: every area, the theme that holds it, the contracts of the ministries that run it. */
+  readonly related = computed((): L3Link[] => {
+    const a = this.a(), y = this.y(), t = this.theme();
+    if (!a || !y) return [];
+    return [
+      { kicker: 'Orçamento', title: 'Todas as áreas', sub: 'Quanto há e para onde vai', link: '/orcamento', query: { ano: '' + y.year, area: a.code } },
+      ...(t ? [{ kicker: 'Tema', title: t.label, sub: 'O que se decide, quem é ouvido e quanto se gasta', link: ['/tema', t.key] as (string | number)[] }] : []),
+      ...(this.ministries().length ? [{ kicker: 'Contratos', title: 'Quem gasta', sub: 'Os ministérios desta área e os seus contratos', link: '/contratos' }] : [])
+    ];
   });
 
   readonly eur = eurM;

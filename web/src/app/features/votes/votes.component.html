@@ -162,7 +162,7 @@
   }
 
   <!-- Outside the list (no initiative, no filter): motions, the Government programme, interpelações, elections (plenario.json). -->
-  <vp-plenary [themed]="themeOn() || noCommittee()" />
+  <vp-plenary [themed]="themeOn() || noCommittee()" [abrir]="abrir()" (toggle)="toggle($event)" />
 } @else {
   <p class="empty" data-loading>A carregar…</p>
 }

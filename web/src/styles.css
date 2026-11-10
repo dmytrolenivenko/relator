@@ -715,7 +715,6 @@ button.rank-row:hover .rank-name { color: var(--green); }
 button.rank-row:hover .vs-bar > .fill, button.rank-row[aria-expanded="true"] .vs-bar > .fill { background: var(--amount-strong); }
 button.rank-row[aria-expanded="true"] { background: var(--green-soft); }
 button.rank-row:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
-.rank-open { grid-area: value; }
 
 /* Questions the data answers, as tiles (the .od-facts look): the label, the number, its bar beside the reference, then the
    count behind it in small type. The sentence order in the markup stays (q, note, value); the tile reorders it visually. */
@@ -741,17 +740,8 @@ button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset
 .ask-a b { font-weight: 600; color: var(--ink); }
 .ask-body { padding: 0 4px 16px; }
 
-/* A Barómetro figure as one row: its name and sentence, its number, its small chart; the whole row opens the figure. */
-.fig-rows { list-style: none; margin: 0; padding: 0; display: grid; }
-.fig-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px 32px; align-items: center; padding: 14px 8px; margin: 0 -8px;
-  border-radius: 8px; color: var(--ink); text-decoration: none; transition: background .15s, box-shadow .15s; }
-.fig-row + .fig-row { border-top: 1px solid var(--line); }
-.fig-row:hover { background: var(--surface); box-shadow: var(--hover-ring); }
-.fig-row:hover .mv-track > i, .fig-row:hover .mv-cols > i:not(.dim) { background: var(--amount-strong); }
-.fig-name { font-size: 15px; font-weight: 600; color: var(--green); }
+/* The big number of a Barómetro figure (its row is the shared shell: vp-orow, docs/design.md §7.3). */
 .fig-big { margin: 2px 0 0; font-size: 28px; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
-.fig-text { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 60ch; }
-@media (max-width: 640px) { .fig-row { grid-template-columns: minmax(0, 1fr); } }
 /* The count line under a list's filter bar (Deputados' look): how many are shown, then what narrowed them. */
 .hits { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 14px; color: var(--muted); }
 .hits b { color: var(--ink); font-size: 18px; font-weight: 600; }
@@ -790,9 +780,6 @@ button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset
 /* Every list of a Finanças screen: the name in green, the row opens in place; the opened part a .panel under it. */
 .fin-page .rank-list > li { display: grid; }
 .fin-page button.rank-row .rank-name { color: var(--green); }
-.fin-page .rank-list .panel.open { display: grid; gap: 16px; margin: 6px 0 14px; padding: 16px 18px; animation: rv-fade .3s var(--ease-move) both; }
-@media (max-width: 560px) { .fin-page .rank-list .panel.open { padding: 14px 12px; } }
-@media (prefers-reduced-motion: reduce) { .fin-page .rank-list .panel.open { animation: none; } }
 .filter-bar .reset { min-height: 44px; padding: 0 14px; font: 600 14px var(--sans); color: #fff; background: var(--green); border: 0; border-radius: 6px; cursor: pointer; }
 .filter-bar .reset:hover { background: var(--ink); }
 .fin-page .anchor { display: block; scroll-margin-top: calc(var(--header-h, 0px) + 8px); }
@@ -835,6 +822,17 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
   background: var(--surface); font: 600 14px var(--sans); color: var(--green); text-decoration: none; cursor: pointer; }
 .od-btn:hover, .od-btn:focus-visible { border-color: var(--green); box-shadow: var(--hover-ring); }
 .od-btn[aria-pressed="true"] { background: var(--green-soft); border-color: var(--green); }
+/* The opened part of every row that opens feels like the Iniciativas one (docs/design.md §3, §7.3): facts as plain label-over-value, linked names as hairline rows, no boxes inside the band. */
+.orow-o > .od > .od-facts { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 16px; border: 0; border-radius: 0; background: none; overflow: visible; }
+.orow-o > .od > .od-facts > div { padding: 0; background: none; box-shadow: none; }
+.orow-o > .od .od-facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+.orow-o > .od .od-facts dd { font-size: 14px; }
+.orow-o > .od > .od-who { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.orow-o > .od .od-card { padding: 9px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+.orow-o > .od a.od-card b { color: var(--ink); }
+.orow-o > .od a.od-card:hover b, .orow-o > .od a.od-card:focus-visible b { color: var(--green); }
+.orow-o > .od a.od-card:hover, .orow-o > .od a.od-card:focus-visible { box-shadow: none; }
+@media (max-width: 560px) { .orow-o > .od > .od-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .od { animation: none; } }
 
 /*
@@ -870,22 +868,10 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
 :root { --tabbar-h: 0px; }
 @media (max-width: 560px), (pointer: coarse) and (max-width: 1024px) { :root { --tabbar-h: calc(57px + env(safe-area-inset-bottom)); } }
 @media (max-width: 560px) {
-  /* What a row opens: a band the width of the screen under the tinted row, no border, no card inside it. */
-  .fin-page .rank-list .panel.open, .areas > li > .panel.a-open {
-    margin: 0 -16px; padding: 18px 16px 20px; border: 0; border-radius: 0; background: var(--band); box-shadow: inset 0 1px 0 var(--line);
-  }
-  .areas > li > .panel.a-open .card, .fin-page .rank-list .panel.open .card { padding: 0; border: 0; background: none; box-shadow: none; }
-  /* Bar tracks are --band, the band's own colour: inside it they vanished. */
-  .fin-page .rank-list .panel.open :is(.vs-bar, .hbar-track, .mv-track) { background: var(--line); }
-  /* A heading inside an opened band: the title, its note on the next line, the sources on the right. */
-  :is(.a-open, .rank-list .panel.open) .card-head { flex-wrap: wrap; align-items: center; row-gap: 2px; border-bottom-color: var(--line); }
-  :is(.a-open, .rank-list .panel.open) .card-head h3 { font-size: 17px; }
-  :is(.a-open, .rank-list .panel.open) .card-head h3 small { display: block; margin: 2px 0 0; }
   /* A fold: a full-width row between two hairlines (an app's disclosure row), its content flush under it, no box around both. */
   details.fold { margin: 0 -16px; border: 0; border-radius: 0; border-block: 1px solid var(--line); }
   details.fold > summary { padding: 14px 16px; }
   details.fold[open] > summary { background: var(--green-soft); }
-  details.fold[open]:has(vp-budget-amendments) > summary small { display: none; } /* said again, in full, by its first line inside */
   details.fold > .fold-body { padding: 4px 16px 18px; }
   /* A list's jump target is an empty grid item: it adds a second 28px gap above what follows it (the filter bar). */
   .fin-page > .anchor + * { margin-top: -28px; }
@@ -975,11 +961,14 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .lnum small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
 .lnum small.ok { color: var(--pos-f); font-weight: 700; }
 .lnum small.no { color: var(--pos-c); font-weight: 700; }
+.lnum > b.ok { color: var(--pos-f); }
+.lnum > b.no { color: var(--pos-c); }
 .lnum vp-vote-bar { --vb-h: 6px; margin: 4px 0 5px auto; display: block; width: 110px; max-width: 100%; } /* a fixed width: in an auto-sized column the bar had none of its own and shrank to a dot */
 /* The chevron: the .caret look, right after the title's last word (the Deputados chevron). */
 .caret.lrow-chev { width: 30px; height: 26px; margin: -1px 0 0 10px; border-radius: 6px; cursor: pointer; }
 .caret.lrow-chev:hover { box-shadow: var(--hover-ring); }
 .caret.lrow-chev[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
+@media (pointer: coarse) { .caret.lrow-chev { min-width: 44px; min-height: 44px; } }
 /* The opened part: the «Percurso» mini timeline under the date column, then text, one block, facts and the actions under the title. */
 .ltab .lod { display: grid; grid-template-columns: var(--lt-date) minmax(0, 1fr); gap: 12px var(--lt-gap); align-items: start; margin: 0; padding: 4px var(--lt-pad) 18px; }
 .lod-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; grid-column: 2; }
@@ -1019,6 +1008,93 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 /* What the AI wrote is always labelled (docs/design.md §7.5): a small green-on-white chip before the text. */
 .ai-tag { display: inline-block; margin-bottom: 5px; padding: 1px 7px; border: 1px solid var(--green-line); border-radius: 6px; background: var(--surface); color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: .03em; }
 .ltab .lrow, .ltab .lrows > li { scroll-margin-top: calc(var(--ltab-top, 0px) + 8px); }
+/* ===== Every other row that opens in place (docs/design.md §3, §7.3): the same shell as the seven lists, the list's own columns.
+   ol.orows > li.orow[.open] > div.orow-h (the click: the list's grid, the name .orow-n, then the chevron) ; the opened part is an .od
+   on the row's own --band. Phone = a container <= 600px (the chevron at the right edge, 44px). */
+.orows { container-type: inline-size; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.orow { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h, 0px) + 84px); }
+.orow.open { background: var(--band); }
+.orow-h { position: relative; cursor: pointer; }
+.orow-h.static { cursor: default; }
+.orow-nm { display: inline; }
+@media (hover: hover) { .orow:not(.open) > .orow-h:not(.static):hover { background: var(--band); } }
+.orow-n { font-weight: 600; color: var(--ink); text-decoration: none; text-wrap: pretty; overflow-wrap: anywhere; }
+a.orow-n:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.orow-o { display: contents; }
+.orow-o > .od { padding: 4px 8px 18px; scroll-margin-top: calc(var(--header-h, 0px) + 84px); }
+.orow.open :is(.vs-bar, .hbar-track, .rank-bar, .mv-track, .trk) { background: var(--line); }
+@media (max-width: 560px) {
+  .orows { border-top: 0; }
+  .orow { margin: 0 -16px; }
+  .orow:first-child { border-top: 1px solid var(--line-strong); }
+  .orow-h { padding-right: 52px; padding-left: 16px; }
+  .orow .caret.lrow-chev { position: absolute; right: 4px; top: 8px; width: 44px; height: 44px; margin: 0; background: none; color: var(--muted); }
+  .orow-o > .od { padding: 2px 16px 16px; }
+}
+/* A row that only goes to a page (a search hit, a «Agora» line): the title, › right after it, a small line under it. */
+.go-rows { list-style: none; margin: 0; padding: 0; container-type: inline-size; border-top: 1px solid var(--line-strong); }
+.go-rows > li { border-bottom: 1px solid var(--line); }
+.go-row { position: relative; display: block; padding: 12px 8px; color: var(--ink); text-decoration: none; }
+@media (hover: hover) { .go-row:hover { background: var(--band); } }
+.go-t { font-size: 15.5px; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.go-row:hover .go-t { color: var(--green); }
+.go-t .go { margin-left: 6px; color: var(--green); }
+.go-row small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.go-row > small:first-child { margin: 0 0 2px; }
+.go-row.off { cursor: default; }
+.go-row.off:hover { background: none; }
+.go-row.off:hover .go-t { color: var(--ink); }
+.go-row.off small a { color: var(--green); font-weight: 600; }
+@media (max-width: 560px) {
+  .go-rows { border-top: 0; }
+  .go-rows > li { margin: 0 -16px; }
+  .go-rows > li:first-child { border-top: 1px solid var(--line-strong); }
+  .go-row { min-height: 44px; padding: 12px 44px 12px 16px; }
+  .go-row .go { position: absolute; right: 16px; top: 12px; margin: 0; }
+}
+/* Contract rows (.er; docs/design.md §7.3), links, not L2 rows: what and with whom on the left, when, the amount. The title is the row's link
+   (.er-go): ↗ after it when it leaves the site (the Portal BASE), › when it goes to a page of ours. .er-2 = no "when" column (Contrato, Seguir).
+   On a phone the link stretches over the whole row; the counterpart's own link stays above it (z-index). */
+.er-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.er { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 13em 7em; gap: 4px 16px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+.er.er-2 { grid-template-columns: minmax(0, 1fr) auto; }
+.er-what { display: grid; gap: 2px; min-width: 0; }
+/* A long contract title: two lines, the whole of it on hover; a title that is a link (b.out) clamps the text, not the arrow (the arrow is its ::after). */
+.er-what b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.er-what b.out { display: flex; align-items: flex-start; gap: 5px; overflow: visible; }
+.er-what b.out::after { content: "↗"; flex: none; }
+.er-what b.out.ours::after { content: "›"; color: var(--green); }
+.er-what b.out > .er-go { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-width: 0; }
+.er-what b.omitted { font-weight: 400; color: var(--muted); }
+.er-go { color: var(--ink); text-decoration: none; }
+.er-go:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.er-what small { font-size: 13px; color: var(--muted); }
+.er-what small a { font-weight: 600; }
+.er-what .mod { padding: 4px 8px; margin-top: 2px; }
+/* The row's second line (docs/design.md §7.3): the framework's own name (one line, the whole of it on hover) and the tender documents ↗. */
+.er-what .er-more { display: flex; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
+.er-more span { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.er-when { font-size: 13px; color: var(--muted); }
+.er-when small { display: block; }
+.er-eur { text-align: right; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.er-end { display: none; }
+@media (max-width: 640px) {
+  .er { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "what eur" "when when"; }
+  .er.er-2 { grid-template-areas: "what eur"; }
+  .er-what { grid-area: what; } .er-eur { grid-area: eur; } .er-when { grid-area: when; }
+  .er-what small a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+}
+@media (max-width: 560px) {
+  .er-list { margin: 0 -16px; }
+  .er { gap: 2px 12px; padding: 12px 16px; }
+  .er-go::after { content: ''; position: absolute; inset: 0; }
+  .er-what small a { position: relative; z-index: 1; display: inline; padding: 0; margin: 0; font-weight: 500; color: var(--muted); }
+  .er-eur { align-self: start; }
+  .er:has(.er-end) .er-when, .er-kind { display: none; }
+  .er-end { display: inline; }
+  .er-when small { display: inline; }
+  .er-when small::before { content: ' · '; }
+}
 .ltab .nw { white-space: nowrap; }
 /* Narrower than a table can be: the same cells with narrower columns. */
 @container (max-width: 920px) {
@@ -1036,7 +1112,7 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
   .lnum > b.sm { font-size: 15px; }
   .lnum small { display: inline; margin: 0; }
   .lnum vp-vote-bar { margin: 0; width: 80px; align-self: center; }
-  .caret.lrow-chev { position: absolute; right: 4px; top: 8px; width: 44px; height: 44px; margin: 0; background: none; color: var(--muted); }
+  .ltab .caret.lrow-chev { position: absolute; right: 4px; top: 8px; width: 44px; height: 44px; margin: 0; background: none; color: var(--muted); }
   .ltab .lrow.open .lh { padding-bottom: 8px; }
   .ltab .lod, .ltab .lod.no-tl { grid-template-columns: minmax(0, 1fr); padding: 2px 16px 16px; gap: 12px; }
   .lod-main { display: contents; }
