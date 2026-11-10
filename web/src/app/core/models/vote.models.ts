@@ -14,6 +14,20 @@ export interface Dissenter {
   position: Position;
 }
 
+/**
+ * What vp-vote-summary shows of a vote. A full Vote has all of it; the deputy page builds it from the brief in deputados/shared.json
+ * (SharedVote), so it does not load votes.json.
+ */
+export interface VoteSummaryData {
+  id: string;
+  result: { value: string | null };
+  finalResult: { value: string | null } | null;
+  dates: { generalidade: string | null; finalGlobal: string | null };
+  unanimous: boolean;
+  conflict: string | null;
+  vote: { positions: Record<string, Position | null> | null };
+}
+
 export interface Vote {
   /** Official vote id. */
   id: string;

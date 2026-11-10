@@ -3,7 +3,7 @@ import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, them
 import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
 import { fold } from '../../core/text';
 import { SourceRef } from '../../core/models/party.models';
-import { Vote } from '../../core/models/vote.models';
+import { VoteSummaryData } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VoteSummaryComponent } from '../party/vote-summary.component';
@@ -27,7 +27,7 @@ export interface ActivityRow {
   meta: string;
   note?: string | null;
   badge?: { text: string; tone: 'ok' | 'no' | 'muted' } | null;
-  vote?: Vote | null;
+  vote?: VoteSummaryData | null;
   /** Official documents under the row (a question's answer PDFs), in `.item-links`. */
   links?: { text: string; url: string }[];
   /** YYYY-MM-DD, for the year filter. */
