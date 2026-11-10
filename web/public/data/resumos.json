@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-09T23:05:42.480Z",
+  "generatedAt": "2026-11-10T09:48:58.169Z",
   "legislature": "XVII",
   "sources": [
     {
-      "id": "ar-iniciativas:b6d9bfb77248",
+      "id": "ar-iniciativas:5395a1245093",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=AFEYo5vzDaWsWSmKK3VT5GpG6Ii0McFkYQEMtjKEIhOyyIP%2f6AJO9Z6nhCMVzPTDS27li%2f%2bjE2I8IZa1QfM6hL7JcIGfLhpNgX0m7coEWziHdmEGY8PDtoxuaSkzkdmSXU6eClnaCfiIAX8WvIIDVeFwIqJ2Jh%2fbIANkkgFaUcUNCDHSWotcXs4g9G%2buyPprFahRuPfbAhkePNgWu%2brpZ8Z1IzV5L1KZNKGi0lvKkzW6CsWTY617Atu2P5EWKqDAJMAJrhaYk%2fih18%2fZu0I2o4krcyIz5VYrhrthV8DAQsZZZrREoTRyFAKAohCkGk7Empiw15a9Tggqw3s2BE62kYZKNhnNMsyTsuOak1nVBtA%3d&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=kOxEpn8KaCO5MIXgj%2fhJqwHSwoMrJZUFViH%2bakLI44az7OGcqu0AQi3qTOIjmOWQLphKdh9Qb6ikVl6C%2fRoN9OENoROntHm7mWRH98kfv3FuPSfUoCVgDBaBaZZNASoWYlMdEF6jz1xp0oUSsCi5DHC0rb1gme0IznrsUCEj8hZXfoB56yf%2fvcP1oDedXRziIXvtuusAWnbywYax7imUo2jMNTwZmLZUOvsJMzx9K40qvr0fwyyQM8x5F1NO3%2brVKGOqmwd%2bzNitHDFmb4iVQOJs4Wag3yAxcYYzxZslGI%2bM1zq%2fzys0Wx67VIm3lezx30hnQs%2bXMZnInGpQPu4j5w%3d%3d&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "IniciativasXVII_json.txt",
-      "copy": "data/raw/b6d9bfb77248-IniciativasXVII_json.txt",
-      "bytes": 103174674,
-      "sha256": "b6d9bfb772485e855ddb937cd3071d17fcdabc839c0b60775754ca358da3c49b",
-      "fetchedAt": "2026-11-09T22:59:33.031Z"
+      "copy": "data/raw/5395a1245093-IniciativasXVII_json.txt",
+      "bytes": 103056189,
+      "sha256": "5395a12450935ef7f1dc58d0290606b0df984a0ac923e0135b783425a6309cff",
+      "fetchedAt": "2026-11-10T09:40:33.600Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",
@@ -28992,6 +28992,19 @@
       "bytes": 91393,
       "sha256": "dd15314e8343b6eb078ad0ecd3fa852929f7fea3d6cb6a91913d83696ee90559",
       "fetchedAt": "2026-10-31T10:49:06.151Z"
+    },
+    {
+      "id": "ar-texto-377388:5e9cc154d402",
+      "name": "Assembleia da República · Texto da Proposta de Lei 113/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249315a545178596d4e6c4c5449784d4451744e445a694d5330354e6a49344c54426c4e7a4a6d4e3259795a574d324d79356b62324e34&fich=b5e41bce-2104-46b1-9628-0e72f7f2ec63.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377388.pdf",
+      "copy": "data/raw/5e9cc154d402-texto-377388.pdf",
+      "bytes": 204374,
+      "sha256": "5e9cc154d402a1d926d70ce494f8aa5c8902392917f8bba5276ff7aa97238994",
+      "fetchedAt": "2026-11-10T09:48:58.165Z"
     }
   ],
   "model": "claude-haiku-5-5",
@@ -29007,7 +29020,7 @@
   },
   "src": {
     "items": {
-      "source": "ar-iniciativas:b6d9bfb77248",
+      "source": "ar-iniciativas:5395a1245093",
       "field": "IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase",
       "rule": "Resumo automático do texto oficial da iniciativa (IniLinkTexto, em PDF), feito por inteligência artificial (Claude Haiku 5.5) antes da publicação, nunca enquanto se lê. Todas as iniciativas com texto publicado (leis, resoluções, deliberações, inquéritos, apreciações). Cada frase indica a página do PDF em que se apoia. Verificação automática antes de publicar: cada frase tem de citar o texto, cada número de uma frase tem de estar no excerto citado, e o tamanho cresce com o texto, em linha reta: cerca de 40 palavras num texto de 3 páginas, 67 em 20, 131 em 60 e 195 em 100 (a verificação aceita até ao dobro, e nunca menos de 120); a partir de 20 páginas as alterações vêm pela ordem dos artigos. Se falhar, não há resumo. Textos com mais de 100 páginas não são resumidos. O resumo deixa de aparecer quando o texto oficial é substituído. Pode conter erros: só o texto oficial faz fé."
     }
@@ -29015,7 +29028,9 @@
   "noText": [
     "315404"
   ],
-  "waiting": [],
+  "waiting": [
+    "377387"
+  ],
   "items": {
     "315031": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255774d54417a4d7a59334c54466d4f5455744e44517a5a53303459544e6d4c5463344d4459314e6a4d774d6a646d4e69356b62324d3d&fich=e0103367-1f95-443e-8a3f-7806563027f6.doc&Inline=true",
@@ -33207,19 +33222,6 @@
           ]
         }
       ]
-    },
-    "315162": {
-      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b325a47466b4d575a6b4c546869595759744e4452694f5331684d5441304c5451314d4451794e6d52684e5455315a69356b62324e34&fich=96dad1fd-8baf-44b9-a104-450426da555f.docx&Inline=true",
-      "sha256": "18431abfb9d8379f8c532a1911b1733b34c85b0963074991dd82a962827289ab",
-      "pages": 13,
-      "model": "claude-haiku-5-5",
-      "promptVersion": "r7",
-      "instruction": "Tipo de iniciativa: Proposta de Lei. Este texto tem 13 páginas (texto curto). Escreve 2 a 5 frases, no máximo 56 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-01T18:29:03.522Z",
-      "failed": [
-        "número(s) fora do excerto citado: 2"
-      ],
-      "attempts": 3
     },
     "315163": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526b596a6b785a6a566b4c54566d5a5749744e4445334d4330355932517a4c545530596a51794e474e6b4d7a497a4d79356b62324e34&fich=4db91f5d-5feb-4170-9cd3-54b424cd3233.docx&Inline=true",
@@ -99433,20 +99435,6 @@
         }
       ]
     },
-    "377201": {
-      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426a4f4455794e6a646b4c57597a4f5445744e446b774f5330345a544e6a4c574d334f5459324d54526c596d497a4d69356b62324e34&fich=0c85267d-f391-4909-8e3c-c796614ebb32.docx&Inline=true",
-      "sha256": "d473a47e6019c52628ce593bff08f9379d337bda6550c9fa2fdcffbbb5c26fbe",
-      "pages": 10,
-      "model": "claude-haiku-5-5",
-      "promptVersion": "r7",
-      "instruction": "Tipo de iniciativa: Projeto de Lei. Este texto tem 10 páginas (texto curto). Escreve 2 a 5 frases, no máximo 51 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-04T12:45:42.730Z",
-      "failed": [
-        "lista de artigos numa frase: \"Os artigos 7.º a 10.º, 12.º, 18.º, 20.º, 29.º-A e 38.º do De\"",
-        "frase sem citação: \"Os titulares dos cargos de comando passariam a ser providos \""
-      ],
-      "attempts": 3
-    },
     "377202": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59305a446b7a5a5441304c544d344d6d4d744e4749354f5330344d5755314c544a6c596d5a6a596d56694e474e6b4e69356b62324e34&fich=64d93e04-382c-4b99-81e5-2ebfcbeb4cd6.docx&Inline=true",
       "sha256": "9a54be84e18a497648340051530b40c823c2aa98154be9835244a6e517756698",
@@ -105601,6 +105589,65 @@
           "text": "Até ao final do primeiro semestre de 2027, o Governo deve concluir os trabalhos sobre o enquadramento jurídico e apresentar as iniciativas legislativas e regulamentares necessárias.",
           "pages": [
             3
+          ]
+        }
+      ]
+    },
+    "377387": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245354d5755344d6d59324c544e68596a55744e444a684e5330355a4441344c5441305a474d354e3249314d6a55324f43356b62324e34&fich=a91e82f6-3ab5-42a5-9d08-04dc97b52568.docx&Inline=true",
+      "sha256": "b9dac4973f457759aaea83e0b31cb99696a833d958e45c97d4dd1126cddafb59",
+      "pages": 28,
+      "model": "claude-haiku-5-5",
+      "promptVersion": "r7",
+      "instruction": "Tipo de iniciativa: Proposta de Lei. Este texto tem 28 páginas (texto longo). Escreve 3 a 6 frases, no máximo 80 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
+      "checkedAt": "2026-11-10T09:48:51.664Z",
+      "failed": [
+        "7 frases (3 a 6)",
+        "nota do modelo no resumo: \"Artigo 1.º Objeto — let me write the summary directly.\"",
+        "frase sem citação: \"Quatro outras substâncias ficariam sujeitas a controlo na ta\"",
+        "frase sem citação: \"As regras para verificar a idoneidade moral e profissional d\"",
+        "frase sem citação: \"A parte das receitas de bens perdidos a favor do Estado dest\"",
+        "frase sem citação: \"As coimas graves e muito graves passariam a ser de 10% e 15%\""
+      ],
+      "attempts": 1
+    },
+    "377388": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249315a545178596d4e6c4c5449784d4451744e445a694d5330354e6a49344c54426c4e7a4a6d4e3259795a574d324d79356b62324e34&fich=b5e41bce-2104-46b1-9628-0e72f7f2ec63.docx&Inline=true",
+      "sha256": "5e9cc154d402a1d926d70ce494f8aa5c8902392917f8bba5276ff7aa97238994",
+      "pages": 26,
+      "model": "claude-haiku-5-5",
+      "promptVersion": "r7",
+      "instruction": "Tipo de iniciativa: Proposta de Lei. Este texto tem 26 páginas (texto longo). Escreve 3 a 6 frases, no máximo 77 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
+      "checkedAt": "2026-11-10T09:48:58.164Z",
+      "src": {
+        "source": "ar-texto-377388:5e9cc154d402",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "sentences": [
+        {
+          "text": "O Governo ficaria autorizado a criar um regime fiscal para entidades licenciadas na Zona Franca da Madeira entre 2027 e 2033.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Os rendimentos dessas entidades seriam tributados em IRC à taxa de 5 %, até 2037.",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "text": "Passaria a ser exigido que uma parte dos custos laborais seja com trabalhadores residentes na Região, e pelo menos um posto de trabalho a tempo inteiro.",
+          "pages": [
+            9,
+            12
+          ]
+        },
+        {
+          "text": "Os benefícios teriam limites anuais, como 35 % do valor acrescentado bruto.",
+          "pages": [
+            13
           ]
         }
       ]
