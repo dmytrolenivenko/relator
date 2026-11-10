@@ -487,6 +487,7 @@ addresses redirect to the screen, tab or open row that replaced them.
   - one (i) that holds everything else: the exact "Verificado na fonte a DD-MM-YYYY, HH:MM", how to check a number, and, only when the
     last run published values the official files may have wrong, the note on the data (`vp-flags-notice`, no toggle of its own).
     The (i) is small and grey (`--i-box`/`--i-size`/`--i-color` on `vp-info`); with a note it turns dark ink and is named "Sobre os dados". No coloured alarm.
+  - Every screen of a section reports the files it reads to `vp-checked` (the three hubs too: Parlamento, Influência, Finanças). The Finanças hub also prints one line with each source's own date, oldest first (`Contratos: ficheiro do Portal BASE de …`, `Concursos abertos: …`, `Orçamento: …`).
     It is closed by default, quiet, and grey (not yellow).
 - **A failed load** shows one banner in the shell (`.load-error`: white, red left border, and a sentence saying what to do). The
   pages then stop saying "A carregar…".

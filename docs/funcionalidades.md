@@ -271,3 +271,5 @@ Later packs, each only a set of tags: suppliers to municípios, energy, health a
 | Paid vote database, vote CSV / API, older legislatures | 21 Oct 2026 | oparlamento.pt gives them away |
 | Aggregate "X% of visitors voted…" statistics | earlier | Political opinions are special-category data; could read as a poll (Lei 10/2000) |
 | Per-entity meeting pages without an official index | 21 Oct 2026 | Would need a person to find each page |
+
+**10 Nov 2026, as-of dates (info10 WP5):** the Parlamento, Influência and Finanças hubs now report their files to `vp-checked` like every other screen. The Finanças hub's «Dados de» line became one part per source with its own date, oldest first: `Contratos: ficheiro do Portal BASE de dd-mm-aaaa · Concursos abertos: dd-mm-aaaa · Orçamento: dd-mm-aaaa` (a missing file leaves its part out); its (i) says 2025 is the last complete year.
