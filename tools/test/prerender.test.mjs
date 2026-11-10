@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STATIC_PAGES, deputyPage, entityPage, initiativeLastmod, initiativePage, llmsTxt, partyPage, prerenderedEntities, render, staticPage, urlset, voteLastmod, votePage } from '../lib/prerender.mjs';
-import { deputyDescription, entityDescription, initiativeDescription, partyDescription, voteDescription } from '../../web/src/app/core/seo-text.ts';
+import { STATIC_PAGES, deputyPage, entityPage, hearingLastmod, hearingPage, initiativeLastmod, initiativePage, llmsTxt, orgLastmod, orgPage, partyPage, prerenderedEntities, render, staticPage, urlset, voteLastmod, votePage } from '../lib/prerender.mjs';
+import { deputyDescription, entityDescription, hearingDescription, hearingName, initiativeDescription, orgDescription, orgName, partyDescription, voteDescription } from '../../web/src/app/core/seo-text.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -122,11 +122,14 @@ test('every page has a file name of its own', () => {
 });
 
 test('llms.txt says what the site is, where the proof is and how many pages each kind has', () => {
-  const t = llmsTxt({ parties: 24, deputies: 230, votes: 1235, initiatives: 2354, entities: 10000 });
+  const t = llmsTxt({ parties: 24, deputies: 230, votes: 1235, initiatives: 2354, entities: 10000, hearings: 1015, audiences: 261, orgs: 271 });
   assert.match(t, /^# Relator\.pt\n\n> /);
   assert.match(t, /\/sobre#metodo/);
   assert.match(t, /\/sobre#fontes/);
   assert.match(t, /\/votacao\/<id> \(1235\)/);
+  assert.match(t, /\/audicao\/<id> \(1015\)/);
+  assert.match(t, /\/audiencia\/<id> \(261\)/);
+  assert.match(t, /\/organizacao\/<id> \(271\)/);
   assert.match(t, /sitemap\.xml/);
 });
 
@@ -146,4 +149,58 @@ test('lastmod is the newest day the page carries, never a guess', () => {
   assert.equal(voteLastmod({}), null);
   assert.equal(initiativeLastmod({ entrada: '2025-06-03', stage: { date: '2025-06-06' } }), '2025-06-06');
   assert.equal(initiativeLastmod({ entrada: 'n/a' }), null);
+});
+
+const hearing = { id: '190623', n: '132-COFAP-XVII', date: '2026-11-05', c: 'COFAP', who: ['Ministro da Defesa Nacional', 'Secretário de Estado Adjunto e da Defesa Nacional'],
+  subject: ' Audição do Ministro\n da Defesa Nacional no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV) ', g: 'governo', ini: ['377352', '999'] };
+const audience = { id: '127840', n: '38-COFAP-XVII', date: '2026-11-05', c: 'COFAP', who: ['Ordem dos Contabilistas Certificados'], subject: 'Audiência da OCC no âmbito do Orçamento do Estado para 2027', g: 'outros', status: 'Concedida', ini: [] };
+const committees = { COFAP: 'Comissão de Orçamento, Finanças e Administração Pública' };
+const cited = { 377352: { type: 'Proposta de Lei', number: '110/XVII', title: 'Orçamento do Estado para 2027' } };
+const org = { id: '224574241031-77', name: 'ADENE - Agência para a Energia', acronym: 'ADENE', form: 'Pessoa coletiva', category: 'Other organisations, public or mixed entities',
+  registered: '2021-02-08', updated: '2026-09-17', costs: { min: 500000, max: 599999 }, revenue: null, budget: null, people: 2, clients: [{ name: 'Cliente Exemplo, Lda.', revenue: null, about: null }] };
+
+test('a hearing page keeps the words of the component, gives who was heard and the law it cites, and links to the official page', () => {
+  const p = hearingPage(hearing, 'audicao', committees, cited);
+  assert.equal(p.path, '/audicao/190623');
+  assert.equal(p.name, hearingName('audicao', hearing.who));
+  assert.equal(p.description, hearingDescription('audicao', hearing.who, '2026-11-05', 'Audição do Ministro da Defesa Nacional no âmbito da apreciação, na especialidade, da Proposta de Lei n.º 110/XVII/2.ª (GOV)'));
+  const t = text(p.body);
+  assert.match(t, /Ministro da Defesa Nacional; Secretário de Estado Adjunto/);
+  assert.match(t, /Comissão de Orçamento, Finanças e Administração Pública/);
+  assert.ok(p.body.includes('href="/iniciativa/377352"'), 'a cited law links to its page');
+  assert.ok(!p.body.includes('/iniciativa/999'), 'a law the file does not know is not linked');
+  assert.ok(p.body.includes('DetalheAudicao.aspx?BID=190623'));
+});
+
+test('an audience has its own path and official page, and says its status', () => {
+  const p = hearingPage(audience, 'audiencia', committees, cited);
+  assert.equal(p.path, '/audiencia/127840');
+  assert.ok(p.body.includes('DetalheAudiencia.aspx?BID=127840'));
+  assert.match(text(p.body), /Estado do pedido Concedida/);
+  assert.ok(!hearingPage({ ...audience, status: null }, 'audiencia').body.includes('Estado do pedido'), 'no status, no line');
+});
+
+test('an organisation page says what it declares and nothing it does not', () => {
+  const p = orgPage(org);
+  assert.equal(p.path, '/organizacao/224574241031-77');
+  assert.equal(p.name, orgName(org.name));
+  assert.equal(p.description, orgDescription(org.name));
+  const t = text(p.body);
+  assert.match(t, /Custos de representação 500\s000\s€ a 599\s999\s€/);
+  assert.match(t, /Cliente Exemplo, Lda\./);
+  assert.ok(!t.includes('Receitas anuais'), 'a value the register does not give has no line');
+  assert.ok(p.body.includes('transparency-register.europa.eu'));
+});
+
+test('hearings and organisations get a lastmod from their own day, never a guess', () => {
+  assert.equal(hearingLastmod(hearing), '2026-11-05');
+  assert.equal(hearingLastmod({ date: null }), null);
+  assert.equal(orgLastmod(org), '2026-09-17');
+  assert.equal(orgLastmod({ updated: null, registered: '2021-02-08' }), '2021-02-08');
+  assert.equal(orgLastmod({}), null);
+});
+
+test('every path of a new page is a file of its own', () => {
+  const paths = [hearingPage(hearing, 'audicao').path, hearingPage({ ...audience, id: '190623' }, 'audiencia').path, orgPage(org).path];
+  assert.equal(new Set(paths).size, 3, 'an audição and an audiência with the same id do not collide');
 });

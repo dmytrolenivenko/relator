@@ -29,6 +29,19 @@ export const voteDescription = (result: string | null, generalidade: string | nu
 
 export const initiativeName = (type: string, number: string): string => `${type} ${number}`;
 
+/** A text cut at a word, with an ellipsis. */
+const cut = (t: string, max: number): string => { const x = t.replace(/\s+/g, ' ').trim(); return x.length <= max ? x : x.slice(0, max).replace(/[\s,;:.–—-]+\S*$/, '') + '…'; };
+
+/** A hearing or an audience (`/audicao/:id`, `/audiencia/:id`): the first name heard is the page's name. */
+export const hearingName = (kind: 'audicao' | 'audiencia', who: string[]): string => `${kind === 'audiencia' ? 'Audiência' : 'Audição'}: ${cut(who[0] ?? '', 60)}`;
+export const hearingDescription = (kind: 'audicao' | 'audiencia', who: string[], date: string | null, subject: string): string =>
+  `${kind === 'audiencia' ? 'Audiência' : 'Audição'} de ${cut(who.join(', '), 90)}${date ? ' em ' + dmy(date) : ''}: ${cut(subject, 160)}`;
+
+/** An organisation of the EU Transparency Register (`/organizacao/:id`). */
+export const orgName = (name: string): string => cut(name, 70);
+export const orgDescription = (name: string): string =>
+  `${name} no Registo de Transparência da UE: interesses, pessoas envolvidas, custos e clientes declarados.`;
+
 export const initiativeDescription = (type: string, number: string, entrada: string | null, authors: string, title: string): string =>
   `${type} ${number}, entrada a ${dmy(entrada)}, proposto por ${authors}: ${title}`;
 

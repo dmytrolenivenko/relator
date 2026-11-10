@@ -3,11 +3,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { InfluenceService } from '../../core/influence.service';
 import { noIndex, pageTitle } from '../../core/page-title';
+import { orgDescription, orgName } from '../../core/seo-text';
 import { OrgChipComponent } from '../../core/org-chip.component';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { orgLink, orgSite } from './eu-row';
-import { cutWords, euPt, euUrl, moneyText, ptDate } from './influencia.util';
+import { euPt, euUrl, moneyText, ptDate } from './influencia.util';
 
 /** "0.75" → "0,75". */
 const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDigits: 2 });
@@ -124,10 +125,10 @@ export class EuOrgComponent {
   });
 
   private readonly title = pageTitle(
-    () => this.file() ? (this.r() ? cutWords(this.r()!.name, 70) : 'Organização não encontrada') : null,
+    () => this.file() ? (this.r() ? orgName(this.r()!.name) : 'Organização não encontrada') : null,
     () => {
       const r = this.r();
-      return r ? `${r.name} no Registo de Transparência da UE: interesses, pessoas envolvidas, custos e clientes declarados.` : null;
+      return r ? orgDescription(r.name) : null;
     }
   );
   private readonly notFound = noIndex(() => !!this.file() && !this.r());

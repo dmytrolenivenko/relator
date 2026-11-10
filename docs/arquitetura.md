@@ -143,7 +143,7 @@ and desktop. Computed values show their arithmetic.
 
 **Prerender (28 Oct 2026).** No SSR and no server. `tools/prerender.mjs` runs after `ng build` and `sitemap.mjs`
 (`web/package.json` "build", so both deploy workflows run it) and writes each public page as `<path>.html` next to the app:
-every party, deputy, vote and initiative, the sections, and the 10,000 biggest companies and bodies. Each file carries the
+every party, deputy, vote, initiative, hearing, audience and EU register organisation, the sections, and the 10,000 biggest companies and bodies. Each file carries the
 page's title, description, canonical address, share tags and its main facts inside `<vp-root>`, which Angular clears when it
 starts. The words come from `core/seo-text.ts`, shared with the page components, so a crawler and a browser read the same
 text. Cloudflare serves `partido/psd.html` at `/partido/psd`; an address with no file still gets `index.html`, which carries

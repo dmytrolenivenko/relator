@@ -3,12 +3,13 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { InfluenceService } from '../../core/influence.service';
 import { noIndex, pageTitle } from '../../core/page-title';
+import { hearingDescription, hearingName } from '../../core/seo-text';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { ThemeChipComponent } from '../../core/theme-chip.component';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { HearingKind, hearingLink, hearingRow } from './hearing-row';
-import { GROUPS, cutWords, hearingUrl, ptDate } from './influencia.util';
+import { GROUPS, hearingUrl, ptDate } from './influencia.util';
 import { lawPath } from './laws';
 
 const TEXT = {
@@ -128,10 +129,10 @@ export class HearingPageComponent {
   toggle(id: string): void { this.opened.set(this.opened() === id ? null : id); }
 
   private readonly title = pageTitle(
-    () => this.file() ? (this.h() ? `${this.t().one}: ${cutWords(this.h()!.who[0] ?? '', 60)}` : `${this.t().one} não encontrada`) : null,
+    () => this.file() ? (this.h() ? hearingName(this.kind(), this.h()!.who) : `${this.t().one} não encontrada`) : null,
     () => {
       const h = this.h();
-      return h ? `${this.t().one} de ${cutWords(h.who.join(', '), 90)}${h.date ? ' em ' + ptDate(h.date) : ''}: ${cutWords(h.subject, 160)}` : null;
+      return h ? hearingDescription(this.kind(), h.who, h.date, h.subject) : null;
     }
   );
   private readonly notFound = noIndex(() => !!this.file() && !this.h());
