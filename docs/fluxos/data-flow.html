@@ -674,7 +674,7 @@ const FLOW = {
    "t": "deputies-activity.mjs",
    "s": "deputados/<id>.json, shared, counts, respostas",
    "src": "tools/deputies-activity.mjs:72",
-   "tip": "<p>Each deputy's activity from Atividade dos Deputados and Perguntas e Requerimentos, written as one small file per deputy plus <code>shared.json</code>, <code>counts.json</code>, <code>respostas.json</code> and <code>respostas-documentos.json</code>.</p>",
+   "tip": "<p>Each deputy's activity from Atividade dos Deputados and Perguntas e Requerimentos, written as one small file per deputy plus <code>shared.json</code> (2.6 MB; also each initiative's vote and committee, copied from <code>votes.json</code> and <code>activity.json</code> of the same run, so a deputy page loads neither), <code>counts.json</code>, <code>respostas.json</code>, <code>respostas-documentos.json</code> and <code>perguntas-documentos.json</code> (the last two load only when a question list opens).</p>",
    "links": [
     [
      "Parlamento flow",
@@ -799,10 +799,10 @@ const FLOW = {
    "type": "script",
    "lane": "out",
    "row": 8,
-   "t": "web: ng build → sitemap → prerender",
+   "t": "web: ng build → sitemap → slices → prerender",
    "s": "dist/relator-web/browser",
    "src": "web/package.json:8",
-   "tip": "<p><code>ng build && node ../tools/sitemap.mjs && node ../tools/prerender.mjs</code>. <code>data/</code> and <code>derived/</code> are copied into the build as static files. <code>sitemap.mjs</code> lists every party, deputy, vote, initiative and the 10 000 biggest entity pages; <code>prerender.mjs</code> writes each page as its own HTML with its title and main facts, plus <code>llms.txt</code>, so crawlers that run no JavaScript read it. No download, no data change.</p><p><b>Stops:</b> a data file with a new shape, a page with no text, or more than 19 500 files (Cloudflare's Free-plan limit is 20 000 per version).</p>"
+   "tip": "<p><code>ng build && node ../tools/sitemap.mjs && node ../tools/slices.mjs && node ../tools/prerender.mjs</code>. <code>data/</code> and <code>derived/</code> are copied into the build as static files. <code>slices.mjs</code> adds, to the build only, <code>data/sources.json</code> (the Fontes tab), <code>data/resumos/NN.json</code> (one AI summary without the 6 MB file) and <code>derived/agenda/onde/NN.json</code> (<code>/contrato/:id</code> without <code>?d=</code>); the dev server falls back to the big files. <code>sitemap.mjs</code> lists every party, deputy, vote, initiative and the 10 000 biggest entity pages; <code>prerender.mjs</code> writes each page as its own HTML with its title and main facts, plus <code>llms.txt</code>, so crawlers that run no JavaScript read it. No download, no data change.</p><p><b>Stops:</b> a data file with a new shape, a page with no text, or more than 19 500 files (Cloudflare's Free-plan limit is 20 000 per version).</p>"
   },
   {
    "id": "o-deploy",
@@ -852,7 +852,7 @@ const FLOW = {
    "t": "core/votes.service.ts",
    "s": "GET data/votes.json → VotesFile",
    "src": "web/src/app/core/votes.service.ts:15",
-   "tip": "<p>One service per file, all alike: <code>http.get('data/&lt;name&gt;.json')</code>, then <code>provenance.register(file.sources)</code>, <code>shareReplay</code> so the file is fetched once. The same pattern serves <code>parties</code>, <code>deputies</code>, <code>activity</code>, <code>percurso</code>, <code>budget</code>, <code>concursos</code>, <code>influence</code>, <code>glossary</code>, <code>summary</code>, <code>resumos</code> and the <code>deputados/*</code> files. A failed load goes through <code>LoadErrorService</code>.</p>"
+   "tip": "<p>One service per file, all alike: <code>http.get('data/&lt;name&gt;.json')</code>, then <code>provenance.register(file.sources)</code>, <code>shareReplay</code> so the file is fetched once. The same pattern serves <code>parties</code>, <code>deputies</code>, <code>activity</code>, <code>percurso</code>, <code>budget</code>, <code>concursos</code>, <code>influence</code>, <code>glossary</code>, <code>summary</code>, <code>resumos</code> (one shard per initiative, <code>data/resumos/NN.json</code>) and the <code>deputados/*</code> files. The Fontes tab reads <code>data/sources.json</code> instead of the files, and the CSV exports (<code>core/csv.ts</code>) are built in the browser from rows already loaded. A failed load goes through <code>LoadErrorService</code>.</p>"
   },
   {
    "id": "a-prov",
@@ -872,7 +872,7 @@ const FLOW = {
    "t": "core/derived.service.ts",
    "s": "GET derived/*.json (lazy shards)",
    "src": "web/src/app/core/derived.service.ts:21",
-   "tip": "<p>Loads what <code>derived.mjs</code> built: <code>derived/index.json</code>, <code>barometro.json</code>, <code>entidades-index.json</code>, one entity shard on demand (<code>entidades/&lt;NNN&gt;.json</code>), <code>agenda/*</code>, <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. A missing optional file becomes null, not an error.</p><p><b>Gotcha:</b> <code>agendaProfiles$</code> (<code>agenda/perfis.json</code>) has no component using it yet.</p>"
+   "tip": "<p>Loads what <code>derived.mjs</code> built: <code>derived/index.json</code>, <code>barometro.json</code>, <code>entidades-index.json</code>, one entity shard on demand (<code>entidades/&lt;NNN&gt;.json</code>), <code>agenda/*</code> (and <code>agenda/onde/NN.json</code>, the contract id → district lookup from <code>slices.mjs</code>), <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. A missing optional file becomes null, not an error. Big lists load late: <code>entidades-lista.json</code> only on a search, a filter or the CSV; <code>entidades-index.json</code> only when a followed body has a new contract.</p><p><b>Gotcha:</b> <code>agendaProfiles$</code> (<code>agenda/perfis.json</code>) has no component using it yet.</p>"
   },
   {
    "id": "a-an",

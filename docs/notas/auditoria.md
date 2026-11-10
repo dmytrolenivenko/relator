@@ -25,7 +25,14 @@ Each finding says **where it shows on the site**, **the official evidence** (fil
 |---|---|---|---|
 | B2 | 10-10 | The `deputy` flag rule raises about 60–80 flags a day, mostly real back-and-forth swings in the official file | decision: is that acceptable? |
 | B3 | 10-10 | A real drop is flagged on its first day only; the next day the low count is the baseline, so the note goes away while the count is still wrong | decision |
-| B16 / M16 | 10-10, 10-06 | Phone payloads: `/sobre` loads ~10.5 MB (1.1 MB gzipped) only to read `sources[]`; `/deputado/:id` ~9.2 MB with the 3.5 MB `deputados/shared.json` | later: a small `sources.json`, a per-deputy split (see the launch checklist) |
+| B16 / M16 | 10-10, 10-06 | Phone payloads. **Fixed (10-11, list-standard `fa858a34`..`0ab134fd`):** Fontes reads a 68 KB `sources.json` instead of 14 files (WP1, WP2); one summary comes from a ~90 KB shard, not the 6 MB `resumos.json` (WP9, WP15); the deputy page no longer loads `votes.json` or `activity.json`, and `shared.json` fell from 3.8 to 2.6 MB (WP3); Procurar, Seguir and Entidades load their big file late (WP10); `npm run smoke` measures every route against a budget (WP4). **Still open: P1, P3** | partly fixed, see P1 and P3 |
+| P1 | 10-11 | `/deputado/:id` payload budget of 3 MB is not reachable: about 3.97 MB after the next pipeline run (`shared.json` 2.6 MB + `deputies.json` + the deputy file) | open: `deputies.json` must be trimmed (the deputy page reads only part of it) |
+| P2 | 10-11 | The Fontes budget of `npm run smoke` counts the app-shell files too; `sources.json` itself is 68 KB | open: count only the route's own files |
+| P3 | 10-11 | Votações plus one open row loads about 8 MB: `activity.json` 1.83 MB and `percurso.json` 1.15 MB arrive next to `votes.json` 4.69 MB | open: load them only when the row needs them |
+| P4 | 10-11 | The Finanças totals disagree by about 20 M€ (Categorias against the entity accounting) and nobody has explained it: the rebuild failed on a TLS error at `cne.pt`. The WP7 stop check (`totalsDisagree`, `lib/categorias.mjs`) fails the weekly build if the gap is real | open: rebuild once and look |
+| P5 | 10-11 | Whether Cloudflare compresses `/data/*.json` is not checked: `curl -sI -H "Accept-Encoding: br, gzip" https://relator.pt/data/votes.json`, write the `content-encoding` in `tools/README.md` | open, by hand |
+| P6 | 10-11 | Human checks left (a script cannot do them): a screen-reader pass, colour contrast, a keyboard walk of Mercado, Concorrência and Acompanhar, a CSV opened in Excel | open, by hand |
+| P7 | 10-11 | The EU register name with an asterisk (`7062397100150-68`) is kept as the register gives it and sorts without the asterisk | open: the owner checks it against the register |
 | B25 | 10-10 | A rollback that fails twice hides its error (Windows only); the bot's push fails if `release` moves during the run; `check-flags.mjs` does not run in PROD; `ar-orgaos` is never cited in theme receipts | open (low) |
 | L8 | 10-06 | Vota tu shows the initiative type before the answer, which hints at the proposer (Proposta de Lei = Government) | decision |
 

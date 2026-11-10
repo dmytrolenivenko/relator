@@ -257,7 +257,7 @@ html.mapfull .tools { display: none; }
           <li><b><code>run.mjs</code></b> runs 12 scripts into <code>.data-next/</code>: Parliament first, then budget, amendments, derived, tenders, summary, glossary and deputies, then influence, the EU register and last the AI summaries. Every script downloads through <code>lib/official.mjs</code>. A step that fails keeps its published copy.</li>
           <li><b>Checks and swap.</b> Flags are gathered, every receipt is checked, all files must come from one legislature, and <code>web/public/data</code> is replaced in one move. Unchanged data keeps its old receipts.</li>
           <li><b><code>history.mjs</code></b>, on days the data changed, saves the day's numbers, the <i>pulse</i>, as one small file in R2. The full data of the day is in git. It cannot stop the deploy.</li>
-          <li><b>Commit, build, deploy.</b> The data is committed to <code>release</code> only if it changed. The job stops before the build if <code>derived/</code> is empty. <code>ng build</code>, <code>sitemap.mjs</code> and <code>prerender.mjs</code> run; <code>wrangler deploy</code> publishes to <code>relator.pt</code>.</li>
+          <li><b>Commit, build, deploy.</b> The data is committed to <code>release</code> only if it changed. The job stops before the build if <code>derived/</code> is empty. <code>ng build</code>, <code>sitemap.mjs</code>, <code>slices.mjs</code> (small files cut out of big ones, into the build only) and <code>prerender.mjs</code> run; <code>wrangler deploy</code> publishes to <code>relator.pt</code>.</li>
           <li><b>Reports.</b> One GitHub issue lists flagged data; a kept copy fails the job after the deploy; Healthchecks gets its ping.</li>
           <li><b>A reader</b> opens a page: static JSON only. A number's "fonte" chip opens the receipt and the link to the official file. A few screens report a view or a search to the Worker, redacted and anonymous.</li>
         </ol>
@@ -305,6 +305,8 @@ html.mapfull .tools { display: none; }
             <li>A value citing a receipt its file does not carry, or files from two legislatures: stopped before the swap, <code>web/public/data</code> untouched.</li>
             <li><code>run.mjs</code> throwing. The job then runs <code>git checkout</code> on the committed data and still builds and deploys today's code.</li>
             <li>Before the build: <code>npm test</code> failing, or <code>derived/index.json</code> / <code>barometro.json</code> missing. The live site stays as it is.</li>
+            <li><code>derived.mjs</code> (weekly): the Finanças totals of <code>categorias.json</code> and of the entity accounting differ by more than 1 € in any year, or the two files carry different data days (<code>totalsDisagree</code>). A real gap fails the weekly build.</li>
+            <li><code>slices.mjs</code> never blocks a page: a slice that is missing makes the screen fall back to the big file.</li>
             <li><code>prerender.mjs</code>: a data file with a new shape, an empty page, or more than 19,500 files in the site.</li>
           </ul>
         </div>
@@ -520,8 +522,19 @@ const FLOW = {
    "row": 6,
    "t": "sitemap.mjs",
    "s": "after ng build · no download",
-   "tip": "<p>The second part of <code>npm --prefix web run build<\/code> (<code>ng build &amp;&amp; node ../tools/sitemap.mjs &amp;&amp; node ../tools/prerender.mjs<\/code>), in both workflows. Reads the data the build carries (<code>dist/…/data/<\/code>) and writes one address per page: the sections (<code>/parlamento<\/code>, <code>/orcamento<\/code>, <code>/contratos<\/code>, <code>/concorrencia<\/code>, <code>/mercado<\/code>, <code>/influencia<\/code>, <code>/leis<\/code>, <code>/audicoes<\/code>…), then <code>/partido<\/code>, <code>/deputado<\/code>, <code>/votacao<\/code>, <code>/iniciativa<\/code> and <code>/entidade/&lt;nif&gt;<\/code> only for the entities <code>prerender.mjs<\/code> writes as HTML (<code>prerenderedEntities<\/code>, 10,000). Above 49,000 addresses it splits into <code>sitemap-N.xml<\/code>. Stops if a file is missing or changed shape, or if <code>derived/entidades-lista.json<\/code> disagrees with <code>derived/index.json<\/code>.<\/p>",
+   "tip": "<p>The second part of <code>npm --prefix web run build<\/code> (<code>ng build &amp;&amp; node ../tools/sitemap.mjs &amp;&amp; node ../tools/slices.mjs &amp;&amp; node ../tools/prerender.mjs<\/code>), in both workflows. Reads the data the build carries (<code>dist/…/data/<\/code>) and writes one address per page: the sections (<code>/parlamento<\/code>, <code>/orcamento<\/code>, <code>/contratos<\/code>, <code>/concorrencia<\/code>, <code>/mercado<\/code>, <code>/influencia<\/code>, <code>/leis<\/code>, <code>/audicoes<\/code>…), then <code>/partido<\/code>, <code>/deputado<\/code>, <code>/votacao<\/code>, <code>/iniciativa<\/code> and <code>/entidade/&lt;nif&gt;<\/code> only for the entities <code>prerender.mjs<\/code> writes as HTML (<code>prerenderedEntities<\/code>, 10,000). Above 49,000 addresses it splits into <code>sitemap-N.xml<\/code>. Stops if a file is missing or changed shape, or if <code>derived/entidades-lista.json<\/code> disagrees with <code>derived/index.json<\/code>.<\/p>",
    "src": "tools/sitemap.mjs:32"
+  },
+  {
+   "id": "slices",
+   "type": "script",
+   "lane": "scr",
+   "row": 4,
+   "t": "slices.mjs",
+   "s": "after sitemap · sources.json, resumos/NN, agenda/onde",
+   "change": "new",
+   "src": "tools/slices.mjs:1",
+   "tip": "<p>The middle of the build. Cuts three small files out of big ones, into the built site only (nothing is committed, every receipt stays the published one): <code>data/sources.json<\/code> (every <code>sources[]<\/code> entry of the files the Fontes tab lists, once per id: 68 KB instead of 14 files), <code>data/resumos/&lt;00-63&gt;.json<\/code> (<code>resumos.json<\/code> by initiative id % 64, about 90 KB each instead of 6 MB) and <code>derived/agenda/onde/&lt;00-99&gt;.json<\/code> (contract id → agenda shard, so <code>/contrato/:id<\/code> opens without <code>?d=<\/code>). Rules in <code>tools/lib/slices.mjs<\/code>, tested in <code>tools/test/slices.test.mjs<\/code>. The dev server has none of them: every reader falls back to the big file on a 404. The 165 extra files count against the 19,500 of <code>prerender.mjs<\/code>.<\/p>"
   },
   {
    "id": "chkflags",
@@ -1144,6 +1157,38 @@ const FLOW = {
    "one law PDF + prompt",
    {
     "step": 3
+   }
+  ],
+  [
+   "job",
+   "slices",
+   "npm run build",
+   {
+    "step": 6
+   }
+  ],
+  [
+   "jobtest",
+   "slices",
+   "npm run build",
+   {
+    "step": 6
+   }
+  ],
+  [
+   "datadir",
+   "slices",
+   "the big files",
+   {
+    "step": 6
+   }
+  ],
+  [
+   "slices",
+   "prerender",
+   "build with the slices",
+   {
+    "step": 6
    }
   ],
   [
