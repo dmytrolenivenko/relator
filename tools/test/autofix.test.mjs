@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STEPS } from '../lib/steps.mjs';
+import { STEPS, blockedBy, notRunWhy } from '../lib/steps.mjs';
 import {
   eligibleScripts, failingScripts, blockingIssue, passedIssues, rearmedTitle, reportSection, pathViolations, patchChanges, rawChanges, addedLineViolations, MAX_ADDED_LINES, testTitles, testChanges, commitSubject, buildPrompt, retryPrompt, testingIssue, verifiedIssues, notRunIssues, fixCommits, fixedTitle
 } from '../lib/autofix.mjs';
@@ -21,6 +21,23 @@ test('A1/A2: only parse failures of steps without a secret, in order; outages, r
     { script: 'budget.mjs', why: 'numbers fell: budget.json: years fell from 5 to 2' }
   ]);
   assert.deepEqual(eligibleScripts('', STEPS), []);
+});
+
+test('A1: a step not run because the step it reads kept yesterday\'s data is no parse failure, and not a pass either', () => {
+  const votes = STEPS.find(s => s.script === 'votes.mjs'), budget = STEPS.find(s => s.script === 'budget.mjs');
+  assert.equal(blockedBy(budget, new Set(['parties.mjs'])), 'votes.mjs');
+  assert.equal(blockedBy(budget, new Set(['parties.mjs', 'votes.mjs'])), null);
+  assert.equal(blockedBy(votes, new Set()), null); // no `needs`
+  // Every `needs` names an earlier step: a later one would always be "not passed" when this step runs.
+  for (const [i, s] of STEPS.entries()) for (const n of s.needs ?? []) assert.ok(STEPS.slice(0, i).some(x => x.script === n), `${s.script} needs ${n}`);
+  // The 10 Nov 2026 run: parliament unreachable, budget.mjs was run anyway and read a raw copy the runner did not have (ENOENT).
+  const skipped = [
+    '- parties.mjs (site unreachable, no last copy)',
+    '- votes.mjs (site unreachable, no last copy)',
+    `- budget.mjs (${notRunWhy('votes.mjs')})`
+  ].join('\n');
+  assert.deepEqual(eligibleScripts(skipped, STEPS), []);
+  assert.ok(failingScripts(skipped).includes('budget.mjs')); // not settled as passed (a fix under test is not judged)
 });
 
 test('the report section of one script, up to the next one', () => {
