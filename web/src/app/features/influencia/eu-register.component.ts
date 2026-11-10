@@ -42,7 +42,7 @@ import { SwitchComponent } from '../../shared/switch.component';
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="registo-ue" [files]="[file()]">
-        <span lede>O que as organizações com sede em Portugal declaram em Bruxelas: interesses, pessoas, custos e clientes.</span>
+        <span lede>O que as organizações com sede em Portugal declaram em Bruxelas.</span>
         <ng-container top>@if (counts(); as c) { <vp-fin-counts [items]="c" /> }</ng-container>
       </vp-fin-head>
     @if (file(); as f) {
@@ -52,31 +52,31 @@ import { SwitchComponent } from '../../shared/switch.component';
           <h2 id="h-top">Por categoria <small>último ano encerrado</small></h2>
           <vp-src [items]="totalItems()" title="Registo de Transparência da UE nesta página" />
         </div>
-        <vp-switch label="Medir por" wide="chips" [options]="measureOptions" [value]="measure()" (pick)="setMeasure($any($event))" />
+        <vp-switch label="Medir por" caption="Medir por" wide="chips" [options]="measureOptions" [value]="measure()" (pick)="setMeasure($any($event))" />
         <div class="wk-sum">
           <p class="wk-when"><b>{{ nf(ranked().length) }}</b> {{ measure() === 'custos' ? 'declaram custos de lobby' : 'declaram pessoas envolvidas' }}@if (concentration(); as c) { · as 10 maiores têm <b>{{ c }}%</b> {{ measure() === 'custos' ? 'dos custos' : 'das pessoas' }} }</p>
           <div class="wk-tiles">
-            <button type="button" class="wk-tile" (click)="pickTop(10)"><b>10</b><span>com mais {{ unit() }}</span></button>
-            <button type="button" class="wk-tile" (click)="pickTop(50)"><b>50</b><span>com mais {{ unit() }}</span></button>
+            <button type="button" class="wk-tile" [class.on]="top() === 10" [attr.aria-pressed]="top() === 10" (click)="pickTop(10)"><b>10</b><span>com mais {{ unit() }}</span></button>
+            <button type="button" class="wk-tile" [class.on]="top() === 50" [attr.aria-pressed]="top() === 50" (click)="pickTop(50)"><b>50</b><span>com mais {{ unit() }}</span></button>
           </div>
         </div>
         <ol class="hbars cat-bars" vpReveal [attr.aria-label]="measure() === 'custos' ? 'Custos declarados por categoria' : 'Pessoas declaradas por categoria'">
           @for (c of byCategory(); track c.key) {
             <li><button type="button" class="hbar" [class.on]="c.on" [attr.aria-pressed]="c.on" [style.--bar]="c.color" (click)="pickCategory(c.key)">
-              <span class="hbar-label">{{ c.label }} <small>{{ nf(c.n) }} {{ c.n === 1 ? 'organização' : 'organizações' }}</small></span>
+              <span class="hbar-label"><i class="cm-dot" [style.background]="c.color"></i><span>{{ c.label }} <small>{{ nf(c.n) }} {{ c.n === 1 ? 'organização' : 'organizações' }}</small></span></span>
               <span class="hbar-track"><i [style.width.%]="c.w"></i></span>
               <span class="hbar-n">{{ c.text }}</span>
             </button></li>
           }
         </ol>
-        <p class="ot-key">@for (k of barKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }</p>
+        <ul class="wk-legend">@for (k of barKey(); track k.label) { <li><i [style.background]="k.color"></i>{{ k.label }}</li> }</ul>
         <p class="hint how">Como ler <vp-info label="Como ler este gráfico">Cada barra é uma categoria do registo: a soma {{ measure() === 'custos' ? 'dos custos de representação de interesses que as suas organizações declaram no último ano encerrado (de um intervalo conta o valor mais baixo; de «até X», o próprio X)' : 'das pessoas envolvidas na representação de interesses que as suas organizações declaram' }}, e quantas declaram. Declarado pela própria organização. Clica numa barra para ver essas organizações na lista, ou num número acima para ver as que mais declaram. {{ orgTypeRule }}</vp-info></p>
       </section>
 
       <span id="lista" class="anchor"></span>
       <div class="filter-bar"><vp-filter-sheet>
         <label class="search"><span class="sr-only">Procurar organização ou cliente</span>
-          <input type="search" autocomplete="off" [value]="query()" (input)="set(query, $any($event.target).value)" [placeholder]="phone() ? 'Procurar organização' : 'Procurar organização, sigla ou cliente — ex.: Galp, APED, consultoria'">
+          <input type="search" autocomplete="off" [value]="query()" (input)="set(query, $any($event.target).value)" [placeholder]="phone() ? 'Procurar organização' : 'Procurar organização, sigla ou cliente — ex.: Galp, APED'">
         </label>
         <label><span class="sr-only">Categoria</span>
           <select (change)="set(category, $any($event.target).value)">
@@ -86,7 +86,7 @@ import { SwitchComponent } from '../../shared/switch.component';
         </label>
         <label><span class="sr-only">Área de interesse</span>
           <select (change)="set(interest, $any($event.target).value)">
-            <option value="" [selected]="!interest()">Todas as áreas de interesse</option>
+            <option value="" [selected]="!interest()">Todas as áreas</option>
             @for (c of interests(); track c.value) { <option [value]="c.value" [selected]="interest() === c.value">{{ c.label }} ({{ c.count }})</option> }
           </select>
         </label>
@@ -126,14 +126,14 @@ import { SwitchComponent } from '../../shared/switch.component';
   styles: `
     .filter-bar .theme-field { flex: 0 1 260px; align-self: flex-start; }
     /* The type of organisation (core/org-types.ts): the bars' fill, the chip of each row, the key under the chart. */
+    .wk-tile.on { border-color: var(--green); background: var(--green-soft); }
     .cat-bars { margin-top: 12px; }
+    .cat-bars .hbar-label { display: flex; align-items: center; gap: 8px; }
+    .cm-dot { width: 9px; height: 9px; border-radius: 2px; flex: none; }
     .cat-bars .hbar-label small { font-size: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; }
     .cat-bars .hbar.on .hbar-label { color: var(--green); font-weight: 600; }
     .cat-bars .hbar-n { white-space: nowrap; }
     .cat-bars .hbar { grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 6.5em; } /* a fixed last column: every row's bar starts and ends in the same place */
-    .ot-key { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
-    .ot-key span { display: inline-flex; align-items: center; gap: 5px; }
-    .ot-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
   `
 })
 export class EuRegisterComponent {
@@ -213,9 +213,10 @@ export class EuRegisterComponent {
   });
   setMeasure(m: 'custos' | 'pessoas'): void { this.measure.set(m); this.top.set(0); this.sync(); }
   pickTop(n: number): void {
-    this.query.set(''); this.top.set(n); this.limit.set(Math.max(PAGE, n));
+    const on = this.top() === n;
+    this.query.set(''); this.top.set(on ? 0 : n); this.limit.set(Math.max(PAGE, on ? 0 : n));
     this.sync();
-    setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth' }), 60);
+    if (!on) setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth' }), 60);
   }
   /** A bar shows its category in the list; the chosen one, again, lets go. */
   pickCategory(c: string): void {
