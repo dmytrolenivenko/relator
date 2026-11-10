@@ -903,7 +903,7 @@ const FLOW =  {
     "lane": "site",
     "row": 2,
     "t": "Orçamento · /orcamento",
-    "s": "areas, execution, party votes, amendments",
+    "s": "areas (each with its page /orcamento/area/:code), execution, party votes, amendments",
     "tip": "<p>Where each euro of the State Budget goes and who approved it, with every amendment and its votes. See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
     "change": "changed",
     "src": "web/src/app/app.routes.ts:97",
@@ -921,7 +921,7 @@ const FLOW =  {
     "row": 3,
     "t": "Finanças · /financas · /contratos · /entidades · /entidade/:nif",
     "s": "hub · one Contratos screen with 4 lists · every company and body",
-    "tip": "<p>The Finanças hub; Contratos as one screen with four lists (ministries, markets, municípios, categories; the old addresses redirect); the Entidades list; and one page for each of 20 003 companies and public bodies. See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "tip": "<p>The Finanças hub; Contratos as one screen with four lists (ministries, markets, municípios, categories; the old addresses redirect); the Entidades list (a row opens in place, its name leads to the page); and one page for each of 20 003 companies and public bodies. See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
     "change": "changed",
     "src": "web/src/app/app.routes.ts:103",
     "links": [
@@ -937,8 +937,8 @@ const FLOW =  {
     "lane": "site",
     "row": 4,
     "t": "Oportunidades · Concorrência · /mercado · /concorrencia",
-    "s": "contracts ending soon + open tenders · Barómetro",
-    "tip": "<p><code>/mercado</code> (the Painel): contracts ending within a year, filtered by district, category and kind, next to the open tenders. <code>/concorrencia</code>: the competition Barómetro (also embeddable per figure at <code>/barometro/embed/:id</code>). See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
+    "s": "contracts ending soon + open tenders · Barómetro · /contrato/:id · /concorrencia/:id",
+    "tip": "<p><code>/mercado</code> (the Painel): contracts ending within a year, filtered by district, category and kind, next to the open tenders; an opened contract leads to its page <code>/contrato/:id<\/code> (9 Nov). <code>/concorrencia</code>: the competition Barómetro, each figure a row that opens in place and leads to its page <code>/concorrencia/:id<\/code> (also embeddable per figure at <code>/barometro/embed/:id</code>). See <a href=\"dinheiro.html\">Dinheiro</a>.</p>",
     "change": "changed",
     "src": "web/src/app/app.routes.ts:128",
     "links": [

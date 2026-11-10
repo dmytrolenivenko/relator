@@ -32,8 +32,8 @@ interface Chart { fig: string; byYear: boolean; named?: boolean; big: string; te
  * Concorrência (/concorrencia, was the Barómetro): market-wide figures from the public contracts of Portal BASE. The question,
  * two key numbers, one chart (four ways to read it), then the six strongest figures as compact rows and the others folded under
  * "Mais gráficos" by subject (vp-baro-questions). One chip per subject, with its count, narrows the rows (?assunto=); a row opens
- * its whole figure in place (?figura=).
- * Each figure keeps its own page (/barometro/b1…) and embed. Observations only: counts and shares side by side, no cause, no ranking of named bodies.
+ * in place (?figura=: the reading, the number, the data day) and leads to the figure's own page (/concorrencia/b1…, where the
+ * whole chart is); embeds stay at /barometro/embed/…. Observations only: counts and shares side by side, no cause, no ranking of named bodies.
  */
 @Component({
   selector: 'vp-barometro',

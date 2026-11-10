@@ -7,7 +7,7 @@
  *
  * From web/public/data: the files below, every deputados/<id>.json and every orcamento-alteracoes/<year>.json (the budget
  * amendments not approved, each with its votes).
- * From web/public/derived (not in git, built monthly): the Finanças totals and the entity lists, as "derived/<file>".
+ * From web/public/derived (not in git, built weekly): the Finanças totals and the entity lists, as "derived/<file>".
  * Left out: summary.json (a slice of votes + parties), glossary.json (text), history.json (index of the bucket), raw/ and logos/,
  * derived/entidades/ and derived/agenda/ (per-company pages).
  */

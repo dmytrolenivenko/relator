@@ -8,68 +8,49 @@ import { MiniVizComponent } from '../../shared/mini-viz.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { InfoComponent } from '../../core/info.component';
 import { fold } from '../../core/text';
-import { FIGURES, FigureId, Headline, STRONG, TOPICS, hasFigure, headline, isEmbeddable } from './barometro.figures';
-import { FigureB1Component } from './figure-b1.component';
-import { FigureB2Component } from './figure-b2.component';
-import { FigureB3Component } from './figure-b3.component';
-import { FigureB4Component } from './figure-b4.component';
-import { FigureB6Component } from './figure-b6.component';
-import { FigureB7Component } from './figure-b7.component';
-import { FigureB8Component } from './figure-b8.component';
-import { FigureB9Component } from './figure-b9.component';
-import { FigureB10Component } from './figure-b10.component';
-import { FigureB11Component } from './figure-b11.component';
-import { FigureB12Component } from './figure-b12.component';
-import { FigureB13Component } from './figure-b13.component';
-import { FigureB14Component } from './figure-b14.component';
-import { FigureB16Component } from './figure-b16.component';
-import { FigureB15Component } from './figure-b15.component';
+import { FIGURES, FigureId, Headline, STRONG, TOPICS, hasFigure, headline } from './barometro.figures';
+import { dataDay, ptDate } from './barometro.util';
 
 /**
- * Concorrência's figures as compact rows (.fig-row: name, one number with its period and its (i), a small chart): the six
- * strongest first (STRONG), the others as one list under one "Mais gráficos (n)" button at the end. A row opens the whole figure in place, as an accordion, one at a time, in the address (?figura=b2); a folded figure in
- * the address opens the fold. A chip or a search (from the page) narrows both parts, and then the fold opens by itself.
+ * Concorrência's figures as compact rows (.fig-row: name, one number with its period and its (i), a small chart, the chevron): the six
+ * strongest first (STRONG), the others as one list under one "Mais gráficos (n)" button at the end. Three levels: a row opens in
+ * place (the reading, the number, the data day), one at a time, in the address (?figura=b2), and leads to the figure's own page
+ * (/concorrencia/b2) with the whole chart. A folded figure in the address opens the fold. A chip or a search (from the page) narrows both parts, and then the fold opens by itself.
  */
 @Component({
   selector: 'vp-baro-questions',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, MiniVizComponent, CopyLinkComponent, InfoComponent, FigureB1Component, FigureB2Component, FigureB3Component,
-    FigureB4Component, FigureB6Component, FigureB7Component, FigureB8Component, FigureB9Component, FigureB10Component,
-    FigureB11Component, FigureB12Component, FigureB13Component, FigureB14Component, FigureB15Component, FigureB16Component],
+  imports: [RouterLink, NgTemplateOutlet, MiniVizComponent, CopyLinkComponent, InfoComponent],
   template: `
+    <!-- Three levels (docs/design.md §7.3): the row → opened in place (?figura=: the reading, the number, the data day) → the figure's page (/concorrencia/:id). -->
     <ng-template #row let-f>
-      <li>
+      <li [class.open]="figure() === f.slug">
         <div class="fig-row" [class.on]="figure() === f.slug">
           <span class="fig-main">
             <button type="button" class="fig-hit" [attr.aria-expanded]="figure() === f.slug" [attr.aria-controls]="'fig-' + f.slug" (click)="openFigure(f.slug)">
-              <span class="fig-name">{{ f.name }}<span class="caret" aria-hidden="true"></span></span>
+              <span class="fig-name">{{ f.name }}</span>
             </button>
             @if (f.h; as h) {
               <span class="fig-num"><span class="fig-big">{{ h.big }}</span> <span class="fig-short">{{ h.short }}<vp-info [label]="'Sobre: ' + f.name">{{ h.info }}</vp-info></span></span>
             } @else { <span class="fig-short">{{ f.about }}</span> }
           </span>
-          @if (f.h?.viz; as v) { <vp-mini-viz [viz]="v" [label]="f.h!.big + ' ' + f.h!.short" /> }
+          @if (f.h?.viz; as v) { <vp-mini-viz [viz]="v" [label]="f.h!.big + ' ' + f.h!.short" /> } @else { <span class="fig-noviz"></span> }
+          <!-- The chevron (the .caret look, last column): drawn only; the row's button under it does the opening. -->
+          <span class="caret lrow-chev fig-chev" aria-hidden="true"></span>
         </div>
         @if (figure() === f.slug) {
-          <div class="panel fig-open" [id]="'fig-' + f.slug">
-            @switch (f.id) {
-              @case ('B1') { <vp-figure-b1 [file]="file()" /> }
-              @case ('B2') { <vp-figure-b2 [file]="file()" /> }
-              @case ('B3') { <vp-figure-b3 [file]="file()" /> }
-              @case ('B4') { <vp-figure-b4 [file]="file()" /> }
-              @case ('B6') { <vp-figure-b6 [file]="file()" /> }
-              @case ('B7') { <vp-figure-b7 [file]="file()" /> }
-              @case ('B8') { <vp-figure-b8 [file]="file()" /> }
-              @case ('B9') { <vp-figure-b9 [file]="file()" /> }
-              @case ('B10') { <vp-figure-b10 [file]="file()" /> }
-              @case ('B11') { <vp-figure-b11 [file]="file()" /> }
-              @case ('B12') { <vp-figure-b12 [file]="file()" /> }
-              @case ('B13') { <vp-figure-b13 [file]="file()" /> }
-              @case ('B14') { <vp-figure-b14 [file]="file()" /> }
-              @case ('B15') { <vp-figure-b15 [file]="file()" /> }
-              @case ('B16') { <vp-figure-b16 [file]="file()" /> }
-            }
-            <p class="fig-links"><vp-copy-link [path]="'/concorrencia?figura=' + f.slug" />@if (embeddable(f.slug)) { <a [routerLink]="['/barometro/embed', f.slug]" target="_blank" rel="noopener">Incorporar noutro site ↗</a> }</p>
+          <!-- Opened (level 2), the .od parts: what it shows → the number and the data day → two actions. -->
+          <div class="od fig-open" [id]="'fig-' + f.slug">
+            <p class="od-what">{{ f.h?.info ?? f.about }}</p>
+            <dl class="od-facts">
+              @if (f.h; as h) { <div><dt>{{ h.short }}</dt><dd>{{ h.big }}</dd></div> }
+              <div><dt>O que mostra</dt><dd class="od-plain">{{ f.about }}</dd></div>
+              @if (dayOf(f.id); as d) { <div><dt>Dados do Portal BASE</dt><dd>{{ date(d) }}</dd></div> }
+            </dl>
+            <p class="od-acts">
+              <a class="lrow-go" [routerLink]="['/concorrencia', f.slug]">Ver gráfico completo ›</a>
+              <vp-copy-link [path]="'/concorrencia/' + f.slug" />
+            </p>
           </div>
         }
       </li>
@@ -94,40 +75,44 @@ import { FigureB15Component } from './figure-b15.component';
     .fig-rows > li { display: grid; }
     .fig-rows > li + li { border-top: 1px solid var(--line); }
     /* The whole row opens the figure: the name's button stretches over it; the (i) and the number's words stay on top. */
-    .fig-row { position: relative; padding: 10px 8px; gap: 6px 32px; }
+    .fig-row { position: relative; padding: 10px 8px; gap: 6px 32px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 36px; }
     .fig-row.on { background: var(--green-soft); }
+    /* The chevron: drawn in the last column, turned while open; the row's stretched button takes the click. */
+    .fig-chev { align-self: center; }
+    .fig-row:hover .fig-chev { border-color: var(--green); }
+    .fig-row.on .fig-chev::after { transform: translateY(1px) rotate(-135deg); }
     .fig-main { display: grid; gap: 2px; min-width: 0; }
     .fig-hit { justify-self: start; min-height: 40px; padding: 0; font: inherit; text-align: left; background: none; border: 0; cursor: pointer; color: inherit; }
     .fig-hit::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
     .fig-hit:focus-visible { outline: none; }
     .fig-hit:focus-visible::after { outline: 2px solid var(--green); outline-offset: -2px; }
     .fig-hit:hover .fig-name { text-decoration: underline; text-underline-offset: 3px; }
-    .fig-hit:hover .caret { border-color: var(--green); }
     .fig-name { display: inline-flex; align-items: center; }
     .fig-num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
     .fig-num .fig-big { margin: 0; font-size: 26px; }
     .fig-short { font-size: 14px; color: var(--muted); }
     .fig-short vp-info { position: relative; z-index: 1; }
     vp-mini-viz { max-width: 420px; }
-    /* Scrolled to on arrival (?figura=): the margin keeps its row and its start clear of the pinned filter bar. */
-    .fig-open { display: grid; gap: 14px; margin: 6px 0 14px; padding: 16px 18px; scroll-margin-top: 240px; animation: rv-fade .3s var(--ease-move) both; }
-    /* The row above already names the figure: its own heading would say it twice. */
-    .fig-open ::ng-deep .fig > .section-head h2 { display: none; }
-    .fig-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 13px; font-weight: 600; }
+    /* Opened (level 2): the .od parts on a flat band. Scrolled to on arrival (?figura=): the margin keeps it clear of the pinned filter bar. */
+    .fig-open { padding: 14px 16px 18px; background: var(--band); box-shadow: inset 0 1px 0 var(--line); scroll-margin-top: 240px; }
+    .fig-open .od-what { max-width: 80ch; }
+    .fig-open .od-plain { font-size: 14.5px; font-weight: 400; line-height: 1.4; }
+    .fig-open .od-acts { align-items: center; gap: 8px 18px; font-size: 14px; font-weight: 600; }
     .rest { display: grid; gap: 20px; animation: rv-fade .3s var(--ease-move) both; }
     @media (max-width: 640px) {
-      .fig-row { gap: 8px; }
+      .fig-row { gap: 8px; grid-template-columns: minmax(0, 1fr) 44px; }
+      .fig-row > vp-mini-viz { grid-column: 1; }
+      .fig-noviz { display: none; }
+      .fig-chev { grid-area: 1 / 2; align-self: start; width: 44px; height: 44px; }
       vp-mini-viz { max-width: none; }
     }
-    /* Phone: rows edge to edge, the whole row the button with a chevron at its right, no pill after the name; the opened figure a band. */
+    /* Phone: rows edge to edge, the whole row the button, the 44px chevron at its right; the opened part a full-bleed band. */
     @media (max-width: 560px) {
       .fig-rows { margin: 0 -16px; }
-      .fig-row { margin: 0; padding: 12px 40px 14px 16px; border-radius: 0; }
-      .fig-row::after { content: ''; position: absolute; top: 26px; right: 20px; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; pointer-events: none; }
-      .fig-row:has(.fig-hit[aria-expanded="true"])::after { transform: rotate(-135deg); border-color: var(--green); }
+      .fig-row { margin: 0; padding: 12px 8px 14px 16px; border-radius: 0; }
       .fig-name { font-size: 16px; }
-      .fig-name .caret { display: none; }
-      .fig-open { margin: 0; padding: 18px 16px 20px; border: 0; border-radius: 0; background: var(--band); box-shadow: inset 0 1px 0 var(--line); scroll-margin-top: 150px; }
+      .fig-open { padding: 16px; scroll-margin-top: 150px; }
+      .fig-open .lrow-go { flex: 1 1 150px; justify-content: center; }
     }
     @media (prefers-reduced-motion: reduce) { .fig-open, .rest { animation: none; } }
   `
@@ -157,8 +142,9 @@ export class BarometroQuestionsComponent {
     if (this.split().rest.some(f => f.slug === fig)) this.openFigure(fig!);
   }
 
-  /** Only a figure with an embed page gets the "Incorporar" link (the others would open a 404). */
-  readonly embeddable = isEmbeddable;
+  /** The publication day of the files this figure reads (R18). */
+  dayOf(id: FigureId): string | null { const f = this.file(); return dataDay(f, f.items[id]?.src ?? []); }
+  readonly date = ptDate;
 
   openFigure(slug: string): void {
     void this.router.navigate([], { queryParams: { figura: this.figure() === slug ? null : slug }, queryParamsHandling: 'merge', replaceUrl: true });

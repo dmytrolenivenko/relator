@@ -47,14 +47,15 @@ const RULE = 'Contratos de 2025 e 2026 por NIF, como nas páginas de cada empres
 /**
  * Entidades (/entidades): every company and public body that has a page, in one list the reader filters and sorts: by what they do
  * (buy, sell), by ministry and kind of unit (SIOE: Direção-geral, Instituto Público, Tribunal, Estabelecimento de ensino…), by value
- * or contracts. A row opens the entity page. Every choice is in the address (?q= ?papel= ?ministerio= ?unidade= ?agrupar= ?ordem=
- * ?subset=). Ordered by amount or count only (R16, then the NIF); nothing here scores or labels a name.
+ * or contracts. A row opens in place (?abrir=NIF: its facts, who it deals with most, its biggest contracts) and its name leads to
+ * the entity page. Every choice is in the address (?q= ?papel= ?ministerio= ?unidade= ?agrupar= ?ordem= ?subset= ?abrir=). Ordered by amount or count only (R16, then the NIF); nothing here scores or labels a name.
  */
 import { SwitchComponent } from '../../shared/switch.component';
+import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
 @Component({
   selector: 'vp-entidades',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
+  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent, EntidadeOpenComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="entidades" [files]="[data()]">
@@ -143,24 +144,32 @@ import { SwitchComponent } from '../../shared/switch.component';
             <p class="hits" role="status" data-loading>A carregar a lista completa…</p>
           } @else {
           <p class="hits" role="status"><b>{{ nf(total()) }}</b> {{ total() === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(allCount()) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} {{ topWords() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
-            <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos ou 1 M€ em contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida e cada linha abre a página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
+            <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos ou 1 M€ em contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida; cada linha abre-se aqui e o nome leva à página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
           }
           @if (themeOn()) { <p class="hint th-note">Só organismos públicos: um fornecedor não tem ministério nos ficheiros oficiais, e é o ministério (SIOE) que dá o tema.</p> }
+          <!-- Three levels (docs/design.md §7.3): the row → opened in place (vp-entidade-open, ?abrir=NIF) → the entity's page (the name's link). -->
           <ng-template #row let-r>
-            <li class="emp">
-              <span class="emp-main">
-                <a class="emp-name" [routerLink]="['/entidade', r[0]]">@if (typeOf(r); as t) { <i class="emp-type" role="img" [style.background]="t.color" [title]="t.label" [attr.aria-label]="t.label"></i> }{{ r[1] }} <span class="go-page" aria-hidden="true">›</span></a>
-                @if (unitLine(r); as u) { <span class="emp-meta">{{ u }}</span> }
-                <!-- Phone: the total beside the name and one muted line; the buy / sell split is on the entity's page. -->
-                <b class="emp-ph-n">{{ phoneTotal(r) }}</b>
-                <span class="emp-ph-m">{{ phoneMeta(r) }}</span>
-                <span class="emp-bar" aria-hidden="true"><i data-grow="x" [style.width.%]="pct(r)"></i></span>
-              </span>
-              <span class="emp-side">
-                @if (showBuy(r)) { <span class="emp-col"><i>Compra</i><b>{{ eur(r[3]) }}</b><small>{{ sub(r[2], r[6]) }}</small></span> }
-                @if (showSell(r)) { <span class="emp-col"><i>Vende</i><b>{{ eur(r[5]) }}</b><small>{{ sub(r[4], r[7]) }}</small></span> }
-                @if (papelSel() === 'fundos') { <span class="emp-col"><i>Fundos europeus</i><b>{{ eur(r[11] ?? 0) }}</b><small>pagos de {{ eur(r[12] ?? 0) }}</small></span> }
-              </span>
+            <li class="emp-li" [class.open]="abrir() === r[0]">
+              <div class="emp" (click)="rowClick($event, r[0])">
+                <span class="emp-main">
+                  <a class="emp-name" [routerLink]="['/entidade', r[0]]">@if (typeOf(r); as t) { <i class="emp-type" role="img" [style.background]="t.color" [title]="t.label" [attr.aria-label]="t.label"></i> }{{ r[1] }} <span class="go-page" aria-hidden="true">›</span></a>
+                  @if (unitLine(r); as u) { <span class="emp-meta">{{ u }}</span> }
+                  <!-- Phone: the total beside the name and one muted line; the buy / sell split is in the opened row. -->
+                  <b class="emp-ph-n">{{ phoneTotal(r) }}</b>
+                  <span class="emp-ph-m">{{ phoneMeta(r) }}</span>
+                  <span class="emp-bar" aria-hidden="true"><i data-grow="x" [style.width.%]="pct(r)"></i></span>
+                </span>
+                <span class="emp-side">
+                  @if (showBuy(r)) { <span class="emp-col"><i>Compra</i><b>{{ eur(r[3]) }}</b><small>{{ sub(r[2], r[6]) }}</small></span> }
+                  @if (showSell(r)) { <span class="emp-col"><i>Vende</i><b>{{ eur(r[5]) }}</b><small>{{ sub(r[4], r[7]) }}</small></span> }
+                  @if (papelSel() === 'fundos') { <span class="emp-col"><i>Fundos europeus</i><b>{{ eur(r[11] ?? 0) }}</b><small>pagos de {{ eur(r[12] ?? 0) }}</small></span> }
+                </span>
+                <button type="button" class="caret lrow-chev emp-chev" [attr.aria-expanded]="abrir() === r[0]" [attr.aria-controls]="'eo-' + r[0]"
+                        [attr.aria-label]="(abrir() === r[0] ? 'Fechar: ' : 'Abrir: ') + r[1]" (click)="toggleRow(r[0])"></button>
+              </div>
+              @if (abrir() === r[0]) {
+                <vp-entidade-open [id]="'eo-' + r[0]" [nif]="r[0]" [name]="r[1]" [what]="unitLine(r)" [facts]="openFacts(r)" [side]="openSide(r)" />
+              }
             </li>
           </ng-template>
 
@@ -198,7 +207,7 @@ import { SwitchComponent } from '../../shared/switch.component';
           }
         </section>
 
-        <vp-fin-next screen="entidades">Fontes: Portal BASE (contratos por NIF) e SIOE (ministério e tipo de unidade). Cada nome abre a página da empresa ou do organismo.</vp-fin-next>
+        <vp-fin-next screen="entidades">Fontes: Portal BASE (contratos por NIF) e SIOE (ministério e tipo de unidade). Cada linha abre-se aqui; o nome leva à página da empresa ou do organismo.</vp-fin-next>
       } @else if (data() === null) {
         <p class="hint">A lista de empresas e organismos não está disponível.</p>
       } @else {
@@ -227,10 +236,13 @@ import { SwitchComponent } from '../../shared/switch.component';
     .emp { position: relative; }
     .emp-bar { display: block; height: 6px; margin-top: 3px; border-radius: 3px; background: var(--band); overflow: hidden; max-width: 520px; }
     .emp-bar > i { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
-    .emp:hover { background: var(--green-soft); }
+    .emp:hover, .emp-li.open > .emp { background: var(--green-soft); }
     .emp:hover .emp-bar > i { background: var(--amount-strong); }
-    /* The whole row opens the page: the name's link is stretched over it. */
-    .emp-name::after { content: ''; position: absolute; inset: 0; }
+    /* The whole row opens in place (level 2); the name is the link to the page (level 3); the chevron in the last column. */
+    .emp { grid-template-columns: minmax(0, 1fr) auto 36px; cursor: pointer; }
+    .emp-chev { align-self: center; }
+    .emp-li { display: grid; }
+    .emp-li.open > vp-entidade-open { padding: 14px 16px 18px; background: var(--band); box-shadow: inset 0 1px 0 var(--line); border-bottom: 1px solid var(--line); }
     .grp-head { position: relative; }
     .grp-bar { flex: 1 1 100%; max-width: none; }
     .grp-open { padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
@@ -256,7 +268,8 @@ import { SwitchComponent } from '../../shared/switch.component';
     .grp-head h3 { margin: 0; font-size: 19px; font-weight: 600; }
     .grp-n { font-size: 13.5px; color: var(--muted); }
     @media (max-width: 760px) {
-      .emp { grid-template-columns: minmax(0, 1fr); }
+      .emp { grid-template-columns: minmax(0, 1fr) 36px; }
+      .emp-chev { grid-column: 2; grid-row: 1; align-self: start; }
       .emp-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-content: stretch; align-items: start; }
       .emp-col { text-align: left; width: auto; min-width: 0; align-content: start; }
       .emp-col small { white-space: normal; }
@@ -268,12 +281,15 @@ import { SwitchComponent } from '../../shared/switch.component';
       .wk-tiles > .wk-tile { flex: 1 1 0; }
       /* 40 bars of a long tail are a smear on a phone; the tiles above and the list below say the same. */
       vp-bars, .how { display: none; }
-      /* A row: the name (two lines at most) and its total, one muted line under; the whole row opens the page. */
+      /* A row: the name (two lines at most) and its total, one muted line under, the chevron; the whole row opens in place. */
       .list { margin: 0 -16px; }
-      .emp { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 12px; padding: 14px 16px; }
+      .emp { grid-template-columns: minmax(0, 1fr) auto 44px; gap: 3px 8px; padding: 14px 8px 14px 16px; }
+      .emp-chev { grid-area: 1 / 3 / 3 / 4; width: 44px; height: 44px; align-self: center; }
+      .emp-li.open > vp-entidade-open { padding: 16px; }
       .emp-main { display: contents; }
       .emp-name { grid-area: 1 / 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding: 0; line-height: 1.3; }
       .emp-ph-n { grid-area: 1 / 2; display: block; font-size: 17px; font-weight: 600; white-space: nowrap; }
+      .emp-li.open .emp-name { -webkit-line-clamp: unset; }
       .emp-ph-m { grid-area: 2 / 1 / 3 / 3; display: block; font-size: 13px; color: var(--muted); }
       .go-page, .emp-meta, .emp-bar:not(.grp-bar), .emp-side { display: none; }
       .grp .list { margin-top: 0; }
@@ -297,6 +313,8 @@ export class EntidadesComponent {
   /** ?subset=10: only the N biggest by the chosen order (a tile above the chart). */
   readonly subset = computed(() => this.param('subset'));
   readonly subsetN = computed(() => { const n = Number(this.subset()); return n > 0 ? n : 0; });
+  /** ?abrir=NIF: the row opened in place, one at a time. */
+  readonly abrir = computed(() => this.param('abrir') ?? null);
 
   /* ---------- the theme filter (docs/design.md §6.6): a public buyer passes through its ministry (SIOE, the row's own column) and
      the budget area that ministry runs (AREA_MINISTRIES). A supplier has no ministry, so under a theme only public bodies are listed. */
@@ -592,6 +610,30 @@ export class EntidadesComponent {
       };
     })];
   });
+
+  /** A click on the row opens or closes it, unless it landed on a link or a button (those do their own thing). */
+  rowClick(e: MouseEvent, nif: string): void {
+    if (!(e.target as HTMLElement).closest('a, button')) this.toggleRow(nif);
+  }
+  /** Opening a row keeps the list as it is (no reset of «Ver mais»). */
+  toggleRow(nif: string): void {
+    void this.router.navigate([], { queryParams: { abrir: this.abrir() === nif ? null : nif }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  /** The opened row's tiles, from the list's own row: what it buys and sells (the direct-award share only from 30 contracts), its EU funds. */
+  openFacts(r: EntidadeRow): EntidadeFact[] {
+    const out: EntidadeFact[] = [], n = (c: number) => `${nf(c)} ${c === 1 ? 'contrato' : 'contratos'}`;
+    if (r[BC] > 0) out.push({ label: 'Compra', value: eurS(r[BE]), sub: n(r[BC]) });
+    if (r[BC] > 0 && r[6] >= 0) out.push({ label: 'Compra sem concurso', value: r[6] + '%', sub: 'dos contratos' });
+    if (r[SC] > 0) out.push({ label: 'Vende', value: eurS(r[SE]), sub: n(r[SC]) });
+    if (r[SC] > 0 && r[7] >= 0) out.push({ label: 'Vende sem concurso', value: r[7] + '%', sub: 'dos contratos' });
+    if ((r[FP] ?? 0) > 0 || (r[FC] ?? 0) > 0) out.push({ label: 'Fundos europeus', value: eurS(r[FP] ?? 0), sub: 'pagos de ' + eurS(r[FC] ?? 0) });
+    return out;
+  }
+  /** The side the opened row shows: the list's filter, else the bigger in euros. */
+  openSide(r: EntidadeRow): 'buyer' | 'supplier' {
+    const p = this.papelSel();
+    return p === 'compra' ? 'buyer' : p === 'vende' ? 'supplier' : r[BE] >= r[SE] ? 'buyer' : 'supplier';
+  }
 
   set(q: Record<string, string | number | null>): void {
     this.count.set(FIRST);

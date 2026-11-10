@@ -943,7 +943,8 @@ Found in the code on 29-10-2026. Each item breaks a rule above. Fix the code, no
    for a list row, `›` for a fold or a link.
 5. **A duplicated comment** at the top of `styles.css` about tabular digits (two versions of the same rule).
 6. **The booth** in the explainer is drawn two ways (Parts 1 and 2). It is a design decision still open (STYLE.md §9).
-7. **Three looks for one list row** (`.rank-row` + `.panel` in Leis, `vp-initiative-card` in Iniciativas, `vp-vote-card` in Votações): now `vp-list-row`. The cards stay for detail headings, home, search and party pages, which may move later.
+
+7. **Three looks for one list row** (`.rank-row` + `.panel` in Leis, `vp-initiative-card` in Iniciativas, `vp-vote-card` in Votações): now `vp-list-row`. The cards stay for detail headings, home, search and party pages, which may move later.
 
 ## 15. Checklist: a new page or component
 

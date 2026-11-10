@@ -23,7 +23,7 @@ const WORD: Record<Column, [string, string]> = {
 /**
  * Each group's position in one vote, counted in deputies, as /orcamento's "Quem aprovou": a thin bar (one part per column,
  * its length the seats of the groups in it), then the columns, each with its deputies and its groups (a tag that opens the
- * party's page). The seats are each group's seats today (parties.json), by the group's official position; dissenters and
+ * party's page). The seats are each group's seats today (parties.json), or on the day of the vote when given (`seats`), by the group's official position; dissenters and
  * absences are not taken off (the vote's page lists them). Wide: the columns side by side. Narrow (its own width, not the
  * screen's): the counts in one line and the groups behind "Partidos".
  */
@@ -142,6 +142,8 @@ export class VoteBarComponent {
   readonly groups = input(false);
   /** full: bar and columns (every vote page and row); bar: only the bar; line: only the counts, a word each (vp-list-row's opened part). */
   readonly variant = input<'full' | 'bar' | 'line'>('full');
+  /** Each group's seats on the day of the vote (a Budget of a past legislature, budget.json); without it, today's seats. */
+  readonly seats = input<Record<string, number> | null>(null);
 
   readonly color = partyColor;
 
@@ -150,18 +152,20 @@ export class VoteBarComponent {
   private readonly byCode = computed(() => new Map((this.partiesFile()?.parties ?? []).map(p => [p.code, p])));
   slug(code: string): string | null { return this.byCode().get(code)?.slug ?? null; }
   seatsText(code: string): string {
+    const then = this.seats();
+    if (then) { const t = then[code]; return t == null ? 'lugares que a fonte não indica' : `${t} ${t === 1 ? 'deputado' : 'deputados'} à data da votação`; }
     const n = this.byCode().get(code)?.seats.value;
     return n == null ? 'lugares que a fonte não indica' : `${n} ${n === 1 ? 'deputado' : 'deputados'} hoje`;
   }
 
   readonly columns = computed(() => {
     const positions = this.positions() ?? this.vote()?.vote.positions ?? {};
-    const loaded = !!this.partiesFile(), by = this.byCode();
+    const then = this.seats(), loaded = !!then || !!this.partiesFile(), by = this.byCode();
     return ORDER
       .map(key => {
         const parties = this.parties().filter(p => (positions[p] ?? 'none') === key);
         // Null until parties.json is in: the bar then has one part per group, the numbers "…".
-        const n = loaded ? parties.reduce((t, p) => t + (by.get(p)?.seats.value ?? 0), 0) : null;
+        const n = loaded ? parties.reduce((t, p) => t + ((then ? then[p] : by.get(p)?.seats.value) ?? 0), 0) : null;
         return { key, label: LABEL[key], parties, n, word: WORD[key][n === 1 ? 0 : 1] };
       })
       .filter(c => c.parties.length || MAIN.includes(c.key));

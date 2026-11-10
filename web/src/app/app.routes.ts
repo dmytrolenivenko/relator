@@ -129,11 +129,16 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/painel/painel.component').then(m => m.PainelComponent),
     title: 'Relator.pt · Oportunidades'
   },
-  // Concorrência: every Barómetro figure as a row that opens in place (?figura=). Embeds keep /barometro/embed/…; the old figure
-  // pages open their row.
+  // Concorrência: every Barómetro figure as a row that opens in place (?figura=, level 2) and leads to its own page
+  // (/concorrencia/:id, level 3). Embeds keep /barometro/embed/…; the old figure pages (/barometro/:id) go to the figure's page.
   {
     path: 'concorrencia',
     loadComponent: () => import('./features/barometro/barometro.component').then(m => m.BarometroComponent),
+    title: 'Relator.pt · Concorrência'
+  },
+  {
+    path: 'concorrencia/:id',
+    loadComponent: () => import('./features/barometro/barometro-figure-page.component').then(m => m.BarometroFigurePageComponent),
     title: 'Relator.pt · Concorrência'
   },
   { path: 'barometro', pathMatch: 'full', redirectTo: 'concorrencia' },
@@ -142,7 +147,19 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/barometro/barometro-embed.component').then(m => m.BarometroEmbedComponent),
     title: 'Relator.pt · Gráfico do Barómetro'
   },
-  { path: 'barometro/:id', redirectTo: ({ params }) => inject(Router).createUrlTree(['/concorrencia'], { queryParams: { figura: String(params['id'] ?? '').toLowerCase() }, fragment: 'lista' }) },
+  { path: 'barometro/:id', redirectTo: ({ params }) => inject(Router).createUrlTree(['/concorrencia', String(params['id'] ?? '').toLowerCase()]) },
+  // An Orçamento area on its own page (level 3 of an area row: /orcamento?area= opens it in place, «Ver área completa ›» leads here).
+  {
+    path: 'orcamento/area/:code',
+    loadComponent: () => import('./features/budget/budget-area.component').then(m => m.BudgetAreaComponent),
+    title: 'Relator.pt · Orçamento do Estado'
+  },
+  // A contract ending (level 3 of a Mercado row): read from its district's Agenda file (?d=), else from the files with no district.
+  {
+    path: 'contrato/:id',
+    loadComponent: () => import('./features/contrato/contrato.component').then(m => m.ContratoComponent),
+    title: 'Relator.pt · Contrato'
+  },
   {
     path: 'entidade/:nif',
     loadComponent: () => import('./features/entity/entity.component').then(m => m.EntityComponent),

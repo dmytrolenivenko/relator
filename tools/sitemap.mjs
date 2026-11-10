@@ -48,8 +48,10 @@ const entries = [
   ...entityEntries()
 ];
 
-/* Finanças is four pages (/orcamento, /contratos, /concorrencia, /mercado): a category, a município and a Barómetro figure open in
- * place there (their old addresses redirect), so they are not pages of their own here. Only /entidade/:nif is (entityEntries). */
+/* Finanças is four pages (/orcamento, /contratos, /concorrencia, /mercado): a category and a município open in place there (their old
+ * addresses redirect). An Orçamento area (/orcamento/area/:code), a Barómetro figure (/concorrencia/:id) and a contract ending (/contrato/:id) do have a page of their own in the
+ * app (level 3 of their rows), but no HTML is written for them, so a crawler would get the shell: left out, like the other
+ * /entidade/<nif>. Only the prerendered /entidade/:nif are listed (entityEntries). */
 
 /** /entidade/<nif> for each company and body page written as HTML (docs/dinheiro/build-spec.md M2). Without the derived data: none, as before. */
 function entityEntries() {

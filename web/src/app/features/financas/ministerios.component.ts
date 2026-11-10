@@ -57,7 +57,7 @@ import { SwitchComponent } from '../../shared/switch.component';
       @if (file(); as f) {
         @if (gov(); as g) {
 
-          <!-- The ministry's answers, whole: opened under the flow or under its row in the list. -->
+          <!-- The ministry's answers, whole: opened under its row in the list. -->
           <ng-template #panelTpl let-m="m" let-g="g">
                     <div class="panel open">
                       <!-- Its three rates as tiles (.answers): the number, a bar with the Government's tick, the Government's number. -->
@@ -123,37 +123,18 @@ import { SwitchComponent } from '../../shared/switch.component';
           <!-- The whole picture first: the biggest buyers and whom they paid. -->
           <vp-contracts-flow [theme]="themeF()" [region]="region()" [total]="scopeEuros()" [year]="f.year" [scope]="scopeLabel()" />
 
-          <!-- One row per ministry, as the site's other bars (.hbars): the theme is the square before the name (who); the bar is its
-               money, split into what was signed with a tender or another procedure and what was signed without one (what happened):
-               docs/design.md §4.3, never both on one mark. Money is never drawn as vertical columns (§8). -->
+          <!-- One list of the ministries (user, 9 Nov 2026: the bar chart above it showed the same ministries and the same money).
+               Each row: the theme as the square before the name (who); the bar its money, split into what was signed with a tender or
+               another procedure, without one, and under a framework agreement (what happened): docs/design.md §4.3, never both on one
+               mark. Ordered by another number, the bar is that number alone. Money is never drawn as vertical columns (§8). -->
           <section class="sec" aria-labelledby="h-top">
+            <span id="lista" class="anchor"></span>
             <div class="section-head">
-              <h2 id="h-top">Quanto contratou cada ministério <small>{{ f.year }}</small><vp-info label="Como ler este gráfico">Cada barra é um ministério, com os organismos que dele dependem: o valor dos contratos que assinaram em {{ f.year }}. É o preço ao assinar, não o que já foi pago: um contrato de vários anos conta todo no ano em que foi assinado. A parte cor de tijolo foi sem concurso (ajuste direto); a cinzenta, ao abrigo de acordos-quadro, fica fora da conta do «sem concurso». Os {{ cols().length }} que mais contrataram. Clica num ministério para o ver aqui mesmo.</vp-info></h2>
+              <h2 id="h-top">Quanto contratou cada ministério <small>{{ f.year }}</small><vp-info label="Como ler esta lista">Cada linha é um ministério, com os organismos que dele dependem: o valor dos contratos que assinaram em {{ f.year }}. É o preço ao assinar, não o que já foi pago: um contrato de vários anos conta todo no ano em que foi assinado. A parte cor de tijolo da barra foi sem concurso (ajuste direto); a cinzenta, ao abrigo de acordos-quadro, fica fora da conta do «sem concurso». Os organismos que dependem de dois ou três ministérios têm uma linha conjunta. Clica num ministério para o abrir aqui mesmo.</vp-info></h2>
               <vp-src [items]="receipts()" title="Ministérios" />
             </div>
             <vp-switch label="Governo" wide="chips" [options]="regionOptions" [value]="region()" (pick)="go({ governo: $event === 'republica' ? null : $any($event), abrir: null })" />
-            <p class="wk-when"><b>{{ cols().length }}</b>@if (cols().length < nMinistries()) { dos {{ nMinistries() }} } {{ nMinistries() === 1 ? 'ministério' : 'ministérios' }} · {{ f.year }} · {{ viewNote() }}</p>
-            <ol class="hbars mbars" aria-label="Ministérios: quanto contrataram e quanto foi sem concurso">
-              @for (c of cols(); track c.name) {
-                <li><button type="button" class="hbar" [class.on]="(peek() ?? opened()) === c.name" [attr.aria-expanded]="peek() === c.name" [title]="c.name" (click)="pickMinistry(c.name)">
-                  <span class="hbar-label"><span class="nm"><i class="sq" aria-hidden="true" [style.background]="c.color"></i>{{ c.label }}</span><small>{{ c.sub }}</small></span>
-                  <span class="hbar-track" aria-hidden="true"><i class="split" [style.width.%]="c.w"><b class="ok" [style.width.%]="c.ok"></b><b class="no" [style.width.%]="c.no"></b></i></span>
-                  <span class="hbar-n">{{ c.top }}</span>
-                </button></li>
-              }
-            </ol>
-            <ul class="wk-legend"><li><i class="sz"></i>Com concurso ou outro procedimento</li><li><i class="dir"></i>Sem concurso (ajuste direto)</li><li><i class="fw"></i>Ao abrigo de acordo-quadro</li></ul>
-            <p class="th-key">@for (k of chartKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<vp-info label="Sobre as cores">{{ themeRule }}</vp-info></p>
-            @if (peeked(); as m) {
-              <div class="peek">
-                <div class="peek-head"><h3>{{ m.name }}</h3><span class="peek-actions"><button type="button" class="link" (click)="openInList(m.name)">Ver na lista ›</button><button type="button" class="link" (click)="peek.set(null)">Fechar</button></span></div>
-                <ng-container *ngTemplateOutlet="panelTpl; context: { m: m, g: g }" />
-              </div>
-            }
-          </section>
-
-          <section class="sec" aria-label="Lista dos ministérios">
-            <span id="lista" class="anchor"></span>
+            <p class="wk-when"><b>{{ nMinistries() }}</b> {{ nMinistries() === 1 ? 'ministério' : 'ministérios' }} · {{ f.year }} · {{ viewNote() }}</p>
             <!-- The same bar on every Finanças list: search, narrowing, order, Limpar; pinned while the list scrolls. -->
             <div class="filter-bar"><vp-filter-sheet>
               <label class="search"><span class="sr-only">Procurar um ministério</span>
@@ -180,17 +161,26 @@ import { SwitchComponent } from '../../shared/switch.component';
               @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
             </vp-filter-sheet></div>
             <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" /> · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }</p>
-            <p class="th-key">@for (k of listKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }</p>
+            <ul class="wk-legend">
+              @if (sort() === 'valor') { <li><i class="sz"></i>Com concurso ou outro procedimento</li><li><i class="dir"></i>Sem concurso (ajuste direto)</li><li><i class="fw"></i>Ao abrigo de acordo-quadro</li> }
+              @for (k of listKey(); track k.label) { <li><i class="th" [style.background]="k.color"></i>{{ k.label }}</li> }
+              <li><vp-info label="Sobre as cores">{{ themeRule }}</vp-info></li>
+            </ul>
             <ol class="rank-list mins ph-list">
               @for (m of shownRows(); track m.name) {
                 @let y = head(m);
                 <li>
                   <button type="button" class="rank-row" [attr.aria-expanded]="opened() === m.name" (click)="go({ abrir: opened() === m.name ? null : m.name })">
                     <span class="rank-who">
-                      <span class="rank-name">{{ m.name }}<span class="caret" aria-hidden="true"></span></span>
+                      <span class="rank-name"><i class="sq" aria-hidden="true" [style.background]="color(m.name)"></i>{{ m.name }}<span class="caret" aria-hidden="true"></span></span>
                       <span class="rank-meta">Sem concurso: {{ pc(pct(y.direct, base(y))) }} dos contratos, {{ pc(pct(y.directEuros, baseEuros(y))) }} do dinheiro · +{{ eur(m.rises.exceedsEuros) }} depois de assinar</span>
                     </span>
-                    <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="barOf(m)" [style.background]="color(m.name)"></i></span>
+                    <span class="vs-bar" aria-hidden="true">
+                      @if (sort() === 'valor') {
+                        @let s = split(m);
+                        <i class="split" data-grow="x" [style.width.%]="barOf(m)"><b class="ok" [style.width.%]="s.ok"></b><b class="no" [style.width.%]="s.no"></b></i>
+                      } @else { <i class="fill" data-grow="x" [style.width.%]="barOf(m)"></i> }
+                    </span>
                     <span class="rank-value">{{ valueText(m) }}</span>
                   </button>
                   @if (opened() === m.name) {
@@ -225,26 +215,19 @@ import { SwitchComponent } from '../../shared/switch.component';
     .mins .rank-value { font-variant-numeric: normal; }
     /* An opened row arriving from a link lands under the sticky filter bar, not behind it. */
     .mins .rank-row { scroll-margin-top: calc(var(--header-h, 0px) + 84px); }
-    /* The chart: name (with its theme square) and the share without a tender, the split bar, the amount. Every bar starts at one x. */
-    .mbars .hbar { grid-template-columns: minmax(0, 24em) minmax(0, 1fr) 6.5em; padding: 6px 8px; margin-left: -8px; border: 0; border-radius: 6px; background: none; font: inherit; text-align: left; }
-    .mbars .hbar-label { display: grid; gap: 1px; font-weight: 600; }
-    .mbars .hbar-label .nm { display: inline-flex; align-items: baseline; gap: 6px; }
-    .mbars .hbar-label small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
-    .mbars .sq { flex: none; width: 9px; height: 9px; border-radius: 2px; transform: translateY(-1px); }
-    .mbars .hbar-track { height: 12px; }
-    .mbars .hbar-track > i.split { display: flex; overflow: hidden; background: var(--none); }
-    .mbars .split > b { display: block; height: 100%; flex: none; }
-    .mbars .split > b.ok { background: var(--amount); }
-    .mbars .split > b.no { min-width: 2px; background: var(--kind-2); box-shadow: -2px 0 0 var(--surface), 2px 0 0 var(--surface); }
-    .mbars .hbar-n { font-variant-numeric: normal; }
+    /* A row: the theme square before the name; under «por valor» the bar is split (tender · without one · framework, the grey rest). */
+    .mins .sq { display: inline-block; flex: none; width: 9px; height: 9px; margin-right: 7px; border-radius: 2px; transform: translateY(-1px); }
+    /* Only the split bar drops the track: its own grey ground is the framework part. The other orders keep the plain track. */
+    .mins .vs-bar { height: 12px; }
+    .mins .vs-bar:has(> .split) { background: none; }
+    .mins .vs-bar > i.split { position: absolute; inset: 0 auto 0 0; display: flex; overflow: hidden; border-radius: 3px; background: var(--none); transition: width var(--move); }
+    .mins .split > b { display: block; height: 100%; flex: none; }
+    .mins .split > b.ok { background: var(--amount); }
+    .mins .split > b.no { min-width: 2px; background: var(--kind-2); box-shadow: -2px 0 0 var(--surface), 2px 0 0 var(--surface); }
+    .wk-legend i.th { border-radius: 2px; }
     .wk-legend i.sz { background: var(--amount); } .wk-legend i.dir { background: var(--kind-2); } .wk-legend i.fw { background: var(--none); }
-    /* Themed bars darken on hover and when open, as everywhere else: they never turn the site green. */
-    .mins .rank-row:is(:hover, [aria-expanded="true"]) .vs-bar > .fill { filter: brightness(.88); }
-    @media (max-width: 560px) { .mbars .hbar { grid-template-columns: minmax(0, 1fr) auto; margin: 0; padding: 8px 0; } }
-    /* The themes' key, as .mv-key: each theme present once, then "Sem tema". */
-    .th-key { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 6px 0 0; font-size: 11.5px; line-height: 1.3; color: var(--muted); }
-    .th-key > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-    .th-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+    /* The split bar darkens on hover and when open, as the plain ones do. */
+    .mins .rank-row:is(:hover, [aria-expanded="true"]) .vs-bar > .split { filter: brightness(.88); }
     .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 28px; }
     .three h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
     /* Name on its own line, bar and amount under it: three narrow columns never squeeze a name into five lines. */
@@ -265,10 +248,6 @@ import { SwitchComponent } from '../../shared/switch.component';
     .link { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
     .inner { padding: 16px; }
     .country { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-    .peek { display: grid; gap: 14px; margin-top: 14px; }
-    .peek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-    .peek-head h3 { margin: 0; font-size: 17px; line-height: 1.35; color: var(--ink); }
-    .peek-actions { display: flex; gap: 16px; white-space: nowrap; }
     .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     @media (max-width: 760px) { .three { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 560px) {
@@ -350,8 +329,7 @@ export class MinisteriosComponent {
   /** A ministry's colour: the theme of the budget area it runs (themes.ts), as on Orçamento; grey with none (joint, regional). */
   readonly color = ministryColor;
   private themeOf(name: string) { const a = ministryArea(name); return a ? areaTheme(a) : null; }
-  /** The keys under the chart and over the list: only the themes their bars show. */
-  readonly chartKey = computed(() => themeKey(this.cols().map(c => this.themeOf(c.name))));
+  /** The key over the list: only the themes its rows show. */
   readonly listKey = computed(() => themeKey(this.shownRows().map(m => this.themeOf(m.name))));
 
   private readonly title = pageTitle(() => 'Contratos: quem contrata, por ministério',
@@ -440,29 +418,11 @@ export class MinisteriosComponent {
   readonly regionOptions = REGIONS.map(r => ({ key: r.key, label: r.label }));
   readonly regionLabel = computed(() => REGIONS.find(r => r.key === this.region())!.label);
   readonly viewNote = computed(() => { const g = this.gov(); return g ? `sem concurso: ${pc(pct(g.direct, base(g)))} dos contratos, ${pc(pct(g.directEuros, baseEuros(g)))} do dinheiro` : ''; });
-  /** One bar per ministry (the 12 that contracted most): its length the amount, split into with a tender or another procedure and by direct award. */
-  readonly cols = computed(() => {
-    // Under a theme only its ministries (docs/design.md §6.6).
-    const mins = this.list().filter(m => !m.name.includes(' / ') && this.inTheme(m.name)).slice(0, 12);
-    const raw = mins.map(m => {
-      const y = this.head(m);
-      const label = m.name.replace(/^(Ministério|Secretaria Regional) d[aeo]s? /, '');
-      return { name: m.name, label: label.charAt(0).toUpperCase() + label.slice(1), color: ministryColor(m.name), total: y.euros, top: eurS(y.euros),
-        ok: y.euros > 0 ? 100 * (baseEuros(y) - y.directEuros) / y.euros : 0, no: y.euros > 0 ? 100 * y.directEuros / y.euros : 0,
-        sub: `sem concurso: ${pc(pct(y.directEuros, baseEuros(y)))} do dinheiro, ${pc(pct(y.direct, base(y)))} dos contratos` };
-    });
-    const max = Math.max(1, ...raw.map(c => c.total));
-    return raw.map(c => ({ ...c, w: 100 * c.total / max }));
-  });
-  /** A bar of the chart: the ministry opens under the chart, where the eye already is (on a phone too). */
-  readonly peek = signal<string | null>(null);
-  readonly peeked = computed(() => { const n = this.peek(); return n ? this.list().find(m => m.name === n) ?? null : null; });
-  pickMinistry(name: string): void { this.peek.set(this.peek() === name ? null : name); }
-  /** "Ver na lista": the same ministry opened in the list below. */
-  openInList(name: string): void {
-    this.peek.set(null);
-    this.go({ ...this.clear(), abrir: this.opened() === name ? null : name });
-    setTimeout(() => document.querySelector('.panel.open')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+  /** A row's bar under «por valor», as shares of its own length: with a tender or another procedure, without one (direct award); the
+   *  rest of the bar (framework agreements, outside the «sem concurso» count: R9) is the bar's grey ground. */
+  split(m: Ministry): { ok: number; no: number } {
+    const y = this.head(m);
+    return y.euros > 0 ? { ok: 100 * (baseEuros(y) - y.directEuros) / y.euros, no: 100 * y.directEuros / y.euros } : { ok: 0, no: 0 };
   }
 
   head(m: Ministry) { return m.years.find(y => y.year === this.file()!.year)!; }
