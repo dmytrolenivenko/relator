@@ -99,3 +99,12 @@ test('categorias: the hub flow names the biggest buyers and their biggest seller
   assert.equal(b.euros, b.sellers.reduce((t, s) => t + s.euros, 0) + b.others.euros); // a node is a whole total
   assert.equal(f.euros, f.buyers.reduce((t, x) => t + x.euros, 0) + f.others.euros);
 });
+
+test('totalsDisagree: equal totals pass; a year off by more than 1 euro, or another data day, is a problem', async () => {
+  const { totalsDisagree } = await import('../lib/categorias.mjs');
+  const cat = [{ year: 2024, euros: 100 }, { year: 2025, euros: 200.5 }];
+  assert.deepEqual(totalsDisagree(cat, [{ year: 2025, total: 200 }, { year: 2024, total: 100 }], 'd', 'd'), []);
+  assert.match(totalsDisagree(cat, [{ year: 2025, total: 210 }], 'd', 'd')[0], /categorias total ≠ accounting total for 2025/);
+  assert.equal(totalsDisagree(cat, [], 'a', 'b').length, 1);
+  assert.deepEqual(totalsDisagree(cat, [{ year: 2026, total: 5 }], 'd', 'd'), []);
+});

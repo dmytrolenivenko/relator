@@ -176,3 +176,18 @@ export function distributionOf(divisions, year) {
     growth: of(d => { const h = head(d), p = prev(d); return h && p && h.contracts >= N_CELL && p.contracts >= N_CELL && p.euros > 0 ? 100 * (h.euros / p.euros - 1) : null; })
   };
 }
+
+/**
+ * One contract total per year across the Finanças screens: Categorias' national total of a year must equal the year total the
+ * entity accounting closes on (derived/index.json `accounting[].total`, the figure of the hub and Concorrência B3), to the euro, and both
+ * files must carry the same BASE data day (one run, one file). Returns the problems; derived.mjs stops on any.
+ */
+export function totalsDisagree(catTotal, accounting, catAsOf, indexAsOf) {
+  const problems = [];
+  if (catAsOf !== indexAsOf) problems.push(`categorias asOf ${catAsOf} ≠ index asOf ${indexAsOf}`);
+  for (const a of accounting) {
+    const c = catTotal.find(t => t.year === a.year);
+    if (c && Math.abs(c.euros - a.total) > 1) problems.push(`categorias total ≠ accounting total for ${a.year}: ${c.euros.toFixed(2)} vs ${a.total.toFixed(2)}`);
+  }
+  return problems;
+}
