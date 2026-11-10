@@ -143,7 +143,6 @@
   </section>
 
   <div class="ltab">
-    @if (groups().length) { <vp-list-head num="Resultado" /> }
     @for (g of groups(); track g.month) {
       <section class="month">
         <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>

@@ -113,7 +113,6 @@
 
   @if (monthRows().length) {
     <div class="ltab">
-      <vp-list-head num="Etapa" />
       @for (g of monthRows(); track g.month) {
         <section class="month">
           <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>

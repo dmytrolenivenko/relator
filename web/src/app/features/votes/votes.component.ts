@@ -13,7 +13,6 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { fold } from '../../core/text';
 import { VotesService } from '../../core/votes.service';
 import { ActivityService } from '../../core/activity.service';
-import { ListHeadComponent } from '../../shared/list-row/list-head.component';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { OpenRowDirective } from '../../shared/open-row.directive';
 import { ListRow } from '../../shared/list-row/list-row';
@@ -39,7 +38,7 @@ const FINAL_APPROVED = 'final-aprovado';
 @Component({
   selector: 'vp-votes',
   standalone: true,
-  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, ListHeadComponent, ListRowComponent, OpenRowDirective, WeekComponent, SwitchComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent, PlenaryComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, TermComponent, CheckedTagComponent, ListRowComponent, OpenRowDirective, WeekComponent, SwitchComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent, PlenaryComponent],
   templateUrl: './votes.component.html',
   styleUrl: './votes.component.css'
 })

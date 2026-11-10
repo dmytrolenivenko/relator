@@ -12,7 +12,6 @@ import { CheckedTagComponent } from '../../core/provenance/checked-tag.component
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/text';
 import { OpenRowDirective } from '../../shared/open-row.directive';
-import { ListHeadComponent } from '../../shared/list-row/list-head.component';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { ListRow } from '../../shared/list-row/list-row';
 import { initiativeRow } from './initiative-row';
@@ -35,7 +34,7 @@ const GEN_VALUES: Record<string, string | null> = { aprovado: 'Aprovado', rejeit
 @Component({
   selector: 'vp-initiatives',
   standalone: true,
-  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, ListHeadComponent, ListRowComponent, OpenRowDirective, MonthsComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent],
+  imports: [InfoComponent, FormsModule, DatePipe, SourceChipComponent, CheckedTagComponent, ListRowComponent, OpenRowDirective, MonthsComponent, ParliamentTabsComponent, ThemePickComponent, ThemeActiveComponent],
   templateUrl: './initiatives.component.html',
   styleUrls: ['../votes/votes.component.css', './initiatives.component.css']
 })
