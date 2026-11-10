@@ -79,7 +79,7 @@ const SAME_DAY = 8;
     }
   `,
   styles: `
-    :host { display: grid; gap: 22px; }
+    :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
     h1 { margin: 0; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }
     h1 .plus { font-weight: 400; color: var(--muted); }
     h2 { margin: 0 0 8px; font-size: 20px; }

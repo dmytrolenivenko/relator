@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { InfluenceService } from '../../core/influence.service';
@@ -109,8 +109,8 @@ import { SwitchComponent } from '../../shared/switch.component';
           </ol>
         } @else { <p class="hint">Nenhuma organização com estes filtros. <button type="button" class="reset" (click)="reset()">Limpar filtros</button></p> }
       </div>
-      @if (filtered().length > limit()) {
-        <button type="button" class="more" (click)="limit.set(limit() + page)">Ver mais {{ nf(min(page, filtered().length - limit())) }}<span>faltam {{ nf(filtered().length - limit()) }}</span></button>
+      @if (filtered().length > shownCount()) {
+        <button type="button" class="more" (click)="limit.set(shownCount() + page)">Ver mais {{ nf(min(page, filtered().length - shownCount())) }}<span>faltam {{ nf(filtered().length - shownCount()) }}</span></button>
       }
       </section>
 
@@ -166,7 +166,7 @@ export class EuRegisterComponent {
       (!q || hay.get(r.id)!.includes(q)) && (!this.category() || r.category === this.category()) && (!this.interest() || r.interests.includes(this.interest())));
   });
   /** The page of rows (eu-row.ts). */
-  readonly listRows = computed(() => this.filtered().slice(0, this.limit()).map(euRow));
+  readonly listRows = computed(() => this.filtered().slice(0, this.shownCount()).map(euRow));
 
   readonly totalItems = computed((): ReceiptItem[] => {
     const f = this.file();
@@ -235,12 +235,10 @@ export class EuRegisterComponent {
   readonly phone = phoneSignal();
   readonly opened = signal<string | null>(this.params.get('abrir'));
   toggle(id: string): void { this.opened.set(this.opened() === id ? null : id); this.sync(true); }
-  /** A link that opens a row beyond the first page brings that page's rows with it. */
-  private readonly reveal = effect(() => {
-    const id = this.opened();
-    if (!id) return;
-    const at = this.filtered().findIndex(r => r.id === id);
-    if (at >= this.limit()) this.limit.set(at + 1);
+  /** How many rows are drawn: the page, or up to the opened row when a link opens one beyond it (derived, never written from an effect: NG0600). */
+  readonly shownCount = computed(() => {
+    const id = this.opened(), at = id ? this.filtered().findIndex(r => r.id === id) : -1;
+    return Math.max(this.limit(), at + 1);
   });
 
   set<T>(s: { set(v: T): void }, v: T): void { s.set(v); this.limit.set(PAGE); this.sync(); }

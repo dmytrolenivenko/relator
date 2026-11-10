@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -215,8 +215,8 @@ import { SwitchComponent } from '../../shared/switch.component';
               </ol>
             } @else { <p class="hint">Nenhum registo com estes filtros. <button type="button" class="link" (click)="clear()">Limpar filtros</button></p> }
           </div>
-          @if (filtered().length > limit()) {
-            <button type="button" class="more" (click)="limit.set(limit() + page)">Ver mais {{ nf(min(page, filtered().length - limit())) }}<span>faltam {{ nf(filtered().length - limit()) }}</span></button>
+          @if (filtered().length > shownCount()) {
+            <button type="button" class="more" (click)="limit.set(shownCount() + page)">Ver mais {{ nf(min(page, filtered().length - shownCount())) }}<span>faltam {{ nf(filtered().length - shownCount()) }}</span></button>
           }
         </section>
 
@@ -440,14 +440,12 @@ export class HearingsComponent {
   /** The page of rows: the file's hearings as vp-list-row rows (hearing-row.ts). */
   readonly rows = computed(() => {
     const f = this.file();
-    return f ? this.filtered().slice(0, this.limit()).map(h => hearingRow(h, this.kind(), f.committees, f.initiatives)) : [];
+    return f ? this.filtered().slice(0, this.shownCount()).map(h => hearingRow(h, this.kind(), f.committees, f.initiatives)) : [];
   });
-  /** A link that opens a row beyond the first page brings that page's rows with it. */
-  private readonly reveal = effect(() => {
-    const id = this.opened();
-    if (!id) return;
-    const at = this.filtered().findIndex(h => h.id === id);
-    if (at >= this.limit()) this.limit.set(at + 1);
+  /** How many rows are drawn: the page, or up to the opened row when a link opens one beyond it (derived, never written from an effect: NG0600). */
+  readonly shownCount = computed(() => {
+    const id = this.opened(), at = id ? this.filtered().findIndex(h => h.id === id) : -1;
+    return Math.max(this.limit(), at + 1);
   });
 
   /** `toList`: a pick in the chart (not its undo) also takes the reader down to the list it filtered, like the other pages. */
