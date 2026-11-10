@@ -178,6 +178,19 @@ export const routes: Routes = withThemes([
     data: { kind: 'audicao' },
     title: 'Relator.pt · Influência · Audições'
   },
+  // One hearing or audience on its own page: two id series, so two paths and one component (the route's data.kind).
+  {
+    path: 'audicao/:id',
+    loadComponent: () => import('./features/influencia/hearing.component').then(m => m.HearingPageComponent),
+    data: { kind: 'audicao' },
+    title: 'Relator.pt · Influência · Audição'
+  },
+  {
+    path: 'audiencia/:id',
+    loadComponent: () => import('./features/influencia/hearing.component').then(m => m.HearingPageComponent),
+    data: { kind: 'audiencia' },
+    title: 'Relator.pt · Influência · Audiência'
+  },
   {
     path: 'leis',
     loadComponent: () => import('./features/influencia/leis.component').then(m => m.LeisComponent),
@@ -196,6 +209,11 @@ export const routes: Routes = withThemes([
     path: 'registo-ue',
     loadComponent: () => import('./features/influencia/eu-register.component').then(m => m.EuRegisterComponent),
     title: 'Relator.pt · Influência · Registo de Transparência da UE'
+  },
+  {
+    path: 'organizacao/:id',
+    loadComponent: () => import('./features/influencia/eu-org.component').then(m => m.EuOrgComponent),
+    title: 'Relator.pt · Influência · Organização no Registo UE'
   },
   {
     path: 'lei-do-lobby',
