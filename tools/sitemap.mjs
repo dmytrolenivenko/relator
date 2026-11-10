@@ -2,7 +2,7 @@
  * sitemap.mjs — relator.pt
  *
  * Writes sitemap.xml into the built site, after `ng build` (web/package.json "build"), from the data
- * the build itself carries: every party, deputy, vote and initiative page that exists today, and the company and body pages
+ * the build itself carries: every party, deputy, vote, initiative, hearing, audience and EU register organisation page that exists today, and the company and body pages
  * prerender.mjs writes as HTML (lib/prerender.mjs prerenderedEntities: the same list). The other /entidade/<nif> addresses work in the
  * app but serve the shell's HTML to a crawler, so they are left out. <lastmod> where the data dates the page (votes, initiatives:
  * their newest event; entity pages: the contracts' data day).
@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, initiativeLastmod, prerenderedEntities, urlset, voteLastmod } from './lib/prerender.mjs';
+import { SITE, hearingLastmod, initiativeLastmod, orgLastmod, prerenderedEntities, urlset, voteLastmod } from './lib/prerender.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // VP_BUILD_DIR: a build elsewhere (a check on a copy, never web/dist).
@@ -24,6 +24,11 @@ const deputies = read('deputies.json').deputies;
 const votes = read('votes.json').votes;
 const ini = read('activity.json').initiatives;
 const initiatives = ini && typeof ini === 'object' ? Object.entries(ini) : [];
+// Influência (optional, like the steps that write it): every hearing, audience and EU register organisation has its page.
+const influence = fs.existsSync(path.join(OUT, 'data', 'influencia.json')) ? read('influencia.json') : null;
+const euFile = fs.existsSync(path.join(OUT, 'data', 'registo-ue.json')) ? read('registo-ue.json') : null;
+const hearings = influence?.audicoes ?? [], audiences = influence?.audiencias ?? [], orgs = euFile?.rows ?? [];
+if (![hearings, audiences, orgs].every(Array.isArray)) throw new Error('sitemap.mjs: influencia.json or registo-ue.json changed shape.');
 if (![parties, deputies, votes].every(Array.isArray) || !initiatives.length) {
   throw new Error('sitemap.mjs: a data file changed shape (parties, deputies, votes or initiatives).');
 }
@@ -37,6 +42,9 @@ const entries = [
   ...deputies.map(d => [`/deputado/${d.id}`, null]),
   ...votes.map(v => [`/votacao/${v.id}`, voteLastmod(v)]),
   ...initiatives.map(([id, i]) => [`/iniciativa/${id}`, initiativeLastmod(i)]),
+  ...hearings.map(h => [`/audicao/${h.id}`, hearingLastmod(h)]),
+  ...audiences.map(h => [`/audiencia/${h.id}`, hearingLastmod(h)]),
+  ...orgs.map(r => [`/organizacao/${r.id}`, orgLastmod(r)]),
   ...entityEntries()
 ];
 

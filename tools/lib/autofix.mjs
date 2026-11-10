@@ -6,7 +6,8 @@
  * Claude runs as Claude Code with file tools only (no shell, no web, no project settings or hooks); see the workflow.
  *
  *   A1  Only a parse failure is fixed: a step that exited with an error, or whose numbers fell (lib/health.mjs). Not an outage (the
- *       site was not there: nothing to fix), not a step that holds a secret (resumos.mjs), not derived.mjs (monthly, its own cache).
+ *       site was not there: nothing to fix), not a step that holds a secret (resumos.mjs), not derived.mjs (monthly, its own cache),
+ *       not a step run.mjs did not run because a step it reads kept yesterday's data ("not run: …", `needs` in lib/steps.mjs).
  *   A2  One script per run: the first one listed. The others wait for the next run.
  *   A3  Claude may change only: the failing script, the parsing helpers in tools/lib, and the tests. Never the limits, the health
  *       checks, the downloads and receipts, the run, the workflows. Nothing deleted or renamed.

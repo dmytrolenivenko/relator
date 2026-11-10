@@ -1,57 +1,74 @@
 import { Stage } from '../../core/models/activity.models';
 import { Vote } from '../../core/models/vote.models';
-import { committeeCode, themeChip } from '../../core/themes';
-
-/** The one number of a row: how many were heard (Leis), the step reached (Iniciativas) or the vote's result (Votações). */
-export type ListRowNum =
-  | { kind: 'count'; n: number; one: string; many: string }
-  | { kind: 'step'; stage: Stage | null }
-  | { kind: 'vote'; vote: Vote };
 
 /**
- * Everything one row of the initiative and vote lists needs (docs/design.md §7.3, `.ltab`). A pure value built by an adapter of
- * each list (law-row.ts, initiative-row.ts, vote-row.ts): the row itself (vp-list-row) and its opened part (vp-list-row-open)
- * read nothing else, so the five lists draw the same row.
+ * The one number of a row (docs/design.md §7.3): the vote's result, the step reached, how many were heard, the days left to comment,
+ * the costs of an organisation, or how many people came.
+ */
+export type ListRowNum =
+  | { kind: 'vote'; vote: Vote; tone: '' | 'ok' | 'no'; label: string }
+  | { kind: 'step'; stage: Stage | null }
+  | { kind: 'count'; n: number; one: string; many: string }
+  | { kind: 'days'; n: number }
+  | { kind: 'money'; text: string; label: string }
+  | { kind: 'people'; n: number; fte: number | null };
+
+/** The label chip of a row: the theme of its committee (the Parliament lists) or the type of an organisation (Registo UE). */
+export type ListRowLabel =
+  | { kind: 'theme'; committee: string | null; ended: boolean }
+  | { kind: 'org'; category: string };
+
+/** One fact of an opened row: a name, its value and, when it leads somewhere of ours, where. */
+export interface ListRowFact { label: string; value: string; link?: string[]; query?: Record<string, string> }
+
+/** What the opened part (vp-list-row-open) draws: each list kind has its own block, the order and the actions are the same. */
+export type ListRowOpen =
+  | {
+      kind: 'initiative'; iniId: string;
+      stage: Stage | null; end: Stage['end'];
+      /** The official or counted fact line shown when there is no AI summary. */
+      fact: string | null;
+      committee: string | null; ended: boolean;
+      /** Who proposed it; null when the data does not say. */
+      authors: string | null;
+      /** The day of its last step (ISO). */
+      lastDate: string | null;
+      /** The vote the row is (Votações): its bar and counts. */
+      vote: Vote | null;
+    }
+  | { kind: 'hearing'; subject: string; who: string[]; facts: ListRowFact[] }
+  | { kind: 'org'; text: string | null; tags: string[]; facts: ListRowFact[] };
+
+/**
+ * Everything one row of the seven lists needs (docs/design.md §7.3, `.ltab`). A pure value built by one adapter per list
+ * (vote-row.ts, initiative-row.ts, law-row.ts, hearing-row.ts, eu-row.ts): the row (vp-list-row) and its opened part
+ * (vp-list-row-open) read nothing else, so every list draws the same row.
  */
 export interface ListRow {
-  /** The address of the opened row (?abrir=): the initiative's id, the vote's id on Votações. */
+  /** The address of the opened row (?abrir=): the initiative's id, the vote's id, the hearing's id. */
   key: string;
-  /** Our own page of it (/iniciativa/:id, /votacao/:id). */
+  /** Our own page of it (/votacao/:id, /iniciativa/:id, /audicao/:id…). */
   link: string[];
-  /** The official page. */
-  official: string | null;
-  /** "Projeto de Lei", "817/XVII" (the type is shortened, with its full name as the abbreviation's title). */
-  type: string;
-  number: string;
-  /** A second name it has: the law it became ("Lei 63/2026"). */
-  idExtra: string | null;
-  title: string;
-  /** The competent committee's official name (the theme chip's source); null = none named. */
-  committee: string | null;
-  /** The life of the initiative has ended (no committee then says "Sem comissão"). */
-  ended: boolean;
-  /** How its route ended (null = still on its way); kept apart from `stage` because a row with no step number has no `stage`. */
-  end: Stage['end'];
-  /** Where it is on its route, with the step number; null when the data has no step (the rail is then left out). */
-  stage: Stage | null;
-  /** The state, in words, and its colour (ok / no only for a verdict or a published law). */
-  state: { label: string; tone: '' | 'ok' | 'no' };
-  /** Where it is, written beside the id on a vote row (the state there is the verdict). */
-  stageNote: string | null;
-  /** The one date under the state, ISO. */
+  /** The official pages, one or two ("Página oficial", "Sítio da organização"). */
+  official: { href: string; label: string }[];
+  /** The date of the state the row shows, ISO (the first column). */
   date: string | null;
-  /** The green deadline flag that replaces the date ("Consulta até 02-12-2026"). */
-  flag: string | null;
+  kicker: {
+    /** "PJL 528/XVII": the type is shortened, with its full name as the abbreviation's title (null: no abbreviation). */
+    id: string; idTitle: string | null;
+    /** What follows the id, in order: a second name ("Lei 63/2026"), the stage, who was heard… */
+    parts: string[];
+    /** The green deadline flag ("Consulta até 02-12-2026"). */
+    flag: string | null;
+  };
+  title: string;
+  /** "e mais N": further names beside the first one of a hearing (0 = none). */
+  more: number;
+  /** One muted line under the title (what a hearing is about); null = none. */
+  sub: string | null;
+  label: ListRowLabel;
   num: ListRowNum;
-  iniId: string;
-  /** The official or counted fact line shown when there is no AI summary. */
-  fact: string | null;
-  /** Who proposed it; null when the data does not say. */
-  authors: string | null;
-  /** The day of its last step (ISO). */
-  lastDate: string | null;
-  /** The vote the row is (Votações): its bar and counts. */
-  vote: Vote | null;
+  open: ListRowOpen;
 }
 
 const KINDS: Record<string, string> = {
@@ -60,8 +77,11 @@ const KINDS: Record<string, string> = {
 /** "Projeto de Lei" → PJL (the short form Parlamento itself writes); any other kind (deliberação, apreciação parlamentar…) is written in full rather than given an abbreviation of ours. */
 export const shortKind = (type: string): { short: string; full: string } => ({ short: KINDS[type] ?? type, full: type });
 
-/** The colour of a row's spine: its theme's. */
-export const spineColor = (r: Pick<ListRow, 'committee' | 'ended'>): string => themeChip(r.committee, r.ended, committeeCode(r.committee)).color;
+/** The id line of an initiative or a vote: "PJL 528/XVII", the type in full as its title. */
+export function kindId(type: string, number: string): { id: string; idTitle: string | null } {
+  const k = shortKind(type);
+  return { id: `${k.short} ${number}`.trim(), idTitle: k.full };
+}
 
 /** A stage fit to draw a rail from: only one that carries its step number (older data files do not). */
 export function listStage(s: { label: string; end: Stage['end']; date: string | null; i?: number; n?: number } | null | undefined): Stage | null {
@@ -69,3 +89,12 @@ export function listStage(s: { label: string; end: Stage['end']; date: string | 
 }
 /** The verdict of a stage, in the row's colours: a published law green, a rejected one red, the rest none. */
 export const stageTone = (end: Stage['end'] | undefined): '' | 'ok' | 'no' => end === 'publicada' ? 'ok' : end === 'rejeitada' ? 'no' : '';
+
+/** The longest a title is while its row is closed: it is cut at a word, so the chevron stays at the end of the last line. */
+export const TITLE_CUT = 140;
+/** The title as a closed row writes it. */
+export function cutTitle(s: string, max = TITLE_CUT): string {
+  if (s.length <= max) return s;
+  const at = s.lastIndexOf(' ', max - 4);
+  return s.slice(0, at > 40 ? at : max - 4).replace(/[\s,;:.\-–(]+$/, '') + '…';
+}

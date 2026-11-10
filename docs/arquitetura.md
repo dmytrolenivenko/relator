@@ -143,7 +143,7 @@ and desktop. Computed values show their arithmetic.
 
 **Prerender (28 Oct 2026).** No SSR and no server. `tools/prerender.mjs` runs after `ng build` and `sitemap.mjs`
 (`web/package.json` "build", so both deploy workflows run it) and writes each public page as `<path>.html` next to the app:
-every party, deputy, vote and initiative, the sections, and the 10,000 biggest companies and bodies. Each file carries the
+every party, deputy, vote, initiative, hearing, audience and EU register organisation, the sections, and the 10,000 biggest companies and bodies. Each file carries the
 page's title, description, canonical address, share tags and its main facts inside `<vp-root>`, which Angular clears when it
 starts. The words come from `core/seo-text.ts`, shared with the page components, so a crawler and a browser read the same
 text. Cloudflare serves `partido/psd.html` at `/partido/psd`; an address with no file still gets `index.html`, which carries
@@ -226,12 +226,9 @@ are its short summary. Where they differ, design.md wins.
     reading, the number and the data day (`.od`), and leads to the figure's own page (`/concorrencia/:id`) with the whole chart. The Barómetro is three questions, not a wall of cards. A section landing page (`/parlamento`, `/dinheiro`) stays cards only.
 25. **A list row that opens in place:** `button.rank-row` with `aria-expanded`; the opened part is a `.panel`, and the
     opened row and the list's lens are in the address (`?abrir=`, `?ver=`). Everything opened in place also has its own page.
-    The one exception is `vp-list-row` (the initiative and vote lists, design.md §7.3): a table row whose head is a `div` (it holds a
+    The one exception is `vp-list-row` (the seven lists of design.md §7.3: Votações, Iniciativas, Leis, Em discussão, Audições, Audiências, Registo UE): a table row whose head is a `div` (it holds a
     link to our page, so it cannot be a button) with a chevron `button[aria-expanded]` as the keyboard's way in; a click elsewhere on the head
-    toggles it too. The rows sit in an `ol.lrows`. `/entidades` rows (9 Nov 2026) work the same way: the name is the link to
-    `/entidade/:nif`, the chevron button and a click elsewhere open `vp-entidade-open` (`?abrir=<nif>`).
-    **Three levels** (9 Nov 2026) on the initiative and vote lists and on Entidades, Concorrência and Oportunidades: the row (key
-    clues) → opened in place (the facts that answer at a glance, then «Ver … completo ›», filled) → the detail page.
+    toggles it too. The rows sit in an `ol.lrows`. One `ListRow` model (`shared/list-row/list-row.ts`) and **one pure adapter per list** (`*-row.ts`) feed it; the row and its opened part read nothing else. Only one row is open (`?abrir=`), and each has its own page.
 26. **Few words.** A number carries a label of a few words; the sentence that explains it sits behind a click (a fold,
     a row that opens, a `<details>`), never above the number. An intro is one line.
 27. **The picture first, the list on demand (Dinheiro).** Every Dinheiro screen opens with an **answer** (a sentence computed from the

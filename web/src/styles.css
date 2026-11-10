@@ -940,56 +940,48 @@ a.od-card:hover, a.od-card:focus-visible { border-color: var(--green); box-shado
 a.theme-chip { text-decoration: none; transition: box-shadow .15s; }
 a.theme-chip:hover, a.theme-chip:focus-visible { box-shadow: 0 0 0 1px var(--tc); }
 
-/* ===== Initiative and vote lists: one table row (docs/design.md §7.3; shared/list-row/). =====
-   .ltab = the list (a container: it restacks by its own width, 920px and 720px, not the screen's); vp-list-head = the sticky header;
-   .lrow = one row (--tc: its theme's colour is its left border, the spine, which bleeds into the page's gutter); .lh = its head grid;
-   .lod = the opened part, a flat --band band. Estado | Iniciativa | Tema | one number | chevron. Tokens only. */
-.ltab { container-type: inline-size; --lt-bleed: 20px; --lt-c1: 140px; --lt-cols: var(--lt-c1) minmax(0, 1fr) 150px 88px 40px; --lt-gap: 20px; }
+/* ===== The seven lists: one table row (docs/design.md §7.3; shared/list-row/). =====
+   .ltab = the list (a container: it restacks by its own width, 920px and 600px, not the screen's);
+   .lrow = one row; .lh = its head grid: date | main (kicker, title + chevron, sub, chip) | one number;
+   .lod = the opened part, in the row's own --band block. No header row, no spine. Tokens only. */
+.ltab { container-type: inline-size; --lt-date: 112px; --lt-num: 150px; --lt-gap: 20px; --lt-pad: 8px; }
 .lrow-host { display: block; }
-.ltab .lrows { list-style: none; margin: 0; padding: 0; }
-.lhead-row, .ltab .lh { display: grid; grid-template-columns: var(--lt-cols); column-gap: var(--lt-gap); align-items: center; }
-.lhead-row { position: sticky; top: calc(var(--header-h, 0px) + var(--ltab-top, 0px)); z-index: 3; background: var(--bg, #fff); border-bottom: 2px solid var(--ink); padding: 8px 0 8px 4px;
-  font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.lhead-row .r { text-align: right; }
-.ltab .lrow { --lt-bleed: 20px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--tc); margin-left: calc(-1 * var(--lt-bleed)); }
-.ltab .lh { padding-left: var(--lt-bleed); cursor: pointer; }
-.ltab .lh > :not(.lblk) { margin: 13px 0; }
+.ltab .lrows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.ltab .lrow { border-bottom: 1px solid var(--line); }
+.ltab .lrow.open { background: var(--band); }
+.ltab .lh { position: relative; display: grid; grid-template-columns: var(--lt-date) minmax(0, 1fr) var(--lt-num); column-gap: var(--lt-gap); align-items: start; padding: 14px var(--lt-pad); cursor: pointer; }
 .ltab .lrow:not(.open) .lh:hover { background: var(--band); }
-.lspine, .lmeta { display: none; }
-/* The block before the text: no box, no tint. The state in words, the rail, the one date (or the green deadline). */
-.lblk { align-self: stretch; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; line-height: 1.15; padding: 12px 0 12px 12px; }
-.lblk > b { font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
-.lblk > b.ok, .lnum small.ok { color: var(--pos-f); }
-.lblk > b.no, .lnum small.no { color: var(--pos-c); }
-.lblk vp-stage-line { margin: 6px 0 3px; }
-.lblk > span { font-size: 12px; color: var(--muted); }
-.lblk > em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--green); }
-.lid { font-size: 12.5px; color: var(--muted); margin-bottom: 2px; }
-.lid b { color: var(--ink); font-weight: 600; }
-.lid abbr, .lmeta abbr { text-decoration: none; }
+.lr-date { font-size: 12.5px; line-height: 1.3; color: var(--muted); padding-top: 1px; }
+.lr-date b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); }
+.lr-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lr-kick { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.lr-kick b { color: var(--ink); font-weight: 700; }
+.lr-kick abbr { text-decoration: none; }
+.lr-pdate { display: none; }
 .lflag { color: var(--green); font-weight: 600; }
-.lc-title, .lc-tema { min-width: 0; }
-.ltitle { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 15.5px; font-weight: 600; line-height: 1.38; color: var(--ink);
-  text-decoration: none; text-wrap: pretty; overflow-wrap: anywhere; }
+.lr-t { margin: 0; }
+.ltitle { font-size: 15.5px; font-weight: 600; line-height: 1.4; color: var(--ink); text-decoration: none; text-wrap: pretty; overflow-wrap: anywhere; }
 a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-.ltab .lrow.open .ltitle { -webkit-line-clamp: unset; }
-.ltab .lc-tema .theme-chip { white-space: normal; align-items: flex-start; font-size: 12.5px; line-height: 1.3; }
-.ltab .lc-tema .theme-chip > i:not(:has(> vp-icon)) { margin-top: 4px; }
+.lr-more { font-size: 15px; color: var(--muted); }
+.lr-sub { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.lr-chip { margin-top: 2px; min-width: 0; }
+.lr-chip vp-theme-chip, .lr-chip vp-org-chip { display: inline-flex; max-width: 100%; }
 .lnum { line-height: 1.15; text-align: right; }
 .lnum > b { display: block; font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
 .lnum > b span { font-size: 13px; color: var(--muted); font-weight: 500; }
 .lnum > b.zero { color: var(--muted); font-weight: 500; }
-.lnum small { font-size: 12px; color: var(--muted); }
-.lnum small.ok, .lnum small.no { font-weight: 700; }
-.lnum vp-vote-bar { --vb-h: 6px; margin: 0 0 5px auto; display: block; width: 72px; max-width: 100%; } /* a fixed width: in an auto-sized column the bar had none of its own and shrank to a dot */
-/* The chevron: the .caret look, in the last column (one rule added to .caret: the button itself carries aria-expanded). */
-.caret.lrow-chev { width: 36px; height: 36px; margin: 0; justify-self: end; border-radius: 9px; cursor: pointer; }
+.lnum > b.go { color: var(--green); }
+.lnum > b.sm { font-size: 16px; line-height: 1.2; letter-spacing: -.01em; }
+.lnum small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.lnum small.ok { color: var(--pos-f); font-weight: 700; }
+.lnum small.no { color: var(--pos-c); font-weight: 700; }
+.lnum vp-vote-bar { --vb-h: 6px; margin: 4px 0 5px auto; display: block; width: 110px; max-width: 100%; } /* a fixed width: in an auto-sized column the bar had none of its own and shrank to a dot */
+/* The chevron: the .caret look, right after the title's last word (the Deputados chevron). */
+.caret.lrow-chev { width: 30px; height: 26px; margin: -1px 0 0 10px; border-radius: 6px; cursor: pointer; }
 .caret.lrow-chev:hover { box-shadow: var(--hover-ring); }
 .caret.lrow-chev[aria-expanded="true"]::after { transform: translateY(1px) rotate(-135deg); }
-.ltab .lrow-chev { margin: 13px 0; }
-/* The opened part: the «Percurso» mini timeline under the Estado block, then text, facts, the vote, the actions under the title. */
-.ltab .lod { display: grid; grid-template-columns: calc(var(--lt-c1) - 12px) minmax(0, 1fr); gap: 12px var(--lt-gap); align-items: start; margin: 0; background: var(--band);
-  padding: 14px 16px 16px calc(var(--lt-bleed) + 12px); }
+/* The opened part: the «Percurso» mini timeline under the date column, then text, one block, facts and the actions under the title. */
+.ltab .lod { display: grid; grid-template-columns: var(--lt-date) minmax(0, 1fr); gap: 12px var(--lt-gap); align-items: start; margin: 0; padding: 4px var(--lt-pad) 18px; }
 .lod-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; grid-column: 2; }
 .lod-tl { grid-column: 1; }
 .lod-tl h4 { margin: 0 0 9px; font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
@@ -1009,6 +1001,11 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .lod-tl li small { display: block; font-size: 12px; color: var(--muted); }
 .lod-txt .lod-note { margin: 4px 0 0; font-size: 12px; line-height: 1.3; color: var(--muted); }
 .lod-txt p { margin: 0; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.lod-who { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.lod-who li { padding: 3px 0; overflow-wrap: anywhere; }
+.lod-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.lod-tags span { padding: 2px 8px; border-radius: 5px; background: var(--band-2); color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.lod-more { padding: 2px 4px; font: 600 13px var(--sans); color: var(--green); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .lod-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; margin: 0; }
 .lod-facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .lod-facts dd { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
@@ -1017,41 +1014,34 @@ a.ltitle:hover { color: var(--green); text-decoration: underline; text-underline
 .lrow-go { display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 9px; background: var(--green); color: var(--game-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
 .lrow-go:hover { background: var(--game-2); } /* --game-2 is the one darker green token there is */
 .lrow-alt { font-size: 14px; font-weight: 600; color: var(--green); text-underline-offset: 3px; }
+.lod.no-tl { grid-template-columns: minmax(0, 1fr); padding-left: calc(var(--lt-pad) + var(--lt-date) + var(--lt-gap)); }
+.lod.no-tl .lod-main { grid-column: 1; }
 /* What the AI wrote is always labelled (docs/design.md §7.5): a small green-on-white chip before the text. */
 .ai-tag { display: inline-block; margin-bottom: 5px; padding: 1px 7px; border: 1px solid var(--green-line); border-radius: 6px; background: var(--surface); color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: .03em; }
+.ltab .lrow, .ltab .lrows > li { scroll-margin-top: calc(var(--ltab-top, 0px) + 8px); }
+.ltab .nw { white-space: nowrap; }
 /* Narrower than a table can be: the same cells with narrower columns. */
 @container (max-width: 920px) {
-  .lhead-row, .ltab .lh { --lt-c1: 124px; --lt-cols: 124px minmax(0, 1fr) 128px 80px 40px; --lt-gap: 14px; }
-  .ltab .lod { --lt-c1: 124px; --lt-gap: 14px; }
+  .ltab { --lt-date: 96px; --lt-num: 120px; --lt-gap: 16px; }
   .lod-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-/* A phone, or any narrow list: no Estado block; the spine is a column, a meta line leads, the theme chip and the number sit under the title. */
-@container (max-width: 720px) {
-  .lhead-row { display: none; }
-  .ltab .lrow { --lt-bleed: 0px; border-left: 0; margin: 0 -16px; }
-  .ltab .lh { grid-template-columns: 4px minmax(0, 1fr) auto 44px; grid-template-areas: "spine meta meta chev" "spine title title chev" "spine tema num num"; gap: 5px 12px; padding: 14px 16px; align-items: start; }
-  .lblk, .lid { display: none; }
-  .ltab .lh > :not(.lblk) { margin: 0; }
-  .lspine { display: block; grid-area: spine; align-self: stretch; background: var(--tc); border-radius: 2px; }
-  .lmeta { display: block; grid-area: meta; font-size: 12.5px; color: var(--muted); }
-  .lmeta b { color: var(--ink); font-weight: 600; }
-  .lc-title { grid-area: title; }
-  .ltab .lh > .lc-tema { grid-area: tema; margin-top: 3px; }
-  .lnum { grid-area: num; align-self: end; min-width: 56px; }
-  .lnum > b { font-size: 19px; }
-  .ltab .lh > .lrow-chev { grid-area: chev; width: 44px; height: 44px; margin-top: -6px; justify-self: end; }
-  .ltab .lrow.open .lh { padding-bottom: 12px; }
-  .ltab .lod { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; gap: 12px; }
+/* A phone, or any narrow list (the Deputados phone rule): the date joins the kicker, the chevron goes to the right edge, the number sits under the chip. */
+@container (max-width: 600px) {
+  .ltab .lrow { margin: 0 -16px; }
+  .ltab .lh { grid-template-columns: minmax(0, 1fr); row-gap: 6px; padding: 12px 52px 12px 16px; }
+  .lr-date { display: none; }
+  .lr-pdate { display: inline; }
+  .ltab .lnum { text-align: left; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .lnum > b { display: inline; font-size: 17px; }
+  .lnum > b.sm { font-size: 15px; }
+  .lnum small { display: inline; margin: 0; }
+  .lnum vp-vote-bar { margin: 0; width: 80px; align-self: center; }
+  .caret.lrow-chev { position: absolute; right: 4px; top: 8px; width: 44px; height: 44px; margin: 0; background: none; color: var(--muted); }
+  .ltab .lrow.open .lh { padding-bottom: 8px; }
+  .ltab .lod, .ltab .lod.no-tl { grid-template-columns: minmax(0, 1fr); padding: 2px 16px 16px; gap: 12px; }
   .lod-main { display: contents; }
-  .lod-txt { order: 1; } .lod-facts { order: 2; } .lod-vis { order: 3; } .lod-tl { order: 4; grid-column: 1; } .lod-act { order: 5; flex-direction: column; align-items: stretch; gap: 6px; }
+  .lod-txt { order: 1; } .lod-who, .lod-tags { order: 2; } .lod-facts { order: 3; } .lod-vis { order: 4; } .lod-tl { order: 5; grid-column: 1; } .lod-act { order: 6; flex-direction: column; align-items: stretch; gap: 6px; }
   .lrow-go { justify-content: center; padding: 12px 16px; }
   .lrow-alt { padding: 10px 0; text-align: center; }
+  .lr-chip { --tc-com-display: none; --tc-duo: 0; }
 }
-/* The page's scroll-padding-top already clears the site header; the sticky filter bar and the table head (.lhead-row, ~38px) sit under it. */
-.ltab .lrow, .ltab .lrows > li { scroll-margin-top: calc(var(--ltab-top, 0px) + 44px); }
-.lod.no-tl { grid-template-columns: minmax(0, 1fr); }
-.lod.no-tl .lod-main { grid-column: 1; }
-.ltab .lc-tema .theme-duo { max-width: 100%; }
-.ltab .lc-tema .theme-duo .theme-chip { flex: 0 1 auto; min-width: 0; }
-.ltab .lc-tema vp-theme-chip { display: flex; }
-.ltab .nw { white-space: nowrap; }

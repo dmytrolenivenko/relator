@@ -16,7 +16,10 @@ import { LobbyNoteComponent } from './lobby-note.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { ThemePickComponent } from '../../shared/theme-pick.component';
 import { ORG_TYPE_RULE, euType, orgColor, orgTypeKey } from '../../core/org-types';
-import { PAGE, counted, euPt, euUrl, moneyShort, moneyText, nf, ownTap, phoneSignal, ptDate } from './influencia.util';
+import { ListRowComponent } from '../../shared/list-row/list-row.component';
+import { OpenRowDirective } from '../../shared/open-row.directive';
+import { euRow } from './eu-row';
+import { PAGE, counted, euPt, moneyShort, nf, phoneSignal } from './influencia.util';
 
 /** "0.75" → "0,75". */
 const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDigits: 2 });
@@ -33,7 +36,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-eu-register',
   standalone: true,
-  imports: [InfoComponent, SourceChipComponent, RevealDirective, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, SwitchComponent],
+  imports: [InfoComponent, SourceChipComponent, ListRowComponent, OpenRowDirective, RevealDirective, LobbyNoteComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" screen="registo-ue" [files]="[file()]">
@@ -96,70 +99,18 @@ import { SwitchComponent } from '../../shared/switch.component';
         <vp-info label="Sobre esta lista">Os dados são declarados por cada organização e publicados pela Comissão Europeia. As categorias, as áreas de interesse e o que cada organização representa estão nos termos da versão portuguesa do registo; o resto (nome, forma jurídica, clientes) nas palavras de cada organização. Ficam de fora as pessoas singulares (trabalhadores por conta própria), as moradas, os telefones e os nomes das pessoas. O número do registo não é um NIF: estas organizações não se ligam às páginas de Finanças.</vp-info></p>
       <vp-lobby-note>É o registo de Bruxelas. O registo português (RTRI) funciona por inteiro a partir de 1 de janeiro de 2027, com clientes, rendimentos e apoios públicos declarados.</vp-lobby-note>
 
-      <ul class="items">
-        @for (r of shown(); track r.id) {
-          <!-- On a phone the row is its category, its name and one line of what it declares; a tap opens the rest in place. -->
-          <li [class.tap]="phone()" [class.on]="phone() && opened().has(r.id)" [attr.tabindex]="phone() ? 0 : null" [attr.aria-expanded]="phone() ? opened().has(r.id) : null"
-            (click)="phone() && ownTap($event) && toggle(r.id)" (keydown.enter)="phone() && ownTap($event) && toggle(r.id)">
-            <p class="item-meta"><b class="cat"><i class="ot-dot" [style.background]="typeColor(r.category)" [title]="typeLabel(r.category)"></i>{{ euPt(r.category) }}</b>@if (r.form) { <span class="reg">{{ r.form }}</span> }<span class="reg">N.º {{ r.id }}</span>
-              @if (r.registered) { <span class="reg">Inscrita a {{ ptDate(r.registered) }}</span> }
-              @if (r.updated) { <span class="reg">Atualizada a {{ ptDate(r.updated) }}</span> }
-            </p>
-            <p class="who">{{ r.name }}@if (r.acronym && r.acronym !== r.name) { <span class="sep" aria-hidden="true">·</span><span>{{ r.acronym }}</span> }</p>
-            @if (phone()) {
-              @if (sum(r); as s) { <p class="sum">{{ s }}</p> }
-              <p class="reg-ph">@if (r.form) { {{ r.form }} · }N.º {{ r.id }}@if (r.registered) { · inscrita a {{ ptDate(r.registered) }} }@if (r.updated) { · atualizada a {{ ptDate(r.updated) }} }</p>
+      <!-- One row for every list (docs/design.md §7.3): it opens in place, one at a time, in the address (?abrir=). -->
+      <div class="ltab">
+        @if (listRows().length) {
+          <ol class="lrows">
+            @for (r of listRows(); track r.key) {
+              <li [vpOpenRow]="opened() === r.key"><vp-list-row [row]="r" [open]="opened() === r.key" (toggle)="toggle(r.key)" /></li>
             }
-            <dl class="facts">
-              @if (yearText(r); as y) { <div><dt>Ano declarado</dt><dd>{{ y }}</dd></div> }
-              @if (money(r.costs); as m) { <div><dt>Custos de representação</dt><dd>{{ m }}</dd></div> }
-              @if (money(r.revenue); as m) { <div><dt>Receitas anuais</dt><dd>{{ m }}</dd></div> }
-              @if (money(r.budget); as m) { <div><dt>Orçamento total</dt><dd>{{ m }}</dd></div> }
-              @if (r.people != null) { <div><dt>Pessoas envolvidas</dt><dd>{{ dec(r.people) }}@if (r.fte != null) { (equivalente a {{ dec(r.fte) }} a tempo inteiro) }</dd></div> }
-              @if (r.ep) { <div><dt>Acessos ao Parlamento Europeu</dt><dd>{{ r.ep }}</dd></div> }
-            </dl>
-            @if (r.represents) { <p class="note">{{ euPt(r.represents) }}</p> }
-            @if (r.interests.length) {
-              @let cap = phone() ? 2 : 6;
-              @if (unfolded().has(r.id) || r.interests.length <= cap) {
-                <p class="tags">@for (i of r.interests; track i) { <span>{{ euPt(i) }}</span> }</p>
-              } @else {
-                <p class="tags">@for (i of r.interests.slice(0, cap); track i) { <span>{{ euPt(i) }}</span> }
-                  <button type="button" class="clamp-toggle" (click)="unfold(r.id)">{{ phone() ? '+' : 'Mais ' }}{{ r.interests.length - cap }}</button></p>
-              }
-            }
-            @if (r.clients.length) {
-              <div class="pair">
-                <div><h3>Clientes declarados ({{ r.clients.length }})</h3>
-                  <ul>@for (c of r.clients; track $index) { <li>{{ c.name }}@if (money(c.revenue); as m) { <span class="d"> · {{ m }}</span> }@if (c.about) { <span class="d"> · {{ c.about }}</span> }</li> }</ul>
-                </div>
-              </div>
-            }
-            @if (r.intermediaries.length) {
-              <div class="pair">
-                <div><h3>Consultoras contratadas ({{ r.intermediaries.length }})</h3>
-                  <ul>@for (c of r.intermediaries; track $index) { <li>{{ c.name }}@if (money(c.cost); as m) { <span class="d"> · {{ m }}</span> }</li> }</ul>
-                </div>
-              </div>
-            }
-            @if (r.grants.length) {
-              <div class="pair">
-                <div><h3>Financiamento da UE declarado ({{ r.grants.length }})</h3>
-                  <ul>@for (g of r.grants; track $index) { <li>{{ g.from }}@if (money(g.amount); as m) { <span class="d"> · {{ m }}</span> }</li> }</ul>
-                </div>
-              </div>
-            }
-            <p class="item-links">
-              <a [href]="url(r.id)" target="_blank" rel="noopener">Página no registo ↗<span class="sr-only"> (página oficial, abre noutro separador)</span></a>
-              @if (site(r.web); as w) { <a [href]="w" target="_blank" rel="noopener nofollow">Sítio da organização ↗<span class="sr-only"> (abre noutro separador)</span></a> }
-            </p>
-          </li>
-        } @empty {
-          <li class="empty">Nenhuma organização com estes filtros. <button type="button" class="reset" (click)="reset()">Limpar filtros</button></li>
-        }
-      </ul>
-      @if (filtered().length > limit()) {
-        <button type="button" class="more" (click)="limit.set(limit() + page)">Ver mais {{ nf(min(page, filtered().length - limit())) }}<span>faltam {{ nf(filtered().length - limit()) }}</span></button>
+          </ol>
+        } @else { <p class="hint">Nenhuma organização com estes filtros. <button type="button" class="reset" (click)="reset()">Limpar filtros</button></p> }
+      </div>
+      @if (filtered().length > shownCount()) {
+        <button type="button" class="more" (click)="limit.set(shownCount() + page)">Ver mais {{ nf(min(page, filtered().length - shownCount())) }}<span>faltam {{ nf(filtered().length - shownCount()) }}</span></button>
       }
       </section>
 
@@ -172,10 +123,7 @@ import { SwitchComponent } from '../../shared/switch.component';
   styleUrls: ['./influencia-list.css'],
   styles: `
     .filter-bar .theme-field { flex: 0 1 260px; align-self: flex-start; }
-    .reg-ph { margin: 0; font-size: 13px; color: var(--muted); }
-    /* The type of organisation (core/org-types.ts): the bars' fill, a dot before each row's category, the key under the chart. */
-    .cat { display: inline-flex; align-items: center; gap: 6px; }
-    .ot-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+    /* The type of organisation (core/org-types.ts): the bars' fill, the chip of each row, the key under the chart. */
     .cat-bars { margin-top: 12px; }
     .cat-bars .hbar-label small { font-size: 12px; font-weight: 400; color: var(--muted); white-space: nowrap; }
     .cat-bars .hbar.on .hbar-label { color: var(--green); font-weight: 600; }
@@ -184,17 +132,6 @@ import { SwitchComponent } from '../../shared/switch.component';
     .ot-key { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
     .ot-key span { display: inline-flex; align-items: center; gap: 5px; }
     .ot-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
-    @media (max-width: 560px) {
-      .items .item-meta { margin: 0; }
-      .items .item-meta .reg { display: none; }
-      .items .who { font-size: 16px; }
-      .sum { margin: 0; font-size: 13px; color: var(--muted); }
-      /* Opened, the facts say it in full; the register's own data closes the detail, just above its links. */
-      .items > li.on > .sum { display: none; }
-      .items > li.on > .reg-ph { order: 1; }
-      .items > li.on > .item-links { order: 2; }
-      .facts dd { font-size: 14.5px; }
-    }
   `
 })
 export class EuRegisterComponent {
@@ -202,10 +139,7 @@ export class EuRegisterComponent {
   private readonly router = inject(Router);
   readonly file = toSignal(inject(InfluenceService).eu$);
   readonly nf = nf;
-  readonly ptDate = ptDate;
   readonly dec = dec;
-  readonly money = moneyText;
-  readonly euPt = euPt;
   readonly page = PAGE;
 
   private readonly params = this.route.snapshot.queryParamMap;
@@ -231,7 +165,8 @@ export class EuRegisterComponent {
     return base.filter(r =>
       (!q || hay.get(r.id)!.includes(q)) && (!this.category() || r.category === this.category()) && (!this.interest() || r.interests.includes(this.interest())));
   });
-  readonly shown = computed(() => this.filtered().slice(0, this.limit()));
+  /** The page of rows (eu-row.ts). */
+  readonly listRows = computed(() => this.filtered().slice(0, this.shownCount()).map(euRow));
 
   readonly totalItems = computed((): ReceiptItem[] => {
     const f = this.file();
@@ -270,8 +205,6 @@ export class EuRegisterComponent {
   /** The types of organisation in the chart, each named once (orgTypeKey). */
   readonly barKey = computed(() => orgTypeKey(this.byCategory().map(c => euType(c.key))));
   readonly orgTypeRule = ORG_TYPE_RULE;
-  typeColor(category: string): string { return orgColor(euType(category)); }
-  typeLabel(category: string): string { return euType(category)?.label ?? 'Sem tipo'; }
   readonly concentration = computed(() => {
     const all = this.ranked().reduce((s, r) => s + this.value(r), 0);
     return all ? Math.round(100 * this.ranked().slice(0, 10).reduce((s, r) => s + this.value(r), 0) / all) : null;
@@ -298,28 +231,15 @@ export class EuRegisterComponent {
     ] : null;
   });
 
-  readonly unfolded = signal(new Set<string>());
-  unfold(id: string): void { this.unfolded.set(new Set(this.unfolded()).add(id)); }
-
-  /* ---------- a phone: rows closed by default, opened in place by a tap */
+  /* ---------- the opened row (?abrir=<register id>): one at a time, in the address; any filter closes it */
   readonly phone = phoneSignal();
-  readonly ownTap = ownTap;
-  readonly opened = signal(new Set<string>());
-  toggle(id: string): void { const s = new Set(this.opened()); s.has(id) ? s.delete(id) : s.add(id); this.opened.set(s); }
-  /** "Custos 500 000 € a 599 999 € · 2 pessoas": what a closed row says, the costs first, else the budget, else the revenue. */
-  sum(r: EuRegistrant): string {
-    const m = moneyText(r.costs), b = moneyText(r.budget), v = moneyText(r.revenue);
-    const p = [m ? 'Custos ' + m : b ? 'Orçamento ' + b : v ? 'Receitas ' + v : ''];
-    if (r.people != null) p.push(`${dec(r.people)} ${r.people === 1 ? 'pessoa' : 'pessoas'}`);
-    return p.filter(Boolean).join(' · ');
-  }
-
-  yearText(r: EuRegistrant): string | null {
-    return r.year?.from && r.year?.to ? `${ptDate(r.year.from)} a ${ptDate(r.year.to)}` : null;
-  }
-  url(id: string): string { return euUrl(id); }
-  /** The organisation's own site, only when the register gives a full web address (never completed by us). */
-  site(web: string | null): string | null { return web && /^https?:\/\//i.test(web) ? web : null; }
+  readonly opened = signal<string | null>(this.params.get('abrir'));
+  toggle(id: string): void { this.opened.set(this.opened() === id ? null : id); this.sync(true); }
+  /** How many rows are drawn: the page, or up to the opened row when a link opens one beyond it (derived, never written from an effect: NG0600). */
+  readonly shownCount = computed(() => {
+    const id = this.opened(), at = id ? this.filtered().findIndex(r => r.id === id) : -1;
+    return Math.max(this.limit(), at + 1);
+  });
 
   set<T>(s: { set(v: T): void }, v: T): void { s.set(v); this.limit.set(PAGE); this.sync(); }
   reset(): void { this.query.set(''); this.category.set(''); this.interest.set(''); this.top.set(0); this.limit.set(PAGE); this.sync(); }
@@ -328,8 +248,9 @@ export class EuRegisterComponent {
    * The filters into the address, after each change by the reader (not from an effect: navigating there wrote signals during
    * change detection, NG0600). Merged, so what this page does not own (?tema= ?sub= ?abrir=) stays.
    */
-  private sync(): void {
-    const queryParams = { q: this.query().trim() || null, categoria: this.category() || null, interesse: this.interest() || null,
+  private sync(keepOpen = false): void {
+    if (!keepOpen) this.opened.set(null);
+    const queryParams = { abrir: this.opened(), q: this.query().trim() || null, categoria: this.category() || null, interesse: this.interest() || null,
       medir: this.measure() === 'pessoas' ? 'pessoas' : null, top: this.top() || null };
     void this.router.navigate([], { relativeTo: this.route, queryParams, queryParamsHandling: 'merge', replaceUrl: true });
   }

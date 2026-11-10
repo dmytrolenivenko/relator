@@ -1,4 +1,5 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ResumosService } from '../../core/resumos.service';
@@ -11,17 +12,19 @@ import { Stage } from '../../core/models/activity.models';
 import { ListRow } from './list-row';
 
 /**
- * What a row of the initiative and vote lists opens in place (docs/design.md §7.3): the «Percurso» mini timeline (three steps with the real
- * dates of percurso.json), the AI summary (labelled) or else the fact line, three facts, on Votações the vote bar and its counts, and
- * the two actions. It is drawn only while the row is open, so percurso.json and resumos.json are read when a first row opens, not before.
+ * What a row of the seven lists opens in place (docs/design.md §7.3), in one order: the «Percurso» mini timeline (initiative lists:
+ * three steps with the real dates of percurso.json), the text (the AI summary, labelled, or else the fact line; a hearing's subject),
+ * one block (the vote bar, who was heard, an organisation's interests), the facts, and the actions. It is drawn only while the row is
+ * open, so percurso.json and resumos.json are read when a first row opens, not before.
  */
 @Component({
   selector: 'vp-list-row-open',
   standalone: true,
-  imports: [RouterLink, VoteBarComponent],
+  imports: [RouterLink, VoteBarComponent, NgTemplateOutlet],
   host: { class: 'lod', '[class.no-tl]': '!window().length' },
   template: `
     @let r = row();
+    @let o = r.open;
     @if (window().length) {
       <div class="lod-tl"><h4>Percurso</h4>
         <ol>
@@ -32,26 +35,51 @@ import { ListRow } from './list-row';
       </div>
     }
     <div class="lod-main">
-    @if (text(); as t) {
-      <div class="lod-txt">
-        @if (ai()) { <span class="ai-tag" title="Resumo feito por IA. Pode conter erros. Só o texto oficial faz fé.">✦ Resumo automático, feito por IA</span> }
-        <p>{{ t }}</p>
-        @if (ai()) { <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p> }
-      </div>
-    }
-    <dl class="lod-facts">
-      <div><dt>Comissão</dt><dd>{{ r.committee ?? (r.ended ? 'Sem comissão' : 'Ainda sem comissão') }}</dd></div>
-      @if (r.authors) { <div><dt>Proposto por</dt><dd>{{ r.authors }}</dd></div> }
-      @if (last()) { <div><dt>Último passo</dt><dd>{{ last() }}</dd></div> }
-    </dl>
-    @if (r.vote && r.vote.vote.positions && !r.vote.unanimous && parties().length) {
-      <div class="lod-vis"><vp-vote-bar variant="bar" [vote]="r.vote" [parties]="parties()" style="--vb-h: 8px" /><vp-vote-bar variant="line" [vote]="r.vote" [parties]="parties()" /></div>
+    @switch (o.kind) {
+      @case ('initiative') {
+        @if (text(); as t) {
+          <div class="lod-txt">
+            @if (ai()) { <span class="ai-tag" title="Resumo feito por IA. Pode conter erros. Só o texto oficial faz fé.">✦ Resumo automático, feito por IA</span> }
+            <p>{{ t }}</p>
+            @if (ai()) { <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p> }
+          </div>
+        }
+        <dl class="lod-facts">
+          <div><dt>Comissão</dt><dd>{{ o.committee ?? (o.ended ? 'Sem comissão' : 'Ainda sem comissão') }}</dd></div>
+          @if (o.authors) { <div><dt>Proposto por</dt><dd>{{ o.authors }}</dd></div> }
+          @if (last()) { <div><dt>Último passo</dt><dd>{{ last() }}</dd></div> }
+        </dl>
+        @if (o.vote && o.vote.vote.positions && !o.vote.unanimous && parties().length) {
+          <div class="lod-vis"><vp-vote-bar variant="bar" [vote]="o.vote" [parties]="parties()" style="--vb-h: 8px" /><vp-vote-bar variant="line" [vote]="o.vote" [parties]="parties()" /></div>
+        }
+      }
+      @case ('hearing') {
+        <div class="lod-txt"><p>{{ o.subject }}</p></div>
+        <ul class="lod-who">@for (w of o.who; track $index) { <li>{{ w }}</li> }</ul>
+        <ng-container *ngTemplateOutlet="facts; context: { $implicit: o.facts }" />
+      }
+      @case ('org') {
+        @if (o.text) { <div class="lod-txt"><p>{{ o.text }}</p></div> }
+        @if (o.tags.length) {
+          <p class="lod-tags">@for (t of shownTags(o.tags); track t) { <span>{{ t }}</span> }@if (o.tags.length > TAGS && !allTags()) { <button type="button" class="lod-more" (click)="allTags.set(true)">Mais {{ o.tags.length - TAGS }}</button> }</p>
+        }
+        <ng-container *ngTemplateOutlet="facts; context: { $implicit: o.facts }" />
+      }
     }
     <div class="lod-act">
       <a class="lrow-go" [routerLink]="r.link">Ver página completa ›</a>
-      @if (r.official) { <a class="lrow-alt" [href]="r.official" target="_blank" rel="noopener">Página oficial ↗<span class="sr-only"> (abre noutro separador)</span></a> }
+      @for (a of r.official; track a.href) { <a class="lrow-alt" [href]="a.href" target="_blank" rel="noopener">{{ a.label }} ↗<span class="sr-only"> (abre noutro separador)</span></a> }
     </div>
     </div>
+    <ng-template #facts let-list>
+      @if (list.length) {
+        <dl class="lod-facts">
+          @for (f of list; track $index) {
+            <div><dt>{{ f.label }}</dt><dd>@if (f.link) { <a [routerLink]="f.link" [queryParams]="f.query">{{ f.value }} ›</a> } @else { {{ f.value }} }</dd></div>
+          }
+        </dl>
+      }
+    </ng-template>
   `
 })
 export class ListRowOpenComponent {
@@ -62,18 +90,20 @@ export class ListRowOpenComponent {
   private readonly resumos = toSignal(inject(ResumosService).optional$, { initialValue: null });
 
   /**
-   * The three steps of the route to show; empty until percurso.json is in, or when it has no entry for this initiative. A row whose data
-   * has no step number (Leis, Em discussão) takes it from percurso.json itself: the step of the latest dated event.
+   * The three steps of the route to show; empty until percurso.json is in, when it has no entry for this initiative, or for a row that is
+   * not an initiative. A row whose data has no step number (Leis, Em discussão) takes it from percurso.json itself: the step of the
+   * latest dated event.
    */
   readonly window = computed(() => {
-    const r = this.row(), f = this.percurso();
-    let at: Pick<Stage, 'i' | 'end'> | null = r.stage;
+    const o = this.row().open, f = this.percurso();
+    if (o.kind !== 'initiative') return [];
+    let at: Pick<Stage, 'i' | 'end'> | null = o.stage;
     if (!at) {
-      const ini = f?.initiatives[r.iniId];
+      const ini = f?.initiatives[o.iniId];
       const i = ini ? Math.max(-1, ...ini.e.map(e => e[2])) : -1;
-      at = i >= 0 ? { i, end: r.end } : null;
+      at = i >= 0 ? { i, end: o.end } : null;
     }
-    const steps = at ? routeSteps(f, r.iniId, at) : null;
+    const steps = at ? routeSteps(f, o.iniId, at) : null;
     return steps && at && steps.length ? stepWindow(steps, at.i) : [];
   });
   /** The dot of a step: done, the one reached (now, or how it ended: ok published, no rejected, stop withdrawn or lapsed), or still to come. */
@@ -81,14 +111,20 @@ export class ListRowOpenComponent {
   when(s: { state: string; to: string | null }): string {
     if (s.state === 'never') return 'não chegou aqui';
     if (s.state === 'todo') return 'a seguir';
-    return ptDate(s.to ?? (s.state === 'done' ? null : this.row().stage?.date ?? null));
+    const o = this.row().open;
+    return ptDate(s.to ?? (s.state === 'done' ? null : (o.kind === 'initiative' ? o.stage?.date : null) ?? null));
   }
 
-  private readonly summary = computed(() => resumoSentences(this.resumos(), this.row().iniId));
+  private readonly summary = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? resumoSentences(this.resumos(), o.iniId) : null; });
   readonly ai = computed(() => !!this.summary());
-  readonly text = computed(() => this.summary() ?? this.row().fact);
+  readonly text = computed(() => { const o = this.row().open; return this.summary() ?? (o.kind === 'initiative' ? o.fact : null); });
   readonly last = computed(() => {
-    const r = this.row();
-    return !r.lastDate ? '' : r.ended ? ptDate(r.lastDate) : sinceText(r.lastDate);
+    const o = this.row().open;
+    return o.kind !== 'initiative' || !o.lastDate ? '' : o.ended ? ptDate(o.lastDate) : sinceText(o.lastDate);
   });
+
+  /** An organisation's interests: the first few, the rest behind «Mais N». */
+  readonly TAGS = 6;
+  readonly allTags = signal(false);
+  shownTags(tags: string[]): string[] { return this.allTags() ? tags : tags.slice(0, this.TAGS); }
 }

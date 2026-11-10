@@ -383,9 +383,9 @@ by it; a card without one stays plain, because colour there would mean nothing.
 | Oportunidades list | way of awarding only | the existing dot. **No buyer type**: a teal Estado square beside the dark-green Concurso dot read alike in one row, and nearly every buyer is Estado (mock, 29-10-2026) |
 | Leis card | theme of the law's first committee | three themes with most laws in force |
 | Em discussão card | theme of the consultation's committee | bar fill (days left), `.mv-key` |
-| Leis and Em discussão lists | theme | a dot on each row, a key under the list |
+| Leis and Em discussão lists | theme | `vp-theme-chip` on each row (§7.3) |
 | Audições card | theme of the committees that heard each one | bar split by theme, `.mv-key` |
-| Audições lists | theme of the committee | a dot on each row; "Por comissão" with its `Ver` switch |
+| Audições lists | theme of the committee | `vp-theme-chip` on each row (§7.3); "Por comissão" with its `Ver` switch |
 | Registo UE (card + screen) | type (the EU category) | bar fill, key |
 | Lei do lobby card, home page | — | plain |
 
@@ -462,18 +462,6 @@ addresses redirect to the screen, tab or open row that replaced them.
   only.
   - **On scroll it compacts:** "Relator.pt" folds to "R", the padding shrinks, and a shadow fades in (opacity on a
     pseudo-element, not `box-shadow`).
-  - **Slim, it says where you are (PC ≥1024, user's decision 09-11-2026).** By then the section strip (§6.4) is out of view, so
-    a second button slides out from behind Acompanhar: "| [symbol] Orçamento ⌄", in its section's tint, sentence case, 14.5px
-    (`whereOf` in `app.component.ts`). A detail page names its screen (`screenOf`: a party says Partidos), a landing page its
-    section, a theme "■ Ambiente · Votações" (just "■ Ambiente" on the theme's page). It is a drawer glued to Acompanhar's right edge: always opaque, only its width opens (.3s), and the right-aligned menu slides
-    Acompanhar left as it grows. No fade and no travel, so it never appears from nothing. **Two buttons, two menus:**
-    clicking **Acompanhar** always opens the full panel, whatever the scroll; clicking **› the screen** opens the quick menu.
-    No new bar, no extra height. A new screen's name eases the button to its new width and fades in (.28s), and the flag line follows.
-  - **The quick menu is one column of the panel** (user's decision, 10-11-2026: not a card stack): the panel's own white sheet and
-    shadow, 320px, with the section's name as its head (symbol + name, `›` to the landing page; a theme's square for a theme), one
-    line per screen (symbol in the tint, name in ink, the strip's note beneath), hover a faint fill and the current line a stronger
-    one and bold, both in that line's own colour, then the panel's foot: "Todas as secções ›" (opens the full panel) and "Seguidos ›" in
-    green. No boxes inside it (§1 rule 7). Escape, a click outside, focus leaving it and navigation close it.
   - `--header-h` (the slim height) is published for sticky bars and anchors (`scroll-padding-top`).
 - **The brand:** "Relator" in ink and ".pt" in green, then a small flag mark (18 × 6, the same 2/5 · 3/5).
 - **The header row (PC):** brand · menu (caps, 13px, tracking .06em: Início · Acompanhar ▾ · Seguidos) · **Vota tu!** (the one
@@ -650,19 +638,15 @@ Moving between **screens** is never a tab: it is the strip (§6.4). A section's 
 | Class | What | Rule |
 |---|---|---|
 | `.items` | **one row per vote, initiative or activity** outside the five lists above (detail headings, home, search, party pages) | Each row has: a meta line (`.item-meta`: type · number · date · theme, with sources on the right); the title (`.item-title`, ink, 600, 15px; green and underlined on hover); the result and proposer (`.item-line`); each party's position; and the links (`.item-links`, including "Página oficial ↗" and "Copiar ligação"). Rows are split by a rule, never boxed. A vote row is `vp-vote-card`, an initiative row `vp-initiative-card`. |
-| `.ltab` / `.lrow` (`vp-list-row`, `vp-list-head`) | **one row per initiative or vote in the lists** (Leis, Em discussão, Publicadas, Iniciativas, Votações), 3 levels: the row (key clues) → opened in place (`vp-list-row-open`) → the detail page | A table: sticky header (Estado · Iniciativa · Tema · one number · chevron). The row has a full-height 4px spine in the theme's colour as its left border (it bleeds into the page gutter on PC); the Estado block (state word, a rail, the date or the green deadline flag) stacked — **the date is the date of the state shown** (Em discussão and Iniciativas: the day of the stage; Leis: the publication; Votações: the vote; the entry or last-activity date only when the stage has none); the id line and the title (2-line clamp, a link to our page); the theme chip (level 1) **written on every row**; one number (Ouvidos · Etapa · Resultado); the chevron in the last column. Opened = a flat `--band` band: left the «Percurso» mini timeline (3 steps with the real dates; a row whose data has no step number takes it from percurso.json, and with no entry there the left column is dropped and the content spans the band), right the summary line (the AI summary labelled `.ai-tag` with a visible «Pode conter erros. Só o texto oficial faz fé.» line under it, else the official fact line), 3 facts (Comissão · Proposto por · Último passo), on Votações the vote bar and its counts, then «Ver página completa ›» (filled) and «Página oficial ↗». No `vp-src` in the row. The opened row is in the address (`?abrir=<key>`), one at a time. Phone: no Estado block; the spine is a grid column, a meta line (id · stage · date · flag), the theme chip, the number on the right, a 44px chevron, a full-bleed band, the opened part stacked |
+| `.ltab` / `.lrow` (`vp-list-row`) | **one row per item in the seven lists** (Votações, Iniciativas, Leis, Em discussão, Audições, Audiências, Registo UE; decided 10-11-2026, mock option A «Linha»), 3 levels: the row (key clues) → opened in place (`vp-list-row-open`) → our own page (`/votacao/:id`, `/iniciativa/:id`, `/audicao/:id`, `/audiencia/:id`, `/organizacao/:id`) | A table with **no header row, no spine and no Estado block**. PC: date column (day-month over the year, muted; **the date of the state shown**) · main · one number. The main cell has the kicker line (12.5px muted: **id** · state or note · the green deadline flag), the title (15.5px, 600, a link to our page, cut at about 140 characters while closed) **with the chevron right after its last word**, an optional sub line (the hearing's subject) and **one label chip** (`vp-theme-chip` with the committee for the Parliament lists; `vp-org-chip`, coloured by type of organisation §4.7, on Registo UE). The number (right, 150px) is one figure and its small word: the vote bar + result · `3/6` etapa · N ouvidos · N dias para opinar · N pessoas/entidades · the cost range. Hover tints a closed row `--band`; an opened row is one `--band` block. Opened (`vp-list-row-open`), always in this order: «Percurso» (initiative lists only, left) · text (AI summary labelled `.ai-tag`, else the fact line; hearings: the whole subject; Registo UE: what it represents) · one block (vote bar; who was heard; interest tags) · at most 6 facts · «Ver página completa ›» (filled) and the official link ↗. No `vp-src` in the row. The opened row is in the address (`?abrir=<key>`), one at a time, on PC and phone. Phone (container ≤560px): the date joins the kicker, the chevron leaves the title for the right edge (44px, no box, as Deputados), the number goes under the chip, the chip drops the committee, the opened row is a full-bleed band |
 | `.rank-list` / `.rank-row` | a list ranked by one number | position · lead · who · bar · value. Ties share a position. A missing value goes last as "—", never 0. On a phone the position number goes (the order says it) and the bar drops under the name. |
 | `button.rank-row` | a ranked row that opens in place | The `.rank-row` look, as a button with `aria-expanded`. The opened part is a `.panel` (an edge-to-edge band on a phone). |
-| `.segs` | a `.rank-bar` in parts | Partidos' «No Parlamento» and Orçamento's amendments: the parts side by side, a thin white line between them, a key (`.wk-legend`) above the list names them. |
 | `.hbars` / `.hbar` | bars without a position | name · bar · value; as a link or button the label is green and hover shows the ring |
-| `.fig-rows` / `.fig-row` | a Barómetro figure as one row, 3 levels: the row → opened in place (`?figura=`) → `/concorrencia/:id` | name + sentence, number, small chart, the chevron (`.caret.lrow-chev`, drawn; the stretched button takes the click) in the last column. Opened = an `.od` on a flat `--band` band: the reading (the headline's `info`) → tiles (the number, «O que mostra», the data day) → «Ver gráfico completo ›» (`.lrow-go`) and Copiar ligação. The figure's page has the whole chart, its tabs, sources and Incorporar |
-| `.emp` (`/entidades`) | a company or body as one row, 3 levels: the row → opened in place (`vp-entidade-open`, `?abrir=<nif>`) → `/entidade/:nif` | the name (the link to the page, `›`), its SIOE line, the bar; Compra / Vende columns; the chevron (`button.caret.lrow-chev`) in the last column; a click elsewhere on the row opens it. Opened = an `.od` on a `--band` band: SIOE line → tiles from the list's own row (Compra, Compra sem concurso, Vende, Vende sem concurso, Fundos europeus) → the 3 biggest counterparts as `.od-card` («Compra a» / «Vende a», the side the list is filtered by, else the bigger) → its 3 biggest contracts (BASE ↗) → «Ver página completa ›» (`.lrow-go`) and Seguir. Counterparts and contracts come from the entity's shard, fetched when the row opens |
-| `.area` (`/orcamento`) | a Budget area as one row, 3 levels: the row → opened in place (`?area=`) → `/orcamento/area/:code` | name · bar (approved, the area's theme colour) with the ink tick (spent) · amount and «% gasto» · the chevron (`.caret.lrow-chev`, drawn; the row is the button) in the last column; the phone draws its own (`::after`). Opened = an `.od` on a `--band` band: what it is mostly (its two biggest parts) → tiles (Aprovado, Gasto até, Ao ritmo do ano, the same month last year) → the ministries that run it as `.od-card` (→ Contratos) → its 5 biggest parts as `.hbar` rows → «Ver área completa ›» (`.lrow-go`) and Ver o tema. The page: the year (chips for every budget year), Ano a ano (bar + tick per year), Mês a mês (`.vs-bar`, the tick the year before), every part as a row that opens in place to its Eurostat years (`?parte=`), Quem gasta (ministries and their biggest bodies). Numbers shared through `budget-area.util.ts` |
-| `.crow` (`/mercado`) | a contract ending (or an open tender) as one row; contracts have 3 levels: the row → opened in place (`.od`) → `/contrato/:id` | the chevron in the last column on PC (the phone draws its own); the opened contract's actions are «Ver contrato completo ›» (`.lrow-go`) and «Ver no Portal BASE ↗»; Seguir o comprador is on the contract's page. Open tenders stay 2 levels (their page is the official notice) |
+| `.fig-rows` / `.fig-row` | a Barómetro figure as one row | name + sentence, number, small chart; the whole row opens the figure |
 | `.er-list` / `.er` | **one row per contract** (entity page: biggest, ending, resolved or annulled; EU funds) | what (`.er-what b`, 2 lines) and with whom (`small`); when; the amount; the official page `↗`. An optional second line `.er-more` (1 Nov 2026): the framework agreement's own name (one line, whole on hover) and «Peças do procedimento ↗» when the file gives an http(s) address; then the modification note (`.mod`). On a phone the whole row opens the official page and the links in it stay tappable on top |
 | `.ask` | a question that folds open | the question in green (19px), its answer in one line, a `›` that turns |
 | `.answers` | questions answered by the data, as tiles | the question, the value beside its reference (`.vs-bar`), then the count in small type |
-| `.od` | **an opened row**, the same parts on every Finanças screen in this order and never more | what it is (`.od-what`, one line) → key facts as tiles (`.od-facts`) → who, as cards that open their page (`.od-who > .od-card`) → a small chart, or (Entidades) its 3 biggest contracts as rows → **at most two actions** (`.od-acts > .od-btn`); when the row has a detail page (level 3), the first action is the filled `.lrow-go` «Ver … completo ›». No sentences between them. |
+| `.od` | **an opened row**, the same parts on every Finanças screen in this order and never more | what it is (`.od-what`, one line) → key facts as tiles (`.od-facts`) → who, as cards that open their page (`.od-who > .od-card`) → a small chart → **at most two actions** (`.od-acts > .od-btn`). No sentences between them. |
 | `.hits` | the count under a filter bar | "**N** de M" and what narrowed them, with a "Limpar" link |
 | `.jl` (`vp-joint`) | **a short list of related initiatives** on a detail page ("Discutida em conjunto com") | a `.section-head` and a `.section-note` with the count; each row: type · number · author as the file writes it (muted), the official title (ink, 600, `›` when it opens our page; else plain with "Página oficial ↗"), its stage in words (muted); rows split by a rule. Not `vp-initiative-card`: up to 20 rows would be a wall. First 5, then a `button.more` "Mostrar mais N" in place |
 | `main .more` | "Mostrar mais" / "Ver todas (N) ›" | One button for every list, following the clickable rule. A `<button>` opens more in place (it shows a chevron and turns tinted when open); an `<a>` goes to the full page. On a phone it is full width, 48px, centred. |
@@ -673,14 +657,10 @@ with their counts, and "N de M" when filtered.
 **A long list inside a fold** (Orçamento's amendments, 1 Nov 2026: 2,193 rows) keeps the same `.filter-bar` + `vp-filter-sheet`
 inside its `.panel`, **not sticky** (the fold is short-lived), then `.hits` and `.items` rows that open in place. Its rows load
 only when the list opens ("A carregar…" while they come; if they fail, the list says so and shows what the page already has).
-A vote inside an opened row, or in a fold of its own (the Conta Geral do Estado, after «Quem aprovou e o que mudou»), uses the
-vote columns of `vp-vote-bar`: the column's square and its word (A favor · Abstenção · Contra), each party a `.ptag` in seat order.
-Orçamento's «Quem aprovou e o que mudou» (9 Nov 2026) is one fold: the final vote drawn by `vp-vote-bar` itself, given the seats
-of the day (`seats`, for a past legislature's Budget), then one `button.rank-row` per proposer with no position number (seat order,
-not a ranking): how it voted the Budget, its amendments as a `.segs` bar under a `.wk-legend`, how many. A row opens the list below,
-filtered to that proposer.
+A vote inside an opened row, or in a fold of its own (the Conta Geral do Estado, after «Quem aprovou»), uses the «Quem aprovou»
+columns: the column's square and its word (A favor · Abstenção · Contra), each party a `.ptag` in seat order.
 
-**Chevron rule:** a row with columns puts the chevron in the last column; a one-line row puts it after the text.
+**Chevron rule:** a list row puts the chevron after the end of its title (on a phone, at the right edge); a table row with columns puts it in the last column; a one-line row puts it after the text.
 
 ### 7.4 Numbers
 
@@ -963,7 +943,8 @@ Found in the code on 29-10-2026. Each item breaks a rule above. Fix the code, no
    for a list row, `›` for a fold or a link.
 5. **A duplicated comment** at the top of `styles.css` about tabular digits (two versions of the same rule).
 6. **The booth** in the explainer is drawn two ways (Parts 1 and 2). It is a design decision still open (STYLE.md §9).
-7. **Three looks for one list row** (`.rank-row` + `.panel` in Leis, `vp-initiative-card` in Iniciativas, `vp-vote-card` in Votações): now `vp-list-row`. The cards stay for detail headings, home, search and party pages, which may move later.
+
+7. **Three looks for one list row** (`.rank-row` + `.panel` in Leis, `vp-initiative-card` in Iniciativas, `vp-vote-card` in Votações): now `vp-list-row`. The cards stay for detail headings, home, search and party pages, which may move later.
 
 ## 15. Checklist: a new page or component
 

@@ -50,6 +50,10 @@ A step that stops no longer stops the run. In order:
 A failed step is deployed with its published copy and listed in `.data-skipped.md`: the job turns red after the deploy.
 A source read from its last copy (a local run) is only a warning, until that copy is more than 7 days old (`COPY_STALE_DAYS`).
 On the daily job an unreachable site is a failed step ("site unreachable, no last copy"): its published data is kept, as above.
+A step that opens another step's raw copies (`needs` in `lib/steps.mjs`: `budget.mjs` reads the Iniciativas and
+Informação Base copies of `votes.mjs`) is not run when that step did not pass: those copies exist only when it downloaded
+in this run. Its published data is kept and the list says "not run: votes.mjs kept yesterday's data"; the autofix job
+leaves it alone (nothing to fix), and it runs again in the next run in which `votes.mjs` passes.
 Only a required step with no published copy (a first run) or the checks after the steps (one legislature, every
 value backed by a receipt) stop the data step; the job then still deploys the code, with the committed data.
 
