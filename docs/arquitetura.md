@@ -153,7 +153,8 @@ to cite it). Tests: `tools/test/prerender.test.mjs`.
 
 **Resumos per shard.** The AI summaries (`data/resumos.json`, 6 MB) are not read whole by the pages: `tools/slices.mjs` cuts them in the web build into `data/resumos/<NN>.json` (NN = initiative id % 64), and `ResumosService.for$(iniId)` fetches only that shard (a few KB), cached per shard. `ng serve` has no shards, so a 404 falls back to the full file.
 
-**What a screen loads first (WP10).** Three screens fetch their big file only when it is needed. **/procurar**: `parties.json` only; `votes.json` (4.7 MB) and `deputies.json` come on the reader's own focus of the field, a first character or a chosen theme (the automatic focus on arrival does not count); the company index, `tutelas.json` and `influencia.json` still wait for 3 characters or a NIF. **/seguir**: the company-name index (~1 MB) is fetched only when a followed entity has a contract published after the last visit; with no follows it is never requested. **/entidades**: the 40 KB head (`entidades-top.json`) paints the page; `entidades-lista.json` (5 MB) follows only on a search or filter, on «Ver mais» past the head's rows, or when the CSV asks (`wantFull`). Measured by `npm run smoke`: procurar before typing 0.12 MB, entidades before any filter 0.23 MB.
+**What a screen loads first (WP10).** Three screens fetch their big file only when it is needed. **/procurar**: `parties.json` only; `votes.json` (4.7 MB) and `deputies.json` come on the reader's own focus of the field, a first character or a chosen theme (the automatic focus on arrival does not count); the company index, `tutelas.json` and `influencia.json` still wait for 3 characters or a NIF. **/seguir**: the company-name index (~1 MB) is fetched only when a followed entity has a contract published after the last visit; with no follows it is never requested. **/entidades**: the 40 KB head (`entidades-top.json`) paints the page; `entidades-lista.json` (5 MB) follows only on a search or filter, on «Ver mais» past the head's rows, or when the CSV asks (`wantFull`). **CSV (WP12).** `web/src/app/core/csv.ts` builds every spreadsheet (BOM, `;`, `
+`, quoted cells, decimal comma) and is pure, so `tools/test/csv.test.mjs` tests it under Node; the five screens (`painel`, `ministerios`, `categorias`, `municipios`, `entidades`, `entity`, `budget`) only map their filtered rows to columns and hand over their `sources[]`. The Agenda's rules file (`painel/agenda.rules.ts`) keeps its column list and the `.ics`. Measured by `npm run smoke`: procurar before typing 0.12 MB, entidades before any filter 0.23 MB.
 
 ### Design rules
 
@@ -260,7 +261,7 @@ are its short summary. Where they differ, design.md wins.
     `/ministerios`, `/categorias`, `/empresas`, `/municipios`, `/agenda`) redirect to the open row, and `/barometro/b1` to
     `/concorrencia/b1`. The sitemap lists the four pages and the prerendered `/entidade/:nif` only: no HTML is written for the
     figure and contract pages (this replaces rule 20's "own page" and rule 25's "also has its own page" for Finanças). The Agenda is Oportunidades' list: with a district chosen it lists every
-    contract of that district, with CSV and `.ics`.
+    contract of that district, with CSV (also on a phone) and `.ics`.
 
 ---
 

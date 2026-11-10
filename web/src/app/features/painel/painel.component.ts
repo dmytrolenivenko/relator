@@ -18,6 +18,7 @@ import { AgendaShard } from '../../core/models/derived.models';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
+import { AnalyticsService } from '../../core/analytics.service';
 import { END_NOTE, ExportRow, downloadCalendar, downloadCsv } from './agenda.rules';
 import { ConcursosService } from '../../core/concursos.service';
 import { Tender } from '../../core/models/concursos.models';
@@ -26,7 +27,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { TENDER_NOTE, TENDER_ORDERS, TenderOrder, dayLong, daysWord, sortTenders, stillOpen, timeLeft, todayIso } from './concursos.rules';
 import { LIST_PAGE } from '../../core/list-page';
-import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn } from '../../core/themes';
+import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn, themeOf } from '../../core/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
@@ -162,7 +163,7 @@ interface ContractRow {
           @if (listFiltered() || anyFilter() || (themeOn() && !themeFixed())) { <button type="button" class="reset" (click)="clearAll()">Limpar</button> }
         </vp-filter-sheet></div>
         <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
-          @if (listRows().length && !phone) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
+          @if (listRows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
           <vp-info label="Sobre esta lista">@if (full()) { Todos os contratos de {{ dLabel() }} com fim previsto até {{ monthLabel(f.months[f.months.length - 1]) }} e sem contrato seguinte registado. } @else { Os {{ nf(bigCount()) }} maiores contratos do país. Escolha um distrito para ver todos os seus contratos, com o objeto de cada um e o calendário. } {{ endNote }}</vp-info></p>
         @if (shardLoading()) { <p class="hint" data-loading>A carregar os contratos de {{ dLabel() }}…</p> }
         @if (themeOn()) { <p class="hint th-note">Só os compradores dos ministérios deste tema, pelo NIF (SIOE). Os gráficos e os totais do mercado não dizem quem comprou, por isso não aparecem com um tema.</p> }
@@ -371,6 +372,7 @@ interface ContractRow {
 export class PainelComponent {
   private readonly derived = inject(DerivedService);
   private readonly router = inject(Router);
+  private readonly analytics = inject(AnalyticsService);
   private readonly route = inject(ActivatedRoute);
   readonly follow = inject(FollowService);
   readonly nf = nf;
@@ -753,8 +755,16 @@ export class PainelComponent {
     return this.listRows().map(r => ({ id: r.id, end: r.endIso, euros: r.e, buyer: r.buyer, buyerNif: r.buyerNif, holders: r.holder + (r.more ? ` e mais ${r.more}` : ''),
       cpv: r.cpv, category: r.cat, kind: this.file()?.kinds[r.k] ?? '', object: r.obj, url: BASE_URL(r.id) }));
   }
+  /** What the list is narrowed by, in words, for the file's header lines. */
+  private csvFilters(): string[] {
+    const t = this.themeF();
+    return [this.dLabel() && `Distrito: ${this.dLabel()}`, this.cLabel() && `Categoria: ${this.cLabel()}`, this.k() >= 0 && `Atribuição: ${this.kindName(this.k())}`, this.m() && `Termina em ${monthLabel(this.m())}`, themeFilterOn(t) && `Tema: ${themeOf(t.theme!).label}`, this.q().q.trim() && `Pesquisa: ${this.q().q.trim()}`].filter((x): x is string => !!x);
+  }
   private stem(): string { return [this.d() || 'portugal', this.c()].filter(Boolean).join('-'); }
-  csv(): void { downloadCsv(this.exportRows(), this.stem()); }
+  csv(): void {
+    downloadCsv(this.exportRows(), { url: this.router.url, filters: this.csvFilters(), sources: this.file()?.sources ?? [] });
+    this.analytics.event('download', { path: '/mercado' });
+  }
   ics(): void { downloadCalendar(this.exportRows(), this.stem(), eurS); }
   readonly listEuros = computed(() => this.listRows().reduce((t, r) => t + r.e, 0));
 

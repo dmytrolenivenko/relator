@@ -8,6 +8,8 @@ import { InfoComponent } from '../../core/info.component';
 import { fold } from '../../core/text';
 import { combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
+import { BASE_URL } from '../financas/fin-format';
 import { DerivedService } from '../../core/derived.service';
 import { FollowService } from '../../core/follow.service';
 import { ContractRow, Counterpart, Entity, EntityFunds, EntityShard, FundsTiming, GroundsView, PrrProject, Rule, SideView, TerminatedView } from '../../core/models/derived.models';
@@ -479,6 +481,26 @@ export class EntityComponent {
     const text = this.cite();
     if (!text) return;
     navigator.clipboard?.writeText(text).then(() => this.copied.set(true), () => { /* blocked: the text is on screen to copy by hand */ });
+  }
+
+  /** The open side's lists as one spreadsheet (a «Lista» column tells them apart), with the entity, the side and the sources in its header. */
+  csv(): void {
+    const e = this.entity(), sh = this.shard(), v = this.view(), side = this.side();
+    if (!e || !sh || !v || !side) return;
+    const rows: (string | number)[][] = [
+      ...v.counterparts.filter(c => !c.removed).map(c => ['Contrapartes', c.nif ?? '', c.name ?? '', c.contracts, c.euros, '', '', '', '']),
+      ...v.biggest.map(c => ['Maiores contratos', c.counterpart.nif ?? '', c.objectOmitted ? 'Objeto omitido (dados pessoais)' : c.object ?? '', 1, c.euros, c.date ?? '', c.procedure, c.cpv8 ? `${c.cpv8} ${c.cpvName ?? ''}`.trim() : '', c.url]),
+      ...(v.ending?.rows ?? []).map(r => ['A terminar', r.other[0], r.object === 0 ? 'Objeto omitido (dados pessoais)' : r.object ?? '', 1, r.euros, r.end, this.kindLabel(r.kind), '', BASE_URL(r.id)]),
+      ...(v.topCategories?.rows ?? []).map(c => ['Mercados', c.division, c.name, c.contracts, c.euros, '', '', '', ''])
+    ];
+    downloadCsv({
+      screen: `${e.name} (NIF ${e.nif})`, url: `/entidade/${e.nif}${side ? '?lado=' + SIDE_PARAM[side] : ''}`,
+      filters: [`Entidade: ${e.name} (NIF ${e.nif})`, `Lado: ${side === 'buyer' ? 'compra' : 'vende'}`, `Período: ${this.period()}`],
+      sources: e.sources.map(id => sh.sources.find(x => x.id === id)).filter(x => !!x),
+      head: ['Lista', 'NIF', 'Nome ou objeto', 'Contratos', 'Valor (€)', 'Data', 'Procedimento', 'Código CPV', 'Portal BASE'],
+      rows
+    });
+    this.analytics.event('download', { path: this.path() });
   }
 
   /** The entity's own record, cut from the shard in the browser: what the page shows, each list with its receipt, the data day and the licence. */

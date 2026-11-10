@@ -746,6 +746,9 @@ button.ask-head:hover .ask-q { text-decoration: underline; text-underline-offset
 .hits { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 14px; color: var(--muted); }
 .hits b { color: var(--ink); font-size: 18px; font-weight: 600; }
 .hits .link { font: 600 14px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+/* A phone's thumb: the button over a list (CSV, close) is a 44px target. */
+@media (max-width: 560px) { .hits .link { min-height: 44px; } }
+.hits .link:disabled { color: var(--muted); cursor: progress; text-decoration: none; }
 /* Money and shares in the chart summaries: no tabular digits (in this font they widen the comma: "2 , 2 mil M€"). */
 .wk-when b, .wk-n, .wk-tile b { font-variant-numeric: normal; }
 

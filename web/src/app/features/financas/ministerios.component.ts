@@ -8,6 +8,8 @@ import { pageTitle } from '../../core/page-title';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { sourceKey } from '../../core/provenance/provenance.service';
 import { fold } from '../../core/text';
+import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
 import { nf } from '../barometro/barometro.util';
 import { ContractsFlowComponent } from './contracts-flow.component';
 import { CONTRATOS_TABS, FinHeadComponent } from './fin-head.component';
@@ -17,7 +19,7 @@ import { FinNextComponent } from './fin-next.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { base, baseEuros, eurS } from './fin-format';
 import { LIST_PAGE } from '../../core/list-page';
-import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, areaTheme, filterAreas, matchesMinistry, ministryArea, themeFilterOn } from '../../core/themes';
+import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, areaTheme, filterAreas, matchesMinistry, ministryArea, themeFilterOn, themeOf } from '../../core/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
@@ -96,7 +98,7 @@ import { SwitchComponent } from '../../shared/switch.component';
               </label>
               @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
             </vp-filter-sheet></div>
-            <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" /> · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }</p>
+            <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" /> · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }@if (rows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }</p>
             @if (sort() === 'valor') {
               <ul class="wk-legend"><li><i class="sz"></i>Com concurso ou outro procedimento</li><li><i class="dir"></i>Sem concurso (ajuste direto)</li><li><i class="fw"></i>Ao abrigo de acordo-quadro</li></ul>
             }
@@ -276,6 +278,19 @@ export class MinisteriosComponent {
   reset(): void {
     const q = this.clear();
     void this.router.navigate([], { queryParams: { ...q, ...(this.themeOn() && !this.themeFixed() ? themeQuery(NO_THEME_FILTER, false) : {}) }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  private readonly analytics = inject(AnalyticsService);
+  /** Every row as filtered (not only the page shown), with the filters and the sources in the file's header. */
+  csv(): void {
+    const f = this.file(), t = this.themeF();
+    if (!f) return;
+    downloadCsv({
+      screen: 'Contratos · Ministérios', url: this.router.url, sources: f.sources,
+      filters: [`Governo: ${this.regionLabel()}`, `Ano: ${f.year}`, this.q().trim() && `Pesquisa: ${this.q().trim()}`, this.size() && `Tamanho: ${this.size()} ou mais contratos`, themeFilterOn(t) && `Tema: ${themeOf(t.theme!).label}`, `Ordem: ${this.sortLabel()}`].filter((x): x is string => !!x),
+      head: ['Ministério', 'Contratos', 'Valor (€)', 'Contratos sem concurso', 'Valor sem concurso (€)', 'Valor acrescentado depois de assinar (€)', 'Organismos'],
+      rows: this.rows().map(m => { const y = this.head(m); return [m.name, y.contracts, y.euros, y.direct, y.directEuros, m.rises.exceedsEuros, y.bodies]; })
+    });
+    this.analytics.event('download', { path: '/contratos' });
   }
   readonly sortLabel = computed(() => 'por ' + this.sorts.find(o => o.key === this.sort())!.label.toLowerCase());
   readonly eur = eurS;

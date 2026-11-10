@@ -13,6 +13,8 @@ import { InfoComponent } from '../../core/info.component';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { norm } from '../../shared/viz/viz.util';
 import { fold } from '../../core/text';
+import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
 import { dec, nf, ptDate } from '../barometro/barometro.util';
 import { eurS } from './fin-format';
 import { FinHeadComponent } from './fin-head.component';
@@ -144,7 +146,7 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
           @if (needsFull()) {
             <p class="hits" role="status" data-loading>A carregar a lista completa…</p>
           } @else {
-          <p class="hits" role="status"><b>{{ nf(total()) }}</b> {{ total() === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(allCount()) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} {{ topWords() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
+          <p class="hits" role="status"><b>{{ nf(total()) }}</b> {{ total() === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(allCount()) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} {{ topWords() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />@if (total()) { · <button type="button" class="link" [disabled]="csvPending()" (click)="csv()">{{ csvPending() ? 'A preparar…' : 'Folha de cálculo (CSV)' }}</button> }
             <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos ou 1 M€ em contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida; cada linha abre-se aqui e o nome leva à página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
           }
           @if (themeOn()) { <p class="hint th-note">Só organismos públicos: um fornecedor não tem ministério nos ficheiros oficiais, e é o ministério (SIOE) que dá o tema.</p> }
@@ -335,6 +337,29 @@ export class EntidadesComponent {
   private readonly fundos = toSignal(this.derived.fundos$);
   /** The full list (~5 MB) is fetched only when something needs it: a search or filter (needsFull), «Ver mais» past the head's rows, or the CSV (WP12 sets this). */
   readonly wantFull = signal(false);
+  private readonly analytics = inject(AnalyticsService);
+  /** The CSV was asked for while only the head is loaded: it goes out when the full list arrives. */
+  readonly csvPending = signal(false);
+  csv(): void { this.csvPending.set(true); this.wantFull.set(true); }
+  private readonly csvEffect = effect(() => {
+    if (!this.csvPending() || this.head() || this.needsFull() || !this.fullFile()) return;
+    untracked(() => { this.csvPending.set(false); this.writeCsv(); });
+  });
+  /** Every name as filtered (not only the rows shown), with the filters and the sources in the file's header. */
+  private writeCsv(): void {
+    const d = this.data(), ro = this.orderLabel();
+    if (!d) return;
+    const n = (v: number | undefined): string | number => v === undefined || v < 0 ? '' : v;
+    const papel = this.papeis.find(p => p.key === this.papelSel())!.label;
+    const th = this.themeOn() ? themeFilterLabel(this.themeF()) : null;
+    downloadCsv({
+      screen: 'Entidades', url: this.router.url, sources: d.sources,
+      filters: [`Mostrar: ${papel}`, this.q() && `Pesquisa: ${this.q()}`, this.minSel() >= 0 && `Ministério: ${d.ministries[this.minSel()]}`, this.unitSel() === -2 ? 'Tipo de unidade: fora do SIOE' : this.unitSel() >= 0 && `Tipo de unidade: ${d.units[this.unitSel()]}`, th && `Tema: ${th}`, this.subsetN() && `Os ${this.subsetN()} maiores`, `Ordem: por ${ro}`].filter((x): x is string => !!x),
+      head: ['NIF', 'Nome', 'Tipo de unidade', 'Ministério', 'Contratos como comprador', 'Valor comprado (€)', 'Contratos como vendedor', 'Valor vendido (€)', 'Comprador: sem concurso (%)', 'Vendedor: sem concurso (%)', 'Fundos europeus pagos (€)', 'Fundos europeus comprometidos (€)'],
+      rows: this.listed().map(r => [r[0], r[1], r[10] >= 0 ? d.units[r[10]] : '', r[9] >= 0 ? d.ministries[r[9]] : '', r[2], r[3], r[4], r[5], n(r[6]), n(r[7]), r[11] ?? 0, r[12] ?? 0])
+    });
+    this.analytics.event('download', { path: '/entidades' });
+  }
   private readonly fullFile = toSignal(toObservable(this.wantFull).pipe(
     filter(Boolean), take(1), switchMap(() => this.derived.entidadesLista$)));
   private readonly wantFullEffect = effect(() => {

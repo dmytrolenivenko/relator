@@ -6,6 +6,8 @@ import { DerivedService } from '../../core/derived.service';
 import { Municipio } from '../../core/models/derived.models';
 import { noIndex } from '../../core/page-title';
 import { InfoComponent } from '../../core/info.component';
+import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
 import { fold } from '../../core/text';
 import { eurM, nf } from '../barometro/barometro.util';
 import { eurS } from '../financas/fin-format';
@@ -74,7 +76,7 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
             <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
             @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
           </vp-filter-sheet></div>
-          <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'município' : 'municípios' }}@if (filtered()) { de {{ nf(rows().length) }} }@if (subset(); as sub) { · {{ sub.label }} }
+          <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'município' : 'municípios' }}@if (filtered()) { de {{ nf(rows().length) }} }@if (subset(); as sub) { · {{ sub.label }} }@if (shown().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
             <vp-info label="Sobre esta lista">Os contratos que cada município celebrou em 2025 e 2026 no Portal BASE. A barra mede a ordem escolhida e cada linha abre o município.</vp-info></p>
           <ol class="orows muns">
             @for (r of visible(); track r.m.nif) {
@@ -145,6 +147,19 @@ export class MunicipiosComponent {
   /** The search, in the address (?q=, as Entidades): read on every change (Back, a pasted link), not once. */
   readonly query = toSignal(this.route.queryParamMap.pipe(map(p => p.get('q') ?? '')), { initialValue: this.route.snapshot.queryParamMap.get('q') ?? '' });
   setQuery(v: string): void { void this.router.navigate([], { queryParams: { q: v.trim() ? v : null }, queryParamsHandling: 'merge', replaceUrl: true }); }
+  private readonly analytics = inject(AnalyticsService);
+  /** Every município as filtered (not only the rows shown), with the filters and the sources in the file's header. */
+  csv(): void {
+    const f = this.file();
+    if (!f) return;
+    downloadCsv({
+      screen: 'Contratos · Municípios', url: this.router.url, sources: f.sources,
+      filters: [this.query().trim() && `Pesquisa: ${this.query().trim()}`, this.subset() && `Conjunto: ${this.subset()!.label}`, `Ordem: ${this.orders.find(o => o.key === this.order())!.label.toLowerCase()}`].filter((x): x is string => !!x),
+      head: ['Município', 'NIF', 'Contratos', 'Valor (€)'],
+      rows: this.shown().map(r => [r.m.name, r.m.nif, r.m.contracts, r.m.euros])
+    });
+    this.analytics.event('download', { path: '/contratos' });
+  }
   readonly rows = computed(() => [...(this.file()?.municipios ?? [])].sort((a, b) => fold(place(a.name)).localeCompare(fold(place(b.name)), 'pt')));
 
   readonly total = computed(() => (this.file()?.municipios ?? []).reduce((t, m) => t + m.euros, 0));

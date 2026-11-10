@@ -923,7 +923,7 @@ const FLOW = {
    "t": "empresas · entity · search",
    "s": "Dinheiro screens + feedback box",
    "src": "web/src/app/features/entity/entity.component.ts:505",
-   "tip": "<p>Company and body pages read the derived shards; the search counts a result by NIF only. They call <code>analytics.event('view' | 'search' | 'download' | 'claim')</code> and send the visitor's feedback line with <code>analytics.feedback(path, text)</code>. This is the return loop to the Worker.</p>",
+   "tip": "<p>Company and body pages read the derived shards; the search counts a result by NIF only. They call <code>analytics.event('view' | 'search' | 'download' | 'claim')</code> (<code>download</code> is a JSON or a CSV file) and send the visitor's feedback line with <code>analytics.feedback(path, text)</code>. This is the return loop to the Worker.</p>",
    "links": [
     [
      "Dinheiro flow",

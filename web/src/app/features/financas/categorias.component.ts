@@ -12,6 +12,8 @@ import { fold } from '../../core/text';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode } from '../../shared/viz/flow.component';
 import { norm } from '../../shared/viz/viz.util';
+import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
 import { nf } from '../barometro/barometro.util';
 import { CategoryDetailComponent } from './category-detail.component';
 import { CONTRATOS_TABS, FinHeadComponent } from './fin-head.component';
@@ -96,6 +98,7 @@ import { SwitchComponent } from '../../shared/switch.component';
           <p class="hits" role="status">
             <b>{{ ranked().length }}</b> {{ ranked().length === 1 ? 'categoria' : 'categorias' }}@if (filtered()) { de {{ d.markets.length }} } · por {{ lens().label.toLowerCase() }}@if (subset(); as sub) { · {{ sub.label }} }
             @if (opened() && !phone) { · <button type="button" class="link" (click)="toggle(opened()!)">Fechar a categoria aberta</button> }
+            @if (ranked().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
           </p>
           <ol class="orows cats">
             @for (r of shown(); track r.m.code) {
@@ -168,6 +171,20 @@ export class CategoriasComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly derived = inject(DerivedService);
   readonly all = signal(false);
+  private readonly analytics = inject(AnalyticsService);
+  /** Every category as filtered (not only the rows shown), with the filters and the sources in the file's header. */
+  csv(): void {
+    const f = this.file(), d = this.data();
+    if (!f || !d) return;
+    const n = (v: number | null | undefined): string | number => v === null || v === undefined ? '' : v;
+    downloadCsv({
+      screen: 'Contratos · Categorias', url: this.router.url, sources: f.sources,
+      filters: [`Ano: ${d.nation.year}`, `Medido por: ${this.lens().label.toLowerCase()}`, this.q().trim() && `Pesquisa: ${this.q().trim()}`, this.size() && `Tamanho: ${this.size()} ou mais contratos`, this.subset() && `Conjunto: ${this.subset()!.label}`, `Ordem: ${this.dir() === 'asc' ? 'menor primeiro' : 'maior primeiro'}`].filter((x): x is string => !!x),
+      head: ['Código CPV', 'Categoria', 'Contratos', 'Valor (€)', '% do valor de todos os contratos', 'Crescimento face ao ano anterior (%)', 'Valor sem concurso (€)', 'Contratos com um só concorrente (%)', 'Valor acrescentado depois de assinar (%)'],
+      rows: this.ranked().map(r => [r.m.code, r.m.name, r.m.y.contracts, r.m.euros, n(r.m.ofTotal), n(r.m.growth), n(r.m.directEuros), n(r.m.single?.pct), n(r.m.rises)])
+    });
+    this.analytics.event('download', { path: '/contratos' });
+  }
   /** A phone gets a shorter search placeholder (the long one is cut mid-word). */
   readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   /** Narrowing the list: by size (contracts in the year) and by direction; the lens and the opened row live in the address. */

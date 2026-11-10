@@ -777,7 +777,7 @@ const FLOW = {
    "row": 0,
    "t": "budget.component.ts",
    "s": "/orcamento · areas, execution, votes, amendments",
-   "tip": "<p>The State Budget page: each area's approved and spent money, monthly execution, how each party voted the budget (<code>vp-vote-bar<\/code>, with the seats of the day) and, in the same fold, <code>budget-amendments.component.ts<\/code>: a row per party with its vote and its amendments, which opens them one by one with their votes (the ones not approved loaded on request); then the year's Conta Geral. Ministry totals come from <code>tutelas.json<\/code>.<\/p>",
+   "tip": "<p>The State Budget page: each area's approved and spent money, monthly execution, how each party voted the budget (<code>vp-vote-bar<\/code>, with the seats of the day) and, in the same fold, <code>budget-amendments.component.ts<\/code>: a row per party with its vote and its amendments, which opens them one by one with their votes (the ones not approved loaded on request); then the year's Conta Geral. Ministry totals come from <code>tutelas.json<\/code>. «Folha de cálculo (CSV)»: the areas table of the chosen year (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p>",
    "end": true,
    "src": "web/src/app/features/budget/budget.component.ts:63",
    "change": "changed"
@@ -799,7 +799,7 @@ const FLOW = {
    "row": 4,
    "t": "contratos.component.ts",
    "s": "/contratos · 3 tabs (?lista=)",
-   "tip": "<p>Three tabs on one page: Ministérios (<code>ministerios.component.ts<\/code>, <code>tutelas.json<\/code>: «Quem contrata com quem» then one list of the ministries, each row with its split bar; the separate bar chart was folded into that list on 9 Nov 2026), Categorias (<code>categorias.component.ts<\/code>, <code>categorias.json<\/code> + <code>barometro.json<\/code>) and Municípios (<code>municipios.component.ts<\/code>, <code>municipios.json<\/code>). The old tab ?lista=empresas is now /entidades; <code>/ministerios<\/code>, <code>/categorias<\/code>, <code>/categoria/:cpv<\/code>, <code>/municipios<\/code> and <code>/municipio/:nif<\/code> redirect here.<\/p>",
+   "tip": "<p>Three tabs on one page: Ministérios (<code>ministerios.component.ts<\/code>, <code>tutelas.json<\/code>: «Quem contrata com quem» then one list of the ministries, each row with its split bar; the separate bar chart was folded into that list on 9 Nov 2026), Categorias (<code>categorias.component.ts<\/code>, <code>categorias.json<\/code> + <code>barometro.json<\/code>) and Municípios (<code>municipios.component.ts<\/code>, <code>municipios.json<\/code>). The old tab ?lista=empresas is now /entidades; <code>/ministerios<\/code>, <code>/categorias<\/code>, <code>/categoria/:cpv<\/code>, <code>/municipios<\/code> and <code>/municipio/:nif<\/code> redirect here. «Folha de cálculo (CSV)»: on each tab, every row as filtered (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p>",
    "src": "web/src/app/features/financas/contratos.component.ts:28",
    "change": "changed"
   },
@@ -810,7 +810,7 @@ const FLOW = {
    "row": 6,
    "t": "entidades.component.ts",
    "s": "/entidades · sortable list · Recebem fundos",
-   "tip": "<p>Every entity with a page, sortable and filterable by role (compram, vendem, recebem fundos), type, ministry and unit. It paints from <code>entidades-top.json<\/code> and swaps to the full <code>entidades-lista.json<\/code> when that arrives; the EU-funds role takes its key numbers from <code>fundos.json<\/code>. Three levels (9 Nov): a row opens in place (<code>entidade-open.component.ts<\/code>, <code>?abrir=<\/code>: its facts from the list's row, then the 3 it deals with most and its 3 biggest contracts from the entity's shard, fetched on open), and its name leads to <code>/entidade/:nif<\/code>.<\/p>",
+   "tip": "<p>Every entity with a page, sortable and filterable by role (compram, vendem, recebem fundos), type, ministry and unit. It paints from <code>entidades-top.json<\/code> and swaps to the full <code>entidades-lista.json<\/code> when that arrives; the EU-funds role takes its key numbers from <code>fundos.json<\/code>. Three levels (9 Nov): a row opens in place (<code>entidade-open.component.ts<\/code>, <code>?abrir=<\/code>: its facts from the list's row, then the 3 it deals with most and its 3 biggest contracts from the entity's shard, fetched on open), and its name leads to <code>/entidade/:nif<\/code>. «Folha de cálculo (CSV)»: every name as filtered; the full list is fetched on the click (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p>",
    "src": "web/src/app/features/financas/entidades.component.ts:284",
    "change": "changed"
   },
@@ -821,7 +821,7 @@ const FLOW = {
    "row": 8,
    "t": "entity.component.ts",
    "s": "/entidade/:nif · one body or company",
-   "tip": "<p>Loads one shard (<code>entidades/&lt;NNN&gt;.json<\/code>) and shows that entity: totals, partners, markets, contracts with their last modification and framework name, the tender documents, the EU funds with project dates. \"Seguir\" stores the NIF in <code>localStorage<\/code> (<code>follow.service.ts<\/code>), never on a server.<\/p><p>Reports <code>view<\/code>, <code>download<\/code>, <code>feedback<\/code> and <code>claim<\/code> events to the Worker (<code>/api/event<\/code>): see <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
+   "tip": "<p>Loads one shard (<code>entidades/&lt;NNN&gt;.json<\/code>) and shows that entity: totals, partners, markets, contracts with their last modification and framework name, the tender documents, the EU funds with project dates. \"Seguir\" stores the NIF in <code>localStorage<\/code> (<code>follow.service.ts<\/code>), never on a server. Beside «Descarregar JSON», «Folha de cálculo (CSV)»: the open side's lists in one table (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p><p>Reports <code>view<\/code>, <code>download<\/code>, <code>feedback<\/code> and <code>claim<\/code> events to the Worker (<code>/api/event<\/code>): see <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
    "src": "web/src/app/features/entity/entity.component.ts:63"
   },
   {
@@ -852,7 +852,7 @@ const FLOW = {
    "row": 15,
    "t": "painel.component.ts",
    "s": "/mercado · Agenda + open tenders",
-   "tip": "<p>One panel whose four charts cross-filter each other (<code>painel.json<\/code>), the contracts ending soon per district (<code>agenda/&lt;slug&gt;.json<\/code>, loaded on demand) and the open tenders with days for proposals against the buyer's and the country's median (<code>concursos.json<\/code>). Rules shown on screen live in <code>agenda.rules.ts<\/code> and <code>concursos.rules.ts<\/code>. <code>/agenda<\/code> redirects to <code>/mercado#contratos<\/code>. An opened contract leads to its page, <code>/contrato/:id<\/code>.<\/p>",
+   "tip": "<p>One panel whose four charts cross-filter each other (<code>painel.json<\/code>), the contracts ending soon per district (<code>agenda/&lt;slug&gt;.json<\/code>, loaded on demand) and the open tenders with days for proposals against the buyer's and the country's median (<code>concursos.json<\/code>). Rules shown on screen live in <code>agenda.rules.ts<\/code> and <code>concursos.rules.ts<\/code>. <code>/agenda<\/code> redirects to <code>/mercado#contratos<\/code>. An opened contract leads to its page, <code>/contrato/:id<\/code>. «Folha de cálculo (CSV)»: the list as filtered, phone too (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p>",
    "src": "web/src/app/features/painel/painel.component.ts:377",
    "change": "changed"
   },

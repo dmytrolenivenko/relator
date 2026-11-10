@@ -2,6 +2,8 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
 import { BudgetService } from '../../core/budget.service';
 import { AmendmentsService } from '../../core/amendments.service';
 import { DerivedService } from '../../core/derived.service';
@@ -176,6 +178,20 @@ export class BudgetComponent {
       };
     }).sort((a, b) => b.plan - a.plan);
   });
+
+  private readonly analytics = inject(AnalyticsService);
+  /** The areas table of the chosen year as it is shown (the theme filter and the month applied), with the filters and the sources in the file's header. */
+  csv(): void {
+    const f = this.file(), y = this.y();
+    if (!f || !y) return;
+    downloadCsv({
+      screen: `Orçamento do Estado ${y.year}`, url: this.router.url, sources: f.sources,
+      filters: [`Ano: ${y.year}`, this.until() && `Gasto até ${this.until()}`, this.themeOn() && `Tema: ${themeFilterLabel(this.themeF())}`].filter((x): x is string => !!x),
+      head: ['Código COFOG', 'Área', 'Aprovado (€)', 'Gasto (€)', 'Gasto (% do aprovado)'],
+      rows: this.rows().map(r => [r.code, r.name, r.plan, r.spent ?? '', r.pct ?? ''])
+    });
+    this.analytics.event('download', { path: '/orcamento' });
+  }
 
   /** One name per area on this page, the short one every Finanças screen uses (AREA_SHORT); the official one only behind its (i). */
   areaName(code: string, official: string): string { return AREA_SHORT[code] ?? sentence(official); }

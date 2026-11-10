@@ -232,6 +232,7 @@
     <div class="block">
       <h2>Descarregar</h2>
       <button type="button" class="btn" (click)="download()">Descarregar JSON</button>
+      @if (view()) { <button type="button" class="btn" (click)="csv()">Folha de cálculo (CSV)</button> }
     </div>
 
     <p class="small">Pode pedir a remoção desta página: escreva-nos em <a [href]="'mailto:' + contact">{{ contact }}</a>. <a routerLink="/privacidade">Privacidade</a></p>
