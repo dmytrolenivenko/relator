@@ -151,6 +151,8 @@ the generic site text and no canonical tag. Cloudflare's Free plan takes 20,000 
 19,500** (`FILE_LIMIT`); on Paid, raise `ENTITY_PAGES` toward every entity. It also writes `/llms.txt` (what Relator is, how
 to cite it). Tests: `tools/test/prerender.test.mjs`.
 
+**Resumos per shard.** The AI summaries (`data/resumos.json`, 6 MB) are not read whole by the pages: `tools/slices.mjs` cuts them in the web build into `data/resumos/<NN>.json` (NN = initiative id % 64), and `ResumosService.for$(iniId)` fetches only that shard (a few KB), cached per shard. `ng serve` has no shards, so a 404 falls back to the full file.
+
 ### Design rules
 
 The site must look the same everywhere. **The design system is owned by [`design.md`](design.md)**: principles,

@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { ResumosService } from '../../core/resumos.service';
 import { PercursoService } from '../../core/percurso.service';
@@ -104,7 +105,10 @@ export class ListRowOpenComponent {
   readonly parties = input<string[]>([]);
 
   private readonly percurso = toSignal(inject(PercursoService).optional$, { initialValue: null });
-  private readonly resumos = toSignal(inject(ResumosService).optional$, { initialValue: null });
+  private readonly resumosService = inject(ResumosService);
+  private readonly resumos = toSignal(
+    toObservable(computed(() => { const o = this.row().open; return o.kind === 'initiative' ? String(o.iniId) : ''; }))
+      .pipe(switchMap(id => this.resumosService.for$(id))), { initialValue: null });
 
   /**
    * The three steps of the route to show; empty until percurso.json is in, when it has no entry for this initiative, or for a row that is
