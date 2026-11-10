@@ -893,6 +893,14 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
   - toggles use `aria-pressed`;
   - tabs read as one control with one choice;
   - the open menu, sheets and pop-ups close on Escape and on a tap outside.
+- **A list says its count aloud.** The count line of every list (`.hits`, or the `<span>` around the number and noun on Votações and
+  Iniciativas) is `role="status"` (polite live region), so a filter that changes the number is announced once. Only that part is live,
+  never the buttons beside it.
+- **A phone filter sheet takes focus.** On open, focus moves to «Feito»; on close (Feito, Escape, outside tap, Back) it returns to
+  «Filtros». `vp-filter-sheet` does it and traps Tab; Votações and Iniciativas draw their own sheet and call `sheetFocus()`
+  (`shared/sheet-focus.ts`). Closed, the sheet is `display: none`, so nothing in it can be focused.
+- **Lists are `ol`/`ul` with `li`**; a data table has `th scope` on every header cell (`col` for a column, `row` for a row name);
+  an icon-only control has a pt-PT `aria-label` (the row chevron says «Abrir: …» / «Fechar: …» and carries `aria-expanded` + `aria-controls`).
 - **Targets:** WCAG 2.2 asks for 24px; Relator gives 40–44px on a phone (§10.13).
 - **Reduced motion** switches off every animation and transition (§9).
 - **Privacy is part of the design:** the font is self-hosted, and follows of a party or a deputy stay in the browser (GDPR art. 9).
@@ -992,6 +1000,7 @@ Found in the code on 29-10-2026. Each item breaks a rule above. Fix the code, no
   - [ ] filters in a sheet;
   - [ ] opened rows as bands;
   - [ ] nothing hover-only.
+- [ ] Accessibility (§12): the count line is `role="status"`, a filter sheet moves focus in and back, headers have `scope`, icon-only controls have a name. `npm run smoke` is green.
 - [ ] Reduced motion and no JavaScript show the final state.
 - [ ] Text is pt-PT, official text is word for word, there are no claims of ours, and the page has a title and description
       (`pageTitle`, SEO).

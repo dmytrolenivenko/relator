@@ -56,7 +56,7 @@
         @if (noArea()) { <span>O Orçamento não separa este assunto.</span> }</p>
     }
     @if (rows().length) {
-      <p class="hits"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'área' : 'áreas' }} · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button></p>
+      <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'área' : 'áreas' }} · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button></p>
     }
     <ol class="orows areas" vpReveal>
       @for (r of rows(); track r.code; let i = $index) {

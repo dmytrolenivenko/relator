@@ -103,7 +103,7 @@
     </div>
 
     <p class="count" id="lista" tabindex="-1">
-      <strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}
+      <span role="status"><strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
       <vp-src [items]="shownItems()" title="Iniciativas com estes filtros" />
       <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
       @if (range()) { <span>· {{ range() }}</span> }
