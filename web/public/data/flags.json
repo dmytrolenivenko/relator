@@ -1,6 +1,25 @@
 {
-  "generatedAt": "2026-11-10T09:48:58.498Z",
+  "generatedAt": "2026-11-10T13:12:28.125Z",
   "items": [
+    {
+      "kind": "vote-gone",
+      "id": "139244",
+      "iniId": "315162",
+      "vote": "Proposta de Lei 3/XVII",
+      "date": "2025-07-16",
+      "wasDate": "2026-11-09"
+    },
+    {
+      "kind": "vote-changed",
+      "id": "193056",
+      "vote": "Projeto de Lei 539/XVII",
+      "date": "2026-10-09",
+      "wasResult": "Rejeitado",
+      "wasLine": "A Favor: 6-PSD, CH, 2-PS, L, PCP, BE, JPP\nContra:PSD, CDS-PP\nAbstenção:PS, IL",
+      "nowResult": "Rejeitado",
+      "nowLine": "A Favor: 6-PSD, CH, 2-PS, L, PCP, BE, JPP, Francisco César (PS), Paulo Moniz (PSD), Francisco Pimentel (PSD), Nuna Menezes (PSD), Emanuel Câmara (PS), Sofia Canha (PS), Pedro Coelho (PSD), Vânia Jesus (PSD), Paulo Neves (PSD)\nContra:PSD, CDS-PP\nAbstenção:PS, IL",
+      "wasDate": "2026-11-09"
+    },
     {
       "kind": "vote-changed",
       "id": "182922",

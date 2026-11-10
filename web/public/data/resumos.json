@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-10T09:48:58.169Z",
+  "generatedAt": "2026-11-10T13:12:27.806Z",
   "legislature": "XVII",
   "sources": [
     {
       "id": "ar-iniciativas:5395a1245093",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=kOxEpn8KaCO5MIXgj%2fhJqwHSwoMrJZUFViH%2bakLI44az7OGcqu0AQi3qTOIjmOWQLphKdh9Qb6ikVl6C%2fRoN9OENoROntHm7mWRH98kfv3FuPSfUoCVgDBaBaZZNASoWYlMdEF6jz1xp0oUSsCi5DHC0rb1gme0IznrsUCEj8hZXfoB56yf%2fvcP1oDedXRziIXvtuusAWnbywYax7imUo2jMNTwZmLZUOvsJMzx9K40qvr0fwyyQM8x5F1NO3%2brVKGOqmwd%2bzNitHDFmb4iVQOJs4Wag3yAxcYYzxZslGI%2bM1zq%2fzys0Wx67VIm3lezx30hnQs%2bXMZnInGpQPu4j5w%3d%3d&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=UjF%2f7dOjnwg244q5xuy8FQn0YWXUhcBJEdDy%2bb4jkJJQkMi%2bUMP02YyAdq0eS9op1csHHvdOIIVno8ijHexYP2WdEQqCa4f9YXDOT98dc3XVaPw9hI2E3APyXEoO64F9fA1InGDsHKPT2R7XzaCVjKyA1rlGmontbt61%2fogqesl7MHEmn67PAi2Q9f7%2fF8IAJit5bhRYlVLHkq3Gl8VICnoWWmsb7vYdaE45DRIjXzN9wkEHaSxxwYA34tO%2bGDdIy0jeR6ZbMHFG5AprKWlSCbWrTeqjukLqC77JSEAxDQBvhC%2b9AmrD6hG6HwtcIBnUdoh5nrDajjbLTwCPA1cVRrVeNDFgwFBMuDYBNNzLW95z4MfqKFdWYw4gv8c5gFPF&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -14,7 +14,7 @@
       "copy": "data/raw/5395a1245093-IniciativasXVII_json.txt",
       "bytes": 103056189,
       "sha256": "5395a12450935ef7f1dc58d0290606b0df984a0ac923e0135b783425a6309cff",
-      "fetchedAt": "2026-11-10T09:40:33.600Z"
+      "fetchedAt": "2026-11-10T13:08:07.003Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",
@@ -105600,16 +105600,13 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r7",
       "instruction": "Tipo de iniciativa: Proposta de Lei. Este texto tem 28 páginas (texto longo). Escreve 3 a 6 frases, no máximo 80 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-10T09:48:51.664Z",
+      "checkedAt": "2026-11-10T13:12:27.803Z",
       "failed": [
-        "7 frases (3 a 6)",
-        "nota do modelo no resumo: \"Artigo 1.º Objeto — let me write the summary directly.\"",
-        "frase sem citação: \"Quatro outras substâncias ficariam sujeitas a controlo na ta\"",
-        "frase sem citação: \"As regras para verificar a idoneidade moral e profissional d\"",
-        "frase sem citação: \"A parte das receitas de bens perdidos a favor do Estado dest\"",
-        "frase sem citação: \"As coimas graves e muito graves passariam a ser de 10% e 15%\""
+        "8 frases (3 a 6)",
+        "nota do modelo no resumo: \"Resumo:\n\nPassariam a ser acrescentadas à tabela I-A duas sub\"",
+        "frase sem citação: \"Contagem: 5 frases, cerca de 75 palavras.\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "377388": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249315a545178596d4e6c4c5449784d4451744e445a694d5330354e6a49344c54426c4e7a4a6d4e3259795a574d324d79356b62324e34&fich=b5e41bce-2104-46b1-9628-0e72f7f2ec63.docx&Inline=true",
