@@ -33,7 +33,7 @@ export function hearingRow(h: Hearing, kind: HearingKind, committees: Record<str
     title: h.who[0] ?? h.subject, more: Math.max(0, h.who.length - 1),
     sub: h.subject ? cutWords(h.subject, 120) : null,
     label: { kind: 'theme', committee: h.c ? committees[h.c] ?? null : null, ended: true },
-    num: { kind: 'count', n: h.who.length, one: government ? 'pessoa' : 'entidade', many: government ? 'pessoas' : 'entidades' },
+    num: h.who.length === 0 ? { kind: 'money', text: '—', label: 'sem nomes no ficheiro' } : { kind: 'count', n: h.who.length, one: government ? 'pessoa' : 'entidade', many: government ? 'pessoas' : 'entidades' },
     open: { kind: 'hearing', subject: h.subject, who: h.who, facts }
   };
 }

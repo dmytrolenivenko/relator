@@ -57,7 +57,8 @@ const SAME_DAY = 8;
           }
           <section aria-labelledby="h-who">
             <div class="section-head"><h2 id="h-who">{{ t().who }} <small>{{ h.who.length }}</small></h2></div>
-            <ul class="who">@for (w of h.who; track $index) { <li>{{ w }}</li> }</ul>
+            @if (h.who.length) { <ul class="who">@for (w of h.who; track $index) { <li>{{ w }}</li> }</ul> }
+            @else { <p class="note">O ficheiro oficial não diz {{ kind() === 'audiencia' ? 'quem pediu para ser recebido' : 'quem foi ouvido' }} nesta {{ kind() === 'audiencia' ? 'audiência' : 'audição' }}.</p> }
           </section>
           @if (about().length) {
             <section aria-labelledby="h-about">
@@ -142,7 +143,9 @@ export class HearingPageComponent {
     return [
       { label: 'Data', value: h.date ? ptDate(h.date) : 'A fonte não indica', text: true },
       { label: 'Comissão', value: h.c ?? 'Não indicada', text: true },
-      { label: this.t().count, value: String(h.who.length), sub: this.group() || null },
+      h.who.length
+        ? { label: this.t().count, value: String(h.who.length), sub: this.group() || null }
+        : { label: this.t().count, value: '—', sub: 'não indicado no ficheiro', text: true },
       ab.length
         ? { label: 'Sobre', value: ab.length === 1 ? `${ab[0].type} ${ab[0].number}` : `${ab.length} iniciativas`, sub: ab.length === 1 ? ab[0].stage?.label ?? null : null, text: true }
         : { label: 'Sobre', value: 'Nenhuma iniciativa citada', sub: 'no registo oficial', text: true }

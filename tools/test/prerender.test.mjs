@@ -180,6 +180,11 @@ test('an audience has its own path and official page, and says its status', () =
   assert.ok(!hearingPage({ ...audience, status: null }, 'audiencia').body.includes('Estado do pedido'), 'no status, no line');
 });
 
+test('a hearing with no names says so instead of an empty line', () => {
+  const t = text(hearingPage({ ...hearing, who: [] }, 'audicao', committees, cited).body);
+  assert.match(t, /Quem foi ouvido não indicado no ficheiro oficial/);
+});
+
 test('an organisation page says what it declares and nothing it does not', () => {
   const p = orgPage(org);
   assert.equal(p.path, '/organizacao/224574241031-77');

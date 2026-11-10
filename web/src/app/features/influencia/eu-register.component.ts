@@ -22,6 +22,8 @@ import { euRow } from './eu-row';
 import { PAGE, counted, euPt, moneyShort, nf, phoneSignal } from './influencia.util';
 
 /** "0.75" → "0,75". */
+/** A name as it sorts: the register's own spelling, but leading punctuation (one name starts with «*») does not decide the place. */
+const sortName = (n: string): string => n.replace(/^[^\p{L}\p{N}]+/u, '');
 const dec = (n: number): string => n.toLocaleString('pt-PT', { maximumFractionDigits: 2 });
 
 /**
@@ -190,7 +192,7 @@ export class EuRegisterComponent {
   readonly unit = computed(() => this.measure() === 'custos' ? 'custos' : 'pessoas');
   private value(r: EuRegistrant): number { return this.measure() === 'custos' ? (r.costs ? (r.costs.abs ?? r.costs.min ?? r.costs.max ?? 0) : 0) : (r.people ?? 0); }
   /** Organisations by the chosen measure, by amount only (R16): never by a rate. */
-  readonly ranked = computed(() => this.rows().filter(r => this.value(r) > 0).sort((a, b) => this.value(b) - this.value(a) || a.name.localeCompare(b.name, 'pt')));
+  readonly ranked = computed(() => this.rows().filter(r => this.value(r) > 0).sort((a, b) => this.value(b) - this.value(a) || sortName(a.name).localeCompare(sortName(b.name), 'pt')));
   /**
    * The chart: per category of the register, the sum of what its organisations declare (costs or people) and how many declare
    * it, the biggest sum first. A distribution, never a ranking of names (QA 30-10); the bar's colour is the type of organisation.
