@@ -3,10 +3,15 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { DerivedService } from '../../core/derived.service';
 import { pageTitle } from '../../core/page-title';
-import { CopyLinkComponent } from '../../shared/copy-link.component';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
+import { L3HeadComponent } from '../../shared/l3/l3-head.component';
+import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
-import { FIGURES, hasFigure, headline, isEmbeddable } from './barometro.figures';
+import { FIGURES, hasFigure, headline, isEmbeddable, span } from './barometro.figures';
+import { dataDay, ptDate } from './barometro.util';
+import { FigureHost } from './figure-host';
 import { FigureB1Component } from './figure-b1.component';
 import { FigureB2Component } from './figure-b2.component';
 import { FigureB3Component } from './figure-b3.component';
@@ -32,40 +37,45 @@ import { FigureB16Component } from './figure-b16.component';
 @Component({
   selector: 'vp-barometro-figure-page',
   standalone: true,
-  imports: [RouterLink, CopyLinkComponent, L3RelatedComponent, NotFoundComponent, FigureB1Component, FigureB2Component, FigureB3Component, FigureB4Component,
+  imports: [RouterLink, CheckedTagComponent, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent, NotFoundComponent, FigureB1Component, FigureB2Component, FigureB3Component, FigureB4Component,
     FigureB6Component, FigureB7Component, FigureB8Component, FigureB9Component, FigureB10Component, FigureB11Component,
     FigureB12Component, FigureB13Component, FigureB14Component, FigureB15Component, FigureB16Component],
+  providers: [FigureHost],
   template: `
     @if (!fig()) {
       <vp-not-found />
     } @else if (file()) {
       @let f = file()!;
       @if (has()) {
-        <div class="fig-page">
-          <p class="kick"><a routerLink="/concorrencia" fragment="lista">Concorrência</a> › <b>{{ fig()!.id }}</b></p>
-          @switch (fig()!.id) {
-            @case ('B1') { <vp-figure-b1 [file]="f" [page]="true" /> }
-            @case ('B2') { <vp-figure-b2 [file]="f" [page]="true" /> }
-            @case ('B3') { <vp-figure-b3 [file]="f" [page]="true" /> }
-            @case ('B4') { <vp-figure-b4 [file]="f" [page]="true" /> }
-            @case ('B6') { <vp-figure-b6 [file]="f" [page]="true" /> }
-            @case ('B7') { <vp-figure-b7 [file]="f" [page]="true" /> }
-            @case ('B8') { <vp-figure-b8 [file]="f" [page]="true" /> }
-            @case ('B9') { <vp-figure-b9 [file]="f" [page]="true" /> }
-            @case ('B10') { <vp-figure-b10 [file]="f" [page]="true" /> }
-            @case ('B11') { <vp-figure-b11 [file]="f" [page]="true" /> }
-            @case ('B12') { <vp-figure-b12 [file]="f" [page]="true" /> }
-            @case ('B13') { <vp-figure-b13 [file]="f" [page]="true" /> }
-            @case ('B14') { <vp-figure-b14 [file]="f" [page]="true" /> }
-            @case ('B15') { <vp-figure-b15 [file]="f" [page]="true" /> }
-            @case ('B16') { <vp-figure-b16 [file]="f" [page]="true" /> }
-          }
-          <p class="fig-links">
-            <vp-copy-link [path]="'/concorrencia/' + fig()!.slug" />
-            @if (embeddable()) { <a [routerLink]="['/barometro/embed', fig()!.slug]" target="_blank" rel="noopener">Incorporar noutro site ↗</a> }
-          </p>
+        <vp-l3-page>
+          <ng-container top>
+            <vp-l3-head [trail]="{ label: 'Concorrência', link: '/concorrencia' }" [kind]="fig()!.id" [title]="shown()?.heading() ?? fig()!.name"
+              [path]="'/concorrencia/' + fig()!.slug" [src]="shown()?.items() ?? []" [srcTitle]="shown()?.heading() ?? fig()!.name">
+              @if (embeddable()) { <a acts [routerLink]="['/barometro/embed', fig()!.slug]" target="_blank" rel="noopener">Incorporar noutro site ↗</a> }
+            </vp-l3-head>
+            <vp-l3-facts [facts]="facts()" />
+          </ng-container>
+            @switch (fig()!.id) {
+              @case ('B1') { <vp-figure-b1 [file]="f" [page]="true" /> }
+              @case ('B2') { <vp-figure-b2 [file]="f" [page]="true" /> }
+              @case ('B3') { <vp-figure-b3 [file]="f" [page]="true" /> }
+              @case ('B4') { <vp-figure-b4 [file]="f" [page]="true" /> }
+              @case ('B6') { <vp-figure-b6 [file]="f" [page]="true" /> }
+              @case ('B7') { <vp-figure-b7 [file]="f" [page]="true" /> }
+              @case ('B8') { <vp-figure-b8 [file]="f" [page]="true" /> }
+              @case ('B9') { <vp-figure-b9 [file]="f" [page]="true" /> }
+              @case ('B10') { <vp-figure-b10 [file]="f" [page]="true" /> }
+              @case ('B11') { <vp-figure-b11 [file]="f" [page]="true" /> }
+              @case ('B12') { <vp-figure-b12 [file]="f" [page]="true" /> }
+              @case ('B13') { <vp-figure-b13 [file]="f" [page]="true" /> }
+              @case ('B14') { <vp-figure-b14 [file]="f" [page]="true" /> }
+              @case ('B15') { <vp-figure-b15 [file]="f" [page]="true" /> }
+              @case ('B16') { <vp-figure-b16 [file]="f" [page]="true" /> }
+            }
+
           <vp-l3-related [links]="related()" />
-        </div>
+          <vp-checked [files]="[f]" />
+        </vp-l3-page>
       } @else {
         <vp-not-found />
       }
@@ -76,11 +86,7 @@ import { FigureB16Component } from './figure-b16.component';
     }
   `,
   styles: `
-    :host { display: block; }
-    .fig-page { display: grid; gap: 16px; min-width: 0; }
-    .kick { margin: 0; font-size: 13px; color: var(--muted); }
-    .kick b { color: var(--ink); font-weight: 600; }
-    .fig-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; margin: 0; font-size: 14px; font-weight: 600; }
+    :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   `
 })
 export class BarometroFigurePageComponent {
@@ -101,7 +107,21 @@ export class BarometroFigurePageComponent {
       { kicker: 'Finanças', title: 'Contratos', sub: 'Quem compra e a quem', link: '/contratos' }
     ];
   });
+  readonly shown = inject(FigureHost).shown;
   readonly embeddable = computed(() => isEmbeddable(this.fig()?.slug ?? ''));
+
+  /** The key numbers: the figure's headline, the years it covers, the day of the data. */
+  readonly facts = computed((): L3Fact[] => {
+    const f = this.file(), g = this.fig();
+    if (!f || !g) return [];
+    const it = f.items[g.id] as { years?: number[]; src: Parameters<typeof dataDay>[1] };
+    const h = headline(f, g.id), d = dataDay(f, it.src);
+    const out: L3Fact[] = [];
+    if (h) out.push({ label: h.short, value: h.big });
+    if (it.years?.length) out.push({ label: 'Anos lidos', value: span(it.years), sub: it.years.length > 1 ? `${it.years.length} anos de contratos` : null });
+    if (d) out.push({ label: 'Dados publicados', value: ptDate(d), sub: 'Portal BASE', text: true });
+    return out;
+  });
 
   private readonly title = pageTitle(
     () => this.fig() ? `${this.fig()!.name} · Concorrência` : 'Concorrência',

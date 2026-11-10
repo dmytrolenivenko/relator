@@ -15,8 +15,10 @@ import { noIndex, pageTitle } from '../../core/page-title';
 import { entityDescription } from '../../core/seo-text';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
+import { L3HeadComponent } from '../../shared/l3/l3-head.component';
+import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
 import { PickOption } from '../../shared/pick.component';
@@ -29,9 +31,6 @@ import { eurCent, eurFull, eurShort, plural, today } from './entity.format';
 import { LIST_PAGE } from '../../core/list-page';
 
 type Side = 'supplier' | 'buyer';
-/** The folded lists under the flow, one underline tab each (?ver=). */
-type Tab = 'terminar' | 'mercados' | 'sem-concurso' | 'contratos' | 'terminados' | 'fundos';
-const TAB_LABELS: Record<Tab, string> = { terminar: 'A terminar', mercados: 'Mercados', 'sem-concurso': 'Porque sem concurso', contratos: 'Maiores contratos', terminados: 'Resolvidos ou anulados', fundos: 'Fundos europeus' };
 /** The side in the address (?lado=), in the reader's words. */
 const SIDE_PARAM: Record<Side, string> = { supplier: 'fornecedor', buyer: 'comprador' };
 
@@ -58,7 +57,7 @@ interface Tile {
 @Component({
   selector: 'vp-entity',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, CopyLinkComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
+  imports: [RouterLink, NgTemplateOutlet, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
   templateUrl: './entity.component.html',
   styleUrl: './entity.component.css'
 })
@@ -134,26 +133,6 @@ export class EntityComponent {
     void this.router.navigate([], { relativeTo: this.route, queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
   }
 
-  /* ---------- the folded lists: only the tabs with data, the first one by default */
-  readonly tabs = computed((): PickOption[] => {
-    const v = this.view();
-    if (!v) return [];
-    const has: Record<Tab, boolean> = {
-      terminar: !!v.ending?.contracts,
-      mercados: !!v.topCategories?.rows?.length,
-      'sem-concurso': !!v.noTenderGrounds?.rows?.length,
-      contratos: !!v.biggest.length,
-      terminados: !!v.terminated?.contracts,
-      // D4: the company's or body's own, whichever side is shown.
-      fundos: !!(this.entity()?.funds?.prr || this.entity()?.funds?.pt2030)
-    };
-    return (Object.keys(TAB_LABELS) as Tab[]).filter(k => has[k]).map(k => ({ key: k, label: TAB_LABELS[k] }));
-  });
-  readonly tab = computed((): Tab | null => {
-    const t = this.tabs(), q = this.qp()?.get('ver');
-    return ((t.find(o => o.key === q) ?? t[0])?.key as Tab | undefined) ?? null;
-  });
-  setTab(key: string): void { this.nav({ ver: key }); }
 
   /* ---------- wording that depends on the view */
   readonly heading = computed(() => this.side() === 'supplier' ? 'Quem lhe paga' : 'A quem paga');
@@ -235,6 +214,10 @@ export class EntityComponent {
   });
   /** One receipt for the whole row of tiles: one Fontes per section head. */
   readonly tileItems = computed((): ReceiptItem[] => this.tiles().flatMap(t => t.items));
+  /** The key numbers as the L3 facts strip (the same cells, one row under the head). */
+  readonly facts = computed((): L3Fact[] => this.tiles().map(t => ({ label: t.head, value: t.big, sub: t.lines.join(' · '), info: t.info })));
+  /** The head's one Fonte: the buyer's type and every key number. */
+  headItems(e: Entity): ReceiptItem[] { return [...(e.buyerType ? this.typeItems(e) : []), ...this.tileItems()]; }
 
   /* ---------- counterparts and the lines that make the list add up */
   /** Only the non-zero closing lines, worded neutrally. */

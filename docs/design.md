@@ -742,6 +742,8 @@ built only from `shared/l3/`:
 
 A hearing's «Sobre» opens `/iniciativa/:id` (every initiative a hearing cites has one). An organisation's name and a hearing's
 names still link nowhere (§6.6). Not-found: an h1, one line and a link back to the list, with `noIndex`.
+**Second pass (10 Nov 2026):** Contrato and Orçamento: área use the shared L3 parts (head with trail, `.strip.facts`, sections, «Ligado a»); Concorrência: figura and Entidade keep their own tab-driven bodies but share the trail, the h1 size, Copiar ligação and «Ligado a». Tema is a hub (§7.6), not an L3. A list of links to pages is `.go-rows` (kicker `small` above the title when the row is an initiative: `.go-row > small:first-child`); a row that is not a link as a whole is `.go-row.off`. The opened part of a row that opens is flat: facts are plain label-over-value, linked names are hairline rows (`.orow-o > .od` overrides), never boxed cards. Third pass (10 Nov 2026): Entidade, Concorrência: figura and Tema are `vp-l3-page` pages (trail, h1, one facts strip, sections with the left index, «Ligado a»); the head has optional slots `[acts]` and `[mark]`, and `L3Fact` an optional `info`. Entidade stacks its former tab lists as sections (the old `?ver=` does nothing); a figure that draws its own strip of key numbers hides the page-level strip so only one shows. Tema keeps its `.hub-card`s inside the sections.
+
 
 ## 8. Data visualisation
 
@@ -992,5 +994,3 @@ Found in the code on 29-10-2026. Each item breaks a rule above. Fix the code, no
 - [ ] Reduced motion and no JavaScript show the final state.
 - [ ] Text is pt-PT, official text is word for word, there are no claims of ours, and the page has a title and description
       (`pageTitle`, SEO).
-
-**Second pass (10 Nov 2026):** Contrato and Orçamento: área use the shared L3 parts (head with trail, `.strip.facts`, sections, «Ligado a»); Concorrência: figura and Entidade keep their own tab-driven bodies but share the trail, the h1 size, Copiar ligação and «Ligado a». Tema is a hub (§7.6), not an L3. A list of links to pages is `.go-rows` (kicker `small` above the title when the row is an initiative: `.go-row > small:first-child`); a row that is not a link as a whole is `.go-row.off`. The opened part of a row that opens is flat: facts are plain label-over-value, linked names are hairline rows (`.orow-o > .od` overrides), never boxed cards.

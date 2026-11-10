@@ -14,21 +14,10 @@ section { display: grid; gap: 10px; align-content: start; min-width: 0; }
   .cp.folded .more-list { display: none; } /* "Ver todos" opens the whole list; "Ver mais" only pages it once open */
   .more-phone { justify-self: start; min-height: 44px; padding: 0 16px; font: 600 15px var(--sans); color: var(--green); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 }
-/* The folded lists: the tabs, then the chosen list. */
-.lists { display: grid; gap: 18px; min-width: 0; }
-h1 { margin: 0; font-size: clamp(28px, 4.4vw, 42px); font-weight: 600; line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }
 .loading { color: var(--muted); }
 .quiet { color: var(--muted); }
 .caption { margin: 0; font-size: 13px; color: var(--muted); }
 
-.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; padding-top: 8px; }
-.kick { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
-.kick b { color: var(--ink); font-weight: 600; }
-.acts { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
-.who { display: grid; gap: 8px; min-width: 0; flex: 1 1 280px; }
-.answer { margin: 4px 0 0; font-size: 17px; color: var(--muted); }
-.answer b { color: var(--ink); font-size: 24px; font-weight: 600; }
-.nif { margin: 0; font-size: 15px; color: var(--muted); }
 /* A public buyer's theme (its ministry's budget area): the site's .theme-chip, as a door to the theme page. */
 .th-link { text-decoration: none; vertical-align: 1px; }
 .th-link:hover { filter: brightness(.94); text-decoration: underline; text-underline-offset: 3px; }
@@ -39,6 +28,8 @@ h1 { margin: 0; font-size: clamp(28px, 4.4vw, 42px); font-weight: 600; line-heig
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; transition: border-color .15s, box-shadow .15s;
 }
 .btn:hover, .follow:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+.follow { min-height: 36px; padding: 0 14px; font-size: 13px; border-radius: 18px; }
+.answer b { color: var(--ink); font-weight: 600; }
 .btn:disabled { color: var(--muted); cursor: default; border-color: var(--line); box-shadow: none; }
 .follow.on { background: var(--green-soft); border-color: var(--green); }
 button.link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -94,24 +85,6 @@ textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var
  * are one segmented control; key numbers and contracts are rows between hairlines, the whole row the link; the tools fold away.
  */
 @media (max-width: 560px) {
-  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
-  .who { display: contents; }
-  .who > h1 { grid-area: 1 / 1; }
-  .who > :not(h1) { grid-column: 1 / -1; }
-  .follow { grid-area: 1 / 2; align-self: start; min-height: 36px; margin-top: 4px; padding: 0 12px; font-size: 13px; border-radius: 18px; }
-  .answer { font-size: 15px; }
-  .answer b { font-size: 22px; }
-  .nif { font-size: 13px; }
-  /* Como fornecedor / Como comprador: a full-width segmented control. */
-  .side-seg ::ng-deep .view-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border: 0; border-radius: 10px; background: var(--band); }
-  .side-seg ::ng-deep .view-tabs > button { justify-content: center; min-height: 40px; margin: 0; padding: 0 8px; border: 0; border-radius: 8px; font-size: 14px; color: var(--muted); }
-  .side-seg ::ng-deep .view-tabs > button.on { background: var(--surface); color: var(--green); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
-  /* Em números: one row per number between hairlines: what it counts and its detail on the left, the number on the right. */
-  .strip.facts { grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
-  .strip.facts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); }
-  .strip.facts > div > dt { grid-area: 1 / 1; font-size: 15px; font-weight: 600; color: var(--ink); }
-  .strip.facts > div > dd.strip-n { grid-column: 2; grid-row: 1 / span 4; align-self: center; font-size: 22px; white-space: nowrap; }
-  .strip.facts > div > dd.strip-l { grid-column: 1; font-size: 13px; }
   /* The footer's tools behind one row. */
   .foot-more { display: flex; align-items: center; gap: 8px; min-height: 52px; margin: 0 -16px; padding: 0 16px; font: 600 16px var(--sans); color: var(--green); text-align: left;
     background: none; border: 0; border-block: 1px solid var(--line); cursor: pointer; }

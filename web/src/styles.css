@@ -1121,3 +1121,5 @@ a.orow-n:hover { color: var(--green); text-decoration: underline; text-underline
   .lrow-alt { padding: 10px 0; text-align: center; }
   .lr-chip { --tc-com-display: none; --tc-duo: 0; }
 }
+/* A Concorrência figure with its own strip of key numbers keeps that one: the page-level facts strip would repeat its headline (docs/design.md §7.9). */
+vp-l3-page:has(vp-figure .strip) vp-l3-facts { display: none; }
