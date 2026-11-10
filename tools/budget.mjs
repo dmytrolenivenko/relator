@@ -397,10 +397,16 @@ for (const c of AREAS) {
   const esGroups = esIdx.cofog99.filter(g => g.startsWith('GF' + c) && g.length === 6);
   if (esGroups.length !== groups[c].length) throw new Error(`Eurostat: division ${c} has ${esGroups.length} groups, the regulation ${groups[c].length}`);
 }
+// Every year of the same answer (FIRST_YEAR on), for an area's own page (/orcamento/area/:code): each group's euros year by year,
+// null where Eurostat has no value. The headline year above stays the newest one with few gaps.
+const esYears = esIdx.time.filter(t => Number(t) >= FIRST_YEAR);
 const groupMoney = {
   year: Number(esYear),
   byArea: Object.fromEntries(AREAS.map(c => [c, groups[c].map((_, i) => esValue(groupCode(c, i), esYear))])),
-  src: { source: 'eurostat-cofog', field: `cofog99 = GF0101 … GF1009 · time = ${esYear} · sector = S1311 (administração central) · na_item = TE (despesa total) · unit = MIO_EUR` }
+  years: esYears.map(Number),
+  history: Object.fromEntries(AREAS.map(c => [c, groups[c].map((_, i) => esYears.map(t => esValue(groupCode(c, i), t)))])),
+  src: { source: 'eurostat-cofog', field: `cofog99 = GF0101 … GF1009 · time = ${esYear} · sector = S1311 (administração central) · na_item = TE (despesa total) · unit = MIO_EUR` },
+  historySrc: { source: 'eurostat-cofog', field: `cofog99 = GF0101 … GF1009 · time = ${esYears.join(', ')} · sector = S1311 (administração central) · na_item = TE (despesa total) · unit = MIO_EUR` }
 };
 
 // Area names as the newest approved budget writes them.

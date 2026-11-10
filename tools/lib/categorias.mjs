@@ -15,8 +15,8 @@ import {
 } from './constants.mjs';
 import { byAmountThenId, cents, dayIso, isPageableNif, nameAfter, objectText, parseParties, percentile, round2 } from './base.mjs';
 
-/** The hub's flow: how many buyers of the year are named, and how many sellers of each. */
-const FLOW_BUYERS = 12, FLOW_SELLERS = 3;
+/** The flow: how many buyers of the year are named (enough that 30 of them depend on a ministry: Ministérios draws 10, 20 or 30), and how many sellers of each (2, then 3). */
+const FLOW_BUYERS = 60, FLOW_SELLERS = 3;
 const byKey = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const lvl = B1_HEADLINE_LEVEL.toLocaleString('pt-PT');
 

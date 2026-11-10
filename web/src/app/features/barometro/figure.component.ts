@@ -38,7 +38,7 @@ const EMBED_HEIGHT: Record<string, number> = { b1: 460, b2: 460, b3: 440, b4: 72
         <p class="hint">{{ rule() }}</p>
       </details>
       @if (day(); as d) { <p class="hint day">Dados do Portal BASE publicados em {{ date(d) }}.</p> }
-      @if (embed()) { <a class="back" [href]="'/barometro#' + fid()" target="_blank" rel="noopener">Ver no Relator.pt</a> }
+      @if (embed()) { <a class="back" [href]="'/concorrencia/' + fid()" target="_blank" rel="noopener">Ver no Relator.pt</a> }
     </section>
   `,
   styles: `
@@ -74,7 +74,7 @@ export class FigureComponent {
   readonly showsCurrent = input(false);
   readonly embeddable = input(false);
   readonly embed = input(false);
-  /** On the figure's own page (/barometro/b1): the heading is the page's title. */
+  /** On the figure's own page (/concorrencia/b1): the heading is the page's title. */
   readonly page = input(false);
   /** The text of the figure for the iframe's title attribute. */
   readonly embedTitle = input('');
