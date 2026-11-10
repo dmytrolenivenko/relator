@@ -31,7 +31,7 @@ interface Line { id: string; what: string; who: string; whoNif: string; whoPage:
  * registered, on its own page. The contract (what, value, end, how it was awarded, procedure, category, place), who buys and who
  * holds it (with what perfis.json says of each), then three short lists from the same district's file (agenda/<slug>.json): this
  * buyer's other contracts that are ending, every contract between this buyer and this holder, and similar ones (same CPV division)
- * of other buyers. ?d= names the file; without it, the files of contracts with no district are tried in turn. Nothing here is
+ * of other buyers. ?d= names the file; without it (or when it misses) the id's lookup file names the district, and the files of contracts with no district are the last try. Nothing here is
  * scored: lists by date or amount only (R16).
  */
 @Component({
@@ -124,11 +124,16 @@ export class ContratoComponent {
   readonly found = toSignal(toObservable(computed(() => ({ id: this.id() ?? '', d: this.d() ?? '' }))).pipe(
     switchMap(({ id, d }) => {
       if (!/^\d+$/.test(id)) return of(null);
-      const slugs = d && /^[a-z-]+$/.test(d) ? [d, ...NO_PLACE.filter(s => s !== d)] : NO_PLACE;
-      return concat(...slugs.map(slug => this.derived.agendaShard$(slug).pipe(map(shard => {
+      const hint = d && /^[a-z-]+$/.test(d) ? [d] : [];
+      const walk = (slugs: string[]) => concat(...slugs.map(slug => this.derived.agendaShard$(slug).pipe(map(shard => {
         const row = shard?.rows.find(r => r[0] === id);
         return row && shard ? { slug, shard, row } as Found : null;
       })))).pipe(filter((x): x is Found => !!x), take(1), defaultIfEmpty(null));
+      // The hint first; a miss (or none) asks the id's lookup file; the no-place files are the last resort (ng serve has no lookup).
+      return walk(hint).pipe(switchMap(f => f ? of(f) : this.derived.agendaWhere$(id).pipe(
+        switchMap(slug => walk(slug && !hint.includes(slug) ? [slug] : [])),
+        switchMap(g => g ? of(g) : walk(NO_PLACE.filter(s => !hint.includes(s))))
+      )));
     })
   ));
 

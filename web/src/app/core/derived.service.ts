@@ -16,6 +16,7 @@ export class DerivedService {
   private readonly provenance = inject(ProvenanceService);
   private readonly shards = new Map<string, Observable<EntityShard | null>>();
   private readonly agendaShards = new Map<string, Observable<AgendaShard | null>>();
+  private readonly agendaOnde = new Map<string, Observable<Record<string, string> | null>>();
 
   /** Build meta: sources, data day, number of pages. */
   readonly index$ = once(this.http.get<DerivedIndex>('derived/index.json').pipe(
@@ -77,6 +78,13 @@ export class DerivedService {
   readonly painel$ = once(this.http.get<PainelFile>('derived/agenda/painel.json').pipe(
     tap(f => f.sources && this.provenance.register(f.sources)), catchError(() => of(null))
   ));
+
+  /** The agenda file a contract id is in (derived/agenda/onde/<last two digits>.json, from the production build's slices); null when unknown or the file is absent (ng serve). */
+  agendaWhere$(id: string): Observable<string | null> {
+    const k = id.slice(-2).padStart(2, '0');
+    if (!this.agendaOnde.has(k)) this.agendaOnde.set(k, once(this.http.get<Record<string, string>>(`derived/agenda/onde/${k}.json`).pipe(catchError(() => of(null)))));
+    return this.agendaOnde.get(k)!.pipe(map(m => m?.[id] ?? null));
+  }
 
   agendaShard$(slug: string): Observable<AgendaShard | null> {
     if (!this.agendaShards.has(slug)) this.agendaShards.set(slug, once(this.http.get<AgendaShard>(`derived/agenda/${slug}.json`).pipe(catchError(() => of(null)))));

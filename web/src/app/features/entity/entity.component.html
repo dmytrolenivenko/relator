@@ -87,7 +87,7 @@
             @for (r of en.rows; track r.id) {
               <li class="er">
                 <span class="er-what">
-                  @if (r.object === 0) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out" [title]="r.object || ''"><a class="er-go" [href]="baseUrl(r.id)" target="_blank" rel="noopener">{{ r.object || 'Sem objeto publicado' }}<span class="sr-only"> (página oficial, abre noutro separador)</span></a></b> }
+                  @if (r.object === 0) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out ours" [title]="r.object || ''"><a class="er-go" [routerLink]="['/contrato', r.id]">{{ r.object || 'Sem objeto publicado' }}</a></b> }
                   <small>@if (r.other[2]) { <a [routerLink]="['/entidade', r.other[0]]">{{ r.other[1] }}</a> } @else { {{ r.other[1] }} }<span class="er-kind"> · <i class="kind-sq" aria-hidden="true" [style.background]="'var(--kind-' + r.kind + ')'"></i>{{ kindLabel(r.kind) }}</span><span class="er-end"> · termina {{ endShort(r.end) }}</span></small>
                 </span>
                 <span class="er-when">termina {{ endIn(r.end) }}</span>
