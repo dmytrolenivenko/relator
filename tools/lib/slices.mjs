@@ -23,7 +23,10 @@ export function sourcesIndex(files, parties) {
 /** Shard number of an initiative id. */
 export const resumoShard = (id, n = 64) => Number(id) % n;
 
-/** resumos.json cut in `n` files of the same shape, each with only its initiatives' `items` and `noText`. */
+/**
+ * resumos.json cut in `n` files of the same shape, each with only its initiatives' `items` and `noText`, and only the `sources` those
+ * (and the file's own `src`) cite by `"source": "<id>"`: every shard used to carry all 2,230 receipts (2.2 MB, 143 MB across the 64 files).
+ */
 export function resumosShards(file, n = 64) {
   const { items = {}, noText = [], waiting = [], ...meta } = file;
   const out = new Map();
@@ -31,6 +34,12 @@ export function resumosShards(file, n = 64) {
   for (const [id, v] of Object.entries(items)) out.get(resumoShard(id, n)).items[id] = v;
   for (const id of noText) out.get(resumoShard(id, n)).noText.push(id);
   for (const w of waiting) out.get(resumoShard(typeof w === 'object' ? w.id ?? w.iniId : w, n)).waiting.push(w);
+  const { sources = [] } = meta;
+  for (const shard of out.values()) {
+    const { sources: _all, ...rest } = shard;
+    const cited = new Set([...JSON.stringify(rest).matchAll(/"source":"([^"]+)"/g)].map(m => m[1]));
+    shard.sources = sources.filter(x => cited.has(x.id));
+  }
   return out;
 }
 

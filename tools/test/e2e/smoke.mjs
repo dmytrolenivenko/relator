@@ -6,6 +6,7 @@
  * For every route, at 390x844 (phone) and 1280x900 (PC): no console error or CSP violation, no sideways scroll, nothing still loading, not the
  * not-found page, one h1 and a main, no duplicate ids, aria targets that exist, buttons/links with a name, images with alt. Then the counts
  * of four lists against their JSON, three flows (deep link past page one, back keeps the filter, keyboard) and a payload report.
+ * SMOKE_FILES=1 lists the JSON files behind each payload budget (stderr).
  * SMOKE_ONLY=/votacoes runs one route; SMOKE_BUDGETS=fail turns the payload budgets into failures (default warn); exit 1 on any failure.
  */
 import fs from 'node:fs';
@@ -104,7 +105,7 @@ async function session(label, opts, port, work) {
   const jsonBytes = () => [...net.values()].filter(r => /\/(data|derived)\/.*\.json/.test(new URL(r.url).pathname)).reduce((n, r) => n + r.bytes, 0);
   const note = (what, bad) => { lines.push(`${bad.length ? 'FAIL' : 'ok  '} ${label} ${what}${bad.length ? ': ' + bad.join(' | ') : ''}`); if (bad.length) failures.push(`${label} ${what}`); };
   const key = async (k) => { for (const type of ['keyDown', 'keyUp']) await b.send('Input.dispatchKeyEvent', { type, key: k, code: k, windowsVirtualKeyCode: k === 'Tab' ? 9 : 13, ...(type === 'keyDown' && k === 'Enter' ? { text: '\r' } : {}) }); };
-  try { await work({ b, goto, settle, errorsSince, jsonBytes, note, key }); } finally { await b.close(); }
+  try { await work({ b, goto, settle, errorsSince, jsonBytes, note, key, net }); } finally { await b.close(); }
 }
 
 const SIZES = [['phone', { width: 390, height: 844, mobile: true }, 9444], ['pc', { width: 1280, height: 900, mobile: false }, 9445]];
@@ -116,7 +117,7 @@ const count = async b => {
 };
 
 for (const [label, opts, port] of SIZES) {
-  await session(label, opts, port, async ({ b, goto, settle, errorsSince, jsonBytes, note, key }) => {
+  await session(label, opts, port, async ({ b, goto, settle, errorsSince, jsonBytes, note, key, net }) => {
     for (const route of routes) {
       const { idle, from } = await goto(route);
       const bad = [...errorsSince(from), ...(idle ? [] : ['network not idle after 15 s']), ...await b.evalJs(PAGE_CHECKS)];
@@ -132,7 +133,8 @@ for (const [label, opts, port] of SIZES) {
     for (const [route, want] of counts) {
       await goto(route);
       const got = await count(b);
-      note(`count ${route}`, got === want ? [] : [`page says ${got}, the file has ${want}`]);
+      const live = await b.evalJs(`(() => { const e = document.querySelector('.hits') ?? document.querySelector('p.count'); return !!e && (e.matches('[role=status],[aria-live]') || !!e.querySelector('[role=status],[aria-live]')) })()`);
+      note(`count ${route}`, [...(got === want ? [] : [`page says ${got}, the file has ${want}`]), ...(live ? [] : ['the count line is not a live region (role=status)'])]);
     }
 
     /* flows */
@@ -189,6 +191,7 @@ for (const [label, opts, port] of SIZES) {
         await goto(route.startsWith('/sobre') ? '/sobre' : route);
         if (route === '/sobre#fontes') { await b.evalJs(`[...document.querySelectorAll('a,button,[role=tab]')].find(e => /fontes/i.test(e.textContent))?.click()`); await settle(); }
         budgets.push({ what, bytes: jsonBytes(), max });
+        if (process.env.SMOKE_FILES) for (const r of net.values()) if (/\/(data|derived)\/.*\.json/.test(new URL(r.url).pathname)) console.error(`  ${what}: ${new URL(r.url).pathname} ${r.bytes}`);
       }
     }
   });

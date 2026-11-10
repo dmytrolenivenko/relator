@@ -11,14 +11,17 @@ test('sourcesIndex keeps the earliest fetchedAt for the same id and lists logos'
 });
 
 test('resumosShards: each shard holds exactly its ids and the full metadata', () => {
-  const file = { generatedAt: 'g', model: 'm', sources: [{ id: 's' }], items: { 1: 'a', 65: 'b', 2: 'c' }, noText: ['3', '66'], waiting: [] };
+  const file = { generatedAt: 'g', model: 'm', sources: [{ id: 's' }, { id: 't' }, { id: 'u' }], src: { items: { source: 's' } }, items: { 1: { src: { source: 't' } }, 65: 'b', 2: 'c' }, noText: ['3', '66'], waiting: [] };
   const m = resumosShards(file, 64);
   assert.equal(m.size, 64);
   assert.deepEqual(Object.keys(m.get(1).items).sort(), ['1', '65']);
   assert.deepEqual(Object.keys(m.get(2).items), ['2']);
   assert.deepEqual(m.get(3).noText, ['3']);
   assert.deepEqual(m.get(2).noText, ['66']);
-  for (const s of m.values()) { assert.equal(s.model, 'm'); assert.deepEqual(s.sources, [{ id: 's' }]); }
+  for (const s of m.values()) assert.equal(s.model, 'm');
+  // A shard keeps the receipts its own items and the file's `src` cite, no others.
+  assert.deepEqual(m.get(1).sources, [{ id: 's' }, { id: 't' }]);
+  assert.deepEqual(m.get(2).sources, [{ id: 's' }]);
   assert.equal([...m.values()].reduce((n, s) => n + Object.keys(s.items).length, 0), 3);
 });
 
