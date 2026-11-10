@@ -45,7 +45,7 @@ const LAW_LIMIT = 10;
     <h1>Procurar</h1>
     <label class="box">
       <span class="sr-only">Procurar partidos, deputados, votações, empresas e leis</span>
-      <input #box type="search" [value]="query()" (input)="onInput($any($event.target).value)"
+      <input #box type="search" [value]="query()" (input)="onInput($any($event.target).value)" (focus)="onFocus()"
              [placeholder]="phone ? 'Partido, deputado, lei…' : 'Partido, deputado, título ou número (ex.: habitação, 761/XVII)'" autocomplete="off">
     </label>
     <!-- Phones, before anything is typed: the lists themselves, one tap away. -->
@@ -181,15 +181,16 @@ export class SearchComponent implements AfterViewInit {
   private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
 
   private readonly partiesFile = toSignal(inject(PartiesService).file$);
-  private readonly deputiesFile = toSignal(inject(DeputiesService).file$);
-  private readonly votesFile = toSignal(inject(VotesService).file$);
+  private readonly deputies$ = inject(DeputiesService).file$;
+  private readonly votes$ = inject(VotesService).file$;
 
   /** ?q= keeps the search in the address, so it can be shared and survives Back; the header's field writes it too. */
   readonly query = signal('');
   /** Phones: a short placeholder (the example would be cut mid-word). */
   readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   readonly q = computed(() => fold(this.query().trim()));
-  readonly loading = computed(() => !this.partiesFile() || !this.deputiesFile() || !this.votesFile());
+  /** The spinner shows only while a file the page wants is pending: an empty query shows the intro at once. */
+  readonly loading = computed(() => !this.partiesFile() || (this.needPeople() && (!this.deputiesFile() || !this.votesFile())));
 
   /** The six themes, for the list under the field (each opens /tema/<key>). */
   readonly themes = THEMES;
@@ -201,6 +202,18 @@ export class SearchComponent implements AfterViewInit {
    */
   readonly themeF = signal<ThemeFilter>(NO_THEME_FILTER);
   readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+
+  /**
+   * Deputies (~1 MB) and votes (~4.7 MB) are fetched only once the reader types a character, chooses a theme or puts the cursor in
+   * the field (the reader's own focus: the automatic one on arrival does not count, so the intro costs nothing).
+   */
+  private readonly focused = signal(false);
+  private autoFocus = false;
+  private readonly needPeople = computed(() => this.query().trim().length >= 1 || this.themeOn());
+  private readonly wantPeople = computed(() => this.needPeople() || this.focused());
+  private readonly deputiesFile = toSignal(toObservable(this.wantPeople).pipe(filter(Boolean), take(1), switchMap(() => this.deputies$)));
+  private readonly votesFile = toSignal(toObservable(this.wantPeople).pipe(filter(Boolean), take(1), switchMap(() => this.votes$)));
+  onFocus(): void { if (this.autoFocus) { this.autoFocus = false; return; } this.focused.set(true); }
 
   private readonly allParties = computed(() => {
     const q = this.q();
@@ -341,7 +354,7 @@ export class SearchComponent implements AfterViewInit {
   /** Focus the big field on arrival (also when coming from the header's magnifier), unless the reader is elsewhere on the page. */
   ngAfterViewInit(): void {
     const el = document.activeElement;
-    if (!el || el === document.body || el.id === 'site-search') this.box().nativeElement.focus();
+    if (!el || el === document.body || el.id === 'site-search') { this.autoFocus = true; this.box().nativeElement.focus(); setTimeout(() => this.autoFocus = false); }
   }
 
   /** A click on a company or body: counted by the NIF of the page found, never by what was typed. */

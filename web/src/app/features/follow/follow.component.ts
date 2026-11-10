@@ -153,13 +153,17 @@ export class FollowComponent {
   /** The day of the previous visit, read before anything on this page can move it. Empty = nothing is "new". */
   readonly seenDay = this.follow.seen().slice(0, 10);
 
-  private readonly pages = toSignal(this.derived.entityIndex$);
   private readonly index = toSignal(this.derived.index$);
 
   /** One entity per follow (null = no page), undefined while loading. */
   private readonly entities = toSignal(toObservable(computed(() => this.follow.follows())).pipe(
     switchMap(list => list.length ? forkJoin(list.map(f => this.derived.entity$(f.nif))) : of([] as (Entity | null)[]))
   ));
+
+  /** The names index (~1 MB) only labels new contracts: fetched once a followed entity has one newer than the last visit. */
+  private readonly needNames = computed(() => !!this.seenDay && (this.entities() ?? []).some(e =>
+    [e?.buyer, e?.supplier].some(v => (v?.recent ?? []).some(r => r.published > this.seenDay))));
+  private readonly pages = toSignal(toObservable(this.needNames).pipe(filter(Boolean), take(1), switchMap(() => this.derived.entityIndex$)));
 
   /** The oldest publication day among the files behind the followed pages (R18). */
   readonly day = computed(() => {
@@ -171,7 +175,7 @@ export class FollowComponent {
 
   readonly rows = computed((): Followed[] | null => {
     const ents = this.entities(), pages = this.pages(), list = this.follow.follows();
-    if (!ents || pages === undefined || ents.length !== list.length) return null;
+    if (!ents || (this.needNames() && pages === undefined) || ents.length !== list.length) return null;
     const names = new Map(pages ?? []);
     return list.map((f, i) => {
       const e = ents[i];

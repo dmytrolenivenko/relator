@@ -153,6 +153,8 @@ to cite it). Tests: `tools/test/prerender.test.mjs`.
 
 **Resumos per shard.** The AI summaries (`data/resumos.json`, 6 MB) are not read whole by the pages: `tools/slices.mjs` cuts them in the web build into `data/resumos/<NN>.json` (NN = initiative id % 64), and `ResumosService.for$(iniId)` fetches only that shard (a few KB), cached per shard. `ng serve` has no shards, so a 404 falls back to the full file.
 
+**What a screen loads first (WP10).** Three screens fetch their big file only when it is needed. **/procurar**: `parties.json` only; `votes.json` (4.7 MB) and `deputies.json` come on the reader's own focus of the field, a first character or a chosen theme (the automatic focus on arrival does not count); the company index, `tutelas.json` and `influencia.json` still wait for 3 characters or a NIF. **/seguir**: the company-name index (~1 MB) is fetched only when a followed entity has a contract published after the last visit; with no follows it is never requested. **/entidades**: the 40 KB head (`entidades-top.json`) paints the page; `entidades-lista.json` (5 MB) follows only on a search or filter, on «Ver mais» past the head's rows, or when the CSV asks (`wantFull`). Measured by `npm run smoke`: procurar before typing 0.12 MB, entidades before any filter 0.23 MB.
+
 ### Design rules
 
 The site must look the same everywhere. **The design system is owned by [`design.md`](design.md)**: principles,

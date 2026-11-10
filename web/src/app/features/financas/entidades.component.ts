@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { switchMap } from 'rxjs';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { filter, switchMap, take } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { DerivedService } from '../../core/derived.service';
@@ -333,7 +333,13 @@ export class EntidadesComponent {
   private readonly topFile = toSignal(this.derived.entidadesTop$);
   /** D4: the country's EU funds (fundos.json), for «Recebem fundos»'s key numbers. */
   private readonly fundos = toSignal(this.derived.fundos$);
-  private readonly fullFile = toSignal(this.derived.entidadesTop$.pipe(switchMap(() => this.derived.entidadesLista$)));
+  /** The full list (~5 MB) is fetched only when something needs it: a search or filter (needsFull), «Ver mais» past the head's rows, or the CSV (WP12 sets this). */
+  readonly wantFull = signal(false);
+  private readonly fullFile = toSignal(toObservable(this.wantFull).pipe(
+    filter(Boolean), take(1), switchMap(() => this.derived.entidadesLista$)));
+  private readonly wantFullEffect = effect(() => {
+    if (this.needsFull() || (this.head() && this.count() > this.chartRows().length && this.total() > this.chartRows().length)) this.wantFull.set(true);
+  });
   readonly data = computed(() => this.fullFile() ?? this.topFile() ?? (this.fullFile() === undefined ? undefined : null));
   /** The head, while it is all there is. */
   private readonly head = computed((): EntidadesTop | null => this.fullFile() ? null : this.topFile() ?? null);
