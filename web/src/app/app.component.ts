@@ -180,7 +180,7 @@ const SOURCES = [
             </div>
             <div class="pfoot">
               <a routerLink="/acompanhar">Tudo em Acompanhar <span aria-hidden="true">›</span></a>
-              <a routerLink="/seguir"><vp-icon name="seguir" />O que segues <span aria-hidden="true">›</span></a>
+              <a routerLink="/seguir"><vp-icon name="seguir" />O que segue <span aria-hidden="true">›</span></a>
             </div>
           </div>
         </div>
