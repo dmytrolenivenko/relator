@@ -74,7 +74,7 @@ import { ListRow } from './list-row';
     <ng-template #facts let-list>
       @if (list.length) {
         <dl class="lod-facts">
-          @for (f of list; track f.label) {
+          @for (f of list; track $index) {
             <div><dt>{{ f.label }}</dt><dd>@if (f.link) { <a [routerLink]="f.link" [queryParams]="f.query">{{ f.value }} ›</a> } @else { {{ f.value }} }</dd></div>
           }
         </dl>

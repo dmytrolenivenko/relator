@@ -27,7 +27,7 @@ import { ListRowOpenComponent } from './list-row-open.component';
           <div class="lr-kick"><b>@if (r.kicker.idTitle) { <abbr [title]="r.kicker.idTitle">{{ r.kicker.id }}</abbr> } @else { {{ r.kicker.id }} }</b>@for (p of r.kicker.parts; track $index) { · {{ p }} }@if (r.kicker.flag) { · <span class="lflag">{{ r.kicker.flag }}</span> }@if (r.date) { <span class="lr-pdate"> · <span class="nw">{{ ptDate(r.date) }}</span></span> }</div>
           <p class="lr-t"><a class="ltitle" [routerLink]="r.link">{{ title() }}</a>@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
                 [attr.aria-label]="(open() ? 'Fechar: ' : 'Abrir: ') + r.title" (click)="toggle.emit()"></button></p>
-          @if (r.sub) { <p class="lr-sub">{{ r.sub }}</p> }
+          @if (r.sub && !open()) { <p class="lr-sub">{{ r.sub }}</p> }
           <div class="lr-chip">
             @if (r.label.kind === 'theme') { <vp-theme-chip [committee]="r.label.committee" [ended]="r.label.ended" [link]="false" [showCommittee]="false" /> }
             @else { <vp-org-chip [category]="r.label.category" /> }
