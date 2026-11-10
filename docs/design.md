@@ -547,6 +547,8 @@ and no colour, so it never reads as a ranking; on a phone each row is the name o
 
 **A detail page** (party, deputy, vote, initiative, entity) has the trail back, the identity, the key facts (`.strip.facts`),
 then sections (`.section-head`) of blocks without boxes: a small heading over a thin rule, two side by side on a wide screen.
+The five pages the seven lists open (vote, initiative, hearing, audience, EU organisation) are **L3 pages** and share one
+skeleton built from `shared/l3/` (§7.9).
 
 **Every page leads on.** A screen ends by linking to the screen that answers the next question (`.hub-also`, `.go`). Every
 filter that changes what a page shows is in its address.
@@ -680,8 +682,8 @@ columns: the column's square and its word (A favor · Abstenção · Contra), ea
 | `.result` (`.ok` / `.no`) | a vote's result, **always in words** | approved green, rejected red: the vote's colours, never a party's |
 | `.theme-chip` (`.none`) | what a row is about: its theme (`themeChip()` in `themes.ts`) | a light tint of the theme (`--tc`), a square in it, the theme named; first in the meta line, the committee's short name after it. `.none`: band + muted, "Ainda sem comissão" / "Sem comissão" / "Sem tema" |
 | `vp-stage-line` | where an initiative is on its route (`variant="rail"`: only the small rail, in `vp-list-row`) | one block per stage (done `--green-2`, now `--green`, ended ok/no), then "etapa 4 de 7 · último passo há 472 dias" |
-| `.cv` (`vp-percurso`) | **a committee vote** on the route, under its phase | a 2px `--line` rule on its left so it never reads as a plenary vote; "Votação na comissão" (ink, 600), the `.result` in words, the committee's name (muted), the official description word for word, then `vp-vote-bar [groups]="true"`: each column **named in words** with its groups, **no bar and no deputy counts** (a committee's seats are not the plenary's); on a phone the columns stay, two to a row, no "Partidos" fold. Never a link to `/votacao` |
-| `.rel` (`vp-percurso`) | the rapporteurs, in the committee stage | "Relator: name (GP)" + the committee in small muted type; the name is a link only when the official id has a deputy page |
+| `.mx` (`vp-percurso`) | **the committee table of a stage** (10-11-2026; it replaced one `.cv` block per vote and a `.rel` list, which on a Budget gave 15 rapporteur lines and 8 five-column votes) | first in the opened stage, under "Nas comissões · N votações em M comissões". One row per committee vote, by date: the committee's short name (600), its rapporteurs on its first row ("Relator: name (GP)", a link only when the official id has a deputy page), the official description word for word, then the `.result` in words + the date ("unânime no ficheiro" when flagged), then **one 14px square per party** in the parties' order (`--pos-f` / `--pos-c` / `--pos-a`, an outline for absent, hatched for "not in the official line"); after the votes, the committees with a rapporteur and no vote ("sem votação no ficheiro"). A legend under it. Five rows, then «Ver as N linhas». **No deputy counts** (a committee's seats are not the plenary's) and never a link to `/votacao`. Narrow (container ≤600px): the square columns go, the squares sit under the committee's name (11px) and one line above the table says the parties' order |
+| `.evs` (`vp-percurso`) | the official phases of a stage | after the committee table ("Fases oficiais"): date column (96px) · the phase; a name the file repeats in one stage is said **once**, with "×N" and the date range. A plenary vote sits under its phase (result, `vp-vote-bar`, «Quem votou como ›» to its page; on its own page only "esta votação"). The stage line itself is the `summary` (name + dates, a chevron at the right that turns) |
 | `.ai-tag` | the label on any text written by the AI summary ("Resumo automático") | small green-on-white chip, always shown before the text |
 | `.tag` | a small label on a hub card name | |
 
@@ -716,6 +718,24 @@ counts as one card. **A row or card repeated in a list gets none** (vote, initia
 lists, ranking rows): it opens to its own page, and that page carries the receipt. Sobre and the footer's "Fontes oficiais ›"
 list every file for whoever wants to check outside a card.
 | `vp-copy-link` | "Copiar ligação" for a vote or initiative | green, underlined text; with no clipboard, the address shows in a selected field | |
+
+### 7.9 L3 pages (an item's own page)
+
+Decided 10-11-2026 (mock option "A · Documento"). The five pages the seven lists open (§7.3): `/votacao/:id`, `/iniciativa/:id`
+(also for Leis and Em discussão), `/audicao/:id`, `/audiencia/:id`, `/organizacao/:id`. They read alike, top to bottom, and are
+built only from `shared/l3/`:
+
+| Part | Component | Rule |
+|---|---|---|
+| Layout | `vp-l3-page` | `[top]` across the whole width (head, facts, the AI summary), then the sections in one column. **On a wide screen a small index sits on their left** (170px, sticky under the header, the section being read in ink with a green rule): read from the page itself, every `section .section-head h2[id]`, so a block that draws nothing has no entry and a new block needs no wiring. No index under 760px (container) or with fewer than two sections |
+| Head | `vp-l3-head` | the trail (13px muted: **list link** › **kind or number** · date · …), the h1 (the item's name; a muted tail, e.g. "e mais 2"), one row of labels (`[chips]`: `vp-theme-chip` or `vp-org-chip`, the `.result` or stage in words, who proposed it / which group), then the actions: official pages ↗, `vp-copy-link`, and the head's one `vp-src` on the right |
+| Key facts | `vp-l3-facts` | **`.strip.facts` (§7.4), never a box or a band**: at most **four**, the value first (`.text` for words), the label under it, one muted line under that. Which four is fixed per page: vote = result · date · proposed by · where the initiative is now (or its final vote); initiative = where it is · first reading · final vote (or proposed by) · how many were heard; hearing = date · committee · how many · what it is about; organisation = the first four numbers it declares (the rest go to a "Também declarado" section) |
+| Sections | the page's own, plus `vp-percurso`, `vp-joint`, `vp-law-footprint` | each a `section` with a `.section-head` whose h2 has an `id`; a count as a muted `small`. Lists inside are rows between hairlines, never cards |
+| «Ligado a» | `vp-l3-related` | **the last section on every L3**: the other pages of the same thing (vote ↔ initiative ↔ its hearings and audiences ↔ the Budget; an organisation ↔ its category on the list, Lei do lobby). Cards that are links (kicker, name ›, a muted line; the clickable rule, §3). A link that would open a row a list does not have is left out |
+| Footer | `vp-checked` | "Verificado a …"; Registo UE adds its "declared, not verified" note |
+
+A hearing's «Sobre» opens `/iniciativa/:id` (every initiative a hearing cites has one). An organisation's name and a hearing's
+names still link nowhere (§6.6). Not-found: an h1, one line and a link back to the list, with `noIndex`.
 
 ## 8. Data visualisation
 
