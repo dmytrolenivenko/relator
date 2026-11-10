@@ -12,7 +12,7 @@ Several independent checks run in parallel, and **none uses the site's own code 
    an independent parser; receipts resolve, fingerprints match the bytes, counts agree across files.
 2. **Pipeline:** every changed script in `tools/` and the workflows, read and run in a sandbox on real official files:
    first run, day 2, a source that changed shape, a same-day rerun, failures.
-3. **Pages:** a real browser on a production build at phone and desktop sizes, every route; filter and "Ver todas (N)"
+3. **Pages:** a real browser on a production build at phone and desktop sizes, every route (`npm run smoke`, see `tools/README.md`: console, overflow, a11y names, list counts, deep link, Back, keyboard, payload budgets; then by hand what it cannot see); filter and "Ver todas (N)"
    counts against independent counts; receipts opened; back links, Vota tu, keyboard focus.
 4. **Words:** every user-visible sentence against [`../verificabilidade.md`](../verificabilidade.md).
 
