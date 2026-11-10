@@ -164,7 +164,8 @@ export class EntityComponent {
    *  Angular's compiler leaves the `??` temporary undefined inside a track function, and the whole page stopped drawing there. */
   cpKey(c: Counterpart, i: number): string { return c.nif ?? '#' + i; }
   /** "12 entidades diferentes". */
-  different(n: number): string { return plural(n, 'entidade diferente', 'entidades diferentes'); }
+  /** None with a NIF (every contract with a person or a holder without one): said as such, not "0 entidades". */
+  different(n: number): string { return n ? plural(n, 'entidade diferente', 'entidades diferentes') : 'nenhuma entidade com NIF'; }
 
   /* ---------- tiles */
   rule(src: Rule): { source: string; field: string; rule: string } {
@@ -243,20 +244,50 @@ export class EntityComponent {
   /** The money as a fan: the counterparts (by amount only, never coloured: names are not scored) on one side, this company on the other. */
   readonly fan = computed((): { left: FlowNode[]; right: FlowNode[]; links: FlowLink[]; leftCaption: string; rightCaption: string; height: number } | null => {
     const e = this.entity(), v = this.view(), s = this.side();
-    if (!e || !v || !s || !v.counterparts.length) return null;
+    if (!e || !v || !s) return null;
+    // Every page with money gets its fan (user, 10 Nov 2026), even with one counterpart, or none that can be named (persons, no NIF).
     const list = v.counterparts.filter(c => !c.removed && c.euros > 0).slice(0, 8);
-    if (list.length < 2) return null;
     // The entity's own bar is its whole total: what the 8 named counterparts do not hold goes to one grey "Todos os outros" node.
     const total = v.perYear.reduce((t, p) => t + p.euros, 0), rest = Math.max(0, total - list.reduce((t, c) => t + c.euros, 0));
+    if (!list.length && rest < 1) return null;
     // Only a counterpart with a page is clickable; the entity itself and the rest are plain (passive) nodes.
     const me: FlowNode = { key: e.nif, label: e.name, value: total, text: eurShort(total), passive: true };
     const others = list.map((c, i): FlowNode => ({ key: c.nif ?? '#' + i, label: this.nameOf(c), value: c.euros, text: eurShort(c.euros), sub: plural(c.contracts, 'contrato', 'contratos') + (this.linkOf(c) || c.removed ? '' : ' · sem página'), passive: !this.linkOf(c) }));
-    if (rest >= 1) others.push({ key: '#outros', label: `Todos os outros (${nf(Math.max(0, v.counterpartsCount - list.length))})`, value: rest, text: eurShort(rest), color: FLOW_REST });
+    // No other counterpart with a NIF: the rest is persons and contracts without one, never named (R4, R19); the list's closing lines say so.
+    const unnamedOnly = v.counterpartsCount <= list.length;
+    if (rest >= 1) others.push({ key: '#outros', label: unnamedOnly ? 'Pessoas singulares e sem NIF' : `Todos os outros (${nf(v.counterpartsCount - list.length)})`, value: rest, text: eurShort(rest), color: FLOW_REST, passive: unnamedOnly });
     const links = others.map((c): FlowLink => ({ l: s === 'supplier' ? c.key : e.nif, r: s === 'supplier' ? e.nif : c.key, value: c.value, tone: 0, title: `${c.label}: ${c.text}`, color: c.key === '#outros' ? FLOW_REST : undefined }));
     const height = Math.min(460, 110 + 44 * list.length);
     return s === 'supplier'
       ? { left: others, right: [me], links, leftCaption: 'Quem lhe paga', rightCaption: '', height }
       : { left: [me], right: others, links, leftCaption: '', rightCaption: 'A quem paga', height };
+  });
+  /**
+   * The EU funds as a fan, the same picture as the contracts' (user, 10 Nov 2026: every page has one): where the money comes from
+   * on the left — the PRR as one node (contracted), the Portugal 2030 by programme (approved, the EU part), the programmes of its
+   * biggest operations named and the rest as one grey node — and this entity on the right. Passive: there is no page to open.
+   */
+  readonly fundsFan = computed((): { left: FlowNode[]; right: FlowNode[]; links: FlowLink[]; height: number } | null => {
+    const e = this.entity(), fu = e?.funds;
+    if (!e || !fu) return null;
+    const left: FlowNode[] = [];
+    if (fu.prr && fu.prr.contracted >= 1) left.push({ key: '#prr', label: 'PRR', value: fu.prr.contracted, text: eurShort(fu.prr.contracted), sub: 'contratados · ' + plural(fu.prr.projects, 'projeto', 'projetos'), passive: true });
+    if (fu.pt2030 && fu.pt2030.approved >= 1) {
+      const by = new Map<string, { v: number; n: number }>();
+      for (const x of fu.pt2030.top) { const g = by.get(x.programme) ?? { v: 0, n: 0 }; g.v += x.approved; g.n++; by.set(x.programme, g); }
+      let named = 0, ops = 0;
+      for (const [p, g] of [...by].sort((a, b) => b[1].v - a[1].v)) {
+        if (g.v < 1) continue;
+        named += g.v; ops += g.n;
+        left.push({ key: '#pt-' + p, label: p, value: g.v, text: eurShort(g.v), sub: 'aprovados, Portugal 2030 · ' + plural(g.n, 'operação', 'operações'), passive: true });
+      }
+      const rest = fu.pt2030.approved - named;
+      if (rest >= 1) left.push({ key: '#pt-rest', label: `Outras operações do Portugal 2030 (${nf(Math.max(0, fu.pt2030.operations - ops))})`, value: rest, text: eurShort(rest), color: FLOW_REST, passive: true });
+    }
+    if (!left.length) return null;
+    const total = left.reduce((t, n) => t + n.value, 0);
+    const me: FlowNode = { key: e.nif, label: e.name, value: total, text: eurShort(total), passive: true };
+    return { left, right: [me], links: left.map(n => ({ l: n.key, r: e.nif, value: n.value, tone: 0, title: `${n.label}: ${n.text}`, color: n.color })), height: Math.min(460, 110 + 44 * left.length) };
   });
   /** A click on a counterpart that has a page opens it; the company's own node does nothing. */
   openFan(p: FlowPick): void {

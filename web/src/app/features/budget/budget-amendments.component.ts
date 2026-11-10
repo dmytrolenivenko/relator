@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { AmendmentsService } from '../../core/amendments.service';
@@ -38,10 +39,10 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
     @if (b(); as b) {
       <section aria-labelledby="alteracoes">
         <div class="section-head">
-          <h2 id="alteracoes">Propostas de alteração <small>{{ b.year }}</small></h2>
+          <h3 id="alteracoes">O que cada partido propôs mudar <small>propostas de alteração ao Orçamento de {{ b.year }}</small></h3>
           <vp-src [items]="items(b)" [title]="'Propostas de alteração ao Orçamento de ' + b.year" />
         </div>
-        <p class="section-note">O que cada partido propôs mudar no Orçamento, e o que foi aprovado. Contagens, sem valores em euros: o valor está no PDF de cada proposta. Pela ordem dos lugares no Parlamento: não é uma classificação.
+        <p class="section-note">Antes da votação final, cada partido propõe mudanças ao Orçamento. Uma linha por partido, pela ordem dos lugares no Parlamento (não é uma classificação): como votou o Orçamento, quantas propôs e quantas passaram. Clica num partido para ver as suas, uma a uma.
           <vp-info label="Sobre as propostas">Cada proposta conta uma vez, pelo estado que o Parlamento lhe dá. Uma proposta conjunta conta na linha conjunta.
             O ficheiro do Parlamento não indica o valor em euros de cada proposta: está no texto de cada uma, no PDF oficial.
             @if (hasVotes(b)) { Cada proposta abre-se para mostrar o voto de cada partido, votação a votação, como o Parlamento os publica: uma proposta votada por partes tem uma votação por parte. Uma proposta que nunca foi votada mostra o estado oficial, que diz porquê. }
@@ -54,49 +55,36 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
           <div><dt class="strip-l">Rejeitadas</dt><dd class="strip-n">{{ nf(b.total.value.rejected) }}</dd></div>
         </dl>
 
-        <div class="am-scroll"><table class="am">
-          <thead><tr>
-            <th scope="col">Quem propôs</th><th scope="col">Propostas</th><th scope="col">Aprovadas</th><th scope="col">Em parte</th>
-            <th scope="col">Rejeitadas</th><th scope="col">Não votadas</th>
-          </tr></thead>
-          <tbody>
-            @for (g of b.groups.value; track g.key) {
-              <tr>
-                <th scope="row">
-                  <span class="who">
-                    @if (g.kind === 'deputies') { <span class="dep">Deputados do</span> }
-                    @for (p of g.parties; track p) {
-                      <a class="ptag" [routerLink]="slug(p) ? ['/partido', slug(p)] : null" [title]="name(p)"><i [style.background]="color(p)"></i>{{ p }}</a>
-                    }
-                  </span>
-                </th>
-                <td>{{ nf(g.counts.proposed) }}</td>
-                <td>{{ nf(g.counts.approved) }}</td>
-                <td>{{ nf(g.counts.partial) }}</td>
-                <td>{{ nf(g.counts.rejected) }}</td>
-                <td>{{ nf(unvoted(g.counts)) }}</td>
-              </tr>
-            }
-          </tbody>
-        </table></div>
-        <!-- Phone: the six columns as one row per proposer, its proposals split into one bar (approved, in part, rejected, the rest). -->
-        <ul class="am-list">
+        <!-- One row per proposer, as Partidos' «No Parlamento» (.rank-list): who and how it voted the Budget, its proposals as one
+             split bar (the key above it), how many. Seat order, no position number: not a ranking. A row opens its proposals below. -->
+        <ul class="wk-legend">
+          <li><i class="approved"></i>Aprovadas</li><li><i class="part"></i>Aprovadas em parte</li><li><i class="rejected"></i>Rejeitadas</li><li><i class="no"></i>Não votadas</li>
+        </ul>
+        <ol class="rank-list am-rows">
           @for (g of b.groups.value; track g.key) {
             <li>
-              <span class="am-who who">
-                @if (g.kind === 'deputies') { <span class="dep">Deputados do</span> }
-                @for (p of g.parties; track p) {
-                  <a class="ptag" [routerLink]="slug(p) ? ['/partido', slug(p)] : null" [title]="name(p)"><i [style.background]="color(p)"></i>{{ p }}</a>
-                }
-              </span>
-              <b class="am-n">{{ nf(g.counts.proposed) }} <small>propostas</small></b>
-              <span class="am-bar" aria-hidden="true">
-                <i class="ok" [style.flex-grow]="g.counts.approved"></i><i class="part" [style.flex-grow]="g.counts.partial"></i><i class="no" [style.flex-grow]="g.counts.rejected"></i><i class="rest" [style.flex-grow]="unvoted(g.counts)"></i>
-              </span>
-              <span class="am-line"><b class="ok">{{ nf(g.counts.approved) }}</b> aprovadas · {{ nf(g.counts.partial) }} em parte · <b class="no">{{ nf(g.counts.rejected) }}</b> rejeitadas@if (unvoted(g.counts); as r) { · {{ nf(r) }} não votadas }</span>
+              <button type="button" class="rank-row" [class.on]="open() && who() === g.key" [attr.aria-label]="'Ver as ' + nf(g.counts.proposed) + ' propostas de ' + label(g)" (click)="pick(g.key)">
+                <span class="rank-who">
+                  <span class="rank-name who">
+                    @if (g.kind === 'deputies') { <span class="dep">Deputados do</span> }
+                    @for (p of g.parties; track p) { <span class="ptag" [title]="name(p)"><i [style.background]="color(p)"></i>{{ p }}</span> }
+                    <span class="caret" aria-hidden="true"></span>
+                  </span>
+                  <span class="rank-meta">@if (voteWord(g); as v) { <b [class]="'vw ' + v.key">{{ v.word }}</b> · }<b class="ok">{{ nf(g.counts.approved + g.counts.partial) }}</b> {{ g.counts.approved + g.counts.partial === 1 ? 'aprovada' : 'aprovadas' }}@if (g.counts.partial) { ({{ nf(g.counts.partial) }} em parte) } · {{ nf(g.counts.rejected) }} {{ g.counts.rejected === 1 ? 'rejeitada' : 'rejeitadas' }}</span>
+                </span>
+                <span class="rank-bar" aria-hidden="true">
+                  <span class="segs" [style.width.%]="100 * g.counts.proposed / maxProposed()">
+                    @if (g.counts.approved) { <i class="approved" [style.flex-grow]="g.counts.approved"></i> }
+                    @if (g.counts.partial) { <i class="part" [style.flex-grow]="g.counts.partial"></i> }
+                    @if (g.counts.rejected) { <i class="rejected" [style.flex-grow]="g.counts.rejected"></i> }
+                    @if (unvoted(g.counts)) { <i class="no" [style.flex-grow]="unvoted(g.counts)"></i> }
+                  </span>
+                </span>
+                <span class="rank-value">{{ nf(g.counts.proposed) }}<small> propostas</small></span>
+              </button>
             </li>
           }
-        </ul>
+        </ol>
         @if (hasDeputies(b)) { <p class="section-note">«Deputados do» = propostas assinadas por deputados em nome próprio, não pelo grupo parlamentar.</p> }
 
         @if (listCount(b); as n) {
@@ -106,7 +94,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
             </button>
           </div>
           @if (open()) {
-            <div class="panel">
+            <div class="panel" id="alteracoes-lista" tabindex="-1">
               @if (restState() === 'loading') { <p class="section-note" role="status">A carregar as propostas não aprovadas…</p> }
               @if (restState() === 'error') { <p class="section-note" role="status">As propostas não aprovadas não carregaram: a lista mostra só as aprovadas.</p> }
               <!-- The list's filters (docs/design.md §7.3): official words with their counts; on a phone, the Filtros sheet. -->
@@ -205,30 +193,35 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
   `,
   styles: `
     section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-content: start; min-width: 0; }
-    /* Phone: six number columns do not fit a folded card; the table scrolls inside itself, not the page. */
-    .am-scroll { overflow-x: auto; min-width: 0; scrollbar-width: thin; }
-    @media (max-width: 520px) { .am th[scope="row"], .am thead th:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); box-shadow: 1px 0 0 var(--line); padding-right: 6px; } }
-    .am { width: 100%; min-width: 320px; border-collapse: collapse; font-size: 15px; }
-    .am th, .am td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; }
-    .am thead th { font-size: 12.5px; font-weight: 600; color: var(--muted); vertical-align: bottom; }
-    .am th[scope="row"], .am thead th:first-child { text-align: left; padding-left: 0; }
+    .section-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+    .section-head h3 small { margin-left: 6px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    /* The proposers (.rank-list, styles.css) as buttons: no position and no logo column, so who · bar · how many. */
+    .am-rows .rank-row { width: 100%; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) 7.5em; grid-template-areas: "who bar value";
+      border-width: 0 0 1px; background: none; font: inherit; text-align: left; cursor: pointer; }
+    .am-rows .rank-row:hover .rank-name > .ptag, .am-rows .rank-row.on .rank-name > .ptag { box-shadow: var(--hover-ring); }
+    .am-rows .rank-row.on { background: var(--band); }
+    .am-rows .rank-row.on .caret { transform: rotate(-135deg); }
+    .am-rows .rank-name .caret { margin-left: 4px; }
+    .am-rows .rank-value { font-size: 18px; }
+    .am-rows .rank-meta b { font-weight: 600; }
+    .am-rows .rank-meta b.ok, .vw.F { color: var(--pos-f); }
+    .vw.C { color: var(--pos-c); }
+    .vw.A, .vw.M { color: var(--ink); }
+    /* The bar's parts, in the legend's colours (styles.css: .wk-legend .approved / .rejected / .no). */
+    .segs .approved { background: var(--pos-f); }
+    .segs .rejected { background: var(--pos-c); }
+    .segs .no { background: var(--rest); }
+    /* «Em parte»: the approved green, lighter. */
+    .wk-legend .part, .segs .part { background: color-mix(in srgb, var(--pos-f) 45%, var(--surface)); }
+    @media (max-width: 560px) {
+      .am-rows .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
+    }
     .who { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
     .dep { font-size: 12.5px; font-weight: 400; color: var(--muted); }
     .panel { display: grid; gap: 12px; min-width: 0; }
     /* The list's filters sit inside the opened fold: not sticky (the fold is short-lived), on the panel's white. */
     .panel .filter-bar { position: static; padding: 0 0 12px; background: none; }
-    .am-list { display: none; list-style: none; margin: 0; padding: 0; }
     @media (max-width: 560px) {
-      .am-scroll { display: none; }
-      .am-list { display: grid; border-top: 1px solid var(--line); }
-      .am-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
-      .am-n { font-size: 17px; font-weight: 600; white-space: nowrap; }
-      .am-n small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
-      .am-bar { grid-column: 1 / -1; display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; background: var(--band); }
-      .am-bar i { display: block; min-width: 0; }
-      .am-bar .ok { background: var(--pos-f); } .am-bar .part { background: color-mix(in srgb, var(--pos-f) 45%, #fff); } .am-bar .no { background: var(--pos-c); } .am-bar .rest { background: var(--pos-a); }
-      .am-line { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
-      .am-line b { font-weight: 600; } .am-line b.ok { color: var(--pos-f); } .am-line b.no { color: var(--pos-c); }
       /* The list: flush in the fold (no card inside it). */
       .panel { padding: 0; border: 0; background: none; }
     }
@@ -278,16 +271,35 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
       .pdf-l { display: none; }
       .pdf-s { display: inline; }
     }
-    @media (max-width: 520px) {
-      .am { font-size: 13px; }
-      .am th, .am td { padding: 7px 3px; }
-      .am thead th { font-size: 11.5px; }
-    }
   `
 })
 export class BudgetAmendmentsComponent {
   /** The budget year /orcamento shows. */
   readonly year = input.required<number>();
+  /** How each group voted that Budget in the final vote (budget.json), said on its row. */
+  readonly positions = input<Record<string, 'F' | 'A' | 'C' | 'M'> | null>(null);
+  private readonly doc = inject(DOCUMENT);
+
+  /** The longest bar is the proposer with most proposals; every bar is on that one scale. */
+  readonly maxProposed = computed(() => Math.max(1, ...(this.b()?.groups.value ?? []).map(g => g.counts.proposed)));
+  /** A row's vote on the Budget, in words: one word when its groups voted alike; none for deputies signing in their own name. */
+  voteWord(g: AmendmentGroup): { key: string; word: string } | null {
+    const pos = this.positions();
+    if (!pos || g.kind === 'deputies') return null;
+    const ks = [...new Set(g.parties.map(p => pos[p]))];
+    if (ks.length !== 1 || !ks[0]) return null;
+    const many = g.parties.length > 1;
+    const word = { F: many ? 'Votaram a favor' : 'Votou a favor', A: many ? 'Abstiveram-se' : 'Absteve-se', C: many ? 'Votaram contra' : 'Votou contra', M: 'Votou em mais de uma coluna' }[ks[0]];
+    return { key: ks[0], word };
+  }
+  /** A proposer's row: its proposals in the list below (the list opens filtered to it); the same row again lets the filter go. */
+  pick(key: string): void {
+    const again = this.open() && this.who() === key;
+    this.who.set(again ? '' : key);
+    this.open.set(true);
+    this.reset();
+    if (!again) setTimeout(() => this.doc.getElementById('alteracoes-lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
 
   private readonly service = inject(AmendmentsService);
   private readonly file = toSignal(this.service.file$);

@@ -55,14 +55,10 @@ h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
 .logo-sm span { font-weight: 600; font-size: 11px; color: var(--muted); }
 .rank-name .full { font-weight: 400; color: var(--muted); font-size: 13px; }
 
-/* Every bar in parts, a thin white line between them (the key above the list names the parts). */
-.segs { display: flex; height: 100%; border-radius: 3px; overflow: hidden; }
-.segs i { min-width: 2px; border-radius: 0; }
-.segs i + i { border-left: 3px solid var(--surface); }
 .part-key .sample { overflow: hidden; }
 .part-key .cut { position: absolute; top: 0; bottom: 0; left: 40%; width: 3px; margin-left: -1.5px; background: var(--surface); }
 .part-legend { margin: 0; }
-@media (max-width: 560px) { .segs i + i { border-left-width: 2px; } .part-key .cut { width: 2px; margin-left: -1px; } }
+@media (max-width: 560px) { .part-key .cut { width: 2px; margin-left: -1px; } }
 .part-n { display: block; margin-top: 1px; font-size: 11.5px; line-height: 1.2; }
 .part-key { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .part-key .sample { position: relative; width: 44px; height: 8px; border-radius: 3px; background: var(--amount); }

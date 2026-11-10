@@ -157,3 +157,5 @@ textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var
 /* The buyer's type of organisation (org-types.ts) and a contract's way of awarding (--kind-0..3): a square before the words,
    as on the Entidades and Oportunidades lists (docs/design.md §4.7, §4.2). */
 .type-sq, .kind-sq { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
+/* The funds fan, above the PRR / Portugal 2030 lists: room under it, as the contracts fan has its button. */
+vp-flow.funds-flow { margin-bottom: 20px; }

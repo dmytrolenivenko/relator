@@ -222,13 +222,16 @@ are its short summary. Where they differ, design.md wins.
 24. **Questions answered by the data:** `.answers` rows — the question, one sentence built from the numbers, the value beside
     its reference. A page that holds many figures leads with them, and the lists come after. A question that folds open is
     `.ask` (the question in green, its answer in one line); a figure inside it is a `.fig-row` (name, number, sentence, small
-    chart); the row opens the whole figure in place, as an accordion, one at a time, in the address (`?figura=`), with a link to
-    its own page. The Barómetro is three questions, not a wall of cards. A section landing page (`/parlamento`, `/dinheiro`) stays cards only.
+    chart, chevron); three levels since 9 Nov 2026: the row opens in place, one at a time, in the address (`?figura=`), to the
+    reading, the number and the data day (`.od`), and leads to the figure's own page (`/concorrencia/:id`) with the whole chart. The Barómetro is three questions, not a wall of cards. A section landing page (`/parlamento`, `/dinheiro`) stays cards only.
 25. **A list row that opens in place:** `button.rank-row` with `aria-expanded`; the opened part is a `.panel`, and the
     opened row and the list's lens are in the address (`?abrir=`, `?ver=`). Everything opened in place also has its own page.
     The one exception is `vp-list-row` (the initiative and vote lists, design.md §7.3): a table row whose head is a `div` (it holds a
     link to our page, so it cannot be a button) with a chevron `button[aria-expanded]` as the keyboard's way in; a click elsewhere on the head
-    toggles it too. The rows sit in an `ol.lrows`.
+    toggles it too. The rows sit in an `ol.lrows`. `/entidades` rows (9 Nov 2026) work the same way: the name is the link to
+    `/entidade/:nif`, the chevron button and a click elsewhere open `vp-entidade-open` (`?abrir=<nif>`).
+    **Three levels** (9 Nov 2026) on the initiative and vote lists and on Entidades, Concorrência and Oportunidades: the row (key
+    clues) → opened in place (the facts that answer at a glance, then «Ver … completo ›», filled) → the detail page.
 26. **Few words.** A number carries a label of a few words; the sentence that explains it sits behind a click (a fold,
     a row that opens, a `<details>`), never above the number. An intro is one line.
 27. **The picture first, the list on demand (Dinheiro).** Every Dinheiro screen opens with an **answer** (a sentence computed from the
@@ -250,10 +253,15 @@ are its short summary. Where they differ, design.md wins.
     is the screen's own; its "how to read" behind *Como ler* ⓘ; the filters that change it, as Deputados: underline tabs and .choice buttons inside the chart section) → the sticky `.filter-bar` (search · narrowing · order · Limpar) →
     `.hits` → rows that open in place (name + `.caret`; a name that leads to a page ends in `›`) → `vp-fin-next` (the other screens
     as their questions, then the sources). Every block shows under every filter: an empty slice says so, it never disappears.
-    **The only Finanças detail page is `/entidade/:nif`.** A category, a ministry, a município and a Barómetro figure open in place;
-    their old addresses (`/categoria/:cpv`, `/municipio/:nif`, `/barometro/b1`, `/ministerios`, `/categorias`, `/empresas`,
-    `/municipios`, `/agenda`) redirect to the open row, and the sitemap lists only the four pages (this replaces rule 20's "own page"
-    and rule 25's "also has its own page" for Finanças). The Agenda is Oportunidades' list: with a district chosen it lists every
+    **Finanças detail pages:** `/entidade/:nif`, and since 9 Nov 2026 an Orçamento area (`/orcamento/area/:code?ano=`, `features/budget/budget-area.component.ts`, its numbers shared with the opened row through `budget-area.util.ts`; the parts' years come from `budget.json` `groupMoney.history`), a Barómetro figure (`/concorrencia/:id`, all the figure's
+    tabs, sources and Incorporar) and a contract ending (`/contrato/:id?d=<district>`, `features/contrato/`: the contract, who
+    buys and holds it with `agenda/perfis.json`, then this buyer's other contracts ending, this buyer with this holder, and similar
+    contracts of other buyers, all from the district's `agenda/<slug>.json`; without `?d=`, or not found there, it tries
+    `sem-local`, `portugal` and `distrito-nao-determinado`, which hold the contracts the national list has no district for).
+    A category, a ministry and a município open in place only; their old addresses (`/categoria/:cpv`, `/municipio/:nif`,
+    `/ministerios`, `/categorias`, `/empresas`, `/municipios`, `/agenda`) redirect to the open row, and `/barometro/b1` to
+    `/concorrencia/b1`. The sitemap lists the four pages and the prerendered `/entidade/:nif` only: no HTML is written for the
+    figure and contract pages (this replaces rule 20's "own page" and rule 25's "also has its own page" for Finanças). The Agenda is Oportunidades' list: with a district chosen it lists every
     contract of that district, with CSV and `.ics`.
 
 ---
@@ -420,9 +428,14 @@ digest jobs (daily 07:00, weekly Monday 07:00)
     The hub `/financas` is cards only (as Parlamento); the two flows live on the screens they belong to, never in one pipe,
     because the budget (plan, newest year) and the contracts (signed, `categorias.flow` year) are different years and scopes:
     `/orcamento` opens with "De onde para onde" (the total → its ten areas, `vp-flow` in `budget.component`), and `/contratos`
-    (Ministérios tab) with "Quem compra e a quem paga" (`contracts-flow.component.ts`: the 12 biggest buyers, `FLOW_BUYERS` in
-    `tools/lib/categorias.mjs`, and each one's two biggest sellers). The contracts flow draws only the named buyers and says
+    (Ministérios tab) with "Quem compra e a quem paga" (`contracts-flow.component.ts`: two columns, buyers → sellers, from the 60 biggest buyers of the year, `FLOW_BUYERS` in
+    `tools/lib/categorias.mjs`, each with its 3 biggest sellers, `FLOW_SELLERS`). The contracts flow draws only the named buyers and says
     what share of all contracts they are: thousands of small buyers as one grey node would be three quarters of the chart.
+    What each buyer sends to the sellers not drawn goes to one grey "Outros fornecedores" node. The chart has three stages
+    (`STAGES`): 10 buyers × 2 sellers, 20 × 3, 30 × 3; «Mostrar mais» under it opens the next, the last turns it into «Mostrar
+    menos». There is no total column in front (10 Nov 2026): the buyer names sat over the crossing ribbons; the note under the
+    chart says what the drawn buyers add up to. The Ministérios list below it carries the split bar (tender · direct award ·
+    framework) that a separate bar chart used to show: one list, not a chart and a list of the same ministries.
     `vp-flow` takes an optional `middle` column (total → buyers → sellers), draws its ribbons in from left to right on reveal;
     on a phone the diagram is hidden and up to three facts computed from the same `flow` say what it shows (the biggest ribbon by amount, the seller most buyers share, the named buyers' share of all contracts), then a link to Entidades. On a phone every control has a 40 px tap area
     (`styles.css`, "Tap targets on a phone").

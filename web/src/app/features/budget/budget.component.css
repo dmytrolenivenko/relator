@@ -18,17 +18,13 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 .card { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 .card h3 { margin: 0; font-size: 16px; font-weight: 600; }
-/* The party page's thin split bar. */
-.vbar { display: flex; gap: 2px; height: 10px; border-radius: 4px; overflow: hidden; }
 
 /* ---------------- Who approved the chosen year: one box, the seats as one bar, three counts, one line on who decided. */
 .vc { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.vbar.seats { height: 8px; border-radius: 4px; }
-.vbar .seg { min-width: 3px; }
-.seg.F, .sw.F { background: var(--pos-f); }
-.seg.A, .sw.A { background: var(--pos-a); }
-.seg.C, .sw.C { background: var(--pos-c); }
-.seg.M, .sw.M { background: repeating-linear-gradient(135deg, var(--pos-a) 0 3px, var(--surface) 3px 6px); }
+.sw.F { background: var(--pos-f); }
+.sw.A { background: var(--pos-a); }
+.sw.C { background: var(--pos-c); }
+.sw.M { background: repeating-linear-gradient(135deg, var(--pos-a) 0 3px, var(--surface) 3px 6px); }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; flex: none; }
 .vc-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
 .vc-col { display: grid; gap: 6px; align-content: start; min-width: 0; }
@@ -42,7 +38,6 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
    count on the left, its parties beside it — instead of three cramped columns. */
 @media (max-width: 620px) {
   .vc { padding: 0; border: 0; background: none; gap: 10px; }
-  .vbar.seats { height: 6px; border-radius: 3px; gap: 1.5px; }
   .vc-cols { grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: start; }
   .vc-col { display: contents; }
   .vc-k { min-height: 22px; }
@@ -70,7 +65,7 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 
 .areas { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .areas > li { border-bottom: 1px solid var(--line); }
-.area { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 7.5em; grid-template-areas: "name track n"; align-items: center; gap: 6px 14px;
+.area { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 7.5em 36px; grid-template-areas: "name track n chev"; align-items: center; gap: 6px 14px;
   width: calc(100% + 16px); min-height: 52px; margin: 0 -8px; padding: 8px; border: 0; border-radius: 6px; background: none; font: inherit; font-size: var(--fs-body); color: var(--ink);
   text-align: left; cursor: pointer; transition: background .15s, box-shadow .15s; }
 .area:hover { background: var(--surface); box-shadow: var(--hover-ring); }
@@ -86,18 +81,35 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 /* Far below the year's pace: a rate to look at twice, brick (--warn), not the vote red (docs/design.md §2). */
 .a-n small.under { color: var(--warn); font-weight: 600; }
 .a-n small.over { color: var(--ink); font-weight: 600; }
+/* The chevron (docs/design.md §7.3), drawn: the row's button takes the click; turned while open. */
+.a-chev { grid-area: chev; pointer-events: none; }
+.area:hover .a-chev { border-color: var(--green); }
+.area[aria-expanded="true"] .a-chev::after { transform: translateY(1px) rotate(-135deg); }
 @media (max-width: 620px) {
-  .area { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name n" "track track"; }
+  .area { grid-template-columns: minmax(0, 1fr) auto 36px; grid-template-areas: "name n chev" "track track ."; }
   .a-track { height: 8px; }
   .a-track .tick { top: -4px; height: 16px; }
 }
 
-/* Month by month (D6): one sentence under the calendar; the opened area's own months as the landing cards' small columns. */
+/* Month by month (D6): one sentence under the calendar. */
 .pace { margin: 0; font-size: var(--fs-body); line-height: 1.5; max-width: 70ch; }
-.a-months { max-width: 520px; }
 
 /* An opened area: its months, what it includes, and what each part cost. */
-.a-open { display: grid; gap: 20px; margin: 4px 0 14px; }
+/* The opened area's pace, one line over what it includes; brick when well behind the year (as the row). */
+.a-pace { margin: 0; font-size: var(--fs-body); line-height: 1.5; max-width: 70ch; }
+.a-pace b { font-weight: 600; }
+.a-pace b.under { color: var(--warn); }
+/* Opened (level 2): the .od parts on a flat band under the tinted row (docs/design.md §7.3). */
+/* The band bleeds as the row does (.area: margin 0 -8px), so row and band are one block: square where they meet. */
+.a-open { margin: 0 -8px; padding: 14px 16px 18px; border-radius: 0 0 6px 6px; background: var(--band); box-shadow: inset 0 1px 0 var(--line); }
+.area.on { border-radius: 6px 6px 0 0; }
+.a-open .od-facts dd small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.a-open .od-facts dd.under { color: var(--warn); }
+.a-open .hbar-track { background: var(--line); } /* the track on the tinted band */
+.a-parts { display: grid; gap: 6px; }
+.a-cap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.a-cap small { font-weight: 400; }
+.a-more { margin: 0; font-size: 12.5px; color: var(--muted); }
 .card-head h3 small { margin-left: 6px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
 .srcs { display: inline-flex; align-items: center; gap: 6px; }
 /* The groups share one set of columns (subgrid), so every bar starts at the same place. */
@@ -119,10 +131,9 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
   .area::after { content: ''; grid-area: chev; align-self: center; justify-self: end; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
   .area[aria-expanded="true"]::after { transform: rotate(-135deg); border-color: var(--green); }
   .a-name { font-size: 16px; line-height: 1.3; }
-  .a-name .caret { display: none; }
-  /* The opened area's own months repeat the page's chart above, a phone's screen away: what it includes is the news. */
-  .a-pace { display: none; }
-  .a-open .hbar-track { background: var(--line); } /* the track on the tinted band */
+  .a-chev { display: none; }
+  .a-open { margin: 0 -16px; padding: 18px 16px 20px; border-radius: 0; }
+  .a-open .lrow-go { flex: 1 1 150px; justify-content: center; }
 }
 
 .link { margin-left: 8px; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--green); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -131,16 +142,15 @@ section { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 .go { margin: 0; font-size: var(--fs-body); font-weight: 600; }
 .go a { text-decoration: none; }
 .go a:hover { text-decoration: underline; }
-/* The amendments, folded (details.fold, styles.css): inside, the section's own heading would say the summary twice. */
-.fold ::ng-deep .section-head h2 { display: none; }
 
 
 
 
 /* What an area's short name hides (Serviços gerais: the debt's interest), under the name. */
 .a-sub { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
-/* «Quem aprovou», folded: the box would be a box inside the fold. */
+/* «Quem aprovou e o que mudou», folded: no box inside the fold; the vote, then each party's amendments, with room between. */
 .fold .vc { padding: 0; border: 0; background: none; }
+.fold .vc + vp-budget-amendments { display: block; margin-top: 28px; }
 .vc-verdict vp-src { margin-left: 6px; }
 /* The State account's vote (Conta Geral do Estado), folded like «Quem aprovou»: a vote's head, its official notes, its documents. */
 .cge-head { margin: 0; font-size: var(--fs-small); color: var(--muted); }
