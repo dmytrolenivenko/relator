@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-11T12:20:17.868Z",
+  "generatedAt": "2026-11-11T20:12:27.136Z",
   "legislature": "XVII",
   "sources": [
     {
       "id": "ar-iniciativas:51fd494a6003",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=%2fCLEDc3r%2fG49q%2fbsNgi0olC4ZdMwmNXuMlpTYJwtt%2bsLtbb5ZKL%2f2SqMDrIA6COxiWtIbXIkWKpC7qTauQ%2fmYVV1E18HeJIu1NzErxlJeETypZqBeTcdPOkj2uMvamkhLTgW%2b3tEMlh%2fr5bMYBHr%2fP2n5ca9b7exnpIbUif0GENFIuGwd4TQwOukOzsa4KxWYOvg1rPqK7Y8r29FFFntQOnj6Jp8cJoWLD3zLcSV48DtF3IhZyhs9pHW2x2JZA5zpJbbaokG096EVUR4dNfFy9gBomIOGjVdHD%2fgpRz53kgD8mie0%2fCIjV1pdoY1ccW%2fS%2b%2bSm%2bawby9DwDA75sLBUqwKmlcHDcPdp16ggWSRuAs%3d&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=ZFt08TS6WwUkHq1qHv0YEP12YJsLwwKqjJ%2fwSqFn%2bgp01%2fnFwBI1cdPlLK0W%2fEkA%2fEwu2AdHSipg2dRKph3SSrGhPchFbKrlbbWHWDNlDG5CFMfHFGEgHz6PKfErVHexntETsFU2uGSlYvgr6W3wytyMyLcc6f5gbEdnCZ%2bS146RNjaoBDdyMJCLCYhrUmlakz9OjXpsogunNXRGE6OvOZm02cYJRjpjSOoCXBYs%2bwkN%2f4CXdvaHdcczMjb39zbj0MKyScDnMcCPDBrmEWhbvp5uSp%2bAliXGLAy7AyFWTkUlb31DgYNYQ50Dald%2bU8c3afF2DrPpBxRfDsgR4tnkeA7y2PCZjK7fd2B8Hr3XJ2A%3d&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -14,7 +14,7 @@
       "copy": "data/raw/51fd494a6003-IniciativasXVII_json.txt",
       "bytes": 104325663,
       "sha256": "51fd494a6003700d8864d540a2d9af94958d4b5096fd8425df7d6da5be5b6a62",
-      "fetchedAt": "2026-11-11T12:17:10.882Z"
+      "fetchedAt": "2026-11-11T20:09:30.019Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",
@@ -1614,6 +1614,19 @@
       "bytes": 176796,
       "sha256": "0a3ef84cc44e487764a18bac0cee19d38c6256fccd478c57e9352ec63bccdd8e",
       "fetchedAt": "2026-11-01T11:06:28.499Z"
+    },
+    {
+      "id": "ar-texto-315162:18431abfb9d8",
+      "name": "Assembleia da República · Texto da Proposta de Lei 3/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b325a47466b4d575a6b4c546869595759744e4452694f5331684d5441304c5451314d4451794e6d52684e5455315a69356b62324e34&fich=96dad1fd-8baf-44b9-a104-450426da555f.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-315162.pdf",
+      "copy": "data/raw/18431abfb9d8-texto-315162.pdf",
+      "bytes": 135018,
+      "sha256": "18431abfb9d8379f8c532a1911b1733b34c85b0963074991dd82a962827289ab",
+      "fetchedAt": "2026-11-11T20:12:27.133Z"
     },
     {
       "id": "ar-texto-315164:3cd7c33ca2b0",
@@ -29042,7 +29055,6 @@
     "315404"
   ],
   "waiting": [
-    "315162",
     "377201"
   ],
   "items": {
@@ -33244,11 +33256,33 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r7",
       "instruction": "Tipo de iniciativa: Proposta de Lei. Este texto tem 13 páginas (texto curto). Escreve 2 a 5 frases, no máximo 56 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-11T12:20:17.865Z",
-      "failed": [
-        "número(s) fora do excerto citado: 2"
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-11T20:12:27.133Z",
+      "src": {
+        "source": "ar-texto-315162:18431abfb9d8",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "sentences": [
+        {
+          "text": "Passaria a ser restringido o visto para procura de trabalho, restringe-se o visto para procura de trabalho para atividades altamente qualificadas.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "O reagrupamento familiar passaria a depender de residir, há pelo menos 2 anos, legalmente em território nacional para familiares que se encontrem fora do território nacional.",
+          "pages": [
+            6,
+            7
+          ]
+        },
+        {
+          "text": "Os pedidos ao abrigo do regime transitório teriam de ser apresentados impreterivelmente, até ao dia 31 de dezembro de 2025, sob pena de caducidade.",
+          "pages": [
+            11
+          ]
+        }
+      ]
     },
     "315163": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526b596a6b785a6a566b4c54566d5a5749744e4445334d4330355932517a4c545530596a51794e474e6b4d7a497a4d79356b62324e34&fich=4db91f5d-5feb-4170-9cd3-54b424cd3233.docx&Inline=true",
@@ -99469,12 +99503,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r7",
       "instruction": "Tipo de iniciativa: Projeto de Lei. Este texto tem 10 páginas (texto curto). Escreve 2 a 5 frases, no máximo 51 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-11T12:20:17.864Z",
+      "checkedAt": "2026-11-11T20:12:21.613Z",
       "failed": [
-        "lista de artigos numa frase: \"Os artigos 7.º a 10.º, 12.º, 18.º, 20.º, 29.º-A e 38.º do De\"",
-        "frase sem citação: \"Os titulares dos cargos de comando passariam a ser providos \""
+        "lista de artigos numa frase: \"Os artigos 7.º a 10.º, 12.º, 18.º, 20.º, 29.º-A e 38.º do De\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "377202": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59305a446b7a5a5441304c544d344d6d4d744e4749354f5330344d5755314c544a6c596d5a6a596d56694e474e6b4e69356b62324e34&fich=64d93e04-382c-4b99-81e5-2ebfcbeb4cd6.docx&Inline=true",
