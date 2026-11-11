@@ -74,6 +74,11 @@ jobs:
       - name: 'Install the pipeline dependency (Anthropic SDK)'
         run: npm ci --ignore-scripts
 
+      # npm test imports pure modules from web/ (tools/test/lib/ts.mjs transpiles them with web's typescript), so web's dependencies
+      # must be installed first; the build step below reuses them.
+      - name: 'Install the site dependencies (npm --prefix web ci)'
+        run: npm --prefix web ci
+
       - name: '1/10 · Check the data rules (npm test)'
         id: tests
         run: npm test
@@ -189,9 +194,7 @@ jobs:
       - name: '7/10 · Build the site (Angular)'
         id: build
         if: ${{ !cancelled() && steps.tests.outcome == 'success' && steps.dcheck.outcome == 'success' }}
-        run: |
-          npm --prefix web ci
-          npm --prefix web run build
+        run: npm --prefix web run build
 
       - name: '8/10 · Deploy to Cloudflare Workers (this is the step that makes it live)'
         id: deploy

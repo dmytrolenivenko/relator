@@ -38,6 +38,11 @@ jobs:
         id: flags
         run: node tools/check-flags.mjs
 
+      # npm test imports pure modules from web/ (tools/test/lib/ts.mjs transpiles them with web's typescript), so web's dependencies
+      # must be installed first; the build step below reuses them.
+      - name: '2/8 · Install the site dependencies (npm --prefix web ci)'
+        run: npm --prefix web ci
+
       - name: '2/8 · Check the data rules (npm test)'
         id: tests
         run: npm test
@@ -90,9 +95,7 @@ jobs:
 
       - name: '5/8 · Build the site (Angular)'
         id: build
-        run: |
-          npm --prefix web ci
-          npm --prefix web run build
+        run: npm --prefix web run build
 
       # The test site must stay out of search engines (Workers static assets read _headers).
       - name: '6/8 · Mark the test site noindex'
