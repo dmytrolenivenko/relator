@@ -1,5 +1,7 @@
 import { Position, VotesFile } from '../../core/models/vote.models';
 import { PartiesFile } from '../../core/models/party.models';
+import type { ResumoItem } from '../../core/models/resumos.models';
+import type { PrimeiraCard } from './primeira';
 
 /** One law vote as the three games use it. Every field is copied from votes.json / parties.json. */
 export interface Law {
@@ -22,7 +24,12 @@ export interface Law {
   phase: string | null;
   pos: Record<string, Position | null>;
   link: string;
+  /** IniId: the key of resumos.json (the E3 summary of the law's text). */
+  iniId: string;
 }
+
+/** A sitting deputy, as «O teu deputado» needs it (deputies.json). */
+export interface DeputyLite { id: string; name: string; party: string; district: string }
 
 export interface GameTheme { id: string; name: string; count: number; laws: Law[] }
 
@@ -36,6 +43,12 @@ export interface VotaTuData {
   all: Law[];
   /** Official glossary entry for "Votação na Generalidade", word for word; null while or when the glossary is missing. */
   gloss: () => string | null;
+  /** The E3 plain-language summary of one law (resumos.json), loaded the first time a card's «O que é isto?» is opened; null when there is none. */
+  resumo: (iniId: string) => Promise<ResumoItem | null>;
+  /** The sitting deputies (deputies.json, ~0.9 MB): fetched only when the reader opens «Os teus deputados». */
+  deputies: () => Promise<DeputyLite[]>;
+  /** The official questions of «Posso votar?» (primeira-vez.json): fetched the first time that game opens; null when the file is missing or cannot give a round. */
+  primeira: () => Promise<PrimeiraCard[] | null>;
 }
 
 /** Published with the games: which votes are in the pool. */
@@ -47,7 +60,7 @@ const official = (u: string | null | undefined): string =>
   u && /^https:\/\//.test(u) ? u : 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/IniciativasLegislativas.aspx';
 
 /** Builds the pool from the site's own files. Same files, same pool, for every visitor. */
-export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: () => string | null): VotaTuData {
+export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: () => string | null, resumo: VotaTuData['resumo'] = async () => null, deputies: VotaTuData['deputies'] = async () => [], primeira: VotaTuData['primeira'] = async () => null): VotaTuData {
   const codes = votes.parties;
   const names: Record<string, string> = {};
   const seats: Record<string, number> = {};
@@ -76,7 +89,8 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
       note: v.description?.value ?? null,
       phase: v.phaseNote?.value ?? null,
       pos: Object.fromEntries(codes.map(p => [p, positions[p] ?? null])),
-      link: official(v.links.official)
+      link: official(v.links.official),
+      iniId: v.iniId
     });
   }
 
@@ -88,5 +102,5 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
     .sort((a, b) => b.count - a.count);
 
   // Only laws whose committee is in the themes list (so every law has a theme name to show).
-  return { legislature: votes.legislature, parties: codes, names, seats, themes, all: themes.flatMap(t => t.laws), gloss };
+  return { legislature: votes.legislature, parties: codes, names, seats, themes, all: themes.flatMap(t => t.laws), gloss, resumo, deputies, primeira };
 }

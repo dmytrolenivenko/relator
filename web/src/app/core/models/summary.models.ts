@@ -52,6 +52,9 @@ export interface SummaryFile {
   /** The newest first-reading votes, rows exactly as in votes.json. */
   latestVotes: Vote[];
   latestVotesSrc: SourceRef;
+  /** The 10 newest contested first-reading votes, the home page's question deck. Absent in a file written before it existed. */
+  deckVotes?: Vote[];
+  deckVotesSrc?: SourceRef;
   recentlyApproved: ApprovedInitiative[];
   recentlyApprovedSrc: SourceRef;
   /** Permanent committees in official order, then "no committee" (when any vote has none). */

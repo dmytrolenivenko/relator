@@ -50,6 +50,7 @@ Three rules hold across all of it:
 | `votes.mjs` (+ `lib/activity.mjs`, `lib/stages.mjs`, `lib/initiative-links.mjs`) | `votes.json`, `activity.json`, `percurso.json` | Every first-reading vote; each group's initiatives, approval and agreement; each initiative's stage (short form on every vote and initiative) and its whole route (`percurso.json`, ~105 KB gzipped, read only by `/iniciativa/:id` and `/votacao/:id`: plenary and committee votes, rapporteurs, joint initiatives). Committee votes live only there: votes.json and activity.json never read them. A committee vote line with a code we do not know: shown without positions, one `unreadable` flag. Initiatives the rules cannot read are left out with `unreadable`; over 1% (min 10) stops the run. A phase name the stage rule does not know: one `unreadable` flag per name, the phase shown without a stage |
 | `deputies-activity.mjs` | `deputados/<id>.json`, `deputados/shared.json` | Each deputy's initiatives, questions, speeches, roles |
 | `glossary.mjs` | `glossary.json` | The official AR glossary, word for word; stops under 100 definitions |
+| `primeira-vez.mjs` (+ `lib/primeira-vez.mjs`) | `primeira-vez.json` | First-vote facts and swipe cards from the CNE FAQ and the Portal do Eleitor, question and answer word for word; the numbers come from a fixed rule per fact. Read by the explainer's Part 4 (its clock, candles and calendar are drawn from it) and by the «Posso votar?» game. Optional step; a changed page stops it and the last good file stays. CNE asks for 10 s between requests (`lib/official.mjs`) |
 | `influence.mjs` (+ `lib/influence.mjs`) | `influencia.json` | Influência: committee hearings and audiences (AR Atividades), opinions requested and received and public consultations (Iniciativas); joined only on official ids; optional step, over 20 unreadable records stops it |
 | `eu-register.mjs` (+ `lib/influence.mjs`) | `registo-ue.json` | The EU Transparency Register's Portuguese organisations; individuals and personal fields dropped by rule; optional step, stops under 150 rows or on a count mismatch |
 | `budget.mjs` | `budget.json` | State Budget: Entidade Orçamental files and Parliament's amendments |
@@ -60,6 +61,8 @@ Three rules hold across all of it:
 | `lib/health.mjs` | – | Numbers that only fall when a parser broke (records read, share of changes joined, share with a documents link…). `run.mjs` measures each passed step against the published copy; a fall over 30% keeps the published file like a failed step. Not for steps with their own flags (parties, votes, glossary, deputies); `accept_data_drop` accepts a fall |
 | `change-report.mjs` (+ `lib/shape.mjs`) | `.data-changes.md` (not published) | When a step fails or its numbers fell: the step's last error lines (long quoted text cut) and what changed in the shape of each official file it reads against the last copy (field kinds, masked value patterns, emptier fields, new or gone fields; never the values). In step 10's log and the run summary |
 | `autofix.mjs` (+ `lib/autofix.mjs`, `lib/steps.mjs`) | a commit, or an issue | Self-healing, see below |
+
+**The explainer's first data load.** Parts 1 to 3 are static scripts. Part 4 (`explicador/4-voto.html`) is the first that reads a data file before it builds (`loadFacts` and `window.DEFER_BOOT` in `explicador/engine.js`); with no readable file it shows its no-data ending and guesses nothing.
 
 **Dependencies.** Until 28 Oct 2026 the pipeline had none (Node built-ins only). It now has one: `@anthropic-ai/sdk`,
 pinned to an exact version in the root `package.json`/`package-lock.json`, installed in CI with `npm ci --ignore-scripts`
@@ -149,7 +152,7 @@ starts. The words come from `core/seo-text.ts`, shared with the page components,
 text. Cloudflare serves `partido/psd.html` at `/partido/psd`; an address with no file still gets `index.html`, which carries
 the generic site text and no canonical tag. Cloudflare's Free plan takes 20,000 files per version, so the build **fails above
 19,500** (`FILE_LIMIT`); on Paid, raise `ENTITY_PAGES` toward every entity. It also writes `/llms.txt` (what Relator is, how
-to cite it). Tests: `tools/test/prerender.test.mjs`.
+to cite it). Tests: `tools/test/prerender.test.mjs`. A pure TypeScript module from `web/` is tested with `tools/test/lib/ts.mjs` (transpiled by the `typescript` package under `web/node_modules`); such a module may import only types.
 
 ### Design rules
 

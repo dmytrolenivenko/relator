@@ -1,6 +1,6 @@
 # Parlamento: the Pontos bible
 
-One visual language for the three parts: **Pontos**. Every person is a dot with a face, and a dot is a seat, so your vote, the deputy and the majority are the same object from the first frame to the last. There is almost nothing to draw, which is the point: nothing can drift.
+One visual language for the four parts: **Pontos**. Every person is a dot with a face, and a dot is a seat, so your vote, the deputy and the majority are the same object from the first frame to the last. There is almost nothing to draw, which is the point: nothing can drift.
 
 The art lives in `art.js`, the places in `sets.js` (§9), both in `web/public/explicador/` (the only copy; this folder keeps the docs). The old `art-preview.html` and `style-options.html` (approved reference: tab A) were removed on 2026-11-09; see git history.
 
@@ -29,11 +29,11 @@ Citizens and voters take a CSS variable, not `color`: `style="--dot:#…"` on th
 
 | name | bg | floor | phases |
 |---|---|---|---|
-| cream | `#FFF7DD` | `#F1E6C8` | O teu voto, A ideia |
-| sky | `#EAF2FB` | `#D9E6F3` | Os círculos, Ninguém tem 116 |
-| sage | `#EDF5EE` | `#DCE8DF` | Os lugares, votações, O Governo, Como se vota |
-| sand | `#F6F0E4` | `#EADFCB` | A sala, Comissão |
-| lilac | `#F1ECF8` | `#E2D9EE` | No boletim, O programa |
+| cream | `#FFF7DD` | `#F1E6C8` | O teu voto, A ideia, Já estás inscrito |
+| sky | `#EAF2FB` | `#D9E6F3` | Os círculos, Ninguém tem 116, Leva um documento |
+| sage | `#EDF5EE` | `#DCE8DF` | Os lugares, votações, O Governo, Como se vota, A escola abre |
+| sand | `#F6F0E4` | `#EADFCB` | A sala, Comissão, A fila ainda conta |
+| lilac | `#F1ECF8` | `#E2D9EE` | No boletim, O programa, Não podes no domingo? |
 | blush | `#FBEDEB` | `#F2D9D4` | Belém, E se cair? |
 | paper | `#F2F2EC` | `#E4E2D8` | Diário da República |
 
@@ -89,6 +89,7 @@ No hair, no clothes, no legs. The two referees are **neutral greys**, never near
 | vote | both hands in front (18.6 / 45.4, 99) holding the marked ballot | down | "hmm" | `char-cit-vote` |
 | hold / fold | both hands in front (23.6 / 40.4, 99.4) holding a folded ballot | ahead | smile | `char-cit-fold`, `char-voter-*-hold` |
 | drop | right hand up and forward (61.4, 66.6) | up and right | open | `char-cit-drop` |
+| vouch | right hand on the chest (39, 98), in front: «sob compromisso de honra» | ahead | smile | `char-cit-vouch`, `char-voter-a/b/c-vouch` |
 | portfolio | left hand on the case (7.4, 91.6) | ahead | smile | `char-min` |
 | sit | the dot settles 10 lower onto the seat line y 97, squashed to 93% (top of head y 48.6), no ground shadow | ahead | as idle | `char-*-sit` |
 | desk | dot centre (50, 42) behind the desk top (y 60), hands on the desk | — | — | `char-par`, `char-par-bell`, `char-pr-desk` |
@@ -120,6 +121,12 @@ The same dot at r 7.4 in `currentColor`, with hand dots, the highlight and a fac
 - **Polling station** (`bld-polling`, viewBox `0 0 760 360`, drawn 1:1, floor line = bottom): a school room's back wall for Part 1, scaled to the 32.5-unit dot. Cream wall (runs up to y −300, so a tall phone never sees its top), sage dado (rail top y 294), a door on the left for the queue, a cork notice board with the voters' lists, a green banner (engine text "ASSEMBLEIA DE VOTO" at (380, 190.5), font 12, white), a window with a radiator, and two pendant lamps that sway slowly. Booth and urn stand anywhere on y 360 between x 260 and 520. Place it with `ART.attrs("bld-polling", cx, floorY, 360)`.
 - **Greenery:** `prop-shrub` (`0 0 40 32`, ground y 31) and `prop-hedge` (`0 0 120 36`, five puffs, ground y 33) are round, two greens (`#86B592` over `#6E9E7A`), a highlight per puff, one ground shadow. Never a box hedge or a slab. The shrub sways a little; Belém uses it either side of the door.
 - **Imprensa Nacional** (`bld-press`): a rounded steel machine with a chimney (steam puffs), a paper stack, a window with the paper running through it; the flywheel (centre 34,100) and rollers (80,96 and 106,96) are separate symbols so the scene can spin them.
+- **School front** (`bld-school`, viewBox `0 0 320 200`, drawn 400 × 250 so the door fits a 70-tall dot): an ochre block, a taller entrance with a soft gable, dot windows, a flag, two shrubs. Clock recess centre (160, 76) r 22 (`SETS.clock` goes there). Door opening x 132–188, y 122–192, with its leaves `bld-school-door-l/r` (each 28 × 70, hinged on their outer edges at (132, 122) and (160, 122); they swing by `scaleX` → .14 about the hinge, and the light behind them is the part's). Floor line = the symbol's bottom.
+- **Documents** (no text, a photo dot and bars): `prop-card-id` and `prop-card-licence` (0 0 40 28), `prop-card-passport` (0 0 26 34).
+- **The register:** `prop-cabinet` (0 0 70 84, three drawers, a slot in its top at x 14–56, y 5–9) and `prop-card-file` (0 0 30 38, a person's card with a face dot) with `prop-card-file-ghost` (the same card not yet complete; fade one over the other).
+- **A cake:** `prop-cake` (0 0 64 44, candle ring centre (32, 15), rx 21, ry 3.6) and `prop-candle` / `prop-candle-off` (0 0 6 16; the stick takes `style="--c:#…"`; swap the href to light one). `SETS.candles` puts n of them round the ring.
+- **A driven clock:** `prop-clock-face`, `prop-clock-hour`, `prop-clock-min` (the same box as `prop-clock`, centre at the origin; `SETS.clock` stacks and turns them from a number of hours). `prop-clock` keeps its fixed hands for a clock that only has to be there.
+- **A map pin** `prop-pin` (0 0 24 34, tip at (12, 33)) and **a polling table** `prop-table-polling` (0 0 200 60, top y 0–12, a green cloth; members stand behind it, feet on y 12).
 - **Props** follow the same rule: urn (glass on a slate lid, slot x 34–66), booth (sage screen with a green header, side wings and a writing ledge on the right, sized for a dot), jar, calendar, desk, table, chair, clock, window, plant, trees, flag, ballot, paper, banner, bulb, cloud, plane, pencil, roll. Exact anchors are in `ART.sym[id].note`.
 
 ## 6. Type inside the SVG
@@ -149,6 +156,7 @@ Every part uses these and nothing else:
 | **counters, draw-ons** | `none` |
 | **ambient** | SMIL in the art (blink, breath, flag, steam, bell): never in the timeline |
 
+- **Shared helpers:** `MOTION` in `engine.js` (`fr`, `A`, `pop`, `land`, `hop`, `walk`, `person`) holds this vocabulary for a part with no private copy (Part 4). Parts 1 and 3 keep theirs; a top-level `const pop` in the engine would clash with them.
 - **The carried object is the transition.** The ballot becomes a seat dot; the PM walks from the hemicycle to Belém; the bill walks between every scene in part 3.
 - **Crowds** always stagger (`stagger: { amount: 1.2–2.2, from: 'center' | 'end' | 'edges' }`). 230 seats never pop at once.
 - **Arcs.** Anything that flies goes up and out on `power1.out`, then down and in on `power2.in`.
@@ -215,8 +223,13 @@ The proportions are the hall's (r 28, top 186, bot 448), scaled by `r`. The glas
 | `far(o)` | Lisbon on the horizon: haze, far hill with roofs, the 25 de Abril bridge, near hill, birds | `x0`, `x1`, `ground`, `bottom`, `hills`, `rnd`, `inset`, `bridge {x, deck, s}`, `birds` | 1 (behind São Bento), 2 (behind Belém), 3 (behind Belém and the press) |
 | `lamp(x, y, b)` | a street lamp, its glow breathing (`b`: loop offset) | | 1, 2, 3 |
 | `conselhoInside(o)` | the Conselho's room around `bld-conselho`: wall, rail, dado, floor, `prop-window`s either side | `cx`, `cy`, `x0`, `x1`, `top`, `band`, `cornice`, `windows` | 2, 3 |
-| `calcada(x0, x1, y0, y1)` | the calçada portuguesa's waves | | 3 |
-| `boardPaper(g, d, o)` | the closing board's paper: dot grid drifting, light breathing, the road as a white lane with a dashed centre line | `cy`, `classic` | 1, 2, 3 |
+| `calcada(x0, x1, y0, y1)` | the calçada portuguesa's waves | | 3, 4 |
+| `home(parent, o)` | a hall at home: a faint wall, a dado and rail, skirting, floor, arched windows, rugs, and an optional lit doorway | `x0`, `x1`, `floor`, `windows` [x…], `rugs`, `door` (x) | 4 (the dot's hall; the calendar wall) |
+| `street(parent, o)` | any exterior: Lisbon behind (`far`), drifting clouds, the pavement with its calçada and kerb, lamps | `x0`, `x1`, `ground`, `seed`, `lamps` [x…], `clouds`, `birds`, `bridge` | 4 |
+| `clock(parent, o)` | a clock that shows a number: `{ g, set(h) }`; the hour hand turns h·30°, the minute hand (h mod 1)·360° | `cx`, `cy`, `r` | 4 (and the closing board) |
+| `candles(parent, n, o)` | n candles round an ellipse, back ones first; returns the `<use>`s | `cx`, `cy`, `rx`, `ry`, `w`, `h`, `colors` | 4 |
+| `days(parent, o)` | a calendar sheet: the days from `from` counting down to 0, `cols` to a row, each a square with its number (0 carries a ballot); returns `{ nodes: { n: { g, bg, label } } }` so the part lights a range | `x`, `y`, `from`, `cols`, `size`, `gap` | 4 |
+| `boardPaper(g, d, o)` | the closing board's paper: dot grid drifting, light breathing, the road as a white lane with a dashed centre line | `cy`, `classic` | 1, 2, 3, 4 |
 | `outside`, `bird`, `rug`, `loop`, `drift`, `N`, `rng` | the helpers the sets are made of | | |
 
 **Not merged yet: the booth.** Parts 1 and 2 draw different booths:
@@ -224,3 +237,19 @@ The proportions are the hall's (r 28, top 186, bot 448), scaled by `r`. The glas
 - Part 2: two curtains, a short ledge, posts at ±186.
 
 Which design is the booth is a design decision. Once it is made, it goes into `sets.js` like the rest.
+
+## 10. Hand-over to the journey (Nov 2026)
+
+The HTML end block under Part 3's closing board hands over to the Vota tu journey: «Agora uma lei a sério: responde a leis reais e sai com a tua prova.» and the green button «Começar o percurso →» to `/vota-tu` (first in the row; «Ver a Parte 1» second). Text only: no art, no set, no URL parameter. The journey's door reads `document.referrer` and, when the visitor comes from `/explicador/`, says «Já viste como funciona. Agora decide.» and drops the primer link.
+
+Part 4 (`4-voto.html`) ends with its own block: «Achas que já sabes? **Testa em 1 minuto.**» with «Posso votar? →» to `/vota-tu?jogo=primeira` (the swipe round; hidden when the data file cannot be read, since the game reads the same file) and «Começar o percurso →» to `/vota-tu`, then a text link «Ver outra vez». No two-line button: the short one keeps its width, the long one gets the rest.
+
+## 11. Part 4 «Como se vota» (Nov 2026): the one part that reads data
+
+Every number and every official sentence in Part 4 comes from `/data/primeira-vez.json` (the daily step `tools/primeira-vez.mjs`), read once before the part builds:
+
+- **The art reads numbers.** The school's clock goes round to `horario.abre` and later `horario.fecha`; the candles are `registo.idade`; the calendar's squares and the lit ranges are `antecipadoDatas` (`pedidoDe` to `pedidoAte`, and `dia`). No number is in the code.
+- **The captions are our words and carry no fact.** The fact is in the «fonte» chip: the official text word for word, who says it, its address and «Verificado a <date>» (the receipt's `fetchedAt`).
+- **The page waits for its data.** `window.DEFER_BOOT = true` (inline, before `engine.js`), then `loadFacts(url)` (`null` if the file cannot be read), then the part builds, then `boot()` and `start()` **in that order** (`boot` resets the clock to 0, `start` opens the step in the address).
+- **A file that is missing, or a fact that is missing or out of range, sends the part to its no-data ending:** the cover, the closing board (it has no number in it) and the end block, which then carries the official links and one grey line. Nothing is ever guessed.
+- **World:** the dot's hall x −500–900 · the street and the school x 1000–2400 · the polling room x 2500–3900 · the calendar wall x 4000–5400 · the map of Portugal far below it (y 1200–1760). Regions stand 1500 apart so a PC never sees a neighbour. Moves between places are the door grammar of Part 3 (push into the lit door, the screen whitens, cut, pull back from the next place's door), or a plain whitening when time passes.

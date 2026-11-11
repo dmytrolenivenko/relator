@@ -211,6 +211,7 @@
 .vt .pic-b span:nth-child(4) { width: 85%; }
 .vt .cad { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; }
 .vt .cad h2 { font-size: 15px; }
+.vt .cad-reg { font-size: 14px; font-weight: 600; color: var(--green); text-underline-offset: 3px; justify-self: start; }
 .vt .cad-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; font-size: 14px; align-items: baseline; }
 .vt .cad-row span:first-child { color: var(--muted); font-size: 13px; }
 .vt .cad-row.empty span:last-child { color: var(--muted); }
@@ -685,3 +686,57 @@
   .vt .hub .feat .btn { grid-column: 1 / -1; }
   .vt .hub .t small, .vt .hub .cad p { font-size: 13px; }
 }
+
+/* Journey: the door, "Onde discordaste" and the proof block (docs/design.md §13.1). */
+.vt .door { display: grid; gap: 14px; max-width: 560px; }
+.vt .door-k { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vt .door h1 { font-size: 30px; line-height: 1.1; }
+.vt .door-steps { display: grid; gap: 6px; padding-left: 22px; font-size: 15px; }
+.vt .door-primer { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: var(--ink); }
+.vt .door-primer small { color: var(--muted); }
+.vt .dis { display: grid; gap: 8px; margin-bottom: 14px; }
+.vt .dis h2 { font-size: 20px; }
+.vt .prova { display: grid; gap: 10px; padding: 18px 16px 22px; background: #FFF7DD; border-radius: 14px 14px 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 97.5% 100%, 95% calc(100% - 8px), 92.5% 100%, 90% calc(100% - 8px), 87.5% 100%, 85% calc(100% - 8px), 82.5% 100%, 80% calc(100% - 8px), 77.5% 100%, 75% calc(100% - 8px), 72.5% 100%, 70% calc(100% - 8px), 67.5% 100%, 65% calc(100% - 8px), 62.5% 100%, 60% calc(100% - 8px), 57.5% 100%, 55% calc(100% - 8px), 52.5% 100%, 50% calc(100% - 8px), 47.5% 100%, 45% calc(100% - 8px), 42.5% 100%, 40% calc(100% - 8px), 37.5% 100%, 35% calc(100% - 8px), 32.5% 100%, 30% calc(100% - 8px), 27.5% 100%, 25% calc(100% - 8px), 22.5% 100%, 20% calc(100% - 8px), 17.5% 100%, 15% calc(100% - 8px), 12.5% 100%, 10% calc(100% - 8px), 7.5% 100%, 5% calc(100% - 8px), 2.5% 100%, 0 calc(100% - 8px)); }
+.vt .prova-k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vt .prova h3 { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.vt .prova-line { font-size: 17px; }
+.vt .prova-l { display: grid; gap: 8px; padding-left: 0; list-style: none; }
+.vt .prova-l li { display: grid; gap: 2px; padding-left: 10px; border-left: 3px solid var(--line); font-size: 14px; }
+.vt .prova-l small { color: var(--muted); }
+.vt .prova-s { font-size: 13px; color: var(--muted); }
+.vt .cert { font-size: 14px; color: var(--muted); margin: 2px 0 8px; }
+.vt .life { margin-top: 6px; }
+.vt .prova-dl { display: grid; gap: 2px; margin: 10px 0 0; font-size: 13px; }
+.vt .prova-dl small { color: var(--muted); }
+
+/* «O que é isto?»: the E3 summary as a closed fold on every card (label and page links, never the question or the score). */
+.vt .what .what-b p { margin: 6px 0 0; font-size: 14px; }
+.vt .what .ai { font-size: 12px; color: var(--muted); }
+.vt .what .pg { margin-left: 2px; }
+
+/* «Os teus deputados»: an optional fold under the proof; the district select. */
+.vt .dsel { display: grid; gap: 6px; font-size: 15px; margin-top: 8px; }
+.vt .dsel select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.vt .dep-b { display: grid; gap: 8px; margin-top: 12px; }
+.vt .dep-b h3 { font-size: 15px; }
+
+/* «A dois» (R7): the two players are the explainer's citizen greys, never a party colour. */
+.vt .duo-go { margin-top: 8px; }
+.vt .duo-who { margin: 0 0 8px; padding: 6px 12px; border-left: 8px solid var(--dg, #C3BAA8); background: color-mix(in srgb, var(--dg, #C3BAA8) 30%, #fff); border-radius: 8px; font-size: 15px; }
+.vt .duo-pass { display: grid; gap: 12px; align-content: start; }
+.vt .duo-both { display: block; font-size: 15px; }
+.vt .duo-agree { font-size: 28px; margin: 4px 0 0; }
+.vt .duo-h { font-size: 17px; margin: 16px 0 6px; }
+.vt .duo-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.vt .duo-col h3 { font-size: 13px; margin: 0 0 6px; padding: 4px 8px; border-left: 6px solid var(--dg, #C3BAA8); background: color-mix(in srgb, var(--dg, #C3BAA8) 30%, #fff); border-radius: 6px; }
+.vt .duo-col .res-cr { grid-template-columns: 40px minmax(0, 1fr) 34px; gap: 4px; font-size: 12px; }
+.vt .resume { margin: 0; font-size: 14px; }
+
+/* «Posso votar?»: two answers on the swipe card. The hub link is the explainer link's shape, as a button. */
+.vt .ans.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vt button.primer { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.vt .pv-rows { display: grid; gap: 8px; }
+.vt .pv-rows .rule { border-bottom: 1px dashed var(--line-strong); padding-bottom: 8px; }
+.vt .pv-rows .rule summary { width: auto; overflow-wrap: anywhere; }
+.vt .face .fb p { overflow-wrap: anywhere; }

@@ -201,5 +201,62 @@ const SETS = (() => {
   function placeName(parent, text, x, y, o = {}) { const t = mk('text', { x, y, 'text-anchor': 'middle', 'font-size': o.size || 12, 'font-weight': 800, fill: '#56625B', 'letter-spacing': 1.2, ...(o.id ? { id: o.id } : {}) }, parent);
     t.textContent = text; return t; }
 
-  return { C, N, rng, loop, drift, defs, pool, outside, bird, lamp, arch, arches, glass: W.glass, rug, hall, far, conselhoInside, calcada, boardPaper, booth, cordPencil, ballotSheet, placeName };
+  /* A CLOCK THAT SHOWS A NUMBER (art.js prop-clock-face / -hour / -min). The one clock to use whenever the time on it comes from data:
+     art.js's prop-clock has fixed SMIL hands. Drawn centred on (cx, cy) with radius r. Returns { g, set(h) }: h is the time in hours
+     (8 = eight o'clock, 8.5 = half past), any real number; the hour hand turns h·30°, the minute hand (h mod 1)·360°, so a tween of h from
+     8 to 19 is a time-lapse. Call set(h) from the part's onTick, with h read from a proxy the timeline tweens (scrub-safe). */
+  function clock(parent, o = {}) { const { cx = 0, cy = 0, r = 20 } = o, g = mk('g', { transform: `translate(${cx} ${cy})` }, parent), d = 2 * r;
+    const face = mk('use', { href: '#prop-clock-face', x: -r, y: -r, width: d, height: d }, g);
+    const hh = mk('g', {}, g), hm = mk('g', {}, g);
+    mk('use', { href: '#prop-clock-hour', x: -r, y: -r, width: d, height: d }, hh); mk('use', { href: '#prop-clock-min', x: -r, y: -r, width: d, height: d }, hm);
+    mk('circle', { r: N(r * .12, 2), fill: '#DA291C' }, g); // the pin that holds the hands
+    return { g, face, set(h) { hh.setAttribute('transform', `rotate(${N(h * 30, 2)})`); hm.setAttribute('transform', `rotate(${N((h % 1) * 360, 2)})`); } }; }
+
+  /* CANDLES ON A CAKE (art.js prop-cake, prop-candle, prop-candle-off). n candles evenly round an ellipse (cx, cy = its centre, rx, ry),
+     the back ones first so the front ones overlap them; w × h is one candle. Returns the <use>s in order, so the part can light one
+     (swap href prop-candle-off → prop-candle) or pop them in a stagger. o.colors: the sticks' colours, in turn. */
+  function candles(parent, n, o = {}) { const { cx = 0, cy = 0, rx = 21, ry = 3.6, w = 3.2, h = 8.5 } = o, cols = o.colors || ['#8FBFD8', '#F4A89A', '#A9D6B5', '#F2D08A'];
+    const at = [...Array(n)].map((_, i) => { const a = Math.PI * 2 * i / n - Math.PI / 2; return { i, x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a) }; }).sort((p, q) => p.y - q.y);
+    const out = []; at.forEach(p => out[p.i] = mk('use', { href: '#prop-candle', x: N(p.x - w / 2, 2), y: N(p.y - h + 1, 2), width: w, height: h, style: `--c:${cols[p.i % cols.length]}` }, parent));
+    return out; }
+
+  /* A RUN OF DAYS (a calendar sheet): the days counting down from `from` to 0, `cols` to a row, left to right, row by row. Each day is a
+     rounded square with its number in it (the day before the vote; 0 is the voting day and carries a folded ballot instead). Returns
+     { g, nodes: { 14: { g, bg, label }, … }, width, height }: the part lights a range by tweening the bg fills. Positions in (x, y) of
+     parent. No fact in here: the numbers come from the caller, the squares only draw them. */
+  function days(parent, o = {}) { const { x = 0, y = 0, from = 14, cols = 8, size = 38, gap = 6 } = o, g = mk('g', { transform: `translate(${x} ${y})` }, parent), nodes = {};
+    for (let n = from, i = 0; n >= 0; n--, i++) { const c = i % cols, r = Math.floor(i / cols), q = mk('g', { transform: `translate(${c * (size + gap)} ${r * (size + gap)})` }, g);
+      mk('rect', { x: .8, y: 1.8, width: size, height: size, rx: 9, fill: INK, opacity: .09 }, q);
+      const bg = mk('rect', { width: size, height: size, rx: 9, fill: '#fff' }, q); let label = null;
+      if (n) { label = mk('text', { x: size / 2, y: size / 2 + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: INK }, q); label.textContent = n; }
+      else mk('use', { href: '#prop-ballot-fold', x: size / 2 - 11, y: size / 2 - 7.3, width: 22, height: 14.7 }, q);
+      nodes[n] = { g: q, bg, label }; }
+    const rows = Math.ceil((from + 1) / cols); return { g, nodes, width: cols * (size + gap) - gap, height: rows * (size + gap) - gap }; }
+
+  /* A HALL AT HOME (the room a person starts in): translucent, like the sets of the chamber, so it takes every phase's colour. A faint
+     wall, a dado with its rail, the skirting, the floor, a rug, and arched windows (prop-window, with its own cloud and birds) at `windows`
+     (x of each centre). x0…x1 the span (past a PC's edges), floor = the floor line (default 560). Returns the group. */
+  function home(parent, o = {}) { defs(); const { x0 = -900, x1 = 1300, floor = 560, top = -300, windows = [], rugs = [], door = null } = o, w = x1 - x0, g = mk('g', {}, parent);
+    let s = `<rect x="${x0}" y="${top}" width="${w}" height="${floor - top}" fill="${INK}" opacity=".03"/>` +
+      `<rect x="${x0}" y="${floor - 64}" width="${w}" height="64" fill="${INK}" opacity=".045"/><rect x="${x0}" y="${floor - 68}" width="${w}" height="6" fill="#fff" opacity=".7"/>` +
+      `<rect x="${x0}" y="${floor}" width="${w}" height="520" fill="url(#set-floor)"/><rect x="${x0}" y="${floor - 4}" width="${w}" height="5" fill="${INK}" opacity=".08"/>`;
+    for (let x = x0 + 20; x < x1; x += 46) s += `<rect x="${x}" y="${floor - 54}" width="30" height="40" rx="5" fill="${INK}" opacity=".025"/>`; // dado panels
+    windows.forEach(x => s += `<use href="#prop-window" x="${x - 33}" y="${floor - 250}" width="66" height="86.6"/>`);
+    s += rugs.map(r => rug(...r)).join('');
+    // o.door = x: the way out, an arched opening full of daylight (the light a camera can push into); 56 wide, 96 tall, standing on the floor
+    if (door != null) s += `<path d="M${door - 34} ${floor}V${floor - 70}a34 34 0 0 1 68 0V${floor}Z" fill="${INK}" opacity=".08"/>` +
+      `<path d="M${door - 28} ${floor}V${floor - 68}a28 28 0 0 1 56 0V${floor}Z" fill="${C.lamp}" opacity=".85"/><path d="M${door - 28} ${floor}V${floor - 68}a28 28 0 0 1 56 0V${floor}Z" fill="url(#set-lamp)" opacity=".5">${loop('opacity', '.35;.6;.35', 5.2)}</path>`;
+    g.innerHTML = s; return g; }
+
+  /* A STREET WITH LISBON BEHIND IT (any exterior): the far city (far(): haze, hills with roofs, the bridge, birds), clouds drifting, the
+     pavement with its calçada and kerb, and street lamps. o: x0, x1, ground (the pavement's top; the far hills stand on it), seed (the part's
+     own, so the story's random draws keep their places), lamps [x…], clouds [[x, y, w, dur]…], birds, bridge. Returns the group. */
+  function street(parent, o) { defs(); const { x0, x1, ground, seed = 7, lamps = [], clouds = [], birds = [], bridge } = o, g = mk('g', {}, parent), rnd = rng(seed);
+    let s = far({ x0, x1, ground, inset: 20, rnd, hills: [[ground - 34, 34, 1.7, .035], [ground - 12, 20, 4.4, .05]], bridge, birds });
+    clouds.forEach(([x, y, w, d], k) => s += `<g><animateTransform attributeName="transform" type="translate" values="-14 0;14 0;-14 0" dur="${d}s" calcMode="spline" keySplines="${SPL};${SPL}" repeatCount="indefinite"/>` +
+      `<use href="#${['prop-cloud', 'prop-cloud-b', 'prop-cloud-c'][k % 3]}" x="${x - w / 2}" y="${y}" width="${w}" height="${N(w * .45)}"/></g>`);
+    s += `<rect x="${x0}" y="${ground}" width="${x1 - x0}" height="520" fill="url(#set-floor)"/><rect x="${x0}" y="${ground - 2}" width="${x1 - x0}" height="6" fill="${INK}" opacity=".07"/>` + calcada(x0, x1, ground + 24, ground + 300);
+    s += lamps.map((x, k) => lamp(x, ground + 6, k * 1.7)).join(''); g.innerHTML = s; return g; }
+
+  return { C, N, rng, loop, drift, defs, pool, outside, bird, lamp, arch, arches, glass: W.glass, rug, hall, far, conselhoInside, calcada, boardPaper, booth, cordPencil, ballotSheet, placeName, clock, candles, days, home, street };
 })();

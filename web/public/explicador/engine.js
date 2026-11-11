@@ -297,7 +297,12 @@ function frameStage() { const s = $('#svg'); if (!s) return;
   const k = Math.min(innerWidth / 400, innerHeight / 700), top = (innerHeight - 700 * k) / 2, want = Math.min(top, Math.max(0, 188 - 130 * k));
   s.setAttribute('preserveAspectRatio', 'xMidYMin meet'); s.setAttribute('viewBox', `0 ${(-want / k).toFixed(2)} 400 700`); }
 frameStage(); addEventListener('resize', frameStage); PCQ.addEventListener?.('change', frameStage);
-addEventListener('DOMContentLoaded', () => { master.time(.001); master.time(0); onScroll(); requestAnimationFrame(() => document.documentElement.classList.add('ready')); });
+// A part that needs data before it can build its timeline (Part 4) sets window.DEFER_BOOT = true before this file loads, awaits
+// loadFacts(url), builds, calls start() and then boot(). Every other part boots itself on DOMContentLoaded, exactly as before.
+function boot() { master.time(.001); master.time(0); onScroll(); requestAnimationFrame(() => document.documentElement.classList.add('ready')); }
+if (!window.DEFER_BOOT) addEventListener('DOMContentLoaded', boot);
+// the JSON of one of our own data files, or null when it cannot be read (the part then shows its no-data ending: never guessed numbers)
+const loadFacts = url => fetch(url, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 let GATE_LIFT = 22; // % of the stage the art is lifted by while the panel is up (0: the part pans its own camera instead)
 // pcLift: the lift in the PC layout, where the panel sits low in the art column (default: under half the phone lift)
 let GATE_LIFT_PC = 10; function openGate(g, lift = 22, pcLift = lift * .45) { gate = g; GATE_LIFT = lift; GATE_LIFT_PC = pcLift; gsap.set(g, { xPercent: -50, yPercent: 140 }); onScroll(); }
@@ -311,6 +316,35 @@ function toSeg(i, smooth = !reduce) { const s = segs[i]; if (!s) return;
   scrollTo({ top: s.sp.offsetTop + 2, behavior: smooth ? 'smooth' : 'auto' }); }
 
 /* ================================================================ TIMELINE HELPERS */
+/* MOTION: the shared motion vocabulary (design-explicador.md §7) for a part that has no private copy. Parts 1 and 3 keep theirs, so these
+   live in one namespace (a top-level `const pop` here would clash with theirs). Use: const { fr, A, pop, land, hop, walk, person } = MOTION.
+   Every tween is a fromTo with immediateRender:false, so any frame is reachable forward, backward or by a jump. */
+const MOTION = (() => {
+  // the tween: from → to, never rendering the "from" early
+  const fr = (tl, t, a, b, at) => tl.fromTo(t, a, { ...b, immediateRender: false }, at);
+  // an art.js symbol drawn at height h, centred on cx, its bottom on `bottom`
+  const A = (id, cx, bottom, h, attrs = {}, parent) => el('use', { ...ART.attrs(id, cx, bottom, h), ...attrs }, parent);
+  // pop: anything appearing (back.out); a crowd passes a stagger
+  const pop = (tl, t, at, o = {}) => fr(tl, t, { scale: 0, transformOrigin: o.origin || '50% 50%' }, { scale: 1, duration: o.d || .5, ease: o.ease || 'back.out(2.4)', stagger: o.stagger }, at);
+  // land: a small squash about the feet
+  const land = (tl, g, at) => fr(tl, g, { scaleY: .9, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .2, ease: 'back.out(2)' }, at);
+  // hop: anticipation, up, down, land (g is the inner group: its y belongs to the hop only). Returns the time it ends.
+  const hop = (tl, g, at, h = 10) => {
+    fr(tl, g, { scaleY: 1, transformOrigin: '50% 100%' }, { scaleY: .9, duration: .15, ease: 'power2.in' }, at);
+    fr(tl, g, { scaleY: .9 }, { scaleY: 1, duration: .1 }, at + .15);
+    fr(tl, g, { y: 0 }, { y: -h, duration: .25, ease: 'power1.out' }, at + .15);
+    fr(tl, g, { y: -h }, { y: 0, duration: .25, ease: 'power2.in' }, at + .4);
+    land(tl, g, at + .65); return at + .85; };
+  // walk: a move (power2.inOut) with little hops on the way, then a landing. `pos` moves in x, `inner` bobs. Returns the time it ends.
+  const walk = (tl, pos, inner, x0, x1, at, d) => { const n = Math.max(2, Math.round(d / .34));
+    fr(tl, pos, { x: x0 }, { x: x1, duration: d, ease: 'power2.inOut' }, at);
+    fr(tl, inner, { y: 0 }, { y: -4, duration: d / n / 2, ease: 'power1.out', yoyo: true, repeat: n * 2 - 1 }, at);
+    land(tl, inner, at + d); return at + d + .2; };
+  // a person you can move (pos), hop/squash (inner) and flip/re-pose (u), feet at local (0, 0)
+  const person = (parent, id, h, color, x = 0, y = 0) => { const pos = el('g', {}, parent), inner = el('g', {}, pos), flip = el('g', {}, inner);
+    const u = A(id, 0, 0, h, color ? { style: `color:${color}` } : {}, flip); gsap.set(pos, { x, y }); return { pos, inner, flip, u }; };
+  return { fr, A, pop, land, hop, walk, person };
+})();
 const camTo = (tl, c, at, d = 2, ease = 'power2.inOut') => tl.to(cam, { ...c, duration: d, ease }, at);
 const look = (tl, x, y, at, d = .6) => tl.to('.look', { x, y, duration: d, ease: 'power2.inOut' }, at);
 // the intro's fade settles like a caption's: a reader who stops half way lands on the scene, never on the intro dissolving
@@ -463,7 +497,8 @@ function startSteps() { STEP = true; document.documentElement.classList.add('ste
   $('.strip').insertAdjacentHTML('beforeend', '<div class="stepbar" id="stepBar" aria-hidden="true"><b></b></div>');
   NAV.querySelector('.sp').onclick = prev; NAV.querySelector('.sn').onclick = next; document.body.appendChild(NAV);
   const h = +((location.hash.match(/^#(\d+)$/) || [])[1] || 0); // #12 opens step 12 (handy for testing; the address follows the reader)
-  addEventListener('DOMContentLoaded', () => { if (h) { SI = Math.min(STOPS.length - 1, h); master.time(STOPS[SI]); } stepUI(); }); }
+  const first = () => { if (h) { SI = Math.min(STOPS.length - 1, h); master.time(STOPS[SI]); } stepUI(); };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', first) : first(); } // already loaded: a part that waited for its data
 
 function start() { master.progress(0); renderStrip(-1);
   if (STOPS.length && !new URLSearchParams(location.search).has('scrub')) startSteps(); else onScroll(); }

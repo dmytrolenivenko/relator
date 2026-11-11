@@ -115,6 +115,13 @@ does for the Government.
 
 ---
 
+### To assess (not built)
+
+| What | Why | Blocks it |
+|---|---|---|
+| Agenda Parlamentar (parlamento.pt) | The week's deck could show laws still to be voted, so the reader votes first and sees the result the same evening (plano-percurso-voto R9) | Index page, stability and a fixed reading rule not yet assessed; must stop when the shape changes, like every other source. |
+| Declarações de voto and the exposição de motivos | Both sides in their own words, without AI | The declarations are in no file the pipeline reads; the motives sit in a PDF with no fixed position. |
+
 ## 5. Left out: needs a person
 
 | Source | Why |

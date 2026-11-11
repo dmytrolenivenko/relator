@@ -50,7 +50,7 @@ Checklist to tick before going public. Sections 1–3 are must-haves; 4–6 can 
 
 ## 5. Learning from launch
 - [ ] Privacy-friendly, cookie-free analytics installed (e.g. Plausible or Umami)
-- [ ] Tracking: games started, games finished, where people drop off, shares
+- [x] Tracking: games started, games finished, where people drop off, shares (drop-off = start minus finish, last `step:` seen)
 - [ ] An easy way for players to give feedback (a link or a short form)
 - [ ] "Success" for the first 2 weeks written down, e.g. "100 finished games, 10% share"
 

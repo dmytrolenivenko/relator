@@ -56,6 +56,10 @@ Explanations of terms come from the official glossary, word for word.
 10. **Fail loudly.** If an official file changes format and the script cannot read all of it, the script
    stops with an error. It never publishes partial data silently.
 
+## The reader's record (Vota tu)
+
+The voting record belongs to the reader and lives only in their browser (`relator.votaTu.registo`); nothing is sent. Every row links to the official vote. The seat and the «o teu Parlamento vs. o real» comparison are plain counts over that record, with the rule quoted on the page (`scoring.ts`, tested in `tools/test/vota-tu-scoring.test.mjs`). They are not a recommendation.
+
 ## AI: its own rules
 
 This is a political project. A single credible accusation of bias or of wrong data is enough to
