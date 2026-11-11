@@ -30,7 +30,7 @@ nothing done by hand.
 and from 2027 as a number in the lobbying register. Joining them on official keys, with a receipt for each link, is
 work nobody has done in Portugal.
 
-**The site has three data tabs and one game:** Parlamento · Dinheiro · Influência, plus the **Vota tu** button. Businesses enter
+**The site has three data tabs and one game:** Parlamento · Dinheiro · Influência, plus the **Vota tu** button; the game keeps a voting record in the reader's browser and gives them a seat (the 231st). Businesses enter
 through a separate door, **Para empresas** (section 4).
 
 **How it earns:** free pages bring search traffic and trust (one page per organisation above all); companies pay for
@@ -131,7 +131,7 @@ Início · Parlamento · Dinheiro · Influência · Sobre                      [
 ├── Influência      who is heard and consulted           free (added 22 Oct 2026)
 │     audiências · audições · pareceres · consultas · registo UE · from 2027: RTRI, lobbying meetings (D10–D13)
 ├── Sobre           how it works, sources, history
-└── [Vota tu]       the button, not a tab: a hub        free · grants, schools, donations
+└── [Vota tu]       the button: the journey, then the three games behind the result   free · grants, schools, donations
       Funil · Cartas · Às cegas · "Como funciona o Parlamento" · later: school pack (E5)
 
 Footer only:  Para empresas  →  /empresas: a landing page, a real sample report, "join the pilot"

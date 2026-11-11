@@ -47,7 +47,7 @@ check(violations.length === 0, `no CSP violation (${violations.length})`);
 // what the page sent: only paths, names and a NIF; nothing from the request headers that identifies the visitor
 const sent = posts.map(p => ({ path: p.path, body: p.body }));
 console.log('sent to /api:', JSON.stringify(sent));
-check(sent.every(p => { try { const b = JSON.parse(p.body); return Object.keys(b).every(k => ['e', 'p', 'q', 't'].includes(k)); } catch { return false; } }), 'bodies hold only e, p, q, t');
+check(sent.every(p => { try { const b = JSON.parse(p.body); return Object.keys(b).every(k => ['e', 'p', 'q', 't', 'g'].includes(k)); } catch { return false; } }), 'bodies hold only e, p, q, t, g');
 check(posts.every(p => !p.headers.cookie && !p.headers.referer), 'no cookie and no referrer header on /api requests');
 
 closeServer();

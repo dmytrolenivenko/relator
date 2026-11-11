@@ -267,3 +267,33 @@ export const SIOE_SUBSECTORS = {
   municipios: 'S131322', fundosAutonomos: 'S13112', estado: 'S13111', freguesias: 'S131323',
   empresasCentrais: 'S11001AC', empresasMunicipais: 'S11001AA', servicosAutonomosLocais: 'S131324'
 };
+
+/* ---------- Primeira vez a votar (primeira-vez.mjs): CNE FAQ + Portal do Eleitor ---------- */
+// The CNE FAQ lists are one page per election type: /faq2/<topic>/<election>. 3 is the Legislativas. The facts read here (registration age,
+// documents, opening hours, early voting) read the same for every election, so one election is read, as a constant and not a choice.
+export const CNE_FAQ_ELECTION = 3;
+export const CNE_FAQ_TOPICS = { 95: 'Recenseamento / Direito de Voto em Portugal', 106: 'Voto antecipado em Portugal', 108: 'Votação em Portugal' };
+export const cneFaqUrl = topic => `${CNE_SITE}/faq2/${topic}/${CNE_FAQ_ELECTION}`;
+export const PORTAL_ELEITOR = {
+  'pe-voto-antecipado': 'https://www.portaldoeleitor.pt/pt/Eleitor/VotarAntecipadamente',
+  'pe-onde-se-vota': 'https://www.portaldoeleitor.pt/pt/Eleitor/OndeSeVota'
+};
+/** The questions the art reads, matched on their exact text: a reworded question may carry a changed fact, so the step stops. */
+export const PRIMEIRA_VEZ_QUESTIONS = {
+  registo: { topic: 95, q: 'Sou cidadão português e resido em território nacional. O que devo fazer para me inscrever no recenseamento eleitoral?' },
+  dezoito: { topic: 95, q: 'Posso votar se fizer 18 anos no dia da eleição?' },
+  documentos: { topic: 108, q: 'Quais os documentos de que preciso para votar?' },
+  semDocumento: { topic: 108, q: 'Não tenho documento de identificação. Posso votar?' },
+  horario: { topic: 108, q: 'No dia da eleição, em que horário posso votar?' },
+  antecipado: { topic: 106, q: 'O que é o voto antecipado em mobilidade e onde se exerce?' }
+};
+/** A card is a question that speaks to the voter (one of these whole words) and whose official answer starts with Sim or Não. */
+export const FIRST_PERSON_WORDS = ['posso', 'sou', 'estou', 'tenho', 'mudei', 'inscrevi-me', 'meu', 'minha', 'me'];
+export const MIN_CARDS = 8;
+export const MIN_CARDS_PER_VERDICT = 3;
+/** Share by which the card pool may shrink against the published file before the run log says so. */
+export const CARDS_DROP_SHARE = 1 / 3;
+/** «sétimo dia anterior»: read through this fixed map, never guessed; an unknown word stops the step. */
+export const ORDINALS = { primeiro: 1, segundo: 2, terceiro: 3, quarto: 4, quinto: 5, sexto: 6, 'sétimo': 7, oitavo: 8, nono: 9, 'décimo': 10 };
+export const PRIMEIRA_VEZ_LICENCE = 'Licença não indicada pela CNE: perguntas e respostas copiadas palavra por palavra, com a ligação à página';
+export const PORTAL_LICENCE = 'Licença não indicada pelo Portal do Eleitor: texto copiado palavra por palavra, com a ligação à página';

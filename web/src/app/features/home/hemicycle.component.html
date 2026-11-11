@@ -2,6 +2,7 @@
   <section class="hemi" [attr.aria-label]="d.totalSeats + ' lugares contados'">
     <!-- The pointer picks the closest seat (no need to hit a dot); a click opens that deputy.
          Keyboard: the arrows walk the seats left to right (the caption below reads the name), Enter opens. -->
+    <ng-content />
     <svg class="seat-map" viewBox="0 0 520 282" role="img" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Home End Enter"
          [class.hl]="lit()" [class.answer]="!hovered() && match()" [class.picking]="picked()?.id"
          [attr.aria-label]="'Os ' + d.totalSeats + ' lugares contados, um ponto por deputado, por partido. Usa as setas para percorrer os lugares e Enter para abrir o deputado.'"
@@ -9,6 +10,15 @@
          (keydown)="onKey($event)" (blur)="blurred()">
       @for (s of seats(); track $index) {
         <circle [attr.cx]="s.x" [attr.cy]="s.y" [attr.r]="seatR" [attr.fill]="s.color" [class.on]="lit()?.includes(s.code)" [style.transition-delay.ms]="!hovered() && match() ? delays()[$index] : 0" />
+      }
+      <!-- The reader's own seat: the only outlined dot on the site. Grey in the middle until they reveal it. -->
+      @if (you(); as u) {
+        @if (youSeat(); as ys) {
+          <g class="you" [class.grey]="!u.code">
+            <circle [style.cx]="ys.x + 'px'" [style.cy]="ys.y + 'px'" [attr.r]="seatR * 1.3" [attr.fill]="u.code ? color(u.code) : '#C2C8C4'" />
+            <text [attr.x]="ys.x" [attr.y]="ys.y + 18" text-anchor="middle" class="you-l">{{ u.label }}</text>
+          </g>
+        }
       }
       <!-- The picked seat, drawn again last so it grows over its neighbours (re-created per seat, so it grows each time). -->
       @for (s of pickedList(); track s) {

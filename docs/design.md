@@ -429,7 +429,7 @@ addresses light which screen).
 | Parlamento | `/parlamento` | Partidos · Deputados · Votações · Iniciativas |
 | Finanças | `/financas` | Orçamento · Contratos · Entidades · Concorrência · Oportunidades (+ Seguidos, a link beside the strip) |
 | Influência | `/influencia` | Leis · Em discussão · Audições · Registo UE · Lei do lobby |
-| Vota tu | `/vota-tu` | the hub and its games (§13.1) |
+| Vota tu | `/vota-tu` | the journey, then the hub and its games (§13.1) |
 | **Temas** | `/temas` | one page per theme (`/tema/:key`), whose nine screens are the existing screens filtered by it (§6.6) |
 
 **Two branches (31-10-2026, `docs/design-nav-dois-ramos.html` option A).** The site does two jobs, and the menu says so:
@@ -916,15 +916,23 @@ cada tema" takes the newest law of each of the 10 sub-themes with most laws. Sco
 A game, not a section. Its entry is the **one filled button in the header** ("Vota tu!", caps, `--game`). On the home page it
 also appears as three "ways in" cards. Its CSS is scoped under `.vt` (`ViewEncapsulation.None`).
 
+- **A dois:** the two players are the explainer's citizen greys (Pessoa 1 #C3BAA8, Pessoa 2 #B5ADA5), never a party colour.
 - **The look follows the site:** light blocks (no dark slab), buttons in the site's green with white type (`--game`, `--game-2`
   on hover).
   - The exception is Cartas, which is dark on purpose, and its evidence blocks follow it.
   - The Funil winner sits on a dark card.
+- **The journey (Nov 2026).** The front door is the journey, a mode of the Funil with a six-step bar (`N de 6`), a door screen
+  (`.door`), a "Onde discordaste" screen (`.dis`) and the proof block (`.prova`, cream `#FFF7DD`, zig-zag bottom, party colour
+  only on the chip) at the top of the result. The seat card (share image) is cream `#FFF7DD` with ink, muted and green type; the parties' colours appear only in the dots. «Os teus deputados» is a closed `.dep` fold under the proof card, loaded on open. Every swipe card has a closed «O que é isto?» fold (`.what`) with the E3 summary, its AI label and page links; it is held back when it names the author. The hub keeps the `.feat` shape and is reached from the bar's "Vota tu" link,
+  the result's "Jogar outro jogo" or `?jogo=hub`; the three games are unchanged. In the card round a quiet grey sentence (`.cert`) sits under the dots; the "Isto afeta-te?" toggles reuse the sub-theme chip row (`.choice`). **The record and the seat (R3):** the reader's dot on the home hemicycle is the only outlined dot on the site (ink stroke 1.5); grey in the centre of the floor until revealed, then it glides (600 ms, off with reduced motion) to the floor in front of its bench.
 - **The hub:** a featured game card in the `.feat` shape (radius 14), then the doors.
   - "Como funciona o Parlamento?" is a quiet link in the featured card's shape, not a fourth game.
+  - «Primeira vez a votar? Testa: posso votar?» is a second quiet link in the same shape (a button, `data-act="open"`), not a fourth game: the lede and the featured draw stay at three.
   - On a phone the hub has no outer panel: the page is the app's screen.
+- **The record page (Nov 2026):** `/vota-tu/registo` (`registo.component`, noindex, not in the sitemap) is a plain L3-style page, no cards: "O teu lugar" (`vp-hemicycle [you]`, the party shown directly because the reader came on purpose, the rule behind a `Regra` fold), "O teu Parlamento vs. o real", "Onde discordas de <código>" (only when the seat is measurable), "Todos os teus votos" and "Os meus dados" (download JSON, delete with a second tap). Only site tokens; the seat dot stays the only outlined dot. The hub links it with one quiet row under the caderneta (`.cad-reg`).
 - **The games:** Funil (swipe cards), Cartas (a hand, a scoreboard in seat order) and Às cegas (blind pairs, best of 3).
   - Swipe cards are shared, and their stamp sits on the trailing edge.
+  - **«Posso votar?»** (not a party game, so it is not on the caderneta) uses the same card frame (`cardShell`) with two stamps, «Sim» (right) and «Não» (left); `bindSwipe(…, sideways)` ignores up and down, and two buttons sit under the card. After the swipe the back face says «Certo.» or «Afinal, sim/não.» in plain words (no verdict boxes in red or green), then the official answer word for word and a closed «Fonte» fold. End: «Sabias N de 6.», one grey `.cert` line, the six questions opening in place, the fixed end buttons.
   - Party chips are pills sized to the name. **In the blind round they are neutral dots with no letters.** At the cut they flip
     one by one into the real colour and name.
   - Red lines and cards: soft green means "tem de passar", soft rose means "não pode passar".
@@ -941,7 +949,7 @@ also appears as three "ways in" cards. Its CSS is scoped under `.vt` (`ViewEncap
 
 ### 13.2 The explainer: "Como funciona o Parlamento" (`web/public/explicador/`)
 
-A step-driven animated story in three parts (1 partidos · 2 Primeiro-Ministro · 3 lei), built with GSAP outside Angular. **Its
+A step-driven animated story in four parts (1 partidos · 2 Primeiro-Ministro · 3 lei · 4 como se vota), built with GSAP outside Angular. **Its
 art bible is [`design-explicador.md`](design-explicador.md) ("Pontos")**, which rules for everything inside the stage. In short:
 
 - **Every person is a dot with a face,** and a dot is a seat. One function (`person()`) draws them all, so nothing drifts.
@@ -957,8 +965,9 @@ art bible is [`design-explicador.md`](design-explicador.md) ("Pontos")**, which 
   - The phase bar is a segmented pill, and the next button ("SEGUINTE →") sits in the thumb zone.
   - On PC, the captions sit in a left column and the art fades in across it. The phone layout is the reference.
 - **Sets** (`sets.js`, `SETS.*`) are the only places: hall, arched window, Lisbon on the horizon, lamp, Conselho room, calçada,
-  closing board. Parts *place* sets and never copy them. Ambient life is real things moving (birds, clouds, a lamp's glow).
+  closing board, a hall at home, a street, a clock that shows a number, a calendar sheet. Parts *place* sets and never copy them. Ambient life is real things moving (birds, clouds, a lamp's glow).
   **Never dust, never parallax, never a light patch on the floor.**
+- **Part 4 is the one part that reads data** (`primeira-vez.json`): its clock, candles and calendar are drawn from the file, its captions carry no fact, and its «fonte» chips show the official text word for word ([`design-explicador.md` §11](design-explicador.md)).
 - **Same typeface as the site,** self-hosted.
 
 ## 14. Known drift (to fix, not to copy)

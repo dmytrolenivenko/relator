@@ -143,7 +143,8 @@
     caseL: [7.4, 91.6, true, ''], bellR: [59.6, 91, true, ''],
     sadL: [10.4, 101, false, ''], sadR: [53.6, 101, false, ''], // hanging low and in
     wowL: [9.6, 80.6, true, ''], wowR: [54.4, 80.6, true, ''], // at the cheeks
-    clapL: [26.8, 101.4, true, loopMove(3.2, -.6, .46)], clapR: [37.2, 101.4, true, loopMove(-3.2, -.6, .46)] }; // touching on the beat
+    clapL: [26.8, 101.4, true, loopMove(3.2, -.6, .46)], clapR: [37.2, 101.4, true, loopMove(-3.2, -.6, .46)], // touching on the beat
+    vouchR: [39, 98, true, ''] }; // the right hand on the chest: «sob compromisso de honra»
   const FOLDED = `<g transform="rotate(-6 32 99)"><rect x="24.6" y="93.6" width="14.8" height="10.4" rx="2.4" fill="#fff"/><rect x="24.6" y="98.8" width="14.8" height="5.2" rx="2" fill="${INK}" opacity=".08"/><circle cx="35.6" cy="97" r="1.6" fill="#9A78B8"/></g>`;
   const CARD = `<g transform="rotate(-4 32 98)"><rect x="19.6" y="90.4" width="24.8" height="15.6" rx="2.6" fill="#fff"/><circle cx="25.4" cy="98.2" r="2.4" fill="#9A78B8"/><path d="M33.6 95.4l5 5.6M38.6 95.4l-5 5.6" stroke="${INK}" stroke-width="1.6" stroke-linecap="round"/></g>`;
   const CASE = `<path d="M3.6 93.4a3.8 3.8 0 0 1 7.6 0" fill="none" stroke="#4A3A2E" stroke-width="1.8"/><rect x="-1.6" y="93.4" width="18" height="13" rx="3.4" fill="#5A4636"/><rect x="-1.6" y="98.6" width="18" height="2" fill="${INK}" opacity=".2"/><circle cx="7.4" cy="99.6" r="1.4" fill="#D9A93A"/>`;
@@ -165,6 +166,7 @@
   ch('char-cit-cheer', { fill: CIT, blink: 3.9, begin: .3, hands: H2('cheerL', 'cheerR'), mouth: 'grin' });
   ch('char-cit-fold', { fill: CIT, blink: 3.9, begin: .3, hands: H2('holdL', 'holdR'), mouth: 'smile' });
   ch('char-cit-drop', { fill: CIT, blink: 3.9, begin: .3, hands: H2(null, 'up'), eye: [1.8, -1.4], mouth: 'open' }); // the moment the ballot goes in
+  ch('char-cit-vouch', { fill: CIT, blink: 3.9, begin: .3, hands: H2(null, 'vouchR'), mouth: 'smile' }); // a hand on the chest: "I swear it"
   // ministers: party dot; char-min carries the portfolio (the minister's prop)
   ch('char-min', { blink: 5, begin: 1.1, hands: H2('caseL', null), back: '', front: '' });
   ch('char-min-b', { blink: 4.5, begin: 2.2, mouth: 'wide' });
@@ -193,7 +195,7 @@
   ch('char-par-head', { fill: PARC, blink: 5.4, begin: 1.4, glasses: true, hands: H2(null, 'bellR') });
   // voters in the queue: three warm neutrals (never party colours), each idle and "holding the folded ballot"
   const VOTERS = { a: { fill: 'var(--dot, #CDBBA3)', blink: 4.4, begin: .2, glasses: true }, b: { fill: 'var(--dot, #B5ADA5)', blink: 5.1, begin: 1.3, mouth: 'wide' }, c: { fill: 'var(--dot, #D2B2A4)', blink: 3.7, begin: 2.1 } };
-  for (const [v, o] of Object.entries(VOTERS)) { ch('char-voter-' + v, o); ch('char-voter-' + v + '-hold', { ...o, hands: H2('holdL', 'holdR') }); }
+  for (const [v, o] of Object.entries(VOTERS)) { ch('char-voter-' + v, o); ch('char-voter-' + v + '-hold', { ...o, hands: H2('holdL', 'holdR') }); ch('char-voter-' + v + '-vouch', { ...o, hands: H2(null, 'vouchR') }); }
   // props held in front of the hands are spliced in after the body (front hands are drawn last, so re-add them over the prop)
   const after = (id, extra) => { const i = out.findIndex(s => s.includes(`id="${id}"`)); out[i] = out[i].replace(/<\/symbol>$/, extra + '</symbol>'); };
   const reHands = (c, ...ps) => ps.map(p => hand(p[0], p[1], c)).join('');
@@ -444,6 +446,76 @@
     `<circle cx="7" cy="11" r="1.8" fill="#D9A93A"/><circle cx="173" cy="11" r="1.8" fill="#D9A93A"/>`);
   sym('prop-table-small', '0 0 80 40', shadow(40, 39, 34, 2.2) + rr(7, 4, 7, 34, 3.5, WOOD2) + rr(66, 4, 7, 34, 3.5, WOOD2) + rr(0, 0, 80, 7, 3.5, WOOD));
 
+  /* ============================================================ A CLOCK THAT SHOWS A NUMBER
+     prop-clock (above) has fixed SMIL hands. These three share its viewBox (-14 -14 28 28, centre at the origin) and are stacked in one
+     box: face, then prop-clock-hour, then prop-clock-min, each in a <g> rotated about (0,0) (SETS.clock in sets.js does it: set(h)).
+     The face carries its own ambient life, a thin red second hand that goes round in 60 s. */
+  sym('prop-clock-face', '-14 -14 28 28', `<circle r="14" fill="#5B6770"/><circle r="11.2" fill="${WHITE}"/>` +
+    [...Array(12)].map((_, i) => { const a = i * Math.PI / 6, c = Math.cos(a), s = Math.sin(a), q = i % 3 ? 1.1 : 1.7; return `<circle cx="${f1(c * 8.6)}" cy="${f1(s * 8.6)}" r="${q}" fill="${INK}" opacity="${i % 3 ? .28 : .42}"/>`; }).join('') +
+    `<path d="M0 0V-9.4" stroke="${RED}" stroke-width=".7" stroke-linecap="round" opacity=".8"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="60s" repeatCount="indefinite"/></path>`);
+  sym('prop-clock-hour', '-14 -14 28 28', `<path d="M0 1.2V-5.6" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/>`);
+  sym('prop-clock-min', '-14 -14 28 28', `<path d="M0 1.6V-8.6" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>`);
+
+  /* ============================================================ DOCUMENTS (no text: a photo dot and bars): what a person shows at the table
+     prop-card-id (a citizen card) and prop-card-licence · viewBox 0 0 40 28, drawn ~26 × 18 next to a dot · prop-card-passport · viewBox 0 0 26 34. */
+  const photoDot = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${f1(x - .38 * r)}" cy="${f1(y - .44 * r)}" r="${f1(.2 * r)}" fill="#fff" opacity=".3"/>`;
+  const barsAt = (x, y, ws, c = '#D3D8D4') => ws.map((w, i) => rr(x, y + i * 5.2, w, 2.6, 1.3, c)).join('');
+  sym('prop-card-id', '0 0 40 28', shadow(20, 27.2, 17, 1.1, .1) + rr(1, 1, 38, 25, 4, WHITE) + `<path d="M5 1h30a4 4 0 0 1 4 4v3H1V5a4 4 0 0 1 4 -4z" fill="${GREEN}"/>` +
+    photoDot(12, 17, 6.2, '#C3BAA8') + barsAt(21.4, 12, [14, 11, 13]));
+  sym('prop-card-licence', '0 0 40 28', shadow(20, 27.2, 17, 1.1, .1) + rr(1, 1, 38, 25, 4, '#F2D5DC') + `<path d="M5 1h30a4 4 0 0 1 4 4v3H1V5a4 4 0 0 1 4 -4z" fill="#DDA3B3"/>` +
+    photoDot(12, 17, 6.2, '#C3BAA8') + barsAt(21.4, 12, [14, 11, 13], '#fff'));
+  sym('prop-card-passport', '0 0 26 34', shadow(13, 33.2, 11, 1.1, .1) + rr(1, 1, 24, 31, 4, '#9B4B4B') + rr(1, 1, 4, 31, 2, `fill="${INK}" opacity=".14"`) +
+    `<circle cx="14.5" cy="13" r="6.6" fill="#E1B23E"/><circle cx="14.5" cy="13" r="4.2" fill="#9B4B4B"/><circle cx="14.5" cy="13" r="1.7" fill="#E1B23E"/>` + rr(9, 24, 12, 2.4, 1.2, '#E1B23E'));
+
+  /* ============================================================ THE REGISTER: a card file (prop-cabinet) and one card in it
+     prop-card-file · viewBox 0 0 30 38 · a person's card (a face dot, two bars); prop-card-file-ghost is the same card not yet complete
+     (pale, hollow bars): fade one over the other. prop-cabinet · viewBox 0 0 70 84 · three drawers and a slot in its top at (14–56, 5–9)
+     where a card goes in. */
+  const cardFace = (x, y) => photoDot(x, y, 7.4, '#C3BAA8') + `<ellipse cx="${x - 2.7}" cy="${y - .6}" rx=".95" ry="1.25" fill="${INK}"/><ellipse cx="${x + 2.7}" cy="${y - .6}" rx=".95" ry="1.25" fill="${INK}"/>` +
+    `<path d="M${x - 2.4} ${y + 2.6}Q${x} ${y + 4.6} ${x + 2.4} ${y + 2.6}" stroke="${INK}" stroke-width=".9" fill="none" stroke-linecap="round"/>`;
+  sym('prop-card-file', '0 0 30 38', shadow(15, 37.2, 12, 1, .1) + rr(1, 1, 28, 35, 5, WHITE) + rr(1, 1, 28, 6, 3, GREEN) + cardFace(15, 18) + barsAt(6, 27.6, [18, 12], '#D3D8D4'));
+  sym('prop-card-file-ghost', '0 0 30 38', rr(1, 1, 28, 35, 5, `fill="${INK}" opacity=".07"`) + rr(1, 1, 28, 6, 3, `fill="${INK}" opacity=".07"`) +
+    `<circle cx="15" cy="18" r="7.4" fill="#fff" opacity=".7"/>` + barsAt(6, 27.6, [18, 12], '#fff'));
+  sym('prop-cabinet', '0 0 70 84', shadow(35, 82.4, 32, 2.6, .12) + rr(4, 10, 62, 72, 9, WOOD2) + rr(0, 2, 70, 12, 6, WOOD) + rr(14, 5, 42, 4, 2, `fill="${INK}" opacity=".35"`) +
+    [22, 42, 62].map(y => rr(10, y, 50, 16, 5, WOOD) + rr(10, y + 12, 50, 4, 2, `fill="${INK}" opacity=".1"`) + rr(26, y + 3.2, 18, 6, 2, WHITE) + rr(31, y + 10.2, 8, 2.4, 1.2, '#E1B23E')).join(''));
+
+  /* ============================================================ A CAKE AND ITS CANDLES
+     prop-cake · viewBox 0 0 64 44 · the candles stand on the ellipse centred (32, 15), rx 21, ry 3.6 (SETS.candles puts them there).
+     prop-candle · viewBox 0 0 6 16 · lit (a flickering flame); its stick takes style="--c:…". prop-candle-off is the same unlit: swap the href to light it. */
+  sym('prop-cake', '0 0 64 44', shadow(32, 42.6, 29, 2.4, .12) + `<ellipse cx="32" cy="38" rx="30" ry="5" fill="${WHITE}"/><ellipse cx="32" cy="38" rx="30" ry="5" fill="${INK}" opacity=".06"/>` +
+    rr(6, 22, 52, 16, 7, '#D9A06A') + rr(6, 16, 52, 12, 6, WHITE) + `<path d="M10 26q0 6 4 6t4 -6M26 27q0 7 4 7t4 -7M44 26q0 5 4 5t4 -5" fill="${WHITE}"/>` +
+    `<ellipse cx="32" cy="16" rx="26" ry="5.4" fill="${WHITE}"/><ellipse cx="32" cy="16" rx="26" ry="5.4" fill="${INK}" opacity=".05"/><circle cx="14" cy="14.4" r="2.2" fill="#fff" opacity=".5"/>` +
+    [[14, 34], [32, 36], [50, 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6" fill="${RED}"/><circle cx="${x - .8}" cy="${y - .9}" r=".8" fill="#fff" opacity=".6"/>`).join(''));
+  const stick = `<rect x="1.2" y="6" width="3.6" height="10" rx="1.8" style="fill:var(--c, #8FBFD8)"/><rect x="1.2" y="9.4" width="3.6" height="1.6" fill="#fff" opacity=".55"/>`;
+  sym('prop-candle', '0 0 6 16', stick + `<circle cx="3" cy="3.6" r="3.1" fill="#FFE7A0" opacity=".6"><animate attributeName="opacity" values=".45;.85;.45" dur=".9s" repeatCount="indefinite"/></circle>` +
+    `<path d="M3 .4c1.7 1.7 2 3.2 2 4.2a2 2 0 0 1 -4 0c0 -1 .3 -2.5 2 -4.2z" fill="#FFC400"><animateTransform attributeName="transform" type="scale" values="1 1;.92 1.08;1 1" dur=".7s" repeatCount="indefinite"/></path>`);
+  sym('prop-candle-off', '0 0 6 16', stick + `<rect x="2.6" y="4.4" width=".8" height="2" rx=".4" fill="${INK}" opacity=".5"/>`);
+
+  /* A MAP PIN · viewBox 0 0 24 34 · the tip at (12, 33) */
+  sym('prop-pin', '0 0 24 34', shadow(12, 32.8, 6, 1.4, .14) + `<path d="M12 1a9.6 9.6 0 0 1 9.6 9.6c0 6.6 -9.6 21 -9.6 21S2.4 17.2 2.4 10.6A9.6 9.6 0 0 1 12 1z" fill="${RED}"/>` +
+    `<path d="M12 1a9.6 9.6 0 0 1 9.6 9.6c0 6.6 -9.6 21 -9.6 21z" fill="${INK}" opacity=".1"/><circle cx="12" cy="10.6" r="3.8" fill="#fff"/><circle cx="8.4" cy="6.4" r="1.6" fill="#fff" opacity=".35"/>`);
+
+  /* ============================================================ A SCHOOL FRONT (bld-school) · viewBox 0 0 320 200, drawn 400 × 250 (×1.25) so the door fits a 70-tall dot
+     Ochre block, a taller entrance with a soft gable, dot windows, a flag. Clock recess: centre (160, 76), radius 22 (SETS.clock goes there).
+     Door opening x 132–188, y 122–192 (leaves bld-school-door-l/r, each 28 × 70, hinged on their outer edges at (132,122) and (160,122);
+     they swing by scaleX → 0 about their hinge). The floor line is the symbol's bottom (y 200); the steps are in front of the door. */
+  const SCH = '#F1DFA8', SCH2 = '#E4CB86';
+  let sc = shadow(160, 198, 156, 5, .09) + rr(8, 74, 304, 118, 16, SCH) + rr(8, 74, 304, 10, 5, SCH2);
+  for (const x of [34, 62, 90, 230, 258, 286]) sc += dotWin(x, 112, 8) + dotWin(x, 154, 8);
+  sc += rr(108, 46, 104, 146, 18, SCH2) + softTri('M102 56L160 20L218 56Z', SCH, 10);
+  sc += `<circle cx="160" cy="76" r="26" fill="${INK}" opacity=".1"/><circle cx="160" cy="76" r="24" fill="${SCH}"/>`;
+  sc += rr(124, 110, 72, 12, 6, SCH) + rr(132, 122, 56, 70, 6, `fill="${INK}" opacity=".5"`);
+  sc += rr(122, 188, 76, 7, 3.5, SCH) + rr(112, 194, 96, 6, 3, SCH2);
+  sc += `<use href="#prop-flag-pt" x="158.8" y="-14" width="24" height="33.6"/><use href="#prop-shrub" x="4" y="168" width="34" height="27"/><use href="#prop-shrub" x="282" y="168" width="34" height="27"/>`;
+  sym('bld-school', '0 0 320 200', sc);
+  const sLeaf = right => rr(0, 0, 28, 70, 3, WOOD2) + rr(4, 6, 20, 20, 8, '#CFE3F2') + rr(4, 31, 20, 33, 3, `fill="${INK}" opacity=".14"`) + `<circle cx="${right ? 3.4 : 24.6}" cy="38" r="1.4" fill="#E1B23E"/>`;
+  sym('bld-school-door-l', '0 0 28 70', sLeaf(false)); sym('bld-school-door-r', '0 0 28 70', sLeaf(true));
+
+  /* A POLLING TABLE (assembleia de voto) · viewBox 0 0 200 60 · the top surface y 0–12; members stand behind it (char-p, neutral colour,
+     feet on y 12), the green cloth hides their legs. */
+  sym('prop-table-polling', '0 0 200 60', shadow(100, 58.4, 92, 2.6, .12) + rr(6, 8, 188, 48, 7, WOOD2) + rr(20, 24, 160, 26, 6, `fill="${INK}" opacity=".1"`) + rr(10, 12, 180, 12, 5, GREEN) +
+    rr(10, 18.6, 180, 5, 2.5, `fill="${INK}" opacity=".14"`) + rr(0, 0, 200, 12, 6, WOOD) + [30, 88, 150].map(x => rr(x, 3, 22, 6, 2, '#fff') + rr(x + 4, 4.6, 12, 1.4, .7, '#C9D1CC')).join(''));
+
   /* ============================================================ MAP OF PORTUGAL
      map-pt = mainland + the Açores and Madeira as insets in the sea; map-pt-main = mainland only (icons).
      Mainland projection (equirectangular at 39.6°N, 1 unit = 1 world unit at scale 1, mainland ≈ 200 × 400):
@@ -497,6 +569,7 @@
   pose(['char-cit-vote'], 'voteL', 'voteR'); pose(['char-cit-think'], null, 'chin'); pose(['char-cit-cheer'], 'cheerL', 'cheerR');
   pose(['char-cit-fold', 'char-voter-a-hold', 'char-voter-b-hold', 'char-voter-c-hold'], 'holdL', 'holdR'); pose(['char-cit-drop'], null, 'up');
   pose(['char-min'], 'caseL', null); pose(['char-leader-b-talk'], null, 'talk'); pose(['char-par-head'], null, 'bellR');
+  pose(['char-cit-vouch', 'char-voter-a-vouch', 'char-voter-b-vouch', 'char-voter-c-vouch'], null, 'vouchR');
   reg(['char-pm-sit', 'char-min-sit', 'char-min-b-sit'], CH, [40, 70], 'seated: dot squashed onto the seat line y 97, top of head y 48.6; no ground shadow (the seat has it)', SIT);
   reg(['char-par', 'char-par-bell', 'char-pr-desk'], '0 0 100 96', [70, 67], 'desk top y 60–67; seated dot centre (50,42) r 26, top of head y 16', { head: [50, 16], centre: [50, 42], r: 26 });
   reg(['bld-ar'], '0 0 320 240', [300, 225], 'door x148–172 y160–192; flag pole top (160,16)'); reg(['bld-ar-door-l', 'bld-ar-door-r'], '0 0 12 32', [12, 32], 'in bld-ar units at (148,160)/(160,160); hinge on the outer edge');
@@ -525,6 +598,15 @@
   reg(['bld-polling'], '0 0 760 360', [760, 360], 'floor line = bottom (y 360); wall runs up to y −300; banner text (380,190.5) font 12 white',
     { floor: 360, banner: { x: 380, y: 190.5, box: [270, 168, 220, 34] }, window: [556, 156, 88, 115.5], board: [132, 196, 108, 72], door: [28, 236, 74, 124],
       dadoTop: 294, lamps: [200, 600], clock: [330, 120], floorSpots: [260, 520] });
+  reg(['prop-clock-face', 'prop-clock-hour', 'prop-clock-min'], '-14 -14 28 28', [28, 28], 'stack the three in one box, each hand in a <g> rotated about the origin; SETS.clock(parent, {cx, cy, r}).set(hours) does it');
+  reg(['prop-card-id', 'prop-card-licence'], '0 0 40 28', [30, 21], 'a document: photo dot + bars, no text; drawn ~30 × 21 beside a 70-tall dot'); reg(['prop-card-passport'], '0 0 26 34', [20, 26], 'a document, portrait');
+  reg(['prop-card-file', 'prop-card-file-ghost'], '0 0 30 38', [30, 38], 'a register card with a face dot; -ghost = the same card not yet complete (fade one over the other)');
+  reg(['prop-cabinet'], '0 0 70 84', [70, 84], 'card file: three drawers; slot in the top x 14–56, y 5–9');
+  reg(['prop-cake'], '0 0 64 44', [64, 44], 'candle ring: centre (32, 15), rx 21, ry 3.6; SETS.candles(parent, n, {cx, cy})'); reg(['prop-candle', 'prop-candle-off'], '0 0 6 16', [3.2, 8.5], 'stick colour = style="--c:#…"; swap -off → lit to light it');
+  reg(['prop-pin'], '0 0 24 34', [14, 19], 'map pin, the tip at (12, 33)');
+  reg(['bld-school'], '0 0 320 200', [400, 250], 'drawn ×1.25: door opening x 132–188, y 122–192; clock recess centre (160,76) r 22; floor = symbol bottom (y 200)', { door: [132, 122, 56, 70], clock: [160, 76, 22], floor: 200 });
+  reg(['bld-school-door-l', 'bld-school-door-r'], '0 0 28 70', [28, 70], 'at (132,122) / (160,122) of bld-school; hinge on the outer edge: scaleX → 0');
+  reg(['prop-table-polling'], '0 0 200 60', [200, 60], 'top y 0–12; members stand behind it, feet on y 12');
   reg(['prop-shrub'], '0 0 40 32', [32, 25.6], 'ground y 31; sways'); reg(['prop-hedge'], '0 0 120 36', [120, 36], 'ground y 33; five round puffs');
   for (const id of ['pr', 'pm', 'par', 'cit', 'min', 'min-b', 'leader', 'leader-b']) S['head-' + id] = { vb: [15, 9, 34, 34], size: [24, 24], note: 'UI chip: the dot fills a circle r 16.8 at (32,26.4)' };
   window.ART = {

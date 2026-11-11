@@ -14,7 +14,9 @@
  */
 import { EMAIL, ID_WORDS, NINE_DIGITS, PERSON_TITLE_NAME, PHONE_LIKE } from '../tools/lib/constants.mjs';
 
-export const EVENTS = ['view', 'search', 'download', 'feedback', 'claim'];
+export const EVENTS = ['view', 'search', 'download', 'feedback', 'claim', 'game'];
+// What happened in Vota tu: a fixed verb and a short lower-case name, never an answer, a party, a theme or a score.
+const GAME = /^(?:(?:start|share|again):(?:funil|cartas|cegas|percurso|duo|dia|primeira)|finish:(?:funil|cartas|cegas|duo|dia|primeira|percurso(?:-(?:5|10|15|20|mais))?)|step:(?:door|themes|swipe|d1|lines|d2|final|disagree|result|duo[a-z0-9-]{0,12}))$/;
 const MAX_BODY = 4_096, MAX_FEEDBACK = 500, MAX_PATH = 200, NO_RESULT = '(sem resultado)';
 export const REDACTED = '[removido]';
 // 9 or more digits split by spaces, dots or dashes ("912 345 678") are a phone number or an id, whatever the grouping.
@@ -60,7 +62,9 @@ export async function handle(request, env) {
       if (!EVENTS.includes(body.e)) return noContent();
       // A search is counted by the NIF of the page found (or "no result") and never by what was typed.
       const q = body.e === 'search' ? (body.q === NO_RESULT || /^\d{9}$/.test(String(body.q ?? '')) ? body.q : NO_RESULT) : '';
-      env.EVENTS?.writeDataPoint({ indexes: ['event'], blobs: ['event', body.e, cleanPath(body.p), q, day()], doubles: [1] });
+      const g = body.e === 'game' && typeof body.g === 'string' ? body.g : '';
+      if (body.e === 'game' && !GAME.test(g)) return noContent();
+      env.EVENTS?.writeDataPoint({ indexes: ['event'], blobs: ['event', body.e, cleanPath(body.p), body.e === 'game' ? g : q, day()], doubles: [1] });
     } else if (url.pathname === '/api/feedback') {
       const t = redact(body.t);
       if (t) env.EVENTS?.writeDataPoint({ indexes: ['feedback'], blobs: ['feedback', 'feedback', cleanPath(body.p), t, day()], doubles: [1] });

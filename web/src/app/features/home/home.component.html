@@ -8,9 +8,27 @@
     </div>
     <div class="under">
       @if (summary(); as s) {
-        <vp-home-vote [votes]="s.latestVotes" [seats]="seats()" (matched)="matched.set($event)" />
+        <vp-home-vote [votes]="s.deckVotes ?? s.latestVotes" [seats]="seats()" (matched)="matched.set($event)" />
       }
-      <vp-hemicycle class="hemi home-hemi" [match]="matched()" />
+      <vp-hemicycle class="hemi home-hemi" [match]="matched()" [you]="you()">
+        <!-- Your seat (the 231st), from your own record in this browser. The party stays hidden until you tap: this screen may be shared. -->
+        <p class="you-cap">
+          @if (hasRecord() && !seat()) {
+            A calcular o teu lugar…
+          } @else if (!seat()) {
+            Ainda não votaste. Começa pelo percurso: 15 minutos, leis reais. <a routerLink="/vota-tu">Começar</a>
+          } @else if (seat()!.reason === 'poucos') {
+            Votaste em {{ seat()!.n }} {{ seat()!.n === 1 ? 'lei' : 'leis' }}. A partir de 10, tens lugar. <a routerLink="/vota-tu">Votar mais</a>
+          } @else if (!seat()!.measurable) {
+            {{ seat()!.n }} leis. O teu lugar ainda está por decidir: {{ seat()!.reason === 'empate' ? 'dois partidos empatados' : 'menos de 5 pontos entre os dois primeiros' }}. <a routerLink="/vota-tu/registo">Ver o meu registo</a>
+          } @else if (!shown()) {
+            Tens um lugar no Parlamento ({{ seat()!.n }} leis). <button type="button" class="link" (click)="shown.set(true)">Mostrar o meu lugar</button>
+          } @else {
+            O teu lugar é ao lado de <b>{{ seat()!.code }}</b>: {{ seat()!.pct }}% de votos iguais em {{ seat()!.n }} leis. <button type="button" class="link" (click)="shown.set(false)">Esconder</button> · <button type="button" class="link" (click)="shareSeat()">Partilhar</button> <a routerLink="/vota-tu/registo">Ver o meu registo</a>
+          }
+        </p>
+        @if (seat()) { <details class="you-rule"><summary>Regra</summary><p>{{ ruleSeat }}</p></details> }
+      </vp-hemicycle>
     </div>
     <div class="side">
         <h2 id="answers-title">Ainda não sabes em quem votar?</h2>

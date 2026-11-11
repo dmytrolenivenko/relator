@@ -1,0 +1,79 @@
+<header class="head">
+  <h1>O meu registo</h1>
+  <p class="lede">Os votos que deste no Vota tu, guardados só neste navegador, e o que dizem de ti.</p>
+</header>
+
+@if (!registo.count()) {
+  <section class="empty">
+    <p>Ainda não votaste.</p>
+    <a class="cta" routerLink="/vota-tu">Começar no Vota tu</a>
+  </section>
+} @else if (!pool()) {
+  <p class="muted" data-loading>A carregar…</p>
+} @else {
+  <section aria-labelledby="r-lugar">
+    <h2 id="r-lugar">O teu lugar</h2>
+    <vp-hemicycle class="hemi" [you]="you()" />
+    <p class="sentence">{{ sentence() }}</p>
+    <details class="rule"><summary>Regra</summary><p>{{ ruleSeat }}</p></details>
+    @if (seat().measurable) { <p class="sentence"><button type="button" class="link" (click)="shareSeat()">Partilhar o meu lugar (imagem)</button></p> }
+  </section>
+
+  @if (versus(); as v) {
+    <section aria-labelledby="r-vs">
+      <h2 id="r-vs">O teu Parlamento vs. o real</h2>
+      <p class="sentence">Se o Parlamento votasse como tu, passavam {{ v.yes }} destas {{ v.n }} leis. Na realidade passaram {{ v.real }}.</p>
+      <p class="line">Quiseste e não passou: <b>{{ v.wanted }}</b>
+        @if (v.wantedBy.length) { <span class="muted"> · mais vezes contra: {{ counts(v.wantedBy) }}</span> }</p>
+      <p class="line">Não quiseste e passou: <b>{{ v.unwanted }}</b>
+        @if (v.unwantedBy.length) { <span class="muted"> · mais vezes a favor: {{ counts(v.unwantedBy) }}</span> }</p>
+      <details class="rule"><summary>Regra</summary><p>{{ ruleCounts }}</p></details>
+    </section>
+  }
+
+  @if (seat().measurable) {
+    <section aria-labelledby="r-disc">
+      <h2 id="r-disc">Onde discordas de {{ seat().code }}</h2>
+      @if (disagree().length) {
+        <ul class="rows">
+          @for (x of disagree(); track x.law.id) {
+            <li>
+              <b class="t">«{{ x.law.title }}»</b>
+              <span class="m">Tu: {{ answerWord(x.a) }} · {{ seat().code }}: {{ positionWord(x.law.pos[seat().code!]) }}</span>
+              <a [href]="x.law.link" target="_blank" rel="noopener">Ler a iniciativa ↗</a>
+            </li>
+          }
+        </ul>
+      } @else { <p class="muted">Sem leis em que tenham votado ao contrário.</p> }
+    </section>
+  }
+
+  <section aria-labelledby="r-todos">
+    <h2 id="r-todos">Todos os teus votos <span class="n">{{ rows().length }}</span></h2>
+    <ul class="rows all">
+      @for (r of shown(); track r.law.id) {
+        <li>
+          <span class="m"><span class="d">{{ ptDate(r.law.date) }}</span> · <span class="via">{{ r.via }}</span></span>
+          <b class="t clamp">{{ r.law.title }}</b>
+          <span class="m"><span class="chip" [class.f]="r.a === 'F'" [class.c]="r.a === 'C'">{{ answerWord(r.a) }}</span>
+            {{ r.law.res }} na generalidade</span>
+          <a [href]="r.law.link" target="_blank" rel="noopener">Ler a iniciativa ↗</a>
+        </li>
+      }
+    </ul>
+    @if (rows().length > shown().length) {
+      <button type="button" class="btn" (click)="more()">Mostrar mais</button>
+    }
+  </section>
+
+  <section aria-labelledby="r-dados">
+    <h2 id="r-dados">Os meus dados</h2>
+    <p class="muted">O registo fica só neste navegador. O ficheiro é feito aqui e nada é enviado. «Apagar» tira também a caderneta dos jogos, o círculo e o dia da última resposta.</p>
+    <div class="actions">
+      <button type="button" class="btn" (click)="download()">Descarregar (JSON)</button>
+      <button type="button" class="btn danger" [class.ask]="confirming()" (click)="erase()">{{ confirming() ? 'Confirmar: apagar tudo' : 'Apagar o meu registo' }}</button>
+    </div>
+  </section>
+
+  <vp-checked [files]="checkedFiles()" />
+}

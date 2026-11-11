@@ -56,6 +56,11 @@ export const routes: Routes = withThemes([
   { path: 'vota-tu/adivinha', redirectTo: 'vota-tu' },
   { path: 'vota-tu/antigo', redirectTo: 'vota-tu' },
   {
+    path: 'vota-tu/registo',
+    loadComponent: () => import('./features/vota-tu/registo.component').then(m => m.RegistoComponent),
+    title: 'Relator.pt · O meu registo'
+  },
+  {
     path: 'vota-tu',
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),
     title: 'Relator.pt · Vota tu'

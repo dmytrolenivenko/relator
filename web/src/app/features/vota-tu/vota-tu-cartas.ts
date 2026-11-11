@@ -7,7 +7,7 @@ type Funil = ReturnType<typeof createFunil>;
 
 /* Game 2 · Cartas: swipe ten laws, see which parties pile up with you. */
 export function createCartas(S: Shared, funil: Funil): Game {
-  const { PARTIES, nameOf, colorOf, PICKS, inPick, ALL, byDate, shuffled, POOL_RULE, balanced, pts, scoreOf, rankOf, shortlist, isTie, countsLine, esc, list, separating, recap, dots, ruleBox, rankBox, resetAnim, anim, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render, go } = S;
+  const { PARTIES, nameOf, colorOf, PICKS, inPick, ALL, byDate, shuffled, POOL_RULE, balanced, pts, scoreOf, rankOf, shortlist, isTie, countsLine, esc, list, separating, recap, dots, ruleBox, rankBox, resetAnim, anim, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, record, sameAnswer, closeNote, splits, bar, toast, render, go } = S;
 
   type KStep = 'decks' | 'play' | 'hand';
   interface KState { step: KStep; deck: string | null; cards: Law[]; i: number; ans: Answered[]; rev: boolean; justRev: boolean; dbl: boolean; joker: number; tb: Tb | null }
@@ -92,6 +92,7 @@ export function createCartas(S: Shared, funil: Funil): Game {
           if (K.i >= K.cards.length) {
             K.step = 'hand';
             const s = shortlist(K.ans);
+            record(K.ans, 'cartas');
             if (realCount() >= 5) { saveCad('cartas', `a tua mão: ${[...s.top, ...s.tied].join(' · ')}`); saveCad('cartasP', [...s.top, ...s.tied]); }
           }
           break;

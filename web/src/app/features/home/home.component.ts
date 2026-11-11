@@ -2,6 +2,11 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { PartiesService } from '../../core/parties.service';
+import { RegistoService } from '../../core/registo.service';
+import { toSeatAnswers } from '../../core/registo-rules';
+import { RULE_SEAT, seatOf } from '../vota-tu/scoring';
+import { shareSeatCard } from '../vota-tu/seat-card';
+import { partyColor } from '../../core/party-colors';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { REGISTER_URL } from '../../core/provenance/party-receipts';
 import { SummaryService } from '../../core/summary.service';
@@ -37,6 +42,27 @@ export class HomeComponent {
 
   /** The parties that voted as the reader on the card's vote; the hemicycle keeps them lit. */
   readonly matched = signal<string[] | null>(null);
+
+  private readonly registo = inject(RegistoService);
+  /** Where the reader sits (the 231st seat), worked out from their own record with the published rule; null before the first answer. */
+  readonly hasRecord = computed(() => this.registo.count() > 0);
+  readonly ruleSeat = RULE_SEAT;
+  readonly seat = computed(() => {
+    // Without the parties list the rule would see no party and call a full record "poucos": wait for it.
+    if (!this.registo.count() || !this.parties()) return null;
+    const codes = (this.parties()?.parties ?? []).filter(p => p.inParliament).map(p => p.code);
+    return seatOf(codes, toSeatAnswers({ v: 1, votes: this.registo.votes() }));
+  });
+  /** The party of the seat stays hidden until the reader taps (this screen may be seen by others); not remembered between visits. */
+  readonly shown = signal(false);
+  /** The seat as an image (9:16) to share or save: only offered once the reader has chosen to show their seat; made in the browser. */
+  shareSeat(): void {
+    const s = this.seat();
+    if (!s?.measurable) return;
+    const parties = (this.parties()?.parties ?? []).filter(p => p.inParliament && p.seats.value > 0).map(p => ({ code: p.code, seats: p.seats.value, color: partyColor(p.code) }));
+    void shareSeatCard({ parties, code: s.code, pct: s.pct, n: s.n });
+  }
+  readonly you = computed(() => { const s = this.seat(); return s ? { code: s.measurable && this.shown() ? s.code : null, label: 'tu' } : null; });
 
   readonly registerUrl = REGISTER_URL;
 

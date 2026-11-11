@@ -28,7 +28,9 @@ export function createHub(S: Shared): Game {
       ];
       const f = games[FEATURED], rest = games.filter((_, i) => i !== FEATURED);
       return `<div class="scr hub"><div class="hh"><h1>Não sabes em quem votar?</h1><p class="lede">Três jogos com iniciativas reais do Parlamento.</p></div>
-        <a class="primer" href="/explicador/"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Antes de jogar: como funciona o Parlamento?</b><span>Três histórias curtas, de desliza e vê: partidos, governo e como nasce uma lei.</span></span><span class="go" aria-hidden="true">→</span></a>
+        <a class="primer" href="/explicador/"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Antes de jogar: como funciona o Parlamento?</b><span>Quatro histórias curtas, de desliza e vê: partidos, governo, como nasce uma lei e como se vota.</span></span><span class="go" aria-hidden="true">→</span></a>
+        <button type="button" class="primer" data-act="open" data-arg="primeira"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Primeira vez a votar? Testa: posso votar?</b><span>Seis perguntas da Comissão Nacional de Eleições, com as respostas oficiais.</span></span><span class="go" aria-hidden="true">→</span></button>
+        ${S.hooks.journeyOn() ? '<p class="resume"><button type="button" class="link" data-act="resume">Continuar o teu percurso →</button></p>' : ''}
         <div class="gB">
           <button class="feat" data-act="open" data-arg="${f.id}">${f.pic}<span class="t"><span class="kick">Para começar</span><b>${f.t}</b><span>${f.d}</span><small>${f.m}</small><span class="btn primary">Jogar ${f.t}</span></span></button>
           <div class="side">
@@ -36,6 +38,7 @@ export function createHub(S: Shared): Game {
             <div class="cad"><h2>A tua caderneta</h2>${row('funil', 'Funil')}${row('cartas', 'Cartas')}${row('cegas', 'Às cegas')}
               ${all3 ? `<div class="cad-row"><span>Em 3 de 3</span><span>${all3.length ? list(all3) : 'nenhum partido'}</span></div>` : ''}
               <p>Fica só neste aparelho. Não é uma recomendação de voto. «Em 3 de 3»: partidos que aparecem no resultado dos três jogos (no Às cegas, o campeão; uma proposta do Governo conta pelo partido com mais deputados entre os que votaram a favor).</p></div>
+            <a class="cad-reg" href="/vota-tu/registo">O meu registo →</a>
           </div>
         </div></div>` + toast();
     },
