@@ -412,6 +412,7 @@ Page `/agenda` (`features/agenda/`). **A page you visit; no email, no account.**
 7. **Internal sum, per year and per side:** (a) buyer side: Σ entity euros + `belowMinimum` + `nonPageRange` + `noNifSupplier` + `removed` = deduplicated year total within **€1**; (b) supplier side the same. One combined sum would double count. Never compare to `contratos/<year>.json` until M0a is merged.
 8. Unknown `tipoContrato` part → counted apart + warning; a repeated NIF inside one contract and a contract without a signing date changing year → stop (0 today).
 9. `numAcordoQuadro` / `concorrentes` `'null'` strings treated as empty; if a new spelling of empty appears, stop.
+11. **One total per year across screens (10 Nov 2026):** `categorias.json` `total[year].euros` must equal the year total of the entity accounting (`index.json` `accounting[].total`, the figure of the hub and of Concorrência B3) to the euro, for every page year in both; and both files carry the same data day (`totalsDisagree` in `lib/categorias.mjs`). A drift stops with `categorias total ≠ accounting total for <year>`.
 10. A page whose JSON exceeds **150 KB** or a district shard exceeding **0.7 MB gzip** → stop (budget).
 
 ---

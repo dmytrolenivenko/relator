@@ -26,6 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { logFlags, failIfTooMany } from './lib/flags.mjs';
 import { AR, LIVE_DIR, OUT_DIR, ACCEPT_DATA_DROP, warnAccepted, fetchArDataset, versionDay, writeOut } from './lib/official.mjs';
+import { committeesOf, questionFiles, voteBriefsByInitiative } from './lib/deputies-shared.mjs';
 import { ANSWERS_RULE, ANSWER_DOCS_RULE, answerFiles, answersByRecipient } from './lib/respostas.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
@@ -254,6 +255,8 @@ function flagsFor(id, name, legislature, now) {
   for (const flag of flags) flagged.push({ kind: 'deputy', id, name, ...flag });
   return flags;
 }
+// One vote and one committee per initiative, copied from votes.json / activity.json of this run: the deputy page reads them here, not from those files.
+const voteByInitiative = voteBriefsByInitiative(votesFile.votes);
 const sharedInitiatives = {};
 const sharedQuestions = {};
 const notYetInRequerimentos = new Set();
@@ -273,7 +276,9 @@ for (const id of pageIds) {
     sharedInitiatives[i.IniId] ??= {
       iniId: String(i.IniId), type: i.IniTpdesc, number: `${i.IniNr}/${i.IniSelLg}`, title: text(i.IniTi), url: INITIATIVE_URL + i.IniId,
       // Date of the approval in the final global vote (activity.json), null when not approved there.
-      finalApproved: activityFile.initiatives?.[String(i.IniId)]?.finalApproved ?? null
+      finalApproved: activityFile.initiatives?.[String(i.IniId)]?.finalApproved ?? null,
+      // The initiative's vote (votes.json): src.vote.
+      vote: voteByInitiative.get(String(i.IniId)) ?? null
     };
     return String(i.IniId);
   }))].sort((a, b) => Number(b) - Number(a));
@@ -408,14 +413,33 @@ fs.rmSync(OUT, { recursive: true, force: true }); // stale files of former deput
 fs.mkdirSync(OUT, { recursive: true });
 for (const page of pages) writeOut(path.join('deputados', `${page.id}.json`), page, { compact: true });
 
+// A question's official document link is a file of its own (~1.6 MB of long links), loaded only when a question list opens, like the answers' documents.
+const questionsOut = Object.fromEntries(Object.entries(sharedQuestions).map(([id, { file, ...q }]) => [id, q]));
+// The receipts of the two values copied here from votes.json / activity.json: the same rules, the same Iniciativas file (plain id: writeOut keys it).
+const plainSrc = r => ({ ...r, source: String(r.source).replace(/:.*$/, '') });
+const sampleVote = votesFile.votes.find(v => v.theme?.src && v.result?.src) ?? votesFile.votes[0];
 writeOut(path.join('deputados', 'shared.json'), {
   generatedAt: new Date().toISOString(),
   legislature: atividade.legislature,
-  src: SRC,
+  src: {
+    ...SRC,
+    committee: plainSrc(sampleVote.theme.src),
+    vote: { ...plainSrc(sampleVote.result.src), field: 'vote: ' + sampleVote.result.src.field + ' · ' + sampleVote.dates.src.field + ' · ' + sampleVote.vote.src.field, rule: 'Cada iniciativa mostra a sua votação na generalidade como em votes.json: a de data mais recente (a primeira do ficheiro em caso de empate). Resultado, datas, resultado da votação final global, unanimidade, contradição e posição de cada partido copiados da votação. ' + (sampleVote.vote.src.rule ?? '') }
+  },
   sources: [atividade.receipt, requerimentos.receipt, iniSource], // SRC.dissent cites it
+  voteParties: votesFile.parties,
+  // The competent committee (activity.json themeId) of every initiative a deputy page lists: authored, as rapporteur, or voted against the group. src.committee.
+  committees: committeesOf(activityFile, pages.flatMap(p => [...p.initiatives, ...p.rapporteur.initiatives.map(r => r.iniId), ...p.dissent.map(d => d.iniId)])),
   initiatives: sharedInitiatives,
-  questions: sharedQuestions,
+  questions: questionsOut,
   ...(unreadable.length ? { flags: unreadable } : {}) // gathered by run.mjs
+}, { compact: true });
+writeOut(path.join('deputados', 'perguntas-documentos.json'), {
+  generatedAt: new Date().toISOString(),
+  legislature: atividade.legislature,
+  sources: [requerimentos.receipt],
+  src: { source: 'ar-requerimentos', field: 'Ficheiro', rule: 'Ligação ao documento oficial da pergunta ou do requerimento (campo Ficheiro do ficheiro de Perguntas e Requerimentos), copiada tal como vem.' },
+  files: questionFiles(sharedQuestions)
 }, { compact: true });
 
 // How each recipient answered (lib/respostas.mjs): every question of the file, not only current deputies', by recipient.

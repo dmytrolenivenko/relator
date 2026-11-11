@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { IconComponent } from '../../core/icon.component';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { InfluenceService } from '../../core/influence.service';
@@ -42,9 +43,10 @@ const GROUP_COLOR: Record<string, string> = { ok: 'var(--amount)', no: 'var(--no
   selector: 'vp-influencia',
   standalone: true,
   host: { '[style.--sec]': 'tint' },
-  imports: [RouterLink, IconComponent, MiniVizComponent, RevealDirective],
+  imports: [RouterLink, IconComponent, MiniVizComponent, RevealDirective, CheckedTagComponent],
   template: `
     <div class="hub">
+      <vp-checked [files]="[file(), euFile()]" />
       <header class="hub-head">
         <h1 style="view-transition-name: vt-sec-influencia">Influência</h1>
         <p class="lede">
@@ -123,7 +125,7 @@ export class InfluenciaComponent {
   readonly tint = SECTIONS.influencia.tint;
   private readonly influence = inject(InfluenceService);
   readonly file = toSignal(this.influence.file$);
-  private readonly euFile = toSignal(this.influence.eu$);
+  readonly euFile = toSignal(this.influence.eu$);
   readonly nf = nf;
   readonly longDate = longDate;
   readonly shortDate = shortDate;

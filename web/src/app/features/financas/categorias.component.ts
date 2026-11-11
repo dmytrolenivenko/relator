@@ -1,5 +1,4 @@
-import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
@@ -13,6 +12,8 @@ import { fold } from '../../core/text';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode } from '../../shared/viz/flow.component';
 import { norm } from '../../shared/viz/viz.util';
+import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
 import { nf } from '../barometro/barometro.util';
 import { CategoryDetailComponent } from './category-detail.component';
 import { CONTRATOS_TABS, FinHeadComponent } from './fin-head.component';
@@ -23,6 +24,7 @@ import { LENSES, Lens, LensKey, Nation, categoryReceipts, findings, lensOf, mark
 import { eurS, catShort } from './fin-format';
 import { LIST_PAGE } from '../../core/list-page';
 import { ThemePickComponent } from '../../shared/theme-pick.component';
+import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 
 /** "acima de todas as categorias", "acima da mediana": the preposition joins the article. */
 const joinDe = (w: string, ref: string): string => ref.startsWith('a ') ? `${w} da ${ref.slice(2)}` : ref.startsWith('o ') ? `${w} do ${ref.slice(2)}` : `${w} de ${ref}`;
@@ -41,7 +43,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-categorias',
   standalone: true,
-  imports: [NgTemplateOutlet, RouterLink, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, SwitchComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, CategoryDetailComponent, InfoComponent, FlowComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="contratos" [tabs]="tabs" active="categorias" [files]="[file()]">
@@ -54,7 +56,7 @@ import { SwitchComponent } from '../../shared/switch.component';
         <!-- As "Os mais ativos" on /deputados: a tab per group, a button per number, the count and the tiles that open a set in the list, one bar per category. -->
         <section class="sec" aria-labelledby="h-ends">
           <div class="section-head">
-            <h2 id="h-ends">Cada categoria <small>{{ d.nation.year }}, todos os compradores</small><vp-info label="Como ler este gráfico">Cada barra é uma categoria, com os contratos de {{ d.nation.year }} de todos os compradores públicos (ministérios, câmaras, empresas públicas e outros); só as que têm casos para medir. Clica numa barra para ver a categoria aqui mesmo, ou num número acima para ver essas categorias.</vp-info></h2>
+            <h2 id="h-ends">Cada categoria <small>{{ d.nation.year }}, todos os compradores</small><vp-info label="Como ler este gráfico">Cada barra é uma categoria, com os contratos de {{ d.nation.year }} de todos os compradores públicos (ministérios, câmaras, empresas públicas e outros); só as que têm casos para medir. Clica numa barra para abrir a categoria na lista, ou num número acima para ver essas categorias.</vp-info></h2>
             @if (file(); as f) { <vp-src [items]="receiptsFor(f)" title="Categorias de contratos públicos" /> }
           </div>
           <vp-switch label="Medir por" wide="chips" [options]="lensOptions" [value]="lens().key" (pick)="setLens($any($event))" />
@@ -68,21 +70,7 @@ import { SwitchComponent } from '../../shared/switch.component';
               </div>
             }
           </div>
-          <vp-bars [items]="bars()" [key]="lens().key" [selected]="opened()" [label]="'Categorias, ' + lens().label.toLowerCase()" hi="maior" lo="menor" (pick)="peekCat($event)" />
-          @if (peekedRow(); as r) {
-            @if (file(); as f) {
-              <div class="panel open peek" role="region" [attr.aria-label]="r.m.name">
-                <div class="peek-head"><h3>{{ r.m.name }}</h3><span class="peek-actions"><button type="button" class="link" (click)="toggleTo(r.m.code)">Ver na lista ›</button><button type="button" class="link" (click)="peek.set(null)">Fechar</button></span></div>
-                <ng-container *ngTemplateOutlet="detail; context: { $implicit: r, d: d, f: f }" />
-              </div>
-            }
-          }
-          <ng-template #detail let-r let-d="d" let-f="f">
-            <vp-flow [left]="fanOf(r.m).buy.left" [right]="fanOf(r.m).buy.right" [links]="fanOf(r.m).buy.links" leftCaption="Quem compra" rightCaption="" [height]="fanOf(r.m).buy.h" label="Quem compra esta categoria" (pick)="openParty($event.key)" />
-            <vp-flow [left]="fanOf(r.m).sell.left" [right]="fanOf(r.m).sell.right" [links]="fanOf(r.m).sell.links" leftCaption="" rightCaption="Quem vende" [height]="fanOf(r.m).sell.h" label="Quem vende nesta categoria" (pick)="openParty($event.key)" />
-            <vp-category-detail [market]="r.m" [nation]="d.nation" [file]="f" [page]="true" />
-            <p class="go-on"><a routerLink="/mercado" [queryParams]="{ c: r.m.code }" fragment="contratos">Contratos desta categoria a terminar ›</a> <a routerLink="/concorrencia">Concorrência em todas as categorias ›</a></p>
-          </ng-template>
+          <vp-bars [items]="bars()" [key]="lens().key" [selected]="opened()" [label]="'Categorias, ' + lens().label.toLowerCase()" hi="maior" lo="menor" (pick)="toggleTo($event)" />
         </section>
 
         <section class="sec" aria-label="Lista das categorias">
@@ -110,13 +98,14 @@ import { SwitchComponent } from '../../shared/switch.component';
           <p class="hits" role="status">
             <b>{{ ranked().length }}</b> {{ ranked().length === 1 ? 'categoria' : 'categorias' }}@if (filtered()) { de {{ d.markets.length }} } · por {{ lens().label.toLowerCase() }}@if (subset(); as sub) { · {{ sub.label }} }
             @if (opened() && !phone) { · <button type="button" class="link" (click)="toggle(opened()!)">Fechar a categoria aberta</button> }
+            @if (ranked().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
           </p>
-          <ol class="rank-list cats ph-list">
+          <ol class="orows cats">
             @for (r of shown(); track r.m.code) {
-              <li>
-                <button type="button" class="rank-row" [id]="'row-' + r.m.code" [attr.aria-expanded]="opened() === r.m.code" [attr.aria-controls]="'cat-' + r.m.code" (click)="toggle(r.m.code)">
+              <li vp-orow [open]="opened() === r.m.code" [key]="r.m.code" [label]="r.m.name" (toggle)="toggle(r.m.code)">
+                <div class="crow">
                   <span class="rank-who">
-                    <span class="rank-name">{{ r.m.name }}<span class="caret" aria-hidden="true"></span></span>
+                    <vp-orow-name>{{ r.m.name }}</vp-orow-name>
                     <span class="rank-meta">{{ lens().meta(r.m) }}</span>
                   </span>
                   @if (r.v === null) {
@@ -125,10 +114,17 @@ import { SwitchComponent } from '../../shared/switch.component';
                     <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="r.pct" [style.background]="warnLens() ? 'var(--warn)' : null"></i>@if (r.tick !== null) { <i class="tick" [style.left]="'calc(' + r.tick + '% - 1.5px)'"></i> }</span>
                     <span class="rank-value">{{ lens().text(r.v) }}</span>
                   }
-                </button>
+                </div>
                 @if (opened() === r.m.code && file(); as f) {
-                  <div class="panel open" [id]="'cat-' + r.m.code">
-                    <ng-container *ngTemplateOutlet="detail; context: { $implicit: r, d: d, f: f }" />
+                  <!-- Opened (level 2, docs/design.md §7.3): who buys and sells as the two flows, then the category's years, answers (tiles), sides and biggest contracts, then the ways on. -->
+                  <div orow-open class="od" [id]="'cat-' + r.m.code">
+                    <vp-flow [left]="fanOf(r.m).buy.left" [right]="fanOf(r.m).buy.right" [links]="fanOf(r.m).buy.links" leftCaption="Quem compra" rightCaption="" [height]="fanOf(r.m).buy.h" label="Quem compra esta categoria" (pick)="openParty($event.key)" />
+                    <vp-flow [left]="fanOf(r.m).sell.left" [right]="fanOf(r.m).sell.right" [links]="fanOf(r.m).sell.links" leftCaption="" rightCaption="Quem vende" [height]="fanOf(r.m).sell.h" label="Quem vende nesta categoria" (pick)="openParty($event.key)" />
+                    <vp-category-detail [market]="r.m" [nation]="d.nation" [file]="f" [page]="true" />
+                    <p class="od-acts">
+                      <a class="od-btn" routerLink="/mercado" [queryParams]="{ c: r.m.code }" fragment="contratos">Contratos desta categoria a terminar ›</a>
+                      <a class="od-btn" routerLink="/concorrencia">Concorrência em todas as categorias ›</a>
+                    </p>
                   </div>
                 }
               </li>
@@ -152,28 +148,22 @@ import { SwitchComponent } from '../../shared/switch.component';
   styles: `
     :host { display: block; }
     .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
-    .peek { display: grid; gap: 14px; margin-top: 14px; }
-    .peek-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-    .peek-head h3 { margin: 0; font-size: 17px; color: var(--ink); }
-    .peek-actions { display: flex; gap: 16px; white-space: nowrap; }
     .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
-    .go-on { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 14px; font-weight: 600; }
-    .cats .rank-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 6.5em; grid-template-areas: "who bar value"; padding: 11px 6px; }
-    .cats .rank-name { line-height: 1.35; }
-    /* An opened row arriving from a link lands under the sticky filter bar, not behind it. */
-    .cats .rank-row { scroll-margin-top: calc(var(--header-h, 0px) + 84px); }
-    .cats .rank-row > .vs-bar { grid-area: bar; }
+    .crow { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 6.5em; grid-template-areas: "who bar value"; gap: 4px 14px; align-items: center; padding: 11px 6px; font-size: 15px; }
+    .crow .rank-who { display: block; }
+    .crow .rank-meta { display: block; margin-top: 1px; }
+    .crow > .vs-bar { grid-area: bar; }
     /* No tabular digits on money and shares: in this font they widen the comma ("8 , 7"). */
-    .cats .rank-value { font-variant-numeric: normal; }
-    .cats .few { grid-column: bar / value; font-size: 13px; color: var(--muted); }
+    .crow .rank-value { font-variant-numeric: normal; }
+    .crow .few { grid-column: bar / value; font-size: 13px; color: var(--muted); }
     @media (max-width: 560px) {
-      .cats .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
-      /* Phone: 45 bars of a long tail are a smear; the tiles above and the ranked list below say the same. */
-      vp-bars { display: none; }
-      .cats .few { grid-column: 1 / -1; }
-      .go-on { display: grid; gap: 0; }
-      .go-on a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid var(--line); }
+      .crow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; padding: 12px 0; }
+      .crow .rank-value { font-size: 17px; align-self: start; }
+      .crow > .vs-bar { height: 6px; }
+      .crow .few { grid-column: 1 / -1; }
     }
+    /* Phone: 45 bars of a long tail are a smear; the tiles above and the ranked list below say the same. */
+    @media (max-width: 560px) { vp-bars { display: none; } }
   `
 })
 export class CategoriasComponent {
@@ -181,6 +171,20 @@ export class CategoriasComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly derived = inject(DerivedService);
   readonly all = signal(false);
+  private readonly analytics = inject(AnalyticsService);
+  /** Every category as filtered (not only the rows shown), with the filters and the sources in the file's header. */
+  csv(): void {
+    const f = this.file(), d = this.data();
+    if (!f || !d) return;
+    const n = (v: number | null | undefined): string | number => v === null || v === undefined ? '' : v;
+    downloadCsv({
+      screen: 'Contratos · Categorias', url: this.router.url, sources: f.sources,
+      filters: [`Ano: ${d.nation.year}`, `Medido por: ${this.lens().label.toLowerCase()}`, this.q().trim() && `Pesquisa: ${this.q().trim()}`, this.size() && `Tamanho: ${this.size()} ou mais contratos`, this.subset() && `Conjunto: ${this.subset()!.label}`, `Ordem: ${this.dir() === 'asc' ? 'menor primeiro' : 'maior primeiro'}`].filter((x): x is string => !!x),
+      head: ['Código CPV', 'Categoria', 'Contratos', 'Valor (€)', '% do valor de todos os contratos', 'Crescimento face ao ano anterior (%)', 'Valor sem concurso (€)', 'Contratos com um só concorrente (%)', 'Valor acrescentado depois de assinar (%)'],
+      rows: this.ranked().map(r => [r.m.code, r.m.name, r.m.y.contracts, r.m.euros, n(r.m.ofTotal), n(r.m.growth), n(r.m.directEuros), n(r.m.single?.pct), n(r.m.rises)])
+    });
+    this.analytics.event('download', { path: '/contratos' });
+  }
   /** A phone gets a shorter search placeholder (the long one is cut mid-word). */
   readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   /** Narrowing the list: by size (contracts in the year) and by direction; the lens and the opened row live in the address. */
@@ -241,15 +245,6 @@ export class CategoriasComponent {
   readonly file = toSignal(this.derived.categorias$);
   private readonly barometro = toSignal(this.derived.barometro$);
   private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => ({ ver: p.get('ver'), abrir: p.get('abrir'), q: p.get('q') ?? '' }))), { initialValue: { ver: null, abrir: null, q: '' } });
-  /** Arriving with a category open (?abrir=, a shared link or /categoria/:cpv): once the list is drawn, its row is put on screen. */
-  private arrived = false;
-  private readonly arrive = effect(() => {
-    if (!this.data() || this.arrived) return;
-    this.arrived = true;
-    const code = untracked(this.opened);
-    if (code) setTimeout(() => document.getElementById('row-' + code)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
-  });
-
   readonly data = computed(() => { const f = this.file(); return f ? marketsOf(f, this.barometro()) : null; });
   readonly keyFindings = computed(() => { const d = this.data(); return d ? findings(d.markets, d.nation) : []; });
   readonly lens = computed((): Lens => lensOf(this.params().ver));
@@ -306,10 +301,6 @@ export class CategoriasComponent {
     if (!f) { f = this.buildFan(m); this.fans.set(m, f); }
     return f;
   }
-  readonly peek = signal<string | null>(null);
-  readonly peekedRow = computed(() => this.ranked().find(r => r.m.code === this.peek()) ?? null);
-  /** A bar: the category opens under the chart, where the eye already is. */
-  peekCat(code: string): void { this.peek.set(this.peek() === code ? null : code); }
   private buildFan(m: Market) {
     const c = m.c, label = m ? catShort(m.code, m.name) : '';
     const empty = { left: [] as FlowNode[], right: [] as FlowNode[], links: [] as FlowLink[], h: 200 };

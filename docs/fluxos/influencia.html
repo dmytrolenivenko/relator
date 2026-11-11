@@ -258,7 +258,7 @@ html.mapfull .tools { display: none; }
           <li><b><code>influencia.json</code></b> (1.7 MB) is written only if every guard passed, together with the small <code>plenario.json</code>; otherwise yesterday's files stay.</li>
           <li><b><code>eu-register.mjs</code></b> (step 11) reads the 118 MB EU register and keeps 270 Portuguese rows in <code>registo-ue.json</code>.</li>
           <li><b><code>resumos.mjs</code></b> (step 12) sends the official PDF of each law to the Anthropic API, checks every sentence in code, and writes <code>resumos.json</code>.</li>
-          <li><b>In the browser</b> four services fetch the files once each, and the screens and blocks read them.</li>
+          <li><b>In the browser</b> four services fetch the files once each (the summaries one shard per initiative, <code>resumos/NN.json</code>, cut by <code>slices.mjs</code> in the web build), and the screens and blocks read them.</li>
         </ol>
         <div>
           <p><b>One rule for every join.</b> A hearing belongs to an initiative by its id (<code>IniEventos[].Comissao[].Audicoes[].id</code> = <code>IDAudicao</code>) and to a committee by its code. A diploma belongs to a law by <code>Iniciativas[].IniId</code>. A summary belongs to a law by its <code>IniId</code>. A party appears on an amendment only if its code is written in the document title. Names of entities are never matched to companies, not even automatically.</p>
@@ -649,8 +649,8 @@ const FLOW = {
    "lane": "svc",
    "row": 7,
    "t": "resumos.service.ts",
-   "s": "optional$ · resumos.json",
-   "tip": "<p>Loads <code>data/resumos.json</code> once; a failure gives <code>null</code>, never the site-wide load error, because the summary is one block among others.</p>",
+   "s": "for$(iniId) · resumos/NN.json",
+   "tip": "<p>Loads the shard of one initiative, <code>data/resumos/&lt;id % 64&gt;.json</code> (about 90 KB, cut from <code>resumos.json</code> by <code>tools/slices.mjs</code> in the web build; each shard carries only the receipts its items cite), once per shard. The dev server has no shards and falls back to the whole <code>data/resumos.json</code>. A failure gives <code>null</code>, never the site-wide load error, because the summary is one block among others.</p>",
    "chip": ".ts",
    "change": "new",
    "src": "web/src/app/core/resumos.service.ts:12"
@@ -674,7 +674,7 @@ const FLOW = {
    "row": 1,
    "t": "hearings.component.ts",
    "s": "/audiencias · /audicoes (two tabs)",
-   "tip": "<p>One screen with two tabs (the route sets <code>data.kind</code> to <code>audiencia</code> or <code>audicao</code>): who spoke by group, month by month, a \"Por comissão\" chart (bars by theme, or split by who spoke), and the list of records with the committee and subject. The Audições list opens on \"Organizações e pessoas\"; <code>?quem=todos</code> shows every group. A theme pick replaces the old committee select. A <code>&lt;vp-lobby-note&gt;</code> says what the list does not cover: only what passes through Parliament's committees.</p>",
+   "tip": "<p>One screen with two tabs (the route sets <code>data.kind</code> to <code>audiencia</code> or <code>audicao</code>): who spoke by group, month by month, a \"Por comissão\" chart (bars by theme, or split by who spoke), and the list of records with the committee and subject. A record whose file gives no names shows «—» in the row and «não indicado no ficheiro» on its page, never an empty list. The Audições list opens on \"Organizações e pessoas\"; <code>?quem=todos</code> shows every group. A theme pick replaces the old committee select. A <code>&lt;vp-lobby-note&gt;</code> says what the list does not cover: only what passes through Parliament's committees.</p><p>Each record has its own <b>L3 page</b>, <code>/audicao/:id</code> and <code>/audiencia/:id</code> (<code>hearing.component.ts</code>, design.md §7.9): the L3 head (who was heard, the theme chip with the committee), four key facts (day, committee, how many, what it is about), the subject, who was heard, the initiatives it cites (to <code>/iniciativa/:id</code>), the committee's others that day as list rows, and «Ligado a» (the initiative, its other hearings and audiences).</p>",
    "change": "changed",
    "src": "web/src/app/features/influencia/hearings.component.ts:293"
   },
@@ -727,7 +727,7 @@ const FLOW = {
    "row": 6,
    "t": "eu-register.component.ts",
    "s": "/registo-ue · by category",
-   "tip": "<p>What organisations with a head office in Portugal declare in Brussels: interests, people, costs and clients. The chart is the declared costs or people <b>by category</b> (a distribution, not a ranking of names), coloured by type of organisation (<code>core/org-types.ts</code>); a bar filters the list. The register's fixed vocabulary (categories, what an organisation represents, areas of interest) is shown in Portuguese through <code>euPt()</code>; what an organisation writes itself stays word for word. A note says this is the Brussels register, not the Portuguese RTRI.</p>",
+   "tip": "<p>What organisations with a head office in Portugal declare in Brussels: interests, people, costs and clients. The chart is the declared costs or people <b>by category</b> (a distribution, not a ranking of names), coloured by type of organisation (<code>core/org-types.ts</code>); a bar filters the list. The register's fixed vocabulary (categories, what an organisation represents, areas of interest) is shown in Portuguese through <code>euPt()</code>; what an organisation writes itself stays word for word. A note says this is the Brussels register, not the Portuguese RTRI. The one name that starts with «*» is kept as the register has it and sorts without the asterisk.</p><p>Each organisation has its own <b>L3 page</b>, <code>/organizacao/:id</code> (<code>eu-org.component.ts</code>, design.md §7.9): the L3 head, four declared numbers, what it represents, clients (a subject they all share said once), consultancies, EU grants, the rest it declares, areas of interest (each opens the list on it) and «Ligado a» (its category on the list, Lei do lobby). Nothing links to Finanças: the register id is not a NIF.</p>",
    "change": "changed",
    "src": "web/src/app/features/influencia/eu-register.component.ts:200"
   },

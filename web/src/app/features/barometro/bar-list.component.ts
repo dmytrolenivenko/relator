@@ -1,6 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, signal } from '@angular/core';
 import { CategoryInlineComponent } from '../financas/category-inline.component';
+import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
+
+let barListUid = 0;
 
 /** One row: the category, a bar (0–100 of the list's scale), the value as written, and a line of detail under the name. */
 export interface BarRow {
@@ -25,12 +28,12 @@ type Order = 'value' | 'code';
  * on the right. Largest first by default, or by CPV code ("Ordenar por", the site's .choice); ten rows, then "Mostrar todas".
  * The bars rise when first seen and glide when a switch changes what they count (core/auto-reveal.service.ts).
  * The categories are CPV divisions, never named bodies or companies (docs/dinheiro/build-spec.md, rule 4). A division (2-digit code)
- * opens in place, as an accordion (vp-category-inline): its answers, who sells, who buys, its biggest contracts.
+ * opens in place (li[vp-orow], local, not in the address; vp-category-inline in an .od): its answers, who sells, who buys, its biggest contracts.
  */
 @Component({
   selector: 'vp-bar-list',
   standalone: true,
-  imports: [NgTemplateOutlet, CategoryInlineComponent],
+  imports: [NgTemplateOutlet, CategoryInlineComponent, OrowComponent, OrowNameComponent],
   template: `
     @if (sortable() && rows().length > 2) {
       <div class="choice" role="group" aria-label="Ordenar por">
@@ -39,31 +42,30 @@ type Order = 'value' | 'code';
         <button type="button" [class.on]="order() === 'code'" [attr.aria-pressed]="order() === 'code'" (click)="order.set('code')">Código CPV</button>
       </div>
     }
-    <ol class="rank-list bl" [attr.aria-label]="label()">
+    <ol class="rank-list bl orows" [attr.aria-label]="label()">
       @for (r of shown(); track r.key) {
-        <li>
-          <ng-template #cells>
+        <ng-template #figures>
+          @if (r.few) {
+            <span class="few">{{ r.few }}</span>
+          } @else {
+            <span class="trk" aria-hidden="true">
+              <i class="fill" data-grow="x" [style.width.%]="r.pct"></i>
+              @if (r.tick != null) { <i class="tick" [style.left]="'calc(' + r.tick + '% - 1.5px)'"></i> }
+            </span>
+            <span class="rank-value">{{ r.text }}</span>
+          }
+        </ng-template>
+        <!-- One shell for every row; a code that is not a division has nothing to open (no chevron, no click) but keeps the same grid. -->
+        <li vp-orow [opens]="opens(r)" [open]="open() === r.key" [key]="uid + '-' + r.key" [label]="r.label" (toggle)="toggle(r.key)">
+          <div class="rank-row">
             <span class="rank-who">
-              <span class="rank-name">@if (r.code) { <b class="code">{{ r.code }}</b> }<span [class.cat]="opens(r)">{{ r.label }}</span></span>
+              <span class="rank-name">@if (r.code) { <b class="code">{{ r.code }}</b> }<vp-orow-name>{{ r.label }}</vp-orow-name></span>
               @if (r.meta) { <span class="rank-meta">{{ r.meta }}</span> }
             </span>
-            @if (r.few) {
-              <span class="few">{{ r.few }}</span>
-            } @else {
-              <span class="trk" aria-hidden="true">
-                <i class="fill" data-grow="x" [style.width.%]="r.pct"></i>
-                @if (r.tick != null) { <i class="tick" [style.left]="'calc(' + r.tick + '% - 1.5px)'"></i> }
-              </span>
-              <span class="rank-value">{{ r.text }}</span>
-            }
-          </ng-template>
-          @if (opens(r)) {
-            <button type="button" class="rank-row" [attr.aria-expanded]="open() === r.key" [attr.aria-controls]="'bl-' + r.key" (click)="toggle(r.key)"><ng-container *ngTemplateOutlet="cells" /></button>
-            @if (open() === r.key) {
-              <div class="panel opened" [id]="'bl-' + r.key"><vp-category-inline [code]="r.code!" /></div>
-            }
-          } @else {
-            <div class="rank-row"><ng-container *ngTemplateOutlet="cells" /></div>
+            <ng-container *ngTemplateOutlet="figures" />
+          </div>
+          @if (opens(r) && open() === r.key) {
+            <div orow-open class="od"><vp-category-inline [code]="r.code!" /></div>
           }
         </li>
       }
@@ -76,11 +78,8 @@ type Order = 'value' | 'code';
     :host { display: grid; gap: 10px; min-width: 0; justify-items: start; }
     .bl { width: 100%; }
     .bl > li { display: grid; }
-    .opened { display: grid; gap: 16px; margin: 6px 0 14px; padding: 18px 18px 16px; animation: rv-fade .3s var(--ease-move) both; }
-    @media (prefers-reduced-motion: reduce) { .opened { animation: none; } }
     .rank-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 6.5em; grid-template-areas: "who bar value"; padding: 10px 4px; }
     .rank-name { font-weight: 500; line-height: 1.35; }
-    .cat { color: var(--green); }
     .code { margin-right: 6px; font-weight: 600; color: var(--muted); }
     .trk { grid-area: bar; position: relative; display: block; height: 10px; border-radius: 3px; background: var(--band); }
     .trk .fill { position: absolute; inset: 0 auto 0 0; display: block; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
@@ -95,6 +94,8 @@ type Order = 'value' | 'code';
   `
 })
 export class BarListComponent {
+  /** Unique per list: the same list can stand twice on a page, and the opened part's id carries it. */
+  protected readonly uid = ++barListUid;
   readonly rows = input.required<BarRow[]>();
   /** What the list counts, for a screen reader. */
   readonly label = input.required<string>();

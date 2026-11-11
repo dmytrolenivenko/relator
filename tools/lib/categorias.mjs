@@ -15,8 +15,8 @@ import {
 } from './constants.mjs';
 import { byAmountThenId, cents, dayIso, isPageableNif, nameAfter, objectText, parseParties, percentile, round2 } from './base.mjs';
 
-/** The hub's flow: how many buyers of the year are named, and how many sellers of each. */
-const FLOW_BUYERS = 12, FLOW_SELLERS = 3;
+/** The flow: how many buyers of the year are named (enough that 30 of them depend on a ministry: Ministérios draws 10, 20 or 30), and how many sellers of each (2, then 3). */
+const FLOW_BUYERS = 60, FLOW_SELLERS = 3;
 const byKey = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const lvl = B1_HEADLINE_LEVEL.toLocaleString('pt-PT');
 
@@ -175,4 +175,19 @@ export function distributionOf(divisions, year) {
     pairsShare: of(d => d.pairsShare),
     growth: of(d => { const h = head(d), p = prev(d); return h && p && h.contracts >= N_CELL && p.contracts >= N_CELL && p.euros > 0 ? 100 * (h.euros / p.euros - 1) : null; })
   };
+}
+
+/**
+ * One contract total per year across the Finanças screens: Categorias' national total of a year must equal the year total the
+ * entity accounting closes on (derived/index.json `accounting[].total`, the figure of the hub and Concorrência B3), to the euro, and both
+ * files must carry the same BASE data day (one run, one file). Returns the problems; derived.mjs stops on any.
+ */
+export function totalsDisagree(catTotal, accounting, catAsOf, indexAsOf) {
+  const problems = [];
+  if (catAsOf !== indexAsOf) problems.push(`categorias asOf ${catAsOf} ≠ index asOf ${indexAsOf}`);
+  for (const a of accounting) {
+    const c = catTotal.find(t => t.year === a.year);
+    if (c && Math.abs(c.euros - a.total) > 1) problems.push(`categorias total ≠ accounting total for ${a.year}: ${c.euros.toFixed(2)} vs ${a.total.toFixed(2)}`);
+  }
+  return problems;
 }

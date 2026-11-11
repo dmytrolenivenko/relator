@@ -13,35 +13,30 @@ import { NO_THEME, ptDate, ptDateIn, stageItem, voteItems } from '../votes/vote-
 import { authorLine, authorText } from '../party/initiative-authors';
 
 /**
- * One initiative, the site's initiative row, built as the vote row (vp-vote-card): in every list, and on the
- * initiative's own page (/iniciativa/:id) as the page heading. The title opens our page; the official page is a link.
+ * One initiative, the site's initiative row, built as the vote row (vp-vote-card): in the lists that are not the seven list-row
+ * lists; its own page (/iniciativa/:id) is an L3 page and does not use it. The title opens our page; the official page is a link.
  */
 @Component({
   selector: 'vp-initiative-card',
   standalone: true,
   imports: [RouterLink, SourceChipComponent, CopyLinkComponent, VoteSummaryComponent, StageLineComponent, ThemeChipComponent],
   // In a list: a row of .items (styles.css), split from the next by a rule, never boxed (docs/design.md §7.3).
-  host: { '[class.listed]': 'linkTitle()' },
+  host: { class: 'listed' },
   template: `
     @let i = item();
-    <div class="card" [class.listed]="linkTitle()" [class.staged]="!!i.stage">
+    <div class="card listed" [class.staged]="!!i.stage">
     <div class="item-meta">
       <b>{{ i.type }} {{ i.number }}</b>
       <span class="in">entrada {{ date(i.entrada) }}</span>
       <!-- Phones: who proposed it takes the place of the number (the initiative's page has the number). -->
-      @if (linkTitle() && showAuthors()) { <span class="by">{{ authors(i.authors) }}</span> }
+      @if (showAuthors()) { <span class="by">{{ authors(i.authors) }}</span> }
       @if (themeDot() && theme() !== undefined) {
         <!-- One label for every list (core/theme-chip.component.ts): the theme as a door to its page, the committee beside it. -->
         <vp-theme-chip [committee]="theme()" [ended]="!!i.stage?.end" />
       } @else if (themeName()) { <span class="th">{{ themeName() }}</span> }
-      @if (!linkTitle()) { <vp-src [items]="receipt()" [title]="i.type + ' ' + i.number" /> }
     </div>
 
-    @if (linkTitle()) {
-      <h3><a class="item-title" [routerLink]="['/iniciativa', i.iniId]">{{ i.title }}</a></h3>
-    } @else {
-      <h1>{{ i.title }}</h1>
-    }
+    <h3><a class="item-title" [routerLink]="['/iniciativa', i.iniId]">{{ i.title }}</a></h3>
 
     <!-- Where it is, said once: the route (vp-stage-line) when the file has one, else the last phase here; the final vote here
          only when there is no vote row under it (the vote row says it). -->
@@ -52,8 +47,8 @@ import { authorLine, authorText } from '../party/initiative-authors';
         @if (!i.stage && i.status) { <span>Última fase: {{ dateIn(i.status) }}</span> }
       </div>
     }
-    <!-- In lists only: the initiative's page has the whole route below. -->
-    @if (i.stage && linkTitle()) { <vp-stage-line [stage]="i.stage" /> }
+    <!-- Where it is; the initiative's page has the whole route. -->
+    @if (i.stage) { <vp-stage-line [stage]="i.stage" /> }
     @if (vote(); as v) {
       <vp-vote-summary [vote]="v" [parties]="parties()" [highlight]="highlight()" />
     }
@@ -66,12 +61,12 @@ import { authorLine, authorText } from '../party/initiative-authors';
     </div>
   `,
   styles: `
-    /* A row of a list (.items, styles.css): no box of its own. On the initiative's page the title is the page heading. */
+    /* A row of a list (.items, styles.css): no box of its own. */
     :host { display: block; min-width: 0; container-type: inline-size; }
     .card { display: grid; gap: 8px; min-width: 0; }
     .item-meta b { font-weight: 500; }
     .item-meta .by { display: none; }
-    /* A narrow list column: the theme's committee and the copy link stay on the initiative's own page. */
+    /* A narrow list column: the theme's committee and the copy link stay on the initiative's page. */
     @container (max-width: 560px) {
       .card.listed .th, .card.listed .copy { display: none; }
       .card.listed vp-theme-chip { --tc-com-display: none; --tc-duo: 0; }
@@ -92,17 +87,8 @@ import { authorLine, authorText } from '../party/initiative-authors';
       .card.listed .item-links { gap: 8px; margin-top: 2px; }
       .card.listed .item-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 999px;
         background: var(--surface); font: 600 14px var(--sans); text-decoration: none; }
-      /* Its own page: the title at app size, no committee line, the links as two buttons side by side (more wrap under). */
-      .card:not(.listed) h1 { font-size: 22px; line-height: 1.3; }
-      .card:not(.listed) .th { display: none; }
-      .card:not(.listed) vp-theme-chip { --tc-com-display: none; --tc-duo: 0; }
-      .card:not(.listed) .item-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
-      .card:not(.listed) .item-links a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--line-strong);
-        border-radius: 999px; background: var(--surface); font: 600 14px var(--sans); text-align: center; text-decoration: none; }
-      .card:not(.listed) .item-links vp-copy-link { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line-strong); border-radius: 999px; }
     }
     h3 { margin: 0; font: inherit; }
-    h1 { margin: 0; font-size: clamp(22px, 2.8vw, 30px); line-height: 1.25; text-wrap: pretty; }
   `
 })
 export class InitiativeCardComponent {
@@ -117,8 +103,6 @@ export class InitiativeCardComponent {
   readonly theme = input<string | null | undefined>(undefined);
   /** "Proposto por …" (a party's own lists leave it out: it is the party). */
   readonly showAuthors = input(true);
-  /** In a list the title opens the initiative's page; on that page it is the heading. */
-  readonly linkTitle = input(true);
   /** Lists and the initiative page: the theme label (vp-theme-chip) leads the meta line, the committee beside it; a narrow column or phone keeps the theme only. */
   readonly themeDot = input(true);
 

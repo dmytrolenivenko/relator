@@ -19,7 +19,7 @@ import { AREA_SHORT } from '../financas/fin-format';
     <section>
       <h2>Quando atualizamos</h2>
       <table class="cad">
-        <thead><tr><th>O quê</th><th>Fonte oficial</th><th>Lemos</th></tr></thead>
+        <thead><tr><th scope="col">O quê</th><th scope="col">Fonte oficial</th><th scope="col">Lemos</th></tr></thead>
         <tbody>
           <tr><td>Partidos, deputados, votações, iniciativas, audições</td><td>Assembleia da República</td><td>todos os dias</td></tr>
           <tr><td>Partidos registados</td><td>Tribunal Constitucional</td><td>todos os dias</td></tr>
@@ -135,7 +135,7 @@ import { AREA_SHORT } from '../financas/fin-format';
     <section>
       <h2>Erros que encontrámos e corrigimos</h2>
       <table class="errs">
-        <thead><tr><th>Quando</th><th>O erro</th><th>A correção</th></tr></thead>
+        <thead><tr><th scope="col">Quando</th><th scope="col">O erro</th><th scope="col">A correção</th></tr></thead>
         <tbody>
           <tr><td>out 2026</td><td>Os totais de contratos contavam duas vezes os contratos que o ficheiro do Portal BASE repete (mesmo número, mesmo preço).</td><td>Cada contrato conta uma vez.</td></tr>
           <tr><td>set 2026</td><td>Uma votação marcada «unânime» no ficheiro escondia o voto contra do PSD que a linha oficial mostra.</td><td>As duas coisas aparecem como o ficheiro as dá, com um aviso; a votação fica fora do Vota tu.</td></tr>

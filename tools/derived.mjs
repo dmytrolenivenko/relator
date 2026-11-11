@@ -35,7 +35,7 @@ import zlib from 'node:zlib';
 import { EntityCollector, personShaped } from './lib/entities.mjs';
 import { AgendaCollector } from './lib/agenda.mjs';
 import { BUYER_TYPES, PROFILE_RULES, buildProfiles, buyerTypes, sioeUnits } from './lib/perfis.mjs';
-import { CATEGORY_RULES, CategoryCollector } from './lib/categorias.mjs';
+import { CATEGORY_RULES, CategoryCollector, totalsDisagree } from './lib/categorias.mjs';
 import { TUTELA_RULES, buildTutelas, ministryByNif, priceRises } from './lib/tutelas.mjs';
 import { fetchSioe, isEnded, municipiosOf, parseSioe, situations } from './lib/sioe.mjs';
 import { buildMunicipios } from './lib/municipios.mjs';
@@ -466,6 +466,10 @@ if (cat.divisions.length < 40) stop(`categorias: only ${cat.divisions.length} CP
 for (const y of C.DISPLAY_YEARS) {
   const sum = cat.divisions.reduce((s, d) => s + d.years.find(x => x.year === y).contracts, 0), all = cat.total.find(x => x.year === y).contracts;
   if (sum > all) stop(`categorias ${y}: the divisions hold ${sum} contracts, more than the ${all} of the year`);
+}
+{ // One total per year on every screen: Categorias must close on the same figure as the accounting of the pages (hub, Concorrência B3).
+  const bad = totalsDisagree(cat.total, closing, asOf, asOf);
+  if (bad.length) stop(bad.join('; '));
 }
 const catSources = C.DISPLAY_YEARS.map(y => sources.find(s => s.id === `base-${y}`)).concat(sources.find(s => s.id === 'cpv'));
 write('categorias.json', { generatedAt, asOf, ...cat, rules: { ...CATEGORY_RULES, rises: TUTELA_RULES.rises }, sources: catSources.concat(modSources[C.CATEGORY_YEAR] ?? []) });

@@ -18,12 +18,11 @@ import { LawFootprintComponent } from './law-footprint.component';
 import { ResumoComponent } from '../initiatives/resumo.component';
 import { Law, diplomaWords, diplomasOf, inForce, lawPath, lawsOf } from './laws';
 import { lawRow } from './law-row';
-import { ListHeadComponent } from '../../shared/list-row/list-head.component';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { ListRow } from '../../shared/list-row/list-row';
 import { counted, nf, phoneSignal, ptDate, todayIso } from './influencia.util';
 import { LIST_PAGE } from '../../core/list-page';
-import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, ThemeKey, committeeCode, committeeThemeByName, matchesCommitteeName, readThemeFilter, subColor, subOfCommittee, subsOf, themeFilterOn, themeFilterParams, themeKey } from '../../core/themes';
+import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, ThemeKey, committeeCode, matchesCommitteeName, readThemeFilter, subColor, subOfCommittee, subsOf, themeFilterOn, themeFilterParams } from '../../core/themes';
 import { leaveTheme, themeQuery } from '../../core/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
@@ -90,7 +89,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-leis',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, RevealDirective, ListHeadComponent, ListRowComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
+  imports: [RouterLink, SourceChipComponent, InfoComponent, RevealDirective, ListRowComponent, ConsultCalendarComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, LawFootprintComponent, ResumoComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head section="influencia" [screen]="m().screen" [files]="[file()]">
@@ -167,12 +166,8 @@ import { SwitchComponent } from '../../shared/switch.component';
 
         <section class="sec" aria-label="Lista das leis">
           <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? m().one : m().many }}@if (filtered()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" /> · {{ orderLabel().toLowerCase() }}@if (other(); as o) { · <a [routerLink]="o.link" [queryParams]="otherQuery()">+{{ nf(o.n) }} em {{ o.label }} ›</a> }</p>
-          @if (listKey().length) {
-            <p class="th-key">@for (k of listKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<vp-info label="Sobre as cores">A barra à esquerda de cada lei tem a cor do tema da primeira comissão que a tratou. {{ themeRule }}</vp-info></p>
-          }
           <div class="ltab">
             @if (listed().length) {
-              <vp-list-head num="Ouvidos" />
               <ol class="lrows">
                 @for (l of listed().slice(0, limit()); track l.id) {
                   <li><vp-list-row [row]="row(l)" [open]="opened() === l.id" (toggle)="open(l.id)" /></li>
@@ -205,9 +200,6 @@ import { SwitchComponent } from '../../shared/switch.component';
     .th-bars .hbar.on .hbar-label { color: var(--green); font-weight: 600; }
     .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
     /* The theme of each law's first committee (core/themes.ts): the colour of its row's spine, named in the key over the list. */
-    .th-key { margin: 4px 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
-    .th-key span { display: inline-flex; align-items: center; gap: 5px; }
-    .th-key i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
   `
 })
 export class LeisComponent {
@@ -282,6 +274,7 @@ export class LeisComponent {
   readonly filtered = computed(() => !!(this.q() || this.phase() || this.scope()
     || (!this.themeFixed() && (themeFilterOn(this.themeF()) || this.otherOnly()))));
   readonly orderLabel = computed(() => this.mode() === 'vigor' ? 'Publicadas mais recentes' : this.scope() === 'consulta' ? 'A fechar primeiro' : 'Registo mais recente');
+  readonly themeRule = THEME_RULE;
   readonly listed = computed(() => {
     const q = fold(this.q()), p = this.phase();
     const rows = this.scoped().filter(l => (!q || l.hay.includes(q)) && (!p || l.stage?.label === p));
@@ -367,8 +360,6 @@ export class LeisComponent {
   });
 
   /* ---------- themes: a law's dot is its first committee's theme (Law.committees carries names); the key, the themes listed. */
-  readonly themeRule = THEME_RULE;
-  readonly listKey = computed(() => themeKey(this.listed().map(l => committeeThemeByName(l.committees[0]))));
   /** The committee of each law's public consultation (from the file), for the calendar's dots. */
   readonly consultCommittees = computed(() => new Map((this.file()?.consultations ?? []).map(c => [c.ini, c.committee])));
 
@@ -434,7 +425,7 @@ export class LeisComponent {
     else this.go({ tema: null, sub: null, comissao: null, abrir: null });
   }
 
-  /** The table's sticky header sits under the sticky filter bar: its height is --ltab-top (styles.css). */
+  /** A row opened by a link scrolls to just under the sticky filter bar: its height is --ltab-top (styles.css). */
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private bar?: ResizeObserver;
   private readonly barTop = effect(() => {

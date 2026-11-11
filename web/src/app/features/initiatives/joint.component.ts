@@ -27,15 +27,15 @@ const OFFICIAL = 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/Detalh
       <section class="jt" aria-labelledby="jt-h">
         <div class="section-head"><h2 id="jt-h">Discutida em conjunto com</h2><vp-src [items]="items()" title="Discutida em conjunto com" /></div>
         <p class="section-note">{{ l.length }} {{ l.length === 1 ? 'iniciativa' : 'iniciativas' }}, pela ordem do ficheiro oficial.</p>
-        <ul class="jl" id="jt-list">
+        <ul class="go-rows" id="jt-list">
           @for (o of shown(); track o.id) {
             <li>
-              <p class="m">{{ o.type }} {{ o.number }}@if (o.author) { · {{ o.author }}}</p>
-              <p class="t">
-                @if (o.page) { <a [routerLink]="['/iniciativa', o.id]">{{ o.title }} ›</a> }
-                @else { {{ o.title }} <a class="off" [href]="official + o.id" target="_blank" rel="noopener">Página oficial ↗<span class="sr-only"> (abre noutro separador)</span></a> }
-              </p>
-              @if (o.stage) { <p class="s">{{ o.stage }}</p> }
+              @if (o.page) {
+                <a class="go-row" [routerLink]="['/iniciativa', o.id]"><small>{{ o.type }} {{ o.number }}@if (o.author) { · {{ o.author }}}@if (o.stage) { · {{ o.stage }}}</small><span class="go-t">{{ o.title }}<span class="go" aria-hidden="true"> ›</span></span></a>
+              } @else {
+                <!-- No page of ours: the row itself goes nowhere; only «Página oficial ↗» leaves the site. -->
+                <div class="go-row off"><small>{{ o.type }} {{ o.number }}@if (o.author) { · {{ o.author }}}@if (o.stage) { · {{ o.stage }}}</small><span class="go-t">{{ o.title }}</span><small><a [href]="official + o.id" target="_blank" rel="noopener">Página oficial ↗<span class="sr-only"> (abre noutro separador)</span></a></small></div>
+              }
             </li>
           }
         </ul>
@@ -51,14 +51,13 @@ const OFFICIAL = 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/Detalh
     :host { display: block; min-width: 0; }
     .jt { display: grid; gap: 8px; }
     .section-note { margin: 0; }
-    .jl { list-style: none; margin: 0; padding: 0; display: grid; }
-    .jl li { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
-    .jl li:first-child { padding-top: 2px; }
-    .m, .s { margin: 0; font-size: 13px; color: var(--muted); }
-    .t { margin: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
-    .t a { font-weight: 600; color: var(--ink); text-decoration: none; }
-    .t a:hover { color: var(--green); text-decoration: underline; }
-    .t a.off { font-weight: 400; font-size: 13px; color: var(--green); margin-left: 6px; white-space: nowrap; }
+    /* Kicker (type · number · author · stage) above the title, as the Iniciativas list; the title follows with its › */
+    .go-row > small:first-child { margin: 0 0 2px; }
+    /* A row without a page of ours is not a link as a whole: no hover tint, no green title. */
+    @media (hover: hover) { .go-row.off:hover { background: none; } }
+    .go-row.off:hover .go-t { color: var(--ink); }
+    .go-row.off small a { font-weight: 600; color: var(--green); text-decoration: none; white-space: nowrap; }
+    .go-row.off small a:hover { text-decoration: underline; }
   `
 })
 export class JointComponent {

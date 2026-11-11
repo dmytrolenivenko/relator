@@ -2,6 +2,8 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
 import { BudgetService } from '../../core/budget.service';
 import { AmendmentsService } from '../../core/amendments.service';
 import { DerivedService } from '../../core/derived.service';
@@ -11,7 +13,7 @@ import { PartiesService } from '../../core/parties.service';
 import { InfoComponent } from '../../core/info.component';
 import { pageTitle } from '../../core/page-title';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
-import { AREA_MINISTRIES, NO_THEME_FILTER, THEMES, THEME_RULE, THEME_SUBS, ThemeFilter, areaColor, areaTheme, filterAreas, matchesArea, themeFilterLabel, themeFilterOn } from '../../core/themes';
+import { NO_THEME_FILTER, THEMES, THEME_RULE, THEME_SUBS, ThemeFilter, areaColor, areaTheme, filterAreas, matchesArea, themeFilterLabel, themeFilterOn } from '../../core/themes';
 import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
@@ -21,10 +23,12 @@ import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { BudgetAmendmentsComponent } from './budget-amendments.component';
+import { VoteBarComponent } from '../votes/vote-bar.component';
 import { MonthItem, MonthStackComponent } from '../../shared/viz/month-stack.component';
-import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
-import { AREA_SHORT } from '../financas/fin-format';
+import { AREA_SHORT, eurS } from '../financas/fin-format';
+import { AreaPart, areaMinistries, areaPace, areaParts, partsLine, shareText } from './budget-area.util';
 
 type Pos = 'F' | 'A' | 'C' | 'M' | null;
 
@@ -56,7 +60,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-budget',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, RevealDirective, MonthStackComponent, MiniVizComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, VoteBarComponent, RevealDirective, MonthStackComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
   templateUrl: './budget.component.html',
   styleUrl: './budget.component.css'
 })
@@ -88,7 +92,7 @@ export class BudgetComponent {
   /** #quem-aprovou and #contratos (linked from the landing pages): the router does not scroll there by itself, so once the page is drawn, go. */
   private readonly doc = inject(DOCUMENT);
   private readonly route = inject(ActivatedRoute);
-  /** #quem-aprovou opens its fold. */
+  /** #conta-geral opens its fold. */
   readonly fragment = toSignal(this.route.fragment);
 
   /* ---------- the theme filter (docs/design.md §6.6): only the theme's areas are shown */
@@ -132,20 +136,10 @@ export class BudgetComponent {
       { key: 'X', label: 'Fora da votação', parties: parties.filter(p => !this.pos(y, p)) }
     ].filter(c => c.parties.length);
   }
-  /**
-   * The chosen year's vote: the deputies as one bar (for · abstaining · against), the count of each column, and the
-   * parties only where they made it pass (for and abstaining); the group whose vote decided the result is outlined.
-   */
+  /** The chosen year's vote (drawn by vp-vote-bar, as on Votações, with the seats of the day) and how it came out, in words. */
   readonly voteCard = computed(() => {
     const x = this.y();
-    if (!x?.vote) return null;
-    const v = x.vote, d = this.decided(x);
-    const cols = this.columnsOf(x).filter(c => c.key !== 'X').map(c => ({
-      key: c.key, label: c.label,
-      n: c.parties.reduce((t, p) => t + (v.seats?.value[p] ?? 0), 0),
-      parties: c.parties.map(p => ({ code: p, slug: this.slugOf(p), seats: v.seats?.value[p] ?? null, decided: d.includes(p) }))
-    }));
-    return { v, cols, against: cols.find(c => c.key === 'C')?.parties.map(p => p.code) ?? [], verdict: this.verdict(x) };
+    return x?.vote ? { v: x.vote, verdict: this.verdict(x) } : null;
   });
   /** Groups whose vote decided the result: one group with a majority of its own, or the abstention that let it pass. */
   decided(y: BudgetYear): string[] {
@@ -185,6 +179,20 @@ export class BudgetComponent {
     }).sort((a, b) => b.plan - a.plan);
   });
 
+  private readonly analytics = inject(AnalyticsService);
+  /** The areas table of the chosen year as it is shown (the theme filter and the month applied), with the filters and the sources in the file's header. */
+  csv(): void {
+    const f = this.file(), y = this.y();
+    if (!f || !y) return;
+    downloadCsv({
+      screen: `Orçamento do Estado ${y.year}`, url: this.router.url, sources: f.sources,
+      filters: [`Ano: ${y.year}`, this.until() && `Gasto até ${this.until()}`, this.themeOn() && `Tema: ${themeFilterLabel(this.themeF())}`].filter((x): x is string => !!x),
+      head: ['Código COFOG', 'Área', 'Aprovado (€)', 'Gasto (€)', 'Gasto (% do aprovado)'],
+      rows: this.rows().map(r => [r.code, r.name, r.plan, r.spent ?? '', r.pct ?? ''])
+    });
+    this.analytics.event('download', { path: '/orcamento' });
+  }
+
   /** One name per area on this page, the short one every Finanças screen uses (AREA_SHORT); the official one only behind its (i). */
   areaName(code: string, official: string): string { return AREA_SHORT[code] ?? sentence(official); }
 
@@ -221,19 +229,14 @@ export class BudgetComponent {
     if (on) this.doc.getElementById('para-onde')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     this.go({ mes: on ? key : null });
   }
-  /** An opened area's months, as the landing cards' small columns: accumulated spending over the area's approved money; the chosen month stands out. */
-  areaPace(code: string, plan: number): MiniViz | null {
-    const p = this.pace(), ms = this.y()?.months ?? [];
-    if (!p || !(plan > 0)) return null;
-    return {
-      kind: 'cols', axis: [p.months[0].label, p.months.at(-1)!.label],
-      cols: p.months.map(c => {
-        const m = ms.find(x => String(x.month) === c.key), v = m ? m.byArea[code] ?? 0 : null;
-        return v === null ? { h: 0, tone: 'dim' as const, title: `${c.label}: sem dados` }
-          : { h: Math.min(100, 100 * v / plan), tone: c.key === p.sel.key ? 'hi' as const : undefined, title: `${c.label}: ${this.pctOf(v, plan)}% (${eur(v)})` };
-      })
-    };
-  }
+  /** An opened area's pace at the month «Mês a mês» reads (budget-area.util: the same numbers as the area's own page). */
+  areaPaceAt(code: string) { return areaPace(this.y(), this.prev(), this.pace()?.sel.month ?? null, code); }
+  /** The opened area's parts (Eurostat groups), most money first, and its one line. */
+  partsOf(code: string, includes: string[]): AreaPart[] { const f = this.file(); return f ? areaParts(f, code, includes) : []; }
+  readonly partsLine = partsLine;
+  readonly shareText = shareText;
+  /** Euros (tutelas.json counts euros, budget.json millions). */
+  readonly eurE = eurS;
   monthItems(y: BudgetYear): ReceiptItem[] {
     return (y.months ?? []).map(m => ({ label: `Gasto em ${y.year} até ao fim de ${MONTHS[m.month - 1]}`, value: `${eur(m.total)} · ${this.pctOf(m.total, y.plan.total)}% do aprovado`, src: m.src }));
   }
@@ -263,40 +266,17 @@ export class BudgetComponent {
   private readonly amendments = toSignal(inject(AmendmentsService).file$);
   readonly amendmentYears = computed(() => (this.amendments()?.budgets ?? []).map(b => b.year));
 
-  /** The area opened under its row (?area=01): what it includes. */
+  /** The area opened under its row (?area=01, kept as the address): what it includes. vp-orow scrolls to it once on arrival. */
   readonly area = input<string>();
   readonly open = computed(() => this.area() ?? null);
   toggle(code: string): void { this.go({ area: this.open() === code ? null : code }); }
-  /** Arriving with an area open (?area=, from a theme page or a shared link): once the rows are drawn, go to it, once. */
-  private arrivedArea = false;
-  private readonly arriveArea = effect(() => {
-    const code = this.route.snapshot.queryParamMap.get('area');
-    if (this.arrivedArea || !code || !this.rows().length) return;
-    this.arrivedArea = true;
-    setTimeout(() => this.doc.getElementById('area-' + code)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
-  });
-  /** The share of the area's known cost that one group is. */
-  share(code: string, v: number | null): number | null {
-    const vals = this.file()?.groupMoney.byArea[code] ?? [], total = vals.reduce((t: number, x) => t + (x ?? 0), 0);
-    return v === null || total <= 0 ? null : Math.round(100 * v / total);
-  }
   private readonly tutelas = toSignal(inject(DerivedService).tutelas$);
-  /** The ministries that run an area, as they are named on Contratos (only those it has). */
-  ministries(code: string): { name: string; short: string }[] {
-    const known = new Set((this.tutelas()?.ministries ?? []).map(m => m.name));
-    return (AREA_MINISTRIES[code] ?? []).filter(n => known.has(n)).map(name => ({ name, short: name.replace(/^Ministério d[aeo]s? /, '') }));
-  }
-  /** The area's groups with what each cost (Eurostat), most money first; groups without a value last. */
-  groups(code: string, includes: string[]) {
-    const gm = this.file()?.groupMoney, vals = gm?.byArea[code] ?? [];
-    const total = vals.reduce((t: number, v) => t + (v ?? 0), 0);
-    return includes.map((name, i) => ({ name, v: vals[i] ?? null, bar: total > 0 ? 100 * (vals[i] ?? 0) / total : 0 }))
-      .sort((a, b) => (b.v ?? -1) - (a.v ?? -1));
-  }
+  /** The ministries that run an area, as they are named on Contratos (only those it has), with what their bodies contracted. */
+  ministries(code: string) { return areaMinistries(this.tutelas(), code); }
   groupItems(code: string, name: string, includes: string[]): ReceiptItem[] {
     const gm = this.file()?.groupMoney;
     if (!gm) return [];
-    return [{ label: `${name}: quanto custou cada grupo em ${gm.year} (Eurostat)`, value: this.groups(code, includes).map(g => `${g.name}: ${g.v === null ? 'sem valor' : eur(g.v)}`).join('; '), src: gm.src }];
+    return [{ label: `${name}: quanto custou cada grupo em ${gm.year} (Eurostat)`, value: this.partsOf(code, includes).map(g => `${g.name}: ${g.v === null ? 'sem valor' : eur(g.v)}`).join('; '), src: gm.src }];
   }
 
   /* ---------- receipts */

@@ -8,8 +8,8 @@
  * Facts only: each page says what its data says, in the source's own words, and links to the official page. No score, no label.
  */
 import {
-  STATIC_PAGES, authorText, deputyDescription, dmy, entityDescription, initiativeDescription, initiativeName,
-  partyDescription, voteDescription, voteName
+  STATIC_PAGES, authorText, deputyDescription, dmy, entityDescription, hearingDescription, hearingName, initiativeDescription, initiativeName,
+  orgDescription, orgName, partyDescription, voteDescription, voteName
 } from '../../web/src/app/core/seo-text.ts';
 
 export const SITE = 'https://relator.pt';
@@ -109,6 +109,40 @@ export function initiativePage(i, resumos = {}) {
     + `<p>Fonte: ${ext(SOURCE_URL, LEGISLATURE_SOURCE)}.</p>`);
 }
 
+const AR_PAGES = 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/';
+const EU_PAGE = 'https://transparency-register.europa.eu/search-register-or-update/organisation-detail_en?id=';
+
+/** A hearing (kind 'audicao') or an audience ('audiencia') of influencia.json: who was heard, the subject, the committee and the laws it cites. */
+export function hearingPage(h, kind, committees = {}, initiatives = {}) {
+  const cites = (h.ini ?? []).map(i => initiatives[i] ? { id: i, ...initiatives[i] } : null).filter(Boolean);
+  return page(`/${kind}/${h.id}`, hearingName(kind, h.who), hearingDescription(kind, h.who, h.date ?? null, clean(h.subject)),
+    facts([['Quem foi ouvido', h.who.length ? esc(h.who.join('; ')) : 'não indicado no ficheiro oficial'], ['Assunto', esc(clean(h.subject))], ['Data', h.date ? esc(dmy(h.date)) : null],
+      ['Comissão', h.c ? esc(committees[h.c] ?? h.c) : null], ['Número', esc(h.n)], ['Estado do pedido', kind === 'audiencia' && h.status ? esc(h.status) : null]])
+    + (cites.length ? `<h2>Sobre</h2>${list(cites.map(c => link(`/iniciativa/${c.id}`, `${c.type} ${c.number}`) + ' · ' + esc(clean(c.title))))}` : '')
+    + `<p>${ext(`${AR_PAGES}Detalhe${kind === 'audiencia' ? 'Audiencia' : 'Audicao'}.aspx?BID=${encodeURIComponent(h.id)}`, 'Página oficial')}</p>`);
+}
+
+/** A declared amount, as the register gives it, in few words: "533 549 €", "100 000 € a 199 999 €". */
+function money(m) {
+  if (!m) return null;
+  if (m.abs != null) return euros(m.abs);
+  if (m.min != null && m.max != null) return `${euros(m.min)} a ${euros(m.max)}`;
+  if (m.max != null) return `até ${euros(m.max)}`;
+  if (m.min != null) return `${euros(m.min)} ou mais`;
+  return null;
+}
+
+/** An organisation of registo-ue.json: what it declares, in the register's own words. */
+export function orgPage(r) {
+  return page(`/organizacao/${r.id}`, orgName(r.name), orgDescription(clean(r.name)),
+    facts([['Nome', esc(clean(r.name))], ['Sigla', r.acronym ? esc(r.acronym) : null], ['Forma jurídica', r.form ? esc(clean(r.form)) : null], ['Categoria no registo', esc(r.category)],
+      ['Inscrita a', r.registered ? esc(dmy(r.registered)) : null], ['Atualizada a', r.updated ? esc(dmy(r.updated)) : null],
+      ['Custos de representação', esc(money(r.costs))], ['Receitas anuais', esc(money(r.revenue))], ['Orçamento total', esc(money(r.budget))],
+      ['Pessoas envolvidas', r.people != null ? esc(r.people) : null], ['Número no registo', esc(r.id)]])
+    + (r.clients?.length ? `<h2>Clientes declarados</h2>${list(r.clients.map(c => esc(c.name)))}` : '')
+    + `<p>${ext(EU_PAGE + encodeURIComponent(r.id), 'Página no Registo de Transparência da UE')}</p>`);
+}
+
 /** An entity row of derived/entidades-lista.json: [nif, name, buyerContracts, buyerEuros, supplierContracts, supplierEuros, …, fundsPaid, fundsCommitted]. */
 export function entityPage(row, years) {
   const [nif, name, bc, be, sc, se, , , , , , fundsPaid = 0, fundsCommitted = 0] = row;
@@ -141,6 +175,9 @@ const latestDay = days => days.map(d => String(d ?? '').slice(0, 10)).filter(d =
 export const voteLastmod = v => latestDay([v.dates?.entrada, v.dates?.generalidade, v.dates?.finalGlobal]);
 /** The newest day an initiative page carries: its entry or the date of its latest stage. */
 export const initiativeLastmod = i => latestDay([i.entrada, i.stage?.date]);
+/** The day of a hearing; the day an organisation last updated its declaration (else when it registered). */
+export const hearingLastmod = h => latestDay([h.date]);
+export const orgLastmod = r => latestDay([r.updated, r.registered]);
 
 /** sitemap.xml from [path, lastmod | null] pairs; <lastmod> only where a date is known (no build date passed off as one). */
 export function urlset(entries) {
@@ -215,6 +252,8 @@ ${pages.join('\n')}
 - Deputados: ${SITE}/deputado/<id> (${counts.deputies})
 - Votações: ${SITE}/votacao/<id> (${counts.votes})
 - Iniciativas: ${SITE}/iniciativa/<id> (${counts.initiatives})
+- Audições: ${SITE}/audicao/<id> (${counts.hearings}) · Audiências: ${SITE}/audiencia/<id> (${counts.audiences})
+- Organizações do Registo de Transparência da UE: ${SITE}/organizacao/<id> (${counts.orgs})
 - Empresas e organismos públicos: ${SITE}/entidade/<NIF> (${counts.entities} com página escrita no HTML; o site tem mais)
 - Mapa completo: ${SITE}/sitemap.xml
 

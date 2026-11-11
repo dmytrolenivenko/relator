@@ -95,7 +95,8 @@ destroy it. AI is the easiest place for that to happen, so:
 | Fact with receipt | `Fact<T>` / `SourceRef` in `web/src/app/core/models/party.models.ts` |
 | `fonte` button | `web/src/app/core/provenance/source-chip.component.ts` |
 | Receipt panel | `web/src/app/core/provenance/receipt-panel.component.ts` |
-| Sources page | `web/src/app/features/sources/` → `/dados` |
+| Sources page | `web/src/app/features/sources/` → `/sobre#fontes`. Reads `data/sources.json`, which `tools/slices.mjs` builds with the site from the same `sources[]` of the published files (every id once, the earliest download), so the tab no longer loads the data files themselves; the dev server has no such file and falls back to reading them one by one |
+| Spreadsheet exports (CSV) | `web/src/app/core/csv.ts`. A file never leaves without its receipts: its first lines give the screen, the address, the filters in force and, per source file, its name, date, **SHA-256** and official URL, so a number in a spreadsheet can be traced back. Tested in `tools/test/csv.test.mjs` |
 | Exact copies of the files | `web/public/data/raw/` locally only (not versioned, not in the site build, not published anywhere); the receipt links to the official file |
 
 ## Checklist for any new feature
