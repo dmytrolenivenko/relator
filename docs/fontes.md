@@ -79,6 +79,19 @@ Keep them, and make each one stop the run loudly when its shape changes.
 | DGAL municipal accounts | Balance sheet and execution per município | Opaque links, layout changed ~2020, município code not verified |
 | Presidency | Promulgations and vetoes | RSS + HTML, free-text titles |
 | ConsultaLEX | Government consultations | OutSystems postbacks, fragile |
+| CNE FAQ (`cne.pt/faq2/<95, 106, 108>/3`) | **Built 11 Nov 2026** (`tools/primeira-vez.mjs`, daily): the official questions and answers on registration, early voting and voting day, for «A tua primeira vez a votar». Plain Drupal Views HTML: question in `views-field-title`, answer in `views-field-body`, subtitle in its own field. robots.txt asks `Crawl-delay: 10` (kept by `GAP_MS_BY_HOST` in `lib/official.mjs`) | Layout change, or a reworded question: the step stops (exit 1) and the site keeps the last good file. A site that cannot be reached keeps the last copy |
+| Portal do Eleitor (`portaldoeleitor.pt/pt/Eleitor/VotarAntecipadamente`, `/OndeSeVota`) | **Built 11 Nov 2026**, same step: the early-voting days and how to check where you are registered. SharePoint rich-text field `ms-rtestate-field` (the field `glossary.mjs` reads on parlamento.pt) | Field renamed or paragraph gone: the step stops. The election FAQs of the same site quote one past election's dates and are not read |
+
+**The first-vote rules (`lib/primeira-vez.mjs`).** Each fact is one official question matched on its exact text, plus a fixed
+rule for its number: `horario` (`Após as (\d+) horas e até às (\d+) horas`, and the sentence that only electors already at
+the polling station may vote after closing), `registo` (`maiores de (\d+) anos`), `antecipadoDatas` (the ordinal word of «no …
+dia anterior ao dia das eleições» through a fixed map, `sétimo` → 7, and `entre o N.º e o N.º dia anterior`), and word checks on
+`dezoito` (starts «Sim»), `verificar` (`recenseamento.pt`, `3838`), `documentos` (`passaporte`, `carta de condução`) and
+`semDocumento` (`dois eleitores`). A swipe card is any question of the three CNE topics that **speaks to the voter** (one of
+the whole words `posso`, `sou`, `estou`, `tenho`, `mudei`, `inscrevi-me`, `meu`, `minha`, `me`) **and whose answer starts with
+«Sim» or «Não»** (that word is the card's verdict). On 11 Nov 2026: 13 cards, 7 Sim and 6 Não. The step stops on fewer than 8
+cards or fewer than 3 of either verdict; a pool that shrank by more than a third against the published file is published with
+a line in the run log.
 
 ---
 
@@ -148,6 +161,7 @@ does for the Government.
 | Portal BASE, IGF | other-pd |
 | **PRR, PT2030** | **"notspecified": ask Recuperar Portugal and AD&C in writing** |
 | Parliament | Free reuse with attribution |
+| CNE, Portal do Eleitor | **Not stated** (only «©»). Questions and answers copied word for word with the link to the page, as the AR glossary is; same rule: clear before selling |
 | EU (FTS, TED, Transparency Register) | EU reuse policy (not verified per dataset) |
 
 ---

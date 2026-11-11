@@ -54,13 +54,15 @@ const CACHE_DIR = process.env.VP_CACHE_DIR ? path.resolve(process.env.VP_CACHE_D
 
 // Official sites rate-limit bursts (the Tribunal Constitucional answers 429): space requests to the same site.
 const GAP_MS = 1000;
+// A site that states its own pace in robots.txt gets it: the CNE asks for `Crawl-delay: 10` (checked 11 Nov 2026).
+const GAP_MS_BY_HOST = { 'www.cne.pt': 10 * 1000 };
 const RATE_LIMITED_WAIT_MS = 60 * 1000;
 const NETWORK_TRIES = 5;
 const NETWORK_WAIT_MS = 15 * 1000;
 const lastHit = new Map();
 async function pace(url) {
   const host = new URL(url).host;
-  const wait = (lastHit.get(host) || 0) + GAP_MS - Date.now();
+  const wait = (lastHit.get(host) || 0) + (GAP_MS_BY_HOST[host] ?? GAP_MS) - Date.now();
   if (wait > 0) await new Promise(r => setTimeout(r, wait));
   lastHit.set(host, Date.now());
 }

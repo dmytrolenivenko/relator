@@ -1,0 +1,328 @@
+{
+  "generatedAt": "2026-11-11T12:42:13.098Z",
+  "sources": [
+    {
+      "id": "cne-faq-95:733f773b217a",
+      "name": "CNE · Perguntas frequentes · Recenseamento / Direito de Voto em Portugal",
+      "page": "https://www.cne.pt/faq2/95/3",
+      "url": "https://www.cne.pt/faq2/95/3",
+      "licence": "Licença não indicada pela CNE: perguntas e respostas copiadas palavra por palavra, com a ligação à página",
+      "note": "A página oficial muda partes que não são o texto (barra lateral, códigos de sessão) a cada pedido. A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara as perguntas e as respostas. Só guardamos uma cópia nova quando o texto muda.",
+      "fileName": "cne-faq-95.html",
+      "copy": "data/raw/733f773b217a-cne-faq-95.html",
+      "bytes": 22829,
+      "sha256": "733f773b217aa143de751d0c24254501ef35407eaec81ae8989e9df2be36b48c",
+      "fetchedAt": "2026-11-11T12:41:51.652Z"
+    },
+    {
+      "id": "cne-faq-106:0d770b82f333",
+      "name": "CNE · Perguntas frequentes · Voto antecipado em Portugal",
+      "page": "https://www.cne.pt/faq2/106/3",
+      "url": "https://www.cne.pt/faq2/106/3",
+      "licence": "Licença não indicada pela CNE: perguntas e respostas copiadas palavra por palavra, com a ligação à página",
+      "note": "A página oficial muda partes que não são o texto (barra lateral, códigos de sessão) a cada pedido. A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara as perguntas e as respostas. Só guardamos uma cópia nova quando o texto muda.",
+      "fileName": "cne-faq-106.html",
+      "copy": "data/raw/0d770b82f333-cne-faq-106.html",
+      "bytes": 20354,
+      "sha256": "0d770b82f3336bfcd383cd903223ed6b2f0ec75cbaf2d027c19691bc706274f1",
+      "fetchedAt": "2026-11-11T12:42:01.488Z"
+    },
+    {
+      "id": "cne-faq-108:3dc72d3b60d9",
+      "name": "CNE · Perguntas frequentes · Votação em Portugal",
+      "page": "https://www.cne.pt/faq2/108/3",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "licence": "Licença não indicada pela CNE: perguntas e respostas copiadas palavra por palavra, com a ligação à página",
+      "note": "A página oficial muda partes que não são o texto (barra lateral, códigos de sessão) a cada pedido. A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara as perguntas e as respostas. Só guardamos uma cópia nova quando o texto muda.",
+      "fileName": "cne-faq-108.html",
+      "copy": "data/raw/3dc72d3b60d9-cne-faq-108.html",
+      "bytes": 29515,
+      "sha256": "3dc72d3b60d95bb2adb828a01ed1201c0351d2bc5368a621fce66b421c09336a",
+      "fetchedAt": "2026-11-11T12:42:11.645Z"
+    },
+    {
+      "id": "pe-voto-antecipado:962555fc2a7e",
+      "name": "Portal do Eleitor · Votar antecipadamente",
+      "page": "https://www.portaldoeleitor.pt/pt/Eleitor/VotarAntecipadamente",
+      "url": "https://www.portaldoeleitor.pt/pt/Eleitor/VotarAntecipadamente",
+      "licence": "Licença não indicada pelo Portal do Eleitor: texto copiado palavra por palavra, com a ligação à página",
+      "note": "A página oficial muda partes que não são o texto (barra lateral, códigos de sessão) a cada pedido. A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara as perguntas e as respostas. Só guardamos uma cópia nova quando o texto muda.",
+      "fileName": "pe-voto-antecipado.html",
+      "copy": "data/raw/962555fc2a7e-pe-voto-antecipado.html",
+      "bytes": 63175,
+      "sha256": "962555fc2a7e97127f7cf76ae680d1f7b75ea769ab57256b46f08f3a44584b56",
+      "fetchedAt": "2026-11-11T12:42:12.156Z"
+    },
+    {
+      "id": "pe-onde-se-vota:1e4de4f71749",
+      "name": "Portal do Eleitor · Onde se vota?",
+      "page": "https://www.portaldoeleitor.pt/pt/Eleitor/OndeSeVota",
+      "url": "https://www.portaldoeleitor.pt/pt/Eleitor/OndeSeVota",
+      "licence": "Licença não indicada pelo Portal do Eleitor: texto copiado palavra por palavra, com a ligação à página",
+      "note": "A página oficial muda partes que não são o texto (barra lateral, códigos de sessão) a cada pedido. A impressão digital é a da versão que produziu os dados; para comparar com a página de hoje, compara as perguntas e as respostas. Só guardamos uma cópia nova quando o texto muda.",
+      "fileName": "pe-onde-se-vota.html",
+      "copy": "data/raw/1e4de4f71749-pe-onde-se-vota.html",
+      "bytes": 60464,
+      "sha256": "1e4de4f7174911ea2085fa01f09b407ebf60d041213e81008fab6237c2f9f58e",
+      "fetchedAt": "2026-11-11T12:42:13.093Z"
+    }
+  ],
+  "facts": {
+    "registo": {
+      "value": {
+        "idade": 17
+      },
+      "text": "Nada. A inscrição no recenseamento é automática para todos os cidadãos portugueses residentes no território nacional e maiores de 17 anos.",
+      "q": "Sou cidadão português e resido em território nacional. O que devo fazer para me inscrever no recenseamento eleitoral?",
+      "url": "https://www.cne.pt/faq2/95/3",
+      "src": {
+        "source": "cne-faq-95:733f773b217a",
+        "field": "pergunta e resposta",
+        "rule": "A pergunta «Sou cidadão português e resido em território nacional. O que devo fazer para me inscrever no recenseamento eleitoral?» e a sua resposta, palavra por palavra."
+      }
+    },
+    "dezoito": {
+      "value": null,
+      "text": "Sim, uma vez que foi inscrito a título provisório no recenseamento e a inscrição passa automaticamente a definitiva no dia em que completa 18 anos, mesmo que seja no dia da eleição.",
+      "q": "Posso votar se fizer 18 anos no dia da eleição?",
+      "url": "https://www.cne.pt/faq2/95/3",
+      "src": {
+        "source": "cne-faq-95:733f773b217a",
+        "field": "pergunta e resposta",
+        "rule": "A pergunta «Posso votar se fizer 18 anos no dia da eleição?» e a sua resposta, palavra por palavra."
+      }
+    },
+    "verificar": {
+      "value": null,
+      "text": "Pode obter esta informação nos 15 dias anteriores ao ato eleitoral ou referendo, na Comissão Recenseadora que funciona na junta de freguesia ou na Representação Diplomática da sua área de residência, nas Câmaras Municipais (CM), através da Internet em www.recenseamento.pt ou enviando SMS grátis para 3838 (escrevendo RE espaço nº de BI ou CC espaço Data de Nascimento no molde AAAAMMDD). No estrangeiro pode enviar um SMS para +351962171000 (escrevendo RE espaço nº de BI ou CC espaço Data de Nascimento no molde AAAAMMDD).",
+      "url": "https://www.portaldoeleitor.pt/pt/Eleitor/OndeSeVota",
+      "src": {
+        "source": "pe-onde-se-vota:1e4de4f71749",
+        "field": "primeiro parágrafo",
+        "rule": "O primeiro parágrafo do campo de texto da página, palavra por palavra; tem de conter recenseamento.pt e 3838."
+      }
+    },
+    "documentos": {
+      "value": null,
+      "text": "É conveniente que leve o documento de identificação civil ou qualquer outro documento oficial que contenha a sua fotografia atualizada (passaporte, carta de condução, etc.).",
+      "q": "Quais os documentos de que preciso para votar?",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "A pergunta «Quais os documentos de que preciso para votar?» e a sua resposta, palavra por palavra."
+      }
+    },
+    "semDocumento": {
+      "value": null,
+      "text": "Sim. Pode usar qualquer outro documento oficial que contenha fotografia atualizada ou recorrer a dois eleitores que atestem, sob compromisso de honra, a sua identidade ou ainda ser reconhecido unanimemente pela mesa.\nNestes casos, é conveniente que procure saber o seu número de identificação nos serviços da Junta de Freguesia.",
+      "q": "Não tenho documento de identificação. Posso votar?",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "A pergunta «Não tenho documento de identificação. Posso votar?» e a sua resposta, palavra por palavra."
+      }
+    },
+    "horario": {
+      "value": {
+        "abre": 8,
+        "fecha": 19
+      },
+      "text": "Após as 8 horas e até às 19 horas. Depois desta hora, só podem votar os eleitores que se encontrem na assembleia de voto.",
+      "q": "No dia da eleição, em que horário posso votar?",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "A pergunta «No dia da eleição, em que horário posso votar?» e a sua resposta, palavra por palavra."
+      }
+    },
+    "antecipado": {
+      "value": null,
+      "text": "É o voto antecipado em local escolhido pelo eleitor (qualquer município do continente ou das Regiões Autónomas dos Açores e da Madeira).",
+      "q": "O que é o voto antecipado em mobilidade e onde se exerce?",
+      "url": "https://www.cne.pt/faq2/106/3",
+      "src": {
+        "source": "cne-faq-106:0d770b82f333",
+        "field": "pergunta e resposta",
+        "rule": "A pergunta «O que é o voto antecipado em mobilidade e onde se exerce?» e a sua resposta, palavra por palavra."
+      }
+    },
+    "antecipadoDatas": {
+      "value": {
+        "dia": 7,
+        "pedidoDe": 14,
+        "pedidoAte": 10
+      },
+      "text": "EM MOBILIDADE - Se é eleitor, recenseado em território nacional, pode exercer o seu direito de voto antecipadamente, no sétimo dia anterior ao dia das eleições (domingo), numa mesa de voto por si escolhida. Existirá uma mesa de voto antecipado em cada município do continente e das Regiões Autónomas. Para tal, deverá efetuar o seu requerimento para votar antecipadamente, através da Plataforma Eletrónica ou por via postal à administração eleitoral da Secretaria-Geral do Ministério da Administração Interna, entre o 14.º e o 10.º dia anterior ao dia da eleição .",
+      "url": "https://www.portaldoeleitor.pt/pt/Eleitor/VotarAntecipadamente",
+      "src": {
+        "source": "pe-voto-antecipado:962555fc2a7e",
+        "field": "parágrafo «EM MOBILIDADE»",
+        "rule": "O parágrafo que começa por EM MOBILIDADE, palavra por palavra. O dia é a palavra ordinal de «no … dia anterior ao dia das eleições» (lida por um mapa fixo); o pedido é «entre o N.º e o N.º dia anterior»."
+      }
+    }
+  },
+  "cards": [
+    {
+      "id": "95-11",
+      "q": "Posso votar se fizer 18 anos no dia da eleição?",
+      "verdict": "sim",
+      "a": "Sim, uma vez que foi inscrito a título provisório no recenseamento e a inscrição passa automaticamente a definitiva no dia em que completa 18 anos, mesmo que seja no dia da eleição.",
+      "url": "https://www.cne.pt/faq2/95/3",
+      "src": {
+        "source": "cne-faq-95:733f773b217a",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "95-15",
+      "q": "Posso atualizar a morada do recenseamento pela Internet?",
+      "verdict": "sim",
+      "a": "Sim, em www.eportugal.gov.pt e www.portaldoeleitor.pt (só produz efeitos após confirmar a alteração de morada, depois de receber a carta de confirmação).",
+      "url": "https://www.cne.pt/faq2/95/3",
+      "src": {
+        "source": "cne-faq-95:733f773b217a",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "106-7",
+      "q": "Inscrevi-me, mas não consegui votar antecipadamente em mobilidade. Posso votar no dia da eleição?",
+      "verdict": "sim",
+      "a": "Sim. Pode votar, no dia da eleição, na assembleia ou secção de voto onde se encontra recenseado.",
+      "url": "https://www.cne.pt/faq2/106/3",
+      "src": {
+        "source": "cne-faq-106:0d770b82f333",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "106-8",
+      "q": "Estou internado num hospital ou numa unidade de cuidados continuados. Posso votar antecipadamente? O que devo fazer e em que prazo?",
+      "verdict": "sim",
+      "a": "Sim, se o internamento incluir, pelo menos, o período entre o 13.º dia anterior ao da eleição e previsivelmente o dia da votação.\nAté ao 20.º dia anterior ao da eleição peça à administração eleitoral da Secretaria-Geral do Ministério da Administração Interna, por meios eletrónicos ou por via postal, para votar antecipadamente, indicando o número do seu documento de identificação civil (CC/BI) e juntando documento comprovativo do impedimento passado pelo médico e confirmado pela direção do hospital ou da unidade de cuidados continuados.\nNos 4 dias seguintes ao 2.º domingo antes da eleição (entre o 13.º e o 10.º dias anteriores ao da eleição) o presidente ou vereador da câmara da área do estabelecimento hospitalar ou da unidade de cuidados continuados vai lá para que exerça o seu voto.",
+      "url": "https://www.cne.pt/faq2/106/3",
+      "src": {
+        "source": "cne-faq-106:0d770b82f333",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "106-9",
+      "q": "Estou internado num lar. Posso votar antecipadamente?",
+      "verdict": "nao",
+      "a": "Não. O internamento num lar não determina por si só a incapacidade de deslocação à assembleia de voto, ainda que com o recurso a transporte especial, nos mesmos termos aplicáveis a doentes acamados no seu domicílio.",
+      "url": "https://www.cne.pt/faq2/106/3",
+      "src": {
+        "source": "cne-faq-106:0d770b82f333",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "106-10",
+      "q": "Sou recluso num estabelecimento prisional. Posso votar antecipadamente? O que devo fazer e em que prazo?",
+      "verdict": "sim",
+      "a": "Sim.\nAté ao 20.º dia anterior ao da eleição peça à administração eleitoral da Secretaria-Geral do Ministério da Administração Interna, por meios eletrónicos ou por via postal, para votar antecipadamente indicando o número do seu documento de identificação civil (CC/BI) e juntando documento comprovativo do impedimento emitido pelo diretor do estabelecimento prisional.\nNos 4 dias seguintes ao 2.º domingo antes da eleição (entre o 13.º e o 10.º dias anteriores ao da eleição) o presidente ou vereador da câmara da área do estabelecimento prisional vai lá para que exerça o seu voto.",
+      "url": "https://www.cne.pt/faq2/106/3",
+      "src": {
+        "source": "cne-faq-106:0d770b82f333",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "108-6",
+      "q": "Não tenho documento de identificação. Posso votar?",
+      "verdict": "sim",
+      "a": "Sim. Pode usar qualquer outro documento oficial que contenha fotografia atualizada ou recorrer a dois eleitores que atestem, sob compromisso de honra, a sua identidade ou ainda ser reconhecido unanimemente pela mesa.\nNestes casos, é conveniente que procure saber o seu número de identificação nos serviços da Junta de Freguesia.",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "108-8",
+      "q": "Posso votar por correspondência?",
+      "verdict": "nao",
+      "a": "Não. O voto é exercido presencialmente.",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "108-9",
+      "q": "Posso passar uma procuração a uma pessoa e pedir que vote em meu nome?",
+      "verdict": "nao",
+      "a": "Não. O voto é exercido pessoal e presencialmente, não sendo admitida qualquer forma de representação.",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "108-10",
+      "q": "Posso votar pela internet? E por sms?",
+      "verdict": "nao",
+      "a": "Não. O voto é exercido direta e presencialmente pelo eleitor e, salvo nas exceções relativas ao voto antecipado, na assembleia de voto correspondente ao local onde o eleitor está recenseado.",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "108-17",
+      "q": "A mesa pode recusar a minha reclamação?",
+      "verdict": "nao",
+      "a": "Não. A mesa está obrigada a receber e decidir sobre as reclamações, devendo rubricá-las e apensá-las às atas. A recusa é crime.",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "108-18",
+      "q": "Posso revelar o meu sentido de voto?",
+      "verdict": "nao",
+      "a": "Não, se estiver no interior da assembleia de voto ou nas suas imediações, salvo no caso de sondagens autorizadas.\nNinguém pode ser, sob qualquer pretexto, obrigado a revelar o sentido do seu voto nem ser perguntado sobre ele por qualquer autoridade.",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    },
+    {
+      "id": "108-23",
+      "q": "Posso votar com uma matriz em braille?",
+      "verdict": "sim",
+      "a": "Sim, em eleições para o Presidente da República, Assembleia da República, Assembleias Legislativas das Regiões Autónomas e Parlamento Europeu.\nPara o efeito, pode requerer à mesa uma matriz do boletim de voto em braille, que lhe é entregue sobreposta ao boletim de voto para que o possa ler e expressar o seu voto com uma cruz no recorte do quadrado da lista em que quer votar.\nApós votar, a matriz deve ser devolvida à mesa.",
+      "url": "https://www.cne.pt/faq2/108/3",
+      "src": {
+        "source": "cne-faq-108:3dc72d3b60d9",
+        "field": "pergunta e resposta",
+        "rule": "Pergunta e resposta copiadas palavra por palavra."
+      }
+    }
+  ],
+  "src": {
+    "rule": "Pergunta e resposta copiadas palavra por palavra das páginas oficiais, com a ligação à página. Os números vêm de uma regra fixa por facto; uma carta é uma pergunta feita na primeira pessoa cuja resposta oficial começa por «Sim» ou «Não»."
+  }
+}
