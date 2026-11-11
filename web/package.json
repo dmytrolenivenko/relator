@@ -5,7 +5,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build && node ../tools/sitemap.mjs && node ../tools/prerender.mjs",
+    "build": "ng build && node ../tools/sitemap.mjs && node ../tools/slices.mjs && node ../tools/prerender.mjs",
     "watch": "ng build --watch --configuration development"
   },
   "private": true,

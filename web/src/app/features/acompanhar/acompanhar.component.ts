@@ -34,17 +34,21 @@ import { HomeLayersComponent } from '../home/home-layers.component';
           </div>
           <p class="hub-use">{{ themeNames }}</p>
         </a></li>
-        <li><a class="hub-card" routerLink="/seguir" [style.--sec]="tint.seguir" [style.--band]="band.seguir">
+        <li><a class="hub-card" [routerLink]="following() ? '/seguir' : '/entidades'" [style.--sec]="tint.seguir" [style.--band]="band.seguir">
           <span class="hub-k"><vp-icon name="seguir" />Seguidos</span>
-          <p class="hub-ask">O que mudou no que segues?</p>
+          <p class="hub-ask">O que mudou no que segue?</p>
           <div class="hub-row">
             @if (following(); as n) {
               <p class="hub-n"><b>{{ n }}</b> {{ n === 1 ? 'seguido' : 'seguidos' }}<span class="more">: {{ n === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}</span></p>
             } @else {
-              <p class="hub-n"><b>0</b> seguidos<span class="more">: ainda não segues ninguém</span></p>
+              <p class="hub-n"><b>Ainda sem seguidos</b></p>
             }
           </div>
-          <p class="hub-use">Os contratos novos desde a última visita. A lista fica só neste navegador.</p>
+          @if (following()) {
+            <p class="hub-use">Os contratos novos desde a última visita. A lista fica só neste navegador.</p>
+          } @else {
+            <p class="hub-use">Abra a página de uma empresa ou de um organismo e escolha «Seguir»: os contratos novos aparecem aqui. A lista fica só neste navegador.</p>
+          }
         </a></li>
       </ul>
     </div>
@@ -59,7 +63,7 @@ import { HomeLayersComponent } from '../home/home-layers.component';
 export class AcompanharComponent {
   private readonly title = pageTitle(
     () => 'Acompanhar',
-    () => 'Tudo o que se pode acompanhar: o que o Parlamento decide, para onde vai o dinheiro público, quem é ouvido nas leis, os temas e o que segues.'
+    () => 'Tudo o que se pode acompanhar: o que o Parlamento decide, para onde vai o dinheiro público, quem é ouvido nas leis, os temas e o que segue.'
   );
   readonly themes = THEMES;
   readonly tint = { temas: '#4A7F63', seguir: '#8A6D2F' };

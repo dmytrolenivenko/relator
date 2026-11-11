@@ -1,8 +1,9 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { switchMap } from 'rxjs';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { filter, switchMap, take } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { DerivedService } from '../../core/derived.service';
 import { EntidadeRow, EntidadesTop } from '../../core/models/derived.models';
 import { pageTitle } from '../../core/page-title';
@@ -12,6 +13,8 @@ import { InfoComponent } from '../../core/info.component';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { norm } from '../../shared/viz/viz.util';
 import { fold } from '../../core/text';
+import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
 import { dec, nf, ptDate } from '../barometro/barometro.util';
 import { eurS } from './fin-format';
 import { FinHeadComponent } from './fin-head.component';
@@ -55,7 +58,7 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
 @Component({
   selector: 'vp-entidades',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent, EntidadeOpenComponent],
+  imports: [NgTemplateOutlet, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, BarsComponent, FinHeadComponent, FinCountsComponent, FinNextComponent, FilterSheetComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent, EntidadeOpenComponent],
   template: `
     <div class="fin-page">
       <vp-fin-head screen="entidades" [files]="[data()]">
@@ -143,16 +146,16 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
           @if (needsFull()) {
             <p class="hits" role="status" data-loading>A carregar a lista completa…</p>
           } @else {
-          <p class="hits" role="status"><b>{{ nf(total()) }}</b> {{ total() === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(allCount()) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} {{ topWords() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
+          <p class="hits" role="status"><b>{{ nf(total()) }}</b> {{ total() === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(allCount()) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} {{ topWords() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />@if (total()) { · <button type="button" class="link" [disabled]="csvPending()" (click)="csv()">{{ csvPending() ? 'A preparar…' : 'Folha de cálculo (CSV)' }}</button> }
             <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos ou 1 M€ em contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida; cada linha abre-se aqui e o nome leva à página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
           }
           @if (themeOn()) { <p class="hint th-note">Só organismos públicos: um fornecedor não tem ministério nos ficheiros oficiais, e é o ministério (SIOE) que dá o tema.</p> }
           <!-- Three levels (docs/design.md §7.3): the row → opened in place (vp-entidade-open, ?abrir=NIF) → the entity's page (the name's link). -->
           <ng-template #row let-r>
-            <li class="emp-li" [class.open]="abrir() === r[0]">
-              <div class="emp" (click)="rowClick($event, r[0])">
+            <li vp-orow [open]="abrir() === r[0]" [key]="r[0]" [label]="r[1]" (toggle)="toggleRow(r[0])">
+              <div class="emp">
                 <span class="emp-main">
-                  <a class="emp-name" [routerLink]="['/entidade', r[0]]">@if (typeOf(r); as t) { <i class="emp-type" role="img" [style.background]="t.color" [title]="t.label" [attr.aria-label]="t.label"></i> }{{ r[1] }} <span class="go-page" aria-hidden="true">›</span></a>
+                  <vp-orow-name [link]="['/entidade', r[0]]">@if (typeOf(r); as t) { <i class="emp-type" role="img" [style.background]="t.color" [title]="t.label" [attr.aria-label]="t.label"></i> }{{ r[1] }}</vp-orow-name>
                   @if (unitLine(r); as u) { <span class="emp-meta">{{ u }}</span> }
                   <!-- Phone: the total beside the name and one muted line; the buy / sell split is in the opened row. -->
                   <b class="emp-ph-n">{{ phoneTotal(r) }}</b>
@@ -164,11 +167,9 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
                   @if (showSell(r)) { <span class="emp-col"><i>Vende</i><b>{{ eur(r[5]) }}</b><small>{{ sub(r[4], r[7]) }}</small></span> }
                   @if (papelSel() === 'fundos') { <span class="emp-col"><i>Fundos europeus</i><b>{{ eur(r[11] ?? 0) }}</b><small>pagos de {{ eur(r[12] ?? 0) }}</small></span> }
                 </span>
-                <button type="button" class="caret lrow-chev emp-chev" [attr.aria-expanded]="abrir() === r[0]" [attr.aria-controls]="'eo-' + r[0]"
-                        [attr.aria-label]="(abrir() === r[0] ? 'Fechar: ' : 'Abrir: ') + r[1]" (click)="toggleRow(r[0])"></button>
               </div>
               @if (abrir() === r[0]) {
-                <vp-entidade-open [id]="'eo-' + r[0]" [nif]="r[0]" [name]="r[1]" [what]="unitLine(r)" [facts]="openFacts(r)" [side]="openSide(r)" />
+                <vp-entidade-open orow-open [nif]="r[0]" [name]="r[1]" [what]="unitLine(r)" [facts]="openFacts(r)" [side]="openSide(r)" />
               }
             </li>
           </ng-template>
@@ -183,7 +184,7 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
                   <span class="grp-n">{{ nf(g.rows.length) }} {{ g.rows.length === 1 ? 'entidade' : 'entidades' }} · {{ eur(g.euros) }}</span>
                   <span class="emp-bar grp-bar" aria-hidden="true"><i data-grow="x" [style.width.%]="100 * g.euros / groups()[0].euros"></i></span>
                 </header>
-                <ol class="list">
+                <ol class="orows">
                   @for (r of g.rows.slice(0, GROUP_ROWS); track r[0]) { <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: r }" /> }
                 </ol>
                 @if (g.rows.length > GROUP_ROWS && g.index >= 0) {
@@ -195,7 +196,7 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
               <button type="button" class="more" (click)="count.set(count() + 8)">Ver mais {{ nf(min(8, groups().length - shownGroups().length)) }} grupos<span>faltam {{ nf(groups().length - shownGroups().length) }}</span></button>
             }
           } @else {
-            <ol class="list">
+            <ol class="orows">
               @for (r of shown(); track r[0]) { <ng-container [ngTemplateOutlet]="row" [ngTemplateOutletContext]="{ $implicit: r }" /> }
               @empty {
                 <li><p class="hint">@if (noArea()) { Nenhum organismo: o Orçamento não separa este assunto, por isso nenhum ministério o tem. } @else { Nenhuma com estes filtros. } <button type="button" class="link" (click)="clear()">Limpar filtros</button></p></li>
@@ -218,9 +219,6 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
   styleUrl: './rows.phone.css',
   styles: `
     :host { display: block; }
-    /* A name that leads to its own page (not a row that opens in place): an arrow, not the caret. */
-    .go-page { display: inline-block; margin-left: 4px; color: var(--green); transition: transform .15s; }
-    .emp:hover .go-page { transform: translateX(3px); }
     .choice-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
     .filter-bar .theme-field { flex: 0 1 260px; min-width: 0; }
     .th-note { margin: 0 0 4px; }
@@ -230,25 +228,17 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
       .choice-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .choice-row > vp-switch + vp-switch { padding-left: 0; border-left: 0; }
     }
-    .list { list-style: none; margin: 0; padding: 0; display: grid; }
     .emp { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; align-items: start; padding: 12px 2px; border-bottom: 1px solid var(--line); }
     .emp-main { display: grid; gap: 3px; min-width: 0; }
-    .emp { position: relative; }
     .emp-bar { display: block; height: 6px; margin-top: 3px; border-radius: 3px; background: var(--band); overflow: hidden; max-width: 520px; }
     .emp-bar > i { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--amount); transition: width var(--move), background .15s; }
-    .emp:hover, .emp-li.open > .emp { background: var(--green-soft); }
-    .emp:hover .emp-bar > i { background: var(--amount-strong); }
-    /* The whole row opens in place (level 2); the name is the link to the page (level 3); the chevron in the last column. */
-    .emp { grid-template-columns: minmax(0, 1fr) auto 36px; cursor: pointer; }
-    .emp-chev { align-self: center; }
-    .emp-li { display: grid; }
-    .emp-li.open > vp-entidade-open { padding: 14px 16px 18px; background: var(--band); box-shadow: inset 0 1px 0 var(--line); border-bottom: 1px solid var(--line); }
+    .orow-h:hover .emp-bar > i { background: var(--amount-strong); }
+    /* The shell (vp-orow) opens the row in place (level 2); the name is the link to the page (level 3), the chevron right after it. */
     .grp-head { position: relative; }
     .grp-bar { flex: 1 1 100%; max-width: none; }
     .grp-open { padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
     .grp-open:hover h3 { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
-    .emp-name { font-size: 16px; font-weight: 600; color: var(--green); text-decoration: none; overflow-wrap: anywhere; padding: 2px 0; }
-    .emp-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .emp-main vp-orow-name { font-size: 16px; padding: 2px 0; }
     .emp-meta { font-size: 13px; color: var(--muted); }
     /* A buyer's type (org-types.ts, from SIOE): a small square before the name, over the row's link so its title shows. */
     .emp-type { position: relative; z-index: 1; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 2px; vertical-align: 1px; }
@@ -267,9 +257,8 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
     .grp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
     .grp-head h3 { margin: 0; font-size: 19px; font-weight: 600; }
     .grp-n { font-size: 13.5px; color: var(--muted); }
-    @media (max-width: 760px) {
-      .emp { grid-template-columns: minmax(0, 1fr) 36px; }
-      .emp-chev { grid-column: 2; grid-row: 1; align-self: start; }
+    @media (max-width: 720px) {
+      .emp { grid-template-columns: minmax(0, 1fr); }
       .emp-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); justify-content: stretch; align-items: start; }
       .emp-col { text-align: left; width: auto; min-width: 0; align-content: start; }
       .emp-col small { white-space: normal; }
@@ -282,17 +271,14 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
       /* 40 bars of a long tail are a smear on a phone; the tiles above and the list below say the same. */
       vp-bars, .how { display: none; }
       /* A row: the name (two lines at most) and its total, one muted line under, the chevron; the whole row opens in place. */
-      .list { margin: 0 -16px; }
-      .emp { grid-template-columns: minmax(0, 1fr) auto 44px; gap: 3px 8px; padding: 14px 8px 14px 16px; }
-      .emp-chev { grid-area: 1 / 3 / 3 / 4; width: 44px; height: 44px; align-self: center; }
-      .emp-li.open > vp-entidade-open { padding: 16px; }
+      .emp { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; padding: 14px 0; }
       .emp-main { display: contents; }
-      .emp-name { grid-area: 1 / 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding: 0; line-height: 1.3; }
+      .emp-main vp-orow-name { grid-area: 1 / 1; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; padding: 0; line-height: 1.3; }
       .emp-ph-n { grid-area: 1 / 2; display: block; font-size: 17px; font-weight: 600; white-space: nowrap; }
-      .emp-li.open .emp-name { -webkit-line-clamp: unset; }
+      :host ::ng-deep .orow.open .emp-main vp-orow-name { -webkit-line-clamp: unset; }
       .emp-ph-m { grid-area: 2 / 1 / 3 / 3; display: block; font-size: 13px; color: var(--muted); }
-      .go-page, .emp-meta, .emp-bar:not(.grp-bar), .emp-side { display: none; }
-      .grp .list { margin-top: 0; }
+      .emp-meta, .emp-bar:not(.grp-bar), .emp-side { display: none; }
+      .grp .orows { margin-top: 0; }
       .grp-head { padding-top: 6px; }
     }
   `
@@ -349,7 +335,36 @@ export class EntidadesComponent {
   private readonly topFile = toSignal(this.derived.entidadesTop$);
   /** D4: the country's EU funds (fundos.json), for «Recebem fundos»'s key numbers. */
   private readonly fundos = toSignal(this.derived.fundos$);
-  private readonly fullFile = toSignal(this.derived.entidadesTop$.pipe(switchMap(() => this.derived.entidadesLista$)));
+  /** The full list (~5 MB) is fetched only when something needs it: a search or filter (needsFull), «Ver mais» past the head's rows, or the CSV (WP12 sets this). */
+  readonly wantFull = signal(false);
+  private readonly analytics = inject(AnalyticsService);
+  /** The CSV was asked for while only the head is loaded: it goes out when the full list arrives. */
+  readonly csvPending = signal(false);
+  csv(): void { this.csvPending.set(true); this.wantFull.set(true); }
+  private readonly csvEffect = effect(() => {
+    if (!this.csvPending() || this.head() || this.needsFull() || !this.fullFile()) return;
+    untracked(() => { this.csvPending.set(false); this.writeCsv(); });
+  });
+  /** Every name as filtered (not only the rows shown), with the filters and the sources in the file's header. */
+  private writeCsv(): void {
+    const d = this.data(), ro = this.orderLabel();
+    if (!d) return;
+    const n = (v: number | undefined): string | number => v === undefined || v < 0 ? '' : v;
+    const papel = this.papeis.find(p => p.key === this.papelSel())!.label;
+    const th = this.themeOn() ? themeFilterLabel(this.themeF()) : null;
+    downloadCsv({
+      screen: 'Entidades', url: this.router.url, sources: d.sources,
+      filters: [`Mostrar: ${papel}`, this.q() && `Pesquisa: ${this.q()}`, this.minSel() >= 0 && `Ministério: ${d.ministries[this.minSel()]}`, this.unitSel() === -2 ? 'Tipo de unidade: fora do SIOE' : this.unitSel() >= 0 && `Tipo de unidade: ${d.units[this.unitSel()]}`, th && `Tema: ${th}`, this.subsetN() && `Os ${this.subsetN()} maiores`, `Ordem: por ${ro}`].filter((x): x is string => !!x),
+      head: ['NIF', 'Nome', 'Tipo de unidade', 'Ministério', 'Contratos como comprador', 'Valor comprado (€)', 'Contratos como vendedor', 'Valor vendido (€)', 'Comprador: sem concurso (%)', 'Vendedor: sem concurso (%)', 'Fundos europeus pagos (€)', 'Fundos europeus comprometidos (€)'],
+      rows: this.listed().map(r => [r[0], r[1], r[10] >= 0 ? d.units[r[10]] : '', r[9] >= 0 ? d.ministries[r[9]] : '', r[2], r[3], r[4], r[5], n(r[6]), n(r[7]), r[11] ?? 0, r[12] ?? 0])
+    });
+    this.analytics.event('download', { path: '/entidades' });
+  }
+  private readonly fullFile = toSignal(toObservable(this.wantFull).pipe(
+    filter(Boolean), take(1), switchMap(() => this.derived.entidadesLista$)));
+  private readonly wantFullEffect = effect(() => {
+    if (this.needsFull() || (this.head() && this.count() > this.chartRows().length && this.total() > this.chartRows().length)) this.wantFull.set(true);
+  });
   readonly data = computed(() => this.fullFile() ?? this.topFile() ?? (this.fullFile() === undefined ? undefined : null));
   /** The head, while it is all there is. */
   private readonly head = computed((): EntidadesTop | null => this.fullFile() ? null : this.topFile() ?? null);
@@ -611,10 +626,6 @@ export class EntidadesComponent {
     })];
   });
 
-  /** A click on the row opens or closes it, unless it landed on a link or a button (those do their own thing). */
-  rowClick(e: MouseEvent, nif: string): void {
-    if (!(e.target as HTMLElement).closest('a, button')) this.toggleRow(nif);
-  }
   /** Opening a row keeps the list as it is (no reset of «Ver mais»). */
   toggleRow(nif: string): void {
     void this.router.navigate([], { queryParams: { abrir: this.abrir() === nif ? null : nif }, queryParamsHandling: 'merge', replaceUrl: true });

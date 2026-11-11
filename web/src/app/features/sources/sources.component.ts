@@ -1,6 +1,8 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, combineLatest, EMPTY, ignoreElements, map, merge, Observable, tap } from 'rxjs';
 import { ActivityService } from '../../core/activity.service';
 import { AmendmentsService } from '../../core/amendments.service';
 import { BudgetService } from '../../core/budget.service';
@@ -10,6 +12,7 @@ import { InfluenceService } from '../../core/influence.service';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { GlossaryService } from '../../core/glossary/glossary.service';
 import { DeputiesService } from '../../core/deputies.service';
+import { Logo, Source } from '../../core/models/party.models';
 import { PartiesService } from '../../core/parties.service';
 import { ProvenanceService } from '../../core/provenance/provenance.service';
 import { VotesService } from '../../core/votes.service';
@@ -130,22 +133,37 @@ const SOURCE_GROUPS = [
 export class SourcesComponent {
   readonly provenance = inject(ProvenanceService);
 
-  // Loading the files registers their receipts; the list shows every one of them.
-  private readonly parties = toSignal(inject(PartiesService).file$);
-  private readonly votes = toSignal(inject(VotesService).file$);
-  private readonly deputies = toSignal(inject(DeputiesService).file$);
-  private readonly activity = toSignal(inject(ActivityService).file$);
-  private readonly deputyActivity = toSignal(inject(DeputyActivityService).shared$);
+  private readonly http = inject(HttpClient);
+  private readonly partiesService = inject(PartiesService);
+  private readonly votes$ = inject(VotesService).file$;
+  private readonly deputies$ = inject(DeputiesService).file$;
+  private readonly activity$ = inject(ActivityService).file$;
+  private readonly deputyActivity$ = inject(DeputyActivityService).shared$;
+  private readonly influence = inject(InfluenceService);
+  private readonly derived = inject(DerivedService);
+  private readonly budget$ = inject(BudgetService).file$;
+  private readonly amendments$ = inject(AmendmentsService).file$;
+  private readonly concursos$ = inject(ConcursosService).file$;
   private readonly glossary = inject(GlossaryService);
-  // Finanças and Influência: optional here, so the tab shows Parliament's files even while (or if) one of these fails to load.
-  private readonly budget = toSignal(inject(BudgetService).file$);
-  private readonly amendments = toSignal(inject(AmendmentsService).file$);
-  private readonly concursos = toSignal(inject(ConcursosService).file$);
-  private readonly influence = toSignal(inject(InfluenceService).optional$);
-  private readonly euRegister = toSignal(inject(InfluenceService).eu$);
-  private readonly derivedIndex = toSignal(inject(DerivedService).index$);
-  private readonly barometro = toSignal(inject(DerivedService).barometro$);
-  private readonly fundos = toSignal(inject(DerivedService).fundos$);
+
+  /** One small file built with the site (tools/slices.mjs): every source once, plus the logos, under 100 KB instead of the 10 MB of data files
+   *  that used to be read only to register their receipts. Where it is not there (404: the dev server) the files are read one by one, as before. */
+  private readonly view = toSignal(this.http.get<{ sources: Source[]; logos: { code: string; logo: Logo }[] }>('data/sources.json').pipe(
+    tap(f => this.provenance.register(f.sources)),
+    catchError(() => this.loadEach())
+  ));
+
+  /** Fallback: loading each file registers its receipts. Parliament's five must arrive; Finanças and Influência are optional here, so the tab
+   *  shows Parliament's files even while (or if) one of those fails to load. */
+  private loadEach(): Observable<{ logos: { code: string; logo: Logo }[] }> {
+    const optional: Observable<unknown>[] = [this.budget$, this.amendments$, this.concursos$, this.influence.optional$, this.influence.eu$,
+      this.derived.index$, this.derived.barometro$, this.derived.fundos$];
+    return merge(
+      merge(...optional.map(o => o.pipe(catchError(() => EMPTY)))).pipe(ignoreElements()),
+      combineLatest([this.partiesService.file$, this.votes$, this.deputies$, this.activity$, this.deputyActivity$]).pipe(
+        map(([parties]) => ({ logos: parties.parties.filter(p => p.logo).map(p => ({ code: p.code, logo: p.logo! })) })))
+    );
+  }
 
   /** Every registered file, by area (the publisher's id prefix); an id no area claims goes in «Outros». */
   readonly groups = computed(() => {
@@ -161,9 +179,9 @@ export class SourcesComponent {
   });
 
   /** Every logo shown on the site, with where it came from and its fingerprint. */
-  readonly logos = computed(() => (this.parties()?.parties ?? []).filter(p => p.logo).map(p => ({ code: p.code, logo: p.logo! })));
+  readonly logos = computed(() => this.view()?.logos ?? []);
 
   loaded(): boolean {
-    return !!this.parties() && !!this.votes() && !!this.deputies() && !!this.activity() && !!this.deputyActivity();
+    return !!this.view();
   }
 }

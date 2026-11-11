@@ -1,4 +1,4 @@
-/* The Barómetro overview: the same rhythm as the landing pages (styles.css, .hub-*), the figures under three questions (.ask, .fig-row). */
+/* The Barómetro overview: the same rhythm as the landing pages (styles.css, .hub-*), the figures under three questions (.ask). */
 /* Concorrência: the Finanças system (styles.css, .fin-page); only what is its own here. */
 :host { display: block; }
 .more-link { font-weight: 600; font-size: 14px; }

@@ -116,7 +116,7 @@ const EU_PAGE = 'https://transparency-register.europa.eu/search-register-or-upda
 export function hearingPage(h, kind, committees = {}, initiatives = {}) {
   const cites = (h.ini ?? []).map(i => initiatives[i] ? { id: i, ...initiatives[i] } : null).filter(Boolean);
   return page(`/${kind}/${h.id}`, hearingName(kind, h.who), hearingDescription(kind, h.who, h.date ?? null, clean(h.subject)),
-    facts([['Quem foi ouvido', esc(h.who.join('; '))], ['Assunto', esc(clean(h.subject))], ['Data', h.date ? esc(dmy(h.date)) : null],
+    facts([['Quem foi ouvido', h.who.length ? esc(h.who.join('; ')) : 'não indicado no ficheiro oficial'], ['Assunto', esc(clean(h.subject))], ['Data', h.date ? esc(dmy(h.date)) : null],
       ['Comissão', h.c ? esc(committees[h.c] ?? h.c) : null], ['Número', esc(h.n)], ['Estado do pedido', kind === 'audiencia' && h.status ? esc(h.status) : null]])
     + (cites.length ? `<h2>Sobre</h2>${list(cites.map(c => link(`/iniciativa/${c.id}`, `${c.type} ${c.number}`) + ' · ' + esc(clean(c.title))))}` : '')
     + `<p>${ext(`${AR_PAGES}Detalhe${kind === 'audiencia' ? 'Audiencia' : 'Audicao'}.aspx?BID=${encodeURIComponent(h.id)}`, 'Página oficial')}</p>`);

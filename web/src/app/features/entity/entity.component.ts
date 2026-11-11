@@ -8,6 +8,8 @@ import { InfoComponent } from '../../core/info.component';
 import { fold } from '../../core/text';
 import { combineLatest, map, of, startWith, switchMap } from 'rxjs';
 import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
+import { BASE_URL } from '../financas/fin-format';
 import { DerivedService } from '../../core/derived.service';
 import { FollowService } from '../../core/follow.service';
 import { ContractRow, Counterpart, Entity, EntityFunds, EntityShard, FundsTiming, GroundsView, PrrProject, Rule, SideView, TerminatedView } from '../../core/models/derived.models';
@@ -15,6 +17,10 @@ import { noIndex, pageTitle } from '../../core/page-title';
 import { entityDescription } from '../../core/seo-text';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
+import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
+import { L3HeadComponent } from '../../shared/l3/l3-head.component';
+import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { L3PageComponent } from '../../shared/l3/l3-page.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
 import { PickOption } from '../../shared/pick.component';
@@ -27,9 +33,6 @@ import { eurCent, eurFull, eurShort, plural, today } from './entity.format';
 import { LIST_PAGE } from '../../core/list-page';
 
 type Side = 'supplier' | 'buyer';
-/** The folded lists under the flow, one underline tab each (?ver=). */
-type Tab = 'terminar' | 'mercados' | 'sem-concurso' | 'contratos' | 'terminados' | 'fundos';
-const TAB_LABELS: Record<Tab, string> = { terminar: 'A terminar', mercados: 'Mercados', 'sem-concurso': 'Porque sem concurso', contratos: 'Maiores contratos', terminados: 'Resolvidos ou anulados', fundos: 'Fundos europeus' };
 /** The side in the address (?lado=), in the reader's words. */
 const SIDE_PARAM: Record<Side, string> = { supplier: 'fornecedor', buyer: 'comprador' };
 
@@ -56,7 +59,7 @@ interface Tile {
 @Component({
   selector: 'vp-entity',
   standalone: true,
-  imports: [RouterLink, NgTemplateOutlet, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
+  imports: [RouterLink, NgTemplateOutlet, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent, SourceChipComponent, SwitchComponent, NotFoundComponent, FlowComponent, InfoComponent],
   templateUrl: './entity.component.html',
   styleUrl: './entity.component.css'
 })
@@ -96,6 +99,17 @@ export class EntityComponent {
     () => this.entity() && entityDescription(this.entity()!.name, this.entity()!.nif, !!this.entity()!.fundsOnly)
   );
 
+  /** «Ligado a» (docs/design.md §7.9): the theme of a public buyer, the market its contracts end in, the list. */
+  readonly related = computed((): L3Link[] => {
+    const e = this.entity(), th = this.theme();
+    if (!e) return [];
+    return [
+      ...(th ? [{ kicker: 'Tema', title: th.label, sub: 'O que se decide, quem é ouvido e quanto se gasta', link: ['/tema', th.key] as (string | number)[] }] : []),
+      { kicker: 'Finanças', title: 'Contratos', sub: 'Quem gasta e em quê', link: '/contratos' },
+      { kicker: 'Entidades', title: 'Todas as entidades', sub: 'Empresas e organismos', link: '/entidades' }
+    ];
+  });
+
   /* ---------- the two views */
   readonly sides = computed((): Side[] => {
     const e = this.entity();
@@ -121,26 +135,6 @@ export class EntityComponent {
     void this.router.navigate([], { relativeTo: this.route, queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
   }
 
-  /* ---------- the folded lists: only the tabs with data, the first one by default */
-  readonly tabs = computed((): PickOption[] => {
-    const v = this.view();
-    if (!v) return [];
-    const has: Record<Tab, boolean> = {
-      terminar: !!v.ending?.contracts,
-      mercados: !!v.topCategories?.rows?.length,
-      'sem-concurso': !!v.noTenderGrounds?.rows?.length,
-      contratos: !!v.biggest.length,
-      terminados: !!v.terminated?.contracts,
-      // D4: the company's or body's own, whichever side is shown.
-      fundos: !!(this.entity()?.funds?.prr || this.entity()?.funds?.pt2030)
-    };
-    return (Object.keys(TAB_LABELS) as Tab[]).filter(k => has[k]).map(k => ({ key: k, label: TAB_LABELS[k] }));
-  });
-  readonly tab = computed((): Tab | null => {
-    const t = this.tabs(), q = this.qp()?.get('ver');
-    return ((t.find(o => o.key === q) ?? t[0])?.key as Tab | undefined) ?? null;
-  });
-  setTab(key: string): void { this.nav({ ver: key }); }
 
   /* ---------- wording that depends on the view */
   readonly heading = computed(() => this.side() === 'supplier' ? 'Quem lhe paga' : 'A quem paga');
@@ -222,6 +216,10 @@ export class EntityComponent {
   });
   /** One receipt for the whole row of tiles: one Fontes per section head. */
   readonly tileItems = computed((): ReceiptItem[] => this.tiles().flatMap(t => t.items));
+  /** The key numbers as the L3 facts strip (the same cells, one row under the head). */
+  readonly facts = computed((): L3Fact[] => this.tiles().map(t => ({ label: t.head, value: t.big, sub: t.lines.join(' · '), info: t.info })));
+  /** The head's one Fonte: the buyer's type and every key number. */
+  headItems(e: Entity): ReceiptItem[] { return [...(e.buyerType ? this.typeItems(e) : []), ...this.tileItems()]; }
 
   /* ---------- counterparts and the lines that make the list add up */
   /** Only the non-zero closing lines, worded neutrally. */
@@ -483,6 +481,26 @@ export class EntityComponent {
     const text = this.cite();
     if (!text) return;
     navigator.clipboard?.writeText(text).then(() => this.copied.set(true), () => { /* blocked: the text is on screen to copy by hand */ });
+  }
+
+  /** The open side's lists as one spreadsheet (a «Lista» column tells them apart), with the entity, the side and the sources in its header. */
+  csv(): void {
+    const e = this.entity(), sh = this.shard(), v = this.view(), side = this.side();
+    if (!e || !sh || !v || !side) return;
+    const rows: (string | number)[][] = [
+      ...v.counterparts.filter(c => !c.removed).map(c => ['Contrapartes', c.nif ?? '', c.name ?? '', c.contracts, c.euros, '', '', '', '']),
+      ...v.biggest.map(c => ['Maiores contratos', c.counterpart.nif ?? '', c.objectOmitted ? 'Objeto omitido (dados pessoais)' : c.object ?? '', 1, c.euros, c.date ?? '', c.procedure, c.cpv8 ? `${c.cpv8} ${c.cpvName ?? ''}`.trim() : '', c.url]),
+      ...(v.ending?.rows ?? []).map(r => ['A terminar', r.other[0], r.object === 0 ? 'Objeto omitido (dados pessoais)' : r.object ?? '', 1, r.euros, r.end, this.kindLabel(r.kind), '', BASE_URL(r.id)]),
+      ...(v.topCategories?.rows ?? []).map(c => ['Mercados', c.division, c.name, c.contracts, c.euros, '', '', '', ''])
+    ];
+    downloadCsv({
+      screen: `${e.name} (NIF ${e.nif})`, url: `/entidade/${e.nif}${side ? '?lado=' + SIDE_PARAM[side] : ''}`,
+      filters: [`Entidade: ${e.name} (NIF ${e.nif})`, `Lado: ${side === 'buyer' ? 'compra' : 'vende'}`, `Período: ${this.period()}`],
+      sources: e.sources.map(id => sh.sources.find(x => x.id === id)).filter(x => !!x),
+      head: ['Lista', 'NIF', 'Nome ou objeto', 'Contratos', 'Valor (€)', 'Data', 'Procedimento', 'Código CPV', 'Portal BASE'],
+      rows
+    });
+    this.analytics.event('download', { path: this.path() });
   }
 
   /** The entity's own record, cut from the shard in the browser: what the page shows, each list with its receipt, the data day and the licence. */

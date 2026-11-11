@@ -50,7 +50,7 @@ const entries = [
 
 /* Finanças is four pages (/orcamento, /contratos, /concorrencia, /mercado): a category and a município open in place there (their old
  * addresses redirect). An Orçamento area (/orcamento/area/:code), a Barómetro figure (/concorrencia/:id) and a contract ending (/contrato/:id) do have a page of their own in the
- * app (level 3 of their rows), but no HTML is written for them, so a crawler would get the shell: left out, like the other
+ * app (level 3 of their rows), but no HTML is written for them (34 685 contract pages would pass Cloudflare's 20 000-file cap), so a crawler would get the shell: left out, like the other
  * /entidade/<nif>. Only the prerendered /entidade/:nif are listed (entityEntries). */
 
 /** /entidade/<nif> for each company and body page written as HTML (docs/dinheiro/build-spec.md M2). Without the derived data: none, as before. */

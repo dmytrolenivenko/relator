@@ -129,8 +129,9 @@ const IN_FORCE = '2026-07-27';
     .law { font-size: 12.5px; color: var(--muted); }
     .law a { font-weight: 600; }
     .soon { margin-left: 8px; padding: 1px 7px; border-radius: 4px; background: var(--green); color: #fff; font-weight: 600; }
-    .lists { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
-    .lists > li { display: grid; gap: 6px; align-content: start; padding: 14px 16px; border-radius: var(--radius); background: var(--band); }
+    /* The three lists: rows split by a hairline (the .er look), never boxed. */
+    .lists { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+    .lists > li { display: grid; gap: 6px; align-content: start; padding: 14px 2px; border-bottom: 1px solid var(--line); }
     .l-top { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
     .l-k { font-size: 18px; font-weight: 600; color: var(--ink); }
     .l-state { font-size: 12.5px; padding: 1px 7px; border-radius: 4px; background: var(--surface); color: var(--muted); font-weight: 600; }
@@ -155,12 +156,12 @@ const IN_FORCE = '2026-07-27';
       .step-body { padding-left: 0; }
       /* The three lists: rows between hairlines, one check date for all, the state as plain words, no field chips. */
       .checked-all { display: block; margin: -4px 0 0; font-size: 13px; color: var(--muted); }
-      .lists { gap: 0; margin-inline: -16px; }
+      .lists { margin-inline: -16px; }
       .lists > li:last-child { border-bottom: 0; }
       /* The two folds meet the lists and each other on one hairline, as a settings list. */
       .lists + .fold { margin-top: -12px; }
       details.prep { margin-top: -29px; }
-      .lists > li { gap: 4px; padding: 16px; border-radius: 0; background: none; border-bottom: 1px solid var(--line); }
+      .lists > li { gap: 4px; padding: 16px; }
       .l-k { font-size: 17px; }
       .l-state { padding: 0; background: none; font-weight: 400; font-size: 13px; }
       .l-state.live { padding: 0; background: none; color: var(--green); font-weight: 600; }

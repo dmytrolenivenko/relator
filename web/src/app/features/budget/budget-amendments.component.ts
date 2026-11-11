@@ -14,6 +14,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { ptDate } from '../votes/vote-receipts';
 import { LIST_PAGE } from '../../core/list-page';
+import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 
 /** "2 193": the site's grouping (pt-PT leaves four digits ungrouped). */
 const nf = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
@@ -34,12 +35,12 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
 @Component({
   selector: 'vp-budget-amendments',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, TermComponent, FilterSheetComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, InfoComponent, TermComponent, FilterSheetComponent],
   template: `
     @if (b(); as b) {
       <section aria-labelledby="alteracoes">
         <div class="section-head">
-          <h3 id="alteracoes">O que cada partido propôs mudar <small>propostas de alteração ao Orçamento de {{ b.year }}</small></h3>
+          <h2 id="alteracoes">O que o Parlamento mudou <small>propostas de alteração ao Orçamento de {{ b.year }}</small></h2>
           <vp-src [items]="items(b)" [title]="'Propostas de alteração ao Orçamento de ' + b.year" />
         </div>
         <p class="section-note">Antes da votação final, cada partido propõe mudanças ao Orçamento. Uma linha por partido, pela ordem dos lugares no Parlamento (não é uma classificação): como votou o Orçamento, quantas propôs e quantas passaram. Clica num partido para ver as suas, uma a uma.
@@ -56,19 +57,18 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
         </dl>
 
         <!-- One row per proposer, as Partidos' «No Parlamento» (.rank-list): who and how it voted the Budget, its proposals as one
-             split bar (the key above it), how many. Seat order, no position number: not a ranking. A row opens its proposals below. -->
+             split bar (the key above it), how many. Seat order, no position number: not a ranking. A row is a choice (aria-pressed): it filters the proposals below. -->
         <ul class="wk-legend">
           <li><i class="approved"></i>Aprovadas</li><li><i class="part"></i>Aprovadas em parte</li><li><i class="rejected"></i>Rejeitadas</li><li><i class="no"></i>Não votadas</li>
         </ul>
         <ol class="rank-list am-rows">
           @for (g of b.groups.value; track g.key) {
             <li>
-              <button type="button" class="rank-row" [class.on]="open() && who() === g.key" [attr.aria-label]="'Ver as ' + nf(g.counts.proposed) + ' propostas de ' + label(g)" (click)="pick(g.key)">
+              <button type="button" class="rank-row" [class.on]="open() && who() === g.key" [attr.aria-pressed]="open() && who() === g.key" [attr.aria-label]="'Ver as ' + nf(g.counts.proposed) + ' propostas de ' + label(g)" (click)="pick(g.key)">
                 <span class="rank-who">
                   <span class="rank-name who">
                     @if (g.kind === 'deputies') { <span class="dep">Deputados do</span> }
                     @for (p of g.parties; track p) { <span class="ptag" [title]="name(p)"><i [style.background]="color(p)"></i>{{ p }}</span> }
-                    <span class="caret" aria-hidden="true"></span>
                   </span>
                   <span class="rank-meta">@if (voteWord(g); as v) { <b [class]="'vw ' + v.key">{{ v.word }}</b> · }<b class="ok">{{ nf(g.counts.approved + g.counts.partial) }}</b> {{ g.counts.approved + g.counts.partial === 1 ? 'aprovada' : 'aprovadas' }}@if (g.counts.partial) { ({{ nf(g.counts.partial) }} em parte) } · {{ nf(g.counts.rejected) }} {{ g.counts.rejected === 1 ? 'rejeitada' : 'rejeitadas' }}</span>
                 </span>
@@ -125,20 +125,18 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
                 @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
               </vp-filter-sheet></div>
               <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'proposta' : 'propostas' }}@if (filtered()) { de {{ nf(all().length) }} }</p>
-              <ul class="items">
+              <ol class="orows am-list">
                 @for (a of shown().slice(0, limit()); track a.id) {
-                  <li [class.on]="voteOpen() === a.id">
-                    <span class="item-meta"><b>Proposta {{ a.number }}</b><span>{{ labelOf(a.proposer) }}</span>@if (a.date) { <span>{{ date(a.date) }}</span> }@if (a.type) { <span>{{ a.type }}</span> }@if (a.requests?.length) { <span>Pedido de avocação</span> }</span>
-                    <!-- A row with its votes opens in place (name + caret); a file without votes keeps the plain title. -->
-                    @if (opens(a)) {
-                      <button type="button" class="am-title am-hit" [attr.aria-expanded]="voteOpen() === a.id" [attr.aria-controls]="'votos-' + a.id" (click)="voteOpen.set(voteOpen() === a.id ? null : a.id)">@if (a.about) { {{ a.about }}: } {{ a.title }}<span class="caret" aria-hidden="true"></span></button>
-                    } @else {
-                      <span class="am-title">@if (a.about) { {{ a.about }}: } {{ a.title }}</span>
-                    }
-                    <span class="item-line"><span class="result" [class.ok]="tone(a.state) === 'ok'" [class.no]="tone(a.state) === 'no'">{{ a.state ?? 'Sem estado no ficheiro' }}</span>
-                      @if (a.pdf) { <a [href]="a.pdf" target="_blank" rel="noopener"><span class="pdf-l">Texto oficial (PDF) ↗</span><span class="pdf-s">PDF ↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a> }</span>
+                  <li vp-orow [open]="voteOpen() === a.id && opens(a)" [key]="'am-' + a.id" [label]="'Proposta ' + a.number" [opens]="opens(a)" (toggle)="voteOpen.set(voteOpen() === a.id ? null : a.id)">
+                    <div class="am-h">
+                      <span class="item-meta"><b>Proposta {{ a.number }}</b><span>{{ labelOf(a.proposer) }}</span>@if (a.date) { <span>{{ date(a.date) }}</span> }@if (a.type) { <span>{{ a.type }}</span> }@if (a.requests?.length) { <span>Pedido de avocação</span> }</span>
+                      <!-- A row with its votes opens in place (name, then the chevron); a file without votes keeps the plain title. -->
+                      <span class="am-title"><vp-orow-name>@if (a.about) { {{ a.about }}: } {{ a.title }}</vp-orow-name></span>
+                      <span class="item-line"><span class="result" [class.ok]="tone(a.state) === 'ok'" [class.no]="tone(a.state) === 'no'">{{ a.state ?? 'Sem estado no ficheiro' }}</span>
+                        @if (a.pdf) { <a [href]="a.pdf" target="_blank" rel="noopener"><span class="pdf-l">Texto oficial (PDF) ↗</span><span class="pdf-s">PDF ↗</span><span class="sr-only"> (página oficial, abre noutro separador)</span></a> }</span>
+                    </div>
                     @if (voteOpen() === a.id && opens(a)) {
-                      <div class="am-votes" [id]="'votos-' + a.id">
+                      <div orow-open class="od am-votes">
                         @for (v of a.votes ?? []; track $index) {
                           <div class="am-vote">
                             <p class="am-v-head">@if (a.votes!.length > 1) { <b>Votação {{ $index + 1 }} de {{ a.votes!.length }}</b> }@if (v.what) { <span>{{ v.what }}</span> }@if (v.date) { <span>{{ date(v.date) }}</span> }@if (v.result) { <span>{{ v.result }}</span> }</p>
@@ -180,7 +178,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
                     }
                   </li>
                 }
-              </ul>
+              </ol>
               @if (!shown().length) { <p class="section-note">Nenhuma proposta com estes filtros.</p> }
               @if (shown().length > limit()) {
                 <button type="button" class="more" (click)="limit.set(limit() + PAGE)">Ver mais {{ nf(Math.min(PAGE, shown().length - limit())) }}<span>faltam {{ nf(shown().length - limit()) }}</span></button>
@@ -193,15 +191,12 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
   `,
   styles: `
     section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-content: start; min-width: 0; }
-    .section-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
-    .section-head h3 small { margin-left: 6px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
     /* The proposers (.rank-list, styles.css) as buttons: no position and no logo column, so who · bar · how many. */
     .am-rows .rank-row { width: 100%; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) 7.5em; grid-template-areas: "who bar value";
       border-width: 0 0 1px; background: none; font: inherit; text-align: left; cursor: pointer; }
     .am-rows .rank-row:hover .rank-name > .ptag, .am-rows .rank-row.on .rank-name > .ptag { box-shadow: var(--hover-ring); }
-    .am-rows .rank-row.on { background: var(--band); }
-    .am-rows .rank-row.on .caret { transform: rotate(-135deg); }
-    .am-rows .rank-name .caret { margin-left: 4px; }
+    /* The chosen rule (docs/design.md §3): the proposer whose proposals are listed. */
+    .am-rows .rank-row.on { background: var(--green-soft); border-color: var(--green); box-shadow: inset 0 0 0 1px var(--green); }
     .am-rows .rank-value { font-size: 18px; }
     .am-rows .rank-meta b { font-weight: 600; }
     .am-rows .rank-meta b.ok, .vw.F { color: var(--pos-f); }
@@ -225,12 +220,10 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
       /* The list: flush in the fold (no card inside it). */
       .panel { padding: 0; border: 0; background: none; }
     }
-    /* An amendment with its votes: the title opens them in place; each vote as «Quem aprovou» shows the Budget's, by column. */
-    .am-hit { display: block; min-height: 40px; padding: 0; border: 0; background: none; font: inherit; color: var(--green); font-weight: 600; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
-    .am-hit:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .am-hit .caret { margin-left: 6px; vertical-align: middle; }
+    /* An amendment with its votes (vp-orow): the title and its chevron open them in place; each vote as «Quem aprovou» shows the Budget's, by column. */
+    .am-h { display: grid; gap: 6px; min-width: 0; padding: 14px 8px; }
     .am-title { overflow-wrap: anywhere; }
-    .am-votes { display: grid; gap: 14px; margin-top: 4px; padding: 12px 14px; border-radius: var(--radius); background: var(--band); }
+    .am-votes { gap: 14px; }
     .am-vote { display: grid; gap: 8px; }
     .am-vote + .am-vote { padding-top: 12px; border-top: 1px solid var(--line); }
     .am-v-head { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; font-size: 13px; color: var(--muted); }
@@ -247,7 +240,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
     .who a.ptag { color: var(--ink); text-decoration: none; }
     .muted { color: var(--muted); }
     @media (max-width: 560px) {
-      .am-votes { margin: 4px -16px 0; padding: 14px 16px; border-radius: 0; }
+      .am-h { padding: 14px 0; }
       .am-cols { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 10px; }
       .am-col { display: contents; }
       .am-k { min-height: 24px; }

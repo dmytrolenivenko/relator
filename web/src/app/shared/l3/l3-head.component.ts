@@ -22,20 +22,21 @@ export interface L3Out { label: string; href: string; nofollow?: boolean }
   template: `
     <header class="l3h">
       <p class="kick"><a [routerLink]="trail().link" [queryParams]="trail().query ?? null">{{ trail().label }}</a> › <b>{{ kind() }}</b>@for (m of meta(); track $index) { @if (m) { · {{ m }} } }</p>
-      <h1>{{ title() }}@if (more()) { <span class="tail"> {{ more() }}</span> }</h1>
+      <h1><ng-content select="[mark]" />{{ title() }}@if (more()) { <span class="tail"> {{ more() }}</span> }</h1>
       <div class="chips"><ng-content select="[chips]" /></div>
       <p class="acts">
         @for (o of out(); track o.href) {
           <a [href]="o.href" target="_blank" [attr.rel]="o.nofollow ? 'noopener nofollow' : 'noopener'">{{ o.label }} ↗<span class="sr-only"> (abre noutro separador)</span></a>
         }
         <vp-copy-link [path]="path()" />
+        <ng-content select="[acts]" />
         @if (src().length) { <vp-src class="src" [items]="src()" [title]="srcTitle() || title()" /> }
       </p>
     </header>
   `,
   styles: `
     :host { display: block; min-width: 0; }
-    .l3h { display: grid; gap: 10px; }
+    .l3h { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .kick { margin: 0; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
     .kick b { color: var(--ink); font-weight: 600; }
     h1 { margin: 0; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.1; text-wrap: balance; overflow-wrap: anywhere; }

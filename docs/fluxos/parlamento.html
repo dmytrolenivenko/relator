@@ -356,7 +356,7 @@ Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
       <ul class="plain">
         <li><code>percurso.json</code> in the committed data (31 Oct) has no committee votes, rapporteurs or joint initiatives, <code>plenario.json</code> and <code>deputados/respostas*.json</code> do not exist yet, and most initiatives have no AI summary yet (first fill: <code>resumos_batch</code> on a manual run). The code for all of them is in place; the screens show nothing of them until a run writes the files.</li>
         <li><code>history.json</code> is written, but no screen reads it for statistics yet. The statistics roadmap was cut on 21 Oct 2026.</li>
-        <li>Left on purpose (<code>docs/notas/auditoria.md</code>): <code>shared.json</code> (3.8 MB) is loaded on every deputy page; official <code>http://</code> links are kept as the source gives them.</li>
+        <li>Left on purpose (<code>docs/notas/auditoria.md</code>): <code>shared.json</code> (2.6 MB) is loaded on every deputy page; official <code>http://</code> links are kept as the source gives them.</li>
         <li><code>deputados/&lt;id&gt;.json</code> is fetched on each visit to a deputy page and not cached between deputies.</li>
         <li>Not traced here: the <code>fonte</code> chip and receipt panel beyond the registration each service does, and the prerendered HTML of each page (<code>tools/prerender.mjs</code>, <code>core/seo-text.ts</code>): see <a href="job-diario.html">Run and deploy</a>.</li>
       </ul>
@@ -718,8 +718,8 @@ const FLOW = {
    "lane": "out",
    "row": 8,
    "t": "deputados/shared.json",
-   "s": "3.8 MB · initiatives + questions",
-   "tip": "<p>Every initiative and question once, because a group's deputies co-sign the same ones: <code>initiatives { iniId → type, number, title, url }<\/code> and <code>questions { id → kind, number, subject, date, file, recipients[], answered }<\/code>.<\/p><p>Per-deputy copies would repeat them hundreds of times. Also carries this script's <code>unreadable<\/code> flags.<\/p>"
+   "s": "2.6 MB · initiatives, votes + questions",
+   "tip": "<p>Every initiative and question once, because a group's deputies co-sign the same ones: <code>initiatives { iniId → type, number, title, url, finalApproved, vote }<\/code> and <code>questions { id → kind, number, subject, date, recipients[], answered }<\/code>.<\/p><p>So a deputy page needs neither <code>votes.json<\/code> nor <code>activity.json<\/code>: <code>vote<\/code> is the brief of the initiative's vote (result, dates, final result, unanimity, each party's position: the latest generalidade vote, copied from <code>votes.json<\/code> of the same run), <code>committees { iniId → competent committee }<\/code> covers every initiative a deputy page lists (authored, rapporteur, voted against the group) and <code>voteParties<\/code> the parties of the position bar. Their rules are in <code>src.vote<\/code> and <code>src.committee<\/code>. A question's PDF link is in <code>perguntas-documentos.json<\/code> (loaded only when a question list opens).<\/p><p>Per-deputy copies would repeat them hundreds of times. Also carries this script's <code>unreadable<\/code> flags.<\/p>"
   },
   {
    "id": "cntjson",
@@ -777,7 +777,7 @@ const FLOW = {
    "row": 8,
    "t": "deputy-activity.service.ts",
    "s": "shared$ · counts$ · answers$ · get(id)",
-   "tip": "<ul><li><code>shared$<\/code>: <code>deputados/shared.json<\/code>, once per visit.<\/li><li><code>counts$<\/code>: <code>deputados/counts.json<\/code>, once per visit: the /deputados ranking and the chart on each deputy page.<\/li><li><code>answers$<\/code> / <code>answerDocs$<\/code>: <code>respostas.json<\/code> and <code>respostas-documentos.json<\/code>, optional (absent = null, no banner); the documents only when a question list opens.<\/li><li><code>get(id)<\/code>: <code>deputados/&lt;id&gt;.json<\/code>, one request per deputy page. Registers its receipts too.<\/li><\/ul><p>It hides records whose every field is empty, so data built before the pipeline rule never shows them as activity. No file for a deputy (404, or the host answering <code>index.html<\/code>) means \"no activity file\", not an error.<\/p>",
+   "tip": "<ul><li><code>shared$<\/code>: <code>deputados/shared.json<\/code>, once per visit.<\/li><li><code>counts$<\/code>: <code>deputados/counts.json<\/code>, once per visit: the /deputados ranking and the chart on each deputy page.<\/li><li><code>answers$<\/code> / <code>answerDocs$<\/code> / <code>questionDocs$<\/code>: <code>respostas.json<\/code>, <code>respostas-documentos.json<\/code> and <code>perguntas-documentos.json<\/code>, optional (absent = null, no banner); the documents only when a question list opens.<\/li><li><code>get(id)<\/code>: <code>deputados/&lt;id&gt;.json<\/code>, one request per deputy page. Registers its receipts too.<\/li><\/ul><p>It hides records whose every field is empty, so data built before the pipeline rule never shows them as activity. No file for a deputy (404, or the host answering <code>index.html<\/code>) means \"no activity file\", not an error.<\/p>",
    "src": "web/src/app/core/deputy-activity.service.ts:14"
   },
   {

@@ -14,18 +14,10 @@ section { display: grid; gap: 10px; align-content: start; min-width: 0; }
   .cp.folded .more-list { display: none; } /* "Ver todos" opens the whole list; "Ver mais" only pages it once open */
   .more-phone { justify-self: start; min-height: 44px; padding: 0 16px; font: 600 15px var(--sans); color: var(--green); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 }
-/* The folded lists: the tabs, then the chosen list. */
-.lists { display: grid; gap: 18px; min-width: 0; }
-h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
 .loading { color: var(--muted); }
 .quiet { color: var(--muted); }
 .caption { margin: 0; font-size: 13px; color: var(--muted); }
 
-.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; padding-top: 8px; }
-.who { display: grid; gap: 4px; min-width: 0; flex: 1 1 280px; }
-.answer { margin: 4px 0 0; font-size: 17px; color: var(--muted); }
-.answer b { color: var(--ink); font-size: 24px; font-weight: 600; }
-.nif { margin: 0; font-size: 15px; color: var(--muted); }
 /* A public buyer's theme (its ministry's budget area): the site's .theme-chip, as a door to the theme page. */
 .th-link { text-decoration: none; vertical-align: 1px; }
 .th-link:hover { filter: brightness(.94); text-decoration: underline; text-underline-offset: 3px; }
@@ -36,6 +28,8 @@ h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); font-weight: 600; line-height
   background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer; transition: border-color .15s, box-shadow .15s;
 }
 .btn:hover, .follow:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+.follow { min-height: 36px; padding: 0 14px; font-size: 13px; border-radius: 18px; }
+.answer b { color: var(--ink); font-weight: 600; }
 .btn:disabled { color: var(--muted); cursor: default; border-color: var(--line); box-shadow: none; }
 .follow.on { background: var(--green-soft); border-color: var(--green); }
 button.link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -67,34 +61,8 @@ button.link { padding: 0; border: 0; background: none; font: inherit; font-weigh
 textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; resize: vertical; }
 .fb-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 
-/* Contract rows (.er): what and with whom on the left, when, the amount, the official page; one line on a wide screen. */
-.er-list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
-.er { display: grid; grid-template-columns: minmax(0, 1fr) 13em 7em 40px; gap: 4px 16px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--line); }
-.er-what { display: grid; gap: 2px; min-width: 0; }
-.er-what b { font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-.er-what b.omitted { font-weight: 400; color: var(--muted); }
-.er-what small { font-size: 13px; color: var(--muted); }
-.er-what small a { font-weight: 600; }
-.er-what .mod { padding: 4px 8px; margin-top: 2px; }
-/* The row's second line (docs/design.md §7.3): the framework's own name (one line, the whole of it on hover) and the tender documents ↗. */
-.er-what .er-more { display: flex; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
-.er-more span { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.er-when { font-size: 13px; color: var(--muted); }
-.er-eur { text-align: right; font-size: 16px; font-weight: 600; white-space: nowrap; }
-.er-base { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--green); text-decoration: none; font-weight: 600; }
-.er-base:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
-@media (max-width: 640px) {
-  .er { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "what eur" "when base"; }
-  .er-what { grid-area: what; } .er-eur { grid-area: eur; } .er-when { grid-area: when; } .er-base { grid-area: base; justify-self: end; }
-}
-.er-when small { display: block; }
-/* A long contract title: two lines, the whole of it on hover. */
-.er-what b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-/* Phone: names that lead to a page get a 40 px tap height without moving the row around them. */
-@media (max-width: 640px) {
-  .hbar-label a, .er-what small a { display: inline-block; padding: 10px 0; margin: -10px 0; }
-  .hbar-label a { position: relative; }
-}
+/* Contract rows (.er): global, in styles.css. Phone: names that lead to a page get a 40 px tap height without moving the row around them. */
+@media (max-width: 640px) { .hbar-label a { display: inline-block; padding: 10px 0; margin: -10px 0; position: relative; } }
 
 /* The tools over a long list of counterparts: which ones, and a name search. */
 .cp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 10px; }
@@ -117,35 +85,6 @@ textarea { width: 100%; max-width: 560px; padding: 10px 12px; font: 16px/1.4 var
  * are one segmented control; key numbers and contracts are rows between hairlines, the whole row the link; the tools fold away.
  */
 @media (max-width: 560px) {
-  .head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
-  .who { display: contents; }
-  .who > h1 { grid-area: 1 / 1; }
-  .who > :not(h1) { grid-column: 1 / -1; }
-  .follow { grid-area: 1 / 2; align-self: start; min-height: 36px; margin-top: 4px; padding: 0 12px; font-size: 13px; border-radius: 18px; }
-  .answer { font-size: 15px; }
-  .answer b { font-size: 22px; }
-  .nif { font-size: 13px; }
-  /* Como fornecedor / Como comprador: a full-width segmented control. */
-  .side-seg ::ng-deep .view-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; padding: 3px; border: 0; border-radius: 10px; background: var(--band); }
-  .side-seg ::ng-deep .view-tabs > button { justify-content: center; min-height: 40px; margin: 0; padding: 0 8px; border: 0; border-radius: 8px; font-size: 14px; color: var(--muted); }
-  .side-seg ::ng-deep .view-tabs > button.on { background: var(--surface); color: var(--green); box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
-  /* Em números: one row per number between hairlines: what it counts and its detail on the left, the number on the right. */
-  .strip.facts { grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
-  .strip.facts > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); }
-  .strip.facts > div > dt { grid-area: 1 / 1; font-size: 15px; font-weight: 600; color: var(--ink); }
-  .strip.facts > div > dd.strip-n { grid-column: 2; grid-row: 1 / span 4; align-self: center; font-size: 22px; white-space: nowrap; }
-  .strip.facts > div > dd.strip-l { grid-column: 1; font-size: 13px; }
-  /* Contract rows: edge to edge, the whole row opens the contract on the Portal BASE; one muted line under the title. */
-  .er-list { margin: 0 -16px; }
-  .er { position: relative; grid-template-areas: "what eur" "when when"; gap: 2px 12px; padding: 12px 16px; }
-  .er-base { grid-area: 1 / 1; width: 0; height: 0; border: 0; font-size: 0; overflow: visible; }
-  .er-base::after { content: ''; position: absolute; inset: 0; }
-  .er-what small a { position: relative; z-index: 1; display: inline; padding: 0; margin: 0; font-weight: 500; color: var(--muted); }
-  .er-eur { align-self: start; }
-  .er:has(.er-end) .er-when, .er-kind { display: none; }
-  .er-end { display: inline; }
-  .er-when small { display: inline; }
-  .er-when small::before { content: ' · '; }
   /* The footer's tools behind one row. */
   .foot-more { display: flex; align-items: center; gap: 8px; min-height: 52px; margin: 0 -16px; padding: 0 16px; font: 600 16px var(--sans); color: var(--green); text-align: left;
     background: none; border: 0; border-block: 1px solid var(--line); cursor: pointer; }

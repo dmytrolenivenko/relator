@@ -1,6 +1,6 @@
-import { AnswerDoc, AnswerDocsFile, DeputyActivity, SharedActivity } from '../../core/models/deputy-activity.models';
+import { AnswerDoc, AnswerDocsFile, DeputyActivity, QuestionDocsFile, SharedActivity, SharedVote } from '../../core/models/deputy-activity.models';
 import { SourceRef } from '../../core/models/party.models';
-import { Vote } from '../../core/models/vote.models';
+import { VoteSummaryData } from '../../core/models/vote.models';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
 import { ActivityRow } from './activity-list.component';
 
@@ -65,11 +65,13 @@ export function tiles(a: DeputyActivity, s: SharedActivity): Tile[] {
   ];
 }
 
-/**
- * The competent committee of an initiative (its name, from activity.json), for the theme filter; null until that file is in,
- * so a list waits as "not themed" rather than as "no committee named".
- */
-export type IniCommittee = ((iniId: string) => string | null) | null;
+/** A vote brief of shared.json in the shape vp-vote-summary reads (the same values votes.json has). */
+export function voteSummary(v: SharedVote | null | undefined): VoteSummaryData | null {
+  return v ? {
+    id: v.id, result: { value: v.result }, finalResult: v.finalResult === null ? null : { value: v.finalResult },
+    dates: { generalidade: v.general, finalGlobal: v.finalGlobal }, unanimous: v.unanimous, conflict: v.conflict, vote: { positions: v.positions }
+  } : null;
+}
 
 /**
  * The links under a question: each answer document as the file names it ("Resposta", "Anexo"), with the recipient when the
@@ -88,15 +90,16 @@ export function answerLinks(docs: AnswerDoc[] | undefined, recipients: number): 
   });
 }
 
-export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, votesByIni: Map<string, Vote>, iniCommittee: IniCommittee = null, answerDocs: AnswerDocsFile | null = null): ActivityRow[] {
-  const ofIni = (iniId: string) => iniCommittee ? { committee: iniCommittee(iniId) } : {};
+export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, answerDocs: AnswerDocsFile | null = null, questionDocs: QuestionDocsFile | null = null): ActivityRow[] {
+  // The competent committee is in shared.json (committees); a file built before it has none: the list waits as "not themed", not as "no committee named".
+  const ofIni = (iniId: string) => s.committees ? { committee: s.committees[iniId] ?? null } : {};
   const named = (committee: string | null) => ({ committee });
   switch (key) {
     case 'initiatives':
       return a.initiatives.map(id => s.initiatives[id]).map(i => ({
-        key: i.iniId, title: i.title, url: i.url, link: ['/iniciativa', i.iniId], meta: `${i.type} ${i.number}`, vote: votesByIni.get(i.iniId) ?? null, ...ofIni(i.iniId),
+        key: i.iniId, title: i.title, url: i.url, link: ['/iniciativa', i.iniId], meta: `${i.type} ${i.number}`, vote: voteSummary(i.vote), ...ofIni(i.iniId),
         facets: {
-          type: i.type, result: votesByIni.get(i.iniId)?.result.value ?? null,
+          type: i.type, result: i.vote?.result ?? null,
           // Files built before finalApproved: no filter (null for every row).
           final: i.finalApproved === undefined ? null : i.finalApproved ? 'Aprovada' : 'Não aprovada (ou ainda não votada)'
         },
@@ -110,7 +113,7 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
       }));
     case 'questions':
       return a.questions.map(id => s.questions[id]).map(q => ({
-        key: q.id, title: q.subject ?? 'A fonte não indica o assunto', url: q.file,
+        key: q.id, title: q.subject ?? 'A fonte não indica o assunto', url: questionDocs?.files[q.id] ?? q.file ?? null,
         meta: `${q.kind} ${q.number} · ${ptDate(q.date)}` + (q.recipients.length ? ' · ' + q.recipients.map(r =>
           (r.name ?? '—') + (r.answers.length ? ` (resposta a ${r.answers.map(ptDate).join(', ')})` : '') + (r.withdrawn ? ' (retirado)' : '') + (r.extended ? ' (prazo prorrogado)' : '')
         ).join('; ') : ''),
@@ -140,8 +143,8 @@ export function rows(key: ActivityKey, a: DeputyActivity, s: SharedActivity, vot
       return [
         ...a.rapporteur.initiatives.map((i, n) => ({ date: i.date, key: `i${i.iniId}-${n}`, title: i.title ?? '—', url: i.url, meta: [`Relatório · ${i.type ?? ''} ${i.number}`, ptDate(i.date), i.phase].filter(Boolean).join(' · '), facets: { type: i.type }, ...ofIni(i.iniId) })),
         // Petitions and European initiatives name no committee here: under a theme they are left out, as a vote with none.
-        ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relatório · Petição ${p.number} · ${ptDate(p.date)}`, facets: { type: 'Petição' }, ...(iniCommittee ? named(null) : {}) })),
-        ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relatório · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}`, facets: { type: 'Iniciativa europeia' }, ...(iniCommittee ? named(null) : {}) }))
+        ...a.rapporteur.petitions.map((p, n) => ({ date: p.date, key: `p${p.id}-${n}`, title: p.subject ?? '—', url: null, meta: `Relatório · Petição ${p.number} · ${ptDate(p.date)}`, facets: { type: 'Petição' }, ...(s.committees ? named(null) : {}) })),
+        ...a.rapporteur.european.map((e, n) => ({ date: e.date, key: `e${e.id}-${n}`, title: e.title ?? '—', url: null, meta: `Relatório · Iniciativa europeia ${e.reference ?? ''} · ${ptDate(e.date)}`, facets: { type: 'Iniciativa europeia' }, ...(s.committees ? named(null) : {}) }))
       ].sort((x, y) => (y.date ?? '').localeCompare(x.date ?? ''));
     case 'hearings':
       return a.hearings.map(h => ({

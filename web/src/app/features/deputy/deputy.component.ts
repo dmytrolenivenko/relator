@@ -2,18 +2,15 @@ import { Component, computed, effect, inject, input, signal, untracked } from '@
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { EMPTY, catchError, of, switchMap, take } from 'rxjs';
-import { AnswerDocsFile } from '../../core/models/deputy-activity.models';
+import { AnswerDocsFile, QuestionDocsFile } from '../../core/models/deputy-activity.models';
 import { DeputyActivityService } from '../../core/deputy-activity.service';
 import { LoadErrorService } from '../../core/load-error.service';
 import { noIndex, pageTitle } from '../../core/page-title';
 import { deputyDescription } from '../../core/seo-text';
 import { ptDate } from '../votes/vote-receipts';
-import { Vote } from '../../core/models/vote.models';
-import { VotesService } from '../../core/votes.service';
 import { ActivityListComponent } from './activity-list.component';
-import { ActivityKey, FACETS, IniCommittee, Tile, rows, tiles } from './deputy-activity';
+import { ActivityKey, FACETS, Tile, rows, tiles } from './deputy-activity';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ActivityService } from '../../core/activity.service';
 import { ThemeFilter, readThemeFilter, themeFilterParams } from '../../core/themes';
 import { EndsComponent } from '../deputies/ends.component';
 import { DeputiesService } from '../../core/deputies.service';
@@ -99,10 +96,8 @@ export class DeputyComponent {
   goTo(id: string): void {
     if (id !== this.id()) this.router.navigate(['/deputado', id]);
   }
-  private readonly votesFile = toSignal(inject(VotesService).file$);
-  /** The initiatives file of /iniciativas: the competent committee of each initiative, for the lists' theme filter. */
-  private readonly iniFile = toSignal(inject(ActivityService).file$);
-  readonly checkedFiles = computed(() => [this.file(), this.parties(), this.activity(), this.shared(), this.votesFile(), this.counts(), this.iniFile()]);
+  // The competent committee of each initiative (the lists' theme filter) and its vote come in shared.json: the page does not load votes.json or activity.json.
+  readonly checkedFiles = computed(() => [this.file(), this.parties(), this.activity(), this.shared(), this.counts()]);
 
   /**
    * The theme filter of the lists (docs/design.md §6.6), in the address (?tema=&sub=) so it stays from list to list and
@@ -114,22 +109,7 @@ export class DeputyComponent {
   setTheme(f: ThemeFilter): void {
     void this.router.navigate([], { relativeTo: this.route, queryParams: themeFilterParams(f), queryParamsHandling: 'merge', replaceUrl: true });
   }
-  private readonly iniCommittee = computed((): IniCommittee => {
-    const f = this.iniFile();
-    if (!f) return null;
-    const names = new Map(f.themes.map(t => [t.id, t.name]));
-    return id => { const t = f.initiatives[id]?.themeId; return t ? names.get(t) ?? null : null; };
-  });
-
-  private readonly votesByIni = computed(() => {
-    const map = new Map<string, Vote>();
-    for (const v of this.votesFile()?.votes ?? []) {
-      const prev = map.get(v.iniId);
-      if (!prev || (v.dates.generalidade ?? '') > (prev.dates.generalidade ?? '')) map.set(v.iniId, v);
-    }
-    return map;
-  });
-  readonly voteParties = computed(() => this.votesFile()?.parties ?? []);
+  readonly voteParties = computed(() => this.shared()?.voteParties ?? []);
 
   readonly tiles = computed((): Tile[] => {
     const a = this.activity(), s = this.shared();
@@ -187,15 +167,18 @@ export class DeputyComponent {
    * so the other lists never load them. Absent file → the rows show no links.
    */
   readonly answerDocs = signal<AnswerDocsFile | null>(null);
+  /** The questions' own documents (deputados/perguntas-documentos.json), asked for with the answers'. */
+  readonly questionDocs = signal<QuestionDocsFile | null>(null);
   private docsAsked = false;
   private readonly loadDocs = effect(() => {
     if (this.selected() !== 'questions' || this.docsAsked) return;
     this.docsAsked = true;
     this.activityService.answerDocs$.pipe(take(1)).subscribe(f => this.answerDocs.set(f));
+    this.activityService.questionDocs$.pipe(take(1)).subscribe(f => this.questionDocs.set(f));
   });
   readonly openRows = computed(() => {
     const key = this.selected(), a = this.activity(), s = this.shared();
-    return key && a && s ? rows(key, a, s, this.votesByIni(), this.iniCommittee(), this.answerDocs()) : [];
+    return key && a && s ? rows(key, a, s, this.answerDocs(), this.questionDocs()) : [];
   });
 
   /** Age today, from the biography's birth date (whole years). */

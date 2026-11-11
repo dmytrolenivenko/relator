@@ -5,6 +5,20 @@ export interface SharedInitiative {
   iniId: string; type: string; number: string; title: string; url: string;
   /** Date approved in the final global vote; null = not approved there; absent in files built before it. */
   finalApproved?: string | null;
+  /** The initiative's vote on the generalidade (the one with the latest date), as votes.json has it; absent in files built before it. */
+  vote?: SharedVote | null;
+}
+
+/** The part of a vote the deputy page shows (tools/lib/deputies-shared.mjs voteBrief); same values as votes.json. */
+export interface SharedVote {
+  id: string;
+  result: string | null;
+  general: string | null;
+  finalResult: string | null;
+  finalGlobal: string | null;
+  unanimous: boolean;
+  conflict: string | null;
+  positions: Record<string, Position | null> | null;
 }
 
 export interface Question {
@@ -13,8 +27,8 @@ export interface Question {
   number: string;
   subject: string | null;
   date: string | null;
-  /** Official document (PDF) of the question. */
-  file: string | null;
+  /** Official document (PDF) of the question: in deputados/perguntas-documentos.json now; only files built before that carry it here. */
+  file?: string | null;
   recipients: { name: string | null; sent: string | null; answers: string[]; extended: boolean; withdrawn: boolean }[];
   /** null = not yet in the Perguntas e Requerimentos file. */
   answered: boolean | null;
@@ -82,6 +96,10 @@ export interface SharedActivity {
   generatedAt: string;
   legislature: string;
   sources: Source[];
+  /** The parties the votes' positions are listed for (absent in files built before it). */
+  voteParties?: string[];
+  /** iniId → the competent committee's name (as activity.json writes it), for every initiative the deputy pages list; a missing id = none. Absent in files built before it. */
+  committees?: Record<string, string>;
   initiatives: Record<string, SharedInitiative>;
   questions: Record<string, Question>;
 }
@@ -143,6 +161,15 @@ export interface AnswersFile {
 
 /** One document of an answer (deputados/respostas-documentos.json), as the file links it. */
 export interface AnswerDoc { to: string; date: string | null; type: string | null; url: string }
+
+/** deputados/perguntas-documentos.json: each question's official document link, loaded only when a question list opens. */
+export interface QuestionDocsFile {
+  generatedAt: string;
+  legislature: string;
+  sources: Source[];
+  src: SourceRef;
+  files: Record<string, string>;
+}
 
 /** deputados/respostas-documentos.json: each question's answer documents, loaded only when a question list opens. */
 export interface AnswerDocsFile {

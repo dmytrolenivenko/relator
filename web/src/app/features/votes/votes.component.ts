@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, DestroyRef, HostListener, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, ElementRef, HostListener, computed, effect, inject, signal, untracked } from '@angular/core';
 import { InfoComponent } from '../../core/info.component';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -11,6 +11,7 @@ import { sourceKey } from '../../core/provenance/provenance.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { fold } from '../../core/text';
+import { sheetFocus } from '../../shared/sheet-focus';
 import { VotesService } from '../../core/votes.service';
 import { ActivityService } from '../../core/activity.service';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
@@ -100,9 +101,11 @@ export class VotesComponent {
   /** Phones: a short placeholder in the search (the example would be cut mid-word). */
   readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   /** Phones: the panel is a sheet from the bottom of the screen; the page behind it stays still while it is open. */
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   setFilters(on: boolean): void {
     this.filtersOpen.set(on);
     if (this.phone || !on) document.documentElement.style.overflow = on ? 'hidden' : '';
+    if (this.phone) sheetFocus(this.host, on);
   }
   @HostListener('document:keydown.escape') onEscape(): void { if (this.filtersOpen()) this.setFilters(false); }
   private readonly unlock = inject(DestroyRef).onDestroy(() => document.documentElement.style.overflow = '');

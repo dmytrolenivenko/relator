@@ -2,6 +2,8 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AnalyticsService } from '../../core/analytics.service';
+import { downloadCsv } from '../../core/csv';
 import { BudgetService } from '../../core/budget.service';
 import { AmendmentsService } from '../../core/amendments.service';
 import { DerivedService } from '../../core/derived.service';
@@ -20,8 +22,8 @@ import { FinNextComponent } from '../financas/fin-next.component';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
-import { nf } from '../barometro/barometro.util';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 import { BudgetAmendmentsComponent } from './budget-amendments.component';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { MonthItem, MonthStackComponent } from '../../shared/viz/month-stack.component';
@@ -58,7 +60,7 @@ import { SwitchComponent } from '../../shared/switch.component';
 @Component({
   selector: 'vp-budget',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, VoteBarComponent, RevealDirective, MonthStackComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
+  imports: [RouterLink, OrowComponent, OrowNameComponent, SourceChipComponent, FinHeadComponent, FinNextComponent, FinCountsComponent, InfoComponent, BudgetAmendmentsComponent, VoteBarComponent, RevealDirective, MonthStackComponent, ThemePickComponent, ThemeActiveComponent, SwitchComponent],
   templateUrl: './budget.component.html',
   styleUrl: './budget.component.css'
 })
@@ -90,7 +92,7 @@ export class BudgetComponent {
   /** #quem-aprovou and #contratos (linked from the landing pages): the router does not scroll there by itself, so once the page is drawn, go. */
   private readonly doc = inject(DOCUMENT);
   private readonly route = inject(ActivatedRoute);
-  /** #quem-aprovou opens its fold. */
+  /** #conta-geral opens its fold. */
   readonly fragment = toSignal(this.route.fragment);
 
   /* ---------- the theme filter (docs/design.md §6.6): only the theme's areas are shown */
@@ -177,6 +179,20 @@ export class BudgetComponent {
     }).sort((a, b) => b.plan - a.plan);
   });
 
+  private readonly analytics = inject(AnalyticsService);
+  /** The areas table of the chosen year as it is shown (the theme filter and the month applied), with the filters and the sources in the file's header. */
+  csv(): void {
+    const f = this.file(), y = this.y();
+    if (!f || !y) return;
+    downloadCsv({
+      screen: `Orçamento do Estado ${y.year}`, url: this.router.url, sources: f.sources,
+      filters: [`Ano: ${y.year}`, this.until() && `Gasto até ${this.until()}`, this.themeOn() && `Tema: ${themeFilterLabel(this.themeF())}`].filter((x): x is string => !!x),
+      head: ['Código COFOG', 'Área', 'Aprovado (€)', 'Gasto (€)', 'Gasto (% do aprovado)'],
+      rows: this.rows().map(r => [r.code, r.name, r.plan, r.spent ?? '', r.pct ?? ''])
+    });
+    this.analytics.event('download', { path: '/orcamento' });
+  }
+
   /** One name per area on this page, the short one every Finanças screen uses (AREA_SHORT); the official one only behind its (i). */
   areaName(code: string, official: string): string { return AREA_SHORT[code] ?? sentence(official); }
 
@@ -249,24 +265,11 @@ export class BudgetComponent {
   /** The budget years that have the amendments by party (the fold is shown only for those). */
   private readonly amendments = toSignal(inject(AmendmentsService).file$);
   readonly amendmentYears = computed(() => (this.amendments()?.budgets ?? []).map(b => b.year));
-  /** The fold's summary line: "2 193 propostas de alteração, 170 aprovadas" (in full or in part). */
-  amendmentTotal(year: number): string | null {
-    const t = this.amendments()?.budgets.find(b => b.year === year)?.total.value;
-    return t ? `${nf(t.proposed)} propostas de alteração, ${nf(t.approved + t.partial)} aprovadas` : null;
-  }
 
-  /** The area opened under its row (?area=01): what it includes. */
+  /** The area opened under its row (?area=01, kept as the address): what it includes. vp-orow scrolls to it once on arrival. */
   readonly area = input<string>();
   readonly open = computed(() => this.area() ?? null);
   toggle(code: string): void { this.go({ area: this.open() === code ? null : code }); }
-  /** Arriving with an area open (?area=, from a theme page or a shared link): once the rows are drawn, go to it, once. */
-  private arrivedArea = false;
-  private readonly arriveArea = effect(() => {
-    const code = this.route.snapshot.queryParamMap.get('area');
-    if (this.arrivedArea || !code || !this.rows().length) return;
-    this.arrivedArea = true;
-    setTimeout(() => this.doc.getElementById('area-' + code)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
-  });
   private readonly tutelas = toSignal(inject(DerivedService).tutelas$);
   /** The ministries that run an area, as they are named on Contratos (only those it has), with what their bodies contracted. */
   ministries(code: string) { return areaMinistries(this.tutelas(), code); }

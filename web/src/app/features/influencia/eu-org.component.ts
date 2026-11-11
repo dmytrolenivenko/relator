@@ -102,12 +102,12 @@ const STRIP = 4;
     :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
     h1 { margin: 0; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; overflow-wrap: anywhere; }
     .lead { margin: 14px 0 0; font-size: 16px; line-height: 1.55; max-width: 75ch; }
-    .list { list-style: none; margin: 10px 0 0; padding: 0; }
+    .list { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--line); }
     .list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 9px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
     .list .n { font-weight: 600; }
     .list .m { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
     .list .d { flex-basis: 100%; font-size: 13.5px; color: var(--muted); }
-    .kv { margin: 10px 0 0; display: grid; }
+    .kv { margin: 10px 0 0; display: grid; border-top: 1px solid var(--line); }
     .kv > div { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 4px 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
     .kv dt { font-size: 14px; color: var(--muted); }
     .kv dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }

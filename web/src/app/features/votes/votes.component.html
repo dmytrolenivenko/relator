@@ -133,7 +133,7 @@
     </div>
 
     <p class="count" id="lista" tabindex="-1">
-      <strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'votação' : 'votações' }}
+      <span role="status"><strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'votação' : 'votações' }}</span>
       <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
       @if (range()) { <span>· votadas {{ range() }}</span> }
       @if (positionOn() || pairOn()) { <span>· sem as marcadas como unânimes, cada votação contada uma vez{{ pairOn() ? ', só com posição única dos dois partidos' : '' }}</span> }
@@ -162,7 +162,7 @@
   }
 
   <!-- Outside the list (no initiative, no filter): motions, the Government programme, interpelações, elections (plenario.json). -->
-  <vp-plenary [themed]="themeOn() || noCommittee()" />
+  <vp-plenary [themed]="themeOn() || noCommittee()" [abrir]="abrir()" (toggle)="toggle($event)" />
 } @else {
   <p class="empty" data-loading>A carregar…</p>
 }

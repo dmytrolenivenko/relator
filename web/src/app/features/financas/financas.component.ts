@@ -3,6 +3,8 @@ import { IconComponent } from '../../core/icon.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { BudgetService } from '../../core/budget.service';
+import { ConcursosService } from '../../core/concursos.service';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { DerivedService } from '../../core/derived.service';
 import { InfoComponent } from '../../core/info.component';
 import { pageTitle } from '../../core/page-title';
@@ -30,12 +32,13 @@ const KIND_LABEL = ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro'];
   selector: 'vp-financas',
   standalone: true,
   host: { '[style.--sec]': 'tint' },
-  imports: [RouterLink, IconComponent, MiniVizComponent, RevealDirective, InfoComponent],
+  imports: [RouterLink, IconComponent, MiniVizComponent, RevealDirective, InfoComponent, CheckedTagComponent],
   template: `
     <div class="hub">
+      <vp-checked [files]="checkedFiles()" />
       <header class="hub-head">
         <h1 style="view-transition-name: vt-sec-financas">Finanças</h1>
-        <p class="lede">@if (answer(); as a) { O Estado assinou <b>{{ a.big }}</b> em contratos públicos em {{ a.year }}.<vp-info label="Sobre este valor">Todos os contratos publicados no Portal BASE: ministérios, municípios, regiões, empresas públicas e outros organismos. É o preço ao assinar, não o que já foi pago: um contrato de vários anos conta todo no ano em que foi assinado. M€ são milhões de euros; mil M€ são mil milhões de euros.</vp-info> } @else { Quanto dinheiro tem o Estado, em que o gasta e com quem contrata. }</p>
+        <p class="lede">@if (answer(); as a) { O Estado assinou <b>{{ a.big }}</b> em contratos públicos em {{ a.year }}.<vp-info label="Sobre este valor">Todos os contratos publicados no Portal BASE: ministérios, municípios, regiões, empresas públicas e outros organismos. É o preço ao assinar, não o que já foi pago: um contrato de vários anos conta todo no ano em que foi assinado. M€ são milhões de euros; mil M€ são mil milhões de euros. 2025 é o último ano completo; 2026 ainda está a decorrer.</vp-info> } @else { Quanto dinheiro tem o Estado, em que o gasta e com quem contrata. }</p>
       </header>
 
       <!-- One card per screen, the whole card one link to it: its name, one number with one line of words, one small chart. -->
@@ -77,7 +80,7 @@ const KIND_LABEL = ['Concurso', 'Consulta prévia', 'Sem concurso', 'Outro'];
         </a></li>
       </ul>
 
-      @if (asOf()) { <p class="note"><span>Dados de {{ date(asOf()!) }}</span><a routerLink="/seguir">♡ Seguidos ›</a></p> }
+      @if (dataDates().length) { <p class="note"><span>{{ dataDates().join(' · ') }}</span><a routerLink="/seguir">♡ Seguidos ›</a></p> }
     </div>
   `,
   styles: `
@@ -106,6 +109,9 @@ export class FinancasComponent {
   private readonly categorias = toSignal(this.derived.categorias$);
   private readonly tutelas = toSignal(this.derived.tutelas$);
   private readonly agenda = toSignal(this.derived.agendaIndex$);
+  private readonly concursos = toSignal(inject(ConcursosService).file$);
+  /** The files the hub reads: the page's «Verificado na fonte a …» is the oldest check of them. */
+  readonly checkedFiles = computed(() => [this.budget(), this.index(), this.categorias(), this.barometro(), this.agenda(), this.concursos()]);
 
   /** A screen by its key: the cards name it the same way as the strip. */
   screen(key: string) { return SECTIONS.financas.screens.find(x => x.key === key)!; }
@@ -197,5 +203,14 @@ export class FinancasComponent {
     const d = this.index()?.sourceDates;
     return d ? [d['base-2025'], d['base-2026']].filter(Boolean).sort()[0] ?? null : null;
   };
+
+  /** One part per source, each with its own file's date, the oldest first; a part whose file is missing is left out. Contracts: the older of the two BASE years. */
+  readonly dataDates = computed((): string[] => {
+    const fetched = this.budget()?.sources.map(s => s.fetchedAt.slice(0, 10)).sort().at(-1);
+    const parts: [string | null | undefined, string][] = [
+      [this.asOf(), 'Contratos: ficheiro do Portal BASE de'], [this.concursos()?.asOf, 'Concursos abertos:'], [fetched, 'Orçamento:']
+    ];
+    return parts.filter((p): p is [string, string] => !!p[0]).sort((a, b) => a[0].localeCompare(b[0])).map(([day, label]) => `${label} ${ptDate(day)}`);
+  });
 
 }

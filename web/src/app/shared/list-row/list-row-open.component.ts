@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { ResumosService } from '../../core/resumos.service';
 import { PercursoService } from '../../core/percurso.service';
@@ -9,6 +10,7 @@ import { resumoSentences } from '../../features/initiatives/resumo.component';
 import { VoteBarComponent } from '../../features/votes/vote-bar.component';
 import { ptDate, sinceText } from '../../features/votes/vote-receipts';
 import { Stage } from '../../core/models/activity.models';
+import { partyColor } from '../../core/party-colors';
 import { ListRow } from './list-row';
 
 /**
@@ -58,6 +60,19 @@ import { ListRow } from './list-row';
         <ul class="lod-who">@for (w of o.who; track $index) { <li>{{ w }}</li> }</ul>
         <ng-container *ngTemplateOutlet="facts; context: { $implicit: o.facts }" />
       }
+      @case ('plenary') {
+        @for (v of o.votes; track $index) {
+          <div class="lod-txt">
+            <p>@if (v.result) { <span class="result" [class.ok]="v.tone === 'ok'" [class.no]="v.tone === 'no'">{{ v.result }}</span> } {{ v.head }}</p>
+            @if (v.line) { <p class="lod-line">{{ v.line }}</p> }
+            @else { <p class="lod-note">O ficheiro não traz a posição de cada partido nesta votação.</p> }
+          </div>
+        }
+        @if (o.authors?.length) { <p class="lod-tags">@for (a of o.authors; track a) { <span class="ptag"><i [style.background]="color(a)"></i>{{ a }}</span> }</p> }
+        @if (o.who.length) { <ul class="lod-who">@for (w of o.who; track $index) { <li>{{ w }}</li> }</ul> }
+        @if (o.note) { <div class="lod-txt"><p>{{ o.note }}</p></div> }
+        <ng-container *ngTemplateOutlet="facts; context: { $implicit: o.facts }" />
+      }
       @case ('org') {
         @if (o.text) { <div class="lod-txt"><p>{{ o.text }}</p></div> }
         @if (o.tags.length) {
@@ -67,7 +82,7 @@ import { ListRow } from './list-row';
       }
     }
     <div class="lod-act">
-      <a class="lrow-go" [routerLink]="r.link">Ver página completa ›</a>
+      @if (r.link) { <a class="lrow-go" [routerLink]="r.link">Ver página completa ›</a> }
       @for (a of r.official; track a.href) { <a class="lrow-alt" [href]="a.href" target="_blank" rel="noopener">{{ a.label }} ↗<span class="sr-only"> (abre noutro separador)</span></a> }
     </div>
     </div>
@@ -80,6 +95,9 @@ import { ListRow } from './list-row';
         </dl>
       }
     </ng-template>
+  `,
+  styles: `
+    .lod-line { white-space: pre-line; }
   `
 })
 export class ListRowOpenComponent {
@@ -87,7 +105,10 @@ export class ListRowOpenComponent {
   readonly parties = input<string[]>([]);
 
   private readonly percurso = toSignal(inject(PercursoService).optional$, { initialValue: null });
-  private readonly resumos = toSignal(inject(ResumosService).optional$, { initialValue: null });
+  private readonly resumosService = inject(ResumosService);
+  private readonly resumos = toSignal(
+    toObservable(computed(() => { const o = this.row().open; return o.kind === 'initiative' ? String(o.iniId) : ''; }))
+      .pipe(switchMap(id => this.resumosService.for$(id))), { initialValue: null });
 
   /**
    * The three steps of the route to show; empty until percurso.json is in, when it has no entry for this initiative, or for a row that is
@@ -125,6 +146,7 @@ export class ListRowOpenComponent {
 
   /** An organisation's interests: the first few, the rest behind «Mais N». */
   readonly TAGS = 6;
+  readonly color = partyColor;
   readonly allTags = signal(false);
   shownTags(tags: string[]): string[] { return this.allTags() ? tags : tags.slice(0, this.TAGS); }
 }

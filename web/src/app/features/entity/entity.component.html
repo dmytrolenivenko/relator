@@ -1,42 +1,25 @@
 @if (entity(); as e) {
-  <header class="head">
-    <div class="who">
-      <h1>{{ e.name }}</h1>
-      @if (answer(); as a) { <p class="answer"><b>{{ a.big }}</b> {{ a.text }}</p> }
-      <p class="nif">NIF {{ e.nif }}@if (e.buyerType; as t) { · <i class="type-sq" aria-hidden="true" [style.background]="typeColor(t.key)"></i>{{ t.label }} <vp-src [items]="typeItems(e)" [title]="'Tipo do comprador: ' + e.name" /> }@if (theme(); as t) { · <a class="theme-chip th-link" [routerLink]="['/tema', t.key]" [style.--tc]="t.color"><i></i>Tema: {{ t.label }} ›</a> }</p>
-    </div>
-    <button type="button" class="follow" [class.on]="following()" [attr.aria-pressed]="following()" (click)="toggleFollow()">{{ following() ? 'A seguir' : 'Seguir' }}</button>
-  </header>
+  <vp-l3-page>
+    <ng-container top>
+      <vp-l3-head [trail]="{ label: 'Entidades', link: '/entidades' }" [kind]="'NIF ' + e.nif" [meta]="[e.buyerType?.label]"
+        [title]="e.name" [path]="'/entidade/' + e.nif" [src]="headItems(e)" [srcTitle]="e.name">
+        <ng-container chips>
+          @if (e.buyerType; as t) { <span><i class="type-sq" aria-hidden="true" [style.background]="typeColor(t.key)"></i>{{ t.label }}</span> }
+          @if (theme(); as t) { <a class="theme-chip th-link" [routerLink]="['/tema', t.key]" [style.--tc]="t.color"><i></i>Tema: {{ t.label }} ›</a> }
+          @if (answer(); as a) { <span class="answer"><b>{{ a.big }}</b> {{ a.text }}</span> }
+          @if (sides().length > 1) { <vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" (pick)="setSide($event)" /> }
+          <button type="button" class="follow" [class.on]="following()" [attr.aria-pressed]="following()" (click)="toggleFollow()">{{ following() ? 'A seguir' : 'Seguir' }}</button>
+        </ng-container>
+      </vp-l3-head>
+      <vp-l3-facts [facts]="facts()" />
+    </ng-container>
 
-  @if (sides().length > 1) {
-    <div class="side-seg"><vp-switch [options]="tabOptions" [value]="side()!" label="Ver a empresa como" (pick)="setSide($event)" /></div>
-  }
-
-  @if (fundsOnly() && e.funds; as fu) {
-    <p class="section-note">Sem página de contratos públicos: menos de 3 contratos e menos de 1 M€ no Portal BASE em 2025–26. Esta página mostra o que recebeu de fundos europeus.</p>
-    <ng-container [ngTemplateOutlet]="fundsTpl" [ngTemplateOutletContext]="{ $implicit: fu, e: e }" />
-  }
-
-  @if (view(); as v) {
-    <!-- Key numbers (.strip, as on a party page): each year, then the shares; one Fontes for the row, in its head -->
-    @if (tiles().length) {
-      <section aria-labelledby="sum-title">
-        <div class="section-head">
-          <h2 id="sum-title">Em números <small>{{ period() }}</small></h2>
-          <vp-src [items]="tileItems()" [title]="'Números principais: ' + e.name" />
-        </div>
-        <dl class="strip facts">
-          @for (t of tiles(); track t.key) {
-            <div>
-              <dt class="strip-l">{{ t.head }}@if (t.info) { <vp-info [label]="'Sobre ' + t.head">{{ t.info }}</vp-info> }</dt>
-              <dd class="strip-n">{{ t.big }}</dd>
-              @for (l of t.lines; track l) { <dd class="strip-l">{{ l }}</dd> }
-            </div>
-          }
-        </dl>
-      </section>
+    @if (fundsOnly() && e.funds; as fu) {
+      <p class="section-note">Sem página de contratos públicos: menos de 3 contratos e menos de 1 M€ no Portal BASE em 2025–26. Esta página mostra o que recebeu de fundos europeus.</p>
+      <ng-container [ngTemplateOutlet]="fundsTpl" [ngTemplateOutletContext]="{ $implicit: fu, e: e }" />
     }
 
+    @if (view(); as v) {
     <!-- Who pays whom: the fan on a wide screen (vp-flow hides itself under 640 px), the list behind a button there and always on a phone.
          Counterparts are bars without a position (.hbars, rule 14): listed by value, never ranked. -->
     @if (v.counterparts.length || fan()) {
@@ -92,147 +75,138 @@
       </section>
     }
 
-    <!-- The rest, folded: one underline tab per list that has data (?ver=) -->
-    @if (tab(); as t) {
-      <div class="lists">
-        <vp-switch [options]="tabs()" [value]="t" label="Ver a lista" (pick)="setTab($event)" />
-
-        <!-- What this side has ending (the Agenda's window, not renewed yet): the next few, each with its buyer or holder -->
-        @if (t === 'terminar' && v.ending?.contracts) {
-          @let en = v.ending!;
-          <section aria-labelledby="end-title">
-            <div class="section-head">
-              <h2 id="end-title">A terminar <small>{{ plural(en.contracts, 'contrato', 'contratos') }} · {{ eurS(en.euros) }}</small><vp-info label="Sobre esta lista">{{ side() === 'supplier' ? 'Contratos que tem e que terminam' : 'Contratos seus que vão terminar' }} (serviços e locações de 5 000 € ou mais), sem contrato seguinte registado. É o fim previsto (data do contrato + prazo), não um concurso aberto. {{ en.rows.length < en.contracts ? 'Os ' + en.rows.length + ' primeiros.' : '' }}</vp-info></h2>
-              <vp-src [items]="endingItems(v)" [title]="'Contratos a terminar: ' + e.name" />
-            </div>
-            <!-- One row per contract (.er): what and with whom, when it ends, the amount, the official page (↗). -->
-            <ol class="er-list">
-              @for (r of en.rows; track r.id) {
-                <li class="er">
-                  <span class="er-what">
-                    @if (r.object === 0) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="r.object || ''">{{ r.object || 'Sem objeto publicado' }}</b> }
-                    <small>@if (r.other[2]) { <a [routerLink]="['/entidade', r.other[0]]">{{ r.other[1] }}</a> } @else { {{ r.other[1] }} }<span class="er-kind"> · <i class="kind-sq" aria-hidden="true" [style.background]="'var(--kind-' + r.kind + ')'"></i>{{ kindLabel(r.kind) }}</span><span class="er-end"> · termina {{ endShort(r.end) }}</span></small>
-                  </span>
-                  <span class="er-when">termina {{ endIn(r.end) }}</span>
-                  <span class="er-eur">{{ eurS(r.euros) }}</span>
-                  <a class="er-base" [href]="baseUrl(r.id)" target="_blank" rel="noopener" title="Ver no Portal BASE">↗<span class="sr-only">Ver no Portal BASE (página oficial, abre noutro separador)</span></a>
-                </li>
-              }
-            </ol>
-          </section>
-        }
-
-        <!-- The markets (CPV divisions) with most euros: each leads to O meu mercado with that market chosen -->
-        @if (t === 'mercados' && v.topCategories?.rows?.length) {
-          @let tc = v.topCategories!;
-          <section aria-labelledby="cat-title">
-            <div class="section-head">
-              <h2 id="cat-title">Em que mercados <small>{{ plural(tc.count, 'categoria', 'categorias') }} · {{ period() }}</small><vp-info label="Sobre esta lista">Por valor dos contratos de {{ period() }}. Cada linha abre O meu mercado nessa categoria.</vp-info></h2>
-              <vp-src [items]="listItems(v)" [title]="'Mercados: ' + e.name" />
-            </div>
-            <ol class="hbars money">
-              @for (c of tc.rows; track c.division) {
-                <li class="hbar">
-                  <span class="hbar-label">
-                    <a [routerLink]="['/mercado']" [queryParams]="{ o: c.division }">{{ c.name }}</a>
-                    <small>{{ plural(c.contracts, 'contrato', 'contratos') }}</small>
-                  </span>
-                  <span class="hbar-track"><i [style.width.%]="share(c.euros, tc.rows[0].euros)"></i></span>
-                  <span class="hbar-n">{{ eurS(c.euros) }}</span>
-                </li>
-              }
-            </ol>
-          </section>
-        }
-
-        <!-- v1.1 «Porque sem concurso»: a buyer's direct awards by the legal ground it wrote, word for word -->
-        @if (t === 'sem-concurso' && v.noTenderGrounds?.rows?.length) {
-          @let g = v.noTenderGrounds!;
-          <section aria-labelledby="why-title">
-            <div class="section-head">
-              <h2 id="why-title">Porque sem concurso <small>{{ plural(v.directAward?.contracts ?? 0, 'contrato', 'contratos') }} · {{ period() }}</small><vp-info label="Sobre esta lista">O fundamento legal que o comprador indicou no Portal BASE para cada ajuste direto, como o escreveu. Sem contar contratos ao abrigo de acordo-quadro.</vp-info></h2>
-              <vp-src [items]="groundItems(g)" [title]="'Porque sem concurso: ' + e.name" />
-            </div>
-            <ol class="hbars why">
-              @for (r of g.rows; track r.text) {
-                <li class="hbar">
-                  <span class="hbar-label"><span class="ground" [title]="r.text">«{{ r.text }}»</span> <small>{{ eurS(r.euros) }}</small></span>
-                  <span class="hbar-track"><i [style.width.%]="share(r.contracts, g.rows[0].contracts)"></i></span>
-                  <span class="hbar-n">{{ nf(r.contracts) }}</span>
-                </li>
-              }
-            </ol>
-            @if (g.others.contracts) {
-              <ul class="closing"><li>Outros {{ nf(g.others.kinds) }} fundamentos: {{ plural(g.others.contracts, 'contrato', 'contratos') }}, {{ eur(g.others.euros) }}.</li></ul>
+      @if (v.ending?.contracts) {
+        @let en = v.ending!;
+        <section aria-labelledby="end-title">
+          <div class="section-head">
+            <h2 id="end-title">A terminar <small>{{ plural(en.contracts, 'contrato', 'contratos') }} · {{ eurS(en.euros) }}</small><vp-info label="Sobre esta lista">{{ side() === 'supplier' ? 'Contratos que tem e que terminam' : 'Contratos seus que vão terminar' }} (serviços e locações de 5 000 € ou mais), sem contrato seguinte registado. É o fim previsto (data do contrato + prazo), não um concurso aberto. {{ en.rows.length < en.contracts ? 'Os ' + en.rows.length + ' primeiros.' : '' }}</vp-info></h2>
+            <vp-src [items]="endingItems(v)" [title]="'Contratos a terminar: ' + e.name" />
+          </div>
+          <!-- One row per contract (.er): what and with whom, when it ends, the amount, the official page (↗). -->
+          <ol class="er-list">
+            @for (r of en.rows; track r.id) {
+              <li class="er">
+                <span class="er-what">
+                  @if (r.object === 0) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out ours" [title]="r.object || ''"><a class="er-go" [routerLink]="['/contrato', r.id]">{{ r.object || 'Sem objeto publicado' }}</a></b> }
+                  <small>@if (r.other[2]) { <a [routerLink]="['/entidade', r.other[0]]">{{ r.other[1] }}</a> } @else { {{ r.other[1] }} }<span class="er-kind"> · <i class="kind-sq" aria-hidden="true" [style.background]="'var(--kind-' + r.kind + ')'"></i>{{ kindLabel(r.kind) }}</span><span class="er-end"> · termina {{ endShort(r.end) }}</span></small>
+                </span>
+                <span class="er-when">termina {{ endIn(r.end) }}</span>
+                <span class="er-eur">{{ eurS(r.euros) }}</span>
+              </li>
             }
-          </section>
-        }
+          </ol>
+        </section>
+      }
 
-        <!-- Biggest contracts: one .er row each, the modification note under it (v1.2) -->
-        @if (t === 'contratos' && v.biggest.length) {
-          <section aria-labelledby="big-title">
-            <div class="section-head">
-              <h2 id="big-title">Maiores contratos <small>{{ period() }}</small><vp-info label="Sobre esta lista">Por valor.</vp-info></h2>
-              <vp-src [items]="listItems(v)" [title]="'Maiores contratos: ' + e.name" />
-            </div>
+      <!-- The markets (CPV divisions) with most euros: each leads to O meu mercado with that market chosen -->
+      @if (v.topCategories?.rows?.length) {
+        @let tc = v.topCategories!;
+        <section aria-labelledby="cat-title">
+          <div class="section-head">
+            <h2 id="cat-title">Em que mercados <small>{{ plural(tc.count, 'categoria', 'categorias') }} · {{ period() }}</small><vp-info label="Sobre esta lista">Por valor dos contratos de {{ period() }}. Cada linha abre O meu mercado nessa categoria.</vp-info></h2>
+            <vp-src [items]="listItems(v)" [title]="'Mercados: ' + e.name" />
+          </div>
+          <ol class="hbars money">
+            @for (c of tc.rows; track c.division) {
+              <li class="hbar">
+                <span class="hbar-label">
+                  <a [routerLink]="['/mercado']" [queryParams]="{ o: c.division }">{{ c.name }}</a>
+                  <small>{{ plural(c.contracts, 'contrato', 'contratos') }}</small>
+                </span>
+                <span class="hbar-track"><i [style.width.%]="share(c.euros, tc.rows[0].euros)"></i></span>
+                <span class="hbar-n">{{ eurS(c.euros) }}</span>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+
+      <!-- v1.1 «Porque sem concurso»: a buyer's direct awards by the legal ground it wrote, word for word -->
+      @if (v.noTenderGrounds?.rows?.length) {
+        @let g = v.noTenderGrounds!;
+        <section aria-labelledby="why-title">
+          <div class="section-head">
+            <h2 id="why-title">Porque sem concurso <small>{{ plural(v.directAward?.contracts ?? 0, 'contrato', 'contratos') }} · {{ period() }}</small><vp-info label="Sobre esta lista">O fundamento legal que o comprador indicou no Portal BASE para cada ajuste direto, como o escreveu. Sem contar contratos ao abrigo de acordo-quadro.</vp-info></h2>
+            <vp-src [items]="groundItems(g)" [title]="'Porque sem concurso: ' + e.name" />
+          </div>
+          <ol class="hbars why">
+            @for (r of g.rows; track r.text) {
+              <li class="hbar">
+                <span class="hbar-label"><span class="ground" [title]="r.text">«{{ r.text }}»</span> <small>{{ eurS(r.euros) }}</small></span>
+                <span class="hbar-track"><i [style.width.%]="share(r.contracts, g.rows[0].contracts)"></i></span>
+                <span class="hbar-n">{{ nf(r.contracts) }}</span>
+              </li>
+            }
+          </ol>
+          @if (g.others.contracts) {
+            <ul class="closing"><li>Outros {{ nf(g.others.kinds) }} fundamentos: {{ plural(g.others.contracts, 'contrato', 'contratos') }}, {{ eur(g.others.euros) }}.</li></ul>
+          }
+        </section>
+      }
+
+      <!-- Biggest contracts: one .er row each, the modification note under it (v1.2) -->
+      @if (v.biggest.length) {
+        <section aria-labelledby="big-title">
+          <div class="section-head">
+            <h2 id="big-title">Maiores contratos <small>{{ period() }}</small><vp-info label="Sobre esta lista">Por valor.</vp-info></h2>
+            <vp-src [items]="listItems(v)" [title]="'Maiores contratos: ' + e.name" />
+          </div>
+          <ol class="er-list">
+            @for (b of v.biggest; track b.id) {
+              <li class="er">
+                <span class="er-what">
+                  @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out" [title]="b.object || ''"><a class="er-go" [href]="b.url" target="_blank" rel="noopener">{{ b.object || 'Sem objeto publicado' }}<span class="sr-only"> (página oficial, abre noutro separador)</span></a></b> }
+                  <small>@if (linkOf(b.counterpart); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(b.counterpart) }}</a> } @else { <span [class.quiet]="b.counterpart.removed">{{ nameOf(b.counterpart) }}</span> }@if (coSuppliers(b); as co) { {{ co }} }</small>
+                  <ng-container [ngTemplateOutlet]="erMore" [ngTemplateOutletContext]="{ $implicit: b }" />
+                  @if (b.modifications; as m) { <span class="mod">{{ modText(b) }}</span> }
+                </span>
+                <span class="er-when">@if (b.date) { {{ date(b.date) }} } <small>{{ b.procedure }}</small></span>
+                <span class="er-eur">{{ eur(b.euros) }}</span>
+              </li>
+            }
+          </ol>
+          @if (modCount(v); as n) {
+            <p class="section-note">{{ n }} de {{ v.biggest.length }} contratos desta lista têm modificação publicada.</p>
+          }
+        </section>
+      }
+
+      <!-- Contracts that ended by resolution, revocation, annulment or a refused visa: counted by the official term, the biggest listed -->
+      @if (v.terminated?.contracts) {
+        @let te = v.terminated!;
+        <section aria-labelledby="ended-title">
+          <div class="section-head">
+            <h2 id="ended-title">Resolvidos ou anulados <small>{{ plural(te.contracts, 'contrato', 'contratos') }} · {{ period() }}</small><vp-info label="Sobre esta lista">Contratos cujo fim, segundo o Portal BASE, foi a resolução, a revogação, a anulação ou a recusa de visto do Tribunal de Contas, com o termo oficial. Não diz porquê nem por iniciativa de quem.</vp-info></h2>
+            <vp-src [items]="terminatedItems(te)" [title]="'Resolvidos ou anulados: ' + e.name" />
+          </div>
+          <p class="section-note">Segundo o Portal BASE. Não diz porquê nem por iniciativa de quem.</p>
+          <ul class="closing">
+            @for (x of te.terms; track x.term) { <li>«{{ x.term }}»: {{ plural(x.contracts, 'contrato', 'contratos') }}, {{ eurS(x.euros) }}.</li> }
+          </ul>
+          @if (te.rows.length) {
             <ol class="er-list">
-              @for (b of v.biggest; track b.id) {
+              @for (b of te.rows; track b.id) {
                 <li class="er">
                   <span class="er-what">
-                    @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="b.object || ''">{{ b.object || 'Sem objeto publicado' }}</b> }
-                    <small>@if (linkOf(b.counterpart); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(b.counterpart) }}</a> } @else { <span [class.quiet]="b.counterpart.removed">{{ nameOf(b.counterpart) }}</span> }@if (coSuppliers(b); as co) { {{ co }} }</small>
+                    @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out" [title]="b.object || ''"><a class="er-go" [href]="b.url" target="_blank" rel="noopener">{{ b.object || 'Sem objeto publicado' }}<span class="sr-only"> (página oficial, abre noutro separador)</span></a></b> }
+                    <small>@if (linkOf(b.counterpart); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(b.counterpart) }}</a> } @else { <span [class.quiet]="b.counterpart.removed">{{ nameOf(b.counterpart) }}</span> } · {{ b.ended }}</small>
                     <ng-container [ngTemplateOutlet]="erMore" [ngTemplateOutletContext]="{ $implicit: b }" />
-                    @if (b.modifications; as m) { <span class="mod">{{ modText(b) }}</span> }
                   </span>
                   <span class="er-when">@if (b.date) { {{ date(b.date) }} } <small>{{ b.procedure }}</small></span>
                   <span class="er-eur">{{ eur(b.euros) }}</span>
-                  <a class="er-base" [href]="b.url" target="_blank" rel="noopener" title="Ver no Portal BASE">↗<span class="sr-only">Ver no Portal BASE (página oficial, abre noutro separador)</span></a>
                 </li>
               }
             </ol>
-            @if (modCount(v); as n) {
-              <p class="section-note">{{ n }} de {{ v.biggest.length }} contratos desta lista têm modificação publicada.</p>
-            }
-          </section>
-        }
+            @if (te.rows.length < te.contracts) { <p class="section-note">Os {{ te.rows.length }} de maior valor em que todas as partes são empresas ou organismos.</p> }
+          }
+        </section>
+      }
 
-        <!-- Contracts that ended by resolution, revocation, annulment or a refused visa: counted by the official term, the biggest listed -->
-        @if (t === 'terminados' && v.terminated?.contracts) {
-          @let te = v.terminated!;
-          <section aria-labelledby="ended-title">
-            <div class="section-head">
-              <h2 id="ended-title">Resolvidos ou anulados <small>{{ plural(te.contracts, 'contrato', 'contratos') }} · {{ period() }}</small><vp-info label="Sobre esta lista">Contratos cujo fim, segundo o Portal BASE, foi a resolução, a revogação, a anulação ou a recusa de visto do Tribunal de Contas, com o termo oficial. Não diz porquê nem por iniciativa de quem.</vp-info></h2>
-              <vp-src [items]="terminatedItems(te)" [title]="'Resolvidos ou anulados: ' + e.name" />
-            </div>
-            <p class="section-note">Segundo o Portal BASE. Não diz porquê nem por iniciativa de quem.</p>
-            <ul class="closing">
-              @for (x of te.terms; track x.term) { <li>«{{ x.term }}»: {{ plural(x.contracts, 'contrato', 'contratos') }}, {{ eurS(x.euros) }}.</li> }
-            </ul>
-            @if (te.rows.length) {
-              <ol class="er-list">
-                @for (b of te.rows; track b.id) {
-                  <li class="er">
-                    <span class="er-what">
-                      @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b [title]="b.object || ''">{{ b.object || 'Sem objeto publicado' }}</b> }
-                      <small>@if (linkOf(b.counterpart); as n) { <a [routerLink]="['/entidade', n]">{{ nameOf(b.counterpart) }}</a> } @else { <span [class.quiet]="b.counterpart.removed">{{ nameOf(b.counterpart) }}</span> } · {{ b.ended }}</small>
-                      <ng-container [ngTemplateOutlet]="erMore" [ngTemplateOutletContext]="{ $implicit: b }" />
-                    </span>
-                    <span class="er-when">@if (b.date) { {{ date(b.date) }} } <small>{{ b.procedure }}</small></span>
-                    <span class="er-eur">{{ eur(b.euros) }}</span>
-                    <a class="er-base" [href]="b.url" target="_blank" rel="noopener" title="Ver no Portal BASE">↗<span class="sr-only">Ver no Portal BASE (página oficial, abre noutro separador)</span></a>
-                  </li>
-                }
-              </ol>
-              @if (te.rows.length < te.contracts) { <p class="section-note">Os {{ te.rows.length }} de maior valor em que todas as partes são empresas ou organismos.</p> }
-            }
-          </section>
-        }
-
-        <!-- D4: the EU money this NIF received (PRR, PT2030), the same whichever side is shown -->
-        @if (t === 'fundos' && e.funds; as fu) { <ng-container [ngTemplateOutlet]="fundsTpl" [ngTemplateOutletContext]="{ $implicit: fu, e: e }" /> }
-      </div>
+      <!-- D4: the EU money this NIF received (PRR, PT2030), the same whichever side is shown -->
+      @if (!fundsOnly() && e.funds; as fu) { <ng-container [ngTemplateOutlet]="fundsTpl" [ngTemplateOutletContext]="{ $implicit: fu, e: e }" /> }
     }
-  }
+
+  <vp-l3-related [links]="related()" />
 
   <footer class="foot">
     @if (dataDay(); as day) {
@@ -258,6 +232,7 @@
     <div class="block">
       <h2>Descarregar</h2>
       <button type="button" class="btn" (click)="download()">Descarregar JSON</button>
+      @if (view()) { <button type="button" class="btn" (click)="csv()">Folha de cálculo (CSV)</button> }
     </div>
 
     <p class="small">Pode pedir a remoção desta página: escreva-nos em <a [href]="'mailto:' + contact">{{ contact }}</a>. <a routerLink="/privacidade">Privacidade</a></p>
@@ -284,6 +259,7 @@
     </div>
     }
   </footer>
+  </vp-l3-page>
 } @else if (notFound()) {
   <vp-not-found />
 } @else {

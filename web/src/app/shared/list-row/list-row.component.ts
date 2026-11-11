@@ -4,7 +4,7 @@ import { OrgChipComponent } from '../../core/org-chip.component';
 import { ThemeChipComponent } from '../../core/theme-chip.component';
 import { VoteBarComponent } from '../../features/votes/vote-bar.component';
 import { ptDate } from '../../features/votes/vote-receipts';
-import { ListRow, cutTitle } from './list-row';
+import { ListRow, cutTitle, rowToggles } from './list-row';
 import { ListRowOpenComponent } from './list-row-open.component';
 
 /**
@@ -25,13 +25,15 @@ import { ListRowOpenComponent } from './list-row-open.component';
         <div class="lr-date">@if (r.date) { <b>{{ day() }}</b><span>{{ year() }}</span> }</div>
         <div class="lr-main">
           <div class="lr-kick"><b>@if (r.kicker.idTitle) { <abbr [title]="r.kicker.idTitle">{{ r.kicker.id }}</abbr> } @else { {{ r.kicker.id }} }</b>@for (p of r.kicker.parts; track $index) { · {{ p }} }@if (r.kicker.flag) { · <span class="lflag">{{ r.kicker.flag }}</span> }@if (r.date) { <span class="lr-pdate"> · <span class="nw">{{ ptDate(r.date) }}</span></span> }</div>
-          <p class="lr-t"><a class="ltitle" [routerLink]="r.link">{{ title() }}</a>@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
+          <p class="lr-t">@if (r.link) { <a class="ltitle" [routerLink]="r.link">{{ title() }}</a> } @else { <span class="ltitle">{{ title() }}</span> }@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
                 [attr.aria-label]="(open() ? 'Fechar: ' : 'Abrir: ') + r.title" (click)="toggle.emit()"></button></p>
           @if (r.sub && !open()) { <p class="lr-sub">{{ r.sub }}</p> }
-          <div class="lr-chip">
-            @if (r.label.kind === 'theme') { <vp-theme-chip [committee]="r.label.committee" [ended]="r.label.ended" [link]="false" [showCommittee]="false" /> }
-            @else { <vp-org-chip [category]="r.label.category" /> }
-          </div>
+          @if (r.label; as l) {
+            <div class="lr-chip">
+              @if (l.kind === 'theme') { <vp-theme-chip [committee]="l.committee" [ended]="l.ended" [link]="false" [showCommittee]="false" /> }
+              @else { <vp-org-chip [category]="l.category" /> }
+            </div>
+          }
         </div>
         <div class="lnum">
           @switch (r.num.kind) {
@@ -46,6 +48,7 @@ import { ListRowOpenComponent } from './list-row-open.component';
             }
             @case ('count') { <b [class.zero]="!r.num.n">{{ r.num.n }}</b><small>{{ r.num.n === 1 ? r.num.one : r.num.many }}</small> }
             @case ('days') { <b class="go">{{ r.num.n }}</b><small>{{ r.num.n === 1 ? 'dia para opinar' : 'dias para opinar' }}</small> }
+            @case ('result') { <b class="sm" [class]="r.num.tone">{{ r.num.text }}</b> }
             @case ('money') { <b class="sm">{{ r.num.text }}</b><small>{{ r.num.label }}</small> }
             @case ('people') { <b>{{ r.num.n }}</b><small>{{ r.num.n === 1 ? 'pessoa' : 'pessoas' }}@if (r.num.fte != null) { · {{ fte(r.num.fte) }} ETI }</small> }
           }
@@ -77,6 +80,6 @@ export class ListRowComponent {
 
   /** A click on the row toggles it, unless it landed on a link or a button (those do their own thing). */
   head(e: MouseEvent): void {
-    if (!(e.target as HTMLElement).closest('a, button')) this.toggle.emit();
+    if (rowToggles(e)) this.toggle.emit();
   }
 }

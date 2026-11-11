@@ -20,7 +20,7 @@ import { PRIVACY_CONTACT } from './privacy.contact';
       <summary><h2>O que contamos, e para quê</h2></summary>
       <p>Para saber que páginas são úteis, contamos acontecimentos simples. De cada um guardamos apenas:</p>
       <ul>
-        <li>o nome do acontecimento: <i>view</i> (página vista), <i>search</i> (pesquisa), <i>download</i> (JSON descarregado), <i>feedback</i> (mensagem enviada) ou <i>claim</i> (clique em «É a sua empresa?»);</li>
+        <li>o nome do acontecimento: <i>view</i> (página vista), <i>search</i> (pesquisa), <i>download</i> (ficheiro descarregado: JSON ou CSV), <i>feedback</i> (mensagem enviada) ou <i>claim</i> (clique em «É a sua empresa?»);</li>
         <li>o caminho da página (por exemplo, <code>/entidade/…</code>);</li>
         <li>o dia (sem hora).</li>
       </ul>

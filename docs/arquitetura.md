@@ -48,7 +48,7 @@ Three rules hold across all of it:
 | `lib/official.mjs` | – | Finds the current legislature on parlamento.pt (never hard-coded), downloads with retry (a refused or timed-out connection, 403/408/429/5xx, or parlamento.pt's "Caminho não encontrado" outage page after every retry = "unreachable", exit 4; a host that refused everything is not asked again for 3 min). An unreachable source falls back to the copy the published data cites (`fetchOrKept`: only from local raw/, checked by SHA-256), the same copy for every script of the run; on CI there is no raw/, so the step fails and run.mjs keeps its published data. Keeps an untouched copy named by its fingerprint, records the receipt and keys every `source` reference to it |
 | `parties.mjs` | `parties.json`, `logos/` | Tribunal Constitucional party register joined with Parliament's groups, deputies and leaders |
 | `votes.mjs` (+ `lib/activity.mjs`, `lib/stages.mjs`, `lib/initiative-links.mjs`) | `votes.json`, `activity.json`, `percurso.json` | Every first-reading vote; each group's initiatives, approval and agreement; each initiative's stage (short form on every vote and initiative) and its whole route (`percurso.json`, ~105 KB gzipped, read only by `/iniciativa/:id` and `/votacao/:id`: plenary and committee votes, rapporteurs, joint initiatives). Committee votes live only there: votes.json and activity.json never read them. A committee vote line with a code we do not know: shown without positions, one `unreadable` flag. Initiatives the rules cannot read are left out with `unreadable`; over 1% (min 10) stops the run. A phase name the stage rule does not know: one `unreadable` flag per name, the phase shown without a stage |
-| `deputies-activity.mjs` | `deputados/<id>.json`, `deputados/shared.json` | Each deputy's initiatives, questions, speeches, roles |
+| `deputies-activity.mjs` | `deputados/<id>.json`, `deputados/shared.json` (2.6 MB: also each initiative's vote and committee, copied from `votes.json` / `activity.json` of the run, `lib/deputies-shared.mjs`), `deputados/perguntas-documentos.json` | Each deputy's initiatives, questions, speeches, roles; the deputy page needs neither `votes.json` nor `activity.json` |
 | `glossary.mjs` | `glossary.json` | The official AR glossary, word for word; stops under 100 definitions |
 | `influence.mjs` (+ `lib/influence.mjs`) | `influencia.json` | Influência: committee hearings and audiences (AR Atividades), opinions requested and received and public consultations (Iniciativas); joined only on official ids; optional step, over 20 unreadable records stops it |
 | `eu-register.mjs` (+ `lib/influence.mjs`) | `registo-ue.json` | The EU Transparency Register's Portuguese organisations; individuals and personal fields dropped by rule; optional step, stops under 150 rows or on a count mismatch |
@@ -151,6 +151,13 @@ the generic site text and no canonical tag. Cloudflare's Free plan takes 20,000 
 19,500** (`FILE_LIMIT`); on Paid, raise `ENTITY_PAGES` toward every entity. It also writes `/llms.txt` (what Relator is, how
 to cite it). Tests: `tools/test/prerender.test.mjs`.
 
+**Build-time slices (`tools/slices.mjs`, WP1).** The web build (`ng build && sitemap && slices && prerender`) cuts three small files out of big ones, into the build output only (nothing committed): `data/sources.json` (68 KB: the `sources[]` of the 14 files the Fontes tab lists, each id once; the tab reads this instead of the files), `data/resumos/<00-63>.json` and `derived/agenda/onde/<00-99>.json` (contract id → agenda shard). `ng serve` has none of them, so every reader falls back to the big file on a 404. 165 more files count against `prerender.mjs`'s `FILE_LIMIT`. Tested in `tools/test/slices.test.mjs`. **The check of the result is `npm run smoke`** (`tools/test/e2e/smoke.mjs`, by hand, see `tools/README.md`): 43 routes at 390 and 1280 px plus the JSON bytes per screen against a budget.
+
+**Resumos per shard.** The AI summaries (`data/resumos.json`, 6 MB) are not read whole by the pages: `tools/slices.mjs` cuts them in the web build into `data/resumos/<NN>.json` (NN = initiative id % 64), and `ResumosService.for$(iniId)` fetches only that shard (about 90 KB), cached per shard. A shard carries only the `sources` its own items cite (one receipt per text), not all 2,230: with all of them each shard was 2.2 MB. `ng serve` has no shards, so a 404 falls back to the full file.
+
+**What a screen loads first (WP10).** Three screens fetch their big file only when it is needed. **/procurar**: `parties.json` only; `votes.json` (4.7 MB) and `deputies.json` come on the reader's own focus of the field, a first character or a chosen theme (the automatic focus on arrival does not count); the company index, `tutelas.json` and `influencia.json` still wait for 3 characters or a NIF. **/seguir**: the company-name index (~1 MB) is fetched only when a followed entity has a contract published after the last visit; with no follows it is never requested. **/entidades**: the 40 KB head (`entidades-top.json`) paints the page; `entidades-lista.json` (5 MB) follows only on a search or filter, on «Ver mais» past the head's rows, or when the CSV asks (`wantFull`). **CSV (WP12).** `web/src/app/core/csv.ts` builds every spreadsheet (BOM, `;`, `
+`, quoted cells, decimal comma) and is pure, so `tools/test/csv.test.mjs` tests it under Node; the five screens (`painel`, `ministerios`, `categorias`, `municipios`, `entidades`, `entity`, `budget`) only map their filtered rows to columns and hand over their `sources[]`. The Agenda's rules file (`painel/agenda.rules.ts`) keeps its column list and the `.ics`. Measured by `npm run smoke`: procurar before typing 0.12 MB, entidades before any filter 0.23 MB.
+
 ### Design rules
 
 The site must look the same everywhere. **The design system is owned by [`design.md`](design.md)**: principles,
@@ -195,7 +202,7 @@ are its short summary. Where they differ, design.md wins.
     sliding to the next. Each section opens on its landing page (`/parlamento`, `/dinheiro`: `.hub-cards`), one
     big card per screen with its number and a small chart from real data (`vp-mini-viz`), never decoration.
 17. **Key numbers:** `.strip` — big number, short label, sources; 2 × 2 on a phone.
-18. **Boxes only where they mean something:** the filter panel, an opened list, a pop-up (`.panel`).
+18. **Boxes only where they mean something:** the filter panel, a pop-up (an opened row is an `.od` on the row's band, never a box) (`.panel`).
 19. **Weekly charts:** `.wk-*` — vertical bars, rounded tops, the newest column darker; on a phone every other date.
     Every other bar chart is built the same way (HTML bars, the site's green and grey): `vp-chart-bars` for grouped
     columns, `vp-bar-list` for one value per category, `.hbars` / `.rank-list` for lists. A table of numbers is a
@@ -224,11 +231,9 @@ are its short summary. Where they differ, design.md wins.
     `.ask` (the question in green, its answer in one line); a figure inside it is a `.fig-row` (name, number, sentence, small
     chart, chevron); three levels since 9 Nov 2026: the row opens in place, one at a time, in the address (`?figura=`), to the
     reading, the number and the data day (`.od`), and leads to the figure's own page (`/concorrencia/:id`) with the whole chart. The Barómetro is three questions, not a wall of cards. A section landing page (`/parlamento`, `/dinheiro`) stays cards only.
-25. **A list row that opens in place:** `button.rank-row` with `aria-expanded`; the opened part is a `.panel`, and the
-    opened row and the list's lens are in the address (`?abrir=`, `?ver=`). Everything opened in place also has its own page.
-    The one exception is `vp-list-row` (the seven lists of design.md §7.3: Votações, Iniciativas, Leis, Em discussão, Audições, Audiências, Registo UE): a table row whose head is a `div` (it holds a
-    link to our page, so it cannot be a button) with a chevron `button[aria-expanded]` as the keyboard's way in; a click elsewhere on the head
-    toggles it too. The rows sit in an `ol.lrows`. One `ListRow` model (`shared/list-row/list-row.ts`) and **one pure adapter per list** (`*-row.ts`) feed it; the row and its opened part read nothing else. Only one row is open (`?abrir=`), and each has its own page.
+25. **A list row that opens in place:** the shell `li[vp-orow]` (shared/orow, with `vp-orow-name` for the name and the chevron right after it) or, for the seven Parliament lists, `vp-list-row`; the head is a `div` (it may hold a link to our page, so it cannot be a button) with a chevron `button[aria-expanded]` as the keyboard's way in. The opened part is an `.od` on the row's own band, never a boxed `.panel`. The opened row and the list's lens are in the address (`?abrir=`, `?ver=`; named exceptions `?area=`, `?parte=`, `?figura=`; the amendments and `vp-bar-list` keep theirs local). Everything opened in place also has its own page, except Plenário, Orçamento parts and the amendments.
+    For `vp-list-row` a click elsewhere on the head toggles it too. The rows sit in an `ol.lrows`. One `ListRow` model (`shared/list-row/list-row.ts`) and **one pure adapter per list** (`*-row.ts`) feed it; the row and its opened part read nothing else. Only one row is open (`?abrir=`), and each has its own page.
+    Accessibility of the lists (design.md §12): the count line is a polite live region, the phone filter sheet moves focus in and back (`vp-filter-sheet`, or `sheetFocus()` in `shared/sheet-focus.ts` for the two lists that draw their own sheet), and `npm run smoke` checks names, ids, one `h1` and aria targets on every route.
 26. **Few words.** A number carries a label of a few words; the sentence that explains it sits behind a click (a fold,
     a row that opens, a `<details>`), never above the number. An intro is one line.
 27. **The picture first, the list on demand (Dinheiro).** Every Dinheiro screen opens with an **answer** (a sentence computed from the
@@ -253,13 +258,15 @@ are its short summary. Where they differ, design.md wins.
     **Finanças detail pages:** `/entidade/:nif`, and since 9 Nov 2026 an Orçamento area (`/orcamento/area/:code?ano=`, `features/budget/budget-area.component.ts`, its numbers shared with the opened row through `budget-area.util.ts`; the parts' years come from `budget.json` `groupMoney.history`), a Barómetro figure (`/concorrencia/:id`, all the figure's
     tabs, sources and Incorporar) and a contract ending (`/contrato/:id?d=<district>`, `features/contrato/`: the contract, who
     buys and holds it with `agenda/perfis.json`, then this buyer's other contracts ending, this buyer with this holder, and similar
-    contracts of other buyers, all from the district's `agenda/<slug>.json`; without `?d=`, or not found there, it tries
-    `sem-local`, `portugal` and `distrito-nao-determinado`, which hold the contracts the national list has no district for).
+    contracts of other buyers, all from the district's `agenda/<slug>.json`; without `?d=`, or not found there, `derived/agenda/onde/<last two digits of the id>.json`
+    (built by `slices.mjs`, a few KB) names the district file, so every Agenda contract opens at `/contrato/:id`; last, it tries
+    `sem-local`, `portugal` and `distrito-nao-determinado`, which hold the contracts the national list has no district for. Not in
+    the sitemap and not prerendered: the 20,000-file cap).
     A category, a ministry and a município open in place only; their old addresses (`/categoria/:cpv`, `/municipio/:nif`,
     `/ministerios`, `/categorias`, `/empresas`, `/municipios`, `/agenda`) redirect to the open row, and `/barometro/b1` to
     `/concorrencia/b1`. The sitemap lists the four pages and the prerendered `/entidade/:nif` only: no HTML is written for the
     figure and contract pages (this replaces rule 20's "own page" and rule 25's "also has its own page" for Finanças). The Agenda is Oportunidades' list: with a district chosen it lists every
-    contract of that district, with CSV and `.ics`.
+    contract of that district, with CSV (also on a phone) and `.ics`.
 
 ---
 
