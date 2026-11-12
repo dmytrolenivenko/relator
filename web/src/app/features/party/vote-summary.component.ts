@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Vote } from '../../core/models/vote.models';
+import { VoteSummaryData } from '../../core/models/vote.models';
 import { RouterLink } from '@angular/router';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { ptDate } from '../votes/vote-receipts';
@@ -27,7 +27,7 @@ import { ptDate } from '../votes/vote-receipts';
         <a class="open" [routerLink]="['/votacao', v.id]">Ver a votação ›</a>
       </div>
       @if ((!v.unanimous || v.conflict) && v.vote.positions) {
-        <vp-vote-bar [vote]="v" [parties]="parties()" [highlight]="highlight()" />
+        <vp-vote-bar [positions]="v.vote.positions" [parties]="parties()" [highlight]="highlight()" />
       }
     }
   `,
@@ -39,7 +39,7 @@ import { ptDate } from '../votes/vote-receipts';
   `
 })
 export class VoteSummaryComponent {
-  readonly vote = input.required<Vote>();
+  readonly vote = input.required<VoteSummaryData>();
   readonly parties = input.required<string[]>();
   /** The group whose page this is. */
   readonly highlight = input<string>();

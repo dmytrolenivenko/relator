@@ -13,8 +13,11 @@ out-tsc/
 .vscode/
 # Local
 *.log
-# Raw official files (downloaded by tools/, never committed)
-web/public/data/raw/
+# Raw official files (downloaded by tools/, not committed, except the one below)
+web/public/data/raw/*
+# Except the Tribunal Constitucional party register (60 KB): its site refuses GitHub runners, and the daily job reads this
+# copy when that happens (fetchOrKept). run.mjs prunes old versions, so only the one the published data cites stays.
+!web/public/data/raw/*-tc-partidos.html
 # Derived pages and figures (tools/derived.mjs): built at deploy, never committed
 web/public/derived/
 web/public/derived.next/
@@ -26,8 +29,6 @@ web/public/derived.next/
 .data-flags.md
 .data-skipped.md
 .data-changes.md
-# The autofix job's work folder (tools/autofix.mjs): prompt, gate report, a copy of the data
-.autofix/
 # Secrets (R2 keys etc.) live only in environment variables, never in the repo
 .env
 .env.*

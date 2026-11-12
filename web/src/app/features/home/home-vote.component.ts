@@ -1,7 +1,10 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AnalyticsService } from '../../core/analytics.service';
+import { freshDeck, newSince } from '../../core/deck-rules';
 import { Position, Vote } from '../../core/models/vote.models';
 import { partyColor } from '../../core/party-colors';
+import { RegistoService } from '../../core/registo.service';
 import { ptDate } from '../votes/vote-receipts';
 
 /** The three answers the card offers; the official file's other marks (X, M) are never a party's choice to match. */
@@ -10,11 +13,16 @@ const ANSWERS: { pos: Position; label: string }[] = [
 ];
 /** Long official titles ("Altera o Decreto-Lei n.º…") make a poor first question: the card prefers votes up to this length. */
 const SHORT_TITLE = 170;
+/** The only thing this card stores besides the record: the day of the last answer (docs/funcionalidades.md 1.34). */
+const VISTO_KEY = 'relator.votaTu.visto';
+const today = (): string => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; };
 
 /**
  * The home's first question: one real first-reading vote, title only (no author), three answers. Answering shows how
  * many seats voted the same way and which parties, and tells the hemicycle next to it which parties to keep lit.
- * Votes come from summary.json (the newest, not unanimous, positions known); "Próxima" walks through them.
+ * Votes come from summary.json (the 10 newest contested ones); "Próxima" walks through them. Each answer is written to the reader's
+ * voting record in this browser (RegistoService, via 'dia'), and the deck holds only the laws not answered yet. Nothing is sent but
+ * the counts `start:dia` and `finish:dia`.
  */
 @Component({
   selector: 'vp-home-vote',
@@ -24,6 +32,7 @@ const SHORT_TITLE = 170;
     @if (vote(); as v) {
       <div class="card" [class.done]="answer()">
         <p class="meta"><span>Votada a {{ date(v.dates.generalidade) }}</span><span>{{ i() + 1 }} de {{ pool().length }}</span></p>
+        @if (news() && !answer() && i() === 0) { <p class="news">{{ news() }} {{ news() === 1 ? 'nova' : 'novas' }} desde {{ date(visto!) }}</p> }
         <p class="t">{{ v.title.value.trim() }}</p>
         @if (answer(); as a) {
           <div class="out" aria-live="polite">
@@ -35,7 +44,7 @@ const SHORT_TITLE = 170;
               }
             </div>
             <div class="nx">
-              <button type="button" class="b wh" (click)="next()">Próxima lei ›</button>
+              <button type="button" class="b wh" (click)="next()">{{ i() + 1 >= pool().length ? 'Terminar' : 'Próxima lei ›' }}</button>
               <a class="b ghost" [routerLink]="['/votacao', v.id]">Ver a votação</a>
             </div>
           </div>
@@ -45,12 +54,20 @@ const SHORT_TITLE = 170;
           </div>
         }
       </div>
+    } @else if (votes().length) {
+      <div class="card end">
+        <p class="t">Já votaste nas leis mais recentes.</p>
+        <p class="sm">Volta quando houver novas votações, ou faz o percurso: 15 minutos, leis reais.</p>
+        <div class="nx"><a class="b wh" routerLink="/vota-tu" [queryParams]="{ jogo: 'percurso' }">Fazer o percurso</a></div>
+      </div>
     }
   `,
   styles: `
     :host { display: block; min-width: 0; }
     /* The question in the game's green, next to the seats: the law on top, the three answers below; the result replaces them. */
     .card { display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; height: 100%; padding: 28px; border-radius: 20px; color: #fff; background: linear-gradient(160deg, var(--game), var(--game-2)); }
+    .news { margin: -6px 0 0; font-size: 12.5px; opacity: .85; }
+    .end .nx { margin-top: auto; }
     .meta { display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 13.5px; opacity: .78; }
     .t { margin: 0; font-size: 26px; font-weight: 700; line-height: 1.25; text-wrap: pretty; }
     /* Answers and result sit at the foot of the card. */
@@ -101,13 +118,23 @@ export class HomeVoteComponent {
   readonly date = ptDate;
 
   /** Votes worth asking: positions known, not unanimous, counted once; short titles first. */
+  private readonly registo = inject(RegistoService);
+  private readonly analytics = inject(AnalyticsService);
+  /** What the reader had answered when the page opened: the deck is fixed for the visit (an answer must not reshuffle the card under their finger). */
+  private readonly answeredAtStart = { ...this.registo.votes() };
+  /** The day of the last answer given here (kept in this browser only); "novas desde…" counts votes after it. */
+  readonly visto = (() => { try { return localStorage.getItem(VISTO_KEY); } catch { return null; } })();
   readonly pool = computed(() => {
     const ok = this.votes().filter(v => v.vote.positions && !v.unanimous && !v.duplicateOf);
-    const short = ok.filter(v => v.title.value.length <= SHORT_TITLE);
-    return short.length >= 3 ? short : ok;
+    // Short titles first (a long one makes a poor first question), none left out for good.
+    const ordered = [...ok.filter(v => v.title.value.length <= SHORT_TITLE), ...ok.filter(v => v.title.value.length > SHORT_TITLE)];
+    return freshDeck(ordered, this.answeredAtStart);
   });
+  readonly news = computed(() => newSince(this.pool().map(v => v.dates.generalidade ?? ''), this.visto));
   readonly i = signal(0);
-  readonly vote = computed(() => this.pool()[this.i()] ?? null);
+  private readonly done = signal(false);
+  private started = false;
+  readonly vote = computed(() => this.done() ? null : this.pool()[this.i()] ?? null);
   readonly answer = signal<Position | null>(null);
 
   /** Parties whose position was the reader's, in the file's order. */
@@ -124,6 +151,12 @@ export class HomeVoteComponent {
   }
 
   pick(a: Position): void {
+    const v = this.vote();
+    if (v) {
+      this.registo.recordMany([{ id: v.id, a, pos: v.vote.positions as Record<string, string | null> }], 'dia');
+      if (!this.started) { this.started = true; this.analytics.event('game', { g: 'start:dia' }); try { localStorage.setItem(VISTO_KEY, today()); } catch { /* blocked: not remembered */ } }
+      if (this.i() + 1 >= this.pool().length) this.analytics.event('game', { g: 'finish:dia' });
+    }
     this.answer.set(a);
     this.matched.emit(this.same());
   }
@@ -131,6 +164,7 @@ export class HomeVoteComponent {
   next(): void {
     this.answer.set(null);
     this.matched.emit(null);
-    this.i.update(i => (i + 1) % Math.max(1, this.pool().length));
+    if (this.i() + 1 >= this.pool().length) this.done.set(true);
+    else this.i.update(i => i + 1);
   }
 }

@@ -2,7 +2,6 @@ import { Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CategoriasFile, CategoryParty } from '../../core/models/derived.models';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { ClampDirective } from '../../core/clamp.directive';
 import { nf, ptDate, yearLabel } from '../barometro/barometro.util';
 import { Market, Nation, answers, categoryReceipts } from './categoria.util';
 import { BASE_URL, eurS } from './fin-format';
@@ -16,7 +15,7 @@ import { BASE_URL, eurS } from './fin-format';
 @Component({
   selector: 'vp-category-detail',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, ClampDirective],
+  imports: [RouterLink, SourceChipComponent],
   template: `
     @let m = market();
     <!-- Year by year: the money and how much of it was without a tender (was the category's own page, now here). -->
@@ -55,16 +54,15 @@ import { BASE_URL, eurS } from './fin-format';
             <vp-src [items]="receipts(['top'], side.title, nf(side.list.length) + ' nomes')" [title]="side.title + ' em ' + m.name" />
           </div>
           @if (side.list.length) {
-            <ol class="rank-list">
-              @for (p of side.list.slice(0, cap(side.key, side.list.length)); track p.nif; let i = $index) {
-                <li class="rank-row">
-                  <span class="rank-pos">{{ i + 1 }}</span>
-                  <span class="rank-who">
-                    @if (p.linked) { <a class="rank-name" [routerLink]="['/entidade', p.nif]">{{ p.name }}</a> } @else { <span class="rank-name">{{ p.name }}</span> }
-                    <span class="rank-meta">{{ nf(p.contracts ?? 0) }} {{ p.contracts === 1 ? 'contrato' : 'contratos' }}</span>
+            <!-- Names by amount, largest first (docs/design.md §7.3 .er): a name with a page of ours ends in ›, one without is plain text. -->
+            <ol class="er-list">
+              @for (p of side.list.slice(0, cap(side.key, side.list.length)); track p.nif) {
+                <li class="er er-2">
+                  <span class="er-what">
+                    @if (p.linked) { <b class="out ours"><a class="er-go" [routerLink]="['/entidade', p.nif]">{{ p.name }}</a></b> } @else { <b>{{ p.name }}</b> }
+                    <small>{{ nf(p.contracts ?? 0) }} {{ p.contracts === 1 ? 'contrato' : 'contratos' }}</small>
                   </span>
-                  <span class="rank-bar"><i data-grow="x" [style.width.%]="100 * (p.euros ?? 0) / side.max"></i></span>
-                  <span class="rank-value sm">{{ eur(p.euros ?? 0) }}</span>
+                  <span class="er-eur">{{ eur(p.euros ?? 0) }}</span>
                 </li>
               }
             </ol>
@@ -83,24 +81,22 @@ import { BASE_URL, eurS } from './fin-format';
           <h3 [id]="'h-big-' + m.code">Maiores contratos</h3>
           <vp-src [items]="receipts(['biggest'], 'Maiores contratos', nf(biggest().length))" [title]="'Maiores contratos em ' + m.name" />
         </div>
-        <!-- The biggest contracts as bars by amount: the object (one line, the whole text on tap) opens the contract on the Portal BASE, the names open their pages. -->
-        <ol class="rank-list big">
-          @for (b of biggest(); track b.id; let i = $index) {
-            <li class="rank-row">
-              <span class="rank-pos">{{ i + 1 }}</span>
-              <span class="rank-who">
-                <a class="rank-name obj" [class.clamp-3]="!unclamped().has(b.id)" [href]="baseUrl(b.id)" target="_blank" rel="noopener" [title]="b.object ?? ''" (vpClamp)="setOverflow(b.id, $event)">{{ b.object ?? (b.objectOmitted ? 'Objeto omitido: pode conter dados pessoais' : 'Sem objeto indicado') }} ↗</a>
-                <span class="rank-meta">
+        <!-- The biggest contracts (.er, as on Entidade): the object opens the contract on the Portal BASE (↗), the names open their pages (›). -->
+        <ol class="er-list">
+          @for (b of biggest(); track b.id) {
+            <li class="er er-2">
+              <span class="er-what">
+                @if (b.objectOmitted) { <b class="omitted">Objeto omitido (dados pessoais)</b> } @else { <b class="out" [title]="b.object ?? ''"><a class="er-go" [href]="baseUrl(b.id)" target="_blank" rel="noopener">{{ b.object || 'Sem objeto publicado' }}<span class="sr-only"> (página oficial, abre noutro separador)</span></a></b> }
+                <small>
                   @if (b.buyer.linked) { <a [routerLink]="['/entidade', b.buyer.nif]">{{ b.buyer.name }}</a> } @else { <span>{{ b.buyer.name }}</span> }
                   <span aria-hidden="true">→</span>
                   @for (h of b.holders; track h.nif; let last = $last) {
                     @if (h.linked) { <a [routerLink]="['/entidade', h.nif]">{{ h.name }}</a> } @else { <span>{{ h.name }}</span> }@if (!last) {<span>,</span>}
                   }
                   · {{ b.procedure }}@if (b.date) { · {{ date(b.date) }} }
-                </span>
+                </small>
               </span>
-              <span class="rank-bar"><i data-grow="x" [style.width.%]="100 * b.euros / bigMax()"></i></span>
-              <span class="rank-value sm">{{ eur(b.euros) }}</span>
+              <span class="er-eur">{{ eur(b.euros) }}</span>
             </li>
           }
         </ol>
@@ -114,24 +110,12 @@ import { BASE_URL, eurS } from './fin-format';
     .sides > section { display: grid; gap: 8px; align-content: start; min-width: 0; }
     .section-head.sm h3 { margin: 0; font-size: 17px; font-weight: 600; }
     .section-head.sm h3 small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
-    .rank-list .rank-row { grid-template-columns: 1.6em minmax(0, 1.5fr) minmax(40px, 1fr) auto; grid-template-areas: "pos who bar value"; padding: 8px 2px; }
-    .rank-name { font-size: 14.5px; overflow-wrap: anywhere; }
-    a.rank-name { color: var(--green); text-decoration: none; }
-    a.rank-name:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .rank-bar i { background: var(--amount); }
-    .rank-value.sm { font-size: 15px; font-variant-numeric: normal; }
-    .big .rank-row { grid-template-columns: 1.6em minmax(0, 2fr) minmax(40px, 1fr) auto; grid-template-areas: "pos who bar value"; align-items: start; padding: 9px 2px; }
-    .big .rank-name.obj { font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
-    .big .rank-name.obj:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-    .big .rank-bar { margin-top: 7px; }
-    .big .rank-meta a { color: var(--green); font-weight: 600; text-decoration: none; }
-    .big .rank-meta a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .foot { margin: 0; font-size: 12.5px; color: var(--muted); }
     .years .hbar { grid-template-columns: minmax(0, 1.4fr) minmax(60px, 1fr) 7em; cursor: default; }
     .years .hbar-label small { font-size: 12.5px; color: var(--muted); }
     .years .hbar-n { font-variant-numeric: normal; }
     .item-line a { font-weight: 600; }
-    @media (max-width: 760px) { .sides { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 720px) { .sides { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 560px) {
       /* Phone: the year under its number, the bar under both. */
       .years .hbar { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; width: 100%; margin: 0; padding: 6px 0; }
@@ -139,16 +123,7 @@ import { BASE_URL, eurS } from './fin-format';
       .years .hbar-label small { display: block; font-weight: 400; }
       .years .hbar-label .sep { display: none; }
       .years .hbar-track { grid-column: 1 / -1; height: 6px; margin-top: 4px; background: var(--line); }
-      /* Who sells, who buys: five names (Ver mais for the rest), name and amount on one line, the count under, no bars. */
-      .sides .rank-list .rank-row { grid-template-areas: "who value"; align-items: baseline; padding: 11px 0; }
-      .sides .rank-bar { display: none; }
-      .rank-name { font-size: 15px; overflow-wrap: break-word; }
-      /* The biggest contracts: the object (2 lines), its amount; who to whom in at most two muted lines; no bar. */
-      .big .rank-row { align-items: baseline; padding: 12px 0; }
-      .big .rank-bar { display: none; }
-      .big .rank-meta { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font-size: 13px; }
     }
-    @media (max-width: 560px) { .big .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; } .big .rank-pos { display: none; } .rank-list .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; } }
   `
 })
 export class CategoryDetailComponent {
@@ -176,7 +151,7 @@ export class CategoryDetailComponent {
     const c = this.market().c, k = this.page() ? 10 : 5;
     const side = (key: string, title: string, all: CategoryParty[], foot: string) => {
       const list = all.slice(0, k);
-      return { key, title, list, foot, max: Math.max(1, ...list.map(p => p.euros ?? 0)) };
+      return { key, title, list, foot };
     };
     return [
       // "restantes" is what the names SHOWN do not hold (the file's otherSuppliers is the rest after its top 10).
@@ -189,16 +164,6 @@ export class CategoryDetailComponent {
   private readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   readonly more = signal<string[]>([]);
   cap(side: string, n: number): number { return this.phone && !this.more().includes(side) ? Math.min(5, n) : n; }
-
-  readonly bigMax = computed(() => Math.max(1, ...this.biggest().map(b => b.euros)));
-  readonly overflowing = signal(new Set<string>());
-  readonly unclamped = signal(new Set<string>());
-  setOverflow(id: string, on: boolean): void {
-    const s = new Set(this.overflowing()); if (on) s.add(id); else s.delete(id); this.overflowing.set(s);
-  }
-  toggleClamp(id: string): void {
-    const s = new Set(this.unclamped()); if (s.has(id)) s.delete(id); else s.add(id); this.unclamped.set(s);
-  }
 
   vsWord(v: 'acima' | 'abaixo' | 'perto'): string {
     return v;

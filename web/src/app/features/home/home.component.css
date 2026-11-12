@@ -54,3 +54,11 @@ h1 .accent { color: var(--green); }
   .kick { display: none; }
   h1 { margin: 0; font-size: 26px; line-height: 1.08; }
 }
+
+/* Your seat (the 231st): one quiet line above the seats; the party shows only after a tap. */
+.you-cap { margin: 0; padding: 6px 20px 0; font-size: 13px; color: var(--muted); }
+.you-cap b { color: var(--ink); }
+.you-cap .link { background: none; border: 0; padding: 0; color: var(--green); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.you-rule { padding: 2px 20px 0; font-size: 12.5px; color: var(--muted); }
+.you-rule summary { cursor: pointer; }
+.you-rule p { margin: 4px 0 0; }

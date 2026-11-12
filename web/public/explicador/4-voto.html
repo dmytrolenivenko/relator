@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Como se vota</title>
+<script src="gsap.min.js"></script>
+<link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="engine.css">
+<!-- Parte 4 · Como se vota («O teu dia de voto»): the grey dot is already on the list (17) → the card is complete on the birthday →
+     it takes a document (or another, or two neighbours) → the school opens at the opening hour → table, booth, urn → at the closing
+     hour the queue still votes → can't on Sunday? the early-voting week → even in another town → the road in one picture → the
+     ballot goes into the last urn. Plan: docs/notas/plano-como-se-vota.md (story) and plano-primeira-vez.md (data).
+     EVERY number and every official sentence comes from /data/primeira-vez.json (the daily step tools/primeira-vez.mjs): the clock's
+     hands, the calendar's squares and the candles are drawn from it; the captions are our words and carry no fact; the fonte chips
+     show the official text word for word. If the file cannot be read the part does not play with guessed numbers: it shows the closing
+     board and the official links only.
+     Unlike Parts 1 to 3 this part waits for its data before it builds (window.DEFER_BOOT, engine.js loadFacts / boot).
+     World, left to right in story order: the dot's hall x 0–400 · the street and the school x 700–1100 · the polling room x 1800–2560
+     · the calendar wall x 3000–3400 · the map of Portugal x 3800+. The closing board is drawn in stage units over the world. -->
+<style>
+.end .nodata{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.4}
+.end .row .btn{white-space:nowrap;font-size:14px;padding:10px 6px} /* no two-line button: the short one keeps its width, the long one gets the rest */
+.end .row #endTest{flex:0 0 auto;padding-left:16px;padding-right:16px}
+.end .again{display:block;margin:10px auto 0;border:0;background:none;font-size:13px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:6px 10px}
+</style>
+<script>window.DEFER_BOOT = true;</script>
+</head>
+<body style="--bgc:#FFF7DD">
+
+<div class="stage" aria-hidden="true">
+<svg id="svg" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet">
+  <defs id="defs"><clipPath id="p4boardClip"><circle id="p4boardC" cx="200" cy="420" r="0"/></clipPath></defs>
+  <g id="world">
+    <g id="w-casa"></g>
+    <g id="w-rua"></g>
+    <g id="w-sala"></g>
+    <g id="w-cal"></g>
+    <g id="w-map"></g>
+    <g id="confetti"></g>
+  </g>
+  <!-- the light a door gives when the camera pushes into it: it hides the cut between outside and inside -->
+  <rect id="p4flash" x="-2000" y="-2000" width="4400" height="4700" fill="#FFFDF8" opacity="0" pointer-events="none"/>
+  <g id="p4board" clip-path="url(#p4boardClip)" pointer-events="none"></g>
+</svg>
+</div>
+
+<a class="home" href="index.html" aria-label="Voltar ao índice">←</a>
+<div class="strip"><div class="lab" id="stripLab">&nbsp;</div><div class="dots" id="stripDots"></div></div>
+<div class="caps" id="caps"></div>
+<div class="pcard" id="pcard"><div class="e" id="pcE"></div><div class="k" id="pcK"></div><div class="n" id="pcN"></div></div>
+<div class="intro" id="intro">
+  <div class="k">Parte 4 de 4</div>
+  <h1>Como se <span>vota</span>?</h1>
+  <p>Do cartão até à urna, passo a passo.</p>
+</div>
+<div class="hint" id="hint">Desliza<b>↓</b></div>
+
+<div class="end" id="end">
+  <p class="n" id="endText">Achas que já sabes? <b>Testa em 1 minuto.</b></p>
+  <p class="nodata" id="noData" hidden></p>
+  <div class="row"><a class="btn g" href="/vota-tu?jogo=primeira" id="endTest">Fazer o teste →</a><a class="btn" href="/vota-tu" id="endGo">Começar o percurso →</a></div>
+  <button class="again" type="button" onclick="restart()">Ver outra vez</button>
+</div>
+<div class="tip" id="tip"></div>
+<p class="foot">Versão simplificada. Pessoas inventadas. Regras e números oficiais (CNE, Portal do Eleitor).</p>
+<div id="spacers"></div>
+
+<script src="art.js"></script>
+<script src="sets.js"></script>
+<script src="engine.js"></script>
+<script src="4-voto.js"></script>
+</body>
+</html>

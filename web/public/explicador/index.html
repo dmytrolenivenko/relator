@@ -31,7 +31,7 @@ body{min-height:100vh;background:#F6F3EC}
   .top .back{margin-top:-30px}
   .top h1{font-size:56px;letter-spacing:-2px}
   .top p{font-size:18px}
-  .parts{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
   .parts li{display:flex}
   .part{flex:1;grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:stretch;gap:18px;padding:14px 14px 24px;border-radius:26px;transition:transform .2s,box-shadow .2s}
   .part:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(28,38,33,.13)}
@@ -41,6 +41,11 @@ body{min-height:100vh;background:#F6F3EC}
   .part p{font-size:15px}
   .part .go{margin-top:auto;padding-top:16px;font-size:15px}
   .foot{margin-top:40px}
+}
+/* four parts side by side on a wide window; two by two below it */
+@media (min-width:1200px){
+  .parts{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .part h2{font-size:24px}
 }
 </style>
 </head>
@@ -52,7 +57,7 @@ body{min-height:100vh;background:#F6F3EC}
     <a class="back" href="/vota-tu">← Vota tu</a>
     <div class="k">Relator · Explicador</div>
     <h1>Como funciona o <span>Parlamento</span>?</h1>
-    <p>Três histórias curtas. Desliza e vê.</p>
+    <p>Quatro histórias curtas. Desliza e vê.</p>
   </div>
   <ul class="parts">
     <!-- Each card loops a tiny scene made of art.js symbols (SMIL only: no timeline here). -->
@@ -93,6 +98,15 @@ body{min-height:100vh;background:#F6F3EC}
         <g transform="translate(16.3 68)"><use href="#bld-press-wheel" x="-14.4" y="-14.4" width="28.8" height="28.8"><animateTransform attributeName="transform" type="rotate" values="0;360" dur="2.8s" repeatCount="indefinite"/></use></g>
       </svg>
       <div><div class="n">Parte 3</div><h2>Uma lei</h2><p>Da tua ideia até ao Diário da República.</p><div class="go">Começar →</div></div></a></li>
+    <li><a class="part" href="4-voto.html">
+      <svg viewBox="0 0 108 108" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="108" height="108" fill="#EDF5EE"/><rect y="94" width="108" height="14" fill="#DCE8DF"/>
+        <use href="#bld-school" x="-4" y="22" width="116" height="72.5"/>
+        <use href="#prop-clock-face" x="46" y="41.5" width="16" height="16"/><use href="#prop-clock-hour" x="46" y="41.5" width="16" height="16" transform="rotate(240 54 49.5)"/><use href="#prop-clock-min" x="46" y="41.5" width="16" height="16"/>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;40 0;40 0" keyTimes="0;.6;1" dur="3.2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.58;.66;1" dur="3.2s" repeatCount="indefinite"/>
+          <use href="#char-voter-b" x="6" y="61" width="19.4" height="34"/></g>
+      </svg>
+      <div><div class="n">Parte 4</div><h2>Como se vota</h2><p>Do cartão até à urna, passo a passo.</p><div class="go">Começar →</div></div></a></li>
   </ul>
   <p class="foot">Versão simplificada. Partidos e pessoas inventados. Regras e números reais.</p>
 </div>

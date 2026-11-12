@@ -1,14 +1,14 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { DerivedService } from '../../core/derived.service';
+import { FollowService } from '../../core/follow.service';
 import { Municipio, MunicipioMetric } from '../../core/models/derived.models';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { InfoComponent } from '../../core/info.component';
 import { dec, nf } from '../barometro/barometro.util';
-import { CategoryInlineComponent } from '../financas/category-inline.component';
 import { eurS } from '../financas/fin-format';
 
 /** §8 MUN, word for word: with every município. */
@@ -18,16 +18,19 @@ const MUN = 'Este quadro só inclui contratos celebrados pelo próprio municípi
 const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } as const;
 
 /**
- * One município opened in place in Contratos › Municípios (was its own page, /municipio/:nif, which now opens this row): each rate
- * beside the median município (the tick, never a rank), then where its money went, each category opening in place too. The câmara's
- * contracts and suppliers are on its entity page, the one Finanças detail page.
+ * One município opened in place in Contratos › Municípios (was its own page, /municipio/:nif, which now opens this row), as an `.od`
+ * (docs/design.md §7.3): what it is (with the one source chip) → each rate beside the median município (the tick, never a rank) as tiles →
+ * the suppliers it contracted most with, as cards → where its money went (a small chart, each name a link to its Categorias row) →
+ * «Ver página completa ›» (the câmara's entity page: its contracts and suppliers, the one Finanças detail page) and Seguir.
  */
 @Component({
   selector: 'vp-municipio-inline',
   standalone: true,
-  imports: [RouterLink, SourceChipComponent, InfoComponent, CategoryInlineComponent],
+  imports: [RouterLink, SourceChipComponent, InfoComponent],
+  host: { class: 'od' },
   template: `
     @if (m(); as m) {
+      <p class="od-what">Câmara municipal · {{ nf(m.contracts) }} {{ m.contracts === 1 ? 'contrato' : 'contratos' }} · {{ eur(m.euros) }}<vp-src [items]="receipts(m)" title="Município" /></p>
       @if (!m.few) {
         <ul class="answers">
           @for (l of lines(m); track l.q) {
@@ -44,89 +47,55 @@ const FIELD = { contracts: 'adjudicante', categories: 'cpv, precoContratual' } a
       } @else {
         <p class="hint">Poucos contratos ({{ nf(m.contracts) }}) para comparar com os outros municípios.</p>
       }
-
-      @if (m.topCategories.length) {
-        <section class="cats-sec" [attr.aria-label]="'Em que contratou ' + m.name">
-          <div class="section-head sm">
-            <h3>Em que contratou <vp-info label="Só a câmara">{{ mun }}</vp-info></h3>
-            <vp-src [items]="items(m, 'categories', 'Valor por divisão CPV', nf(m.topCategories.length) + ' divisões')" title="Categorias do município" />
-          </div>
-          <ol class="rank-list">
-            @for (c of m.topCategories; track c.division) {
-              <li>
-                <button type="button" class="rank-row" [attr.aria-expanded]="open() === c.division" (click)="open.set(open() === c.division ? null : c.division)">
-                  <span class="rank-who"><span class="rank-name">{{ c.name }}<span class="caret" aria-hidden="true"></span></span></span>
-                  <span class="vs-bar" aria-hidden="true"><i class="fill" data-grow="x" [style.width.%]="100 * c.euros / m.topCategories[0].euros"></i></span>
-                  <span class="rank-value">{{ eur(c.euros) }}</span>
-                </button>
-                @if (open() === c.division) { <div class="panel inner"><p class="country">{{ c.name }} em todo o país</p><vp-category-inline [code]="c.division" /></div> }
-              </li>
-            }
-          </ol>
-        </section>
+      <!-- F8: the PRR money of the beneficiaries whose head office is in this concelho (all of them, not only the câmara). -->
+      @if (m.prr; as p) {
+        <dl class="od-facts">
+          <div><dt>PRR, sede no concelho</dt><dd>{{ eur(p.paid) }}<small>pagos de {{ eur(p.contracted) }} contratados · {{ nf(p.recipients) }} {{ p.recipients === 1 ? 'beneficiário' : 'beneficiários' }} · sede, não o local do investimento</small></dd></div>
+        </dl>
       }
-      <!-- Who the câmara contracted with, in place (its entity page's own list, the same file): the five biggest, each opening its page. -->
+      <!-- Who the câmara contracted with (its entity page's own list, the same file): the three biggest, each opening its page. -->
       @if (sup(); as s) {
-        <section class="cats-sec" [attr.aria-label]="'Com quem contratou ' + m.name">
-          <div class="section-head sm"><h3>Com quem contratou <small>{{ s.count }} fornecedores · {{ s.period }}</small></h3></div>
-          <ol class="hbars money">
-            @for (c of s.rows; track $index) {
+        <div class="od-who">
+          @for (c of s; track $index) {
+            @if (c.linked && c.nif && !c.removed) { <a class="od-card" [routerLink]="['/entidade', c.nif]"><small>Fornecedor · {{ eur(c.euros) }} · {{ nf(c.contracts) }} {{ c.contracts === 1 ? "contrato" : "contratos" }}</small><b>{{ c.name }} ›</b></a> }
+            @else { <span class="od-card"><small>Fornecedor · {{ eur(c.euros) }} · {{ nf(c.contracts) }} {{ c.contracts === 1 ? "contrato" : "contratos" }}</small><b>{{ c.removed ? 'entidade removida a pedido' : c.name }}</b></span> }
+          }
+        </div>
+      }
+      @if (m.topCategories.length) {
+        <section class="od-chart" [attr.aria-label]="'Em que contratou ' + m.name">
+          <h4>Em que contratou <vp-info label="Só a câmara">{{ mun }}</vp-info></h4>
+          <ol class="hbars">
+            @for (c of m.topCategories.slice(0, 5); track c.division) {
               <li class="hbar">
-                <span class="hbar-label">@if (c.linked && c.nif && !c.removed) { <a [routerLink]="['/entidade', c.nif]">{{ c.name }}</a> } @else { <span>{{ c.removed ? 'entidade removida a pedido' : c.name }}</span> }<small>{{ nf(c.contracts) }} {{ c.contracts === 1 ? 'contrato' : 'contratos' }}</small></span>
-                <span class="hbar-track"><i [style.width.%]="100 * c.euros / s.max"></i></span>
+                <span class="hbar-label"><a routerLink="/contratos" [queryParams]="{ lista: 'categorias', abrir: c.division }" fragment="lista">{{ c.name }} ›</a></span>
+                <span class="hbar-track"><i data-grow="x" [style.width.%]="100 * c.euros / m.topCategories[0].euros"></i></span>
                 <span class="hbar-n">{{ eur(c.euros) }}</span>
               </li>
             }
           </ol>
         </section>
       }
-      <!-- F8: the PRR money of the beneficiaries whose head office is in this concelho (all of them, not only the câmara). -->
-      @if (m.prr; as p) {
-        <section class="cats-sec" [attr.aria-label]="'PRR, beneficiários com sede em ' + p.sede">
-          <div class="section-head sm">
-            <h3>PRR, sede no concelho <small>{{ nf(p.recipients) }} {{ p.recipients === 1 ? 'beneficiário' : 'beneficiários' }}</small></h3>
-            <vp-src [items]="prrItems(p)" [title]="'PRR, sede em ' + p.sede" />
-          </div>
-          <p class="prr-n"><b>{{ eur(p.paid) }}</b> pagos de {{ eur(p.contracted) }} contratados</p>
-          <p class="hint">Sede do beneficiário, não o local do investimento.</p>
-        </section>
-      }
-      <a class="strip-go" [routerLink]="['/entidade', m.nif]">Todos os contratos e fornecedores da câmara ›</a>
+      <p class="od-acts">
+        <a class="lrow-go" [routerLink]="['/entidade', m.nif]">Ver página completa ›</a>
+        <button type="button" class="od-btn" [attr.aria-pressed]="follow.isFollowing(m.nif)" (click)="follow.toggle(m.nif, m.name)">{{ follow.isFollowing(m.nif) ? '♥ A seguir' : '♡ Seguir' }}</button>
+      </p>
     }
   `,
   styleUrl: '../financas/answers.phone.css',
   styles: `
-    :host { display: grid; gap: 16px; min-width: 0; }
+    :host { display: grid; min-width: 0; }
     .hint { margin: 0; font-size: 13px; color: var(--muted); }
-    .cats-sec { display: grid; gap: 8px; }
-    .section-head.sm h3 { margin: 0; font-size: 17px; font-weight: 600; }
-    .rank-list > li { display: grid; }
-    .section-head.sm h3 small { margin-left: 6px; font-size: 13px; font-weight: 400; color: var(--muted); }
-    .hbars.money .hbar { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; }
-    .hbars.money .hbar-label { display: grid; gap: 1px; font-size: 14.5px; font-weight: 600; }
-    .hbars.money .hbar-label a { color: var(--green); text-decoration: none; } .hbars.money .hbar-label a:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .hbars.money .hbar-label small { font-size: 12.5px; font-weight: 400; color: var(--muted); }
-    .hbars.money .hbar-n { font-variant-numeric: normal; }
-    .strip-go { justify-self: start; font-weight: 600; }
-    .prr-n { margin: 0; font-size: 15px; } .prr-n b { font-size: 20px; font-weight: 600; }
-    .rank-list .rank-row { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; grid-template-areas: "who bar value"; padding: 9px 6px; }
-    .rank-list .rank-row > .vs-bar { grid-area: bar; }
-    .rank-list .rank-name { font-size: 14.5px; color: var(--green); }
-    .rank-list .rank-value { font-size: 16px; font-variant-numeric: normal; }
-    .inner { display: grid; gap: 14px; margin: 6px 0 12px; }
-    .country { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .od-facts dd small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+    .od-chart { display: grid; gap: 4px; }
+    .od-chart h4 { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .od-chart .hbar { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 7em; cursor: default; }
+    .od-chart .hbar-n { font-variant-numeric: normal; }
+    .od-chart .hbar-label a { font-weight: 600; color: var(--green); text-decoration: none; }
+    .od-chart .hbar-label a:hover { text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 560px) {
-      .hbars.money .hbar { grid-template-columns: minmax(0, 1fr) auto; }
-      .rank-list .rank-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who value" "bar bar"; }
-      /* In the opened band: each category a row (name and amount, a thin bar), the row is the button, no pill after the name. */
-      .rank-list .rank-row { gap: 6px 12px; padding: 12px 0; }
-      .rank-list .rank-row[aria-expanded="true"] { margin: 0 -16px; padding: 12px 16px; width: calc(100% + 32px); }
-      .rank-list .rank-name { font-size: 15px; line-height: 1.35; }
-      .rank-list .rank-name .caret { display: none; }
-      .rank-list .rank-row > .vs-bar { height: 6px; background: var(--line); }
-      /* The way on: a pill button, not a small underlined link. */
-      .strip-go { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 22px; background: var(--surface); font-size: 14px; text-decoration: none; }
-      .inner { margin: 0 0 8px; padding: 14px 0 0; border: 0; border-radius: 0; background: none; }
+      .od-chart .hbar { grid-template-columns: minmax(0, 1fr) auto; }
+      .lrow-go { flex: 1 1 150px; justify-content: center; }
     }
   `
 })
@@ -138,15 +107,12 @@ export class MunicipioInlineComponent {
   readonly m = computed((): Municipio | null => this.file()?.municipios.find(x => x.nif === this.nif()) ?? null);
   /** The câmara's own entity record (its shard, loaded when the row opens): its suppliers and the money share without a tender. */
   private readonly entity = toSignal(toObservable(this.nif).pipe(switchMap(n => this.derived.entity$(n))));
-  /** The five suppliers it contracted most with, by value (never ranked by a rate); the rest is on its page. */
+  /** The three suppliers it contracted most with, by value (never ranked by a rate); the rest is on its page. */
   readonly sup = computed(() => {
-    const v = this.entity()?.buyer;
-    const rows = (v?.counterparts ?? []).filter(c => c.euros > 0).slice(0, 5);
-    if (!v || !rows.length) return null;
-    const ys = v.perYear.map(p => p.year).sort((a, b) => a - b);
-    return { rows, count: nf(v.counterpartsCount), max: Math.max(1, rows[0].euros), period: ys.length > 1 ? `${ys[0]}–${String(ys.at(-1)).slice(2)}` : String(ys[0] ?? '') };
+    const rows = (this.entity()?.buyer?.counterparts ?? []).filter(c => c.euros > 0).slice(0, 3);
+    return rows.length ? rows : null;
   });
-  readonly open = signal<string | null>(null);
+  readonly follow = inject(FollowService);
   readonly mun = MUN;
   readonly nf = nf;
   readonly eur = eurS;
@@ -171,6 +137,11 @@ export class MunicipioInlineComponent {
       line('Abaixo de 5 000 €', m.smallShare, this.pct, 'Contratos pequenos'),
       line('Dias até publicar', m.publishDays, this.days, 'Mediana')
     ];
+  }
+
+  /** The one source chip of the opened row: the money by category, and the PRR line when there is one. */
+  receipts(m: Municipio): ReceiptItem[] {
+    return [...this.items(m, 'categories', 'Valor por divisão CPV', nf(m.topCategories.length) + ' divisões'), ...(m.prr ? this.prrItems(m.prr) : [])];
   }
 
   /** F8: the receipt of the head-office line (PRR entity list, localizacao_sede). */

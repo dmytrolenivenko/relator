@@ -14,7 +14,7 @@
 /* =====================================================================
    Shared pieces
    ===================================================================== */
-.vt .scr { padding: 14px 16px 20px; display: grid; gap: 14px; }
+.vt .scr { padding: 14px 16px calc(20px + var(--tabbar-h, 0px)); display: grid; gap: 14px; }
 .vt .sbar { position: sticky; top: var(--header-h, 0px); z-index: 8; background: var(--bg); display: flex; align-items: center; gap: 10px; padding: 12px 16px 10px; border-bottom: 1px solid var(--line); font-size: 13px; }
 .vt .sbar .step { color: var(--muted); font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vt .link { background: none; border: 0; padding: 0; color: var(--green); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
@@ -133,7 +133,7 @@
 .vt .deck::before { top: 10px; left: 18px; right: 18px; }
 .vt .deck::after { top: 5px; }
 .vt .deck.last::before { display: none; }
-.vt .card { position: relative; z-index: 1; display: grid; touch-action: none; cursor: grab; transition: transform .45s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; user-select: none; -webkit-user-select: none; }
+.vt .card { position: relative; z-index: 1; display: grid; touch-action: pan-y; cursor: grab; transition: transform .45s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; user-select: none; -webkit-user-select: none; }
 .vt .card.flip { transform: rotateY(180deg); cursor: default; }
 .vt .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 18px 16px; min-height: 270px; display: grid; align-content: start; gap: 12px; background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); box-shadow: 0 10px 26px rgba(15, 61, 42, .14); }
 .vt .face.back { transform: rotateY(180deg); }
@@ -143,9 +143,7 @@
 .vt .stamp { position: absolute; font-weight: 800; font-size: 18px; letter-spacing: .06em; padding: 5px 10px; border: 2px solid; border-radius: 6px; opacity: 0; text-transform: uppercase; background: var(--bg); z-index: 3; pointer-events: none; }
 .vt .st-r { left: 16px; top: 16px; color: var(--pos-f); transform: rotate(-8deg); }
 .vt .st-l { right: 16px; top: 16px; color: var(--pos-c); transform: rotate(8deg); }
-.vt .st-u { left: 50%; bottom: 16px; transform: translateX(-50%); color: var(--ink); }
-.vt .st-d { left: 50%; top: 16px; transform: translateX(-50%); color: var(--ink); }
-.vt .card[data-pv="r"] .st-r, .vt .card[data-pv="l"] .st-l, .vt .card[data-pv="u"] .st-u, .vt .card[data-pv="d"] .st-d { opacity: var(--p, 0); }
+.vt .card[data-pv="r"] .st-r, .vt .card[data-pv="l"] .st-l { opacity: var(--p, 0); }
 .vt .hint { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding: 0 6px; }
 .vt .tb-k { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--deep); background: var(--yellow); padding: 3px 8px; border-radius: 4px; justify-self: start; }
 
@@ -211,6 +209,7 @@
 .vt .pic-b span:nth-child(4) { width: 85%; }
 .vt .cad { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; }
 .vt .cad h2 { font-size: 15px; }
+.vt .cad-reg { font-size: 14px; font-weight: 600; color: var(--green); text-underline-offset: 3px; justify-self: start; }
 .vt .cad-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; font-size: 14px; align-items: baseline; }
 .vt .cad-row span:first-child { color: var(--muted); font-size: 13px; }
 .vt .cad-row.empty span:last-child { color: var(--muted); }
@@ -455,16 +454,19 @@
 .vt .cg-main { display: grid; gap: 14px; min-width: 0; align-content: start; }
 .vt .brk { width: 100%; height: auto; display: block; }
 .vt .brk-d { display: none; }
-.vt .brk text { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; fill: var(--muted); text-anchor: middle; }
-.vt .brk path { stroke: var(--line-strong); stroke-width: 1.5; fill: none; }
-.vt .brk path.won { stroke: var(--green); stroke-width: 2.5; }
+.vt .brk text { font-size: 10.5px; font-weight: 600; letter-spacing: .02em; fill: var(--muted); text-anchor: middle; }
+.vt .brk path { stroke: var(--line-strong); stroke-width: 1.5; fill: none; stroke-linejoin: round; }
+.vt .brk path.won { stroke: var(--green); stroke-width: 2.2; }
 .vt .brk path.fresh { stroke-dasharray: 100; animation: vt-draw .6s ease both; }
-@keyframes vt-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-.vt .brk circle { stroke: var(--line-strong); stroke-width: 1.5; fill: var(--bg); transition: fill .3s; }
-.vt .brk circle.now { fill: var(--yellow); stroke: var(--deep); }
+.vt .brk circle { stroke: var(--line-strong); stroke-width: 1.5; fill: var(--bg); transition: fill .3s, stroke .3s, opacity .3s; }
+.vt .brk circle.now { fill: var(--yellow); stroke: var(--ink); }
 .vt .brk circle.won { fill: var(--green); stroke: var(--green); }
-.vt .brk circle.lost { fill: var(--line); stroke: var(--line); }
-.vt .brk circle.champ { fill: var(--yellow); stroke: var(--deep); stroke-width: 2; }
+.vt .brk circle.lost { fill: var(--bg); stroke: var(--line); opacity: .7; }
+.vt .brk circle.ring { fill: none; stroke: var(--yellow); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: brk-ring 1.6s ease-out infinite; }
+@keyframes brk-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(2.1); opacity: 0; } }
+.vt .brk circle.ch-node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.vt .brk circle.ch-node.on { fill: var(--yellow); stroke-dasharray: none; }
+.vt .brk path.tick { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .vt .cg-k { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
 .vt .cg-h { font-size: 23px; }
 .vt .duo { display: grid; position: relative; transition: opacity .2s ease; }
@@ -685,3 +687,575 @@
   .vt .hub .feat .btn { grid-column: 1 / -1; }
   .vt .hub .t small, .vt .hub .cad p { font-size: 13px; }
 }
+
+/* Journey: the front gate (two cards of equal weight), "Onde discordaste" and the proof block (docs/design.md §13.1). */
+.vt .gate { gap: 18px; padding: 22px 16px 24px; }
+.vt .gate-h { display: grid; gap: 8px; }
+.vt .gate h1 { font-size: 30px; line-height: 1.1; }
+.vt .gate .lede { font-size: 16px; color: var(--muted); max-width: 56ch; }
+.vt .gate-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.vt .gate-card { display: grid; grid-template-rows: auto 1fr; text-align: left; border: 1px solid var(--green); border-radius: 14px; overflow: hidden; background: var(--bg); cursor: pointer; padding: 0; }
+.vt .gate-card:hover { border-color: var(--green); box-shadow: var(--hover-ring); }
+.vt .gate-card .pic { height: 150px; border-radius: 0; background: var(--green-soft); }
+.vt .gate-card.two .pic { background: #F4F1EA; }
+.vt .gate-card .t { padding: 16px; gap: 6px; align-content: start; }
+.vt .gate-card .t b { font-size: 26px; line-height: 1.1; }
+.vt .gate-card .t span { font-size: 15px; }
+.vt .gate-card .t small { font-size: 13px; }
+.vt .gate-card .kick span, .vt .gate-card .t .kick { font-size: 12px; }
+.vt .gate-card .btn { justify-self: start; margin-top: 6px; pointer-events: none; font-size: 15px; }
+.vt .gate-route { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.vt .gate-route em { font-style: normal; font-size: 12px; color: var(--muted); padding: 2px 7px; border-radius: 999px; background: var(--band); }
+.vt .gate-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: center; }
+.vt .gate-foot .primer:only-child, .vt .gate-foot .not:only-child { grid-column: 1 / -1; }
+.vt .gate-foot .not { border: 0; padding: 0; }
+@media (max-width: 759px) {
+  .vt .gate-two, .vt .gate-foot { grid-template-columns: 1fr; }
+  .vt .gate-card { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: none; align-items: center; gap: 14px; padding: 10px; }
+  .vt .gate-card .pic { height: 88px; border-radius: 8px; }
+  .vt .gate-card .t { padding: 0; gap: 3px; }
+  .vt .gate-card .t b { font-size: 22px; }
+  .vt .gate-card .btn { grid-column: 1 / -1; width: 100%; margin: 4px 0 0; min-height: 42px; }
+  .vt .gate-card .t { display: contents; }
+  .vt .gate-card .t > * { grid-column: 2; }
+  .vt .gate-card .pic { grid-row: 1 / span 4; }
+  .vt .gate-card .t > .btn { grid-column: 1 / -1; grid-row: auto; }
+  .vt .gate-route { display: none; }
+  .vt .gate-foot .primer { padding: 8px 12px 8px 10px; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; }
+  .vt .gate-foot .primer .pk { width: 32px; height: 32px; font-size: 16px; }
+  .vt .gate-foot .primer .t b { font-size: 15px; }
+  .vt .gate-foot .primer .t span { display: none; }
+}
+/* Phones: the gate is the app's screen, like the hub (no outer panel). */
+@media (max-width: 560px) {
+  .vt:has(.scr.gate) { border: 0; border-radius: 0; overflow: visible; min-height: 0; }
+  .vt .gate { padding: 14px 0 20px; }
+  .vt .gate h1 { font-size: 25px; }
+}
+@media (min-width: 760px) { .vt .gate { padding: 32px 40px 36px; gap: 22px; } .vt .gate h1 { font-size: 38px; } }
+.vt .dis { display: grid; gap: 8px; margin-bottom: 14px; }
+.vt .dis h2 { font-size: 20px; }
+.vt .prova { display: grid; gap: 10px; padding: 18px 16px 22px; background: #FFF7DD; border-radius: 14px 14px 0 0;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 97.5% 100%, 95% calc(100% - 8px), 92.5% 100%, 90% calc(100% - 8px), 87.5% 100%, 85% calc(100% - 8px), 82.5% 100%, 80% calc(100% - 8px), 77.5% 100%, 75% calc(100% - 8px), 72.5% 100%, 70% calc(100% - 8px), 67.5% 100%, 65% calc(100% - 8px), 62.5% 100%, 60% calc(100% - 8px), 57.5% 100%, 55% calc(100% - 8px), 52.5% 100%, 50% calc(100% - 8px), 47.5% 100%, 45% calc(100% - 8px), 42.5% 100%, 40% calc(100% - 8px), 37.5% 100%, 35% calc(100% - 8px), 32.5% 100%, 30% calc(100% - 8px), 27.5% 100%, 25% calc(100% - 8px), 22.5% 100%, 20% calc(100% - 8px), 17.5% 100%, 15% calc(100% - 8px), 12.5% 100%, 10% calc(100% - 8px), 7.5% 100%, 5% calc(100% - 8px), 2.5% 100%, 0 calc(100% - 8px)); }
+.vt .prova-k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vt .prova h3 { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.vt .prova-line { font-size: 17px; }
+.vt .prova-l { display: grid; gap: 8px; padding-left: 0; list-style: none; }
+.vt .prova-l li { display: grid; gap: 2px; padding-left: 10px; border-left: 3px solid var(--line); font-size: 14px; }
+.vt .prova-l small { color: var(--muted); }
+.vt .prova-s { font-size: 13px; color: var(--muted); }
+.vt .cert { font-size: 14px; color: var(--muted); margin: 2px 0 8px; }
+.vt .life { margin-top: 6px; }
+.vt .prova-dl { display: grid; gap: 2px; margin: 10px 0 0; font-size: 13px; }
+.vt .prova-dl small { color: var(--muted); }
+
+/* «O que é isto?»: the E3 summary as a closed fold on every card (label and page links, never the question or the score). */
+.vt .what .what-b p { margin: 6px 0 0; font-size: 14px; }
+.vt .what .ai { font-size: 12px; color: var(--muted); }
+.vt .what .pg { margin-left: 2px; }
+
+/* «Os teus deputados»: an optional fold under the proof; the district select. */
+.vt .dsel { display: grid; gap: 6px; font-size: 15px; margin-top: 8px; }
+.vt .dsel select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+.vt .dep-b { display: grid; gap: 8px; margin-top: 12px; }
+.vt .dep-b h3 { font-size: 15px; }
+
+/* «A dois» (R7): the two players are the explainer's citizen greys (--dg), never a party colour. Their names are optional and never stored. */
+.vt .duo-dot { display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: var(--dg, #C3BAA8); color: var(--ink); font-weight: 700; font-size: 13px; line-height: 1; }
+.vt .duo-dot.sm { width: 24px; height: 24px; font-size: 11px; border-width: 1.5px; }
+.vt .duo-dot.big { width: 76px; height: 76px; font-size: 30px; border-width: 2.5px; }
+.vt .duo-names { max-width: 560px; }
+.vt .duo-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vt .duo-modes .btn { flex-direction: column; gap: 0; line-height: 1.25; padding: 10px 8px; }
+.vt .duo-modes .btn small { font-weight: 500; font-size: 12px; color: var(--muted); }
+.vt .duo-modes .btn { position: relative; }
+.vt .duo-modes .btn[aria-pressed="true"] { border: 2px solid var(--green); background: var(--green-soft); padding: 9px 7px; }
+.vt .duo-modes .btn[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 4px; right: 7px; font-size: 13px; color: var(--green); }
+.vt .duo-field { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; }
+.vt .duo-field input { width: 100%; font: inherit; font-size: 16px; padding: 11px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; color: var(--ink); }
+.vt .duo-field input:focus { outline: 2px solid var(--green); outline-offset: -1px; border-color: var(--green); }
+.vt .duo-who { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; padding: 8px 12px; border-left: 8px solid var(--dg, #C3BAA8); background: color-mix(in srgb, var(--dg, #C3BAA8) 30%, #fff); border-radius: 8px; font-size: 15px; }
+.vt .duo-who > span:last-child:not(.duo-dot) { margin-left: auto; font-size: 13px; color: var(--muted); }
+.vt .duo-pass { display: grid; justify-items: center; text-align: center; gap: 10px; align-content: start; padding: 8px 16px 28px; border-radius: 14px; background: var(--band); }
+.vt .duo-pass h2 { font-size: 26px; }
+.vt .duo-pass .btn { min-width: 240px; max-width: 100%; }
+.vt .duo-both { display: block; font-size: 15px; }
+.vt .duo-law { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; font-size: 15px; line-height: 1.3; }
+.vt .duo-verdict { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 600; }
+.vt .duo-verdict i { font-style: normal; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 15px; background: var(--line); color: var(--ink); }
+.vt .duo-verdict.same i { background: var(--green); color: #fff; }
+.vt .duo-verdict.half i { background: #BFD9C8; color: var(--green); }
+.vt .duo-hero { display: grid; gap: 8px; padding: 22px 18px; background: var(--green-soft); border-radius: 14px; }
+.vt .duo-hero .kick { color: var(--muted); }
+.vt .duo-big { font-size: 44px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.vt .duo-sub { font-size: 18px; }
+.vt .duo-strip { display: flex; gap: 5px; }
+.vt .duo-strip span { flex: 1 1 0; min-width: 0; max-width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center; font-weight: 700; font-size: 13px; border: 1px solid var(--line-strong); background: #fff; }
+.vt .duo-strip span.same { background: var(--green); border-color: var(--green); color: #fff; }
+.vt .duo-strip span.half { background: #BFD9C8; border-color: #BFD9C8; color: var(--green); }
+.vt details.rl-fold > summary { cursor: pointer; display: grid; gap: 2px; }
+.vt .rl-more { font-size: 13px; font-weight: 600; color: var(--green); }
+.vt details.rl-fold[open] .rl-more { display: none; }
+.vt details.rl-fold[open] > summary { margin-bottom: 6px; }
+.vt .duo-h { font-size: 17px; margin: 16px 0 6px; }
+.vt .duo-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+@media (max-width: 480px) { .vt .duo-cols { grid-template-columns: 1fr; } }
+.vt .duo-col h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 8px; min-width: 0; }
+.vt .duo-col h3 span:last-child { overflow-wrap: anywhere; }
+.vt .duo-col .res-cards { color: var(--ink); }
+.vt .duo-col .res-bar { background: var(--line); }
+.vt .duo-col .res-cr { grid-template-columns: 54px minmax(0, 1fr) 36px; gap: 4px; font-size: 12px; }
+/* the two-people picture on the gate: a card passes from one dot to the other */
+.vt .pic-two svg { width: 100%; height: 100%; display: block; }
+.vt .pp-eye { transform-box: fill-box; transform-origin: center; animation: pp-blink 4.4s infinite; }
+@keyframes pp-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.vt .pp-fly { transform-origin: 0 0; animation: pp-fly 6s ease-in-out infinite; }
+@keyframes pp-fly {
+  0%, 8% { transform: translate(0, 0) rotate(-10deg); }
+  26% { transform: translate(24px, -40px) rotate(170deg); }
+  42%, 56% { transform: translate(48px, 0) rotate(350deg); }
+  74% { transform: translate(24px, -40px) rotate(170deg); }
+  92%, 100% { transform: translate(0, 0) rotate(-10deg); }
+}
+.vt .pp-hand { transform-origin: 0 0; animation: pp-hand 1.3s .5s cubic-bezier(.4, 0, .2, 1) both; }
+@keyframes pp-hand { from { transform: translate(0, 0) rotate(-10deg); } 50% { transform: translate(36px, -60px) rotate(180deg); } to { transform: translate(72px, 0) rotate(350deg); } }
+.vt .pp-wave { transform-box: fill-box; transform-origin: center; animation: pp-wave .7s 1.8s ease-in-out infinite alternate; }
+@keyframes pp-wave { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+.vt .duo-stage { background: var(--band); border-radius: 12px; }
+.vt .duo-stage svg { display: block; width: 100%; height: auto; }
+.vt .duo-stage text { font: 700 17px var(--sans); fill: var(--ink); text-anchor: middle; }
+.vt .duo-scene { width: 100%; height: auto; max-width: 340px; }
+@media (prefers-reduced-motion: reduce) { .vt .pp-eye, .vt .pp-fly, .vt .pp-wave, .vt .pp-hand, .vt .brk circle.ring { animation: none; } }
+.vt .resume { margin: 0; font-size: 14px; }
+
+/* «Posso votar?»: two answers on the swipe card. The hub link is the explainer link's shape, as a button. */
+.vt .ans.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vt button.primer { width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.vt .pv-rows { display: grid; gap: 8px; }
+.vt .pv-rows .rule { border-bottom: 1px dashed var(--line-strong); padding-bottom: 8px; }
+.vt .pv-rows .rule summary { width: auto; overflow-wrap: anywhere; }
+.vt .face .fb p { overflow-wrap: anywhere; }
+
+/* «Posso votar?»: the queue to the ballot box (you are the green dot; a right answer is one step, a wrong one is none), the result squares
+   (filled = certo, hollow = errado: shape, not colour), and the Não stamp in ink: red is kept for «contra», never for a wrong answer. */
+.vt.g-primeira .st-l { color: var(--ink); }
+.vt .fila { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; justify-items: center; height: 60px; padding: 0 8px 8px; background: var(--paper); border: 1px solid var(--line); border-bottom: 3px solid var(--line-strong); border-radius: 12px; }
+.vt .pdot { position: relative; grid-row: 1; width: 26px; height: 26px; border-radius: 50%; background: var(--none); }
+.vt .pdot::before, .vt .pdot::after { content: ""; position: absolute; top: 10px; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+.vt .pdot::before { left: 7px; }
+.vt .pdot::after { right: 7px; }
+.vt .pdot.me { background: var(--green); z-index: 2; }
+.vt .pdot.me.in { grid-column: 7; transform: translateY(-6px) scale(.7); }
+.vt .urn { position: relative; z-index: 1; grid-column: 7; grid-row: 1; width: 34px; height: 38px; background: var(--bg); border: 2px solid var(--ink); border-radius: 6px; }
+.vt .urn::before { content: ""; position: absolute; top: 6px; left: 7px; right: 7px; height: 4px; border-radius: 2px; background: var(--ink); }
+.vt .pv-head { margin: 0; }
+.vt .pv-sub { margin: 0; font-size: 15px; color: var(--muted); }
+.vt .sqs { display: flex; gap: 6px; }
+.vt .sqs i { display: block; width: 24px; height: 24px; border-radius: 6px; border: 2px solid var(--green); }
+.vt .sqs i.ok { background: var(--green); }
+.vt .pv-all { border-top: 1px solid var(--line); padding-top: 4px; }
+.vt .pv-all > summary { font-weight: 600; }
+.vt .q-title:focus { outline: none; }
+.vt .dec h2:focus { outline: none; }
+
+/* =====================================================================
+   The three doors (docs/design.md §10.1): Decidir (the journey, with its timeline), Perceber, Jogar
+   ===================================================================== */
+.vt .doors { gap: 16px; }
+.vt .dr-big { display: grid; gap: 16px; padding: 22px 20px; border-radius: 16px; background: var(--deep); color: var(--on-deep); }
+.vt .dr-big .kick { color: var(--on-deep-muted); }
+.vt .dr-big h2 { font-size: 30px; margin-top: 4px; }
+.vt .dr-big p { color: var(--on-deep-muted); max-width: 52ch; margin-top: 6px; }
+.vt .dr-big .btn.primary { background: #FFFFFF; border-color: #FFFFFF; color: var(--deep); justify-self: start; width: auto; padding: 10px 22px; }
+.vt .dr-big .btn.primary:hover { background: var(--green-soft); }
+.vt .dr-two { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.vt .dr-s { display: grid; gap: 8px; align-content: start; padding: 16px; border: 1px solid var(--line); border-radius: 14px; }
+.vt .dr-s h2 { font-size: 20px; margin-bottom: 4px; }
+.vt .dr-line { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); text-decoration: none; text-align: left; cursor: pointer; transition: border-color .15s; }
+.vt .dr-line:hover { border-color: var(--green); }
+.vt .dr-line .pk { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--green-soft); color: var(--green); font-weight: 700; }
+.vt .dr-line .t { display: grid; }
+.vt .dr-line .t b { font-size: 16px; color: var(--ink); }
+.vt .dr-line .t span { font-size: 13px; color: var(--muted); }
+.vt .dr-line .go { color: var(--green); font-weight: 700; transition: transform .15s; }
+.vt .dr-line:hover .go { transform: translateX(3px); }
+.vt .dr-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.vt .dr-game { display: grid; grid-template-rows: auto 1fr; text-align: left; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); cursor: pointer; transition: border-color .15s, transform .15s var(--ease-move, ease); }
+.vt .dr-game:hover { border-color: var(--green); transform: translateY(-2px); }
+.vt .dr-game .pic { height: 74px; border-radius: 0; }
+.vt .dr-game .t { display: grid; gap: 2px; padding: 8px 10px 10px; }
+.vt .dr-game .t span { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.vt .dr-game .t small { font-size: 12px; color: var(--green); font-weight: 600; }
+.vt .doors .cad { margin-top: 4px; }
+.vt .doors .not { font-size: 13px; color: var(--muted); }
+@media (min-width: 760px) {
+  .vt .doors { padding: 28px 32px 32px; }
+  .vt .dr-big { padding: 30px 32px; }
+  .vt .dr-big h2 { font-size: 40px; }
+  .vt .dr-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+}
+
+/* The timeline of the seven chapters (on the Decidir door and on every chapter cover). On a phone only the current name shows. */
+.vt .pt-line { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); position: relative; }
+.vt .pt-line::before { content: ""; position: absolute; left: 6%; right: 6%; top: 15px; height: 2px; background: currentColor; opacity: .22; }
+.vt .pt-line li { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; min-width: 0; }
+.vt .pt-n { position: relative; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  background: var(--bg); color: var(--muted); box-shadow: inset 0 0 0 2px var(--line-strong); transition: background .3s, color .3s, box-shadow .3s; }
+.vt .pt-t { font-size: 12px; line-height: 1.2; opacity: .7; }
+.vt .pt-line li.done .pt-n { background: var(--green); color: #FFFFFF; box-shadow: none; }
+.vt .pt-line li.now .pt-n { background: var(--yellow); color: var(--ink); box-shadow: 0 0 0 5px rgba(255, 255, 255, .25); animation: pt-pulse 1.8s ease-in-out infinite; }
+.vt .pt-line li.now .pt-t { opacity: 1; font-weight: 700; }
+.vt .dr-big .pt-n { background: var(--deep-2); color: var(--on-deep-muted); box-shadow: inset 0 0 0 2px var(--deep-3); }
+.vt .dr-big .pt-line li.done .pt-n { background: #FFFFFF; color: var(--deep); }
+.vt .dr-big .pt-line li.now .pt-n { background: var(--yellow); color: var(--ink); }
+@keyframes pt-pulse { 50% { box-shadow: 0 0 0 9px rgba(230, 194, 0, .18); } }
+@media (max-width: 559px) {
+  .vt .pt-t { display: none; }
+  .vt .pt-line li.now .pt-t { display: block; position: absolute; top: 38px; white-space: nowrap; }
+  .vt .pt-line:has(li.now) { padding-bottom: 20px; }
+  .vt .pt-line li:first-child.now .pt-t { left: 0; }
+  .vt .pt-line li:last-child.now .pt-t { right: 0; }
+}
+
+/* =====================================================================
+   O teu percurso: chapter covers, the map, the duels, the reveal, the ballot
+   ===================================================================== */
+.vt .pt { gap: 16px; }
+.vt .pt-cover { display: grid; gap: 18px; padding: 6px 0 4px; animation: pt-in .5s var(--ease-move, ease-out) both; }
+@keyframes pt-in { from { opacity: 0; transform: translateY(14px); } }
+.vt .pt-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.vt .pt-big { font: 800 88px/0.85 var(--sans); color: var(--green); letter-spacing: -.06em; animation: pt-num .7s var(--ease-move, ease-out) both .1s; }
+@keyframes pt-num { from { opacity: 0; transform: scale(.6) rotate(-8deg); } }
+.vt .pt-k { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vt .pt-hero h2 { font-size: 30px; margin: 2px 0 4px; }
+.vt .pt-what { color: var(--muted); }
+.vt .pt-take { padding: 10px 14px; border-left: 3px solid var(--green); background: var(--green-soft); border-radius: 0 8px 8px 0; font-weight: 600; }
+.vt .pt-before { font-size: 14px; color: var(--muted); text-align: center; }
+.vt .pt-before a { color: var(--green); font-weight: 600; }
+.vt .pt-cover .btn.primary { animation: pt-in .5s var(--ease-move, ease-out) both .35s; }
+
+/* The map: rings around "Tu"; each dot glides to its new place (anim), then names flip in at the reveal, furthest first. */
+.vt .radar { margin: 0; display: grid; gap: 8px; justify-items: center; }
+.vt .rd-box { position: relative; width: min(100%, 300px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--green-soft) 0 22%, var(--band) 22% 100%); }
+.vt .radar.big .rd-box { width: min(100%, 380px); }
+.vt .ring { position: absolute; inset: 0; margin: auto; border-radius: 50%; border: 1px dashed var(--line-strong); }
+.vt .ring.r1 { width: 40%; height: 40%; }
+.vt .ring.r2 { width: 70%; height: 70%; }
+.vt .ring.r3 { width: 98%; height: 98%; }
+.vt .me { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--ink); color: #FFFFFF; font-size: 12px; font-weight: 700; box-shadow: 0 0 0 6px rgba(28, 38, 33, .1); z-index: 2; }
+.vt .rd { position: absolute; transform: translate(-50%, -50%); display: grid; justify-items: center; transition: left .9s var(--ease-move, ease-in-out), top .9s var(--ease-move, ease-in-out); z-index: 1; }
+/* A party on the map is one of the explainer's Pontos (a dot with a face, pontos.ts): neutral grey until the masks come off,
+   then its colour. After an answer it claps (voted like you) or looks sad (voted the other way) and hops once. */
+.vt .rd .rp { display: block; width: 40px; height: auto; overflow: visible; color: var(--nc); transition: color .5s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .12)); }
+.vt .radar.big .rd .rp { width: 46px; }
+.vt .rd.none .rp { opacity: .35; }
+.vt .rd b { font-size: 11px; font-weight: 700; margin-top: -2px; padding: 0 4px; border-radius: 4px; background: var(--bg); white-space: nowrap; }
+.vt .rd.named .rp { color: var(--c); }
+/* The small map on the back of a card: it fits inside the card, on a phone and on a PC. */
+.vt .radar.mini { gap: 0; }
+.vt .radar.mini .rd-box { width: min(100%, 230px); }
+.vt .radar.mini .rd .rp { width: 34px; }
+.vt .radar.mini .me { width: 28px; height: 28px; font-size: 10px; box-shadow: 0 0 0 4px rgba(28, 38, 33, .1); }
+@media (min-width: 760px) { .vt .radar.mini .rd-box { width: min(100%, 260px); } .vt .radar.mini .rd .rp { width: 38px; } }
+.vt .rd em { position: absolute; top: -8px; right: -10px; font: 700 10px/1 var(--sans); font-style: normal; color: #FFFFFF; background: var(--ink); border-radius: 7px; padding: 2px 3px; }
+.vt .rd.flip .rp { animation: rd-flip .8s var(--ease-move, ease-in-out) both; animation-delay: calc(var(--i) * .22s + .3s); }
+.vt .rd.flip b { animation: rd-name .4s ease-out both; animation-delay: calc(var(--i) * .22s + .55s); }
+@keyframes rd-flip { 0% { color: var(--nc); transform: scale(1); } 45% { color: var(--nc); transform: scale(1.4) translateY(-8px); } 55% { color: var(--c); } 100% { color: var(--c); transform: scale(1); } }
+@keyframes rd-name { from { opacity: 0; transform: translateY(-4px); } }
+.vt .rd.new.m-clap .rp { animation: rd-hop .55s var(--ease-move, ease-out) both; animation-delay: var(--d, 0s); }
+.vt .rd.new.m-sad .rp { animation: rd-sink .6s ease both; animation-delay: var(--d, 0s); }
+@keyframes rd-hop { 35% { transform: translateY(-16%) scale(1.06); } 70% { transform: translateY(2%); } }
+@keyframes rd-sink { 50% { transform: translateY(9%) scale(.95); } }
+.vt .radar figcaption { font-size: 13px; color: var(--muted); text-align: center; max-width: 36ch; }
+
+/* The back of a card before the reveal: the map's own dots, lit for the parties that voted like you. */
+.vt .pt-dots { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+.vt .pt-dots i { width: 16px; height: 16px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 2px var(--nc); opacity: .55; }
+.vt .pt-dots i.on { background: var(--nc); opacity: 1; animation: pt-pop .35s var(--ease-move, ease-out) both; }
+@keyframes pt-pop { from { transform: scale(.4); } }
+
+/* A law's head in the journey: its plain sentence big, the official title one tap away («Título oficial»). While the sentence
+   loads, two quiet bars hold the place; with no sentence the head is the official title, as every game shows it. */
+.vt .q-head { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.vt .q-plain { margin: 0; color: var(--ink); font-size: 22px; font-weight: 650; line-height: 1.28; letter-spacing: -0.015em; text-wrap: pretty; overflow-wrap: anywhere; }
+.vt .duel .q-plain { font-size: 18px; }
+.vt .lc .q-plain { font-size: 16px; line-height: 1.3; font-weight: 600; }
+.vt .q-by { margin: 0; font-size: 12px; color: var(--muted); }
+.vt .q-by a { color: var(--green); }
+.vt .q-off { font-size: 13px; }
+.vt .q-off > summary { display: inline-flex; align-items: center; gap: 4px; color: var(--green); font-weight: 600; cursor: pointer; list-style: none; }
+.vt .q-off > summary::-webkit-details-marker { display: none; }
+.vt .q-off > summary::after { content: "▾"; font-size: 10px; transition: transform .2s; }
+.vt .q-off[open] > summary::after { transform: rotate(180deg); }
+.vt .q-offt { margin: 6px 0 0; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.vt .q-num { font-style: normal; font-weight: 600; white-space: nowrap; }
+.vt .q-skel { display: block; height: 20px; border-radius: 6px; background: linear-gradient(90deg, var(--band) 25%, #E7ECE8 50%, var(--band) 75%); background-size: 200% 100%; animation: q-sh 1.1s linear infinite; }
+.vt .q-skel.s { width: 62%; }
+@keyframes q-sh { to { background-position: -200% 0; } }
+@media (min-width: 760px) { .vt .q-plain { font-size: 26px; } .vt .duel .q-plain { font-size: 20px; } .vt .lc .q-plain { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .vt .q-skel, .vt .rd.flip .rp, .vt .rd.flip b, .vt .rd.new .rp, .vt .rd em { animation: none; } .vt .rd .rp { transition: none; } }
+
+/* Duels: two laws side by side (stacked on a phone), "ou" between; the pick stays, the other falls away. */
+.vt .duels-w { display: grid; gap: 12px; }
+.vt .duel-q { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+.vt .duel-row { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+.vt .duel { display: grid; gap: 8px; align-content: start; padding: 16px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg); transition: transform .45s var(--ease-move, ease), opacity .45s, filter .45s, border-color .2s, box-shadow .2s; }
+.vt .duel h3 { font-size: 18px; }
+.vt .duel h3.clamp { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.vt .duel .btn { margin-top: auto; }
+.vt .duel-k { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vt .duel .q-date { font-size: 13px; color: var(--muted); }
+.vt .duel.won { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); transform: scale(1.02); }
+.vt .duel.lost { opacity: .3; transform: scale(.96); filter: grayscale(.7); }
+.vt .vs { justify-self: center; align-self: center; font-weight: 800; color: var(--muted); text-transform: uppercase; font-size: 13px; letter-spacing: .1em; }
+@media (min-width: 760px) {
+  .vt .duel-row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .vt .duels-w { padding: 8px 16px; }
+}
+
+/* The reveal. */
+.vt .pt-rev .btn.primary[data-act="unmask"] { font-size: 17px; min-height: 54px; }
+.vt .pt-after { display: grid; gap: 14px; }
+.vt .pt-after h3 { font-size: 15px; margin-bottom: 6px; }
+.vt .pt-auth { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.vt .pt-auth > span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.vt .pt-auth .chip { white-space: normal; }
+.vt .pt-auth b { font-size: 13px; color: var(--muted); }
+
+/* The final's running score. */
+.vt .pt-score { display: flex; flex-wrap: wrap; gap: 8px 16px; font-weight: 600; }
+.vt .pt-score span { display: inline-flex; align-items: center; gap: 6px; }
+.vt .pt-score i { width: 10px; height: 10px; border-radius: 2px; background: var(--c); }
+.vt .pt-score b { font-size: 18px; }
+
+/* The end (chapter 7): who it ended on and the proof, the path each instrument took, then the practice ballot (the person draws the cross). */
+.vt .bv { display: grid; gap: 4px; padding: 4px 2px 0; }
+.vt .bv-k { font-size: 14px; color: var(--muted); }
+.vt .bv-who { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 56px; font-weight: 800; letter-spacing: -.04em; line-height: 1.02; }
+.vt .bv-who span { display: inline-flex; align-items: center; gap: 12px; }
+.vt .bv-who i { width: 20px; height: 20px; border-radius: 4px; }
+.vt .bv-full { margin: 0; font-size: 15px; color: var(--muted); }
+.vt .bv-proof { display: grid; gap: 8px; margin-top: 12px; }
+.vt .bv-proof p { margin: 0; font-size: 15px; }
+.vt .bv-sq { display: flex; flex-wrap: wrap; gap: 4px; }
+.vt .bv-sq i { width: 22px; height: 22px; border-radius: 4px; background: var(--band); box-shadow: inset 0 0 0 1px var(--line-strong); animation: pt-pop .35s var(--ease-grow, ease-out) both; animation-delay: calc(var(--i) * 40ms + .15s); }
+.vt .bv-sq i.y { background: var(--green); box-shadow: none; }
+.vt .bp h3 { font-size: 18px; }
+.vt .bp h3 span { font-weight: 400; color: var(--muted); }
+.vt .bp > p { margin: 4px 0 14px; font-size: 14px; color: var(--muted); }
+.vt .bp-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.vt .bp-line::before { content: ""; position: absolute; left: 10%; right: 10%; top: 41px; height: 2px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 11px); }
+.vt .bp-line li { display: grid; justify-items: center; gap: 6px; text-align: center; position: relative; min-width: 0; }
+.vt .bp-line .t { font-size: 12.5px; color: var(--muted); height: 20px; }
+.vt .bp-line .n { width: 26px; height: 26px; border-radius: 50%; background: var(--c, #fff); box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--line-strong); position: relative; z-index: 1; animation: pt-pop .4s var(--ease-grow, ease-out) both; animation-delay: calc(var(--i) * 110ms + .3s); }
+.vt .bp-line .n.none { background: var(--bg); box-shadow: 0 0 0 3px var(--bg), inset 0 0 0 1.5px var(--line-strong); }
+.vt .bp-line .n.hit { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
+.vt .bp-line .p { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.vt .bp-line .p.na { font-weight: 400; color: var(--muted); font-size: 13px; }
+.vt .bp-line li.res .t { color: var(--ink); font-weight: 700; }
+.vt .bp-line li.res .n { width: 34px; height: 34px; margin-top: -4px; }
+
+/* The ballot: soft paper, hairlines, one square per party. The cheat-sheet lives in the margin, outside the paper. */
+/* The funnel: a party that left drifts to the rim of the map and dims (it keeps its place on the ring, so the map is still readable); the finalists grow. */
+.vt .rd { transition: left .9s var(--ease-move, ease-in-out), top .9s var(--ease-move, ease-in-out), opacity .6s, filter .6s; }
+.vt .rd.gone { opacity: .32; filter: saturate(.25); z-index: 0; }
+.vt .rd.fin { z-index: 2; }
+.vt .rd.fin .rp { width: 50px; }
+.vt .radar.big .rd.fin .rp { width: 58px; }
+.vt .radar.mini .rd.fin .rp { width: 40px; }
+/* «Quem saiu, e porquê»: the funnel stage by stage (at the reveal and on the result). */
+.vt .fn { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.vt .fn li { display: grid; gap: 6px; padding-left: 12px; border-left: 3px solid var(--line-strong); }
+.vt .fn-s { display: flex; align-items: baseline; gap: 10px; }
+.vt .fn-s b { font-size: 15px; }
+.vt .fn-s i { font-style: normal; font-size: 13px; color: var(--muted); font-weight: 600; }
+.vt .fn-p { display: flex; flex-wrap: wrap; gap: 6px; }
+.vt .fn-x { display: inline-grid; grid-template-columns: 10px auto; gap: 0 6px; align-items: baseline; padding: 4px 9px; border-radius: 8px; background: var(--band); }
+.vt .fn-x i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); align-self: center; grid-row: 1 / 3; }
+.vt .fn-x b { font-size: 14px; }
+.vt .fn-x small { grid-column: 2; font-size: 11px; color: var(--muted); }
+/* «Porque ganhou»: the plain reasons and where the runner-up was ahead. */
+.vt .bw { display: grid; gap: 8px; }
+.vt .bw h3 { font-size: 22px; }
+.vt .bw-why { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 16px; }
+.vt .bw-swap { font-size: 14px; color: var(--muted); }
+.vt .bw-swap b { color: var(--ink); }
+/* «O dossiê»: the finalists' tabs, and what each proposed, voted against and votes with, in the reader's themes. */
+.vt .pt-dos { gap: 14px; }
+.vt .dos-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.vt .dt { display: grid; justify-items: center; gap: 2px; padding: 8px 6px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: var(--bg); cursor: pointer; font: inherit; color: var(--ink); }
+.vt .dt i { width: 18px; height: 6px; border-radius: 3px; background: var(--c); }
+.vt .dt b { font-size: 16px; }
+.vt .dt small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.vt .dt.on { border-color: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 18%, #fff); background: color-mix(in srgb, var(--c) 6%, #fff); }
+.vt .dos-h h3 { display: flex; align-items: baseline; gap: 8px; font-size: 24px; }
+.vt .dos-h h3 i { width: 14px; height: 14px; border-radius: 4px; background: var(--c); align-self: center; }
+.vt .dos-h h3 small { font-size: 13px; font-weight: 500; color: var(--muted); }
+.vt .dos-s { display: grid; gap: 10px; }
+.vt .dos-s > h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding-top: 8px; border-top: 1px solid var(--line); }
+.vt .dos-sum { font-size: 15px; font-weight: 600; }
+.vt .dl { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); align-content: start; }
+.vt .dl-top { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 12px; }
+.vt .dl-out { font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--band); }
+.vt .dl-out.o-lei { background: color-mix(in srgb, var(--pos-f) 14%, #fff); color: #2F5A22; }
+.vt .dl-out.o-caiu { background: color-mix(in srgb, var(--pos-c) 12%, #fff); color: #8E2A20; }
+.vt .dl-d { color: var(--muted); }
+.vt .dl-ot { color: var(--warn, #9A4B2B); font-weight: 600; }
+.vt .dl-by, .vt .dl-bl { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.vt .dl .q-plain { font-size: 16px; line-height: 1.3; font-weight: 600; }
+.vt .dl-b { display: flex; gap: 8px; flex-wrap: wrap; }
+.vt .dl-b .ob { flex: 1 1 140px; padding: 10px 12px; }
+.vt .dos-co { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.vt .dos-co li { display: grid; grid-template-columns: auto minmax(40px, 1fr) 42px; gap: 4px 10px; align-items: center; }
+.vt .co-bar { height: 8px; border-radius: 4px; background: var(--band); overflow: hidden; }
+.vt .co-bar i { display: block; height: 100%; background: var(--c); }
+.vt .dos-co b { font-size: 15px; text-align: right; }
+.vt .dos-co small { grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin-top: -4px; }
+@media (min-width: 760px) { .vt .dos-s { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vt .dos-s > h3, .vt .dos-s > .dos-sum { grid-column: 1 / -1; } .vt .dos-s.co { grid-template-columns: 1fr; } }
+/* «Os números»: every party with the figures behind the result. A phone gets two lines per party, a PC one row. */
+.vt .nm { display: grid; gap: 8px; }
+.vt .nm h3 { font-size: 22px; }
+.vt .nm-sub { font-size: 13px; color: var(--muted); }
+.vt .nm-list { display: grid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.vt .nm-r { display: grid; gap: 6px 12px; padding: 10px 12px; border-top: 1px solid var(--line); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.vt .nm-r:first-child { border-top: 0; }
+.vt .nm-r.res { background: var(--green-soft); box-shadow: inset 3px 0 0 var(--c); }
+.vt .nm-p { display: grid; grid-template-columns: 12px auto; gap: 0 8px; align-items: baseline; min-width: 0; }
+.vt .nm-p i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); align-self: center; grid-row: 1 / 3; }
+.vt .nm-p b { font-size: 16px; }
+.vt .nm-p small { grid-column: 2; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vt .nm-b { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.vt .nm-b b { font-size: 16px; min-width: 38px; text-align: right; }
+.vt .nm-bar { height: 8px; border-radius: 4px; background: var(--band); overflow: hidden; }
+.vt .nm-bar i { display: block; height: 100%; background: var(--c); border-radius: 4px; }
+.vt .nm-c { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 14px; font-weight: 600; }
+.vt .nm-c span { display: grid; gap: 1px; }
+.vt .nm-c small { font-size: 11px; font-weight: 500; color: var(--muted); }
+.vt .nm-c .x { color: var(--pos-c); }
+.vt .nm-note { font-size: 13px; color: var(--muted); }
+@media (min-width: 760px) {
+  .vt .nm-r { grid-template-columns: minmax(150px, 1.1fr) minmax(160px, 1.2fr) minmax(0, 2fr); }
+  .vt .nm-c { grid-column: auto; }
+}
+.vt .bb-hd { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.vt .bb-hd h3 { font-size: 22px; }
+.vt .bb-sub { margin: 2px 0 14px; font-size: 14px; color: var(--muted); }
+.vt .bb-desk { display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 0 12px; }
+.vt .bb-desk.nocab { grid-template-columns: 0 minmax(0, 1fr); gap: 0; }
+.vt .bb-cab { display: grid; grid-template-rows: 76px; grid-auto-rows: 60px; overflow: hidden; transition: opacity .3s, transform .3s var(--ease-move, ease); }
+.vt .bb-desk.nocab .bb-cab { opacity: 0; transform: translateX(-16px); }
+.vt .bb-ch { align-self: end; font-size: 11px; color: var(--muted); padding-bottom: 8px; line-height: 1.2; }
+.vt .bb-c { display: grid; align-content: center; gap: 5px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.vt .bb-c.best { color: var(--ink); }
+.vt .bb-x { margin-left: 5px; font-size: 11px; font-weight: 600; color: var(--ink); }
+.vt .bb-bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.vt .bb-bar i { display: block; height: 100%; background: var(--muted); border-radius: 2px; }
+.vt .bb-c.best .bb-bar i { background: var(--green); }
+.vt .bb-paper { background: var(--paper, #F6F3EC); border: 1px solid #D5CEBC; border-radius: 10px; box-shadow: 0 1px 0 #fff inset, 0 10px 22px rgb(28 38 33 / .07); transform-origin: 50% 0; overflow: hidden; }
+.vt .bb-ph { height: 76px; display: grid; place-content: center; gap: 1px; text-align: center; padding: 0 12px; border-bottom: 1px solid #CFC7B3; background: linear-gradient(#EFEADD, var(--paper, #F6F3EC)); }
+.vt .bb-ph b { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.vt .bb-ph small { font-size: 12px; color: var(--muted); }
+.vt .bb-r { height: 60px; display: grid; grid-template-columns: minmax(0, 1fr) 24px 44px; align-items: center; gap: 12px; padding: 0 14px 0 14px; border-bottom: 1px solid #E1DAC8; transition: background .15s; }
+.vt .bb-r:last-child { border-bottom: 0; }
+.vt .bb-r:hover { background: rgb(255 255 255 / .55); }
+.vt .bb-r.x { background: #fff; }
+.vt .bb-nm { display: grid; line-height: 1.15; min-width: 0; }
+.vt .bb-nm b { font-size: 17px; letter-spacing: .01em; }
+.vt .bb-nm small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vt .bb-sym { width: 22px; height: 22px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px rgb(255 255 255 / .8); }
+.vt .bb-bx { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; background: none; border: 0; cursor: pointer; border-radius: 8px; }
+.vt .bb-bx > span { width: 34px; height: 34px; display: grid; place-items: center; background: #fff; border: 1.5px solid var(--ink); border-radius: 5px; transition: box-shadow .15s; }
+.vt .bb-bx:hover > span { box-shadow: 0 0 0 3px var(--green-soft); }
+.vt .bb-bx:disabled { cursor: default; }
+.vt .bb-bx svg { width: 28px; height: 28px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+.vt .bb-bx svg path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bl-draw .16s ease-out forwards; }
+.vt .bb-bx svg path + path { animation-delay: .17s; }
+@keyframes bl-draw { to { stroke-dashoffset: 0; } }
+.vt .bb-say { margin: 12px 0 0; min-height: 22px; font-size: 14px; color: var(--muted); }
+.vt .bb-say b { color: var(--ink); }
+.vt .bb > .btn { margin-top: 10px; }
+.vt .bb-urn { display: block; margin: 8px auto 0; width: 150px; height: 130px; animation: vt-rise .35s ease both; }
+.vt .bb-paper.fold { animation: bb-fold 1.6s var(--ease-move, ease) forwards; }
+@keyframes bb-fold {
+  0% { transform: none; }
+  28% { transform: perspective(900px) rotateX(70deg) scaleY(.55); }
+  46% { transform: perspective(900px) rotateX(78deg) scale(.42, .28); }
+  100% { transform: perspective(900px) rotateX(80deg) scale(.16, .1) translateY(1500px); opacity: 0; }
+}
+.vt .pt-h { font-size: 18px; }
+.vt .pt-day { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.vt .pt-day h3 { font-size: 16px; }
+.vt .pt-day a, .vt .pt-day .link { color: var(--green); font-weight: 600; font-size: 15px; }
+@media (max-width: 559px) {
+  .vt .bv-who { font-size: 48px; }
+  .vt .pt-big { font-size: 64px; }
+  .vt .pt-hero h2 { font-size: 24px; }
+}
+@media (min-width: 760px) {
+  .vt .pt { padding: 20px 32px 28px; }
+  .vt .pt-cover { max-width: 760px; width: 100%; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vt .pt-cover, .vt .pt-big, .vt .pt-cover .btn.primary, .vt .rd.flip i, .vt .rd.flip b, .vt .pt-dots i.on, .vt .bv-sq i, .vt .bp-line .n, .vt .bb-bx svg path, .vt .bb-paper.fold, .vt .pt-line li.now .pt-n { animation: none; }
+  .vt .rd, .vt .duel, .vt .bb-cab { transition: none; }
+}
+.vt .ans .btn { hyphens: none; overflow-wrap: normal; white-space: nowrap; }
+
+.vt .duo-n .chip i, .vt .duo-res .chip i, .vt .duo-res .res-bar i { background: var(--muted); }
+
+/* «Quem se mexe» (chapter 4): one row per party still in the game, anonymous, bar = laws it wrote in the main theme. */
+.vt .ini { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.vt .ini-r { display: grid; grid-template-columns: minmax(78px, auto) 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--line); }
+.vt .ini-r:first-child { border-top: 0; }
+.vt .ini-p { display: inline-flex; align-items: center; gap: 7px; }
+.vt .ini-p i { width: 12px; height: 12px; border-radius: 50%; background: var(--nc); }
+.vt .ini-bar { height: 8px; border-radius: 4px; background: var(--band); overflow: hidden; }
+.vt .ini-bar i { display: block; height: 100%; border-radius: 4px; background: var(--nc); }
+.vt .ini-n { text-align: right; line-height: 1.2; }
+.vt .ini-n small, .vt .ini-o { display: block; font-size: 11px; color: var(--muted); }
+.vt .ini-o { grid-column: 2 / 4; }
+.vt .ini-r.zero .ini-p b, .vt .ini-r.zero .ini-n b { text-decoration: underline wavy; text-underline-offset: 3px; }
+.vt .ini-v { margin: 12px 0; font-size: 16px; }
+
+/* «Tema a tema» on the result: each picked theme scored on its own. */
+.vt .bt { display: grid; gap: 10px; }
+.vt .bt h3 { font-size: 22px; }
+.vt .bt-r { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--band); }
+.vt .bt-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.vt .bt-h em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--green); }
+.vt .bt-h small { margin-left: auto; font-size: 12px; color: var(--muted); }
+.vt .bt-r p { margin: 4px 0 0; font-size: 15px; }
+.vt .bt-r p.bt-i { font-size: 13px; color: var(--muted); }
+
+/* Dossier extras: «Falou ou fez?» dots, the Budget asks, and «Os teus candidatos» with the district's seats as dots. */
+.vt .dos-strip { margin: 8px 0 12px; }
+.vt .dos-q { margin: 8px 0 4px; font-size: 13px; font-weight: 700; }
+.vt .dos-strip .dots { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.vt .dos-strip .dots i, .vt .dos-leg i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; animation: dpop .4s both; animation-delay: calc(var(--i, 0) * 25ms); }
+.vt .dos-strip .dots small { font-size: 12px; color: var(--muted); }
+.vt .o-lei { background: var(--green); } .vt .o-curso { background: #b9bdb9; } .vt .o-caiu { background: #c0453a; }
+.vt .dos-leg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.vt .dos-leg i { animation: none; width: 10px; height: 10px; margin-left: 8px; } .vt .dos-leg i:first-child { margin-left: 0; }
+@keyframes dpop { from { transform: scale(0); } to { transform: scale(1); } }
+.vt .bud-bar { height: 12px; border-radius: 6px; background: var(--band); overflow: hidden; }
+.vt .bud-bar i { display: block; height: 100%; min-width: 2px; background: var(--green); border-radius: 6px; }
+.vt .bud-n { margin: 3px 0 6px; font-size: 14px; }
+.vt .bud-wins { margin: 4px 0 8px; padding-left: 18px; font-size: 14px; }
+.vt .seats { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.vt .seats i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); opacity: .35; }
+.vt .seats i.me { opacity: 1; box-shadow: 0 0 0 2px var(--surface, #fff), 0 0 0 3px var(--c); }
+.vt .cd { display: grid; grid-template-columns: 40px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.vt .cd-av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 700; font-size: 14px; }
+.vt .cd-b { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 2px 0; font-size: 13px; }
+.vt .cd-t { color: var(--green); font-weight: 700; } .vt .cd-d { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .vt .dos-strip .dots i { animation: none; } }
+
+.vt .bw-cross { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
+.vt .bv-base { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+/* The first summary sentence under a plain title: smaller and quieter, so the title is what the eye reads. */
+.vt .q-sub { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.35; text-wrap: pretty; }
+.vt .duel .q-sub { font-size: 13px; }
+.vt .lc .q-sub { font-size: 13px; }

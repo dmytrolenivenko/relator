@@ -242,10 +242,21 @@ export const STOP = {
 /* ---------- Release, retention, takedown, flags ---------- */
 export const RETENTION_DAYS = 90;
 export const TAKEDOWN_FILE = 'tools/takedown.json';
+/**
+ * The week derived/ belongs to: the date (UTC, YYYY-MM-DD) of that week's Monday. derived/ is rebuilt once a week, on the first
+ * run of each Monday (IMPIC republishes the BASE zips weekly); the rest of the week reuses it. Used by derived.mjs (refreshedIn)
+ * and derived-key.mjs (the CI cache key), so both turn over at the same moment.
+ */
+export function derivedWeek(date = new Date()) {
+  const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); // back to Monday (getUTCDay: Sunday 0 … Saturday 6)
+  return d.toISOString().slice(0, 10);
+}
+
 // Bump when a rule changes the numbers: a published derived/ built under an older version is rebuilt at once.
-export const DERIVED_RULES_VERSION = 14; // 14: reads the 8 Nov 2026 shape of the BASE contracts (parties as objects, CPV list, criterion per lot), B16 and the buyer tile count contests only (not «Contratação excluída», isenções, acordo-quadro), lots with different criteria apart, framework name filtered for personal data; 13: B10/B12 read the modifications of every contract year (2022–26), B14 compares the reported close with the planned end, B16 (award criterion), entity pages gain the framework's name, the tender documents link, the price-only share of a buyer's competitive euros and the contracts resolved, revoked or annulled; contracts.mjs retired; 12: EU funds carry PRR project dates, amounts and loans (F5–F6), PT2030 eligible cost executed (F7), PRR by head office on municipios.json (F8); 11: a page also for 1 M€ or more in contracts (PAGE_MIN_EUROS), however few; 10: EU funds (D4) on the entity pages, funds-only pages for recipients without contracts, fundos.json, two fund columns in entidades-lista.json; 9: agenda/painel.json (cross-filter cells + biggest contracts); 8: agenda/index.json outlook gains pairs (who buys from whom), months (when it ends, by award kind) and a kinds count per district; 7: B11–B15 (publication, modifications over time, discount by bidders, committed future, local elections); 6: entidades-lista.json, entity ending/topCategories/buyerType; 5: agenda/perfis.json (buyer type, buyer history, holder volume); 4: agenda/index.json outlook (O meu mercado before a choice); 3: categorias.json (one market per CPV division); 2: grounds of direct awards (v1.1), modifications on rows (v1.2), supplier direct-award share
+export const DERIVED_RULES_VERSION = 15; // 15: categorias.json flow names 60 buyers (was 12), 3 sellers each, drawn in three stages on Ministérios («Mostrar mais»); 14: reads the 8 Nov 2026 shape of the BASE contracts (parties as objects, CPV list, criterion per lot), B16 and the buyer tile count contests only (not «Contratação excluída», isenções, acordo-quadro), lots with different criteria apart, framework name filtered for personal data; 13: B10/B12 read the modifications of every contract year (2022–26), B14 compares the reported close with the planned end, B16 (award criterion), entity pages gain the framework's name, the tender documents link, the price-only share of a buyer's competitive euros and the contracts resolved, revoked or annulled; contracts.mjs retired; 12: EU funds carry PRR project dates, amounts and loans (F5–F6), PT2030 eligible cost executed (F7), PRR by head office on municipios.json (F8); 11: a page also for 1 M€ or more in contracts (PAGE_MIN_EUROS), however few; 10: EU funds (D4) on the entity pages, funds-only pages for recipients without contracts, fundos.json, two fund columns in entidades-lista.json; 9: agenda/painel.json (cross-filter cells + biggest contracts); 8: agenda/index.json outlook gains pairs (who buys from whom), months (when it ends, by award kind) and a kinds count per district; 7: B11–B15 (publication, modifications over time, discount by bidders, committed future, local elections); 6: entidades-lista.json, entity ending/topCategories/buyerType; 5: agenda/perfis.json (buyer type, buyer history, holder volume); 4: agenda/index.json outlook (O meu mercado before a choice); 3: categorias.json (one market per CPV division); 2: grounds of direct awards (v1.1), modifications on rows (v1.2), supplier direct-award share
 export const FLAGS = {
-  refresh: 'VP_DERIVED_REFRESH',    // =1 rebuilds even when derived/ was already built this month
+  refresh: 'VP_DERIVED_REFRESH',    // =1 rebuilds even when derived/ was already built this week
   sioe: 'VP_SIOE',                  // =0 skips the SIOE export (on by default: the licence answer is not awaited, user 22 Oct 2026)
   outDir: 'VP_DERIVED_DIR',         // where derived/ is written (default web/public/derived)
   key: 'VP_DERIVED_KEY'             // the cache key of the CI job: derived/ restored under the same key is as new as it can be (exit 3)
@@ -256,3 +267,49 @@ export const SIOE_SUBSECTORS = {
   municipios: 'S131322', fundosAutonomos: 'S13112', estado: 'S13111', freguesias: 'S131323',
   empresasCentrais: 'S11001AC', empresasMunicipais: 'S11001AA', servicosAutonomosLocais: 'S131324'
 };
+
+/* ---------- Primeira vez a votar (primeira-vez.mjs): CNE FAQ + Portal do Eleitor ---------- */
+// The CNE FAQ lists are one page per election type: /faq2/<topic>/<election>. 3 is the Legislativas. The facts read here (registration age,
+// documents, opening hours, early voting) read the same for every election, so one election is read, as a constant and not a choice.
+export const CNE_FAQ_ELECTION = 3;
+export const CNE_FAQ_TOPICS = { 95: 'Recenseamento / Direito de Voto em Portugal', 106: 'Voto antecipado em Portugal', 108: 'Votação em Portugal' };
+export const cneFaqUrl = topic => `${CNE_SITE}/faq2/${topic}/${CNE_FAQ_ELECTION}`;
+export const PORTAL_ELEITOR = {
+  'pe-voto-antecipado': 'https://www.portaldoeleitor.pt/pt/Eleitor/VotarAntecipadamente',
+  'pe-onde-se-vota': 'https://www.portaldoeleitor.pt/pt/Eleitor/OndeSeVota'
+};
+/** The questions the art reads, matched on their exact text: a reworded question may carry a changed fact, so the step stops. */
+export const PRIMEIRA_VEZ_QUESTIONS = {
+  registo: { topic: 95, q: 'Sou cidadão português e resido em território nacional. O que devo fazer para me inscrever no recenseamento eleitoral?' },
+  mudeiMorada: { topic: 95, q: 'Mudei de residência. O que devo fazer para transferir o meu recenseamento?' },
+  dezoito: { topic: 95, q: 'Posso votar se fizer 18 anos no dia da eleição?' },
+  documentos: { topic: 108, q: 'Quais os documentos de que preciso para votar?' },
+  semDocumento: { topic: 108, q: 'Não tenho documento de identificação. Posso votar?' },
+  horario: { topic: 108, q: 'No dia da eleição, em que horário posso votar?' },
+  antecipado: { topic: 106, q: 'O que é o voto antecipado em mobilidade e onde se exerce?' },
+  local: { topic: 108, q: 'Posso votar pela internet? E por sms?' },
+  assinalar: { topic: 108, q: 'Como assinalo o meu voto?' },
+  enganar: { topic: 108, q: 'Se me enganar a pôr a cruz no boletim o que devo fazer?' },
+  segredo: { topic: 108, q: 'Posso revelar o meu sentido de voto?' },
+  prioridade: { topic: 108, q: 'Quem tem prioridade nas filas para votar?' }
+};
+/** A card is a question that speaks to the voter (one of these whole words) and whose official answer starts with Sim or Não. */
+export const FIRST_PERSON_WORDS = ['posso', 'sou', 'estou', 'tenho', 'mudei', 'inscrevi-me', 'meu', 'minha', 'me'];
+export const MIN_CARDS = 8;
+export const MIN_CARDS_PER_VERDICT = 3;
+/** Share by which the card pool may shrink against the published file before the run log says so. */
+export const CARDS_DROP_SHARE = 1 / 3;
+/** «sétimo dia anterior»: read through this fixed map, never guessed; an unknown word stops the step. */
+export const ORDINALS = { primeiro: 1, segundo: 2, terceiro: 3, quarto: 4, quinto: 5, sexto: 6, 'sétimo': 7, oitavo: 8, nono: 9, 'décimo': 10 };
+export const PRIMEIRA_VEZ_LICENCE = 'Licença não indicada pela CNE: perguntas e respostas copiadas palavra por palavra, com a ligação à página';
+/** The CNE's «Esclarecimentos · Dia da eleição · Território nacional» (a PDF per election; Legislativas 2025 is the latest). */
+export const CNE_CADERNO = {
+  id: 'cne-caderno-dia-eleicao',
+  name: 'CNE · Esclarecimentos · Dia da eleição (território nacional)',
+  url: 'https://www.cne.pt/sites/default/files/dl/eleicoes/2025_ar/docs_apoio/2025_ar_caderno_esclarecimentos_dia_eleicao_tn.pdf'
+};
+/** The government's guide «Votar em eleições portuguesas» on gov.pt (plain HTML): the blank and the null vote, the early-vote letter and its day, the document. */
+export const GOV_GUIA = { id: 'gov-guia-votar', name: 'gov.pt · Votar em eleições portuguesas', url: 'https://www.gov.pt/pt/guias/votar' };
+export const GOV_LICENCE = 'Licença não indicada pelo gov.pt: texto copiado palavra por palavra, com a ligação à página';
+export const CADERNO_LICENCE = 'Licença não indicada pela CNE: texto copiado palavra por palavra, com a ligação ao documento';
+export const PORTAL_LICENCE = 'Licença não indicada pelo Portal do Eleitor: texto copiado palavra por palavra, com a ligação à página';

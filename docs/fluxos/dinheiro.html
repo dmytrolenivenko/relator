@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Left of the dashed line runs at build time. <code>budget.mjs</code>, <code>amendments.mjs</code> and <code>concursos.mjs</code> rebuild every day; <code>derived.mjs</code> rebuilds once a month (it exits with code 3, "nothing new", until the month changes or the cache key misses). <code>web/public/derived/</code> is never committed and never sent to R2: it lives in the GitHub Actions cache and ships inside the built site. Boxes marked <i>changed</i> or <i>new</i> were touched since the 27 Oct 2026 version of this page.</figcaption>
+    <figcaption>Left of the dashed line runs at build time. <code>budget.mjs</code>, <code>amendments.mjs</code> and <code>concursos.mjs</code> rebuild every day; <code>derived.mjs</code> rebuilds once a week, on the first run of each Monday (it exits with code 3, "nothing new", until a new week starts or the cache key misses). <code>web/public/derived/</code> is never committed and never sent to R2: it lives in the GitHub Actions cache and ships inside the built site. Boxes marked <i>changed</i> or <i>new</i> were touched since the 27 Oct 2026 version of this page.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -254,12 +254,12 @@ html.mapfull .tools { display: none; }
         <ol class="steps">
           <li><b><code>budget.mjs</code></b> (step 3, daily) reads the Entidade Orçamental <code>.xls</code> files, Eurostat's COFOG groups, the party votes on each budget and the vote on each State account: <code>budget.json</code>.</li>
           <li><b><code>amendments.mjs</code></b> (step 4, daily) reads Parliament's <code>DAOE</code> amendment files: <code>orcamento-alteracoes.json</code> (counts, approved ones, votes) and one list of the other amendments per year.</li>
-          <li><b><code>derived.mjs</code></b> (step 5, monthly) reads the five BASE zips, their modifications, PRR, PT2030, SIOE and CNE, and writes about 60 000 pages into <code>web/public/derived/</code>; only <code>derived-sources.json</code> goes into the data folder, so the zips' receipts are kept and shown.</li>
+          <li><b><code>derived.mjs</code></b> (step 5, weekly) reads the five BASE zips, their modifications, PRR, PT2030, SIOE and CNE, and writes about 60 000 pages into <code>web/public/derived/</code>; only <code>derived-sources.json</code> goes into the data folder, so the zips' receipts are kept and shown.</li>
           <li><b><code>concursos.mjs</code></b> (step 6, daily) keeps today's open tenders with their days for proposals, linking buyers through <code>entidades-index.json</code>: <code>concursos.json</code>.</li>
           <li><b>In the browser</b>, four services and eight screens read them.</li>
         </ol>
         <div>
-          <p><b>Daily or monthly.</b> The job computes a cache key with <code>tools/derived-key.mjs</code>: <code>derived-v&lt;rules&gt;-&lt;YYYY-MM&gt;</code> (today <code>derived-v14-2026-11</code>; the old <code>-c&lt;contracts rules&gt;</code> part went with <code>contracts.mjs</code>). <code>actions/cache</code> restores <code>web/public/derived</code> under that key. A miss (first run of a month, or a rules change) sets <code>VP_DERIVED_REFRESH=1</code>; otherwise <code>derived.mjs</code> exits 3, "nothing new". On a miss the newest older <code>derived-v*</code> is restored first, so a failed build still leaves the last good pages.</p>
+          <p><b>Daily or weekly.</b> The job computes a cache key with <code>tools/derived-key.mjs</code>: <code>derived-v&lt;rules&gt;-&lt;Monday&gt;</code>, the date of this week's Monday (today <code>derived-v14-2026-11-09</code>; the old <code>-c&lt;contracts rules&gt;</code> part went with <code>contracts.mjs</code>). <code>actions/cache</code> restores <code>web/public/derived</code> under that key. A miss (first run of a Monday, or a rules change) sets <code>VP_DERIVED_REFRESH=1</code>; otherwise <code>derived.mjs</code> exits 3, "nothing new". On a miss the newest older <code>derived-v*</code> is restored first, so a failed build still leaves the last good pages.</p>
           <p><b>Optional steps.</b> All four are optional in <code>run.mjs</code>: a failure copies the published output back, writes a <code>::warning::</code> and a line in <code>.data-skipped.md</code>. After deploy, "Report kept data" fails the job, so a kept copy is never silent. A guard step before the build stops the prod deploy if <code>derived/index.json</code> or <code>barometro.json</code> is missing.</p>
           <p><b>Test site.</b> <code>deploy-master.yml</code> runs only <code>derived.mjs</code>, standalone (<code>VP_DERIVED_STANDALONE=1</code>), and shows the committed budget and tenders.</p>
         </div>
@@ -506,7 +506,7 @@ const FLOW = {
    "lane": "scr",
    "row": 6,
    "t": "derived.mjs",
-   "s": "step 5 · monthly · → web/public/derived/",
+   "s": "step 5 · weekly · → web/public/derived/",
    "tip": "<p>The Dinheiro build: Barómetro, entity pages, the contracts Agenda, markets (CPV), ministries, municípios and EU funds, from the five BASE zips, their modifications and the EU-funds workbooks, with a receipt on every number. Writes into <code>derived.next<\/code>, then swaps the folder. <code>DERIVED_RULES_VERSION<\/code> is 14.<\/p><p>Skips (exit 3) when <code>VP_DERIVED_KEY<\/code> equals the published <code>inputKey<\/code> or the month is the same. If the EU-funds stage fails it builds the rest and lists it in <code>index.json → partial<\/code>, which turns the job red.<\/p><p>Stops on growth or shrink against the last build beyond limits, a criterion or <code>tipoFimContrato<\/code> text the constants do not know, B14/B16 lines that do not add up, an entity page over 150 KB, person-shaped names above 3× the baseline, and ~20 more. <code>tools/takedown.json<\/code> (NIFs removed on request, rule R19; empty today) goes to every collector.<\/p>",
    "rel": [
     "libbase",
@@ -609,7 +609,7 @@ const FLOW = {
    "row": 0,
    "t": "budget.json",
    "s": "78 KB · areas, years, party votes, accounts",
-   "tip": "<p><code>{ firstYear, parties, areas, groupMoney, years, sources }<\/code>: per year the approved and spent amount by area, monthly execution, the COFOG groups, the parties' votes on the budget and the vote on that year's Conta Geral do Estado. Committed with the data.<\/p><p>Read by /orcamento, /financas and every budget vote on /votacao/:id.<\/p>"
+   "tip": "<p><code>{ firstYear, parties, areas, groupMoney, years, sources }<\/code>: per year the approved and spent amount by area, monthly execution, the COFOG groups (one headline year, and since 9 Nov 2026 every Eurostat year from firstYear in <code>groupMoney.history</code> for the area pages), the parties' votes on the budget and the vote on that year's Conta Geral do Estado. Committed with the data.<\/p><p>Read by /orcamento, /orcamento/area/:code, /financas and every budget vote on /votacao/:id.<\/p>"
   },
   {
    "id": "jalter",
@@ -637,7 +637,7 @@ const FLOW = {
    "row": 6,
    "t": "derived/index.json",
    "s": "inputKey · refreshedIn · partial[] · counts",
-   "tip": "<p>The build's own record: <code>inputKey<\/code> (compared with <code>VP_DERIVED_KEY<\/code> to skip a rebuild), <code>refreshedIn<\/code>, <code>rulesVersion<\/code> (14), <code>partial[]<\/code> (stages that failed), page counts and the accounting of what was left out.<\/p><p>The folder lives in the GitHub Actions cache under <code>derived-v&lt;rules&gt;-&lt;YYYY-MM&gt;<\/code> (<code>tools/derived-key.mjs<\/code>). Since 8 Nov 2026 the prod deploy checks that <code>index.json<\/code> and <code>barometro.json<\/code> exist before it builds: a cold cache and a failed build now stop the deploy instead of shipping a site without company pages. Read by /financas, /seguir, the entity page and <code>sitemap.mjs<\/code>.<\/p>"
+   "tip": "<p>The build's own record: <code>inputKey<\/code> (compared with <code>VP_DERIVED_KEY<\/code> to skip a rebuild), <code>refreshedIn<\/code> (the week's Monday), <code>rulesVersion<\/code> (14), <code>partial[]<\/code> (stages that failed), page counts and the accounting of what was left out.<\/p><p>The folder lives in the GitHub Actions cache under <code>derived-v&lt;rules&gt;-&lt;Monday YYYY-MM-DD&gt;<\/code> (<code>tools/derived-key.mjs<\/code>). Since 8 Nov 2026 the prod deploy checks that <code>index.json<\/code> and <code>barometro.json<\/code> exist before it builds: a cold cache and a failed build now stop the deploy instead of shipping a site without company pages. Read by /financas, /seguir, the entity page and <code>sitemap.mjs<\/code>.<\/p>"
   },
   {
    "id": "jent",
@@ -684,7 +684,8 @@ const FLOW = {
    "row": 12,
    "t": "derived/categorias.json",
    "s": "one market per CPV division",
-   "tip": "<p>45 markets (CPV divisions) with their spending, buyers, suppliers, concentration and price rises after signing (<code>priceRises()<\/code>, from the modifications). Stops under 40 categories. Read by the Categorias tab of /contratos, /financas and /concorrencia.<\/p>"
+   "tip": "<p>45 markets (CPV divisions) with their spending, buyers, suppliers, concentration and price rises after signing (<code>priceRises()<\/code>, from the modifications). Stops under 40 categories. Also <code>flow<\/code>: the year's 60 biggest buyers and each one's 3 biggest sellers (Ministérios' «Quem contrata com quem» draws 10, 20 or 30 of its ministries' buyers, «Mostrar mais»). Read by the Categorias tab of /contratos, /financas and /concorrencia.<\/p>",
+   "change": "changed"
   },
   {
    "id": "jtut",
@@ -776,7 +777,7 @@ const FLOW = {
    "row": 0,
    "t": "budget.component.ts",
    "s": "/orcamento · areas, execution, votes, amendments",
-   "tip": "<p>The State Budget page: each area's approved and spent money, monthly execution, how each party voted the budget and its Conta Geral, and <code>budget-amendments.component.ts<\/code> with each party's amendments, their votes and (on request) the amendments not approved. Ministry totals come from <code>tutelas.json<\/code>.<\/p>",
+   "tip": "<p>The State Budget page: each area's approved and spent money, monthly execution, how each party voted the budget (<code>vp-vote-bar<\/code>, with the seats of the day) and, in the same fold, <code>budget-amendments.component.ts<\/code>: a row per party with its vote and its amendments, which opens them one by one with their votes (the ones not approved loaded on request); then the year's Conta Geral. Ministry totals come from <code>tutelas.json<\/code>. «Folha de cálculo (CSV)»: the areas table of the chosen year (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p>",
    "end": true,
    "src": "web/src/app/features/budget/budget.component.ts:63",
    "change": "changed"
@@ -798,7 +799,7 @@ const FLOW = {
    "row": 4,
    "t": "contratos.component.ts",
    "s": "/contratos · 3 tabs (?lista=)",
-   "tip": "<p>Three tabs on one page: Ministérios (<code>ministerios.component.ts<\/code>, <code>tutelas.json<\/code>), Categorias (<code>categorias.component.ts<\/code>, <code>categorias.json<\/code> + <code>barometro.json<\/code>) and Municípios (<code>municipios.component.ts<\/code>, <code>municipios.json<\/code>). The old tab ?lista=empresas is now /entidades; <code>/ministerios<\/code>, <code>/categorias<\/code>, <code>/categoria/:cpv<\/code>, <code>/municipios<\/code> and <code>/municipio/:nif<\/code> redirect here.<\/p>",
+   "tip": "<p>Three tabs on one page: Ministérios (<code>ministerios.component.ts<\/code>, <code>tutelas.json<\/code>: «Quem contrata com quem» then one list of the ministries, each row with its split bar; the separate bar chart was folded into that list on 9 Nov 2026), Categorias (<code>categorias.component.ts<\/code>, <code>categorias.json<\/code> + <code>barometro.json<\/code>) and Municípios (<code>municipios.component.ts<\/code>, <code>municipios.json<\/code>). The old tab ?lista=empresas is now /entidades; <code>/ministerios<\/code>, <code>/categorias<\/code>, <code>/categoria/:cpv<\/code>, <code>/municipios<\/code> and <code>/municipio/:nif<\/code> redirect here. «Folha de cálculo (CSV)»: on each tab, every row as filtered (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p>",
    "src": "web/src/app/features/financas/contratos.component.ts:28",
    "change": "changed"
   },
@@ -809,7 +810,7 @@ const FLOW = {
    "row": 6,
    "t": "entidades.component.ts",
    "s": "/entidades · sortable list · Recebem fundos",
-   "tip": "<p>Every entity with a page, sortable and filterable by role (compram, vendem, recebem fundos), type, ministry and unit. It paints from <code>entidades-top.json<\/code> and swaps to the full <code>entidades-lista.json<\/code> when that arrives; the EU-funds role takes its key numbers from <code>fundos.json<\/code>. A row opens <code>/entidade/:nif<\/code>.<\/p>",
+   "tip": "<p>Every entity with a page, sortable and filterable by role (compram, vendem, recebem fundos), type, ministry and unit. It paints from <code>entidades-top.json<\/code> and swaps to the full <code>entidades-lista.json<\/code> when that arrives; the EU-funds role takes its key numbers from <code>fundos.json<\/code>. Three levels (9 Nov): a row opens in place (<code>entidade-open.component.ts<\/code>, <code>?abrir=<\/code>: its facts from the list's row, then the 3 it deals with most and its 3 biggest contracts from the entity's shard, fetched on open), and its name leads to <code>/entidade/:nif<\/code>. «Folha de cálculo (CSV)»: every name as filtered; the full list is fetched on the click (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p>",
    "src": "web/src/app/features/financas/entidades.component.ts:284",
    "change": "changed"
   },
@@ -820,7 +821,7 @@ const FLOW = {
    "row": 8,
    "t": "entity.component.ts",
    "s": "/entidade/:nif · one body or company",
-   "tip": "<p>Loads one shard (<code>entidades/&lt;NNN&gt;.json<\/code>) and shows that entity: totals, partners, markets, contracts with their last modification and framework name, the tender documents, the EU funds with project dates. \"Seguir\" stores the NIF in <code>localStorage<\/code> (<code>follow.service.ts<\/code>), never on a server.<\/p><p>Reports <code>view<\/code>, <code>download<\/code>, <code>feedback<\/code> and <code>claim<\/code> events to the Worker (<code>/api/event<\/code>): see <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
+   "tip": "<p>Loads one shard (<code>entidades/&lt;NNN&gt;.json<\/code>) and shows that entity: totals, partners, markets, contracts with their last modification and framework name, the tender documents, the EU funds with project dates. \"Seguir\" stores the NIF in <code>localStorage<\/code> (<code>follow.service.ts<\/code>), never on a server. Beside «Descarregar JSON», «Folha de cálculo (CSV)»: the open side's lists in one table (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p><p>Reports <code>view<\/code>, <code>download<\/code>, <code>feedback<\/code> and <code>claim<\/code> events to the Worker (<code>/api/event<\/code>): see <a href=\"job-diario.html\">Run and deploy<\/a>.<\/p>",
    "src": "web/src/app/features/entity/entity.component.ts:63"
   },
   {
@@ -830,7 +831,7 @@ const FLOW = {
    "row": 11,
    "t": "barometro.component.ts",
    "s": "/concorrencia · the Barómetro",
-   "tip": "<p>One question per figure (<code>figure-b1<\/code> … <code>figure-b16<\/code>), from <code>barometro.json<\/code> and <code>categorias.json<\/code>. <code>barometro-embed.component.ts<\/code> serves one figure alone at <code>/barometro/embed/:id<\/code> for other sites. <code>/barometro<\/code> redirects here.<\/p>",
+   "tip": "<p>One question per figure (<code>figure-b1<\/code> … <code>figure-b16<\/code>), from <code>barometro.json<\/code> and <code>categorias.json<\/code>. <code>barometro-embed.component.ts<\/code> serves one figure alone at <code>/barometro/embed/:id<\/code> for other sites. <code>/barometro<\/code> redirects here. Three levels (9 Nov): a figure's row opens in place (<code>?figura=<\/code>: the reading, the number, the data day) and leads to the figure's page <code>/concorrencia/:id<\/code> (<code>barometro-figure-page.component.ts<\/code>, the whole chart); <code>/barometro/:id<\/code> redirects there.<\/p>",
    "src": "web/src/app/features/barometro/barometro.component.ts:45",
    "change": "changed"
   },
@@ -851,9 +852,20 @@ const FLOW = {
    "row": 15,
    "t": "painel.component.ts",
    "s": "/mercado · Agenda + open tenders",
-   "tip": "<p>One panel whose four charts cross-filter each other (<code>painel.json<\/code>), the contracts ending soon per district (<code>agenda/&lt;slug&gt;.json<\/code>, loaded on demand) and the open tenders with days for proposals against the buyer's and the country's median (<code>concursos.json<\/code>). Rules shown on screen live in <code>agenda.rules.ts<\/code> and <code>concursos.rules.ts<\/code>. <code>/agenda<\/code> redirects to <code>/mercado#contratos<\/code>.<\/p>",
+   "tip": "<p>One panel whose four charts cross-filter each other (<code>painel.json<\/code>), the contracts ending soon per district (<code>agenda/&lt;slug&gt;.json<\/code>, loaded on demand) and the open tenders with days for proposals against the buyer's and the country's median (<code>concursos.json<\/code>). Rules shown on screen live in <code>agenda.rules.ts<\/code> and <code>concursos.rules.ts<\/code>. <code>/agenda<\/code> redirects to <code>/mercado#contratos<\/code>. An opened contract leads to its page, <code>/contrato/:id<\/code>. «Folha de cálculo (CSV)»: the list as filtered, phone too (<code>core/csv.ts<\/code>: BOM, <code>;<\/code>, the filters and each source with its SHA-256 in the first lines).<\/p>",
    "src": "web/src/app/features/painel/painel.component.ts:377",
    "change": "changed"
+  },
+  {
+   "id": "ucontrato",
+   "type": "ui",
+   "lane": "ui",
+   "row": 17,
+   "t": "contrato.component.ts",
+   "s": "/contrato/:id · one contract ending",
+   "tip": "<p>Level 3 of a <code>/mercado<\/code> contract (9 Nov). Finds the contract in its district's <code>agenda/&lt;slug&gt;.json<\/code> (<code>?d=<\/code>); without <code>?d=<\/code>, or when it misses, <code>derived/agenda/onde/&lt;last two digits of the id&gt;.json<\/code> (a few KB, cut by <code>slices.mjs<\/code> in the web build) names the district file; last, <code>sem-local<\/code>, <code>portugal<\/code> and <code>distrito-nao-determinado<\/code>, the files of the contracts the national list has no district for. The dev server has no lookup file and goes straight to the last step. The entity page's «A terminar» rows link here. Not in the sitemap: the 20,000-file cap. Shows the contract (labels from <code>agenda/index.json<\/code>), who buys and holds it (<code>agenda/perfis.json<\/code>), then three lists from the same file: this buyer's other contracts ending, this buyer with this holder, similar contracts of other buyers. \"Seguir o comprador\" stores the NIF in <code>localStorage<\/code>. No HTML is prerendered for it.<\/p>",
+   "src": "web/src/app/features/contrato/contrato.component.ts:1",
+   "change": "new"
   }
  ],
  "edges": [
@@ -929,7 +941,7 @@ const FLOW = {
    "zips 2022–2026, same bytes",
    {
     "step": 5,
-    "note": "Step 5, monthly: the big build. The same zips from .data-cache, their modifications, EU funds, SIOE and CNE. On other days of the month it exits with code 3 and the published folder stays."
+    "note": "Step 5, weekly (each Monday): the big build. The same zips from .data-cache, their modifications, EU funds, SIOE and CNE. On the other days of the week it exits with code 3 and the published folder stays."
    }
   ],
   [
@@ -1276,6 +1288,14 @@ const FLOW = {
    "sconc",
    "upainel",
    "open tenders",
+   {
+    "step": 10
+   }
+  ],
+  [
+   "sderived",
+   "ucontrato",
+   "agendaShard$, agendaIndex$, agendaProfiles$",
    {
     "step": 10
    }

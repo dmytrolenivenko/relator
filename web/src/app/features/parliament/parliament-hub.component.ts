@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { IconComponent } from '../../core/icon.component';
+import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { ThemeChipComponent } from '../../core/theme-chip.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -23,9 +24,10 @@ const nf = (n: number): string => n.toLocaleString('pt-PT');
   selector: 'vp-parliament-hub',
   standalone: true,
   host: { '[style.--sec]': 'tint' },
-  imports: [RouterLink, IconComponent, ThemeChipComponent, RevealDirective],
+  imports: [RouterLink, IconComponent, ThemeChipComponent, RevealDirective, CheckedTagComponent],
   template: `
     <div class="hub">
+      <vp-checked [files]="[summary(), parties()]" />
       <header class="hub-head">
         <h1 style="view-transition-name: vt-sec-parlamento">Parlamento</h1>
         <p class="lede">Quem lá está, como vota e o que propõe, lido dos ficheiros oficiais da Assembleia da República. Cada número mostra de onde veio.</p>
@@ -126,7 +128,7 @@ export class ParliamentHubComponent {
     () => 'Partidos, deputados, votações e iniciativas da Assembleia da República, lidos dos ficheiros oficiais, com a fonte de cada número.'
   );
   readonly summary = toSignal(inject(SummaryService).file$);
-  private readonly parties = toSignal(inject(PartiesService).file$);
+  readonly parties = toSignal(inject(PartiesService).file$);
   readonly nf = nf;
   readonly date = ptDate;
   readonly colorRule = PARTY_COLOR_RULE;

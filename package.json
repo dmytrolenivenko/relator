@@ -6,6 +6,7 @@
     "data": "node tools/run.mjs",
     "history": "node tools/history.mjs",
     "test": "node --test \"tools/test/*.test.mjs\"",
+    "smoke": "node tools/test/e2e/smoke.mjs",
     "build": "npm run data && npm --prefix web run build"
   },
   "dependencies": {

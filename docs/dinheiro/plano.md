@@ -174,7 +174,7 @@ Portuguese**, and because there are several of them on one trusted site. The Age
 
 ### Barómetro: aggregate insights, free (user, 22 Oct 2026: "this sounds ok")
 
-A page that answers **questions** instead of looking things up, generated automatically every month from the same
+A page that answers **questions** instead of looking things up, generated automatically every week (each Monday) from the same
 deduplicated rows. Market-wide only: **never per buyer or per company** (a pattern beside a named body reads as an
 accusation, rule 8). Each figure has its receipt and its rule; a figure appears only if it was measured and 001 has
 re-computed it independently. Who reads it: journalists and associations (they cite it: "become a source"), and small
@@ -512,7 +512,7 @@ Fixtures of ~50 real contracts covering: a repeated id that differs only in `Con
 " - " in a name, three suppliers (a consortium), a no-NIF supplier, a person-range NIF, a 5xx NIF named like a person, a failed check digit, a
 framework agreement, a zero term, a procedure with lots and the same bidders, a procedure spanning two buyers, a
 contract with three modifications (cumulative price) and one whose modification is dated the next year.
-Golden output per fixture. Runs in CI before the monthly refresh.
+Golden output per fixture. Runs in CI before the weekly refresh.
 
 ---
 
@@ -610,7 +610,7 @@ of the deduplicated BASE rows plus names, so a reader can verify it against base
 **Gates to ship v1 (all measurable, none by hand)**
 1. §8 step 0a first (dedupe in `contracts.mjs`), or `/contratos` and `/entidade` show different totals for the same year.
 2. The builder streams (<4 GB), rules 1–5, 8, 8b, 9, 11, 13, 14, 15, 16 and every stop check of §6 (own-run comparison, no-NIF share,
-   page-range check, per-side €1 sum check, person-shaped ≤3%). Cached by zip fingerprint, rebuilt monthly.
+   page-range check, per-side €1 sum check, person-shaped ≤3%). Cached by zip fingerprint, rebuilt weekly (each Monday; monthly until 9 Nov 2026).
 3. Fixtures green (§6 Tests).
 4. **Exhaustive differential check** (001, round 6). A 50-page sample misses a systematic error on 1% of pages 60.5% of the time
    (0.99^50); 95% detection needs 299 pages. So it is **exhaustive**: 001's independent code recomputes **all 20,003

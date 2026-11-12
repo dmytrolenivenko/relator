@@ -52,9 +52,16 @@ export const routes: Routes = withThemes([
     title: 'Relator.pt · Deputado'
   },
   // The previous hub and its side games, retired for the three games: old shared links land on the hub.
+  // The journey's own address: the same page, straight into «O teu percurso» (a query, so the header link keeps the page and its state).
+  { path: 'vota-tu/percurso', redirectTo: '/vota-tu?jogo=percurso' },
   { path: 'vota-tu/finalistas', redirectTo: 'vota-tu' },
   { path: 'vota-tu/adivinha', redirectTo: 'vota-tu' },
   { path: 'vota-tu/antigo', redirectTo: 'vota-tu' },
+  {
+    path: 'vota-tu/registo',
+    loadComponent: () => import('./features/vota-tu/registo.component').then(m => m.RegistoComponent),
+    title: 'Relator.pt · O meu registo'
+  },
   {
     path: 'vota-tu',
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),
@@ -129,11 +136,16 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/painel/painel.component').then(m => m.PainelComponent),
     title: 'Relator.pt · Oportunidades'
   },
-  // Concorrência: every Barómetro figure as a row that opens in place (?figura=). Embeds keep /barometro/embed/…; the old figure
-  // pages open their row.
+  // Concorrência: every Barómetro figure as a row that opens in place (?figura=, level 2) and leads to its own page
+  // (/concorrencia/:id, level 3). Embeds keep /barometro/embed/…; the old figure pages (/barometro/:id) go to the figure's page.
   {
     path: 'concorrencia',
     loadComponent: () => import('./features/barometro/barometro.component').then(m => m.BarometroComponent),
+    title: 'Relator.pt · Concorrência'
+  },
+  {
+    path: 'concorrencia/:id',
+    loadComponent: () => import('./features/barometro/barometro-figure-page.component').then(m => m.BarometroFigurePageComponent),
     title: 'Relator.pt · Concorrência'
   },
   { path: 'barometro', pathMatch: 'full', redirectTo: 'concorrencia' },
@@ -142,7 +154,19 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/barometro/barometro-embed.component').then(m => m.BarometroEmbedComponent),
     title: 'Relator.pt · Gráfico do Barómetro'
   },
-  { path: 'barometro/:id', redirectTo: ({ params }) => inject(Router).createUrlTree(['/concorrencia'], { queryParams: { figura: String(params['id'] ?? '').toLowerCase() }, fragment: 'lista' }) },
+  { path: 'barometro/:id', redirectTo: ({ params }) => inject(Router).createUrlTree(['/concorrencia', String(params['id'] ?? '').toLowerCase()]) },
+  // An Orçamento area on its own page (level 3 of an area row: /orcamento?area= opens it in place, «Ver área completa ›» leads here).
+  {
+    path: 'orcamento/area/:code',
+    loadComponent: () => import('./features/budget/budget-area.component').then(m => m.BudgetAreaComponent),
+    title: 'Relator.pt · Orçamento do Estado'
+  },
+  // A contract ending (level 3 of a Mercado row): read from its district's Agenda file (?d=), else from the files with no district.
+  {
+    path: 'contrato/:id',
+    loadComponent: () => import('./features/contrato/contrato.component').then(m => m.ContratoComponent),
+    title: 'Relator.pt · Contrato'
+  },
   {
     path: 'entidade/:nif',
     loadComponent: () => import('./features/entity/entity.component').then(m => m.EntityComponent),
@@ -178,6 +202,19 @@ export const routes: Routes = withThemes([
     data: { kind: 'audicao' },
     title: 'Relator.pt · Influência · Audições'
   },
+  // One hearing or audience on its own page: two id series, so two paths and one component (the route's data.kind).
+  {
+    path: 'audicao/:id',
+    loadComponent: () => import('./features/influencia/hearing.component').then(m => m.HearingPageComponent),
+    data: { kind: 'audicao' },
+    title: 'Relator.pt · Influência · Audição'
+  },
+  {
+    path: 'audiencia/:id',
+    loadComponent: () => import('./features/influencia/hearing.component').then(m => m.HearingPageComponent),
+    data: { kind: 'audiencia' },
+    title: 'Relator.pt · Influência · Audiência'
+  },
   {
     path: 'leis',
     loadComponent: () => import('./features/influencia/leis.component').then(m => m.LeisComponent),
@@ -196,6 +233,11 @@ export const routes: Routes = withThemes([
     path: 'registo-ue',
     loadComponent: () => import('./features/influencia/eu-register.component').then(m => m.EuRegisterComponent),
     title: 'Relator.pt · Influência · Registo de Transparência da UE'
+  },
+  {
+    path: 'organizacao/:id',
+    loadComponent: () => import('./features/influencia/eu-org.component').then(m => m.EuOrgComponent),
+    title: 'Relator.pt · Influência · Organização no Registo UE'
   },
   {
     path: 'lei-do-lobby',

@@ -209,7 +209,13 @@ const votesFile = path.join(OUT_DIR, 'votes.json');
 if (!fs.existsSync(votesFile)) throw new Error(`votes.json not found in ${OUT_DIR} — run votes.mjs first.`);
 const iniReceipt = JSON.parse(fs.readFileSync(votesFile, 'utf8')).sources.find(s => s.id.startsWith('ar-iniciativas:'));
 if (!iniReceipt) throw new Error('votes.json cites no Iniciativas file.');
-const ini = { receipt: { ...iniReceipt, id: 'ar-iniciativas' }, data: parseJson(fs.readFileSync(localCopy(iniReceipt.copy))) };
+/** The raw copy a votes.json receipt cites. Missing = votes.mjs did not download in this run (tools/run.mjs then skips this step). */
+function votesCopy(receipt) {
+  const file = localCopy(receipt.copy);
+  if (!fs.existsSync(file)) throw new Error(`votes.json cites ${receipt.copy}, which is not on this machine: votes.mjs did not download it in this run. Run votes.mjs first (tools/run.mjs does not run budget.mjs when votes.mjs failed).`);
+  return fs.readFileSync(file);
+}
+const ini = { receipt: { ...iniReceipt, id: 'ar-iniciativas' }, data: parseJson(votesCopy(iniReceipt)) };
 let iniUsed = false;
 for (const i of ini.data) {
   const m = (i.IniTitulo ?? '').trim().match(LAW_TITLE);
@@ -255,7 +261,7 @@ function compositionOf(leg) {
     const receipt = JSON.parse(fs.readFileSync(votesFile, 'utf8')).sources.find(s => s.id.startsWith('ar-base:'));
     if (!receipt || receipt.legislature !== leg) throw new Error(`No Informação Base file for the ${leg} legislature (votes.json cites ${receipt?.legislature ?? 'none'}).`);
     sources.push({ ...receipt, id: 'ar-base' });
-    entry = { data: parseJson(fs.readFileSync(localCopy(receipt.copy))), source: 'ar-base' };
+    entry = { data: parseJson(votesCopy(receipt)), source: 'ar-base' };
   }
   composition.set(leg, entry);
   return entry;
@@ -397,10 +403,16 @@ for (const c of AREAS) {
   const esGroups = esIdx.cofog99.filter(g => g.startsWith('GF' + c) && g.length === 6);
   if (esGroups.length !== groups[c].length) throw new Error(`Eurostat: division ${c} has ${esGroups.length} groups, the regulation ${groups[c].length}`);
 }
+// Every year of the same answer (FIRST_YEAR on), for an area's own page (/orcamento/area/:code): each group's euros year by year,
+// null where Eurostat has no value. The headline year above stays the newest one with few gaps.
+const esYears = esIdx.time.filter(t => Number(t) >= FIRST_YEAR);
 const groupMoney = {
   year: Number(esYear),
   byArea: Object.fromEntries(AREAS.map(c => [c, groups[c].map((_, i) => esValue(groupCode(c, i), esYear))])),
-  src: { source: 'eurostat-cofog', field: `cofog99 = GF0101 … GF1009 · time = ${esYear} · sector = S1311 (administração central) · na_item = TE (despesa total) · unit = MIO_EUR` }
+  years: esYears.map(Number),
+  history: Object.fromEntries(AREAS.map(c => [c, groups[c].map((_, i) => esYears.map(t => esValue(groupCode(c, i), t)))])),
+  src: { source: 'eurostat-cofog', field: `cofog99 = GF0101 … GF1009 · time = ${esYear} · sector = S1311 (administração central) · na_item = TE (despesa total) · unit = MIO_EUR` },
+  historySrc: { source: 'eurostat-cofog', field: `cofog99 = GF0101 … GF1009 · time = ${esYears.join(', ')} · sector = S1311 (administração central) · na_item = TE (despesa total) · unit = MIO_EUR` }
 };
 
 // Area names as the newest approved budget writes them.

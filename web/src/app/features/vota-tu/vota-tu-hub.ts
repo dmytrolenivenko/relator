@@ -1,47 +1,46 @@
 import { Game, Shared } from './vota-tu-shared';
+import { CHAPTERS } from './vota-tu-percurso';
 
-/* The hub: the three games and the caderneta (each game's last result, kept only in this browser). */
-export function createHub(S: Shared): Game {
-  const { PARTIES, NEUTRAL, esc, list, CAD, toast, render } = S;
-
-  /* Hub: one game is featured, drawn at random once per visit, so the order is never an editorial choice. */
-  const FEATURED = Math.floor(Math.random() * 3);
-  /** "Íman": you are the dot in the middle; three neutral dots drift in, the rest drift away and fade. Neutral colours on purpose: no party is shown as closer. */
-  function imanPic(): string {
-    const dots = NEUTRAL.map((c, i) => {
-      const a = 2 * Math.PI * i / 10 - Math.PI / 2, j = [1, 4, 8].indexOf(i), b = 2 * Math.PI * j / 3 - Math.PI / 2;
-      const x0 = 50 + 32 * Math.cos(a), y0 = 50 + 36 * Math.sin(a);
-      const x2 = j < 0 ? 50 + 46 * Math.cos(a) : 50 + 11 * Math.cos(b), y2 = j < 0 ? 50 + 48 * Math.sin(a) : 50 + 15 * Math.sin(b);
-      return `<i class="${j < 0 ? '' : 'p'}" style="--c:${c};--x0:${x0.toFixed(1)}%;--y0:${y0.toFixed(1)}%;--x2:${x2.toFixed(1)}%;--y2:${y2.toFixed(1)}%;--d:${(i * .06).toFixed(2)}s"></i>`;
-    }).join('');
-    return `<span class="pic pic-fg" aria-hidden="true"><span class="ring"></span><span class="you"></span>${dots}</span>`;
-  }
-  const Hub = {
+/**
+ * The Vota tu page: three doors (docs/design.md §10.1). «Decidir» is the big one, the 15-minute journey with its eight chapters
+ * on a timeline; «Perceber» holds the two explainers and «Posso votar?»; «Jogar» holds the games on their own, A dois, the
+ * caderneta and the record. The games' order is drawn at random once per visit, so it is never an editorial choice.
+ */
+export function createHub(S: Shared, percurso: () => { timeline(ch: number, done: boolean): string; progress(): { ch: number; started: boolean }; inProgress(): boolean }): Game {
+  const { PARTIES, esc, list, CAD, toast, render } = S;
+  const ORDER = S.shuffled([0, 1, 2]);
+  return {
     view(): string {
+      const pr = percurso(), { ch, started } = pr.progress(), going = started && pr.inProgress();
       const row = (k: 'funil' | 'cartas' | 'cegas', label: string) => `<div class="cad-row ${CAD[k] ? '' : 'empty'}"><span>${label}</span><span>${CAD[k] ? esc(CAD[k]) : 'ainda não jogaste'}</span></div>`;
       const sets = [CAD.funilP, CAD.cartasP, CAD.cegasP];
       const all3 = sets.every(Array.isArray) ? PARTIES.filter(p => sets.every(l => (l as string[]).includes(p))) : null;
       const games = [
-        { id: 'funil', pic: imanPic(), t: 'Funil', d: 'Do que te preocupa até um partido.', m: '8 cartas, linhas vermelhas e, se preciso, uma final · 4 min' },
-        { id: 'cartas', pic: '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>', t: 'Cartas', d: 'Desliza leis reais. Vê quem fica com as tuas cartas.', m: '10 cartas · 1 min' },
-        { id: 'cegas', pic: '<span class="pic pic-b" aria-hidden="true"><span></span><span></span><span class="r"></span><span></span></span>', t: 'Às cegas', d: 'Todos os autores, sem nomes, num quadro de taça. Escolhe. No fim, tiras as tarjas.', m: 'Quadro de taça · 13 a 16 escolhas · 5 min' }
+        { id: 'funil', pic: S.imanPic(), t: 'Funil', d: 'Cartas, linhas vermelhas e uma final.', m: '4 min' },
+        { id: 'cartas', pic: '<span class="pic pic-c" aria-hidden="true"><i></i><i></i><i></i></span>', t: 'Cartas', d: 'Desliza leis reais.', m: '1 min' },
+        { id: 'cegas', pic: '<span class="pic pic-b" aria-hidden="true"><span></span><span></span><span class="r"></span><span></span></span>', t: 'Às cegas', d: 'Um quadro de taça sem nomes.', m: '5 min' }
       ];
-      const f = games[FEATURED], rest = games.filter((_, i) => i !== FEATURED);
-      return `<div class="scr hub"><div class="hh"><h1>Não sabes em quem votar?</h1><p class="lede">Três jogos com iniciativas reais do Parlamento.</p></div>
-        <a class="primer" href="/explicador/"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Antes de jogar: como funciona o Parlamento?</b><span>Três histórias curtas, de desliza e vê: partidos, governo e como nasce uma lei.</span></span><span class="go" aria-hidden="true">→</span></a>
-        <div class="gB">
-          <button class="feat" data-act="open" data-arg="${f.id}">${f.pic}<span class="t"><span class="kick">Para começar</span><b>${f.t}</b><span>${f.d}</span><small>${f.m}</small><span class="btn primary">Jogar ${f.t}</span></span></button>
-          <div class="side">
-            ${rest.map(g => `<button class="door" data-act="open" data-arg="${g.id}">${g.pic}<span class="t"><b>${g.t}</b><span>${g.d}</span><small>${g.m}</small></span></button>`).join('')}
-            <div class="cad"><h2>A tua caderneta</h2>${row('funil', 'Funil')}${row('cartas', 'Cartas')}${row('cegas', 'Às cegas')}
+      const tile = (g: { id: string; pic: string; t: string; d: string; m: string }) => `<button type="button" class="dr-game" data-act="open" data-arg="${g.id}">${g.pic}<span class="t"><b>${g.t}</b><span>${g.d}</span><small>${g.m}</small></span></button>`;
+      return `<div class="scr hub doors"><div class="hh"><h1>Vota tu</h1><p class="lede">Leis reais do Parlamento, sem saberes quem as propôs. Tu respondes; os votos registados contam.</p></div>
+        <section class="dr-big" aria-labelledby="dr-dec"><div class="dr-top"><span class="kick">Decidir · 15 min</span><h2 id="dr-dec">O teu percurso</h2>
+          <p>${CHAPTERS.length} capítulos, do que te preocupa até um boletim de treino. Cada um mede-te de outra maneira; os partidos só ganham nome a meio.</p></div>
+          ${pr.timeline(going ? ch : 0, false)}
+          <button type="button" class="btn primary wide" data-act="open" data-arg="percurso">${going ? `Continuar no capítulo ${ch + 1}` : 'Começar o percurso'}</button></section>
+        <div class="dr-two">
+          <section class="dr-s" aria-labelledby="dr-per"><span class="kick">Perceber</span><h2 id="dr-per">Antes de decidir</h2>
+            <a class="dr-line" href="/explicador/"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Como funciona o Parlamento</b><span>4 histórias curtas · 4 min</span></span><span class="go" aria-hidden="true">→</span></a>
+            <a class="dr-line" href="/explicador/4-voto.html"><span class="pk" aria-hidden="true">✓</span><span class="t"><b>Como se vota</b><span>Animação · 2 min</span></span><span class="go" aria-hidden="true">→</span></a>
+            <button type="button" class="dr-line" data-act="open" data-arg="primeira"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Posso votar?</b><span>6 perguntas da CNE · 1 min</span></span><span class="go" aria-hidden="true">→</span></button></section>
+          <section class="dr-s" aria-labelledby="dr-jog"><span class="kick">Jogar</span><h2 id="dr-jog">Um jogo de cada vez</h2>
+            <div class="dr-games">${ORDER.map(i => tile(games[i])).join('')}<button type="button" class="dr-game" data-act="open" data-arg="duo">${S.twoPic()}<span class="t"><b>A dois</b><span>As mesmas leis, à vez, num telemóvel.</span><small>6 min</small></span></button></div>
+            <details class="rule cad"><summary>A tua caderneta</summary>${row('funil', 'Funil')}${row('cartas', 'Cartas')}${row('cegas', 'Às cegas')}
               ${all3 ? `<div class="cad-row"><span>Em 3 de 3</span><span>${all3.length ? list(all3) : 'nenhum partido'}</span></div>` : ''}
-              <p>Fica só neste aparelho. Não é uma recomendação de voto. «Em 3 de 3»: partidos que aparecem no resultado dos três jogos (no Às cegas, o campeão; uma proposta do Governo conta pelo partido com mais deputados entre os que votaram a favor).</p></div>
-          </div>
-        </div></div>` + toast();
+              <p>Fica só neste aparelho. «Em 3 de 3»: partidos que aparecem no resultado dos três jogos (no Às cegas, o campeão; uma proposta do Governo conta pelo partido com mais deputados entre os que votaram a favor).</p></details>
+            <a class="cad-reg" href="/vota-tu/registo">O meu registo →</a></section>
+        </div>
+        <p class="not">Nada aqui é uma recomendação de voto. Os resultados são contagens das tuas respostas, com regras publicadas.</p></div>` + toast();
     },
     act(): void { render(false); },
     after(): void { /* nothing to bind */ }
   };
-
-  return Hub;
 }

@@ -3,7 +3,7 @@
  *
  * Runs after `ng build` and sitemap.mjs (web/package.json "build"). Writes each public page as its own HTML file, with the page's real
  * title, description and main facts in it, so search engines and AI crawlers that do not run JavaScript read the page; a browser shows
- * the same text for a moment and the app then replaces it. Pages: every party, deputy, vote and initiative, the sections, and the
+ * the same text for a moment and the app then replaces it. Pages: every party, deputy, vote and initiative, the sections, every hearing, audience and EU register organisation, and the
  * biggest companies and bodies (ENTITY_PAGES). Any other address still gets the app's own index.html, as before.
  * `partido/psd.html` is served at /partido/psd by Cloudflare (html_handling), with no redirect; index.html becomes the home text.
  * Also writes llms.txt. No download, no data change. Fails loudly: a data file with a new shape, a page with no text, too many files.
@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STATIC_PAGES, deputyPage, entityPage, initiativePage, llmsTxt, partyPage, prerenderedEntities, render, staticPage, votePage } from './lib/prerender.mjs';
+import { STATIC_PAGES, deputyPage, entityPage, hearingPage, initiativePage, llmsTxt, orgPage, partyPage, prerenderedEntities, render, staticPage, votePage } from './lib/prerender.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // VP_BUILD_DIR: a build elsewhere (a check on a copy, never web/dist).
@@ -39,6 +39,13 @@ function main() {
   // E3: optional, like the step that writes it; no file (or no key yet) = pages without a summary.
   const resumos = exists('data', 'resumos.json') ? read('data', 'resumos.json').items ?? {} : {};
   const partyOf = code => parties.find(p => p.code === code);
+  // Influência: hearings, audiences and the EU register's organisations. Optional like the steps that write them; present but of a new shape = fail.
+  const influence = exists('data', 'influencia.json') ? read('data', 'influencia.json') : null;
+  const euFile = exists('data', 'registo-ue.json') ? read('data', 'registo-ue.json') : null;
+  if ((influence && (!Array.isArray(influence.audicoes) || !Array.isArray(influence.audiencias))) || (euFile && !Array.isArray(euFile.rows))) {
+    throw new Error('prerender.mjs: influencia.json or registo-ue.json changed shape.');
+  }
+  const hearings = influence?.audicoes ?? [], audiences = influence?.audiencias ?? [], orgs = euFile?.rows ?? [];
 
   let entities = [], years = [];
   if (exists('derived', 'entidades-lista.json')) {
@@ -54,7 +61,10 @@ function main() {
     '/partidos': parties.map(p => [`/partido/${p.slug}`, p.name.value]),
     '/deputados': deputies.map(d => [`/deputado/${d.id}`, d.name.value]),
     '/votacoes': latest(votes, v => v.dates?.generalidade).map(v => [`/votacao/${v.id}`, short(`${v.type.value} ${v.number} · ${v.title.value}`)]),
-    '/iniciativas': latest(initiatives, i => i.entrada).map(i => [`/iniciativa/${i.iniId}`, short(`${i.type} ${i.number} · ${i.title}`)])
+    '/iniciativas': latest(initiatives, i => i.entrada).map(i => [`/iniciativa/${i.iniId}`, short(`${i.type} ${i.number} · ${i.title}`)]),
+    '/audicoes': latest(hearings, h => h.date).map(h => [`/audicao/${h.id}`, short(`${h.who[0] ?? ''} · ${h.subject}`)]),
+    '/audiencias': latest(audiences, h => h.date).map(h => [`/audiencia/${h.id}`, short(`${h.who[0] ?? ''} · ${h.subject}`)]),
+    '/registo-ue': latest(orgs, r => r.updated ?? r.registered).map(r => [`/organizacao/${r.id}`, short(r.name)])
   };
 
   const template = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
@@ -66,6 +76,9 @@ function main() {
     ...deputies.map(d => deputyPage(d, legislature, partyOf)),
     ...votes.map(v => votePage(v, initiativeIds, resumos)),
     ...initiatives.map(i => initiativePage(i, resumos)),
+    ...hearings.map(h => hearingPage(h, 'audicao', influence.committees, influence.initiatives)),
+    ...audiences.map(h => hearingPage(h, 'audiencia', influence.committees, influence.initiatives)),
+    ...orgs.map(orgPage),
     ...entities.map(r => entityPage(r, years))
   ];
 
@@ -84,12 +97,12 @@ function main() {
     written++;
   }
 
-  const counts = { parties: parties.length, deputies: deputies.length, votes: votes.length, initiatives: initiatives.length, entities: entities.length };
+  const counts = { parties: parties.length, deputies: deputies.length, votes: votes.length, initiatives: initiatives.length, entities: entities.length, hearings: hearings.length, audiences: audiences.length, orgs: orgs.length };
   fs.writeFileSync(path.join(OUT, 'llms.txt'), llmsTxt(counts));
 
   const files = countFiles(OUT);
   if (files > FILE_LIMIT) throw new Error(`prerender.mjs: ${files} files in the site; Cloudflare's Free plan takes 20,000 per version. Lower ENTITY_PAGES.`);
-  console.log(`prerender: ${written} pages as HTML (${parties.length} parties, ${deputies.length} deputies, ${votes.length} votes, ${initiatives.length} initiatives, ${entities.length} companies and bodies), llms.txt; ${files} files in the site.`);
+  console.log(`prerender: ${written} pages as HTML (${parties.length} parties, ${deputies.length} deputies, ${votes.length} votes, ${initiatives.length} initiatives, ${hearings.length} hearings, ${audiences.length} audiences, ${orgs.length} organisations, ${entities.length} companies and bodies), llms.txt; ${files} files in the site.`);
 }
 
 function countFiles(dir) {

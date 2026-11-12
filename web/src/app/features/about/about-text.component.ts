@@ -21,7 +21,7 @@ import { RouterLink } from '@angular/router';
     <section>
       <h2>Como tratamos os dados</h2>
       <ul>
-        <li>Os ficheiros são descarregados dos sites oficiais por um programa, todos os dias ou uma vez por mês, conforme a fonte
+        <li>Os ficheiros são descarregados dos sites oficiais por um programa, todos os dias ou uma vez por semana (à segunda-feira), conforme a fonte
             (<a routerLink="/sobre" fragment="metodo">Método</a>). Nenhum dado é escrito à mão.</li>
         <li>Antes de publicar, o programa verifica cada ficheiro. Se um ficheiro oficial não puder ser lido por inteiro, nada é publicado:
             o site continua com os dados anteriores e mostra a data em que foram verificados.</li>

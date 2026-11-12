@@ -1,0 +1,287 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { importTs } from './lib/ts.mjs';
+
+const S = await importTs('src/app/features/vota-tu/scoring.ts');
+const { pts, scoreOf, rankOf, shortlist, isTie, crossedOn, survivors, finalWins, finalState, disagreements, provaCounts } = S;
+
+const P = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+const law = (id, pos, date = '2026-01-01') => ({ id, date, pos, title: id, num: '', res: 'Aprovado', auth: '', solo: null, theme: 't', note: null, phase: null, link: '', iniId: '' });
+/** A card on which party i voted votes[i] (null = no position). */
+const all = (id, votes, date) => law(id, Object.fromEntries(P.map((p, i) => [p, votes[i] ?? null])), date);
+
+test('pts: same = 2, abstain on one side = 1, opposite = 0', () => {
+  assert.equal(pts('F', 'F'), 2); assert.equal(pts('A', 'A'), 2);
+  assert.equal(pts('F', 'A'), 1); assert.equal(pts('A', 'C'), 1);
+  assert.equal(pts('F', 'C'), 0); assert.equal(pts('C', 'F'), 0);
+});
+
+test('pts: skip and no position count nothing', () => {
+  assert.equal(pts('skip', 'F'), null); assert.equal(pts('F', null), null);
+  assert.equal(pts('F', 'X'), null); assert.equal(pts('F', 'M'), null); assert.equal(pts('F', undefined), null);
+});
+
+test('scoreOf: pct = round(100·s/m), null without a maximum', () => {
+  const l1 = law('1', { A: 'F' }), l2 = law('2', { A: 'F' });
+  const sc = scoreOf(['A', 'B'], [{ law: l1, a: 'F' }, { law: l2, a: 'C' }]);
+  assert.deepEqual(sc.A, { s: 2, m: 4, pct: 50 });
+  assert.equal(sc.B.pct, null);
+});
+
+test('scoreOf: double doubles points and maximum', () => {
+  assert.deepEqual(scoreOf(['A'], [{ law: law('1', { A: 'F' }), a: 'F', double: true }]).A, { s: 4, m: 4, pct: 100 });
+  assert.deepEqual(scoreOf(['A'], [{ law: law('2', { A: 'F' }), a: 'C', double: true }]).A, { s: 0, m: 4, pct: 0 });
+});
+
+/** Ten cards answered F; party i agrees on the first pcts[i]/10 of them and opposes the rest (null = no positions at all). */
+function withPcts(parties, pcts) {
+  return Array.from({ length: 10 }, (_, k) => ({
+    law: law('c' + k, Object.fromEntries(parties.map((p, i) => [p, pcts[i] === null ? null : (k < pcts[i] / 10 ? 'F' : 'C')]))),
+    a: 'F'
+  }));
+}
+
+test('rankOf: pct desc, nulls last, ties keep file order', () => {
+  const ps = ['A', 'B', 'C', 'D'];
+  assert.deepEqual(rankOf(ps, withPcts(ps, [50, 100, null, 50])).map(x => x.p), ['B', 'A', 'D', 'C']);
+});
+
+test('shortlist: top five plus everyone tied with the fifth', () => {
+  const ps = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+  const s = shortlist(ps, withPcts(ps, [100, 90, 80, 70, 60, 60, 10]));
+  assert.deepEqual(s.top, ['A', 'B', 'C', 'D']); assert.deepEqual(s.tied, ['E', 'F']); assert.equal(s.pct, 60);
+  assert.equal(isTie(s), true);
+});
+
+test('shortlist: five or fewer scored parties means everybody, no tie', () => {
+  const ps = ['A', 'B', 'C', 'D', 'E'];
+  const s = shortlist(ps, withPcts(ps, [100, 90, 80, 70, null]));
+  assert.deepEqual(s.top, ['A', 'B', 'C', 'D']); assert.deepEqual(s.tied, []); assert.equal(s.pct, null);
+  assert.equal(isTie(s), false);
+});
+
+test('crossedOn: only the opposite vote crosses', () => {
+  assert.equal(crossedOn('F', law('1', { A: 'C' }), 'A'), true);
+  assert.equal(crossedOn('C', law('1', { A: 'F' }), 'A'), true);
+  assert.equal(crossedOn('F', law('1', { A: 'A' }), 'A'), false);
+  assert.equal(crossedOn('F', law('1', { A: 'X' }), 'A'), false);
+  assert.equal(crossedOn(undefined, law('1', { A: 'C' }), 'A'), false);
+});
+
+test('survivors: no lines means everybody', () => {
+  assert.deepEqual(survivors(P, []), P);
+});
+
+test('survivors: the fewest crossers go on', () => {
+  const l = all('1', ['C', 'F', 'F', 'F', 'F', 'F', 'F']);
+  assert.deepEqual(survivors(P, [{ law: l, mark: 'F' }]), P.slice(1));
+});
+
+test('survivors: everybody crossed one means everybody', () => {
+  const l = all('1', P.map(() => 'C'));
+  assert.deepEqual(survivors(P, [{ law: l, mark: 'F' }]), P);
+});
+
+test('survivors: skipping a decisive line changes the set', () => {
+  const l1 = all('1', ['C', 'F', 'F', 'F', 'F', 'F', 'F']), l2 = all('2', ['F', 'C', 'F', 'F', 'F', 'F', 'F']);
+  const lines = [{ law: l1, mark: 'F' }, { law: l2, mark: 'F' }];
+  assert.deepEqual(survivors(P, lines), P.slice(2));
+  assert.deepEqual(survivors(P, lines, '1'), P.filter(p => p !== 'B'));
+});
+
+test('finalWins: 2/1/0 per card, skip and pairs score nothing', () => {
+  const l1 = law('1', { A: 'F', B: 'C' }), l2 = law('2', { A: 'F', B: 'F' });
+  assert.deepEqual(finalWins(['A', 'B'], [l1, l2, { pair: [l1, l2] }], ['F', 'skip', 'F']), { A: 2, B: 0 });
+});
+
+test('finalState: a tie has no winner', () => {
+  const fs = finalState(['A', 'B'], [law('1', { A: 'F', B: 'F' })], ['F']);
+  assert.equal(fs.winner, null); assert.deepEqual(fs.leaders, ['A', 'B']);
+});
+
+test('disagreements: only pts 0, newest first', () => {
+  const feb = law('feb', { A: 'C' }, '2026-02-01'), mar = law('mar', { A: 'C' }, '2026-03-01'), same = law('same', { A: 'F' }, '2026-04-01');
+  const r = disagreements('A', [{ law: feb, a: 'F' }, { law: same, a: 'F' }, { law: mar, a: 'F' }]);
+  assert.deepEqual(r.map(x => x.law.id), ['mar', 'feb']);
+});
+
+test('provaCounts: n counts positions, m counts full agreement', () => {
+  const ans = [
+    { law: law('1', { A: 'F' }), a: 'F' }, { law: law('2', { A: 'A' }), a: 'F' }, { law: law('3', { A: 'C' }), a: 'F' },
+    { law: law('4', { A: null }), a: 'F' }, { law: law('5', { A: 'F' }), a: 'skip' }
+  ];
+  assert.deepEqual(provaCounts('A', ans), { n: 3, m: 1 });
+});
+
+test('spread: distinct positions among the parties given', () => {
+  const { spread } = S;
+  assert.equal(spread(law('1', { A: 'F', B: 'F', C: 'A', D: 'C' }), ['A', 'B', 'C', 'D']), 3);
+  assert.equal(spread(law('1', { A: 'F', B: 'F' }), ['A', 'B']), 1);
+  assert.equal(spread(law('1', { A: 'F', B: null }), ['A', 'B']), 0);
+});
+
+test('fieldLocked: the five cannot change once the gap beats what the remaining cards could swing', () => {
+  const { fieldLocked } = S;
+  const ps = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const ans = withPcts(ps, [100, 100, 100, 100, 100, 0]);
+  assert.equal(fieldLocked(ps, ans, 5), true);
+  assert.equal(fieldLocked(ps, ans, 15), false);
+  assert.equal(fieldLocked(['A', 'B', 'C', 'D', 'E'], withPcts(['A', 'B', 'C', 'D', 'E'], [100, 100, 100, 100, 100]), 0), false); // everybody is in: nothing to lock
+});
+
+/** n cards answered F; party i agrees (votes F) on the first agree[i] of them and opposes (votes C) the rest. */
+function cardsAgreeing(parties, agree, n) {
+  return Array.from({ length: n }, (_, k) => ({
+    law: law('c' + k, Object.fromEntries(parties.map((p, i) => [p, k < agree[i] ? 'F' : 'C']))),
+    a: 'F'
+  }));
+}
+
+test('seatOf: fewer than 10 counted answers is not measurable (poucos)', () => {
+  const { seatOf } = S;
+  const ps = ['A', 'B'];
+  assert.deepEqual(seatOf(ps, cardsAgreeing(ps, [9, 9], 9)), { code: null, pct: null, n: 9, measurable: false, reason: 'poucos' });
+});
+
+test('seatOf: a tie for first is not measurable (empate)', () => {
+  const { seatOf } = S;
+  const ps = ['A', 'B', 'C'];
+  assert.deepEqual(seatOf(ps, cardsAgreeing(ps, [18, 18, 10], 20)), { code: null, pct: null, n: 20, measurable: false, reason: 'empate' });
+});
+
+test('seatOf: a lead of 4 points is not measurable (curto)', () => {
+  const { seatOf } = S;
+  const ps = ['A', 'B'];
+  // 24/25 = 96% against 23/25 = 92%
+  assert.deepEqual(seatOf(ps, cardsAgreeing(ps, [24, 23], 25)), { code: null, pct: null, n: 25, measurable: false, reason: 'curto' });
+});
+
+test('seatOf: a lead of 5 points is measurable with the code', () => {
+  const { seatOf } = S;
+  const ps = ['A', 'B'];
+  // 19/20 = 95% against 18/20 = 90%
+  assert.deepEqual(seatOf(ps, cardsAgreeing(ps, [19, 18], 20)), { code: 'A', pct: 95, n: 20, measurable: true, reason: null });
+});
+
+test('countsAgainst wanted: answer F, law Rejeitado, party C; sorted by count, ties by file order', () => {
+  const rej = (id, pos) => ({ ...law(id, pos), res: 'Rejeitado' });
+  const ans = [
+    { law: rej('1', { A: 'C', B: 'C', C: 'C' }), a: 'F' },
+    { law: rej('2', { A: 'F', B: 'C', C: 'C' }), a: 'F' },
+    { law: rej('3', { A: 'C', B: 'C', C: 'C' }), a: 'C' },          // answered C: not counted
+    { law: law('4', { A: 'C', B: 'C', C: 'C' }), a: 'F' }           // Aprovado: not counted
+  ];
+  assert.deepEqual(S.countsAgainst(['A', 'B', 'C'], ans, 'wanted'), [{ p: 'B', n: 2 }, { p: 'C', n: 2 }, { p: 'A', n: 1 }]);
+});
+
+test('countsAgainst unwanted: answer C, law Aprovado, party F; zero counts left out, three at most', () => {
+  const ans = [{ law: all('1', ['F', 'F', 'F', 'F', 'C']), a: 'C' }, { law: all('2', ['F', 'A', 'F', 'F', 'F']), a: 'C' }];
+  assert.deepEqual(S.countsAgainst(P.slice(0, 5), ans, 'unwanted'), [{ p: 'A', n: 2 }, { p: 'C', n: 2 }, { p: 'D', n: 2 }]);
+  assert.deepEqual(S.countsAgainst(['B'], [{ law: all('3', ['F', 'A']), a: 'C' }], 'unwanted'), []);
+});
+
+test('countsAgainst: the reader abstaining or skipping never counts', () => {
+  const ans = [{ law: all('1', ['F', 'F']), a: 'A' }, { law: all('2', ['F', 'F']), a: 'skip' }];
+  assert.deepEqual(S.countsAgainst(['A', 'B'], ans, 'unwanted'), []);
+  assert.deepEqual(S.countsAgainst(['A', 'B'], ans, 'wanted'), []);
+});
+
+/* ---------- O teu percurso ---------- */
+const { duelPts, duelScoreOf, pooledOf, shortlistOf, nearTop, certaintyOf, authorsOf } = S;
+const duel = (a, b, pick) => ({ a, b, pick });
+
+test('duelPts: preferred the same law = 2, same on both = 1, preferred the other = 0', () => {
+  const x = law('x', { A: 'F', B: 'A', C: 'C', D: 'F', E: 'C' }), y = law('y', { A: 'C', B: 'C', C: 'F', D: 'F', E: 'A' });
+  const d = duel(x, y, 'a');
+  assert.equal(duelPts(d, 'A'), 2); // F over C
+  assert.equal(duelPts(d, 'B'), 2); // abstenção over contra
+  assert.equal(duelPts(d, 'C'), 0); // preferred the other
+  assert.equal(duelPts(d, 'D'), 1); // the same on both
+  assert.equal(duelPts(d, 'E'), 0); // contra here, abstenção there
+  assert.equal(duelPts(duel(x, y, 'b'), 'C'), 2); // the pick decides which side is "yours"
+});
+
+test('duelPts: no pick, or no clear position on either law, counts nothing', () => {
+  const x = law('x', { A: 'F', B: 'X' }), y = law('y', { A: 'C', B: 'C' });
+  assert.equal(duelPts(duel(x, y, null), 'A'), null);
+  assert.equal(duelPts(duel(x, y, 'a'), 'B'), null);
+  assert.equal(duelPts(duel(x, y, 'a'), 'Z'), null);
+});
+
+test('pooledOf: cards and duels add up on the same 2-point scale, no other weight', () => {
+  const c = { law: law('c', { A: 'F', B: 'C' }), a: 'F' };
+  const d = duel(law('x', { A: 'C', B: 'F' }), law('y', { A: 'F', B: 'C' }), 'a');
+  assert.deepEqual(duelScoreOf(['A', 'B'], [d]).B, { s: 2, m: 2, pct: 100 });
+  const p = pooledOf(['A', 'B'], [c], [d]);
+  assert.deepEqual(p.A, { s: 2, m: 4, pct: 50 });
+  assert.deepEqual(p.B, { s: 2, m: 4, pct: 50 });
+});
+
+test('shortlistOf: top n plus everyone tied with the last, unmeasured parties out', () => {
+  const sc = (pcts) => Object.fromEntries(pcts.map((v, i) => [P[i], { s: 0, m: v === null ? 0 : 1, pct: v }]));
+  assert.deepEqual(shortlistOf(P, sc([90, 80, 70, 60, 50, 40, 30]), 5), ['A', 'B', 'C', 'D', 'E']);
+  assert.deepEqual(shortlistOf(P, sc([90, 80, 70, 60, 50, 50, 30]), 5), ['A', 'B', 'C', 'D', 'E', 'F']);
+  assert.deepEqual(shortlistOf(P, sc([90, null, 70, null, null, null, null]), 5), ['A', 'C']);
+});
+
+test('nearTop: within 5 points of the best counts as agreeing; null when not measured', () => {
+  const sc = { A: { s: 0, m: 1, pct: 70 }, B: { s: 0, m: 1, pct: 65 }, C: { s: 0, m: 1, pct: 64 }, D: { s: 0, m: 0, pct: null } };
+  assert.equal(nearTop(sc, 'A'), true); assert.equal(nearTop(sc, 'B'), true);
+  assert.equal(nearTop(sc, 'C'), false); assert.equal(nearTop(sc, 'D'), null);
+});
+
+test('certaintyOf: firme / boa / dividida / pouca, and a tied final is always dividida', () => {
+  const c = (cartas, duelos, linhas, final) => ({ cartas, duelos, linhas, final });
+  assert.equal(certaintyOf(c(true, true, true, true), false).level, 'firme');
+  assert.equal(certaintyOf(c(true, false, true, true), false).level, 'boa');
+  assert.equal(certaintyOf(c(false, false, true, true), false).level, 'dividida');
+  assert.equal(certaintyOf(c(true, null, null, true), false).level, 'pouca');
+  assert.equal(certaintyOf(c(true, null, true, true), false).level, 'firme');
+  assert.equal(certaintyOf(c(true, true, true, true), true).level, 'dividida');
+});
+
+test('authorsOf: who wrote what you agreed with (cards «concordo» and duels won), co-authors counted each', () => {
+  const ans = [{ law: { ...law('1', {}), auth: 'PS' }, a: 'F' }, { law: { ...law('2', {}), auth: 'CH' }, a: 'C' }, { law: { ...law('3', {}), auth: 'PS, L' }, a: 'F' }];
+  const d = [duel({ ...law('4', {}), auth: 'IL' }, { ...law('5', {}), auth: 'CH' }, 'a')];
+  assert.deepEqual(authorsOf(ans, d, 'yes'), [{ auth: 'PS', n: 2 }, { auth: 'IL', n: 1 }, { auth: 'L', n: 1 }]);
+  assert.deepEqual(authorsOf(ans, d, 'no'), [{ auth: 'CH', n: 2 }]);
+});
+
+test('cardQuotas: 12 cards shared by theme rank — 12 / 7 5 / 6 3 3, always the whole total', () => {
+  assert.deepEqual(S.cardQuotas(1, 12), [12]);
+  assert.deepEqual(S.cardQuotas(2, 12), [7, 5]);
+  assert.deepEqual(S.cardQuotas(3, 12), [6, 3, 3]);
+  for (const n of [1, 2, 3]) for (const t of [7, 9, 10, 12, 13]) assert.equal(S.cardQuotas(n, t).reduce((a, b) => a + b, 0), t);
+});
+
+test('themeBehind: the theme furthest below its quota; the higher ranked on a tie; -1 when all met', () => {
+  assert.equal(S.themeBehind([6, 3, 3], [0, 0, 0]), 0);
+  assert.equal(S.themeBehind([6, 3, 3], [4, 0, 0]), 1);
+  assert.equal(S.themeBehind([6, 3, 3], [6, 3, 2]), 2);
+  assert.equal(S.themeBehind([6, 3, 3], [6, 3, 3]), -1);
+});
+
+test('themeBreakdown: each theme scored on its own cards; no leader under MIN_THEME answers', () => {
+  const t1 = (id, v) => ({ ...all(id, v), theme: 'x' }), t2 = (id, v) => ({ ...all(id, v), theme: 'y' });
+  const ans = [
+    ...[1, 2, 3].map(k => ({ law: t1('a' + k, ['F', 'C']), a: 'F' })),   // theme x: A agrees, B opposes
+    ...[1, 2].map(k => ({ law: t2('b' + k, ['C', 'F']), a: 'F' }))       // theme y: only 2 answers
+  ];
+  const [x, y] = S.themeBreakdown(['A', 'B'], ans, [{ key: 'x', has: l => l.theme === 'x' }, { key: 'y', has: l => l.theme === 'y' }]);
+  assert.equal(x.n, 3); assert.equal(x.measured, true); assert.deepEqual(x.leaders, ['A']); assert.equal(x.sc.A.pct, 100); assert.equal(x.sc.B.pct, 0);
+  assert.equal(y.n, 2); assert.equal(y.measured, false); assert.deepEqual(y.leaders, []);
+});
+
+test('agreements: only 2-point cards, important ones first, then the newest', () => {
+  const l = (id, v, d) => all(id, v, d);
+  const ans = [
+    { law: l('old', ['F'], '2026-01-01'), a: 'F' }, { law: l('new', ['F'], '2026-03-01'), a: 'F' },
+    { law: l('imp', ['F'], '2026-02-01'), a: 'F', double: true }, { law: l('opp', ['C'], '2026-04-01'), a: 'F' }, { law: l('sk', ['F'], '2026-05-01'), a: 'skip' }
+  ];
+  assert.deepEqual(S.agreements('A', ans).map(x => x.law.id), ['imp', 'new', 'old']);
+});
+
+test('a card marked important counts double in the score', () => {
+  const sc = scoreOf(['A'], [{ law: all('1', ['F']), a: 'F', double: true }, { law: all('2', ['C']), a: 'F' }]);
+  assert.deepEqual(sc.A, { s: 4, m: 6, pct: 67 });
+});

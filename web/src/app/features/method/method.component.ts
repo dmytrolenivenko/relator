@@ -19,14 +19,14 @@ import { AREA_SHORT } from '../financas/fin-format';
     <section>
       <h2>Quando atualizamos</h2>
       <table class="cad">
-        <thead><tr><th>O quê</th><th>Fonte oficial</th><th>Lemos</th></tr></thead>
+        <thead><tr><th scope="col">O quê</th><th scope="col">Fonte oficial</th><th scope="col">Lemos</th></tr></thead>
         <tbody>
           <tr><td>Partidos, deputados, votações, iniciativas, audições</td><td>Assembleia da República</td><td>todos os dias</td></tr>
           <tr><td>Partidos registados</td><td>Tribunal Constitucional</td><td>todos os dias</td></tr>
           <tr><td>Orçamento e a sua execução</td><td>Entidade Orçamental, Eurostat</td><td>todos os dias <span class="muted">(a execução sai uma vez por mês)</span></td></tr>
           <tr><td>Concursos abertos</td><td>IMPIC · Portal BASE (anúncios)</td><td>todos os dias</td></tr>
-          <tr><td>Contratos, empresas e organismos, mercados, concorrência</td><td>IMPIC · Portal BASE, DGAEP · SIOE, CNE</td><td>uma vez por mês</td></tr>
-          <tr><td>Fundos europeus</td><td>Recuperar Portugal (PRR), AD&amp;C (PT2030)</td><td>uma vez por mês</td></tr>
+          <tr><td>Contratos, empresas e organismos, mercados, concorrência</td><td>IMPIC · Portal BASE, DGAEP · SIOE, CNE</td><td>uma vez por semana, à segunda-feira</td></tr>
+          <tr><td>Fundos europeus</td><td>Recuperar Portugal (PRR), AD&amp;C (PT2030)</td><td>uma vez por semana, à segunda-feira</td></tr>
           <tr><td>Registo de transparência da UE</td><td>Comissão Europeia</td><td>todos os dias</td></tr>
         </tbody>
       </table>
@@ -135,7 +135,7 @@ import { AREA_SHORT } from '../financas/fin-format';
     <section>
       <h2>Erros que encontrámos e corrigimos</h2>
       <table class="errs">
-        <thead><tr><th>Quando</th><th>O erro</th><th>A correção</th></tr></thead>
+        <thead><tr><th scope="col">Quando</th><th scope="col">O erro</th><th scope="col">A correção</th></tr></thead>
         <tbody>
           <tr><td>out 2026</td><td>Os totais de contratos contavam duas vezes os contratos que o ficheiro do Portal BASE repete (mesmo número, mesmo preço).</td><td>Cada contrato conta uma vez.</td></tr>
           <tr><td>set 2026</td><td>Uma votação marcada «unânime» no ficheiro escondia o voto contra do PSD que a linha oficial mostra.</td><td>As duas coisas aparecem como o ficheiro as dá, com um aviso; a votação fica fora do Vota tu.</td></tr>

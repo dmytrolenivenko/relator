@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, twice a day (05:00 and 13:00 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or monthly paths: the derived pages (monthly), the day's numbers in R2, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
+    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, once a day (05:00 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or weekly paths: the derived pages (weekly, each Monday), the day's numbers in R2, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -251,7 +251,7 @@ html.mapfull .tools { display: none; }
       <div class="kicker">The whole flow in one pass</div>
       <h2>From a file on parlamento.pt to the Fonte panel</h2>
       <ol class="steps">
-        <li><b>Find the file.</b> The daily job (05:00 and 13:00 UTC) runs <code>run.mjs</code>. For Parliament it reads the dataset page and takes the newest legislature folder; for dados.gov.pt it asks the API for a dataset by its pinned id. A file address is never typed.</li>
+        <li><b>Find the file.</b> The daily job (05:00 UTC) runs <code>run.mjs</code>. For Parliament it reads the dataset page and takes the newest legislature folder; for dados.gov.pt it asks the API for a dataset by its pinned id. A file address is never typed.</li>
         <li><b>Download it once.</b> <code>download()</code> paces requests, retries, and caches the bytes for the run. If the site is down and the file the published data cites is still in <code>raw/</code> (a local run), it is read again and checked against its SHA-256; on CI there is no <code>raw/</code>, so the step keeps its published data.</li>
         <li><b>Take a receipt.</b> The bytes are kept untouched under their fingerprint; the receipt holds the URL, size, time and SHA-256.</li>
         <li><b>Parse by fixed rules.</b> One script per source reads named fields and writes JSON where every value is <code>{ value, src }</code>. A shape it does not know stops the step; it never publishes a guess.</li>
@@ -302,7 +302,7 @@ html.mapfull .tools { display: none; }
         <li>No copy of any official file is published: the receipt links only to the official file. A file the site has replaced can no longer be downloaded in its old version.</li>
         <li>The Diário da República RSS, Tribunal de Contas, DGAL and the rest of <code>fontes.md</code> §3-4 are not read by any script yet, so they are not drawn.</li>
         <li><code>agenda/perfis.json</code> is built but no screen uses it; daily numbers (pulse) are saved in R2 history but no screen shows them.</li>
-        <li>The monthly derived refresh is tied to the GitHub Actions cache; a cold cache means a full rebuild from the BASE zips.</li>
+        <li>The weekly derived refresh (each Monday) is tied to the GitHub Actions cache; a cold cache means a full rebuild from the BASE zips.</li>
       </ul>
     </section>
 <!-- /@@CARDS -->
@@ -560,7 +560,7 @@ const FLOW = {
    "t": "official.mjs · fetchOrKept()",
    "s": "site down → last copy, checked by SHA-256",
    "src": "tools/lib/official.mjs:311",
-   "tip": "<p>Wraps the fetch for the Parliament datasets, the TC register and the glossary. When the site is unreachable it reads the copy the published data already cites, only from local <code>raw/</code>, and checks the bytes against the receipt's SHA-256 before using them. On CI there is no <code>raw/</code>: the step exits UNREACHABLE and <code>run.mjs</code> keeps its published data. A mark in <code>.data-cache/kept-&lt;id&gt;.json</code> makes every later script of the run use the same copy.</p><p><b>Visible:</b> run.mjs lists it. A copy up to 7 days old is a warning; older turns the job red after the deploy. The 13:00 run asks the site again. <b>Gotcha:</b> the BASE, budget, funds and tender scripts call <code>download()</code> directly, so for them an outage means exit 4 and the step keeps its published output.</p>"
+   "tip": "<p>Wraps the fetch for the Parliament datasets, the TC register and the glossary. When the site is unreachable it reads the copy the published data already cites, only from local <code>raw/</code>, and checks the bytes against the receipt's SHA-256 before using them. On CI there is no <code>raw/</code>: the step exits UNREACHABLE and <code>run.mjs</code> keeps its published data. A mark in <code>.data-cache/kept-&lt;id&gt;.json</code> makes every later script of the run use the same copy.</p><p><b>Visible:</b> run.mjs lists it. A copy up to 7 days old is a warning; older turns the job red after the deploy. The next day's run asks the site again. <b>Gotcha:</b> the BASE, budget, funds and tender scripts call <code>download()</code> directly, so for them an outage means exit 4 and the step keeps its published output.</p>"
   },
   {
    "id": "p-run",
@@ -642,7 +642,7 @@ const FLOW = {
    "t": "derived.mjs",
    "s": "company pages, Agenda, Barómetro (monthly)",
    "src": "tools/derived.mjs:68",
-   "tip": "<p>From the BASE zips (contracts 2022-2026, modifications), PRR/PT2030, SIOE and CNE it builds 60 000-odd small JSON files in <code>web/public/derived/</code>: <code>barometro.json</code>, <code>entidades/&lt;NNN&gt;.json</code>, <code>agenda/</code>, <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. Only <code>derived-sources.json</code> (the receipts of the zips) goes to the data folder, so their raw copies are kept and the site shows their receipts.</p><p><b>Monthly:</b> exits 3 when this month is already built (<code>VP_DERIVED_REFRESH=1</code> forces it). The EU funds stage can fail alone: the pages are built without funds and the job turns red.</p>",
+   "tip": "<p>From the BASE zips (contracts 2022-2026, modifications), PRR/PT2030, SIOE and CNE it builds 60 000-odd small JSON files in <code>web/public/derived/</code>: <code>barometro.json</code>, <code>entidades/&lt;NNN&gt;.json</code>, <code>agenda/</code>, <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. Only <code>derived-sources.json</code> (the receipts of the zips) goes to the data folder, so their raw copies are kept and the site shows their receipts.</p><p><b>Weekly:</b> exits 3 when this week (its Monday) is already built (<code>VP_DERIVED_REFRESH=1</code> forces it). The EU funds stage can fail alone: the pages are built without funds and the job turns red.</p>",
    "links": [
     [
      "Dinheiro flow",
@@ -674,7 +674,7 @@ const FLOW = {
    "t": "deputies-activity.mjs",
    "s": "deputados/<id>.json, shared, counts, respostas",
    "src": "tools/deputies-activity.mjs:72",
-   "tip": "<p>Each deputy's activity from Atividade dos Deputados and Perguntas e Requerimentos, written as one small file per deputy plus <code>shared.json</code>, <code>counts.json</code>, <code>respostas.json</code> and <code>respostas-documentos.json</code>.</p>",
+   "tip": "<p>Each deputy's activity from Atividade dos Deputados and Perguntas e Requerimentos, written as one small file per deputy plus <code>shared.json</code> (2.6 MB; also each initiative's vote and committee, copied from <code>votes.json</code> and <code>activity.json</code> of the same run, so a deputy page loads neither), <code>counts.json</code>, <code>respostas.json</code>, <code>respostas-documentos.json</code> and <code>perguntas-documentos.json</code> (the last two load only when a question list opens).</p>",
    "links": [
     [
      "Parlamento flow",
@@ -724,9 +724,9 @@ const FLOW = {
    "lane": "out",
    "row": 0,
    "t": "deploy-prod.yml · daily job",
-   "s": "cron 05:00 + 13:00 UTC · push to release",
+   "s": "cron 05:00 UTC · push to release",
    "src": ".github/workflows/deploy-prod.yml:16",
-   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. The 13:00 run is a catch-up: it asks again any site that was down in the morning. The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
+   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. A source that was down keeps its published copy until the next day's run (or a manual run). The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
    "links": [
     [
      "Run and deploy flow",
@@ -770,9 +770,9 @@ const FLOW = {
    "lane": "out",
    "row": 5,
    "t": "web/public/derived/",
-   "s": "~235 MB · not committed · monthly cache",
-   "src": "tools/derived-key.mjs:15",
-   "tip": "<p>Built from the BASE zips once a month and kept in the GitHub Actions cache, key <code>derived-v&lt;DERIVED_RULES_VERSION&gt;-&lt;YYYY-MM&gt;</code>. A hit downloads nothing; a miss (new month, new rules, evicted entry) rebuilds it; <code>restore-keys: derived-v</code> falls back to the newest older build.</p><p><b>Stop:</b> step 6b of the workflow fails the job before the build if <code>derived/index.json</code> or <code>barometro.json</code> is missing: better no deploy than a site without its company pages. Never sent to R2.</p>"
+   "s": "~235 MB · not committed · weekly cache",
+   "src": "tools/derived-key.mjs:14",
+   "tip": "<p>Built from the BASE zips once a week (the first run of each Monday) and kept in the GitHub Actions cache, key <code>derived-v&lt;DERIVED_RULES_VERSION&gt;-&lt;Monday YYYY-MM-DD&gt;</code>. A hit downloads nothing; a miss (new week, new rules, evicted entry) rebuilds it; <code>restore-keys: derived-v</code> falls back to the newest older build.</p><p><b>Stop:</b> step 6b of the workflow fails the job before the build if <code>derived/index.json</code> or <code>barometro.json</code> is missing: better no deploy than a site without its company pages. Never sent to R2.</p>"
   },
   {
    "id": "o-history",
@@ -799,10 +799,10 @@ const FLOW = {
    "type": "script",
    "lane": "out",
    "row": 8,
-   "t": "web: ng build → sitemap → prerender",
+   "t": "web: ng build → sitemap → slices → prerender",
    "s": "dist/relator-web/browser",
    "src": "web/package.json:8",
-   "tip": "<p><code>ng build && node ../tools/sitemap.mjs && node ../tools/prerender.mjs</code>. <code>data/</code> and <code>derived/</code> are copied into the build as static files. <code>sitemap.mjs</code> lists every party, deputy, vote, initiative and the 10 000 biggest entity pages; <code>prerender.mjs</code> writes each page as its own HTML with its title and main facts, plus <code>llms.txt</code>, so crawlers that run no JavaScript read it. No download, no data change.</p><p><b>Stops:</b> a data file with a new shape, a page with no text, or more than 19 500 files (Cloudflare's Free-plan limit is 20 000 per version).</p>"
+   "tip": "<p><code>ng build && node ../tools/sitemap.mjs && node ../tools/slices.mjs && node ../tools/prerender.mjs</code>. <code>data/</code> and <code>derived/</code> are copied into the build as static files. <code>slices.mjs</code> adds, to the build only, <code>data/sources.json</code> (the Fontes tab), <code>data/resumos/NN.json</code> (one AI summary without the 6 MB file) and <code>derived/agenda/onde/NN.json</code> (<code>/contrato/:id</code> without <code>?d=</code>); the dev server falls back to the big files. <code>sitemap.mjs</code> lists every party, deputy, vote, initiative and the 10 000 biggest entity pages; <code>prerender.mjs</code> writes each page as its own HTML with its title and main facts, plus <code>llms.txt</code>, so crawlers that run no JavaScript read it. No download, no data change.</p><p><b>Stops:</b> a data file with a new shape, a page with no text, or more than 19 500 files (Cloudflare's Free-plan limit is 20 000 per version).</p>"
   },
   {
    "id": "o-deploy",
@@ -852,7 +852,7 @@ const FLOW = {
    "t": "core/votes.service.ts",
    "s": "GET data/votes.json → VotesFile",
    "src": "web/src/app/core/votes.service.ts:15",
-   "tip": "<p>One service per file, all alike: <code>http.get('data/&lt;name&gt;.json')</code>, then <code>provenance.register(file.sources)</code>, <code>shareReplay</code> so the file is fetched once. The same pattern serves <code>parties</code>, <code>deputies</code>, <code>activity</code>, <code>percurso</code>, <code>budget</code>, <code>concursos</code>, <code>influence</code>, <code>glossary</code>, <code>summary</code>, <code>resumos</code> and the <code>deputados/*</code> files. A failed load goes through <code>LoadErrorService</code>.</p>"
+   "tip": "<p>One service per file, all alike: <code>http.get('data/&lt;name&gt;.json')</code>, then <code>provenance.register(file.sources)</code>, <code>shareReplay</code> so the file is fetched once. The same pattern serves <code>parties</code>, <code>deputies</code>, <code>activity</code>, <code>percurso</code>, <code>budget</code>, <code>concursos</code>, <code>influence</code>, <code>glossary</code>, <code>summary</code>, <code>resumos</code> (one shard per initiative, <code>data/resumos/NN.json</code>) and the <code>deputados/*</code> files. The Fontes tab reads <code>data/sources.json</code> instead of the files, and the CSV exports (<code>core/csv.ts</code>) are built in the browser from rows already loaded. A failed load goes through <code>LoadErrorService</code>.</p>"
   },
   {
    "id": "a-prov",
@@ -872,7 +872,7 @@ const FLOW = {
    "t": "core/derived.service.ts",
    "s": "GET derived/*.json (lazy shards)",
    "src": "web/src/app/core/derived.service.ts:21",
-   "tip": "<p>Loads what <code>derived.mjs</code> built: <code>derived/index.json</code>, <code>barometro.json</code>, <code>entidades-index.json</code>, one entity shard on demand (<code>entidades/&lt;NNN&gt;.json</code>), <code>agenda/*</code>, <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. A missing optional file becomes null, not an error.</p><p><b>Gotcha:</b> <code>agendaProfiles$</code> (<code>agenda/perfis.json</code>) has no component using it yet.</p>"
+   "tip": "<p>Loads what <code>derived.mjs</code> built: <code>derived/index.json</code>, <code>barometro.json</code>, <code>entidades-index.json</code>, one entity shard on demand (<code>entidades/&lt;NNN&gt;.json</code>), <code>agenda/*</code> (and <code>agenda/onde/NN.json</code>, the contract id → district lookup from <code>slices.mjs</code>), <code>fundos.json</code>, <code>tutelas.json</code>, <code>municipios.json</code>. A missing optional file becomes null, not an error. Big lists load late: <code>entidades-lista.json</code> only on a search, a filter or the CSV; <code>entidades-index.json</code> only when a followed body has a new contract.</p><p><b>Gotcha:</b> <code>agendaProfiles$</code> (<code>agenda/perfis.json</code>) has no component using it yet.</p>"
   },
   {
    "id": "a-an",
@@ -923,7 +923,7 @@ const FLOW = {
    "t": "empresas · entity · search",
    "s": "Dinheiro screens + feedback box",
    "src": "web/src/app/features/entity/entity.component.ts:505",
-   "tip": "<p>Company and body pages read the derived shards; the search counts a result by NIF only. They call <code>analytics.event('view' | 'search' | 'download' | 'claim')</code> and send the visitor's feedback line with <code>analytics.feedback(path, text)</code>. This is the return loop to the Worker.</p>",
+   "tip": "<p>Company and body pages read the derived shards; the search counts a result by NIF only. They call <code>analytics.event('view' | 'search' | 'download' | 'claim')</code> (<code>download</code> is a JSON or a CSV file) and send the visitor's feedback line with <code>analytics.feedback(path, text)</code>. This is the return loop to the Worker.</p>",
    "links": [
     [
      "Dinheiro flow",
@@ -1017,7 +1017,7 @@ const FLOW = {
   [
    "o-derived",
    "o-build",
-   "derived/ (monthly cache)",
+   "derived/ (weekly cache)",
    {
     "step": 7
    }
@@ -1214,7 +1214,7 @@ const FLOW = {
   [
    "o-ci",
    "p-run",
-   "npm run data (05:00, 13:00)"
+   "npm run data (05:00)"
   ],
   [
    "p-run",

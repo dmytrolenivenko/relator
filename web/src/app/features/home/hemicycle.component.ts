@@ -10,14 +10,14 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { InfoComponent } from '../../core/info.component';
 import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
 import { ptDate } from '../votes/vote-receipts';
+import { CX, CY, R0, SEAT_R, spotsFor } from './hemicycle-geometry';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
 
 /** One dot of the hemicycle: where it sits, whose party, and the deputy it links to (when the file names one). */
 interface Seat { x: number; y: number; code: string; color: string; id: string | null; name: string | null; }
 
-// Hemicycle geometry, in SVG units (viewBox 520 × 282): 8 arcs around (CX, CY), seats spread along each arc.
-const ROWS = 8, CX = 260, CY = 270, R0 = 110, DR = 20, SEAT_R = 7.5;
+// Hemicycle geometry (hemicycle-geometry.ts): shared with the seat card drawn on a canvas.
 /** How far from a seat the pointer still picks it (SVG units: about two seats). */
 const PICK_DISTANCE = 30;
 /** When the vote card answers, the seats that did not vote as the reader turn grey one by one over this long. */
@@ -55,6 +55,19 @@ export class HemicycleComponent {
     }
     off.forEach((seat, k) => wait[seat] = Math.round((k * GREY_OUT_MS) / off.length));
     return wait;
+  });
+  /**
+   * The reader's own seat (the 231st), from their voting record. `code` null = not shown: a grey dot in the middle of the floor,
+   * which is all anyone sees until the reader chooses to reveal it. With a code the dot sits on the floor in front of that bench.
+   */
+  readonly you = input<{ code: string | null; label: string } | null>(null);
+  readonly youSeat = computed<{ x: number; y: number } | null>(() => {
+    const u = this.you();
+    if (!u) return null;
+    const mine = u.code ? this.seats().filter(s => s.code === u.code) : [];
+    if (!mine.length) return { x: CX, y: CY - 40 };
+    const a = mine.reduce((n, s) => n + Math.atan2(s.y - CY, s.x - CX), 0) / mine.length, r = R0 - 24;
+    return { x: +(CX + r * Math.cos(a)).toFixed(1), y: +(CY + r * Math.sin(a)).toFixed(1) };
   });
   /** What is lit now: the party under the pointer first, else the matched ones. */
   readonly lit = computed<readonly string[] | null>(() => { const h = this.hovered(); return h ? [h] : this.match(); });
@@ -116,20 +129,7 @@ export class HemicycleComponent {
     const total = parties.reduce((n, p) => n + p.seats.value, 0);
     if (!total) return [];
 
-    const radii = Array.from({ length: ROWS }, (_, i) => R0 + i * DR);
-    const sum = radii.reduce((a, b) => a + b, 0);
-    const perRow = radii.map(r => Math.round((total * r) / sum));
-    perRow[ROWS - 1] += total - perRow.reduce((a, b) => a + b, 0);
-
-    const spots: { t: number; row: number; x: number; y: number }[] = [];
-    radii.forEach((r, row) => {
-      const n = perRow[row];
-      for (let k = 0; k < n; k++) {
-        const t = n === 1 ? Math.PI / 2 : Math.PI - (Math.PI * k) / (n - 1);
-        spots.push({ t, row, x: CX + r * Math.cos(t), y: CY - r * Math.sin(t) });
-      }
-    });
-    spots.sort((a, b) => b.t - a.t || a.row - b.row);
+    const spots = spotsFor(total);
 
     const out: Seat[] = [];
     for (const p of parties) {

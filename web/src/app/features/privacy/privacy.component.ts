@@ -20,7 +20,7 @@ import { PRIVACY_CONTACT } from './privacy.contact';
       <summary><h2>O que contamos, e para quê</h2></summary>
       <p>Para saber que páginas são úteis, contamos acontecimentos simples. De cada um guardamos apenas:</p>
       <ul>
-        <li>o nome do acontecimento: <i>view</i> (página vista), <i>search</i> (pesquisa), <i>download</i> (JSON descarregado), <i>feedback</i> (mensagem enviada) ou <i>claim</i> (clique em «É a sua empresa?»);</li>
+        <li>o nome do acontecimento: <i>view</i> (página vista), <i>search</i> (pesquisa), <i>download</i> (ficheiro descarregado: JSON ou CSV), <i>feedback</i> (mensagem enviada) ou <i>claim</i> (clique em «É a sua empresa?»);</li>
         <li>o caminho da página (por exemplo, <code>/entidade/…</code>);</li>
         <li>o dia (sem hora).</li>
       </ul>
@@ -70,6 +70,10 @@ import { PRIVACY_CONTACT } from './privacy.contact';
     <details class="sec" [open]="!phone">
       <summary><h2>Seguir</h2></summary>
       <p>A lista de empresas que segue fica só no seu navegador (armazenamento local) e só é escrita quando clica em «Seguir». Nunca é enviada para nós.</p>
+    </details>
+    <details class="sec" [open]="!phone">
+      <summary><h2>Vota tu</h2></summary>
+      <p>O Vota tu guarda só no seu navegador a última jogada de cada jogo (a «caderneta»), o seu registo de votos (as leis a que respondeu, a sua resposta e como votou cada partido), o dia da última resposta no cartão da página inicial e, se o indicar, o seu círculo eleitoral. É escrito quando dá uma resposta ou escolhe o círculo, e nunca é enviado para nós; pode apagá-lo em <a routerLink="/vota-tu/registo">«O meu registo»</a> ou ao limpar os dados do site. Para contar quantos jogos começam e acabam, enviamos apenas o nome do jogo e o passo, nunca uma resposta, um partido ou um resultado.</p>
     </details>
 
     <p class="back"><a routerLink="/">Ir para o início</a></p>

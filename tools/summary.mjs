@@ -7,6 +7,7 @@
  *
  *   numbers           counts for "A legislatura em números", each with its rule
  *   latestVotes       the 5 newest first-reading votes, the same rows as votes.json
+ *   deckVotes         the 10 newest contested first-reading votes of laws in the Vota tu pool, for the home page question
  *   recentlyApproved  the 5 projetos/propostas de lei most recently approved in the final overall vote
  *   themes            votes per theme (permanent committee, plus "no committee"), as the /votacoes theme filter counts them
  *
@@ -21,6 +22,7 @@ import { OUT_DIR, citedSources, writeOut } from './lib/official.mjs';
 import { SCOPE } from './lib/activity.mjs';
 
 const LATEST = 5;
+const DECK = 10;
 
 const read = name => {
   const file = path.join(OUT_DIR, name);
@@ -101,6 +103,11 @@ const numbers = {
 // The rows exactly as votes.json has them (same receipts as on /votacoes). Newest first, one record per vote.
 const latestVotes = votes.filter(r => !r.duplicateOf).slice(0, LATEST);
 
+// The home page's question deck: contested votes only (a unanimous vote has nothing to answer), same rows again.
+// Only what the Vota tu pool holds (laws, approved or rejected, with a theme and an identified author), so what the reader answers here is counted the same everywhere.
+const deckVotes = votes.filter(r => !r.duplicateOf && !r.unanimous && r.vote.positions && r.kind === 'lei' && r.theme?.id && r.dates.generalidade
+  && (r.result.value === 'Aprovado' || r.result.value === 'Rejeitado') && (r.authors.kind === 'grupo' || r.authors.kind === 'outro') && r.authors.names.length).slice(0, DECK);
+
 const recentlyApproved = [...approvedByIni.values()]
   .sort((a, b) => b.dates.finalGlobal.localeCompare(a.dates.finalGlobal) || Number(b.iniId) - Number(a.iniId))
   .slice(0, LATEST)
@@ -178,6 +185,11 @@ const out = {
   parties: votesFile.parties,
   partiesSrc: votesFile.partiesSrc,
   latestVotes,
+  deckVotes,
+  deckVotesSrc: {
+    source: INI, field: 'IniEventos[] (Fase "Votação na generalidade").Votacao[]',
+    rule: `As ${DECK} votações na generalidade mais recentes em que os partidos votaram de forma diferente (não unânimes, com posições conhecidas), pela ordem da página Votações. Servem de perguntas na página inicial; o leitor responde, o ficheiro oficial não muda.`
+  },
   latestVotesSrc: {
     source: INI, field: 'IniEventos[] (Fase "Votação na generalidade").Votacao[]',
     rule: `As ${LATEST} votações na generalidade mais recentes (data da votação), pela ordem da página Votações. ` +

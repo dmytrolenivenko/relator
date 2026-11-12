@@ -10,7 +10,8 @@
  *      VP_CACHE_DIR makes every script reuse the bytes of a URL already downloaded this run,
  *      so a file used by two scripts is one version, cited by one receipt;
  *   2. a script fails → its published outputs are kept as they were and the run goes on; listed in .data-skipped.md,
- *      so the job turns red after the deploy. Only a required step with no published copy (a first run) stops the run.
+ *      so the job turns red after the deploy. A step that opens the raw copies of one that did not pass (`needs` in
+ *      lib/steps.mjs) is not run, and kept the same way. Only a required step with no published copy (a first run) stops the run.
  *      A script that passes but whose numbers fell (lib/health.mjs: records read, share joined) is kept the same way.
  *      Either way tools/change-report.mjs writes what changed in the official files it reads to .data-changes.md.
  *      A source whose site cannot be reached is read from its last copy inside the scripts (lib/official.mjs
@@ -36,7 +37,7 @@ import { ROOT, LIVE_DIR, RAW_DIR, UNREACHABLE, ACCEPT_DATA_DROP, localCopy, cite
 import { flagLine } from './lib/flags.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
-import { BIG, STEPS } from './lib/steps.mjs';
+import { BIG, STEPS, blockedBy, notRunWhy } from './lib/steps.mjs';
 
 const RUN_START = Date.now();
 const STAGING = path.join(ROOT, '.data-next');
@@ -47,7 +48,7 @@ const FLAGS_REPORT = '.data-flags.md'; // read by .github/workflows/deploy-prod.
 // Secrets only some steps need: removed from every other step's environment.
 const STEP_SECRETS = new Set(STEPS.flatMap(s => s.keys ?? []));
 const fmtSecs = ms => `${Math.round(ms / 1000)}s`;
-// A step that exits with this code has nothing new to build (derived.mjs between monthly refreshes):
+// A step that exits with this code has nothing new to build (derived.mjs between its weekly refreshes):
 // its published outputs are kept, without a warning.
 const KEEP_PUBLISHED = 3;
 const SKIPPED_REPORT = '.data-skipped.md'; // read by .github/workflows/deploy-prod.yml ("Report kept data"); not published
@@ -110,8 +111,20 @@ fs.writeFileSync(path.join(ROOT, CHANGES_REPORT), '');
 const timings = []; // for the table printed at the end (and on the failure path)
 const printTimings = () => console.log(`\nSteps of this run:\n${timings.map(t => `  ${t.result.padEnd(24)} ${t.script.padEnd(24)} ${t.took}`).join('\n')}`);
 const failedOptional = []; // lines for the job report (.data-skipped.md)
+const passed = new Set(); // scripts that built fresh outputs in this run (`needs` in lib/steps.mjs)
 for (const [i, step] of STEPS.entries()) {
   const tag = `[${i + 1}/${STEPS.length}] ${step.script}`;
+  // A step that opens the raw copies of an earlier one that did not pass would read yesterday's copy, which this machine may
+  // not have: ENOENT, reported as a parse failure, which it is not. Not run:
+  // its published outputs are kept. A required one with no published copy runs anyway and stops the run as before.
+  const upstream = blockedBy(step, passed);
+  if (upstream && (!step.required || step.outputs.every(rel => fs.existsSync(path.join(LIVE_DIR, rel))))) {
+    keepPublished(step.outputs);
+    failedOptional.push(`${step.script} (${notRunWhy(upstream)})`);
+    console.log(`\n::warning title=Step not run: ${tag}::${upstream} kept yesterday's data and ${step.script} reads its raw copies: the published ${step.outputs.join(', ')} is kept. It runs again in the next run in which ${upstream} passes.`);
+    timings.push({ script: step.script, result: 'NOT RUN (kept)', took: '0s' });
+    continue;
+  }
   // ::group:: makes each script a collapsible block in the GitHub log, with the title always visible.
   console.log(`\n::group::── ${tag} — ${step.what} (a failure keeps the published copy)`);
   const t0 = Date.now();
@@ -134,6 +147,7 @@ for (const [i, step] of STEPS.entries()) {
       continue;
     }
     console.log(`✔ ${tag} done in ${took}`);
+    passed.add(step.script);
     timings.push({ script: step.script, result: 'ok', took });
     continue;
   }
@@ -163,17 +177,12 @@ for (const [i, step] of STEPS.entries()) {
   console.error(`\n${step.script} failed (exit ${code}). web/public/data not changed; this run's partial output is in .data-next/.`);
   process.exit(1);
 }
-// Sources read from their last copy (lib/official.mjs fetchOrKept leaves a mark per source): published. A recent copy is
-// only a warning: the Tribunal Constitucional refuses GitHub's runners most mornings and its register changes a few times
-// a year, so a red job every day would say nothing. A copy older than COPY_STALE_DAYS turns the job red: the site has not
-// been reached for that long. The 13:00 run of the daily job asks the site again.
-const COPY_STALE_DAYS = 7;
+// Sources read from their last copy (lib/official.mjs fetchOrKept leaves a mark per source): the data is published, but it was NOT
+// updated today, so the job turns red after the deploy, however recent the copy. Red = "something did not update": never a warning.
 for (const f of fs.existsSync(CACHE) ? fs.readdirSync(CACHE).filter(f => /^kept-.+\.json$/.test(f)) : []) {
   const m = JSON.parse(fs.readFileSync(path.join(CACHE, f), 'utf8'));
   const days = Math.floor((Date.now() - Date.parse(m.copyOf)) / 86_400_000);
-  const line = `${m.id}: site unreachable, read from its copy of ${m.copyOf.slice(0, 10)}, ${days} day(s) old (${m.scripts.join(', ')})`;
-  if (days > COPY_STALE_DAYS) failedOptional.push(line);
-  else console.log(`::warning title=Last copy: ${m.id}::${line}`);
+  failedOptional.push(`${m.id}: site unreachable, read from its copy of ${m.copyOf.slice(0, 10)}, ${days} day(s) old (${m.scripts.join(', ')})`);
 }
 printTimings();
 fs.rmSync(CACHE, { recursive: true, force: true });

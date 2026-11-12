@@ -46,11 +46,12 @@ Checklist to tick before going public. Sections 1–3 are must-haves; 4–6 can 
 - [ ] **Decide:** allow or block AI crawlers (Cloudflare → Security → Bots, "Block AI bots" / "Manage robots.txt"). Blocked, the prerender helps search engines but not AI assistants; `robots.txt` allows everyone
 - [ ] **Decide:** page title order. Today `Relator.pt · André Ventura`; `André Ventura · Relator.pt` puts the searched word first (one line in `core/page-title.ts` plus the `title:` lines in `app.routes.ts`). Recommended
 - [ ] **Decide:** one description per list page (/partidos, /deputados, /votacoes, /iniciativas); today they share the site description
-- [ ] Later, only if Search Console shows poor mobile LCP: split `deputados/shared.json` (3.5 MB) per deputy (also audit item M16/B16 in `auditoria.md`)
+- [ ] Check by hand that Cloudflare compresses the data files: `curl -sI -H "Accept-Encoding: br, gzip" https://relator.pt/data/votes.json` must show a `content-encoding` (audit P5)
+- [ ] Later, only if Search Console shows poor mobile LCP: split `deputados/shared.json` (now 2.6 MB: the deputy page no longer loads `votes.json` or `activity.json`, WP3) per deputy. Measured: a per-deputy split is 43.7 MB over 230 files (group co-signing repeats rows), so slim, do not split (also audit item M16/B16 in `auditoria.md`)
 
 ## 5. Learning from launch
 - [ ] Privacy-friendly, cookie-free analytics installed (e.g. Plausible or Umami)
-- [ ] Tracking: games started, games finished, where people drop off, shares
+- [x] Tracking: games started, games finished, where people drop off, shares (drop-off = start minus finish, last `step:` seen)
 - [ ] An easy way for players to give feedback (a link or a short form)
 - [ ] "Success" for the first 2 weeks written down, e.g. "100 finished games, 10% share"
 

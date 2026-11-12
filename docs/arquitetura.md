@@ -48,18 +48,20 @@ Three rules hold across all of it:
 | `lib/official.mjs` | – | Finds the current legislature on parlamento.pt (never hard-coded), downloads with retry (a refused or timed-out connection, 403/408/429/5xx, or parlamento.pt's "Caminho não encontrado" outage page after every retry = "unreachable", exit 4; a host that refused everything is not asked again for 3 min). An unreachable source falls back to the copy the published data cites (`fetchOrKept`: only from local raw/, checked by SHA-256), the same copy for every script of the run; on CI there is no raw/, so the step fails and run.mjs keeps its published data. Keeps an untouched copy named by its fingerprint, records the receipt and keys every `source` reference to it |
 | `parties.mjs` | `parties.json`, `logos/` | Tribunal Constitucional party register joined with Parliament's groups, deputies and leaders |
 | `votes.mjs` (+ `lib/activity.mjs`, `lib/stages.mjs`, `lib/initiative-links.mjs`) | `votes.json`, `activity.json`, `percurso.json` | Every first-reading vote; each group's initiatives, approval and agreement; each initiative's stage (short form on every vote and initiative) and its whole route (`percurso.json`, ~105 KB gzipped, read only by `/iniciativa/:id` and `/votacao/:id`: plenary and committee votes, rapporteurs, joint initiatives). Committee votes live only there: votes.json and activity.json never read them. A committee vote line with a code we do not know: shown without positions, one `unreadable` flag. Initiatives the rules cannot read are left out with `unreadable`; over 1% (min 10) stops the run. A phase name the stage rule does not know: one `unreadable` flag per name, the phase shown without a stage |
-| `deputies-activity.mjs` | `deputados/<id>.json`, `deputados/shared.json` | Each deputy's initiatives, questions, speeches, roles |
+| `deputies-activity.mjs` | `deputados/<id>.json`, `deputados/shared.json` (2.6 MB: also each initiative's vote and committee, copied from `votes.json` / `activity.json` of the run, `lib/deputies-shared.mjs`), `deputados/perguntas-documentos.json` | Each deputy's initiatives, questions, speeches, roles; the deputy page needs neither `votes.json` nor `activity.json` |
 | `glossary.mjs` | `glossary.json` | The official AR glossary, word for word; stops under 100 definitions |
+| `primeira-vez.mjs` (+ `lib/primeira-vez.mjs`) | `primeira-vez.json` | First-vote facts and swipe cards from the CNE FAQ and the Portal do Eleitor, question and answer word for word; the numbers come from a fixed rule per fact. Read by the explainer's Part 4 (its clock, candles and calendar are drawn from it) and by the «Posso votar?» game. Optional step; a changed page stops it and the last good file stays. CNE asks for 10 s between requests (`lib/official.mjs`) |
 | `influence.mjs` (+ `lib/influence.mjs`) | `influencia.json` | Influência: committee hearings and audiences (AR Atividades), opinions requested and received and public consultations (Iniciativas); joined only on official ids; optional step, over 20 unreadable records stops it |
 | `eu-register.mjs` (+ `lib/influence.mjs`) | `registo-ue.json` | The EU Transparency Register's Portuguese organisations; individuals and personal fields dropped by rule; optional step, stops under 150 rows or on a count mismatch |
 | `budget.mjs` | `budget.json` | State Budget: Entidade Orçamental files and Parliament's amendments |
-| `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the Portal BASE zips (contracts 2022–26 and their modifications) with a receipt on every number; refreshed monthly. (`contracts.mjs` and its `contratos/<ano>.json` year totals were retired on 1 Nov 2026: nothing on the site read them; the history's year totals come from `derived/categorias.json`); the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
+| `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the Portal BASE zips (contracts 2022–26 and their modifications) with a receipt on every number; refreshed weekly, on the first run of each Monday (UTC). (`contracts.mjs` and its `contratos/<ano>.json` year totals were retired on 1 Nov 2026: nothing on the site read them; the history's year totals come from `derived/categorias.json`); the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
 | `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence cites its page and is checked in code (citation, numbers in the cited excerpt, length by page count) before it is kept. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. First fill: `resumos_batch` on a manual run (Message Batches, half price). Choice of model and prompt: [`notas/ai-bakeoff.md`](notas/ai-bakeoff.md) |
 | `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
 | `summary.mjs`, `history.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `sitemap.xml` | Home numbers, the day's numbers in R2 (`history/<date>.json`, locked; the full data of each day is in git) and the list of saved days, the sitemap, data flags |
 | `lib/health.mjs` | – | Numbers that only fall when a parser broke (records read, share of changes joined, share with a documents link…). `run.mjs` measures each passed step against the published copy; a fall over 30% keeps the published file like a failed step. Not for steps with their own flags (parties, votes, glossary, deputies); `accept_data_drop` accepts a fall |
 | `change-report.mjs` (+ `lib/shape.mjs`) | `.data-changes.md` (not published) | When a step fails or its numbers fell: the step's last error lines (long quoted text cut) and what changed in the shape of each official file it reads against the last copy (field kinds, masked value patterns, emptier fields, new or gone fields; never the values). In step 10's log and the run summary |
-| `autofix.mjs` (+ `lib/autofix.mjs`, `lib/steps.mjs`) | a commit, or an issue | Self-healing, see below |
+
+**The explainer's first data load.** Parts 1 to 3 are static scripts. Part 4 (`explicador/4-voto.html`) is the first that reads a data file before it builds (`loadFacts` and `window.DEFER_BOOT` in `explicador/engine.js`); with no readable file it shows its no-data ending and guesses nothing.
 
 **Dependencies.** Until 28 Oct 2026 the pipeline had none (Node built-ins only). It now has one: `@anthropic-ai/sdk`,
 pinned to an exact version in the root `package.json`/`package-lock.json`, installed in CI with `npm ci --ignore-scripts`
@@ -72,56 +74,13 @@ Deploy: `deploy-master.yml` uploads a preview version from `master` (test, `noin
 pipeline daily at 05:00 and deploys `release` to relator.pt (Cloudflare Workers, static assets, SPA fallback,
 `wrangler.jsonc`).
 
-**Self-healing** (built 9 Nov 2026, after concursos kept the 3 Nov data for six days: IMPIC switched its notices to
-`yyyy-mm-dd` dates). When the daily job fails because a step kept yesterday's data, the jobs `autofix-*` of
-`deploy-prod.yml` try to fix the parser without anyone. On a normal day they are skipped and nothing is called.
-
-1. `autofix-claude-1` picks the first failed step that is a parse failure (not an outage, not `resumos.mjs`, not
-   `derived.mjs`) and gives `.data-changes.md` to Claude (Claude Code, `claude-opus-5-5`, the same
-   `ANTHROPIC_RELATOR_API_KEY`), with file tools only: no shell, no web, no settings or hooks from the repository. Its work
-   leaves the machine only as a patch.
-2. `autofix-rails-1`, a clean machine with no secret, checks the patch with code Claude never touched: only the script,
-   parsing helpers in `tools/lib` (not `constants`, `health`, `shape`, `official`, `flags`, `steps`, `autofix`) and tests;
-   nothing deleted or made a symlink or executable; every test title kept and one new; the lines it adds reach for no
-   process, network, environment or dynamic code and number at most 400 (a heuristic: it stops the plain version of code
-   that passes the tests and then runs next to the daily job's keys); then `npm test`, the script on that day's official
-   file, and its numbers against the published copy (`lib/health.mjs`). The files are judged from git's own list of what
-   changed, not from the patch text.
-3. Rails failed: one more round (`autofix-claude-2`, `autofix-rails-2`) with what they said. Failed again: an open issue
-   "Autofix gave up", nothing pushed, and the bot stops for that script (see the stop rule below).
-4. Rails passed: `autofix-push` (the only machine with the push token) applies the patch and checks what git says is staged,
-   again, then commits it to `release` and `master` (a conflict on master, or a failed fetch, is said in the issue), starts
-   the daily job again, and opens the issue "Autofix testing: `<script>`", whose body starts with the two fix commits
-   (release, master). Every node command there runs from a second checkout of `release` made before the patch is applied,
-   because a patch may change a parsing helper that `tools/autofix.mjs` imports; the repository is private, so master is
-   fetched through the token URL.
-5. The next run that runs the script gives the verdict (the bot's re-run, or a scheduled run that took its place in the queue):
-   passed → the issue becomes "Autofix fixed" and closes (stays open if the fix never reached master); failed → exactly the
-   commits the issue names are reverted (each checked to be a bot fix of that script on that branch), and the same issue
-   becomes "Autofix reverted", open.
-
-**The issue title is the bot's whole state** (rule A6): no timer, no search through commit messages. "Autofix testing" means a
-fix waits for its verdict; "Autofix gave up | reverted | could not push | could not revert: `<script>`" means the bot stopped for
-that script. Both block a new try, open or closed. Closing a stop issue by hand does not re-arm the bot, and neither does a
-scheduled run passing. Only a run of the job started by hand on `release` (Actions, Deploy PROD, Run workflow, branch `release`)
-in which the script passes does: the step "Autofix: settle" of `deploy-prod.yml`, which re-arms only on that case (the bot's own
-re-run carries `autofix_rerun=true` and never counts), retitles it "Autofix re-armed: `<script>`" and closes it. So after a stop a
-person fixes the script locally, commits to `release`, and runs the job by hand; when it succeeds, the bot is automatic again.
-The issues are read as a plain list, not through GitHub search (its index lags by minutes; the re-run starts in seconds). An
-issue list that cannot be read means no try; an issue that cannot be written fails the step loudly. Another script failing is
-its own, separate attempt.
-
-**Claude never ran is not an attempt.** The Claude job counts as having run only when the API billed something (`total_cost_usd` > 0 in
-the `--output-format json` result): hitting the turn limit still counts, no credit, a bad key or an API outage does not. Then the
-bot opens one open issue "Autofix could not run: `<script>`" (a comment on it for each later run), blocks nothing and tries again on
-the next failing run; the first run in which the script passes closes it.
+**No self-healing.** An AI bot that tried to fix a broken parser on its own (built 9 Nov 2026) was removed on 12 Nov 2026: it cost
+money and fixed nothing. When a step fails, the job keeps yesterday's data, deploys, and then fails loudly (step 10); a person
+fixes the parser.
 
 **January.** `concursos.mjs` reads the previous year's file too until day 182. The new year's file appears some days into January:
 while it is missing or empty during the first `TENDERS_NEW_YEAR_GRACE_DAYS` (31) days, that is a warning and the previous year's file is
 read alone, not a failed step (and not the bot's attempt). A missing previous-year file still stops the step.
-
-The autofix machines install `@anthropic-ai/claude-code`, pinned, with its install script (it fetches its own binary): the
-one install script the data job ever runs, and only on the machine that holds the API key and cannot push.
 
 ---
 
@@ -143,13 +102,20 @@ and desktop. Computed values show their arithmetic.
 
 **Prerender (28 Oct 2026).** No SSR and no server. `tools/prerender.mjs` runs after `ng build` and `sitemap.mjs`
 (`web/package.json` "build", so both deploy workflows run it) and writes each public page as `<path>.html` next to the app:
-every party, deputy, vote and initiative, the sections, and the 10,000 biggest companies and bodies. Each file carries the
+every party, deputy, vote, initiative, hearing, audience and EU register organisation, the sections, and the 10,000 biggest companies and bodies. Each file carries the
 page's title, description, canonical address, share tags and its main facts inside `<vp-root>`, which Angular clears when it
 starts. The words come from `core/seo-text.ts`, shared with the page components, so a crawler and a browser read the same
 text. Cloudflare serves `partido/psd.html` at `/partido/psd`; an address with no file still gets `index.html`, which carries
 the generic site text and no canonical tag. Cloudflare's Free plan takes 20,000 files per version, so the build **fails above
 19,500** (`FILE_LIMIT`); on Paid, raise `ENTITY_PAGES` toward every entity. It also writes `/llms.txt` (what Relator is, how
-to cite it). Tests: `tools/test/prerender.test.mjs`.
+to cite it). Tests: `tools/test/prerender.test.mjs`. A pure TypeScript module from `web/` is tested with `tools/test/lib/ts.mjs` (transpiled by the `typescript` package under `web/node_modules`); such a module may import only types.
+
+**Build-time slices (`tools/slices.mjs`, WP1).** The web build (`ng build && sitemap && slices && prerender`) cuts three small files out of big ones, into the build output only (nothing committed): `data/sources.json` (68 KB: the `sources[]` of the 14 files the Fontes tab lists, each id once; the tab reads this instead of the files), `data/resumos/<00-63>.json` and `derived/agenda/onde/<00-99>.json` (contract id → agenda shard). `ng serve` has none of them, so every reader falls back to the big file on a 404. 165 more files count against `prerender.mjs`'s `FILE_LIMIT`. Tested in `tools/test/slices.test.mjs`. **The check of the result is `npm run smoke`** (`tools/test/e2e/smoke.mjs`, by hand, see `tools/README.md`): 43 routes at 390 and 1280 px plus the JSON bytes per screen against a budget.
+
+**Resumos per shard.** The AI summaries (`data/resumos.json`, 6 MB) are not read whole by the pages: `tools/slices.mjs` cuts them in the web build into `data/resumos/<NN>.json` (NN = initiative id % 64), and `ResumosService.for$(iniId)` fetches only that shard (about 90 KB), cached per shard. A shard carries only the `sources` its own items cite (one receipt per text), not all 2,230: with all of them each shard was 2.2 MB. `ng serve` has no shards, so a 404 falls back to the full file.
+
+**What a screen loads first (WP10).** Three screens fetch their big file only when it is needed. **/procurar**: `parties.json` only; `votes.json` (4.7 MB) and `deputies.json` come on the reader's own focus of the field, a first character or a chosen theme (the automatic focus on arrival does not count); the company index, `tutelas.json` and `influencia.json` still wait for 3 characters or a NIF. **/seguir**: the company-name index (~1 MB) is fetched only when a followed entity has a contract published after the last visit; with no follows it is never requested. **/entidades**: the 40 KB head (`entidades-top.json`) paints the page; `entidades-lista.json` (5 MB) follows only on a search or filter, on «Ver mais» past the head's rows, or when the CSV asks (`wantFull`). **CSV (WP12).** `web/src/app/core/csv.ts` builds every spreadsheet (BOM, `;`, `
+`, quoted cells, decimal comma) and is pure, so `tools/test/csv.test.mjs` tests it under Node; the five screens (`painel`, `ministerios`, `categorias`, `municipios`, `entidades`, `entity`, `budget`) only map their filtered rows to columns and hand over their `sources[]`. The Agenda's rules file (`painel/agenda.rules.ts`) keeps its column list and the `.ics`. Measured by `npm run smoke`: procurar before typing 0.12 MB, entidades before any filter 0.23 MB.
 
 ### Design rules
 
@@ -195,7 +161,7 @@ are its short summary. Where they differ, design.md wins.
     sliding to the next. Each section opens on its landing page (`/parlamento`, `/dinheiro`: `.hub-cards`), one
     big card per screen with its number and a small chart from real data (`vp-mini-viz`), never decoration.
 17. **Key numbers:** `.strip` — big number, short label, sources; 2 × 2 on a phone.
-18. **Boxes only where they mean something:** the filter panel, an opened list, a pop-up (`.panel`).
+18. **Boxes only where they mean something:** the filter panel, a pop-up (an opened row is an `.od` on the row's band, never a box) (`.panel`).
 19. **Weekly charts:** `.wk-*` — vertical bars, rounded tops, the newest column darker; on a phone every other date.
     Every other bar chart is built the same way (HTML bars, the site's green and grey): `vp-chart-bars` for grouped
     columns, `vp-bar-list` for one value per category, `.hbars` / `.rank-list` for lists. A table of numbers is a
@@ -222,13 +188,11 @@ are its short summary. Where they differ, design.md wins.
 24. **Questions answered by the data:** `.answers` rows — the question, one sentence built from the numbers, the value beside
     its reference. A page that holds many figures leads with them, and the lists come after. A question that folds open is
     `.ask` (the question in green, its answer in one line); a figure inside it is a `.fig-row` (name, number, sentence, small
-    chart); the row opens the whole figure in place, as an accordion, one at a time, in the address (`?figura=`), with a link to
-    its own page. The Barómetro is three questions, not a wall of cards. A section landing page (`/parlamento`, `/dinheiro`) stays cards only.
-25. **A list row that opens in place:** `button.rank-row` with `aria-expanded`; the opened part is a `.panel`, and the
-    opened row and the list's lens are in the address (`?abrir=`, `?ver=`). Everything opened in place also has its own page.
-    The one exception is `vp-list-row` (the initiative and vote lists, design.md §7.3): a table row whose head is a `div` (it holds a
-    link to our page, so it cannot be a button) with a chevron `button[aria-expanded]` as the keyboard's way in; a click elsewhere on the head
-    toggles it too. The rows sit in an `ol.lrows`.
+    chart, chevron); three levels since 9 Nov 2026: the row opens in place, one at a time, in the address (`?figura=`), to the
+    reading, the number and the data day (`.od`), and leads to the figure's own page (`/concorrencia/:id`) with the whole chart. The Barómetro is three questions, not a wall of cards. A section landing page (`/parlamento`, `/dinheiro`) stays cards only.
+25. **A list row that opens in place:** the shell `li[vp-orow]` (shared/orow, with `vp-orow-name` for the name and the chevron right after it) or, for the seven Parliament lists, `vp-list-row`; the head is a `div` (it may hold a link to our page, so it cannot be a button) with a chevron `button[aria-expanded]` as the keyboard's way in. The opened part is an `.od` on the row's own band, never a boxed `.panel`. The opened row and the list's lens are in the address (`?abrir=`, `?ver=`; named exceptions `?area=`, `?parte=`, `?figura=`; the amendments and `vp-bar-list` keep theirs local). Everything opened in place also has its own page, except Plenário, Orçamento parts and the amendments.
+    For `vp-list-row` a click elsewhere on the head toggles it too. The rows sit in an `ol.lrows`. One `ListRow` model (`shared/list-row/list-row.ts`) and **one pure adapter per list** (`*-row.ts`) feed it; the row and its opened part read nothing else. Only one row is open (`?abrir=`), and each has its own page.
+    Accessibility of the lists (design.md §12): the count line is a polite live region, the phone filter sheet moves focus in and back (`vp-filter-sheet`, or `sheetFocus()` in `shared/sheet-focus.ts` for the two lists that draw their own sheet), and `npm run smoke` checks names, ids, one `h1` and aria targets on every route.
 26. **Few words.** A number carries a label of a few words; the sentence that explains it sits behind a click (a fold,
     a row that opens, a `<details>`), never above the number. An intro is one line.
 27. **The picture first, the list on demand (Dinheiro).** Every Dinheiro screen opens with an **answer** (a sentence computed from the
@@ -250,11 +214,18 @@ are its short summary. Where they differ, design.md wins.
     is the screen's own; its "how to read" behind *Como ler* ⓘ; the filters that change it, as Deputados: underline tabs and .choice buttons inside the chart section) → the sticky `.filter-bar` (search · narrowing · order · Limpar) →
     `.hits` → rows that open in place (name + `.caret`; a name that leads to a page ends in `›`) → `vp-fin-next` (the other screens
     as their questions, then the sources). Every block shows under every filter: an empty slice says so, it never disappears.
-    **The only Finanças detail page is `/entidade/:nif`.** A category, a ministry, a município and a Barómetro figure open in place;
-    their old addresses (`/categoria/:cpv`, `/municipio/:nif`, `/barometro/b1`, `/ministerios`, `/categorias`, `/empresas`,
-    `/municipios`, `/agenda`) redirect to the open row, and the sitemap lists only the four pages (this replaces rule 20's "own page"
-    and rule 25's "also has its own page" for Finanças). The Agenda is Oportunidades' list: with a district chosen it lists every
-    contract of that district, with CSV and `.ics`.
+    **Finanças detail pages:** `/entidade/:nif`, and since 9 Nov 2026 an Orçamento area (`/orcamento/area/:code?ano=`, `features/budget/budget-area.component.ts`, its numbers shared with the opened row through `budget-area.util.ts`; the parts' years come from `budget.json` `groupMoney.history`), a Barómetro figure (`/concorrencia/:id`, all the figure's
+    tabs, sources and Incorporar) and a contract ending (`/contrato/:id?d=<district>`, `features/contrato/`: the contract, who
+    buys and holds it with `agenda/perfis.json`, then this buyer's other contracts ending, this buyer with this holder, and similar
+    contracts of other buyers, all from the district's `agenda/<slug>.json`; without `?d=`, or not found there, `derived/agenda/onde/<last two digits of the id>.json`
+    (built by `slices.mjs`, a few KB) names the district file, so every Agenda contract opens at `/contrato/:id`; last, it tries
+    `sem-local`, `portugal` and `distrito-nao-determinado`, which hold the contracts the national list has no district for. Not in
+    the sitemap and not prerendered: the 20,000-file cap).
+    A category, a ministry and a município open in place only; their old addresses (`/categoria/:cpv`, `/municipio/:nif`,
+    `/ministerios`, `/categorias`, `/empresas`, `/municipios`, `/agenda`) redirect to the open row, and `/barometro/b1` to
+    `/concorrencia/b1`. The sitemap lists the four pages and the prerendered `/entidade/:nif` only: no HTML is written for the
+    figure and contract pages (this replaces rule 20's "own page" and rule 25's "also has its own page" for Finanças). The Agenda is Oportunidades' list: with a district chosen it lists every
+    contract of that district, with CSV (also on a phone) and `.ics`.
 
 ---
 
@@ -420,9 +391,14 @@ digest jobs (daily 07:00, weekly Monday 07:00)
     The hub `/financas` is cards only (as Parlamento); the two flows live on the screens they belong to, never in one pipe,
     because the budget (plan, newest year) and the contracts (signed, `categorias.flow` year) are different years and scopes:
     `/orcamento` opens with "De onde para onde" (the total → its ten areas, `vp-flow` in `budget.component`), and `/contratos`
-    (Ministérios tab) with "Quem compra e a quem paga" (`contracts-flow.component.ts`: the 12 biggest buyers, `FLOW_BUYERS` in
-    `tools/lib/categorias.mjs`, and each one's two biggest sellers). The contracts flow draws only the named buyers and says
+    (Ministérios tab) with "Quem compra e a quem paga" (`contracts-flow.component.ts`: two columns, buyers → sellers, from the 60 biggest buyers of the year, `FLOW_BUYERS` in
+    `tools/lib/categorias.mjs`, each with its 3 biggest sellers, `FLOW_SELLERS`). The contracts flow draws only the named buyers and says
     what share of all contracts they are: thousands of small buyers as one grey node would be three quarters of the chart.
+    What each buyer sends to the sellers not drawn goes to one grey "Outros fornecedores" node. The chart has three stages
+    (`STAGES`): 10 buyers × 2 sellers, 20 × 3, 30 × 3; «Mostrar mais» under it opens the next, the last turns it into «Mostrar
+    menos». There is no total column in front (10 Nov 2026): the buyer names sat over the crossing ribbons; the note under the
+    chart says what the drawn buyers add up to. The Ministérios list below it carries the split bar (tender · direct award ·
+    framework) that a separate bar chart used to show: one list, not a chart and a list of the same ministries.
     `vp-flow` takes an optional `middle` column (total → buyers → sellers), draws its ribbons in from left to right on reveal;
     on a phone the diagram is hidden and up to three facts computed from the same `flow` say what it shows (the biggest ribbon by amount, the seller most buyers share, the named buyers' share of all contracts), then a link to Entidades. On a phone every control has a 40 px tap area
     (`styles.css`, "Tap targets on a phone").

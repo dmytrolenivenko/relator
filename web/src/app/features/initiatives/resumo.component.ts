@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
 import { ResumosService } from '../../core/resumos.service';
 import { ResumosFile } from '../../core/models/resumos.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
@@ -72,7 +73,8 @@ export class ResumoComponent {
   /** The initiative (official IniId). */
   readonly iniId = input.required<string>();
 
-  private readonly file = toSignal(inject(ResumosService).optional$, { initialValue: null });
+  private readonly resumos = inject(ResumosService);
+  private readonly file = toSignal(toObservable(this.iniId).pipe(switchMap(id => this.resumos.for$(id))), { initialValue: null });
 
   readonly entry = computed(() => {
     const e = this.file()?.items[this.iniId()];

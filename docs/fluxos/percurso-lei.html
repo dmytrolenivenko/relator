@@ -782,7 +782,7 @@ const FLOW = {
    "row": 12,
    "t": "percurso.component.ts",
    "s": "<vp-percurso> · the route of one initiative",
-   "tip": "<p>The whole route: one step per stage of its route from top to bottom, with the stage reached, how it ended, and, one tap away, every official phase with its date and votes and how each group voted. A phase's <b>committee votes</b> are labelled and carry the committee's name and the official description; the committee stage lists the rapporteurs (a name links to <code>/deputado/:id</code> only when the official id has a page here). A source chip lists the receipts: phases, positions, committee votes, rapporteurs. A vote that has a page of its own links to it; the vote already shown above the route shows only its result.</p>",
+   "tip": "<p>The whole route: one step per stage of its route from top to bottom, with the stage reached, how it ended, and, one tap away, every official phase with its date and votes and how each group voted. Inside a stage, a <b>committee table</b> comes first: one row per committee vote (committee, rapporteurs, official description, result, one square per party in the parties' order; on a narrow screen the squares go under the name), then the committees with a rapporteur and no vote; five rows, then «Ver as N linhas». A rapporteur links to <code>/deputado/:id</code> only when the official id has a page here. Then the phases, each name said once (×N, date range). A source chip lists the receipts: phases, positions, committee votes, rapporteurs. A vote that has a page of its own links to it; on <code>/votacao/:id</code> that vote shows only its result and «esta votação».</p>",
    "change": "new",
    "src": "web/src/app/features/initiatives/percurso.component.ts:165"
   },
@@ -815,7 +815,7 @@ const FLOW = {
    "row": 15,
    "t": "initiative.component.ts",
    "s": "/iniciativa/:id · the initiative page",
-   "tip": "<p>The initiative card on top, then the AI summary (<code>&lt;vp-resumo&gt;</code>, see <a href=\"influencia.html\">Influência</a>), the Percurso, the initiatives debated together and who was heard (<code>&lt;vp-law-footprint&gt;</code>). It is the one place where a reader sees the whole route of a bill.</p>",
+   "tip": "<p>An L3 page (design.md §7.9): the L3 head and four key facts (where it is, first-reading result, final vote or author, how many were heard), then the AI summary (<code>&lt;vp-resumo&gt;</code>, see <a href=\"influencia.html\">Influência</a>), the Percurso, the initiatives debated together and who was heard (<code>&lt;vp-law-footprint&gt;</code>). It ends with «Ligado a» (its vote, its hearings and audiences, the Budget, its row on Leis or Em discussão). It is the one place where a reader sees the whole route of a bill.</p>",
    "change": "changed",
    "src": "web/src/app/features/initiatives/initiative.component.ts:48",
    "links": [
@@ -832,7 +832,7 @@ const FLOW = {
    "row": 16,
    "t": "vote.component.ts",
    "s": "/votacao/:id · a vote and its route",
-   "tip": "<p>One first-reading vote: the vote card, the summary of the law, then the same <code>&lt;vp-percurso&gt;</code> and <code>&lt;vp-joint&gt;</code> under it, with <code>shownVote</code> telling the route which vote is already above.</p>",
+   "tip": "<p>One first-reading vote, as an L3 page (design.md §7.9): the L3 head, four key facts, the summary of the law, «Como votou cada partido» (the bar, who voted apart, the official notes), then the same <code>&lt;vp-percurso&gt;</code> and <code>&lt;vp-joint&gt;</code> under it, with <code>shownVote</code> telling the route which vote is this page's, then «Ligado a».</p>",
    "change": "changed",
    "src": "web/src/app/features/vote/vote.component.ts:64"
   },

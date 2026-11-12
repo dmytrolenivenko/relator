@@ -1,51 +1,58 @@
 import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { OrgChipComponent } from '../../core/org-chip.component';
 import { ThemeChipComponent } from '../../core/theme-chip.component';
 import { VoteBarComponent } from '../../features/votes/vote-bar.component';
 import { ptDate } from '../../features/votes/vote-receipts';
-import { StageLineComponent } from '../stage-line.component';
-import { ListRow, shortKind, spineColor } from './list-row';
+import { ListRow, cutTitle, rowToggles } from './list-row';
 import { ListRowOpenComponent } from './list-row-open.component';
 
 /**
- * One row of the initiative and vote lists (docs/design.md §7.3, `.ltab` / `.lrow` in styles.css): the row (spine in the theme's colour,
- * Estado block, id and title, theme chip, one number, chevron) and, while it is open, its opened part (vp-list-row-open).
+ * One row of the seven lists (docs/design.md §7.3, `.ltab` / `.lrow` in styles.css): the date, the kicker (id · state), the title with its
+ * chevron right after it, one label chip and one number; and, while it is open, its opened part (vp-list-row-open).
  * The title is the link to our page; a click anywhere else on the row (or the chevron, the keyboard's way in) opens or closes it.
  * It draws no source chip: a row repeats by the hundred, the sources are on the page it opens.
  */
 @Component({
   selector: 'vp-list-row',
   standalone: true,
-  imports: [RouterLink, ThemeChipComponent, StageLineComponent, VoteBarComponent, ListRowOpenComponent],
+  imports: [RouterLink, ThemeChipComponent, OrgChipComponent, VoteBarComponent, ListRowOpenComponent],
   host: { class: 'lrow-host' },
   template: `
     @let r = row();
-    <div class="lrow" [class.open]="open()" [style.--tc]="color()">
+    <div class="lrow" [class.open]="open()">
       <div class="lh" (click)="head($event)">
-        <span class="lspine" aria-hidden="true"></span>
-        <div class="lmeta"><b>{{ kind().full }} {{ r.number }}</b> · {{ r.stageNote ?? r.state.label }}@if (r.date) { · <span class="nw">{{ ptDate(r.date) }}</span> }@if (r.flag) { · <span class="lflag">{{ r.flag }}</span> }</div>
-        <div class="lblk">
-          <b [class]="r.state.tone">{{ r.state.label }}</b>
-          @if (r.stage) { <vp-stage-line variant="rail" [stage]="r.stage" /> }
-          @if (r.flag) { <em>{{ r.flag }}</em> } @else if (r.date) { <span>{{ ptDate(r.date) }}</span> }
-        </div>
-        <div class="lcell lc-title">
-          <div class="lid"><b><abbr [title]="kind().full">{{ kind().short }}</abbr> {{ r.number }}</b>@if (r.idExtra) { · {{ r.idExtra }} }@if (r.stageNote) { · {{ r.stageNote }} }</div>
-          <a class="ltitle" [routerLink]="r.link">{{ r.title }}</a>
-        </div>
-        <div class="lcell lc-tema"><vp-theme-chip [committee]="r.committee" [ended]="r.ended" [showCommittee]="false" /></div>
-        <div class="lnum">
-          @switch (r.num.kind) {
-            @case ('count') { <b [class.zero]="!r.num.n">{{ r.num.n }}</b><small>{{ r.num.n === 1 ? r.num.one : r.num.many }}</small> }
-            @case ('step') { @if (r.num.stage; as s) { <b>{{ s.i + 1 }}<span>/{{ s.n }}</span></b><small>etapa</small> } @else { <b class="zero">—</b> } }
-            @case ('vote') {
-              @if (voteBar()) { <vp-vote-bar variant="bar" [vote]="r.vote!" [parties]="parties()" /> }
-              <small [class]="r.state.tone">{{ r.state.label }}</small>
-            }
+        <div class="lr-date">@if (r.date) { <b>{{ day() }}</b><span>{{ year() }}</span> }</div>
+        <div class="lr-main">
+          <div class="lr-kick"><b>@if (r.kicker.idTitle) { <abbr [title]="r.kicker.idTitle">{{ r.kicker.id }}</abbr> } @else { {{ r.kicker.id }} }</b>@for (p of r.kicker.parts; track $index) { · {{ p }} }@if (r.kicker.flag) { · <span class="lflag">{{ r.kicker.flag }}</span> }@if (r.date) { <span class="lr-pdate"> · <span class="nw">{{ ptDate(r.date) }}</span></span> }</div>
+          <p class="lr-t">@if (r.link) { <a class="ltitle" [routerLink]="r.link">{{ title() }}</a> } @else { <span class="ltitle">{{ title() }}</span> }@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
+                [attr.aria-label]="(open() ? 'Fechar: ' : 'Abrir: ') + r.title" (click)="toggle.emit()"></button></p>
+          @if (r.sub && !open()) { <p class="lr-sub">{{ r.sub }}</p> }
+          @if (r.label; as l) {
+            <div class="lr-chip">
+              @if (l.kind === 'theme') { <vp-theme-chip [committee]="l.committee" [ended]="l.ended" [link]="false" [showCommittee]="false" /> }
+              @else { <vp-org-chip [category]="l.category" /> }
+            </div>
           }
         </div>
-        <button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
-                [attr.aria-label]="(open() ? 'Fechar: ' : 'Abrir: ') + r.title" (click)="toggle.emit()"></button>
+        <div class="lnum">
+          @switch (r.num.kind) {
+            @case ('vote') {
+              @if (voteBar()) { <vp-vote-bar variant="bar" [vote]="r.num.vote" [parties]="parties()" /> }
+              <small [class]="r.num.tone">{{ r.num.label }}</small>
+            }
+            @case ('step') {
+              @if (r.num.stage; as s) {
+                <b>{{ s.i + 1 }}<span>/{{ s.n }}</span></b><small [class]="s.end === 'publicada' ? 'ok' : s.end === 'rejeitada' ? 'no' : ''">{{ s.end === 'publicada' ? 'publicada' : s.end === 'rejeitada' ? 'rejeitada' : 'etapa' }}</small>
+              } @else { <b class="zero">—</b> }
+            }
+            @case ('count') { <b [class.zero]="!r.num.n">{{ r.num.n }}</b><small>{{ r.num.n === 1 ? r.num.one : r.num.many }}</small> }
+            @case ('days') { <b class="go">{{ r.num.n }}</b><small>{{ r.num.n === 1 ? 'dia para opinar' : 'dias para opinar' }}</small> }
+            @case ('result') { <b class="sm" [class]="r.num.tone">{{ r.num.text }}</b> }
+            @case ('money') { <b class="sm">{{ r.num.text }}</b><small>{{ r.num.label }}</small> }
+            @case ('people') { <b>{{ r.num.n }}</b><small>{{ r.num.n === 1 ? 'pessoa' : 'pessoas' }}@if (r.num.fte != null) { · {{ fte(r.num.fte) }} ETI }</small> }
+          }
+        </div>
       </div>
       @if (open()) { <vp-list-row-open [id]="'lr-' + r.key" [row]="r" [parties]="parties()" /> }
     </div>
@@ -59,13 +66,20 @@ export class ListRowComponent {
   readonly toggle = output<void>();
 
   readonly ptDate = ptDate;
-  readonly kind = computed(() => shortKind(this.row().type));
-  readonly color = computed(() => spineColor(this.row()));
+  /** Closed: cut at a word, so the chevron sits after the last one. Opened: whole. */
+  readonly title = computed(() => this.open() ? this.row().title : cutTitle(this.row().title));
+  readonly day = computed(() => ptDate(this.row().date).slice(0, 5));
+  readonly year = computed(() => (this.row().date ?? '').slice(0, 4));
   /** A vote marked unanimous (or with no line) has no positions to draw: only its word. */
-  readonly voteBar = computed(() => { const v = this.row().vote; return !!v && !v.unanimous && !!v.vote.positions && this.parties().length > 0; });
+  readonly voteBar = computed(() => {
+    const n = this.row().num;
+    return n.kind === 'vote' && !n.vote.unanimous && !!n.vote.vote.positions && this.parties().length > 0;
+  });
+  /** 0.35 → "0,35". */
+  fte(n: number): string { return String(Math.round(n * 100) / 100).replace('.', ','); }
 
   /** A click on the row toggles it, unless it landed on a link or a button (those do their own thing). */
   head(e: MouseEvent): void {
-    if (!(e.target as HTMLElement).closest('a, button')) this.toggle.emit();
+    if (rowToggles(e)) this.toggle.emit();
   }
 }

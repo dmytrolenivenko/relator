@@ -79,6 +79,23 @@ Keep them, and make each one stop the run loudly when its shape changes.
 | DGAL municipal accounts | Balance sheet and execution per município | Opaque links, layout changed ~2020, município code not verified |
 | Presidency | Promulgations and vetoes | RSS + HTML, free-text titles |
 | ConsultaLEX | Government consultations | OutSystems postbacks, fragile |
+| CNE FAQ (`cne.pt/faq2/<95, 106, 108>/3`) | **Built 11 Nov 2026** (`tools/primeira-vez.mjs`, daily): the official questions and answers on registration, early voting and voting day, for «A tua primeira vez a votar». Plain Drupal Views HTML: question in `views-field-title`, answer in `views-field-body`, subtitle in its own field. robots.txt asks `Crawl-delay: 10` (kept by `GAP_MS_BY_HOST` in `lib/official.mjs`) | Layout change, or a reworded question: the step stops (exit 1) and the site keeps the last good file. A site that cannot be reached keeps the last copy |
+| Portal do Eleitor (`portaldoeleitor.pt/pt/Eleitor/VotarAntecipadamente`, `/OndeSeVota`) | **Built 11 Nov 2026**, same step: the early-voting days and how to check where you are registered. SharePoint rich-text field `ms-rtestate-field` (the field `glossary.mjs` reads on parlamento.pt) | Field renamed or paragraph gone: the step stops. The election FAQs of the same site quote one past election's dates and are not read |
+
+**CNE «Esclarecimentos · Dia da eleição» (PDF, `cne.pt/sites/default/files/dl/eleicoes/2025_ar/docs_apoio/…`)** — added 11 Nov 2026 to `tools/primeira-vez.mjs`: the only official place that says what happens when a voter's name is not in the books (point IX) and who may go into the booth with another elector (point VII). The address carries the election (`CNE_CADERNO` in `lib/constants.mjs`; Legislativas 2025 is the latest): a new election means a new address to check. The text is read with `lib/pdf-text.mjs` (no dependency: Node's zlib and the text operators) and cut by `parseCaderno` from the heading as the body has it to the first citation in brackets; a moved heading, a missing key phrase or a PDF with no readable text stops the step and the site keeps the last good file. Raw copy kept like the others (2 MB).
+
+**gov.pt · «Votar em eleições portuguesas» (`gov.pt/pt/guias/votar`)** — added 11 Nov 2026 to `tools/primeira-vez.mjs`: plain HTML, the government's own guide. Read by `parseGovGuide` as lines; each passage is the lines between two fixed markers (`Voto nulo` … `Nota` … `Voto em branco`; the letter from «Por correio, para» to «Email e/ou»; the early-vote day; the document at the table). It is the only official text found that says what makes a vote null or blank, what the early-vote letter must contain and where it goes, and that the digital document on the gov.pt app is shown at the table. The site `votoantecipado.pt` is read from the page's own link. A moved heading or a missing key phrase stops the step.
+
+**The first-vote rules (`lib/primeira-vez.mjs`).** Each fact is one official question matched on its exact text, plus a fixed
+rule for its number: `horario` (`Após as (\d+) horas e até às (\d+) horas`, and the sentence that only electors already at
+the polling station may vote after closing), `registo` (`maiores de (\d+) anos`), `antecipadoDatas` (the ordinal word of «no …
+dia anterior ao dia das eleições» through a fixed map, `sétimo` → 7, and `entre o N.º e o N.º dia anterior`), and word checks on
+`dezoito` (starts «Sim»), `verificar` (`recenseamento.pt`, `3838`), `documentos` (`passaporte`, `carta de condução`) and
+`semDocumento` (`dois eleitores`). A swipe card is any question of the three CNE topics that **speaks to the voter** (one of
+the whole words `posso`, `sou`, `estou`, `tenho`, `mudei`, `inscrevi-me`, `meu`, `minha`, `me`) **and whose answer starts with
+«Sim» or «Não»** (that word is the card's verdict). On 11 Nov 2026: 13 cards, 7 Sim and 6 Não. The step stops on fewer than 8
+cards or fewer than 3 of either verdict; a pool that shrank by more than a third against the published file is published with
+a line in the run log.
 
 ---
 
@@ -101,6 +118,13 @@ Government quarterly on one platform. The law does not require public entities t
 does for the Government.
 
 ---
+
+### To assess (not built)
+
+| What | Why | Blocks it |
+|---|---|---|
+| Agenda Parlamentar (parlamento.pt) | The week's deck could show laws still to be voted, so the reader votes first and sees the result the same evening (plano-percurso-voto R9) | Index page, stability and a fixed reading rule not yet assessed; must stop when the shape changes, like every other source. |
+| Declarações de voto and the exposição de motivos | Both sides in their own words, without AI | The declarations are in no file the pipeline reads; the motives sit in a PDF with no fixed position. |
 
 ## 5. Left out: needs a person
 
@@ -148,6 +172,7 @@ does for the Government.
 | Portal BASE, IGF | other-pd |
 | **PRR, PT2030** | **"notspecified": ask Recuperar Portugal and AD&C in writing** |
 | Parliament | Free reuse with attribution |
+| CNE, Portal do Eleitor | **Not stated** (only «©»). Questions and answers copied word for word with the link to the page, as the AR glossary is; same rule: clear before selling |
 | EU (FTS, TED, Transparency Register) | EU reuse policy (not verified per dataset) |
 
 ---

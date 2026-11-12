@@ -22,10 +22,10 @@ const BASE = '/explicador/';
     <div class="head">
       <div>
         <p class="kick">Antes de votares, ou depois</p>
-        <h2 id="explainer-title">Como funciona o Parlamento, em três histórias.</h2>
+        <h2 id="explainer-title">Como funciona o Parlamento, em quatro histórias.</h2>
         <p class="lede">Desliza e vê. Partidos e pessoas inventados, regras e números reais.</p>
       </div>
-      <a class="go-all" [href]="base">Ver as 3 histórias ›</a>
+      <a class="go-all" [href]="base">Ver as 4 histórias ›</a>
     </div>
     @if (parts().length) {
       <ul class="parts">

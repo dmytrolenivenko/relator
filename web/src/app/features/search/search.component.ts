@@ -9,11 +9,16 @@ import { normaliseName } from '../../core/entity-name';
 import { PartiesService } from '../../core/parties.service';
 import { fold } from '../../core/text';
 import { InfluenceService } from '../../core/influence.service';
-import { lawPath, lawsOf } from '../influencia/laws';
+import { Law, inForce, lawsOf } from '../influencia/laws';
 import { todayIso } from '../influencia/influencia.util';
 import { VotesService } from '../../core/votes.service';
 import { ptDate } from '../votes/vote-receipts';
-import { VoteCardComponent } from '../votes/vote-card.component';
+import { ListRowComponent } from '../../shared/list-row/list-row.component';
+import { OpenRowDirective } from '../../shared/open-row.directive';
+import { ListRow } from '../../shared/list-row/list-row';
+import { voteRow } from '../votes/vote-row';
+import { lawRow } from '../influencia/law-row';
+import { Vote } from '../../core/models/vote.models';
 import { NO_THEME_FILTER, THEMES, THEME_SUBS, ThemeFilter, committeeCode, matchesCommitteeName, matchesMinistry, ministryArea, readThemeFilter, subOfCommittee, themeFilterOn, themeFilterParams } from '../../core/themes';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
@@ -35,12 +40,12 @@ const LAW_LIMIT = 10;
 @Component({
   selector: 'vp-search',
   standalone: true,
-  imports: [RouterLink, VoteCardComponent, ThemePickComponent, ThemeActiveComponent],
+  imports: [RouterLink, ListRowComponent, OpenRowDirective, ThemePickComponent, ThemeActiveComponent],
   template: `
     <h1>Procurar</h1>
     <label class="box">
       <span class="sr-only">Procurar partidos, deputados, votações, empresas e leis</span>
-      <input #box type="search" [value]="query()" (input)="onInput($any($event.target).value)"
+      <input #box type="search" [value]="query()" (input)="onInput($any($event.target).value)" (focus)="onFocus()"
              [placeholder]="phone ? 'Partido, deputado, lei…' : 'Partido, deputado, título ou número (ex.: habitação, 761/XVII)'" autocomplete="off">
     </label>
     <!-- Phones, before anything is typed: the lists themselves, one tap away. -->
@@ -52,9 +57,9 @@ const LAW_LIMIT = 10;
       <!-- The six themes (docs/design.md §6.2: on a phone, Temas lives here). -->
       <nav class="temas" aria-labelledby="h-temas">
         <h2 id="h-temas">Temas</h2>
-        <ul>
+        <ul class="go-rows">
           @for (t of themes; track t.key) {
-            <li><a [routerLink]="['/tema', t.key]"><i [style.background]="t.color"></i><span>{{ t.label }}</span><span class="chev" aria-hidden="true">›</span></a></li>
+            <li><a class="go-row" [routerLink]="['/tema', t.key]"><span class="go-t"><i [style.background]="t.color"></i>{{ t.label }}<span class="go" aria-hidden="true"> ›</span></span></a></li>
           }
         </ul>
       </nav>
@@ -77,9 +82,9 @@ const LAW_LIMIT = 10;
         @if (parties().length) {
           <section>
             <div class="section-head"><h2>Partidos <small>{{ parties().length }}</small></h2></div>
-            <ul class="hits">
+            <ul class="go-rows">
               @for (p of parties(); track p.slug) {
-                <li><a [routerLink]="['/partido', p.slug]"><b>{{ p.name.value }}</b><small>{{ p.code }} · {{ p.inParliament ? 'no Parlamento' : 'registado no Tribunal Constitucional' }}</small></a></li>
+                <li><a class="go-row" [routerLink]="['/partido', p.slug]"><span class="go-t">{{ p.name.value }}<span class="go" aria-hidden="true"> ›</span></span><small>{{ p.code }} · {{ p.inParliament ? 'no Parlamento' : 'registado no Tribunal Constitucional' }}</small></a></li>
               }
             </ul>
           </section>
@@ -88,9 +93,9 @@ const LAW_LIMIT = 10;
         @if (deputies().length) {
           <section>
             <div class="section-head"><h2>Deputados <small>{{ deputies().length }}</small></h2></div>
-            <ul class="hits">
+            <ul class="go-rows">
               @for (d of deputies(); track d.id) {
-                <li><a [routerLink]="['/deputado', d.id]"><b>{{ d.name.value }}</b><small>{{ d.party.value }} · {{ d.district.value }}</small></a></li>
+                <li><a class="go-row" [routerLink]="['/deputado', d.id]"><span class="go-t">{{ d.name.value }}<span class="go" aria-hidden="true"> ›</span></span><small>{{ d.party.value }} · {{ d.district.value }}</small></a></li>
               }
             </ul>
           </section>
@@ -99,9 +104,9 @@ const LAW_LIMIT = 10;
         @if (entities().length) {
           <section>
             <div class="section-head"><h2>Empresas e organismos <small>{{ entities().length }}</small></h2></div>
-            <ul class="hits">
+            <ul class="go-rows">
               @for (e of entities(); track e.nif) {
-                <li><a [routerLink]="['/entidade', e.nif]" (click)="chose(e.nif)"><b>{{ e.name }}</b><small>NIF {{ e.nif }}</small></a></li>
+                <li><a class="go-row" [routerLink]="['/entidade', e.nif]" (click)="chose(e.nif)"><span class="go-t">{{ e.name }}<span class="go" aria-hidden="true"> ›</span></span><small>NIF {{ e.nif }}</small></a></li>
               }
             </ul>
             @if (entityMatches() > entities().length) {
@@ -113,13 +118,15 @@ const LAW_LIMIT = 10;
         @if (laws().length) {
           <section>
             <div class="section-head"><h2>Leis e quem foi ouvido <small>{{ laws().length }}</small></h2></div>
-            <ul class="hits">
-              @for (l of laws().slice(0, lawLimit); track l.id) {
-                <li><a [routerLink]="lawPath(l.stage)" [queryParams]="{ abrir: l.id }"><b>{{ l.title }}</b><small>{{ l.kind }}@if (l.stage) { · {{ l.stage.label }} } · {{ l.heard }} {{ l.heard === 1 ? 'registo' : 'registos' }} de quem foi ouvido</small></a></li>
-              }
-            </ul>
+            <div class="ltab">
+              <ol class="lrows">
+                @for (l of laws().slice(0, lawLimit); track l.id) {
+                  <li [vpOpenRow]="abrir() === 'l:' + l.id"><vp-list-row [row]="lRow(l)" [open]="abrir() === 'l:' + l.id" (toggle)="toggle('l:' + l.id)" /></li>
+                }
+              </ol>
+            </div>
             @if (laws().length > lawLimit) {
-              <a class="more" routerLink="/em-discussao" [queryParams]="moreParams()">Ver as {{ laws().length }} leis em Influência ›</a>
+              <a class="more" routerLink="/em-discussao" [queryParams]="moreParams()">Ver as {{ laws().length }} leis ›</a>
             }
           </section>
         }
@@ -127,11 +134,13 @@ const LAW_LIMIT = 10;
         @if (votes().length) {
           <section>
             <div class="section-head"><h2>Votações <small>{{ votes().length }}</small></h2></div>
-            <ol class="items">
-              @for (v of votes().slice(0, voteLimit); track v.id) {
-                <li><vp-vote-card [vote]="v" [parties]="voteParties()" [compact]="true" /></li>
-              }
-            </ol>
+            <div class="ltab">
+              <ol class="lrows">
+                @for (v of votes().slice(0, voteLimit); track v.id) {
+                  <li [vpOpenRow]="abrir() === 'v:' + v.id"><vp-list-row [row]="vRow(v)" [parties]="voteParties()" [open]="abrir() === 'v:' + v.id" (toggle)="toggle('v:' + v.id)" /></li>
+                }
+              </ol>
+            </div>
             @if (votes().length > voteLimit) {
               <a class="more" routerLink="/votacoes" [queryParams]="moreParams()">Ver as {{ votes().length }} votações em Votações ›</a>
             }
@@ -155,28 +164,16 @@ const LAW_LIMIT = 10;
       .sugg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -6px; }
       .sugg a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px;
         background: var(--surface); font: 600 14px var(--sans); color: var(--green); text-decoration: none; }
-      .hits a { min-height: 44px; padding: 12px 0; }
-      .hits small { font-size: 13px; }
     }
     section { display: grid; gap: 8px; }
     .section-head { margin-top: 8px; }
-    .hits { list-style: none; margin: 0; padding: 0; display: grid; }
-    .hits a { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-    .hits a:hover b { color: var(--green); text-decoration: underline; }
-    .hits b { font-weight: 600; line-height: 1.4; text-wrap: pretty; }
-    .hits small { font-size: 12.5px; color: var(--muted); }
     .filter-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .filter-row .theme-field { width: min(100%, 320px); }
-    /* The six themes: one row each, the theme's square, its name, a chevron (docs/design.md §6.2). */
+    /* The six themes: the Procurar list (go-rows) with the theme's square before the name (docs/design.md §6.2). */
     .temas { display: grid; gap: 4px; }
     .temas h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--muted); }
-    .temas ul { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
-    .temas a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 600; text-decoration: none; }
-    .temas a:hover span:not(.chev) { color: var(--green); text-decoration: underline; }
-    .temas i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
-    .temas .chev { margin-left: auto; color: var(--green); font-size: 18px; font-weight: 400; }
-    .temas a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 3px; }
-    @media (min-width: 561px) { .temas ul { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; } }
+    .temas i { display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 2px; }
+    @media (min-width: 561px) { .temas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; } }
   `
 })
 export class SearchComponent implements AfterViewInit {
@@ -184,15 +181,16 @@ export class SearchComponent implements AfterViewInit {
   private readonly box = viewChild.required<ElementRef<HTMLInputElement>>('box');
 
   private readonly partiesFile = toSignal(inject(PartiesService).file$);
-  private readonly deputiesFile = toSignal(inject(DeputiesService).file$);
-  private readonly votesFile = toSignal(inject(VotesService).file$);
+  private readonly deputies$ = inject(DeputiesService).file$;
+  private readonly votes$ = inject(VotesService).file$;
 
   /** ?q= keeps the search in the address, so it can be shared and survives Back; the header's field writes it too. */
   readonly query = signal('');
   /** Phones: a short placeholder (the example would be cut mid-word). */
   readonly phone = typeof matchMedia === 'function' && matchMedia('(max-width: 560px)').matches;
   readonly q = computed(() => fold(this.query().trim()));
-  readonly loading = computed(() => !this.partiesFile() || !this.deputiesFile() || !this.votesFile());
+  /** The spinner shows only while a file the page wants is pending: an empty query shows the intro at once. */
+  readonly loading = computed(() => !this.partiesFile() || (this.needPeople() && (!this.deputiesFile() || !this.votesFile())));
 
   /** The six themes, for the list under the field (each opens /tema/<key>). */
   readonly themes = THEMES;
@@ -204,6 +202,18 @@ export class SearchComponent implements AfterViewInit {
    */
   readonly themeF = signal<ThemeFilter>(NO_THEME_FILTER);
   readonly themeOn = computed(() => themeFilterOn(this.themeF()));
+
+  /**
+   * Deputies (~1 MB) and votes (~4.7 MB) are fetched only once the reader types a character, chooses a theme or puts the cursor in
+   * the field (the reader's own focus: the automatic one on arrival does not count, so the intro costs nothing).
+   */
+  private readonly focused = signal(false);
+  private autoFocus = false;
+  private readonly needPeople = computed(() => this.query().trim().length >= 1 || this.themeOn());
+  private readonly wantPeople = computed(() => this.needPeople() || this.focused());
+  private readonly deputiesFile = toSignal(toObservable(this.wantPeople).pipe(filter(Boolean), take(1), switchMap(() => this.deputies$)));
+  private readonly votesFile = toSignal(toObservable(this.wantPeople).pipe(filter(Boolean), take(1), switchMap(() => this.votes$)));
+  onFocus(): void { if (this.autoFocus) { this.autoFocus = false; return; } this.focused.set(true); }
 
   private readonly allParties = computed(() => {
     const q = this.q();
@@ -299,10 +309,22 @@ export class SearchComponent implements AfterViewInit {
   readonly moreParams = computed(() => ({ q: this.query().trim(), ...themeFilterParams(this.themeF()) }));
   setTheme(f: ThemeFilter): void {
     this.themeF.set(f);
-    this.router.navigate([], { queryParams: themeFilterParams(f), queryParamsHandling: 'merge', replaceUrl: true });
+    this.router.navigate([], { queryParams: { ...themeFilterParams(f), abrir: null }, queryParamsHandling: 'merge', replaceUrl: true });
   }
   readonly lawLimit = LAW_LIMIT;
-  readonly lawPath = lawPath;
+
+  /** The opened row (?abrir=v:<vote id> or l:<initiative id>): one at a time across both lists, in the address. A key beyond the caps matches no row. */
+  private readonly route = inject(ActivatedRoute);
+  private readonly params = toSignal(this.route.queryParamMap);
+  readonly abrir = computed(() => this.params()?.get('abrir') ?? null);
+  toggle(k: string): void {
+    this.router.navigate([], { queryParams: { abrir: this.abrir() === k ? null : k }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
+  private readonly vRows = new Map<string, ListRow>();
+  private readonly lRows = new Map<string, ListRow>();
+  /** A row is made once (the same object on every pass, so it does not redraw). Keys are prefixed: vote and initiative ids can collide. */
+  vRow(v: Vote): ListRow { let r = this.vRows.get(v.id); if (!r) this.vRows.set(v.id, r = { ...voteRow(v), key: 'v:' + v.id }); return r; }
+  lRow(l: Law): ListRow { let r = this.lRows.get(l.id); if (!r) this.lRows.set(l.id, r = { ...lawRow(l, inForce(l)), key: 'l:' + l.id }); return r; }
 
   readonly total = computed(() => this.parties().length + this.deputies().length + this.votes().length + this.entities().length + this.laws().length);
   readonly voteLimit = VOTE_LIMIT;
@@ -320,7 +342,7 @@ export class SearchComponent implements AfterViewInit {
       const t = setTimeout(() => { this.counted.add(key); this.analytics.event('search', { q: NO_RESULT }); }, 1500);
       onCleanup(() => clearTimeout(t));
     });
-    inject(ActivatedRoute).queryParamMap.pipe(takeUntilDestroyed()).subscribe(m => {
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(m => {
       const q = m.get('q') ?? '';
       if (q.trim() !== this.query().trim()) this.query.set(q);
       // ?tema=&sub= (an old ?tema=<committee> or ?comissao=<code> is read as its sub-theme).
@@ -332,7 +354,7 @@ export class SearchComponent implements AfterViewInit {
   /** Focus the big field on arrival (also when coming from the header's magnifier), unless the reader is elsewhere on the page. */
   ngAfterViewInit(): void {
     const el = document.activeElement;
-    if (!el || el === document.body || el.id === 'site-search') this.box().nativeElement.focus();
+    if (!el || el === document.body || el.id === 'site-search') { this.autoFocus = true; this.box().nativeElement.focus(); setTimeout(() => this.autoFocus = false); }
   }
 
   /** A click on a company or body: counted by the NIF of the page found, never by what was typed. */
@@ -342,6 +364,6 @@ export class SearchComponent implements AfterViewInit {
 
   onInput(value: string): void {
     this.query.set(value);
-    this.router.navigate([], { queryParams: { q: value.trim() || null }, queryParamsHandling: 'merge', replaceUrl: true });
+    this.router.navigate([], { queryParams: { q: value.trim() || null, abrir: null }, queryParamsHandling: 'merge', replaceUrl: true });
   }
 }

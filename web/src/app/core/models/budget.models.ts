@@ -76,7 +76,11 @@ export interface BudgetFile {
   /** includes: the COFOG groups of the area, word for word from the EU regulation (SEC 2010). */
   areas: { code: string; name: Fact<string>; includes: Fact<string[]> }[];
   /** What each group of `includes` cost (Eurostat, central government, national accounts), same order; null = no value. */
-  groupMoney: { year: number; byArea: Record<string, (number | null)[]>; src: SourceRef };
+  groupMoney: {
+    year: number; byArea: Record<string, (number | null)[]>; src: SourceRef;
+    /** Every Eurostat year from firstYear: history[area][group][i] is the group's euros in years[i] (null = no value). Absent in older files. */
+    years?: number[]; history?: Record<string, (number | null)[][]>; historySrc?: SourceRef;
+  };
   years: BudgetYear[];
   sources: Source[];
 }

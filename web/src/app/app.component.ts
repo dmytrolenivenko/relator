@@ -1,5 +1,5 @@
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import { Component, ElementRef, HostListener, NgZone, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, NgZone, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -18,7 +18,7 @@ import { IconComponent } from './core/icon.component';
 import { AutoRevealService } from './core/auto-reveal.service';
 import { TapPeekService } from './core/tap-peek.service';
 import { PageScroll } from './core/list-page';
-import { SECTIONS, SectionKey, sectionOf, segmentsOf } from './core/sections';
+import { SECTIONS, SectionKey, THEME_STRIP, screenOf, sectionOf, segmentsOf, themePathOf } from './core/sections';
 import { THEMES } from './core/themes';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
@@ -46,6 +46,39 @@ const PANEL = [
     // Each theme in its own colour (its square, its hover, its chosen fill), as the Temas page shows it.
     items: THEMES.map(t => ({ label: t.label, link: '/tema/' + t.key, icon: '', segments: [] as string[], tint: t.color })) }
 ];
+
+/**
+ * Where the reader is inside Acompanhar, for the slim header (docs/design.md §6.3): the screen's name after "Acompanhar ›", and
+ * the screens beside it for the quick menu. A section's screen or its detail page (screenOf), a section's landing page, or a theme
+ * (its page, or one of its nine screens). Null anywhere else: the button then stays plain "Acompanhar".
+ */
+interface WhereItem { key: string; label: string; note: string; link: string[]; icon: string; tint: string; on: boolean }
+interface Where { label: string; icon: string | null; square: string | null; pre: string | null; tint: string; band: string; headIcon: string | null; head: string; headLink: string[]; items: WhereItem[] }
+
+function whereOf(path: string): Where | null {
+  const segs = path.split('/').slice(1).filter(Boolean);
+  const at = screenOf(segs);
+  const fromSection = (key: SectionKey, current: string | null): Where => {
+    const s = SECTIONS[key];
+    const cur = s.screens.find(x => x.key === current);
+    return {
+      label: cur?.label ?? s.label, icon: cur?.key ?? s.key, square: null, pre: null, tint: s.tint, band: s.band, headIcon: s.key, head: s.label, headLink: [s.hub],
+      items: s.screens.map(x => ({ key: x.key, label: x.label, note: x.note, link: [x.link], icon: x.key, tint: s.tint, on: x.key === current }))
+    };
+  };
+  if (at) return fromSection(at.section.key, at.screen.key);
+  const hub = segs.length === 1 ? sectionOf(segs[0]) : null;
+  if (hub && SECTIONS[hub].hub === '/' + segs[0]) return fromSection(hub, null);
+  const th = themePathOf(segs);
+  const t = th ? THEMES.find(x => x.key === th.key) : undefined;
+  if (!th || !t) return null;
+  const cur = THEME_STRIP.find(x => x.key === th.screen);
+  return {
+    label: cur?.label ?? t.short, icon: null, square: t.color, pre: cur ? t.short : null, tint: 'var(--green)', band: 'var(--band)', headIcon: null, head: t.label, headLink: ['/tema', t.key],
+    items: THEME_STRIP.map(x => ({ key: x.key, label: x.label, note: x.note, link: x.themed ? ['/tema', t.key, x.link] : [x.link], icon: x.key,
+      tint: SECTIONS[x.section].tint, on: x.key === th.screen }))
+  };
+}
 
 /** Phones: the app's tab bar at the bottom of the screen (home, the Acompanhar branch, Vota tu, Seguidos and search; Sobre and the
  *  rest sit in the footer). On a phone there is no header at the top: the brand is Início, and Vota tu is the raised disc in the
@@ -95,10 +128,41 @@ const SOURCES = [
         <a routerLink="/" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === ''" [attr.aria-current]="section() === '' ? 'page' : null">Início</a>
         <!-- Acompanhar: a button that opens the panel with every section and its screens (docs/design.md §6.3), so no screen is
              further than one click. Underlined on every page of the sections and of Temas. -->
-        <button #accBtn type="button" class="acc" aria-controls="acompanhar-panel" [attr.aria-expanded]="panelOpen()"
-                [class.on]="inAcompanhar()" [class.open]="panelOpen()" (click)="togglePanel()" (mouseenter)="placeFlag(accBtn)">
-          Acompanhar<span class="chev" aria-hidden="true"></span>
+        <!-- Slim header (scrolled): the button also says where the reader is ("Acompanhar › Orçamento") and opens the quick menu
+             of that section's screens instead of the whole panel; the strip that says it is out of view by then. -->
+        <button #accBtn type="button" class="acc" aria-controls="acompanhar-panel"
+                [attr.aria-expanded]="panelOpen()" [class.on]="inAcompanhar()" [class.open]="panelOpen()"
+                (click)="togglePanel()" (mouseenter)="placeFlag(accBtn)">
+          Acompanhar
+          <span class="chev" aria-hidden="true"></span>
         </button>
+        @if (where(); as w) {
+          <!-- Slim header: where the reader is. Its own button, so a click on "Acompanhar" is always the full menu and a click here
+               is this section's screens (docs/design.md §6.3). It slides out from behind Acompanhar. -->
+          <button #whereBtn type="button" class="acc-w" [class.shown]="compact()" [class.open]="quickOpen()" [style.--sec]="w.tint"
+                  [attr.aria-expanded]="quickOpen()" aria-controls="acompanhar-quick" [attr.tabindex]="compact() ? null : -1" (click)="toggleQuick()">
+            <span class="acc-in"><span class="acc-sep" aria-hidden="true"></span>
+            @if (w.square) { <i class="acc-sq" [style.background]="w.square" aria-hidden="true"></i> }
+            @if (w.pre) { <span class="acc-pre">{{ w.pre }}</span><span class="acc-dot" aria-hidden="true">·</span> }
+            @if (w.icon) { <vp-icon [name]="w.icon" /> }<span class="acc-name">{{ w.label }}</span>
+            <span class="chev" aria-hidden="true"></span></span>
+          </button>
+          <div id="acompanhar-quick" class="acc-quick" [class.open]="quickOpen()" [style.left.px]="quickLeft()" [style.--sec]="w.tint" (focusout)="onPanelFocusOut($event)">
+            <!-- One column of the Acompanhar panel: the section as its head, one line per screen (docs/design.md §6.3). -->
+            <a class="q-hub" [routerLink]="w.headLink">
+              @if (w.headIcon) { <vp-icon [name]="w.headIcon" /> }@if (w.square) { <i class="acc-sq" [style.background]="w.square" aria-hidden="true"></i> }{{ w.head }}</a>
+            <ul>
+              @for (x of w.items; track x.key) {
+                <li><a class="q-card" [routerLink]="x.link" [style.--sec]="x.tint" [class.on]="x.on" [attr.aria-current]="x.on ? 'page' : null">
+                  <span class="q-l"><vp-icon [name]="x.icon" />{{ x.label }}</span><span class="q-n">{{ x.note }}</span></a></li>
+              }
+            </ul>
+            <div class="q-foot">
+              <button type="button" (click)="openFullPanel($event)">Todas as secções <span aria-hidden="true">›</span></button>
+              <a routerLink="/seguir">Seguidos <span aria-hidden="true">›</span></a>
+            </div>
+          </div>
+        }
         <div id="acompanhar-panel" class="acc-panel" [class.open]="panelOpen()" (focusout)="onPanelFocusOut($event)">
           <div class="panel-in">
             <div class="cols-4">
@@ -116,13 +180,14 @@ const SOURCES = [
             </div>
             <div class="pfoot">
               <a routerLink="/acompanhar">Tudo em Acompanhar <span aria-hidden="true">›</span></a>
-              <a routerLink="/seguir"><vp-icon name="seguir" />O que segues <span aria-hidden="true">›</span></a>
+              <a routerLink="/seguir"><vp-icon name="seguir" />O que segue <span aria-hidden="true">›</span></a>
             </div>
           </div>
         </div>
         <a routerLink="/seguir" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === 'seguir'" [attr.aria-current]="section() === 'seguir' ? 'page' : null">Seguidos</a>
       </nav>
-      <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item. -->
+      <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item.
+           It goes to the Vota tu page (docs/design.md §10.1), whose three doors are the menu. -->
       <a #play class="play" routerLink="/vota-tu" (click)="votaTuLobby.open()" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
          [class.on]="section() === 'vota-tu'" [attr.aria-current]="section() === 'vota-tu' ? 'page' : null">Vota tu!</a>
       <!-- The magnifier opens Procurar, where the search box is (no field that expands in the header). -->
@@ -280,6 +345,64 @@ const SOURCES = [
     .acc { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
     .acc .chev { width: 7px; height: 7px; border-right: 1.7px solid var(--green); border-bottom: 1.7px solid var(--green); transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease-move); }
     .acc.open .chev { transform: translateY(1px) rotate(225deg); }
+    /*
+     * Where the reader is, after "Acompanhar" in the slim header: "› [symbol] Orçamento" in the section's tint, sentence case.
+     * It folds open from zero width as the header shrinks (and back), so the row re-lays out once, smoothly; hidden (and out of
+     * the accessible name) while folded. Wide screens only: the folded menu (≤1023) has no room for it.
+     */
+    .acc-w { padding: 0; border: 0; background: none; font-family: var(--sans); cursor: pointer; display: grid; grid-template-columns: 0fr; visibility: hidden;
+      margin-left: -4px; text-transform: none; letter-spacing: 0; font-size: 14.5px; font-weight: 600; color: var(--sec);
+      transition: grid-template-columns .5s var(--ease-move), visibility 0s .5s; }
+    .compact .acc-w.shown { grid-template-columns: 1fr; visibility: visible; transition: grid-template-columns .5s var(--ease-move), visibility 0s; }
+    .acc-in { display: inline-flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; white-space: nowrap; }
+    .acc-in > * { flex: none; }
+    /* It is a drawer on Acompanhar's right edge: always opaque, only its width opens (the nav is right-aligned, so Acompanhar slides left as it grows). No fade, no travel: it never appears from nothing. */
+    .acc-w:hover .acc-name { text-decoration: underline; text-underline-offset: 3px; }
+    .acc-w:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 4px; }
+    .acc-w .chev { width: 6px; height: 6px; margin-left: 3px; border-right: 1.7px solid currentColor; border-bottom: 1.7px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s var(--ease-move); }
+    .acc-w.open .chev { transform: translateY(1px) rotate(225deg); }
+    .top nav > .acc:has(+ .acc-w) { padding-right: 6px; }
+    /* A thin divider, not an arrow: "⌄ ›" side by side read as two arrows. Slim and with a label beside it, Acompanhar's own chevron
+       folds away and the label's chevron is the only one (the panel still opens from Acompanhar's name). */
+    .acc-sep { width: 1px; height: 16px; background: var(--line-strong); margin: 0 3px 0 1px; }
+    .acc .chev { transition: transform .2s var(--ease-move), width .5s var(--ease-move), margin .5s var(--ease-move), opacity .3s ease; }
+    .compact .top nav > .acc:has(+ .acc-w) .chev { width: 0; margin-left: -8px; opacity: 0; }
+    .acc-w vp-icon { font-size: 17px; }
+    .acc-pre { color: var(--ink); }
+    .acc-dot { color: var(--muted); }
+    .acc-sq { flex: none; width: 10px; height: 10px; border-radius: 2.5px; }
+    .top nav > .acc.on .acc-w { font-weight: 600; }
+    @media (max-width: 1023px) { .acc-w { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .acc-w, .compact .acc-w.shown { transition: none; } }
+    /* The quick menu: one column of the Acompanhar panel (.pcol), as its own small sheet under the slim header's button: the same
+       white sheet and shadow, the section's name as the column head, one line per screen (symbol in the tint, name in ink, the
+       strip's note beneath), hover and the current line in the section's tint, the panel's foot. No boxes inside it (design.md §1.7). */
+    /* It fades in both ways (not display: none, which would cut the close short); closed, it takes no clicks or focus. */
+    .acc-quick { position: absolute; top: calc(100% + 6px); z-index: 25; width: 320px; padding: 10px 10px 6px; background: var(--bg);
+      border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 32px rgba(28, 38, 33, .16);
+      opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-4px);
+      transition: opacity .14s ease, transform .14s ease-out, visibility 0s .14s; }
+    .acc-quick.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity .14s ease, transform .14s ease-out, visibility 0s; }
+    @media (prefers-reduced-motion: reduce) { .acc-quick, .acc-quick.open { transition: none; } }
+    @media (max-width: 1023px) { .acc-quick { display: none !important; } }
+    .acc-quick ul { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 1px; }
+    .q-hub, .q-card { --txt: color-mix(in srgb, var(--sec, var(--green)) 78%, #000); display: flex; align-items: center; gap: 10px; border-radius: 8px; color: var(--ink); text-decoration: none; transition: background-color .12s, color .12s; }
+    .q-hub { min-height: 36px; padding: 6px 10px; font-size: 16px; font-weight: 600; }
+    .q-hub vp-icon { font-size: 21px; color: var(--sec, var(--green)); }
+    .q-hub .acc-sq { margin: 0 4px; }
+    .q-hub::after { content: '›'; margin-left: auto; color: var(--muted); font-weight: 400; }
+    .q-card { display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; align-items: center; padding: 6px 10px; }
+    .q-l { display: contents; font-size: 15px; line-height: 1.3; }
+    .q-l vp-icon { grid-row: span 2; font-size: 18px; color: var(--sec, var(--green)); }
+    .q-n { grid-column: 2; font-size: 12.5px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .q-hub:hover, .q-card:hover { color: var(--txt); background: color-mix(in srgb, var(--sec, var(--green)) 6%, #fff); }
+    .q-hub:focus-visible, .q-card:focus-visible { color: var(--txt); outline: 2px solid var(--sec, var(--green)); outline-offset: -2px; }
+    .q-card.on { color: var(--txt); font-weight: 600; background: color-mix(in srgb, var(--sec, var(--green)) 13%, #fff); }
+    .q-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); }
+    .q-foot button, .q-foot a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 8px; background: none;
+      color: var(--green); font: 600 14px var(--sans); text-decoration: none; cursor: pointer; }
+    .q-foot button:hover, .q-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .q-foot button:focus-visible, .q-foot a:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
     /* The Acompanhar panel: a white sheet under the whole header row, four columns (docs/design.md §6.3). */
     .acc-panel { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 25; background: var(--bg); border-top: 1px solid var(--line); box-shadow: 0 12px 32px rgba(28, 38, 33, .16); }
     .acc-panel.open { display: block; animation: panel-in .14s ease-out both; }
@@ -541,18 +664,45 @@ export class AppComponent {
   /** The Acompanhar panel is open (docs/design.md §6.3). Closes on Escape, a click outside, focus leaving it, and navigation. */
   readonly panelOpen = signal(false);
   private readonly accBtn = viewChild.required<ElementRef<HTMLElement>>('accBtn');
+  private readonly whereBtn = viewChild<ElementRef<HTMLElement>>('whereBtn');
 
+  /** Where the reader is inside Acompanhar (null elsewhere): the slim header's label and the quick menu. */
+  readonly where = computed(() => whereOf(this.here()));
+  /** The quick menu (slim header, wide screens): the current section's screens under the button. */
+  readonly quickOpen = signal(false);
+  /** Its left edge, under the button's (the menu is absolute in the fixed header). */
+  readonly quickLeft = signal(0);
+  /** "Acompanhar" is always the whole menu; the quick menu belongs to the "› screen" button beside it. */
   togglePanel(): void {
+    this.quickOpen.set(false);
     this.panelOpen.set(!this.panelOpen());
+  }
+
+  /** The slim header's "› Leis": that section's screens. */
+  toggleQuick(): void {
+    this.panelOpen.set(false);
+    if (this.quickOpen()) { this.quickOpen.set(false); return; }
+    const b = this.whereBtn()?.nativeElement;
+    if (b) this.quickLeft.set(Math.max(12, b.getBoundingClientRect().left - 6));
+    this.quickOpen.set(true);
+  }
+
+  /** "Todas as secções": from the quick menu to the whole panel, focus on its first line. */
+  openFullPanel(e: Event): void {
+    e.stopPropagation();
+    this.quickOpen.set(false);
+    this.panelOpen.set(true);
+    setTimeout(() => document.querySelector<HTMLElement>('#acompanhar-panel a')?.focus());
   }
 
   /** Escape closes the panel first (focus back on its button when it was inside), then the folded menu. */
   @HostListener('document:keydown.escape')
   closeMenu(): void {
-    if (this.panelOpen()) {
+    if (this.panelOpen() || this.quickOpen()) {
       const btn = this.accBtn().nativeElement;
-      const inside = !!document.activeElement?.closest('#acompanhar-panel') || document.activeElement === btn;
+      const inside = !!document.activeElement?.closest('#acompanhar-panel, #acompanhar-quick') || document.activeElement === btn;
       this.panelOpen.set(false);
+      this.quickOpen.set(false);
       if (inside) btn.focus();
       return;
     }
@@ -564,13 +714,14 @@ export class AppComponent {
   closeMenuOutside(e: Event): void {
     const el = e.target as Element | null;
     if (this.panelOpen() && !el?.closest?.('#acompanhar-panel, .acc')) this.panelOpen.set(false);
+    if (this.quickOpen() && !el?.closest?.('#acompanhar-quick, .acc-w')) this.quickOpen.set(false);
     if (this.menuOpen() && !el?.closest?.('#site-menu, .burger')) this.menuOpen.set(false);
   }
 
   /** Keyboard: tabbing out of the panel (to anything but its own button) closes it. */
   onPanelFocusOut(e: FocusEvent): void {
     const to = e.relatedTarget as Element | null;
-    if (to && !to.closest('#acompanhar-panel') && to !== this.accBtn().nativeElement) this.panelOpen.set(false);
+    if (to && !to.closest('#acompanhar-panel, #acompanhar-quick') && to !== this.accBtn().nativeElement && to !== this.whereBtn()?.nativeElement) { this.panelOpen.set(false); this.quickOpen.set(false); }
   }
 
   constructor() {
@@ -578,10 +729,39 @@ export class AppComponent {
     // same page keep their place (PageScroll).
     inject(PageScroll).start();
 
+    // The panel opening or closing (click, Escape, a click outside, focus leaving it) moves the split under Acompanhar and back.
+    // Only once the view is rendered: placeFlag() reads the menu's elements.
+    const rendered = signal(false);
+    afterNextRender(() => rendered.set(true));
+    effect(() => { this.panelOpen(); this.quickOpen(); if (rendered()) untracked(() => this.placeFlag()); }, { allowSignalWrites: true });
+
+    // The slim header's "› Orçamento" changing to "› Contratos": the button eases from its old width to the new one (and the
+    // name fades in) instead of jumping, and the flag line rides along under it.
+    effect(() => {
+      const w = this.where(); const slim = this.compact();
+      if (!rendered()) return;
+      untracked(() => requestAnimationFrame(() => {
+        const el = this.whereBtn()?.nativeElement ?? null;
+        const label = slim ? w?.label ?? null : null;
+        const from = this.accWidth, changed = slim && this.accLabel !== null && label !== null && label !== this.accLabel;
+        this.accLabel = label;
+        if (!el) { this.accWidth = 0; return; }
+        const to = el.getBoundingClientRect().width;
+        this.accWidth = to;
+        // Folding open or shut takes .3s: the width to start the next change from is the one it settles at.
+        if (!changed) { setTimeout(() => this.accWidth = el.isConnected ? el.getBoundingClientRect().width : 0, 560); return; }
+        if (!from || Math.abs(from - to) < 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        el.animate([{ width: from + 'px' }, { width: to + 'px' }], { duration: 280, easing: 'cubic-bezier(.22, .8, .24, 1)' });
+        el.querySelector('.acc-name')?.animate([{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+        this.followFlag(300);
+      }));
+    });
+
     // After each navigation the underlined item has changed: bring it into view in the menu, move the split under it.
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(() => setTimeout(() => {
       this.menuOpen.set(false);
       this.panelOpen.set(false);
+      this.quickOpen.set(false);
       this.revealActive();
       this.placeFlag();
     }));
@@ -622,7 +802,20 @@ export class AppComponent {
     clearTimeout(this.settleTimer);
     this.settleTimer = setTimeout(() => { this.animating = false; this.measure(); this.placeFlag(); }, 350);
     this.compact.set(next);
+    // The button grows or loses "› Orçamento" over .3s: the flag line follows it frame by frame, not once it has settled.
+    if (this.where()) this.followFlag(520);
   }
+
+  /** Re-places the flag line every frame for `ms`: a menu item is changing width under it (a few frames, then it stops). */
+  private followFlag(ms: number): void {
+    cancelAnimationFrame(this.followRaf);
+    const end = performance.now() + ms;
+    const step = () => { this.zone.run(() => this.placeFlag()); if (performance.now() < end) this.followRaf = requestAnimationFrame(step); };
+    this.followRaf = requestAnimationFrame(step);
+  }
+  private followRaf = 0;
+  private accWidth = 0;
+  private accLabel: string | null = null;
 
   private animating = false;
   private settleTimer: ReturnType<typeof setTimeout> | undefined;
@@ -664,7 +857,10 @@ export class AppComponent {
 
   /** Puts the split under the middle of `el`, else of the current page's menu item (the search on /procurar, the Vota tu button on /vota-tu). */
   placeFlag(el?: Element | null): void {
+    // While the Acompanhar panel is open the split stays under its button: the pointer leaving the menu row for the panel
+    // must not send it back to the page's own item (or to the flag's 2/5 on a page outside the menu).
     const target = el
+      ?? (this.panelOpen() ? this.accBtn().nativeElement : null)
       ?? this.nav().nativeElement.querySelector(':scope > .on')
       ?? (this.section() === 'procurar' ? this.searchLink().nativeElement : null)
       ?? (this.section() === 'vota-tu' ? this.playLink().nativeElement : null);

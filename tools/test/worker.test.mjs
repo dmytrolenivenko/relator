@@ -57,3 +57,41 @@ test('only POST on /api/*; any other path goes to the static assets', async () =
   assert.equal(await (await worker.fetch(new Request('https://relator.pt/partidos'), e)).text(), 'asset');
   assert.equal(cleanPath('/a b'), '/');
 });
+
+test('game: a well-formed g is stored in the fourth blob', async () => {
+  const e = env();
+  await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g: 'start:percurso' }), e);
+  assert.equal(e.points.length, 1);
+  assert.equal(e.points[0].blobs[3], 'start:percurso');
+});
+
+test('game: a malformed g is dropped', async () => {
+  const e = env();
+  for (const g of ['start', 'start:PS', 'score:80', 'x'.repeat(40)]) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
+  assert.equal(e.points.length, 0);
+});
+
+test('game: nothing but e, p, g reaches storage', async () => {
+  const e = env();
+  await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g: 'finish:funil', answer: 'F' }), e);
+  assert.equal(e.points.length, 1);
+  assert.ok(!e.points[0].blobs.includes('F'));
+  assert.ok(!JSON.stringify(e.points[0]).includes('answer'));
+});
+
+test('game: «Posso votar?» (primeira) counts start, finish, share and again, and nothing else of its own', async () => {
+  const e = env();
+  for (const g of ['start:primeira', 'finish:primeira', 'share:primeira', 'again:primeira']) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
+  assert.deepEqual(e.points.map(p => p.blobs[3]), ['start:primeira', 'finish:primeira', 'share:primeira', 'again:primeira']);
+  // No score and no answer in the name: «Sabias 4 de 6» is never sent.
+  for (const g of ['finish:primeira-4', 'score:primeira', 'step:primeira', 'finish:primeira:4', 'start:Primeira']) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
+  assert.equal(e.points.length, 4);
+});
+
+test('game: «O teu percurso» counts its eight chapters by name, and nothing that could carry an answer', async () => {
+  const e = env(), ok = ['temas', 'cartas', 'duelos', 'iniciativa', 'linhas', 'dossie', 'final', 'boletim'].map(c => 'step:p-' + c);
+  for (const g of [...ok, 'start:percurso', 'finish:percurso-15', 'share:percurso', 'again:percurso']) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
+  assert.equal(e.points.length, 12);
+  for (const g of ['step:p-PS', 'step:p-boletim-PS', 'step:p-', 'step:p-x', 'finish:percurso-PS']) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
+  assert.equal(e.points.length, 12);
+});

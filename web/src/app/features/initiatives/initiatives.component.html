@@ -103,7 +103,7 @@
     </div>
 
     <p class="count" id="lista" tabindex="-1">
-      <strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}
+      <span role="status"><strong>{{ filtered().length }}</strong> {{ filtered().length === 1 ? 'iniciativa' : 'iniciativas' }}</span>
       <vp-src [items]="shownItems()" title="Iniciativas com estes filtros" />
       <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
       @if (range()) { <span>· {{ range() }}</span> }
@@ -113,7 +113,6 @@
 
   @if (monthRows().length) {
     <div class="ltab">
-      <vp-list-head num="Etapa" />
       @for (g of monthRows(); track g.month) {
         <section class="month">
           <div class="section-head"><h2>{{ monthStart(g.month) | date:'MMMM y':'':'pt' }} <small>{{ g.total }}</small></h2></div>

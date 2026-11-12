@@ -38,13 +38,18 @@ jobs:
         id: flags
         run: node tools/check-flags.mjs
 
+      # npm test imports pure modules from web/ (tools/test/lib/ts.mjs transpiles them with web's typescript), so web's dependencies
+      # must be installed first; the build step below reuses them.
+      - name: '2/8 · Install the site dependencies (npm --prefix web ci)'
+        run: npm --prefix web ci
+
       - name: '2/8 · Check the data rules (npm test)'
         id: tests
         run: npm test
 
       # The pages built from the Portal BASE zips (web/public/derived, not committed). The test site has its own cache (a branch's caches are
-      # not shared with release): the first run is slow, later ones of the same month hit it.
-      - name: '3/8 · Work out the monthly cache key for the derived pages'
+      # not shared with release): the first run is slow, later ones of the same week hit it.
+      - name: '3/8 · Work out the weekly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
 
@@ -54,7 +59,7 @@ jobs:
         with:
           path: web/public/derived
           key: ${{ steps.dkey.outputs.key }}
-          # Nothing for this exact key (a new month, new rules): start from the newest older derived/ instead of from nothing. derived.mjs still
+          # Nothing for this exact key (a new week, new rules): start from the newest older derived/ instead of from nothing. derived.mjs still
           # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build step finds, not an empty folder.
           restore-keys: derived-v
 
@@ -90,9 +95,7 @@ jobs:
 
       - name: '5/8 · Build the site (Angular)'
         id: build
-        run: |
-          npm --prefix web ci
-          npm --prefix web run build
+        run: npm --prefix web run build
 
       # The test site must stay out of search engines (Workers static assets read _headers).
       - name: '6/8 · Mark the test site noindex'

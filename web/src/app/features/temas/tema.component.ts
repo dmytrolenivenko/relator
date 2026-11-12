@@ -11,6 +11,10 @@ import { SECTIONS, SectionKey } from '../../core/sections';
 import { THEMES, ThemeFilter, readThemeFilter, subColor, subIcon, subsOf, themeOf } from '../../core/themes';
 import { VotesService } from '../../core/votes.service';
 import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
+import { L3HeadComponent } from '../../shared/l3/l3-head.component';
+import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
+import { L3PageComponent } from '../../shared/l3/l3-page.component';
+import { L3Link, L3RelatedComponent } from '../../shared/l3/l3-related.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { eurS, shortName as firmName } from '../financas/fin-format';
 import { nf, shortName, todayIso } from '../influencia/influencia.util';
@@ -50,43 +54,46 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
 @Component({
   selector: 'vp-tema',
   standalone: true,
-  imports: [RouterLink, IconComponent, MiniVizComponent, RevealDirective],
+  imports: [RouterLink, IconComponent, MiniVizComponent, RevealDirective, L3HeadComponent, L3FactsComponent, L3PageComponent, L3RelatedComponent],
   template: `
     @let t = theme();
-    <div class="hub tema" [style.--th]="t.color">
-      <header class="hub-head">
-        <div class="idn">
-          <h1><i class="sq" aria-hidden="true"></i>{{ t.label }}</h1>
-          <!-- "Seguir" a theme comes with the theme alerts (FollowService keeps companies and bodies only): no button until then. -->
-        </div>
-        <p class="lede">@if (sub(); as s) { {{ committeesOf(s.key) }} } @else { O que se decide, quem é ouvido e quanto se gasta, assunto a assunto. }</p>
-      </header>
-
-      <!-- The sub-themes as tabs, each with its shade; the choice is in the address (?sub=) and travels to every card. -->
-      @if (subs().length > 1) {
-        <nav class="view-tabs subtabs" aria-label="Subtemas">
-          <a [routerLink]="[]" [queryParams]="{ sub: null }" queryParamsHandling="merge" [class.on]="!sub()" [attr.aria-current]="!sub() ? 'page' : null">Tudo</a>
-          @for (s of subs(); track s.key) {
-            <a [routerLink]="[]" [queryParams]="{ sub: s.key }" queryParamsHandling="merge" [class.on]="sub()?.key === s.key" [attr.aria-current]="sub()?.key === s.key ? 'page' : null">
-              <i class="sq ic" [style.background]="s.color" aria-hidden="true"><vp-icon [name]="s.icon" /></i>{{ s.label }}</a>
-          }
-        </nav>
-      }
+    <vp-l3-page [style.--th]="t.color">
+      <ng-container top>
+        <vp-l3-head [trail]="{ label: 'Temas', link: '/temas' }" [kind]="t.label" [meta]="[sub()?.label]" [title]="t.label" [path]="path()">
+          <i mark class="sq mk" aria-hidden="true"></i>
+          <ng-container chips>
+            <p class="lede">@if (sub(); as s) { {{ committeesOf(s.key) }} } @else { O que se decide, quem é ouvido e quanto se gasta, assunto a assunto. }</p>
+            <!-- The sub-themes as tabs, each with its shade; the choice is in the address (?sub=) and travels to every card. -->
+            @if (subs().length > 1) {
+              <nav class="view-tabs subtabs" aria-label="Subtemas">
+                <a [routerLink]="[]" [queryParams]="{ sub: null }" queryParamsHandling="merge" [class.on]="!sub()" [attr.aria-current]="!sub() ? 'page' : null">Tudo</a>
+                @for (s of subs(); track s.key) {
+                  <a [routerLink]="[]" [queryParams]="{ sub: s.key }" queryParamsHandling="merge" [class.on]="sub()?.key === s.key" [attr.aria-current]="sub()?.key === s.key ? 'page' : null">
+                    <i class="sq ic" [style.background]="s.color" aria-hidden="true"><vp-icon [name]="s.icon" /></i>{{ s.label }}</a>
+                }
+              </nav>
+            }
+          </ng-container>
+        </vp-l3-head>
+        <vp-l3-facts [facts]="facts()" />
+      </ng-container>
 
       @if (now().length) {
         <section class="now" aria-labelledby="agora">
-          <h2 id="agora">Agora</h2>
-          <ul>
+          <div class="section-head"><h2 id="agora">Agora</h2></div>
+          <p class="section-note">Até três linhas: consultas abertas, leis aprovadas e o que está em especialidade neste assunto.</p>
+          <ul class="go-rows">
             @for (r of now(); track $index) {
-              <li><a [routerLink]="r.link"><span class="why">{{ r.why }}</span><span class="t">{{ r.title }}</span><span class="go" aria-hidden="true">›</span></a></li>
+              <li><a class="go-row" [routerLink]="r.link"><span class="go-t">{{ r.title }}<span class="go" aria-hidden="true">›</span></span><small>{{ r.why }}</small></a></li>
             }
           </ul>
         </section>
       }
 
       @for (g of groups(); track g.key) {
-        <section class="group" [attr.aria-label]="g.label">
-          <h2 class="glabel"><vp-icon [name]="g.key" [style.color]="g.tint" />{{ g.label }}</h2>
+        <section class="group" [attr.aria-labelledby]="'g-' + g.key">
+          <div class="section-head"><h2 id="g-{{ g.key }}" class="glabel"><vp-icon [name]="g.key" [style.color]="g.tint" />{{ g.label }}</h2></div>
+          <p class="section-note">{{ g.note }}</p>
           <ul class="hub-cards tg" vpReveal>
             @for (c of g.cards; track c.key) {
               <li><a class="hub-card" [routerLink]="c.link" [queryParams]="c.query" [title]="'Abrir ' + c.label + (c.link[0] === '/tema' ? ', só ' + filterLabel() : '')">
@@ -125,41 +132,30 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
         </section>
       }
 
+      <vp-l3-related [links]="related()" />
+
       <p class="hub-also foot"><span><b>Como se junta:</b> cada subtema é uma comissão do Parlamento, ligada à área do Orçamento que a cobre (COFOG) e aos
         ministérios dessa área (SIOE). Deputados, Registo UE, Lei do lobby e Concorrência não dizem o assunto nos ficheiros oficiais, por isso
         não entram; Partidos entra mais tarde.</span></p>
-    </div>
+    </vp-l3-page>
   `,
   styles: `
-    :host { display: block; }
+    :host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .sq { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 2px; }
-    .tema { gap: 22px; }
-    .idn { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 20px; }
-    .idn h1 { display: flex; align-items: center; gap: 14px; }
-    .idn h1 .sq { width: 20px; height: 20px; border-radius: 4px; background: var(--th); }
-
+    /* The theme's colour square before its name in the h1 (the head's [mark] slot). */
+    .sq.mk { width: .55em; height: .55em; margin-right: .3em; border-radius: 4px; background: var(--th); vertical-align: .05em; }
+    .lede { flex: 1 1 100%; margin: 0; max-width: 62ch; font-size: 15px; line-height: 1.5; color: var(--muted); }
     /* The sub-theme tabs: .view-tabs, each with its shade square. */
-    .subtabs { margin-top: -6px; }
+    .subtabs { flex: 1 1 100%; min-width: 0; margin: 0; }
     .subtabs > a { gap: 7px; font-size: 15px; }
 
-    /* "Agora": a quiet band of at most three rows, each opening its item. */
-    .now { padding: 12px 16px 4px; border-radius: var(--radius); background: var(--band); }
-    .now h2 { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .now ul { list-style: none; margin: 0; padding: 0; }
-    .now li + li { border-top: 1px solid var(--line); }
-    .now a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px; padding: 9px 0; color: var(--ink); text-decoration: none; }
-    .now .why { padding: 1px 8px; border-radius: 4px; background: var(--surface); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
-    .now .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
-    .now .go { color: var(--green); font-weight: 700; transition: transform .2s var(--ease-move); }
-    .now a:hover .t { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-    .now a:hover .go { transform: translateX(3px); }
+    /* A section: heading, one line, then its content (the go-rows or the cards). */
+    .now, .group { display: grid; gap: 12px; min-width: 0; align-content: start; }
+    .now .go-rows { border-top: 0; }
 
-    /* A group per section: its symbol in the section's tint (navigation only), the name, and a way to the whole section. */
-    .group { display: grid; gap: 10px; min-width: 0; }
-    .glabel { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .glabel vp-icon { font-size: 19px; }
-    .glabel a { margin-left: auto; font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; text-decoration: none; }
-    .glabel a:hover { text-decoration: underline; }
+    /* A group's symbol sits in the section's tint (navigation only). */
+    .glabel { display: flex; align-items: center; gap: 8px; }
+    .glabel vp-icon { font-size: 22px; }
 
     /* Three cards in a row; two under 920px, the third the full width (never two and one alone, docs/design.md §6.5). */
     .tg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -186,22 +182,19 @@ const stageShort = (l: string): string => { const s = l.replace(/^Aprovada na /,
     .foot { font-size: 13.5px; }
     .foot b { color: var(--ink); }
 
-    @media (max-width: 920px) {
+    /* The page's own width decides (the index takes 200px of it): two cards a row, the third the full width (never two and one alone, docs/design.md §6.5). */
+    @container (max-width: 980px) {
       .tg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tg > li:nth-child(3):last-child { grid-column: 1 / -1; }
     }
     /* Phone (docs/design.md §10): pills that slide, the band edge to edge, cards two to a row and smaller. */
     @media (max-width: 560px) {
-      .tema { gap: 18px; }
-      .subtabs { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: -4px -16px 0; padding: 0 16px 2px; border: 0; scrollbar-width: none; }
+      .subtabs { flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin: 0; padding: 0 0 2px; border: 0; scrollbar-width: none; }
       .subtabs::-webkit-scrollbar { display: none; }
       .subtabs > a { flex: none; min-height: 38px; margin: 0; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); font-size: 14px; }
       .subtabs > a.on { border-color: var(--green); background: var(--green-soft); }
-      .now { margin: 0 -16px; padding: 10px 16px 2px; border-radius: 0; }
-      .now a { grid-template-columns: minmax(0, 1fr) auto; min-height: 44px; }
-      .now .why { grid-column: 1 / -1; justify-self: start; }
-      .now .t { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-      .glabel a { font-size: 12.5px; }
+    }
+    @container (max-width: 600px) {
       .tg { gap: 8px; }
       .tg .hub-card { padding: 12px 12px 10px; gap: 6px; }
       .tg .hub-k { font-size: 14.5px; gap: 6px; }
@@ -232,6 +225,8 @@ export class TemaComponent {
   readonly theme = computed(() => themeOf(this.filter().theme!));
   readonly subs = computed(() => subsOf(this.theme().key).map(s => ({ ...s, color: subColor(s), icon: subIcon(s)! })));
   readonly sub = computed(() => this.subs().find(s => s.key === this.filter().sub) ?? null);
+  /** The page's own path for «Copiar ligação»: the theme and, when chosen, the sub-theme. */
+  readonly path = computed(() => `/tema/${this.theme().key}${this.sub() ? `?sub=${this.sub()!.key}` : ''}`);
   readonly filterLabel = computed(() => this.sub()?.label ?? this.theme().label);
 
   private readonly votes = toSignal(inject(VotesService).file$);
@@ -267,6 +262,37 @@ export class TemaComponent {
   readonly spentMonth = computed(() => { const m = this.slice().spentUntil; return m ? MONTH_SHORT[m - 1] : '—'; });
   readonly budgetText = computed(() => this.slice().areas.map(a => `${a.name}: ${eurS(a.plan * 1e6)} aprovados${a.spent !== null ? `, ${eurS(a.spent * 1e6)} gastos` : ''}`).join('; '));
   stripText(parts: { label: string; n: number }[]): string { return parts.map(p => `${p.label}: ${p.n}`).join('; '); }
+
+  /** The theme's headline numbers, from the slice: what a card below also shows, said once at the top. */
+  readonly facts = computed((): L3Fact[] => {
+    const s = this.slice(), out: L3Fact[] = [];
+    if (this.votes()) {
+      out.push({ label: 'Leis aprovadas', value: nf(s.counts.laws), sub: 'na votação final global' });
+      out.push({ label: 'Votações', value: nf(s.counts.votes), sub: `${nf(s.counts.approved)} aprovadas na generalidade` });
+    }
+    const plan = s.areas.reduce((a, b) => a + b.plan, 0);
+    if (this.budget() && s.areas.length && plan > 0) out.push({ label: 'Orçamento', value: eurS(plan * 1e6), sub: `aprovados para ${s.budgetYear}` });
+    if (this.inf()) out.push({ label: 'Consultas abertas', value: nf(s.counts.open), sub: `${nf(s.counts.consultations)} consultas · ${nf(s.counts.opinions)} pareceres` });
+    return out;
+  });
+
+  /** «Ligado a»: the theme's own screens, each with the theme fixed and the sub-theme kept. */
+  readonly related = computed((): L3Link[] => {
+    const key = this.theme().key, sub = this.sub()?.key, query = sub ? { sub } : undefined, name = this.filterLabel();
+    const to = (kicker: string, screen: string, title: string, sub2: string, extra: Record<string, string> = {}): L3Link =>
+      ({ kicker, title, sub: sub2, link: ['/tema', key, screen], query: { ...query, ...extra } });
+    return [
+      to('Parlamento', 'votacoes', 'Votações', `Só ${name}`),
+      to('Parlamento', 'iniciativas', 'Iniciativas', 'O que está a andar'),
+      to('Influência', 'leis', 'Leis', 'As aprovadas'),
+      to('Influência', 'em-discussao', 'Em discussão', 'Consultas e pareceres'),
+      to('Influência', 'audicoes', 'Audições', 'Quem foi ouvido'),
+      to('Finanças', 'orcamento', 'Orçamento', 'Aprovado e gasto'),
+      to('Finanças', 'contratos', 'Contratos', 'Dos ministérios desta área', { lista: 'ministerios' }),
+      to('Finanças', 'entidades', 'Quem recebe', 'Os maiores fornecedores'),
+      { kicker: 'Temas', title: 'Todos os temas', sub: 'Os outros assuntos', link: '/temas' }
+    ];
+  });
 
   /** The nine cards, in three groups (one per section), each opening its screen with the theme fixed and the sub-theme kept. */
   readonly groups = computed(() => {
@@ -332,11 +358,11 @@ export class TemaComponent {
           rows: s.suppliers.map(x => ({ label: firmName(x.name), pct: 100 * x.euros / sMax, text: money(x.euros) })) } } }
       : { key: 'entidades', label: 'Quem recebe', ...to('entidades'), n: '—', small: 'sem contratos ligados', zero: true, about: 'O Orçamento não separa este assunto.', viz: { kind: 'none' } };
 
-    const group = (k: SectionKey, cards: Card[]) => ({ key: k, label: SECTIONS[k].label, tint: SECTIONS[k].tint, hub: SECTIONS[k].hub, cards });
+    const group = (k: SectionKey, note: string, cards: Card[]) => ({ key: k, label: SECTIONS[k].label, tint: SECTIONS[k].tint, hub: SECTIONS[k].hub, note, cards });
     return [
-      group('parlamento', [wait(loaded.votes, votacoes), wait(loaded.votes, iniciativas), wait(loaded.votes, partidos)]),
-      group('influencia', [wait(loaded.votes, leis), wait(loaded.inf, discussao), wait(loaded.inf, audicoes)]),
-      group('financas', [wait(loaded.budget, orcamento), wait(loaded.tutelas, contratos), wait(loaded.tutelas, entidades)])
+      group('parlamento', 'O que se vota neste assunto, o que está a andar e quem propõe.', [wait(loaded.votes, votacoes), wait(loaded.votes, iniciativas), wait(loaded.votes, partidos)]),
+      group('influencia', 'As leis aprovadas, as consultas abertas e quem foi ouvido.', [wait(loaded.votes, leis), wait(loaded.inf, discussao), wait(loaded.inf, audicoes)]),
+      group('financas', 'O Orçamento das áreas deste assunto e o que os ministérios gastam em contratos.', [wait(loaded.budget, orcamento), wait(loaded.tutelas, contratos), wait(loaded.tutelas, entidades)])
     ];
   });
 }

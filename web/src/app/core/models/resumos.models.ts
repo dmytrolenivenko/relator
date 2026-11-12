@@ -23,6 +23,13 @@ export interface ResumoItem {
   instruction?: string;
   checkedAt: string;
   sentences?: ResumoSentence[];
+  /**
+   * The initiative's title in plain words (4 to 12 words), written with the summary from the official title (IniTitulo, which stays
+   * untouched wherever it is shown). For cards and games; absent on a summary made before prompt r9 until it has been given one.
+   */
+  plainTitle?: string;
+  /** Set on a summary that was rewritten by hand (promptVersion manual-text-1): the model, prompt version and date of the summary it replaced. */
+  revisedFrom?: { model?: string; promptVersion?: string; checkedAt?: string };
   tooLong?: boolean;
   failed?: string[];
   /** Runs that failed the checks for these bytes (a model-made entry is tried again until MAX_ATTEMPTS). */
