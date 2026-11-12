@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-12T13:28:36.432Z",
+  "generatedAt": "2026-11-12T17:30:26.644Z",
   "firstYear": 2022,
   "parties": [
     "PSD",
@@ -1930,7 +1930,7 @@
       "copy": "data/raw/b1b19b5d7adc-dados-conhecer-orcamento-2026-funcional.xls",
       "bytes": 28160,
       "sha256": "b1b19b5d7adcdebfec47e1d365537ce48ceedade7e706fb7be841ce9c5e4777c",
-      "fetchedAt": "2026-11-12T13:27:57.910Z"
+      "fetchedAt": "2026-11-12T17:29:40.856Z"
     },
     {
       "id": "eo-oe-2025:2ccb81534458",
@@ -1942,7 +1942,7 @@
       "copy": "data/raw/2ccb81534458-dados-conhecer-orcamento-2025-funcional.xls",
       "bytes": 48640,
       "sha256": "2ccb81534458d7a47d3ff3c25dbeabf7238b2e7466d5e7298d7a11cc94fca9d9",
-      "fetchedAt": "2026-11-12T13:27:59.020Z"
+      "fetchedAt": "2026-11-12T17:29:42.001Z"
     },
     {
       "id": "eo-oe-2024:c3d6e94f2d8f",
@@ -1954,7 +1954,7 @@
       "copy": "data/raw/c3d6e94f2d8f-dados-conhecer-orcamento-2024-funcional.xls",
       "bytes": 48640,
       "sha256": "c3d6e94f2d8f663889e9709de5d01fe5038a730983c45ce4855a88ca88ecbe82",
-      "fetchedAt": "2026-11-12T13:28:00.023Z"
+      "fetchedAt": "2026-11-12T17:29:42.991Z"
     },
     {
       "id": "eo-oe-2023:c112de2bbf4d",
@@ -1966,7 +1966,7 @@
       "copy": "data/raw/c112de2bbf4d-dados-conhecer-orcamento-2023-funcional.xls",
       "bytes": 48640,
       "sha256": "c112de2bbf4d599cd1d1a81a484f64e5b942ef4ee8331600eb185d097c48361a",
-      "fetchedAt": "2026-11-12T13:28:00.907Z"
+      "fetchedAt": "2026-11-12T17:29:43.990Z"
     },
     {
       "id": "eo-oe-2022:d2339a6aa8a6",
@@ -1978,7 +1978,7 @@
       "copy": "data/raw/d2339a6aa8a6-dados-conhecer-orcamento-2022-funcional.xls",
       "bytes": 48640,
       "sha256": "d2339a6aa8a6ec1758724e232ae22595e59ee55f23d5cab94c7eb890db78bb09",
-      "fetchedAt": "2026-11-12T13:28:02.026Z"
+      "fetchedAt": "2026-11-12T17:29:44.989Z"
     },
     {
       "id": "eo-cge-2025:82cd1fecb362",
@@ -1990,7 +1990,7 @@
       "copy": "data/raw/82cd1fecb362-dados-conhecer-cge-2025-funcional.xls",
       "bytes": 54272,
       "sha256": "82cd1fecb36282f62d6b2118e6dd004436bca08a28394e05cb1a2e0f16024230",
-      "fetchedAt": "2026-11-12T13:28:04.021Z"
+      "fetchedAt": "2026-11-12T17:29:46.987Z"
     },
     {
       "id": "eo-cge-2024:d88220568e0a",
@@ -2002,7 +2002,7 @@
       "copy": "data/raw/d88220568e0a-dados-conhecer-cge-2024-funcional.xls",
       "bytes": 54272,
       "sha256": "d88220568e0a95284a042497d73509e38652ccf9232a517fcb819eed85d9c873",
-      "fetchedAt": "2026-11-12T13:28:05.029Z"
+      "fetchedAt": "2026-11-12T17:29:47.988Z"
     },
     {
       "id": "eo-cge-2023:a9b98d250b82",
@@ -2014,7 +2014,7 @@
       "copy": "data/raw/a9b98d250b82-dados-conhecer-cge-2023-funcional.xls",
       "bytes": 54272,
       "sha256": "a9b98d250b829c959fdee8c028ecf7abc188554c1e4e9b8ce62dfa421d7887f2",
-      "fetchedAt": "2026-11-12T13:28:06.030Z"
+      "fetchedAt": "2026-11-12T17:29:49.024Z"
     },
     {
       "id": "eo-cge-2022:e7b04a2deaad",
@@ -2026,7 +2026,7 @@
       "copy": "data/raw/e7b04a2deaad-dados-conhecer-cge-2022-funcional.xls",
       "bytes": 54272,
       "sha256": "e7b04a2deaad79908258c5f9bc0b4fd25bb981d8265b05887631481a3180f186",
-      "fetchedAt": "2026-11-12T13:28:07.034Z"
+      "fetchedAt": "2026-11-12T17:29:49.988Z"
     },
     {
       "id": "eo-exec-2025-01:c97dacaca711",
@@ -2038,7 +2038,7 @@
       "copy": "data/raw/c97dacaca711-execucao-funcional-202501.xls",
       "bytes": 53760,
       "sha256": "c97dacaca7117142dd878a4e0e7c7c4e591e0c0533a005888ec59060f1e16be5",
-      "fetchedAt": "2026-11-12T13:28:09.025Z"
+      "fetchedAt": "2026-11-12T17:29:51.998Z"
     },
     {
       "id": "eo-exec-2025-02:4ff0b9b31a21",
@@ -2050,7 +2050,7 @@
       "copy": "data/raw/4ff0b9b31a21-execucao-funcional-202502.xls",
       "bytes": 53760,
       "sha256": "4ff0b9b31a2102cc62c4f27989b37f123d46a1ee0327b32817d52934448c515b",
-      "fetchedAt": "2026-11-12T13:28:10.032Z"
+      "fetchedAt": "2026-11-12T17:29:52.985Z"
     },
     {
       "id": "eo-exec-2025-03:5dda65b8ddbd",
@@ -2062,7 +2062,7 @@
       "copy": "data/raw/5dda65b8ddbd-execucao-funcional-202503.xls",
       "bytes": 53760,
       "sha256": "5dda65b8ddbd0186050ecf794500698e1dc8d9d60ed3b79816c756198e81168c",
-      "fetchedAt": "2026-11-12T13:28:10.918Z"
+      "fetchedAt": "2026-11-12T17:29:53.984Z"
     },
     {
       "id": "eo-exec-2025-04:3ff2f3fbc232",
@@ -2074,7 +2074,7 @@
       "copy": "data/raw/3ff2f3fbc232-execucao-funcional-202504.xls",
       "bytes": 53760,
       "sha256": "3ff2f3fbc232a7d98d1d9e005db292a3c808010ae58686fd34d4fd0577f3ddc1",
-      "fetchedAt": "2026-11-12T13:28:12.030Z"
+      "fetchedAt": "2026-11-12T17:29:54.991Z"
     },
     {
       "id": "eo-exec-2025-05:abbb15d403e6",
@@ -2086,7 +2086,7 @@
       "copy": "data/raw/abbb15d403e6-execucao-funcional-202505.xls",
       "bytes": 53760,
       "sha256": "abbb15d403e6c7652ff7f4f058acd48ce39d8d680e85ac0abdafafbed773420a",
-      "fetchedAt": "2026-11-12T13:28:12.914Z"
+      "fetchedAt": "2026-11-12T17:29:55.864Z"
     },
     {
       "id": "eo-exec-2025-06:05bd9c36061d",
@@ -2098,7 +2098,7 @@
       "copy": "data/raw/05bd9c36061d-execucao-funcional-202506.xls",
       "bytes": 53760,
       "sha256": "05bd9c36061dd170600ce17eb570af21dbcb400133849e6b61b1fb88fc44f05f",
-      "fetchedAt": "2026-11-12T13:28:13.913Z"
+      "fetchedAt": "2026-11-12T17:29:56.856Z"
     },
     {
       "id": "eo-exec-2025-07:a83fd4ccccd9",
@@ -2110,7 +2110,7 @@
       "copy": "data/raw/a83fd4ccccd9-execucao-funcional-202507.xls",
       "bytes": 53760,
       "sha256": "a83fd4ccccd9c0deec0c81d32f0df9adc63fbb69998c952ceec3ef2da9daea7a",
-      "fetchedAt": "2026-11-12T13:28:14.913Z"
+      "fetchedAt": "2026-11-12T17:29:57.855Z"
     },
     {
       "id": "eo-exec-2025-08:7ab0e2cc3fb1",
@@ -2122,7 +2122,7 @@
       "copy": "data/raw/7ab0e2cc3fb1-execucao-funcional-202508.xls",
       "bytes": 53760,
       "sha256": "7ab0e2cc3fb1546e9458c3d00ac8065b55856052fc837902538fb5a92108163c",
-      "fetchedAt": "2026-11-12T13:28:15.915Z"
+      "fetchedAt": "2026-11-12T17:29:58.984Z"
     },
     {
       "id": "eo-exec-2025-09:edb2112edb14",
@@ -2134,7 +2134,7 @@
       "copy": "data/raw/edb2112edb14-execucao-funcional-202509.xls",
       "bytes": 53248,
       "sha256": "edb2112edb1488c74cd3f8ee3d4b67f2d9e75fc2d2061e453501e52e810e9cbc",
-      "fetchedAt": "2026-11-12T13:28:17.033Z"
+      "fetchedAt": "2026-11-12T17:29:59.984Z"
     },
     {
       "id": "eo-exec-2025-10:f29aa28481d8",
@@ -2146,7 +2146,7 @@
       "copy": "data/raw/f29aa28481d8-execucao-funcional-202510.xls",
       "bytes": 53248,
       "sha256": "f29aa28481d891f236e0604290fa37883c813417f2b65df01ad67ce80780b441",
-      "fetchedAt": "2026-11-12T13:28:17.916Z"
+      "fetchedAt": "2026-11-12T17:30:00.854Z"
     },
     {
       "id": "eo-exec-2025-11:9a72fc2528bc",
@@ -2158,7 +2158,7 @@
       "copy": "data/raw/9a72fc2528bc-execucao-funcional-202511.xls",
       "bytes": 53248,
       "sha256": "9a72fc2528bc221f127346eb1b1700e3d7ec4ba22c809b20f385d59d6bb941ea",
-      "fetchedAt": "2026-11-12T13:28:18.919Z"
+      "fetchedAt": "2026-11-12T17:30:01.857Z"
     },
     {
       "id": "eo-exec-2025-12:b4e252e236ad",
@@ -2170,7 +2170,7 @@
       "copy": "data/raw/b4e252e236ad-execucao-funcional-202512.xls",
       "bytes": 53248,
       "sha256": "b4e252e236adf477a54fdb275a98908fa58e14e3a36bf762f0548cdcf447f40f",
-      "fetchedAt": "2026-11-12T13:28:20.030Z"
+      "fetchedAt": "2026-11-12T17:30:02.882Z"
     },
     {
       "id": "eo-exec-2026-01:9e5e1df87361",
@@ -2182,7 +2182,7 @@
       "copy": "data/raw/9e5e1df87361-execucao-funcional-202601.xls",
       "bytes": 53248,
       "sha256": "9e5e1df873610ea97f2b9efab9cee7d7f74905f55e297d90fa3602a0c4f7a7a6",
-      "fetchedAt": "2026-11-12T13:28:21.031Z"
+      "fetchedAt": "2026-11-12T17:30:03.880Z"
     },
     {
       "id": "eo-exec-2026-02:e4d667911ddb",
@@ -2194,7 +2194,7 @@
       "copy": "data/raw/e4d667911ddb-execucao-funcional-202602.xls",
       "bytes": 53248,
       "sha256": "e4d667911ddb89165acfbb9233550de5174d795f0820dfd9aaa3f1b8e3081a9c",
-      "fetchedAt": "2026-11-12T13:28:21.933Z"
+      "fetchedAt": "2026-11-12T17:30:04.862Z"
     },
     {
       "id": "eo-exec-2026-03:e2a6129fa1d2",
@@ -2206,7 +2206,7 @@
       "copy": "data/raw/e2a6129fa1d2-execucao-funcional-202603.xls",
       "bytes": 53248,
       "sha256": "e2a6129fa1d2fb03c84a4b591b204f9970d483423246534f4ff22d2d9b43eaa1",
-      "fetchedAt": "2026-11-12T13:28:23.034Z"
+      "fetchedAt": "2026-11-12T17:30:05.986Z"
     },
     {
       "id": "eo-exec-2026-05:fecfb8daa436",
@@ -2218,7 +2218,7 @@
       "copy": "data/raw/fecfb8daa436-execucao-funcional-202605.xls",
       "bytes": 53248,
       "sha256": "fecfb8daa436af9e7732bc02eaaa2df65c07d0f6417bad0ac5a80af508586f97",
-      "fetchedAt": "2026-11-12T13:28:23.921Z"
+      "fetchedAt": "2026-11-12T17:30:06.857Z"
     },
     {
       "id": "eo-exec-2026-06:780e216184d0",
@@ -2230,7 +2230,7 @@
       "copy": "data/raw/780e216184d0-execucao-funcional-202606.xls",
       "bytes": 53248,
       "sha256": "780e216184d04ad5f2a11a67fa7c274462ad1e8f21e712ce98d122787ef29a6b",
-      "fetchedAt": "2026-11-12T13:28:24.920Z"
+      "fetchedAt": "2026-11-12T17:30:07.874Z"
     },
     {
       "id": "eo-exec-2026-07:e02883c66c2a",
@@ -2242,7 +2242,7 @@
       "copy": "data/raw/e02883c66c2a-execucao-funcional-202607.xls",
       "bytes": 53248,
       "sha256": "e02883c66c2a0b61f26d735bb73dc187001c53abb4b1d175b86c80498488f735",
-      "fetchedAt": "2026-11-12T13:28:26.033Z"
+      "fetchedAt": "2026-11-12T17:30:08.986Z"
     },
     {
       "id": "eo-exec-2026-08:3487463bf335",
@@ -2254,7 +2254,7 @@
       "copy": "data/raw/3487463bf335-execucao-funcional-202608.xls",
       "bytes": 53248,
       "sha256": "3487463bf3359a00a06c08833e65fdb8069c4e25ed2205954ecca3237035832b",
-      "fetchedAt": "2026-11-12T13:28:27.035Z"
+      "fetchedAt": "2026-11-12T17:30:09.855Z"
     },
     {
       "id": "eo-exec-2026-09:efba02192b78",
@@ -2266,7 +2266,7 @@
       "copy": "data/raw/efba02192b78-execucao-funcional-202609.xls",
       "bytes": 53248,
       "sha256": "efba02192b78277ef5911d4a01f53f04afc93785f4df524df9e447052df2feb5",
-      "fetchedAt": "2026-11-12T13:28:28.032Z"
+      "fetchedAt": "2026-11-12T17:30:10.990Z"
     },
     {
       "id": "ar-oe-2022:87053dc607a4",
@@ -2328,7 +2328,7 @@
       "id": "ar-iniciativas:4016026db071",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=wTGweB%2fKqMrZBjY5oYS%2bWwwFtz%2f0RhUMDfUyavL0%2b6cn%2fsLIB%2bAVSWVlI9kd1fzxMSAzE5Et7HDxHPzrZoHamd8BTr6d3iX%2b0wUXrv2qKPDVu%2flEucUiGjLqT9cUTH%2fRFLKK%2bPCrS2bEGG07RZ6EaF0qwE6Ve9oJF6DXxzm900XRXKsoPc5TKTb0I8ifuRZJru2Y4MMnlPGHJfThVJBVWL9FKE5x0nVHKaidbcPPTGSD24ijE45FuG9UzeMtPR09%2bNJ1XSOHMF15kmZjY0f6mCGErCs8xTyf%2f3mj0z5b4r7ZmEXXXAvgGE947%2fITP9X6sFXcJAcdRULTM0bDt0F%2fdISAHslyg6%2f15PPsdTHIgWBgv7gvSmDn0OxQLW59RLPO&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=sSX7o4AJAN3LtVTjwDayqGt57fJtkdoLKdY2%2bNoAm5Mn7Ay%2bnIiODnF%2bWKHZGZtxIGQBm35i4dP7uf%2byaCDAd5KheqAwyegL9U07Tvc1bK1awNJd60vA37%2fxMwlfcbLcPARwk%2bFmVpE4tujIainME%2fGe2iljABPexwtLoGtkdF7uV%2f1xRTZrvurqOxCwKoBb2JRP2qRhNL9m4715Q%2fI2yOjT5%2bO49Rrn%2fU66n7NvM9xbpSl7u1ews5InNIrwlrW81n81B5NqRRFHrY1XFd50sjV23HXJHimm0uH5WUeRJeqqE0oBYwt%2b9oAcCTcQwGYG0Mwo6WbZs0Vd%2b4ZL0%2bLgypUNEJWsG8KFo4%2bQbPTAwUU%3d&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -2336,7 +2336,7 @@
       "copy": "data/raw/4016026db071-IniciativasXVII_json.txt",
       "bytes": 105382537,
       "sha256": "4016026db071ab1ceeea1a263b26f364a3ebef28d035394aee0d5d4189e5d644",
-      "fetchedAt": "2026-11-12T13:27:44.579Z"
+      "fetchedAt": "2026-11-12T17:29:37.579Z"
     },
     {
       "id": "ar-base-xv:6a5d10edcd1a",
@@ -2370,7 +2370,7 @@
       "id": "ar-base:4ffa1038f0b8",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=vOCxjN3NoEhHdSFpzYOy%2bQXSV%2b9o8CQtwO%2fApCz%2bCacx8Xc9Qn5r2rAzzMeHjEoLEtx1bXHtngqOSIUYDvu4Go%2bp%2fT2lgX31FRwAgPIdVUw1xm9BKjEpkVQRRj1%2brsup6STCTW3%2bfvLA61do9qKCbXvfvRmmIPjECuA%2buZtiWSsuboehBNuJWMLM9uNP8jmlhBF6y1tfOXKAsF5DmTL34nuI4CK9dBg5DNHVDSMZtlPjlX7R6cOjY9V7IYKTsDiSMe%2f9CMLtzVeodbk9hzryXjSR%2brOzYaDR%2f8EwO%2bpk4axJmE%2fa0f52uIhUu3tvzW4RzxzpC9819l4PL839G5O8eHVDrkMXadYwLvH4mDDqqFynUQw90eDZEgcw3xg0L2Wuyl2QI32Kn42KleR1TdKyPsVd1kwa8flpWmp4IEv48mk%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=sW8mkt1Mibo37DHIuRdyYZKT12YRuY7Qwtj7aFuy9DZGl4lrttCptZXYPkeGDcyym3PkTjBh6hKvs0P3ylQuaqd%2bJ06u3qfnMxObs91U3fQOvyK8ws80zG%2b9sMF6DCqoTMQnX11ctudKbzfnx5JHFhTav9kUmIeBOHx3RNSHCR0sbKv8%2fX%2fTkDf6Sp8i9XkXp9woWIdiIqyzQhs0QJLE0%2feBfeDRX%2fgyaovxOjxbz1B29DsUNFlcIuslLLJDXnGC6sJFLNoMGDumTi3OSN8oJbRQWo7dlnga%2bssosD2n%2bswMaGZ7%2bhxn%2f6MBishBo1lSidyzI5pRO28wM6ULzhD5sPhqSaOnkfNN8uZbLsU%2bBineZR5OqfJOkcyTIG%2bBxf4A&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -2378,13 +2378,13 @@
       "copy": "data/raw/4ffa1038f0b8-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "4ffa1038f0b8cce493619b8a4a584bb679aa799e3c42765bf2674ea15c25b7ed",
-      "fetchedAt": "2026-11-12T13:27:50.179Z"
+      "fetchedAt": "2026-11-12T17:28:31.619Z"
     },
     {
       "id": "ar-atividades:68864c861289",
       "name": "Assembleia da República · Atividades",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAatividades.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=68sdXo2pOY1vcwiUgpPIghW9o%2bLm7bBJis1DQEPkChaum3ZG819YmI7KzNcAp%2bcuGbTBX8iRRpUHL%2b%2f%2fMYyuV9aZlTCBPTHSSvM9RB7IQ2%2bHefMH4y5q934RAHnx7n0tCiRL2G60eV5bKs8N5C5ux10xkBOx6uRVjimpXi2MrQ3S6g%2fxU2X%2f8ZN1l3Vy7q41OQe2KE3icGSKiL%2fR%2fulR9bzYPVynJz1wybXwVOhBcg0LUoPeF4rvb8FG8%2b%2b7dlRKYXhqDETNM6bINo86inouRbU0PZ%2bzFxV4GixvjwsAIALtGVdS%2bCL4uhcWszIy82iq%2btdo%2feTw2imxf67JEZxJQn8D06XeYZ7YnpUMtfXyEc%2fFGlR8k0%2besV90MNPHUw4G&fich=AtividadesXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=oHE1fCmx6hwdAMqneaQGZG%2b1BSFWG4%2bJTpPxiRg2D0c6TWmWzNqoFIBYcYfzi9WRuFxRc3aRaQW1dKtbzZCMGoWrbjX60CHgzCOUpRsPZtv3CSuJH1FJJFkYndEWZmQMFwOU3A4ghYWaQ9jC%2b2hmovC0jisx7LDUvzGuLB8GJUe0MWys7jcV0uE6hUm3weuX%2ff%2bs5tWHV4iSKH8jsUVhpGUGOKhhu4FUCOR8lbpfW%2fS6nb2hnbTgOZU2opawIcOjmvUtU3RIfAJiwU81zQcWv%2bk335uK27Q5R%2bo1ljbwu2SX%2bc8ioQALARMt3HhbnfS99DIz4s%2fH1SJdWr%2fo2R45xshJU75bwK4SJc57n3KuyASNmQjsibQROw4cBgtSc47Z&fich=AtividadesXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -2392,7 +2392,7 @@
       "copy": "data/raw/68864c861289-AtividadesXVII_json.txt",
       "bytes": 2017335,
       "sha256": "68864c861289a5df409892761eb7ced849517beea16cd547d77dde41391036b5",
-      "fetchedAt": "2026-11-12T13:28:35.507Z"
+      "fetchedAt": "2026-11-12T17:30:25.534Z"
     },
     {
       "id": "eu-sec2010:334f4ad4ef25",
@@ -2417,7 +2417,7 @@
       "copy": "data/raw/2c148bf183d5-eurostat-gov_10a_exp-PT-S1311.json",
       "bytes": 10258,
       "sha256": "2c148bf183d50172c4a4739b65c4f6055ca0565f19c3f34aae156dbfd3962a6f",
-      "fetchedAt": "2026-11-12T13:28:36.431Z"
+      "fetchedAt": "2026-11-12T17:30:26.640Z"
     }
   ]
 }
