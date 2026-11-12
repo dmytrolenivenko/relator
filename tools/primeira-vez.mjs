@@ -17,8 +17,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { LIVE_DIR, download, fetchOrKept, keepRaw, writeOut } from './lib/official.mjs';
-import { CNE_FAQ_TOPICS, cneFaqUrl, PORTAL_ELEITOR, PRIMEIRA_VEZ_LICENCE, PORTAL_LICENCE } from './lib/constants.mjs';
-import { parseCneFaq, parsePortalField, buildFacts, buildCards, checkPool } from './lib/primeira-vez.mjs';
+import { CNE_FAQ_TOPICS, cneFaqUrl, PORTAL_ELEITOR, PRIMEIRA_VEZ_LICENCE, PORTAL_LICENCE, CNE_CADERNO, CADERNO_LICENCE, GOV_GUIA, GOV_LICENCE } from './lib/constants.mjs';
+import { pdfText } from './lib/pdf-text.mjs';
+import { parseCneFaq, parsePortalField, parseCaderno, parseGovGuide, buildFacts, buildCards, checkPool } from './lib/primeira-vez.mjs';
 
 // Both sites change bytes on every request (the CNE's «A decorrer» sidebar, SharePoint tokens) while the questions stay the same.
 // tools/run.mjs keeps the previous copy while the published JSON is the same, so the fingerprint does not churn daily.
@@ -27,13 +28,13 @@ const NOTE = 'A página oficial muda partes que não são o texto (barra lateral
   'Só guardamos uma cópia nova quando o texto muda.';
 
 const sources = [];
-const read = async (id, name, url, licence) => {
+const read = async (id, name, url, licence, ext = 'html') => {
   const { buf, receipt } = await fetchOrKept(id, async () => {
     const buf = await download(url);
-    return { buf, receipt: keepRaw(`${id}.html`, buf, { id, name, page: url, url, licence, note: NOTE }) };
+    return { buf, receipt: keepRaw(`${id}.${ext}`, buf, { id, name, page: url, url, licence, note: NOTE }) };
   });
   sources.push(receipt);
-  return buf.toString('utf8');
+  return ext === 'pdf' ? buf : buf.toString('utf8');
 };
 
 // One page at a time: the CNE asks for 10 s between requests (GAP_MS_BY_HOST in lib/official.mjs).
@@ -48,7 +49,9 @@ for (const [id, url] of Object.entries(PORTAL_ELEITOR)) {
   portal[id] = parsePortalField(html, id);
 }
 
-const facts = buildFacts({ faq, portal });
+const caderno = parseCaderno(pdfText(await read(CNE_CADERNO.id, CNE_CADERNO.name, CNE_CADERNO.url, CADERNO_LICENCE, 'pdf')));
+const gov = parseGovGuide(await read(GOV_GUIA.id, GOV_GUIA.name, GOV_GUIA.url, GOV_LICENCE));
+const facts = buildFacts({ faq, portal, caderno, gov });
 const cards = buildCards(faq);
 const livePath = path.join(LIVE_DIR, 'primeira-vez.json');
 const published = fs.existsSync(livePath) ? JSON.parse(fs.readFileSync(livePath, 'utf8')) : null;

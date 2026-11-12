@@ -115,7 +115,7 @@ const passed = new Set(); // scripts that built fresh outputs in this run (`need
 for (const [i, step] of STEPS.entries()) {
   const tag = `[${i + 1}/${STEPS.length}] ${step.script}`;
   // A step that opens the raw copies of an earlier one that did not pass would read yesterday's copy, which this machine may
-  // not have: ENOENT, reported as a parse failure, which it is not (and the autofix job would try to "fix" it). Not run:
+  // not have: ENOENT, reported as a parse failure, which it is not. Not run:
   // its published outputs are kept. A required one with no published copy runs anyway and stops the run as before.
   const upstream = blockedBy(step, passed);
   if (upstream && (!step.required || step.outputs.every(rel => fs.existsSync(path.join(LIVE_DIR, rel))))) {
@@ -177,17 +177,12 @@ for (const [i, step] of STEPS.entries()) {
   console.error(`\n${step.script} failed (exit ${code}). web/public/data not changed; this run's partial output is in .data-next/.`);
   process.exit(1);
 }
-// Sources read from their last copy (lib/official.mjs fetchOrKept leaves a mark per source): published. A recent copy is
-// only a warning: the Tribunal Constitucional refuses GitHub's runners most mornings and its register changes a few times
-// a year, so a red job every day would say nothing. A copy older than COPY_STALE_DAYS turns the job red: the site has not
-// been reached for that long. The 13:00 run of the daily job asks the site again.
-const COPY_STALE_DAYS = 7;
+// Sources read from their last copy (lib/official.mjs fetchOrKept leaves a mark per source): the data is published, but it was NOT
+// updated today, so the job turns red after the deploy, however recent the copy. Red = "something did not update": never a warning.
 for (const f of fs.existsSync(CACHE) ? fs.readdirSync(CACHE).filter(f => /^kept-.+\.json$/.test(f)) : []) {
   const m = JSON.parse(fs.readFileSync(path.join(CACHE, f), 'utf8'));
   const days = Math.floor((Date.now() - Date.parse(m.copyOf)) / 86_400_000);
-  const line = `${m.id}: site unreachable, read from its copy of ${m.copyOf.slice(0, 10)}, ${days} day(s) old (${m.scripts.join(', ')})`;
-  if (days > COPY_STALE_DAYS) failedOptional.push(line);
-  else console.log(`::warning title=Last copy: ${m.id}::${line}`);
+  failedOptional.push(`${m.id}: site unreachable, read from its copy of ${m.copyOf.slice(0, 10)}, ${days} day(s) old (${m.scripts.join(', ')})`);
 }
 printTimings();
 fs.rmSync(CACHE, { recursive: true, force: true });

@@ -1,0 +1,8 @@
+// Deploy once, by hand:  cd relay && npx wrangler deploy && npx wrangler secret put RELAY_TOKEN
+// Then in GitHub (Settings > Secrets > Actions): RELAY_URL = https://relator-relay.<your-subdomain>.workers.dev, RELAY_TOKEN = the same token.
+{
+  "name": "relator-relay",
+  "main": "./index.mjs",
+  "compatibility_date": "2026-10-02",
+  "observability": { "enabled": false }
+}

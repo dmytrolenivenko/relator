@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Left of the dashed line runs at build time, in the daily job (<code>tools/run.mjs</code>, at 05:00 and 13:00 UTC; steps 1, 2, 7, 8, 9, 10 and 12 of its 12). Steps 1, 2, 7, 8 and 9 are required: one failing with no published copy to fall back on stops the run; any other failing keeps its published files and turns the job red after the deploy. Steps 10 (<code>plenario.json</code>) and 12 (<code>resumos.json</code>) are optional. Right of the line is the static site in the browser: it fetches these JSON files and never calls parlamento.pt or the Anthropic API. Sizes and counts are from the data committed on 31 October 2026. Boxes marked <b>new</b> were added since the 27 October version of this page, and <b>changed</b> marks ones whose behaviour moved.</figcaption>
+    <figcaption>Left of the dashed line runs at build time, in the daily job (<code>tools/run.mjs</code>, at 05:00 UTC; steps 1, 2, 7, 8, 9, 10 and 12 of its 12). Steps 1, 2, 7, 8 and 9 are required: one failing with no published copy to fall back on stops the run; any other failing keeps its published files and turns the job red after the deploy. Steps 10 (<code>plenario.json</code>) and 12 (<code>resumos.json</code>) are optional. Right of the line is the static site in the browser: it fetches these JSON files and never calls parlamento.pt or the Anthropic API. Sizes and counts are from the data committed on 31 October 2026. Boxes marked <b>new</b> were added since the 27 October version of this page, and <b>changed</b> marks ones whose behaviour moved.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -251,7 +251,7 @@ html.mapfull .tools { display: none; }
       <div class="kicker">The whole flow in one pass</div>
       <h2>One day, step by step</h2>
       <ol class="steps">
-        <li><b>05:00 and 13:00 UTC.</b> <code>deploy-prod.yml</code> runs <code>run.mjs</code>. Every script writes into <code>.data-next/</code>, never straight into the live folder. A run with the same official files as the morning commits nothing.</li>
+        <li><b>05:00 UTC.</b> <code>deploy-prod.yml</code> runs <code>run.mjs</code>. Every script writes into <code>.data-next/</code>, never straight into the live folder. A run with the same official files as the morning commits nothing.</li>
         <li><b><code>parties.mjs</code></b> scrapes the Tribunal Constitucional register and joins it with Informação Base, Órgãos and the biographies: <code>parties.json</code>, <code>logos/</code>, <code>deputies.json</code>.</li>
         <li><b><code>votes.mjs</code></b> reads every first-reading vote of the 103 MB Iniciativas file through <code>lib/vote-line.mjs</code>, then <code>lib/activity.mjs</code> counts per group: <code>votes.json</code>, <code>activity.json</code>. With <code>lib/stages.mjs</code> and <code>lib/initiative-links.mjs</code> it also places every initiative on its route, with its committee votes, rapporteurs and joint initiatives, and writes <code>percurso.json</code>.</li>
         <li><b>The money steps</b> (budget, amendments, derived, concursos) run next and read <code>parties.json</code> and <code>votes.json</code>: see <a href="dinheiro.html">Dinheiro</a>.</li>
@@ -918,7 +918,7 @@ const FLOW = {
    "signed link",
    {
     "step": 1,
-    "note": "Twice a day (05:00 and 13:00 UTC) run.mjs starts. Each script finds the newest legislature folder and its signed *_json.txt link; nothing is typed by hand."
+    "note": "Once a day (05:00 UTC) run.mjs starts. Each script finds the newest legislature folder and its signed *_json.txt link; nothing is typed by hand."
    }
   ],
   [

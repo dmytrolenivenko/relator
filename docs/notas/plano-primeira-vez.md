@@ -308,7 +308,7 @@ Each phase is its own commit on `percurso-voto` and works on its own: after phas
 ## 9. Risks and what is not known yet
 
 - **The CNE redesigns its FAQ.** The step stops and the site keeps yesterday's file, so the game still works on the last good
-  copy. A person has to update the parser, or `autofix.mjs` tries first, as with the other parsers.
+  copy. A person has to update the parser, as with the other parsers.
 - **The CNE rewords one of the §2.1 questions.** Same stop. This is the price of matching exact question text, and it is also
   the point: a reworded question may carry a changed fact.
 - **A card's answer is conditional** («Sim, se o internamento incluir…»). The verdict is still the first word and the

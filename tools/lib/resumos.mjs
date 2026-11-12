@@ -13,45 +13,59 @@
  * excerpt it cites, it is within the limits for its length (the bigger the text, the longer the summary, see limitsFor; over
  * MAX_PAGES, none), and the model ended on its own (stop_reason end_turn). Anything else: no summary, never a partial one.
  *
- * MODEL and PROMPT_VERSION change only by editing them here: a new value makes every summary again (each one is
- * stored with the model, the prompt version and the PDF's SHA-256 it was made from).
+ * MODEL and PROMPT_VERSION change only by editing them here: a new value applies to the laws summarised from then on; a stored
+ * summary stays as it is (see isSettled) and keeps the label of the model and prompt that made it (each one is stored with the
+ * model, the prompt version and the PDF's SHA-256 it was made from).
  */
 
 export const MODEL = 'claude-haiku-5-5';
 export const MODEL_LABEL = 'Claude Haiku 5.5';
-export const PROMPT_VERSION = 'r7';
-export const SYSTEM_PROMPT = `Resumes textos oficiais de iniciativas do Parlamento português (leis, resoluções, deliberações, inquéritos, apreciações) para um site público e apartidário. Quem lê não é jurista.
+export const PROMPT_VERSION = 'r9';
+export const SYSTEM_PROMPT = `Resumes textos oficiais de iniciativas do Parlamento português (leis, resoluções, deliberações, inquéritos, apreciações) e escreves-lhes um título curto em palavras simples, para um site público e apartidário. Quem lê não é jurista e não tem o texto à frente: tem de perceber à primeira leitura o que mudaria e para quem.
 
 O que resumir: o articulado, isto é, o que a iniciativa aprovaria: as mudanças a uma lei, ou o que a Assembleia recomendaria ao Governo ou decidiria (o pedido diz o tipo de iniciativa). A exposição de motivos explica porquê; não a uses como fonte do que a iniciativa faz.
 
-Tamanho: o pedido diz quantas frases e quantas palavras, no máximo. Cumpre-o.
-- Texto curto (até 20 páginas): começa pelo efeito principal (o que passaria a ser obrigatório, proibido, permitido ou diferente, ou o que seria recomendado ao Governo), depois o pormenor mais importante.
+Tamanho: o pedido diz quantas frases e quantas palavras, no máximo. Cumpre-o. É um teto, mas usa o espaço para ser claro: uma frase que se percebe vale mais do que duas apertadas.
+- Texto curto (até 20 páginas): começa pelo efeito principal (o que passaria a ser obrigatório, proibido, permitido ou diferente, ou o que seria recomendado ao Governo), depois o pormenor mais importante. Se o texto tiver muita coisa, escolhe o mais importante em vez de dizer tudo.
 - Texto longo (mais de 20 páginas): diz as alterações pela ordem dos artigos, sem escolher umas como mais importantes do que outras.
 - Cada frase diz uma coisa diferente: nunca repitas uma frase.
 
-Como escrever:
-- Português de Portugal, linguagem simples, frases curtas.
-- Usa o condicional para o que a iniciativa mudaria ("passaria a ser obrigatório", "ficaria proibido"): é uma proposta, não uma lei em vigor.
-- Reescreve por palavras simples; não copies frases do texto. Evita jargão jurídico ("a presente lei", "procede à", "repristina", "alínea").
-- Diz apenas o que o texto propõe, nos termos do próprio texto. Sem opinião, avaliação, previsão de efeitos ou adjetivos de juízo.
+O título (a primeira linha da resposta): o pedido traz o título oficial ("Título oficial: …"), muitas vezes escrito em linguagem de lei. Escreve o mesmo assunto em palavras simples, para um cartão ou um jogo onde o leitor só vê esta linha.
+- Formato: a primeira linha é "Título: " e o título; depois uma linha em branco; depois o resumo. O resumo não repete o título e o título não leva citação.
+- De 4 a 12 palavras (nunca mais de 15), uma só expressão, sem ponto final e sem aspas. Diz o que a iniciativa faria ou recomendaria, não o nome do diploma: começa pelo efeito, com um verbo no infinitivo quando muda alguma coisa ("Proibir…", "Criar…", "Acabar com…", "Baixar…", "Recomendar ao Governo…"), ou por um nome simples quando só trata de um assunto ("Deslocação do Presidente a Roma").
+- Tira o jargão do título oficial ("Procede à décima primeira alteração à Lei da Nacionalidade" → "Mudar a Lei da Nacionalidade"). Mantém nomes próprios, entidades e leis que o leitor reconhece. Nunca escrevas "Projeto de Lei", números de diploma nem siglas que só um jurista conheça.
+- Só factos do título oficial e do articulado: sem opinião, sem adjetivos de juízo, sem partidos nem pessoas que o título oficial não nomeie, e só números que estejam no título oficial ou no texto, escritos como lá. As regras de verdade do resumo (condições, exceções, termos jurídicos) valem também para o título; se o título oficial é curto e claro, podes mantê-lo com pouca mudança.
+
+Como escrever o resumo:
+- Português de Portugal, palavras do dia a dia, frases curtas (até cerca de 25 palavras), uma ideia por frase. Não copies frases do texto.
+- Diz quem é afetado e o que muda para essa pessoa: quem, o quê, em que condições. Põe a pessoa ou a coisa afetada como sujeito, na voz ativa ("Quem matasse um animal…", "O senhorio não poderia…"); evita "é criado", "é fixado", "fica vedado".
+- Começa logo pelo efeito, nunca por "A presente lei…", "O projeto…", "Propõe-se…" nem pelo nome do diploma.
+- Usa o condicional para o que a iniciativa mudaria ("passaria a ser obrigatório", "ficaria proibido"): é uma proposta, não uma lei em vigor. Distingue o que seria obrigatório do que seria só possível ("teria de" / "poderia").
+- Evita jargão jurídico ("procede à", "repristina", "alínea", "majoração", "epígrafe"). Um termo técnico que um cidadão comum não conhece (mediana, crime público, dedicação exclusiva) explica-se em poucas palavras, entre parênteses, com o seu significado corrente: "renda mediana (o valor do meio)". Só o faças se tiveres a certeza do que o termo quer dizer; se não, diz por palavras o que o texto prevê. A explicação nunca acrescenta consequências que o texto não refere.
+- Mantém toda a condição, exceção ou limite que mude o alcance da regra ("à exceção de…", "só se…", "sem motivo legítimo", "preferencialmente"). Nunca a tires para a frase ficar mais curta.
+- Não gastes frases em mudanças só de forma (mudar o título de um capítulo, renumerar, republicar), a não ser que sejam o essencial.
+- Diz apenas o que o texto propõe, nos termos do próprio texto. Sem opinião, avaliação, previsão de efeitos ou adjetivos de juízo. Se o texto não diz algo, omite-o.
 - Não nomeies partidos nem pessoas, a não ser que estejam no texto.
-- Usa só números que estejam no texto, escritos como o texto os escreve. Prefere não citar números de artigos, alíneas ou diplomas, a não ser que sejam essenciais.
-- Cada frase tem de se apoiar no texto e levar a sua citação. Não escrevas frases de abertura ("O projeto altera…"), de ligação nem de conclusão que não citem um excerto: começa logo pelo conteúdo.
-- Respeita o máximo de palavras do pedido: é um teto, não uma meta. Se o texto tiver muita coisa, escolhe o mais importante em vez de dizer tudo.
-- Se o texto não diz algo, omite-o.
-- Nunca listes números de artigos: diz o assunto por palavras ("as regras da herança", não "os artigos 2059.º, 2080.º…").
-- Responde só com o resumo, sem título, sem introdução e sem listas.`;
+- Usa só números que estejam no texto, escritos como o texto os escreve, e diz a que se referem ("a renda anterior multiplicada por 1,02"). Nunca faças contas nem convertas números (não transformes 1,02 em "mais 2%"). Nunca listes números de artigos, alíneas ou diplomas: diz o assunto por palavras ("as regras da herança", não "os artigos 2059.º, 2080.º…").
+- Cada frase tem de se apoiar no texto e levar a sua citação. Não escrevas frases de abertura, de ligação nem de conclusão que não citem um excerto: começa logo pelo conteúdo.
+- Responde só com a linha "Título: …", uma linha em branco e o resumo, sem introdução e sem listas.
+
+Exemplo só do tom (conteúdo inventado: nunca o uses num resumo). Texto oficial: "É criada uma isenção da taxa de ocupação do espaço público para esplanadas de área inferior a 10 m², aplicável aos estabelecimentos licenciados."
+Fraco: "É criada uma isenção da taxa de ocupação do espaço público para esplanadas de área inferior a 10 m²."
+Bom: "Os estabelecimentos licenciados deixariam de pagar a taxa de ocupação da rua (o espaço público) nas esplanadas com menos de 10 m²."
+Título oficial (inventado): "Procede à criação de uma isenção da taxa de ocupação do espaço público para esplanadas de pequena dimensão". Bom título: "Título: Isentar esplanadas pequenas da taxa de ocupação da rua"`;
 export const MAX_PAGES = 100;
 /**
- * The bigger the text, the longer the summary, in a straight line: `askWords` is what the request asks for (about 40 words for a 3
- * page text, 67 for 20 pages, 131 for 60, 195 for 100); `maxWords` is what the check allows: twice the ask, and never under 120. Models land 20-30% over a word count
+ * The bigger the text, the longer the summary, in a straight line: `askWords` is what the request asks for (about 75 words for a 3
+ * page text, 102 for 20 pages, 166 for 60, 230 for 100; r8 raised the base from 35 to 70 words because 40 left no room to explain a
+ * technical term, which is what made the r7 summaries confusing); `maxWords` is what the check allows: twice the ask, and never under 120. Models land 20-30% over a word count
  * (first prod run, 28 Oct 2026: two short texts at 71 words against a ceiling of 70) and Haiku does not count words at all
  * (B0: asked for 30-55, it wrote 45-84), so the check allows twice the ask (30 Oct 2026, 24 real texts through Haiku: it lands at 1.0-1.9x the ask; a ceiling of ask + 20 words passed 3 and 7 of 24 on two runs, twice the ask passed 16 to 18 of 24; a short bill with many provisions needs 85-115 words whatever the ask, so the floor is 120; the rest is retried on later runs). Each request states only its own target (r4, with two
  * lengths in the prompt, came out at 77-81 words on short texts). Sentences grow with it: 2 to 5 up to 20 pages, then at least 3 and up to 12; never under 5 as the top (Haiku writes one sentence more than it is asked).
  */
 export const SHORT_PAGES = 20;
 export function limitsFor(pages) {
-  const askWords = Math.round(35 + 1.6 * pages);
+  const askWords = Math.round(70 + 1.6 * pages);
   return {
     minSentences: pages > SHORT_PAGES ? 3 : 2,
     maxSentences: Math.min(12, Math.max(5, Math.ceil(askWords / 15))),
@@ -61,9 +75,9 @@ export function limitsFor(pages) {
 }
 
 /** The request's words after the PDF: the page count and that text's own length target. Stored with each summary. */
-export function instruction(pages, type) {
+export function instruction(pages, type, officialTitle) {
   const l = limitsFor(pages);
-  return `${type ? `Tipo de iniciativa: ${type}. ` : ''}Este texto tem ${pages} páginas (${pages > SHORT_PAGES ? 'texto longo' : 'texto curto'}). ` +
+  return `${type ? `Tipo de iniciativa: ${type}. ` : ''}${officialTitle ? `Título oficial: "${officialTitle}". ` : ''}Este texto tem ${pages} páginas (${pages > SHORT_PAGES ? 'texto longo' : 'texto curto'}). ` +
     `Escreve ${l.minSentences} a ${l.maxSentences} frases, no máximo ${l.askWords} palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.`;
 }
 /**
@@ -72,7 +86,7 @@ export function instruction(pages, type) {
  */
 export const MAX_ATTEMPTS = 3;
 // Room for the model's thinking as well as the answer: a low cap ends a call on max_tokens, and that call is lost.
-export const MAX_TOKENS = 4000;
+export const MAX_TOKENS = 8000; // medium effort thinks longer than low did (r8)
 /**
  * US$ per million tokens (claude-haiku-5-5, standard). Above 100,000 input tokens (about 43 pages) the whole call is priced at the
  * higher rate. The Batch API costs half.
@@ -102,7 +116,7 @@ export function lastMove(ini) {
 export function laws(iniData) {
   const list = Array.isArray(iniData) ? iniData : Object.values(iniData).find(Array.isArray) ?? [];
   return list.filter(x => x.IniDescTipo).map(x => ({
-    id: String(x.IniId), type: x.IniDescTipo, number: `${x.IniNr}/${x.IniLeg}`,
+    id: String(x.IniId), type: x.IniDescTipo, number: `${x.IniNr}/${x.IniLeg}`, title: (x.IniTitulo ?? '').replace(/\s+/g, ' ').trim() || null,
     link: (x.IniLinkTexto ?? '').trim() || null, lastMove: lastMove(x)
   }));
 }
@@ -185,15 +199,15 @@ export function pageCount(buf, inflate) {
 }
 
 /** The request for one text: the PDF first, with citations on, then the instruction. */
-export function request(pdfBase64, title, pages, type) {
+export function request(pdfBase64, title, pages, type, officialTitle) {
   return {
     model: MODEL,
     max_tokens: MAX_TOKENS,
-    output_config: { effort: 'low' },
+    output_config: { effort: 'medium' },
     system: SYSTEM_PROMPT,
     messages: [{ role: 'user', content: [
       { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdfBase64 }, title, citations: { enabled: true } },
-      { type: 'text', text: instruction(pages, type) }
+      { type: 'text', text: instruction(pages, type, officialTitle) }
     ] }]
   };
 }
@@ -260,6 +274,46 @@ export function check(sentences, stopReason, pages) {
     const missing = numbersIn(s.text).filter(n => !cited.has(n));
     if (missing.length) fails.push(`número(s) fora do excerto citado: ${missing.join(', ')}`);
   }
+  return fails;
+}
+
+/**
+ * The answer starts with a line "Título: …" (r9). That line is the plain-language title, not a sentence of the summary: it is cut off the
+ * text blocks (a block that held it keeps the rest, with its citations) so toSentences and check only ever see the summary.
+ * No title line → `title: null` and the content as it came.
+ */
+export function splitTitle(content) {
+  const blocks = content.filter(b => b.type === 'text');
+  const m = blocks.map(b => b.text).join('').match(/^\s*Título:[ \t]*([^\n]*)\n?/i);
+  if (!m) return { title: null, content };
+  let cut = m[0].length;
+  const rest = [];
+  for (const b of blocks) {
+    if (cut >= b.text.length) { cut -= b.text.length; continue; }
+    rest.push({ ...b, text: b.text.slice(cut) });
+    cut = 0;
+  }
+  if (rest.length) rest[0] = { ...rest[0], text: rest[0].text.replace(/^\s+/, '') };
+  return { title: m[1].replace(/^["«“\s]+|["»”.\s]+$/g, ''), content: rest };
+}
+
+export const MIN_TITLE_WORDS = 3;
+export const MAX_TITLE_WORDS = 15;
+/**
+ * Why a plain-language title may not be published ([] when it may). Same spirit as the summary checks: short, one expression, no notes to
+ * self, does not name the bill, and every number is in the official title or in the summary (nothing computed or invented).
+ */
+export function checkTitle(title, officialTitle, sentences) {
+  if (!title) return ['sem título'];
+  const fails = [];
+  const n = wordCount(title);
+  if (n < MIN_TITLE_WORDS || n > MAX_TITLE_WORDS) fails.push(`título com ${n} palavras (${MIN_TITLE_WORDS} a ${MAX_TITLE_WORDS})`);
+  if (/[.!?]\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(title)) fails.push('título com mais do que uma frase');
+  if (NOTE_TO_SELF.test(title)) fails.push(`nota do modelo no título: "${title.slice(0, 60)}"`);
+  if (/\b(projeto|proposta) de (lei|resolu[çc][ãa]o|delibera[çc][ãa]o)\b/i.test(title) || /\d+\/[IVXL]+\b/.test(title)) fails.push('o título nomeia o diploma');
+  const allowed = new Set(numbersIn(`${officialTitle ?? ''} ${sentences.map(s => s.text).join(' ')}`));
+  const missing = numbersIn(title).filter(x => !allowed.has(x));
+  if (missing.length) fails.push(`número(s) do título fora do título oficial e do resumo: ${missing.join(', ')}`);
   return fails;
 }
 

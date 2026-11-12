@@ -38,7 +38,7 @@ for (const y of years) {
   // The JSON of the year (the dataset also has an .xlsx of each year: same notices, not read).
   const r = set.resources.filter(x => new RegExp(`anuncios${y}\\.json$`, 'i').test(x.url)).sort((a, b) => String(b.last_modified).localeCompare(String(a.last_modified)))[0];
   // Early January: the new year's file is not published yet (C.TENDERS_NEW_YEAR_GRACE_DAYS). Not a parse failure, so not a red
-  // job (and not the autofix bot's one attempt): read last year's file alone. A missing previous-year file still stops.
+  // job : read last year's file alone. A missing previous-year file still stops.
   const notYet = y === year && years.length > 1 && dayOfYear < C.TENDERS_NEW_YEAR_GRACE_DAYS;
   if (!r && notYet) { console.log(`::warning::concursos: no anuncios${y}.json in the dataset yet (day ${dayOfYear + 1} of the year): ${year - 1} read alone.`); continue; }
   if (!r) stop(`no anuncios${y}.json in the dataset`);

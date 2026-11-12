@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, twice a day (05:00 and 13:00 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or weekly paths: the derived pages (weekly, each Monday), the day's numbers in R2, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
+    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, once a day (05:00 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or weekly paths: the derived pages (weekly, each Monday), the day's numbers in R2, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -251,7 +251,7 @@ html.mapfull .tools { display: none; }
       <div class="kicker">The whole flow in one pass</div>
       <h2>From a file on parlamento.pt to the Fonte panel</h2>
       <ol class="steps">
-        <li><b>Find the file.</b> The daily job (05:00 and 13:00 UTC) runs <code>run.mjs</code>. For Parliament it reads the dataset page and takes the newest legislature folder; for dados.gov.pt it asks the API for a dataset by its pinned id. A file address is never typed.</li>
+        <li><b>Find the file.</b> The daily job (05:00 UTC) runs <code>run.mjs</code>. For Parliament it reads the dataset page and takes the newest legislature folder; for dados.gov.pt it asks the API for a dataset by its pinned id. A file address is never typed.</li>
         <li><b>Download it once.</b> <code>download()</code> paces requests, retries, and caches the bytes for the run. If the site is down and the file the published data cites is still in <code>raw/</code> (a local run), it is read again and checked against its SHA-256; on CI there is no <code>raw/</code>, so the step keeps its published data.</li>
         <li><b>Take a receipt.</b> The bytes are kept untouched under their fingerprint; the receipt holds the URL, size, time and SHA-256.</li>
         <li><b>Parse by fixed rules.</b> One script per source reads named fields and writes JSON where every value is <code>{ value, src }</code>. A shape it does not know stops the step; it never publishes a guess.</li>
@@ -560,7 +560,7 @@ const FLOW = {
    "t": "official.mjs · fetchOrKept()",
    "s": "site down → last copy, checked by SHA-256",
    "src": "tools/lib/official.mjs:311",
-   "tip": "<p>Wraps the fetch for the Parliament datasets, the TC register and the glossary. When the site is unreachable it reads the copy the published data already cites, only from local <code>raw/</code>, and checks the bytes against the receipt's SHA-256 before using them. On CI there is no <code>raw/</code>: the step exits UNREACHABLE and <code>run.mjs</code> keeps its published data. A mark in <code>.data-cache/kept-&lt;id&gt;.json</code> makes every later script of the run use the same copy.</p><p><b>Visible:</b> run.mjs lists it. A copy up to 7 days old is a warning; older turns the job red after the deploy. The 13:00 run asks the site again. <b>Gotcha:</b> the BASE, budget, funds and tender scripts call <code>download()</code> directly, so for them an outage means exit 4 and the step keeps its published output.</p>"
+   "tip": "<p>Wraps the fetch for the Parliament datasets, the TC register and the glossary. When the site is unreachable it reads the copy the published data already cites, only from local <code>raw/</code>, and checks the bytes against the receipt's SHA-256 before using them. On CI there is no <code>raw/</code>: the step exits UNREACHABLE and <code>run.mjs</code> keeps its published data. A mark in <code>.data-cache/kept-&lt;id&gt;.json</code> makes every later script of the run use the same copy.</p><p><b>Visible:</b> run.mjs lists it. A copy up to 7 days old is a warning; older turns the job red after the deploy. The next day's run asks the site again. <b>Gotcha:</b> the BASE, budget, funds and tender scripts call <code>download()</code> directly, so for them an outage means exit 4 and the step keeps its published output.</p>"
   },
   {
    "id": "p-run",
@@ -724,9 +724,9 @@ const FLOW = {
    "lane": "out",
    "row": 0,
    "t": "deploy-prod.yml · daily job",
-   "s": "cron 05:00 + 13:00 UTC · push to release",
+   "s": "cron 05:00 UTC · push to release",
    "src": ".github/workflows/deploy-prod.yml:16",
-   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. The 13:00 run is a catch-up: it asks again any site that was down in the morning. The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
+   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. A source that was down keeps its published copy until the next day's run (or a manual run). The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
    "links": [
     [
      "Run and deploy flow",
@@ -1214,7 +1214,7 @@ const FLOW = {
   [
    "o-ci",
    "p-run",
-   "npm run data (05:00, 13:00)"
+   "npm run data (05:00)"
   ],
   [
    "p-run",

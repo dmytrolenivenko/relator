@@ -6,6 +6,7 @@ import { createCartas } from './vota-tu-cartas';
 import { createCegas } from './vota-tu-cegas';
 import { createHub } from './vota-tu-hub';
 import { createPrimeira } from './vota-tu-primeira';
+import { createPercurso } from './vota-tu-percurso';
 
 /*
  * "Vota tu": the hub and its three games (Funil, Cartas, Às cegas), as played and signed off by the playtesters.
@@ -13,15 +14,16 @@ import { createPrimeira } from './vota-tu-primeira';
  * Every value shown goes through esc(); links are official https addresses only (vota-tu-data.ts).
  * This file is only the shell (render, navigation, clicks); each game lives in its own vota-tu-<game>.ts.
  */
-export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string) => void, registo?: RegistoSink): { destroy(): void; home(): void; ready(): void; open(g: string): void; theme(tema: string | null, sub: string | null, comissao: string | null): boolean } {
+export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string) => void, registo?: RegistoSink): { destroy(): void; home(): void; open(g: string): void; theme(tema: string | null, sub: string | null, comissao: string | null): boolean } {
   const S = createShared(scr, d, track, registo);
   const { later, timers, animState, resetAnim } = S;
   const funil = createFunil(S);
   // Created in the order the sections used to run, so the random draws (colours, the featured game) stay in the same order.
-  const cartas = createCartas(S, funil), cegas = createCegas(S, funil), hub = createHub(S);
-  // «Posso votar?» is a quiet link on the hub, not a fourth game: it is created after the others, so their random draws do not move.
+  const cartas = createCartas(S, funil), cegas = createCegas(S, funil), hub = createHub(S, () => percurso);
+  // «Posso votar?» and the journey are created after the others, so the games' random draws do not move.
   const primeira = createPrimeira(S);
-  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira };
+  const percurso = createPercurso(S);
+  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira, percurso };
   let G: GameId = 'hub';
   function render(toTop: boolean): void {
     // FLIP: remember where each [data-fk] element was (relative to the widget), so it can slide to its new place.
@@ -82,6 +84,13 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     if (funil.isJourney()) funil.restartPlain(); else if (funil.fresh()) S.track('start:funil');
     go('funil');
   }
+  /** A door of the page (or ?jogo=): the journey goes on where it was, A dois starts at its names, the rest open as they are. Unknown names stay put. */
+  function openGame(g: string): void {
+    if (g === 'funil') openFunil();
+    else if (g === 'percurso') { percurso.enter(); go('percurso'); }
+    else if (g === 'duo') { funil.startDuo(); go('funil'); }
+    else if (g === 'hub' || g === 'cartas' || g === 'cegas' || g === 'primeira') go(g);
+  }
   const onClick = (e: Event): void => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
     if (!b || (b as HTMLButtonElement).disabled) return;
@@ -89,11 +98,11 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     // "Jogos" / "Vota tu" / "Jogar outro jogo": the hub, from wherever you are. The header button restarts the journey instead.
     if (a === 'home') return go('hub');
     if (a === 'resume') return go('funil');
-    if (a === 'open') { if (arg === 'funil') openFunil(); else go(arg as GameId); return; }
+    if (a === 'open') { openGame(String(arg)); return; }
     if (a === 'gloss') return showToast(`Glossário do Parlamento, «Votação na Generalidade»: «${d.gloss()}»`);
     if (a === 'share') { S.track('share:' + (G === 'funil' ? funil.gameName() : G)); void share(); return; }
     if (a === 'title-more') {
-      const t = b.parentElement?.querySelector('.q-title, .lt');
+      const t = b.parentElement?.querySelector('.q-title, .lt, h3');
       const open = t?.classList.toggle('clamp') === false;
       b.textContent = open ? 'encolher título' : 'ver título completo';
       return;
@@ -106,26 +115,20 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   const onToggle = (e: Event): void => { const t = e.target; if (t instanceof HTMLDetailsElement && t.open) { if (t.classList.contains('what')) S.openWhat(t); else if (t.classList.contains('dep')) S.loadDeps(); } };
   // A <select data-act-change="…"> (the district): its value goes to the game like a tap's argument.
   const onChange = (e: Event): void => { const el = e.target; if (el instanceof HTMLSelectElement && el.dataset['actChange']) GAMES[G].act(el.dataset['actChange'], el.value); };
+  // An <input data-act-input="…"> (the A dois names): each keystroke goes to the game, which does not re-draw (that would drop the focus).
+  const onInput = (e: Event): void => { const el = e.target; if (el instanceof HTMLInputElement && el.dataset['actInput']) GAMES[G].act(el.dataset['actInput'], el.value); };
   scr.addEventListener('click', onClick);
+  scr.addEventListener('input', onInput);
   scr.addEventListener('toggle', onToggle, true);
   scr.addEventListener('change', onChange);
-  funil.startJourney(false); go('funil');
-  S.hooks.journeyOn = () => funil.inJourney();
+  go('hub');
+  S.hooks.journeyOn = () => percurso.inProgress();
 
   return {
-    /** The header's "Vota tu!" button: the journey again, at its door. */
-    home(): void {
-      if (G === 'funil' && funil.atDoor()) return; // already at the front door
-      if (G !== 'hub') { go('hub'); return; } // inside a game: the hub, the games keep their state
-      if (funil.inJourney()) go('funil'); else { funil.startJourney(); go('funil'); } // from the hub: resume the journey or begin it
-    },
-    /** The page has applied its ?jogo= / ?tema= link: if the journey's door is what the visitor sees, that is a started journey. */
-    ready(): void { if (G === 'funil' && funil.atDoor()) S.track('start:percurso'); },
-    /** Straight into one game (the home page's "jogo" link). Unknown names stay on the hub. */
-    open(g: string): void {
-      if (g === 'funil') openFunil();
-      else if (g === 'hub' || g === 'cartas' || g === 'cegas' || g === 'primeira') go(g);
-    },
+    /** The header's "Vota tu!" link while the page is open: back to the three doors; every game and the journey keep their state. */
+    home(): void { if (G !== 'hub') go('hub'); },
+    /** Straight into one door (?jogo=percurso|funil|cartas|cegas|primeira|duo). Unknown names stay on the doors. */
+    open(g: string): void { openGame(g); },
     /**
      * A link with a theme (?tema=social&sub=saude, or an old committee: ?tema=<committee id or name>, ?comissao=<code>): the
      * Funil, that theme chosen. A value that names no theme is ignored. Returns whether it opened.
@@ -140,6 +143,7 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
       scr.removeEventListener('click', onClick);
       scr.removeEventListener('toggle', onToggle, true);
       scr.removeEventListener('change', onChange);
+      scr.removeEventListener('input', onInput);
       timers.forEach(t => clearTimeout(t));
       scr.innerHTML = '';
     }

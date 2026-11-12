@@ -1,0 +1,19 @@
+/*
+ * The plain title of a law (resumos.json `plainTitle`) on a game card, as pure functions: no DOM. The card keeps the author secret until the
+ * answer, so a text that names who proposed the law (a party, a group, a deputy, or «Governo» on a Government law) waits for the back of the card.
+ * tools/test/vota-tu-plain-title.test.mjs pins it. The official title is never replaced: it stays behind «Título oficial».
+ */
+
+/** True when `text` would give away the law's author: a party sigla or name, a parliamentary group, a deputy, or «Governo» when the Government wrote it. */
+export function namesAuthorIn(text: string, parties: { code: string; name: string }[], authors: string[]): boolean {
+  const words = new Set(text.split(/[^A-Za-zÀ-ú-]+/));
+  return parties.some(p => (p.code.length > 1 && words.has(p.code)) || (p.name !== '' && text.includes(p.name)))
+    || /Grupo Parlamentar|d[ao]s? Deputad[ao]s?/i.test(text)
+    || (authors.includes('Governo') && /\bGoverno\b/.test(text));
+}
+
+/** The plain title to show big, or null: none made, or it names the author and the card is still closed (`open` = the author is already known). */
+export function titleToShow(plainTitle: string | undefined, hidesAuthor: boolean, open: boolean): string | null {
+  const t = (plainTitle ?? '').trim();
+  return !t || (hidesAuthor && !open) ? null : t;
+}

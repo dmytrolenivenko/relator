@@ -16,7 +16,7 @@
           @if (hasRecord() && !seat()) {
             A calcular o teu lugar…
           } @else if (!seat()) {
-            Ainda não votaste. Começa pelo percurso: 15 minutos, leis reais. <a routerLink="/vota-tu">Começar</a>
+            Ainda não votaste. Começa pelo percurso: 15 minutos, leis reais. <a routerLink="/vota-tu" [queryParams]="{ jogo: 'percurso' }">Começar</a>
           } @else if (seat()!.reason === 'poucos') {
             Votaste em {{ seat()!.n }} {{ seat()!.n === 1 ? 'lei' : 'leis' }}. A partir de 10, tens lugar. <a routerLink="/vota-tu">Votar mais</a>
           } @else if (!seat()!.measurable) {

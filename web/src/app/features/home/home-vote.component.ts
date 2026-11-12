@@ -58,7 +58,7 @@ const today = (): string => { const n = new Date(); return `${n.getFullYear()}-$
       <div class="card end">
         <p class="t">Já votaste nas leis mais recentes.</p>
         <p class="sm">Volta quando houver novas votações, ou faz o percurso: 15 minutos, leis reais.</p>
-        <div class="nx"><a class="b wh" routerLink="/vota-tu">Fazer o percurso</a></div>
+        <div class="nx"><a class="b wh" routerLink="/vota-tu" [queryParams]="{ jogo: 'percurso' }">Fazer o percurso</a></div>
       </div>
     }
   `,

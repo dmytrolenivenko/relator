@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCneFaq, parsePortalField, buildFacts, buildCards, checkPool } from '../lib/primeira-vez.mjs';
+import zlib from 'node:zlib';
+import { parseCneFaq, parsePortalField, parseCaderno, parseGovGuide, buildFacts, buildCards, checkPool } from '../lib/primeira-vez.mjs';
+import { pdfText } from '../lib/pdf-text.mjs';
 import { PRIMEIRA_VEZ_QUESTIONS } from '../lib/constants.mjs';
 
 // Invented pages in the shape of the real ones (CNE: Drupal Views rows; Portal do Eleitor: SharePoint rich-text field).
@@ -18,7 +20,8 @@ const faqPages = () => ({
     [Q('registo'), '<p>Nada. A inscrição é automática para todos os maiores de 17 anos.</p>'],
     [Q('dezoito'), '<p>Sim, uma vez que foi inscrito a título provisório.</p>'],
     ['Quem pode votar nas eleições legislativas?', '<p>Sim, os cidadãos.</p>'],
-    ['Posso mudar de morada?', '<p>Sim.</p>', 'Voto postal']
+    ['Posso mudar de morada?', '<p>Sim.</p>', 'Voto postal'],
+    [Q('mudeiMorada'), '<p>Deve atualizar a residência no seu documento de identificação, o que vai permitir a transferência automática da sua inscrição.</p>']
   ])),
   106: parseCneFaq(cnePage([
     [Q('antecipado'), '<p>É o voto antecipado em local escolhido pelo eleitor.</p>'],
@@ -29,14 +32,35 @@ const faqPages = () => ({
     [Q('semDocumento'), '<p>Sim. Podem identificá-lo dois eleitores.</p>'],
     [Q('horario'), A_HORARIO],
     ['Posso votar por correspondência?', '<p>Não.</p>'],
-    ['Posso votar pela internet?', '<p>Não. Só presencialmente.</p>']
+    ['Posso votar pela internet?', '<p>Não. Só presencialmente.</p>'],
+    [Q('local'), '<p>Não. O voto é exercido na assembleia de voto correspondente ao local onde o eleitor está recenseado.</p>'],
+    [Q('assinalar'), '<p>Com uma cruz no quadrado a seguir ao símbolo.</p>'],
+    [Q('enganar'), '<p>Peça outro boletim de voto ao presidente da mesa.</p>'],
+    [Q('prioridade'), '<p>As pessoas com deficiência, pessoas idosas, grávidas e pessoas acompanhadas de crianças de colo.</p>'],
+    [Q('segredo'), '<p>Não, se estiver na assembleia. Ninguém pode ser obrigado a revelar o voto.</p>']
   ]))
 });
 const portalPages = () => ({
   'pe-onde-se-vota': parsePortalField(portalPage('<div>​<br></div><div><div>Pode obter esta informação em <a href="x">www.recenseamento.pt</a> ou SMS grátis para <strong>3838</strong>.</div></div>')),
   'pe-voto-antecipado': parsePortalField(portalPage('<div>Saiba como votar.</div><div><strong>EM MOBILIDADE</strong> - pode votar no sétimo dia anterior ao dia das eleições. Requerimento entre o <strong>14.º e o 10.º dia anterior ao dia da eleição</strong>.<br></div><div><strong>PRESOS</strong> - outro.</div>'))
 });
-const pages = () => ({ faq: faqPages(), portal: portalPages() });
+// the CNE «Esclarecimentos» as pdf-text.mjs gives it: an index line with a page number, then the body headings alone on their line
+const CADERNO = [
+  'VII. VOTO ACOMPANHADO: VOTO DAS PESSOAS COM DEFICIÊNCIA FÍSICA 8', 'IX. OMISSÃO DO ELEITOR NOS CADERNOS ELEITORAIS 9',
+  'VII. VOTO ACOMPANHADO:', 'VOTO DAS PESSOAS COM DEFICIÊNCIA FÍSICA',
+  'Excecionalmente, os cidadãos eleitores afetados por doença ou deficiência física notórias podem votar acompanhados de outro eleitor por si escolhido, que fica obrigado a absoluto sigilo.', '(artigo 97.º, n.º 1)',
+  'IX. OMISSÃO DO ELEITOR NOS CADERNOS ELEITORAIS',
+  'Não podem ser admitidos a votar os cidadãos eleitores que no dia da eleição não constem dos cadernos eleitorais.',
+  'Caso se verifique na Base de Dados do Recenseamento Eleitoral (BDRE) que está inscrito, por erro grosseiro da admi-', 'nistração eleitoral, deve o cidadão ser admitido a votar.',
+  'ESCLARECIMENTOS DIA DA ELEIÇÃO EM TERRITÓRIO NACIONAL 9', 'Para tanto, devem as mesas ter cautela.', '(Deliberações da CNE de 13-09-2005)'
+].join('\n');
+// the gov.pt guide in the shape of the real page: headings and list items, the early-vote site as a link
+const GOV = `<div><h3>Presencialmente</h3><p>No dia marcado para a eleição ou referendo, dirija-se ao seu local de voto e apresente o seu documento de identificação (Cartão de Cidadão, Passaporte) . Se quiser, pode mostrar a versão digital do seu documento de identificação na <a href="https://x">aplicação móvel gov.pt</a> na mesa do voto.</p>
+<h3>Voto nulo</h3><p>O voto é considerado nulo nas seguintes situações:</p><ul><li>quando é assinalado mais do que um quadrado</li><li>quando foi escrita qualquer palavra</li></ul><h4>Nota</h4><p>: Caso se engane, deve comunicar à mesa. Ser-lhe-á entregue um novo boletim para votar.</p>
+<h3>Voto em branco</h3><p>O boletim de voto que não tenha qualquer tipo de marca é considerado voto em branco.</p><h3>Validade dos votos</h3><p>Os votos em branco não contam.</p>
+<ul><li>Online, <a href="https://www.votoantecipado.pt/">no site Voto Antecipado</a></li><li>Por correio, para Praça do Comércio, Ala Oriental - 1149-015, Lisboa.</li></ul><p>Na carta tem de indicar:</p><ul><li>Nome completo</li><li>Município onde quer votar antecipadamente</li><li>Email e/ou número de telefone</li></ul>
+<p>No dia da eleição, dirija-se à mesa de voto escolhida, com o seu documento de identificação (Cartão de Cidadão ou Bilhete de Identidade) e indique a freguesia onde está recenseado.</p></div>`;
+const pages = () => ({ faq: faqPages(), portal: portalPages(), caderno: parseCaderno(CADERNO), gov: parseGovGuide(GOV) });
 
 test('FAQ rows: question and answer parsed, a subtitle never ends up in an answer, U+200B stripped', () => {
   const rows = parseCneFaq(cnePage([
@@ -78,7 +102,7 @@ test('Facts: every number read by its rule (8/19, 17, sétimo → 7, 14/10)', ()
   assert.equal(f.horario.url, 'https://www.cne.pt/faq2/108/3');
   assert.equal(f.horario.src.source, 'cne-faq-108');
   assert.equal(f.verificar.src.source, 'pe-onde-se-vota');
-  assert.equal(Object.keys(f).length, 8);
+  assert.equal(Object.keys(f).length, 21);
 });
 
 test('Facts stop: unknown ordinal, changed question, missing word, lost sentence', () => {
@@ -130,4 +154,39 @@ test('Pool stops: 7 cards, only 2 «Não»; a pool that shrank by a third is a w
   assert.equal(checkPool(pool(4, 4), null), null);
   assert.equal(checkPool(pool(5, 4), { cards: pool(7, 6) }), null); // 9 of 13: within a third
   assert.match(checkPool(pool(4, 4), { cards: pool(10, 9) }), /8 now against 19/);
+});
+
+test('Caderno: sections cut from their own heading to the first citation, hyphenated words and footers repaired; a moved heading stops', () => {
+  const c = parseCaderno(CADERNO);
+  assert.match(c.omissao, /^Não podem ser admitidos a votar/);
+  assert.match(c.omissao, /erro grosseiro da administração eleitoral, deve o cidadão/);
+  assert.ok(!c.omissao.includes('Para tanto') && !c.omissao.includes('ESCLARECIMENTOS'));
+  assert.match(c.acompanhado, /^Excecionalmente.*por si escolhido/);
+  assert.ok(!c.acompanhado.includes('VOTO DAS PESSOAS'));
+  assert.throws(() => parseCaderno(CADERNO.replace('IX. OMISSÃO DO ELEITOR NOS CADERNOS ELEITORAIS\n', 'IX. OUTRO TÍTULO\n')), /was not found/);
+  const lost = pages(); lost.caderno = { ...lost.caderno, omissao: 'Não podem ser admitidos a votar.' };
+  assert.throws(() => buildFacts(lost), /erro grosseiro/);
+});
+
+test('PDF text: Flate streams read in order, kerning gaps and escapes resolved, a file with no text stops', () => {
+  const stream = 'BT /F1 9 Tf 1 0 0 1 50 700 Tm [(Ol)-12(\\341 mun)5(do)] TJ 1 0 0 1 50 688 Tm (Segunda \\(linha\\))Tj ET';
+  const body = zlib.deflateSync(Buffer.from(stream, 'latin1'));
+  const pdf = Buffer.concat([Buffer.from('%PDF-1.4\n1 0 obj\n<< /Filter /FlateDecode >>\nstream\n'), body, Buffer.from('\nendstream\nendobj\n')]);
+  assert.equal(pdfText(pdf), 'Olá mundo\nSegunda (linha)');
+  assert.throws(() => pdfText(Buffer.from('not a pdf')), /no text could be read/);
+});
+
+test('gov.pt guide: each passage cut between its fixed markers; the site read from the link; a moved heading stops', () => {
+  const g = parseGovGuide(GOV);
+  assert.match(g.votoNulo, /mais do que um quadrado/);
+  assert.match(g.votoNota, /^Caso se engane/);
+  assert.match(g.votoBranco, /qualquer tipo de marca/);
+  assert.match(g.cartaPedido, /^Por correio, para Praça do Comércio/);
+  assert.match(g.cartaPedido, /Município onde quer votar antecipadamente/);
+  assert.match(g.antecipadoDia, /freguesia onde está recenseado/);
+  assert.match(g.documentoDia, /Passaporte\)\. Se quiser, pode mostrar a versão digital .* gov\.pt na mesa do voto\.$/);
+  assert.equal(g.votoSite, 'votoantecipado.pt');
+  assert.throws(() => parseGovGuide(GOV.replace('<h3>Voto em branco</h3>', '<h3>Outro</h3>')), /was not found/);
+  const lost = pages(); lost.gov = { ...lost.gov, votoBranco: 'O boletim.' };
+  assert.throws(() => buildFacts(lost), /qualquer tipo de marca/);
 });

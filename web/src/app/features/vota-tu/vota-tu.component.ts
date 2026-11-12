@@ -17,7 +17,7 @@ import { mountVotaTu } from './vota-tu-engine';
 import { VotaTuLobbyService } from './vota-tu-lobby.service';
 
 /**
- * "Vota tu": a hub and three games (Funil, Cartas, Às cegas) on the site's own first-reading law votes.
+ * "Vota tu": three doors (Decidir = the journey «O teu percurso», Perceber, Jogar) and the games behind them, on the site's own first-reading law votes.
  * The games run as one self-contained widget (vota-tu-engine.ts) inside #screen; this component only feeds it the files.
  * Styles are global but scoped under .vt, because the widget's HTML is not part of an Angular template.
  */
@@ -49,7 +49,7 @@ export class VotaTuComponent {
   private readonly primeiraVez = inject(PrimeiraVezService);
 
   constructor() {
-    // The header's "Vota tu!" button: back to the hub, even mid-game.
+    // The header's "Vota tu!" link while this page is open: back to the three doors, even mid-game (everything keeps its state).
     effect(() => { this.lobby.requests(); untracked(() => this.widget?.home()); });
     effect(() => {
       const votes = this.votes(), parties = this.parties(), el = this.screen();
@@ -59,12 +59,11 @@ export class VotaTuComponent {
         this.widget = mountVotaTu(el.nativeElement, buildVotaTuData(votes, parties, gloss, iniId => firstValueFrom(this.resumos.optional$).then(f => f?.items[iniId] ?? null),
           () => firstValueFrom(this.deputies.file$).then(f => f.deputies.filter(x => x.status.value?.startsWith('Efetivo')).map(x => ({ id: x.id, name: x.name.value, party: x.party.value ?? '', district: x.district.value ?? '' }))),
           () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira)), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
-        // ?jogo=funil|cartas|cegas (the home page's game card) opens that game instead of the hub.
+        // ?jogo=percurso|funil|cartas|cegas|primeira|duo (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
         // ?tema=&sub= (or an old ?tema=<committee>, ?comissao=<code>) opens the Funil with that theme chosen (docs/design.md §6.6).
         const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo');
         if ((q.get('tema') || q.get('comissao')) && this.widget.theme(q.get('tema'), q.get('sub'), q.get('comissao'))) return;
         if (jogo) this.widget.open(jogo);
-        this.widget.ready();
       });
     });
     inject(DestroyRef).onDestroy(() => this.widget?.destroy());

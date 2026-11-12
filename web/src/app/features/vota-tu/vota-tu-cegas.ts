@@ -94,14 +94,15 @@ if (B.step === 'match') deal();
         B.pre.forEach((who, i) => {
           const [x, y] = pre(i);
           lines += wireFrom(0, i, who, wire([x, y], pos(0, B.preSlots[Math.floor(i / 2)])));
-          nodes += `<circle class="${cls(0, i, who)} pre" cx="${x}" cy="${y}" r="${rad - 1}"/>`;
+          const c0 = cls(0, i, who); nodes += `${c0 === 'now' ? `<circle class="ring" cx="${x}" cy="${y}" r="${rad - 1}"/>` : ''}<circle class="${c0} pre" cx="${x}" cy="${y}" r="${rad - 1}"/>`;
         });
         const q = quarters();
         for (let lv = 0; lv < 4; lv++) {
           for (let j = 0; j < 8 >> lv; j++) {
             const who = lv === 0 ? q[j] : lv === 3 ? B.win[3][0] : B.win[lv][j], [x, y] = pos(lv, j);
             if (lv < 3) lines += wireFrom(lv + 1, j, who, wire([x, y], pos(lv + 1, Math.floor(j / 2))));
-            nodes += `<circle class="${lv === 3 ? (who ? 'champ' : '') : cls(lv + 1, j, who)}" cx="${x}" cy="${y}" r="${lv === 3 ? rad + 2 : rad}"/>`;
+            const cn = lv === 3 ? (who ? 'ch-node on' : 'ch-node') : cls(lv + 1, j, who);
+            nodes += `${cn === 'now' ? `<circle class="ring" cx="${x}" cy="${y}" r="${rad}"/>` : ''}<circle class="${cn}" cx="${x}" cy="${y}" r="${lv === 3 ? rad + 3 : rad}"/>${lv === 3 && who ? `<path class="tick" d="M${x - rad * .55} ${y}l${rad * .4} ${rad * .45} ${rad * .75}-${rad * .85}"/>` : ''}`;
           }
         }
         return lines + nodes;
@@ -109,14 +110,24 @@ if (B.step === 'match') deal();
       // Phone: rounds are rows, the champion at the top; the pre-round pairs sit under their quarter-final place.
       const XM = [[20, 60, 100, 140, 180, 220, 260, 300], [40, 120, 200, 280], [80, 240], [160]], YM = [80, 54, 30, 8];
       const preM = (i: number): [number, number] => [XM[0][B.preSlots[Math.floor(i / 2)]] + (i % 2 ? 13 : -13), 108];
-      const phone = draw((lv, j) => [XM[lv][j], YM[lv]], preM, ([x, y], [px, py]) => `M${x} ${y} V${(y + py) / 2} H${px} V${py}`, 5.5);
+      const elbowV = ([x, y]: [number, number], [px, py]: [number, number]): string => {
+        if (Math.abs(px - x) < 1) return `M${x} ${y}V${py}`;
+        const ym = (y + py) / 2, s = Math.sign(px - x), r = 4, d = Math.sign(py - y) || -1;
+        return `M${x} ${y}V${ym - d * r}Q${x} ${ym} ${x + s * r} ${ym}H${px - s * r}Q${px} ${ym} ${px} ${ym + d * r}V${py}`;
+      };
+      const elbowH = ([x, y]: [number, number], [px, py]: [number, number]): string => {
+        if (Math.abs(py - y) < 1) return `M${x} ${y}H${px}`;
+        const xm = (x + px) / 2, s = Math.sign(py - y), r = 5, d = Math.sign(px - x) || -1;
+        return `M${x} ${y}H${xm - d * r}Q${xm} ${y} ${xm} ${y + s * r}V${py - s * r}Q${xm} ${py} ${xm + d * r} ${py}H${px}`;
+      };
+      const phone = draw((lv, j) => [XM[lv][j], YM[lv]], preM, elbowV, 5.5);
       // PC: rounds are columns, left to right; the pre-round pairs sit left of their quarter-final place.
-      const XD = [80, 152, 222, 284], yd = (lv: number, j: number): number => lv === 0 ? 44 + j * 38 : (yd(lv - 1, 2 * j) + yd(lv - 1, 2 * j + 1)) / 2;
-      const preD = (i: number): [number, number] => [20, yd(0, B.preSlots[Math.floor(i / 2)]) + (i % 2 ? 11 : -11)];
-      const pc = draw((lv, j) => [XD[lv], yd(lv, j)], preD, ([x, y], [px, py]) => `M${x} ${y} H${(x + px) / 2} V${py} H${px}`, 7);
-      const heads = [...(B.pre.length ? [['Pré', 20]] : []), ['Quartos', XD[0]], ['Meias', XD[1]], ['Final', XD[2]], ['Campeão', XD[3]]]
+      const XD = [88, 154, 220, 286], yd = (lv: number, j: number): number => lv === 0 ? 44 + j * 38 : (yd(lv - 1, 2 * j) + yd(lv - 1, 2 * j + 1)) / 2;
+      const preD = (i: number): [number, number] => [26, yd(0, B.preSlots[Math.floor(i / 2)]) + (i % 2 ? 11 : -11)];
+      const pc = draw((lv, j) => [XD[lv], yd(lv, j)], preD, elbowH, 7);
+      const heads = [...(B.pre.length ? [['Pré', 26]] : []), ['Quartos', XD[0]], ['Meias', XD[1]], ['Final', XD[2]], ['Campeão', XD[3]]]
         .map(([t, x]) => `<text x="${x}" y="16">${t}</text>`).join('');
-      return `<svg class="brk brk-m" viewBox="0 0 320 ${B.pre.length ? 118 : 90}" aria-hidden="true">${phone}</svg><svg class="brk brk-d" viewBox="0 0 312 330" aria-hidden="true">${heads}${pc}</svg>`;
+      return `<svg class="brk brk-m" viewBox="0 0 320 ${B.pre.length ? 118 : 90}" aria-hidden="true">${phone}</svg><svg class="brk brk-d" viewBox="0 0 320 330" aria-hidden="true">${heads}${pc}</svg>`;
     },
     /** The striped tarja over an author; key names its slide-off animation (never the author: keys land in the DOM). */
     cover(key: string, who: string, shown: boolean): string {
