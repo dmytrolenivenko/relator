@@ -223,9 +223,9 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">Relator.pt · scope: feature — Vota tu "journey" (percurso) · branch percurso-voto · generated 2026-11-10</div>
-  <h1>How the Vota tu journey runs, step by step, and what it counts</h1>
-  <p class="lede">It starts when the Vota tu page mounts and <code>mountVotaTu</code> calls <code>funil.startJourney()</code>. It ends on the result screen with the <code>.prova</code> block ("6 de 6"), or on the hub if the player taps <code>home</code>. The journey is a mode of the Funil (<code>F.journey</code>), not a fourth game. The steps on the left follow the screens; the scoring functions on the third lane are what each screen calls. Click a box to trace it, the <b><i>i</i></b> to read it.</p>
+  <div class="meta">Relator.pt · scope: feature — Vota tu "journey" (percurso) · branch percurso-capitulos · updated 2026-11-11</div>
+  <h1>How the Vota tu journey runs, chapter by chapter, and what it counts</h1>
+  <p class="lede">It starts on the Decidir door of the three-doors page (<code>/vota-tu</code>, or straight in with <code>/vota-tu?jogo=percurso</code>) and runs in its own module, <code>vota-tu-percurso.ts</code>; since 11-11-2026 it is no longer a mode of the Funil. Since 12-11-2026 it is a funnel of parties in eight chapters, each opened by a cover: the cards, the duels and the red lines take parties out (10 → 6 → 4 → 3, names hidden until chapter 5), the reveal says who left and why, «O dossiê» lets the reader read what the last three proposed, voted against and voted with in their themes (and react to their proposals), the final decides, and it ends on «O teu boletim» with «Porque ganhou» and «Como chegaste aqui». The pure rules of the funnel and the dossier are in <code>scoring.ts</code> (<code>keepTop</code>, <code>finalistsOf</code>) and <code>dossier.ts</code>; the chapter boxes below show the original seven, the dossier sits between the reveal and the final. The scoring functions on the third lane are what each chapter calls. Click a box to trace it, the <b><i>i</i></b> to read it.</p>
 <!-- /@@HEADER -->
 
   <div id="errors"></div>
@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Dashed arrows are game events: they carry only <code>start:percurso</code>, <code>step:&lt;name&gt;</code>, <code>finish:percurso</code>, <code>share:percurso</code> and <code>again:percurso</code>. The dashed vertical line separates the browser from the Worker. Answers, red lines and parties never cross it.</figcaption>
+    <figcaption>Dashed arrows are game events: they carry only <code>start:percurso</code>, <code>step:p-&lt;chapter&gt;</code>, <code>finish:percurso-&lt;bucket&gt;</code>, <code>share:percurso</code> and <code>again:percurso</code>. The dashed vertical line separates the browser from the Worker. Answers, red lines and parties never cross it.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -249,21 +249,23 @@ html.mapfull .tools { display: none; }
 <!-- @@CARDS -->
     <section class="card wide">
       <div class="kicker">The whole flow in one pass</div>
-      <h2>From the door to the proof</h2>
+      <h2>From the door to the boletim</h2>
       <div class="two">
         <ol class="steps">
-          <li><b>Door.</b> <code>start:percurso</code> is sent when the journey is created.</li>
-          <li><b>Themes, "1 de 6".</b> Up to three themes.</li>
-          <li><b>Cards, "2 de 6".</b> Agree, disagree or "não sei"; <code>pts</code>, <code>scoreOf</code>, <code>rankOf</code> and <code>shortlist</code> make the funnel (top 5).</li>
-          <li><b>Funnel, "3 de 6".</b> Who got in, ties included.</li>
-          <li><b>Red lines, "4 de 6".</b> <code>crossedOn</code>, <code>crosses</code>, <code>survivors</code> keep the parties that cross fewest (d2).</li>
-          <li><b>Final, "5 de 6".</b> <code>finalState</code> picks leaders or a winner.</li>
-          <li><b>"Onde discordaste"</b> (<code>disagreements</code>), then the <b>result and proof, "6 de 6"</b> (<code>provaCounts</code>); <code>finish:percurso</code> is sent.</li>
+          <li><b>Door.</b> Decidir on <code>/vota-tu</code>; <code>start:percurso</code> is sent when the journey starts.</li>
+          <li><b>1 O que te preocupa.</b> Up to 3 themes in order (the 1st is the main one), «Isto afeta-te?».</li>
+          <li><b>2 Cartas.</b> 12 real laws shared by theme rank (6 / 3 / 3), dealt by <code>dealNext</code>; «Importa-me muito (×2)» up to 3; may close early (<code>cardsLocked</code>); <code>pooledOf</code> starts the map.</li>
+          <li><b>3 Duelos.</b> 6 duels (<code>duelPts</code>, <code>duelScoreOf</code>); the map moves.</li>
+          <li><b>4 Quem se mexe.</b> Anonymous: laws each party wrote in the main theme (<code>activityOf</code>); who wrote none leaves (<code>afterInitiative</code>).</li>
+          <li><b>5 Linhas vermelhas.</b> 8 laws that split the parties left (<code>shortlistOf</code>); mark 3 to 5.</li>
+          <li><b>6 O dossiê.</b> First the masks come off (<code>authorsOf</code>, who crossed your lines, who left and why), then one tab per finalist: what it wrote (<code>lawDots</code> dots), what it voted against, who it votes with, the Budget asks (<code>budgetOf</code>, <code>budgetWins</code>) and its deputies in your district (<code>candidatesOf</code>, <code>seatRow</code>).</li>
+          <li><b>7 A final.</b> The parties that crossed fewest lines (skipped when one is left).</li>
+          <li><b>8 O teu boletim.</b> Result with a proof strip, «Certeza» as a path of five dots (<code>certaintyOf</code> for the level, the party each instrument led with for the dots), practice ballot with a margin cheat-sheet and «Dobrar e meter na urna»; <code>finish:percurso-&lt;bucket&gt;</code> is sent.</li>
         </ol>
         <ul class="plain">
-          <li><b>Leaving the line:</b> <code>more-cards</code> (up to twice, +10 cards, red lines kept, straight to <code>go-d2</code>) and <code>home</code> (the hub with Funil, Cartas, Às cegas, unchanged).</li>
-          <li><b>Counting:</b> each step change sends <code>step:&lt;name&gt;</code>; the Worker keeps only names matching <code>GAME</code>.</li>
-          <li><b>Privacy:</b> answers stay in <code>F</code>, in browser memory.</li>
+          <li><b>Counting:</b> each chapter sends <code>step:p-&lt;chapter&gt;</code>; the Worker keeps only names matching <code>GAME</code>.</li>
+          <li><b>The record:</b> answers to cards and final cards are written to the voting record with <code>via: percurso</code>; duels are not.</li>
+          <li><b>Privacy:</b> answers stay in <code>P</code>, in browser memory; the X on the ballot is never stored.</li>
         </ul>
       </div>
     </section>
@@ -295,11 +297,11 @@ const FLOW = {
  "lanes": [
   {
    "id": "eng",
-   "name": "features/vota-tu · engine + hub"
+   "name": "features/vota-tu · engine + three doors"
   },
   {
    "id": "fun",
-   "name": "vota-tu-funil.ts · the journey"
+   "name": "vota-tu-percurso.ts · the 8 chapters (the dossier sits between the reveal and the final)"
   },
   {
    "id": "sc",
@@ -321,8 +323,8 @@ const FLOW = {
    "lane": "eng",
    "row": 0,
    "t": "mountVotaTu",
-   "s": "first screen: funil.startJourney()",
-   "tip": "<p>Mounted by <code>vota-tu.component.ts</code> with a <code>track</code> callback that calls <code>AnalyticsService.event('game', { g })</code>. The last line of the setup is <code>funil.startJourney(); go('funil')</code>, so the Vota tu page opens on the journey, not on the hub. The header button <code>home()</code> does the same again.</p>",
+   "s": "three doors; ?jogo=percurso goes straight in",
+   "tip": "<p>Mounted by <code>vota-tu.component.ts</code> with a <code>track</code> callback that calls <code>AnalyticsService.event('game', { g })</code>. <code>/vota-tu</code> opens the three-doors page (<code>hub</code>); <code>/vota-tu/percurso</code> redirects to <code>/vota-tu?jogo=percurso</code>, and the Home links «Começar» / «Fazer o percurso» point there. The header «Vota tu!» button and the phone's raised disc are plain links to <code>/vota-tu</code> (the dropdown menu was removed on 11-11-2026).</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-engine.ts:15",
    "start": true,
    "chip": ".ts"
@@ -331,10 +333,10 @@ const FLOW = {
    "id": "click",
    "type": "cs",
    "lane": "eng",
-   "row": 6,
+   "row": 7,
    "t": "onClick · data-act",
    "s": "one listener on the screen",
-   "tip": "<p>Every button is <code>data-act</code>. Acts that leave or restart the line: <code>more-cards</code> (handled in the Funil), <code>home</code> (answered here: <code>go('hub')</code>), and <code>share</code> / <code>restart</code>, which send <code>share:percurso</code> / <code>again:percurso</code> before the game sees the act.</p>",
+   "tip": "<p>Every button is <code>data-act</code>. <code>open</code> goes to a game (<code>percurso.enter(); go('percurso')</code>); <code>share</code> / <code>restart</code> send <code>share:percurso</code> / <code>again:percurso</code> before the game sees the act.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-engine.ts:80"
   },
   {
@@ -343,150 +345,130 @@ const FLOW = {
    "lane": "eng",
    "row": 9,
    "t": "vota-tu-hub.ts",
-   "s": "createHub · the three games + «Posso votar?» link",
-   "tip": "<p>Where <code>home</code> lands. Holds the three games <b>Funil</b>, <b>Cartas</b> and <b>Às cegas</b>, unchanged, and a quiet link under the explainer link that opens <b>«Posso votar?»</b> (<code>vota-tu-primeira.ts</code>: six official CNE questions from <code>primeira-vez.json</code>, swiped Sim / Não, loaded the first time it opens; <code>?jogo=primeira</code>; not in the caderneta). Opening Funil from here is the plain Funil (<code>openFunil</code> restarts it if a journey was running), counted as <code>start:funil</code>.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-hub.ts:4"
+   "s": "createHub · three doors",
+   "tip": "<p><b>Decidir</b>: the big dark-green door, «O teu percurso · 15 min», an 8-chapter timeline (<code>percurso.timeline</code>) and a Começar / Continuar no capítulo N button. <b>Perceber</b>: the explainers (<code>/explicador/</code>, <code>/explicador/4-voto.html</code>) and «Posso votar?» (<code>vota-tu-primeira.ts</code>). <b>Jogar</b>: Funil, Cartas, Às cegas (random order per visit), A dois (<code>?jogo=duo</code>, <code>start:duo</code>), the caderneta and «O meu registo». The Funil no longer has a journey door; its journey mode is not reachable.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-hub.ts:9"
   },
   {
-   "id": "door",
+   "id": "cover",
    "type": "ui",
    "lane": "fun",
    "row": 0,
-   "t": "door()",
-   "s": "front door · no step number",
-   "tip": "<p>First screen of the journey (<code>F.step = 'door'</code>, <code>F.journey = true</code>). Its button is <code>go-start</code>, which moves to <code>themes</code>. The step bar shows nothing yet.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:203"
+   "t": "cover()",
+   "s": "one per chapter",
+   "tip": "<p>Each chapter opens on a cover: the big chapter number, the timeline, a one-line takeaway of the previous chapter (<code>takeaway()</code>) and, from chapter 3 on, the map (<code>radar</code>). Button <code>p-go</code> calls <code>startChapter()</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:187"
   },
   {
    "id": "themes",
    "type": "ui",
    "lane": "fun",
    "row": 1,
-   "t": "themes() · \"1 de 6\"",
-   "s": "pick up to 3 themes",
-   "tip": "<p>Tiles <code>data-act=\"theme\"</code>; <code>go-swipe</code> deals the first cards from the chosen themes. No scoring here.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:122"
+   "t": "temas() · chapter 1",
+   "s": "O que te preocupa",
+   "tip": "<p>Up to 3 themes plus «Isto afeta-te?» (reorders cards only; never stored or sent). No scoring. Step event <code>step:p-temas</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:199"
   },
   {
-   "id": "swipe",
+   "id": "cards",
    "type": "ui",
    "lane": "fun",
    "row": 2,
-   "t": "swipe · \"2 de 6\"",
-   "s": "cards: agree · disagree · não sei",
-   "tip": "<p>Each answer is an <code>Answered</code> pushed to <code>F.ans</code>. After the last card <code>afterSwipe()</code> asks <code>shortlist</code>; on a tie it may add a tie-break card (at most twice). <code>more-cards</code> comes back here from the proof.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:360"
+   "t": "cartas() · chapter 2",
+   "s": "10 real laws",
+   "tip": "<p>The first 3 fixed, then adaptive; the author is secret. Each answer goes to <code>P.ans</code> and to the voting record with <code>via: percurso</code>. The back of a card shows how many of the 10 parties voted like you as anonymous neutral dots (<code>blindBack</code>). Step event <code>step:p-cartas</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:220"
   },
   {
-   "id": "d1",
+   "id": "duels",
    "type": "ui",
    "lane": "fun",
    "row": 3,
-   "t": "d1 · \"3 de 6\"",
-   "s": "who made the funnel (top 5)",
-   "tip": "<p><code>F.top</code> is the shortlist plus any tied parties. Shows <code>rankBox</code> and the tie note. Button: <code>go-lines</code> (or <code>go-d2</code> after <code>more-cards</code>, labelled \"Ver quem cruzou as minhas linhas\").</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:337"
+   "t": "duelos() · chapter 3",
+   "s": "4 duels",
+   "tip": "<p>Two real laws of different authors that split the parties closest to you in opposite directions (<code>buildDuels</code>); «Só uma pode passar». «Nenhuma / não sei» does not count. Duels are <b>not</b> written to the record. Step event <code>step:p-duelos</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:226"
   },
   {
    "id": "lines",
    "type": "ui",
    "lane": "fun",
    "row": 4,
-   "t": "startLines · \"4 de 6\"",
-   "s": "red lines: tem de passar / não pode",
-   "tip": "<p><code>startLines()</code> picks 8 laws that split the funnel. <code>mark</code> stores <code>F.marks[id] = 'F' | 'C'</code>; at least <code>MIN_LINES</code> are needed for <code>go-d2</code>.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:352"
+   "t": "linhas() · chapter 4",
+   "s": "8 red-line laws",
+   "tip": "<p><code>buildLines()</code> picks 8 laws that split the top 5 of the map (<code>shortlistOf</code>). Mark 3 to 5; not skippable. <code>step:p-linhas</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:239"
   },
   {
-   "id": "d2",
+   "id": "reveal",
    "type": "ui",
    "lane": "fun",
    "row": 5,
-   "t": "d2 · \"4 de 6\"",
-   "s": "who crossed fewest lines",
-   "tip": "<p><code>go-d2</code> keeps the parties with the fewest crossed lines (<code>F.fin</code>) and drops the rest (<code>F.out</code>). With a single survivor there is no final. After <code>more-cards</code> the flow goes <b>straight to go-d2</b>: red lines are kept, only new cards are added.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:402"
+   "t": "revelar() · first screen of chapter 6",
+   "s": "Tirar as tarjas",
+   "tip": "<p>The anonymous dots on the map flip to party names and colours one by one, furthest first (<code>unmask</code>); then «Sem saberes, concordaste com propostas de…» / «E disseste não a propostas de…», counted by author (<code>authorsOf</code>), and who crossed your lines. Shown inside the dossier chapter (<code>dosIn</code> false); <code>step:p-dossie</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:252"
   },
   {
    "id": "final",
    "type": "ui",
    "lane": "fun",
    "row": 6,
-   "t": "final · \"5 de 6\"",
-   "s": "face-offs between finalists",
-   "tip": "<p><code>go-final</code> deals laws on which the finalists split; each <code>FinalAns</code> goes to <code>F.fans</code>. <code>endFinal()</code> sets the next step to <code>disagree</code> in a journey, <code>result</code> otherwise.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:407"
+   "t": "final() · chapter 6",
+   "s": "A final",
+   "tip": "<p>Cards that split the parties that crossed fewest lines; same rules as the Funil final. Skipped when only one party is left. Answers go to the record (<code>via: percurso</code>). <code>step:p-final</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:268"
   },
   {
-   "id": "dis",
+   "id": "boletim",
    "type": "ui",
    "lane": "fun",
    "row": 7,
-   "t": "disagree · \"6 de 6\"",
-   "s": "\"Onde discordaste\"",
-   "tip": "<p>Journey-only step, between the final and the result: for the leader(s) up to three real laws where your answer differed from their vote. Button <code>go-result</code>.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:217"
-  },
-  {
-   "id": "res",
-   "type": "ui",
-   "lane": "fun",
-   "row": 8,
-   "t": "result + .prova",
-   "s": "proof block · \"6 de 6\"",
-   "tip": "<p><code>prova(fs)</code> renders <code>.prova</code>: \"Em N leis reais desta legislatura, X votou como eu em M\", plus <code>more-cards</code> (\"Mais 10 cartas\", shown while <code>F.extra &lt; 2</code>), share, <code>home</code> (\"Jogar outro jogo\") and <code>restart</code>. Entering <code>result</code> sends <code>finish:percurso</code>.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:230",
+   "t": "boletim() · chapter 7",
+   "s": "O teu boletim",
+   "tip": "<p>The result with a proof strip; «Certeza» as a path of five dots (the party each instrument led with); a practice ballot in the vote file's party order, one box per party where the reader draws an X (<code>x</code>, never stored), a hideable margin cheat-sheet (<code>cab</code>: pooled %, ✕ red lines crossed) and «Dobrar e meter na urna» (<code>cast</code>: the paper folds into the box); «Onde X votou contra ti»; the «Os teus deputados» fold; «Antes do dia» (Posso votar? / Como se vota); the three end buttons Partilhar o jogo / Jogar outro jogo / Jogar outra vez; JSON download; a link to «O meu registo». Entering it sends <code>step:p-boletim</code> and <code>finish:percurso-&lt;5|10|15|20|mais&gt;</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:277",
    "end": true
   },
   {
    "id": "s1",
    "type": "cs",
    "lane": "sc",
-   "row": 3,
-   "t": "pts · scoreOf · rankOf · shortlist",
-   "s": "swipe → d1",
-   "tip": "<p>Pure functions. <code>pts</code> gives 2 for the same position, 1 when one side is abstaining, 0 otherwise, <code>null</code> for \"não sei\". <code>scoreOf</code> and <code>rankOf</code> aggregate per party; <code>shortlist</code> returns the top <code>FUNNEL</code> (5) plus ties.</p>",
-   "src": "web/src/app/features/vota-tu/scoring.ts:20"
+   "row": 2,
+   "t": "duelPts · duelScoreOf · pooledOf",
+   "s": "cards + duels → map",
+   "tip": "<p><code>duelPts</code>: 2 if the party voted better on the law you picked than on the other, 1 if the same on both, 0 if it preferred the other, <code>null</code> for «Nenhuma / não sei». <code>pooledOf</code> sums cards and duels (each worth up to 2 points, no other weight); the map distance is 100 − the pooled %.</p>",
+   "src": "web/src/app/features/vota-tu/scoring.ts:149"
   },
   {
    "id": "s2",
    "type": "cs",
    "lane": "sc",
    "row": 4,
-   "t": "crossedOn · crosses · survivors",
-   "s": "lines → d2",
-   "tip": "<p><code>crossedOn</code> tells if a party's vote crossed one red line; <code>crosses</code> counts them; <code>survivors</code> are the funnel parties left after the lines.</p>",
-   "src": "web/src/app/features/vota-tu/scoring.ts:48"
+   "t": "shortlistOf · nearTop",
+   "s": "top 5 of the map",
+   "tip": "<p><code>shortlistOf</code> returns the top 5 of the pooled score plus ties (used for the red lines); <code>nearTop</code> tells whether a party is within 5 points of the best.</p>",
+   "src": "web/src/app/features/vota-tu/scoring.ts:166"
   },
   {
    "id": "s3",
    "type": "cs",
    "lane": "sc",
-   "row": 6,
-   "t": "finalState",
-   "s": "final",
-   "tip": "<p>Returns <code>{ w, sorted, leaders, winner }</code> from the finalists, the face-off items and your answers. Decides when the final is over.</p>",
-   "src": "web/src/app/features/vota-tu/scoring.ts:74"
+   "row": 5,
+   "t": "authorsOf",
+   "s": "who proposed what you agreed with",
+   "tip": "<p>Counts the authors of the laws you said yes (or no) to, cards and duels together, for chapter 5.</p>",
+   "src": "web/src/app/features/vota-tu/scoring.ts:192"
   },
   {
    "id": "s4",
    "type": "cs",
    "lane": "sc",
    "row": 7,
-   "t": "disagreements",
-   "s": "disagree",
-   "tip": "<p>Your answers that the party voted against, as <code>Answered</code> rows with the law.</p>",
-   "src": "web/src/app/features/vota-tu/scoring.ts:81"
-  },
-  {
-   "id": "s5",
-   "type": "cs",
-   "lane": "sc",
-   "row": 8,
-   "t": "provaCounts",
-   "s": "proof",
-   "tip": "<p>Returns <code>{ n, m }</code>: laws where you and the party both have a position, and in how many it matched. These are the numbers in the proof sentence. All of <code>scoring.ts</code> is covered by <code>tools/test/vota-tu-scoring.test.mjs</code>.</p>",
-   "src": "web/src/app/features/vota-tu/scoring.ts:86"
+   "t": "certaintyOf · RULE_CERTEZA",
+   "s": "«Certeza»",
+   "tip": "<p>Four checks: Cartas (result within 5 points of the best, cards only; needs ≥4 answers, <code>MIN_CARDS</code>), Duelos (the same, duels only; needs ≥3 counted duels, <code>MIN_DUELS</code>), Linhas (the result crossed none) and Final (there was a winner). Firme = all measured agree; Boa = one disagrees; Dividida = two or more disagree, or a tied final; Pouca = fewer than 3 measured. All of <code>scoring.ts</code> is covered by <code>tools/test/vota-tu-scoring.test.mjs</code>.</p>",
+   "src": "web/src/app/features/vota-tu/scoring.ts:185"
   },
   {
    "id": "ana",
@@ -505,158 +487,124 @@ const FLOW = {
    "row": 4,
    "t": "worker/lib.mjs · GAME",
    "s": "/api/event",
-   "tip": "<p>Accepts a <code>game</code> event only if <code>g</code> matches <code>/^(start|step|finish|share|again):[a-z0-9-]{1,24}$/</code>; otherwise answers 204 and stores nothing. Written to Analytics Engine as the event name plus the day.</p>",
+   "tip": "<p>Accepts a <code>game</code> event only if <code>g</code> matches the <code>GAME</code> regex: <code>start|share|again:percurso</code>, <code>finish:percurso[-5|10|15|20|mais]</code> and <code>step:p-temas|p-cartas|p-duelos|p-iniciativa|p-linhas|p-dossie|p-final|p-boletim</code> (one per chapter, no answers); otherwise 204 and nothing stored.</p>",
    "src": "worker/lib.mjs:19"
   },
   {
    "id": "mem",
    "type": "other",
    "lane": "fun",
-   "row": 10,
-   "t": "F · FState (browser memory)",
-   "s": "answers, marks, finalists",
-   "tip": "<p>Answers, red lines and final answers live only in this object, in the page. No storage and no request carries them. Only the step name and the game name leave the browser: no answers, no parties, no scores.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-funil.ts:24",
+   "row": 9,
+   "t": "P · journey state (browser memory)",
+   "s": "answers, duels, marks, finalists",
+   "tip": "<p>Answers, duels, red lines and final answers live only in this object, in the page. Only the cards and final answers also go to the voting record in this browser (<code>via: percurso</code>), never sent. Only the step name and the game name leave the browser.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:30",
    "chip": "browser"
   }
  ],
  "edges": [
   [
    "mount",
-   "door",
-   "F = freshF(); journey = true",
+   "hub",
+   "/vota-tu",
    {
     "step": 1
    }
   ],
   [
-   "door",
-   "themes",
-   "go-start",
+   "hub",
+   "cover",
+   "Decidir · open percurso",
    {
     "step": 2
    }
   ],
   [
+   "cover",
    "themes",
-   "swipe",
-   "go-swipe · F.q",
+   "p-go · chapter 1",
    {
     "step": 3
    }
   ],
   [
-   "swipe",
-   "s1",
-   "F.ans → shortlist",
+   "themes",
+   "cards",
+   "p-go · chapter 2",
    {
     "step": 4
    }
   ],
   [
+   "cards",
    "s1",
-   "d1",
-   "F.top",
-   {
-    "step": 4
-   }
-  ],
-  [
-   "d1",
-   "lines",
-   "go-lines · startLines",
+   "answers → pooledOf",
    {
     "step": 5
    }
   ],
   [
-   "lines",
-   "s2",
-   "F.marks → crosses",
+   "s1",
+   "duels",
+   "chapter 3",
    {
     "step": 6
    }
   ],
   [
+   "duels",
    "s2",
-   "d2",
-   "F.fin · F.out",
+   "duels → pooledOf → shortlistOf",
    {
     "step": 7
    }
   ],
   [
-   "d2",
-   "final",
-   "go-final",
+   "s2",
+   "lines",
+   "chapter 4",
    {
     "step": 8
    }
   ],
   [
-   "final",
-   "s3",
-   "F.fans → finalState",
+   "lines",
+   "reveal",
+   "chapter 5",
    {
     "step": 9
    }
   ],
   [
+   "reveal",
    "s3",
-   "dis",
-   "winner · leaders",
+   "authorsOf",
+   {
+    "step": 9
+   }
+  ],
+  [
+   "reveal",
+   "final",
+   "chapter 6 (skipped if one party is left)",
    {
     "step": 10
    }
   ],
   [
-   "dis",
-   "s4",
-   "F.ans → disagreements",
+   "final",
+   "boletim",
+   "chapter 7",
    {
     "step": 11
    }
   ],
   [
-   "dis",
-   "res",
-   "go-result",
+   "boletim",
+   "s4",
+   "certaintyOf",
    {
     "step": 12
-   }
-  ],
-  [
-   "res",
-   "s5",
-   "provaCounts · survivors",
-   {
-    "step": 12
-   }
-  ],
-  [
-   "res",
-   "swipe",
-   "more-cards (≤ 2): +10 cards, then go-d2",
-   {
-    "step": 13,
-    "note": "Back to swipe with 10 new cards; red lines are kept and the flow then jumps to go-d2, never back through the lines screen."
-   }
-  ],
-  [
-   "res",
-   "click",
-   "data-act=\"home\"",
-   {
-    "step": 14,
-    "note": "Leaves the journey for the hub."
-   }
-  ],
-  [
-   "click",
-   "hub",
-   "go('hub')",
-   {
-    "step": 14
    }
   ],
   [
@@ -680,17 +628,17 @@ const FLOW = {
    }
   ],
   [
-   "swipe",
+   "cover",
    "ana",
-   "step:swipe",
+   "step:p-<chapter>",
    {
     "async": true
    }
   ],
   [
-   "res",
+   "boletim",
    "ana",
-   "finish:percurso",
+   "finish:percurso-<bucket>",
    {
     "async": true
    }
@@ -705,8 +653,8 @@ const FLOW = {
   ],
   [
    "mem",
-   "swipe",
-   "F.ans stays here",
+   "cards",
+   "P.ans stays here",
    {}
   ]
  ],

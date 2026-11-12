@@ -83,6 +83,21 @@ function markDown(host) {
   fs.writeFileSync(downMark(host), String(Date.now()));
 }
 
+// When GitHub's runners are refused (ECONNREFUSED), the same page is asked through relay/ (a Cloudflare Worker, other IPs).
+// Used only after a direct connection failed, and only when RELAY_URL and RELAY_TOKEN are set (the daily job sets them).
+async function viaRelay(url) {
+  const { RELAY_URL, RELAY_TOKEN } = process.env;
+  if (!RELAY_URL || !RELAY_TOKEN) return null;
+  try {
+    const res = await fetch(`${RELAY_URL}?url=${encodeURIComponent(url)}`, { headers: { 'x-relay-token': RELAY_TOKEN }, signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });
+    if (!res.ok) { console.log(`↻ relay: HTTP ${res.status} for ${url}`); return null; }
+    const buf = Buffer.from(await res.arrayBuffer());
+    buf.contentType = res.headers.get('content-type');
+    console.log(`↻ ${url}: refused directly, read through the relay`);
+    return buf;
+  } catch (e) { console.log(`↻ relay: ${e.cause?.code ?? e.message} for ${url}`); return null; }
+}
+
 /** Fetch with a browser-like user agent (some parlamento.pt pages return less without one), a timeout, two retries on an HTTP error and four on a failed connection. */
 export async function download(url) {
   const cached = CACHE_DIR && path.join(CACHE_DIR, sha256(url));
@@ -253,7 +268,7 @@ export async function fetchArDataset(page, id, name) {
 // A fresh machine (the daily job) has no raw/: the step then fails and run.mjs keeps its published data, as for any failed step.
 // One version per run: once a script falls back for a source, a mark in VP_CACHE_DIR makes every later script asking for
 // it use the same copy without trying the site (votes.json and parties.json must cite the same Informação Base, or
-// summary.mjs stops). tools/run.mjs reads the marks to report them; the daily job's 13:00 run asks the site again.
+// summary.mjs stops). tools/run.mjs reads the marks to report them; the next day's run asks the site again.
 let publishedReceipts = null; // source id → every receipt the published data carries for it
 function publishedReceipt(id) {
   if (!publishedReceipts) {
@@ -315,7 +330,7 @@ export async function fetchOrKept(id, get) {
   const copy = await lastCopy(id);
   if (!copy) throw err ?? unreachable(new Error(`${id}: an earlier script of this run read its last copy, which is no longer readable`));
   markKept(id, copy.receipt);
-  console.log(`::warning title=Last copy: ${id}::${err ? `${err.cause?.code ?? err.message}. ` : 'Same copy as an earlier script of this run. '}${id} is read from its copy downloaded ${copy.receipt.fetchedAt}; the 13:00 run asks the site again.`);
+  console.log(`::warning title=Last copy: ${id}::${err ? `${err.cause?.code ?? err.message}. ` : 'Same copy as an earlier script of this run. '}${id} is read from its copy downloaded ${copy.receipt.fetchedAt}; the next day's run asks the site again.`);
   return { ...copy, kept: true };
 }
 

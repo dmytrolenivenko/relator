@@ -135,3 +135,120 @@ export function countsAgainst(parties: string[], answers: Answered[], kind: 'wan
   return parties.map((p, i) => ({ p, i, n: answers.filter(x => x.a === a && x.law.res === res && x.law.pos[p] === pos).length }))
     .filter(x => x.n > 0).sort((x, y) => y.n - x.n || x.i - y.i).slice(0, 3).map(({ p, n }) => ({ p, n }));
 }
+
+/* ---------- O teu percurso (vota-tu-percurso.ts): duels, the pooled count, the shortlist from any score, and «Certeza» ---------- */
+
+/** A duel: two real laws, authors hidden; the reader picks the one they would rather see pass. */
+export interface Duel { a: Law; b: Law; pick: 'a' | 'b' | null }
+const RANK = { F: 2, A: 1, C: 0 } as const;
+/**
+ * One duel against one party, on the cards' 2 / 1 / 0 scale: the party voted better on the law you picked than on the other
+ * (a favor over abstenção or contra, abstenção over contra) = 2, the same on both = 1, better on the other = 0.
+ * Nothing to count (null) without a pick, or when the party has no clear position on either law.
+ */
+export function duelPts(d: Duel, party: string): 0 | 1 | 2 | null {
+  if (!d.pick) return null;
+  const x = (d.pick === 'a' ? d.a : d.b).pos[party], y = (d.pick === 'a' ? d.b : d.a).pos[party];
+  if (!has(x) || !has(y)) return null;
+  return RANK[x] > RANK[y] ? 2 : RANK[x] === RANK[y] ? 1 : 0;
+}
+const tally = (parties: string[], count: (p: string) => { s: number; m: number }): Record<string, Score> =>
+  Object.fromEntries(parties.map(p => { const { s, m } = count(p); return [p, { s, m, pct: m ? Math.round(100 * s / m) : null }]; }));
+export function duelScoreOf(parties: string[], duels: Duel[]): Record<string, Score> {
+  return tally(parties, p => duels.reduce((t, d) => { const v = duelPts(d, p); return v === null ? t : { s: t.s + v, m: t.m + 2 }; }, { s: 0, m: 0 }));
+}
+/** Everything the journey counted on one scale: each card answer and each duel is worth up to 2 points per party, no other weight. */
+export function pooledOf(parties: string[], answers: Answered[], duels: Duel[]): Record<string, Score> {
+  const c = scoreOf(parties, answers), d = duelScoreOf(parties, duels);
+  return tally(parties, p => ({ s: c[p].s + d[p].s, m: c[p].m + d[p].m }));
+}
+/** shortlist() for any score table: the top `funnel` by pct, plus everyone tied with the last of them. Parties with nothing counted are left out. */
+export function shortlistOf(parties: string[], sc: Record<string, Score>, funnel = FUNNEL): string[] {
+  const r = parties.map((p, i) => ({ p, i, pct: sc[p]?.pct ?? null })).filter(x => x.pct !== null).sort((a, b) => (b.pct as number) - (a.pct as number) || a.i - b.i);
+  if (r.length <= funnel) return r.map(x => x.p);
+  const cut = r[funnel - 1].pct as number;
+  return r.filter(x => (x.pct as number) >= cut).map(x => x.p);
+}
+/**
+ * The funnel's filter after the cards and after the duels: the top `n` of `parties` by pct plus everyone tied with the last of
+ * them. With fewer than 3 parties measured (every answer was «não sei», say) nobody is filtered out: there is nothing to go on.
+ */
+export function keepTop(parties: string[], sc: Record<string, Score>, n: number): string[] {
+  return parties.filter(p => sc[p]?.pct != null).length < 3 ? [...parties] : shortlistOf(parties, sc, n);
+}
+/**
+ * After the red lines, the `n` parties that go to the dossier: the ones that voted against the fewest of the reader's lines,
+ * then the most points (the cards and duels together), then file order. Always `n` while `n` parties are left.
+ */
+export function finalistsOf(alive: string[], lines: Line[], sc: Record<string, Score>, n = 3): string[] {
+  return alive.map((p, i) => ({ p, i, x: crosses(lines, p), pct: sc[p]?.pct ?? -1 }))
+    .sort((a, b) => a.x - b.x || b.pct - a.pct || a.i - b.i).slice(0, n).map(x => x.p);
+}
+/** True when `party` is within MIN_LEAD points of the best pct in the table (the first itself included); null when it cannot be measured. */
+export function nearTop(sc: Record<string, Score>, party: string): boolean | null {
+  const v = sc[party]?.pct, best = Math.max(...Object.values(sc).map(x => x.pct ?? -1));
+  return v === null || v === undefined || best < 0 ? null : best - v <= MIN_LEAD;
+}
+
+/** The four checks behind «Certeza», each true (agrees with the result), false (does not) or null (not measured). */
+export interface Checks { cartas: boolean | null; duelos: boolean | null; linhas: boolean | null; final: boolean | null }
+export type Certainty = 'firme' | 'boa' | 'dividida' | 'pouca';
+/** The minimum the instruments need before they say anything: card answers and counted duels. */
+export const MIN_CARDS = 4, MIN_DUELS = 3;
+export const RULE_CERTEZA = 'A certeza não é uma nota ao partido: diz se os teus instrumentos apontam para o mesmo resultado. São quatro: as Cartas (o resultado está a 5 pontos ou menos do primeiro, contando só as cartas), os Duelos (o mesmo, contando só os duelos), as Linhas vermelhas (o resultado não cruzou nenhuma) e a Final (houve um vencedor). Firme: todos os que mediram concordam. Boa: só um não concorda. Dividida: dois ou mais não concordam, ou a final ficou empatada. Pouca: menos de três instrumentos mediram (menos de 4 cartas respondidas ou menos de 3 duelos que contem).';
+/** «Certeza»: how many measured instruments agree with the result. A tied final is always «dividida». */
+export function certaintyOf(c: Checks, tie: boolean): { level: Certainty; agree: number; measured: number } {
+  const v = [c.cartas, c.duelos, c.linhas, c.final], measured = v.filter(x => x !== null).length, agree = v.filter(x => x === true).length;
+  const level: Certainty = tie ? 'dividida' : measured < 3 ? 'pouca' : agree === measured ? 'firme' : measured - agree === 1 ? 'boa' : 'dividida';
+  return { level, agree, measured };
+}
+
+/** «Sem saberes»: who proposed the laws you agreed with (cards answered «concordo», duels won), counted by author as the file names them. */
+export function authorsOf(answers: Answered[], duels: Duel[], kind: 'yes' | 'no'): { auth: string; n: number }[] {
+  const laws = [
+    ...answers.filter(x => x.a === (kind === 'yes' ? 'F' : 'C')).map(x => x.law),
+    ...duels.filter(d => d.pick).map(d => (d.pick === 'a') === (kind === 'yes') ? d.a : d.b)
+  ];
+  const n = new Map<string, number>();
+  for (const l of laws) for (const a of l.auth.split(', ')) n.set(a, (n.get(a) ?? 0) + 1);
+  return [...n].map(([auth, k]) => ({ auth, n: k })).sort((x, y) => y.n - x.n || x.auth.localeCompare(y.auth));
+}
+
+/* ---------- Ranked themes, importance, the per-theme result and «Porque te puxou» ---------- */
+
+/** The cards of the journey are shared among the picked themes by rank: with two themes 3 : 2, with three 2 : 1 : 1 (12 cards = 6 / 3 / 3). */
+const THEME_WEIGHTS: number[][] = [[1], [3, 2], [2, 1, 1]];
+export function cardQuotas(nThemes: number, total: number): number[] {
+  const w = THEME_WEIGHTS[Math.min(Math.max(nThemes, 1), 3) - 1], sum = w.reduce((a, b) => a + b, 0);
+  const raw = w.map(x => total * x / sum), q = raw.map(Math.floor);
+  let left = total - q.reduce((a, b) => a + b, 0);
+  // Largest remainder first; on a tie the higher ranked theme.
+  raw.map((r, i) => ({ i, f: r - Math.floor(r) })).sort((a, b) => b.f - a.f || a.i - b.i).forEach(x => { if (left > 0) { q[x.i]++; left--; } });
+  return q;
+}
+/** Which theme (index, 0 = the biggest) gets the next card: the one furthest below its quota; a tie goes to the higher ranked. -1 when every quota is met. */
+export function themeBehind(quotas: number[], counts: number[]): number {
+  let best = -1, gap = 0;
+  quotas.forEach((q, i) => { const g = q - (counts[i] ?? 0); if (g > gap) { gap = g; best = i; } });
+  return best;
+}
+
+/** A card answered with «Importa-me muito» counts double (Answered.double); at most this many per journey, so not everything is «very important». */
+export const MAX_IMPORTANT = 3;
+
+/** The fewest counted answers in a theme before the game says who led it. */
+export const MIN_THEME = 3;
+export interface ThemeRow { key: string; n: number; sc: Record<string, Score>; leaders: string[]; measured: boolean }
+/** The result theme by theme: each picked theme scored on its own cards (and final cards) only, so a party strong overall and weak on your first theme shows. */
+export function themeBreakdown(parties: string[], answers: Answered[], themes: { key: string; has: (l: Law) => boolean }[]): ThemeRow[] {
+  return themes.map(t => {
+    const mine = answers.filter(x => t.has(x.law)), n = mine.filter(x => x.a !== 'skip').length, sc = scoreOf(parties, mine), measured = n >= MIN_THEME;
+    return { key: t.key, n, sc, measured, leaders: measured ? shortlistOf(parties, sc, 1) : [] };
+  });
+}
+
+/** The cards where `party` voted like the reader (2 points): the ones marked important first, then the newest. The other half of `disagreements`. */
+export function agreements(party: string, answers: Answered[]): Answered[] {
+  return answers.filter(x => x.a !== 'skip' && pts(x.a, x.law.pos[party]) === 2)
+    .sort((a, b) => Number(!!b.double) - Number(!!a.double) || b.law.date.localeCompare(a.law.date) || b.law.id.localeCompare(a.law.id));
+}

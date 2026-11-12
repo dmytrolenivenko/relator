@@ -185,3 +185,103 @@ test('countsAgainst: the reader abstaining or skipping never counts', () => {
   assert.deepEqual(S.countsAgainst(['A', 'B'], ans, 'unwanted'), []);
   assert.deepEqual(S.countsAgainst(['A', 'B'], ans, 'wanted'), []);
 });
+
+/* ---------- O teu percurso ---------- */
+const { duelPts, duelScoreOf, pooledOf, shortlistOf, nearTop, certaintyOf, authorsOf } = S;
+const duel = (a, b, pick) => ({ a, b, pick });
+
+test('duelPts: preferred the same law = 2, same on both = 1, preferred the other = 0', () => {
+  const x = law('x', { A: 'F', B: 'A', C: 'C', D: 'F', E: 'C' }), y = law('y', { A: 'C', B: 'C', C: 'F', D: 'F', E: 'A' });
+  const d = duel(x, y, 'a');
+  assert.equal(duelPts(d, 'A'), 2); // F over C
+  assert.equal(duelPts(d, 'B'), 2); // abstenção over contra
+  assert.equal(duelPts(d, 'C'), 0); // preferred the other
+  assert.equal(duelPts(d, 'D'), 1); // the same on both
+  assert.equal(duelPts(d, 'E'), 0); // contra here, abstenção there
+  assert.equal(duelPts(duel(x, y, 'b'), 'C'), 2); // the pick decides which side is "yours"
+});
+
+test('duelPts: no pick, or no clear position on either law, counts nothing', () => {
+  const x = law('x', { A: 'F', B: 'X' }), y = law('y', { A: 'C', B: 'C' });
+  assert.equal(duelPts(duel(x, y, null), 'A'), null);
+  assert.equal(duelPts(duel(x, y, 'a'), 'B'), null);
+  assert.equal(duelPts(duel(x, y, 'a'), 'Z'), null);
+});
+
+test('pooledOf: cards and duels add up on the same 2-point scale, no other weight', () => {
+  const c = { law: law('c', { A: 'F', B: 'C' }), a: 'F' };
+  const d = duel(law('x', { A: 'C', B: 'F' }), law('y', { A: 'F', B: 'C' }), 'a');
+  assert.deepEqual(duelScoreOf(['A', 'B'], [d]).B, { s: 2, m: 2, pct: 100 });
+  const p = pooledOf(['A', 'B'], [c], [d]);
+  assert.deepEqual(p.A, { s: 2, m: 4, pct: 50 });
+  assert.deepEqual(p.B, { s: 2, m: 4, pct: 50 });
+});
+
+test('shortlistOf: top n plus everyone tied with the last, unmeasured parties out', () => {
+  const sc = (pcts) => Object.fromEntries(pcts.map((v, i) => [P[i], { s: 0, m: v === null ? 0 : 1, pct: v }]));
+  assert.deepEqual(shortlistOf(P, sc([90, 80, 70, 60, 50, 40, 30]), 5), ['A', 'B', 'C', 'D', 'E']);
+  assert.deepEqual(shortlistOf(P, sc([90, 80, 70, 60, 50, 50, 30]), 5), ['A', 'B', 'C', 'D', 'E', 'F']);
+  assert.deepEqual(shortlistOf(P, sc([90, null, 70, null, null, null, null]), 5), ['A', 'C']);
+});
+
+test('nearTop: within 5 points of the best counts as agreeing; null when not measured', () => {
+  const sc = { A: { s: 0, m: 1, pct: 70 }, B: { s: 0, m: 1, pct: 65 }, C: { s: 0, m: 1, pct: 64 }, D: { s: 0, m: 0, pct: null } };
+  assert.equal(nearTop(sc, 'A'), true); assert.equal(nearTop(sc, 'B'), true);
+  assert.equal(nearTop(sc, 'C'), false); assert.equal(nearTop(sc, 'D'), null);
+});
+
+test('certaintyOf: firme / boa / dividida / pouca, and a tied final is always dividida', () => {
+  const c = (cartas, duelos, linhas, final) => ({ cartas, duelos, linhas, final });
+  assert.equal(certaintyOf(c(true, true, true, true), false).level, 'firme');
+  assert.equal(certaintyOf(c(true, false, true, true), false).level, 'boa');
+  assert.equal(certaintyOf(c(false, false, true, true), false).level, 'dividida');
+  assert.equal(certaintyOf(c(true, null, null, true), false).level, 'pouca');
+  assert.equal(certaintyOf(c(true, null, true, true), false).level, 'firme');
+  assert.equal(certaintyOf(c(true, true, true, true), true).level, 'dividida');
+});
+
+test('authorsOf: who wrote what you agreed with (cards «concordo» and duels won), co-authors counted each', () => {
+  const ans = [{ law: { ...law('1', {}), auth: 'PS' }, a: 'F' }, { law: { ...law('2', {}), auth: 'CH' }, a: 'C' }, { law: { ...law('3', {}), auth: 'PS, L' }, a: 'F' }];
+  const d = [duel({ ...law('4', {}), auth: 'IL' }, { ...law('5', {}), auth: 'CH' }, 'a')];
+  assert.deepEqual(authorsOf(ans, d, 'yes'), [{ auth: 'PS', n: 2 }, { auth: 'IL', n: 1 }, { auth: 'L', n: 1 }]);
+  assert.deepEqual(authorsOf(ans, d, 'no'), [{ auth: 'CH', n: 2 }]);
+});
+
+test('cardQuotas: 12 cards shared by theme rank — 12 / 7 5 / 6 3 3, always the whole total', () => {
+  assert.deepEqual(S.cardQuotas(1, 12), [12]);
+  assert.deepEqual(S.cardQuotas(2, 12), [7, 5]);
+  assert.deepEqual(S.cardQuotas(3, 12), [6, 3, 3]);
+  for (const n of [1, 2, 3]) for (const t of [7, 9, 10, 12, 13]) assert.equal(S.cardQuotas(n, t).reduce((a, b) => a + b, 0), t);
+});
+
+test('themeBehind: the theme furthest below its quota; the higher ranked on a tie; -1 when all met', () => {
+  assert.equal(S.themeBehind([6, 3, 3], [0, 0, 0]), 0);
+  assert.equal(S.themeBehind([6, 3, 3], [4, 0, 0]), 1);
+  assert.equal(S.themeBehind([6, 3, 3], [6, 3, 2]), 2);
+  assert.equal(S.themeBehind([6, 3, 3], [6, 3, 3]), -1);
+});
+
+test('themeBreakdown: each theme scored on its own cards; no leader under MIN_THEME answers', () => {
+  const t1 = (id, v) => ({ ...all(id, v), theme: 'x' }), t2 = (id, v) => ({ ...all(id, v), theme: 'y' });
+  const ans = [
+    ...[1, 2, 3].map(k => ({ law: t1('a' + k, ['F', 'C']), a: 'F' })),   // theme x: A agrees, B opposes
+    ...[1, 2].map(k => ({ law: t2('b' + k, ['C', 'F']), a: 'F' }))       // theme y: only 2 answers
+  ];
+  const [x, y] = S.themeBreakdown(['A', 'B'], ans, [{ key: 'x', has: l => l.theme === 'x' }, { key: 'y', has: l => l.theme === 'y' }]);
+  assert.equal(x.n, 3); assert.equal(x.measured, true); assert.deepEqual(x.leaders, ['A']); assert.equal(x.sc.A.pct, 100); assert.equal(x.sc.B.pct, 0);
+  assert.equal(y.n, 2); assert.equal(y.measured, false); assert.deepEqual(y.leaders, []);
+});
+
+test('agreements: only 2-point cards, important ones first, then the newest', () => {
+  const l = (id, v, d) => all(id, v, d);
+  const ans = [
+    { law: l('old', ['F'], '2026-01-01'), a: 'F' }, { law: l('new', ['F'], '2026-03-01'), a: 'F' },
+    { law: l('imp', ['F'], '2026-02-01'), a: 'F', double: true }, { law: l('opp', ['C'], '2026-04-01'), a: 'F' }, { law: l('sk', ['F'], '2026-05-01'), a: 'skip' }
+  ];
+  assert.deepEqual(S.agreements('A', ans).map(x => x.law.id), ['imp', 'new', 'old']);
+});
+
+test('a card marked important counts double in the score', () => {
+  const sc = scoreOf(['A'], [{ law: all('1', ['F']), a: 'F', double: true }, { law: all('2', ['C']), a: 'F' }]);
+  assert.deepEqual(sc.A, { s: 4, m: 6, pct: 67 });
+});

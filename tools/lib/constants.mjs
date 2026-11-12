@@ -281,11 +281,17 @@ export const PORTAL_ELEITOR = {
 /** The questions the art reads, matched on their exact text: a reworded question may carry a changed fact, so the step stops. */
 export const PRIMEIRA_VEZ_QUESTIONS = {
   registo: { topic: 95, q: 'Sou cidadão português e resido em território nacional. O que devo fazer para me inscrever no recenseamento eleitoral?' },
+  mudeiMorada: { topic: 95, q: 'Mudei de residência. O que devo fazer para transferir o meu recenseamento?' },
   dezoito: { topic: 95, q: 'Posso votar se fizer 18 anos no dia da eleição?' },
   documentos: { topic: 108, q: 'Quais os documentos de que preciso para votar?' },
   semDocumento: { topic: 108, q: 'Não tenho documento de identificação. Posso votar?' },
   horario: { topic: 108, q: 'No dia da eleição, em que horário posso votar?' },
-  antecipado: { topic: 106, q: 'O que é o voto antecipado em mobilidade e onde se exerce?' }
+  antecipado: { topic: 106, q: 'O que é o voto antecipado em mobilidade e onde se exerce?' },
+  local: { topic: 108, q: 'Posso votar pela internet? E por sms?' },
+  assinalar: { topic: 108, q: 'Como assinalo o meu voto?' },
+  enganar: { topic: 108, q: 'Se me enganar a pôr a cruz no boletim o que devo fazer?' },
+  segredo: { topic: 108, q: 'Posso revelar o meu sentido de voto?' },
+  prioridade: { topic: 108, q: 'Quem tem prioridade nas filas para votar?' }
 };
 /** A card is a question that speaks to the voter (one of these whole words) and whose official answer starts with Sim or Não. */
 export const FIRST_PERSON_WORDS = ['posso', 'sou', 'estou', 'tenho', 'mudei', 'inscrevi-me', 'meu', 'minha', 'me'];
@@ -296,4 +302,14 @@ export const CARDS_DROP_SHARE = 1 / 3;
 /** «sétimo dia anterior»: read through this fixed map, never guessed; an unknown word stops the step. */
 export const ORDINALS = { primeiro: 1, segundo: 2, terceiro: 3, quarto: 4, quinto: 5, sexto: 6, 'sétimo': 7, oitavo: 8, nono: 9, 'décimo': 10 };
 export const PRIMEIRA_VEZ_LICENCE = 'Licença não indicada pela CNE: perguntas e respostas copiadas palavra por palavra, com a ligação à página';
+/** The CNE's «Esclarecimentos · Dia da eleição · Território nacional» (a PDF per election; Legislativas 2025 is the latest). */
+export const CNE_CADERNO = {
+  id: 'cne-caderno-dia-eleicao',
+  name: 'CNE · Esclarecimentos · Dia da eleição (território nacional)',
+  url: 'https://www.cne.pt/sites/default/files/dl/eleicoes/2025_ar/docs_apoio/2025_ar_caderno_esclarecimentos_dia_eleicao_tn.pdf'
+};
+/** The government's guide «Votar em eleições portuguesas» on gov.pt (plain HTML): the blank and the null vote, the early-vote letter and its day, the document. */
+export const GOV_GUIA = { id: 'gov-guia-votar', name: 'gov.pt · Votar em eleições portuguesas', url: 'https://www.gov.pt/pt/guias/votar' };
+export const GOV_LICENCE = 'Licença não indicada pelo gov.pt: texto copiado palavra por palavra, com a ligação à página';
+export const CADERNO_LICENCE = 'Licença não indicada pela CNE: texto copiado palavra por palavra, com a ligação ao documento';
 export const PORTAL_LICENCE = 'Licença não indicada pelo Portal do Eleitor: texto copiado palavra por palavra, com a ligação à página';

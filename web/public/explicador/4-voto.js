@@ -9,7 +9,7 @@ const isInt = (n, a, b) => Number.isInteger(n) && n >= a && n <= b;
 // the file read and checked, or null: a missing fact, an empty text or a number out of its range sends the part to its no-data ending
 function readFacts(D) {
   try {
-    const f = D && D.facts, need = ['registo', 'dezoito', 'verificar', 'documentos', 'semDocumento', 'horario', 'antecipado', 'antecipadoDatas'];
+    const f = D && D.facts, need = ['registo', 'dezoito', 'verificar', 'documentos', 'semDocumento', 'horario', 'antecipado', 'antecipadoDatas', 'local', 'assinalar', 'enganar', 'segredo', 'prioridade', 'omissao', 'acompanhado', 'mudeiMorada', 'votoNulo', 'votoBranco', 'cartaPedido', 'antecipadoDia', 'documentoDia'];
     if (!f || !Array.isArray(D.sources) || need.some(k => !f[k] || typeof f[k].text !== 'string' || !f[k].text.trim() || !f[k].src)) return null;
     const { abre, fecha } = f.horario.value || {}, { idade } = f.registo.value || {}, { dia, pedidoDe, pedidoAte } = f.antecipadoDatas.value || {};
     if (!isInt(abre, 0, 23) || !isInt(fecha, 1, 24) || fecha <= abre || !isInt(idade, 10, 25)) return null;
@@ -18,10 +18,13 @@ function readFacts(D) {
     // the fonte chip: the official text word for word, then who says it, where, and when it was read
     const chips = {};
     for (const k of need) { const s = D.sources.find(x => x.id === f[k].src.source); if (!s) return null;
-      chips[k] = [esc(f[k].text), `${esc(s.name)} · ${esc((f[k].url || s.url || '').replace(/^https?:\/\/(www\.)?/, ''))}` + (dateOf(s.fetchedAt) ? ` · Verificado a ${dateOf(s.fetchedAt)}` : '')]; }
+      chips[k] = [(f[k].q ? '<b>' + esc(f[k].q) + '</b><br>' : '') + esc(f[k].text).replace(/\n/g, '<br>'), `${esc(s.name)} · ${esc((f[k].url || s.url || '').replace(/^https?:\/\/(www\.)?/, ''))}` + (dateOf(s.fetchedAt) ? ` · Verificado a ${dateOf(s.fetchedAt)}` : '')]; }
     // the first sentence of the hours answer, word for word, for the step that is only about the opening
-    const first = f.horario.text.split(/(?<=.)s/)[0]; chips.horarioAbre = [esc(first), chips.horario[1]];
-    return { abre, fecha, idade, dia, pedidoDe, pedidoAte, chips };
+    const first = f.horario.text.split(/(?<=.)s/)[0]; chips.horarioAbre = ['<b>' + esc(f.horario.q) + '</b><br>' + esc(first), chips.horario[1]];
+    const m = /(\d+) anos/.exec(f.dezoito.text), maior = m && isInt(+m[1], 16, 21) ? +m[1] : null;
+    const v = f.verificar.text, site = /(?:www\.)?(recenseamento\.pt)/.exec(v)?.[1] || null, sms = /SMS gr[aá]tis para (\d{3,5})/.exec(v)?.[1] || null, smsFormat = /escrevendo RE espa[çc]o n[º.o]* de BI ou CC espa[çc]o Data de Nascimento/.test(v) && /AAAAMMDD/.test(v);
+    const votoSite = typeof f.antecipadoDia.value?.site === 'string' && /^[\w.-]+\.[a-z]{2,}$/i.test(f.antecipadoDia.value.site) ? f.antecipadoDia.value.site : null;
+    return { abre, fecha, idade, maior, site, sms, smsFormat, votoSite, dia, pedidoDe, pedidoAte, chips };
   } catch { return null; }
 }
 const F = (k, t = 'fonte') => ` <button class="fonte" data-f="${k}">${t}</button>`;
@@ -51,8 +54,8 @@ function buildNoData() {
 
 function buildStory(R) {
   Object.assign(FACTS, R.chips);
-  setup({ n: 4, name: 'Como se vota', phases: [['Já estás inscrito', '#FFF7DD', 'prop-card-file'], ['Leva um documento', '#EAF2FB', 'prop-card-id'],
-    ['A escola abre', '#EDF5EE', 'prop-clock'], ['A fila ainda conta', '#F6F0E4', 'prop-urn'], ['Não podes no domingo?', '#F1ECF8', 'prop-calendar']] });
+  setup({ n: 4, name: 'Como se vota', phases: [['Estás na lista', '#FFF7DD', 'prop-card-file'], ['Onde votas', '#FBEBE0', 'prop-pin'], ['Leva um documento', '#EAF2FB', 'prop-card-id'],
+    ['Vais votar', '#EDF5EE', 'prop-urn'], ['Chega a tempo', '#F6F0E4', 'prop-clock'], ['Não podes ir?', '#F1ECF8', 'prop-calendar']] });
   buildSets(R);
   Object.assign(cam, CAMS.casa);
   storyCasa(R);
@@ -76,6 +79,7 @@ const CAMS = {
   salaIn: focus(AT.sala - 315, 520, 2.2, 430), // the polling room, from its door
   salaDoor: focus(AT.sala - 315, 505, 3, 430), // the way out of it
   table: focus(3200, 525, 1.5, 440), cal: focus(AT.cal, 366, 1, 300), map: focus(AT.cal, 1470, .8, 400), booth: focus(3222, 525, 1.45, 440), urn: focus(3226, 522, 1.45, 440), // the banner whole, board and window out (Part 1's rule)
+  close: focus(3240, 345, 2, 430),         // the ballot, big, over the booth
   sala: focus(AT.sala, 470, 1.35, 410),   // the polling room (moves along it)
 };
 const DEV = {}; // the pieces the timeline needs, filled by buildSets
@@ -83,6 +87,8 @@ const camFr = (tl, from, to, at, d = 1.6, ease = 'power2.inOut') => fr(tl, cam, 
 const pose = (tl, u, id, at) => tl.set(u, { attr: { href: '#' + id } }, at);
 // the document a person carries: a group in the person's inner group (feet at 0,0), the card low on the right, a little tilted
 function heldCard(inner) { const g = el('g', {}, inner); A('prop-card-id', 24, -2, 18, { transform: 'rotate(-8 24 -2)' }, g); return g; } // beside the dot (x ±16), clear of its face
+// the ballot a person carries (the blank one the table hands over): same place as the document
+function heldBallot(inner) { const g = el('g', {}, inner); A('prop-ballot', 24, 4, 26, { transform: 'rotate(8 24 4)' }, g); return g; }
 // the camera pushes into a lit doorway, the screen whitens, the next place is shown, and the camera pulls back from ITS door.
 // from → door over `push` seconds from `at` (the caller moves the person into the light); to → pull over `pullD`. Returns the time the pull ends.
 function throughDoor(tl, at, from, door, to, pull, { push = 2, pullD = 1.3 } = {}) { const P = at + push;
@@ -111,6 +117,7 @@ function buildSets(R) {
   DEV.leafL = A('bld-school-door-l', sx + 132 * 1.25 + 17.5, FL - 10, 87.5, {}, rua); // each leaf: centred on itself, its foot on the opening's foot
   DEV.leafR = A('bld-school-door-r', sx + 160 * 1.25 + 17.5, FL - 10, 87.5, {}, rua);
   DEV.clk = SETS.clock(rua, { cx: AT.rua, cy: sy + 76 * 1.25, r: 26 });
+  DEV.pinS = A('prop-pin', AT.rua, 306, 34, {}, rua); gsap.set(DEV.pinS, { scale: 0, transformOrigin: '50% 100%' }); // the pin from the bubble at home, landing on the school
   DEV.H = { h: R.abre - 2 }; onTick(() => DEV.clk.set(DEV.H.h)); // the proxy the timeline tweens: the hour on the school's clock
   SETS.placeName(rua, 'ASSEMBLEIA DE VOTO', AT.rua, FL + 40, { size: 11 });
 
@@ -143,49 +150,79 @@ function storyCasa(R) {
   $('#defs').insertAdjacentHTML('beforeend', '<clipPath id="p4slot"><path clip-rule="evenodd" d="M-3000 -3000H6000V3000H-3000Z M75 468H145V900H75Z"/></clipPath>');
   const cardClip = el('g', { 'clip-path': 'url(#p4slot)' }, casa), card = el('g', {}, cardClip);
   const full = el('use', { href: '#prop-card-file', x: -18, y: 0, width: 36, height: 45.6, opacity: 0 }, card), ghost = el('use', { href: '#prop-card-file-ghost', x: -18, y: 0, width: 36, height: 45.6 }, card);
-  gsap.set(card, { x: 190, y: 498, scale: .3, opacity: 0 });
+  gsap.set(card, { x: 150, y: 480, scale: .3, opacity: 0 });
 
   // the documents on the table, and the two neighbours who come in at the door
   const docs = [['prop-card-licence', 266, 26], ['prop-card-id', 308, 28], ['prop-card-passport', 350, 34]].map(([id, x, h]) => { const g = el('g', {}, casa); A(id, x, 500, h, {}, g); gsap.set(g, { scale: 0, svgOrigin: `${x} 500` }); return { g, x }; });
   const nb = [['char-voter-a', 396, 560], ['char-voter-b', 438, 600]].map(([id, x, from]) => { const p = person(casa, id, 70, null, from, FL); gsap.set(p.pos, { opacity: 0 }); return { ...p, id, x, from }; });
   DEV.nb = nb;
 
-  /* ---- 1 · «Antes de votares, já estás na lista.»   2 · «No dia dos anos, o cartão fica completo.» */
+  // the thought «where do I vote?»: a bubble over the dot with the school in it and a pin that drops onto its roof
+  const bub = el('g', {}, casa);
+  el('rect', { x: 212, y: 402, width: 78, height: 64, rx: 18, fill: INK, opacity: .1 }, bub); el('rect', { x: 211, y: 399, width: 78, height: 64, rx: 18, fill: PAPER }, bub);
+  el('circle', { cx: 207, cy: 475, r: 5, fill: PAPER }, bub); el('circle', { cx: 199, cy: 486, r: 3.4, fill: PAPER }, bub);
+  A('bld-school', 250, 456, 36, {}, bub);
+  const pinB = A('prop-pin', 250, 428, 22, {}, bub); gsap.set(pinB, { y: -26, opacity: 0 }); gsap.set(bub, { scale: 0, svgOrigin: '208 480' });
+  DEV.bub = bub;
+
+  /* ---- 1 · the list   2 · by itself   3 · waiting   4 · complete */
   seg(tl => {
     introOut(tl);
     const a = phase(tl, 0, .6) + .6;
     fr(tl, you.inner, { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, .6);
-    fr(tl, cake, { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2)' }, .8);
-    fr(tl, cs, { scale: 0 }, { scale: 1, duration: .3, ease: 'back.out(2.4)', stagger: { amount: .5 } }, .95);
-    cap(tl, 'Antes de votares, <span class="g">já estás na lista</span>.<small>' + F('registo') + '</small>', a, 4);
-    // the card comes out of the dot's chest, flies over to the cabinet and slides into its top, a tab left out
-    fr(tl, card, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(2)' }, 1.9);
-    fr(tl, card, { x: 190 }, { x: 110, duration: 1.1, ease: 'power1.inOut' }, 2);
-    fr(tl, card, { y: 498 }, { y: 360, duration: .55, ease: 'power1.out' }, 2);
-    fr(tl, card, { y: 360 }, { y: 400, duration: .55, ease: 'power2.in' }, 2.55);
-    fr(tl, card, { y: 400 }, { y: 446, duration: .5, ease: 'power1.inOut' }, 3.2);
-    fr(tl, DEV.cabinet, { scaleY: 1, svgOrigin: '110 560' }, { scaleY: .95, duration: .08, ease: 'power2.out' }, 3.72);
-    fr(tl, DEV.cabinet, { scaleY: .95 }, { scaleY: 1, duration: .4, ease: 'elastic.out(1,.4)' }, 3.8);
-    rest(tl, 4.3);
+    cap(tl, 'Para votar, o teu nome tem de estar na <span class="g">lista dos eleitores</span>.<small>O nome oficial é «recenseamento».</small>', a, 8);
+    fr(tl, card, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: 'back.out(2)' }, a + .5); // «your name» as a card, beside the dot
+    rest(tl, a + 1.5);
+    // by itself: the card goes into the file; the dot does nothing
+    const b = a + 1.6;
+    cap(tl, 'Se és cidadão português, ficas na lista <span class="g">sem fazer nada</span>.' + F('registo') + '<small>Mudaste de casa? Atualiza a morada no cartão de cidadão. ' + F('mudeiMorada') + '</small>', b, 8);
+    fr(tl, card, { x: 150 }, { x: 110, duration: 1.1, ease: 'power1.inOut' }, b + .1);
+    fr(tl, card, { y: 480 }, { y: 360, duration: .55, ease: 'power1.out' }, b + .1);
+    fr(tl, card, { y: 360 }, { y: 400, duration: .55, ease: 'power2.in' }, b + .65);
+    fr(tl, card, { y: 400 }, { y: 446, duration: .5, ease: 'power1.inOut' }, b + 1.2);
+    fr(tl, DEV.cabinet, { scaleY: 1, svgOrigin: '110 560' }, { scaleY: .95, duration: .08, ease: 'power2.out' }, b + 1.72);
+    fr(tl, DEV.cabinet, { scaleY: .95 }, { scaleY: 1, duration: .4, ease: 'elastic.out(1,.4)' }, b + 1.8);
+    rest(tl, b + 2.4);
+    // a minor: the cake, with its candles; the card in the file is still an outline
+    const c = b + 2.5;
+    cap(tl, (R.maior ? 'Ainda não tens ' + R.maior + ' anos? ' : 'Ainda não és maior de idade? ') + 'O teu nome entra na lista, mas <span class="g">fica à espera</span>.' + F('dezoito'), c, 8);
+    fr(tl, cake, { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2)' }, c + .1);
+    fr(tl, cs, { scale: 0 }, { scale: 1, duration: .3, ease: 'back.out(2.4)', stagger: { amount: .5 } }, c + .25);
+    rest(tl, c + 1.3);
     // the birthday: one more candle lights, and the card in the file is complete
-    cap(tl, 'No dia dos anos, o cartão <span class="g">fica completo</span>.' + F('dezoito') + '<small>Queres confirmar onde estás? ' + F('verificar', 'como confirmar') + '</small>', 4.4, 4);
-    fr(tl, c18, { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(2.4)' }, 4.5);
-    tl.set(c18, { attr: { href: '#prop-candle' } }, 4.95);
-    fr(tl, c18, { scale: 1 }, { scale: 1.4, duration: .12, ease: 'power2.out' }, 4.96); fr(tl, c18, { scale: 1.4 }, { scale: 1, duration: .3, ease: 'back.out(2)' }, 5.08);
-    fr(tl, ghost, { opacity: 1 }, { opacity: 0, duration: .3 }, 5.1); fr(tl, full, { opacity: 0 }, { opacity: 1, duration: .3 }, 5.1);
-    fr(tl, card, { y: 446 }, { y: 408, duration: .5, ease: 'back.out(2)' }, 5.05);
-    hop(tl, you.inner, 5.1, 12);
-    tl.to({}, { duration: .3 }, 6.1); // the step rests on this frame
+    const d = c + 1.4;
+    cap(tl, (R.maior ? 'Fazes ' + R.maior + ' anos? ' : 'Ficas maior de idade? ') + 'O teu nome <span class="g">fica completo</span> e já podes votar, mesmo no dia da eleição.' + F('dezoito'), d, 8);
+    fr(tl, c18, { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(2.4)' }, d + .1);
+    tl.set(c18, { attr: { href: '#prop-candle' } }, d + .55);
+    fr(tl, c18, { scale: 1 }, { scale: 1.4, duration: .12, ease: 'power2.out' }, d + .56); fr(tl, c18, { scale: 1.4 }, { scale: 1, duration: .3, ease: 'back.out(2)' }, d + .68);
+    fr(tl, ghost, { opacity: 1 }, { opacity: 0, duration: .3 }, d + .7); fr(tl, full, { opacity: 0 }, { opacity: 1, duration: .3 }, d + .7);
+    fr(tl, card, { y: 446 }, { y: 408, duration: .5, ease: 'back.out(2)' }, d + .65);
+    hop(tl, you.inner, d + .7, 12);
+    tl.to({}, { duration: .3 }, d + 1.9); // the step rests on this frame
   });
 
-  /* ---- 3 · «Leva um documento.»   4 · «Não tens o cartão? Há outros.»   5 · «E se não tiveres nenhum?» */
+  /* ---- 5 · where do I vote? */
   seg(tl => {
     const a = phase(tl, 1, 0, { x: 200, y: 430 });
+    fr(tl, cake, { scale: 1 }, { scale: 0, duration: .3, ease: 'power2.in' }, .4);
+    fr(tl, card, { y: 408 }, { y: 438, duration: .45, ease: 'power2.inOut' }, .4); // filed: only its tab shows
+    pose(tl, you.u, 'char-cit-think', a);
+    fr(tl, bub, { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2.2)' }, a);
+    fr(tl, pinB, { y: -26, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'bounce.out' }, a + .45);
+    cap(tl, 'Votas num sítio certo: a <span class="g">tua assembleia de voto</span>.' + F('local', 'porque só aí?'), a + .2, 8);
+    rest(tl, a + 1.8);
+    cap(tl, 'Vê qual é ' + (R.site ? 'em <b>' + R.site + '</b>' : 'na internet') + (R.sms ? ' ou por SMS para <b>' + R.sms + '</b>' : ' ou por SMS') + '.<small>' + (R.sms && R.smsFormat ? 'No SMS escreves: «RE», o número do cartão e a data de nascimento (AAAAMMDD). ' : '') + F('verificar', 'como descobrir') + '</small>', a + 1.9, 8);
+    fr(tl, DEV.bub, { y: 0 }, { y: -5, duration: .15, ease: 'power1.out', yoyo: true, repeat: 1 }, a + 1.95);
+    tl.to({}, { duration: .3 }, a + 3.2);
+  });
+
+  /* ---- 6 · a document   7 · or another   8 · or two people */
+  seg(tl => {
+    const a = phase(tl, 2, 0, { x: 200, y: 430 });
+    fr(tl, bub, { scale: 1 }, { scale: 0, duration: .3, ease: 'power2.in' }, .15); pose(tl, you.u, 'char-cit', .2);
     camFr(tl, CAMS.casa, CAMS.desk, .2, 1.4);
-    fr(tl, card, { y: 408 }, { y: 438, duration: .45, ease: 'power2.inOut' }, .2); // filed: only its tab shows
-    fr(tl, cake, { scale: 1 }, { scale: 0, duration: .3, ease: 'power2.in' }, .5);
     walk(tl, you.pos, you.inner, 190, 222, 1.6, .9);
-    cap(tl, 'Leva um <span class="g">documento</span>.<small>' + F('documentos') + '</small>', a, 4);
+    cap(tl, 'Leva um <span class="g">documento com a tua fotografia</span>.' + F('documentos'), a, 8);
     const [lic, idc, pass] = docs;
     fr(tl, idc.g, { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2.4)' }, 2);
     // taken: the card on the table hands over to the card in the dot's hand
@@ -193,13 +230,13 @@ function storyCasa(R) {
     hop(tl, you.inner, 3.15, 8);
     rest(tl, 4.1);
     // not that one? the same card goes back, and two more join it
-    cap(tl, 'Não tens o cartão? <span class="g">Há outros</span>.<small>' + F('documentos') + '</small>', 4.2, 3.6);
+    cap(tl, 'Não tens o cartão de cidadão? Serve o <span class="g">passaporte</span>, a <span class="g">carta de condução</span> ou outro documento com fotografia.' + F('documentos') + '<small>Também podes mostrar a versão digital na app gov.pt. ' + F('documentoDia') + '</small>', 4.2, 8);
     fr(tl, held, { scale: 1 }, { scale: 0, duration: .15, ease: 'power2.in' }, 4.3); fr(tl, idc.g, { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.4)' }, 4.3);
     [lic, pass].forEach((d, k) => { const t = 4.7 + k * .35; fr(tl, d.g, { scale: 0 }, { scale: 1, duration: .4, ease: 'back.out(2.4)' }, t);
       fr(tl, d.g, { y: 0 }, { y: -5, duration: .12, ease: 'power1.out' }, t + .3); fr(tl, d.g, { y: -5 }, { y: 0, duration: .15, ease: 'power2.in' }, t + .42); });
     rest(tl, 6.0);
     // none at all: the documents are put away, and two neighbours come in to say who you are
-    cap(tl, 'E se não tiveres <span class="k">nenhum</span>?<small>' + F('semDocumento') + '</small>', 6.1, 4);
+    cap(tl, 'Sem nenhum documento? <span class="g">Dois outros eleitores</span> podem confirmar quem tu és.' + F('semDocumento'), 6.1, 8);
     [lic, idc, pass].forEach((d, k) => fr(tl, d.g, { scale: 1 }, { scale: 0, duration: .25, ease: 'power2.in' }, 6.2 + k * .1));
     nb.forEach((n, k) => { const t = 6.5 + k * .5, d = 1.5;
       fr(tl, n.pos, { opacity: 0 }, { opacity: 1, duration: .25, ease: 'none' }, t);
@@ -233,65 +270,157 @@ function storySchool(R) {
   A('prop-booth-back', 3240, FL, 96, {}, sala);
   A('prop-table-small', 3340, FL, 26, {}, sala);
   const youS = person(sala, 'char-cit', 70, null, 2885, FL), heldS = heldCard(youS.inner); gsap.set(youS.pos, { opacity: 0 }); gsap.set(heldS, { svgOrigin: '24 -11' });
+  const noX = el('path', { d: 'M' + (3190 - 4.6) + ' ' + (FL - 52 - 4.6) + 'l9.2 9.2M' + (3190 + 4.6) + ' ' + (FL - 52 - 4.6) + 'l-9.2 9.2', stroke: '#C0392B', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': 13.5, 'stroke-dashoffset': 13.5 }, sala);
+  const helper = person(sala, 'char-voter-b', 64, null, 3420, FL); gsap.set(helper.pos, { opacity: 0 }); // the elector you may bring into the booth
+  const heldB = heldBallot(youS.inner); gsap.set(heldB, { scale: 0, svgOrigin: '24 -11' });
   A('prop-booth-front', 3240, FL, 96, {}, sala);
   const urn = el('g', {}, sala); A('prop-urn-back', 3340, 536, 44, {}, urn);
   const balG = el('g', {}, urn); el('use', { href: '#prop-ballot-fold', x: -8, y: -5.4, width: 16, height: 10.7 }, balG); gsap.set(balG, { x: 3316, y: FL - 36, opacity: 0 });
   A('prop-urn-front', 3340, 536, 44, {}, urn);
+  // the handed-over ballot, flying from the table to the dot
+  const balF = el('g', {}, sala); A('prop-ballot', 0, 0, 30, {}, balF); gsap.set(balF, { x: 3150, y: FL - 62, opacity: 0 });
+  // the ballot close-up, over the booth: 200 tall, so row k's box is at (L + 48 s, T + (22 + 13 k) s)
+  const BT = 240, BS = 200 / 84, BL = 3240 - 30 * BS, BX = BL + 48 * BS, BY = BT + (22 + 13 * 2) * BS; // the cross goes in row 2
+  const dim = el('rect', { x: 2900, y: 60, width: 680, height: 560, fill: '#F7EEDB', opacity: 0 }, sala); // the room dims behind the big ballot
+  const BB = el('g', {}, sala); el('circle', { cx: 3240, cy: BT + 100, r: 128, fill: INK, opacity: .045 }, BB); A('prop-ballot', 3240, BT + 200, 200, {}, BB);
+  const X1 = el('path', { d: `M${BX - 7} ${BY - 7}L${BX + 7} ${BY + 7}`, stroke: INK, 'stroke-width': 3.4, 'stroke-linecap': 'round', 'stroke-dasharray': 20, 'stroke-dashoffset': 20 }, BB);
+  const X2 = el('path', { d: `M${BX + 7} ${BY - 7}L${BX - 7} ${BY + 7}`, stroke: INK, 'stroke-width': 3.4, 'stroke-linecap': 'round', 'stroke-dasharray': 20, 'stroke-dashoffset': 20 }, BB);
+  const BY4 = BY + 26 * BS; // row 4: where the wrong second cross goes
+  const X3 = el('path', { d: `M${BX - 7} ${BY4 - 7}L${BX + 7} ${BY4 + 7}`, stroke: '#C0392B', 'stroke-width': 3.4, 'stroke-linecap': 'round', 'stroke-dasharray': 20, 'stroke-dashoffset': 20 }, BB);
+  const X4 = el('path', { d: `M${BX + 7} ${BY4 - 7}L${BX - 7} ${BY4 + 7}`, stroke: '#C0392B', 'stroke-width': 3.4, 'stroke-linecap': 'round', 'stroke-dasharray': 20, 'stroke-dashoffset': 20 }, BB);
+  const pen = el('g', {}, BB); A('prop-pencil', 0, 0, 60, { transform: 'rotate(26)' }, pen); gsap.set(pen, { x: BX + 46, y: BY - 50, opacity: 0 });
+  gsap.set(BB, { scale: 0, svgOrigin: '3240 ' + (BT + 200) });
+  const foldBig = el('g', {}, sala); A('prop-ballot-fold', 3240, 460, 44, {}, foldBig); el('circle', { cx: 3240 - 33 + 17 * 2.75, cy: 460 - 44 + 4.8 * 2.75, r: 6, fill: '#fff' }, foldBig); gsap.set(foldBig, { scale: 0, svgOrigin: '3240 460' }); // the paper's dot is covered: a folded ballot shows nothing
   const ring = el('ellipse', { cx: 3340, cy: 499, rx: 14, ry: 5, fill: 'none', stroke: '#046A38', 'stroke-width': 1.6, opacity: 0 }, sala);
 
-  /* ---- 6 · «A escola abre a porta de manhã.»  (the person leaves home by the door; the street; the clock reaches the opening hour) */
+  /* ---- 9 · to your polling place   10 · the door opens */
   seg(tl => {
-    const a = phase(tl, 2, 0, { x: 200, y: 430 });
-    fr(tl, DEV.held, { scale: 0 }, { scale: 1, duration: .3, ease: 'back.out(2.4)' }, .1);            // the card goes with the person
+    const a = phase(tl, 3, 0, { x: 200, y: 430 });
+    fr(tl, DEV.held, { scale: 0 }, { scale: 1, duration: .3, ease: 'back.out(2.4)' }, .1);            // the document goes with the person
     walk(tl, youC.pos, youC.inner, 222, DOOR, .3, 1.8);
     fr(tl, youC.pos, { opacity: 1 }, { opacity: 0, duration: .2, ease: 'none' }, 2.1);              // into the light
     throughDoor(tl, .1, CAMS.desk, CAMS.door, CAMS.ruaIn, CAMS.rua, { push: 2.2, pullD: 1.3 });      // cut at 2.35
     fr(tl, youR.pos, { opacity: 0 }, { opacity: 1, duration: .01, ease: 'none' }, 2.35);
     walk(tl, youR.pos, youR.inner, 1350, 1600, 2.6, 1.4);
-    fr(tl, DEV.H, { h: R.abre - 2 }, { h: R.abre, duration: 2, ease: 'power1.inOut' }, 2.8);        // the clock goes round to the opening hour
-    cap(tl, 'A escola <span class="g">abre a porta</span> de manhã.<small>' + F('horarioAbre') + '</small>', 3.2, 4);
-    door(tl, 4.9, true);
-    tl.to({}, { duration: .3 }, 5.5);
+    fr(tl, DEV.pinS, { scale: 0 }, { scale: 1, duration: .5, ease: 'back.out(2.4)' }, 3.5);          // the pin from the thought bubble lands on the school
+    cap(tl, 'No dia da eleição, vais à tua <span class="g">assembleia de voto</span>.', 3.2, 8);
+    rest(tl, 4.5);
+    cap(tl, 'De manhã, a porta <span class="g">abre às ' + R.abre + 'h</span>.' + F('horarioAbre'), 4.6, 8);
+    fr(tl, DEV.H, { h: R.abre - 2 }, { h: R.abre, duration: 2, ease: 'power1.inOut' }, 4.7);        // the clock goes round to the opening hour
+    door(tl, 6.3, true);
+    tl.to({}, { duration: .3 }, 6.9);
   });
 
-  /* ---- 7 · «Mostras o documento à mesa.» */
+  /* ---- 11 · show the document   12 · your name on the list */
   seg(tl => {
     walk(tl, youR.pos, youR.inner, 1600, 1700, .1, .8);
     fr(tl, youR.pos, { opacity: 1 }, { opacity: 0, duration: .2, ease: 'none' }, .85);              // into the light of the door
     throughDoor(tl, .1, CAMS.rua, CAMS.schoolDoor, CAMS.salaIn, CAMS.table, { push: 1, pullD: 1.5 }); // cut at 1.15
     fr(tl, youS.pos, { opacity: 0 }, { opacity: 1, duration: .01, ease: 'none' }, 1.15);
     walk(tl, youS.pos, youS.inner, 2885, 3090, 1.5, 1.4);
-    cap(tl, 'Mostras o <span class="g">documento</span> à mesa.', 2.9, 4);
+    cap(tl, 'Lá dentro, mostras o <span class="g">documento</span> à mesa: as pessoas que tratam da votação.', 2.9, 8);
     fr(tl, heldS, { x: 0, y: 0, scale: 1 }, { x: 6, y: -22, scale: 1.3, duration: .4, ease: 'back.out(2)' }, 3.3);  // the card up to the table, beside the face
-    hop(tl, members[1].inner, 3.7, 6);                                                              // the middle one nods
-    fr(tl, tick, { strokeDashoffset: 14 }, { strokeDashoffset: 0, duration: .35, ease: 'none' }, 4);   // and ticks the list
-    fr(tl, paper, { y: 0 }, { y: -3, duration: .1, ease: 'power1.out', yoyo: true, repeat: 1 }, 4);
-    tl.to({}, { duration: .3 }, 4.9);
+    rest(tl, 4.2);
+    cap(tl, 'Procuram o teu nome <span class="g">na lista</span>. Estando lá, podes votar.', 4.3, 8);
+    hop(tl, members[1].inner, 4.6, 6);                                                              // the middle one nods
+    fr(tl, tick, { strokeDashoffset: 14 }, { strokeDashoffset: 0, duration: .35, ease: 'none' }, 4.9); // and ticks the list
+    fr(tl, paper, { y: 0 }, { y: -3, duration: .1, ease: 'power1.out', yoyo: true, repeat: 1 }, 4.9);
+    rest(tl, 5.8);
+    // and if it is not: the tick turns into a cross, the dot is sorry; the answer is «check before»
+    cap(tl, 'E se o teu nome <span class="g">não estiver lá</span>? Se não estás inscrito, não votas. Por isso, confirma antes.' + F('omissao'), 5.9, 8);
+    fr(tl, tick, { opacity: 1 }, { opacity: 0, duration: .2, ease: 'none' }, 6);
+    fr(tl, noX, { strokeDashoffset: 13.5 }, { strokeDashoffset: 0, duration: .4, ease: 'none' }, 6.2);
+    pose(tl, youS.u, 'char-cit-sad', 6.3);
+    rest(tl, 7.3);
+    // …unless you ARE inscribed and only the table's copy is wrong: the table checks the register and lets you vote
+    cap(tl, 'Estás inscrito, mas o nome só <span class="g">falta na lista da mesa</span> (o caderno)? A mesa confirma no registo e <span class="g">deixa-te votar</span>.' + F('omissao'), 7.4, 8);
+    fr(tl, noX, { opacity: 1 }, { opacity: 0, duration: .2, ease: 'none' }, 7.6); fr(tl, tick, { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none' }, 7.7);
+    pose(tl, youS.u, 'char-cit', 7.7); hop(tl, youS.inner, 7.75, 8);
+    tl.to({}, { duration: .3 }, 8.8);
   });
 
-  /* ---- 8 · «Votas e pões o boletim na urna.» */
+  /* ---- 13 · the ballot   14 · the booth, alone */
   seg(tl => {
-    camFr(tl, CAMS.table, CAMS.booth, .2, 1.4);
-    fr(tl, heldS, { scale: 1.3 }, { scale: 0, duration: .2, ease: 'power2.in' }, .2);                // the card away
-    cap(tl, 'Votas e <span class="g">pões o boletim</span> na urna.', .5, 4.4);
-    walk(tl, youS.pos, youS.inner, 3090, 3240, .5, 1.3);                                              // into the booth
-    pose(tl, youS.u, 'char-cit-vote', 1.9); pose(tl, youS.u, 'char-cit-fold', 2.9);                   // marks the ballot, folds it
-    camFr(tl, CAMS.booth, CAMS.urn, 2.6, 1.2);
-    walk(tl, youS.pos, youS.inner, 3240, 3302, 3, .8);
-    pose(tl, youS.u, 'char-cit-drop', 4);
-    fr(tl, balG, { opacity: 0 }, { opacity: 1, duration: .01, ease: 'none' }, 4.05);                  // the folded ballot leaves the hand…
-    fr(tl, balG, { x: 3316 }, { x: 3340, duration: .5, ease: 'power1.inOut' }, 4.05);
-    fr(tl, balG, { y: FL - 36 }, { y: 468, duration: .25, ease: 'power1.out' }, 4.05); fr(tl, balG, { y: 468 }, { y: 497, duration: .25, ease: 'power2.in' }, 4.3);
-    fr(tl, balG, { y: 497 }, { y: 520, duration: .3, ease: 'power1.in' }, 4.55);                       // …and drops through the slot
-    fr(tl, urn, { scaleY: 1, svgOrigin: '3340 536' }, { scaleY: .88, duration: .1, ease: 'power2.out' }, 4.6); fr(tl, urn, { scaleY: .88 }, { scaleY: 1, duration: .5, ease: 'elastic.out(1,.4)' }, 4.7);
-    fr(tl, ring, { attr: { rx: 10 }, opacity: .7 }, { attr: { rx: 34 }, opacity: 0, duration: .6, ease: 'power2.out' }, 4.6);
-    hop(tl, youS.inner, 4.9, 10);
-    tl.to({}, { duration: .3 }, 5.9);
+    fr(tl, heldS, { scale: 1.3 }, { scale: 0, duration: .25, ease: 'power2.in' }, .1);                // the document away
+    cap(tl, 'Está tudo certo? Recebes o <span class="g">boletim de voto</span>: o papel onde votas.', .3, 8);
+    fr(tl, balF, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)' }, .4);  // the member hands it over…
+    fr(tl, balF, { x: 3150 }, { x: 3100, duration: .6, ease: 'power1.inOut' }, .8);
+    fr(tl, balF, { y: FL - 62 }, { y: FL - 90, duration: .3, ease: 'power1.out' }, .8); fr(tl, balF, { y: FL - 90 }, { y: FL - 56, duration: .3, ease: 'power2.in' }, 1.1);
+    fr(tl, balF, { opacity: 1 }, { opacity: 0, duration: .1, ease: 'none' }, 1.42);
+    fr(tl, heldB, { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.4)' }, 1.4);            // …and it is in the dot's hand
+    hop(tl, members[1].inner, .5, 5); hop(tl, youS.inner, 1.45, 8);
+    rest(tl, 2.4);
+    camFr(tl, CAMS.table, CAMS.booth, 2.5, 1.4);
+    walk(tl, youS.pos, youS.inner, 3090, 3240, 2.5, 1.3);                                             // into the booth
+    cap(tl, 'Vais à <span class="g">cabine</span>. Lá dentro votas <span class="g">em segredo</span>: ninguém vê.' + F('segredo'), 2.6, 8);
+    rest(tl, 4.3);
+    // if you cannot do it alone (illness, a disability): another elector of your choice may come in
+    cap(tl, 'Não consegues votar sozinho, por doença ou deficiência? Podes ir com <span class="g">outro eleitor à tua escolha</span>.' + F('acompanhado'), 4.4, 8);
+    fr(tl, helper.pos, { opacity: 0 }, { opacity: 1, duration: .25, ease: 'none' }, 4.5);
+    walk(tl, helper.pos, helper.inner, 3420, 3300, 4.5, 1.2);
+    tl.to({}, { duration: .3 }, 6.1);
   });
 
-  /* ---- 9 · «Ao fim do dia, ainda há fila.» */
+  /* ---- 15 · the cross */
   seg(tl => {
-    const a = phase(tl, 3, 0, { x: 200, y: 430 });
+    fr(tl, helper.pos, { opacity: 1 }, { opacity: 0, duration: .3, ease: 'none' }, .8); walk(tl, helper.pos, helper.inner, 3300, 3420, .1, .9); // the helper steps back: the cross is yours
+    camFr(tl, CAMS.booth, CAMS.close, .1, 1.3);
+    fr(tl, heldB, { scale: 1 }, { scale: 0, duration: .2, ease: 'power2.in' }, .1);
+    pose(tl, youS.u, 'char-cit-vote', .3);
+    fr(tl, dim, { opacity: 0 }, { opacity: 1, duration: .5, ease: 'none' }, .4);
+    fr(tl, BB, { scale: 0 }, { scale: 1, duration: .55, ease: 'back.out(1.8)' }, .5);
+    cap(tl, 'Marca <span class="g">uma só cruz</span> no quadrado da tua escolha.' + F('assinalar') + '<small>Enganaste-te? Pede outro boletim à mesa. ' + F('enganar') + '</small>', 1.1, 8);
+    fr(tl, pen, { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none' }, 1.5);
+    fr(tl, pen, { x: BX + 46, y: BY - 50 }, { x: BX - 7, y: BY - 7, duration: .45, ease: 'power2.inOut' }, 1.5);
+    fr(tl, pen, { x: BX - 7, y: BY - 7 }, { x: BX + 7, y: BY + 7, duration: .3, ease: 'none' }, 2);
+    fr(tl, X1, { strokeDashoffset: 20 }, { strokeDashoffset: 0, duration: .3, ease: 'none' }, 2);
+    fr(tl, pen, { x: BX + 7, y: BY + 7 }, { x: BX + 7, y: BY - 7, duration: .15, ease: 'power1.out' }, 2.3);
+    fr(tl, pen, { x: BX + 7, y: BY - 7 }, { x: BX - 7, y: BY + 7, duration: .3, ease: 'none' }, 2.5);
+    fr(tl, X2, { strokeDashoffset: 20 }, { strokeDashoffset: 0, duration: .3, ease: 'none' }, 2.5);
+    fr(tl, pen, { x: BX - 7, y: BY + 7 }, { x: BX + 46, y: BY - 50 }, 2.9); fr(tl, pen, { opacity: 1 }, { opacity: 0, duration: .25, ease: 'none' }, 3);
+    rest(tl, 3.5);
+    // what not to do: a second cross makes the vote null; no cross at all is a blank vote
+    cap(tl, 'Cuidado: mais de uma cruz, rasuras ou escritos tornam o voto <span class="g">nulo</span>. Sem cruz nenhuma, é voto <span class="g">em branco</span>.' + F('votoNulo') + F('votoBranco', 'branco'), 3.6, 8);
+    fr(tl, pen, { opacity: 0 }, { opacity: 1, duration: .2, ease: 'none' }, 3.7);
+    fr(tl, pen, { x: BX + 46, y: BY4 - 50 }, { x: BX - 7, y: BY4 - 7, duration: .4, ease: 'power2.inOut' }, 3.7);
+    fr(tl, pen, { x: BX - 7, y: BY4 - 7 }, { x: BX + 7, y: BY4 + 7, duration: .25, ease: 'none' }, 4.15);
+    fr(tl, X3, { strokeDashoffset: 20 }, { strokeDashoffset: 0, duration: .25, ease: 'none' }, 4.15);
+    fr(tl, pen, { x: BX + 7, y: BY4 + 7 }, { x: BX + 7, y: BY4 - 7, duration: .12, ease: 'power1.out' }, 4.4);
+    fr(tl, pen, { x: BX + 7, y: BY4 - 7 }, { x: BX - 7, y: BY4 + 7, duration: .25, ease: 'none' }, 4.55);
+    fr(tl, X4, { strokeDashoffset: 20 }, { strokeDashoffset: 0, duration: .25, ease: 'none' }, 4.55);
+    fr(tl, pen, { x: BX - 7, y: BY4 + 7 }, { x: BX + 46, y: BY4 - 50 }, 4.9); fr(tl, pen, { opacity: 1 }, { opacity: 0, duration: .25, ease: 'none' }, 5);
+    tl.to({}, { duration: .3 }, 5.5);
+  });
+
+  /* ---- 16 · fold   17 · into the urn */
+  seg(tl => {
+    camFr(tl, CAMS.close, CAMS.booth, .1, 1.1);
+    fr(tl, [X3, X4], { opacity: 1 }, { opacity: 0, duration: .15, ease: 'none' }, 0); // the example is put away: your ballot has one cross
+    fr(tl, dim, { opacity: 1 }, { opacity: 0, duration: .4, ease: 'none' }, .1);
+    fr(tl, BB, { scale: 1 }, { scale: 0, duration: .4, ease: 'power2.in' }, .1);                      // the big ballot goes back into the dot's hands…
+    pose(tl, youS.u, 'char-cit-fold', .5);
+    fr(tl, foldBig, { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2.2)' }, .45);          // the folded ballot, big enough to see                                                            // …folded
+    cap(tl, 'Dobras o boletim, para <span class="g">ninguém ver</span> a tua escolha.', .7, 8);
+    rest(tl, 2.2);
+    cap(tl, 'Pões o boletim na <span class="g">urna</span>. <span class="g">Já votaste!</span>', 2.3, 8);
+    fr(tl, foldBig, { scale: 1 }, { scale: 0, duration: .25, ease: 'power2.in' }, 2.3);
+    camFr(tl, CAMS.booth, CAMS.urn, 2.4, 1.2);
+    walk(tl, youS.pos, youS.inner, 3240, 3302, 2.5, .8);
+    pose(tl, youS.u, 'char-cit-drop', 3.5);
+    const u = 3.55;
+    fr(tl, balG, { opacity: 0 }, { opacity: 1, duration: .01, ease: 'none' }, u);                      // the folded ballot leaves the hand…
+    fr(tl, balG, { x: 3316 }, { x: 3340, duration: .5, ease: 'power1.inOut' }, u);
+    fr(tl, balG, { y: FL - 36 }, { y: 468, duration: .25, ease: 'power1.out' }, u); fr(tl, balG, { y: 468 }, { y: 497, duration: .25, ease: 'power2.in' }, u + .25);
+    fr(tl, balG, { y: 497 }, { y: 520, duration: .3, ease: 'power1.in' }, u + .5);                     // …and drops through the slot
+    fr(tl, urn, { scaleY: 1, svgOrigin: '3340 536' }, { scaleY: .88, duration: .1, ease: 'power2.out' }, u + .55); fr(tl, urn, { scaleY: .88 }, { scaleY: 1, duration: .5, ease: 'elastic.out(1,.4)' }, u + .65);
+    fr(tl, ring, { attr: { rx: 10 }, opacity: .7 }, { attr: { rx: 34 }, opacity: 0, duration: .6, ease: 'power2.out' }, u + .55);
+    pose(tl, youS.u, 'char-cit-cheer', u + .85); hop(tl, youS.inner, u + .85, 10);
+    tl.to({}, { duration: .3 }, u + 1.9);
+  });
+
+  /* ---- 18 · the end of the day   19 · the queue still votes */
+  seg(tl => {
+    const a = phase(tl, 4, 0, { x: 200, y: 430 });
     pose(tl, youS.u, 'char-cit', .15);
     walk(tl, youS.pos, youS.inner, 3302, AT.sala - 315, .3, 2);                                       // back out through the room's door
     fr(tl, youS.pos, { opacity: 1 }, { opacity: 0, duration: .2, ease: 'none' }, 2.05);
@@ -299,17 +428,16 @@ function storySchool(R) {
     fr(tl, DEV.H, { h: R.abre }, { h: R.fecha, duration: 2.6, ease: 'power1.inOut' }, 2.7);           // the clock goes round to the closing hour
     queue.forEach((q, k) => { const t = 3 + k * .5;
       fr(tl, q.pos, { opacity: 0 }, { opacity: 1, duration: .25, ease: 'none' }, t); walk(tl, q.pos, q.inner, 1050, q.x, t, 2.3); });
-    cap(tl, 'Ao fim do dia, <span class="g">ainda há fila</span>.<small>' + F('horario') + '</small>', 3.4, 4);
-    tl.to({}, { duration: .3 }, 6.2);
-  });
-
-  /* ---- 10 · «Quem já está lá dentro, vota.» */
-  seg(tl => {
-    cap(tl, 'Quem já está lá dentro, <span class="g">vota</span>.', .2, 4);
-    queue.forEach((q, k) => { const t = .6 + k * .95, d = (1700 - q.x) / 150;
-      walk(tl, q.pos, q.inner, q.x, 1700, t, d); fr(tl, q.pos, { opacity: 1 }, { opacity: 0, duration: .2, ease: 'none' }, t + d - .1); });
-    door(tl, 3.9, false);                                                                              // and the door shuts behind the last one
-    tl.to({}, { duration: .3 }, 4.8);
+    cap(tl, 'Ao fim da tarde, a votação <span class="g">fecha às ' + R.fecha + 'h</span>. Chega a tempo!' + F('horario'), 3.4, 8);
+    rest(tl, 6.5);
+    cap(tl, 'Quem já está na fila quando fecha, <span class="g">ainda vota</span>.<small>Têm prioridade: pessoas com deficiência, idosas, grávidas e com crianças de colo. ' + F('prioridade') + '</small>', 6.6, 8);
+    queue.forEach((q, k) => walk(tl, q.pos, q.inner, q.x, q.x + 60, 6.7 + k * .15, .6));              // the queue steps up to the door
+    rest(tl, 8.0);
+    cap(tl, 'Eles entram e votam. <span class="g">Depois</span>, a porta fecha.', 8.1, 8);
+    queue.forEach((q, k) => { const t = 8.3 + k * .95, d = (1700 - q.x - 60) / 150;
+      walk(tl, q.pos, q.inner, q.x + 60, 1700, t, d); fr(tl, q.pos, { opacity: 1 }, { opacity: 0, duration: .2, ease: 'none' }, t + d - .1); });
+    door(tl, 10.9, false);                                                                            // and the door shuts behind the last one
+    tl.to({}, { duration: .3 }, 11.8);
   });
 }
 
@@ -350,32 +478,46 @@ function storyAntes(R) {
   const mBal = el('g', {}, map); el('use', { href: '#prop-ballot-fold', x: -6, y: -4, width: 12, height: 8 }, mBal); gsap.set(mBal, { x: ex - 26, y: ey - 30, opacity: 0 });
   DEV.m = { x: ex - 30, y: ey + 4 }; // where the person lands, for the board's iris
 
-  /* ---- 11 · «Se não puderes, votas antes.» */
+  /* ---- 20 · can't go that day?   21 · ask first   22 · then vote */
   seg(tl => {
-    const a = phase(tl, 4, 0, { x: 200, y: 430 });
+    const a = phase(tl, 5, 0, { x: 200, y: 430 });
     fr(tl, '#p4flash', { opacity: 0 }, { opacity: 1, duration: .4, ease: 'power1.in' }, .3);          // another day: the screen whitens…
     camFr(tl, CAMS.rua, CAMS.cal, .72, .01);                                                          // …the calendar on the wall
     fr(tl, '#p4flash', { opacity: 1 }, { opacity: 0, duration: .5, ease: 'power1.out' }, .8);
     fr(tl, all.map(n => n.g), { scale: 0 }, { scale: 1, duration: .35, ease: 'back.out(2.2)', stagger: { amount: .8 } }, 1.7);
-    cap(tl, 'Se não puderes, <span class="g">votas antes</span>.<small>' + F('antecipadoDatas') + '</small>', a, 4.6);
-    // the days to ask for it light up one after another…
-    fr(tl, req.map(n => n.bg), { attr: { fill: '#fff' } }, { attr: { fill: '#FFE08A' }, duration: .25, ease: 'none', stagger: .12 }, 3.2);
-    fr(tl, req.map(n => n.g), { scale: 1 }, { scale: 1.12, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1, stagger: .12 }, 3.2);
-    fr(tl, lReq, { opacity: 0 }, { opacity: 1, duration: .3 }, 3.3);
-    // …then the day to vote
+    cap(tl, 'Não vais poder ir no dia da eleição? Qualquer eleitor pode <span class="g">votar mais cedo</span>.<small>Os números são os dias que faltam para a eleição.</small>', a, 8);
+    // the day of the election, marked
+    const e = D.nodes[0];
+    fr(tl, e.bg, { attr: { fill: '#fff' } }, { attr: { fill: '#FFC9C2' }, duration: .25, ease: 'none' }, 3.1);
+    fr(tl, e.g, { scale: 1 }, { scale: 1.25, duration: .15, ease: 'power2.out' }, 3.1); fr(tl, e.g, { scale: 1.25 }, { scale: 1, duration: .45, ease: 'elastic.out(1,.4)' }, 3.25);
+    fr(tl, lElec, { opacity: 0 }, { opacity: 1, duration: .3 }, 3.3);
+    rest(tl, 4.1);
+    // first, the request: the days to ask for it light up one after another
+    cap(tl, 'Primeiro, <span class="g">pedes o voto antecipado</span> ' + (R.votoSite ? 'em <b>' + R.votoSite + '</b>' : 'no Portal do Eleitor') + ', entre ' + R.pedidoDe + ' e ' + R.pedidoAte + ' dias antes da eleição.' + F('antecipadoDatas'), 4.2, 8);
+    fr(tl, req.map(n => n.bg), { attr: { fill: '#fff' } }, { attr: { fill: '#FFE08A' }, duration: .25, ease: 'none', stagger: .12 }, 4.4);
+    fr(tl, req.map(n => n.g), { scale: 1 }, { scale: 1.12, duration: .12, ease: 'power2.out', yoyo: true, repeat: 1, stagger: .12 }, 4.4);
+    fr(tl, lReq, { opacity: 0 }, { opacity: 1, duration: .3 }, 4.5);
+    rest(tl, 5.8);
+    // the letter, for those who prefer paper (same days)
+    cap(tl, 'Ou pedes <span class="g">por carta</span> ao Ministério da Administração Interna.<small>Praça do Comércio, 1149-015 Lisboa. Manda com folga. ' + F('antecipadoDatas') + '</small>', 5.9, 8);
+    rest(tl, 6.9);
+    // what the letter must say
+    cap(tl, 'Na carta: <span class="g">nome, data de nascimento, nº do cartão, morada, município onde votas e contacto</span>.' + F('cartaPedido'), 7.0, 8);
+    rest(tl, 8.0);
+    // then the day to vote
+    cap(tl, 'Depois, votas num só dia: <span class="g">' + R.dia + ' dias antes</span> da eleição, numa assembleia de voto à tua escolha.<small>Levas o documento e dizes em que freguesia estás inscrito. ' + F('antecipadoDia') + '</small>', 8.1, 8);
     const v = D.nodes[R.dia];
-    fr(tl, v.bg, { attr: { fill: '#fff' } }, { attr: { fill: '#046A38' }, duration: .25, ease: 'none' }, 4.5);
-    fr(tl, v.label, { attr: { fill: INK } }, { attr: { fill: '#fff' }, duration: .25, ease: 'none' }, 4.5);
-    fr(tl, v.g, { scale: 1 }, { scale: 1.3, duration: .15, ease: 'power2.out' }, 4.5); fr(tl, v.g, { scale: 1.3 }, { scale: 1, duration: .45, ease: 'elastic.out(1,.4)' }, 4.65);
-    fr(tl, lDay, { opacity: 0 }, { opacity: 1, duration: .3 }, 4.6);
-    fr(tl, lElec, { opacity: 0 }, { opacity: 1, duration: .3 }, 4.9);
-    tl.to({}, { duration: .3 }, 5.5);
+    fr(tl, v.bg, { attr: { fill: '#fff' } }, { attr: { fill: '#046A38' }, duration: .25, ease: 'none' }, 8.3);
+    fr(tl, v.label, { attr: { fill: INK } }, { attr: { fill: '#fff' }, duration: .25, ease: 'none' }, 8.3);
+    fr(tl, v.g, { scale: 1 }, { scale: 1.3, duration: .15, ease: 'power2.out' }, 8.3); fr(tl, v.g, { scale: 1.3 }, { scale: 1, duration: .45, ease: 'elastic.out(1,.4)' }, 8.45);
+    fr(tl, lDay, { opacity: 0 }, { opacity: 1, duration: .3 }, 8.4);
+    tl.to({}, { duration: .3 }, 9.3);
   });
 
   /* ---- 12 · «E até noutra cidade.» */
   seg(tl => {
     camFr(tl, CAMS.cal, CAMS.map, .1, 2);                                                             // down to the map of Portugal
-    cap(tl, 'E até <span class="g">noutra cidade</span>.<small>' + F('antecipado') + '</small>', .5, 5);
+    cap(tl, 'Essa assembleia pode ser em <span class="g">qualquer cidade</span>, mesmo longe de casa.' + F('antecipado'), .5, 8);
     fr(tl, pinH, { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2.4)' }, 2); pop(tl, youM.inner, 2.2, { origin: '50% 100%' });
     fr(tl, pinF, { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2.4)' }, 2.8); fr(tl, early, { scale: 0 }, { scale: 1, duration: .45, ease: 'back.out(2)' }, 3);
     // the person goes over the map to the other town: an arc, up and out, then down and in
@@ -398,20 +540,21 @@ const N45 = w => +(w * .45).toFixed(1);
 /* ================================================================ steps 13 and 14: the road in one picture, and the ballot into the last urn */
 function storyBoard(R) { // R = the facts, or null when the data could not be read (the board has no number except the clock's closing hour)
   const g = $('#p4board'), BIR = { r: 0 }, MH = { t: 0, hop: 0 };
-  const R0 = PCQ.matches ? 226 : 168, GAP = 62, RR = [0, 1, 2, 3, 4].map(k => R0 + k * GAP), RX = 44, IX = 124, N = RR.length - 1;
+  const R0 = PCQ.matches ? 226 : 168, GAP = 52, RR = [0, 1, 2, 3, 4, 5].map(k => R0 + k * GAP), RX = 44, IX = 124, N = RR.length - 1;
   const d = RR.slice(1).reduce((s, y, i) => s + ` C${RX - 14} ${RR[i] + 24} ${RX + 14} ${y - 24} ${RX} ${y}`, `M${RX} ${RR[0]}`);
-  SETS.boardPaper(g, d, { cy: R0 + 120 });
+  SETS.boardPaper(g, d, { cy: R0 + 130 });
   const road = el('path', { d, fill: 'none', stroke: '#046A38', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, g), L = road.getTotalLength();
   road.setAttribute('stroke-dasharray', L); road.setAttribute('stroke-dashoffset', L);
-  const NAMES = ['Já estás na lista', 'Leva um documento', 'A escola abre', 'A fila ainda conta', 'Votas antes'];
+  const NAMES = ['Estás na lista', 'Sabes onde votas', 'Levas o documento', 'Mostras e votas', 'Chegas a tempo', 'Ou votas antes'];
   const stops = RR.map((y, i) => {
     const s = el('g', { opacity: 0 }, g), icon0 = el('g', {}, s), icon = el('g', { transform: `translate(${IX} ${y}) scale(.8) translate(${-IX} ${-y})` }, icon0);
     el('circle', { cx: IX, cy: y, r: 27, fill: '#E4E2D8' }, icon);
     if (i === 0) A('prop-card-file', IX, y + 20, 40, {}, icon);
-    if (i === 1) A('prop-card-id', IX, y + 14, 30, {}, icon);
-    if (i === 2) A('bld-school', IX, y + 20, 44, {}, icon);
-    if (i === 3) { if (R) SETS.clock(icon, { cx: IX, cy: y, r: 17 }).set(R.fecha); else A('prop-clock', IX, y + 14, 28, {}, icon); }
-    if (i === 4) A('prop-calendar', IX, y + 20, 40, {}, icon);
+    if (i === 1) A('prop-pin', IX, y + 18, 34, {}, icon);
+    if (i === 2) A('prop-card-id', IX, y + 14, 30, {}, icon);
+    if (i === 3) A('prop-urn', IX, y + 18, 40, {}, icon);
+    if (i === 4) { if (R) SETS.clock(icon, { cx: IX, cy: y, r: 17 }).set(R.fecha); else A('prop-clock', IX, y + 14, 28, {}, icon); }
+    if (i === 5) A('prop-calendar', IX, y + 20, 40, {}, icon);
     const t = txt(NAMES[i], { x: 160, y: y + 5.5, 'font-size': 15, 'font-weight': 800, fill: INK }, s);
     const ring = el('circle', { cx: RX, cy: y, r: 12, fill: 'none', stroke: '#046A38', 'stroke-width': 2, opacity: 0 }, g);
     const dot = el('circle', { cx: RX, cy: y, r: 12, fill: '#DCDAD0' }, g), n = txt(i + 1, { x: RX, y: y + 4.2, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#8B958E' }, g);

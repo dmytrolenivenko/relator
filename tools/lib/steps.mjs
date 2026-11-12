@@ -2,7 +2,7 @@
  * steps.mjs — relator.pt
  *
  * The data steps, in the order tools/run.mjs runs them. Here, not in run.mjs, so code that is not a data run can read them
- * (tools/autofix.mjs: which outputs a failed step writes, its node arguments, whether it gets a secret).
+ * (which outputs a failed step writes, its node arguments, whether it gets a secret).
  */
 export const BIG = ['--max-old-space-size=4096']; // the Iniciativas and Atividade files are ~100 MB of JSON
 
@@ -18,7 +18,7 @@ export const BIG = ['--max-old-space-size=4096']; // the Iniciativas and Ativida
 // `needs`: earlier steps whose raw/ copies this step opens (not only their JSON). Those copies exist only when that step
 // downloaded in this run: a kept step's JSON cites yesterday's copy, which the daily job's fresh machine does not have. So a
 // step whose `needs` did not pass is not run at all: its published outputs are kept and .data-skipped.md says "not run:
-// <step> kept yesterday's data". Not a parse failure, so the autofix job leaves it alone (lib/autofix.mjs A1).
+// <step> kept yesterday's data". Not a parse failure.
 export const STEPS = [
   { script: 'parties.mjs', args: [], required: true, outputs: ['parties.json', 'deputies.json', 'logos'], what: 'parties, deputies and seats (parlamento.pt: Informação Base + Composição de Órgãos)' },
   { script: 'votes.mjs', args: BIG, required: true, outputs: ['votes.json', 'activity.json', 'percurso.json'], what: 'initiatives and their votes (parlamento.pt: Iniciativas)' },

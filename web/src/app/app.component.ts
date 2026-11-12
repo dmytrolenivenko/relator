@@ -186,7 +186,8 @@ const SOURCES = [
         </div>
         <a routerLink="/seguir" (mouseenter)="placeFlag($any($event.target))" [class.on]="section() === 'seguir'" [attr.aria-current]="section() === 'seguir' ? 'page' : null">Seguidos</a>
       </nav>
-      <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item. -->
+      <!-- "Vota tu" is something to do, not a section: a call-to-action button after the menu, before the search, not a menu item.
+           It goes to the Vota tu page (docs/design.md §10.1), whose three doors are the menu. -->
       <a #play class="play" routerLink="/vota-tu" (click)="votaTuLobby.open()" (mouseenter)="placeFlag(play)" (mouseleave)="placeFlag()" (focus)="placeFlag(play)" (blur)="placeFlag()"
          [class.on]="section() === 'vota-tu'" [attr.aria-current]="section() === 'vota-tu' ? 'page' : null">Vota tu!</a>
       <!-- The magnifier opens Procurar, where the search box is (no field that expands in the header). -->

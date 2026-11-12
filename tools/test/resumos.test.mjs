@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
 import {
   MODEL, PROMPT_VERSION, cacheName, canReuseAnswer, check, costOf, isPdf, isSettled, lastMove, laws, limitsFor, needsCall, numbersIn, pageCount, plan,
-  request, toSentences, wordCount
+  request, toSentences, wordCount, splitTitle, checkTitle, instruction
 } from '../lib/resumos.mjs';
 
 const ini = (IniId, IniDescTipo, link, ...dates) => ({
@@ -157,15 +157,15 @@ test('no summary when a sentence cites nothing, a number is not in its excerpt, 
 
 test('the bigger the text, the longer the summary may be: a straight line in the page count', () => {
   const words = n => toSentences([{ type: 'text', text: `${'palavra '.repeat(n - 5)}fim. Segunda frase. Terceira aqui.`, citations: [cit(1, 'x')] }]);
-  const six = toSentences([1, 2, 3, 4, 5, 6].map(i => ({ type: 'text', text: `Frase ${'a'.repeat(i)} acaba aqui. `, citations: [cit(i, 'x')] })));
-  assert.deepEqual([3, 20, 60, 100].map(n => limitsFor(n).askWords), [40, 67, 131, 195]);
-  assert.deepEqual([3, 20, 60, 100].map(n => limitsFor(n).maxWords), [120, 134, 262, 390]); // the check allows twice the ask, never under 120
-  assert.deepEqual([3, 20, 21, 60, 100].map(n => [limitsFor(n).minSentences, limitsFor(n).maxSentences]), [[2, 5], [2, 5], [3, 5], [3, 9], [3, 12]]);
+  const six = toSentences([1, 2, 3, 4, 5, 6, 7, 8].map(i => ({ type: 'text', text: `Frase ${'a'.repeat(i)} acaba aqui. `, citations: [cit(i, 'x')] })));
+  assert.deepEqual([3, 20, 60, 100].map(n => limitsFor(n).askWords), [75, 102, 166, 230]);
+  assert.deepEqual([3, 20, 60, 100].map(n => limitsFor(n).maxWords), [150, 204, 332, 460]); // the check allows twice the ask, never under 120
+  assert.deepEqual([3, 20, 21, 60, 100].map(n => [limitsFor(n).minSentences, limitsFor(n).maxSentences]), [[2, 5], [2, 7], [3, 7], [3, 12], [3, 12]]);
   assert.deepEqual(check(words(75), 'end_turn', 20), []); // the first prod run's 71 words must pass
-  assert.match(check(words(150), 'end_turn', 20).join(), /150 palavras \(máximo 134\)/);
+  assert.match(check(words(210), 'end_turn', 20).join(), /210 palavras \(máximo 204\)/);
   assert.deepEqual(check(words(200), 'end_turn', 60), []); // a bigger text may say more
-  assert.match(check(words(300), 'end_turn', 60).join(), /300 palavras \(máximo 262\)/);
-  assert.match(check(six, 'end_turn', 10).join(), /6 frases \(2 a 5\)/);
+  assert.match(check(words(340), 'end_turn', 60).join(), /340 palavras \(máximo 332\)/);
+  assert.match(check(six, 'end_turn', 10).join(), /8 frases \(2 a 6\)/);
   assert.deepEqual(check(six, 'end_turn', 60), []);
 });
 
@@ -174,8 +174,8 @@ test('the request: the PDF first with citations on, then the instruction', () =>
   assert.equal(r.model, MODEL);
   assert.equal(r.messages[0].content[0].type, 'document');
   assert.deepEqual(r.messages[0].content[0].citations, { enabled: true });
-  assert.equal(r.messages[0].content[1].text, 'Tipo de iniciativa: Projeto de Lei. Este texto tem 37 páginas (texto longo). Escreve 3 a 7 frases, no máximo 94 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.');
-  assert.match(request('QUJD', 'x', 7).messages[0].content[1].text, /7 páginas \(texto curto\)\. Escreve 2 a 5 frases, no máximo 46 palavras/);
+  assert.equal(r.messages[0].content[1].text, 'Tipo de iniciativa: Projeto de Lei. Este texto tem 37 páginas (texto longo). Escreve 3 a 9 frases, no máximo 129 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.');
+  assert.match(request('QUJD', 'x', 7).messages[0].content[1].text, /7 páginas \(texto curto\)\. Escreve 2 a 6 frases, no máximo 81 palavras/);
 });
 
 test('cost: Haiku standard and batch (half); a call over 100,000 input tokens is priced at the higher rate', () => {
@@ -192,4 +192,46 @@ test('a note the model wrote to itself, or a list of article numbers, never reac
   assert.match(one('Os artigos 1700.º, 2059.º, 2080.º e 2089.º passam a ter nova redação.').join(), /lista de artigos numa frase/);
   assert.deepEqual(one('O artigo 1700.º e o artigo 2059.º mudariam as regras da herança.'), []);
   assert.deepEqual(one('O prazo para aceitar a herança passaria a ser de dois anos.'), []);
+});
+
+test('r9: the answer starts with "Título: …"; splitTitle cuts that line off and leaves the summary (and its citations) alone', () => {
+  const one = splitTitle([{ type: 'text', text: 'Título: Proibir roupa que esconde o rosto\n\nFicaria proibido usar roupa que esconda o rosto.', citations: [cit(2, 'é proibida a utilização')] }]);
+  assert.equal(one.title, 'Proibir roupa que esconde o rosto');
+  assert.equal(one.content[0].text, 'Ficaria proibido usar roupa que esconda o rosto.');
+  assert.deepEqual(one.content[0].citations, [cit(2, 'é proibida a utilização')]);
+
+  // the title line can end inside a block, or fill whole blocks; the summary's own blocks keep their citations
+  const split = splitTitle([
+    { type: 'text', text: 'Título: "Baixar o IVA da eletricidade."\n' },
+    { type: 'text', text: '\nA eletricidade passaria a ter taxa reduzida', citations: [cit(1, 'taxa reduzida de IVA')] },
+    { type: 'text', text: '. A lei entraria em vigor logo.', citations: [cit(2, 'dia seguinte')] }
+  ]);
+  assert.equal(split.title, 'Baixar o IVA da eletricidade');
+  assert.deepEqual(toSentences(split.content).map(s => s.pages), [[1, 2], [2]]); // the full stop that ends sentence 1 sits in the second cited block
+  assert.equal(toSentences(split.content)[0].text, 'A eletricidade passaria a ter taxa reduzida.');
+
+  const none = [{ type: 'text', text: 'Sem título aqui.', citations: [cit(1, 'x')] }];
+  assert.deepEqual(splitTitle(none), { title: null, content: none });
+});
+
+test('r9: a plain title must be short, one expression, not the bill\'s name, and use only numbers from the official title or the summary', () => {
+  const summary = toSentences([{ type: 'text', text: 'Quem matasse um animal teria pena de 6 meses a 3 anos.', citations: [cit(1, 'prisão de 6 meses a 3 anos')] }]);
+  const official = 'Procede à alteração do Código Penal e reforça a proteção dos animais';
+  assert.deepEqual(checkTitle('Punir com prisão quem mate um animal', official, summary), []);
+  assert.deepEqual(checkTitle('Prisão de 6 meses a 3 anos para quem mate um animal', official, summary), []); // numbers are in the summary
+  assert.match(checkTitle(null, official, summary).join(), /sem título/);
+  assert.match(checkTitle('Animais', official, summary).join(), /1 palavras|título com/);
+  assert.match(checkTitle('Esta é uma frase muito comprida que nunca caberia num cartão nem num jogo de telemóvel de ninguém', official, summary).join(), /palavras/);
+  assert.match(checkTitle('Proteger os animais. Punir quem os maltrate', official, summary).join(), /mais do que uma frase/);
+  assert.match(checkTitle('Projeto de Lei sobre animais de companhia', official, summary).join(), /nomeia o diploma/);
+  assert.match(checkTitle('Prisão de 5 anos para quem mate um animal', official, summary).join(), /número\(s\) do título fora/);
+  assert.match(checkTitle('Hmm, preciso de pensar num título', official, summary).join(), /nota do modelo/);
+});
+
+test('r9: the official title goes to the model in the request, and a request without one is unchanged', () => {
+  assert.match(instruction(3, 'Projeto de Lei', 'Altera a Lei da Nacionalidade'), /Tipo de iniciativa: Projeto de Lei\. Título oficial: "Altera a Lei da Nacionalidade"\. Este texto tem 3 páginas/);
+  assert.equal(instruction(3, 'Projeto de Lei'), instruction(3, 'Projeto de Lei', null));
+  const r = request('QUJD', 'Projeto de Lei 1/XVII', 5, 'Projeto de Lei', 'Altera a Lei da Nacionalidade');
+  assert.match(r.messages[0].content[1].text, /Título oficial: "Altera a Lei da Nacionalidade"/);
+  assert.match(r.system, /Título: /);
 });

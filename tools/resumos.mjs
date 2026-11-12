@@ -29,7 +29,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { AR_LICENCE, AR_LICENCE_URL, LIVE_DIR, ROOT, download, fact, fetchArDataset, keepRaw, sha256, writeOut } from './lib/official.mjs';
 import {
   MAX_ATTEMPTS, MAX_PAGES, MODEL, MODEL_LABEL, PROMPT_VERSION, SUMMARY_RULE, SYSTEM_PROMPT,
-  cacheName, canReuseAnswer, check, costOf, instruction, isPdf, isSettled, laws, needsCall, pageCount, plan, request, toSentences
+  cacheName, canReuseAnswer, check, checkTitle, costOf, instruction, isPdf, isSettled, laws, needsCall, pageCount, plan, request, splitTitle, toSentences
 } from './lib/resumos.mjs';
 
 const KEY = process.env.ANTHROPIC_RELATOR_API_KEY;
@@ -46,7 +46,7 @@ const RATE_TRIES = 4;
 const callApi = async job => {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await client.messages.create(request(job.buf.toString('base64'), `${job.law.type} ${job.law.number}`, job.pages, job.law.type));
+      return await client.messages.create(request(job.buf.toString('base64'), `${job.law.type} ${job.law.number}`, job.pages, job.law.type, job.law.title));
     } catch (e) {
       const perMinute = e instanceof Anthropic.RateLimitError && !/spend limit|usage limit|credit/i.test(e.message ?? '');
       if (!perMinute || attempt >= RATE_TRIES) throw e;
@@ -140,9 +140,10 @@ function record(job, message, batch, paidNow = true) {
   const usage = message.usage;
   if (paidNow) { tokensIn += usage.input_tokens; tokensOut += usage.output_tokens; spent += costOf(usage, batch); saveAnswer(job, message); }
   else counts.fromCache++;
-  const sentences = toSentences(message.content);
-  const fails = check(sentences, message.stop_reason, job.pages);
-  const base = { link: job.law.link, sha256: job.sha, pages: job.pages, model: MODEL, promptVersion: PROMPT_VERSION, instruction: instruction(job.pages, job.law.type), checkedAt: new Date().toISOString() };
+  const { title, content } = splitTitle(message.content);
+  const sentences = toSentences(content);
+  const fails = [...check(sentences, message.stop_reason, job.pages), ...checkTitle(title, job.law.title, sentences)];
+  const base = { link: job.law.link, sha256: job.sha, pages: job.pages, model: MODEL, promptVersion: PROMPT_VERSION, instruction: instruction(job.pages, job.law.type, job.law.title), checkedAt: new Date().toISOString() };
   if (fails.length) {
     counts.failed++;
     const before = live.items?.[job.law.id];
@@ -155,6 +156,7 @@ function record(job, message, batch, paidNow = true) {
   receipts.set(textId(job.law.id), job.receipt());
   items[job.law.id] = {
     ...base, src: { source: textId(job.law.id), field: 'IniLinkTexto' }, modelLabel: MODEL_LABEL,
+    plainTitle: title,
     sentences: sentences.map(s => ({ text: s.text, pages: s.pages }))
   };
 }
@@ -203,7 +205,7 @@ if (jobs.length && !stopCalls && BATCH) {
     const byId = new Map(group.map(j => [j.law.id, j]));
     try {
       const created = await client.messages.batches.create({
-        requests: group.map(j => ({ custom_id: j.law.id, params: request(j.buf.toString('base64'), `${j.law.type} ${j.law.number}`, j.pages, j.law.type) }))
+        requests: group.map(j => ({ custom_id: j.law.id, params: request(j.buf.toString('base64'), `${j.law.type} ${j.law.number}`, j.pages, j.law.type, j.law.title) }))
       });
       console.log(`Batch ${created.id}: ${group.length} textos enviados; à espera do resultado (normalmente menos de 1 hora)…`);
       const t0 = Date.now();

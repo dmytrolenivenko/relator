@@ -75,3 +75,51 @@ test('scoreRound: the verdict is read from the card, never worked out from its t
   assert.equal(scoreRound(round, round.map(c => c.verdict)), 6);
   assert.equal(scoreRound(round, round.map(c => c.verdict === 'sim' ? 'nao' : 'sim')), 0);
 });
+
+// ---- scoring rule, answer split and the queue (2026-11-11) ----
+const { isScored, splitAnswer, stepUp, startLane, unscoredOf, LANE } = P;
+
+test('isScored: a bare or non-conditional verdict scores; a conditional answer or a two-part question does not', () => {
+  assert.equal(isScored({ q: 'Posso votar pela internet?', a: 'Não. O voto é presencial.' }), true);
+  assert.equal(isScored({ q: 'Posso votar?', a: 'Sim.\nUm documento com fotografia.' }), true);
+  assert.equal(isScored({ q: 'Posso votar se fizer 18 anos?', a: 'Sim, uma vez que foi inscrito a título provisório.' }), true);
+  assert.equal(isScored({ q: 'Posso revelar o meu voto?', a: 'Não, se estiver no interior da assembleia de voto.' }), false);
+  assert.equal(isScored({ q: 'Posso votar com braille?', a: 'Sim, em eleições para o Presidente da República.' }), false);
+  assert.equal(isScored({ q: 'Estou internado. Posso votar? O que devo fazer e em que prazo?', a: 'Sim.\nAté ao 20.º dia.' }), false);
+  assert.equal(isScored({ q: 'Posso votar?', a: 'Depende do caso.' }), false);
+});
+
+test('the real published file: the rule gives a playable, balanced pool and puts the conditional answers in «Para ler»', () => {
+  const f = path.resolve(import.meta.dirname, '../../web/public/data/primeira-vez.json');
+  const cards = readPrimeira(JSON.parse(fs.readFileSync(f, 'utf8')));
+  const scored = cards.filter(isScored);
+  assert.ok(scored.filter(c => c.verdict === 'sim').length >= 3 && scored.filter(c => c.verdict === 'nao').length >= 3);
+  assert.equal(scored.length + unscoredOf(cards).length, cards.length);
+  for (const c of unscoredOf(cards)) assert.ok(!isScored(c));
+});
+
+test('drawRound: an unscored card is never drawn, and a file with too few scored cards is not playable', () => {
+  const cond = [card('c1', 'sim', { a: 'Sim, em eleições para o PR.' }), card('c2', 'nao', { a: 'Não, se estiver na assembleia.' }), card('c3', 'nao', { q: 'Posso c3? O que devo fazer?' })];
+  const p = readPrimeira(file([...pool(3, 3), ...cond]));
+  for (let k = 0; k < 20; k++) assert.ok(drawRound(p, a => [...a].sort(() => Math.random() - .5)).every(c => !cond.some(x => x.id === c.id)));
+  assert.equal(readPrimeira(file([...pool(2, 3), ...cond])), null, 'only two scored Sim');
+  assert.equal(unscoredOf(p).length, 3);
+});
+
+test('splitAnswer: the head is the first sentence; «www.» and «13.º» do not end it; no word is lost', () => {
+  assert.deepEqual(splitAnswer('Sim.\nPode usar outro documento.'), { head: 'Sim.', rest: 'Pode usar outro documento.' });
+  assert.equal(splitAnswer('Sim, em www.eportugal.gov.pt e www.portaldoeleitor.pt (só produz efeitos após confirmar).').rest, '');
+  assert.equal(splitAnswer('Sim, se o internamento incluir o período entre o 13.º dia anterior e o 10.º. Depois, o prazo.').head, 'Sim, se o internamento incluir o período entre o 13.º dia anterior e o 10.º.');
+  const real = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, '../../web/public/data/primeira-vez.json'), 'utf8'));
+  const norm = x => x.replace(/\s+/g, ' ').trim();
+  for (const c of real.cards) { const { head, rest } = splitAnswer(c.a); assert.equal(norm(`${head} ${rest}`), norm(c.a), c.id); }
+});
+
+test('stepUp: each right answer moves you up one place; the sixth takes you into the urn; nothing else changes', () => {
+  let l = startLane();
+  assert.equal(l.order[0], 'me');
+  for (let k = 1; k < LANE; k++) { l = stepUp(l); assert.equal(l.order.indexOf('me'), k); assert.equal(l.urn, false); assert.equal(new Set(l.order).size, LANE); }
+  l = stepUp(l); assert.equal(l.urn, true);
+  assert.equal(stepUp(l), l, 'in the urn, nothing moves');
+  assert.deepEqual(startLane().order, ['me', 'o1', 'o2', 'o3', 'o4', 'o5'], 'a fresh lane is not the one that moved');
+});

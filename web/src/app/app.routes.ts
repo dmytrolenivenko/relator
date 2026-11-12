@@ -52,6 +52,8 @@ export const routes: Routes = withThemes([
     title: 'Relator.pt · Deputado'
   },
   // The previous hub and its side games, retired for the three games: old shared links land on the hub.
+  // The journey's own address: the same page, straight into «O teu percurso» (a query, so the header link keeps the page and its state).
+  { path: 'vota-tu/percurso', redirectTo: '/vota-tu?jogo=percurso' },
   { path: 'vota-tu/finalistas', redirectTo: 'vota-tu' },
   { path: 'vota-tu/adivinha', redirectTo: 'vota-tu' },
   { path: 'vota-tu/antigo', redirectTo: 'vota-tu' },

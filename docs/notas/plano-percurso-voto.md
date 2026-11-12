@@ -1,5 +1,9 @@
 # Plan: "O teu percurso" — one 15-minute journey to a vote, with receipts
 
+> **2026-11-12:** the journey became a **funnel of parties in 8 chapters**: 12 cards (6 parties stay) → 10 duels (4 stay) → red lines (3 finalists) → the reveal (who left, and why) → **O dossiê** (new: per finalist, in the reader's themes, what it proposed and what became of it, what it voted against, who it votes with, and the reader reacts «convence-me» / «não me convence»; with 3 finalists the least convincing leaves) → the final → the result with «Porque ganhou» and «Como chegaste aqui». Pure rules: `scoring.ts` (`keepTop`, `finalistsOf`), `dossier.ts`; tests `tools/test/vota-tu-dossier.test.mjs`. See `funcionalidades.md` 1.30.
+
+> **2026-11-11:** the journey moved out of the Funil into its own module, `vota-tu-percurso.ts` (`/vota-tu/percurso`), as 7 chapters; `/vota-tu` is now three doors (Decidir / Perceber / Jogar) and the Vota tu dropdown menu was removed. See `funcionalidades.md` 1.30. The text below is the original plan and is not rewritten; where it describes the Funil journey mode, the door, the gate or the six-step bar, it is superseded.
+
 Written 10-11-2026. Branch `percurso-voto`, from `master`, in `c:\repos\relator` itself (`git checkout -b percurso-voto master`; **never a worktree**).
 
 This plan is written so that an implementer makes **no design decisions**: every file, function, signature, `data-act`, CSS class, pt-PT sentence and test case is given. Where the plan says "word for word", copy the text exactly, including «» quotes and the final full stop. Where it says "as is", move code without changing a character except the import path. If something in the code does not match what this plan says it finds, **stop and report the difference** instead of improvising.

@@ -26,6 +26,10 @@ export interface Law {
   link: string;
   /** IniId: the key of resumos.json (the E3 summary of the law's text). */
   iniId: string;
+  /** Where the initiative is on its route, as votes.json words it (e.g. "Em especialidade"); '' in files built before the Percurso. */
+  stage: string;
+  /** How it ended: 'publicada' = became law, 'rejeitada' = fell; null = still on its way (or not known). */
+  end: 'publicada' | 'rejeitada' | null;
 }
 
 /** A sitting deputy, as «O teu deputado» needs it (deputies.json). */
@@ -54,7 +58,11 @@ export interface VotaTuData {
 /** Published with the games: which votes are in the pool. */
 export const POOL_SCOPE =
   'Entram as leis desta legislatura votadas na primeira votação (a votação na generalidade) e aprovadas ou rejeitadas, ' +
-  'com autor identificado (um grupo parlamentar ou o Governo) e com a posição dos partidos registada. Votações repetidas contam uma vez.';
+  'com autor identificado (um grupo parlamentar ou o Governo) e com a posição dos partidos registada. Votações repetidas contam uma vez. ' +
+  'Ficam de fora as leis sobre as Regiões Autónomas (Açores e Madeira), que só dizem respeito a parte do país.';
+
+/** A law about the Autonomous Regions (its title says so). Case-sensitive on Madeira: «madeira ardida» is timber, not the island. */
+export const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b/;
 
 const official = (u: string | null | undefined): string =>
   u && /^https:\/\//.test(u) ? u : 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/IniciativasLegislativas.aspx';
@@ -75,6 +83,7 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
     const date = v.dates.generalidade;
     if (v.kind !== 'lei' || v.duplicateOf || !v.vote.positions || !v.theme.id || !date) continue;
     if (res !== 'Aprovado' && res !== 'Rejeitado') continue;
+    if (REGIONAL.test(v.title.value)) continue;
     if ((v.authors.kind !== 'grupo' && v.authors.kind !== 'outro') || !v.authors.names.length) continue;
     const positions = v.vote.positions;
     all.push({
@@ -90,7 +99,9 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
       phase: v.phaseNote?.value ?? null,
       pos: Object.fromEntries(codes.map(p => [p, positions[p] ?? null])),
       link: official(v.links.official),
-      iniId: v.iniId
+      iniId: v.iniId,
+      stage: v.stage?.label ?? '',
+      end: v.stage?.end === 'publicada' || v.stage?.end === 'rejeitada' ? v.stage.end : null
     });
   }
 

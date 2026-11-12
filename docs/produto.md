@@ -131,7 +131,7 @@ Início · Parlamento · Dinheiro · Influência · Sobre                      [
 ├── Influência      who is heard and consulted           free (added 22 Oct 2026)
 │     audiências · audições · pareceres · consultas · registo UE · from 2027: RTRI, lobbying meetings (D10–D13)
 ├── Sobre           how it works, sources, history
-└── [Vota tu]       the button: the journey, then the three games behind the result   free · grants, schools, donations
+└── [Vota tu]       the button: three doors (Decidir: the journey; Perceber: the explainers; Jogar: the games)   free · grants, schools, donations
       Funil · Cartas · Às cegas · "Como funciona o Parlamento" · later: school pack (E5)
 
 Footer only:  Para empresas  →  /empresas: a landing page, a real sample report, "join the pilot"

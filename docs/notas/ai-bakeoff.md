@@ -326,3 +326,28 @@ Altera a Lei n.º 37/81, de 3 de outubro, que aprova a Lei da Nacionalidade
 | Haiku 5.5 (r1) | Esta proposta de lei altera a Lei da Nacionalidade (Lei n.º 37/81). **(sem citação)** Passa a exigir-se sempre a residência legal dos progenitores em território nacional à data do nascimento, e a atribuição da cidadania deixa de ser feita ope legis e passa a ser necessária uma declaração positiva de vontade, naturalmente a cargo do progenitor. *(pág. 21)* Na naturalização, o Governo passa a poder conceder a nacionalidade a quem cumpra requisitos como residir legalmente no território português há pelo menos 7 ou 10 anos. *(pág. 29)* São revogados os procedimentos extraordinários para os descendentes de judeus sefarditas. *(pág. 37)* | **falha**: 92 palavras; 4 frases; frase sem citação: "Esta proposta de lei altera a Lei da Nacionalidade…"; número fora do excerto citado: 37, 81 | 141 053 / 304 | $0.0713 |
 | Sonnet 5.5 (r1) | A proposta altera a Lei da Nacionalidade, passando a exigir que, para filhos de estrangeiros nascidos em Portugal, um dos progenitores resida legalmente no país há pelo menos três anos e que seja feita uma declaração de vontade. *(pág. 28)* Na naturalização, a residência legal exigida passa a ser de 7 ou 10 anos, e são acrescentados requisitos de conhecimento da cultura e dos direitos e deveres. *(pág. 29)* Prevê ainda a perda da nacionalidade para naturalizados condenados por certos crimes. *(pág. 31)* | **falha**: 77 palavras | 141 136 / 244 | $0.2847 |
 
+
+## Follow-up 2026-11-12: prompt r8 (not yet run against the API)
+
+r7 summaries were faithful but still confusing: a literal paraphrase that kept the official term ("Comissão Eventual de Verificação de
+Poderes", "subsecção estatística") with no room to say what it means. Changes in `tools/lib/resumos.mjs`:
+
+- **Prompt r8.** Lead with who is affected and what changes, active voice, no "A presente lei…" openings, keep every exception or limit,
+  explain an unfamiliar term in brackets with its everyday meaning (only when sure of it), never compute or convert a number (the check
+  rejects any digit not in the cited excerpt), skip form-only changes, plus one invented example of the tone.
+- **Length ask 35 + 1.6 × pages → 70 + 1.6 × pages words** (about 75 for a 3 page text; the check still allows twice the ask).
+- **`effort: 'low'` → `'medium'`, `max_tokens` 4000 → 8000.** Output tokens per text go up, so the daily 300-text / ~3 USD cap buys fewer
+  texts per run until the cost is measured.
+- A new `PROMPT_VERSION` applies only to laws with no summary yet (and retried failures): `isSettled` keeps every stored summary that has
+  sentences, whatever model or prompt made it. Fixing the existing r7 summaries therefore needs a separate pass; it does not happen by itself.
+
+Unverified until a real run: that Haiku follows the new rules, that the bracket explanations are right, and the new cost per text.
+Plan: run 5–10 real texts at r7 and r8 side by side before the full refresh.
+
+### 2026-11-12, later: prompt r9 adds a plain-language title
+
+Official titles (`IniTitulo`, shown unchanged) are written in legal language too ("Procede à décima primeira alteração à Lei n.º 37/81…"), and the games and
+Vota tu show only a line. r9 makes the model write, as the first line of its answer, `Título: …` (4–12 words, infinitive for what would change, no diploma name,
+only numbers from the official title or the summary), then the summary. `splitTitle` cuts that line off before the sentence checks; `checkTitle` rejects a missing,
+too long, multi-sentence or diploma-naming title, or a number that is in neither the official title nor the summary; a failing title fails the entry (retried like any
+failure). Stored as `plainTitle`; the official title is never replaced. Unverified until a real API run.

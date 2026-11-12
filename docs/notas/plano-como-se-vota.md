@@ -1,10 +1,10 @@
 # Plan: building Part 4 «Como se vota» (A of [`plano-primeira-vez.md`](plano-primeira-vez.md))
 
-Status 11-11-2026: **built, uncommitted** (M0 to M7 of §5 done: `web/public/explicador/4-voto.html` + `4-voto.js`, shared art in `art.js`,
+Status 11-11-2026 (evening): **rewritten to 25 steps, uncommitted**; first version was **built, uncommitted** (M0 to M7 of §5 done: `web/public/explicador/4-voto.html` + `4-voto.js`, shared art in `art.js`,
 `sets.js` and `engine.js`, the index card, «de 4» on Parts 1 to 3, the docs). Phase 1 (the step) is committed (`5cac4e14`) and
 `web/public/data/primeira-vez.json` is real. The story is the approved beat sheet below; the method was the `story-teller` skill (CREATE mode).
 
-Checked with one frame per rest frame on phone and PC (all 14 steps), the ambient-life probe (every rest frame has two or more loops), a
+Checked with one frame per rest frame on phone and PC (first version, 14 steps), the ambient-life probe (every rest frame has two or more loops), a
 direct jump to steps 9, 12 and 14 (`#N`, same picture as playing there), and the no-data ending. Open in the browser:
 `http://localhost:4200/explicador/4-voto.html` (a new file in `web/public` needs `ng serve` restarted).
 
@@ -17,28 +17,52 @@ and `fluxos/vota-tu-percurso.html` with those two entry points. All three live i
 
 ---
 
-## 1. The story (approved beat sheet, 14 steps)
+## 1. The story (rewritten 11-11-2026 after Mika's first read: 33 steps, plain words)
 
-Captions are our words and carry **no fact and no number**. Every fact is in the «fonte» chip, word for word, from the file.
+The first version (14 steps) was read by the user as confusing: captions were riddles (a cake, «a escola abre a porta») and steps were missing (where to vote, the ballot, the booth, the cross).
+Rule now: **each caption explains, in short plain Portuguese (B1, «tu»); no fact is typed into it that the file does not give** — hours, the age, the request days
+and the early-voting day are written into captions *from the file* (`R.abre`, `R.fecha`, `R.maior`, `R.pedidoDe/Ate`, `R.dia`); every rule is in the «fonte» chip, which now opens with the official question.
+Four facts were added to the step (`local`, `assinalar`, `enganar`, `segredo`). One name for the place: «assembleia de voto»; «mesa» is the table inside it.
 
-| # | Phase (bg) | Caption | What the reader sees | Chip |
+| # | Phase | Caption (our words) | Picture | Chip |
 |---|---|---|---|---|
-| 1 | 0 · Já estás inscrito (cream) | «Antes de votares, já estás na lista.» | The grey dot with a cake, its candles from `registo.idade`. A card with its face slides into a wooden cabinet by itself: the dot does nothing. | `registo` |
-| 2 | | «No dia dos anos, o cartão fica completo.» | One more candle lights gold, the outline card fills, the dot hops. Small line: «Queres confirmar onde estás?» + a second chip. | `dezoito`, `verificar` |
-| 3 | 1 · Leva um documento (sky) | «Leva um documento.» | The citizen card pops onto the table; the dot takes it. | `documentos` |
-| 4 | | «Não tens o cartão? Há outros.» | Passport and driving licence pop beside it, one by one. | `documentos` |
-| 5 | | «E se não tiveres nenhum?» | Two neighbour dots step up, a hand on the chest. The dot leaves with the card and walks right. | `semDocumento` |
-| 6 | 2 · A escola abre (sage) | «A escola abre a porta de manhã.» | School front. The clock hand sweeps to `horario.abre`; the door leaves open; the dot hops in; the camera pushes into the door's light. | `horario` (first sentence) |
-| 7 | | «Mostras o documento à mesa.» | Inside (`bld-polling`): a table of three members. The same card; one ticks the list. | |
-| 8 | | «Votas e pões o boletim na urna.» | Booth, the folded ballot into the urn, the urn squashes. The camera pulls back out through the door. | |
-| 9 | 3 · A fila ainda conta (sand) | «Ao fim do dia, ainda há fila.» | The hand sweeps on to `horario.fecha`; three voters wait outside. | `horario` (whole text) |
-| 10 | | «Quem já está lá dentro, vota.» | The door shuts behind the last in the queue; the queue goes in. No late runner (the text does not say it). | |
-| 11 | 4 · Não podes no domingo? (lilac) | «Se não puderes, votas antes.» | A two-week calendar: the request window lights (`pedidoDe`→`pedidoAte`), then the early-voting day (`dia`). | `antecipadoDatas` |
-| 12 | | «E até noutra cidade.» | The ID card becomes a pin on the map; the dot arcs to another town and lands at a small early-voting table with an urn. | `antecipado` |
-| 13 | closing board | «O teu dia de voto, do princípio ao fim.» | Road walked, five stops lit: Inscrito · Documento · Abre · Fecha · Antes. | |
-| 14 | payoff | | The hero's ballot flies into an urn at the last stop, it squashes, a small burst, the board dips. Then the end block. | |
+| 1 | Estás na lista | Para votar, o teu nome tem de estar na lista dos eleitores. (recenseamento) | dot, card file, a card appears beside it | |
+| 2 | | Se és cidadão português, ficas na lista sem fazer nada. | the card goes into the file by itself | registo |
+| 3 | | Ainda não tens [18] anos? A inscrição fica à espera. | cake, candles from the file; outline card | dezoito |
+| 4 | | No dia em que fazes [18] anos, a inscrição fica completa. Já podes votar. | candle lights, card fills | dezoito |
+| 5 | Onde votas | Cada pessoa vota num sítio certo: a tua assembleia de voto. Podes ver qual é na internet ou por SMS. | thought bubble: school + pin | verificar, local |
+| 6 | Leva um documento | Leva um documento com a tua fotografia. | the ID card | documentos |
+| 7 | | Não tens o cartão de cidadão? Serve outro documento com fotografia. | passport, licence | documentos |
+| 8 | | Sem nenhum documento? Dois outros eleitores podem dizer à mesa quem tu és. | two neighbours, hand on chest | semDocumento |
+| 9 | Vais votar | No dia da eleição, vais à tua assembleia de voto. | through the door to the school; the pin lands on it | |
+| 10 | | De manhã, a porta abre às [8]h. | clock to the opening hour, door opens | horarioAbre |
+| 11 | | Lá dentro, na mesa, mostras o documento. | the table of three | |
+| 12 | | Procuram o teu nome na lista. Estás lá? Então podes votar. | nod, tick | |
+| 13 | | Recebes o boletim de voto: o papel onde votas. | the ballot flies to the dot's hand | |
+| 14 | | Vais à cabine. Lá dentro votas sozinho: ninguém vê. | into the booth | segredo |
+| 15 | | Marca uma só cruz no quadrado da tua escolha. Enganaste-te? Pede outro boletim à mesa. | big ballot, pencil draws the cross | assinalar, enganar |
+| 16 | | Dobras o boletim, para ninguém ver a tua escolha. | the folded ballot, big | |
+| 17 | | Pões o boletim na urna. Já votaste! | drop, squash, cheer | |
+| 18 | Chega a tempo | Ao fim do dia, a votação fecha às [19]h. Chega a tempo! | clock to closing, queue forms | horario |
+| 19 | | Quem já está na fila quando fecha, ainda vota. Depois, a porta fecha. | queue goes in, door shuts | |
+| 20 | Não podes ir? | Não vais poder ir no dia da eleição? Podes votar mais cedo. | calendar, election day marked | |
+| 21 | | Primeiro, pedes para votar mais cedo: pela internet ou por carta, entre [14] e [10] dias antes da eleição. | request days light | antecipadoDatas |
+| 22 | | Depois, votas [7] dias antes da eleição, numa mesa à tua escolha. | vote day lights | |
+| 23 | | A mesa pode ser em qualquer cidade, mesmo longe de casa. | map, pin, early table | antecipado |
+| 24 | closing board | O teu dia de voto, do princípio ao fim. | six stops walked | |
+| 25 | payoff | | ballot into the last urn, burst, end block («Fazer o teste →», «Começar o percurso →») | |
 
-End block (HTML, like Part 3's): «Começar o percurso →» to `/vota-tu`. The «Testa em 1 minuto» link to B is added in B's commit.
+Second round (Jimmy, Jessica, 11-11): the lookup (site and SMS number) and the request addressee are in the captions, read from the file; one word each («mesa» = the officials, «local de voto» = the early place); «em segredo» instead of «sozinho»; the queue is now two steps (19a it steps up to the door, with the priority line and its chip, 19b they go in and the door shuts), so the table above shifts by one after step 19 (early voting = 21–24, board 25, payoff 26). Fact `prioridade` added.
+
+Third round (11-11): two facts from the CNE «Esclarecimentos» PDF (see docs/fontes.md): step 12b «E se o teu nome não estiver lá? Em regra, não votas. Por isso, confirma antes.» (the tick turns into a red cross; chip `omissao`) and step 14b «Não consegues votar sozinho, por doença ou deficiência? Podes ir com outro eleitor à tua escolha.» (a second dot comes to the booth and steps back out; chip `acompanhado`). Step 13 now starts «Está tudo certo? Recebes…». Early voting names the Portal do Eleitor and the Ministry. The part is 28 steps; the numbering above shifts by one after step 12 and by one after step 14.
+
+Fourth round (11-11): 31 steps. Step 5 is two screens (the place; then recenseamento.pt / SMS 3838 with the SMS text), «not on the list» has both cases (not inscribed → no; inscribed but missing from the table's copy → the table checks the register and lets you vote), early voting is portal then letter, any elector may, priority people are named in words, and step 2 says to update the address on the cartão de cidadão (fact `mudeiMorada`).
+
+Fifth round (11-11): the gov.pt guide (docs/fontes.md) adds: the digital document on the gov.pt app (step 7, small line), the blank and the null vote (a beat after the cross: a second red cross, «mais de uma cruz, rasuras ou escritos tornam o voto nulo; sem cruz nenhuma, é voto em branco»; the example is put away before the fold), the early request at `votoantecipado.pt` (read from the page), the letter's address and contents, and what you bring on the early-vote day (document and your parish). 32 steps.
+
+Sixth/seventh round (11-11): the letter is two screens (recipient and address, «Manda com folga»; then what it must contain). 33 steps. Final reads: Mika and Jessica FLAWLESS, Jimmy asked for the letter deadline and channel, which no official text gives.
+
+Not in the part because the file does not say it (add a source first): who else, besides Portuguese citizens, may vote; what happens if your name is not on the list; what a spoiled or double cross does.
 
 ---
 
