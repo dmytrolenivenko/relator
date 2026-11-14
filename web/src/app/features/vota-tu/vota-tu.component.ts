@@ -59,7 +59,7 @@ export class VotaTuComponent {
         this.widget = mountVotaTu(el.nativeElement, buildVotaTuData(votes, parties, gloss, iniId => firstValueFrom(this.resumos.optional$).then(f => f?.items[iniId] ?? null),
           () => firstValueFrom(this.deputies.file$).then(f => f.deputies.filter(x => x.status.value?.startsWith('Efetivo')).map(x => ({ id: x.id, name: x.name.value, party: x.party.value ?? '', district: x.district.value ?? '' }))),
           () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira)), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
-        // ?jogo=percurso|funil|cartas|cegas|primeira|duo (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
+        // ?jogo=percurso|funil|cartas|cegas|primeira|quem|duo (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
         // ?tema=&sub= (or an old ?tema=<committee>, ?comissao=<code>) opens the Funil with that theme chosen (docs/design.md §6.6).
         const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo');
         if ((q.get('tema') || q.get('comissao')) && this.widget.theme(q.get('tema'), q.get('sub'), q.get('comissao'))) return;

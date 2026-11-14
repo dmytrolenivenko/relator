@@ -7,7 +7,7 @@ import type { Line, Mark } from './scoring';
 
 /* Game 1 · Funil: from what worries you to one party (cards, red lines, a final of locked cards). */
 export function createFunil(S: Shared): Game & { gameName(): string; startJourney(count?: boolean): void; restartPlain(): void; isJourney(): boolean; atDoor(): boolean; inJourney(): boolean; fresh(): boolean; begin(from: 'cartas' | 'cegas', init: { ans?: Answered[]; q: Law[]; top: string[] }, note: string): void; startLines(note?: string): void; preset(pick: string): void; startDuo(): void } {
-  const { PARTIES, nameOf, colorOf, PICKS, inPicks, pickLabel, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, dt, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, POS_SHORT, posKey, record, district, saveDistrict, deputiesLoaded, ADAPT_RULE, LIFE, nextCard, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
+  const { PARTIES, nameOf, colorOf, PICKS, inPicks, pickLabel, ALL, byDate, TODAY, neutralMap, POOL_RULE, balanced, dealCards, pts, scoreOf, rankOf, shortlist, isTie, RULE_SCORE, countsLine, esc, dt, chip, chips, list, themeLabel, shortTheme, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, POS_SHORT, posKey, record, district, saveDistrict, deputiesLoaded, ADAPT_RULE, LIFE, nextCard, resultLine, ruleBox, rankBox, resetAnim, TITLE_CLAMP, lawHead, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, sameAnswer, closeNote, splits, bar, toast, render } = S;
 
   type FStep = 'door' | 'names' | 'themes' | 'swipe' | 'd1' | 'lines' | 'd2' | 'final' | 'disagree' | 'result';
   interface FState {
@@ -239,7 +239,7 @@ export function createFunil(S: Shared): Game & { gameName(): string; startJourne
       const n = marked().length, max = maxLines(), order = F.mo.filter(id => F.marks[id]);
       const lineCard = (l: Law) => {
           const m = F.marks[l.id], full = n >= max && !m, side = m === 'F' ? 'must' : m === 'C' ? 'never' : '';
-          return `<div class="lc ${m ? 'on ' + side : ''}">${m ? `<span class="rib">Linha vermelha ${order.indexOf(l.id) + 1} · ${m === 'F' ? 'tem de passar' : 'não pode passar'}</span>` : ''}<span class="lth">${themeLabel(l.theme)}${!inMine(l) ? ' · de outro tema' : ''}</span><span class="lt ${l.title.length > TITLE_CLAMP ? 'clamp' : ''}">${esc(l.title)}</span>${l.title.length > TITLE_CLAMP ? '<button type="button" class="link more" data-act="title-more">ver título completo</button>' : ''}${lawNotes(l)}
+          return `<div class="lc ${m ? 'on ' + side : ''}">${m ? `<span class="rib">Linha vermelha ${order.indexOf(l.id) + 1} · ${m === 'F' ? 'tem de passar' : 'não pode passar'}</span>` : ''}<span class="lth">${themeLabel(l.theme)}${!inMine(l) ? ' · de outro tema' : ''}</span>${lawHead(l, 'line')}${lawNotes(l)}
             <div class="lc-b"><button class="ob must ${m === 'F' ? 'on' : ''}" data-act="mark" data-arg="${esc(l.id)}|F" aria-pressed="${m === 'F'}" ${full ? 'disabled' : ''}>Tem de passar</button><button class="ob never ${m === 'C' ? 'on' : ''}" data-act="mark" data-arg="${esc(l.id)}|C" aria-pressed="${m === 'C'}" ${full ? 'disabled' : ''}>Não pode passar</button></div></div>`;
         };
             return `<div class="dec"><h2 style="font-size:23px">O que é inegociável para ti?</h2>

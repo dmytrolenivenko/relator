@@ -13,9 +13,10 @@ name: Deploy PROD (release + daily data)
 
 on:
   schedule:
-    - cron: '0 5 * * *'
-    # Once a day. The 13:00 catch-up run was removed: a source that was down at 05:00 keeps its published copy until the
-    # next day (or a manual run); the relay (relay/, plan in docs/notas/plano-relay.md) covers sites that refuse the runners.
+    # Once a day, 08:17 UTC (08:17 in Lisbon in winter, 09:17 in summer). Moved from 05:00 on 14 Nov 2026: the official sites refused the
+    # runners at night more than in working hours. Minute 17, not 00: GitHub delays the runs queued on the hour. A site that refuses
+    # the run is asked again 10 minutes later in the same run (step 4b); still refused = stale data = the job fails.
+    - cron: '17 8 * * *'
   workflow_dispatch:
     inputs:
       accept_data_drop:
@@ -24,10 +25,6 @@ on:
         default: false
       skip_data:
         description: "Deploy the site code with the data already committed: no download, no history (e.g. while an official file is wrong)"
-        type: boolean
-        default: false
-      resumos_batch:
-        description: "AI summaries, first fill: every initiative with a text (about 2,300), in one Message Batch (half price; waits up to ~3 h). Daily runs do not need it"
         type: boolean
         default: false
   # release = the live site: a merge master → release goes live. The job's own data commit does not
@@ -46,8 +43,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    # A first fill of the AI summaries waits for a Message Batch (usually under an hour): more room only then.
-    timeout-minutes: ${{ inputs.resumos_batch && 240 || 60 }}
+    # Room for the data step, a 10 minute wait and a second pass when a site refused (step 4b), the build and the deploy.
+    timeout-minutes: 90
     steps:
       # Always the live branch, whatever started the run. No token left in .git/config: npm runs
       # third-party install scripts later; only the commit step gets the token, for its push.
@@ -95,16 +92,6 @@ jobs:
           # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build step finds, not an empty folder.
           restore-keys: derived-v
 
-      # The AI summaries' paid answers (tools/resumos.mjs saves each one the moment it arrives). Restored here and saved again after the
-      # data step even when that step fails later (the cross-file checks run after the AI step): a failed run no longer throws paid work away.
-      - name: 'Restore the AI answers already paid for'
-        if: ${{ !inputs.skip_data }}
-        uses: actions/cache/restore@v4
-        with:
-          path: .resumos-cache
-          key: resumos-answers-${{ github.run_id }}
-          restore-keys: resumos-answers-
-
       # Opens as 12 collapsible blocks "── [n/12] script.mjs — what it does": the failing one stays open, with the script's own error.
       - name: '4/10 · Download official data and rebuild it (12 scripts)'
         id: data
@@ -113,22 +100,31 @@ jobs:
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
           VP_DERIVED_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
-          # Official sites that refuse GitHub's runners are read through relay/ (a Cloudflare Worker); both unset = direct only.
-          RELAY_URL: ${{ secrets.RELAY_URL }}
-          RELAY_TOKEN: ${{ secrets.RELAY_TOKEN }}
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
           # Only tools/resumos.mjs receives it: run.mjs removes it from every other step's environment.
           ANTHROPIC_RELATOR_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
-          VP_RESUMOS_BATCH: ${{ inputs.resumos_batch && '1' || '' }}
-          VP_RESUMOS_MAX: ${{ inputs.resumos_batch && '2500' || '300' }}
-          VP_RESUMOS_MAX_USD: ${{ inputs.resumos_batch && '10' || '3' }}
+          VP_RESUMOS_MAX: '300'
+          VP_RESUMOS_MAX_USD: '3'
 
-      - name: 'Keep the AI answers paid for in this run (also when the data step failed)'
-        if: ${{ always() && !inputs.skip_data }}
-        uses: actions/cache/save@v4
-        with:
-          path: .resumos-cache
-          key: resumos-answers-${{ github.run_id }}-${{ github.run_attempt }}
+      # A site refused the run (.data-skipped.md says "unreachable"): the official sites refuse GitHub's machines for minutes at a
+      # time, not all day. Wait 10 minutes and run the data once more, on top of the first pass (what passed is already published
+      # and is not built again; derived/ is not rebuilt in the same week). Still refused → step 10 fails the job: the data is stale.
+      # A failed second pass keeps the first pass's data (run.mjs swaps only when it gets to the end).
+      - name: '4b/10 · A site refused: wait 10 minutes and ask again'
+        id: retry
+        if: ${{ !inputs.skip_data && steps.data.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          if ! grep -q 'unreachable' .data-skipped.md 2>/dev/null; then echo 'No site refused this run: nothing to ask again.'; exit 0; fi
+          echo 'Refused in the first pass:'; grep 'unreachable' .data-skipped.md
+          sleep 600
+          npm run data
+        env:
+          VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
+          VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
+          ANTHROPIC_RELATOR_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
+          VP_RESUMOS_MAX: '300'
+          VP_RESUMOS_MAX_USD: '3'
 
       # The data step failed (no published copy for a required step, the cross-file checks): put back the data as
       # committed, so the build below still deploys today's code with yesterday's data. A code release never waits on a data source.
@@ -147,7 +143,7 @@ jobs:
         continue-on-error: true
         run: npm run history
         env:
-          VP_DATA_CHANGED: ${{ steps.data.outputs.changed }}
+          VP_DATA_CHANGED: ${{ (steps.data.outputs.changed == 'true' || steps.retry.outputs.changed == 'true') && 'true' || 'false' }}
           VP_R2_ACCESS_KEY_ID: ${{ secrets.VP_R2_ACCESS_KEY_ID }}
           VP_R2_SECRET_ACCESS_KEY: ${{ secrets.VP_R2_SECRET_ACCESS_KEY }}
 
@@ -161,7 +157,7 @@ jobs:
       # A refused push (release moved during the run) does not stop the deploy: the next run finds the data changed and commits it.
       - name: '6/10 · Commit the changed data to release (skipped when nothing changed)'
         id: commit
-        if: steps.data.outputs.changed == 'true'
+        if: steps.data.outputs.changed == 'true' || steps.retry.outputs.changed == 'true'
         continue-on-error: true
         run: |
           git config user.name 'github-actions[bot]'
@@ -256,6 +252,7 @@ jobs:
             echo '|---|---|---|'
             echo '| 1 Data rules (npm test) | ${{ steps.tests.outcome }} | a rule broke: fix the code; nothing was downloaded |'
             echo '| 4 Official data | ${{ steps.data.outcome }} | a cross-file check or a first run: open the step. The code was still deployed, with the committed data |'
+            echo '| 4b Second try (a site refused) | ${{ steps.retry.outcome }} | the second pass broke; the data of the first pass was deployed |'
             echo '| 5 History (R2) | ${{ steps.history.outcome }} | R2 bucket or VP_R2_* secrets; does not stop the deploy (the committed history.json is kept) |'
             echo '| 6 Commit data | ${{ steps.commit.outcome }} | push to release refused (release moved during the run?); deployed anyway, the next run commits |'
             echo '| 6b Derived pages | ${{ steps.dcheck.outcome }} | tools/derived.mjs left no web/public/derived and the cache had none: read the data step log |'
@@ -266,7 +263,7 @@ jobs:
             echo
             echo 'success = done, failure = this is where it broke, skipped = an earlier step failed (or not needed today), cancelled = timeout/cancel.'
             echo
-            echo 'Data changed today: ${{ steps.data.outputs.changed || 'n/a' }}'
+            echo 'Data changed today: ${{ steps.data.outputs.changed || 'n/a' }} (second pass: ${{ steps.retry.outputs.changed || 'not run' }})'
             if [ -s .data-changes.md ]; then echo; echo '## What changed in the official files'; echo; cat .data-changes.md; fi
           } >> "$GITHUB_STEP_SUMMARY"
 

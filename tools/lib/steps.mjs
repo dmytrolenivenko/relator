@@ -30,6 +30,8 @@ export const STEPS = [
   // Open tenders (D8, Oportunidades): daily, since deadlines are days away.
   { script: 'concursos.mjs', args: BIG, outputs: ['concursos.json'], what: 'open tenders (IMPIC notices)' },
   { script: 'summary.mjs', args: [], required: true, outputs: ['summary.json'], what: 'site summary (no download: reads the files above)' },
+  // The law proposals of the game «Diz e faz» (no download: reads votes.json). Not required: only the game reads it.
+  { script: 'ideias-atos.mjs', args: [], outputs: ['ideias-atos.json'], what: 'law proposals for the game Diz e faz (no download: reads votes.json)' },
   { script: 'glossary.mjs', args: [], required: true, outputs: ['glossary.json'], what: 'glossary (parlamento.pt glossary page)' },
   // First-vote facts and swipe cards (CNE FAQ + Portal do Eleitor). Not required: nothing else reads it.
   { script: 'primeira-vez.mjs', args: [], outputs: ['primeira-vez.json'], what: 'first-vote facts and cards (CNE FAQ + Portal do Eleitor)' },

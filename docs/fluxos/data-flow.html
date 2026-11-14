@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, once a day (05:00 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or weekly paths: the derived pages (weekly, each Monday), the day's numbers in R2, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
+    <figcaption>Three zones, left to right. <b>Official sources</b> are other people's servers. <b>Our pipeline</b> runs at build time, in GitHub Actions, once a day (08:17 UTC) on the <code>release</code> branch. <b>Run time</b> is Cloudflare serving static files plus the browser: it only fetches our own JSON and never calls an official source. Dashed arrows are async, slow or weekly paths: the derived pages (weekly, each Monday), the day's numbers in R2, the AI summaries (the only step with an API key) and the analytics events. Arrows without a number are side paths. The proposed backend in <code>docs/arquitetura.md</code> §4-9 is not built and is not drawn.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -251,7 +251,7 @@ html.mapfull .tools { display: none; }
       <div class="kicker">The whole flow in one pass</div>
       <h2>From a file on parlamento.pt to the Fonte panel</h2>
       <ol class="steps">
-        <li><b>Find the file.</b> The daily job (05:00 UTC) runs <code>run.mjs</code>. For Parliament it reads the dataset page and takes the newest legislature folder; for dados.gov.pt it asks the API for a dataset by its pinned id. A file address is never typed.</li>
+        <li><b>Find the file.</b> The daily job (08:17 UTC) runs <code>run.mjs</code>. For Parliament it reads the dataset page and takes the newest legislature folder; for dados.gov.pt it asks the API for a dataset by its pinned id. A file address is never typed.</li>
         <li><b>Download it once.</b> <code>download()</code> paces requests, retries, and caches the bytes for the run. If the site is down and the file the published data cites is still in <code>raw/</code> (a local run), it is read again and checked against its SHA-256; on CI there is no <code>raw/</code>, so the step keeps its published data.</li>
         <li><b>Take a receipt.</b> The bytes are kept untouched under their fingerprint; the receipt holds the URL, size, time and SHA-256.</li>
         <li><b>Parse by fixed rules.</b> One script per source reads named fields and writes JSON where every value is <code>{ value, src }</code>. A shape it does not know stops the step; it never publishes a guess.</li>
@@ -518,9 +518,9 @@ const FLOW = {
    "type": "ext",
    "lane": "src",
    "row": 10,
-   "t": "Anthropic API · Messages / Batches",
+   "t": "Anthropic API · Messages",
    "s": "AI summaries (only step with a key)",
-   "tip": "<p>Plain-language summaries of law texts, made by <code>tools/resumos.mjs</code> through <code>@anthropic-ai/sdk</code> (model set by <code>MODEL</code> in <code>lib/resumos.mjs</code>). The model is sent the official PDF and must cite the page of every claim; code checks the citations, the word count and the numbers before a summary is kept.</p><p><b>Key:</b> the GitHub secret <code>ANTHROPIC_RELATOR_API_KEY</code> (value never in the repo). <code>run.mjs</code> deletes it from every other step's environment (<code>STEP_SECRETS</code>). Limits per daily run: <code>VP_RESUMOS_MAX</code> 300 texts, <code>VP_RESUMOS_MAX_USD</code> 3; the first fill uses a Message Batch (half price, waits up to about 3 h).</p>"
+   "tip": "<p>Plain-language summaries of law texts, made by <code>tools/resumos.mjs</code> through <code>@anthropic-ai/sdk</code> (model set by <code>MODEL</code> in <code>lib/resumos.mjs</code>). The model is sent the official PDF and must cite the page of every claim; the answer is published as the summary, with no content checks and no review (prompt r11).</p><p><b>Key:</b> the GitHub secret <code>ANTHROPIC_RELATOR_API_KEY</code> (value never in the repo). <code>run.mjs</code> deletes it from every other step's environment (<code>STEP_SECRETS</code>). Limits per daily run: <code>VP_RESUMOS_MAX</code> 300 texts, <code>VP_RESUMOS_MAX_USD</code> 3; there is no batch mode, so a first fill spreads over the daily runs.</p>"
   },
   {
    "id": "f-disc",
@@ -560,7 +560,7 @@ const FLOW = {
    "t": "official.mjs · fetchOrKept()",
    "s": "site down → last copy, checked by SHA-256",
    "src": "tools/lib/official.mjs:311",
-   "tip": "<p>Wraps the fetch for the Parliament datasets, the TC register and the glossary. When the site is unreachable it reads the copy the published data already cites, only from local <code>raw/</code>, and checks the bytes against the receipt's SHA-256 before using them. On CI there is no <code>raw/</code>: the step exits UNREACHABLE and <code>run.mjs</code> keeps its published data. A mark in <code>.data-cache/kept-&lt;id&gt;.json</code> makes every later script of the run use the same copy.</p><p><b>Visible:</b> run.mjs lists it. A copy up to 7 days old is a warning; older turns the job red after the deploy. The next day's run asks the site again. <b>Gotcha:</b> the BASE, budget, funds and tender scripts call <code>download()</code> directly, so for them an outage means exit 4 and the step keeps its published output.</p>"
+   "tip": "<p>Wraps the fetch for the Parliament datasets, the TC register and the glossary. When the site is unreachable it reads the copy the published data already cites, only from local <code>raw/</code>, and checks the bytes against the receipt's SHA-256 before using them. On CI there is no <code>raw/</code>: the step exits UNREACHABLE and <code>run.mjs</code> keeps its published data. A mark in <code>.data-cache/kept-&lt;id&gt;.json</code> makes every later script of the run use the same copy.</p><p><b>Visible:</b> run.mjs lists it. A copy up to 7 days old is a warning; older turns the job red after the deploy. The job's second try (step 4b, 10 minutes later) and the next day's run ask the site again; a copy this same job downloaded less than 2 hours earlier counts as today's data. <b>Gotcha:</b> the BASE, budget, funds and tender scripts call <code>download()</code> directly, so for them an outage means exit 4 and the step keeps its published output.</p>"
   },
   {
    "id": "p-run",
@@ -703,10 +703,10 @@ const FLOW = {
    "type": "script",
    "lane": "parse",
    "row": 8,
-   "t": "summary.mjs · glossary.mjs",
-   "s": "summary.json · glossary.json",
+   "t": "summary.mjs · ideias-atos.mjs · glossary.mjs",
+   "s": "summary.json · ideias-atos.json · glossary.json",
    "src": "tools/glossary.mjs:24",
-   "tip": "<p><code>glossary.mjs</code> downloads the Assembleia's glossary page (through <code>fetchOrKept</code>) and writes <code>glossary.json</code>. <code>summary.mjs</code> downloads nothing: it reads parties, votes and activity from <code>.data-next</code> and refuses two versions of one source.</p>"
+   "tip": "<p><code>glossary.mjs</code> downloads the Assembleia's glossary page (through <code>fetchOrKept</code>) and writes <code>glossary.json</code>. <code>summary.mjs</code> downloads nothing: it reads parties, votes and activity from <code>.data-next</code> and refuses two versions of one source. <code>ideias-atos.mjs</code> also downloads nothing: it reads <code>votes.json</code> and writes <code>ideias-atos.json</code>, the law proposals of the game Diz e faz.</p>"
   },
   {
    "id": "p-resumos",
@@ -716,7 +716,7 @@ const FLOW = {
    "t": "resumos.mjs",
    "s": "AI summaries → resumos.json (last step)",
    "src": "tools/resumos.mjs:99",
-   "tip": "<p><b>The AI path.</b> Last step, because nothing reads its output and a first fill waits for a batch. For each initiative text it downloads the PDF, asks the model for a summary with page citations, checks the answer in code (citations, word cap, digits) and writes <code>resumos.json</code>. Each paid answer is saved at once in <code>.resumos-cache/</code>, which the workflow keeps in the Actions cache even if the job later fails.</p><p>No key, a spent limit or an auth error: <code>stopCalls</code> is set, nothing new is made and the published summaries stay.</p>"
+   "tip": "<p><b>The AI path.</b> Last step, because nothing reads its output. For each initiative text with no summary it downloads the PDF, makes one call asking for a summary with page citations, and writes the answer to <code>resumos.json</code> as it is: no content checks, no attempt counter. An answer that is cut off or empty is not stored and the next run asks again.</p><p>No key, a spent limit or an auth error: <code>stopCalls</code> is set, nothing new is made and the published summaries stay.</p>"
   },
   {
    "id": "o-ci",
@@ -724,9 +724,9 @@ const FLOW = {
    "lane": "out",
    "row": 0,
    "t": "deploy-prod.yml · daily job",
-   "s": "cron 05:00 UTC · push to release",
+   "s": "cron 08:17 UTC · push to release",
    "src": ".github/workflows/deploy-prod.yml:16",
-   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. A source that was down keeps its published copy until the next day's run (or a manual run). The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
+   "tip": "<p>Runs on <code>release</code> only: <code>npm test</code>, the derived cache key, <code>npm run data</code> (<code>run.mjs</code>), <code>history.mjs</code>, a commit of changed data, the build and <code>wrangler deploy</code>. A source that was down keeps its published copy; if one refused, step 4b waits 10 minutes and runs the data once more in the same run, and a source still refused is stale data, so the job fails after the deploy (the next day's run, at 08:17 UTC, asks again). The data commit is made with <code>GITHUB_TOKEN</code>, which does not start another run, so there is no loop.</p><p>After the deploy it opens or updates one GitHub issue when <code>.data-flags.md</code> lists flagged values, fails the job if <code>.data-skipped.md</code> is not empty, and pings Healthchecks. <code>deploy-master.yml</code> does the same without the data step.</p>",
    "links": [
     [
      "Run and deploy flow",
@@ -1214,7 +1214,7 @@ const FLOW = {
   [
    "o-ci",
    "p-run",
-   "npm run data (05:00)"
+   "npm run data (08:17)"
   ],
   [
    "p-run",

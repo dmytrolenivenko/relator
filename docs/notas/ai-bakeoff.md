@@ -351,3 +351,24 @@ Vota tu show only a line. r9 makes the model write, as the first line of its ans
 only numbers from the official title or the summary), then the summary. `splitTitle` cuts that line off before the sentence checks; `checkTitle` rejects a missing,
 too long, multi-sentence or diploma-naming title, or a number that is in neither the official title nor the summary; a failing title fails the entry (retried like any
 failure). Stored as `plainTitle`; the official title is never replaced. Unverified until a real API run.
+
+### 2026-11-13: prompt r10 replaces the plain title with a short text, for laws only
+
+What the Vota tu cards lead with is no longer a 4–12 word title but a **short text** (`cardText`): the summary said again in fewer words, as long as the law needs, with no fixed length. 525 of them were first made by Sonnet sub-agents and checked by independent reviewers (about 1 in 4 needed a fix: the typical error was a cut condition of who or when); the daily job now makes them for new laws.
+
+- **Who gets one:** only `Projeto de Lei` and `Proposta de Lei` (`hasCardText`), the two types the games show. Resolutions, deliberations and inquiries get the summary alone, and the `Título:` line of r9 is gone (`plainTitle` is no longer made). Acompanhar never shows either: it shows the official title, the summary and the link.
+- **Format:** the answer ends with a line `Texto curto: …`, after the summary, because it is made from it. `splitCardText` cuts it off the text blocks so the summary checks never see it. Targets by summary length are in the prompt (up to 30 words: 12–22; 31–60: 20–32; 61–100: 28–45; over 100: 40–60), never over 60%; `checkCardText` allows 80% (Haiku lands over a word count, see limitsFor), never under 6 words, never over 140.
+- **Checks (`checkCardText`):** one plain line, not a sentence of the summary, no note to self, does not name the bill, every number in the official title or the summary. What no code can check (a cut condition, a changed who/when) is why the games show only laws a person reviewed: `REVIEWED_LAWS`, and `node tools/vota-tu-review.mjs` for the laws waiting.
+- **Failure:** a bad short text fails the call like a bad summary, so it is tried again the next day; `MAX_ATTEMPTS` went from 3 to 10. On the last try a good summary is published without the short text rather than lost.
+- **Not measured:** how often Haiku's short text passes the checks, or how often a person would still fix it. The 525 above are the only measurement, and they were written by Sonnet.
+
+### r11, 14 Nov 2026: one call, the answer is the summary, no checks
+
+The sections above stay as the record of how the checks were built and what they measured. They no longer describe what runs. The rule today (`tools/resumos.mjs`, `tools/lib/resumos.mjs`, prompt r11, model `claude-haiku-5-5`):
+
+- **One call:** an initiative with a text and no summary gets one API call, and the answer is published as its summary.
+- **No content checks:** no citation check, no number check, no length or sentence-count check, no note-to-self check. The public rule text (`SUMMARY_RULE`) says the summary is published as the AI wrote it, without review. Sentences still carry the PDF pages the model cited, but a sentence with no citation is published too.
+- **No attempt counter:** `MAX_ATTEMPTS` and `attempts` are gone, and failures are no longer stored. An answer that is cut off (`stop_reason` is not `end_turn`) or empty is not stored, and the next run calls again.
+- **No batch mode:** the `resumos_batch` input and `VP_RESUMOS_BATCH` are removed, and so is the `.resumos-cache` Actions cache. A first fill spreads over the daily runs.
+- **Kept:** the daily caps `VP_RESUMOS_MAX` 300 and `VP_RESUMOS_MAX_USD` 3, the 25-minute deadline, `MAX_PAGES` 100 (too long = not summarised), the not-a-PDF entries, a summary staying whatever model or prompt made it, and the same PDF bytes under a new link reusing their summary.
+- **Short text (`cardText`):** the summary job no longer makes it. A separate Vota tu job will, and it is not built yet. The 525 already in `resumos.json` stay. The manual review gate is gone too (`REVIEWED_LAWS` and `tools/vota-tu-review.mjs` are deleted): the games show every law that follows the pool rule (`isPoolLaw`), and a law with no short text leads with its plain title or the first sentence of its summary.

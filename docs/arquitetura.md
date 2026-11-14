@@ -14,7 +14,7 @@ emails, SMS, notifications and subscriptions: nothing there is built yet, and se
 ```
                        official sources (fontes.md)
                                   │
-                    tools/  pipeline, daily at 05:00          ← the only thing that reads sources
+                    tools/  pipeline, daily at 08:17 UTC     ← the only thing that reads sources
           download → receipt (URL, SHA-256, check time) → fixed-rule parse
                                   │
               ┌───────────────────┼─────────────────────────┐
@@ -44,7 +44,7 @@ Three rules hold across all of it:
 
 | Script | Output | What it does |
 |---|---|---|
-| `run.mjs` | `.data-next/` → `web/public/data/` | Runs every data script into staging and swaps it in. A step that fails, for any reason, keeps its published outputs (`outputs`) and turns the job red after the deploy; a source read from its last copy is a warning until that copy is over 7 days old. Only a required step with no published copy, or the cross-file checks, stop the run; the job then deploys the code with the committed data |
+| `run.mjs` | `.data-next/` → `web/public/data/` | Runs every data script into staging and swaps it in. A step that fails, for any reason, keeps its published outputs (`outputs`) and turns the job red after the deploy; a source read from its last copy is a warning until that copy is over 7 days old, unless the same job downloaded that copy less than 2 hours earlier (its first pass: `deploy-prod.yml` step 4b asks again after 10 minutes), which counts as today's data. Only a required step with no published copy, or the cross-file checks, stop the run; the job then deploys the code with the committed data |
 | `lib/official.mjs` | – | Finds the current legislature on parlamento.pt (never hard-coded), downloads with retry (a refused or timed-out connection, 403/408/429/5xx, or parlamento.pt's "Caminho não encontrado" outage page after every retry = "unreachable", exit 4; a host that refused everything is not asked again for 3 min). An unreachable source falls back to the copy the published data cites (`fetchOrKept`: only from local raw/, checked by SHA-256), the same copy for every script of the run; on CI there is no raw/, so the step fails and run.mjs keeps its published data. Keeps an untouched copy named by its fingerprint, records the receipt and keys every `source` reference to it |
 | `parties.mjs` | `parties.json`, `logos/` | Tribunal Constitucional party register joined with Parliament's groups, deputies and leaders |
 | `votes.mjs` (+ `lib/activity.mjs`, `lib/stages.mjs`, `lib/initiative-links.mjs`) | `votes.json`, `activity.json`, `percurso.json` | Every first-reading vote; each group's initiatives, approval and agreement; each initiative's stage (short form on every vote and initiative) and its whole route (`percurso.json`, ~105 KB gzipped, read only by `/iniciativa/:id` and `/votacao/:id`: plenary and committee votes, rapporteurs, joint initiatives). Committee votes live only there: votes.json and activity.json never read them. A committee vote line with a code we do not know: shown without positions, one `unreadable` flag. Initiatives the rules cannot read are left out with `unreadable`; over 1% (min 10) stops the run. A phase name the stage rule does not know: one `unreadable` flag per name, the phase shown without a stage |
@@ -55,7 +55,9 @@ Three rules hold across all of it:
 | `eu-register.mjs` (+ `lib/influence.mjs`) | `registo-ue.json` | The EU Transparency Register's Portuguese organisations; individuals and personal fields dropped by rule; optional step, stops under 150 rows or on a count mismatch |
 | `budget.mjs` | `budget.json` | State Budget: Entidade Orçamental files and Parliament's amendments |
 | `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the Portal BASE zips (contracts 2022–26 and their modifications) with a receipt on every number; refreshed weekly, on the first run of each Monday (UTC). (`contracts.mjs` and its `contratos/<ano>.json` year totals were retired on 1 Nov 2026: nothing on the site read them; the history's year totals come from `derived/categorias.json`); the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
-| `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence cites its page and is checked in code (citation, numbers in the cited excerpt, length by page count) before it is kept. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. First fill: `resumos_batch` on a manual run (Message Batches, half price). Choice of model and prompt: [`notas/ai-bakeoff.md`](notas/ai-bakeoff.md) |
+| `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence carries the PDF page the model cited. One call per initiative with a text and no summary (prompt r11) and the answer is published as the summary: no content checks, no review, no attempt counter. An answer cut off or empty is not stored and the next run asks again. Daily caps: 300 texts, 3 USD, 25 minutes; over 100 pages = not summarised. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. No batch mode: a first fill spreads over the daily runs under the caps. Choice of model and prompt: [`notas/ai-bakeoff.md`](notas/ai-bakeoff.md) |
+| `ideias-atos.mjs` | `ideias-atos.json` | The law proposals of the game «Diz e faz» (every projeto and proposta de lei with authors, committee, title, number, date and outcome), read from `votes.json` of the same run so the game does not load its 4.7 MB; nothing is attributed to a party here |
+| `programas/game-cards.mjs` (by hand, with the frozen programmes) | `web/public/programas/ideias-frases.json` | The quote cards of «Diz e faz», made from `tools/frozen/programas/*.json`; outside `web/public/data/`, which `run.mjs` replaces whole |
 | `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
 | `summary.mjs`, `history.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `sitemap.xml` | Home numbers, the day's numbers in R2 (`history/<date>.json`, locked; the full data of each day is in git) and the list of saved days, the sitemap, data flags |
 | `lib/health.mjs` | – | Numbers that only fall when a parser broke (records read, share of changes joined, share with a documents link…). `run.mjs` measures each passed step against the published copy; a fall over 30% keeps the published file like a failed step. Not for steps with their own flags (parties, votes, glossary, deputies); `accept_data_drop` accepts a fall |
@@ -71,7 +73,7 @@ Receipts are keyed by dataset **and exact bytes** (`ar-base:da13f3f1e596`), and 
 fingerprint, so files built at different moments never stand in for each other.
 
 Deploy: `deploy-master.yml` uploads a preview version from `master` (test, `noindex`); `deploy-prod.yml` runs the
-pipeline daily at 05:00 and deploys `release` to relator.pt (Cloudflare Workers, static assets, SPA fallback,
+pipeline daily at 08:17 UTC and deploys `release` to relator.pt (Cloudflare Workers, static assets, SPA fallback,
 `wrangler.jsonc`).
 
 **No self-healing.** An AI bot that tried to fix a broken parser on its own (built 9 Nov 2026) was removed on 12 Nov 2026: it cost
@@ -311,7 +313,7 @@ them after each successful run, comparing the new data with the previous run.
 ## 7. The engine: match, deliver, digest
 
 ```
-cron (after the 05:00 pipeline, and hourly for urgent types)
+cron (after the 08:17 UTC pipeline, and hourly for urgent types)
   → read new events from R2
   → match: SQL over profile_filter (key + value), per event
   → insert deliveries  UNIQUE (event_id, profile_id, channel_id)   ← idempotent: a rerun sends nothing twice
