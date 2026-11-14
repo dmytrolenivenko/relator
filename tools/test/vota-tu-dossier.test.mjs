@@ -4,7 +4,7 @@ import { importTs } from './lib/ts.mjs';
 
 const D = await importTs('src/app/features/vota-tu/dossier.ts');
 const S = await importTs('src/app/features/vota-tu/scoring.ts');
-const { activityOf, afterInitiative } = D;
+const { activityOf, afterInitiative, wantOf, combine, pickWants } = D;
 const { outcomeOf, proposedBy, votedAgainst, spreadPick, tally, againstIt, proposalsFor, sameVote, companyOf, governoSupport, reactionsFor, afterDossier, reactionsNeeded } = D;
 
 /** A law: authors, position per party, result, how it ended, theme, day. */
@@ -121,4 +121,35 @@ test('afterInitiative: those with nothing in the main theme leave, but never bel
   assert.deepEqual(afterInitiative(['A', 'B', 'C', 'D'], { A: 3, B: 1, C: 2, D: 0 }), { keep: ['A', 'B', 'C'], out: ['D'] });
   assert.deepEqual(afterInitiative(['A', 'B', 'C', 'D'], { A: 3, B: 0, C: 2, D: 0 }), { keep: ['A', 'B', 'C', 'D'], out: [] });
   assert.deepEqual(afterInitiative(['A', 'B', 'C'], { A: 1, B: 1, C: 1 }), { keep: ['A', 'B', 'C'], out: [] });
+});
+test('wantOf: the share of its own proposals the reader wanted; co-written counts for each author; the Government counts for nobody', () => {
+  const L = [law('a', 'PS'), law('b', 'PS, BE'), law('c', 'BE'), law('d', 'Governo'), law('e', 'PS')];
+  const w = wantOf(L, { a: 'y', b: 'n', c: 'y', d: 'y' }, ['PS', 'BE', 'PSD']);
+  assert.deepEqual(w.PS, { s: 1, m: 2, pct: 50 });
+  assert.deepEqual(w.BE, { s: 1, m: 2, pct: 50 });
+  // the Government's bill «d» does not count for any party, and an unanswered proposal («e») does not count at all
+  assert.deepEqual(w.PSD, { s: 0, m: 0, pct: null });
+});
+
+test('combine: the two halves weigh the same; one half alone stands on its own', () => {
+  const vote = { A: { s: 6, m: 10, pct: 60 }, B: { s: 8, m: 10, pct: 80 }, C: { s: 0, m: 0, pct: null } };
+  const want = { A: { s: 2, m: 2, pct: 100 }, B: { s: 0, m: 0, pct: null }, C: { s: 1, m: 2, pct: 50 } };
+  const c = combine(vote, want, ['A', 'B', 'C']);
+  assert.equal(c.A.pct, 80);
+  // B wrote nothing the reader saw: it is not pulled down for it
+  assert.equal(c.B.pct, 80);
+  assert.equal(c.C.pct, 50);
+});
+
+test('pickWants: one per party per round, main theme first, outcomes mixed, never the Government', () => {
+  const L = [
+    law('p1', 'PS', {}, { theme: 'big', end: 'publicada', date: '2026-01-01' }), law('p2', 'PS', {}, { theme: 'big', res: 'Rejeitado', date: '2026-02-01' }), law('p3', 'PS', {}, { theme: 'other' }),
+    law('b1', 'BE', {}, { theme: 'other', res: 'Rejeitado' }), law('g1', 'Governo', {}, { theme: 'big' }), law('x1', 'CH', {}, { theme: 'none' })
+  ];
+  const big = l => l.theme === 'big', mine = l => l.theme === 'big' || l.theme === 'other';
+  // round 1: PS gets its newest in the main theme (p2, rejected); BE only has the other theme; CH has nothing in the reader's themes
+  assert.deepEqual(pickWants(L, ['PS', 'BE', 'CH'], big, mine, 2).map(l => l.id), ['p2', 'b1']);
+  // round 2: two rejections already, so PS's published law comes before anything else
+  assert.deepEqual(pickWants(L, ['PS', 'BE', 'CH'], big, mine, 3).map(l => l.id), ['p2', 'b1', 'p1']);
+  assert.ok(!pickWants(L, ['PS', 'BE', 'CH'], big, mine, 10).some(l => l.auth === 'Governo' || l.id === 'x1'));
 });

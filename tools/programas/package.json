@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Election programmes → verified proposals (tools/frozen/programas/). Run by hand once per election; not part of the daily pipeline.",
+  "type": "module",
+  "dependencies": {
+    "pdfjs-dist": "4.10.38"
+  }
+}

@@ -28,7 +28,12 @@ export interface ResumoItem {
    * untouched wherever it is shown). For cards and games; absent on a summary made before prompt r9 until it has been given one.
    */
   plainTitle?: string;
-  /** Set on a summary that was rewritten by hand (promptVersion manual-text-1): the model, prompt version and date of the summary it replaced. */
+  /**
+   * The short text a Vota tu card leads with: the summary, said again in fewer words, as long as the law needs to vote on it (no fixed length).
+   * Only the laws the games show have one. The full summary (`sentences`), the official title and the link stay one tap away on the card.
+   */
+  cardText?: string;
+  /** Set on a summary that was rewritten (promptVersion text-1): the model, prompt version and date of the summary it replaced. */
   revisedFrom?: { model?: string; promptVersion?: string; checkedAt?: string };
   tooLong?: boolean;
   failed?: string[];

@@ -251,7 +251,7 @@ html.mapfull .tools { display: none; }
       <div class="kicker">The whole system in one pass</div>
       <h2>One day, step by step</h2>
       <ol class="steps">
-        <li><b>05:00 UTC</b>. GitHub Actions starts <code>deploy-prod.yml</code> on <code>release</code> (also on every push to it, or by hand). Tests run first; then the weekly cache key of <code>derived/</code> and the AI answers already paid for are restored.</li>
+        <li><b>08:17 UTC</b>. GitHub Actions starts <code>deploy-prod.yml</code> on <code>release</code> (also on every push to it, or by hand). Tests run first; then the weekly cache key of <code>derived/</code> is restored. If a site refused the data step, the job waits 10 minutes and runs it once more (step 4b).</li>
         <li><b><code>run.mjs</code></b> runs twelve scripts into <code>.data-next/</code>: Parliament (parties, votes), then budget, amendments, derived and tenders, then summary, glossary and deputies, then influence, the EU register and last the AI summaries. Each source is downloaded once and kept untouched under a hash; a site that cannot be reached is read from its last copy.</li>
         <li><b>Optional or required.</b> The seven money, influence and AI steps are optional: if one fails, yesterday's file stays and the job turns red after deploy. A failure of a Parliament step with no published copy stops the data step; the site keeps its last good data and the code is still deployed.</li>
         <li><b>Swap.</b> <code>web/public/data</code> is replaced in one move; unchanged data keeps its old receipts. <code>web/public/derived</code> (built weekly, each Monday) comes from the Actions cache, and the job stops before the build if it is missing.</li>
@@ -498,9 +498,9 @@ const FLOW =  {
     "type": "ext",
     "lane": "src",
     "row": 10,
-    "t": "Anthropic API · Messages / Message Batches",
+    "t": "Anthropic API · Messages",
     "s": "model claude-haiku-5-5 · key ANTHROPIC_RELATOR_API_KEY",
-    "tip": "<p>Writes the plain-language summary of each law text. The PDF travels as base64 with a fixed prompt (<code>PROMPT_VERSION</code> in <code>lib/resumos.mjs</code>). Daily runs call it live for at most 300 new texts and about 3 USD; the first fill uses one Message Batch at half price. A missing key, no credit, a rate limit or an outage is a warning, never a failed step. The key is a GitHub secret handed to this one step only.</p>",
+    "tip": "<p>Writes the plain-language summary of each law text. The PDF travels as base64 with a fixed prompt (<code>PROMPT_VERSION</code> in <code>lib/resumos.mjs</code>). Daily runs call it live, one call per text with no summary, for at most 300 texts and about 3 USD; there is no batch mode. A missing key, no credit, a rate limit or an outage is a warning, never a failed step. The key is a GitHub secret handed to this one step only.</p>",
     "change": "new"
    },
    {
@@ -612,7 +612,7 @@ const FLOW =  {
     "row": 6,
     "t": "resumos.mjs",
     "s": "step 12 · optional · last · AI",
-    "tip": "<p>Plain-language summaries of the official law texts, made by AI and checked in code (<code>lib/resumos.mjs</code>: sentence count and length, a page citation on every sentence, every number found in the cited excerpt, no notes to self). Incremental: a summary whose text link is unchanged is kept; only new or replaced texts are downloaded and sent. Each paid answer is saved at once in <code>.resumos-cache</code>, which the job keeps across runs. Last on purpose: nothing reads it. The only step that gets <code>ANTHROPIC_RELATOR_API_KEY</code>; <code>run.mjs</code> removes it from every other step.</p>",
+    "tip": "<p>Plain-language summaries of the official law texts, made by AI (<code>lib/resumos.mjs</code>, prompt r11): one call per text with no summary, and the answer is published as the summary, with no content checks and no review. Incremental: a summary whose text link is unchanged is kept; only new or replaced texts are downloaded and sent. An answer that is cut off or empty is not stored and the next run asks again. Last on purpose: nothing reads it. The only step that gets <code>ANTHROPIC_RELATOR_API_KEY</code>; <code>run.mjs</code> removes it from every other step.</p>",
     "change": "new",
     "src": "tools/run.mjs:69"
    },
@@ -668,8 +668,8 @@ const FLOW =  {
     "lane": "scr",
     "row": 9,
     "t": "deploy-prod.yml",
-    "s": "daily 05:00 UTC · release · by hand",
-    "tip": "<p>Tests (<code>npm test</code>), the derived cache key, <code>npm run data</code> (run.mjs), history, commit only if the data changed, a check that <code>derived/</code> exists, build, <code>wrangler deploy</code>, reports and a Healthchecks ping. Whatever stayed on yesterday's copy is asked again the next day. By-hand inputs: accept a data drop, skip data, first AI fill. <code>deploy-master.yml</code> builds the TEST site from <code>master</code>, copies <code>resumos.json</code> from relator.pt instead of calling the API, and never refreshes data. See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
+    "s": "daily 08:17 UTC · release · by hand",
+    "tip": "<p>Tests (<code>npm test</code>), the derived cache key, <code>npm run data</code> (run.mjs), history, commit only if the data changed, a check that <code>derived/</code> exists, build, <code>wrangler deploy</code>, reports and a Healthchecks ping. A site that refused is asked again once, 10 minutes later in the same run (step 4b); still refused, the data is stale and the job fails after the deploy. By-hand inputs: accept a data drop, skip data. <code>deploy-master.yml</code> builds the TEST site from <code>master</code>, copies <code>resumos.json</code> from relator.pt instead of calling the API, and never refreshes data. See <a href=\"job-diario.html\">Run and deploy</a>.</p>",
     "change": "changed",
     "src": ".github/workflows/deploy-prod.yml:12",
     "links": [
@@ -1035,7 +1035,7 @@ const FLOW =  {
     "npm run data",
     {
      "step": 1,
-     "note": "05:00 UTC, a push to release, or by hand: after the tests the job starts run.mjs."
+     "note": "08:17 UTC, a push to release, or by hand: after the tests the job starts run.mjs."
     }
    ],
    [
@@ -1181,7 +1181,7 @@ const FLOW =  {
     "summary sentences",
     {
      "step": 2,
-     "note": "The PDF goes out as base64 with the prompt; the reply is checked in code before it is kept."
+     "note": "The PDF goes out as base64 with the prompt; the reply is published as the summary, with no content checks."
     }
    ],
    [

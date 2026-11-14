@@ -8,7 +8,7 @@ type Funil = ReturnType<typeof createFunil>;
 
 /* Game 3 · Às cegas: a knock-out bracket of authors, picked blind, uncovered at the end. */
 export function createCegas(S: Shared, funil: Funil): Game {
-  const { PARTIES, nameOf, colorOf, SEATS, ALL, byDate, TODAY, later, esc, chip, list, themeLabel, shortTheme, posGrid, recap, srcOf, notRec, resWord, ruleBox, animState, resetAnim, anim, secretRes, saveCad, bar, toast, render, go, scr } = S;
+  const { PARTIES, nameOf, colorOf, SEATS, ALL, byDate, TODAY, later, esc, chip, list, themeLabel, shortTheme, posGrid, recap, srcOf, notRec, resWord, ruleBox, animState, resetAnim, anim, secretRes, saveCad, bar, toast, render, go, scr, cardLead, cardFolds, loadPlain } = S;
 
   type BStep = 'match' | 'out' | 'guess' | 'reveal' | 'empty';
   /** One leg of a match: the law each side shows, and which side you picked (null while it is open). */
@@ -152,8 +152,14 @@ if (B.step === 'match') deal();
       const n = entrants(B.round).length / 2, pair = pairNow(), leg = B.legs[B.legs.length - 1], need = needNow();
       // Best of 3: the same three dots on both cards, grey once a leg is played. They show how far the match is, never who leads.
       const legs = need > 1 ? `<span class="sc" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${B.legs[i]?.k != null ? 'done' : i === B.legs.length - 1 ? 'now' : ''}"></i>`).join('')}</span>` : '';
-      const card = (l: Law, k: number) => `<button class="prop ${B.flash === null ? '' : B.flash === k ? 'pick' : 'dim'}" data-act="pick" data-arg="${k}" ${B.busy ? 'disabled' : ''}>
-        <span class="pth">${themeLabel(l.theme)}</span><span class="pt ${l.title.length > 230 ? 'cl' : ''}" title="${esc(l.title)}">${esc(l.title)}</span>${this.clue(l)}<span class="pfoot">${this.cover(l.id, pair[k], false)}${legs}</span></button>`;
+      // The short text leads (it is on its way the first time: the official title stands in), «Resumido com IA» under it, and the two folds
+      // beside the button, not in it (a fold cannot sit inside a button). The author stays hidden: a text that names it is not used.
+      const card = (l: Law, k: number) => {
+        loadPlain([l], () => render(false));
+        const lead = cardLead(l);
+        return `<div class="prop-w"><button class="prop ${B.flash === null ? '' : B.flash === k ? 'pick' : 'dim'}" data-act="pick" data-arg="${k}" ${B.busy ? 'disabled' : ''}>
+        <span class="pth">${themeLabel(l.theme)}</span><span class="pt ${!lead && l.title.length > 230 ? 'cl' : ''}">${esc(lead ?? l.title)}</span>${lead ? '<span class="q-by">Resumido com IA</span>' : ''}${this.clue(l)}<span class="pfoot">${this.cover(l.id, pair[k], false)}${legs}</span></button>${lead ? `<div class="prop-f">${cardFolds(l, 'cegas')}</div>` : ''}</div>`;
+      };
       // One line, same shape every round: three pips for how much you can see, then what that is.
       const lvl = Math.max(1, B.round), fresh = B.round >= 2;
       const what = ['Só o título', 'Só o título', 'o resultado', 'a divisão dos votos'][B.round];

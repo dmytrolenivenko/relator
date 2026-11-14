@@ -5,6 +5,8 @@
  * Players are the explainer's citizen greys, never a party colour.
  */
 const INK = '#1C2621';
+/** The explainer's citizen greys, first and second player: A dois never gives a player a party colour. */
+export const CITIZEN = ['#C3BAA8', '#B5ADA5'] as const;
 const f = (n: number): number => Math.round(n * 100) / 100;
 
 export interface PontosOpts {

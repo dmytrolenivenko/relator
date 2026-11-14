@@ -225,7 +225,7 @@ html.mapfull .tools { display: none; }
 <!-- @@HEADER -->
   <div class="meta">Relator.pt · scope: system — the run around the scripts (receipts, history, deploy, Worker) · commit d9c1446 · generated 2026-11-09</div>
   <h1>How one daily run publishes Relator.pt, and how a reader checks it</h1>
-  <p class="lede">It starts at the GitHub Actions trigger (05:00 UTC, a push to <code>release</code>, or by hand) and ends at the receipt panel in the browser, where a reader opens a value's source and the official file. In between: the 12-step <code>run.mjs</code> (a failing step keeps its published copy), the all-or-nothing swap of <code>web/public/data</code>, the day's numbers in the locked R2 bucket (history), the build (Angular, sitemap, prerendered HTML), the Cloudflare Worker (static site plus two tiny <code>/api</code> endpoints) and the reports. What each step <i>computes</i> is on the three data pages; this page is the frame around them.</p>
+  <p class="lede">It starts at the GitHub Actions trigger (08:17 UTC, a push to <code>release</code>, or by hand) and ends at the receipt panel in the browser, where a reader opens a value's source and the official file. In between: the 12-step <code>run.mjs</code> (a failing step keeps its published copy), the all-or-nothing swap of <code>web/public/data</code>, the day's numbers in the locked R2 bucket (history), the build (Angular, sitemap, prerendered HTML), the Cloudflare Worker (static site plus two tiny <code>/api</code> endpoints) and the reports. What each step <i>computes</i> is on the three data pages; this page is the frame around them.</p>
 <!-- /@@HEADER -->
 
   <div id="errors"></div>
@@ -252,9 +252,10 @@ html.mapfull .tools { display: none; }
       <h2>One day, step by step</h2>
       <div class="two">
         <ol class="steps">
-          <li><b>05:00 UTC</b>. <code>deploy-prod.yml</code> starts on <code>release</code>; it also starts on every push to it, or by hand. <code>npm test</code> runs the data rules first.</li>
-          <li><b>The derived key</b> (<code>derived-v14-YYYY-MM-DD</code>, the date of the week's Monday) restores <code>web/public/derived</code> from the Actions cache, and the AI answers already paid for are restored too. On a miss the weekly money build is forced.</li>
+          <li><b>08:17 UTC</b>. <code>deploy-prod.yml</code> starts on <code>release</code>; it also starts on every push to it, or by hand. The time is working hours on purpose: the official sites refused GitHub's machines at night more than by day, and minute 17 avoids the queue GitHub keeps on the hour. <code>npm test</code> runs the data rules first.</li>
+          <li><b>The derived key</b> (<code>derived-v14-YYYY-MM-DD</code>, the date of the week's Monday) restores <code>web/public/derived</code> from the Actions cache. On a miss the weekly money build is forced.</li>
           <li><b><code>run.mjs</code></b> runs 12 scripts into <code>.data-next/</code>: Parliament first, then budget, amendments, derived, tenders, summary, glossary and deputies, then influence, the EU register and last the AI summaries. Every script downloads through <code>lib/official.mjs</code>. A step that fails keeps its published copy.</li>
+          <li><b>Step 4b, a second try.</b> If <code>.data-skipped.md</code> says a site was "unreachable", the job waits 10 minutes and runs <code>npm run data</code> once more in the same run (the derived pages are not rebuilt the same week; what passed is already published). Still refused means stale data, and step 10 fails the job after the deploy.</li>
           <li><b>Checks and swap.</b> Flags are gathered, every receipt is checked, all files must come from one legislature, and <code>web/public/data</code> is replaced in one move. Unchanged data keeps its old receipts.</li>
           <li><b><code>history.mjs</code></b>, on days the data changed, saves the day's numbers, the <i>pulse</i>, as one small file in R2. The full data of the day is in git. It cannot stop the deploy.</li>
           <li><b>Commit, build, deploy.</b> The data is committed to <code>release</code> only if it changed. The job stops before the build if <code>derived/</code> is empty. <code>ng build</code>, <code>sitemap.mjs</code>, <code>slices.mjs</code> (small files cut out of big ones, into the build only) and <code>prerender.mjs</code> run; <code>wrangler deploy</code> publishes to <code>relator.pt</code>.</li>
@@ -263,7 +264,7 @@ html.mapfull .tools { display: none; }
         </ol>
         <div>
           <p><b>Branches.</b> <code>master</code> = TEST: every push builds a preview at a fixed <code>workers.dev</code> address, runs only <code>derived.mjs</code>, copies the AI summaries from <code>relator.pt</code>, shows the data committed in master, and is <code>noindex</code>. <code>release</code> = PROD: merging <code>master</code> into it runs the whole job above.</p>
-          <p><b>Manual inputs of the PROD run.</b> <code>accept_data_drop</code> clears flags after a real change; <code>skip_data</code> deploys the code with the data already committed; <code>resumos_batch</code> is the first fill of the AI summaries.</p>
+          <p><b>Manual inputs of the PROD run.</b> <code>accept_data_drop</code> clears flags after a real change; <code>skip_data</code> deploys the code with the data already committed. The job times out at 90 minutes.</p>
           <p><b>By hand.</b> <code>npm run data</code> = <code>run.mjs</code>; <code>npm run history</code> needs the R2 keys; <code>cd web &amp;&amp; npm start</code> serves the site locally. Running one script alone (<code>node tools/votes.mjs</code>) writes straight into <code>web/public/data</code>: fine to debug, not to publish.</p>
           <p><b>What is stored about a reader.</b> Nothing about a person: no account, no cookie. Follows, the last district and the Vota tu results live only in the browser's <code>localStorage</code>; page titles in <code>sessionStorage</code>. The Worker keeps event counts only.</p>
         </div>
@@ -288,7 +289,7 @@ html.mapfull .tools { display: none; }
     <section class="card wide">
       <div class="kicker">Fail loudly, but keep the site up</div>
       <h2>What happens when something goes wrong</h2>
-      <p>Since 30 October a failing data step no longer stops the run. The rule: <b>the site keeps its last good data, and the job turns red after the deploy</b>, so a refused connection at 05:00 never blocks a code release.</p>
+      <p>Since 30 October a failing data step no longer stops the run. The rule: <b>the site keeps its last good data, and the job turns red after the deploy</b>, so a refused connection never blocks a code release.</p>
       <div class="two">
         <div>
           <p><b>Four layers, in order</b></p>
@@ -297,6 +298,8 @@ html.mapfull .tools { display: none; }
             <li><code>fetchOrKept()</code>: a source that cannot be reached is read from the copy the published data cites, if it is in local <code>raw/</code>, checked by SHA-256, and every script of the run uses the same one. A warning; a failure of the job only once the copy is over 7 days old. The daily job has no <code>raw/</code>: there the script exits 4.</li>
             <li>The step: any failure (including exit 4, "unreachable, no copy") keeps that step's published outputs and adds a line to <code>.data-skipped.md</code>. Exit 3 is "nothing new" and is silent.</li>
             <li>A step that opens another step's raw copies (<code>needs</code> in <code>lib/steps.mjs</code>: budget needs votes) is not run when that step did not pass, and is kept the same way ("not run: votes.mjs kept yesterday's data").</li>
+            <li>The second try: step 4b of the workflow waits 10 minutes and runs the data once more in the same run. A last copy downloaded by the same job less than 2 hours earlier (<code>FRESH_COPY_MS</code> in <code>run.mjs</code>) counts as today's data. Still refused, the data is stale and step 10 fails the job.</li>
+            <li>The second try: step 4b of the workflow waits 10 minutes and runs the data once more in the same run. A last copy downloaded by the same job less than 2 hours earlier (<code>FRESH_COPY_MS</code> in <code>run.mjs</code>) counts as today's data. Still refused, the data is stale and step 10 fails the job.</li>
             <li>The next day's run asks the sources again.</li>
           </ul>
           <p style="margin-top:12px"><b>What does stop the data step</b></p>
@@ -326,7 +329,7 @@ html.mapfull .tools { display: none; }
       <ul class="plain">
         <li><code>resumos.mjs</code> runs last and is the only step that gets <code>ANTHROPIC_RELATOR_API_KEY</code>; <code>run.mjs</code> deletes it from every other step's environment.</li>
         <li>Incremental: an unchanged text is never summarised again. Daily limits: 300 texts, 3 USD, 25 minutes. A missing key, no credit or a rate limit is a warning, not a failure.</li>
-        <li>Every paid answer goes to <code>.resumos-cache</code>, which the job saves even when a later step fails.</li>
+        <li>One call per initiative with a text and no summary (prompt r11); the answer is published as the summary, with no content checks and no review. An answer that is cut off or empty is not stored and the next run asks again.</li>
         <li>The initiative PDFs are read but, like every official file, <b>not copied anywhere</b> (<code>ar-texto-*</code>): Parliament keeps them online.</li>
         <li>TEST never calls the API: <code>deploy-master.yml</code> copies <code>resumos.json</code> from <code>relator.pt</code>.</li>
       </ul>
@@ -428,8 +431,8 @@ const FLOW = {
    "lane": "ci",
    "row": 0,
    "t": "deploy-prod.yml",
-   "s": "PROD · 05:00 UTC, push to release",
-   "tip": "<p>Runs at 05:00 UTC (once a day; a source read from its last copy keeps it until the next day's run), on every push to <code>release<\/code> and by hand (inputs <code>accept_data_drop<\/code>, <code>skip_data<\/code>, <code>resumos_batch<\/code>). One concurrency group <code>data<\/code>; 60 minutes (240 for a first AI fill). It always checks out <code>release<\/code>, with no token left in <code>.git/config<\/code>. The order:<\/p><ol><li><code>npm ci --ignore-scripts<\/code> (the Anthropic SDK, the one dependency), <code>npm test<\/code><\/li><li>derived key + <code>actions/cache<\/code>; restore the AI answers already paid for<\/li><li><code>npm run data<\/code> = <code>run.mjs<\/code><\/li><li>save the AI answers (also if the data step failed); if it failed, <code>git checkout<\/code> the committed data, so the code still deploys<\/li><li><code>npm run history<\/code> (<code>continue-on-error<\/code>)<\/li><li>commit the data to <code>release<\/code>, only if <code>changed=true<\/code><\/li><li>check <code>derived/index.json<\/code> and <code>barometro.json<\/code> exist; if not, stop before the build<\/li><li><code>npm --prefix web run build<\/code>, then <code>wrangler@4.147.0 deploy<\/code><\/li><li>report flagged data (one issue), fail on kept data, ping Healthchecks.io (<code>/fail<\/code> on any failure)<\/li><\/ol><p>Secrets by name: <code>VP_R2_ACCESS_KEY_ID<\/code>, <code>VP_R2_SECRET_ACCESS_KEY<\/code>, <code>ANTHROPIC_RELATOR_API_KEY<\/code>, <code>CLOUDFLARE_API_TOKEN<\/code>, <code>CLOUDFLARE_ACCOUNT_ID<\/code>, <code>HC_PING_URL<\/code>.<\/p>",
+   "s": "PROD · 08:17 UTC, push to release",
+   "tip": "<p>Runs at 08:17 UTC (once a day, in working hours because the official sites refused GitHub's machines at night more often; minute 17 avoids the on-the-hour queue), on every push to <code>release<\/code> and by hand (inputs <code>accept_data_drop<\/code>, <code>skip_data<\/code>). One concurrency group <code>data<\/code>; 90 minutes. It always checks out <code>release<\/code>, with no token left in <code>.git/config<\/code>. The order:<\/p><ol><li><code>npm ci --ignore-scripts<\/code> (the Anthropic SDK, the one dependency), <code>npm test<\/code><\/li><li>derived key + <code>actions/cache<\/code><\/li><li><code>npm run data<\/code> = <code>run.mjs<\/code><\/li><li>step 4b: if <code>.data-skipped.md<\/code> says a site was \"unreachable\", wait 10 minutes and run <code>npm run data<\/code> once more; still refused = stale data = step 10 fails the job<\/li><li>if the data step failed, <code>git checkout<\/code> the committed data, so the code still deploys<\/li><li><code>npm run history<\/code> (<code>continue-on-error<\/code>)<\/li><li>commit the data to <code>release<\/code>, only if <code>changed=true<\/code><\/li><li>check <code>derived/index.json<\/code> and <code>barometro.json<\/code> exist; if not, stop before the build<\/li><li><code>npm --prefix web run build<\/code>, then <code>wrangler@4.147.0 deploy<\/code><\/li><li>report flagged data (one issue), fail on kept data, ping Healthchecks.io (<code>/fail<\/code> on any failure)<\/li><\/ol><p>Secrets by name: <code>VP_R2_ACCESS_KEY_ID<\/code>, <code>VP_R2_SECRET_ACCESS_KEY<\/code>, <code>ANTHROPIC_RELATOR_API_KEY<\/code>, <code>CLOUDFLARE_API_TOKEN<\/code>, <code>CLOUDFLARE_ACCOUNT_ID<\/code>, <code>HC_PING_URL<\/code>.<\/p>",
    "start": true,
    "k": "Daily job · .github/workflows/",
    "src": ".github/workflows/deploy-prod.yml:16"
@@ -762,7 +765,7 @@ const FLOW = {
    "s": "AI summaries of law texts · last step",
    "change": "new",
    "src": "tools/resumos.mjs:35",
-   "tip": "<p>Writes <code>resumos.json<\/code>: a plain-language summary of each initiative's official text, made by Claude and checked in code (rules and prompt in <code>tools/lib/resumos.mjs<\/code>). <b>Incremental<\/b>: a summary whose link is unchanged is kept with no download; only new or replaced PDFs (at most <code>MAX_PAGES<\/code>) are downloaded, and the API is called only for bytes, model or prompt not yet summarised. Limits per daily run: <code>VP_RESUMOS_MAX<\/code> 300 texts, <code>VP_RESUMOS_MAX_USD<\/code> 3, 25 minutes.<\/p><p>It is the <b>only step that receives <code>ANTHROPIC_RELATOR_API_KEY<\/code><\/b>, and it never fails for the API's sake: no key, no credit or a rate limit is a warning and the texts are tried again tomorrow. Each paid answer is saved at once in <code>.resumos-cache<\/code>. <code>resumos_batch<\/code> runs the first fill as one Message Batch at half price. A summary that fails the checks is recorded as failed, without its text.<\/p>"
+   "tip": "<p>Writes <code>resumos.json<\/code>: a plain-language summary of each initiative's official text, made by Claude (rules and prompt r11 in <code>tools/lib/resumos.mjs<\/code>): one call per initiative with a text and no summary, and the answer is published as the summary, with no content checks and no review. <b>Incremental<\/b>: a summary whose link is unchanged is kept with no download; only new or replaced PDFs (at most <code>MAX_PAGES<\/code> 100) are downloaded, and the same PDF bytes under a new link reuse their summary. Limits per daily run: <code>VP_RESUMOS_MAX<\/code> 300 texts, <code>VP_RESUMOS_MAX_USD<\/code> 3, 25 minutes.<\/p><p>It is the <b>only step that receives <code>ANTHROPIC_RELATOR_API_KEY<\/code><\/b>, and it never fails for the API's sake: no key, no credit or a rate limit is a warning and the texts are tried again tomorrow. An answer that is cut off or empty is not stored and the next run asks again; there is no attempt counter and no batch mode.<\/p>"
   },
   {
    "id": "prerender",
@@ -781,18 +784,8 @@ const FLOW = {
    "lane": "store",
    "row": 3,
    "t": "Anthropic API",
-   "s": "Messages / Message Batches",
-   "tip": "<p>Receives the official PDF of one law text (base64) and a fixed prompt, and returns a summary. Only <code>resumos.mjs<\/code> calls it. The answer is checked in code before it is published.<\/p>"
-  },
-  {
-   "id": "rcache",
-   "type": "file",
-   "lane": "store",
-   "row": 4,
-   "t": "actions/cache · .resumos-cache",
-   "s": "AI answers already paid for",
-   "change": "new",
-   "tip": "<p>Every answer <code>resumos.mjs<\/code> pays for is written here the moment it arrives. The job restores it before the data step and saves it after, <b>also when the data step failed<\/b> (the cross-file checks run after the AI step), so a failed run no longer throws paid work away. Never committed.<\/p>"
+   "s": "Messages",
+   "tip": "<p>Receives the official PDF of one law text (base64) and a fixed prompt, and returns a summary. Only <code>resumos.mjs<\/code> calls it. The answer is published as it comes, with no content checks.<\/p>"
   }
  ],
  "edges": [
@@ -802,7 +795,7 @@ const FLOW = {
    "npm test",
    {
     "step": 1,
-    "note": "A run starts: at 05:00 UTC, on a push to release, or by hand. The data rules run before anything is downloaded."
+    "note": "A run starts: at 08:17 UTC, on a push to release, or by hand. The data rules run before anything is downloaded."
    }
   ],
   [
@@ -844,7 +837,7 @@ const FLOW = {
    "npm run data",
    {
     "step": 3,
-    "note": "run.mjs runs its 12 scripts into .data-next/. A step that fails keeps its published copy; the run goes on."
+    "note": "run.mjs runs its 12 scripts into .data-next/. A step that fails keeps its published copy; the run goes on. If a site refused, the job waits 10 minutes and runs it once more (step 4b)."
    }
   ],
   [
@@ -1117,30 +1110,6 @@ const FLOW = {
    "moved across the swap; unused deleted",
    {
     "step": 4
-   }
-  ],
-  [
-   "job",
-   "rcache",
-   "restore / save .resumos-cache",
-   {
-    "step": 2
-   }
-  ],
-  [
-   "rcache",
-   "resumos",
-   "answers already paid for",
-   {
-    "step": 3
-   }
-  ],
-  [
-   "resumos",
-   "rcache",
-   "each paid answer, at once",
-   {
-    "step": 3
    }
   ],
   [

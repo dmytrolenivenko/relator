@@ -1,0 +1,2540 @@
+{
+ "demo": true,
+ "note": "DADOS INVENTADOS para construir o jogo. Partidos, frases e leis não existem.",
+ "parties": [
+  {
+   "code": "FAR",
+   "name": "Partido do Farol",
+   "color": "#B5483A",
+   "self": {
+    "text": "Somos um partido dos trabalhadores, pela propriedade pública dos setores estratégicos e contra a lógica do lucro.",
+    "page": 3
+   },
+   "pages": 113,
+   "weights": {
+    "habitacao": 14,
+    "saude": 9,
+    "impostos": 19,
+    "educacao": 20
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  },
+  {
+   "code": "MOI",
+   "name": "Partido do Moinho",
+   "color": "#C97B2E",
+   "self": {
+    "text": "Defendemos uma esquerda que põe os serviços públicos e os direitos laborais à frente das contas certas.",
+    "page": 3
+   },
+   "pages": 317,
+   "weights": {
+    "habitacao": 11,
+    "saude": 23,
+    "impostos": 14,
+    "educacao": 31
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  },
+  {
+   "code": "ATL",
+   "name": "Partido Atlas",
+   "color": "#B09A1F",
+   "self": {
+    "text": "Uma força progressista e ecologista, por um Estado social forte e uma economia mais justa.",
+    "page": 5
+   },
+   "pages": 121,
+   "weights": {
+    "habitacao": 20,
+    "saude": 16,
+    "impostos": 18,
+    "educacao": 21
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  },
+  {
+   "code": "SOB",
+   "name": "Partido do Sobreiro",
+   "color": "#5B8C3A",
+   "self": {
+    "text": "Ecologistas e democratas, pela proteção da natureza, dos animais e das liberdades individuais.",
+    "page": 6
+   },
+   "pages": 229,
+   "weights": {
+    "habitacao": 17,
+    "saude": 20,
+    "impostos": 13,
+    "educacao": 21
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  },
+  {
+   "code": "MAR",
+   "name": "Partido da Maré",
+   "color": "#2E8B7A",
+   "self": {
+    "text": "Um partido de centro, que junta o Estado social com contas públicas equilibradas.",
+    "page": 3
+   },
+   "pages": 105,
+   "weights": {
+    "habitacao": 31,
+    "saude": 9,
+    "impostos": 16,
+    "educacao": 18
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  },
+  {
+   "code": "ANC",
+   "name": "Partido Âncora",
+   "color": "#2F7FA3",
+   "self": {
+    "text": "Reformistas moderados, pelo crescimento económico com coesão social e estabilidade.",
+    "page": 5
+   },
+   "pages": 100,
+   "weights": {
+    "habitacao": 23,
+    "saude": 11,
+    "impostos": 13,
+    "educacao": 27
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  },
+  {
+   "code": "NAS",
+   "name": "Partido Nascente",
+   "color": "#4A63B0",
+   "self": {
+    "text": "Um partido de centro-direita, pela liberdade de escolha, menos impostos e mais iniciativa privada.",
+    "page": 5
+   },
+   "pages": 253,
+   "weights": {
+    "habitacao": 28,
+    "saude": 14,
+    "impostos": 18,
+    "educacao": 18
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  },
+  {
+   "code": "CED",
+   "name": "Partido do Cedro",
+   "color": "#7456A8",
+   "self": {
+    "text": "Liberais: menos Estado, mais mercado e liberdade individual em todas as áreas.",
+    "page": 5
+   },
+   "pages": 89,
+   "weights": {
+    "habitacao": 19,
+    "saude": 10,
+    "impostos": 24,
+    "educacao": 23
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  },
+  {
+   "code": "GIR",
+   "name": "Partido Girassol",
+   "color": "#A8509A",
+   "self": {
+    "text": "Conservadores, pela família, pela autoridade do Estado e pela tradição nacional.",
+    "page": 6
+   },
+   "pages": 175,
+   "weights": {
+    "habitacao": 11,
+    "saude": 11,
+    "impostos": 15,
+    "educacao": 29
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  },
+  {
+   "code": "PED",
+   "name": "Partido da Pedra",
+   "color": "#6B6F73",
+   "self": {
+    "text": "Contra o sistema, pela ordem, pela soberania nacional e pelo corte radical na despesa pública.",
+    "page": 3
+   },
+   "pages": 221,
+   "weights": {
+    "habitacao": 18,
+    "saude": 19,
+    "impostos": 22,
+    "educacao": 24
+   },
+   "source": {
+    "title": "Programa eleitoral 2025 (inventado)",
+    "url": ""
+   }
+  }
+ ],
+ "themes": [
+  {
+   "key": "habitacao",
+   "label": "Habitação",
+   "color": "#9E4C5C",
+   "ideas": [
+    {
+     "id": "habitacao-0",
+     "label": "Congelamento e teto das rendas"
+    },
+    {
+     "id": "habitacao-1",
+     "label": "Plano de habitação pública"
+    },
+    {
+     "id": "habitacao-2",
+     "label": "Apoio à renda"
+    },
+    {
+     "id": "habitacao-3",
+     "label": "Crédito e isenções para jovens"
+    },
+    {
+     "id": "habitacao-4",
+     "label": "Libertação de solo e licenciamento"
+    }
+   ]
+  },
+  {
+   "key": "saude",
+   "label": "Saúde",
+   "color": "#2F6E8F",
+   "ideas": [
+    {
+     "id": "saude-0",
+     "label": "SNS público e exclusividade"
+    },
+    {
+     "id": "saude-1",
+     "label": "Carreiras e fixação de profissionais"
+    },
+    {
+     "id": "saude-2",
+     "label": "Tempos máximos e resposta contratada"
+    },
+    {
+     "id": "saude-3",
+     "label": "Liberdade de escolha e seguros"
+    },
+    {
+     "id": "saude-4",
+     "label": "Gestão privada de hospitais"
+    }
+   ]
+  },
+  {
+   "key": "impostos",
+   "label": "Impostos e salários",
+   "color": "#9C7629",
+   "ideas": [
+    {
+     "id": "impostos-0",
+     "label": "Salário mínimo e imposto sobre patrimónios"
+    },
+    {
+     "id": "impostos-1",
+     "label": "Contratação coletiva e semana de trabalho"
+    },
+    {
+     "id": "impostos-2",
+     "label": "Desagravamento do IRS intermédio"
+    },
+    {
+     "id": "impostos-3",
+     "label": "Descida do IRC"
+    },
+    {
+     "id": "impostos-4",
+     "label": "Taxa única de IRS e corte da despesa"
+    }
+   ]
+  },
+  {
+   "key": "educacao",
+   "label": "Educação",
+   "color": "#616200",
+   "ideas": [
+    {
+     "id": "educacao-0",
+     "label": "Escola gratuita"
+    },
+    {
+     "id": "educacao-1",
+     "label": "Turmas pequenas e carreira docente"
+    },
+    {
+     "id": "educacao-2",
+     "label": "Ensino profissional"
+    },
+    {
+     "id": "educacao-3",
+     "label": "Cheque-ensino e autonomia"
+    },
+    {
+     "id": "educacao-4",
+     "label": "Concorrência entre escolas"
+    }
+   ]
+  }
+ ],
+ "pledges": [
+  {
+   "id": "FAR-habitacao-0-1",
+   "party": "FAR",
+   "theme": "habitacao",
+   "stance": 0,
+   "idea": "habitacao-0",
+   "text": "Congelar as rendas durante três anos e criar um teto às rendas nas zonas de maior pressão.",
+   "page": 123
+  },
+  {
+   "id": "FAR-habitacao-0-2",
+   "party": "FAR",
+   "theme": "habitacao",
+   "stance": 0,
+   "idea": "habitacao-0",
+   "text": "Impor um limite máximo às rendas das casas novas e travar os despejos sem alternativa de alojamento.",
+   "page": 123
+  },
+  {
+   "id": "FAR-habitacao-1-1",
+   "party": "FAR",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Construir habitação pública para arrendamento a preços acessíveis, financiada pelo Estado e pelos municípios.",
+   "page": 31
+  },
+  {
+   "id": "FAR-habitacao-1-2",
+   "party": "FAR",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Criar um parque público de casas a renda acessível, com metas anuais de construção.",
+   "page": 31
+  },
+  {
+   "id": "FAR-saude-0-1",
+   "party": "FAR",
+   "theme": "saude",
+   "stance": 0,
+   "idea": "saude-0",
+   "text": "Acabar com as convenções com privados e reforçar o SNS como único prestador público.",
+   "page": 177
+  },
+  {
+   "id": "FAR-saude-0-2",
+   "party": "FAR",
+   "theme": "saude",
+   "stance": 0,
+   "idea": "saude-0",
+   "text": "Proibir que os médicos do SNS acumulem funções no privado e abrir mais vagas públicas.",
+   "page": 180
+  },
+  {
+   "id": "FAR-saude-1-1",
+   "party": "FAR",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Contratar mais médicos e enfermeiros para o SNS, com salários e carreiras mais atrativos.",
+   "page": 85
+  },
+  {
+   "id": "FAR-saude-1-2",
+   "party": "FAR",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Aumentar o investimento no SNS e fixar profissionais no interior com incentivos.",
+   "page": 83
+  },
+  {
+   "id": "FAR-impostos-0-1",
+   "party": "FAR",
+   "theme": "impostos",
+   "stance": 0,
+   "idea": "impostos-0",
+   "text": "Subir o salário mínimo e taxar mais os lucros e as grandes fortunas.",
+   "page": 146
+  },
+  {
+   "id": "FAR-impostos-0-2",
+   "party": "FAR",
+   "theme": "impostos",
+   "stance": 0,
+   "idea": "impostos-0",
+   "text": "Criar um imposto sobre grandes patrimónios e usar a receita nos serviços públicos.",
+   "page": 148
+  },
+  {
+   "id": "FAR-impostos-1-1",
+   "party": "FAR",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Aumentar o salário mínimo todos os anos e reforçar a contratação coletiva.",
+   "page": 143
+  },
+  {
+   "id": "FAR-impostos-1-2",
+   "party": "FAR",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Reduzir a semana de trabalho sem perda de salário.",
+   "page": 141
+  },
+  {
+   "id": "FAR-educacao-0-1",
+   "party": "FAR",
+   "theme": "educacao",
+   "stance": 0,
+   "idea": "educacao-0",
+   "text": "Acabar com as propinas e reforçar a escola pública gratuita em todos os níveis.",
+   "page": 20
+  },
+  {
+   "id": "FAR-educacao-0-2",
+   "party": "FAR",
+   "theme": "educacao",
+   "stance": 0,
+   "idea": "educacao-0",
+   "text": "Garantir manuais, refeições e transportes gratuitos e proibir o ensino com fins lucrativos.",
+   "page": 21
+  },
+  {
+   "id": "FAR-educacao-1-1",
+   "party": "FAR",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Reduzir o número de alunos por turma e valorizar a carreira dos professores.",
+   "page": 23
+  },
+  {
+   "id": "FAR-educacao-1-2",
+   "party": "FAR",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Contratar mais professores e reduzir a precariedade nas escolas.",
+   "page": 23
+  },
+  {
+   "id": "MOI-habitacao-0-1",
+   "party": "MOI",
+   "theme": "habitacao",
+   "stance": 0,
+   "idea": "habitacao-0",
+   "text": "Congelar as rendas durante três anos e criar um teto às rendas nas zonas de maior pressão.",
+   "page": 25
+  },
+  {
+   "id": "MOI-habitacao-0-2",
+   "party": "MOI",
+   "theme": "habitacao",
+   "stance": 0,
+   "idea": "habitacao-0",
+   "text": "Impor um limite máximo às rendas das casas novas e travar os despejos sem alternativa de alojamento.",
+   "page": 27
+  },
+  {
+   "id": "MOI-habitacao-1-1",
+   "party": "MOI",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Construir habitação pública para arrendamento a preços acessíveis, financiada pelo Estado e pelos municípios.",
+   "page": 22
+  },
+  {
+   "id": "MOI-habitacao-1-2",
+   "party": "MOI",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Criar um parque público de casas a renda acessível, com metas anuais de construção.",
+   "page": 20
+  },
+  {
+   "id": "MOI-saude-0-1",
+   "party": "MOI",
+   "theme": "saude",
+   "stance": 0,
+   "idea": "saude-0",
+   "text": "Acabar com as convenções com privados e reforçar o SNS como único prestador público.",
+   "page": 33
+  },
+  {
+   "id": "MOI-saude-0-2",
+   "party": "MOI",
+   "theme": "saude",
+   "stance": 0,
+   "idea": "saude-0",
+   "text": "Proibir que os médicos do SNS acumulem funções no privado e abrir mais vagas públicas.",
+   "page": 32
+  },
+  {
+   "id": "MOI-saude-1-1",
+   "party": "MOI",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Contratar mais médicos e enfermeiros para o SNS, com salários e carreiras mais atrativos.",
+   "page": 30
+  },
+  {
+   "id": "MOI-saude-1-2",
+   "party": "MOI",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Aumentar o investimento no SNS e fixar profissionais no interior com incentivos.",
+   "page": 30
+  },
+  {
+   "id": "MOI-impostos-0-1",
+   "party": "MOI",
+   "theme": "impostos",
+   "stance": 0,
+   "idea": "impostos-0",
+   "text": "Subir o salário mínimo e taxar mais os lucros e as grandes fortunas.",
+   "page": 93
+  },
+  {
+   "id": "MOI-impostos-0-2",
+   "party": "MOI",
+   "theme": "impostos",
+   "stance": 0,
+   "idea": "impostos-0",
+   "text": "Criar um imposto sobre grandes patrimónios e usar a receita nos serviços públicos.",
+   "page": 93
+  },
+  {
+   "id": "MOI-impostos-1-1",
+   "party": "MOI",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Aumentar o salário mínimo todos os anos e reforçar a contratação coletiva.",
+   "page": 91
+  },
+  {
+   "id": "MOI-impostos-1-2",
+   "party": "MOI",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Reduzir a semana de trabalho sem perda de salário.",
+   "page": 91
+  },
+  {
+   "id": "MOI-educacao-0-1",
+   "party": "MOI",
+   "theme": "educacao",
+   "stance": 0,
+   "idea": "educacao-0",
+   "text": "Acabar com as propinas e reforçar a escola pública gratuita em todos os níveis.",
+   "page": 52
+  },
+  {
+   "id": "MOI-educacao-0-2",
+   "party": "MOI",
+   "theme": "educacao",
+   "stance": 0,
+   "idea": "educacao-0",
+   "text": "Garantir manuais, refeições e transportes gratuitos e proibir o ensino com fins lucrativos.",
+   "page": 50
+  },
+  {
+   "id": "MOI-educacao-1-1",
+   "party": "MOI",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Reduzir o número de alunos por turma e valorizar a carreira dos professores.",
+   "page": 145
+  },
+  {
+   "id": "MOI-educacao-1-2",
+   "party": "MOI",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Contratar mais professores e reduzir a precariedade nas escolas.",
+   "page": 147
+  },
+  {
+   "id": "ATL-habitacao-1-1",
+   "party": "ATL",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Construir habitação pública para arrendamento a preços acessíveis, financiada pelo Estado e pelos municípios.",
+   "page": 75
+  },
+  {
+   "id": "ATL-habitacao-1-2",
+   "party": "ATL",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Criar um parque público de casas a renda acessível, com metas anuais de construção.",
+   "page": 73
+  },
+  {
+   "id": "ATL-habitacao-2-1",
+   "party": "ATL",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Apoiar o arrendamento com um subsídio que cubra parte da renda das famílias com maior esforço.",
+   "page": 182
+  },
+  {
+   "id": "ATL-habitacao-2-2",
+   "party": "ATL",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Garantir um apoio à renda às famílias em que a habitação pesa mais de um terço do rendimento.",
+   "page": 182
+  },
+  {
+   "id": "ATL-saude-1-1",
+   "party": "ATL",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Contratar mais médicos e enfermeiros para o SNS, com salários e carreiras mais atrativos.",
+   "page": 33
+  },
+  {
+   "id": "ATL-saude-1-2",
+   "party": "ATL",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Aumentar o investimento no SNS e fixar profissionais no interior com incentivos.",
+   "page": 34
+  },
+  {
+   "id": "ATL-saude-2-1",
+   "party": "ATL",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Reduzir as listas de espera com consultas e cirurgias pagas a hospitais privados e sociais.",
+   "page": 112
+  },
+  {
+   "id": "ATL-saude-2-2",
+   "party": "ATL",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Usar a capacidade dos privados e dos setores sociais para cumprir os tempos máximos de resposta.",
+   "page": 114
+  },
+  {
+   "id": "ATL-impostos-1-1",
+   "party": "ATL",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Aumentar o salário mínimo todos os anos e reforçar a contratação coletiva.",
+   "page": 163
+  },
+  {
+   "id": "ATL-impostos-1-2",
+   "party": "ATL",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Reduzir a semana de trabalho sem perda de salário.",
+   "page": 164
+  },
+  {
+   "id": "ATL-impostos-2-1",
+   "party": "ATL",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Descer o IRS aos escalões intermédios e manter as contas públicas equilibradas.",
+   "page": 84
+  },
+  {
+   "id": "ATL-impostos-2-2",
+   "party": "ATL",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Aliviar o IRS da classe média sem pôr em risco o excedente orçamental.",
+   "page": 86
+  },
+  {
+   "id": "ATL-educacao-1-1",
+   "party": "ATL",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Reduzir o número de alunos por turma e valorizar a carreira dos professores.",
+   "page": 43
+  },
+  {
+   "id": "ATL-educacao-1-2",
+   "party": "ATL",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Contratar mais professores e reduzir a precariedade nas escolas.",
+   "page": 45
+  },
+  {
+   "id": "ATL-educacao-2-1",
+   "party": "ATL",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Reforçar o ensino profissional e a ligação das escolas às empresas.",
+   "page": 144
+  },
+  {
+   "id": "ATL-educacao-2-2",
+   "party": "ATL",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Alargar os cursos profissionais e os estágios pagos para chegar ao mercado de trabalho.",
+   "page": 145
+  },
+  {
+   "id": "SOB-habitacao-2-1",
+   "party": "SOB",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Apoiar o arrendamento com um subsídio que cubra parte da renda das famílias com maior esforço.",
+   "page": 23
+  },
+  {
+   "id": "SOB-habitacao-2-2",
+   "party": "SOB",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Garantir um apoio à renda às famílias em que a habitação pesa mais de um terço do rendimento.",
+   "page": 24
+  },
+  {
+   "id": "SOB-habitacao-1-1",
+   "party": "SOB",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Construir habitação pública para arrendamento a preços acessíveis, financiada pelo Estado e pelos municípios.",
+   "page": 102
+  },
+  {
+   "id": "SOB-habitacao-1-2",
+   "party": "SOB",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Criar um parque público de casas a renda acessível, com metas anuais de construção.",
+   "page": 104
+  },
+  {
+   "id": "SOB-saude-2-1",
+   "party": "SOB",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Reduzir as listas de espera com consultas e cirurgias pagas a hospitais privados e sociais.",
+   "page": 181
+  },
+  {
+   "id": "SOB-saude-2-2",
+   "party": "SOB",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Usar a capacidade dos privados e dos setores sociais para cumprir os tempos máximos de resposta.",
+   "page": 179
+  },
+  {
+   "id": "SOB-saude-1-1",
+   "party": "SOB",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Contratar mais médicos e enfermeiros para o SNS, com salários e carreiras mais atrativos.",
+   "page": 85
+  },
+  {
+   "id": "SOB-saude-1-2",
+   "party": "SOB",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Aumentar o investimento no SNS e fixar profissionais no interior com incentivos.",
+   "page": 84
+  },
+  {
+   "id": "SOB-impostos-2-1",
+   "party": "SOB",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Descer o IRS aos escalões intermédios e manter as contas públicas equilibradas.",
+   "page": 88
+  },
+  {
+   "id": "SOB-impostos-2-2",
+   "party": "SOB",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Aliviar o IRS da classe média sem pôr em risco o excedente orçamental.",
+   "page": 89
+  },
+  {
+   "id": "SOB-impostos-1-1",
+   "party": "SOB",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Aumentar o salário mínimo todos os anos e reforçar a contratação coletiva.",
+   "page": 99
+  },
+  {
+   "id": "SOB-impostos-1-2",
+   "party": "SOB",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Reduzir a semana de trabalho sem perda de salário.",
+   "page": 102
+  },
+  {
+   "id": "SOB-educacao-2-1",
+   "party": "SOB",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Reforçar o ensino profissional e a ligação das escolas às empresas.",
+   "page": 49
+  },
+  {
+   "id": "SOB-educacao-2-2",
+   "party": "SOB",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Alargar os cursos profissionais e os estágios pagos para chegar ao mercado de trabalho.",
+   "page": 51
+  },
+  {
+   "id": "SOB-educacao-1-1",
+   "party": "SOB",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Reduzir o número de alunos por turma e valorizar a carreira dos professores.",
+   "page": 127
+  },
+  {
+   "id": "SOB-educacao-1-2",
+   "party": "SOB",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Contratar mais professores e reduzir a precariedade nas escolas.",
+   "page": 128
+  },
+  {
+   "id": "MAR-habitacao-2-1",
+   "party": "MAR",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Apoiar o arrendamento com um subsídio que cubra parte da renda das famílias com maior esforço.",
+   "page": 183
+  },
+  {
+   "id": "MAR-habitacao-2-2",
+   "party": "MAR",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Garantir um apoio à renda às famílias em que a habitação pesa mais de um terço do rendimento.",
+   "page": 184
+  },
+  {
+   "id": "MAR-habitacao-1-1",
+   "party": "MAR",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Construir habitação pública para arrendamento a preços acessíveis, financiada pelo Estado e pelos municípios.",
+   "page": 82
+  },
+  {
+   "id": "MAR-habitacao-1-2",
+   "party": "MAR",
+   "theme": "habitacao",
+   "stance": 1,
+   "idea": "habitacao-1",
+   "text": "Criar um parque público de casas a renda acessível, com metas anuais de construção.",
+   "page": 84
+  },
+  {
+   "id": "MAR-saude-2-1",
+   "party": "MAR",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Reduzir as listas de espera com consultas e cirurgias pagas a hospitais privados e sociais.",
+   "page": 37
+  },
+  {
+   "id": "MAR-saude-2-2",
+   "party": "MAR",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Usar a capacidade dos privados e dos setores sociais para cumprir os tempos máximos de resposta.",
+   "page": 35
+  },
+  {
+   "id": "MAR-saude-1-1",
+   "party": "MAR",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Contratar mais médicos e enfermeiros para o SNS, com salários e carreiras mais atrativos.",
+   "page": 31
+  },
+  {
+   "id": "MAR-saude-1-2",
+   "party": "MAR",
+   "theme": "saude",
+   "stance": 1,
+   "idea": "saude-1",
+   "text": "Aumentar o investimento no SNS e fixar profissionais no interior com incentivos.",
+   "page": 31
+  },
+  {
+   "id": "MAR-impostos-2-1",
+   "party": "MAR",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Descer o IRS aos escalões intermédios e manter as contas públicas equilibradas.",
+   "page": 77
+  },
+  {
+   "id": "MAR-impostos-2-2",
+   "party": "MAR",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Aliviar o IRS da classe média sem pôr em risco o excedente orçamental.",
+   "page": 77
+  },
+  {
+   "id": "MAR-impostos-1-1",
+   "party": "MAR",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Aumentar o salário mínimo todos os anos e reforçar a contratação coletiva.",
+   "page": 178
+  },
+  {
+   "id": "MAR-impostos-1-2",
+   "party": "MAR",
+   "theme": "impostos",
+   "stance": 1,
+   "idea": "impostos-1",
+   "text": "Reduzir a semana de trabalho sem perda de salário.",
+   "page": 180
+  },
+  {
+   "id": "MAR-educacao-2-1",
+   "party": "MAR",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Reforçar o ensino profissional e a ligação das escolas às empresas.",
+   "page": 90
+  },
+  {
+   "id": "MAR-educacao-2-2",
+   "party": "MAR",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Alargar os cursos profissionais e os estágios pagos para chegar ao mercado de trabalho.",
+   "page": 92
+  },
+  {
+   "id": "MAR-educacao-1-1",
+   "party": "MAR",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Reduzir o número de alunos por turma e valorizar a carreira dos professores.",
+   "page": 79
+  },
+  {
+   "id": "MAR-educacao-1-2",
+   "party": "MAR",
+   "theme": "educacao",
+   "stance": 1,
+   "idea": "educacao-1",
+   "text": "Contratar mais professores e reduzir a precariedade nas escolas.",
+   "page": 79
+  },
+  {
+   "id": "ANC-habitacao-2-1",
+   "party": "ANC",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Apoiar o arrendamento com um subsídio que cubra parte da renda das famílias com maior esforço.",
+   "page": 24
+  },
+  {
+   "id": "ANC-habitacao-2-2",
+   "party": "ANC",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Garantir um apoio à renda às famílias em que a habitação pesa mais de um terço do rendimento.",
+   "page": 25
+  },
+  {
+   "id": "ANC-habitacao-3-1",
+   "party": "ANC",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Dar crédito bonificado e garantia pública aos jovens para comprarem a primeira casa.",
+   "page": 27
+  },
+  {
+   "id": "ANC-habitacao-3-2",
+   "party": "ANC",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Isentar de IMT e de imposto de selo a compra da primeira casa por jovens.",
+   "page": 26
+  },
+  {
+   "id": "ANC-saude-2-1",
+   "party": "ANC",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Reduzir as listas de espera com consultas e cirurgias pagas a hospitais privados e sociais.",
+   "page": 54
+  },
+  {
+   "id": "ANC-saude-2-2",
+   "party": "ANC",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Usar a capacidade dos privados e dos setores sociais para cumprir os tempos máximos de resposta.",
+   "page": 52
+  },
+  {
+   "id": "ANC-saude-3-1",
+   "party": "ANC",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Dar liberdade de escolha ao utente, com o Estado a pagar o prestador que ele escolher.",
+   "page": 125
+  },
+  {
+   "id": "ANC-saude-3-2",
+   "party": "ANC",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Criar seguros de saúde com benefícios fiscais para aliviar a pressão sobre o SNS.",
+   "page": 127
+  },
+  {
+   "id": "ANC-impostos-2-1",
+   "party": "ANC",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Descer o IRS aos escalões intermédios e manter as contas públicas equilibradas.",
+   "page": 45
+  },
+  {
+   "id": "ANC-impostos-2-2",
+   "party": "ANC",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Aliviar o IRS da classe média sem pôr em risco o excedente orçamental.",
+   "page": 46
+  },
+  {
+   "id": "ANC-impostos-3-1",
+   "party": "ANC",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Baixar o IRC para ajudar as empresas a investir e a pagar melhores salários.",
+   "page": 48
+  },
+  {
+   "id": "ANC-impostos-3-2",
+   "party": "ANC",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Reduzir os impostos sobre as empresas e simplificar as obrigações fiscais.",
+   "page": 47
+  },
+  {
+   "id": "ANC-educacao-2-1",
+   "party": "ANC",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Reforçar o ensino profissional e a ligação das escolas às empresas.",
+   "page": 171
+  },
+  {
+   "id": "ANC-educacao-2-2",
+   "party": "ANC",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Alargar os cursos profissionais e os estágios pagos para chegar ao mercado de trabalho.",
+   "page": 173
+  },
+  {
+   "id": "ANC-educacao-3-1",
+   "party": "ANC",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Dar às famílias um cheque-ensino para escolherem escola, pública ou privada.",
+   "page": 168
+  },
+  {
+   "id": "ANC-educacao-3-2",
+   "party": "ANC",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Reforçar a autonomia das escolas e premiar os resultados dos alunos.",
+   "page": 166
+  },
+  {
+   "id": "NAS-habitacao-3-1",
+   "party": "NAS",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Dar crédito bonificado e garantia pública aos jovens para comprarem a primeira casa.",
+   "page": 59
+  },
+  {
+   "id": "NAS-habitacao-3-2",
+   "party": "NAS",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Isentar de IMT e de imposto de selo a compra da primeira casa por jovens.",
+   "page": 61
+  },
+  {
+   "id": "NAS-habitacao-2-1",
+   "party": "NAS",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Apoiar o arrendamento com um subsídio que cubra parte da renda das famílias com maior esforço.",
+   "page": 57
+  },
+  {
+   "id": "NAS-habitacao-2-2",
+   "party": "NAS",
+   "theme": "habitacao",
+   "stance": 2,
+   "idea": "habitacao-2",
+   "text": "Garantir um apoio à renda às famílias em que a habitação pesa mais de um terço do rendimento.",
+   "page": 54
+  },
+  {
+   "id": "NAS-saude-3-1",
+   "party": "NAS",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Dar liberdade de escolha ao utente, com o Estado a pagar o prestador que ele escolher.",
+   "page": 97
+  },
+  {
+   "id": "NAS-saude-3-2",
+   "party": "NAS",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Criar seguros de saúde com benefícios fiscais para aliviar a pressão sobre o SNS.",
+   "page": 97
+  },
+  {
+   "id": "NAS-saude-2-1",
+   "party": "NAS",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Reduzir as listas de espera com consultas e cirurgias pagas a hospitais privados e sociais.",
+   "page": 94
+  },
+  {
+   "id": "NAS-saude-2-2",
+   "party": "NAS",
+   "theme": "saude",
+   "stance": 2,
+   "idea": "saude-2",
+   "text": "Usar a capacidade dos privados e dos setores sociais para cumprir os tempos máximos de resposta.",
+   "page": 95
+  },
+  {
+   "id": "NAS-impostos-3-1",
+   "party": "NAS",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Baixar o IRC para ajudar as empresas a investir e a pagar melhores salários.",
+   "page": 131
+  },
+  {
+   "id": "NAS-impostos-3-2",
+   "party": "NAS",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Reduzir os impostos sobre as empresas e simplificar as obrigações fiscais.",
+   "page": 133
+  },
+  {
+   "id": "NAS-impostos-2-1",
+   "party": "NAS",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Descer o IRS aos escalões intermédios e manter as contas públicas equilibradas.",
+   "page": 38
+  },
+  {
+   "id": "NAS-impostos-2-2",
+   "party": "NAS",
+   "theme": "impostos",
+   "stance": 2,
+   "idea": "impostos-2",
+   "text": "Aliviar o IRS da classe média sem pôr em risco o excedente orçamental.",
+   "page": 36
+  },
+  {
+   "id": "NAS-educacao-3-1",
+   "party": "NAS",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Dar às famílias um cheque-ensino para escolherem escola, pública ou privada.",
+   "page": 121
+  },
+  {
+   "id": "NAS-educacao-3-2",
+   "party": "NAS",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Reforçar a autonomia das escolas e premiar os resultados dos alunos.",
+   "page": 122
+  },
+  {
+   "id": "NAS-educacao-2-1",
+   "party": "NAS",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Reforçar o ensino profissional e a ligação das escolas às empresas.",
+   "page": 124
+  },
+  {
+   "id": "NAS-educacao-2-2",
+   "party": "NAS",
+   "theme": "educacao",
+   "stance": 2,
+   "idea": "educacao-2",
+   "text": "Alargar os cursos profissionais e os estágios pagos para chegar ao mercado de trabalho.",
+   "page": 123
+  },
+  {
+   "id": "CED-habitacao-3-1",
+   "party": "CED",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Dar crédito bonificado e garantia pública aos jovens para comprarem a primeira casa.",
+   "page": 159
+  },
+  {
+   "id": "CED-habitacao-3-2",
+   "party": "CED",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Isentar de IMT e de imposto de selo a compra da primeira casa por jovens.",
+   "page": 159
+  },
+  {
+   "id": "CED-habitacao-4-1",
+   "party": "CED",
+   "theme": "habitacao",
+   "stance": 4,
+   "idea": "habitacao-4",
+   "text": "Libertar solo para construir mais depressa e reduzir os impostos sobre o arrendamento.",
+   "page": 69
+  },
+  {
+   "id": "CED-habitacao-4-2",
+   "party": "CED",
+   "theme": "habitacao",
+   "stance": 4,
+   "idea": "habitacao-4",
+   "text": "Simplificar o licenciamento e acabar com as restrições ao alojamento local e ao arrendamento.",
+   "page": 67
+  },
+  {
+   "id": "CED-saude-3-1",
+   "party": "CED",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Dar liberdade de escolha ao utente, com o Estado a pagar o prestador que ele escolher.",
+   "page": 74
+  },
+  {
+   "id": "CED-saude-3-2",
+   "party": "CED",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Criar seguros de saúde com benefícios fiscais para aliviar a pressão sobre o SNS.",
+   "page": 76
+  },
+  {
+   "id": "CED-saude-4-1",
+   "party": "CED",
+   "theme": "saude",
+   "stance": 4,
+   "idea": "saude-4",
+   "text": "Abrir a gestão dos hospitais públicos a operadores privados com contratos por desempenho.",
+   "page": 69
+  },
+  {
+   "id": "CED-saude-4-2",
+   "party": "CED",
+   "theme": "saude",
+   "stance": 4,
+   "idea": "saude-4",
+   "text": "Pôr hospitais e centros de saúde a competir pela qualidade, com gestão independente.",
+   "page": 69
+  },
+  {
+   "id": "CED-impostos-3-1",
+   "party": "CED",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Baixar o IRC para ajudar as empresas a investir e a pagar melhores salários.",
+   "page": 180
+  },
+  {
+   "id": "CED-impostos-3-2",
+   "party": "CED",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Reduzir os impostos sobre as empresas e simplificar as obrigações fiscais.",
+   "page": 179
+  },
+  {
+   "id": "CED-impostos-4-1",
+   "party": "CED",
+   "theme": "impostos",
+   "stance": 4,
+   "idea": "impostos-4",
+   "text": "Criar uma taxa única de IRS e cortar a despesa pública para baixar a carga fiscal.",
+   "page": 101
+  },
+  {
+   "id": "CED-impostos-4-2",
+   "party": "CED",
+   "theme": "impostos",
+   "stance": 4,
+   "idea": "impostos-4",
+   "text": "Cortar impostos de forma transversal e reduzir o número de organismos públicos.",
+   "page": 99
+  },
+  {
+   "id": "CED-educacao-3-1",
+   "party": "CED",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Dar às famílias um cheque-ensino para escolherem escola, pública ou privada.",
+   "page": 65
+  },
+  {
+   "id": "CED-educacao-3-2",
+   "party": "CED",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Reforçar a autonomia das escolas e premiar os resultados dos alunos.",
+   "page": 63
+  },
+  {
+   "id": "CED-educacao-4-1",
+   "party": "CED",
+   "theme": "educacao",
+   "stance": 4,
+   "idea": "educacao-4",
+   "text": "Abrir o ensino à concorrência, com escolas geridas por privados e financiadas por aluno.",
+   "page": 166
+  },
+  {
+   "id": "CED-educacao-4-2",
+   "party": "CED",
+   "theme": "educacao",
+   "stance": 4,
+   "idea": "educacao-4",
+   "text": "Avaliar professores e escolas por exames nacionais e financiar quem tem melhores resultados.",
+   "page": 165
+  },
+  {
+   "id": "GIR-habitacao-4-1",
+   "party": "GIR",
+   "theme": "habitacao",
+   "stance": 4,
+   "idea": "habitacao-4",
+   "text": "Libertar solo para construir mais depressa e reduzir os impostos sobre o arrendamento.",
+   "page": 137
+  },
+  {
+   "id": "GIR-habitacao-4-2",
+   "party": "GIR",
+   "theme": "habitacao",
+   "stance": 4,
+   "idea": "habitacao-4",
+   "text": "Simplificar o licenciamento e acabar com as restrições ao alojamento local e ao arrendamento.",
+   "page": 138
+  },
+  {
+   "id": "GIR-habitacao-3-1",
+   "party": "GIR",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Dar crédito bonificado e garantia pública aos jovens para comprarem a primeira casa.",
+   "page": 143
+  },
+  {
+   "id": "GIR-habitacao-3-2",
+   "party": "GIR",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Isentar de IMT e de imposto de selo a compra da primeira casa por jovens.",
+   "page": 145
+  },
+  {
+   "id": "GIR-saude-4-1",
+   "party": "GIR",
+   "theme": "saude",
+   "stance": 4,
+   "idea": "saude-4",
+   "text": "Abrir a gestão dos hospitais públicos a operadores privados com contratos por desempenho.",
+   "page": 135
+  },
+  {
+   "id": "GIR-saude-4-2",
+   "party": "GIR",
+   "theme": "saude",
+   "stance": 4,
+   "idea": "saude-4",
+   "text": "Pôr hospitais e centros de saúde a competir pela qualidade, com gestão independente.",
+   "page": 133
+  },
+  {
+   "id": "GIR-saude-3-1",
+   "party": "GIR",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Dar liberdade de escolha ao utente, com o Estado a pagar o prestador que ele escolher.",
+   "page": 34
+  },
+  {
+   "id": "GIR-saude-3-2",
+   "party": "GIR",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Criar seguros de saúde com benefícios fiscais para aliviar a pressão sobre o SNS.",
+   "page": 33
+  },
+  {
+   "id": "GIR-impostos-4-1",
+   "party": "GIR",
+   "theme": "impostos",
+   "stance": 4,
+   "idea": "impostos-4",
+   "text": "Criar uma taxa única de IRS e cortar a despesa pública para baixar a carga fiscal.",
+   "page": 161
+  },
+  {
+   "id": "GIR-impostos-4-2",
+   "party": "GIR",
+   "theme": "impostos",
+   "stance": 4,
+   "idea": "impostos-4",
+   "text": "Cortar impostos de forma transversal e reduzir o número de organismos públicos.",
+   "page": 162
+  },
+  {
+   "id": "GIR-impostos-3-1",
+   "party": "GIR",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Baixar o IRC para ajudar as empresas a investir e a pagar melhores salários.",
+   "page": 155
+  },
+  {
+   "id": "GIR-impostos-3-2",
+   "party": "GIR",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Reduzir os impostos sobre as empresas e simplificar as obrigações fiscais.",
+   "page": 157
+  },
+  {
+   "id": "GIR-educacao-4-1",
+   "party": "GIR",
+   "theme": "educacao",
+   "stance": 4,
+   "idea": "educacao-4",
+   "text": "Abrir o ensino à concorrência, com escolas geridas por privados e financiadas por aluno.",
+   "page": 50
+  },
+  {
+   "id": "GIR-educacao-4-2",
+   "party": "GIR",
+   "theme": "educacao",
+   "stance": 4,
+   "idea": "educacao-4",
+   "text": "Avaliar professores e escolas por exames nacionais e financiar quem tem melhores resultados.",
+   "page": 52
+  },
+  {
+   "id": "GIR-educacao-3-1",
+   "party": "GIR",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Dar às famílias um cheque-ensino para escolherem escola, pública ou privada.",
+   "page": 146
+  },
+  {
+   "id": "GIR-educacao-3-2",
+   "party": "GIR",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Reforçar a autonomia das escolas e premiar os resultados dos alunos.",
+   "page": 146
+  },
+  {
+   "id": "PED-habitacao-4-1",
+   "party": "PED",
+   "theme": "habitacao",
+   "stance": 4,
+   "idea": "habitacao-4",
+   "text": "Libertar solo para construir mais depressa e reduzir os impostos sobre o arrendamento.",
+   "page": 53
+  },
+  {
+   "id": "PED-habitacao-4-2",
+   "party": "PED",
+   "theme": "habitacao",
+   "stance": 4,
+   "idea": "habitacao-4",
+   "text": "Simplificar o licenciamento e acabar com as restrições ao alojamento local e ao arrendamento.",
+   "page": 52
+  },
+  {
+   "id": "PED-habitacao-3-1",
+   "party": "PED",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Dar crédito bonificado e garantia pública aos jovens para comprarem a primeira casa.",
+   "page": 143
+  },
+  {
+   "id": "PED-habitacao-3-2",
+   "party": "PED",
+   "theme": "habitacao",
+   "stance": 3,
+   "idea": "habitacao-3",
+   "text": "Isentar de IMT e de imposto de selo a compra da primeira casa por jovens.",
+   "page": 141
+  },
+  {
+   "id": "PED-saude-4-1",
+   "party": "PED",
+   "theme": "saude",
+   "stance": 4,
+   "idea": "saude-4",
+   "text": "Abrir a gestão dos hospitais públicos a operadores privados com contratos por desempenho.",
+   "page": 99
+  },
+  {
+   "id": "PED-saude-4-2",
+   "party": "PED",
+   "theme": "saude",
+   "stance": 4,
+   "idea": "saude-4",
+   "text": "Pôr hospitais e centros de saúde a competir pela qualidade, com gestão independente.",
+   "page": 101
+  },
+  {
+   "id": "PED-saude-3-1",
+   "party": "PED",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Dar liberdade de escolha ao utente, com o Estado a pagar o prestador que ele escolher.",
+   "page": 93
+  },
+  {
+   "id": "PED-saude-3-2",
+   "party": "PED",
+   "theme": "saude",
+   "stance": 3,
+   "idea": "saude-3",
+   "text": "Criar seguros de saúde com benefícios fiscais para aliviar a pressão sobre o SNS.",
+   "page": 94
+  },
+  {
+   "id": "PED-impostos-4-1",
+   "party": "PED",
+   "theme": "impostos",
+   "stance": 4,
+   "idea": "impostos-4",
+   "text": "Criar uma taxa única de IRS e cortar a despesa pública para baixar a carga fiscal.",
+   "page": 103
+  },
+  {
+   "id": "PED-impostos-4-2",
+   "party": "PED",
+   "theme": "impostos",
+   "stance": 4,
+   "idea": "impostos-4",
+   "text": "Cortar impostos de forma transversal e reduzir o número de organismos públicos.",
+   "page": 105
+  },
+  {
+   "id": "PED-impostos-3-1",
+   "party": "PED",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Baixar o IRC para ajudar as empresas a investir e a pagar melhores salários.",
+   "page": 97
+  },
+  {
+   "id": "PED-impostos-3-2",
+   "party": "PED",
+   "theme": "impostos",
+   "stance": 3,
+   "idea": "impostos-3",
+   "text": "Reduzir os impostos sobre as empresas e simplificar as obrigações fiscais.",
+   "page": 98
+  },
+  {
+   "id": "PED-educacao-4-1",
+   "party": "PED",
+   "theme": "educacao",
+   "stance": 4,
+   "idea": "educacao-4",
+   "text": "Abrir o ensino à concorrência, com escolas geridas por privados e financiadas por aluno.",
+   "page": 155
+  },
+  {
+   "id": "PED-educacao-4-2",
+   "party": "PED",
+   "theme": "educacao",
+   "stance": 4,
+   "idea": "educacao-4",
+   "text": "Avaliar professores e escolas por exames nacionais e financiar quem tem melhores resultados.",
+   "page": 156
+  },
+  {
+   "id": "PED-educacao-3-1",
+   "party": "PED",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Dar às famílias um cheque-ensino para escolherem escola, pública ou privada.",
+   "page": 59
+  },
+  {
+   "id": "PED-educacao-3-2",
+   "party": "PED",
+   "theme": "educacao",
+   "stance": 3,
+   "idea": "educacao-3",
+   "text": "Reforçar a autonomia das escolas e premiar os resultados dos alunos.",
+   "page": 61
+  }
+ ],
+ "acts": [
+  {
+   "party": "FAR",
+   "theme": "habitacao",
+   "stance": 0,
+   "title": "Congelamento e teto das rendas",
+   "id": "A1",
+   "outcome": "rejeitada",
+   "num": "820/XVII",
+   "date": "2026-07-17"
+  },
+  {
+   "party": "FAR",
+   "theme": "habitacao",
+   "stance": 1,
+   "title": "Plano de habitação pública",
+   "id": "A2",
+   "outcome": "rejeitada",
+   "num": "811/XVII",
+   "date": "2026-07-17"
+  },
+  {
+   "party": "FAR",
+   "theme": "saude",
+   "stance": 0,
+   "title": "SNS público e exclusividade",
+   "id": "A3",
+   "outcome": "rejeitada",
+   "num": "814/XVII",
+   "date": "2026-07-17"
+  },
+  {
+   "party": "FAR",
+   "theme": "saude",
+   "stance": 1,
+   "title": "Carreiras e fixação de profissionais",
+   "id": "A4",
+   "outcome": "rejeitada",
+   "num": "804/XVII",
+   "date": "2026-07-16"
+  },
+  {
+   "party": "FAR",
+   "theme": "impostos",
+   "stance": 2,
+   "title": "Desagravamento do IRS intermédio",
+   "id": "A5",
+   "outcome": "lei",
+   "num": "808/XVII",
+   "date": "2026-07-17"
+  },
+  {
+   "party": "FAR",
+   "theme": "educacao",
+   "stance": 2,
+   "title": "Ensino profissional",
+   "id": "A6",
+   "outcome": "rejeitada",
+   "num": "798/XVII",
+   "date": "2026-07-16"
+  },
+  {
+   "party": "MOI",
+   "theme": "habitacao",
+   "stance": 0,
+   "title": "Congelamento e teto das rendas",
+   "id": "A7",
+   "outcome": "rejeitada",
+   "num": "801/XVII",
+   "date": "2026-07-16"
+  },
+  {
+   "party": "MOI",
+   "theme": "habitacao",
+   "stance": 1,
+   "title": "Plano de habitação pública",
+   "id": "A8",
+   "outcome": "rejeitada",
+   "num": "842/XVII",
+   "date": "2026-07-18"
+  },
+  {
+   "party": "MOI",
+   "theme": "habitacao",
+   "stance": 2,
+   "title": "Apoio à renda",
+   "id": "A9",
+   "outcome": "rejeitada",
+   "num": "845/XVII",
+   "date": "2026-07-18"
+  },
+  {
+   "party": "MOI",
+   "theme": "impostos",
+   "stance": 0,
+   "title": "Salário mínimo e imposto sobre patrimónios",
+   "id": "A10",
+   "outcome": "curso",
+   "num": "438/XVII",
+   "date": "2026-06-07"
+  },
+  {
+   "party": "MOI",
+   "theme": "impostos",
+   "stance": 1,
+   "title": "Contratação coletiva e semana de trabalho",
+   "id": "A11",
+   "outcome": "curso",
+   "num": "434/XVII",
+   "date": "2026-06-07"
+  },
+  {
+   "party": "MOI",
+   "theme": "educacao",
+   "stance": 2,
+   "title": "Ensino profissional",
+   "id": "A12",
+   "outcome": "curso",
+   "num": "444/XVII",
+   "date": "2026-06-08"
+  },
+  {
+   "party": "ATL",
+   "theme": "habitacao",
+   "stance": 1,
+   "title": "Plano de habitação pública",
+   "id": "A13",
+   "outcome": "lei",
+   "num": "441/XVII",
+   "date": "2026-06-08"
+  },
+  {
+   "party": "ATL",
+   "theme": "habitacao",
+   "stance": 2,
+   "title": "Apoio à renda",
+   "id": "A14",
+   "outcome": "lei",
+   "num": "425/XVII",
+   "date": "2026-06-07"
+  },
+  {
+   "party": "ATL",
+   "theme": "habitacao",
+   "stance": 0,
+   "title": "Congelamento e teto das rendas",
+   "id": "A15",
+   "outcome": "lei",
+   "num": "422/XVII",
+   "date": "2026-06-07"
+  },
+  {
+   "party": "ATL",
+   "theme": "saude",
+   "stance": 1,
+   "title": "Carreiras e fixação de profissionais",
+   "id": "A16",
+   "outcome": "curso",
+   "num": "431/XVII",
+   "date": "2026-06-07"
+  },
+  {
+   "party": "ATL",
+   "theme": "saude",
+   "stance": 2,
+   "title": "Tempos máximos e resposta contratada",
+   "id": "A17",
+   "outcome": "curso",
+   "num": "428/XVII",
+   "date": "2026-06-07"
+  },
+  {
+   "party": "ATL",
+   "theme": "saude",
+   "stance": 0,
+   "title": "SNS público e exclusividade",
+   "id": "A18",
+   "outcome": "curso",
+   "num": "463/XVII",
+   "date": "2026-07-08"
+  },
+  {
+   "party": "ATL",
+   "theme": "impostos",
+   "stance": 1,
+   "title": "Contratação coletiva e semana de trabalho",
+   "id": "A19",
+   "outcome": "rejeitada",
+   "num": "459/XVII",
+   "date": "2026-07-08"
+  },
+  {
+   "party": "ATL",
+   "theme": "impostos",
+   "stance": 2,
+   "title": "Desagravamento do IRS intermédio",
+   "id": "A20",
+   "outcome": "rejeitada",
+   "num": "881/XVII",
+   "date": "2026-07-22"
+  },
+  {
+   "party": "ATL",
+   "theme": "educacao",
+   "stance": 0,
+   "title": "Escola gratuita",
+   "id": "A21",
+   "outcome": "lei",
+   "num": "884/XVII",
+   "date": "2026-07-23"
+  },
+  {
+   "party": "SOB",
+   "theme": "habitacao",
+   "stance": 2,
+   "title": "Apoio à renda",
+   "id": "A22",
+   "outcome": "rejeitada",
+   "num": "887/XVII",
+   "date": "2026-07-23"
+  },
+  {
+   "party": "SOB",
+   "theme": "saude",
+   "stance": 2,
+   "title": "Tempos máximos e resposta contratada",
+   "id": "A23",
+   "outcome": "curso",
+   "num": "891/XVII",
+   "date": "2026-07-23"
+  },
+  {
+   "party": "SOB",
+   "theme": "saude",
+   "stance": 1,
+   "title": "Carreiras e fixação de profissionais",
+   "id": "A24",
+   "outcome": "curso",
+   "num": "869/XVII",
+   "date": "2026-07-22"
+  },
+  {
+   "party": "SOB",
+   "theme": "impostos",
+   "stance": 3,
+   "title": "Descida do IRC",
+   "id": "A25",
+   "outcome": "curso",
+   "num": "872/XVII",
+   "date": "2026-07-22"
+  },
+  {
+   "party": "SOB",
+   "theme": "educacao",
+   "stance": 2,
+   "title": "Ensino profissional",
+   "id": "A26",
+   "outcome": "rejeitada",
+   "num": "875/XVII",
+   "date": "2026-07-22"
+  },
+  {
+   "party": "SOB",
+   "theme": "educacao",
+   "stance": 1,
+   "title": "Turmas pequenas e carreira docente",
+   "id": "A27",
+   "outcome": "rejeitada",
+   "num": "878/XVII",
+   "date": "2026-07-22"
+  },
+  {
+   "party": "SOB",
+   "theme": "educacao",
+   "stance": 3,
+   "title": "Cheque-ensino e autonomia",
+   "id": "A28",
+   "outcome": "rejeitada",
+   "num": "856/XVII",
+   "date": "2026-06-22"
+  },
+  {
+   "party": "MAR",
+   "theme": "habitacao",
+   "stance": 2,
+   "title": "Apoio à renda",
+   "id": "A29",
+   "outcome": "curso",
+   "num": "859/XVII",
+   "date": "2026-06-22"
+  },
+  {
+   "party": "MAR",
+   "theme": "habitacao",
+   "stance": 1,
+   "title": "Plano de habitação pública",
+   "id": "A30",
+   "outcome": "curso",
+   "num": "100/XVII",
+   "date": "2026-07-23"
+  },
+  {
+   "party": "MAR",
+   "theme": "habitacao",
+   "stance": 3,
+   "title": "Crédito e isenções para jovens",
+   "id": "A31",
+   "outcome": "curso",
+   "num": "897/XVII",
+   "date": "2026-07-23"
+  },
+  {
+   "party": "MAR",
+   "theme": "saude",
+   "stance": 3,
+   "title": "Liberdade de escolha e seguros",
+   "id": "A32",
+   "outcome": "rejeitada",
+   "num": "894/XVII",
+   "date": "2026-07-23"
+  },
+  {
+   "party": "MAR",
+   "theme": "impostos",
+   "stance": 2,
+   "title": "Desagravamento do IRS intermédio",
+   "id": "A33",
+   "outcome": "curso",
+   "num": "891/XVII",
+   "date": "2026-07-23"
+  },
+  {
+   "party": "MAR",
+   "theme": "impostos",
+   "stance": 1,
+   "title": "Contratação coletiva e semana de trabalho",
+   "id": "A34",
+   "outcome": "curso",
+   "num": "887/XVII",
+   "date": "2026-07-23"
+  },
+  {
+   "party": "MAR",
+   "theme": "impostos",
+   "stance": 3,
+   "title": "Descida do IRC",
+   "id": "A35",
+   "outcome": "curso",
+   "num": "884/XVII",
+   "date": "2026-07-23"
+  },
+  {
+   "party": "MAR",
+   "theme": "educacao",
+   "stance": 3,
+   "title": "Cheque-ensino e autonomia",
+   "id": "A36",
+   "outcome": "lei",
+   "num": "881/XVII",
+   "date": "2026-07-22"
+  },
+  {
+   "party": "ANC",
+   "theme": "habitacao",
+   "stance": 1,
+   "title": "Plano de habitação pública",
+   "id": "A37",
+   "outcome": "curso",
+   "num": "878/XVII",
+   "date": "2026-07-22"
+  },
+  {
+   "party": "ANC",
+   "theme": "saude",
+   "stance": 2,
+   "title": "Tempos máximos e resposta contratada",
+   "id": "A38",
+   "outcome": "lei",
+   "num": "875/XVII",
+   "date": "2026-07-22"
+  },
+  {
+   "party": "ANC",
+   "theme": "saude",
+   "stance": 3,
+   "title": "Liberdade de escolha e seguros",
+   "id": "A39",
+   "outcome": "lei",
+   "num": "872/XVII",
+   "date": "2026-07-22"
+  },
+  {
+   "party": "ANC",
+   "theme": "saude",
+   "stance": 1,
+   "title": "Carreiras e fixação de profissionais",
+   "id": "A40",
+   "outcome": "lei",
+   "num": "444/XVII",
+   "date": "2026-06-08"
+  },
+  {
+   "party": "ANC",
+   "theme": "impostos",
+   "stance": 1,
+   "title": "Contratação coletiva e semana de trabalho",
+   "id": "A41",
+   "outcome": "curso",
+   "num": "447/XVII",
+   "date": "2026-07-08"
+  },
+  {
+   "party": "ANC",
+   "theme": "educacao",
+   "stance": 2,
+   "title": "Ensino profissional",
+   "id": "A42",
+   "outcome": "curso",
+   "num": "437/XVII",
+   "date": "2026-07-07"
+  },
+  {
+   "party": "ANC",
+   "theme": "educacao",
+   "stance": 3,
+   "title": "Cheque-ensino e autonomia",
+   "id": "A43",
+   "outcome": "curso",
+   "num": "440/XVII",
+   "date": "2026-07-08"
+  },
+  {
+   "party": "ANC",
+   "theme": "educacao",
+   "stance": 1,
+   "title": "Turmas pequenas e carreira docente",
+   "id": "A44",
+   "outcome": "curso",
+   "num": "431/XVII",
+   "date": "2026-07-07"
+  },
+  {
+   "party": "NAS",
+   "theme": "habitacao",
+   "stance": 3,
+   "title": "Crédito e isenções para jovens",
+   "id": "A45",
+   "outcome": "rejeitada",
+   "num": "434/XVII",
+   "date": "2026-07-07"
+  },
+  {
+   "party": "NAS",
+   "theme": "habitacao",
+   "stance": 2,
+   "title": "Apoio à renda",
+   "id": "A46",
+   "outcome": "rejeitada",
+   "num": "425/XVII",
+   "date": "2026-07-07"
+  },
+  {
+   "party": "NAS",
+   "theme": "habitacao",
+   "stance": 4,
+   "title": "Libertação de solo e licenciamento",
+   "id": "A47",
+   "outcome": "curso",
+   "num": "428/XVII",
+   "date": "2026-07-07"
+  },
+  {
+   "party": "NAS",
+   "theme": "saude",
+   "stance": 3,
+   "title": "Liberdade de escolha e seguros",
+   "id": "A48",
+   "outcome": "lei",
+   "num": "469/XVII",
+   "date": "2026-06-09"
+  },
+  {
+   "party": "NAS",
+   "theme": "saude",
+   "stance": 2,
+   "title": "Tempos máximos e resposta contratada",
+   "id": "A49",
+   "outcome": "lei",
+   "num": "472/XVII",
+   "date": "2026-06-09"
+  },
+  {
+   "party": "NAS",
+   "theme": "impostos",
+   "stance": 3,
+   "title": "Descida do IRC",
+   "id": "A50",
+   "outcome": "rejeitada",
+   "num": "462/XVII",
+   "date": "2025-10-08"
+  },
+  {
+   "party": "NAS",
+   "theme": "impostos",
+   "stance": 2,
+   "title": "Desagravamento do IRS intermédio",
+   "id": "A51",
+   "outcome": "rejeitada",
+   "num": "459/XVII",
+   "date": "2025-10-08"
+  },
+  {
+   "party": "NAS",
+   "theme": "impostos",
+   "stance": 4,
+   "title": "Taxa única de IRS e corte da despesa",
+   "id": "A52",
+   "outcome": "rejeitada",
+   "num": "469/XVII",
+   "date": "2025-10-09"
+  },
+  {
+   "party": "NAS",
+   "theme": "educacao",
+   "stance": 3,
+   "title": "Cheque-ensino e autonomia",
+   "id": "A53",
+   "outcome": "curso",
+   "num": "466/XVII",
+   "date": "2025-10-08"
+  },
+  {
+   "party": "NAS",
+   "theme": "educacao",
+   "stance": 2,
+   "title": "Ensino profissional",
+   "id": "A54",
+   "outcome": "curso",
+   "num": "475/XVII",
+   "date": "2025-11-09"
+  },
+  {
+   "party": "CED",
+   "theme": "habitacao",
+   "stance": 3,
+   "title": "Crédito e isenções para jovens",
+   "id": "A55",
+   "outcome": "rejeitada",
+   "num": "472/XVII",
+   "date": "2025-11-09"
+  },
+  {
+   "party": "CED",
+   "theme": "habitacao",
+   "stance": 4,
+   "title": "Libertação de solo e licenciamento",
+   "id": "A56",
+   "outcome": "rejeitada",
+   "num": "481/XVII",
+   "date": "2025-10-09"
+  },
+  {
+   "party": "CED",
+   "theme": "habitacao",
+   "stance": 2,
+   "title": "Apoio à renda",
+   "id": "A57",
+   "outcome": "rejeitada",
+   "num": "478/XVII",
+   "date": "2025-10-09"
+  },
+  {
+   "party": "CED",
+   "theme": "saude",
+   "stance": 3,
+   "title": "Liberdade de escolha e seguros",
+   "id": "A58",
+   "outcome": "curso",
+   "num": "437/XVII",
+   "date": "2025-10-07"
+  },
+  {
+   "party": "CED",
+   "theme": "saude",
+   "stance": 4,
+   "title": "Gestão privada de hospitais",
+   "id": "A59",
+   "outcome": "curso",
+   "num": "434/XVII",
+   "date": "2025-10-07"
+  },
+  {
+   "party": "CED",
+   "theme": "saude",
+   "stance": 2,
+   "title": "Tempos máximos e resposta contratada",
+   "id": "A60",
+   "outcome": "curso",
+   "num": "406/XVII",
+   "date": "2025-11-06"
+  },
+  {
+   "party": "CED",
+   "theme": "educacao",
+   "stance": 3,
+   "title": "Cheque-ensino e autonomia",
+   "id": "A61",
+   "outcome": "rejeitada",
+   "num": "409/XVII",
+   "date": "2025-11-07"
+  },
+  {
+   "party": "CED",
+   "theme": "educacao",
+   "stance": 4,
+   "title": "Concorrência entre escolas",
+   "id": "A62",
+   "outcome": "rejeitada",
+   "num": "412/XVII",
+   "date": "2025-11-07"
+  },
+  {
+   "party": "GIR",
+   "theme": "habitacao",
+   "stance": 2,
+   "title": "Apoio à renda",
+   "id": "A63",
+   "outcome": "rejeitada",
+   "num": "415/XVII",
+   "date": "2025-11-07"
+  },
+  {
+   "party": "GIR",
+   "theme": "saude",
+   "stance": 2,
+   "title": "Tempos máximos e resposta contratada",
+   "id": "A64",
+   "outcome": "curso",
+   "num": "419/XVII",
+   "date": "2025-10-07"
+  },
+  {
+   "party": "GIR",
+   "theme": "impostos",
+   "stance": 4,
+   "title": "Taxa única de IRS e corte da despesa",
+   "id": "A65",
+   "outcome": "curso",
+   "num": "422/XVII",
+   "date": "2025-11-07"
+  },
+  {
+   "party": "GIR",
+   "theme": "impostos",
+   "stance": 3,
+   "title": "Descida do IRC",
+   "id": "A66",
+   "outcome": "curso",
+   "num": "425/XVII",
+   "date": "2025-10-07"
+  },
+  {
+   "party": "GIR",
+   "theme": "impostos",
+   "stance": 2,
+   "title": "Desagravamento do IRS intermédio",
+   "id": "A67",
+   "outcome": "curso",
+   "num": "428/XVII",
+   "date": "2025-10-07"
+  },
+  {
+   "party": "GIR",
+   "theme": "educacao",
+   "stance": 4,
+   "title": "Concorrência entre escolas",
+   "id": "A68",
+   "outcome": "lei",
+   "num": "431/XVII",
+   "date": "2025-10-07"
+  },
+  {
+   "party": "GIR",
+   "theme": "educacao",
+   "stance": 3,
+   "title": "Cheque-ensino e autonomia",
+   "id": "A69",
+   "outcome": "lei",
+   "num": "434/XVII",
+   "date": "2025-10-07"
+  },
+  {
+   "party": "GIR",
+   "theme": "educacao",
+   "stance": 2,
+   "title": "Ensino profissional",
+   "id": "A70",
+   "outcome": "lei",
+   "num": "425/XVII",
+   "date": "2025-09-07"
+  },
+  {
+   "party": "PED",
+   "theme": "habitacao",
+   "stance": 4,
+   "title": "Libertação de solo e licenciamento",
+   "id": "A71",
+   "outcome": "curso",
+   "num": "422/XVII",
+   "date": "2025-09-07"
+  },
+  {
+   "party": "PED",
+   "theme": "saude",
+   "stance": 4,
+   "title": "Gestão privada de hospitais",
+   "id": "A72",
+   "outcome": "rejeitada",
+   "num": "419/XVII",
+   "date": "2025-09-07"
+  },
+  {
+   "party": "PED",
+   "theme": "saude",
+   "stance": 3,
+   "title": "Liberdade de escolha e seguros",
+   "id": "A73",
+   "outcome": "rejeitada",
+   "num": "415/XVII",
+   "date": "2025-09-07"
+  },
+  {
+   "party": "PED",
+   "theme": "impostos",
+   "stance": 4,
+   "title": "Taxa única de IRS e corte da despesa",
+   "id": "A74",
+   "outcome": "rejeitada",
+   "num": "437/XVII",
+   "date": "2025-09-07"
+  },
+  {
+   "party": "PED",
+   "theme": "impostos",
+   "stance": 3,
+   "title": "Descida do IRC",
+   "id": "A75",
+   "outcome": "rejeitada",
+   "num": "434/XVII",
+   "date": "2025-09-07"
+  },
+  {
+   "party": "PED",
+   "theme": "educacao",
+   "stance": 4,
+   "title": "Concorrência entre escolas",
+   "id": "A76",
+   "outcome": "lei",
+   "num": "431/XVII",
+   "date": "2025-09-07"
+  },
+  {
+   "party": "PED",
+   "theme": "educacao",
+   "stance": 3,
+   "title": "Cheque-ensino e autonomia",
+   "id": "A77",
+   "outcome": "lei",
+   "num": "428/XVII",
+   "date": "2025-09-07"
+  },
+  {
+   "party": "PED",
+   "theme": "educacao",
+   "stance": 2,
+   "title": "Ensino profissional",
+   "id": "A78",
+   "outcome": "lei",
+   "num": "450/XVII",
+   "date": "2025-10-08"
+  }
+ ]
+}

@@ -61,6 +61,17 @@ export const POOL_SCOPE =
   'com autor identificado (um grupo parlamentar ou o Governo) e com a posição dos partidos registada. Votações repetidas contam uma vez. ' +
   'Ficam de fora as leis sobre as Regiões Autónomas (Açores e Madeira), que só dizem respeito a parte do país.';
 
+/**
+ * The pool rule: a law voted on in generalidade (first vote), decided, with an identified author, the parties' positions
+ * recorded and a theme, that is not a duplicate vote and is not about the Autonomous Regions.
+ */
+export function isPoolLaw(v: VotesFile['votes'][number]): boolean {
+  const res = v.result.value;
+  return v.kind === 'lei' && !v.duplicateOf && !!v.vote.positions && !!v.theme.id && !!v.dates.generalidade
+    && (res === 'Aprovado' || res === 'Rejeitado') && !REGIONAL.test(v.title.value)
+    && (v.authors.kind === 'grupo' || v.authors.kind === 'outro') && v.authors.names.length > 0;
+}
+
 /** A law about the Autonomous Regions (its title says so). Case-sensitive on Madeira: «madeira ardida» is timber, not the island. */
 export const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b/;
 
@@ -79,13 +90,9 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
 
   const all: Law[] = [];
   for (const v of votes.votes) {
-    const res = v.result.value;
-    const date = v.dates.generalidade;
-    if (v.kind !== 'lei' || v.duplicateOf || !v.vote.positions || !v.theme.id || !date) continue;
-    if (res !== 'Aprovado' && res !== 'Rejeitado') continue;
-    if (REGIONAL.test(v.title.value)) continue;
-    if ((v.authors.kind !== 'grupo' && v.authors.kind !== 'outro') || !v.authors.names.length) continue;
-    const positions = v.vote.positions;
+    if (!isPoolLaw(v)) continue;
+    const res = v.result.value as 'Aprovado' | 'Rejeitado', date = v.dates.generalidade as string;
+    const positions = v.vote.positions!;
     all.push({
       id: v.id,
       num: `${v.type.value} ${v.number}`,
@@ -94,7 +101,7 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
       res,
       auth: v.authors.names.join(', '),
       solo: v.authors.names.length === 1 ? v.authors.names[0] : null,
-      theme: v.theme.id,
+      theme: v.theme.id as string,
       note: v.description?.value ?? null,
       phase: v.phaseNote?.value ?? null,
       pos: Object.fromEntries(codes.map(p => [p, positions[p] ?? null])),

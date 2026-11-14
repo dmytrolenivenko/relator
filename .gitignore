@@ -41,3 +41,6 @@ web/public/derived.next/
 
 # agent worktrees (never commit: they become broken submodule entries)
 .claude/worktrees/
+# Election programmes being digested (tools/programas/README.md): PDFs, extracted text, agent outputs. Never committed;
+# only the frozen result in tools/frozen/programas/ is.
+.tmp-programas/
