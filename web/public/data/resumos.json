@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-12T17:51:24.088Z",
+  "generatedAt": "2026-11-14T12:07:17.512Z",
   "legislature": "XVII",
   "sources": [
     {
-      "id": "ar-iniciativas:4016026db071",
+      "id": "ar-iniciativas:9481ebb1f3aa",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=sSX7o4AJAN3LtVTjwDayqGt57fJtkdoLKdY2%2bNoAm5Mn7Ay%2bnIiODnF%2bWKHZGZtxIGQBm35i4dP7uf%2byaCDAd5KheqAwyegL9U07Tvc1bK1awNJd60vA37%2fxMwlfcbLcPARwk%2bFmVpE4tujIainME%2fGe2iljABPexwtLoGtkdF7uV%2f1xRTZrvurqOxCwKoBb2JRP2qRhNL9m4715Q%2fI2yOjT5%2bO49Rrn%2fU66n7NvM9xbpSl7u1ews5InNIrwlrW81n81B5NqRRFHrY1XFd50sjV23HXJHimm0uH5WUeRJeqqE0oBYwt%2b9oAcCTcQwGYG0Mwo6WbZs0Vd%2b4ZL0%2bLgypUNEJWsG8KFo4%2bQbPTAwUU%3d&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=woeisFWeXBMbXlzA2uLUZJtwCUGRdSeETLG6nmm38BN8wW3wf7g69bWV0z2scTILnS5GRx7w%2b4xUo0KOq1McWzre0ZAA6VJXbdsHe4cyOvyliDOukfJh35l8CXALInS7Q8nGXcUiA73Vgw0SvPpf4oaSaDHyEfQOBQ6iNP8QhYKaxia8OFXqGE4T9nx51UKm78H6uuOljatpmA5EoibHiXLFX2jYTCMeGvKO2kpHQj8skCLaa4%2bjNb9T7%2b%2bcfMsYQz%2fOuHhuC6AsKg1MOoRl1EfXSjDiKhwftHvuKi46aTITSIUbknYSLvefCn1tNHQtQHp%2fhtZBNWVWTuSqCBhJiipKnpU%2ffMF73mlapSzsGG4%3d&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "IniciativasXVII_json.txt",
-      "copy": "data/raw/4016026db071-IniciativasXVII_json.txt",
-      "bytes": 105382537,
-      "sha256": "4016026db071ab1ceeea1a263b26f364a3ebef28d035394aee0d5d4189e5d644",
-      "fetchedAt": "2026-11-12T17:29:37.579Z"
+      "copy": "data/raw/9481ebb1f3aa-IniciativasXVII_json.txt",
+      "bytes": 105548768,
+      "sha256": "9481ebb1f3aa613153a331d4f287871c923ab60557ee1da837ef92b601dcf239",
+      "fetchedAt": "2026-11-14T11:59:54.390Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",
@@ -1705,6 +1705,19 @@
       "bytes": 176796,
       "sha256": "0a3ef84cc44e487764a18bac0cee19d38c6256fccd478c57e9352ec63bccdd8e",
       "fetchedAt": "2026-11-01T11:06:28.499Z"
+    },
+    {
+      "id": "ar-texto-315162:18431abfb9d8",
+      "name": "Assembleia da República · Texto da Proposta de Lei 3/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b325a47466b4d575a6b4c546869595759744e4452694f5331684d5441304c5451314d4451794e6d52684e5455315a69356b62324e34&fich=96dad1fd-8baf-44b9-a104-450426da555f.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-315162.pdf",
+      "copy": "data/raw/18431abfb9d8-texto-315162.pdf",
+      "bytes": 135018,
+      "sha256": "18431abfb9d8379f8c532a1911b1733b34c85b0963074991dd82a962827289ab",
+      "fetchedAt": "2026-11-14T12:07:03.014Z"
     },
     {
       "id": "ar-texto-315164:3cd7c33ca2b0",
@@ -7347,6 +7360,19 @@
       "bytes": 169800,
       "sha256": "05c11e0f83e4d8a710dc6663b0fcd03735704be33eec056c532aeffa8598993c",
       "fetchedAt": "2026-11-12T17:50:36.542Z"
+    },
+    {
+      "id": "ar-texto-315614:002035be719e",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 302/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d774f4445784e7a67794c57597a4d4745744e4759774f4331684d7a566a4c5455304f575533597a497a596d4d335953356b62324e34&fich=c0811782-f30a-4f08-a35c-549e7c23bc7a.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-315614.pdf",
+      "copy": "data/raw/002035be719e-texto-315614.pdf",
+      "bytes": 104153,
+      "sha256": "002035be719e7618f5a6f81a111c9d190824faacff2ab7c8920b36031cbf76a3",
+      "fetchedAt": "2026-11-14T12:07:05.897Z"
     },
     {
       "id": "ar-texto-315615:f81bc0e51c34",
@@ -13706,6 +13732,19 @@
       "fetchedAt": "2026-10-30T14:58:06.394Z"
     },
     {
+      "id": "ar-texto-356110:e217a68b7aca",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 571/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526d595751315a6a686d4c544577593249744e4459784d7930354e3251314c5459775a5441314d6a67315a5467794e79356b62324e34&fich=dfad5f8f-10cb-4613-97d5-60e05285e827.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356110.pdf",
+      "copy": "data/raw/e217a68b7aca-texto-356110.pdf",
+      "bytes": 234853,
+      "sha256": "e217a68b7aca64c85215d90cf5ed3cfdcedf77620e3a0cc3757014fa889597ab",
+      "fetchedAt": "2026-11-14T12:06:09.494Z"
+    },
+    {
       "id": "ar-texto-356111:1b87949e31b3",
       "name": "Assembleia da República · Texto do Projeto de Resolução 572/XVII",
       "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51344e5451335a474e6c4c54426959546b744e4468684d79316959544d774c57466a4f4441315a54686b4d5751795a43356b62324e34&fich=48547dce-0ba9-48a3-ba30-ac805e8d1d2d.docx&Inline=true",
@@ -15461,6 +15500,19 @@
       "fetchedAt": "2026-11-01T11:06:28.287Z"
     },
     {
+      "id": "ar-texto-356247:b25f93c5cf44",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 649/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6c4e475a69595755324c5459785a6a51744e4441314e7930355a446b334c574e694f444a6a4e7a526c4e6a45345a43356b62324e34&fich=9e4fbae6-61f4-4057-9d97-cb82c74e618d.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356247.pdf",
+      "copy": "data/raw/b25f93c5cf44-texto-356247.pdf",
+      "bytes": 108591,
+      "sha256": "b25f93c5cf44edf3e38082e6181f6f4a1982ccc1e3c564a2366e47205300c0cb",
+      "fetchedAt": "2026-11-14T12:06:22.495Z"
+    },
+    {
       "id": "ar-texto-356248:21ec93d28aba",
       "name": "Assembleia da República · Texto do Projeto de Resolução 650/XVII",
       "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49325a5449304e3255324c546b354d5755744e444531595331685a5749354c574a684e4759784e47457a4d6d55775a53356b62324e34&fich=26e247e6-991e-415a-aeb9-ba4f14a32e0e.docx&Inline=true",
@@ -17006,6 +17058,19 @@
       "bytes": 107134,
       "sha256": "9f8c53e5fa9207c3a4122c76c9655d59a3f8dadbd576b245900d48cd5b7e501b",
       "fetchedAt": "2026-10-30T19:01:33.753Z"
+    },
+    {
+      "id": "ar-texto-356371:2b9428a1be16",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 712/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426a597a637759544e694c5449344d3251744e4449334e5331694e574a6a4c5752694e3245354d3245315a5745334f53356b62324e34&fich=0cc70a3b-283d-4275-b5bc-db7a93a5ea79.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356371.pdf",
+      "copy": "data/raw/2b9428a1be16-texto-356371.pdf",
+      "bytes": 126419,
+      "sha256": "2b9428a1be161d2d1439ecf7b6031aa9f49c4c67448c6c5770339cd0b99169d3",
+      "fetchedAt": "2026-11-14T12:05:56.793Z"
     },
     {
       "id": "ar-texto-356372:30c39b2fb35b",
@@ -20505,6 +20570,19 @@
       "fetchedAt": "2026-10-31T17:52:46.789Z"
     },
     {
+      "id": "ar-texto-356647:15920672aa34",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 891/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794f4467304d575a6c4c544d774f4459744e44646b4d6931694f474a684c575931596d55794f475a684e5746685a69356b62324e34&fich=928841fe-3086-47d2-b8ba-f5be28fa5aaf.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356647.pdf",
+      "copy": "data/raw/15920672aa34-texto-356647.pdf",
+      "bytes": 115737,
+      "sha256": "15920672aa34ad3c7e7463943f7452e2d26aedef13f0bb192107ccad517d2153",
+      "fetchedAt": "2026-11-14T12:06:00.433Z"
+    },
+    {
       "id": "ar-texto-356648:a00a23881f6f",
       "name": "Assembleia da República · Texto do Projeto de Resolução 892/XVII",
       "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245354d4463794d4445774c57457a4e6d59744e445668596931694f5467774c5468685a574532596a52684e4759774d43356b62324e34&fich=a9072010-a36f-45ab-b980-8aea6b4a4f00.docx&Inline=true",
@@ -23027,6 +23105,32 @@
       "fetchedAt": "2026-10-30T18:52:53.011Z"
     },
     {
+      "id": "ar-texto-356847:8cdb29dcbd73",
+      "name": "Assembleia da República · Texto do Projeto de Deliberação 30/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245324e6a41334e3249324c5445314f4451744e4756685a5331684e6a51334c5455785a4455304e6a49785a446c6d4f43356b62324e34&fich=a66077b6-1584-4eae-a647-51d54621d9f8.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356847.pdf",
+      "copy": "data/raw/8cdb29dcbd73-texto-356847.pdf",
+      "bytes": 130807,
+      "sha256": "8cdb29dcbd73df2118d612e7c46d9fca5fef0b9f9125042b4e98a2d476542a52",
+      "fetchedAt": "2026-11-14T12:05:39.400Z"
+    },
+    {
+      "id": "ar-texto-356848:7bd0857d8978",
+      "name": "Assembleia da República · Texto do Projeto de Deliberação 31/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a457a5a444e6a5a574a6a4c5756694e6a59744e4452685a4331685a6a63784c544e694e6a5933596d566d4e7a55344e79356b62324e34&fich=13d3cebc-eb66-44ad-af71-3b667bef7587.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356848.pdf",
+      "copy": "data/raw/7bd0857d8978-texto-356848.pdf",
+      "bytes": 128544,
+      "sha256": "7bd0857d897829f75e6055eaef99053b0694e0e60c16b62175cece847409051b",
+      "fetchedAt": "2026-11-14T12:05:48.301Z"
+    },
+    {
       "id": "ar-texto-356850:eceda7d8ae02",
       "name": "Assembleia da República · Texto do Projeto de Resolução 1024/XVII",
       "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a517859574a6d5a54526d4c5755334e6a45744e475132595330345a44637a4c5441794e575a6d4d6a55774f44426d5969356b62324e34&fich=41abfe4f-e761-4d6a-8d73-025ff25080fb.docx&Inline=true",
@@ -24171,6 +24275,19 @@
       "fetchedAt": "2026-10-30T18:57:31.774Z"
     },
     {
+      "id": "ar-texto-356943:f44b6f7382d2",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1079/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b79595759325a6a526c4c5756684e5451744e4745794e6931694e3259354c574e68596d466c4d7a55354f5751335953356b62324e34&fich=92af6f4e-ea54-4a26-b7f9-cabae3599d7a.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356943.pdf",
+      "copy": "data/raw/f44b6f7382d2-texto-356943.pdf",
+      "bytes": 102994,
+      "sha256": "f44b6f7382d251ab1bcf47af631ef139f0b7363877d5543b4c3adcf86ec5b19c",
+      "fetchedAt": "2026-11-14T12:05:28.526Z"
+    },
+    {
       "id": "ar-texto-356944:db992eface09",
       "name": "Assembleia da República · Texto do Projeto de Resolução 1080/XVII",
       "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566b4d444d7a4d6d4d354c5445784e4755744e4455324d533168595751794c5749344d5755794d7a49314d546b785a53356b62324e34&fich=ed0332c9-114e-4561-aad2-b81e2325191e.docx&Inline=true",
@@ -24494,6 +24611,19 @@
       "bytes": 146576,
       "sha256": "4f5c85805ca5594572e9a3bfe39186a7467596c78b9b2db9e12c78ad3f1a8414",
       "fetchedAt": "2026-10-30T15:00:48.337Z"
+    },
+    {
+      "id": "ar-texto-356970:e028f3e19a41",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1094/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259775957526b5a5745354c544a6d5a6a49744e446b7a4f5331685a445a6c4c5751344d6d466c4d6a5a6d4d6a6c6b4d43356b62324d3d&fich=f0addea9-2ff2-4939-ad6e-d82ae26f29d0.doc&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-356970.pdf",
+      "copy": "data/raw/e028f3e19a41-texto-356970.pdf",
+      "bytes": 100051,
+      "sha256": "e028f3e19a4111d7fb22b29df2e45ad31868987c7b9daea37cc44b18221e9291",
+      "fetchedAt": "2026-11-14T12:05:21.730Z"
     },
     {
       "id": "ar-texto-356971:f4a12fa574e5",
@@ -26017,6 +26147,19 @@
       "fetchedAt": "2026-10-30T12:55:11.823Z"
     },
     {
+      "id": "ar-texto-357090:a29b0be5db62",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1168/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b794f544e6a5a6a68694c546334596a41744e4759305a6931694e47597a4c575a684e54493559574668595459355979356b62324e34&fich=9293cf8b-78b0-4f4f-b4f3-fa529aaaa69c.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-357090.pdf",
+      "copy": "data/raw/a29b0be5db62-texto-357090.pdf",
+      "bytes": 90062,
+      "sha256": "a29b0be5db62810b19306cb61d0ea6bf3d8d94ad1a14358cb1ebf832127db089",
+      "fetchedAt": "2026-11-14T12:04:57.015Z"
+    },
+    {
       "id": "ar-texto-357091:0d28ec5544fa",
       "name": "Assembleia da República · Texto do Projeto de Resolução 1169/XVII",
       "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256694d4759354e4759794c54466c5a5451744e4451355a4330344f446c694c5455325a4751305a6a6b784d6a56684e69356b62324e34&fich=eb0f94f2-1ee4-449d-889b-56dd4f9125a6.docx&Inline=true",
@@ -27042,6 +27185,19 @@
       "bytes": 156852,
       "sha256": "96131db95cd7e3daa9ae2dd17eb7998eaa690fd2e99203fca3d76227c136776e",
       "fetchedAt": "2026-10-30T13:01:38.000Z"
+    },
+    {
+      "id": "ar-texto-377167:496b68d75812",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1223/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686a4d6a646c4e575a694c574a695a4451744e4463784f5330344d5751784c546c6d4e446378597a497a4d3255324e43356b62324e34&fich=8c27e5fb-bbd4-4719-81d1-9f471c233e64.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377167.pdf",
+      "copy": "data/raw/496b68d75812-texto-377167.pdf",
+      "bytes": 102527,
+      "sha256": "496b68d758121ad1f340c06043315d2dcc6364a6121cc60cac3fc336da4ebe46",
+      "fetchedAt": "2026-11-14T12:05:15.074Z"
     },
     {
       "id": "ar-texto-377168:d6b149550a3e",
@@ -29761,6 +29917,19 @@
       "fetchedAt": "2026-10-30T12:54:06.663Z"
     },
     {
+      "id": "ar-texto-377382:434533cacf0a",
+      "name": "Assembleia da República · Texto do Projeto de Resolução 1334/XVII",
+      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324935595752694e44637a4c5455344f4759744e44426c4e4330354d546b784c546c6d5a4441774e5441344f444a6c5a43356b62324e34&fich=b9adb473-588f-40e4-9191-9fd0050882ed.docx&Inline=true",
+      "legislature": "XVII",
+      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
+      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
+      "fileName": "texto-377382.pdf",
+      "copy": "data/raw/434533cacf0a-texto-377382.pdf",
+      "bytes": 113376,
+      "sha256": "434533cacf0a5292eda4d239eb0c52db331ffead181df1b6afc92cd6e77dcabc",
+      "fetchedAt": "2026-11-14T12:04:46.155Z"
+    },
+    {
       "id": "ar-texto-377383:49586e623545",
       "name": "Assembleia da República · Texto do Projeto de Resolução 1335/XVII",
       "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32557a4f5451304e32526c4c544132597a45744e474e6a4d4331694f5455324c54557a4f575a6d597a686d4e7a59315969356b62324e34&fich=e39447de-06c1-4cc0-b956-539ffc8f765b.docx&Inline=true",
@@ -29861,7 +30030,7 @@
   },
   "src": {
     "items": {
-      "source": "ar-iniciativas:4016026db071",
+      "source": "ar-iniciativas:9481ebb1f3aa",
       "field": "IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase",
       "rule": "Resumo automático do texto oficial da iniciativa (IniLinkTexto, em PDF), feito por inteligência artificial (Claude Haiku 5.5) antes da publicação, nunca enquanto se lê. Todas as iniciativas com texto publicado (leis, resoluções, deliberações, inquéritos, apreciações). Cada frase indica a página do PDF em que se apoia. Verificação automática antes de publicar: cada frase tem de citar o texto, cada número de uma frase tem de estar no excerto citado, e o tamanho cresce com o texto, em linha reta: cerca de 40 palavras num texto de 3 páginas, 67 em 20, 131 em 60 e 195 em 100 (a verificação aceita até ao dobro, e nunca menos de 120); a partir de 20 páginas as alterações vêm pela ordem dos artigos. Se falhar, não há resumo. Textos com mais de 100 páginas não são resumidos. O resumo deixa de aparecer quando o texto oficial é substituído. Pode conter erros: só o texto oficial faz fé."
     }
@@ -29872,32 +30041,20 @@
   "waiting": [
     "315372",
     "315582",
-    "315614",
     "315739",
     "346027",
     "356067",
     "356071",
-    "356110",
     "356149",
-    "356247",
-    "356371",
     "356593",
     "356608",
-    "356647",
     "356675",
-    "356847",
-    "356848",
     "356849",
-    "356943",
-    "356970",
     "357034",
-    "357090",
-    "377167",
     "377198",
     "377199",
     "377212",
-    "377371",
-    "377382"
+    "377371"
   ],
   "items": {
     "315031": {
@@ -34526,6 +34683,48 @@
         }
       ],
       "plainTitle": "Criar a Unidade Nacional de Estrangeiros e Fronteiras na PSP"
+    },
+    "315162": {
+      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b325a47466b4d575a6b4c546869595759744e4452694f5331684d5441304c5451314d4451794e6d52684e5455315a69356b62324e34&fich=96dad1fd-8baf-44b9-a104-450426da555f.docx&Inline=true",
+      "sha256": "18431abfb9d8379f8c532a1911b1733b34c85b0963074991dd82a962827289ab",
+      "pages": 13,
+      "model": "claude-haiku-5-5",
+      "promptVersion": "r9",
+      "instruction": "Tipo de iniciativa: Proposta de Lei. Título oficial: \"Altera a Lei n.º 23/2007, de 4 de julho, que aprova o regime jurídico de entrada, permanência, saída e afastamento de estrangeiros do território nacional\". Este texto tem 13 páginas (texto curto). Escreve 2 a 7 frases, no máximo 91 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
+      "checkedAt": "2026-11-14T12:07:03.013Z",
+      "src": {
+        "source": "ar-texto-315162:18431abfb9d8",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Restringir vistos de trabalho e reagrupamento familiar",
+      "sentences": [
+        {
+          "text": "Pode ser concedido ao titular de competências técnicas especializadas, e as competências técnicas especializadas referidas na alínea a) do n.º 1 são definidas em portaria dos membros do Governo responsáveis pelas áreas dos negócios estrangeiros, das migrações, da educação e do trabalho.",
+          "pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "No término do limite máximo da validade do visto para procura de trabalho sem que se tenha iniciado a atividade profissional e o processo de regularização documental subsequente, o titular do visto tem de abandonar o país e apenas pode voltar a instruir um novo pedido de visto para este fim, um ano após expirar a validade do visto anterior.",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "text": "O cidadão com autorização de residência válida e que resida, há pelo menos 2 anos, legalmente em território nacional, tem direito ao reagrupamento familiar com os membros da família que se encontrem fora do território nacional.",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "text": "Os pedidos de autorização de residência devem ser apresentados, impreterivelmente, até ao dia 31 de dezembro de 2025, sob pena de caducidade.",
+          "pages": [
+            11
+          ]
+        }
+      ]
     },
     "315163": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a526b596a6b785a6a566b4c54566d5a5749744e4445334d4330355932517a4c545530596a51794e474e6b4d7a497a4d79356b62324e34&fich=4db91f5d-5feb-4170-9cd3-54b424cd3233.docx&Inline=true",
@@ -41981,11 +42180,12 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Deliberação. Título oficial: \"Fixa a composição, distribuição e elenco dos Grupos Parlamentares de Amizade na XVII Legislatura\". Este texto tem 5 páginas (texto curto). Escreve 2 a 6 frases, no máximo 78 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:51:06.965Z",
+      "checkedAt": "2026-11-14T12:07:17.509Z",
       "failed": [
-        "frase sem citação: \"A Assembleia da República criaria 66 grupos de amizade com o\""
+        "frase sem citação: \"Ficariam criados 66 grupos de amizade, cada um ligando Portu\"",
+        "frase sem citação: \"O grupo com a Rússia depende de decisão do Plenário, e é cri\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "315373": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251354d544269595755314c545535597a59744e4449344e4330344e4749324c54686a595449334e324e6d5a6a426b4e79356b62324e34&fich=d910bae5-59c6-4284-84b6-8ca277cff0d7.docx&Inline=true",
@@ -49523,12 +49723,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Lei. Título oficial: \"Procede à eliminação do modelo C para as Unidades de Saúde Familiar (alteração ao Decreto-Lei nº 103/2023, de 7 de novembro)\". Este texto tem 4 páginas (texto curto). Escreve 2 a 6 frases, no máximo 76 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:50:28.634Z",
+      "checkedAt": "2026-11-14T12:06:57.625Z",
       "failed": [
-        "frase sem citação: \"As Unidades de Saúde Familiar (USF) deixariam de poder funci\"",
-        "frase sem citação: \"Várias regras sobre a organização destas unidades seriam rev\""
+        "frase sem citação: \"Outras regras sobre estas unidades seriam revogadas, ou seja\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "315583": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63784e7a4a6b597a6b324c5745355a6d59744e445a6d59793168596a4a6d4c57466d5a4445305957526a4f5755335a53356b62324e34&fich=7172dc96-a9ff-46fc-ab2f-afd14adc9e7e.docx&Inline=true",
@@ -50714,11 +50913,27 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Cessação de vigência do Decreto-Lei n.º 92/2025, de 14 de agosto, que aprova o processo da primeira fase da reprivatização do capital social da TAP - Transportes Aéreos Portugueses, SA\". Este texto tem 1 páginas (texto curto). Escreve 2 a 5 frases, no máximo 72 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:50:37.078Z",
-      "failed": [
-        "frase sem citação: \"Reprivatização é a passagem de capital público para mãos pri\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:07:05.897Z",
+      "src": {
+        "source": "ar-texto-315614:002035be719e",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Acabar com a primeira fase da privatização da TAP",
+      "sentences": [
+        {
+          "text": "A Assembleia da República determinaria que o decreto-lei que aprova a primeira fase da reprivatização da TAP (a passagem do capital social da empresa para mãos privadas) deixa de estar em vigor.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "A iniciativa é apresentada no âmbito da apreciação parlamentar desse decreto-lei.",
+          "pages": [
+            1
+          ]
+        }
+      ]
     },
     "315615": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c6b4e6d55795a44426d4c544d344e6a51744e474d794e4330354e32566a4c574d315a6a4d344d7a4a684e5445774e53356b62324d3d&fich=9d6e2d0f-3864-4c24-97ec-c5f3832a5105.doc&Inline=true",
@@ -55200,11 +55415,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Suspensão do prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP\". Este texto tem 1 páginas (texto curto). Escreve 2 a 5 frases, no máximo 72 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:50:03.401Z",
+      "checkedAt": "2026-11-14T12:06:49.709Z",
       "failed": [
-        "frase sem citação: \"Assim, os dias entre 29 de outubro e 27 de novembro de 2025,\""
+        "frase sem citação: \"Ou seja, esses dias não contariam para o tempo que a comissã\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "315740": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32466a4e6d4d35596a677a4c57557a5a6a63744e44426b4d693168597a677a4c5446694d4467324e54426c4f4449354f43356b62324e34&fich=ac6c9b83-e3f7-40d2-ac83-1b08650e8298.docx&Inline=true",
@@ -65739,11 +65954,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Suspensão do prazo de funcionamento da Comissão Parlamentar de Inquérito aos Negócios dos Incêndios Rurais\". Este texto tem 1 páginas (texto curto). Escreve 2 a 5 frases, no máximo 72 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:49:36.148Z",
+      "checkedAt": "2026-11-14T12:06:41.014Z",
       "failed": [
         "frase sem citação: \"Ou seja, o tempo que a comissão tem para trabalhar deixaria \""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "346028": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d32596a417a4d5442684c5759794f5745744e4759784e793035595451334c574a6d4e444d78597a5132596d4d304d6935775a47593d&fich=36b0310a-f29a-4f17-9a47-bf431c46bc42.pdf&Inline=true",
@@ -67212,13 +67427,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Recomenda ao Governo que inclua a A1 na isenção temporária de portagens e a devolução das portagens já pagas nos municípios afetados pela Depressão Kristin\". Este texto tem 4 páginas (texto curto). Escreve 2 a 6 frases, no máximo 76 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:48:52.013Z",
+      "checkedAt": "2026-11-14T12:06:25.418Z",
       "failed": [
-        "191 palavras (máximo 152)",
-        "frase sem citação: \"Pede que a isenção de portagens em vigor inclua a A1 nos mun\"",
-        "frase sem citação: \"Pede a devolução total das portagens pagas entre 28 de janei\""
+        "número(s) fora do excerto citado: 4"
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "356068": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6b4d6a566a4e4451344c5459355a6d4d744e4467784f5330344e6d51324c54566a4d7a637a4e446b33596a67354d69356b62324e34&fich=bd25c448-69fc-4819-86d6-5c373497b892.docx&Inline=true",
@@ -67317,12 +67530,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Recomenda ao Governo que diligencie junto da Ordem dos Médicos para que seja criada a especialidade de Medicina Paliativa\". Este texto tem 4 páginas (texto curto). Escreve 2 a 6 frases, no máximo 76 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:49:28.345Z",
+      "checkedAt": "2026-11-14T12:06:35.698Z",
       "failed": [
-        "frase sem citação: \"O Governo teria apenas de pedir isso à Ordem dos Médicos.\"",
-        "frase sem citação: \"A larga maioria dos médicos em Portugal, nomeadamente dos qu\""
+        "frase sem citação: \"Ou seja, o Parlamento não cria a especialidade diretamente: \""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "356072": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245315a5449784f545a6d4c54566c4e6a55744e474577597931684e7a41344c57566b4f54497a596a417a4e544d344d69356b62324e34&fich=a5e2196f-5e65-4a0c-a708-ed923b035382.docx&Inline=true",
@@ -68668,13 +68880,39 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Procede à alteração do Dia Nacional das Acessibilidades para a última quinta-feira do mês de outubro\". Este texto tem 3 páginas (texto curto). Escreve 2 a 5 frases, no máximo 75 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:47:59.251Z",
-      "failed": [
-        "7 frases (2 a 5)",
-        "frase sem citação: \"A Assembleia da República passaria a reconhecer a última qui\"",
-        "frase sem citação: \"A mudança foi acordada entre as entidades que representam pe\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:06:09.494Z",
+      "src": {
+        "source": "ar-texto-356110:e217a68b7aca",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Mudar o Dia Nacional das Acessibilidades para a última quinta-feira de outubro",
+      "sentences": [
+        {
+          "text": "A Assembleia da República passaria a consagrar a última quinta-feira de outubro como Dia Nacional das Acessibilidades.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Atualmente, o Dia Nacional das Acessibilidades celebra-se a 20 de outubro.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "A mudança surge de um entendimento entre as entidades representativas das pessoas com deficiência.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Os autores querem evitar que a coincidência destas efemérides na mesma data dispersa a atenção que ambas as celebrações merecem.",
+          "pages": [
+            1
+          ]
+        }
+      ]
     },
     "356111": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51344e5451335a474e6c4c54426959546b744e4468684d79316959544d774c57466a4f4441315a54686b4d5751795a43356b62324e34&fich=48547dce-0ba9-48a3-ba30-ac805e8d1d2d.docx&Inline=true",
@@ -70068,11 +70306,12 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Lei. Título oficial: \"Dispensa da tentativa de conciliação nos processos de divórcio sem consentimento do outro cônjuge nos casos de Crime de Violência Doméstica\". Este texto tem 4 páginas (texto curto). Escreve 2 a 6 frases, no máximo 76 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:49:36.666Z",
+      "checkedAt": "2026-11-14T12:06:42.580Z",
       "failed": [
-        "frase sem citação: \"Quem pede o divórcio poderia deixar de fazer a tentativa de \""
+        "frase sem citação: \"A proposta acrescentaria o caso de o outro ser só acusado; a\"",
+        "frase sem citação: \"Na petição ou ao ser notificado, quem está nessa situação po\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "356150": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259345a6d4e6a5a6a4e684c5755354f5451744e474d334d793034597a686d4c5449304d4755794d475a695a4467774e43356b62324e34&fich=f8fccf3a-e994-4c73-8c8f-240e20fbd804.docx&Inline=true",
@@ -73553,11 +73792,33 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Pela despolitização das nomeações para os Conselhos de Administração dos Hospitais EPE e das ULS\". Este texto tem 2 páginas (texto curto). Escreve 2 a 5 frases, no máximo 73 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:48:52.364Z",
-      "failed": [
-        "frase sem citação: \"Seria uma recomendação ao Governo, e não uma lei que obrigue\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:06:22.494Z",
+      "src": {
+        "source": "ar-texto-356247:b25f93c5cf44",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Recomendar ao Governo nomeações de gestores hospitalares sem influência política",
+      "sentences": [
+        {
+          "text": "A Assembleia da República recomendaria ao Governo que altere o modelo de governação dos Hospitais EPE e das Unidades Locais de Saúde (ULS).",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Os processos de nomeação dos respetivos Conselhos de Administração passariam a ser isentos, baseados no mérito e competências.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Atualmente, estes cargos são preenchidos sem a realização de concursos públicos abertos, sendo apenas precedidos de pareceres não vinculativos da Comissão de Recrutamento e Seleção para a Administração Pública (CReSAP).",
+          "pages": [
+            1
+          ]
+        }
+      ]
     },
     "356248": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49325a5449304e3255324c546b354d5755744e444531595331685a5749354c574a684e4759784e47457a4d6d55775a53356b62324e34&fich=26e247e6-991e-415a-aeb9-ba4f14a32e0e.docx&Inline=true",
@@ -77989,11 +78250,33 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Recomenda ao Governo que assegure a transparência nos processos de apoio relativos às tempestades\". Este texto tem 3 páginas (texto curto). Escreve 2 a 5 frases, no máximo 75 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:47:23.810Z",
-      "failed": [
-        "frase sem citação: \"Assim, quem pediu apoio poderia acompanhar em que ponto está\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:05:56.792Z",
+      "src": {
+        "source": "ar-texto-356371:2b9428a1be16",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Recomendar ao Governo transparência nos apoios às tempestades",
+      "sentences": [
+        {
+          "text": "Os Deputados do Grupo Parlamentar do CHEGA recomendam ao Governo que assegure a transparência nos processos de apoio relativos às tempestades, através da publicação semanal, nos sites das CCDRs, do grau de execução das medidas, os critérios de distribuição e qual o estado de cada candidatura.",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "text": "Segundo o texto, num universo de 9303 candidaturas submetidas, apenas 3445 foram, efetivamente, pagas.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "O texto aponta a falta de informações concretas dos apoios atribuídos e do estado de cada candidatura.",
+          "pages": [
+            2
+          ]
+        }
+      ]
     },
     "356372": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67335a544a695a6d51324c545a684f5745744e444133597931694f544a694c574d794e474e6d5a6a4d325a54566a5953356b62324e34&fich=87e2bfd6-6a9a-407c-b92b-c24cff36e5ca.docx&Inline=true",
@@ -85596,14 +85879,12 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Passes intermodais 20, 30, 40\". Este texto tem 2 páginas (texto curto). Escreve 2 a 5 frases, no máximo 73 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:47:28.236Z",
+      "checkedAt": "2026-11-14T12:06:01.892Z",
       "failed": [
-        "frase sem citação: \"O Governo seria aconselhado a fixar, nos programas de reduçã\"",
-        "frase sem citação: \"Os passes municipais teriam um máximo de 20 euros e os inter\"",
-        "frase sem citação: \"Os passes integrados, que juntam o intermunicipal ao passe f\"",
-        "frase sem citação: \"Os passes familiares intermunicipais teriam um máximo de 60 \""
+        "6 frases (2 a 5)",
+        "frase sem citação: \"Esta proposta pede ao Governo que, nos programas de redução \""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "356594": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324d305a6a4a6a5a446b344c54637a5a5459744e47566c4d7931685a474a6d4c5445344e574d784e44566a59574e685979356b62324e34&fich=c4f2cd98-73e6-4ee3-adbf-185c145cacac.docx&Inline=true",
@@ -86081,11 +86362,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Lei. Título oficial: \"Pela redução progressiva da componente letiva do trabalho semanal dos docentes da educação pré-escolar e do 1.º ciclo do ensino básico\". Este texto tem 6 páginas (texto curto). Escreve 2 a 6 frases, no máximo 80 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:47:44.805Z",
+      "checkedAt": "2026-11-14T12:06:10.572Z",
       "failed": [
-        "frase sem citação: \"Várias regras que fixam reduções de horas de aulas deixariam\""
+        "frase sem citação: \"Os professores do pré-escolar e do 1.º ciclo teriam, assim, \""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "356609": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245314d4441784d7a566b4c54417a4e6a59744e44597a4e6930344d5745354c574d78597a4d77596d49354d6a67795a43356b62324e34&fich=a500135d-0366-4636-81a9-c1c30bb9282d.docx&Inline=true",
@@ -87386,11 +87667,39 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Participação da Assembleia da República em Organizações Parlamentares Internacionais\". Este texto tem 5 páginas (texto curto). Escreve 2 a 6 frases, no máximo 78 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:47:15.965Z",
-      "failed": [
-        "frase sem citação: \"Cada deputado só poderia pertencer a uma delegação, e a desi\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:06:00.433Z",
+      "src": {
+        "source": "ar-texto-356647:15920672aa34",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Mudar as regras das delegações do Parlamento em organizações internacionais",
+      "sentences": [
+        {
+          "text": "Cada delegação teria um número de deputados efetivos e suplentes fixado por organização, de três a oito.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "As delegações incluiriam um presidente e dois vice-presidentes, e os seus membros seriam Deputados no exercício efetivo das suas funções.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "As delegações teriam de ser pluripartidárias, refletindo a composição da Assembleia da República, e assegurar pelo menos um terço da representatividade de um dos géneros.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Cada Deputado só poderia ser membro de uma delegação, e a designação faria-se por legislatura.",
+          "pages": [
+            3
+          ]
+        }
+      ]
     },
     "356648": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245354d4463794d4445774c57457a4e6d59744e445668596931694f5467774c5468685a574532596a52684e4759774d43356b62324e34&fich=a9072010-a36f-45ab-b980-8aea6b4a4f00.docx&Inline=true",
@@ -88281,11 +88590,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Aumento intercalar das reformas e pensões no ano de 2026\". Este texto tem 3 páginas (texto curto). Escreve 2 a 5 frases, no máximo 75 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:46:45.580Z",
+      "checkedAt": "2026-11-14T12:05:34.337Z",
       "failed": [
-        "frase sem citação: \"Seria uma recomendação ao Governo, e não uma lei que o obrig\""
+        "frase sem citação: \"Seria uma recomendação ao Governo, não uma lei que obrigue d\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "356676": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32526b4d544e6b4d57466b4c5467784d6a59744e474d33595331685a6d4a6b4c5455314f4441334d574d785a6a49775a69356b62324e34&fich=dd13d1ad-8126-4c7a-afbd-558071c1f20f.docx&Inline=true",
@@ -94477,12 +94786,33 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Deliberação. Título oficial: \"Concessão de processo de urgência – Proposta de Lei n.º 82/XVII/1.ª (GOV)\". Este texto tem 1 páginas (texto curto). Escreve 2 a 5 frases, no máximo 72 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:46:54.550Z",
-      "failed": [
-        "frase sem citação: \"Ou seja, a proposta seria votada ao mesmo tempo na generalid\"",
-        "frase sem citação: \"A proposta passa para a lei portuguesa a Diretiva (UE) 2024/\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:05:39.400Z",
+      "src": {
+        "source": "ar-texto-356847:8cdb29dcbd73",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Votar de uma vez a lei contra o tráfico de seres humanos",
+      "sentences": [
+        {
+          "text": "A Assembleia da República delibera, nos termos do n.º 3 do artigo 128.º-A do Regimento, a votação a votação na generalidade, na especialidade e a votação final global, em simultâneo, da Proposta de Lei n.º 82/XVII/1.ª (GOV).",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "Em concreto, a proposta do Governo que transpõe a Diretiva (UE) 2024/1712, relativa à prevenção e luta contra o tráfico de seres humanos e à proteção das vítimas seria votada de uma só vez, sem as votações separadas habituais.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "O pedido de urgência veio do Ministério dos Assuntos Parlamentares, datado de 1 de junho de 2026, e cabe ao Presidente da Assembleia submeter esta decisão à votação do Plenário.",
+          "pages": [
+            1
+          ]
+        }
+      ]
     },
     "356848": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a457a5a444e6a5a574a6a4c5756694e6a59744e4452685a4331685a6a63784c544e694e6a5933596d566d4e7a55344e79356b62324e34&fich=13d3cebc-eb66-44ad-af71-3b667bef7587.docx&Inline=true",
@@ -94491,11 +94821,33 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Deliberação. Título oficial: \"Concessão de processo de urgência – Proposta de Lei n.º 83/XVII/1.ª (GOV)\". Este texto tem 1 páginas (texto curto). Escreve 2 a 5 frases, no máximo 72 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:47:02.834Z",
-      "failed": [
-        "frase sem citação: \"Na prática, a proposta de lei sobre provas eletrónicas seria\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:05:48.301Z",
+      "src": {
+        "source": "ar-texto-356848:7bd0857d8978",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Votar de uma só vez a proposta sobre provas eletrónicas",
+      "sentences": [
+        {
+          "text": "A Assembleia da República votaria ao mesmo tempo a proposta do Governo: na generalidade, na especialidade e a votação final global, em simultâneo.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "A proposta transpõe a Diretiva (UE) 2023/1544, que trata das ordens europeias de produção e conservação de prova eletrónica em processos penais.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "Inclui também regras sobre a execução de penas privativas de liberdade (penas de prisão) e sobre as punições para quem não cumprir estas normas.",
+          "pages": [
+            1
+          ]
+        }
+      ]
     },
     "356849": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256684e7a45354f4755334c546b774e4467744e4756695a693034597a51344c544d324f4752694d4467795a6a5a6b4d79356b62324e34&fich=ea7198e7-9048-4ebf-8c48-368db082f6d3.docx&Inline=true",
@@ -94504,11 +94856,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Deliberação. Título oficial: \"Concessão de processo de urgência – Proposta de Lei n.º 85/XVII/1.ª (GOV)\". Este texto tem 1 páginas (texto curto). Escreve 2 a 5 frases, no máximo 72 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:47:03.118Z",
+      "checkedAt": "2026-11-14T12:05:47.699Z",
       "failed": [
-        "frase sem citação: \"Ou seja, a análise detalhada, artigo a artigo, teria de fica\""
+        "frase sem citação: \"Ou seja, a análise detalhada, artigo a artigo, da proposta d\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "356850": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a517859574a6d5a54526d4c5755334e6a45744e475132595330345a44637a4c5441794e575a6d4d6a55774f44426d5969356b62324e34&fich=41abfe4f-e761-4d6a-8d73-025ff25080fb.docx&Inline=true",
@@ -97792,12 +98144,27 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Suspensão do prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP\". Este texto tem 1 páginas (texto curto). Escreve 2 a 5 frases, no máximo 72 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:46:39.511Z",
-      "failed": [
-        "frase sem citação: \"Ou seja, o prazo da comissão de inquérito (criada para inves\"",
-        "frase sem citação: \"A pausa pedida é entre 19 de junho e 7 de setembro de 2026.\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:05:28.526Z",
+      "src": {
+        "source": "ar-texto-356943:f44b6f7382d2",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Pausar o prazo da comissão que investiga o INEM",
+      "sentences": [
+        {
+          "text": "O prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP, deixaria de contar entre 19 de junho e 7 de setembro de 2026.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "A própria comissão pediu esta pausa para aguardar a receção de documentação previamente solicitada, bem como para proceder à convocação para a audição de depoentes.",
+          "pages": [
+            1
+          ]
+        }
+      ]
     },
     "356944": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566b4d444d7a4d6d4d354c5445784e4755744e4455324d533168595751794c5749344d5755794d7a49314d546b785a53356b62324e34&fich=ed0332c9-114e-4561-aad2-b81e2325191e.docx&Inline=true",
@@ -98784,11 +99151,33 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Deslocação do Presidente da República a Barcelona e Paris\". Este texto tem 1 páginas (texto curto). Escreve 2 a 5 frases, no máximo 72 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:46:31.082Z",
-      "failed": [
-        "frase sem citação: \"Ou seja, daria o seu acordo (o assentimento) à viagem.\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:05:21.730Z",
+      "src": {
+        "source": "ar-texto-356970:e028f3e19a41",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Viagem do Presidente da República a Barcelona e Paris",
+      "sentences": [
+        {
+          "text": "A Assembleia da República daria o seu assentimento para o Presidente da República viajar a Barcelona e Paris entre 30 de junho e 1 de julho.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "Em Barcelona, assistiria à entrega da Medalha de Ouro da União Internacional dos Arquitetos 2026 ao arquiteto Eduardo Souto Moura.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "Em Paris, encontrar-se-ia com o seu homólogo, Emmanuel Macron.",
+          "pages": [
+            1
+          ]
+        }
+      ]
     },
     "356971": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6d4e4467334d574d304c54646d4d6a55744e4455354d5331694e3252694c54637a4d5451314f445535597a64685979356b62324e34&fich=6f4871c4-7f25-4591-b7db-73145859c7ac.docx&Inline=true",
@@ -100996,12 +101385,16 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Apreciação Parlamentar. Título oficial: \"Decreto-Lei n.º 112/2026, de 5 de junho, que altera o Regime Jurídico do Ensino da Condução, aprovado pela Lei n.º 14/2014, de 18 de março\". Este texto tem 5 páginas (texto curto). Escreve 2 a 6 frases, no máximo 78 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:46:08.823Z",
+      "checkedAt": "2026-11-14T12:05:27.890Z",
       "failed": [
-        "frase sem citação: \"Terminada a aprendizagem com tutor, o candidato pode propor-\"",
-        "frase sem citação: \"Passa, portanto, a ser possível chegar ao exame sem que um p\""
+        "266 palavras (máximo 156)",
+        "13 frases (2 a 6)",
+        "frase sem citação: \"O ensino prático poderia ser dado por instrutor ou pelo tuto\"",
+        "frase sem citação: \"As horas e quilómetros de prática poderiam ser feitos só com\"",
+        "frase sem citação: \"O candidato poderia pedir o exame sem avaliação prévia de um\"",
+        "frase sem citação: \"Os deputados do PS pedem ao Parlamento que aprecie o decreto\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "357035": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59334d6d4d344e3256684c5445335a5459744e474e6c4f4330354d6d52684c546c6959545a684e5441304d4759345953356b62324e34&fich=672c87ea-17e6-4ce8-92da-9ba6a5040f8a.docx&Inline=true",
@@ -102778,11 +103171,39 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Recomenda ao Governo a requalificação do parque prisional português\". Este texto tem 3 páginas (texto curto). Escreve 2 a 5 frases, no máximo 75 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:44:14.457Z",
-      "failed": [
-        "frase sem citação: \"O CDS-PP recomenda ao Governo uma auditoria a todas as prisõ\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:04:57.015Z",
+      "src": {
+        "source": "ar-texto-357090:a29b0be5db62",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Pedir ao Governo a requalificação das prisões portuguesas",
+      "sentences": [
+        {
+          "text": "O Governo deveria fazer uma auditoria a todas as prisões, para verificar a conservação, a segurança e a salubridade.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Deveria também elaborar e executar um Plano Integrado de Requalificação e Modernização do Parque Prisional Português.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "As prisões com degradação estrutural, risco sanitário ou falhas graves de segurança deveriam ser intervencionadas de imediato.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Os guardas prisionais e os restantes trabalhadores das prisões deveriam ter melhores condições de trabalho, segurança e proteção.",
+          "pages": [
+            3
+          ]
+        }
+      ]
     },
     "357091": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256694d4759354e4759794c54466c5a5451744e4451355a4330344f446c694c5455325a4751305a6a6b784d6a56684e69356b62324e34&fich=eb0f94f2-1ee4-449d-889b-56dd4f9125a6.docx&Inline=true",
@@ -105588,11 +106009,33 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Suspensão do prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP\". Este texto tem 1 páginas (texto curto). Escreve 2 a 5 frases, no máximo 72 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:45:36.711Z",
-      "failed": [
-        "1 frases (2 a 5)"
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:05:15.074Z",
+      "src": {
+        "source": "ar-texto-377167:496b68d75812",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Suspender o prazo da comissão de inquérito ao INEM",
+      "sentences": [
+        {
+          "text": "A Assembleia da República resolve, nos termos do n.º 5 do artigo 166.º da Constituição, suspender a contagem do prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP, entre os dias 9 de setembro e 30 de novembro de 2026.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "A suspensão serviria para aguardar a receção de documentação adicional solicitada, bem como de proceder à convocação dos depoentes cujas audições se encontram ainda por realizar.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "Podendo a suspensão ser objeto de levantamento antecipado, retomando-se a contagem do prazo do inquérito, caso a documentação em falta seja integralmente recebida antes do termo do período de suspensão.",
+          "pages": [
+            1
+          ]
+        }
+      ]
     },
     "377168": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67795a4449354e4759794c574d77593255744e44466c5a6931694e4746684c546b324f5442684d54686b596d566c4e69356b62324e34&fich=82d294f2-c0ce-41ef-b4aa-9690a18dbee6.docx&Inline=true",
@@ -106640,13 +107083,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Lei. Título oficial: \"Desconcentração de processos contra a AIMA e Redistribuição para um descongestionamento do TAC de Lisboa, alteração do Código de Processo nos Tribunais Administrativos\". Este texto tem 8 páginas (texto curto). Escreve 2 a 6 frases, no máximo 83 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:45:18.183Z",
+      "checkedAt": "2026-11-14T12:05:12.542Z",
       "failed": [
-        "frase sem citação: \"Os processos urgentes para defender direitos contra a AIMA p\"",
-        "frase sem citação: \"Se o processo tiver começado em Lisboa, seria julgado no tri\"",
-        "frase sem citação: \"Os processos já pendentes no TAC de Lisboa seriam redistribu\""
+        "frase sem citação: \"Os processos pendentes no TAC de Lisboa seriam redistribuído\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "377199": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255784d44686b4f4749794c5451354e574d744e444669597930354d6d45774c54426a596d4e6c4d575979597a646d5a43356b62324e34&fich=e108d8b2-495c-41bc-92a0-0cbce1f2c7fd.docx&Inline=true",
@@ -106655,14 +107096,11 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Lei. Título oficial: \"Reforça a eficácia da fiscalização das obrigações declarativas dos titulares de cargos políticos e altos cargos públicos e resolve o vazio de competência sobre as obrigações anteriores à entrada em funcionamento da Entidade para a Transparência, procedendo à sexta alteração à Lei n.º 52/2019, de 31 de julho\". Este texto tem 14 páginas (texto curto). Escreve 2 a 7 frases, no máximo 92 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:45:06.816Z",
+      "checkedAt": "2026-11-14T12:05:08.658Z",
       "failed": [
-        "215 palavras (máximo 184)",
-        "frase sem citação: \"Constitui contraordenação, punível com coima de 1 000 € a 10\"",
-        "frase sem citação: \"As obrigações declarativas constituídas ao abrigo da Lei n.º\"",
-        "frase sem citação: \"A Entidade para a Transparência é competente para notificar \""
+        "número(s) fora do excerto citado: 2024"
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "377200": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49324e4755354d5755334c5455315a4755744e47526d4f4330345a445a6c4c575a695a6a4d775a47466c596a45324e43356b62324e34&fich=264e91e7-55de-4df8-8d6e-fbf30daeb164.docx&Inline=true",
@@ -107062,11 +107500,12 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Recomenda ao Governo a construção do novo Hospital do Seixal\". Este texto tem 2 páginas (texto curto). Escreve 2 a 5 frases, no máximo 73 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:45:04.814Z",
+      "checkedAt": "2026-11-14T12:05:04.166Z",
       "failed": [
-        "frase sem citação: \"Os deputados pediriam ao Governo que tomasse todas as medida\""
+        "frase sem citação: \"A iniciativa pediria ao Governo que tomasse todas as medidas\"",
+        "frase sem citação: \"É apenas um pedido ao Governo, não uma lei, e o texto não fi\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "377213": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67304d474d354e6a67304c575931596d55744e4749324e5330354f544d7a4c5463304e7a497a5a6a4d33596a426b4d79356b62324e34&fich=840c9684-f5be-4b65-9933-74723f37b0d3.docx&Inline=true",
@@ -112661,11 +113100,12 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Lei. Título oficial: \"Regula as apostas desportivas online e o modelo de financiamento do desporto, alterando o Decreto-Lei n.º 66/2015, de 29 de abril, que aprova o Regime Jurídico dos Jogos e Apostas Online\". Este texto tem 10 páginas (texto curto). Escreve 2 a 6 frases, no máximo 86 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:44:07.766Z",
+      "checkedAt": "2026-11-14T12:04:55.410Z",
       "failed": [
-        "número(s) fora do excerto citado: 21,25"
+        "número(s) fora do excerto citado: 21,25",
+        "frase sem citação: \"O novo fundo apoiaria federações com utilidade pública despo\""
       ],
-      "attempts": 1
+      "attempts": 2
     },
     "377372": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3256694d7a5a6d4e7a45314c544d7a5a6a4d744e444e6b4e6931694d6a63334c57566a596d5533596a59774f4749315a69356b62324e34&fich=eb36f715-33f3-43d6-b277-ecbe7b608b5f.docx&Inline=true",
@@ -113022,13 +113462,45 @@
       "model": "claude-haiku-5-5",
       "promptVersion": "r9",
       "instruction": "Tipo de iniciativa: Projeto de Resolução. Título oficial: \"Regulamento de registo e publicitação das audiências e interações realizadas no quadro da representação legítima de interesses junto da Assembleia da República\". Este texto tem 7 páginas (texto curto). Escreve 2 a 6 frases, no máximo 81 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-12T17:43:40.540Z",
-      "failed": [
-        "frase sem citação: \"A Assembleia teria de publicar essas audiências na internet \"",
-        "frase sem citação: \"Em casos sensíveis, como dados pessoais ou sigilo legal, a d\"",
-        "frase sem citação: \"Quem apresenta projetos ou propostas de lei teria de indicar\""
-      ],
-      "attempts": 1
+      "checkedAt": "2026-11-14T12:04:46.155Z",
+      "src": {
+        "source": "ar-texto-377382:434533cacf0a",
+        "field": "IniLinkTexto"
+      },
+      "modelLabel": "Claude Haiku 5.5",
+      "plainTitle": "Publicar as reuniões de representantes de interesses com a Assembleia",
+      "sentences": [
+        {
+          "text": "Quem representa interesses teria de estar inscrito no registo de transparência antes de ser recebido.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "As audiências seriam publicadas no site da Assembleia durante 30 dias após a sua realização.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Casos sensíveis, como dados pessoais ou sigilo, poderiam ficar reservados até ao fim do procedimento.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Quem apresentasse projetos ou propostas teria de indicar as audiências tidas na fase preparatória.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "Os serviços da Assembleia fariam um relatório anual sobre a execução deste registo.",
+          "pages": [
+            5
+          ]
+        }
+      ]
     },
     "377383": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32557a4f5451304e32526c4c544132597a45744e474e6a4d4331694f5455324c54557a4f575a6d597a686d4e7a59315969356b62324e34&fich=e39447de-06c1-4cc0-b956-539ffc8f765b.docx&Inline=true",
