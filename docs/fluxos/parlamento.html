@@ -241,7 +241,7 @@ html.mapfull .tools { display: none; }
   <figure>
     <div class="canvas" id="canvas"></div>
 <!-- @@CAPTION -->
-    <figcaption>Left of the dashed line runs at build time, in the daily job (<code>tools/run.mjs</code>, at 05:00 UTC; steps 1, 2, 7, 8, 9, 10 and 12 of its 12). Steps 1, 2, 7, 8 and 9 are required: one failing with no published copy to fall back on stops the run; any other failing keeps its published files and turns the job red after the deploy. Steps 10 (<code>plenario.json</code>) and 12 (<code>resumos.json</code>) are optional. Right of the line is the static site in the browser: it fetches these JSON files and never calls parlamento.pt or the Anthropic API. Sizes and counts are from the data committed on 31 October 2026. Boxes marked <b>new</b> were added since the 27 October version of this page, and <b>changed</b> marks ones whose behaviour moved.</figcaption>
+    <figcaption>Left of the dashed line runs at build time, in the daily job (<code>tools/run.mjs</code>, at 08:17 UTC; steps 1, 2, 7, 8, 9, 10 and 12 of its 12). Steps 1, 2, 7, 8 and 9 are required: one failing with no published copy to fall back on stops the run; any other failing keeps its published files and turns the job red after the deploy. Steps 10 (<code>plenario.json</code>) and 12 (<code>resumos.json</code>) are optional. Right of the line is the static site in the browser: it fetches these JSON files and never calls parlamento.pt or the Anthropic API. Sizes and counts are from the data committed on 31 October 2026. Boxes marked <b>new</b> were added since the 27 October version of this page, and <b>changed</b> marks ones whose behaviour moved.</figcaption>
 <!-- /@@CAPTION -->
   </figure>
 
@@ -251,14 +251,14 @@ html.mapfull .tools { display: none; }
       <div class="kicker">The whole flow in one pass</div>
       <h2>One day, step by step</h2>
       <ol class="steps">
-        <li><b>05:00 UTC.</b> <code>deploy-prod.yml</code> runs <code>run.mjs</code>. Every script writes into <code>.data-next/</code>, never straight into the live folder. A run with the same official files as the morning commits nothing.</li>
+        <li><b>08:17 UTC.</b> <code>deploy-prod.yml</code> runs <code>run.mjs</code>. Every script writes into <code>.data-next/</code>, never straight into the live folder. A run with the same official files as the morning commits nothing.</li>
         <li><b><code>parties.mjs</code></b> scrapes the Tribunal Constitucional register and joins it with Informação Base, Órgãos and the biographies: <code>parties.json</code>, <code>logos/</code>, <code>deputies.json</code>.</li>
         <li><b><code>votes.mjs</code></b> reads every first-reading vote of the 103 MB Iniciativas file through <code>lib/vote-line.mjs</code>, then <code>lib/activity.mjs</code> counts per group: <code>votes.json</code>, <code>activity.json</code>. With <code>lib/stages.mjs</code> and <code>lib/initiative-links.mjs</code> it also places every initiative on its route, with its committee votes, rapporteurs and joint initiatives, and writes <code>percurso.json</code>.</li>
         <li><b>The money steps</b> (budget, amendments, derived, concursos) run next and read <code>parties.json</code> and <code>votes.json</code>: see <a href="dinheiro.html">Dinheiro</a>.</li>
         <li><b><code>summary.mjs</code></b> and <b><code>glossary.mjs</code></b> write the home numbers and the 129 official terms.</li>
         <li><b><code>deputies-activity.mjs</code></b> writes one file per deputy, the shared initiatives and questions, every deputy's counts, and how each recipient answered the questions.</li>
         <li><b><code>influence.mjs</code></b> (see <a href="influencia.html">Influência</a>) also writes <code>plenario.json</code>: motions, the Government programme, interpelações and elections to other bodies.</li>
-        <li><b><code>resumos.mjs</code></b>, last, asks Claude Haiku to summarise the official PDF of each new initiative, checks every sentence in code and writes <code>resumos.json</code>. A failure here is a warning, never a stopped run.</li>
+        <li><b><code>resumos.mjs</code></b>, last, asks Claude Haiku to summarise the official PDF of each initiative with a text and no summary, in one call, and writes the answer to <code>resumos.json</code> as it is, with no content checks. A failure here is a warning, never a stopped run.</li>
         <li><b><code>run.mjs</code></b> swaps the folder in one move; then the site is built and deployed (<a href="job-diario.html">Run and deploy</a>).</li>
         <li><b>In the browser</b>, one service per file fetches it once per visit, and ten screens read them. A theme (<code>/tema/:key</code>) is not a file: it is the same files filtered by committee.</li>
       </ol>
@@ -333,7 +333,7 @@ Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
             <li><code>deputies-activity.mjs</code>: an empty Atividade file; a deputy with no activity record; more than 20 records it cannot read (a date in an unknown format, an unknown <code>ReqPerTp</code>, a question whose <code>ReqPerTp</code> does not match its <code>Tipo</code>); more than 2% of questions missing from Perguntas e Requerimentos; more than 20% of named deputies in vote lines not matched.</li>
             <li><code>glossary.mjs</code>: content area not found, a cross-reference or text before the first term, a term with no text, fewer than 100 terms.</li>
             <li><code>lib/plenario.mjs</code>: no <code>AtividadesGerais.Atividades[]</code> list in the file.</li>
-            <li><code>resumos.mjs</code> never fails the run: no key, no credit, a rate limit or an outage is a warning, and a summary that fails its checks is simply not shown.</li>
+            <li><code>resumos.mjs</code> never fails the run: no key, no credit, a rate limit or an outage is a warning, and an answer that is cut off or empty is not stored: the next run asks again.</li>
             <li><code>writeOut()</code> and <code>run.mjs</code>: a value citing a receipt its file does not carry, or files from two legislatures.</li>
           </ul>
         </div>
@@ -354,7 +354,7 @@ Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
       <div class="kicker">Not wired yet</div>
       <h2>What is still open</h2>
       <ul class="plain">
-        <li><code>percurso.json</code> in the committed data (31 Oct) has no committee votes, rapporteurs or joint initiatives, <code>plenario.json</code> and <code>deputados/respostas*.json</code> do not exist yet, and most initiatives have no AI summary yet (first fill: <code>resumos_batch</code> on a manual run). The code for all of them is in place; the screens show nothing of them until a run writes the files.</li>
+        <li><code>percurso.json</code> in the committed data (31 Oct) has no committee votes, rapporteurs or joint initiatives, <code>plenario.json</code> and <code>deputados/respostas*.json</code> do not exist yet, and most initiatives have no AI summary yet (the daily runs fill them 300 at a time). The code for all of them is in place; the screens show nothing of them until a run writes the files.</li>
         <li><code>history.json</code> is written, but no screen reads it for statistics yet. The statistics roadmap was cut on 21 Oct 2026.</li>
         <li>Left on purpose (<code>docs/notas/auditoria.md</code>): <code>shared.json</code> (2.6 MB) is loaded on every deputy page; official <code>http://</code> links are kept as the source gives them.</li>
         <li><code>deputados/&lt;id&gt;.json</code> is fetched on each visit to a deputy page and not cached between deputies.</li>
@@ -526,7 +526,7 @@ const FLOW = {
    "row": 11,
    "t": "Anthropic Messages API",
    "s": "claude-haiku-5-5 · PDF + citations",
-   "tip": "<p>The one outbound AI call of the pipeline. <code>request()<\/code> in <code>lib/resumos.mjs<\/code> sends the PDF as a <code>document<\/code> block with <code>citations: { enabled: true }<\/code> plus a fixed Portuguese instruction (<code>PROMPT_VERSION<\/code> r7), and gets back sentences with the PDF page each rests on.<\/p><ul><li>Daily runs: one call per new text, 2 at a time, a per-minute 429 waited out (65 s, 4 tries). A spend or credit 429 is not retried.<\/li><li>First fill: <code>VP_RESUMOS_BATCH=1<\/code> uses Message Batches at half price and waits for the batch.<\/li><li>The key is <code>ANTHROPIC_RELATOR_API_KEY<\/code>, a GitHub secret passed only to the <code>resumos.mjs<\/code> step: <code>run.mjs<\/code> removes it from every other step.<\/li><\/ul>",
+   "tip": "<p>The one outbound AI call of the pipeline. <code>request()<\/code> in <code>lib/resumos.mjs<\/code> sends the PDF as a <code>document<\/code> block with <code>citations: { enabled: true }<\/code> plus a fixed Portuguese instruction (<code>PROMPT_VERSION<\/code> r11), and gets back sentences with the PDF page each rests on.<\/p><ul><li>Daily runs: one call per text with no summary, 2 at a time, a per-minute 429 waited out (65 s, 4 tries). A spend or credit 429 is not retried.<\/li><li>No batch mode: a first fill spreads over the daily runs under the caps.<\/li><li>The key is <code>ANTHROPIC_RELATOR_API_KEY<\/code>, a GitHub secret passed only to the <code>resumos.mjs<\/code> step: <code>run.mjs<\/code> removes it from every other step.<\/li><\/ul>",
    "change": "new"
   },
   {
@@ -635,7 +635,7 @@ const FLOW = {
    "row": 9,
    "t": "resumos.mjs",
    "s": "→ resumos.json · AI summaries",
-   "tip": "<p>Step 12 of the run, last, optional (<code>keys: [ANTHROPIC_RELATOR_API_KEY]<\/code>). Plain-language summaries of the official text of every initiative with a text link.<\/p><ul><li><b>Incremental.<\/b> The published <code>resumos.json<\/code> is the start. A summary whose link is unchanged is kept with no download; a replaced or vanished link removes it; the API is called only for bytes, model or prompt not summarised yet. Paid answers are saved the moment they arrive (<code>.resumos-cache<\/code>), so a later failure in the job does not make the next run pay again.<\/li><li><b>Checked in code before it is kept<\/b> (<code>check()<\/code>): every sentence carries a citation to a PDF page, every number appears in the excerpt it cites, the length fits the page count (<code>limitsFor()<\/code>), the model ended on its own (<code>end_turn<\/code>). Anything else: no summary, never a partial one, recorded as failed so the same bytes are not paid for again.<\/li><li><b>Limits per daily run:<\/b> 300 new summaries, an estimated 3 USD, 25 minutes (<code>VP_RESUMOS_MAX<\/code>, <code>VP_RESUMOS_MAX_USD<\/code>, <code>VP_RESUMOS_MINUTES<\/code>).<\/li><\/ul><p>No key, no credit, a rate limit or an outage is a warning, never a failure: the texts not done today are tried again tomorrow. The work is writing up a PDF the output can be checked against, which is why it is a small model (Haiku) and not a reasoning one; the choice is in <code>docs/notas/ai-bakeoff.md<\/code>.<\/p>",
+   "tip": "<p>Step 12 of the run, last, optional (<code>keys: [ANTHROPIC_RELATOR_API_KEY]<\/code>). Plain-language summaries of the official text of every initiative with a text link.<\/p><ul><li><b>Incremental.<\/b> The published <code>resumos.json<\/code> is the start. A summary whose link is unchanged is kept with no download; a replaced or vanished link removes it; the API is called for an initiative with a text and no summary, and the same PDF bytes under a new link reuse their summary.<\/li><li><b>No content checks (prompt r11).<\/b> The answer is published as the summary, without review. Sentences carry the PDF pages the model cited, and a sentence without a citation is published too. An answer that is cut off (<code>stop_reason<\/code> is not <code>end_turn<\/code>) or empty is not stored, and the next run calls again; there is no attempt counter and no failure is stored for it.<\/li><li><b>Limits per daily run:<\/b> 300 new summaries, an estimated 3 USD, 25 minutes (<code>VP_RESUMOS_MAX<\/code>, <code>VP_RESUMOS_MAX_USD<\/code>, <code>VP_RESUMOS_MINUTES<\/code>).<\/li><\/ul><p>No key, no credit, a rate limit or an outage is a warning, never a failure: the texts not done today are tried again tomorrow. The work is writing up a PDF the output can be checked against, which is why it is a small model (Haiku) and not a reasoning one; the choice is in <code>docs/notas/ai-bakeoff.md<\/code>.<\/p>",
    "src": "tools/resumos.mjs:35",
    "change": "new"
   },
@@ -757,7 +757,7 @@ const FLOW = {
    "row": 12,
    "t": "resumos.json",
    "s": "3.4 MB · AI summaries by initiative",
-   "tip": "<p><code>{ generatedAt, legislature, sources, model, modelLabel, promptVersion, prompts, src, noText, waiting, items }<\/code>. <code>items<\/code> is keyed by <code>IniId<\/code>: the current text link, the PDF's SHA-256, the page count and either <code>sentences[]<\/code> (each with the PDF pages it cites) or the reason there are none (<code>tooLong<\/code>, <code>failed<\/code>). <code>noText<\/code> lists initiatives Parliament published no text for. In the committed file (31 Oct): 1,162 summaries, 115 that failed the checks, 8 over the page limit.<\/p><p>A summary shows only while its link is still the initiative's current one.<\/p>",
+   "tip": "<p><code>{ generatedAt, legislature, sources, model, modelLabel, promptVersion, prompts, src, noText, waiting, items }<\/code>. <code>items<\/code> is keyed by <code>IniId<\/code>: the current text link, the PDF's SHA-256, the page count and either <code>sentences[]<\/code> (each with the PDF pages it cites) or the reason there are none (<code>tooLong<\/code>, or <code>failed<\/code> for a text that is not a PDF or whose pages cannot be counted; an answer cut off or empty is no longer stored). <code>noText<\/code> lists initiatives Parliament published no text for. In the committed file (31 Oct): 1,162 summaries, 115 that failed the checks, 8 over the page limit.<\/p><p>A summary shows only while its link is still the initiative's current one.<\/p>",
    "change": "new"
   },
   {
@@ -918,7 +918,7 @@ const FLOW = {
    "signed link",
    {
     "step": 1,
-    "note": "Once a day (05:00 UTC) run.mjs starts. Each script finds the newest legislature folder and its signed *_json.txt link; nothing is typed by hand."
+    "note": "Once a day (08:17 UTC) run.mjs starts. Each script finds the newest legislature folder and its signed *_json.txt link; nothing is typed by hand."
    }
   ],
   [
@@ -1268,7 +1268,7 @@ const FLOW = {
   [
    "resumos",
    "rsjson",
-   "checked summaries",
+   "summaries",
    {
     "step": 16
    }

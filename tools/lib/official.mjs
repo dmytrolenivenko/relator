@@ -83,21 +83,6 @@ function markDown(host) {
   fs.writeFileSync(downMark(host), String(Date.now()));
 }
 
-// When GitHub's runners are refused (ECONNREFUSED), the same page is asked through relay/ (a Cloudflare Worker, other IPs).
-// Used only after a direct connection failed, and only when RELAY_URL and RELAY_TOKEN are set (the daily job sets them).
-async function viaRelay(url) {
-  const { RELAY_URL, RELAY_TOKEN } = process.env;
-  if (!RELAY_URL || !RELAY_TOKEN) return null;
-  try {
-    const res = await fetch(`${RELAY_URL}?url=${encodeURIComponent(url)}`, { headers: { 'x-relay-token': RELAY_TOKEN }, signal: AbortSignal.timeout(DOWNLOAD_TIMEOUT_MS) });
-    if (!res.ok) { console.log(`↻ relay: HTTP ${res.status} for ${url}`); return null; }
-    const buf = Buffer.from(await res.arrayBuffer());
-    buf.contentType = res.headers.get('content-type');
-    console.log(`↻ ${url}: refused directly, read through the relay`);
-    return buf;
-  } catch (e) { console.log(`↻ relay: ${e.cause?.code ?? e.message} for ${url}`); return null; }
-}
-
 /** Fetch with a browser-like user agent (some parlamento.pt pages return less without one), a timeout, two retries on an HTTP error and four on a failed connection. */
 export async function download(url) {
   const cached = CACHE_DIR && path.join(CACHE_DIR, sha256(url));

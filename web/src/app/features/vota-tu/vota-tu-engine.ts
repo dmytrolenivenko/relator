@@ -7,6 +7,7 @@ import { createCegas } from './vota-tu-cegas';
 import { createHub } from './vota-tu-hub';
 import { createPrimeira } from './vota-tu-primeira';
 import { createPercurso } from './vota-tu-percurso';
+import { createQuem } from './vota-tu-quem';
 
 /*
  * "Vota tu": the hub and its three games (Funil, Cartas, Às cegas), as played and signed off by the playtesters.
@@ -23,7 +24,9 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   // «Posso votar?» and the journey are created after the others, so the games' random draws do not move.
   const primeira = createPrimeira(S);
   const percurso = createPercurso(S);
-  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira, percurso };
+  // «Quem escreveu?» last of all, for the same reason.
+  const quem = createQuem(S);
+  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira, percurso, quem };
   let G: GameId = 'hub';
   function render(toTop: boolean): void {
     // FLIP: remember where each [data-fk] element was (relative to the widget), so it can slide to its new place.
@@ -89,7 +92,7 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
     if (g === 'funil') openFunil();
     else if (g === 'percurso') { percurso.enter(); go('percurso'); }
     else if (g === 'duo') { funil.startDuo(); go('funil'); }
-    else if (g === 'hub' || g === 'cartas' || g === 'cegas' || g === 'primeira') go(g);
+    else if (g === 'hub' || g === 'cartas' || g === 'cegas' || g === 'primeira' || g === 'quem') go(g);
   }
   const onClick = (e: Event): void => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
@@ -127,7 +130,7 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   return {
     /** The header's "Vota tu!" link while the page is open: back to the three doors; every game and the journey keep their state. */
     home(): void { if (G !== 'hub') go('hub'); },
-    /** Straight into one door (?jogo=percurso|funil|cartas|cegas|primeira|duo). Unknown names stay on the doors. */
+    /** Straight into one door (?jogo=percurso|funil|cartas|cegas|primeira|quem|duo). Unknown names stay on the doors. */
     open(g: string): void { openGame(g); },
     /**
      * A link with a theme (?tema=social&sub=saude, or an old committee: ?tema=<committee id or name>, ?comissao=<code>): the

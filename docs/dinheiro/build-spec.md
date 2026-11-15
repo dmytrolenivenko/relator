@@ -113,7 +113,7 @@ nothing is sold; there are no accounts. The site is live for 3 testers only: new
   is the pattern for loading data files: `HttpClient`, `shareReplay`, `catchError(() => of(null))`, `ProvenanceService.register(f.sources)`.
 - **Hosting:** Cloudflare Workers, static assets only (`wrangler.jsonc`: `assets.directory = ./web/dist/relator-web/browser`, **`not_found_handling:
   single-page-application`**: an unknown path answers 200 with `index.html`). `tools/sitemap.mjs` runs after `ng build` and writes `sitemap.xml` from the built data.
-- **Workflows:** `deploy-prod.yml` (daily 05:00 + push to `release`: `npm run data`, history, commit data, `npm --prefix web ci`, `npm --prefix web run build`, `wrangler deploy`),
+- **Workflows:** `deploy-prod.yml` (daily 08:17 UTC + push to `release`: `npm run data`, history, commit data, `npm --prefix web ci`, `npm --prefix web run build`, `wrangler deploy`),
   `deploy-master.yml` (push to `master`: `node tools/check-flags.mjs`, build, writes `_headers` with `X-Robots-Tag: noindex`, `wrangler versions upload --preview-alias master`). **No test runner exists**
   (`tools/check-flags.mjs` is the only check): you add one (§10).
 - **Live content that conflicts with the new rules (M0b):** `/orcamento` shows contract tabs "Sem concurso" (`noTenderBodies`), "Um só concorrente" (`singleBidderBodies`) and **"PME"**

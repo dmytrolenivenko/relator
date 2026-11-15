@@ -117,3 +117,42 @@ export function afterInitiative(alive: string[], counts: Record<string, number>,
   const keep = alive.filter(p => (counts[p] ?? 0) > 0);
   return keep.length < minKeep || keep.length === alive.length ? { keep: [...alive], out: [] } : { keep, out: alive.filter(p => !keep.includes(p)) };
 }
+/* ---------- «O que queres»: the reader's verdict on what the parties themselves proposed ---------- */
+export interface Share { s: number; m: number; pct: number | null }
+/**
+ * «Quer o que tu queres»: for each party, how many of its own proposals the reader wanted, out of those answered (a co-written
+ * proposal counts for every author that is a party). The Government's bills count for nobody: they are the Government's.
+ */
+export function wantOf(laws: Law[], reactions: Record<string, 'y' | 'n'>, parties: string[]): Record<string, Share> {
+  const r: Record<string, Share> = Object.fromEntries(parties.map(p => [p, { s: 0, m: 0, pct: null }]));
+  for (const l of laws) {
+    const v = reactions[l.id];
+    if (!v) continue;
+    for (const a of authorsOf(l)) { const x = r[a]; if (!x) continue; x.m++; if (v === 'y') x.s++; }
+  }
+  for (const p of parties) { const x = r[p]; x.pct = x.m ? Math.round(100 * x.s / x.m) : null; }
+  return r;
+}
+/** The map and the ranking: «quer o que tu queres» and «vota como tu» weigh the same; a party measured on only one of them stands on that one, so a party with no proposals of its own is never pulled down for it. */
+export function combine(vote: Record<string, Share>, want: Record<string, Share>, parties: string[]): Record<string, Share> {
+  return Object.fromEntries(parties.map(p => {
+    const v = vote[p]?.pct ?? null, w = want[p]?.pct ?? null;
+    return [p, { s: (vote[p]?.s ?? 0) + (want[p]?.s ?? 0), m: (vote[p]?.m ?? 0) + (want[p]?.m ?? 0), pct: v === null ? w : w === null ? v : Math.round((v + w) / 2) }];
+  }));
+}
+/**
+ * The proposals «O que queres» deals: one per party per round, in the order given (the caller shuffles it), from the main theme
+ * first and then the other picked themes; within a party, the outcome used least so far first (so laws, failures and laws on their
+ * way all show), then the newest. Only proposals a party wrote; at most three rounds.
+ */
+export function pickWants(laws: Law[], order: string[], first: (l: Law) => boolean, mine: (l: Law) => boolean, n: number): Law[] {
+  const out: Law[] = [], ids = new Set<string>(), seen: Record<Outcome, number> = { lei: 0, caiu: 0, curso: 0 };
+  const best = (c: Law[]): Law | undefined => c.sort((a, b) => seen[outcomeOf(a)] - seen[outcomeOf(b)] || newest(a, b))[0];
+  for (let round = 0; round < 3 && out.length < n; round++) for (const p of order) {
+    if (out.length >= n) break;
+    const own = laws.filter(l => !ids.has(l.id) && writtenBy(l, p));
+    const l = best(own.filter(first)) ?? best(own.filter(mine));
+    if (l) { out.push(l); ids.add(l.id); seen[outcomeOf(l)]++; }
+  }
+  return out;
+}

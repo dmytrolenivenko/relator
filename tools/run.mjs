@@ -51,6 +51,8 @@ const fmtSecs = ms => `${Math.round(ms / 1000)}s`;
 // A step that exits with this code has nothing new to build (derived.mjs between its weekly refreshes):
 // its published outputs are kept, without a warning.
 const KEEP_PUBLISHED = 3;
+// A last copy younger than this was downloaded by the same daily job (its first pass), so it is today's data.
+const FRESH_COPY_MS = 2 * 60 * 60 * 1000;
 const SKIPPED_REPORT = '.data-skipped.md'; // read by .github/workflows/deploy-prod.yml ("Report kept data"); not published
 const CHANGES_REPORT = '.data-changes.md'; // written by tools/change-report.mjs; shown by deploy-prod.yml; not published
 
@@ -182,6 +184,9 @@ for (const [i, step] of STEPS.entries()) {
 for (const f of fs.existsSync(CACHE) ? fs.readdirSync(CACHE).filter(f => /^kept-.+\.json$/.test(f)) : []) {
   const m = JSON.parse(fs.readFileSync(path.join(CACHE, f), 'utf8'));
   const days = Math.floor((Date.now() - Date.parse(m.copyOf)) / 86_400_000);
+  // A copy downloaded by this same job (the first pass, when the job asks again after a refusal: deploy-prod.yml step 4b) is today's
+  // data, not stale: logged, never red.
+  if (Date.now() - Date.parse(m.copyOf) < FRESH_COPY_MS) { console.log(`${m.id}: site refused, read from the copy this job downloaded at ${m.copyOf}.`); continue; }
   failedOptional.push(`${m.id}: site unreachable, read from its copy of ${m.copyOf.slice(0, 10)}, ${days} day(s) old (${m.scripts.join(', ')})`);
 }
 printTimings();

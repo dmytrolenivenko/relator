@@ -36,6 +36,12 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/parties/parties.component').then(m => m.PartiesComponent),
     title: 'Relator.pt · Partidos'
   },
+  // O que defendem os partidos (demo, invented data until the programs are read): by theme or by party, from the programs.
+  {
+    path: 'o-que-defendem',
+    loadComponent: () => import('./features/defendem/defendem.component').then(m => m.DefendemComponent),
+    title: 'Relator.pt · O que defendem os partidos'
+  },
   {
     path: 'partido/:slug',
     loadComponent: () => import('./features/party/party.component').then(m => m.PartyComponent),
@@ -61,6 +67,12 @@ export const routes: Routes = withThemes([
     path: 'vota-tu/registo',
     loadComponent: () => import('./features/vota-tu/registo.component').then(m => m.RegistoComponent),
     title: 'Relator.pt · O meu registo'
+  },
+  // «Palavras e atos» (demo, invented data): its own page, not yet linked from the hub.
+  {
+    path: 'vota-tu/ideias',
+    loadComponent: () => import('./features/vota-tu/ideias/ideias.component').then(m => m.IdeiasComponent),
+    title: 'Relator.pt · Diz e faz'
   },
   {
     path: 'vota-tu',

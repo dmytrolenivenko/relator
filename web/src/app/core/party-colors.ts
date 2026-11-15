@@ -9,7 +9,9 @@ export const PARTY_COLORS: Readonly<Record<string, string>> = {
   'CDS-PP': '#0A6FC2',
   'BE': '#8E1537',
   'PAN': '#405112',
-  'JPP': '#1A9479'
+  'JPP': '#1A9479',
+  /** The coalition PSD + CDS-PP of the 2025 election, counted as one party in the game «Diz e faz». It takes the colour of the party that leads it. */
+  'AD': '#E57001'
 };
 
 /** Any code not in the map (a new party, a rename) gets a neutral grey. */

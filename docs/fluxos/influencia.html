@@ -257,7 +257,7 @@ html.mapfull .tools { display: none; }
           <li><b>The catalogue watch</b> downloads Parliament's open-data catalogue and lists dataset pages it does not know.</li>
           <li><b><code>influencia.json</code></b> (1.7 MB) is written only if every guard passed, together with the small <code>plenario.json</code>; otherwise yesterday's files stay.</li>
           <li><b><code>eu-register.mjs</code></b> (step 11) reads the 118 MB EU register and keeps 270 Portuguese rows in <code>registo-ue.json</code>.</li>
-          <li><b><code>resumos.mjs</code></b> (step 12) sends the official PDF of each law to the Anthropic API, checks every sentence in code, and writes <code>resumos.json</code>.</li>
+          <li><b><code>resumos.mjs</code></b> (step 12) sends the official PDF of each law to the Anthropic API, makes one call for each law with no summary, and writes the answer to <code>resumos.json</code> as it is, with no content checks.</li>
           <li><b>In the browser</b> four services fetch the files once each (the summaries one shard per initiative, <code>resumos/NN.json</code>, cut by <code>slices.mjs</code> in the web build), and the screens and blocks read them.</li>
         </ol>
         <div>
@@ -273,7 +273,7 @@ html.mapfull .tools { display: none; }
       <ul class="plain">
         <li><b><code>influence.mjs</code> refuses to publish</b> with no committee code, no hearings or audiences, no <code>AtividadesGerais.Atividades[]</code> list, or more than 20 unreadable records (the plenary ones count too). The old files stay.</li>
         <li><b><code>eu-register.mjs</code></b> stops on a count mismatch, a Portuguese entry with no id, name or category, a currency other than €, or fewer than 150 rows.</li>
-        <li><b><code>resumos.mjs</code></b> never fails for the API's sake: no key, no credit or a rate limit is a warning, and the text is tried again tomorrow. A summary that fails the checks is recorded as failed, without its text.</li>
+        <li><b><code>resumos.mjs</code></b> never fails for the API's sake: no key, no credit or a rate limit is a warning, and the text is tried again tomorrow. An answer that is cut off or empty is not stored, and the next run asks again.</li>
         <li><b>On screen</b> a missing <code>influencia.json</code> hides the block on initiative pages and the Influência line of the home page; a missing <code>resumos.json</code> or <code>plenario.json</code> hides their blocks; only the Influência screens themselves show a load error.</li>
         <li><b>Government hearings</b> are a group of their own (<code>GROUP_RULE</code>, now also when the subject says "Audição do Ministro…"): the Audições list opens on "Organizações e pessoas" because a minister questioned by a committee is scrutiny, not influence.</li>
       </ul>
@@ -444,8 +444,8 @@ const FLOW = {
    "lane": "src",
    "row": 8,
    "t": "Anthropic Messages API",
-   "s": "one call per new text · or a Message Batch",
-   "tip": "<p>The model named by <code>MODEL</code> in <code>lib/resumos.mjs</code> reads the whole PDF and returns sentences, each with the page it rests on. The key comes from <code>ANTHROPIC_RELATOR_API_KEY</code>, a GitHub secret given only to this step. A per-minute 429 is waited out (65 s, up to 4 tries); a spend or credit limit is not retried. <code>VP_RESUMOS_BATCH=1</code> sends a first fill as one Message Batch at half price.</p>"
+   "s": "one call per text with no summary",
+   "tip": "<p>The model named by <code>MODEL</code> in <code>lib/resumos.mjs</code> reads the whole PDF and returns sentences, each with the page it rests on. The key comes from <code>ANTHROPIC_RELATOR_API_KEY</code>, a GitHub secret given only to this step. A per-minute 429 is waited out (65 s, up to 4 tries); a spend or credit limit is not retried. There is no batch mode.</p>"
   },
   {
    "id": "influence",
@@ -545,7 +545,7 @@ const FLOW = {
    "row": 7,
    "t": "resumos.mjs",
    "s": "step 12 · optional · → resumos.json",
-   "tip": "<p>Plain-language summaries of the official text of each initiative, made by AI before publication and checked in code. <b>Incremental</b>: the published <code>resumos.json</code> is the starting point; a text whose link is unchanged is kept with no download, and the API is called only for bytes, model or prompt not yet summarised. A summary whose law now has another link, or none, is removed.</p><p>Limits: at most 300 new summaries a run (<code>VP_RESUMOS_MAX</code>), a spend cap per run (<code>VP_RESUMOS_MAX_USD</code>), 25 minutes for daily runs (<code>VP_RESUMOS_MINUTES</code>), two calls at once. Each paid answer is saved in <code>.resumos-cache</code> the moment it arrives, so a job that fails later does not pay again. Last in <code>run.mjs</code>: nothing reads its output, and a first fill waits for a Message Batch.</p>",
+   "tip": "<p>Plain-language summaries of the official text of each initiative, made by AI before publication, published as the model wrote it, with no content checks and no review (prompt r11). <b>Incremental</b>: the published <code>resumos.json</code> is the starting point; a text whose link is unchanged is kept with no download, and the API is called only for a text with no summary, and the same PDF bytes under a new link reuse their summary. A summary whose law now has another link, or none, is removed.</p><p>Limits: at most 300 new summaries a run (<code>VP_RESUMOS_MAX</code>), a spend cap per run (<code>VP_RESUMOS_MAX_USD</code>), 25 minutes for daily runs (<code>VP_RESUMOS_MINUTES</code>), two calls at once. Last in <code>run.mjs</code>: nothing reads its output.</p>",
    "change": "new",
    "src": "tools/resumos.mjs:82"
   },
@@ -556,7 +556,7 @@ const FLOW = {
    "row": 8,
    "t": "lib/resumos.mjs",
    "s": "laws() · plan() · check() · SUMMARY_RULE",
-   "tip": "<p>The rules, tested in <code>tools/test/resumos.test.mjs</code>: which texts count (<code>laws()</code>, <code>plan()</code>: keep, make, drop, no text), the prompt (<code>SYSTEM_PROMPT</code>, versioned by <code>PROMPT_VERSION</code>) and the automatic checks of <code>check()</code>: every sentence cites the text, every number in a sentence must be in the cited excerpt, the length grows with the pages, and notes-to-self are refused. A summary that fails is not published; after <code>MAX_ATTEMPTS</code> (3) tries on the same bytes it is settled as failed.</p>",
+   "tip": "<p>The rules, tested in <code>tools/test/resumos.test.mjs</code>: which texts count (<code>laws()</code>, <code>plan()</code>: keep, make, drop, no text), the prompt (<code>SYSTEM_PROMPT</code>, versioned by <code>PROMPT_VERSION</code>) and <code>check()</code>, which no longer judges content: it only refuses an answer that was cut off (<code>stop_reason</code> is not <code>end_turn</code>) or is empty. Such an answer is not stored and the next run calls again; there is no attempt counter. <code>SUMMARY_RULE</code> says the summary is published as the AI wrote it, without review.</p>",
    "rel": [
     "resmjs"
    ],
@@ -599,7 +599,7 @@ const FLOW = {
    "row": 7,
    "t": "resumos.json",
    "s": "3.4 MB · one entry per initiative text",
-   "tip": "<p><code>{ generatedAt, legislature, sources[], model, modelLabel, promptVersion, prompts, src, noText, waiting, items }</code>. <code>items[IniId]</code> holds the checked <code>sentences</code> (each with its page), or <code>tooLong</code>, or <code>failed</code> with its attempt count, plus the link, the file's <code>sha256</code>, page count and the exact instruction used. <code>noText</code> lists laws Parliament published no text for; <code>waiting</code> lists what the next run will try. The prompt text of each version in use is kept in <code>prompts</code>, so every summary can be reproduced.</p>",
+   "tip": "<p><code>{ generatedAt, legislature, sources[], model, modelLabel, promptVersion, prompts, src, noText, waiting, items }</code>. <code>items[IniId]</code> holds the <code>sentences</code> (each with its page when the model cited one), or <code>tooLong</code>, or <code>failed</code> for a text that is not a PDF or whose pages cannot be counted, plus the link, the file's <code>sha256</code>, page count and the exact instruction used. <code>noText</code> lists laws Parliament published no text for; <code>waiting</code> lists what the next run will try. The prompt text of each version in use is kept in <code>prompts</code>, so every summary can be reproduced.</p>",
    "change": "new"
   },
   {
@@ -749,7 +749,7 @@ const FLOW = {
    "row": 8,
    "t": "resumo.component.ts",
    "s": "<vp-resumo> · what the law would change",
-   "tip": "<p>A green, labelled \"AI\" fold with the checked sentences, each linking to its page in the official PDF. Never silent: a law with no published text says so in one line; a summary that failed the checks gives the reason, and says \"tried again\" only if the pipeline put the law on its <code>waiting</code> list. Without the file, nothing. Used on <code>/leis</code>, the initiative page and the vote page.</p>",
+   "tip": "<p>A green, labelled \"AI\" fold with the sentences, each linking to its page in the official PDF. Never silent: a law with no published text says so in one line; a text that could not be read gives the reason, and says \"tried again\" only if the pipeline put the law on its <code>waiting</code> list. Without the file, nothing. Used on <code>/leis</code>, the initiative page and the vote page.</p>",
    "change": "new",
    "src": "web/src/app/features/initiatives/resumo.component.ts:70"
   },
@@ -952,10 +952,10 @@ const FLOW = {
   [
    "resmjs",
    "resjson",
-   "checked sentences",
+   "sentences",
    {
     "step": 10,
-    "note": "A summary that fails check() is recorded as failed, without its text."
+    "note": "An answer that is cut off or empty is not stored; the next run asks again. Nothing else is checked."
    }
   ],
   [

@@ -239,10 +239,10 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
       <div class="face back">${o.back || ''}</div></div></div>`;
   }
   /** `plain`: lead with the law's plain sentence and keep the official title one tap away (lawHead); the journey uses it. */
-  function swipeCard(law: Law, o: { rev: boolean; justRev: boolean; back?: string; last?: boolean; x2?: boolean; other?: boolean; secret?: boolean; plain?: boolean }): string {
+  function swipeCard(law: Law, o: { rev: boolean; justRev: boolean; back?: string; last?: boolean; x2?: boolean; other?: boolean; secret?: boolean; plain?: boolean; labels?: [string, string] }): string {
     return cardShell(`<div class="q-theme">${themeLabel(law.theme)}${o.other ? '<span class="other">De outro tema: dos teus já não havia.</span>' : ''}</div>
-        ${o.plain ? lawHead(law, 'card') : `<h2 class="q-title ${law.title.length > TITLE_CLAMP ? 'clamp' : ''}">${esc(law.title)}</h2>${law.title.length > TITLE_CLAMP ? '<button type="button" class="link more" data-act="title-more">ver título completo</button>' : ''}`}<p class="q-date">Votada a ${dt(law.date)} · ${o.secret ? 'o autor fica em segredo' : 'o autor só aparece depois'}</p>${whatIsIt(law)}${srcOf(law)}`,
-      `${o.x2 ? '<span class="x2">×2</span>' : ''}<span class="stamp st-r">Concordo</span><span class="stamp st-l">Discordo</span>`, o);
+        ${lawHead(law, 'card')}<p class="q-date">Votada a ${dt(law.date)} · ${o.secret ? 'o autor fica em segredo' : 'o autor só aparece depois'}</p>`,
+      `${o.x2 ? '<span class="x2">×2</span>' : ''}<span class="stamp st-r">${o.labels?.[1] ?? 'Concordo'}</span><span class="stamp st-l">${o.labels?.[0] ?? 'Discordo'}</span>`, o);
   }
   const swipeButtons = () => `<div class="hint"><span>‹ Discordo</span><span></span><span>Concordo ›</span></div>
     <div class="ans"><button class="btn" data-act="ans" data-arg="C">Discordo</button><button class="btn" data-act="ans" data-arg="A">Abstenho-me</button><button class="btn" data-act="ans" data-arg="F">Concordo</button></div>`;
@@ -331,34 +331,48 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /** Summaries on their way, and the ones that took too long (their head falls back to the official title instead of waiting). */
   const PENDING = new Set<string>(), GAVE_UP = new Set<string>();
   /**
-   * The head of a law: its plain sentence big, the official title one tap away («Título oficial»). Without a plain sentence
-   * (loading, none, or it names the author) it is the official title as every game shows it. `kind` = the card, a duel side or
-   * a red-line card, each with its own title element. The head is refilled in place when the summary arrives (loadPlain).
+   * What a card leads with, in this order: its short text (resumos.json `cardText`), else its plain title, else the first sentence of its summary.
+   * A text that names who proposed the law (the «Autorizar o Governo» ones) waits for the back of the card (`open`): the next in line leads.
+   */
+  function cardLead(law: Law, open = false): string | null {
+    const r = RES.get(law.iniId), hides = (t: string | undefined): boolean => !!t && namesAuthor(t, law);
+    return titleToShow(r?.cardText, hides(r?.cardText), open) ?? titleToShow(r?.plainTitle, hides(r?.plainTitle), open) ?? plainPick(law, open)?.text ?? null;
+  }
+  /**
+   * The two folds every law card carries under its text, wherever it is shown: the full description (the summary, behind «Ver descrição
+   * completa») and the official title with the link to the official text (behind «Ver título original e texto»). A text too long to summarise
+   * has no full description and says so.
+   */
+  function cardFolds(law: Law, kind: string): string {
+    const r = RES.get(law.iniId), hasSummary = !!r?.sentences?.length;
+    const none = !hasSummary && r?.tooLong ? '<p class="q-by">Texto demasiado longo para resumir.</p>' : '';
+    return `${none}${hasSummary ? whatIsIt(law) : ''}<details class="q-off" data-keep="off-${kind}-${esc(law.id)}"><summary>Ver título original e texto</summary><p class="q-offt">«${esc(law.title.trim())}» <span class="q-num">${esc(law.num)}</span></p>${srcOf(law)}</details>`;
+  }
+  /**
+   * The head of a law on every card: its short text big, «Resumido com IA» (the only thing said about how it was made), then the two folds
+   * (cardFolds). Without any text (loading, nothing made, or it names the author) it is the official title with the full description and the
+   * link, as the games always showed it. `kind` = the card, a duel side or a red-line card, each with its own title element. The head is
+   * refilled in place when the summary arrives (loadPlain, which lawHead starts itself).
    */
   function lawHead(law: Law, kind: 'card' | 'duel' | 'line', open = false): string {
-    const r = RES.get(law.iniId), pick = plainPick(law, open), sentence = pick?.text ?? null, long = law.title.length > TITLE_CLAMP;
-    // The plain title (resumos.json plainTitle) leads when there is one; a title that names the author (the «Autorizar o Governo» ones) waits for the answer.
-    const pt = titleToShow(r?.plainTitle, !!r?.plainTitle && namesAuthor(r.plainTitle, law), open), lead = pt ?? sentence;
+    loadPlain([law]);
+    const long = law.title.length > TITLE_CLAMP, lead = cardLead(law, open);
     const more = long ? '<button type="button" class="link more" data-act="title-more">ver título completo</button>' : '';
     const title = kind === 'card' ? `<h2 class="q-title ${long ? 'clamp' : ''}">${esc(law.title)}</h2>${more}`
       : kind === 'duel' ? `<h3 class="${long ? 'clamp' : ''}">${esc(law.title)}</h3>${more}`
         : `<span class="lt ${long ? 'clamp' : ''}">${esc(law.title)}</span>${more}`;
-    // Still loading: two quiet bars (not the long official title, which would jump to a sentence a moment later).
-    if (!lead && !RES.has(law.iniId) && !GAVE_UP.has(law.iniId)) return `<div class="q-head ld" data-ph="${esc(law.id)}" data-hk="${kind}" data-ho="${open ? 1 : 0}" aria-busy="true"><span class="q-skel"></span><span class="q-skel s"></span></div>`;
-    if (!lead) return `<div class="q-head" data-ph="${esc(law.id)}" data-hk="${kind}" data-ho="${open ? 1 : 0}">${title}</div>`;
-    // Where the words come from, on the card itself: an AI summary of the official text, with the page it rests on; a title alone says it is simplified.
-    const pg = pick?.pages[0], src = pg ? (pick?.pdf ? `<a class="pg" href="${esc(pick.pdf)}#page=${pg}" target="_blank" rel="noopener">pág. ${pg} do texto oficial ↗</a>` : `pág. ${pg} do texto oficial`) : 'do texto oficial';
-    const by = sentence ? `Resumo feito por IA (${esc(pick?.by ?? 'IA')}) · ${src}` : `Título simplificado por IA${r?.tooLong ? ' · texto demasiado longo para resumir' : ''}`;
-    return `<div class="q-head pl" data-ph="${esc(law.id)}" data-hk="${kind}" data-ho="${open ? 1 : 0}"><p class="q-plain">${esc(lead)}</p>${pt && sentence && sentence !== pt ? `<p class="q-sub">${esc(sentence)}</p>` : ''}
-      <p class="q-by">${by}</p>
-      <details class="q-off" data-keep="off-${kind}-${esc(law.id)}"><summary>Título oficial</summary><p class="q-offt">«${esc(law.title.trim())}» <span class="q-num">${esc(law.num)}</span></p></details></div>`;
+    const at = `data-ph="${esc(law.id)}" data-hk="${kind}" data-ho="${open ? 1 : 0}"`;
+    // Still loading: two quiet bars (not the long official title, which would jump to the text a moment later).
+    if (!lead && !RES.has(law.iniId) && !GAVE_UP.has(law.iniId)) return `<div class="q-head ld" ${at} aria-busy="true"><span class="q-skel"></span><span class="q-skel s"></span></div>`;
+    if (!lead) return `<div class="q-head" ${at}>${title}${whatIsIt(law)}${srcOf(law)}</div>`;
+    return `<div class="q-head pl" ${at}><p class="q-plain">${esc(lead)}</p><p class="q-by">Resumido com IA</p>${cardFolds(law, kind)}</div>`;
   }
   /** Fetch the summaries of these laws (once each) and, as each one arrives, swap its plain head in where it is on screen. */
-  function loadPlain(laws: (Law | undefined)[]): void {
+  function loadPlain(laws: (Law | undefined)[], then?: () => void): void {
     for (const law of laws) {
       if (!law || RES.has(law.iniId) || PENDING.has(law.iniId)) continue;
       PENDING.add(law.iniId);
-      const swap = (): void => scr.querySelectorAll<HTMLElement>(`.q-head[data-ph="${law.id}"]`).forEach(el => { el.outerHTML = lawHead(law, el.dataset['hk'] as 'card' | 'duel' | 'line', el.dataset['ho'] === '1'); });
+      const swap = (): void => { scr.querySelectorAll<HTMLElement>(`.q-head[data-ph="${law.id}"]`).forEach(el => { el.outerHTML = lawHead(law, el.dataset['hk'] as 'card' | 'duel' | 'line', el.dataset['ho'] === '1'); }); then?.(); };
       const slow = window.setTimeout(() => { if (!RES.has(law.iniId)) { GAVE_UP.add(law.iniId); swap(); } }, 2500);
       timers.push(slow);
       d.resumo(law.iniId).then(r => RES.set(law.iniId, r), () => RES.set(law.iniId, null)).then(() => { PENDING.delete(law.iniId); clearTimeout(slow); swap(); });
@@ -371,13 +385,13 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
       if (!reveal && namesAuthor(r.sentences.map(s => s.text).join(' '), law)) return '<p>O resumo desta lei nomeia quem a propôs: aparece depois de responderes.</p>';
       const pdf = r.link.startsWith('https://') ? r.link : '';
       return `<p>${sentencesOf(r).map(s =>`${esc(s.text)}${pdf ? s.pages.filter(Number.isInteger).map(n => ` <a class="pg" href="${esc(pdf)}#page=${n}" target="_blank" rel="noopener">pág. ${n}</a>`).join('') : ''}`).join(' ')}</p>
-        <p class="ai">Resumo automático, feito por IA (${esc(r.modelLabel ?? 'IA')}). Pode conter erros. Só o texto oficial faz fé.</p>`;
+        <p class="ai">Resumido com IA</p>`;
     }
     if (r?.tooLong) return `<p>Texto demasiado longo para resumir${r.pages ? ` (${r.pages} páginas)` : ''}.</p>`;
     return '<p>Ainda sem resumo.</p>';
   }
   function whatIsIt(law: Law, reveal = false): string {
-    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>O que é isto?</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
+    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>Ver descrição completa</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
   }
   /** A fold was opened: load the summary once, then fill that fold's body in place (no re-render of the card). */
   function openWhat(el: HTMLDetailsElement): void {
@@ -434,7 +448,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;
