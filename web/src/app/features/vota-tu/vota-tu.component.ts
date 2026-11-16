@@ -13,6 +13,8 @@ import { VotesService } from '../../core/votes.service';
 import { PrimeiraVezService } from '../../core/primeira-vez.service';
 import { readPrimeira } from './primeira';
 import { buildVotaTuData } from './vota-tu-data';
+import { isPlayable } from './plain-title';
+import { CandidaturasService } from '../../core/candidaturas.service';
 import { mountVotaTu } from './vota-tu-engine';
 import { VotaTuLobbyService } from './vota-tu-lobby.service';
 
@@ -45,6 +47,10 @@ export class VotaTuComponent {
   private readonly analytics = inject(AnalyticsService);
   private readonly registo = inject(RegistoService);
   private readonly resumos = inject(ResumosService);
+  /** The summaries (resumos.json, which the games read anyway): undefined while loading, null when the file is not there. The deck is cut by them (isPlayable). */
+  private readonly summaries = toSignal(inject(ResumosService).optional$);
+  /** The ballot lists of the last election (candidaturas.json): undefined while loading, null when the file is not there. */
+  private readonly candidaturas = toSignal(inject(CandidaturasService).optional$);
   private readonly deputies = inject(DeputiesService);
   private readonly primeiraVez = inject(PrimeiraVezService);
 
@@ -52,16 +58,17 @@ export class VotaTuComponent {
     // The header's "Vota tu!" link while this page is open: back to the three doors, even mid-game (everything keeps its state).
     effect(() => { this.lobby.requests(); untracked(() => this.widget?.home()); });
     effect(() => {
-      const votes = this.votes(), parties = this.parties(), el = this.screen();
-      if (!votes || !parties || this.widget) return;
+      const votes = this.votes(), parties = this.parties(), sums = this.summaries(), cf = this.candidaturas(), el = this.screen();
+      if (!votes || !parties || sums === undefined || cf === undefined || this.widget) return;
       untracked(() => {
+        const partyList = parties.parties.map(p => ({ code: p.code, name: p.name.value }));
         const gloss = () => this.glossary.lookup('Votação na Generalidade')?.definition ?? null;
         this.widget = mountVotaTu(el.nativeElement, buildVotaTuData(votes, parties, gloss, iniId => firstValueFrom(this.resumos.optional$).then(f => f?.items[iniId] ?? null),
           () => firstValueFrom(this.deputies.file$).then(f => f.deputies.filter(x => x.status.value?.startsWith('Efetivo')).map(x => ({ id: x.id, name: x.name.value, party: x.party.value ?? '', district: x.district.value ?? '' }))),
-          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira)), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
+          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList) : null, cf?.candidaturas ?? []), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
         // ?jogo=percurso|funil|cartas|cegas|primeira|quem|duo (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
         // ?tema=&sub= (or an old ?tema=<committee>, ?comissao=<code>) opens the Funil with that theme chosen (docs/design.md §6.6).
-        const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo');
+        const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo') ?? (this.route.snapshot.data['jogo'] as string | undefined) ?? null;
         if ((q.get('tema') || q.get('comissao')) && this.widget.theme(q.get('tema'), q.get('sub'), q.get('comissao'))) return;
         if (jogo) this.widget.open(jogo);
       });

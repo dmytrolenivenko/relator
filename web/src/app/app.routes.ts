@@ -68,12 +68,14 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/vota-tu/registo.component').then(m => m.RegistoComponent),
     title: 'Relator.pt · O meu registo'
   },
-  // «Palavras e atos» (demo, invented data): its own page, not yet linked from the hub.
+  // «Diz e faz»: the same page, straight into the game (data.jogo is read like ?jogo=). The old address keeps working for shared links.
   {
-    path: 'vota-tu/ideias',
-    loadComponent: () => import('./features/vota-tu/ideias/ideias.component').then(m => m.IdeiasComponent),
-    title: 'Relator.pt · Diz e faz'
+    path: 'vota-tu/diz-e-faz',
+    loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),
+    title: 'Relator.pt · Diz e faz',
+    data: { jogo: 'diz' }
   },
+  { path: 'vota-tu/ideias', redirectTo: 'vota-tu/diz-e-faz' },
   {
     path: 'vota-tu',
     loadComponent: () => import('./features/vota-tu/vota-tu.component').then(m => m.VotaTuComponent),

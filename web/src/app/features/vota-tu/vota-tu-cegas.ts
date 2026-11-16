@@ -8,7 +8,7 @@ type Funil = ReturnType<typeof createFunil>;
 
 /* Game 3 · Às cegas: a knock-out bracket of authors, picked blind, uncovered at the end. */
 export function createCegas(S: Shared, funil: Funil): Game {
-  const { PARTIES, nameOf, colorOf, SEATS, ALL, byDate, TODAY, later, esc, chip, list, themeLabel, shortTheme, posGrid, recap, srcOf, notRec, resWord, ruleBox, animState, resetAnim, anim, secretRes, saveCad, bar, toast, render, go, scr, cardLead, cardFolds, loadPlain } = S;
+  const { endScreen, endButtons, GOV_UNIT, UNITS, unitOf, PARTIES, nameOf, colorOf, SEATS, ALL, byDate, TODAY, later, esc, chip, list, themeLabel, shortTheme, posGrid, recap, srcOf, notRec, resWord, ruleBox, animState, resetAnim, anim, secretRes, saveCad, bar, toast, render, go, scr, cardLead, cardFolds, loadPlain } = S;
 
   type BStep = 'match' | 'out' | 'guess' | 'reveal' | 'empty';
   /** One leg of a match: the law each side shows, and which side you picked (null while it is open). */
@@ -56,23 +56,27 @@ export function createCegas(S: Shared, funil: Funil): Game {
   const needNow = (): number => B.round <= 1 ? 1 : 2;
   const winsNow = (): number[] => [0, 1].map(s => B.legs.filter(l => l.k === s).length);
   /** Next law from an author's deck (round and round when it runs out); it counts as seen from now on. */
-  function draw(a: string): Law {
-    const d = B.deck[a], l = d[B.cur[a]++ % d.length];
+  function draw(a: string, like?: Law): Law {
+    const d = B.deck[a];
+    // Pair bills of the same theme when both authors have one (plan §13): bring this author's next unplayed law of that theme to the front.
+    if (like) for (let k = 0; k < d.length; k++) { const j = (B.cur[a] + k) % d.length, at = B.cur[a] % d.length; if (d[j].theme === like.theme && !B.played[a].includes(d[j])) { [d[at], d[j]] = [d[j], d[at]]; break; } }
+    const l = d[B.cur[a]++ % d.length];
     B.played[a].push(l); B.seen.add(l.id);
     return l;
   }
   /** Deals the next leg of the current match. */
-  function deal(): void { const [x, y] = pairNow(); B.legs.push({ a: draw(x), b: draw(y), k: null, flip: Math.random() < 0.5 }); }
+  function deal(): void { const [x, y] = pairNow(), a = draw(x); B.legs.push({ a, b: draw(y, a), k: null, flip: Math.random() < 0.5 }); }
   function startB(off: number, seen: Set<string>): BState { B = freshB(off, seen); if (B.step === 'match') deal(); return B; }
   /** A Governo proposal stands for one party: the one with most deputies among those that voted for it. */
   function govParty(l: Law): string | null { const f = PARTIES.filter(p => l.pos[p] === 'F'); return f.length ? f.reduce((a, b) => (SEATS[b] || 0) > (SEATS[a] || 0) ? b : a) : null; }
   /** The Governo law that stands for it: the champion if it won, else the last one of its you saw. */
   const govLaw = (): Law | null => B.win[3][0] === 'Governo' ? B.champLaw : B.played['Governo']?.[B.played['Governo'].length - 1] ?? null;
-  const authorParty = (a: string): string | null => { if (a !== 'Governo') return a; const g = govLaw(); return g ? govParty(g) : null; };
+  /** Who an author stands for at the end: its candidacy (PSD and CDS-PP read AD); a Governo proposal stands for the candidacy that forms the Government, and for the old «most deputies» rule only when there is no candidaturas file. */
+  const authorParty = (a: string): string | null => { if (a !== 'Governo') return unitOf(a); if (GOV_UNIT) return GOV_UNIT; const g = govLaw(); return g ? govParty(g) : null; };
   /** The 4 semi-finalists, champion first. */
   function lastFour(): string[] { const champ = B.win[3][0], fin = B.win[2].find(a => a !== champ) as string; return [champ, fin, ...B.win[1].filter(a => !B.win[2].includes(a))]; }
   /** Parties that go to the Funil: the 4 semi-finalists; the Governo counts as one party (govParty). */
-  function semiParties(): string[] { const four = lastFour(); return PARTIES.filter(p => four.some(a => authorParty(a) === p)); }
+  function semiParties(): string[] { const four = lastFour(); return UNITS.filter(p => four.some(a => authorParty(a) === p)); }
   let B: BState = freshB();
 if (B.step === 'match') deal();
 
@@ -167,7 +171,7 @@ if (B.step === 'match') deal();
       const hint = `<span class="pips" aria-hidden="true">${pips}</span><span>${fresh ? '<b>Nova pista:</b> ' : ''}${what}</span>`;
       const bo3 = need > 1 ? ` · ${B.legs.length} de 3` : '';
       return this.frame(`<div style="display:grid;gap:4px"><p class="cg-k" aria-label="${ROUND[B.round]}, jogo ${B.m + 1} de ${n}${bo3 ? ', escolha' + bo3.slice(2) : ''}">${ROUND[B.round]} · jogo ${B.m + 1} de ${n}${need > 1 ? ` · melhor de 3, ${B.legs.length}.ª escolha` : ''}</p><h2 class="cg-h">Qual destas preferias que fosse lei?</h2><p class="cg-hint" aria-label="Pistas: ${lvl} de 3. ${what}.">${hint}</p></div>
-        <div class="duo ${B.enter ? 'rise' : ''}">${(leg.flip ? [card(leg.b, 1), card(leg.a, 0)] : [card(leg.a, 0), card(leg.b, 1)]).join('<div class="ou">ou</div>')}</div>`);
+        <div class="duo ${B.enter ? 'rise' : ''}">${(leg.flip ? [card(leg.b, 1), card(leg.a, 0)] : [card(leg.a, 0), card(leg.b, 1)]).join('<div class="ou">ou</div>')}</div>${B.m === 0 && B.round <= 1 && B.legs.length <= 1 ? '<p class="small muted">Só vês o texto. O autor fica tapado até ao fim.</p>' : ''}`);
     },
     /** One author in a list of the uncovered: the author first (under the tarja until uncovered), their laws folded underneath. */
     authorRow(a: string, open: boolean, btn: boolean): string {
@@ -215,12 +219,12 @@ if (B.step === 'match') deal();
         const reach: [string, string[]][] = [['Campeão', [champ]], ['Final', [fin]], ['Meias-finais', semis]];
         const sp = semiParties(), gov = lastFour().includes('Governo') ? govLaw() : null;
         const govP = gov ? govParty(gov) : null;
-        summary = `<div class="dec appear"><p class="verdict">${g === 'none' || !g ? `Era ${esc(champ)}.` : right ? `Acertaste: era ${esc(champ)}.` : `Achavas ${esc(g)}. Era ${esc(champ)}.`}</p>
-          <p class="fullname">${esc(nameOf(champ))}</p>
-          <div class="endbtns"><button class="btn primary wide" data-act="share">Partilhar o jogo</button><button class="btn wide" data-act="toFunil" ${sp.length < 2 ? 'disabled' : ''}>Jogar outro jogo: leva ao Funil</button><button class="btn wide" data-act="again">Jogar outra vez</button></div>
-          <p class="small muted">É o que as tuas escolhas apontam, não um veredicto.</p>
-          <p class="dec-k">Isto decidiu</p>
-          <div class="counts">${reach.map(([k, as]) => `<span><b>${k}:</b> ${as.map(esc).join(', ')}</span>`).join('')}</div>
+        summary = `<div class="appear">${endScreen({
+          sentence: `<p class="verdict">${g === 'none' || !g ? `Era ${esc(champ)}.` : right ? `Acertaste: era ${esc(champ)}.` : `Achavas ${esc(g)}. Era ${esc(champ)}.`}</p>
+          <p class="fullname">${esc(nameOf(champ))}</p>`,
+          why: `<p class="small muted">É o que as tuas escolhas apontam, não um veredicto.</p><div class="counts">${reach.map(([k, as]) => `<span><b>${k}:</b> ${as.map(esc).join(', ')}</span>`).join('')}</div>`,
+          buttons: endButtons({ act: 'toFunil', label: 'Jogar outro jogo: leva ao Funil', disabled: sp.length < 2 }, 'again'),
+          more: `
           <p class="small muted">As ${new Set(B.picked[champ]).size} leis de ${esc(champ)}: ${(() => { const c = new Map<string, number>(); new Set(B.picked[champ]).forEach(l => c.set(shortTheme(l.theme), (c.get(shortTheme(l.theme)) ?? 0) + 1)); return [...c].sort((a, b) => b[1] - a[1]).map(([t, k]) => `${esc(t)} ${k}`).join(' · '); })()}.</p>
           <p class="small muted">Das tuas ${Object.values(B.picked).reduce((t, ls) => t + new Set(ls).size, 0)} escolhas, dos 4 da frente (as outras foram de quem saiu antes): ${[champ, fin, ...semis].map(a => `${esc(a)} ${new Set(B.picked[a]).size}`).join(' · ')}.</p>
           ${(() => {
@@ -229,8 +233,9 @@ if (B.step === 'match') deal();
             return `<details class="rule more" data-keep="mine" open><summary>Como votaram os partidos nas leis de ${esc(champ)} que escolheste</summary>${one(law, 'A que decidiu a final')}${others.length ? `<details class="rule more" data-keep="mine2"><summary>Mais ${others.length}</summary>${others.map(l => one(l)).join('')}</details>` : ''}</details>`;
           })()}${recap()}
           <p class="dec-next"><b>A seguir:</b> no Funil vês como os partidos das meias-finais votaram nas tuas linhas vermelhas${sp.length < 2 ? ' (precisas de pelo menos 2 partidos)' : `: ${list(sp)}`}.</p>
-          ${gov ? `<p class="small muted">O Governo conta por um partido, como os outros: o que tem mais deputados entre os que votaram a favor da última iniciativa do Governo que viste${govP ? ` (${esc(govP)})` : ' (nenhum votou a favor)'}.</p>` : ''}
-          ${notRec}${ruleBox(RULE_B)}</div>`;
+          ${gov ? `<p class="small muted">${GOV_UNIT ? `O Governo conta pela candidatura que o forma (${esc(GOV_UNIT)}), como o PSD e o CDS-PP.` : `O Governo conta por um partido, como os outros: o que tem mais deputados entre os que votaram a favor da última iniciativa do Governo que viste${govP ? ` (${esc(govP)})` : ' (nenhum votou a favor)'}.`}</p>` : ''}
+          ${notRec}${ruleBox(RULE_B)}`
+        })}</div>`;
       }
       return this.frame(`<div class="dec"><h2 class="cg-h">${allOpen && !champOpen ? 'Só falta o campeão' : 'Tira as tarjas'}</h2>${allOpen ? '' : `<p class="muted small">Da ${preOut.length ? 'pré-eliminatória' : 'primeira ronda'} até ao campeão, que fica para o fim.</p>
           <button class="link" data-act="peelAll">Destapar os ${others.length} de uma vez</button>`}</div>

@@ -40,7 +40,7 @@ something the explanation does not.
 | Model | **Sonnet** (`claude-sonnet-5-5`) for writer, checker and fixer. Never Opus for these agents (standing user rule from the summaries work). Haiku is too weak for this (judgment, neutrality). |
 | Pilot runs | Done on the **subscription** (Claude Code sub-agents). Real runs: **API** (automation; Batch discount; same code serves the daily job). |
 | Playtesters | Mika / Jimmy / Jessica **not** used for now (user: "No Mika and Jessica for now"). |
-| Review gate | Nothing unreviewed reaches voters: new laws already wait in `REVIEWED_LAWS` (`vota-tu-data.ts`); explanations go through the same gate. |
+| Review gate | ~~Nothing unreviewed reaches voters: new laws wait in `REVIEWED_LAWS`; explanations go through the same gate.~~ **Superseded 2026-11-14:** the user removed `REVIEWED_LAWS` and `tools/vota-tu-review.mjs` (job simplification; games now show every `isPoolLaw` law) and said Vota tu card texts come from a **separate Vota tu job**. Open decision: what the games show for an explanation with status `review` (see §9). |
 | Labels | Card says how it was made in one line only; for the explanation use **«Explicado com IA»** (proposal, consistent with the existing «Resumido com IA»; never "Sonnet", never "manual", never a "can contain errors" line). Confirm with the user when building the UI. |
 
 ---
@@ -249,11 +249,10 @@ per tier, the most common remaining issue. If `publish` is far below ~50%, tune 
 The user tests themselves (no QA harness runs). Show them side by side: explanation, card, open issues. Their call on tone and length
 overrides the tiers.
 
-### Step D – Review tool
+### Step D – Review tool (OUT OF DATE, see §2 "Review gate")
 
-Extend `tools/vota-tu-review.mjs` (it already lists waiting laws with summary and short text): show the explanation sections, the new
-card, status and open issues; `--approve <ids>` keeps adding to `REVIEWED_LAWS`. Explanations with status `review` must be approved
-there before the games show them.
+~~Extend `tools/vota-tu-review.mjs` … `--approve <ids>` keeps adding to `REVIEWED_LAWS`.~~ Both were deleted on 2026-11-14. Before building
+anything here, ask the user how `review`-status explanations are handled now (options in §9, item 6).
 
 ### Step E – Full run (514 laws, Batch; ask the user, ~$60-130)
 
@@ -267,7 +266,8 @@ link). Remove the summary fold from Vota tu cards only. Label «Explicado com IA
 
 Add the step after the summary step in the pipeline (`tools/run.mjs` / `tools/lib/steps.mjs`, `deploy-prod.yml`), only for laws entering
 the Vota tu pool. It replaces, **for game laws only**, the Haiku `Texto curto:` line (`splitCardText` / r10 in `tools/lib/resumos.mjs`);
-the summary itself stays. New laws keep waiting at the review gate.
+the summary itself stays. ~~New laws keep waiting at the review gate.~~ Since 2026-11-14 the summary job no longer writes card texts at all
+(prompt r11) and the user wants Vota tu card text in its **own separate job**: build this step as that job, not inside `resumos.mjs`.
 
 ### Step H – Docs (same change, user rule)
 

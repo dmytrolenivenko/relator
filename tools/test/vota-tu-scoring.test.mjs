@@ -285,3 +285,65 @@ test('a card marked important counts double in the score', () => {
   const sc = scoreOf(['A'], [{ law: all('1', ['F']), a: 'F', double: true }, { law: all('2', ['C']), a: 'F' }]);
   assert.deepEqual(sc.A, { s: 4, m: 6, pct: 67 });
 });
+
+// F4 · small samples: «1 de 1» is a count, not a percentage; it never outranks «5 de 6».
+test('shown(): under 3 counted cards it is the count only; from 3 it carries the percentage', async () => {
+  const S = await importTs('src/app/features/vota-tu/scoring.ts');
+  assert.deepEqual(S.shown({ s: 2, m: 2, pct: 100 }), { text: '2 de 2', pct: null, few: true });
+  assert.deepEqual(S.shown({ s: 11, m: 14, pct: 79 }), { text: '11 de 14', pct: 79, few: false });
+  assert.deepEqual(S.shown({ s: 0, m: 0, pct: null }), { text: '—', pct: null, few: true });
+  assert.equal(S.shownLine({ s: 2, m: 2, pct: 100 }), 'poucas respostas (2 de 2)');
+  assert.equal(S.shownLine({ s: 11, m: 14, pct: 79 }), '79%');
+  assert.equal(S.shownLine({ s: 0, m: 0, pct: null }), '—');
+  assert.ok(S.rankKey({ s: 10, m: 12, pct: 83 }) > S.rankKey({ s: 2, m: 2, pct: 100 }), '«5 de 6» must beat «1 de 1»');
+});
+
+// F9 · «onde votou contra ti» never lists a law the party itself signed.
+test('disagreements: a law the party signed is left out', () => {
+  const own = { ...law('own', { A: 'C' }, '2026-05-01'), auth: 'A, B' }, other = law('other', { A: 'C' }, '2026-04-01');
+  assert.deepEqual(disagreements('A', [{ law: own, a: 'F' }, { law: other, a: 'F' }]).map(x => x.law.id), ['other']);
+});
+
+// Units: a candidacy of several groups (AD) is one place whose points are its groups' added up.
+test('a candidacy: joined position, pooled points, one share of a crossed line', () => {
+  const ad = (psd, cds) => ({ ...law('x', { PSD: psd, 'CDS-PP': cds, AD: `${psd}|${cds}` }) });
+  const { scoreOf, pts, crosses, crossShare } = S;
+  // both voted like the reader: 4 of 4; they split: F and C against an F answer: 2 of 4
+  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'F'), a: 'F' }]).AD, { s: 4, m: 4, pct: 100 });
+  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }]).AD, { s: 2, m: 4, pct: 50 });
+  assert.deepEqual(scoreOf(['AD'], [{ law: ad('F', 'C'), a: 'F' }, { law: ad('F', 'F'), a: 'F' }]).AD, { s: 6, m: 8, pct: 75 });
+  assert.equal(pts('F', 'F|C'), 1);
+  assert.equal(pts('F', 'F|F'), 2);
+  assert.equal(pts('C', 'F|F'), 0);
+  // a line the reader marked «F»: the groups that voted C crossed it, half of AD if one did
+  assert.equal(crossShare('F', ad('C', 'F'), 'AD'), 0.5);
+  assert.equal(crossShare('F', ad('C', 'C'), 'AD'), 1);
+  assert.equal(crosses([{ law: ad('C', 'F'), mark: 'F' }, { law: ad('C', 'C'), mark: 'F' }], 'AD'), 1.5);
+  // a one-group unit is exactly as before
+  assert.deepEqual(scoreOf(['PS'], [{ law: law('y', { PS: 'F' }), a: 'F' }]).PS, { s: 2, m: 2, pct: 100 });
+});
+
+// F8 · the three finalists are three candidacies, chosen among everyone, fewest lines crossed first.
+test('finalistsOf: PSD and CDS-PP are one list, never two of the three; fewest lines crossed first, then the closest', () => {
+  const cs = [{ code: 'AD', groups: ['PSD', 'CDS-PP'] }];
+  const sc = { PSD: { s: 9, m: 10, pct: 90 }, 'CDS-PP': { s: 8, m: 10, pct: 80 }, PS: { s: 7, m: 10, pct: 70 }, L: { s: 6, m: 10, pct: 60 }, PAN: { s: 5, m: 10, pct: 50 }, JPP: { s: 1, m: 10, pct: 10 } };
+  const none = [];
+  assert.deepEqual(S.finalistsOf(['PSD', 'CDS-PP', 'PS', 'L', 'PAN', 'JPP'], none, sc, 3, cs), ['PSD', 'PS', 'L']);
+  assert.deepEqual(S.finalistsOf(['PSD', 'CDS-PP', 'PS', 'L', 'PAN', 'JPP'], none, sc, 3), ['PSD', 'CDS-PP', 'PS'], 'without the candidacies it is as before');
+  // a line the reader marked «F» that PSD, CDS-PP and PS voted against: PAN, JPP and L cross nothing, so they stay though far away
+  const line = { law: { id: 'x', pos: { PSD: 'C', 'CDS-PP': 'C', PS: 'C', L: 'F', PAN: 'F', JPP: 'F' } }, mark: 'F' };
+  assert.deepEqual(S.finalistsOf(['PSD', 'CDS-PP', 'PS', 'L', 'PAN', 'JPP'], [line], sc, 3, cs), ['L', 'PAN', 'JPP']);
+});
+
+// F11 · the Funil's counters move during the card round: a party certain to miss the funnel greys out.
+test('outOfReach: only a party that cannot reach the funnel with the cards left, never one that still can', () => {
+  const mk = (s, m) => ({ s, m, pct: Math.round(100 * s / m) });
+  const answers = [{ law: law('1', { A: 'F', B: 'F', C: 'F', D: 'C', E: 'C', F: 'C', G: 'C' }), a: 'F' }];
+  const ps = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+  // 1 card answered, 9 left: nobody can be sure yet (2 points of 20 at most can still be made up)
+  assert.deepEqual(S.outOfReach(ps, answers, 9, 5), []);
+  // no card left: the two with 0 are out of a funnel of 5 with 3 others at 100%... A,B,C = 100%, D..G = 0%: 5th best is 0%, nobody is below it
+  assert.deepEqual(S.outOfReach(ps, answers, 0, 3), ['D', 'E', 'F', 'G']);
+  assert.deepEqual(S.outOfReach(['A', 'B'], answers, 0, 5), [], 'a field no bigger than the funnel keeps everyone');
+  void mk;
+});

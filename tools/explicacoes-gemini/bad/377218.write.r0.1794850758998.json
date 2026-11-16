@@ -1,0 +1,23 @@
+{
+ "id": "377218",
+ "hoje": "Segundo o texto, fora dos mecanismos específicos legalmente previstos, a alteração das condições de um contrato de crédito depende do acordo entre o cliente e a instituição de crédito, podendo esta recusar a renegociação. No final de 2025 existiam cerca de 1,33 milhões de contratos de crédito à habitação, sendo que 68,1% continuavam sujeitos a taxa variável, o prazo médio era de 33,5 anos e o prazo médio remanescente era de 22,1 anos, com um rácio de incumprimento de cerca de 0,1%. O Banco de Portugal reportou 801 780 processos PARI no crédito à habitação e hipotecário em 2025, dos quais 29,9% terminaram por falta de acordo e apenas 775 terminaram por acordo, enquanto se realizaram 49 795 renegociações em 45 539 contratos, com 98,2% dos mutuários sem incumprimento.",
+ "oQueMudaria": [
+  "Criação de um regime especial para contratos de crédito garantidos por hipoteca sobre habitação própria e permanente, aplicável quando a taxa de esforço mensal atinja ou ultrapasse 55% do rendimento líquido regular do agregado familiar.",
+  "A instituição de crédito fica obrigada a proceder oficiosamente à avaliação da situação financeira sempre que a taxa de esforço seja igual ou superior a 50%.",
+  "O mutuário com agravamento significativo da taxa de esforço passa a ter direito a requerer a renegociação das condições do contrato à instituição de crédito.",
+  "A instituição de crédito deve apresentar, no prazo máximo de 20 dias úteis após receber o requerimento, pelo menos duas propostas adequadas à recuperação de uma taxa de esforço sustentável, fundamentando por escrito a inadequação ou impossibilidade de aplicação das medidas solicitadas.",
+  "As propostas podem incluir o alargamento do prazo, carência de capital de 6 a 12 meses (mantendo-se o pagamento de juros e com prorrogação do prazo contratual correspondente), alteração da modalidade de reembolso, alteração da taxa de juro, redução temporária ou definitiva do spread, ou outras soluções, sem implicar qualquer perdão ou redução do capital em dívida.",
+  "Proíbe-se a cobrança de comissões ou despesas pela análise, apresentação ou formalização, bem como condicionar a renegociação à contratação de novos produtos ou serviços financeiros e aumentar o spread ou encargos por causa do recurso ao regime.",
+  "Durante o procedimento de renegociação e enquanto cumpridos os deveres de colaboração e informação, a instituição não pode resolver o contrato por esse agravamento financeiro, promover a execução da hipoteca ou ceder o crédito para contornar as garantias."
+ ],
+ "quemSeriaAfetado": "Os mutuários de contratos de crédito garantidos por hipoteca sobre habitação própria e permanente que enfrentem um agravamento significativo da taxa de esforço, bem como as instituições de crédito e o Banco de Portugal enquanto entidade fiscalizadora.",
+ "porque": "Quem propõe diz que a subida das taxas de juro e choques económicos tornam as famílias vulneráveis e que, apesar de o incumprimento ser reduzido, a via negocial atual tem limitações e a prevenção é preferível ao incumprimento, protegendo mutuários e a estabilidade financeira sem eliminar as responsabilidades dos mutuários.",
+ "quando": "A lei entra em vigor no dia seguinte à sua publicação em Diário da República, e o Governo dispõe de um prazo de 60 dias após essa publicação para regulamentar os procedimentos necessários à execução.",
+ "oQueOTextoNaoDiz": [
+  "Este texto não define os critérios específicos ou limites prudenciais e legais aplicáveis à prorrogação do prazo do contrato durante o período de carência de capital.",
+  "Este texto não especifica quais são os deveres exatos de colaboração e prestação de informação exigidos ao mutuário para beneficiar das proteções durante a renegociação.",
+  "Este texto não indica se existe um limite máximo para o número de vezes que o mutuário pode requerer este regime especial ao longo da vigência do contrato."
+ ],
+ "cardText": "Mutuários de crédito à habitação com taxa de esforço igual ou superior a 55% passariam a ter direito a requerer a renegociação do contrato, obrigando as instituições a apresentar propostas alternativas em 20 dias úteis e proibindo a execução da hipoteca durante o processo.",
+ "duvidas": []
+}

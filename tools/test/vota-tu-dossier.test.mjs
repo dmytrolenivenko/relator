@@ -130,6 +130,13 @@ test('wantOf: the share of its own proposals the reader wanted; co-written count
   // the Government's bill «d» does not count for any party, and an unanswered proposal («e») does not count at all
   assert.deepEqual(w.PSD, { s: 0, m: 0, pct: null });
 });
+test('wantOf: with the Government\'s groups given, its bills count for them (plan R5)', () => {
+  const L = [law('d', 'Governo'), law('e', 'Governo'), law('f', 'PSD')];
+  const w = wantOf(L, { d: 'y', e: 'n', f: 'y' }, ['PS', 'PSD', 'CDS-PP'], ['PSD', 'CDS-PP']);
+  assert.deepEqual(w.PSD, { s: 2, m: 3, pct: 67 });
+  assert.deepEqual(w['CDS-PP'], { s: 1, m: 2, pct: 50 });
+  assert.deepEqual(w.PS, { s: 0, m: 0, pct: null });
+});
 
 test('combine: the two halves weigh the same; one half alone stands on its own', () => {
   const vote = { A: { s: 6, m: 10, pct: 60 }, B: { s: 8, m: 10, pct: 80 }, C: { s: 0, m: 0, pct: null } };

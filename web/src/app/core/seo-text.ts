@@ -64,6 +64,7 @@ export const STATIC_PAGES: StaticPage[] = [
   { path: '/votacoes', name: 'Votações', description: 'Todas as votações na generalidade da legislatura atual, com a posição de cada partido e a ligação ao registo oficial.' },
   { path: '/iniciativas', name: 'Iniciativas', description: 'Os projetos e propostas apresentados na Assembleia da República, com autores, etapa do percurso e votações.' },
   { path: '/vota-tu', name: 'Vota tu', description: 'Três jogos com votações reais do Parlamento para ver com que partidos concordas. Não é uma recomendação de voto.' },
+  { path: '/vota-tu/diz-e-faz', name: 'Diz e faz', description: 'O que as candidaturas escreveram nos programas de 2025 e o que propuseram no Parlamento, sem saberes quem é quem até ao fim. Não é uma recomendação de voto.' },
   { path: '/financas', name: 'Finanças', description: 'Para onde vai o dinheiro público: o Orçamento do Estado, os contratos públicos, a concorrência e as oportunidades.' },
   { path: '/orcamento', name: 'Orçamento do Estado', description: 'O Orçamento do Estado: quanto e para onde vai o dinheiro, quem o aprovou e como é gasto mês a mês.' },
   { path: '/contratos', name: 'Contratos públicos', description: 'Os contratos públicos do Portal BASE: quem compra, o que compra, a quem e quanto sem concurso.' },

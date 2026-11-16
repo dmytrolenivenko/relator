@@ -223,9 +223,9 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">Relator.pt · scope: feature — Vota tu "journey" (percurso) · branch percurso-capitulos · updated 2026-11-11</div>
+  <div class="meta">Relator.pt · scope: feature — Vota tu "journey" (percurso) · branch percurso-capitulos · updated 2026-11-16</div>
   <h1>How the Vota tu journey runs, chapter by chapter, and what it counts</h1>
-  <p class="lede">It starts on the Decidir door of the three-doors page (<code>/vota-tu</code>, or straight in with <code>/vota-tu?jogo=percurso</code>) and runs in its own module, <code>vota-tu-percurso.ts</code>; since 11-11-2026 it is no longer a mode of the Funil. Since 12-11-2026 it is a funnel of parties in eight chapters, each opened by a cover: «O que queres» (real proposals the parties wrote, authors hidden), the cards and the duels only move the anonymous parties on the map (one score: half the proposals the reader wanted, half how they voted), and only the red lines take parties out (10 → 3, names hidden until chapter 6), the reveal says who left and why, «O dossiê» takes the last three one at a time (a fact card, then more of their proposals, «Sim, queria» / «Não queria», which feed the score; nobody leaves there), the final decides, and it ends on «O teu boletim» with «Porque ganhou» and «Como chegaste aqui». The pure rules of the funnel and the dossier are in <code>scoring.ts</code> (<code>keepTop</code>, <code>finalistsOf</code>) and <code>dossier.ts</code>; the chapter boxes below show the original seven, the dossier sits between the reveal and the final. The scoring functions on the third lane are what each chapter calls. Click a box to trace it, the <b><i>i</i></b> to read it.</p>
+  <p class="lede">It starts on the Decidir door of the three-doors page (<code>/vota-tu</code>, or straight in with <code>/vota-tu?jogo=percurso</code>) and runs in its own module, <code>vota-tu-percurso.ts</code>; since 11-11-2026 it is no longer a mode of the Funil. Since 16-11-2026 it is a funnel of candidacies in seven chapters (six acts), each opened by a cover: «O que queres» (nine duels of two bills written by two different candidacies, authors hidden), the cards only move the anonymous dots on the map (one dot per candidacy, nine, AD = PSD + CDS-PP once; one score: half the bills the reader wanted, half how they voted), and only the red lines take candidacies out (names hidden until the dossier), the masks come off one tap per candidacy, «O dossiê» takes the last three one at a time (a fact card, programme sentences, more of their bills; nobody leaves there), «Frente a frente» appears only when the first two are within 5 points, and it ends on «O teu boletim» with two truths (with / without the red lines), «Porquê» and a share picture. The old chapter «Duelos» (law against law) no longer exists. The pure rules are in <code>scoring.ts</code>, <code>dossier.ts</code> and <code>percurso-rules.ts</code>. The scoring functions on the third lane are what each chapter calls. Click a box to trace it, the <b><i>i</i></b> to read it.</p>
 <!-- /@@HEADER -->
 
   <div id="errors"></div>
@@ -254,17 +254,17 @@ html.mapfull .tools { display: none; }
         <ol class="steps">
           <li><b>Door.</b> Decidir on <code>/vota-tu</code>; <code>start:percurso</code> is sent when the journey starts.</li>
           <li><b>1 O que te preocupa.</b> Up to 3 themes in order (the 1st is the main one), «Isto afeta-te?».</li>
-          <li><b>2 Cartas.</b> 12 real laws shared by theme rank (6 / 3 / 3), dealt by <code>dealNext</code>; «Importa-me muito (×2)» up to 3; may close early (<code>cardsLocked</code>); <code>pooledOf</code> starts the map.</li>
-          <li><b>3 Duelos.</b> 6 duels (<code>duelPts</code>, <code>duelScoreOf</code>); the map moves.</li>
-          <li><b>4 Quem se mexe.</b> Anonymous: laws each party wrote in the main theme (<code>activityOf</code>); who wrote none leaves (<code>afterInitiative</code>).</li>
-          <li><b>5 Linhas vermelhas.</b> 8 laws that split the parties left (<code>shortlistOf</code>); mark 3 to 5.</li>
-          <li><b>6 O dossiê.</b> First the masks come off (<code>authorsOf</code>, who crossed your lines, who left and why), then one tab per finalist: what it wrote (<code>lawDots</code> dots), what it voted against, who it votes with, the Budget asks (<code>budgetOf</code>, <code>budgetWins</code>) and its deputies in your district (<code>candidatesOf</code>, <code>seatRow</code>).</li>
-          <li><b>7 A final.</b> The parties that crossed fewest lines (skipped when one is left).</li>
-          <li><b>8 O teu boletim.</b> Result with a proof strip, «Certeza» as a path of five dots (<code>certaintyOf</code> for the level, the party each instrument led with for the dots), practice ballot with a margin cheat-sheet and «Dobrar e meter na urna»; <code>finish:percurso-&lt;bucket&gt;</code> is sent.</li>
+          <li><b>2 O que queres.</b> Nine duels of two bills by two different candidacies (<code>billDuels</code>), authors hidden, «Outro tema» marker; the chosen bill is «queria» for its author, «nenhuma das duas» counts for nobody; nobody leaves.</li>
+          <li><b>3 Cartas.</b> 10 real laws, at most 2 «Importa-me muito (×2)»; <code>pooledOf</code> moves the map.</li>
+          <li><b>4 Linhas vermelhas.</b> Laws that split all candidacies (not only the closest 6); mark exactly 3; a ✕ lands on each dot that crosses and the dot slides one ring out.</li>
+          <li><b>5 O dossiê.</b> First the masks come off (<code>authorsOf</code>, who crossed your lines, who left and why), then one tab per finalist: what it wrote (<code>lawDots</code> dots), what it voted against, who it votes with, the Budget asks (<code>budgetOf</code>, <code>budgetWins</code>) and its deputies in your district (<code>candidatesOf</code>, <code>seatRow</code>).</li>
+          <li><b>6 Frente a frente.</b> Only when the first two are within 5 points: up to 4 laws that split exactly those two, counted as ordinary cards, never decide alone.</li>
+          <li><b>7 O teu boletim.</b> Result with the verdict sentence(s), the map with names and the share picture (<code>percurso-card.ts</code>), «Porquê», «Os teus candidatos», the proof strip, «Certeza» as a path of five dots (<code>certaintyOf</code> for the level, the party each instrument led with for the dots), practice ballot with a margin cheat-sheet and «Dobrar e meter na urna»; <code>finish:percurso-&lt;bucket&gt;</code> is sent.</li>
         </ol>
         <ul class="plain">
           <li><b>Counting:</b> each chapter sends <code>step:p-&lt;chapter&gt;</code>; the Worker keeps only names matching <code>GAME</code>.</li>
-          <li><b>The record:</b> answers to cards and final cards are written to the voting record with <code>via: percurso</code>; duels are not.</li>
+          <li><b>The record:</b> answers to cards and final cards are written to the voting record with <code>via: percurso</code>; the bill duels are kept in <code>P.dos</code>, not in the record.</li>
+          <li><b>Save:</b> the journey is kept in localStorage <code>relator.votaTu.percurso</code> (<code>{v:1, at, P}</code>, laws as ids; dropped after 30 days or when a law left the pool); «O meu registo» › Apagar tudo clears it; the hub tile says «Continuar no ato N».</li>
           <li><b>Privacy:</b> answers stay in <code>P</code>, in browser memory; the X on the ballot is never stored.</li>
         </ul>
       </div>
@@ -301,7 +301,7 @@ const FLOW = {
   },
   {
    "id": "fun",
-   "name": "vota-tu-percurso.ts · the 8 chapters (the dossier sits between the reveal and the final)"
+   "name": "vota-tu-percurso.ts · the 7 chapters"
   },
   {
    "id": "sc",
@@ -346,7 +346,7 @@ const FLOW = {
    "row": 9,
    "t": "vota-tu-hub.ts",
    "s": "createHub · three doors",
-   "tip": "<p><b>Decidir</b>: the big dark-green door, «O teu percurso · 15 min», an 8-chapter timeline (<code>percurso.timeline</code>) and a Começar / Continuar no capítulo N button. <b>Perceber</b>: the explainers (<code>/explicador/</code>, <code>/explicador/4-voto.html</code>) and «Posso votar?» (<code>vota-tu-primeira.ts</code>). <b>Jogar</b>: Funil, Cartas, Às cegas (random order per visit), A dois (<code>?jogo=duo</code>, <code>start:duo</code>), the caderneta and «O meu registo». The Funil no longer has a journey door; its journey mode is not reachable.</p>",
+   "tip": "<p><b>Decidir</b>: the big dark-green door, «O teu percurso · 15 min», a timeline of the chapters (<code>percurso.timeline</code>) and a Começar / Continuar no capítulo N button. <b>Perceber</b>: the explainers (<code>/explicador/</code>, <code>/explicador/4-voto.html</code>) and «Posso votar?» (<code>vota-tu-primeira.ts</code>). <b>Jogar</b>: Funil, Cartas, Às cegas (random order per visit), A dois (<code>?jogo=duo</code>, <code>start:duo</code>), the caderneta and «O meu registo». The Funil no longer has a journey door; its journey mode is not reachable.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-hub.ts:9"
   },
   {
@@ -373,21 +373,21 @@ const FLOW = {
    "id": "cards",
    "type": "ui",
    "lane": "fun",
-   "row": 2,
-   "t": "cartas() · chapter 2",
+   "row": 3,
+   "t": "cartas() · chapter 3",
    "s": "10 real laws",
-   "tip": "<p>The first 3 fixed, then adaptive; the author is secret. Each answer goes to <code>P.ans</code> and to the voting record with <code>via: percurso</code>. The back of a card shows how many of the 10 parties voted like you as anonymous neutral dots (<code>blindBack</code>). Step event <code>step:p-cartas</code>.</p>",
+   "tip": "<p>Adaptive; the author is secret; at most 2 «importa-me muito». Each answer goes to <code>P.ans</code> and to the voting record with <code>via: percurso</code>. The back of a card shows how many of the 9 candidacies voted like you as anonymous neutral dots (<code>blindBack</code>). Step event <code>step:p-cartas</code>.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:220"
   },
   {
-   "id": "duels",
+   "id": "queres",
    "type": "ui",
    "lane": "fun",
-   "row": 3,
-   "t": "duelos() · chapter 3",
-   "s": "4 duels",
-   "tip": "<p>Two real laws of different authors that split the parties closest to you in opposite directions (<code>buildDuels</code>); «Só uma pode passar». «Nenhuma / não sei» does not count. Duels are <b>not</b> written to the record. Step event <code>step:p-duelos</code>.</p>",
-   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:226"
+   "row": 2,
+   "t": "queres() · chapter 2",
+   "s": "9 bill duels",
+   "tip": "<p>Nine duels of two bills written by two different candidacies, authors hidden (<code>billDuels</code>: each candidacy is in exactly two duels; its theme first, then «Outro tema»). The chosen bill is «queria» for its author, the other «não queria», «nenhuma das duas» counts for nobody (<code>verdictsOf</code>, stored in <code>P.dos</code>); the Government's bills count for the candidacy that forms it. Step event <code>step:p-queres</code>.</p>",
+   "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts"
   },
   {
    "id": "lines",
@@ -395,8 +395,8 @@ const FLOW = {
    "lane": "fun",
    "row": 4,
    "t": "linhas() · chapter 4",
-   "s": "8 red-line laws",
-   "tip": "<p><code>buildLines()</code> picks 8 laws that split the top 5 of the map (<code>shortlistOf</code>). Mark 3 to 5; not skippable. <code>step:p-linhas</code>.</p>",
+   "s": "red-line laws",
+   "tip": "<p><code>buildLines()</code> picks laws that split all candidacies (not the 6 closest). Mark exactly 3; not skippable; a ✕ lands on each dot that crosses and the dot slides one ring out. <code>step:p-linhas</code>.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:239"
   },
   {
@@ -404,9 +404,9 @@ const FLOW = {
    "type": "ui",
    "lane": "fun",
    "row": 5,
-   "t": "revelar() · first screen of chapter 6",
+   "t": "revelar() · first screen of chapter 5",
    "s": "Tirar as tarjas",
-   "tip": "<p>The anonymous dots on the map flip to party names and colours one by one, furthest first (<code>unmask</code>); then «Sem saberes, concordaste com propostas de…» / «E disseste não a propostas de…», counted by author (<code>authorsOf</code>), and who crossed your lines. Shown inside the dossier chapter (<code>dosIn</code> false); <code>step:p-dossie</code>.</p>",
+   "tip": "<p>The anonymous dots on the map flip to names and colours one tap per candidacy, furthest first, or «Tirar todas» (<code>unmask</code>); then «Sem saberes, concordaste com propostas de…» / «E disseste não a propostas de…», counted by author (<code>authorsOf</code>), and who crossed your lines. Shown inside the dossier chapter (<code>dosIn</code> false); <code>step:p-dossie</code>.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:252"
   },
   {
@@ -415,8 +415,8 @@ const FLOW = {
    "lane": "fun",
    "row": 6,
    "t": "final() · chapter 6",
-   "s": "A final",
-   "tip": "<p>Cards that split the parties that crossed fewest lines; same rules as the Funil final. Skipped when only one party is left. Answers go to the record (<code>via: percurso</code>). <code>step:p-final</code>.</p>",
+   "s": "Frente a frente",
+   "tip": "<p>Only when the first two are within 5 points (<code>isCloseTwo</code>): up to 4 laws that split exactly those two (<code>frenteLaws</code>), counted as ordinary cards, never decide alone. Answers go to the record (<code>via: percurso</code>). <code>step:p-final</code>.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:268"
   },
   {
@@ -426,7 +426,7 @@ const FLOW = {
    "row": 7,
    "t": "boletim() · chapter 7",
    "s": "O teu boletim",
-   "tip": "<p>The result with a proof strip; «Certeza» as a path of five dots (the party each instrument led with); a practice ballot in the vote file's party order, one box per party where the reader draws an X (<code>x</code>, never stored), a hideable margin cheat-sheet (<code>cab</code>: pooled %, ✕ red lines crossed) and «Dobrar e meter na urna» (<code>cast</code>: the paper folds into the box); «Onde X votou contra ti»; the «Os teus deputados» fold; «Antes do dia» (Posso votar? / Como se vota); the three end buttons Partilhar o jogo / Jogar outro jogo / Jogar outra vez; JSON download; a link to «O meu registo». Entering it sends <code>step:p-boletim</code> and <code>finish:percurso-&lt;5|10|15|20|mais&gt;</code>.</p>",
+   "tip": "<p>The result page order: verdict sentence(s) (two truths, with / without the red lines, or an honest tie «Estás entre X e Y»), the map with names and the share picture button, «Porquê», «Os teus candidatos», the practice ballot, the three end buttons, everything else under «Mais». It also holds the proof strip; «Certeza» as a path of five dots (the party each instrument led with); a practice ballot in the vote file's party order, one box per party where the reader draws an X (<code>x</code>, never stored), a hideable margin cheat-sheet (<code>cab</code>: pooled %, ✕ red lines crossed) and «Dobrar e meter na urna» (<code>cast</code>: the paper folds into the box); «Onde X votou contra ti»; the «Os teus deputados» fold; «Antes do dia» (Posso votar? / Como se vota); the three end buttons Partilhar o jogo / Jogar outro jogo / Jogar outra vez; JSON download; a link to «O meu registo». Entering it sends <code>step:p-boletim</code> and <code>finish:percurso-&lt;5|10|15|20|mais&gt;</code>.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:277",
    "end": true
   },
@@ -434,10 +434,10 @@ const FLOW = {
    "id": "s1",
    "type": "cs",
    "lane": "sc",
-   "row": 2,
+   "row": 3,
    "t": "duelPts · duelScoreOf · pooledOf",
-   "s": "cards + duels → map",
-   "tip": "<p><code>duelPts</code>: 2 if the party voted better on the law you picked than on the other, 1 if the same on both, 0 if it preferred the other, <code>null</code> for «Nenhuma / não sei». <code>pooledOf</code> sums cards and duels (each worth up to 2 points, no other weight); the map distance is 100 − the pooled %.</p>",
+   "s": "cards + bill duels → map",
+   "tip": "<p><code>pooledOf</code> sums the cards (each worth up to 2 points, no other weight); with the bill duels it is one score of two equal halves (<code>dossier.combine</code>); the map distance is 100 − the pooled %. (<code>duelPts</code> is legacy, from the removed «Duelos».)</p>",
    "src": "web/src/app/features/vota-tu/scoring.ts:149"
   },
   {
@@ -446,8 +446,8 @@ const FLOW = {
    "lane": "sc",
    "row": 4,
    "t": "shortlistOf · nearTop",
-   "s": "top 5 of the map",
-   "tip": "<p><code>shortlistOf</code> returns the top 5 of the pooled score plus ties (used for the red lines); <code>nearTop</code> tells whether a party is within 5 points of the best.</p>",
+   "s": "closest of the map",
+   "tip": "<p><code>shortlistOf</code> returns the top of the pooled score plus ties; <code>nearTop</code> tells whether a party is within 5 points of the best.</p>",
    "src": "web/src/app/features/vota-tu/scoring.ts:166"
   },
   {
@@ -457,7 +457,7 @@ const FLOW = {
    "row": 5,
    "t": "authorsOf",
    "s": "who proposed what you agreed with",
-   "tip": "<p>Counts the authors of the laws you said yes (or no) to, cards and duels together, for chapter 5.</p>",
+   "tip": "<p>Counts the authors of the laws you said yes (or no) to, for the reveal.</p>",
    "src": "web/src/app/features/vota-tu/scoring.ts:192"
   },
   {
@@ -467,7 +467,7 @@ const FLOW = {
    "row": 7,
    "t": "certaintyOf · RULE_CERTEZA",
    "s": "«Certeza»",
-   "tip": "<p>Four checks: Cartas (result within 5 points of the best, cards only; needs ≥4 answers, <code>MIN_CARDS</code>), Duelos (the same, duels only; needs ≥3 counted duels, <code>MIN_DUELS</code>), Linhas (the result crossed none) and Final (there was a winner). Firme = all measured agree; Boa = one disagrees; Dividida = two or more disagree, or a tied final; Pouca = fewer than 3 measured. All of <code>scoring.ts</code> is covered by <code>tools/test/vota-tu-scoring.test.mjs</code>.</p>",
+   "tip": "<p>Four checks: Propostas (the bill duels), Cartas, Linhas and Frente a frente. Firme = all measured agree; Boa = one disagrees; Dividida = two or more disagree, or a tied final; Pouca = fewer than 3 measured. All of <code>scoring.ts</code> is covered by <code>tools/test/vota-tu-scoring.test.mjs</code>.</p>",
    "src": "web/src/app/features/vota-tu/scoring.ts:185"
   },
   {
@@ -487,7 +487,7 @@ const FLOW = {
    "row": 4,
    "t": "worker/lib.mjs · GAME",
    "s": "/api/event",
-   "tip": "<p>Accepts a <code>game</code> event only if <code>g</code> matches the <code>GAME</code> regex: <code>start|share|again:percurso</code>, <code>finish:percurso[-5|10|15|20|mais]</code> and <code>step:p-temas|p-cartas|p-duelos|p-iniciativa|p-linhas|p-dossie|p-final|p-boletim</code> (one per chapter, no answers); otherwise 204 and nothing stored.</p>",
+   "tip": "<p>Accepts a <code>game</code> event only if <code>g</code> matches the <code>GAME</code> regex: <code>start|share|again:percurso</code>, <code>finish:percurso[-5|10|15|20|mais]</code> and <code>step:p-temas|p-queres|p-cartas|p-linhas|p-dossie|p-final|p-boletim</code> (one per chapter, no answers; the regex in <code>worker/lib.mjs</code> must list <code>p-queres</code>); otherwise 204 and nothing stored.</p>",
    "src": "worker/lib.mjs:19"
   },
   {
@@ -496,8 +496,8 @@ const FLOW = {
    "lane": "fun",
    "row": 9,
    "t": "P · journey state (browser memory)",
-   "s": "answers, duels, marks, finalists",
-   "tip": "<p>Answers, duels, red lines and final answers live only in this object, in the page. Only the cards and final answers also go to the voting record in this browser (<code>via: percurso</code>), never sent. Only the step name and the game name leave the browser.</p>",
+   "s": "answers, bill duels, marks, finalists",
+   "tip": "<p>Answers, bill duels, red lines and final answers live only in this object, in the page. Only the cards and final answers also go to the voting record in this browser (<code>via: percurso</code>), never sent. Only the step name and the game name leave the browser.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:30",
    "chip": "browser"
   }
@@ -529,10 +529,18 @@ const FLOW = {
   ],
   [
    "themes",
-   "cards",
+   "queres",
    "p-go · chapter 2",
    {
     "step": 4
+   }
+  ],
+  [
+   "queres",
+   "cards",
+   "p-go · chapter 3",
+   {
+    "step": 5
    }
   ],
   [
@@ -545,16 +553,8 @@ const FLOW = {
   ],
   [
    "s1",
-   "duels",
-   "chapter 3",
-   {
-    "step": 6
-   }
-  ],
-  [
-   "duels",
    "s2",
-   "duels → pooledOf → shortlistOf",
+   "pooledOf → shortlistOf",
    {
     "step": 7
    }

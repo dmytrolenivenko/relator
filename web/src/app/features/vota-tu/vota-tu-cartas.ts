@@ -7,7 +7,7 @@ type Funil = ReturnType<typeof createFunil>;
 
 /* Game 2 · Cartas: swipe ten laws, see which parties pile up with you. */
 export function createCartas(S: Shared, funil: Funil): Game {
-  const { PARTIES, nameOf, colorOf, PICKS, inPick, ALL, byDate, shuffled, POOL_RULE, balanced, pts, scoreOf, rankOf, shortlist, isTie, countsLine, esc, list, separating, recap, dots, ruleBox, rankBox, resetAnim, anim, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, record, sameAnswer, closeNote, splits, bar, toast, render, go } = S;
+  const { endScreen, endButtons, shownLine, UNITS, GROUPS_OF, ptsSum, nameOf, colorOf, PICKS, inPick, ALL, byDate, shuffled, POOL_RULE, balanced, pts, scoreOf, rankOf, shortlist, isTie, countsLine, esc, list, separating, recap, dots, ruleBox, rankBox, resetAnim, anim, swipeCard, swipeButtons, bindSwipe, flipIn, backFace, saveCad, record, sameAnswer, closeNote, splits, bar, toast, render, go } = S;
 
   type KStep = 'decks' | 'play' | 'hand';
   interface KState { step: KStep; deck: string | null; cards: Law[]; i: number; ans: Answered[]; rev: boolean; justRev: boolean; dbl: boolean; joker: number; tb: Tb | null }
@@ -38,9 +38,9 @@ export function createCartas(S: Shared, funil: Funil): Game {
       const sc = scoreOf(K.ans), r = rankOf(K.ans), lead = r[0].pct;
       const leaders = lead === null ? [] : r.filter(x => x.pct === lead).map(x => x.p);
             const last = K.step === 'play' && K.rev ? K.ans[K.i] : null;
-      const plus = (p: string) => { if (!last || last.a === 'skip') return ''; const v = pts(last.a, last.law.pos[p]); return v ? `<span class="plus">+${v * (last.double ? 2 : 1)}</span>` : ''; };
+      const plus = (p: string) => { if (!last || last.a === 'skip') return ''; const v = ptsSum(last.a, last.law.pos[p])?.s ?? 0; return v ? `<span class="plus">+${v * (last.double ? 2 : 1)}</span>` : ''; };
       return `<div class="piles"><div class="piles-h"><span>Acordo contigo</span><b>${!leaders.length || !showLead ? 'Desliza a primeira carta' : leaders.length <= 2 ? `À frente: ${leaders.map(esc).join(' e ')}` : `Empate: ${leaders.length} partidos`}</b></div>
-        <div class="prow">${PARTIES.map(p => `<div class="pile ${leaders.includes(p) && leaders.length <= 2 ? 'lead' : ''}" title="${esc(nameOf(p))}">${plus(p)}<span class="v">${sc[p].pct === null ? '—' : sc[p].pct + '%'}</span>
+        <div class="prow">${UNITS.map(p => `<div class="pile ${leaders.includes(p) && leaders.length <= 2 ? 'lead' : ''}" title="${esc(nameOf(p))}">${plus(p)}<span class="v">${shownLine(sc[p])}</span>
           <div class="pst"><i ${anim('k' + p, { height: (sc[p].pct ?? 0) + '%', '--c': colorOf(p) })}></i></div><b>${esc(p)}</b></div>`).join('')}</div>
         ${K.step !== 'play' || K.i === 0 ? '<p class="piles-f">Percentagem dos pontos possíveis: votou como tu = 2, abstenção de um dos lados = 1, ao contrário = 0.</p>' : ''}</div>`;
     },
@@ -51,11 +51,11 @@ export function createCartas(S: Shared, funil: Funil): Game {
     play(): string {
       const law = K.cards[K.i], n = K.cards.length, a = K.ans[K.i];
       const isTb = K.tb && K.tb.law === law, deck = DECKS.find(dk => dk.id === K.deck)?.name ?? '';
-      return `<div class="scr mesa"><aside class="ml"><span class="mini-deck" aria-hidden="true"><i></i><i></i><i>${n - K.i}</i></span><b>${esc(deck)}</b><span class="small">${isTb ? 'Mais uma carta' : `Carta ${K.i + 1} de ${n}`}</span><span class="small">Joker: ${K.dbl ? 'usado nesta carta' : K.joker ? '1 por usar' : 'gasto'}</span></aside><div class="mc">${isTb && K.tb ? `<p class="tb-k">Carta de desempate</p><p class="small muted">${list(K.tb.parties)} estavam empatados a ${K.tb.pct}% no limite da mão (o 5.º lugar). Esta lei divide-os. Conta como as outras.</p>` : ''}<div class="q-top"><b>${isTb ? 'Mais uma carta' : `${K.i + 1} de ${n}`}</b>${dots(n, K.i, K.rev)}</div>
+      return `<div class="scr mesa"><aside class="ml"><span class="mini-deck" aria-hidden="true"><i></i><i></i><i>${n - K.i}</i></span><b>${esc(deck)}</b><span class="small">${isTb && K.tb ? `Carta de desempate · ${K.tb.parties.length} partidos empatados` : `Carta ${K.i + 1} de ${n}`}</span><span class="small">Joker: ${K.dbl ? 'usado nesta carta' : K.joker ? '1 por usar' : 'gasto'}</span></aside><div class="mc">${isTb && K.tb ? `<p class="tb-k">Carta de desempate</p><p class="small muted">${list(K.tb.parties)} estavam empatados a ${K.tb.pct}% no limite da mão (o 5.º lugar). Esta lei divide-os. Conta como as outras.</p>` : ''}<div class="q-top"><b>${isTb ? 'Mais uma carta' : `${K.i + 1} de ${n}`}</b>${dots(n, K.i, K.rev)}</div>
         ${swipeCard(law, { rev: K.rev, justRev: K.justRev, back: K.rev ? backFace(law, a) : '', last: K.i + 1 >= n, x2: K.dbl })}
         ${K.rev ? `<button class="btn primary wide" data-act="next">${K.i + 1 < n ? 'Próxima carta' : 'Ver a tua mão'}</button>` :
           `${swipeButtons()}<div class="ans-row"><button class="link" data-act="ans" data-arg="skip">Não sei</button>
-           <button class="joker" data-act="dbl" aria-pressed="${K.dbl}" ${!K.joker && !K.dbl ? 'disabled' : ''}>Joker: conta a dobrar${K.dbl ? ' · usado nesta' : K.joker ? ' · 1' : ' · gasto'}</button></div><p class="small muted">Joker: a resposta a esta carta conta a dobrar. Só um por baralho.</p>`}
+           <button class="joker" data-act="dbl" aria-pressed="${K.dbl}" ${!K.joker && !K.dbl ? 'disabled' : ''}>Joker: conta a dobrar${K.dbl ? ' · usado nesta' : K.joker ? ' · 1' : ' · gasto'}</button></div>${K.i === 0 || K.dbl ? '<p class="small muted">Joker: a resposta a esta carta conta a dobrar. Só um por baralho.</p>' : ''}`}
         </div><aside class="mr">${this.piles()}</aside></div>`;
     },
     hand(): string {
@@ -63,13 +63,17 @@ export function createCartas(S: Shared, funil: Funil): Game {
       if (counted < 5) return `<div class="scr"><div class="dec"><h2>Ainda não dá para uma mão</h2><p class="dec-next">Só ${counted} cartas com concordo ou discordo. Precisamos de pelo menos 5 para a mão dizer alguma coisa.</p>
         <button class="btn primary wide" data-act="restart">Outro baralho</button>${ruleBox(RULE_K)}</div></div>`;
       const s = shortlist(K.ans), top = [...s.top, ...s.tied], sc = scoreOf(K.ans), said = K.ans.filter(x => x.a !== 'skip');
-      const facts = (p: string) => `${said.filter(x => x.law.pos[p] === 'F').length} a favor · ${said.filter(x => x.law.pos[p] === 'A').length} abst. · ${said.filter(x => x.law.pos[p] === 'C').length} contra nestas ${said.length}`;
-      return `<div class="scr"><div class="dec"><p class="dec-k">Isto decidiu</p><h2 style="font-size:28px">A tua mão</h2>
-        <p class="note">${(() => { const said = K.ans.filter(x => x.a !== 'skip' && has(x.law.pos[top[0]])); const same = said.filter(x => pts(x.a, x.law.pos[top[0]]) === 2).length, opp = said.filter(x => pts(x.a, x.law.pos[top[0]]) === 0).length; return `${esc(top[0])} votou como tu em ${same} de ${said.length} cartas e ao contrário em ${opp}.`; })()}</p>
-        <ul class="hand-list">${top.map((p, k) => `<li style="--c:${colorOf(p)};--w:${sc[p].pct ?? 0}%;--k:${k}"><b>${esc(p)}</b><span class="nm">${esc(nameOf(p))}</span><span class="pc2">${sc[p].pct}%</span><span class="hb"><i></i></span><small>${facts(p)}</small></li>`).join('')}</ul>
-        ${isTie(s) ? `<p class="note">Empatados a ${s.pct}%: ${list(s.tied)}. Entram todos.</p>` : ''}
-        ${sameAnswer(K.ans)}${closeNote(K.ans, top)}${countsLine(K.ans, [], K.tb ? ' A última foi a carta de desempate.' : '')}
-        ${top.length > 1 ? separating(K.ans, top[0], top[1], true) : ''}${recap()}<div class="endbtns"><button class="btn primary wide" data-act="share">Partilhar o jogo</button><button class="btn wide" data-act="toFunil">Jogar outro jogo: leva esta mão ao Funil</button><button class="btn wide" data-act="restart">Jogar outra vez</button></div>${rankBox(K.ans, top, 'Todas as pilhas')}${ruleBox(RULE_K + ' ' + POOL_RULE)}</div></div>${this.piles()}`;
+      const facts = (p: string) => GROUPS_OF(p).map(g => `${GROUPS_OF(p).length > 1 ? `${g}: ` : ''}${said.filter(x => x.law.pos[g] === 'F').length} a favor · ${said.filter(x => x.law.pos[g] === 'A').length} abst. · ${said.filter(x => x.law.pos[g] === 'C').length} contra nestas ${said.length}`).join(' | ');
+      const lead = (() => { const sd = K.ans.filter(x => x.a !== 'skip' && has(x.law.pos[top[0]])); const same = sd.filter(x => pts(x.a, x.law.pos[top[0]]) === 2).length, opp = sd.filter(x => pts(x.a, x.law.pos[top[0]]) === 0).length; return `${esc(top[0])} votou como tu em ${same} de ${sd.length} cartas e ao contrário em ${opp}.`; })();
+      const flat = sameAnswer(K.ans);
+      const hand = `<ul class="hand-list">${top.map((p, k) => `<li style="--c:${colorOf(p)};--w:${sc[p].pct ?? 0}%;--k:${k}"><b>${esc(p)}</b><span class="nm">${esc(nameOf(p))}</span><span class="pc2">${shownLine(sc[p])}</span><span class="hb"><i></i></span><small>${facts(p)}</small></li>`).join('')}</ul>`;
+      return `<div class="scr">${endScreen({
+        sentence: `<p class="dec-k">Isto decidiu</p><h2 style="font-size:28px">${flat ? 'Sem mão: deste a mesma resposta a tudo' : `A tua mão: as ${top.length} que mais votaram como tu`}</h2>${flat ? '' : `<p class="dec-next"><b>${list(top)}</b></p>`}`,
+        picture: flat ? '' : hand,
+        why: flat ? flat : `<p class="note">${lead}</p>`,
+        buttons: endButtons({ act: 'toFunil', label: 'Jogar outro jogo: leva esta mão ao Funil' }, 'restart'),
+        more: `${flat ? hand : ''}${isTie(s) ? `<p class="note">Empatados a ${s.pct}%: ${list(s.tied)}. Entram todos.</p>` : ''}${closeNote(K.ans, top)}${countsLine(K.ans, [], K.tb ? ' A última foi a carta de desempate.' : '')}${top.length > 1 ? separating(K.ans, top[0], top[1], true) : ''}${recap()}${rankBox(K.ans, top, 'Todas as pilhas')}${ruleBox(RULE_K + ' ' + POOL_RULE)}`
+      })}</div>${this.piles()}`;
     },
     view(): string {
       const step = K.step === 'decks' ? 'Baralhos' : K.step === 'play' ? DECKS.find(dk => dk.id === K.deck)?.name ?? '' : 'A tua mão';

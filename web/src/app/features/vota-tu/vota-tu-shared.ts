@@ -15,11 +15,31 @@ import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota
  */
 export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string) => void = () => { /* no counting */ }, sink?: RegistoSink) {
   /** The reader's answers go to the voting record (not "não sei"); the party positions travel with them so the seat can be worked out later from the record alone. */
+  /* The laws answered in this browser tab (sessionStorage, wiped with «O meu registo» › Apagar tudo): every game deals them last, so no law comes twice in one sitting. */
+  const SEEN_KEY = 'relator.votaTu.seen';
+  const SEEN = new Set<string>();
+  try { for (const id of JSON.parse(sessionStorage.getItem(SEEN_KEY) ?? '[]') as unknown[]) if (typeof id === 'string') SEEN.add(id); } catch { /* blocked or unreadable: nothing seen */ }
+  const markSeen = (ids: string[]): void => { for (const id of ids) SEEN.add(id); try { sessionStorage.setItem(SEEN_KEY, JSON.stringify([...SEEN])); } catch { /* blocked: kept for this visit only */ } };
   const record = (answers: Answered[], via: string): void => {
-    const items = answers.filter(x => x.a !== 'skip').map(x => ({ id: x.law.id, a: x.a as string, pos: x.law.pos }));
+    markSeen(answers.map(x => x.law.id));
+    const items = answers.filter(x => x.a !== 'skip').map(x => ({ id: x.law.id, a: x.a as string, pos: Object.fromEntries(PARTIES.map(p => [p, x.law.pos[p] ?? null])) }));
     if (items.length) sink?.record(items, via);
   };
   const PARTIES = d.parties;
+  /** What the games rank and give places to: one unit per candidacy (AD once), not per group. `PARTIES` stays the groups: evidence (a vote) is by group, places are by candidacy. */
+  const UNITS_ALL: string[] = d.units?.length ? [...d.units] : [...d.parties];
+  const GROUPS_OF = (u: string): string[] => d.unitGroups?.[u] ?? [u];
+  /** Who the reader chose to compare («Quem queres comparar?»): all by default, at least 2. Kept for this tab only. UNITS is changed in place so every game sees it. */
+  const FIELD_KEY = 'relator.votaTu.campo';
+  /** The unit a saved code belongs to (an older caderneta kept groups: PSD and CDS-PP both read as AD). */
+  const unitOf = (c: string): string => UNITS_ALL.find(u => u === c || GROUPS_OF(u).includes(c)) ?? c;
+  /** The candidacy that forms the Government (candidaturas.json), or null without the file. A Government bill counts for it. */
+  const GOV_UNIT: string | null = d.cands?.find(c => c.government)?.code ?? null;
+  const UNITS: string[] = [...UNITS_ALL];
+  const applyField = (codes: string[] | null): void => { const ok = codes?.filter(c => UNITS_ALL.includes(c)) ?? []; UNITS.length = 0; UNITS.push(...(ok.length >= 2 ? UNITS_ALL.filter(u => ok.includes(u)) : UNITS_ALL)); };
+  try { const raw = JSON.parse(sessionStorage.getItem(FIELD_KEY) ?? 'null') as unknown; if (Array.isArray(raw)) applyField(raw.filter((x): x is string => typeof x === 'string')); } catch { /* blocked or unreadable: everyone */ }
+  const setField = (codes: string[] | null): void => { applyField(codes); try { if (UNITS.length === UNITS_ALL.length) sessionStorage.removeItem(FIELD_KEY); else sessionStorage.setItem(FIELD_KEY, JSON.stringify(UNITS)); } catch { /* blocked: kept for this visit only */ } };
+  const fieldIsAll = (): boolean => UNITS.length === UNITS_ALL.length;
   const nameOf = (p: string): string => p === 'Governo' ? 'Governo' : d.names[p] ?? p;
   const colorOf = (p: string): string => partyColor(p);
   const SEATS = d.seats;
@@ -56,7 +76,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   /* Round 1 of the Funil is blind: neutral colours, no names, shuffled each game (party colours are recognisable, and red means "contra"). */
   const NEUTRAL = ['#046A38', '#8FB9A1', '#E6C200', '#56625B', '#C9D1CC', '#2C5E47', '#B39A5A', '#0F3D2A', '#6E9C84', '#9AA59F'];
   const shuffled = <T>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-  const neutralMap = (): Record<string, string> => { const c = shuffled(NEUTRAL); return Object.fromEntries(PARTIES.map((p, i) => [p, c[i % c.length]])); };
+  const neutralMap = (): Record<string, string> => { const c = shuffled(NEUTRAL); return Object.fromEntries([...new Set([...PARTIES, ...UNITS_ALL])].map((p, i) => [p, c[i % c.length]])); };
 
   /** "Íman": you are the dot in the middle; three neutral dots drift in, the rest drift away and fade. Neutral colours on purpose: no party is shown as closer. */
   function imanPic(): string {
@@ -74,36 +94,11 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
 
   const timers: number[] = [];
   const later = (fn: () => void, ms: number): void => { timers.push(window.setTimeout(fn, ms)); };
-  const POOL_RULE = 'Como se escolhem as leis: alternam uma rejeitada e uma aprovada, uma por autor sempre que possível. Primeiro dos teus temas (no Funil, um de cada vez), depois de outros temas, que vêm assinaladas; as mais recentes primeiro. Duas leis do mesmo tema votadas no mesmo dia não aparecem juntas, se houver alternativa. ' + POOL_SCOPE;
+  const POOL_RULE = 'Como se escolhem as leis: alternam uma rejeitada e uma aprovada, uma por autor sempre que possível. Primeiro dos teus temas (no Funil, um de cada vez), depois de outros temas, que vêm assinaladas. Duas leis do mesmo tema votadas no mesmo dia não aparecem juntas, se houver alternativa. ' +
+    'As leis são escolhidas para que cada candidatura tenha votado a favor em cerca de metade e contra na outra metade: dizer sim a tudo, ou não a tudo, não aproxima ninguém. ' + `Votos verificados a ${d.verified ? d.verified.split('-').reverse().join('/') : '—'}. ` + 'Nas primeiras 6 cartas não entram leis de interesse muito local (uma terra que passa a vila, uma freguesia nova, o estatuto de uma ordem profissional). ' + POOL_SCOPE;
   /** Published picking rule: alternate rejected / approved, one law per author while possible, your themes first. */
   function balanced(cands: Law[], n: number, isMine: (l: Law) => boolean, extra?: ((l: Law) => boolean) | null, authorFirst?: boolean): Law[] {
-    const out: Law[] = [], authors = new Set<string>(), ok = extra || (() => true);
-    const list = [...cands].sort(byDate);
-    for (let k = 0; k < n; k++) {
-      const want = k % 2 === 0 ? 'Rejeitado' : 'Aprovado';
-      const tiers: ((c: Law) => boolean)[] = authorFirst ? [
-        c => isMine(c) && c.res === want && !authors.has(c.auth),
-        c => c.res === want && !authors.has(c.auth),
-        c => isMine(c) && !authors.has(c.auth),
-        c => !authors.has(c.auth),
-        c => isMine(c) && c.res === want,
-        () => true
-      ] : [
-        c => isMine(c) && c.res === want && !authors.has(c.auth),
-        c => isMine(c) && c.res === want,
-        c => c.res === want && !authors.has(c.auth),
-        c => c.res === want,
-        c => isMine(c) && !authors.has(c.auth),
-        c => !authors.has(c.auth),
-        () => true
-      ];
-      let pick: Law | undefined;
-      const twin = (c: Law) => out.some(o => o.theme === c.theme && o.date === c.date);
-      for (const strict of [true, false]) { for (const t of tiers) { pick = list.find(c => !out.includes(c) && ok(c) && (!strict || !twin(c)) && t(c)); if (pick) break; } if (pick) break; }
-      if (!pick) break;
-      out.push(pick); authors.add(pick.auth);
-    }
-    return out;
+    return scoring.balancedDeck({ byDate, cands: d.cands }, scoring.unseenFirst(cands, SEEN, n), n, isMine, extra, authorFirst);
   }
   /** "Isto afeta-te?": three situations that only change the ORDER of the cards (never stored, never sent, never remove a card). Pick keys as inPick() reads them. */
   const LIFE: Record<string, { label: string; picks: string[] }> = {
@@ -120,39 +115,24 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   function nextCard(o: { themes: string[]; used: Set<string>; played: Law[]; close: string[]; want: 'Aprovado' | 'Rejeitado'; life: string[] }): Law | null {
     const authors = new Set(o.played.map(l => l.auth));
     const twin = (c: Law) => o.played.some(p => p.theme === c.theme && p.date === c.date);
-    const c = ALL.filter(l => !o.used.has(l.id));
+    const c = scoring.unseenFirst(ALL.filter(l => !o.used.has(l.id)), SEEN, 1);
     const pool = c.some(l => !twin(l)) ? c.filter(l => !twin(l)) : c;
-    const key = (l: Law) => [inPicks(o.themes, l) ? 1 : 0, scoring.spread(l, o.close), l.res === o.want ? 1 : 0, authors.has(l.auth) ? 0 : 1, lifeRank(o.life, l)];
+    const bal = scoring.balanceOf(o.played, d.cands);
+    const key = (l: Law) => [inPicks(o.themes, l) ? 1 : 0, scoring.dividesTwoTwo(l) ? 1 : 0, -Math.round(1000 * scoring.balanceCost(l, bal, d.cands)), scoring.spread(l, o.close), l.res === o.want ? 1 : 0, authors.has(l.auth) ? 0 : 1, lifeRank(o.life, l)];
     pool.sort((a, b) => { const ka = key(a), kb = key(b); for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return kb[i] - ka[i]; return byDate(a, b); });
     return pool[0] ?? null;
   }
   const ADAPT_RULE = 'A partir da 4.ª carta, a próxima lei é a que mais divide os partidos que estão mais perto de ti nesse momento (os 5 primeiros e os empatados com o 5.º), primeiro entre as dos teus temas, mantendo a alternância aprovada/rejeitada e um autor diferente sempre que possível; depois conta o que marcaste em «Isto afeta-te?»; em empate, a mais recente.';
   /** The Funil's 8 cards: your themes take turns (so a run of recent votes on one theme cannot crowd out the others), alternating rejected / approved, no two laws of one committee voted the same day. `themes` are pick keys. */
   function dealCards(themes: string[], n: number, life: string[] = []): Law[] {
-    if (!themes.length) return [];
-    const out: Law[] = [], authors = new Set<string>(), list = [...ALL].sort((a, b) => lifeRank(life, b) - lifeRank(life, a) || byDate(a, b));
-    const mine = (c: Law) => inPicks(themes, c);
-    for (let k = 0; k < n; k++) {
-      const th = themes[(k + Math.floor(k / themes.length)) % themes.length], want = k % 2 === 0 ? 'Rejeitado' : 'Aprovado';
-      const twin = (c: Law) => out.some(o => o.theme === c.theme && o.date === c.date), inTh = (c: Law) => inPick(th, c);
-      const tiers: ((c: Law) => boolean)[] = [
-        c => inTh(c) && c.res === want && !authors.has(c.auth), c => inTh(c) && !authors.has(c.auth), c => inTh(c) && c.res === want, inTh,
-        c => mine(c) && c.res === want && !authors.has(c.auth), c => mine(c) && !authors.has(c.auth), mine
-      ];
-      let pick: Law | undefined;
-      for (const strict of [true, false]) { for (const t of tiers) { pick = list.find(c => !out.includes(c) && (!strict || !twin(c)) && t(c)); if (pick) break; } if (pick) break; }
-      if (!pick) break;
-      out.push(pick); authors.add(pick.auth);
-    }
-    if (out.length < n) out.push(...balanced(ALL.filter(l => !out.includes(l)), n - out.length, mine));
-    return out;
+    return scoring.dealFunnelDeck({ byDate, cands: d.cands, all: scoring.unseenFirst(ALL, SEEN, n), lifeRank, inPick, inPicks }, themes, n, life);
   }
   // The scoring rules live in scoring.ts (pure, tested); these keep the names every game already uses.
   const pts = scoring.pts;
-  const scoreOf = (answers: Answered[]): Record<string, Score> => scoring.scoreOf(PARTIES, answers);
-  const rankOf = (answers: Answered[]) => scoring.rankOf(PARTIES, answers);
+  const scoreOf = (answers: Answered[]): Record<string, Score> => scoring.scoreOf(UNITS, answers);
+  const rankOf = (answers: Answered[]) => scoring.rankOf(UNITS, answers);
   const FUNNEL = scoring.FUNNEL;
-  const shortlist = (answers: Answered[]) => scoring.shortlist(PARTIES, answers);
+  const shortlist = (answers: Answered[]) => scoring.shortlist(UNITS, answers);
   const isTie = (s: { top: string[]; tied: string[] }) => scoring.isTie(s);
   const RULE_SCORE = 'Concordo = a favor, Abstenho-me = abstenção, Discordo = contra. Mesma posição que tu = 2 pontos; abstenção de um dos lados = 1; um a favor e o outro contra = 0. Percentagem = pontos a dividir pelo máximo. «Não sei» não conta, nem as leis em que o partido não tem uma posição clara no registo da votação. Entram no funil os 5 partidos com maior percentagem, mais os empatados com o 5.º; se o empate deixar mais de 5, aparecem até 2 cartas de desempate (leis que dividem os empatados).';
   /** "Disseste concordo a 8 de 10" + each party's own counts in those same laws. */
@@ -165,10 +145,10 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     if (!parties.length) return head;
     // A small table: party, how close to you, and its own votes on those same laws (one row on PC, two lines on a phone).
     const rows = [...parties].sort((a, b) => (sc[b].pct ?? -1) - (sc[a].pct ?? -1)).map(p => {
-      const fa = said.filter(x => x.law.pos[p] === 'F').length, ab = said.filter(x => x.law.pos[p] === 'A').length, co = said.filter(x => x.law.pos[p] === 'C').length, v = sc[p].pct;
+      const v = sc[p].pct;
       return `<div class="ft-r" style="--pc:${colorOf(p)}"><span class="ft-p"><b>${esc(p)}</b><small>${esc(nameOf(p))}</small></span>
-        <span class="ft-m"><span class="ft-bar"><i style="width:${v ?? 0}%"></i></span><b>${v === null ? '—' : v + '%'}</b></span>
-        <span class="ft-c"><span>${fa} a favor</span><span class="ab">${ab} abst.</span><span>${co} contra</span></span></div>`;
+        <span class="ft-m"><span class="ft-bar"><i style="width:${v ?? 0}%"></i></span><b>${scoring.shownLine(sc[p])}</b></span>
+        <span class="ft-c">${GROUPS_OF(p).map(g => { const c = (k: string) => said.filter(x => x.law.pos[g] === k).length; return `<span>${GROUPS_OF(p).length > 1 ? `<b>${esc(g)}</b> ` : ''}${c('F')} a favor</span><span class="ab">${c('A')} abst.</span><span>${c('C')} contra</span>`; }).join('')}</span></div>`;
     }).join('');
     return `<div class="ftab">${head}<div class="ft-h"><span>Partido</span><span>Perto de ti</span><span>Votou nestas ${n}</span></div>${rows}</div>`;
   }
@@ -185,8 +165,8 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const shortTheme = (id: string) => (themeOf(id)?.name ?? '').replace(/^Comissão d[ae]s? /, '');
   const pc = (law: Law, p: string, dim: boolean) =>
     `<div class="pc ${dim ? 'dim' : ''}"><b>${esc(p)}</b><i class="p-${posKey(law.pos[p])}"></i><span>${POS_SHORT[posKey(law.pos[p])]}</span></div>`;
-  const finGrid = (law: Law, ps: string[]) => `<div class="pos">${ps.map(p => pc(law, p, false)).join('')}</div>`;
-  const posGrid = (law: Law, hl?: string[]) => `<div class="pos">${PARTIES.map(p => pc(law, p, !!hl && hl.length > 0 && !hl.includes(p))).join('')}</div>`;
+  const finGrid = (law: Law, ps: string[]) => `<div class="pos">${ps.flatMap(GROUPS_OF).map(p => pc(law, p, false)).join('')}</div>`;
+  const posGrid = (law: Law, hl?: string[]) => `<div class="pos">${PARTIES.map(p => pc(law, p, !!hl && hl.length > 0 && !hl.flatMap(GROUPS_OF).includes(p))).join('')}</div>`;
   const lawNotes = (l: Law) => { const t = [l.phase, l.note].filter(Boolean).map(x => `<span class="lnote">${esc(x)}</span>`).join(''); return t ? `<details class="lnote-d"><summary>Nota oficial desta votação</summary>${t}</details>` : ''; };
   /** The (up to 3) cards where two parties voted differently, biggest gap in points first: your answer, then each one's official vote. */
   function separating(ans: Answered[], a: string, b: string, open = false): string {
@@ -197,12 +177,12 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     return `<details class="rule more" data-keep="sep" ${open ? 'open' : ''}><summary>O que separa ${esc(a)} de ${esc(b)}</summary>${rows.map(({ x }) => `<div class="rl"><span class="rl-t">«${esc(x.law.title.trim())}» · disseste <b>${ANS_LABEL[x.a]}</b></span>${posLine(x.law, [a, b])}${srcOf(x.law)}</div>`).join('')}</details>`;
   }
   /** Inline official positions: "BE a favor · PAN contra". */
-  const posLine = (law: Law, ps: string[]) => `<span class="pl">${ps.map(p => `<span><i class="p-${posKey(law.pos[p])}"></i><b>${esc(p)}</b> ${POS_SHORT[posKey(law.pos[p])]}</span>`).join('')}</span>`;
+  const posLine = (law: Law, ps: string[]) => `<span class="pl">${ps.flatMap(GROUPS_OF).map(p => `<span><i class="p-${posKey(law.pos[p])}"></i><b>${esc(p)}</b> ${POS_SHORT[posKey(law.pos[p])]}</span>`).join('')}</span>`;
   /** Plain counts across the games played on this device: how many of the games each party appears in. No ranking, no score. */
   const recap = (): string => {
     const sets = [CAD.funilP, CAD.cartasP, CAD.cegasP].filter(Array.isArray) as string[][];
     if (sets.length < 2) return '';
-    const cnt = PARTIES.map(p => [p, sets.filter(l => l.includes(p)).length] as const).filter(([, c]) => c >= 2).sort((x, y) => y[1] - x[1]);
+    const cnt = UNITS_ALL.map(p => [p, sets.filter(l => l.some(c => unitOf(c) === p)).length] as const).filter(([, c]) => c >= 2).sort((x, y) => y[1] - x[1]);
     return cnt.length ? `<p class="note">Nos teus ${sets.length} jogos: ${cnt.map(([p, c]) => `${esc(p)} em ${c}`).join(' · ')}.</p>` : '';
   };
   const srcOf = (law: Law) => `<a class="src" href="${esc(law.link)}" target="_blank" rel="noopener">Ler a iniciativa ↗</a>`;
@@ -216,8 +196,8 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     const ps = text.split(/(?<=[.;:?]) (?=[A-ZÀ-Ú«])/).map(t => `<p>${esc(t)}</p>`);
     return `<details class="rule"><summary>Regra</summary>${ps.slice(0, 3).join('')}${ps.length > 3 ? `<details class="rule more"><summary>Ver o resto da regra</summary>${ps.slice(3).join('')}</details>` : ''}</details>`;
   };
-  const rankBox = (answers: Answered[], keep: string[], label?: string) => `<details class="rule"><summary>${label || `Ver os ${PARTIES.length}`}</summary><ol class="rank">${rankOf(answers).map(x =>
-    `<li class="${keep.includes(x.p) ? '' : 'out'}">${chip(x.p)}<span class="tr"><span style="width:${x.pct ?? 0}%"></span></span><span class="v">${x.pct === null ? '—' : x.pct + '%'}</span></li>`).join('')}</ol></details>`;
+  const rankBox = (answers: Answered[], keep: string[], label?: string) => `<details class="rule"><summary>${label || `Ver os ${UNITS.length}`}</summary><ol class="rank">${rankOf(answers).map(x =>
+    `<li class="${keep.includes(x.p) ? '' : 'out'}">${chip(x.p)}<span class="tr"><span style="width:${x.pct ?? 0}%"></span></span><span class="v">${scoring.shownLine(x)}</span></li>`).join('')}</ol></details>`;
 
   /* Animate between renders: an element starts from its previous inline styles, then moves to the new ones. */
   const animState = { prev: {} as Record<string, Record<string, string>> };
@@ -391,6 +371,8 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     return '<p>Ainda sem resumo.</p>';
   }
   function whatIsIt(law: Law, reveal = false): string {
+    // Loaded and nothing to show (no description, not too long): no fold at all, never «Ainda sem resumo.».
+    if (RES.has(law.iniId) && !RES.get(law.iniId)?.sentences?.length && !RES.get(law.iniId)?.tooLong) return '';
     return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>Ver descrição completa</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
   }
   /** A fold was opened: load the summary once, then fill that fold's body in place (no re-render of the card). */
@@ -439,6 +421,16 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   };
   const splits = (l: Law, ps: string[]) => ps.every(p => has(l.pos[p])) && new Set(ps.map(p => l.pos[p])).size > 1;
 
+  /**
+   * One end-screen skeleton for every game (F6). Top to bottom: the sentence (what the game says), the picture, «Porquê» (open, a few lines),
+   * the three end buttons in one column, and everything else folded under one «Mais». `more` keeps each game's own blocks in their own order.
+   */
+  const endScreen = (o: { sentence: string; picture?: string; why?: string; buttons: string; more?: string; cls?: string }): string =>
+    `<div class="dec endscr ${o.cls ?? ''}">${o.sentence}${o.picture ?? ''}${o.why ? `<details class="rule why" data-keep="why" open><summary>Porquê</summary>${o.why}</details>` : ''}${o.buttons}${o.more ? `<details class="rule more-end" data-keep="mais"><summary>Mais</summary>${o.more}</details>` : ''}</div>`;
+  /** The three end buttons, always in this order and in one column: Partilhar o jogo, Jogar outro jogo, Jogar outra vez. */
+  const endButtons = (other: { act: string; label: string; disabled?: boolean }, again: string): string =>
+    `<div class="endbtns"><button class="btn primary wide" data-act="share">Partilhar o jogo</button><button class="btn wide" data-act="${other.act}" ${other.disabled ? 'disabled' : ''}>${other.label}</button><button class="btn wide" data-act="${again}">Jogar outra vez</button></div>`;
+
   /* The top bar of a game, and the short message (toast) shown after sharing. */
   const ui = { toast: '' };
   const bar = (name: string, step: string, left = 'Jogos', restart = true) => `<div class="sbar"><button class="link" data-act="home">${esc(left)}</button><span class="step">${name}${step ? ' · ' + step : ''}</span>${restart ? '<button class="link" data-act="restart">Recomeçar</button>' : ''}</div>`;
@@ -448,7 +440,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;
