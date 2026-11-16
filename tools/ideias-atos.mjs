@@ -32,7 +32,13 @@ export const OUTCOME = {
   'Em especialidade': 'curso',
   'Aprovada em votação final global': 'curso',
   'Na votação final global': 'curso',
-  'No Presidente da República': 'curso'
+  'No Presidente da República': 'curso',
+  // Labels tools/lib/stages.mjs can give a bill that has passed but is not yet in the Diário da República. All «Em curso».
+  'A aguardar publicação': 'curso',
+  'Promulgada': 'curso',
+  'Vetada pelo Presidente': 'curso',
+  'Aprovada na generalidade': 'curso',
+  'Aprovada na nova votação do decreto': 'curso'
 };
 export const RULE = 'Todos os projetos e propostas de lei da legislatura, um por linha, com os autores como o ficheiro oficial os dá. «Virou lei» = publicada no Diário da República; «Rejeitada» = rejeitada na generalidade ou na votação final global; «Em curso» = qualquer outra fase. Projetos de resolução ficam de fora. Os votos repetidos (duplicateOf) não contam duas vezes.';
 

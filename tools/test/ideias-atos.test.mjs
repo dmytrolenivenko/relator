@@ -32,6 +32,33 @@ test('actsFrom: each known stage gets its outcome; an unknown stage stops the ru
   assert.throws(() => actsFrom([rec({ stage: { label: 'Caducada' } })]), /Caducada/);
 });
 
+test('actsFrom: a bill that passed and awaits publication is «em curso», not a stop (the 16 Nov 2026 failure)', () => {
+  for (const label of ['A aguardar publicação', 'Promulgada', 'Vetada pelo Presidente', 'Aprovada na generalidade', 'Aprovada na nova votação do decreto']) {
+    const [a] = actsFrom([rec({ stage: { label } })]);
+    assert.equal(a.outcome, 'curso', label);
+  }
+  // Still refused on purpose: these need the owner's decision on where they belong.
+  for (const label of ['Retirada', 'Não admitida', 'Caducou com o fim da legislatura']) {
+    assert.throws(() => actsFrom([rec({ stage: { label } })]), new RegExp(label));
+  }
+});
+
+test('actsFrom: every label stageOf gives a voted bill is placed in OUTCOME (or ends in a way refused on purpose)', async () => {
+  const { stageOf } = await import('../lib/stages.mjs');
+  const ev = (Fase, DataFase, resultado) => ({ Fase, DataFase, Votacao: resultado ? [{ id: Fase + DataFase, resultado }] : [] });
+  const bills = [
+    [ev('Votação na generalidade', '2026-01-01', 'Aprovado')],
+    [ev('Votação final global', '2026-01-01', 'Aprovado')],
+    [ev('Votação final global', '2026-01-01', 'Aprovado'), ev('Envio para promulgação', '2026-02-01')],
+    [ev('Votação final global', '2026-01-01', 'Aprovado'), ev('Publicação - Decreto (DR)', '2026-03-01')],
+    [ev('Votação na generalidade', '2026-01-01', 'Rejeitado')]
+  ];
+  for (const IniEventos of bills) {
+    const s = stageOf({ IniDescTipo: 'Projeto de Lei', IniEventos });
+    assert.ok(OUTCOME[s.label], `stages.mjs gives «${s.label}» (${IniEventos.map(e => e.Fase).join(' > ')}) but OUTCOME does not place it`);
+  }
+});
+
 test('actsFrom: newest first, then by id; a row without a date or title is left out', () => {
   const acts = actsFrom([
     rec({ iniId: '5', dates: { entrada: '2026-01-01' } }), rec({ iniId: '9', dates: { entrada: '2026-05-01' } }),
