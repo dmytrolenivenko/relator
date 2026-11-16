@@ -2,6 +2,7 @@ import { Position, VotesFile } from '../../core/models/vote.models';
 import { PartiesFile } from '../../core/models/party.models';
 import type { ResumoItem } from '../../core/models/resumos.models';
 import type { PrimeiraCard } from './primeira';
+import type { Candidatura } from './candidaturas';
 
 /** One law vote as the three games use it. Every field is copied from votes.json / parties.json. */
 export interface Law {
@@ -39,6 +40,8 @@ export interface GameTheme { id: string; name: string; count: number; laws: Law[
 
 export interface VotaTuData {
   legislature: string;
+  /** The day the votes were last read from Parliament (votes.json `generatedAt`), as YYYY-MM-DD: the one «Verificado a» date every game prints. */
+  verified: string;
   /** Parties in the official vote line, in the file's order. */
   parties: string[];
   names: Record<string, string>;
@@ -53,13 +56,20 @@ export interface VotaTuData {
   deputies: () => Promise<DeputyLite[]>;
   /** The official questions of «Posso votar?» (primeira-vez.json): fetched the first time that game opens; null when the file is missing or cannot give a round. */
   primeira: () => Promise<PrimeiraCard[] | null>;
+  /** The lists of the last election and the groups each became (candidaturas.json). Empty when the file is missing: every group is then its own candidacy. */
+  cands: Candidatura[];
+  /** What a game ranks and gives places to: one code per candidacy (AD once), in the seat order of the first group of each; the groups when there is no candidaturas file. */
+  units: string[];
+  /** The groups inside each unit (AD: PSD, CDS-PP; PS: PS). */
+  unitGroups: Record<string, string[]>;
 }
 
 /** Published with the games: which votes are in the pool. */
 export const POOL_SCOPE =
   'Entram as leis desta legislatura votadas na primeira votação (a votação na generalidade) e aprovadas ou rejeitadas, ' +
   'com autor identificado (um grupo parlamentar ou o Governo) e com a posição dos partidos registada. Votações repetidas contam uma vez. ' +
-  'Ficam de fora as leis sobre as Regiões Autónomas (Açores e Madeira), que só dizem respeito a parte do país.';
+  'Ficam de fora as leis sobre as Regiões Autónomas (Açores e Madeira), que só dizem respeito a parte do país. ' +
+  'Só entram leis com um texto curto que se perceba sem ir ler a lei.';
 
 /**
  * The pool rule: a law voted on in generalidade (first vote), decided, with an identified author, the parties' positions
@@ -75,11 +85,24 @@ export function isPoolLaw(v: VotesFile['votes'][number]): boolean {
 /** A law about the Autonomous Regions (its title says so). Case-sensitive on Madeira: «madeira ardida» is timber, not the island. */
 export const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b/;
 
+/**
+ * The joined position of a candidacy of several groups: the groups' positions in order joined by «|» («F|F», «F|C»), so that both always count;
+ * the one position when only one group has one; null when none has one. Added to a law's `pos` under the candidacy's code (AD); evidence stays by group.
+ */
+function withUnits(pos: Record<string, Position | null>, cands: Candidatura[]): Record<string, Position | null> {
+  for (const c of cands) {
+    if (c.groups.length < 2) continue;
+    const v = c.groups.map(g => pos[g]).filter((x): x is Position => x === 'F' || x === 'A' || x === 'C');
+    pos[c.code] = !v.length ? null : v.length === 1 ? v[0] : v.join('|') as Position;
+  }
+  return pos;
+}
+
 const official = (u: string | null | undefined): string =>
   u && /^https:\/\//.test(u) ? u : 'https://www.parlamento.pt/ActividadeParlamentar/Paginas/IniciativasLegislativas.aspx';
 
 /** Builds the pool from the site's own files. Same files, same pool, for every visitor. */
-export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: () => string | null, resumo: VotaTuData['resumo'] = async () => null, deputies: VotaTuData['deputies'] = async () => [], primeira: VotaTuData['primeira'] = async () => null): VotaTuData {
+export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: () => string | null, resumo: VotaTuData['resumo'] = async () => null, deputies: VotaTuData['deputies'] = async () => [], primeira: VotaTuData['primeira'] = async () => null, playable: ((law: Law) => boolean) | null = null, cands: Candidatura[] = []): VotaTuData {
   const codes = votes.parties;
   const names: Record<string, string> = {};
   const seats: Record<string, number> = {};
@@ -104,7 +127,7 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
       theme: v.theme.id as string,
       note: v.description?.value ?? null,
       phase: v.phaseNote?.value ?? null,
-      pos: Object.fromEntries(codes.map(p => [p, positions[p] ?? null])),
+      pos: withUnits(Object.fromEntries(codes.map(p => [p, positions[p] ?? null])), cands),
       link: official(v.links.official),
       iniId: v.iniId,
       stage: v.stage?.label ?? '',
@@ -120,5 +143,12 @@ export function buildVotaTuData(votes: VotesFile, parties: PartiesFile, gloss: (
     .sort((a, b) => b.count - a.count);
 
   // Only laws whose committee is in the themes list (so every law has a theme name to show).
-  return { legislature: votes.legislature, parties: codes, names, seats, themes, all: themes.flatMap(t => t.laws), gloss, resumo, deputies, primeira };
+  const units: string[] = [], unitGroups: Record<string, string[]> = {};
+  for (const g of codes) {
+    const c = cands.find(x => x.groups.includes(g));
+    const u = c ? c.code : g;
+    if (!unitGroups[u]) { unitGroups[u] = c ? c.groups.filter(x => codes.includes(x)) : [g]; units.push(u); }
+  }
+  for (const u of units) if (unitGroups[u].length > 1) { names[u] = unitGroups[u].join(' e '); seats[u] = unitGroups[u].reduce((n, g) => n + (seats[g] ?? 0), 0); }
+  return { legislature: votes.legislature, verified: (votes.generatedAt ?? '').slice(0, 10), parties: codes, names, seats, themes, all: themes.flatMap(t => t.laws), gloss, resumo, deputies, primeira, cands, units, unitGroups };
 }

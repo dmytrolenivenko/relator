@@ -65,6 +65,12 @@ test('game: a well-formed g is stored in the fourth blob', async () => {
   assert.equal(e.points[0].blobs[3], 'start:percurso');
 });
 
+test('game: the Diz e faz events are stored (start, finish, share, again)', async () => {
+  const e = env();
+  for (const g of ['start:diz', 'finish:diz', 'share:diz', 'again:diz']) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu/diz-e-faz', g }), e);
+  assert.deepEqual(e.points.map(x => x.blobs[3]), ['start:diz', 'finish:diz', 'share:diz', 'again:diz']);
+});
+
 test('game: a malformed g is dropped', async () => {
   const e = env();
   for (const g of ['start', 'start:PS', 'score:80', 'x'.repeat(40)]) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
@@ -88,10 +94,10 @@ test('game: «Posso votar?» (primeira) counts start, finish, share and again, a
   assert.equal(e.points.length, 4);
 });
 
-test('game: «O teu percurso» counts its eight chapters by name, and nothing that could carry an answer', async () => {
-  const e = env(), ok = ['temas', 'cartas', 'duelos', 'iniciativa', 'linhas', 'dossie', 'final', 'boletim'].map(c => 'step:p-' + c);
+test('game: «O teu percurso» counts its seven chapters by name, and nothing that could carry an answer', async () => {
+  const e = env(), ok = ['temas', 'queres', 'cartas', 'linhas', 'dossie', 'final', 'boletim'].map(c => 'step:p-' + c);
   for (const g of [...ok, 'start:percurso', 'finish:percurso-15', 'share:percurso', 'again:percurso']) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
-  assert.equal(e.points.length, 12);
+  assert.equal(e.points.length, 11);
   for (const g of ['step:p-PS', 'step:p-boletim-PS', 'step:p-', 'step:p-x', 'finish:percurso-PS']) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
-  assert.equal(e.points.length, 12);
+  assert.equal(e.points.length, 11);
 });

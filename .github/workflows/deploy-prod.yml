@@ -199,6 +199,38 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      # TEST (Gemini): the explanations of every law EXCEPT the 525 of Vota tu, which are done apart with a stronger model (write → check → fix), 300 calls a run (the free tier is said to allow about 250 a day; the run records the call at which Gemini refuses), to compare with the Claude pilot. After the
+      # deploy and with continue-on-error: it can never hold back or fail the release. Nothing goes to the site; the work stays in
+      # tools/explicacoes-gemini/ (state.json + one file per law), committed below so the next day carries on from it.
+      - name: '8b/10 · Explanations with Gemini (test, 300 calls a run)'
+        id: expl
+        if: ${{ !cancelled() && steps.deploy.outcome == 'success' }}
+        continue-on-error: true
+        run: |
+          command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+          node tools/explicacoes.mjs run
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VP_EXPL_MAX_CALLS: '300'
+          VP_EXPL_MINUTES: '40'
+
+      - name: '8c/10 · Commit the explanations work to release'
+        if: ${{ !cancelled() && steps.expl.outcome != 'skipped' }}
+        continue-on-error: true
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A tools/explicacoes-gemini
+          if git diff --cached --quiet; then
+            echo 'No new explanations.'
+          else
+            git commit -m "explicacoes: Gemini test run $(date -u +%Y-%m-%d)"
+            git pull --rebase --autostash "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" release
+            git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:release
+          fi
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       # Data published with a flag (gathered by tools/run.mjs into .data-flags.md): one open issue while
       # there are any (GitHub emails the owner), updated only when the list changes, closed when it is empty.
       - name: '9/10 · Report flagged data (GitHub issue)'

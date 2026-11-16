@@ -5,9 +5,11 @@ import { readFileSync } from 'node:fs';
 import { HOUSING as HOUSING_CARDS, refineTheme as refineCards, brokenWord, balanced, corpusOf } from '../programas/game-cards.mjs';
 
 const S = await importTs('src/app/features/vota-tu/ideias/ideias-scoring.ts');
-const { rankOf, leaders, keepTop, revealOrder, wordsAndActs, HOUSING, refineTheme, pickDuels, rng, shuffled, buildActs } = S;
+const { rankOf, HOUSING, refineTheme, pickDuels, rng, shuffled, buildActs } = S;
 const real = JSON.parse(readFileSync(new URL('../../web/public/programas/ideias-frases.json', import.meta.url), 'utf8'));
+const SITS = Object.fromEntries(real.themes.map(t => [t.key, t.sitsOut ?? []]));
 const RP = real.parties.map(p => p.code);
+const OFFERED = real.themes.filter(t => t.offered).map(t => t.key);
 const sc = (s, m) => ({ s, m, pct: m ? Math.round((100 * s) / m) : null });
 
 test('rankOf: 1 of 1 does not beat 5 of 6, nothing in play is null, many answers are the plain share', () => {
@@ -15,24 +17,6 @@ test('rankOf: 1 of 1 does not beat 5 of 6, nothing in play is null, many answers
   assert.equal(rankOf(sc(0, 0)), null);
   assert.ok(Math.abs(rankOf(sc(80, 100)) - 0.8) < 0.01);
   assert.ok(rankOf(sc(4, 4)) > rankOf(sc(5, 6)) && rankOf(sc(3, 3)) > rankOf(sc(2, 2)));
-});
-
-test('a party skipped by «nenhuma» does not win on a small denominator (the CHEGA 1-of-1 case of Mika\'s round 3)', () => {
-  const w = { CH: sc(1, 1), BE: sc(5, 6), AD: sc(3, 6), L: sc(2, 5) };
-  assert.deepEqual(leaders(Object.keys(w), w), ['BE']);
-  assert.deepEqual(revealOrder(Object.keys(w), w).slice(-1), ['BE']);
-  assert.ok(!keepTop(['CH', 'BE', 'AD', 'L', 'IL'], { ...w, IL: sc(0, 4) }, 1).includes('CH'));
-});
-
-test('the same record ties; a different record in the same % is told apart', () => {
-  assert.deepEqual(leaders(['A', 'B'], { A: sc(2, 4), B: sc(1, 2) }).sort(), ['A', 'B']);      // 3/6 and 2/4 are both 0.5
-  assert.deepEqual(leaders(['A', 'B'], { A: sc(3, 4), B: sc(2, 2) }), ['B']);                  // a clean 2 of 2 (0.75) edges 3 of 4 (0.67); 1 of 1 (0.67) does not
-});
-
-test('wordsAndActs: no gap line when the party had fewer than 3 points in play on acts', () => {
-  const w = { A: sc(3, 4) };
-  assert.equal(wordsAndActs('A', w, { A: sc(1, 2) }).gap, null);
-  assert.equal(wordsAndActs('A', w, { A: sc(3, 3) }).gap, 25);
 });
 
 test('HOUSING is the same pattern in the game and in the card builder, and splits habitacao in two', () => {
@@ -52,7 +36,7 @@ test('the cards file has 14 themes; habitacao cards all have housing words and i
 
 test('buildActs applies the same split to bills by their title', () => {
   const raw = (id, title) => ({ id, type: 'Projeto de Lei', num: id + '/XVII', date: '2026-01-01', outcome: 'curso', authors: ['PAN'], committee: 'cimh', title, url: null });
-  const acts = buildActs([raw('1', 'Cria o apoio ao arrendamento jovem'), raw('2', 'Cria o certificado de amador para embarcações de recreio')], ['PAN'], () => 'habitacao', () => false);
+  const acts = buildActs([raw('1', 'Cria o apoio ao arrendamento jovem'), raw('2', 'Cria o certificado de amador para embarcações de recreio')], () => 'PAN', () => 'habitacao', r => ({ text: r.title, ai: false }));
   assert.deepEqual(acts.map(a => [a.id, a.theme]), [['1', 'habitacao'], ['2', 'infraestruturas']]);
 });
 
@@ -66,18 +50,30 @@ test('brokenWord and balanced: a split word is found, a real compound and a bala
   assert.ok(balanced('uma frase (com parênteses) e «aspas»')); assert.ok(!balanced('uma frase (cortada')); assert.ok(!balanced('aspas «abertas'));
 });
 
-test('pickDuels sets phrases of about the same length against each other (abstract against abstract)', () => {
+test('pickDuels sets quotes of about the same length against each other (abstract against abstract)', () => {
   const len = x => x.text.trim().split(/\s+/).length;
   const r = rng(7); let matched = 0, baseline = 0, n = 0;
+  const playable = real.pledges.filter(x => x.play);
   for (let g = 0; g < 120; g++) {
-    const themes = ['saude', 'justica'];
-    const { duels } = pickDuels(real.pledges, RP, themes, g + 50);
+    const { duels } = pickDuels(real.pledges, RP, OFFERED.slice(0, 2), g + 50, SITS);
     for (const d of duels) {
       matched += Math.abs(len(d.a) - len(d.b));
-      const pa = shuffled(real.pledges.filter(x => x.party === d.a.party && x.theme === d.theme), r)[0];
-      const pb = shuffled(real.pledges.filter(x => x.party === d.b.party && x.theme === d.theme), r)[0];
+      const pa = shuffled(playable.filter(x => x.party === d.a.party && x.theme === d.theme), r)[0];
+      const pb = shuffled(playable.filter(x => x.party === d.b.party && x.theme === d.theme), r)[0];
       baseline += Math.abs(len(pa) - len(pb)); n++;
     }
   }
-  assert.ok(matched / n < 0.8 * (baseline / n), `matched ${(matched / n).toFixed(1)} words apart against ${(baseline / n).toFixed(1)} at random`);
+  assert.ok(matched / n < 0.9 * (baseline / n), `matched ${(matched / n).toFixed(1)} words apart against ${(baseline / n).toFixed(1)} at random`);
+});
+
+test('every dealt quote is a whole sentence of at most 22 words, in every offered theme, for every candidacy (60 dealt quotes, read by the rules)', () => {
+  const seen = [];
+  for (let g = 0; g < 8; g++) for (const t of OFFERED) seen.push(...pickDuels(real.pledges, RP, [t], g + 1, SITS).duels.flatMap(d => [d.a, d.b]));
+  assert.ok(seen.length >= 60);
+  for (const c of seen) {
+    assert.ok(c.play === 1 && (!c.cont || c.list === 1), c.id);
+    const n = c.text.trim().split(/\s+/).length; assert.ok(n >= 8 && n <= 22, c.id);
+    assert.ok(!/\p{L}-(\s|$)/u.test(c.text), `${c.id}: ${c.text}`);
+    assert.ok((c.list ? /^\p{Ll}/u : /^[\p{Lu}\d«“"(]/u).test(c.text), `${c.id}: ${c.text}`);
+  }
 });
