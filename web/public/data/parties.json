@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-15T12:31:20.947Z",
+  "generatedAt": "2026-11-16T11:09:18.654Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
@@ -27,7 +27,7 @@
       "id": "ar-base:a2ffe2f4d113",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=8ULsNEq%2bn16URsISBt780MpTeMHQAw7kGVD0GruapODozf7xsqninUrFnpxLWCYU5feYPy64TPDsci6QeoAakCAqns21k8MgSEqCwcTjVQ1P5WGoE1dojhFKwY4GBGMcnHApwOr5muv2snzGGlOZPvzyvjfNMP7G4qg%2b80f1Qt0iJlrZoqtw9CFOFCqN7LGN9q6SlM4kkFM%2b%2ba60tdmNJl4WFkTYw%2boIou%2fBDuihGZsBFCr5bSg%2bKOFk1sVirCaWTNY%2fVhViNuS%2fMLFgBhw3xmV6ZNDN5bUjplGuJJlNA3BUHxlub%2bCm6EJ1jicT%2fRaXZlEAr6lHxH1UTtIinBteSj1LNLtR1DYJZL4%2f%2bedGF3uFsGQZw%2bp2d2SpLM87hxQR3kJ9xHds%2blja1L78JWQlKg%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=ES2lqajP05dK11qEluVysLoqRN5n2I2VBLdn5ZeKGhLPasWn%2fhzzRDY3BRai%2fDGb1%2bmHih0bxIYYZDQ8ORIuBZKIOfIg0R3kDZp%2b1JljIyY%2fWgF1RAxJlvAjyCer4p959M8NZVu1QiNm0VRdcgSVYhpZbOWp%2fwD6IwsQ4PMQQXb0TSZyElWEQ8PM%2bVqUH3XWsp9o3zIGV6P2KtZGW1OjL1QU8YIRT7%2fWQm5FnG%2bBJy%2bwVZkb6S%2b50xpdSvwIdabk%2bvvH7NJE%2fX5GNm5redC3TBK4cN1j7ryAHQ8n48ZgwFxAkuNlEoc5%2bWZH4d8wJhuUlZhMiMTWV2Gg7arv60yJnBaYzzlxMlZNOj%2f2w9v7PSEo2Uum7JD5u4zSiR8VmoZJ7DeBLXR4vA7OoQRv59Dg7w%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -35,13 +35,13 @@
       "copy": "data/raw/a2ffe2f4d113-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "a2ffe2f4d113edea920661ee6826f0d4512b52902bbd8d896dd658dab20ffa98",
-      "fetchedAt": "2026-11-15T12:30:49.952Z"
+      "fetchedAt": "2026-11-16T11:09:12.374Z"
     },
     {
       "id": "ar-orgaos:65b1c30078e7",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=TEyURSeeuvqjT9yApDoJfT6A5Y5phjeyf%2bUlVstEzCUv2WjoZEaVVhDJrS2MlV8IVCYETiQlJjldP13TTtbFf%2fq%2fW0eKg%2b2W46DgjFQ1JfOwkqRibjNp3UkMsP%2fAM8gmcciIyIiDs0l8nahlm3R820Up39Qw3q1SbdDWLyrZDPACcgexTuykmWD%2bdRorIYqq%2fL%2fsrTJj5Dm%2f4XgK7ZPI0zbK3Geo5OzQTNZVzmvpHvgOJiAZgdnDQZ9fSK3K7PJDV9FzBtRjF2c02Rt5A7BYg9oKGe72cQd3G9gzdGuofaVZarFplVq8Rxeq%2foMMgHbShOeZukK%2fsoMDXq8OPdAxZcpWf8H%2fU%2bWnE7ohJGFvtvAJNV%2f9%2ftNJ3DtijOEg67TcuwuWUEZaUHfUApdpTaWnaVhIqbtuRdwRD4HbBIcufoA%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=XXcAo9u64%2fs%2fFWNg4Pyqhb4Tf%2bG4A%2b9c0xii4wyF6%2fnmNCmHFPvqx%2fESw6064FRDTpvsLMO2E4cF24lo4khW5Nk3UVVKEFrFtBbDVds5sQWSHnxd54jDf2STH7diYMz9niobxe%2fQ44Czmbi5wmduH1cfLlxfVUI1g5fqKBG9Kv1jSBYYA8NQvIanryjjGO1EXlc739loGmFiZWiQHYA8CEqQGaxgY9mCOp8kILTDZWeUuxJro44mpcdaPRSf%2fmTG5wINUwePgJ%2fHKn3wbFRZNUdbVUKjlMc1ydSv3W5WCWuUrHz5JYjtWbQa8sPuV6O8BJXtw7avAfRMFmZq2RMhgOfD6YpKOV3%2f8kVt0gSWsJxA5GbzpmCnYZZFcw7QxIKLtmpeYdc2VihX6TQoWqj57vYWuFx05qLJfeZWRjP%2fb682jwXQ0GZJ8exjfvy1k1Rt&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -49,7 +49,7 @@
       "copy": "data/raw/65b1c30078e7-OrgaoComposicaoXVII_json.txt",
       "bytes": 5331535,
       "sha256": "65b1c30078e71da9a03222a92204205141668a0f04770c9c7e1403739bd166fa",
-      "fetchedAt": "2026-11-15T12:30:57.770Z"
+      "fetchedAt": "2026-11-16T11:09:18.564Z"
     }
   ],
   "parties": [
