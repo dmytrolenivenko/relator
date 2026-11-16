@@ -872,6 +872,8 @@ repeats the previous act's verb · measured ≤ 15 min and ≤ 75 taps.
 
 ## 10. Diz e faz
 
+> **Built 16-11-2026 (phase 3, branch `jogos-base`), all of 10.1 and 10.2:** `vota-tu-diz.ts`, `ideias/ideias-scoring.ts`, `game-cards.mjs` (quote rules), route `/vota-tu/diz-e-faz`. Docs row 1.44. Open: the playtesters (§15), the final-gate screenshots (G3) and the owner's read of the strings; only 4 of the 14 themes pass the «at least 6 per candidacy» rule (the PCP is the limit), see 1.44.
+
 Branch `diz-e-faz-palco`. Files: `features/vota-tu/ideias/` (`ideias.component.ts/.html/.css`, `ideias-scoring.ts`),
 `tools/programas/game-cards.mjs`, `tools/test/ideias-*.test.mjs`, `game-cards.test.mjs`.
 

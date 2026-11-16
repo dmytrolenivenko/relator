@@ -44,3 +44,8 @@ test('nothing stored in resumos.json calls a summary «manual»', () => {
   // Every prompt version an entry points at is published word for word: the Acompanhar page shows it.
   for (const [id, e] of Object.entries(resumos.items)) if (e.promptVersion) assert.ok(resumos.prompts[e.promptVersion], `${id}: prompt ${e.promptVersion} is not in prompts`);
 });
+
+test('the short texts are there: at least 500 laws carry a cardText (the field cannot vanish unnoticed again)', () => {
+  const n = Object.values(resumos.items).filter(e => typeof e.cardText === 'string' && e.cardText.trim()).length;
+  assert.ok(n >= 500, `only ${n} items carry a cardText (525 expected): a merge or a refresh dropped them`);
+});

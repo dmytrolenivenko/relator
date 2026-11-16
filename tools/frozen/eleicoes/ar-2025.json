@@ -1,0 +1,30 @@
+{
+  "_note": "Legislativas 18-05-2025: the lists that were on the ballot and which parliamentary groups each one became. Kept by hand, once per election (same status as tools/frozen/programas): nothing here is typed from memory, every name below is printed in the official map saved next to this file. tools/candidaturas.mjs reads it, checks it against parties.json and votes.json, and writes web/public/data/candidaturas.json.",
+  "election": "2025-05-18",
+  "source": {
+    "name": "Mapa Oficial n.º 2-A/2025, de 31 de maio (Diário da República, 1.ª série, n.º 104-A): resultado da eleição e deputados eleitos para a Assembleia da República",
+    "url": "https://files.diariodarepublica.pt/1s/2025/05/104a00/0000200016.pdf",
+    "copy": "tools/frozen/eleicoes/ar-2025-mapa-oficial-DR-104A.pdf",
+    "sha256": "d2657706009d77fa00889381a7887c9aacc568472c6985732d0251b22e293d6b",
+    "fetchedAt": "2026-11-16"
+  },
+  "government": {
+    "name": "XXV Governo Constitucional (tomou posse a 5 de junho de 2025)",
+    "url": "https://www.portugal.gov.pt/pt/gc25/governo",
+    "candidacy": "AD",
+    "checkedAt": "2026-11-16"
+  },
+  "candidaturas": [
+    { "code": "AD", "ballotCode": "PPD/PSD.CDS-PP", "ballotName": "AD — COLIGAÇÃO PSD/CDS", "ballotNameBy": { "Açores": "PSD/CDS/PPM" }, "groups": ["PSD", "CDS-PP"], "programme": "AD",
+      "note": "No círculo dos Açores a coligação concorreu como PPD/PSD.CDS-PP.PPM («PSD/CDS/PPM»), 3 mandatos; o mapa oficial dá-lhe esse nome." },
+    { "code": "CH", "ballotCode": "CH", "ballotName": "CHEGA", "groups": ["CH"], "programme": "CH" },
+    { "code": "PS", "ballotCode": "PS", "ballotName": "Partido Socialista", "groups": ["PS"], "programme": "PS" },
+    { "code": "IL", "ballotCode": "IL", "ballotName": "Iniciativa Liberal", "groups": ["IL"], "programme": "IL" },
+    { "code": "L", "ballotCode": "L", "ballotName": "LIVRE", "groups": ["L"], "programme": "L" },
+    { "code": "PCP", "ballotCode": "PCP-PEV", "ballotName": "CDU — Coligação Democrática Unitária", "groups": ["PCP"], "programme": "PCP",
+      "note": "Concorreu como CDU (PCP-PEV); o PEV não elegeu deputados." },
+    { "code": "BE", "ballotCode": "B.E.", "ballotName": "Bloco de Esquerda", "groups": ["BE"], "programme": "BE" },
+    { "code": "PAN", "ballotCode": "PAN", "ballotName": "PESSOAS — ANIMAIS — NATUREZA", "groups": ["PAN"], "programme": "PAN" },
+    { "code": "JPP", "ballotCode": "JPP", "ballotName": "Juntos Pelo Povo", "groups": ["JPP"], "programme": null }
+  ]
+}

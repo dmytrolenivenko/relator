@@ -8,12 +8,17 @@ import type { Position } from '../../core/models/vote.models';
 import type { Law } from './vota-tu-data';
 
 const has = (v: Position | null | undefined): v is 'F' | 'A' | 'C' => v === 'F' || v === 'A' || v === 'C';
+/** The one position of a unit on a law: a group's own, or a candidacy's when its groups agree («F|F» is «F»); null when they differ or there is none (a candidacy is one place, its split votes are no position). */
+export const one = (v: Position | string | null | undefined): 'F' | 'A' | 'C' | null => { if (typeof v === 'string' && v.includes('|')) { const s = new Set(v.split('|')); return s.size === 1 ? one([...s][0]) : null; } return has(v as Position) ? (v as 'F' | 'A' | 'C') : null; };
 
 /** How many proposals of each party the dossier shows, how many the reader must react to, and how many laws two parties need in common to say how often they vote alike. */
 export const SHOWN = 3, MIN_REACT = 2, MIN_COMMON = 5;
 
 export const authorsOf = (l: Law): string[] => l.auth.split(', ');
-export const writtenBy = (l: Law, party: string): boolean => authorsOf(l).includes(party);
+/** The groups of each candidacy, set once by the game (a candidacy that is no key is its own group): a candidacy wrote what any of its groups wrote. */
+let UNIT_GROUPS: Record<string, readonly string[]> = {};
+export const setUnits = (m: Record<string, readonly string[]>): void => { UNIT_GROUPS = m; };
+export const writtenBy = (l: Law, party: string): boolean => { const gs = UNIT_GROUPS[party]; return authorsOf(l).some(a => a === party || (gs?.includes(a) ?? false)); };
 
 /** What became of a law: it became law (published), it fell (rejected on its first vote or later), or it is still on its way. */
 export type Outcome = 'lei' | 'caiu' | 'curso';
@@ -27,7 +32,7 @@ export const proposedBy = (laws: Law[], party: string, mine: (l: Law) => boolean
 
 /** Laws written by others that the party voted against, that `mine` keeps, newest first. */
 export const votedAgainst = (laws: Law[], party: string, mine: (l: Law) => boolean): Law[] =>
-  laws.filter(l => !writtenBy(l, party) && l.pos[party] === 'C' && mine(l)).sort(newest);
+  laws.filter(l => !writtenBy(l, party) && one(l.pos[party]) === 'C' && mine(l)).sort(newest);
 
 /** Up to n laws that show the spread: the newest of each outcome in turn (law, fell, on its way), then the newest left. */
 export function spreadPick(laws: Law[], n: number): Law[] {
@@ -44,7 +49,7 @@ export function tally(laws: Law[]): Record<Outcome, number> {
 }
 
 /** The parties that voted against a law (the ones that wrote it do not count), in the given order. */
-export const againstIt = (l: Law, parties: string[]): string[] => parties.filter(p => l.pos[p] === 'C' && !writtenBy(l, p));
+export const againstIt = (l: Law, parties: string[]): string[] => parties.filter(p => one(l.pos[p]) === 'C' && !writtenBy(l, p));
 
 /** A proposal in the dossier; `other` = it is from a theme the reader did not pick (shown only when the party wrote too little in the picked ones). */
 export interface Item { law: Law; other: boolean }
@@ -59,8 +64,8 @@ export function proposalsFor(laws: Law[], party: string, mine: (l: Law) => boole
 
 /** How often two parties took the same position on the laws `mine` keeps (both must have one). pct is null without enough laws in common. */
 export function sameVote(laws: Law[], a: string, b: string, mine: (l: Law) => boolean): { pct: number | null; n: number } {
-  const c = laws.filter(l => mine(l) && has(l.pos[a]) && has(l.pos[b]));
-  return { n: c.length, pct: c.length >= MIN_COMMON ? Math.round(100 * c.filter(l => l.pos[a] === l.pos[b]).length / c.length) : null };
+  const c = laws.filter(l => mine(l) && one(l.pos[a]) && one(l.pos[b]));
+  return { n: c.length, pct: c.length >= MIN_COMMON ? Math.round(100 * c.filter(l => one(l.pos[a]) === one(l.pos[b])).length / c.length) : null };
 }
 
 /** Who the party votes with most (`close`) and least (`far`) in the reader's themes, ties by file order. */
@@ -73,8 +78,8 @@ export function companyOf(laws: Law[], party: string, parties: string[], mine: (
 
 /** The Government's proposals the party took a position on, and how many of them it voted for. */
 export function governoSupport(laws: Law[], party: string, mine: (l: Law) => boolean): { n: number; yes: number } {
-  const g = laws.filter(l => authorsOf(l).includes('Governo') && mine(l) && has(l.pos[party]));
-  return { n: g.length, yes: g.filter(l => l.pos[party] === 'F').length };
+  const g = laws.filter(l => authorsOf(l).includes('Governo') && mine(l) && one(l.pos[party]));
+  return { n: g.length, yes: g.filter(l => one(l.pos[party]) === 'F').length };
 }
 
 /** The reader's reactions to proposals ('y' = convence-me, 'n' = não me convence), counted for the proposals of one party. */
@@ -121,14 +126,15 @@ export function afterInitiative(alive: string[], counts: Record<string, number>,
 export interface Share { s: number; m: number; pct: number | null }
 /**
  * «Quer o que tu queres»: for each party, how many of its own proposals the reader wanted, out of those answered (a co-written
- * proposal counts for every author that is a party). The Government's bills count for nobody: they are the Government's.
+ * proposal counts for every author that is a party). The Government's bills count for the groups in `govGroups` (the candidacy that forms it), or for nobody when none is given.
  */
-export function wantOf(laws: Law[], reactions: Record<string, 'y' | 'n'>, parties: string[]): Record<string, Share> {
+export function wantOf(laws: Law[], reactions: Record<string, 'y' | 'n'>, parties: string[], govGroups: readonly string[] = []): Record<string, Share> {
   const r: Record<string, Share> = Object.fromEntries(parties.map(p => [p, { s: 0, m: 0, pct: null }]));
   for (const l of laws) {
     const v = reactions[l.id];
     if (!v) continue;
-    for (const a of authorsOf(l)) { const x = r[a]; if (!x) continue; x.m++; if (v === 'y') x.s++; }
+    // «Governo» is the candidacy that forms the Government (plan R5): its bills count for that candidacy's groups.
+    for (const a of authorsOf(l).flatMap(x => x === 'Governo' ? govGroups : [x])) { const x = r[a]; if (!x) continue; x.m++; if (v === 'y') x.s++; }
   }
   for (const p of parties) { const x = r[p]; x.pct = x.m ? Math.round(100 * x.s / x.m) : null; }
   return r;

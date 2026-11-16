@@ -8,6 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const MIN_WORDS = 8, MAX_WORDS = 35, MIN_PER_THEME = 5;
+/** «Diz e faz» (plan «Máscaras Fora» §10.1): a quote that may be dealt in a duel is a whole sentence of at most this many words, and a theme is offered only when every candidacy keeps this many. */
+export const PLAY_MAX_WORDS = 22, PLAY_MIN_PER_THEME = 6;
+/** Rule D: a theme is offered when this many of the 8 candidacies have PLAY_MIN_PER_THEME dealable quotes in it; a thinner one sits out that theme's duels. */
+export const PLAY_MIN_CANDIDACIES = 5;
 
 /** The card rules, in the order they are applied; each is also pinned by tools/test/game-cards.test.mjs. */
 export const CARD_RULES = [
@@ -17,6 +21,7 @@ export const CARD_RULES = [
   'Sem palavras partidas pela extração do PDF («pú-blicos») nem parênteses ou aspas por fechar: a frase tem de se ler.',
   'Uma frase que começa a meio de uma lista aparece com «…» à frente: continua palavra por palavra, e os pontos dizem que é o meio de uma lista. Vale para todos os partidos.',
   'Um só tema por frase: a que tem dois vai para aquele em que o partido tem menos frases, e nunca sai duas vezes.',
+  `Para o duelo do jogo («Diz e faz»): só frases inteiras (que não começam a meio de uma lista), de ${MIN_WORDS} a ${PLAY_MAX_WORDS} palavras, que se percebem sem o parágrafo à volta (nenhuma começa por «Estes», «Esta medida», «Os mesmos», «Para isso», «Neste sentido»…, nem por um gerúndio solto), que acabam inteiras e sem palavra partida pelo PDF («propi-»). Um item de lista que se lê sozinho (abre por um nome ou por um infinitivo, nunca por «assim», «bem como», «com», «para»…) também entra, com «…» à frente e palavra por palavra. Um tema só é oferecido se pelo menos ${PLAY_MIN_CANDIDACIES} das 8 candidaturas ficarem com ${PLAY_MIN_PER_THEME} frases nele; a que ficar com menos não joga esse tema e não perde por isso.`,
   'A comissão de «Infraestruturas e habitação» dá dois temas do jogo: «Habitação» (frases com palavras de casa, renda, arrendamento, solo, construção…) e «Transportes e infraestruturas» (o resto), para quem escolhe habitação não levar portos e aeroportos.'
 ];
 
@@ -52,10 +57,21 @@ export function corpusOf(frozen) {
   }
   return { plain, hyph };
 }
-/** A word the PDF extraction split with a hyphen: its two halves joined are a word written elsewhere, and the hyphenated form is not (a real compound is). */
+/** Prefixes that really join a word with a hyphen: «ibero-americana» is not a split word. A quote with any other lowercase hyphen token is judged below. */
+const COMBINING = new Set(['ibero', 'israelo', 'luso', 'semi', 'recém', 'sócio', 'étnico', 'científico', 'quasi', 'euro', 'afro', 'anglo', 'franco', 'hispano', 'greco', 'indo', 'sino', 'norte', 'sub', 'inter', 'ex', 'pré', 'pós', 'anti', 'vice', 'auto', 'co', 'não', 'timor']);
+/**
+ * A word the PDF extraction split with a hyphen at the end of a line («cen-tros», «nacio-nal»). Left out of the game when in doubt (leaving a quote out never changes
+ * a word of it): (1) the two halves joined are a common word and the hyphenated form is rare next to it, so a word the PDF splits the same way again and again
+ * is still caught; (2) the joined form is written elsewhere and the hyphenated one at most twice; (3) neither half is a word of its own and the first is no combining prefix
+ * («monu-mento», «congela-mentos»), or the first half is no word at all, not even a combining prefix («submari-nas»). A real compound («bem-estar», «traduz-se») has a word on at least one side and no common joined form.
+ */
 export function brokenWord(text, corpus) {
-  for (const w of text.match(/\p{Ll}{2,}-\p{Ll}{2,}/gu) ?? []) {
-    if ((corpus.plain.get(w.replace('-', '')) ?? 0) >= 3 && (corpus.hyph.get(w) ?? 0) <= 2) return true;
+  const word = x => (corpus.plain.get(x) ?? 0) > 0;
+  for (const t of text.match(/\p{L}{2,}-\p{L}{2,}/gu) ?? []) {
+    const w = t.toLowerCase(), [a, b] = w.split('-'), joined = corpus.plain.get(a + b) ?? 0, hy = corpus.hyph.get(w) ?? 0;
+    if (joined >= 3 && hy <= Math.max(2, joined / 10)) return true;
+    if (joined >= 1 && hy <= 2) return true;
+    if (hy <= 2 && !word(a) && !COMBINING.has(a)) return true;
   }
   return false;
 }
@@ -63,6 +79,101 @@ export function brokenWord(text, corpus) {
 export function balanced(text) {
   const n = (c) => text.split(c).length - 1;
   return n('(') === n(')') && n('«') === n('»') && n('“') === n('”') && n('[') === n(']');
+}
+
+/* ---- «Diz e faz» quote rules (each pinned by tools/test/game-cards.test.mjs) ---- */
+
+const NOT_LETTER = String.raw`(?![\p{L}\d])`;
+const starts = src => new RegExp(src.replace(/\$W/g, NOT_LETTER), 'u');
+/**
+ * A sentence that leans on the one before it: a demonstrative, «os mesmos», «para isso», «neste sentido», a bare connective, a relative
+ * pronoun, a gerund that opens a clause, or a reference back («acima referido»). On its own card it asks «estes quê?». The list was built from the
+ * quotes the testers flagged and from a read of 100 random ones (16 Nov 2026); a quote left out never changes a word of any other.
+ */
+export const NEEDS_PARAGRAPH = [
+  starts(String.raw`^(?:Est[aeo]s?|Ess[aeo]s?|Aquel[aeo]s?|Isto|Isso|Aquilo)$W`),
+  starts(String.raw`^(?:O|A|Os|As)\s+(?:mesm[oa]s?|referid[oa]s?|seus?|suas?)$W`),
+  starts(String.raw`^(?:Para\s+(?:isso|tal|isto|este|esse|o\s+efeito|o\s+mesmo)|Com\s+(?:isto|isso|est[ea]|ess[ea])|Por\s+(?:isso|isto|est[ea]|ess[ea])|Nest[aeo]s?|Ness[aeo]s?|Dest[aeo]s?|Dess[aeo]s?|Disto|Disso|Daí|Naquel\p{L}+|Em\s+consequência|Como\s+tal|No\s+mesmo|Do\s+mesmo|Da\s+mesma)$W`),
+  starts(String.raw`^(?:Também|Contudo|Todavia|Porém|Portanto|Assim|Adicionalmente|Além|Ainda|Igualmente|Entretanto|Depois|Aliás|Ademais|Ou|E|Mas|Pois|Logo|Então|Já|Sempre|Tal|Tais|Quanto|Seguidamente|Finalmente|Por\s+(?:outro|sua|fim|último)|Em\s+(?:contrapartida|alternativa|particular|especial|suma|síntese)|No\s+entanto|Bem\s+como|Assim\s+como)$W`),
+  starts(String.raw`^(?:Que|Cujo|Cuja|Cujos|Cujas|Onde|Qual|Quais|Quem)$W`),
+  // A modal that points back to something said before («Poderá ponderar-se tratamento semelhante…», «Deve ser estudada… formas de os integrar…»).
+  starts(String.raw`^(?:Poderá|Poderão|Pode|Podem|Deverá|Deverão|Devem?\s+ser\s+estudad\p{L}+)$W`),
+  // A bare preposition or a year opens a fragment of a longer sentence («Da gestão de…», «2027, …»).
+  starts(String.raw`^(?:Da|Do|Das|Dos|De|Numa?|Através|Sobre|Entre|Com)$W`),
+  starts(String.raw`^\d{4}[,:]?\s`),
+  starts(String.raw`^(?!Quando$W)\p{Lu}\p{Ll}+(?:ando|endo|indo|ondo)$W`),
+  starts(String.raw`(?<![\p{L}])(?:supra|acima\s+(?:referid|mencionad|citad)\p{L}*|anteriormente\s+(?:referid|mencionad|citad)\p{L}*|referid[oa]s?)$W`)
+];
+export const needsParagraph = text => NEEDS_PARAGRAPH.some(r => r.test(text.trim()));
+
+/** A word the PDF broke at the end of a line and left a hyphen (and often a space) in: «propi-» at the end, «maus- -tratos», «implementa- ção». */
+export const pdfHyphen = text => /\p{L}-$/u.test(text.trim()) || /\p{L}-\s/u.test(text);
+/** A quote the PDF ran into the next measure («… Guerra. 274. Incentivar …»): the number of the next one got in. */
+export const runsOn = text => /[.!?]\s+\d{1,3}\.\s/.test(text);
+/** Words a sentence cannot end on: it was cut. */
+export const OPEN_END = new Set('a o as os um uma uns umas de do da dos das em no na nos nas e ou com para por que ao aos à às pelo pela pelos pelas sobre entre como se ainda mais menos não num numa até sem sob ser seja bem tal cujo estado tenham tinham sejam seja haja houver estejam possa possam deve devem foram sido foi é são'.split(' '));
+/** Ends on a comma, colon, semicolon or dash, or (with no full stop) on a word that needs another after it: the sentence goes on somewhere else. */
+export function danglingEnd(text) {
+  const s = text.trim();
+  if (/[,:;–—-]$/.test(s)) return true;
+  const last = s.split(/\s+/).pop().toLowerCase().replace(/[.!?»”")\]]+$/u, '');
+  if (/[.!?]["»”)]?$/.test(s)) return false;
+  // «garantir que os geossítios»: a verb of wanting, «que», a subject and nothing after it.
+  return OPEN_END.has(last) || /(?:garantir|assegurar|prever|permitir|impor|exigir|promover|determinar|estabelecer)\s+que\s+(?:o|a|os|as|um|uma)\s+\p{L}+$/u.test(s);
+}
+/**
+ * Rule B (16 Nov 2026): a list item (it starts in lowercase: the lead-in of its list is missing and the card shows «…» before it) may be dealt when it
+ * opens like something that stands alone: an article or indefinite («o aumento…», «uma actualização…») or an infinitive («garantir…», «reforçar…») or
+ * a noun made from a verb («reforço», «promoção»). A pronoun that points back («esse», «os seus»), a connective or a preposition («assim», «bem como»,
+ * «com», «para», «de», «em», «que»…), a gerund («garantindo», «sendo», «incluindo») and a participle never open one. Every other dealable-quote rule still applies.
+ */
+export const LIST_ARTICLE = /^(?:o|a|os|as|um|uma|uns|umas)$/u;
+/** The first words that point back or join: never the opening of a list item, whatever follows (the article rule above would let «o mesmo» through). */
+export const LIST_CONNECTOR = /^(?:assim|bem\s+como|e|ou|mas|também|ainda|ou\s+seja|nomeadamente|designadamente|quer|tal\s+como|assim\s+como|com|sem|por|para|de|em|no|na|nos|nas|do|da|dos|das|que|cujo|cuja|cujos|cujas|sendo|incluindo|garantindo|esse|essa|esses|essas|este|esta|estes|estas|aquele|aquela|aqueles|aquelas|isto|isso|aquilo)(?![\p{L}\d])/iu;
+/** Nouns that end like an infinitive («mulher», «valor») and so would pass as one. */
+const NOT_INFINITIVE = new Set('qualquer quaisquer mulhermulheres lugar lugares militar militares particular particulares popular populares regular regulares singular setor setores sector sectores valor valores senhor senhores motor motores calor amor pior melhor maior menor exterior interior superior inferior anterior posterior trabalhador trabalhadores professor professores doutor investidor investidores consumidor consumidores produtor produtores operador operadores condutor condutores agricultor agricultores credor devedor locador locatário mar ar par pares cor cores dor dores alvar colar lar lares suar saber poder dever haver prazer lazer mister caber ser ter ver vir'.split(' '));
+const capitalised = text => { const t = text.trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+/** A list item that points back from the middle («os respetivos procedimentos», «destas entidades») or stops on an adverb («…inteiramente»): its lead-in or its end is elsewhere. */
+export const LIST_POINTS_BACK = /(?<![\p{L}])(?:respet?ivo|respectiv|dest[aeo]s?|dess[aeo]s?|nest[aeo]s?|ness[aeo]s?|aquel\p{L}+|supracitad|referid|mesm[oa]s?)\p{L}*/iu;
+/** «a sua criação», «conferir-lhe»: a possessive or a pronoun that needs the lead-in to say whose or whom. */
+export const LIST_PRONOUN = /(?<![\p{L}])(?:seus?|suas?)(?![\p{L}])|-lhes?(?![\p{L}])/iu;
+export const listPointsBack = text => LIST_POINTS_BACK.test(text) || LIST_PRONOUN.test(text) ||/\p{L}{4,}mente\.?$/u.test(text.trim());
+export function listItemOpens(text) {
+  const t = text.trim(), first = (t.match(/^\p{L}+/u) ?? [''])[0].toLowerCase();
+  if (!first || LIST_CONNECTOR.test(t) || listPointsBack(t)) return false;
+  // «a integrar os nutricionistas…»: a bare «a» before an infinitive is the preposition of a clause, not an article.
+  if (LIST_ARTICLE.test(first)) return !(first === 'a' && /^a\s+\p{L}{4,}(?:ar|er|ir|or)(?![\p{L}])/u.test(t) && !/^a\s+(?:mulher|valor|lugar|setor|sector|senhor)/u.test(t));
+  if (first.length >= 5 && /(?:ar|er|ir|or)$/.test(first) && !NOT_INFINITIVE.has(first)) return true;
+  return /(?:ção|ções|mento|mentos|dade|dades|agem|agens|ância|ências?)$/.test(first);
+}
+
+/**
+ * Why a quote may not be dealt in a «Diz e faz» duel, or null when it may: it starts mid-list, is outside 8 to 22 words, has a PDF hyphen,
+ * runs two measures together, leans on its paragraph or is cut short. In this order; the reason is what the report counts.
+ */
+export function playBlock(text) {
+  const n = words(text), cont = CONTINUES.test(text.trim());
+  if (cont && !listItemOpens(text)) return 'cont';
+  if (n < MIN_WORDS || n > PLAY_MAX_WORDS) return 'length';
+  if (!balanced(text)) return 'unbalanced';
+  if (pdfHyphen(text)) return 'hyphen';
+  if (runsOn(text)) return 'runson';
+  if (needsParagraph(cont ? capitalised(text) : text)) return 'paragraph';
+  if (danglingEnd(text)) return 'cut';
+  return null;
+}
+
+/**
+ * The themes with how many dealable quotes (`play`) the thinnest candidacy keeps in each, and whether the theme is offered: when at least
+ * PLAY_MIN_CANDIDACIES candidacies have PLAY_MIN_PER_THEME (rule D); the thinner ones are `sitsOut` and do not play that theme's duels. (A theme is not offered = not
+ * on the game's cover; its quotes stay in the file for the other screens that read it.)
+ */
+export function offeredThemes(pledges, partyCodes, themes) {
+  return themes.map(t => {
+    const per = Object.fromEntries(partyCodes.map(c => [c, pledges.filter(p => p.party === c && p.theme === t.key && p.play).length]));
+    const min = Math.min(...Object.values(per)), sitsOut = partyCodes.filter(c => per[c] < PLAY_MIN_PER_THEME), playing = partyCodes.length - sitsOut.length;
+    return { ...t, min, playing, sitsOut, offered: playing >= PLAY_MIN_CANDIDACIES, per };
+  });
 }
 
 /** The cards of one frozen party file, with the number dropped by each rule (for the report). */
@@ -75,7 +186,7 @@ export function cardsOf(frozen, themeKeys, everyName = [], corpus = null) {
     const n = words(e.quote);
     if (n < MIN_WORDS || n > MAX_WORDS) { dropped.length++; continue; }
     if (named.test(e.quote)) { dropped.named++; continue; }
-    if (!balanced(e.quote) || (corpus && brokenWord(e.quote, corpus))) { dropped.broken++; continue; }
+    if (!balanced(e.quote) || pdfHyphen(e.quote) || runsOn(e.quote) || (corpus && brokenWord(e.quote, corpus))) { dropped.broken++; continue; }
     const key = e.quote.toLowerCase();
     if (seen.has(key)) { dropped.repeated++; continue; }
     seen.add(key);
@@ -87,7 +198,7 @@ export function cardsOf(frozen, themeKeys, everyName = [], corpus = null) {
   const cards = kept.map(({ e, subs }) => {
     const theme = subs.length === 1 ? subs[0] : subs.reduce((a, b) => (count[b] < count[a] ? b : a));
     if (subs.length > 1) count[theme]++;
-    return { id: e.id, party: frozen.party, theme, text: e.quote, page: e.page, ...(CONTINUES.test(e.quote) ? { cont: 1 } : {}) };
+    return { id: e.id, party: frozen.party, theme, text: e.quote, page: e.page, ...(CONTINUES.test(e.quote) ? { cont: 1 } : {}), ...(playBlock(e.quote) === null ? { play: 1, ...(CONTINUES.test(e.quote.trim()) ? { list: 1 } : {}) } : {}) };
   });
   return { cards, dropped };
 }
@@ -125,11 +236,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     report[j.party] = { frozen: j.entries.length, cards: cards.length, broken: dropped.broken, ...per };
     for (const t of themes) if (per[t.key] < MIN_PER_THEME) thin.push(`${j.party} ${t.key} ${per[t.key]}`);
   }
-  const out = { generatedFrom: 'tools/frozen/programas/*.json', rules: CARD_RULES, parties, themes, pledges };
+  const gameThemes = offeredThemes(pledges, parties.map(p => p.code), themes);
+  const out = { generatedFrom: 'tools/frozen/programas/*.json', rules: CARD_RULES, parties, themes: gameThemes.map(({ per, ...t }) => t), pledges };
   const file = path.join(here, '..', '..', 'web', 'public', 'programas', 'ideias-frases.json');
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, JSON.stringify(out) + '\n');
   console.table(report);
+  // «Diz e faz»: the dealable quotes (`play`) per candidacy and theme, and which themes are offered.
+  console.log('Dealable quotes per candidacy and theme (play = 1):');
+  console.table(Object.fromEntries(gameThemes.map(t => [t.key + (t.offered ? ' (offered)' : ''), t.per])));
+  console.log(`Offered themes (at least ${PLAY_MIN_CANDIDACIES} candidacies have ${PLAY_MIN_PER_THEME}): ${gameThemes.filter(t => t.offered).map(t => t.key).join(', ') || 'none'}`);
   // Not an error: the game lists a party with no phrase in a theme («Sem frase neste tema»). Printed so a thin theme is seen.
   console.log(`Fewer than ${MIN_PER_THEME} cards (party theme count): ${thin.join('; ') || 'none'}`);
   console.log(JSON.stringify({ file: path.relative(process.cwd(), file), cards: pledges.length, kb: Math.round(readFileSync(file).length / 1024) }));

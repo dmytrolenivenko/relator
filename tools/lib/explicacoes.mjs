@@ -1,0 +1,136 @@
+/**
+ * Law explanations for the Vota tu game (six sections + a card text), written, checked and fixed by Gemini: the rules, pure and tested.
+ * tools/explicacoes.mjs does the downloads and the calls. The three briefs (tools/explicacoes-gemini/briefs/) are the ones the Claude
+ * pilot used, word for word; only the API preamble below is new, because a briefed Claude agent read files with tools and Gemini is
+ * sent the text in the message and answers with the JSON itself.
+ *
+ * A test run, not published: nothing here writes under web/public. The output stays in tools/explicacoes-gemini/ for comparison.
+ */
+export const MODEL = 'gemini-3.5-flash-lite';
+export const MAX_PAGES = 100; // longer texts stay title-only, as in the pilot
+export const MAX_FIX_ROUNDS = 2;
+export const MAX_TRIES = 3; // calls with no valid answer for one step before the law is parked as `review` (stuck)
+
+/** The brief's JSON shape, restated: a model that reads "up to 3 things" writes a list where the shape says a string. */
+const SHAPE = ' Shape: every field is ONE string, except "oQueMudaria" (a list of at most 6 strings) and "duvidas"/"notas" (lists). In particular "oQueOTextoNaoDiz" is a single string: join its items into one text, never a list.';
+export const PREAMBLE = {
+  write: 'You are the WRITER. The brief below was written for an agent with file tools. Here you have NO tools: the full original text (or PDF) is in the message, and you answer with the JSON object only (no code fence, no other words). Where the brief says to Grep the text, read it yourself instead.' + SHAPE,
+  check: 'You are the independent CHECKER. The brief below was written for an agent with file tools. Here you have NO tools: the original text (or PDF) and the explanation are in the message, and you answer with the JSON report only (no code fence, no other words).',
+  fix: 'You are the FIXER. The brief below was written for an agent with file tools. Here you have NO tools: the original, the explanation and the checker report are in the message, and you answer with the JSON object only (no code fence, no other words). The writing rules are appended after the fix brief.' + SHAPE
+};
+
+export function systemPrompt(stage, briefs) {
+  const body = stage === 'fix' ? `${briefs.fix}\n\n---- WRITING RULES (BRIEF-writer-v5) ----\n${briefs.write}` : briefs[stage];
+  return `${PREAMBLE[stage]}\n\n${body}`;
+}
+
+// ---------------------------------------------------------------- pool (mirror of isPoolLaw in web/.../vota-tu-data.ts)
+const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b/;
+export function poolIds(votes) {
+  const ids = new Set();
+  for (const v of votes) {
+    const res = v.result?.value;
+    if (v.kind === 'lei' && !v.duplicateOf && v.vote?.positions && v.theme?.id && v.dates?.generalidade &&
+      (res === 'Aprovado' || res === 'Rejeitado') && !REGIONAL.test(v.title.value) &&
+      (v.authors.kind === 'grupo' || v.authors.kind === 'outro') && v.authors.names.length > 0) ids.add(String(v.iniId));
+  }
+  return [...ids].sort();
+}
+
+// ---------------------------------------------------------------- text
+export const GLUED = /(?<![\d.,\/\-–])\d{6,}(?![\d.,\/\-–])/g; // 600800: two amounts run together. Dates/refs use separators.
+export function tierFor(pages, text) {
+  if (/autoriza[çc][ãa]o legislativa|autoriza o Governo/i.test(text) && /decreto-lei/i.test(text) && /anexo|projeto de decreto/i.test(text)) return 500;
+  return pages > 20 ? 400 : 300;
+}
+/** Glued numbers or no text layer: the PDF itself is sent instead of the extracted text. */
+export function needsPdf(text) {
+  const scanned = text.replace(/=== pág\. \d+ ===|\s/g, '').length < 200;
+  return scanned || (text.match(GLUED) || []).length > 0;
+}
+export const withPages = raw => {
+  const s = raw.split('\f');
+  if (s.length && !s[s.length - 1].trim()) s.pop();
+  return s.map((p, k) => `=== pág. ${k + 1} ===\n${p.trim()}\n`).join('\n');
+};
+
+// ---------------------------------------------------------------- validation
+const TOOLING = /\b(pdf|pdftotext|extra[çc][ãa]o|extra[ií]d[oa]|ficheiro|ocr)\b/i;
+const PARTIES = /\b(PSD|CDS|PCP|BE|PAN|JPP|IL|PS)\b|Chega|Livre|Bloco de Esquerda|Iniciativa Liberal|Partido Socialista|Partido Social Democrata/;
+export const words = s => s.split(/\s+/).filter(Boolean).length;
+export const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz].join(' ');
+
+/** Why a draft is refused ([] when it is fine). Counts, card limits, party names and tooling words are judged here, not by the model. */
+export function checkDraft(id, j) {
+  const bad = [];
+  if (!j || typeof j !== 'object') return ['not an object'];
+  if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
+  for (const k of ['hoje', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz', 'cardText']) if (typeof j[k] !== 'string' || !j[k].trim()) bad.push(`${k} missing/empty`);
+  if (!Array.isArray(j.oQueMudaria) || !j.oQueMudaria.length || j.oQueMudaria.some(x => typeof x !== 'string' || !x.trim())) bad.push('oQueMudaria must be a non-empty list of strings');
+  else if (j.oQueMudaria.length > 6) bad.push(`oQueMudaria has ${j.oQueMudaria.length} items (max 6)`);
+  if (typeof j.cardText === 'string') { const n = words(j.cardText); if (n < 12 || n > 45) bad.push(`cardText is ${n} words (12-45)`); }
+  if (!bad.length) {
+    const all = sectionsText(j) + ' ' + j.cardText;
+    if (TOOLING.test(all)) bad.push('mentions tooling (' + all.match(TOOLING)[0] + ')');
+    if (PARTIES.test(all)) bad.push('names a party (' + all.match(PARTIES)[0] + ')');
+  }
+  return bad;
+}
+export function checkReport(id, j) {
+  const bad = [];
+  if (!j || typeof j !== 'object') return ['not an object'];
+  if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
+  if (!Array.isArray(j.issues)) bad.push('issues missing');
+  else for (const x of j.issues) if (!['high', 'medium', 'low'].includes(x.severity)) { bad.push('bad severity ' + x.severity); break; }
+  return bad;
+}
+
+/** The model's text → the JSON object it holds (a code fence or a stray sentence around it is tolerated). */
+export function parseJson(text) {
+  const s = String(text ?? '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  const from = s.indexOf('{'), to = s.lastIndexOf('}');
+  if (from < 0 || to < from) throw new Error('no JSON object in the answer');
+  return JSON.parse(s.slice(from, to + 1));
+}
+
+/** What a checked report does to a law. The verdict the checker wrote is ignored: publish = no high and no medium. */
+export function afterCheck(round, report) {
+  const c = { high: 0, medium: 0, low: 0 };
+  for (const x of report.issues) c[x.severity]++;
+  if (!c.high && !c.medium) return { issues: c, stage: 'done', status: 'publish' };
+  if (round >= MAX_FIX_ROUNDS) return { issues: c, stage: 'done', status: 'review' };
+  return { issues: c, stage: 'fix' };
+}
+
+// ---------------------------------------------------------------- the user message of each stage
+const head = (id, L) => `Law ${id} (${L.pages} pages, length tier ${L.tier} words).`;
+export function userParts(stage, id, L, { original, pdf, draft, report }) {
+  const src = pdf
+    ? [{ inlineData: { mimeType: 'application/pdf', data: pdf.toString('base64') } }, { text: 'ORIGINAL: the PDF above (read every page).' }]
+    : [{ text: `ORIGINAL TEXT:\n${original}` }];
+  const tail = {
+    write: 'Write the explanation now. Answer with the JSON object only.',
+    check: `EXPLANATION TO CHECK (JSON):\n${JSON.stringify(draft, null, 1)}\n\nWrite the checker report now. Answer with the JSON object only.`,
+    fix: `EXPLANATION (JSON):\n${JSON.stringify(draft, null, 1)}\n\nCHECKER REPORT (JSON):\n${JSON.stringify(report, null, 1)}\n\nWrite the fixed version now. Answer with the JSON object only.`
+  }[stage];
+  return [{ text: head(id, L) }, ...src, { text: tail }];
+}
+
+/** The generateContent body. JSON mode on; a low temperature, since this is a checked reading, not writing for style. */
+export function request(stage, system, parts) {
+  return {
+    systemInstruction: { parts: [{ text: system }] },
+    contents: [{ role: 'user', parts }],
+    generationConfig: { responseMimeType: 'application/json', temperature: stage === 'check' ? 0 : 0.2, maxOutputTokens: 16000 }
+  };
+}
+
+/** The answer's text of a generateContent response, or an Error saying why there is none (blocked, cut off, empty). */
+export function answerText(res) {
+  const c = res?.candidates?.[0];
+  if (!c) throw new Error(`no candidate (${res?.promptFeedback?.blockReason ?? 'empty response'})`);
+  if (c.finishReason && c.finishReason !== 'STOP') throw new Error(`finishReason ${c.finishReason}`);
+  const t = (c.content?.parts ?? []).filter(p => !p.thought).map(p => p.text ?? '').join('');
+  if (!t.trim()) throw new Error('empty answer');
+  return t;
+}

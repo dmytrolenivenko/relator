@@ -1,113 +1,201 @@
 /*
- * «Caso aberto» (vota-tu-quem.ts) as pure functions: which proposals are dealt, who the suspects are, what a round is worth,
- * the final round and the rank. No DOM; randomness only through the `shuffle` the caller passes. tools/test/vota-tu-quem.test.mjs pins it.
+ * «Caso aberto · O quadro» (vota-tu-quem.ts) as pure functions (Máscaras Fora plan §11): four fixed suspects (candidacies, AD once),
+ * nine pieces of evidence (bills with the author hidden), what a guess is worth, the closing sentence about the reader's own wishes,
+ * the accusation and the quick mode. No DOM; randomness only through a seed. Imports types only (tools/test/lib/ts.mjs);
+ * tools/test/vota-tu-quem.test.mjs pins every rule. «Who owns a bill» is passed in (candidaturas.candOfAuthors), so no party is named here.
  */
 import type { Law } from './vota-tu-data';
 
-/** Points: a right guess, a right guess with the clue, a right answer in the final round; what a lost bet costs; from which streak a right guess earns +1; bets per game. */
-export const BASE = 2, CLUE = 1, FINAL = 3, BET_LOSS = 2, STREAK_FROM = 3, BETS = 2;
-/** Main rounds: how many parties, how many proposals each; final rounds. */
-export const N_PARTIES = 5, PER_PARTY = 2, N_FINALS = 2;
+/** Points: a right guess; with «Tenho a certeza» double, wrong costs SURE_LOSS; a right accusation. Case size, suspects, evidence per suspect, «Tenho a certeza» per case. */
+export const BASE = 2, SURE_LOSS = 2, SURES = 2, ACCUSE = 3;
+export const N_CASE = 9, N_SUS = 4, PER_SUS = 3, MIN_BILLS = 3;
+/** «Rápido»: rounds of «qual destas três é do partido?», and what each is worth. */
+export const N_QUICK = 6, QUICK = 2;
 
-export type Shuffle = <T>(xs: T[]) => T[];
 export type Outcome = 'lei' | 'caiu' | 'curso';
-export const outcomeOf = (l: Law): Outcome => l.end === 'publicada' ? 'lei' : l.end === 'rejeitada' || l.res === 'Rejeitado' ? 'caiu' : 'curso';
-/** The parties among a law's authors (the Government and others are not parties). */
-export const partiesOf = (l: Law, parties: string[]): string[] => l.auth.split(', ').filter(a => parties.includes(a));
-const newest = (a: Law, b: Law): number => b.date.localeCompare(a.date) || b.id.localeCompare(a.id);
-/** Proposals this browser has not dealt yet come first, so «Jogar outra vez» opens a new case instead of the same one. */
-const unseen = (seen: Set<string>) => (a: Law, b: Law): number => (seen.has(a.id) ? 1 : 0) - (seen.has(b.id) ? 1 : 0);
+export const outcomeOf = (l: Pick<Law, 'end' | 'res'>): Outcome => l.end === 'publicada' ? 'lei' : l.end === 'rejeitada' || l.res === 'Rejeitado' ? 'caiu' : 'curso';
 
-export interface Round { law: Law; who: string }
+/** mulberry32, so the day's four suspects can be replayed and tested. */
+export function rng(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+export function shuffle<T>(xs: readonly T[], r: () => number): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+/** One number per calendar day («2026-11-16»): the day's four suspects. */
+export const daySeed = (iso: string): number => iso.split('-').reduce((n, x) => n * 100 + (Number(x) || 0), 7);
+
 /**
- * The main rounds: the first `nParties` parties of `order` (the caller shuffles it) that wrote at least `perParty` proposals in
- * the theme, `perParty` each. A proposal written with other parties counts (the round is dealt to one of them). Within a party,
- * one not `seen` before first, then the outcome used least so far, then the newest. A law is dealt once. The rounds come back
- * party by party; the caller shuffles them.
+ * A bill that is never evidence (plan R5): it names the Government in its title («Autoriza o Governo…», which gives the author away) or is
+ * the State Budget or the Grandes Opções (nobody can answer «querias isto?» about a whole budget).
  */
-export function deal(laws: Law[], parties: string[], order: string[], inTheme: (l: Law) => boolean, nParties = N_PARTIES, perParty = PER_PARTY, seen: Set<string> = new Set()): Round[] {
-  const pool = laws.filter(l => inTheme(l) && partiesOf(l, parties).length > 0);
-  const out: Round[] = [], ids = new Set<string>(), used: Record<Outcome, number> = { lei: 0, caiu: 0, curso: 0 }, fresh = unseen(seen);
-  let n = 0;
-  for (const p of order) {
-    if (n >= nParties) break;
-    const own = pool.filter(l => !ids.has(l.id) && partiesOf(l, parties).includes(p));
-    if (own.length < perParty) continue;
-    for (let k = 0; k < perParty; k++) {
-      const l = own.filter(x => !ids.has(x.id)).sort((a, b) => fresh(a, b) || used[outcomeOf(a)] - used[outcomeOf(b)] || newest(a, b))[0];
-      out.push({ law: l, who: p }); ids.add(l.id); used[outcomeOf(l)]++;
-    }
-    n++;
+export const isBlocked = (title: string): boolean => /\bGoverno\b/.test(title) || /Or[cç]amento do Estado|Grandes Op[cç][õo]es/i.test(title);
+
+/** True when the bill is the Government's own (proposta), as opposed to a group's projeto. */
+export const isGovBill = (l: Pick<Law, 'auth'>): boolean => l.auth.split(', ').includes('Governo');
+
+const newest = (a: Law, b: Law): number => b.date.localeCompare(a.date) || b.id.localeCompare(a.id);
+
+const votedAgainst = (p: string | null | undefined): boolean => typeof p === 'string' && p.split('|').every(x => x === 'C');
+
+/** The bills each candidacy can be evidence for, in a theme: owned by one candidacy (`owner`), not blocked. */
+export function billsByOwner(laws: readonly Law[], owner: (l: Law) => string | null, inTheme: (l: Law) => boolean): Map<string, Law[]> {
+  const out = new Map<string, Law[]>();
+  for (const l of laws) {
+    if (!inTheme(l) || isBlocked(l.title)) continue;
+    const o = owner(l);
+    // A bill its own author voted against (withdrawn, replaced) would make the clue lie: it is never evidence.
+    if (o && !votedAgainst(l.pos[o])) out.set(o, [...(out.get(o) ?? []), l]);
   }
   return out;
 }
-/** How many parties could be dealt in a theme (the theme tile is off below `nParties`). */
-export const dealable = (laws: Law[], parties: string[], inTheme: (l: Law) => boolean, perParty = PER_PARTY): number =>
-  parties.filter(p => laws.filter(l => inTheme(l) && partiesOf(l, parties).includes(p)).length >= perParty).length;
+
+/** How many candidacies could be suspects in a theme (at least MIN_BILLS usable bills each). The theme tile is off below N_SUS. */
+export const dealable = (by: Map<string, Law[]>): number => [...by.values()].filter(x => x.length >= MIN_BILLS).length;
+
+/** The four suspects: candidacies with enough bills, drawn by the day's seed, in a seeded order. The same four for the whole case. */
+export function chooseSuspects(by: Map<string, Law[]>, order: readonly string[], seed: number, n = N_SUS): string[] {
+  const ok = order.filter(c => (by.get(c)?.length ?? 0) >= MIN_BILLS);
+  return shuffle(ok, rng(seed)).slice(0, n);
+}
+
+/** One piece of evidence: the bill and its true author (a candidacy). */
+export interface Evidence { law: Law; who: string }
 
 /**
- * The four suspects: the party the round was dealt to, the two parties that vote most like it (`close`: share of laws with the
- * same position, from the whole file; the hard ones, so every round is about as hard), and one drawn from the rest. The law's
- * co-authors are never suspects, so exactly one answer is right.
+ * The case: up to `per` bills for each suspect, `total` in all, in a shuffled order. Within a suspect: bills this browser has not seen first,
+ * at most one that became law (a governing candidacy would otherwise be all laws), the outcomes mixed; and for the candidacy that forms the
+ * Government (`gov`), its own bills and the Government's alternate, own first (plan R5). Fewer than `total` when the pool is short.
  */
-export function suspectsOf(r: Round, parties: string[], close: Record<string, number | null>, shuffle: Shuffle): string[] {
-  const co = partiesOf(r.law, parties);
-  const pool = parties.filter(p => p !== r.who && !co.includes(p));
-  const near = pool.filter(p => close[p] != null).sort((a, b) => (close[b] as number) - (close[a] as number) || parties.indexOf(a) - parties.indexOf(b)).slice(0, 2);
-  const rest = shuffle(pool.filter(p => !near.includes(p))).slice(0, 3 - near.length);
-  return shuffle([r.who, ...near, ...rest]);
+export function dealCase(by: Map<string, Law[]>, suspects: readonly string[], seed: number, seen: ReadonlySet<string>, gov: string | null, total = N_CASE, per = PER_SUS): Evidence[] {
+  const r = rng(seed ^ 0x51ED270B), picks = new Map<string, Law[]>();
+  for (const c of suspects) {
+    const all = [...(by.get(c) ?? [])].sort((a, b) => (seen.has(a.id) ? 1 : 0) - (seen.has(b.id) ? 1 : 0) || newest(a, b));
+    let order = all;
+    if (c === gov) {
+      const own = all.filter(l => !isGovBill(l)), govs = all.filter(isGovBill), mix: Law[] = [];
+      for (let k = 0; k < Math.max(own.length, govs.length); k++) { if (own[k]) mix.push(own[k]); if (govs[k]) mix.push(govs[k]); }
+      order = mix;
+    }
+    const got: Law[] = [], used: Record<Outcome, number> = { lei: 0, caiu: 0, curso: 0 };
+    let made = 0;
+    const pool = [...order];
+    while (got.length < per && pool.length) {
+      // Least-used outcome first among the next few, never a second law.
+      const head = pool.slice(0, 4).filter(l => !(l.end === 'publicada' && made >= 1));
+      if (!head.length) { pool.splice(0, 4); continue; }
+      const l = c === gov ? head[0] : [...head].sort((a, b) => used[outcomeOf(a)] - used[outcomeOf(b)])[0];
+      pool.splice(pool.indexOf(l), 1);
+      got.push(l); used[outcomeOf(l)]++; if (l.end === 'publicada') made++;
+    }
+    picks.set(c, got);
+  }
+  const out: Evidence[] = [];
+  for (let k = 0; k < per && out.length < total; k++) for (const c of shuffle(suspects, r)) { const l = picks.get(c)?.[k]; if (l && out.length < total) out.push({ law: l, who: c }); }
+  return shuffle(out, r);
 }
 
-/** A round's points. `streak` counts the right answers in a row, this one included. A lost bet costs BET_LOSS. */
-export function roundPoints(o: { right: boolean; clue: boolean; bet: boolean; streak: number }): number {
-  if (!o.right) return o.bet ? -BET_LOSS : 0;
-  return (o.clue ? CLUE : BASE) * (o.bet ? 2 : 1) + (o.streak >= STREAK_FROM ? 1 : 0);
-}
-/** The running total over the rounds answered so far, in order (never below zero), with each round's points and streak. */
-export function tally(rs: { right: boolean; clue: boolean; bet: boolean }[]): { total: number; each: { pts: number; streak: number }[] } {
-  let total = 0, streak = 0;
-  const each = rs.map(r => { streak = r.right ? streak + 1 : 0; const pts = roundPoints({ ...r, streak }); total = Math.max(0, total + pts); return { pts, streak }; });
-  return { total, each };
-}
-
-export interface Final { target: string; options: Law[] }
 /**
- * A final round: «qual destas é do <target>?». One proposal the target wrote (alone, so the question has one answer) and two
- * written by others without it, all in the theme and not dealt before; the others are the two parties that vote most like the
- * target when they have one, then anyone; within each, one not `seen` before first, then the newest. Null when the target has nothing left.
+ * The suspects the clue removes: a candidacy whose every group voted against the bill cannot have written it (an author never votes against
+ * its own bill). `pos` is the unit's position on the law: one of F/A/C, or groups joined by «|» («C|C», «F|C»). The clue is shown only when this is not empty.
  */
-export function finalFor(laws: Law[], parties: string[], target: string, used: Set<string>, inTheme: (l: Law) => boolean, close: Record<string, number | null>, shuffle: Shuffle, seen: Set<string> = new Set()): Final | null {
-  const free = laws.filter(l => !used.has(l.id) && inTheme(l)), pick = (a: Law, b: Law) => unseen(seen)(a, b) || newest(a, b);
-  const mine = free.filter(l => { const a = partiesOf(l, parties); return a.length === 1 && a[0] === target; }).sort(pick)[0];
-  if (!mine) return null;
-  const notMine = free.filter(l => { const a = partiesOf(l, parties); return a.length > 0 && !a.includes(target) && l.id !== mine.id; });
-  const order = parties.filter(p => p !== target).sort((a, b) => (close[b] ?? -1) - (close[a] ?? -1) || parties.indexOf(a) - parties.indexOf(b));
-  const decoys: Law[] = [];
-  for (const p of order) { if (decoys.length >= 2) break; const l = notMine.filter(x => partiesOf(x, parties).includes(p) && !decoys.includes(x)).sort(pick)[0]; if (l) decoys.push(l); }
-  return decoys.length < 2 ? null : { target, options: shuffle([mine, ...decoys]) };
+export function eliminated(law: Pick<Law, 'pos'>, suspects: readonly string[], author: string): string[] {
+  return suspects.filter(s => {
+    if (s === author) return false;
+    return votedAgainst(law.pos[s]);
+  });
 }
 
-/** «A dois»: of the proposals both players answered «querias?» (yes or no), how many they answered the same. */
-export function agreeOf(ids: string[], a: Record<string, 'y' | 'n'>, b: Record<string, 'y' | 'n'>): { both: number; same: number } {
-  const both = ids.filter(id => a[id] && b[id]);
+/** One answered piece of evidence. */
+export interface Logged { law: Law; who: string; want: boolean | null; guess: string | null; sure: boolean }
+
+/** A round's points: right = BASE (double when sure); wrong costs SURE_LOSS only when sure. */
+export function roundPoints(right: boolean, sure: boolean): number {
+  return right ? BASE * (sure ? 2 : 1) : sure ? -SURE_LOSS : 0;
+}
+/** The running total (never below zero). */
+export function total(log: readonly Pick<Logged, 'who' | 'guess' | 'sure'>[]): number {
+  return log.reduce((t, x) => x.guess ? Math.max(0, t + roundPoints(x.guess === x.who, x.sure)) : t, 0);
+}
+export const rightCount = (log: readonly Pick<Logged, 'who' | 'guess'>[]): number => log.filter(x => x.guess && x.guess === x.who).length;
+
+const count = (xs: readonly string[]): [string, number][] => { const m = new Map<string, number>(); xs.forEach(x => m.set(x, (m.get(x) ?? 0) + 1)); return [...m]; };
+
+/** The case against the reader's own wishes: the bills they wanted, where they put them, who really wrote them. */
+export interface Closing {
+  wanted: number;
+  /** The suspect the reader put most of the wanted bills on (ties: the first in `suspects`), with how many. */
+  guessed: { code: string; n: number } | null;
+  /** The real authors of the wanted bills, most first (ties in the suspects' order). */
+  real: { code: string; n: number }[];
+  /** The suspect(s) who wrote most of what the reader wanted. */
+  top: string[];
+}
+export function closingOf(log: readonly Logged[], suspects: readonly string[]): Closing {
+  const w = log.filter(x => x.want === true), idx = (c: string) => suspects.indexOf(c);
+  const real = count(w.map(x => x.who)).map(([code, n]) => ({ code, n })).sort((a, b) => b.n - a.n || idx(a.code) - idx(b.code));
+  const g = count(w.filter(x => x.guess).map(x => x.guess as string)).map(([code, n]) => ({ code, n })).sort((a, b) => b.n - a.n || idx(a.code) - idx(b.code))[0] ?? null;
+  return { wanted: w.length, guessed: g, real, top: real.filter(x => x.n === real[0]?.n).map(x => x.code) };
+}
+
+/**
+ * The one sentence a person can repeat (plan §11.1): «Querias 5 propostas. Achavas que 3 eram do PS. Eram: 3 do CH, 1 do PS, 1 do L.»
+ * Counts only. Nothing wanted: «Não querias nenhuma das 9.»
+ */
+export function sentenceOf(c: Closing, of: number): { head: string; truth: string } {
+  if (!c.wanted) return { head: `Não querias nenhuma das ${of}.`, truth: '' };
+  const head = `Querias ${c.wanted} ${c.wanted === 1 ? 'proposta' : 'propostas'}.${c.guessed ? ` Achavas que ${c.guessed.n} ${c.guessed.n === 1 ? 'era' : 'eram'} do ${c.guessed.code}.` : ''}`;
+  return { head, truth: `${c.wanted === 1 ? 'Era' : 'Eram'}: ${c.real.map(x => `${x.n} do ${x.code}`).join(', ')}.` };
+}
+
+/** The accusation: what the reader accused and who really wrote most of what they wanted. Right when the accused is among the top. `null` when nothing was wanted. */
+export function accusationOf(c: Closing, accused: string): { right: boolean; line: string } | null {
+  if (!c.wanted) return null;
+  const right = c.top.includes(accused);
+  const names = c.top.length === 1 ? c.top[0] : c.top.slice(0, -1).join(', ') + ' e ' + c.top[c.top.length - 1];
+  return { right, line: `Acusaste o ${accused}. Quem mais escreveu o que querias: ${names}${c.top.length > 1 ? ' (empate)' : ''}.` };
+}
+export const accusePoints = (right: boolean): number => right ? ACCUSE : 0;
+
+/** The highest score without «Tenho a certeza»: the rank is measured against it. */
+export const maxBase = (cards: number, accusation = true): number => cards * BASE + (accusation ? ACCUSE : 0);
+/** The rank, by the share of maxBase: words that do not change with gender; `level` 0..3. */
+export function rankOf(score: number, max: number): { title: string; line: string; level: 0 | 1 | 2 | 3 } {
+  const r = max ? score / max : 0;
+  return r >= .85 ? { title: 'Chefe de investigação', line: 'Lês as candidaturas pelo que escrevem, não pelo que dizem.', level: 3 }
+    : r >= .6 ? { title: 'Detetive', line: 'Já reconheces a letra de quase todos.', level: 2 }
+      : r >= .35 ? { title: 'Agente', line: 'Uns apanhas logo; outros escrevem coisas que não esperavas.', level: 1 }
+        : { title: 'Principiante', line: 'As candidaturas escrevem mais coisas do que parece. Experimenta outro tema.', level: 0 };
+}
+
+/** «A dois»: of the bills both players answered «querias?», how many they answered the same. */
+export function agreeOf(ids: readonly string[], a: Record<string, boolean>, b: Record<string, boolean>): { both: number; same: number } {
+  const both = ids.filter(id => a[id] !== undefined && b[id] !== undefined);
   return { both: both.length, same: both.filter(id => a[id] === b[id]).length };
 }
 
-/** How many dealt proposals this browser remembers (oldest dropped first). */
+/** How many dealt bills this browser remembers (oldest dropped first), and the list after a deal: new ones last, no repeats. */
 export const SEEN_CAP = 400;
-/** The remembered ids after a deal: the new ones moved to the end, no repeats, at most `cap`. */
-export function remember(prev: string[], ids: string[], cap = SEEN_CAP): string[] {
+export function remember(prev: readonly string[], ids: readonly string[], cap = SEEN_CAP): string[] {
   const add = new Set(ids);
   return [...prev.filter(id => !add.has(id)), ...add].slice(-cap);
 }
 
-/** The highest score without bets or streaks: what the rank is measured against. */
-export const maxBase = (rounds: number, finals: number): number => rounds * BASE + finals * FINAL;
-/** The rank, by the share of maxBase: words that do not change with gender; `level` 0..3 picks its colour. */
-export function rankOf(score: number, max: number): { title: string; line: string; level: 0 | 1 | 2 | 3 } {
-  const r = max ? score / max : 0;
-  return r >= .85 ? { title: 'Chefe de investigação', line: 'Lês os partidos pelo que escrevem, não pelo que dizem.', level: 3 }
-    : r >= .6 ? { title: 'Detetive', line: 'Já reconheces a letra de quase todos.', level: 2 }
-    : r >= .35 ? { title: 'Agente', line: 'Uns apanhas logo; outros escrevem coisas que não esperavas.', level: 1 }
-    : { title: 'Principiante', line: 'Os partidos escrevem mais coisas do que parece. Experimenta outro tema.', level: 0 };
+/* ---------- «Rápido»: qual destas três é da candidatura? ---------- */
+
+export interface Trio { target: string; options: Law[] }
+/**
+ * One quick round: a bill the target wrote and two written by two other suspects, none used before, the target's bill in a seeded place.
+ * Null when the target or two others have nothing left.
+ */
+export function trioFor(by: Map<string, Law[]>, suspects: readonly string[], target: string, used: ReadonlySet<string>, seen: ReadonlySet<string>, seed: number): Trio | null {
+  const free = (c: string): Law[] => (by.get(c) ?? []).filter(l => !used.has(l.id)).sort((a, b) => (seen.has(a.id) ? 1 : 0) - (seen.has(b.id) ? 1 : 0) || newest(a, b));
+  const mine = free(target)[0];
+  if (!mine) return null;
+  const decoys: Law[] = [];
+  for (const c of shuffle(suspects.filter(x => x !== target), rng(seed))) { const l = free(c)[0]; if (l && decoys.length < 2) decoys.push(l); }
+  return decoys.length < 2 ? null : { target, options: shuffle([mine, ...decoys], rng(seed ^ 0xA5A5)) };
 }

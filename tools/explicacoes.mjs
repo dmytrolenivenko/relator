@@ -1,0 +1,229 @@
+/**
+ * explicacoes.mjs — relator.pt
+ *
+ * TEST RUN, not part of `npm run data` and not published: writes, checks and fixes the six-section explanation (+ card text) of the
+ * laws that are NOT in the Vota tu pool with Gemini, to compare it with the Claude pilot. Same briefs (tools/explicacoes-gemini/briefs/), same loop
+ * (write → check → fix → check, at most 2 fix rounds), same script-side rules (lib/explicacoes.mjs). Nothing is written under web/public.
+ *
+ * Restartable: tools/explicacoes-gemini/state.json says where each law is, and every answer is saved the moment it is valid. A run
+ * stops at its call cap, its deadline or a daily-quota answer; the next run carries on from the files. Laws already in flight finish first.
+ *
+ *   GEMINI_API_KEY           the key (a GitHub secret given only to this step; an environment variable locally)
+ *   VP_EXPL_MAX_CALLS=300    API calls per run (every attempt counts, retries and rejected answers included). The free cap is said to be about 250 a day: the run records the call at which Gemini refuses
+ *   VP_EXPL_MINUTES=40       start no call after this many minutes
+ *   VP_EXPL_MODEL            default gemini-3.5-flash-lite
+ *   VP_EXPL_ONLY=377218,...  only these law ids (a local trial)
+ *
+ * Usage: node tools/explicacoes.mjs [run|status|export]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import {
+  MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, afterCheck, answerText, checkDraft, checkReport, needsPdf, parseJson, poolIds,
+  request, systemPrompt, tierFor, userParts, withPages, words, sectionsText
+} from './lib/explicacoes.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(HERE, '..');
+const DIR = path.join(HERE, 'explicacoes-gemini');
+const CACHE = path.join(DIR, '.cache'); // PDFs and extracted text: rebuilt on demand, never committed
+const KEY = process.env.GEMINI_API_KEY;
+const MODEL = process.env.VP_EXPL_MODEL || DEFAULT_MODEL;
+const MAX_CALLS = Number(process.env.VP_EXPL_MAX_CALLS ?? 300);
+const DEADLINE = Date.now() + Number(process.env.VP_EXPL_MINUTES ?? 40) * 60_000;
+const CONCURRENCY = 3;
+const ONLY = (process.env.VP_EXPL_ONLY ?? '').split(',').map(s => s.trim()).filter(Boolean);
+for (const d of ['draft', 'report', 'history', 'bad', '.cache']) fs.mkdirSync(path.join(DIR, d), { recursive: true });
+
+const F = (...p) => path.join(DIR, ...p);
+const STATE = F('state.json');
+const load = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { model: MODEL, laws: {}, runs: [] });
+const save = s => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1)); fs.renameSync(STATE + '.tmp', STATE); };
+const today = () => new Date().toISOString().slice(0, 10);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const briefs = Object.fromEntries([['write', 'BRIEF-writer-v5.md'], ['check', 'BRIEF-checker-v2.md'], ['fix', 'BRIEF-fix-v5.md']]
+  .map(([k, f]) => [k, fs.readFileSync(path.join(DIR, 'briefs', f), 'utf8')]));
+
+// ---------------------------------------------------------------- the pool
+/**
+ * Who gets a Gemini explanation: every initiative with a text in resumos.json EXCEPT the Vota tu pool (user decision, 16 Nov 2026: the 525
+ * Vota tu laws are done later and apart, with a stronger model; Gemini is the cheap pass over the rest). Laws that went through the votes file
+ * as 'lei' come first, then the rest, shortest text first. A pool law is marked 'vota-tu' and never touched here, unless it already finished.
+ */
+function syncPool(st) {
+  const votes = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/votes.json'), 'utf8')).votes;
+  const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
+  const pool = new Set(poolIds(votes));
+  const isLei = new Set(votes.filter(v => v.kind === 'lei').map(v => String(v.iniId)));
+  for (const id of pool) { const L = st.laws[id]; if (L && !L.status) Object.assign(L, { status: 'vota-tu', note: 'Vota tu pool: left for the stronger model' }); }
+  for (const [id, e] of Object.entries(resumos)) {
+    if (pool.has(id) || st.laws[id]) continue;
+    if (!e?.link || !e.pages) continue; // no text, or no readable page count: nothing to explain
+    const L = (st.laws[id] = { stage: 'write', round: 0, tries: 0, status: null, pages: e.pages, link: e.link, sha256: e.sha256, lei: isLei.has(id) });
+    if (e.pages > MAX_PAGES) Object.assign(L, { status: 'title-only', stage: 'done', note: `${e.pages} pages > ${MAX_PAGES}` });
+  }
+}
+
+/** The law's original: the PDF bytes (always cached) and its extracted text. Needs pdftotext (poppler-utils). */
+async function source(id, L) {
+  const pdf = path.join(CACHE, id + '.pdf'), txt = path.join(CACHE, id + '.txt');
+  if (!fs.existsSync(pdf)) {
+    let buf, last;
+    for (let a = 0; a < 3 && !buf; a++) {
+      try {
+        const res = await fetch(L.link, { redirect: 'follow' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        buf = Buffer.from(await res.arrayBuffer());
+      } catch (e) { last = e; await sleep(1500 * (a + 1)); }
+    }
+    if (!buf) throw new Error('download failed: ' + last);
+    if (buf.subarray(0, 4).toString('latin1') !== '%PDF') throw new Error('not a PDF');
+    fs.writeFileSync(pdf, buf);
+  }
+  if (!fs.existsSync(txt)) {
+    const raw = execFileSync('pdftotext', ['-enc', 'UTF-8', pdf, '-'], { maxBuffer: 256 * 1024 * 1024 }).toString('utf8');
+    fs.writeFileSync(txt, withPages(raw));
+  }
+  const original = fs.readFileSync(txt, 'utf8');
+  if (!L.tier) { L.usePdf = needsPdf(original); L.tier = tierFor(L.pages, original); }
+  return { original, pdf: L.usePdf ? fs.readFileSync(pdf) : null };
+}
+
+// ---------------------------------------------------------------- the API
+let calls = 0, tokensIn = 0, tokensOut = 0, halted = null;
+/** Every call the API did not accept, with the number of the call it was (counted from 1 in this run) and the time. */
+const events = [];
+const note = (status, msg) => { const e = { call: calls, at: new Date().toISOString(), status, msg: String(msg).slice(0, 300) }; events.push(e); console.log(`::warning title=Gemini recusou a chamada ${e.call}::${e.status} ${e.msg}`); };
+const URL = m => `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`;
+async function callGemini(body) {
+  for (let attempt = 1; ; attempt++) {
+    if (halted) throw new Error('halted: ' + halted);
+    if (calls >= MAX_CALLS) { halted = `call cap ${MAX_CALLS} reached`; throw new Error('halted: ' + halted); }
+    if (Date.now() > DEADLINE) { halted = 'deadline'; throw new Error('halted: deadline'); }
+    calls++;
+    let res, text;
+    try {
+      res = await fetch(URL(MODEL), { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': KEY }, body: JSON.stringify(body), signal: AbortSignal.timeout(5 * 60_000) });
+      text = await res.text();
+    } catch (e) { note('network', e.message ?? e); if (attempt >= 3) throw e; await sleep(20_000 * attempt); continue; }
+    if (res.ok) {
+      const j = JSON.parse(text);
+      tokensIn += j.usageMetadata?.promptTokenCount ?? 0; tokensOut += j.usageMetadata?.candidatesTokenCount ?? 0;
+      return j;
+    }
+    note(res.status, text);
+    // A daily or billing limit ends the run; a per-minute limit or an outage is waited out.
+    if (res.status === 401 || res.status === 403 || (res.status === 429 && /per day|daily|quota exceeded for quota metric.*day|billing/i.test(text))) {
+      halted = `${res.status} ${text.slice(0, 200)}`; throw new Error('halted: ' + halted);
+    }
+    if ((res.status === 429 || res.status >= 500) && attempt < 4) { await sleep(res.status === 429 ? 65_000 : 20_000 * attempt); continue; }
+    throw new Error(`${res.status} ${text.slice(0, 300)}`);
+  }
+}
+
+// ---------------------------------------------------------------- one step of one law
+async function step(st, id) {
+  const L = st.laws[id];
+  const src = await source(id, L);
+  const stage = L.stage;
+  const ctx = { ...src };
+  if (stage !== 'write') ctx.draft = JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8'));
+  if (stage === 'fix') ctx.report = JSON.parse(fs.readFileSync(F('report', `${id}.r${L.round}.json`), 'utf8'));
+  let j, bad;
+  try {
+    j = parseJson(answerText(await callGemini(request(stage, systemPrompt(stage, briefs), userParts(stage, id, L, ctx)))));
+    bad = stage === 'check' ? checkReport(id, j) : checkDraft(id, j);
+  } catch (e) {
+    if (halted) throw e;
+    bad = [String(e.message ?? e)];
+  }
+  if (bad.length) {
+    L.tries = (L.tries || 0) + 1;
+    (L.badLog ||= []).push(`${stage} r${L.round}: ${bad.join('; ')}`);
+    if (j) fs.writeFileSync(F('bad', `${id}.${stage}.r${L.round}.${Date.now()}.json`), JSON.stringify(j, null, 1));
+    if (L.tries >= MAX_TRIES) Object.assign(L, { stage: 'done', status: 'review', stuck: true, note: `stuck: ${MAX_TRIES} answers at ${stage} r${L.round} were refused` });
+    save(st);
+    return;
+  }
+  L.tries = 0;
+  if (stage === 'write') {
+    fs.writeFileSync(F('draft', id + '.json'), JSON.stringify(j, null, 1));
+    fs.writeFileSync(F('history', `${id}.draft0.json`), JSON.stringify(j, null, 1));
+    Object.assign(L, { stage: 'check', lastWords: words(sectionsText(j)) });
+  } else if (stage === 'fix') {
+    fs.writeFileSync(F('draft', id + '.json'), JSON.stringify(j, null, 1));
+    fs.writeFileSync(F('history', `${id}.draft${L.round + 1}.json`), JSON.stringify(j, null, 1));
+    Object.assign(L, { stage: 'check', round: L.round + 1, lastWords: words(sectionsText(j)) });
+  } else {
+    fs.writeFileSync(F('report', `${id}.r${L.round}.json`), JSON.stringify(j, null, 1));
+    const next = afterCheck(L.round, j);
+    L.lastVerdict = j.verdict;
+    Object.assign(L, next, next.status ? { doneOn: today() } : {});
+  }
+  save(st);
+}
+
+async function run() {
+  if (!KEY) { console.log('::warning title=Explicações: sem chamadas à IA::GEMINI_API_KEY is not set. Nothing was done.'); return; }
+  const st = load();
+  st.model = MODEL;
+  syncPool(st);
+  const rank = { fix: 0, check: 1, write: 2 }; // what is in flight finishes before a new law starts; then 'lei' kinds, then the rest, shortest first
+  const queue = Object.entries(st.laws)
+    .filter(([id, L]) => !L.status && (!ONLY.length || ONLY.includes(id)))
+    .sort((a, b) => rank[a[1].stage] - rank[b[1].stage] || (b[1].lei ? 1 : 0) - (a[1].lei ? 1 : 0) || a[1].pages - b[1].pages)
+    .map(([id]) => id);
+  save(st);
+  console.log(`explicações (${MODEL}): ${queue.length} laws waiting, cap ${MAX_CALLS} calls`);
+  const before = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
+  let next = 0;
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    while (next < queue.length && !halted) {
+      const id = queue[next++];
+      const L = st.laws[id];
+      try {
+        while (!L.status) await step(st, id); // one law runs to its end before this worker takes another
+      } catch (e) {
+        if (halted) return;
+        (L.badLog ||= []).push(`${L.stage}: ${e.message ?? e}`);
+        L.tries = (L.tries || 0) + 1;
+        if (L.tries >= MAX_TRIES) Object.assign(L, { stage: 'done', status: 'review', stuck: true, note: `stuck: ${e.message ?? e}` });
+        save(st);
+        console.log(`::warning title=Explicação não feita::${id}: ${e.message ?? e}`);
+      }
+    }
+  }));
+  st.runs.push({ on: new Date().toISOString(), calls, tokensIn, tokensOut, stopped: halted ?? 'queue ended', rejected: events });
+  save(st);
+  const after = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
+  console.log(`explicações: ${after - before} laws finished this run, ${calls} of ${MAX_CALLS} calls (${events.length} not accepted by the API${events.length ? `, the first was call ${events[0].call} at ${events[0].at}: ${events[0].status}` : ''}), ${tokensIn} tokens in / ${tokensOut} out; stopped: ${halted ?? 'queue ended'}`);
+  status();
+}
+
+function status() {
+  const L = Object.values(load().laws);
+  const n = f => L.filter(f).length;
+  const pub = n(x => x.status === 'publish'), rev = n(x => x.status === 'review');
+  console.log(`laws ${L.length}: publish ${pub}, review ${rev} (${n(x => x.stuck)} stuck), title-only ${n(x => x.status === 'title-only')}, reserved for Vota tu ${n(x => x.status === 'vota-tu')}, parked ${n(x => x.status === 'parked')}, in flight ${n(x => !x.status)}`);
+  if (pub + rev) console.log(`publish rate: ${Math.round(100 * pub / (pub + rev))}% of the ${pub + rev} finished (Claude pilot plan expected about half)`);
+}
+
+function exportDraft() {
+  const st = load(), items = {};
+  for (const [id, L] of Object.entries(st.laws)) {
+    if (L.status !== 'publish' && L.status !== 'review') continue;
+    const f = F('draft', id + '.json');
+    if (!fs.existsSync(f)) continue;
+    const { duvidas, notas, ...pub } = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const rep = F('report', `${id}.r${L.round}.json`);
+    const open = fs.existsSync(rep) ? JSON.parse(fs.readFileSync(rep, 'utf8')).issues.filter(x => x.severity !== 'low' || L.status === 'review') : [];
+    items[id] = { ...pub, pages: L.pages, sha256: L.sha256, status: L.status, round: L.round, openIssues: L.status === 'review' ? open : [] };
+  }
+  fs.writeFileSync(F('explicacoes.draft.json'), JSON.stringify({ generatedAt: new Date().toISOString(), model: MODEL, items }, null, 1));
+  console.log(`exported ${Object.keys(items).length} laws to tools/explicacoes-gemini/explicacoes.draft.json (not the site file)`);
+}
+
+const cmd = process.argv[2] ?? 'run';
+await ({ run, status, export: exportDraft }[cmd] ?? (() => console.log('usage: node tools/explicacoes.mjs run|status|export')))();

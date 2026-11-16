@@ -8,6 +8,8 @@ import { createHub } from './vota-tu-hub';
 import { createPrimeira } from './vota-tu-primeira';
 import { createPercurso } from './vota-tu-percurso';
 import { createQuem } from './vota-tu-quem';
+import { createDois } from './vota-tu-dois';
+import { createDiz } from './vota-tu-diz';
 
 /*
  * "Vota tu": the hub and its three games (Funil, Cartas, Às cegas), as played and signed off by the playtesters.
@@ -26,7 +28,11 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   const percurso = createPercurso(S);
   // «Quem escreveu?» last of all, for the same reason.
   const quem = createQuem(S);
-  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira, percurso, quem };
+  // «A dois · A mesa» after it, same reason.
+  const dois = createDois(S);
+  // «Diz e faz» after them, same reason.
+  const diz = createDiz(S);
+  const GAMES: Record<GameId, Game> = { hub, funil, cartas, cegas, primeira, percurso, quem, dois, diz };
   let G: GameId = 'hub';
   function render(toTop: boolean): void {
     // FLIP: remember where each [data-fk] element was (relative to the widget), so it can slide to its new place.
@@ -91,7 +97,8 @@ export function mountVotaTu(scr: HTMLElement, d: VotaTuData, track?: (g: string)
   function openGame(g: string): void {
     if (g === 'funil') openFunil();
     else if (g === 'percurso') { percurso.enter(); go('percurso'); }
-    else if (g === 'duo') { funil.startDuo(); go('funil'); }
+    else if (g === 'diz') { diz.enter(); go('diz'); }
+    else if (g === 'duo' || g === 'dois') go('dois');
     else if (g === 'hub' || g === 'cartas' || g === 'cegas' || g === 'primeira' || g === 'quem') go(g);
   }
   const onClick = (e: Event): void => {

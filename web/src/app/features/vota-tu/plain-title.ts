@@ -17,3 +17,13 @@ export function titleToShow(plainTitle: string | undefined, hidesAuthor: boolean
   const t = (plainTitle ?? '').trim();
   return !t || (hidesAuthor && !open) ? null : t;
 }
+
+/**
+ * A law the games may deal: a pool law with a short text (resumos.json `cardText`) or, failing that, a plain title that does not name its
+ * author. A law with neither is never dealt: its card would lead with a 90-word official title. `r` = null/undefined when it has no summary.
+ */
+export function isPlayable(law: { auth: string }, r: { cardText?: string; plainTitle?: string } | null | undefined, parties: { code: string; name: string }[]): boolean {
+  if ((r?.cardText ?? '').trim()) return true;
+  const plain = (r?.plainTitle ?? '').trim();
+  return plain !== '' && !namesAuthorIn(plain, parties, law.auth.split(', '));
+}
