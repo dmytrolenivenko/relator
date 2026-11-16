@@ -13,4 +13,6 @@ import { DERIVED_RULES_VERSION, derivedWeek } from './lib/constants.mjs';
 
 const key = `derived-v${DERIVED_RULES_VERSION}-${derivedWeek()}`;
 console.log(`key=${key}`);
-if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `key=${key}\n`);
+// The week itself too: the weekly slow sources (lib/weekly.mjs) keep their "fetched this week" marks in a cache named after it.
+console.log(`week=${derivedWeek()}`);
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `key=${key}\nweek=${derivedWeek()}\n`);

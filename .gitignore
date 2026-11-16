@@ -47,3 +47,7 @@ web/public/derived.next/
 
 # Gemini explanations test run: downloaded PDFs and extracted text, rebuilt on demand
 tools/explicacoes-gemini/.cache/
+
+# Marks of the weekly slow sources ("fetched this week"), kept by the CI cache: tools/lib/weekly.mjs
+.weekly/
+.weekly-pending/

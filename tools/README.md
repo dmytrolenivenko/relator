@@ -107,6 +107,32 @@ flags, and the next runs compare against the new values.
 To ship a code change while an official file is wrong: *Run workflow* with **skip_data** (builds and deploys
 the data already committed; no download, no history).
 
+## Weekly sources (lib/weekly.mjs)
+
+Four sources change a few times a year and sit on sites that often refuse GitHub's runners, so they are asked **once a week**
+(the week starts on Monday, like `derived/`): the **TC party register** (inside `parties.mjs`), **`primeira-vez.mjs`** (CNE +
+Portal do Eleitor) and **`glossary.mjs`**. Everything else stays daily.
+
+The failure rule is the same as for daily sources, with a week as the window:
+- Not fetched yet this week = **due**: the run asks the site. Refused → the last copy is read and the job turns **red** (step 10);
+  tomorrow it asks again, every day, until it works. A missed Monday never goes quiet.
+- Fetched this week → not asked again, the published data stays, **not** a failure.
+
+"Fetched this week" = a file per source in `.weekly/`, written only after a real download (never after reading a last copy).
+Under `run.mjs` the mark is first held in `.weekly-pending/` and moved to `.weekly/` only if the step passed and the new data
+folder was swapped in, so a page that answers 200 but empty (the TC has done this), numbers that fell, or a stopped run leave the
+source due. CI
+keeps it in the Actions cache (steps 3b restore, 4d save; saved even when the job is red for another reason).
+`VP_WEEKLY_REFRESH=1 node tools/<script>.mjs` asks the site now; locally delete `.weekly/` for the same.
+
+## resumos-report.mjs — did the Haiku summaries run? (step 4c/10)
+
+`resumos.mjs` runs inside step 4/10 (last of its scripts), so it has no step line of its own. Step **4c/10 · Summaries with
+Haiku: what happened** runs `node tools/resumos-report.mjs` right after: read-only, never fails the job. It says whether
+`resumos.json` was written today (ran and published) or is older (failed or skipped, published copy kept), how many summaries
+are published and waiting, and whether `.data-skipped.md` lists `resumos.mjs`. Same text goes to the run's Summary page.
+Today's counts and cost are the `resumos: N publicados …` line in the 4/10 log.
+
 ## explicacoes.mjs — law explanations with Gemini (test run, not published)
 
 `node tools/explicacoes.mjs [run|status|export]` writes, checks and fixes the six-section explanation (+ card text) of every initiative with a text **except the 525 Vota tu laws** (those are done apart, with a stronger model; `status: 'vota-tu'` in state.json) with

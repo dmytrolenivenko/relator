@@ -16,10 +16,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { LIVE_DIR, download, fetchOrKept, keepRaw, writeOut } from './lib/official.mjs';
+import { LIVE_DIR, download, fetchOrKept, keepRaw, writeOut, weeklyDone } from './lib/official.mjs';
+import { skipUnlessDue } from './lib/weekly.mjs';
 import { CNE_FAQ_TOPICS, cneFaqUrl, PORTAL_ELEITOR, PRIMEIRA_VEZ_LICENCE, PORTAL_LICENCE, CNE_CADERNO, CADERNO_LICENCE, GOV_GUIA, GOV_LICENCE } from './lib/constants.mjs';
 import { pdfText } from './lib/pdf-text.mjs';
 import { parseCneFaq, parsePortalField, parseCaderno, parseGovGuide, buildFacts, buildCards, checkPool } from './lib/primeira-vez.mjs';
+
+// Voting rules change around an election or a law change: asked once a week (lib/weekly.mjs).
+skipUnlessDue('primeira-vez', ['primeira-vez.json'], LIVE_DIR);
 
 // Both sites change bytes on every request (the CNE's «A decorrer» sidebar, SharePoint tokens) while the questions stay the same.
 // tools/run.mjs keeps the previous copy while the published JSON is the same, so the fingerprint does not churn daily.
@@ -69,5 +73,6 @@ writeOut('primeira-vez.json', {
   }
 });
 
+weeklyDone('primeira-vez');
 const sim = cards.filter(c => c.verdict === 'sim').length;
 console.log(`primeira vez: ${Object.keys(facts).length} factos, ${cards.length} cartas (${sim} sim, ${cards.length - sim} não)`);
