@@ -45,7 +45,7 @@ const slugOf = code => code.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^
 // changes a few times a year, and every Parliament file is still today's.
 let registerFromCopy = false;
 async function readRegister() {
-  const { buf, receipt, kept } = await fetchOrKept('tc-registo', async () => {
+  const { buf, receipt, kept, weeklySkipped } = await fetchOrKept('tc-registo', async () => {
     const buf = await download(TC_LIST);
     return { buf, receipt: keepRaw('tc-partidos.html', buf, {
       id: 'tc-registo',
@@ -54,8 +54,8 @@ async function readRegister() {
       url: TC_LIST,
       licence: 'A página oficial não indica licença'
     }) };
-  });
-  registerFromCopy = kept;
+  }, { weekly: true }); // the register changes a few times a year: asked once a week (lib/weekly.mjs)
+  registerFromCopy = kept || !!weeklySkipped;
 
   // Read each table row on its own: rows carry stray HTML comments and extra notes,
   // so one big regex silently skips some of them.

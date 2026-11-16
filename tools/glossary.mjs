@@ -14,7 +14,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { logFlags } from './lib/flags.mjs';
-import { LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, download, fetchOrKept, keepRaw, decode, assertDecoded, versionDay, writeOut } from './lib/official.mjs';
+import { LIVE_DIR, ACCEPT_DATA_DROP, warnAccepted, download, fetchOrKept, keepRaw, decode, assertDecoded, versionDay, writeOut, weeklyDone } from './lib/official.mjs';
+import { skipUnlessDue } from './lib/weekly.mjs';
+
+// A page that almost never changes: asked once a week (lib/weekly.mjs).
+skipUnlessDue('glossary', ['glossary.json'], LIVE_DIR);
 
 const GLOSSARY_URL = 'https://www.parlamento.pt/Paginas/Glossario.aspx';
 
@@ -115,4 +119,5 @@ writeOut('glossary.json', {
   terms: out
 });
 
+weeklyDone('glossary');
 console.log(`glossário: ${out.length} termos, ${out.filter(t => t.definition).length} com definição, ${out.filter(t => t.seeAlso).length} com remissões`);

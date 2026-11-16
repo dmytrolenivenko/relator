@@ -92,6 +92,16 @@ jobs:
           # rebuilds (an inexact hit is not cache-hit), but if that build fails the last good pages are what the build step finds, not an empty folder.
           restore-keys: derived-v
 
+      # Slow sources (TC party register, CNE + Portal do Eleitor, glossary) are asked once a week, not daily (tools/lib/weekly.mjs).
+      # This restores the marks of what was already fetched this week (the newest cache of the week). A source with no mark is DUE:
+      # the site is asked, and if it refuses, the job turns red as for any daily source and tomorrow asks again.
+      - name: '3b/10 · Restore this week''s marks of the slow sources (TC register, CNE, glossary)'
+        uses: actions/cache/restore@v4
+        with:
+          path: .weekly
+          key: weekly-v1-${{ steps.dkey.outputs.week }}-none
+          restore-keys: weekly-v1-${{ steps.dkey.outputs.week }}-
+
       # Opens as 12 collapsible blocks "── [n/12] script.mjs — what it does": the failing one stays open, with the script's own error.
       - name: '4/10 · Download official data and rebuild it (12 scripts)'
         id: data
@@ -125,6 +135,23 @@ jobs:
           ANTHROPIC_RELATOR_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
           VP_RESUMOS_MAX: '300'
           VP_RESUMOS_MAX_USD: '3'
+
+      # Read-only: says in plain words whether the AI summaries (resumos.mjs, the last of the 12 scripts above) ran in this run.
+      # It is its own line here because otherwise it is only a block inside step 4. Never fails the job.
+      - name: '4c/10 · Summaries with Haiku: what happened (report only)'
+        if: ${{ !cancelled() && !inputs.skip_data }}
+        continue-on-error: true
+        run: node tools/resumos-report.mjs
+
+      # Saves the marks even when the job is red for another reason: what was fetched this week stays fetched (a new key each run,
+      # the next run restores the newest one). A source that was refused has no mark and is asked again tomorrow.
+      - name: '4d/10 · Save this week''s marks of the slow sources'
+        if: ${{ !cancelled() && hashFiles('.weekly/*.json') != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .weekly
+          key: weekly-v1-${{ steps.dkey.outputs.week }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       # The data step failed (no published copy for a required step, the cross-file checks): put back the data as
       # committed, so the build below still deploys today's code with yesterday's data. A code release never waits on a data source.

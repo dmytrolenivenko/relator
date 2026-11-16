@@ -38,11 +38,15 @@ import { flagLine } from './lib/flags.mjs';
 import { healthProblems } from './lib/health.mjs';
 import { errorTail } from './lib/shape.mjs';
 import { BIG, STEPS, blockedBy, notRunWhy } from './lib/steps.mjs';
+import { promoteMarks } from './lib/weekly.mjs';
 
 const RUN_START = Date.now();
 const STAGING = path.join(ROOT, '.data-next');
 const PREVIOUS = path.join(ROOT, '.data-prev');
 const CACHE = path.join(ROOT, '.data-cache');
+// "Fetched this week" marks of the weekly sources (lib/weekly.mjs), held per step until the step passed and the swap is done.
+const WEEKLY_PENDING = path.join(ROOT, '.weekly-pending');
+const weeklyHeld = []; // pending folders of the steps that passed
 const FLAGS_REPORT = '.data-flags.md'; // read by .github/workflows/deploy-prod.yml ("Report flagged data"); not published
 // BIG and STEPS (the data steps, in order, with their outputs) live in lib/steps.mjs.
 // Secrets only some steps need: removed from every other step's environment.
@@ -108,6 +112,7 @@ function runStep(step, env) {
 fs.rmSync(STAGING, { recursive: true, force: true });
 fs.mkdirSync(STAGING, { recursive: true });
 fs.rmSync(CACHE, { recursive: true, force: true });
+fs.rmSync(WEEKLY_PENDING, { recursive: true, force: true });
 fs.writeFileSync(path.join(ROOT, CHANGES_REPORT), '');
 
 const timings = []; // for the table printed at the end (and on the failure path)
@@ -130,7 +135,8 @@ for (const [i, step] of STEPS.entries()) {
   // ::group:: makes each script a collapsible block in the GitHub log, with the title always visible.
   console.log(`\n::group::── ${tag} — ${step.what} (a failure keeps the published copy)`);
   const t0 = Date.now();
-  const env = { ...process.env, VP_OUT_DIR: STAGING, VP_CACHE_DIR: CACHE };
+  const pending = path.join(WEEKLY_PENDING, step.script);
+  const env = { ...process.env, VP_OUT_DIR: STAGING, VP_CACHE_DIR: CACHE, VP_WEEKLY_PENDING: pending };
   for (const k of STEP_SECRETS) if (!step.keys?.includes(k)) delete env[k];
   const { res, stderr } = runStep(step, env);
   const took = fmtSecs(Date.now() - t0);
@@ -150,6 +156,7 @@ for (const [i, step] of STEPS.entries()) {
     }
     console.log(`✔ ${tag} done in ${took}`);
     passed.add(step.script);
+    weeklyHeld.push(pending);
     timings.push({ script: step.script, result: 'ok', took });
     continue;
   }
@@ -371,6 +378,12 @@ try {
   throw err;
 }
 fs.rmSync(PREVIOUS, { recursive: true, force: true });
+// The new data is live: the weekly sources downloaded by steps that passed count as fetched this week (lib/weekly.mjs).
+{
+  const marked = promoteMarks(weeklyHeld);
+  if (marked.length) console.log(`Weekly sources fetched this week, not asked again until next Monday: ${marked.join(', ')}.`);
+  fs.rmSync(WEEKLY_PENDING, { recursive: true, force: true });
+}
 
 /* ------------------------------------------------------------------ *
  * 5. Raw copies no receipt points to (a reverted download, an older version)

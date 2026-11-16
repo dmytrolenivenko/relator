@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { flagLine } from './flags.mjs';
+import { weeklyDue, weeklyMark } from './weekly.mjs';
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..', '..');
 // What the site serves. tools/run.mjs points OUT_DIR at a staging folder (VP_OUT_DIR) and
@@ -306,17 +307,37 @@ function markKept(id, receipt) {
  * copy the published data cites. Returns { buf, receipt, kept }. Anything but an unreachable site still throws; so does
  * an unreachable site with no copy to fall back on (exit UNREACHABLE: tools/run.mjs keeps the step's published outputs).
  */
-export async function fetchOrKept(id, get) {
+export async function fetchOrKept(id, get, { weekly = false } = {}) {
+  // A weekly source already fetched this week is not asked again: its last copy, and not a failure (lib/weekly.mjs).
+  if (weekly && !weeklyDue(id)) {
+    const copy = await lastCopy(id);
+    if (copy) {
+      console.log(`${id}: a weekly source, already fetched this week; read from its copy downloaded ${copy.receipt.fetchedAt} (VP_WEEKLY_REFRESH=1 asks the site now).`);
+      return { ...copy, kept: false, weeklySkipped: true };
+    }
+  }
   const mark = keptMark(id);
   let err;
   if (!mark || !fs.existsSync(mark)) {
-    try { return { ...(await get()), kept: false }; } catch (e) { if (!isUnreachable(e)) throw e; err = e; }
+    try {
+      const got = await get();
+      if (weekly) weeklyMark(id);
+      return { ...got, kept: false };
+    } catch (e) { if (!isUnreachable(e)) throw e; err = e; }
   }
   const copy = await lastCopy(id);
   if (!copy) throw err ?? unreachable(new Error(`${id}: an earlier script of this run read its last copy, which is no longer readable`));
+  readFromCopy = true;
   markKept(id, copy.receipt);
   console.log(`::warning title=Last copy: ${id}::${err ? `${err.cause?.code ?? err.message}. ` : 'Same copy as an earlier script of this run. '}${id} is read from its copy downloaded ${copy.receipt.fetchedAt}; the next day's run asks the site again.`);
   return { ...copy, kept: true };
+}
+
+let readFromCopy = false; // some source of this script came from its last copy: its weekly mark must not be written
+/** A whole-script weekly source finished: records the week, unless any of its pages was read from a last copy instead of the site. */
+export function weeklyDone(id) {
+  if (readFromCopy) console.log(`${id}: read from a last copy, so it is not marked as fetched this week: the next run asks the site again.`);
+  else weeklyMark(id);
 }
 
 /** A value plus where it came from. This is what the site's source chips render. */
