@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T19:17:11.155Z",
+  "generatedAt": "2026-11-17T13:37:43.342Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -32,7 +32,7 @@
       "id": "ar-oe-alteracoes-2026:48c4a115922a",
       "name": "Assembleia da República · Orçamento do Estado 2026: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=Zn0HDJYNJZHtj2pofMI37EfNbFRV2OLt0%2fbUY9QLitrcgKOIDe7KiwNRfj3f2zBJfu7VRHN2l1%2b115sFM0ce8aL8CSKLr1MGNWm096b1wD4GBEw2YyEDufiAQ9ceRYBcNDbSglmIaI78kGn0e6BhlTeT18TvQn8qy9qRxCzjFb8tbha9KGx4IDVWw5uZ%2fmySvlC8BxQ%2fccSfYhGwMR4acTYWHIhmvvQafnBAUR9DZvlccW9Zjy9%2fzDKvzYBJHO%2bWDCUYafMOU11n%2btV%2fHunPXtcDdux%2fRuxjr4Hsk4FmZRR1atFaG82jYvUOQ3q6Cb5SWh4T5heoZtZqEFW7gYOeplXoPxhhc9dcB7UeSloeeYuvK3gExyqnM%2b7Kp9fAK2qNPfvUq1Q8aBnf%2bV%2b11izKntJs54GFS7v1ikw8XtsbidMes203P14FAflIoW8uLvKj&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=Zax3TJZPnqqO4qIL0uaU0I0WGJYKwWkTXf%2b2WHYydx5qXeilf4lb5oMlXqOELiIwMhgPN%2bsdDnzn197q4IYSjJVks8DaVL%2f9%2f44rJRLNfdY4XMQ7UGhVE4AJFT5k0Q8wGxBqmiLWuyjfQGUsKSrTDL7807Vk55UJfZKGzHKdaEBJyW6KdRl4mlEpIVVqK4mI7ZbvTOQ3yQlfEblFtcevUgoo%2bBWN%2bBQefBCFEYkxZmBlyB34jRKKiwMxNJdcZ3iBhsW6trj03DXvEmv2ma84c5bhlbTHHeziGUgMRd1wml%2bEUH9gtfUhmv5nRd4BJMOthj9hYwu60GcFiu1Ds1lkBvieqAFSjh2bRbmBa4ywNH2BXXpTqAEtksXW9zJF88FoUFOMUh9nZeZ6mDXekOgULG%2fugB26hcaU2CZnml0qJdQ%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -40,21 +40,21 @@
       "copy": "data/raw/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6716719,
       "sha256": "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f",
-      "fetchedAt": "2026-11-16T19:17:08.157Z"
+      "fetchedAt": "2026-11-17T13:37:39.903Z"
     },
     {
-      "id": "ar-oe-alteracoes-2027:b85fc7b043e7",
+      "id": "ar-oe-alteracoes-2027:29cea414732f",
       "name": "Assembleia da República · Orçamento do Estado 2027: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=0ocJjixSMmAcm6QL3oTkAkJtCDqevjDwRX%2fTuBUoqU5LvBMwuB2HRdEiFNMB5Fo%2fXWKoHCBNk%2fIldiIiSurtNP1eAmmd%2bjXD6ZMeMS8wO9CzuYbCRFrvwkStUBitdq4wBiYGcQwDWO4w3q5hzDa%2b0ZUe7JAN7uA%2fGaDMSv00Vt7encAyw3ra%2bTfz4YMV7O6TiQpGd7b1NLEJqY9UkR7sMCvnK6Eq7rL%2bTIsj8eOaWDLSIqhb0KCJZzsjaxEke2luxmXP7oWu23Aw7NwjcYzVoh36wQThYKDJVbKLuSGVyjjJ0HaEG3ZdfevG8W%2bkDLbAcj%2fatemPP0YlVyweb2nc1Ro9%2fjNb6k4j9r3HiE6Z5afaB4NiEX9URQLoZ1gObIiPHZ6UQtA5SqvPLZ%2fOzKJoz0iEPlDJ%2bya5eq%2fshsdaiOI%3d&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=vLKbcJg8TPRybK9IuP%2b3ghHRn7fqas0w8TrrM0yQA4La60QBL%2b2tTWyqsfa8AGFuDNIDn%2f7GzSkPn71YrpEK2hnJOUQi7oOCdhIg5ffha7Wd%2f3jPyqHC%2bVIBypmaALWuq2O4LwyXfUxJ%2bHcdxSQYwM6Qc7%2bmFaZ%2bvmqIsPkwZqcKqfMs6cC9%2fCpJOr%2bdPWhpYj5Csmc1yhMnCQP2hGcIrJv0w35bQsC9WRHaZH1TGD%2bTc9oJOc%2fzCdYZk1i3qAIbCOWUO8frNP8J4bcj%2f5JN4u0UWSXVfN9VooS8NNoNIr8k9EEq%2ft6EYy236uEvXO3XDrVtQQlD1u2GOf36puqzgwNPHI5gPi1zWfQukDnhoe1PYvAHJt4sn%2fVKHRH1MEEqd3AINjwFuiK11w3AUJcMH1ianG5%2f8EWA2Njk42a4Wxg%3d&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "OEPropostasAlteracao2027Or_json.txt",
-      "copy": "data/raw/b85fc7b043e7-OEPropostasAlteracao2027Or_json.txt",
-      "bytes": 6404532,
-      "sha256": "b85fc7b043e75cdb9341fe9a0dafa905793e98d41f5439b5319464464898a406",
-      "fetchedAt": "2026-11-16T19:17:11.062Z"
+      "copy": "data/raw/29cea414732f-OEPropostasAlteracao2027Or_json.txt",
+      "bytes": 6404468,
+      "sha256": "29cea414732f5cb93760fdbb6f7926a16146de5c53d508857837fce7cc094346",
+      "fetchedAt": "2026-11-17T13:37:43.247Z"
     }
   ],
   "budgets": [
@@ -11322,12 +11322,12 @@
           "approved": 0,
           "partial": 0,
           "rejected": 0,
-          "notVoted": 65,
-          "pending": 2834,
-          "other": 18
+          "notVoted": 67,
+          "pending": 2831,
+          "other": 19
         },
         "src": {
-          "source": "ar-oe-alteracoes-2027:b85fc7b043e7",
+          "source": "ar-oe-alteracoes-2027:29cea414732f",
           "field": "PropostaDeAlteracao[] (ID, Estado)",
           "rule": "Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial."
         }
@@ -11404,14 +11404,15 @@
               "approved": 0,
               "partial": 0,
               "rejected": 0,
-              "notVoted": 11,
-              "pending": 693,
-              "other": 3
+              "notVoted": 13,
+              "pending": 690,
+              "other": 4
             },
             "byState": {
-              "Aguarda Voto em Comissão": 693,
-              "Retirado(a)": 8,
+              "Aguarda Voto em Comissão": 690,
+              "Retirado(a)": 10,
               "Remetido(a) a Plenário": 3,
+              "Substituído(a)": 1,
               "Não Admitida": 3
             }
           },
@@ -11586,7 +11587,7 @@
           }
         ],
         "src": {
-          "source": "ar-oe-alteracoes-2027:b85fc7b043e7",
+          "source": "ar-oe-alteracoes-2027:29cea414732f",
           "field": "PropostaDeAlteracao[] (GrupoParlamentar_Partido, Proponentes[].GP_Partido, Estado)",
           "rule": "Proponente = campo GrupoParlamentar_Partido, sem alterações. Uma proposta conjunta (ex.: \"PSD, CDS-PP\") conta uma vez, na linha conjunta. Quando o campo traz nomes de deputados em vez de um grupo, conta na linha \"Deputados do <partido>\", com o partido do campo Proponentes[].GP_Partido. Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial. Ordem dos lugares no Parlamento (do maior grupo para o menor); linhas conjuntas e de deputados a seguir ao primeiro partido. Não é uma classificação."
         }
@@ -11594,7 +11595,7 @@
       "approved": {
         "value": [],
         "src": {
-          "source": "ar-oe-alteracoes-2027:b85fc7b043e7",
+          "source": "ar-oe-alteracoes-2027:29cea414732f",
           "field": "PropostaDeAlteracao[] (ID, Numero, Titulo, Iniciativas_Artigos[].Titulo, Estado, Tipo, Data, Ficheiro, Tema, Requerimentos[], Votacoes[])",
           "rule": "Propostas aprovadas ou aprovadas em parte (ver as listas de estados), pela ordem dos proponentes e do número. Título, estado e tipo oficiais, sem alterações; Data = data da proposta. Tipo = campo Tipo, sem alterações (Aditamento, Substituição, Eliminação…, como o Parlamento os escreve). Votos de cada proposta, do campo Votacoes[].GruposParlamentares (GrupoParlamentar e Voto, lado a lado), sem alterações: cada votação como o Parlamento a publica (uma proposta votada por partes tem uma votação por parte, nunca juntas), com a data, o que foi votado (Descricoes, SubDescricao ou DiplomasTerceirosouPropostasDeLeiMapas) e o resultado (ResultadoCompleto). O nome do grupo passa a sigla pelo nome em parties.json (sem contar maiúsculas nem acentos); um deputado escrito \"Nome(SIGLA)\" fica com o nome e a sigla. Pela ordem dos lugares. Tema = campo Tema, separado por \";\", sem alterações. Uma proposta sem nenhuma votação no ficheiro (campo Votacoes vazio) aparece sem posições, com o seu estado oficial, que diz porquê (ex.: Retirado(a), Não Admitida, Prejudicado(a)). Pedidos de avocação = campo Requerimentos[].Requerimento (Data, Titulo, Observacoes, Ficheiro), sem alterações. «Aprovado» / «não aprovado» = o campo Aprovado (True / False), sem mais leitura: um pedido substituído ou retirado também tem False."
         }
