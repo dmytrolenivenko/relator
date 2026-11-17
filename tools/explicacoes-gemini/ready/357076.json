@@ -1,0 +1,25 @@
+{
+ "id": "357076",
+ "hoje": "O texto não explica como funcionam hoje o registo e a fiscalização de quem representa interesses (lobby).",
+ "oQueMudaria": [
+  "Seria criado o Conselho de Gestão do Registo de Transparência da Representação de Interesses (RTRI), um órgão independente junto da Assembleia da República, com três membros eleitos pelo método de Hondt (uma forma de repartir lugares em proporção aos votos de cada partido).",
+  "Os membros teriam um mandato renovável, mas quem já tivesse cumprido oito anos ou mais não poderia ser reeleito. Não poderiam acumular com cargos políticos nem com a atividade de lobby.",
+  "O Conselho passaria a gerir as inscrições, aplicar sanções, decidir reclamações, publicar relatórios e avisar o Ministério Público quando alguém não se registasse ou fizesse declarações falsas.",
+  "O RTRI começaria a funcionar em pleno a 1 de janeiro de 2027, data em que os membros do Conselho de Gestão tomariam posse.",
+  "Os representantes de interesses profissionais que já existem teriam de se registar até 60 dias depois dessa data.",
+  "A lei só se aplicaria aos municípios, empresas locais e entidades intermunicipais a partir de 1 de junho de 2027, e às freguesias a partir de 1 de janeiro de 2028. As sanções começariam a 1 de junho de 2027."
+ ],
+ "quemSeriaAfetado": "Os membros do novo Conselho de Gestão, as entidades públicas e quem faz representação de interesses (lobby) junto do Estado.",
+ "porque": "Quem propõe diz que quer cumprir a lei anterior, criando o Conselho de Gestão e dando mais tempo de adaptação às autarquias e às sanções.",
+ "quando": "A lei entraria em vigor no dia seguinte ao da publicação. O Conselho começaria a funcionar a 1 de janeiro de 2027, e as autarquias teriam prazos próprios até 2028.",
+ "oQueOTextoNaoDiz": "O texto não diz quanto ganharia o presidente, que teria o salário de um cargo de direção superior de 2.º grau, nem o valor do «índice 100» usado para os outros membros.",
+ "cardText": "Seria criado o Conselho de Gestão do Registo de Transparência da Representação de Interesses (lobby), que começaria a funcionar a 1 de janeiro de 2027, com mais tempo para as autarquias.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-17",
+  "por": "Claude (Sonnet)",
+  "origem": "Frases no presente em vez de condicional; «método de Hondt» sem explicação.",
+  "alteracoes": "Condicional; explicado o método de Hondt. 2.ª ronda (verificação completa da linguagem): reescritos hoje, quemSeriaAfetado, porque, quando, oQueOTextoNaoDiz, cardText.",
+  "fonte": "nao"
+ }
+}

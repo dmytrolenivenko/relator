@@ -31,7 +31,7 @@ open the original **only where there is a doubt**. Goal: no errors, no typos, an
 
    - **Doubt:** `node tools/explicacoes.mjs src <id>` prints the path of the law's text. Open only the passage that settles the doubt (grep the number, the article, the phrase);
      read the whole text only if the law is broken or the draft is missing. Set `revisao.fonte` to `"parcial"` (passage) or `"lida"` (whole text).
-   - **No doubt:** do not open the original. Plain-language pass only. `revisao.fonte` = `"nao"`.
+   - **No doubt:** do not open the original. Do the **full plain-language check below (step 4)**, never a skim. `revisao.fonte` = `"nao"`.
    - **No draft file** (a law stuck with 3 refused answers, listed by `todo` as "no draft"): write it from the original, `fonte: "lida"`.
 
 4. **Write `ready/<id>.json`**: same shape as the draft (`id`, `hoje`, `oQueMudaria` list, `quemSeriaAfetado`, `porque`, `quando`, `oQueOTextoNaoDiz`, `cardText`, `duvidas`) plus
@@ -39,7 +39,22 @@ open the original **only where there is a doubt**. Goal: no errors, no typos, an
    Plain-language rules (from the brief): short sentences, everyday words, every technical term explained the first time (IAS, ISP, taxa de esforço, spread, majoração,
    CAOP, portaria...), effect first. **Readability never costs a fact**: keep every number, condition, exception and deadline. Never guess: if the source is unclear, say so
    in "oQueOTextoNaoDiz". Keep the proposal voice ("passaria a") and attribute reasons ("Quem propõe diz que…"). Neutral words; no party or person names; card text 12 to 45 words.
-   A clean draft still gets a `ready/` file (even if the only change is language): the file is the record that the law was reviewed.
+   A clean draft still gets a `ready/` file: the file is the record that the law was reviewed.
+
+   **Plain-language check: on EVERY law, one by one, the goal is a nice human explanation.** "Saving tokens" applies to opening the original, never to this check. Gemini's
+   wording stays close to the legal text and often sounds like a lawyer, so never assume a draft is already plain: read each field and test it.
+   - Read each sentence as if explaining it to a neighbour at the kitchen table. If a person would not say it out loud, rewrite it.
+   - Replace legal phrases: "em sede de", "nos termos de", "sujeitos passivos", "Orçamento do Estado subsequente" (say "o próximo Orçamento do Estado"), "titularidade histórica"
+     (say what it means), "suplemento remuneratório", "consignar", "repristinar", "diploma", "ónus", "devassa", "ilíquida" and the like. Explain every term, sigla and law number
+     the first time, in a few plain words.
+   - One idea per sentence; no sentence that needs two commas to follow. Effect first, article numbers only if the reader needs them.
+   - Tenses: the whole explanation in the proposal voice ("passaria a", "teria de"), no mix of present and conditional.
+   - Each field has its job: "hoje" says how it is now, "oQueMudaria" only changes, "quando" only dates; nothing sits in the wrong section.
+   - Check "hoje", "porque" and the card text too, not only the bullets. The card must read well on its own.
+   - **Rewrite whatever fails this test; leave whatever passes it.** Do not reword text that is already plain (that only adds risk of errors), but never mark a law
+     "already clear" without having applied every point above. Never lose a number, condition, exception or deadline while simplifying.
+   - In `revisao.alteracoes` say what you actually checked and changed ("explicados IAS e majoração; frases partidas; tempos no condicional"). If you changed nothing, say what
+     you verified ("lido: termos explicados, frases curtas, tempos coerentes"). "Rascunho correto" alone is not acceptable.
 
 5. **Move it.** Once the ready file is written, delete `draft/<id>.json`. Leave `history/`, `report/` and `state.json` alone (`state.json` is written only by the daily job).
 
@@ -47,6 +62,7 @@ open the original **only where there is a doubt**. Goal: no errors, no typos, an
 
 7. **Report to the user**, short, in this shape:
    - how many laws were reviewed, how many in each `fonte` (nao / parcial / lida), and how many Gemini got wrong in a way that changed the content (not just wording);
+   - how many laws you **reworded** and how many you **left unchanged after the plain-language check** (so a shortcut shows up); if more than a few were left unchanged, say why;
    - for each law where you changed content or opened the source: id, title, one line on what was wrong;
    - the readable before/after is optional: offer it, do not build it unless asked.
    Do not commit. Say that nothing was committed.

@@ -1,0 +1,20 @@
+{
+ "id": "345993",
+ "hoje": "Segundo o texto, o SIFIDE II dá às empresas um crédito de imposto (IRC) de 32,5% a 82,5% das despesas com investigação e desenvolvimento. Isso inclui comprar partes de fundos de investimento que financiam empresas dessa área.",
+ "oQueMudaria": [
+  "O SIFIDE deixaria de dar benefícios fiscais a quem investisse em fundos de investimento ou de capital de risco, ou comprasse participações em empresas."
+ ],
+ "quemSeriaAfetado": "As empresas que usam o SIFIDE e os fundos de investimento ou de capital de risco ligados a ele.",
+ "porque": "Quem propõe diz que o regime atual promove investimentos de má qualidade, jogos contabilísticos e esquemas de financiamento abusivos, sem investigação e desenvolvimento a sério.",
+ "quando": "A lei entraria em vigor no dia seguinte ao da publicação.",
+ "oQueOTextoNaoDiz": "O texto não diz se os investimentos já feitos em fundos, ao abrigo das regras antigas, manteriam algum benefício durante uma transição.",
+ "cardText": "O SIFIDE deixaria de dar benefícios fiscais a quem investe em fundos de investimento ou de capital de risco, ou compra participações em empresas.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-17",
+  "por": "Claude (Sonnet)",
+  "origem": "A sigla SIFIDE não era explicada.",
+  "alteracoes": "Explicada a sigla; resto igual. 2.ª ronda (verificação completa da linguagem): reescritos oQueMudaria, porque, oQueOTextoNaoDiz, cardText.",
+  "fonte": "nao"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "356488",
+ "hoje": "O Decreto-Lei n.º 140/2019 regula o acesso aos serviços públicos de transporte expresso de passageiros e aos terminais e interfaces rodoviários.",
+ "oQueMudaria": [
+  "Os operadores de interfaces ou terminais rodoviários teriam de comunicar à Autoridade da Concorrência as queixas que mostrassem práticas contra a concorrência.",
+  "Se a gestão de uma infraestrutura pública fosse entregue a uma entidade privada, as condições de gestão, acesso e exploração teriam de constar de um contrato de concessão.",
+  "Se um operador recusasse o acesso por falta de capacidade e não houvesse alternativa, a Autoridade da Mobilidade e dos Transportes (AMT) poderia, em 30 dias, mandar redistribuir a capacidade do terminal.",
+  "Os operadores de interfaces ou terminais ficariam proibidos de ter qualquer ligação de grupo (de propriedade) com operadores de transporte público de passageiros, nos termos do Código das Sociedades Comerciais.",
+  "Passariam a ser contraordenações (infrações punidas com coima) não cumprir o regime de acesso e recusar acesso ou paragem sem explicação."
+ ],
+ "quemSeriaAfetado": "Os operadores de transporte expresso de passageiros, os operadores de terminais rodoviários e a Autoridade da Mobilidade e dos Transportes (AMT).",
+ "porque": "Quem propõe diz que quer clarificar obrigações, tirar ambiguidades que travam a entrada de novos operadores, reforçar a concorrência e evitar conflitos de interesse e monopólios das infraestruturas.",
+ "quando": "A lei entraria em vigor no mês seguinte ao da publicação. Duas regras só valeriam a partir de 1 de janeiro de 2027: o contrato de concessão para privados em infraestruturas públicas e a possibilidade de a AMT redistribuir a capacidade.",
+ "oQueOTextoNaoDiz": "O texto não diz que coimas se aplicariam às novas infrações, nem como se definiria a «relação de grupo» do Código das Sociedades Comerciais.",
+ "cardText": "A AMT poderia redistribuir a capacidade dos terminais rodoviários quando um operador recusasse o acesso por falta de espaço, e os operadores de terminais não poderiam pertencer ao mesmo grupo que empresas de transporte.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-17",
+  "por": "Claude (Sonnet)",
+  "origem": "Mistura de tempos verbais.",
+  "alteracoes": "Só linguagem. 2.ª ronda (verificação completa da linguagem): reescritos hoje, quemSeriaAfetado, porque, quando, oQueOTextoNaoDiz, cardText.",
+  "fonte": "nao"
+ }
+}

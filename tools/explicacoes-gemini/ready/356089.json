@@ -1,0 +1,24 @@
+{
+ "id": "356089",
+ "hoje": "O Decreto-Lei n.º 37-A/2025 criou o Subsídio Social de Mobilidade. Os cidadãos das regiões autónomas pagam o bilhete inteiro na compra e pedem depois o reembolso.",
+ "oQueMudaria": [
+  "O «Subsídio Social de Mobilidade» passaria a chamar-se «Direito à Compensação por Continuidade Territorial», e o «beneficiário» passaria a «titular do direito».",
+  "O custo do bilhete de avião que conta para o apoio passaria a incluir o preço em classe económica, tarifas, taxas de aeroporto e encargos como a taxa de emissão do bilhete (no máximo 30 euros), o acompanhamento de menores, uma mala de porão e a sobretaxa de combustível. Ficariam de fora os extras opcionais.",
+  "Na compra, o passageiro pagaria no máximo 79 euros (residentes e equiparados) ou 59 euros (estudantes) nas viagens entre a Madeira e o continente e entre as regiões autónomas.",
+  "Nas viagens entre os Açores e o continente, pagaria no máximo 119 euros (residentes e equiparados) ou 89 euros (estudantes).",
+  "Quem não usasse mesmo o bilhete no prazo de um ano ficaria em incumprimento e teria de devolver o apoio ao Estado. Não haveria apoio se o custo do bilhete fosse igual ou inferior a estes valores máximos.",
+  "Haveria ainda outras alterações menores, sobre o processamento pelas companhias aéreas, as viagens só de ida, os pedidos de empresas e o reencaminhamento ou reembolso quando há cancelamento."
+ ],
+ "quemSeriaAfetado": "Os residentes e estudantes dos Açores e da Madeira, as companhias aéreas e as entidades que tratam dos pagamentos.",
+ "porque": "Quem propõe diz que o modelo atual funciona como um filtro silencioso que deixa de fora quem não tem dinheiro à mão, contraria a ideia constitucional de continuidade territorial e põe um custo privado nas famílias.",
+ "quando": "A lei entraria em vigor no dia seguinte ao da sua publicação.",
+ "oQueOTextoNaoDiz": "O texto não diz como os novos limites de pagamento na compra funcionariam na prática, em comparação com o reembolso posterior que existe hoje.",
+ "cardText": "Nos voos entre o continente e as regiões autónomas, o passageiro pagaria na compra no máximo 79 ou 119 euros (residentes) e 59 ou 89 euros (estudantes), em vez de pagar tudo e pedir reembolso depois.",
+ "revisao": {
+  "em": "2026-11-17",
+  "por": "Claude (Sonnet)",
+  "origem": "Linguagem próxima do texto legal em várias secções.",
+  "alteracoes": "Só linguagem. 2.ª ronda (verificação completa da linguagem): reescritos hoje, quemSeriaAfetado, porque, oQueOTextoNaoDiz, cardText.",
+  "fonte": "nao"
+ }
+}
