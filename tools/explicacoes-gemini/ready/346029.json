@@ -1,0 +1,25 @@
+{
+ "id": "346029",
+ "hoje": "O texto diz que o regime do subsídio social de mobilidade nos voos entre o continente e os Açores e a Madeira foi alterado em janeiro de 2026 (Decreto-Lei n.º 1-A/2026). Diz também que os beneficiários passaram de cerca de 115 mil em 2015 para 232 mil em 2024.",
+ "oQueMudaria": [
+  "O passageiro passaria a pagar só o montante de referência ao comprar o bilhete. Isto só valeria quando entrasse em funcionamento a plataforma eletrónica prevista no regime.",
+  "Ficaria proibido criar, por regulamento, novas condições fiscais ou de contribuições para limitar o acesso ao subsídio. Haveria uma lista fechada de documentos para provar que a pessoa tem direito.",
+  "O subsídio para bilhetes só de ida poderia ser pedido sozinho ou em par com um bilhete no sentido contrário, feito num prazo máximo de 12 meses.",
+  "O Estado teria de garantir atendimento presencial e por telefone, com os Governos Regionais, para quem tem dificuldade com o digital.",
+  "Depois do período de transição, o mecanismo passaria a chamar-se «Tarifa Residente Insular».",
+  "Seriam revogadas duas portarias: uma sobre a plataforma eletrónica e outra sobre o cálculo do valor do subsídio."
+ ],
+ "quemSeriaAfetado": "Os passageiros residentes, os equiparados e os estudantes dos Açores e da Madeira, o Estado e as entidades que gerem os transportes.",
+ "porque": "Quem propõe diz que as mudanças recentes puseram condições fiscais e de contribuições injustificadas, que enfraquecem a continuidade territorial. Defende que o subsídio deve corrigir desigualdades e evoluir para uma «Tarifa Residente Insular».",
+ "quando": "A lei entraria em vigor no dia seguinte ao da aprovação, mas as regras valeriam desde 7 de janeiro de 2026, isto é, com efeito para trás.",
+ "oQueOTextoNaoDiz": "O texto não diz qual é o montante de referência que o passageiro pagaria, nem quando começaria a funcionar a plataforma eletrónica.",
+ "cardText": "Os residentes e estudantes das ilhas pagariam só o montante de referência ao comprar o bilhete, ficariam proibidas novas condições fiscais e haveria atendimento presencial.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-17",
+  "por": "Claude (Sonnet)",
+  "origem": "A frase sobre a entrada em vigor escondia o efeito retroativo; frase «hoje» confusa.",
+  "alteracoes": "Esclarecidas as datas (conferido no texto). 2.ª ronda (verificação completa da linguagem): reescritos oQueMudaria, quemSeriaAfetado, porque, oQueOTextoNaoDiz, cardText.",
+  "fonte": "parcial"
+ }
+}

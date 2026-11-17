@@ -1,0 +1,25 @@
+{
+ "id": "315233",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "A exposição de motivos indica a intenção de alargar a dedução de encargos com crédito à habitação, cooperativas e locação financeira a contratos celebrados após 31 de dezembro de 2011, embora o articulado proposto mantenha o limite temporal de 2011.",
+   "problem": "The explanation points out a drafting contradiction in the bill as an item in 'oQueMudaria', whereas 'oQueMudaria' should strictly explain the substantive changes the bill proposes to enact.",
+   "evidence": "absent from text",
+   "severity": "medium"
+  },
+  {
+   "section": "cardText",
+   "quote": "O projeto propõe alargar a dedução de encargos com crédito à habitação em sede de IRS a contratos celebrados após 31 de dezembro de 2011, embora o articulado mantenha o limite anterior.",
+   "problem": "Card text highlights a drafting contradiction of the bill rather than stating the primary effect for voters, and it is 31 tokens.",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "good": [
+  "A section 'hoje' accurately captures the current legal limitation to contracts celebrated until 31 December 2011.",
+  "The entry into force is precisely detailed in the 'quando' section matching Article 3.",
+  "The 'oQueOTextoNaoDiz' section correctly identifies the drafting discrepancy present in the initiative."
+ ]
+}

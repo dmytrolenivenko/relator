@@ -1,0 +1,25 @@
+{
+ "id": "315233",
+ "verdict": "rewrite",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "O texto da exposição de motivos indica o objetivo de alargar a dedução em sede de IRS de encargos com crédito à habitação, cooperativas e locação financeira a contratos celebrados após 31 de dezembro de 2011, mas o articulado proposto mantém a referência a contratos celebrados até 31 de dezembro de 2011.",
+   "problem": "O campo 'oQueMudaria' deve descrever o que a lei mudaria no ordenamento jurídico se fosse aprovada, em vez de apontar um erro de redação ou contradição no projeto (que pertence a oQueOTextoNaoDiz).",
+   "evidence": "absent from text",
+   "severity": "high"
+  },
+  {
+   "section": "cardText",
+   "quote": "O projeto propõe alargar a dedução de encargos com crédito à habitação em sede de IRS a todas as famílias, embora o articulado mantenha o limite dos contratos celebrados até 31 de dezembro de 2011.",
+   "problem": "O cardText descreve uma contradição técnica do projeto em vez do efeito principal da proposta (que é o que o card exige).",
+   "evidence": "absent from text",
+   "severity": "high"
+  }
+ ],
+ "good": [
+  "A secção 'hoje' retrata corretamente o estado atual da lei segundo o texto.",
+  "A secção 'quando' reproduz com exatidão a regra de entrada em vigor prevista no Artigo 3.º.",
+  "A secção 'oQueOTextoNaoDiz' identifica com clareza a contradição entre a exposição de motivos e o articulado."
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "id": "315228",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "A alínea a) do n.º 1 do artigo 25.º do Código do IRS passaria a prever que a dedução específica para rendimentos do trabalho dependente e pensões corresponde a 8,54 10 vezes o valor do IAS (Indexante dos Apoios Sociais).",
+   "problem": "Contains a typographical/arithmetic artifact («8,54 10 vezes») copied blindly from the bill draft without clarification.",
+   "evidence": "8,54 10 vezes o valor do IAS",
+   "severity": "medium"
+  },
+  {
+   "section": "cardText",
+   "quote": "A dedução específica do IRS para o trabalho dependente e pensões passaria a corresponder a 8,54 10 vezes o valor do IAS, aplicando-se com o Orçamento do Estado subsequente.",
+   "problem": "Repeats the same confusing numerical string («8,54 10 vezes») in the card, making it hard for ordinary citizens to understand.",
+   "evidence": "8,54 10 vezes o valor do IAS",
+   "severity": "medium"
+  }
+ ],
+ "good": [
+  "Accurately captures the entry into force linked to the subsequent State Budget.",
+  "Correctly identifies the target group as dependent workers and pensioners paying IRS.",
+  "Faithfully reflects the explanatory motives provided by the LIVRE party."
+ ]
+}
