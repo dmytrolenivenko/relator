@@ -1,6 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { Law } from './laws';
-import { committeeColorByName, committeeThemeByName, themeKey } from '../../core/themes';
+import { committeeColorByName, committeeThemeByName, themeKey } from '../../core/site/themes';
 import { daysBetween, ptDate, todayIso } from './influencia.util';
 
 /** Days before today the calendar starts: the consultations that closed lately stay in sight beside the open ones. */
@@ -41,7 +41,7 @@ const BACK = 45;
     .cal-row:hover { background: var(--green-soft); }
     .cal-name { display: flex; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cal-name b { color: var(--ink); font-weight: 600; }
-    /* The consultation's committee by its theme (core/themes.ts): a dot before the law, named in the key under the calendar. */
+    /* The consultation's committee by its theme (core/site/themes.ts): a dot before the law, named in the key under the calendar. */
     .cal-name { align-items: center; }
     .th-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
     .th-key { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }

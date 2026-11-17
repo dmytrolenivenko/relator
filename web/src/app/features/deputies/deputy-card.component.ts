@@ -2,7 +2,7 @@ import { Component, computed, inject, input, output } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { combineLatest, of, switchMap } from 'rxjs';
-import { DeputyActivityService } from '../../core/deputy-activity.service';
+import { DeputyActivityService } from '../../core/data/deputy-activity.service';
 import { CountedList, DeputyCounts } from '../../core/models/deputy-activity.models';
 import { DeputyProfile } from '../../core/models/deputy.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';

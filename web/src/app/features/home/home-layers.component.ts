@@ -1,11 +1,11 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { BudgetService } from '../../core/budget.service';
-import { IconComponent } from '../../core/icon.component';
-import { SECTIONS } from '../../core/sections';
-import { InfluenceService } from '../../core/influence.service';
-import { SummaryService } from '../../core/summary.service';
+import { BudgetService } from '../../core/data/budget.service';
+import { IconComponent } from '../../core/ui/icon.component';
+import { SECTIONS } from '../../core/site/sections';
+import { InfluenceService } from '../../core/data/influence.service';
+import { SummaryService } from '../../core/data/summary.service';
 import { nf } from '../barometro/barometro.util';
 import { AREA_SHORT } from '../financas/fin-format';
 import { todayIso } from '../influencia/influencia.util';

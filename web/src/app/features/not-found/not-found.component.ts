@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { notFoundPage } from '../../core/page-title';
+import { notFoundPage } from '../../core/site/page-title';
 
 /**
  * "Não encontrado", one look for every address that leads nowhere: an unknown page (the router's catch-all) and an unknown

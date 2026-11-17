@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { pageTitle } from '../../core/page-title';
+import { pageTitle } from '../../core/site/page-title';
 import { HowComponent } from '../how/how.component';
 import { MethodComponent } from '../method/method.component';
 import { SourcesComponent } from '../sources/sources.component';

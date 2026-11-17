@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { InfoComponent } from '../../core/info.component';
+import { InfoComponent } from '../../core/ui/info.component';
 
 /** One key number of a Finanças screen: the number, its few-word label, and the sentence behind (i). */
 export interface FinCount { n: string; label: string; info?: string }

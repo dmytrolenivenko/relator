@@ -68,7 +68,7 @@ test('play rule: whole sentences only (nothing that starts in the middle of a li
   assert.equal(G.playBlock('a isenção de custas judiciais para os sinistrados do trabalho'), null); // a clean list item (rule B)
   assert.equal(G.playBlock('com a isenção de custas judiciais para os sinistrados do trabalho'), 'cont');
   assert.equal(G.playBlock('Garantir a recolha seletiva de biorresíduos em todos os municípios do país'), null);
-  // Only a clean list item (rule B, `list: 1`) may start in lowercase and carry «…».
+  // Only a clean list item (rule B, `list: 1`) may start in lowercase and be shown with a capital first letter.
   for (const c of play) assert.ok(c.list === 1 ? CONTINUES.test(c.text) && c.cont === 1 : !CONTINUES.test(c.text) && !c.cont, c.id);
 });
 
@@ -141,7 +141,7 @@ test('D: a theme with 5 candidacies at 6+ is offered, with 4 it is not; the thin
   assert.equal(all.offered, true); assert.deepEqual(all.sitsOut, []);
 });
 
-/* ---- «Diz e faz» rule B: a clean list item may be dealt (word for word, with «…» in front) ---- */
+/* ---- «Diz e faz» rule B: a clean list item may be dealt (word for word, capitalised on screen) ---- */
 test('B: the four examples (two pass, one list item newly passes, one stays out) and the one that is over 22 words', () => {
   assert.equal(G.playBlock('Impõe-se o aumento geral dos salários de 15% (mínimo de 150 euros) no imediato'), null);
   assert.equal(G.playBlock('o aumento do salário mínimo para 1000€, já em Julho de 2025'), null);

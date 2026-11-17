@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { ActivityService } from '../../core/activity.service';
+import { ActivityService } from '../../core/data/activity.service';
 import { GLOSSARY_URL, GlossaryService } from '../../core/glossary/glossary.service';
 import { Initiative } from '../../core/models/activity.models';
 import { SourceRef } from '../../core/models/party.models';
@@ -11,7 +11,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { InitiativeCardComponent } from '../initiatives/initiative-card.component';
 import { ptDate, ptDateIn } from '../votes/vote-receipts';
 import { authorText } from './initiative-authors';
-import { LIST_PAGE } from '../../core/list-page';
+import { LIST_PAGE } from '../../core/site/list-page';
 
 export { authorLine, authorText } from './initiative-authors';
 

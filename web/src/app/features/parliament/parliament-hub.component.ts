@@ -1,15 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
-import { IconComponent } from '../../core/icon.component';
+import { IconComponent } from '../../core/ui/icon.component';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
-import { ThemeChipComponent } from '../../core/theme-chip.component';
+import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { pageTitle } from '../../core/page-title';
-import { PartiesService } from '../../core/parties.service';
-import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
-import { SECTIONS } from '../../core/sections';
-import { SummaryService } from '../../core/summary.service';
-import { THEMES, THEME_GREY, committeeThemeByName, themeKey } from '../../core/themes';
+import { pageTitle } from '../../core/site/page-title';
+import { PartiesService } from '../../core/data/parties.service';
+import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
+import { SECTIONS } from '../../core/site/sections';
+import { SummaryService } from '../../core/data/summary.service';
+import { THEMES, THEME_GREY, committeeThemeByName, themeKey } from '../../core/site/themes';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { ptDate } from '../votes/vote-receipts';
 

@@ -6,7 +6,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { SwitchComponent } from '../../shared/switch.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { NO_THEME } from './vote-receipts';
-import { NO_THEME_FILTER, ThemeFilter, matchesCommitteeName, themeFilterLabel } from '../../core/themes';
+import { NO_THEME_FILTER, ThemeFilter, matchesCommitteeName, themeFilterLabel } from '../../core/site/themes';
 
 const WEEKS = 12;
 const DAY = 864e5;

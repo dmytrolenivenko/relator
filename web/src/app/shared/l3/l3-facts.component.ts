@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { InfoComponent } from '../../core/info.component';
+import { InfoComponent } from '../../core/ui/info.component';
 
 /** One key fact: the value first, its label under it, an optional muted line. `text`: a word, not a number (smaller type). */
 export interface L3Fact { label: string; value: string; sub?: string | null; text?: boolean; info?: string }

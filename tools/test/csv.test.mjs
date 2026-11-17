@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildCsv, csvCell, csvDay, csvFileName, csvNumber, csvSlug } from '../../web/src/app/core/csv.ts';
+import { buildCsv, csvCell, csvDay, csvFileName, csvNumber, csvSlug } from '../../web/src/app/core/util/csv.ts';
 
 const src = { name: 'Portal BASE: contratos 2026', url: 'https://dados.gov.pt/x.zip', sha256: 'a'.repeat(64), fetchedAt: '2026-11-09T05:00:00Z' };
 const opts = { screen: 'Contratos · Ministérios', url: '/contratos?lista=ministerios', filters: ['Governo: República', 'Pesquisa: "saúde"'], sources: [src, { ...src, name: 'SIOE', sha256: 'b'.repeat(64), copiedAt: '2026-10-25' }],

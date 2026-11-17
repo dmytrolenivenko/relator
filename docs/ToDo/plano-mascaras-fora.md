@@ -424,7 +424,7 @@ that does not exist. Guards, all tested:
     After the reveal, PSD's and CDS-PP's dots are joined by a thin line with one label, «AD».
   - In a ranking, a hand, a list of finalists or a share card: **one row** «AD» with «PSD e CDS-PP» in small the first
     time on each screen; the row opens to the two groups' counts.
-  - Colour: AD takes the colour of the group with most seats (`'AD': '#E57001'` is already in `core/party-colors.ts`).
+  - Colour: AD takes the colour of the group with most seats (`'AD': '#E57001'` is already in `core/site/party-colors.ts`).
   - In a mask reveal, the two masks come off in the same step.
   - A masked single figure for AD (Diz e faz's stage, Caso aberto's board) is one Ponto like every other; nothing in
     its shape says "two".

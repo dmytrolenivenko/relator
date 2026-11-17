@@ -342,7 +342,7 @@ const FLOW = {
    "t": "RegistoService",
    "s": "signals + localStorage",
    "tip": "<p>Reads the record at start, writes only on an answer, removes the key when empty. The write merges on top of what is stored now, so another tab's answers are not lost.</p>",
-   "src": "web/src/app/core/registo.service.ts"
+   "src": "web/src/app/core/reader/registo.service.ts"
   },
   {
    "id": "rules",
@@ -352,7 +352,7 @@ const FLOW = {
    "t": "registo-rules.ts",
    "s": "merge · parseRegisto · toAnswered",
    "tip": "<p>Pure and tested (<code>tools/test/registo.test.mjs</code>): one entry per vote id, a later answer replaces the earlier, skip never stored, another version of the record reads as empty.</p>",
-   "src": "web/src/app/core/registo-rules.ts"
+   "src": "web/src/app/core/reader/registo-rules.ts"
   },
   {
    "id": "ls",
@@ -362,7 +362,7 @@ const FLOW = {
    "t": "localStorage",
    "s": "relator.votaTu.registo",
    "tip": "<p>The record: <code>{ v: 1, votes: { id: { a, at, via, pos } } }</code>. <code>pos</code> is how each party voted, taken when the answer was given, so the seat can be worked out without loading votes.json. Never sent anywhere.</p>",
-   "src": "web/src/app/core/registo-rules.ts",
+   "src": "web/src/app/core/reader/registo-rules.ts",
    "end": true
   },
   {

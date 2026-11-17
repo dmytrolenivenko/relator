@@ -1,5 +1,5 @@
 import { Directive, ElementRef, effect, inject, input, untracked } from '@angular/core';
-import { PageScroll } from '../core/list-page';
+import { PageScroll } from '../core/site/list-page';
 
 /**
  * vpOpenRow: the row a shared link opened (?abrir=, ?figura=, ?deputado=…) scrolls to the top of the screen once it is drawn, so a

@@ -2,8 +2,8 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { of, switchMap } from 'rxjs';
-import { ActivityService } from '../../core/activity.service';
-import { PercursoService } from '../../core/percurso.service';
+import { ActivityService } from '../../core/data/activity.service';
+import { PercursoService } from '../../core/data/percurso.service';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 

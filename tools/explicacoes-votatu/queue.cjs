@@ -1,0 +1,295 @@
+// Lives in tools/explicacoes-votatu/ (moved from the deleted .resumos-fix/run on 2026-11-17). Run from this folder.
+// Resumable work queue for the Vota tu "explicações" job, SUBSCRIPTION mode (Claude Code sub-agents, no API money).
+//
+//   node queue.cjs prep              build/refresh state.json from the Vota tu pool, download PDFs, extract text (safe to re-run any time)
+//   node queue.cjs ingest            validate every output file that exists and advance the laws (safe to re-run any time; run it FIRST each session)
+//   node queue.cjs next [--count 3] [--stage auto|write|check|fix] [--pages 70] [--laws 8]
+//                                    print ready-to-spawn agent batches (prompt text) for the next wave
+//   node queue.cjs status            counts per stage/status, today's progress, what is stuck
+//   node queue.cjs export            write run/explicacoes.draft.json (published shape) from every finished law
+//
+// THE RULE THAT MAKES IT RESTARTABLE: state.json only moves in `ingest`, and only when an agent's OUTPUT FILE exists and validates.
+// Agents write one file per law at a path that is unique per stage+round. A session that dies mid-wave loses nothing that was written,
+// and re-issues nothing that was not (the law simply stays at its stage and is picked up again). No claims, no locks: run ONE session at a time.
+//
+// Flow per law:  write -> check(r0) -> [publish -> done]  or  fix(r1) -> check(r1) -> [publish -> done] or fix(r2) -> check(r2) -> done (publish | review)
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { execFileSync } = require('child_process');
+
+const W = path.join(__dirname, 'run');     // work files (PDFs, text, drafts, state): git-ignored, rebuilt by `prep`
+const ROOT = path.join(__dirname, '..', '..'); // the repo root
+const PILOT = path.join(ROOT, 'tools', 'explicacoes-gemini', 'briefs'); // the v5 briefs, shared with the Gemini job
+const D = n => path.join(W, n);
+for (const d of ['txt', 'pdf', 'draft', 'report', 'fixed', 'history', 'bad', 'batches']) fs.mkdirSync(D(d), { recursive: true });
+
+const STATE = D('state.json');
+const MAX_PAGES = 100;     // same rule as the summary job: longer texts stay title-only
+const MAX_FIX_ROUNDS = 2;
+const MAX_TRIES = 3;       // a law handed out this many times for the same step without a valid file is parked as `review` (stuck)
+const BRIEFS = { write: 'BRIEF-writer-v5.md', check: 'BRIEF-checker-v2.md', fix: 'BRIEF-fix-v5.md' };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const load = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { laws: {}, log: [] });
+const save = s => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1)); fs.renameSync(STATE + '.tmp', STATE); };
+const today = () => new Date().toISOString().slice(0, 10);
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
+
+// ---------------------------------------------------------------- pool (mirror of isPoolLaw in web/.../vota-tu-data.ts)
+const REGIONAL = /\bAçores\b|[Rr]egi(?:ão|ões) [Aa]ut[oó]nomas?|\b(?:da|na|à|de) Madeira\b/;
+function poolIds() {
+  const votes = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/votes.json'), 'utf8')).votes;
+  const ids = new Set();
+  for (const v of votes) {
+    const res = v.result?.value;
+    if (v.kind === 'lei' && !v.duplicateOf && v.vote?.positions && v.theme?.id && v.dates?.generalidade &&
+      (res === 'Aprovado' || res === 'Rejeitado') && !REGIONAL.test(v.title.value) &&
+      (v.authors.kind === 'grupo' || v.authors.kind === 'outro') && v.authors.names.length > 0) ids.add(String(v.iniId));
+  }
+  return [...ids].sort();
+}
+
+// ---------------------------------------------------------------- text / tiers / glued numbers
+const GLUED = /(?<![\d.,\/\-–])\d{6,}(?![\d.,\/\-–])/g;   // 600800: two amounts run together (old struck through + new). Dates/refs use separators.
+function tierFor(pages, text) {
+  if (/autoriza[çc][ãa]o legislativa|autoriza o Governo/i.test(text) && /decreto-lei/i.test(text) && /anexo|projeto de decreto/i.test(text)) return 500;
+  return pages > 20 ? 400 : 300; // writer may raise a short but dense law to 400 itself; the checker judges that
+}
+
+async function fetchPdf(id, entry, rep) {
+  const pdf = D('pdf/' + id + '.pdf');
+  if (fs.existsSync(pdf)) return true;
+  // (the old pilot PDF cache is gone; every PDF is downloaded)
+  let buf, last;
+  for (let a = 0; a < 3 && !buf; a++) {
+    try {
+      const res = await fetch(entry.link, { redirect: 'follow' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      buf = Buffer.from(await res.arrayBuffer());
+    } catch (e) { last = e; await sleep(1500 * (a + 1)); }
+  }
+  if (!buf) { rep.errors.push({ id, why: String(last) }); return false; }
+  if (buf.subarray(0, 4).toString('latin1') !== '%PDF') { rep.errors.push({ id, why: 'not a PDF' }); return false; }
+  if (crypto.createHash('sha256').update(buf).digest('hex') !== entry.sha256) rep.shaChanged.push(id);
+  fs.writeFileSync(pdf, buf);
+  return true;
+}
+
+function extract(id) {
+  const txt = D('txt/' + id + '.txt');
+  if (fs.existsSync(txt)) return true;
+  try { execFileSync('pdftotext', ['-enc', 'UTF-8', D('pdf/' + id + '.pdf'), txt], { stdio: 'ignore' }); } catch { return false; }
+  const s = fs.readFileSync(txt, 'utf8').split('\f');
+  if (s.length && !s[s.length - 1].trim()) s.pop();
+  fs.writeFileSync(txt, s.map((p, k) => `=== pág. ${k + 1} ===\n${p.trim()}\n`).join('\n'));
+  return true;
+}
+
+async function prep() {
+  const st = load();
+  const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
+  const ids = poolIds();
+  console.log(`pool: ${ids.length} laws (the plan expects 525)`);
+  const rep = { errors: [], shaChanged: [] };
+  for (const id of ids) {
+    const e = resumos[id];
+    const L = (st.laws[id] ||= { stage: 'write', round: 0, tries: 0, status: null });
+    if (L.status) continue; // finished laws are never reopened by prep
+    if (!e) { L.status = 'parked'; L.note = 'no entry in resumos.json (no PDF link)'; continue; }
+    L.pages = e.pages; L.link = e.link; L.sha256 = e.sha256;
+    if (e.pages > MAX_PAGES) { L.status = 'title-only'; L.stage = 'done'; L.note = `${e.pages} pages > ${MAX_PAGES}`; }
+  }
+  const todo = ids.filter(id => !st.laws[id].status && !fs.existsSync(D('txt/' + id + '.txt')));
+  console.log(`${todo.length} PDFs to fetch/extract`);
+  let i = 0, n = 0;
+  await Promise.all([0, 1, 2].map(async () => {
+    while (i < todo.length) {
+      const id = todo[i++];
+      if (await fetchPdf(id, resumos[id], rep) && !extract(id)) rep.errors.push({ id, why: 'pdftotext failed' });
+      await sleep(300);
+      if (++n % 25 === 0) { console.log(`  ${n}/${todo.length}`); save(st); }
+    }
+  }));
+  for (const id of ids) {
+    const L = st.laws[id];
+    if (L.status || !fs.existsSync(D('txt/' + id + '.txt'))) { if (!L.status) { L.status = 'parked'; L.note = 'download/extract failed'; } continue; }
+    const t = fs.readFileSync(D('txt/' + id + '.txt'), 'utf8');
+    L.glued = (t.match(GLUED) || []).length;
+    L.scanned = t.replace(/=== pág\. \d+ ===|\s/g, '').length < 200;
+    L.tier = tierFor(L.pages, t);
+    if (L.scanned) L.glued = 1; // no text layer: only the PDF pages are readable
+  }
+  // Seed the two pilot gold standards (checker verdict "publish") so they are not paid for twice.
+  for (const id of ['377218', '315163']) {
+    const f = path.join(ROOT, 'tools', 'explicacoes-gemini', 'ready', id + '.json');
+    const L = st.laws[id];
+    if (L && !L.status && fs.existsSync(f)) {
+      fs.copyFileSync(f, D('draft/' + id + '.json'));
+      Object.assign(L, { stage: 'done', status: 'publish', note: 'seeded from the pilot gold standard (now in explicacoes-gemini/ready)', issues: { high: 0, medium: 0, low: 3 } });
+    }
+  }
+  save(st);
+  fs.writeFileSync(D('prep-report.json'), JSON.stringify(rep, null, 1));
+  console.log(`prep done. errors ${rep.errors.length}, bytes-changed-since-summary ${rep.shaChanged.length}. Run: node queue.cjs status`);
+}
+
+// ---------------------------------------------------------------- validation
+const TOOLING = /\b(pdf|pdftotext|extra[çc][ãa]o|extra[ií]d[oa]|ficheiro|ocr)\b/i;
+const PARTIES = /\b(PSD|CDS|PCP|BE|PAN|JPP|IL|PS)\b|Chega|Livre|Bloco de Esquerda|Iniciativa Liberal|Partido Socialista|Partido Social Democrata/;
+const words = s => s.split(/\s+/).filter(Boolean).length;
+function sectionsText(j) { return [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz].join(' '); }
+
+function checkDraft(id, j) {
+  const bad = [];
+  if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
+  for (const k of ['hoje', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz', 'cardText']) if (typeof j[k] !== 'string' || !j[k].trim()) bad.push(`${k} missing/empty`);
+  if (!Array.isArray(j.oQueMudaria) || !j.oQueMudaria.length || j.oQueMudaria.some(x => typeof x !== 'string' || !x.trim())) bad.push('oQueMudaria must be a non-empty list of strings');
+  else if (j.oQueMudaria.length > 6) bad.push(`oQueMudaria has ${j.oQueMudaria.length} items (max 6)`);
+  if (typeof j.cardText === 'string') { const n = words(j.cardText); if (n < 12 || n > 45) bad.push(`cardText is ${n} words (12-45)`); }
+  if (!bad.length) {
+    const all = sectionsText(j) + ' ' + j.cardText;
+    if (TOOLING.test(all)) bad.push('mentions tooling (' + all.match(TOOLING)[0] + ')');
+    if (PARTIES.test(all)) bad.push('names a party (' + all.match(PARTIES)[0] + ')');
+  }
+  return bad;
+}
+function checkReport(id, j) {
+  const bad = [];
+  if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
+  if (!Array.isArray(j.issues)) bad.push('issues missing');
+  else for (const x of j.issues) if (!['high', 'medium', 'low'].includes(x.severity)) { bad.push('bad severity ' + x.severity); break; }
+  return bad;
+}
+const readJson = f => { try { return [JSON.parse(fs.readFileSync(f, 'utf8')), null]; } catch (e) { return [null, 'invalid JSON: ' + e.message]; } };
+function reject(st, id, file, why) {
+  const L = st.laws[id];
+  fs.renameSync(file, D('bad/' + path.basename(file, '.json') + '.' + Date.now() + '.json'));
+  (L.badLog ||= []).push(`${L.stage} r${L.round}: ${why}`);
+  st.log.push(`${new Date().toISOString()} ${id} rejected ${L.stage} r${L.round}: ${why}`);
+}
+
+function ingest() {
+  const st = load();
+  let moved = 0, rejected = 0;
+  for (const [id, L] of Object.entries(st.laws)) {
+    if (L.status) continue;
+    for (let hop = 0; hop < 4; hop++) { // a law can jump several steps if several files are already on disk
+      let file, validate;
+      if (L.stage === 'write') { file = D(`draft/${id}.json`); validate = j => checkDraft(id, j); }
+      else if (L.stage === 'check') { file = D(`report/${id}.r${L.round}.json`); validate = j => checkReport(id, j); }
+      else if (L.stage === 'fix') { file = D(`fixed/${id}.r${L.round + 1}.json`); validate = j => checkDraft(id, j); }
+      else break;
+      if (!fs.existsSync(file)) break;
+      const [j, err] = readJson(file);
+      const bad = err ? [err] : validate(j);
+      if (bad.length) { reject(st, id, file, bad.join('; ')); rejected++; break; }
+      if (L.stage === 'write') {
+        fs.copyFileSync(file, D(`history/${id}.draft0.json`));
+        Object.assign(L, { stage: 'check', tries: 0, lastWords: words(sectionsText(j)) });
+      } else if (L.stage === 'fix') {
+        fs.copyFileSync(file, D(`draft/${id}.json`));
+        fs.copyFileSync(file, D(`history/${id}.draft${L.round + 1}.json`));
+        Object.assign(L, { stage: 'check', round: L.round + 1, tries: 0, lastWords: words(sectionsText(j)) });
+      } else { // check
+        const c = { high: 0, medium: 0, low: 0 };
+        for (const x of j.issues) c[x.severity]++;
+        L.issues = c; L.lastVerdict = j.verdict; // verdict is recomputed: publish = no high, no medium, whatever the checker wrote
+        if (!c.high && !c.medium) Object.assign(L, { stage: 'done', status: 'publish', tries: 0, doneOn: today() });
+        else if (L.round >= MAX_FIX_ROUNDS) Object.assign(L, { stage: 'done', status: 'review', tries: 0, doneOn: today() });
+        else Object.assign(L, { stage: 'fix', tries: 0 });
+      }
+      moved++;
+    }
+  }
+  save(st);
+  console.log(`ingest: ${moved} steps advanced, ${rejected} files rejected (see state.json badLog / bad/)`);
+}
+
+// ---------------------------------------------------------------- batches
+const ABS = p => path.resolve(p).replace(/\\/g, '/');
+function lawBlock(stage, id, L) {
+  const src = L.glued ? `PDF (read pages with the Read tool, 20 pages at a time — the text layer has glued/unreadable numbers): ${ABS(D('pdf/' + id + '.pdf'))}` : `text: ${ABS(D('txt/' + id + '.txt'))}`;
+  if (stage === 'write') return `- law ${id} (${L.pages} p., tier ${L.tier} words)\n    original ${src}\n    WRITE → ${ABS(D(`draft/${id}.json`))}`;
+  if (stage === 'check') return `- law ${id} (${L.pages} p., tier ${L.tier} words)\n    original ${src}\n    explanation ${ABS(D(`draft/${id}.json`))}\n    WRITE REPORT → ${ABS(D(`report/${id}.r${L.round}.json`))}`;
+  return `- law ${id} (${L.pages} p., tier ${L.tier} words)\n    original ${src}\n    explanation ${ABS(D(`draft/${id}.json`))}\n    checker report ${ABS(D(`report/${id}.r${L.round}.json`))}\n    WRITE FIXED VERSION → ${ABS(D(`fixed/${id}.r${L.round + 1}.json`))}`;
+}
+function prompt(stage, ids, st) {
+  const role = { write: 'WRITER', check: 'independent CHECKER', fix: 'FIXER' }[stage];
+  return `You are the ${role} for the Vota tu law-explanation job. Read this brief completely before anything else: ${ABS(path.join(PILOT, BRIEFS[stage]))}` +
+    (stage === 'fix' ? `\nThe fixer also reads the writing rules it points to: ${ABS(path.join(PILOT, BRIEFS.write))}` : '') +
+    `\n\nYou have ${ids.length} law(s) below. Treat EACH as a completely separate job, exactly as the brief describes it for one law: read ALL of its original (for a PDF, every page), do the work, write its file, then move to the next. Carry nothing from one law to the next. ` +
+    `Do not read any file that is not listed for the law you are on. Do not count words yourself (a script does). ` +
+    `Every output file must be valid JSON in exactly the shape the brief gives, including "id". If you cannot finish a law, write NOTHING for it and say so in your reply — never a partial file.\n\n` +
+    `Laws:\n${ids.map(id => lawBlock(stage, id, st.laws[id])).join('\n')}\n\n` +
+    `Reply with one line per law: id, the path written (or "SKIPPED: reason"). Nothing else.`;
+}
+function next() {
+  const st = load();
+  const count = +arg('count', 3), maxPages = +arg('pages', 70), maxLaws = +arg('laws', 8), want = arg('stage', 'auto');
+  const order = want === 'auto' ? ['fix', 'check', 'write'] : [want]; // finish what is in flight before starting new laws
+  const batches = [];
+  for (const stage of order) {
+    const pool = Object.entries(st.laws).filter(([, L]) => !L.status && L.stage === stage).sort((a, b) => a[1].pages - b[1].pages);
+    for (const mode of [false, true]) { // text laws first, then the PDF-mode (glued numbers) laws in small batches
+      let cur = null;
+      for (const [id, L] of pool.filter(([, L]) => !!L.glued === mode)) {
+        const lim = mode ? { p: 30, n: 3 } : { p: maxPages, n: maxLaws };
+        if (!cur || cur.pages + L.pages > lim.p || cur.ids.length >= lim.n) { if (batches.length + (cur ? 1 : 0) >= count && cur) { cur = null; break; } cur = { stage, mode, ids: [], pages: 0 }; batches.push(cur); }
+        if (batches.length > count) break;
+        cur.ids.push(id); cur.pages += L.pages;
+      }
+    }
+    if (batches.length >= count) break;
+  }
+  const out = batches.slice(0, count);
+  for (const b of out) for (const id of b.ids) {
+    const L = st.laws[id];
+    L.tries = (L.tries || 0) + 1;
+    if (L.tries > MAX_TRIES) { Object.assign(L, { status: 'review', stage: 'done', note: `stuck: ${MAX_TRIES} attempts at ${b.stage} r${L.round} gave no valid file`, stuck: true }); }
+  }
+  save(st);
+  const live = out.map(b => ({ ...b, ids: b.ids.filter(id => !st.laws[id].status) })).filter(b => b.ids.length);
+  if (!live.length) { console.log('NOTHING TO ISSUE. ' + (Object.values(st.laws).some(L => !L.status) ? 'Laws are in flight: run `ingest` first.' : 'Queue finished.')); return; }
+  live.forEach((b, k) => {
+    const name = `${new Date().toISOString().replace(/[:.]/g, '-')}-${b.stage}-${k + 1}`;
+    fs.writeFileSync(D(`batches/${name}.md`), prompt(b.stage, b.ids, st));
+    console.log(`\n##### BATCH ${k + 1}/${live.length}  stage=${b.stage}  laws=${b.ids.length}  pages=${b.pages}${b.mode ? '  (PDF mode)' : ''}  file=${ABS(D(`batches/${name}.md`))}`);
+    console.log(prompt(b.stage, b.ids, st));
+  });
+}
+
+// ---------------------------------------------------------------- status / export
+function status() {
+  const st = load(), L = Object.values(st.laws);
+  const by = (f, key) => L.filter(f).reduce((m, x) => ((m[key(x)] = (m[key(x)] || 0) + 1), m), {});
+  console.log(`laws in pool: ${L.length}`);
+  console.log('finished:', JSON.stringify(by(x => x.status, x => x.status)));
+  console.log('in flight:', JSON.stringify(by(x => !x.status, x => x.stage + (x.stage === 'write' ? '' : ' r' + x.round))));
+  console.log(`glued/PDF-mode among unfinished: ${L.filter(x => !x.status && x.glued).length}`);
+  const doneToday = L.filter(x => x.doneOn === today()).length;
+  console.log(`finished today (${today()}): ${doneToday}`);
+  const left = L.filter(x => !x.status);
+  const steps = left.reduce((n, x) => n + (x.stage === 'write' ? 2.8 : x.stage === 'check' ? 2.0 : 1.5), 0);
+  console.log(`rough work left: ~${Math.round(steps)} laws-steps, ~${Math.ceil(steps / 6)} batch runs of ~6 laws`);
+  const stuck = Object.entries(st.laws).filter(([, x]) => x.stuck || (x.badLog || []).length >= 2);
+  if (stuck.length) console.log('attention:', stuck.map(([id, x]) => `${id}${x.stuck ? ' STUCK' : ''}(${(x.badLog || []).slice(-1)})`).join(' | '));
+  const pub = L.filter(x => x.status === 'publish').length, rev = L.filter(x => x.status === 'review').length;
+  if (pub + rev) console.log(`publish rate so far: ${pub}/${pub + rev} (${Math.round(100 * pub / (pub + rev))}%)  — plan expects about half`);
+}
+function exportDraft() {
+  const st = load(), items = {};
+  for (const [id, L] of Object.entries(st.laws)) {
+    if (L.status !== 'publish' && L.status !== 'review') continue;
+    const f = D('draft/' + id + '.json'); if (!fs.existsSync(f)) continue;
+    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const rep = D(`report/${id}.r${L.round}.json`);
+    const open = fs.existsSync(rep) ? JSON.parse(fs.readFileSync(rep, 'utf8')).issues.filter(x => x.severity !== 'low' || L.status === 'review') : [];
+    const { duvidas, notas, ...pub } = j;
+    items[id] = { ...pub, pages: L.pages, sha256: L.sha256, status: L.status, openIssues: L.status === 'review' ? open : [] };
+  }
+  fs.writeFileSync(D('explicacoes.draft.json'), JSON.stringify({ generatedAt: new Date().toISOString(), model: 'claude-sonnet-5-5', promptVersion: 'v5-subscription', items }, null, 1));
+  console.log(`exported ${Object.keys(items).length} laws to run/explicacoes.draft.json (NOT the site file; duvidas/notas/checker text of low issues stay out)`);
+}
+
+const cmd = process.argv[2];
+({ prep, ingest, next, status, export: exportDraft }[cmd] || (() => console.log('usage: node queue.cjs prep|ingest|next|status|export')))();

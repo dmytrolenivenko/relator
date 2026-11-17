@@ -1,0 +1,3868 @@
+{
+ "party": "ADN",
+ "name": "Alternativa Democrática Nacional",
+ "parties": [
+  "ADN"
+ ],
+ "election": "Legislativas 2025-05-18",
+ "document": {
+  "title": "Programa Eleitoral do Partido Alternativa Democrática Nacional — Legislativas 2025",
+  "url": "https://adn.com.pt/wp-content/uploads/2025/04/PROGRAMA-ELEITORAL-ADN-LEGISLATIVAS-18.05.2025-.pdf",
+  "sha256": "6ff4169c0028b16ec6651013797d110d598364160549a561c2187f9135d725d5",
+  "bytes": 5304395,
+  "lastPageWithText": 31,
+  "checkedAt": "2026-11-17",
+  "note": "2026-11-17: ADN won no seat (1.29%, 81,660 votes); added for the party directory, not for the games. The page https://adn.com.pt/programa-eleitoral-legislativas-2025/ links this PDF; /programa on the same site serves the 2024 programme, not this one.",
+  "pageRule": "Página = página do PDF (pág. N abre #page=N)."
+ },
+ "method": {
+  "version": "v2.1",
+  "tools": "tools/programas/ (segment.mjs, batches.mjs, PROMPT.md, verify.mjs, followup.mjs, FIX.md, REVIEW.md)",
+  "model": "Claude Sonnet (todos os passos de IA)",
+  "madeAt": "2026-11-17",
+  "display": "A frase entre aspas (quote) é do programa, palavra por palavra, e é o texto que a página mostra. O resumo (summary) é feito por IA e só serve de título curto e para a procura; nunca aparece sozinho como «o que o partido propõe»."
+ },
+ "verification": {
+  "segments": 418,
+  "decided": 418,
+  "proposals": 302,
+  "quotesRejected": 0,
+  "fixPassOverrides": 0,
+  "summariesRewritten": 13,
+  "blindAgreement": {
+   "pages": 10,
+   "segments": 141,
+   "agreePct": 97.2,
+   "kappa": 0.94,
+   "subThemesOverlap": "81/81"
+  },
+  "sampleReview": {
+   "sampled": 40,
+   "summaryNotFaithful": 1,
+   "notUnderstandable": 0,
+   "notAProposal": 0,
+   "subThemeWrong": 0,
+   "note": "amostra revista depois da passagem de correção"
+  },
+  "decisions": {
+   "outro": 33,
+   "contexto": 2,
+   "vago": 25,
+   "introducao": 72,
+   "repetido": 10
+  }
+ },
+ "subThemes": "Os 13 subtemas de web/src/app/core/site/themes.ts (THEME_SUBS), mais sem-tema.",
+ "entries": [
+  {
+   "id": "ADN-p004-1",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Alargamento da licença de maternidade para portugueses para 18 meses a um progenitor e 9 meses para o outro, segundo acordo entre ambos.",
+   "summary": "Alargar a licença, para portugueses, a 18 meses a um progenitor e 9 meses ao outro.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": [
+    "18 meses",
+    "9 meses"
+   ]
+  },
+  {
+   "id": "ADN-p004-2",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Subsídio parental inicial pago a 100%.",
+   "summary": "Pagar o subsídio parental inicial a 100%.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": [
+    "100%"
+   ]
+  },
+  {
+   "id": "ADN-p004-3",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Redução de 30% do IRS no 2.º filho e 15% por cada filho em número superior, somente para portugueses",
+   "summary": "Reduzir o IRS em 30% no 2.º filho e 15% por cada filho adicional, só portugueses.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "30%",
+    "15%"
+   ]
+  },
+  {
+   "id": "ADN-p004-4",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Alargar os prazos de concessão e aumentar os montantes de subsídio e apoios para assistência a filho com deficiência.",
+   "summary": "Alargar os prazos e aumentar os subsídios e apoios para assistência a filho com deficiência.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p004-5",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Promover medidas económicas e sociais para garantir uma melhor conciliação entre a vida pessoal, familiar e profissional, nomeadamente a garantia de part-time para que as mães possam ser mães e manterem-se profissionalmente activas.",
+   "summary": "Garantir part-time às mães para conciliar vida familiar e profissional.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p004-6",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Reforma imediata da Lei da Adopção e do acolhimento familiar, de modo a permitir salvaguardar os superiores interesses da criança.",
+   "summary": "Reformar de imediato a Lei da Adopção e o acolhimento familiar.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p004-7",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Fim imediato das subvenções públicas aos partidos políticos.",
+   "summary": "Acabar de imediato com as subvenções públicas aos partidos políticos.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p004-8",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Proibição total e absoluta da propaganda LGBT+ no sistema nacional de ensino.",
+   "summary": "Proibir totalmente a propaganda LGBT+ (lésbicas, gays, bissexuais e transgénero) no sistema nacional de ensino.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p004-9",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Eliminação de quaisquer apoios governamentais à promoção/doutrinação da “Ideologia de Género” ou a Associações/Entidades públicas ou privadas que promovam esta ideologia extremista.",
+   "summary": "Eliminar apoios governamentais à promoção da ideologia de género e a entidades que a promovam.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p004-10",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Proibição do leccionamento de conteúdos relacionados com a “Ideologia de Género” no ensino público, até ao 12.º ano.",
+   "summary": "Proibir o ensino de conteúdos sobre ideologia de género no ensino público até ao 12.º ano.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": [
+    "12.º ano"
+   ]
+  },
+  {
+   "id": "ADN-p004-11",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Revogar a Lei n.º 38/2018, de 07 de Agosto (Lei da Ideologia de Género), impedindo que menores de idade possam ser submetidos a bloqueadores da puberdade ou possam realizar cirurgias de mudança de sexo ou a mudança da menção do sexo no registo civil sem o consentimento parental.",
+   "summary": "Revogar a Lei 38/2018, impedindo menores de mudar de sexo ou tomar bloqueadores sem consentimento parental.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "saude"
+   ],
+   "numbers": [
+    "38/2018"
+   ]
+  },
+  {
+   "id": "ADN-p004-12",
+   "page": 4,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Fim imediato dos apoios do Estado e da subsidiação de operações de mudança de sexo no SNS.",
+   "summary": "Acabar com os apoios do Estado às operações de mudança de sexo no SNS.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p005-1",
+   "page": 5,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Eliminar toda e qualquer burocracia judicial ou administrativa a quem pretende reverter a mudança de sexo no Cartão de Cidadão (destransiccionar).",
+   "summary": "Eliminar a burocracia judicial e administrativa para reverter a mudança de sexo no Cartão de Cidadão.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p005-2",
+   "page": 5,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "As IVG que são realizadas sem ser por motivos clínicos ou de saúde, ou seja, que acontecem por mera opção da mulher grávida e não ao abrigo do previsto nas alíneas a) a d) do artigo 142.º do Código Penal, deixem de ser suportadas ou apoiadas financeiramente pelo SNS - Sistema Nacional de Saúde",
+   "summary": "Deixar de financiar no SNS as interrupções da gravidez realizadas por mera opção da mulher.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p005-3",
+   "page": 5,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "deixem de ser suportadas ou apoiadas financeiramente pelo SNS - Sistema Nacional de Saúde, bem como as cirurgias de mudança de sexo.",
+   "summary": "Deixar de financiar no SNS as cirurgias de mudança de sexo.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p005-4",
+   "page": 5,
+   "heading": "A. VIDA E FAMÍLIA",
+   "quote": "Revogar a Lei 22/2023 de 25 de Maio, que regula as condições em que a morte medicamente assistida não é punível e altera o Código Penal.",
+   "summary": "Revogar a Lei 22/2023 da morte medicamente assistida.",
+   "kind": "medida",
+   "subs": [
+    "saude",
+    "justica"
+   ],
+   "numbers": [
+    "22/2023"
+   ]
+  },
+  {
+   "id": "ADN-p005-5",
+   "page": 5,
+   "heading": "B. ESTADO",
+   "quote": "Revogar o Acordo Ortográfico de 1990 e criar um Acordo Ortográfico que não permita ambiguidades, sem prejuízo da evolução da língua portuguesa.",
+   "summary": "Revogar o Acordo Ortográfico de 1990 e criar um novo que não permita ambiguidades.",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": [
+    "1990"
+   ]
+  },
+  {
+   "id": "ADN-p005-6",
+   "page": 5,
+   "heading": "B. ESTADO",
+   "quote": "Interditar o uso da chamada “linguagem neutra” no ensino público e em documentos oficiais do Estado.",
+   "summary": "Proibir a linguagem neutra no ensino público e em documentos oficiais do Estado.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p005-7",
+   "page": 5,
+   "heading": "B. ESTADO",
+   "quote": "Legislar sobre a incompatibilidade entre a função de deputado e a actividade de advogado e o exercício da arquitectura com funções nas Câmaras Municipais.",
+   "summary": "Legislar a incompatibilidade entre deputado e advogado, e entre arquitecto e funções nas Câmaras Municipais.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p005-8",
+   "page": 5,
+   "heading": "B. ESTADO",
+   "quote": "Impedir a passagem de profissionais no activo da área do jornalismo para assessorias políticas e viceversa, num tempo razoável, instituindo um «período de nojo» significativo entre a passagem de um cargo para o outro.",
+   "summary": "Instituir um período de nojo entre jornalismo no activo e assessorias políticas, e vice-versa.",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p005-9",
+   "page": 5,
+   "heading": "B. ESTADO",
+   "quote": "Iremos pugnar para que o “contrato eleitoral” seja convertido em lei e que os partidos ou os deputados que não cumpram os seus compromissos eleitorais tenham canceladas todas as subvenções estatais e/ou sejam demitidos das suas funções.",
+   "summary": "Converter o contrato eleitoral em lei: quem não o cumpra perde as subvenções e/ou é demitido.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p005-10",
+   "page": 5,
+   "heading": "B. ESTADO",
+   "quote": "É imperativo acabar com as mordomias dos deputados, como subsídios de deslocação sem controlo, carros com motorista e viagens pagas sem justificação.",
+   "summary": "Acabar com as mordomias dos deputados, como carros com motorista e viagens pagas sem justificação.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p006-1",
+   "page": 6,
+   "heading": "B. ESTADO",
+   "quote": "Queremos legislar no sentido de impedir qualquer proibição de pagamento em dinheiro-papel (notas e moedas), que actualmente já é feita por alguns comerciantes ou empresas, aplicando coimas desencorajadoras desta prática ilegal",
+   "summary": "Impedir proibições de pagamento em dinheiro, aplicando coimas a quem as pratique.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p006-2",
+   "page": 6,
+   "heading": "B. ESTADO",
+   "quote": "Criar uma opção para os jovens decidirem entre o cumprimento do Serviço Militar, que se vai designar SMO – Serviço Militar Opcional, ou Serviço Cívico, que se vai designar SCO – Serviço Cívico Opcional, como elemento de formação e de coesão social da nossa juventude.",
+   "summary": "Criar a opção entre Serviço Militar Opcional e Serviço Cívico Opcional para os jovens.",
+   "kind": "medida",
+   "subs": [
+    "defesa"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p006-3",
+   "page": 6,
+   "heading": "B. ESTADO",
+   "quote": "melhorando o “Estatuto do Antigo Combatente”, equiparando-os aos militares na reserva para efeitos dos apoios e benefícios militares.",
+   "summary": "Melhorar o Estatuto do Antigo Combatente, equiparando-os aos militares na reserva para apoios e benefícios.",
+   "kind": "medida",
+   "subs": [
+    "defesa"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p006-4",
+   "page": 6,
+   "heading": "B. ESTADO",
+   "quote": "Promover o referendo popular, ampliando e estendendo a figura do referendo vinculativo.",
+   "summary": "Ampliar a figura do referendo vinculativo.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p006-5",
+   "page": 6,
+   "heading": "B. ESTADO",
+   "quote": "Fixar em 1% do Orçamento do Estado o valor máximo admissível para a rubrica de “despesas excepcionais”",
+   "summary": "Fixar em 1% do Orçamento do Estado o máximo para despesas excepcionais.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "1%"
+   ]
+  },
+  {
+   "id": "ADN-p006-6",
+   "page": 6,
+   "heading": "B. ESTADO",
+   "quote": "Reduzir ou, sempre que possível, eliminar os encargos do Estado com Instituições Particulares de Solidariedade Social (IPSS), associações, fundações e observatórios que não demonstrem, de forma inequívoca, a sua utilidade pública e o impacto efectivo da sua acção.",
+   "summary": "Reduzir ou, sempre que possível, eliminar encargos do Estado com entidades sem utilidade pública demonstrada.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p006-7",
+   "page": 6,
+   "heading": "B. ESTADO",
+   "quote": "Rever o programa de Habitação Social, dando prioridade aos cidadãos portugueses.",
+   "summary": "Rever o programa de Habitação Social, dando prioridade aos cidadãos portugueses.",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p006-8",
+   "page": 6,
+   "heading": "B. ESTADO",
+   "quote": "Permitir dedução em sede de IRS dos impostos pagos para compra de 1ª habitação, para quem não tenha mais património imobiliário.",
+   "summary": "Permitir deduzir no IRS os impostos pagos na 1.ª habitação, a quem não tenha outro imóvel.",
+   "kind": "medida",
+   "subs": [
+    "habitacao",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p007-1",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "nomeadamente promovendo quotas sociais nos projectos imobiliários privados de maior dimensão.",
+   "summary": "Promover quotas sociais nos projectos imobiliários privados de maior dimensão.",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p007-2",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "Crédito à habitação com juros zero nos 5 primeiros anos para famílias jovens portugueses.",
+   "summary": "Dar crédito à habitação com juros zero nos 5 primeiros anos a famílias jovens portuguesas.",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": [
+    "5 primeiros anos"
+   ]
+  },
+  {
+   "id": "ADN-p007-3",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "Acesso a crédito bonificado (ou sem juros durante 5/10 anos) para casais portugueses até aos 35 anos que constituam família.",
+   "summary": "Dar crédito bonificado ou sem juros durante 5/10 anos a casais portugueses até aos 35 anos.",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": [
+    "5/10 anos",
+    "35 anos"
+   ]
+  },
+  {
+   "id": "ADN-p007-4",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "Redução ou eliminação do IMT e isenção de imposto de selo para primeira habitação de portugueses.",
+   "summary": "Reduzir ou eliminar o IMT e isentar de imposto de selo a primeira habitação de portugueses.",
+   "kind": "medida",
+   "subs": [
+    "habitacao",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p007-5",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "Fazer cumprir o artigo 65.º da CRP, concretizando a construção de habitação económica e social, como forma de regular o mercado de arrendamento, via concorrência, principalmente para a classe média.",
+   "summary": "Construir habitação económica e social, sobretudo para a classe média, para regular o mercado de arrendamento.",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p007-6",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "o ADN propõe legislar no sentido de proteger os consumidores, assegurando que estes apenas consumam tais produtos de forma consciente, informada e por sua livre vontade.",
+   "summary": "Legislar para que os consumidores apenas consumam produtos com insectos de forma consciente, informada e voluntária.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p007-7",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "Fim de quaisquer apoios Estatais à Banca e inviabilizar através de legislação específica novos resgastes",
+   "summary": "Acabar com apoios do Estado à banca e impedir por lei novos resgates.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p007-8",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "Legislar no sentido de eliminar as taxas bancárias.",
+   "summary": "Eliminar por lei as taxas bancárias.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p007-9",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "Obstar a que o Banco de Portugal retenha por mais de 3 anos informações sobre as dívidas de crédito dos portugueses",
+   "summary": "Impedir que o Banco de Portugal retenha mais de 3 anos informações sobre dívidas de crédito.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "3 anos"
+   ]
+  },
+  {
+   "id": "ADN-p007-10",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "Defendemos a criação do círculo eleitoral nacional.",
+   "summary": "Criar o círculo eleitoral nacional.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p007-11",
+   "page": 7,
+   "heading": "B. ESTADO",
+   "quote": "Tornar a ADSE aberta a todos os portugueses que queiram aderir a este subsistema de saúde.",
+   "summary": "Abrir a ADSE, subsistema de saúde, a todos os portugueses que queiram aderir.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p008-1",
+   "page": 8,
+   "heading": "B. ESTADO",
+   "quote": "eliminando a maioria dos impostos e taxas que incidem sobre bens privados, nomeadamente o IMT, o IMI e o imposto sobre as maisvalias.",
+   "summary": "Eliminar a maioria dos impostos e taxas sobre bens privados, nomeadamente IMT, IMI e mais-valias.",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p008-2",
+   "page": 8,
+   "heading": "B. ESTADO",
+   "quote": "providenciando a facturação dos serviços prestados por acto e por utente, independente da entidade ou entidades pagadoras.",
+   "summary": "Facturar os serviços do SNS por acto e por utente, independentemente da entidade pagadora.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p008-3",
+   "page": 8,
+   "heading": "B. ESTADO",
+   "quote": "O ADN defenderá, em todas as instâncias nacionais e europeias, que a comercialização de energia — designadamente petróleo e gás natural — seja realizada em mercado livre internacional, com possibilidade de recurso ao euro",
+   "summary": "Defender a venda de energia em mercado livre internacional, com possibilidade de usar o euro.",
+   "kind": "medida",
+   "subs": [
+    "ambiente",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p008-4",
+   "page": 8,
+   "heading": "B. ESTADO",
+   "quote": "Avaliar a possibilidade de investimento em energia nuclear segura de quarta geração",
+   "summary": "Avaliar a possibilidade de investir em energia nuclear segura de quarta geração.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p008-5",
+   "page": 8,
+   "heading": "B. ESTADO",
+   "quote": "Rejeitamos qualquer programa de geoengenharia, nomeadamente tentativas de manipulação do clima através de aerossóis ou outras técnicas de controlo atmosférico.",
+   "summary": "Rejeitar qualquer programa de geoengenharia, como a manipulação do clima por aerossóis.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p008-6",
+   "page": 8,
+   "heading": "B. ESTADO",
+   "quote": "Vamos investigar todos os gastos públicos associados a projectos de geoengenharia, exigir total transparência e responsabilização política.",
+   "summary": "Investigar todos os gastos públicos em projectos de geoengenharia e exigir total transparência e responsabilização.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p008-7",
+   "page": 8,
+   "heading": "B. ESTADO",
+   "quote": "Reduzir em 80% a frota automóvel actualmente ao serviço da Administração Central, que inclui cerca de 26 mil veículos afectos à Administração directa e indirecta do Estado, bem como aos gabinetes ministeriais e outras estruturas governamentais.",
+   "summary": "Reduzir em 80% a frota automóvel da Administração Central.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "80%"
+   ]
+  },
+  {
+   "id": "ADN-p008-8",
+   "page": 8,
+   "heading": "B. ESTADO",
+   "quote": "Reduzir igualmente os encargos com a Casa da Presidência da República",
+   "summary": "Reduzir os encargos com a Casa da Presidência da República.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p008-9",
+   "page": 8,
+   "heading": "B. ESTADO",
+   "quote": "Aumentar a fiscalização sobre quem usufruiu rendimento social de inserção (RSI), fundo de desemprego e baixas médicas por doença, penalizando os infractores em caso de fraude",
+   "summary": "Fiscalizar mais o rendimento social de inserção, fundo de desemprego e baixas médicas, penalizando a fraude.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p009-1",
+   "page": 9,
+   "heading": "B. ESTADO",
+   "quote": "O ADN, na Assembleia da República, promoverá a auscultação do povo português através de referendos sobre os assuntos-chave da política nacional e dos compromissos internacionais, designadamente todos aqueles que, no âmbito da União Europeia, possam afectar a soberania nacional.",
+   "summary": "Promover referendos sobre assuntos-chave nacionais e compromissos internacionais, sobretudo da UE que afectem a soberania.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p009-2",
+   "page": 9,
+   "heading": "B. ESTADO",
+   "quote": "Os referendos não poderão incidir sobre aspectos estruturantes da CRP, nomeadamente: a Dignidade Humana (Artigo 1º); o Direito à integridade genética (Artigo 26.º n.º 3); e Direito à liberdade e à segurança (Artigo 27.º).",
+   "summary": "Impedir referendos sobre a dignidade humana, a integridade genética e o direito à liberdade e segurança.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p009-3",
+   "page": 9,
+   "heading": "B. ESTADO",
+   "quote": "O resultado dos referendos será, inicialmente, apenas consultivo, contudo as decisões divergentes do Governo terão de ser, obrigatoriamente, explicadas ao Povo, no prazo máximo de 15 dias",
+   "summary": "Tornar os referendos inicialmente apenas consultivos e obrigar o Governo a explicar, em 15 dias no máximo, decisões divergentes.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "15 dias"
+   ]
+  },
+  {
+   "id": "ADN-p009-4",
+   "page": 9,
+   "heading": "B. ESTADO",
+   "quote": "O ADN lutará pela revisão do preâmbulo da Constituição da República Portuguesa",
+   "summary": "Rever o preâmbulo da Constituição da República Portuguesa.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p009-5",
+   "page": 9,
+   "heading": "B. ESTADO",
+   "quote": "o ADN defende que o povo deve poder escolher, por referendo a cada 15 anos, entre República e Monarquia.",
+   "summary": "Permitir ao povo escolher por referendo, a cada 15 anos, entre República e Monarquia.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "15 anos"
+   ]
+  },
+  {
+   "id": "ADN-p009-6",
+   "page": 9,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Redução do número máximo de alunos por turma em todos os ciclos de ensino.",
+   "summary": "Reduzir o número máximo de alunos por turma em todos os ciclos de ensino.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p009-7",
+   "page": 9,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Revisão do Decreto-Lei n.º 80-A/2023, de 6 de setembro e do Decreto-Lei n. º112/2023, de 29 de novembro",
+   "summary": "Rever os Decretos-Leis 80-A/2023 e 112/2023 sobre docentes.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": [
+    "80-A/2023",
+    "112/2023"
+   ]
+  },
+  {
+   "id": "ADN-p009-8",
+   "page": 9,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "excluindo ideologias dos programas (como as ideologias de “género” e “climáticas antropogénicas”)",
+   "summary": "Excluir ideologias dos programas escolares, como as ideologias de género e climáticas antropogénicas.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p010-1",
+   "page": 10,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Recusar liminarmente a contratação de professores de nacionalidades estrangeiras para lecionarem no ensino básico.",
+   "summary": "Recusar a contratação de professores estrangeiros para o ensino básico.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p010-2",
+   "page": 10,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Recuperação integral do tempo de serviço congelado de forma imediata – 6 anos, 6 meses e 23 dias",
+   "summary": "Recuperar de imediato o tempo de serviço congelado: 6 anos, 6 meses e 23 dias.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": [
+    "6 anos",
+    "6 meses",
+    "23 dias"
+   ]
+  },
+  {
+   "id": "ADN-p010-3",
+   "page": 10,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Contratos sem termo para todos os professores que leccionem durante 3 anos lectivos ininterruptos, excepto se não aceitarem o local de trabalho (escola) previsto para o contrato sem termo.",
+   "summary": "Dar contrato sem termo aos professores com 3 anos lectivos ininterruptos, salvo se recusarem a escola.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": [
+    "3 anos lectivos"
+   ]
+  },
+  {
+   "id": "ADN-p010-4",
+   "page": 10,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Tornar crime-público as agressões, físicas ou verbais, e as ameaças a professores e funcionários escolares.",
+   "summary": "Tornar crime público as agressões e ameaças a professores e funcionários escolares.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p010-5",
+   "page": 10,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Restruturar o Concurso Nacional de professores para que a colocação dos mesmos seja feita de forma transparente e séria.",
+   "summary": "Reestruturar o concurso nacional de professores para uma colocação transparente.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p010-6",
+   "page": 10,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Elaboração de uma lista a nível nacional de reposição e graduação profissional de todos os docentes, de acordo com o tempo de serviço prestado e as suas habilitações e qualificações profissionais.",
+   "summary": "Elaborar uma lista nacional de reposição e graduação profissional de todos os docentes.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p010-7",
+   "page": 10,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Reduzir o número de escalões da carreira docente, eliminado as quotas, permitindo a progressão dos professores com base num sistema de avaliação de desempenho, contínuo, reflexivo e transparente",
+   "summary": "Reduzir escalões da carreira docente, eliminar quotas e basear a progressão na avaliação de desempenho.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p010-8",
+   "page": 10,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Alterar o modelo de contractualização dos Professores, privilegiando os serviços efectivamente prestados, como horas leccionadas e trabalhos produzidos",
+   "summary": "Alterar a contratualização dos professores, privilegiando horas leccionadas e trabalhos produzidos.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p010-9",
+   "page": 10,
+   "heading": "C. EDUCAÇÃO E ENSINO",
+   "quote": "Integração do ensino familiar e doméstico no sistema de ensino, pondo fim à obrigatoriedade de inscrição num estabelecimento de ensino público ou privado.",
+   "summary": "Integrar o ensino familiar e doméstico no sistema de ensino, sem obrigar a inscrição numa escola.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p010-10",
+   "page": 10,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "legislar no sentido de revogar a cidadania portuguesa a quem não seja português por nascimento e tenha cometido crimes graves ou qualquer tipo de crimes, de forma reiterada, em território nacional e deportá-lo de imediato.",
+   "summary": "Revogar a cidadania e deportar quem, não sendo português de nascimento, cometa crimes graves ou reiterados.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p010-11",
+   "page": 10,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Recusar atribuir automaticamente a nacionalidade portuguesa a criança nascida em território nacional filha de ambos os pais estrangeiros.",
+   "summary": "Recusar a nacionalidade automática a crianças nascidas em Portugal filhas de pais estrangeiros.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-1",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "A autorização de residência ou de permanência em território nacional só deve ser atribuída a quem tenha um contrato de trabalho válido; habitação própria ou contrato de arrendamento inscrito nas finanças; faça prova de ter meios de subsistência enquanto permanecer em território nacional; tenha um Seguro de Saúde e um Seguro de responsabilidade civil",
+   "summary": "Atribuir autorização de residência só com contrato de trabalho, habitação, meios de subsistência e seguros.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-2",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Criar uma secção no Ministério dos Negócios Estrangeiros que terá a tutela dos nossos consulados.",
+   "summary": "Criar no Ministério dos Negócios Estrangeiros uma secção que tutele os consulados.",
+   "kind": "medida",
+   "subs": [
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-3",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Os consulados de Portugal não têm de ser dirigidos por diplomatas, mas sim por funcionários superiores do Estado",
+   "summary": "Passar a dirigir consulados com funcionários superiores do Estado, não necessariamente diplomatas.",
+   "kind": "medida",
+   "subs": [
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-4",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Penas de prisão efectiva para membros de redes ou que actuem individualmente e facilitem contratos de trabalho ilegais.",
+   "summary": "Aplicar prisão efectiva a quem, em rede ou sozinho, facilite contratos de trabalho ilegais.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-5",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Coimas no valor mínimo de 50 mil euros para as empresas e sócios que empreguem trabalhadores ilegais.",
+   "summary": "Aplicar coimas mínimas de 50 mil euros a empresas e sócios que empreguem trabalhadores ilegais.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "trabalho"
+   ],
+   "numbers": [
+    "50 mil euros"
+   ]
+  },
+  {
+   "id": "ADN-p011-6",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Criar um grupo de estudo europeu, dotando-o com todos os meios necessários para apresentar factos e dados científicos objectivos que permitam aos Estados-membros e à Comissão Europeia ter uma plataforma comum para gerir as migrações.",
+   "summary": "Criar um grupo de estudo europeu que forneça dados objectivos para gerir as migrações.",
+   "kind": "medida",
+   "subs": [
+    "externos",
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-7",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Deportação imediata dos imigrantes em situação ilegal para os seus países de origem e de estrangeiros condenados por crimes graves ou reincidentes, com proibição de reentrada.",
+   "summary": "Deportar de imediato imigrantes ilegais e estrangeiros condenados por crimes graves ou reincidentes, sem reentrada.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-8",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Criação de uma disciplina obrigatória, designada “Integração e Cidadania Portuguesa”, a ministrar em escolas públicas, privadas ou centros de formação certificados. Destina-se a cidadãos imigrantes que pretendam trabalhar, residir e adquirir a nacionalidade portuguesa. A frequência e aprovação em exame final serão condição essencial para a concessão da nacionalidade",
+   "summary": "Criar a disciplina obrigatória Integração e Cidadania Portuguesa, com exame final como condição da nacionalidade.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-9",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Permitir apenas o acesso ao SNS a cidadãos estrangeiros desde que tenham contribuído para este sistema de saúde durante 6 meses ininterruptos ou 12 meses intercalados.",
+   "summary": "Dar acesso ao SNS a estrangeiros apenas se tiverem contribuído 6 meses seguidos ou 12 intercalados.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": [
+    "6 meses",
+    "12 meses"
+   ]
+  },
+  {
+   "id": "ADN-p011-10",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Recusar o “Pacto sobre Migração e Asilo\" aprovado a 20 de dezembro de 2023 pela União Europeia.",
+   "summary": "Recusar o Pacto sobre Migração e Asilo da União Europeia.",
+   "kind": "medida",
+   "subs": [
+    "externos",
+    "justica"
+   ],
+   "numbers": [
+    "20 de dezembro de 2023"
+   ]
+  },
+  {
+   "id": "ADN-p011-11",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Elaborar um plano de incentivos para os emigrantes que desejem retornar a Portugal.",
+   "summary": "Elaborar um plano de incentivos para os emigrantes que desejem retornar a Portugal.",
+   "kind": "medida",
+   "subs": [
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-12",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Proibição de construir ou manter em funcionamento mesquitas ou centros de culto associados ao wahabismo, ao salafismo ou a qualquer interpretação fundamentalista do Islão",
+   "summary": "Proibir mesquitas e centros de culto associados ao wahabismo, salafismo ou interpretação fundamentalista do Islão.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p011-13",
+   "page": 11,
+   "heading": "D. CIDADANIA E ESTRANGEIROS",
+   "quote": "Exigir a países não europeus o princípio de reciprocidade na abertura de lugares de culto.",
+   "summary": "Exigir a países não europeus reciprocidade na abertura de lugares de culto.",
+   "kind": "medida",
+   "subs": [
+    "externos",
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p012-1",
+   "page": 12,
+   "heading": "E. INCLUSÃO / INTEGRAÇÃO",
+   "quote": "Leccionar a disciplina “Língua Gestual Portuguesa” (LGP) no ensino público e privado.",
+   "summary": "Leccionar a disciplina de Língua Gestual Portuguesa no ensino público e privado.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p012-2",
+   "page": 12,
+   "heading": "E. INCLUSÃO / INTEGRAÇÃO",
+   "quote": "Garantir que a legislação de acessibilidades para a via pública, para os edifícios e estabelecimentos que recebem público e edifícios habitacionais são cumpridos pelo Estado, por empresas e cidadãos, aplicando multas verdadeiramente dissuasoras e aplicando o resultado das mesmas na construção e manutenção dessas acessibilidades.",
+   "summary": "Fazer cumprir a legislação de acessibilidades com multas dissuasoras, aplicadas na construção e manutenção de acessibilidades.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p012-3",
+   "page": 12,
+   "heading": "E. INCLUSÃO / INTEGRAÇÃO",
+   "quote": "Apoiar condignamente todos aqueles que têm ou nasceram com incapacidades físicas ou mentais e os seus cuidadores, ou outras situações similares que merecem mais apoios do Estado, criando uma rubrica especial no Orçamento Geral do Estado.",
+   "summary": "Criar no Orçamento do Estado uma rubrica especial para pessoas com incapacidades e seus cuidadores.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p012-4",
+   "page": 12,
+   "heading": "E. INCLUSÃO / INTEGRAÇÃO",
+   "quote": "Criar e financiar, em parceria com unidades de investigação internacionais e empresas multinacionais do sector, um centro de estudo, apoio, gestão e difusão de máxima qualidade para implantes cocleares e técnicas semelhantes, com o intuito de erradicar a surdez em Portugal para quem o deseje",
+   "summary": "Criar e financiar um centro de implantes cocleares para erradicar a surdez de quem o deseje.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p012-5",
+   "page": 12,
+   "heading": "E. INCLUSÃO / INTEGRAÇÃO",
+   "quote": "Isenção do Imposto Sobre Veículos (ISV), aumentando o benefício até ao valor de 40 mil euros.",
+   "summary": "Isentar de imposto sobre veículos pessoas com deficiência, com benefício até 40 mil euros.",
+   "kind": "medida",
+   "subs": [
+    "trabalho",
+    "financas"
+   ],
+   "numbers": [
+    "40 mil euros"
+   ]
+  },
+  {
+   "id": "ADN-p012-6",
+   "page": 12,
+   "heading": "E. INCLUSÃO / INTEGRAÇÃO",
+   "quote": "Fazer cumprir as 133 medidas do Plano de Estratégia Nacional para a Inclusão de Pessoas com Deficiência, o qual tem de ser revisto e melhorado.",
+   "summary": "Fazer cumprir as 133 medidas do plano nacional de inclusão de pessoas com deficiência e revê-lo.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": [
+    "133"
+   ]
+  },
+  {
+   "id": "ADN-p012-7",
+   "page": 12,
+   "heading": "E. INCLUSÃO / INTEGRAÇÃO",
+   "quote": "Melhoria da oferta de lares, com comparticipação da Segurança Social, que ofereçam cuidados continuados e/ou paliativos para idosos e pessoas com deficiência.",
+   "summary": "Melhorar a oferta de lares comparticipados pela Segurança Social, com cuidados continuados ou paliativos.",
+   "kind": "medida",
+   "subs": [
+    "trabalho",
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p012-8",
+   "page": 12,
+   "heading": "E. INCLUSÃO / INTEGRAÇÃO",
+   "quote": "Criação, a partir do parque imobiliário estatal, de residências familiares assistidas que permitam uma vida autónoma, mas apoiada em serviços e cuidados de saúde, e que ofereçam a possibilidade do idoso manter consigo o seu animal de estimação.",
+   "summary": "Criar residências familiares assistidas para idosos a partir do parque imobiliário do Estado.",
+   "kind": "medida",
+   "subs": [
+    "trabalho",
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p012-9",
+   "page": 12,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Aumentar substancialmente os salários indignos dos elementos das forças de segurança.",
+   "summary": "Aumentar substancialmente os salários das forças de segurança.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p012-10",
+   "page": 12,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Devolução do pagamento dos suplementos de patrulha e de turno durante o período de férias.",
+   "summary": "Voltar a pagar os suplementos de patrulha e de turno durante as férias.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-1",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Possibilidade de concorrer à posição de agente principal ao final de cinco anos e passagem automática, no máximo, ao final de oito anos de desempenho das funções de agente.",
+   "summary": "Permitir concorrer a agente principal após cinco anos e promover automaticamente, no máximo, aos oito anos.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "cinco anos",
+    "oito anos"
+   ]
+  },
+  {
+   "id": "ADN-p013-2",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Aplicação da lei da saúde e fiscalização da segurança no trabalho aos elementos das forças de Segurança.",
+   "summary": "Aplicar a lei de saúde e segurança no trabalho às forças de segurança.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-3",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Garantir que o fardamento das forças de segurança é efectivamente custeado pelo Estado e não pelos seus profissionais.",
+   "summary": "Fazer o Estado custear o fardamento das forças de segurança.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-4",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Fusão/Unificação das Forças de Segurança da PSP e da GNR, dotando-as com todos os meios necessários para a prossecução dos seus fins.",
+   "summary": "Fundir a PSP e a GNR numa só força de segurança.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-5",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Criação de Mega-Esquadras para reduzir o número de elementos adstritos aos serviços administrativos e permitir aumentar o policiamento de proximidade nas ruas.",
+   "summary": "Criar mega-esquadras para reduzir pessoal administrativo e aumentar o policiamento de proximidade.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-6",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Atribuição dos bens e valores que revertam para o Estado por confisco, nos processos-crime, para um Fundo permanente gerido por representantes das Forças de segurança, para financiar os agentes que tenham sido lesados física ou mentalmente no combate ao crime ou para as famílias directas dos mesmos.",
+   "summary": "Atribuir bens confiscados a um fundo gerido pelas forças de segurança, para apoiar agentes lesados.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-7",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Publicação dos dados sobre as nacionalidades e origem nas estatísticas de delitos.",
+   "summary": "Publicar dados sobre nacionalidade e origem nas estatísticas de delitos.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-8",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Liberalizar o uso e porte de armas não letais a cidadãos portugueses e sem cadastro.",
+   "summary": "Liberalizar o uso e porte de armas não letais a cidadãos portugueses sem cadastro.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-9",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Revisão do Código Penal para garantir que nenhum cidadão seja punido por defender a sua integridade física, vida, família ou propriedade.",
+   "summary": "Rever o Código Penal para ninguém ser punido por defender vida, família, propriedade ou integridade física.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-10",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Tolerância zero com reincidência criminal grave, aplicando regimes de prisão preventiva mais duros e penas efectivas em casos de violência, abuso sexual, terrorismo e criminalidade organizada.",
+   "summary": "Aplicar prisão preventiva mais dura e penas efectivas em violência, abuso sexual, terrorismo e crime organizado.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-11",
+   "page": 13,
+   "heading": "F.FORÇAS DE SEGURANÇA",
+   "quote": "Revisão do sistema de penas e liberdade condicional, assegurando que penas de prisão sejam cumpridas de forma efectiva em crimes violentos e graves.",
+   "summary": "Rever as penas e a liberdade condicional para que crimes violentos e graves tenham pena efectiva.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p013-12",
+   "page": 13,
+   "heading": "G. SEGURANÇA SOCIAL",
+   "quote": "Aumento das pensões mínimas, sociais e rurais, bem como da bonificação do abono de família e dos escalões do abono de família.",
+   "summary": "Aumentar as pensões mínimas, sociais e rurais e a bonificação do abono de família.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p014-1",
+   "page": 14,
+   "heading": "G. SEGURANÇA SOCIAL",
+   "quote": "Indexação da reforma mínima nacional ao salário mínimo.",
+   "summary": "Indexar a reforma mínima nacional ao salário mínimo.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p014-2",
+   "page": 14,
+   "heading": "G. SEGURANÇA SOCIAL",
+   "quote": "O valor mínimo de Pensão não pode ser inferir a 70% do salário mínimo nacional e não pode ser inferior aos apoios estatais atribuídos a quem recebe o Rendimento Social de Inserção (RSI)",
+   "summary": "Garantir pensão mínima não inferior a 70% do salário mínimo nem ao rendimento social de inserção.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": [
+    "70%"
+   ]
+  },
+  {
+   "id": "ADN-p014-3",
+   "page": 14,
+   "heading": "H. SNS E SAÚDE PÚBLICA",
+   "quote": "Comparticipação da factura de 50% a 100% (somente em casos específicos) dependendo do custo total do serviço e cruzamento com os dados fiscais.",
+   "summary": "Comparticipar 50% a 100% da factura, só em casos específicos, consoante custo e dados fiscais.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": [
+    "50% a 100%"
+   ]
+  },
+  {
+   "id": "ADN-p014-4",
+   "page": 14,
+   "heading": "H. SNS E SAÚDE PÚBLICA",
+   "quote": "Alteração do modelo de contractualização, com a maior parte dos salários dependentes da produção por acto, com excepção da cirurgia invasiva (motivos éticos).",
+   "summary": "Alterar a contratualização: maior parte dos salários dependente da produção por acto, excepto cirurgia invasiva.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p014-5",
+   "page": 14,
+   "heading": "H. SNS E SAÚDE PÚBLICA",
+   "quote": "Promover a internalização dos serviços, com monitorização apertada da contractualização externa.",
+   "summary": "Promover a internalização dos serviços do SNS, com monitorização apertada da contratualização externa.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p014-6",
+   "page": 14,
+   "heading": "H. SNS E SAÚDE PÚBLICA",
+   "quote": "Reprogramar o actual sistema das Juntas Médicas de avaliação de Incapacidade.",
+   "summary": "Reprogramar o sistema das Juntas Médicas de avaliação de incapacidade.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p014-7",
+   "page": 14,
+   "heading": "H. SNS E SAÚDE PÚBLICA",
+   "quote": "Alterar o modelo de contractualização dos profissionais de saúde, com base na produtividade e ser mais flexível, tendo como objectivo principal pagar salários competitivos com os do Privado, combater o abandono de médicos e enfermeiros do SNS e acabar com as listas de espera.",
+   "summary": "Contratar profissionais de saúde por produtividade, com salários competitivos com o privado.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p014-8",
+   "page": 14,
+   "heading": "H. SNS E SAÚDE PÚBLICA",
+   "quote": "Obrigação de, no mínimo, um enfermeiro por cada Lar de Idosos.",
+   "summary": "Obrigar a haver pelo menos um enfermeiro em cada lar de idosos.",
+   "kind": "medida",
+   "subs": [
+    "saude",
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p014-9",
+   "page": 14,
+   "heading": "H. SNS E SAÚDE PÚBLICA",
+   "quote": "Iremos recusar aplicar o “Tratado Pandémico” sobre prevenção, preparação e respostas a pandemias adoptado no âmbito da Organização Mundial da Saúde (OMS) ou aos Regulamentos Sanitários da OMS que infrinjam os Direitos Fundamentais consagrados na CRP",
+   "summary": "Recusar aplicar o Tratado Pandémico da Organização Mundial da Saúde e regulamentos que infrinjam direitos fundamentais.",
+   "kind": "medida",
+   "subs": [
+    "saude",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p015-1",
+   "page": 15,
+   "heading": "H. SNS E SAÚDE PÚBLICA",
+   "quote": "Eliminar o certificado digital de vacinação e recusar a obrigatoriedade de “vacinação da Covid-19”.",
+   "summary": "Eliminar o certificado digital de vacinação e recusar a vacinação obrigatória contra a Covid-19.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p015-2",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "O crime de violação da obrigação de alimentos, previsto no artigo 250.º do Código Penal, deve passar a ser considerado crime público e punido com pena de prisão efectiva.",
+   "summary": "Tornar crime público a violação da obrigação de alimentos, punido com prisão efectiva.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p015-3",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "Alterar o artigo 190.º do Código Penal, por motivo de ser necessário criar medidas urgentes contra a ocupação ilegal de Imóveis",
+   "summary": "Alterar o artigo 190.º do Código Penal com medidas urgentes contra a ocupação ilegal de imóveis.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p015-4",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "as forças de segurança (GNR ou PSP) estão autorizadas a proceder à remoção imediata de ocupantes ilegais, independentemente da verificação de flagrante delito e basta ao proprietário apresentar prova sumária da sua titularidade ou posse legítima do imóvel",
+   "summary": "Autorizar GNR e PSP a remover de imediato ocupantes ilegais, com denúncia e prova sumária.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p015-5",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "Os ocupantes removidos devem ser detidos e apresentados a juiz no prazo máximo de 24 horas. O processo será tramitado em regime de julgamento sumaríssimo, com decisão célere.",
+   "summary": "Apresentar a juiz em 24 horas os ocupantes removidos, em julgamento sumaríssimo.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "24 horas"
+   ]
+  },
+  {
+   "id": "ADN-p015-6",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "Pena de prisão efectiva não inferior a 15 dias e até 3 anos.",
+   "summary": "Punir a ocupação ilegal de imóveis com prisão efectiva de 15 dias a 3 anos.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "15 dias",
+    "3 anos"
+   ]
+  },
+  {
+   "id": "ADN-p015-7",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "Obrigação de pagar indemnização ao proprietário pelos danos materiais, morais e eventuais rendas perdidas, conforme decisão judicial.",
+   "summary": "Obrigar o ocupante ilegal a indemnizar o proprietário por danos e rendas perdidas, conforme decisão judicial.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p015-8",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "Se houver reincidência, a pena mínima sobe para um mínimo de 6 meses de prisão efectiva.",
+   "summary": "Subir a pena mínima para 6 meses de prisão efectiva se houver reincidência na ocupação ilegal.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "6 meses"
+   ]
+  },
+  {
+   "id": "ADN-p015-9",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "As forças de segurança devem ainda assegurar protecção aos proprietários e vizinhos que denunciem situações de ocupação ilegal, prevenindo qualquer tipo de retaliação.",
+   "summary": "Proteger proprietários e vizinhos que denunciem ocupações ilegais contra retaliação.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p015-10",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "Reverter a denominada “Lei da Droga” (Lei n.º 9/2023, de 3 de Março), que descriminalizou as drogas sintéticas e introduziu uma nova distinção entre tráfico e consumo",
+   "summary": "Reverter a Lei 9/2023, a chamada Lei da Droga.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "saude"
+   ],
+   "numbers": [
+    "9/2023"
+   ]
+  },
+  {
+   "id": "ADN-p015-11",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "Legislar no sentido de impor a todos os condenados a penas de prisão efectivas terem, obrigatoriamente, de cumprir trabalho para amortizar o dano que causaram à sociedade e também as despesas com a sua estadia no cumprimento da sua pena.",
+   "summary": "Obrigar condenados a prisão efectiva a trabalhar para compensar o dano e as despesas da pena.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p015-12",
+   "page": 15,
+   "heading": "I. JUSTIÇA",
+   "quote": "Classificar “tags”,”graffitis” e demais formas de pichagem como crime público",
+   "summary": "Classificar tags, graffitis e outras pichagens como crime público.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-1",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "Extinguir a figura de “excesso de legítima defesa” em caso de reacção violenta das vítimas contra um assalto a estabelecimentos comerciais ocorridos no seu interior, ou em caso de intrusão de estranhos no domicílio em flagrante delito.",
+   "summary": "Extinguir o excesso de legítima defesa em assaltos a estabelecimentos comerciais e intrusão no domicílio.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-2",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "É necessário um substancial agravamento das penas para os crimes de corrupção, contra o ambiente, recursos hídricos e florestais, património cultural e histórico, e contra a integridade física e moral dos agentes de autoridade policial em exercício das suas funções.",
+   "summary": "Agravar substancialmente as penas de corrupção, crimes ambientais, contra o património e contra agentes policiais.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-3",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "Introdução de mecanismos de “plea bargaining” e de acordos de leniência no sistema penal português, permitindo a celebração de acordos entre o Ministério Público e os arguidos",
+   "summary": "Introduzir plea bargaining e acordos de leniência no sistema penal.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-4",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "Criação do recurso de amparo directamente para o Tribunal Constitucional das decisões judiciais que ponham em causa direitos fundamentais dos cidadãos.",
+   "summary": "Criar o recurso de amparo para o Tribunal Constitucional contra decisões que violem direitos fundamentais.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-5",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "Queremos rever o código de custas, para que ninguém fique privado de intentar uma acção judicial ou defender-se em Tribunal por falta de meios económicos, garantindo um verdadeiro apoio judiciário a quem o solicite.",
+   "summary": "Rever o código de custas e garantir apoio judiciário a quem o solicite.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-6",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "Dotar o Ministério Público de meios próprios para fazer investigação, sem ter de depender do Ministério da Administração Interna.",
+   "summary": "Dotar o Ministério Público de meios próprios de investigação, sem depender do Ministério da Administração Interna.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-7",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "Reduzir as custas judiciais, para valores razoáveis, idênticos aos praticados noutros países europeus.",
+   "summary": "Reduzir as custas judiciais para valores idênticos aos de outros países europeus.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-8",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "Criação de uma unidade de polícia especial em cada distrito",
+   "summary": "Criar uma unidade de polícia especial para violência doméstica em cada distrito.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-9",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "uma bolsa de advogados oficiosos com especialização certificada pela Ordem dos Advogados neste tipo de crimes",
+   "summary": "Criar uma bolsa de advogados oficiosos com especialização certificada em violência doméstica.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-10",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "Legislar para que as Câmaras Municipais tenham de garantir alojamento à vítima de violência doméstica e ao seu agregado familiar, sempre que o Tribunal não dite o afastamento do agressor ou não exista possibilidade de garantir a segurança da vítima na sua própria habitação.",
+   "summary": "Obrigar câmaras a alojar vítimas de violência doméstica sempre que o agressor não seja afastado ou a casa seja insegura.",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p016-11",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "Criar em cada município, casas de apoio, com segurança 24h/7",
+   "summary": "Criar casas de apoio com segurança 24h/7 em cada município.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "24h/7"
+   ]
+  },
+  {
+   "id": "ADN-p016-12",
+   "page": 16,
+   "heading": "I. JUSTIÇA",
+   "quote": "possibilitar que a vítima efectue à Segurança Social um único pedido de advogado oficioso e que o mesmo seja automaticamente nomeado para todos os casos relacionados com o processo de violência doméstica",
+   "summary": "Permitir um único pedido de advogado oficioso para todos os casos do processo de violência doméstica.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p017-1",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "Aumento para 40 anos da idade mínima para exercer a função de juiz.",
+   "summary": "Subir para 40 anos a idade mínima para ser juiz.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "40 anos"
+   ]
+  },
+  {
+   "id": "ADN-p017-2",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "Avaliação eficiente e responsabilização eficaz dos juízes, com reflexos, sobretudo, na sua progressão na carreira.",
+   "summary": "Avaliar e responsabilizar os juízes, com reflexo na progressão na carreira.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p017-3",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "Aumentar o pagamento feito aos defensores oficiosos, cujas tabelas de honorários não são revistas desde 2004.",
+   "summary": "Aumentar o pagamento dos defensores oficiosos, cujos honorários não são revistos desde 2004.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "2004"
+   ]
+  },
+  {
+   "id": "ADN-p017-4",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "Dotar os tribunais administrativos, onde os particulares litigam contra o Estado, de reais recursos, quer humanos quer técnicos, com o objectivo de reduzir as pendências nestes tribunais.",
+   "summary": "Dotar os tribunais administrativos de recursos humanos e técnicos para reduzir pendências.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p017-5",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "Agilizar a acção executiva e dotar a acção declarativa na cobrança de créditos comerciais e não só, de meios processuais muito mais céleres terminando-se com muitos expedientes dilatórios e processuais, que atrasem ou impeçam a prolação da sentença, até o máximo de 1 ano após a interposição da acção em tribunal.",
+   "summary": "Agilizar a acção executiva e a cobrança de créditos, com sentença até 1 ano.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": [
+    "1 ano"
+   ]
+  },
+  {
+   "id": "ADN-p017-6",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "O Tribunal Constitucional deverá passar a ser uma secção do STJ, deixando de haver a possibilidade de os partidos políticos nomearem Juízes para o Tribunal Constitucional.",
+   "summary": "Passar o Tribunal Constitucional a secção do Supremo Tribunal de Justiça, sem juízes nomeados por partidos.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p017-7",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "A designação dos Juízes do Tribunal Constitucional e do Procurador-Geral da República deve ser feita através de eleição entre os seus pares.",
+   "summary": "Eleger entre os pares os juízes do Tribunal Constitucional e o Procurador-Geral da República.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p017-8",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "Criação de mecanismo de avaliação eficaz, de todos os agentes de justiça",
+   "summary": "Criar um mecanismo de avaliação eficaz de todos os agentes de justiça.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p017-9",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "Negar a possibilidade de quaisquer alterações/revisões constitucionais que imponham o confinamento ou internamento de pessoa, por razões de saúde pública, sem uma decisão judicial prévia.",
+   "summary": "Recusar revisões constitucionais que permitam confinamento ou internamento por saúde pública sem decisão judicial prévia.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p017-10",
+   "page": 17,
+   "heading": "I. JUSTIÇA",
+   "quote": "Vender todos os estabelecimentos prisionais actualmente localizados no centro das cidades e com o lucro da venda construir novos estabelecimentos prisionais, obrigatoriamente, localizados na periferia e outros estabelecimentos de utilidade pública, tais como Hospitais, Lares ou Esquadras de polícia.",
+   "summary": "Vender as prisões do centro das cidades e, com o lucro, construir novas prisões na periferia.",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p017-11",
+   "page": 17,
+   "heading": "J.FISCALIDADE",
+   "quote": "Isenção de IRS para pensões até 1300€",
+   "summary": "Isentar de IRS as pensões até 1300€.",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "trabalho"
+   ],
+   "numbers": [
+    "1300€"
+   ]
+  },
+  {
+   "id": "ADN-p017-12",
+   "page": 17,
+   "heading": "J.FISCALIDADE",
+   "quote": "Salário mínimo de 1000€, totalmente isento de IRS.",
+   "summary": "Fixar o salário mínimo em 1000€, totalmente isento de IRS.",
+   "kind": "medida",
+   "subs": [
+    "trabalho",
+    "financas"
+   ],
+   "numbers": [
+    "1000€"
+   ]
+  },
+  {
+   "id": "ADN-p018-1",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Eliminação gradual do Imposto Municipal sobre as Transmissões Onerosas de bens imóveis (IMT) e imediata para imóveis até 400.000€.",
+   "summary": "Eliminar o IMT gradualmente, e de imediato para imóveis até 400.000€.",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "habitacao"
+   ],
+   "numbers": [
+    "400.000€"
+   ]
+  },
+  {
+   "id": "ADN-p018-2",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "É nosso objectivo fazer diminuir em média 25% a tributação de IRS",
+   "summary": "Ter como meta reduzir em média 25% a tributação de IRS.",
+   "kind": "objetivo",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "25%"
+   ]
+  },
+  {
+   "id": "ADN-p018-3",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "aumentar, no mínimo, em 2, o número de escalões",
+   "summary": "Aumentar em pelo menos 2 o número de escalões do IRS.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "2"
+   ]
+  },
+  {
+   "id": "ADN-p018-4",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Promover uma redução geral do IVA, para os 15% máximo",
+   "summary": "Reduzir o IVA geral, com máximo de 15%.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "15%"
+   ]
+  },
+  {
+   "id": "ADN-p018-5",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Defendemos que a electricidade deve ser considerada como bem essencial.",
+   "summary": "Considerar a electricidade um bem essencial.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p018-6",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Alargar o âmbito de aplicação do Regime de Dedução por Lucros retidos e Reinvestidos.",
+   "summary": "Alargar o regime de dedução fiscal por lucros retidos e reinvestidos.",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p018-7",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Majorar incentivos fiscais e financeiros a investimentos nas regiões do interior.",
+   "summary": "Majorar incentivos fiscais e financeiros a investimentos nas regiões do interior.",
+   "kind": "medida",
+   "subs": [
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p018-8",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Aumento das deduções das despesas com educação.",
+   "summary": "Aumentar as deduções fiscais das despesas com educação.",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p018-9",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Aplicação de IVA reduzido (6%) para cuidados veterinários e alimentação de animais de companhia.",
+   "summary": "Aplicar IVA reduzido de 6% a cuidados veterinários e alimentação de animais de companhia.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "6%"
+   ]
+  },
+  {
+   "id": "ADN-p018-10",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Promover a uniformização fiscal e do salário mínimo a nível europeu.",
+   "summary": "Promover a uniformização fiscal e do salário mínimo a nível europeu.",
+   "kind": "medida",
+   "subs": [
+    "externos",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p018-11",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Exigir o pagamento do IMI aos partidos políticos e Fundos Imobiliários.",
+   "summary": "Exigir o pagamento do IMI aos partidos políticos e fundos imobiliários.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p018-12",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "IVA máximo de 6% sobre os bens essenciais.",
+   "summary": "Fixar o IVA máximo de 6% sobre os bens essenciais.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "6%"
+   ]
+  },
+  {
+   "id": "ADN-p018-13",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "IRC máximo de 15%.",
+   "summary": "Fixar o IRC máximo em 15%.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "15%"
+   ]
+  },
+  {
+   "id": "ADN-p018-14",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Eliminar o IUC e outros impostos abusivos.",
+   "summary": "Eliminar o Imposto Único de Circulação e outros impostos abusivos.",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p018-15",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Diminuir os impostos aplicados sobre os combustíveis, como o Imposto sobre Produtos Petrolíferos (ISP) e o IVA, alinhando-os mais com as taxas praticadas em Espanha",
+   "summary": "Diminuir os impostos sobre os combustíveis, alinhando-os mais com as taxas de Espanha.",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p018-16",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "eliminar a “Taxa de carbono” sobre os “combustíveis fósseis”.",
+   "summary": "Eliminar a taxa de carbono sobre os combustíveis fósseis.",
+   "kind": "medida",
+   "subs": [
+    "ambiente",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p018-17",
+   "page": 18,
+   "heading": "J.FISCALIDADE",
+   "quote": "Discriminação dos custos feitos pelos Serviços Públicos no momento da emissão da factura, a qual passa a ser obrigatória ser dada ao cidadão, nomeadamente na prestação de serviços na Saúde, Educação, Justiça, etc.",
+   "summary": "Discriminar os custos dos serviços públicos numa factura obrigatória entregue ao cidadão.",
+   "kind": "medida",
+   "subs": [
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p019-1",
+   "page": 19,
+   "heading": "K. APOIO AO EMPREGO",
+   "quote": "Apoio às empresas para se estabelecerem em regiões com pouca população",
+   "summary": "Apoiar empresas a estabelecerem-se em regiões com pouca população.",
+   "kind": "medida",
+   "subs": [
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p019-2",
+   "page": 19,
+   "heading": "K. APOIO AO EMPREGO",
+   "quote": "Incentivos às empresas a contratar jovens em busca do primeiro emprego e pessoas em situação de desemprego de longa duração.",
+   "summary": "Incentivar empresas que contratem jovens à procura do primeiro emprego e desempregados de longa duração.",
+   "kind": "medida",
+   "subs": [
+    "trabalho",
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p019-3",
+   "page": 19,
+   "heading": "K. APOIO AO EMPREGO",
+   "quote": "Defendemos ainda um apoio específico para o trabalho no sector primário, como agricultura, pecuária e pescas.",
+   "summary": "Dar apoio específico ao trabalho no sector primário: agricultura, pecuária e pescas.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p019-4",
+   "page": 19,
+   "heading": "K. APOIO AO EMPREGO",
+   "quote": "Criar uma protecção social robusta para os trabalhadores independentes, como aqueles que emitem recibos verdes, podendo incluir acesso a benefícios como subsídio de desemprego, seguro de saúde e outros direitos laborais",
+   "summary": "Criar protecção social robusta para trabalhadores independentes, podendo incluir subsídio de desemprego e seguro de saúde.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p019-5",
+   "page": 19,
+   "heading": "K. APOIO AO EMPREGO",
+   "quote": "Garantir que os trabalhadores temporários tenham uma protecção efectiva, evitando abusos por parte das empresas contratantes.",
+   "summary": "Garantir protecção efectiva aos trabalhadores temporários, evitando abusos das empresas contratantes.",
+   "kind": "medida",
+   "subs": [
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p019-6",
+   "page": 19,
+   "heading": "L. DEFESA DA VIDA ANIMAL",
+   "quote": "Alterar a legislação relativa aos animais destinados ao abate e consumo, que são actualmente sujeitos a condições cruéis e insalubres durante o percurso para o abate",
+   "summary": "Alterar a legislação sobre o transporte de animais destinados ao abate e consumo.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p019-7",
+   "page": 19,
+   "heading": "L. DEFESA DA VIDA ANIMAL",
+   "quote": "O abate deve ser feito o mais perto possível da zona de produção, e antes de qualquer processo de exportação/importação da carne.",
+   "summary": "Abater o mais perto possível da zona de produção, antes de exportar ou importar a carne.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p019-8",
+   "page": 19,
+   "heading": "L. DEFESA DA VIDA ANIMAL",
+   "quote": "Devem ser garantidas condições de bem-estar de qualquer animal durante o transporte até ao seu destino (seja para abate ou outros fins), nomeadamente no que diz respeito a: espaço disponível, regulação de temperatura do transporte, fornecimento de água, comida e repouso durante o trânsito (parâmetros adequados em função da espécie).",
+   "summary": "Garantir bem-estar animal no transporte: espaço, temperatura, água, comida e repouso adequados à espécie.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p019-9",
+   "page": 19,
+   "heading": "L. DEFESA DA VIDA ANIMAL",
+   "quote": "Promoção, em todo o país, de uma maior eficiência do programa C.E.D. (Capturar, Esterilizar, Devolver), em parceria com os municípios e os cuidadores de colónias de gatos errantes.",
+   "summary": "Promover maior eficiência do programa Capturar, Esterilizar, Devolver de gatos errantes, com municípios e cuidadores.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p020-1",
+   "page": 20,
+   "heading": "L. DEFESA DA VIDA ANIMAL",
+   "quote": "Promoção da instalação de “pombais contraceptivos” nas cidades, de modo a controlar o número de pombos, abolindo os métodos de captura convencionais e o extermínio destas aves.",
+   "summary": "Promover pombais contraceptivos nas cidades para controlar pombos, abolindo captura convencional e extermínio.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p020-2",
+   "page": 20,
+   "heading": "L. DEFESA DA VIDA ANIMAL",
+   "quote": "promovemos a criação do estatuto de Cuidador de Animais de Rua, que permita a monitorização permanente das condições das colónias felinas e dos pombais, angariação de alimentos, limpeza dos espaços e facilitação dos cuidados de saúde sempre que necessário, em colaboração com as Associações Zoófilas e os veterinários municipais.",
+   "summary": "Criar o estatuto de Cuidador de Animais de Rua, para colónias felinas e pombais.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p020-3",
+   "page": 20,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Reforçar a dotação do Programa de Desenvolvimento Rural (PDR) para apoio aos jovens agricultores",
+   "summary": "Reforçar a dotação do Programa de Desenvolvimento Rural para apoio a jovens agricultores.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p020-4",
+   "page": 20,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Criar uma linha de crédito com garantia pública destinada a financiar a parte não subvencionada dos investimentos no âmbito dos projetos de primeira instalação dos jovens agricultores",
+   "summary": "Criar crédito com garantia pública para a parte não subvencionada da instalação de jovens agricultores.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p020-5",
+   "page": 20,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Incentivar a criação de cooperativas e associações entre jovens agricultores",
+   "summary": "Incentivar a criação de cooperativas e associações entre jovens agricultores.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p020-6",
+   "page": 20,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Criar um regime diferenciado de apoio a projetos de primeira instalação na agricultura para cidadãos com mais de 45 anos que escolham residir de forma permanente em zonas de muito baixa densidade populacional.",
+   "summary": "Apoiar a primeira instalação agrícola de maiores de 45 anos em zonas de muito baixa densidade.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": [
+    "45 anos"
+   ]
+  },
+  {
+   "id": "ADN-p020-7",
+   "page": 20,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Revisão da legislação de licenciamento de pequenas barragens e charcas de retenção de águas superficiais no interior das explorações agrícolas",
+   "summary": "Rever a legislação de licenciamento de pequenas barragens e charcas nas explorações agrícolas.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p020-8",
+   "page": 20,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "seria vantajoso criar incentivos para a instalação de sistemas de captação de águas pluviais",
+   "summary": "Considerar incentivos à instalação de sistemas de captação de águas pluviais.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p020-9",
+   "page": 20,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Criar uma plataforma digital que facilite o processo de licenciamento e acompanhamento de projectos agrícolas",
+   "summary": "Criar uma plataforma digital para licenciar e acompanhar projectos agrícolas.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p021-1",
+   "page": 21,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Promover a manutenção de um banco de sementes livres de patentes e de manipulação genética",
+   "summary": "Manter um banco de sementes livres de patentes e de manipulação genética.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p021-2",
+   "page": 21,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Aumentar o investimento florestal reprodutivo, incentivando a reflorestação de áreas desflorestadas e a gestão sustentável das florestas, com foco na utilização de espécies autóctones e na proteção da biodiversidade.",
+   "summary": "Aumentar o investimento florestal, incentivando a reflorestação com espécies autóctones e a gestão sustentável.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p021-3",
+   "page": 21,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "seria importante desenvolver campanhas de sensibilização para promover o envolvimento da comunidade na preservação das florestas.",
+   "summary": "Considerar campanhas de sensibilização para envolver a comunidade na preservação das florestas.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p021-4",
+   "page": 21,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Reforçar a moldura penal para o crime de fogo posto, com penas mais severas para os incendiários",
+   "summary": "Reforçar a moldura penal do crime de fogo posto, com penas mais severas para incendiários.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p021-5",
+   "page": 21,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "a criação de um sistema de monitorização mais eficaz para prevenir e identificar focos de incêndio, aumentando a fiscalização e as patrulhas nas áreas de maior risco.",
+   "summary": "Criar monitorização de incêndios mais eficaz, com mais fiscalização e patrulhas em zonas de risco.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p021-6",
+   "page": 21,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Aumentar em 30% o número de guardas-florestais, com a criação de programas de formação específicos",
+   "summary": "Aumentar em 30% o número de guardas-florestais, com programas de formação específicos.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": [
+    "30%"
+   ]
+  },
+  {
+   "id": "ADN-p021-7",
+   "page": 21,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Manutenção, em todas as áreas florestais, das chamadas \"árvores sapadoras\" (bétulas, carvalhos, azinheiras, castanheiros, medronheiros, sobreiros, pinheiros mansos)",
+   "summary": "Manter as chamadas árvores sapadoras em todas as áreas florestais.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p021-8",
+   "page": 21,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Alteração urgente à lei que permite declarar projectos como de utilidade pública, quando tal implica o abate de sobreiros, azinheiras, carvalhos, castanheiros e medronheiros.",
+   "summary": "Alterar a lei de utilidade pública quando implica abater sobreiros, azinheiras, carvalhos, castanheiros e medronheiros.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-1",
+   "page": 22,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Assegurar adequados meios aéreos de combate a incêndios, incluindo helicópteros e aviões, criando condições para que esta tarefa passe a ser desempenhada exclusivamente pela Força Aérea.",
+   "summary": "Passar o combate aéreo a incêndios a ser feito exclusivamente pela Força Aérea.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "defesa"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-2",
+   "page": 22,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Desenvolver programas de prevenção de incêndios em áreas rurais e florestais, com a colaboração das comunidades locais, através da criação de áreas de protecção, queimadas controladas e a promoção de práticas agrícolas e florestais que reduzam o risco de incêndios.",
+   "summary": "Desenvolver programas de prevenção de incêndios em áreas rurais e florestais, com as comunidades locais.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-3",
+   "page": 22,
+   "heading": "M.AGRICULTURA E FLORESTAS",
+   "quote": "Incentivar o uso de tecnologias de detecção precoce de incêndios, como sistemas de monitorização por satélite, câmaras térmicas e sensores automáticos",
+   "summary": "Incentivar tecnologias de detecção precoce de incêndios, como satélite, câmaras térmicas e sensores.",
+   "kind": "medida",
+   "subs": [
+    "agricultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-4",
+   "page": 22,
+   "heading": "N. NATUREZA",
+   "quote": "Coimas mais elevadas para quem polui.",
+   "summary": "Aumentar as coimas a quem polui.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-5",
+   "page": 22,
+   "heading": "N. NATUREZA",
+   "quote": "Impedir o assoreamento na barra dos portos, nomeadamente a chamada “restinga”.",
+   "summary": "Impedir o assoreamento na barra dos portos, nomeadamente a restinga.",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-6",
+   "page": 22,
+   "heading": "N. NATUREZA",
+   "quote": "Revisão da política energética com anulação das taxas abusivas que distorcem o mercado e que têm por base apenas opções ideológicas.",
+   "summary": "Rever a política energética e anular as taxas abusivas que distorcem o mercado.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-7",
+   "page": 22,
+   "heading": "N. NATUREZA",
+   "quote": "Reforçar os apoios às economias circulares",
+   "summary": "Reforçar os apoios às economias circulares.",
+   "kind": "medida",
+   "subs": [
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-8",
+   "page": 22,
+   "heading": "N. NATUREZA",
+   "quote": "Reforçar os apoios às economias circulares e Impedir a privatização da água.",
+   "summary": "Impedir a privatização da água.",
+   "kind": "medida",
+   "subs": [
+    "ambiente",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-9",
+   "page": 22,
+   "heading": "N. NATUREZA",
+   "quote": "Criar incentivos para a transição de explorações agrícolas convencionais para práticas agrícolas biológicas e sustentáveis, com benefícios fiscais, subvenções e apoio à certificação.",
+   "summary": "Criar incentivos à transição para agricultura biológica e sustentável, com benefícios fiscais e subvenções.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "ambiente"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-10",
+   "page": 22,
+   "heading": "N. NATUREZA",
+   "quote": "Estabelecer parcerias entre produtores locais e redes de distribuição para promover a comercialização dos produtos locais",
+   "summary": "Estabelecer parcerias entre produtores locais e redes de distribuição para comercializar produtos locais.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p022-11",
+   "page": 22,
+   "heading": "N. NATUREZA",
+   "quote": "Incentivar o turismo rural e a valorização das paisagens naturais: Apoiar o desenvolvimento de actividades turísticas ligadas ao meio rural, como o ecoturismo e o agroturismo",
+   "summary": "Incentivar o turismo rural, o ecoturismo e o agroturismo.",
+   "kind": "medida",
+   "subs": [
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p023-1",
+   "page": 23,
+   "heading": "O. CULTURA",
+   "quote": "Planificar e organizar de forma sustentada a intensificação das artes e dos espectáculos, garantindo uma cobertura equitativa de todo o território nacional",
+   "summary": "Planificar a intensificação das artes e espectáculos, com cobertura equitativa de todo o território.",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p023-2",
+   "page": 23,
+   "heading": "O. CULTURA",
+   "quote": "Redução do IVA nos materiais artísticos e nos bilhetes de entrada em museus, exposições, festivais, espectáculos e outros eventos culturais",
+   "summary": "Reduzir o IVA em materiais artísticos e bilhetes de museus, exposições, festivais e espectáculos.",
+   "kind": "medida",
+   "subs": [
+    "cultura",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p023-3",
+   "page": 23,
+   "heading": "O. CULTURA",
+   "quote": "Ajudas ao funcionamento das escolas de música e de artes plásticas, estabelecendo parcerias com o Ministério da Educação para promover a educação artística",
+   "summary": "Apoiar escolas de música e de artes plásticas, em parceria com o Ministério da Educação.",
+   "kind": "medida",
+   "subs": [
+    "cultura",
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p023-4",
+   "page": 23,
+   "heading": "O. CULTURA",
+   "quote": "seria importante criar programas de formação contínua para os professores",
+   "summary": "Considerar criar programas de formação contínua para os professores.",
+   "kind": "medida",
+   "subs": [
+    "educacao",
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p023-5",
+   "page": 23,
+   "heading": "O. CULTURA",
+   "quote": "Defender o investimento na requalificação do património histórico nacional, abrangendo todas as vertentes, desde a reabilitação de centros históricos e monumentos até aos achados paleontológicos e arqueológicos.",
+   "summary": "Investir na requalificação do património histórico, de centros históricos e monumentos a achados arqueológicos.",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p023-6",
+   "page": 23,
+   "heading": "O. CULTURA",
+   "quote": "Criar uma estratégia que associe a cultura ao desenvolvimento económico local e regional,",
+   "summary": "Criar uma estratégia que associe a cultura ao desenvolvimento económico local e regional.",
+   "kind": "medida",
+   "subs": [
+    "cultura",
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p023-7",
+   "page": 23,
+   "heading": "P.DEFESA NACIONAL",
+   "quote": "Reorganização das Forças Armadas, de forma estratégica e proporcional à dimensão do território e ao grau de risco de conflitos armados, com prioridade à defesa do espaço aéreo, marítimo e cibernético nacional.",
+   "summary": "Reorganizar as Forças Armadas, com prioridade à defesa do espaço aéreo, marítimo e cibernético.",
+   "kind": "medida",
+   "subs": [
+    "defesa"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p023-8",
+   "page": 23,
+   "heading": "P.DEFESA NACIONAL",
+   "quote": "Melhoria das carreiras e dos vencimentos dos militares",
+   "summary": "Melhorar as carreiras e os vencimentos dos militares.",
+   "kind": "medida",
+   "subs": [
+    "defesa"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-1",
+   "page": 24,
+   "heading": "P.DEFESA NACIONAL",
+   "quote": "Reforçar as capacidades tecnológicas das Forças Armadas na área da cibersegurança, com criação de unidades especializadas na prevenção e resposta a ciberataques",
+   "summary": "Reforçar a cibersegurança das Forças Armadas, criando unidades especializadas contra ciberataques.",
+   "kind": "medida",
+   "subs": [
+    "defesa"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-2",
+   "page": 24,
+   "heading": "P.DEFESA NACIONAL",
+   "quote": "Reestruturar e valorizar os serviços de saúde das Forças Armadas, assegurando a cobertura médica eficaz aos militares no activo e na reserva",
+   "summary": "Reestruturar e valorizar os serviços de saúde das Forças Armadas.",
+   "kind": "medida",
+   "subs": [
+    "defesa",
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-3",
+   "page": 24,
+   "heading": "P.DEFESA NACIONAL",
+   "quote": "Implementar medidas de apoio directo às famílias dos militares, nomeadamente em matéria de habitação, educação dos filhos, mobilidade e integração no emprego civil",
+   "summary": "Apoiar directamente as famílias dos militares em habitação, educação dos filhos, mobilidade e emprego civil.",
+   "kind": "medida",
+   "subs": [
+    "defesa"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-4",
+   "page": 24,
+   "heading": "P.DEFESA NACIONAL",
+   "quote": "Incentivar a adesão voluntária de jovens ao serviço militar, através de benefícios académicos e profissionais",
+   "summary": "Incentivar a adesão voluntária de jovens ao serviço militar com benefícios académicos e profissionais.",
+   "kind": "medida",
+   "subs": [
+    "defesa"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-5",
+   "page": 24,
+   "heading": "P.DEFESA NACIONAL",
+   "quote": "dinamizar o regime de reservas e de mobilização nacional",
+   "summary": "Dinamizar o regime de reservas e de mobilização nacional.",
+   "kind": "medida",
+   "subs": [
+    "defesa"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-6",
+   "page": 24,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Gradual descentralização de serviços públicos nas diversas áreas da Administração Central, Regional e Local",
+   "summary": "Descentralizar gradualmente serviços públicos da Administração Central, Regional e Local.",
+   "kind": "medida",
+   "subs": [
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-7",
+   "page": 24,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Racionalização dos serviços descentralizados, promovendo a uniformização e articulação das circunscrições regionais entre ministérios",
+   "summary": "Uniformizar e articular as circunscrições regionais entre ministérios.",
+   "kind": "medida",
+   "subs": [
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-8",
+   "page": 24,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Reorganização administrativa geral do território nacional, visando a sua maior eficácia, a valorização dos territórios de baixa densidade e o aprofundamento da democracia local.",
+   "summary": "Reorganizar administrativamente o território nacional.",
+   "kind": "medida",
+   "subs": [
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-9",
+   "page": 24,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Estabelecer fundos públicos específicos para projectos de desenvolvimento local e regional, cuja gestão seja feita pelos próprios municípios ou entidades intermunicipais",
+   "summary": "Criar fundos públicos específicos para desenvolvimento local e regional, geridos pelos municípios ou entidades intermunicipais.",
+   "kind": "medida",
+   "subs": [
+    "reforma",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-10",
+   "page": 24,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Garantir que a descentralização de competências para as autarquias seja acompanhada da correspondente transferência de recursos financeiros, humanos e técnicos",
+   "summary": "Transferir para as autarquias os recursos financeiros, humanos e técnicos correspondentes às competências descentralizadas.",
+   "kind": "medida",
+   "subs": [
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p024-11",
+   "page": 24,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Redução de impostos para empresas e famílias que se estabeleçam fora dos grandes centros urbanos",
+   "summary": "Reduzir impostos a empresas e famílias que se estabeleçam fora dos grandes centros urbanos.",
+   "kind": "medida",
+   "subs": [
+    "economia",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-1",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Implementação de um Plano Nacional de Mobilidade Territorial, com maior incidência na ferrovia, promovendo ligações de transporte eficazes e sustentáveis entre centros urbanos e zonas periféricas, com prioridade ao transporte público regional e intermunicipal",
+   "summary": "Implementar um Plano Nacional de Mobilidade Territorial, com ênfase na ferrovia e no transporte público regional.",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-2",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Rever o modelo de financiamento do poder local, permitindo maior liberdade de gestão dos orçamentos municipais",
+   "summary": "Rever o modelo de financiamento do poder local, com maior liberdade de gestão dos orçamentos municipais.",
+   "kind": "medida",
+   "subs": [
+    "reforma",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-3",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Apoiar a criação de comunidades intermunicipais e outras formas de governação partilhada, especialmente em territórios de pequena dimensão",
+   "summary": "Apoiar a criação de comunidades intermunicipais e outras formas de governação partilhada, sobretudo em territórios pequenos.",
+   "kind": "medida",
+   "subs": [
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-4",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "através de uma verdadeira política de descentralização dos serviços do Estado, associada a incentivos económicos, fiscais e sociais que estimulem a fixação de pessoas e empresas.",
+   "summary": "Descentralizar serviços com incentivos económicos, fiscais e sociais para fixar pessoas e empresas no interior.",
+   "kind": "medida",
+   "subs": [
+    "reforma",
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-5",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Criação de condições para a permanência de profissionais de saúde no interior, com reforço das carreiras, apoios à habitação, incentivos à progressão profissional no Serviço Nacional de Saúde e majorações salariais",
+   "summary": "Fixar profissionais de saúde no interior com reforço das carreiras, apoios à habitação e majorações salariais.",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-6",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Criação de apoios à aquisição e reabilitação de habitação em zonas do interior, especialmente dirigidos a jovens casais, famílias numerosas e profissionais de sectores essenciais",
+   "summary": "Apoiar a compra e reabilitação de casa no interior, sobretudo de jovens casais e famílias numerosas.",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-7",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Implementação de um regime fiscal mais favorável no interior, que permita atrair investimento, criar emprego e aumentar o poder de compra das famílias.",
+   "summary": "Implementar um regime fiscal mais favorável no interior.",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-8",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Abertura de novas formações superiores adaptadas às necessidades locais, com apoios ao alojamento estudantil e estágios em empresas da região",
+   "summary": "Abrir novas formações superiores adaptadas às necessidades locais, com apoio ao alojamento estudantil e estágios.",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-9",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Incentivos a pequenos e médios produtores do interior, promovendo cadeias curtas de distribuição, certificação de produtos locais e acesso facilitado a mercados nacionais e internacionais.",
+   "summary": "Incentivar pequenos e médios produtores do interior com cadeias curtas e certificação de produtos locais.",
+   "kind": "medida",
+   "subs": [
+    "agricultura",
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-10",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Requalificação da rede rodoviária, reforço das ligações ferroviárias e criação de serviços públicos de transporte intermunicipal e regional eficazes",
+   "summary": "Requalificar a rede rodoviária, reforçar as ligações ferroviárias e criar transporte intermunicipal e regional.",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-11",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Criação de centros de inovação e coworking com acesso a internet de alta velocidade, destinados a atrair nómadas digitais, empreendedores e pequenas empresas tecnológicas.",
+   "summary": "Criar centros de inovação e coworking com internet de alta velocidade para atrair nómadas digitais.",
+   "kind": "medida",
+   "subs": [
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p025-12",
+   "page": 25,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Incentivos à valorização das tradições culturais, do artesanato, do património arquitectónico e natural",
+   "summary": "Incentivar a valorização das tradições culturais, do artesanato e do património arquitectónico e natural.",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-1",
+   "page": 26,
+   "heading": "Q. DESCENTRALIZAÇÃO TERRITORIAL E PODER LOCAL",
+   "quote": "Desenvolvimento de programas de termalismo, turismo de natureza, turismo sénior e envelhecimento activo, aproveitando os recursos naturais e as características únicas de muitas regiões do interior",
+   "summary": "Desenvolver programas de termalismo, turismo de natureza, turismo sénior e envelhecimento ativo nas regiões do interior",
+   "kind": "medida",
+   "subs": [
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-2",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Abolição das portagens nas ex-SCUT, na CRIL e na CREL",
+   "summary": "Abolir as portagens nas ex-SCUT (autoestradas antes gratuitas) e nas circulares de Lisboa CRIL e CREL",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-3",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "redução significativa das tarifas nas pontes sobre o Tejo, em especial nas ligações entre Lisboa e a Margem Sul",
+   "summary": "Reduzir significativamente as tarifas nas pontes sobre o Tejo, em especial entre Lisboa e a Margem Sul",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-4",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Renegociação da dívida pública portuguesa, com vista a aliviar a pressão sobre o futuro das finanças nacionais",
+   "summary": "Renegociar a dívida pública portuguesa",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-5",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Revisão e, sempre que possível, denúncia ou rescisão dos contratos das Parcerias Público-Privadas (PPP) que se revelem lesivos para o interesse público, com auditorias independentes e responsabilização dos decisores",
+   "summary": "Rever e, sempre que possível, rescindir parcerias público-privadas lesivas do interesse público, com auditorias independentes",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-6",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Eliminação das ajudas de custo no apoio domiciliário aos Deputados com residência fora de Lisboa, propondo a criação de uma residência oficial do Estado para acolher, com dignidade, mas sem luxos, os deputados que vivam a mais de 50 km da Assembleia da República",
+   "summary": "Criar residência oficial para deputados a mais de 50 km da Assembleia, eliminando ajudas de custo",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": [
+    "50 km"
+   ]
+  },
+  {
+   "id": "ADN-p026-7",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Encerramento ou reestruturação de empresas públicas que apresentem prejuízos crónicos e não cumpram uma função de interesse público",
+   "summary": "Encerrar ou reestruturar empresas públicas com prejuízos crónicos que não cumpram função de interesse público",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-8",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Redução drástica da contratação de consultores externos por parte do Estado e entidades públicas",
+   "summary": "Reduzir drasticamente a contratação de consultores externos pelo Estado e entidades públicas",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-9",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Criação de um organismo independente que avalie todos os grandes investimentos do Estado antes da sua aprovação",
+   "summary": "Criar um organismo independente que avalie todos os grandes investimentos do Estado antes de aprovados",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-10",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Fim das subvenções a ex-governantes e titulares de cargos públicos, com adopção de regras iguais às do regime geral da segurança social",
+   "summary": "Acabar com subvenções a ex-governantes e titulares de cargos públicos, aplicando as regras do regime geral",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-11",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Publicação em tempo real de todas as despesas do Estado, através de um portal acessível e compreensível para todos os cidadãos",
+   "summary": "Publicar em tempo real todas as despesas do Estado num portal acessível a todos os cidadãos",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-12",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Eliminação de organismos redundantes, fundindo entidades com competências sobrepostas",
+   "summary": "Eliminar organismos redundantes, fundindo entidades com competências sobrepostas",
+   "kind": "medida",
+   "subs": [
+    "reforma",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p026-13",
+   "page": 26,
+   "heading": "R. DESPESA PÚBLICA",
+   "quote": "Definir um limite proporcional e justo para as remunerações dos gestores e dirigentes da Administração Pública e empresas públicas, impedindo salários milionários injustificados à custa do erário público. O tecto deverá ser indexado ao salário médio nacional na função e revisto anualmente",
+   "summary": "Limitar remunerações de gestores públicos, indexadas ao salário médio nacional na função e revistas anualmente",
+   "kind": "medida",
+   "subs": [
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-1",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Igualdade de apoios estatais para todos os desportistas de competição medalhados",
+   "summary": "Igualar os apoios estatais a todos os desportistas de competição medalhados",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-2",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Reforço dos apoios ao desporto adaptado, através de financiamento directo, melhoria das infra-estruturas e programas específicos de inclusão desportiva para pessoas com deficiência",
+   "summary": "Reforçar os apoios ao desporto adaptado com financiamento direto, infraestruturas e programas de inclusão desportiva",
+   "kind": "medida",
+   "subs": [
+    "cultura",
+    "trabalho"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-3",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Apoio alargado a clubes e atletas amadores, especialmente os localizados em zonas de baixa densidade populacional",
+   "summary": "Alargar o apoio a clubes e atletas amadores, especialmente em zonas de baixa densidade populacional",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-4",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Promoção do desporto de alta competição nas escolas públicas, assegurando meios materiais, técnicos e humanos adequados",
+   "summary": "Promover o desporto de alta competição nas escolas públicas, com meios materiais, técnicos e humanos adequados",
+   "kind": "medida",
+   "subs": [
+    "cultura",
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-5",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Criação de um sistema nacional de incentivo e prémio às escolas que se destaquem na formação desportiva",
+   "summary": "Criar um sistema nacional de incentivo e prémio às escolas que se destaquem na formação desportiva",
+   "kind": "medida",
+   "subs": [
+    "cultura",
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-6",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Investir na modernização e ampliação de pavilhões, campos, pistas e piscinas em todo o território nacional, com prioridade às regiões mais carenciadas",
+   "summary": "Modernizar e ampliar pavilhões, campos, pistas e piscinas, com prioridade às regiões mais carenciadas",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-7",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Criar benefícios fiscais a empresas que patrocinem atletas, clubes ou eventos desportivos no desporto amador, escolar e adaptado",
+   "summary": "Criar benefícios fiscais para patrocinadores de atletas, clubes ou eventos no desporto amador, escolar e adaptado",
+   "kind": "medida",
+   "subs": [
+    "cultura",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-8",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Lançar um plano nacional de captação e apoio a jovens talentos em várias modalidades",
+   "summary": "Lançar um plano nacional de captação e apoio a jovens talentos desportivos",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-9",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Desenvolver programas de incentivo à prática desportiva informal entre a população em geral",
+   "summary": "Desenvolver programas de incentivo à prática desportiva informal da população em geral",
+   "kind": "medida",
+   "subs": [
+    "cultura",
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-10",
+   "page": 27,
+   "heading": "S.DESPORTO",
+   "quote": "Implementar um sistema de planeamento e monitorização das infra-estruturas, programas e resultados desportivos",
+   "summary": "Implementar um sistema de planeamento e monitorização das infraestruturas, programas e resultados desportivos",
+   "kind": "medida",
+   "subs": [
+    "cultura"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p027-11",
+   "page": 27,
+   "heading": "T. JUVENTUDE",
+   "quote": "Reintrodução do crédito bonificado jovem, permitindo o acesso à compra da primeira habitação com condições especiais de financiamento, bonificações de juros suportadas pelo Estado",
+   "summary": "Reintroduzir o crédito bonificado jovem para a compra da primeira habitação, com juros bonificados pelo Estado",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p028-1",
+   "page": 28,
+   "heading": "T. JUVENTUDE",
+   "quote": "Isenção imediata do IMT e do Imposto do Selo na compra da primeira casa por jovens até aos 35 anos",
+   "summary": "Isentar de imediato IMT e Imposto do Selo na primeira casa de jovens até 35 anos",
+   "kind": "medida",
+   "subs": [
+    "habitacao",
+    "financas"
+   ],
+   "numbers": [
+    "35 anos"
+   ]
+  },
+  {
+   "id": "ADN-p028-2",
+   "page": 28,
+   "heading": "T. JUVENTUDE",
+   "quote": "Construção de residências universitárias públicas para estudantes bolseiros e não bolseiros, com capacidade real de resposta às necessidades locais, e com atribuição de quartos condicionada ao aproveitamento escolar efectivo",
+   "summary": "Construir residências universitárias públicas, condicionando a atribuição de quartos ao aproveitamento escolar efetivo",
+   "kind": "medida",
+   "subs": [
+    "educacao",
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p028-3",
+   "page": 28,
+   "heading": "T. JUVENTUDE",
+   "quote": "Apoio à renda jovem com um apoio mensal do Estado ao pagamento de rendas por parte de jovens até aos 30 anos",
+   "summary": "Criar apoio mensal do Estado ao pagamento de rendas por jovens até aos 30 anos",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": [
+    "30 anos"
+   ]
+  },
+  {
+   "id": "ADN-p028-4",
+   "page": 28,
+   "heading": "T. JUVENTUDE",
+   "quote": "Redução do IRS sobre rendas para proprietários que firmem contratos com valores abaixo do preço de mercado com jovens ou estudantes",
+   "summary": "Reduzir IRS das rendas de proprietários que arrendem abaixo do mercado a jovens ou estudantes",
+   "kind": "medida",
+   "subs": [
+    "habitacao",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p028-5",
+   "page": 28,
+   "heading": "T. JUVENTUDE",
+   "quote": "Requalificação de prédios e casas devolutas, de propriedade pública ou privada, através de parcerias com autarquias, cooperativas ou associações de estudantes",
+   "summary": "Requalificar prédios e casas devolutas, públicos ou privados, com autarquias, cooperativas ou associações de estudantes",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p028-6",
+   "page": 28,
+   "heading": "T. JUVENTUDE",
+   "quote": "Apoio técnico e financeiro à constituição de cooperativas de habitação por jovens, com terrenos e imóveis cedidos pelo Estado ou pelas autarquias",
+   "summary": "Apoiar técnica e financeiramente cooperativas de habitação de jovens, cedendo terrenos e imóveis públicos",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p028-7",
+   "page": 28,
+   "heading": "U. TRANSPORTES",
+   "quote": "Alargamento da oferta do serviço público de transportes, permitindo e incentivando a entrada de pequenas e médias empresas na operação local e regional",
+   "summary": "Permitir e incentivar pequenas e médias empresas na operação local e regional do transporte público",
+   "kind": "medida",
+   "subs": [
+    "habitacao",
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p028-8",
+   "page": 28,
+   "heading": "U. TRANSPORTES",
+   "quote": "Melhoria da coordenação dos horários dos diversos meios de transporte público (autocarros, comboios, metro, barcos)",
+   "summary": "Melhorar a coordenação dos horários dos diversos meios de transporte público",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p028-9",
+   "page": 28,
+   "heading": "U. TRANSPORTES",
+   "quote": "Regulação eficaz e transparente do preço dos combustíveis, com combate à cartelização e monitorização independente da formação de preços",
+   "summary": "Regular o preço dos combustíveis, combatendo a cartelização e com monitorização independente",
+   "kind": "medida",
+   "subs": [
+    "economia"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p028-10",
+   "page": 28,
+   "heading": "U. TRANSPORTES",
+   "quote": "Revisão profunda dos contratos de Parcerias Público-Privadas (PPP) no sector rodoviário e ferroviário, com vista à sua renegociação ou extinção, sempre que sejam economicamente ruinosos para o Estado",
+   "summary": "Rever a fundo as parcerias público-privadas rodoviárias e ferroviárias, renegociando-as ou extinguindo-as sempre que sejam economicamente ruinosas",
+   "kind": "medida",
+   "subs": [
+    "habitacao",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-1",
+   "page": 29,
+   "heading": "U. TRANSPORTES",
+   "quote": "Recuperação, modernização e reactivação da infraestrutura ferroviária nacional, com especial foco nas linhas do interior e regionais que foram encerradas ou negligenciadas",
+   "summary": "Recuperar, modernizar e reativar a infraestrutura ferroviária, com especial foco nas linhas do interior e regionais",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-2",
+   "page": 29,
+   "heading": "U. TRANSPORTES",
+   "quote": "Promoção de fiscalização regular da qualidade dos transportes públicos, com definição e imposição de padrões mínimos de serviço (pontualidade, segurança, conforto, acessibilidade, limpeza)",
+   "summary": "Fiscalizar regularmente a qualidade dos transportes públicos, impondo padrões mínimos de serviço",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-3",
+   "page": 29,
+   "heading": "U. TRANSPORTES",
+   "quote": "Lançamento de um Plano Ferroviário Nacional, com a criação de uma estratégia nacional de longo prazo para a ferrovia, com ligação directa entre todas as capitais de distrito por comboios modernos, seguros e eficientes",
+   "summary": "Lançar Plano Ferroviário Nacional de longo prazo, com ligação direta entre todas as capitais de distrito",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-4",
+   "page": 29,
+   "heading": "U. TRANSPORTES",
+   "quote": "Reactivação de linhas ferroviárias encerradas no interior do país, como a linha do Tua, Corgo, Sabor, Vouga e outras",
+   "summary": "Reativar linhas ferroviárias encerradas no interior, como as do Tua, Corgo, Sabor e Vouga",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-5",
+   "page": 29,
+   "heading": "U. TRANSPORTES",
+   "quote": "Modernizar e expandir os corredores ferroviários de transporte de mercadorias, com ligação aos portos e parques logísticos",
+   "summary": "Modernizar e expandir os corredores ferroviários de mercadorias, com ligação aos portos e parques logísticos",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-6",
+   "page": 29,
+   "heading": "U. TRANSPORTES",
+   "quote": "Investimento na reabilitação e alargamento das ligações fluviais, sobretudo em Lisboa e no Porto",
+   "summary": "Investir na reabilitação e alargamento das ligações fluviais, sobretudo em Lisboa e no Porto",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-7",
+   "page": 29,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Aumentar e melhorar os apoios à mobilidade regional nos transportes aéreos",
+   "summary": "Aumentar e melhorar os apoios à mobilidade regional nos transportes aéreos",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-8",
+   "page": 29,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Maiores apoios às Universidades das Regiões Autónomas",
+   "summary": "Aumentar os apoios às universidades das Regiões Autónomas",
+   "kind": "medida",
+   "subs": [
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-9",
+   "page": 29,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Melhoramento do regime fiscal mais favorável para empresas que criem postos de trabalho efectivos, paguem impostos e criem riqueza nas Regiões Autónomas",
+   "summary": "Melhorar o regime fiscal das empresas que criem emprego efetivo, paguem impostos e criem riqueza nas Regiões Autónomas.",
+   "kind": "medida",
+   "subs": [
+    "economia",
+    "financas"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-10",
+   "page": 29,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Garantir maior autonomia legislativa e orçamental às Regiões Autónomas da Madeira e dos Açor",
+   "summary": "Garantir maior autonomia legislativa e orçamental às Regiões Autónomas da Madeira e dos Açores",
+   "kind": "medida",
+   "subs": [
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-11",
+   "page": 29,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Garantir o Serviço de Ferry de passageiros entre o arquipélago da Madeira e o Continente. O Governo Regional deve assegurar o financiamento necessário para tornar o serviço de ferry acessível, subsidiando custos operacionais e oferecendo tarifas reduzidas para residentes",
+   "summary": "Garantir o ferry de passageiros entre a Madeira e o Continente, com tarifas reduzidas para residentes",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-12",
+   "page": 29,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Melhorar os portos nas Regiões Autónomas da Madeira e dos Açores, garantindo instalações modernas e eficientes para embarque e desembarque rápidos",
+   "summary": "Melhorar os portos da Madeira e dos Açores, com instalações modernas e eficientes",
+   "kind": "medida",
+   "subs": [
+    "habitacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p029-13",
+   "page": 29,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Alteração da Lei das Finanças Regionais, considerando os benefícios de maior autonomia financeira para as Regiões Autónomas",
+   "summary": "Alterar a Lei das Finanças Regionais, considerando os benefícios de maior autonomia financeira",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-1",
+   "page": 30,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Maior Participação nas Receitas Fiscais por parte das Regiões Autónomas, que passariam a poder reter uma maior percentagem das receitas fiscais",
+   "summary": "Permitir às Regiões Autónomas reter uma maior percentagem das receitas fiscais",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-2",
+   "page": 30,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Maior autonomia fiscal para as regiões autónomas, que poderiam criar políticas fiscais mais adaptadas à sua economia",
+   "summary": "Admitir maior autonomia fiscal às regiões autónomas, que poderiam criar políticas fiscais mais adaptadas à sua economia",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-3",
+   "page": 30,
+   "heading": "V. REGIÕES AUTÓNOMAS",
+   "quote": "Transferência de mais competências do governo central para a administração regional",
+   "summary": "Transferir mais competências do governo central para a administração regional",
+   "kind": "medida",
+   "subs": [
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-4",
+   "page": 30,
+   "heading": "W.EUROPA E RESTO DO MUNDO",
+   "quote": "Promover um novo tratado europeu em Bruxelas, na linha defendida pelos países do grupo de Vesigrado em termos de fronteiras, soberania nacional e respeito pelos valores da cultura europeia",
+   "summary": "Promover novo tratado europeu, na linha do grupo de Visegrado, sobre fronteiras e soberania nacional",
+   "kind": "medida",
+   "subs": [
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-5",
+   "page": 30,
+   "heading": "W.EUROPA E RESTO DO MUNDO",
+   "quote": "Revisão total e radical do acordo de SCHEGUEN",
+   "summary": "Rever total e radicalmente o acordo de Schengen",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-6",
+   "page": 30,
+   "heading": "W.EUROPA E RESTO DO MUNDO",
+   "quote": "O ADN é veementemente contra o pacto de imigração e asilo da União Europeia",
+   "summary": "Opor-se ao pacto de imigração e asilo da União Europeia",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-7",
+   "page": 30,
+   "heading": "W.EUROPA E RESTO DO MUNDO",
+   "quote": "Acreditamos que a gestão da imigração deve ser uma competência nacional, com políticas adaptadas às realidades locais",
+   "summary": "Fazer da gestão da imigração uma competência nacional",
+   "kind": "medida",
+   "subs": [
+    "justica"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-8",
+   "page": 30,
+   "heading": "W.EUROPA E RESTO DO MUNDO",
+   "quote": "Promover a concertação de medidas a nível europeu para o combate ao desemprego",
+   "summary": "Promover a concertação de medidas a nível europeu para combater o desemprego",
+   "kind": "medida",
+   "subs": [
+    "trabalho",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-9",
+   "page": 30,
+   "heading": "W.EUROPA E RESTO DO MUNDO",
+   "quote": "- Renegociação das dívidas dos Estados-membros.",
+   "summary": "Renegociar as dívidas dos Estados-membros",
+   "kind": "medida",
+   "subs": [
+    "financas",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p030-10",
+   "page": 30,
+   "heading": "W.EUROPA E RESTO DO MUNDO",
+   "quote": "O Presidente da Comissão Europeia e o presidente do BCE devem ser eleitos unicamente pelo Parlamento Europeu, deixando o Conselho Europeu de ter o poder dos eleger ou nomear",
+   "summary": "Eleger os presidentes da Comissão Europeia e do Banco Central Europeu unicamente pelo Parlamento Europeu",
+   "kind": "medida",
+   "subs": [
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-1",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Criar uma plataforma digital integrada para processos consulares que permita a digitalização total dos serviços (plataforma única para passaportes, cartões de cidadão e registo civil)",
+   "summary": "Criar uma plataforma digital única para os processos consulares, com digitalização total dos serviços",
+   "kind": "medida",
+   "subs": [
+    "externos",
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-2",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "um programa de apoio ao regresso dos emigrantes com um Balcão único de regresso (presencial e online)",
+   "summary": "Criar um programa de apoio ao regresso de emigrantes, com balcão único presencial e online",
+   "kind": "medida",
+   "subs": [
+    "externos",
+    "reforma"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-3",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Elaborar uma estratégia nacional para reintegrar emigrantes: escolarização de filhos, habitação e reconhecimento de diplomas",
+   "summary": "Elaborar uma estratégia nacional para reintegrar emigrantes: escolarização dos filhos, habitação e reconhecimento de diplomas",
+   "kind": "medida",
+   "subs": [
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-4",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Financiamento de escolas comunitárias de português no estrangeiro, com apoio ao ensino integrado nos sistemas locais, como disciplina curricular e não apenas extracurricular",
+   "summary": "Financiar escolas comunitárias de português no estrangeiro, com ensino integrado nos sistemas locais como disciplina curricular e não apenas extracurricular",
+   "kind": "medida",
+   "subs": [
+    "externos",
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-5",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Criação de plataformas digitais de ensino da língua e cultura portuguesa para lusodescendentes",
+   "summary": "Criar plataformas digitais de ensino da língua e cultura portuguesa para lusodescendentes",
+   "kind": "medida",
+   "subs": [
+    "externos",
+    "educacao"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-6",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Acesso automático a médico de família e número de utente para emigrantes regressados",
+   "summary": "Dar acesso automático a médico de família e número de utente a emigrantes regressados",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-7",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Apoio especial à integração escolar dos filhos, incluindo aulas de transição e apoio psicopedagógico",
+   "summary": "Dar apoio especial à integração escolar dos filhos de emigrantes regressados, com aulas de transição",
+   "kind": "medida",
+   "subs": [
+    "educacao",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-8",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Acesso simplificado ao SNS e garantia de acesso ao SNS sem período de carência para emigrantes retornados mesmo que temporários",
+   "summary": "Garantir acesso ao SNS sem período de carência a emigrantes retornados, mesmo temporários",
+   "kind": "medida",
+   "subs": [
+    "saude"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-9",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Criação de uma linha SNS-Emigrante, com atendimento em português, para esclarecimentos e marcações",
+   "summary": "Criar uma linha SNS-Emigrante com atendimento em português, para esclarecimentos e marcações",
+   "kind": "medida",
+   "subs": [
+    "saude",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-10",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Protocolos com países europeus para transferência imediata de histórico clínico e cobertura de saúde",
+   "summary": "Celebrar protocolos com países europeus para transferência imediata de histórico clínico e cobertura de saúde",
+   "kind": "medida",
+   "subs": [
+    "saude",
+    "externos"
+   ],
+   "numbers": []
+  },
+  {
+   "id": "ADN-p031-11",
+   "page": 31,
+   "heading": "_________________________________________________ _____",
+   "quote": "Reforço do número de deputados dos círculos da Europa e Fora da Europa",
+   "summary": "Reforçar o número de deputados dos círculos da Europa e de Fora da Europa",
+   "kind": "medida",
+   "subs": [
+    "justica",
+    "externos"
+   ],
+   "numbers": []
+  }
+ ]
+}

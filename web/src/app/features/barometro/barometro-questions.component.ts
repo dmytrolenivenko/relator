@@ -6,9 +6,9 @@ import { map } from 'rxjs';
 import { BarometroFile } from '../../core/models/derived.models';
 import { MiniVizComponent } from '../../shared/mini-viz.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
-import { InfoComponent } from '../../core/info.component';
+import { InfoComponent } from '../../core/ui/info.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
-import { fold } from '../../core/text';
+import { fold } from '../../core/util/text';
 import { FIGURES, FigureId, Headline, STRONG, TOPICS, hasFigure, headline } from './barometro.figures';
 import { dataDay, ptDate } from './barometro.util';
 

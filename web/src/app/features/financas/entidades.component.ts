@@ -4,27 +4,27 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { filter, switchMap, take } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
-import { DerivedService } from '../../core/derived.service';
+import { DerivedService } from '../../core/data/derived.service';
 import { EntidadeRow, EntidadesTop } from '../../core/models/derived.models';
-import { pageTitle } from '../../core/page-title';
+import { pageTitle } from '../../core/site/page-title';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
-import { InfoComponent } from '../../core/info.component';
+import { InfoComponent } from '../../core/ui/info.component';
 import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { norm } from '../../shared/viz/viz.util';
-import { fold } from '../../core/text';
-import { AnalyticsService } from '../../core/analytics.service';
-import { downloadCsv } from '../../core/csv';
+import { fold } from '../../core/util/text';
+import { AnalyticsService } from '../../core/site/analytics.service';
+import { downloadCsv } from '../../core/util/csv';
 import { dec, nf, ptDate } from '../barometro/barometro.util';
 import { eurS } from './fin-format';
 import { FinHeadComponent } from './fin-head.component';
 import { FinCount, FinCountsComponent } from './fin-counts.component';
 import { FinNextComponent } from './fin-next.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
-import { LIST_PAGE } from '../../core/list-page';
-import { ORG_TYPE_RULE, orgColor, orgTypeKey, sioeType } from '../../core/org-types';
-import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, filterAreas, matchesMinistry, ministryArea, themeFilterLabel, themeFilterOn } from '../../core/themes';
-import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
+import { LIST_PAGE } from '../../core/site/list-page';
+import { ORG_TYPE_RULE, orgColor, orgTypeKey, sioeType } from '../../core/site/org-types';
+import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, filterAreas, matchesMinistry, ministryArea, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
+import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
 /** Positions in a row (EntidadesLista). */
@@ -36,7 +36,7 @@ const FIRST = LIST_PAGE, PAGE = LIST_PAGE;
 const valueFn = (p: string): ((r: EntidadeRow) => number) =>
   p === 'compra' ? r => r[BE] : p === 'vende' ? r => r[SE] : p === 'fundos' ? r => r[FP] ?? 0 : r => r[BE] + r[SE];
 const contractsFn = (p: string): ((r: EntidadeRow) => number) => p === 'compra' ? r => r[BC] : p === 'vende' ? r => r[SC] : r => r[BC] + r[SC];
-/** A name's search text: lower case without accents (core/text fold), skipping the Unicode pass for plain ASCII names. */
+/** A name's search text: lower case without accents (core/util/text fold), skipping the Unicode pass for plain ASCII names. */
 const searchKey = (name: string): string => /[^\x00-\x7f]/.test(name) ? fold(name) : name.toLowerCase();
 /** Rows folded per idle slice once the full list is in, so the first search finds the keys ready. */
 const KEY_SLICE = 4000;

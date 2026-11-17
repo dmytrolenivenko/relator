@@ -2,19 +2,19 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AnalyticsService } from '../../core/analytics.service';
-import { downloadCsv } from '../../core/csv';
-import { BudgetService } from '../../core/budget.service';
-import { AmendmentsService } from '../../core/amendments.service';
-import { DerivedService } from '../../core/derived.service';
+import { AnalyticsService } from '../../core/site/analytics.service';
+import { downloadCsv } from '../../core/util/csv';
+import { BudgetService } from '../../core/data/budget.service';
+import { AmendmentsService } from '../../core/data/amendments.service';
+import { DerivedService } from '../../core/data/derived.service';
 import { BudgetAccount, BudgetAccountVote, BudgetYear } from '../../core/models/budget.models';
 import { SourceRef } from '../../core/models/party.models';
-import { PartiesService } from '../../core/parties.service';
-import { InfoComponent } from '../../core/info.component';
-import { pageTitle } from '../../core/page-title';
-import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
-import { NO_THEME_FILTER, THEMES, THEME_RULE, THEME_SUBS, ThemeFilter, areaColor, areaTheme, filterAreas, matchesArea, themeFilterLabel, themeFilterOn } from '../../core/themes';
-import { leaveTheme, themeFromRoute, themeQuery } from '../../core/theme-route';
+import { PartiesService } from '../../core/data/parties.service';
+import { InfoComponent } from '../../core/ui/info.component';
+import { pageTitle } from '../../core/site/page-title';
+import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
+import { NO_THEME_FILTER, THEMES, THEME_RULE, THEME_SUBS, ThemeFilter, areaColor, areaTheme, filterAreas, matchesArea, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
+import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { FinHeadComponent } from '../financas/fin-head.component';
@@ -342,7 +342,7 @@ export class BudgetComponent {
   readonly date = ptDate;
   readonly color = partyColor;
   readonly colorRule = PARTY_COLOR_RULE;
-  /** Each area's colour is its theme's shade (core/themes.ts): who the money is for. What was spent stays the ink tick. */
+  /** Each area's colour is its theme's shade (core/site/themes.ts): who the money is for. What was spent stays the ink tick. */
   readonly areaColor = areaColor;
   /** The colour key: under a theme only that theme. */
   readonly themes = computed(() => this.themeOn() ? THEMES.filter(t => t.key === this.themeF().theme) : THEMES);

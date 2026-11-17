@@ -215,9 +215,15 @@ for (let i = segs.length - 1; i > 0; i--) {
   for (const s of segs) if (s.heading) s.heading = repair(s.heading);
   repairStats.joins = joins;
 }
-// A bullet item gets the sentence that introduces its list (the last non-bullet segment before it) as context.
+// A bullet item gets the sentence that introduces its list (the last non-bullet segment before it) as context,
+// but only when that segment really introduces a list, i.e. ends with a colon. Without this check a programme made
+// of bullets under section headings (ADN, 2026-11-17: 377 of 382 bullets) gave every item a slogan, a page footer
+// or an unrelated paragraph as its "lead", and the deciding agent read it as the list's introduction.
 let lead = '';
-for (const s of segs) { if (!s.bullet) lead = s.text; else s.lead = lead.length > 300 ? '…' + lead.slice(-300) : lead; }
+for (const s of segs) {
+  if (!s.bullet) lead = s.text;
+  else if (/:\s*$/.test(lead)) s.lead = lead.length > 300 ? '…' + lead.slice(-300) : lead;
+}
 segs.forEach(s => { delete s.col; delete s.y; });
 segs.forEach((s, i) => { s.id = `${party}-s${String(i + 1).padStart(4, '0')}`; s.words = s.text.split(/\s+/).length; });
 mkdirSync(work, { recursive: true });

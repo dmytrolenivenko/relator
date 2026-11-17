@@ -1,7 +1,7 @@
 import { Component, effect, inject, input, output, untracked, ElementRef } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { PageScroll } from '../../core/list-page';
+import { PageScroll } from '../../core/site/list-page';
 import { rowToggles } from '../list-row/list-row';
 
 /**

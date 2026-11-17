@@ -26,7 +26,7 @@ type Order = 'value' | 'code';
 /**
  * One value per category, as the Parlamento's ranked lists (.rank-list): the name with a line of detail, a bar, the value big
  * on the right. Largest first by default, or by CPV code ("Ordenar por", the site's .choice); ten rows, then "Mostrar todas".
- * The bars rise when first seen and glide when a switch changes what they count (core/auto-reveal.service.ts).
+ * The bars rise when first seen and glide when a switch changes what they count (core/ui/auto-reveal.service.ts).
  * The categories are CPV divisions, never named bodies or companies (docs/dinheiro/build-spec.md, rule 4). A division (2-digit code)
  * opens in place (li[vp-orow], local, not in the address; vp-category-inline in an .od): its answers, who sells, who buys, its biggest contracts.
  */

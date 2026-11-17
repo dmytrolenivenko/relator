@@ -7,7 +7,7 @@
  * biggest companies and bodies (ENTITY_PAGES). Any other address still gets the app's own index.html, as before.
  * `partido/psd.html` is served at /partido/psd by Cloudflare (html_handling), with no redirect; index.html becomes the home text.
  * Also writes llms.txt. No download, no data change. Fails loudly: a data file with a new shape, a page with no text, too many files.
- * Pure builders and the wording: tools/lib/prerender.mjs, web/src/app/core/seo-text.ts. Usage: node tools/prerender.mjs
+ * Pure builders and the wording: tools/lib/prerender.mjs, web/src/app/core/site/seo-text.ts. Usage: node tools/prerender.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,7 +1,7 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { LIST_PAGE } from '../../core/list-page';
+import { LIST_PAGE } from '../../core/site/list-page';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { PlenarioService } from '../../core/plenario.service';
+import { PlenarioService } from '../../core/data/plenario.service';
 import { PlenaryElection, PlenaryMotion } from '../../core/models/plenario.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';

@@ -21,7 +21,7 @@ and that the OE2027 is in Parliament right now.
 
 1. `docs/design-explicador.md`: the Pontos bible (palette, the person, props, motion vocabulary, sets, Part 4's data
    pattern in §11). It is binding.
-2. `docs/notas/plano-primeira-vez.md`: the sibling plan this one copies. It shows how a data step, a receipt and a
+2. `docs/arquivo/plano-primeira-vez.md`: the sibling plan this one copies. It shows how a data step, a receipt and a
    data-reading explainer part fit together. §2–§4 there are the model for every data step below.
 3. `web/public/explicador/4-voto.html` + `4-voto.js`: the only part that reads data (`DEFER_BOOT`, `loadFacts`, the
    no-data ending). **Every new explainer that shows a number is built like this one.**

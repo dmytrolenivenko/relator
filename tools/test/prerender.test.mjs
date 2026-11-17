@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STATIC_PAGES, deputyPage, entityPage, hearingLastmod, hearingPage, initiativeLastmod, initiativePage, llmsTxt, orgLastmod, orgPage, partyPage, prerenderedEntities, render, staticPage, urlset, voteLastmod, votePage } from '../lib/prerender.mjs';
-import { deputyDescription, entityDescription, hearingDescription, hearingName, initiativeDescription, orgDescription, orgName, partyDescription, voteDescription } from '../../web/src/app/core/seo-text.ts';
+import { deputyDescription, entityDescription, hearingDescription, hearingName, initiativeDescription, orgDescription, orgName, partyDescription, voteDescription } from '../../web/src/app/core/site/seo-text.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 

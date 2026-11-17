@@ -3,19 +3,19 @@ import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { catchError, combineLatest, EMPTY, ignoreElements, map, merge, Observable, tap } from 'rxjs';
-import { ActivityService } from '../../core/activity.service';
-import { AmendmentsService } from '../../core/amendments.service';
-import { BudgetService } from '../../core/budget.service';
-import { ConcursosService } from '../../core/concursos.service';
-import { DerivedService } from '../../core/derived.service';
-import { InfluenceService } from '../../core/influence.service';
-import { DeputyActivityService } from '../../core/deputy-activity.service';
+import { ActivityService } from '../../core/data/activity.service';
+import { AmendmentsService } from '../../core/data/amendments.service';
+import { BudgetService } from '../../core/data/budget.service';
+import { ConcursosService } from '../../core/data/concursos.service';
+import { DerivedService } from '../../core/data/derived.service';
+import { InfluenceService } from '../../core/data/influence.service';
+import { DeputyActivityService } from '../../core/data/deputy-activity.service';
 import { GlossaryService } from '../../core/glossary/glossary.service';
-import { DeputiesService } from '../../core/deputies.service';
+import { DeputiesService } from '../../core/data/deputies.service';
 import { Logo, Source } from '../../core/models/party.models';
-import { PartiesService } from '../../core/parties.service';
+import { PartiesService } from '../../core/data/parties.service';
 import { ProvenanceService } from '../../core/provenance/provenance.service';
-import { VotesService } from '../../core/votes.service';
+import { VotesService } from '../../core/data/votes.service';
 
 /** The areas of the Fontes list, each claiming the source ids that start with its publishers' prefixes (tools/*.mjs sets the ids). */
 const SOURCE_GROUPS = [

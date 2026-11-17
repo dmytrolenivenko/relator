@@ -2,7 +2,7 @@ import { RevealDirective } from '../../shared/reveal.directive';
 import { Component, DestroyRef, ElementRef, computed, effect, inject, input, output, signal, untracked, viewChild } from '@angular/core';
 import { CountedList, DeputyCounts, ExtraValue, ListedValue } from '../../core/models/deputy-activity.models';
 import { DeputyProfile } from '../../core/models/deputy.models';
-import { partyColor } from '../../core/party-colors';
+import { partyColor } from '../../core/site/party-colors';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 
 /** A count of the activity file, or a profile value from the biography (deputy page only). */
