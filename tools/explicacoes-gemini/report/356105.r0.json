@@ -1,0 +1,10 @@
+{
+ "id": "356105",
+ "verdict": "publish",
+ "issues": [],
+ "good": [
+  "Accurately captures the change of dates for the Madrid visit due to Storm Leonardo",
+  "Correctly attributes the reason provided in the text",
+  "Card text is concise and well within the token limit"
+ ]
+}

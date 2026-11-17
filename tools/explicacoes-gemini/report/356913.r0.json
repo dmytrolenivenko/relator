@@ -1,0 +1,18 @@
+{
+ "id": "356913",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "Alarga a duração máxima do contrato de trabalho a termo certo de dois para três anos e o de termo incerto de cinco para quatro anos (sic).",
+   "problem": "O texto original diz que o termo incerto passa de 5 para 4 anos (diminui, não aumenta) e traz a nota (sic) desnecessária e confusa.",
+   "evidence": "Artigo 148.º, n.º 5: 'A duração do contrato de trabalho a termo incerto não pode ser superior a quatro cinco anos.'",
+   "severity": "medium"
+  }
+ ],
+ "good": [
+  "A seção 'hoje' reflete corretamente os dados de rigidez laboral e salários referidos no preâmbulo.",
+  "A seção 'quando' capta exata e fielmente o artigo sobre a entrada em vigor com o Orçamento do Estado.",
+  "O 'cardText' resume com precisão os principais eixos da iniciativa dentro do limite de tamanho."
+ ]
+}
