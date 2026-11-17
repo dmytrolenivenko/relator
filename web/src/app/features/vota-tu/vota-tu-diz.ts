@@ -1,7 +1,7 @@
 import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { pontos } from './pontos';
-import { THEME_SUBS, committeeCode } from '../../core/themes';
+import { THEME_SUBS, committeeCode } from '../../core/site/themes';
 import { namesAuthorIn } from './plain-title';
 import { candOfAuthors } from './candidaturas';
 import { shown } from './scoring';
@@ -27,7 +27,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
   /* ---------- Data: the quotes and the bills, fetched when the game opens ---------- */
   interface Cards { parties: { code: string; name: string; pages: number; url: string; title: string }[]; themes: { key: string; label: string; offered: boolean; min: number; playing?: number; sitsOut?: string[] }[]; pledges: dz.Pledge[] }
   let cards: Cards | null = null, acts: dz.Act[] = [], loading = false, failed = false;
-  /** The app's own committee → sub-theme rule (core/themes.ts); null for a committee with no sub-theme. */
+  /** The app's own committee → sub-theme rule (core/site/themes.ts); null for a committee with no sub-theme. */
   const subOfCommittee = (name: string | null): string | null => THEME_SUBS.find(s => s.committees.includes(committeeCode(name) ?? ''))?.key ?? null;
   const named = (): { code: string; name: string }[] => [...d.parties, ...UNITS_ALL].map(p => ({ code: p, name: p === 'Governo' ? '' : d.names[p] ?? '' }));
   async function load(): Promise<void> {
@@ -98,8 +98,8 @@ export function createDiz(S: Shared): Game & { enter(): void } {
   const satOut = (c: string): string[] => D.picked.filter(t => (sits()[t] ?? []).includes(c));
   /** «não jogou neste tema» (one theme) / «não jogou nos teus temas» (all of several) / «não jogou em Saúde» (some). Empty when it played them all. */
   const sat = (c: string): string => { const s = satOut(c); return !s.length ? '' : s.length === D.picked.length ? (D.picked.length === 1 ? 'não jogou neste tema' : 'não jogou nos teus temas') : `não jogou em ${dz.joinNames(s.map(themeLabel))}`; };
-  /** A quote as the card shows it: with «…» in front when it is a list item that carries on from a lead-in. */
-  const qt = (p: dz.Pledge): string => `«${p.cont ? '… ' : ''}${esc(p.text)}»`;
+  /** A quote as the card shows it. A list item (`cont`) starts in lowercase, so the card shows it with a capital first letter, not with «…»: only the display changes, the stored words are the programme's. */
+  const qt = (p: dz.Pledge): string => `«${esc(p.cont ? p.text.charAt(0).toLocaleUpperCase('pt-PT') + p.text.slice(1) : p.text)}»`;
   const maskOf = (c: string): number => order().indexOf(c) + 1;
   const wAnswers = (): (dz.Answer & { id: string })[] => duels().flatMap((du, i) => (i < D.w.length ? dz.duelAnswers(du, D.w[i], D.wd[i]) : []));
   const wScore = (): Record<string, dz.Score> => dz.tally(D.units, wAnswers());

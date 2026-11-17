@@ -1,6 +1,6 @@
 import { BudgetFile, BudgetYear } from '../../core/models/budget.models';
 import { TutelasFile } from '../../core/models/derived.models';
-import { AREA_MINISTRIES } from '../../core/themes';
+import { AREA_MINISTRIES } from '../../core/site/themes';
 
 /**
  * An Orçamento area worked out once for its two places (docs/design.md §7.3): the row opened in place on /orcamento (level 2) and

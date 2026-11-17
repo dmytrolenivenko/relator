@@ -78,7 +78,7 @@ destroy it. AI is the easiest place for that to happen, so:
 ### Where AI is used today (one place)
 
 **E3, plain-language summaries of law texts** (approved 28 Oct 2026; the test that chose the model and prompt is
-[`notas/ai-bakeoff.md`](notas/ai-bakeoff.md)). How each rule above holds:
+[`arquivo/ai-bakeoff.md`](arquivo/ai-bakeoff.md)). How each rule above holds:
 
 | Rule | How |
 |---|---|
@@ -96,7 +96,7 @@ destroy it. AI is the easiest place for that to happen, so:
 | `fonte` button | `web/src/app/core/provenance/source-chip.component.ts` |
 | Receipt panel | `web/src/app/core/provenance/receipt-panel.component.ts` |
 | Sources page | `web/src/app/features/sources/` → `/sobre#fontes`. Reads `data/sources.json`, which `tools/slices.mjs` builds with the site from the same `sources[]` of the published files (every id once, the earliest download), so the tab no longer loads the data files themselves; the dev server has no such file and falls back to reading them one by one |
-| Spreadsheet exports (CSV) | `web/src/app/core/csv.ts`. A file never leaves without its receipts: its first lines give the screen, the address, the filters in force and, per source file, its name, date, **SHA-256** and official URL, so a number in a spreadsheet can be traced back. Tested in `tools/test/csv.test.mjs` |
+| Spreadsheet exports (CSV) | `web/src/app/core/util/csv.ts`. A file never leaves without its receipts: its first lines give the screen, the address, the filters in force and, per source file, its name, date, **SHA-256** and official URL, so a number in a spreadsheet can be traced back. Tested in `tools/test/csv.test.mjs` |
 | Exact copies of the files | `web/public/data/raw/` locally only (not versioned, not in the site build, not published anywhere); the receipt links to the official file |
 
 ## Checklist for any new feature

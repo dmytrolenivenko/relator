@@ -15,8 +15,8 @@ explainer). **This file dictates.** Code follows it, and a page that disagrees w
 | make something work on a phone | §10 |
 | write any text on screen | §11 |
 
-**Order of authority.** This file → `web/src/styles.css` (tokens and shared classes) → `core/sections.ts`, `core/themes.ts`, `core/org-types.ts`,
-`core/party-colors.ts`, `core/icon.component.ts` (the one place each system's values live) → components. [`arquitetura.md`](arquitetura.md)
+**Order of authority.** This file → `web/src/styles.css` (tokens and shared classes) → `core/site/sections.ts`, `core/site/themes.ts`, `core/site/org-types.ts`,
+`core/site/party-colors.ts`, `core/ui/icon.component.ts` (the one place each system's values live) → components. [`arquitetura.md`](arquitetura.md)
 keeps the numbered **Design rules** as a short summary and points here for detail. The explainer has its own art bible,
 [`design-explicador.md`](design-explicador.md), summarised in §13.
 
@@ -189,10 +189,10 @@ The site has **no dark theme**. Every page declares `color-scheme: light`.
 | Look twice | `--warn` / `--warn-soft` | `#9A4B2B` / `#F6EEEA` | a rate worth a second look (direct awards, price rises, budget far below pace) | aggregates only: Concorrência (card, main chart, B1/B2/B7 rows and figures), Orçamento's pace | a named company or body (R16) |
 | Way of awarding | `--kind-0..3` | `#1F5C48` `#86B3A0` `#B0623C` `--none` | Concurso · Consulta prévia · Ajuste direto · Outro (open → closed: deep teal-green to brick, so brick keeps meaning "no competition"; the green is a teal on purpose, so it is never read as the brand green or a vote) | `vp-month-stack`, Painel, Seguidos, Oportunidades card | anything else |
 | Vote position | `--pos-f` `--pos-c` `--pos-a` | `#4E783D` `#C0392B` `--none` | A favor · Contra · Abstenção, and results | votes, `.result`, Quem aprovou | anything that is not a vote |
-| Party | `core/party-colors.ts` | 10 colours (all ≥3:1 on white), fallback `--rest` | which party ("cores indicativas", said under every party chart) | Parlamento, vote tags, Quem aprovou | the same chart as themes |
-| **Theme** | `core/themes.ts` | §4.4 | *what it is about*: a budget area, a committee, a ministry, and what passes through a committee (votes, laws, consultations, hearings) | §4.8 | a result; the same chart as parties or types |
-| **Type of organisation** | `core/org-types.ts` | §4.7 | *who it is*: a public body (teal) or private and civil society (violet) | §4.8 | a result; the same chart as themes or parties |
-| **Section tint** | `core/sections.ts` (`tint`, `band`) | §4.5 | which section you are in; inside it, the colour of an amount | navigation, and amount bars (as `--amount`) | a result, a party, a theme, a type |
+| Party | `core/site/party-colors.ts` | 10 colours (all ≥3:1 on white), fallback `--rest` | which party ("cores indicativas", said under every party chart) | Parlamento, vote tags, Quem aprovou | the same chart as themes |
+| **Theme** | `core/site/themes.ts` | §4.4 | *what it is about*: a budget area, a committee, a ministry, and what passes through a committee (votes, laws, consultations, hearings) | §4.8 | a result; the same chart as parties or types |
+| **Type of organisation** | `core/site/org-types.ts` | §4.7 | *who it is*: a public body (teal) or private and civil society (violet) | §4.8 | a result; the same chart as themes or parties |
+| **Section tint** | `core/site/sections.ts` (`tint`, `band`) | §4.5 | which section you are in; inside it, the colour of an amount | navigation, and amount bars (as `--amount`) | a result, a party, a theme, a type |
 | Game | `--game` `--game-2` `--game-ink` | `--green` / `#03552D` / `#FFFFFF` | Vota tu's filled buttons | Vota tu only | data |
 | Greys | **three only:** `--none #C2C8C4` (none, other, abstain, rest: `THEME_GREY`, `ORG_GREY`, `FLOW_REST`, `--kind-3`, `--pos-a` all point at it), `--rest #8B958E` (no data; also the party fallback), `--ext #3E4A44` / `--ext-now #2A332E` (Audições' foreign parliaments) | — | "no data", "the rest", "no theme", Audições' foreign parliaments | as named | a category of its own |
 | Waiting | `repeating-linear-gradient(135deg, var(--rest) 0 3px, white 3px 6px)` | hatched | still to be decided ("aguarda"), "sem posição única" | weekly charts, legends | a value |
@@ -214,7 +214,7 @@ with its own dot, the two never mix"). Every chart that shows a *who* and an *ou
 ### 4.4 Themes
 
 Six colour families, one per field of public life, so the same subject reads the same across sections: Saúde's budget and
-the Comissão de Saúde share a rose. Code: `core/themes.ts` (`THEMES`, `AREA_THEME`, `COMMITTEE_THEME`, `THEME_GREY`, `THEME_RULE`,
+the Comissão de Saúde share a rose. Code: `core/site/themes.ts` (`THEMES`, `AREA_THEME`, `COMMITTEE_THEME`, `THEME_GREY`, `THEME_RULE`,
 `areaColor()`, `committeeColor()`, `committeeTheme()`).
 
 | Theme | Base | Budget areas (COFOG code: shade) | Committees |
@@ -249,7 +249,7 @@ the Comissão de Saúde share a rose. Code: `core/themes.ts` (`THEMES`, `AREA_TH
 **Sub-themes** (decided 29-10-2026, mock `docs/design-tema-subtemas.html`). Each theme splits into sub-themes, one per committee
 (two when they share a subject), each joined to the budget area that covers it, if it has one of its own. A sub-theme takes its
 area's shade; one with no area of its own takes the theme's base shade and is always named, so two equal shades never stand
-unnamed side by side. Code: `THEME_SUBS` in `core/themes.ts`.
+unnamed side by side. Code: `THEME_SUBS` in `core/site/themes.ts`.
 
 | Theme | Sub-theme (key) | Committees | Area |
 |---|---|---|---|
@@ -269,7 +269,7 @@ unnamed side by side. Code: `THEME_SUBS` in `core/themes.ts`.
 
 **Sub-theme symbols** (30-10-2026, mock `docs/design-tema-icones.html`). Colour says the family, the shade says the area, and the
 **symbol says which sub-theme**, so two that share a shade (Economia / Agricultura; the three of Estado e finanças) never rely on the
-name alone. One line drawing per sub-theme, white inside the theme square: `t-<key>` in `ICONS` (`core/icon.component.ts`),
+name alone. One line drawing per sub-theme, white inside the theme square: `t-<key>` in `ICONS` (`core/ui/icon.component.ts`),
 `subIcon()` in `themes.ts`. Every shade is ≥3:1 against white. It appears where the square is already a door or a label:
 `.theme-chip` on vote/initiative/law rows (the chip keeps the theme's colour and name; the symbol is the committee's sub-theme), the
 sub-theme tabs on a theme page, and the sub-theme options of `vp-theme-pick`. 16px (18px in a dropdown) on phone and PC alike, never
@@ -292,14 +292,14 @@ The tints are greyed on purpose, so they recall no theme and no party. **No sect
 "you can click this"). Parlamento wore it until 31-10-2026, so on its strip the chosen card and a hover looked the same; it now
 has a greyed steel blue like the other two (user's decision). Finanças moved from a greyed brown (`#6B5D49`) to ink blue `#2B568B` on 31-10-2026 (user's decision, docs/design-cor-financas.html): 7.5:1 on white, ΔE ≥ 16.9 from every theme, party, vote, awarding and section colour; Parlamento then moved from that slate (too close to the new blue) to a light bronze, `#87673C` (user's decision, docs/design-cor-parlamento.html): 5.2:1 on white, ΔE ≥ 17 from every other colour, 37+ from the plum and the blue. The three sections now read warm, cool and violet. Checked with the WCAG formula and ΔE76: 5.2:1 on white, and ≥11.7
 from every theme, party, section and awarding colour, the same margin Influência keeps from the slate theme (11.6). Every
-behaviour below reads `--sec` from `core/sections.ts`, so all three sections hover, choose and focus the same way. They appear
+behaviour below reads `--sec` from `core/site/sections.ts`, so all three sections hover, choose and focus the same way. They appear
 in exactly five places:
 1. **The Acompanhar panel** (§6.3): the symbol before each section and screen. Since 31-10-2026 the sections are no longer in the
    header menu or the tab bar, so neither carries a tint any more: their chosen item is the site green.
 2. **The section landing pages and `/acompanhar`:** the symbol and the hover ring of each card (`--sec`).
 3. **The screen strip** (`vp-section-nav`): the band behind it, the chosen card's border and name, and the symbols.
 4. **Hub cards:** the symbol before each screen's name.
-5. **Amount bars** (since 31-10-2026, user's decision): inside a section, a bar that only says *how much* is in the tint, set as `--amount` on `<main>` by `app.component.ts`. Green-sage looked like "a favor" next to `--pos-f`, and green and red must keep meaning good/bad, agreed/rejected. The highlighted bar (this week, the chosen one) is `--amount-strong`. Influência's bars use a lighter plum, `#7E6491` (5.1:1 on white): its tint `#5F5168` is only ΔE 22 from `--ext` (`#3E4A44`, "Parlamentos e embaixadas") in the Audições chart, both near-grey; the lighter shade is ΔE 38. Each section's amount colour is `amount` in `core/sections.ts`. A bar that says a result (done, approved, "ok") keeps `--green-2`/`--pos-f`; a party, theme, area or type keeps its own colour.
+5. **Amount bars** (since 31-10-2026, user's decision): inside a section, a bar that only says *how much* is in the tint, set as `--amount` on `<main>` by `app.component.ts`. Green-sage looked like "a favor" next to `--pos-f`, and green and red must keep meaning good/bad, agreed/rejected. The highlighted bar (this week, the chosen one) is `--amount-strong`. Influência's bars use a lighter plum, `#7E6491` (5.1:1 on white): its tint `#5F5168` is only ΔE 22 from `--ext` (`#3E4A44`, "Parlamentos e embaixadas") in the Audições chart, both near-grey; the lighter shade is ΔE 38. Each section's amount colour is `amount` in `core/site/sections.ts`. A bar that says a result (done, approved, "ok") keeps `--green-2`/`--pos-f`; a party, theme, area or type keeps its own colour.
 
 **Never on a result, a party, a theme or a type, and never on the home page** (its three doors stay plain: user's decision, 29-10-2026).
 On a Finanças page an amount bar is `#2B568B`; anything coloured by §4.4 or §4.7 keeps that colour. Hover stays the site green even inside a tinted strip.
@@ -341,7 +341,7 @@ On a Finanças page an amount bar is `#2B568B`; anything coloured by §4.4 or §
 ### 4.7 Types of organisation (who is it)
 
 Two hue families, so a type can never be read as a theme or a party: **petrol-teal = a public body, violet = private and civil
-society**; the shade says which kind. Code: `core/org-types.ts` (`ORG_TYPES`, `sioeType()`, `euType()`, `orgColor()`,
+society**; the shade says which kind. Code: `core/site/org-types.ts` (`ORG_TYPES`, `sioeType()`, `euType()`, `orgColor()`,
 `orgTypeKey()`, `ORG_GREY`, `ORG_TYPE_RULE`).
 
 | Type | Colour | From SIOE (entidades `types`) | From the EU register (`category`) |
@@ -373,7 +373,7 @@ by it; a card without one stays plain, because colour there would mean nothing.
 |---|---|---|
 | Partidos, Deputados (hub + screens) | party | seat bar, dots, tags |
 | Votações card | theme of each committee | columns grouped by theme, `.mv-key` |
-| Every list with a committee (Votações, Iniciativas, Audições, Leis) | theme of the competent committee | **`vp-theme-chip`, the one label** (`core/theme-chip.component.ts`, mock `design-tema-etiqueta.html` A + D, 31-10-2026): the `.theme-chip` (tint + square or sub-theme symbol + theme name) and the committee's short name as a second part in the same outline. A narrow column or a phone keeps the theme and drops the committee (`--tc-com-display: none; --tc-duo: 0`). A row that is itself a button (Leis) shows it without the link. The colour-key dots of charts and calendars are not labels and stay; without a committee "Ainda sem comissão" (still on its way) or "Sem comissão" (ended without one). The party chips below stay the chart. Chosen over an edge or a tinted column (mock `design-cores-5.html`, 29-10-2026) |
+| Every list with a committee (Votações, Iniciativas, Audições, Leis) | theme of the competent committee | **`vp-theme-chip`, the one label** (`core/ui/theme-chip.component.ts`, mock `design-tema-etiqueta.html` A + D, 31-10-2026): the `.theme-chip` (tint + square or sub-theme symbol + theme name) and the committee's short name as a second part in the same outline. A narrow column or a phone keeps the theme and drops the committee (`--tc-com-display: none; --tc-duo: 0`). A row that is itself a button (Leis) shows it without the link. The colour-key dots of charts and calendars are not labels and stay; without a committee "Ainda sem comissão" (still on its way) or "Sem comissão" (ended without one). The party chips below stay the chart. Chosen over an edge or a tinted column (mock `design-cores-5.html`, 29-10-2026) |
 | Iniciativas card | theme of each law's committee | `.theme-chip` beside each title (summary.json `recentlyApproved[].theme`, added by tools/summary.mjs 29-10-2026) |
 | Orçamento (card + screen + flow) | theme, one shade per area | bar fill; the ink tick is what was spent |
 | Contratos card, Contratos › Ministérios | theme of the ministry's area | bar fill, `.mv-key` |
@@ -396,12 +396,12 @@ by it; a card without one stays plain, because colour there would mean nothing.
 
 ## 5. Symbols
 
-`core/icon.component.ts`: `ICONS` + `<vp-icon name="…">`. The set was chosen on 29-10-2026 ("Linha").
+`core/ui/icon.component.ts`: `ICONS` + `<vp-icon name="…">`. The set was chosen on 29-10-2026 ("Linha").
 
 - **Grid:** 24 × 24. **Stroke:** 1.7 (`--icon-stroke` changes it locally; the chosen tab uses 1.9). Round caps and joins, no fill.
   The 12 dots of Registo UE are the only filled parts.
 - **Shapes:** plain geometry, 2–3 primitives (`sh` closed shape, `ln` open line, `ct` mark inside a shape, `pt` dot).
-- **Keys** are the section and screen keys of `core/sections.ts`:
+- **Keys** are the section and screen keys of `core/site/sections.ts`:
   - sections: `inicio parlamento financas influencia procurar`;
   - the two branches and their pages (31-10-2026): `acompanhar` (a square cut in four: everything to follow), `vota-tu` (a tick into a
     ballot box), `temas` (a tag), `seguir` (a bell: what is new in what you follow);
@@ -420,7 +420,7 @@ by it; a card without one stays plain, because colour there would mean nothing.
 
 ### 6.1 The map
 
-The site has three data sections and one game. Source of truth: `core/sections.ts` (labels, notes, questions, tints, and which
+The site has three data sections and one game. Source of truth: `core/site/sections.ts` (labels, notes, questions, tints, and which
 addresses light which screen).
 
 | Section | Landing | Screens |
@@ -609,7 +609,7 @@ per theme; every vote, law and contract lives once, and a theme is a view of it.
 | Deputados list, Registo UE, Lei do lobby, Contratos › Categorias and Municípios | no, said on screen | no official link to a subject |
 | Início | — | stays plain; it shows the themes, it does not filter |
 
-**Changing a theme** is one edit in `core/themes.ts` (and its mirror in the pipeline): every page, filter, card, count and colour
+**Changing a theme** is one edit in `core/site/themes.ts` (and its mirror in the pipeline): every page, filter, card, count and colour
 follows on the next build. "Seguir" stores the theme key, so a follower follows the new rule. A key that may have been shared
 is never removed: a renamed or merged theme redirects.
 
@@ -777,7 +777,7 @@ numbers is a last resort, not the default. The user rejected plain vertical bar 
 - **A tap is not a click.** On PC a click on a bar does its action at once (the hover card or `title` already named it). On touch
   the first tap opens a card over the bar (name ›, value, place), fixed to the screen so no sideways scroll clips it, and a tap on
   the card does the action; a second tap on the same bar, a scroll, a tap elsewhere or a new page closes it
-  (`core/tap-peek.service.ts`, the /deputados rule). While its card is open the tapped bar looks as under a PC mouse (`.peeked`):
+  (`core/ui/tap-peek.service.ts`, the /deputados rule). While its card is open the tapped bar looks as under a PC mouse (`.peeked`):
   it grows a little and/or darkens, the others fade; never a black frame.
   Shared marks (`.wk-seg`, `.mv-col`, `vp-month-stack`, a split `.vbar` / `.vb`) get it from their `aria-label` with no page code; a
   chart drawn its own way calls `TapPeekService.show()` (as `vp-bars`). A mark whose name sits beside it (rows, `.hbar`, tiles) has none.
@@ -805,7 +805,7 @@ numbers is a last resort, not the default. The user rejected plain vertical bar 
 **Every bar rises.** On every page, each bar grows in from its base the first time it scrolls into view, neighbours one after
 another, and the whole chart is done within ~0.7s.
 
-- **Automatic:** `core/auto-reveal.service.ts` (started by the shell) finds every bar with a shared class (`.rank-bar`,
+- **Automatic:** `core/ui/auto-reveal.service.ts` (started by the shell) finds every bar with a shared class (`.rank-bar`,
   `.hbar-track`, `.wk-stack`, `.vb`/`.vbar`, `.mv-*`…). A new chart **must use those classes, or mark its bars
   `data-grow="x"` / `data-grow="y"`**.
 - **Own choreography:** `[vpReveal]` on the block, with `.grow-x` / `.grow-y` / `.pop` / `.fade` and the index as `--i`. A split
@@ -935,7 +935,7 @@ also appears as three "ways in" cards. Its CSS is scoped under `.vt` (`ViewEncap
   - «Primeira vez a votar? Testa: posso votar?» is a second quiet link in the same shape (a button, `data-act="open"`), not a fourth game: the lede and the featured draw stay at three.
   - On a phone the hub has no outer panel: the page is the app's screen.
 - **The record page (Nov 2026):** `/vota-tu/registo` (`registo.component`, noindex, not in the sitemap) is a plain L3-style page, no cards: "O teu lugar" (`vp-hemicycle [you]`, the party shown directly because the reader came on purpose, the rule behind a `Regra` fold), "O teu Parlamento vs. o real", "Onde discordas de <código>" (only when the seat is measurable), "Todos os teus votos" and "Os meus dados" (download JSON, delete with a second tap). Only site tokens; the seat dot stays the only outlined dot. The hub links it with one quiet row under the caderneta (`.cad-reg`).
-- **«Diz e faz · O palco» (16-11-2026, `.dz-*`, `vota-tu-diz.ts`).** A dark stage (`#2E3B4E` to `#1F2A38`, the Cartas and A dois family; act 2 the same stage in a warm dark, `#3C3A33`) inside the Vota tu shell, so the top bar, the end screen and the buttons are the other games'. Act 1: two masked Pontos, grey with a white number tag (never a party colour before the masks fall: a line or a colour between two of them would give AD away), each over a white speech bubble (`.dz-bub`, a small tail up to its speaker) with the quote at 15 px and «pág. N» under it; the two bubbles sit side by side even on a phone so the stage fits one screen; a speaker bows (translate and tilt, 0.7 s) when picked, the other bubble dims. The audience (`.dz-crowd`) is one row of the other masks on a darker strip, **sticky to the bottom of the screen**, their size growing with the reader's own applause; «Importa-me muito» is a dashed pill (yellow when armed), «Nenhuma das duas» an underlined white link. Act 2: a curtain slides up once (1 s), the four masks sit on desk bars (`.dz-desk`), the bills are cream paper (`.dz-paper`, 0.7° apart, a hard bottom shadow) and the outcome is a stamp (`.dz-stamp`, rotated −6°, ink in the site's «lei» green, «rejeitada» red, «em curso» grey) that lands on both pages after the choice. The bet is a grid of white name buttons; the masks fall one per tap into a row (coloured Ponto and code) with one line per fallen mask under the stage (a 5 px edge in its colour, two bars **Diz** solid and **Faz** hatched, each with its count). The end picture (`.dz-pic` on `--band`): nine columns, far to near, **two bars per candidacy (Diz solid, Faz hatched in the same colour), its Ponto and code under them, the two counts under that, «tu» as the last column**; the bars grow in one after the other (0.7 s). All motion off with `prefers-reduced-motion`. Colour is for who it is only after the reveal. Rules and numbers: `docs/funcionalidades.md` 1.44. **Sitting out (rule D, 16-11-2026):** a candidacy too thin in a theme does not play that theme's duels and does not lose for it; its bar and its column say «não jogou neste tema» (small italic `.dz-sit` line above the bars, «não jogou» under the column when it sat out the whole game), a list item carries «…» before its quote, and a theme with fewer than 4 playing candidacies is greyed out (`.dz-theme:disabled`) with one muted line on the cover.
+- **«Diz e faz · O palco» (16-11-2026, `.dz-*`, `vota-tu-diz.ts`).** A dark stage (`#2E3B4E` to `#1F2A38`, the Cartas and A dois family; act 2 the same stage in a warm dark, `#3C3A33`) inside the Vota tu shell, so the top bar, the end screen and the buttons are the other games'. Act 1: two masked Pontos, grey with a white number tag (never a party colour before the masks fall: a line or a colour between two of them would give AD away), each over a white speech bubble (`.dz-bub`, a small tail up to its speaker) with the quote at 15 px and «pág. N» under it; the two bubbles sit side by side even on a phone so the stage fits one screen; a speaker bows (translate and tilt, 0.7 s) when picked, the other bubble dims. The audience (`.dz-crowd`) is one row of the other masks on a darker strip, **sticky to the bottom of the screen**, their size growing with the reader's own applause; «Importa-me muito» is a dashed pill (yellow when armed), «Nenhuma das duas» an underlined white link. Act 2: a curtain slides up once (1 s), the four masks sit on desk bars (`.dz-desk`), the bills are cream paper (`.dz-paper`, 0.7° apart, a hard bottom shadow) and the outcome is a stamp (`.dz-stamp`, rotated −6°, ink in the site's «lei» green, «rejeitada» red, «em curso» grey) that lands on both pages after the choice. The bet is a grid of white name buttons; the masks fall one per tap into a row (coloured Ponto and code) with one line per fallen mask under the stage (a 5 px edge in its colour, two bars **Diz** solid and **Faz** hatched, each with its count). The end picture (`.dz-pic` on `--band`): nine columns, far to near, **two bars per candidacy (Diz solid, Faz hatched in the same colour), its Ponto and code under them, the two counts under that, «tu» as the last column**; the bars grow in one after the other (0.7 s). All motion off with `prefers-reduced-motion`. Colour is for who it is only after the reveal. Rules and numbers: `docs/funcionalidades.md` 1.44. **Sitting out (rule D, 16-11-2026):** a candidacy too thin in a theme does not play that theme's duels and does not lose for it; its bar and its column say «não jogou neste tema» (small italic `.dz-sit` line above the bars, «não jogou» under the column when it sat out the whole game), a list item is shown with a capital first letter (no «…»), and a theme with fewer than 4 playing candidacies is greyed out (`.dz-theme:disabled`) with one muted line on the cover.
 - **The Às cegas bracket (`.brk`, 12-11-2026):** drawn from geometry, not by eye: five even columns (Pré · Quartos · Meias · Final · Campeão), every slot exactly halfway between the two that feed it, rounded elbows, nothing outside the viewBox (320 × 330; "Campeão" used to be clipped at 312). Three states, three shapes: *a jogar* (yellow with a pulsing ring), *passou* (filled green, the winner's path drawn green), *saiu* (hollow, faded). The champion slot is dashed until chosen, then yellow with a tick. Still anonymous: no slot has a name. The champion node's class is `ch-node` (`.champ` is the pick card).
 - **The games:** Funil (swipe cards), Cartas (a hand, a scoreboard in seat order) and Às cegas (blind pairs, best of 3).
   - Swipe cards are shared, and their stamp sits on the trailing edge.

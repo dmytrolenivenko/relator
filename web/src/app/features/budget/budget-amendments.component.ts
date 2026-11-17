@@ -2,18 +2,18 @@ import { Component, computed, effect, inject, input, signal, untracked } from '@
 import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { AmendmentsService } from '../../core/amendments.service';
+import { AmendmentsService } from '../../core/data/amendments.service';
 import { AmendmentGroup, AmendmentRow, AmendmentVote, BudgetAmendments } from '../../core/models/amendments.models';
 import { SourceRef } from '../../core/models/party.models';
-import { PartiesService } from '../../core/parties.service';
-import { InfoComponent } from '../../core/info.component';
+import { PartiesService } from '../../core/data/parties.service';
+import { InfoComponent } from '../../core/ui/info.component';
 import { TermComponent } from '../../core/glossary/term.component';
-import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
+import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { ptDate } from '../votes/vote-receipts';
-import { LIST_PAGE } from '../../core/list-page';
+import { LIST_PAGE } from '../../core/site/list-page';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 
 /** "2 193": the site's grouping (pt-PT leaves four digits ungrouped). */

@@ -2,12 +2,12 @@ import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
-import { DerivedService } from '../../core/derived.service';
-import { FollowService } from '../../core/follow.service';
+import { DerivedService } from '../../core/data/derived.service';
+import { FollowService } from '../../core/reader/follow.service';
 import { Municipio, MunicipioMetric } from '../../core/models/derived.models';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { InfoComponent } from '../../core/info.component';
+import { InfoComponent } from '../../core/ui/info.component';
 import { dec, nf } from '../barometro/barometro.util';
 import { eurS } from '../financas/fin-format';
 

@@ -1,10 +1,10 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AnalyticsService } from '../../core/analytics.service';
-import { freshDeck, newSince } from '../../core/deck-rules';
+import { AnalyticsService } from '../../core/site/analytics.service';
+import { freshDeck, newSince } from '../../core/reader/deck-rules';
 import { Position, Vote } from '../../core/models/vote.models';
-import { partyColor } from '../../core/party-colors';
-import { RegistoService } from '../../core/registo.service';
+import { partyColor } from '../../core/site/party-colors';
+import { RegistoService } from '../../core/reader/registo.service';
 import { ptDate } from '../votes/vote-receipts';
 
 /** The three answers the card offers; the official file's other marks (X, M) are never a party's choice to match. */

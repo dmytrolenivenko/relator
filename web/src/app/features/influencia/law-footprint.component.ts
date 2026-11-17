@@ -1,11 +1,11 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { InfluenceService } from '../../core/influence.service';
-import { InfoComponent } from '../../core/info.component';
+import { InfluenceService } from '../../core/data/influence.service';
+import { InfoComponent } from '../../core/ui/info.component';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { partyColor } from '../../core/party-colors';
+import { partyColor } from '../../core/site/party-colors';
 import { LawVote } from '../../core/models/influence.models';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { consultationState } from './laws';

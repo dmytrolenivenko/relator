@@ -1,11 +1,11 @@
 import { Component, computed, input } from '@angular/core';
-import { SECTIONS } from '../../core/sections';
+import { SECTIONS } from '../../core/site/sections';
 
 type Tab = 'partidos' | 'deputados' | 'votacoes' | 'iniciativas';
 
 /**
  * The title of a Parlamento screen. Moving between Partidos, Deputados, Votações and Iniciativas is the card strip above it
- * (core/section-nav.component.ts, in the app shell), which also carries the shared filters between the two lists.
+ * (core/ui/section-nav.component.ts, in the app shell), which also carries the shared filters between the two lists.
  */
 @Component({
   selector: 'vp-parliament-tabs',

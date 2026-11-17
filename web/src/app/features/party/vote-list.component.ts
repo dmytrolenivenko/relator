@@ -5,7 +5,7 @@ import { SourceRef } from '../../core/models/party.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VoteCardComponent } from '../votes/vote-card.component';
-import { LIST_PAGE } from '../../core/list-page';
+import { LIST_PAGE } from '../../core/site/list-page';
 
 const PAGE = LIST_PAGE;
 

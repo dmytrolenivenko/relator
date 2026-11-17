@@ -5,7 +5,7 @@ word for word and the PDF page. Output: one file per party in `tools/frozen/prog
 change after an election, so this runs **by hand, once per election**, not in the daily pipeline (`tools/run.mjs`
 replaces `web/public/data/` on every run and would delete anything it did not write).
 
-Done: **IL** (629 proposals), **PCP** (605), **PAN** (1,304), **PS** (1,392), **L** (1,712), **BE** (884), **CH** (991), **AD** (1,217; PSD + CDS-PP), 2026-11-13/14. All eight files done. JPP has no national programme. Where each PDF comes from: `sources.json`.
+Done: **IL** (629 proposals), **PCP** (605), **PAN** (1,304), **PS** (1,392), **L** (1,712), **BE** (884), **CH** (991), **AD** (1,217; PSD + CDS-PP), 2026-11-13/14. All eight files done. JPP has no national programme. **ADN** (302, 2026-11-17) is a ninth file: it won no seat in 2025 (1.29%), so it is frozen for other features and `game-cards.mjs` leaves it out (`NOT_IN_GAMES`). The 11 parties that ran in 2025 without a seat are the rest of the picture; only ADN has been done. Where each PDF comes from: `sources.json`.
 
 ## What readers see (rule)
 The quote is the text a page shows: the party's words, word for word, with «pág. N» linking to `#page=N` of the PDF.
@@ -16,7 +16,9 @@ review about 85% are fully faithful (IL: 12 of 80 sampled were not), while the q
 ## Steps (per party; workdir = .tmp-programas/work/<PARTY>)
 1. **Source.** Download the PDF from the party's own site (or an archived copy of it, e.g. web.archive.org) and record it
    in `sources.json`. A copy on another site can be a different revision (Livre's differed by one word).
-2. **Segments.** `node tools/programas/segment.mjs <PARTY> <pdf> <workdir>` (run `npm install` in this folder once;
+2. **Segments.** A bullet item gets a `lead` (the paragraph before its list) only when that paragraph ends with a colon; a
+   programme of bullets under section headings (ADN) otherwise gave each item a slogan or a page footer as its lead.
+   `node tools/programas/segment.mjs <PARTY> <pdf> <workdir>` (run `npm install` in this folder once;
    needs `pdftotext`, which ships with Git for Windows). pdf.js gives each piece of text with position and font size:
    headings are lines clearly bigger than the body; running headers repeat on ≥30% of pages; **columns** are found per
    page from where text starts (1, 2 or 3); the **reading order** of a multi-column page is the PDF's own or by position,
@@ -39,7 +41,7 @@ review about 85% are fully faithful (IL: 12 of 80 sampled were not), while the q
    frozen file → `web/public/programas/ideias-frases.json`, the quote cards of «Diz e faz» (`CARD_RULES` in the script, pinned by
    `tools/test/game-cards.test.mjs`): the party's quote word for word, 8 to 35 words, naming no party, its own or another's (capitalised name or code;
    «livre» and «chega» as everyday words do not count), a quote that starts mid-list flagged `cont` so the card shows «…» before it, one theme
-   per phrase (a two-theme one goes to the theme the party has fewer in). It prints cards per party and theme. **«Diz e faz» quote rules (16 Nov 2026, plan «Máscaras Fora» §10.1; `playBlock`, each pinned in `game-cards.test.mjs`):** a card that may be dealt in a duel carries `play: 1`: a whole sentence (not `cont`), 8 to 22 words, none that needs its paragraph (`NEEDS_PARAGRAPH`: «Estes», «Esta medida», «Os mesmos», «Para isso», «Neste sentido», a bare connective or preposition, a relative pronoun, a loose gerund, a year at the start, a modal that points back («Poderá ponderar-se…»), «acima referido»), no PDF hyphen (`pdfHyphen`: «propi-», «maus- -tratos»), two measures not run together (`runsOn`), not cut short (`danglingEnd`). **Rule B:** a list item (`cont: 1`, starts in lowercase) is dealable too when `listItemOpens` says it stands alone (article, indefinite, infinitive or deverbal noun first; no connective, preposition, gerund or demonstrative first; no «respetivo/deste/mesmo/seu/sua/-lhe» inside, `listPointsBack`) and it passes every other rule above, ending on an adverb in -mente included; it carries `play: 1, list: 1` and the card keeps its «…»; its text is never edited. **Rule D:** `themes[]` in the file carries `min` (dealable quotes of the thinnest candidacy), `playing` (candidacies with at least `PLAY_MIN_PER_THEME` = 6), `sitsOut` (the ones with fewer) and `offered` (`playing` ≥ `PLAY_MIN_CANDIDACIES` = 5): a thin candidacy sits out that theme's duels without losing for it (the game's `pickDuels` rings only those that play). Only offered themes are on the game's cover. The same hyphen (`pdfHyphen`, a letter, a hyphen and a space: «nº- 73-A» too) and run-on rules also drop the card from the file (`broken`). 16 Nov 2026: 4,079 of 7,506 cards are dealable (769 list items), 13 of 14 themes offered (not Defesa, 4 playing); the PCP, whose programme is lists, now keeps 270 (88 before) and sits out only Reforma do Estado. 7,751 cards on 14 Nov 2026,
+   per phrase (a two-theme one goes to the theme the party has fewer in). It prints cards per party and theme. **«Diz e faz» quote rules (16 Nov 2026, plan «Máscaras Fora» §10.1; `playBlock`, each pinned in `game-cards.test.mjs`):** a card that may be dealt in a duel carries `play: 1`: a whole sentence (not `cont`), 8 to 22 words, none that needs its paragraph (`NEEDS_PARAGRAPH`: «Estes», «Esta medida», «Os mesmos», «Para isso», «Neste sentido», a bare connective or preposition, a relative pronoun, a loose gerund, a year at the start, a modal that points back («Poderá ponderar-se…»), «acima referido»), no PDF hyphen (`pdfHyphen`: «propi-», «maus- -tratos»), two measures not run together (`runsOn`), not cut short (`danglingEnd`). **Rule B:** a list item (`cont: 1`, starts in lowercase) is dealable too when `listItemOpens` says it stands alone (article, indefinite, infinitive or deverbal noun first; no connective, preposition, gerund or demonstrative first; no «respetivo/deste/mesmo/seu/sua/-lhe» inside, `listPointsBack`) and it passes every other rule above, ending on an adverb in -mente included; it carries `play: 1, list: 1` and the card shows its first letter capitalised (display only, `vota-tu-diz.ts` `qt`; no «…»); its stored text is never edited. **Rule D:** `themes[]` in the file carries `min` (dealable quotes of the thinnest candidacy), `playing` (candidacies with at least `PLAY_MIN_PER_THEME` = 6), `sitsOut` (the ones with fewer) and `offered` (`playing` ≥ `PLAY_MIN_CANDIDACIES` = 5): a thin candidacy sits out that theme's duels without losing for it (the game's `pickDuels` rings only those that play). Only offered themes are on the game's cover. The same hyphen (`pdfHyphen`, a letter, a hyphen and a space: «nº- 73-A» too) and run-on rules also drop the card from the file (`broken`). 16 Nov 2026: 4,079 of 7,506 cards are dealable (769 list items), 13 of 14 themes offered (not Defesa, 4 playing); the PCP, whose programme is lists, now keeps 270 (88 before) and sits out only Reforma do Estado. 7,751 cards on 14 Nov 2026,
    at least 6 per party and theme (14 game themes: «Infraestruturas e habitação» splits into Habitação, by housing words, and Transportes e infraestruturas). Words split by the PDF extraction («pú-blicos»: its halves joined are a word written elsewhere, the hyphenated form is not) and phrases with an unclosed bracket or quote are dropped. Not in `run.mjs` (a programme does not change after an election).
 
 ## Results so far
@@ -53,12 +55,13 @@ review about 85% are fully faithful (IL: 12 of 80 sampled were not), while the q
 | BE | 884 | 94.1%, kappa 0.88 | 3 of 40 |
 | CH | 991 | 86.7%, kappa 0.73 | 3 of 40 |
 | AD | 1,217 | 91.7%, kappa 0.75 | 2 of 40 |
+| ADN | 302 | 97.2%, kappa 0.94 | 1 of 40 (after the fix pass; 1 of 40 in the first sample too) |
 
 The counts are not comparable between parties as a measure of anything: PAN writes in lists of short measures, IL in
 paragraphs. Never show them as «who proposes more».
 
 ## Sub-themes
-The 13 sub-themes of `web/src/app/core/themes.ts` (`THEME_SUBS`, one per parliamentary committee), plus `sem-tema`. So a
+The 13 sub-themes of `web/src/app/core/site/themes.ts` (`THEME_SUBS`, one per parliamentary committee), plus `sem-tema`. So a
 proposal lands on the same `/tema/:key` as that committee's bills, votes and budget.
 
 ## Cost (IL, 139 pages, ~63,000 words)

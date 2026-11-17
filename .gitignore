@@ -51,3 +51,6 @@ tools/explicacoes-gemini/.cache/
 # Marks of the weekly slow sources ("fetched this week"), kept by the CI cache: tools/lib/weekly.mjs
 .weekly/
 .weekly-pending/
+
+# Vota tu explanations run (tools/explicacoes-votatu/queue.cjs): PDFs, text, drafts, state. Rebuilt by `node queue.cjs prep`
+tools/explicacoes-votatu/run/

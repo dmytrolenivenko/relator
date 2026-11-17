@@ -1,11 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { BudgetService } from '../../core/budget.service';
-import { InfluenceService } from '../../core/influence.service';
-import { pageTitle } from '../../core/page-title';
-import { THEMES } from '../../core/themes';
-import { VotesService } from '../../core/votes.service';
+import { BudgetService } from '../../core/data/budget.service';
+import { InfluenceService } from '../../core/data/influence.service';
+import { pageTitle } from '../../core/site/page-title';
+import { THEMES } from '../../core/site/themes';
+import { VotesService } from '../../core/data/votes.service';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { eurS } from '../financas/fin-format';
 import { nf, todayIso } from '../influencia/influencia.util';

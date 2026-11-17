@@ -5,7 +5,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { VoteBarComponent } from './vote-bar.component';
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { StageLineComponent } from '../../shared/stage-line.component';
-import { ThemeChipComponent } from '../../core/theme-chip.component';
+import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
 import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItems } from './vote-receipts';
 
 /**
@@ -27,7 +27,7 @@ import { NO_THEME, POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItem
       <!-- Phones: who proposed it takes the place of the number (the vote's page has the number). -->
       <span class="by">Proposto por {{ authorText(v) }}</span>
       @if (themeDot()) {
-        <!-- One label for every list (core/theme-chip.component.ts): the theme as a door to its page, the committee beside it. -->
+        <!-- One label for every list (core/ui/theme-chip.component.ts): the theme as a door to its page, the committee beside it. -->
         <vp-theme-chip [committee]="v.theme.name" [ended]="!!v.stage?.end" />
       } @else { <span class="th">{{ v.theme.name ?? noTheme }}</span> }
     </div>

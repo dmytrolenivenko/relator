@@ -393,7 +393,7 @@ export function balancedDeck(env: DeckEnv, pool: Law[], n: number, isMine: (l: L
   return out;
 }
 
-/** What the Funil's deck needs from the app: the pool, and the theme rules of core/themes.ts as closures. */
+/** What the Funil's deck needs from the app: the pool, and the theme rules of core/site/themes.ts as closures. */
 export interface FunnelEnv extends DeckEnv { all: readonly Law[]; lifeRank: (life: string[], l: Law) => number; inPick: (pick: string, l: Law) => boolean; inPicks: (picks: string[], l: Law) => boolean }
 
 /** The Funil's cards: your themes take turns, alternating rejected / approved, no two laws of one committee voted the same day, each pick the most balancing of its tier. `themes` are pick keys. */

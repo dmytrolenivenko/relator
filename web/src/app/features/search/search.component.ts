@@ -2,16 +2,16 @@ import { AfterViewInit, Component, ElementRef, computed, effect, inject, signal,
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { filter, switchMap, take } from 'rxjs';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AnalyticsService, NO_RESULT } from '../../core/analytics.service';
-import { DeputiesService } from '../../core/deputies.service';
-import { DerivedService } from '../../core/derived.service';
-import { normaliseName } from '../../core/entity-name';
-import { PartiesService } from '../../core/parties.service';
-import { fold } from '../../core/text';
-import { InfluenceService } from '../../core/influence.service';
+import { AnalyticsService, NO_RESULT } from '../../core/site/analytics.service';
+import { DeputiesService } from '../../core/data/deputies.service';
+import { DerivedService } from '../../core/data/derived.service';
+import { normaliseName } from '../../core/util/entity-name';
+import { PartiesService } from '../../core/data/parties.service';
+import { fold } from '../../core/util/text';
+import { InfluenceService } from '../../core/data/influence.service';
 import { Law, inForce, lawsOf } from '../influencia/laws';
 import { todayIso } from '../influencia/influencia.util';
-import { VotesService } from '../../core/votes.service';
+import { VotesService } from '../../core/data/votes.service';
 import { ptDate } from '../votes/vote-receipts';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { OpenRowDirective } from '../../shared/open-row.directive';
@@ -19,7 +19,7 @@ import { ListRow } from '../../shared/list-row/list-row';
 import { voteRow } from '../votes/vote-row';
 import { lawRow } from '../influencia/law-row';
 import { Vote } from '../../core/models/vote.models';
-import { NO_THEME_FILTER, THEMES, THEME_SUBS, ThemeFilter, committeeCode, matchesCommitteeName, matchesMinistry, ministryArea, readThemeFilter, subOfCommittee, themeFilterOn, themeFilterParams } from '../../core/themes';
+import { NO_THEME_FILTER, THEMES, THEME_SUBS, ThemeFilter, committeeCode, matchesCommitteeName, matchesMinistry, ministryArea, readThemeFilter, subOfCommittee, themeFilterOn, themeFilterParams } from '../../core/site/themes';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
 /** The theme picker's keys an item counts under ('social', 'social:saude'), from its sub-theme. */

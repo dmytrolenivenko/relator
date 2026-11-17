@@ -6,7 +6,7 @@
  * invented pages. Every text is copied word for word; every number comes from a fixed rule; anything the
  * rules cannot read throws, and the step then publishes nothing (the site keeps the last good file).
  *
- * Plan: docs/notas/plano-primeira-vez.md
+ * Plan: docs/arquivo/plano-primeira-vez.md
  */
 import { decode, assertDecoded } from './official.mjs';
 import {

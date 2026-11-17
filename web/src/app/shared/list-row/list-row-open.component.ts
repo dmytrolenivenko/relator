@@ -3,14 +3,14 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
-import { ResumosService } from '../../core/resumos.service';
-import { PercursoService } from '../../core/percurso.service';
-import { routeSteps, stepWindow } from '../../core/percurso-steps';
+import { ResumosService } from '../../core/data/resumos.service';
+import { PercursoService } from '../../core/data/percurso.service';
+import { routeSteps, stepWindow } from '../../core/util/percurso-steps';
 import { resumoSentences } from '../../features/initiatives/resumo.component';
 import { VoteBarComponent } from '../../features/votes/vote-bar.component';
 import { ptDate, sinceText } from '../../features/votes/vote-receipts';
 import { Stage } from '../../core/models/activity.models';
-import { partyColor } from '../../core/party-colors';
+import { partyColor } from '../../core/site/party-colors';
 import { ListRow } from './list-row';
 
 /**

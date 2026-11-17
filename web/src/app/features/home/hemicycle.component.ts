@@ -3,12 +3,12 @@ import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { PartiesFile, Party, SourceRef } from '../../core/models/party.models';
-import { PartiesService } from '../../core/parties.service';
+import { PartiesService } from '../../core/data/parties.service';
 import { BIO_URL, GROUPS_URL } from '../../core/provenance/party-receipts';
 import { ReceiptItem, sourceKey } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { InfoComponent } from '../../core/info.component';
-import { PARTY_COLOR_RULE, partyColor } from '../../core/party-colors';
+import { InfoComponent } from '../../core/ui/info.component';
+import { PARTY_COLOR_RULE, partyColor } from '../../core/site/party-colors';
 import { ptDate } from '../votes/vote-receipts';
 import { CX, CY, R0, SEAT_R, spotsFor } from './hemicycle-geometry';
 

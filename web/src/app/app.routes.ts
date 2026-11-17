@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Params, Route, Router, Routes } from '@angular/router';
-import { THEMES } from './core/themes';
-import { THEME_SCREENS } from './core/theme-route';
+import { THEMES } from './core/site/themes';
+import { THEME_SCREENS } from './core/site/theme-route';
 
 /** A Contratos list (?lista=, the first is the default), keeping the old address's own choices; `fragment` scrolls to the list. */
 const contratos = (lista: string, queryParams: Params, fragment?: string) =>
@@ -12,7 +12,7 @@ const knownTheme: CanActivateFn = route => THEMES.some(t => t.key === route.para
 
 /**
  * Inside a theme (docs/design.md §6.6) each screen opens at /tema/:key/<screen> with the theme fixed by the path: the SAME component
- * and data as its plain address (the screen reads the theme from the :key param, core/theme-route.ts). Built from the plain routes so
+ * and data as its plain address (the screen reads the theme from the :key param, core/site/theme-route.ts). Built from the plain routes so
  * the two never drift apart; placed before the catch-all.
  */
 function withThemes(all: Routes): Routes {
@@ -119,7 +119,7 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/budget/budget.component').then(m => m.BudgetComponent),
     title: 'Relator.pt · Orçamento do Estado'
   },
-  // Finanças (was Dinheiro): four screens, Orçamento · Contratos · Concorrência · Oportunidades (core/sections.ts).
+  // Finanças (was Dinheiro): four screens, Orçamento · Contratos · Concorrência · Oportunidades (core/site/sections.ts).
   {
     path: 'financas',
     loadComponent: () => import('./features/financas/financas.component').then(m => m.FinancasComponent),
@@ -197,7 +197,7 @@ export const routes: Routes = withThemes([
     loadComponent: () => import('./features/follow/follow.component').then(m => m.FollowComponent),
     title: 'Relator.pt · Seguir'
   },
-  // Influência: the section's landing page, its three screens (core/sections.ts) and the lobbying law's page. Audiências and
+  // Influência: the section's landing page, its three screens (core/site/sections.ts) and the lobbying law's page. Audiências and
   // Audições are two tabs of one screen; /pareceres and /consultas became views of Leis, their addresses kept as redirects.
   {
     path: 'influencia',

@@ -2,13 +2,13 @@ import { BudgetFile } from '../../core/models/budget.models';
 import { TutelasFile } from '../../core/models/derived.models';
 import { Hearing, HearingGroup, InfluenceFile } from '../../core/models/influence.models';
 import { Vote, VotesFile } from '../../core/models/vote.models';
-import { AREA_MINISTRIES, ThemeFilter, areaColor, committeeCode, filterAreas, filterCommittees } from '../../core/themes';
+import { AREA_MINISTRIES, ThemeFilter, areaColor, committeeCode, filterAreas, filterCommittees } from '../../core/site/themes';
 import { AREA_SHORT } from '../financas/fin-format';
 
 /**
  * What a theme page and the Temas landing show for one theme or one sub-theme (docs/design.md §6.5 "A theme page", §6.6), counted
  * in the browser from the files the screens already load: votes.json, influencia.json, budget.json and derived/tutelas.json. The join
- * is the one rule of core/themes.ts: a vote, an opinion or a hearing through its competent committee, the budget through the
+ * is the one rule of core/site/themes.ts: a vote, an opinion or a hearing through its competent committee, the budget through the
  * theme's COFOG areas, the contracts through the ministries of those areas (AREA_MINISTRIES). Nothing is guessed: a sub-theme with
  * no area of its own has no budget and no ministry (empty lists), and the page says so.
  */

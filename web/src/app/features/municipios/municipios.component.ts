@@ -2,13 +2,13 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { DerivedService } from '../../core/derived.service';
+import { DerivedService } from '../../core/data/derived.service';
 import { Municipio } from '../../core/models/derived.models';
-import { noIndex } from '../../core/page-title';
-import { InfoComponent } from '../../core/info.component';
-import { AnalyticsService } from '../../core/analytics.service';
-import { downloadCsv } from '../../core/csv';
-import { fold } from '../../core/text';
+import { noIndex } from '../../core/site/page-title';
+import { InfoComponent } from '../../core/ui/info.component';
+import { AnalyticsService } from '../../core/site/analytics.service';
+import { downloadCsv } from '../../core/util/csv';
+import { fold } from '../../core/util/text';
 import { eurM, nf } from '../barometro/barometro.util';
 import { eurS } from '../financas/fin-format';
 import { CONTRATOS_TABS, FinHeadComponent } from '../financas/fin-head.component';
@@ -18,7 +18,7 @@ import { BarItem, BarsComponent } from '../../shared/viz/bars.component';
 import { SwitchComponent } from '../../shared/switch.component';
 import { MunicipioInlineComponent } from './municipio-inline.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
-import { LIST_PAGE } from '../../core/list-page';
+import { LIST_PAGE } from '../../core/site/list-page';
 import { ThemePickComponent } from '../../shared/theme-pick.component';
 import { OrowComponent, OrowNameComponent } from '../../shared/orow/orow.component';
 

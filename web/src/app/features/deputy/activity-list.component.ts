@@ -1,15 +1,15 @@
 import { Component, computed, effect, input, output, signal, untracked } from '@angular/core';
-import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, themeFilterOn } from '../../core/themes';
+import { NO_THEME_FILTER, ThemeFilter, committeeCode, matchesCommitteeName, themeFilterOn } from '../../core/site/themes';
 import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
-import { fold } from '../../core/text';
+import { fold } from '../../core/util/text';
 import { SourceRef } from '../../core/models/party.models';
 import { VoteSummaryData } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { VoteSummaryComponent } from '../party/vote-summary.component';
-import { ClampDirective } from '../../core/clamp.directive';
+import { ClampDirective } from '../../core/ui/clamp.directive';
 import { RouterLink } from '@angular/router';
-import { LIST_PAGE } from '../../core/list-page';
+import { LIST_PAGE } from '../../core/site/list-page';
 
 const PAGE = LIST_PAGE;
 /** The year, as one more group of the filter menu. */

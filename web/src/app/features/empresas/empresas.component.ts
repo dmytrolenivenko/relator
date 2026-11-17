@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { AnalyticsService } from '../../core/analytics.service';
+import { AnalyticsService } from '../../core/site/analytics.service';
 import { PRIVACY_CONTACT } from '../privacy/privacy.contact';
 
 /**

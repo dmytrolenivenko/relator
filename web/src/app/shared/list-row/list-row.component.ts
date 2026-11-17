@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OrgChipComponent } from '../../core/org-chip.component';
-import { ThemeChipComponent } from '../../core/theme-chip.component';
+import { OrgChipComponent } from '../../core/ui/org-chip.component';
+import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
 import { VoteBarComponent } from '../../features/votes/vote-bar.component';
 import { ptDate } from '../../features/votes/vote-receipts';
 import { ListRow, cutTitle, rowToggles } from './list-row';

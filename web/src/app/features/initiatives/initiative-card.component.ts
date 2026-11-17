@@ -8,7 +8,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
 import { CopyLinkComponent } from '../../shared/copy-link.component';
 import { StageLineComponent } from '../../shared/stage-line.component';
 import { VoteSummaryComponent } from '../party/vote-summary.component';
-import { ThemeChipComponent } from '../../core/theme-chip.component';
+import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
 import { NO_THEME, ptDate, ptDateIn, stageItem, voteItems } from '../votes/vote-receipts';
 import { authorLine, authorText } from '../party/initiative-authors';
 
@@ -31,7 +31,7 @@ import { authorLine, authorText } from '../party/initiative-authors';
       <!-- Phones: who proposed it takes the place of the number (the initiative's page has the number). -->
       @if (showAuthors()) { <span class="by">{{ authors(i.authors) }}</span> }
       @if (themeDot() && theme() !== undefined) {
-        <!-- One label for every list (core/theme-chip.component.ts): the theme as a door to its page, the committee beside it. -->
+        <!-- One label for every list (core/ui/theme-chip.component.ts): the theme as a door to its page, the committee beside it. -->
         <vp-theme-chip [committee]="theme()" [ended]="!!i.stage?.end" />
       } @else if (themeName()) { <span class="th">{{ themeName() }}</span> }
     </div>

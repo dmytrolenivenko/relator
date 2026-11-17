@@ -7,9 +7,9 @@ Nothing is lost when tokens run out. Progress lives in files, not in the chat.
 - **Do not ask the user anything.** Every decision you need is below. If something is not covered, pick the safest option, note it in `run/NOTES.md`, and carry on.
 - **Start working immediately** with "The session loop" below. The user has already approved this whole job, subscription mode, Sonnet sub-agents. There is no API in this plan, so there is no API money to ask about.
 - **Setup, once per session, silently:**
-  1. `cd c:\repos\relator`. Switch to the branch `explicacoes` (`git checkout explicacoes`, or `git checkout -b explicacoes` if it does not exist yet). Plain checkout, **never a worktree**. Do not commit, merge or push anything. `.resumos-fix` is git-ignored anyway.
+  1. `cd c:\repos\relator`. Switch to the branch `explicacoes` (`git checkout explicacoes`, or `git checkout -b explicacoes` if it does not exist yet). Plain checkout, **never a worktree**. Do not commit, merge or push anything. `tools\explicacoes-votatu\run\` is git-ignored anyway.
   2. All sub-agents use `model: sonnet`, `effort: medium`. **Never Opus.** (If this session itself is not on Sonnet, carry on anyway: only the sub-agents matter.)
-  3. `cd .resumos-fix\run` and start the loop.
+  3. `cd tools\explicacoes-votatu` and start the loop. On a fresh machine (or after a clean-up) run `node queue.cjs prep` once first: it downloads the PDFs and rebuilds `run\`.
 - If `queue.cjs` fails on its first real run (`ingest`, `status`, `next` were never run before), fix the bug yourself, test it with `status`/`ingest` only (they cost no tokens), then continue. Do not spawn agents against broken code.
 - Run until a usage limit, the end of the queue, or a stop condition below. A limit is not an error: finish the cleanup (`ingest`, backup), say where it stopped in one line, and end.
 - Keep the user informed with one short line after every wave, never a question.
@@ -22,16 +22,16 @@ Nothing is lost when tokens run out. Progress lives in files, not in the chat.
 - **Nothing is spent unless you start a session.** There is no API and no loop. Only Sonnet sub-agents run, and only while you tell Claude to work.
 
 ## Scope (already decided)
-525 laws in the Vota tu pool. 514 get an explanation (6 sections plus the card text). 11 are over 100 pages and stay **title-only**. Briefs: `explain-pilot/BRIEF-writer-v5.md`, `BRIEF-checker-v2.md`, `BRIEF-fix-v5.md`. Do not re-open the format decisions in `docs/ToDo/continue-laws-interpretation.md` §2 and §4.
+525 laws in the Vota tu pool. 514 get an explanation (6 sections plus the card text). 11 are over 100 pages and stay **title-only**. Briefs (in `tools/explicacoes-gemini/briefs/`): `BRIEF-writer-v5.md`, `BRIEF-checker-v2.md`, `BRIEF-fix-v5.md`. Do not re-open the format decisions in `docs/ToDo/continue-laws-interpretation.md` §2 and §4.
 
-## Current state (2026-11-14)
-- `prep` has been run: the 514 PDFs are in `run/pdf/` and their text is in `run/txt/`, 0 errors. Laws whose text has glued numbers are flagged and sent in PDF mode.
-- Laws 377218 and 315163 are pre-seeded as `publish` from the pilot.
+## Current state (2026-11-17)
+- Nothing written yet. The script now lives in `tools/explicacoes-votatu/queue.cjs` (tracked in git). Its work folder `run/` is git-ignored and **empty**: run `node queue.cjs prep` first (downloads the 514 PDFs, extracts text; laws whose text has glued numbers are flagged and sent in PDF mode).
+- `prep` seeds laws 377218 and 315163 as `publish` from `tools/explicacoes-gemini/ready/`.
 - **`ingest`, `next`, `status` and `export` have never been run yet.** Their first run is the real test of the code. If one fails, fix `queue.cjs` before spending any agents.
 - The v5 briefs have never been run on a law either.
 
 ## The session loop (Claude does this; the user only says go)
-Work in `c:\repos\relator\.resumos-fix\run`.
+Work in `c:\repos\relator\tools\explicacoes-votatu`.
 
 1. `node queue.cjs ingest`, then `node queue.cjs status`. Always do this first. It collects any files a cut-off session left behind.
 2. `node queue.cjs next --count 3`. It prints up to 3 batches. Each is a ready prompt with exact file paths.
@@ -72,10 +72,9 @@ Work in `c:\repos\relator\.resumos-fix\run`.
 | Session died mid-wave | Start again with the paste prompt. Step 1 picks up whatever was written. |
 | A PDF-mode law keeps failing | It stops after 3 tries and goes to `review (stuck)`. The user decides. |
 
-## Backup (the `.resumos-fix` folder is git-ignored, so this is the only copy)
+## Backup (`run\` is git-ignored, so this is the only copy of the work)
 At the end of EVERY session, automatically, copy to `c:\repos\EngineeringVault\vault\Relator\explicacoes-backup\`:
-- `run\` without `pdf\` and `txt\` (they can be rebuilt with `prep`),
-- the three v5 briefs in `explain-pilot\`,
+- `tools\explicacoes-votatu\run\` without `pdf\` and `txt\` (they can be rebuilt with `prep`),
 - `docs/ToDo/` (RUN-PLAN-explicacoes.md and continue-laws-interpretation.md are tracked there; copy anyway).
 
 Use `robocopy <src> <dst> /E /XD pdf txt` (exit codes 0–7 are success). Copy files only. Do not commit anything in the vault.

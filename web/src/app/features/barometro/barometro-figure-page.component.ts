@@ -1,8 +1,8 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { DerivedService } from '../../core/derived.service';
-import { pageTitle } from '../../core/page-title';
+import { DerivedService } from '../../core/data/derived.service';
+import { pageTitle } from '../../core/site/page-title';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
 import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';

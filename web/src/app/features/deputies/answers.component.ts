@@ -1,12 +1,12 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { DeputyActivityService } from '../../core/deputy-activity.service';
-import { InfoComponent } from '../../core/info.component';
+import { DeputyActivityService } from '../../core/data/deputy-activity.service';
+import { InfoComponent } from '../../core/ui/info.component';
 import { RecipientAnswers } from '../../core/models/deputy-activity.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { fold } from '../../core/text';
-import { LIST_PAGE } from '../../core/list-page';
+import { fold } from '../../core/util/text';
+import { LIST_PAGE } from '../../core/site/list-page';
 import { SwitchComponent } from '../../shared/switch.component';
 import { ptDate } from '../votes/vote-receipts';
 

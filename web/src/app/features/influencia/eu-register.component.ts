@@ -1,21 +1,21 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { InfluenceService } from '../../core/influence.service';
-import { InfoComponent } from '../../core/info.component';
+import { InfluenceService } from '../../core/data/influence.service';
+import { InfoComponent } from '../../core/ui/info.component';
 import { EuRegistrant } from '../../core/models/influence.models';
-import { pageTitle } from '../../core/page-title';
+import { pageTitle } from '../../core/site/page-title';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
 import { FinHeadComponent } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { fold } from '../../core/text';
+import { fold } from '../../core/util/text';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { LobbyNoteComponent } from './lobby-note.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { ThemePickComponent } from '../../shared/theme-pick.component';
-import { ORG_TYPE_RULE, euType, orgColor, orgTypeKey } from '../../core/org-types';
+import { ORG_TYPE_RULE, euType, orgColor, orgTypeKey } from '../../core/site/org-types';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { OpenRowDirective } from '../../shared/open-row.directive';
 import { euRow } from './eu-row';
@@ -125,7 +125,7 @@ import { SwitchComponent } from '../../shared/switch.component';
   styleUrls: ['./influencia-list.css'],
   styles: `
     .filter-bar .theme-field { flex: 0 1 260px; align-self: flex-start; }
-    /* The type of organisation (core/org-types.ts): the bars' fill, the chip of each row, the key under the chart. */
+    /* The type of organisation (core/site/org-types.ts): the bars' fill, the chip of each row, the key under the chart. */
     .wk-tile.on { border-color: var(--green); background: var(--green-soft); }
     .cat-bars { margin-top: 12px; }
     .cat-bars .hbar-label { display: flex; align-items: center; gap: 8px; }

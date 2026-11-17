@@ -1,5 +1,5 @@
 import { Component, DestroyRef, ElementRef, computed, effect, inject, input, output, signal, viewChild } from '@angular/core';
-import { IconComponent } from '../core/icon.component';
+import { IconComponent } from '../core/ui/icon.component';
 import { PickOption } from './pick.component';
 
 /** Up to this many short choices (no counts) are a segmented control on a phone; more, or longer, open a sheet. */

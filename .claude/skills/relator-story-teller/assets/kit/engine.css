@@ -1,0 +1,129 @@
+/* "Como funciona o Parlamento" · shared look for the three parts (1 partidos · 2 Primeiro-Ministro · 3 lei).
+   Colours: web/src/styles.css. Party colours are fictional and differ from core/party-colors.ts.
+   --bgc is tweened by the timeline per phase: body background and the caption halo follow it. */
+:root{ --bgc:#FFFFFF; --ink:#1C2621; --muted:#56625B; --line:#DDE2DE; --green:#046A38; --red:#DA291C; --yellow:#FFD500;
+  --f:#2E8540; --c:#C0392B; --sans:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bgc);color:var(--ink);font-family:var(--sans);-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+.stage{position:fixed;inset:0;overflow:hidden}
+.stage svg{width:100%;height:100%;display:block;overflow:visible} /* the stage clips; the svg box does not: when the answer panel lifts the stage, art under its bottom edge was cut in a straight line */
+.spacer{height:calc(var(--h) * var(--pace, 1))}
+
+/* top bar: back to the index + which part / phase */
+.strip{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 28px));z-index:5;text-align:center}
+.strip .lab{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.strip .lab b{color:var(--ink)}
+.strip .dots{display:flex;gap:5px;justify-content:center;margin-top:6px;align-items:center}
+.strip .dots i{width:7px;height:7px;border-radius:50%;background:rgba(28,38,33,.16);transition:all .35s}
+.strip .dots i.done{background:rgba(4,106,56,.55)}
+.strip .dots i.on{width:22px;border-radius:4px;background:var(--green)}
+.home{position:fixed;top:6px;left:8px;z-index:6;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:800;color:var(--muted);font-size:18px}
+.home:active{background:rgba(28,38,33,.08)}
+
+/* captions */
+.caps{position:fixed;top:56px;left:50%;transform:translateX(-50%);width:min(380px,calc(100vw - 32px));z-index:4;text-align:center;pointer-events:none}
+.cap{position:absolute;left:0;right:0;top:0;font-size:27px;line-height:1.12;font-weight:800;letter-spacing:-.6px;opacity:0;
+  text-shadow:0 0 14px var(--bgc),0 0 6px var(--bgc),0 0 2px var(--bgc)}
+.cap small{display:block;font-size:15px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.3}
+.cap .g{color:var(--green)} .cap .r{color:var(--red)} .cap .n{color:#7D8781}
+.fonte{pointer-events:auto;display:inline-block;border:1px solid var(--line);background:#fff;border-radius:99px;font-size:10px;font-weight:600;color:var(--muted);padding:1px 7px;vertical-align:middle;text-shadow:none}
+
+/* phase title card: small, in the caption zone, an art icon (or the phase number) beside the name. Positioned without a CSS
+   transform (left/right/margin auto), because GSAP owns its transform. */
+.pcard{position:fixed;top:54px;left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 32px);z-index:7;display:grid;grid-template-columns:auto auto;
+  column-gap:12px;align-items:center;background:#fff;border-radius:20px;padding:10px 20px 10px 10px;box-shadow:0 14px 40px rgba(28,38,33,.14);opacity:0;pointer-events:none}
+.pcard .e{grid-row:1/3;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--bgc);color:var(--green);font-size:24px;font-weight:800}
+.pcard .e svg{width:44px;height:44px;display:none;overflow:visible}.pcard .e.ic svg{display:block}.pcard .e.ic span{display:none}
+.pcard .k{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase;align-self:end}
+.pcard .n{font-size:24px;font-weight:800;letter-spacing:-.6px;line-height:1.05;align-self:start}
+/* party labels and other text inside the stage keep a halo of the page colour, so they read over seats and art */
+.stage text.lab,.stage .halo{paint-order:stroke;stroke:var(--bgc);stroke-width:3px;stroke-linejoin:round}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;pointer-events:none}
+.intro .k{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.intro h1{font-size:40px;line-height:1.02;font-weight:800;letter-spacing:-1.4px;max-width:340px;margin-top:8px}
+.intro h1 span{color:var(--green)}
+.intro p{font-size:16px;color:var(--muted);margin-top:12px;font-weight:600;max-width:300px}
+.hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font-weight:700;color:var(--muted);z-index:4;font-size:14px;text-align:center}
+.hint b{display:block;font-size:22px;animation:bob 1.2s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* taps (gates): positioned by GSAP only (xPercent/yPercent), never a CSS transform */
+.gate{position:fixed;left:50%;bottom:12px;width:min(400px,calc(100vw - 20px));z-index:6;background:#fff;border-radius:22px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.2);will-change:transform}
+.gate h3{font-size:20px;font-weight:800;letter-spacing:-.4px;text-align:center}
+.gate p{font-size:13px;color:var(--muted);text-align:center;margin-top:2px}
+.btn{border:2px solid var(--line);background:#fff;border-radius:12px;font-weight:800;font-size:15px;padding:10px}
+.btn.g{background:var(--green);border-color:var(--green);color:#fff}
+
+/* end card */
+.end{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(400px,calc(100vw - 20px));z-index:6;background:#fff;border-radius:22px;padding:16px;
+  box-shadow:0 20px 60px rgba(0,0,0,.18);text-align:center;opacity:0;pointer-events:none}
+.end.on{pointer-events:auto}
+.end .n{font-size:15px;line-height:1.4}.end .n b{font-size:21px}
+.end .row{display:flex;gap:8px;margin-top:12px}.end .row .btn{flex:1;text-decoration:none;display:block}
+.tip{position:fixed;z-index:9;max-width:290px;background:var(--ink);color:#fff;font-size:12px;line-height:1.4;padding:10px 12px;border-radius:10px;pointer-events:none;opacity:0}
+.foot{position:fixed;bottom:4px;right:8px;font-size:9px;color:var(--muted);z-index:3;transition:opacity .3s}
+body.gating .foot,body:has(.end.on) .foot{opacity:0} /* never peeks out under a tap panel or the end card */
+
+/* first paint: stage and intro appear together, after the engine drew frame 0 */
+.stage{opacity:0;transition:opacity .35s}
+html.ready .stage{opacity:1}
+/* the caption veil (engine.js sets opacity and height) */
+.veil{position:fixed;left:0;right:0;top:0;height:200px;z-index:3;pointer-events:none;opacity:0;background:linear-gradient(var(--bgc) 70%,rgba(255,255,255,0))}
+
+/* step mode (engine-core.js STEPS): the page does not scroll; one action = one step. The nav pill: bottom-right on a phone (the
+   bottom centre is art: it covered a label there), in the caption column on PC. */
+html.step,html.step body{overflow:hidden;overscroll-behavior:none;height:100%}
+html.step body{touch-action:none}
+html.step #spacers{display:none}
+html.step .gate,html.step .end{touch-action:auto}
+.stepnav{position:fixed;right:12px;bottom:20px;z-index:5;display:flex;align-items:center;gap:2px;padding:4px;border-radius:99px;
+  background:#fff;box-shadow:0 6px 22px rgba(28,38,33,.14);opacity:0;pointer-events:none;transition:opacity .3s}
+.stepnav.on{opacity:1;pointer-events:auto}
+body:has(.end.on) .stepnav,body.gating .stepnav{opacity:0;pointer-events:none}
+.stepnav button{width:44px;height:44px;border:0;border-radius:50%;background:none;display:grid;place-items:center;color:var(--ink);transition:background .15s,transform .15s}
+.stepnav button:hover{background:#F1F3F1}
+.stepnav button:active{transform:scale(.92)}
+.stepnav button:disabled{opacity:.25;cursor:default;background:none;transform:none}
+.stepnav .sn{background:var(--green);color:#fff}
+.stepnav .sn:hover{filter:brightness(1.1)}
+.stepnav .sn:disabled{background:none;color:var(--ink)}
+@media (max-width:959px),(max-aspect-ratio:5/4){ .stepnav .sc{display:none} .stepnav button{width:40px;height:40px} } /* phone: the strip says where you are */
+.stepnav .sc{min-width:58px;text-align:center;font-size:13px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.stepnav button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* PC: captions and title card in a left column, the stage on the right. Phone layout is untouched. */
+@media (min-width:960px) and (min-aspect-ratio:5/4){
+  /* the art bleeds past the viewBox: fade it in from the caption column instead of a hard cut. The top band
+     (stage y<130) is reserved for phone captions, which live in the left column here, so it is cropped to draw the art larger. */
+  /* the stage starts under the caption column and fades in across it, so floors and grounds run out softly instead of
+     stopping at a vertical seam; the art itself (centred, about 43vw wide at 1440) stays clear of the text column */
+  .stage{left:20vw;-webkit-mask-image:linear-gradient(90deg,transparent,#000 17%);mask-image:linear-gradient(90deg,transparent,#000 17%)}
+  .stage svg{height:120vh;margin-top:-20vh}
+  .veil{display:none}
+  .strip{left:5vw;transform:none;width:28vw;text-align:left;top:28px}
+  .strip .dots{justify-content:flex-start}
+  .home{top:22px;left:calc(5vw - 42px)}
+  .caps{left:5vw;transform:none;width:28vw;top:34vh;text-align:left}
+  .cap{font-size:clamp(30px,2.6vw,40px);text-shadow:none}
+  .cap small{font-size:clamp(16px,1.25vw,19px)}
+  .pcard{left:5vw;right:auto;margin:0;top:18vh}
+  .intro{right:auto;width:36vw;align-items:flex-start;text-align:left;padding-left:5vw}
+  .intro h1{font-size:clamp(40px,3.6vw,56px);max-width:none}
+  .intro p{max-width:none}
+  .hint{left:60vw}
+  .gate,.end{left:60vw}
+  .stepnav{left:5vw;right:auto;bottom:7vh}
+}
+
+/* while the page is scrolling, CSS ambient animation pauses too (see setAmbient in engine.js) */
+html.moving *{animation-play-state:paused!important}
+
+/* added by story-teller: caption underline (a key word) and the two-button tap (gates) */
+.cap .u{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-skip-ink:none}
+.duo{display:flex;gap:10px;margin-top:12px}
+.duo button{flex:1;font-size:20px;padding:14px 8px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800}
+.duo button:active,.duo button.picked{border-color:var(--ink);background:#F2F4F2}

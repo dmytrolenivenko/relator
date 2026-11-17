@@ -12,6 +12,7 @@
  *   VP_EXPL_MAX_CALLS=300    API calls per run (every attempt counts, retries and rejected answers included). The free cap is said to be about 250 a day: the run records the call at which Gemini refuses
  *   VP_EXPL_MINUTES=40       start no call after this many minutes
  *   VP_EXPL_MODEL            default gemini-3.5-flash-lite
+ *   VP_EXPL_BATCH=3          laws per call (short ones only: each ≤ 10 pages, ≤ 24 together; longer laws and PDF-fed ones go alone; 1 = batching off)
  *   VP_EXPL_ONLY=377218,...  only these law ids (a local trial)
  *
  * Usage: node tools/explicacoes.mjs [run|status|export]
@@ -21,8 +22,8 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, afterCheck, answerText, checkDraft, checkReport, needsPdf, parseJson, poolIds,
-  request, systemPrompt, tierFor, userParts, withPages, words, sectionsText
+  BATCH_MAX_LAWS, BATCH_MAX_PAGES, MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, SOLO_ABOVE_PAGES, afterCheck, answerText, batchSystemPrompt, checkDraft, checkReport,
+  needsPdf, parseJson, planBatches, poolIds, request, splitBatch, tierFor, userPartsBatch, withPages, words, sectionsText
 } from './lib/explicacoes.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -34,13 +35,25 @@ const MODEL = process.env.VP_EXPL_MODEL || DEFAULT_MODEL;
 const MAX_CALLS = Number(process.env.VP_EXPL_MAX_CALLS ?? 300);
 const DEADLINE = Date.now() + Number(process.env.VP_EXPL_MINUTES ?? 40) * 60_000;
 const CONCURRENCY = 3;
+const BATCH = Number(process.env.VP_EXPL_BATCH ?? BATCH_MAX_LAWS); // laws per call; 1 = the old one-law-per-call behaviour
 const ONLY = (process.env.VP_EXPL_ONLY ?? '').split(',').map(s => s.trim()).filter(Boolean);
-for (const d of ['draft', 'report', 'history', 'bad', '.cache']) fs.mkdirSync(path.join(DIR, d), { recursive: true });
+for (const d of ['draft', 'report', 'history', 'bad', 'ready', '.cache']) fs.mkdirSync(path.join(DIR, d), { recursive: true });
 
 const F = (...p) => path.join(DIR, ...p);
 const STATE = F('state.json');
 const load = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { model: MODEL, laws: {}, runs: [] });
 const save = s => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1)); fs.renameSync(STATE + '.tmp', STATE); };
+/** ids that have a reviewed version in ready/ */
+const readyIds = () => new Set(fs.existsSync(F('ready')) ? fs.readdirSync(F('ready')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)) : []);
+/**
+ * draft/ holds only what still waits for review. A law that has a file in ready/ is settled: its draft leaves draft/ (Gemini's own text stays in
+ * history/<id>.draft0.json, so nothing is lost) and the job no longer works on it, whatever stage state.json still says.
+ */
+function settleReady() {
+  const ready = readyIds();
+  for (const id of ready) { const d = F('draft', id + '.json'); if (fs.existsSync(d)) fs.unlinkSync(d); }
+  return ready;
+}
 const today = () => new Date().toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const briefs = Object.fromEntries([['write', 'BRIEF-writer-v5.md'], ['check', 'BRIEF-checker-v2.md'], ['fix', 'BRIEF-fix-v5.md']]
@@ -123,30 +136,20 @@ async function callGemini(body) {
   }
 }
 
-// ---------------------------------------------------------------- one step of one law
-async function step(st, id) {
+// ---------------------------------------------------------------- one call, one stage, one or several laws
+/** A refused answer for one law: a try is spent, the bad answer is kept, and a law that failed inside a batch goes alone from now on. */
+function refuse(st, id, stage, bad, j, inBatch) {
   const L = st.laws[id];
-  const src = await source(id, L);
-  const stage = L.stage;
-  const ctx = { ...src };
-  if (stage !== 'write') ctx.draft = JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8'));
-  if (stage === 'fix') ctx.report = JSON.parse(fs.readFileSync(F('report', `${id}.r${L.round}.json`), 'utf8'));
-  let j, bad;
-  try {
-    j = parseJson(answerText(await callGemini(request(stage, systemPrompt(stage, briefs), userParts(stage, id, L, ctx)))));
-    bad = stage === 'check' ? checkReport(id, j) : checkDraft(id, j);
-  } catch (e) {
-    if (halted) throw e;
-    bad = [String(e.message ?? e)];
-  }
-  if (bad.length) {
-    L.tries = (L.tries || 0) + 1;
-    (L.badLog ||= []).push(`${stage} r${L.round}: ${bad.join('; ')}`);
-    if (j) fs.writeFileSync(F('bad', `${id}.${stage}.r${L.round}.${Date.now()}.json`), JSON.stringify(j, null, 1));
-    if (L.tries >= MAX_TRIES) Object.assign(L, { stage: 'done', status: 'review', stuck: true, note: `stuck: ${MAX_TRIES} answers at ${stage} r${L.round} were refused` });
-    save(st);
-    return;
-  }
+  L.tries = (L.tries || 0) + 1;
+  if (inBatch) L.solo = true;
+  (L.badLog ||= []).push(`${stage} r${L.round}${inBatch ? ' (batch)' : ''}: ${bad.join('; ')}`);
+  if (j) fs.writeFileSync(F('bad', `${id}.${stage}.r${L.round}.${Date.now()}.json`), JSON.stringify(j, null, 1));
+  if (L.tries >= MAX_TRIES) Object.assign(L, { stage: 'done', status: 'review', stuck: true, note: `stuck: ${MAX_TRIES} answers at ${stage} r${L.round} were refused` });
+}
+
+/** A valid answer for one law: save it and move the law to its next stage. */
+function accept(st, id, stage, j) {
+  const L = st.laws[id];
   L.tries = 0;
   if (stage === 'write') {
     fs.writeFileSync(F('draft', id + '.json'), JSON.stringify(j, null, 1));
@@ -162,7 +165,44 @@ async function step(st, id) {
     L.lastVerdict = j.verdict;
     Object.assign(L, next, next.status ? { doneOn: today() } : {});
   }
+}
+
+/** One API call for these laws, all at the same stage (planBatches made sure). Each law's answer is judged on its own: a good one is kept even if its neighbour's was not. */
+async function stepBatch(st, ids) {
+  const stage = st.laws[ids[0]].stage;
+  const inBatch = ids.length > 1;
+  const laws = [];
+  for (const id of ids) {
+    const L = st.laws[id];
+    const ctx = { ...(await source(id, L)) };
+    if (stage !== 'write') ctx.draft = JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8'));
+    if (stage === 'fix') ctx.report = JSON.parse(fs.readFileSync(F('report', `${id}.r${L.round}.json`), 'utf8'));
+    laws.push({ id, L, ctx });
+  }
+  let answers, why;
+  try {
+    const j = parseJson(answerText(await callGemini(request(stage, batchSystemPrompt(stage, briefs, ids.length), userPartsBatch(stage, laws)))));
+    answers = splitBatch(ids, j);
+  } catch (e) {
+    if (halted) throw e;
+    why = String(e.message ?? e);
+  }
+  for (const id of ids) {
+    const j = answers?.[id];
+    const bad = why ? [why] : j === undefined ? ['not in the answer'] : stage === 'check' ? checkReport(id, j) : checkDraft(id, j);
+    if (bad.length) refuse(st, id, stage, bad, j, inBatch); else accept(st, id, stage, j);
+  }
   save(st);
+}
+
+/** A law that cannot even be read (download, text) spends a try; after MAX_TRIES it is parked for review. */
+function failLaw(st, id, e) {
+  const L = st.laws[id];
+  (L.badLog ||= []).push(`${L.stage}: ${e.message ?? e}`);
+  L.tries = (L.tries || 0) + 1;
+  if (L.tries >= MAX_TRIES) Object.assign(L, { stage: 'done', status: 'review', stuck: true, note: `stuck: ${e.message ?? e}` });
+  save(st);
+  console.log(`::warning title=Explicação não feita::${id}: ${e.message ?? e}`);
 }
 
 async function run() {
@@ -170,31 +210,33 @@ async function run() {
   const st = load();
   st.model = MODEL;
   syncPool(st);
+  const ready = settleReady();
   const rank = { fix: 0, check: 1, write: 2 }; // what is in flight finishes before a new law starts; then 'lei' kinds, then the rest, shortest first
   const queue = Object.entries(st.laws)
-    .filter(([id, L]) => !L.status && (!ONLY.length || ONLY.includes(id)))
+    .filter(([id, L]) => !L.status && !ready.has(id) && (!ONLY.length || ONLY.includes(id)))
     .sort((a, b) => rank[a[1].stage] - rank[b[1].stage] || (b[1].lei ? 1 : 0) - (a[1].lei ? 1 : 0) || a[1].pages - b[1].pages)
     .map(([id]) => id);
   save(st);
-  console.log(`explicações (${MODEL}): ${queue.length} laws waiting, cap ${MAX_CALLS} calls`);
+  console.log(`explicações (${MODEL}): ${queue.length} laws waiting, cap ${MAX_CALLS} calls, up to ${BATCH} laws per call (each ≤ ${SOLO_ABOVE_PAGES} pages, ≤ ${BATCH_MAX_PAGES} together)`);
   const before = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
-  let next = 0;
-  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
-    while (next < queue.length && !halted) {
-      const id = queue[next++];
-      const L = st.laws[id];
-      try {
-        while (!L.status) await step(st, id); // one law runs to its end before this worker takes another
-      } catch (e) {
-        if (halted) return;
-        (L.badLog ||= []).push(`${L.stage}: ${e.message ?? e}`);
-        L.tries = (L.tries || 0) + 1;
-        if (L.tries >= MAX_TRIES) Object.assign(L, { stage: 'done', status: 'review', stuck: true, note: `stuck: ${e.message ?? e}` });
-        save(st);
-        console.log(`::warning title=Explicação não feita::${id}: ${e.message ?? e}`);
+  const WINDOW = CONCURRENCY * Math.max(BATCH, 1); // laws open at once: they go write → check → fix … to the end before the next ones are taken
+  while (!halted) {
+    const open = queue.filter(id => !st.laws[id].status).slice(0, WINDOW);
+    if (!open.length) break;
+    // Its source (download, text) says whether a law goes by PDF, and that decides whether it can share a call.
+    for (const id of open) { try { await source(id, st.laws[id]); } catch (e) { failLaw(st, id, e); } }
+    const plan = planBatches(open.filter(id => !st.laws[id].status && st.laws[id].tier).map(id => { const L = st.laws[id]; return { id, stage: L.stage, pages: L.pages, solo: L.solo || L.usePdf }; }), { maxLaws: BATCH });
+    let next = 0;
+    await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+      while (next < plan.length && !halted) {
+        const ids = plan[next++];
+        try { await stepBatch(st, ids); } catch (e) {
+          if (halted) return;
+          for (const id of ids) { if (ids.length > 1) st.laws[id].solo = true; failLaw(st, id, e); }
+        }
       }
-    }
-  }));
+    }));
+  }
   st.runs.push({ on: new Date().toISOString(), calls, tokensIn, tokensOut, stopped: halted ?? 'queue ended', rejected: events });
   save(st);
   const after = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
@@ -214,9 +256,9 @@ function exportDraft() {
   const st = load(), items = {};
   for (const [id, L] of Object.entries(st.laws)) {
     if (L.status !== 'publish' && L.status !== 'review') continue;
-    const f = F('draft', id + '.json');
+    const f = fs.existsSync(F('ready', id + '.json')) ? F('ready', id + '.json') : F('draft', id + '.json');
     if (!fs.existsSync(f)) continue;
-    const { duvidas, notas, ...pub } = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const { duvidas, notas, revisao, ...pub } = JSON.parse(fs.readFileSync(f, 'utf8'));
     const rep = F('report', `${id}.r${L.round}.json`);
     const open = fs.existsSync(rep) ? JSON.parse(fs.readFileSync(rep, 'utf8')).issues.filter(x => x.severity !== 'low' || L.status === 'review') : [];
     items[id] = { ...pub, pages: L.pages, sha256: L.sha256, status: L.status, round: L.round, openIssues: L.status === 'review' ? open : [] };
@@ -225,5 +267,71 @@ function exportDraft() {
   console.log(`exported ${Object.keys(items).length} laws to tools/explicacoes-gemini/explicacoes.draft.json (not the site file)`);
 }
 
+/**
+ * The daily review list: whatever is still in draft/ (laws Gemini finished or got stuck on, with a draft) and has no file in ready/.
+ * Reviewing a law MOVES it: ready/<id>.json is written and draft/<id>.json goes (see briefs/BRIEF-review-v1.md). Nothing here edits state.json
+ * (the daily job writes it and a second writer would conflict).
+ */
+function todo() {
+  const st = load(), ready = readyIds();
+  const drafts = fs.readdirSync(F('draft')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)).filter(id => !ready.has(id));
+  console.log(`to review: ${drafts.length} (in draft/, not in ready/); reviewed so far: ${ready.size}`);
+  for (const id of drafts.sort((x, y) => (st.laws[x]?.pages ?? 0) - (st.laws[y]?.pages ?? 0))) { const L = st.laws[id] ?? {}; console.log(`  ${id}  ${L.pages ?? '?'}p  ${L.status ?? L.stage}${L.round ? ' r' + L.round : ''}`); }
+  const noDraft = Object.entries(st.laws).filter(([id, L]) => !ready.has(id) && L.status === 'review' && !fs.existsSync(F('draft', id + '.json')));
+  for (const [id, L] of noDraft) console.log(`  ${id}  ${L.pages}p  no draft (${L.note ?? 'review'})`);
+}
+
+/** The ids a review command works on: the ones named on the command line, else everything in draft/ that has no ready/ file. */
+function pending(args) {
+  if (args.length) return args;
+  const ready = readyIds();
+  return fs.readdirSync(F('draft')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)).filter(id => !ready.has(id)).sort();
+}
+
+/** `src <id>...`: make sure the original of each law is on disk (download + pdftotext) and print the path of its text. For the review: open it only where there is a doubt. */
+async function src(args) {
+  const st = load();
+  for (const id of args) {
+    const L = st.laws[id];
+    if (!L) { console.log(`${id}  not in state.json`); continue; }
+    try { await source(id, L); console.log(`${id}  ${path.join(CACHE, id + '.txt')}`); } catch (e) { console.log(`${id}  ${e.message ?? e}`); }
+  }
+}
+
+/**
+ * `numbers [id...]`: every number written in a draft must appear in the law's own text (free: nothing is sent anywhere). Prints the ones that do not,
+ * which is where a review has a doubt worth opening the original for. A law with none missing is 'ok'.
+ */
+async function numbers(args) {
+  const st = load();
+  const norm = t => t.replace(/\s+/g, ' ').replace(/(\d)\s+%/g, '$1%');
+  for (const id of pending(args)) {
+    const file = fs.existsSync(F('draft', id + '.json')) ? F('draft', id + '.json') : F('ready', id + '.json');
+    if (!fs.existsSync(file) || !st.laws[id]) { console.log(`${id}  no draft or not in state.json`); continue; }
+    try {
+      const { original } = await source(id, st.laws[id]);
+      const j = JSON.parse(fs.readFileSync(file, 'utf8')), text = norm(sectionsText(j) + ' ' + j.cardText), orig = norm(original);
+      const nums = [...new Set(text.match(/\d[\d.,]*\d%?|\d%?/g) || [])];
+      const missing = nums.filter(n => !orig.includes(n) && !orig.includes(n.replace('.', ' ')) && !orig.includes(n.replace(/%$/, ' %')));
+      console.log(`${id}  ${missing.length ? 'NOT FOUND in the text: ' + missing.join(' ') : 'ok'}  (${nums.length} numbers)`);
+    } catch (e) { console.log(`${id}  ${e.message ?? e}`); }
+  }
+}
+
+/** `validate [id...]`: the script rules (checkDraft) on every file in ready/ (or on the ids given). Exit code 1 if any file is refused. */
+function validate(args) {
+  const ids = args.length ? args : [...readyIds()].sort();
+  let bad = 0;
+  for (const id of ids) {
+    const f = F('ready', id + '.json');
+    if (!fs.existsSync(f)) { console.log(`${id}  no file in ready/`); bad++; continue; }
+    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const why = [...checkDraft(id, j), ...(j.revisao?.fonte ? [] : ['revisao.fonte missing'])];
+    if (why.length) { bad++; console.log(`${id}  REFUSED: ${why.join('; ')}`); }
+  }
+  console.log(`validate: ${ids.length} files, ${bad} refused`);
+  if (bad) process.exitCode = 1;
+}
+
 const cmd = process.argv[2] ?? 'run';
-await ({ run, status, export: exportDraft }[cmd] ?? (() => console.log('usage: node tools/explicacoes.mjs run|status|export')))();
+await ({ run, status, todo, src: () => src(process.argv.slice(3)), numbers: () => numbers(process.argv.slice(3)), validate: () => validate(process.argv.slice(3)), export: exportDraft }[cmd] ?? (() => console.log('usage: node tools/explicacoes.mjs run|status|todo|src|numbers|validate|export')))();

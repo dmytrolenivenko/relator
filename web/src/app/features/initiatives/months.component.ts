@@ -3,7 +3,7 @@ import { ActivityFile, Initiative } from '../../core/models/activity.models';
 import { SourceRef } from '../../core/models/party.models';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { SwitchComponent } from '../../shared/switch.component';
-import { NO_THEME_FILTER, ThemeFilter, matchesCommitteeName } from '../../core/themes';
+import { NO_THEME_FILTER, ThemeFilter, matchesCommitteeName } from '../../core/site/themes';
 
 const DAY = 864e5;
 const WEEKS = 12;

@@ -2,8 +2,8 @@ import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
-import { DerivedService } from '../../core/derived.service';
-import { FollowService } from '../../core/follow.service';
+import { DerivedService } from '../../core/data/derived.service';
+import { FollowService } from '../../core/reader/follow.service';
 import { SideView } from '../../core/models/derived.models';
 import { eurS } from './fin-format';
 

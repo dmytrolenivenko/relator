@@ -1,10 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { InfluenceService } from '../../core/influence.service';
+import { InfluenceService } from '../../core/data/influence.service';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { SummaryService } from '../../core/summary.service';
+import { SummaryService } from '../../core/data/summary.service';
 import { todayIso } from '../influencia/influencia.util';
 import { ptDate } from '../votes/vote-receipts';
 

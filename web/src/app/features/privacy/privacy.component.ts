@@ -4,7 +4,7 @@ import { PRIVACY_CONTACT } from './privacy.contact';
 
 /**
  * Privacidade: what the site counts, why, for how long, and how to ask for a page to be removed (docs/dinheiro/build-spec.md §12).
- * Static text: it must match what core/analytics.service.ts and the Worker really do.
+ * Static text: it must match what core/site/analytics.service.ts and the Worker really do.
  * TODO(owner): retention is stated as "até 90 dias" only. Check D1 / Time Travel restore points (spec §12: possibly up to ~120 days) and
  * Cloudflare's current data location before this goes live; if they keep data longer, say so in the retention paragraph.
  */

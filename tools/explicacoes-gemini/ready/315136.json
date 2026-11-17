@@ -1,0 +1,21 @@
+{
+ "id": "315136",
+ "hoje": "Segundo o texto, os médicos internos (os médicos que ainda estão em formação para uma especialidade) deixaram de fazer parte da carreira especial de medicina. Quem propõe diz que isso contribui para a saída de médicos do Serviço Nacional de Saúde.",
+ "oQueMudaria": [
+  "Os médicos internos passariam outra vez a fazer parte da carreira especial de medicina.",
+  "Passariam a ser internos assim que entrassem na formação geral do internato médico, e essa entrada passaria a ser exigida para ser admitido como interno."
+ ],
+ "quemSeriaAfetado": "Os médicos internos e os profissionais do Serviço Nacional de Saúde.",
+ "porque": "Quem propõe diz que valorizar a profissão médica e incluir os internos na carreira são necessários para travar a saída de médicos para o setor privado e para fixar os mais jovens no Serviço Nacional de Saúde.",
+ "quando": "Entraria em vigor no dia seguinte ao da publicação e produziria efeitos com o Orçamento do Estado seguinte.",
+ "oQueOTextoNaoDiz": "Este texto não diz quanto custaria ao Estado nem quanto passariam a ganhar os médicos internos.",
+ "cardText": "Os médicos internos passariam a fazer parte da carreira especial de medicina, com efeitos a partir do Orçamento do Estado seguinte à publicação da lei.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-17",
+  "por": "Claude (Sonnet)",
+  "origem": "Gemini acertou; texto técnico e dois itens quase iguais",
+  "alteracoes": "Só linguagem: os dois itens sobre «grau de interno» e «admissão» juntos numa frase; frases curtas (os dois artigos existem no original)",
+  "fonte": "parcial"
+ }
+}

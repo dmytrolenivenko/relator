@@ -2,16 +2,16 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { of, switchMap } from 'rxjs';
-import { DeputiesService } from '../../core/deputies.service';
+import { DeputiesService } from '../../core/data/deputies.service';
 import { PercursoEvent, Stage } from '../../core/models/activity.models';
 import { Position } from '../../core/models/vote.models';
-import { PercursoService } from '../../core/percurso.service';
+import { PercursoService } from '../../core/data/percurso.service';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { VotesService } from '../../core/votes.service';
+import { VotesService } from '../../core/data/votes.service';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { POSITION_LABEL, ptDate } from '../votes/vote-receipts';
-import { stepState } from '../../core/percurso-steps';
+import { stepState } from '../../core/util/percurso-steps';
 
 /** Committee rows shown before «Ver as N comissões». */
 const ROWS = 5;

@@ -1,6 +1,6 @@
 import { Component, computed, effect, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { RevealDirective } from '../reveal.directive';
-import { TapPeekService } from '../../core/tap-peek.service';
+import { TapPeekService } from '../../core/ui/tap-peek.service';
 
 /** One bar: `value` sets its height (drawn in the order given); `text` is the value on the name card; `color` its fill. */
 export interface BarItem { key: string; label: string; value: number; text: string; sub?: string; color?: string }

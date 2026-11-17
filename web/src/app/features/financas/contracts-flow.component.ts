@@ -1,13 +1,13 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
-import { DerivedService } from '../../core/derived.service';
-import { InfoComponent } from '../../core/info.component';
+import { DerivedService } from '../../core/data/derived.service';
+import { InfoComponent } from '../../core/ui/info.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { FLOW_REST, FlowComponent, FlowLink, FlowNode, FlowPick } from '../../shared/viz/flow.component';
 import { eurS, shortName } from './fin-format';
 import { CategoryFlow, CategoryFlowBuyer } from '../../core/models/derived.models';
-import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn } from '../../core/themes';
+import { NO_THEME_FILTER, ThemeFilter, matchesMinistry, themeFilterOn } from '../../core/site/themes';
 import { Ministry } from '../../core/models/derived.models';
 
 /** A phone fact: a big number, the sentence it belongs to, a muted line of proof, and the page it opens (none when the body has no page). */

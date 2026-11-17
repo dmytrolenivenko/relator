@@ -3,7 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { pageTitle } from '../../core/page-title';
+import { pageTitle } from '../../core/site/page-title';
 import { pontos } from '../vota-tu/pontos';
 import { Act, Pledge } from '../vota-tu/ideias/ideias-scoring';
 import { ActCount, RULE_DEFENDEM, RULE_PESO, SHOWN, actsLine, actsOf, drawOrder, duel, ideaMatrix, measuresOf, search, sharedIdeas, waffle, weightsOf } from './defendem';

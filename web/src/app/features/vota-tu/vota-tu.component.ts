@@ -2,19 +2,19 @@ import { Component, DestroyRef, ElementRef, ViewEncapsulation, computed, effect,
 import { toSignal } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
-import { DeputiesService } from '../../core/deputies.service';
-import { ResumosService } from '../../core/resumos.service';
+import { DeputiesService } from '../../core/data/deputies.service';
+import { ResumosService } from '../../core/data/resumos.service';
 import { GlossaryService } from '../../core/glossary/glossary.service';
-import { PartiesService } from '../../core/parties.service';
+import { PartiesService } from '../../core/data/parties.service';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
-import { AnalyticsService } from '../../core/analytics.service';
-import { RegistoService } from '../../core/registo.service';
-import { VotesService } from '../../core/votes.service';
-import { PrimeiraVezService } from '../../core/primeira-vez.service';
+import { AnalyticsService } from '../../core/site/analytics.service';
+import { RegistoService } from '../../core/reader/registo.service';
+import { VotesService } from '../../core/data/votes.service';
+import { PrimeiraVezService } from '../../core/data/primeira-vez.service';
 import { readPrimeira } from './primeira';
 import { buildVotaTuData } from './vota-tu-data';
 import { isPlayable } from './plain-title';
-import { CandidaturasService } from '../../core/candidaturas.service';
+import { CandidaturasService } from '../../core/data/candidaturas.service';
 import { mountVotaTu } from './vota-tu-engine';
 import { VotaTuLobbyService } from './vota-tu-lobby.service';
 

@@ -1,7 +1,7 @@
 import { Component, ViewEncapsulation, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { DerivedService } from '../../core/derived.service';
-import { noIndex } from '../../core/page-title';
+import { DerivedService } from '../../core/data/derived.service';
+import { noIndex } from '../../core/site/page-title';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { FigureB1Component } from './figure-b1.component';
 import { FigureB2Component } from './figure-b2.component';

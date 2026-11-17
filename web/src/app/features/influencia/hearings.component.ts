@@ -2,13 +2,13 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { InfluenceService } from '../../core/influence.service';
-import { InfoComponent } from '../../core/info.component';
+import { InfluenceService } from '../../core/data/influence.service';
+import { InfoComponent } from '../../core/ui/info.component';
 import { Hearing, HearingGroup } from '../../core/models/influence.models';
-import { pageTitle } from '../../core/page-title';
+import { pageTitle } from '../../core/site/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { fold } from '../../core/text';
+import { fold } from '../../core/util/text';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
@@ -16,8 +16,8 @@ import { FinHeadComponent, FinTab } from '../financas/fin-head.component';
 import { FinNextComponent } from '../financas/fin-next.component';
 import { LobbyNoteComponent } from './lobby-note.component';
 import { lawPath } from './laws';
-import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, committeeCode, committeeColor, committeeTheme, matchesCommittee, readThemeFilter, subOfCommittee, themeFilterOn } from '../../core/themes';
-import { leaveTheme, themeQuery } from '../../core/theme-route';
+import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, committeeCode, committeeColor, committeeTheme, matchesCommittee, readThemeFilter, subOfCommittee, themeFilterOn } from '../../core/site/themes';
+import { leaveTheme, themeQuery } from '../../core/site/theme-route';
 import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
 
 /** ?quem=todos: every group (the Audições list opens on "Organizações e pessoas"). */
@@ -123,7 +123,7 @@ import { SwitchComponent } from '../../shared/switch.component';
         </section>
 
         <!-- By committee, with the two colour systems of Parlamento (docs/design.md §3): "Quantas" — the bar is the committee's
-             theme (core/themes.ts); "Quem falou" — the theme stays on the dot and the bar is split by who spoke (the chart's groups). -->
+             theme (core/site/themes.ts); "Quem falou" — the theme stays on the dot and the bar is split by who spoke (the chart's groups). -->
         <section class="sec" aria-labelledby="h-com">
           <div class="section-head">
             <h2 id="h-com">Por comissão <small>{{ nf(byCommittee().length) }} comissões</small></h2>
@@ -370,7 +370,7 @@ export class HearingsComponent {
     });
   });
 
-  /* ---------- Por comissão: every committee with its count, its theme (core/themes.ts) and its split by who spoke. */
+  /* ---------- Por comissão: every committee with its count, its theme (core/site/themes.ts) and its split by who spoke. */
   readonly COMMITTEES_SHOWN = 8;
   readonly themes = THEMES;
   readonly themeGrey = THEME_GREY;

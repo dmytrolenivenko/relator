@@ -19,9 +19,9 @@ export const CARD_RULES = [
   `Entre ${MIN_WORDS} e ${MAX_WORDS} palavras: mais curta não se percebe sozinha, mais longa não cabe num cartão.`,
   'Sem o nome de nenhum partido (sigla ou nome por extenso, o do próprio e os dos outros, PSD, CDS-PP e JPP incluídos): o jogo é às cegas, e um nome dava a resposta ou apontava o adversário.',
   'Sem palavras partidas pela extração do PDF («pú-blicos») nem parênteses ou aspas por fechar: a frase tem de se ler.',
-  'Uma frase que começa a meio de uma lista aparece com «…» à frente: continua palavra por palavra, e os pontos dizem que é o meio de uma lista. Vale para todos os partidos.',
+  'Uma frase que começa a meio de uma lista aparece com maiúscula inicial: as palavras são as do programa, palavra por palavra, só a primeira letra passa a maiúscula no ecrã. Vale para todos os partidos.',
   'Um só tema por frase: a que tem dois vai para aquele em que o partido tem menos frases, e nunca sai duas vezes.',
-  `Para o duelo do jogo («Diz e faz»): só frases inteiras (que não começam a meio de uma lista), de ${MIN_WORDS} a ${PLAY_MAX_WORDS} palavras, que se percebem sem o parágrafo à volta (nenhuma começa por «Estes», «Esta medida», «Os mesmos», «Para isso», «Neste sentido»…, nem por um gerúndio solto), que acabam inteiras e sem palavra partida pelo PDF («propi-»). Um item de lista que se lê sozinho (abre por um nome ou por um infinitivo, nunca por «assim», «bem como», «com», «para»…) também entra, com «…» à frente e palavra por palavra. Um tema só é oferecido se pelo menos ${PLAY_MIN_CANDIDACIES} das 8 candidaturas ficarem com ${PLAY_MIN_PER_THEME} frases nele; a que ficar com menos não joga esse tema e não perde por isso.`,
+  `Para o duelo do jogo («Diz e faz»): só frases inteiras (que não começam a meio de uma lista), de ${MIN_WORDS} a ${PLAY_MAX_WORDS} palavras, que se percebem sem o parágrafo à volta (nenhuma começa por «Estes», «Esta medida», «Os mesmos», «Para isso», «Neste sentido»…, nem por um gerúndio solto), que acabam inteiras e sem palavra partida pelo PDF («propi-»). Um item de lista que se lê sozinho (abre por um nome ou por um infinitivo, nunca por «assim», «bem como», «com», «para»…) também entra, com maiúscula inicial e palavra por palavra. Um tema só é oferecido se pelo menos ${PLAY_MIN_CANDIDACIES} das 8 candidaturas ficarem com ${PLAY_MIN_PER_THEME} frases nele; a que ficar com menos não joga esse tema e não perde por isso.`,
   'A comissão de «Infraestruturas e habitação» dá dois temas do jogo: «Habitação» (frases com palavras de casa, renda, arrendamento, solo, construção…) e «Transportes e infraestruturas» (o resto), para quem escolhe habitação não levar portos e aeroportos.'
 ];
 
@@ -210,7 +210,7 @@ export function namesOfAll(frozen) {
   return [...new Set([...frozen.flatMap(j => [j.party, ...(j.parties ?? []), j.name, ...(ALSO[j.party] ?? [])]), 'PSD', 'CDS-PP', 'CDS', 'JPP', 'Juntos pelo Povo'].filter(n => n && n.length > 1))];
 }
 
-/** The 13 sub-themes of the app (core/themes.ts) as the game's 14 themes: «habitacao» is Habitação, and «infraestruturas» takes the rest of its committee. */
+/** The 13 sub-themes of the app (core/site/themes.ts) as the game's 14 themes: «habitacao» is Habitação, and «infraestruturas» takes the rest of its committee. */
 export function themesFromApp(src) {
   const out = [];
   for (const m of src.matchAll(/\{ key: '([a-z-]+)', theme: '[a-z]+', label: '([^']+)', committees: \[[^\]]*\], area: [^}]*\}/g)) {
@@ -221,12 +221,15 @@ export function themesFromApp(src) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const themes = themesFromApp(readFileSync(path.join(here, '..', '..', 'web', 'src', 'app', 'core', 'themes.ts'), 'utf8'));
-  if (themes.length !== 14) throw new Error(`expected 13 sub-themes in core/themes.ts (14 game themes), read ${themes.length}`);
+  const themes = themesFromApp(readFileSync(path.join(here, '..', '..', 'web', 'src', 'app', 'core', 'site', 'themes.ts'), 'utf8'));
+  if (themes.length !== 14) throw new Error(`expected 13 sub-themes in core/site/themes.ts (14 game themes), read ${themes.length}`);
   const dir = path.join(here, '..', 'frozen', 'programas');
   const files = readdirSync(dir).filter(f => f.endsWith('.json')).sort();
   const parties = [], pledges = [], report = {}, thin = [];
-  const frozen = files.map(f => JSON.parse(readFileSync(path.join(dir, f), 'utf8')));
+  // Frozen programmes of parties with no seat in Parliament (no votes to set a promise against) are kept for other
+  // features and never dealt as cards: ADN, added 2026-11-17.
+  const NOT_IN_GAMES = new Set(['ADN']);
+  const frozen = files.map(f => JSON.parse(readFileSync(path.join(dir, f), 'utf8'))).filter(j => !NOT_IN_GAMES.has(j.party));
   const everyName = namesOfAll(frozen), corpus = corpusOf(frozen);
   for (const j of frozen) {
     const { cards, dropped } = cardsOf(j, themes.map(t => t.key), everyName, corpus);

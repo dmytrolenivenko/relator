@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { THEME_GREY } from '../../core/themes';
+import { THEME_GREY } from '../../core/site/themes';
 import { Palette, ramp } from './viz.util';
 
 export interface TileItem { slug: string; label: string; text: string; tone: number | null }

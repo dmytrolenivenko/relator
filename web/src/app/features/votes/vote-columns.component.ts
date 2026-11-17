@@ -1,5 +1,5 @@
 import { Component, computed, input } from '@angular/core';
-import { partyColor } from '../../core/party-colors';
+import { partyColor } from '../../core/site/party-colors';
 import { Position, Vote } from '../../core/models/vote.models';
 import { POSITION_LABEL } from './vote-receipts';
 

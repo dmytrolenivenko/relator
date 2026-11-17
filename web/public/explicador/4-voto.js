@@ -1,4 +1,4 @@
-/* Parte 4 · Como se vota. Plan: docs/notas/plano-como-se-vota.md. Waits for /data/primeira-vez.json before it builds (engine.js loadFacts). */
+/* Parte 4 · Como se vota. Plan: docs/arquivo/plano-como-se-vota.md. Waits for /data/primeira-vez.json before it builds (engine.js loadFacts). */
 const INK = '#1C2621', PAPER = '#FFFDF8';
 const DATA_URL = '../data/primeira-vez.json'; // relative: the same file from the site (/explicador/) and from a file:// preview
 const OFFICIAL = [['CNE', 'https://www.cne.pt/'], ['Portal do Eleitor', 'https://www.portaldoeleitor.pt/']];

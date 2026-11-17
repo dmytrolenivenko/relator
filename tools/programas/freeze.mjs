@@ -27,7 +27,7 @@ const out = {
     ...(review.length ? { sampleReview: { sampled: review.length, summaryNotFaithful: no('faithful'), notUnderstandable: no('understandable'), notAProposal: no('isProposal'), subThemeWrong: no('subsOk'), note: 'amostra revista depois da passagem de correção' } } : {}),
     decisions: R.reasons
   },
-  subThemes: 'Os 13 subtemas de web/src/app/core/themes.ts (THEME_SUBS), mais sem-tema.',
+  subThemes: 'Os 13 subtemas de web/src/app/core/site/themes.ts (THEME_SUBS), mais sem-tema.',
   entries: E.map(e => ({ id: e.id, page: e.page, heading: e.heading, quote: e.quote, summary: e.measure, kind: e.kind, subs: e.subs, numbers: e.numbers }))
 };
 const file = path.join(here, '..', 'frozen', 'programas', `${party}.json`);

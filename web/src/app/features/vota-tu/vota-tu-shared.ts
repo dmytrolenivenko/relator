@@ -1,7 +1,7 @@
 import { Position } from '../../core/models/vote.models';
 import { pontos, phoneShape } from './pontos';
-import { partyColor } from '../../core/party-colors';
-import { THEMES as SITE_THEMES, ThemeFilter, committeeCode, matchesCommittee, readThemeFilter, subColor, subsOf, themeFilterLabel, themeFilterOn } from '../../core/themes';
+import { partyColor } from '../../core/site/party-colors';
+import { THEMES as SITE_THEMES, ThemeFilter, committeeCode, matchesCommittee, readThemeFilter, subColor, subsOf, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
 import type { ResumoItem } from '../../core/models/resumos.models';
 import { DeputyLite, Law, POOL_SCOPE, VotaTuData } from './vota-tu-data';
 import * as scoring from './scoring';
