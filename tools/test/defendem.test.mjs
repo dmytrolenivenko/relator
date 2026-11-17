@@ -109,3 +109,44 @@ test('search: accents and case ignored, every word, stems and synonyms', () => {
   assert.deepEqual(search(all, ''), []);
   assert.ok(expand('rendas').includes('arrend'));
 });
+
+const game = await importTs('src/app/features/defendem/defendem.ts');
+const g = (i, p, topic, b = 1) => ({ i, p, t: ['hab'], q: 'q ' + i, g: 1, a: [topic], ...(b ? { b: 1 } : {}) });
+const deck = [
+  ...['A', 'B', 'C', 'D', 'E'].flatMap(p => [g(p + '1', p, 'hab.rendas'), g(p + '2', p, 'hab.rendas'), g(p + '3', p, 'hab.publica')]),
+  g('F1', 'F', 'hab.rendas', 0)
+];
+const P = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+test('blindHolders: only parties with a quote that can be shown blind', () => {
+  assert.deepEqual(game.blindHolders(deck, 'hab.rendas', P), ['A', 'B', 'C', 'D', 'E']);
+});
+
+test('dealRounds: same seed same deal; one quote per party per round, at most four, only blind ones, never the same quote twice', () => {
+  const r1 = game.dealRounds(deck, ['hab.rendas', 'hab.rendas', 'hab.publica'], P, 42);
+  assert.deepEqual(r1, game.dealRounds(deck, ['hab.rendas', 'hab.rendas', 'hab.publica'], P, 42));
+  for (const r of r1) {
+    assert.ok(r.cards.length <= game.CARDS_PER_ROUND);
+    assert.equal(new Set(r.cards.map(c => c.p)).size, r.cards.length);
+    assert.ok(r.cards.every(c => c.b && c.a.includes(r.topic)));
+  }
+  const ids = r1.flatMap(r => r.cards.map(c => c.i));
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(!ids.includes('F1'));
+});
+
+test('dealRounds gives the turn to the parties shown least: five parties over two rounds of four are each shown at least once', () => {
+  for (const seed of [1, 2, 3, 4, 5, 6, 7, 8]) {
+    const shown = game.dealRounds(deck, ['hab.rendas', 'hab.publica'], P, seed).flatMap(r => r.cards.map(c => c.p));
+    for (const p of ['A', 'B', 'C', 'D', 'E']) assert.ok(shown.includes(p), `seed ${seed}: ${p} never shown`);
+  }
+});
+
+test('tallyAgree: agreed out of shown, most agreed first, then fewer shown; compareAfter keeps at least two', () => {
+  const rounds = [{ topic: 'x', cards: [g('A1', 'A', 'x'), g('B1', 'B', 'x'), g('C1', 'C', 'x')] }, { topic: 'y', cards: [g('A2', 'A', 'y'), g('B2', 'B', 'y')] }];
+  const t = game.tallyAgree(rounds, new Set(['A1', 'B1', 'B2', 'C1']), ['A', 'B', 'C']);
+  assert.deepEqual(t.map(x => [x.code, x.n, x.of]), [['B', 2, 2], ['C', 1, 1], ['A', 1, 2]]);
+  assert.deepEqual(game.compareAfter(t), ['B', 'C', 'A']);
+  assert.deepEqual(game.compareAfter(game.tallyAgree(rounds, new Set(['B1']), ['A', 'B', 'C'])).length, 2);
+  assert.deepEqual(game.compareAfter(game.tallyAgree(rounds, new Set(), ['A', 'B', 'C'])).length, 2);
+});

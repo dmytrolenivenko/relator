@@ -6,7 +6,7 @@
  */
 export type Stance = 'mantem' | 'recusa';
 /** One proposal of a programme: id, party, themes, the party's own words, the PDF page, topics (`theme.topic`), and what its opening verb says. */
-export interface Entry { i: string; p: string; t: string[]; q: string; g: number; a?: string[]; s?: Stance }
+export interface Entry { i: string; p: string; t: string[]; q: string; g: number; a?: string[]; s?: Stance; b?: 1 }
 export interface Topic { id: string; label: string }
 export interface Proposal { party: string; theme: string; outcome: 'lei' | 'rejeitada' | 'curso' }
 
@@ -164,4 +164,68 @@ export function parseChosen(param: string | null | undefined, valid: readonly st
 export function toggleChosen(chosen: readonly string[], code: string): string[] {
   if (chosen.includes(code)) return chosen.length > 2 ? chosen.filter(c => c !== code) : [...chosen];
   return [...chosen, code];
+}
+
+/* ---------- «Às cegas»: pick topics, agree with quotes you cannot see the party of, then the masks come off ---------- */
+
+/** A game round: one topic, up to CARDS_PER_ROUND quotes of different parties, in a drawn order. */
+export interface Round { topic: string; cards: Entry[] }
+export const CARDS_PER_ROUND = 4;
+export const MAX_GAME_TOPICS = 5;
+/** A topic is playable when at least this many programmes have a quote in it that can be shown blind. */
+export const MIN_GAME_PARTIES = 3;
+
+export const RULE_JOGO = 'Escolhes até cinco assuntos. Em cada um aparecem até quatro frases de programas diferentes, sem o nome do partido, em ordem sorteada: marcas as que subscreves (todas, algumas ou nenhuma). No fim vês de quem era cada frase. Só entram frases que se leem sozinhas (de 8 a 22 palavras, inteiras, sem o nome de nenhum partido), palavra por palavra, com a página. Os partidos que aparecem em cada assunto são sorteados entre os que têm frases sobre ele, dando a vez a quem apareceu menos, para que nenhum apareça muito mais do que os outros. Conta só as tuas escolhas, numa amostra pequena: é um ponto de partida para comparar, não uma recomendação de voto.';
+
+const rng = (seed: number): (() => number) => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+/** The parties with at least one quote that can be shown blind in a topic, in the order given. */
+export function blindHolders(all: readonly Entry[], topic: string, parties: readonly string[]): string[] {
+  const has = new Set(all.filter(e => e.b && (e.a ?? []).includes(topic)).map(e => e.p));
+  return parties.filter(p => has.has(p));
+}
+
+/**
+ * The rounds of a game, the same for the same seed (so a reload resumes it). Per topic: the parties that have a blind quote in it, the
+ * ones shown least so far first (ties by the seeded draw), at most CARDS_PER_ROUND; one quote each, drawn; the cards in a drawn order.
+ * A quote never comes back in a later round.
+ */
+export function dealRounds(all: readonly Entry[], topics: readonly string[], parties: readonly string[], seed: number, per = CARDS_PER_ROUND): Round[] {
+  const r = rng(seed), shown = new Map(parties.map(p => [p, 0])), used = new Set<string>(), out: Round[] = [];
+  const order = drawOrder(parties, seed);
+  for (const topic of topics) {
+    const pool = all.filter(e => e.b && (e.a ?? []).includes(topic) && !used.has(e.i));
+    const holders = order.filter(p => pool.some(e => e.p === p)).sort((a, b) => shown.get(a)! - shown.get(b)!);
+    const cards: Entry[] = [];
+    for (const p of holders.slice(0, per)) {
+      const mine = pool.filter(e => e.p === p).sort((x, y) => x.i.localeCompare(y.i));
+      const pick = mine[Math.floor(r() * mine.length)];
+      cards.push(pick); used.add(pick.i); shown.set(p, shown.get(p)! + 1);
+    }
+    out.push({ topic, cards: drawOrder(cards, Math.floor(r() * 1e9)) });
+  }
+  return out;
+}
+
+export interface Tally { code: string; n: number; of: number }
+/**
+ * The masks off: for each party that was shown, how many of its quotes the reader agreed with (`n`) out of how many were shown (`of`). Most
+ * agreed first; then the fewer shown (2 of 2 before 2 of 3); then the order given. A party that was never shown is left out.
+ */
+export function tallyAgree(rounds: readonly Round[], picked: ReadonlySet<string>, parties: readonly string[]): Tally[] {
+  const m = new Map<string, Tally>();
+  for (const c of rounds.flatMap(x => x.cards)) {
+    const t = m.get(c.p) ?? { code: c.p, n: 0, of: 0 };
+    t.of++; if (picked.has(c.i)) t.n++;
+    m.set(c.p, t);
+  }
+  return [...m.values()].sort((a, b) => b.n - a.n || a.of - b.of || parties.indexOf(a.code) - parties.indexOf(b.code));
+}
+
+/** The parties to open «Comparar» with after a game: those the reader agreed with most (ties kept, up to 4), always at least two. */
+export function compareAfter(t: readonly Tally[]): string[] {
+  const agreed = t.filter(x => x.n > 0);
+  if (!agreed.length) return t.slice(0, 2).map(x => x.code);
+  const cut = agreed[Math.min(2, agreed.length - 1)].n, top = agreed.filter(x => x.n >= cut).slice(0, 4).map(x => x.code);
+  return top.length >= 2 ? top : [...top, ...t.filter(x => !top.includes(x.code)).slice(0, 2 - top.length).map(x => x.code)];
 }

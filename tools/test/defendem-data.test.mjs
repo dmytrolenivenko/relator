@@ -54,7 +54,9 @@ test('topics: a theme\'s topics cover most of its proposals, and none matches no
 
 test('topicsOf: accents and case do not matter, and a quote can fall in two topics', () => {
   assert.deepEqual(topicsOf('habitacao', 'Congelar as RENDAS e reabilitar imóveis DEVOLUTOS'), ['rendas', 'reabilitacao']);
-  assert.deepEqual(topicsOf('saude', 'Contratar médicos de família'), ['medicos', 'primarios']);
+  assert.deepEqual(topicsOf('saude', 'Contratar médicos de família'), ['primarios']);
+  assert.deepEqual(topicsOf('saude', 'Contratar médicos e enfermeiros'), ['medicos']);
+  assert.deepEqual(topicsOf('ambiente', 'Aguardar a decisão'), []);
   assert.deepEqual(topicsOf('saude', 'Algo sem nenhum assunto'), []);
   assert.equal(fold('Ação'), 'acao');
 });
@@ -75,4 +77,21 @@ test('stanceOf: only the opening verb counts; silence and a gerund are no stance
 test('the stance of a proposal in the file is the one its quote gives', () => {
   for (const x of out.entries) assert.equal(x.s ?? null, stanceOf(x.q), x.i);
   assert.ok(out.entries.filter(x => x.s === 'mantem').length > 50);
+});
+
+test('a quote marked for the blind game names no party and reads alone (8 to 22 words, no PDF hyphen)', () => {
+  const blind = out.entries.filter(e => e.b);
+  assert.ok(blind.length > 2000);
+  for (const e of blind) {
+    const n = e.q.trim().split(/\s+/).length;
+    assert.ok(n >= 8 && n <= 22, e.i);
+    assert.ok(!/(?<![\p{L}\d-])(PS|PSD|CDS|CDS-PP|AD|CHEGA|Chega|IL|Iniciativa Liberal|LIVRE|Livre|PCP|CDU|BE|Bloco|PAN|ADN|JPP)(?![\p{L}\d-])/u.test(e.q), e.i + ': ' + e.q);
+    assert.ok(e.a?.length, e.i);
+  }
+});
+
+test('almost every topic can be played blind by at least three programmes', () => {
+  let ok = 0, all = 0;
+  for (const t of out.themes) for (const x of t.topics) { all++; if (new Set(out.entries.filter(e => e.b && e.a?.includes(x.id)).map(e => e.p)).size >= 3) ok++; }
+  assert.ok(ok / all > 0.9, `${ok} of ${all}`);
 });

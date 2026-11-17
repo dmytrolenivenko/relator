@@ -1,154 +1,194 @@
 // «O que defendem»: the topics inside each theme, and the two things a proposal's first words can say.
 // A topic is a fixed list of word-stems (no AI, no judgement): a proposal belongs to a topic when its quote uses one of the stems.
-// A proposal can sit in several topics, or in none (then it is only under «Outros assuntos»). The stems are matched on the quote
-// with accents and case removed. tools/test/defendem-data.test.mjs pins the rules; the page prints them (RULE_ASSUNTOS).
+// Each stem must start a word («agua» finds «água» and «águas», never «aguardar»); `\\b` closes a word where a stem must not grow
+// («\\bal\\b» is «AL», not «alargar»). The quote is matched with accents and case removed. A proposal can sit in several topics, or in
+// none (then it is only under «Outras propostas do tema»). Reviewed on 17 Nov 2026 against samples of every topic and of what fell in
+// none. tools/test/defendem-data.test.mjs pins the rules; the page prints them (RULE_ASSUNTOS).
 export const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-/** theme key → [topic id, label, stems as a regex source, matched on the folded quote]. */
+/** theme key → [topic id, label, stems (alternatives of a regex source, matched at the start of a word of the folded quote)]. */
 export const TOPICS = {
   saude: [
-    ['sns', 'SNS: organização, financiamento e gestão', 'servico nacional de saude|\\bsns\\b|hospital|hospitalar|\\bulS\\b|unidades locais|gestao (publica|privada)|parceria|convencao|setor (privado|social)|sector (privado|social)'],
-    ['medicos', 'Médicos, enfermeiros e carreiras', 'medico|enfermeir|profissionais de saude|carreira|dedicacao exclusiva|internato|tecnicos de saude|farmaceutic'],
-    ['primarios', 'Médico de família e cuidados primários', 'medicos? de familia|cuidados (de saude )?primario|centros? de saude|utentes sem|usf\\b|saude familiar'],
-    ['urgencias', 'Urgências, emergência e listas de espera', 'urgenc|emergencia|inem|lista[s]? de espera|tempos? de espera|cirurgi|\\bsigic\\b|consultas? de especialidade|vias verdes'],
-    ['mental', 'Saúde mental', 'saude mental|psiquiatr|psicolog|suicid|bem-estar emocional|perturbacoes mentais'],
-    ['medicamentos', 'Medicamentos e dispositivos médicos', 'medicament|farmac|genericos|comparticipac|dispositivos medicos|vacin|\\binfarmed\\b'],
-    ['idosos', 'Cuidados continuados e envelhecimento', 'cuidados continuados|paliativ|cuidador|dependenc|lares?\\b|envelhec|\\bidosos?\\b'],
-    ['reprodutiva', 'Saúde reprodutiva e materno-infantil', 'gravidez|parto|obstetric|maternidade|reproduc|aborto|interrupcao voluntaria|procriacao|fertilidade|contracecao|\\bpma\\b'],
-    ['oral', 'Saúde oral, visão e audição', 'saude oral|dentista|medicina dentaria|oftalmolog|audicao|oculos|oral\\b|oculos|oftalmo'],
-    ['prevencao', 'Prevenção, vícios e dependências', 'prevencao|rastreio|tabac|alcool|dependencias|toxicodepend|adic|obesidade|nutricao|alimentacao saudavel|sedentarismo']
+    ['sns', 'SNS: organização, gestão e privados', 'servico nacional de saude|sns\\b|hospita|ulS\\b|unidades locais de saude|centros clinicos|gestao (publica|privada|clinica)|parcerias? publico|convencionad|setor (privado|social) (da|na) saude|sector (privado|social)|unidades privadas|licenciamento de unidades|plano nacional de saude|estatuto do sns|direcao executiva'],
+    ['medicos', 'Médicos, enfermeiros e carreiras da saúde', 'medicos?\\b(?! de familia)|enfermeir|profissionais de saude|carreiras? (medica|de enfermagem|especial|dos profissionais)|dedicacao plena|dedicacao exclusiva|internato|tecnicos (superiores )?de (saude|diagnostico)|farmaceuticos|desgaste rapido|contratar profissionais|recursos humanos (da|na|do) (saude|sns)'],
+    ['primarios', 'Médico de família e centros de saúde', 'medicos? de familia|cuidados (de saude )?primarios|centros? de saude|utentes sem|usf\\b|unidades de saude familiar|saude familiar|cuidados de proximidade|apoio domiciliario|equipas de apoio domiciliario'],
+    ['urgencias', 'Urgências, listas de espera e cirurgias', 'urgenc|emergencia medica|pre-hospitalar|inem\\b|listas? de espera|tempos? (maximos )?de (resposta|espera)|cirurgi|sigic\\b|consultas? de especialidade|vias verdes|helicoptero'],
+    ['mental', 'Saúde mental', 'saude mental|psiquiatr|psicolog|suicid|bem-estar emocional|perturbac(ao|oes) mental|perturbacoes mentais|solidao'],
+    ['doencas', 'Doenças: cancro, crónicas, raras e VIH', 'doenca|doentes|cancro|oncolog|diabet|demencia|alzheimer|parkinson|esclerose|hiv\\b|vih\\b|sida\\b|hepatite|cronic|raras\\b|avc\\b|cardiovascul|profilaxia|tuberculose|endometriose'],
+    ['medicamentos', 'Medicamentos e farmácias', 'medicament|farmac|genericos|biossimilares|comparticipa|dispositivos medicos|vacin|infarmed\\b|canabis|cannabis|autocultivo'],
+    ['idosos', 'Cuidados continuados, paliativos e cuidadores', 'cuidados continuados|paliativ|cuidador|lares?\\b|estruturas residenciais para pessoas idosas|envelhec|idosos?\\b|longevidade|demencias'],
+    ['reprodutiva', 'Gravidez, parto e saúde reprodutiva', 'gravidez|gravidas|parto\\b|partos\\b|obstetric|maternidade|reprodut|aborto|interrupcao voluntaria|ivg\\b|procriacao|fertilidade|contracec|pma\\b|planeamento familiar|primeiros 1.000 dias|saude materna|menstrua|mgf\\b|mutilacao genital'],
+    ['oral', 'Saúde oral, visão e audição', 'saude oral|dentist|medicina dentaria|cheque-dentista|oftalmolog|optometr|audicao|auditiv|oculos'],
+    ['prevencao', 'Prevenção, alimentação e dependências', 'prevencao|rastreio|tabac|alcool|bebidas alcoolicas|toxicodepend|comportamentos aditivos|adicoes|drogas|reducao de riscos|obesidade|nutric|alimentacao saudavel|alimentos prejudiciais|sedentarismo|literacia em saude|estilos de vida|suporte basico de vida|saude publica'],
+    ['digital', 'Saúde digital e dados', 'digital|telemedicina|teleconsulta|telessaude|registo de saude|processo clinico|dados de saude|dados clinicos|receita eletronica|sns 24|linha sns|plataforma unica|inteligencia artificial|interoperab']
   ],
   trabalho: [
-    ['salarios', 'Salários e salário mínimo', 'salari|ordenado|remuneraco|retribuic|rendimento minimo|\\bsmn\\b|poder de compra|aumentos? (dos|de) (salarios|remuneracoes)'],
-    ['pensoes', 'Pensões e reformas', 'pensao|pensoes|pensionist|reforma antecipada|idade de reforma|idade da reforma|complemento solidario|seguranca social|sustentabilidade da seguranca|fundo de estabilizacao|plafonamento'],
-    ['contratos', 'Contratos, precariedade e despedimentos', 'precari|contrato (a termo|de trabalho|sem termo)|despedimento|falsos recibos|trabalho temporario|outsourcing|contratacao coletiva|contratacao colectiva|caducidade|codigo do trabalho|negociacao coletiva|negociacao colectiva'],
-    ['horario', 'Horários, férias e conciliação', 'horario|semana de (4|quatro)|ferias|jornada|teletrabalho|conciliacao|banco de horas|trabalho por turnos|licenca|parentalidade|dias de descanso|feriado'],
-    ['familia', 'Apoios às famílias, filhos e pobreza', 'abono|prestacao|rendimento social|pobreza|familias|natalidade|creche|licenca parental|crianca|infancia|exclusao social|apoio social'],
-    ['desemprego', 'Desemprego e emprego jovem', 'desemprego|subsidio de desemprego|iefp|emprego jovem|primeiro emprego|jovens|inseguranca laboral|qualificacao de adultos|formacao profissional|estagio'],
-    ['deficiencia', 'Pessoas com deficiência', 'deficiencia|incapacidade|acessibilidade|autismo|cuidador informal'],
-    ['imigracao', 'Imigração e integração', 'imigra|migrante|estrangeir|refugiad|asilo|nacionalidade|aima|vistos?\\b|integracao de'],
-    ['igualdade', 'Igualdade, discriminação e violência doméstica', 'igualdade|discrimin|violencia domestica|genero|mulheres|lgbt|racis|diferenca salarial|assedio|violencia contra']
+    ['salarios', 'Salários e salário mínimo', 'salari|ordenado|remuneraca|remuneracoes|retribuic|rmmg\\b|smn\\b|poder de compra|transparencia salarial|diferencas salariais'],
+    ['pensoes', 'Pensões e reforma', 'pensao|pensoes|pensionist|reforma antecipada|reformas? antecipadas?|idade (legal )?(de|da) reforma|aposenta|complemento solidario|fator de sustentabilidade|regime de capitalizacao|modelo multipilar|plafonamento|caixa de 1927|anos de descontos'],
+    ['contratos', 'Contratos, precariedade e despedimentos', 'precari|contratos? (a termo|de trabalho|sem termo|temporarios)|despedimento|falsos recibos|recibos verdes|trabalho temporario|outsourcing|contratacao colectiva|contratacao coletiva|negociacao colectiva|negociacao coletiva|caducidade|codigo do trabalho|aviso previo|sindica|greve|plataformas digitais|trabalho digno|direitos laborais'],
+    ['horario', 'Horários, férias e conciliação', 'horario|semana de (4|quatro)|ferias|jornada|teletrabalho|conciliacao|banco de horas|turnos|trabalho noturno|dias de descanso|feriado|desligar|faltas'],
+    ['parentalidade', 'Licenças, filhos e natalidade', 'licencas? (parenta|de (maternidade|paternidade))|parentalidade|natalidade|abono|filhos|creches?\\b|assistencia (a|aos) (filhos|membro)|familias numerosas|criancas'],
+    ['pobreza', 'Pobreza e apoios sociais', 'pobreza|rendimento social|prestac(ao|oes) socia|apoios? socia|exclusao social|carencia|vulnerab|sem-abrigo|sem abrigo|tarifa social|banco alimentar|solidao|acao social|inclusao social|subsidio social|rsi\\b|ipss|instituicoes particulares de solidariedade|economia social'],
+    ['desemprego', 'Desemprego, emprego e formação', 'desemprego|desempregad|subsidio de desemprego|iefp\\b|emprego jovem|primeiro emprego|jovens (desempregados|trabalhadores)|formacao profissional|requalificacao|reconversao|estagio|criacao de emprego|postos de trabalho|mercado de trabalho|empregabilidade'],
+    ['deficiencia', 'Pessoas com deficiência', 'deficiencia|incapacidade|acessibilidade|autismo|lingua gestual|produtos de apoio|atestado multiuso|vida independente|cuidador informal|cuidadores informais'],
+    ['idosos', 'Pessoas idosas e cuidadores', 'idosos?\\b|pessoas idosas|envelhec|lares?\\b|estruturas residenciais|terceira idade|seniores|cuidados continuados|servico nacional de cuidados|cuidadores'],
+    ['seguranca', 'Segurança, saúde e inspeção no trabalho', 'acidentes? de trabalho|doencas profissionais|seguranca e saude no trabalho|saude no trabalho|act\\b|autoridade para as condicoes do trabalho|inspecao do trabalho|inspecoes|fiscalizacao (laboral|das condicoes)|assedio'],
+    ['carreiras', 'Carreiras e profissões', 'carreiras?\\b|desgaste rapido|valorizacao (das|de) (profiss|carreiras)|profissao|profissoes|ordens profissionais|reconhecimento de qualificacoes|avaliacao (de|do) desempenho|estatuto profissional'],
+    ['futuro', 'Tecnologia, IA e o futuro do trabalho', 'automac|inteligencia artificial|algoritm|robotiz|transicao digital|economia digital|competencias digitais'],
+    ['imigracao', 'Trabalhadores imigrantes', 'imigra|migrante|estrangeir|refugiad|asilo|trabalhadores sazonais|aima\\b|vistos?\\b|integracao de'],
+    ['igualdade', 'Igualdade e discriminação', 'igualdade|discrimin|genero|mulheres|lgbt|racis|minorias|ciganos|afrodescendentes|paridade|quotas']
   ],
   educacao: [
-    ['professores', 'Professores e carreira docente', 'professor|docente|carreira|concursos? de (professores|docentes)|tempo de servico|escalao|horario dos professores|colocacao|burocracia'],
-    ['escola', 'Escola, currículo e exames', 'curricul|exame|avaliacao|escola|aprendizag|sucesso escolar|abandono escolar|ensino basico|ensino secundario|disciplina|cidadania|ensino profissional|manuais|autonomia das escolas'],
-    ['superior', 'Ensino superior, propinas e alojamento', 'ensino superior|universidad|politecnic|propina|bolseiro|acao social|alojamento estudantil|residencias de estudantes|acesso ao ensino superior|mestrado|doutoramento'],
-    ['ciencia', 'Ciência, investigação e inovação', 'ciencia|investigacao|investigador|\\bfct\\b|bolsas de doutoramento|inovacao|i&d|id&i|laboratorios|\\bpesquisa\\b'],
-    ['pre', 'Creches e pré-escolar', 'creche|pre-escolar|pre escolar|jardim de infancia|educacao de infancia|3 anos|ensino pre'],
-    ['inclusiva', 'Educação inclusiva e necessidades especiais', 'inclusiv|necessidades (educativas|especiais)|educacao especial|dislexia|apoio educativo|terapeut|psicologos escolares'],
-    ['digital', 'Escola digital e literacia', 'digital|literacia|tecnologia|computador|inteligencia artificial|ensino a distancia|competencias digitais|programacao'],
-    ['aprendizagem', 'Formação ao longo da vida', 'ao longo da vida|formacao de adultos|qualifica|cursos profissionais|aprendizagem|reconhecimento de competencias|requalificacao'],
-    ['refeicoes', 'Refeições, transportes e apoios escolares', 'refeic|cantina|transporte escolar|manuais escolares|acao social escolar|livros|material escolar|apoios sociais escolares|gratuit']
+    ['professores', 'Professores e carreira docente', 'professor|docente|educadores de infancia|carreira docente|escal(ao|oes)|tempo de servico|colocac|concursos? de (professores|docentes)|quotas no acesso|reforma antecipada|formacao (inicial|continua) de professores'],
+    ['escola', 'Escola, currículos e exames', 'curricul|exames?\\b|provas (de afericao|finais|nacionais)|avaliacao externa|programas escolares|ensino (basico|secundario)|ciclos? (de ensino|do ensino)|1\\.o ciclo|disciplinas?\\b|manuais|autonomia das escolas|agrupamentos|matriculas|turmas|alunos por turma|abandono escolar|sucesso escolar|insucesso|retencoes|escola publica|escolaridade obrigatoria|ensino hibrido|calendario escolar'],
+    ['superior', 'Ensino superior e estudantes', 'ensino superior|universid|politecnic|propina|instituicoes de ensino superior|ies\\b|estudantes|erasmus|residencias (universitarias|de estudantes|estudantis)|alojamento (estudantil|para estudantes)|acao social (no ensino superior|escolar no superior)|bolsas? de estudo|mestrado|licenciatura|academic|acesso ao ensino superior|numerus clausus|estatutos especiais'],
+    ['ciencia', 'Ciência e investigação', 'ciencia|cientific|investigac|investigador|fct\\b|bolsas? de (doutoramento|investigacao)|doutorad|doutoramento|laboratorios|i&d|inovacao|repositorios abertos|acesso aberto|biobanc|recursos geneticos'],
+    ['pre', 'Creches e pré-escolar', 'creche|pre-escolar|pre escolar|jardins? de infancia|educacao de infancia|primeira infancia|0-6 anos|0 aos 6|3 anos'],
+    ['inclusiva', 'Educação inclusiva e apoios', 'inclusiv|necessidades (educativas|especiais|especificas)|educacao especial|dislexia|apoio educativo|terapeut|psicologos (escolares|em todas)|psicologo|mediadores|imigrantes|portugues lingua nao materna|refugiados|lingua gestual'],
+    ['digital', 'Escola digital e literacia', 'digital|literacia|tecnologi|computador|inteligencia artificial|ensino a distancia|competencias digitais|programacao|ecras|telemoveis'],
+    ['adultos', 'Formação de adultos e ensino profissional', 'ao longo da vida|formacao de adultos|educacao e formacao de adultos|qualifica|ensino profissional|cursos profissionais|reconhecimento (de|e validacao de) competencias|requalificacao|oferta formativa|cursos tecnicos|ctesp\\b|transicao para o mercado de trabalho|ensino dual'],
+    ['apoios', 'Refeições, manuais, transportes e ação social', 'refeic|cantina|transporte escolar|manuais escolares|acao social escolar|material escolar|materiais escolares|gratuit|leite escolar|fruta escolar|pequeno-almoco'],
+    ['cidadania', 'Cidadania, bullying e educação sexual', 'cidadania|bullying|educacao sexual|sexualidade|consentimento|igualdade de genero|educacao para a saude|educacao emocional|violencia (escolar|no namoro)|lgbt|educacao ambiental|sustentabilidade'],
+    ['escolha', 'Ensino público, privado e liberdade de escolha', 'cheque-ensino|cheque ensino|vales?\\b|liberdade de escolha|ensino (privado|particular|cooperativo)|particular e cooperativo|contratos de associacao|escolas privadas|financiamento por aluno'],
+    ['artes', 'Artes e desporto na escola', 'ensino artistico|artes|musica|danca|teatro|cinema|educacao fisica|desporto escolar|enriquecimento curricular|atividade fisica']
   ],
   cultura: [
-    ['financiamento', 'Financiamento da cultura', 'financiamento|orcamento da cultura|1% do|apoio as artes|artes\\b|criadores|artistas|estatuto do artista|mecenato|direitos de autor|estatuto dos profissionais'],
-    ['patrimonio', 'Património, museus e arquivos', 'patrimonio|museu|monumento|arquivo|biblioteca|arqueolog|bens culturais|palacios|castelos|restauro'],
-    ['media', 'Comunicação social e serviço público', 'comunicacao social|rtp|lusa|jornalis|imprensa|media|audiovisual|servico publico de (radio|televisao)|radio|televisao|\\bcinema\\b|\\bicA\\b|cinema|publicidade institucional'],
-    ['desporto', 'Desporto e atividade física', 'desporto|desportiv|atletas|atividade fisica|atividade fisica|clubes|futebol|federac|jogos olimpicos|olimpic|educacao fisica|equipamentos desportivos'],
-    ['lingua', 'Língua e cultura portuguesa no mundo', 'lingua portuguesa|lusofon|cplp|camoes|diaspora|cultura portuguesa|ensino do portugues'],
-    ['juventude', 'Juventude e associativismo', 'juventude|jovens|associativismo|cartao jovem|voluntariado|associacoes juvenis'],
-    ['leitura', 'Livro, leitura e criação', 'livro|leitura|plano nacional de leitura|escritor|editor|literatura|teatro|musica|danca|espetaculos|festival']
+    ['financiamento', 'Financiamento da cultura e artistas', 'financiamento (da|para a|das|plurianual) (cultura|artes|estruturas)|orcamento (do estado )?(para a|da) cultura|1% |apoios? (as|a) artes|dgartes|artistas|criadores|estatuto (do|dos) (artista|profissionais da cultura)|profissionais da cultura|trabalhadores da cultura|mecenato|direitos de autor|autores|interpretes|fundo de fomento cultural|servico publico de cultura|instituicoes culturais|tecido cultural|apoio a criacao|concursos de apoio'],
+    ['patrimonio', 'Património, museus e arquivos', 'patrimonio|museu|monumento|arquivo|biblioteca|arqueolog|bens culturais|palacios|castelos|restauro|cinemateca|unesco'],
+    ['media', 'Comunicação social e jornalismo', 'comunicacao social|rtp\\b|lusa\\b|jornalis|imprensa|media\\b|meios de comunicacao|orgaos de comunicacao|audiovisual|servico publico de (radio|televisao)|radio|televisao|publicacoes periodicas|porte pago|verificadores de factos|desinformacao|liberdade de imprensa|erc\\b|regulador'],
+    ['cinema', 'Cinema, música e espetáculos', 'cinema|filme|ica\\b|musica|teatro|danca|espetacul|espectacul|festiva|artes performativas|circo|salas de espetaculo|bilhet'],
+    ['desporto', 'Desporto e atividade física', 'desporto|desportiv|atletas|atividade fisica|actividade fisica|clubes|futebol|federac|olimpic|paralimpic|educacao fisica|equipamentos desportivos|ginasio|alto rendimento|instalacoes desportivas|prid\\b|violencia no desporto|claques'],
+    ['lingua', 'Língua portuguesa e línguas regionais', 'lingua portuguesa|lusofon|cplp\\b|camoes|diaspora|cultura portuguesa|ensino do portugues|linguas regionais|mirandes|lingua gestual|lingua e (a )?cultura'],
+    ['juventude', 'Juventude e associativismo', 'juventude|jovens|associativismo|associacoes|cartao jovem|voluntariado|parlamento dos jovens|cheque-livro|coletividades|movimento associativo'],
+    ['livro', 'Livro e leitura', 'livro|livrarias|leitura|plano nacional de leitura|escritor|editor|literatura|cheque-livro'],
+    ['acesso', 'Acesso à cultura no território', 'acesso a cultura|democratizacao da cultura|descentraliz|territorio|rede (de|nacional de) (teatros|cineteatros|museus|bibliotecas)|equipamentos culturais|programacao cultural|gratuit|publicos|interior|municipios'],
+    ['memoria', 'Memória, história e identidade', 'memoria|historia|historic|colonial|descobrimentos|25 de abril|identidade (nacional|cultural)|woke|ideologia de genero|tradic|cultura popular|tauromaquia|touradas']
   ],
   economia: [
-    ['empresas', 'Empresas, PME e burocracia', 'pme|empresas|empresarial|burocracia|licenciamento|simplex|simplific|empreendedor|startup|start-up|tecido empresarial|micro'],
-    ['impostos_emp', 'IRC e fiscalidade das empresas', 'irc|derrama|tributacao autonoma|incentivos fiscais|beneficios fiscais|fiscalidade das empresas|taxa de irc|imposto sobre as empresas'],
-    ['inovacao', 'Inovação, indústria e exportações', 'inovacao|industria|industrial|exporta|internacionalizacao|tecnologia|digital|reindustrializ|cadeias de valor|competitividade|produtividade'],
-    ['energia', 'Energia e preços', 'energia|eletricidade|electricidade|gas\\b|combustiveis|petroleo|refinaria|renovav|tarifa|precos da energia|sector energetico'],
-    ['turismo', 'Turismo', 'turism|turista|hotelaria|restauracao|alojamento local|hoteleir|destino'],
-    ['consumidores', 'Consumidores, preços e concorrência', 'consumidor|concorrencia|controlo de precos|inflacao|cartel|monopolio|cabaz|credito ao consumo|\bbancos?\b|seguradora|comissoes bancarias|livro de reclamacoes'],
-    ['publico', 'Empresas públicas e privatizações', 'empresas publicas|privatiza|nacionaliz|sector empresarial do estado|setor empresarial do estado|tap\\b|ctt|participacoes|golden share|parcerias publico'],
-    ['fundos', 'Fundos europeus e investimento', 'fundos europeus|prr|portugal 2030|investimento|capitalizacao|banco de fomento|financiamento|capital de risco|bolsa|mercado de capitais'],
-    ['regional', 'Coesão territorial e interior', 'coesao|interior|baixa densidade|despovoamento|desertificacao|periferia|regioes|desenvolvimento regional|territorio']
+    ['empresas', 'Empresas, PME e burocracia', 'pme\\b|pmes\\b|empresas|empresarial|empresarios|burocracia|licenciamento|simplex|simplific|empreendedor|startup|start-up|tecido empresarial|microempresas|custos de contexto|sandbox'],
+    ['impostos_emp', 'Impostos e incentivos às empresas', 'irc\\b|derrama|tributacao autonoma|incentivos fiscais|beneficios fiscais|fiscalidade|taxa de irc|imposto sobre as empresas|majora|creditos? fisca'],
+    ['inovacao', 'Inovação, indústria e exportações', 'inovacao|industria|industrial|exporta|internacionaliz|tecnologi|reindustrializ|cadeias de valor|competitividade|produtividade|inteligencia artificial|biotecnologia|software|incubadora|aceleradora|fab labs|living labs|videojogo|semicondutor|agendas mobilizadoras|clusters?\\b|polos'],
+    ['energia', 'Energia, combustíveis e preços', 'energia|eletricidade|electricidade|gas\\b|combustiveis|petroleo|refinaria|renovav|tarifa|precos da energia|sector energetico|eletrointensiv|hidrogenio'],
+    ['turismo', 'Turismo', 'turism|turista|hotelaria|hoteleir|restauracao|alojamento local|destino portugal'],
+    ['consumidores', 'Consumidores, preços e concorrência', 'consumidor|concorrencia|controlo de precos|precos (dos|de) bens|inflacao|cartel|monopolio|cabaz|credito ao consumo|bancos?\\b|banca\\b|seguradora|comissoes bancarias|livro de reclamacoes|literacia financeira|arbitragem de consumo|obsolescencia|indice de reparacao|direito a reparacao|pagamento eletronico|margens'],
+    ['publico', 'Empresas públicas e privatizações', 'empresas publicas|privatiza|nacionaliz|sector empresarial do estado|setor empresarial do estado|tap\\b|ctt\\b|cgd\\b|caixa geral|golden share|parcerias publico|estrutura acionista|banco publico'],
+    ['fundos', 'Investimento e fundos europeus', 'fundos europeus|prr\\b|portugal 2030|pt2030|investimento|capitaliza|banco (portugues )?de fomento|bpf\\b|capital de risco|mercado de capitais|bolsa\\b|investidores|captacao de investimento'],
+    ['regional', 'Interior e coesão territorial', 'coesao|interior|baixa densidade|despovoamento|desertificacao|periferia|regioes|desenvolvimento (regional|local)|territorio|economias locais|mundo rural'],
+    ['mar', 'Economia do mar', 'economia do mar|economia azul|naval|construcao (e reparacao )?naval|portuari|pescado|recursos (vivos )?marinhos|maritim|mar\\b|oceano|atlantic|biotecnologia azul'],
+    ['regulacao', 'Reguladores e ordens profissionais', 'regulador|entidades reguladoras|ordens profissionais|profissoes (reguladas|autorreguladas)|insolvenc|justica economica|recuperacao de empresas|autoridade da concorrencia'],
+    ['circular', 'Economia circular e reparação', 'economia circular|reutiliz|reciclag|retoma|reparacao|recondicion|desperdicio'],
+    ['jogo', 'Jogo e apostas', 'jogos? (de (azar|fortuna)|e apostas|online)|apostas|raspadinha|casino|euromilhoes|ludopatia']
   ],
   habitacao: [
-    ['rendas', 'Rendas e arrendamento', 'arrend|\\brendas?\\b|inquilin|senhori|despejo|renda acessivel|contrato de arrendamento|nrau|lei das rendas'],
-    ['compra', 'Comprar casa: crédito e garantias', 'credito|hipotec|prestacao|compra de (casa|habitacao)|1\\.a habitacao|primeira habitacao|garantia publica|\\bimt\\b|jovens|aquisicao|entrada inicial|taxas de juro|euribor|poupanca habitacao'],
-    ['publica', 'Habitação pública e acessível', 'habitacao (publica|acessivel|a custos|social|cooperativ)|parque (habitacional|publico)|cooperativ|renda acessivel|programa de arrendamento acessivel|1\\.o direito|primeiro direito|bairros? (social|sociais)|\\bihru\\b|habitacao a precos|habitacao condigna|custos controlados'],
-    ['alojamento', 'Alojamento local', 'alojamento local|\\bal\\b|plataformas digitais|airbnb|alojamento turistico'],
-    ['solo', 'Solo, construção e licenciamento', 'licenciament|\\bsolo\\b|solos|construc|urbaniz|urbanismo|loteament|\\bpdm\\b|ordenamento|rural|terrenos|edificabilidade|gestao urbanistica|\\bcodigo da construcao'],
-    ['reabilitacao', 'Reabilitação e imóveis devolutos', 'reabilit|devolut|degrad|patrimonio edificado|obras de conservacao|eficiencia energetica dos edificios|isolamento termico|prediais'],
-    ['semabrigo', 'Sem-abrigo', 'sem-abrigo|sem abrigo|situacao de sem|pessoas em situacao de sem'],
-    ['transportes', 'Transportes públicos e mobilidade', 'transporte|ferroviari|ferrovia|comboio|\\bcp\\b|metro\\b|metropolitano|autocarro|passe|tgv|alta velocidade|mobilidade|ciclovia|bicicleta|carris|transtejo|mobilidade eletrica|tarifario'],
-    ['estradas', 'Estradas, portagens e segurança rodoviária', 'estrada|rodovia|rodoviar|portagem|scut|autoestrada|ip\\d|a\\d{1,2}\\b|ponte|seguranca rodoviaria|circulacao|\\bacidentes? de viacao'],
-    ['aeroportos', 'Aeroportos e portos', 'aeroport|\\bana\\b|luis de camoes|montijo|alcochete|portuari|\\bporto de|portos|maritim|navegacao|terminal']
+    ['rendas', 'Rendas e arrendamento', 'arrend|rendas?\\b|inquilin|senhori|despejo|renda acessivel|contratos? de arrendamento|nrau\\b|lei das rendas|porta 65|subsidiacao aos arrendatarios|apoio (ao pagamento )?da renda|atualizacao de rendas'],
+    ['compra', 'Comprar casa: crédito, impostos e jovens', 'credito (a|a habitacao|habitacao|bonificado)|hipotec|prestac(ao|oes) da casa|compra de (casa|habitacao|imoveis)|1\\.a habitacao|primeira habitacao|habitacao propria|garantia (publica|do estado)|imt\\b|imposto de selo|aquisicao de (casa|habitacao)|taxas de juro|euribor|poupanca|nao residentes|vistos gold|jovens'],
+    ['publica', 'Habitação pública e acessível', 'habitacao (publica|acessivel|a custos|social|cooperativ|a precos)|parque (habitacional|publico)|cooperativas? de habitacao|programa de arrendamento acessivel|1\\.o direito|primeiro direito|bairros? (social|sociais|municipais)|ihru\\b|habitacao condigna|custos controlados|construcao publica|investimento publico (na|em) habitacao|bolsa (publica )?de (fogos|imoveis)|imoveis publicos|patrimonio publico|gabinetes de apoio a habitacao'],
+    ['alojamento', 'Alojamento local e turismo', 'alojamento local|al\\b|plataformas digitais de alojamento|airbnb|alojamento turistico|pressao turistica|licencas de al'],
+    ['solo', 'Solo, construção e licenciamento', 'licenciament|licen-ciamento|solo\\b|solos\\b|construc|urbaniz|urbanismo|urbanistic|loteament|pdm\\b|ordenamento do territorio|planos diretores|terrenos|edificabilidade|codigo da construcao|deferimento tacito|rjigt\\b|instrumentos de gestao territorial|cidades de 15 minutos|centralidades'],
+    ['reabilitacao', 'Reabilitação, imóveis vazios e eficiência', 'reabilit|devolut|degrad|patrimonio edificado|obras|eficiencia energetica (dos edificios|na habitacao|das habitacoes)|isolamento termico|conforto termico|pobreza energetica|amianto|imi\\b|valor patrimonial|vpt\\b|casa, conforto e clima|edificios'],
+    ['semabrigo', 'Sem-abrigo e emergência habitacional', 'sem-abrigo|sem abrigo|situacao de sem|housing first|housing-first|emergencia habitacional|alojamento temporario|alojamento de emergencia'],
+    ['ferrovia', 'Comboio e ferrovia', 'ferroviar|ferrovia|comboio|cp\\b|alta velocidade|tgv\\b|linhas? (ferrea|do|da|de) |bitola|eletrificacao|terceira travessia|ip\\b|infraestruturas de portugal'],
+    ['transportes', 'Transportes públicos e mobilidade', 'transportes? (publico|coletivo|de passageiros)|metro\\b|metropolitano|metro do|autocarro|passes?\\b|mobilidade|ciclovia|bicicleta|carris|transtejo|stcp|tarifario|tvde\\b|taxi|trotinete|carregamento|veiculos eletricos|faixas bus|estacionamento'],
+    ['estradas', 'Estradas, portagens e segurança rodoviária', 'estrada|rodovia|rodoviar|portage|scut|ex-scut|autoestrada|auto-estrada|ic\\d|ip\\d|a\\d{1,2}\\b|pontes?\\b|seguranca rodoviaria|sinistralidade|acidentes? (de viacao|rodoviarios)|carta de conducao|velocidade'],
+    ['aeroportos', 'Aeroportos, portos e aviação', 'aeroport|ana\\b|luis de camoes|montijo|alcochete|aviacao|voos|espaco aereo|companhias aereas|portuari|porto de|portos\\b|maritim|navegacao|terminal|cabotagem|ligacoes aereas|tap\\b'],
+    ['redes', 'Telecomunicações, água e outras redes', 'telecomunica|rede movel|5g\\b|fibra|internet|cabos submarinos|banda larga|cobertura de rede|abastecimento de agua|saneamento|aguas pluviais|drenagem|infraestruturas (basicas|essenciais)']
   ],
   agricultura: [
-    ['rendimento', 'Rendimento dos agricultores e PAC', 'pac\\b|politica agricola|rendimento|agricultores|jovens agricultores|subsidios|ajudas|apoios a agricultura|pagamentos diretos|preco(s)? (dos|ao) produtor|margens|cadeia de valor'],
-    ['agua', 'Água, regadio e seca', 'agua|regadio|seca|barragem|alqueva|rega|irrigac|escassez|dessaliniza|reutilizacao de aguas'],
-    ['pescas', 'Pescas e aquicultura', 'pesca|pescad|aquicultura|frota|lota|mar\\b|oceano|economia azul|marisqueir|pescado|quotas'],
-    ['florestas', 'Florestas e incêndios', 'floresta|florestal|incendio|fogos rurais|\\bsgifr\\b|cadastro|matos|eucalipto|sapadores|gestao florestal|prevencao de incendios|autoridade'],
-    ['producao', 'Produção local, pequena agricultura e biológica', 'biologic|agroecolog|producao local|circuitos curtos|pequena agricultura|agricultura familiar|mercados locais|produtos locais|soberania alimentar|autossufici|agricultura sustentavel|baldios'],
-    ['animais', 'Pecuária e bem-estar animal', 'pecuaria|animais|bem-estar animal|gado|veterinari|touradas|abate|matadouro|zoonoses'],
-    ['terra', 'Terra, jovens e acesso', 'terra\\b|bolsa de terras|arrendamento rural|propriedade rural|minifundio|emparcelamento|rural|ruralidade|explorac']
+    ['rendimento', 'Rendimento dos agricultores e PAC', 'pac\\b|politica agricola comum|rendimento|agricultores|jovens agricultores|subsidios|ajudas|apoios a agricultura|pagamentos diretos|precos? (dos|ao|justos? ao) produtor|margens|cadeia (de valor|agroalimentar)|organizacoes de produtores|seguro de colheitas|seguros agricolas|intermediacao|grande distribuicao|fileira'],
+    ['agua', 'Água, regadio e seca', 'agua\\b|regadio|seca\\b|secas\\b|barragen|barragem|alqueva|rega\\b|perimetros de rega|irrigac|escassez|dessaliniza|reutilizacao de aguas|aquiferos|armazenamento de agua'],
+    ['pescas', 'Pescas e aquicultura', 'pesca|pescad|aquicultura|frota|lota\\b|lotas\\b|marisqu|pescado|quotas de pesca|aparelhos de pesca|mar\\b|oceano|economia azul|espaco maritimo'],
+    ['florestas', 'Florestas e incêndios', 'floresta|florestal|incendio|fogos? rura|fogo controlado|uso de fogo|sgifr\\b|cadastro|matos|eucalipt|sapadores|gestao florestal|montado|sobreiro|azinh|pinhal|madeira\\b|resina|baldios|condominios de aldeia'],
+    ['producao', 'Biológico, local e soberania alimentar', 'biologic|agroecolog|producao local|circuitos curtos|pequena agricultura|agricultura familiar|pequenos agricultores|mercados locais|produtos locais|soberania alimentar|autossufici|autoabastecimento|agricultura (sustentavel|regenerativa)|pastoreio|racas autoctones|sementes|patentes|transgenic|ogm\\b'],
+    ['animais', 'Pecuária e bem-estar animal', 'pecuar|animais|bem-estar animal|bem- -estar|gado|veterinari|sanidade animal|abate|matadouro|zoonoses|pintainhos|explorac(ao|oes) (de animais|pecuarias|intensivas)|producao intensiva|origem animal|cativeiro|leite'],
+    ['terra', 'Terra, mundo rural e jovens', 'terras?\\b|bolsa de terras|arrendamento rural|propriedade rural|minifundio|emparcelamento|mundo rural|ruralidade|territorios rurais|aldeias|explorac(ao|oes) (agricola|familiar)|despovoamento'],
+    ['inovacao', 'Inovação, digital e conhecimento agrícola', 'inovacao|digitaliz|investigacao|conhecimento|capacitacao|aconselhamento tecnico|extensao rural|agricultura de precisao|tecnologi|melhores praticas'],
+    ['solo', 'Solo, pesticidas e fertilizantes', 'solo\\b|solos\\b|pesticida|fitofarmac|fitossanit|fertilizante|adubos|glifosato|qualidade do solo|aptidao|uso dos solos|erosao']
   ],
   defesa: [
-    ['orcamento', 'Orçamento da Defesa e NATO', 'nato|2% do pib|orcamento|despesa (com a )?defesa|lei de programacao|investimento (em|na) defesa|meta|compromissos'],
-    ['forcas', 'Forças Armadas: pessoal e carreiras', 'forcas armadas|militar|militares|efetivos|recrutamento|carreira|vencimentos|saude militar|reservistas|servico militar|ex-combatentes|veteranos'],
-    ['equipamento', 'Equipamento e indústria de defesa', 'equipamento|material|navios|aeronaves|meios|industria de defesa|modernizacao|aquisicao|cibers|drones|armamento|fragatas'],
-    ['servico', 'Serviço militar e voluntariado', 'servico militar|servico civico|voluntari|conscricao|servico nacional|obrigatorio'],
-    ['paz', 'Paz, desarmamento e nuclear', 'paz\\b|desarm|nuclear|armas|corrida ao armamento|neutralidade|guerra|conflito|negociac']
+    ['orcamento', 'Orçamento da Defesa e NATO', 'nato\\b|otan\\b|2% do pib|3,5%|orcamento|despesa (com a )?defesa|lei de programacao|investimento (em|na) defesa|compromissos|fundos|financiamento|redirecionad'],
+    ['forcas', 'Militares: pessoal e carreiras', 'forcas armadas|militar|militares|efetivos|recrutamento|carreira|vencimentos|saude militar|reservistas|ex-combatentes|antigos? combatentes|veteranos|pracas\\b|quadros permanentes|associacoes profissionais|subsidio de insularidade|condicao militar'],
+    ['equipamento', 'Equipamento e indústria de defesa', 'equipamento|material|navios|aeronaves|meios\\b|industria (de|da) defesa|base tecnologica|cluster|duplo uso|modernizacao|aquisicao|drones|armamento|fragatas|submarinos|idd\\b|consorcios'],
+    ['ciber', 'Ciberdefesa e novas ameaças', 'ciber|espaco\\b|inteligencia artificial|sistemas autonomos|ameacas (hibridas|emergentes)|desinformacao|cabos submarinos|infraestruturas criticas|dimensoes complexas'],
+    ['servico', 'Serviço militar e reserva', 'servico militar|servico civico|voluntari|conscricao|servico nacional|obrigatorio|reserva|mobilizacao|regime de contrato'],
+    ['soberania', 'Mar, soberania e missões', 'mar\\b|maritim|soberania|missoes|missao|forcas nacionais destacadas|busca e salvamento|resgate|protecao civil|plataforma continental|atlantico|zona economica'],
+    ['paz', 'Paz, desarmamento e Ucrânia', 'paz\\b|desarm|nuclear|armas\\b|corrida ao armamento|neutralidade|guerra|conflito|ucrania|russia'],
+    ['lei', 'Leis e organização da Defesa', 'lei (da|de) defesa|lei organica|estrategia (da|de) defesa|conceito estrategico|estado-maior|chefia|organizacao|tutela|formacao e educacao estrategica|ministerio da defesa']
   ],
   justica: [
-    ['tribunais', 'Tribunais, lentidão e magistratura', 'tribunal|tribunais|magistrad|ministerio publico|processos|morosidade|lentidao|justica|julgamento|juiz|juizes|\\bcsm\\b|\\bcsmp\\b|\\bcej\\b|acesso ao direito|apoio judiciario'],
-    ['corrupcao', 'Corrupção e transparência', 'corrupcao|transparencia|conflito de interesses|lobby|enriquecimento|branqueamento|crime economico|mecanismo nacional anticorrupcao|denunciantes|whistleblow|financiamento partidario'],
-    ['policia', 'Polícias e forças de segurança', 'policia|psp\\b|\\bgnr\\b|forcas de seguranca|agentes|esquadras|policiamento|videovigilancia|seguranca publica|carreiras? policiais|pj\\b|policia judiciaria|\\bsef\\b|policia municipal'],
-    ['prisoes', 'Prisões e reinserção', 'prisao|prisoes|estabelecimento prisional|reclus|reinsercao|penas|pena\\b|sistema prisional|guardas prisionais|liberdade condicional|execucao de penas'],
-    ['crime', 'Crime, penas e segurança', 'crime|criminal|criminalidade|penal|violacao|pena(s)? (mais|de)|prisao perpetua|reincidente|cadastro criminal|criminosos|crime violento|trafico|droga'],
-    ['direitos', 'Direitos, liberdades e garantias', 'direitos|liberdades|garantias|constituicao|constitucional|protecao de dados|privacidade|igualdade|discrimin|liberdade de|direitos fundamentais'],
-    ['familia', 'Família, menores e violência doméstica', 'violencia domestica|menores|tutelar|adocao|familia|guarda|divorcio|maus-tratos|protecao de criancas|cpcj|vitimas|apoio a vitimas|menor'],
-    ['imigracao', 'Imigração, fronteiras e asilo', 'imigra|fronteira|asilo|refugiad|estrangeir|expulsao|nacionalidade|aima|vistos|legalizacao|migrante|fluxos migratorios'],
-    ['protecao', 'Proteção civil e emergência', 'protecao civil|bombeiro|socorro|emergencia|catastrofe|sismo|inundac|calamidade|resgate|anepc']
+    ['tribunais', 'Tribunais e rapidez da justiça', 'tribuna|magistrad|ministerio publico|procuradoria|processos|megaprocessos|morosidade|lentidao|celeridade|julgamento|juiz|juizes|csm\\b|csmp\\b|cej\\b|oficiais de justica|organizacao judiciaria|justica administrativa|arbitra|meios alternativos|julgados de paz|mapa judiciario'],
+    ['acesso', 'Acesso à justiça e advogados', 'acesso ao direito|acesso a justica|apoio judiciario|custas|taxas de justica|advogad|ordem dos advogados|solicitador|patrono|defensor publico|provedor'],
+    ['corrupcao', 'Corrupção e transparência', 'corrupcao|transparencia|conflito de interesses|lobby|enriquecimento|branqueamento|crime economico|criminalidade economica|mecanismo nacional anticorrupcao|denunciante|whistleblow|financiamento partidario|contas dos partidos|magnitsky|titulares de cargos'],
+    ['policia', 'Polícias e forças de segurança', 'policia|psp\\b|gnr\\b|forcas de seguranca|forcas e servicos de seguranca|agentes|esquadras|postos territoriais|policiamento|videovigilancia|bodycam|seguranca publica|seguranca interna|pj\\b|unef\\b|sef\\b|policia municipal'],
+    ['prisoes', 'Prisões e reinserção', 'prisao|prisoes|prisiona|estabelecimentos? prisiona|reclus|reinsercao|reintegra|guardas prisionais|liberdade condicional|execucao de penas|pulseira'],
+    ['crime', 'Crime e penas', 'crime|crimes|criminal|criminalidade|penal|penas?\\b|prisao perpetua|castracao|reincid|criminosos|trafico|droga|agravar|moldura|cadeia\\b|investigacao criminal|forense|ciberseguranca|cibercrime'],
+    ['direitos', 'Direitos, liberdades e garantias', 'direitos (fundamentais|humanos|civis|das pessoas|lgbt)|liberdades?\\b|garantias|protecao de dados|privacidade|liberdade de (expressao|religiao|reuniao)|discrimin|registo civil|nome proprio|identidade de genero|autodeterminacao|eutanasia|morte medicamente assistida|testamento vital|mutilacao'],
+    ['familia', 'Crianças, família e violência doméstica', 'violencia domestica|violencia (contra as mulheres|de genero|sexual|no namoro)|vitimas|casas-abrigo|menores|crianca|criancas|tutelar|adocao|acolhimento|guarda\\b|divorcio|responsabilidades parentais|maus-tratos|cpcj\\b|comissoes de protecao|provedor da crianca|gerac(ao|oes) futuras'],
+    ['imigracao', 'Imigração, fronteiras e nacionalidade', 'imigra|fronteira|asilo|refugiad|estrangeir|expulsao|afastamento|nacionalidade|aima\\b|vistos?\\b|legalizacao|regulariz|migrante|fluxos migratorios|autorizac(ao|oes) de residencia|manifestac(ao|oes) de interesse'],
+    ['protecao', 'Proteção civil, bombeiros e emergência', 'protecao civil|bombeir|socorro|emergencia|catastrofe|sism|inundac|calamidade|resgate|anepc\\b|salvamento|nadadores-salvadores|banhistas|riscos naturais'],
+    ['armas', 'Armas, caça e segurança privada', 'armas?\\b|caca\\b|cacador|carta de cacador|seguranca privada|explosivos|pirotecnia'],
+    ['eleicoes', 'Eleições, partidos e participação', 'voto|votar|eleic|eleitor|eleitoral|partidos|assinaturas|referendo|peticao|iniciativa (legislativa|popular)|deputados|assembleia da republica|recenseamento']
   ],
   ambiente: [
-    ['clima', 'Clima e emissões', 'clima|emissoes|co2|carbono|neutralidade carbonica|aquecimento|descarbonizacao|gases com efeito|\\bpnec\\b|transicao climatica|\\blei de bases do clima|adaptacao as alteracoes|alteracoes climaticas'],
-    ['energia', 'Energias renováveis e eficiência', 'renovav|solar|eolica|fotovoltaic|hidrogenio|eficiencia energetica|autoconsumo|comunidades de energia|combustiveis fosseis|carvao|gas natural|petroleo|prospecao|nuclear|biomassa|geotermia'],
-    ['agua', 'Água, saneamento e secas', 'agua|saneamento|aguas residuais|seca|barragem|rios|ribeira|recursos hidricos|litoral|erosao costeira|\\bsimulacao|bacias hidrograficas|fugas'],
-    ['residuos', 'Resíduos e economia circular', 'residuo|reciclag|economia circular|plastico|lixo|aterro|deposito|reutiliz|embalagens|descartavel|compostagem|desperdicio|incineracao'],
-    ['natureza', 'Natureza, biodiversidade e áreas protegidas', 'biodiversidade|natureza|areas protegidas|especies|habitats|natura 2000|\\bicnf\\b|parques naturais|conservacao da natureza|fauna|flora|zonas humidas|mar\\b|oceano'],
-    ['animais', 'Bem-estar animal', 'animal|animais|touradas|tauromaq|canil|abandono|maus-tratos a animais|cacar|caca\\b|circos|companhia|estatuto juridico dos animais|veterinar'],
-    ['mobilidade', 'Mobilidade sustentável', 'mobilidade|transportes publicos|veiculos eletricos|mobilidade eletrica|bicicleta|ciclovia|passe|carros|poluicao|zonas de baixas emissoes|trotinete'],
-    ['agricultura', 'Agricultura, floresta e solo', 'agricultura|florest|incendio|pesticida|agroecolog|solo|desertificacao|biologic|glifosato|monocultura|eucalipto'],
-    ['minas', 'Minas, lítio e licenças', 'minas?\\b|litio|mineracao|prospecao|extracao|licenciamento ambiental|avaliacao de impacto|aaeA|impacto ambiental|pedreiras|licenca ambiental'],
-    ['poluicao', 'Poluição, ar e ruído', 'poluicao|qualidade do ar|ruido|contaminac|toxic|quimic|amianto|radao|saude ambiental|poluentes|emissoes de|atmosfera']
+    ['clima', 'Clima e emissões', 'clima|emissoes|co2\\b|carbono|neutralidade carbonica|aquecimento global|descarboniz|gases (com|de) efeito de estufa|pnec\\b|transicao (climatica|justa|verde)|adaptacao|alteracoes climaticas|lei de bases do clima|eventos extremos|meteorolog'],
+    ['energia', 'Energia renovável e eficiência', 'renovav|solar|eolic|fotovoltaic|paineis|hidrogenio|eficiencia energetica|autoconsumo|comunidades de energia|combustiveis fosseis|carvao|gas natural|petroleo|nuclear|biomassa|geotermi|isp\\b|centros de dados|consumo energetico|rede eletrica|transicao energetica|offshore'],
+    ['agua', 'Água, rios e litoral', 'agua\\b|aguas\\b|saneamento|aguas residuais|etar\\b|rios\\b|ribeiras?\\b|recursos hidricos|lei da agua|litoral|erosao costeira|costa\\b|bacias hidrograficas|estuar|zonas humidas|aquiferos|seca\\b|secas\\b'],
+    ['residuos', 'Resíduos e economia circular', 'residuo|reciclag|economia circular|plastico|lixo|aterro|reutiliz|embalagens|descartave|compostagem|desperdicio|incinera|recolha|pay as you throw|payt\\b|reparacao|depositos?\\b|tara\\b'],
+    ['natureza', 'Natureza, biodiversidade e áreas protegidas', 'biodiversidade|natureza|areas? protegidas?|especies|habitats|natura 2000|icnf\\b|parques? naturais|conservacao|restauro|fauna|flora|ecossistemas|arvores|polinizadores|oceano|mar\\b|marinh|lei do restauro'],
+    ['animais', 'Bem-estar animal', 'animais|animal|touradas|tauromaq|canis|gatis|abandono|maus-tratos|caca\\b|circos|companhia|veterinari|esterilizac|colonias|delfinario|zoologic|mamiferos marinhos|acumulacao de animais'],
+    ['mobilidade', 'Mobilidade e transportes limpos', 'mobilidade|transportes? publicos?|veiculos (eletricos|electricos)|bicicleta|ciclovia|passe\\b|carros|automovel|zonas de baixas emissoes|trotinete|carregamento|aviacao'],
+    ['agricultura', 'Agricultura, floresta e solo', 'agricultura|agricola|florest|incendio|pesticida|agroecolog|solo\\b|solos\\b|desertificacao|biologic|glifosato|monocultura|eucalipt|pastoreio|regadio'],
+    ['minas', 'Minas, lítio e licenças ambientais', 'minas?\\b|mineir|litio|minera|prospec|extraca|licenciamento ambiental|avaliac(ao|oes) de impacte|avaliac(ao|oes) de impacto|impacte ambiental|impacto ambiental|pedreiras|licenca ambiental|aia\\b|compensacao dos territorios'],
+    ['poluicao', 'Poluição, ar e ruído', 'poluic|poluente|qualidade do ar|ruido|contamina|toxic|quimic|amianto|radao|saude ambiental|particulas|atmosfer'],
+    ['territorio', 'Ordenamento do território e cidades', 'ordenamento|gestao territorial|rjigt\\b|planos? (diretor|de ordenamento)|espacos verdes|cidades|urban|espaco maritimo|ran\\b|ren\\b|reserva (agricola|ecologica)'],
+    ['governanca', 'Leis, impostos e organização ambiental', 'fiscalidade verde|taxa de carbono|isencoes fiscais|contratacao publica ecologica|compras publicas|apa\\b|agencia portuguesa do ambiente|fundo ambiental|ministerio do ambiente|crimes ambientais|tribunal internacional|provedor|direito ao ambiente']
   ],
   financas: [
-    ['irs', 'IRS e rendimentos das famílias', 'irs|escalao|escaloes|rendimentos? das familias|jovens|imposto sobre o rendimento|deducao|deducoes|mínimo de existencia|minimo de existencia|taxa de irs|retencao na fonte|tributacao dos rendimentos|englobamento'],
-    ['iva', 'IVA e impostos sobre o consumo', '\\biva\\b|imposto sobre o valor|isv\\b|iec|imposto sobre produtos petroliferos|\\bispa|imposto do selo|consumo|taxa reduzida|cabaz alimentar|bens essenciais|tabaco|imposto automovel'],
-    ['patrimonio', 'Imposto sobre o património: IMI, IMT, herança', '\\bimi\\b|\\bimt\\b|patrimonio|heranc|sucessao|mais-valias|imposto de selo|adicional|riqueza|grandes fortunas|imposto sobre grandes|contribuic?ao extraordinaria|taxa de mais-valias'],
-    ['empresas', 'IRC e impostos sobre empresas', 'irc|derrama|empresas|tributacao autonoma|lucros|grandes empresas|multinacionais|banca|bancos|sobrelucros|contribuicao do sector bancario|energeticas|offshore|paraisos fiscais|evasao'],
-    ['divida', 'Dívida pública, défice e contas certas', 'divida|defice|excedente|contas certas|equilibrio orcamental|saldo orcamental|juros|orcamento|despesa publica|sustentabilidade das financas|regra de ouro|tratado orcamental|regras orcamentais|consolidacao'],
-    ['fiscalidade', 'Fraude, evasão e administração fiscal', 'evasao|fraude|fuga ao fisco|fuga fiscal|autoridade tributaria|contencioso|inspecao tributaria|beneficios fiscais|codigo tributario|estabilidade fiscal|obrigacoes declarativas|paraisos fiscais|justica tributaria|administracao fiscal'],
-    ['funcionarios', 'Função pública: carreiras e salários', 'funcao publica|funcionarios publicos|trabalhadores da administracao|carreiras|\\bsiadap\\b|descongelamento|progressao|vencimentos|remuneracoes|administracao publica|tabela remuneratoria|trabalhadores em funcoes publicas'],
-    ['seguranca', 'Segurança social: financiamento', 'seguranca social|contribuic|taxa social unica|\\btsu\\b|capitalizacao|fundo de estabilizacao|plafonamento|sustentabilidade'],
-    ['europa', 'Fundos europeus e PRR', 'fundos europeus|\\bprr\\b|portugal 2030|execucao|fundos|bruxelas|uniao europeia|subvencoes|programa operacional']
+    ['irs', 'IRS e impostos sobre o trabalho', 'irs\\b|escalao|escaloes|imposto sobre o rendimento|deduc|minimo de existencia|taxa de irs|retencao na fonte|tributacao dos rendimentos|englobamento|irs jovem|categoria a|rendimentos do trabalho|carga fiscal'],
+    ['iva', 'IVA e impostos sobre o consumo', 'iva\\b|imposto sobre o valor|isv\\b|iuc\\b|iec\\b|isp\\b|imposto sobre produtos petroliferos|consumo|taxa reduzida|cabaz|bens essenciais|tabaco|imposto automovel|combustiveis|taxa de copia privada'],
+    ['patrimonio', 'Património, herança e grandes fortunas', 'imi\\b|imt\\b|patrimonio|heranc|sucess|mais-valias|imposto de selo|aimi\\b|adicional|riqueza|grandes fortunas|solidariedade sobre|valor patrimonial|imobiliario'],
+    ['empresas', 'Impostos sobre empresas e banca', 'irc\\b|derrama|tributacao autonoma|lucros|grandes empresas|multinacionais|banca\\b|bancos?\\b|sobrelucros|lucros extraordinarios|contribuic(ao|oes) (extraordinaria|do sector|sobre o sector)|energeticas|dividendos|empresas'],
+    ['divida', 'Dívida, défice e despesa pública', 'divida|defice|excedente|contas certas|equilibrio orcamental|saldo|juros|despesa (publica|primaria)|sustentabilidade das financas|regras orcamentais|tratado orcamental|consolidac|norma-travao|orcamento|orcamental|cativac|conselho das financas publicas'],
+    ['fiscalidade', 'Fraude, evasão e paraísos fiscais', 'evasao|fraude|fuga ao fisco|fuga fiscal|planeamento fiscal agressivo|offshore|paraisos fiscais|jurisdic(ao|oes) nao cooperant|branqueamento|autoridade tributaria|at\\b|inspecao tributaria|contencioso|codigo tributario|estabilidade fiscal|obrigacoes declarativas|justica tributaria|administracao fiscal|beneficios fiscais|simplificacao fiscal'],
+    ['funcionarios', 'Função pública: carreiras e salários', 'funcao publica|funcionarios publicos|trabalhadores (da administracao|em funcoes publicas|do estado)|tecnicos superiores|carreiras|siadap\\b|descongel|progress|vencimentos|tabela remuneratoria|adse\\b|tempo de servico|mobilidade de funcionarios|formacao continua'],
+    ['seguranca', 'Segurança Social: financiamento', 'seguranca social|contribuic(ao|oes) (para a|sociais)|taxa social unica|tsu\\b|capitalizacao|fundo de estabilizacao|plafonamento|sustentabilidade da seguranca'],
+    ['europa', 'Fundos europeus e PRR', 'fundos europeus|prr\\b|portugal 2030|execucao dos fundos|bruxelas|uniao europeia|subvencoes|programa operacional|fundo soberano|portal da transparencia'],
+    ['estado', 'Empresas públicas, compras e serviços do Estado', 'empresas publicas|privatiza|reversao|tap\\b|cgd\\b|caixa geral|compras publicas|contratacao publica|concursos publicos|ppp\\b|parcerias publico|setor empresarial|sector empresarial|banco de portugal|sistema financeiro|supervisao financeira|regulac|gestores publicos|centrais de compras|fornecedores do estado|cargos de nomeacao'],
+    ['verde', 'Impostos verdes e sobre veículos', 'fiscalidade verde|taxa (de gestao de residuos|de carbono|sobre)|imposto (sobre veiculos|unico de circulacao)|subsidios aos combustiveis|combustiveis fosseis|clima na gestao financeira'],
+    ['cripto', 'Criptoativos e mercados', 'cripto|ganhos de capital|mais-valias mobiliarias|mercados financeiros|bolsa de valores'],
+    ['poupanca', 'Poupança e literacia financeira', 'poupanca|certificados de aforro|aforro|pe-de-meia|literacia financeira|contas? poupanca|ppr\\b|investimento (das familias|de retalho)|mercado de capitais']
   ],
   externos: [
-    ['ue', 'União Europeia e orçamento europeu', 'uniao europeia|\\bue\\b|europeu|europeia|bruxelas|tratados|parlamento europeu|comissao europeia|quadro financeiro|zona euro|euro\\b|integracao europeia|federal|soberania|mercado unico|pacto de estabilidade'],
-    ['nato', 'NATO e defesa europeia', 'nato|otan|defesa europeia|exercito europeu|seguranca europeia|atlantic|alianca atlantica|defesa comum'],
-    ['comunidades', 'Comunidades portuguesas e emigrantes', 'comunidades portuguesas|emigrantes|emigracao|diaspora|consulados|rede consular|voto dos emigrantes|portugueses no estrangeiro|retorno|conselho das comunidades|lusodescendentes'],
-    ['cplp', 'Lusofonia e CPLP', 'cplp|lusofon|lingua portuguesa|paises de lingua|africa|angola|mocambique|cabo verde|brasil|timor|guine|sao tome|lusofonia'],
-    ['cooperacao', 'Cooperação e ajuda ao desenvolvimento', 'cooperacao|desenvolvimento|ajuda publica|ajuda humanitaria|ods\\b|objetivos de desenvolvimento|camoes|solidariedade internacional|ajuda ao desenvolvimento'],
-    ['paz', 'Paz, guerra e direito internacional', 'paz|guerra|conflito|ucrania|russia|palestina|israel|gaza|direito internacional|onu\\b|naco|sancoes|armas|nuclear|desarmamento|medio oriente|china|estados unidos|diplomacia'],
-    ['comercio', 'Comércio externo e acordos', 'comercio|acordo|mercosul|exportac|importac|tratado de comercio|ceta|tarifas|protecionismo|internacionalizacao|globalizacao|ttip'],
-    ['migracoes', 'Migrações e asilo na Europa', 'migrac|asilo|refugiad|imigra|fronteira|frontex|pacto das migracoes|schengen|fluxos|acolhimento']
+    ['ue', 'União Europeia: instituições e orçamento', 'uniao europeia|ue\\b|europeu|europeia|bruxelas|tratados|parlamento europeu|comissao europeia|conselho europeu|quadro financeiro|zona euro|euro\\b|integracao europeia|federal|soberania|mercado (unico|interno)|pacto de estabilidade|uniao bancaria|unanimidade|alargamento|listas transnacionais|impostos europeus'],
+    ['nato', 'NATO e defesa europeia', 'nato\\b|otan\\b|defesa europeia|exercito europeu|seguranca europeia|politica externa e de seguranca comum|pesc\\b|alianca atlantica|defesa comum|pilar europeu'],
+    ['comunidades', 'Emigrantes e comunidades portuguesas', 'comunidades portuguesas|emigrantes|emigracao|diaspora|consula|rede consular|embaixadas|voto (dos emigrantes|no estrangeiro|por correspondencia|eletronico)|portugueses (no|residentes no) estrangeiro|regresso|programa regressar|conselho das comunidades|lusodescendentes|ensino portugues no estrangeiro|ensino do portugues|eleicoes'],
+    ['cplp', 'Lusofonia e CPLP', 'cplp\\b|lusofon|lingua portuguesa|paises de lingua|africa|angola|mocambique|cabo verde|brasil|timor|guine|sao tome'],
+    ['cooperacao', 'Cooperação e ajuda ao desenvolvimento', 'cooperac|ajuda publica|ajuda humanitaria|apd\\b|ods\\b|objetivos de desenvolvimento|instituto camoes|camoes|solidariedade internacional|ajuda ao desenvolvimento|paises em desenvolvimento|divida dos paises'],
+    ['paz', 'Paz, guerra e conflitos', 'paz\\b|guerra|conflito|ucrania|russia|palestin|israel|gaza|medio oriente|sarau|sara ocidental|sancoes|armas|nuclear|desarmamento|genocid|ocupacao'],
+    ['multilateral', 'ONU, direito internacional e direitos humanos', 'onu\\b|nacoes unidas|direito internacional|tribunal (penal )?internacional|direitos humanos|multilateral|candidaturas internacionais|conselho de seguranca|politica externa feminista|liberdade de imprensa|orgaos internacionais'],
+    ['potencias', 'EUA, China e outras potências', 'china|chines|estados unidos|eua\\b|americano|asia|india|japao|reino unido|mediterraneo|magreb|marrocos|venezuela|america latina|mercosul'],
+    ['comercio', 'Comércio externo e acordos', 'comercio|acordos? comercia|acordo de (livre )?comercio|exportac|importac|ceta\\b|tarifas|protecionismo|internacionalizacao|globalizacao|parcerias comerciais|diplomacia economica|aicep\\b'],
+    ['migracoes', 'Migrações e asilo na Europa', 'migrac|asilo|refugiad|imigra|fronteiras? (externas|europeias)|frontex|pacto (em materia )?de migracao|pacto das migracoes|schengen|fluxos|acolhimento'],
+    ['diplomacia', 'Diplomacia e serviço externo', 'diplomat|diplomacia|carreira diplomatica|servico externo|ministerio dos negocios estrangeiros|mne\\b|representac(ao|oes) (diplomatica|permanente)|missoes diplomaticas']
   ],
   reforma: [
-    ['autarquias', 'Poder local, freguesias e municípios', 'autarquia|autarquias|municipio|freguesia|poder local|camaras?\\b|juntas|lei das financas locais|descentraliz|competencias|ccdr|comunidades intermunicipais|\\bcim\\b|areas metropolitanas'],
-    ['regionalizacao', 'Regionalização', 'regionaliz|regioes administrativas|referendo|regioes autonomas|regioes|nuts|cidadania regional|governo regional'],
-    ['administracao', 'Administração pública: serviços e digital', 'administracao publica|servicos publicos|digital|burocracia|simplex|simplific|balcao|loja do cidadao|interoperab|chave movel|cidadao|desmaterializacao|portal|atendimento|inteligencia artificial'],
-    ['eleitoral', 'Sistema eleitoral e partidos', 'sistema eleitoral|circulos|circulo|votos|voto|eleitor|eleicoes|partidos|financiamento dos partidos|deputados|mandatos|assembleia da republica|lei eleitoral|abstencao|presidencial|voto eletronico|voto antecipado|assembleia'],
-    ['transparencia', 'Transparência e ética pública', 'transparencia|etica|incompatibilidades|impedimentos|conflito de interesses|registo de interesses|lobby|declaracao de rendimentos|corrupcao|controlo|auditoria|tribunal de contas|integridade'],
-    ['carreiras', 'Carreiras e gestão do Estado', 'carreiras|dirigentes|recrutamento|cargos dirigentes|gestao publica|avaliacao|\\bcresap\\b|administracao|meritocracia|nomeacoes|politicas publicas|politica publica|lideranca'],
-    ['participacao', 'Participação dos cidadãos e democracia', 'participacao|consulta|referendo|orcamento participativo|peticao|iniciativa legislativa|iniciativa popular|democracia|cidadania|debate|audicao|assembleias de cidadaos|participativ'],
-    ['constituicao', 'Constituição e instituições', 'constituicao|revisao constitucional|presidente da republica|tribunal constitucional|semipresidencialismo|forma de governo|republica|monarquia|senado|camara unica|dois mandatos|instituic']
+    ['autarquias', 'Municípios e freguesias', 'autarqui|municipi|freguesia|poder local|camaras? municipa|juntas? de freguesia|lei das financas locais|financas locais|eleitos locais|orgaos autarquicos|provedor municipal|comunidades intermunicipais|cim\\b|areas metropolitanas|assembleias municipais'],
+    ['descentralizacao', 'Descentralização e regionalização', 'descentraliz|regionaliz|regioes administrativas|transferencia de competencias|competencias para os municipios|ccdr|desconcentra|deslocaliza|regioes autonomas|acores|madeira|governo regional|financas das regioes|representante da republica|insularidade|ilhas'],
+    ['administracao', 'Serviços públicos e digital', 'servicos publicos|digital|digitaliz|burocracia|simplex|simplific|balcao|loja do cidadao|interoperab|chave movel|desmaterializa|portal|atendimento|inteligencia artificial|dados abertos|cruzamento de dados|uma so vez|obrigacoes documentais|licenciamento|codigo aberto|software'],
+    ['organizacao', 'Organização e gestão do Estado', 'orgânica|organica|estrutura organica|ministerio|reestrutura|fusao|extincao de|organismos|institutos publicos|entidades publicas|governacao|gestao publica|metas de servico|contratualiz|planeamento|avaliacao de politicas|politicas publicas|tutela|direcao-geral|direcoes-gerais'],
+    ['carreiras', 'Dirigentes e trabalhadores do Estado', 'carreiras|dirigentes|cargos de direcao|recrutamento|cresap\\b|nomeac|comissoes de servico|meritocracia|recursos humanos|trabalhadores (da administracao|em funcoes publicas)|funcao publica|lideranca|formacao (dos|de) (dirigentes|trabalhadores)|avaliacao de desempenho'],
+    ['eleitoral', 'Sistema eleitoral e partidos', 'sistema eleitoral|circulos?\\b|voto|votos|votacao|eleitor|eleic|partidos|deputados|mandatos|lei eleitoral|abstencao|recenseamento|limitacao de mandatos'],
+    ['transparencia', 'Transparência e ética', 'transparencia|etica|integridade|incompatibilidades|impedimentos|conflitos? de interesses|registo de interesses|lobby|declarac(ao|oes) de (rendimentos|interesses)|corrupcao|auditoria|tribunal de contas|entidade para a transparencia|portal da transparencia'],
+    ['participacao', 'Participação dos cidadãos', 'participac|consulta (publica|previa)|referendo|orcamento participativo|peticao|peticoes|iniciativa (legislativa|popular)|democracia|cidadania|audicao|assembleias de cidadaos|transmissao (online|das reunioes)|oposicao|provedor'],
+    ['constituicao', 'Constituição e órgãos de soberania', 'constituic|revisao constitucional|presidente da republica|tribunal constitucional|semipresidencial|forma de governo|monarquia|senado|camara unica|assembleia da republica|governo\\b|procurador-geral|conselho economico e social|ces\\b|orgaos de soberania|parlamento'],
+    ['territorio', 'Território, interior e coesão', 'territori|interior|coesao|baixa densidade|despovoamento|ordenamento|cidades|aldeias|mobilidade|transportes']
   ]
 };
 
-/** Topic ids of a quote in a theme (empty = none: it is then only under «Outros assuntos»). */
+/** Topic ids of a quote in a theme (empty = none: it is then only under «Outras propostas do tema»). */
 const COMPILED = new Map();
 const compiled = theme => {
   let c = COMPILED.get(theme);
-  if (!c) { c = (TOPICS[theme] ?? []).map(([id, , re]) => [id, new RegExp(re.toLowerCase(), 'u')]); COMPILED.set(theme, c); }
+  if (!c) { c = (TOPICS[theme] ?? []).map(([id, , re]) => [id, new RegExp('(?<![a-z0-9])(?:' + fold(re) + ')', 'u')]); COMPILED.set(theme, c); }
   return c;
 };
 export function topicsOf(theme, quote) {

@@ -1,19 +1,21 @@
 @if (data(); as d) {
-  <header class="hero">
+  <header class="hero" [class.compact]="view() === 'jogo'">
     <div class="crowd" aria-hidden="true">
       @for (p of order(); track p.code; let i = $index) { <span class="hf" [style.--d]="i" [innerHTML]="face(p.code, 15, 'smile', i === 4)"></span> }
     </div>
     <p class="kick">Partidos · Programas eleitorais 2025</p>
     <h1>O que defendem<br>os partidos</h1>
     <p class="lede">Escolhe dois ou mais programas e lê, tema a tema, o que cada um escreveu: palavra por palavra e com a página. E o que propôs no Parlamento sobre o mesmo.</p>
+    @if (view() !== 'jogo') { <button type="button" class="cta" (click)="setView('jogo')"><b>Começa às cegas</b><span>Escolhe o que te importa, lê frases sem nome e descobre de quem são</span><i aria-hidden="true">→</i></button> }
   </header>
 
   <div class="ctl">
     <div class="seg" role="group" aria-label="Ver">
       <button type="button" [class.on]="view() === 'comparar'" [attr.aria-pressed]="view() === 'comparar'" (click)="setView('comparar')">Comparar</button>
       <button type="button" [class.on]="view() === 'partido'" [attr.aria-pressed]="view() === 'partido'" (click)="setView('partido')">Um partido</button>
+      <button type="button" [class.on]="view() === 'jogo'" [attr.aria-pressed]="view() === 'jogo'" (click)="setView('jogo')">Às cegas</button>
     </div>
-    <label class="find">
+    <label class="find" [hidden]="view() === 'jogo'">
       <span class="sr">Procurar uma proposta</span>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input #box type="search" placeholder="Procura: rendas, IRS, médicos…" [value]="q()" (keyup.enter)="setQuery(box.value)" (search)="setQuery(box.value)" />
@@ -189,6 +191,100 @@
         </div></div>
       }
     </ng-template>
+  } @else if (view() === 'jogo') {
+    <section class="gm" id="jogo" aria-labelledby="h-gm">
+      @switch (game().step) {
+        @case ('temas') {
+          <div class="gm-h">
+            <span class="kick">Às cegas · 1 de 3</span>
+            <h2 id="h-gm">O que te importa?</h2>
+            <p class="muted">Escolhe de 3 a {{ maxTopics }} assuntos. Em cada um vais ler até quatro frases de programas diferentes, sem saber de quem são. Com mais assuntos, cada programa aparece mais vezes e o resultado fica mais firme.</p>
+          </div>
+          <nav class="tiles gtiles" aria-label="Tema">
+            @for (x of gameTiles(); track x.t.key) {
+              <button type="button" class="tile" [class.on]="gameTheme() === x.t.key" [attr.aria-pressed]="gameTheme() === x.t.key" [style.--t]="x.color" (click)="gameTheme.set(x.t.key)">
+                <b>{{ x.t.label }}</b>@if (x.mine) { <small>{{ x.mine }} {{ x.mine === 1 ? 'escolhido' : 'escolhidos' }}</small> }
+              </button>
+            }
+          </nav>
+          <div class="tps" role="group" [attr.aria-label]="'Assuntos de ' + (themeOf(gameTheme())?.label ?? '')" [style.--t]="themeColor(gameTheme())">
+            @for (x of gameTopics(); track x.id) {
+              <button type="button" class="tp" [class.on]="isTopicIn(x.id)" [attr.aria-pressed]="isTopicIn(x.id)" [disabled]="!x.ok || (!isTopicIn(x.id) && game().topics.length >= maxTopics)" (click)="toggleTopic(x.id)">
+                <span class="tk" aria-hidden="true">{{ isTopicIn(x.id) ? '✓' : '+' }}</span>{{ x.label }}
+                @if (!x.ok) { <small>poucas frases</small> }
+              </button>
+            }
+          </div>
+          <div class="gm-bar">
+            <p class="chosen">@if (game().topics.length) { @for (id of game().topics; track id) { <button type="button" class="ch" (click)="toggleTopic(id)" [attr.aria-label]="'Tirar ' + topicLabel().get(id)">{{ topicLabel().get(id) }} ✕</button> } } @else { <span class="muted">Ainda não escolheste nenhum assunto.</span> }</p>
+            <button type="button" class="go" [disabled]="!game().topics.length" (click)="startGame()">Começar · {{ game().topics.length }} de {{ maxTopics }} →</button>
+          </div>
+        }
+        @case ('ronda') {
+          @if (round(); as r) {
+            <div class="gm-h">
+              <div class="prog" role="progressbar" [attr.aria-valuenow]="game().i + 1" aria-valuemin="1" [attr.aria-valuemax]="rounds().length" [attr.aria-label]="'Assunto ' + (game().i + 1) + ' de ' + rounds().length">
+                @for (x of rounds(); track x.topic; let k = $index) { <i [class.done]="k < game().i" [class.now]="k === game().i"></i> }
+              </div>
+              <span class="kick">Às cegas · 2 de 3 · assunto {{ game().i + 1 }} de {{ rounds().length }}</span>
+              <h2 id="h-gm">{{ topicLabel().get(r.topic) }}</h2>
+              <p class="muted">Toca nas frases que subscreves. Podes escolher várias, ou nenhuma.</p>
+            </div>
+            <div class="cards4">
+              @for (c of r.cards; track c.i; let k = $index) {
+                <button type="button" class="qc" [class.on]="picked().has(c.i)" [attr.aria-pressed]="picked().has(c.i)" [style.--d]="k" (click)="pickCard(c.i)">
+                  <span class="qm"><span [innerHTML]="mask(k)"></span><b>{{ letters[k] }}</b></span>
+                  <q>{{ c.q }}</q>
+                  <span class="ok" aria-hidden="true">{{ picked().has(c.i) ? '✓ Subscrevo' : 'Subscrevo?' }}</span>
+                </button>
+              }
+            </div>
+            <div class="gm-bar">
+              <button type="button" class="back" (click)="prevRound()">← Voltar</button>
+              <button type="button" class="go" (click)="nextRound()">{{ game().i + 1 < rounds().length ? 'Seguinte →' : 'Tirar as máscaras →' }}</button>
+            </div>
+          }
+        }
+        @case ('fim') {
+          <div class="gm-h">
+            <span class="kick">Às cegas · 3 de 3</span>
+            <h2 id="h-gm">{{ gameHead() }}</h2>
+            <p class="muted">Subscreveste {{ agreedTotal() }} de {{ shownTotal() }} frases. Cada barra conta as frases desse programa que subscreveste, das que te mostrámos.</p>
+          </div>
+          <ul class="tal">
+            @for (t of tally(); track t.code; let k = $index) {
+              <li [style.--c]="colorOf(t.code)" [style.--d]="k">
+                <span class="fc" [innerHTML]="face(t.code, 13, t.n ? 'grin' : 'smile', k === 0 && t.n > 0)"></span>
+                <b class="sn">{{ shortOf(t.code) }}</b>
+                <span class="mb"><i [style.width.%]="t.of ? 100 * t.n / t.of : 0"></i></span>
+                <span class="nn">{{ t.n }} de {{ t.of }}</span>
+              </li>
+            }
+          </ul>
+          <p class="muted small">Uma amostra pequena: é um ponto de partida para comparar, não uma recomendação de voto.</p>
+          <div class="gm-bar end">
+            <button type="button" class="go" (click)="compareFromGame()">Comparar estes partidos →</button>
+            <button type="button" class="back" (click)="restartGame()">Jogar outra vez</button>
+            <button type="button" class="back" (click)="newTopics()">Outros assuntos</button>
+          </div>
+          <h3 class="rv-h">De quem era cada frase</h3>
+          @for (r of rounds(); track r.topic) {
+            <section class="rv" [attr.aria-label]="topicLabel().get(r.topic)">
+              <h4>{{ topicLabel().get(r.topic) }}</h4>
+              <ul>
+                @for (c of r.cards; track c.i) {
+                  <li [class.on]="picked().has(c.i)" [style.--c]="colorOf(c.p)">
+                    <span class="pt"><span [innerHTML]="face(c.p, 9)"></span>{{ shortOf(c.p) }}@if (picked().has(c.i)) { <span class="yes">✓ subscreveste</span> }</span>
+                    <p><q>{{ c.q }}</q> <a class="pg" [href]="pdf(c.p, c.g)" target="_blank" rel="noopener">pág. {{ c.g }}</a></p>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        }
+      }
+      <details class="rule"><summary>Regras do jogo</summary><p>{{ ruleJogo }}</p></details>
+    </section>
   } @else {
     <nav class="pchips" aria-label="Partido">
       @for (p of order(); track p.code) {

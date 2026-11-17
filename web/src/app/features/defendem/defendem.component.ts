@@ -12,14 +12,19 @@ import { Candidatura, candOfAuthors } from '../vota-tu/candidaturas';
 import { RawAct, isBudget } from '../vota-tu/ideias/ideias-scoring';
 import { pontos } from '../vota-tu/pontos';
 import {
-  ActCount, Entry, OTHER, Proposal, RULE_ASSUNTOS, RULE_COMPARAR, RULE_DEFENDEM, RULE_IGUAL, RULE_INTERESSE, RULE_MANTEM, RULE_PESO, SHOWN, Topic,
-  actsLine, actsOf, drawOrder, groupRows, interestOverlap, measuresOf, parseChosen, search, sharedTopics, stanceOf, toggleChosen, topicRows, waffle, weightsOf
+  ActCount, Entry, MAX_GAME_TOPICS, MIN_GAME_PARTIES, OTHER, Proposal, RULE_ASSUNTOS, RULE_COMPARAR, RULE_DEFENDEM, RULE_IGUAL, RULE_INTERESSE, RULE_JOGO, RULE_MANTEM,
+  RULE_PESO, SHOWN, Topic, actsLine, actsOf, blindHolders, compareAfter, dealRounds, drawOrder, groupRows, interestOverlap, measuresOf, parseChosen, search,
+  sharedTopics, stanceOf, tallyAgree, toggleChosen, topicRows, waffle, weightsOf
 } from './defendem';
 
 interface PartyRow { code: string; name: string; short: string; title: string; url: string; pages: number; n: number }
 interface ThemeRow { key: string; label: string; topics: Topic[] }
 interface Dataset { parties: PartyRow[]; themes: ThemeRow[]; entries: Entry[] }
-type View = 'comparar' | 'partido';
+type View = 'comparar' | 'partido' | 'jogo';
+/** «Às cegas»: what is kept in this tab (the deck is dealt again from the seed, so only the choices are stored). */
+interface GameState { v: 1; seed: number; topics: string[]; step: 'temas' | 'ronda' | 'fim'; i: number; picked: string[] }
+const GAME_KEY = 'relator.defendem.jogo';
+const newGame = (): GameState => ({ v: 1, seed: Math.floor(Math.random() * 1e9), topics: [], step: 'temas', i: 0, picked: [] });
 
 /** How many quotes a search shows before «ver mais». */
 const SEARCH_SHOWN = 40;
@@ -30,7 +35,8 @@ const MARKS_KEY = 'relator.defendem.marcas';
  * «O que defendem os partidos»: what each of the nine 2025 programmes proposes, word for word with the page (tools/programas/defendem-data.mjs).
  * «Comparar»: two or more parties, one theme at a time, as topics × parties with the number of proposals, split into «em todos», «só em
  * alguns» and «só num»; a topic opens on the quotes. «Por partido»: one programme on its own. The reader can mark the topics that matter
- * to them and see which programmes write about them. The view lives in the address (?vista, ?tema, ?p, ?partido, ?q).
+ * to them and see which programmes write about them. «Às cegas» (?vista=jogo): pick topics, tick the anonymous quotes you agree with, then see
+ * whose they were and open «Comparar» on those parties. The view lives in the address (?vista, ?tema, ?p, ?partido, ?q).
  */
 @Component({
   selector: 'vp-defendem',
@@ -57,6 +63,9 @@ export class DefendemComponent {
   readonly rulePeso = RULE_PESO;
   readonly ruleIgual = RULE_IGUAL;
   readonly ruleInteresse = RULE_INTERESSE;
+  readonly ruleJogo = RULE_JOGO;
+  readonly maxTopics = MAX_GAME_TOPICS;
+  readonly letters = ['A', 'B', 'C', 'D', 'E'];
   readonly shown = SHOWN;
   readonly searchShown = SEARCH_SHOWN;
   private readonly seed = Math.floor(Math.random() * 1e9);
@@ -64,12 +73,15 @@ export class DefendemComponent {
   readonly row = signal<string | null>(null);
   readonly marks = signal<ReadonlySet<string>>(this.loadMarks());
   readonly moreResults = signal(false);
+  readonly game = signal<GameState>(this.loadGame());
+  /** The theme whose topics the game's first screen shows. */
+  readonly gameTheme = signal('habitacao');
   private readonly faces = new Map<string, SafeHtml>();
 
   /** The order of the parties, drawn once per visit. */
   readonly order = computed(() => drawOrder(this.data()?.parties ?? [], this.seed));
   readonly codes = computed(() => this.order().map(p => p.code));
-  readonly view = computed<View>(() => (this.qp()?.get('vista') === 'partido' ? 'partido' : 'comparar'));
+  readonly view = computed<View>(() => { const v = this.qp()?.get('vista'); return v === 'partido' || v === 'jogo' ? v : 'comparar'; });
   readonly theme = computed(() => { const d = this.data(), k = this.qp()?.get('tema'); return d?.themes.find(t => t.key === k) ?? d?.themes.find(t => t.key === 'habitacao') ?? d?.themes[0]; });
   readonly party = computed(() => { const k = this.qp()?.get('partido'); return this.order().find(p => p.code === k) ?? this.order()[0]; });
   /** The parties being compared: `?p=PS,AD`, or the old `?a=&b=`, or all of them. */
@@ -143,7 +155,68 @@ export class DefendemComponent {
     };
   });
 
+  /* ---------- «Às cegas» ---------- */
+  /** The file's own party order: the deal must not change with this visit's draw, or a reload would deal other cards. */
+  private readonly fileCodes = computed(() => (this.data()?.parties ?? []).map(p => p.code));
+  readonly topicLabel = computed(() => new Map((this.data()?.themes ?? []).flatMap(t => t.topics.map(x => [x.id, x.label] as const))));
+  readonly gameTopics = computed(() => {
+    const d = this.data(), t = d?.themes.find(x => x.key === this.gameTheme()); if (!d || !t) return [];
+    return t.topics.map(x => { const n = blindHolders(d.entries, x.id, this.fileCodes()).length; return { ...x, n, ok: n >= MIN_GAME_PARTIES }; });
+  });
+  readonly gameTiles = computed(() => (this.data()?.themes ?? []).map(t => ({ t, color: this.themeColor(t.key), mine: this.game().topics.filter(x => x.startsWith(t.key + '.')).length })));
+  readonly rounds = computed(() => { const d = this.data(), g = this.game(); return d && g.step !== 'temas' ? dealRounds(d.entries, g.topics, this.fileCodes(), g.seed) : []; });
+  readonly round = computed(() => this.rounds()[this.game().i] ?? null);
+  readonly picked = computed(() => new Set(this.game().picked));
+  readonly tally = computed(() => (this.game().step === 'fim' ? tallyAgree(this.rounds(), this.picked(), this.codes()) : []));
+  readonly agreedTotal = computed(() => this.tally().reduce((s, t) => s + t.n, 0));
+  readonly shownTotal = computed(() => this.tally().reduce((s, t) => s + t.of, 0));
+  /** The headline of the end screen: who wrote most of what the reader agreed with, ties named together. */
+  readonly gameHead = computed(() => {
+    const t = this.tally(); if (!t.length) return '';
+    if (!t[0].n) return 'Não marcaste nenhuma frase.';
+    const top = t.filter(x => x.n === t[0].n && x.of === t[0].of).map(x => this.shortOf(x.code));
+    return top.length === 1 ? `Concordaste mais com o programa de ${top[0]}` : `Empate entre ${top.slice(0, -1).join(', ')} e ${top[top.length - 1]}`;
+  });
+
+  private loadGame(): GameState {
+    try { const g = JSON.parse(sessionStorage.getItem(GAME_KEY) ?? 'null'); if (g && g.v === 1 && Array.isArray(g.topics) && Array.isArray(g.picked)) return g; } catch { /* storage may be blocked */ }
+    return newGame();
+  }
+  isTopicIn = (id: string): boolean => this.game().topics.includes(id);
+  toggleTopic(id: string): void {
+    this.game.update(g => { const has = g.topics.includes(id); if (!has && g.topics.length >= MAX_GAME_TOPICS) return g; return { ...g, topics: has ? g.topics.filter(x => x !== id) : [...g.topics, id] }; });
+  }
+  startGame(): void { this.game.update(g => (g.topics.length ? { ...g, step: 'ronda', i: 0, picked: [] } : g)); this.toTop(); }
+  pickCard(id: string): void { this.game.update(g => ({ ...g, picked: g.picked.includes(id) ? g.picked.filter(x => x !== id) : [...g.picked, id] })); }
+  nextRound(): void { this.game.update(g => (g.i + 1 < g.topics.length ? { ...g, i: g.i + 1 } : { ...g, step: 'fim' })); this.toTop(); }
+  prevRound(): void { this.game.update(g => (g.i > 0 ? { ...g, i: g.i - 1 } : { ...g, step: 'temas' })); }
+  restartGame(): void { const keep = this.game().topics; this.game.set({ ...newGame(), topics: keep }); this.toTop(); }
+  newTopics(): void { this.game.set(newGame()); this.toTop(); }
+  /** From the end of a game: «Comparar» with the parties the reader agreed with most, on the first topic's theme, with the topics marked. */
+  compareFromGame(): void {
+    const g = this.game(), theme = g.topics[0]?.split('.')[0] ?? null;
+    this.marks.update(m => new Set([...m, ...g.topics]));
+    this.row.set(null);
+    this.go({ vista: null, tema: theme, p: compareAfter(this.tally()).join(','), a: null, b: null }); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  /** The game's own top, not the page's: on a phone the hero would otherwise fill the screen again at every step. */
+  private toTop(): void {
+    setTimeout(() => { try { const el = document.getElementById('jogo'); if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70), behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* not in a browser */ } }, 0);
+  }
+  /** A grey masked face (no party colour), for the quotes of the game before the reveal. */
+  mask(i: number, r = 14): SafeHtml {
+    const k = `mask|${i}|${r}`;
+    let f = this.faces.get(k);
+    if (!f) {
+      const w = Math.ceil(r * 2.7), h = Math.ceil(r * 2.25);
+      f = this.san.bypassSecurityTrustHtml(`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${pontos({ cx: w / 2, cy: r * 1.12, r, fill: '#8B958E', mouth: 'smile', blink: 3.2 + i * .7, delay: i * .5 })}</svg>`);
+      this.faces.set(k, f);
+    }
+    return f;
+  }
+
   constructor() {
+    effect(() => { const g = this.game(); try { sessionStorage.setItem(GAME_KEY, JSON.stringify(g)); } catch { /* storage may be blocked */ } });
     // Marks live in this tab only (sessionStorage); a blocked store just means they are forgotten on reload.
     effect(() => { const m = this.marks(); try { sessionStorage.setItem(MARKS_KEY, JSON.stringify([...m])); } catch { /* storage may be blocked */ } });
   }

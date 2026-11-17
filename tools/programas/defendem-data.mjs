@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOPICS, topicsOf, stanceOf } from './defendem-topics.mjs';
+import { nameTest, namesOfAll, playBlock, corpusOf, brokenWord } from './game-cards.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FROZEN = path.join(here, '..', 'frozen', 'programas');
@@ -31,8 +32,16 @@ export const THEMES = [
   ['externos', 'Assuntos externos e europeus'], ['reforma', 'Reforma do Estado e poder local']
 ];
 
+/**
+ * A quote the game «Às cegas» may show without its party (`b: 1`): the «Diz e faz» rules (playBlock: a whole sentence or a list item that
+ * reads alone, 8 to 22 words, no PDF hyphen, not cut short), no party named, its own or another's, and no word split by the PDF.
+ */
+export const blindOk = (quote, names, corpus) => playBlock(quote) === null && !names.test(quote) && !brokenWord(quote, corpus);
+
 export function build() {
   const entries = [], parties = [];
+  const frozen = PARTIES.map(p => JSON.parse(readFileSync(path.join(FROZEN, `${p.code}.json`), 'utf8')));
+  const names = nameTest({ code: '', name: '', alsoNamed: namesOfAll(frozen) }), corpus = corpusOf(frozen);
   for (const p of PARTIES) {
     const j = JSON.parse(readFileSync(path.join(FROZEN, `${p.code}.json`), 'utf8'));
     parties.push({ ...p, title: j.document.title, url: j.document.url, pages: j.document.lastPageWithText ?? j.document.pages, election: j.election, n: j.entries.length });
@@ -44,6 +53,7 @@ export function build() {
       if (a.length) row.a = a;
       const s = stanceOf(e.quote);
       if (s) row.s = s;
+      if (a.length && blindOk(e.quote, names, corpus)) row.b = 1;
       entries.push(row);
     }
   }
