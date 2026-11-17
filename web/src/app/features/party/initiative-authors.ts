@@ -1,7 +1,7 @@
 import { InitiativeAuthors } from '../../core/models/activity.models';
-import { authorText } from '../../core/seo-text';
+import { authorText } from '../../core/site/seo-text';
 
-/** Every author the file gives, in full: for the receipt (it lives in core/seo-text.ts, which the build's prerender also reads). */
+/** Every author the file gives, in full: for the receipt (it lives in core/site/seo-text.ts, which the build's prerender also reads). */
 export { authorText };
 
 /** Deputies named on a row before "e mais N" (the receipt lists them all). */

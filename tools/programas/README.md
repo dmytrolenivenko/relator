@@ -58,7 +58,7 @@ The counts are not comparable between parties as a measure of anything: PAN writ
 paragraphs. Never show them as «who proposes more».
 
 ## Sub-themes
-The 13 sub-themes of `web/src/app/core/themes.ts` (`THEME_SUBS`, one per parliamentary committee), plus `sem-tema`. So a
+The 13 sub-themes of `web/src/app/core/site/themes.ts` (`THEME_SUBS`, one per parliamentary committee), plus `sem-tema`. So a
 proposal lands on the same `/tema/:key` as that committee's bills, votes and budget.
 
 ## Cost (IL, 139 pages, ~63,000 words)

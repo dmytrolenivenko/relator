@@ -1,30 +1,30 @@
 import { Component, DestroyRef, HostListener, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
-import { InfoComponent } from '../../core/info.component';
+import { InfoComponent } from '../../core/ui/info.component';
 import { Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { DeputiesService } from '../../core/deputies.service';
-import { DeputyActivityService } from '../../core/deputy-activity.service';
+import { DeputiesService } from '../../core/data/deputies.service';
+import { DeputyActivityService } from '../../core/data/deputy-activity.service';
 import { ExtraValue, ListedValue } from '../../core/models/deputy-activity.models';
-import { rank } from '../../core/rank';
+import { rank } from '../../core/util/rank';
 import { EndsComponent, EndsPick, lowerLabel } from './ends.component';
 import { DeputyCardComponent } from './deputy-card.component';
 import { AnswersComponent } from './answers.component';
 import { TermComponent } from '../../core/glossary/term.component';
 import { DeputyProfile } from '../../core/models/deputy.models';
 import { PartiesFile } from '../../core/models/party.models';
-import { PartiesService } from '../../core/parties.service';
-import { partyColor } from '../../core/party-colors';
+import { PartiesService } from '../../core/data/parties.service';
+import { partyColor } from '../../core/site/party-colors';
 import { BIO_URL, DEPUTIES_LIST_URL } from '../../core/provenance/party-receipts';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
-import { fold } from '../../core/text';
+import { fold } from '../../core/util/text';
 import { ptDate } from '../votes/vote-receipts';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { PickComponent, PickOption } from '../../shared/pick.component';
 import { ThemePickComponent } from '../../shared/theme-pick.component';
-import { LIST_PAGE } from '../../core/list-page';
+import { LIST_PAGE } from '../../core/site/list-page';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
 

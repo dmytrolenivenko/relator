@@ -7,7 +7,7 @@
  *
  * One row per projeto de lei or proposta de lei of the legislature, with its authors as the file names them, its committee,
  * its official title, its number, the day it was handed in and what became of it (`outcome`). Who counts as which party in the
- * game, and which themes a committee belongs to, is the game's rule (web/.../ideias/ideias-scoring.ts and core/themes.ts), not
+ * game, and which themes a committee belongs to, is the game's rule (web/.../ideias/ideias-scoring.ts and core/site/themes.ts), not
  * this file's: here nothing is attributed, so a change of that rule needs no new data run.
  *
  *   outcome  lei        = «Publicada no Diário da República»

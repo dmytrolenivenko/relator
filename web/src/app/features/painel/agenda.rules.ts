@@ -3,7 +3,7 @@
  * The Agenda used to be its own page (/agenda, now Oportunidades' list); its rules stayed the same.
  */
 
-import { CsvSource, downloadCsv as shared, save } from '../../core/csv';
+import { CsvSource, downloadCsv as shared, save } from '../../core/util/csv';
 
 /** Window of planned ends, counted from the viewer's own today (docs §7 M3: +30 to +365 days). */
 export const FROM_DAYS = 30, TO_DAYS = 365;
@@ -22,7 +22,7 @@ const icsLine = (l: string): string => l.length <= 73 ? l : l.match(/.{1,72}/g)!
 const compact = (iso: string): string => iso.replace(/-/g, '');
 const nextDay = (iso: string): string => { const d = new Date(`${iso}T12:00:00`); d.setDate(d.getDate() + 1); return compact(isoLocal(d)); };
 
-/** The list on screen as a spreadsheet: the shared file (core/csv.ts) with the filters and the sources of the page. */
+/** The list on screen as a spreadsheet: the shared file (core/util/csv.ts) with the filters and the sources of the page. */
 export function downloadCsv(rows: ExportRow[], ctx: { url: string; filters: string[]; sources: CsvSource[] }): void {
   const head = ['Fim previsto', 'Valor (€)', 'Comprador', 'NIF do comprador', 'Quem tem o contrato', 'Código CPV', 'Categoria', 'Forma de atribuição', 'Objeto', 'Portal BASE'];
   shared({ screen: 'Mercado', ...ctx, head, rows: rows.map(v => [v.end, v.euros, v.buyer, v.buyerNif, v.holders, v.cpv, v.category, v.kind, v.object, v.url]) });

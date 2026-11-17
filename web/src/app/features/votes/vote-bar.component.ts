@@ -2,8 +2,8 @@ import { Component, computed, inject, input } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { PartiesService } from '../../core/parties.service';
-import { partyColor } from '../../core/party-colors';
+import { PartiesService } from '../../core/data/parties.service';
+import { partyColor } from '../../core/site/party-colors';
 import { Position, Vote } from '../../core/models/vote.models';
 import { POSITION_LABEL } from './vote-receipts';
 

@@ -1,5 +1,5 @@
 import { InfluenceFile, InitiativeStage, LawDiploma } from '../../core/models/influence.models';
-import { fold } from '../../core/text';
+import { fold } from '../../core/util/text';
 
 export type ConsultationState = 'Aberta' | 'A abrir' | 'Terminada';
 

@@ -1,15 +1,15 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, RouterLink } from '@angular/router';
-import { BudgetService } from '../../core/budget.service';
-import { DerivedService } from '../../core/derived.service';
-import { IconComponent } from '../../core/icon.component';
-import { InfluenceService } from '../../core/influence.service';
-import { pageTitle } from '../../core/page-title';
-import { partyColor } from '../../core/party-colors';
-import { SECTIONS, SectionKey } from '../../core/sections';
-import { THEMES, ThemeFilter, readThemeFilter, subColor, subIcon, subsOf, themeOf } from '../../core/themes';
-import { VotesService } from '../../core/votes.service';
+import { BudgetService } from '../../core/data/budget.service';
+import { DerivedService } from '../../core/data/derived.service';
+import { IconComponent } from '../../core/ui/icon.component';
+import { InfluenceService } from '../../core/data/influence.service';
+import { pageTitle } from '../../core/site/page-title';
+import { partyColor } from '../../core/site/party-colors';
+import { SECTIONS, SectionKey } from '../../core/site/sections';
+import { THEMES, ThemeFilter, readThemeFilter, subColor, subIcon, subsOf, themeOf } from '../../core/site/themes';
+import { VotesService } from '../../core/data/votes.service';
 import { MiniViz, MiniVizComponent } from '../../shared/mini-viz.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
 import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';
@@ -29,7 +29,7 @@ type CardViz =
   | { kind: 'none' };
 
 interface Card {
-  /** The screen's key (core/sections.ts, core/icon.component.ts) and its name on this page. */
+  /** The screen's key (core/site/sections.ts, core/ui/icon.component.ts) and its name on this page. */
   key: string; label: string;
   link: string[]; query: Params | null;
   n: string; small: string; zero: boolean;

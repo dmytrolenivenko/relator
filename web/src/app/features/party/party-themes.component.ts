@@ -1,14 +1,14 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { InfoComponent } from '../../core/info.component';
+import { InfoComponent } from '../../core/ui/info.component';
 import { ActivityFile, Initiative } from '../../core/models/activity.models';
 import { Vote } from '../../core/models/vote.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { fold } from '../../core/text';
-import { NO_THEME_FILTER, THEMES, THEME_GREY, ThemeFilter, committeeCode, readThemeFilter, subColor, subOfCommittee, subsOf, themeFilterParams, themeOf } from '../../core/themes';
-import { LIST_PAGE } from '../../core/list-page';
+import { fold } from '../../core/util/text';
+import { NO_THEME_FILTER, THEMES, THEME_GREY, ThemeFilter, committeeCode, readThemeFilter, subColor, subOfCommittee, subsOf, themeFilterParams, themeOf } from '../../core/site/themes';
+import { LIST_PAGE } from '../../core/site/list-page';
 import { SwitchComponent } from '../../shared/switch.component';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { ThemeActiveComponent, ThemePickComponent, themePickCounts } from '../../shared/theme-pick.component';
@@ -44,7 +44,7 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
  * "O que quer mudar" on a party page: the party's initiatives by theme, each beside the same share among every other
  * parliamentary group's (the dark tick), so the page says what this party pushes more than the rest, not only how much.
  * A theme opens into its sub-themes; the list under the chart follows the chart and the filters (theme, state, words).
- * Theme = the competent committee named by Parliament (core/themes.ts); a committee with no theme, or none named, is "Sem tema".
+ * Theme = the competent committee named by Parliament (core/site/themes.ts); a committee with no theme, or none named, is "Sem tema".
  */
 @Component({
   selector: 'vp-party-themes',

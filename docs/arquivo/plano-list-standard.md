@@ -146,7 +146,7 @@ Shared helpers stay in `list-row.ts`: `shortKind`, `listStage`, `stageTone`, plu
 - `list-row.ts`: the new model (§5).
 - `list-row.component.ts`: the new template (date | main | number). The chevron sits inside the main cell after the title. The phone layout comes from container queries on `.ltab`.
 - `list-row-open.component.ts`: switches on `open.kind`. The initiative branch is unchanged. Add the hearing and org branches. The actions come from `link` + `official[]`.
-- **New** `core/org-chip.component.ts` (`vp-org-chip`): the `.theme-chip` look with `orgColor()` / `euType()` from `core/org-types.ts`.
+- **New** `core/ui/org-chip.component.ts` (`vp-org-chip`): the `.theme-chip` look with `orgColor()` / `euType()` from `core/site/org-types.ts`.
 - `styles.css`: replace the `.ltab` block. Remove `.lspine`, `.lmeta`, `.lblk*`, `.lhead-row`, `.caret.lrow-chev`, and the spine bleed. Add `.lr-date`, `.lr-kick`, `.lr-title` (with `.caret` inline), `.lr-sub`, `.lnum` (kept, extended for `days`/`money`/`people`), and the phone rules at `@container (max-width: 560px)`. Tokens only.
 - Delete `list-head.component.ts`.
 
@@ -175,13 +175,13 @@ Shared helpers stay in `list-row.ts`: `shortKind`, `listStage`, `stageTone`, plu
 - Page (copy the head of `initiative.component.ts` / `vote.component.ts`): breadcrumb back to the list; kicker (Audição · `132-COFAP-XVII` · date); `h1` = who was heard (joined); theme chip + full committee name; subject; who, one per line; **"Sobre"**: the linked initiatives as `vp-initiative-card` rows; **"Na mesma comissão nesse dia"**: other hearings on the same date and committee, as `vp-list-row` rows (cheap, from the same file); sources (`vp-src`), "Copiar ligação", "Página oficial ↗".
 - No link from an organisation's name to anything else (the rule already written in Audições' info).
 - `pageTitle` + description (`seo-text.ts` style).
-- `core/sections.ts`: add `audicao` / `audiencia` to the `segments` of the Audições screen, so the nav stays lit.
+- `core/site/sections.ts`: add `audicao` / `audiencia` to the `segments` of the Audições screen, so the nav stays lit.
 
 ### Commit 7: `/organizacao/:id` (new L3 page)
 
 - **New** `features/influencia/eu-org.component.ts`. Data: `InfluenceService.eu$`, find by `id`, with the not-found state.
 - Page: breadcrumb → Registo UE; kicker (type chip · form · N.º · inscrita / atualizada); `h1` name (+ acronym); `.strip.facts` (custos · receitas · orçamento · pessoas/ETI · acessos ao PE); what it represents; interests (all of them); **Clientes declarados**, **Consultoras contratadas**, **Financiamento da UE** as `.er-list`-style rows; links (registo ↗, sítio ↗); sources.
-- `core/sections.ts`: the `organizacao` segment → Registo UE.
+- `core/site/sections.ts`: the `organizacao` segment → Registo UE.
 
 ### Commit 8: prerender, sitemap, llms.txt
 

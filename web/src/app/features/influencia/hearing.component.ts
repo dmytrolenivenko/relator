@@ -1,11 +1,11 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { InfluenceService } from '../../core/influence.service';
-import { noIndex, pageTitle } from '../../core/page-title';
-import { hearingDescription, hearingName } from '../../core/seo-text';
+import { InfluenceService } from '../../core/data/influence.service';
+import { noIndex, pageTitle } from '../../core/site/page-title';
+import { hearingDescription, hearingName } from '../../core/site/seo-text';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
-import { ThemeChipComponent } from '../../core/theme-chip.component';
+import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { L3HeadComponent } from '../../shared/l3/l3-head.component';
 import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';

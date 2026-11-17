@@ -1,17 +1,17 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { PartiesService } from '../../core/parties.service';
-import { noIndex, pageTitle } from '../../core/page-title';
+import { PartiesService } from '../../core/data/parties.service';
+import { noIndex, pageTitle } from '../../core/site/page-title';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
-import { RegistoService } from '../../core/registo.service';
-import { RegistoAns, RegistoVia, toSeatAnswers } from '../../core/registo-rules';
-import { VotesService } from '../../core/votes.service';
+import { RegistoService } from '../../core/reader/registo.service';
+import { RegistoAns, RegistoVia, toSeatAnswers } from '../../core/reader/registo-rules';
+import { VotesService } from '../../core/data/votes.service';
 import { HemicycleComponent } from '../home/hemicycle.component';
 import { RULE_SEAT, countsAgainst, disagreements, seatOf } from './scoring';
 import { Law, buildVotaTuData } from './vota-tu-data';
 import { shareSeatCard } from './seat-card';
-import { partyColor } from '../../core/party-colors';
+import { partyColor } from '../../core/site/party-colors';
 
 /** The rule texts, word for word from docs/arquivo/plano-percurso-voto.md (R2 and R6). */
 export const RULE_COUNTS = 'Contagem simples sobre as leis do teu registo com resultado na generalidade: «passava» = disseste concordo; «passou» = resultado oficial. Os partidos listados são os que mais vezes votaram ao contrário de ti nessas leis.';

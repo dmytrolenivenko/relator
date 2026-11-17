@@ -57,7 +57,7 @@ Three rules hold across all of it:
 | `derived.mjs` (+ `lib/base.mjs`, `barometro.mjs`, `entities.mjs`, `agenda.mjs`) | `web/public/derived/` (not committed) | Barómetro figures, 20 003 company and body pages, the Agenda de contratos, built from the Portal BASE zips (contracts 2022–26 and their modifications) with a receipt on every number; refreshed weekly, on the first run of each Monday (UTC). (`contracts.mjs` and its `contratos/<ano>.json` year totals were retired on 1 Nov 2026: nothing on the site read them; the history's year totals come from `derived/categorias.json`); the Raio-X do município is built too (SIOE export, on by default; `VP_SIOE=0` switches it off; the DGAEP licence answer is not awaited, user 22 Oct 2026) |
 | `resumos.mjs` (+ `lib/resumos.mjs`) | `resumos.json` | E3: plain-language summaries of the official text of every initiative with a published text (laws, resolutions, deliberations, inquiries, reviews), by `claude-haiku-5-5` over the PDF with citations on; each sentence carries the PDF page the model cited. One call per initiative with a text and no summary (prompt r11) and the answer is published as the summary: no content checks, no review, no attempt counter. An answer cut off or empty is not stored and the next run asks again. Daily caps: 300 texts, 3 USD, 25 minutes; over 100 pages = not summarised. Incremental: an unchanged link is never downloaded again, a replaced or vanished link removes its summary. Optional step, last in the run, the only one that gets `ANTHROPIC_RELATOR_API_KEY`; no key, credit or service = a warning. No batch mode: a first fill spreads over the daily runs under the caps. Choice of model and prompt: [`arquivo/ai-bakeoff.md`](arquivo/ai-bakeoff.md) |
 | `ideias-atos.mjs` | `ideias-atos.json` | The law proposals of the game «Diz e faz» (every projeto and proposta de lei with authors, committee, title, number, date and outcome), read from `votes.json` of the same run so the game does not load its 4.7 MB; nothing is attributed to a party here |
-| `candidaturas.mjs` | `candidaturas.json` | The lists of the 2025 ballot and the parliamentary groups each became (AD = PSD + CDS-PP; PCP ran as CDU; the coalition had another name in the Açores). No download: reads `tools/frozen/eleicoes/ar-2025.json`, kept by hand once per election next to the official map it was read from (sha256 checked), and `votes.json`; stops when a group of the vote line belongs to no candidacy or to two, or when `tools/programas/sources.json` disagrees about who ran together. The games read it through `core/candidaturas.service.ts` and `vota-tu/candidaturas.ts` (pure); without the file every group is its own candidacy |
+| `candidaturas.mjs` | `candidaturas.json` | The lists of the 2025 ballot and the parliamentary groups each became (AD = PSD + CDS-PP; PCP ran as CDU; the coalition had another name in the Açores). No download: reads `tools/frozen/eleicoes/ar-2025.json`, kept by hand once per election next to the official map it was read from (sha256 checked), and `votes.json`; stops when a group of the vote line belongs to no candidacy or to two, or when `tools/programas/sources.json` disagrees about who ran together. The games read it through `core/data/candidaturas.service.ts` and `vota-tu/candidaturas.ts` (pure); without the file every group is its own candidacy |
 | `programas/game-cards.mjs` (by hand, with the frozen programmes) | `web/public/programas/ideias-frases.json` | The quote cards of «Diz e faz», made from `tools/frozen/programas/*.json`; outside `web/public/data/`, which `run.mjs` replaces whole |
 | `worker/index.mjs` | `POST /api/event`, `POST /api/feedback` | The only server code: counts of what is read (name, path, day) and feedback lines, redacted, in Analytics Engine; no IP, no cookies; only `/api/*` runs it |
 | `summary.mjs`, `history.mjs`, `sitemap.mjs`, `check-flags.mjs` | `summary.json`, `history.json`, `sitemap.xml` | Home numbers, the day's numbers in R2 (`history/<date>.json`, locked; the full data of each day is in git) and the list of saved days, the sitemap, data flags |
@@ -91,11 +91,16 @@ read alone, not a failed step (and not the bot's attempt). A missing previous-ye
 
 ```
 web/src/app/
-  core/
+  core/            what every screen shares (no screen of its own)
+    data/          one loader service per data file (votes, parties, derived, influence…) + load-error
     models/        Fact<T>, SourceRef and the data types
+    reader/        what the reader keeps in their own browser: the Vota tu voting record (+ its pure rules), follows, the deck
+    site/          site-wide definitions: sections and menu, themes, page titles + SEO text, party colours, organisation types, list size, analytics
+    ui/            small shared pieces: <vp-icon>, (i) info, theme/org chips, section nav, clamp, bar reveal, tap peek, back
+    util/          pure helpers: accent-free search text, CSV, rank, entity names, percurso steps
+    flags/         the data-flag catalogue, its wording and the notice
     provenance/    fonte chip, receipt panel, receipts service
     glossary/      <vp-term> pop-up + glossary service
-    scoring.ts     "Vota tu" scoring (pure): answers + official positions → % per group
   features/        home, parties, party, deputies, deputy, vota-tu, votes, vote, initiatives, budget, search, about…
     vota-tu/       the games. Pure rules, no DOM, tested by tools/test: scoring.ts, candidaturas.ts (candidacies vs groups), dossier.ts,
                    percurso-rules.ts (nine bill duels, the result with its two truths, Frente a frente, save format, programme quotes);
@@ -110,7 +115,7 @@ and desktop. Computed values show their arithmetic.
 (`web/package.json` "build", so both deploy workflows run it) and writes each public page as `<path>.html` next to the app:
 every party, deputy, vote, initiative, hearing, audience and EU register organisation, the sections, and the 10,000 biggest companies and bodies. Each file carries the
 page's title, description, canonical address, share tags and its main facts inside `<vp-root>`, which Angular clears when it
-starts. The words come from `core/seo-text.ts`, shared with the page components, so a crawler and a browser read the same
+starts. The words come from `core/site/seo-text.ts`, shared with the page components, so a crawler and a browser read the same
 text. Cloudflare serves `partido/psd.html` at `/partido/psd`; an address with no file still gets `index.html`, which carries
 the generic site text and no canonical tag. Cloudflare's Free plan takes 20,000 files per version, so the build **fails above
 19,500** (`FILE_LIMIT`); on Paid, raise `ENTITY_PAGES` toward every entity. It also writes `/llms.txt` (what Relator is, how
@@ -122,7 +127,7 @@ to cite it). Tests: `tools/test/prerender.test.mjs`. A pure TypeScript module fr
 
 **Who owns `cardText` (the short text of a Vota tu card).** `tools/resumos.mjs` does **not** write it: it was made once, by a separate Sonnet job (1.36), and sits inside each item of `resumos.json`. The daily run starts from the committed file and copies every kept item whole, so `cardText` survives a daily refresh; only a law whose official text changed is re-made, and it comes back without one (right: the old short text described the old law) and falls back to its plain title until the job is run for it. What can lose all of them is a hand-resolved merge of two branches that both changed this file (`release` and `master`, 14 Nov 2026: one `},` lost, then a copy with no `cardText`). Two tests stand guard: `json-valid.test.mjs` (every JSON under `web/public/data` and `programas` parses, naming the first that does not) and `vota-tu-card-text.test.mjs` (at least 500 laws carry a `cardText`). When resolving a conflict in `resumos.json`, take the whole file from the side that has the `cardText` entries, then run `npm test`.
 
-**What a screen loads first (WP10).** Three screens fetch their big file only when it is needed. **/procurar**: `parties.json` only; `votes.json` (4.7 MB) and `deputies.json` come on the reader's own focus of the field, a first character or a chosen theme (the automatic focus on arrival does not count); the company index, `tutelas.json` and `influencia.json` still wait for 3 characters or a NIF. **/seguir**: the company-name index (~1 MB) is fetched only when a followed entity has a contract published after the last visit; with no follows it is never requested. **/entidades**: the 40 KB head (`entidades-top.json`) paints the page; `entidades-lista.json` (5 MB) follows only on a search or filter, on «Ver mais» past the head's rows, or when the CSV asks (`wantFull`). **CSV (WP12).** `web/src/app/core/csv.ts` builds every spreadsheet (BOM, `;`, `
+**What a screen loads first (WP10).** Three screens fetch their big file only when it is needed. **/procurar**: `parties.json` only; `votes.json` (4.7 MB) and `deputies.json` come on the reader's own focus of the field, a first character or a chosen theme (the automatic focus on arrival does not count); the company index, `tutelas.json` and `influencia.json` still wait for 3 characters or a NIF. **/seguir**: the company-name index (~1 MB) is fetched only when a followed entity has a contract published after the last visit; with no follows it is never requested. **/entidades**: the 40 KB head (`entidades-top.json`) paints the page; `entidades-lista.json` (5 MB) follows only on a search or filter, on «Ver mais» past the head's rows, or when the CSV asks (`wantFull`). **CSV (WP12).** `web/src/app/core/util/csv.ts` builds every spreadsheet (BOM, `;`, `
 `, quoted cells, decimal comma) and is pure, so `tools/test/csv.test.mjs` tests it under Node; the five screens (`painel`, `ministerios`, `categorias`, `municipios`, `entidades`, `entity`, `budget`) only map their filtered rows to columns and hand over their `sources[]`. The Agenda's rules file (`painel/agenda.rules.ts`) keeps its column list and the `.ics`. Measured by `npm run smoke`: procurar before typing 0.12 MB, entidades before any filter 0.23 MB.
 
 ### Design rules
@@ -165,7 +170,7 @@ are its short summary. Where they differ, design.md wins.
     glossary term inside a heading.
 16. **Switching what a section shows:** underline tabs (`.view-tabs`, or `vp-switch`, a dropdown on a phone).
     Moving between the **screens** of Parlamento or Dinheiro is not a tab: it is the card strip
-    (`vp-section-nav`, in the app shell, fed by `core/sections.ts`) — one card per screen with its symbol, the chosen one in the section's tint ([design.md §5, §7, §8](design.md#8-navigation)),
+    (`vp-section-nav`, in the app shell, fed by `core/site/sections.ts`) — one card per screen with its symbol, the chosen one in the section's tint ([design.md §5, §7, §8](design.md#8-navigation)),
     sliding to the next. Each section opens on its landing page (`/parlamento`, `/dinheiro`: `.hub-cards`), one
     big card per screen with its number and a small chart from real data (`vp-mini-viz`), never decoration.
 17. **Key numbers:** `.strip` — big number, short label, sources; 2 × 2 on a phone.
@@ -180,7 +185,7 @@ are its short summary. Where they differ, design.md wins.
     crawler that does not run JavaScript reads it too.
 21. **Motion is the same everywhere: every bar rises.** On every page, old and new, each bar grows in from its base the
     first time it scrolls into view, neighbours one after another (the whole chart within ~0.7 s). This is automatic:
-    `core/auto-reveal.service.ts` (started by the app shell) finds every bar with a shared bar class (`.rank-bar`,
+    `core/ui/auto-reveal.service.ts` (started by the app shell) finds every bar with a shared bar class (`.rank-bar`,
     `.hbar-track`, `.wk-stack`, `.vb`/`.vbar` segments, `.mv-*`…). **A new chart must use those classes, or mark
     its bars `data-grow="x"` (grows from the left) / `data-grow="y"` (rises from the base)**; a chart that needs its own
     choreography uses `[vpReveal]` on the block with `.grow-x` / `.grow-y` / `.pop` / `.fade` and `--i`. One ease,
@@ -216,7 +221,7 @@ are its short summary. Where they differ, design.md wins.
     Aggregates (categories, ministries, districts, months) may carry a rate colour. Charts draw themselves in once and glide when
     the lens changes; reduced motion switches it all off.
 28. **Finanças is one system of five pages** (2026-10-26). **Influência uses the same skeleton** (26 Oct 2026: Leis · Em discussão · Audições · Registo UE · Lei do lobby; public consultations are a view of Em discussão; `vp-fin-head` / `vp-fin-next` take `section="influencia"`, a tab may be a route). Orçamento · Contratos · Entidades · Concorrência · Oportunidades, each built from the
-    same parts in the same order: `vp-fin-head` (name, question from `core/sections.ts`, Contratos' four lists as tabs `?lista=`) →
+    same parts in the same order: `vp-fin-head` (name, question from `core/site/sections.ts`, Contratos' four lists as tabs `?lista=`) →
     `vp-fin-counts`, two or three key numbers exactly as Deputados has them (`.strip.counts`: number + (i), a few-word label; the
     explanation behind the (i); the user rejected sentence cards above the numbers, 26 Oct) → one chart (its form
     is the screen's own; its "how to read" behind *Como ler* ⓘ; the filters that change it, as Deputados: underline tabs and .choice buttons inside the chart section) → the sticky `.filter-bar` (search · narrowing · order · Limpar) →

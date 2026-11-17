@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output, signal } from '@angular/core';
-import { THEME_GREY } from '../../core/themes';
+import { THEME_GREY } from '../../core/site/themes';
 import { RevealDirective } from '../reveal.directive';
 
 /**

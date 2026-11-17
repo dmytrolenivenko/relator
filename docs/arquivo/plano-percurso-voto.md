@@ -15,7 +15,7 @@ This plan is written so that an implementer makes **no design decisions**: every
 3. After each phase: `npm test` (repo root) and `npm --prefix web run build` must pass. Phase C also runs `SMOKE_ONLY=/vota-tu npm run smoke` (needs `CHROME=` set, see `tools/test/e2e/smoke.mjs` header).
 4. Every phase edits the docs it lists, in the **same commit** as the code. A phase without its doc edits is not done.
 5. Commit message = the one given at the end of the phase, plus the attribution line the session requires.
-6. Do not touch: `vota-tu-cartas.ts`, `vota-tu-cegas.ts`, `vota-tu-hub.ts`, `web/public/explicador/*` (except Phase G), any file outside `web/src/app/features/vota-tu/`, `web/src/app/core/analytics.service.ts`, `worker/`, `tools/test/`, and the docs named, unless a phase names it.
+6. Do not touch: `vota-tu-cartas.ts`, `vota-tu-cegas.ts`, `vota-tu-hub.ts`, `web/public/explicador/*` (except Phase G), any file outside `web/src/app/features/vota-tu/`, `web/src/app/core/site/analytics.service.ts`, `worker/`, `tools/test/`, and the docs named, unless a phase names it.
 7. Never store or send an answer, a party, a score, a theme or a district to `/api/*`. Never add a yellow box. Never add a third share button. Never rank parties in our own words.
 
 ## 1. What we are building and why
@@ -163,7 +163,7 @@ Commit: `test(vota-tu): scoring rules in one pure module, with tests`
 
 ### B.1 What exists
 
-- `web/src/app/core/analytics.service.ts`: `AnalyticsEvent = 'view' | 'search' | 'download' | 'feedback' | 'claim'`; `event(name, detail?: { path?; q? })` posts `{ e, p, q? }` to `/api/event`.
+- `web/src/app/core/site/analytics.service.ts`: `AnalyticsEvent = 'view' | 'search' | 'download' | 'feedback' | 'claim'`; `event(name, detail?: { path?; q? })` posts `{ e, p, q? }` to `/api/event`.
 - `worker/lib.mjs`: `export const EVENTS = ['view', 'search', 'download', 'feedback', 'claim']` (line 17); `handle()` writes `blobs: ['event', body.e, cleanPath(body.p), q, day()]`.
 - `tools/test/worker.test.mjs` tests `handle()` with a fake `env.EVENTS.writeDataPoint`.
 - Nothing in `features/vota-tu/` imports `AnalyticsService`.
@@ -393,7 +393,7 @@ Added 10-11-2026 after the user chose this direction. **Part I (A → C2) stays 
 
 Every voting-advice tool is a quiz: a result, then nothing. Here the person is the 231st deputy. Every game, the journey, and the week's real votes write into **one voting record kept only in this browser**. The record gives the person a **seat** on the home page's hemicycle, on the floor in front of the bench that voted most like them; a **comparison** "o teu Parlamento vs. o real"; a **record page** with every vote they cast, the official outcome and the link; and a **two-player mode on one phone**. Nothing leaves the device. Relator never matches; it counts, with published rules, and the person reads the count.
 
-## R1 — The record (`core/registo.service.ts`)
+## R1 — The record (`core/reader/registo.service.ts`)
 
 ### R1.1 Storage
 
@@ -405,7 +405,7 @@ export interface RegistoVote { a: 'F' | 'A' | 'C'; at: string /* YYYY-MM-DD */; 
 ```
 
 - One entry per **vote id** (`Law.id`, the official vote id); a later answer to the same law replaces the earlier one. `skip` is never stored. Às cegas does not write (its picks are not F/A/C answers).
-- Copy the shape of `core/follow.service.ts` (signals, `try/catch` around every storage call, written only on a user action, removed when empty).
+- Copy the shape of `core/reader/follow.service.ts` (signals, `try/catch` around every storage call, written only on a user action, removed when empty).
 
 ### R1.2 API
 
@@ -437,7 +437,7 @@ export class RegistoService {
 
 ### R1.5 Tests
 
-`tools/test/registo.test.mjs` via `ts.mjs`: the pure part of the service must live in `core/registo-rules.ts` (`merge(record, items, via, today)`, `toAnswered(record, laws)`) so it is testable: later answer replaces; skip never stored; unknown ids dropped by `toAnswered`; `v` mismatch → empty record (never a crash).
+`tools/test/registo.test.mjs` via `ts.mjs`: the pure part of the service must live in `core/reader/registo-rules.ts` (`merge(record, items, via, today)`, `toAnswered(record, laws)`) so it is testable: later answer replaces; skip never stored; unknown ids dropped by `toAnswered`; `v` mismatch → empty record (never a crash).
 
 Commit: `feat(registo): one voting record in this browser, written by the games`
 
@@ -571,7 +571,7 @@ Commit: `feat(vota-tu): the seat as an image to share`
 - `web/public/data/resumos.json` = `ResumosFile` (`core/models/resumos.models.ts`): `items: Record<IniId, ResumoItem>`, `modelLabel`, `noText?: string[]`, `waiting?: string[]`. `ResumoItem.sentences: { text, pages[] }[]`, `tooLong`, `failed`, `link` (the PDF).
 - `features/initiatives/resumo.component.ts` renders it on the initiative page (read it for the exact label markup and the page-link format, then copy that markup as a string).
 - `votes.json` rows carry `iniId`. `Law` (`vota-tu-data.ts`) does not.
-- Find the service that loads `resumos.json` with `rg "resumos.json" web/src`; if none, create `core/resumos.service.ts` by copying `core/votes.service.ts` and changing the path and type.
+- Find the service that loads `resumos.json` with `rg "resumos.json" web/src`; if none, create `core/data/resumos.service.ts` by copying `core/data/votes.service.ts` and changing the path and type.
 
 ### D.2 Changes
 
@@ -608,7 +608,7 @@ Commit: `feat(vota-tu): "O que é isto?" on every card, from the E3 summaries, l
 
 ### E.1 What exists
 
-- `web/public/data/deputies.json` → `DeputiesFile.deputies[]`, each with `id`, `name.value`, `party.value`, `district.value`, `status.value` (`Fact<>`s). Loaded by `core/deputies.service.ts` (`file$`).
+- `web/public/data/deputies.json` → `DeputiesFile.deputies[]`, each with `id`, `name.value`, `party.value`, `district.value`, `status.value` (`Fact<>`s). Loaded by `core/data/deputies.service.ts` (`file$`).
 - Votes are recorded **per party** (`Law.pos`); there is no per-deputy vote. When deputies voted apart, the vote's official description (`Law.note`) says so in words.
 - The home page does **not** store a district (checked 10-11-2026: `features/home/*` has no district choice). The choice here is new.
 - Routes: `/deputado/:id` exists (`app.routes.ts`).
@@ -769,7 +769,7 @@ The final already stops early; keep it.
 
 ### C2.3 "Isto afeta-te?" — order the first cards by the player's situation
 
-Three toggles on the themes step, under the six tiles, in one row, each a `button` with `aria-pressed`: `Estudo` · `Trabalho` · `Pago renda`. Chosen ones are **not stored and not sent**; they only affect order. Mapping (fixed, in `vota-tu-shared.ts` as `const LIFE: Record<string, string[]>`, pick keys as `theme:sub` from `core/themes.ts` SUBS, checked 10-11-2026): `estudo → ['educacao:educacao']`, `trabalho → ['social:trabalho', 'economia:economia']`, `renda → ['economia:habitacao']`. (`social:trabalho` is "Trabalho e proteção social", committee CTSSI; `economia:habitacao` is "Infraestruturas e habitação", CIMH.) These are pick keys exactly as `inPick()` reads them. Effect: `dealCards`/`nextCard` candidates matching a chosen life key rank first inside the `inPicks` tier. The themes step's "ready" sentence gains `As primeiras cartas são do que marcaste.` when any toggle is on. Rule text under "O que é um tema?" gains one sentence: "«Estudo», «Trabalho» e «Pago renda» só mudam a ordem das cartas; nunca tiram nenhuma."
+Three toggles on the themes step, under the six tiles, in one row, each a `button` with `aria-pressed`: `Estudo` · `Trabalho` · `Pago renda`. Chosen ones are **not stored and not sent**; they only affect order. Mapping (fixed, in `vota-tu-shared.ts` as `const LIFE: Record<string, string[]>`, pick keys as `theme:sub` from `core/site/themes.ts` SUBS, checked 10-11-2026): `estudo → ['educacao:educacao']`, `trabalho → ['social:trabalho', 'economia:economia']`, `renda → ['economia:habitacao']`. (`social:trabalho` is "Trabalho e proteção social", committee CTSSI; `economia:habitacao` is "Infraestruturas e habitação", CIMH.) These are pick keys exactly as `inPick()` reads them. Effect: `dealCards`/`nextCard` candidates matching a chosen life key rank first inside the `inPicks` tier. The themes step's "ready" sentence gains `As primeiras cartas são do que marcaste.` when any toggle is on. Rule text under "O que é um tema?" gains one sentence: "«Estudo», «Trabalho» e «Pago renda» só mudam a ordem das cartas; nunca tiram nenhuma."
 
 ### C2.4 How long: the promise on screen
 

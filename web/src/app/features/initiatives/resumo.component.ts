@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
-import { ResumosService } from '../../core/resumos.service';
+import { ResumosService } from '../../core/data/resumos.service';
 import { ResumosFile } from '../../core/models/resumos.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';

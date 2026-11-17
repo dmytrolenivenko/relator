@@ -2,12 +2,12 @@ import { Component, DestroyRef, ElementRef, computed, effect, inject, signal } f
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
-import { InfluenceService } from '../../core/influence.service';
-import { InfoComponent } from '../../core/info.component';
-import { pageTitle } from '../../core/page-title';
+import { InfluenceService } from '../../core/data/influence.service';
+import { InfoComponent } from '../../core/ui/info.component';
+import { pageTitle } from '../../core/site/page-title';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
-import { fold } from '../../core/text';
+import { fold } from '../../core/util/text';
 import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { FinCount, FinCountsComponent } from '../financas/fin-counts.component';
@@ -21,9 +21,9 @@ import { lawRow } from './law-row';
 import { ListRowComponent } from '../../shared/list-row/list-row.component';
 import { ListRow } from '../../shared/list-row/list-row';
 import { counted, nf, phoneSignal, ptDate, todayIso } from './influencia.util';
-import { LIST_PAGE } from '../../core/list-page';
-import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, ThemeKey, committeeCode, matchesCommitteeName, readThemeFilter, subColor, subOfCommittee, subsOf, themeFilterOn, themeFilterParams } from '../../core/themes';
-import { leaveTheme, themeQuery } from '../../core/theme-route';
+import { LIST_PAGE } from '../../core/site/list-page';
+import { NO_THEME_FILTER, THEMES, THEME_GREY, THEME_RULE, ThemeFilter, ThemeKey, committeeCode, matchesCommitteeName, readThemeFilter, subColor, subOfCommittee, subsOf, themeFilterOn, themeFilterParams } from '../../core/site/themes';
+import { leaveTheme, themeQuery } from '../../core/site/theme-route';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
 /** Leis: the laws published. Em discussão: the ones still on their way (and, one click away, the ones that stopped). */
@@ -199,7 +199,7 @@ import { SwitchComponent } from '../../shared/switch.component';
     .th-bars { margin-top: 12px; }
     .th-bars .hbar.on .hbar-label { color: var(--green); font-weight: 600; }
     .link { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
-    /* The theme of each law's first committee (core/themes.ts): the colour of its row's spine, named in the key over the list. */
+    /* The theme of each law's first committee (core/site/themes.ts): the colour of its row's spine, named in the key over the list. */
   `
 })
 export class LeisComponent {

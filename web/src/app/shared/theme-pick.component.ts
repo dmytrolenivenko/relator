@@ -1,7 +1,7 @@
-import { IconComponent } from '../core/icon.component';
+import { IconComponent } from '../core/ui/icon.component';
 import { Component, computed, input, output } from '@angular/core';
 import { PickComponent, PickOption } from './pick.component';
-import { NO_THEME_FILTER, THEMES, THEME_FILTER_OFF, ThemeFilter, subColor, subIcon, subOfCommittee, subsOf, themeFilterLabel } from '../core/themes';
+import { NO_THEME_FILTER, THEMES, THEME_FILTER_OFF, ThemeFilter, subColor, subIcon, subOfCommittee, subsOf, themeFilterLabel } from '../core/site/themes';
 
 /**
  * The theme filter, the same on every screen (docs/design.md §6.6, §7.2): "Todos os temas", the six themes and, under the chosen

@@ -1,5 +1,5 @@
 import { Component, ElementRef, inject, input, output, signal } from '@angular/core';
-import { IconComponent } from '../core/icon.component';
+import { IconComponent } from '../core/ui/icon.component';
 
 /** One option of a dropdown or a tab row. */
 export interface PickOption {
@@ -11,7 +11,7 @@ export interface PickOption {
   color?: string | null;
   /** The colour mark is a square: a theme or a type (docs/design.md §4.6: parties are circles). */
   square?: boolean;
-  /** A symbol (core/icon.component.ts) inside the square: a sub-theme. */
+  /** A symbol (core/ui/icon.component.ts) inside the square: a sub-theme. */
   icon?: string | null;
   /** One step in (a sub-theme under its theme). */
   indent?: boolean;

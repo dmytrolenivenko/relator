@@ -358,7 +358,7 @@ Abstenção: &lt;I&gt;CH&lt;/I&gt;, &lt;I&gt;PS&lt;/I&gt;</pre>
         <li><code>history.json</code> is written, but no screen reads it for statistics yet. The statistics roadmap was cut on 21 Oct 2026.</li>
         <li>Left on purpose (<code>docs/auditoria.md</code>): <code>shared.json</code> (2.6 MB) is loaded on every deputy page; official <code>http://</code> links are kept as the source gives them.</li>
         <li><code>deputados/&lt;id&gt;.json</code> is fetched on each visit to a deputy page and not cached between deputies.</li>
-        <li>Not traced here: the <code>fonte</code> chip and receipt panel beyond the registration each service does, and the prerendered HTML of each page (<code>tools/prerender.mjs</code>, <code>core/seo-text.ts</code>): see <a href="job-diario.html">Run and deploy</a>.</li>
+        <li>Not traced here: the <code>fonte</code> chip and receipt panel beyond the registration each service does, and the prerendered HTML of each page (<code>tools/prerender.mjs</code>, <code>core/site/seo-text.ts</code>): see <a href="job-diario.html">Run and deploy</a>.</li>
       </ul>
     </section>
 
@@ -443,7 +443,7 @@ const FLOW = {
    "row": 2,
    "t": "OrgaoComposicaoXVII_json.txt",
    "s": "Composição de Órgãos · 5.2 MB · ar-orgaos",
-   "tip": "<p>Read for two different things:<\/p><ul><li><b>Leaders<\/b> (<code>parties.mjs<\/code>): from <code>ConferenciaLideres.HistoricoComposicao[]<\/code>, a member with a situation \"Ativo\" in force and the role \"Líder de Grupo Parlamentar\" with no end date.<\/li><li><b>Themes<\/b> (<code>votes.mjs<\/code>): <code>Comissoes[]<\/code> minus the names starting \"Comissão Eventual\" or \"Comissão Parlamentar de Inquérito\" gives the 15 permanent committees. They are sorted by <code>numeroOrgao<\/code> and keep their official name (<code>nomeSigla<\/code>), not shortened. The site groups these committees into six themes in the browser (<code>core/themes.ts<\/code>), see Temas.<\/li><\/ul>"
+   "tip": "<p>Read for two different things:<\/p><ul><li><b>Leaders<\/b> (<code>parties.mjs<\/code>): from <code>ConferenciaLideres.HistoricoComposicao[]<\/code>, a member with a situation \"Ativo\" in force and the role \"Líder de Grupo Parlamentar\" with no end date.<\/li><li><b>Themes<\/b> (<code>votes.mjs<\/code>): <code>Comissoes[]<\/code> minus the names starting \"Comissão Eventual\" or \"Comissão Parlamentar de Inquérito\" gives the 15 permanent committees. They are sorted by <code>numeroOrgao<\/code> and keep their official name (<code>nomeSigla<\/code>), not shortened. The site groups these committees into six themes in the browser (<code>core/site/themes.ts<\/code>), see Temas.<\/li><\/ul>"
   },
   {
    "id": "ini",
@@ -768,7 +768,7 @@ const FLOW = {
    "t": "core/*.service.ts",
    "s": "file$ · one GET per file per visit",
    "tip": "<p>One small Angular service per data file, all the same: <code>http.get('data/&lt;file&gt;.json')<\/code> → <code>tap(provenance.register(sources))<\/code> → <code>loadError.catch()<\/code> → <code>shareReplay(1)<\/code>. One HTTP request per file per visit; every screen that injects the service shares the cached file.<\/p><ul><li><code>parties.service.ts<\/code> (<code>getParty(slug)<\/code>), <code>deputies.service.ts<\/code>, <code>votes.service.ts<\/code> (4.7 MB), <code>activity.service.ts<\/code>, <code>summary.service.ts<\/code>, <code>percurso.service.ts<\/code>: a failed load raises the site-wide load-error banner.<\/li><li><code>resumos.service.ts<\/code> and <code>plenario.service.ts<\/code> (<code>optional$<\/code>): a missing file is <code>null<\/code>, never an error, and the block just does not render.<\/li><\/ul><p>The <code>fonte<\/code> chip on every number opens the receipt panel from what <code>provenance.service.ts<\/code> registered.<\/p>",
-   "src": "web/src/app/core/parties.service.ts:15"
+   "src": "web/src/app/core/data/parties.service.ts:15"
   },
   {
    "id": "sdact",
@@ -778,7 +778,7 @@ const FLOW = {
    "t": "deputy-activity.service.ts",
    "s": "shared$ · counts$ · answers$ · get(id)",
    "tip": "<ul><li><code>shared$<\/code>: <code>deputados/shared.json<\/code>, once per visit.<\/li><li><code>counts$<\/code>: <code>deputados/counts.json<\/code>, once per visit: the /deputados ranking and the chart on each deputy page.<\/li><li><code>answers$<\/code> / <code>answerDocs$<\/code> / <code>questionDocs$<\/code>: <code>respostas.json<\/code>, <code>respostas-documentos.json<\/code> and <code>perguntas-documentos.json<\/code>, optional (absent = null, no banner); the documents only when a question list opens.<\/li><li><code>get(id)<\/code>: <code>deputados/&lt;id&gt;.json<\/code>, one request per deputy page. Registers its receipts too.<\/li><\/ul><p>It hides records whose every field is empty, so data built before the pipeline rule never shows them as activity. No file for a deputy (404, or the host answering <code>index.html<\/code>) means \"no activity file\", not an error.<\/p>",
-   "src": "web/src/app/core/deputy-activity.service.ts:14"
+   "src": "web/src/app/core/data/deputy-activity.service.ts:14"
   },
   {
    "id": "sglo",
@@ -906,7 +906,7 @@ const FLOW = {
    "row": 10,
    "t": "tema.component.ts",
    "s": "/temas · /tema/:key · /tema/:key/<screen>",
-   "tip": "<p>A theme is a saved filter, not data: six themes (<code>core/themes.ts<\/code>: Saúde e social, Educação e cultura, Economia e infraestruturas, Segurança e justiça, Ambiente, Estado e finanças), each made of sub-themes that map the permanent committees (<code>COMMITTEE_THEME<\/code>), the budget's COFOG areas and the ministries. Nothing is guessed: a vote, an opinion or a hearing belongs to a theme through its competent committee, and a sub-theme with no area has no budget.<\/p><p><code>temas.component.ts<\/code> draws one card per theme; <code>tema.component.ts<\/code> counts the theme's votes, laws, hearings and budget in the browser (<code>themeSlice()<\/code> in <code>tema-slice.ts<\/code>) from <code>votes.json<\/code>, <code>influencia.json<\/code>, <code>budget.json<\/code> and <code>derived/tutelas.json<\/code>. <code>/tema/:key/&lt;screen&gt;<\/code> reopens the same screen component (votes, initiatives, laws, budget, contracts…) with the theme fixed by the path (<code>core/theme-route.ts<\/code>); elsewhere it is <code>?tema=&amp;sub=<\/code> in the address.<\/p>",
+   "tip": "<p>A theme is a saved filter, not data: six themes (<code>core/site/themes.ts<\/code>: Saúde e social, Educação e cultura, Economia e infraestruturas, Segurança e justiça, Ambiente, Estado e finanças), each made of sub-themes that map the permanent committees (<code>COMMITTEE_THEME<\/code>), the budget's COFOG areas and the ministries. Nothing is guessed: a vote, an opinion or a hearing belongs to a theme through its competent committee, and a sub-theme with no area has no budget.<\/p><p><code>temas.component.ts<\/code> draws one card per theme; <code>tema.component.ts<\/code> counts the theme's votes, laws, hearings and budget in the browser (<code>themeSlice()<\/code> in <code>tema-slice.ts<\/code>) from <code>votes.json<\/code>, <code>influencia.json<\/code>, <code>budget.json<\/code> and <code>derived/tutelas.json<\/code>. <code>/tema/:key/&lt;screen&gt;<\/code> reopens the same screen component (votes, initiatives, laws, budget, contracts…) with the theme fixed by the path (<code>core/site/theme-route.ts<\/code>); elsewhere it is <code>?tema=&amp;sub=<\/code> in the address.<\/p>",
    "src": "web/src/app/features/temas/tema.component.ts:221",
    "change": "new"
   }

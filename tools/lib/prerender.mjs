@@ -4,13 +4,13 @@
  * Pure builders for the pages the build writes as plain HTML (tools/prerender.mjs does the reading and writing). A search engine or an
  * AI crawler that does not run JavaScript gets the page's real title, description and main facts; a browser gets the same text for the
  * moment before the app starts, and the app then replaces it (Angular clears <vp-root> when it starts).
- * Words come from web/src/app/core/seo-text.ts, the file the page components use too, so a crawler and a browser read the same thing.
+ * Words come from web/src/app/core/site/seo-text.ts, the file the page components use too, so a crawler and a browser read the same thing.
  * Facts only: each page says what its data says, in the source's own words, and links to the official page. No score, no label.
  */
 import {
   STATIC_PAGES, authorText, deputyDescription, dmy, entityDescription, hearingDescription, hearingName, initiativeDescription, initiativeName,
   orgDescription, orgName, partyDescription, voteDescription, voteName
-} from '../../web/src/app/core/seo-text.ts';
+} from '../../web/src/app/core/site/seo-text.ts';
 
 export const SITE = 'https://relator.pt';
 export const LEGISLATURE_SOURCE = 'Assembleia da República · Dados Abertos';

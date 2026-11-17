@@ -10,7 +10,7 @@ import { pontos } from './pontos';
 import * as dos from './dossier';
 import * as cand from './candidatos';
 import type { Position } from '../../core/models/vote.models';
-import { THEME_SUBS } from '../../core/themes';
+import { THEME_SUBS } from '../../core/site/themes';
 
 /*
  * «O teu percurso»: the journey from "não sei em quem votar" to a practice ballot, in six acts (seven screens: Frente a frente only appears when two are close). The reader says first what

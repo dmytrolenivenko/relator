@@ -22,7 +22,7 @@ Seven lists that looked and behaved differently now draw **one row**, with three
 | Audiências | `/audiencias` | `features/influencia/hearing-row.ts` | `/audiencia/:id` (**new**) |
 | Registo UE | `/registo-ue` | `features/influencia/eu-row.ts` | `/organizacao/:id` (**new**) |
 
-Design decided with the user (prototype "A · Linha"): no coloured spine, no Estado block, no sticky header row; date column | main | number; on a phone (list container ≤600px) the date joins the kicker, the chevron goes to the right edge (44px) and the number sits under the chip. Chip = `vp-theme-chip` (theme only, no committee) for the Parliament lists, `vp-org-chip` (new, `core/org-chip.component.ts`, coloured by organisation type, design.md §4.7) for Registo UE.
+Design decided with the user (prototype "A · Linha"): no coloured spine, no Estado block, no sticky header row; date column | main | number; on a phone (list container ≤600px) the date joins the kicker, the chevron goes to the right edge (44px) and the number sits under the chip. Chip = `vp-theme-chip` (theme only, no committee) for the Parliament lists, `vp-org-chip` (new, `core/ui/org-chip.component.ts`, coloured by organisation type, design.md §4.7) for Registo UE.
 
 Commits (oldest first): `1ca2ad2` docs · `4ef7d65` shared row + 4 lists · `80a3c32` hearings + EU lists · `88006d8` the 3 new L3 pages · `130113e` prerender/sitemap/llms.txt for them · `5c75f38` QA fixes. Commit `47d5ad7` (steps/autofix, `tools/run.mjs`…) is **not part of this work**: it is another session's, committed onto this branch. Leave it or move it before merging.
 
@@ -48,8 +48,8 @@ Data: `InfluenceService.eu$` (`registo-ue.json`), found by the register's own id
 
 ### Wiring shared by the new pages
 - Routes: `app.routes.ts` (`audicao/:id`, `audiencia/:id`, `organizacao/:id`).
-- Nav stays lit: `core/sections.ts` (`segments` of Audições and Registo UE).
-- Wording for tab title, description and prerender: `core/seo-text.ts` (`hearingName/Description`, `orgName/Description`). The component and `tools/lib/prerender.mjs` both use it, so a crawler and a browser read the same.
+- Nav stays lit: `core/site/sections.ts` (`segments` of Audições and Registo UE).
+- Wording for tab title, description and prerender: `core/site/seo-text.ts` (`hearingName/Description`, `orgName/Description`). The component and `tools/lib/prerender.mjs` both use it, so a crawler and a browser read the same.
 - Static HTML for crawlers: `tools/lib/prerender.mjs` (`hearingPage`, `orgPage`), written by `tools/prerender.mjs`; `tools/sitemap.mjs` lists them; counts in `llms.txt`. 1,547 pages added; the site is 16,886 files (limit 19,500, `FILE_LIMIT`). Tests: `tools/test/prerender.test.mjs`.
 
 ## 4. Known gaps and ideas for the L3 work

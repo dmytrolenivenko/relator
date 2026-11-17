@@ -8,7 +8,7 @@
 import { AR } from './official.mjs';
 
 const INITIATIVE_URL = `${AR}/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=`;
-const LATEST = 10; // the PC list size; a phone shows the first 5 (web core/list-page.ts)
+const LATEST = 10; // the PC list size; a phone shows the first 5 (web core/site/list-page.ts)
 
 // Which votes the profile and agreement figures use. Written once so both rules say the same.
 export const SCOPE =

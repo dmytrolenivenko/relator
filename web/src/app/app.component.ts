@@ -3,23 +3,23 @@ import { Component, ElementRef, HostListener, NgZone, afterNextRender, computed,
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { FlagsNoticeComponent } from './core/flags-notice.component';
-import { FlagsService } from './core/flags.service';
-import { InfoComponent } from './core/info.component';
-import { LoadErrorService } from './core/load-error.service';
-import { PartiesService } from './core/parties.service';
-import { BackService } from './core/back.service';
+import { FlagsNoticeComponent } from './core/flags/flags-notice.component';
+import { FlagsService } from './core/flags/flags.service';
+import { InfoComponent } from './core/ui/info.component';
+import { LoadErrorService } from './core/data/load-error.service';
+import { PartiesService } from './core/data/parties.service';
+import { BackService } from './core/ui/back.service';
 import { PageCheckedService } from './core/provenance/page-checked.service';
-import { PageMissing, canonicalUrls } from './core/page-title';
+import { PageMissing, canonicalUrls } from './core/site/page-title';
 import { ReceiptPanelComponent } from './core/provenance/receipt-panel.component';
 import { VotaTuLobbyService } from './features/vota-tu/vota-tu-lobby.service';
-import { SectionNavComponent } from './core/section-nav.component';
-import { IconComponent } from './core/icon.component';
-import { AutoRevealService } from './core/auto-reveal.service';
-import { TapPeekService } from './core/tap-peek.service';
-import { PageScroll } from './core/list-page';
-import { SECTIONS, SectionKey, THEME_STRIP, screenOf, sectionOf, segmentsOf, themePathOf } from './core/sections';
-import { THEMES } from './core/themes';
+import { SectionNavComponent } from './core/ui/section-nav.component';
+import { IconComponent } from './core/ui/icon.component';
+import { AutoRevealService } from './core/ui/auto-reveal.service';
+import { TapPeekService } from './core/ui/tap-peek.service';
+import { PageScroll } from './core/site/list-page';
+import { SECTIONS, SectionKey, THEME_STRIP, screenOf, sectionOf, segmentsOf, themePathOf } from './core/site/sections';
+import { THEMES } from './core/site/themes';
 
 const AR_PAGES = 'https://www.parlamento.pt/Cidadania/Paginas/';
 
@@ -82,7 +82,7 @@ function whereOf(path: string): Where | null {
 
 /** Phones: the app's tab bar at the bottom of the screen (home, the Acompanhar branch, Vota tu, Seguidos and search; Sobre and the
  *  rest sit in the footer). On a phone there is no header at the top: the brand is Início, and Vota tu is the raised disc in the
- *  middle (docs/design.md §10). Symbols from core/icon.component.ts; the chosen tab sits in a filled green square. */
+ *  middle (docs/design.md §10). Symbols from core/ui/icon.component.ts; the chosen tab sits in a filled green square. */
 const TABS = [
   { label: 'Início', link: '/', segments: [''], icon: 'inicio' },
   { label: 'Acompanhar', link: '/acompanhar', segments: ACOMPANHAR, icon: 'acompanhar' },

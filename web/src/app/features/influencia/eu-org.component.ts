@@ -1,10 +1,10 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { InfluenceService } from '../../core/influence.service';
-import { noIndex, pageTitle } from '../../core/page-title';
-import { orgDescription, orgName } from '../../core/seo-text';
-import { OrgChipComponent } from '../../core/org-chip.component';
+import { InfluenceService } from '../../core/data/influence.service';
+import { noIndex, pageTitle } from '../../core/site/page-title';
+import { orgDescription, orgName } from '../../core/site/seo-text';
+import { OrgChipComponent } from '../../core/ui/org-chip.component';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
 import { L3HeadComponent, L3Out } from '../../shared/l3/l3-head.component';
 import { L3Fact, L3FactsComponent } from '../../shared/l3/l3-facts.component';

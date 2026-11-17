@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { importTs } from './lib/ts.mjs';
 
-const { freshDeck, newSince } = await importTs('src/app/core/deck-rules.ts');
+const { freshDeck, newSince } = await importTs('src/app/core/reader/deck-rules.ts');
 const votes = Array.from({ length: 14 }, (_, i) => ({ id: 'v' + i }));
 
 test('freshDeck: not yet answered, newest first as given, ten at most', () => {

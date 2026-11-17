@@ -1,7 +1,7 @@
 import { Arg } from './vota-tu-types';
 import { Game, Shared } from './vota-tu-shared';
 import { pontos } from './pontos';
-import { THEME_SUBS, committeeCode } from '../../core/themes';
+import { THEME_SUBS, committeeCode } from '../../core/site/themes';
 import { namesAuthorIn } from './plain-title';
 import { candOfAuthors } from './candidaturas';
 import { shown } from './scoring';
@@ -27,7 +27,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
   /* ---------- Data: the quotes and the bills, fetched when the game opens ---------- */
   interface Cards { parties: { code: string; name: string; pages: number; url: string; title: string }[]; themes: { key: string; label: string; offered: boolean; min: number; playing?: number; sitsOut?: string[] }[]; pledges: dz.Pledge[] }
   let cards: Cards | null = null, acts: dz.Act[] = [], loading = false, failed = false;
-  /** The app's own committee → sub-theme rule (core/themes.ts); null for a committee with no sub-theme. */
+  /** The app's own committee → sub-theme rule (core/site/themes.ts); null for a committee with no sub-theme. */
   const subOfCommittee = (name: string | null): string | null => THEME_SUBS.find(s => s.committees.includes(committeeCode(name) ?? ''))?.key ?? null;
   const named = (): { code: string; name: string }[] => [...d.parties, ...UNITS_ALL].map(p => ({ code: p, name: p === 'Governo' ? '' : d.names[p] ?? '' }));
   async function load(): Promise<void> {

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '../web/src');
-const SOURCE = ['core/themes.ts', 'core/org-types.ts', 'core/party-colors.ts', 'core/sections.ts'];
+const SOURCE = ['core/site/themes.ts', 'core/site/org-types.ts', 'core/site/party-colors.ts', 'core/site/sections.ts'];
 const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 const HEX = /#[0-9A-Fa-f]{6}\b/g;
 

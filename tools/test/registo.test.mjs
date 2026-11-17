@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { importTs } from './lib/ts.mjs';
 
-const S = await importTs('src/app/core/registo-rules.ts');
+const S = await importTs('src/app/core/reader/registo-rules.ts');
 const { merge, parseRegisto, toAnswered, emptyRegisto } = S;
 const law = (id) => ({ id, date: '2026-01-01', pos: {}, title: id, num: '', res: 'Aprovado', auth: '', solo: null, theme: 't', note: null, phase: null, link: '', iniId: '' });
 

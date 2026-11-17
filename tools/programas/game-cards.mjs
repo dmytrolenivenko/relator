@@ -210,7 +210,7 @@ export function namesOfAll(frozen) {
   return [...new Set([...frozen.flatMap(j => [j.party, ...(j.parties ?? []), j.name, ...(ALSO[j.party] ?? [])]), 'PSD', 'CDS-PP', 'CDS', 'JPP', 'Juntos pelo Povo'].filter(n => n && n.length > 1))];
 }
 
-/** The 13 sub-themes of the app (core/themes.ts) as the game's 14 themes: «habitacao» is Habitação, and «infraestruturas» takes the rest of its committee. */
+/** The 13 sub-themes of the app (core/site/themes.ts) as the game's 14 themes: «habitacao» is Habitação, and «infraestruturas» takes the rest of its committee. */
 export function themesFromApp(src) {
   const out = [];
   for (const m of src.matchAll(/\{ key: '([a-z-]+)', theme: '[a-z]+', label: '([^']+)', committees: \[[^\]]*\], area: [^}]*\}/g)) {
@@ -221,8 +221,8 @@ export function themesFromApp(src) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const themes = themesFromApp(readFileSync(path.join(here, '..', '..', 'web', 'src', 'app', 'core', 'themes.ts'), 'utf8'));
-  if (themes.length !== 14) throw new Error(`expected 13 sub-themes in core/themes.ts (14 game themes), read ${themes.length}`);
+  const themes = themesFromApp(readFileSync(path.join(here, '..', '..', 'web', 'src', 'app', 'core', 'site', 'themes.ts'), 'utf8'));
+  if (themes.length !== 14) throw new Error(`expected 13 sub-themes in core/site/themes.ts (14 game themes), read ${themes.length}`);
   const dir = path.join(here, '..', 'frozen', 'programas');
   const files = readdirSync(dir).filter(f => f.endsWith('.json')).sort();
   const parties = [], pledges = [], report = {}, thin = [];

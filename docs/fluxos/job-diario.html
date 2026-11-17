@@ -687,7 +687,7 @@ const FLOW = {
    "s": "items() · flags/flag-catalog.ts",
    "tip": "<p>Loads <code>flags.json<\/code> once; a 404 means nothing is flagged.<\/p><p>Every sentence about a flag, on the site and in the GitHub issue, comes from <code>core/flags/flag-catalog.ts<\/code>: one entry per flag code, templates filled with the flag's values. <code>tools/lib/flags.mjs<\/code> reads the same file in Node, and <code>tools/check-flags.mjs<\/code> fails the TEST build if a sentence would have a hole.<\/p>",
    "chip": ".ts",
-   "src": "web/src/app/core/flags.service.ts:43"
+   "src": "web/src/app/core/flags/flags.service.ts:43"
   },
   {
    "id": "loaderr",
@@ -698,7 +698,7 @@ const FLOW = {
    "s": "failed() · catch()",
    "tip": "<p>One signal, <code>failed<\/code>. Every data service pipes <code>loadError.catch()<\/code>: a failed load sets it and ends the stream without a value.<\/p><p>The app shell then shows one message (\"Não foi possível carregar os dados…\") instead of every page waiting on \"A carregar…\" forever. The glossary fails quietly instead.<\/p>",
    "chip": ".ts",
-   "src": "web/src/app/core/load-error.service.ts:9"
+   "src": "web/src/app/core/data/load-error.service.ts:9"
   },
   {
    "id": "ushell",
@@ -739,7 +739,7 @@ const FLOW = {
    "s": "POST /api/event · /api/feedback",
    "tip": "<p>A fire-and-forget <code>fetch<\/code> POST with <code>keepalive<\/code>, <code>credentials: 'omit'<\/code> and <code>referrerPolicy: 'no-referrer'<\/code>, errors swallowed. Bodies: <code>{ e, p, q? }<\/code> and <code>{ p, t }<\/code> (text cut to 500 characters). No cookie, no storage, no third party. Called from <code>empresas<\/code> and <code>entity<\/code> (view, download, feedback, claim) and <code>search<\/code> (search, with the NIF found or \"(sem resultado)\").<\/p>",
    "chip": ".ts",
-   "src": "web/src/app/core/analytics.service.ts:14"
+   "src": "web/src/app/core/site/analytics.service.ts:14"
   },
   {
    "id": "official",

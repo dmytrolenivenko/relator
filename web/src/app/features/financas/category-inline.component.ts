@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { DerivedService } from '../../core/derived.service';
+import { DerivedService } from '../../core/data/derived.service';
 import { CategoryDetailComponent } from './category-detail.component';
 import { marketsOf } from './categoria.util';
 

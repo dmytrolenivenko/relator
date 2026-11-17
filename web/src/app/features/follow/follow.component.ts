@@ -2,12 +2,12 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { filter, forkJoin, of, switchMap, take } from 'rxjs';
-import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, matchesMinistry, ministryArea, readThemeFilter, themeFilterOn, themeFilterParams } from '../../core/themes';
+import { NO_THEME_FILTER, THEME_SUBS, ThemeFilter, matchesMinistry, ministryArea, readThemeFilter, themeFilterOn, themeFilterParams } from '../../core/site/themes';
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
-import { DerivedService } from '../../core/derived.service';
-import { FollowService } from '../../core/follow.service';
+import { DerivedService } from '../../core/data/derived.service';
+import { FollowService } from '../../core/reader/follow.service';
 import { Entity } from '../../core/models/derived.models';
-import { pageTitle } from '../../core/page-title';
+import { pageTitle } from '../../core/site/page-title';
 import { baseId, eurN, ptDate } from '../barometro/barometro.util';
 import { eurS } from '../financas/fin-format';
 import { FlowComponent, FlowLink, FlowNode } from '../../shared/viz/flow.component';

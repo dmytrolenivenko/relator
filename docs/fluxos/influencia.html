@@ -297,7 +297,7 @@ html.mapfull .tools { display: none; }
         <li><b>RTRI and the meetings lists</b> (Lei 5-A/2026) are not published; the catalogue watch only <i>notices</i> a new dataset. Every list on <code>/lei-do-lobby</code> keeps <code>published: false</code> until a rule reads it. From 2027 the RTRI number should join lobbyists to meetings, if the lists carry it.</li>
         <li><b>Influence does not join money.</b> Entities of hearings and of the EU register are not linked to <code>/entidade/:nif</code>: no official key is shared, and name matching is excluded.</li>
         <li><b>15 hearings</b> cited by initiatives are not yet in the Atividades file (<code>unmatched</code>); they show with a date only.</li>
-        <li><b>The theme colours</b> (<code>core/themes.ts</code>) are the site's choice, not an official classification; a committee with no theme is grey ("Sem tema" / "Outras comissões").</li>
+        <li><b>The theme colours</b> (<code>core/site/themes.ts</code>) are the site's choice, not an official classification; a committee with no theme is grey ("Sem tema" / "Outras comissões").</li>
         <li><b><code>/pareceres</code> and <code>/consultas</code></b> no longer have a screen: both redirect to <code>/em-discussao</code>.</li>
       </ul>
     </section>
@@ -611,7 +611,7 @@ const FLOW = {
    "s": "file$ · optional$ · eu$",
    "tip": "<p>Fetches <code>data/influencia.json</code> once and shares it through two views: <code>file$</code> (a failure sets the site-wide load error) and <code>optional$</code> (a failure gives <code>null</code>: used where Influência is one block among others, so a missing file hides the block instead of breaking the page). <code>eu$</code> fetches <code>data/registo-ue.json</code>. Each registers its receipts.</p>",
    "chip": ".ts",
-   "src": "web/src/app/core/influence.service.ts:10"
+   "src": "web/src/app/core/data/influence.service.ts:10"
   },
   {
    "id": "splen",
@@ -623,7 +623,7 @@ const FLOW = {
    "tip": "<p>Fetches <code>data/plenario.json</code> and registers its receipts. Only <code>plenary.component.ts</code> reads it.</p>",
    "chip": ".ts",
    "change": "new",
-   "src": "web/src/app/core/plenario.service.ts:12"
+   "src": "web/src/app/core/data/plenario.service.ts:12"
   },
   {
    "id": "thm",
@@ -641,7 +641,7 @@ const FLOW = {
     "uleis",
     "ucal"
    ],
-   "src": "web/src/app/core/themes.ts:92"
+   "src": "web/src/app/core/site/themes.ts:92"
   },
   {
    "id": "sres",
@@ -653,7 +653,7 @@ const FLOW = {
    "tip": "<p>Loads the shard of one initiative, <code>data/resumos/&lt;id % 64&gt;.json</code> (about 90 KB, cut from <code>resumos.json</code> by <code>tools/slices.mjs</code> in the web build; each shard carries only the receipts its items cite), once per shard. The dev server has no shards and falls back to the whole <code>data/resumos.json</code>. A failure gives <code>null</code>, never the site-wide load error, because the summary is one block among others.</p>",
    "chip": ".ts",
    "change": "new",
-   "src": "web/src/app/core/resumos.service.ts:12"
+   "src": "web/src/app/core/data/resumos.service.ts:12"
   },
   {
    "id": "uinfl",
@@ -662,7 +662,7 @@ const FLOW = {
    "row": 0,
    "t": "influencia.component.ts",
    "s": "/influencia · the landing page",
-   "tip": "<p>The section's landing page: \"Quem o Parlamento ouve sobre cada lei, e quem faz lobby\". It leads with how many laws can still be given an opinion today, then one card per screen (names and questions from <code>core/sections.ts</code>): laws published by theme (each diploma once, <code>diplomasOf()</code>), laws open to opinion, hearings by group of who spoke (a split, never a ranking of who was heard most), the EU register by type of organisation, and the lobbying-law calendar (<code>lobby-law.ts</code>).</p>",
+   "tip": "<p>The section's landing page: \"Quem o Parlamento ouve sobre cada lei, e quem faz lobby\". It leads with how many laws can still be given an opinion today, then one card per screen (names and questions from <code>core/site/sections.ts</code>): laws published by theme (each diploma once, <code>diplomasOf()</code>), laws open to opinion, hearings by group of who spoke (a split, never a ranking of who was heard most), the EU register by type of organisation, and the lobbying-law calendar (<code>lobby-law.ts</code>).</p>",
    "end": true,
    "change": "changed",
    "src": "web/src/app/features/influencia/influencia.component.ts:121"
@@ -727,7 +727,7 @@ const FLOW = {
    "row": 6,
    "t": "eu-register.component.ts",
    "s": "/registo-ue · by category",
-   "tip": "<p>What organisations with a head office in Portugal declare in Brussels: interests, people, costs and clients. The chart is the declared costs or people <b>by category</b> (a distribution, not a ranking of names), coloured by type of organisation (<code>core/org-types.ts</code>); a bar filters the list. The register's fixed vocabulary (categories, what an organisation represents, areas of interest) is shown in Portuguese through <code>euPt()</code>; what an organisation writes itself stays word for word. A note says this is the Brussels register, not the Portuguese RTRI. The one name that starts with «*» is kept as the register has it and sorts without the asterisk.</p><p>Each organisation has its own <b>L3 page</b>, <code>/organizacao/:id</code> (<code>eu-org.component.ts</code>, design.md §7.9): the L3 head, four declared numbers, what it represents, clients (a subject they all share said once), consultancies, EU grants, the rest it declares, areas of interest (each opens the list on it) and «Ligado a» (its category on the list, Lei do lobby). Nothing links to Finanças: the register id is not a NIF.</p>",
+   "tip": "<p>What organisations with a head office in Portugal declare in Brussels: interests, people, costs and clients. The chart is the declared costs or people <b>by category</b> (a distribution, not a ranking of names), coloured by type of organisation (<code>core/site/org-types.ts</code>); a bar filters the list. The register's fixed vocabulary (categories, what an organisation represents, areas of interest) is shown in Portuguese through <code>euPt()</code>; what an organisation writes itself stays word for word. A note says this is the Brussels register, not the Portuguese RTRI. The one name that starts with «*» is kept as the register has it and sorts without the asterisk.</p><p>Each organisation has its own <b>L3 page</b>, <code>/organizacao/:id</code> (<code>eu-org.component.ts</code>, design.md §7.9): the L3 head, four declared numbers, what it represents, clients (a subject they all share said once), consultancies, EU grants, the rest it declares, areas of interest (each opens the list on it) and «Ligado a» (its category on the list, Lei do lobby). Nothing links to Finanças: the register id is not a NIF.</p>",
    "change": "changed",
    "src": "web/src/app/features/influencia/eu-register.component.ts:200"
   },

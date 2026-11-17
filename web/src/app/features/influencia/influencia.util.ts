@@ -1,7 +1,7 @@
 import { DestroyRef, Signal, inject, signal } from '@angular/core';
 import { HearingGroup, Money } from '../../core/models/influence.models';
 import { MONTHS, nf, ptDate } from '../barometro/barometro.util';
-import { LIST_PAGE } from '../../core/list-page';
+import { LIST_PAGE } from '../../core/site/list-page';
 
 export { nf, ptDate };
 

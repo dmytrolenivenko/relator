@@ -1,9 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { FollowService } from '../../core/follow.service';
-import { IconComponent } from '../../core/icon.component';
-import { pageTitle } from '../../core/page-title';
-import { THEMES } from '../../core/themes';
+import { FollowService } from '../../core/reader/follow.service';
+import { IconComponent } from '../../core/ui/icon.component';
+import { pageTitle } from '../../core/site/page-title';
+import { THEMES } from '../../core/site/themes';
 import { RevealDirective } from '../../shared/reveal.directive';
 import { HomeLayersComponent } from '../home/home-layers.component';
 

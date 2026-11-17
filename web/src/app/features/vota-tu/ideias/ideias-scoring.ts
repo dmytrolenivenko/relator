@@ -58,7 +58,7 @@ export const readable = (title: string): boolean => title.trim().split(/\s+/).le
 /**
  * The bills of the game from the daily file: each one's candidacy (`ownerOf`: the Government's bill is the Government candidacy's) and theme,
  * without the State Budget, without a Government bill whose title says «Governo» (it would give the author away), without one that has no short
- * text to lead with. `themeOf` is the app's committee → sub-theme rule (core/themes.ts); `leadOf` the short text (cardText, else plainTitle, else a readable title).
+ * text to lead with. `themeOf` is the app's committee → sub-theme rule (core/site/themes.ts); `leadOf` the short text (cardText, else plainTitle, else a readable title).
  */
 export function buildActs(raw: readonly RawAct[], ownerOf: (authors: readonly string[]) => string | null, themeOf: (committee: string | null) => string | null,
   leadOf: (r: RawAct) => { text: string; ai: boolean } | null): Act[] {

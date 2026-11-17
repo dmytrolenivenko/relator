@@ -51,7 +51,7 @@ Finanças rows depend on it (D0).
 | # | Reviewer claim | Verdict | Evidence (HEAD = `d455776`) |
 |---|---|---|---|
 | 1a | `/sobre` loads ~10.5 MB only to read `sources[]` | **Confirmed, narrower**: only the **Fontes** tab (`@case ('fontes')`, `about.component.ts:34`) loads 14 files to register their receipts | `sources/sources.component.ts:134-148` |
-| 1b | `/deputado/:id` ~9 MB | **Confirmed.** shared.json 3.88 MB (633 KB gz) + votes.json 4.69 MB (307 KB gz) + activity.json 1.83 MB + the deputy file (up to 444 KB). In shared.json, question `file` URLs are 1.6 MB of the 3.1 MB of `questions` | `deputy/deputy.component.ts:93,102,104`; `core/deputy-activity.service.ts:19` |
+| 1b | `/deputado/:id` ~9 MB | **Confirmed.** shared.json 3.88 MB (633 KB gz) + votes.json 4.69 MB (307 KB gz) + activity.json 1.83 MB + the deputy file (up to 444 KB). In shared.json, question `file` URLs are 1.6 MB of the 3.1 MB of `questions` | `deputy/deputy.component.ts:93,102,104`; `core/data/deputy-activity.service.ts:19` |
 | 1c | Search eagerly loads votes.json + deputies.json + influencia.json | **Partly.** votes.json and deputies.json load on open; influencia.json and entidades-index.json load only after 3 typed characters | `search/search.component.ts:184-185` (eager), `:263` and `:238` (lazy) |
 | 1d | `/entidades` loads entidades-lista 5.2 MB + entidades-index 3.1 MB | **Partly.** It loads the 40 KB head first, then **always** the full lista (1.6 MB gz) behind it. entidades-index is **not** loaded there; it is loaded by **`/seguir` even with zero follows** (1.1 MB gz) | `financas/entidades.component.ts:336`; `follow/follow.component.ts:162` |
 | 1e | resumos.json 6.4 MB | **Confirmed, and worse than stated**: the first opened row of any initiative list (`vp-list-row-open`) downloads all of it (1.05 MB gz) to show one summary | `shared/list-row/list-row-open.component.ts:107` |
@@ -160,7 +160,7 @@ questions. Target: under 2.5 MB raw / 350 KB gz for the page's JSON.
 
 **Files.** `tools/deputies-activity.mjs`; its tests (`tools/test/respostas.test.mjs` or a new
 `tools/test/deputies-shared.test.mjs`); `web/src/app/core/models/deputy-activity.models.ts`;
-`web/src/app/core/deputy-activity.service.ts`; `web/src/app/features/deputy/deputy.component.ts` and the activity list
+`web/src/app/core/data/deputy-activity.service.ts`; `web/src/app/features/deputy/deputy.component.ts` and the activity list
 that shows a question's PDF (find with `git grep -n "\.file" web/src/app/features/deputy`).
 
 **Steps.**
@@ -277,7 +277,7 @@ WP15. It is **not** added to `npm test` (it needs a browser and a build).
 #### WP6. Seguidos card: a way in instead of a zero · 1 h · independent
 
 **Files.** `web/src/app/features/acompanhar/acompanhar.component.ts`; `web/src/app/app.component.ts` (line 183 only);
-`web/src/app/core/seo-text.ts` (line 60 only).
+`web/src/app/core/site/seo-text.ts` (line 60 only).
 
 **Steps.** (Register: the `/seguir` page addresses the reader in the third person, "segue"; align to it. If the owner
 prefers "tu", D7, swap the verbs only.)
@@ -329,7 +329,7 @@ Already built (finding 5). Nothing to do. WP4's count check guards it.
 
 #### WP9. One summary, not 6 MB · 2 h · after WP1
 
-**Files.** `web/src/app/core/resumos.service.ts`; `web/src/app/features/initiatives/resumo.component.ts`;
+**Files.** `web/src/app/core/data/resumos.service.ts`; `web/src/app/features/initiatives/resumo.component.ts`;
 `web/src/app/shared/list-row/list-row-open.component.ts` (line 107, blocked until D0).
 
 **Steps.**
@@ -372,7 +372,7 @@ Counts on `/entidades` identical before and after (Todos / Compram / Vendem / Re
 
 #### WP11. Every Agenda contract resolves, and is linked · 2.5 h · after WP1
 
-**Files.** `web/src/app/core/derived.service.ts`; `web/src/app/features/contrato/contrato.component.ts`;
+**Files.** `web/src/app/core/data/derived.service.ts`; `web/src/app/features/contrato/contrato.component.ts`;
 `web/src/app/features/entity/entity.component.html` (+ `.ts` if a helper is needed).
 
 **Steps.**
@@ -400,13 +400,13 @@ opens (wrong hint → lookup). On an entity with «A terminar» rows, a row open
 Orçamento. Plain CSV with `;` and a BOM (already what `agenda.rules.ts` does; Excel pt-PT opens it). **No .xlsx**:
 `tools/lib/xlsx.mjs` is a reader only, and a writer would be a new dependency or a hand-rolled zip: not worth it.
 
-**Files.** New `web/src/app/core/csv.ts` (move `csvCell` and `save` out of `painel/agenda.rules.ts:16-30`, keep
+**Files.** New `web/src/app/core/util/csv.ts` (move `csvCell` and `save` out of `painel/agenda.rules.ts:16-30`, keep
 `downloadCsv` there calling the shared one); `painel/painel.component.ts`; `financas/{ministerios,categorias}.component.ts`
 and `municipios/municipios.component.ts` (the Contratos tabs); `financas/entidades.component.ts`;
 `entity/entity.component.{html,ts}`; `budget/budget.component.{html,ts}`; `privacy/privacy.component.ts` (line 23).
 
 **Steps.**
-1. `core/csv.ts`: `downloadCsv(opts: { file: string; screen: string; url: string; filters: string[]; sources: Source[];
+1. `core/util/csv.ts`: `downloadCsv(opts: { file: string; screen: string; url: string; filters: string[]; sources: Source[];
    head: string[]; rows: (string | number)[][] })`. File text = BOM +
    ```
    "Relator.pt · <screen>"

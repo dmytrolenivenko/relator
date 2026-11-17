@@ -1,15 +1,15 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { SECTIONS, SectionKey } from '../../core/sections';
-import { THEME_SCREENS, themeFromRoute } from '../../core/theme-route';
-import { themeFilterOn, themeFilterParams } from '../../core/themes';
+import { SECTIONS, SectionKey } from '../../core/site/sections';
+import { THEME_SCREENS, themeFromRoute } from '../../core/site/theme-route';
+import { themeFilterOn, themeFilterParams } from '../../core/site/themes';
 
 /** A link to another screen's view (with its query), said as the question it answers. */
 export interface FinLink { label: string; link: string; query?: Record<string, string>; fragment?: string }
 
 /**
- * The end of every Finanças screen, the same on all four: the other screens as the questions they answer (from core/sections.ts),
+ * The end of every Finanças screen, the same on all four: the other screens as the questions they answer (from core/site/sections.ts),
  * plus the few links this screen has into another one's view (`extra`, e.g. this category's contracts ending), then the sources
  * line. So the four screens read as one connected thing: from any answer, the next question is one click away. The theme travels
  * (docs/design.md §6.6, as the strip's `carry`): ?tema=&sub= go with every link, and inside a theme page (/tema/:key/<screen>) a

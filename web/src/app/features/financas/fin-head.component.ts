@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
-import { SECTIONS, SectionKey } from '../../core/sections';
+import { SECTIONS, SectionKey } from '../../core/site/sections';
 import { Source } from '../../core/models/party.models';
 
 /**
@@ -19,7 +19,7 @@ export const CONTRATOS_TABS: FinTab[] = [
 
 /**
  * The head of every Finanças screen, the same on all four (Orçamento's head, the template): the screen's name, its question
- * (`ask` in core/sections.ts), the answer in one line (projected `[lede]`), the checked tag; then the screen's lists as underline
+ * (`ask` in core/site/sections.ts), the answer in one line (projected `[lede]`), the checked tag; then the screen's lists as underline
  * tabs, when it has more than one (Contratos), each in the address (?lista=); then the scope buttons and the key numbers
  * (projected `[top]`: `.choice` + `dl.strip.facts`). A reader always finds the same four things in the same place.
  */
@@ -73,7 +73,7 @@ export const CONTRATOS_TABS: FinTab[] = [
 export class FinHeadComponent {
   /** The section the screen belongs to: Finanças, or Influência (same skeleton). */
   readonly section = input<SectionKey>('financas');
-  /** The screen's key in core/sections.ts (orcamento | contratos | …, or leis | audicoes | …). */
+  /** The screen's key in core/site/sections.ts (orcamento | contratos | …, or leis | audicoes | …). */
   readonly screen = input.required<string>();
   /** The heading, when it says more than the card's label (Orçamento do Estado). */
   readonly title = input<string>('');

@@ -1,12 +1,12 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { noIndex, pageTitle } from '../../core/page-title';
-import { voteDescription, voteName } from '../../core/seo-text';
+import { noIndex, pageTitle } from '../../core/site/page-title';
+import { voteDescription, voteName } from '../../core/site/seo-text';
 import { CheckedTagComponent } from '../../core/provenance/checked-tag.component';
-import { ThemeChipComponent } from '../../core/theme-chip.component';
-import { BudgetService } from '../../core/budget.service';
-import { VotesService } from '../../core/votes.service';
+import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
+import { BudgetService } from '../../core/data/budget.service';
+import { VotesService } from '../../core/data/votes.service';
 import { VoteBarComponent } from '../votes/vote-bar.component';
 import { POSITION_LABEL, authorsText, dissentSummary, ptDate, voteItems } from '../votes/vote-receipts';
 import { JointComponent } from '../initiatives/joint.component';

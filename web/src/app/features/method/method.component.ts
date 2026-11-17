@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ORG_TYPES, ORG_TYPE_RULE } from '../../core/org-types';
-import { AREA_THEME, THEMES, THEME_RULE, ThemeKey } from '../../core/themes';
+import { ORG_TYPES, ORG_TYPE_RULE } from '../../core/site/org-types';
+import { AREA_THEME, THEMES, THEME_RULE, ThemeKey } from '../../core/site/themes';
 import { AREA_SHORT } from '../financas/fin-format';
 
 /**
