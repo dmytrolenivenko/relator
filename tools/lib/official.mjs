@@ -136,7 +136,8 @@ export async function download(url) {
  * replaces one in use. Whether it is kept is decided after the run by tools/run.mjs: only
  * when the data we publish changed.
  */
-export function keepRaw(fileName, buf, meta) {
+export function keepRaw(fileName, buf, { shrinkCheck = true, ...meta }) {
+  if (shrinkCheck && meta.id) refuseShrunkDownload(meta.id, buf.length);
   const hash = sha256(buf);
   const copyName = `${hash.slice(0, 12)}-${fileName}`;
   fs.mkdirSync(RAW_DIR, { recursive: true });
@@ -310,12 +311,13 @@ export const shrankTooMuch = (was, now) => Number.isFinite(was) && was > 0 && Nu
  * 17 Nov 2026: Parliament served IniciativasXVII_json.txt at 3.9 MB instead of 105 MB. It was valid JSON, so it was read, and
  * resumos.mjs (which treats a law missing from the file as gone) dropped 2,163 summaries. A file that fell this much against the
  * copy the published data cites is a broken upload, not news: the step fails (its published output is kept, the job turns red)
- * and every script that asks for this source fails the same way. VP_ACCEPT_DATA_DROP=1 takes it, after checking the site.
+ * and every script that asks for this source fails the same way. It runs inside keepRaw, so every kept
+ * download is covered; a source whose size legitimately moves either way (a replaced law text) passes { shrinkCheck: false }. VP_ACCEPT_DATA_DROP=1 takes it, after checking the site.
  */
-function refuseShrunkDownload(id, receipt) {
+function refuseShrunkDownload(id, bytes) {
   const old = publishedReceipt(id);
-  if (!shrankTooMuch(old?.bytes, receipt?.bytes)) return;
-  const msg = `${id}: the new download is ${(receipt.bytes / 1e6).toFixed(1)} MB, the copy of ${String(old.fetchedAt ?? '').slice(0, 10)} was ${(old.bytes / 1e6).toFixed(1)} MB (${Math.round((1 - receipt.bytes / old.bytes) * 100)}% smaller). `;
+  if (!shrankTooMuch(old?.bytes, bytes)) return;
+  const msg = `${id}: the new download is ${(bytes / 1e6).toFixed(1)} MB, the copy of ${String(old.fetchedAt ?? '').slice(0, 10)} was ${(old.bytes / 1e6).toFixed(1)} MB (${Math.round((1 - bytes / old.bytes) * 100)}% smaller). `;
   if (ACCEPT_DATA_DROP) { console.log(`::warning::VP_ACCEPT_DATA_DROP=1 accepted: ${msg}`); return; }
   throw new Error(msg + 'Refused as a broken upload: the published data is kept. If the site really cut the file, run the job with accept_data_drop.');
 }
@@ -339,7 +341,6 @@ export async function fetchOrKept(id, get, { weekly = false } = {}) {
   if (!mark || !fs.existsSync(mark)) {
     try {
       const got = await get();
-      refuseShrunkDownload(id, got.receipt);
       if (weekly) weeklyMark(id);
       return { ...got, kept: false };
     } catch (e) { if (!isUnreachable(e)) throw e; err = e; }

@@ -96,7 +96,7 @@ async function prepare(law) {
   const pages = pageCount(buf, zlib.inflateSync);
   const previous = live.items?.[law.id];
   const receipt = () => keepRaw(`texto-${law.id}.pdf`, buf, {
-    id: textId(law.id), name: `Assembleia da República · Texto ${/^(Proposta|Apreciação)/.test(law.type) ? 'da' : 'do'} ${law.type} ${law.number}`, url: law.link,
+    shrinkCheck: false, id: textId(law.id), name: `Assembleia da República · Texto ${/^(Proposta|Apreciação)/.test(law.type) ? 'da' : 'do'} ${law.type} ${law.number}`, url: law.link,
     legislature: ini.legislature, licence: AR_LICENCE, licenceUrl: AR_LICENCE_URL
   });
   if (!pages) {
