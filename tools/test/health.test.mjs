@@ -35,3 +35,18 @@ test('a number the old file does not have is skipped; one the new file lost is a
   assert.deepEqual(healthProblems('votes.json', { votes: [1, 2, 3] }, { votes: [] }), []);
   assert.ok(!('votes.json' in HEALTH), 'votes.mjs has its own flags');
 });
+
+test('17 Nov 2026: Parliament published a cut Iniciativas file and the summaries fell from 2,360 to 198 → kept', () => {
+  const items = n => Object.fromEntries(Array.from({ length: n }, (_, i) => [String(i), {}]));
+  assert.deepEqual(healthProblems('resumos.json', { legislature: 'XVII', items: items(2360) }, { legislature: 'XVII', items: items(198) }),
+    ['resumos.json: initiatives with an entry fell from 2,360 to 198']);
+  assert.deepEqual(healthProblems('resumos.json', { legislature: 'XVII', items: items(2360) }, { legislature: 'XVII', items: items(2361) }), []);
+});
+
+test('a download much smaller than the copy the published data cites is refused', async () => {
+  const { shrankTooMuch } = await import('../lib/official.mjs');
+  assert.equal(shrankTooMuch(105_548_768, 3_891_899), true);
+  assert.equal(shrankTooMuch(105_548_768, 90_000_000), false);
+  assert.equal(shrankTooMuch(undefined, 10), false);
+  assert.equal(shrankTooMuch(0, 10), false);
+});

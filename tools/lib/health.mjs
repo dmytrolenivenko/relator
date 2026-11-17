@@ -13,7 +13,9 @@
  *
  * Not here: parties, deputies, votes, glossary and the deputy pages have their own flags for a real-world change that looks too
  * big (a vote gone, seats moved): published with a note, VP_ACCEPT_DATA_DROP clears them. That same switch accepts a fall here.
- * summary.json is built from the others; resumos.json is filled by AI a little each day.
+ * summary.json is built from the others. resumos.json only grows (AI fills it a little each day), so a fall there is never real: on
+ * 17 Nov 2026 Parliament published a cut IniciativasXVII file (3.9 MB of 105, 198 initiatives) and the summary step dropped 2,163
+ * paid summaries, 490 of them with their card text, because their laws were missing from it.
  */
 export const MAX_FALL = 0.3;
 
@@ -43,7 +45,8 @@ export const HEALTH = {
   'orcamento-alteracoes.json': { same: byLegislature, measures: { budgets: d => size(d.budgets) } },
   'derived-sources.json': { measures: { 'files read': d => size(d.contents) } },
   'influencia.json': { same: byLegislature, measures: { initiatives: d => size(d.initiatives), 'initiatives counted': d => d.counts?.initiatives ?? null } },
-  'registo-ue.json': { measures: { 'entries in the register': d => d.total ?? null, rows: d => size(d.rows) } }
+  'registo-ue.json': { measures: { 'entries in the register': d => d.total ?? null, rows: d => size(d.rows) } },
+  'resumos.json': { same: byLegislature, measures: { 'initiatives with an entry': d => size(d.items) } }
 };
 
 const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
