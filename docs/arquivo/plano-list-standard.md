@@ -139,7 +139,7 @@ Shared helpers stay in `list-row.ts`: `shortKind`, `listStage`, `stageTone`, plu
 - `docs/design.md` §4.8: "Audições lists … a dot on each row" and "Registo UE … bar fill" (list) become "the chip on each row".
 - `docs/arquitetura.md` rule 25 (rows that open in place) and the list rule: one row model, one adapter per list, `?abrir=` one at a time.
 - `docs/funcionalidades.md`: the three new pages.
-- This plan → `docs/notas/plano-list-standard.md`.
+- This plan → `docs/arquivo/plano-list-standard.md`.
 
 ### Commit 2: the shared row (no list changes yet)
 

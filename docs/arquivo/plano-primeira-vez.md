@@ -288,7 +288,7 @@ step lands in its end state.
 | `docs/arquitetura.md` | The new step and the explainer's first data load. |
 | `docs/fluxos/job-diario.html`, `docs/fluxos/vota-tu-percurso.html` | The new step; the two entry points. |
 | `tools/README.md` | The step: what it reads, what it writes, when it stops. |
-| `docs/notas/plano-percurso-voto.md` | C2.7 points here (done with this plan). |
+| `docs/arquivo/plano-percurso-voto.md` | C2.7 points here (done with this plan). |
 | `tools/sitemap.mjs` | Nothing: it lists no explainer part today (checked 11-11-2026), and B lives inside `/vota-tu`. Adding the four parts is a separate choice, not part of this plan. |
 
 ---

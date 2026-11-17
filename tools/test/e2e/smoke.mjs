@@ -1,5 +1,5 @@
 /**
- * Browser smoke test of the production build (docs/notas/auditoria.md "How an audit is run", step 3). Not part of `npm test`: needs a browser
+ * Browser smoke test of the production build (docs/auditoria.md "How an audit is run", step 3). Not part of `npm test`: needs a browser
  * and a build. No dependency (the DevTools-protocol client of cdp.mjs).
  *   npm --prefix web run build
  *   CHROME="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" npm run smoke

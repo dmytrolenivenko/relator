@@ -1,6 +1,6 @@
 # Trust audit
 
-A regular check that everything on the site matches the official sources 100% ([`../verificabilidade.md`](../verificabilidade.md)).
+A regular check that everything on the site matches the official sources 100% ([`verificabilidade.md`](verificabilidade.md)).
 This file keeps **how an audit is run** and **what is still open**. The four full reports (2026-09-30, 10-06, 10-08,
 10-10: every finding, its evidence and its fix) are in git history: `git show a065fbd:docs/auditoria.md`.
 
@@ -14,7 +14,7 @@ Several independent checks run in parallel, and **none uses the site's own code 
    first run, day 2, a source that changed shape, a same-day rerun, failures.
 3. **Pages:** a real browser on a production build at phone and desktop sizes, every route (`npm run smoke`, see `tools/README.md`: console, overflow, a11y names, list counts, deep link, Back, keyboard, payload budgets; then by hand what it cannot see); filter and "Ver todas (N)"
    counts against independent counts; receipts opened; back links, Vota tu, keyboard focus.
-4. **Words:** every user-visible sentence against [`../verificabilidade.md`](../verificabilidade.md).
+4. **Words:** every user-visible sentence against [`verificabilidade.md`](verificabilidade.md).
 
 Each finding says **where it shows on the site**, **the official evidence** (file + field + record) and a **status**:
 `open` · `decision` (for the owner) · `fixed` · `kept` (with the reason).

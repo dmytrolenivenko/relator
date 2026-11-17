@@ -198,7 +198,7 @@ Commit: `test(vota-tu): scoring rules in one pure module, with tests`
 ### B.6 Docs
 
 - `docs/dinheiro/build-spec.md` §12: add the row `game | /vota-tu | g = start:/step:/finish:/share:/again: + name | never an answer, a party, a theme or a score`.
-- `docs/notas/checklist-lancamento.md` §5: tick "Tracking: games started, games finished, where people drop off, shares" and append "(drop-off = start minus finish, last `step:` seen)".
+- `docs/ToDo/checklist-lancamento.md` §5: tick "Tracking: games started, games finished, where people drop off, shares" and append "(drop-off = start minus finish, last `step:` seen)".
 - `docs/funcionalidades.md` Vota tu "Game decisions": add bullet "**Counting:** `game` events (started, step reached, finished, shared, again) with no answer, party, theme or score; `docs/dinheiro/build-spec.md` §12."
 
 Commit: `feat(vota-tu): count games started, finished and shared, never answers`
@@ -377,7 +377,7 @@ case 'more-cards': {
 - `docs/design.md` §13.1: new paragraph "**The journey (Nov 2026).** The front door is the journey, a mode of the Funil with a six-step bar (`N de 6`), a door screen (`.door`), a "Onde discordaste" screen (`.dis`) and the proof block (`.prova`, cream `#FFF7DD`, zig-zag bottom, party colour only on the chip) at the top of the result. The hub keeps the `.feat` shape and is reached from the result or `?jogo=hub`."
 - `docs/produto.md` §4 tree: the `[Vota tu]` line becomes "the button: the journey, then the three games behind the result".
 - `docs/fluxos/`: add `vota-tu-percurso.html` following the structure of the existing flow pages there (copy the nearest one), with the nine steps as boxes and the two `data-act`s that leave the line (`more-cards`, `home`).
-- `docs/notas/checklist-lancamento.md` §1: tick "At least one Vota tu game works end to end on a phone" only after the playtesters pass.
+- `docs/ToDo/checklist-lancamento.md` §1: tick "At least one Vota tu game works end to end on a phone" only after the playtesters pass.
 
 Commit: `feat(vota-tu): one journey from the door to a proof card; the hub moves behind the result`
 
@@ -551,7 +551,7 @@ Commit: `feat(vota-tu): the seat as an image to share`
 - `docs/fontes.md`: a "To assess" line for the Agenda Parlamentar and the declarações de voto.
 - `docs/verificabilidade.md`: one paragraph: the record is the reader's; every row links to the official vote; the seat and the comparison are counts with the rules quoted on the page.
 - `docs/fluxos/vota-tu-registo.html`: what writes the record, what reads it.
-- `docs/notas/checklist-lancamento.md` §3: the record is political opinion kept only in the browser; the privacy page names it; nothing is sent.
+- `docs/ToDo/checklist-lancamento.md` §3: the record is political opinion kept only in the browser; the privacy page names it; nothing is sent.
 
 ## R11 — Definition of done for Part II
 

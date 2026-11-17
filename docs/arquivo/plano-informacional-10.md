@@ -10,8 +10,8 @@ itself (no worktree, no new branch). Commits stay local; the owner merges.
    run `git checkout` on your own: the working tree carries another session's uncommitted work, and a checkout would
    carry it along or fail.
 2. `git status --short` and keep the list. On 10-11-2026 it held **40 modified + 4 untracked files that are not ours**
-   (the "row shell" work of `docs/notas/plano-row-shell.md`): `docs/design.md`, `docs/arquitetura.md`,
-   `docs/funcionalidades.md`, `docs/notas/handoff-l3.md`, `docs/notas/plano-row-shell.md`, `web/src/styles.css`,
+   (the "row shell" work of `docs/arquivo/plano-row-shell.md`): `docs/design.md`, `docs/arquitetura.md`,
+   `docs/funcionalidades.md`, `docs/arquivo/handoff-l3.md`, `docs/arquivo/plano-row-shell.md`, `web/src/styles.css`,
    `web/src/app/shared/list-row/*`, `web/src/app/shared/orow/`, `web/src/app/shared/l3/l3-head.component.ts`, and in
    `web/src/app/features/`: `barometro/*`, `budget/*`, `contrato/contrato.component.ts`, `entity/*`,
    `financas/{categorias,category-detail,entidades,ministerios}.component.ts`, `financas/rows.phone.css`,
@@ -27,7 +27,7 @@ itself (no worktree, no new branch). Commits stay local; the owner merges.
 5. Docs rule of the repo: a change to features/data/pipeline/workflow updates `docs/`, `docs/fluxos/*.html` and
    `tools/README.md` in the same work. `docs/design.md`, `docs/arquitetura.md` and `docs/funcionalidades.md` are blocked
    until D0. **In Phase A, write the exact doc text you would add into §6 ("Doc ledger") of this file** and commit the
-   unblocked docs (`tools/README.md`, `docs/fluxos/*.html`, `docs/verificabilidade.md`, `docs/notas/auditoria.md`)
+   unblocked docs (`tools/README.md`, `docs/fluxos/*.html`, `docs/verificabilidade.md`, `docs/auditoria.md`)
    normally. WP16 applies the ledger once D0 is done. If D0 is already done when you start, skip the ledger and edit the
    docs directly.
 6. Checks used by every package (run from the repo root):
@@ -73,7 +73,7 @@ Finanças rows depend on it (D0).
 | 7d | Hub lead "assinou 23,8 mil M€ em 2025" while 2026 is partial | **Mostly wrong**: the lead names 2025, the last complete year. Small fix only: say so in its (i) | `financas/financas.component.ts:38` |
 | 8 | Seguidos card "0 seguidos: ainda não segues ninguém" is a dead end | **Partly**: the card links to `/seguir`, which has a CTA. But the card itself gives no next step, and its register ("segues") differs from `/seguir` ("segue") | `acompanhar/acompanhar.component.ts:37-48`; `follow.component.ts` empty state |
 | 9 | Accessibility | Landmarks exist (skip link, `header`, `nav`×4, `main#conteudo`, `footer`: `app.component.ts:121-288`). Per-screen gaps need a measured pass (WP4 + WP15) | — |
-| 10 | B2, B3, L8 | Owner decisions, §4 | `docs/notas/auditoria.md` |
+| 10 | B2, B3, L8 | Owner decisions, §4 | `docs/auditoria.md` |
 
 ## 2. Work packages
 
@@ -189,7 +189,7 @@ after (screenshots at 390 and 1280). Network on `/deputado/<id>`: no `votes.json
 **Acceptance.** Same page, same receipts (open 3 `fonte` buttons), JSON for the page < 2.5 MB raw.
 
 **Docs.** `tools/README.md` (`deputies-activity.mjs` row: new file, removed field); `docs/fluxos/parlamento.html`;
-`docs/notas/checklist-lancamento.md` line 49 (tick or reword); ledger: `arquitetura.md` (data files list).
+`docs/ToDo/checklist-lancamento.md` line 49 (tick or reword); ledger: `arquitetura.md` (data files list).
 
 **Risks.** Data is committed daily: the first run after this rewrites `shared.json` (one big diff, expected). Vota tu
 does not read `shared.json` (check with `git grep "deputados/shared"`).
@@ -201,7 +201,7 @@ dependency: the raw DevTools-protocol pattern of `tools/test/e2e/privacy.mjs`.
 
 **Files.** New `tools/test/e2e/cdp.mjs` (move the static server + CDP client out of `privacy.mjs`, lines ~22-60, and
 import them back there); new `tools/test/e2e/smoke.mjs`; root `package.json` script
-`"smoke": "node tools/test/e2e/smoke.mjs"`; `tools/README.md`; `docs/notas/auditoria.md` ("How an audit is run" step 3:
+`"smoke": "node tools/test/e2e/smoke.mjs"`; `tools/README.md`; `docs/auditoria.md` ("How an audit is run" step 3:
 name the script).
 
 **Steps.**
@@ -245,7 +245,7 @@ name the script).
 **Acceptance.** The script runs end to end on a fresh build and lists today's real failures; its list is the input of
 WP15. It is **not** added to `npm test` (it needs a browser and a build).
 
-**Docs.** `tools/README.md` (how to run it, what it checks); `docs/notas/auditoria.md` step 3.
+**Docs.** `tools/README.md` (how to run it, what it checks); `docs/auditoria.md` step 3.
 
 #### WP5. An "as of" date on every Informational screen · 2 h · independent
 
@@ -494,9 +494,9 @@ the commit message.
 
 #### WP16. Apply the doc ledger, close the audit rows · 1.5 h · last
 
-**Steps.** Apply §6 to `design.md`, `arquitetura.md`, `funcionalidades.md`. `docs/notas/auditoria.md`: B16/M16 →
+**Steps.** Apply §6 to `design.md`, `arquitetura.md`, `funcionalidades.md`. `docs/auditoria.md`: B16/M16 →
 `fixed` with the commits; add `open` rows for anything WP4/WP15 found and did not fix. Run the whole of §0.6 and
-`npm run smoke` with `SMOKE_BUDGETS=fail`. Update `docs/notas/checklist-lancamento.md` line 49.
+`npm run smoke` with `SMOKE_BUDGETS=fail`. Update `docs/ToDo/checklist-lancamento.md` line 49.
 
 ## 3. Order, parallel work and file conflicts
 

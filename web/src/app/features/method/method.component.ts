@@ -7,7 +7,7 @@ import { AREA_SHORT } from '../financas/fin-format';
 /**
  * "Método" tab of Sobre: when each source is read, the main counting rules, what the data cannot say, the AI rules and the
  * errors we found in our own work. Static text, no data: it must match tools/run.mjs, deploy-prod.yml and the rules in tools/lib
- * (each rule's full text is in the receipt of every value it produced). Errors come from docs/notas/auditoria.md and the M0a fix.
+ * (each rule's full text is in the receipt of every value it produced). Errors come from docs/auditoria.md and the M0a fix.
  */
 @Component({
   selector: 'vp-method',

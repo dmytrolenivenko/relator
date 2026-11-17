@@ -1,7 +1,7 @@
 # Handoff: the seven lists and their L3 pages (10-11-2026)
 
 For whoever improves the **L3 screens** next. Everything here is on branch `list-standard` (from master `4d7a588`), not pushed. The user merges to master themselves.
-Read first: `docs/design.md` §7.3 (the list row), `docs/arquitetura.md` rule 25, this file. Plan that was executed: `docs/notas/plano-list-standard.md`.
+Read first: `docs/design.md` §7.3 (the list row), `docs/arquitetura.md` rule 25, this file. Plan that was executed: `docs/arquivo/plano-list-standard.md`.
 
 ## 1. What was done
 
@@ -76,4 +76,4 @@ Data: `InfluenceService.eu$` (`registo-ue.json`), found by the register's own id
 
 ## 6. How to check
 
-`cd web && npm run build` (runs `ng build`, sitemap, prerender) · `npm test` from the repo root (233 tests) · look at it: `ng serve --port 4399`, then for each page PC (1200px) and phone (390px, emulated, because headless Edge has a ~500px minimum window), closed and opened, plus a not-found address. The QA scripts used (a DevTools-protocol driver that clicks rows, emulates a phone, reads console errors and horizontal overflow) are in the old session's scratchpad, not in the repo; rewrite from `docs/notas/plano-list-standard.md` §7 if needed.
+`cd web && npm run build` (runs `ng build`, sitemap, prerender) · `npm test` from the repo root (233 tests) · look at it: `ng serve --port 4399`, then for each page PC (1200px) and phone (390px, emulated, because headless Edge has a ~500px minimum window), closed and opened, plus a not-found address. The QA scripts used (a DevTools-protocol driver that clicks rows, emulates a phone, reads console errors and horizontal overflow) are in the old session's scratchpad, not in the repo; rewrite from `docs/arquivo/plano-list-standard.md` §7 if needed.

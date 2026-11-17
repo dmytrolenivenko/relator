@@ -146,3 +146,11 @@ The run logs `Gemini recusou a chamada N` for every call the API did not accept 
 Locally behind a proxy with its own certificate: `NODE_OPTIONS=--use-system-ca`.
 
 **Daily review → `ready/`.** `draft/` holds only what still waits for review: a law leaves it when its reviewed version is written to `ready/` (Gemini's own text stays in `history/<id>.draft0.json`, and the daily job skips and clears any law that has a `ready/` file). Every day, every law Gemini finished is reviewed once by a stronger model (Sonnet) starting from the draft, opening the original only where there is a doubt, for errors *and* for plain language a non-lawyer can read (rules: `briefs/BRIEF-review-v1.md`). The reviewed version is written to `tools/explicacoes-gemini/ready/<id>.json` (same shape as the draft + a `revisao` note: what was wrong, what changed). The file's presence is the only record that a law was reviewed; `state.json` is never edited by hand. `node tools/explicacoes.mjs todo` lists what is still in `draft/`; `numbers` checks every number of a draft against its law for free; `src <id>` fetches the original; `validate` runs the script rules on `ready/`. The routine is the skill `/relator-gemini-review` (`.claude/skills/relator-gemini-review/`). Not published to the site yet.
+
+## explicacoes-votatu/queue.cjs — explanations for the 525 Vota tu laws (on the subscription)
+
+The Vota tu laws are left out of the Gemini job above (`status: 'vota-tu'`) because they are written apart, with Claude
+Sonnet sub-agents in a Claude Code session, no API. `queue.cjs` is the restartable work queue for that: `prep` (download
+the PDFs, extract text, build `run/state.json`), `ingest`, `next`, `status`, `export`. It reads the same briefs as the
+Gemini job (`explicacoes-gemini/briefs/`). Its work folder `run/` is git-ignored and rebuilt by `prep`. Not part of
+`npm run data` or any workflow. How a session runs it: `docs/ToDo/RUN-PLAN-explicacoes.md`.

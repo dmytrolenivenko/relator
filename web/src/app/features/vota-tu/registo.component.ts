@@ -13,7 +13,7 @@ import { Law, buildVotaTuData } from './vota-tu-data';
 import { shareSeatCard } from './seat-card';
 import { partyColor } from '../../core/party-colors';
 
-/** The rule texts, word for word from docs/notas/plano-percurso-voto.md (R2 and R6). */
+/** The rule texts, word for word from docs/arquivo/plano-percurso-voto.md (R2 and R6). */
 export const RULE_COUNTS = 'Contagem simples sobre as leis do teu registo com resultado na generalidade: «passava» = disseste concordo; «passou» = resultado oficial. Os partidos listados são os que mais vezes votaram ao contrário de ti nessas leis.';
 
 const ANSWER: Record<RegistoAns, string> = { F: 'Concordo', A: 'Abstenção', C: 'Discordo' };

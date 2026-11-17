@@ -78,7 +78,7 @@ destroy it. AI is the easiest place for that to happen, so:
 ### Where AI is used today (one place)
 
 **E3, plain-language summaries of law texts** (approved 28 Oct 2026; the test that chose the model and prompt is
-[`notas/ai-bakeoff.md`](notas/ai-bakeoff.md)). How each rule above holds:
+[`arquivo/ai-bakeoff.md`](arquivo/ai-bakeoff.md)). How each rule above holds:
 
 | Rule | How |
 |---|---|

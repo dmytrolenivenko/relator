@@ -12,7 +12,7 @@
  *   pe-voto-antecipado       https://www.portaldoeleitor.pt/pt/Eleitor/VotarAntecipadamente
  *   pe-onde-se-vota          https://www.portaldoeleitor.pt/pt/Eleitor/OndeSeVota
  *
- * Usage: node tools/primeira-vez.mjs   (plan: docs/notas/plano-primeira-vez.md)
+ * Usage: node tools/primeira-vez.mjs   (plan: docs/arquivo/plano-primeira-vez.md)
  */
 import fs from 'node:fs';
 import path from 'node:path';
