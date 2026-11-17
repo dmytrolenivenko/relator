@@ -1,16 +1,27 @@
 /**
- * «O que defendem»: the pure rules of the page, no imports so tools/test can run them. The page shows what each party wrote in its
- * own election program, word for word with the page, and counts what it proposed in Parliament. It never labels, scores or ranks a
- * party (docs/produto.md §2, rules 7 to 9): the order of the parties is drawn at random once per visit.
+ * «O que defendem»: the pure rules of the page, no imports so tools/test can run them. The page shows what each party wrote in its own
+ * election programme, word for word with the page, and counts what it proposed in Parliament. It never labels, scores or ranks a party
+ * (docs/produto.md §2, rules 7 to 9): the order of the parties is drawn at random once per visit.
+ * The data is web/public/programas/defendem.json (tools/programas/defendem-data.mjs, from the frozen programmes of tools/frozen/programas).
  */
-export interface Measure { id: string; party: string; theme: string; text: string; page: number; idea?: string }
+export type Stance = 'mantem' | 'recusa';
+/** One proposal of a programme: id, party, themes, the party's own words, the PDF page, topics (`theme.topic`), and what its opening verb says. */
+export interface Entry { i: string; p: string; t: string[]; q: string; g: number; a?: string[]; s?: Stance }
+export interface Topic { id: string; label: string }
 export interface Proposal { party: string; theme: string; outcome: 'lei' | 'rejeitada' | 'curso' }
 
-/** Measures each party shows before «ver mais», the same for every party. */
-export const SHOWN = 2;
+/** Quotes a party shows before «ver mais», the same for every party. */
+export const SHOWN = 3;
+/** The pseudo-topic of the proposals that fit no topic of their theme. */
+export const OTHER = 'outros';
 
-export const RULE_DEFENDEM = 'As frases são do programa eleitoral de cada partido, palavra por palavra, com a página. O título curto por cima de uma frase é resumido com IA e serve só para encontrar a medida: o que conta é a frase do partido.Cada partido mostra o mesmo número de frases antes de «ver mais». A ordem dos partidos é sorteada em cada visita. «No Parlamento» conta as propostas de lei que o partido entregou nesse tema, com o resultado oficial de cada uma. O Relator.pt não classifica os partidos.';
-export const RULE_PESO = 'Peso = páginas do programa dedicadas ao tema, a dividir pelo total de páginas. «Outros» são os temas que esta página ainda não separa.';
+export const RULE_DEFENDEM = 'As frases são do programa eleitoral de cada partido, palavra por palavra, com a página (a frase pode trazer hífenes que o PDF pôs no fim de uma linha). Cada programa foi lido por inteiro e dividido em propostas; todas passaram por verificações de código e uma amostra por revisão humana de IA. O Relator.pt não classifica os partidos, não diz que partido é de esquerda ou de direita e não conta «quem propõe mais»: um programa escrito em listas tem mais linhas do que um escrito em parágrafos. A ordem dos partidos é sorteada em cada visita. «No Parlamento» conta as propostas de lei que o partido entregou nesse tema, com o resultado oficial de cada uma. O ADN não elegeu deputados: não tem propostas no Parlamento. O JPP não publicou um programa nacional.';
+export const RULE_ASSUNTOS = 'Um assunto junta as propostas do tema que usam as mesmas palavras (por exemplo, «rendas» e «arrendamento»). A lista de palavras de cada assunto é fixa e igual para todos os partidos, sem IA e sem juízo: uma proposta pode estar em mais do que um assunto e algumas ficam em «Outras propostas do tema». Um número é o de propostas desse partido nesse assunto; um partido que escreveu mais propostas não é por isso mais a favor.';
+export const RULE_COMPARAR = 'Escolhe dois ou mais partidos. «Nos dois / em todos» são os assuntos em que cada um dos escolhidos tem pelo menos uma proposta; «Só em alguns» os que só uma parte dos escolhidos tem; «Só no …» os que só um tem. Ter uma proposta sobre um assunto não quer dizer que duas propostas peçam o mesmo: abre o assunto e lê as frases. Um assunto sem proposta num programa não quer dizer que o partido seja contra: quer dizer que o programa não fala disso.';
+export const RULE_MANTEM = 'Um programa quase nunca diz «queremos que fique como está». Só incluímos o que o próprio partido escreve a abrir com «manter», «continuar», «preservar» ou «conservar» (quer manter) e com «não» + verbo, «rejeitar», «recusar» ou «opor-se» (diz que não quer). É a primeira palavra da frase, nada mais: não lemos a frase nem adivinhamos. O resto do programa propõe mudanças ou coisas novas. O que um programa não diz nunca conta como querer manter.';
+export const RULE_PESO = 'Cada quadrado é 1% das propostas do próprio programa, pelo tema de cada uma. Mostra onde o programa escreve mais, não compara programas: um escrito em listas tem mais propostas do que um em parágrafos.';
+export const RULE_IGUAL = 'Conta os assuntos em que este partido tem propostas e que o outro também tem. Não diz se as propostas pedem o mesmo, nem como votaram.';
+export const RULE_INTERESSE = 'Marca os assuntos que te importam. Mostramos, partido a partido, em quantos desses assuntos o programa tem pelo menos uma proposta. É presença e não acordo: não sabemos se concordas com o que cada um escreveu, e a ordem dos partidos é a do sorteio. As marcas ficam só neste separador.';
 
 /** A shuffle seeded per visit (mulberry32 + Fisher-Yates), so the order is never an editorial choice and a test can repeat it. */
 export function drawOrder<T>(xs: readonly T[], seed: number): T[] {
@@ -21,9 +32,9 @@ export function drawOrder<T>(xs: readonly T[], seed: number): T[] {
   return out;
 }
 
-/** A party's measures in a theme, in the program's own order (by page). */
-export function measuresOf(all: readonly Measure[], party: string, theme: string): Measure[] {
-  return all.filter(m => m.party === party && m.theme === theme).sort((x, y) => x.page - y.page || x.id.localeCompare(y.id));
+/** A party's proposals in a theme, in the programme's own order (by page). */
+export function measuresOf(all: readonly Entry[], party: string, theme: string): Entry[] {
+  return all.filter(m => m.p === party && m.t.includes(theme)).sort((x, y) => x.g - y.g || x.i.localeCompare(y.i));
 }
 
 export interface ActCount { total: number; lei: number; rejeitada: number; curso: number }
@@ -41,78 +52,116 @@ export function actsLine(c: ActCount): string {
 }
 
 export interface Weight { key: string; label: string; pct: number }
-/** The program's pages by theme, largest first, with «Outros» last for what is left (never negative). */
-export function weightsOf(weights: Readonly<Record<string, number>>, themes: readonly { key: string; label: string }[]): Weight[] {
-  const rows = themes.map(t => ({ key: t.key, label: t.label, pct: weights[t.key] ?? 0 })).sort((a, b) => b.pct - a.pct || a.label.localeCompare(b.label));
-  const rest = Math.max(0, 100 - rows.reduce((s, r) => s + r.pct, 0));
-  return [...rows, { key: 'outros', label: 'Outros', pct: rest }];
+/**
+ * The share of a party's own proposals by theme (each counted once, under its first theme), largest first, as whole percentages that
+ * add up to exactly 100 (largest remainder), so the 100 squares are never one short or over.
+ */
+export function weightsOf(all: readonly Entry[], party: string, themes: readonly { key: string; label: string }[]): Weight[] {
+  const mine = all.filter(e => e.p === party);
+  const n = mine.length || 1;
+  const raw = themes.map(t => ({ key: t.key, label: t.label, x: (100 * mine.filter(e => e.t[0] === t.key).length) / n }));
+  const rows = raw.map(r => ({ key: r.key, label: r.label, pct: Math.floor(r.x), frac: r.x - Math.floor(r.x) }));
+  let left = mine.length ? 100 - rows.reduce((s, r) => s + r.pct, 0) : 0;
+  for (const r of [...rows].sort((a, b) => b.frac - a.frac || a.label.localeCompare(b.label))) { if (left <= 0) break; r.pct++; left--; }
+  return rows.map(r => ({ key: r.key, label: r.label, pct: r.pct })).sort((a, b) => b.pct - a.pct || a.label.localeCompare(b.label));
+}
+
+/** The program as 100 squares (a waffle): each square is 1% of the proposals, coloured by theme. */
+export function waffle(weights: readonly Weight[]): string[] {
+  const out: string[] = [];
+  for (const w of weights) for (let i = 0; i < w.pct && out.length < 100; i++) out.push(w.key);
+  while (out.length < 100) out.push(OTHER);
+  return out;
 }
 
 /** Words that mean the same thing in a search: a search for one also finds the others. Stems, so «renda» finds «rendas». */
 export const SYNONYMS: readonly (readonly string[])[] = [
-  ['renda', 'arrend', 'inquilin', 'senhori'], ['casa', 'habita', 'alojament', 'imove'], ['imposto', 'fiscal', 'irs', 'irc', 'iva', 'imi', 'imt', 'taxa'],
+  ['renda', 'arrend', 'inquilin', 'senhori'], ['casa', 'habita', 'alojament', 'imove'], ['imposto', 'fiscal', 'irs', 'irc', 'iva', 'imi', 'imt', 'taxa', 'tribut'],
   ['salari', 'ordenad', 'remunera'], ['saude', 'sns', 'hospita', 'medic', 'enfermei', 'consulta'], ['escola', 'ensino', 'educa', 'professor', 'aluno', 'propina'],
-  ['jove', 'juventude'], ['empresa', 'pme', 'investiment'], ['trabalh', 'emprego', 'laboral']
+  ['jove', 'juventude'], ['empresa', 'pme', 'investiment'], ['trabalh', 'emprego', 'laboral'], ['pensa', 'pensoe', 'reforma', 'reform']
 ];
+export const fold = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 /** A word becomes its stem (the first 5 letters, or the whole word if shorter) and every synonym group it falls in. */
 export function expand(word: string): string[] {
   const w = fold(word), stem = w.length > 5 ? w.slice(0, 5) : w, out = new Set([stem]);
   for (const g of SYNONYMS) if (g.some(x => stem.startsWith(x) || x.startsWith(stem))) g.forEach(x => out.add(x));
   return [...out];
 }
-
-/** A word search over the measures: accents and case ignored; every word must match, by stem or synonym. */
-export const fold = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-export function search(all: readonly Measure[], q: string): Measure[] {
+/** A word search over the proposals: accents and case ignored; every word must match, by stem or synonym. */
+export function search(all: readonly Entry[], q: string): Entry[] {
   const words = fold(q).split(/\s+/).filter(w => w.length > 1);
   if (!words.length) return [];
   const alts = words.map(expand);
-  return all.filter(m => { const t = fold(m.text); return alts.every(a => a.some(x => t.includes(x))); });
+  return all.filter(m => { const t = fold(m.q); return alts.every(a => a.some(x => t.includes(x))); });
 }
 
-export interface IdeaRow { id: string; label: string; holders: string[]; quotes: Record<string, Measure[]> }
+export interface TopicRow { id: string; label: string; counts: Record<string, number>; quotes: Record<string, Entry[]>; holders: string[] }
+/** The topic ids an entry has in one theme. */
+export const topicsIn = (e: Entry, theme: string): string[] => (e.a ?? []).filter(x => x.startsWith(theme + '.'));
+
 /**
- * «Quem defende o quê»: one row per idea of a theme (an idea groups the measures that ask for the same thing), one column per party,
- * a mark where the party's program has a measure of that idea. Rows with most parties first; no party is placed or ranked.
+ * «Quem escreve sobre o quê»: one row per topic of a theme, then «Outras propostas do tema» for what fits none. For each party: its proposals in
+ * the topic (by page), their number, and the parties that have any (`holders`, in the order given). Rows keep the topics' own order, so a
+ * party never moves a row by what it wrote.
  */
-export function ideaMatrix(all: readonly Measure[], ideas: readonly { id: string; label: string }[], parties: readonly string[]): IdeaRow[] {
-  return ideas.map(i => {
-    const quotes: Record<string, Measure[]> = {};
-    for (const p of parties) { const q = all.filter(m => m.idea === i.id && m.party === p).sort((x, y) => x.page - y.page); if (q.length) quotes[p] = q; }
-    return { id: i.id, label: i.label, holders: parties.filter(p => quotes[p]), quotes };
-  }).sort((a, b) => b.holders.length - a.holders.length || a.label.localeCompare(b.label));
+export function topicRows(all: readonly Entry[], theme: string, topics: readonly Topic[], parties: readonly string[]): TopicRow[] {
+  const inTheme = all.filter(e => e.t.includes(theme) && parties.includes(e.p));
+  const mk = (id: string, label: string, pick: (e: Entry) => boolean): TopicRow => {
+    const quotes: Record<string, Entry[]> = {}, counts: Record<string, number> = {};
+    for (const p of parties) {
+      const q = inTheme.filter(e => e.p === p && pick(e)).sort((x, y) => x.g - y.g || x.i.localeCompare(y.i));
+      counts[p] = q.length;
+      if (q.length) quotes[p] = q;
+    }
+    return { id, label, counts, quotes, holders: parties.filter(p => counts[p]) };
+  };
+  return [...topics.map(t => mk(t.id, t.label, e => topicsIn(e, theme).includes(t.id))), mk(`${theme}.${OTHER}`, 'Outras propostas do tema', e => !topicsIn(e, theme).length)];
 }
 
-/** «Quem escreve o mesmo»: for one party, how many of its ideas each other party also wrote, most first. */
-export function sharedIdeas(all: readonly Measure[], party: string, parties: readonly string[]): { code: string; n: number; of: number }[] {
-  const ideasOf = (p: string) => new Set(all.filter(m => m.party === p && m.idea).map(m => m.idea!));
-  const mine = ideasOf(party);
-  return parties.filter(p => p !== party).map(p => { const o = ideasOf(p); return { code: p, n: [...mine].filter(i => o.has(i)).length, of: mine.size }; })
+export interface Groups { all: TopicRow[]; some: TopicRow[]; only: { party: string; rows: TopicRow[] }[]; none: TopicRow[] }
+/**
+ * The topics of a comparison in four groups: every chosen party has proposals in it (`all`), some do (`some`), exactly one does (`only`, by
+ * party), none does (`none`). With two parties there is no `some`. «Outras propostas» is never in a group (it is not a topic), and a row
+ * keeps its place by the given order of topics, so the order says nothing about the parties.
+ */
+export function groupRows(rows: readonly TopicRow[], chosen: readonly string[]): Groups {
+  const out: Groups = { all: [], some: [], only: chosen.map(party => ({ party, rows: [] })), none: [] };
+  for (const r of rows) {
+    if (r.id.endsWith('.' + OTHER)) continue;
+    const h = chosen.filter(p => r.counts[p]);
+    if (!h.length) out.none.push(r);
+    else if (h.length === chosen.length) out.all.push(r);
+    else if (h.length === 1) out.only.find(o => o.party === h[0])!.rows.push(r);
+    else out.some.push(r);
+  }
+  return out;
+}
+
+/** Proposals of the chosen parties in a theme that open with «manter…» / «não…»: grouped by stance, then party, in the given order. */
+export function stanceOf(all: readonly Entry[], theme: string, parties: readonly string[], stance: Stance): { party: string; items: Entry[] }[] {
+  return parties.map(party => ({ party, items: measuresOf(all, party, theme).filter(e => e.s === stance) })).filter(x => x.items.length);
+}
+
+/** «Quem escreve o mesmo»: for one party, how many of its topics each other party also has proposals in, most first. */
+export function sharedTopics(all: readonly Entry[], party: string, parties: readonly string[]): { code: string; n: number; of: number }[] {
+  const of = (p: string) => new Set(all.filter(e => e.p === p).flatMap(e => e.a ?? []));
+  const mine = of(party);
+  return parties.filter(p => p !== party).map(p => { const o = of(p); return { code: p, n: [...mine].filter(x => o.has(x)).length, of: mine.size }; })
     .sort((a, b) => b.n - a.n || a.code.localeCompare(b.code));
 }
 
-/** The program as 100 squares (a waffle): each square is 1% of the pages, coloured by theme, «Outros» last. */
-export function waffle(weights: readonly Weight[]): string[] {
-  const out: string[] = [];
-  for (const w of weights) for (let i = 0; i < w.pct && out.length < 100; i++) out.push(w.key);
-  while (out.length < 100) out.push('outros');
-  return out;
+/** «Os teus assuntos»: for each party, how many of the marked topics it has proposals in (presence, not agreement), in the order given. */
+export function interestOverlap(all: readonly Entry[], marked: ReadonlySet<string>, parties: readonly string[]): { code: string; n: number; of: number }[] {
+  return parties.map(code => { const has = new Set(all.filter(e => e.p === code).flatMap(e => e.a ?? [])); return { code, n: [...marked].filter(t => has.has(t)).length, of: marked.size }; });
 }
 
-export interface DuelIdea { id: string; label: string; a: Measure[]; b: Measure[] }
-export interface Duel { onlyA: DuelIdea[]; both: DuelIdea[]; onlyB: DuelIdea[] }
-/**
- * «Frente a frente»: the ideas of a list split three ways for two parties: only A's program has it, both do, only B's does. Ideas
- * neither holds are left out. Each side keeps its own quotes by page; the lists keep the ideas' given order. Swapping A and B swaps
- * onlyA and onlyB and nothing else, so neither side is ever the reference.
- */
-export function duel(all: readonly Measure[], ideas: readonly { id: string; label: string }[], a: string, b: string): Duel {
-  const of = (p: string, id: string) => all.filter(m => m.party === p && m.idea === id).sort((x, y) => x.page - y.page || x.id.localeCompare(y.id));
-  const out: Duel = { onlyA: [], both: [], onlyB: [] };
-  for (const i of ideas) {
-    const row = { id: i.id, label: i.label, a: of(a, i.id), b: a === b ? [] : of(b, i.id) };
-    if (a === b) { if (row.a.length) out.both.push({ ...row, b: row.a }); continue; }
-    if (row.a.length && row.b.length) out.both.push(row); else if (row.a.length) out.onlyA.push(row); else if (row.b.length) out.onlyB.push(row);
-  }
-  return out;
+/** The parties named in `?p=AD,PS` that exist, once each, in the order written; fewer than two (or none) = `fallback`. */
+export function parseChosen(param: string | null | undefined, valid: readonly string[], fallback: readonly string[]): string[] {
+  const got = [...new Set((param ?? '').split(',').map(s => s.trim()).filter(s => valid.includes(s)))];
+  return got.length >= 2 ? got : [...fallback];
+}
+/** Add or remove a party from a choice; never fewer than two. */
+export function toggleChosen(chosen: readonly string[], code: string): string[] {
+  if (chosen.includes(code)) return chosen.length > 2 ? chosen.filter(c => c !== code) : [...chosen];
+  return [...chosen, code];
 }

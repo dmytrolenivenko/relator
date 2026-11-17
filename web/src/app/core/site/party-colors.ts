@@ -11,7 +11,9 @@ export const PARTY_COLORS: Readonly<Record<string, string>> = {
   'PAN': '#405112',
   'JPP': '#1A9479',
   /** The coalition PSD + CDS-PP of the 2025 election, counted as one party in the game «Diz e faz». It takes the colour of the party that leads it. */
-  'AD': '#E57001'
+  'AD': '#E57001',
+  /** ADN won no seat in 2025 (1.29%) and plays no game; it is on «O que defendem os partidos», which shows every programme. */
+  'ADN': '#6D4C9F'
 };
 
 /** Any code not in the map (a new party, a rename) gets a neutral grey. */

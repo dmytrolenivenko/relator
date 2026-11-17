@@ -5,19 +5,16 @@
     </div>
     <p class="kick">Partidos · Programas eleitorais 2025</p>
     <h1>O que defendem<br>os partidos</h1>
-    <p class="lede">O que cada um escreveu no programa, palavra por palavra e com a página. E o que propôs no Parlamento sobre o mesmo.</p>
+    <p class="lede">Escolhe dois ou mais programas e lê, tema a tema, o que cada um escreveu: palavra por palavra e com a página. E o que propôs no Parlamento sobre o mesmo.</p>
   </header>
-
-  @if (d.demo) { <p class="demo" role="note"><b>Demo com dados inventados.</b> {{ d.note }} A página está pronta; só os dados vão mudar.</p> }
 
   <div class="ctl">
     <div class="seg" role="group" aria-label="Ver">
-      <button type="button" [class.on]="view() === 'tema'" [attr.aria-pressed]="view() === 'tema'" (click)="setView('tema')">Por tema</button>
-      <button type="button" [class.on]="view() === 'partido'" [attr.aria-pressed]="view() === 'partido'" (click)="setView('partido')">Por partido</button>
-      <button type="button" [class.on]="view() === 'frente'" [attr.aria-pressed]="view() === 'frente'" (click)="setView('frente')">Frente a frente</button>
+      <button type="button" [class.on]="view() === 'comparar'" [attr.aria-pressed]="view() === 'comparar'" (click)="setView('comparar')">Comparar</button>
+      <button type="button" [class.on]="view() === 'partido'" [attr.aria-pressed]="view() === 'partido'" (click)="setView('partido')">Um partido</button>
     </div>
     <label class="find">
-      <span class="sr">Procurar uma medida</span>
+      <span class="sr">Procurar uma proposta</span>
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <input #box type="search" placeholder="Procura: rendas, IRS, médicos…" [value]="q()" (keyup.enter)="setQuery(box.value)" (search)="setQuery(box.value)" />
     </label>
@@ -25,183 +22,187 @@
 
   @if (q()) {
     <section class="res" aria-labelledby="h-res">
-      <div class="res-h"><h2 id="h-res"><span class="big">{{ results().length }}</span> {{ results().length === 1 ? 'medida fala' : 'medidas falam' }} de «{{ q() }}»</h2><button type="button" class="x" (click)="setQuery('')" aria-label="Limpar a procura">✕</button></div>
+      <div class="res-h"><h2 id="h-res"><span class="big">{{ results().length }}</span> {{ results().length === 1 ? 'proposta fala' : 'propostas falam' }} de «{{ q() }}»</h2><button type="button" class="x" (click)="setQuery('')" aria-label="Limpar a procura">✕</button></div>
       @if (results().length) {
         <ul class="rl">
-          @for (m of results(); track m.id) {
-            <li><span class="fc" [innerHTML]="face(m.party, 11)"></span>
-              <div><span class="pt"><button type="button" class="pl" (click)="setParty(m.party)">{{ nameOf(m.party) }}</button> · {{ themeOf(m.theme)?.label }}</span>
-              <q>{{ m.text }}</q> <span class="pg">pág. {{ m.page }}</span></div></li>
+          @for (m of (moreResults() ? results() : results().slice(0, searchShown)); track m.i) {
+            <li><span class="fc" [innerHTML]="face(m.p, 11)"></span>
+              <div><span class="pt"><button type="button" class="pl" (click)="setParty(m.p)">{{ nameOf(m.p) }}</button> · {{ themeOf(m.t[0])?.label }}</span>
+              <q>{{ m.q }}</q> <a class="pg" [href]="pdf(m.p, m.g)" target="_blank" rel="noopener">pág. {{ m.g }}</a></div></li>
           }
         </ul>
+        @if (results().length > searchShown && !moreResults()) { <button type="button" class="more inv" (click)="moreResults.set(true)">+ {{ results().length - searchShown }} propostas</button> }
       } @else { <p class="muted">Nenhum programa usa estas palavras. Tenta outras.</p> }
     </section>
   }
 
-  @if (view() !== 'partido') {
+  @if (view() === 'comparar') {
+    <section class="pick" aria-labelledby="h-pick">
+      <div class="pick-h">
+        <h2 id="h-pick">Que partidos queres comparar?</h2>
+        <p class="muted"><b>{{ chosen().length }}</b> de {{ codes().length }} escolhidos · toca para juntar ou tirar (mínimo dois)</p>
+      </div>
+      <div class="chips" role="group" aria-label="Partidos a comparar">
+        @for (p of order(); track p.code) {
+          <button type="button" class="pchip" [class.on]="isChosen(p.code)" [attr.aria-pressed]="isChosen(p.code)" [style.--c]="colorOf(p.code)" (click)="togglePartyChoice(p.code)">
+            <span [innerHTML]="face(p.code, 9, isChosen(p.code) ? 'grin' : 'smile')"></span>{{ p.short }}
+          </button>
+        }
+        @if (!allChosen()) { <button type="button" class="pchip all" (click)="allParties()">Todos</button> }
+      </div>
+    </section>
+
     <nav class="tiles" aria-label="Tema">
       @for (x of tiles(); track x.t.key) {
-        <button type="button" class="tile" [class.on]="theme()?.key === x.t.key" [attr.aria-pressed]="theme()?.key === x.t.key" [style.--t]="x.t.color" (click)="setTheme(x.t.key)">
-          <b>{{ x.t.label }}</b><small>{{ x.t.ideas.length }} ideias · {{ x.n }} medidas</small>
+        <button type="button" class="tile" [class.on]="theme()?.key === x.t.key" [attr.aria-pressed]="theme()?.key === x.t.key" [style.--t]="x.color" (click)="setTheme(x.t.key)">
+          <b>{{ x.t.label }}</b><small>{{ x.n }} propostas</small>
         </button>
       }
     </nav>
-  }
 
-  @if (view() === 'tema') {
     @if (theme(); as t) {
-      <section class="mx-w" [style.--t]="t.color" aria-labelledby="h-mx">
-        <div class="sec-h"><span class="kick">{{ t.label }}</span><h2 id="h-mx">Quem defende o quê</h2>
-          <p class="muted">Toca numa ideia para ler o que cada partido escreveu. Toca num partido para o seguir.</p></div>
-        @if (follow(); as f) {
-          <div class="fol-bar" [style.--c]="colorOf(f)">
-            <span [innerHTML]="face(f, 12, 'grin')"></span>
-            <span class="fol-t"><b>{{ nameOf(f) }}</b> defende {{ followCount() }} de {{ matrix().length }} ideias</span>
-            <span class="fol-a"><button type="button" class="pl" (click)="setParty(f)">Ver o partido</button>
-            <button type="button" class="pl" (click)="face2face(f)">Frente a frente</button></span>
-            <button type="button" class="x sm-x" (click)="follow.set(null)" aria-label="Deixar de seguir">✕</button>
+      <section class="cmp-w" [style.--t]="themeColor(t.key)" aria-labelledby="h-cmp">
+        <div class="sec-h">
+          <span class="kick">{{ t.label }}</span>
+          <h2 id="h-cmp">Quem escreve sobre o quê</h2>
+          <p class="muted">Cada linha é um assunto do tema; o número é o de propostas de cada programa. Toca num assunto para ler as frases. A ★ marca o que te importa.</p>
+        </div>
+
+        <div class="heads" aria-label="Propostas do tema em cada programa">
+          @for (s of themeTotals(); track s.code) {
+            <span class="hd" [style.--c]="colorOf(s.code)"><span [innerHTML]="face(s.code, 9)"></span><b>{{ shortOf(s.code) }}</b> {{ s.n }}</span>
+          }
+        </div>
+
+        @if (mine(); as m) {
+          <aside class="mine" aria-labelledby="h-mine">
+            <div class="mine-h"><h3 id="h-mine">Os teus assuntos <span class="muted">· {{ m.n }}</span></h3><button type="button" class="cmp" (click)="clearMarks()">Limpar</button></div>
+            <p class="muted small">{{ m.labels.join(' · ') }}</p>
+            <ul class="ov">
+              @for (o of m.overlap; track o.code) {
+                <li [style.--c]="colorOf(o.code)"><span [innerHTML]="face(o.code, 10)"></span><span class="sn">{{ shortOf(o.code) }}</span>
+                  <span class="mb"><i [style.width.%]="100 * o.n / o.of"></i></span><b>{{ o.n }} de {{ o.of }}</b></li>
+              }
+            </ul>
+            <details class="rule"><summary>O que isto mostra</summary><p>{{ ruleInteresse }}</p></details>
+          </aside>
+        }
+
+        @for (s of sections(); track s.k) {
+          <div class="grp" [class.grp-only]="s.party" [style.--c]="s.party ? colorOf(s.party) : 'var(--ink)'">
+            <h3><span class="cn">{{ s.rows.length }}</span> {{ s.title }}<small>{{ s.hint }}</small></h3>
+            <div class="mx" [style.--n]="chosen().length" role="table" [attr.aria-label]="s.title + ': assuntos de ' + t.label">
+              <div class="mx-r mx-h" role="row">
+                <span class="mx-l" role="columnheader">Assunto</span>
+                @for (c of chosen(); track c) { <span class="mx-c phd" role="columnheader" [title]="nameOf(c)" [style.--c]="colorOf(c)"><span [innerHTML]="face(c, 10)"></span></span> }
+              </div>
+              @for (r of s.rows; track r.id) {
+                <ng-container *ngTemplateOutlet="rowT; context: { r: r, t: t }" />
+              }
+            </div>
           </div>
         }
-        <div class="mx" [class.following]="follow()" role="table" [attr.aria-label]="'Ideias de ' + t.label + ' por partido'">
-          <div class="mx-r mx-h" role="row">
-            <span class="mx-l" role="columnheader">Ideia</span>
-            @for (c of codes(); track c) {
-              <button type="button" class="mx-c phd" role="columnheader" [class.fol]="follow() === c" [class.dim]="follow() && follow() !== c" [class.hop]="hopping().has(c)" [style.--c]="colorOf(c)" (click)="followCol(c)" [attr.aria-pressed]="follow() === c" [attr.aria-label]="'Seguir ' + nameOf(c)" [title]="nameOf(c)"><span [innerHTML]="face(c, 10)"></span></button>
-            }
-            <span class="mx-n" role="columnheader">Quantos</span>
-          </div>
-          @for (r of matrix(); track r.id) {
-            <div class="mx-r" role="row" [class.op]="row() === r.id" [class.held]="held(r)" (mouseenter)="hover.set(r.id)" (mouseleave)="hover.set(null)">
-              <button type="button" class="mx-l lb" role="rowheader" [attr.aria-expanded]="row() === r.id" (click)="toggleRow(r.id)" (focus)="hover.set(r.id)" (blur)="hover.set(null)">{{ r.label }}</button>
-              @for (c of codes(); track c) {
-                <span class="mx-c" role="cell" [class.dim]="follow() && follow() !== c" [class.fol]="follow() === c" [attr.aria-label]="nameOf(c) + (r.quotes[c] ? ': sim' : ': não')">
-                  @if (r.quotes[c]) { <i class="dot" [style.background]="colorOf(c)"></i> } @else { <i class="no"></i> }
-                </span>
-              }
-              <span class="mx-n" role="cell"><span class="mb"><i [style.width.%]="10 * r.holders.length"></i></span><b>{{ r.holders.length }}</b></span>
+        @if (!sections().length) { <p class="muted">Nenhum dos assuntos deste tema tem propostas nos programas escolhidos.</p> }
+
+        @if (otherRow(); as o) {
+          @if (o.holders.length) {
+            <div class="grp grp-other">
+              <h3><span class="cn">{{ o.holders.length }}</span> Outras propostas do tema<small>Propostas que não cabem em nenhum dos assuntos acima.</small></h3>
+              <div class="mx" [style.--n]="chosen().length" role="table" aria-label="Outras propostas do tema">
+                <ng-container *ngTemplateOutlet="rowT; context: { r: o, t: t }" />
+              </div>
             </div>
-            @if (row() === r.id) {
-              <div class="mx-x" role="row"><div role="cell">
-                @if (r.holders.length) {
-                  <ul class="rl">
-                    @for (c of r.holders; track c) {
-                      <li><span class="fc" [innerHTML]="face(c, 11, 'grin')"></span><div><button type="button" class="pl pt" (click)="setParty(c)">{{ nameOf(c) }}</button>
-                        @for (m of r.quotes[c]; track m.id) { <p><q>{{ m.text }}</q> <span class="pg">pág. {{ m.page }}</span></p> }</div></li>
-                    }
-                  </ul>
-                } @else { <p class="muted">Nenhum programa defende esta ideia.</p> }
-              </div></div>
-            }
           }
-        </div>
-        <details class="rule"><summary>Como se lê</summary><p>{{ ruleMatriz }}</p></details>
+        }
+        @if (groups().none.length) {
+          <p class="muted small nada"><b>Sem propostas nos escolhidos:</b> {{ noneLabels() }}.</p>
+        }
+        <details class="rule"><summary>Como se lê</summary><p>{{ ruleComparar }}</p><p>{{ ruleAssuntos }}</p></details>
       </section>
 
-      <section aria-labelledby="h-pp">
-        <div class="sec-h"><h2 id="h-pp">Partido a partido</h2><p class="muted">Desliza para o lado no telemóvel.</p></div>
-        <div class="cards">
-          @for (c of themeCards(); track c.key) {
-            <article class="pc" [style.--c]="c.p.color">
-              <header><span [innerHTML]="face(c.p.code, 14)"></span><h3><button type="button" class="pl" (click)="setParty(c.p.code)">{{ c.p.name }}</button></h3></header>
-              @if (c.all.length) {
-                <ul class="ms">
-                  @for (m of (isOpen(c.key) ? c.all : c.all.slice(0, shown)); track m.id) { <li><q>{{ m.text }}</q> <span class="pg">pág. {{ m.page }}</span></li> }
-                </ul>
-                @if (c.all.length > shown) { <button type="button" class="more" [attr.aria-expanded]="isOpen(c.key)" (click)="toggle(c.key)">{{ isOpen(c.key) ? 'Ver menos' : '+ ' + (c.all.length - shown) + ' medidas' }}</button> }
-              } @else { <p class="muted">O programa não tem medidas sobre este tema.</p> }
-              <footer class="parl">
-                <span class="pk">No Parlamento</span>
-                @if (c.c.total) {
-                  <span class="ab" role="img" [attr.aria-label]="c.acts">@for (s of segs(c.c); track s.k) { <i [class]="s.k" [style.flex]="s.n"></i> }</span>
-                  <span class="al">@for (s of segs(c.c); track s.k) { <span><i [class]="'k ' + s.k"></i>{{ s.n }} {{ s.l }}</span> }</span>
-                } @else { <span class="muted">Nenhuma proposta de lei neste tema.</span> }
-              </footer>
-            </article>
-          }
+      <section class="keep" [style.--t]="themeColor(t.key)" aria-labelledby="h-keep">
+        <div class="sec-h"><span class="kick">{{ t.label }}</span><h2 id="h-keep">O que dizem querer manter e o que dizem não querer</h2>
+          <p class="muted">Só o que o programa abre com «manter», «continuar», «não…», «rejeitar» ou «recusar». O que um programa não diz nunca conta como querer manter.</p></div>
+        <div class="two">
+          <div>
+            <h3 class="sub">Querem manter</h3>
+            @for (g of keeps(); track g.party) {
+              <div class="who" [style.--c]="colorOf(g.party)"><span class="pt"><span [innerHTML]="face(g.party, 9)"></span>{{ shortOf(g.party) }}</span>
+                @for (m of g.items; track m.i) { <p><q>{{ m.q }}</q> <a class="pg" [href]="pdf(m.p, m.g)" target="_blank" rel="noopener">pág. {{ m.g }}</a></p> }</div>
+            } @empty { <p class="muted">Nenhum dos programas escolhidos abre uma proposta de {{ t.label }} com «manter» ou «continuar».</p> }
+          </div>
+          <div>
+            <h3 class="sub">Dizem que não querem</h3>
+            @for (g of refuses(); track g.party) {
+              <div class="who" [style.--c]="colorOf(g.party)"><span class="pt"><span [innerHTML]="face(g.party, 9)"></span>{{ shortOf(g.party) }}</span>
+                @for (m of g.items; track m.i) { <p><q>{{ m.q }}</q> <a class="pg" [href]="pdf(m.p, m.g)" target="_blank" rel="noopener">pág. {{ m.g }}</a></p> }</div>
+            } @empty { <p class="muted">Nenhum dos programas escolhidos abre uma proposta de {{ t.label }} com «não», «rejeitar» ou «recusar».</p> }
+          </div>
         </div>
+        <details class="rule"><summary>Como se conta</summary><p>{{ ruleMantem }}</p></details>
       </section>
+
+      @if (haveActs()) {
+        <section class="parl-w" aria-labelledby="h-parl">
+          <div class="sec-h"><span class="kick">{{ t.label }}</span><h2 id="h-parl">No Parlamento</h2>
+            <p class="muted">As propostas de lei que cada candidatura entregou neste tema, com o resultado oficial. Não diz se cumpriu o programa.</p></div>
+          <div class="cards">
+            @for (x of parl(); track x.code) {
+              <article class="pc" [style.--c]="colorOf(x.code)">
+                <header><span [innerHTML]="face(x.code, 12)"></span><h3>{{ shortOf(x.code) }}</h3></header>
+                @if (x.code === 'ADN') { <p class="muted">O ADN não elegeu deputados em 2025.</p> }
+                @else if (x.c.total) {
+                  <span class="ab" role="img" [attr.aria-label]="x.line">@for (s of segs(x.c); track s.k) { <i [class]="s.k" [style.flex]="s.n"></i> }</span>
+                  <span class="al">@for (s of segs(x.c); track s.k) { <span><i [class]="'k ' + s.k"></i>{{ s.n }} {{ s.l }}</span> }</span>
+                } @else { <p class="muted">Nenhuma proposta de lei neste tema.</p> }
+              </article>
+            }
+          </div>
+        </section>
+      }
       <a class="game" routerLink="/vota-tu/diz-e-faz"><b>Agora às cegas.</b> No jogo «Diz e faz» lês as frases sem saber de quem são. →</a>
     }
-  } @else if (view() === 'frente') {
-    @if (duelRows(); as v) {
-      <section class="vs-w" [style.--t]="v.t.color" aria-labelledby="h-vs">
-        <h2 id="h-vs" class="sr">Frente a frente</h2>
-        <div class="vs">
-          <label class="side" [style.--c]="v.a.color">
-            <span class="sface" [innerHTML]="face(v.a.code, 24, 'grin')"></span>
-            <span class="sr">Primeiro partido</span>
-            <select (change)="setSide('a', sel($event))">
-              @for (p of order(); track p.code) { <option [value]="p.code" [selected]="p.code === v.a.code">{{ shortOf(p.code) }}</option> }
-            </select>
-          </label>
-          <button type="button" class="swap" (click)="swap()" aria-label="Trocar os lados"><span class="vs-t">VS</span><span class="sw" aria-hidden="true">⇄</span></button>
-          <label class="side" [style.--c]="v.b.color">
-            <span class="sface" [innerHTML]="face(v.b.code, 24, 'grin')"></span>
-            <span class="sr">Segundo partido</span>
-            <select (change)="setSide('b', sel($event))">
-              @for (p of order(); track p.code) { <option [value]="p.code" [selected]="p.code === v.b.code">{{ shortOf(p.code) }}</option> }
-            </select>
-          </label>
-        </div>
-        @if (duelAll(); as all) { <p class="muted vs-all">Em todos os temas, <b>{{ all.both }}</b> de {{ all.of }} ideias aparecem nos dois programas.</p> }
 
-        <div class="sec-h"><span class="kick">{{ v.t.label }}</span>
-          <p class="muted">{{ v.total }} {{ v.total === 1 ? 'ideia' : 'ideias' }} deste tema em pelo menos um dos dois programas. Toca numa ideia para ler as frases.</p></div>
-        @if (v.total) {
-          <div class="split" role="img" [attr.aria-label]="'Só ' + shortOf(v.a.code) + ': ' + v.x.onlyA.length + '. Nos dois: ' + v.x.both.length + '. Só ' + shortOf(v.b.code) + ': ' + v.x.onlyB.length + '.'">
-            @if (v.x.onlyA.length) { <i [style.flex]="v.x.onlyA.length" [style.background]="v.a.color"></i> }
-            @if (v.x.both.length) { <i class="mix" [style.flex]="v.x.both.length" [style.--a]="v.a.color" [style.--b]="v.b.color"></i> }
-            @if (v.x.onlyB.length) { <i [style.flex]="v.x.onlyB.length" [style.background]="v.b.color"></i> }
-          </div>
+    <ng-template #rowT let-r="r" let-t="t">
+      <div class="mx-r" role="row" [class.op]="row() === r.id" [class.mk]="isMarked(r.id)">
+        <span class="mx-l" role="rowheader">
+          @if (!r.id.endsWith('.outros')) { <button type="button" class="star" [class.on]="isMarked(r.id)" [attr.aria-pressed]="isMarked(r.id)" [attr.aria-label]="'Importa-me: ' + r.label" (click)="mark(r.id)">★</button> }
+          <button type="button" class="lb" [attr.aria-expanded]="row() === r.id" (click)="toggleRow(r.id)">{{ r.label }}</button>
+        </span>
+        @for (c of chosen(); track c) {
+          <span class="mx-c" role="cell" [attr.aria-label]="cellLabel(c, r.counts[c])">
+            @if (r.counts[c]) { <b class="cnt" [style.--c]="colorOf(c)">{{ r.counts[c] }}</b> } @else { <i class="no"></i> }
+          </span>
         }
-        <div class="cols3">
-          @for (col of duelCols(); track col.k) {
-            <section [class]="'col col-' + col.k" [style.--c]="col.color">
-              <h3><span class="cn">{{ col.xs.length }}</span> {{ col.t }}</h3>
-              @if (col.xs.length) {
-                <ul class="dl">
-                  @for (i of col.xs; track i.id) {
-                    <li [class.op]="row() === i.id">
-                      <button type="button" class="di" [attr.aria-expanded]="row() === i.id" (click)="toggleRow(i.id)">{{ i.label }}</button>
-                      @if (row() === i.id) {
-                        <div class="dq">
-                          @for (s of [{ c: v.a.code, ms: i.a }, { c: v.b.code, ms: i.b }]; track s.c) {
-                            @if (s.ms.length) {
-                              <div class="dqs" [style.--c]="colorOf(s.c)"><span class="pt"><span [innerHTML]="face(s.c, 9)"></span>{{ shortOf(s.c) }}</span>
-                                @for (m of s.ms; track m.id) { <p><q>{{ m.text }}</q> <span class="pg">pág. {{ m.page }}</span></p> }</div>
-                            }
-                          }
-                        </div>
-                      }
-                    </li>
-                  }
-                </ul>
-              } @else { <p class="muted">Nenhuma.</p> }
-            </section>
+      </div>
+      @if (row() === r.id) {
+        <div class="mx-x" role="row"><div role="cell" class="qgrid">
+          @for (c of chosen(); track c) {
+            <div class="dqs" [style.--c]="colorOf(c)">
+              <span class="pt"><span [innerHTML]="face(c, 9)"></span>{{ shortOf(c) }}<span class="muted"> · {{ r.counts[c] || 0 }}</span></span>
+              @if (r.quotes[c]; as qs) {
+                @for (m of (isOpen(r.id + ':' + c) ? qs : qs.slice(0, shown)); track m.i) { <p><q>{{ m.q }}</q> <a class="pg" [href]="pdf(m.p, m.g)" target="_blank" rel="noopener">pág. {{ m.g }}</a></p> }
+                @if (qs.length > shown) { <button type="button" class="more" [attr.aria-expanded]="isOpen(r.id + ':' + c)" (click)="toggle(r.id + ':' + c)">{{ isOpen(r.id + ':' + c) ? 'Ver menos' : '+ ' + (qs.length - shown) + ' propostas' }}</button> }
+              } @else { <p class="muted">O programa não tem propostas sobre isto.</p> }
+            </div>
           }
-        </div>
-        <div class="vs-parl">
-          @for (s of [{ p: v.a, l: v.actsA }, { p: v.b, l: v.actsB }]; track s.p.code) {
-            <p [style.--c]="s.p.color"><span class="pk">No Parlamento · {{ shortOf(s.p.code) }}</span>{{ s.l }}</p>
-          }
-        </div>
-        <details class="rule"><summary>Como se lê</summary><p>{{ ruleFrente }}</p></details>
-      </section>
-    }
+        </div></div>
+      }
+    </ng-template>
   } @else {
     <nav class="pchips" aria-label="Partido">
       @for (p of order(); track p.code) {
-        <button type="button" class="pchip" [class.on]="party().code === p.code" [attr.aria-pressed]="party().code === p.code" [style.--c]="p.color" (click)="setParty(p.code)"><span [innerHTML]="face(p.code, 9)"></span>{{ shortOf(p.code) }}</button>
+        <button type="button" class="pchip" [class.on]="party().code === p.code" [attr.aria-pressed]="party().code === p.code" [style.--c]="colorOf(p.code)" (click)="setParty(p.code)"><span [innerHTML]="face(p.code, 9, party().code === p.code ? 'grin' : 'smile')"></span>{{ p.short }}</button>
       }
     </nav>
     @if (profile(); as pr) {
-      <article class="prof" [style.--c]="pr.p.color">
+      <article class="prof" [style.--c]="colorOf(pr.p.code)">
         <header class="ph">
           <span class="bigface" [innerHTML]="face(pr.p.code, 34, 'grin', true)"></span>
-          <div><h2>{{ pr.p.name }}</h2><p class="muted">{{ pr.p.source.title }} · {{ pr.p.pages }} páginas</p>
-            <button type="button" class="cmp" (click)="face2face(pr.p.code)">Frente a frente com outro partido →</button></div>
+          <div><h2>{{ pr.p.name }}</h2>
+            <p class="muted"><a class="pg" [href]="pr.p.url" target="_blank" rel="noopener">{{ pr.p.title }}</a> · {{ pr.p.pages }} páginas · {{ pr.p.n }} propostas</p>
+            <button type="button" class="cmp" (click)="compareWith(pr.p.code, null)">Comparar com outro partido →</button></div>
         </header>
-        <blockquote class="self"><span class="kick">Nas palavras do partido</span><q>{{ pr.p.self.text }}</q><span class="pg">pág. {{ pr.p.self.page }}</span></blockquote>
 
         <div class="two">
           <section aria-labelledby="h-wf">
@@ -209,39 +210,45 @@
             <div class="wf" role="img" [attr.aria-label]="wfLabel(pr.weights)">
               @for (k of pr.squares; track $index) { <i [style.background]="sqColor(k)" [style.--d]="$index"></i> }
             </div>
-            <ul class="lg">@for (w of pr.weights; track w.key) { <li><i [style.background]="sqColor(w.key)"></i>{{ w.label }} <b>{{ w.pct }}%</b></li> }</ul>
+            <ul class="lg">@for (w of pr.weights; track w.key) { @if (w.pct) { <li><i [style.background]="sqColor(w.key)"></i>{{ w.label }} <b>{{ w.pct }}%</b></li> } }</ul>
             <details class="rule"><summary>Como se conta</summary><p>{{ rulePeso }}</p></details>
           </section>
           <section aria-labelledby="h-same">
-            <h3 id="h-same">Quem escreve o mesmo</h3>
+            <h3 id="h-same">Quem escreve sobre o mesmo</h3>
             <ul class="same">
               @for (s of pr.same; track s.code) {
                 <li><button type="button" class="sm" (click)="setParty(s.code)"><span [innerHTML]="face(s.code, 10)"></span><span class="sn">{{ shortOf(s.code) }}</span>
                   <span class="mb"><i [style.width.%]="s.of ? 100 * s.n / s.of : 0" [style.background]="colorOf(s.code)"></i></span><b>{{ s.n }}</b></button></li>
               }
             </ul>
-            <p class="muted small">Ideias em comum, de {{ pr.same.length ? pr.same[0].of : 0 }} que este partido escreveu.</p>
+            <p class="muted small">Assuntos em comum, de {{ pr.same.length ? pr.same[0].of : 0 }} em que este partido tem propostas.</p>
             <details class="rule"><summary>Como se conta</summary><p>{{ ruleIgual }}</p></details>
           </section>
         </div>
 
-        @for (x of pr.themes; track x.key) {
-          <section class="pt-th" [style.--t]="x.t.color" [attr.aria-labelledby]="'h-' + x.key">
-            <div class="th-h"><h3 [id]="'h-' + x.key">{{ x.t.label }}</h3><button type="button" class="cmp" (click)="compare(x.t.key)">Comparar com os outros →</button></div>
-            <ul class="ideas">@for (i of x.ideas; track i.id) { <li [class.on]="i.on">{{ i.on ? '✓' : '·' }} {{ i.label }}</li> }</ul>
+        @for (x of pr.themes; track x.t.key) {
+          <section class="pt-th" [style.--t]="x.color" [attr.aria-labelledby]="'h-' + x.t.key">
+            <div class="th-h"><h3 [id]="'h-' + x.t.key">{{ x.t.label }} <small>{{ x.all.length }}</small></h3><button type="button" class="cmp" (click)="compareWith(pr.p.code, x.t.key)">Comparar com os outros →</button></div>
+            @if (x.topics.length) { <ul class="ideas">@for (i of x.topics; track i.id) { <li class="on">{{ i.label }} <b>{{ i.n }}</b></li> }</ul> }
             @if (x.all.length) {
               <ul class="ms">
-                @for (m of (isOpen(x.key) ? x.all : x.all.slice(0, 3)); track m.id) { <li><q>{{ m.text }}</q> <span class="pg">pág. {{ m.page }}</span></li> }
+                @for (m of (isOpen(x.key) ? x.all : x.all.slice(0, shown)); track m.i) { <li><q>{{ m.q }}</q> <a class="pg" [href]="pdf(m.p, m.g)" target="_blank" rel="noopener">pág. {{ m.g }}</a></li> }
               </ul>
-              @if (x.all.length > 3) { <button type="button" class="more" [attr.aria-expanded]="isOpen(x.key)" (click)="toggle(x.key)">{{ isOpen(x.key) ? 'Ver menos' : '+ ' + (x.all.length - 3) + ' medidas' }}</button> }
-            } @else { <p class="muted">O programa não tem medidas sobre este tema.</p> }
-            <div class="parl">
-              <span class="pk">No Parlamento</span>
-              @if (x.c.total) {
-                <span class="ab" role="img" [attr.aria-label]="x.acts">@for (s of segs(x.c); track s.k) { <i [class]="s.k" [style.flex]="s.n"></i> }</span>
-                <span class="al">@for (s of segs(x.c); track s.k) { <span><i [class]="'k ' + s.k"></i>{{ s.n }} {{ s.l }}</span> }</span>
-              } @else { <span class="muted">Nenhuma proposta de lei neste tema.</span> }
-            </div>
+              @if (x.all.length > shown) { <button type="button" class="more" [attr.aria-expanded]="isOpen(x.key)" (click)="toggle(x.key)">{{ isOpen(x.key) ? 'Ver menos' : '+ ' + (x.all.length - shown) + ' propostas' }}</button> }
+              @if (x.keep.length || x.refuse.length) {
+                <p class="muted small st">@if (x.keep.length) { <span>{{ x.keep.length }} {{ x.keep.length === 1 ? 'abre' : 'abrem' }} com «manter» ou «continuar»</span> } @if (x.keep.length && x.refuse.length) { · } @if (x.refuse.length) { <span>{{ x.refuse.length }} {{ x.refuse.length === 1 ? 'diz' : 'dizem' }} que não quer</span> }</p>
+              }
+            } @else { <p class="muted">O programa não tem propostas sobre este tema.</p> }
+            @if (haveActs()) {
+              <div class="parl">
+                <span class="pk">No Parlamento</span>
+                @if (pr.p.code === 'ADN') { <span class="muted">O ADN não elegeu deputados em 2025.</span> }
+                @else if (x.c.total) {
+                  <span class="ab" role="img" [attr.aria-label]="x.acts">@for (s of segs(x.c); track s.k) { <i [class]="s.k" [style.flex]="s.n"></i> }</span>
+                  <span class="al">@for (s of segs(x.c); track s.k) { <span><i [class]="'k ' + s.k"></i>{{ s.n }} {{ s.l }}</span> }</span>
+                } @else { <span class="muted">Nenhuma proposta de lei neste tema.</span> }
+              </div>
+            }
           </section>
         }
       </article>
@@ -250,6 +257,8 @@
 
   <details class="rule foot"><summary>Regras desta página</summary><p>{{ ruleDefendem }}</p></details>
   <p class="not">O Relator.pt não diz que partido é de esquerda ou de direita, nem qual é melhor. Mostra o que cada um escreveu e o que fez.</p>
+} @else if (data() === null) {
+  <p class="muted" role="alert">Não foi possível carregar os programas. Tenta outra vez daqui a pouco.</p>
 } @else {
   <p class="muted" data-loading>A carregar…</p>
 }

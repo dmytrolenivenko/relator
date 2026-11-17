@@ -1,10 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { importTs } from './lib/ts.mjs';
 
-const { drawOrder, measuresOf, actsOf, actsLine, weightsOf, search, SHOWN, expand, ideaMatrix, sharedIdeas, waffle, duel } = await importTs('src/app/features/defendem/defendem.ts');
-const fx = JSON.parse(readFileSync(new URL('../../web/public/demo/ideias-demo.json', import.meta.url), 'utf8'));
+const { drawOrder, measuresOf, actsOf, actsLine, weightsOf, waffle, search, expand, topicsIn, topicRows, groupRows, stanceOf, sharedTopics, interestOverlap, parseChosen, toggleChosen, OTHER } =
+  await importTs('src/app/features/defendem/defendem.ts');
+
+const e = (i, p, t, q, g, a = [], s) => ({ i, p, t: [t], q, g, a, ...(s ? { s } : {}) });
+const all = [
+  e('A1', 'A', 'hab', 'Congelar as rendas durante três anos', 3, ['hab.rendas']),
+  e('A2', 'A', 'hab', 'Criar habitação pública acessível', 9, ['hab.publica']),
+  e('A3', 'A', 'hab', 'Manter o apoio ao arrendamento jovem', 12, ['hab.rendas'], 'mantem'),
+  e('B1', 'B', 'hab', 'Teto às rendas nas zonas de pressão', 5, ['hab.rendas']),
+  e('B2', 'B', 'hab', 'Reduzir o IMT', 7, ['hab.compra']),
+  e('B3', 'B', 'hab', 'Rever o regime geral', 8, []),
+  e('C1', 'C', 'hab', 'Habitação pública a custos controlados', 4, ['hab.publica']),
+  e('C2', 'C', 'saude', 'Mais médicos de família', 2, ['saude.medicos'])
+];
+const topics = [{ id: 'hab.rendas', label: 'Rendas' }, { id: 'hab.publica', label: 'Pública' }, { id: 'hab.compra', label: 'Comprar' }, { id: 'hab.al', label: 'AL' }];
 
 test('drawOrder: a permutation, repeatable by seed, different across seeds', () => {
   const xs = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -13,72 +25,87 @@ test('drawOrder: a permutation, repeatable by seed, different across seeds', () 
 });
 
 test('measuresOf: only that party and theme, by page', () => {
-  const ms = measuresOf(fx.pledges, 'MAR', 'habitacao');
-  assert.ok(ms.length >= SHOWN); assert.ok(ms.every(m => m.party === 'MAR' && m.theme === 'habitacao'));
-  assert.deepEqual(ms.map(m => m.page), [...ms.map(m => m.page)].sort((a, b) => a - b));
+  const ms = measuresOf(all, 'A', 'hab');
+  assert.deepEqual(ms.map(m => m.i), ['A1', 'A2', 'A3']);
+  assert.deepEqual(measuresOf(all, 'C', 'hab').map(m => m.i), ['C1']);
 });
 
-test('actsOf and actsLine', () => {
-  const acts = [{ party: 'X', theme: 't', outcome: 'lei' }, { party: 'X', theme: 't', outcome: 'rejeitada' }, { party: 'X', theme: 't', outcome: 'rejeitada' }, { party: 'X', theme: 'u', outcome: 'lei' }];
-  const c = actsOf(acts, 'X', 't');
-  assert.deepEqual(c, { total: 3, lei: 1, rejeitada: 2, curso: 0 });
-  assert.equal(actsLine(c), '3 propostas de lei: 1 virou lei, 2 rejeitadas.');
-  assert.equal(actsLine(actsOf(acts, 'Y', 't')), 'Não entregou propostas de lei neste tema.');
-  assert.equal(actsLine({ total: 1, lei: 0, rejeitada: 0, curso: 1 }), '1 proposta de lei: 1 em curso.');
+test('topicRows: counts by party in the topics\' own order, then the proposals that fit no topic', () => {
+  const rows = topicRows(all, 'hab', topics, ['A', 'B', 'C']);
+  assert.deepEqual(rows.map(r => r.id), ['hab.rendas', 'hab.publica', 'hab.compra', 'hab.al', `hab.${OTHER}`]);
+  assert.deepEqual(rows[0].counts, { A: 2, B: 1, C: 0 }); assert.deepEqual(rows[0].holders, ['A', 'B']);
+  assert.deepEqual(rows[0].quotes.A.map(m => m.i), ['A1', 'A3']);
+  assert.deepEqual(rows[3].holders, []);
+  assert.deepEqual(rows[4].quotes.B.map(m => m.i), ['B3']);
+  assert.deepEqual(topicsIn(all[0], 'hab'), ['hab.rendas']); assert.deepEqual(topicsIn(all[0], 'saude'), []);
 });
 
-test('weightsOf: largest first, Outros last, never negative', () => {
-  const th = [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }];
-  assert.deepEqual(weightsOf({ a: 10, b: 30 }, th).map(w => [w.key, w.pct]), [['b', 30], ['a', 10], ['outros', 60]]);
-  assert.equal(weightsOf({ a: 70, b: 40 }, th).at(-1).pct, 0);
+test('topicRows leaves out the parties that were not chosen', () => {
+  const rows = topicRows(all, 'hab', topics, ['A', 'C']);
+  assert.ok(rows.every(r => !('B' in r.counts)));
+  assert.deepEqual(rows[4].holders, []);
 });
 
-test('search: every word, accents and case ignored', () => {
-  const ms = [{ id: '1', text: 'Reduzir o IRS da classe média' }, { id: '2', text: 'Construir habitação pública' }];
-  assert.deepEqual(search(ms, 'irs MEDIA').map(m => m.id), ['1']); assert.deepEqual(search(ms, 'habitacao').map(m => m.id), ['2']);
-  assert.deepEqual(search(ms, 'a'), []); assert.deepEqual(search(ms, 'irs construir'), []);
+test('groupRows: all / some / only / none; «outras» is never a group; two parties have no «some»', () => {
+  const three = groupRows(topicRows(all, 'hab', topics, ['A', 'B', 'C']), ['A', 'B', 'C']);
+  assert.deepEqual(three.all.map(r => r.id), []);
+  assert.deepEqual(three.some.map(r => r.id), ['hab.rendas', 'hab.publica']);
+  assert.deepEqual(three.only.find(o => o.party === 'B').rows.map(r => r.id), ['hab.compra']);
+  assert.deepEqual(three.none.map(r => r.id), ['hab.al']);
+  const two = groupRows(topicRows(all, 'hab', topics, ['A', 'B']), ['A', 'B']);
+  assert.deepEqual(two.all.map(r => r.id), ['hab.rendas']); assert.deepEqual(two.some, []);
+  assert.deepEqual(two.only.find(o => o.party === 'A').rows.map(r => r.id), ['hab.publica']);
+  const every = [...two.all, ...two.some, ...two.only.flatMap(o => o.rows), ...two.none].map(r => r.id);
+  assert.ok(!every.some(id => id.endsWith('.' + OTHER)));
 });
 
-test('fixture: every party has a self-description, pages and weights under 100', () => {
-  for (const p of fx.parties) {
-    assert.ok(p.self.text.length > 20 && p.self.page > 0 && p.pages > 0, p.code);
-    assert.ok(Object.values(p.weights).reduce((a, b) => a + b, 0) <= 100, p.code);
-  }
+test('groupRows: swapping the chosen order moves nothing between groups', () => {
+  const ab = groupRows(topicRows(all, 'hab', topics, ['A', 'B']), ['A', 'B']), ba = groupRows(topicRows(all, 'hab', topics, ['B', 'A']), ['B', 'A']);
+  assert.deepEqual(ab.all.map(r => r.id), ba.all.map(r => r.id));
+  assert.deepEqual(ab.only.find(o => o.party === 'A').rows.map(r => r.id), ba.only.find(o => o.party === 'A').rows.map(r => r.id));
 });
 
-test('search finds stems and synonyms', () => {
-  const ms = [{ id: '1', text: 'Apoiar o arrendamento jovem' }, { id: '2', text: 'Baixar o IVA da construção' }, { id: '3', text: 'Mais médicos no SNS' }];
-  assert.deepEqual(search(ms, 'rendas').map(m => m.id), ['1']); assert.deepEqual(search(ms, 'impostos').map(m => m.id), ['2']);
-  assert.deepEqual(search(ms, 'saúde').map(m => m.id), ['3']); assert.ok(expand('Habitação').includes('casa'));
+test('stanceOf: only the proposals that open with that stance, per party, in the order given', () => {
+  assert.deepEqual(stanceOf(all, 'hab', ['B', 'A'], 'mantem').map(g => [g.party, g.items.map(m => m.i)]), [['A', ['A3']]]);
+  assert.deepEqual(stanceOf(all, 'hab', ['A', 'B'], 'recusa'), []);
 });
 
-test('ideaMatrix: one row per idea, holders in the given order, most holders first', () => {
-  const t = fx.themes[0], P = fx.parties.map(p => p.code);
-  const rows = ideaMatrix(fx.pledges, t.ideas, P);
-  assert.equal(rows.length, t.ideas.length);
-  for (let i = 1; i < rows.length; i++) assert.ok(rows[i - 1].holders.length >= rows[i].holders.length);
-  for (const r of rows) { assert.deepEqual(r.holders, P.filter(p => r.holders.includes(p))); for (const h of r.holders) assert.ok(r.quotes[h].every(q => q.idea === r.id && q.party === h)); }
-  assert.ok(rows.every(r => r.holders.every(h => r.quotes[h].length)));
+test('sharedTopics and interestOverlap count presence, not agreement', () => {
+  assert.deepEqual(sharedTopics(all, 'A', ['A', 'B', 'C']).map(x => [x.code, x.n, x.of]), [['B', 1, 2], ['C', 1, 2]]);
+  const o = interestOverlap(all, new Set(['hab.rendas', 'hab.compra', 'saude.medicos']), ['C', 'B', 'A']);
+  assert.deepEqual(o.map(x => [x.code, x.n, x.of]), [['C', 1, 3], ['B', 2, 3], ['A', 1, 3]]);
 });
 
-test('sharedIdeas and waffle', () => {
-  const ms = [{ party: 'A', idea: 'x' }, { party: 'A', idea: 'y' }, { party: 'B', idea: 'x' }, { party: 'C', idea: 'x' }, { party: 'C', idea: 'y' }];
-  assert.deepEqual(sharedIdeas(ms, 'A', ['A', 'B', 'C']), [{ code: 'C', n: 2, of: 2 }, { code: 'B', n: 1, of: 2 }]);
-  const w = waffle([{ key: 'a', pct: 30 }, { key: 'b', pct: 20 }, { key: 'outros', pct: 50 }]);
-  assert.equal(w.length, 100); assert.equal(w.filter(k => k === 'a').length, 30); assert.equal(w[99], 'outros');
-  assert.equal(waffle([{ key: 'a', pct: 120 }]).length, 100);
+test('parseChosen: keeps valid codes once, in written order; fewer than two = the fallback; toggleChosen never goes below two', () => {
+  const valid = ['AD', 'PS', 'CH', 'L'];
+  assert.deepEqual(parseChosen('PS,AD,PS,XX', valid, valid), ['PS', 'AD']);
+  assert.deepEqual(parseChosen('PS', valid, valid), valid); assert.deepEqual(parseChosen(null, valid, valid), valid); assert.deepEqual(parseChosen('XX,YY', valid, ['AD', 'PS']), ['AD', 'PS']);
+  assert.deepEqual(toggleChosen(['AD', 'PS', 'CH'], 'PS'), ['AD', 'CH']);
+  assert.deepEqual(toggleChosen(['AD', 'PS'], 'PS'), ['AD', 'PS']);
+  assert.deepEqual(toggleChosen(['AD', 'PS'], 'CH'), ['AD', 'PS', 'CH']);
 });
 
-test('duel: only A, both, only B; swapping swaps the sides; neither-held ideas left out', () => {
-  const ideas = [{ id: 'x', label: 'X' }, { id: 'y', label: 'Y' }, { id: 'z', label: 'Z' }, { id: 'w', label: 'W' }];
-  const ms = [{ id: '1', party: 'A', idea: 'x', page: 9 }, { id: '2', party: 'A', idea: 'x', page: 2 }, { id: '3', party: 'B', idea: 'x', page: 5 }, { id: '4', party: 'A', idea: 'y', page: 1 }, { id: '5', party: 'B', idea: 'z', page: 3 }];
-  const ids = d => [d.onlyA, d.both, d.onlyB].map(xs => xs.map(i => i.id));
-  const d = duel(ms, ideas, 'A', 'B');
-  assert.deepEqual(ids(d), [['y'], ['x'], ['z']]);
-  assert.deepEqual(d.both[0].a.map(m => m.page), [2, 9]); assert.deepEqual(d.both[0].b.map(m => m.id), ['3']);
-  assert.deepEqual(ids(duel(ms, ideas, 'B', 'A')), [['z'], ['x'], ['y']]);
-  assert.deepEqual(ids(duel(ms, ideas, 'A', 'A')), [[], ['x', 'y'], []]);
-  const t = fx.themes[0], [p, q] = fx.parties.map(x => x.code), f = duel(fx.pledges, t.ideas, p, q);
-  assert.ok(f.onlyA.length + f.both.length + f.onlyB.length <= t.ideas.length);
-  assert.ok(f.both.every(i => i.a.length && i.b.length) && f.onlyA.every(i => i.a.length && !i.b.length) && f.onlyB.every(i => !i.a.length && i.b.length));
+test('weightsOf adds up to exactly 100, largest first; the waffle has 100 squares', () => {
+  const themes = [{ key: 'hab', label: 'Hab' }, { key: 'saude', label: 'Saúde' }, { key: 'x', label: 'X' }];
+  const ws = weightsOf(all, 'B', themes);
+  assert.equal(ws.reduce((s, w) => s + w.pct, 0), 100); assert.equal(ws[0].key, 'hab');
+  const many = Array.from({ length: 7 }, (_, i) => e('Z' + i, 'Z', ['hab', 'saude', 'x'][i % 3], 'q', i));
+  assert.equal(weightsOf(many, 'Z', themes).reduce((s, w) => s + w.pct, 0), 100);
+  assert.equal(waffle(weightsOf(many, 'Z', themes)).length, 100);
+  assert.equal(weightsOf(all, 'nobody', themes).reduce((s, w) => s + w.pct, 0), 0);
+});
+
+test('actsOf / actsLine count by outcome and say so when there is none', () => {
+  const acts = [{ party: 'A', theme: 'hab', outcome: 'lei' }, { party: 'A', theme: 'hab', outcome: 'rejeitada' }, { party: 'A', theme: 'hab', outcome: 'curso' }, { party: 'B', theme: 'hab', outcome: 'lei' }];
+  assert.deepEqual(actsOf(acts, 'A', 'hab'), { total: 3, lei: 1, rejeitada: 1, curso: 1 });
+  assert.equal(actsLine(actsOf(acts, 'A', 'hab')), '3 propostas de lei: 1 virou lei, 1 rejeitada, 1 em curso.');
+  assert.equal(actsLine(actsOf(acts, 'C', 'hab')), 'Não entregou propostas de lei neste tema.');
+});
+
+test('search: accents and case ignored, every word, stems and synonyms', () => {
+  assert.deepEqual(search(all, 'RENDAS').map(m => m.i).sort(), ['A1', 'A3', 'B1']);
+  assert.deepEqual(search(all, 'arrendamento').map(m => m.i).sort(), ['A1', 'A3', 'B1']);
+  assert.deepEqual(search(all, 'habitacao publica').map(m => m.i).sort(), ['A2', 'C1']);
+  assert.deepEqual(search(all, ''), []);
+  assert.ok(expand('rendas').includes('arrend'));
 });
