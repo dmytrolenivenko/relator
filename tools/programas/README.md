@@ -5,7 +5,7 @@ word for word and the PDF page. Output: one file per party in `tools/frozen/prog
 change after an election, so this runs **by hand, once per election**, not in the daily pipeline (`tools/run.mjs`
 replaces `web/public/data/` on every run and would delete anything it did not write).
 
-Done: **IL** (629 proposals), **PCP** (605), **PAN** (1,304), **PS** (1,392), **L** (1,712), **BE** (884), **CH** (991), **AD** (1,217; PSD + CDS-PP), 2026-11-13/14. All eight files done. JPP has no national programme. Where each PDF comes from: `sources.json`.
+Done: **IL** (629 proposals), **PCP** (605), **PAN** (1,304), **PS** (1,392), **L** (1,712), **BE** (884), **CH** (991), **AD** (1,217; PSD + CDS-PP), 2026-11-13/14. All eight files done. JPP has no national programme. **ADN** (302, 2026-11-17) is a ninth file: it won no seat in 2025 (1.29%), so it is frozen for other features and `game-cards.mjs` leaves it out (`NOT_IN_GAMES`). The 11 parties that ran in 2025 without a seat are the rest of the picture; only ADN has been done. Where each PDF comes from: `sources.json`.
 
 ## What readers see (rule)
 The quote is the text a page shows: the party's words, word for word, with «pág. N» linking to `#page=N` of the PDF.
@@ -16,7 +16,9 @@ review about 85% are fully faithful (IL: 12 of 80 sampled were not), while the q
 ## Steps (per party; workdir = .tmp-programas/work/<PARTY>)
 1. **Source.** Download the PDF from the party's own site (or an archived copy of it, e.g. web.archive.org) and record it
    in `sources.json`. A copy on another site can be a different revision (Livre's differed by one word).
-2. **Segments.** `node tools/programas/segment.mjs <PARTY> <pdf> <workdir>` (run `npm install` in this folder once;
+2. **Segments.** A bullet item gets a `lead` (the paragraph before its list) only when that paragraph ends with a colon; a
+   programme of bullets under section headings (ADN) otherwise gave each item a slogan or a page footer as its lead.
+   `node tools/programas/segment.mjs <PARTY> <pdf> <workdir>` (run `npm install` in this folder once;
    needs `pdftotext`, which ships with Git for Windows). pdf.js gives each piece of text with position and font size:
    headings are lines clearly bigger than the body; running headers repeat on ≥30% of pages; **columns** are found per
    page from where text starts (1, 2 or 3); the **reading order** of a multi-column page is the PDF's own or by position,
@@ -53,6 +55,7 @@ review about 85% are fully faithful (IL: 12 of 80 sampled were not), while the q
 | BE | 884 | 94.1%, kappa 0.88 | 3 of 40 |
 | CH | 991 | 86.7%, kappa 0.73 | 3 of 40 |
 | AD | 1,217 | 91.7%, kappa 0.75 | 2 of 40 |
+| ADN | 302 | 97.2%, kappa 0.94 | 1 of 40 (after the fix pass; 1 of 40 in the first sample too) |
 
 The counts are not comparable between parties as a measure of anything: PAN writes in lists of short measures, IL in
 paragraphs. Never show them as «who proposes more».

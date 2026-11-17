@@ -226,7 +226,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const dir = path.join(here, '..', 'frozen', 'programas');
   const files = readdirSync(dir).filter(f => f.endsWith('.json')).sort();
   const parties = [], pledges = [], report = {}, thin = [];
-  const frozen = files.map(f => JSON.parse(readFileSync(path.join(dir, f), 'utf8')));
+  // Frozen programmes of parties with no seat in Parliament (no votes to set a promise against) are kept for other
+  // features and never dealt as cards: ADN, added 2026-11-17.
+  const NOT_IN_GAMES = new Set(['ADN']);
+  const frozen = files.map(f => JSON.parse(readFileSync(path.join(dir, f), 'utf8'))).filter(j => !NOT_IN_GAMES.has(j.party));
   const everyName = namesOfAll(frozen), corpus = corpusOf(frozen);
   for (const j of frozen) {
     const { cards, dropped } = cardsOf(j, themes.map(t => t.key), everyName, corpus);
