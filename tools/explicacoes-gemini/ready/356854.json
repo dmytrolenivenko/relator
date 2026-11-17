@@ -1,0 +1,21 @@
+{
+ "id": "356854",
+ "hoje": "Segundo o texto, há dúvidas sobre se a taxa reduzida de IVA de 6 % nas obras de reabilitação urbana exige, além da área de reabilitação delimitada, uma operação de reabilitação urbana aprovada.",
+ "oQueMudaria": [
+  "A taxa reduzida de IVA de 6 % aplicar-se-ia às obras de reabilitação urbana em imóveis ou espaços públicos situados em áreas de reabilitação urbana delimitadas, mesmo que não tivesse sido aprovada uma operação de reabilitação urbana.",
+  "A regra teria efeito desde a entrada em vigor da Lei n.º 64-A/2008, de 31 de dezembro, ou seja, para trás no tempo."
+ ],
+ "quemSeriaAfetado": "Quem faz obras de reabilitação urbana em imóveis ou espaços públicos situados em áreas de reabilitação urbana.",
+ "porque": "Quem propõe diz que quer dar segurança jurídica e previsibilidade, manter a coerência dos incentivos à reabilitação e proteger o interesse público na continuidade das obras.",
+ "quando": "Entraria em vigor no dia seguinte ao da publicação, com efeitos desde a entrada em vigor da Lei n.º 64-A/2008.",
+ "oQueOTextoNaoDiz": "Este texto não diz qual seria o custo para o Estado nem o que aconteceria aos processos de IVA já fechados.",
+ "cardText": "As obras de reabilitação urbana em áreas delimitadas passariam a ter IVA de 6 %, mesmo sem operação de reabilitação urbana aprovada, com efeito desde a lei de 2008.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-17",
+  "por": "Claude (Sonnet)",
+  "origem": "Gemini acertou; texto jurídico denso («interpretação autêntica», «operação de reabilitação»)",
+  "alteracoes": "Só linguagem: frases curtas, efeito para trás no tempo dito de forma simples",
+  "fonte": "nao"
+ }
+}

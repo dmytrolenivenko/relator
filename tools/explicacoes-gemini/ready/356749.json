@@ -1,0 +1,21 @@
+{
+ "id": "356749",
+ "hoje": "Segundo o texto, o Código do IRS já deixa fora do imposto as indemnizações por danos não patrimoniais (danos sem valor em dinheiro, como o sofrimento) quando fixadas por tribunais ou por tribunais arbitrais.",
+ "oQueMudaria": [
+  "As compensações em dinheiro dadas a vítimas de abusos sexuais na Igreja Católica em Portugal, ao abrigo do regulamento de 25 de julho de 2024, ficariam fora do IRS.",
+  "O mesmo valeria para compensações por abusos sexuais a menores e a adultos vulneráveis ao abrigo de outros regulamentos, acordos, convénios ou protocolos, desde que reconhecidos por despacho conjunto dos membros do Governo das finanças e da justiça."
+ ],
+ "quemSeriaAfetado": "As vítimas de abusos sexuais que recebem as compensações previstas no texto.",
+ "porque": "Quem propõe diz que estas compensações reparam danos já prescritos e que, tal como as indemnizações fixadas por tribunais, não são um ganho de património. Por isso, diz, não deviam pagar imposto.",
+ "quando": "Entraria em vigor no dia seguinte ao da publicação, com efeitos desde 1 de janeiro de 2026.",
+ "oQueOTextoNaoDiz": "Este texto não diz os valores máximos ou mínimos das compensações.",
+ "cardText": "As compensações a vítimas de abusos sexuais na Igreja Católica, e noutros casos reconhecidos por despacho do Governo, ficariam fora do IRS, com efeitos desde 1 de janeiro de 2026.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-17",
+  "por": "Claude (Sonnet)",
+  "origem": "Gemini acertou; «retroativos» e jargão fiscal",
+  "alteracoes": "Só linguagem: «danos não patrimoniais» explicado, card sem «retroativos»",
+  "fonte": "nao"
+ }
+}

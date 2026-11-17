@@ -1,0 +1,24 @@
+{
+ "id": "356476",
+ "hoje": "Segundo o texto, o subsídio de funeral é hoje um valor fixo de 258,56 euros, metade do IAS (o Indexante dos Apoios Sociais, um valor de referência do Estado), fixado pela Portaria n.º 60/2026/1.",
+ "oQueMudaria": [
+  "O subsídio de funeral teria um limite mínimo igual ao valor do IAS.",
+  "Se morresse uma pessoa com menos de 18 anos, o reembolso das despesas do funeral teria um máximo de três vezes o IAS.",
+  "O mesmo máximo valeria para pessoas com incapacidade de 60 % ou mais que estejam em situação de dependência ou não possam trabalhar.",
+  "E valeria também para quem, qualquer que seja o grau de incapacidade certificado, não esteja abrangido pela proteção em caso de morte do regime geral da segurança social.",
+  "Os valores das outras prestações continuariam a ser fixados em portaria. O subsídio de funeral ficaria fora dessa regra."
+ ],
+ "quemSeriaAfetado": "Quem pede o subsídio de funeral pela morte de menores de 18 anos, de pessoas com incapacidade nas condições do texto ou de pessoas fora da proteção por morte do regime geral.",
+ "porque": "Quem propõe diz que o valor de hoje é muito baixo para cobrir as despesas e que a situação é injusta, por exemplo para os pais que perdem um filho menor e para pessoas sem carreira contributiva.",
+ "quando": "Entraria em vigor com o Orçamento do Estado seguinte à publicação da lei.",
+ "oQueOTextoNaoDiz": "Este texto não diz qual seria o valor máximo do subsídio nos outros casos, nem quanto custaria ao Estado.",
+ "cardText": "O subsídio de funeral teria um mínimo igual ao IAS e, pela morte de menores de 18 anos e de certos grupos com incapacidade ou sem proteção por morte, um máximo de três vezes o IAS.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-17",
+  "por": "Claude (Sonnet)",
+  "origem": "Gemini acertou o conteúdo (confirmado o «limite mínimo» no original); texto técnico e denso",
+  "alteracoes": "Só linguagem: IAS explicado, itens mais curtos; «limite mínimo» confirmado no artigo",
+  "fonte": "parcial"
+ }
+}

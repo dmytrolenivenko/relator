@@ -134,3 +134,52 @@ export function answerText(res) {
   if (!t.trim()) throw new Error('empty answer');
   return t;
 }
+
+// ---------------------------------------------------------------- batches
+// One call can carry several SHORT laws of the same stage. Long laws, laws sent as a PDF and laws that already failed inside a batch go alone.
+export const SOLO_ABOVE_PAGES = 10; // a law longer than this is never batched
+export const BATCH_MAX_LAWS = 3; // laws in one call
+export const BATCH_MAX_PAGES = 24; // pages in one call, all its laws together
+
+/**
+ * The calls to make for these laws ([{ id, stage, pages, solo }] in priority order) → [[id, ...], ...], one array per call.
+ * Only laws at the same stage share a call; a solo law (long, PDF, or failed in a batch before) is a call of its own.
+ * A batch is filled in the order given, so the priority order of the queue is kept.
+ */
+export function planBatches(laws, { maxLaws = BATCH_MAX_LAWS, maxPages = BATCH_MAX_PAGES } = {}) {
+  const calls = [], open = {}; // open[stage] = the batch still being filled
+  for (const l of laws) {
+    if (l.solo || l.pages > SOLO_ABOVE_PAGES || maxLaws < 2) { calls.push({ ids: [l.id], pages: l.pages }); continue; }
+    let b = open[l.stage];
+    if (b && (b.ids.length >= maxLaws || b.pages + l.pages > maxPages)) b = null;
+    if (!b) calls.push(b = open[l.stage] = { ids: [], pages: 0 });
+    b.ids.push(l.id); b.pages += l.pages;
+  }
+  return calls.map(c => c.ids);
+}
+
+const BATCH_NOTE = n => ` This message holds ${n} DIFFERENT laws, each between its own <<<LAW id>>> and <<<END id>>> markers. Treat each one on its own: use only that law's own text, never a fact, number or name from another law. Answer with ONE JSON object {"items":[...]} holding exactly one object per law, in the order given, each one shaped exactly as the brief says for a single law and carrying that law's "id".`;
+export const batchSystemPrompt = (stage, briefs, n) => systemPrompt(stage, briefs) + (n > 1 ? BATCH_NOTE(n) : '');
+
+/** The user message for several laws: [{ id, L, ctx }]. One law gives the plain single-law message. */
+export function userPartsBatch(stage, laws) {
+  if (laws.length === 1) return userParts(stage, laws[0].id, laws[0].L, laws[0].ctx);
+  const parts = [{ text: `${laws.length} laws follow, then the instruction.` }];
+  for (const { id, L, ctx } of laws) {
+    let t = `<<<LAW ${id}>>>\n${head(id, L)}\nORIGINAL TEXT:\n${ctx.original}`;
+    if (stage !== 'write') t += `\n\nEXPLANATION (JSON):\n${JSON.stringify(ctx.draft, null, 1)}`;
+    if (stage === 'fix') t += `\n\nCHECKER REPORT (JSON):\n${JSON.stringify(ctx.report, null, 1)}`;
+    parts.push({ text: t + `\n<<<END ${id}>>>` });
+  }
+  parts.push({ text: { write: 'Write the explanation of each law now.', check: 'Write the checker report of each law now.', fix: 'Write the fixed version of each law now.' }[stage] + ' Answer with the {"items":[...]} JSON object only.' });
+  return parts;
+}
+
+/** The answer of a batch call → { id: object | undefined } for the ids asked for. A law the answer does not hold stays undefined. */
+export function splitBatch(ids, j) {
+  const out = Object.fromEntries(ids.map(id => [id, undefined]));
+  const items = ids.length === 1 && !Array.isArray(j?.items) ? [j] : j?.items;
+  if (!Array.isArray(items)) return out;
+  for (const it of items) { const id = String(it?.id); if (id in out && out[id] === undefined) out[id] = it; }
+  return out;
+}
