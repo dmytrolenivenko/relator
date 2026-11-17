@@ -39,7 +39,7 @@ export function createHub(S: Shared, percurso: () => { timeline(ch: number, done
         <div class="dr-two">
           <section class="dr-s" aria-labelledby="dr-per"><span class="kick">Perceber</span><h2 id="dr-per">Antes de decidir</h2>
             <a class="dr-line" href="/explicador/"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Como funciona o Parlamento</b><span>4 histórias curtas · 4 min</span></span><span class="go" aria-hidden="true">→</span></a>
-            <a class="dr-line" href="/o-que-defendem"><span class="pk" aria-hidden="true">«»</span><span class="t"><b>O que defendem os partidos</b><span>Os programas, tema a tema · Demo</span></span><span class="go" aria-hidden="true">→</span></a>
+            <a class="dr-line" href="/o-que-defendem"><span class="pk" aria-hidden="true">«»</span><span class="t"><b>O que defendem os partidos</b><span>Nove programas lado a lado, tema a tema</span></span><span class="go" aria-hidden="true">→</span></a>
             <a class="dr-line" href="/explicador/4-voto.html"><span class="pk" aria-hidden="true">✓</span><span class="t"><b>Como se vota</b><span>Animação · 2 min</span></span><span class="go" aria-hidden="true">→</span></a>
             <button type="button" class="dr-line" data-act="open" data-arg="primeira"><span class="pk" aria-hidden="true">?</span><span class="t"><b>Posso votar?</b><span>6 perguntas da CNE · 1 min</span></span><span class="go" aria-hidden="true">→</span></button></section>
           <section class="dr-s" aria-labelledby="dr-jog"><span class="kick">Jogar</span><h2 id="dr-jog">Um jogo de cada vez</h2>

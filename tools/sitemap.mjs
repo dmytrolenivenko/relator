@@ -35,7 +35,7 @@ if (![parties, deputies, votes].every(Array.isArray) || !initiatives.length) {
 
 /** [path, lastmod | null] */
 const entries = [
-  ...['/', '/partidos', '/deputados', '/votacoes', '/iniciativas', '/vota-tu', '/vota-tu/diz-e-faz', '/sobre', '/privacidade',
+  ...['/', '/partidos', '/deputados', '/votacoes', '/iniciativas', '/vota-tu', '/vota-tu/diz-e-faz', '/o-que-defendem', '/sobre', '/privacidade',
     '/financas', '/orcamento', '/contratos', '/concorrencia', '/mercado', '/parlamento',
     '/influencia', '/leis', '/em-discussao', '/audicoes', '/audiencias', '/registo-ue', '/lei-do-lobby'].map(p => [p, null]),
   ...parties.map(p => [`/partido/${p.slug}`, null]),
