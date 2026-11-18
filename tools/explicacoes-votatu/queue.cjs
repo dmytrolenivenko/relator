@@ -290,5 +290,23 @@ function exportDone(st = load()) {
   console.log(`export: ${n} published laws in done/ (${wrote} written now). They reach the site through \`node tools/explicacoes.mjs publish\` (deploy step 6c) once done/ is committed.`);
 }
 
+
+// Reset laws to the write step and delete their drafts/reports/fixes/done file (used when a step was done without being able to read the PDF pages).
+function requeue(ids) {
+  const st = load();
+  for (const id of ids) {
+    const L = st.laws[id]; if (!L) { console.log('requeue: unknown law ' + id); continue; }
+    for (const k of ['issues', 'lastVerdict', 'lastWords', 'doneOn', 'stuck', 'note']) delete L[k];
+    Object.assign(L, { stage: 'write', round: 0, tries: 0, status: null });
+    for (const sub of ['draft', 'report', 'fixed', 'bad']) {
+      const dir = D(sub); if (!fs.existsSync(dir)) continue;
+      for (const f of fs.readdirSync(dir)) if (f.startsWith(id + '.')) fs.unlinkSync(path.join(dir, f));
+    }
+    const dn = path.join(DONE, id + '.json'); if (fs.existsSync(dn)) fs.unlinkSync(dn);
+    console.log('requeue: ' + id + ' back to write');
+  }
+  save(st);
+}
+
 const cmd = process.argv[2];
-({ prep, ingest, next, status, export: () => exportDone() }[cmd] || (() => console.log('usage: node queue.cjs prep|ingest|next|status|export')))();
+({ prep, ingest, next, status, export: () => exportDone(), requeue: () => requeue(process.argv.slice(3)) }[cmd] || (() => console.log('usage: node queue.cjs prep|ingest|next|status|export|requeue <id...>')))();

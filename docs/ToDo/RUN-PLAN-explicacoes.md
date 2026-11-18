@@ -10,6 +10,7 @@ Nothing is lost when tokens run out. Progress lives in files, not in the chat.
   1. `cd c:\repos\relator`. Switch to the branch `vota-tu-ia` (`git checkout vota-tu-ia`); if it was already merged and deleted, stay on `master`. Plain checkout, **never a worktree**. Do not commit, merge or push anything: the user commits `tools/explicacoes-votatu/done/` when they want the cards live.
   2. All sub-agents use `model: sonnet`, `effort: medium`. **Never Opus.** (If this session itself is not on Sonnet, carry on anyway: only the sub-agents matter.)
   3. `cd tools\explicacoes-votatu` and start the loop. On a fresh machine (or after a clean-up) run `node queue.cjs prep` once first: it downloads the PDFs and rebuilds `run\` (needs `pdftotext`).
+  4. Check `pdftoppm -v` works (see *Lessons*, 2). Then read *Current state* and *Lessons* below before the first `next`.
 - If `queue.cjs` fails, fix the bug yourself, test it with `status`/`ingest` only (they cost no tokens), run `npm test` from the repo root, then continue. Do not spawn agents against broken code.
 - Run until a usage limit, the end of the queue, or a stop condition below. A limit is not an error: finish the cleanup (`ingest`, backup), say where it stopped in one line, and end.
 - Keep the user informed with one short line after every wave, never a question.
@@ -43,16 +44,29 @@ The Vota tu pool: **about 525 laws** (`prep` prints the exact count from votes.j
 - **Added to the checker's issues as medium** (written into the report with `"by": "script"`, so the fixer sees them): six sections over the published 300 / 450 / 600, card outside 15–35 words, legal words on the card or title, a card that opens with who decides, every blind-test tell, every must-cover article left out. Length and card form are let go at the last round (a long but correct card beats none); **a tell never is**.
 - **publish** = no high and no medium issue. **review** = still issues after 2 fix rounds: that law gets **no package** and keeps its old card text. Nothing half-done is ever published.
 
-## Current state (2026-11-18)
-- `run\` is **empty** (no `state.json`). Run `node queue.cjs prep` first.
-- `prep` seeds laws 377218 and 315163 as `publish` from `tools/explicacoes-gemini/ready/` (already on the site).
-- The whole loop (write → ingest → check → script issues → fix → check → publish → export) was dry-run on a fake law on 2026-11-18 and works. The briefs have not met a real Vota tu law yet: the first wave is the real test.
+## Current state (2026-11-18, end of the first real session) — START HERE
+- `run\` exists and holds `state.json`. **Do NOT run `prep` again** (only on a fresh machine or after a clean-up). Start with `ingest` + `status`.
+- **Done:** the first wave of 19 laws went through the whole loop. Totals now: **17 publish** (15 new + the 2 seeds), **4 review, since requeued (see below)** (315164, 315169, 315354, 315551: card wording after 2 fix rounds — legal words on the card, two number ranges run together, drafting mechanics instead of the effect), **11 title-only**. 15 packages are in `done/`.
+- **The 4 `review` laws were requeued (user, 2026-11-18)** and are back at `write` for a fresh card: 315164, 315169, 315354, 315551. Their old cards ran two number ranges together, used legal words, or described the drafting instead of the effect — the new writer should start from the effect for the voter. If one ends in `review` again, leave it (it keeps its old card).
+- **Left:** 497 laws at `write` (23 of them PDF-mode, plus the 4 above). `status` says ~231 batch runs.
+- **Not committed yet:** `tools/explicacoes-votatu/done/` (untracked) and the `requeue` change in `queue.cjs`. The user commits them.
+- **Wiring checked end to end on 2026-11-18:** `node tools/explicacoes.mjs publish` took the 15 `done/` packages into `web/public/ia/explicacoes.json` (222 → 237) and `titulos.json` (94 → 109, none lost). The games lay the package over `resumos.json` (`withPackage` in `web/src/app/features/vota-tu/vota-tu-data.ts`): card text + simple title replace the old ones, and a law with a package becomes playable. Nothing else to wire.
+- Publish rate on real laws: 15/19 (79%), above the ~50% the plan expected. The four `review` ones were real catches, not script noise.
+
+## Lessons from the first session (read before the loop)
+1. **`next` counts as an attempt.** Every `next` call adds a try to each law it prints. Only call `next` when you will launch *every* batch it prints, right away. Calling it to "look" three times marks laws `review (stuck)`. To look without cost, use `status`. If it happens anyway: `node queue.cjs requeue <id...>` resets them (it also clears `stuck`/`note`).
+2. **PDF-mode needs `pdftoppm`** (poppler) on PATH, or the Read tool cannot render PDF pages and agents fall back to pdftotext, guessing glued amounts (`8001000` = 800 → 1000?). Installed on this machine on 2026-11-18 with `winget install oschwartz10612.Poppler` (restart VS Code after). Check with `pdftoppm -v` at the start of a session; if missing, **skip PDF batches** (do not launch them) rather than let them guess numbers.
+3. In PDF batches, add one line to the agent prompt: *"Read every page visually with the Read tool (pages parameter) and take every amount from the page image, not from pdftotext."* The checker gets the same line ("verify every amount against the page image").
+4. Spawning: the prompt can be just *"Your complete task prompt is in the file <batch file path>. Read it and carry it out exactly as written."* — same text, fewer tokens in the main session. Only the batches of one `next` call, all in parallel.
+5. A law that a step did badly can be redone from scratch: `node queue.cjs requeue <id...>` (back to `write`, deletes its draft/report/fixed/bad/done files). Used for 356404, 356892, 356893, which were first read without page images.
+6. Backup with robocopy from **PowerShell**, not Git Bash (Bash mangles the `/E /XD` switches into paths and copies nothing).
+7. To see new cards locally: `node tools/explicacoes.mjs publish` (from the repo root), then `cd web && npx ng serve`. That rewrites the tracked `web/public/ia/*.json`; the daily job does the same on deploy, so either commit them or `git checkout web/public/ia` afterwards.
 
 ## The session loop (Claude does this; the user only says go)
 Work in `c:\repos\relator\tools\explicacoes-votatu`.
 
 1. `node queue.cjs ingest`, then `node queue.cjs status`. Always do this first. It collects any files a cut-off session left behind, and exports every finished law to `done/`.
-2. `node queue.cjs next --count 3`. It prints up to 3 batches. Each is a ready prompt with exact file paths.
+2. `node queue.cjs next --count 3`. It prints up to 3 batches. Each is a ready prompt with exact file paths. **Call it only when you launch all of them now** (each call counts as an attempt, see *Lessons*, 1).
 3. Spawn one sub-agent per batch, **all in parallel, in the background**, with `model: sonnet` and `effort: medium`. The prompt is the printed text, unchanged. Never use Opus. Never use the API.
 4. When they return, go to step 1. Do not read the agents' replies as truth. `ingest` and the files are the truth.
 5. After every wave, post one short line: laws finished, publish rate so far, what is stuck.

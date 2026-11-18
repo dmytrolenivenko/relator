@@ -1,0 +1,17 @@
+{
+ "id": "356893",
+ "tituloSimples": "Subir o abatimento ao IRS por cada dependente",
+ "cardText": "O abatimento ao IRS por cada dependente subiria de 600 € para 800 €, com um acréscimo de 150 € (hoje 126 €) por cada dependente até três anos.",
+ "hoje": "Este texto altera o Código do IRS (o imposto sobre o rendimento das pessoas). Hoje, segundo os valores que o texto substitui, abate-se ao imposto 600 € por cada dependente. Soma-se 126 € por cada dependente, e 63 € a cada sujeito passivo (quem paga o imposto) referido na alínea b), quando o dependente não ultrapassa três anos de idade até 31 de dezembro do ano a que respeita o imposto.",
+ "oQueMudaria": [
+  "O valor fixo abatido ao imposto por cada dependente subiria de 600 € para 800 €. A exceção prevista na alínea b) mantém-se.",
+  "O acréscimo por cada dependente com até três anos de idade, até 31 de dezembro do ano a que respeita o imposto, subiria de 126 € para 150 €.",
+  "O acréscimo para cada sujeito passivo referido na alínea b), nas mesmas condições, subiria de 63 € para 75 €."
+ ],
+ "quemSeriaAfetado": "Os contribuintes residentes em Portugal com dependentes, em especial os que têm dependentes até três anos de idade.",
+ "porque": "Quem propõe diz que há crianças em risco de pobreza e que o sistema fiscal deve reconhecer os encargos com dependentes. Diz que prefere reforçar o abatimento por dependente a fazer o benefício depender do rendimento do agregado.",
+ "quando": "A lei entraria em vigor com o Orçamento do Estado seguinte à sua publicação. O texto não dá uma data.",
+ "oQueOTextoNaoDiz": "Este texto não explica o que diz a alínea b), nem quem é o sujeito passivo a que se refere. Também não diz quanto o Estado deixaria de cobrar, nem se o abatimento tem outros limites. O abatimento é feito à coleta (o imposto calculado), até ao montante dessa coleta.",
+ "sha256": "76cff811d2083a0c6629b68812bf1962ffc55129c3dd32bfd16cb39188cec83a",
+ "doneOn": "2026-11-18"
+}
