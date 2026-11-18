@@ -46,7 +46,9 @@ export const HEALTH = {
   'derived-sources.json': { measures: { 'files read': d => size(d.contents) } },
   'influencia.json': { same: byLegislature, measures: { initiatives: d => size(d.initiatives), 'initiatives counted': d => d.counts?.initiatives ?? null } },
   'registo-ue.json': { measures: { 'entries in the register': d => d.total ?? null, rows: d => size(d.rows) } },
-  'resumos.json': { same: byLegislature, measures: { 'initiatives with an entry': d => size(d.items) } }
+  'resumos.json': { same: byLegislature, measures: { 'initiatives with an entry': d => size(d.items) } },
+  // 18 Nov 2026: an export with IniLinkTexto empty for 1,011 initiatives took the official-text link off ~490 voted laws, and no check saw it.
+  'votes.json': { same: byLegislature, measures: { 'votes with a text link': d => (d.votes ?? []).filter(v => v.links?.text).length } }
 };
 
 const num = v => (typeof v === 'number' && Number.isFinite(v) ? v : null);
