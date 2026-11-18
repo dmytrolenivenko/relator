@@ -1,0 +1,42 @@
+{
+ "id": "356682",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto e estatísticas de queixas refletidos na secção 'hoje' e 'porque'."
+  },
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso das quatro recomendações do projeto de resolução.",
+  "Boa utilização da secção 'hoje' baseada estritamente nos dados da exposição de motivos.",
+  "Card text claro, direto e dentro dos limites de tamanho."
+ ]
+}

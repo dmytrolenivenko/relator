@@ -1,0 +1,18 @@
+{
+ "id": "356558",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos e Parte Resolutiva",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as medidas e recomendações propostas pelo CDS-PP estão refletidas na secção 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel das recomendações ao Governo contidas no projeto de resolução.",
+  "Boa cobertura dos prazos e limites presentes no texto original.",
+  "Linguagem acessível e sem jargão excessivo."
+ ]
+}

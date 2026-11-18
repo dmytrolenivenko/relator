@@ -1,0 +1,18 @@
+{
+ "id": "356384",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Aprovação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovação do Acordo coberta em oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa sobre a aprovação do acordo internacional.",
+  "Cobertura correta do preâmbulo e dos domínios abrangidos.",
+  "Card text direto e alinhado com o conteúdo principal."
+ ]
+}

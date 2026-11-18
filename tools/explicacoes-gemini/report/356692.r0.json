@@ -1,0 +1,30 @@
+{
+ "id": "356692",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1 (Limitação de margens)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 2 (Majoração de biológicos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação 3 (Cadeias curtas e cantinas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel das três recomendações ao Governo.",
+  "Distinção correta entre as medidas e a fundamentação do partido proponente.",
+  "Titulo simples e cardText corretos e concisos."
+ ]
+}

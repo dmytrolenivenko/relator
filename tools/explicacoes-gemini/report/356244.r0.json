@@ -1,0 +1,19 @@
+{
+ "id": "356244",
+ "verdict": "publish",
+ "issues": [],
+ "plainLanguage": [],
+ "coverage": [
+  {
+   "article": "Resolução da Assembleia da República",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The single operative paragraph recommending the extraordinary rent support to the Government is fully covered."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendation nature of the resolution without stating it as a done deal.",
+  "Correctly captures the scope of affected families and geographical limitations tied to the calamity declaration.",
+  "Clear and accessible language matching plain-language guidelines."
+ ]
+}

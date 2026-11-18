@@ -1,0 +1,18 @@
+{
+ "id": "356759",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de reposicionar todos os professores tendo como critérios o tempo de serviço e a graduação profissional está integralmente refletida."
+  }
+ ],
+ "good": [
+  "Respeita estritamente a natureza de recomendação ao Governo presente no projeto.",
+  "Captura corretamente o contexto histórico e a referência à Resolução da Assembleia da República n.º 22/2026.",
+  "Título simples e cardText alinhados com o objeto central da iniciativa."
+ ]
+}

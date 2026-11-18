@@ -1,0 +1,18 @@
+{
+ "id": "356450",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução n.º 773/XVII/1.ª",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The recommendation to elaborate an Electoral Code is fully detailed in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Faithfully outlines the motivation behind consolidating electoral laws into a single code.",
+  "Accurately captures the scope and safeguards mentioned in the original text.",
+  "Card text is well-structured and within the appropriate length."
+ ]
+}

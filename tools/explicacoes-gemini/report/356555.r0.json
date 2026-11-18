@@ -1,0 +1,18 @@
+{
+ "id": "356555",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação Única",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Sintetiza perfeitamente o objeto do projeto de resolução.",
+  "Capta com exatidão a recomendação de convocação do embaixador."
+ ],
+ "plainLanguage": []
+}

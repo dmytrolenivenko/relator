@@ -1,0 +1,24 @@
+{
+ "id": "356517",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is covered in hoje and porque."
+  },
+  {
+   "article": "Artigo único",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Approval of the protocol is captured in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Accurately reflects the approval of the OIV headquarters transfer protocol.",
+  "Clear identification of the missing annex in oQueOTextoNaoDiz.",
+  "Simple and direct explanation of the initiative."
+ ]
+}

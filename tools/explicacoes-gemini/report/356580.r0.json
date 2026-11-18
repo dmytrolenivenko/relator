@@ -1,0 +1,30 @@
+{
+ "id": "356580",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Contexto geopolítico e razões da iniciativa cobertas no campo 'porque'."
+  },
+  {
+   "article": "Recomendação I (Passe nacional multimodal)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no primeiro e segundo pontos de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação II (Campanha nacional de sensibilização)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Respeita fielmente a natureza de recomendação (Resolução) sem a transformar em lei obrigatória.",
+  "Captura rigorosamente todas as frentes da iniciativa (passe multimodal e campanha).",
+  "Secções claras, legíveis e sem jargão excessivo."
+ ]
+}

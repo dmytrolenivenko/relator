@@ -1,0 +1,18 @@
+{
+ "id": "356607",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e cardText, recomendando ao Governo um calendário escolar uniforme."
+  }
+ ],
+ "good": [
+  "Captura fielmente a natureza de recomendação ao Governo sem transformar em lei obrigatória",
+  "Resumo claro e sem invenções nas seções principais",
+  "Bom alinhamento entre o cardText e o conteúdo"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "356268",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Apreciação Parlamentar n.º 11/XVII-1.ª",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O requerimento de apreciação parlamentar é integralmente tratado em todo o texto e no 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Identifica corretamente que se trata de um requerimento de apreciação parlamentar e não de uma lei substantiva.",
+  "Explica com clareza os argumentos e lacunas apontadas pelos autores da iniciativa.",
+  "Mantém a neutralidade e o rigor na descrição da iniciativa parlamentar."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "356428",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprova as iniciativas do Programa de Trabalho da Comissão Europeia para 2026."
+  }
+ ],
+ "good": [
+  "Resumo fiel e direto de uma resolução parlamentar de escrutínio europeu.",
+  "Âmbito temporal e institucional devidamente explicitado."
+ ]
+}
