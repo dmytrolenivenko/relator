@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-18T12:07:51.923Z",
+  "generatedAt": "2026-11-18T23:36:30.283Z",
   "legislature": "XVII",
   "names": {
     "PSD": "Partido Social Democrata",
@@ -32,7 +32,7 @@
       "id": "ar-oe-alteracoes-2026:48c4a115922a",
       "name": "Assembleia da República · Orçamento do Estado 2026: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=fXBK%2bo6DcidRs6u02rj8gePp7RYXViXH74D9oIvshLfDfbODGoQAUBwzkjuUmZBXO21Vf5Kf4pfrF1HfL%2fZyhqlIwESmKPhjbDXkydNkskJUguBTfFbxrogPlCeq0stYSkSUYWJqgFVGvk%2fTYOqBpdlpPHAXSBEjnXOe2s2oHr5GXG4IpJhcyvKBAJebAoJEN7wqUgjBXSkuFyPMzEHnGaGndyNHx9KlZ4A7P2PEBjTfR%2bRO9wmpB2I7QdskcAFotqNbM1mYmFllYNjh%2fI%2be4fCnSC2iZYDJT%2f%2bb5vvnhv7Y0QzJW0bAYxoLjN0P0KmCLsCkhAVMviMES2Cgkg9Oj%2fp7lQSMKv3GsoCuxWATI3JwUzY3jxAxmb%2bVT9Ff8Q8MN6QDa%2fR4SzC9WJNmFncgB3qGWoZuonzfBK%2bTkRX51Z4%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=sTgdhYBNEJevEzQy2YnZTNWn42MJ5q2MYcBPUK9fVmHLKaBEb1JbQ1V3jNHgPEVb%2bhgx8YTbbA2%2b42d3jQFPO1xalkdolrGJwnt%2bRBwAIOH5nANhOnr%2bKWb4N4%2f1MvVdBCGCyAwJJHpDuLioPS5DOlEq2xBefNfdy56%2fHXHsIoZJLSCdy4z2iWfdUvMLH0JnFk0kcj615wwxkruBvVO%2bO9LbX%2bC94T0wFNMho7iPzUHhT3TbZy%2bhaG5E5xaEkrVKhOTQT2cI9sKP3SPcZVwaKEuKSejp6HF%2fmB%2f5JkX4A3jruFJdtPK2W42iRtaSyG6fBDHwxNAkNZSY3Wv4sCMk8%2br8Hy2G3%2bYhJ3LE%2bMRuyXBQ5VFofo3bpJBl%2bX91VIrPWrA7oE75AhJT9nSmxzIkvFZaisjFfr3lqqxc8CMDRQE%3d&fich=OEPropostasAlteracao2026Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -40,21 +40,21 @@
       "copy": "data/raw/48c4a115922a-OEPropostasAlteracao2026Or_json.txt",
       "bytes": 6716719,
       "sha256": "48c4a115922ae50048770eefb0234b3444b2b3650b2b84356bdb8d4621d0ea5f",
-      "fetchedAt": "2026-11-18T12:07:48.789Z"
+      "fetchedAt": "2026-11-18T23:36:26.883Z"
     },
     {
-      "id": "ar-oe-alteracoes-2027:956b89687405",
+      "id": "ar-oe-alteracoes-2027:b9a445736139",
       "name": "Assembleia da República · Orçamento do Estado 2027: propostas de alteração",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAOE.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=cIo1MlMv1%2bbL6iGPmm3N32Z5yWt%2b3DVp%2b2EZ1nMlp2t7KJrRX%2bbP5Y88SnW3EsuK5XS%2bEMDcryXViTF7sLN2DFdlCFy2QfhypcVb%2bte%2bI1TPY6iBKkbrdTdTdG55UlgiM0sw6%2fo42WS6ldQCmX1d62FuizvYZr45RcFqNf2WW4GH6QsFIdJ9%2bVIEWSYXvWX746CuxgFWedvNlGHZ%2feshdXwor1j43dlSYz2e5tngFO9yc4HFrchHtp%2f6FjYFVAb3P767peX4gEhSu6tNS1%2fH6%2b0cFhsagQ24uyZ4iVxCHOiZJj4Yc%2fvCc%2f4IsizDMgE5cGML3a3UzNuDXaFHtsj8mgrhJdIAOrBW9H5luxg9Pkjfp%2b6u35xlZUnpSDV%2bIQSS3I3QT8qx9B4MN6%2b96JCaj5v4%2fyDdXSgbDbBwIjnOyho%3d&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=j0EEN0fXPX0El2BftyOLa9a4rhbKXpAru5L0aaa%2b7%2fmLxm4%2b%2fq8EdnLeeFdsbDiY5t0%2f8439aoJ%2fzToz6clXkLfs0VnsSS4K8ZLdT%2fv%2b%2bRsk9NNPQSUyMnsOqQXdKyQHGM%2bYsfsk0IfT9MkrZLXF7aaEFMLoDwROSSJ5XvwUQhEb8x6aMYzSVfABmoFKC7fYkFHwIlXPktuddwV5Jmhx8AwW%2fr1MC7VQ53Y1oe82LYSSh7Fl8JpFN%2bnn7w6Ob3grPKODackbUt2bKbey8i1fzPUpM3UyaraRBtIdqWvFaq8raYbFHm6%2bVeIEbwktKyXY6%2fFSurwzPbsnHfGVzgDx6IEo6jsGxpvCMt%2beEEhwQC7mRFDnbfyRwyHWXavGOPc2HcoreW7Y2njAaUS2NYItb3saQLOuzLi6UqYv0W7WVfI%2fKBpyb4lRTfPURhg05HU4&fich=OEPropostasAlteracao2027Or_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "OEPropostasAlteracao2027Or_json.txt",
-      "copy": "data/raw/956b89687405-OEPropostasAlteracao2027Or_json.txt",
-      "bytes": 6407744,
-      "sha256": "956b8968740519cee764e6cdb9d7ab6357ec325ea48d2ce397e34bd7536af7b6",
-      "fetchedAt": "2026-11-18T12:07:51.767Z"
+      "copy": "data/raw/b9a445736139-OEPropostasAlteracao2027Or_json.txt",
+      "bytes": 6693362,
+      "sha256": "b9a445736139e6b8eb014697ba84272ac63b01dd4dfe1e7b8a2efeeb34a74d83",
+      "fetchedAt": "2026-11-18T23:36:30.102Z"
     }
   ],
   "budgets": [
@@ -11318,16 +11318,16 @@
       "year": 2027,
       "total": {
         "value": {
-          "proposed": 2918,
-          "approved": 0,
-          "partial": 0,
-          "rejected": 0,
-          "notVoted": 68,
-          "pending": 2828,
-          "other": 22
+          "proposed": 2919,
+          "approved": 31,
+          "partial": 8,
+          "rejected": 411,
+          "notVoted": 71,
+          "pending": 2377,
+          "other": 21
         },
         "src": {
-          "source": "ar-oe-alteracoes-2027:956b89687405",
+          "source": "ar-oe-alteracoes-2027:b9a445736139",
           "field": "PropostaDeAlteracao[] (ID, Estado)",
           "rule": "Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial."
         }
@@ -11362,16 +11362,19 @@
             ],
             "counts": {
               "proposed": 72,
-              "approved": 0,
-              "partial": 0,
+              "approved": 7,
+              "partial": 1,
               "rejected": 0,
               "notVoted": 0,
-              "pending": 67,
+              "pending": 59,
               "other": 5
             },
             "byState": {
-              "Aguarda Voto em Comissão": 67,
-              "Remetido(a) a Plenário": 5
+              "Aprovado(a) em Comissão": 5,
+              "Aguarda Voto em Comissão": 59,
+              "Aprovado(a) por Unanimidade em Comissão": 2,
+              "Remetido(a) a Plenário": 5,
+              "Aprovado(a) Parcialmente em Comissão": 1
             }
           },
           {
@@ -11382,15 +11385,16 @@
             ],
             "counts": {
               "proposed": 17,
-              "approved": 0,
+              "approved": 1,
               "partial": 0,
               "rejected": 0,
               "notVoted": 0,
-              "pending": 17,
+              "pending": 16,
               "other": 0
             },
             "byState": {
-              "Aguarda Voto em Comissão": 17
+              "Aguarda Voto em Comissão": 16,
+              "Aprovado(a) em Comissão": 1
             }
           },
           {
@@ -11401,18 +11405,19 @@
             ],
             "counts": {
               "proposed": 707,
-              "approved": 0,
+              "approved": 5,
               "partial": 0,
-              "rejected": 0,
+              "rejected": 101,
               "notVoted": 14,
-              "pending": 689,
-              "other": 4
+              "pending": 584,
+              "other": 3
             },
             "byState": {
-              "Aguarda Voto em Comissão": 689,
+              "Aguarda Voto em Comissão": 584,
+              "Aprovado(a) em Comissão": 5,
+              "Rejeitado(a) em Comissão": 101,
               "Retirado(a)": 11,
               "Remetido(a) a Plenário": 3,
-              "Substituído(a)": 1,
               "Não Admitida": 3
             }
           },
@@ -11424,18 +11429,22 @@
             ],
             "counts": {
               "proposed": 210,
-              "approved": 0,
-              "partial": 0,
-              "rejected": 0,
-              "notVoted": 4,
-              "pending": 204,
+              "approved": 4,
+              "partial": 1,
+              "rejected": 19,
+              "notVoted": 5,
+              "pending": 179,
               "other": 2
             },
             "byState": {
-              "Aguarda Voto em Comissão": 204,
+              "Aguarda Voto em Comissão": 179,
               "Retirado(a)": 2,
+              "Rejeitado(a) em Comissão": 19,
+              "Aprovado(a) em Comissão": 4,
+              "Aprovado(a) Parcialmente em Comissão": 1,
               "Remetido(a) a Plenário": 2,
-              "Não Admitida": 2
+              "Não Admitida": 2,
+              "Prejudicado(a)": 1
             }
           },
           {
@@ -11448,13 +11457,14 @@
               "proposed": 59,
               "approved": 0,
               "partial": 0,
-              "rejected": 0,
+              "rejected": 3,
               "notVoted": 1,
-              "pending": 58,
+              "pending": 55,
               "other": 0
             },
             "byState": {
-              "Aguarda Voto em Comissão": 58,
+              "Rejeitado(a) em Comissão": 3,
+              "Aguarda Voto em Comissão": 55,
               "Retirado(a)": 1
             }
           },
@@ -11465,19 +11475,22 @@
               "L"
             ],
             "counts": {
-              "proposed": 510,
-              "approved": 0,
-              "partial": 0,
-              "rejected": 0,
+              "proposed": 511,
+              "approved": 5,
+              "partial": 1,
+              "rejected": 82,
               "notVoted": 8,
-              "pending": 499,
+              "pending": 412,
               "other": 3
             },
             "byState": {
-              "Aguarda Voto em Comissão": 499,
+              "Aguarda Voto em Comissão": 412,
+              "Rejeitado(a) em Comissão": 82,
               "Não Admitida": 5,
               "Retirado(a)": 3,
-              "Remetido(a) a Plenário": 3
+              "Remetido(a) a Plenário": 3,
+              "Aprovado(a) em Comissão": 5,
+              "Aprovado(a) Parcialmente em Comissão": 1
             }
           },
           {
@@ -11488,15 +11501,18 @@
             ],
             "counts": {
               "proposed": 657,
-              "approved": 0,
-              "partial": 0,
-              "rejected": 0,
+              "approved": 3,
+              "partial": 2,
+              "rejected": 108,
               "notVoted": 6,
-              "pending": 645,
+              "pending": 532,
               "other": 6
             },
             "byState": {
-              "Aguarda Voto em Comissão": 645,
+              "Rejeitado(a) em Comissão": 108,
+              "Aguarda Voto em Comissão": 532,
+              "Aprovado(a) em Comissão": 3,
+              "Aprovado(a) Parcialmente em Comissão": 2,
               "Não Admitida": 3,
               "Retirado(a)": 3,
               "Remetido(a) a Plenário": 6
@@ -11510,17 +11526,20 @@
             ],
             "counts": {
               "proposed": 370,
-              "approved": 0,
-              "partial": 0,
-              "rejected": 0,
+              "approved": 4,
+              "partial": 3,
+              "rejected": 49,
               "notVoted": 15,
-              "pending": 355,
+              "pending": 299,
               "other": 0
             },
             "byState": {
               "Não Admitida": 4,
-              "Aguarda Voto em Comissão": 355,
-              "Retirado(a)": 11
+              "Aguarda Voto em Comissão": 299,
+              "Retirado(a)": 11,
+              "Rejeitado(a) em Comissão": 49,
+              "Aprovado(a) em Comissão": 4,
+              "Aprovado(a) Parcialmente em Comissão": 3
             }
           },
           {
@@ -11531,15 +11550,18 @@
             ],
             "counts": {
               "proposed": 127,
-              "approved": 0,
+              "approved": 2,
               "partial": 0,
-              "rejected": 0,
+              "rejected": 12,
               "notVoted": 13,
-              "pending": 112,
+              "pending": 98,
               "other": 2
             },
             "byState": {
-              "Aguarda Voto em Comissão": 112,
+              "Aguarda Voto em Comissão": 98,
+              "Aprovado(a) por Unanimidade em Comissão": 1,
+              "Rejeitado(a) em Comissão": 12,
+              "Aprovado(a) em Comissão": 1,
               "Retirado(a)": 12,
               "Não Admitida": 1,
               "Remetido(a) a Plenário": 2
@@ -11555,14 +11577,16 @@
               "proposed": 186,
               "approved": 0,
               "partial": 0,
-              "rejected": 0,
-              "notVoted": 7,
-              "pending": 179,
+              "rejected": 37,
+              "notVoted": 9,
+              "pending": 140,
               "other": 0
             },
             "byState": {
-              "Aguarda Voto em Comissão": 179,
+              "Aguarda Voto em Comissão": 140,
               "Retirado(a)": 6,
+              "Rejeitado(a) em Comissão": 37,
+              "Prejudicado(a)": 2,
               "Não Admitida": 1
             }
           },
@@ -11587,22 +11611,2327 @@
           }
         ],
         "src": {
-          "source": "ar-oe-alteracoes-2027:956b89687405",
+          "source": "ar-oe-alteracoes-2027:b9a445736139",
           "field": "PropostaDeAlteracao[] (GrupoParlamentar_Partido, Proponentes[].GP_Partido, Estado)",
           "rule": "Proponente = campo GrupoParlamentar_Partido, sem alterações. Uma proposta conjunta (ex.: \"PSD, CDS-PP\") conta uma vez, na linha conjunta. Quando o campo traz nomes de deputados em vez de um grupo, conta na linha \"Deputados do <partido>\", com o partido do campo Proponentes[].GP_Partido. Contagem pelo campo Estado, sem alterações. Aprovadas: Aprovado(a) em Comissão; Aprovado(a) por Unanimidade em Comissão; Aprovado(a) em Plenário; Aprovado(a) por Unanimidade em Plenário. Aprovadas em parte: Aprovado(a) Parcialmente em Comissão; Aprovado(a) Parcialmente em Plenário. Rejeitadas: Rejeitado(a) em Comissão; Rejeitado(a) em Plenário. Não votadas: Retirado(a); Não Admitida; Prejudicado(a). Ainda por votar: Entrada (via IPA); Admitida; Aguarda Voto em Comissão, ou sem estado no ficheiro. Qualquer outro estado conta em \"outro estado\", com o texto oficial. Ordem dos lugares no Parlamento (do maior grupo para o menor); linhas conjuntas e de deputados a seguir ao primeiro partido. Não é uma classificação."
         }
       },
       "approved": {
-        "value": [],
+        "value": [
+          {
+            "id": "26770",
+            "number": "1340C",
+            "title": "Artigo 38.º-A (Suplemento extraordinário das pensões)",
+            "about": "Suplemento extraordinário das pensões",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338315a5749774d7a45794e43316b5a4467784c545134593251744f444e68596930314e4446684e44597759544d334f5467756347526d&Fich=5eb03124-dd81-48cd-83ab-541a460a3798.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública",
+              "Trabalho, Segurança Social e Inclusão"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 38.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27203",
+            "number": "1751C",
+            "title": "N.º 1, N.º 5, Artigo 6.º",
+            "about": "Transferência de património edificado",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c597a4934596d55315a5330774d7a59314c5451774e544574596a646d4f4330774d324e6a4e6a45774d475a6b4d5441756347526d&Fich=ec28be5e-0365-4051-b7f8-03cc6100fd10.pdf&Inline=true",
+            "type": "Substituição",
+            "themes": [
+              "Reforma do Estado e Poder Local"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "N.º 1, Artigo 6.º",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              },
+              {
+                "date": "2026-11-18",
+                "what": "N.º 5, Artigo 6.º",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27211",
+            "number": "1759C",
+            "title": "N.º 8, Artigo 3.º",
+            "about": "Utilização condicionada das dotações orçamentais",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533830596d4a6a5a6d51354d5330774e4445334c545135597a5574595755774d7930354d7a426d4d5446684d446c694d6d55756347526d&Fich=4bbcfd91-0417-49c5-ae03-930f11a09b2e.pdf&Inline=true",
+            "type": "Substituição",
+            "themes": [
+              "Reforma do Estado e Poder Local"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "N.º 8, Artigo 3.º",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27605",
+            "number": "2130C",
+            "title": "Artigo 38.º-A (Alteração ao Decreto-Lei n.º 176/2003, de 2 de agosto)",
+            "about": "Alteração ao Decreto-Lei n.º 176/2003, de 2 de agosto",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338334e4451304d54646c5a6930345a5459354c5451305a574d74596a41794d69316959545134597a45794f5451344e6a55756347526d&Fich=744417ef-8e69-44ec-b022-ba48c1294865.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Trabalho, Segurança Social e Inclusão"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27651",
+            "number": "2176C",
+            "title": "N.º 3, Artigo 36.º",
+            "about": "Transferências orçamentais e atribuição de subsídios às entidades públicas reclassificadas",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794e574d32596a49325a43307a4d6a49794c54526d595749745957566a4e6931684d3259324e446c6c5a574d774d7a55756347526d&Fich=25c6b26d-3222-4fab-aec6-a3f649eec035.pdf&Inline=true",
+            "type": "Aditamento (Números e Alíneas)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27986",
+            "number": "2509C",
+            "title": "Artigo 38.º-A (Gozo de licença para assistência a filho com doença oncológica, em simultâneo com o outro progenitor)",
+            "about": "Gozo de licença para assistência a filho com doença oncológica, em simultâneo com o outro progenitor",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339684d7a6c6d5954566a4e69316b4e4451334c5451354e446b744f546b784e4330344d574979597a63314f5751325a474d756347526d&Fich=a39fa5c6-d447-4949-9914-81b2c759d6dc.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública",
+              "Trabalho, Segurança Social e Inclusão"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "28224",
+            "number": "2742C-1",
+            "title": "Artigo 6.º-A (Transferência da gestão dos imóveis rústicos para os Municípios)",
+            "about": "Transferência da gestão dos imóveis rústicos para os Municípios",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396a4e7a686d5a6a68694e79307a5a54566c4c5452685a545574596a67785a5330325a6a4d324e6d55354d574a694e5455756347526d&Fich=c78ff8b7-3e5e-4ae5-b81e-6f366e91bb55.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Reforma do Estado e Poder Local"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "28312",
+            "number": "2742C-2",
+            "title": "Artigo 6.º-B (Transferência para o Município da gestão do património imobiliário do Estado destinadas à habitação)",
+            "about": "Transferência para o Município da gestão do património imobiliário do Estado destinadas à habitação",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PSD, CDS-PP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533830595755784f54526c59793030597a677a4c5451335a6d55744f474e684d53316c596a4934596a67355a6a67774d6a6b756347526d&Fich=4ae194ec-4c83-47fe-8ca1-eb28b89f8029.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Reforma do Estado e Poder Local"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27085",
+            "number": "1636C",
+            "title": "Artigo 27.º-A (Majoração do financiamento da Universidade da Madeira)",
+            "about": "Majoração do financiamento da Universidade da Madeira",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "deputados:PSD",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338344d5759345a6d4e6b4e4330304e4441304c54526c4e574d744f5751794e6930314e5459354d5463775a6d4e6b595751756347526d&Fich=81f8fcd4-4404-4e5c-9d26-5569170fcdad.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência",
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 27.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "25972",
+            "number": "555C",
+            "title": "Artigo 15.º-A (Revisão dos contratos energéticos públicos)",
+            "about": "Revisão dos contratos energéticos públicos",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-03",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338314f5455344f446733595330795a54597a4c5451314e4745744f574d314e5330785a574d325a446c6b4d6a6b774e3259756347526d&Fich=5958887a-2e63-454a-9c55-1ec6d9d2907f.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia",
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 15.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26110",
+            "number": "693C",
+            "title": "Artigo 28.º-A (Transparência nas nomeações de dirigentes na Administração Pública)",
+            "about": "Transparência nas nomeações de dirigentes na Administração Pública",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-03",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338345a546c684e6a6b324d43316b4f5441784c545179597a4574595745785a4331694d6a5178596a677a4e7a55345a6a55756347526d&Fich=8e9a6960-d901-42c1-aa1d-b241b83758f5.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26383",
+            "number": "962C",
+            "title": "Artigo 14.º-A (Reforço do controlo e prevenção do duplo financiamento de apoios públicos)",
+            "about": "Reforço do controlo e prevenção do duplo financiamento de apoios públicos",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533879596d4e694d47526a597930784f4455304c54526b4f475574596d4a6d4d69307a4e6a466d5a6d566d5a6d4d794d6d49756347526d&Fich=2bcb0dcc-1854-4d8e-bbf2-361ffeffc22b.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 14.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "C"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "28084",
+            "number": "2607C",
+            "title": "Artigo 28.º-A (Recuperação do tempo de serviço dos funcionários públicos)",
+            "about": "Recuperação do tempo de serviço dos funcionários públicos",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396d5a6d4e6c596d49304f4330774d6a497a4c54526a4d574d7459546b344e5330354f474a6b596a4a6c5a544a6d4f5755756347526d&Fich=ffcebb48-0223-4c1c-a985-98bdb2ee2f9e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 28.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "28252",
+            "number": "2770C",
+            "title": "Artigo 34.º-A (Transmissão de espetáculos tauromáquicos pelo serviço público de televisão)",
+            "about": "Transmissão de espetáculos tauromáquicos pelo serviço público de televisão",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "CH",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338314f54426d5a444e6a4d693035597a566c4c545178595451744f574e685a4330795a54426c5a4459314f5464694f4441756347526d&Fich=590fd3c2-9c5e-41a4-9cad-2e0ed6597b80.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Cultura, Comunicação, Juventude e Desporto"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 34.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "C"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27329",
+            "number": "1867C",
+            "title": "N.º 6, N.º 7, N.º 8, N.º 9, N.º 10, N.º 11, Artigo 22.º",
+            "about": "Aplicação de regimes laborais especiais na saúde",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338305a44566c5a444a6c4f5330324e7a46694c54526c4f474574595463345a69307a4d7a517a4e6d497859574a6d5a4441756347526d&Fich=4d5ed2e9-671b-4e8a-a78f-33436b1abfd0.pdf&Inline=true",
+            "type": "Aditamento (Números e Alíneas)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "N.º 6, Artigo 22.º; N.º 7, Artigo 22.º; N.º 8, Artigo 22.º; N.º 9, Artigo 22.º; N.º 10, Artigo 22.º; N.º 11, Artigo 22.º",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27585",
+            "number": "2110C",
+            "title": "N.º 1, Artigo 29.º",
+            "about": "Entidades com autonomia administrativa que funcionam junto da Assembleia da República e da Presidência da República",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c4e5745775a57553259693030593255354c5452694e6d51744f546b345979316c4d7a45354d5451355a4442694d544d756347526d&Fich=e5a0ee6b-4ce9-4b6d-998c-e319149d0b13.pdf&Inline=true",
+            "type": "Substituição",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "N.º 1, Artigo 29.º",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27645",
+            "number": "2170C",
+            "title": "Artigo 11.º-A (Quantificação e classificação climática da despesa fiscal)",
+            "about": "Quantificação e classificação climática da despesa fiscal",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338334e4467314d4749344d7930324f5446694c545135596d59744f474d315953316d4d6d51324f5463334e475a684e5445756347526d&Fich=74850b83-691b-49bf-8c5a-f2d69774fa51.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 11.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27762",
+            "number": "2285C",
+            "title": "N.º 6, Artigo 24.º",
+            "about": "Vinculação dos trabalhadores contratados a termo colocados nas autarquias locais",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396d59546b77597a45354d5330355a6d5a6b4c5451324e7a5974595759324d5330785a544e6a4d57526a4d6d51305a6a67756347526d&Fich=fa90c191-9ffd-4676-af61-1e3c1dc2d4f8.pdf&Inline=true",
+            "type": "Aditamento (Números e Alíneas)",
+            "themes": [
+              "Reforma do Estado e Poder Local"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27764",
+            "number": "2287C",
+            "title": "Artigo 20.º-A (Novo acelerador do desenvolvimento das carreiras da Administração Pública)",
+            "about": "Novo acelerador do desenvolvimento das carreiras da Administração Pública",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PS",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338334e6a4a685a4446694e5330314d6a526c4c5451795a544d744f5451794d69307a4f54686a5a47526c4e574535595751756347526d&Fich=762ad1b5-524e-42e3-9422-398cdde5a9ad.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 20.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "25530",
+            "number": "123C",
+            "title": "Artigo 28.º-A - (Promoção da saúde mental e prevenção do suicídio nas forças e serviços de segurança)",
+            "about": "Promoção da saúde mental e prevenção do suicídio nas forças e serviços de segurança",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-10-30",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396d4d4745344f5467344d43316b4f4446694c5451354e4749744f5463354d6930344d5463795a4459794d446c6c4d446b756347526d&Fich=f0a89880-d81b-494b-9792-8172d6209e09.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 28.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "25531",
+            "number": "124C",
+            "title": "Artigo 28.º-A (Reforço do investimentos em infraestruturas e equipamentos das forças e serviços de segurança)",
+            "about": "Reforço do investimentos em infraestruturas e equipamentos das forças e serviços de segurança",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "L",
+            "date": "2026-10-30",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338785a6a426b4d324d794d6930314f4467314c54517a5a474d744f5455795a5331684f4745784d6a5a6d4e6a41784d6d55756347526d&Fich=1f0d3c22-5885-43dc-952e-a8a126f6012e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 28.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26264",
+            "number": "843C",
+            "title": "Artigo 22.º-A (Reforço das equipas comunitárias de cuidados paliativos)",
+            "about": "Reforço das equipas comunitárias de cuidados paliativos",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-04",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c596a637a5a6d517a4e4330344f57457a4c5451334d6d517459545a694f43316b5a544930593255774f474a6a4f4751756347526d&Fich=eb73fd34-89a3-472d-a6b8-de24ce08bc8d.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 22.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26327",
+            "number": "906C",
+            "title": "Artigo 29.º-A (Implementação e funcionamento do Mecanismo de Monitorização Independente dos Direitos Fundamentais)",
+            "about": "Implementação e funcionamento do Mecanismo de Monitorização Independente dos Direitos Fundamentais",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-04",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c4d7a5935596d55345a53316a4e5445314c5451354f5463744f544d7a5a43316a5a6a526b595745314d324e6d4e5749756347526d&Fich=e369be8e-c515-4997-933d-cf4daa53cf5b.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 29.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27102",
+            "number": "1653C",
+            "title": "Artigo 16.º-A (Estudo nacional sobre o acompanhamento clínico de crianças e jovens em processos de afirmação de género)",
+            "about": "Estudo nacional sobre o acompanhamento clínico de crianças e jovens em processos de afirmação de género",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153387759574a6a4e6a49354e533078595751784c5451305a4451744f4455784d69307a5a444d314e6a6c6a4f574e6d5a6d45756347526d&Fich=0abc6295-1ad1-44d4-8512-3d3569c9cffa.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 16.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "X"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27464",
+            "number": "1989C",
+            "title": "Artigo 22.º-A (Concretização do Rácio de 1 Psicólogo por 500 Alunos nas Escolas Públicas)",
+            "about": "Concretização do Rácio de 1 Psicólogo por 500 Alunos nas Escolas Públicas",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "L",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533831596a59784f5455344d533077595463354c54526c4d444d74596a68684d5330324e4445334d575930597a5a6d4d5455756347526d&Fich=5b619581-0a79-4e03-b8a1-64171f4c6f15.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência",
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 22.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "25553",
+            "number": "146C",
+            "title": "Artigo 27.º-A (Prazo para o pagamento de serviços remunerados aos profissionais da PSP e da GNR)",
+            "about": "Prazo para o pagamento de serviços remunerados aos profissionais da PSP e da GNR",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PCP",
+            "date": "2026-10-30",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f43395151533879596a59304e6a526c5969316a4d5455324c54517a597a45744f4446684d69316c5a6a59784f5751325a6d45794e474d756347526d&Fich=2b6464eb-c156-43c1-81a2-ef619d6fa24c.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 27.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "25556",
+            "number": "149C",
+            "title": "Artigo 27.º-A (Promoção da segurança e saúde no trabalho nas forças e serviços de segurança)",
+            "about": "Promoção da segurança e saúde no trabalho nas forças e serviços de segurança",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "PCP",
+            "date": "2026-10-30",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c5a4455344e7a6868597930785a6d526d4c54526b4d446774595446694f433035597a637a595749324d575268597a41756347526d&Fich=ed5878ac-1fdf-4d08-a1b8-9c73ab61dac0.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": []
+              }
+            ]
+          },
+          {
+            "id": "26172",
+            "number": "754C",
+            "title": "Artigo 20.º-A (Cumprimento do Acórdão do Tribunal Constitucional n.º 676/2025, de 16 de setembro)",
+            "about": "Cumprimento do Acórdão do Tribunal Constitucional n.º 676/2025, de 16 de setembro",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PCP",
+            "date": "2026-11-04",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338325a54566c4e44566a4d433078595445314c54517a4d5441744f5749794d7930355a4459335a6a4d304f574d344d6a45756347526d&Fich=6e5e45c0-1a15-4310-9b23-9d67f349c821.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27502",
+            "number": "2027C",
+            "title": "Artigo 38.º-A (Sistemas de indução magnética nos espaços públicos)",
+            "about": "Sistemas de indução magnética nos espaços públicos",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "PCP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794d6a59305932466a4e5331694d57566c4c5451334d3255744f574e695a6930304f4755794d32566d5a6d4a6a4d4749756347526d&Fich=2264cac5-b1ee-473e-9cbf-48e23effbc0b.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Trabalho, Segurança Social e Inclusão"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27959",
+            "number": "2482C",
+            "title": "Artigo 20.º-A (Contratação de psicólogos escolares)",
+            "about": "Contratação de psicólogos escolares",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PCP",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339694e7a51334e7a4e6d4d53316d4f4749344c54526d4d6d51744f5463355a4330304e6a56684d57517a4e57457a4e6a59756347526d&Fich=b74773f1-f8b8-4f2d-979d-465a1d35a366.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Educação e Ciência"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 20.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26108",
+            "number": "691C",
+            "title": "Artigo 22.º-A (Médicos dentistas no SNS)",
+            "about": "Médicos dentistas no SNS",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-03",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338314e4455794e544d794e43307a5a6d5a6c4c5452684e7a63744f4759354f5330354e44686c5a4446685a4749344d4441756347526d&Fich=54525324-3ffe-4a77-8f99-948ed1adb800.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Saúde"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26304",
+            "number": "883C",
+            "title": "Artigo 28.º-A (Vigilância e segurança das praias dentro e fora da época balnear)",
+            "about": "Vigilância e segurança das praias dentro e fora da época balnear",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-04",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338794d7a49784d6d59334d6930354e7a42684c54526a59546774595459354f4330354f4455334f44686a4f5441345a5449756347526d&Fich=23212f72-970a-4ca8-a698-985788c908e2.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Ambiente e Energia"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 28.º-A",
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "A"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26311",
+            "number": "890C",
+            "title": "Artigo 28.º-A (Melhoria das condições do Comando Regional dos Açores da PSP)",
+            "about": "Melhoria das condições do Comando Regional dos Açores da PSP",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-04",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338774d6a5a6d5a4749304e79316a4d446b334c5451794f475174595749325a43316a5a6a49774e7a6b314e7a5a685a6a4d756347526d&Fich=026fdb47-c097-428d-ab6d-cf2079576af3.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Assuntos Constitucionais, Direitos, Liberdades e Garantias"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 28.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "26542",
+            "number": "1112C",
+            "title": "Artigo 20.º-A (Mecanismo de progressão na Administração Pública)",
+            "about": "Mecanismo de progressão na Administração Pública",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-05",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339694d7a51784d7a63324d4330334d325a6c4c5452684f546b744f5745314f5330355a6a4535596a55325a6a64694d6a55756347526d&Fich=b3413760-73fe-4a99-9a59-9f19b56f7b25.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 20.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27576",
+            "number": "2101C",
+            "title": "Artigo 28.º-B (Correção das inversões remuneratórias nas carreiras especiais da Autoridade Tributária e Aduaneira)",
+            "about": "Correção das inversões remuneratórias nas carreiras especiais da Autoridade Tributária e Aduaneira",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338314e474a694f57466d4e69316d4d7a4d324c5451784e544174596a55784d5330775a6a4a694e544e6b5a5755785a6a41756347526d&Fich=54bb9af6-f336-4150-b511-0f2b53dee1f0.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Orçamento, Finanças e Administração Pública"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 28.º-B",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27746",
+            "number": "2269C",
+            "title": "Artigo 38.º-A (Reforço do apoio aos cuidadores informais)",
+            "about": "(Reforço do apoio aos cuidadores informais",
+            "state": "Aprovado(a) Parcialmente em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396a59546b775a54597a4f5330774e6a63774c54526d597a41744f5749314d79307a4e4441334e6a41304d7a63334e6a55756347526d&Fich=ca90e639-0670-4fc0-9b53-340760437765.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Trabalho, Segurança Social e Inclusão"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) Parcialmente em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "A"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "27749",
+            "number": "2272C",
+            "title": "Artigo 8.º-A (Programa nacional de eliminação de barreiras arquitetônicas)",
+            "about": "Programa nacional de eliminação de barreiras arquitetônicas",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "BE",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515338795a6d517a4f575668595330354d6d51304c5451325a6a55744f574d774d4331685a6a5a684e6d4a6b4d3245324d5749756347526d&Fich=2fd39eaa-92d4-46f5-9c00-af6a6bd3a61b.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Trabalho, Segurança Social e Inclusão"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 8.º-A",
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "25511",
+            "number": "104C",
+            "title": "Artigo 38.º-B (Financiamento das cantinas sociais)",
+            "about": "Financiamento das Cantinas Sociais",
+            "state": "Aprovado(a) em Comissão",
+            "proposer": "PAN",
+            "date": "2026-10-30",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f4339515153396c4e6d4e6d597a6b775953316b4d7a686c4c5451334d7a5574596a6c694e43316a597a4d354d6d4d355a6d51354f5755756347526d&Fich=e6cfc90a-d38e-4735-b9b4-cc392c9fd99e.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Trabalho, Segurança Social e Inclusão"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": null,
+                "result": "Aprovado(a) em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "C"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "28020",
+            "number": "2543C",
+            "title": "Artigo 8.º-A (Alargamento do Porta 65+ às vítimas de violência doméstica)",
+            "about": "Alargamento do Porta 65+ às vítimas de violência doméstica",
+            "state": "Aprovado(a) por Unanimidade em Comissão",
+            "proposer": "PAN",
+            "date": "2026-11-06",
+            "pdf": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793942556b356c6443397a6158526c63793959566b6c4a544556484c3039464c7a49774d6a63794d4449324d5441774f433951515339694d7a4179597a63304e6930794e4759784c54517a59544574596d597a4e53307759544978597a55774f5459334e6d49756347526d&Fich=b302c746-24f1-43a1-bf35-0a21c509676b.pdf&Inline=true",
+            "type": "Aditamento (Artigo PPL)",
+            "themes": [
+              "Infraestruturas, Mobilidade e Habitação"
+            ],
+            "votes": [
+              {
+                "date": "2026-11-18",
+                "what": "Artigo 8.º-A",
+                "result": "Aprovado(a) por Unanimidade em Comissão",
+                "positions": [
+                  {
+                    "code": "PSD",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CH",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PS",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "IL",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "L",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PCP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "CDS-PP",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "BE",
+                    "vote": "F"
+                  },
+                  {
+                    "code": "PAN",
+                    "vote": "F"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
         "src": {
-          "source": "ar-oe-alteracoes-2027:956b89687405",
+          "source": "ar-oe-alteracoes-2027:b9a445736139",
           "field": "PropostaDeAlteracao[] (ID, Numero, Titulo, Iniciativas_Artigos[].Titulo, Estado, Tipo, Data, Ficheiro, Tema, Requerimentos[], Votacoes[])",
           "rule": "Propostas aprovadas ou aprovadas em parte (ver as listas de estados), pela ordem dos proponentes e do número. Título, estado e tipo oficiais, sem alterações; Data = data da proposta. Tipo = campo Tipo, sem alterações (Aditamento, Substituição, Eliminação…, como o Parlamento os escreve). Votos de cada proposta, do campo Votacoes[].GruposParlamentares (GrupoParlamentar e Voto, lado a lado), sem alterações: cada votação como o Parlamento a publica (uma proposta votada por partes tem uma votação por parte, nunca juntas), com a data, o que foi votado (Descricoes, SubDescricao ou DiplomasTerceirosouPropostasDeLeiMapas) e o resultado (ResultadoCompleto). O nome do grupo passa a sigla pelo nome em parties.json (sem contar maiúsculas nem acentos); um deputado escrito \"Nome(SIGLA)\" fica com o nome e a sigla. Pela ordem dos lugares. Tema = campo Tema, separado por \";\", sem alterações. Uma proposta sem nenhuma votação no ficheiro (campo Votacoes vazio) aparece sem posições, com o seu estado oficial, que diz porquê (ex.: Retirado(a), Não Admitida, Prejudicado(a)). Pedidos de avocação = campo Requerimentos[].Requerimento (Data, Titulo, Observacoes, Ficheiro), sem alterações. «Aprovado» / «não aprovado» = o campo Aprovado (True / False), sem mais leitura: um pedido substituído ou retirado também tem False."
         }
       },
       "others": {
         "file": "orcamento-alteracoes/2027.json",
-        "count": 2918
+        "count": 2880
       }
     }
   ]
