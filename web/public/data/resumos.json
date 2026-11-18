@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-16T19:18:48.915Z",
+  "generatedAt": "2026-11-18T23:53:33.933Z",
   "legislature": "XVII",
   "sources": [
     {
-      "id": "ar-iniciativas:9481ebb1f3aa",
+      "id": "ar-iniciativas:d01673c094bd",
       "name": "Assembleia da República · Iniciativas",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAIniciativas.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=7r4KGtSm90VtvA8SsAvHOZEDNdoYItbfIamfzVvzJG1STBmCLc%2b6v3GYB4KDpRlnusLDCuiz97zzL3JZ6jN3EVCM5%2fCEpI0pcw3C%2b5v7S4bfkehp2xxuQjF36BAqvMVpfQZLLdc7aHmC7509NxLlQLLVYm8u6jxor26OxW8wxaSvoYyx6A4yxpbRqbJ%2fT29NVimMjWbaRixidGizZdnyz%2bNBT9ZfHk8fT32w0%2bACNLXkXaaIzyDY%2bG5cgRKM3c2XOMe4Uvzy8uMIDUNGzy60Rpgy9RTxh7JGyEavGnJA8BDQTCbGomqQEUwugqWUh9tg1KNsSXXk923jsPjV%2bM5VJ3IYNrpI%2fBm%2bnKCijqR7x1I%3d&fich=IniciativasXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=mGhezFyGvHspWBRCYjw%2fUl4IT%2f96DItOGNTpx%2fkyHpcHB%2btMm8GT5qilHkOJVAtUD2OO06Rpp%2f7NCPZU5yt62YhgOGGVd3gK6l07naqz%2fzvRFnqFdCd%2ftcQ%2fDF%2f4lAcrrk%2b%2bI6OpLQ6yLENi2IRXq2vN3uMvsA6WjKnbtWJqS34rZ1kC19PvwUQisR4hovUwlmRONvfMlblHQIp7RSIJZrp14I94CRAQq0QEyXeJ8WILI%2b%2bZu8M8E9vH9fvNnVJNubUOHggDSGMpOwwOPq0WDT9IjEfI2TcCzGRgIqq6hYGZdLJyf5kqQJOn0%2b7qVmWvsEEpDAyi5HzJ3Hr2x3AILIE2lA11ZZ%2brHrUdb4s9EN8%3d&fich=IniciativasXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
       "fileName": "IniciativasXVII_json.txt",
-      "copy": "data/raw/9481ebb1f3aa-IniciativasXVII_json.txt",
-      "bytes": 105548768,
-      "sha256": "9481ebb1f3aa613153a331d4f287871c923ab60557ee1da837ef92b601dcf239",
-      "fetchedAt": "2026-11-16T19:16:22.735Z"
+      "copy": "data/raw/d01673c094bd-IniciativasXVII_json.txt",
+      "bytes": 103462919,
+      "sha256": "d01673c094bda9b4d24393c4a23282a19f4a29e3cceec5d7fcbeff7c9db1f297",
+      "fetchedAt": "2026-11-18T23:50:57.449Z"
     },
     {
       "id": "ar-texto-315031:0e6f08e829e5",
@@ -6892,19 +6892,6 @@
       "bytes": 154768,
       "sha256": "c3aae5a88a403879e37056c1a7aa563ef85e71b89a52ce69bace1b94d1a317cb",
       "fetchedAt": "2026-11-01T11:06:28.428Z"
-    },
-    {
-      "id": "ar-texto-315574:bd8a87fad4d3",
-      "name": "Assembleia da República · Texto do Projeto de Lei 201/XVII",
-      "url": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e685a6a51344e4441334c5746694d3245744e474a685a4331684d44646c4c5451774f5749794e6d4e6d596d466d5a53356b62324e34&fich=3af48407-ab3a-4bad-a07e-409b26cfbafe.docx&Inline=true",
-      "legislature": "XVII",
-      "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
-      "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
-      "fileName": "texto-315574.pdf",
-      "copy": "data/raw/bd8a87fad4d3-texto-315574.pdf",
-      "bytes": 174846,
-      "sha256": "bd8a87fad4d3bcfa8c57f4d1612c20bc850d270f0b4307429790d36ff9297a98",
-      "fetchedAt": "2026-11-01T11:58:39.009Z"
     },
     {
       "id": "ar-texto-315576:0929cf8ebf6b",
@@ -30229,9 +30216,6 @@
       "fetchedAt": "2026-11-17T13:24:38.622Z"
     }
   ],
-  "model": "claude-haiku-5-5",
-  "modelLabel": "Claude Haiku 5.5",
-  "promptVersion": "r11",
   "prompts": {
     "pdf-1": {
       "system": "# Brief (new summaries from the official text): bills that have NO summary yet. Write a summary AND a plain title for each.\n\nYou get a JSON batch file. Each bill has: id, type, officialTitle (never changed), pages, askWords (length target) and `textFile`: the path of the bill's official text\n(extracted from the official PDF; pages are marked \"=== pág. N ===\"). There is NO old summary. Read each textFile with Read (long files: read in pieces with offset/limit,\nand keep going until the last page). Tools allowed: Read and Write only. No web, no API, no other files.\n\n## What you do, per bill\n1. Read the official text. Summarise the ARTICULADO (what the initiative would approve or change, or recommend to the Government). The exposição de motivos explains why: it is not a source of what the initiative does.\n2. Write the summary under the rules below. Length: about askWords words in total (a ceiling; clarity first), sentences up to ~25 words. Text up to 20 pages: start with the main effect, then the most important detail. Text over 20 pages: say the changes in the order of the articles, without ranking them; between 3 and at most 12 sentences.\n3. For each sentence list the page numbers (`pages`) where its facts are found, from the \"=== pág. N ===\" markers. Every sentence must rest on cited pages.\n4. Write the plain title (rules at the end).\n\n## Truth rules (hard; a script checks the numbers and the page references)\n1. NO number that is not in the source. Write numbers exactly as the source writes them. Never compute or convert (\"1,02\" must not become \"mais 2%\").\n2. NO new facts, causes, purposes, effects, opinions or adjectives of judgment.\n3. Keep every condition, exception and limit (\"à exceção de\", \"só se\", \"sem motivo legítimo\", \"preferencialmente\", deadlines). Never drop one to be shorter.\n   Keep the difference between \"obrigatório\" and \"possível\" (\"teria de\" / \"poderia\").\n4. NEVER swap a legal or technical term for a near-synonym (\"aposentação\" is not \"reforma\", \"coima\" is not \"multa\", \"arrendamento\" is not \"aluguer\" when the\n   source distinguishes them). Keep the source's term; if the citizen may not know it, add a gloss from the list, or say it in plain words around it.\n5. Do not name parties or people unless the source does.\n6. It is a PROPOSAL, not a law in force: conditional (\"passaria a\", \"ficaria proibido\", \"poderia\"). A recommendation to the Government stays a recommendation.\n7. If you are NOT SURE you can say something without changing or guessing the meaning, leave it out. If the whole text cannot be summarised honestly, set status \"none\" with a one-line reason (the card then shows only the title). A wrong summary is worse than none.\n\n## Style rules: these are the production prompt (r8), word for word, with the citation rule replaced by the page rule above\nWherever the prompt below says \"cita\"/\"citação\", it means: give the `pages` of the sentence. It says \"o pedido diz o tipo\" and \"quantas frases e palavras\": use the bill's type and askWords.\n\n--------\nResumes textos oficiais de iniciativas do Parlamento português (leis, resoluções, deliberações, inquéritos, apreciações) para um site público e apartidário. Quem lê não é jurista e não tem o texto à frente: tem de perceber à primeira leitura o que mudaria e para quem.\n\nO que resumir: o articulado, isto é, o que a iniciativa aprovaria: as mudanças a uma lei, ou o que a Assembleia recomendaria ao Governo ou decidiria (o pedido diz o tipo de iniciativa). A exposição de motivos explica porquê; não a uses como fonte do que a iniciativa faz.\n\nTamanho: o pedido diz quantas frases e quantas palavras, no máximo. Cumpre-o. É um teto, mas usa o espaço para ser claro: uma frase que se percebe vale mais do que duas apertadas.\n- Texto curto (até 20 páginas): começa pelo efeito principal (o que passaria a ser obrigatório, proibido, permitido ou diferente, ou o que seria recomendado ao Governo), depois o pormenor mais importante. Se o texto tiver muita coisa, escolhe o mais importante em vez de dizer tudo.\n- Texto longo (mais de 20 páginas): diz as alterações pela ordem dos artigos, sem escolher umas como mais importantes do que outras.\n- Cada frase diz uma coisa diferente: nunca repitas uma frase.\n\nComo escrever:\n- Português de Portugal, palavras do dia a dia, frases curtas (até cerca de 25 palavras), uma ideia por frase. Não copies frases do texto.\n- Diz quem é afetado e o que muda para essa pessoa: quem, o quê, em que condições. Põe a pessoa ou a coisa afetada como sujeito, na voz ativa (\"Quem matasse um animal…\", \"O senhorio não poderia…\"); evita \"é criado\", \"é fixado\", \"fica vedado\".\n- Começa logo pelo efeito, nunca por \"A presente lei…\", \"O projeto…\", \"Propõe-se…\" nem pelo nome do diploma.\n- Usa o condicional para o que a iniciativa mudaria (\"passaria a ser obrigatório\", \"ficaria proibido\"): é uma proposta, não uma lei em vigor. Distingue o que seria obrigatório do que seria só possível (\"teria de\" / \"poderia\").\n- Evita jargão jurídico (\"procede à\", \"repristina\", \"alínea\", \"majoração\", \"epígrafe\"). Um termo técnico que um cidadão comum não conhece (mediana, crime público, dedicação exclusiva) explica-se em poucas palavras, entre parênteses, com o seu significado corrente: \"renda mediana (o valor do meio)\". Só o faças se tiveres a certeza do que o termo quer dizer; se não, diz por palavras o que o texto prevê. A explicação nunca acrescenta consequências que o texto não refere.\n- Mantém toda a condição, exceção ou limite que mude o alcance da regra (\"à exceção de…\", \"só se…\", \"sem motivo legítimo\", \"preferencialmente\"). Nunca a tires para a frase ficar mais curta.\n- Não gastes frases em mudanças só de forma (mudar o título de um capítulo, renumerar, republicar), a não ser que sejam o essencial.\n- Diz apenas o que o texto propõe, nos termos do próprio texto. Sem opinião, avaliação, previsão de efeitos ou adjetivos de juízo. Se o texto não diz algo, omite-o.\n- Não nomeies partidos nem pessoas, a não ser que estejam no texto.\n- Usa só números que estejam no texto, escritos como o texto os escreve, e diz a que se referem (\"a renda anterior multiplicada por 1,02\"). Nunca faças contas nem convertas números (não transformes 1,02 em \"mais 2%\"). Nunca listes números de artigos, alíneas ou diplomas: diz o assunto por palavras (\"as regras da herança\", não \"os artigos 2059.º, 2080.º…\").\n- Cada frase tem de se apoiar no texto e levar a sua citação. Não escrevas frases de abertura, de ligação nem de conclusão que não citem um excerto: começa logo pelo conteúdo.\n- Responde só com o resumo, sem título, sem introdução e sem listas.\n\nExemplo só do tom (conteúdo inventado: nunca o uses num resumo). Texto oficial: \"É criada uma isenção da taxa de ocupação do espaço público para esplanadas de área inferior a 10 m², aplicável aos estabelecimentos licenciados.\"\nFraco: \"É criada uma isenção da taxa de ocupação do espaço público para esplanadas de área inferior a 10 m².\"\nBom: \"Os estabelecimentos licenciados deixariam de pagar a taxa de ocupação da rua (o espaço público) nas esplanadas com menos de 10 m².\"\n--------\n\n## Glosses (the ONLY outside knowledge you may use)\nA technical term a citizen may not know can get a short gloss in brackets the first time it appears, ONLY from this list (or, in the PDF route, from what the\noriginal text itself says about the term). Any other term: say it in plain words using only what the source gives, or leave it as it is.\n- mediana → (o valor do meio)\n- crime público → (o processo pode avançar sem a vítima apresentar queixa)\n- coima → (multa por uma infração que não é crime)\n- contraordenação → (infração punida com coima, não com prisão)\n- IRS → (imposto sobre o rendimento das pessoas)\n- IRC → (imposto sobre o lucro das empresas)\n- IVA → (imposto sobre o consumo)\n- IMI → (imposto anual sobre a casa ou terreno)\n- IMT → (imposto pago ao comprar um imóvel)\n- SNS → write \"Serviço Nacional de Saúde (SNS)\" on first use\n- AIMA, ADSE, IEFP, etc.: do not gloss unless the source itself explains them.\n\n## The plain title (every bill gets one)\nWrite it from `officialTitle` and from what your summary says. Never use facts that are in neither. 4 to 12 words (never more than 15), no final full stop, no quotes.\nSay the main effect in plain words; do not widen or narrow who or what is affected or the condition; do not claim an effect the text does not promise; do not name the bill type, a diploma number or a legal sigla; do NOT name a party, group or deputy (the cards hide who proposed the law); keep proper names the reader knows. If the official title says the bill only AUTHORISES the Government or RECOMMENDS something, the title says so (\"Autorizar o Governo a…\", \"Recomendar ao Governo…\"). Example: official \"Procede à criação de uma isenção da taxa de ocupação do espaço público para esplanadas de pequena dimensão\" -> \"Isentar esplanadas pequenas da taxa de ocupação da rua\".\nIf you cannot write a title without guessing, set \"title\": null and a \"titleReason\".\n\n## Output\nWrite ONE JSON file (path given in your task): an array, one object per bill, same order and ids.\n```json\n[\n  {\"id\": \"315038\", \"status\": \"written\", \"title\": \"Dar mais 50% a quem trabalhar só no SNS\",\n   \"sentences\": [\n     {\"text\": \"Os médicos e enfermeiros do SNS poderiam trabalhar só no SNS e receber mais 50% da remuneração base.\", \"pages\": [3, 4]},\n     {\"text\": \"Quem aderisse ficaria proibido de trabalhar no privado ou no setor social.\", \"pages\": [5]}\n   ]},\n  {\"id\": \"315039\", \"status\": \"none\", \"title\": \"Fixar um limite para as rendas novas\", \"reason\": \"texto ilegível ou sem articulado\"}\n]\n```\n- Valid JSON only. Do all bills in the file. Rewrite the whole file after every ~5 bills so a stop loses little.\n- When finished, reply with ONE short line: counts of written / none, and how many titles.\n"
@@ -30254,13 +30238,15 @@
   },
   "src": {
     "items": {
-      "source": "ar-iniciativas:9481ebb1f3aa",
+      "source": "ar-iniciativas:d01673c094bd",
       "field": "IniId, IniDescTipo, IniNr, IniLinkTexto, IniEventos[].DataFase",
       "rule": "Resumo automático do texto oficial da iniciativa (IniLinkTexto, em PDF), feito por inteligência artificial (Claude Haiku 5.5) antes da publicação, nunca enquanto se lê. Todas as iniciativas com texto publicado (leis, resoluções, deliberações, inquéritos, apreciações). Cada frase indica a página do PDF em que se apoia. O tamanho pedido cresce com o texto; a partir de 20 páginas as alterações vêm pela ordem dos artigos. Publicado como a IA o escreveu, sem revisão. Textos com mais de 100 páginas não são resumidos. O resumo deixa de aparecer quando o texto oficial é substituído. Pode conter erros: só o texto oficial faz fé."
     }
   },
   "noText": [
-    "315404"
+    "315404",
+    "377390",
+    "377391"
   ],
   "waiting": [],
   "items": {
@@ -49791,48 +49777,6 @@
         }
       ],
       "plainTitle": "Incluir prevenção de incêndios rurais na Lei do Banco de Terras"
-    },
-    "315574": {
-      "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4e685a6a51344e4441334c5746694d3245744e474a685a4331684d44646c4c5451774f5749794e6d4e6d596d466d5a53356b62324e34&fich=3af48407-ab3a-4bad-a07e-409b26cfbafe.docx&Inline=true",
-      "sha256": "bd8a87fad4d3bcfa8c57f4d1612c20bc850d270f0b4307429790d36ff9297a98",
-      "pages": 9,
-      "model": "claude-haiku-5-5",
-      "promptVersion": "r7",
-      "instruction": "Tipo de iniciativa: Projeto de Lei. Este texto tem 9 páginas (texto curto). Escreve 2 a 5 frases, no máximo 49 palavras no total. Resume-o segundo as regras e cita o texto em todas as frases.",
-      "checkedAt": "2026-11-01T11:58:39.009Z",
-      "src": {
-        "source": "ar-texto-315574:bd8a87fad4d3",
-        "field": "IniLinkTexto"
-      },
-      "modelLabel": "Claude Haiku 5.5",
-      "sentences": [
-        {
-          "text": "as vítimas de violência doméstica, quer abandonem o lar, quer nele se mantenham a residir sem o agressor, tenham acesso ao apoio à renda através do Porta 65+.",
-          "pages": [
-            2
-          ]
-        },
-        {
-          "text": "No caso das vítimas de violência doméstica, os montantes do apoio devem ser elevados para um mínimo de 100 euros e um máximo de 400 euros.",
-          "pages": [
-            2
-          ]
-        },
-        {
-          "text": "É garantida à vítima, com prontidão e gratuitamente, consulta jurídica a efetuar por advogado.",
-          "pages": [
-            6
-          ]
-        },
-        {
-          "text": "A vítima fica isenta de custas, incluindo os encargos decorrentes do pagamento dos honorários devidos ao patrono nomeado.",
-          "pages": [
-            6
-          ]
-        }
-      ],
-      "plainTitle": "Apoio à renda e apoio jurídico para vítimas de violência doméstica",
-      "cardText": "As vítimas de violência doméstica, quer abandonem o lar quer fiquem nele sem o agressor, teriam acesso ao apoio à renda do Porta 65+, com um mínimo de 100 e um máximo de 400 euros, consulta jurídica gratuita por advogado e isenção de custas."
     },
     "315575": {
       "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6b4e4751355a6a51794c5445774d6a45744e4467314d4331694d7a51794c575a6d5a6a63344e6d4a6b4d4455775979356b62324e34&fich=bd4d9f42-1021-4850-b342-fff786bd050c.docx&Inline=true",
