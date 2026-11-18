@@ -1,6 +1,6 @@
 # O teu percurso: from 3 to 8
 
-> **Written 17-11-2026, nothing built.** Owner's verdict on today's build: "cool idea, poor execution, 3 of 10", and
+> **Built 17-18-11-2026 on branch `percurso-8`** (acts 1 as topics, 2 «O que prometem», 6 board «A tua mesa», 8 «O teu dia», a scene per act, hemicycle backs, «E se…»; see docs/funcionalidades.md 1.48). Deviations from the text below, by the owner's decisions: topics are locked after act 1 (§4 «Temas» row dropped); the practice ballot moved to act 8. Left: the owner's playtest and play-time measurement. Original header: **Written 17-11-2026, nothing built.** Owner's verdict on today's build: "cool idea, poor execution, 3 of 10", and
 > «O que defendem os partidos» "HAS to be in it". This plan builds on §9 of
 > [plano-mascaras-fora.md](plano-mascaras-fora.md) (the six acts, the map, the two truths, which is built) and
 > changes what §9 does not cover: what the reader can **control**, the **programmes** as evidence, and **less
