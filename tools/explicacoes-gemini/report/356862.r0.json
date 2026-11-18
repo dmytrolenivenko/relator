@@ -1,0 +1,30 @@
+{
+ "id": "356862",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of oQueMudaria."
+  },
+  {
+   "article": "Resolução - 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of oQueMudaria."
+  },
+  {
+   "article": "Resolução - 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear explanation of a parliamentary resolution recommending measures for the Banco de Gorringe.",
+  "Accurate representation of the three points in the recommendation.",
+  "Concise card text summarizing the recommendation."
+ ]
+}

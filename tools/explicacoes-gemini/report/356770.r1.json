@@ -1,0 +1,36 @@
+{
+ "id": "356770",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - n.º 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the first point of oQueMudaria"
+  },
+  {
+   "article": "Resolução - n.º 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the second point of oQueMudaria"
+  },
+  {
+   "article": "Resolução - n.º 3",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the third point of oQueMudaria"
+  },
+  {
+   "article": "Resolução - n.º 4",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Covered by the fourth point of oQueMudaria"
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendation nature of the resolution without stating it as an obligation on the Government.",
+  "Clear and practical 'naPratica' section respecting the rules.",
+  "Card text starts with the main action and respects the length limit."
+ ]
+}
