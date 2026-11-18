@@ -1,0 +1,29 @@
+{
+ "id": "356915",
+ "hoje": "Segundo o texto, o Código do Trabalho está ultrapassado. O texto só mostra o que muda («[...]» é o resto), por isso não diz como é hoje.",
+ "oQueMudaria": [
+  "Parentalidade e luto: licença parental inicial de até 270 dias (100% até 180 dias, 80% nos 90 seguintes) até aos 545 dias de vida, partilhável depois das licenças exclusivas; 60 dias seguidos obrigatórios para a mãe e para o pai; mais 30 dias por gémeo. Luto por filho: até 90 dias cada um; luto gestacional: 5 dias. Avós: até 120 dias cada um, nos primeiros 6 anos do neto.",
+  "Horários: banco de horas por acordo (até mais 2 horas por dia, 50 por semana e 150 por ano; aviso de 3 dias úteis; saldo por acertar em 3 meses pago com mais 20%); isenção de horário para fusos diferentes; descanso ao domingo uma vez em cada 4 semanas; o horário necessário a pais com sentença de responsabilidades parentais não poderia ser recusado.",
+  "Turnos e teletrabalho: turnos rotativos com mais 15% (dois turnos) ou 20% (três) e exames anuais a partir do 5.º ano; teletrabalho com despesas necessárias pagas, até 5 dias noutro local e exames de saúde anuais; até 3 dias por ano, por animal de companhia, em emergência.",
+  "Inteligência artificial e vigilância: nenhuma decisão de avaliação, carreira ou castigo só ou sobretudo por inteligência artificial, e o recrutamento diria quando a usa; vigilância à distância com avaliação de impacto e parecer da comissão de trabalhadores (favorável em 10 dias).",
+  "Transparência salarial: anúncios com remuneração base anual e benefícios; informação salarial pedida por escrito, com resposta em 60 dias; micro, pequenas e médias empresas isentas; recibo com mais elementos.",
+  "Empresas e contratos: formação de 20 a 50 horas por ano, segundo o tamanho; micro e pequenas empresas poderiam pedir ao tribunal que excluísse a reintegração (indemnização acrescida nas pequenas); 12 ou 8 meses sem serviços externos depois de despedimento coletivo; contrato a termo para desempregados de longa duração, reformados e ex-reclusos; período experimental reduzido após estágio de 90 dias."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores e os empregadores, em especial pais, avós, quem trabalha por turnos ou em teletrabalho, e as pequenas empresas.",
+ "porque": "Quem propõe diz que é preciso modernizar o Código do Trabalho: flexibilidade, natalidade, produtividade, igualdade salarial e limites à inteligência artificial.",
+ "quando": "Valeria desde 1 de janeiro de 2027. Anúncios, informação salarial, deveres do empregador e recibo valeriam 60 dias depois da entrada em vigor. Pedidos até 31 de dezembro de 2026 seguiriam as regras anteriores.",
+ "oQueOTextoNaoDiz": "O texto não mostra o que não muda, por isso não diz, por exemplo, o que muda nas férias, nem quanto custariam as licenças. Tem erros de redação (artigos 218.º-A, 208.º-C e 24.º-A).",
+ "cardText": "Um projeto de lei mudaria o Código do Trabalho: licença parental de até 270 dias, luto por filho, licença dos avós, banco de horas por acordo, transparência salarial e limites à inteligência artificial. Valeria desde 2027.",
+ "duvidas": [
+  "Texto original: o artigo 218.º-A, n.º 1, repete o texto das despesas de teletrabalho (art. 166.º, n.º 5) em vez de definir a isenção de horário por flexibilidade.",
+  "Texto original: o artigo 208.º-C tem dois n.º 6; o artigo 24.º-A salta o n.º 3.",
+  "Texto original: o artigo 238.º aparece com 22 dias úteis de férias; não é claro se é alteração ou texto atual."
+ ],
+ "revisao": {
+  "em": "2026-11-18",
+  "por": "Claude (Sonnet)",
+  "origem": "Sem rascunho: a escrita automática falhou três vezes (texto de 47 páginas).",
+  "alteracoes": "Escrito do texto original completo (47 páginas): parentalidade, luto, avós, banco de horas, turnos, teletrabalho, IA, vigilância, transparência salarial, empresas por dimensão, entrada em vigor; erros de redação do original assinalados. Cortado ao limite de palavras (fundo e repetição), sem tirar regras: seis pontos (agrupados) para caber no limite de 6 itens e 450 palavras. Cortado ao limite de palavras (fundo e repetição), sem tirar regras: seis pontos mais curtos, para caber nos 450 palavras.",
+  "fonte": "lida"
+ }
+}

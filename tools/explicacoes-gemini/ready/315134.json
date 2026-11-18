@@ -10,7 +10,7 @@
   "Os profissionais atuais passariam para as novas categorias: para Especialista, por concurso entre os atuais assistentes técnicos com classificação não inferior a Bom; para Coordenador, entre os atuais coordenadores técnicos ou por concurso, quando houvesse vaga."
  ],
  "quemSeriaAfetado": "Os profissionais administrativos do Serviço Nacional de Saúde (incluindo as unidades locais de saúde e os hospitais) e os organismos do Ministério da Saúde.",
- "porque": "Quem propõe diz que as funções administrativas ficaram mais complexas e que estar na carreira de Assistente Técnico deixa estes profissionais sem o reconhecimento devido, o que prejudica o serviço prestado ao utente.",
+ "porque": "Quem propõe diz que as funções administrativas ficaram mais complexas e que a carreira de Assistente Técnico lhes tira o reconhecimento devido.",
  "quando": "A lei entraria em vigor com a entrada em vigor do próximo Orçamento do Estado, prevendo-se um período de transição de 12 meses para a adaptação dos atuais profissionais.",
  "oQueOTextoNaoDiz": "O texto não diz qual é o salário mínimo nacional usado para calcular os salários, nem os critérios completos do concurso de transição. Além disso, o artigo da transição fala em profissionais da «carreira de assistente operacional», mas depois refere assistentes técnicos e coordenadores técnicos. Parece um lapso do texto.",
  "cardText": "Seria criada a carreira de Técnico Secretário Clínico no SNS, com formação exigida, três níveis, salários próprios e regras de progressão.",
@@ -21,7 +21,7 @@
   "em": "2026-11-17",
   "por": "Claude (Sonnet)",
   "origem": "O artigo 14.º do original fala em «assistente operacional», mas o resto do texto fala em assistentes técnicos e coordenadores técnicos.",
-  "alteracoes": "Passagem conferida; dúvida passada para «O que o texto não diz». 2.ª passagem: «Orçamento subsequente», «titularidade histórica» e termos das pensões/TVDE em linguagem comum. 2.ª ronda (verificação completa da linguagem): reescritos hoje, quemSeriaAfetado, porque, cardText.",
+  "alteracoes": "Passagem conferida; dúvida passada para «O que o texto não diz». 2.ª passagem: «Orçamento subsequente», «titularidade histórica» e termos das pensões/TVDE em linguagem comum. 2.ª ronda (verificação completa da linguagem): reescritos hoje, quemSeriaAfetado, porque, cardText. Cortado ao limite de palavras (fundo e repetição), sem tirar regras: porque.",
   "fonte": "parcial"
  }
 }

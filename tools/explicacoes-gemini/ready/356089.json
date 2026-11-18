@@ -10,15 +10,15 @@
   "Haveria ainda outras alterações menores, sobre o processamento pelas companhias aéreas, as viagens só de ida, os pedidos de empresas e o reencaminhamento ou reembolso quando há cancelamento."
  ],
  "quemSeriaAfetado": "Os residentes e estudantes dos Açores e da Madeira, as companhias aéreas e as entidades que tratam dos pagamentos.",
- "porque": "Quem propõe diz que o modelo atual funciona como um filtro silencioso que deixa de fora quem não tem dinheiro à mão, contraria a ideia constitucional de continuidade territorial e põe um custo privado nas famílias.",
+ "porque": "Quem propõe diz que o modelo atual deixa de fora quem não tem dinheiro à mão, contraria a continuidade territorial prevista na Constituição e põe o custo nas famílias.",
  "quando": "A lei entraria em vigor no dia seguinte ao da sua publicação.",
- "oQueOTextoNaoDiz": "O texto não diz como os novos limites de pagamento na compra funcionariam na prática, em comparação com o reembolso posterior que existe hoje.",
+ "oQueOTextoNaoDiz": "O texto não diz como os novos limites de pagamento na compra funcionariam na prática face ao reembolso posterior de hoje.",
  "cardText": "Nos voos entre o continente e as regiões autónomas, o passageiro pagaria na compra no máximo 79 ou 119 euros (residentes) e 59 ou 89 euros (estudantes), em vez de pagar tudo e pedir reembolso depois.",
  "revisao": {
   "em": "2026-11-17",
   "por": "Claude (Sonnet)",
   "origem": "Linguagem próxima do texto legal em várias secções.",
-  "alteracoes": "Só linguagem. 2.ª ronda (verificação completa da linguagem): reescritos hoje, quemSeriaAfetado, porque, oQueOTextoNaoDiz, cardText.",
+  "alteracoes": "Só linguagem. 2.ª ronda (verificação completa da linguagem): reescritos hoje, quemSeriaAfetado, porque, oQueOTextoNaoDiz, cardText. Cortado ao limite de palavras (fundo e repetição), sem tirar regras: porque e o que o texto não diz.",
   "fonte": "nao"
  }
 }
