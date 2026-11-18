@@ -1,0 +1,112 @@
+/*
+ * «O que prometem», act 2 of «O teu percurso» (docs/ToDo/plano-percurso-8.md), and the topic picking of act 1 that feeds it: the reader
+ * picks up to four topics, and for each one every candidacy's programme says one thing, word for word with its page, with the party
+ * hidden; the reader taps the ones they would sign.
+ * Pure functions, no DOM and no clock; types only (tools/test/lib/ts.mjs). The data is web/public/programas/defendem.json.
+ * Silence is never a position: a candidacy with nothing on a topic shows an empty bubble and is not measured on it.
+ */
+import type { Share } from './dossier';
+
+export interface DefEntry { i: string; p: string; t: string[]; q: string; g: number; a?: string[] }
+export interface DefTopic { id: string; label: string }
+export interface DefTheme { key: string; label: string; topics: DefTopic[] }
+export interface DefFile { themes: DefTheme[]; entries: DefEntry[] }
+export interface Quote { id: string; q: string; page: number }
+/** One screen of the act: a topic, and for every candidacy its quote or null (it wrote nothing quotable on it). */
+export interface Round { topic: DefTopic; theme: string; quotes: Record<string, Quote | null> }
+
+/** How many topics the reader picks (and the act plays), and how many candidacies must have something to say on one for it to be played at all. */
+export const N_ROUNDS = 4, MIN_SPEAKERS = 4;
+
+const FIRST_WORDS = /^(Estes|Estas|Esta medida|Os mesmos|Para isso|Neste sentido)/;
+/** A quote that stands alone: one whole sentence of 9 to 24 words, no PDF hyphen, no link, not leaning on the paragraph before it. */
+export function quotable(q: string): boolean {
+  const n = q.trim().split(/\s+/).length;
+  return /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(q) && !FIRST_WORDS.test(q) && !/\w- \w/.test(q) && !/\bhttps?:/.test(q) && n >= 9 && n <= 24;
+}
+
+/** A small deterministic hash, so a journey can be replayed and tested. */
+function hash(s: string, seed: number): number {
+  let h = (seed ^ 0x811C9DC5) >>> 0;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h;
+}
+
+/** The quote of every candidacy on a topic (one per candidacy, drawn by the seed from the quotable ones in page order). */
+function table(def: DefFile, units: readonly string[], programmeOf: (u: string) => string | null, seed: number) {
+  const byTopic = new Map<string, DefEntry[]>();
+  for (const e of def.entries) for (const a of e.a ?? []) { if (!quotable(e.q)) continue; (byTopic.get(a) ?? byTopic.set(a, []).get(a)!).push(e); }
+  const quoteFor = (topic: string, u: string): Quote | null => {
+    const prog = programmeOf(u);
+    if (!prog) return null;
+    const c = (byTopic.get(topic) ?? []).filter(e => e.p === prog).sort((x, y) => x.g - y.g || x.i.localeCompare(y.i));
+    if (!c.length) return null;
+    const e = c[hash(topic + '|' + u, seed) % c.length];
+    return { id: e.i, q: e.q.replace(/\s+/g, ' ').trim(), page: e.g };
+  };
+  const roundOf = (t: DefTopic, theme: string): Round => ({ topic: t, theme, quotes: Object.fromEntries(units.map(u => [u, quoteFor(t.id, u)])) as Record<string, Quote | null> });
+  return { roundOf };
+}
+const speakersIn = (r: Round): number => Object.values(r.quotes).filter(Boolean).length;
+
+/** Every topic with how many candidacies have something quotable on it: what act 1 shows beside each topic. */
+export function topicSpeakers(def: DefFile, units: readonly string[], programmeOf: (u: string) => string | null): Record<string, number> {
+  const { roundOf } = table(def, units, programmeOf, 0);
+  return Object.fromEntries(def.themes.flatMap(th => th.topics.map(t => [t.id, speakersIn(roundOf(t, th.key))])));
+}
+
+/**
+ * Act 1 as topics: whether `id` can be added to the picked ones now. At most `max` topics, inside at most `maxThemes` themes (the game
+ * deals its cards by theme); `themeOf` maps a topic to the game's pick key of its theme (null: unknown topic).
+ */
+export function canPick(picked: readonly string[], id: string, themeOf: (topic: string) => string | null, max = N_ROUNDS, maxThemes = 3): boolean {
+  if (picked.includes(id) || picked.length >= max) return false;
+  const t = themeOf(id);
+  if (!t) return false;
+  return new Set([...picked.map(themeOf), t]).size <= maxThemes;
+}
+/** The game's theme picks of the picked topics: distinct, in the order the topics were picked (the first topic's theme first). */
+export const themePicksOf = (picked: readonly string[], themeOf: (topic: string) => string | null): string[] =>
+  [...new Set(picked.map(themeOf).filter((x): x is string => !!x))];
+
+/** The rounds of the act for the topics the reader picked, in that order; a topic with too few candidacies to quote is left out. */
+export function roundsOfTopics(def: DefFile, picked: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number): Round[] {
+  const { roundOf } = table(def, units, programmeOf, seed);
+  return picked.flatMap(id => {
+    const th = def.themes.find(x => x.topics.some(t => t.id === id));
+    const r = th ? roundOf(th.topics.find(t => t.id === id)!, th.key) : null;
+    return r && speakersIn(r) >= MIN_SPEAKERS ? [r] : [];
+  });
+}
+
+/**
+ * The rounds when the reader picked whole themes: `subs` are the programme themes, the first pick first; topics are dealt
+ * round-robin over them, each theme's best covered topic first.
+ */
+export function roundsOf(def: DefFile, subs: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number, n = N_ROUNDS): Round[] {
+  const { roundOf } = table(def, units, programmeOf, seed);
+  const queues = subs.map(s => {
+    const th = def.themes.find(t => t.key === s);
+    return th ? th.topics.map(t => roundOf(t, th.key)).filter(r => speakersIn(r) >= MIN_SPEAKERS).sort((x, y) => speakersIn(y) - speakersIn(x) || x.topic.id.localeCompare(y.topic.id)) : [];
+  });
+  const out: Round[] = [];
+  for (let k = 0; out.length < n && queues.some(q => q.length > k); k++) {
+    for (const q of queues) { if (out.length >= n) break; if (q[k]) out.push(q[k]); }
+  }
+  return out;
+}
+
+/**
+ * «Assinava»: for each candidacy, the quotes the reader signed out of the ones it had on the rounds played so far. A candidacy with
+ * no quote on a round is not measured on it (m does not grow), so it is never pulled down for what its programme does not say.
+ */
+export function saidOf(rounds: readonly Round[], signed: ReadonlySet<string>, units: readonly string[], played: number = rounds.length): Record<string, Share> {
+  const r: Record<string, Share> = Object.fromEntries(units.map(u => [u, { s: 0, m: 0, pct: null }]));
+  for (const round of rounds.slice(0, played)) for (const u of units) {
+    const q = round.quotes[u];
+    if (!q) continue;
+    r[u].m++; if (signed.has(q.id)) r[u].s++;
+  }
+  for (const u of units) r[u].pct = r[u].m ? Math.round(100 * r[u].s / r[u].m) : null;
+  return r;
+}

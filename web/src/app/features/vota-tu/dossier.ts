@@ -147,6 +147,17 @@ export function combine(vote: Record<string, Share>, want: Record<string, Share>
   }));
 }
 /**
+ * The map with three kinds of evidence (plan «O teu percurso 3→8», §6): «O que prometem», «quer o que tu queres» and «vota como tu»
+ * weigh the same, each a share of points. A candidacy not measured on one of them stands on the others, so one with no programme
+ * or no proposals of its own is never pulled down for it; with no part measured at all it has no score.
+ */
+export function combineAll(parts: readonly Record<string, Share>[], parties: string[]): Record<string, Share> {
+  return Object.fromEntries(parties.map(p => {
+    const got = parts.map(x => x[p]).filter((x): x is Share => !!x && x.pct !== null);
+    return [p, { s: parts.reduce((t, x) => t + (x[p]?.s ?? 0), 0), m: parts.reduce((t, x) => t + (x[p]?.m ?? 0), 0), pct: got.length ? Math.round(got.reduce((t, x) => t + (x.pct as number), 0) / got.length) : null }];
+  }));
+}
+/**
  * The proposals «O que queres» deals: one per party per round, in the order given (the caller shuffles it), from the main theme
  * first and then the other picked themes; within a party, the outcome used least so far first (so laws, failures and laws on their
  * way all show), then the newest. Only proposals a party wrote; at most three rounds.
