@@ -32,8 +32,16 @@ test('a number the old file does not have is skipped; one the new file lost is a
   assert.deepEqual(healthProblems('concursos.json', old, tenders()), []);
   assert.deepEqual(healthProblems('registo-ue.json', { total: 18000, rows: [1] }, { rows: [1] }), ['registo-ue.json: entries in the register was 18,000, now missing']);
   assert.deepEqual(healthProblems('concursos.json', tenders(), { years: [2026], counts: {} }).at(-1), 'concursos.json: open tenders with a category (share) could not be measured (the new file has another shape)');
-  assert.deepEqual(healthProblems('votes.json', { votes: [1, 2, 3] }, { votes: [] }), []);
-  assert.ok(!('votes.json' in HEALTH), 'votes.mjs has its own flags');
+  assert.deepEqual(healthProblems('deputies.json', { deputies: [1, 2, 3] }, { deputies: [] }), [], 'deputies.json has its own flags');
+  assert.ok(!('deputies.json' in HEALTH));
+});
+
+test('18 Nov 2026: votes.json is measured only for text links (votes gone or changed have their own flags)', () => {
+  const vote = text => ({ links: { text } });
+  const before = { legislature: 'XVII', votes: Array.from({ length: 1237 }, () => vote('http://x')) };
+  const lost = { legislature: 'XVII', votes: [...Array.from({ length: 750 }, () => vote('http://x')), ...Array.from({ length: 487 }, () => vote(null))] };
+  assert.deepEqual(healthProblems('votes.json', before, lost), ['votes.json: votes with a text link fell from 1,237 to 750']);
+  assert.deepEqual(healthProblems('votes.json', before, { legislature: 'XVII', votes: before.votes.slice(0, 1000) }), []); // fewer votes is a vote flag, not this
 });
 
 test('17 Nov 2026: Parliament published a cut Iniciativas file and the summaries fell from 2,360 to 198 → kept', () => {
