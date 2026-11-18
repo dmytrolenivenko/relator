@@ -125,13 +125,18 @@ source due. CI
 keeps it in the Actions cache (steps 3b restore, 4d save; saved even when the job is red for another reason).
 `VP_WEEKLY_REFRESH=1 node tools/<script>.mjs` asks the site now; locally delete `.weekly/` for the same.
 
-## resumos-report.mjs — did the Haiku summaries run? (step 4c/10)
+## resumos-report.mjs — did the register of law texts run? (step 4c/10)
 
-`resumos.mjs` runs inside step 4/10 (last of its scripts), so it has no step line of its own. Step **4c/10 · Summaries with
-Haiku: what happened** runs `node tools/resumos-report.mjs` right after: read-only, never fails the job. It says whether
-`resumos.json` was written today (ran and published) or is older (failed or skipped, published copy kept), how many summaries
-are published and waiting, and whether `.data-skipped.md` lists `resumos.mjs`. Same text goes to the run's Summary page.
-Today's counts and cost are the `resumos: N publicados …` line in the 4/10 log.
+**No AI since 2026-11-18 (Haiku off, owner's decision: no paid summaries).** `resumos.mjs` now only registers each new official
+text (downloaded once: link, SHA-256, page count, receipt) and keeps the summaries made before that date as the fallback for laws
+with no explanation package yet. The register is what the Gemini job (`explicacoes.mjs`, step 8b) picks new laws from. No API
+key, no SDK (`package.json` has no dependency left).
+
+`resumos.mjs` runs inside step 4/10 (last of its scripts), so it has no step line of its own. Step **4c/10 · Law texts for
+Gemini: what happened** runs `node tools/resumos-report.mjs` right after: read-only, never fails the job. It says whether
+`resumos.json` was written today (ran and published) or is older (failed or skipped, published copy kept), how many texts are
+registered (and how many today), and whether `.data-skipped.md` lists `resumos.mjs`. Same text goes to the run's Summary page.
+Today's counts are the `resumos: sem IA. …` line in the 4/10 log.
 
 ## explicacoes.mjs — law explanations with Gemini (published, no human review)
 
@@ -140,7 +145,7 @@ Today's counts and cost are the `resumos: N publicados …` line in the 4/10 log
 (2 fix rounds at most). Rules in `tools/lib/explicacoes.mjs` (tested); word counts, card and title limits, party names and tooling words are judged by script.
 **No human review since 18 Nov 2026** (plan `docs/ToDo/plano-textos-ia.md`): plain language is part of the checker's job (section O), and before each verdict the script adds two issues while a fix round is left (`budgetIssues`): the six sections over the **published** cap (300 / 450 / 600 by tier) and a missing simple title. At the last round a law is published as it is. A law that ends in `review` is not published (its summary stays).
 After the loop, with the calls left, `titles` writes a simple title for every published package that has none (`titulos.json`, one call per 25 laws, from the card text and the official title).
-**`publish`** (no key, no call) writes `web/public/ia/explicacoes.json` (outside `data/`, which `run.mjs` replaces whole) with `buildPackages`: a reviewed file in `ready/` wins (the 222 laws Claude Sonnet reviewed by hand before 18 Nov 2026; no new ones are made), else the draft of a law that ended in `publish`; a package whose law text changed since (the SHA-256 differs from `resumos.json`) is left out; the title falls back to `titulos.json`, then to the summary's `plainTitle`; notes for the builders (`duvidas`, `notas`, `revisao`) never go out. The file is rewritten only when a package changed. `slices.mjs` cuts it into `ia/explicacoes/<00-63>.json` in the build.
+**`publish`** (no key, no call) writes `web/public/ia/explicacoes.json` (outside `data/`, which `run.mjs` replaces whole) with `buildPackages`: a reviewed file in `ready/` wins (the 222 laws Claude Sonnet reviewed by hand before 18 Nov 2026; no new ones are made), else the draft of a law that ended in `publish`; a package whose law text changed since (the SHA-256 differs from `resumos.json`) is left out; the title falls back to `titulos.json`, then to the summary's `plainTitle`; notes for the builders (`duvidas`, `notas`, `revisao`) never go out. The file is rewritten only when a package changed. It also writes `web/public/ia/titulos.json` (id → simple title only, for the closed rows of the lists). `slices.mjs` cuts it into `ia/explicacoes/<00-63>.json` in the build.
 In `deploy-prod.yml`: step **6c** runs `publish` before the build (a law finished yesterday is live today), step **8b** runs `run` and `publish` after the deploy with `continue-on-error`, step **8c** commits `tools/explicacoes-gemini/` and `web/public/ia/` to release.
 **Batches:** to spend the daily free quota on more laws, one call carries up to 3 short laws of the same stage (write, check or fix): each law at most 10 pages, at most 24 pages together (`planBatches` in the lib). Longer laws, laws sent as a PDF and any law that failed inside a batch go alone. The answer is `{"items":[…]}`, matched to laws by `id` and judged law by law: a good one is kept even if its neighbour fails, and the neighbour retries alone. Laws are taken in a window (3 calls × 3 laws) and run to their end before the next window opens.
 Env: `GEMINI_API_KEY` (repo secret), `VP_EXPL_MAX_CALLS` (300; every attempt counts), `VP_EXPL_MINUTES` (40), `VP_EXPL_MODEL`, `VP_EXPL_BATCH` (3 laws per call; 1 = off), `VP_EXPL_ONLY` (ids, for a trial).
@@ -153,5 +158,9 @@ Locally behind a proxy with its own certificate: `NODE_OPTIONS=--use-system-ca`.
 The Vota tu laws are left out of the Gemini job above (`status: 'vota-tu'`) because they are written apart, with Claude
 Sonnet sub-agents in a Claude Code session, no API. `queue.cjs` is the restartable work queue for that: `prep` (download
 the PDFs, extract text, build `run/state.json`), `ingest`, `next`, `status`, `export`. It reads the same briefs as the
-Gemini job (`explicacoes-gemini/briefs/`). Its work folder `run/` is git-ignored and rebuilt by `prep`. Not part of
-`npm run data` or any workflow. How a session runs it: `docs/ToDo/RUN-PLAN-explicacoes.md`.
+Gemini job (`explicacoes-gemini/briefs/`) plus `BRIEF-votatu.md` (the game's rules, which override: card 15–35 words with
+the change against today, neutral words, author secret, and the checker's blind test), and validates with the same library
+(`lib/explicacoes.mjs`: `checkDraft`, `checkVotaTuReport`, `budgetIssues`, `votaTuIssues`, `afterCheck`). Its work folder
+`run/` is git-ignored and rebuilt by `prep`. `ingest` exports every law at `publish` to `done/<id>.json`, which **is tracked**:
+`explicacoes.mjs publish` puts those packages on the site ahead of `ready/` and Gemini. A law that ends in `review` gets no
+package and keeps its old card. Not part of `npm run data` or any workflow. How a session runs it: `docs/ToDo/RUN-PLAN-explicacoes.md`.

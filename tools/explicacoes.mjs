@@ -4,7 +4,8 @@
  * Writes, checks and fixes the explanation package of every law NOT in the Vota tu pool with Gemini: simple title, card text and six sections
  * (briefs in tools/explicacoes-gemini/briefs/, loop write → check → fix → check, at most 2 fix rounds, script rules in lib/explicacoes.mjs).
  * No human review (2026-11-18): plain language is part of the checker's job, and the script adds the published length cap and the simple title
- * to the report while a fix round is left (budgetIssues). `publish` writes the site's file, web/public/ia/explicacoes.json (buildPackages).
+ * to the report while a fix round is left (budgetIssues). `publish` writes the site's file, web/public/ia/explicacoes.json (buildPackages),
+ * including the Vota tu packages made apart by Claude Sonnet (tools/explicacoes-votatu/done/, which win over everything else).
  * Not part of `npm run data`: deploy-prod.yml runs `publish` before the build and `run` + `publish` after the deploy (steps 6c, 8b, 8c).
  *
  * Restartable: tools/explicacoes-gemini/state.json says where each law is, and every answer is saved the moment it is valid. A run
@@ -26,7 +27,8 @@ import { fileURLToPath } from 'node:url';
 import {
   BATCH_MAX_LAWS, BATCH_MAX_PAGES, MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, SOLO_ABOVE_PAGES, afterCheck, answerText, batchSystemPrompt, checkDraft, checkReport,
   needsPdf, parseJson, planBatches, poolIds, request, splitBatch, tierFor, userPartsBatch, withPages, words, sectionsText,
-  checkWarnings, cutWithoutSource, numbersLost, budgetIssues, buildPackages, TITLE_BATCH, TITLE_SYSTEM, titleParts, acceptTitles
+  checkWarnings, cutWithoutSource, numbersLost, budgetIssues, buildPackages, TITLE_BATCH, TITLE_SYSTEM, titleParts, acceptTitles,
+  EXAMPLE_BATCH, EXAMPLE_SYSTEM, exampleParts, acceptExamples
 } from './lib/explicacoes.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -47,6 +49,10 @@ const STATE = F('state.json');
 const load = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { model: MODEL, laws: {}, runs: [] });
 const save = s => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1)); fs.renameSync(STATE + '.tmp', STATE); };
 /** ids that have a reviewed version in ready/ (the 222 laws reviewed by hand before 2026-11-18; no new ones are made) */
+/** The Vota tu packages (tools/explicacoes-votatu/done/<id>.json, exported by queue.cjs from Claude Sonnet's work): id → file. They win over ready/ and Gemini. */
+const VOTATU_DONE = path.join(ROOT, 'tools', 'explicacoes-votatu', 'done');
+const loadVotaTu = () => Object.fromEntries((fs.existsSync(VOTATU_DONE) ? fs.readdirSync(VOTATU_DONE).filter(x => x.endsWith('.json')) : [])
+  .map(x => [x.slice(0, -5), JSON.parse(fs.readFileSync(path.join(VOTATU_DONE, x), 'utf8'))]));
 const readyIds = () => new Set(fs.existsSync(F('ready')) ? fs.readdirSync(F('ready')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)) : []);
 /**
  * A law that has a file in ready/ is settled: its draft leaves draft/ (Gemini's own text stays in
@@ -227,6 +233,10 @@ async function run() {
   save(st);
   console.log(`explicações (${MODEL}): ${queue.length} laws waiting, cap ${MAX_CALLS} calls, up to ${BATCH} laws per call (each ≤ ${SOLO_ABOVE_PAGES} pages, ≤ ${BATCH_MAX_PAGES} together)`);
   const before = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
+  // First the cheap steps on packages already published (simple title, «Na prática»): about one call per 12-25 laws. After the write loop they never
+  // ran while a backlog existed (every run ends at its call cap, deadline or daily quota), so old packages kept the old shape for weeks.
+  await titles(st);
+  if (!halted) await examples(st);
   const WINDOW = CONCURRENCY * Math.max(BATCH, 1); // laws open at once: they go write → check → fix … to the end before the next ones are taken
   while (!halted) {
     const open = queue.filter(id => !st.laws[id].status).slice(0, WINDOW);
@@ -245,7 +255,6 @@ async function run() {
       }
     }));
   }
-  if (!halted) await titles(st);
   st.runs.push({ on: new Date().toISOString(), calls, tokensIn, tokensOut, stopped: halted ?? 'queue ended', rejected: events });
   save(st);
   const after = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
@@ -256,6 +265,9 @@ async function run() {
 /** Simple titles written apart (titulos.json, id → title) for packages that have none: the 222 laws reviewed before the v7 briefs. */
 const TITLES = F('titulos.json');
 const loadTitles = () => (fs.existsSync(TITLES) ? JSON.parse(fs.readFileSync(TITLES, 'utf8')) : {});
+/** «Na prática» written apart (examples.json, id → text or null) for the packages made without it: Gemini's and the reviewed ones in ready/. */
+const EXAMPLES = F('examples.json');
+const loadExamples = () => (fs.existsSync(EXAMPLES) ? JSON.parse(fs.readFileSync(EXAMPLES, 'utf8')) : {});
 
 /**
  * After the main loop, with the calls left: a simple title for every published package that still has none (not in its file, not in titulos.json,
@@ -267,7 +279,7 @@ async function titles(st) {
   const votes = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/votes.json'), 'utf8')).votes;
   const official = new Map(votes.map(v => [String(v.iniId), v.title?.value ?? null]));
   const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
-  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: have, model: MODEL });
+  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: have, examples: loadExamples(), model: MODEL, votatu: loadVotaTu() });
   const need = Object.entries(items).filter(([, p]) => !p.tituloSimples).map(([id, p]) => ({ id, cardText: p.cardText, official: official.get(id) ?? resumos[id]?.title ?? null }));
   let got = 0;
   for (let k = 0; k < need.length && !halted; k += TITLE_BATCH) {
@@ -280,6 +292,29 @@ async function titles(st) {
     } catch (e) { if (halted) break; console.log(`::warning title=Títulos simples::${e.message ?? e}`); }
   }
   if (need.length) console.log(`títulos simples: ${got} of ${need.length} written this run`);
+}
+
+/**
+ * After the titles: «Na prática» for every published package that was made without it (not a Vota tu one, not already in examples.json), so that every
+ * card on the site has the same six sections. One call per EXAMPLE_BATCH laws, from the package's own text, no PDF; a rejected answer is asked again next run.
+ */
+async function examples(st) {
+  const have = loadExamples();
+  const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
+  const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
+  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), examples: have, model: MODEL, votatu: loadVotaTu() });
+  const need = Object.entries(items).filter(([, p]) => !('naPratica' in p)).map(([id, p]) => ({ id, ...p }));
+  let got = 0;
+  for (let k = 0; k < need.length && !halted; k += EXAMPLE_BATCH) {
+    const batch = need.slice(k, k + EXAMPLE_BATCH);
+    try {
+      const answer = parseJson(answerText(await callGemini(request('example', EXAMPLE_SYSTEM, exampleParts(batch)))));
+      const ok = acceptExamples(answer, batch.map(b => b.id), Object.fromEntries(batch.map(b => [b.id, b])));
+      Object.assign(have, ok); got += Object.keys(ok).length;
+      fs.writeFileSync(EXAMPLES, JSON.stringify(have, null, 1));
+    } catch (e) { if (halted) break; console.log(`::warning title=Na prática::${e.message ?? e}`); }
+  }
+  if (need.length) console.log(`na prática: ${got} of ${need.length} written this run`);
 }
 
 function status() {
@@ -298,10 +333,15 @@ function publish() {
   const st = load();
   const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
   const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
-  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), model: st.model ?? MODEL });
+  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), examples: loadExamples(), model: st.model ?? MODEL, votatu: loadVotaTu() });
   const out = path.join(ROOT, 'web/public/ia/explicacoes.json');
   const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
   const n = Object.keys(items).length;
+  // The lists' index: id → simple title only (about 100 KB for every law), so a closed row can show it without loading the packages.
+  const titlesOut = path.join(ROOT, 'web/public/ia/titulos.json');
+  const index = Object.fromEntries(Object.entries(items).filter(([, p]) => p.tituloSimples).map(([id, p]) => [id, p.tituloSimples]));
+  const oldIndex = fs.existsSync(titlesOut) ? fs.readFileSync(titlesOut, 'utf8') : null;
+  if (oldIndex !== JSON.stringify(index)) { fs.mkdirSync(path.dirname(titlesOut), { recursive: true }); fs.writeFileSync(titlesOut, JSON.stringify(index)); console.log(`publish: ${Object.keys(index).length} simple titles written to web/public/ia/titulos.json`); }
   if (old && JSON.stringify(old.items) === JSON.stringify(items)) { console.log(`publish: ${n} explanations, unchanged`); return; }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify({ generatedAt: new Date().toISOString(), modelLabels: MODEL_LABELS, items }));
@@ -366,4 +406,5 @@ function validate(args) {
 }
 
 const cmd = process.argv[2] ?? 'run';
-await ({ run, status, publish, numbers: () => numbers(process.argv.slice(3)), validate: () => validate(process.argv.slice(3)) }[cmd] ?? (() => console.log('usage: node tools/explicacoes.mjs run|status|publish|numbers|validate')))();
+// `examples`: only the «Na prática» step (the 222 reviewed laws and any Gemini package without one), none of the write queue: about one call per 12 laws.
+await ({ run, status, publish, examples: () => examples(load()), numbers: () => numbers(process.argv.slice(3)), validate: () => validate(process.argv.slice(3)) }[cmd] ?? (() => console.log('usage: node tools/explicacoes.mjs run|examples|status|publish|numbers|validate')))();

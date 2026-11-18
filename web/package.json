@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "ng": "ng",
+    "prestart": "node ../tools/explicacoes.mjs publish",
     "start": "ng serve",
     "build": "ng build && node ../tools/sitemap.mjs && node ../tools/slices.mjs && node ../tools/prerender.mjs",
     "watch": "ng build --watch --configuration development"

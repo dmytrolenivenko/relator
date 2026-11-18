@@ -186,7 +186,7 @@ export function createQuem(S: Shared): Game {
   /** The evidence card: its short text, never «Proposta de Lei» or the number before the answer (a Proposta is always the Government's). */
   function card(e: qz.Evidence): string {
     const l = e.law, text = S.cardLead(l);
-    const head = text ? `<p class="q-plain">${esc(text)}</p><p class="q-by">Resumido com IA</p>${whatIsIt(l)}` : `<div class="q-head ld" aria-busy="true"><span class="q-skel"></span><span class="q-skel s"></span></div>`;
+    const head = text ? `<p class="q-plain">${esc(text)}</p><p class="q-by">${S.aiBy(l, text)}</p>${whatIsIt(l)}` : `<div class="q-head ld" aria-busy="true"><span class="q-skel"></span><span class="q-skel s"></span></div>`;
     const front = `<div class="q-theme">${S.themeLabel(l.theme)}</div>${head}<p class="q-date">Iniciativa legislativa · ${dt(l.date)}</p>`;
     return S.cardShell(front, '', { rev: Q.rev, justRev: Q.justRev, back: Q.rev ? back(e) : '', last: Q.i + 1 >= Q.ev.length });
   }

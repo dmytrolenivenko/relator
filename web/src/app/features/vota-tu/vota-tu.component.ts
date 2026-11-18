@@ -12,7 +12,8 @@ import { RegistoService } from '../../core/reader/registo.service';
 import { VotesService } from '../../core/data/votes.service';
 import { PrimeiraVezService } from '../../core/data/primeira-vez.service';
 import { readPrimeira } from './primeira';
-import { buildVotaTuData } from './vota-tu-data';
+import { buildVotaTuData, withPackage } from './vota-tu-data';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { isPlayable } from './plain-title';
 import { CandidaturasService } from '../../core/data/candidaturas.service';
 import { mountVotaTu } from './vota-tu-engine';
@@ -49,6 +50,9 @@ export class VotaTuComponent {
   private readonly resumos = inject(ResumosService);
   /** The summaries (resumos.json, which the games read anyway): undefined while loading, null when the file is not there. The deck is cut by them (isPlayable). */
   private readonly summaries = toSignal(inject(ResumosService).optional$);
+  private readonly explicacoes = inject(ExplicacoesService);
+  /** id → simple title of every law with an AI package (ia/titulos.json, ~100 KB): undefined while loading, {} when missing. A law with a package is playable. */
+  private readonly packageTitles = toSignal(this.explicacoes.titles$);
   /** The ballot lists of the last election (candidaturas.json): undefined while loading, null when the file is not there. */
   private readonly candidaturas = toSignal(inject(CandidaturasService).optional$);
   private readonly deputies = inject(DeputiesService);
@@ -58,14 +62,19 @@ export class VotaTuComponent {
     // The header's "Vota tu!" link while this page is open: back to the three doors, even mid-game (everything keeps its state).
     effect(() => { this.lobby.requests(); untracked(() => this.widget?.home()); });
     effect(() => {
-      const votes = this.votes(), parties = this.parties(), sums = this.summaries(), cf = this.candidaturas(), el = this.screen();
-      if (!votes || !parties || sums === undefined || cf === undefined || this.widget) return;
+      const votes = this.votes(), parties = this.parties(), sums = this.summaries(), cf = this.candidaturas(), titles = this.packageTitles(), el = this.screen();
+      if (!votes || !parties || sums === undefined || cf === undefined || titles === undefined || this.widget) return;
       untracked(() => {
         const partyList = parties.parties.map(p => ({ code: p.code, name: p.name.value }));
         const gloss = () => this.glossary.lookup('Votação na Generalidade')?.definition ?? null;
-        this.widget = mountVotaTu(el.nativeElement, buildVotaTuData(votes, parties, gloss, iniId => firstValueFrom(this.resumos.optional$).then(f => f?.items[iniId] ?? null),
+        // A card's text: the summary entry with the law's AI package over it (withPackage). A missing package shard is no package, never an error.
+        const text = (iniId: string) => Promise.all([
+          firstValueFrom(this.resumos.optional$).then(f => f?.items[iniId] ?? null),
+          firstValueFrom(this.explicacoes.for$(iniId)).then(f => f?.items[iniId] ?? null, () => null)
+        ]).then(([r, p]) => withPackage(r, p));
+        this.widget = mountVotaTu(el.nativeElement, buildVotaTuData(votes, parties, gloss, text,
           () => firstValueFrom(this.deputies.file$).then(f => f.deputies.filter(x => x.status.value?.startsWith('Efetivo')).map(x => ({ id: x.id, name: x.name.value, party: x.party.value ?? '', district: x.district.value ?? '' }))),
-          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList) : null, cf?.candidaturas ?? []), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
+          () => firstValueFrom(this.primeiraVez.optional$).then(readPrimeira), sums ? law => isPlayable(law, sums.items[law.iniId], partyList) || !!titles[law.iniId] : null, cf?.candidaturas ?? []), g => this.analytics.event('game', { g }), { record: (items, via) => this.registo.recordMany(items, via) });
         // ?jogo=percurso|funil|cartas|cegas|primeira|quem|duo (the home page's links, /vota-tu/percurso) opens that door instead of the three doors.
         // ?tema=&sub= (or an old ?tema=<committee>, ?comissao=<code>) opens the Funil with that theme chosen (docs/design.md §6.6).
         const q = this.route.snapshot.queryParamMap, jogo = q.get('jogo') ?? (this.route.snapshot.data['jogo'] as string | undefined) ?? null;

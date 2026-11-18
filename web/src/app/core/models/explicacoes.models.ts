@@ -12,7 +12,10 @@ export interface ExplicacaoItem {
   quemSeriaAfetado: string;
   porque: string;
   quando: string;
-  oQueOTextoNaoDiz: string;
+  /** Gemini's and the reviewed packages' sixth section; the Vota tu packages have `naPratica` instead. */
+  oQueOTextoNaoDiz?: string;
+  /** The Vota tu packages' sixth section («Na prática»): a worked example with the text's own numbers, one line per `\n`; null when no honest example exists. */
+  naPratica?: string | null;
   /** The model that wrote it, the reviewer if one read it (the laws reviewed before 2026-11-18), and the day it was finished. */
   made: { by: string; reviewedBy: string | null; on: string | null };
   /** The official PDF it was made from (SHA-256); the same as the summary's, or the package is not published. */

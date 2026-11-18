@@ -1,4 +1,6 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { RouterLink } from '@angular/router';
 import { OrgChipComponent } from '../../core/ui/org-chip.component';
 import { ThemeChipComponent } from '../../core/ui/theme-chip.component';
@@ -25,7 +27,7 @@ import { ListRowOpenComponent } from './list-row-open.component';
         <div class="lr-date">@if (r.date) { <b>{{ day() }}</b><span>{{ year() }}</span> }</div>
         <div class="lr-main">
           <div class="lr-kick"><b>@if (r.kicker.idTitle) { <abbr [title]="r.kicker.idTitle">{{ r.kicker.id }}</abbr> } @else { {{ r.kicker.id }} }</b>@for (p of r.kicker.parts; track $index) { · {{ p }} }@if (r.kicker.flag) { · <span class="lflag">{{ r.kicker.flag }}</span> }@if (r.date) { <span class="lr-pdate"> · <span class="nw">{{ ptDate(r.date) }}</span></span> }</div>
-          <p class="lr-t">@if (r.link) { <a class="ltitle" [routerLink]="r.link">{{ title() }}</a> } @else { <span class="ltitle">{{ title() }}</span> }@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
+          <p class="lr-t">@if (r.link) { <a class="ltitle" [routerLink]="r.link" [attr.title]="hint()">{{ title() }}</a> } @else { <span class="ltitle" [attr.title]="hint()">{{ title() }}</span> }@if (r.more) { <span class="lr-more"> e mais {{ r.more }}</span> }<button type="button" class="caret lrow-chev" [attr.aria-expanded]="open()" [attr.aria-controls]="'lr-' + r.key"
                 [attr.aria-label]="(open() ? 'Fechar: ' : 'Abrir: ') + r.title" (click)="toggle.emit()"></button></p>
           @if (r.sub && !open()) { <p class="lr-sub">{{ r.sub }}</p> }
           @if (r.label; as l) {
@@ -67,7 +69,14 @@ export class ListRowComponent {
 
   readonly ptDate = ptDate;
   /** Closed: cut at a word, so the chevron sits after the last one. Opened: whole. */
-  readonly title = computed(() => this.open() ? this.row().title : cutTitle(this.row().title));
+  /**
+   * An initiative's simple title (its explanation package, ia/titulos.json) while the row is closed; the official title, whole, once it is
+   * open, and always as the closed title's tooltip, so the official wording is never more than a hover or a tap away.
+   */
+  private readonly simpleTitles = toSignal(inject(ExplicacoesService).titles$, { initialValue: {} as Record<string, string> });
+  private readonly simple = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? this.simpleTitles()[String(o.iniId)] ?? null : null; });
+  readonly title = computed(() => this.open() ? this.row().title : cutTitle(this.simple() ?? this.row().title));
+  readonly hint = computed(() => !this.open() && this.simple() ? 'Título oficial: ' + this.row().title : null);
   readonly day = computed(() => ptDate(this.row().date).slice(0, 5));
   readonly year = computed(() => (this.row().date ?? '').slice(0, 4));
   /** A vote marked unanimous (or with no line) has no positions to draw: only its word. */

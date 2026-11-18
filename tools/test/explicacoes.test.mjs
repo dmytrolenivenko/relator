@@ -128,3 +128,80 @@ test('acceptTitles keeps only valid titles for the asked ids', () => {
   const ok = acceptTitles({ items: [{ id: '1', tituloSimples: 'Dar direito a renegociar o crédito à habitação.' }, { id: '2', tituloSimples: 'Curto' }, { id: '9', tituloSimples: 'Dar algo a quem não foi pedido aqui' }, { id: '3', tituloSimples: 'Aprovar a proposta do Chega sobre rendas' }] }, ['1', '2', '3']);
   assert.deepEqual(ok, { 1: 'Dar direito a renegociar o crédito à habitação' });
 });
+
+// ---------------------------------------------------------------- Vota tu (queue.cjs): the card is the question a player votes on
+test('votaTuIssues: card length, legal words, a decider opening, and the blind test tells', async () => {
+  const { votaTuIssues } = await import('../lib/explicacoes.mjs');
+  const card = 'Os senhorios teriam de avisar os inquilinos com 60 dias de antecedência antes de qualquer aumento da renda.';
+  assert.deepEqual(votaTuIssues({ ...good('1'), cardText: card }, { blind: { guess: 'não dá para saber', tells: [] } }, { round: 0 }), []);
+  const long = { ...good('1'), cardText: Array(40).fill('palavra').join(' ') };
+  assert.match(votaTuIssues(long, {}, { round: 0 })[0].problem, /40 words/);
+  assert.match(votaTuIssues({ ...good('1'), cardText: card + ' Seria em sede de IRS.' }, {}, { round: 1 }).map(x => x.problem).join(), /em sede de/);
+  assert.match(votaTuIssues({ ...good('1'), cardText: 'A Assembleia da República recomendaria ao Governo que os senhorios avisassem os inquilinos com 60 dias.' }, {}, { round: 0 }).map(x => x.problem).join(), /opens with who decides/);
+  // At the last round the card's form is let go (a long but correct card beats none); a tell never is.
+  assert.deepEqual(votaTuIssues(long, {}, { round: 2 }), []);
+  const tell = votaTuIssues({ ...good('1'), cardText: card }, { blind: { guess: 'esquerda', tells: ['justiça fiscal', ' '] } }, { round: 2 });
+  assert.equal(tell.length, 1); assert.equal(tell[0].quote, 'justiça fiscal'); assert.equal(tell[0].severity, 'medium');
+});
+test('checkVotaTuReport: the blind test is required on top of the shared report rules', async () => {
+  const { checkVotaTuReport } = await import('../lib/explicacoes.mjs');
+  const rep = { id: '1', issues: [], coverage: [{ article: '1.º', status: 'covered', mustCover: false }] };
+  assert.match(checkVotaTuReport('1', rep).join(), /blind missing/);
+  assert.deepEqual(checkVotaTuReport('1', { ...rep, blind: { guess: 'não dá para saber', tells: [] } }), []);
+});
+test('buildPackages: a Vota tu package wins over ready/ and Gemini, unless its text changed', () => {
+  const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'vota-tu' } };
+  const vt = { ...good('a'), cardText: 'Os senhorios teriam de avisar os inquilinos com 60 dias antes de aumentar a renda, em vez de 30.', sha256: 'h1', doneOn: '2026-11-20', duvidas: ['x'] };
+  const resumos = { a: { sha256: 'h1' }, b: { sha256: 'new', plainTitle: 'Título' }, c: { sha256: 'h3', plainTitle: 'Obrigar a avisar antes de aumentar a renda' } };
+  const { tituloSimples, ...noTitle } = good('c');
+  const out = buildPackages({ laws, ready: id => (id === 'a' ? good('a') : undefined), draft: () => undefined, resumos, model: 'm',
+    votatu: { a: vt, b: { ...good('b'), sha256: 'old' }, c: { ...noTitle, sha256: 'h3' } } });
+  assert.deepEqual(Object.keys(out).sort(), ['a', 'c']);
+  assert.equal(out.a.cardText, vt.cardText); assert.equal(out.a.made.by, 'Claude (Sonnet)'); assert.equal(out.a.made.on, '2026-11-20'); assert.equal(out.a.duvidas, undefined);
+  assert.equal(out.c.tituloSimples, 'Obrigar a avisar antes de aumentar a renda');
+});
+
+/* The sixth section (2026-11-18): Vota tu packages have "naPratica" (a string, or null) instead of "oQueOTextoNaoDiz"; every other package keeps the old one. */
+import { checkDraft as checkDraftSixth, sectionsText as sectionsTextSixth } from '../lib/explicacoes.mjs';
+const sixth = { id: '1', tituloSimples: 'Subir o limite das despesas de educação', cardText: 'O limite do abatimento ao IRS das despesas de educação subiria de 800 € para 1000 € por agregado familiar a partir do próximo ano.', hoje: 'Hoje o limite é 800 €.', oQueMudaria: ['O limite sobe para 1000 €.'], quemSeriaAfetado: 'Famílias.', porque: 'Quem propõe diz que as despesas subiram.', quando: 'Do próximo ano.' };
+test('sixth section: naPratica (a string or null) stands in for oQueOTextoNaoDiz', () => {
+  assert.deepEqual(checkDraftSixth('1', { ...sixth, naPratica: 'Gasta 4 000 €.\nHoje: 800 €.\nCom esta lei: 1 000 €.' }), []);
+  assert.deepEqual(checkDraftSixth('1', { ...sixth, naPratica: null }), []);
+  assert.match(checkDraftSixth('1', { ...sixth, naPratica: '  ' }).join(), /naPratica/);
+  assert.match(checkDraftSixth('1', { ...sixth, naPratica: 7 }).join(), /naPratica/);
+});
+test('sixth section: without naPratica the old section is still required', () => {
+  assert.match(checkDraftSixth('1', sixth).join(), /oQueOTextoNaoDiz missing/);
+  assert.deepEqual(checkDraftSixth('1', { ...sixth, oQueOTextoNaoDiz: 'Nada.' }), []);
+});
+test('sixth section: naPratica counts in the sections text, null does not', () => {
+  assert.ok(sectionsTextSixth({ ...sixth, naPratica: 'Exemplo único.' }).includes('Exemplo único.'));
+  assert.ok(!sectionsTextSixth({ ...sixth, naPratica: null }).includes('null'));
+});
+
+/* «Na prática» for the packages made without it (Gemini's and the reviewed ones): written apart (examples.json), then it replaces the old sixth section. */
+import { acceptExamples, exampleParts, EXAMPLE_SYSTEM } from '../lib/explicacoes.mjs';
+const EX = 'Um inquilino com contrato de 5 anos.\nHoje: o senhorio pode avisar com 30 dias.\nCom esta lei: teria de avisar com 60 dias.\nDiferença: o inquilino ganha mais 30 dias para procurar casa.';
+test('acceptExamples keeps a valid example, keeps null, drops the rest', () => {
+  const ok = acceptExamples({ items: [
+    { id: '1', naPratica: EX }, { id: '2', naPratica: null }, { id: '3', naPratica: 'Uma linha só.' },
+    { id: '4', naPratica: EX.replace('Um inquilino', 'Segundo o PS, um inquilino') }, { id: '5', naPratica: EX.replace('60 dias', '60 dias (n.º 3 do artigo 5.º)') },
+    { id: '9', naPratica: EX }, { id: '6', naPratica: 7 }, { id: '7' },
+    { id: '8', naPratica: EX.replace('o senhorio pode avisar com 30 dias', 'o texto não diz como é hoje') }
+  ] }, ['1', '2', '3', '4', '5', '6', '7', '8']);
+  assert.deepEqual(ok, { 1: EX, 2: null });
+});
+test('exampleParts gives the model each law\'s own sections; the system prompt keeps the neutrality and no-invention rules', () => {
+  const t = exampleParts([{ id: '1', cardText: 'C', hoje: 'H', oQueMudaria: ['a', 'b'], quemSeriaAfetado: 'Q', quando: 'W' }])[0].text;
+  assert.match(t, /id 1\nCartão: C\nHoje: H\nO que mudaria: a \| b\nQuem seria afetado: Q\nQuando: W/);
+  assert.match(EXAMPLE_SYSTEM, /Nunca estimes/); assert.match(EXAMPLE_SYSTEM, /nunca digas quem propôs/);
+});
+test('buildPackages: an example in examples.json replaces the old sixth section; a null one just removes it; no example keeps the old one', () => {
+  const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'publish', sha256: 'h2' }, c: { status: 'publish', sha256: 'h3' } };
+  const draft = { a: { ...good('a') }, b: { ...good('b') }, c: { ...good('c') } };
+  const resumos = { a: { sha256: 'h1', plainTitle: 'Título simples de teste aqui' }, b: { sha256: 'h2', plainTitle: 'Título simples de teste aqui' }, c: { sha256: 'h3', plainTitle: 'Título simples de teste aqui' } };
+  const out = buildPackages({ laws, ready: () => undefined, draft: id => draft[id], resumos, examples: { a: EX, b: null }, model: 'm' });
+  assert.equal(out.a.naPratica, EX); assert.equal(out.a.oQueOTextoNaoDiz, undefined);
+  assert.equal(out.b.naPratica, null); assert.equal(out.b.oQueOTextoNaoDiz, undefined);
+  assert.equal('naPratica' in out.c, false); assert.ok(out.c.oQueOTextoNaoDiz);
+});

@@ -6,7 +6,11 @@
 //   node queue.cjs next [--count 3] [--stage auto|write|check|fix] [--pages 70] [--laws 8]
 //                                    print ready-to-spawn agent batches (prompt text) for the next wave
 //   node queue.cjs status            counts per stage/status, today's progress, what is stuck
-//   node queue.cjs export            write run/explicacoes.draft.json (published shape) from every finished law
+//   node queue.cjs export            write done/<id>.json (tracked in git) for every law that reached publish; ingest runs it too
+//
+// Rules: the shared briefs (tools/explicacoes-gemini/briefs/) + BRIEF-votatu.md here (the game's card rules, which override). Validation is
+// the shared library's (tools/lib/explicacoes.mjs): checkDraft, checkVotaTuReport, budgetIssues, votaTuIssues, afterCheck. done/ is what
+// `node tools/explicacoes.mjs publish` (deploy steps 6c/8b) turns into the site's packages, ahead of ready/ and Gemini.
 //
 // THE RULE THAT MAKES IT RESTARTABLE: state.json only moves in `ingest`, and only when an agent's OUTPUT FILE exists and validates.
 // Agents write one file per law at a path that is unique per stage+round. A session that dies mid-wave loses nothing that was written,
@@ -20,7 +24,10 @@ const { execFileSync } = require('child_process');
 
 const W = path.join(__dirname, 'run');     // work files (PDFs, text, drafts, state): git-ignored, rebuilt by `prep`
 const ROOT = path.join(__dirname, '..', '..'); // the repo root
-const PILOT = path.join(ROOT, 'tools', 'explicacoes-gemini', 'briefs'); // the v5 briefs, shared with the Gemini job
+const PILOT = path.join(ROOT, 'tools', 'explicacoes-gemini', 'briefs'); // the shared briefs (file names v5/v2, content up to v7/v4), also the Gemini job's
+const VOTATU_BRIEF = path.join(__dirname, 'BRIEF-votatu.md');             // the Vota tu card rules, read by every stage after the shared brief
+const DONE = path.join(__dirname, 'done');                                 // exported packages, tracked in git: what publish reads
+let lib; const useLib = async () => (lib ||= await import('../lib/explicacoes.mjs'));
 const D = n => path.join(W, n);
 for (const d of ['txt', 'pdf', 'draft', 'report', 'fixed', 'history', 'bad', 'batches']) fs.mkdirSync(D(d), { recursive: true });
 
@@ -133,33 +140,19 @@ async function prep() {
   console.log(`prep done. errors ${rep.errors.length}, bytes-changed-since-summary ${rep.shaChanged.length}. Run: node queue.cjs status`);
 }
 
-// ---------------------------------------------------------------- validation
-const TOOLING = /\b(pdf|pdftotext|extra[çc][ãa]o|extra[ií]d[oa]|ficheiro|ocr)\b/i;
-const PARTIES = /\b(PSD|CDS|PCP|BE|PAN|JPP|IL|PS)\b|Chega|Livre|Bloco de Esquerda|Iniciativa Liberal|Partido Socialista|Partido Social Democrata/;
+// ---------------------------------------------------------------- validation (the shared library's rules: one source for both jobs)
 const words = s => s.split(/\s+/).filter(Boolean).length;
-function sectionsText(j) { return [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz].join(' '); }
-
-function checkDraft(id, j) {
+const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz, j.naPratica].filter(Boolean).join(' ');
+/** A draft or fixed file: the shape, the simple title, the card's 12-45 words, no party or tooling word, and the DRAFT cap of its tier (450/600/800). */
+// Vota tu packages (2026-11-18): the sixth section is "naPratica" (a worked example, or null when none is honest), never "oQueOTextoNaoDiz".
+const checkDraft = (id, j, L) => {
   const bad = [];
-  if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
-  for (const k of ['hoje', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz', 'cardText']) if (typeof j[k] !== 'string' || !j[k].trim()) bad.push(`${k} missing/empty`);
-  if (!Array.isArray(j.oQueMudaria) || !j.oQueMudaria.length || j.oQueMudaria.some(x => typeof x !== 'string' || !x.trim())) bad.push('oQueMudaria must be a non-empty list of strings');
-  else if (j.oQueMudaria.length > 6) bad.push(`oQueMudaria has ${j.oQueMudaria.length} items (max 6)`);
-  if (typeof j.cardText === 'string') { const n = words(j.cardText); if (n < 12 || n > 45) bad.push(`cardText is ${n} words (12-45)`); }
-  if (!bad.length) {
-    const all = sectionsText(j) + ' ' + j.cardText;
-    if (TOOLING.test(all)) bad.push('mentions tooling (' + all.match(TOOLING)[0] + ')');
-    if (PARTIES.test(all)) bad.push('names a party (' + all.match(PARTIES)[0] + ')');
+  if (j && typeof j === 'object') {
+    if (!('naPratica' in j)) bad.push('naPratica missing (write null when there is no honest example)');
+    if ('oQueOTextoNaoDiz' in j) bad.push('oQueOTextoNaoDiz is replaced by naPratica in the Vota tu packages: remove it');
   }
-  return bad;
-}
-function checkReport(id, j) {
-  const bad = [];
-  if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
-  if (!Array.isArray(j.issues)) bad.push('issues missing');
-  else for (const x of j.issues) if (!['high', 'medium', 'low'].includes(x.severity)) { bad.push('bad severity ' + x.severity); break; }
-  return bad;
-}
+  return bad.length ? bad : lib.checkDraft(id, j, { tier: L.tier, stage: 'draft' });
+};
 const readJson = f => { try { return [JSON.parse(fs.readFileSync(f, 'utf8')), null]; } catch (e) { return [null, 'invalid JSON: ' + e.message]; } };
 function reject(st, id, file, why) {
   const L = st.laws[id];
@@ -168,16 +161,17 @@ function reject(st, id, file, why) {
   st.log.push(`${new Date().toISOString()} ${id} rejected ${L.stage} r${L.round}: ${why}`);
 }
 
-function ingest() {
+async function ingest() {
+  await useLib();
   const st = load();
   let moved = 0, rejected = 0;
   for (const [id, L] of Object.entries(st.laws)) {
     if (L.status) continue;
     for (let hop = 0; hop < 4; hop++) { // a law can jump several steps if several files are already on disk
       let file, validate;
-      if (L.stage === 'write') { file = D(`draft/${id}.json`); validate = j => checkDraft(id, j); }
-      else if (L.stage === 'check') { file = D(`report/${id}.r${L.round}.json`); validate = j => checkReport(id, j); }
-      else if (L.stage === 'fix') { file = D(`fixed/${id}.r${L.round + 1}.json`); validate = j => checkDraft(id, j); }
+      if (L.stage === 'write') { file = D(`draft/${id}.json`); validate = j => checkDraft(id, j, L); }
+      else if (L.stage === 'check') { file = D(`report/${id}.r${L.round}.json`); validate = j => lib.checkVotaTuReport(id, j); }
+      else if (L.stage === 'fix') { file = D(`fixed/${id}.r${L.round + 1}.json`); validate = j => checkDraft(id, j, L); }
       else break;
       if (!fs.existsSync(file)) break;
       const [j, err] = readJson(file);
@@ -190,12 +184,16 @@ function ingest() {
         fs.copyFileSync(file, D(`draft/${id}.json`));
         fs.copyFileSync(file, D(`history/${id}.draft${L.round + 1}.json`));
         Object.assign(L, { stage: 'check', round: L.round + 1, tries: 0, lastWords: words(sectionsText(j)) });
-      } else { // check
-        const c = { high: 0, medium: 0, low: 0 };
-        for (const x of j.issues) c[x.severity]++;
-        L.issues = c; L.lastVerdict = j.verdict; // verdict is recomputed: publish = no high, no medium, whatever the checker wrote
-        if (!c.high && !c.medium) Object.assign(L, { stage: 'done', status: 'publish', tries: 0, doneOn: today() });
-        else if (L.round >= MAX_FIX_ROUNDS) Object.assign(L, { stage: 'done', status: 'review', tries: 0, doneOn: today() });
+      } else { // check: the script's issues join the checker's (written into the report, so the fixer sees them), then the verdict
+        const draft = JSON.parse(fs.readFileSync(D(`draft/${id}.json`), 'utf8'));
+        const own = j.issues.filter(x => x.by !== 'script'); // idempotent: an ingest cut off after this write adds them only once
+        const added = [...lib.budgetIssues(draft, { tier: L.tier, round: L.round }), ...lib.votaTuIssues(draft, j, { round: L.round })].map(x => ({ ...x, by: 'script' }));
+        j.issues = [...own, ...added];
+        fs.writeFileSync(file, JSON.stringify(j, null, 1));
+        // publish = no high and no medium (a must-cover article left out counts as medium); the checker's own verdict is ignored
+        const v = lib.afterCheck(L.round, j);
+        L.issues = v.issues; L.lastVerdict = j.verdict;
+        if (v.status) Object.assign(L, { stage: 'done', status: v.status, tries: 0, doneOn: today() });
         else Object.assign(L, { stage: 'fix', tries: 0 });
       }
       moved++;
@@ -203,6 +201,7 @@ function ingest() {
   }
   save(st);
   console.log(`ingest: ${moved} steps advanced, ${rejected} files rejected (see state.json badLog / bad/)`);
+  exportDone(st);
 }
 
 // ---------------------------------------------------------------- batches
@@ -215,8 +214,9 @@ function lawBlock(stage, id, L) {
 }
 function prompt(stage, ids, st) {
   const role = { write: 'WRITER', check: 'independent CHECKER', fix: 'FIXER' }[stage];
-  return `You are the ${role} for the Vota tu law-explanation job. Read this brief completely before anything else: ${ABS(path.join(PILOT, BRIEFS[stage]))}` +
-    (stage === 'fix' ? `\nThe fixer also reads the writing rules it points to: ${ABS(path.join(PILOT, BRIEFS.write))}` : '') +
+  return `You are the ${role} for the Vota tu law-explanation job. Read these briefs completely before anything else, in this order:\n1. ${ABS(path.join(PILOT, BRIEFS[stage]))}` +
+    (stage === 'fix' ? `\n2. the writing rules it points to: ${ABS(path.join(PILOT, BRIEFS.write))}` : '') +
+    `\n${stage === 'fix' ? 3 : 2}. the Vota tu rules, which OVERRIDE the briefs above where they differ (read the part for your role): ${ABS(VOTATU_BRIEF)}` +
     `\n\nYou have ${ids.length} law(s) below. Treat EACH as a completely separate job, exactly as the brief describes it for one law: read ALL of its original (for a PDF, every page), do the work, write its file, then move to the next. Carry nothing from one law to the next. ` +
     `Do not read any file that is not listed for the law you are on. Do not count words yourself (a script does). ` +
     `Every output file must be valid JSON in exactly the shape the brief gives, including "id". If you cannot finish a law, write NOTHING for it and say so in your reply — never a partial file.\n\n` +
@@ -276,20 +276,61 @@ function status() {
   const pub = L.filter(x => x.status === 'publish').length, rev = L.filter(x => x.status === 'review').length;
   if (pub + rev) console.log(`publish rate so far: ${pub}/${pub + rev} (${Math.round(100 * pub / (pub + rev))}%)  — plan expects about half`);
 }
-function exportDraft() {
-  const st = load(), items = {};
+/**
+ * done/<id>.json for every law that reached 'publish' (tracked in git; run/ is not). Only the published fields + id, sha256 and doneOn: notes for
+ * the tool builders (duvidas, notas) stay out. A law that ended in 'review' gets no file: it keeps its old card. The two pilot laws seeded from
+ * ready/ are left to ready/ (they carry their reviewer). Rewrites only changed files, so a re-run is a no-op.
+ */
+const PUBLISHED = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'naPratica'];
+function exportDone(st = load()) {
+  fs.mkdirSync(DONE, { recursive: true });
+  let n = 0, wrote = 0;
   for (const [id, L] of Object.entries(st.laws)) {
-    if (L.status !== 'publish' && L.status !== 'review') continue;
+    if (L.status !== 'publish' || /^seeded/.test(L.note ?? '')) continue;
     const f = D('draft/' + id + '.json'); if (!fs.existsSync(f)) continue;
-    const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-    const rep = D(`report/${id}.r${L.round}.json`);
-    const open = fs.existsSync(rep) ? JSON.parse(fs.readFileSync(rep, 'utf8')).issues.filter(x => x.severity !== 'low' || L.status === 'review') : [];
-    const { duvidas, notas, ...pub } = j;
-    items[id] = { ...pub, pages: L.pages, sha256: L.sha256, status: L.status, openIssues: L.status === 'review' ? open : [] };
+    const j = JSON.parse(fs.readFileSync(f, 'utf8')), out = { id };
+    for (const k of PUBLISHED) if (j[k] !== undefined) out[k] = j[k];
+    Object.assign(out, { sha256: L.sha256 ?? null, doneOn: L.doneOn ?? null });
+    const file = path.join(DONE, id + '.json'), text = JSON.stringify(out, null, 1) + '\n';
+    n++;
+    if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { fs.writeFileSync(file, text); wrote++; }
   }
-  fs.writeFileSync(D('explicacoes.draft.json'), JSON.stringify({ generatedAt: new Date().toISOString(), model: 'claude-sonnet-5-5', promptVersion: 'v5-subscription', items }, null, 1));
-  console.log(`exported ${Object.keys(items).length} laws to run/explicacoes.draft.json (NOT the site file; duvidas/notas/checker text of low issues stay out)`);
+  console.log(`export: ${n} published laws in done/ (${wrote} written now). They reach the site through \`node tools/explicacoes.mjs publish\` (deploy step 6c) once done/ is committed.`);
+}
+
+
+// Reset laws to the write step and delete their drafts/reports/fixes/done file (used when a step was done without being able to read the PDF pages).
+function requeue(ids) {
+  const st = load();
+  for (const id of ids) {
+    const L = st.laws[id]; if (!L) { console.log('requeue: unknown law ' + id); continue; }
+    for (const k of ['issues', 'lastVerdict', 'lastWords', 'doneOn', 'stuck', 'note']) delete L[k];
+    Object.assign(L, { stage: 'write', round: 0, tries: 0, status: null });
+    for (const sub of ['draft', 'report', 'fixed', 'bad']) {
+      const dir = D(sub); if (!fs.existsSync(dir)) continue;
+      for (const f of fs.readdirSync(dir)) if (f.startsWith(id + '.')) fs.unlinkSync(path.join(dir, f));
+    }
+    const dn = path.join(DONE, id + '.json'); if (fs.existsSync(dn)) fs.unlinkSync(dn);
+    console.log('requeue: ' + id + ' back to write');
+  }
+  save(st);
+}
+
+// Mark laws as published from a hand-made run/draft/<id>.json that passes the draft rules, with no write/check/fix cycle. Used to add "naPratica" to
+// packages that were already checked against the source (2026-11-18): the example is made from the package's own sections, so the source is not read again.
+async function adopt(ids) {
+  await useLib();
+  const st = load();
+  for (const id of ids) {
+    const L = st.laws[id], f = D('draft/' + id + '.json');
+    if (!L || !fs.existsSync(f)) { console.log('adopt: ' + id + ': no law or no draft file'); continue; }
+    const [j, err] = readJson(f), bad = err ? [err] : checkDraft(id, j, L);
+    if (bad.length) { console.log('adopt: ' + id + ' REFUSED: ' + bad.join('; ')); continue; }
+    Object.assign(L, { stage: 'done', status: 'publish', tries: 0, doneOn: L.doneOn ?? today(), note: 'adopted: naPratica added from the package itself, source not re-read' });
+    console.log('adopt: ' + id + ' published');
+  }
+  save(st); exportDone(st);
 }
 
 const cmd = process.argv[2];
-({ prep, ingest, next, status, export: exportDraft }[cmd] || (() => console.log('usage: node queue.cjs prep|ingest|next|status|export')))();
+({ prep, ingest, next, status, export: () => exportDone(), requeue: () => requeue(process.argv.slice(3)), adopt: () => adopt(process.argv.slice(3)) }[cmd] || (() => console.log('usage: node queue.cjs prep|ingest|next|status|export|requeue <id...>|adopt <id...>')))();

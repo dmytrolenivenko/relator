@@ -158,5 +158,56 @@ What you write is published as it is, after the automatic check and fix. Nobody 
 One short line that says what the initiative would do, in everyday words: 4 to 14 words, starts with a verb in the infinitive ("Dar…", "Proibir…", "Recomendar ao Governo que…", "Criar…"), no full stop, no party, no judgment word, nothing that is not in your explanation. It is shown in lists, above the official title. Write it last, with the card text.
 Example: «Dar direito a renegociar o crédito à habitação com taxa de esforço elevada».
 
+### Card text: start with the effect (v7)
+The card text never opens with who decides or recommends ("A Assembleia da República recomendaria ao Governo que…", "O Governo ficaria autorizado a…", "Este projeto…"). It opens with the people or the thing that would change and what would happen to them: «Os contribuintes poderiam escolher receber a descida do IRS de 2025 no reembolso de 2026, em vez de a sentirem durante o ano.» Say that it is a recommendation to the Government only when it matters, and then at the end («…, recomenda a Assembleia ao Governo.») or with one word («Recomendação:»).
+
 ### Output: add the field
 The JSON gets one more string field, "tituloSimples", next to "cardText".
+
+## v8 additions (2026-11-18: one standard for every law on the site). These OVERRIDE anything above that conflicts.
+Every explanation on the site now has the same six sections as the Vota tu cards: **Hoje · O que mudaria · Quem seria afetado · Porquê, segundo quem
+propõe · Quando · Na prática**. The sixth section is no longer "oQueOTextoNaoDiz": **that field does not exist any more, do not write it.** Write
+"naPratica" instead, always present (a string, or null in the rare case of rule 6 below).
+
+### Where the doubts go now
+Everywhere above that says "put it in oQueOTextoNaoDiz" (an unclear term, a doubt, a drafting slip, a cross-reference that does not match, a
+revocation a voter would care about): say it, neutrally and in one short clause, **in the section it belongs to** («quando», «quemSeriaAfetado»,
+the item of «oQueMudaria» it concerns: «o texto não diz quem paga»). Do not make a list of what is missing. Notes only for the tool builders go to
+"duvidas", as before.
+
+### The sixth section: "naPratica" (a simplified example)
+It does not repeat «Hoje» and «O que mudaria»: it **applies** them to one simple, concrete case, so a reader can picture what changes for someone.
+It does not need numbers: a plain scenario is the normal case.
+
+**What it is:** a simplified example of 2 to 4 short lines in ONE string, lines separated by the two characters \n (never a real line break inside
+the JSON string), about 30 to 90 words (they count in the length cap). The shape is always: **who (a simple, ordinary case) · how it works today ·
+how it would work with this text · what is different**. Two examples, one with numbers and one without:
+```
+"naPratica": "Uma família com 2 dependentes, um deles com 2 anos.\nHoje: 2 × 600 € + 126 € = 1 326 € abatidos ao imposto.\nCom esta lei: 2 × 800 € + 150 € = 1 750 €.\nDiferença: 424 € a menos de imposto, desde que o imposto a pagar chegue a esse valor."
+"naPratica": "Uma associação de pais quer ser ouvida sobre uma nova lei da educação.\nHoje: pode enviar um pedido por escrito, sem garantia de resposta.\nCom esta lei: a comissão teria de a receber numa audição.\nDiferença: passa de poder pedir a ter direito a ser ouvida."
+```
+**Rules**
+1. **Apply only what the text says.** The example uses only rules, conditions, amounts and dates that are in the original. Any detail the example
+   needs that the text does not give (an income, a spending, a place) is an **assumption the example states openly** («Se gastar 4 000 €»,
+   «uma empresa pequena»). Never an estimate of prices, jobs, the economy, behaviour or the cost to the State, unless the text gives that number.
+2. **Numbers only when the text has them.** If the text changes an amount, limit, rate, age or deadline, the example does the arithmetic, line by
+   line, results included, written as «a × b = c» or «a + b = c» so it can be checked. If it does not (a procedure, a right, an obligation, a ban,
+   who decides), write the example **in words**, with no figures. Do not invent figures to make a word-example look precise. An assumed amount is a
+   round one (1 000 €, 10 000 €).
+3. **A fixed, neutral case, never a chosen one.** Pick the case by the kind of text, not to make it look good or bad:
+   - a limit, ceiling, deduction or threshold: **two cases, one below the limit (nothing changes) and one above**;
+   - a rate or amount per person or per thing: one round input (1 000 €, 10 000 €) or the household or company the text itself describes;
+   - a deadline, date or period: a concrete calendar case in the text's own terms (an invoice issued in March);
+   - a right, duty, procedure or ban: **one ordinary person or body in the situation the text covers**, then today's route and the new one;
+   - a **recommendation** to the Government (a resolution): the case of a person the recommendation is about, today, then **«Se o Governo seguir a
+     recomendação:»** (a recommendation obliges no one, so never «com esta lei»).
+4. **Today and with the text side by side**, same case, then the difference in plain words («mais 200 €», «mais dois dias», «passa de poder pedir a
+   ter direito»). Say a condition that decides the result once («desde que…»).
+5. **Neutral words, no party or author, no legal wording.** State the difference, never call it good or bad.
+6. **`null` is rare.** Only when the text gives nothing a person could meet in practice: a vote of thanks or condolence, a change of who sits on a
+   body with no effect to picture, a report. If you can say **who would notice what, and when**, write the example. A forced example that applies no
+   real rule of the text is worse than none.
+
+### Output (replaces the shape above)
+{ "id", "tituloSimples", "hoje", "oQueMudaria": [...], "quemSeriaAfetado", "porque", "quando", "naPratica": "<string>" or null, "cardText", "duvidas": [...] }
+No "oQueOTextoNaoDiz" key.

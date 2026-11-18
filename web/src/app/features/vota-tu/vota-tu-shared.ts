@@ -3,7 +3,8 @@ import { pontos, phoneShape } from './pontos';
 import { partyColor } from '../../core/site/party-colors';
 import { THEMES as SITE_THEMES, ThemeFilter, committeeCode, matchesCommittee, readThemeFilter, subColor, subsOf, themeFilterLabel, themeFilterOn } from '../../core/site/themes';
 import type { ResumoItem } from '../../core/models/resumos.models';
-import { DeputyLite, Law, POOL_SCOPE, VotaTuData } from './vota-tu-data';
+import { DeputyLite, Law, LawText, POOL_SCOPE, VotaTuData } from './vota-tu-data';
+import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
 import * as scoring from './scoring';
 import { namesAuthorIn, titleToShow } from './plain-title';
 import { Ans, Answered, Arg, Cad, GameId, RegistoSink, Score, has } from './vota-tu-types';
@@ -269,12 +270,15 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   function backFaceBase(law: Law, a: { a: Ans; double?: boolean }, extra?: string, hl?: string[], secret?: boolean): string {
     const same = a.a === 'skip' ? [] : PARTIES.filter(p => law.pos[p] === a.a);
     const say = a.a === 'skip' ? 'Não sei: não conta para ninguém.' : same.length ? `<span>Votaram como tu${a.double ? ' (×2)' : ''}:</span>${chips(same)}` : 'Nenhum partido votou como tu.';
-    // One glance: who voted like you. The meta line, the full party grid and the source wait behind "Detalhes".
-    return `<div class="fb"><div class="fb-say">${extra || say}</div><details class="rule fb-more"><summary>Detalhes</summary><p class="fb-meta">${secret ? secretLine(law) : resultLine(law)}</p>${!secret && law.note ? `<p class="fb-meta">${esc(law.note)}</p>` : ''}${posGrid(law, hl)}${srcOf(law)}</details></div>`;
+    // After the vote: what it was (the simple title) and who proposed it, then who voted like you; the party grid and the link wait behind
+    // «Detalhes». Where the author stays secret (the Funil's final, the journey) there is no author line, and the title shows only if it does not name the author.
+    const t = (RES.get(law.iniId)?.plainTitle ?? '').trim();
+    const head = (t && !(secret && namesAuthor(t, law)) ? `<p class="fb-t">${esc(t)}</p>` : '') + (secret ? '' : `<p class="fb-meta">${resultLine(law)}</p>`);
+    return `<div class="fb">${head}<div class="fb-say">${extra || say}</div><details class="rule fb-more"><summary>Detalhes</summary>${secret ? `<p class="fb-meta">${secretLine(law)}</p>` : ''}${!secret && law.note ? `<p class="fb-meta">${esc(law.note)}</p>` : ''}${posGrid(law, hl)}${srcOf(law)}</details></div>`;
   }
 
   /* «O que é isto?»: the E3 summary of the law's text as a closed fold on every swipe card. It only helps to answer: never the question, never the score. */
-  const RES = new Map<string, ResumoItem | null>();
+  const RES = new Map<string, LawText | null>();
   /** A summary that names a party, a parliamentary group or a deputy would give away the author the card hides: it waits for the back of the card. */
   const namesAuthor = (text: string, law: Law): boolean => namesAuthorIn(text, PARTIES.map(p => ({ code: p, name: nameOf(p) })), law.auth.split(', '));
   /**
@@ -324,9 +328,9 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    * has no full description and says so.
    */
   function cardFolds(law: Law, kind: string): string {
-    const r = RES.get(law.iniId), hasSummary = !!r?.sentences?.length;
-    const none = !hasSummary && r?.tooLong ? '<p class="q-by">Texto demasiado longo para resumir.</p>' : '';
-    return `${none}${hasSummary ? whatIsIt(law) : ''}<details class="q-off" data-keep="off-${kind}-${esc(law.id)}"><summary>Ver título original e texto</summary><p class="q-offt">«${esc(law.title.trim())}» <span class="q-num">${esc(law.num)}</span></p>${srcOf(law)}</details>`;
+    const r = RES.get(law.iniId), hasText = !!r?.explicacao || !!r?.sentences?.length;
+    const none = !hasText && r?.tooLong ? '<p class="q-by">Texto demasiado longo para resumir.</p>' : '';
+    return `${none}${hasText ? whatIsIt(law) : ''}<details class="q-off" data-keep="off-${kind}-${esc(law.id)}"><summary>Ver título original e texto</summary><p class="q-offt">«${esc(law.title.trim())}» <span class="q-num">${esc(law.num)}</span></p>${srcOf(law)}</details>`;
   }
   /**
    * The head of a law on every card: its short text big, «Resumido com IA» (the only thing said about how it was made), then the two folds
@@ -334,6 +338,11 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
    * link, as the games always showed it. `kind` = the card, a duel side or a red-line card, each with its own title element. The head is
    * refilled in place when the summary arrives (loadPlain, which lawHead starts itself).
    */
+  /** The line under a card's lead: «Explicado com IA» when it is the law's AI package (card text or simple title), else «Resumido com IA» (the old summary texts). */
+  function aiBy(law: Law, lead: string): string {
+    const x = RES.get(law.iniId)?.explicacao;
+    return x && (lead === x.cardText || lead === x.tituloSimples) ? 'Explicado com IA' : 'Resumido com IA';
+  }
   function lawHead(law: Law, kind: 'card' | 'duel' | 'line', open = false): string {
     loadPlain([law]);
     const long = law.title.length > TITLE_CLAMP, lead = cardLead(law, open);
@@ -345,7 +354,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     // Still loading: two quiet bars (not the long official title, which would jump to the text a moment later).
     if (!lead && !RES.has(law.iniId) && !GAVE_UP.has(law.iniId)) return `<div class="q-head ld" ${at} aria-busy="true"><span class="q-skel"></span><span class="q-skel s"></span></div>`;
     if (!lead) return `<div class="q-head" ${at}>${title}${whatIsIt(law)}${srcOf(law)}</div>`;
-    return `<div class="q-head pl" ${at}><p class="q-plain">${esc(lead)}</p><p class="q-by">Resumido com IA</p>${cardFolds(law, kind)}</div>`;
+    return `<div class="q-head pl" ${at}><p class="q-plain">${esc(lead)}</p><p class="q-by">${aiBy(law, lead)}</p>${cardFolds(law, kind)}</div>`;
   }
   /** Fetch the summaries of these laws (once each) and, as each one arrives, swap its plain head in where it is on screen. */
   function loadPlain(laws: (Law | undefined)[], then?: () => void): void {
@@ -358,9 +367,25 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
       d.resumo(law.iniId).then(r => RES.set(law.iniId, r), () => RES.set(law.iniId, null)).then(() => { PENDING.delete(law.iniId); clearTimeout(slow); swap(); });
     }
   }
+  /** The six sections of a law's AI package, as the «Explicação» fold shows them (the card text is already the card's head). */
+  const EXP_PARTS: [keyof ExplicacaoItem, string][] = [['hoje', 'Hoje'], ['oQueMudaria', 'O que mudaria'], ['quemSeriaAfetado', 'Quem seria afetado'], ['porque', 'Porquê'], ['quando', 'Quando'], ['naPratica', 'Na prática'], ['oQueOTextoNaoDiz', 'O que o texto não diz']];
+  const expText = (x: ExplicacaoItem): string => [x.hoje, ...x.oQueMudaria, x.quemSeriaAfetado, x.porque, x.quando, x.naPratica, x.oQueOTextoNaoDiz].filter(Boolean).join(' ');
+  function expBody(x: ExplicacaoItem, link: string): string {
+    const part = ([k, h]: [keyof ExplicacaoItem, string]): string => {
+      const v = x[k];
+      if (Array.isArray(v)) return `<p class="ex-h">${h}</p>${v.length > 1 ? `<ul class="ex-l">${v.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p>${esc(v[0] ?? '')}</p>`}`;
+      return typeof v === 'string' && v.trim() ? `<p class="ex-h">${h}</p>${v.split('\n').filter(l => l.trim()).map(l => `<p>${esc(l)}</p>`).join('')}` : '';
+    };
+    return `${EXP_PARTS.map(part).join('')}<p class="ai">Explicado com IA a partir do texto oficial${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">ver o original</a>` : ''}</p>`;
+  }
   function whatBody(law: Law, reveal: boolean): string {
     if (!RES.has(law.iniId)) return '<p class="muted">A carregar o resumo…</p>';
     const r = RES.get(law.iniId);
+    // A law with an AI package: its six sections, held back until the vote if they name the author (the card keeps it secret).
+    if (r?.explicacao) {
+      if (!reveal && namesAuthor(expText(r.explicacao), law)) return '<p>A explicação desta lei nomeia quem a propôs: aparece depois de responderes.</p>';
+      return expBody(r.explicacao, r.link.startsWith('https://') ? r.link : '');
+    }
     if (r?.sentences?.length) {
       if (!reveal && namesAuthor(r.sentences.map(s => s.text).join(' '), law)) return '<p>O resumo desta lei nomeia quem a propôs: aparece depois de responderes.</p>';
       const pdf = r.link.startsWith('https://') ? r.link : '';
@@ -372,8 +397,10 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   }
   function whatIsIt(law: Law, reveal = false): string {
     // Loaded and nothing to show (no description, not too long): no fold at all, never «Ainda sem resumo.».
-    if (RES.has(law.iniId) && !RES.get(law.iniId)?.sentences?.length && !RES.get(law.iniId)?.tooLong) return '';
-    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>Ver descrição completa</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
+    const r = RES.get(law.iniId);
+    if (RES.has(law.iniId) && !r?.explicacao && !r?.sentences?.length && !r?.tooLong) return '';
+    // A law with an AI package shows its six sections («Explicação»); the others keep the summary («Ver descrição completa»).
+    return `<details class="rule what" data-keep="what${reveal ? 'b' : ''}-${esc(law.id)}" data-law="${esc(law.id)}" data-ini="${esc(law.iniId)}" data-rev="${reveal ? 1 : 0}"><summary>${r?.explicacao ? 'Explicação' : 'Ver descrição completa'}</summary><div class="what-b">${whatBody(law, reveal)}</div></details>`;
   }
   /** A fold was opened: load the summary once, then fill that fold's body in place (no re-render of the card). */
   function openWhat(el: HTMLDetailsElement): void {
@@ -440,7 +467,7 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
   const render = (toTop: boolean): void => hooks.render(toTop);
   const go = (g: GameId): void => hooks.go(g);
 
-  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
+  return { endScreen, endButtons, CANDS: d.cands, GOV_UNIT, UNITS, UNITS_ALL, GROUPS_OF, unitOf, setField, fieldIsAll, ptsSum: scoring.ptsSum, shownLine: scoring.shownLine, imanPic, twoPic, PARTIES, nameOf, colorOf, SEATS, POS_SHORT, posKey, THEMES, ALL, themeOf, inPick, inPicks, pickLabel, pickColor, PICKS, pickOf, byDate, now, TODAY, NEUTRAL, shuffled, neutralMap, timers, later, POOL_RULE, ADAPT_RULE, LIFE, balanced, dealCards, nextCard, pts, scoreOf, rankOf, FUNNEL, shortlist, isTie, RULE_SCORE, countsLine, esc, MES, dt, chip, chips, list, themeLabel, shortTheme, pc, finGrid, posGrid, lawNotes, separating, posLine, recap, srcOf, notRec, dots, ANS_LABEL, glossBtn, resultLine, resWord, ruleBox, rankBox, animState, resetAnim, anim, TITLE_CLAMP, cardShell, swipeCard, swipeButtons, whatIsIt, openWhat, cardLead, aiBy, cardFolds, lawHead, loadPlain, plainOf, district, saveDistrict, deputiesLoaded, loadDeps, bindSwipe, flipIn, secretRes, secretLine, backFace, CAD_KEY, CAD, saveCad, sameAnswer, closeNote, splits, ui, bar, toast, hooks, render, go, scr, d, track, record };
 }
 
 export type Shared = ReturnType<typeof createShared>;
