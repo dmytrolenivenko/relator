@@ -1851,3 +1851,90 @@
 .vt .dm-rev { gap: 4px; }
 .vt .dm-rev .duo-verdict { font-size: 17px; }
 .vt .dm-rev .dm-next { min-height: 40px; }
+
+/* Act 2 · «O que prometem»: a stage of bubbles, each held by a masked Ponto; signed ones glow green (plan «O teu percurso 3→8»). */
+.vt .pm { display: grid; gap: 10px; }
+.vt .pm-list { display: grid; gap: 8px; }
+.vt .pm-b { display: grid; grid-template-columns: 46px minmax(0, 1fr) 22px; gap: 10px; align-items: start; text-align: left; width: 100%; padding: 12px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg); cursor: pointer; transition: border-color .2s, background .2s, transform .35s var(--ease-move, ease); font: inherit; color: inherit; }
+.vt .pm-b.none { cursor: default; opacity: .55; border-style: dashed; }
+.vt .pm-b.on { border-color: var(--green); background: color-mix(in srgb, var(--green) 9%, var(--bg)); transform: translateY(-1px); }
+.vt .pm-p { color: var(--nc, #8FB9A1); width: 46px; display: block; }
+.vt .pm-p svg { width: 100%; display: block; }
+.vt .pm-t { display: grid; gap: 4px; }
+.vt .pm-t q { font-size: 16px; line-height: 1.35; quotes: '«' '»'; }
+.vt .pm-t small { color: var(--muted, #5B6761); font-size: 12px; }
+.vt .pm-ck { font-style: normal; font-weight: 700; color: var(--green); }
+@media (prefers-reduced-motion: reduce) { .vt .pm-b { transition: none; } }
+
+/* Act 8 · «O teu dia»: the deep-green door of the hub for the hero, and two game-tile hooks into «Posso votar?» and «Como se vota». */
+.vt .dia { display: grid; gap: 14px; }
+.vt .dia-hero { display: grid; gap: 6px; padding: 22px 20px; border-radius: 16px; background: var(--deep); color: var(--on-deep); }
+.vt .dia-hero .kick { color: var(--on-deep-muted); }
+.vt .dia-hero h2 { font-size: 30px; margin-top: 2px; }
+.vt .dia-hero p { color: var(--on-deep-muted); }
+.vt .dia-hooks { display: grid; gap: 10px; }
+.vt .dia-hook { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 14px; align-items: center; text-align: left; width: 100%; padding: 12px 14px 12px 12px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--bg); color: inherit; text-decoration: none; font: inherit; cursor: pointer; transition: border-color .2s, transform .3s var(--ease-move, ease); }
+.vt .dia-hook:hover { border-color: var(--green); transform: translateY(-2px); }
+.vt .dia-pic svg { width: 96px; height: auto; display: block; }
+.vt .dia-hook .t { display: grid; gap: 3px; }
+.vt .dia-hook .t b { font-size: 18px; }
+.vt .dia-hook .t span { font-size: 13px; color: var(--muted); line-height: 1.3; }
+.vt .dia-hook .t small { font-size: 12px; color: var(--green); font-weight: 600; }
+.vt .dia-hook i { font-style: normal; font-size: 20px; color: var(--green); }
+@media (min-width: 760px) { .vt .dia-hero { padding: 30px 32px; } .vt .dia-hero h2 { font-size: 40px; } .vt .dia-hooks { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .vt .dia-hook { transition: none; } .vt .dia-hook:hover { transform: none; } }
+
+/* The scene of each act, on its cover (scenes.ts): a place of its own per act, in the site's greys and greens. */
+.vt .pt-scene { border-radius: 14px; background: var(--green-soft); border: 1px solid var(--green-line, #CFE5D5); overflow: hidden; }
+.vt .pt-scene svg { display: block; width: 100%; height: auto; max-height: 130px; }
+.vt .sc-prometem { background: #FAF5E0; border-color: #EBDDA6; }
+.vt .sc-queres { background: #F2F4F2; border-color: var(--line-strong); }
+.vt .sc-linhas { background: #FCEFED; border-color: #F2CFCB; }
+.vt .sc-dossie { background: #F7FBF8; }
+.vt .sc-final { background: #F2F4F2; border-color: var(--line-strong); }
+.vt .sc-boletim, .vt .sc-dia { background: #F2F4F2; border-color: var(--line-strong); }
+
+/* «A tua mesa» (act 6): topics × finalists, three dots a cell (D what it wrote, F what it proposed, V how it voted). Full = in your favour. */
+.vt .bd-w { display: grid; gap: 10px; }
+.vt .bd-w h3 { font-size: 20px; }
+.vt .bd { display: grid; grid-template-columns: minmax(74px, 1.2fr) repeat(var(--n, 3), minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+.vt .bd-h { display: grid; justify-items: center; gap: 1px; padding: 6px 2px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); font: inherit; color: inherit; cursor: pointer; }
+.vt .bd-h i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.vt .bd-h b { font-size: 14px; }
+.vt .bd-h small { font-size: 11px; color: var(--muted); }
+.vt .bd-h.on { border-color: var(--green); background: var(--green-soft); }
+.vt .bd-r { display: flex; align-items: center; font-size: 13px; font-weight: 600; line-height: 1.25; }
+.vt .bd-c { display: flex; gap: 4px; justify-content: center; align-items: center; min-height: 44px; padding: 4px 2px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); cursor: pointer; transition: border-color .2s, background .2s, transform .25s var(--ease-move, ease); }
+.vt .bd-c:hover { border-color: var(--green); transform: translateY(-1px); }
+.vt .bd-c.open { border-color: var(--green); background: var(--green-soft); }
+.vt .bd-m { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font: 700 10px var(--sans); font-style: normal; flex: none; }
+.vt .bd-m.f { background: var(--green); color: #fff; }
+.vt .bd-m.h { background: #fff; color: var(--green); box-shadow: inset 0 0 0 1.5px var(--green); }
+.vt .bd-m.e { background: var(--line); color: #fff; opacity: .7; }
+.vt .bd-sw { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.vt .bd-chip { display: inline-flex; gap: 6px; align-items: center; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: 99px; background: var(--bg); font: inherit; font-size: 13px; cursor: pointer; }
+.vt .bd-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.vt .bd-chip:hover { border-color: var(--green); }
+.vt .bd-det { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--green); border-left: 4px solid var(--c, var(--green)); border-radius: 12px; background: var(--bg); }
+.vt .bd-det p { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 14px; }
+.vt .bd-det .bd-dk { display: block; font-size: 13px; color: var(--muted); }
+.vt .bd-det small { color: var(--muted); }
+.vt .bd-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 12px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .vt .bd-c { transition: none; } .vt .bd-c:hover { transform: none; } }
+.vt .bd-leg span { display: inline-flex; gap: 5px; align-items: center; }
+.vt .pt-hemi { display: block; max-width: 340px; margin: 4px auto 0; } .vt .pt-hemi svg { display: block; width: 100%; height: auto; }
+.vt .ese { display: grid; gap: 8px; } .vt .ese-say { font-size: 14px; padding: 10px 12px; border-left: 4px solid var(--green); background: var(--green-soft); border-radius: 8px; }
+
+/* Each pinned act gets its own tint and dot (the same families as its cover scene), and the map gives the card room on a phone. */
+.vt .pt-act b::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--act, var(--green)); margin-right: 7px; }
+.vt .pt-stage.st-prometem { --act: #E6C200; background: #FAF5E0; border-bottom-color: #EBDDA6; }
+.vt .pt-stage.st-queres { --act: #56625B; background: #F2F4F2; }
+.vt .pt-stage.st-cartas { --act: var(--green); background: var(--green-soft); border-bottom-color: var(--green-line, #CFE5D5); }
+.vt .pt-stage.st-linhas { --act: var(--red); background: #FCEFED; border-bottom-color: #F2CFCB; }
+@media (max-width: 899px) {
+  .vt .radar.pin .rd-box { width: min(100%, 23vh, 190px); }
+  .vt .radar.pin .rd .rp { width: 24px; }
+  .vt .radar.pin .me { width: 20px; height: 20px; font-size: 8px; }
+}
+@media (min-width: 900px) { .vt .pt-stage[class*="st-"] { border-radius: 14px; padding: 12px; } }
+.vt .duel .q-plain, .vt .duel h3 { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }

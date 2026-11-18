@@ -1,0 +1,138 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { importTs } from './lib/ts.mjs';
+
+/*
+ * «O que prometem» (act 2 of «O teu percurso»): the programme quotes of each topic, the rounds, and the share of quotes the reader
+ * would sign. Real data: web/public/programas/defendem.json and data/candidaturas.json.
+ */
+const M = await importTs('src/app/features/vota-tu/percurso-prometem.ts');
+const D = await importTs('src/app/features/vota-tu/dossier.ts');
+const PUB = path.resolve(import.meta.dirname, '../../web/public');
+const read = f => JSON.parse(fs.readFileSync(path.join(PUB, f), 'utf8'));
+const def = read('programas/defendem.json');
+const cands = read('data/candidaturas.json').candidaturas;
+const units = cands.map(c => c.code);
+const progOf = u => cands.find(c => c.code === u)?.programme ?? null;
+
+test('quotable: whole sentences of 9 to 24 words that stand alone', () => {
+  assert.equal(M.quotable('Reduzir o IRS em 2.000 milhões de euros, em especial para a classe média e os jovens.'), true);
+  assert.equal(M.quotable('Reduzir o IRS.'), false, 'too short');
+  assert.equal(M.quotable('reduzir o IRS em 2.000 milhões de euros, em especial para a classe média.'), false, 'not a sentence start');
+  assert.equal(M.quotable('Estas medidas permitem reduzir o IRS em 2.000 milhões de euros, em especial para a classe média.'), false, 'leans on the paragraph');
+  assert.equal(M.quotable('Reforçar o aprovisiona- mento de medicamentos nos hospitais e centros de saúde de todo o país.'), false, 'PDF hyphen');
+  assert.equal(M.quotable(Array(30).fill('palavra').join(' ').replace(/^p/, 'P')), false, 'too long');
+});
+
+test('rounds: the first pick gets the first screen, topics belong to the picked themes, every round has speakers', () => {
+  for (const seed of [1, 7, 99]) {
+    const rs = M.roundsOf(def, ['habitacao', 'saude', 'financas'], units, progOf, seed);
+    assert.equal(rs.length, M.N_ROUNDS);
+    assert.equal(rs[0].theme, 'habitacao');
+    assert.deepEqual(rs.slice(0, 3).map(r => r.theme), ['habitacao', 'saude', 'financas']);
+    for (const r of rs) {
+      assert.ok(Object.values(r.quotes).filter(Boolean).length >= M.MIN_SPEAKERS, r.topic.id);
+      assert.ok(r.topic.id.startsWith(r.theme + '.'), r.topic.id);
+    }
+    assert.equal(new Set(rs.map(r => r.topic.id)).size, rs.length, 'no topic twice');
+  }
+});
+
+test('rounds: quotes are the party\'s own words from the right topic, repeatable per seed, and a candidacy without a programme is silent', () => {
+  const a = M.roundsOf(def, ['saude'], units, progOf, 5), b = M.roundsOf(def, ['saude'], units, progOf, 5);
+  assert.deepEqual(a, b);
+  for (const r of a) {
+    assert.equal(r.quotes.JPP, null, 'JPP published no programme');
+    for (const u of units) {
+      const q = r.quotes[u];
+      if (!q) continue;
+      const e = def.entries.find(x => x.i === q.id);
+      assert.equal(e.p, progOf(u));
+      assert.ok(e.a.includes(r.topic.id));
+      assert.equal(q.page, e.g);
+      assert.equal(M.quotable(q.q), true);
+    }
+  }
+});
+
+test('rounds: a theme the file does not know gives nothing, and no picks give no rounds', () => {
+  assert.deepEqual(M.roundsOf(def, ['nada'], units, progOf, 1), []);
+  assert.deepEqual(M.roundsOf(def, [], units, progOf, 1), []);
+});
+
+test('saidOf: signed quotes over the quotes shown; silence is not measured', () => {
+  const rs = M.roundsOf(def, ['habitacao', 'saude'], units, progOf, 3, 2);
+  const signed = new Set([rs[0].quotes.PS.id, rs[1].quotes.PS.id, rs[0].quotes.AD.id]);
+  const r = M.saidOf(rs, signed, units);
+  assert.deepEqual([r.PS.s, r.PS.m, r.PS.pct], [2, 2, 100]);
+  assert.equal(r.AD.s, 1);
+  assert.equal(r.JPP.pct, null, 'JPP has no quotes, so it is not measured');
+  assert.equal(r.JPP.m, 0);
+  const none = M.saidOf(rs, new Set(), units);
+  assert.equal(none.PS.pct, 0);
+  const early = M.saidOf(rs, signed, units, 1);
+  assert.equal(early.PS.m, 1, 'only the rounds played so far count');
+});
+
+test('combineAll: three parts weigh the same, a part not measured is left out, nothing measured is no score', () => {
+  const sh = (s, m) => ({ s, m, pct: m ? Math.round(100 * s / m) : null });
+  const say = { A: sh(1, 1), B: sh(0, 0) }, want = { A: sh(0, 1), B: sh(1, 1) }, vote = { A: sh(1, 2), B: sh(0, 0) };
+  const c = D.combineAll([say, want, vote], ['A', 'B', 'C']);
+  assert.equal(c.A.pct, Math.round((100 + 0 + 50) / 3));
+  assert.equal(c.B.pct, 100, 'B stands on the one part it was measured on');
+  assert.equal(c.C.pct, null);
+  assert.equal(c.A.m, 4);
+  // With one part absent everywhere it is the old two-part average.
+  const none = { A: sh(0, 0), B: sh(0, 0) };
+  assert.deepEqual(D.combineAll([none, want, vote], ['A']).A.pct, D.combine(vote, want, ['A']).A.pct);
+});
+
+// Act 1 as topics. The game's pick key of a topic's theme: the committee theme with its sub-theme, as vota-tu-shared builds it.
+const themeOf = t => ({ saude: 'social:saude', trabalho: 'social:trabalho', habitacao: 'economia:habitacao', economia: 'economia:economia', financas: 'estado:financas', educacao: 'educacao:educacao', cultura: 'educacao:cultura' })[t.split('.')[0]] ?? null;
+
+test('topicSpeakers: how many candidacies have a quotable sentence on each topic; JPP never counts', () => {
+  const sp = M.topicSpeakers(def, units, progOf);
+  assert.equal(Object.keys(sp).length, def.themes.reduce((n, t) => n + t.topics.length, 0));
+  for (const n of Object.values(sp)) assert.ok(n >= 0 && n <= units.length - 1);
+  assert.ok(sp['habitacao.rendas'] >= 6);
+});
+
+test('canPick: at most 4 topics, in at most 3 themes, no repeats, no unknown topic', () => {
+  assert.equal(M.canPick([], 'habitacao.rendas', themeOf), true);
+  assert.equal(M.canPick(['habitacao.rendas'], 'habitacao.rendas', themeOf), false, 'already picked');
+  assert.equal(M.canPick([], 'nada.nada', themeOf), false, 'unknown topic');
+  const four = ['habitacao.rendas', 'habitacao.compra', 'saude.sns', 'saude.mental'];
+  assert.equal(M.canPick(four, 'financas.irs', themeOf), false, 'a fifth topic');
+  assert.equal(M.canPick(['habitacao.rendas', 'saude.sns', 'financas.irs'], 'cultura.x', themeOf), false, 'a fourth theme');
+  assert.equal(M.canPick(['habitacao.rendas', 'saude.sns', 'financas.irs'], 'habitacao.compra', themeOf), true, 'a second topic of a theme already in');
+});
+
+test('themePicksOf: the game picks of the topics, distinct, in the order the topics were picked', () => {
+  assert.deepEqual(M.themePicksOf(['saude.sns', 'habitacao.rendas', 'saude.mental'], themeOf), ['social:saude', 'economia:habitacao']);
+  assert.deepEqual(M.themePicksOf([], themeOf), []);
+});
+
+test('roundsOfTopics: exactly the picked topics in the picked order, each with its speakers', () => {
+  const picked = ['financas.irs', 'habitacao.rendas', 'saude.sns'];
+  const rs = M.roundsOfTopics(def, picked, units, progOf, 11);
+  assert.deepEqual(rs.map(r => r.topic.id), picked);
+  assert.deepEqual(rs.map(r => r.theme), ['financas', 'habitacao', 'saude']);
+  for (const r of rs) assert.ok(Object.values(r.quotes).filter(Boolean).length >= M.MIN_SPEAKERS);
+  assert.deepEqual(M.roundsOfTopics(def, ['nada.nada'], units, progOf, 1), []);
+  assert.deepEqual(M.roundsOfTopics(def, picked, units, progOf, 11), rs, 'repeatable per seed');
+});
+
+const SC = await importTs('src/app/features/vota-tu/hemicycle.ts');
+test('hemicycleOf: one seat per deputy, the lit seats are exactly those of the lit candidacies, repeatable', () => {
+  const us = [{ code: 'A', seats: 91 }, { code: 'B', seats: 58 }, { code: 'C', seats: 60 }, { code: 'D', seats: 9 }, { code: 'E', seats: 12 }];
+  const h = SC.hemicycleOf(us, new Set(['B', 'D']));
+  assert.equal(h.total, 230);
+  assert.equal(h.lit, 67);
+  assert.equal((h.svg.match(/<circle/g) ?? []).length, 230);
+  assert.equal((h.svg.match(/#046A38/g) ?? []).length, 67);
+  assert.equal(SC.hemicycleOf(us, new Set(['B', 'D'])).svg, h.svg);
+  assert.equal(SC.hemicycleOf(us, new Set()).lit, 0);
+  assert.equal(SC.hemicycleOf([], new Set()).total, 0);
+});

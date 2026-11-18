@@ -46,3 +46,14 @@ Valid JSON; use « » for quotations. Reply with one line: the path you wrote.
 - Order of work: (1) restore anything the checker says changes the meaning; (2) fix strength and scope; (3) rewrite the card from the finished body; (4) only then cut
   duplication to approach the length tier. Staying above the tier is allowed when every remaining sentence carries a condition; say so in "notas".
 - You may reject a checker finding only by quoting the original that shows the checker is wrong (in "notas").
+
+## v6 additions (2026-11-18)
+- The writing rules are now BRIEF-writer-v5.md including its "v6 additions" (length cap 450 / 600 / 800 for the draft, must-cover articles, "hoje" from the text's context, no invented gloss, amending laws).
+- The checker report now carries a `coverage` list. For EVERY entry with `"status": "left out"` and `"mustCover": true`, open that article in the original and add its rule to the explanation (its own item or clause, with its numbers and conditions). This comes BEFORE any cutting.
+- A "hoje" that says "O texto não indica…" although the checker quoted context: rewrite it from that context.
+- The length targets of point 3 are replaced by the caps above; staying under them is a script rule, so cut duplication and background, never a condition.
+
+## v7 additions (2026-11-18: no human review any more)
+- Your output is published as it is. Apply the "v7 additions" of the writing rules (plain language, current spelling, the "tituloSimples" field).
+- Every checker issue in section "plainLanguage" is fixed by rewriting the sentence in everyday words, never by dropping a fact.
+- The output JSON carries "tituloSimples" (4 to 14 words, infinitive verb first, from your finished explanation). If the explanation you got has none, write it.

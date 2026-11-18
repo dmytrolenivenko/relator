@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOPICS, topicsOf, stanceOf } from './defendem-topics.mjs';
+import { HOT, hotOf } from './defendem-hot.mjs';
 import { nameTest, namesOfAll, playBlock, corpusOf, brokenWord } from './game-cards.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -51,16 +52,22 @@ export function build() {
       const a = themes.flatMap(t => topicsOf(t, e.quote).map(x => `${t}.${x}`));
       const row = { i: e.id, p: p.code, t: themes, q: e.quote, g: e.page };
       if (a.length) row.a = a;
+      const h = hotOf(e.quote);
+      if (h.length) row.h = h;
       const s = stanceOf(e.quote);
       if (s) row.s = s;
       if (a.length && blindOk(e.quote, names, corpus)) row.b = 1;
       entries.push(row);
     }
   }
-  const themes = THEMES.map(([key, label]) => ({ key, label, topics: TOPICS[key].map(([id, l]) => ({ id: `${key}.${id}`, label: l })) }));
+  const themes = THEMES.map(([key, label]) => ({ key, label, topics: TOPICS[key].map(([id, l, s]) => ({ id: `${key}.${id}`, label: l, s })) }));
+  const hot = Object.entries(HOT).map(([key, x]) => ({
+    key, label: x.label, acts: x.acts, ...(x.actsNot ? { actsNot: x.actsNot } : {}),
+    topics: [...x.topics.map(t => ({ id: `${key}.${t[0]}`, label: t[1], s: t[2], ...(t[3] ? { n: t[3] } : {}) })), ...(x.core ? [{ id: `${key}.outros`, label: 'Outras propostas do tema' }] : [])]
+  }));
   return {
-    generatedFrom: 'tools/frozen/programas/*.json (todos os programas), tools/programas/defendem-topics.mjs',
-    parties, themes, entries
+    generatedFrom: 'tools/frozen/programas/*.json (todos os programas), tools/programas/defendem-topics.mjs, tools/programas/defendem-hot.mjs',
+    parties, themes, hot, entries
   };
 }
 

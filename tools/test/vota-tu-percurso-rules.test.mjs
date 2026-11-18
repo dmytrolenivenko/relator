@@ -113,7 +113,7 @@ test('Frente a frente: only when the first two are within 5 points; laws that sp
 test('save: round trip; another version, too old, unreadable or naming a gone law are dropped', () => {
   const now = Date.UTC(2026, 10, 16), P = { ch: 3, ids: ['a', 'b'] }, ids = x => x.ids, known = id => id !== 'gone';
   assert.deepEqual(R.readSave(R.makeSave(P, now), now + 1000, ids, known), P);
-  assert.equal(R.readSave(JSON.stringify({ v: 2, at: now, P }), now, ids, known), null);
+  assert.equal(R.readSave(JSON.stringify({ v: 1, at: now, P }), now, ids, known), null);
   assert.equal(R.readSave(R.makeSave(P, now), now + 31 * 86_400_000, ids, known), null);
   assert.equal(R.readSave(R.makeSave({ ...P, ids: ['a', 'gone'] }, now), now, ids, known), null);
   assert.equal(R.readSave('{not json', now, ids, known), null);

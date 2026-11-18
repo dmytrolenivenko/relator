@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo C · Quem diz o quê</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .top { padding: 20px 0 4px; }
+  .top h1 { font-size: clamp(28px, 5.5vw, 42px); margin: 6px 0 4px; }
+  .game { max-width: 720px; margin: 8px auto 0; }
+  .dots { display: flex; gap: 6px; margin: 10px 0 14px; }
+  .dots i { flex: 1; height: 6px; border-radius: 3px; background: var(--band-2); }
+  .dots i.now { background: var(--ink); } .dots i.ok { background: var(--pos-f); } .dots i.no { background: var(--pos-c); }
+  .qc { border: 1px solid var(--line-strong); border-radius: 14px; padding: 22px 22px 18px; background: #fff; position: relative; min-height: 170px; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+  .qc .tp { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .qc .ql { font-size: clamp(19px, 3.4vw, 24px); line-height: 1.38; margin: 0; }
+  .qc .ql b { font-weight: 600; }
+  .qc.rv { border-left: 6px solid var(--c); }
+  .ask { margin: 16px 0 6px; font-weight: 600; }
+  .gs { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+  .g { border: 1px solid var(--line-strong); background: #fff; border-radius: var(--radius); padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 13px; font-weight: 600; }
+  .g:hover:not(:disabled) { box-shadow: var(--hover-ring); border-color: var(--green); }
+  .g:disabled { cursor: default; opacity: .45; }
+  .g.right { opacity: 1; border: 2px solid var(--pos-f); background: var(--green-soft); }
+  .g.wrong { opacity: 1; border: 2px solid var(--pos-c); background: #FBF0EE; }
+  .verdict { margin-top: 14px; border-radius: var(--radius); padding: 12px 14px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--band); animation: in .2s ease-out; }
+  .verdict b { font-size: 17px; }
+  .verdict .btn { margin-left: auto; }
+  @keyframes in { from { opacity: 0; transform: translateY(-4px); } }
+  .score { font-size: clamp(34px, 8vw, 56px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; margin: 6px 0 2px; }
+  .tal { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin: 14px 0; text-align: center; }
+  .tal div { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 12px; color: var(--muted); }
+  .tal b { color: var(--ink); font-size: 15px; }
+  .rl { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .rl li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: var(--radius); }
+  .rl li .ql { font-size: 14.5px; margin: 0; }
+  .rl li small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+  .rl li.no { background: #FBF7F6; }
+  .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  @media (max-width: 520px) { .tal .f svg { width: 24px; height: auto; } .tal span.s { display: none; } .qc { padding: 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="data.js"></script>
+<script src="shared.js"></script>
+<script>
+nav('c');
+const ROUNDS = 8;
+// Quotes the blind game may show (b: no party named, reads alone), of this theme, one party at a time so every programme turns up.
+function deal() {
+  const pool = D.entries.filter(e => e.b && e.h.some(h => h.startsWith(THEME.key + '.')));
+  const by = {}; for (const e of shuffle(pool, SEED)) (by[e.p] ??= []).push(e);
+  const cs = shuffle(Object.keys(by), SEED + 1), out = [];
+  for (let k = 0; out.length < ROUNDS && cs.length; k++) { const c = cs[k % cs.length]; if (by[c].length) out.push(by[c].shift()); if (k > 200) break; }
+  return shuffle(out, SEED + 2);
+}
+const rounds = deal();
+const topicOf = e => THEME.topics.find(t => e.h.includes(t.id))?.label ?? THEME.label;
+const S = { i: 0, picks: [], shown: false };
+
+function render() {
+  const done = S.i >= rounds.length;
+  $('#app').innerHTML = `<header class="top"><span class="kick">Temas quentes</span>${tiles()}<h1>${esc(THEME.label)}</h1>
+    <p class="muted" style="margin:0">${done ? 'Isto era de quem?' : 'Lê a frase. De quem é?'}</p></header>
+    <div class="game">${done ? end() : round()}</div>
+    <details class="rule"><summary>Como se lê</summary><p>${RULE} Aqui só entram frases que não nomeiam nenhum partido.</p></details>`;
+  wire();
+}
+
+function round() {
+  const e = rounds[S.i], pick = S.picks[S.i], ok = pick === e.p;
+  return `<div class="dots" role="progressbar" aria-valuenow="${S.i + 1}" aria-valuemax="${rounds.length}">${rounds.map((r, k) => `<i class="${k === S.i ? 'now' : S.picks[k] ? (S.picks[k] === r.p ? 'ok' : 'no') : ''}"></i>`).join('')}</div>
+    <article class="qc ${S.shown ? 'rv' : ''}" style="--c:${P[e.p].color}"><span class="tp">${esc(topicOf(e))} · ${S.i + 1} de ${rounds.length}</span><p class="ql"><q>${/^[a-zà-ú]/.test(e.q) ? '«…» ' : ''}${esc(e.q)}</q></p></article>
+    <p class="ask">${S.shown ? '' : 'De que programa é esta frase?'}</p>
+    <div class="gs" role="group" aria-label="Partidos">${ORDER.map(c => `<button type="button" class="g ${S.shown ? (c === e.p ? 'right' : c === pick ? 'wrong' : '') : ''}" data-c="${c}" ${S.shown ? 'disabled' : ''}>${face(c, 12, S.shown && c === e.p ? 'grin' : 'smile')}${esc(P[c].short)}</button>`).join('')}</div>
+    ${S.shown ? `<div class="verdict" role="status">${face(e.p, 14, 'grin')}<div><b>${ok ? 'Certo!' : 'Era'} ${ok ? '' : esc(P[e.p].name)}</b><br><span class="muted">${ok ? esc(P[e.p].name) + ' · ' : ''}${pageLink(e)}</span></div><button class="btn" data-next>${S.i + 1 < rounds.length ? 'Seguinte →' : 'Ver o resultado →'}</button></div>` : ''}`;
+}
+
+function end() {
+  const hits = rounds.filter((r, k) => S.picks[k] === r.p).length, seen = {};
+  rounds.forEach((r, k) => { const s = seen[r.p] ??= { n: 0, ok: 0 }; s.n++; if (S.picks[k] === r.p) s.ok++; });
+  return `<div class="dots">${rounds.map((r, k) => `<i class="${S.picks[k] === r.p ? 'ok' : 'no'}"></i>`).join('')}</div>
+    <div class="score">${hits} de ${rounds.length}</div><p class="muted" style="margin:0">Cada círculo é um programa: quantas frases dele viste, e quantas acertaste.</p>
+    <div class="tal">${ORDER.map(c => { const s = seen[c]; return `<div>${face(c, 11, s ? 'smile' : 'smile', !s)}<b>${s ? s.ok + '/' + s.n : '–'}</b><span class="s">${esc(P[c].short)}</span></div>`; }).join('')}</div>
+    <ul class="rl">${rounds.map((r, k) => { const g = S.picks[k], ok = g === r.p; return `<li class="${ok ? '' : 'no'}" style="--c:${P[r.p].color}">${face(r.p, 10)}<div><p class="ql"><q>${/^[a-zà-ú]/.test(r.q) ? '«…» ' : ''}${lead(r.q)}</q></p><small>${esc(P[r.p].short)} · ${esc(topicOf(r))} · ${ok ? '✓ acertaste' : 'tu disseste ' + esc(P[g].short)} · ${pageLink(r)}</small></div></li>`; }).join('')}</ul>
+    <div class="acts"><button class="btn" data-again>Jogar outra vez</button><a class="btn ghost" style="text-decoration:none" href="a.html?t=${THEME.key}&s=${SEED}">Ver tudo deste tema →</a></div>`;
+}
+
+function wire() {
+  wireTiles();
+  document.querySelectorAll('.g').forEach(b => b.addEventListener('click', () => { S.picks[S.i] = b.dataset.c; S.shown = true; render(); $('.verdict')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
+  $('[data-next]')?.addEventListener('click', () => { S.i++; S.shown = false; render(); scrollTo(0, 0); });
+  $('[data-again]')?.addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set('s', Math.floor(Math.random() * 1e9)); location.href = u; });
+}
+render();
+</script>
+</body>
+</html>

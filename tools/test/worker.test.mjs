@@ -94,10 +94,10 @@ test('game: «Posso votar?» (primeira) counts start, finish, share and again, a
   assert.equal(e.points.length, 4);
 });
 
-test('game: «O teu percurso» counts its seven chapters by name, and nothing that could carry an answer', async () => {
-  const e = env(), ok = ['temas', 'queres', 'cartas', 'linhas', 'dossie', 'final', 'boletim'].map(c => 'step:p-' + c);
+test('game: «O teu percurso» counts its nine chapters by name, and nothing that could carry an answer', async () => {
+  const e = env(), ok = ['temas', 'prometem', 'queres', 'cartas', 'linhas', 'dossie', 'final', 'boletim', 'dia'].map(c => 'step:p-' + c);
   for (const g of [...ok, 'start:percurso', 'finish:percurso-15', 'share:percurso', 'again:percurso']) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
-  assert.equal(e.points.length, 11);
+  assert.equal(e.points.length, 13);
   for (const g of ['step:p-PS', 'step:p-boletim-PS', 'step:p-', 'step:p-x', 'finish:percurso-PS']) await worker.fetch(post('/api/event', { e: 'game', p: '/vota-tu', g }), e);
-  assert.equal(e.points.length, 11);
+  assert.equal(e.points.length, 13);
 });

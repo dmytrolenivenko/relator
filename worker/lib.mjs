@@ -16,7 +16,7 @@ import { EMAIL, ID_WORDS, NINE_DIGITS, PERSON_TITLE_NAME, PHONE_LIKE } from '../
 
 export const EVENTS = ['view', 'search', 'download', 'feedback', 'claim', 'game'];
 // What happened in Vota tu: a fixed verb and a short lower-case name, never an answer, a party, a theme or a score.
-const GAME = /^(?:(?:start|share|again):(?:funil|cartas|cegas|percurso|duo|dia|primeira|diz)|finish:(?:funil|cartas|cegas|duo|dia|primeira|diz|percurso(?:-(?:5|10|15|20|mais))?)|step:(?:door|themes|swipe|d1|lines|d2|final|disagree|result|duo[a-z0-9-]{0,12}|p-(?:temas|queres|cartas|linhas|dossie|final|boletim)))$/;
+const GAME = /^(?:(?:start|share|again):(?:funil|cartas|cegas|percurso|duo|dia|primeira|diz)|finish:(?:funil|cartas|cegas|duo|dia|primeira|diz|percurso(?:-(?:5|10|15|20|mais))?)|step:(?:door|themes|swipe|d1|lines|d2|final|disagree|result|duo[a-z0-9-]{0,12}|p-(?:temas|prometem|queres|cartas|linhas|dossie|final|boletim|dia)))$/;
 const MAX_BODY = 4_096, MAX_FEEDBACK = 500, MAX_PATH = 200, NO_RESULT = '(sem resultado)';
 export const REDACTED = '[removido]';
 // 9 or more digits split by spaces, dots or dashes ("912 345 678") are a phone number or an id, whatever the grouping.

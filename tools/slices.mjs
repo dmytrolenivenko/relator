@@ -5,6 +5,7 @@
  * ones, into the build output only (nothing new is committed, every receipt stays the published one):
  *   data/sources.json               every sources[] entry of the data files, once per id, + the party logos (the Fontes tab of /sobre)
  *   data/resumos/<00-63>.json       resumos.json by initiative id % 64 (one summary without the 6 MB file)
+ *   ia/explicacoes/<00-63>.json     ia/explicacoes.json the same way (tools/explicacoes.mjs publish)
  *   derived/agenda/onde/<00-99>.json  contract id → agenda shard slug, by the id's last two digits (/contrato/:id without ?d=)
  * `ng serve` has none of these: every reader falls back to the big file when a slice answers 404.
  * Usage: node tools/slices.mjs
@@ -37,6 +38,12 @@ if (fs.existsSync(file('data/resumos.json'))) {
   for (const [k, v] of resumosShards(read('data/resumos.json'))) { write(`data/resumos/${String(k).padStart(2, '0')}.json`, v); shards++; }
 }
 
+// 2b. explicacoes shards (same cut as the summaries)
+let expl = 0;
+if (fs.existsSync(file('ia/explicacoes.json'))) {
+  for (const [k, v] of resumosShards(read('ia/explicacoes.json'))) { write(`ia/explicacoes/${String(k).padStart(2, '0')}.json`, v); expl++; }
+}
+
 // 3. agenda lookup
 let lookups = 0, ids = 0;
 if (fs.existsSync(file('derived/agenda/index.json'))) {
@@ -46,4 +53,4 @@ if (fs.existsSync(file('derived/agenda/index.json'))) {
   for (const [k, v] of agendaLookup(list)) { write(`derived/agenda/onde/${k}.json`, v); lookups++; ids += Object.keys(v).length; }
 }
 
-console.log(`slices: ${index.sources.length} sources, ${shards} resumos shards, ${lookups} agenda lookups (${ids} ids)${missing.length ? `; absent: ${missing.join(', ')}` : ''}.`);
+console.log(`slices: ${index.sources.length} sources, ${shards} resumos shards, ${expl} explicacoes shards, ${lookups} agenda lookups (${ids} ids)${missing.length ? `; absent: ${missing.join(', ')}` : ''}.`);
