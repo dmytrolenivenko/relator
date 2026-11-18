@@ -1,0 +1,21 @@
+{
+ "id": "356970",
+ "hoje": "O texto só diz que o Presidente da República pediu o acordo da Assembleia, como a Constituição exige. Não diz como se decidem hoje estas viagens.",
+ "oQueMudaria": [
+  "A Assembleia da República daria o seu acordo a que o Presidente da República viajasse a Barcelona e a Paris, de 30 de junho a 1 de julho.",
+  "Em Barcelona, assistiria à entrega da Medalha de Ouro da União Internacional dos Arquitetos 2026 a um arquiteto. Em Paris, teria um encontro com o Presidente de França."
+ ],
+ "quemSeriaAfetado": "O Presidente da República.",
+ "porque": "Quem propõe diz que a viagem serve para o Presidente estar na cerimónia em Barcelona e ter o encontro em Paris.",
+ "quando": "A viagem seria de 30 de junho a 1 de julho de 2026.",
+ "oQueOTextoNaoDiz": "Este texto não diz quanto custaria a viagem nem o programa de cada paragem.",
+ "cardText": "A Assembleia da República daria o seu acordo à viagem do Presidente da República a Barcelona e a Paris, de 30 de junho a 1 de julho, para uma cerimónia de arquitetura e um encontro com o Presidente de França.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-18",
+  "por": "Claude (Sonnet)",
+  "origem": "Nomes de pessoas; motivos de cada cidade só no «porque» e ausentes do card.",
+  "alteracoes": "Texto aberto: nomes retirados; motivo de cada cidade posto em «o que muda» e no card; frases curtas.",
+  "fonte": "parcial"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "356920",
+ "hoje": "Segundo o texto, a lei atual permite 8 horas por dia e 40 por semana e dá 22 dias úteis de férias. O texto diz também que os salários têm crescido menos do que a produtividade.",
+ "oQueMudaria": [
+  "Tempo de trabalho: no máximo 7 horas por dia e 35 por semana; 25 dias úteis de férias, mais um dia por cada três anos de turnos ou de trabalho noturno; semana de quatro dias como opção expressa; turnos pagos com mais 30%, acumulável com o acréscimo do trabalho noturno.",
+  "Parentalidade: licença parental inicial de até 366 dias, com subsídio de 100% nos primeiros 183 dias e 80% depois (90% em certas condições); o pai teria no mínimo 42 dias se a mãe morresse ou ficasse incapaz; redução de horário por aleitação até aos 3 anos da criança, amamentada ou não.",
+  "Teletrabalho para quem tenha filho até 6 anos, ou filho com deficiência, doença crónica ou oncológica, quando for compatível com a atividade. Mais proteção contra o assédio, direito a desligar e mais proteção para trabalhadores com deficiência, doença crónica ou oncológica.",
+  "Tecnologia: nenhuma decisão sobre trabalhadores só por algoritmo, com informação sobre os critérios dos sistemas de inteligência artificial; plano de requalificação se um posto acabar por automação; Fundo de Transição Tecnológica para proteger e requalificar os trabalhadores afetados, financiado, por exemplo, por imposto sobre lucros extraordinários da automação.",
+  "Clima: trabalho condicionado em condições adversas, com dias de dispensa pagos; faltas por declaração de calamidade justificadas.",
+  "Democracia no trabalho: representantes dos trabalhadores nos conselhos de administração de empresas com 250 ou mais trabalhadores; mais matérias de informação obrigatória (automação, transparência salarial, carreiras); fim da caducidade das convenções coletivas; convenções podem tratar da semana de quatro dias; reforço da igualdade salarial entre géneros."
+ ],
+ "quemSeriaAfetado": "Os trabalhadores do setor privado e da Administração Pública, estagiários e prestadores de serviços em plataformas digitais, e os empregadores.",
+ "porque": "Quem propõe diz que quer recentrar o debate laboral no presente, com mais igualdade e repartição de rendimento e de tempo, e responder às transições digital e ecológica.",
+ "quando": "Entraria em vigor com o Orçamento do Estado seguinte.",
+ "oQueOTextoNaoDiz": "O texto não diz quanto dinheiro teria o Fundo de Transição Tecnológica nem que lei própria o regularia. Tem ainda muitas outras alterações pequenas, que não cabem aqui.",
+ "cardText": "Um projeto de lei reduziria o horário para 35 horas, subiria as férias para 25 dias, alargaria a licença parental a 366 dias e criaria um Fundo de Transição Tecnológica e regras para a inteligência artificial.",
+ "duvidas": [],
+ "revisao": {
+  "em": "2026-11-18",
+  "por": "Claude (Sonnet)",
+  "origem": "O rascunho não dizia o que o texto atual prevê, deixava de fora as 7 horas por dia e os pontos da licença do pai, e agrupava o resto em «outras alterações menores».",
+  "alteracoes": "Texto aberto nos artigos principais (203.º, 238.º, 40.º, 166.º-A, 20.º): 7 h e 35 h, férias, turnos, licença de 366 dias com subsídio, teletrabalho, tecnologia, clima, democracia no trabalho; cortado a 6 pontos.",
+  "fonte": "parcial"
+ }
+}

@@ -1,16 +1,16 @@
 {
  "id": "356257",
- "hoje": "O texto não explica o regime atual em pormenor. Diz só que a Lei n.º 45/2018 regula o transporte de passageiros em carro particular chamado por aplicação (TVDE).",
+ "hoje": "O texto não explica o regime atual. Diz só que a Lei n.º 45/2018 regula o TVDE (transporte em carro particular chamado por aplicação).",
  "oQueMudaria": [
-  "As empresas de táxi poderiam prestar serviços de TVDE com veículos que não são táxis, mantendo as regras, tarifas e direitos próprios do táxi.",
+  "As empresas de táxi poderiam prestar serviços de TVDE com veículos que não são táxis, mantendo as regras, tarifas e direitos do táxi.",
   "O passageiro poderia aceitar esperar mais do que o limite legal, se fosse avisado antes. As reservas feitas com antecedência deixariam de ter os limites normais de tempo, e a plataforma teria de indicar alternativas se falhasse.",
-  "Os veículos circulariam sem sinais por fora, só com um dístico (autocolante) amovível definido pelo IMT (Instituto da Mobilidade e dos Transportes, I. P.). As regras anteriores de identificação seriam revogadas.",
-  "A tarifa poderia ser um preço fixo ou calculada pela distância e pelo tempo. A tarifa dinâmica (que sobe com a procura) não poderia passar de 100% acima do preço médio das 72 horas anteriores, e o motorista teria de aceitar qualquer alteração à estimativa.",
+  "Os veículos circulariam sem sinais por fora, só com um dístico amovível definido pelo IMT (Instituto da Mobilidade e dos Transportes). As regras anteriores de identificação seriam revogadas.",
+  "A tarifa poderia ser um preço fixo ou calculada pela distância e pelo tempo. A tarifa dinâmica não poderia passar de 100% acima do preço médio das 72 horas anteriores, e o motorista teria de aceitar qualquer alteração à estimativa.",
   "A plataforma ficaria proibida de ser dona de veículos de TVDE, de os financiar ou de ter interesses neles. Teria de aderir à plataforma do IMT para partilha de dados em tempo real e de consultar todos os anos os parceiros sobre preços.",
   "Haveria ainda outras alterações menores, incluindo a revogação de normas sobre marcas ou características dos veículos e sobre a contribuição de regulação e supervisão."
  ],
  "quemSeriaAfetado": "Os motoristas, os operadores e as plataformas de TVDE, as empresas de táxi, os passageiros e o IMT.",
- "porque": "Quem propõe diz que as regras atuais são restritivas e penalizadoras. Quer simplificar a lei, ter preços livres e transparentes, melhorar o diálogo no setor e tirar barreiras desnecessárias, sem pôr em causa a segurança.",
+ "porque": "Quem propõe diz que as regras atuais são restritivas e penalizadoras. Quer simplificar a lei, ter preços livres e transparentes e tirar barreiras desnecessárias, sem pôr em causa a segurança.",
  "quando": "A lei entraria em vigor no primeiro dia do mês seguinte ao da sua publicação.",
  "oQueOTextoNaoDiz": "O texto não diz como seria o dístico amovível nem que critérios o IMT usaria para o definir.",
  "cardText": "As empresas de táxi poderiam trabalhar nas plataformas de TVDE, a tarifa dinâmica não poderia passar de 100% acima do preço médio das 72 horas anteriores e as plataformas partilhariam dados em tempo real com o IMT.",
@@ -19,7 +19,7 @@
   "em": "2026-11-17",
   "por": "Claude (Sonnet)",
   "origem": "Termo «dístico» sem explicação.",
-  "alteracoes": "Explicado o termo; só linguagem. 2.ª ronda (verificação completa da linguagem): reescritos hoje, quemSeriaAfetado, porque, oQueOTextoNaoDiz, cardText.",
+  "alteracoes": "Explicado o termo; só linguagem. 2.ª ronda (verificação completa da linguagem): reescritos hoje, quemSeriaAfetado, porque, oQueOTextoNaoDiz, cardText. Cortado ao limite de palavras (fundo e repetição), sem tirar regras: hoje e porque. Cortado ao limite de palavras (fundo e repetição), sem tirar regras: hoje e pontos.",
   "fonte": "nao"
  }
 }
