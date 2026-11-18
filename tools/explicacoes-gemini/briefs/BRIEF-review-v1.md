@@ -35,5 +35,13 @@ The point of the Gemini pass is to save tokens: the draft is the starting materi
 5. Delete `draft/<id>.json` (the daily job also does this for any law that has a `ready/` file).
 A draft that is already correct and clear still gets a `ready/` file (even if the only change is "só linguagem"): the file is the record that the law was reviewed.
 
+## v2 additions (2026-11-18, from the audit of draft vs ready). These OVERRIDE anything above that conflicts.
+- **Length.** The published cap for the six sections together is 300 (one or two changes), 450 (dense or over 20 pages), 600 (two-layer). Gemini's draft may be up to 450 / 600 / 800, so the review often has to CUT. `validate` refuses a ready file over its cap.
+- **What may be cut, in this order:** background and statistics in "hoje", the second and later sentences of "porque", repetition between sections, repeated "Este texto não diz" openings. **Never cut a rule, a condition, a scope or exclusion, a duration or a deadline.** If you shorten an "oQueMudaria" item you must have opened the source for it (`fonte` "parcial" or "lida"): `validate` warns when "oQueMudaria" is cut by more than 15% with `fonte` "nao".
+- **Never add what the draft does not source.** Do not replace the text's own wording with a tidier word of yours (a draft that says "consulta de alcance nacional e relativa a cada área regional" is not turned into "referendo nacional"). Do not add a gloss, an example or a cause that is not in the draft or in a passage you opened. A term gets a plain gloss only if the gloss is certain from the draft or the text; otherwise keep the term and say in "oQueOTextoNaoDiz" what is unclear.
+- **Doubt now also means:** `todo` prints "OPEN THE SOURCE" for a law whose checker coverage table says a must-cover article (scope, exclusion, transitional, who pays or is bound) was left out; and a "hoje" that says "O texto não indica…" (`validate` warns). Open the passage and fix it; do not just reword.
+- **`fonte` is a self-report, not evidence.** It says what you opened, nothing more. Write it honestly: do not write "numbers confirmed in the original" in `origem` when `fonte` is "nao".
+- **After writing, run `node tools/explicacoes.mjs validate <id>`.** A refusal must be fixed. Read the warnings: sentences over 25 words (split them), numbers from a rule section of the draft that are gone (restore them or say why), and "oQueMudaria" cut without the source.
+
 ## Not here
 `state.json` is written by the daily job: do not edit it. `ready/` presence is the only record of review, and the job skips every law that has one. Nothing here is published to the site yet.

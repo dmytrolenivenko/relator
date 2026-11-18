@@ -23,7 +23,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
   BATCH_MAX_LAWS, BATCH_MAX_PAGES, MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, SOLO_ABOVE_PAGES, afterCheck, answerText, batchSystemPrompt, checkDraft, checkReport,
-  needsPdf, parseJson, planBatches, poolIds, request, splitBatch, tierFor, userPartsBatch, withPages, words, sectionsText
+  needsPdf, parseJson, planBatches, poolIds, request, splitBatch, tierFor, userPartsBatch, withPages, words, sectionsText,
+  checkWarnings, coverageGaps, cutWithoutSource, numbersLost
 } from './lib/explicacoes.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -189,7 +190,7 @@ async function stepBatch(st, ids) {
   }
   for (const id of ids) {
     const j = answers?.[id];
-    const bad = why ? [why] : j === undefined ? ['not in the answer'] : stage === 'check' ? checkReport(id, j) : checkDraft(id, j);
+    const bad = why ? [why] : j === undefined ? ['not in the answer'] : stage === 'check' ? checkReport(id, j) : checkDraft(id, j, { tier: st.laws[id].tier, stage: 'draft' });
     if (bad.length) refuse(st, id, stage, bad, j, inBatch); else accept(st, id, stage, j);
   }
   save(st);
@@ -276,7 +277,13 @@ function todo() {
   const st = load(), ready = readyIds();
   const drafts = fs.readdirSync(F('draft')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)).filter(id => !ready.has(id));
   console.log(`to review: ${drafts.length} (in draft/, not in ready/); reviewed so far: ${ready.size}`);
-  for (const id of drafts.sort((x, y) => (st.laws[x]?.pages ?? 0) - (st.laws[y]?.pages ?? 0))) { const L = st.laws[id] ?? {}; console.log(`  ${id}  ${L.pages ?? '?'}p  ${L.status ?? L.stage}${L.round ? ' r' + L.round : ''}`); }
+  for (const id of drafts.sort((x, y) => (st.laws[x]?.pages ?? 0) - (st.laws[y]?.pages ?? 0))) {
+    const L = st.laws[id] ?? {};
+    // An article the checker says is left out and must be covered: the review must open the source for it (fonte "parcial" at least).
+    const rep = F('report', `${id}.r${L.round ?? 0}.json`);
+    const gaps = fs.existsSync(rep) ? coverageGaps(JSON.parse(fs.readFileSync(rep, 'utf8'))) : [];
+    console.log(`  ${id}  ${L.pages ?? '?'}p  ${L.status ?? L.stage}${L.round ? ' r' + L.round : ''}${gaps.length ? `  OPEN THE SOURCE: article(s) left out: ${gaps.map(g => g.article).join(', ')}` : ''}`);
+  }
   const noDraft = Object.entries(st.laws).filter(([id, L]) => !ready.has(id) && L.status === 'review' && !fs.existsSync(F('draft', id + '.json')));
   for (const [id, L] of noDraft) console.log(`  ${id}  ${L.pages}p  no draft (${L.note ?? 'review'})`);
 }
@@ -318,18 +325,34 @@ async function numbers(args) {
   }
 }
 
-/** `validate [id...]`: the script rules (checkDraft) on every file in ready/ (or on the ids given). Exit code 1 if any file is refused. */
+/**
+ * `validate [id...]`: the script rules (checkDraft, with the PUBLISHED cap of the law's tier from state.json) on every file in ready/ (or on the ids given).
+ * Exit code 1 if any file is refused. Warnings (never a refusal): sentences over 25 words, a "hoje" that gives up, numbers the review lost
+ * compared with Gemini's draft (history/<id>.draft0.json), and an "oQueMudaria" cut without opening the source.
+ */
 function validate(args) {
+  const st = load();
   const ids = args.length ? args : [...readyIds()].sort();
-  let bad = 0;
+  let bad = 0, warned = 0;
   for (const id of ids) {
     const f = F('ready', id + '.json');
     if (!fs.existsSync(f)) { console.log(`${id}  no file in ready/`); bad++; continue; }
     const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-    const why = [...checkDraft(id, j), ...(j.revisao?.fonte ? [] : ['revisao.fonte missing'])];
+    const why = [...checkDraft(id, j, { tier: st.laws[id]?.tier ?? 300, stage: 'ready' }), ...(j.revisao?.fonte ? [] : ['revisao.fonte missing'])];
     if (why.length) { bad++; console.log(`${id}  REFUSED: ${why.join('; ')}`); }
+    const warn = checkWarnings(j);
+    const d0 = F('history', `${id}.draft0.json`);
+    if (fs.existsSync(d0)) {
+      const draft = JSON.parse(fs.readFileSync(d0, 'utf8'));
+      const lost = numbersLost(draft, j);
+      if (lost.rules.length) warn.push('numbers in a rule section of the draft that are gone: ' + lost.rules.join(' '));
+      if (lost.background.length) warn.push('(background numbers cut, usually fine: ' + lost.background.join(' ') + ')');
+      const cut = cutWithoutSource(draft, j);
+      if (cut) warn.push(cut);
+    }
+    if (warn.length) { warned++; console.log(`${id}  warn: ${warn.join(' | ')}`); }
   }
-  console.log(`validate: ${ids.length} files, ${bad} refused`);
+  console.log(`validate: ${ids.length} files, ${bad} refused, ${warned} with warnings`);
   if (bad) process.exitCode = 1;
 }
 

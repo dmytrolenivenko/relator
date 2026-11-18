@@ -15,19 +15,25 @@ open the original **only where there is a doubt**. Goal: no errors, no typos, an
 
 ## Steps
 
-1. **List the work.** `node tools/explicacoes.mjs todo` (from `c:\repos\relator`). If it says 0, say so and stop. Do not touch git (no fetch, no merge, no commit): the user merges
-   `release` themselves and commits later. Work only on what is in the local `draft/`.
+0. **Work on `master` (or a branch made from `master`), never on `release`.** The Gemini job commits its drafts to `release`; the review is done off `release`, and `release` only ever receives `ready/` through the usual merge of `master` into `release`.
+   - Run `git branch --show-current`. If it is `release`, stop and tell the user. Any other branch is fine (`master`, or one made from it).
+   - Run `git status --porcelain`. If any tracked file is modified or staged (untracked files such as `ready/` are fine), stop and tell the user to commit or stash first: a merge must not run on a dirty tree.
+   - Run `git fetch origin release`, then `git merge-base --is-ancestor origin/release HEAD`. If that succeeds (exit 0), `HEAD` already has what the job wrote: go on. If it fails, run
+     `git merge --no-edit origin/release`. If the merge reports ANY conflict, run `git merge --abort`, tell the user which files conflicted, and stop. Never resolve a conflict yourself and never push.
+   - That merge is what brings `draft/`, `report/`, `history/` and `state.json` (`todo` and `validate` read each law's page count and word cap from `state.json`). Those files are tracked and equal to `release`;
+     do not modify them (no deleting drafts, no editing `state.json`): a dirty tree blocks the next merge. The only files the skill creates or changes are in `ready/`.
+   - The merge is the only commit the skill ever makes (a local merge commit, never pushed). The user commits `ready/` and pushes by hand.
+
+1. **List the work.** `node tools/explicacoes.mjs todo` (from `c:\repos\relator`). If it says 0, say so and stop. Work only on what is in the local `draft/`. Besides step 0 (`git fetch`, the checks and the one merge of `origin/release`), do not touch git at all (no add, no push, no commit, no other merge):
+   the user commits `ready/` later, by hand.
 
 2. **Free number check.** `NODE_OPTIONS=--use-system-ca node tools/explicacoes.mjs numbers` (all pending laws). It downloads each original once into `.cache/` and prints, per law,
    the numbers written in the draft that are NOT in the original. Nothing is sent to any model.
 
 3. **For each pending law**, read `draft/<id>.json` and, if it exists, `report/<id>.r<round>.json` (`round` is in `state.json`; the last report is the one that counts).
-   Decide whether there is a **doubt**. Any of these is one:
-   - the checker left an issue of any severity, or there is no verdict, or the law is `review`/stuck in `state.json`;
-   - the draft has `duvidas`, or "oQueOTextoNaoDiz" reports a contradiction, a typo or an unclear passage of the source;
-   - the number check printed a number that was not found;
-   - a vague sentence that hides the rule ("a nova fórmula", "nos termos do texto", "conforme previsto"), or a number that looks odd, glued or doubled;
-   - the law is over 10 pages, or a legislative authorisation with an attached decree.
+   Decide whether there is a **doubt**: the list is in `BRIEF-review-v1.md` ("How to do it" step 2, and the v2 additions). On top of it, these count too:
+   - `todo` printed **OPEN THE SOURCE** for the law (the checker says a must-cover article was left out), or "hoje" says "O texto não indica…": open that passage and fix it, do not just reword;
+   - you cannot fit the published cap without shortening an `oQueMudaria` item: open the source for that item first.
 
    - **Doubt:** `node tools/explicacoes.mjs src <id>` prints the path of the law's text. Open only the passage that settles the doubt (grep the number, the article, the phrase);
      read the whole text only if the law is broken or the draft is missing. Set `revisao.fonte` to `"parcial"` (passage) or `"lida"` (whole text).
@@ -36,9 +42,9 @@ open the original **only where there is a doubt**. Goal: no errors, no typos, an
 
 4. **Write `ready/<id>.json`**: same shape as the draft (`id`, `hoje`, `oQueMudaria` list, `quemSeriaAfetado`, `porque`, `quando`, `oQueOTextoNaoDiz`, `cardText`, `duvidas`) plus
    `revisao: { em: <today>, por: "Claude (Sonnet)", origem: <what was wrong or hard in the draft, one line>, alteracoes: <what you changed, one line>, fonte }`.
-   Plain-language rules (from the brief): short sentences, everyday words, every technical term explained the first time (IAS, ISP, taxa de esforço, spread, majoração,
-   CAOP, portaria...), effect first. **Readability never costs a fact**: keep every number, condition, exception and deadline. Never guess: if the source is unclear, say so
-   in "oQueOTextoNaoDiz". Keep the proposal voice ("passaria a") and attribute reasons ("Quem propõe diz que…"). Neutral words; no party or person names; card text 12 to 45 words.
+   Plain-language rules, the cap and what may be cut: `BRIEF-review-v1.md` (Plain-language rules + v2 additions). Drafts may be over the published cap (300 / 450 / 600 by tier):
+   cut in the brief's order, never a condition. Explain a term (IAS, ISP, taxa de esforço, spread, majoração, CAOP...) **only if the gloss is certain from the draft or the text**;
+   otherwise keep the term and say what is unclear in "oQueOTextoNaoDiz". Do not swap the text's own wording for a tidier word of yours.
    A clean draft still gets a `ready/` file: the file is the record that the law was reviewed.
 
    **Plain-language check: on EVERY law, one by one, the goal is a nice human explanation.** "Saving tokens" applies to opening the original, never to this check. Gemini's
@@ -56,19 +62,22 @@ open the original **only where there is a doubt**. Goal: no errors, no typos, an
    - In `revisao.alteracoes` say what you actually checked and changed ("explicados IAS e majoração; frases partidas; tempos no condicional"). If you changed nothing, say what
      you verified ("lido: termos explicados, frases curtas, tempos coerentes"). "Rascunho correto" alone is not acceptable.
 
-5. **Move it.** Once the ready file is written, delete `draft/<id>.json`. Leave `history/`, `report/` and `state.json` alone (`state.json` is written only by the daily job).
+5. **Settle it.** Once the ready file is written, do NOT delete `draft/<id>.json` on `master` (it is a tracked file; deleting it would dirty the tree and block the user's next merge from `release`). `todo` and `pending`
+   already skip every law that has a `ready/` file, and the daily job removes that draft on `release`. Leave `history/`, `report/` and `state.json` alone (`state.json` is written only by the daily job).
 
-6. **Validate.** `node tools/explicacoes.mjs validate` (every file in `ready/`): it must say `0 refused`. Fix and re-run until it does. Then `node tools/explicacoes.mjs todo` must say 0.
+6. **Validate.** After each ready file: `node tools/explicacoes.mjs validate <id>`. Fix every refusal (including over the cap) and act on the warnings (sentences over 25 words,
+   rule-section numbers lost, `oQueMudaria` cut without the source). At the end `validate` on the files you wrote must say `0 refused`, and `node tools/explicacoes.mjs todo` must say 0.
 
 7. **Report to the user**, short, in this shape:
    - how many laws were reviewed, how many in each `fonte` (nao / parcial / lida), and how many Gemini got wrong in a way that changed the content (not just wording);
    - how many laws you **reworded** and how many you **left unchanged after the plain-language check** (so a shortcut shows up); if more than a few were left unchanged, say why;
    - for each law where you changed content or opened the source: id, title, one line on what was wrong;
    - the readable before/after is optional: offer it, do not build it unless asked.
-   Do not commit. Say that nothing was committed.
+   The skill commits nothing. Say that nothing was committed, and remind the user that when they commit on `master`, only `tools/explicacoes-gemini/ready/` goes in.
 
 ## Do not
+- run `git add`, `git commit`, `git push`, `git reset`, `git checkout` or any git command that changes history or the index, EXCEPT the step 0 merge of `origin/release` (and its `git merge --abort` on a conflict). The user commits, by hand, and only `ready/`; the skill never pushes;
 - re-read the original for every law (that defeats the point of the Gemini pass);
-- edit `state.json`, run the Gemini job, fetch/merge/commit, or touch the Vota tu laws;
+- edit `state.json`, delete or edit any `draft/`, `report/` or `history/` file, run the Gemini job, commit, or touch the Vota tu laws;
 - name a party or a person in any explanation, even if the source does;
-- leave a draft in `draft/` once its ready file exists, or a ready file that `validate` refuses.
+- leave a ready file that `validate` refuses (a draft that still sits in `draft/` after its ready file exists is fine on `master`: `todo` skips it and the job clears it on `release`).

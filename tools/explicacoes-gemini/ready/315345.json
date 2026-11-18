@@ -1,18 +1,18 @@
 {
  "id": "315345",
- "hoje": "O texto diz que o Douro tem um desequilíbrio grave entre produção e procura, com stocks de cerca de 4,4 milhões de litros (que o texto diz serem 50 000 pipas).",
+ "hoje": "O texto diz que o Douro tem um desequilíbrio grave entre produção e procura. Os stocks são de 4,4 milhões de litros (50 000 pipas, diz o texto).",
  "oQueMudaria": [
-  "A Assembleia da República recomendaria ao Governo um apoio direto de até 15 milhões de euros, pago pelo Orçamento do Estado aos viticultores do Douro: pelo menos 0,50 € por quilo de uva entregue para destilação.",
-  "Recomendaria que as regras do apoio fossem aprovadas e publicadas até 1 de agosto de 2025, com critérios de acesso públicos e calendário de candidaturas e pagamentos.",
-  "Recomendaria medidas de fundo para ajustar a produção: redução voluntária de área de vinha com compensação, bolsa de direitos de produção e limite à expansão da vinha para Vinho do Porto (DOP Porto).",
+  "A Assembleia da República recomendaria ao Governo um apoio direto de até 15 milhões de euros. Seria pago pelo Orçamento do Estado aos viticultores do Douro: pelo menos 0,50 € por quilo de uva entregue para destilação.",
+  "Recomendaria que as regras do apoio fossem aprovadas e publicadas até 1 de agosto de 2025. Teriam critérios de acesso públicos e calendário de candidaturas e pagamentos.",
+  "Recomendaria medidas de fundo para ajustar a produção. Seriam: redução voluntária de área de vinha, com compensação. Uma bolsa de direitos de produção. Um limite à expansão da vinha para Vinho do Porto (DOP Porto).",
   "Recomendaria, com o PEPAC e o Fundo Ambiental, converter terras agrícolas em culturas alternativas, florestais ou ambientais, protegendo a paisagem do Douro.",
-  "Recomendaria mais fiscalização, rastreabilidade e rotulagem dos vinhos, com a ASAE, o IVDP, a Autoridade Tributária e a GNR, e um plano de vários anos de enoturismo e promoção.",
+  "Recomendaria mais fiscalização, rastreabilidade e rotulagem dos vinhos DOP Porto e DOC Douro, com a ASAE, o IVDP, a Autoridade Tributária e a GNR. E um plano de vários anos de enoturismo e promoção.",
   "Recomendaria apoio às adegas cooperativas (armazenamento, finanças, energia) e uma gestão coordenada das entidades, com avaliação anual."
  ],
  "quemSeriaAfetado": "Os viticultores, as cooperativas e as empresas do Douro, e as entidades públicas que fiscalizam, financiam e coordenam.",
  "porque": "Quem propõe diz que os excedentes ameaçam centenas de produtores, cooperativas e empresas, o emprego e a economia da região.",
  "quando": "Até 1 de agosto de 2025 para as regras do apoio direto. Haveria avaliação todos os anos.",
- "oQueOTextoNaoDiz": "O texto não diz como se calculariam as compensações pela redução de vinha nem os critérios de acesso ao apoio. Diz 4,4 milhões de litros e 50 000 pipas, valores que não coincidem (uma pipa tem cerca de 550 litros); não diz qual está certo.",
+ "oQueOTextoNaoDiz": "O texto não diz como se calculariam as compensações pela redução de vinha nem os critérios de acesso ao apoio. Diz 4,4 milhões de litros e 50 000 pipas (uma pipa tem cerca de 550 litros): os valores não coincidem.",
  "cardText": "A Assembleia da República recomendaria ao Governo um plano de ação para o vinho do Douro, com um apoio direto de até 15 milhões de euros, de pelo menos 0,50 € por quilo de uva entregue para destilação.",
  "duvidas": [
   "Texto original: stocks de «4,4 milhões de litros (equivalente a 50 000 pipas)»; as unidades não coincidem (50 000 pipas são cerca de 27,5 milhões de litros)."
@@ -21,7 +21,7 @@
   "em": "2026-11-18",
   "por": "Claude (Sonnet)",
   "origem": "Siglas sem explicação (PEPAC, IVDP, ASAE, DOP); lista em infinitivo; o texto de origem tem stocks de litros e de pipas que não coincidem.",
-  "alteracoes": "Texto aberto: siglas explicadas; lista com sujeito e tempos no condicional; incoerência litros/pipas do original assinalada em «o que o texto não diz» e em «dúvidas». Cortado ao limite de palavras (fundo e repetição), sem tirar regras: seis pontos reescritos mais curtos (as siglas deixaram de ser explicadas por extenso para caber no limite).",
+  "alteracoes": "Lido o texto original (2 páginas): siglas ASAE, IVDP, PEPAC e DOP mantidas como no texto porque o limite de palavras não deixa explicá-las; proteção das denominações DOP Porto e DOC Douro acrescentada; incoerência litros/pipas assinalada; frases partidas. Cortado ao limite de palavras (fundo e repetição), sem tirar regras: ver hoje/porque/quando.",
   "fonte": "parcial"
  }
 }

@@ -41,3 +41,27 @@ Check in this ORDER and weigh severity accordingly:
    carries a condition, MEDIUM if there is duplication; always name the sentences that could go.
 Fields "duvidas" and "notas" are notes for the tool builders and are never judged as voter text.
 Verdict: "publish" = no high and no medium. Do not invent issues; a clean report is a valid result.
+
+## v3 additions (2026-11-18). These apply in addition to everything above.
+
+### M. COVERAGE: article by article (new, required in the report)
+Go through the articles of the original IN ORDER (for a text over 20 pages, group consecutive articles of one topic into one entry). For each one decide whether its effect appears somewhere in the explanation:
+`{ "article": "<number or range and title>", "status": "covered" | "left out", "mustCover": true | false, "why": "<one line: where it appears, or what is missing>" }`
+- Set `mustCover: true` for any article that is a scope or exclusion rule ("Âmbito", "não é aplicável", "excluem-se"), a transitional or final rule, or one that changes who is bound, who pays or receives, a penalty, a deadline, a duration, or what a decision is worth. A "left out" article with `mustCover: true` counts as a MEDIUM issue by itself (the script adds it).
+- Articles that only renumber, revoke without describing, or only carry out another change can be `covered` by silence: mark `mustCover: false`.
+- Do not mark an article "covered" because the explanation mentions its subject in general: its specific rule (the 6 to 12 months, the excluded category, the condition) must be there.
+
+### N. "hoje" and cross-references (new)
+- If "hoje" says "O texto não indica…" but the exposição de motivos gives context about today (a current limit, price, procedure, or an existing law), that is a MEDIUM issue: quote what the text says.
+- Check every cross-reference that carries a rule ("nos termos do artigo X"). If the article cited does not contain what is cited, or the explanation attributes a figure or power to a body the text does not name for it, report it (MEDIUM if the explanation relies on it, LOW if the explanation is open about it).
+- If the explanation presents as a change something that is already in the law being amended (the text re-prints it with «[...]» or only adds numbering), that is MEDIUM.
+- An ambiguous wording of the text replaced by a tidier word of the writer's own ("referendo nacional" for "consulta de alcance nacional e relativa a cada área regional") is MEDIUM: the explanation must keep the text's wording and flag the doubt.
+
+### Length (replaces point 4 of the v2 additions)
+The writer's cap is 450 (one or two changes), 600 (dense or over 20 pages), 800 (two-layer). Over the cap is a script refusal, not yours to judge; do not report length unless a sentence is over about 25 words.
+
+### Output change
+The report now has a `"coverage"` list as described in M. It is REQUIRED (an empty text still has articles).
+```
+{ "id": "...", "verdict": "...", "issues": [...], "coverage": [ { "article": "...", "status": "covered", "mustCover": false, "why": "..." } ], "good": [...] }
+```

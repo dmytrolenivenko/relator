@@ -116,3 +116,28 @@ The first rule is still: never drop a condition to meet the number. Duplication 
 - Keeps any baseline the rule needs ("face à média dos 12 meses anteriores", "dos custos adicionais", "por cada dependente").
 - Every right or duty in the card is attached to the exact group the body gives it to.
 - 12 to 45 words counting every token, symbols included (a "€" counts). No unexplained jargon: use the plain words from the body.
+
+## v6 additions (from the 2026-11-18 audit of draft vs ready). These OVERRIDE anything above that conflicts.
+
+### Length: completeness first (the draft is allowed more room than the published text)
+- Your cap for the six sections together is now: laws that change one or two things 450 words; dense laws and texts over 20 pages 600; two-layer texts (authorisation + annexed draft decree-law) 800. The published text will be cut later to 300 / 450 / 600, so DO NOT drop a rule to be short: the review cannot restore what you leave out.
+- The extra room is for rules, conditions, scope, exclusions and deadlines. It is NOT for background or statistics. Keep "hoje" and "porque" short.
+- A script counts. A draft over your cap is refused.
+
+### Must-cover articles (an omission here is the worst error)
+Before you finish, go through the articles one by one. These MUST appear somewhere in the six sections, each in its own item or clause:
+- **Scope and exclusions** ("Âmbito", "não é aplicável", "excluem-se", "apenas para"): who and what the rule covers and does NOT cover.
+- **Transitional and final articles** (prazos de regulamentação, regime transitório, entrada em vigor, revogações that change a right).
+- Any article that changes who is bound, who pays or receives, what a decision is worth, a penalty, a deadline or a duration.
+A grace period, a minimum or maximum duration, an exclusion of a category: each of them is a rule, not a detail.
+
+### "hoje" must use the text's own context
+- If the exposição de motivos tells how things work today (a current limit, a current price, a current procedure, an existing law being amended), say it in "hoje", in the text's own numbers. A change from "20" to "60" with no "today" figure is not understandable.
+- Write "O texto não indica…" ONLY if the text really gives no information about today. Search the text before you write it.
+
+### Do not guess, and do not invent a gloss
+- If the text is ambiguous (for example a consultation "de alcance nacional e relativa a cada área regional"), keep the text's own wording and say in "oQueOTextoNaoDiz" what is unclear. Never replace it with a tidier word of your own (such as "referendo nacional").
+- Check every cross-reference that carries a rule ("nos termos do artigo X", "preço determinado nos termos do artigo 1.º"). If the article cited does not contain what is cited, say so in "oQueOTextoNaoDiz" and do NOT attribute it to another body (for example do not say that some body calculates a figure that the text does not assign to it).
+
+### Texts that amend an existing law
+If the text changes, republishes or re-prints an existing law (markers like «[...]», «[Novo]», «[Revogado]», "passa a ter a seguinte redação"), describe ONLY what the articles clearly add or change. Bodies, rules and rights that already exist in the law being amended are not changes: do not list them in "oQueMudaria". Say in "hoje" that this amends an existing law.
