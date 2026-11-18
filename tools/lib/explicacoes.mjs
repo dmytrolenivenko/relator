@@ -1,10 +1,9 @@
 /**
- * Law explanations for the Vota tu game (six sections + a card text), written, checked and fixed by Gemini: the rules, pure and tested.
- * tools/explicacoes.mjs does the downloads and the calls. The three briefs (tools/explicacoes-gemini/briefs/) are the ones the Claude
- * pilot used, word for word; only the API preamble below is new, because a briefed Claude agent read files with tools and Gemini is
- * sent the text in the message and answers with the JSON itself.
- *
- * A test run, not published: nothing here writes under web/public. The output stays in tools/explicacoes-gemini/ for comparison.
+ * Law explanation packages (simple title + card text + six sections): the rules, pure and tested. Two jobs use them:
+ * tools/explicacoes.mjs (Gemini, every law outside the Vota tu pool, unattended) and tools/explicacoes-votatu/queue.cjs (Claude Sonnet sub-agents
+ * on the subscription, the Vota tu pool, with the extra game rules of BRIEF-votatu: votaTuIssues, checkVotaTuReport). The briefs are shared
+ * (tools/explicacoes-gemini/briefs/); the API preamble below is Gemini's only, because a briefed Claude agent reads files with tools and Gemini
+ * is sent the text in the message and answers with the JSON itself. Nothing here writes files: buildPackages makes what publish writes.
  */
 export const MODEL = 'gemini-3.5-flash-lite';
 export const MAX_PAGES = 100; // longer texts stay title-only, as in the pilot
@@ -260,17 +259,68 @@ export function budgetIssues(draft, { tier, round }) {
   return out;
 }
 
-const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz'];
+// ---------------------------------------------------------------- Vota tu: the card is the question a player votes on (2026-11-18)
+/** The Vota tu card's own length, inside the general 12-45: two short sentences a phone shows whole. */
+export const VOTATU_CARD = { min: 15, max: 35 };
+/** Words a card must not use: legal wording a player would have to look up. The brief lists the same ones. */
+export const CARD_JARGON = /\b(em sede de|nos termos d[aeo]s?|sujeitos? passivos?|mat[ée]ria colet[áa]vel|presumir-se-|presume-se|diploma|regime jur[íi]dico|procedimento criminal|ministrar|al[íi]nea|n\.º|[óo]nus|titularidade|subsequente|consignar|repristin)/i;
+/** A card that opens with who decides, recommends or proposes, instead of who or what would change. */
+export const CARD_DECIDER_OPENING = /^(A Assembleia|O Governo|Este (projeto|texto|diploma)|A presente|Recomenda|Quem prop[õo]e|O projeto|A proposta)/;
+
 /**
- * The site's file (web/public/ia/explicacoes.json): one package per law, from what is on disk. A law is published when Gemini's loop ended in
- * 'publish' (its draft) or it has a reviewed file in ready/ (that wins). Only for the text the explanation was made from: if resumos.json now
- * points to other bytes (the law's text changed), the package is stale and left out until it is redone. A package with no simple title takes
- * one written apart (`titles`, titulos.json) or else the summary's `plainTitle`. Notes for the tool builders (duvidas, notas, revisao) are never published.
- *   laws      state.json `laws`;  ready / draft  id → parsed file (or undefined);  resumos  resumos.json `items`
+ * The script's issues for a Vota tu draft after a check (added to the checker's own before the verdict, written into the report so the fixer sees
+ * them). Card length, legal words and the opening are added only while a fix round is left (at the last round a long but correct card is kept).
+ * The blind test's tells (report.blind.tells: words that give away the proposer's side by HOW they say it) always count: a card that leans is
+ * not published, the law keeps its old card.
  */
-export function buildPackages({ laws, ready, draft, resumos, titles = {}, model }) {
+export function votaTuIssues(draft, report, { round }) {
+  const out = [];
+  const card = String(draft.cardText ?? ''), n = words(card);
+  if (round < MAX_FIX_ROUNDS) {
+    if (n < VOTATU_CARD.min || n > VOTATU_CARD.max) out.push({ section: 'cardText', quote: '', problem: `the card is ${n} words; a Vota tu card is ${VOTATU_CARD.min} to ${VOTATU_CARD.max}: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections`, evidence: 'script word count', severity: 'medium' });
+    const j = card.match(CARD_JARGON) ?? String(draft.tituloSimples ?? '').match(CARD_JARGON);
+    if (j) out.push({ section: 'cardText', quote: j[0], problem: `legal wording on the card or title («${j[0]}»): say what it means in everyday words`, evidence: 'script word list', severity: 'medium' });
+    if (CARD_DECIDER_OPENING.test(card.trim())) out.push({ section: 'cardText', quote: card.split(/\s+/).slice(0, 4).join(' '), problem: 'the card opens with who decides or proposes: open with the people or the thing that would change', evidence: 'script check', severity: 'medium' });
+  }
+  for (const t of Array.isArray(report?.blind?.tells) ? report.blind.tells : []) {
+    if (typeof t === 'string' && t.trim()) out.push({ section: 'cardText', quote: t.trim(), problem: 'blind test: these words point to the proposer\'s side by how they say it, not by what the measure is; use the neutral, factual word', evidence: 'blind test', severity: 'medium' });
+  }
+  return out;
+}
+/** Why a Vota tu checker report is refused, on top of checkReport: the blind test must be there (guess + tells, read before the original). */
+export function checkVotaTuReport(id, j) {
+  const bad = checkReport(id, j);
+  if (!j || typeof j !== 'object') return bad;
+  const b = j.blind;
+  if (!b || typeof b !== 'object' || typeof b.guess !== 'string' || !Array.isArray(b.tells)) bad.push('blind missing ({ "guess": "...", "tells": [...] }, written before reading the original)');
+  return bad;
+}
+
+const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz'];
+/** How the Vota tu packages (tools/explicacoes-votatu/done/, Claude Sonnet on the subscription) are named in `made.by`; a label in MODEL_LABELS. */
+export const VOTATU_MODEL = 'Claude (Sonnet)';
+/**
+ * The site's file (web/public/ia/explicacoes.json): one package per law, from what is on disk. Which version wins, per law: the Vota tu package
+ * (`votatu`, Claude Sonnet, written, checked and fixed by queue.cjs and exported to tools/explicacoes-votatu/done/), then a reviewed file in ready/,
+ * then Gemini's draft when its loop ended in 'publish'. Only for the text the explanation was made from: if resumos.json now points to other
+ * bytes (the law's text changed), the package is stale and left out until it is redone. A package with no simple title takes one written apart
+ * (`titles`, titulos.json) or else the summary's `plainTitle`. Notes for the tool builders (duvidas, notas, revisao) are never published.
+ *   laws      state.json `laws`;  ready / draft  id → parsed file (or undefined);  resumos  resumos.json `items`
+ *   votatu    id → exported Vota tu file ({ id, sha256, doneOn, ...the published fields })
+ */
+export function buildPackages({ laws, ready, draft, resumos, titles = {}, model, votatu = {} }) {
   const items = {};
+  for (const [id, j] of Object.entries(votatu)) {
+    const r = resumos[id];
+    if (!r || !j || (j.sha256 && r.sha256 && j.sha256 !== r.sha256)) continue;
+    const p = {};
+    for (const k of PUBLISHED_FIELDS) if (j[k] !== undefined && j[k] !== '') p[k] = j[k];
+    if (!p.tituloSimples && r.plainTitle) p.tituloSimples = r.plainTitle;
+    if (checkDraft(id, { id, ...p }, { stage: 'ready' }).length) continue;
+    items[id] = { ...p, made: { by: VOTATU_MODEL, reviewedBy: null, on: j.doneOn ?? null }, sha256: j.sha256 ?? r.sha256 ?? null };
+  }
   for (const [id, L] of Object.entries(laws)) {
+    if (items[id]) continue;
     const reviewed = ready(id);
     const j = reviewed ?? (L.status === 'publish' ? draft(id) : undefined);
     if (!j) continue;

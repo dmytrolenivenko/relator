@@ -153,5 +153,9 @@ Locally behind a proxy with its own certificate: `NODE_OPTIONS=--use-system-ca`.
 The Vota tu laws are left out of the Gemini job above (`status: 'vota-tu'`) because they are written apart, with Claude
 Sonnet sub-agents in a Claude Code session, no API. `queue.cjs` is the restartable work queue for that: `prep` (download
 the PDFs, extract text, build `run/state.json`), `ingest`, `next`, `status`, `export`. It reads the same briefs as the
-Gemini job (`explicacoes-gemini/briefs/`). Its work folder `run/` is git-ignored and rebuilt by `prep`. Not part of
-`npm run data` or any workflow. How a session runs it: `docs/ToDo/RUN-PLAN-explicacoes.md`.
+Gemini job (`explicacoes-gemini/briefs/`) plus `BRIEF-votatu.md` (the game's rules, which override: card 15–35 words with
+the change against today, neutral words, author secret, and the checker's blind test), and validates with the same library
+(`lib/explicacoes.mjs`: `checkDraft`, `checkVotaTuReport`, `budgetIssues`, `votaTuIssues`, `afterCheck`). Its work folder
+`run/` is git-ignored and rebuilt by `prep`. `ingest` exports every law at `publish` to `done/<id>.json`, which **is tracked**:
+`explicacoes.mjs publish` puts those packages on the site ahead of `ready/` and Gemini. A law that ends in `review` gets no
+package and keeps its old card. Not part of `npm run data` or any workflow. How a session runs it: `docs/ToDo/RUN-PLAN-explicacoes.md`.

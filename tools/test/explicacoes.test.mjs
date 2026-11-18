@@ -128,3 +128,35 @@ test('acceptTitles keeps only valid titles for the asked ids', () => {
   const ok = acceptTitles({ items: [{ id: '1', tituloSimples: 'Dar direito a renegociar o crédito à habitação.' }, { id: '2', tituloSimples: 'Curto' }, { id: '9', tituloSimples: 'Dar algo a quem não foi pedido aqui' }, { id: '3', tituloSimples: 'Aprovar a proposta do Chega sobre rendas' }] }, ['1', '2', '3']);
   assert.deepEqual(ok, { 1: 'Dar direito a renegociar o crédito à habitação' });
 });
+
+// ---------------------------------------------------------------- Vota tu (queue.cjs): the card is the question a player votes on
+test('votaTuIssues: card length, legal words, a decider opening, and the blind test tells', async () => {
+  const { votaTuIssues } = await import('../lib/explicacoes.mjs');
+  const card = 'Os senhorios teriam de avisar os inquilinos com 60 dias de antecedência antes de qualquer aumento da renda.';
+  assert.deepEqual(votaTuIssues({ ...good('1'), cardText: card }, { blind: { guess: 'não dá para saber', tells: [] } }, { round: 0 }), []);
+  const long = { ...good('1'), cardText: Array(40).fill('palavra').join(' ') };
+  assert.match(votaTuIssues(long, {}, { round: 0 })[0].problem, /40 words/);
+  assert.match(votaTuIssues({ ...good('1'), cardText: card + ' Seria em sede de IRS.' }, {}, { round: 1 }).map(x => x.problem).join(), /em sede de/);
+  assert.match(votaTuIssues({ ...good('1'), cardText: 'A Assembleia da República recomendaria ao Governo que os senhorios avisassem os inquilinos com 60 dias.' }, {}, { round: 0 }).map(x => x.problem).join(), /opens with who decides/);
+  // At the last round the card's form is let go (a long but correct card beats none); a tell never is.
+  assert.deepEqual(votaTuIssues(long, {}, { round: 2 }), []);
+  const tell = votaTuIssues({ ...good('1'), cardText: card }, { blind: { guess: 'esquerda', tells: ['justiça fiscal', ' '] } }, { round: 2 });
+  assert.equal(tell.length, 1); assert.equal(tell[0].quote, 'justiça fiscal'); assert.equal(tell[0].severity, 'medium');
+});
+test('checkVotaTuReport: the blind test is required on top of the shared report rules', async () => {
+  const { checkVotaTuReport } = await import('../lib/explicacoes.mjs');
+  const rep = { id: '1', issues: [], coverage: [{ article: '1.º', status: 'covered', mustCover: false }] };
+  assert.match(checkVotaTuReport('1', rep).join(), /blind missing/);
+  assert.deepEqual(checkVotaTuReport('1', { ...rep, blind: { guess: 'não dá para saber', tells: [] } }), []);
+});
+test('buildPackages: a Vota tu package wins over ready/ and Gemini, unless its text changed', () => {
+  const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'vota-tu' } };
+  const vt = { ...good('a'), cardText: 'Os senhorios teriam de avisar os inquilinos com 60 dias antes de aumentar a renda, em vez de 30.', sha256: 'h1', doneOn: '2026-11-20', duvidas: ['x'] };
+  const resumos = { a: { sha256: 'h1' }, b: { sha256: 'new', plainTitle: 'Título' }, c: { sha256: 'h3', plainTitle: 'Obrigar a avisar antes de aumentar a renda' } };
+  const { tituloSimples, ...noTitle } = good('c');
+  const out = buildPackages({ laws, ready: id => (id === 'a' ? good('a') : undefined), draft: () => undefined, resumos, model: 'm',
+    votatu: { a: vt, b: { ...good('b'), sha256: 'old' }, c: { ...noTitle, sha256: 'h3' } } });
+  assert.deepEqual(Object.keys(out).sort(), ['a', 'c']);
+  assert.equal(out.a.cardText, vt.cardText); assert.equal(out.a.made.by, 'Claude (Sonnet)'); assert.equal(out.a.made.on, '2026-11-20'); assert.equal(out.a.duvidas, undefined);
+  assert.equal(out.c.tituloSimples, 'Obrigar a avisar antes de aumentar a renda');
+});

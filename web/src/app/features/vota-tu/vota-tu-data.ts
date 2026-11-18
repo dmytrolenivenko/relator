@@ -1,7 +1,21 @@
 import { Position, VotesFile } from '../../core/models/vote.models';
 import { PartiesFile } from '../../core/models/party.models';
 import type { ResumoItem } from '../../core/models/resumos.models';
+import type { ExplicacaoItem } from '../../core/models/explicacoes.models';
 import type { PrimeiraCard } from './primeira';
+
+/** What the games read about one law's text: its summary entry (resumos.json) with its AI package (ia/explicacoes.json) laid over it. */
+export type LawText = ResumoItem & { explicacao?: ExplicacaoItem };
+/**
+ * One AI text per law (docs/ToDo/plano-textos-ia.md): when the law has a package, its card text and simple title replace the summary's
+ * `cardText`/`plainTitle` in every game, and the package rides along for the «Explicação» fold. Without one the summary entry is used as it is.
+ * No summary entry, no text: a package is only published for the bytes the summary was made from (buildPackages), so it never comes alone.
+ */
+export function withPackage(r: ResumoItem | null, p: ExplicacaoItem | null | undefined): LawText | null {
+  if (!r) return null;
+  if (!p) return r;
+  return { ...r, cardText: p.cardText, plainTitle: p.tituloSimples ?? r.plainTitle, explicacao: p };
+}
 import type { Candidatura } from './candidaturas';
 
 /** One law vote as the three games use it. Every field is copied from votes.json / parties.json. */
@@ -50,8 +64,8 @@ export interface VotaTuData {
   all: Law[];
   /** Official glossary entry for "Votação na Generalidade", word for word; null while or when the glossary is missing. */
   gloss: () => string | null;
-  /** The E3 plain-language summary of one law (resumos.json), loaded the first time a card's «O que é isto?» is opened; null when there is none. */
-  resumo: (iniId: string) => Promise<ResumoItem | null>;
+  /** The law's text for a card: its summary entry with its AI package laid over it (withPackage), loaded when a card is drawn; null when there is none. */
+  resumo: (iniId: string) => Promise<LawText | null>;
   /** The sitting deputies (deputies.json, ~0.9 MB): fetched only when the reader opens «Os teus deputados». */
   deputies: () => Promise<DeputyLite[]>;
   /** The official questions of «Posso votar?» (primeira-vez.json): fetched the first time that game opens; null when the file is missing or cannot give a round. */
