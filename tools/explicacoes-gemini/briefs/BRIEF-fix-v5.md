@@ -52,3 +52,8 @@ Valid JSON; use « » for quotations. Reply with one line: the path you wrote.
 - The checker report now carries a `coverage` list. For EVERY entry with `"status": "left out"` and `"mustCover": true`, open that article in the original and add its rule to the explanation (its own item or clause, with its numbers and conditions). This comes BEFORE any cutting.
 - A "hoje" that says "O texto não indica…" although the checker quoted context: rewrite it from that context.
 - The length targets of point 3 are replaced by the caps above; staying under them is a script rule, so cut duplication and background, never a condition.
+
+## v7 additions (2026-11-18: no human review any more)
+- Your output is published as it is. Apply the "v7 additions" of the writing rules (plain language, current spelling, the "tituloSimples" field).
+- Every checker issue in section "plainLanguage" is fixed by rewriting the sentence in everyday words, never by dropping a fact.
+- The output JSON carries "tituloSimples" (4 to 14 words, infinitive verb first, from your finished explanation). If the explanation you got has none, write it.

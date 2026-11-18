@@ -4,6 +4,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { ResumosService } from '../../core/data/resumos.service';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { PercursoService } from '../../core/data/percurso.service';
 import { routeSteps, stepWindow } from '../../core/util/percurso-steps';
 import { resumoSentences } from '../../features/initiatives/resumo.component';
@@ -39,10 +40,18 @@ import { ListRow } from './list-row';
     <div class="lod-main">
     @switch (o.kind) {
       @case ('initiative') {
-        @if (text(); as t) {
+        @if (expl(); as x) {
+          <!-- The law's explanation package: its simple title and card text (the six sections are on the law's page). -->
+          <div class="lod-txt">
+            <span class="ai-tag" title="Explicação feita por IA. Pode conter erros. Só o texto oficial faz fé.">✦ Explicado com IA</span>
+            @if (x.tituloSimples) { <p class="lod-tit">{{ x.tituloSimples }}</p> }
+            <p>{{ x.cardText }}</p>
+            <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p>
+          </div>
+        } @else if (text()) {
           <div class="lod-txt">
             @if (ai()) { <span class="ai-tag" title="Resumo feito por IA. Pode conter erros. Só o texto oficial faz fé.">✦ Resumo automático, feito por IA</span> }
-            <p>{{ t }}</p>
+            <p>{{ text() }}</p>
             @if (ai()) { <p class="lod-note">Pode conter erros. Só o texto oficial faz fé.</p> }
           </div>
         }
@@ -98,6 +107,7 @@ import { ListRow } from './list-row';
   `,
   styles: `
     .lod-line { white-space: pre-line; }
+    .lod-tit { font-weight: 600; }
   `
 })
 export class ListRowOpenComponent {
@@ -135,6 +145,13 @@ export class ListRowOpenComponent {
     const o = this.row().open;
     return ptDate(s.to ?? (s.state === 'done' ? null : (o.kind === 'initiative' ? o.stage?.date : null) ?? null));
   }
+
+  private readonly explicacoesService = inject(ExplicacoesService);
+  private readonly explicacoes = toSignal(
+    toObservable(computed(() => { const o = this.row().open; return o.kind === 'initiative' ? String(o.iniId) : ''; }))
+      .pipe(switchMap(id => this.explicacoesService.for$(id))), { initialValue: null });
+  /** The initiative's explanation package, when it has one: it replaces the summary's first sentences in the opened row. */
+  readonly expl = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? this.explicacoes()?.items[String(o.iniId)] ?? null : null; });
 
   private readonly summary = computed(() => { const o = this.row().open; return o.kind === 'initiative' ? resumoSentences(this.resumos(), o.iniId) : null; });
   readonly ai = computed(() => !!this.summary());

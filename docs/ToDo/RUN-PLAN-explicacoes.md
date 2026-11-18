@@ -53,7 +53,7 @@ Work in `c:\repos\relator\tools\explicacoes-votatu`.
 - Rejected files go to `run/bad/` with the reason in `state.json` (`badLog`). Look at them if `status` shows repeats.
 - Writer, checker and fixer are always **separate agents**, and the checker never sees the writer's thinking.
 - Word counts, card limits, party names and tooling words are checked by script, not by the agents.
-- Nothing in `run/` touches production. `export` writes `run/explicacoes.draft.json` only. It is not the site file.
+- Nothing in `run/` touches production. `export` writes `run/explicacoes.draft.json` only. It is not the site file. To publish, the Vota tu packages must reach `buildPackages` (tools/lib/explicacoes.mjs) with the same fields, including `tituloSimples` (plan `docs/ToDo/plano-textos-ia.md`).
 
 ## Checkpoints (reports for the user to read later, never questions)
 1. **When about 20 laws are finished** (once only): run `export`, then write `run/REPORT-first20.md` with the publish rate, words per tier, the most common remaining issue, and 5–6 full examples side by side (explanation, card text, open issues). Then **keep going**. The one exception: if fewer than about 40% reached `publish`, do not scale a weak prompt. Write the probable cause and a proposed change to `BRIEF-writer-v5.md` in `run/NOTES.md` and end the session. The user decides.

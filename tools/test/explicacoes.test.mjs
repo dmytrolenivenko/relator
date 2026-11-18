@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { afterCheck, answerText, capFor, checkDraft, checkReport, checkWarnings, cutWithoutSource, needsPdf, numbersLost, parseJson, request, systemPrompt, tierFor, userParts } from '../lib/explicacoes.mjs';
+import { acceptTitles, afterCheck, answerText, budgetIssues, buildPackages, capFor, checkDraft, checkReport, checkWarnings, cutWithoutSource, needsPdf, numbersLost, parseJson, request, systemPrompt, tierFor, userParts } from '../lib/explicacoes.mjs';
 
 const good = id => ({
   id, hoje: 'O texto não indica como é hoje.', oQueMudaria: ['Os senhorios teriam de avisar com 60 dias.'], quemSeriaAfetado: 'Os inquilinos.',
   porque: 'Quem propõe diz que há abusos.', quando: 'O texto não indica quando começaria.', oQueOTextoNaoDiz: 'Nada de importante a assinalar neste texto.',
-  cardText: 'Os senhorios teriam de avisar os inquilinos com 60 dias de antecedência antes de qualquer aumento da renda.'
+  cardText: 'Os senhorios teriam de avisar os inquilinos com 60 dias de antecedência antes de qualquer aumento da renda.',
+  tituloSimples: 'Obrigar a avisar 60 dias antes de aumentar a renda'
 });
 
 test('a complete draft passes', () => assert.deepEqual(checkDraft('1', good('1')), []));
@@ -87,4 +88,43 @@ test('requests carry the brief, the text and JSON mode; the fix prompt includes 
   const body = request('write', 'sys', parts);
   assert.equal(body.generationConfig.responseMimeType, 'application/json');
   assert.ok(body.contents[0].parts.some(p => p.text?.includes('TEXTO')));
+});
+
+test('checkDraft: tituloSimples is required from new drafts, optional on older reviewed files', () => {
+  const { tituloSimples, ...noTitle } = good('1');
+  assert.match(checkDraft('1', noTitle).join(), /tituloSimples missing/);
+  assert.deepEqual(checkDraft('1', noTitle, { stage: 'ready' }), []);
+  assert.match(checkDraft('1', { ...good('1'), tituloSimples: 'Curto' }).join(), /tituloSimples is 1 words/);
+  assert.match(checkDraft('1', { ...good('1'), tituloSimples: 'Proposta do Chega sobre rendas e avisos' }).join(), /names a party/);
+});
+
+test('budgetIssues: over the published cap or no simple title → a medium issue, only while a fix round is left', () => {
+  const long = { ...good('1'), oQueMudaria: [Array(320).fill('palavra').join(' ')] };
+  assert.equal(budgetIssues(good('1'), { tier: 300, round: 0 }).length, 0);
+  assert.match(budgetIssues(long, { tier: 300, round: 0 })[0].problem, /published cap for this law is 300/);
+  const { tituloSimples, ...noTitle } = good('1');
+  assert.equal(budgetIssues(noTitle, { tier: 300, round: 1 })[0].section, 'tituloSimples');
+  assert.deepEqual(budgetIssues(long, { tier: 300, round: 2 }), []);
+});
+
+test('buildPackages: ready wins, publish drafts only, stale text left out, title fallbacks, no builder notes', () => {
+  const { tituloSimples, ...noTitle } = good('x');
+  const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'review', sha256: 'h2' }, c: { status: 'publish', sha256: 'old' }, d: { status: 'vota-tu' }, e: { status: 'publish', sha256: 'h5' } };
+  const files = {
+    ready: { b: { ...good('b'), revisao: { por: 'Claude (Sonnet)', em: '2026-11-17' }, duvidas: ['x'] } },
+    draft: { a: { ...noTitle, id: 'a', notas: ['y'] }, b: { ...good('b'), cardText: 'draft' }, c: good('c'), e: { ...noTitle, id: 'e' } }
+  };
+  const resumos = { a: { sha256: 'h1' }, b: { sha256: 'h2' }, c: { sha256: 'new' }, d: {}, e: { sha256: 'h5', plainTitle: 'Título simples vindo do resumo antigo' } };
+  const out = buildPackages({ laws, ready: id => files.ready[id], draft: id => files.draft[id], resumos, titles: { a: 'Título simples escrito à parte pelo job' }, model: 'm' });
+  assert.deepEqual(Object.keys(out).sort(), ['a', 'b', 'e']);
+  assert.equal(out.b.made.reviewedBy, 'Claude (Sonnet)');
+  assert.equal(out.b.cardText, good('b').cardText);
+  assert.equal(out.a.tituloSimples, 'Título simples escrito à parte pelo job');
+  assert.equal(out.e.tituloSimples, 'Título simples vindo do resumo antigo');
+  assert.equal(out.a.notas, undefined); assert.equal(out.b.duvidas, undefined);
+});
+
+test('acceptTitles keeps only valid titles for the asked ids', () => {
+  const ok = acceptTitles({ items: [{ id: '1', tituloSimples: 'Dar direito a renegociar o crédito à habitação.' }, { id: '2', tituloSimples: 'Curto' }, { id: '9', tituloSimples: 'Dar algo a quem não foi pedido aqui' }, { id: '3', tituloSimples: 'Aprovar a proposta do Chega sobre rendas' }] }, ['1', '2', '3']);
+  assert.deepEqual(ok, { 1: 'Dar direito a renegociar o crédito à habitação' });
 });

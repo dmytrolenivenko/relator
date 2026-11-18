@@ -141,3 +141,22 @@ A grace period, a minimum or maximum duration, an exclusion of a category: each 
 
 ### Texts that amend an existing law
 If the text changes, republishes or re-prints an existing law (markers like «[...]», «[Novo]», «[Revogado]», "passa a ter a seguinte redação"), describe ONLY what the articles clearly add or change. Bodies, rules and rights that already exist in the law being amended are not changes: do not list them in "oQueMudaria". Say in "hoje" that this amends an existing law.
+
+## v7 additions (2026-11-18: no human review any more). These OVERRIDE anything above that conflicts.
+What you write is published as it is, after the automatic check and fix. Nobody rewrites it afterwards, so it must already read well.
+
+### Plain language (a normal adult who is not a lawyer)
+- Short sentences, one idea each. A sentence that needs two commas to follow is split.
+- Everyday words: "abater ao IRS", not "dedução em sede de IRS"; "um valor a mais no salário", not "suplemento remuneratório"; "o próximo Orçamento do Estado", not "o Orçamento do Estado subsequente".
+- Never these phrases: "em sede de", "nos termos de", "sujeitos passivos", "consignar", "repristinar", "diploma", "ónus", "titularidade", "ilíquido", "elenco", "casuística", "transversal", "homólogo". Say what they mean.
+- Every sigla, technical term and law number gets a few plain words the first time (IAS, IPSS, PRR, spread, taxa de esforço, Comissão Permanente). Only a gloss the text supports; if the meaning is not certain, keep the term and say what is unclear in "oQueOTextoNaoDiz".
+- Effect first, then the detail. Article numbers only when the reader needs them.
+- Current Portuguese spelling (Acordo Ortográfico): "atividades", "janeiro", "diretamente", even where the text uses the old spelling.
+- Readability never costs a fact: every number, condition, exception and deadline stays.
+
+### Simple title (new field "tituloSimples")
+One short line that says what the initiative would do, in everyday words: 4 to 14 words, starts with a verb in the infinitive ("Dar…", "Proibir…", "Recomendar ao Governo que…", "Criar…"), no full stop, no party, no judgment word, nothing that is not in your explanation. It is shown in lists, above the official title. Write it last, with the card text.
+Example: «Dar direito a renegociar o crédito à habitação com taxa de esforço elevada».
+
+### Output: add the field
+The JSON gets one more string field, "tituloSimples", next to "cardText".

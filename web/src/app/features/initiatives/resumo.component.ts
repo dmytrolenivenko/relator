@@ -2,11 +2,15 @@ import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { ResumosService } from '../../core/data/resumos.service';
+import { ExplicacoesService } from '../../core/data/explicacoes.service';
 import { ResumosFile } from '../../core/models/resumos.models';
 import { ReceiptItem } from '../../core/provenance/provenance.service';
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 
 /**
+ * A law's explanation (tools/explicacoes.mjs: simple title, card text, six sections) when it has one, with its page-cited summary folded
+ * underneath as «Resumo do texto, com páginas»; otherwise the summary alone, as before.
+ *
  * A law's plain-language summary (E3), under its official title on /iniciativa/:id and /votacao/:id: a closed fold (details.fold,
  * styles.css) that opens in place. Each sentence links to the PDF page it cites; the label says it is AI and that only the
  * official text counts; the receipt carries the model, the prompt version, the exact prompt and the PDF's fingerprint.
@@ -19,6 +23,43 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
   standalone: true,
   imports: [SourceChipComponent],
   template: `
+    @if (expl(); as x) {
+      <section class="expl" aria-label="Explicação feita por IA">
+        <span class="ai">✦ Explicado com IA</span>
+        @if (x.tituloSimples) { <p class="tit">{{ x.tituloSimples }}</p> }
+        <p class="lead">{{ keepNumbers(x.cardText) }}</p>
+        <div class="secs">
+          <div><h3>Hoje</h3><p>{{ keepNumbers(x.hoje) }}</p></div>
+          <div><h3>O que mudaria</h3>
+            @if (x.oQueMudaria.length > 1) { <ul>@for (m of x.oQueMudaria; track $index) { <li>{{ keepNumbers(m) }}</li> }</ul> }
+            @else { <p>{{ keepNumbers(x.oQueMudaria[0]) }}</p> }
+          </div>
+          <div><h3>Quem seria afetado</h3><p>{{ keepNumbers(x.quemSeriaAfetado) }}</p></div>
+          <div><h3>Porquê, segundo quem propõe</h3><p>{{ keepNumbers(x.porque) }}</p></div>
+          <div><h3>Quando</h3><p>{{ keepNumbers(x.quando) }}</p></div>
+          <div><h3>O que o texto não diz</h3><p>{{ keepNumbers(x.oQueOTextoNaoDiz) }}</p></div>
+        </div>
+        <p class="label">{{ explLabel() }} Pode conter erros. Só o texto oficial faz fé.</p>
+        @if (entry(); as e) {
+          @if (e.sentences?.length) {
+            <details class="fold resumo inner">
+              <summary>Resumo do texto, com páginas</summary>
+              <div class="fold-body">
+                <p class="txt">
+                  @for (s of e.sentences; track $index) {
+                    {{ keepNumbers(s.text) }} <a class="pg" [href]="pageUrl(e.link, s.pages[0])" target="_blank" rel="noopener"
+                      [attr.aria-label]="'Página ' + s.pages.join(', ') + ' do texto oficial'">pág. {{ s.pages.join(', ') }}</a>
+                  }
+                </p>
+                <p class="label">Resumo automático, feito por IA ({{ e.modelLabel }}): cada frase indica a página do texto oficial.</p>
+                <p class="links"><vp-src [items]="items()" title="Resumo automático desta iniciativa" /></p>
+              </div>
+            </details>
+          }
+          <p class="links"><a [href]="e.link" target="_blank" rel="noopener">Ler o texto oficial ↗</a></p>
+        }
+      </section>
+    } @else {
     @if (entry(); as e) {
       @if (e.sentences?.length) {
         <details class="fold resumo">
@@ -51,6 +92,7 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
     } @else if (outside()) {
       <p class="long"><span class="ai">✦ Resumo por IA</span>Sem resumo: só resumimos as iniciativas da legislatura em curso.</p>
     }
+    }
   `,
   styles: `
     :host { display: block; }
@@ -67,6 +109,17 @@ import { SourceChipComponent } from '../../core/provenance/source-chip.component
     details.fold.resumo > summary { align-items: center; }
     details.fold.resumo[open] > summary { background: none; }
     p.long { padding: 12px 14px; border: 1px dashed var(--green-line); border-radius: var(--radius); background: var(--green-soft); }
+    /* The explanation: the same tinted card as the summary fold, open, with the summary folded inside it. */
+    .expl { display: grid; gap: 12px; padding: 16px 18px; border: 1px solid var(--green-line); border-radius: var(--radius); background: var(--green-soft); }
+    .expl .ai { justify-self: start; }
+    .tit { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+    .lead { margin: 0; font-size: 17px; line-height: 1.55; font-weight: 500; }
+    .secs { display: grid; gap: 12px; }
+    .secs h3 { margin: 0 0 2px; font-size: 14px; font-weight: 700; }
+    .secs p { margin: 0; font-size: 16px; line-height: 1.55; }
+    .secs ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 16px; line-height: 1.55; }
+    details.fold.resumo.inner { background: var(--surface); }
+    details.fold.resumo.inner > summary { font-size: 15px; padding: 10px 14px; }
   `
 })
 export class ResumoComponent {
@@ -75,6 +128,19 @@ export class ResumoComponent {
 
   private readonly resumos = inject(ResumosService);
   private readonly file = toSignal(toObservable(this.iniId).pipe(switchMap(id => this.resumos.for$(id))), { initialValue: null });
+  private readonly explicacoes = inject(ExplicacoesService);
+  private readonly explFile = toSignal(toObservable(this.iniId).pipe(switchMap(id => this.explicacoes.for$(id))), { initialValue: null });
+
+  /** The law's explanation package, or null (the summary shows alone, as before). */
+  readonly expl = computed(() => this.explFile()?.items[this.iniId()] ?? null);
+
+  /** How it was made, in one line: the model that wrote it and, for the laws reviewed before 2026-11-18, who reviewed it. */
+  readonly explLabel = computed(() => {
+    const x = this.expl(), labels = this.explFile()?.modelLabels ?? {};
+    if (!x) return '';
+    const by = labels[x.made.by] ?? x.made.by, rev = x.made.reviewedBy ? labels[x.made.reviewedBy] ?? x.made.reviewedBy : null;
+    return `Explicação feita por IA (${by}${rev ? `, revista por ${rev}` : ''}) a partir do texto oficial.`;
+  });
 
   readonly entry = computed(() => {
     const e = this.file()?.items[this.iniId()];

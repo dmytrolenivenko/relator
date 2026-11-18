@@ -65,3 +65,18 @@ The report now has a `"coverage"` list as described in M. It is REQUIRED (an emp
 ```
 { "id": "...", "verdict": "...", "issues": [...], "coverage": [ { "article": "...", "status": "covered", "mustCover": false, "why": "..." } ], "good": [...] }
 ```
+
+## v4 additions (2026-11-18: no human review any more). These apply in addition to everything above.
+What passes your check is published as it is. Nobody rewrites it afterwards.
+
+### O. PLAIN LANGUAGE (section name in the report: "plainLanguage")
+Read every field as if it were said to a neighbour at the kitchen table. Report, quoting the words:
+- legal or bureaucratic wording a normal adult would not say ("em sede de", "nos termos de", "sujeitos passivos", "consignar", "diploma", "ónus", "titularidade", "subsequente", "elenco", "casuística"…);
+- a sigla, technical term or law number used without a few plain words the first time (IAS, IPSS, spread, Comissão Permanente…);
+- a sentence over about 25 words, or one that needs two commas to follow;
+- old spelling ("actividades", "Janeiro", "directamente");
+- a mix of present and conditional for what the proposal would do.
+One unexplained term or one legal phrase is LOW. Three or more plain-language issues in one explanation, or any of them in "cardText" or "tituloSimples", is MEDIUM (so the verdict is "fix").
+
+### P. "tituloSimples"
+4 to 14 words, says what the initiative would do, nothing that is not in the explanation, no party, no judgment word, consistent with "cardText". An error here is MEDIUM (it is shown in every list).

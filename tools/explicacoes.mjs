@@ -1,9 +1,11 @@
 /**
  * explicacoes.mjs — relator.pt
  *
- * TEST RUN, not part of `npm run data` and not published: writes, checks and fixes the six-section explanation (+ card text) of the
- * laws that are NOT in the Vota tu pool with Gemini, to compare it with the Claude pilot. Same briefs (tools/explicacoes-gemini/briefs/), same loop
- * (write → check → fix → check, at most 2 fix rounds), same script-side rules (lib/explicacoes.mjs). Nothing is written under web/public.
+ * Writes, checks and fixes the explanation package of every law NOT in the Vota tu pool with Gemini: simple title, card text and six sections
+ * (briefs in tools/explicacoes-gemini/briefs/, loop write → check → fix → check, at most 2 fix rounds, script rules in lib/explicacoes.mjs).
+ * No human review (2026-11-18): plain language is part of the checker's job, and the script adds the published length cap and the simple title
+ * to the report while a fix round is left (budgetIssues). `publish` writes the site's file, web/public/ia/explicacoes.json (buildPackages).
+ * Not part of `npm run data`: deploy-prod.yml runs `publish` before the build and `run` + `publish` after the deploy (steps 6c, 8b, 8c).
  *
  * Restartable: tools/explicacoes-gemini/state.json says where each law is, and every answer is saved the moment it is valid. A run
  * stops at its call cap, its deadline or a daily-quota answer; the next run carries on from the files. Laws already in flight finish first.
@@ -15,7 +17,7 @@
  *   VP_EXPL_BATCH=3          laws per call (short ones only: each ≤ 10 pages, ≤ 24 together; longer laws and PDF-fed ones go alone; 1 = batching off)
  *   VP_EXPL_ONLY=377218,...  only these law ids (a local trial)
  *
- * Usage: node tools/explicacoes.mjs [run|status|export]
+ * Usage: node tools/explicacoes.mjs [run|status|publish|numbers|validate]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import {
   BATCH_MAX_LAWS, BATCH_MAX_PAGES, MAX_PAGES, MAX_TRIES, MODEL as DEFAULT_MODEL, SOLO_ABOVE_PAGES, afterCheck, answerText, batchSystemPrompt, checkDraft, checkReport,
   needsPdf, parseJson, planBatches, poolIds, request, splitBatch, tierFor, userPartsBatch, withPages, words, sectionsText,
-  checkWarnings, coverageGaps, cutWithoutSource, numbersLost
+  checkWarnings, cutWithoutSource, numbersLost, budgetIssues, buildPackages, TITLE_BATCH, TITLE_SYSTEM, titleParts, acceptTitles
 } from './lib/explicacoes.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -44,10 +46,10 @@ const F = (...p) => path.join(DIR, ...p);
 const STATE = F('state.json');
 const load = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { model: MODEL, laws: {}, runs: [] });
 const save = s => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1)); fs.renameSync(STATE + '.tmp', STATE); };
-/** ids that have a reviewed version in ready/ */
+/** ids that have a reviewed version in ready/ (the 222 laws reviewed by hand before 2026-11-18; no new ones are made) */
 const readyIds = () => new Set(fs.existsSync(F('ready')) ? fs.readdirSync(F('ready')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)) : []);
 /**
- * draft/ holds only what still waits for review. A law that has a file in ready/ is settled: its draft leaves draft/ (Gemini's own text stays in
+ * A law that has a file in ready/ is settled: its draft leaves draft/ (Gemini's own text stays in
  * history/<id>.draft0.json, so nothing is lost) and the job no longer works on it, whatever stage state.json still says.
  */
 function settleReady() {
@@ -55,6 +57,8 @@ function settleReady() {
   for (const id of ready) { const d = F('draft', id + '.json'); if (fs.existsSync(d)) fs.unlinkSync(d); }
   return ready;
 }
+/** How the site names the models a package was made or reviewed with. */
+const MODEL_LABELS = { 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'Claude (Sonnet)': 'Claude Sonnet' };
 const today = () => new Date().toISOString().slice(0, 10);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const briefs = Object.fromEntries([['write', 'BRIEF-writer-v5.md'], ['check', 'BRIEF-checker-v2.md'], ['fix', 'BRIEF-fix-v5.md']]
@@ -161,6 +165,9 @@ function accept(st, id, stage, j) {
     fs.writeFileSync(F('history', `${id}.draft${L.round + 1}.json`), JSON.stringify(j, null, 1));
     Object.assign(L, { stage: 'check', round: L.round + 1, lastWords: words(sectionsText(j)) });
   } else {
+    // No review after the loop: the published cap and the simple title are the loop's job now (lib budgetIssues), while a fix round is left.
+    const extra = budgetIssues(JSON.parse(fs.readFileSync(F('draft', id + '.json'), 'utf8')), { tier: L.tier, round: L.round });
+    if (extra.length) j.issues = [...j.issues, ...extra];
     fs.writeFileSync(F('report', `${id}.r${L.round}.json`), JSON.stringify(j, null, 1));
     const next = afterCheck(L.round, j);
     L.lastVerdict = j.verdict;
@@ -238,11 +245,41 @@ async function run() {
       }
     }));
   }
+  if (!halted) await titles(st);
   st.runs.push({ on: new Date().toISOString(), calls, tokensIn, tokensOut, stopped: halted ?? 'queue ended', rejected: events });
   save(st);
   const after = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
   console.log(`explicações: ${after - before} laws finished this run, ${calls} of ${MAX_CALLS} calls (${events.length} not accepted by the API${events.length ? `, the first was call ${events[0].call} at ${events[0].at}: ${events[0].status}` : ''}), ${tokensIn} tokens in / ${tokensOut} out; stopped: ${halted ?? 'queue ended'}`);
   status();
+}
+
+/** Simple titles written apart (titulos.json, id → title) for packages that have none: the 222 laws reviewed before the v7 briefs. */
+const TITLES = F('titulos.json');
+const loadTitles = () => (fs.existsSync(TITLES) ? JSON.parse(fs.readFileSync(TITLES, 'utf8')) : {});
+
+/**
+ * After the main loop, with the calls left: a simple title for every published package that still has none (not in its file, not in titulos.json,
+ * no plainTitle in resumos.json). One call per TITLE_BATCH laws, from the card text and the official title; a rejected title is asked again next run.
+ */
+async function titles(st) {
+  const have = loadTitles();
+  const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
+  const votes = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/votes.json'), 'utf8')).votes;
+  const official = new Map(votes.map(v => [String(v.iniId), v.title?.value ?? null]));
+  const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
+  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: have, model: MODEL });
+  const need = Object.entries(items).filter(([, p]) => !p.tituloSimples).map(([id, p]) => ({ id, cardText: p.cardText, official: official.get(id) ?? resumos[id]?.title ?? null }));
+  let got = 0;
+  for (let k = 0; k < need.length && !halted; k += TITLE_BATCH) {
+    const batch = need.slice(k, k + TITLE_BATCH);
+    try {
+      const answer = parseJson(answerText(await callGemini(request('title', TITLE_SYSTEM, titleParts(batch)))));
+      const ok = acceptTitles(answer, batch.map(b => b.id));
+      Object.assign(have, ok); got += Object.keys(ok).length;
+      fs.writeFileSync(TITLES, JSON.stringify(have, null, 1));
+    } catch (e) { if (halted) break; console.log(`::warning title=Títulos simples::${e.message ?? e}`); }
+  }
+  if (need.length) console.log(`títulos simples: ${got} of ${need.length} written this run`);
 }
 
 function status() {
@@ -253,61 +290,33 @@ function status() {
   if (pub + rev) console.log(`publish rate: ${Math.round(100 * pub / (pub + rev))}% of the ${pub + rev} finished (Claude pilot plan expected about half)`);
 }
 
-function exportDraft() {
-  const st = load(), items = {};
-  for (const [id, L] of Object.entries(st.laws)) {
-    if (L.status !== 'publish' && L.status !== 'review') continue;
-    const f = fs.existsSync(F('ready', id + '.json')) ? F('ready', id + '.json') : F('draft', id + '.json');
-    if (!fs.existsSync(f)) continue;
-    const { duvidas, notas, revisao, ...pub } = JSON.parse(fs.readFileSync(f, 'utf8'));
-    const rep = F('report', `${id}.r${L.round}.json`);
-    const open = fs.existsSync(rep) ? JSON.parse(fs.readFileSync(rep, 'utf8')).issues.filter(x => x.severity !== 'low' || L.status === 'review') : [];
-    items[id] = { ...pub, pages: L.pages, sha256: L.sha256, status: L.status, round: L.round, openIssues: L.status === 'review' ? open : [] };
-  }
-  fs.writeFileSync(F('explicacoes.draft.json'), JSON.stringify({ generatedAt: new Date().toISOString(), model: MODEL, items }, null, 1));
-  console.log(`exported ${Object.keys(items).length} laws to tools/explicacoes-gemini/explicacoes.draft.json (not the site file)`);
-}
-
 /**
- * The daily review list: whatever is still in draft/ (laws Gemini finished or got stuck on, with a draft) and has no file in ready/.
- * Reviewing a law MOVES it: ready/<id>.json is written and draft/<id>.json goes (see briefs/BRIEF-review-v1.md). Nothing here edits state.json
- * (the daily job writes it and a second writer would conflict).
+ * `publish`: the site's file, web/public/ia/explicacoes.json (outside data/, which run.mjs replaces whole). Rewritten only when a package changed,
+ * so a day with nothing new makes no commit. Needs no key and calls nothing: it reads state.json, ready/, draft/ and resumos.json.
  */
-function todo() {
-  const st = load(), ready = readyIds();
-  const drafts = fs.readdirSync(F('draft')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)).filter(id => !ready.has(id));
-  console.log(`to review: ${drafts.length} (in draft/, not in ready/); reviewed so far: ${ready.size}`);
-  for (const id of drafts.sort((x, y) => (st.laws[x]?.pages ?? 0) - (st.laws[y]?.pages ?? 0))) {
-    const L = st.laws[id] ?? {};
-    // An article the checker says is left out and must be covered: the review must open the source for it (fonte "parcial" at least).
-    const rep = F('report', `${id}.r${L.round ?? 0}.json`);
-    const gaps = fs.existsSync(rep) ? coverageGaps(JSON.parse(fs.readFileSync(rep, 'utf8'))) : [];
-    console.log(`  ${id}  ${L.pages ?? '?'}p  ${L.status ?? L.stage}${L.round ? ' r' + L.round : ''}${gaps.length ? `  OPEN THE SOURCE: article(s) left out: ${gaps.map(g => g.article).join(', ')}` : ''}`);
-  }
-  const noDraft = Object.entries(st.laws).filter(([id, L]) => !ready.has(id) && L.status === 'review' && !fs.existsSync(F('draft', id + '.json')));
-  for (const [id, L] of noDraft) console.log(`  ${id}  ${L.pages}p  no draft (${L.note ?? 'review'})`);
+function publish() {
+  const st = load();
+  const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
+  const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
+  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), model: st.model ?? MODEL });
+  const out = path.join(ROOT, 'web/public/ia/explicacoes.json');
+  const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
+  const n = Object.keys(items).length;
+  if (old && JSON.stringify(old.items) === JSON.stringify(items)) { console.log(`publish: ${n} explanations, unchanged`); return; }
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, JSON.stringify({ generatedAt: new Date().toISOString(), modelLabels: MODEL_LABELS, items }));
+  console.log(`publish: ${n} explanations written to web/public/ia/explicacoes.json (was ${old ? Object.keys(old.items).length : 0})`);
 }
 
-/** The ids a review command works on: the ones named on the command line, else everything in draft/ that has no ready/ file. */
+/** The ids `numbers` works on: the ones named on the command line, else every draft. */
 function pending(args) {
   if (args.length) return args;
-  const ready = readyIds();
-  return fs.readdirSync(F('draft')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)).filter(id => !ready.has(id)).sort();
-}
-
-/** `src <id>...`: make sure the original of each law is on disk (download + pdftotext) and print the path of its text. For the review: open it only where there is a doubt. */
-async function src(args) {
-  const st = load();
-  for (const id of args) {
-    const L = st.laws[id];
-    if (!L) { console.log(`${id}  not in state.json`); continue; }
-    try { await source(id, L); console.log(`${id}  ${path.join(CACHE, id + '.txt')}`); } catch (e) { console.log(`${id}  ${e.message ?? e}`); }
-  }
+  return fs.readdirSync(F('draft')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)).sort();
 }
 
 /**
  * `numbers [id...]`: every number written in a draft must appear in the law's own text (free: nothing is sent anywhere). Prints the ones that do not,
- * which is where a review has a doubt worth opening the original for. A law with none missing is 'ok'.
+ * which is where a draft is worth a second look. A law with none missing is 'ok'.
  */
 async function numbers(args) {
   const st = load();
@@ -357,4 +366,4 @@ function validate(args) {
 }
 
 const cmd = process.argv[2] ?? 'run';
-await ({ run, status, todo, src: () => src(process.argv.slice(3)), numbers: () => numbers(process.argv.slice(3)), validate: () => validate(process.argv.slice(3)), export: exportDraft }[cmd] ?? (() => console.log('usage: node tools/explicacoes.mjs run|status|todo|src|numbers|validate|export')))();
+await ({ run, status, publish, numbers: () => numbers(process.argv.slice(3)), validate: () => validate(process.argv.slice(3)) }[cmd] ?? (() => console.log('usage: node tools/explicacoes.mjs run|status|publish|numbers|validate')))();

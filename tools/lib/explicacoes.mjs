@@ -12,7 +12,7 @@ export const MAX_FIX_ROUNDS = 2;
 export const MAX_TRIES = 3; // calls with no valid answer for one step before the law is parked as `review` (stuck)
 
 /** The brief's JSON shape, restated: a model that reads "up to 3 things" writes a list where the shape says a string. */
-const SHAPE = ' Shape: every field is ONE string, except "oQueMudaria" (a list of at most 6 strings) and "duvidas"/"notas" (lists). In particular "oQueOTextoNaoDiz" is a single string: join its items into one text, never a list.';
+const SHAPE = ' Shape: every field is ONE string, except "oQueMudaria" (a list of at most 6 strings) and "duvidas"/"notas" (lists). "tituloSimples" and "cardText" are required strings. In particular "oQueOTextoNaoDiz" is a single string: join its items into one text, never a list.';
 export const PREAMBLE = {
   write: 'You are the WRITER. The brief below was written for an agent with file tools. Here you have NO tools: the full original text (or PDF) is in the message, and you answer with the JSON object only (no code fence, no other words). Where the brief says to Grep the text, read it yourself instead.' + SHAPE,
   check: 'You are the independent CHECKER. The brief below was written for an agent with file tools. Here you have NO tools: the original text (or PDF) and the explanation are in the message, and you answer with the JSON report only (no code fence, no other words).',
@@ -82,8 +82,13 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
   if (!Array.isArray(j.oQueMudaria) || !j.oQueMudaria.length || j.oQueMudaria.some(x => typeof x !== 'string' || !x.trim())) bad.push('oQueMudaria must be a non-empty list of strings');
   else if (j.oQueMudaria.length > 6) bad.push(`oQueMudaria has ${j.oQueMudaria.length} items (max 6)`);
   if (typeof j.cardText === 'string') { const n = words(j.cardText); if (n < 12 || n > 45) bad.push(`cardText is ${n} words (12-45)`); }
+  // The simple title (v7 briefs, 2026-11-18) is required from every new draft; reviewed files from before it (stage 'ready') may lack it.
+  if (stage === 'draft' || j.tituloSimples !== undefined) {
+    if (typeof j.tituloSimples !== 'string' || !j.tituloSimples.trim()) bad.push('tituloSimples missing/empty');
+    else { const n = words(j.tituloSimples); if (n < 4 || n > 14) bad.push(`tituloSimples is ${n} words (4-14)`); }
+  }
   if (!bad.length) {
-    const all = sectionsText(j) + ' ' + j.cardText;
+    const all = sectionsText(j) + ' ' + j.cardText + ' ' + (j.tituloSimples ?? '');
     if (TOOLING.test(all)) bad.push('mentions tooling (' + all.match(TOOLING)[0] + ')');
     if (PARTIES.test(all)) bad.push('names a party (' + all.match(PARTIES)[0] + ')');
     const cap = capFor(tier, stage);
@@ -237,5 +242,66 @@ export function splitBatch(ids, j) {
   const items = ids.length === 1 && !Array.isArray(j?.items) ? [j] : j?.items;
   if (!Array.isArray(items)) return out;
   for (const it of items) { const id = String(it?.id); if (id in out && out[id] === undefined) out[id] = it; }
+  return out;
+}
+
+// ---------------------------------------------------------------- no human review (2026-11-18): what the loop itself must catch
+/**
+ * Issues the script adds to a checker report before the verdict is taken, so a fix round handles them: the six sections over the PUBLISHED
+ * cap (the review used to cut there; now nobody does), and a draft with no simple title (drafts written before the v7 briefs). Added only while
+ * a fix round is left: at the last round the law is published as it is, since a long but correct explanation beats none.
+ */
+export function budgetIssues(draft, { tier, round }) {
+  if (round >= MAX_FIX_ROUNDS) return [];
+  const out = [];
+  const cap = capFor(tier, 'ready'), n = words(sectionsText(draft));
+  if (cap && n > cap) out.push({ section: 'all', quote: '', problem: `the six sections are ${n} words; the published cap for this law is ${cap}: cut background, statistics and repetition, never a rule, condition, number or deadline`, evidence: 'script word count', severity: 'medium' });
+  if (typeof draft.tituloSimples !== 'string' || !draft.tituloSimples.trim()) out.push({ section: 'tituloSimples', quote: '', problem: 'no simple title: write "tituloSimples" (4 to 14 words, infinitive verb first)', evidence: 'script check', severity: 'medium' });
+  return out;
+}
+
+const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz'];
+/**
+ * The site's file (web/public/ia/explicacoes.json): one package per law, from what is on disk. A law is published when Gemini's loop ended in
+ * 'publish' (its draft) or it has a reviewed file in ready/ (that wins). Only for the text the explanation was made from: if resumos.json now
+ * points to other bytes (the law's text changed), the package is stale and left out until it is redone. A package with no simple title takes
+ * one written apart (`titles`, titulos.json) or else the summary's `plainTitle`. Notes for the tool builders (duvidas, notas, revisao) are never published.
+ *   laws      state.json `laws`;  ready / draft  id → parsed file (or undefined);  resumos  resumos.json `items`
+ */
+export function buildPackages({ laws, ready, draft, resumos, titles = {}, model }) {
+  const items = {};
+  for (const [id, L] of Object.entries(laws)) {
+    const reviewed = ready(id);
+    const j = reviewed ?? (L.status === 'publish' ? draft(id) : undefined);
+    if (!j) continue;
+    const r = resumos[id];
+    if (!r || (L.sha256 && r.sha256 && L.sha256 !== r.sha256)) continue;
+    const p = {};
+    for (const k of PUBLISHED_FIELDS) if (j[k] !== undefined && j[k] !== '') p[k] = j[k];
+    if (!p.tituloSimples) { const t = titles[id] ?? r.plainTitle; if (t) p.tituloSimples = t; }
+    if (checkDraft(id, { id, ...p }, { stage: 'ready' }).length) continue; // never publish a broken shape
+    items[id] = { ...p, made: { by: model, reviewedBy: reviewed?.revisao?.por ?? null, on: reviewed?.revisao?.em ?? L.doneOn ?? null }, sha256: L.sha256 ?? r.sha256 ?? null };
+  }
+  return items;
+}
+
+// ---------------------------------------------------------------- simple titles for packages made before the v7 briefs
+export const TITLE_BATCH = 25;
+export const TITLE_SYSTEM = `Escreves títulos simples para explicações de iniciativas do Parlamento português, em português europeu (Acordo Ortográfico).
+Para cada lei recebes o texto do cartão (uma frase com o efeito principal) e o título oficial. Escreve "tituloSimples": uma linha de 4 a 14 palavras, que começa por um verbo no infinitivo ("Dar…", "Proibir…", "Criar…", "Recomendar ao Governo que…"), em palavras do dia a dia, sem ponto final, sem nomes de partidos ou pessoas, sem palavras de juízo, e sem nada que não esteja no texto do cartão.
+Responde só com JSON: {"items":[{"id":"<id>","tituloSimples":"<título>"}]}, um item por lei, com o mesmo id.`;
+export function titleParts(laws) {
+  return [{ text: laws.map(l => `id ${l.id}\nTítulo oficial: ${l.official ?? '—'}\nCartão: ${l.cardText}`).join('\n\n') }];
+}
+/** The valid titles of a title-batch answer, id → title. A title that breaks a rule is dropped (its law is asked again next run). */
+export function acceptTitles(answer, ids) {
+  const out = {};
+  for (const x of answer?.items ?? []) {
+    const id = String(x?.id ?? ''), t = typeof x?.tituloSimples === 'string' ? x.tituloSimples.trim().replace(/\.$/, '') : '';
+    if (!ids.includes(id) || !t) continue;
+    const n = words(t);
+    if (n < 4 || n > 14 || PARTIES.test(t) || TOOLING.test(t)) continue;
+    out[id] = t;
+  }
   return out;
 }

@@ -31,7 +31,7 @@ npm start           # http://localhost:4200
 | Folder | What it is | Read first |
 |---|---|---|
 | `tools/` | The data pipeline: Node scripts that download the official files and write the JSON the site reads. Runs daily in CI, never in production | [`tools/README.md`](tools/README.md) |
-| `web/` | The site, an Angular app. `web/src/app/features/` has one folder per screen; `web/public/data/` is the data the pipeline wrote; `web/public/explicador/` is the animated explainer | [`docs/arquitetura.md`](docs/arquitetura.md) |
+| `web/` | The site, an Angular app. `web/src/app/features/` has one folder per screen; `web/public/data/` is the data the pipeline wrote; `web/public/ia/` holds the AI law explanations (one package per law, see «AI texts about a law» in [`docs/arquitetura.md`](docs/arquitetura.md)); `web/public/explicador/` is the animated explainer | [`docs/arquitetura.md`](docs/arquitetura.md) |
 | `worker/` | The Cloudflare Worker that serves the built site, plus two small `/api/*` endpoints. Config: `wrangler.jsonc` | the comment at the top of `worker/index.mjs` |
 | `.github/workflows/` | Two jobs: `deploy-master.yml` (push to master → test site) and `deploy-prod.yml` (daily at 08:17 UTC: fresh data → release → live site) | [`tools/README.md`](tools/README.md), «When the daily PROD job stops» |
 | `docs/` | Everything written about Relator: reference, data-flow pictures, money rules, open plans, history | [`docs/README.md`](docs/README.md) |

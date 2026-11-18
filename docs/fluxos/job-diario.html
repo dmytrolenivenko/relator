@@ -534,10 +534,10 @@ const FLOW = {
    "lane": "scr",
    "row": 4,
    "t": "slices.mjs",
-   "s": "after sitemap · sources.json, resumos/NN, agenda/onde",
+   "s": "after sitemap · sources.json, resumos/NN, ia/explicacoes/NN, agenda/onde",
    "change": "new",
    "src": "tools/slices.mjs:1",
-   "tip": "<p>The middle of the build. Cuts three small files out of big ones, into the built site only (nothing is committed, every receipt stays the published one): <code>data/sources.json<\/code> (every <code>sources[]<\/code> entry of the files the Fontes tab lists, once per id: 68 KB instead of 14 files), <code>data/resumos/&lt;00-63&gt;.json<\/code> (<code>resumos.json<\/code> by initiative id % 64, about 90 KB each instead of 6 MB) and <code>derived/agenda/onde/&lt;00-99&gt;.json<\/code> (contract id → agenda shard, so <code>/contrato/:id<\/code> opens without <code>?d=<\/code>). Rules in <code>tools/lib/slices.mjs<\/code>, tested in <code>tools/test/slices.test.mjs<\/code>. The dev server has none of them: every reader falls back to the big file on a 404. The 165 extra files count against the 19,500 of <code>prerender.mjs<\/code>.<\/p>"
+   "tip": "<p>The middle of the build. Cuts four kinds of small files out of big ones, into the built site only (nothing is committed, every receipt stays the published one): <code>data/sources.json<\/code> (every <code>sources[]<\/code> entry of the files the Fontes tab lists, once per id: 68 KB instead of 14 files), <code>data/resumos/&lt;00-63&gt;.json<\/code> (<code>resumos.json<\/code> by initiative id % 64, about 90 KB each instead of 6 MB), <code>ia/explicacoes/&lt;00-63&gt;.json<\/code> (the law explanations, cut the same way; published by <code>tools/explicacoes.mjs publish<\/code> in steps 6c and 8b) and <code>derived/agenda/onde/&lt;00-99&gt;.json<\/code> (contract id → agenda shard, so <code>/contrato/:id<\/code> opens without <code>?d=<\/code>). Rules in <code>tools/lib/slices.mjs<\/code>, tested in <code>tools/test/slices.test.mjs<\/code>. The dev server has none of them: every reader falls back to the big file on a 404. The 165 extra files count against the 19,500 of <code>prerender.mjs<\/code>.<\/p>"
   },
   {
    "id": "chkflags",
