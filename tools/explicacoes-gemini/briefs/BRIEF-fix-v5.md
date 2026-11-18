@@ -57,3 +57,4 @@ Valid JSON; use « » for quotations. Reply with one line: the path you wrote.
 - Your output is published as it is. Apply the "v7 additions" of the writing rules (plain language, current spelling, the "tituloSimples" field).
 - Every checker issue in section "plainLanguage" is fixed by rewriting the sentence in everyday words, never by dropping a fact.
 - The output JSON carries "tituloSimples" (4 to 14 words, infinitive verb first, from your finished explanation). If the explanation you got has none, write it.
+- The card text starts with the effect, never with who decides or recommends (see "Card text: start with the effect" in the writing rules). Rewrite a card that opens with «A Assembleia da República recomendaria…», «O Governo ficaria autorizado…» or «Este projeto…».

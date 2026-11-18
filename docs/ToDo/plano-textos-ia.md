@@ -64,4 +64,4 @@ Left:
 2. After that run: read ~20 new packages. If they still read like a lawyer wrote them, add one automatic language-only pass.
 3. After the backfill (~4–5 weeks): `resumos.mjs` off for new laws (or kept: it is the page-cited fold).
 4. Vota tu (manual, later): the Sonnet batch exports packages with `tituloSimples` into `buildPackages`; the games read the package (card text, «Explicação» fold) and `resumos.json` `plainTitle`/`cardText` go.
-5. Closed list rows keep the official title (loading every package to draw a list costs ~4–5 MB); revisit if titles matter there.
+5. ✅ 2026-11-18: closed list rows show the simple title (`ia/titulos.json`, official title as tooltip and in the opened row); law page folds all but «O que mudaria»; card text opens with the effect (briefs).

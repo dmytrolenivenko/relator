@@ -28,6 +28,15 @@ export class ExplicacoesService {
     return shard;
   }
 
+  /**
+   * id → simple title of every law that has a package (ia/titulos.json, ~100 KB, written by publish): what a closed list row shows instead of
+   * the official title. Loaded once, the first time a list draws a row; {} when the file is missing (the rows keep the official title).
+   */
+  readonly titles$: Observable<Record<string, string>> = this.http.get<Record<string, string>>('ia/titulos.json').pipe(
+    catchError(() => of({})),
+    shareReplay({ bufferSize: 1, refCount: false })
+  );
+
   private readonly all$: Observable<ExplicacoesFile | null> = this.http.get<ExplicacoesFile>('ia/explicacoes.json').pipe(
     catchError(() => of(null)),
     shareReplay({ bufferSize: 1, refCount: false })

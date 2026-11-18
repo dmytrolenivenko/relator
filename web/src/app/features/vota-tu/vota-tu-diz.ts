@@ -180,7 +180,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
   function capa(): string {
     const ts = offered(), noProg = UNITS_ALL.filter(u => !hasProgramme(u));
     const pic = `<div class="dz-cover" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<span>${face({ fill: GREY, r: 15, label: String(i + 1), i, mouth: i % 3 === 0 ? 'open' : 'smile' })}</span>`).join('')}</div>`;
-    return `<div class="scr dz"><div class="dz-stage">${pic}<h2 class="dz-h">Diz e faz</h2>
+    return `<div class="scr dz"><div class="dz-stage">${pic}<h1 class="dz-h">Diz e faz</h1>
       <p class="dz-lede">${esc(numberWord(eligible().length))} candidaturas escreveram o que querem. No Parlamento propuseram outras coisas. Tu não sabes quem é quem.</p>
       <p class="dz-step">Escolhe até 3 temas</p>
       <div class="dz-themes" role="group" aria-label="Temas">${ts.map(t => `<button type="button" class="dz-theme" data-act="dz-theme" data-arg="${esc(t.key)}" aria-pressed="${D.picked.includes(t.key)}" ${pickable(t.key) ? '' : 'disabled'}>${esc(t.label)}</button>`).join('')}</div>

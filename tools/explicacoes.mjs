@@ -302,6 +302,11 @@ function publish() {
   const out = path.join(ROOT, 'web/public/ia/explicacoes.json');
   const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
   const n = Object.keys(items).length;
+  // The lists' index: id → simple title only (about 100 KB for every law), so a closed row can show it without loading the packages.
+  const titlesOut = path.join(ROOT, 'web/public/ia/titulos.json');
+  const index = Object.fromEntries(Object.entries(items).filter(([, p]) => p.tituloSimples).map(([id, p]) => [id, p.tituloSimples]));
+  const oldIndex = fs.existsSync(titlesOut) ? fs.readFileSync(titlesOut, 'utf8') : null;
+  if (oldIndex !== JSON.stringify(index)) { fs.mkdirSync(path.dirname(titlesOut), { recursive: true }); fs.writeFileSync(titlesOut, JSON.stringify(index)); console.log(`publish: ${Object.keys(index).length} simple titles written to web/public/ia/titulos.json`); }
   if (old && JSON.stringify(old.items) === JSON.stringify(items)) { console.log(`publish: ${n} explanations, unchanged`); return; }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify({ generatedAt: new Date().toISOString(), modelLabels: MODEL_LABELS, items }));

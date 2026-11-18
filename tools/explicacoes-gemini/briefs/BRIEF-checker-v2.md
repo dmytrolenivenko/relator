@@ -80,3 +80,6 @@ One unexplained term or one legal phrase is LOW. Three or more plain-language is
 
 ### P. "tituloSimples"
 4 to 14 words, says what the initiative would do, nothing that is not in the explanation, no party, no judgment word, consistent with "cardText". An error here is MEDIUM (it is shown in every list).
+
+### Q. Card text opening
+A "cardText" that opens with who decides or recommends («A Assembleia da República recomendaria ao Governo que…», «O Governo ficaria autorizado a…», «Este projeto…») instead of the people or thing that would change is a MEDIUM issue in section "cardText".

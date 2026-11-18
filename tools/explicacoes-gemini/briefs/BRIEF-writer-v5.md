@@ -158,5 +158,8 @@ What you write is published as it is, after the automatic check and fix. Nobody 
 One short line that says what the initiative would do, in everyday words: 4 to 14 words, starts with a verb in the infinitive ("Dar…", "Proibir…", "Recomendar ao Governo que…", "Criar…"), no full stop, no party, no judgment word, nothing that is not in your explanation. It is shown in lists, above the official title. Write it last, with the card text.
 Example: «Dar direito a renegociar o crédito à habitação com taxa de esforço elevada».
 
+### Card text: start with the effect (v7)
+The card text never opens with who decides or recommends ("A Assembleia da República recomendaria ao Governo que…", "O Governo ficaria autorizado a…", "Este projeto…"). It opens with the people or the thing that would change and what would happen to them: «Os contribuintes poderiam escolher receber a descida do IRS de 2025 no reembolso de 2026, em vez de a sentirem durante o ano.» Say that it is a recommendation to the Government only when it matters, and then at the end («…, recomenda a Assembleia ao Governo.») or with one word («Recomendação:»).
+
 ### Output: add the field
 The JSON gets one more string field, "tituloSimples", next to "cardText".
