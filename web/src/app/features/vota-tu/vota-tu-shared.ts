@@ -368,13 +368,13 @@ export function createShared(scr: HTMLElement, d: VotaTuData, track: (g: string)
     }
   }
   /** The six sections of a law's AI package, as the «Explicação» fold shows them (the card text is already the card's head). */
-  const EXP_PARTS: [keyof ExplicacaoItem, string][] = [['hoje', 'Hoje'], ['oQueMudaria', 'O que mudaria'], ['quemSeriaAfetado', 'Quem seria afetado'], ['porque', 'Porquê'], ['quando', 'Quando'], ['oQueOTextoNaoDiz', 'O que o texto não diz']];
-  const expText = (x: ExplicacaoItem): string => [x.hoje, ...x.oQueMudaria, x.quemSeriaAfetado, x.porque, x.quando, x.oQueOTextoNaoDiz].join(' ');
+  const EXP_PARTS: [keyof ExplicacaoItem, string][] = [['hoje', 'Hoje'], ['oQueMudaria', 'O que mudaria'], ['quemSeriaAfetado', 'Quem seria afetado'], ['porque', 'Porquê'], ['quando', 'Quando'], ['naPratica', 'Na prática'], ['oQueOTextoNaoDiz', 'O que o texto não diz']];
+  const expText = (x: ExplicacaoItem): string => [x.hoje, ...x.oQueMudaria, x.quemSeriaAfetado, x.porque, x.quando, x.naPratica, x.oQueOTextoNaoDiz].filter(Boolean).join(' ');
   function expBody(x: ExplicacaoItem, link: string): string {
     const part = ([k, h]: [keyof ExplicacaoItem, string]): string => {
       const v = x[k];
       if (Array.isArray(v)) return `<p class="ex-h">${h}</p>${v.length > 1 ? `<ul class="ex-l">${v.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p>${esc(v[0] ?? '')}</p>`}`;
-      return typeof v === 'string' && v.trim() ? `<p class="ex-h">${h}</p><p>${esc(v)}</p>` : '';
+      return typeof v === 'string' && v.trim() ? `<p class="ex-h">${h}</p>${v.split('\n').filter(l => l.trim()).map(l => `<p>${esc(l)}</p>`).join('')}` : '';
     };
     return `${EXP_PARTS.map(part).join('')}<p class="ai">Explicado com IA a partir do texto oficial${link ? ` · <a href="${esc(link)}" target="_blank" rel="noopener">ver o original</a>` : ''}</p>`;
   }

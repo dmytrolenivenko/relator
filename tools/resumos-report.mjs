@@ -1,8 +1,8 @@
 /**
  * resumos-report.mjs — relator.pt
  *
- * Reads, never writes. Prints in plain words what the AI-summaries step (resumos.mjs, inside "4/10 · Download official data")
- * did in this run, so the job's step list shows it as its own line. Always exits 0: it reports, it never holds the deploy back.
+ * Reads, never writes. Prints in plain words what the register of law texts (resumos.mjs, inside "4/10 · Download official data")
+ * did in this run, so the job's step list shows it as its own line. No AI call since 2026-11-18: new texts are registered for Gemini (step 8b). Always exits 0: it reports, it never holds the deploy back.
  *
  * Usage: node tools/resumos-report.mjs
  */
@@ -21,13 +21,13 @@ try {
   const day = String(f.generatedAt ?? '').slice(0, 10);
   const ranToday = day === today;
 
-  say(`Model: ${f.modelLabel ?? f.model ?? '?'} · prompt ${f.promptVersion ?? '?'}`);
   say(ranToday
     ? `File written TODAY (${f.generatedAt}): the step ran and published.`
     : `File last written ${f.generatedAt ?? 'never'} — NOT today. The step did not publish in this run (it failed or was skipped: the published copy was kept).`);
-  say(`Summaries published: ${shown} of ${items.length} entries`);
-  say(`Waiting for a later run (cap, limit, outage, answer cut off): ${(f.waiting ?? []).length}`);
-  say(`Initiatives with no text to summarise: ${(f.noText ?? []).length}`);
+  const today_ = items.filter(x => !x.sentences && !x.tooLong && !x.failed && String(x.checkedAt ?? '').startsWith(today)).length;
+  say(`Texts registered: ${items.length} (old summaries kept: ${shown}; new texts registered today: ${today_})`);
+  say(`Waiting for a later run (cap, deadline, download failed): ${(f.waiting ?? []).length}`);
+  say(`Initiatives with no text yet: ${(f.noText ?? []).length}`);
   if (!ranToday) process.exitCode = 0;
 } catch (e) {
   say(`Could not read ${file}: ${e.message}`);

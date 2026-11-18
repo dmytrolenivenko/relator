@@ -11,7 +11,7 @@ export const MAX_FIX_ROUNDS = 2;
 export const MAX_TRIES = 3; // calls with no valid answer for one step before the law is parked as `review` (stuck)
 
 /** The brief's JSON shape, restated: a model that reads "up to 3 things" writes a list where the shape says a string. */
-const SHAPE = ' Shape: every field is ONE string, except "oQueMudaria" (a list of at most 6 strings) and "duvidas"/"notas" (lists). "tituloSimples" and "cardText" are required strings. In particular "oQueOTextoNaoDiz" is a single string: join its items into one text, never a list.';
+const SHAPE = ' Shape: every field is ONE string, except "oQueMudaria" (a list of at most 6 strings) and "duvidas"/"notas" (lists). "tituloSimples" and "cardText" are required strings. The sixth field is "naPratica" (ONE string with lines separated by \\n, or null); never write "oQueOTextoNaoDiz".';
 export const PREAMBLE = {
   write: 'You are the WRITER. The brief below was written for an agent with file tools. Here you have NO tools: the full original text (or PDF) is in the message, and you answer with the JSON object only (no code fence, no other words). Where the brief says to Grep the text, read it yourself instead.' + SHAPE,
   check: 'You are the independent CHECKER. The brief below was written for an agent with file tools. Here you have NO tools: the original text (or PDF) and the explanation are in the message, and you answer with the JSON report only (no code fence, no other words).',
@@ -57,7 +57,8 @@ export const withPages = raw => {
 const TOOLING = /\b(pdf|pdftotext|extra[çc][ãa]o|extra[ií]d[oa]|ficheiro|ocr)\b/i;
 const PARTIES = /\b(PSD|CDS|PCP|BE|PAN|JPP|IL|PS)\b|Chega|Livre|Bloco de Esquerda|Iniciativa Liberal|Partido Socialista|Partido Social Democrata/;
 export const words = s => s.split(/\s+/).filter(Boolean).length;
-export const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz].join(' ');
+// The sixth section is "oQueOTextoNaoDiz" (Gemini's, and the reviewed laws) or "naPratica" (the Vota tu packages, from 2026-11-18: a worked example, or null when none is honest).
+export const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz, j.naPratica].filter(Boolean).join(' ');
 
 // Word caps for the six sections together (the card text has its own 12-45). `tier` is state.json's L.tier (300 / 400 / 500, from tierFor).
 // Gemini's draft gets more room than the published text: completeness first (an omission cannot be restored by a review that does not
@@ -77,7 +78,10 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
   const bad = [];
   if (!j || typeof j !== 'object') return ['not an object'];
   if (String(j.id) !== id) bad.push(`id is "${j.id}"`);
-  for (const k of ['hoje', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz', 'cardText']) if (typeof j[k] !== 'string' || !j[k].trim()) bad.push(`${k} missing/empty`);
+  for (const k of ['hoje', 'quemSeriaAfetado', 'porque', 'quando', 'cardText']) if (typeof j[k] !== 'string' || !j[k].trim()) bad.push(`${k} missing/empty`);
+  // Sixth section: a Vota tu package has "naPratica" (a non-empty string, or null = no honest example) and no "oQueOTextoNaoDiz"; every other package has "oQueOTextoNaoDiz".
+  if ('naPratica' in j) { if (j.naPratica !== null && (typeof j.naPratica !== 'string' || !j.naPratica.trim())) bad.push('naPratica must be a non-empty string, or null when there is no honest example'); }
+  else if (typeof j.oQueOTextoNaoDiz !== 'string' || !j.oQueOTextoNaoDiz.trim()) bad.push('oQueOTextoNaoDiz missing/empty');
   if (!Array.isArray(j.oQueMudaria) || !j.oQueMudaria.length || j.oQueMudaria.some(x => typeof x !== 'string' || !x.trim())) bad.push('oQueMudaria must be a non-empty list of strings');
   else if (j.oQueMudaria.length > 6) bad.push(`oQueMudaria has ${j.oQueMudaria.length} items (max 6)`);
   if (typeof j.cardText === 'string') { const n = words(j.cardText); if (n < 12 || n > 45) bad.push(`cardText is ${n} words (12-45)`); }
@@ -99,7 +103,7 @@ export function checkDraft(id, j, { tier, stage = 'draft' } = {}) {
 /** Soft checks, never a refusal: sentences over 25 words, and a "hoje" that gives up although the text may have context. */
 export function checkWarnings(j) {
   const out = [];
-  const secs = { hoje: j.hoje, ...Object.fromEntries((j.oQueMudaria || []).map((x, k) => [`oQueMudaria[${k}]`, x])), quemSeriaAfetado: j.quemSeriaAfetado, porque: j.porque, quando: j.quando, oQueOTextoNaoDiz: j.oQueOTextoNaoDiz };
+  const secs = { hoje: j.hoje, ...Object.fromEntries((j.oQueMudaria || []).map((x, k) => [`oQueMudaria[${k}]`, x])), quemSeriaAfetado: j.quemSeriaAfetado, porque: j.porque, quando: j.quando, oQueOTextoNaoDiz: j.oQueOTextoNaoDiz, naPratica: j.naPratica };
   for (const [k, t] of Object.entries(secs)) {
     for (const s of String(t ?? '').split(/(?<=[.!?])\s+/)) { const n = words(s); if (n > MAX_SENTENCE_WORDS) out.push(`${k}: a sentence of ${n} words (max ${MAX_SENTENCE_WORDS})`); }
   }
@@ -117,7 +121,7 @@ const normNum = t => String(t).replace(/\s+/g, ' ').replace(/(\d)\s+%/g, '$1%');
 export function numbersLost(draft, ready) {
   const inReady = new Set((normNum(sectionsText(ready) + ' ' + ready.cardText).match(NUM) || []));
   const bg = normNum([draft.hoje, draft.porque].join(' ')).match(NUM) || [];
-  const rule = normNum([...(draft.oQueMudaria || []), draft.quemSeriaAfetado, draft.quando, draft.oQueOTextoNaoDiz, draft.cardText].join(' ')).match(NUM) || [];
+  const rule = normNum([...(draft.oQueMudaria || []), draft.quemSeriaAfetado, draft.quando, draft.oQueOTextoNaoDiz, draft.naPratica, draft.cardText].filter(Boolean).join(' ')).match(NUM) || [];
   const rules = [...new Set(rule)].filter(n => !inReady.has(n));
   const background = [...new Set(bg)].filter(n => !inReady.has(n) && !rules.includes(n));
   return { rules, background };
@@ -296,7 +300,7 @@ export function checkVotaTuReport(id, j) {
   return bad;
 }
 
-const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz'];
+const PUBLISHED_FIELDS = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz', 'naPratica'];
 /** How the Vota tu packages (tools/explicacoes-votatu/done/, Claude Sonnet on the subscription) are named in `made.by`; a label in MODEL_LABELS. */
 export const VOTATU_MODEL = 'Claude (Sonnet)';
 /**
@@ -306,9 +310,10 @@ export const VOTATU_MODEL = 'Claude (Sonnet)';
  * bytes (the law's text changed), the package is stale and left out until it is redone. A package with no simple title takes one written apart
  * (`titles`, titulos.json) or else the summary's `plainTitle`. Notes for the tool builders (duvidas, notas, revisao) are never published.
  *   laws      state.json `laws`;  ready / draft  id → parsed file (or undefined);  resumos  resumos.json `items`
+ *   examples  id → «Na prática» text (or null) written apart for packages that were made without it
  *   votatu    id → exported Vota tu file ({ id, sha256, doneOn, ...the published fields })
  */
-export function buildPackages({ laws, ready, draft, resumos, titles = {}, model, votatu = {} }) {
+export function buildPackages({ laws, ready, draft, resumos, titles = {}, examples = {}, model, votatu = {} }) {
   const items = {};
   for (const [id, j] of Object.entries(votatu)) {
     const r = resumos[id];
@@ -329,6 +334,8 @@ export function buildPackages({ laws, ready, draft, resumos, titles = {}, model,
     const p = {};
     for (const k of PUBLISHED_FIELDS) if (j[k] !== undefined && j[k] !== '') p[k] = j[k];
     if (!p.tituloSimples) { const t = titles[id] ?? r.plainTitle; if (t) p.tituloSimples = t; }
+    // A package made without «Na prática» gets it from examples.json (id → text, or null = none worth showing); the old sixth section then goes, so every package has the same six.
+    if (!('naPratica' in p) && id in examples) { p.naPratica = examples[id]; delete p.oQueOTextoNaoDiz; }
     if (checkDraft(id, { id, ...p }, { stage: 'ready' }).length) continue; // never publish a broken shape
     items[id] = { ...p, made: { by: model, reviewedBy: reviewed?.revisao?.por ?? null, on: reviewed?.revisao?.em ?? L.doneOn ?? null }, sha256: L.sha256 ?? r.sha256 ?? null };
   }
@@ -351,6 +358,71 @@ export function acceptTitles(answer, ids) {
     if (!ids.includes(id) || !t) continue;
     const n = words(t);
     if (n < 4 || n > 14 || PARTIES.test(t) || TOOLING.test(t)) continue;
+    out[id] = t;
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- «Na prática» for packages made without it (Gemini's, and the reviewed ones in ready/)
+// The Vota tu packages carry "naPratica" from their own brief. Every other package gets it here, in a step of its own (like the simple titles), from the
+// package's own text: one cheap call per EXAMPLE_BATCH laws, no PDF. The published package then has the same six sections as a Vota tu one
+// («oQueOTextoNaoDiz» is replaced by «naPratica» in buildPackages once an example exists for the law).
+export const EXAMPLE_BATCH = 12;
+export const EXAMPLE_SYSTEM = `Escreves a secção «Na prática» de explicações de iniciativas do Parlamento português, em português europeu (Acordo Ortográfico), para leitores sem formação jurídica.
+Para cada lei recebes as secções já escritas e verificadas (cartão, Hoje, O que mudaria, Quem seria afetado, Quando). Escreve "naPratica": UM exemplo simples, de 2 a 4 linhas curtas (30 a 90 palavras no total) separadas por quebra de linha, na forma: quem (um caso comum) · como é hoje · como seria com a lei · o que muda.
+Regras:
+- Usa SÓ o que está nas secções recebidas. O que o exemplo precisar e as secções não derem (um rendimento, uma despesa, uma data) diz-se abertamente como suposição («Se gastar 4 000 €»). Nunca estimes preços, empregos, economia, comportamentos nem custo para o Estado.
+- Só usa números quando a lei muda um valor, limite, taxa ou prazo: então faz as contas tu, linha a linha, e confere-as. Se não muda (um direito, um dever, um procedimento, uma proibição), escreve o exemplo só com palavras, sem números.
+- Se a lei tem um limite ou um patamar, mostra dois casos: um abaixo (nada muda) e um acima.
+- «Hoje» e «Com esta lei» lado a lado, com o mesmo caso, e a diferença dita em palavras simples («mais 200 €», «passa de poder pedir a ter direito»).
+- Palavras neutras: descreve a medida, nunca o motivo; sem adjetivos de juízo; nunca digas quem propôs nem nomeies partidos; sem linguagem jurídica («n.º», «alínea», «artigo 3.º», «em sede de»).
+- Nunca escrevas que o texto «não diz», «não indica» ou «não explica» alguma coisa: um exemplo assim não diz nada ao leitor. Se não tens um caso concreto a que a lei se aplique, responde null.
+- null só quando nada do que uma pessoa pudesse viver na prática muda (uma recomendação sem efeito concreto, uma mudança de composição de um órgão). É raro: se consegues dizer quem notaria o quê, escreve o exemplo.
+Responde só com JSON: {"items":[{"id":"<id>","naPratica":"<linhas separadas por \\n>" ou null}]}, um item por lei, com o mesmo id.`;
+export function exampleParts(laws) {
+  return [{ text: laws.map(l => `id ${l.id}\nCartão: ${l.cardText}\nHoje: ${l.hoje}\nO que mudaria: ${(l.oQueMudaria || []).join(' | ')}\nQuem seria afetado: ${l.quemSeriaAfetado}\nQuando: ${l.quando}`).join('\n\n') }];
+}
+// An example that says the text does not say something is the old gap list again: it tells a voter nothing, so it is refused (the law is asked again).
+const HOLLOW = /\bn[ãa]o (diz|indica|explica|prev[êe]|descreve|especifica|esclarece|define)\b/i;
+const LEGAL = /\bn\.º|\balínea\b|\bartigo \d+\.º|\bem sede de\b|\bnos termos d[eo]/i;
+/** Portuguese figures as plain numbers: «1 326 €» / «1.326» → 1326, «0,5» → 0.5; currency, % and spaces around operators kept apart. */
+const ptNumbers = t => String(t).replace(/(\d)[  .](?=\d{3}\b)/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
+/**
+ * Why the numbers of an example cannot be trusted, or null. Every «a × b + c = d» is recomputed (a wrong result is refused); every other
+ * figure must be in the package's own text, or be a small count or a round assumed amount (≤ 31, or a multiple of 100). The package was
+ * checked against the original; the example is made from it alone, so a figure from nowhere is an invention.
+ */
+export function exampleNumbersProblem(example, pkg) {
+  const t = ptNumbers(example).replace(/€|%|euros?/gi, ' ');
+  const known = new Set(ptNumbers([sectionsText(pkg), pkg.cardText].join(' ')).match(/\d+(?:\.\d+)?/g) ?? []);
+  const proven = new Set();
+  for (const m of t.matchAll(/(\d+(?:\.\d+)?(?:\s*[×x*+\-−–\/]\s*\d+(?:\.\d+)?)+)\s*=\s*(\d+(?:\.\d+)?)/g)) {
+    const expr = m[1].replace(/[×x]/g, '*').replace(/[−–]/g, '-');
+    if (!/^[\d.\s*+\-\/]+$/.test(expr)) return `cannot read «${m[0]}»`;
+    const got = Function(`return (${expr})`)(), said = Number(m[2]);
+    if (!Number.isFinite(got) || Math.abs(got - said) > Math.max(1, Math.abs(got) * 0.005)) return `«${m[0].trim()}» is wrong (${+got.toFixed(2)})`;
+    for (const n of m[0].match(/\d+(?:\.\d+)?/g)) proven.add(n);
+  }
+  for (const n of t.match(/\d+(?:\.\d+)?/g) ?? []) {
+    const v = Number(n);
+    if (known.has(n) || proven.has(n) || (Number.isInteger(v) && (v <= 31 || v % 100 === 0)) || (v >= 2025 && v <= 2040)) continue;
+    return `${n} is not in the explanation, not a checked sum and not a round assumption`;
+  }
+  return null;
+}
+/** The examples worth keeping from a model's answer ({ id → string | null }): asked ids only, 2 to 4 lines, 20 to 110 words, no party, tooling or legal wording, and no «o texto não diz…». null is kept. */
+export function acceptExamples(answer, ids, packages = {}) {
+  const out = {};
+  for (const x of answer?.items ?? []) {
+    const id = String(x?.id ?? '');
+    if (!ids.includes(id) || !('naPratica' in x)) continue;
+    if (x.naPratica === null) { out[id] = null; continue; }
+    if (typeof x.naPratica !== 'string') continue;
+    const lines = x.naPratica.split('\n').map(l => l.trim()).filter(Boolean), n = words(lines.join(' '));
+    if (lines.length < 2 || lines.length > 4 || n < 20 || n > 110) continue;
+    const t = lines.join('\n');
+    if (PARTIES.test(t) || TOOLING.test(t) || LEGAL.test(t) || HOLLOW.test(t)) continue;
+    if (packages[id] && exampleNumbersProblem(t, packages[id])) continue; // a wrong sum or an invented figure: asked again next run
     out[id] = t;
   }
   return out;

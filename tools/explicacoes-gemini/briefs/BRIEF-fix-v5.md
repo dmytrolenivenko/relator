@@ -58,3 +58,12 @@ Valid JSON; use « » for quotations. Reply with one line: the path you wrote.
 - Every checker issue in section "plainLanguage" is fixed by rewriting the sentence in everyday words, never by dropping a fact.
 - The output JSON carries "tituloSimples" (4 to 14 words, infinitive verb first, from your finished explanation). If the explanation you got has none, write it.
 - The card text starts with the effect, never with who decides or recommends (see "Card text: start with the effect" in the writing rules). Rewrite a card that opens with «A Assembleia da República recomendaria…», «O Governo ficaria autorizado…» or «Este projeto…».
+
+## v8 additions (2026-11-18: "Na prática" replaces "O que o texto não diz")
+- Apply the "v8 additions" of the writing rules. The output has **"naPratica"** (a string, or null only in the rare case of rule 6 there) and **no
+  "oQueOTextoNaoDiz" key**.
+- If the explanation you got still has "oQueOTextoNaoDiz": remove that key. A point in it that changes how the text is read moves, neutrally and in
+  one short clause, into the section it belongs to; the rest is dropped. Then write "naPratica" from the finished explanation and the original.
+- Every checker issue in section "naPratica" is fixed: a wrong sum recomputed, an invented fact removed or stated as an assumption, a missing case
+  (below the limit) or condition added, a recommendation said as «se o Governo seguir a recomendação».
+- Output shape: { "id", "tituloSimples", "hoje", "oQueMudaria": [...], "quemSeriaAfetado", "porque", "quando", "naPratica", "cardText", "duvidas": [...], "notas": [...] }

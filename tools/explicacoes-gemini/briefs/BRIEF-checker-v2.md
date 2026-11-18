@@ -83,3 +83,22 @@ One unexplained term or one legal phrase is LOW. Three or more plain-language is
 
 ### Q. Card text opening
 A "cardText" that opens with who decides or recommends («A Assembleia da República recomendaria ao Governo que…», «O Governo ficaria autorizado a…», «Este projeto…») instead of the people or thing that would change is a MEDIUM issue in section "cardText".
+
+## v5 additions (2026-11-18: "Na prática" replaces "O que o texto não diz"). These apply in addition to everything above.
+The sixth section is now "naPratica": a simplified example (who · today · with the text · the difference, 2 to 4 lines separated by \n, in words or
+with numbers), or null for a text with nothing to picture. Point H and every check of "oQueOTextoNaoDiz" no longer apply: an explanation without
+"oQueOTextoNaoDiz" is correct. **An explanation that still has "oQueOTextoNaoDiz" and no "naPratica" (written before this rule): report one MEDIUM
+issue in section "naPratica": «replace the old section with a simplified example».**
+
+### V. NA PRÁTICA (section "naPratica")
+- **Numbers:** recompute every sum yourself. A wrong result is a HIGH issue. Show your arithmetic in the issue.
+- **Every fact is in the original or is a stated assumption.** A rule, condition, figure or date the example uses that is neither (an invented income,
+  price, step, or a cost to the State the text does not give) is a HIGH issue. Quote where each one is.
+- **An example in words must still apply a real rule of the text** (a right, duty, step, ban or condition): one that applies nothing, or that only
+  repeats «O que mudaria», is MEDIUM.
+- **Fair case.** For a limit, ceiling or threshold the example must show a case where nothing changes as well as one where it does. An example that
+  shows only gains (or only losses) of a measure with a limit, or that picks a case favouring one side: MEDIUM.
+- **A condition that decides the result is missing** (an «até ao montante da coleta», an age, a deadline): MEDIUM.
+- **A recommendation written as if it obliged** («com esta lei o Governo tem de…» for a resolution): MEDIUM. It is «se o Governo seguir a recomendação».
+- **`null` where a person would plainly notice a change** (a new right, a new amount, a new deadline): MEDIUM. `null` is right only for a text with
+  nothing to picture (thanks, condolences, who sits on a body, a report).

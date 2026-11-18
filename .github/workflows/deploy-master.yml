@@ -1,7 +1,8 @@
 # Test environment: every push to master builds the site and uploads it to Cloudflare as a
 # preview version, at a fixed address: https://master-relator.<subdomain>.workers.dev
 # The live site (release) is not touched. No data refresh, no R2: it uses the data committed in
-# master as it is, except the AI summaries (resumos.json), copied from the live site (step 5).
+# master as it is, except resumos.json (the register of law texts + old summaries), copied from the live site (step 5),
+# and the explanation packages (web/public/ia/, never committed), published from master's files (step 5).
 #
 # Needs the same repo secrets as deploy-prod.yml: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
 name: Deploy MASTER (test site)
@@ -43,17 +44,17 @@ jobs:
       - name: '2/8 · Install the site dependencies (npm --prefix web ci)'
         run: npm --prefix web ci
 
-      - name: '2/8 · Check the data rules (npm test)'
+      - name: '3/8 · Check the data rules (npm test)'
         id: tests
         run: npm test
 
       # The pages built from the Portal BASE zips (web/public/derived, not committed). The test site has its own cache (a branch's caches are
       # not shared with release): the first run is slow, later ones of the same week hit it.
-      - name: '3/8 · Work out the weekly cache key for the derived pages'
+      - name: '4/8 · Work out the weekly cache key for the derived pages'
         id: dkey
         run: node tools/derived-key.mjs
 
-      - name: '3/8 · Restore derived pages from cache (a miss = rebuilt next step)'
+      - name: '4/8 · Restore derived pages from cache (a miss = rebuilt next step)'
         id: dcache
         uses: actions/cache@v4
         with:
@@ -70,20 +71,26 @@ jobs:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
           VP_DERIVED_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
 
-      # The AI summaries (E3) are made only by the live site's daily run (deploy-prod.yml, the only place with the API key) and committed
-      # to release. The test site copies the live file instead of calling the API: same summaries, no cost, no merge needed. Before the
-      # build, so the pages and the prerendered HTML both carry them. No file there yet, or relator.pt down: a warning, pages without them.
-      - name: '5/8 · Copy the AI summaries from the live site (relator.pt)'
+      # resumos.json (the register of law texts and the summaries made before 2026-11-18; no AI since) is refreshed only by the live site's
+      # daily run and committed to release. The test site copies the live file: same texts, no merge needed. Before the build, so the pages
+      # and the prerendered HTML both carry them. relator.pt down: a warning, master's committed copy is used.
+      - name: '5/8 · Copy the law texts register from the live site (relator.pt)'
         id: resumos
         run: |
           if curl -fsSL --max-time 60 -o web/public/data/resumos.json.new https://relator.pt/data/resumos.json \
              && node -e "const f=JSON.parse(require('fs').readFileSync('web/public/data/resumos.json.new','utf8')); if(!f.items||typeof f.items!=='object') process.exit(1)"; then
             mv web/public/data/resumos.json.new web/public/data/resumos.json
-            echo "AI summaries copied from relator.pt."
+            echo "resumos.json copied from relator.pt."
           else
             rm -f web/public/data/resumos.json.new
             echo "::warning title=Resumos::relator.pt/data/resumos.json not available; the test site builds with the summaries committed in master (or none)."
           fi
+
+      # The explanation packages (web/public/ia/, never committed), as deploy-prod.yml step 6c does: master's tools/explicacoes-gemini/ and
+      # tools/explicacoes-votatu/done/ against the resumos.json just copied. No AI call.
+      - name: '5/8 · Publish the law explanations (no AI call)'
+        id: expl
+        run: node tools/explicacoes.mjs publish
 
       - name: '5/8 · Check the derived pages exist'
         id: dcheck
@@ -123,6 +130,7 @@ jobs:
             echo '| 1 Flag sentences | ${{ steps.flags.outcome }} | a flag in flag-catalog.ts has no full sentence |'
             echo '| 2 Data rules | ${{ steps.tests.outcome }} | a rule broke: fix the code |'
             echo '| 4 Derived pages | ${{ steps.derived.outcome }} | the Portal BASE zips could not be read or built |'
+            echo '| 5 Explanations | ${{ steps.expl.outcome }} | tools/explicacoes.mjs publish broke: a package file is not valid JSON |'
             echo '| 5 Build | ${{ steps.build.outcome }} | Angular build error; the log names the file |'
             echo '| 6 Noindex | ${{ steps.noindex.outcome }} | the built site folder is missing |'
             echo '| 7 Upload | ${{ steps.upload.outcome }} | Cloudflare token/account secrets |'

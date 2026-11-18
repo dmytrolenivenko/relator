@@ -54,6 +54,41 @@ The checker will read your card and title alone and try to guess which side prop
 Same rules as the shared brief (4 to 14 words, infinitive verb first), and the neutral-word rules above. It is shown after the vote, in lists and
 on the law page. It must match the card: the same change, shorter.
 
+### The sixth section: "naPratica" replaces "oQueOTextoNaoDiz" (2026-11-18)
+The JSON shape of the shared brief has "oQueOTextoNaoDiz" as the sixth field. **In these packages that field does not exist: do not write it.**
+Write "naPratica" instead, always present. «Hoje» and «O que mudaria» stay as they are: the new section does not repeat them, it **applies** them to
+one simple, concrete case so a voter can picture what changes for someone. **It does not need numbers**: a plain scenario is the normal case.
+
+**What it is:** a simplified example of 2 to 4 short lines in ONE string, lines separated by the two characters \n (never a real line break inside
+the JSON string), about 30 to 90 words (they count in the 300 / 450 / 600). The shape is always: **who (a simple, ordinary case) · how it works
+today · how it would work with the law · what is different**. Two examples, one with numbers and one without:
+```
+"naPratica": "Uma família com 2 dependentes, um deles com 2 anos.\nHoje: 2 × 600 € + 126 € = 1 326 € abatidos ao imposto.\nCom esta lei: 2 × 800 € + 150 € = 1 750 €.\nDiferença: 424 € a menos de imposto, desde que o imposto a pagar chegue a esse valor."
+"naPratica": "Uma associação de pais quer ser ouvida sobre uma nova lei da educação.\nHoje: pode enviar um pedido por escrito, sem garantia de resposta.\nCom esta lei: a comissão teria de a receber numa audição.\nDiferença: passa de poder pedir a ter direito a ser ouvida."
+```
+**Rules**
+1. **Apply only what the text says.** The example uses only rules, conditions, amounts and dates that are in the original. Any detail the example
+   needs that the text does not give (an income, a spending, a name, a place) is an **assumption the example states openly** («Se gastar 4 000 €»,
+   «uma empresa pequena»). Never an estimate of prices, jobs, the economy, behaviour or the cost to the State, unless the text gives that number.
+2. **Numbers only when the text has them.** If the law changes an amount, limit, rate, age or deadline, the example does the arithmetic (by you,
+   line by line, results included). If it does not (a procedure, a right, an obligation, a ban, a duty, who decides), write the example **in words**,
+   with no figures. Do not invent figures to make a word-example look precise.
+3. **A fixed, neutral case, never a chosen one.** Pick the case by the kind of law, not to make the law look good or bad:
+   - a limit, ceiling, deduction or threshold: **two cases, one below the limit (nothing changes) and one above**, so a voter sees who gains and who
+     does not;
+   - a rate or amount per person or per thing: one round input (1 000 €, 10 000 €) or the household / company the text itself describes;
+   - a deadline, date or period: a concrete calendar case in the text's own terms (an invoice issued in March);
+   - a right, duty, procedure or ban: **one ordinary person or body in the situation the law covers**, then today's route and the new one; if the
+     law has conditions, one line for someone who does not meet them.
+4. **Hoje and Com esta lei side by side**, same case, then the difference in plain words («mais 200 €», «mais dois dias», «passa de poder pedir a ter
+   direito»). Say a condition that decides the result once («desde que…»).
+5. **Neutral words, secret author, no legal wording**: the same rules as the card. State the difference, never call it good or bad.
+6. **`null` is rare.** Only when the law gives nothing a person could meet in practice: a bare recommendation with nothing it would change for
+   anyone, a change of who sits on a body with no effect to picture, a report. If you can say **who would notice what, and when**, write the example.
+   A forced example that applies no real rule of the text is worse than none.
+7. The old section (what the text leaves out) is gone. A gap that really changes how the text is read belongs, said neutrally, in the section it
+   belongs to («quando», «quemSeriaAfetado»); do not make a list of what is missing.
+
 ---
 
 ## CHECKER
@@ -79,6 +114,20 @@ Then do the full check of the shared brief, original against explanation, with t
 ### T. SECRET AUTHOR (any section)
 Anything that tells who proposed it (party, group, deputy, «o Governo propõe», a phrase that only one party uses as its trademark): MEDIUM.
 
+### V. NA PRÁTICA (section "naPratica")
+There is no "oQueOTextoNaoDiz" in these packages: do not report it missing. The example may be numeric or in words. Check it like this:
+- **Numbers:** recompute every sum yourself. A wrong result is a HIGH issue. Show your arithmetic in the issue.
+- **Every fact is in the original or is a stated assumption.** A rule, condition, figure or date the example uses that is neither (an invented income,
+  price, step, or a cost to the State the text does not give) is a HIGH issue. Quote where each one is. For a PDF law read the figures from the page image.
+- **An example in words must still apply a real rule of the text** (a right, duty, step, ban or condition): one that applies nothing, or that only
+  repeats «O que mudaria», is MEDIUM.
+- **Fair case.** For a limit, ceiling or threshold the example must show a case where nothing changes as well as one where it does. An example
+  that shows only gains (or only losses) of a measure that has a limit, or that picks a case that favours one side: MEDIUM.
+- **A condition that decides the result is missing** (an «até ao montante da coleta», an age, a deadline): MEDIUM.
+- **It calls the result good or bad**, or uses a side's words: MEDIUM (the blind test's rules apply here too).
+- **`null`:** report it MEDIUM whenever you can name who would notice what and when under the law; it is correct only when nothing a person
+  could meet in practice changes.
+
 ### U. Do not judge
 Length and the card's word count are script rules: do not report them. Do not report legal words on the card that the script already lists;
 report the ones it would miss.
@@ -90,4 +139,5 @@ report the ones it would miss.
   the published length cap, a missing simple title).
 - A blind-test tell is fixed by replacing those words with the neutral, factual ones, never by dropping the fact.
 - Rewrite the card LAST, from your finished sections, with the card rules above (15 to 35 words, change against today, then what a voter would weigh).
-- The output carries "tituloSimples".
+- The output carries "tituloSimples" and "naPratica" (a string or `null`), and never "oQueOTextoNaoDiz".
+- A "naPratica" issue is fixed by recomputing from the original, line by line, never by rounding or dropping the case that shows no change.

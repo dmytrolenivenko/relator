@@ -1,5 +1,7 @@
 # Plan: AI texts about laws, one system (2026-11-18)
 
+**Update 2026-11-18 (late):** one standard for every law. Gemini's briefs (writer v8, checker v5, fix v8) write «Na prática» (a simplified example) as the sixth section, same as the Vota tu packages; «O que o texto não diz» is gone. Packages published before that get «Na prática» from the `examples` step (`examples.json`). Haiku is off: Vota tu = Sonnet by the owner, everything else = Gemini only.
+
 The owner asked for one firm answer: what AI text each law has, where it is shown, how it is made, how it runs unattended.
 **Decided 2026-11-18.** Step 1 done; steps 2–5 open. Mock-up of the surfaces: https://claude.ai/artifact/CSkFfRyZN1SfyJegxF6Je3
 
@@ -49,7 +51,7 @@ Which version wins, per law: Vota tu (Sonnet) → reviewed `ready/` → Gemini �
 
 | Job | Becomes |
 |---|---|
-| Step 4, Haiku summaries (`resumos.mjs`) | Runs until the Gemini backfill ends (~4–5 weeks at 50–70 laws/day), then off |
+| Step 4, Haiku summaries (`resumos.mjs`) | **Off 2026-11-18** (owner: no Haiku, only Gemini for the rest): no AI call, it only registers new texts for Gemini; old summaries stay as the fallback |
 | Step 8b, Gemini (`explicacoes.mjs run`) | The package job: write → check → fix with the v7 briefs, then publish |
 | Step 8c, commit | Same, plus the published package file |
 | `/relator-gemini-review` | Deleted |

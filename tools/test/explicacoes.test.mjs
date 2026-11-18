@@ -160,3 +160,48 @@ test('buildPackages: a Vota tu package wins over ready/ and Gemini, unless its t
   assert.equal(out.a.cardText, vt.cardText); assert.equal(out.a.made.by, 'Claude (Sonnet)'); assert.equal(out.a.made.on, '2026-11-20'); assert.equal(out.a.duvidas, undefined);
   assert.equal(out.c.tituloSimples, 'Obrigar a avisar antes de aumentar a renda');
 });
+
+/* The sixth section (2026-11-18): Vota tu packages have "naPratica" (a string, or null) instead of "oQueOTextoNaoDiz"; every other package keeps the old one. */
+import { checkDraft as checkDraftSixth, sectionsText as sectionsTextSixth } from '../lib/explicacoes.mjs';
+const sixth = { id: '1', tituloSimples: 'Subir o limite das despesas de educação', cardText: 'O limite do abatimento ao IRS das despesas de educação subiria de 800 € para 1000 € por agregado familiar a partir do próximo ano.', hoje: 'Hoje o limite é 800 €.', oQueMudaria: ['O limite sobe para 1000 €.'], quemSeriaAfetado: 'Famílias.', porque: 'Quem propõe diz que as despesas subiram.', quando: 'Do próximo ano.' };
+test('sixth section: naPratica (a string or null) stands in for oQueOTextoNaoDiz', () => {
+  assert.deepEqual(checkDraftSixth('1', { ...sixth, naPratica: 'Gasta 4 000 €.\nHoje: 800 €.\nCom esta lei: 1 000 €.' }), []);
+  assert.deepEqual(checkDraftSixth('1', { ...sixth, naPratica: null }), []);
+  assert.match(checkDraftSixth('1', { ...sixth, naPratica: '  ' }).join(), /naPratica/);
+  assert.match(checkDraftSixth('1', { ...sixth, naPratica: 7 }).join(), /naPratica/);
+});
+test('sixth section: without naPratica the old section is still required', () => {
+  assert.match(checkDraftSixth('1', sixth).join(), /oQueOTextoNaoDiz missing/);
+  assert.deepEqual(checkDraftSixth('1', { ...sixth, oQueOTextoNaoDiz: 'Nada.' }), []);
+});
+test('sixth section: naPratica counts in the sections text, null does not', () => {
+  assert.ok(sectionsTextSixth({ ...sixth, naPratica: 'Exemplo único.' }).includes('Exemplo único.'));
+  assert.ok(!sectionsTextSixth({ ...sixth, naPratica: null }).includes('null'));
+});
+
+/* «Na prática» for the packages made without it (Gemini's and the reviewed ones): written apart (examples.json), then it replaces the old sixth section. */
+import { acceptExamples, exampleParts, EXAMPLE_SYSTEM } from '../lib/explicacoes.mjs';
+const EX = 'Um inquilino com contrato de 5 anos.\nHoje: o senhorio pode avisar com 30 dias.\nCom esta lei: teria de avisar com 60 dias.\nDiferença: o inquilino ganha mais 30 dias para procurar casa.';
+test('acceptExamples keeps a valid example, keeps null, drops the rest', () => {
+  const ok = acceptExamples({ items: [
+    { id: '1', naPratica: EX }, { id: '2', naPratica: null }, { id: '3', naPratica: 'Uma linha só.' },
+    { id: '4', naPratica: EX.replace('Um inquilino', 'Segundo o PS, um inquilino') }, { id: '5', naPratica: EX.replace('60 dias', '60 dias (n.º 3 do artigo 5.º)') },
+    { id: '9', naPratica: EX }, { id: '6', naPratica: 7 }, { id: '7' },
+    { id: '8', naPratica: EX.replace('o senhorio pode avisar com 30 dias', 'o texto não diz como é hoje') }
+  ] }, ['1', '2', '3', '4', '5', '6', '7', '8']);
+  assert.deepEqual(ok, { 1: EX, 2: null });
+});
+test('exampleParts gives the model each law\'s own sections; the system prompt keeps the neutrality and no-invention rules', () => {
+  const t = exampleParts([{ id: '1', cardText: 'C', hoje: 'H', oQueMudaria: ['a', 'b'], quemSeriaAfetado: 'Q', quando: 'W' }])[0].text;
+  assert.match(t, /id 1\nCartão: C\nHoje: H\nO que mudaria: a \| b\nQuem seria afetado: Q\nQuando: W/);
+  assert.match(EXAMPLE_SYSTEM, /Nunca estimes/); assert.match(EXAMPLE_SYSTEM, /nunca digas quem propôs/);
+});
+test('buildPackages: an example in examples.json replaces the old sixth section; a null one just removes it; no example keeps the old one', () => {
+  const laws = { a: { status: 'publish', sha256: 'h1' }, b: { status: 'publish', sha256: 'h2' }, c: { status: 'publish', sha256: 'h3' } };
+  const draft = { a: { ...good('a') }, b: { ...good('b') }, c: { ...good('c') } };
+  const resumos = { a: { sha256: 'h1', plainTitle: 'Título simples de teste aqui' }, b: { sha256: 'h2', plainTitle: 'Título simples de teste aqui' }, c: { sha256: 'h3', plainTitle: 'Título simples de teste aqui' } };
+  const out = buildPackages({ laws, ready: () => undefined, draft: id => draft[id], resumos, examples: { a: EX, b: null }, model: 'm' });
+  assert.equal(out.a.naPratica, EX); assert.equal(out.a.oQueOTextoNaoDiz, undefined);
+  assert.equal(out.b.naPratica, null); assert.equal(out.b.oQueOTextoNaoDiz, undefined);
+  assert.equal('naPratica' in out.c, false); assert.ok(out.c.oQueOTextoNaoDiz);
+});

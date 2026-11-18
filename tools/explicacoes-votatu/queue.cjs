@@ -142,9 +142,17 @@ async function prep() {
 
 // ---------------------------------------------------------------- validation (the shared library's rules: one source for both jobs)
 const words = s => s.split(/\s+/).filter(Boolean).length;
-const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz].join(' ');
+const sectionsText = j => [j.hoje, ...(j.oQueMudaria || []), j.quemSeriaAfetado, j.porque, j.quando, j.oQueOTextoNaoDiz, j.naPratica].filter(Boolean).join(' ');
 /** A draft or fixed file: the shape, the simple title, the card's 12-45 words, no party or tooling word, and the DRAFT cap of its tier (450/600/800). */
-const checkDraft = (id, j, L) => lib.checkDraft(id, j, { tier: L.tier, stage: 'draft' });
+// Vota tu packages (2026-11-18): the sixth section is "naPratica" (a worked example, or null when none is honest), never "oQueOTextoNaoDiz".
+const checkDraft = (id, j, L) => {
+  const bad = [];
+  if (j && typeof j === 'object') {
+    if (!('naPratica' in j)) bad.push('naPratica missing (write null when there is no honest example)');
+    if ('oQueOTextoNaoDiz' in j) bad.push('oQueOTextoNaoDiz is replaced by naPratica in the Vota tu packages: remove it');
+  }
+  return bad.length ? bad : lib.checkDraft(id, j, { tier: L.tier, stage: 'draft' });
+};
 const readJson = f => { try { return [JSON.parse(fs.readFileSync(f, 'utf8')), null]; } catch (e) { return [null, 'invalid JSON: ' + e.message]; } };
 function reject(st, id, file, why) {
   const L = st.laws[id];
@@ -273,7 +281,7 @@ function status() {
  * the tool builders (duvidas, notas) stay out. A law that ended in 'review' gets no file: it keeps its old card. The two pilot laws seeded from
  * ready/ are left to ready/ (they carry their reviewer). Rewrites only changed files, so a re-run is a no-op.
  */
-const PUBLISHED = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'oQueOTextoNaoDiz'];
+const PUBLISHED = ['tituloSimples', 'cardText', 'hoje', 'oQueMudaria', 'quemSeriaAfetado', 'porque', 'quando', 'naPratica'];
 function exportDone(st = load()) {
   fs.mkdirSync(DONE, { recursive: true });
   let n = 0, wrote = 0;
@@ -308,5 +316,21 @@ function requeue(ids) {
   save(st);
 }
 
+// Mark laws as published from a hand-made run/draft/<id>.json that passes the draft rules, with no write/check/fix cycle. Used to add "naPratica" to
+// packages that were already checked against the source (2026-11-18): the example is made from the package's own sections, so the source is not read again.
+async function adopt(ids) {
+  await useLib();
+  const st = load();
+  for (const id of ids) {
+    const L = st.laws[id], f = D('draft/' + id + '.json');
+    if (!L || !fs.existsSync(f)) { console.log('adopt: ' + id + ': no law or no draft file'); continue; }
+    const [j, err] = readJson(f), bad = err ? [err] : checkDraft(id, j, L);
+    if (bad.length) { console.log('adopt: ' + id + ' REFUSED: ' + bad.join('; ')); continue; }
+    Object.assign(L, { stage: 'done', status: 'publish', tries: 0, doneOn: L.doneOn ?? today(), note: 'adopted: naPratica added from the package itself, source not re-read' });
+    console.log('adopt: ' + id + ' published');
+  }
+  save(st); exportDone(st);
+}
+
 const cmd = process.argv[2];
-({ prep, ingest, next, status, export: () => exportDone(), requeue: () => requeue(process.argv.slice(3)) }[cmd] || (() => console.log('usage: node queue.cjs prep|ingest|next|status|export|requeue <id...>')))();
+({ prep, ingest, next, status, export: () => exportDone(), requeue: () => requeue(process.argv.slice(3)), adopt: () => adopt(process.argv.slice(3)) }[cmd] || (() => console.log('usage: node queue.cjs prep|ingest|next|status|export|requeue <id...>|adopt <id...>')))();

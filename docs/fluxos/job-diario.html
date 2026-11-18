@@ -327,7 +327,7 @@ html.mapfull .tools { display: none; }
       <div class="kicker">AI summaries</div>
       <h2>The one step that spends money</h2>
       <ul class="plain">
-        <li><code>resumos.mjs</code> runs last and is the only step that gets <code>ANTHROPIC_RELATOR_API_KEY</code>; <code>run.mjs</code> deletes it from every other step's environment.</li>
+        <li><code>resumos.mjs</code> runs last. Since 2026-11-18 it calls no AI (Haiku off): it registers each new law text for the Gemini job (step 8b) and keeps the older summaries. No step gets an API key.</li>
         <li>Incremental: an unchanged text is never summarised again. Daily limits: 300 texts, 3 USD, 25 minutes. A missing key, no credit or a rate limit is a warning, not a failure.</li>
         <li>One call per initiative with a text and no summary (prompt r11); the answer is published as the summary, with no content checks and no review. An answer that is cut off or empty is not stored and the next run asks again.</li>
         <li>The initiative PDFs are read but, like every official file, <b>not copied anywhere</b> (<code>ar-texto-*</code>): Parliament keeps them online.</li>

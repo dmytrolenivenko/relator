@@ -61,9 +61,9 @@ jobs:
             package-lock.json
             web/package-lock.json
 
-      # The pipeline's one dependency: the Anthropic SDK (pinned in package-lock.json) for tools/resumos.mjs. --ignore-scripts:
-      # nothing a package ships runs here.
-      - name: 'Install the pipeline dependency (Anthropic SDK)'
+      # The pipeline has no dependency since 2026-11-18 (the Anthropic SDK went with the Haiku summaries); kept so a future one
+      # installs from package-lock.json. --ignore-scripts: nothing a package ships runs here.
+      - name: 'Install the pipeline dependencies (none today)'
         run: npm ci --ignore-scripts
 
       # npm test imports pure modules from web/ (tools/test/lib/ts.mjs transpiles them with web's typescript), so web's dependencies
@@ -111,10 +111,8 @@ jobs:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
           VP_DERIVED_REFRESH: ${{ steps.dcache.outputs.cache-hit != 'true' && '1' || '' }}
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
-          # Only tools/resumos.mjs receives it: run.mjs removes it from every other step's environment.
-          ANTHROPIC_RELATOR_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
+          # tools/resumos.mjs: at most this many new law texts downloaded and registered a run (no AI call since 2026-11-18).
           VP_RESUMOS_MAX: '300'
-          VP_RESUMOS_MAX_USD: '3'
 
       # A site refused the run (.data-skipped.md says "unreachable"): the official sites refuse GitHub's machines for minutes at a
       # time, not all day. Wait 10 minutes and run the data once more, on top of the first pass (what passed is already published
@@ -132,13 +130,11 @@ jobs:
         env:
           VP_DERIVED_KEY: ${{ steps.dkey.outputs.key }}
           VP_ACCEPT_DATA_DROP: ${{ inputs.accept_data_drop && '1' || '' }}
-          ANTHROPIC_RELATOR_API_KEY: ${{ secrets.ANTHROPIC_RELATOR_API_KEY }}
           VP_RESUMOS_MAX: '300'
-          VP_RESUMOS_MAX_USD: '3'
 
-      # Read-only: says in plain words whether the AI summaries (resumos.mjs, the last of the 12 scripts above) ran in this run.
-      # It is its own line here because otherwise it is only a block inside step 4. Never fails the job.
-      - name: '4c/10 · Summaries with Haiku: what happened (report only)'
+      # Read-only: says in plain words whether the register of law texts (resumos.mjs, the last of the 12 scripts above) ran in this
+      # run and how many new texts it found for Gemini (step 8b). No AI call. Its own line, else it is only a block inside step 4. Never fails the job.
+      - name: '4c/10 · Law texts for Gemini: what happened (report only)'
         if: ${{ !cancelled() && !inputs.skip_data }}
         continue-on-error: true
         run: node tools/resumos-report.mjs
@@ -211,8 +207,8 @@ jobs:
           fi
           echo "derived pages: $(node -p "const i=require('./web/public/derived/index.json'); 'rules ' + i.rulesVersion + ', built ' + i.builtAt")"
 
-      # The explanation packages the site shows (web/public/ia/explicacoes.json), from what is committed in tools/explicacoes-gemini/: no key, no call.
-      # Here so a law finished yesterday (step 8b) is on the site today; the file is committed by step 8c. A failure keeps the committed file.
+      # The explanation packages the site shows (web/public/ia/, never committed), from what is committed in tools/explicacoes-gemini/ and
+      # tools/explicacoes-votatu/done/ plus today's resumos.json: no key, no call. A failure builds the site without packages (laws show the old summary).
       - name: '6c/10 · Publish the law explanations (no AI call)'
         if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
         continue-on-error: true
@@ -236,16 +232,16 @@ jobs:
       # The law explanations (simple title + card text + six sections) of every law EXCEPT the Vota tu pool (done apart, by hand, with a stronger
       # model): Gemini write → check → fix, no human review, 300 calls a run (the free tier allows about 250 a day; the run records the call at which
       # Gemini refuses), then simple titles for packages that lack one. After the deploy and with continue-on-error: it can never hold back or fail
-      # the release. The work stays in tools/explicacoes-gemini/ and `publish` rebuilds web/public/ia/explicacoes.json; both are committed below
-      # and go live with the next build (step 6c).
+      # the release. The work stays in tools/explicacoes-gemini/ (committed below) and goes live with the next build (step 6c publishes it).
       - name: '8b/10 · Explanations with Gemini (300 calls a run)'
         id: expl
         if: ${{ !cancelled() && steps.deploy.outcome == 'success' }}
         continue-on-error: true
+        # Its own limit (40 min of calls + one call in flight): a slow day ends this step, not the job, so 8c still commits what was saved.
+        timeout-minutes: 50
         run: |
           command -v pdftotext >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
           node tools/explicacoes.mjs run
-          node tools/explicacoes.mjs publish
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           VP_EXPL_MAX_CALLS: '300'
@@ -257,7 +253,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A tools/explicacoes-gemini web/public/ia
+          git add -A tools/explicacoes-gemini
           if git diff --cached --quiet; then
             echo 'No new explanations.'
           else
@@ -336,9 +332,9 @@ jobs:
             if [ -s .data-changes.md ]; then echo; echo '## What changed in the official files'; echo; cat .data-changes.md; fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Any step failed: alert now, not after the check's period and grace run out.
+      # Any step failed, or the job hit its time limit / was cancelled: alert now, not after the check's period and grace run out.
       - name: Ping Healthchecks (job FAILED)
-        if: failure()
+        if: ${{ failure() || cancelled() }}
         run: curl -fsS -m 10 --retry 3 "$HC_PING_URL/fail"
         env:
           HC_PING_URL: ${{ secrets.HC_PING_URL }}

@@ -125,13 +125,18 @@ source due. CI
 keeps it in the Actions cache (steps 3b restore, 4d save; saved even when the job is red for another reason).
 `VP_WEEKLY_REFRESH=1 node tools/<script>.mjs` asks the site now; locally delete `.weekly/` for the same.
 
-## resumos-report.mjs — did the Haiku summaries run? (step 4c/10)
+## resumos-report.mjs — did the register of law texts run? (step 4c/10)
 
-`resumos.mjs` runs inside step 4/10 (last of its scripts), so it has no step line of its own. Step **4c/10 · Summaries with
-Haiku: what happened** runs `node tools/resumos-report.mjs` right after: read-only, never fails the job. It says whether
-`resumos.json` was written today (ran and published) or is older (failed or skipped, published copy kept), how many summaries
-are published and waiting, and whether `.data-skipped.md` lists `resumos.mjs`. Same text goes to the run's Summary page.
-Today's counts and cost are the `resumos: N publicados …` line in the 4/10 log.
+**No AI since 2026-11-18 (Haiku off, owner's decision: no paid summaries).** `resumos.mjs` now only registers each new official
+text (downloaded once: link, SHA-256, page count, receipt) and keeps the summaries made before that date as the fallback for laws
+with no explanation package yet. The register is what the Gemini job (`explicacoes.mjs`, step 8b) picks new laws from. No API
+key, no SDK (`package.json` has no dependency left).
+
+`resumos.mjs` runs inside step 4/10 (last of its scripts), so it has no step line of its own. Step **4c/10 · Law texts for
+Gemini: what happened** runs `node tools/resumos-report.mjs` right after: read-only, never fails the job. It says whether
+`resumos.json` was written today (ran and published) or is older (failed or skipped, published copy kept), how many texts are
+registered (and how many today), and whether `.data-skipped.md` lists `resumos.mjs`. Same text goes to the run's Summary page.
+Today's counts are the `resumos: sem IA. …` line in the 4/10 log.
 
 ## explicacoes.mjs — law explanations with Gemini (published, no human review)
 
