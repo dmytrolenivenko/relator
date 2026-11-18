@@ -49,6 +49,9 @@
 .vt .ans-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .vt .fb { display: grid; gap: 10px; }
 .vt .fb-say { font-size: 15px; font-weight: 600; display: grid; gap: 4px; }
+/* After the vote: the law's simple title (what you just voted on), above who proposed it. */
+.vt .fb-t { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.vt .fb-t + .fb-meta { margin-top: -6px; }
 .vt .fb-say.flash { animation: vt-flash .7s ease; }
 @keyframes vt-flash { from { background: var(--yellow); } }
 .vt .fb-meta { font-size: 13px; color: var(--muted); }
@@ -756,6 +759,10 @@
 
 /* «O que é isto?»: the E3 summary as a closed fold on every card (label and page links, never the question or the score). */
 .vt .what .what-b p { margin: 6px 0 0; font-size: 14px; }
+/* «Explicação»: the six sections of the law's AI package, each under a small heading. */
+.vt .what .what-b .ex-h { margin-top: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.vt .what .what-b .ex-h:first-child { margin-top: 4px; }
+.vt .what .what-b .ex-l { margin: 6px 0 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
 .vt .what .ai { font-size: 12px; color: var(--muted); }
 .vt .what .pg { margin-left: 2px; }
 

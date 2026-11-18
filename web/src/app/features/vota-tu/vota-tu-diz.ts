@@ -227,7 +227,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
       const a = x[side], chosen = D.f[i] === side && D.lock === 'stamp', other = D.lock === 'stamp' && D.f[i] !== side && D.f[i] !== null, off = !D.picked.includes(a.theme);
       return `<button type="button" class="dz-paper ${chosen ? 'on' : ''} ${other ? 'off' : ''}" data-act="dz-fpick" data-arg="${side}" ${D.lock ? 'disabled' : ''}>
         <span class="dz-pk">Iniciativa legislativa · ${esc(dt(a.date))}</span>
-        <span class="dz-pl">${esc(a.lead)}</span>${a.ai ? '<small class="dz-ai">Resumido com IA</small>' : ''}${off ? '<small class="dz-other">Outro tema: sobre o teu já não havia.</small>' : ''}
+        <span class="dz-pl">${esc(a.lead)}</span>${a.ai ? '<small class="dz-ai">Escrito com IA</small>' : ''}${off ? '<small class="dz-other">Outro tema: sobre o teu já não havia.</small>' : ''}
         ${D.lock === 'stamp' ? `<span class="dz-stamp ${a.outcome}">${OUTCOME[a.outcome]}</span>` : ''}</button>`;
     };
     const on = [x.a.party, x.b.party];
@@ -302,7 +302,7 @@ export function createDiz(S: Shared): Game & { enter(): void } {
     const link = pdf(code, r.quote.page);
     return `<section class="dz-sd"><h3>Isto disse → isto propôs</h3><p class="small muted">No mesmo tema: <b>${esc(themeLabel(r.quote.theme))}</b>. ${esc(code)} escreveu e propôs, mas uma coisa não prova a outra.</p>
       <blockquote class="dz-say"><span>${qt(r.quote)}</span><small>Programa de 2025 · ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">pág. ${r.quote.page} ↗</a>` : `pág. ${r.quote.page}`}</small></blockquote>
-      <ul class="dz-bills">${r.acts.map(a => `<li><span class="dz-bl2">${esc(a.lead)}${a.ai ? ' <small class="dz-ai">Resumido com IA</small>' : ''}</span><span class="dz-meta"><span class="dz-stamp s ${a.outcome}">${OUTCOME[a.outcome]}</span> ${esc(a.by === 'Governo' ? 'Proposta do Governo' : `Projeto de ${esc(a.by)}`)} · ${esc(dt(a.date))}${a.url && a.url.startsWith('https://') ? ` · <a href="${esc(a.url)}" target="_blank" rel="noopener">Ler a iniciativa ↗</a>` : ''}</span></li>`).join('')}</ul></section>`;
+      <ul class="dz-bills">${r.acts.map(a => `<li><span class="dz-bl2">${esc(a.lead)}${a.ai ? ' <small class="dz-ai">Escrito com IA</small>' : ''}</span><span class="dz-meta"><span class="dz-stamp s ${a.outcome}">${OUTCOME[a.outcome]}</span> ${esc(a.by === 'Governo' ? 'Proposta do Governo' : `Projeto de ${esc(a.by)}`)} · ${esc(dt(a.date))}${a.url && a.url.startsWith('https://') ? ` · <a href="${esc(a.url)}" target="_blank" rel="noopener">Ler a iniciativa ↗</a>` : ''}</span></li>`).join('')}</ul></section>`;
   }
   /** The candidacy that forms the Government, split by who signed what in the bills round: «do Governo n · do PSD n · do CDS-PP n». */
   function govSplit(): string {

@@ -4,7 +4,8 @@
  * Writes, checks and fixes the explanation package of every law NOT in the Vota tu pool with Gemini: simple title, card text and six sections
  * (briefs in tools/explicacoes-gemini/briefs/, loop write → check → fix → check, at most 2 fix rounds, script rules in lib/explicacoes.mjs).
  * No human review (2026-11-18): plain language is part of the checker's job, and the script adds the published length cap and the simple title
- * to the report while a fix round is left (budgetIssues). `publish` writes the site's file, web/public/ia/explicacoes.json (buildPackages).
+ * to the report while a fix round is left (budgetIssues). `publish` writes the site's file, web/public/ia/explicacoes.json (buildPackages),
+ * including the Vota tu packages made apart by Claude Sonnet (tools/explicacoes-votatu/done/, which win over everything else).
  * Not part of `npm run data`: deploy-prod.yml runs `publish` before the build and `run` + `publish` after the deploy (steps 6c, 8b, 8c).
  *
  * Restartable: tools/explicacoes-gemini/state.json says where each law is, and every answer is saved the moment it is valid. A run
@@ -47,6 +48,10 @@ const STATE = F('state.json');
 const load = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { model: MODEL, laws: {}, runs: [] });
 const save = s => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1)); fs.renameSync(STATE + '.tmp', STATE); };
 /** ids that have a reviewed version in ready/ (the 222 laws reviewed by hand before 2026-11-18; no new ones are made) */
+/** The Vota tu packages (tools/explicacoes-votatu/done/<id>.json, exported by queue.cjs from Claude Sonnet's work): id → file. They win over ready/ and Gemini. */
+const VOTATU_DONE = path.join(ROOT, 'tools', 'explicacoes-votatu', 'done');
+const loadVotaTu = () => Object.fromEntries((fs.existsSync(VOTATU_DONE) ? fs.readdirSync(VOTATU_DONE).filter(x => x.endsWith('.json')) : [])
+  .map(x => [x.slice(0, -5), JSON.parse(fs.readFileSync(path.join(VOTATU_DONE, x), 'utf8'))]));
 const readyIds = () => new Set(fs.existsSync(F('ready')) ? fs.readdirSync(F('ready')).filter(x => x.endsWith('.json')).map(x => x.slice(0, -5)) : []);
 /**
  * A law that has a file in ready/ is settled: its draft leaves draft/ (Gemini's own text stays in
@@ -267,7 +272,7 @@ async function titles(st) {
   const votes = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/votes.json'), 'utf8')).votes;
   const official = new Map(votes.map(v => [String(v.iniId), v.title?.value ?? null]));
   const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
-  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: have, model: MODEL });
+  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: have, model: MODEL, votatu: loadVotaTu() });
   const need = Object.entries(items).filter(([, p]) => !p.tituloSimples).map(([id, p]) => ({ id, cardText: p.cardText, official: official.get(id) ?? resumos[id]?.title ?? null }));
   let got = 0;
   for (let k = 0; k < need.length && !halted; k += TITLE_BATCH) {
@@ -298,7 +303,7 @@ function publish() {
   const st = load();
   const resumos = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/public/data/resumos.json'), 'utf8')).items;
   const readIf = (...p) => (fs.existsSync(F(...p)) ? JSON.parse(fs.readFileSync(F(...p), 'utf8')) : undefined);
-  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), model: st.model ?? MODEL });
+  const items = buildPackages({ laws: st.laws, ready: id => readIf('ready', id + '.json'), draft: id => readIf('draft', id + '.json'), resumos, titles: loadTitles(), model: st.model ?? MODEL, votatu: loadVotaTu() });
   const out = path.join(ROOT, 'web/public/ia/explicacoes.json');
   const old = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : null;
   const n = Object.keys(items).length;
