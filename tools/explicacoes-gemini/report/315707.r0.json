@@ -1,0 +1,29 @@
+{
+ "id": "315707",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context and background regarding teacher shortage and previous resolution."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 1."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 2."
+  }
+ ],
+ "good": [
+  "Faithfully captures the resolution and its recommendations to the Government.",
+  "Clear structure and accessible explanation."
+ ]
+}

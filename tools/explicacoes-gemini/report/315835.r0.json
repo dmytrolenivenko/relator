@@ -1,0 +1,18 @@
+{
+ "id": "315835",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para reconhecer a profissão médica e articular com sindicatos está integralmente explicada nos campos oQueMudaria e quemSeriaAfetado."
+  }
+ ],
+ "good": [
+  "Resumo fiel e claro da recomendação sobre os médicos.",
+  "Linguagem simples e direta, sem jargão desnecessário.",
+  "Cobertura correta da ausência de prazos e critérios específicos."
+ ]
+}

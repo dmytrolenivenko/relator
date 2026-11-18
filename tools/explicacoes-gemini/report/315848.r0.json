@@ -1,0 +1,18 @@
+{
+ "id": "315848",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "N.º 1 e N.º 2 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambos os pontos da recomendação (regime para trabalhadores por turnos sem penalização e integração num processo mais amplo) constam claramente em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Tradução rigorosa e acessível de um projeto de resolução complexo.",
+  "Card text conciso e alinhado com o corpo principal.",
+  "Identificação exata do que o texto omite (prazos, critérios e valores)."
+ ]
+}

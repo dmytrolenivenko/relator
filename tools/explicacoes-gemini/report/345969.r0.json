@@ -1,0 +1,19 @@
+{
+ "id": "345969",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução - Resolução da Assembleia da República",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A mudança da data para a última quinta-feira de outubro está devidamente referida."
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa.",
+  "Título simples direto e informativo.",
+  "Cobertura correta do objetivo da iniciativa."
+ ],
+ "plainLanguage": []
+}

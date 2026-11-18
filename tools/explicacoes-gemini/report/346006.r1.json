@@ -1,0 +1,24 @@
+{
+ "id": "346006",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação I (Apoio Botija de Gás Solidária)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente em oQueMudaria e cardText."
+  },
+  {
+   "article": "Recomendação II (Armazenagem sem licenciamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece integralmente em oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel das recomendações propostas no projeto de resolução.",
+  "Secção 'hoje' estritamente baseada no contexto fornecido na exposição de motivos.",
+  "O texto do cartão e o título simples cumprem rigorosamente os limites e regras de estilo."
+ ]
+}

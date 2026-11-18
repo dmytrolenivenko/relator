@@ -1,0 +1,18 @@
+{
+ "id": "315632",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendações ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os quatro pontos de recomendação estão cobertos no campo oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel do projeto de resolução.",
+  "Sem ambiguidades na transposição dos pontos de recomendação.",
+  "Linguagem simples e direta."
+ ]
+}

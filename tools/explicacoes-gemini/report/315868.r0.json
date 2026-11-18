@@ -1,0 +1,30 @@
+{
+ "id": "315868",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Título",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Identifica a iniciativa e o objeto."
+  },
+  {
+   "article": "Recomendação I",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no segundo ponto de oQueMudaria."
+  },
+  {
+   "article": "Recomendação II",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Coberto no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro das medidas propostas pelo PAN.",
+  "Boa síntese do enquadramento de facto no campo 'hoje'.",
+  "Card text conciso e alinhado com o corpo do texto."
+ ]
+}

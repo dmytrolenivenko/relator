@@ -1,0 +1,29 @@
+{
+ "id": "346057",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Alínea i)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Programas de incentivo ao investimento no setor leiteiro cobertos em oQueMudaria."
+  },
+  {
+   "article": "Alínea ii)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apoios à inovação e tecnologia agrícola cobertos em oQueMudaria e cardText."
+  },
+  {
+   "article": "Alínea iii)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Campanhas de estímulo ao consumo cobertas em oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Três alíneas abordadas com exatidão.",
+  "Dados estatísticos corretos e bem contextualizados no campo hoje."
+ ]
+}

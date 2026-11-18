@@ -1,0 +1,18 @@
+{
+ "id": "356174",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução da Assembleia da República)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para alterar os diplomas e eliminar a exigência está totalmente refletida."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel ao objeto restrito da resolução",
+  "Identificação correta dos diplomas e do contexto temporal",
+  "Boa síntese dos argumentos da autora sem juízos de valor excessivos"
+ ]
+}
