@@ -5,9 +5,10 @@
  * The data is web/public/programas/defendem.json (tools/programas/defendem-data.mjs, from the frozen programmes of tools/frozen/programas).
  */
 export type Stance = 'mantem' | 'recusa';
-/** One proposal of a programme: id, party, themes, the party's own words, the PDF page, topics (`theme.topic`), and what its opening verb says. */
-export interface Entry { i: string; p: string; t: string[]; q: string; g: number; a?: string[]; s?: Stance; b?: 1 }
-export interface Topic { id: string; label: string }
+/** One proposal of a programme: id, party, themes, the party's own words, the PDF page, topics (`theme.topic`), what its opening verb says, and its hot-subject topics `h` (folded into `t` and `a` by mergeHot). */
+export interface Entry { i: string; p: string; t: string[]; q: string; g: number; a?: string[]; s?: Stance; b?: 1; h?: string[] }
+/** A topic: its word-stems `s` (and `n`, words that fence it out) are those of tools/programas/defendem-topics.mjs / defendem-hot.mjs. */
+export interface Topic { id: string; label: string; s?: string; n?: string }
 export interface Proposal { party: string; theme: string; outcome: 'lei' | 'rejeitada' | 'curso' }
 
 /** Quotes a party shows before «ver mais», the same for every party. */
@@ -228,4 +229,155 @@ export function compareAfter(t: readonly Tally[]): string[] {
   if (!agreed.length) return t.slice(0, 2).map(x => x.code);
   const cut = agreed[Math.min(2, agreed.length - 1)].n, top = agreed.filter(x => x.n >= cut).slice(0, 4).map(x => x.code);
   return top.length >= 2 ? top : [...top, ...t.filter(x => !top.includes(x.code)).slice(0, 2 - top.length).map(x => x.code)];
+}
+
+/* ---------- The subject board: the 13 themes and the hot subjects, sized by heat ---------- */
+
+/** A hot subject of defendem.json: topics like a theme, plus the words that pick its bills by title (tools/programas/defendem-hot.mjs). */
+export interface HotRow { key: string; label: string; topics: Topic[]; acts: string; actsNot?: string }
+/** The fields of a bill that heat reads. */
+export interface ActLite { title: string; date: string; committee: string | null }
+export interface Subject { key: string; label: string; hot: boolean; recent: number | null; total: number | null; quotes: number; per: Record<string, number>; tier: 1 | 2 | 3 | 4 }
+
+/** Heat = bills (laws) that came into Parliament in the last HEAT_DAYS days on the subject. */
+export const HEAT_DAYS = 180;
+/** The subjects shown as big squares; the rest wait behind «ver mais». */
+export const TOP_SUBJECTS = 6;
+
+export const RULE_CALOR = 'O tamanho de um assunto é só isto: quantas leis (projetos e propostas de lei) entraram no Parlamento sobre ele nos últimos 180 dias. É uma regra fixa que se refaz todos os dias; não mede se o assunto é importante, nem quem tem razão. Num dos 13 temas, as leis são as da comissão competente; nos assuntos novos, as que têm no título as palavras do assunto. Os números são pequenos: por isso aparecem sempre. As barras pequenas mostram quantas propostas escreveu cada programa.';
+
+/**
+ * The entries with the hot subjects folded in as if they were themes: a quote that fits a hot topic gets the subject's key in `t` and the topic's
+ * id in `a` (after what it already had, so its first theme never changes). Entries with no hot topic are the same objects. The compare view,
+ * the stances and the game then need no hot-specific code.
+ */
+export function mergeHot(entries: readonly Entry[], hot: readonly { key: string }[]): Entry[] {
+  const keys = new Set(hot.map(h => h.key));
+  return entries.map(e => {
+    const h = e.h;
+    if (!h?.length) return e;
+    const ts = [...new Set(h.map(x => x.split('.')[0]).filter(k => keys.has(k)))];
+    return { ...e, t: [...e.t, ...ts.filter(k => !e.t.includes(k))], a: [...(e.a ?? []), ...h] };
+  });
+}
+
+/** A bill-title test from a hot subject's stems: accents and case ignored, each stem at the start of a word, none of `actsNot` present. */
+export function actTest(h: Pick<HotRow, 'acts' | 'actsNot'>): (title: string) => boolean {
+  const rx = (x: string): RegExp => new RegExp('(?<![a-z0-9])(?:' + fold(x) + ')', 'u');
+  const yes = rx(h.acts), no = h.actsNot ? rx(h.actsNot) : null;
+  return title => { const t = fold(title); return yes.test(t) && !(no && no.test(t)); };
+}
+
+/** The size of a square from its heat, relative to the hottest: half or more of it, a quarter, a tenth, the rest. */
+export function tierOf(recent: number | null, max: number): 1 | 2 | 3 | 4 {
+  if (recent === null || max <= 0) return 1;
+  const r = recent / max;
+  return r >= 0.5 ? 4 : r >= 0.25 ? 3 : r >= 0.1 ? 2 : 1;
+}
+
+/**
+ * The board: every theme and hot subject with its heat, hottest first (then the one the programmes write most about, then the given order).
+ * `acts` null (the file did not load) = heat unknown: sorted by what the programmes write and all squares small, never a made-up number.
+ * `themeOfCommittee` is the committee → theme key of core/site/themes.ts.
+ */
+export function heatBoard(
+  themes: readonly { key: string; label: string }[], hot: readonly HotRow[], merged: readonly Entry[], acts: readonly ActLite[] | null,
+  themeOfCommittee: (committee: string | null) => string | null, today: Date, days = HEAT_DAYS
+): Subject[] {
+  const since = new Date(today.getTime() - days * 864e5).toISOString().slice(0, 10);
+  const tests = new Map(hot.map(h => [h.key, actTest(h)] as const));
+  const rows = [...themes.map(t => ({ ...t, hot: false })), ...hot.map(h => ({ key: h.key, label: h.label, hot: true }))].map((s, order) => {
+    const es = merged.filter(e => e.t.includes(s.key)), per: Record<string, number> = {};
+    for (const e of es) per[e.p] = (per[e.p] ?? 0) + 1;
+    const bills = acts ? acts.filter(a => (s.hot ? tests.get(s.key)!(a.title) : themeOfCommittee(a.committee) === s.key)) : null;
+    return { key: s.key, label: s.label, hot: s.hot, recent: bills ? bills.filter(a => (a.date ?? '') >= since).length : null, total: bills ? bills.length : null, quotes: es.length, per, order };
+  });
+  rows.sort((a, b) => (b.recent ?? 0) - (a.recent ?? 0) || b.quotes - a.quotes || a.order - b.order);
+  const max = Math.max(0, ...rows.map(r => r.recent ?? 0));
+  return rows.map(({ order: _o, ...r }) => ({ ...r, tier: tierOf(r.recent, max) }));
+}
+
+/* ---------- «Debate»: a subject topic by topic, one card per programme ---------- */
+
+/**
+ * A quote split for reading: its first words (up to the first comma, colon or semicolon if that is within 70 characters, else six words) are
+ * set in bold. Nothing is added, removed or changed: head + rest is the quote exactly.
+ */
+export function leadOf(q: string): { head: string; rest: string } {
+  const m = q.match(/^(.{12,70}?)([,:;])/);
+  const n = m ? m[1].length + 1 : (q.match(/^\s*(?:\S+\s+){0,5}\S+/)?.[0].length ?? 0);
+  return { head: q.slice(0, n), rest: q.slice(n) };
+}
+
+/**
+ * The topic rows of a subject in reading order: the ones most programmes write about first, then by how many proposals they hold in all, then
+ * the topics' own order (a stable sort); rows nobody chose a programme for are dropped, and «Outras propostas do tema» comes last. That a topic
+ * holds more proposals says nothing about any party, only about the topic.
+ */
+export function sortDebate(rows: readonly TopicRow[]): TopicRow[] {
+  const total = (r: TopicRow): number => Object.values(r.counts).reduce((s, n) => s + n, 0);
+  const other = (r: TopicRow): boolean => r.id.endsWith('.' + OTHER);
+  const main = rows.filter(r => !other(r) && r.holders.length).map((r, i) => ({ r, i }));
+  main.sort((a, b) => b.r.holders.length - a.r.holders.length || total(b.r) - total(a.r) || a.i - b.i);
+  return [...main.map(x => x.r), ...rows.filter(r => other(r) && r.holders.length)];
+}
+
+/* ---------- «Escreveu / Votou»: the laws of a subject and how each party voted ---------- */
+
+/** A law (projeto or proposta de lei) as the votes file gives it, reduced to what this page reads. */
+export interface BillLite { id: string; number: string; title: string; authors: string[]; result: string | null; date: string | null; committee: string | null; positions: Record<string, string | null> | null }
+export interface EuAct { kind: 'Regulamento' | 'Diretiva'; ref: string; celex: string }
+export const VOTE_LABEL = { F: 'A favor', A: 'Abstenção', C: 'Contra' } as const;
+
+/**
+ * The EU acts a law's title names («Regulamentos (UE) 2024/1347, 2024/1348 … Diretiva (UE) 2024/1346»): a regulation is CELEX 3YYYYR####, a
+ * directive 3YYYYL####. Read from the title by rule, never kept by hand.
+ */
+export function euActs(title: string): EuAct[] {
+  const out: EuAct[] = [];
+  for (const m of title.matchAll(/(20\d\d)\/(\d{3,4})/g)) {
+    const before = title.slice(0, m.index), reg = before.lastIndexOf('Regulamento'), dir = before.lastIndexOf('Diretiva');
+    if (reg < 0 && dir < 0) continue;
+    const d = dir > reg;
+    out.push({ kind: d ? 'Diretiva' : 'Regulamento', ref: m[0], celex: '3' + m[1] + (d ? 'L' : 'R') + m[2].padStart(4, '0') });
+  }
+  return out;
+}
+
+/** The parties of a vote in three groups, in the given order inside each. AD voted as PSD and CDS-PP did together; a party not on the line (ADN has no seats) is in none. */
+export function voteGroups(positions: Record<string, string | null> | null, parties: readonly string[]): { k: 'F' | 'A' | 'C'; parties: string[] }[] {
+  if (!positions) return [];
+  const pos = (c: string): string | null => (c === 'AD' ? positions['PSD'] ?? positions['CDS-PP'] ?? null : positions[c] ?? null);
+  return (['F', 'A', 'C'] as const).map(k => ({ k, parties: parties.filter(c => pos(c) === k) })).filter(g => g.parties.length);
+}
+
+/**
+ * The laws of one subject that have a recorded vote, once each, newest first. A theme's laws are those of its committee; a hot subject's are
+ * the ones whose title has its words (actTest).
+ */
+export function subjectBills(
+  votes: readonly BillLite[], subject: { key: string; hot: boolean; acts?: string; actsNot?: string }, themeOfCommittee: (committee: string | null) => string | null
+): BillLite[] {
+  const test = subject.hot && subject.acts ? actTest({ acts: subject.acts, actsNot: subject.actsNot }) : null;
+  const seen = new Set<string>(), out: BillLite[] = [];
+  for (const v of votes) {
+    if (!v.positions || !Object.keys(v.positions).length) continue;
+    if (test ? !test(v.title) : themeOfCommittee(v.committee) !== subject.key) continue;
+    const id = v.number + '|' + v.title;
+    if (seen.has(id)) continue;
+    seen.add(id); out.push(v);
+  }
+  return out.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || a.number.localeCompare(b.number));
+}
+
+/** Each law under the topics whose words its title has, or under «Outras propostas do tema» (`<theme>.outros`) when it has none. */
+export function billsByTopic(bills: readonly BillLite[], topics: readonly Topic[], theme: string): Record<string, BillLite[]> {
+  const rx = (x: string): RegExp => new RegExp('(?<![a-z0-9])(?:' + fold(x) + ')', 'u');
+  const tests = topics.filter(t => t.s).map(t => ({ id: t.id, yes: rx(t.s!), no: t.n ? rx(t.n) : null }));
+  const out: Record<string, BillLite[]> = {};
+  for (const b of bills) {
+    const t = fold(b.title), ids = tests.filter(x => x.yes.test(t) && !(x.no && x.no.test(t))).map(x => x.id);
+    for (const id of ids.length ? ids : [theme + '.' + OTHER]) (out[id] ??= []).push(b);
+  }
+  return out;
 }
