@@ -1,0 +1,48 @@
+{
+ "id": "356274",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A contextualização sobre as intempéries, a redução de comboios e a exclusão do Plano Ferroviário Nacional está refletida na secção 'hoje'."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no primeiro item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quarto item de 'oQueMudaria'."
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no quinto item de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel e direto de um projeto de resolução que contém exatamente cinco recomendações ao Governo.",
+  "Secção 'hoje' baseada integralmente na exposição de motivos sem recorrer a leis externas.",
+  "Título simples e cardText dentro dos limites de tamanho e perfeitamente alinhados com o corpo."
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "id": "356745",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Proposta de Resolução (Âmbito único)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprova a Convenção n.º 185 da OIT sobre documentos de identificação dos marítimos."
+  }
+ ],
+ "good": [
+  "Resumo perfeitamente fiel ao texto curto da resolução de aprovação.",
+  "Linguagem clara e direta sem jargão desnecessário."
+ ]
+}

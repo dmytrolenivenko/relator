@@ -1,0 +1,32 @@
+{
+ "id": "346006",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "Recomendar ao Governo que mantenha em vigor durante todo o ano de 2026 o apoio extraordinário e excecional «Botija de Gaya Solidária» para as famílias vulneráveis, simplificando o acesso e garantindo maior divulgação.",
+   "problem": "Typo in the title of the support («Botija de Gaya Solidária» instead of «Botija de Gás Solidária»).",
+   "evidence": "Botija de Gás Solidária",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Recomendação I (Apoio Botija de Gás Solidária)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of oQueMudaria and in quando."
+  },
+  {
+   "article": "Recomendação II (Capacidade de armazenagem)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurate reflection of the two main recommendations.",
+  "Correct summary of the background data in hoje.",
+  "Clear identification of missing details in oQueOTextoNaoDiz."
+ ]
+}

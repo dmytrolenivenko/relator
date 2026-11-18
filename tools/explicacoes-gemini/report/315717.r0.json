@@ -1,0 +1,41 @@
+{
+ "id": "315717",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context on risks and professional demands."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 1."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 2."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 3."
+  },
+  {
+   "article": "4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria item 4."
+  }
+ ],
+ "good": [
+  "Accurately captures all four points of the resolution regarding firefighters.",
+  "Maintains neutrality and correct attribution of the proposals."
+ ]
+}

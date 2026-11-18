@@ -1,0 +1,36 @@
+{
+ "id": "356153",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A contextualização sobre os internamentos prolongados e os dados de janeiro de 2026 está refletida na secção 'hoje' e em 'porque'."
+  },
+  {
+   "article": "Recomendação 1 (Respostas sociais residenciais e PRR/PARES 3.0)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletida integralmente no primeiro ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 2 (Cuidados Continuados e Paliativos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletida integralmente no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "Recomendação 3 (Cuidados domiciliários)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Refletida integralmente no terceiro ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Uso de linguagem simples e acessível com explicações claras para siglas e termos técnicos.",
+  "Fidelidade rigorosa aos dados e números apresentados na exposição de motivos.",
+  "Distinção correta entre a natureza de recomendação ao Governo e o conteúdo da iniciativa."
+ ]
+}

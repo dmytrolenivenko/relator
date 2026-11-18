@@ -1,0 +1,17 @@
+{
+ "id": "315795",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para ponderar a revisão do regulamento consta integralmente na explicação e no card."
+  }
+ ],
+ "good": [
+  "Resumo claro e conciso da iniciativa.",
+  "Sem jargão desnecessário ou tom enviesado."
+ ]
+}

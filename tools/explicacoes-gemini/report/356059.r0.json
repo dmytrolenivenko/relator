@@ -1,0 +1,17 @@
+{
+ "id": "356059",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Recomendação final",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Suspensão de portagens até ao fim de março coberta em oQueMudaria e cardText."
+  }
+ ],
+ "good": [
+  "Contexto factual rigoroso sobre a depressão Kristin e a situação de calamidade.",
+  "Clareza na definição dos beneficiários."
+ ]
+}

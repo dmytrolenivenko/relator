@@ -1,0 +1,23 @@
+{
+ "id": "315710",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Background on SIADAP quotas and career freezes."
+  },
+  {
+   "article": "Ponto único de recomendação",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Clear and accurate summary of the proposed resolution for public administration career recovery.",
+  "Properly identifies the scope of the affected workers."
+ ]
+}

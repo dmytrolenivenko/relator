@@ -1,0 +1,24 @@
+{
+ "id": "356262",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "A contextualização sobre a crise da habitação e os dados estatísticos é referida na secção 'hoje'."
+  },
+  {
+   "article": "Recomendação ao Governo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação de criar a tabela com o IHRU e a ANMNP e os respetivos critérios está detalhada em 'oQueMudaria' e no 'cardText'."
+  }
+ ],
+ "good": [
+  "Resumo fiel e direto da iniciativa sem aditamentos de factos externos.",
+  "Boa cobertura dos critérios previstos para a tabela de valores máximos.",
+  "Card text e título simples cumprem rigorosamente os limites de dimensão e o conteúdo."
+ ]
+}

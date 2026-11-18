@@ -1,0 +1,18 @@
+{
+ "id": "315814",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para antecipar o fim das importações de gás russo no primeiro trimestre de 2026 está presente tanto na secção O Que Mudaria como no cardText."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel à recomendação parlamentar.",
+  "Distinção correta entre o enquadramento europeu e a proposta específica para Portugal.",
+  "Linguagem acessível e sem jargão desnecessário."
+ ]
+}

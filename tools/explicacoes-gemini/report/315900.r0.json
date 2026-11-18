@@ -1,0 +1,18 @@
+{
+ "id": "315900",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "The recommendation to the Government to reintegrate the medical internship into the medical career, in coordination with medical organizations and the Executive Directorate of the SNS, is fully covered."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendation nature of the resolution.",
+  "Faithfully captures the context presented in the explanatory statement without inventing external facts.",
+  "Clear and plain language used throughout the explanation sections and card text."
+ ]
+}

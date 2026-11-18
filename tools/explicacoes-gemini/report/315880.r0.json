@@ -1,0 +1,42 @@
+{
+ "id": "315880",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo e enquadramento",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O enquadramento legal da iniciativa consta na secção 'hoje' e nas restantes."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Abordado na secção 'hoje' e nos pontos de mudança."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Abordado na secção 'porque'."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "O juízo favorável da Assembleia está refletido no oQueMudaria."
+  },
+  {
+   "article": "Ponto 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A recomendação ao Governo para o voto favorável surge no oQueMudaria."
+  }
+ ],
+ "good": [
+  "Resumo claro e conciso de um projeto de resolução sobre diretiva europeia.",
+  "Boa cobertura dos pontos fundamentais da iniciativa da Assembleia da República.",
+  "Linguagem acessível e fiel ao texto original."
+ ]
+}

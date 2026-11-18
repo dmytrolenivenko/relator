@@ -1,0 +1,17 @@
+{
+ "id": "315784",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Único (Recomendação ao Governo)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece na íntegra em 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Explicação clara e rigorosa sobre os dados do salário mínimo e da habitação presentes no texto.",
+  "Respeita fielmente a natureza de recomendação ao Governo."
+ ]
+}

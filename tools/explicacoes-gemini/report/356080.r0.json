@@ -1,0 +1,30 @@
+{
+ "id": "356080",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "O objeto de revogação do adicional do IUC surge detalhado em oQueMudaria."
+  },
+  {
+   "article": "Artigo 2.º (Norma revogatória)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Identifica a revogação do artigo 216.º da Lei n.º 82-B/2014 aplicada a veículos a gasóleo das categorias A e B, presente em oQueMudaria."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A entrada em vigor com o Orçamento do Estado subsequente consta na seçao quando."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel do articulado e da exposição de motivos",
+  "Sem excessos de jargão jurídico desnecessário nas secções principais",
+  "Cobertura completa dos artigos com relevância normativa"
+ ]
+}

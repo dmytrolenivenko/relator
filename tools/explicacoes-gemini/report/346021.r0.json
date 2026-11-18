@@ -1,0 +1,48 @@
+{
+ "id": "346021",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadra a motivação e os factos relacionados com a Gronelândia."
+  },
+  {
+   "article": "Ponto 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Condenação das tarifas aduaneiras de 25%."
+  },
+  {
+   "article": "Ponto 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Protesto formal e convocação do embaixador dos EUA."
+  },
+  {
+   "article": "Ponto 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Solidariedade com os países visados."
+  },
+  {
+   "article": "Ponto 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Saudação às manifestações na Gronelândia."
+  },
+  {
+   "article": "Ponto 6",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Reafirmação do compromisso com o Direito e a diplomacia."
+  }
+ ],
+ "good": [
+  "Resumo fiel e rigoroso das recomendações propostas ao Governo.",
+  "Card text conciso, informativo e dentro dos limites de tamanho.",
+  "Cobertura completa dos pontos operacionais do projeto de resolução."
+ ]
+}
