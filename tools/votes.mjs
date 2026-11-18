@@ -190,6 +190,17 @@ const VOTE_LINE_RULE =
   'Sigla sem número em mais de uma coluna, ou só com números = "em mais de uma coluna": a linha não dá uma posição única. ' +
   'Sigla que não aparece na linha = "não consta da linha oficial".';
 
+/**
+ * The text link already published for an initiative, for when the file comes with IniLinkTexto empty. 18 Nov 2026: Parliament's export left it
+ * empty for 1,011 initiatives (their texts still online) and ~490 voted laws lost the link on the site. A voted law's text is not withdrawn, so
+ * the link we had stays. resumos.json first (the register of every text, refused when it falls), then the published votes.json.
+ */
+const readLive = f => { try { return JSON.parse(fs.readFileSync(path.join(LIVE_DIR, f), 'utf8')); } catch { return null; } };
+const keptTextLink = new Map();
+for (const v of readLive('votes.json')?.votes ?? []) if (v.links?.text) keptTextLink.set(String(v.iniId), v.links.text);
+for (const [id, e] of Object.entries(readLive('resumos.json')?.items ?? {})) if (e?.link) keptTextLink.set(id, e.link);
+const textLink = i => i.IniLinkTexto || keptTextLink.get(String(i.IniId)) || null;
+
 const rows = [];
 const seen = new Set();
 const problems = [];
@@ -289,7 +300,7 @@ for (const i of initiatives) {
           dissent: parsed?.dissent ?? [],
           src: { source: 'ar-iniciativas', field: 'IniEventos[].Votacao[].detalhe', rule: VOTE_LINE_RULE }
         },
-        links: { official: INITIATIVE_URL + i.IniId, text: i.IniLinkTexto ?? null, notaTecnica }
+        links: { official: INITIATIVE_URL + i.IniId, text: textLink(i), notaTecnica }
       });
     }
   }

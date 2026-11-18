@@ -39,6 +39,9 @@ const unkey = entry => entry.src ? { ...entry, src: { ...entry.src, source: base
 
 const ini = await fetchArDataset('DAIniciativas', 'ar-iniciativas', 'Assembleia da República · Iniciativas');
 const all = laws(ini.data);
+// The file came with IniLinkTexto empty for a law we already registered (18 Nov 2026: 1,011 at once, texts still online): keep the stored
+// link, so the law is neither dropped nor counted as "no text". A real new text comes with a new link and replaces it as before.
+for (const l of all) if (!l.link && live.items?.[l.id]?.link) l.link = live.items[l.id].link;
 if (!all.length) throw new Error('Iniciativas: no initiative found — the format may have changed. Nothing published.');
 const lawById = new Map(all.map(l => [l.id, l]));
 
