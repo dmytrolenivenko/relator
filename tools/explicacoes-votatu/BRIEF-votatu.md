@@ -16,8 +16,10 @@ nobody reads it in between.
 ### Length: there is no later cut
 Ignore the v6 "draft is allowed more room, the review will cut later" rule: no review exists. Write to the PUBLISHED length from the start:
 six sections together up to **300** words (one or two changes), **450** (dense, or over 20 pages), **600** (authorisation + annexed draft decree-law).
-A script refuses a draft over 450 / 600 / 800, and sends anything over 300 / 450 / 600 back for a fix round. Never drop a condition to be short:
-cut background, statistics and repetition.
+These are **targets, not gates** (user, 2026-11-19): a script refuses a draft over 450 / 600 / 800 and only *notes* anything over 300 / 450 / 600 as a
+low issue, which never blocks publishing and never costs a fix round. Never drop a rule, condition, number or deadline to be short: cut background,
+statistics and repetition, and stop there. The same holds for the card's 15 to 35 words (hard refusal only outside 12 to 45); the blind-test tells are
+the opposite: they always block.
 
 ### The card ("cardText"): the question the player votes on
 **15 to 35 words.** At most two sentences:
@@ -83,9 +85,12 @@ today · how it would work with the law · what is different**. Two examples, on
 4. **Hoje and Com esta lei side by side**, same case, then the difference in plain words («mais 200 €», «mais dois dias», «passa de poder pedir a ter
    direito»). Say a condition that decides the result once («desde que…»).
 5. **Neutral words, secret author, no legal wording**: the same rules as the card. State the difference, never call it good or bad.
-6. **`null` is rare.** Only when the law gives nothing a person could meet in practice: a bare recommendation with nothing it would change for
-   anyone, a change of who sits on a body with no effect to picture, a report. If you can say **who would notice what, and when**, write the example.
-   A forced example that applies no real rule of the text is worse than none.
+6. **`null` is rare, and a recommendation is NEVER a reason for it** (user, 2026-11-19: the example must exist). For a **recommendation** to the Government
+   write the case of a person the recommendation is about, today, then **«Se o Governo seguir a recomendação:»** and what it asks (a recommendation
+   obliges no one, so never «com esta lei»), and end the example with one short line saying it does not oblige the Government. `null` only when the law
+   gives nothing a person could meet in practice: a vote of thanks or condolence, a change of who sits on a body with no effect to picture, a report,
+   a purely internal rule of the Parliament. If you can say **who would notice what, and when**, write the example. A forced example that applies no
+   real rule of the text is worse than none, and nothing else is invented: no prices, jobs or State cost.
 7. The old section (what the text leaves out) is gone. A gap that really changes how the text is read belongs, said neutrally, in the section it
    belongs to («quando», «quemSeriaAfetado»); do not make a list of what is missing.
 
@@ -126,7 +131,8 @@ There is no "oQueOTextoNaoDiz" in these packages: do not report it missing. The 
 - **A condition that decides the result is missing** (an «até ao montante da coleta», an age, a deadline): MEDIUM.
 - **It calls the result good or bad**, or uses a side's words: MEDIUM (the blind test's rules apply here too).
 - **`null`:** report it MEDIUM whenever you can name who would notice what and when under the law; it is correct only when nothing a person
-  could meet in practice changes.
+  could meet in practice changes. **A recommendation to the Government is never a reason for `null`**: it needs the «Se o Governo seguir a
+  recomendação:» case, with the line that it obliges no one.
 
 ### U. Do not judge
 Length and the card's word count are script rules: do not report them. Do not report legal words on the card that the script already lists;

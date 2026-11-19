@@ -1,0 +1,16 @@
+{
+ "id": "356365",
+ "tituloSimples": "Proibir comissão por reembolso antecipado do crédito à habitação com taxa variável",
+ "cardText": "Os bancos deixariam de poder cobrar comissão por reembolso antecipado do crédito à habitação num período de taxa variável, em vez do teto atual de 0,5 %.",
+ "hoje": "Este texto altera o artigo 23.º do Decreto-Lei n.º 74-A/2017, que regula os contratos de crédito à habitação. Segundo o texto, nos reembolsos antecipados com taxa variável a comissão tem um teto de 0,5 %, e a maioria dos bancos cobra esse valor.",
+ "oQueMudaria": [
+  "Quando o reembolso antecipado ocorresse num período de taxa variável, não seria permitido cobrar qualquer comissão sobre o capital reembolsado.",
+  "Uma alínea do número 5 do mesmo artigo ficaria revogada. O texto não diz o que ela previa."
+ ],
+ "quemSeriaAfetado": "Quem tem crédito à habitação e reembolsa antecipadamente num período de taxa variável, e os bancos que deixariam de cobrar essa comissão. O texto não diz se se aplicaria a contratos já em vigor.",
+ "porque": "Quem propõe diz que, na taxa variável, o risco das subidas dos juros é assumido sobretudo pelo cliente, e que uma comissão de 0,5 % é excessiva. Diz também que a medida incentiva a redução do endividamento das famílias.",
+ "quando": "Entraria em vigor no dia seguinte ao da publicação no Diário da República.",
+ "naPratica": "Uma pessoa com crédito à habitação em taxa variável reembolsa 10 000 € antes do prazo (valor assumido, comissão calculada sobre o capital reembolsado).\nHoje: a comissão pode chegar a 0,5 %, ou seja, 10 000 € × 0,5 % = 50 €.\nCom esta lei: 0 €, porque nenhuma comissão seria permitida.\nDiferença: menos 50 €. Se o reembolso ocorrer fora de um período de taxa variável, o texto não muda a regra.",
+ "sha256": "4278e333c6a67d7a316bf7a9735de73a8188d979fb8360499a82d6849f1be815",
+ "doneOn": "2026-11-19"
+}

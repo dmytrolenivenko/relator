@@ -157,13 +157,26 @@ export function parseJson(text) {
 }
 
 /** What a checked report does to a law. The verdict the checker wrote is ignored: publish = no high and no medium. */
-export function afterCheck(round, report) {
+export function afterCheck(round, report, { maxRounds = MAX_FIX_ROUNDS } = {}) {
   const c = { high: 0, medium: 0, low: 0 };
   for (const x of report.issues) c[x.severity]++;
   c.medium += coverageGaps(report).length; // a must-cover article left out is a medium issue even if the checker did not list it as one
   if (!c.high && !c.medium) return { issues: c, stage: 'done', status: 'publish' };
-  if (round >= MAX_FIX_ROUNDS) return { issues: c, stage: 'done', status: 'review' };
+  if (round >= maxRounds) return { issues: c, stage: 'done', status: 'review' };
   return { issues: c, stage: 'fix' };
+}
+
+/** Sections whose problems are about wording, not about what the law says: a fix there needs no second checker (the script re-validates it). */
+export const FORM_SECTIONS = new Set(['plainLanguage', 'tituloSimples', 'all']);
+/**
+ * After a fix round: must an independent checker read the new version (an agent run, the expensive step), or can the script's own checks decide?
+ * Yes when the report had a high issue, a left-out must-cover article, a blind-test tell (the card changes, so the blind test must run again), or
+ * a blocking issue by the checker in any section that is about content (a sum, a rule, an invented fact, a misleading card). 2026-11-19, cost.
+ */
+export function needsRecheck(report) {
+  if (coverageGaps(report).length) return true;
+  if (Array.isArray(report?.blind?.tells) && report.blind.tells.some(t => typeof t === 'string' && t.trim())) return true;
+  return (report?.issues ?? []).some(x => x.severity === 'high' || (x.severity === 'medium' && x.by !== 'script' && !FORM_SECTIONS.has(x.section)));
 }
 
 // ---------------------------------------------------------------- the user message of each stage
@@ -254,11 +267,11 @@ export function splitBatch(ids, j) {
  * cap (the review used to cut there; now nobody does), and a draft with no simple title (drafts written before the v7 briefs). Added only while
  * a fix round is left: at the last round the law is published as it is, since a long but correct explanation beats none.
  */
-export function budgetIssues(draft, { tier, round }) {
-  if (round >= MAX_FIX_ROUNDS) return [];
+export function budgetIssues(draft, { tier, round, maxRounds = MAX_FIX_ROUNDS }) {
+  if (round >= maxRounds) return [];
   const out = [];
   const cap = capFor(tier, 'ready'), n = words(sectionsText(draft));
-  if (cap && n > cap) out.push({ section: 'all', quote: '', problem: `the six sections are ${n} words; the published cap for this law is ${cap}: cut background, statistics and repetition, never a rule, condition, number or deadline`, evidence: 'script word count', severity: 'medium' });
+  if (cap && n > cap) out.push({ section: 'all', quote: '', problem: `the six sections are ${n} words; the published cap for this law is ${cap}: a target, not a gate (never cut a rule, condition, number or deadline to reach it)`, evidence: 'script word count', severity: 'low' });
   if (typeof draft.tituloSimples !== 'string' || !draft.tituloSimples.trim()) out.push({ section: 'tituloSimples', quote: '', problem: 'no simple title: write "tituloSimples" (4 to 14 words, infinitive verb first)', evidence: 'script check', severity: 'medium' });
   return out;
 }
@@ -277,11 +290,11 @@ export const CARD_DECIDER_OPENING = /^(A Assembleia|O Governo|Este (projeto|text
  * The blind test's tells (report.blind.tells: words that give away the proposer's side by HOW they say it) always count: a card that leans is
  * not published, the law keeps its old card.
  */
-export function votaTuIssues(draft, report, { round }) {
+export function votaTuIssues(draft, report, { round, maxRounds = MAX_FIX_ROUNDS }) {
   const out = [];
   const card = String(draft.cardText ?? ''), n = words(card);
-  if (round < MAX_FIX_ROUNDS) {
-    if (n < VOTATU_CARD.min || n > VOTATU_CARD.max) out.push({ section: 'cardText', quote: '', problem: `the card is ${n} words; a Vota tu card is ${VOTATU_CARD.min} to ${VOTATU_CARD.max}: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections`, evidence: 'script word count', severity: 'medium' });
+  if (round < maxRounds) {
+    if (n < VOTATU_CARD.min || n > VOTATU_CARD.max) out.push({ section: 'cardText', quote: '', problem: `the card is ${n} words; a Vota tu card is ${VOTATU_CARD.min} to ${VOTATU_CARD.max}: sentence 1 the change against today, sentence 2 who it touches or the key condition; the rest stays in the six sections (a target, not a gate: the hard refusal is 12-45)`, evidence: 'script word count', severity: 'low' });
     const j = card.match(CARD_JARGON) ?? String(draft.tituloSimples ?? '').match(CARD_JARGON);
     if (j) out.push({ section: 'cardText', quote: j[0], problem: `legal wording on the card or title («${j[0]}»): say what it means in everyday words`, evidence: 'script word list', severity: 'medium' });
     if (CARD_DECIDER_OPENING.test(card.trim())) out.push({ section: 'cardText', quote: card.split(/\s+/).slice(0, 4).join(' '), problem: 'the card opens with who decides or proposes: open with the people or the thing that would change', evidence: 'script check', severity: 'medium' });
@@ -375,9 +388,10 @@ Regras:
 - Só usa números quando a lei muda um valor, limite, taxa ou prazo: então faz as contas tu, linha a linha, e confere-as. Se não muda (um direito, um dever, um procedimento, uma proibição), escreve o exemplo só com palavras, sem números.
 - Se a lei tem um limite ou um patamar, mostra dois casos: um abaixo (nada muda) e um acima.
 - «Hoje» e «Com esta lei» lado a lado, com o mesmo caso, e a diferença dita em palavras simples («mais 200 €», «passa de poder pedir a ter direito»).
+- Se a iniciativa é uma RECOMENDAÇÃO ao Governo (uma resolução), ela não obriga ninguém: nunca escrevas «Com esta lei». Escreve o caso de uma pessoa a quem a recomendação diz respeito, «Hoje: …», «Se o Governo seguir a recomendação: …», «Diferença: …», e termina com uma linha curta a dizer que a recomendação não obriga o Governo.
 - Palavras neutras: descreve a medida, nunca o motivo; sem adjetivos de juízo; nunca digas quem propôs nem nomeies partidos; sem linguagem jurídica («n.º», «alínea», «artigo 3.º», «em sede de»).
 - Nunca escrevas que o texto «não diz», «não indica» ou «não explica» alguma coisa: um exemplo assim não diz nada ao leitor. Se não tens um caso concreto a que a lei se aplique, responde null.
-- null só quando nada do que uma pessoa pudesse viver na prática muda (uma recomendação sem efeito concreto, uma mudança de composição de um órgão). É raro: se consegues dizer quem notaria o quê, escreve o exemplo.
+- null só quando nada do que uma pessoa pudesse viver na prática muda (um voto de pesar ou de louvor, uma mudança de composição de um órgão, um relatório, uma regra puramente interna do Parlamento). UMA RECOMENDAÇÃO NUNCA É MOTIVO PARA null. É raro: se consegues dizer quem notaria o quê, escreve o exemplo.
 Responde só com JSON: {"items":[{"id":"<id>","naPratica":"<linhas separadas por \\n>" ou null}]}, um item por lei, com o mesmo id.`;
 export function exampleParts(laws) {
   return [{ text: laws.map(l => `id ${l.id}\nCartão: ${l.cardText}\nHoje: ${l.hoje}\nO que mudaria: ${(l.oQueMudaria || []).join(' | ')}\nQuem seria afetado: ${l.quemSeriaAfetado}\nQuando: ${l.quando}`).join('\n\n') }];

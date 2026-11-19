@@ -205,3 +205,15 @@ test('buildPackages: an example in examples.json replaces the old sixth section;
   assert.equal(out.b.naPratica, null); assert.equal(out.b.oQueOTextoNaoDiz, undefined);
   assert.equal('naPratica' in out.c, false); assert.ok(out.c.oQueOTextoNaoDiz);
 });
+
+test('needsRecheck: only content problems, a gap or a blind-test tell call for a second checker', async () => {
+  const { needsRecheck, afterCheck } = await import('../lib/explicacoes.mjs');
+  const rep = issues => ({ issues, coverage: [], blind: { guess: 'x', tells: [] } });
+  assert.equal(needsRecheck(rep([{ section: 'plainLanguage', severity: 'medium' }, { section: 'all', severity: 'medium', by: 'script' }])), false);
+  assert.equal(needsRecheck(rep([{ section: 'naPratica', severity: 'medium' }])), true);
+  assert.equal(needsRecheck(rep([{ section: 'tituloSimples', severity: 'high' }])), true);
+  assert.equal(needsRecheck({ ...rep([]), blind: { guess: 'x', tells: ['justiça fiscal'] } }), true);
+  assert.equal(needsRecheck({ ...rep([]), coverage: [{ status: 'left out', mustCover: true }] }), true);
+  assert.equal(afterCheck(1, rep([{ section: 'naPratica', severity: 'medium' }]), { maxRounds: 1 }).status, 'review');
+  assert.equal(afterCheck(0, rep([{ section: 'naPratica', severity: 'medium' }]), { maxRounds: 1 }).stage, 'fix');
+});
