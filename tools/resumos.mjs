@@ -22,7 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { AR_LICENCE, AR_LICENCE_URL, LIVE_DIR, download, fact, fetchArDataset, keepRaw, sha256, writeOut } from './lib/official.mjs';
+import { ACCEPT_DATA_DROP, AR_LICENCE, AR_LICENCE_URL, LIVE_DIR, download, fact, fetchArDataset, keepRaw, sha256, writeOut } from './lib/official.mjs';
 import { MAX_PAGES, SUMMARY_RULE, isPdf, isSettled, laws, pageCount, plan, sameText } from './lib/resumos.mjs';
 
 const MAX_NEW = Number(process.env.VP_RESUMOS_MAX ?? 300);
@@ -39,9 +39,19 @@ const unkey = entry => entry.src ? { ...entry, src: { ...entry.src, source: base
 
 const ini = await fetchArDataset('DAIniciativas', 'ar-iniciativas', 'Assembleia da República · Iniciativas');
 const all = laws(ini.data);
-// The file came with IniLinkTexto empty for a law we already registered (18 Nov 2026: 1,011 at once, texts still online): keep the stored
-// link, so the law is neither dropped nor counted as "no text". A real new text comes with a new link and replaces it as before.
-for (const l of all) if (!l.link && live.items?.[l.id]?.link) l.link = live.items[l.id].link;
+// The file came with IniLinkTexto empty for a law we already registered (18 Nov 2026: 1,011 at once, texts still online).
+// A few (≤ BLANKED_MAX): keep the stored link, so the law is neither dropped nor counted as "no text"; a real new text comes with a new link.
+// More is Parliament's export being incomplete (owner, 18 Nov 2026: "we have to be alert if something is broken or missing"): the step fails,
+// run.mjs keeps the published (complete) file and step 10 turns the job red, green again by itself once the file has its links back.
+// votes.mjs keeps the same links on the site meanwhile, so no page loses its link. accept_data_drop = the links really went: drop them.
+const BLANKED_MAX = 20;
+const blanked = all.filter(l => !l.link && live.items?.[l.id]?.link);
+if (blanked.length > BLANKED_MAX && !ACCEPT_DATA_DROP) {
+  throw new Error(`Iniciativas: Parliament's file left the text link (IniLinkTexto) empty for ${blanked.length} initiatives that had one ` +
+    `(e.g. ${blanked.slice(0, 5).map(l => l.id).join(', ')}). Their texts are still online: the published resumos.json is kept, and the site keeps ` +
+    `those links. Green again once the file has its links back. If Parliament really withdrew them, run the job with accept_data_drop.`);
+}
+if (!ACCEPT_DATA_DROP) for (const l of blanked) l.link = live.items[l.id].link;
 if (!all.length) throw new Error('Iniciativas: no initiative found — the format may have changed. Nothing published.');
 const lawById = new Map(all.map(l => [l.id, l]));
 

@@ -132,6 +132,12 @@ text (downloaded once: link, SHA-256, page count, receipt) and keeps the summari
 with no explanation package yet. The register is what the Gemini job (`explicacoes.mjs`, step 8b) picks new laws from. No API
 key, no SDK (`package.json` has no dependency left).
 
+**Blank text links (18 Nov 2026).** Parliament's export once left `IniLinkTexto` empty for 1,011 initiatives whose texts were still
+online. Up to 20 blank links: the link already published is kept (`resumos.mjs` and `votes.mjs`). More than 20: `resumos.mjs`
+fails with a message naming them, so the job is red (step 10) while the site keeps the published links; it turns green by itself once
+the file has its links back. `accept_data_drop` = the links really went. `lib/health.mjs` also fails `votes.json` when votes with a
+text link fall by more than 30%.
+
 `resumos.mjs` runs inside step 4/10 (last of its scripts), so it has no step line of its own. Step **4c/10 · Law texts for
 Gemini: what happened** runs `node tools/resumos-report.mjs` right after: read-only, never fails the job. It says whether
 `resumos.json` was written today (ran and published) or is older (failed or skipped, published copy kept), how many texts are
