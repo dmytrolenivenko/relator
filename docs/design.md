@@ -904,7 +904,7 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
   Iniciativas) is `role="status"` (polite live region), so a filter that changes the number is announced once. Only that part is live,
   never the buttons beside it.
 - **A phone filter sheet takes focus.** On open, focus moves to «Feito»; on close (Feito, Escape, outside tap, Back) it returns to
-  «Filtros». `vp-filter-sheet` does it and traps Tab; Votações and Iniciativas draw their own sheet and call `sheetFocus()`
+  «Filtros». `vp-filter-sheet` does it and traps Tab; Votações and Iniciativas draw their own sheet and call `sheetFocus()` (every other list, Deputados and a deputy's lists included since 19 Nov 2026, uses the standard `.filter-bar` + `vp-filter-sheet`)
   (`shared/sheet-focus.ts`). Closed, the sheet is `display: none`, so nothing in it can be focused.
 - **Lists are `ol`/`ul` with `li`**; a data table has `th scope` on every header cell (`col` for a column, `row` for a row name);
   an icon-only control has a pt-PT `aria-label` (the row chevron says «Abrir: …» / «Fechar: …» and carries `aria-expanded` + `aria-controls`).
