@@ -152,6 +152,31 @@ interface ContractRow {
               @for (b of bands; track b.key) { <option [value]="b.key" [selected]="b.key === band()">{{ b.label }}</option> }
             </select>
           </label>
+          <!-- Where, what, how awarded and when: the same four slices the charts above choose, now also here (same address keys). -->
+          <label><span class="sr-only">Distrito</span>
+            <select (change)="set({ d: $any($event.target).value || null })">
+              <option value="" [selected]="!d()">Todos os distritos</option>
+              @for (x of f.districts; track x.slug) { <option [value]="x.slug" [selected]="x.slug === d()">{{ x.label }}</option> }
+            </select>
+          </label>
+          <label><span class="sr-only">O que se compra</span>
+            <select (change)="set({ c: $any($event.target).value || null })">
+              <option value="" [selected]="!c()">Todas as categorias</option>
+              @for (x of f.divisions; track x.code) { <option [value]="x.code" [selected]="x.code === c()">{{ catShort(x.code, x.name) }}</option> }
+            </select>
+          </label>
+          <label><span class="sr-only">Como foi adjudicado</span>
+            <select (change)="set({ k: $any($event.target).value === '' ? null : $any($event.target).value })">
+              <option value="" [selected]="k() < 0">Todos os procedimentos</option>
+              @for (i of [0, 1, 2, 3]; track i) { <option [value]="i" [selected]="k() === i">{{ kindLabel(i) }}</option> }
+            </select>
+          </label>
+          <label><span class="sr-only">Mês</span>
+            <select (change)="set({ m: $any($event.target).value || null })">
+              <option value="" [selected]="!m()">Todos os meses</option>
+              @for (x of f.months; track x) { <option [value]="x" [selected]="x === m()">{{ monthLabel(x) }}</option> }
+            </select>
+          </label>
           <!-- The site's theme filter (docs/design.md §6.6): the buyer's NIF → its ministry (SIOE) → budget area → theme. -->
           @if (!themeFixed()) {
             <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [value]="themeF()" (themeChange)="setTheme($event)" /></div>
@@ -369,6 +394,7 @@ export class PainelComponent {
   readonly nf = nf;
   readonly eur = eurS;
   readonly monthLabel = monthLabel;
+  readonly catShort = catShort;
 
   readonly file = toSignal(this.derived.painel$);
   private readonly q = toSignal(this.route.queryParamMap.pipe(map(p => ({ d: p.get('d') ?? '', c: p.get('c') ?? '', k: p.get('k'), m: p.get('m') ?? '', lens: p.get('lens') ?? '', p: p.get('p') ?? '', ver: p.get('ver') ?? '', abrir: p.get('abrir') ?? '', q: p.get('q') ?? '', valor: p.get('valor') ?? '', ordem: p.get('ordem') ?? '', tordem: p.get('tordem') ?? '' }))), { initialValue: { d: '', c: '', k: null as string | null, m: '', lens: '', p: '', ver: '', abrir: '', q: '', valor: '', ordem: '', tordem: '' } });

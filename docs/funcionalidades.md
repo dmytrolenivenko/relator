@@ -304,3 +304,23 @@ Later packs, each only a set of tags: suppliers to municípios, energy, health a
 **10 Nov 2026, lighter screens and one lookup (info10 WP1-3, 9-11).** Fontes (`/sobre#fontes`) reads one 68 KB `data/sources.json` instead of 14 files; an initiative's summary comes from its own shard (`data/resumos/NN.json`, about 90 KB, not the 6 MB file); `/deputado/:id` loads neither `votes.json` nor `activity.json` (its `shared.json` carries each initiative's vote and committee; question links are in `perguntas-documentos.json`, loaded when a list opens); Procurar loads `parties.json` only until the reader starts typing; Seguidos fetches the company index only when a followed body has a new contract; Entidades paints from the 40 KB head and fetches the full list only on a search, a filter, «Ver mais» or the CSV. Every contract of the Agenda opens at `/contrato/:id` without `?d=` (a lookup file by the id's last two digits); the entity page's «A terminar» rows link to it. A stop check: the Finanças weekly build fails if the Categorias total and the entity accounting total differ for any year (WP7). Measured with `npm run smoke`; what is still over budget is in [`auditoria.md`](auditoria.md) (B16/M16).
 
 **10 Nov 2026, Acompanhar (info10 WP6):** the Seguidos card has no dead «0» state: with no follows the whole card links to `/entidades` and says «Ainda sem seguidos» plus how to start (open a company or body page and choose «Seguir»); with follows it is unchanged (links to `/seguir`). The copy is in the third person, as `/seguir` («O que mudou no que segue?», menu «O que segue»).
+
+## Filtros dos painéis (19 Nov 2026)
+
+Every list's standard filter panel (`.filter-bar`) now has several named filters, as Votações and Iniciativas do; none was removed. Added, all on fields the data files already hold:
+
+- **Deputados**: Situação, Atividade (com pelo menos uma iniciativa, intervenção, pergunta…).
+- **Ministérios**: Valor, Sem concurso (parte), Depois de assinar (com/sem aumentos).
+- **Entidades**: Tipo de organismo, Valor, Sem concurso (parte; address keys `tipo`, `valor`, `direto`).
+- **Categorias**: Valor, Evolução (cresceu/caiu), Sem concurso (parte).
+- **Municípios**: Tamanho, Valor, Onde gasta mais, Fundos PRR.
+- **Leis / Em discussão**: Tipo de iniciativa, Autor, Ano (`tipo`, `autor`, `ano`).
+- **Registo UE**: Forma jurídica, Nível de ação, O que declara.
+- **Contratos (painel)**: Distrito, Categoria, Procedimento, Mês (the same address keys the charts use).
+- **Orçamento (propostas de alteração)**: Tipo, Mês, Votos por partido.
+- **Concorrência**: Quais gráficos (`quais`: todos, os mais fortes, os outros).
+- **Página de um partido (iniciativas)**: Tipo, Ano de entrada, Autoria (só do partido / com outros grupos).
+
+On a computer the order («Ordenar por», «Agrupar por») is one more cell of the field grid and Limpar a line above the count.
+
+Second round, same day: **Categorias** + Um só concorrente, Depois de assinar · **Entidades** + Quantos contratos (`contratos`) · **Ministérios** + Organismos · **Leis** + Comissão, Consulta pública (`com`, `consulta`) · **Registo UE** + Pessoas envolvidas, Registada desde (`pessoas`, `registo`) · **Página de um partido** + Resultado na generalidade.

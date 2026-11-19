@@ -536,7 +536,7 @@ stay **cards only**.
    inside the chart section.
 4. The `.filter-bar`, **the standard filter panel** (Votações' look since 19 Nov 2026), always in this order:
    search · `<p class="group-label">` + its filters (each **with its name over it**; one group per thing filtered: «A lei»,
-   «O contrato», «Quem e sobre quê», «Quando»…) · `.fb-foot` (Limpar filtros on the left; the order on the right: one `.order`
+   «O contrato», «Quem e sobre quê», «Quando»…) · `.fb-foot` (on a computer it is `display: contents`: the order is one more cell of the field grid, Limpar a line above the count; on a phone Limpar + order sit in the sheet. The order: one `.order`
    button «Mais recentes primeiro» on a dated list, a select «Ordenar por» when there are more orders; «Agrupar por» there too) ·
    the `.hits` count, **inside the bar** after `</vp-filter-sheet>`, under a rule. Phones: search + «Filtros», the count under them.
 5. `.hits` ("**N** de M" and what narrowed them).

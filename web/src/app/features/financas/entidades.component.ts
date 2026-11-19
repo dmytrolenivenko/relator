@@ -28,7 +28,7 @@ import { leaveTheme, themeFromRoute, themeQuery } from '../../core/site/theme-ro
 import { ThemeActiveComponent, ThemePickComponent } from '../../shared/theme-pick.component';
 
 /** Positions in a row (EntidadesLista). */
-const NIF = 0, NAME = 1, BC = 2, BE = 3, SC = 4, SE = 5, TYPE = 8, MIN = 9, UNIT = 10, FP = 11, FC = 12;
+const NIF = 0, NAME = 1, BC = 2, BE = 3, SC = 4, SE = 5, BD = 6, TYPE = 8, MIN = 9, UNIT = 10, FP = 11, FC = 12;
 /** Rows per screenful. */
 const FIRST = LIST_PAGE, PAGE = LIST_PAGE;
 /** The value and the contracts of a row under a role, as plain functions: computed once per choice and called in the sort, which
@@ -123,6 +123,31 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
               </select>
             </label>
           }
+          @if (d.withTypes) {
+            <label><span class="sr-only">Tipo de organismo</span>
+              <select (change)="set({ tipo: $any($event.target).value || null })">
+                <option value="" [selected]="tipoSel() < 0">Todos os tipos de organismo</option>
+                @for (t of d.types; track $index; let i = $index) { <option [value]="i" [selected]="tipoSel() === i">{{ t.label }}</option> }
+              </select>
+            </label>
+          }
+          <label><span class="sr-only">Valor dos contratos</span>
+            <select (change)="set({ valor: $any($event.target).value || null })">
+              @for (b of bands; track b.key) { <option [value]="b.key" [selected]="valorSel() === b.key">{{ b.label }}</option> }
+            </select>
+          </label>
+          <label><span class="sr-only">Quantos contratos</span>
+            <select (change)="set({ contratos: $any($event.target).value || null })">
+              <option value="" [selected]="!contratosMin()">Qualquer número de contratos</option>
+              @for (n of [10, 100, 1000]; track n) { <option [value]="n" [selected]="contratosMin() === n">{{ nf(n) }} ou mais contratos</option> }
+            </select>
+          </label>
+          <label><span class="sr-only">Sem concurso</span>
+            <select (change)="set({ direto: $any($event.target).value || null })">
+              <option value="" [selected]="!diretoMin()">Qualquer parte sem concurso</option>
+              @for (n of [25, 50, 75]; track n) { <option [value]="n" [selected]="diretoMin() === n">{{ n }}% ou mais dos contratos sem concurso</option> }
+            </select>
+          </label>
           <!-- The site's theme filter (docs/design.md §6.6): a public buyer through its ministry (SIOE) → budget area → theme. -->
           @if (!themeFixed()) {
             <div class="theme-field"><span class="sr-only">Tema</span>
@@ -302,6 +327,13 @@ export class EntidadesComponent {
   readonly unidade = computed(() => this.param('unidade'));
   readonly ordem = computed(() => this.param('ordem'));
   readonly agrupar = computed(() => this.param('agrupar'));
+  /** ?tipo= index into types, ?valor= a band of the number the list is ordered by, ?direto= the buyer's least direct-award % (never ranks by it). */
+  readonly tipo = computed(() => this.param('tipo'));
+  readonly tipoSel = computed(() => { const i = Number(this.tipo()); return this.tipo() !== undefined && this.tipo() !== '' && i >= 0 && i < (this.data()?.types.length ?? 0) ? i : -1; });
+  readonly bands = [{ key: '', label: 'Todos os valores', min: 0, max: Infinity }, { key: 'a', label: 'Até 100 mil €', min: 0, max: 1e5 }, { key: 'b', label: '100 mil a 1 M€', min: 1e5, max: 1e6 }, { key: 'c', label: '1 a 10 M€', min: 1e6, max: 1e7 }, { key: 'd', label: '10 M€ ou mais', min: 1e7, max: Infinity }];
+  readonly valorSel = computed(() => this.bands.some(b => b.key && b.key === this.param('valor')) ? this.param('valor')! : '');
+  readonly contratosMin = computed(() => { const n = Number(this.param('contratos')); return [10, 100, 1000].includes(n) ? n : 0; });
+  readonly diretoMin = computed(() => { const n = Number(this.param('direto')); return [25, 50, 75].includes(n) ? n : 0; });
   /** ?subset=10: only the N biggest by the chosen order (a tile above the chart). */
   readonly subset = computed(() => this.param('subset'));
   readonly subsetN = computed(() => { const n = Number(this.subset()); return n > 0 ? n : 0; });
@@ -375,7 +407,7 @@ export class EntidadesComponent {
   /** The head, while it is all there is. */
   private readonly head = computed((): EntidadesTop | null => this.fullFile() ? null : this.topFile() ?? null);
   /** A search, a ministry, a kind of unit or a grouping needs every row: the head cannot answer it. */
-  readonly needsFull = computed(() => !!this.head() && (!!this.q() || this.minSel() >= 0 || this.unitSel() !== -1 || !!this.group() || this.themeOn()));
+  readonly needsFull = computed(() => !!this.head() && (!!this.q() || this.minSel() >= 0 || this.unitSel() !== -1 || this.extraOn() || !!this.group() || this.themeOn()));
   /** Names in the list as filtered: counted from all rows even while only the head is loaded. */
   readonly total = computed(() => { const h = this.head(); return h && !this.needsFull() && !this.subsetN() ? h.by[this.papelSel()].n : this.listed().length; });
   readonly allCount = computed(() => this.head()?.total ?? this.data()?.rows.length ?? 0);
@@ -419,7 +451,8 @@ export class EntidadesComponent {
     const g = this.agrupar();
     return this.data()?.withTypes && ((g === 'ministerio' && this.minSel() < 0) || (g === 'unidade' && this.unitSel() === -1)) ? g : '';
   });
-  readonly anyFilter = computed(() => !!this.q() || this.minSel() >= 0 || this.unitSel() !== -1 || !!this.subsetN() || this.themeOn());
+  readonly extraOn = computed(() => this.tipoSel() >= 0 || !!this.valorSel() || !!this.diretoMin() || !!this.contratosMin());
+  readonly anyFilter = computed(() => !!this.q() || this.minSel() >= 0 || this.unitSel() !== -1 || this.extraOn() || !!this.subsetN() || this.themeOn());
   private readonly words = computed(() => fold(this.q() ?? '').split(/\s+/).filter(w => w.length >= 2));
   /** Search text per row: filled in idle slices once the full list is in, or on the first search (never 60 000 in one block). */
   private readonly keyOf = new Map<EntidadeRow, string>();
@@ -453,8 +486,10 @@ export class EntidadesComponent {
     if (!d) return [];
     const qt = ignoreQ ? null : this.qTest();
     const p = this.papelSel(), m = this.minSel(), u = this.unitSel(), out = this.outIdx(), th = skip !== 'theme' && this.themeOn(), pass = this.minPass();
+    const ti = this.tipoSel(), band = this.bands.find(b => b.key === this.valorSel())!, dm = this.diretoMin(), vf = this.valueF();
     return d.rows.filter(r =>
       (!qt || qt(r)) &&
+      (ti < 0 || r[TYPE] === ti) && (!band.key || (vf(r) >= band.min && vf(r) < band.max)) && (!dm || r[BD] >= dm) && (!this.contratosMin() || this.contractsF()(r) >= this.contratosMin()) &&
       (skip === 'papel' || !p || (p === 'compra' ? r[BC] > 0 : p === 'vende' ? r[SC] > 0 : (r[FP] ?? 0) > 0)) &&
       (skip === 'min' || m < 0 || r[MIN] === m) &&
       (skip === 'unit' || u === -1 || (u === -2 ? r[TYPE] === out : r[UNIT] === u)) &&
@@ -657,7 +692,7 @@ export class EntidadesComponent {
     void this.router.navigate([], { queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
   }
   /** Limpar: every filter of the bar, the theme too (inside a theme page the theme stays: the ✕ on its chip leaves it). */
-  clear(): void { this.set({ q: null, ministerio: null, unidade: null, subset: null, ...(this.themeFixed() ? {} : { tema: null, sub: null }) }); }
+  clear(): void { this.set({ q: null, ministerio: null, unidade: null, tipo: null, valor: null, direto: null, contratos: null, subset: null, ...(this.themeFixed() ? {} : { tema: null, sub: null }) }); }
   /** A tile: the list narrows to the N biggest by the chosen number. */
   pickTop(n: number): void {
     this.set({ q: null, subset: n });

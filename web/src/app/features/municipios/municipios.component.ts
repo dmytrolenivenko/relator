@@ -68,6 +68,31 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
               <input type="search" placeholder="Procurar um município" autocomplete="off" [value]="query()" (input)="setQuery($any($event.target).value)">
             </label>
             <p class="group-label">O município</p>
+            <label><span class="sr-only">Tamanho</span>
+              <select (change)="size.set($any($event.target).value)">
+                @for (o of sizes; track o.key) { <option [value]="o.key" [selected]="o.key === size()">{{ o.label }}</option> }
+              </select>
+            </label>
+            <label><span class="sr-only">Valor dos contratos</span>
+              <select (change)="band.set($any($event.target).value)">
+                @for (o of bands; track o.key) { <option [value]="o.key" [selected]="o.key === band()">{{ o.label }}</option> }
+              </select>
+            </label>
+            <label><span class="sr-only">Onde gasta mais</span>
+              <select (change)="cat.set($any($event.target).value)">
+                <option value="" [selected]="!cat()">Todas as categorias</option>
+                @for (c of cats(); track c.key) { <option [value]="c.key" [selected]="c.key === cat()">{{ c.label }}</option> }
+              </select>
+            </label>
+            @if (hasPrr()) {
+              <label><span class="sr-only">Fundos PRR</span>
+                <select (change)="prr.set($any($event.target).value)">
+                  <option value="" [selected]="!prr()">Com ou sem fundos PRR</option>
+                  <option value="com" [selected]="prr() === 'com'">Com beneficiários do PRR na sede</option>
+                  <option value="sem" [selected]="prr() === 'sem'">Sem beneficiários do PRR na sede</option>
+                </select>
+              </label>
+            }
             <!-- The site's theme filter, switched off: a câmara's contracts have no subject in the official files (docs/design.md §6.6). -->
             <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
             <div class="fb-foot">
@@ -148,6 +173,20 @@ export class MunicipiosComponent {
   readonly opened = toSignal(this.route.queryParamMap.pipe(map(p => p.get('abrir'))), { initialValue: null });
   readonly orders: { key: 'nome' | 'valor' | 'contratos'; label: string }[] = [{ key: 'nome', label: 'Nome' }, { key: 'valor', label: 'Valor' }, { key: 'contratos', label: 'Contratos' }];
   readonly order = signal<'nome' | 'valor' | 'contratos'>('valor');
+  /** More filters, all on numbers the file already holds (never a rate: a named câmara is not ranked by one). */
+  readonly sizes = [{ key: '', label: 'Todos os tamanhos' }, { key: '100', label: '100 ou mais contratos' }, { key: '500', label: '500 ou mais contratos' }, { key: '1000', label: '1 000 ou mais contratos' }];
+  readonly bands = [{ key: '', label: 'Todos os valores' }, { key: 'a', label: 'Até 1 M€', min: 0, max: 1e6 }, { key: 'b', label: '1 a 5 M€', min: 1e6, max: 5e6 }, { key: 'c', label: '5 a 20 M€', min: 5e6, max: 20e6 }, { key: 'd', label: '20 M€ ou mais', min: 20e6, max: Infinity }];
+  readonly size = signal('');
+  readonly band = signal('');
+  readonly cat = signal('');
+  readonly prr = signal('');
+  /** The category each câmara spends most on, once each. */
+  readonly cats = computed(() => {
+    const m = new Map<string, string>();
+    for (const x of this.file()?.municipios ?? []) { const t = x.topCategories[0]; if (t) m.set(t.division, t.name); }
+    return [...m].map(([key, label]) => ({ key, label })).sort((a, b) => a.label.localeCompare(b.label, 'pt'));
+  });
+  readonly hasPrr = computed(() => (this.file()?.municipios ?? []).some(m => m.prr));
   /** The search, in the address (?q=, as Entidades): read on every change (Back, a pasted link), not once. */
   readonly query = toSignal(this.route.queryParamMap.pipe(map(p => p.get('q') ?? '')), { initialValue: this.route.snapshot.queryParamMap.get('q') ?? '' });
   setQuery(v: string): void { void this.router.navigate([], { queryParams: { q: v.trim() ? v : null }, queryParamsHandling: 'merge', replaceUrl: true }); }
@@ -158,7 +197,7 @@ export class MunicipiosComponent {
     if (!f) return;
     downloadCsv({
       screen: 'Contratos · Municípios', url: this.router.url, sources: f.sources,
-      filters: [this.query().trim() && `Pesquisa: ${this.query().trim()}`, this.subset() && `Conjunto: ${this.subset()!.label}`, `Ordem: ${this.orders.find(o => o.key === this.order())!.label.toLowerCase()}`].filter((x): x is string => !!x),
+      filters: [this.query().trim() && `Pesquisa: ${this.query().trim()}`, this.subset() && `Conjunto: ${this.subset()!.label}`, this.size() && `Tamanho: ${this.sizes.find(o => o.key === this.size())!.label}`, this.band() && `Valor: ${this.bands.find(o => o.key === this.band())!.label}`, this.cat() && `Categoria: ${this.cats().find(c => c.key === this.cat())?.label}`, this.prr() && `PRR: ${this.prr() === 'com' ? 'com' : 'sem'} beneficiários na sede`, `Ordem: ${this.orders.find(o => o.key === this.order())!.label.toLowerCase()}`].filter((x): x is string => !!x),
       head: ['Município', 'NIF', 'Contratos', 'Valor (€)'],
       rows: this.shown().map(r => [r.m.name, r.m.nif, r.m.contracts, r.m.euros])
     });
@@ -209,13 +248,13 @@ export class MunicipiosComponent {
   });
   /** A set picked from a tile: no control of its own, cleared by Limpar filtros. */
   readonly subset = signal<{ label: string; nifs: string[] } | null>(null);
-  readonly filtered = computed(() => !!(this.query().trim() || this.subset() || this.order() !== 'valor'));
+  readonly filtered = computed(() => !!(this.query().trim() || this.subset() || this.order() !== 'valor' || this.size() || this.band() || this.cat() || this.prr()));
   pickSubset(t: { label: string; nifs: string[] }): void {
     this.setQuery('');
     this.subset.set({ label: 'os ' + t.nifs.length + ' ' + t.label, nifs: t.nifs });
     setTimeout(() => document.getElementById('lista')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
-  clear(): void { if (this.query()) this.setQuery(''); this.subset.set(null); this.order.set('valor'); }
+  clear(): void { if (this.query()) this.setQuery(''); this.subset.set(null); this.order.set('valor'); this.size.set(''); this.band.set(''); this.cat.set(''); this.prr.set(''); }
   toggle(nif: string): void {
     void this.router.navigate([], { queryParams: { abrir: this.opened() === nif ? null : nif }, queryParamsHandling: 'merge', replaceUrl: true });
   }
@@ -231,7 +270,10 @@ export class MunicipiosComponent {
   readonly shown = computed(() => {
     const q = fold(this.query().trim()), o = this.order();
     const sub = this.subset();
-    const list = this.rows().filter(m => (!q || fold(m.name).includes(q)) && (!sub || sub.nifs.includes(m.nif)));
+    const minN = +this.size() || 0, b = this.bands.find(x => x.key === this.band() && x.key), cat = this.cat(), prr = this.prr();
+    const list = this.rows().filter(m => (!q || fold(m.name).includes(q)) && (!sub || sub.nifs.includes(m.nif))
+      && m.contracts >= minN && (!b || (m.euros >= b.min! && m.euros < b.max!)) && (!cat || m.topCategories[0]?.division === cat)
+      && (!prr || (prr === 'com') === !!m.prr));
     if (o !== 'nome') list.sort((a, b) => (o === 'valor' ? b.euros - a.euros : b.contracts - a.contracts) || (a.nif < b.nif ? -1 : 1));
     const key = (m: (typeof list)[number]): number => o === 'contratos' ? m.contracts : m.euros;
     const max = Math.max(1, ...list.map(key));
@@ -241,7 +283,7 @@ export class MunicipiosComponent {
   readonly PAGE = PAGE;
   readonly min = Math.min;
   readonly count = signal(PAGE);
-  private readonly restart = effect(() => { this.query(); this.order(); this.subset(); untracked(() => this.count.set(PAGE)); });
+  private readonly restart = effect(() => { this.query(); this.order(); this.subset(); this.size(); this.band(); this.cat(); this.prr(); untracked(() => this.count.set(PAGE)); });
   readonly visible = computed(() => {
     const all = this.shown(), head = all.slice(0, this.count()), open = this.opened();
     const extra = open && !head.some(r => r.m.nif === open) ? all.find(r => r.m.nif === open) : undefined;

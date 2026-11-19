@@ -96,6 +96,32 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
         <div class="theme-field"><span class="sr-only">Tema</span>
           <vp-theme-pick [value]="theme()" [counts]="themeCounts()" [extras]="extras" [extraValue]="none() ? 'none' : null"
                          (themeChange)="setTheme($event)" (extra)="setNone()" /></div>
+        <label><span class="sr-only">Tipo de iniciativa</span>
+          <select [ngModel]="type()" (ngModelChange)="type.set($event)">
+            <option value="">Todos os tipos</option>
+            @for (t of types(); track t.value) { <option [value]="t.value">{{ t.value }} ({{ t.n }})</option> }
+          </select>
+        </label>
+        <label><span class="sr-only">Ano de entrada</span>
+          <select [ngModel]="year()" (ngModelChange)="year.set($event)">
+            <option value="">Todos os anos</option>
+            @for (y of years(); track y.value) { <option [value]="y.value">{{ y.value }} ({{ y.n }})</option> }
+          </select>
+        </label>
+        <label><span class="sr-only">Resultado na generalidade</span>
+          <select [ngModel]="result()" (ngModelChange)="result.set($event)">
+            <option value="">Qualquer resultado</option>
+            @for (r of results(); track r.value) { <option [value]="r.value">{{ r.value }} ({{ r.n }})</option> }
+            <option value="final">Aprovada na votação final global</option>
+          </select>
+        </label>
+        <label><span class="sr-only">Autoria</span>
+          <select [ngModel]="joint()" (ngModelChange)="joint.set($event)">
+            <option value="">Sozinho ou com outros</option>
+            <option value="so">Só deste partido</option>
+            <option value="com">Com outros grupos</option>
+          </select>
+        </label>
         <div class="choice" role="group" aria-label="Estado">
           <span class="choice-label">Estado</span>
           @for (s of states; track s.key) {
@@ -187,6 +213,23 @@ export class PartyThemesComponent {
   readonly extras = [{ key: 'none', label: 'Sem tema' }];
 
   readonly kind = signal<Kind>('all');
+  /** More filters, on fields the file states: the kind of initiative, the year it entered, and whether other groups signed it too. */
+  readonly type = signal('');
+  readonly year = signal('');
+  readonly joint = signal('');
+  readonly result = signal('');
+  readonly results = computed(() => this.count(this.mine().map(i => i.genResult ?? '')));
+  private count(values: string[]): { value: string; n: number }[] {
+    const m = new Map<string, number>();
+    for (const v of values) if (v) m.set(v, (m.get(v) ?? 0) + 1);
+    return [...m].map(([value, n]) => ({ value, n })).sort((a, b) => a.value.localeCompare(b.value, 'pt'));
+  }
+  readonly types = computed(() => this.count(this.mine().map(i => i.type)));
+  readonly years = computed(() => this.count(this.mine().map(i => (i.entrada ?? '').slice(0, 4))).reverse());
+  private passesMore(i: Initiative): boolean {
+    return (!this.type() || i.type === this.type()) && (!this.year() || (i.entrada ?? '').slice(0, 4) === this.year())
+      && (!this.result() || (this.result() === 'final' ? !!i.finalApproved : i.genResult === this.result())) && (!this.joint() || (this.joint() === 'com') === (i.authors.groups.length > 1));
+  }
   readonly theme = signal<ThemeFilter>(NO_THEME_FILTER);
   /** "Sem tema" chosen (no committee, or a committee with no theme). */
   readonly none = signal(false);
@@ -276,10 +319,10 @@ export class PartyThemesComponent {
     return m;
   });
 
-  readonly list = computed(() => this.mine().filter(i => this.passesTheme(i) && (this.state() === 'all' || STATE_OF(i) === this.state()) && this.passesQuery(i)));
+  readonly list = computed(() => this.mine().filter(i => this.passesTheme(i) && this.passesMore(i) && (this.state() === 'all' || STATE_OF(i) === this.state()) && this.passesQuery(i)));
   /** A new list (new filters) starts again at the first page. */
-  readonly listKey = computed(() => [this.kind(), this.none(), this.theme().theme, this.theme().sub, this.state(), this.query()].join('|'));
-  readonly filtered = computed(() => this.kind() !== 'all' || this.none() || !!this.theme().theme || this.state() !== 'all' || !!this.query().trim());
+  readonly listKey = computed(() => [this.kind(), this.none(), this.theme().theme, this.theme().sub, this.state(), this.query(), this.type(), this.year(), this.joint(), this.result()].join('|'));
+  readonly filtered = computed(() => this.kind() !== 'all' || this.none() || !!this.theme().theme || this.state() !== 'all' || !!this.type() || !!this.year() || !!this.joint() || !!this.result() || !!this.query().trim());
   readonly listTitle = computed(() => {
     const t = this.none() ? 'Sem tema' : this.theme().sub ? subsOf(this.theme().theme!).find(s => s.key === this.theme().sub)?.label : this.theme().theme ? themeOf(this.theme().theme!).label : 'Todos os temas';
     return `${t}: iniciativas de ${this.code()}`;
@@ -301,7 +344,7 @@ export class PartyThemesComponent {
   setNone(): void { this.theme.set(NO_THEME_FILTER); this.none.set(true); }
   setState(s: State): void { this.state.set(s); }
   setQuery(q: string): void { this.query.set(q); }
-  reset(): void { this.kind.set('all'); this.theme.set(NO_THEME_FILTER); this.none.set(false); this.state.set('all'); this.query.set(''); }
+  reset(): void { this.kind.set('all'); this.theme.set(NO_THEME_FILTER); this.none.set(false); this.state.set('all'); this.type.set(''); this.year.set(''); this.joint.set(''); this.result.set(''); this.query.set(''); }
 
   /** Filters ↔ URL (?tipo=&tema=&sub=&estado=&q=), so a filtered view can be shared; read once, then written on every change. */
   private ready = false;

@@ -88,6 +88,20 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
             @for (c of districts(); track c) { <option [value]="c">{{ c }}</option> }
           </select>
         </label>
+        <label><span class="sr-only">Situação</span>
+          <select [value]="status()" (change)="status.set($any($event.target).value)">
+            <option value="">Todas as situações</option>
+            @for (x of statuses(); track x) { <option [value]="x">{{ x }}</option> }
+          </select>
+        </label>
+        @if (counts()) {
+          <label><span class="sr-only">Atividade</span>
+            <select [value]="active()" (change)="active.set($any($event.target).value)">
+              <option value="">Qualquer atividade</option>
+              @for (c of statCols; track c.key) { <option [value]="c.key">Com {{ c.label.toLowerCase() }}</option> }
+            </select>
+          </label>
+        }
         <!-- The site's theme filter, switched off: nothing official links a deputy to a subject (docs/design.md §6.6). -->
         <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
         <div class="fb-foot">
@@ -393,10 +407,14 @@ export class DeputiesComponent {
   readonly query = signal('');
   readonly party = signal('');
   readonly district = signal('');
+  /** More filters: the deputy's situation (effective, replacing…) and having at least one of an activity (from counts.json). */
+  readonly status = signal('');
+  readonly active = signal<'' | ListedValue>('');
+  readonly statuses = computed(() => [...new Set((this.file()?.deputies ?? []).map(d => d.status.value))].sort((a, b) => a.localeCompare(b, 'pt')));
 
   /** A set of deputies chosen in "Os mais ativos" (e.g. the ones with zero): no control of its own, cleared by Limpar filtros. */
   readonly subset = signal<{ label: string; ids: Set<string> } | null>(null);
-  readonly filtered = computed(() => !!(this.query().trim() || this.party() || this.district() || this.subset()));
+  readonly filtered = computed(() => !!(this.query().trim() || this.party() || this.district() || this.status() || this.active() || this.subset()));
   readonly partyGroup = computed(() => this.groups().find(g => g.code === this.party()) ?? null);
   /** Rows shown: the site's list size (5 on a phone, 10 on a PC), as many more per "Ver mais"; back to it whenever the list changes. */
   readonly page = LIST_PAGE;
@@ -431,7 +449,7 @@ export class DeputiesComponent {
   }
 
   readonly list = computed(() => (this.file()?.deputies ?? [])
-    .filter(d => this.matches(d.name.value, d.party.value, d.district.value) && (!this.subset() || this.subset()!.ids.has(d.id)))
+    .filter(d => this.matches(d.name.value, d.party.value, d.district.value) && (!this.status() || d.status.value === this.status()) && (!this.active() || (this.value(d.id, this.active() as ListedValue) ?? 0) > 0) && (!this.subset() || this.subset()!.ids.has(d.id)))
     .sort((a, b) => a.name.value.localeCompare(b.name.value, 'pt')));
   /** The deputies picked in "Os mais ativos", counted by party, most first. */
   readonly subsetMix = computed(() => {
@@ -442,13 +460,15 @@ export class DeputiesComponent {
   });
   readonly mixLabel = computed(() => this.subsetMix().map(m => `${m.code} ${m.n}`).join(', '));
   readonly uncountedList = computed(() => (this.parties()?.noCurrentStatus?.deputies ?? [])
-    .filter(x => !this.subset() && this.matches(x.name, x.party, x.district))
+    .filter(x => !this.subset() && !this.status() && !this.active() && this.matches(x.name, x.party, x.district))
     .sort((a, b) => a.name.localeCompare(b.name, 'pt')));
 
   clear(): void {
     this.query.set('');
     this.party.set('');
     this.district.set('');
+    this.status.set('');
+    this.active.set('');
     this.sort.set('name');
     this.subset.set(null);
   }

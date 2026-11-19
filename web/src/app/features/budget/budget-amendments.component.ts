@@ -115,6 +115,29 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Abstenç�
                     @for (o of proposers(); track o.value) { <option [value]="o.value" [selected]="who() === o.value">{{ o.label }} ({{ nf(o.count) }})</option> }
                   </select>
                 </label>
+                @if (types().length) {
+                  <label><span class="sr-only">Tipo de proposta</span>
+                    <select (change)="kind.set($any($event.target).value); reset()">
+                      <option value="" [selected]="!kind()">Todos os tipos</option>
+                      @for (o of types(); track o.value) { <option [value]="o.value" [selected]="kind() === o.value">{{ o.value }} ({{ nf(o.count) }})</option> }
+                    </select>
+                  </label>
+                }
+                @if (months().length) {
+                  <label><span class="sr-only">Mês da proposta</span>
+                    <select (change)="month.set($any($event.target).value); reset()">
+                      <option value="" [selected]="!month()">Todos os meses</option>
+                      @for (o of months(); track o.value) { <option [value]="o.value" [selected]="month() === o.value">{{ monthName(o.value) }} ({{ nf(o.count) }})</option> }
+                    </select>
+                  </label>
+                }
+                <label><span class="sr-only">Votação</span>
+                  <select (change)="voted.set($any($event.target).value); reset()">
+                    <option value="" [selected]="!voted()">Com ou sem votos por partido</option>
+                    <option value="com" [selected]="voted() === 'com'">Com votos por partido</option>
+                    <option value="sem" [selected]="voted() === 'sem'">Sem votos por partido</option>
+                  </select>
+                </label>
                 @if (themes().length) {
                   <label><span class="sr-only">Tema (Parlamento)</span>
                     <select (change)="theme.set($any($event.target).value); reset()">
@@ -309,13 +332,17 @@ export class BudgetAmendmentsComponent {
   readonly state = signal('');
   readonly who = signal('');
   readonly theme = signal('');
+  readonly kind = signal('');
+  readonly month = signal('');
+  readonly voted = signal('');
+  monthName(m: string): string { const [y, mm] = m.split('-'); return ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'][+mm - 1] + ' ' + y; }
   /** The proposals shown: PAGE at first, PAGE more at a time. */
   readonly PAGE = LIST_PAGE;
   readonly limit = signal(LIST_PAGE);
   readonly Math = Math;
   reset(): void { this.limit.set(this.PAGE); this.voteOpen.set(null); }
-  clear(): void { this.q.set(''); this.state.set(''); this.who.set(''); this.theme.set(''); this.reset(); }
-  readonly filtered = computed(() => !!(this.q() || this.state() || this.who() || this.theme()));
+  clear(): void { this.q.set(''); this.state.set(''); this.who.set(''); this.theme.set(''); this.kind.set(''); this.month.set(''); this.voted.set(''); this.reset(); }
+  readonly filtered = computed(() => !!(this.q() || this.state() || this.who() || this.theme() || this.kind() || this.month() || this.voted()));
 
   /* ---------- the amendments not approved: their own file, loaded the first time the list opens for that year */
   private readonly rest = signal<{ file: string; rows: AmendmentRow[]; src: SourceRef } | null>(null);
@@ -342,9 +369,10 @@ export class BudgetAmendmentsComponent {
     return rows.sort((x, y) => (at.get(x.proposer) ?? 999) - (at.get(y.proposer) ?? 999) || num(x.id) - num(y.id) || x.id.localeCompare(y.id));
   });
   readonly shown = computed((): AmendmentRow[] => {
-    const q = fold(this.q()), s = this.state(), w = this.who(), t = this.theme();
+    const q = fold(this.q()), s = this.state(), w = this.who(), t = this.theme(), k = this.kind(), mo = this.month(), v = this.voted();
     return this.all().filter(a =>
       (!s || (a.state ?? '') === s) && (!w || a.proposer === w) && (!t || (a.themes ?? []).includes(t)) &&
+      (!k || a.type === k) && (!mo || (a.date ?? '').slice(0, 7) === mo) && (!v || (v === 'com') === (a.votes !== undefined)) &&
       (!q || fold(`${a.number} ${a.about ?? ''} ${a.title ?? ''}`).includes(q)));
   });
   /** Filter options in the file's own words, with how many of the list each has (docs/design.md §7.3). */
@@ -354,6 +382,8 @@ export class BudgetAmendmentsComponent {
     return [...m].map(([value, count]) => ({ value, count })).sort((a, b) => a.value.localeCompare(b.value, 'pt'));
   }
   readonly states = computed(() => this.count(this.all().map(a => a.state ?? '').filter(Boolean)));
+  readonly types = computed(() => this.count(this.all().map(a => a.type ?? '').filter(Boolean)));
+  readonly months = computed(() => this.count(this.all().map(a => (a.date ?? '').slice(0, 7)).filter(Boolean)).sort((a, b) => a.value.localeCompare(b.value)));
   readonly themes = computed(() => this.count(this.all().flatMap(a => a.themes ?? [])));
   /** Proposers in seat order (the table's order), only those with a row in the list. */
   readonly proposers = computed(() => {
