@@ -1,0 +1,23 @@
+{
+ "id": "377331",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Considerandos e Fundamentação",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Background and request from Ministry fully covered."
+  },
+  {
+   "article": "Deliberação (votação simultânea, dispensa de redação final e prazos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Fully covered in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Concise and accurate representation of an urgent parliamentary deliberation procedure.",
+  "Excellent practical example explaining the procedural shortcuts."
+ ]
+}

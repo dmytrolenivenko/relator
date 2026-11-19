@@ -1,0 +1,17 @@
+{
+ "id": "377270",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Proposta de Resolução (Preâmbulo e Artigo único)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovação da Decisão (UE, Euratom) 2026/1296 que introduz o voto por procuração."
+  }
+ ],
+ "good": [
+  "Resumo claro e conciso",
+  "Boa identificação da dependência de aprovação de todos os Estados-Membros"
+ ]
+}

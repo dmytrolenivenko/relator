@@ -1,0 +1,17 @@
+{
+ "id": "377276",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recomendação ao Governo para a aplicação de IVA Zero no cabaz alimentar essencial."
+  }
+ ],
+ "good": [
+  "Distingue claramente entre recomendação e obrigação",
+  "Boa integração do contexto e do histórico da medida"
+ ]
+}

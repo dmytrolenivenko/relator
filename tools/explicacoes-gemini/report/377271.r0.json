@@ -1,0 +1,17 @@
+{
+ "id": "377271",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Proposta de Resolução (Preâmbulo e Artigo único)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovação do Acordo sobre a interpretação e a aplicação do Tratado da Carta da Energia."
+  }
+ ],
+ "good": [
+  "Exemplo prático bem construído",
+  "Boa cobertura dos objetivos do acordo e da jurisprudência referida"
+ ]
+}
