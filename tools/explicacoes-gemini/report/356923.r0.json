@@ -1,0 +1,18 @@
+{
+ "id": "356923",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Aprovação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aprovação do acordo é o objeto central e é referida em oQueMudaria e cardText"
+  }
+ ],
+ "good": [
+  "Explicação clara e concisa para um acordo internacional simples.",
+  "Seção naPratica bem estruturada com o formato correto.",
+  "Título simples alinhado com o conteúdo."
+ ]
+}

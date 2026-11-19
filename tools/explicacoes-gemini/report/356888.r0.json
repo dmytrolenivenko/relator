@@ -1,0 +1,50 @@
+{
+ "id": "356888",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 375 words; the published cap for this law is 300: cut background, statistics and repetition, never a rule, condition, number or deadline",
+   "evidence": "script word count",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Enquadramento da iniciativa e justificações do Bloco de Esquerda."
+  },
+  {
+   "article": "N.º 1 - Aumento extraordinário de 50€",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no primeiro ponto de 'oQueMudaria', na secção 'quando' e no 'cardText'."
+  },
+  {
+   "article": "N.º 2 - Incorporação da atualização de janeiro de 2026",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no segundo ponto de 'oQueMudaria'."
+  },
+  {
+   "article": "N.º 3 - Âmbito subjetivo (Segurança Social e CGA, I.P.)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no terceiro ponto de 'oQueMudaria' e em 'quemSeriaAfetado'."
+  },
+  {
+   "article": "N.º 4 - Interconexão de dados entre CGA e Segurança Social",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Presente no quarto ponto de 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo claro e fiel dos quatro pontos operacionais do projeto de resolução.",
+  "Boa explicitação da natureza de recomendação e do impacto prático esperado para os pensionistas.",
+  "Cobertura integral e rigorosa de todos os artigos e aspetos normativos do texto original."
+ ]
+}

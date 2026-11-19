@@ -1,0 +1,17 @@
+{
+ "id": "357037",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único - Pontos 1 e 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aborda detalhadamente a ajuda humanitária e o reforço consular."
+  }
+ ],
+ "good": [
+  "Integra com precisão os dados de contexto fornecidos na exposição de motivos.",
+  "Exemplo prático claro e alinhado com a realidade descrita no texto."
+ ]
+}

@@ -1,17 +1,18 @@
 {
  "id": "356888",
  "tituloSimples": "Recomendar ao Governo um aumento extraordinário mínimo de cinquenta euros nas pensões",
- "hoje": "Segundo o texto, as pensões em Portugal são muito baixas devido a salários baixos e carreiras contributivas débeis, com uma baixa taxa de substituição de rendimentos na velhice (a proporção em que a reforma é menor do que o salário anterior). O texto indica que a atualização anual regular deixa de fora fatores essenciais como o preço da habitação, e que os suplementos avulsos atribuídos pelo Governo não se consolidam no valor futuro da pensão nem entram para as atualizações seguintes.",
+ "hoje": "Segundo o texto, as pensões em Portugal são baixas devido a salários reduzidos e carreiras débeis, com uma baixa taxa de substituição (a reforma é menor que o salário anterior). O texto indica que a atualização anual deixa de fora o preço da habitação e que os suplementos avulsos do Governo não entram para o valor futuro da pensão.",
  "oQueMudaria": [
   "A partir de 1 de julho de 2026, o Governo garantiria um aumento extraordinário das pensões no valor mínimo de 50,00 € por pensionista.",
-  "Para calcular este aumento, o valor da atualização regular anual feita em janeiro de 2026 seria incorporado no valor do aumento extraordinário.",
-  "Seriam abrangidas as pensões de invalidez, velhice e sobrevivência da Segurança Social, bem como as pensões de aposentação, reforma e sobrevivência do regime de proteção social convergente da Caixa Geral de Aposentações (CGA, I. P.).",
-  "Seria estabelecido um processo de interconexão de dados entre a CGA, I. P., e a Segurança Social para transmitir a informação necessária para aplicar esta medida."
+  "O valor da atualização regular de janeiro de 2026 seria incorporado no valor deste aumento extraordinário.",
+  "Abrangeria as pensões de invalidez, velhice e sobrevivência da Segurança Social e da Caixa Geral de Aposentações (CGA, I. P.).",
+  "Seria criado um processo de interconexão de dados entre a CGA, I. P., e a Segurança Social para transmitir a informação necessária."
  ],
- "quemSeriaAfetado": "Os pensionistas da Segurança Social e da Caixa Geral de Aposentações (CGA, I. P.), abrangendo pensões de invalidez, velhice e sobrevivência.",
- "porque": "Quem propõe diz que os idosos são particularmente afetados pela pobreza e vulneráveis ao custo de vida na alimentação, habitação, energia e saúde, sendo necessário combater a pobreza, reduzir desigualdades e compensar a perda de poder de compra com um aumento que se incorpore na pensão e sirva de base para o futuro.",
- "quando": "A partir de 1 de julho de 2026 para o aumento extraordinário, tendo em conta a atualização regular anual efetuada em janeiro de 2026.",
- "naPratica": "Um reformado com uma pensão da Segurança Social.\nHoje: recebe a pensão atualizada com a subida regular de janeiro de 2026, sem um valor mínimo fixo extraordinário incorporado de forma permanente por esta via.\nSe o Governo seguir a recomendação: a partir de 1 de julho de 2026, teria um aumento extraordinário de pelo menos 50,00 €, integrando a base para futuras atualizações.\nDiferença: a pensão passaria a ter um acréscimo mínimo de 50,00 € incorporado no valor base, em vez de depender apenas de suplementos avulsos não consolidados.",
+ "quemSeriaAfetado": "Os pensionistas da Segurança Social e da Caixa Geral de Aposentações (CGA, I. P.), em pensões de invalidez, velhice e sobrevivência.",
+ "porque": "Quem propõe diz que os idosos são afetados pela pobreza e vulneráveis ao custo de vida, sendo necessário compensar a perda de poder de compra com um valor que sirva de base para o futuro.",
+ "quando": "A partir de 1 de julho de 2026, tendo em conta a atualização regular feita em janeiro de 2026.",
+ "naPratica": "Um reformado com uma pensão da Segurança Social.\nHoje: recebe a pensão atualizada em janeiro de 2026, sem um valor mínimo extraordinário incorporado de forma permanente por esta via.\nSe o Governo seguir a recomendação: a partir de 1 de julho de 2026, teria um aumento extraordinário de pelo menos 50,00 €, integrando a base para o futuro.\nDiferença: a pensão passaria a ter um acréscimo mínimo de 50,00 € incorporado no valor base.",
  "cardText": "Recomendação ao Governo para garantir, a partir de julho de 2026, um aumento extraordinário mínimo de cinquenta euros incorporado no valor das pensões da Segurança Social e da CGA.",
- "duvidas": []
+ "duvidas": [],
+ "notas": []
 }

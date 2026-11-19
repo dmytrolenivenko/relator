@@ -1,0 +1,18 @@
+{
+ "id": "356922",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Clear summary of the recommendation and rationale.",
+  "Accurate reflection that this is a non-binding recommendation.",
+  "Practical example effectively captures the change without inventing numbers."
+ ]
+}
