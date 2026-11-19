@@ -1,6 +1,31 @@
 # Plan: AI texts about laws, one system (2026-11-18)
 
-**Update 2026-11-18 (late):** one standard for every law. Gemini's briefs (writer v8, checker v5, fix v8) write «Na prática» (a simplified example) as the sixth section, same as the Vota tu packages; «O que o texto não diz» is gone. Packages published before that get «Na prática» from the `examples` step (`examples.json`). Haiku is off: Vota tu = Sonnet by the owner, everything else = Gemini only.
+## STATE 2026-11-19 — START HERE (what the 18–19 Nov sessions did and decided)
+
+**Owner's rules (keep them):** one standard for every law · Vota tu = Claude Sonnet run by the owner (`RUN-PLAN-explicacoes.md`), everything else = **Gemini only** (free tier), **no Haiku, no paid model for the rest** · a broken or incomplete official file must **turn the job red**, never pass silently · nobody moves or reviews files by hand.
+
+**One standard, every law.** Every package = `tituloSimples` + `cardText` + six sections **Hoje · O que mudaria · Quem seria afetado · Porquê, segundo quem propõe · Quando · Na prática**. «O que o texto não diz» is gone everywhere.
+- New Gemini laws: briefs in `tools/explicacoes-gemini/briefs/` (file names are old): writer **v8**, checker **v5** (rule V checks «Na prática»), fix **v8**. A recommendation's example says «Se o Governo seguir a recomendação». The Vota tu agents read the same shared briefs, then `BRIEF-votatu.md`.
+- Packages made before: `explicacoes.mjs run` first writes missing simple titles (`titulos.json`) and «Na prática» (`examples.json`, from the package's own text, no PDF), **before** the write loop (they used to run after it and never ran while a backlog existed). `buildPackages` puts the example in and drops the old section.
+- `acceptExamples` refuses an example whose sums are wrong or that has a figure not in the package (`exampleNumbersProblem`: recomputes every «a × b + c = d»; other figures must be in the package, ≤ 31, a multiple of 100 or a year).
+
+**Folders.** `tools/explicacoes-gemini/draft/` = Gemini still working · `ready/` = finished and on the site (the 222 reviewed by hand before 18 Nov + every law Gemini finishes; `promoteFinished` moves them at the start and end of every run). `history/` keeps Gemini's first text. `tools/explicacoes-votatu/done/` = Vota tu packages (win over everything).
+
+**`web/public/ia/` is not committed** (`.gitignore`). `node tools/explicacoes.mjs publish` builds it: prod step 6c (before the build), the master test site (step 5), and `npm start` in `web/` (`prestart`). Before, master and the bot both committed it and every master → release merge conflicted.
+
+**Haiku off.** `tools/resumos.mjs` makes no AI call: it is the **register of law texts** (downloads each new text once: link, SHA-256, pages, receipt) and keeps the old summaries as the fallback for laws with no package. Gemini's pool is read from it, so it must keep running. `ANTHROPIC_RELATOR_API_KEY` removed from `deploy-prod.yml`, `@anthropic-ai/sdk` uninstalled (the GitHub secret can be deleted).
+
+**Workflows.** Prod 8b has its own `timeout-minutes: 50`; Healthchecks gets the fail ping also on timeout/cancel; 8c commits only `tools/explicacoes-gemini/`. GitHub starts the 08:17 UTC schedule about **9 h late** (17:19–18:38 UTC seen): GitHub's queue, not our cron. Every push to `release` is a full run (data + Gemini), so several runs a day share Gemini's free daily quota (429 is normal on the later ones).
+
+**Parliament's Iniciativas file (17–19 Nov 2026), still open.**
+1. 17 Nov: the file held only the current session (198 of 2,358 initiatives). The shrink guard refused it; votes, summary, influence and resumos stayed at 16 Nov (job red 2 days, data kept, nothing lost).
+2. 18 Nov ~23:30: the full file came back (2,363), but with `IniLinkTexto` empty for **1,015** initiatives (texts still online). `votes.mjs` had no guard and published it: ~490 voted laws lost their «texto oficial» link (750 of 1,237). `resumos.mjs` was refused by the 30% fall check.
+3. Fixed (commits 1358dcb3, a1553e9d): `votes.mjs` and `resumos.mjs` keep the link already published when the file leaves it empty; `lib/health.mjs` fails `votes.json` when votes with a text link fall over 30%; **more than 20 blank links → `resumos.mjs` fails with a message naming them** (job red at step 10, the site keeps all links, green by itself once Parliament fixes it; `accept_data_drop` if the links really went).
+4. **Expected now:** prod red at step 10 only, message «Parliament's file left the text link (IniLinkTexto) empty for 1015 initiatives». That red is correct. If it lasts days, tell Parliament (their open-data export is missing what their site shows).
+
+**Numbers on 19 Nov 2026 (release):** 354 packages on the site (339 Gemini incl. the 222 reviewed, 15 Vota tu Sonnet), all with «Na prática» and a simple title · Gemini waiting 1,477 to write, 7 in check, 25 `review` (no package, old summary), 14 title-only (> 100 pages) · Vota tu 512 waiting for the owner's Sonnet run · at the free quota (~50–70 laws a day) about 3–4 weeks of backlog.
+
+**Left:** Vota tu Sonnet run (owner, `RUN-PLAN-explicacoes.md`) · decide whether the 25 `review` laws get another try · Parliament's blank links · after the backlog, delete old `cardText`/`plainTitle` from `resumos.json` for laws with a package.
 
 The owner asked for one firm answer: what AI text each law has, where it is shown, how it is made, how it runs unattended.
 **Decided 2026-11-18.** Step 1 done; steps 2–5 open. Mock-up of the surfaces: https://claude.ai/artifact/CSkFfRyZN1SfyJegxF6Je3
