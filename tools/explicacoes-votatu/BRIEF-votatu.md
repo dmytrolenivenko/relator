@@ -16,8 +16,10 @@ nobody reads it in between.
 ### Length: there is no later cut
 Ignore the v6 "draft is allowed more room, the review will cut later" rule: no review exists. Write to the PUBLISHED length from the start:
 six sections together up to **300** words (one or two changes), **450** (dense, or over 20 pages), **600** (authorisation + annexed draft decree-law).
-A script refuses a draft over 450 / 600 / 800, and sends anything over 300 / 450 / 600 back for a fix round. Never drop a condition to be short:
-cut background, statistics and repetition.
+These are **targets, not gates** (user, 2026-11-19): a script refuses a draft over 450 / 600 / 800 and only *notes* anything over 300 / 450 / 600 as a
+low issue, which never blocks publishing and never costs a fix round. Never drop a rule, condition, number or deadline to be short: cut background,
+statistics and repetition, and stop there. The same holds for the card's 15 to 35 words (hard refusal only outside 12 to 45); the blind-test tells are
+the opposite: they always block.
 
 ### The card ("cardText"): the question the player votes on
 **15 to 35 words.** At most two sentences:

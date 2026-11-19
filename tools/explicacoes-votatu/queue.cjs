@@ -33,7 +33,7 @@ for (const d of ['txt', 'pdf', 'draft', 'report', 'fixed', 'history', 'bad', 'ba
 
 const STATE = D('state.json');
 const MAX_PAGES = 100;     // same rule as the summary job: longer texts stay title-only
-const MAX_FIX_ROUNDS = 2;
+const MAX_FIX_ROUNDS = 1; // one fix round (2026-11-19, cost): what a checker still finds after it goes to review and keeps its old card
 const MAX_TRIES = 3;       // a law handed out this many times for the same step without a valid file is parked as `review` (stuck)
 const BRIEFS = { write: 'BRIEF-writer-v5.md', check: 'BRIEF-checker-v2.md', fix: 'BRIEF-fix-v5.md' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -183,15 +183,20 @@ async function ingest() {
       } else if (L.stage === 'fix') {
         fs.copyFileSync(file, D(`draft/${id}.json`));
         fs.copyFileSync(file, D(`history/${id}.draft${L.round + 1}.json`));
-        Object.assign(L, { stage: 'check', round: L.round + 1, tries: 0, lastWords: words(sectionsText(j)) });
+        // Cost (2026-11-19): a fix of wording-only problems is not read by a second checker; the script's own checks decide.
+        const [prev] = readJson(D(`report/${id}.r${L.round}.json`));
+        const scriptBlock = lib.votaTuIssues(j, {}, { round: 0, maxRounds: 99 }).filter(x => x.severity !== 'low');
+        if (prev && (L.noRecheck || !lib.needsRecheck(prev)) && !scriptBlock.length) {
+          Object.assign(L, { stage: 'done', status: 'publish', round: L.round + 1, tries: 0, doneOn: today(), lastWords: words(sectionsText(j)), note: 'published after a wording-only fix, no second check' });
+        } else Object.assign(L, { stage: 'check', round: L.round + 1, tries: 0, lastWords: words(sectionsText(j)) });
       } else { // check: the script's issues join the checker's (written into the report, so the fixer sees them), then the verdict
         const draft = JSON.parse(fs.readFileSync(D(`draft/${id}.json`), 'utf8'));
         const own = j.issues.filter(x => x.by !== 'script'); // idempotent: an ingest cut off after this write adds them only once
-        const added = [...lib.budgetIssues(draft, { tier: L.tier, round: L.round }), ...lib.votaTuIssues(draft, j, { round: L.round })].map(x => ({ ...x, by: 'script' }));
+        const added = [...lib.budgetIssues(draft, { tier: L.tier, round: L.round, maxRounds: MAX_FIX_ROUNDS }), ...lib.votaTuIssues(draft, j, { round: L.round, maxRounds: MAX_FIX_ROUNDS })].map(x => ({ ...x, by: 'script' }));
         j.issues = [...own, ...added];
         fs.writeFileSync(file, JSON.stringify(j, null, 1));
         // publish = no high and no medium (a must-cover article left out counts as medium); the checker's own verdict is ignored
-        const v = lib.afterCheck(L.round, j);
+        const v = lib.afterCheck(L.round, j, { maxRounds: MAX_FIX_ROUNDS });
         L.issues = v.issues; L.lastVerdict = j.verdict;
         if (v.status) Object.assign(L, { stage: 'done', status: v.status, tries: 0, doneOn: today() });
         else Object.assign(L, { stage: 'fix', tries: 0 });
@@ -219,6 +224,7 @@ function prompt(stage, ids, st) {
     `\n${stage === 'fix' ? 3 : 2}. the Vota tu rules, which OVERRIDE the briefs above where they differ (read the part for your role): ${ABS(VOTATU_BRIEF)}` +
     `\n\nYou have ${ids.length} law(s) below. Treat EACH as a completely separate job, exactly as the brief describes it for one law: read ALL of its original (for a PDF, every page), do the work, write its file, then move to the next. Carry nothing from one law to the next. ` +
     `Do not read any file that is not listed for the law you are on. Do not count words yourself (a script does). ` +
+    (stage === 'fix' ? `Fix ONLY the issues with severity high or medium; leave every low issue alone, and change nothing else in the explanation. Length is a target, never a reason to cut a rule, condition, number or deadline. ` : '') +
     `Every output file must be valid JSON in exactly the shape the brief gives, including "id". If you cannot finish a law, write NOTHING for it and say so in your reply — never a partial file.\n\n` +
     `Laws:\n${ids.map(id => lawBlock(stage, id, st.laws[id])).join('\n')}\n\n` +
     `Reply with one line per law: id, the path written (or "SKIPPED: reason"). Nothing else.`;
@@ -230,10 +236,12 @@ function next() {
   const batches = [];
   for (const stage of order) {
     const pool = Object.entries(st.laws).filter(([, L]) => !L.status && L.stage === stage).sort((a, b) => a[1].pages - b[1].pages);
-    for (const mode of [false, true]) { // text laws first, then the PDF-mode (glued numbers) laws in small batches
+    const textLeft = Object.values(st.laws).some(L => !L.status && !L.glued);
+    for (const mode of (arg('mixed', '') ? [null] : [false, true])) { // text laws first; PDF-mode laws (glued numbers) only at the END, once no text law is left, in full-size batches so the per-agent cost is shared
+      if (mode === true && textLeft && !arg('mixed', '')) continue;
       let cur = null;
-      for (const [id, L] of pool.filter(([, L]) => !!L.glued === mode)) {
-        const lim = mode ? { p: 30, n: 3 } : { p: maxPages, n: maxLaws };
+      for (const [id, L] of pool.filter(([, L]) => mode === null || !!L.glued === mode)) {
+        const lim = { p: maxPages, n: maxLaws };
         if (!cur || cur.pages + L.pages > lim.p || cur.ids.length >= lim.n) { if (batches.length + (cur ? 1 : 0) >= count && cur) { cur = null; break; } cur = { stage, mode, ids: [], pages: 0 }; batches.push(cur); }
         if (batches.length > count) break;
         cur.ids.push(id); cur.pages += L.pages;

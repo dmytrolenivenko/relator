@@ -1,0 +1,18 @@
+{
+ "id": "356405",
+ "tituloSimples": "Alargar a tarifa social de eletricidade quando for declarada crise energética",
+ "cardText": "O limite de rendimento anual da tarifa social de eletricidade subiria de 6 272,64 € para 12 880 € e o desconto aumentaria 10 pontos percentuais, se fosse declarada crise energética.",
+ "hoje": "A tarifa social é um desconto na fatura de eletricidade para famílias de baixos rendimentos. Segundo o texto, abrange rendimentos até 6 272,64 € por ano, com desconto de cerca de 33,8 % sobre as tarifas transitórias de venda, na componente de acesso às redes (o uso das redes elétricas).",
+ "oQueMudaria": [
+  "Se a ERSE (o regulador) atestar, dois meses seguidos, um aumento de 10 % ou mais no preço médio mensal da eletricidade no mercado grossista ibérico (MIBEL), face à média dos 12 meses anteriores, «é declarada» crise energética. A declaração é do Governo, por resolução do Conselho de Ministros; o texto não diz se é automática.",
+  "Declarada a crise, o desconto subiria 10 pontos percentuais, até 50 % sobre a tarifa de acesso às redes em «baixa tensão normal». O despacho do Governo com a percentagem seria publicado em 15 dias após a declaração.",
+  "Na crise, teria direito o cliente cujo agregado tenha rendimento anual até 12 880,00 €, mais 50 % por cada pessoa do agregado sem rendimento, incluindo o próprio, até 10. O texto não diz sobre que valor incide esse 50 %.",
+  "Os custos adicionais recairiam sobre os titulares de centros eletroprodutores (quem tem centrais de eletricidade), conforme a potência instalada. Não poderiam passar aos comercializadores (quem vende eletricidade) nem aos consumidores finais."
+ ],
+ "quemSeriaAfetado": "Os clientes de agregados abaixo dos novos limites, e os titulares de centros eletroprodutores.",
+ "porque": "Quem propõe diz que uma crise energética pesa mais nas famílias de menores rendimentos e que o limite atual exclui quase todos os que ganham o salário mínimo.",
+ "quando": "No primeiro dia do mês seguinte ao da publicação. A resolução teria efeitos imediatos. O texto não diz quanto dura a crise.",
+ "naPratica": "Duas pessoas vivem sozinhas, com rendimento anual assumido de 10 000 € e de 15 000 €.\nHoje: o limite é 6 272,64 €; nenhuma o cumpre.\nCom crise declarada: o limite seria 12 880,00 €; só a de 10 000 € o cumpriria.\nDiferença: só a de 10 000 € passaria a cumpri-lo.",
+ "sha256": "51c25b0931caea3a72f07d79d5dd6b2db84268b47018b5af2894c89fdab170c7",
+ "doneOn": "2026-11-19"
+}
