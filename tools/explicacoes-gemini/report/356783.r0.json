@@ -1,0 +1,25 @@
+{
+ "id": "356783",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "absent from text",
+   "problem": "replace the old section with a simplified example",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendações 1 a 6)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "All recommendations are addressed in oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurate summary of the resolution points.",
+  "Clear identification of affected groups."
+ ]
+}

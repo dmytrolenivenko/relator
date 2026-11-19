@@ -1,0 +1,39 @@
+{
+ "id": "356770",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "naPratica",
+   "quote": "absent",
+   "problem": "replace the old section with a simplified example",
+   "evidence": "absent from text",
+   "severity": "medium"
+  },
+  {
+   "section": "quando",
+   "quote": "recomendaçâo à Assembleia da República para que esta recomende ao Governo",
+   "problem": "Inaccurate description: the text is a resolution recommending directly to the Government, not a recommendation for AR to recommend.",
+   "evidence": "Projeto de Resolução nº 975/XVII/1ª Recomenda ao Governo a criação...",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Exposição de Motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Motivations and context reflected in 'hoje' and 'porque'."
+  },
+  {
+   "article": "Resolução - Pontos 1 a 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All four operative points about the SUB in Coruche are covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Clear and accessible language in the simple title and card text.",
+  "Accurately reflects the four operational points of the recommendation."
+ ],
+ "plainLanguage": []
+}

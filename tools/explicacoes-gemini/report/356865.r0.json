@@ -1,0 +1,30 @@
+{
+ "id": "356865",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Resolução - 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first item of oQueMudaria."
+  },
+  {
+   "article": "Resolução - 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second item of oQueMudaria."
+  },
+  {
+   "article": "Resolução - 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third item of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Faithful summary of the recommendation on human trafficking resources.",
+  "Precise figures from the text included in 'hoje'.",
+  "Practical example fits the text well."
+ ]
+}

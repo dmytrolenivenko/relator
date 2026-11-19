@@ -1,0 +1,18 @@
+{
+ "id": "357093",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º e Artigo 2.º",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Ambos os pontos da recomendação (criação do museu e estudo de localização, financiamento e calendarização) aparecem integralmente em oQueMudaria."
+  }
+ ],
+ "good": [
+  "Boa síntese de um projeto de resolução sobre património cultural.",
+  "Exemplos práticos alinhados com o texto.",
+  "Neutralidade e rigor mantidos."
+ ]
+}
