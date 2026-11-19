@@ -62,18 +62,18 @@ test('rounds: a theme the file does not know gives nothing, and no picks give no
   assert.deepEqual(M.roundsOf(def, [], units, progOf, 1), []);
 });
 
-test('saidOf: signed quotes over the quotes shown; silence is not measured', () => {
+test('choiceOf: ★ gives 2, ✕ gives 0, the rest 1 of 2; silence is not measured; a topic counts once starred', () => {
   const rs = M.roundsOf(def, ['habitacao', 'saude'], units, progOf, 3, 2);
-  const signed = new Set([rs[0].quotes.PS.id, rs[1].quotes.PS.id, rs[0].quotes.AD.id]);
-  const r = M.saidOf(rs, signed, units);
-  assert.deepEqual([r.PS.s, r.PS.m, r.PS.pct], [2, 2, 100]);
-  assert.equal(r.AD.s, 1);
+  const picks = { [rs[0].topic.id]: { star: rs[0].quotes.PS.id, veto: rs[0].quotes.AD.id }, [rs[1].topic.id]: { star: rs[1].quotes.PS.id } };
+  const r = M.choiceOf(rs, picks, units);
+  assert.deepEqual([r.PS.s, r.PS.m, r.PS.pct], [4, 4, 100]);
+  assert.deepEqual([r.AD.s, r.AD.m], [1, 4], 'AD: crossed once (0), left alone once (1)');
   assert.equal(r.JPP.pct, null, 'JPP has no quotes, so it is not measured');
   assert.equal(r.JPP.m, 0);
-  const none = M.saidOf(rs, new Set(), units);
-  assert.equal(none.PS.pct, 0);
-  const early = M.saidOf(rs, signed, units, 1);
-  assert.equal(early.PS.m, 1, 'only the rounds played so far count');
+  const none = M.choiceOf(rs, {}, units);
+  assert.equal(none.PS.pct, null, 'nothing starred yet: nothing measured');
+  const half = M.choiceOf(rs, { [rs[1].topic.id]: { veto: rs[1].quotes.PS.id } }, units);
+  assert.equal(half.PS.m, 0, 'a cross without a star does not count yet');
 });
 
 test('combineAll: three parts weigh the same, a part not measured is left out, nothing measured is no score', () => {

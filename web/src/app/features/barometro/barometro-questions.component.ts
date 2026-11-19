@@ -93,16 +93,17 @@ export class BarometroQuestionsComponent {
   /** The page's filters: a subject chip (?assunto=) and the search; empty = every figure. */
   readonly topic = input('');
   readonly query = input('');
+  readonly scope = input('');
   /** The figure opened in place, from the address (?figura=b2). */
   readonly figure = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map(p => p.get('figura'))), { initialValue: null });
 
-  readonly split = computed(() => figureRows(this.file(), { topic: this.topic(), query: this.query() }));
+  readonly split = computed(() => figureRows(this.file(), { topic: this.topic(), query: this.query(), scope: this.scope() }));
 
   /** The fold: opened by its button, by a filter, or by a folded figure in the address. */
   private readonly picked = signal(false);
   readonly restOpen = computed(() => {
     const s = this.split(), fig = this.figure();
-    return this.picked() || !!this.topic() || !!this.query().trim() || s.rest.some(f => f.slug === fig);
+    return this.picked() || !!this.topic() || !!this.scope() || !!this.query().trim() || s.rest.some(f => f.slug === fig);
   });
   toggleRest(): void {
     if (!this.restOpen()) { this.picked.set(true); return; }
@@ -128,7 +129,7 @@ export type FigureRow = (typeof FIGURES)[number] & { h: Headline | null };
  * The figures the filters leave: the strong ones in STRONG's order, the rest as one list in page order (FIGURES), and how many in
  * all (the page's count line).
  */
-export function figureRows(f: BarometroFile, x: { topic?: string; query?: string }) {
+export function figureRows(f: BarometroFile, x: { topic?: string; query?: string; scope?: string }) {
   const words = fold(x.query ?? '').split(' ').filter(Boolean), topic = TOPICS.find(t => t.key === x.topic);
   const row = (id: FigureId): FigureRow | null => {
     if (!hasFigure(f, id) || (topic && !topic.ids.includes(id))) return null;
@@ -136,7 +137,7 @@ export function figureRows(f: BarometroFile, x: { topic?: string; query?: string
     const hay = fold([y.name, y.about, h?.short ?? '', h?.text ?? ''].join(' '));
     return words.every(w => hay.includes(w)) ? { ...y, h } : null;
   };
-  const strong = STRONG.map(row).filter((r): r is FigureRow => !!r);
-  const rest = FIGURES.map(y => y.id).filter(id => !STRONG.includes(id)).map(row).filter((r): r is FigureRow => !!r);
+  const strong = x.scope === 'outros' ? [] : STRONG.map(row).filter((r): r is FigureRow => !!r);
+  const rest = x.scope === 'fortes' ? [] : FIGURES.map(y => y.id).filter(id => !STRONG.includes(id)).map(row).filter((r): r is FigureRow => !!r);
   return { strong, rest, restCount: rest.length, total: strong.length + rest.length };
 }

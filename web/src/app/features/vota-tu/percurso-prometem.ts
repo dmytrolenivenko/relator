@@ -1,7 +1,7 @@
 /*
  * «O que prometem», act 2 of «O teu percurso» (docs/ToDo/plano-percurso-8.md), and the topic picking of act 1 that feeds it: the reader
  * picks up to four topics, and for each one every candidacy's programme says one thing, word for word with its page, with the party
- * hidden; the reader taps the ones they would sign.
+ * hidden; the reader stars the one they would sign first and may cross the one they would never sign (choiceOf).
  * Pure functions, no DOM and no clock; types only (tools/test/lib/ts.mjs). The data is web/public/programas/defendem.json.
  * Silence is never a position: a candidacy with nothing on a topic shows an empty bubble and is not measured on it.
  */
@@ -17,6 +17,8 @@ export interface Round { topic: DefTopic; theme: string; quotes: Record<string, 
 
 /** How many topics the reader picks (and the act plays), and how many candidacies must have something to say on one for it to be played at all. */
 export const N_ROUNDS = 4, MIN_SPEAKERS = 4;
+/** With fewer candidacies in play a topic needs fewer speakers: one fewer than are playing, between 2 and MIN_SPEAKERS (3 play → 2, 5 → 4, 9 → 4). */
+export const minSpeakersFor = (n: number): number => Math.max(2, Math.min(MIN_SPEAKERS, n - 1));
 
 const FIRST_WORDS = /^(Estes|Estas|Esta medida|Os mesmos|Para isso|Neste sentido)/;
 /** A quote that stands alone: one whole sentence of 9 to 24 words, no PDF hyphen, no link, not leaning on the paragraph before it. */
@@ -70,12 +72,12 @@ export const themePicksOf = (picked: readonly string[], themeOf: (topic: string)
   [...new Set(picked.map(themeOf).filter((x): x is string => !!x))];
 
 /** The rounds of the act for the topics the reader picked, in that order; a topic with too few candidacies to quote is left out. */
-export function roundsOfTopics(def: DefFile, picked: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number): Round[] {
+export function roundsOfTopics(def: DefFile, picked: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number, min = MIN_SPEAKERS): Round[] {
   const { roundOf } = table(def, units, programmeOf, seed);
   return picked.flatMap(id => {
     const th = def.themes.find(x => x.topics.some(t => t.id === id));
     const r = th ? roundOf(th.topics.find(t => t.id === id)!, th.key) : null;
-    return r && speakersIn(r) >= MIN_SPEAKERS ? [r] : [];
+    return r && speakersIn(r) >= min ? [r] : [];
   });
 }
 
@@ -83,11 +85,11 @@ export function roundsOfTopics(def: DefFile, picked: readonly string[], units: r
  * The rounds when the reader picked whole themes: `subs` are the programme themes, the first pick first; topics are dealt
  * round-robin over them, each theme's best covered topic first.
  */
-export function roundsOf(def: DefFile, subs: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number, n = N_ROUNDS): Round[] {
+export function roundsOf(def: DefFile, subs: readonly string[], units: readonly string[], programmeOf: (u: string) => string | null, seed: number, n = N_ROUNDS, min = MIN_SPEAKERS): Round[] {
   const { roundOf } = table(def, units, programmeOf, seed);
   const queues = subs.map(s => {
     const th = def.themes.find(t => t.key === s);
-    return th ? th.topics.map(t => roundOf(t, th.key)).filter(r => speakersIn(r) >= MIN_SPEAKERS).sort((x, y) => speakersIn(y) - speakersIn(x) || x.topic.id.localeCompare(y.topic.id)) : [];
+    return th ? th.topics.map(t => roundOf(t, th.key)).filter(r => speakersIn(r) >= min).sort((x, y) => speakersIn(y) - speakersIn(x) || x.topic.id.localeCompare(y.topic.id)) : [];
   });
   const out: Round[] = [];
   for (let k = 0; out.length < n && queues.some(q => q.length > k); k++) {
@@ -106,6 +108,28 @@ export function saidOf(rounds: readonly Round[], signed: ReadonlySet<string>, un
     const q = round.quotes[u];
     if (!q) continue;
     r[u].m++; if (signed.has(q.id)) r[u].s++;
+  }
+  for (const u of units) r[u].pct = r[u].m ? Math.round(100 * r[u].s / r[u].m) : null;
+  return r;
+}/** What the reader chose on one topic: the quote they would sign first (★) and, optionally, the one they would never sign (✕). By quote id. */
+export interface Pick2 { star?: string; veto?: string }
+
+/**
+ * «O que prometem», scored as a choice, not a tick list: on each topic every quote shown is worth 2 points to its candidacy; the one the
+ * reader would sign first (★) gets 2, the one they would never sign (✕) gets 0, every other 1 (no opinion either way). Forced choices
+ * separate the parties even when every quote is something nobody opposes. A candidacy with no quote on a topic is not measured on it
+ * (m does not grow), so it is never pulled down for what its programme does not say. A topic counts once the reader has starred on it.
+ */
+export function choiceOf(rounds: readonly Round[], picks: Readonly<Record<string, Pick2>>, units: readonly string[]): Record<string, Share> {
+  const r: Record<string, Share> = Object.fromEntries(units.map(u => [u, { s: 0, m: 0, pct: null }]));
+  for (const round of rounds) {
+    const p = picks[round.topic.id];
+    if (!p?.star) continue;
+    for (const u of units) {
+      const q = round.quotes[u];
+      if (!q) continue;
+      r[u].m += 2; r[u].s += q.id === p.star ? 2 : q.id === p.veto ? 0 : 1;
+    }
   }
   for (const u of units) r[u].pct = r[u].m ? Math.round(100 * r[u].s / r[u].m) : null;
   return r;

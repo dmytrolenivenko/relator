@@ -28,7 +28,7 @@ interface Item { id: string; t: string; m: string; pic: string; href?: string }
       <div class="vm" role="dialog" aria-label="Vota tu" [id]="'vota-tu-menu-' + mode()">
         <a class="vm-route" routerLink="/vota-tu" (click)="go($event, 'percurso')">
           <span class="n" aria-hidden="true">15 min</span>
-          <span class="t"><b>O teu percurso</b><span>Do que te preocupa até aos partidos que votaram como tu</span></span>
+          <span class="t"><b>O teu percurso</b><span>Do que te preocupa até ao partido que diz, faz e vota como tu</span></span>
         </a>
         <div class="vm-tiles">
           @for (g of items; track g.id) {

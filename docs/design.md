@@ -428,7 +428,7 @@ addresses light which screen).
 | **Acompanhar** (branch) | `/acompanhar` | the three sections below · Temas · Seguidos |
 | Parlamento | `/parlamento` | Partidos · Deputados · Votações · Iniciativas |
 | Finanças | `/financas` | Orçamento · Contratos · Entidades · Concorrência · Oportunidades (+ Seguidos, a link beside the strip) |
-| Influência | `/influencia` | Leis · Em discussão · Audições · Registo UE · Lei do lobby |
+| Influência | `/influencia` | Leis publicadas · Em discussão · Audições · Registo UE · Lei do lobby |
 | Vota tu | `/vota-tu` | the three doors: Decidir (the journey), Perceber, Jogar (§13.1) |
 | **Temas** | `/temas` | one page per theme (`/tema/:key`), whose nine screens are the existing screens filtered by it (§6.6) |
 
@@ -534,7 +534,11 @@ stay **cards only**.
 2. `vp-fin-counts`: two or three key numbers (`.strip.counts`): number + (i) + a few-word label.
 3. **One chart**. Its form is the screen's own, its "how to read" sits behind *Como ler* ⓘ, and the filters that change it sit
    inside the chart section.
-4. The sticky `.filter-bar`: search · narrowing · order · Limpar.
+4. The `.filter-bar`, **the standard filter panel** (Votações' look since 19 Nov 2026), always in this order:
+   search · `<p class="group-label">` + its filters (each **with its name over it**; one group per thing filtered: «A lei»,
+   «O contrato», «Quem e sobre quê», «Quando»…) · `.fb-foot` (on a computer it is `display: contents`: the order is one more cell of the field grid, Limpar a line above the count; on a phone Limpar + order sit in the sheet. The order: one `.order`
+   button «Mais recentes primeiro» on a dated list, a select «Ordenar por» when there are more orders; «Agrupar por» there too) ·
+   the `.hits` count, **inside the bar** after `</vp-filter-sheet>`, under a rule. Phones: search + «Filtros», the count under them.
 5. `.hits` ("**N** de M" and what narrowed them).
 6. Rows that open in place (name + `.caret`; a name that leads to a page ends in `›`).
 7. `details.fold` for what only some readers want.
@@ -705,7 +709,7 @@ columns: the column's square and its word (A favor · Abstenção · Contra), ea
 | `.hub-card` | a landing card | The whole card is the link. On hover it lifts 2px, the ring appears, the arrow moves and the chart darkens. If its bars are links, the card is a `div` with the name stretched over it. |
 | `details.fold` | what only some readers want | one quiet bar (17px, green, `›` that turns); on a phone, a full-width disclosure row between hairlines |
 | `.hub-also` | a link from one section or screen to the next | one line on `--band` |
-| `.filter-bar` | a list's filters, **sticky under the header** while the list scrolls | search grows; selects up to 220px; `.reset` (Limpar) is the one filled button |
+| `.filter-bar` | a list's filters, the standard panel (as Votações): on a computer a `.panel` box, on a phone the row search + «Filtros» **pinned under the header** while the list scrolls, the count under it scrolling away (the computer panel is not pinned: too tall) | search on its own row; `.group-label` rows; filters in a 4-column grid (2 under 860px), each with its visible name (the `<span class="sr-only">` inside a filter's `<label>` shows there); `.fb-foot` last row (`.reset` link left, `.order` button or «Ordenar por» right); `.hits` inside, under a rule |
 
 ### 7.7 Text that is too long
 
@@ -840,7 +844,7 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
    cards inside the band lose their card look.
 4. **Folds are disclosure rows:** full width between two hairlines. An open one is tinted.
 5. **Filters are a sheet.** The `.filter-bar` shows only the search field and a "Filtros" button, with a green count of how many
-   filters are on.
+   filters are on, and the list's count on the line under them. The row stays pinned under the header; the count scrolls with the list.
    - The button opens a **bottom sheet** over a dimmed page (rgba ink .38), with every control full width (48px), a grab handle
      and **"Feito"**.
    - A choice applies at once (`vp-filter-sheet`).
@@ -900,7 +904,7 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
   Iniciativas) is `role="status"` (polite live region), so a filter that changes the number is announced once. Only that part is live,
   never the buttons beside it.
 - **A phone filter sheet takes focus.** On open, focus moves to «Feito»; on close (Feito, Escape, outside tap, Back) it returns to
-  «Filtros». `vp-filter-sheet` does it and traps Tab; Votações and Iniciativas draw their own sheet and call `sheetFocus()`
+  «Filtros». `vp-filter-sheet` does it and traps Tab; Votações and Iniciativas draw their own sheet and call `sheetFocus()` (every other list, Deputados and a deputy's lists included since 19 Nov 2026, uses the standard `.filter-bar` + `vp-filter-sheet`)
   (`shared/sheet-focus.ts`). Closed, the sheet is `display: none`, so nothing in it can be focused.
 - **Lists are `ol`/`ul` with `li`**; a data table has `th scope` on every header cell (`col` for a column, `row` for a row name);
   an icon-only control has a pt-PT `aria-label` (the row chevron says «Abrir: …» / «Fechar: …» and carries `aria-expanded` + `aria-controls`).

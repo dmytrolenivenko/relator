@@ -147,6 +147,7 @@ import { SwitchComponent } from '../../shared/switch.component';
           <label class="search"><span class="sr-only">Procurar lei ou entidade</span>
             <input type="search" autocomplete="off" [placeholder]="phone() ? 'Procurar lei ou entidade' : 'Procurar lei ou entidade ouvida — ex.: habitação, Ordem dos Advogados'" [value]="q()" (input)="go({ q: $any($event.target).value.trim() || null, abrir: null })">
           </label>
+          @if (mode() === 'discussao' || !themeFixed()) { <p class="group-label">A lei</p> }
           @if (mode() === 'discussao') {
             <label><span class="sr-only">Fase</span>
               <select (change)="go({ fase: $any($event.target).value || null, abrir: null })">
@@ -155,17 +156,58 @@ import { SwitchComponent } from '../../shared/switch.component';
               </select>
             </label>
           }
+          <label><span class="sr-only">Tipo de iniciativa</span>
+            <select (change)="go({ tipo: $any($event.target).value || null, abrir: null })">
+              <option value="" [selected]="!kind()">Todos os tipos</option>
+              @for (k of kinds(); track k.value) { <option [value]="k.value" [selected]="kind() === k.value">{{ k.value }} ({{ k.count }})</option> }
+            </select>
+          </label>
+          @if (authors().length) {
+            <label><span class="sr-only">Autor</span>
+              <select (change)="go({ autor: $any($event.target).value || null, abrir: null })">
+                <option value="" [selected]="!author()">Todos os autores</option>
+                @for (a of authors(); track a.value) { <option [value]="a.value" [selected]="author() === a.value">{{ a.value }} ({{ a.count }})</option> }
+              </select>
+            </label>
+          }
+          @if (committees().length) {
+            <label><span class="sr-only">Comissão</span>
+              <select (change)="go({ com: $any($event.target).value || null, abrir: null })">
+                <option value="" [selected]="!committee()">Todas as comissões</option>
+                @for (c of committees(); track c.value) { <option [value]="c.value" [selected]="committee() === c.value">{{ c.value }} ({{ c.count }})</option> }
+              </select>
+            </label>
+          }
+          <label><span class="sr-only">Consulta pública</span>
+            <select (change)="go({ consulta: $any($event.target).value || null, abrir: null })">
+              <option value="" [selected]="!consult()">Com ou sem consulta pública</option>
+              <option value="com" [selected]="consult() === 'com'">Com consulta pública</option>
+              <option value="sem" [selected]="consult() === 'sem'">Sem consulta pública</option>
+            </select>
+          </label>
+          <label><span class="sr-only">Ano</span>
+            <select (change)="go({ ano: $any($event.target).value || null, abrir: null })">
+              <option value="" [selected]="!year()">Todos os anos</option>
+              @for (y of years(); track y.value) { <option [value]="y.value" [selected]="year() === y.value">{{ y.value }} ({{ y.count }})</option> }
+            </select>
+          </label>
           @if (!themeFixed()) {
             <div class="theme-field"><span class="theme-label sr-only">Tema</span>
               <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" [extras]="themeExtras()" [extraValue]="otherOnly() ? OTHER : null"
                              (themeChange)="setTheme($event)" (extra)="setOther()" />
             </div>
           }
-          @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-        </vp-filter-sheet></div>
+          <div class="fb-foot">
+            @if (filtered() || oldest()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+            @if (canOrder()) {
+              <button type="button" class="order" (click)="go({ ordem: oldest() ? null : 'antigas', abrir: null })">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button>
+            }
+          </div>
+        </vp-filter-sheet>
+          <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? m().one : m().many }}@if (filtered()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" /> · {{ orderLabel().toLowerCase() }}@if (other(); as o) { · <a [routerLink]="o.link" [queryParams]="otherQuery()">+{{ nf(o.n) }} em {{ o.label }} ›</a> }</p>
+        </div>
 
         <section class="sec" aria-label="Lista das leis">
-          <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? m().one : m().many }}@if (filtered()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" /> · {{ orderLabel().toLowerCase() }}@if (other(); as o) { · <a [routerLink]="o.link" [queryParams]="otherQuery()">+{{ nf(o.n) }} em {{ o.label }} ›</a> }</p>
           <div class="ltab">
             @if (listed().length) {
               <ol class="lrows">
@@ -220,7 +262,7 @@ export class LeisComponent {
 
   private readonly params = toSignal(this.route.queryParamMap.pipe(map(p => ({
     ver: (p.get('ver') ?? '') as Scope, q: p.get('q') ?? '', comissao: p.get('comissao') ?? '', fase: p.get('fase') ?? '',
-    ordem: p.get('ordem') ?? '', abrir: p.get('abrir'), tema: p.get('tema') ?? '', sub: p.get('sub')
+    ordem: p.get('ordem') ?? '', tipo: p.get('tipo') ?? '', com: p.get('com') ?? '', consulta: p.get('consulta') ?? '', autor: p.get('autor') ?? '', ano: p.get('ano') ?? '', abrir: p.get('abrir'), tema: p.get('tema') ?? '', sub: p.get('sub')
   }))), { requireSync: true });
   /** /tema/:key/leis: the theme's key from the path (null anywhere else). */
   private readonly pathKey = toSignal(this.route.paramMap.pipe(map(p => p.get('key'))), { requireSync: true });
@@ -244,6 +286,18 @@ export class LeisComponent {
     return !themeFilterOn(f) || l.committees.some(c => matchesCommitteeName(c, f));
   }
   readonly phase = computed(() => this.params().fase);
+  /** More filters: the kind of initiative («Projeto de Lei»), its author, the year of its newest record (published, in Leis). */
+  readonly kind = computed(() => this.params().tipo);
+  readonly author = computed(() => this.params().autor);
+  readonly year = computed(() => this.params().ano);
+  readonly committee = computed(() => this.params().com);
+  readonly consult = computed(() => this.params().consulta);
+  readonly committees = computed(() => counted(this.scoped().flatMap(l => l.committees)));
+  private kindOf(l: Law): string { return l.kind.replace(/\s+\d+\/.*$/, ''); }
+  private yearOf(l: Law): string { return ((this.mode() === 'vigor' ? l.stage?.date ?? l.last : l.last) ?? '').slice(0, 4); }
+  readonly kinds = computed(() => counted(this.scoped().map(l => this.kindOf(l))));
+  readonly authors = computed(() => counted(this.scoped().flatMap(l => l.authors)));
+  readonly years = computed(() => counted(this.scoped().map(l => this.yearOf(l))).sort((a, b) => b.value.localeCompare(a.value)));
   readonly opened = computed(() => this.params().abrir);
 
   /** Every law of the file; this card's laws; the chosen button's laws. */
@@ -271,17 +325,28 @@ export class LeisComponent {
   readonly themeExtras = computed(() => [{ key: OTHER, label: 'Outras comissões', count: this.themeCounts().get(OTHER) ?? 0 }]);
   /** Out of how many: the card's laws, or the theme's when the path fixes it (then the theme is not a filter to clear). */
   readonly total = computed(() => this.themeFixed() ? this.laws().length : this.cardLaws().length);
-  readonly filtered = computed(() => !!(this.q() || this.phase() || this.scope()
+  readonly filtered = computed(() => !!(this.q() || this.phase() || this.kind() || this.author() || this.year() || this.committee() || this.consult() || this.scope()
     || (!this.themeFixed() && (themeFilterOn(this.themeF()) || this.otherOnly()))));
-  readonly orderLabel = computed(() => this.mode() === 'vigor' ? 'Publicadas mais recentes' : this.scope() === 'consulta' ? 'A fechar primeiro' : 'Registo mais recente');
+  /** ?ordem=antigas: the oldest first (Votações' «Mais antigas primeiro»); dates only, never how often (rule 9). Not under Consulta aberta. */
+  readonly oldest = computed(() => this.params().ordem === 'antigas');
+  readonly canOrder = computed(() => this.scope() !== 'consulta');
+  readonly orderLabel = computed(() => this.scope() === 'consulta' ? 'A fechar primeiro'
+    : this.mode() === 'vigor' ? (this.oldest() ? 'Publicadas mais antigas' : 'Publicadas mais recentes')
+    : (this.oldest() ? 'Registo mais antigo' : 'Registo mais recente'));
   readonly themeRule = THEME_RULE;
   readonly listed = computed(() => {
     const q = fold(this.q()), p = this.phase();
-    const rows = this.scoped().filter(l => (!q || l.hay.includes(q)) && (!p || l.stage?.label === p));
-    if (this.mode() === 'vigor') return [...rows].sort((a, b) => (b.stage?.date ?? '').localeCompare(a.stage?.date ?? '') || a.id.localeCompare(b.id));
+    const k = this.kind(), a = this.author(), y = this.year();
+    const rows = this.scoped().filter(l => (!q || l.hay.includes(q)) && (!p || l.stage?.label === p)
+      && (!k || this.kindOf(l) === k) && (!a || l.authors.includes(a)) && (!y || this.yearOf(l) === y)
+      && (!this.committee() || l.committees.includes(this.committee())) && (!this.consult() || (this.consult() === 'com') === !!l.consultation));
     // Open to everyone: the one closing first leads.
     if (this.scope() === 'consulta') return [...rows].sort((a, b) => (a.consultation?.to ?? '').localeCompare(b.consultation?.to ?? ''));
-    return rows;
+    // Leis: by the date published; Em discussão: by its newest record (lawsOf already gives them newest first).
+    const sorted = this.mode() === 'vigor'
+      ? [...rows].sort((a, b) => (b.stage?.date ?? '').localeCompare(a.stage?.date ?? '') || a.id.localeCompare(b.id))
+      : rows;
+    return this.oldest() ? [...sorted].reverse() : sorted;
   });
 
   /** A search that also matches laws of the other card: how many, and the way there. */
@@ -411,11 +476,11 @@ export class LeisComponent {
   });
 
   go(q: Record<string, string | null>): void {
-    if ('q' in q || 'tema' in q || 'sub' in q || 'ver' in q || 'fase' in q) this.limit.set(FIRST);
+    if ('q' in q || 'tema' in q || 'sub' in q || 'ver' in q || 'fase' in q || 'tipo' in q || 'autor' in q || 'ano' in q || 'com' in q || 'consulta' in q) this.limit.set(FIRST);
     if ('ver' in q) this.peek.set(null);
     void this.router.navigate([], { relativeTo: this.route, queryParams: q, queryParamsHandling: 'merge', replaceUrl: true });
   }
-  clear(): void { this.go({ ver: null, q: null, tema: null, sub: null, comissao: null, fase: null, ordem: null, abrir: null }); }
+  clear(): void { this.go({ ver: null, q: null, tema: null, sub: null, comissao: null, fase: null, tipo: null, autor: null, ano: null, com: null, consulta: null, ordem: null, abrir: null }); }
 
   setTheme(f: ThemeFilter): void { this.go({ ...themeQuery(f, this.themeFixed()), comissao: null, abrir: null }); }
   setOther(): void { this.go({ tema: OTHER, sub: null, comissao: null, abrir: null }); }

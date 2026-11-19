@@ -1,5 +1,5 @@
 /*
- * «O teu percurso», the new rules as pure functions (Máscaras Fora plan §9): the nine duels of act 2, the result with its two
+ * «O teu percurso», the new rules as pure functions (Máscaras Fora plan §9, plano-percurso-9): the bills of act 3, the field, the result with its two
  * truths (§9.4), «Frente a frente» and the save that lets a journey resume (§9.8). No DOM, no clock of its own: the caller passes
  * `now`. Imports types only (tools/test/lib/ts.mjs); tools/test/vota-tu-percurso-rules.test.mjs pins each rule.
  */
@@ -7,8 +7,10 @@ import type { Law } from './vota-tu-data';
 import type { Candidatura } from './candidaturas';
 import type { Score } from './vota-tu-types';
 
-/** How many duels act 2 deals, and the gap in points (on the map) under which two candidacies are «too close to call». */
-export const N_BILL_DUELS = 9, CLOSE_POINTS = 5, N_FRENTE = 4;
+/** The gap in points (on the map) under which two candidacies are «too close to call», and how many laws «Frente a frente» deals. */
+export const CLOSE_POINTS = 5, N_FRENTE = 4;
+/** The fewest and most candidacies the reader can choose to play with (all of them is the other choice), and the most bills act 3 deals. */
+export const MIN_FIELD = 3, MAX_FIELD = 5;
 
 /** mulberry32: a small seeded generator, so a journey can be replayed and tested. */
 function rng(seed: number): () => number {
@@ -21,51 +23,38 @@ function shuffle<T>(xs: readonly T[], r: () => number): T[] {
   return a;
 }
 
-/** Who meets whom: the codes in a seeded ring, each facing the next one, so every code is in exactly two pairings against two different codes (nine candidacies, nine pairings). */
-export function ringPairs(codes: readonly string[], seed: number): [string, string][] {
-  const r = rng(seed), ring = shuffle(codes, r), n = ring.length;
-  if (n < 2) return [];
-  const out: [string, string][] = n === 2 ? [[ring[0], ring[1]]] : ring.map((c, i) => [c, ring[(i + 1) % n]] as [string, string]);
-  return shuffle(out, r);
-}
+/** How many of its own bills each candidacy shows in act 3: more when fewer play, so every one is measured on more than one bill (3 → 3, 4–5 → 2, more → 1). */
+export const billsPerCand = (n: number): number => n <= 3 ? 3 : n <= 5 ? 2 : 1;
+/** How many go to the dossier after the red lines: three, or one fewer than are playing when only three play (so the lines always take someone out). */
+export const finalistsFor = (n: number): number => Math.max(1, n <= 3 ? n - 1 : 3);
 
-/** One duel of act 2: two bills of two different candidacies; `other` = at least one is from outside the reader's themes («Outro tema»). */
-export interface BillDuel { a: Law; b: Law; ca: string; cb: string; other: boolean }
+/** One bill of act 3 and the candidacy that wrote it (the Government's bills belong to the candidacy that forms it). */
+export interface Bill { law: Law; c: string }
 
 const newest = (x: Law, y: Law): number => y.date.localeCompare(x.date) || y.id.localeCompare(x.id);
 
 /**
- * The nine duels of act 2. Nine candidacies, nine duels, each candidacy in exactly two against two different opponents. Each side is
- * a bill its candidacy wrote (`owner` says whose a law is, or null), never used twice, at most one that became law per candidacy;
- * the same sub-theme when it can be, then the reader's themes (`first` before `mine`), then any theme (`other`). A candidacy with no
- * bill at all sits out: its duels are dropped and it «não perde por isso». Which side is on the left is a coin toss.
+ * Act 3 «O que queres»: `per` bills of each candidacy, one at a time, the author hidden. Each is a bill its candidacy wrote (`owner` says
+ * whose a law is, or null), never twice, at most one that became law per candidacy (so the stamps vary); the reader's first theme
+ * (`first`) before the other picked ones (`mine`) before any theme, newest first, and a theme not yet shown for that candidacy before a
+ * repeat. Dealt in rounds (every candidacy once, then again), each round in a seeded order. A candidacy with no bill simply has fewer.
  */
-export function billDuels(cands: readonly string[], laws: readonly Law[], owner: (l: Law) => string | null, first: (l: Law) => boolean, mine: (l: Law) => boolean, seed: number, n = N_BILL_DUELS): BillDuel[] {
-  const r = rng(seed ^ 0x9E3779B9), used = new Set<string>(), becameLaw = new Set<string>();
-  const rank = (l: Law): number => first(l) ? 0 : mine(l) ? 1 : 2;
+export function billsFor(cands: readonly string[], laws: readonly Law[], owner: (l: Law) => string | null, first: (l: Law) => boolean, mine: (l: Law) => boolean, seed: number, per = billsPerCand(cands.length)): Bill[] {
+  const r = rng(seed ^ 0x9E3779B9), rank = (l: Law): number => first(l) ? 0 : mine(l) ? 1 : 2;
   const pool = new Map<string, Law[]>(cands.map(c => [c, laws.filter(l => owner(l) === c).sort((x, y) => rank(x) - rank(y) || newest(x, y))]));
-  const take = (c: string, like?: Law): Law | null => {
-    const free = (pool.get(c) ?? []).filter(l => !used.has(l.id) && !(l.end === 'publicada' && becameLaw.has(c)));
-    if (!free.length) return null;
-    const best = Math.min(...free.map(rank));
-    const level = free.filter(l => rank(l) === best);
-    return (like && level.find(l => l.theme === like.theme)) || level[0];
-  };
-  const out: BillDuel[] = [];
-  for (const [x, y] of ringPairs(cands, seed)) {
-    if (out.length >= n) break;
-    const a = take(x), b = a ? take(y, a) : take(y);
-    if (!a || !b) continue;
-    for (const [l, c] of [[a, x], [b, y]] as [Law, string][]) { used.add(l.id); if (l.end === 'publicada') becameLaw.add(c); }
-    const flip = r() < 0.5;
-    out.push({ a: flip ? b : a, b: flip ? a : b, ca: flip ? y : x, cb: flip ? x : y, other: rank(a) === 2 || rank(b) === 2 });
+  const taken = new Map<string, Law[]>(cands.map(c => [c, []]));
+  const out: Bill[] = [];
+  for (let round = 0; round < per; round++) {
+    for (const c of shuffle(cands, r)) {
+      const had = taken.get(c)!, lawDone = had.some(l => l.end === 'publicada');
+      const free = (pool.get(c) ?? []).filter(l => !had.includes(l) && !(lawDone && l.end === 'publicada'));
+      if (!free.length) continue;
+      const best = Math.min(...free.map(rank)), level = free.filter(l => rank(l) === best);
+      const pick = level.find(l => !had.some(h => h.theme === l.theme)) ?? level[0];
+      had.push(pick); out.push({ law: pick, c });
+    }
   }
   return out;
-}
-
-/** What a duel's answer says about the bills: the chosen one is «queria» (it gives 1 of 1 to its author), the other «não queria»; «nenhuma» says nothing. */
-export function verdictsOf(d: Pick<BillDuel, 'a' | 'b'>, pick: 'a' | 'b' | 'none'): Record<string, 'y' | 'n'> {
-  return pick === 'none' ? {} : { [pick === 'a' ? d.a.id : d.b.id]: 'y', [pick === 'a' ? d.b.id : d.a.id]: 'n' };
 }
 
 /* ---------- The result: two truths (plan §9.4) ---------- */
@@ -80,7 +69,12 @@ export type Verdict =
   /** Nobody can be measured. */
   | { kind: 'none' };
 
-const key = (sc: Score | undefined): number => !sc || sc.pct === null ? -1 : (sc.s + 1) / (sc.m + 2);
+/**
+ * The one ranking the whole journey uses (map, result, «E se…», Frente a frente): the percentage the map shows, and on equal
+ * percentages the one measured on more points. Never a second, hidden formula: what the reader sees first is first.
+ */
+export const scoreKey = (sc: Score | undefined): number => key(sc);
+const key = (sc: Score | undefined): number => !sc || sc.pct === null ? -1 : sc.pct * 1e6 + Math.min(sc.m, 999_999);
 
 /**
  * The result among those who stayed (always one of them), and what the map says without the lines. `sc` is by candidacy code.
@@ -112,7 +106,7 @@ export function frenteLaws(laws: readonly Law[], groupsOf: (code: string) => str
 
 /* ---------- Save and resume (plan §9.8) ---------- */
 
-export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 3, SAVE_DAYS = 30;
+export const SAVE_KEY = 'relator.votaTu.percurso', SAVE_VERSION = 4, SAVE_DAYS = 30;
 export interface SaveFile<T> { v: number; at: number; P: T }
 
 export const makeSave = <T>(P: T, now: number): string => JSON.stringify({ v: SAVE_VERSION, at: now, P } satisfies SaveFile<T>);

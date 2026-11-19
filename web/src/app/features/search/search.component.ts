@@ -52,7 +52,7 @@ const LAW_LIMIT = 10;
     @if (!q()) {
       <nav class="sugg" aria-label="Ver as listas">
         <a routerLink="/partidos">Partidos</a><a routerLink="/deputados">Deputados</a><a routerLink="/votacoes">Votações</a>
-        <a routerLink="/iniciativas">Iniciativas</a><a routerLink="/entidades">Empresas</a><a routerLink="/leis">Leis</a>
+        <a routerLink="/iniciativas">Iniciativas</a><a routerLink="/entidades">Empresas</a><a routerLink="/leis">Leis publicadas</a>
       </nav>
       <!-- The six themes (docs/design.md §6.2: on a phone, Temas lives here). -->
       <nav class="temas" aria-labelledby="h-temas">

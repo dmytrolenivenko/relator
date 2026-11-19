@@ -1,4 +1,4 @@
-import { Component, DestroyRef, HostListener, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ParliamentTabsComponent } from '../parliament/parliament-tabs.component';
 import { InfoComponent } from '../../core/ui/info.component';
@@ -24,6 +24,7 @@ import { CheckedTagComponent } from '../../core/provenance/checked-tag.component
 import { SourceChipComponent } from '../../core/provenance/source-chip.component';
 import { PickComponent, PickOption } from '../../shared/pick.component';
 import { ThemePickComponent } from '../../shared/theme-pick.component';
+import { FilterSheetComponent } from '../../shared/filter-sheet.component';
 import { LIST_PAGE } from '../../core/site/list-page';
 
 type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number];
@@ -35,7 +36,7 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
 @Component({
   selector: 'vp-deputies',
   standalone: true,
-  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent, ThemePickComponent, AnswersComponent],
+  imports: [ParliamentTabsComponent, InfoComponent, RouterLink, SourceChipComponent, TermComponent, CheckedTagComponent, EndsComponent, DeputyCardComponent, PickComponent, ThemePickComponent, AnswersComponent, FilterSheetComponent],
   template: `
     <section class="intro">
       <vp-parliament-tabs tab="deputados" />
@@ -64,30 +65,22 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     @if (groups().length) {
       <!-- Where a click on "Os mais ativos" lands: the filter bar and the list. -->
       <span id="lista" class="anchor"></span>
-      <!-- Pinned under the site header while the list scrolls. -->
-      <div class="filters" [class.open]="sheetOpen()">
+      <!-- The standard filter panel (docs/design.md, .filter-bar), as Votações: search, «O deputado», Limpar + order, the count. -->
+      <div class="filter-bar"><vp-filter-sheet>
+        <label class="search"><span class="sr-only">Procurar deputado</span>
+          <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Procurar pelo nome" autocomplete="off">
+        </label>
+        <p class="group-label">O deputado</p>
+        <!-- PC: a button per party; phones (in the sheet): the same as a dropdown with the party colours. -->
         <div class="choice parties" role="group" aria-label="Partido">
+          <span class="choice-label">Partido</span>
           <button type="button" [class.on]="!party()" [attr.aria-pressed]="!party()" (click)="party.set('')">Todos</button>
           @for (g of groups(); track g.code) {
             <button type="button" [class.on]="party() === g.code" [attr.aria-pressed]="party() === g.code" (click)="party.set(party() === g.code ? '' : g.code)" [title]="g.name">
               <i [style.background]="color(g.code)"></i>{{ g.code }} <b>{{ g.deputies.length }}</b>
             </button>
           }
-          <!-- Right after the last party, where the eye already is. -->
-          @if (filtered() || sort() !== 'name') { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
         </div>
-        <label class="search"><span class="sr-only">Procurar deputado</span>
-          <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" placeholder="Procurar pelo nome" autocomplete="off">
-        </label>
-        <!-- Phones: the search and one "Filtros" button; the button opens a sheet from the bottom (as vp-filter-sheet) with the rest. -->
-        <button type="button" class="sheet-btn" [attr.aria-expanded]="sheetOpen()" (click)="setSheet(true)">
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="10" cy="17" r="2.2" stroke="currentColor" stroke-width="2" fill="none"/></svg>
-          Filtros@if (sheetCount()) { <b>{{ sheetCount() }}</b> }
-        </button>
-        <div class="sheet-back" (click)="setSheet(false)"></div>
-        <div class="sheet" role="group" aria-label="Filtros">
-        <div class="sheet-head"><b>Filtros</b><button type="button" class="done" (click)="setSheet(false)">Feito</button></div>
-        <!-- PC: a button per party (above); phones: the same in a dropdown. -->
         <vp-pick class="party-pick" label="Partido" [options]="partyOptions()" [value]="party()" (pick)="party.set($event)" />
         <label><span class="sr-only">Círculo eleitoral</span>
           <select [value]="district()" (change)="district.set($any($event.target).value)">
@@ -95,26 +88,42 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
             @for (c of districts(); track c) { <option [value]="c">{{ c }}</option> }
           </select>
         </label>
-        <!-- The site's theme filter, switched off: nothing official links a deputy to a subject (docs/design.md §6.6). -->
-        <div class="theme-field"><span class="theme-label">Tema</span><vp-theme-pick [off]="true" /></div>
-        <!-- Same choice as the column titles of the table: either one sorts it. -->
-        <label><span class="sr-only">Ordenar por</span>
-          <select [value]="sort()" (change)="sort.set($any($event.target).value)">
-            @for (s of sorts; track s.key) { <option [value]="s.key">Ordenar por {{ lower(s.label) }}</option> }
+        <label><span class="sr-only">Situação</span>
+          <select [value]="status()" (change)="status.set($any($event.target).value)">
+            <option value="">Todas as situações</option>
+            @for (x of statuses(); track x) { <option [value]="x">{{ x }}</option> }
           </select>
         </label>
-        @if (filtered() || sort() !== 'name') { <button type="button" class="reset-phone" (click)="clear(); setSheet(false)">Limpar filtros</button> }
+        @if (counts()) {
+          <label><span class="sr-only">Atividade</span>
+            <select [value]="active()" (change)="active.set($any($event.target).value)">
+              <option value="">Qualquer atividade</option>
+              @for (c of statCols; track c.key) { <option [value]="c.key">Com {{ c.label.toLowerCase() }}</option> }
+            </select>
+          </label>
+        }
+        <!-- The site's theme filter, switched off: nothing official links a deputy to a subject (docs/design.md §6.6). -->
+        <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
+        <div class="fb-foot">
+          @if (filtered() || sort() !== 'name') { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+          <!-- Same choice as the column titles of the table: either one sorts it. -->
+          <label><span class="sr-only">Ordenar por</span>
+            <select [value]="sort()" (change)="sort.set($any($event.target).value)">
+              @for (s of sorts; track s.key) { <option [value]="s.key">{{ s.label }}</option> }
+            </select>
+          </label>
         </div>
+      </vp-filter-sheet>
+      <p class="hits" role="status">
+          <b>{{ list().length }}</b> {{ list().length === 1 ? 'deputado' : 'deputados' }}@if (uncountedList().length) {, mais {{ uncountedList().length }} não {{ uncountedList().length === 1 ? 'contado' : 'contados' }}}
+          @if (partyGroup(); as g) {
+            · <a [routerLink]="['/partido', g.slug]">Página do partido ({{ g.code }}) ›</a>
+          }
+          @if (subset(); as sub) { · {{ sub.label }} }
+          @if (hitItems().length) { <vp-src [items]="hitItems()" title="Deputados com estes filtros" /> }
+        </p>
       </div>
 
-      <p class="hits" role="status" [hidden]="!filtered() && sort() === 'name'">
-        <b>{{ list().length }}</b> {{ list().length === 1 ? 'deputado' : 'deputados' }}@if (uncountedList().length) {, mais {{ uncountedList().length }} não {{ uncountedList().length === 1 ? 'contado' : 'contados' }}}
-        @if (partyGroup(); as g) {
-          · <a [routerLink]="['/partido', g.slug]">Página do partido ({{ g.code }}) ›</a>
-        }
-        @if (subset(); as sub) { · {{ sub.label }} }
-        @if (hitItems().length) { <vp-src [items]="hitItems()" title="Deputados com estes filtros" /> }
-      </p>
       @if (subsetMix().length) {
         <!-- The chosen group by party. -->
         <div class="mix" role="img" [attr.aria-label]="'Por partido: ' + mixLabel()">
@@ -204,67 +213,18 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
       .counts .strip-n { font-size: 22px; }
     }
     .note { margin: 0; font-size: 13px; color: var(--muted); }
-    /* The filter bar stays under the site header while the list scrolls. */
     .anchor { display: block; scroll-margin-top: calc(var(--header-h, 0px) + 8px); }
-    .filters { position: sticky; top: var(--header-h, 0px); z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; background: var(--bg, #fff); border-bottom: 1px solid var(--line); }
-    .filters .choice { flex-basis: 100%; }
-    .party-pick, .reset-phone { display: none; }
-    .reset-phone { flex: none; font: 600 14px var(--sans); color: var(--green); background: none; border: 0; padding: 0 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-    .filters label { flex: 0 1 220px; }
-    .filters .search { flex: 1 1 240px; }
-    .filters .theme-field { flex: 0 1 260px; }
-    /* PC: this bar names its fields inside them (no label above), so "Tema" is read out but not shown; the phone sheet shows it. */
-    @media (min-width: 561px) {
-      .filters .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    }
-    input, select { width: 100%; }
-    /* PC: the sheet is not there; its controls sit in the bar as before. */
-    .sheet { display: contents; }
-    .sheet-btn, .sheet-back, .sheet-head { display: none; }
-    /* Phones: the search and a "Filtros" button in one line; the button opens a sheet from the bottom of the screen (the look of
-       vp-filter-sheet) with the party, the district, the order and "Limpar filtros". */
+    /* The party chips on a computer, the coloured dropdown in the phone's sheet (the standard panel otherwise, styles.css). */
+    .party-pick { display: none; }
     @media (max-width: 560px) {
-      .filters { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 10px 0; }
-      /* The bar is sticky (a stacking context): open, it rises above the site header, or the header covers the dimmed page. */
-      .filters.open { z-index: 1000; }
-      .filters .search input { min-height: 44px; }
-      .sheet-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; font: 600 15px var(--sans); color: var(--green);
-        background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
-      .sheet-btn b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--green); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
-      .sheet { display: none; }
-      .filters.open .sheet-back { display: block; position: fixed; inset: 0; z-index: 1000; background: rgba(16, 24, 20, .38); animation: sh-fade .2s ease both; }
-      .filters.open .sheet { display: grid; gap: 12px; align-content: start; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001;
-        max-height: 82dvh; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px calc(20px + env(safe-area-inset-bottom));
-        background: var(--surface); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .16); animation: sh-up .28s var(--ease-move) both; }
-      .sheet-head { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1;
-        margin: 0 -16px; padding: 18px 16px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
-      .sheet-head::before { content: ''; position: absolute; top: 7px; left: 50%; width: 38px; height: 4px; margin-left: -19px; border-radius: 2px; background: var(--line-strong); }
-      .sheet-head > b { font-size: 18px; color: var(--ink); }
-      .done { min-height: 40px; padding: 0 16px; font: 600 15px var(--sans); color: #fff; background: var(--green); border: 0; border-radius: 10px; cursor: pointer; }
-      .sheet select { min-height: 48px; font-size: 16px; }
-      /* The party menu drops inside the sheet: the sheet grows to hold it rather than hide it below its edge. */
-      .filters.open .sheet:has(.drop) { min-height: 72dvh; }
-      .filters .choice.parties { display: none; }
-      .party-pick { display: block; min-width: 0; }
-      /* One line each, so the four boxes stay the same height. */
-      .filters select { position: relative; padding-right: 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      /* The arrow on its own white patch, drawn by the label (above the select), so cut-off text ends under it, never through it. */
-      .filters label:has(select) { position: relative; }
-      .filters label:has(select)::after { content: ''; position: absolute; top: 1px; right: 1px; bottom: 1px; width: 34px; border-radius: 0 5px 5px 0; pointer-events: none;
-        background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23046A38' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 8px no-repeat; }
-      .filters select::picker-icon { visibility: hidden; }
+      .filter-bar .choice.parties { display: none !important; }
+      vp-filter-sheet.fs-open .party-pick { display: block; min-width: 0; }
       .party-pick ::ng-deep .drop-v { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .party-pick ::ng-deep .drop-btn b { flex: none; }
-      .reset-phone { display: block; min-height: 44px; justify-self: start; }
+      /* The party menu drops inside the sheet: the sheet grows to hold it (.fs-body is vp-filter-sheet's own, hence ::ng-deep). */
+      :host ::ng-deep vp-filter-sheet.fs-open > .fs-body:has(.drop) { min-height: 72dvh; }
     }
-    @keyframes sh-up { from { transform: translateY(100%); } }
-    @keyframes sh-fade { from { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .sheet, .sheet-back { animation: none !important; } }
     .people i, .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; display: inline-block; }
-    /* Same count line as /iniciativas and /votacoes. */
-    .hits { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-size: 14px; color: var(--muted); }
-    .hits b { color: var(--ink); font-size: 18px; font-weight: 600; }
-    .hits[hidden] { display: none; }
     /* The party mix of a group picked in "Os mais ativos". */
     .mix { display: grid; gap: 8px; margin: 4px 0 8px; }
     .all-mix { display: flex; gap: 2px; height: 10px; }
@@ -273,9 +233,6 @@ type Uncounted = NonNullable<PartiesFile['noCurrentStatus']>['deputies'][number]
     .all-legend span { display: inline-flex; align-items: center; gap: 5px; }
     .all-legend i { width: 8px; height: 8px; border-radius: 2px; }
     .all-legend b { color: var(--ink); font-weight: 600; }
-    /* Limpar filtros: a solid green button at the end of the party row, so it reads as an action, not a party. */
-    .choice button.reset { background: var(--green); border-color: var(--green); color: #fff; }
-    .choice button.reset:hover { filter: brightness(1.1); }
     /* A to Z with every count: name, then one narrow column per count; the column titles rank by that count. */
     /* Five equal count columns, numbers and titles both right-aligned on the same edge. */
     /* px, not em: the header and the rows have different font sizes, and em would give them different widths. */
@@ -450,19 +407,14 @@ export class DeputiesComponent {
   readonly query = signal('');
   readonly party = signal('');
   readonly district = signal('');
+  /** More filters: the deputy's situation (effective, replacing…) and having at least one of an activity (from counts.json). */
+  readonly status = signal('');
+  readonly active = signal<'' | ListedValue>('');
+  readonly statuses = computed(() => [...new Set((this.file()?.deputies ?? []).map(d => d.status.value))].sort((a, b) => a.localeCompare(b, 'pt')));
 
-  /** Phones: the filters' sheet; the page behind it stays still while it is open. */
-  readonly sheetOpen = signal(false);
-  readonly sheetCount = computed(() => [this.party(), this.district(), this.sort() !== 'name'].filter(Boolean).length);
-  setSheet(on: boolean): void {
-    this.sheetOpen.set(on);
-    document.documentElement.style.overflow = on ? 'hidden' : '';
-  }
-  @HostListener('document:keydown.escape') onEscape(): void { if (this.sheetOpen()) this.setSheet(false); }
-  private readonly unlock = inject(DestroyRef).onDestroy(() => document.documentElement.style.overflow = '');
   /** A set of deputies chosen in "Os mais ativos" (e.g. the ones with zero): no control of its own, cleared by Limpar filtros. */
   readonly subset = signal<{ label: string; ids: Set<string> } | null>(null);
-  readonly filtered = computed(() => !!(this.query().trim() || this.party() || this.district() || this.subset()));
+  readonly filtered = computed(() => !!(this.query().trim() || this.party() || this.district() || this.status() || this.active() || this.subset()));
   readonly partyGroup = computed(() => this.groups().find(g => g.code === this.party()) ?? null);
   /** Rows shown: the site's list size (5 on a phone, 10 on a PC), as many more per "Ver mais"; back to it whenever the list changes. */
   readonly page = LIST_PAGE;
@@ -497,7 +449,7 @@ export class DeputiesComponent {
   }
 
   readonly list = computed(() => (this.file()?.deputies ?? [])
-    .filter(d => this.matches(d.name.value, d.party.value, d.district.value) && (!this.subset() || this.subset()!.ids.has(d.id)))
+    .filter(d => this.matches(d.name.value, d.party.value, d.district.value) && (!this.status() || d.status.value === this.status()) && (!this.active() || (this.value(d.id, this.active() as ListedValue) ?? 0) > 0) && (!this.subset() || this.subset()!.ids.has(d.id)))
     .sort((a, b) => a.name.value.localeCompare(b.name.value, 'pt')));
   /** The deputies picked in "Os mais ativos", counted by party, most first. */
   readonly subsetMix = computed(() => {
@@ -508,13 +460,15 @@ export class DeputiesComponent {
   });
   readonly mixLabel = computed(() => this.subsetMix().map(m => `${m.code} ${m.n}`).join(', '));
   readonly uncountedList = computed(() => (this.parties()?.noCurrentStatus?.deputies ?? [])
-    .filter(x => !this.subset() && this.matches(x.name, x.party, x.district))
+    .filter(x => !this.subset() && !this.status() && !this.active() && this.matches(x.name, x.party, x.district))
     .sort((a, b) => a.name.localeCompare(b.name, 'pt')));
 
   clear(): void {
     this.query.set('');
     this.party.set('');
     this.district.set('');
+    this.status.set('');
+    this.active.set('');
     this.sort.set('name');
     this.subset.set(null);
   }

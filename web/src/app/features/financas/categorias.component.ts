@@ -80,26 +80,65 @@ import { SwitchComponent } from '../../shared/switch.component';
             <label class="search"><span class="sr-only">Procurar uma categoria ou código CPV</span>
               <input type="search" [value]="q()" (input)="setQ($any($event.target).value)" [placeholder]="phone ? 'Categoria ou código CPV' : 'Procurar uma categoria ou código CPV'" autocomplete="off">
             </label>
+            <p class="group-label">A categoria</p>
             <label><span class="sr-only">Tamanho</span>
               <select [value]="size()" (change)="size.set($any($event.target).value)">
                 @for (s of sizes; track s.key) { <option [value]="s.key">{{ s.label }}</option> }
               </select>
             </label>
-            <label><span class="sr-only">Ordenar por</span>
-              <select (change)="dir.set($any($event.target).value)">
-                <option value="desc" [selected]="dir() === 'desc'">Ordenar: maior primeiro</option>
-                <option value="asc" [selected]="dir() === 'asc'">Ordenar: menor primeiro</option>
+            <label><span class="sr-only">Valor</span>
+              <select [value]="band()" (change)="band.set($any($event.target).value)">
+                @for (b of bands; track b.key) { <option [value]="b.key">{{ b.label }}</option> }
+              </select>
+            </label>
+            <label><span class="sr-only">Evolução</span>
+              <select [value]="trend()" (change)="trend.set($any($event.target).value)">
+                <option value="">Cresceu ou caiu</option>
+                <option value="up">Cresceu face ao ano anterior</option>
+                <option value="down">Caiu face ao ano anterior</option>
+              </select>
+            </label>
+            <label><span class="sr-only">Sem concurso</span>
+              <select [value]="direct()" (change)="direct.set($any($event.target).value)">
+                <option value="">Qualquer parte sem concurso</option>
+                <option value="25">25% ou mais sem concurso</option>
+                <option value="50">50% ou mais sem concurso</option>
+                <option value="75">75% ou mais sem concurso</option>
+              </select>
+            </label>
+            <label><span class="sr-only">Um só concorrente</span>
+              <select [value]="single()" (change)="single.set($any($event.target).value)">
+                <option value="">Qualquer parte com um só concorrente</option>
+                <option value="10">10% ou mais com um só concorrente</option>
+                <option value="25">25% ou mais com um só concorrente</option>
+                <option value="50">50% ou mais com um só concorrente</option>
+              </select>
+            </label>
+            <label><span class="sr-only">Depois de assinar</span>
+              <select [value]="rises()" (change)="rises.set($any($event.target).value)">
+                <option value="">Qualquer aumento depois de assinar</option>
+                <option value="5">Mais de 5% acrescentado depois de assinar</option>
+                <option value="10">Mais de 10% acrescentado depois de assinar</option>
               </select>
             </label>
             <!-- The site's theme filter, switched off: CPV says what was bought, not what for (docs/design.md §6.6). -->
             <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-            @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-          </vp-filter-sheet></div>
-          <p class="hits" role="status">
+            <div class="fb-foot">
+              @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+              <label><span class="sr-only">Ordenar por</span>
+                <select (change)="dir.set($any($event.target).value)">
+                  <option value="desc" [selected]="dir() === 'desc'">Maior primeiro</option>
+                  <option value="asc" [selected]="dir() === 'asc'">Menor primeiro</option>
+                </select>
+              </label>
+            </div>
+          </vp-filter-sheet>
+            <p class="hits" role="status">
             <b>{{ ranked().length }}</b> {{ ranked().length === 1 ? 'categoria' : 'categorias' }}@if (filtered()) { de {{ d.markets.length }} } · por {{ lens().label.toLowerCase() }}@if (subset(); as sub) { · {{ sub.label }} }
             @if (opened() && !phone) { · <button type="button" class="link" (click)="toggle(opened()!)">Fechar a categoria aberta</button> }
             @if (ranked().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
           </p>
+          </div>
           <ol class="orows cats">
             @for (r of shown(); track r.m.code) {
               <li vp-orow [open]="opened() === r.m.code" [key]="r.m.code" [label]="r.m.name" (toggle)="toggle(r.m.code)">
@@ -190,10 +229,16 @@ export class CategoriasComponent {
   /** Narrowing the list: by size (contracts in the year) and by direction; the lens and the opened row live in the address. */
   readonly size = signal('');
   readonly dir = signal<'desc' | 'asc'>('desc');
+  readonly band = signal('');
+  readonly trend = signal('');
+  readonly direct = signal('');
+  readonly single = signal('');
+  readonly rises = signal('');
+  readonly bands = [{ key: '', label: 'Todos os valores', min: 0, max: Infinity }, { key: 'a', label: 'Até 100 M€', min: 0, max: 100e6 }, { key: 'b', label: '100 M€ a 1 000 M€', min: 100e6, max: 1e9 }, { key: 'c', label: '1 000 M€ ou mais', min: 1e9, max: Infinity }];
   readonly sizes = [{ key: '', label: 'Todos os tamanhos' }, { key: '30', label: '30 ou mais contratos' }, { key: '1000', label: '1 000 ou mais contratos' }, { key: '10000', label: '10 000 ou mais contratos' }];
   /** A set of categories picked from a tile above the chart: no control of its own, cleared by Limpar filtros. */
   readonly subset = signal<{ label: string; codes: string[] } | null>(null);
-  readonly filtered = computed(() => !!(this.q().trim() || this.size() || this.dir() !== 'desc' || this.subset()));
+  readonly filtered = computed(() => !!(this.q().trim() || this.size() || this.band() || this.trend() || this.direct() || this.single() || this.rises() || this.dir() !== 'desc' || this.subset()));
   /** The two sets the summary line opens: above and below the reference, or (for value) the few that hold half the money. */
   readonly tiles = computed((): { label: string; codes: string[] }[] => {
     const d = this.data(), l = this.lens();
@@ -257,7 +302,10 @@ export class CategoriasComponent {
     const words = fold(this.q()).split(' ').filter(Boolean);
     const min = Number(this.size()) || 0, up = this.dir() === 'asc' ? -1 : 1;
     const sub = this.subset();
-    const rows = d.markets.filter(m => (!sub || sub.codes.includes(m.code)) && m.y.contracts >= min && words.every(w => fold(m.name).includes(w) || m.code.startsWith(w))).map(m => ({ m, v: l.value(m) }));
+    const b = this.bands.find(x => x.key === this.band())!, t = this.trend(), dm = Number(this.direct()) || 0;
+    const rows = d.markets.filter(m => (!sub || sub.codes.includes(m.code)) && m.y.contracts >= min && m.euros >= b.min && m.euros < b.max
+      && (!t || (m.growth !== null && (t === 'up' ? m.growth > 0 : m.growth < 0))) && (!dm || (m.direct !== null && m.direct >= dm))
+      && (!this.single() || (m.single !== null && m.single.pct >= +this.single())) && (!this.rises() || (m.rises !== null && m.rises > +this.rises())) && words.every(w => fold(m.name).includes(w) || m.code.startsWith(w))).map(m => ({ m, v: l.value(m) }));
     const measured = rows.filter(r => r.v !== null).sort((a, b) => up * (b.v! - a.v!) || b.m.euros - a.m.euros);
     const rest = rows.filter(r => r.v === null).sort((a, b) => b.m.euros - a.m.euros);
     const ref = l.ref(d.nation);
@@ -285,7 +333,7 @@ export class CategoriasComponent {
     this.toggle(code);
     if (this.opened() !== code) setTimeout(() => document.getElementById('cat-' + code)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
   }
-  clear(): void { if (this.q()) this.setQ(''); this.size.set(''); this.dir.set('desc'); this.subset.set(null); }
+  clear(): void { if (this.q()) this.setQ(''); this.size.set(''); this.band.set(''); this.trend.set(''); this.direct.set(''); this.single.set(''); this.rises.set(''); this.dir.set('desc'); this.subset.set(null); }
   /** A name opens its page; the grey «Todos os outros» takes the reader to the lists under the flows (the ten biggest of each side). */
   openParty(nif: string): void {
     if (nif === 'outros') { const code = this.opened(); setTimeout(() => document.querySelector(`#cat-${code} vp-category-detail`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); return; }

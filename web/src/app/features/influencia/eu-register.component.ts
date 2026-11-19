@@ -78,6 +78,7 @@ import { SwitchComponent } from '../../shared/switch.component';
         <label class="search"><span class="sr-only">Procurar organização ou cliente</span>
           <input type="search" autocomplete="off" [value]="query()" (input)="set(query, $any($event.target).value)" [placeholder]="phone() ? 'Procurar organização' : 'Procurar organização, sigla ou cliente — ex.: Galp, APED'">
         </label>
+        <p class="group-label">A organização</p>
         <label><span class="sr-only">Categoria</span>
           <select (change)="set(category, $any($event.target).value)">
             <option value="" [selected]="!category()">Todas as categorias</option>
@@ -90,15 +91,57 @@ import { SwitchComponent } from '../../shared/switch.component';
             @for (c of interests(); track c.value) { <option [value]="c.value" [selected]="interest() === c.value">{{ c.label }} ({{ c.count }})</option> }
           </select>
         </label>
+        <label><span class="sr-only">Forma jurídica</span>
+          <select (change)="set(form, $any($event.target).value)">
+            <option value="" [selected]="!form()">Todas as formas jurídicas</option>
+            @for (c of forms(); track c.value) { <option [value]="c.value" [selected]="form() === c.value">{{ c.label }} ({{ c.count }})</option> }
+          </select>
+        </label>
+        <label><span class="sr-only">Nível de ação</span>
+          <select (change)="set(level, $any($event.target).value)">
+            <option value="" [selected]="!level()">Todos os níveis de ação</option>
+            @for (c of levelOpts(); track c.value) { <option [value]="c.value" [selected]="level() === c.value">{{ c.label }} ({{ c.count }})</option> }
+          </select>
+        </label>
+        <label><span class="sr-only">O que declara</span>
+          <select (change)="set(declares, $any($event.target).value)">
+            <option value="" [selected]="!declares()">Tudo o que declara</option>
+            @for (d of declareOpts; track d.key) { <option [value]="d.key" [selected]="declares() === d.key">{{ d.label }}</option> }
+          </select>
+        </label>
+        <label><span class="sr-only">Pessoas envolvidas</span>
+          <select (change)="set(people, $any($event.target).value)">
+            <option value="" [selected]="!people()">Qualquer número de pessoas</option>
+            <option value="5" [selected]="people() === '5'">5 ou mais pessoas</option>
+            <option value="20" [selected]="people() === '20'">20 ou mais pessoas</option>
+            <option value="100" [selected]="people() === '100'">100 ou mais pessoas</option>
+          </select>
+        </label>
+        <label><span class="sr-only">Registada desde</span>
+          <select (change)="set(since, $any($event.target).value)">
+            <option value="" [selected]="!since()">Em qualquer ano</option>
+            @for (y of sinceYears(); track y.value) { <option [value]="y.value" [selected]="since() === y.value">{{ y.value }} ({{ y.count }})</option> }
+          </select>
+        </label>
         <!-- No official link from a registrant to a subject (docs/design.md §6.6): the theme control is here, switched off, with its line. -->
         <div class="theme-field"><span class="theme-label sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-        @if (active()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
-      </vp-filter-sheet></div>
-
-      <section class="sec" aria-label="Lista">
-      <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} }
+        <div class="fb-foot">
+          @if (active() || order() !== 'nome') { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
+          @if (!top()) {
+            <label><span class="sr-only">Ordenar por</span>
+              <select (change)="set(order, $any($event.target).value)">
+                @for (o of orders; track o.key) { <option [value]="o.key" [selected]="order() === o.key">{{ o.label }}</option> }
+              </select>
+            </label>
+          }
+        </div>
+      </vp-filter-sheet>
+        <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} } @else if (order() !== 'nome') { · {{ orderLabel().toLowerCase() }} }
         <vp-src [items]="shownItems()" title="Organizações com estes filtros" />
         <vp-info label="Sobre esta lista">Os dados são declarados por cada organização e publicados pela Comissão Europeia. As categorias, as áreas de interesse e o que cada organização representa estão nos termos da versão portuguesa do registo; o resto (nome, forma jurídica, clientes) nas palavras de cada organização. Ficam de fora as pessoas singulares (trabalhadores por conta própria), as moradas, os telefones e os nomes das pessoas. O número do registo não é um NIF: estas organizações não se ligam às páginas de Finanças.</vp-info></p>
+      </div>
+
+      <section class="sec" aria-label="Lista">
       <vp-lobby-note>É o registo de Bruxelas. O registo português (RTRI) funciona por inteiro a partir de 1 de janeiro de 2027, com clientes, rendimentos e apoios públicos declarados.</vp-lobby-note>
 
       <!-- One row for every list (docs/design.md §7.3): it opens in place, one at a time, in the address (?abrir=). -->
@@ -148,6 +191,19 @@ export class EuRegisterComponent {
   readonly query = signal(this.params.get('q') ?? '');
   readonly category = signal(this.params.get('categoria') ?? '');
   readonly interest = signal(this.params.get('interesse') ?? '');
+  readonly form = signal(this.params.get('forma') ?? '');
+  readonly level = signal(this.params.get('nivel') ?? '');
+  readonly people = signal(this.params.get('pessoas') ?? '');
+  readonly since = signal(this.params.get('registo') ?? '');
+  readonly sinceYears = computed(() => counted(this.rows().map(r => (r.registered ?? '').slice(0, 4)).filter(Boolean)).sort((a, b) => b.value.localeCompare(a.value)));
+  readonly declares = signal(this.params.get('declara') ?? '');
+  /** What an organisation says it has: costs, clients, public grants, people with a European Parliament pass (all from the register's own fields). */
+  readonly declareOpts = [
+    { key: 'custos', label: 'Declara custos', test: (r: EuRegistrant) => r.costs !== null },
+    { key: 'clientes', label: 'Declara clientes', test: (r: EuRegistrant) => r.clients.length > 0 },
+    { key: 'subvencoes', label: 'Declara subvenções', test: (r: EuRegistrant) => r.grants.length > 0 },
+    { key: 'passe', label: 'Tem pessoas com acesso ao Parlamento Europeu', test: (r: EuRegistrant) => (r.ep ?? 0) > 0 }
+  ];
   readonly limit = signal(PAGE);
   readonly filtersOpen = signal(false);
 
@@ -158,15 +214,29 @@ export class EuRegisterComponent {
   private readonly labelled = (xs: string[]) => counted(xs).map(c => ({ ...c, label: euPt(c.value) })).sort((a, b) => a.label.localeCompare(b.label, 'pt'));
   readonly categories = computed(() => this.labelled(this.rows().map(r => r.category)));
   readonly interests = computed(() => this.labelled(this.rows().flatMap(r => r.interests)));
+  readonly forms = computed(() => this.labelled(this.rows().map(r => r.form ?? '').filter(Boolean)));
+  readonly levelOpts = computed(() => this.labelled(this.rows().flatMap(r => r.levels)));
 
-  readonly active = computed(() => [!!this.query().trim(), !!this.category(), !!this.interest(), !!this.top()].filter(Boolean).length);
+  readonly active = computed(() => [!!this.query().trim(), !!this.category(), !!this.interest(), !!this.form(), !!this.level(), !!this.declares(), !!this.people(), !!this.since(), !!this.top()].filter(Boolean).length);
   readonly filtered = computed(() => {
     const q = fold(this.query().trim()), hay = this.haystack();
     // A tile: the N that declare most, in that order.
-    const base = this.top() ? this.ranked().slice(0, this.top()) : this.rows();
+    const base = this.top() ? this.ranked().slice(0, this.top()) : this.sorted();
     return base.filter(r =>
-      (!q || hay.get(r.id)!.includes(q)) && (!this.category() || r.category === this.category()) && (!this.interest() || r.interests.includes(this.interest())));
+      (!q || hay.get(r.id)!.includes(q)) && (!this.category() || r.category === this.category()) && (!this.interest() || r.interests.includes(this.interest()))
+      && (!this.people() || (r.people ?? 0) >= +this.people()) && (!this.since() || (r.registered ?? '').slice(0, 4) === this.since()) && (!this.form() || r.form === this.form()) && (!this.level() || r.levels.includes(this.level())) && (!this.declares() || this.declareOpts.find(d => d.key === this.declares())?.test(r) !== false));
   });
+  /** «Ordenar por» (?ordem=): A to Z (the file's order), or by a date of the register, newest first. Never by amount here: that is the tiles' (R16). */
+  readonly orders = [{ key: 'nome', label: 'Nome (A a Z)' }, { key: 'registo', label: 'Registo mais recente' }, { key: 'atualizado', label: 'Atualizado há menos tempo' }] as const;
+  readonly order = signal<'nome' | 'registo' | 'atualizado'>(this.orders.find(o => o.key === this.params.get('ordem'))?.key ?? 'nome');
+  /** An organisation never updated was last touched when it registered. */
+  private readonly sorted = computed(() => {
+    const o = this.order();
+    if (o === 'nome') return this.rows();
+    const at = (r: EuRegistrant) => (o === 'registo' ? r.registered : r.updated ?? r.registered) ?? '';
+    return [...this.rows()].sort((a, b) => at(b).localeCompare(at(a)) || sortName(a.name).localeCompare(sortName(b.name), 'pt'));
+  });
+  readonly orderLabel = computed(() => this.orders.find(o => o.key === this.order())!.label);
   /** The page of rows (eu-row.ts). */
   readonly listRows = computed(() => this.filtered().slice(0, this.shownCount()).map(euRow));
 
@@ -245,7 +315,7 @@ export class EuRegisterComponent {
   });
 
   set<T>(s: { set(v: T): void }, v: T): void { s.set(v); this.limit.set(PAGE); this.sync(); }
-  reset(): void { this.query.set(''); this.category.set(''); this.interest.set(''); this.top.set(0); this.limit.set(PAGE); this.sync(); }
+  reset(): void { this.query.set(''); this.category.set(''); this.interest.set(''); this.form.set(''); this.level.set(''); this.declares.set(''); this.people.set(''); this.since.set(''); this.top.set(0); this.order.set('nome'); this.limit.set(PAGE); this.sync(); }
 
   /**
    * The filters into the address, after each change by the reader (not from an effect: navigating there wrote signals during
@@ -253,8 +323,8 @@ export class EuRegisterComponent {
    */
   private sync(keepOpen = false): void {
     if (!keepOpen) this.opened.set(null);
-    const queryParams = { abrir: this.opened(), q: this.query().trim() || null, categoria: this.category() || null, interesse: this.interest() || null,
-      medir: this.measure() === 'pessoas' ? 'pessoas' : null, top: this.top() || null };
+    const queryParams = { abrir: this.opened(), q: this.query().trim() || null, categoria: this.category() || null, interesse: this.interest() || null, forma: this.form() || null, nivel: this.level() || null, declara: this.declares() || null, pessoas: this.people() || null, registo: this.since() || null,
+      medir: this.measure() === 'pessoas' ? 'pessoas' : null, top: this.top() || null, ordem: this.order() === 'nome' ? null : this.order() };
     void this.router.navigate([], { relativeTo: this.route, queryParams, queryParamsHandling: 'merge', replaceUrl: true });
   }
 

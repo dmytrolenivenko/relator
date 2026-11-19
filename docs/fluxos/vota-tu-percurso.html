@@ -223,8 +223,9 @@ html.mapfull .tools { display: none; }
 <div class="tools"><button type="button" id="dock">Explain: beside box</button><button type="button" id="theme">Theme: auto</button></div>
 <div class="wrap">
 <!-- @@HEADER -->
-  <div class="meta">Relator.pt · scope: feature — Vota tu "journey" (percurso) · branch percurso-capitulos · updated 2026-11-16</div>
+  <div class="meta">Relator.pt · scope: feature — Vota tu "journey" (percurso) · branch percurso-9 · updated 2026-11-19</div>
   <h1>How the Vota tu journey runs, chapter by chapter, and what it counts</h1>
+  <p class="lede"><b>Since 19-11-2026 (plano-percurso-9):</b> act 1 also chooses who plays (3 to 5 candidacies, or all 9); three proofs weigh a third each on the map: <b>Diz</b> (act 2, ★ the quote signed first, ✕ the one never signed: <code>choiceOf</code>), <b>Faz</b> (act 3, real bills one at a time, «queria?», then the stamp: <code>billsFor</code>) and <b>Vota</b> (act 4, cards). Every cover from act 3 shows the podium; the leader wears a ★ on the map; the reader bets before the masks fall; the result shows the three proofs side by side and, with a chosen field, the closest party left out. One ranking everywhere: the percentage the map shows (<code>scoreKey</code>). Act 4 and Frente a frente show who leads after each card (<code>leadLine</code>); act 5 previews who would leave (<code>preview</code> = <code>finalistsOf</code> on the lines so far); the dossier answers each bill before its stamp; the D/F/V board is gone. The chapter list below this line describes the older builds where it differs.</p>
   <p class="lede">It starts on the Decidir door of the three-doors page (<code>/vota-tu</code>, or straight in with <code>/vota-tu?jogo=percurso</code>) and runs in its own module, <code>vota-tu-percurso.ts</code>; since 11-11-2026 it is no longer a mode of the Funil. Since 16-11-2026 it is a funnel of candidacies in seven chapters (eight acts (acts 2 «O que prometem» and 8 «O teu dia» are new; see docs/funcionalidades.md 1.48)), each opened by a cover: «O que queres» (nine duels of two bills written by two different candidacies, authors hidden), the cards only move the anonymous dots on the map (one dot per candidacy, nine, AD = PSD + CDS-PP once; one score: half the bills the reader wanted, half how they voted), and only the red lines take candidacies out (names hidden until the dossier), the masks come off one tap per candidacy, «O dossiê» takes the last three one at a time (a fact card, programme sentences, more of their bills; nobody leaves there), «Frente a frente» appears only when the first two are within 5 points, and it ends on «O teu boletim» with two truths (with / without the red lines), «Porquê» and a share picture. The old chapter «Duelos» (law against law) no longer exists. The pure rules are in <code>scoring.ts</code>, <code>dossier.ts</code> and <code>percurso-rules.ts</code>. The scoring functions on the third lane are what each chapter calls. Click a box to trace it, the <b><i>i</i></b> to read it.</p>
 <!-- /@@HEADER -->
 
@@ -253,8 +254,9 @@ html.mapfull .tools { display: none; }
       <div class="two">
         <ol class="steps">
           <li><b>Door.</b> Decidir on <code>/vota-tu</code>; <code>start:percurso</code> is sent when the journey starts.</li>
-          <li><b>1 O que te preocupa.</b> Up to 3 themes in order (the 1st is the main one), «Isto afeta-te?».</li>
-          <li><b>2 O que queres.</b> Nine duels of two bills by two different candidacies (<code>billDuels</code>), authors hidden, «Outro tema» marker; the chosen bill is «queria» for its author, «nenhuma das duas» counts for nobody; nobody leaves.</li>
+          <li><b>1 O que te preocupa.</b> Who plays (3 to 5 candidacies, or all; <code>setPlayers</code>, <code>MIN_FIELD</code>/<code>MAX_FIELD</code>), then up to 4 topics in order (the 1st is the main one), «Isto afeta-te?».</li>
+          <li><b>2 O que prometem (Diz).</b> Per topic, every candidacy in play shows one programme quote, word for word, masked; ① tap the one signed first (★ 2 points), ② optionally the one never signed (✕ 0); the rest 1 of 2 (<code>choiceOf</code>).</li>
+          <li><b>3 O que queres (Faz).</b> Real bills of the candidacies in play, one at a time (<code>billsFor</code>: 3 each with 3 playing, 2 with 4–5, 1 with more), «Queria / Não queria / Não sei»; then the stamp: what happened, whose it was (masked), who of those in play voted against. Answers go to <code>P.dos</code>.</li>
           <li><b>3 Cartas.</b> 10 real laws, at most 2 «Importa-me muito (×2)»; <code>pooledOf</code> moves the map.</li>
           <li><b>4 Linhas vermelhas.</b> Laws that split all candidacies (not only the closest 6); mark exactly 3; a ✕ lands on each dot that crosses and the dot slides one ring out.</li>
           <li><b>5 O dossiê.</b> First the masks come off (<code>authorsOf</code>, who crossed your lines, who left and why), then one tab per finalist: what it wrote (<code>lawDots</code> dots), what it voted against, who it votes with, the Budget asks (<code>budgetOf</code>, <code>budgetWins</code>) and its deputies in your district (<code>candidatesOf</code>, <code>seatRow</code>).</li>
@@ -385,8 +387,8 @@ const FLOW = {
    "lane": "fun",
    "row": 2,
    "t": "queres() · chapter 2",
-   "s": "9 bill duels",
-   "tip": "<p>Nine duels of two bills written by two different candidacies, authors hidden (<code>billDuels</code>: each candidacy is in exactly two duels; its theme first, then «Outro tema»). The chosen bill is «queria» for its author, the other «não queria», «nenhuma das duas» counts for nobody (<code>verdictsOf</code>, stored in <code>P.dos</code>); the Government's bills count for the candidacy that forms it. Step event <code>step:p-queres</code>.</p>",
+   "s": "bills one at a time",
+   "tip": "<p>Real bills of the candidacies in play, one at a time, author hidden (<code>billsFor</code>: dealt in rounds, the reader's first theme first, at most one that became law per candidacy). «Queria» is 1 of 1 for its author, «não queria» 0 of 1, «não sei» nothing (stored in <code>P.dos</code>, with <code>P.bv</code> for the screen); then the stamp: outcome, masked author, who of those in play voted against (never the author itself). The Government's bills count for the candidacy that forms it. Step event <code>step:p-queres</code>.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts"
   },
   {
@@ -436,8 +438,8 @@ const FLOW = {
    "lane": "sc",
    "row": 3,
    "t": "duelPts · duelScoreOf · pooledOf",
-   "s": "cards + bill duels → map",
-   "tip": "<p><code>pooledOf</code> sums the cards (each worth up to 2 points, no other weight); with the bill duels it is one score of two equal halves (<code>dossier.combine</code>); the map distance is 100 − the pooled %. (<code>duelPts</code> is legacy, from the removed «Duelos».)</p>",
+   "s": "Diz + Faz + Vota → map",
+   "tip": "<p><code>pooledOf</code> sums the cards (Vota, each worth up to 2 points); <code>choiceOf</code> the programme quotes (Diz); <code>wantOf</code> the bills wanted (Faz). <code>dossier.combineAll</code> takes their mean, a third each; the map distance is 100 − that %. The map, the podium and the result rank by the same number (<code>percurso-rules.ts scoreKey</code>: the %, then the one measured on more). (<code>duelPts</code> is legacy.)</p>",
    "src": "web/src/app/features/vota-tu/scoring.ts:149"
   },
   {
@@ -496,8 +498,8 @@ const FLOW = {
    "lane": "fun",
    "row": 9,
    "t": "P · journey state (browser memory)",
-   "s": "answers, bill duels, marks, finalists",
-   "tip": "<p>Answers, bill duels, red lines and final answers live only in this object, in the page. Only the cards and final answers also go to the voting record in this browser (<code>via: percurso</code>), never sent. Only the step name and the game name leave the browser.</p>",
+   "s": "field, ★/✕, bills, answers, marks, bet",
+   "tip": "<p>The field, the ★/✕ per topic, the bills and their answers, the cards, red lines, the bet and final answers live only in this object, in the page. Only the cards and final answers also go to the voting record in this browser (<code>via: percurso</code>), never sent. Only the step name and the game name leave the browser.</p>",
    "src": "web/src/app/features/vota-tu/vota-tu-percurso.ts:30",
    "chip": "browser"
   }

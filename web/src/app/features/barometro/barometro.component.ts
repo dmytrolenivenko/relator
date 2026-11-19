@@ -65,6 +65,12 @@ export class BarometroComponent {
     this.q.set(v);
     void this.router.navigate([], { queryParams: { q: v.trim() ? v : null }, queryParamsHandling: 'merge', replaceUrl: true });
   }
+  /** Which figures: all, the six strongest (shown as rows) or the others (folded under «Mais gráficos»). */
+  readonly scope = signal(this.route.snapshot.queryParamMap.get('quais') ?? '');
+  setScope(v: string): void {
+    this.scope.set(v);
+    void this.router.navigate([], { queryParams: { quais: v || null, figura: null }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
   readonly date = ptDate;
   /** The national «sem concurso» of Contratos (categorias.json, R9), so both screens say the same number. */
   private readonly categorias = toSignal(inject(DerivedService).categorias$);
@@ -96,9 +102,9 @@ export class BarometroComponent {
   readonly topics = computed(() => { const f = this.file(); return f ? TOPICS.map(t => ({ ...t, n: t.ids.filter(id => hasFigure(f, id)).length })).filter(t => t.n) : []; });
   readonly total = computed(() => this.topics().reduce((s, t) => s + t.n, 0));
   /** How many figures the chip and the search leave (the count line over the list). */
-  readonly shown = computed(() => { const f = this.file(); return f ? figureRows(f, { topic: this.topic() ?? '', query: this.q() }).total : 0; });
+  readonly shown = computed(() => { const f = this.file(); return f ? figureRows(f, { topic: this.topic() ?? '', query: this.q(), scope: this.scope() }).total : 0; });
   setTopic(key: string | null): void { void this.router.navigate([], { queryParams: { assunto: key, figura: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
-  clear(): void { this.q.set(''); void this.router.navigate([], { queryParams: { assunto: null, figura: null, q: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
+  clear(): void { this.q.set(''); this.scope.set(''); void this.router.navigate([], { queryParams: { assunto: null, figura: null, q: null, quais: null }, queryParamsHandling: 'merge', replaceUrl: true }); }
 
   /** A column: its figure opens in place below (?figura=), scrolled into view. */
   /** A group starts after a spacer column of its own (a margin would take the width from the group's first bar); null: one even row. */

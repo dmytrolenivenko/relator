@@ -139,32 +139,61 @@ interface ContractRow {
 
       <!-- The charts above choose a slice; here the same slice as a list, narrowed further by name, value and order. -->
       <section class="sec" id="contratos" aria-label="Os contratos">
-        <!-- Same bar as Deputados, on one row: name, value and order; pinned while the list scrolls. District, category, way of
+        <!-- The shared filter panel (Parlamento's look): name, value and order, each named. District, category, way of
              awarding and month come from the charts and show as chips above. -->
         <div class="filter-bar list-bar" role="group" aria-label="Filtrar os contratos"><vp-filter-sheet>
           <label class="search"><span class="sr-only">Procurar quem compra ou quem tem o contrato</span>
             <input type="search" [value]="lq()" (input)="typed($any($event.target).value)" [placeholder]="phone ? 'Comprador ou fornecedor' : 'Procurar quem compra ou quem tem o contrato'" autocomplete="off">
           </label>
+          <p class="group-label">O contrato</p>
           <label><span class="sr-only">Valor</span>
             <select (change)="set({ valor: $any($event.target).value || null })">
               <option value="" [selected]="!band()">Todos os valores</option>
               @for (b of bands; track b.key) { <option [value]="b.key" [selected]="b.key === band()">{{ b.label }}</option> }
             </select>
           </label>
-          <label><span class="sr-only">Ordenar por</span>
-            <select (change)="set({ ordem: $any($event.target).value === 'valor' ? null : $any($event.target).value })">
-              @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
+          <!-- Where, what, how awarded and when: the same four slices the charts above choose, now also here (same address keys). -->
+          <label><span class="sr-only">Distrito</span>
+            <select (change)="set({ d: $any($event.target).value || null })">
+              <option value="" [selected]="!d()">Todos os distritos</option>
+              @for (x of f.districts; track x.slug) { <option [value]="x.slug" [selected]="x.slug === d()">{{ x.label }}</option> }
+            </select>
+          </label>
+          <label><span class="sr-only">O que se compra</span>
+            <select (change)="set({ c: $any($event.target).value || null })">
+              <option value="" [selected]="!c()">Todas as categorias</option>
+              @for (x of f.divisions; track x.code) { <option [value]="x.code" [selected]="x.code === c()">{{ catShort(x.code, x.name) }}</option> }
+            </select>
+          </label>
+          <label><span class="sr-only">Como foi adjudicado</span>
+            <select (change)="set({ k: $any($event.target).value === '' ? null : $any($event.target).value })">
+              <option value="" [selected]="k() < 0">Todos os procedimentos</option>
+              @for (i of [0, 1, 2, 3]; track i) { <option [value]="i" [selected]="k() === i">{{ kindLabel(i) }}</option> }
+            </select>
+          </label>
+          <label><span class="sr-only">Mês</span>
+            <select (change)="set({ m: $any($event.target).value || null })">
+              <option value="" [selected]="!m()">Todos os meses</option>
+              @for (x of f.months; track x) { <option [value]="x" [selected]="x === m()">{{ monthLabel(x) }}</option> }
             </select>
           </label>
           <!-- The site's theme filter (docs/design.md §6.6): the buyer's NIF → its ministry (SIOE) → budget area → theme. -->
           @if (!themeFixed()) {
             <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [value]="themeF()" (themeChange)="setTheme($event)" /></div>
           }
-          @if (listFiltered() || anyFilter() || (themeOn() && !themeFixed())) { <button type="button" class="reset" (click)="clearAll()">Limpar</button> }
-        </vp-filter-sheet></div>
-        <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
+          <div class="fb-foot">
+            @if (listFiltered() || anyFilter() || (themeOn() && !themeFixed())) { <button type="button" class="reset" (click)="clearAll()">Limpar filtros</button> }
+            <label><span class="sr-only">Ordenar por</span>
+              <select (change)="set({ ordem: $any($event.target).value === 'valor' ? null : $any($event.target).value })">
+                @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
+              </select>
+            </label>
+          </div>
+        </vp-filter-sheet>
+          <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
           @if (listRows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
           <vp-info label="Sobre esta lista">@if (full()) { Todos os contratos de {{ dLabel() }} com fim previsto até {{ monthLabel(f.months[f.months.length - 1]) }} e sem contrato seguinte registado. } @else { Os {{ nf(bigCount()) }} maiores contratos do país. Escolha um distrito para ver todos os seus contratos, com o objeto de cada um e o calendário. } {{ endNote }}</vp-info></p>
+        </div>
         @if (shardLoading()) { <p class="hint" data-loading>A carregar os contratos de {{ dLabel() }}…</p> }
         @if (themeOn()) { <p class="hint th-note">Só os compradores dos ministérios deste tema, pelo NIF (SIOE). Os gráficos e os totais do mercado não dizem quem comprou, por isso não aparecem com um tema.</p> }
         <ol class="orows">
@@ -292,21 +321,8 @@ interface ContractRow {
     .kinds b { display: block; font-size: 28px; line-height: 1.15; font-weight: 600; font-variant-numeric: normal; }
     .kinds .w b { color: var(--warn); }
     .kinds span { font-size: 13px; color: var(--muted); }
-    .filter-bar { top: var(--header-h, 0px); }
-    /* One row on a computer: search grows, value and order keep their width, Limpar last. */
-    .filter-bar { flex-wrap: nowrap; }
-    .filter-bar .search { flex: 1 1 260px; min-width: 0; }
-    .filter-bar label:not(.search) { flex: 0 0 200px; } .filter-bar select { width: 100%; }
-    .filter-bar .reset { flex: none; }
-    .filter-bar .theme-field { flex: 0 0 220px; min-width: 0; }
+    /* The filter bar is the shared panel (styles.css .filter-bar, Parlamento's look since 19 Nov 2026). */
     .th-note { margin: 0; }
-    /* Small tablets: search on its own line, value and order side by side, Limpar under them (phones: the filter sheet). */
-    @media (max-width: 640px) and (min-width: 561px) {
-      .filter-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .filter-bar .search, .filter-bar .reset { grid-column: 1 / -1; }
-      .filter-bar .reset { justify-self: start; }
-      .filter-bar select { min-width: 0; text-overflow: ellipsis; }
-    }
     .active { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 4px; }
     .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 0 8px 0 14px; border: 1px solid var(--green); border-radius: 99px; background: var(--green-soft); color: var(--green); font: 600 14px var(--sans); cursor: pointer; text-align: left; }
     .chip span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 18px; line-height: 1; }
@@ -378,6 +394,7 @@ export class PainelComponent {
   readonly nf = nf;
   readonly eur = eurS;
   readonly monthLabel = monthLabel;
+  readonly catShort = catShort;
 
   readonly file = toSignal(this.derived.painel$);
   private readonly q = toSignal(this.route.queryParamMap.pipe(map(p => ({ d: p.get('d') ?? '', c: p.get('c') ?? '', k: p.get('k'), m: p.get('m') ?? '', lens: p.get('lens') ?? '', p: p.get('p') ?? '', ver: p.get('ver') ?? '', abrir: p.get('abrir') ?? '', q: p.get('q') ?? '', valor: p.get('valor') ?? '', ordem: p.get('ordem') ?? '', tordem: p.get('tordem') ?? '' }))), { initialValue: { d: '', c: '', k: null as string | null, m: '', lens: '', p: '', ver: '', abrir: '', q: '', valor: '', ordem: '', tordem: '' } });

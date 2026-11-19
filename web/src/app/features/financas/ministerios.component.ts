@@ -78,6 +78,7 @@ import { SwitchComponent } from '../../shared/switch.component';
               <label class="search"><span class="sr-only">Procurar um ministério</span>
                 <input type="search" [value]="q()" (input)="setQ($any($event.target).value)" placeholder="Procurar um ministério" autocomplete="off">
               </label>
+              <p class="group-label">O ministério</p>
               @if (!themeFixed()) {
                 <div class="theme-field"><span class="sr-only">Tema</span>
                   <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" (themeChange)="setTheme($event)" />
@@ -90,15 +91,46 @@ import { SwitchComponent } from '../../shared/switch.component';
                   <option value="3000">3 000 ou mais contratos</option>
                 </select>
               </label>
-              <!-- The order as a select, as on Categorias and Municípios: three chips on a row of their own left the bar on two rows. -->
-              <label><span class="sr-only">Ordenar por</span>
-                <select (change)="sort.set($any($event.target).value)">
-                  @for (o of sorts; track o.key) { <option [value]="o.key" [selected]="sort() === o.key">Ordenar por {{ o.label.toLowerCase() }}</option> }
+              <label><span class="sr-only">Valor dos contratos</span>
+                <select [value]="band()" (change)="band.set($any($event.target).value)">
+                  @for (o of bands; track o.key) { <option [value]="o.key">{{ o.label }}</option> }
                 </select>
               </label>
-              @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
-            </vp-filter-sheet></div>
-            <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" /> · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }@if (rows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }</p>
+              <label><span class="sr-only">Organismos</span>
+                <select [value]="bodies()" (change)="bodies.set($any($event.target).value)">
+                  <option value="">Qualquer número de organismos</option>
+                  <option value="5">5 ou mais organismos</option>
+                  <option value="20">20 ou mais organismos</option>
+                  <option value="50">50 ou mais organismos</option>
+                </select>
+              </label>
+              <label><span class="sr-only">Sem concurso</span>
+                <select [value]="direct()" (change)="direct.set($any($event.target).value)">
+                  <option value="">Qualquer parte sem concurso</option>
+                  <option value="10">10% ou mais dos contratos sem concurso</option>
+                  <option value="25">25% ou mais dos contratos sem concurso</option>
+                  <option value="50">50% ou mais dos contratos sem concurso</option>
+                </select>
+              </label>
+              <label><span class="sr-only">Depois de assinar</span>
+                <select [value]="rise()" (change)="rise.set($any($event.target).value)">
+                  <option value="">Com ou sem aumentos depois de assinar</option>
+                  <option value="com">Com aumentos depois de assinar</option>
+                  <option value="sem">Sem aumentos depois de assinar</option>
+                </select>
+              </label>
+              <!-- The panel's last row (the standard filter panel): Limpar on the left, «Ordenar por» on the right. -->
+              <div class="fb-foot">
+                @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
+                <label><span class="sr-only">Ordenar por</span>
+                  <select (change)="sort.set($any($event.target).value)">
+                    @for (o of sorts; track o.key) { <option [value]="o.key" [selected]="sort() === o.key">{{ o.label }}</option> }
+                  </select>
+                </label>
+              </div>
+            </vp-filter-sheet>
+              <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" /> · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }@if (rows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }</p>
+            </div>
             @if (sort() === 'valor') {
               <ul class="wk-legend"><li><i class="sz"></i>Com concurso ou outro procedimento</li><li><i class="dir"></i>Sem concurso (ajuste direto)</li><li><i class="fw"></i>Ao abrigo de acordo-quadro</li></ul>
             }
@@ -241,13 +273,18 @@ export class MinisteriosComponent {
   readonly q = computed(() => this.params().q);
   setQ(v: string): void { this.go({ q: v.trim() ? v : null }); }
   readonly size = signal('');
+  readonly band = signal('');
+  readonly direct = signal('');
+  readonly bodies = signal('');
+  readonly rise = signal('');
+  readonly bands = [{ key: '', label: 'Todos os valores', min: 0, max: Infinity }, { key: 'a', label: 'Até 10 M€', min: 0, max: 10e6 }, { key: 'b', label: '10 a 100 M€', min: 10e6, max: 100e6 }, { key: 'c', label: '100 a 500 M€', min: 100e6, max: 500e6 }, { key: 'd', label: '500 M€ ou mais', min: 500e6, max: Infinity }];
   readonly sort = signal<'valor' | 'rises' | 'contratos'>('valor');
   /** The list shows PAGE rows, then PAGE more at a time; an opened ministry further down is always shown. Back to PAGE on any filter. */
   readonly PAGE = PAGE;
   readonly limit = signal(PAGE);
-  private readonly limitReset = effect(() => { this.q(); this.size(); this.sort(); this.region(); this.themeF(); untracked(() => this.limit.set(PAGE)); });
+  private readonly limitReset = effect(() => { this.q(); this.size(); this.band(); this.direct(); this.bodies(); this.rise(); this.sort(); this.region(); this.themeF(); untracked(() => this.limit.set(PAGE)); });
   readonly sorts = [{ key: 'valor', label: 'Valor' }, { key: 'contratos', label: 'Contratos' }, { key: 'rises', label: 'Mais caro depois' }];
-  readonly filtered = computed(() => !!(this.q().trim() || this.size() || this.sort() !== 'valor') || this.themeOn());
+  readonly filtered = computed(() => !!(this.q().trim() || this.size() || this.band() || this.direct() || this.bodies() || this.rise() || this.sort() !== 'valor') || this.themeOn());
 
   /* ---------- the theme filter (docs/design.md §6.6): a ministry passes through the budget area it runs (AREA_MINISTRIES) */
   private readonly route = inject(ActivatedRoute);
@@ -286,7 +323,7 @@ export class MinisteriosComponent {
     if (!f) return;
     downloadCsv({
       screen: 'Contratos · Ministérios', url: this.router.url, sources: f.sources,
-      filters: [`Governo: ${this.regionLabel()}`, `Ano: ${f.year}`, this.q().trim() && `Pesquisa: ${this.q().trim()}`, this.size() && `Tamanho: ${this.size()} ou mais contratos`, themeFilterOn(t) && `Tema: ${themeOf(t.theme!).label}`, `Ordem: ${this.sortLabel()}`].filter((x): x is string => !!x),
+      filters: [`Governo: ${this.regionLabel()}`, `Ano: ${f.year}`, this.q().trim() && `Pesquisa: ${this.q().trim()}`, this.size() && `Tamanho: ${this.size()} ou mais contratos`, this.band() && `Valor: ${this.bands.find(b => b.key === this.band())!.label}`, this.direct() && `Sem concurso: ${this.direct()}% ou mais dos contratos`, this.rise() && `Depois de assinar: ${this.rise() === 'com' ? 'com' : 'sem'} aumentos`, themeFilterOn(t) && `Tema: ${themeOf(t.theme!).label}`, `Ordem: ${this.sortLabel()}`].filter((x): x is string => !!x),
       head: ['Ministério', 'Contratos', 'Valor (€)', 'Contratos sem concurso', 'Valor sem concurso (€)', 'Valor acrescentado depois de assinar (€)', 'Organismos'],
       rows: this.rows().map(m => { const y = this.head(m); return [m.name, y.contracts, y.euros, y.direct, y.directEuros, m.rises.exceedsEuros, y.bodies]; })
     });
@@ -322,7 +359,9 @@ export class MinisteriosComponent {
   }
   readonly rows = computed(() => {
     const words = fold(this.q()).split(' ').filter(Boolean), min = Number(this.size()) || 0;
-    return this.list().filter(m => this.head(m).contracts >= min && this.inTheme(m.name) && words.every(w => fold(m.name).includes(w))).sort((a, b) => this.metric(b) - this.metric(a) || this.head(b).euros - this.head(a).euros);
+    const b = this.bands.find(x => x.key === this.band())!, d = Number(this.direct()) || 0, r = this.rise();
+    return this.list().filter(m => this.head(m).contracts >= min && this.head(m).bodies >= (+this.bodies() || 0) && this.head(m).euros >= b.min && this.head(m).euros < b.max
+      && (!d || (pct(this.head(m).direct, base(this.head(m))) ?? -1) >= d) && (!r || (r === 'com') === (m.rises.exceedsEuros > 0)) && this.inTheme(m.name) && words.every(w => fold(m.name).includes(w))).sort((a, b) => this.metric(b) - this.metric(a) || this.head(b).euros - this.head(a).euros);
   });
   readonly shownRows = computed(() => {
     const all = this.rows(), head = all.slice(0, this.limit()), o = this.opened();
@@ -335,7 +374,7 @@ export class MinisteriosComponent {
     return o === 'contratos' ? nf(v) : o === 'rises' ? '+' + eurS(v) : eurS(v);
   }
   /** The bar's own filters; the search lives in the address, so it goes in the same navigation as whatever comes next. */
-  clear(): { q: null } { this.size.set(''); this.sort.set('valor'); return { q: null }; }
+  clear(): { q: null } { this.size.set(''); this.band.set(''); this.direct.set(''); this.bodies.set(''); this.rise.set(''); this.sort.set('valor'); return { q: null }; }
   readonly max = computed(() => Math.max(1, ...this.list().map(m => this.head(m).euros)));
 
   byName(name: string): Ministry | null { return this.list().find(m => m.name === name) ?? null; }

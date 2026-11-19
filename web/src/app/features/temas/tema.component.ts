@@ -284,7 +284,7 @@ export class TemaComponent {
     return [
       to('Parlamento', 'votacoes', 'Votações', `Só ${name}`),
       to('Parlamento', 'iniciativas', 'Iniciativas', 'O que está a andar'),
-      to('Influência', 'leis', 'Leis', 'As aprovadas'),
+      to('Influência', 'leis', 'Leis publicadas', 'E quem foi ouvido'),
       to('Influência', 'em-discussao', 'Em discussão', 'Consultas e pareceres'),
       to('Influência', 'audicoes', 'Audições', 'Quem foi ouvido'),
       to('Finanças', 'orcamento', 'Orçamento', 'Aprovado e gasto'),
@@ -323,7 +323,7 @@ export class TemaComponent {
         rows: s.authors.slice(0, 3).map(a => ({ label: a.party, pct: 100 * a.n / aMax, text: nf(a.n), color: partyColor(a.party) })) } } : { kind: 'none' } };
 
     // Influência
-    const leis: Card = { key: 'leis', label: 'Leis', ...to('leis'), n: nf(s.counts.laws), small: s.counts.laws === 1 ? 'aprovada' : 'aprovadas', zero: !s.counts.laws,
+    const leis: Card = { key: 'leis', label: 'Leis publicadas', ...to('leis'), n: nf(s.counts.laws), small: s.counts.laws === 1 ? 'aprovada' : 'aprovadas', zero: !s.counts.laws,
       about: s.laws[0] ? `Última a ${dmy(s.laws[0].dates.finalGlobal)}` : 'Nenhuma ainda nesta legislatura.',
       viz: { kind: 'list', items: s.laws.slice(0, 2).map(x => x.title.value.trim()) } };
     const discussao: Card = { key: 'em-discussao', label: 'Em discussão', ...to('em-discussao'), n: nf(s.counts.open), small: s.counts.open === 1 ? 'consulta aberta' : 'consultas abertas', zero: !s.counts.open,
