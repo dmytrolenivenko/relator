@@ -5,7 +5,7 @@ import path from 'node:path';
 import { importTs } from './lib/ts.mjs';
 
 /*
- * «O teu percurso» rules (Máscaras Fora plan §9), on the real pool: the nine duels of act 2, the result with its two truths,
+ * «O teu percurso» rules (Máscaras Fora plan §9, plano-percurso-9), on the real pool: the bills of act 3, the field, the result with its two truths,
  * «Frente a frente», and the save. Pure functions only.
  */
 const D = await importTs('src/app/features/vota-tu/vota-tu-data.ts');
@@ -21,54 +21,49 @@ const cands = cf.candidaturas, codes = cands.map(c => c.code), laws = data.all;
 const owner = l => K.candOfAuthors(cands, l.auth.split(', '));
 const all = () => true;
 
-test('act 2: nine duels, every candidacy in exactly two, against two different ones', () => {
-  for (let seed = 1; seed <= 40; seed++) {
-    const ds = R.billDuels(codes, laws, owner, all, all, seed);
-    const per = new Map(), vs = new Map();
-    for (const d of ds) for (const [c, o] of [[d.ca, d.cb], [d.cb, d.ca]]) { per.set(c, (per.get(c) ?? 0) + 1); vs.set(c, new Set([...(vs.get(c) ?? []), o])); }
-    assert.equal(ds.length, R.N_BILL_DUELS, `seed ${seed}`);
-    for (const c of codes) { assert.equal(per.get(c), 2, `${c} seed ${seed}`); assert.equal(vs.get(c).size, 2, `${c} opponents seed ${seed}`); }
-  }
-});
-
-test('act 2: a bill is never dealt twice, the sides are of different candidacies, authors match, at most one law per candidacy', () => {
-  for (let seed = 1; seed <= 40; seed++) {
-    const ds = R.billDuels(codes, laws, owner, all, all, seed), ids = ds.flatMap(d => [d.a.id, d.b.id]);
-    assert.equal(new Set(ids).size, ids.length);
-    const made = new Map();
-    for (const d of ds) {
-      assert.notEqual(d.ca, d.cb);
-      assert.equal(owner(d.a), d.ca); assert.equal(owner(d.b), d.cb);
-      for (const [l, c] of [[d.a, d.ca], [d.b, d.cb]]) if (l.end === 'publicada') made.set(c, (made.get(c) ?? 0) + 1);
+test('act 3: per bills of each candidacy, never twice, authors match, at most one that became law per candidacy', () => {
+  for (const n of [3, 4, 5, codes.length]) {
+    const field = codes.slice(0, n);
+    for (let seed = 1; seed <= 30; seed++) {
+      const bs = R.billsFor(field, laws, owner, all, all, seed), ids = bs.map(b => b.law.id);
+      assert.equal(new Set(ids).size, ids.length, `no bill twice (n ${n}, seed ${seed})`);
+      const per = new Map(), made = new Map();
+      for (const b of bs) {
+        assert.ok(field.includes(b.c)); assert.equal(owner(b.law), b.c);
+        per.set(b.c, (per.get(b.c) ?? 0) + 1);
+        if (b.law.end === 'publicada') made.set(b.c, (made.get(b.c) ?? 0) + 1);
+      }
+      for (const [c, k] of per) assert.ok(k <= R.billsPerCand(n), `${c}: ${k} bills`);
+      for (const [c, k] of made) assert.ok(k <= 1, `${c} has ${k} bills that became law`);
     }
-    for (const [c, n] of made) assert.ok(n <= 1, `${c} has ${n} bills that became law (seed ${seed})`);
   }
 });
 
-test('act 2: the reader\'s theme comes first; a duel from outside it is marked «other»', () => {
+test('act 3: dealt in rounds, so every candidacy shows its first bill before any shows a second', () => {
+  const field = codes.slice(0, 4), bs = R.billsFor(field, laws, owner, all, all, 9), first = bs.slice(0, field.length).map(b => b.c);
+  assert.equal(new Set(first).size, first.length);
+});
+
+test('act 3: the reader\'s theme comes first; a candidacy with no bill has none, the others keep theirs', () => {
   const t = laws.find(l => l.theme)?.theme, inT = l => l.theme === t;
-  const ds = R.billDuels(codes, laws, owner, inT, inT, 7);
-  for (const d of ds) assert.equal(d.other, !(inT(d.a) && inT(d.b)));
-  assert.ok(ds.some(d => !d.other), 'at least one duel stays in the theme');
-});
-
-test('act 2: a candidacy with no bill sits out, nobody else loses their duels beyond those against it', () => {
+  const bs = R.billsFor(codes, laws, owner, inT, inT, 7);
+  for (const c of codes) {
+    const mine = bs.filter(b => b.c === c), has = laws.some(l => owner(l) === c && inT(l));
+    if (has && mine.length) assert.ok(inT(mine[0].law), `${c}'s first bill is in the theme`);
+  }
   const without = laws.filter(l => owner(l) !== codes[0]);
-  const ds = R.billDuels(codes, without, owner, all, all, 3);
-  assert.ok(ds.length > 0 && ds.length <= R.N_BILL_DUELS);
-  assert.ok(ds.every(d => d.ca !== codes[0] && d.cb !== codes[0]));
+  assert.ok(R.billsFor(codes, without, owner, all, all, 3).every(b => b.c !== codes[0]));
 });
 
-test('act 2: the same seed gives the same duels', () => {
-  const k = ds => ds.map(d => `${d.a.id}|${d.b.id}`).join(',');
-  assert.equal(k(R.billDuels(codes, laws, owner, all, all, 5)), k(R.billDuels(codes, laws, owner, all, all, 5)));
+test('act 3: the same seed gives the same bills', () => {
+  const k = bs => bs.map(b => b.law.id).join(',');
+  assert.equal(k(R.billsFor(codes, laws, owner, all, all, 5)), k(R.billsFor(codes, laws, owner, all, all, 5)));
 });
 
-test('verdictsOf: the chosen bill is «queria», the other «não queria», «nenhuma» says nothing', () => {
-  const d = { a: { id: 'x' }, b: { id: 'y' } };
-  assert.deepEqual(R.verdictsOf(d, 'a'), { x: 'y', y: 'n' });
-  assert.deepEqual(R.verdictsOf(d, 'b'), { y: 'y', x: 'n' });
-  assert.deepEqual(R.verdictsOf(d, 'none'), {});
+test('field: more bills each when fewer play; the red lines always take someone out', () => {
+  assert.deepEqual([3, 4, 5, 9].map(R.billsPerCand), [3, 2, 2, 1]);
+  assert.deepEqual([3, 4, 5, 9].map(R.finalistsFor), [2, 3, 3, 3]);
+  for (let n = R.MIN_FIELD; n <= 9; n++) assert.ok(R.finalistsFor(n) < n);
 });
 
 const sc = o => Object.fromEntries(Object.entries(o).map(([k, pct]) => [k, { s: pct, m: 100, pct }]));
@@ -76,6 +71,14 @@ test('result: always one of those who stayed; both truths when the map says anot
   const s = sc({ A: 80, B: 60, C: 50, D: 40 });
   assert.deepEqual(R.verdictOf(['B', 'C', 'D'], s, ['A', 'B', 'C', 'D']), { kind: 'differ', code: 'B', overall: 'A' });
   assert.deepEqual(R.verdictOf(['A', 'C', 'D'], s, ['A', 'B', 'C', 'D']), { kind: 'agree', code: 'A' });
+});
+test('result: ranked by the percentage the map shows (one rule everywhere); equal percentages go to the one measured on more', () => {
+  // The old smoothed key put B (60%, many points) over A (67%, few): the map said A and the result said B. Never again.
+  const s = { A: { s: 2, m: 3, pct: 67 }, B: { s: 60, m: 100, pct: 60 } };
+  assert.equal(R.verdictOf(['A', 'B'], s, ['A', 'B']).code, 'A');
+  const eq = { A: { s: 3, m: 5, pct: 60 }, B: { s: 60, m: 100, pct: 60 } };
+  assert.equal(R.verdictOf(['A', 'B'], eq, ['A', 'B']).kind, 'tie');
+  assert.equal(R.verdictOf(['A', 'B'], eq, ['A', 'B']).code, 'B');
 });
 test('result: two within 5 points are an honest tie, never a forced winner', () => {
   const v = R.verdictOf(['A', 'B', 'C'], sc({ A: 62, B: 60, C: 30 }), ['A', 'B', 'C']);

@@ -1945,3 +1945,96 @@
 }
 @media (min-width: 900px) { .vt .pt-stage[class*="st-"] { border-radius: 14px; padding: 12px; } }
 .vt .duel .q-plain, .vt .duel h3 { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- O teu percurso 9 (docs/ToDo/plano-percurso-9.md): field, ★/✕, bill by bill, podium, bet, the three proofs ---------- */
+/* Act 1 · «Com quem jogas?»: the site's .choice chips with the party colour dot; the field sits above the topics. */
+.vt .pt-field { display: grid; gap: 8px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.vt .pt-field h2 { font-size: 22px; }
+.vt .pt-field .choice { display: flex; flex-wrap: wrap; gap: 6px; }
+.vt .pt-field .choice i, .vt .pt-bet .choice i { width: 9px; height: 9px; display: inline-block; }
+.vt .pt-field .choice button:disabled { opacity: .45; cursor: default; }
+/* Act 2 · one question at a time: ① the quote signed first (★), ② the one never signed (✕). */
+.vt .pm-ask { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 0; }
+.vt .pm-step { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font: 700 13px var(--sans); flex: none; }
+.vt .pm-two .pm-step { background: #8E2A20; }
+.vt .pm-b.x { border-color: #C0453A; background: color-mix(in srgb, #C0453A 8%, var(--bg)); }
+.vt .pm-b.x .pm-ck { color: #C0453A; }
+.vt .pm-b.dim { opacity: .82; }
+.vt .pm-b.on .pm-ck { color: #B8860B; font-size: 18px; }
+/* Act 3 · one bill, then the stamp: what happened to it, whose it was (masked), who voted against. */
+.vt .bl { display: grid; gap: 12px; }
+.vt .bl-ans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vt .bl-ans .btn { padding: 12px 8px; font-size: 16px; }
+.vt .bl-ans .btn.primary { color: #fff; }
+.vt .bl-rev { display: grid; gap: 8px; padding: 14px; border-radius: 14px; background: var(--band); animation: bl-in .45s var(--ease-move, ease) both; }
+.vt .bl-stamp { justify-self: start; font: 800 15px var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: 4px 12px; border: 2.5px solid currentColor; border-radius: 6px; transform: rotate(-4deg); animation: bl-stamp .5s cubic-bezier(.2, 1.6, .4, 1) both; }
+.vt .bl-stamp.o-lei { color: #2F5A22; background: color-mix(in srgb, var(--pos-f) 14%, #fff); }
+.vt .bl-stamp.o-caiu { color: #8E2A20; background: color-mix(in srgb, var(--pos-c) 12%, #fff); }
+.vt .bl-stamp.o-curso { color: #5B6761; background: #fff; }
+.vt .bl-who { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; }
+.vt .bl-who .pm-p { width: 40px; flex: none; }
+@keyframes bl-stamp { from { transform: rotate(-14deg) scale(1.8); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
+@keyframes bl-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* The race: the map's closest wears a star; every cover from act 3 shows the podium. */
+.vt .rd.lead::before { content: '★'; position: absolute; left: 50%; top: -13px; transform: translateX(-50%); font-size: 14px; line-height: 1; color: #C9A227; text-shadow: 0 1px 0 #fff; z-index: 3; }
+.vt .radar.pin .rd.lead::before { font-size: 11px; top: -10px; }
+.vt .pt-pod { padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+.vt .pt-pod-k { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.vt .pt-pod ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
+.vt .pt-pod li { display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 10px; background: var(--band); text-align: center; }
+.vt .pt-pod li.pod-1 { order: 2; padding-top: 4px; padding-bottom: 16px; background: color-mix(in srgb, #C9A227 16%, var(--bg)); }
+.vt .pt-pod li.pod-2 { order: 1; } .vt .pt-pod li.pod-3 { order: 3; }
+.vt .pod-p { width: 36px; color: var(--nc); display: block; } .vt .pod-1 .pod-p { width: 46px; }
+.vt .pod-p svg { width: 100%; display: block; }
+.vt .pt-pod li b { font-size: 13px; } .vt .pt-pod li span:last-child { font-size: 15px; font-weight: 700; }
+.vt .pt-pod-s { margin: 8px 0 0; font-size: 14px; font-weight: 600; text-align: center; }
+/* Act 6 · the bet before the masks fall, and its answer once they are off. */
+.vt .pt-bet { display: grid; gap: 8px; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 14px; }
+.vt .pt-bet p { margin: 0; }
+.vt .pt-bet .choice { display: flex; flex-wrap: wrap; gap: 6px; }
+.vt .pt-betres { padding: 10px 14px; border-radius: 10px; background: var(--band); margin: 0 0 8px; }
+.vt .pt-betres.ok { background: color-mix(in srgb, #C9A227 18%, var(--bg)); }
+.vt .fct-3 td.fct-n b { font-size: 19px; }
+.vt .bd-m.x { background: #fff; color: #C0453A; box-shadow: inset 0 0 0 1.5px #C0453A; }
+/* The result · «As três provas»: the result and its rival side by side, a bar per proof, the winner of each marked. */
+.vt .pv-say { margin: 0 0 10px; font-size: 16px; }
+.vt .pv-g { display: grid; grid-template-columns: 64px repeat(var(--n), minmax(0, 1fr)); gap: 8px 12px; align-items: center; }
+.vt .pv-h { display: flex; align-items: center; gap: 6px; font-size: 17px; }
+.vt .pv-h i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.vt .pv-l { font-size: 13px; font-weight: 700; color: var(--muted); }
+.vt .pv-c { display: grid; gap: 3px; padding: 6px 8px; border-radius: 8px; }
+.vt .pv-c b { font-size: 17px; } .vt .pv-c small { font-size: 12px; color: var(--muted); }
+.vt .pv-c.win { background: color-mix(in srgb, #C9A227 14%, var(--bg)); }
+.vt .pv-c.win b::after { content: ' ★'; color: #B8860B; font-size: 13px; }
+.vt .pv-c.bad b { color: #8E2A20; }
+.vt .pv-bar { display: block; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.vt .pv-bar i { display: block; height: 100%; border-radius: 3px; }
+.vt .pv-t { border-top: 1px solid var(--line); padding-top: 8px; } .vt .pv-c.pv-t b { font-size: 21px; }
+.vt .pt-out.ahead { border-left: 3px solid #C9A227; padding-left: 12px; }
+@media (prefers-reduced-motion: reduce) { .vt .bl-stamp, .vt .bl-rev { animation: none; } }
+
+.vt .pv-thin { display: block; margin-top: 6px; padding: 6px 10px; border-radius: 8px; background: var(--band); font-size: 14px; }
+
+/* Percurso 9, the other acts: the lead changing on a card's back (act 4, Frente a frente) */
+.vt .pt-lc { margin: 8px 0 0; padding: 6px 10px; border-radius: 8px; background: var(--band); font-size: 14px; }
+.vt .pt-lc.up { background: color-mix(in srgb, #C9A227 20%, var(--bg)); font-size: 15px; animation: bl-in .45s var(--ease-move, ease) both; }
+.vt .pt-lc small { color: var(--muted); }
+/* Act 5: who would leave, live; their dots fade before anyone actually leaves. Long law cards fold to four lines (the full text is one tap away). */
+.vt .lines-live { padding: 10px 14px; border-radius: 12px; background: var(--band); }
+.vt .lines-live p { margin: 0; } .vt .lines-live p + p { margin-top: 4px; }
+.vt .lines-live .chip { margin: 2px 2px 0 0; }
+.vt .rd.leaving .rp { opacity: .35; filter: grayscale(.8); transition: opacity .4s, filter .4s; }
+.vt .lc .q-plain { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+/* Act 6: the finalist's card opens on its three proofs in one strip. */
+.vt .dh-pv { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.vt .dh-pv span { display: grid; gap: 2px; padding: 6px; border-radius: 8px; background: color-mix(in srgb, var(--c, var(--green)) 8%, var(--bg)); text-align: center; }
+.vt .dh-pv small { font-size: 11px; color: var(--muted); } .vt .dh-pv b { font-size: 16px; }
+.vt .dh-pv span:first-child b { font-size: 19px; }
+.vt .dh-pv .bad b { color: #8E2A20; }
+/* Frente a frente: two names, their live map %, the leader gold. */
+.vt .pt-duel { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.vt .pt-duel > span:not(.vs) { padding: 6px 12px; border-radius: 10px; background: var(--band); }
+.vt .pt-duel > span.lead { background: color-mix(in srgb, #C9A227 20%, var(--bg)); }
+.vt .pt-duel .vs { font-weight: 700; color: var(--muted); }
+/* Act 8: the cheat-sheet names each line; the result is starred. */
+.vt .bb-n { font-weight: 700; margin-right: 4px; }
