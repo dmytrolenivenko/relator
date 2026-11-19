@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T12:44:11.630Z",
+  "generatedAt": "2026-11-19T17:27:50.252Z",
   "legislature": "XVII",
   "totalSeats": 230,
   "noCurrentStatus": {
@@ -27,7 +27,7 @@
       "id": "ar-base:13ea4746b101",
       "name": "Assembleia da República · Informação Base",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAInformacaoBase.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=XaaXAD9DHi0I9zX%2f6MaDGebPal0wlUJVio6nsA1YWeUcRC87ySx6nYjTSXN7s1CVRS0oR0U60w4EuGB4uD592pJfYp31e2BC6joxxmdbY%2fvbZoZoBZttyPFZ09idsYaWsd0TBrKjNBH504Dg4hyiBJugt0wtcnpoD5UZ6uPvvIFPlgohMlNU9%2fddy7keVArPLGQi%2fPWu3Phyuqw8k6BwOaL81zvLxGOEd42%2fnk3kx8ZgSynUeiI7UGyc%2bbd6sv3F%2bQlFBNA824TWqeNFYbWqXD1ZnOKIySx5C6Tuu1J7eC2PyNbOBpC8F7m3AM8GQSRI%2fNeU8q2qtOR0NutrV7K8IOc8MEIMlJ6RJ8p9Ad4JbLCsj4Djkp5iZFIzjg%2fKe%2f6bfjIKExCNMt5KXk0wcVnN9w%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=rUJFtpSrCR%2b38mFJDYwU2X0XIiKm%2fLucNSCW6OCcqxtaBsT95OhU%2fxMGRszVmUavZKmCu6G5ztNjAbIXQLi1tUDaWpmQnZVf6va1BEtB3PNLwZE%2bAiQ60Km2NcczGMaF9fMgzLHucvl4525pj2tsiyTcjMQWiV%2b59UkxEGsy7wLjcS4tgT%2fRiTIGUNysFA2xYPX7MLkLUrk11JyJROXP1nNcYrruYWZWt2nfbCtfxoEaOlWYroyEqi0cCDnRQpfQzdpmLvpbbY8PrtyofsBgkT%2b5AB4BEcTWkrL55jPJanLCBFch7sHcpjvCKUJZuX3gPp5AAGgMHWYS%2bQv8iY4hsIH4l7uis4rg5Tbu2ul63X3cNaCk27KHFL8fdRvNlr0cavHwP6IK4LpZDE0jO%2bzkwQ%3d%3d&fich=InformacaoBaseXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -35,13 +35,13 @@
       "copy": "data/raw/13ea4746b101-InformacaoBaseXVII_json.txt",
       "bytes": 565872,
       "sha256": "13ea4746b10104f6a3cd5397db5c06916dfddf2e63793652ad57b9611a2eb854",
-      "fetchedAt": "2026-11-19T12:44:02.278Z"
+      "fetchedAt": "2026-11-19T17:27:44.503Z"
     },
     {
       "id": "ar-orgaos:fd1a60fd3d48",
       "name": "Assembleia da República · Composição de Órgãos",
       "page": "https://www.parlamento.pt/Cidadania/Paginas/DAComposicaoOrgaos.aspx",
-      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=%2bplcJ3dTUVID9ADPxWaqxsOquZ%2fEHmWYw2skwvGnY0d7eLEYOEktPmB6PNBpxYi0tJBnwPhqP7HuJm6LURQZ6p4%2f%2fHOaq1PzFRBZRq6gdd3%2b%2f32ThEpUrl7NUVn%2bsFTT3Vtmk%2bKeEdwkBS2SDwh3boVF2aX78bwrOXDpm%2bqEtRfWGd8bWNBMYBNzX6az68yZLtzw%2fwsPeXeWcdPhpAupO8ZAoX%2fWzR0tXduNudiftJRG4x1FyaRG4nBoeaCXXgaFGhbxExoHLh5ScIUDJh%2fJwku7N61SGfzey0Aob8OUYTVY5eIgSjKpqPgJs8dd4cLI84BQ6JGxSVNALlMo3NWzG%2bltviHokojX%2b8miy8EwxaReTrcJoSCyhArz3F9JVLofQyb%2fjjt0jifURnv%2b2Gmc2ivZFJ2WBrqfOF7oL%2fNwDjU42n2FCMlapU8cEDi%2bLH2D&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
+      "url": "https://app.parlamento.pt/webutils/docs/doc.txt?path=EbilDmmrRUEZuH6SygQ9A%2fEU2L9SOfzCdeFahKHxG8g9L5DoUQ1ywMhHnUijhkuBA6aqVc%2bpfTqru7Ken8vXyxitlmB7gx8vp5kycEl5I5%2fU2NDA5ZFuATkSFNGDmmHwyOVyUrvmPapaIhPd3Nt9v3IvXuZF0gK1qgnvXfzU2Qm7h2kG6EpGoY8eRHn4kgyW8Zymn0%2bqBxB06tHdSiU2ooIQ9CAt5MhnpwEQbozI1%2feJhiZPCWLRfsEpumgjwZLuulRPBdBlAGezZ%2bEC%2b%2b%2fJc6TAJ1ZrFgCE%2bhNL5vkpUqavhmOrcdo1XklDId%2fnhmFn3eNECgINTlQOzp8r4ezOJhyfBvaCYuB9vxPgUO3CeNdt2jSLI6cjKHIDaSpe5ilP%2fpbeP3jdDGyMi1EJDed2DJ74YgH1HzP4JcsNod4Ik9c%3d&fich=OrgaoComposicaoXVII_json.txt&Inline=true",
       "legislature": "XVII",
       "licence": "\"Os dados podem ser livremente reutilizados por qualquer instituição ou pessoa para a criação de novos conteúdos, devendo apenas ser mencionada a fonte (Assembleia da República)\"",
       "licenceUrl": "https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx",
@@ -49,7 +49,7 @@
       "copy": "data/raw/fd1a60fd3d48-OrgaoComposicaoXVII_json.txt",
       "bytes": 5331361,
       "sha256": "fd1a60fd3d48ca7dcf0978144a31d5a4ad51b18e0b73659d9de70c3263862174",
-      "fetchedAt": "2026-11-19T12:44:11.532Z"
+      "fetchedAt": "2026-11-19T17:27:50.176Z"
     }
   ],
   "parties": [
