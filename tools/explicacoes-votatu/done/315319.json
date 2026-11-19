@@ -1,0 +1,17 @@
+{
+ "id": "315319",
+ "tituloSimples": "Baixar de 25 % para 15 % o imposto sobre rendas de habitação",
+ "cardText": "A taxa de imposto sobre as rendas de casas arrendadas para habitação baixaria de 25 % para 15 % no IRS, com reduções para contratos de 5 anos ou mais.",
+ "hoje": "Segundo o texto, os rendimentos das rendas de casas arrendadas para habitação pagam no IRS (o imposto sobre o rendimento das pessoas) uma taxa autónoma de 25 %, ou seja, uma taxa própria só para esses rendimentos. O texto diz que o senhorio já pode deduzir despesas como o IMI (o imposto anual sobre o imóvel) e o condomínio.",
+ "oQueMudaria": [
+  "A taxa autónoma sobre as rendas de arrendamento para habitação passaria de 25 % para 15 %.",
+  "O texto prevê reduções dessa taxa para contratos de habitação permanente: de 5 anos até menos de 10, menos 5 pontos percentuais, e mais 1 ponto por cada renovação com igual duração, até mais 5 pontos; de 10 anos até menos de 20, menos 10 pontos; de 20 anos ou mais, e no direito real de habitação duradoura (sobre a prestação mensal), menos 14 pontos. O texto não diz se estas reduções já existem.",
+  "Exceção: essas reduções não se aplicariam a contratos feitos a partir de 1 de janeiro de 2024 cuja renda mensal ultrapasse em 50 % os limites gerais de renda por tipologia e concelho (tabelas da Portaria n.º 176/2019). A parte final desse ponto está pouco clara."
+ ],
+ "quemSeriaAfetado": "Os senhorios que recebem rendas de habitação e pagam IRS sobre elas.",
+ "porque": "Quem propõe diz que o Estado fica com um quarto das rendas e que isso empurra casas para o alojamento turístico ou para contratos não declarados. Diz que um imposto menor permitiria rendas mais baixas para o mesmo ganho, traria casas vazias para o arrendamento e daria um incentivo a declarar os contratos.",
+ "quando": "Entraria em vigor com o primeiro Orçamento do Estado depois da publicação.",
+ "naPratica": "Um senhorio que arrenda uma casa para habitação num contrato curto, sem direito às reduções por duração. Admita-se 10 000 € de renda por ano sujeita a imposto, já sem as despesas deduzidas.\nHoje: 25 % × 10 000 € = 2 500 € de imposto.\nCom esta lei: 15 % × 10 000 € = 1 500 € de imposto.\nDiferença: 1 000 € a menos de imposto por ano.",
+ "sha256": "7804d89455d89e6d8c0acbce9204e1e77886f665fb6f52795981f07abcd99f21",
+ "doneOn": "2026-11-19"
+}

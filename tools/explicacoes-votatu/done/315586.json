@@ -1,0 +1,19 @@
+{
+ "id": "315586",
+ "tituloSimples": "Subir a retribuição e dar suplemento de turno e valor por antiguidade a bombeiros",
+ "cardText": "Os bombeiros das equipas de intervenção permanente passariam a ter retribuição-base do nível 7 (979,05 € em 2025, em vez de 926,42 €), suplemento de turno de 25 % por serviço noturno e diuturnidades por antiguidade.",
+ "hoje": "Segundo o texto, a remuneração dos bombeiros das equipas de intervenção permanente (equipas de bombeiros voluntários pagas pelas câmaras e pela Autoridade Nacional de Emergência e Proteção Civil) corresponde ao nível 6 da tabela remuneratória única da Administração Pública, 926,42 € em 2025. O texto não refere suplemento de turno nem diuturnidades.",
+ "oQueMudaria": [
+  "A retribuição passaria para o nível 7 da mesma tabela, 979,05 € em 2025, segundo a introdução.",
+  "Quando o serviço fosse total ou parcialmente à noite, haveria um suplemento de turno de 25 % da retribuição-base mensal, a somar a ela.",
+  "As diuturnidades (valores a mais por antiguidade nas equipas) seriam de 16,25 € aos 3 anos, 32,5 € aos 6, 48,75 € aos 9 e 65 € ao último escalão. O texto escreve «1 anos» para este escalão, o que não bate com os anos anteriores. Depois dos 12 anos, seriam 32,50 € por cada período ou renovação do protocolo de criação da equipa.",
+  "Cada diuturnidade venceria no primeiro dia do mês seguinte ao fim de cada período.",
+  "Valeria para as equipas compostas por bombeiros de associações humanitárias de bombeiros voluntários do continente."
+ ],
+ "quemSeriaAfetado": "Os bombeiros das equipas de intervenção permanente das associações do continente. O texto não diz quem pagaria o custo acrescido.",
+ "porque": "Quem propõe diz que as equipas têm de se organizar em turnos e que o suplemento deve igualar o do trabalho noturno. Diz que o aumento tem em conta o esforço na época de fogos de 2025, e que as diuturnidades são de três em três anos porque cada protocolo de criação das equipas dura três anos.",
+ "quando": "Entraria em vigor com o primeiro Orçamento do Estado depois da publicação.",
+ "naPratica": "Um bombeiro de uma equipa de intervenção permanente, com valores de 2025 do texto. Admita-se um mês com serviço noturno.\nHoje: retribuição-base de 926,42 €.\nCom esta lei: base de 979,05 € e suplemento de turno de 25 % × 979,05 = 244,76 € (arredondado), ou seja, 979,05 + 244,76 = 1 223,81 €.\nDiferença: 1 223,81 − 926,42 = 297,39 € a mais nesse mês, sem contar a diuturnidade. Num mês sem serviço noturno, só a base muda: 979,05 − 926,42 = 52,63 € a mais.",
+ "sha256": "f6c8bd92317f11002e814996bffaf009614f8363bcf3879b9f749d197fe304ff",
+ "doneOn": "2026-11-19"
+}

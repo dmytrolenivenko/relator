@@ -1,0 +1,17 @@
+{
+ "id": "315560",
+ "tituloSimples": "Baixar por etapas o IRC das empresas, até 17 % em 2027",
+ "cardText": "O imposto sobre os lucros das empresas (IRC) desceria para 18 % em 2026 e 17 % a partir de 2027; as PME pagariam 15 % nos primeiros 50 000 € de lucro.",
+ "hoje": "Esta proposta altera o Código do IRC, o imposto sobre os lucros das empresas. O texto não indica a taxa geral de hoje. Diz que Portugal tem a segunda taxa máxima de IRC da OCDE, a que se somam a derrama municipal, de até 1,5 %, e a derrama estadual, de até 9 % (taxas adicionais sobre o lucro).",
+ "oQueMudaria": [
+  "A taxa geral do IRC seria de 18 % nos períodos de tributação (o ano em que a empresa apura o imposto) que comecem em 2026 e de 17 % nos que comecem em ou depois de 1 de janeiro de 2027.",
+  "As mesmas taxas e datas valeriam para o rendimento das entidades com sede ou direção efetiva em Portugal que não exerçam, a título principal, atividade comercial, industrial ou agrícola.",
+  "As pequenas ou médias empresas e as de pequena-média capitalização (Small Mid Cap) com atividade agrícola, comercial ou industrial a título principal pagariam 15 % nos primeiros 50 000 € de matéria coletável (o lucro sobre o qual se paga o imposto). O resto pagaria a taxa geral. Valeria desde os períodos que comecem em ou depois de 1 de janeiro de 2026."
+ ],
+ "quemSeriaAfetado": "As empresas e outras entidades que pagam IRC. A taxa de 15 % seria para as pequenas ou médias empresas e as de pequena-média capitalização.",
+ "porque": "Quem propõe diz que a taxa elevada atrasa o investimento, o emprego e a atração de empresas estrangeiras. Diz também que descer o imposto pode compensar parte da receita, porque o crescimento da economia aumenta o lucro tributável.",
+ "quando": "A taxa geral seria de 18 % para períodos iniciados em 2026 e de 17 % desde 1 de janeiro de 2027. A taxa de 15 % vale desde 1 de janeiro de 2026. A lei só entraria em vigor com o Orçamento do Estado seguinte à publicação, e o texto não diz o que acontece se isso for depois de 2026 começar.",
+ "naPratica": "Uma empresa com 100 000 € de lucro sobre o qual se paga imposto. O texto não indica a taxa de hoje, por isso comparam-se os anos que ele fixa.\nSem ser pequena ou média: 2026: 18 % × 100 000 = 18 000 €; 2027: 17 % × 100 000 = 17 000 €.\nSendo pequena ou média: 2026: 15 % × 50 000 + 18 % × 50 000 = 7 500 + 9 000 = 16 500 €; 2027: 7 500 + 17 % × 50 000 = 7 500 + 8 500 = 16 000 €.\nCom 40 000 € de lucro, a pequena ou média paga 15 % × 40 000 = 6 000 € nos dois anos.",
+ "sha256": "73333b85eeb17ae5cf60f8fb1cac0465b98d5f08413ce78246bcb16f7c5edf87",
+ "doneOn": "2026-11-19"
+}
