@@ -1,0 +1,17 @@
+{
+ "id": "356929",
+ "tituloSimples": "Subir o abatimento ao IRS pelo terceiro filho e seguintes até aos seis anos",
+ "cardText": "O acréscimo ao abatimento no IRS pelo terceiro dependente e seguintes, até seis anos, passaria de 300 € para 600 € em 2028 (450 € em 2027).",
+ "hoje": "O texto altera o Código do IRS. Segundo o texto, hoje há um acréscimo à dedução à coleta (um valor abatido ao imposto a pagar) de 300 € para o segundo dependente e seguintes, ou 150 € se for só um contribuinte.",
+ "oQueMudaria": [
+  "Para o segundo dependente, o acréscimo manter-se-ia em 300 € (150 € se for só um contribuinte), se tiver até seis anos a 31 de dezembro do ano do imposto, seja qual for a idade do primeiro.",
+  "Para o terceiro dependente e seguintes, o acréscimo passaria a 600 € (300 € se for só um contribuinte), com a mesma condição de idade, seja qual for a idade do primeiro e do segundo.",
+  "Em 2027 o acréscimo seria de 450 € (225 €). Os 600 € e 300 € valeriam a partir de 1 de janeiro de 2028."
+ ],
+ "quemSeriaAfetado": "As famílias com três ou mais dependentes, pelo terceiro e seguintes até seis anos. Com um ou dois dependentes, nada mudaria.",
+ "porque": "Quem propõe diz que a natalidade é um desafio, com 1,4 filhos por mulher em 2024 contra 2,1 para renovar as gerações, e que só 4,8 % das famílias têm 3 ou mais filhos, segundo o INE. Diz que o terceiro filho é o que permite aumentar a fecundidade. Diz que a subida em dois passos acautela as contas públicas.",
+ "quando": "Entraria em vigor com o Orçamento do Estado seguinte. Em 2027 aplicam-se 450 € e 225 €; a partir de 1 de janeiro de 2028, 600 € e 300 €. O texto não diz o que valeria se a lei entrasse em vigor depois de 1 de janeiro de 2027.",
+ "naPratica": "Duas famílias com todos os dependentes até seis anos a 31 de dezembro (assumido), valores de quem não é só um contribuinte.\nFamília com 2 dependentes: acréscimo de 300 € hoje e com esta lei. Nada muda.\nFamília com 3 dependentes: hoje 300 + 300 = 600 €; em 2027, 300 + 450 = 750 €; desde 2028, 300 + 600 = 900 €.\nDiferença: mais 150 € abatidos ao imposto em 2027 e mais 300 € desde 2028, só com terceiro dependente ou seguintes.",
+ "sha256": "b1cf36130f49f968968d2bcf6b20ede9778c38438856f8893a171e6f146be31b",
+ "doneOn": "2026-11-19"
+}
