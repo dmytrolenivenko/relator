@@ -157,6 +157,10 @@ In `deploy-prod.yml`: step **6c** runs `publish` before the build (a law finishe
 Env: `GEMINI_API_KEY` (repo secret), `VP_EXPL_MAX_CALLS` (300; every attempt counts), `VP_EXPL_MINUTES` (40), `VP_EXPL_MODEL`, `VP_EXPL_BATCH` (3 laws per call; 1 = off), `VP_EXPL_ONLY` (ids, for a trial).
 The run logs `Gemini recusou a chamada N` for every call the API did not accept and keeps them in `state.json` → `runs[].rejected`.
 `numbers [id…]` checks every number of a draft against its law (free); `validate` runs the script rules on `ready/`.
+
+**Folders (2026-11-19):** `draft/` = Gemini is still working on the law; `ready/` = finished and on the site (the 222 reviewed by hand
+before 2026-11-18, and every law Gemini finishes since). `run` moves a law's file `draft/` → `ready/` itself when its loop ends in
+`publish` (at the start and end of every run, also without a key). Nobody moves files by hand; Gemini's first text stays in `history/`.
 Locally behind a proxy with its own certificate: `NODE_OPTIONS=--use-system-ca`.
 
 ## explicacoes-votatu/queue.cjs — explanations for the 525 Vota tu laws (on the subscription)
