@@ -1,0 +1,44 @@
+{
+ "id": "357055",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 339 words; the published cap for this law is 300: cut background, statistics and repetition, never a rule, condition, number or deadline",
+   "evidence": "script word count",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context is summarised in hoje and porque."
+  },
+  {
+   "article": "N.º 1 (Recomendação sobre Ekrem İmamoğlu)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the first point of oQueMudaria."
+  },
+  {
+   "article": "N.º 2 (Resposta firme perante a repressão)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the second point of oQueMudaria."
+  },
+  {
+   "article": "N.º 3 (Monitorização e critérios de Copenhaga)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in the third point of oQueMudaria."
+  }
+ ],
+ "good": [
+  "Accurately reflects a parliamentary resolution recommending actions to the Government.",
+  "Clearly explains the international context regarding Turkey and Ekrem İmamoğlu.",
+  "Card text is concise, opens with the main effect, and stays within the token limit."
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "357053",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações",
+   "status": "covered",
+   "mustCover": true,
+   "why": "All four recommendations to the Government and the context from the preamble are included in the explanation."
+  }
+ ],
+ "good": [
+  "Accurate numbers from the text (149 to 91 plants, 2014 to 2026, 21 in April 2026).",
+  "Clearly presents the initiative as a recommendation to the Government rather than a binding law.",
+  "Na Prática section properly frames the outcome conditionally ('Se o Governo seguir a recomendação')."
+ ]
+}

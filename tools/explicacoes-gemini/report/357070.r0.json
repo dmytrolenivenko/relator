@@ -1,0 +1,35 @@
+{
+ "id": "357070",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Exposição de motivos",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Valores do salário mínimo e dados do Banco de Portugal corretamente refletidos."
+  },
+  {
+   "article": "1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Elaboração de estudos técnicos sobre a compressão salarial contemplado."
+  },
+  {
+   "article": "2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Constituição de grupo de trabalho interministerial contemplado."
+  },
+  {
+   "article": "3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Apresentação de relatório à Assembleia da República contemplado."
+  }
+ ],
+ "good": [
+  "Uso correto dos números e dados estatísticos presentes na iniciativa.",
+  "Boa articulação entre o enquadramento do Banco de Portugal e o pedido de estudos."
+ ]
+}
