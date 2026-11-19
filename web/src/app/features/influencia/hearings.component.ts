@@ -165,6 +165,7 @@ import { SwitchComponent } from '../../shared/switch.component';
           <label class="search"><span class="sr-only">Procurar entidade ou assunto</span>
             <input type="search" autocomplete="off" [placeholder]="phone() ? 'Procurar entidade ou assunto' : 'Procurar entidade ou assunto — ex.: Ordem dos Médicos, habitação'" [value]="q()" (input)="go({ q: $any($event.target).value.trim() || null })">
           </label>
+          <p class="group-label">Quem e sobre quê</p>
           <label><span class="sr-only">Quem falou</span>
             <select (change)="go({ quem: groupParam($any($event.target).value) })">
               <option value="" [selected]="!group()">Todos os grupos</option>
@@ -177,6 +178,13 @@ import { SwitchComponent } from '../../shared/switch.component';
                              (themeChange)="setTheme($event)" (extra)="go({ tema: OTHER, sub: null, comissao: null })" />
             </div>
           }
+          <label><span class="sr-only">Ligadas a uma lei</span>
+            <select (change)="go({ lei: $any($event.target).value || null })">
+              <option value="" [selected]="!withLaw()">Com ou sem lei</option>
+              <option value="1" [selected]="withLaw()">Só ligadas a uma lei ({{ nf(linked()) }})</option>
+            </select>
+          </label>
+          <p class="group-label">Quando</p>
           <label><span class="sr-only">Mês</span>
             <select (change)="go({ mes: $any($event.target).value || null })">
               <option value="" [selected]="!month()">Todos os meses</option>
@@ -191,20 +199,17 @@ import { SwitchComponent } from '../../shared/switch.component';
               </select>
             </label>
           }
-          <label><span class="sr-only">Ligadas a uma lei</span>
-            <select (change)="go({ lei: $any($event.target).value || null })">
-              <option value="" [selected]="!withLaw()">Com ou sem lei</option>
-              <option value="1" [selected]="withLaw()">Só ligadas a uma lei ({{ nf(linked()) }})</option>
-            </select>
-          </label>
-          <button type="button" class="order" (click)="go({ ordem: oldest() ? null : 'antigas' })">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button>
-          @if (active() || oldest()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-        </vp-filter-sheet></div>
-
-        <section class="sec" aria-label="Lista">
+          <div class="fb-foot">
+            @if (active() || oldest()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+            <button type="button" class="order" (click)="go({ ordem: oldest() ? null : 'antigas' })">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button>
+          </div>
+        </vp-filter-sheet>
           <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? t().one : t().many }}@if (active() || group()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" />@if (group(); as g) { · {{ groupLabel(g) }} }@if (month(); as m) { · {{ monthLong(m) }} }@if (law(); as i) { @if (f.initiatives[i]; as ini) { · sobre <a [routerLink]="lawPath(ini.stage)" [queryParams]="{ abrir: i }">{{ ini.type }} {{ ini.number }}</a> } }
             <vp-src [items]="shownItems()" [title]="label() + ' com estes filtros'" />
             <vp-info label="Sobre esta lista">{{ t().info }} Não se liga nenhuma organização a outras páginas pelo nome.</vp-info></p>
+        </div>
+
+        <section class="sec" aria-label="Lista">
           <vp-lobby-note>Só o que passa pelas comissões do Parlamento. Com a lei do lobby, cada entidade pública publica as reuniões que concede.</vp-lobby-note>
           <!-- One row for every list (docs/design.md §7.3): it opens in place, one at a time, in the address (?abrir=). -->
           <div class="ltab">

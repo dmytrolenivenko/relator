@@ -92,7 +92,8 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
       <div class="filter-bar pt-filters" role="group" aria-label="Filtrar as iniciativas"><vp-filter-sheet>
         <label class="search"><span class="sr-only">Procurar no título</span>
           <input type="search" [ngModel]="query()" (ngModelChange)="setQuery($event)" [placeholder]="phone ? 'Procurar no título' : 'Procurar no título — ex.: IRS, imigração'"></label>
-        <div class="theme-field"><span class="pt-label">Tema</span>
+        <p class="group-label">A iniciativa</p>
+        <div class="theme-field"><span class="sr-only">Tema</span>
           <vp-theme-pick [value]="theme()" [counts]="themeCounts()" [extras]="extras" [extraValue]="none() ? 'none' : null"
                          (themeChange)="setTheme($event)" (extra)="setNone()" /></div>
         <div class="choice" role="group" aria-label="Estado">
@@ -102,13 +103,14 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
               {{ s.label }}<b>{{ stateCounts().get(s.key) ?? 0 }}</b></button>
           }
         </div>
-      </vp-filter-sheet></div>
-      <p class="pt-hits"><strong>{{ list().length }}</strong> {{ list().length === 1 ? 'iniciativa' : 'iniciativas' }}
-        <vp-src [items]="listReceipt()" [title]="listTitle()" />
-        @if (none()) { <vp-theme-active extraLabel="sem tema" (clear)="setTheme(noFilter)" /> }
-        @else { <vp-theme-active [value]="theme()" (clear)="setTheme(noFilter)" /> }
-        @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
-      </p>
+        <div class="fb-foot">@if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }</div>
+      </vp-filter-sheet>
+        <p class="hits pt-hits" role="status"><b>{{ list().length }}</b> {{ list().length === 1 ? 'iniciativa' : 'iniciativas' }}
+          <vp-src [items]="listReceipt()" [title]="listTitle()" />
+          @if (none()) { <vp-theme-active extraLabel="sem tema" (clear)="setTheme(noFilter)" /> }
+          @else { <vp-theme-active [value]="theme()" (clear)="setTheme(noFilter)" /> }
+        </p>
+      </div>
       @for (k of [listKey()]; track k) {
         @if (list().length) {
           <vp-initiative-list [items]="list()" [initial]="page" [showHead]="false" [title]="listTitle()" [src]="file().src.themes" [votesByIni]="votesByIni()" [parties]="parties()" [highlight]="code()" />
@@ -145,13 +147,7 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
     .pt-key .k-fill { width: 18px; height: 8px; border-radius: 2px; background: var(--muted); }
     .pt-key .k-tick { width: 3px; height: 14px; border-radius: 1px; background: var(--ink); }
     .pt-key .hint { margin: 0; }
-    .pt-filters { border-top: 1px solid var(--line); }
-    .pt-label { display: none; }
     .choice button { white-space: nowrap; }
-    .search input { min-height: 36px; padding: 6px 10px; font: 14px var(--sans); border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); color: var(--ink); }
-    .pt-hits { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font-size: 14px; color: var(--muted); }
-    .pt-hits strong { color: var(--ink); font-size: 16px; }
-    .reset { font: 600 13px var(--sans); color: var(--green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .pt > * { min-width: 0; }
     /* Phone (the phone layer, styles.css): rows full-bleed, the open one a tinted band to the screen edges; name and share on
        one line, the bar under them, then the comparison and the count in small type. The key's sentence goes (the rows say it). */
@@ -169,7 +165,6 @@ const pctText = (p: number): string => (p < 10 ? p : Math.round(p)).toLocaleStri
       .pt-word { font-size: 12.5px; }
       .pt-key .hint { display: none; }
       .pt-back { min-height: 40px; }
-      .pt-label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
     }
   `
 })

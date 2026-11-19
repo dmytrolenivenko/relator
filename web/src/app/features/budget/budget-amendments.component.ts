@@ -102,6 +102,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Absten√ß√
                 <label class="search"><span class="sr-only">Procurar proposta</span>
                   <input type="search" autocomplete="off" placeholder="Procurar n√∫mero ou t√≠tulo" [value]="q()" (input)="q.set($any($event.target).value.trim()); reset()">
                 </label>
+                <p class="group-label">A proposta</p>
                 <label><span class="sr-only">Resultado</span>
                   <select (change)="state.set($any($event.target).value); reset()">
                     <option value="" [selected]="!state()">Todos os resultados</option>
@@ -122,9 +123,10 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Absten√ß√
                     </select>
                   </label>
                 }
-                @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-              </vp-filter-sheet></div>
-              <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'proposta' : 'propostas' }}@if (filtered()) { de {{ nf(all().length) }} }</p>
+                <div class="fb-foot">@if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }</div>
+              </vp-filter-sheet>
+                <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'proposta' : 'propostas' }}@if (filtered()) { de {{ nf(all().length) }} }</p>
+              </div>
               <ol class="orows am-list">
                 @for (a of shown().slice(0, limit()); track a.id) {
                   <li vp-orow [open]="voteOpen() === a.id && opens(a)" [key]="'am-' + a.id" [label]="'Proposta ' + a.number" [opens]="opens(a)" (toggle)="voteOpen.set(voteOpen() === a.id ? null : a.id)">
@@ -215,7 +217,7 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'Absten√ß√
     .dep { font-size: 12.5px; font-weight: 400; color: var(--muted); }
     .panel { display: grid; gap: 12px; min-width: 0; }
     /* The list's filters sit inside the opened fold: not sticky (the fold is short-lived), on the panel's white. */
-    .panel .filter-bar { position: static; padding: 0 0 12px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .panel .filter-bar { position: static; padding: 0 0 12px; background: none; border: 0; border-radius: 0; }
     @media (max-width: 560px) {
       /* The list: flush in the fold (no card inside it). */
       .panel { padding: 0; border: 0; background: none; }

@@ -534,8 +534,11 @@ stay **cards only**.
 2. `vp-fin-counts`: two or three key numbers (`.strip.counts`): number + (i) + a few-word label.
 3. **One chart**. Its form is the screen's own, its "how to read" sits behind *Como ler* ⓘ, and the filters that change it sit
    inside the chart section.
-4. The `.filter-bar` (Parlamento's look since 19 Nov 2026): search on top, then each filter **with its name over it**, the order
-   («Mais recentes primeiro» as one `.order` button on dated lists, a select named «Ordenar por» otherwise), Limpar filtros as a link.
+4. The `.filter-bar`, **the standard filter panel** (Votações' look since 19 Nov 2026), always in this order:
+   search · `<p class="group-label">` + its filters (each **with its name over it**; one group per thing filtered: «A lei»,
+   «O contrato», «Quem e sobre quê», «Quando»…) · `.fb-foot` (Limpar filtros on the left; the order on the right: one `.order`
+   button «Mais recentes primeiro» on a dated list, a select «Ordenar por» when there are more orders; «Agrupar por» there too) ·
+   the `.hits` count, **inside the bar** after `</vp-filter-sheet>`, under a rule. Phones: search + «Filtros», the count under them.
 5. `.hits` ("**N** de M" and what narrowed them).
 6. Rows that open in place (name + `.caret`; a name that leads to a page ends in `›`).
 7. `details.fold` for what only some readers want.
@@ -706,7 +709,7 @@ columns: the column's square and its word (A favor · Abstenção · Contra), ea
 | `.hub-card` | a landing card | The whole card is the link. On hover it lifts 2px, the ring appears, the arrow moves and the chart darkens. If its bars are links, the card is a `div` with the name stretched over it. |
 | `details.fold` | what only some readers want | one quiet bar (17px, green, `›` that turns); on a phone, a full-width disclosure row between hairlines |
 | `.hub-also` | a link from one section or screen to the next | one line on `--band` |
-| `.filter-bar` | a list's filters, as Votações' panel: on a computer a `.panel` box (not pinned), on a phone the pinned search + «Filtros» | search on its own row; filters in a 4-column grid (2 under 860px), each with its visible name (the `<span class="sr-only">` inside a filter's `<label>` shows there); `.order` the outlined order button; `.reset` (Limpar filtros) a link |
+| `.filter-bar` | a list's filters, the standard panel (as Votações): on a computer a `.panel` box, on a phone search + «Filtros» with the count under them; never pinned | search on its own row; `.group-label` rows; filters in a 4-column grid (2 under 860px), each with its visible name (the `<span class="sr-only">` inside a filter's `<label>` shows there); `.fb-foot` last row (`.reset` link left, `.order` button or «Ordenar por» right); `.hits` inside, under a rule |
 
 ### 7.7 Text that is too long
 
@@ -841,7 +844,7 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
    cards inside the band lose their card look.
 4. **Folds are disclosure rows:** full width between two hairlines. An open one is tinted.
 5. **Filters are a sheet.** The `.filter-bar` shows only the search field and a "Filtros" button, with a green count of how many
-   filters are on.
+   filters are on, and the list's count on the line under them (as Votações; the bar is not pinned).
    - The button opens a **bottom sheet** over a dimmed page (rgba ink .38), with every control full width (48px), a grab handle
      and **"Feito"**.
    - A choice applies at once (`vp-filter-sheet`).

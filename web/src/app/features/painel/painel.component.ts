@@ -145,26 +145,30 @@ interface ContractRow {
           <label class="search"><span class="sr-only">Procurar quem compra ou quem tem o contrato</span>
             <input type="search" [value]="lq()" (input)="typed($any($event.target).value)" [placeholder]="phone ? 'Comprador ou fornecedor' : 'Procurar quem compra ou quem tem o contrato'" autocomplete="off">
           </label>
+          <p class="group-label">O contrato</p>
           <label><span class="sr-only">Valor</span>
             <select (change)="set({ valor: $any($event.target).value || null })">
               <option value="" [selected]="!band()">Todos os valores</option>
               @for (b of bands; track b.key) { <option [value]="b.key" [selected]="b.key === band()">{{ b.label }}</option> }
             </select>
           </label>
-          <label><span class="sr-only">Ordenar por</span>
-            <select (change)="set({ ordem: $any($event.target).value === 'valor' ? null : $any($event.target).value })">
-              @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
-            </select>
-          </label>
           <!-- The site's theme filter (docs/design.md §6.6): the buyer's NIF → its ministry (SIOE) → budget area → theme. -->
           @if (!themeFixed()) {
             <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [value]="themeF()" (themeChange)="setTheme($event)" /></div>
           }
-          @if (listFiltered() || anyFilter() || (themeOn() && !themeFixed())) { <button type="button" class="reset" (click)="clearAll()">Limpar filtros</button> }
-        </vp-filter-sheet></div>
-        <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
+          <div class="fb-foot">
+            @if (listFiltered() || anyFilter() || (themeOn() && !themeFixed())) { <button type="button" class="reset" (click)="clearAll()">Limpar filtros</button> }
+            <label><span class="sr-only">Ordenar por</span>
+              <select (change)="set({ ordem: $any($event.target).value === 'valor' ? null : $any($event.target).value })">
+                @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
+              </select>
+            </label>
+          </div>
+        </vp-filter-sheet>
+          <p class="hits" role="status">@if (!full() && !d()) { @if (listRows().length === bigCount()) { Os <b>{{ nf(bigCount()) }}</b> maiores contratos } @else { <b>{{ nf(listRows().length) }}</b> dos {{ nf(bigCount()) }} maiores contratos } } @else { <b>{{ nf(listRows().length) }}</b> {{ listRows().length === 1 ? 'contrato' : 'contratos' }} }@if (listRows().length) { · {{ eur(listEuros()) }} } @if (dLabel()) { · {{ dLabel() }} }@if (cLabel()) { · {{ cLabel() }} }@if (k() >= 0) { · {{ kindName(k()) }} }@if (m()) { · termina em {{ monthLabel(m()) }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />
           @if (listRows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button>@if (full()) { · <button type="button" class="link" (click)="ics()">Calendário (.ics)</button> } }
           <vp-info label="Sobre esta lista">@if (full()) { Todos os contratos de {{ dLabel() }} com fim previsto até {{ monthLabel(f.months[f.months.length - 1]) }} e sem contrato seguinte registado. } @else { Os {{ nf(bigCount()) }} maiores contratos do país. Escolha um distrito para ver todos os seus contratos, com o objeto de cada um e o calendário. } {{ endNote }}</vp-info></p>
+        </div>
         @if (shardLoading()) { <p class="hint" data-loading>A carregar os contratos de {{ dLabel() }}…</p> }
         @if (themeOn()) { <p class="hint th-note">Só os compradores dos ministérios deste tema, pelo NIF (SIOE). Os gráficos e os totais do mercado não dizem quem comprou, por isso não aparecem com um tema.</p> }
         <ol class="orows">

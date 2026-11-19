@@ -67,17 +67,21 @@ const place = (name: string): string => name.replace(/^(município|câmara munic
             <label class="search"><span class="sr-only">Procurar um município</span>
               <input type="search" placeholder="Procurar um município" autocomplete="off" [value]="query()" (input)="setQuery($any($event.target).value)">
             </label>
-            <label><span class="sr-only">Ordenar por</span>
-              <select (change)="order.set($any($event.target).value)">
-                @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
-              </select>
-            </label>
+            <p class="group-label">O município</p>
             <!-- The site's theme filter, switched off: a câmara's contracts have no subject in the official files (docs/design.md §6.6). -->
             <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-            @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-          </vp-filter-sheet></div>
-          <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'município' : 'municípios' }}@if (filtered()) { de {{ nf(rows().length) }} }@if (subset(); as sub) { · {{ sub.label }} }@if (shown().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
+            <div class="fb-foot">
+              @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+              <label><span class="sr-only">Ordenar por</span>
+                <select (change)="order.set($any($event.target).value)">
+                  @for (o of orders; track o.key) { <option [value]="o.key" [selected]="o.key === order()">{{ o.label }}</option> }
+                </select>
+              </label>
+            </div>
+          </vp-filter-sheet>
+            <p class="hits" role="status"><b>{{ nf(shown().length) }}</b> {{ shown().length === 1 ? 'município' : 'municípios' }}@if (filtered()) { de {{ nf(rows().length) }} }@if (subset(); as sub) { · {{ sub.label }} }@if (shown().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
             <vp-info label="Sobre esta lista">Os contratos que cada município celebrou em 2025 e 2026 no Portal BASE. A barra mede a ordem escolhida e cada linha abre o município.</vp-info></p>
+          </div>
           <ol class="orows muns">
             @for (r of visible(); track r.m.nif) {
               <li vp-orow [open]="opened() === r.m.nif" [key]="r.m.nif" [label]="r.m.name" (toggle)="toggle(r.m.nif)">

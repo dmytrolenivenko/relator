@@ -103,6 +103,7 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
           <label class="search"><span class="sr-only">Procurar por nome ou NIF</span>
             <input type="search" autocomplete="off" placeholder="Procurar por nome ou NIF" [value]="q() ?? ''" (input)="set({ q: $any($event.target).value.trim() || null })">
           </label>
+          <p class="group-label">O organismo</p>
           @if (d.withTypes) {
             <label><span class="sr-only">Ministério</span>
               <select (change)="set({ ministerio: $any($event.target).value || null })">
@@ -121,13 +122,6 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
                 }
               </select>
             </label>
-            <label><span class="sr-only">Agrupar por</span>
-              <select (change)="set({ agrupar: $any($event.target).value || null })">
-                <option value="" [selected]="!group()">Sem grupos</option>
-                <option value="ministerio" [selected]="group() === 'ministerio'">Ministério</option>
-                <option value="unidade" [selected]="group() === 'unidade'">Tipo de unidade</option>
-              </select>
-            </label>
           }
           <!-- The site's theme filter (docs/design.md §6.6): a public buyer through its ministry (SIOE) → budget area → theme. -->
           @if (!themeFixed()) {
@@ -135,20 +129,32 @@ import { EntidadeFact, EntidadeOpenComponent } from './entidade-open.component';
               <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" [off]="!d.withTypes" (themeChange)="setTheme($event)" />
             </div>
           }
-          @if (anyFilter()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-        </vp-filter-sheet></div>
-        <!-- A <select> cannot colour its options: the type colours are named here, under the filters, once. -->
-        @if (typesKey().length) {
-          <p class="ty-key">@for (k of typesKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<vp-info label="Sobre as cores">{{ orgTypeRule }}</vp-info></p>
-        }
-
-        <section class="sec" aria-label="Lista">
+          <div class="fb-foot">
+            @if (anyFilter()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+            @if (d.withTypes) {
+              <label><span class="sr-only">Agrupar por</span>
+                <select (change)="set({ agrupar: $any($event.target).value || null })">
+                  <option value="" [selected]="!group()">Sem grupos</option>
+                  <option value="ministerio" [selected]="group() === 'ministerio'">Ministério</option>
+                  <option value="unidade" [selected]="group() === 'unidade'">Tipo de unidade</option>
+                </select>
+              </label>
+            }
+          </div>
+        </vp-filter-sheet>
           @if (needsFull()) {
             <p class="hits" role="status" data-loading>A carregar a lista completa…</p>
           } @else {
           <p class="hits" role="status"><b>{{ nf(total()) }}</b> {{ total() === 1 ? 'empresa ou organismo' : 'empresas e organismos' }}@if (anyFilter()) { de {{ nf(allCount()) }} } · por {{ orderLabel() }}@if (subsetN()) { · os {{ subsetN() }} {{ topWords() }} }@if (minSel() >= 0) { · {{ d.ministries[minSel()] }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" />@if (total()) { · <button type="button" class="link" [disabled]="csvPending()" (click)="csv()">{{ csvPending() ? 'A preparar…' : 'Folha de cálculo (CSV)' }}</button> }
             <vp-info label="Sobre esta lista">Contratos de {{ d.years.join(' e ') }} por NIF. Só aparecem empresas e organismos com pelo menos 3 contratos ou 1 M€ em contratos@if (d.withFunds) { ou com fundos europeus }; quem tem menos não tem página. A barra mede a ordem escolhida; cada linha abre-se aqui e o nome leva à página da empresa ou do organismo. Ajuste direto: sem acordos-quadro, só com 30 contratos ou mais.@if (papelSel() === 'fundos') { Fundos europeus: o que o PRR (como beneficiário final ou direto) e o Portugal 2030 já pagaram a esse NIF, e ao lado o contratado ou aprovado. }</vp-info></p>
           }
+        </div>
+        <!-- A <select> cannot colour its options: the type colours are named here, under the filters, once. -->
+        @if (typesKey().length) {
+          <p class="ty-key">@for (k of typesKey(); track k.label) { <span><i [style.background]="k.color"></i>{{ k.label }}</span> }<vp-info label="Sobre as cores">{{ orgTypeRule }}</vp-info></p>
+        }
+
+        <section class="sec" aria-label="Lista">
           @if (themeOn()) { <p class="hint th-note">Só organismos públicos: um fornecedor não tem ministério nos ficheiros oficiais, e é o ministério (SIOE) que dá o tema.</p> }
           <!-- Three levels (docs/design.md §7.3): the row → opened in place (vp-entidade-open, ?abrir=NIF) → the entity's page (the name's link). -->
           <ng-template #row let-r>

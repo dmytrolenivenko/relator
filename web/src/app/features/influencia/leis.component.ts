@@ -147,6 +147,7 @@ import { SwitchComponent } from '../../shared/switch.component';
           <label class="search"><span class="sr-only">Procurar lei ou entidade</span>
             <input type="search" autocomplete="off" [placeholder]="phone() ? 'Procurar lei ou entidade' : 'Procurar lei ou entidade ouvida — ex.: habitação, Ordem dos Advogados'" [value]="q()" (input)="go({ q: $any($event.target).value.trim() || null, abrir: null })">
           </label>
+          @if (mode() === 'discussao' || !themeFixed()) { <p class="group-label">A lei</p> }
           @if (mode() === 'discussao') {
             <label><span class="sr-only">Fase</span>
               <select (change)="go({ fase: $any($event.target).value || null, abrir: null })">
@@ -161,14 +162,17 @@ import { SwitchComponent } from '../../shared/switch.component';
                              (themeChange)="setTheme($event)" (extra)="setOther()" />
             </div>
           }
-          @if (canOrder()) {
-            <button type="button" class="order" (click)="go({ ordem: oldest() ? null : 'antigas', abrir: null })">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button>
-          }
-          @if (filtered() || oldest()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-        </vp-filter-sheet></div>
+          <div class="fb-foot">
+            @if (filtered() || oldest()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+            @if (canOrder()) {
+              <button type="button" class="order" (click)="go({ ordem: oldest() ? null : 'antigas', abrir: null })">{{ oldest() ? 'Mais antigas primeiro' : 'Mais recentes primeiro' }}</button>
+            }
+          </div>
+        </vp-filter-sheet>
+          <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? m().one : m().many }}@if (filtered()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" /> · {{ orderLabel().toLowerCase() }}@if (other(); as o) { · <a [routerLink]="o.link" [queryParams]="otherQuery()">+{{ nf(o.n) }} em {{ o.label }} ›</a> }</p>
+        </div>
 
         <section class="sec" aria-label="Lista das leis">
-          <p class="hits" role="status"><b>{{ nf(listed().length) }}</b> {{ listed().length === 1 ? m().one : m().many }}@if (filtered()) { de {{ nf(total()) }} } <vp-theme-active [value]="themeF()" [extraLabel]="otherOnly() ? 'outras comissões' : null" (clear)="clearTheme()" /> · {{ orderLabel().toLowerCase() }}@if (other(); as o) { · <a [routerLink]="o.link" [queryParams]="otherQuery()">+{{ nf(o.n) }} em {{ o.label }} ›</a> }</p>
           <div class="ltab">
             @if (listed().length) {
               <ol class="lrows">

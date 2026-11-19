@@ -80,26 +80,30 @@ import { SwitchComponent } from '../../shared/switch.component';
             <label class="search"><span class="sr-only">Procurar uma categoria ou código CPV</span>
               <input type="search" [value]="q()" (input)="setQ($any($event.target).value)" [placeholder]="phone ? 'Categoria ou código CPV' : 'Procurar uma categoria ou código CPV'" autocomplete="off">
             </label>
+            <p class="group-label">A categoria</p>
             <label><span class="sr-only">Tamanho</span>
               <select [value]="size()" (change)="size.set($any($event.target).value)">
                 @for (s of sizes; track s.key) { <option [value]="s.key">{{ s.label }}</option> }
               </select>
             </label>
-            <label><span class="sr-only">Ordenar por</span>
-              <select (change)="dir.set($any($event.target).value)">
-                <option value="desc" [selected]="dir() === 'desc'">Maior primeiro</option>
-                <option value="asc" [selected]="dir() === 'asc'">Menor primeiro</option>
-              </select>
-            </label>
             <!-- The site's theme filter, switched off: CPV says what was bought, not what for (docs/design.md §6.6). -->
             <div class="theme-field"><span class="sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-            @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
-          </vp-filter-sheet></div>
-          <p class="hits" role="status">
+            <div class="fb-foot">
+              @if (filtered()) { <button type="button" class="reset" (click)="clear()">Limpar filtros</button> }
+              <label><span class="sr-only">Ordenar por</span>
+                <select (change)="dir.set($any($event.target).value)">
+                  <option value="desc" [selected]="dir() === 'desc'">Maior primeiro</option>
+                  <option value="asc" [selected]="dir() === 'asc'">Menor primeiro</option>
+                </select>
+              </label>
+            </div>
+          </vp-filter-sheet>
+            <p class="hits" role="status">
             <b>{{ ranked().length }}</b> {{ ranked().length === 1 ? 'categoria' : 'categorias' }}@if (filtered()) { de {{ d.markets.length }} } · por {{ lens().label.toLowerCase() }}@if (subset(); as sub) { · {{ sub.label }} }
             @if (opened() && !phone) { · <button type="button" class="link" (click)="toggle(opened()!)">Fechar a categoria aberta</button> }
             @if (ranked().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }
           </p>
+          </div>
           <ol class="orows cats">
             @for (r of shown(); track r.m.code) {
               <li vp-orow [open]="opened() === r.m.code" [key]="r.m.code" [label]="r.m.name" (toggle)="toggle(r.m.code)">

@@ -78,6 +78,7 @@ import { SwitchComponent } from '../../shared/switch.component';
         <label class="search"><span class="sr-only">Procurar organização ou cliente</span>
           <input type="search" autocomplete="off" [value]="query()" (input)="set(query, $any($event.target).value)" [placeholder]="phone() ? 'Procurar organização' : 'Procurar organização, sigla ou cliente — ex.: Galp, APED'">
         </label>
+        <p class="group-label">A organização</p>
         <label><span class="sr-only">Categoria</span>
           <select (change)="set(category, $any($event.target).value)">
             <option value="" [selected]="!category()">Todas as categorias</option>
@@ -92,20 +93,23 @@ import { SwitchComponent } from '../../shared/switch.component';
         </label>
         <!-- No official link from a registrant to a subject (docs/design.md §6.6): the theme control is here, switched off, with its line. -->
         <div class="theme-field"><span class="theme-label sr-only">Tema</span><vp-theme-pick [off]="true" /></div>
-        @if (!top()) {
-          <label><span class="sr-only">Ordenar por</span>
-            <select (change)="set(order, $any($event.target).value)">
-              @for (o of orders; track o.key) { <option [value]="o.key" [selected]="order() === o.key">{{ o.label }}</option> }
-            </select>
-          </label>
-        }
-        @if (active() || order() !== 'nome') { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
-      </vp-filter-sheet></div>
-
-      <section class="sec" aria-label="Lista">
-      <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} } @else if (order() !== 'nome') { · {{ orderLabel().toLowerCase() }} }
+        <div class="fb-foot">
+          @if (active() || order() !== 'nome') { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
+          @if (!top()) {
+            <label><span class="sr-only">Ordenar por</span>
+              <select (change)="set(order, $any($event.target).value)">
+                @for (o of orders; track o.key) { <option [value]="o.key" [selected]="order() === o.key">{{ o.label }}</option> }
+              </select>
+            </label>
+          }
+        </div>
+      </vp-filter-sheet>
+        <p class="hits" role="status"><b>{{ nf(filtered().length) }}</b> {{ filtered().length === 1 ? 'organização' : 'organizações' }}@if (active()) { de {{ nf(f.rows.length) }} }@if (top()) { · as {{ top() }} com mais {{ unit() }} } @else if (order() !== 'nome') { · {{ orderLabel().toLowerCase() }} }
         <vp-src [items]="shownItems()" title="Organizações com estes filtros" />
         <vp-info label="Sobre esta lista">Os dados são declarados por cada organização e publicados pela Comissão Europeia. As categorias, as áreas de interesse e o que cada organização representa estão nos termos da versão portuguesa do registo; o resto (nome, forma jurídica, clientes) nas palavras de cada organização. Ficam de fora as pessoas singulares (trabalhadores por conta própria), as moradas, os telefones e os nomes das pessoas. O número do registo não é um NIF: estas organizações não se ligam às páginas de Finanças.</vp-info></p>
+      </div>
+
+      <section class="sec" aria-label="Lista">
       <vp-lobby-note>É o registo de Bruxelas. O registo português (RTRI) funciona por inteiro a partir de 1 de janeiro de 2027, com clientes, rendimentos e apoios públicos declarados.</vp-lobby-note>
 
       <!-- One row for every list (docs/design.md §7.3): it opens in place, one at a time, in the address (?abrir=). -->

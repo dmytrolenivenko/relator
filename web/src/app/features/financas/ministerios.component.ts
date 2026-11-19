@@ -78,6 +78,7 @@ import { SwitchComponent } from '../../shared/switch.component';
               <label class="search"><span class="sr-only">Procurar um ministério</span>
                 <input type="search" [value]="q()" (input)="setQ($any($event.target).value)" placeholder="Procurar um ministério" autocomplete="off">
               </label>
+              <p class="group-label">O ministério</p>
               @if (!themeFixed()) {
                 <div class="theme-field"><span class="sr-only">Tema</span>
                   <vp-theme-pick [value]="themeF()" [counts]="themeCounts()" (themeChange)="setTheme($event)" />
@@ -90,15 +91,18 @@ import { SwitchComponent } from '../../shared/switch.component';
                   <option value="3000">3 000 ou mais contratos</option>
                 </select>
               </label>
-              <!-- The order as a select, as on Categorias and Municípios: three chips on a row of their own left the bar on two rows. -->
-              <label><span class="sr-only">Ordenar por</span>
-                <select (change)="sort.set($any($event.target).value)">
-                  @for (o of sorts; track o.key) { <option [value]="o.key" [selected]="sort() === o.key">{{ o.label }}</option> }
-                </select>
-              </label>
-              @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
-            </vp-filter-sheet></div>
-            <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" /> · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }@if (rows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }</p>
+              <!-- The panel's last row (the standard filter panel): Limpar on the left, «Ordenar por» on the right. -->
+              <div class="fb-foot">
+                @if (filtered()) { <button type="button" class="reset" (click)="reset()">Limpar filtros</button> }
+                <label><span class="sr-only">Ordenar por</span>
+                  <select (change)="sort.set($any($event.target).value)">
+                    @for (o of sorts; track o.key) { <option [value]="o.key" [selected]="sort() === o.key">{{ o.label }}</option> }
+                  </select>
+                </label>
+              </div>
+            </vp-filter-sheet>
+              <p class="hits" role="status"><b>{{ rows().length }}</b> {{ rows().length === 1 ? 'linha' : 'linhas' }}@if (filtered()) { de {{ list().length }} } <vp-theme-active [value]="themeF()" (clear)="clearTheme()" /> · {{ sortLabel() }}@if (joint(); as j) { @if (!phone) { · {{ j }} de organismos com dois ou três ministérios } }@if (rows().length) { · <button type="button" class="link" (click)="csv()">Folha de cálculo (CSV)</button> }</p>
+            </div>
             @if (sort() === 'valor') {
               <ul class="wk-legend"><li><i class="sz"></i>Com concurso ou outro procedimento</li><li><i class="dir"></i>Sem concurso (ajuste direto)</li><li><i class="fw"></i>Ao abrigo de acordo-quadro</li></ul>
             }
