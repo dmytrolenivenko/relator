@@ -1,0 +1,28 @@
+{
+ "id": "315150",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Reabilitação da EN 268)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece em oQueMudaria e na cardText com a extensão de 1,5 km."
+  },
+  {
+   "article": "Alínea a) (Repavimentação e bermas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no segundo ponto de oQueMudaria e na cardText."
+  },
+  {
+   "article": "Alínea b) (Litígios judiciais)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece no terceiro ponto de oQueMudaria."
+  }
+ ],
+ "good": [
+  "Excelente síntese que respeita todos os detalhes e pormenores do texto original."
+ ]
+}

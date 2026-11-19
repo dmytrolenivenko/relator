@@ -1,0 +1,24 @@
+{
+ "id": "315050",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "tituloSimples",
+   "quote": "Recomendar ao Governo a regulamentação urgente do Fundo de Emergência para la Habitação",
+   "problem": "Erro de ortografia em espanhol ('la Habitação')",
+   "evidence": "absent from text",
+   "severity": "medium"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Pontos 1 e 2 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Os prazos e o financiamento dos programas de habitação constam da explicação."
+  }
+ ],
+ "good": [
+  "Boa síntese dos objetivos do fundo de emergência."
+ ]
+}

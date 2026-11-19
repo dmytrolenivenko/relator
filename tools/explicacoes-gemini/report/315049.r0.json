@@ -1,0 +1,17 @@
+{
+ "id": "315049",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Pontos 1, 2 e 3 da Resolução",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todos os pontos da recomendação foram abordados na explicação."
+  }
+ ],
+ "good": [
+  "Explicação concisa e objetiva.",
+  "Boa articulação com o texto original."
+ ]
+}

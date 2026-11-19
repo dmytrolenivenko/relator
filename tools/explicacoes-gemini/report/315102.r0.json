@@ -1,0 +1,18 @@
+{
+ "id": "315102",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo único (Recomendações)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as três alíneas de recomendação foram incluídas no 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Clareza na distinção de que se trata de uma recomendação sem força obrigatória direta.",
+  "Bom alinhamento do texto da 'naPratica' com a natureza de resolução.",
+  "Resumo fiel e conciso nos campos de título e cardText."
+ ]
+}

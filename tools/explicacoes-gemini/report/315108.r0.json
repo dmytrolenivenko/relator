@@ -1,0 +1,36 @@
+{
+ "id": "315108",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Aplicação do regime)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta do primeiro ponto do que mudaria."
+  },
+  {
+   "article": "Artigo 2.º (Eliminação do adiantamento)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta do segundo ponto do que mudaria."
+  },
+  {
+   "article": "Artigo 3.º (Medidas administrativas)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta do terceiro ponto do que mudaria."
+  },
+  {
+   "article": "Artigo 4.º (Campanhas de informação)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Consta do terceiro ponto do que mudaria."
+  }
+ ],
+ "good": [
+  "Cobertura rigorosa de todos os pontos da iniciativa.",
+  "Distingue bem entre o regime atual e a recomendação proposta.",
+  "Na prática exemplifica perfeitamente a mudança pretendida."
+ ]
+}

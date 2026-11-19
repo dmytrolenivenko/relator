@@ -1,0 +1,18 @@
+{
+ "id": "315152",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Preâmbulo / Recomendações",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Todas as quatro recomendações foram detalhadamente cobertas na secção 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "Resumo fiel do projeto de resolução.",
+  "Exemplo prático claro e correto.",
+  "Linguagem simples e acessível."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "id": "315050",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "1.º - Regulamentação do Fundo",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "2.º - Programas financiados",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Precise capture of the 30-day deadline and the two key programs.",
+  "Clear 'naPratica' example highlighting the non-binding nature of a resolution.",
+  "Clean and readable layout following all instructions."
+ ]
+}

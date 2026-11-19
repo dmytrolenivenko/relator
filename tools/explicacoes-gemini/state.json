@@ -2,14 +2,24 @@
  "model": "gemini-3.5-flash-lite",
  "laws": {
   "315031": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255774d54417a4d7a59334c54466d4f5455744e44517a5a53303459544e6d4c5463344d4459314e6a4d774d6a646d4e69356b62324d3d&fich=e0103367-1f95-443e-8a3f-7806563027f6.doc&Inline=true",
    "sha256": "0e6f08e829e53a26a4308f82d737d0eb4c01552046c1e1f3b3c613ce5509a08e",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 222,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315032": {
    "stage": "done",
@@ -96,14 +106,24 @@
    "lei": false
   },
   "315037": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a426d4d6a67305a4459334c5441314f446b744e4449344d7931684f574e6a4c54677a4f44566c4d6d517a4f44526a5a53356b62324d3d&fich=0f284d67-0589-4283-a9cc-8385e2d384ce.doc&Inline=true",
    "sha256": "16f0b2dc640db78701e78c559032913917b7771a461ea587f0fc7df86bb7254b",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 204,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315038": {
    "stage": "write",
@@ -216,24 +236,44 @@
    "note": "Vota tu pool: left for the stronger model"
   },
   "315049": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6469596a68684e6a67334c575a6d4e4445744e445a685a693169595445784c575a6c4e4445325a6a55354f574e684d43356b62324e34&fich=7bb8a687-ff41-46af-ba11-fe416f599ca0.docx&Inline=true",
    "sha256": "79e625dd1c0d69c3cd456cb1827d927bfe7f8777d82f7fbf9326915b3713f83b",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 212,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315050": {
-   "stage": "write",
-   "round": 0,
+   "stage": "done",
+   "round": 1,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6c68596a55774f4464684c57526a4d6a63744e4463324d4330344d7a67354c5449775a574d774d4445354f47497a5969356b62324e34&fich=9ab5087a-dc27-4760-8389-20ec00198b3b.docx&Inline=true",
    "sha256": "85de4d57879f080c2d3ebdcb9e68fb2b817cff16f77695b724ad624ae1a9490f",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 191,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315051": {
    "stage": "write",
@@ -276,24 +316,44 @@
    "lei": false
   },
   "315054": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a686a4e445535596a6c684c54686b4d3245744e4759794d53303459546b774c575a694e6d566c4f5463314e544d334f43356b62324e34&fich=8c459b9a-8d3a-4f21-8a90-fb6ee9755378.docx&Inline=true",
    "sha256": "40c3945b9000d14da3205cf067f05c28078e33610250ca38bc325f86d6b7bd09",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 201,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315055": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59324d4745794d4441344c5459334e7a4d744e4451794d5330344e7a56684c5751794d7a4e684d5745794f474d784d43356b62324e34&fich=660a2008-6773-4421-875a-d233a1a28c10.docx&Inline=true",
    "sha256": "1ff7c14333aa3456cac8ee3ebdc562b4d7913173fa844db42ebef60debd37093",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 332,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-19"
   },
   "315056": {
    "stage": "write",
@@ -306,14 +366,24 @@
    "lei": false
   },
   "315057": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c324a6c4f5445354d546c6c4c54526d595751744e4445314d693168597a42694c5445325a6a6c6d4d54686d5a574a694d69356b62324e34&fich=be91919e-4fad-4152-ac0b-16f9f18febb2.docx&Inline=true",
    "sha256": "7675f46909a59787ab47144dd8d612f625c6430d4c49a6697f29b795e08605b4",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 253,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315058": {
    "stage": "write",
@@ -450,14 +520,24 @@
    "lei": false
   },
   "315069": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245354d4751355a6a466d4c5459344d7a63744e4759304d4330355a4451324c574a6c4f444d795954646c4e474a694f53356b62324e34&fich=a90d9f1f-6837-4f40-9d46-be832a7e4bb9.docx&Inline=true",
    "sha256": "16be79f7ab4fa2aa6599b58a4944b3569ef3e1ea152585d6c12d50665f43a032",
-   "lei": false
+   "lei": false,
+   "usePdf": true,
+   "tier": 300,
+   "lastWords": 170,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315070": {
    "stage": "write",
@@ -500,14 +580,24 @@
    "note": "Vota tu pool: left for the stronger model"
   },
   "315074": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49305a574d324d324d324c546b305a4441744e444e6d4e6931684e5449324c574a684d4459324e4463314f4455314e69356b62324e34&fich=24ec63c6-94d0-43f6-a526-ba0664758556.docx&Inline=true",
    "sha256": "cf92d45d16a61a7447fec5dbcf1703ab27b71ce0637011b030bce6bca0ada4a3",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 345,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-19"
   },
   "315075": {
    "stage": "write",
@@ -520,14 +610,24 @@
    "lei": false
   },
   "315076": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59784e44637a5a57517a4c54497a595755744e446c6a4e4331695a44557a4c57466d596a4977596a56694f4459784e69356b62324e34&fich=61473ed3-23ae-49c4-bd53-afb20b5b8616.docx&Inline=true",
    "sha256": "330150d33cb98ef407fecc242e724efdb927a25cd0398a631ea90a56d2290833",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 255,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315077": {
    "stage": "write",
@@ -590,34 +690,73 @@
    "doneOn": "2026-11-17"
   },
   "315082": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 0,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51315a5459354e4751784c5755315a5451744e4749795a5331684e57557a4c546b7a4d5464694d6d566d4f47526a5969356b62324e34&fich=45e694d1-e5e4-4b2e-a5e3-9317b2ef8dcb.docx&Inline=true",
    "sha256": "b3fda5bc43077be30a63c97a2e91fea93a06ae5c9a839fcc7a8a2dcb66316050",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): tituloSimples is 16 words (4-14)",
+    "write r0: tituloSimples is 17 words (4-14)",
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "315083": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a46684e5452684d6a5a6b4c574e6c4f5467744e4467325a6930354e4449774c54637a5a5755794f47517a4d6a4e6d4d53356b62324e34&fich=1a54a26d-ce98-486f-9420-73ee28d323f1.docx&Inline=true",
    "sha256": "a1f7e6695c4356d6bb002447804e4463bb8cc51b5b9a753c900593bee8d90104",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): tituloSimples is 15 words (4-14)"
+   ],
+   "lastWords": 336,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-19"
   },
   "315084": {
-   "stage": "write",
-   "round": 0,
+   "stage": "done",
+   "round": 1,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32466a4d7a51345a5749324c574935595463744e4745774e533035596a5a6c4c5464684d6a59334d3255315a4759794d79356b62324e34&fich=ac348eb6-b9a7-4a05-9b6e-7a2673e5df23.docx&Inline=true",
    "sha256": "bf3131b5bb38edfebe7786b4e0a529fe1bd3cb6f6b621bd0f3b515ad4efe96c0",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "badLog": [
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "solo": true,
+   "lastWords": 174,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315085": {
    "stage": "done",
@@ -654,24 +793,48 @@
    "lei": false
   },
   "315087": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 0,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a64695a6d4a6d597a4d354c5449354d3249744e4459304e5331684e5455774c5755355a5455354d4455354e544e685953356b62324e34&fich=7bfbfc39-293b-4645-a550-e9e5905953aa.docx&Inline=true",
    "sha256": "37852280aa3fbf05e90ee6b80940de84565f98bf37b49f91f9481641d4d48261",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "315088": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4979597a6b7859324e694c545a684e6a49744e4463794d433169596a67784c544a694f544d304e446b315a5446684f53356b62324e34&fich=22c91ccb-6a62-4720-bb81-2b934495e1a9.docx&Inline=true",
    "sha256": "c8675bb0f2de6acefea59ba501bff111d58d5296f77f254e5102e0e9c4643a14",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 302,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-19"
   },
   "315089": {
    "stage": "write",
@@ -694,14 +857,28 @@
    "note": "Vota tu pool: left for the stronger model"
   },
   "315091": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a557a4e7a52684d574d354c57466c4f4459744e4759784d6931685a6a4d344c54517a4e6a41794e324d784f544d324e69356b62324e34&fich=5374a1c9-ae86-4f12-af38-436027c19366.docx&Inline=true",
    "sha256": "1f9cc79be54a50738474eef4829f01c67b9a3214a2ee6843e97a9eca1c206031",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 237,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315092": {
    "stage": "done",
@@ -748,24 +925,49 @@
    "doneOn": "2026-11-17"
   },
   "315094": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 0,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566a4d6a6b31596d49334c5449355a5467744e474e6c4d6930344e6a64684c5467794e4456694f47597a4f474e695953356b62324e34&fich=ec295bb7-29e8-4ce2-867a-8245b8f38cba.docx&Inline=true",
    "sha256": "56e518b1de33da6ad27826ecf7b051cf8d82a44a2ead709b342419ca977752b0",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "write r0: tituloSimples is 15 words (4-14)",
+    "write r0: tituloSimples is 20 words (4-14)"
+   ],
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "315095": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b304e7a4d345a574d784c5441305a4755744e4459334e4331684d546b304c546334595751794f5751354d444d334d43356b62324e34&fich=94738ec1-04de-4674-a194-78ad29d90370.docx&Inline=true",
    "sha256": "4082b3411cfa07f5fe856796d11b769613203295ea1e8ab446b4d7d4eb3cb2b8",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "write r0: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 183,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315096": {
    "stage": "done",
@@ -818,34 +1020,72 @@
    "lei": false
   },
   "315100": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 0,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3255794f44426a4d6d49794c574e684e6a55744e474a6c4e43303559575a684c5467355a6a59315a6a5a6a597a67324e53356b62324e34&fich=e280c2b2-ca65-4be4-9afa-89f65f6cc865.docx&Inline=true",
    "sha256": "71b51ea9c6d7270d79251a9dde5a6ab64041cdcf256d6843ea70df96a0f467ea",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "badLog": [
+    "write r0: tituloSimples is 15 words (4-14)",
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "write r0: tituloSimples is 15 words (4-14)"
+   ],
+   "solo": true,
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "315101": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32466c4e446b334f57466a4c574e6d596d49744e475a684e7931694e6d55794c54426d5a44417a4d6a6c6c4d474d7a5a69356b62324e34&fich=ae4979ac-cfbb-4fa7-b6e2-0fd0329e0c3f.docx&Inline=true",
    "sha256": "c974316df51bb2128e562c55612fc91ca7f7c3fe7af379209fd253eee539ecd0",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 272,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315102": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32566c4d5463314d5463304c5467354d7a6b744e4751335a5331684d6d59354c5746695a6a41334e4751344f5745324d43356b62324e34&fich=ee175174-8939-4d7e-a2f9-abf074d89a60.docx&Inline=true",
    "sha256": "c71494ae521aefcf8b25e2ddf1bf37c63432b9d724aa26626bb24053cc9d9333",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 247,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315103": {
    "stage": "write",
@@ -878,14 +1118,24 @@
    "lei": false
   },
   "315106": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a6b784e7a4e68595751354c5445304f4463744e4452684f5330344d5451344c574d774e7a4d304e7a49784e7a63795979356b62324e34&fich=9173aad9-1487-44a9-8148-c0734721772c.docx&Inline=true",
    "sha256": "56ba62f47501d536fe3a41a2d90cedbe560e33c00b12076eb301c35ff01d29e7",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 222,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315107": {
    "stage": "write",
@@ -898,14 +1148,24 @@
    "lei": false
   },
   "315108": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32457a595441354d7a426d4c544e6d595467744e444d334f5330354d6a67334c544e6c5a444934595759324d4449315953356b62324e34&fich=a3a0930f-3fa8-4379-9287-3ed28af6025a.docx&Inline=true",
    "sha256": "2541756d63763b8862eec342f85eb9725cca83ebb6420a1909335c121fc8bfe5",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 261,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315109": {
    "stage": "done",
@@ -958,14 +1218,24 @@
    "lei": false
   },
   "315112": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41315954426b4e5759784c5455314e7a6b744e4449344f533169593249304c5755334d3249304d5455355a6a51785a69356b62324d3d&fich=05a0d5f1-5579-4289-bcb4-e73b4159f41f.doc&Inline=true",
    "sha256": "32ad824f5892c62bf9122fce12a07ee122cdca1225938cc3d10181dfd0e1a7cf",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 217,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315113": {
    "stage": "done",
@@ -1048,24 +1318,44 @@
    "lei": false
   },
   "315118": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a51334e4463775a6a6b774c54417a4f4463744e445a6b4d4331685a54426d4c574e6d597a4530596a417a4e544d774e53356b62324e34&fich=47470f90-0387-46d0-ae0f-cfc14b035305.docx&Inline=true",
    "sha256": "ece73d39bd4e0d9ad0dec7d366bd416b8652ce78b5fd90a2795b91964b24f2ce",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 202,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315119": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45324d4759335a44526a4c5455785a4459744e44597a4e433034593245784c545a6b4e6d526c596a4d78595467304d69356b62324e34&fich=160f7d4c-51d6-4634-8ca1-6d6deb31a842.docx&Inline=true",
    "sha256": "5474bba1d6c840461401908fb9caa41373857c1e1347d4cde836e9cdf95e9d06",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 310,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-19"
   },
   "315120": {
    "stage": "write",
@@ -1098,14 +1388,28 @@
    "doneOn": "2026-11-17"
   },
   "315122": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67774e546b784e7a4d7a4c545532593251744e475a694e5330344e32466a4c5459354e546b794f544e6a597a4a6a5a43356b62324e34&fich=80591733-56cd-4fb5-87ac-6959293cc2cd.docx&Inline=true",
    "sha256": "76e0178d782ad22d698aa02ce705551b3cfa7fdf08606d85a217d9ce08c4fb30",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 289,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315123": {
    "stage": "write",
@@ -1118,14 +1422,28 @@
    "lei": false
   },
   "315124": {
-   "stage": "write",
-   "round": 0,
+   "stage": "done",
+   "round": 1,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3259314d6d49314f474d794c5745344e3245744e445535596930344e4467324c545a694e7a5933596d49354e44497a4d69356b62324e34&fich=f52b58c2-a87a-459b-8486-6b767bb94232.docx&Inline=true",
    "sha256": "ae059676a3ba1cfa210b94545a7351d63ccbfab2a10dd74ace2be697bfa250d0",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 295,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315125": {
    "stage": "done",
@@ -1148,44 +1466,88 @@
    "doneOn": "2026-11-17"
   },
   "315126": {
-   "stage": "write",
-   "round": 0,
+   "stage": "done",
+   "round": 2,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55354d6a55314e4751334c54526d4e3249744e474d304d5330354f544e6c4c544d7a5a574669596a646b596a646c4e53356b62324e34&fich=592554d7-4f7b-4c41-993e-33eabb7db7e5.docx&Inline=true",
    "sha256": "5a950fa1686ba757baab91ad4431d2b1f647aaa9d4fe451138f97d51d7bbfd5c",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 303,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315127": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5932597a4a6b5957466a4c544e684f474d744e44566b4f5331685a47457a4c5752684d32453359545a6d4e6a6c6b4e53356b62324e34&fich=66c2daac-3a8c-45d9-ada3-da3a7a6f69d5.docx&Inline=true",
    "sha256": "f236a85f1f2783ef7b136185033d53aad1d2fca74c6ef4286074ef75b9632be2",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 216,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315128": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45344e575a6d5a4451784c5455774e4745744e4449335a6930355a4751794c5751794d574d775a6a51324d7a4a6a5a53356b62324e34&fich=185ffd41-504a-427f-9dd2-d21c0f4632ce.docx&Inline=true",
    "sha256": "94a9b696a091c6fa773ec51f078f04194c8050b994dc1d9fcdb590e36a2d0ca9",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 281,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315129": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3246694d7a526b4d4745344c574d7a5a574d744e444578596931695a6a63324c54677a597a42694e324d304d4745334f43356b62324e34&fich=ab34d0a8-c3ec-411b-bf76-83c0b7c40a78.docx&Inline=true",
    "sha256": "5b5f8f6155aeec694d46b60ef97592cc8da5c85966732ec9eab933cb096b292e",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 318,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-19"
   },
   "315130": {
    "stage": "done",
@@ -1208,14 +1570,28 @@
    "doneOn": "2026-11-17"
   },
   "315131": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6a597a6b314f5459334c54517a4d4755744e44553359693168596d59314c5759774e6d51325a6d59794e44557a5a69356b62324e34&fich=6cc95967-430e-457b-abf5-f06d6ff2453f.docx&Inline=true",
    "sha256": "00b0e9aba2820137c4adc0d2c7e27def1ac43ef337baa9843b37d1befc691681",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 298,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315132": {
    "stage": "done",
@@ -1328,14 +1704,28 @@
    "doneOn": "2026-11-17"
   },
   "315138": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55325a5749774d6a4d324c5463774e7a67744e4455784e4330354e4459324c5451774d6d457a4d4445354f47526c4d53356b62324e34&fich=56eb0236-7078-4514-9466-402a30198de1.docx&Inline=true",
    "sha256": "fe263b7cc677e0de1cf4488c0657707748c8058b96bbeae57f049f7153820b7d",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 322,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-19"
   },
   "315139": {
    "stage": "done",
@@ -1368,24 +1758,48 @@
    "lei": false
   },
   "315141": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a646a4d7a42695a6a686a4c5451324e4755744e4445334f5331694d6d557a4c5751324f4749324d444668596d59325969356b62324e34&fich=7c30bf8c-464e-4179-b2e3-d68b601abf6b.docx&Inline=true",
    "sha256": "f3eceb065bbdd75c0de232b47d971a44f1b06f602839444e981a69642669c57e",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   ],
+   "lastWords": 340,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-19"
   },
   "315142": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3246684e574d314d7a51774c5449354e7a67744e475531597930344e3259314c54526859545a6a4d6a677a4f44466d5969356b62324e34&fich=aa5c5340-2978-4e5c-87f5-4aa6c28381fb.docx&Inline=true",
    "sha256": "ef10bb1a9da97c5e8b0c5128cc04ce74c79c7327e8e57ab1880c408b74911b1c",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 242,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315143": {
    "stage": "done",
@@ -1408,14 +1822,24 @@
    "doneOn": "2026-11-17"
   },
   "315144": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32457a595745774d5751784c546377595449744e4467795a4331695a4451314c5759784d446c6a5a574d35596a56684f43356b62324e34&fich=a3aa01d1-70a2-482d-bd45-f109cec9b5a8.docx&Inline=true",
    "sha256": "5979457b0713ac33287f7e35ad10146e50638c967d8643bb410ce3a2b7cfba9b",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 196,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315145": {
    "stage": "write",
@@ -1478,44 +1902,84 @@
    "doneOn": "2026-11-17"
   },
   "315150": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3251324f5751355a574d344c544d354d4463744e4455784d4330354e446c694c5759305a574a6a595456694e6a56694d79356b62324e34&fich=d69d9ec8-3907-4510-949b-f4ebca5b65b3.docx&Inline=true",
    "sha256": "0d8eea3c4d51bd6969e37547a6e80cb9f63406cbe0c63a12189b7f195ccb85c4",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 274,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315151": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a677a5a6a466b596a4a694c575131595749744e474d314e7930354d6a466c4c5445774d324d354f4463325a4451335a53356b62324e34&fich=83f1db2b-d5ab-4c57-921e-103c9876d47e.docx&Inline=true",
    "sha256": "c3f88bf43ece3f70b30f5b73f1723f7f0771f6b8d769551693d0de72c003ac8b",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 244,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315152": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a64694d7a5a694e4445774c574530596d45744e4746684f4330344d54686b4c575a6b4e4441785a6a49315a5455795a69356b62324e34&fich=7b36b410-a4ba-4aa8-818d-fd401f25e52f.docx&Inline=true",
    "sha256": "63b4686eb1dc88911ebf1abe875bfda68c96fbd4873c1cc0b2f9900b6b74b45e",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 281,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315153": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a41774f4455355a6a5a6a4c5455344e6a49744e446b32596931694f4455784c546730597a67784d6d56684e5755795a69356b62324e34&fich=00859f6c-5862-496b-b851-84c812ea5e2f.docx&Inline=true",
    "sha256": "bfdac7e4fe6cf8694e1590c7a3dafe97497beba3e79b6c4c074e476be8101228",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 231,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315154": {
    "stage": "write",
@@ -1528,24 +1992,37 @@
    "lei": false
   },
   "315155": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a4d314e4745774d5445324c574d30597a51744e446469597930344e6a59314c54526c4d6d49354e4467774d54417a4d53356b62324e34&fich=354a0116-c4c4-47bc-8665-4e2b94801031.docx&Inline=true",
    "sha256": "aea6981c39a58061cfe84feb6af107d8fd3215f0ee3034126c48823315022432",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 243,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "315156": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67324f544d334d474d304c5755335a4449744e4759304d69303459545a6c4c5463774f5463774e3255785a4441345979356b62324e34&fich=869370c4-e7d2-4f42-8a6e-709707e1d08c.docx&Inline=true",
    "sha256": "fba4810fdd826f9577dd90e35d54a34bb9a0c18b869b5a23348596d87ddcfb95",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 228
   },
   "315157": {
    "stage": "write",
@@ -1787,14 +2264,17 @@
    "doneOn": "2026-11-17"
   },
   "315177": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3249304d574533593246694c5755794d474d744e4751355979303459574d774c5451324e446c6c597a51335a6a6b314e79356b62324e34&fich=b41a7cab-e20c-4d9c-8ac0-4649ec47f957.docx&Inline=true",
    "sha256": "10ef805b7e38e51e84a51f30d89fd30437ebcf9ed30bb2315ffc6fec17c598be",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 253
   },
   "315178": {
    "stage": "write",
@@ -1841,14 +2321,17 @@
    "lei": false
   },
   "315181": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59784d7a67354d6d52694c54466c5a6d4d744e4749784e4331694d47566c4c546c6b5a6a466d595445324d4459325a43356b62324e34&fich=613892db-1efc-4b14-b0ee-9df1fa16066d.docx&Inline=true",
    "sha256": "2000d98b3e4f21a6dcac374eaec611c7d1edb6fe49c1dd0303fc1ae09e613996",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 195
   },
   "315182": {
    "stage": "write",
@@ -1885,14 +2368,24 @@
    "doneOn": "2026-11-17"
   },
   "315184": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a45344e545a6d59546b344c57557a59546b744e446c6c5a6931694e6a51794c545a6d59325a6a4d7a59784f5455345a43356b62324e34&fich=1856fa98-e3a9-49ef-b642-6fcfc361958d.docx&Inline=true",
    "sha256": "bbb528f9c3feb6b725f4891bc07adcaa820092bfc87f5d919ffbc037f0cdc355",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 303,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "doneOn": "2026-11-19"
   },
   "315185": {
    "stage": "done",
@@ -1959,14 +2452,20 @@
    "lei": false
   },
   "315191": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a49774f4441335a5449314c54526c4f4451744e4445784f433034596d45324c574e6d5957466859546b344e44566c4f53356b62324e34&fich=20807e25-4e84-4118-8ba6-cfaaaa9845e9.docx&Inline=true",
    "sha256": "4516abda16aa85d698e7ed160ef6d69670903f6cb521eb7b07352f1d8f3b8c91",
-   "lei": false
+   "lei": false,
+   "usePdf": true,
+   "tier": 300,
+   "badLog": [
+    "write r0: tituloSimples is 16 words (4-14)"
+   ],
+   "lastWords": 231
   },
   "315192": {
    "stage": "done",
@@ -2019,14 +2518,17 @@
    "note": "Vota tu pool: left for the stronger model"
   },
   "315196": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a59774d7a55324d544a684c544d324d6a41744e4455774d4330344d324a6a4c54466a593255774d546b30596a6c6c5a69356b62324e34&fich=6035612a-3620-4500-83bc-1cce0194b9ef.docx&Inline=true",
    "sha256": "7feb2eedffbfde77ea067b0f3db58a4f0b0e74b6a422c4d51e68bdf544eccfa2",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 247
   },
   "315198": {
    "stage": "done",
@@ -2209,24 +2711,30 @@
    "lei": false
   },
   "315211": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a67784e6a63354e7a6c6c4c54426d4d6a59744e444a6d4e4330344f44637a4c544d334f44566c4e5756684e445a6d5979356b62324e34&fich=8167979e-0f26-42f4-8873-3785e5ea46fc.docx&Inline=true",
    "sha256": "eb114b38587b0ccbca5bc3a353935c755250f49ff2f8bc469fd5f39ac9f72b7b",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 244
   },
   "315212": {
-   "stage": "write",
+   "stage": "check",
    "round": 0,
    "tries": 0,
    "status": null,
    "pages": 3,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a55305a6a637a596a466d4c546c6c4d4445744e4449324f5330344f474e684c544a6d5a6a49784d5442684d6a67784e53356b62324e34&fich=54f73b1f-9e01-4269-88ca-2ff2110a2815.docx&Inline=true",
    "sha256": "20f18582ab8aa9186be930da03f6e69bdb3ccacc5a1ce50b496d7177502c8296",
-   "lei": false
+   "lei": false,
+   "usePdf": false,
+   "tier": 300,
+   "lastWords": 248
   },
   "315213": {
    "stage": "write",
@@ -27071,16 +27579,24 @@
    "lei": false
   },
   "377333": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
-   "tries": 0,
-   "status": null,
+   "tries": 3,
+   "status": "review",
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a5a6d4e57517a596a4d334c57566b596d55744e4446695a6930344d6a49304c575a6a4e6d55344e6a597a4f5441324f53356b62324e34&fich=6f5d3b37-edbe-41bf-8224-fc6e86639069.docx&Inline=true",
    "sha256": "e0b09e161886dee22c437c543bfba00e26ef7b6888f01d45e85adf3f00fce2b8",
    "lei": false,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "solo": true,
+   "badLog": [
+    "write r0 (batch): names a party (PSD)",
+    "write r0: names a party (PSD)",
+    "write r0: names a party (PSD)"
+   ],
+   "stuck": true,
+   "note": "stuck: 3 answers at write r0 were refused"
   },
   "377334": {
    "stage": "write",
@@ -27327,16 +27843,24 @@
    "lei": false
   },
   "377355": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c7a63784d7a41344e47466d4c5449305a6a55744e4455795a5331684d5452694c574e6c4f5463794e6a4a6a5a5759314d43356b62324e34&fich=713084af-24f5-452e-a14b-ce97262cef50.docx&Inline=true",
    "sha256": "b32a9837a051312d45fc80a275d47cd0607608260755f253b9bb2a0a4856ff67",
    "lei": false,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 263,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "377356": {
    "stage": "write",
@@ -27652,28 +28176,44 @@
    "lei": false
   },
   "377383": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c32557a4f5451304e32526c4c544132597a45744e474e6a4d4331694f5455324c54557a4f575a6d597a686d4e7a59315969356b62324e34&fich=e39447de-06c1-4cc0-b956-539ffc8f765b.docx&Inline=true",
    "sha256": "49586e6235459ebefcf6bc2f996dd1b21bc4132ed3608f5076102b306a8c02f5",
    "lei": false,
    "usePdf": false,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 206,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "377384": {
-   "stage": "write",
+   "stage": "done",
    "round": 0,
    "tries": 0,
-   "status": null,
+   "status": "publish",
    "pages": 2,
    "link": "http://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4a626d6c6a6157463061585a684c3245304e324d30596a637a4c574d784f4755744e44497a597931684e324e6d4c5445344d44426c4d6a41775932566d4d79356b62324e34&fich=a47c4b73-c18e-423c-a7cf-1800e200cef3.docx&Inline=true",
    "sha256": "df1ef00fccc7d8570f9bde0559887bbb1067c7550a1423590face0d11e676ac6",
    "lei": false,
    "usePdf": true,
-   "tier": 300
+   "tier": 300,
+   "lastWords": 180,
+   "lastVerdict": "publish",
+   "issues": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+   },
+   "doneOn": "2026-11-19"
   },
   "377385": {
    "stage": "write",
@@ -30511,6 +31051,675 @@
      "at": "2026-11-19T12:50:03.120Z",
      "status": 429,
      "msg": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceede"
+    }
+   ]
+  },
+  {
+   "on": "2026-11-19T18:12:03.091Z",
+   "calls": 184,
+   "tokensIn": 530277,
+   "tokensOut": 45520,
+   "stopped": "deadline",
+   "rejected": [
+    {
+     "call": 3,
+     "at": "2026-11-19T17:32:23.875Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 3,
+     "at": "2026-11-19T17:32:27.714Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 6,
+     "at": "2026-11-19T17:32:49.943Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 6,
+     "at": "2026-11-19T17:33:00.597Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 7,
+     "at": "2026-11-19T17:33:11.457Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 9,
+     "at": "2026-11-19T17:34:02.115Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 13,
+     "at": "2026-11-19T17:35:17.886Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 19,
+     "at": "2026-11-19T17:37:53.349Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 19,
+     "at": "2026-11-19T17:37:59.257Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 20,
+     "at": "2026-11-19T17:38:11.142Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 22,
+     "at": "2026-11-19T17:38:22.824Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 22,
+     "at": "2026-11-19T17:38:26.775Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 23,
+     "at": "2026-11-19T17:38:36.359Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 26,
+     "at": "2026-11-19T17:39:17.185Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 27,
+     "at": "2026-11-19T17:39:18.025Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 28,
+     "at": "2026-11-19T17:39:38.887Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 30,
+     "at": "2026-11-19T17:40:19.698Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 35,
+     "at": "2026-11-19T17:41:43.782Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 35,
+     "at": "2026-11-19T17:41:44.304Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 36,
+     "at": "2026-11-19T17:41:54.735Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 38,
+     "at": "2026-11-19T17:42:08.165Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 40,
+     "at": "2026-11-19T17:42:26.853Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 40,
+     "at": "2026-11-19T17:42:33.830Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 43,
+     "at": "2026-11-19T17:43:09.590Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 44,
+     "at": "2026-11-19T17:44:00.208Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 45,
+     "at": "2026-11-19T17:45:11.060Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 49,
+     "at": "2026-11-19T17:45:41.474Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 49,
+     "at": "2026-11-19T17:45:48.930Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 49,
+     "at": "2026-11-19T17:45:51.275Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 52,
+     "at": "2026-11-19T17:46:15.396Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 52,
+     "at": "2026-11-19T17:46:20.840Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 52,
+     "at": "2026-11-19T17:46:28.339Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 55,
+     "at": "2026-11-19T17:47:09.699Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 55,
+     "at": "2026-11-19T17:47:14.533Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 55,
+     "at": "2026-11-19T17:47:27.574Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 57,
+     "at": "2026-11-19T17:48:17.755Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 58,
+     "at": "2026-11-19T17:48:23.206Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 59,
+     "at": "2026-11-19T17:48:29.492Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 62,
+     "at": "2026-11-19T17:48:36.643Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 62,
+     "at": "2026-11-19T17:48:44.364Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 62,
+     "at": "2026-11-19T17:48:46.930Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 64,
+     "at": "2026-11-19T17:49:00.501Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 65,
+     "at": "2026-11-19T17:49:06.006Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 66,
+     "at": "2026-11-19T17:49:08.450Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 68,
+     "at": "2026-11-19T17:49:23.978Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 72,
+     "at": "2026-11-19T17:49:48.944Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 72,
+     "at": "2026-11-19T17:49:50.355Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 72,
+     "at": "2026-11-19T17:49:54.543Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 73,
+     "at": "2026-11-19T17:50:17.439Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 76,
+     "at": "2026-11-19T17:50:57.891Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 77,
+     "at": "2026-11-19T17:50:59.905Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 77,
+     "at": "2026-11-19T17:51:05.169Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 78,
+     "at": "2026-11-19T17:51:21.526Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 79,
+     "at": "2026-11-19T17:52:02.748Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 80,
+     "at": "2026-11-19T17:52:07.191Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 81,
+     "at": "2026-11-19T17:53:07.993Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 84,
+     "at": "2026-11-19T17:53:09.728Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 84,
+     "at": "2026-11-19T17:53:14.099Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 84,
+     "at": "2026-11-19T17:53:16.564Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 87,
+     "at": "2026-11-19T17:53:34.152Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 87,
+     "at": "2026-11-19T17:53:35.325Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 91,
+     "at": "2026-11-19T17:53:56.367Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 93,
+     "at": "2026-11-19T17:54:19.429Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 93,
+     "at": "2026-11-19T17:54:20.366Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 94,
+     "at": "2026-11-19T17:54:33.892Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 99,
+     "at": "2026-11-19T17:55:20.760Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 99,
+     "at": "2026-11-19T17:55:26.707Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 105,
+     "at": "2026-11-19T17:56:10.501Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 106,
+     "at": "2026-11-19T17:56:13.337Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 108,
+     "at": "2026-11-19T17:56:35.521Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 108,
+     "at": "2026-11-19T17:56:38.794Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 114,
+     "at": "2026-11-19T17:58:03.074Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 115,
+     "at": "2026-11-19T17:58:24.135Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 116,
+     "at": "2026-11-19T17:59:07.826Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 117,
+     "at": "2026-11-19T18:00:10.052Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 120,
+     "at": "2026-11-19T18:00:29.042Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 120,
+     "at": "2026-11-19T18:00:29.135Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 120,
+     "at": "2026-11-19T18:00:32.084Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 125,
+     "at": "2026-11-19T18:01:01.540Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 125,
+     "at": "2026-11-19T18:01:10.632Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 126,
+     "at": "2026-11-19T18:01:36.035Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 127,
+     "at": "2026-11-19T18:01:56.813Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 128,
+     "at": "2026-11-19T18:02:20.048Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 130,
+     "at": "2026-11-19T18:03:22.957Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 134,
+     "at": "2026-11-19T18:03:25.116Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 135,
+     "at": "2026-11-19T18:03:25.775Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 135,
+     "at": "2026-11-19T18:03:26.799Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 139,
+     "at": "2026-11-19T18:03:48.340Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 139,
+     "at": "2026-11-19T18:03:48.375Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 140,
+     "at": "2026-11-19T18:03:50.532Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 142,
+     "at": "2026-11-19T18:04:12.258Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 143,
+     "at": "2026-11-19T18:04:31.451Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 152,
+     "at": "2026-11-19T18:05:47.495Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 152,
+     "at": "2026-11-19T18:05:52.008Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 153,
+     "at": "2026-11-19T18:06:08.950Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 154,
+     "at": "2026-11-19T18:06:13.357Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 155,
+     "at": "2026-11-19T18:06:51.585Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 156,
+     "at": "2026-11-19T18:06:55.146Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 161,
+     "at": "2026-11-19T18:08:07.379Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 163,
+     "at": "2026-11-19T18:08:08.973Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 163,
+     "at": "2026-11-19T18:08:09.855Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 170,
+     "at": "2026-11-19T18:08:46.866Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 171,
+     "at": "2026-11-19T18:08:48.648Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 171,
+     "at": "2026-11-19T18:08:49.778Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 174,
+     "at": "2026-11-19T18:09:09.839Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 174,
+     "at": "2026-11-19T18:09:09.840Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 176,
+     "at": "2026-11-19T18:09:51.183Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 180,
+     "at": "2026-11-19T18:11:01.691Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 182,
+     "at": "2026-11-19T18:11:03.282Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+    },
+    {
+     "call": 183,
+     "at": "2026-11-19T18:11:23.081Z",
+     "status": 503,
+     "msg": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
     }
    ]
   }

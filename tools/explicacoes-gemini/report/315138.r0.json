@@ -1,0 +1,56 @@
+{
+ "id": "315138",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 322 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Preâmbulo (Exposição de motivos)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Context and motivation behind the resolution project."
+  },
+  {
+   "article": "Número 1",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recommends negotiating salary grid updates to restore lost purchasing power."
+  },
+  {
+   "article": "Número 2",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recommends integrating precarious pharmacist workers into the SNS."
+  },
+  {
+   "article": "Número 3",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recommends counting all service time for career progression regardless of contract type."
+  },
+  {
+   "article": "Número 4",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recommends opening sufficient progression vacancies."
+  },
+  {
+   "article": "Número 5",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Recommends opening recruitment contests to increase the number of pharmacists by at least 20%."
+  }
+ ],
+ "good": [
+  "Accurately reflects all five recommendations addressed to the Government.",
+  "Provides a clear and compliant simplified example in the 'naPratica' section.",
+  "Card text is concise, starts with the main effect, and remains within the token limits."
+ ]
+}

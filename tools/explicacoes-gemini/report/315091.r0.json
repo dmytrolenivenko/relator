@@ -1,0 +1,18 @@
+{
+ "id": "315091",
+ "verdict": "publish",
+ "issues": [],
+ "coverage": [
+  {
+   "article": "Projeto de Resolução nº 32/XVII/1 (Resolução na íntegra)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "A única norma operativa é a recomendação ao Governo para acelerar o prazo de pagamento para 30 dias, que está devidamente refletida."
+  }
+ ],
+ "good": [
+  "Tratando-se de uma recomendação, distinguiu claramente a exortação de uma obrigação legal na secção 'naPratica'.",
+  "A secção 'hoje' reporta corretamente os dados estatísticos citados no texto sobre prazos de pagamento.",
+  "O título simples é conciso e reflete fielmente o objetivo da iniciativa."
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "315055",
+ "verdict": "publish",
+ "issues": [
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 332 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Alínea a) - Limite de emissões em 2030",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Alínea b) - Desagregação por subsetores",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  },
+  {
+   "article": "Alínea c) - Sistema de Monitorização Rápida",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Covered in oQueMudaria and cardText."
+  }
+ ],
+ "good": [
+  "Accurate representation of the 34.4 Mt CO2eq limit and the Paris Agreement alignment.",
+  "Clear explanation of the monitoring system and the annual provisional inventory.",
+  "Excellent compliance with plain language and formatting requirements."
+ ]
+}

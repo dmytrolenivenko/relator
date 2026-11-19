@@ -1,0 +1,45 @@
+{
+ "id": "315124",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "oQueMudaria",
+   "quote": "Passa a incluir na isenção de portagens a A28 (Autoestrada do Norte Litoral, entre Angeiras e Darque), a A29 (Autoestrada da Costa de Prata)...",
+   "problem": "O texto original da exposição de motivos referia 'entre Angeiras e Póvoa de Varzim' para a A28, mas o artigo 2.º refere 'entre Angeiras e Darque'. A explicação deve refletir com precisão a norma proposta.",
+   "evidence": "Artigo 2.º: «g. A28, Autoestrada do Norte Litoral, entre Angeiras e Darque;»",
+   "severity": "medium"
+  },
+  {
+   "section": "plainLanguage",
+   "quote": "A Lei n.º 37/2024 eliminou portagens em várias autoestradas ex-SCUT...",
+   "problem": "Uso do número da lei e sigla sem glossário explicativo na primeira menção para um leigo.",
+   "evidence": "Lei n.º 37/2024",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Artigo 1.º (Objeto)",
+   "status": "covered",
+   "mustCover": false,
+   "why": "Abordado na secção 'oQueMudaria' e 'cardText'."
+  },
+  {
+   "article": "Artigo 2.º (Alteração à Lei n.º 37/2024)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece detalhado em 'oQueMudaria'."
+  },
+  {
+   "article": "Artigo 3.º (Entrada em vigor e produção de efeitos)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Aparece detalhado em 'quando' e 'oQueMudaria'."
+  }
+ ],
+ "good": [
+  "A secção naPratica ilustra de forma clara e simples a alteração para um condutor.",
+  "O cardText cumpre o limite de tamanho e descreve o efeito principal.",
+  "A cobertura de artigos essenciais está completa."
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "315126",
+ "verdict": "fix",
+ "issues": [
+  {
+   "section": "tituloSimples",
+   "quote": "Recomendar ao Governo compensação para professores no topo da carreira ou aposentados",
+   "problem": "Starts with an infinitive verb (Recomendar) instead of the action noun phrase or direct description required for simple titles.",
+   "evidence": "tituloSimples",
+   "severity": "medium"
+  },
+  {
+   "section": "cardText",
+   "quote": "Recomendação ao Governo para negociar com os sindicatos a criação de um regime de compensação para os professores aposentados ou no topo da carreira que ficaram de fora do descongelamento da carreira docente.",
+   "problem": "Card text opens with the procedural tool (Recomendação ao Governo) instead of the people or thing that would change.",
+   "evidence": "cardText",
+   "severity": "medium"
+  },
+  {
+   "section": "all",
+   "quote": "",
+   "problem": "the six sections are 355 words; the published cap for this law is 300: a target, not a gate (never cut a rule, condition, number or deadline to reach it)",
+   "evidence": "script word count",
+   "severity": "low"
+  }
+ ],
+ "coverage": [
+  {
+   "article": "Único (Resolução)",
+   "status": "covered",
+   "mustCover": true,
+   "why": "Appears in oQueMudaria, quemSeriaAfetado, naPratica and cardText."
+  }
+ ],
+ "good": [
+  "Accurately reflects the recommendation nature of the resolution.",
+  "Faithfully preserves the figures and categories mentioned in the text (13 thousand and 15 thousand teachers).",
+  "The naPratica section clearly lays out the conditional nature of a resolution."
+ ]
+}
