@@ -48,7 +48,6 @@ const F = (...p) => path.join(DIR, ...p);
 const STATE = F('state.json');
 const load = () => (fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, 'utf8')) : { model: MODEL, laws: {}, runs: [] });
 const save = s => { fs.writeFileSync(STATE + '.tmp', JSON.stringify(s, null, 1)); fs.renameSync(STATE + '.tmp', STATE); };
-/** ids that have a reviewed version in ready/ (the 222 laws reviewed by hand before 2026-11-18; no new ones are made) */
 /** The Vota tu packages (tools/explicacoes-votatu/done/<id>.json, exported by queue.cjs from Claude Sonnet's work): id → file. They win over ready/ and Gemini. */
 const VOTATU_DONE = path.join(ROOT, 'tools', 'explicacoes-votatu', 'done');
 const loadVotaTu = () => Object.fromEntries((fs.existsSync(VOTATU_DONE) ? fs.readdirSync(VOTATU_DONE).filter(x => x.endsWith('.json')) : [])
@@ -62,6 +61,20 @@ function settleReady() {
   const ready = readyIds();
   for (const id of ready) { const d = F('draft', id + '.json'); if (fs.existsSync(d)) fs.unlinkSync(d); }
   return ready;
+}
+/**
+ * The folders say where a law is (owner, 2026-11-19): draft/ = Gemini still working on it, ready/ = finished and on the site (the 222 reviewed
+ * by hand before 2026-11-18, and every law Gemini finishes since). A law whose loop ended in 'publish' has its file moved draft/ → ready/ here;
+ * nobody moves files by hand. Runs at the start and the end of every run, also without a key, so finished work never waits in draft/.
+ */
+function promoteFinished(st) {
+  let n = 0;
+  for (const [id, L] of Object.entries(st.laws)) {
+    const d = F('draft', id + '.json'), r = F('ready', id + '.json');
+    if (L.status !== 'publish' || !fs.existsSync(d) || fs.existsSync(r)) continue;
+    fs.renameSync(d, r); n++;
+  }
+  if (n) console.log(`${n} finished law(s) moved from draft/ to ready/`);
 }
 /** How the site names the models a package was made or reviewed with. */
 const MODEL_LABELS = { 'gemini-3.5-flash-lite': 'Gemini 3.5 Flash-Lite', 'Claude (Sonnet)': 'Claude Sonnet' };
@@ -220,7 +233,8 @@ function failLaw(st, id, e) {
 }
 
 async function run() {
-  if (!KEY) { console.log('::warning title=Explicações: sem chamadas à IA::GEMINI_API_KEY is not set. Nothing was done.'); return; }
+  promoteFinished(load());
+  if (!KEY) { console.log('::warning title=Explicações: sem chamadas à IA::GEMINI_API_KEY is not set. Nothing else was done.'); return; }
   const st = load();
   st.model = MODEL;
   syncPool(st);
@@ -257,6 +271,7 @@ async function run() {
   }
   st.runs.push({ on: new Date().toISOString(), calls, tokensIn, tokensOut, stopped: halted ?? 'queue ended', rejected: events });
   save(st);
+  promoteFinished(st);
   const after = Object.values(st.laws).filter(L => L.status === 'publish' || L.status === 'review').length;
   console.log(`explicações: ${after - before} laws finished this run, ${calls} of ${MAX_CALLS} calls (${events.length} not accepted by the API${events.length ? `, the first was call ${events[0].call} at ${events[0].at}: ${events[0].status}` : ''}), ${tokensIn} tokens in / ${tokensOut} out; stopped: ${halted ?? 'queue ended'}`);
   status();
@@ -387,7 +402,7 @@ function validate(args) {
     const f = F('ready', id + '.json');
     if (!fs.existsSync(f)) { console.log(`${id}  no file in ready/`); bad++; continue; }
     const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-    const why = [...checkDraft(id, j, { tier: st.laws[id]?.tier ?? 300, stage: 'ready' }), ...(j.revisao?.fonte ? [] : ['revisao.fonte missing'])];
+    const why = [...checkDraft(id, j, { tier: st.laws[id]?.tier ?? 300, stage: 'ready' }), ...(j.revisao && !j.revisao.fonte ? ['revisao.fonte missing'] : [])]; // only the 222 reviewed by hand carry a review note
     if (why.length) { bad++; console.log(`${id}  REFUSED: ${why.join('; ')}`); }
     const warn = checkWarnings(j);
     const d0 = F('history', `${id}.draft0.json`);
