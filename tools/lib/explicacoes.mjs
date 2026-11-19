@@ -388,9 +388,10 @@ Regras:
 - Só usa números quando a lei muda um valor, limite, taxa ou prazo: então faz as contas tu, linha a linha, e confere-as. Se não muda (um direito, um dever, um procedimento, uma proibição), escreve o exemplo só com palavras, sem números.
 - Se a lei tem um limite ou um patamar, mostra dois casos: um abaixo (nada muda) e um acima.
 - «Hoje» e «Com esta lei» lado a lado, com o mesmo caso, e a diferença dita em palavras simples («mais 200 €», «passa de poder pedir a ter direito»).
+- Se a iniciativa é uma RECOMENDAÇÃO ao Governo (uma resolução), ela não obriga ninguém: nunca escrevas «Com esta lei». Escreve o caso de uma pessoa a quem a recomendação diz respeito, «Hoje: …», «Se o Governo seguir a recomendação: …», «Diferença: …», e termina com uma linha curta a dizer que a recomendação não obriga o Governo.
 - Palavras neutras: descreve a medida, nunca o motivo; sem adjetivos de juízo; nunca digas quem propôs nem nomeies partidos; sem linguagem jurídica («n.º», «alínea», «artigo 3.º», «em sede de»).
 - Nunca escrevas que o texto «não diz», «não indica» ou «não explica» alguma coisa: um exemplo assim não diz nada ao leitor. Se não tens um caso concreto a que a lei se aplique, responde null.
-- null só quando nada do que uma pessoa pudesse viver na prática muda (uma recomendação sem efeito concreto, uma mudança de composição de um órgão). É raro: se consegues dizer quem notaria o quê, escreve o exemplo.
+- null só quando nada do que uma pessoa pudesse viver na prática muda (um voto de pesar ou de louvor, uma mudança de composição de um órgão, um relatório, uma regra puramente interna do Parlamento). UMA RECOMENDAÇÃO NUNCA É MOTIVO PARA null. É raro: se consegues dizer quem notaria o quê, escreve o exemplo.
 Responde só com JSON: {"items":[{"id":"<id>","naPratica":"<linhas separadas por \\n>" ou null}]}, um item por lei, com o mesmo id.`;
 export function exampleParts(laws) {
   return [{ text: laws.map(l => `id ${l.id}\nCartão: ${l.cardText}\nHoje: ${l.hoje}\nO que mudaria: ${(l.oQueMudaria || []).join(' | ')}\nQuem seria afetado: ${l.quemSeriaAfetado}\nQuando: ${l.quando}`).join('\n\n') }];

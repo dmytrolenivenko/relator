@@ -204,9 +204,11 @@ how it would work with this text · what is different**. Two examples, one with 
 4. **Today and with the text side by side**, same case, then the difference in plain words («mais 200 €», «mais dois dias», «passa de poder pedir a
    ter direito»). Say a condition that decides the result once («desde que…»).
 5. **Neutral words, no party or author, no legal wording.** State the difference, never call it good or bad.
-6. **`null` is rare.** Only when the text gives nothing a person could meet in practice: a vote of thanks or condolence, a change of who sits on a
-   body with no effect to picture, a report. If you can say **who would notice what, and when**, write the example. A forced example that applies no
-   real rule of the text is worse than none.
+6. **`null` is rare, and a recommendation is NEVER a reason for it** (user, 2026-11-19: the example must exist for every law it can exist for). A
+   recommendation to the Government gets the «Se o Governo seguir a recomendação:» case above, ending with one short line saying it does not oblige the
+   Government. `null` only when the text gives nothing a person could meet in practice: a vote of thanks or condolence, a change of who sits on a
+   body with no effect to picture, a report, a purely internal rule of the Parliament. If you can say **who would notice what, and when**, write the
+   example. A forced example that applies no real rule of the text is worse than none, and nothing else is invented: no prices, jobs or State cost.
 
 ### Output (replaces the shape above)
 { "id", "tituloSimples", "hoje", "oQueMudaria": [...], "quemSeriaAfetado", "porque", "quando", "naPratica": "<string>" or null, "cardText", "duvidas": [...] }
