@@ -218,6 +218,8 @@ const VOTE_COLS = [{ key: 'F', label: 'A favor' }, { key: 'A', label: 'AbstenÃ§Ã
     .panel { display: grid; gap: 12px; min-width: 0; }
     /* The list's filters sit inside the opened fold: not sticky (the fold is short-lived), on the panel's white. */
     .panel .filter-bar { position: static; padding: 0 0 12px; background: none; border: 0; border-radius: 0; }
+    /* Inside the panel the row was never pinned (phones), and stays so. */
+    .panel .filter-bar > vp-filter-sheet { position: static; }
     @media (max-width: 560px) {
       /* The list: flush in the fold (no card inside it). */
       .panel { padding: 0; border: 0; background: none; }

@@ -709,7 +709,7 @@ columns: the column's square and its word (A favor · Abstenção · Contra), ea
 | `.hub-card` | a landing card | The whole card is the link. On hover it lifts 2px, the ring appears, the arrow moves and the chart darkens. If its bars are links, the card is a `div` with the name stretched over it. |
 | `details.fold` | what only some readers want | one quiet bar (17px, green, `›` that turns); on a phone, a full-width disclosure row between hairlines |
 | `.hub-also` | a link from one section or screen to the next | one line on `--band` |
-| `.filter-bar` | a list's filters, the standard panel (as Votações): on a computer a `.panel` box, on a phone search + «Filtros» with the count under them; never pinned | search on its own row; `.group-label` rows; filters in a 4-column grid (2 under 860px), each with its visible name (the `<span class="sr-only">` inside a filter's `<label>` shows there); `.fb-foot` last row (`.reset` link left, `.order` button or «Ordenar por» right); `.hits` inside, under a rule |
+| `.filter-bar` | a list's filters, the standard panel (as Votações): on a computer a `.panel` box, on a phone the row search + «Filtros» **pinned under the header** while the list scrolls, the count under it scrolling away (the computer panel is not pinned: too tall) | search on its own row; `.group-label` rows; filters in a 4-column grid (2 under 860px), each with its visible name (the `<span class="sr-only">` inside a filter's `<label>` shows there); `.fb-foot` last row (`.reset` link left, `.order` button or «Ordenar por» right); `.hits` inside, under a rule |
 
 ### 7.7 Text that is too long
 
@@ -844,7 +844,7 @@ On a phone, Relator reads as an app, not a desktop page squeezed down. Everythin
    cards inside the band lose their card look.
 4. **Folds are disclosure rows:** full width between two hairlines. An open one is tinted.
 5. **Filters are a sheet.** The `.filter-bar` shows only the search field and a "Filtros" button, with a green count of how many
-   filters are on, and the list's count on the line under them (as Votações; the bar is not pinned).
+   filters are on, and the list's count on the line under them. The row stays pinned under the header; the count scrolls with the list.
    - The button opens a **bottom sheet** over a dimmed page (rgba ink .38), with every control full width (48px), a grab handle
      and **"Feito"**.
    - A choice applies at once (`vp-filter-sheet`).

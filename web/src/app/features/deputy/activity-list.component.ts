@@ -80,6 +80,14 @@ export interface ActivityFacet { key: string; label: string }
           @if (themed()) { <vp-theme-active [value]="theme()" (clear)="themeChange.emit(noTheme)" /> }
         </p>
       </div>
+      <!-- Phones: each chosen filter as a chip, × removes it in one tap (a PC shows the values in the fields). -->
+      @if (chips().length) {
+        <div class="chips">
+          @for (c of chips(); track c.key) {
+            <span class="chip">{{ c.label }}: {{ c.value }}<button type="button" [attr.aria-label]="'Remover filtro ' + c.label" (click)="set(c.key, '')">×</button></span>
+          }
+        </div>
+      }
     } @else {
       <div class="head">
         <span>{{ rows().length }} {{ rows().length === 1 ? one() : many() }}, {{ orderLabel() }}</span>
@@ -115,6 +123,12 @@ export interface ActivityFacet { key: string; label: string }
   `,
   styles: `
     :host { display: grid; gap: 8px; }
+    /* The chosen filters as chips, × removes one: phones only (a PC shows the values in the fields). */
+    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--muted); }
+    .chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-weight: 600; }
+    .chip button { display: grid; place-items: center; width: 22px; height: 22px; border: 0; border-radius: 50%; background: none; color: var(--green); font-size: 15px; cursor: pointer; }
+    .chip button:hover { background: rgba(4, 106, 56, .12); }
+    @media (min-width: 561px) { .chips { display: none; } }
     .head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--muted); }
     .empty { margin: 0; font-size: 14px; color: var(--muted); }
     .note { margin: 0; font-size: 12.5px; color: var(--ink); white-space: pre-line; }
@@ -180,6 +194,8 @@ export class ActivityListComponent {
   clear(): void {
     this.query.set(''); this.year.set(''); this.picked.set({}); this.oldest.set(false);
   }
+  /** The chosen filters, as chips (phones). */
+  readonly chips = computed(() => this.groups().filter(g => this.current(g.key)).map(g => ({ key: g.key, label: g.label, value: this.current(g.key) })));
   /** «Limpar filtros»: this list's filters, its order and the page's theme. */
   clearAll(): void {
     this.clear();

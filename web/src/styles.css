@@ -665,9 +665,13 @@ a.mv-row:hover .mv-track > i { background: var(--amount-strong); }
 .filter-bar .fb-foot:empty { display: none; }
 .filter-bar .fb-foot label { flex: 0 1 260px; }
 @media (max-width: 560px) {
-  /* Phones, as Votações: search + «Filtros» on one line, the count on the line under them; not pinned (the count can wrap). */
-  .filter-bar:has(> .hits) { flex-wrap: wrap; position: static; }
-  .filter-bar > .hits { flex-basis: 100%; }
+  /* Phones: the row of search + «Filtros» stays pinned under the site header while the list scrolls (as before 19 Nov 2026);
+     the count under it scrolls with the list (it can wrap to two or three lines). The bar itself draws no box here. */
+  .filter-bar { display: contents; }
+  .filter-bar > vp-filter-sheet { position: sticky; top: var(--header-h, 0px); z-index: 2; padding: 10px 0;
+    background: var(--bg, #fff); border-bottom: 1px solid var(--line); }
+  /* Pinned, the row is a stacking context: while its sheet is open it rises above the site header, or the header covers the page. */
+  .filter-bar > vp-filter-sheet.fs-open { z-index: 1000; }
   .filter-bar .fb-foot { flex-direction: column; align-items: stretch; }
   .filter-bar .fb-foot .order, .filter-bar .fb-foot label { width: 100%; flex: none; }
   .filter-bar .fb-foot .reset { margin-right: 0; }
