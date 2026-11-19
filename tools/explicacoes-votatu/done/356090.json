@@ -1,0 +1,17 @@
+{
+ "id": "356090",
+ "tituloSimples": "Deixar de cobrar o IUC durante qualquer cancelamento temporário da matrícula",
+ "cardText": "A matrícula de um veículo imobilizado, sem uso na via pública, poderia ser cancelada até cinco anos. O IUC (Imposto Único de Circulação), que hoje incide sobre a propriedade do veículo, não seria devido em nenhum cancelamento temporário.",
+ "hoje": "Segundo o texto, o IUC (Imposto Único de Circulação) incide sobre a propriedade do veículo e a permanência em Portugal por mais de 183 dias por ano, não sobre a circulação efetiva. O texto altera o Código do IUC e o Código da Estrada, cujos outros casos de cancelamento não mostra e não diz se há IUC neles.",
+ "oQueMudaria": [
+  "A matrícula poderia ser temporariamente cancelada, por um máximo de cinco anos, quando o veículo estivesse imobilizado e deixasse de ser utilizado na via pública.",
+  "Os proprietários teriam de entregar a documentação do veículo nos serviços competentes (o texto não diz quais), indicando onde o veículo é guardado.",
+  "O IUC não seria devido durante qualquer cancelamento temporário da matrícula feito ao abrigo desse artigo, não só neste caso."
+ ],
+ "quemSeriaAfetado": "Proprietários de veículos imobilizados fora da via pública, e quem tenha a matrícula temporariamente cancelada nos outros casos desse artigo.",
+ "porque": "Quem propõe diz que o IUC incide sobre a propriedade e não sobre a circulação efetiva, e que não deve ser pago por veículos parados muito tempo (reparação, impossibilidade de uso ou apego emocional).",
+ "quando": "A lei entraria em vigor com o Orçamento do Estado seguinte à publicação. O cancelamento teria no máximo cinco anos. O texto não diz o que acontece ao veículo quando terminam os cinco anos.",
+ "naPratica": "Uma pessoa tem um carro parado, fora da via pública (caso assumido).\nHoje: segundo o texto, o imposto incide sobre a propriedade, mesmo parado.\nCom esta lei: a matrícula poderia ser cancelada até cinco anos, com entrega da documentação e indicação de onde fica o carro. Nesse período não haveria IUC.\nDiferença: não paga IUC durante o cancelamento.",
+ "sha256": "896c197bf4dfdc00d267316e0df067a813696e3fc323f62e9452184362314d6c",
+ "doneOn": "2026-11-19"
+}
